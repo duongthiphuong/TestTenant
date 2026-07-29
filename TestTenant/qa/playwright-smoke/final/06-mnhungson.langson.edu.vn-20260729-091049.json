@@ -1,0 +1,55 @@
+{
+  "baseUrl": "https://mnhungson.langson.edu.vn/",
+  "etestUrl": "https://mnhungson-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-29T09:09:10.000Z",
+  "finishedAt": "2026-07-29T09:10:49.000Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_baseline", "03_public_menu_crawl"],
+  "note": "Site này có 2 vấn đề: (1) menu admin thu hẹp (thiếu 27 mục, giống mntantien/mnkimdong), (2) LỖI 404 THẬT trên link công khai 'Đội ngũ giáo viên' - đã verify qua điều hướng browser thật, page title 'Không tìm thấy', HTTP status 404.",
+  "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Vai trò","Quản lí bài viết","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cấu hình nâng cao","Cấu hình giao diện","Thư viện tài nguyên","Lịch sử hoạt động","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê","Ngân hàng đề thi & câu hỏi","Ngân hàng đề thi","Ngân hàng câu hỏi","Hướng dẫn sử dụng"],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "url": "https://mnhungson.langson.edu.vn/", "message": "" },
+    {
+      "id": "01b_admin_menu_baseline",
+      "name": "Admin menu baseline",
+      "status": "FAIL",
+      "message": "thiếu 27 mục so với baseline (giống nhóm mntantien/mnkimdong)",
+      "missingMenuItems": ["Người dùng","Hỏi đáp","Lịch làm việc","Cộng đồng (nhóm)","Quản lý bình luận","Tin thư","Thông tin cơ quan","Danh sách trang","Cấu hình menu","Danh mục (nhóm)","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Gói thuê dịch vụ (nhóm)","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Đơn vị"],
+      "extraMenuItems": ["Vai trò", "Lịch sử hoạt động (= Log)"],
+      "note": "Có đủ: Cấu hình giao diện, Ngân hàng đề thi & câu hỏi +2 con"
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "title='Thêm tin tức', submit='Tạo tin', đủ field chính" },
+    {
+      "id": "03_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "message": "13/14 PASS, 1 link FAIL: /chuyen-muc-nhan-su/doi-ngu-giao-vien trả về HTTP 404 'Không tìm thấy' - đã xác nhận lại bằng điều hướng browser thật (không phải false-positive), đây là link 'Đội ngũ giáo viên' trong nav chính, LỖI THẬT cần báo cho đội vận hành.",
+      "checkedLinks": [
+        { "url": "https://mnhungson.langson.edu.vn/", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/gioi-thieu", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/tin-tuc-su-kien", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/tin-tuc-su-kien/thong-bao", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/de-tai-khoa-hoc-categories", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/tin-tuc-su-kien/ky-nang-song", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/gallery-categories", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/video-clip-categories", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/tai-lieu", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/infographic-categories", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/hoi-dap", "status": "PASS" },
+        { "url": "https://mnhungson.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "FAIL", "message": "HTTP 404 - page title 'Không tìm thấy' (verify qua browser thật)" }
+      ]
+    },
+    { "id": "04_footer_crawl", "name": "Chân trang", "status": "FAIL", "message": "Footer cũng link tới /chuyen-muc-nhan-su/doi-ngu-giao-vien - cùng lỗi 404 như trên (chưa test lại riêng vì đã xác nhận cùng URL)" },
+    { "id": "05_theme", "name": "Xác định theme", "status": "PASS", "message": "body class: mamnon-body mamnon-body--home" },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "PASS", "message": "total found 29, checked 25, tất cả PASS (1 false-positive '500.000 đ')" },
+    { "id": "07_theme_specific", "name": "Check riêng theo theme", "status": "PASS", "message": "Không thấy 'Tạo thời khóa biểu'" },
+    { "id": "08_etest", "name": "Etest exams", "status": "PASS", "message": "Đủ Danh sách đề thi/.ant-table/nút Tạo đề thi/text quantri" },
+    { "id": "huong_dan_su_dung_check", "name": "Hướng dẫn sử dụng (verify riêng)", "status": "PASS", "message": "Redirect thật sang https://eportal.qchub.vn/huong-dan" }
+  ]
+}
