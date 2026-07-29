@@ -1,0 +1,31 @@
+{
+  "baseUrl": "https://mnthongnhat.langson.edu.vn/",
+  "etestUrl": "https://mnthongnhat-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T09:47:15Z",
+  "finishedAt": "2026-07-28T09:51:27Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu", "03_public_crawl", "04_footer_crawl", "05_theme"],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "message": "Login thanh cong ngay lan dau. body class = mamnon-body mamnon-body--home (khop MN) da xac nhan tai thoi diem login." },
+    {
+      "id": "01b_admin_menu",
+      "name": "Mo trang quan tri, check du menu",
+      "status": "FAIL",
+      "message": "Thieu 4 muc so voi baseline (pattern 'thieu nhe'): Don vi; Ngan hang de thi & cau hoi (+ 2 muc con)",
+      "missingMenuItems": ["Đơn vị", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Gói thuê dịch vụ","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "Tat ca field/nut bat buoc hien thi dung. Combobox du 2 trang thai. Dropdown SKIPPED (danh sach tin rong)." },
+    { "id": "03_public_crawl", "name": "Crawl menu cong khai", "status": "FAIL", "message": "Playwright browser contention nghiem trong - hon 9 lan retry lien tuc van bi dieu huong sang tenant khac chay song song (mnlienhoi). Khong lay duoc du lieu sach." },
+    { "id": "04_footer_crawl", "name": "Chan trang", "status": "FAIL", "message": "Cung 1 evaluate voi step 03, cung ly do contention." },
+    { "id": "05_theme", "name": "Xac dinh theme", "status": "FAIL", "message": "Khong chay duoc doc lap do contention khi gop chung evaluate voi 03/04. Ghi chu: Step 01 da xac nhan body class = mamnon (khop MN) ngay sau login nen theme gan nhu chac chan dung." },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "PASS", "message": "25/25 muc da kiem tra deu status 200." },
+    { "id": "07_theme_specific", "name": "Check rieng theo theme (MN)", "status": "PASS", "message": "Khong thay 'Tao thoi khoa bieu'." },
+    { "id": "08_etest", "name": "Etest exams", "status": "PASS", "message": "Tat ca assertion PASS." }
+  ]
+}

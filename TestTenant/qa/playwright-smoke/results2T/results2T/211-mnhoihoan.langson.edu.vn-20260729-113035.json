@@ -1,0 +1,440 @@
+{
+  "stt": 211,
+  "baseUrl": "https://mnhoihoan.langson.edu.vn/",
+  "etestUrl": "https://mnhoihoan-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-29T04:30:25.813Z",
+  "finishedAt": "2026-07-29T04:30:35.827Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01b_admin_menu_baseline"
+  ],
+  "adminMenuItems": [
+    "Thống kê",
+    "Tổng quan",
+    "Theo loại bài",
+    "Theo tác giả",
+    "Theo lượt xem chi tiết",
+    "Thống kê đăng nhập",
+    "Quản lý tài khoản",
+    "Người dùng",
+    "Quản lí bài viết",
+    "Hỏi đáp",
+    "Nhân sự",
+    "Tin tức",
+    "Văn bản pháp quy",
+    "Tài liệu",
+    "Video clip",
+    "Thư viện ảnh",
+    "Đề tài khoa học",
+    "Lịch làm việc",
+    "Infographic",
+    "Câu hỏi thường gặp",
+    "Quản lý Khai báo",
+    "Khai báo",
+    "Thăm dò ý kiến",
+    "Slide ảnh",
+    "Cộng đồng",
+    "Quản lý bình luận",
+    "Danh sách bình luận (0)",
+    "Hạn chế / chặn email (0)",
+    "Tin thư",
+    "Người nhận",
+    "Mẫu tin",
+    "Chiến dịch",
+    "Địa chỉ Mail",
+    "Cấu hình hệ thống",
+    "Cấu hình nâng cao",
+    "Thông tin cơ quan",
+    "Cấu hình giao diện",
+    "Thư viện tài nguyên",
+    "Danh sách trang (2)",
+    "Cấu hình menu",
+    "Danh mục",
+    "Chuyên mục",
+    "Từ khóa",
+    "Tác giả - Nguồn",
+    "Người ký",
+    "Lĩnh vực",
+    "Cơ quan ban hành",
+    "Loại văn bản",
+    "Loại đề tài",
+    "Lĩnh vực nghiên cứu",
+    "Log",
+    "Nhuận bút",
+    "Vai trò",
+    "Hệ số & Đơn giá",
+    "Cộng tác viên",
+    "Bài trả nhuận bút",
+    "Gói thuê dịch vụ",
+    "Quản lý dung lượng tệp tin",
+    "Quy trình biên tập",
+    "Quản lý đồng bộ",
+    "Hướng dẫn sử dụng"
+  ],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 4209,
+      "url": "https://mnhoihoan.langson.edu.vn/",
+      "message": ""
+    },
+    {
+      "id": "01b_admin_menu_baseline",
+      "name": "Admin menu baseline",
+      "status": "FAIL",
+      "durationMs": 579,
+      "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/Overview",
+      "message": "thiếu 4 mục so với baseline",
+      "missingMenuItems": [
+        "Đơn vị",
+        "Ngân hàng đề thi & câu hỏi",
+        "Ngân hàng đề thi",
+        "Ngân hàng câu hỏi"
+      ],
+      "extraMenuItems": [],
+      "adminMenuItemsFull": [
+        "Thống kê",
+        "Tổng quan",
+        "Theo loại bài",
+        "Theo tác giả",
+        "Theo lượt xem chi tiết",
+        "Thống kê đăng nhập",
+        "Quản lý tài khoản",
+        "Người dùng",
+        "Quản lí bài viết",
+        "Hỏi đáp",
+        "Nhân sự",
+        "Tin tức",
+        "Văn bản pháp quy",
+        "Tài liệu",
+        "Video clip",
+        "Thư viện ảnh",
+        "Đề tài khoa học",
+        "Lịch làm việc",
+        "Infographic",
+        "Câu hỏi thường gặp",
+        "Quản lý Khai báo",
+        "Khai báo",
+        "Thăm dò ý kiến",
+        "Slide ảnh",
+        "Cộng đồng",
+        "Quản lý bình luận",
+        "Danh sách bình luận (0)",
+        "Hạn chế / chặn email (0)",
+        "Tin thư",
+        "Người nhận",
+        "Mẫu tin",
+        "Chiến dịch",
+        "Địa chỉ Mail",
+        "Cấu hình hệ thống",
+        "Cấu hình nâng cao",
+        "Thông tin cơ quan",
+        "Cấu hình giao diện",
+        "Thư viện tài nguyên",
+        "Danh sách trang (2)",
+        "Cấu hình menu",
+        "Danh mục",
+        "Chuyên mục",
+        "Từ khóa",
+        "Tác giả - Nguồn",
+        "Người ký",
+        "Lĩnh vực",
+        "Cơ quan ban hành",
+        "Loại văn bản",
+        "Loại đề tài",
+        "Lĩnh vực nghiên cứu",
+        "Log",
+        "Nhuận bút",
+        "Vai trò",
+        "Hệ số & Đơn giá",
+        "Cộng tác viên",
+        "Bài trả nhuận bút",
+        "Gói thuê dịch vụ",
+        "Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create",
+      "status": "PASS",
+      "durationMs": 530,
+      "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "guiBienTap/guiXuatBan SKIPPED (không có tin nào để mở dropdown hành động)"
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin",
+      "status": "PASS",
+      "durationMs": 3541,
+      "checkedLinks": [
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/Overview?admin=-1449595940",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ByContentType?admin=1725789065",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ByAuthor?admin=-1628186738",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ViewDetail?admin=-556374413",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/LoginStats?admin=1094913726",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/Users/Index?admin=-850875675",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/HoiDap?admin=-1667848160",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/NhanSu?admin=911857197",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc?admin=-124594541",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/Document?admin=1148497050",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/Download?admin=-1933810897",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/VideoClip?admin=430099598",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/Gallery?admin=-1299133471",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/SangKien?admin=-1405679932",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/LichLamViec?admin=-795385643",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/Infographic?admin=-1314929541",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/FAQ?admin=1161735615",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/KhaiBao?admin=922857532",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/ThamDoYKien?admin=80615339",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/SlideShow?admin=-536324217",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/BinhLuan?admin=935578381",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/EducationTrainingPortal/BinhLuan/ChanEmail?admin=-440986745",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/Portal.TinThu/Subscribers?admin=-872315833",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/Portal.TinThu/Templates?admin=-1440459770",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/Admin/Portal.TinThu/Campaigns?admin=-1881408888",
+          "status": "PASS",
+          "message": ""
+        }
+      ],
+      "note": "truncated: true, total found 50, checked 25",
+      "huongDanSuDung": "NOT_FOUND",
+      "cauHinhNangCao": "not found in extracted links"
+    },
+    {
+      "id": "03_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 972,
+      "checkedLinks": [
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": ""
+        }
+      ],
+      "externalLinks": []
+    },
+    {
+      "id": "04_footer_crawl",
+      "name": "Chân trang",
+      "status": "PASS",
+      "durationMs": 180,
+      "checkedLinks": [
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": ""
+        },
+        {
+          "url": "https://mnhoihoan.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": ""
+        }
+      ]
+    },
+    {
+      "id": "05_theme",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://mnhoihoan.langson.edu.vn/",
+      "message": "body class: mamnon-body mamnon-body--home"
+    },
+    {
+      "id": "07_theme_specific",
+      "name": "Check riêng theo theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "message": ""
+    },
+    {
+      "id": "08_etest",
+      "name": "Etest exams",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "https://mnhoihoan-etest.langson.edu.vn/admin/exams",
+      "message": "SKIPPED: trang etest là SPA React render bằng JS, không thể kiểm tra qua HTTP thuần (không có MCP Playwright/browser thật trong phiên này)"
+    }
+  ]
+}

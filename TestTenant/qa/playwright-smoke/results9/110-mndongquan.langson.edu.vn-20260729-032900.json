@@ -1,0 +1,40 @@
+{
+  "stt": 110,
+  "baseUrl": "https://mndongquan.langson.edu.vn/",
+  "etestUrl": "https://mndongquan-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-29T03:25:06Z",
+  "finishedAt": "2026-07-29T03:29:00Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu", "08_etest"],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "durationMs": 3000, "url": "https://mndongquan.langson.edu.vn/", "message": "Login qua auth.qchub.vn thành công, về home, có user-trigger, không còn login icon." },
+    {
+      "id": "01b_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu",
+      "status": "FAIL",
+      "durationMs": 1300,
+      "url": "https://mndongquan.langson.edu.vn/Admin",
+      "message": "Menu admin thiếu 'Đơn vị' (top-level) và toàn bộ nhóm 'Ngân hàng đề thi & câu hỏi' (Ngân hàng đề thi, Ngân hàng câu hỏi). Giống pattern STT101-109.",
+      "missingMenuItems": ["Đơn vị", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Cộng đồng > Quản lý bình luận > Danh sách bình luận (0)", "Cộng đồng > Quản lý bình luận > Hạn chế / chặn email (0)", "Cộng đồng > Tin thư > Người nhận", "Cộng đồng > Tin thư > Mẫu tin", "Cộng đồng > Tin thư > Chiến dịch", "Cộng đồng > Tin thư > Địa chỉ Mail"]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "durationMs": 2000, "url": "https://mndongquan.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create", "message": "Tất cả field hiển thị đủ, combobox trạng thái đủ option. Danh sách trống (0 tin) nên action dropdown SKIPPED." },
+    { "id": "03_crawl_menu_congkhai", "name": "Crawl menu công khai", "status": "PASS", "durationMs": 2200, "url": "https://mndongquan.langson.edu.vn/", "message": "14/14 link nội bộ PASS, không có external link." },
+    { "id": "04_footer", "name": "Crawl chân trang", "status": "PASS", "durationMs": 700, "url": "https://mndongquan.langson.edu.vn/", "message": "4/4 link chân trang PASS." },
+    { "id": "05_theme", "name": "Xác định theme", "status": "PASS", "durationMs": 100, "url": "https://mndongquan.langson.edu.vn/", "message": "detectedTheme=mamnon, expectedTheme=MN, themeMatch=true." },
+    { "id": "06_crawl_admin_menu", "name": "Crawl menu Admin", "status": "PASS", "durationMs": 4000, "url": "https://mndongquan.langson.edu.vn/Admin", "message": "25/25 (cap) mục admin PASS, tổng số link admin thật = 50 (truncated). Hướng dẫn sử dụng và Cấu hình nâng cao đều mở được." },
+    { "id": "07_theme_specific", "name": "Check riêng theo theme", "status": "PASS", "durationMs": 50, "url": "https://mndongquan.langson.edu.vn/Admin", "message": "Menu admin không chứa 'Tạo thời khóa biểu'." },
+    {
+      "id": "08_etest",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 2000,
+      "url": "https://mndongquan-etest.langson.edu.vn/admin/exams",
+      "message": "Trang etest hiển thị lỗi thật: 'Không đăng nhập được / Network Error / Thử đăng nhập lại / Trở về trang chủ' thay vì danh sách đề thi. Không thấy .ant-table, ô tìm kiếm, nút 'Tạo đề thi', hay username. Console ghi nhận 6 lỗi + 4 cảnh báo (nhiều hơn bình thường ~4 lỗi/0 cảnh báo ở các site khác cùng batch). Có thể do lỗi mạng/CORS tạm thời giữa etest subdomain và auth server khi thiết lập SSO session, hoặc cấu hình etest riêng của tenant này có vấn đề."
+    }
+  ]
+}

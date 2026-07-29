@@ -1,0 +1,36 @@
+{
+  "baseUrl": "https://mnthienlong.langson.edu.vn/",
+  "etestUrl": "https://mnthienlong-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": null,
+  "themeMatch": null,
+  "startedAt": "2026-07-28T04:38:56Z",
+  "finishedAt": "2026-07-28T04:42:04Z",
+  "status": "FAIL",
+  "failedSteps": ["01_login", "08_etest_exams"],
+  "note": "Site https://mnthienlong.langson.edu.vn/ trả về HTTP 502 Bad Gateway THẬT tại thời điểm test (đã xác nhận độc lập bằng curl ngoài trình duyệt, không phải lỗi công cụ Playwright/MCP: 'HTTP/1.1 502 Bad Gateway', 'Server: Caddy'). CẬP NHẬT: ngay sau đó phát hiện TOÀN BỘ domain langson.edu.vn (kể cả mnthienthuat/mnquangtrung vừa test PASS trước đó) đều tạm thời trả 502 trong khoảng ~3 phút (04:41-04:44 UTC), sau đó tự phục hồi về 200 bình thường -> đây là một đợt gián đoạn hạ tầng dùng chung trên toàn nền tảng (không phải lỗi riêng của site mnthienlong), trùng đúng lúc test tenant này nên bị ghi nhận FAIL. Kết quả FAIL vẫn được giữ nguyên vì phản ánh đúng thực tế đo được tại thời điểm đó; khuyến nghị QA review lại thủ công 1 lần để xác nhận site hiện đã ổn định.",
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "FAIL",
+      "url": "https://mnthienlong.langson.edu.vn/",
+      "message": "Không load được trang chủ: HTTP 502 Bad Gateway (net::ERR_HTTP_RESPONSE_CODE_FAILURE trong browser; xác nhận độc lập bằng curl ngoài browser cũng trả 502, Server: Caddy). Đã thử lại nhiều lần (>5 lần, có dọn browser profile giữa các lần) trong khoảng ~3 phút, luôn trả 502 -> site thật sự đang down, không phải lỗi tool."
+    },
+    { "id": "01b_admin_menu_check", "name": "Check đủ menu admin", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL." },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL." },
+    { "id": "03_public_menu_crawl", "name": "Crawl menu công khai", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL - không có trang để crawl (site down)." },
+    { "id": "04_footer_links", "name": "Crawl chân trang", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL." },
+    { "id": "05_theme_check", "name": "Xác định theme", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL - không load được body class." },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL." },
+    { "id": "07_theme_specific_check", "name": "Check riêng theo theme MN", "status": "SKIPPED", "message": "Bỏ qua vì Step 01 (Login) FAIL." },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "url": "https://mnthienlong-etest.langson.edu.vn/admin/exams",
+      "message": "Thử độc lập theo đúng rule (vẫn chạy dù Step 01 FAIL). Không có session đăng nhập (vì portal chính đang down nên chưa từng login được) -> bị redirect sang trang đăng nhập auth.qchub.vn thay vì trang quản lý đề thi. FAIL do chưa auth, đúng như dự kiến trong spec."
+    }
+  ]
+}

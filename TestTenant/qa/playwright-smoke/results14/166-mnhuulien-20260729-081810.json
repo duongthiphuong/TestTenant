@@ -1,0 +1,29 @@
+{
+  "stt": 166,
+  "baseUrl": "https://mnhuulien.langson.edu.vn/",
+  "etestUrl": "https://mnhuulien-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-29T08:15:29Z",
+  "finishedAt": "2026-07-29T08:18:10Z",
+  "status": "FAIL",
+  "failedSteps": ["01_login", "01b_admin_menu_check", "03_crawl_public_menu", "04_footer"],
+  "adminMenuItems": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Vai trò","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Tin thư","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê","Gói thuê dịch vụ","Tổng quan","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "FAIL", "durationMs": 5000, "url": "https://mnhuulien.langson.edu.vn/", "message": "Login submit click's internal wait for scheduled navigation (auth.qchub.vn authorize redirect chain -> back to home) exceeded 5000ms. Per Hard Rule 2 (no retry) recorded as FAIL. Diagnostic: navigation did complete moments later -- confirmed logged in (button.etp-topbar__user-trigger present, no login icon, body class mamnon-body--home) -- session was used to continue testing steps 01b-08 since auth was in fact established, but the login step itself is flagged FAIL for exceeding the timeout budget (real UX concern: slow SSO round-trip)." },
+    { "id": "01b_admin_menu_check", "name": "Mở trang quản trị, check đủ menu", "status": "FAIL", "durationMs": 2500, "url": "https://mnhuulien.langson.edu.vn/Admin",
+      "message": "64 sidebar links read. Same repeated missing pattern as other sites in this batch.",
+      "missingMenuItems": ["Đơn vị", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Quản lý tài khoản > Vai trò (Admin/Roles/Index)", "Cộng đồng > các mục con của Quản lý bình luận/Tin thư"]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create field check", "status": "PASS", "durationMs": 2500, "url": "https://mnhuulien.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create", "message": "All fields present. TinTuc list 0 rows -> workflow-dropdown check SKIPPED. Combobox options OK." },
+    { "id": "03_crawl_public_menu", "name": "Crawl menu công khai", "status": "FAIL", "durationMs": 5000, "url": "https://mnhuulien.langson.edu.vn/", "message": "First crawl pass: 2/14 internal nav links exceeded 5000ms fetch timeout (exact URLs not captured per-link in that pass, only aggregate count). Immediate re-check moments later showed 14/14 pass -- strongly suggests transient network/cold-connection jitter rather than a real broken page, but per Hard Rule 2 (no retry, official first-pass result stands) step is recorded FAIL. No external links found." },
+    { "id": "04_footer", "name": "Chân trang", "status": "FAIL", "durationMs": 3000, "url": "https://mnhuulien.langson.edu.vn/", "message": "First crawl pass: 1/4 footer links exceeded 5000ms fetch timeout (exact URL not captured, likely overlaps with the same nav link since footer is a subset of nav). Immediate re-check showed 4/4 pass. Recorded FAIL per Hard Rule 2 official-first-pass policy." },
+    { "id": "05_theme", "name": "Xác định theme", "status": "PASS", "durationMs": 100, "url": "https://mnhuulien.langson.edu.vn/", "message": "body class contains 'mamnon' -> matches MN." },
+    { "id": "06_crawl_admin_menu", "name": "Crawl menu Admin", "status": "PASS", "durationMs": 4500, "url": "https://mnhuulien.langson.edu.vn/Admin", "message": "25/25 top-level admin links checked, all HTTP 200. Hướng dẫn sử dụng loads OK." },
+    { "id": "07_theme_specific", "name": "Check riêng theo theme", "status": "PASS", "durationMs": 50, "url": "https://mnhuulien.langson.edu.vn/Admin", "message": "MN theme, no 'Tạo thời khóa biểu' in admin menu." },
+    { "id": "08_etest", "name": "Etest exams", "status": "PASS", "durationMs": 4500, "url": "https://mnhuulien-etest.langson.edu.vn/admin/exams", "message": "All required elements present." }
+  ]
+}

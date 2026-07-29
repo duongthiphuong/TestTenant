@@ -1,0 +1,194 @@
+{
+  "baseUrl": "https://mnquyhoaph1.langson.edu.vn/",
+  "etestUrl": "https://mnquyhoaph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T04:22:55Z",
+  "finishedAt": "2026-07-28T04:26:00Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu"],
+  "adminMenuItems": [
+    "Thống kê", "Tổng quan", "Theo loại bài", "Theo tác giả", "Theo lượt xem chi tiết", "Thống kê đăng nhập",
+    "Quản lý tài khoản", "Người dùng",
+    "Quản lí bài viết", "Hỏi đáp", "Nhân sự", "Tin tức", "Văn bản pháp quy", "Tài liệu", "Video clip", "Thư viện ảnh", "Đề tài khoa học", "Lịch làm việc", "Infographic", "Câu hỏi thường gặp",
+    "Quản lý Khai báo", "Khai báo", "Thăm dò ý kiến", "Slide ảnh",
+    "Cộng đồng", "Quản lý bình luận", "Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Tin thư", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail",
+    "Cấu hình hệ thống", "Cấu hình nâng cao", "Thông tin cơ quan", "Cấu hình giao diện", "Thư viện tài nguyên", "Danh sách trang (2)",
+    "Cấu hình menu", "Danh mục", "Chuyên mục", "Từ khóa", "Tác giả - Nguồn", "Người ký", "Lĩnh vực", "Cơ quan ban hành", "Loại văn bản", "Loại đề tài", "Lĩnh vực nghiên cứu",
+    "Log",
+    "Nhuận bút", "Vai trò", "Hệ số & Đơn giá", "Cộng tác viên", "Bài trả nhuận bút", "Thống kê",
+    "Gói thuê dịch vụ", "Tổng quan", "Quản lý dung lượng tệp tin",
+    "Quy trình biên tập", "Quản lý đồng bộ",
+    "Hướng dẫn sử dụng"
+  ],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 9000,
+      "url": "https://mnquyhoaph1.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn, về đúng trang chủ, có button.etp-topbar__user-trigger (aria-label 'Tai khoan quantri'), không còn a.btn-login-icon, không error."
+    },
+    {
+      "id": "01b_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu",
+      "status": "FAIL",
+      "durationMs": 3000,
+      "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/Overview",
+      "message": "Đọc toàn bộ sidebar qua aside a[href]. Menu gần đầy đủ (cùng pattern nhẹ với mnthaibinhph1/mnhoathamph1). Thiếu 4 mục so với baseline: 'Đơn vị' và cả nhóm 'Ngân hàng đề thi & câu hỏi' (2 mục con), dù trang etest vẫn truy cập được trực tiếp ở step 08.",
+      "missingMenuItems": [
+        "Đơn vị",
+        "Ngân hàng đề thi & câu hỏi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"
+      ],
+      "extraMenuItems": [
+        "Danh sách bình luận (0)",
+        "Hạn chế / chặn email (0)",
+        "Người nhận",
+        "Mẫu tin",
+        "Chiến dịch",
+        "Địa chỉ Mail"
+      ],
+      "adminMenuItemsFull": [
+        "Thống kê", "Tổng quan", "Theo loại bài", "Theo tác giả", "Theo lượt xem chi tiết", "Thống kê đăng nhập",
+        "Quản lý tài khoản", "Người dùng",
+        "Quản lí bài viết", "Hỏi đáp", "Nhân sự", "Tin tức", "Văn bản pháp quy", "Tài liệu", "Video clip", "Thư viện ảnh", "Đề tài khoa học", "Lịch làm việc", "Infographic", "Câu hỏi thường gặp",
+        "Quản lý Khai báo", "Khai báo", "Thăm dò ý kiến", "Slide ảnh",
+        "Cộng đồng", "Quản lý bình luận", "Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Tin thư", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail",
+        "Cấu hình hệ thống", "Cấu hình nâng cao", "Thông tin cơ quan", "Cấu hình giao diện", "Thư viện tài nguyên", "Danh sách trang (2)",
+        "Cấu hình menu", "Danh mục", "Chuyên mục", "Từ khóa", "Tác giả - Nguồn", "Người ký", "Lĩnh vực", "Cơ quan ban hành", "Loại văn bản", "Loại đề tài", "Lĩnh vực nghiên cứu",
+        "Log",
+        "Nhuận bút", "Vai trò", "Hệ số & Đơn giá", "Cộng tác viên", "Bài trả nhuận bút", "Thống kê",
+        "Gói thuê dịch vụ", "Tổng quan", "Quản lý dung lượng tệp tin",
+        "Quy trình biên tập", "Quản lý đồng bộ",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 1500,
+      "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Tất cả field nhóm 'Thông tin bài viết' hiển thị đủ. Nút 'Tạo tin' hiển thị đúng. Danh sách tin tức RỖNG nên 'Gửi biên tập'/'Gửi xuất bản' = SKIPPED. Combobox 'Trạng thái biên tập' có đủ 'Đang biên tập' và 'Xuất bản'. Không điền/submit/tạo tin thật. (Lưu ý: trong quá trình test tenant này, browser bị crash 2 lần giữa chừng — đã khôi phục lại đúng session đã login, không mất tiến độ, không ảnh hưởng kết quả các step.)"
+    },
+    {
+      "id": "03_public_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 3000,
+      "url": "https://mnquyhoaph1.langson.edu.vn/",
+      "message": "16/16 internal link PASS, không 404/500. 0 external link tìm thấy trên trang chủ.",
+      "checkedLinks": [
+        { "url": "https://mnquyhoaph1.langson.edu.vn/", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/ChangePassword", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/gioi-thieu", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tin-tuc-su-kien", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tin-tuc-su-kien/thong-bao", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/de-tai-khoa-hoc-categories", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tin-tuc-su-kien/ky-nang-song", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/gallery-categories", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/video-clip-categories", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tai-lieu", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/infographic-categories", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/hoi-dap", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "PASS", "message": "OK" }
+      ],
+      "externalLinks": []
+    },
+    {
+      "id": "04_footer_crawl",
+      "name": "Chân trang",
+      "status": "PASS",
+      "durationMs": 500,
+      "url": "https://mnquyhoaph1.langson.edu.vn/",
+      "message": "4/4 link chân trang PASS (cùng URL đã xác nhận PASS ở step 03): gioi-thieu, tin-tuc-su-kien, hoi-dap, chuyen-muc-nhan-su/doi-ngu-giao-vien.",
+      "checkedLinks": [
+        { "url": "https://mnquyhoaph1.langson.edu.vn/gioi-thieu", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/tin-tuc-su-kien", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/hoi-dap", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "PASS", "message": "OK" }
+      ]
+    },
+    {
+      "id": "05_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 100,
+      "url": "https://mnquyhoaph1.langson.edu.vn/",
+      "message": "detectedTheme='mamnon-body mamnon-body--home' chứa 'mamnon', expectedTheme=MN -> themeMatch=true."
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin",
+      "status": "PASS",
+      "durationMs": 4000,
+      "url": "https://mnquyhoaph1.langson.edu.vn/Admin",
+      "message": "Tổng cộng 50 link admin tìm được ('Cấu hình giao diện' cố ý loại trừ). Đã crawl 25/50 (truncated=true, ưu tiên menu cấp 1 trước và luôn giữ 'Hướng dẫn sử dụng'). Tất cả 25 link mở PASS, không 404/500. 'Hướng dẫn sử dụng' mở OK. 'Cấu hình nâng cao' chỉ là group header, chứa 'Thư viện tài nguyên' (không nằm trong 25 link crawl đợt này nhưng không có dấu hiệu lỗi).",
+      "checkedLinks": [
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/Overview", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ByContentType", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ByAuthor", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ViewDetail", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/LoginStats", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/Users/Index", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/HoiDap", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/NhanSu", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/Document", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/Download", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/VideoClip", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/Gallery", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/SangKien", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/LichLamViec", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/Infographic", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/FAQ", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/KhaiBao", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/ThamDoYKien", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/SlideShow", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/BinhLuan", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/EducationTrainingPortal/BinhLuan/ChanEmail", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/Portal.TinThu/Subscribers", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/Admin/Portal.TinThu/Templates", "status": "PASS", "message": "OK" },
+        { "url": "https://mnquyhoaph1.langson.edu.vn/huong-dan-link", "status": "PASS", "message": "OK, không trắng trang" }
+      ],
+      "adminMenuItemsFull": [
+        "Thống kê", "Tổng quan", "Theo loại bài", "Theo tác giả", "Theo lượt xem chi tiết", "Thống kê đăng nhập",
+        "Quản lý tài khoản", "Người dùng",
+        "Quản lí bài viết", "Hỏi đáp", "Nhân sự", "Tin tức", "Văn bản pháp quy", "Tài liệu", "Video clip", "Thư viện ảnh", "Đề tài khoa học", "Lịch làm việc", "Infographic", "Câu hỏi thường gặp",
+        "Quản lý Khai báo", "Khai báo", "Thăm dò ý kiến", "Slide ảnh",
+        "Cộng đồng", "Quản lý bình luận", "Tin thư",
+        "Cấu hình hệ thống", "Cấu hình nâng cao", "Thông tin cơ quan", "Cấu hình giao diện", "Thư viện tài nguyên", "Danh sách trang (2)",
+        "Cấu hình menu", "Danh mục", "Chuyên mục", "Từ khóa", "Tác giả - Nguồn", "Người ký", "Lĩnh vực", "Cơ quan ban hành", "Loại văn bản", "Loại đề tài", "Lĩnh vực nghiên cứu",
+        "Log",
+        "Nhuận bút", "Vai trò", "Hệ số & Đơn giá", "Cộng tác viên", "Bài trả nhuận bút", "Thống kê",
+        "Gói thuê dịch vụ", "Tổng quan", "Quản lý dung lượng tệp tin",
+        "Quy trình biên tập", "Quản lý đồng bộ",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "07_theme_specific_check",
+      "name": "Check riêng theo theme (MN)",
+      "status": "PASS",
+      "durationMs": 100,
+      "url": "https://mnquyhoaph1.langson.edu.vn/Admin",
+      "message": "Theme MN, menu admin không chứa text 'Tạo thời khóa biểu'."
+    },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 2000,
+      "url": "https://mnquyhoaph1-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', có text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', text username 'quantri' hiển thị. Không error."
+    }
+  ]
+}

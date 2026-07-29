@@ -1,0 +1,35 @@
+{
+  "baseUrl": "https://mntanhoaph1.langson.edu.vn/",
+  "etestUrl": "https://mntanhoaph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T04:49:00Z",
+  "finishedAt": "2026-07-28T04:53:25Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_check"],
+  "note": "Khác với 3 tenant trước (mnthienthuat, mnquangtrung, mntanhoa), tenant này có menu admin ĐẦY ĐỦ HƠN NHIỀU (có Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống đầy đủ, Log, Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ) - chỉ thiếu 'Đơn vị' và 'Ngân hàng đề thi & câu hỏi'. Điều này xác nhận baseline trong prompt là khả thi/đạt được thật, và các tenant trước bị thiếu module là vấn đề thật của riêng các tenant đó (không phải lỗi baseline).",
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "message": "Login thành công (redo lần 2 do session bị mất giữa chừng vì MCP browser restart), về đúng trang chủ, user-trigger hiển thị." },
+    {
+      "id": "01b_admin_menu_check", "name": "Check đủ menu admin theo baseline", "status": "FAIL",
+      "message": "Chỉ thiếu 2 nhóm: 'Đơn vị' và 'Ngân hàng đề thi & câu hỏi' (kèm 2 mục con). Tất cả các nhóm khác trong baseline đều PRESENT đầy đủ, kể cả các nhóm mà tenant khác cùng batch bị thiếu (Quản lý tài khoản, Cấu hình hệ thống, Log, Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ, Cộng đồng).",
+      "missingMenuItems": [
+        "Đơn vị",
+        "Ngân hàng đề thi & câu hỏi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"
+      ],
+      "extraMenuItems": ["Cộng đồng > Tin thư > Địa chỉ Mail (mục con không có trong baseline, không FAIL)"],
+      "adminMenuItemsFull": ["Thống kê > Tổng quan","Thống kê > Theo loại bài","Thống kê > Theo tác giả","Thống kê > Theo lượt xem chi tiết","Thống kê > Thống kê đăng nhập","Quản lý tài khoản > Người dùng","Quản lí bài viết > Hỏi đáp","Quản lí bài viết > Nhân sự","Quản lí bài viết > Tin tức","Quản lí bài viết > Văn bản pháp quy","Quản lí bài viết > Tài liệu","Quản lí bài viết > Video clip","Quản lí bài viết > Thư viện ảnh","Quản lí bài viết > Đề tài khoa học","Quản lí bài viết > Lịch làm việc","Quản lí bài viết > Infographic","Quản lí bài viết > Câu hỏi thường gặp","Quản lý Khai báo > Khai báo","Quản lý Khai báo > Thăm dò ý kiến","Quản lý Khai báo > Slide ảnh","Cộng đồng > Quản lý bình luận > Danh sách bình luận","Cộng đồng > Quản lý bình luận > Hạn chế/chặn email","Cộng đồng > Tin thư > Người nhận","Cộng đồng > Tin thư > Mẫu tin","Cộng đồng > Tin thư > Chiến dịch","Cộng đồng > Tin thư > Địa chỉ Mail","Cấu hình hệ thống > Cấu hình nâng cao > Thông tin cơ quan","Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện","Cấu hình hệ thống > Cấu hình nâng cao > Thư viện tài nguyên","Cấu hình hệ thống > Cấu hình nâng cao > Danh sách trang","Cấu hình hệ thống > Cấu hình menu","Cấu hình hệ thống > Danh mục > Chuyên mục","Cấu hình hệ thống > Danh mục > Từ khóa","Cấu hình hệ thống > Danh mục > Tác giả - Nguồn","Cấu hình hệ thống > Danh mục > Người ký","Cấu hình hệ thống > Danh mục > Lĩnh vực","Cấu hình hệ thống > Danh mục > Cơ quan ban hành","Cấu hình hệ thống > Danh mục > Loại văn bản","Cấu hình hệ thống > Danh mục > Loại đề tài","Cấu hình hệ thống > Danh mục > Lĩnh vực nghiên cứu","Log","Nhuận bút > Vai trò","Nhuận bút > Hệ số & Đơn giá","Nhuận bút > Cộng tác viên","Nhuận bút > Bài trả nhuận bút","Nhuận bút > Thống kê","Gói thuê dịch vụ > Tổng quan","Gói thuê dịch vụ > Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "Đầy đủ field. 0 tin -> Gửi biên tập/Gửi xuất bản SKIPPED hợp lệ. Combobox trạng thái đủ option." },
+    { "id": "03_public_menu_crawl", "name": "Crawl menu công khai", "status": "PASS", "message": "16 link nội bộ PASS, 0 external." },
+    { "id": "04_footer_links", "name": "Crawl chân trang", "status": "PASS", "message": "4 link chân trang PASS." },
+    { "id": "05_theme_check", "name": "Xác định theme", "status": "PASS", "message": "mamnon khớp MN." },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "PASS", "message": "Menu admin nhiều hơn 25 link thật -> crawl 25 link đầu tiên (ưu tiên nhóm trên), tất cả PASS, không 404/500. truncated=true (còn Cấu hình hệ thống/Nhuận bút/Gói thuê dịch vụ/Quy trình biên tập/Quản lý đồng bộ/Hướng dẫn sử dụng chưa kịp check goto do đã đạt CRAWL_MAX_LINKS=25)." },
+    { "id": "07_theme_specific_check", "name": "Check riêng theo theme MN", "status": "PASS", "message": "Không có 'Tạo thời khóa biểu'." },
+    { "id": "08_etest_exams", "name": "Etest exams", "status": "PASS", "message": "Đủ title, Danh sách đề thi, ant-table, search input, nút Tạo đề thi, text quantri." }
+  ]
+}

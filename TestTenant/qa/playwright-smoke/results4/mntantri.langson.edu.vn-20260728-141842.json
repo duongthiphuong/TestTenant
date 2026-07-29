@@ -1,0 +1,90 @@
+{
+  "baseUrl": "https://mntantri.langson.edu.vn/",
+  "etestUrl": "https://mntantri-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T14:14:03+07:00",
+  "finishedAt": "2026-07-28T14:18:33+07:00",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_check"],
+  "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Gói thuê dịch vụ","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 5000,
+      "url": "https://mntantri.langson.edu.vn/",
+      "message": "GHI CHÚ HẠ TẦNG: gặp lỗi HTTP 431 (Request Header Fields Too Large) LẶP LẠI 3 lần khi submit login. Điều tra bằng browser_run_code_unsafe -> context.cookies() cho thấy 216 cookies tích lũy trên toàn browser profile (từ ~10 lần đăng nhập các tenant trước, nghi cookie correlation/nonce của OpenIdConnect trên auth.qchub.vn không được dọn hết qua các lần). Đã context.clearCookies() (xoá sạch, còn 0 cookie) rồi chạy lại login từ đầu -> thành công ngay, đủ assertion post-login. Khuyến nghị: nếu chạy batch lớn hơn (>10-15 tenant liên tiếp) nên chủ động clearCookies() định kỳ để tránh lỗi 431 tái diễn."
+    },
+    {
+      "id": "01b_admin_menu_check",
+      "name": "Check đủ menu admin theo baseline",
+      "status": "FAIL",
+      "durationMs": 700,
+      "url": "https://mntantri.langson.edu.vn/Admin",
+      "message": "Menu admin thiếu 4/50 mục baseline: 'Cấu hình giao diện', 'Đơn vị', 'Ngân hàng đề thi', 'Ngân hàng câu hỏi'.",
+      "missingMenuItems": ["Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện", "(root) > Đơn vị", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch"],
+      "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Gói thuê dịch vụ","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create - check field hiển thị",
+      "status": "PASS",
+      "durationMs": 700,
+      "url": "https://mntantri.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Toàn bộ field đầy đủ, nút 'Tạo tin' đúng, combobox đủ option. Danh sách tin RỖNG -> workflow dropdown SKIPPED."
+    },
+    {
+      "id": "03_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 900,
+      "url": "https://mntantri.langson.edu.vn/",
+      "message": "16/16 link nội bộ PASS, không external link."
+    },
+    {
+      "id": "04_footer_crawl",
+      "name": "Crawl chân trang",
+      "status": "PASS",
+      "durationMs": 400,
+      "url": "https://mntantri.langson.edu.vn/",
+      "message": "4/4 link footer PASS."
+    },
+    {
+      "id": "05_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 50,
+      "url": "https://mntantri.langson.edu.vn/",
+      "message": "body class = 'mamnon-body mamnon-body--home' -> mamnon match MN."
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin (404/500 check)",
+      "status": "PASS",
+      "durationMs": 2000,
+      "url": "https://mntantri.langson.edu.vn/Admin",
+      "message": "Tổng 49 link, kiểm tra 25 đầu (truncated) - toàn bộ PASS."
+    },
+    {
+      "id": "07_theme_specific_check",
+      "name": "Check riêng theo theme MN",
+      "status": "PASS",
+      "durationMs": 30,
+      "url": "https://mntantri.langson.edu.vn/Admin",
+      "message": "Không có 'Tạo thời khóa biểu'."
+    },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 2000,
+      "url": "https://mntantri-etest.langson.edu.vn/admin/exams",
+      "message": "Đợi SPA load ~1.5s, đủ text/table/nút/username."
+    }
+  ]
+}

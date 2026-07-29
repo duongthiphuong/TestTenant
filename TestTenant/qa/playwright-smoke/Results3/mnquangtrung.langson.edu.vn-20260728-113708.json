@@ -1,0 +1,58 @@
+{
+  "baseUrl": "https://mnquangtrung.langson.edu.vn/",
+  "etestUrl": "https://mnquangtrung-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T04:35:35Z",
+  "finishedAt": "2026-07-28T04:37:00Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_check"],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "message": "Login thành công, về đúng trang chủ, user-trigger hiển thị, hết link đăng nhập." },
+    {
+      "id": "01b_admin_menu_check",
+      "name": "Check đủ menu admin theo baseline",
+      "status": "FAIL",
+      "url": "https://mnquangtrung.langson.edu.vn/Admin",
+      "message": "Cùng pattern thiếu menu như mnthienthuat (hệ thống/tài khoản này có vẻ không được cấp các module này).",
+      "missingMenuItems": [
+        "Quản lý tài khoản", "Quản lý tài khoản > Người dùng",
+        "Quản lí bài viết > Hỏi đáp", "Quản lí bài viết > Lịch làm việc",
+        "Cấu hình hệ thống",
+        "Cấu hình hệ thống > Cấu hình nâng cao > Thông tin cơ quan",
+        "Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện",
+        "Cấu hình hệ thống > Cấu hình nâng cao > Danh sách trang",
+        "Cấu hình hệ thống > Cấu hình menu",
+        "Cấu hình hệ thống > Danh mục",
+        "Cấu hình hệ thống > Danh mục > Chuyên mục", "Cấu hình hệ thống > Danh mục > Từ khóa",
+        "Cấu hình hệ thống > Danh mục > Tác giả - Nguồn", "Cấu hình hệ thống > Danh mục > Người ký",
+        "Cấu hình hệ thống > Danh mục > Lĩnh vực", "Cấu hình hệ thống > Danh mục > Cơ quan ban hành",
+        "Cấu hình hệ thống > Danh mục > Loại văn bản", "Cấu hình hệ thống > Danh mục > Loại đề tài",
+        "Cấu hình hệ thống > Danh mục > Lĩnh vực nghiên cứu",
+        "Log",
+        "Gói thuê dịch vụ", "Gói thuê dịch vụ > Tổng quan", "Gói thuê dịch vụ > Quản lý dung lượng tệp tin",
+        "Quy trình biên tập", "Quản lý đồng bộ", "Đơn vị",
+        "Ngân hàng đề thi & câu hỏi", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"
+      ],
+      "extraMenuItems": ["Lịch sử hoạt động (top-level, có thể là biến thể 'Log')"],
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan","Thống kê > Theo loại bài","Thống kê > Theo tác giả","Thống kê > Theo lượt xem chi tiết","Thống kê > Thống kê đăng nhập",
+        "Quản lí bài viết > Nhân sự","Quản lí bài viết > Tin tức","Quản lí bài viết > Văn bản pháp quy","Quản lí bài viết > Tài liệu","Quản lí bài viết > Video clip","Quản lí bài viết > Thư viện ảnh","Quản lí bài viết > Đề tài khoa học","Quản lí bài viết > Infographic","Quản lí bài viết > Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo","Quản lý Khai báo > Thăm dò ý kiến","Quản lý Khai báo > Slide ảnh",
+        "Cấu hình nâng cao > Thư viện tài nguyên",
+        "Lịch sử hoạt động",
+        "Nhuận bút > Vai trò","Nhuận bút > Hệ số & Đơn giá","Nhuận bút > Cộng tác viên","Nhuận bút > Bài trả nhuận bút","Nhuận bút > Thống kê",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "Toàn bộ field hiển thị đúng. Danh sách TinTuc 0 tin -> Gửi biên tập/Gửi xuất bản SKIPPED hợp lệ. Combobox trạng thái có đủ option. Không điền/không submit." },
+    { "id": "03_public_menu_crawl", "name": "Crawl menu công khai", "status": "PASS", "message": "16 link nội bộ, tất cả PASS. 0 external link." },
+    { "id": "04_footer_links", "name": "Crawl chân trang", "status": "PASS", "message": "4 link chân trang, đều PASS (trùng tập Step 03)." },
+    { "id": "05_theme_check", "name": "Xác định theme", "status": "PASS", "message": "detectedTheme=mamnon khớp expectedTheme=MN." },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "PASS", "message": "25/25 link admin PASS, không 404/500." },
+    { "id": "07_theme_specific_check", "name": "Check riêng theo theme MN", "status": "PASS", "message": "Không có 'Tạo thời khóa biểu' trong menu admin." },
+    { "id": "08_etest_exams", "name": "Etest exams", "status": "PASS", "url": "https://mnquangtrung-etest.langson.edu.vn/admin/exams", "message": "Đủ title, Danh sách đề thi, ant-table, search input, nút Tạo đề thi, text quantri. Không lỗi." }
+  ]
+}

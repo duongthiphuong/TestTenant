@@ -1,0 +1,90 @@
+{
+  "stt": 102,
+  "baseUrl": "https://mnhuukhanh.langson.edu.vn/",
+  "etestUrl": "https://mnhuukhanh-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-29T03:05:06Z",
+  "finishedAt": "2026-07-29T03:07:39Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu"],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 3200,
+      "url": "https://mnhuukhanh.langson.edu.vn/",
+      "message": "Login qua auth.qchub.vn thành công, về home, có user-trigger, không còn login icon."
+    },
+    {
+      "id": "01b_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu",
+      "status": "FAIL",
+      "durationMs": 1400,
+      "url": "https://mnhuukhanh.langson.edu.vn/Admin",
+      "message": "Menu admin thiếu 2 mục so với baseline: 'Đơn vị' (top-level) và toàn bộ nhóm 'Ngân hàng đề thi & câu hỏi' (Ngân hàng đề thi, Ngân hàng câu hỏi). Giống hệt pattern đã thấy ở STT101.",
+      "missingMenuItems": ["Đơn vị", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Cộng đồng > Quản lý bình luận > Danh sách bình luận (0)", "Cộng đồng > Quản lý bình luận > Hạn chế / chặn email (0)", "Cộng đồng > Tin thư > Người nhận", "Cộng đồng > Tin thư > Mẫu tin", "Cộng đồng > Tin thư > Chiến dịch", "Cộng đồng > Tin thư > Địa chỉ Mail"],
+      "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê","Gói thuê dịch vụ","Tổng quan","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create - check field hiển thị",
+      "status": "PASS",
+      "durationMs": 2100,
+      "url": "https://mnhuukhanh.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Tất cả field nhóm 'Thông tin bài viết' hiển thị đủ. Nút 'Tạo tin' hiển thị đúng. Combobox 'Trạng thái biên tập' có đủ option. Danh sách tin tức trống (0 tin) nên 'Gửi biên tập'/'Gửi xuất bản' SKIPPED."
+    },
+    {
+      "id": "03_crawl_menu_congkhai",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 2500,
+      "url": "https://mnhuukhanh.langson.edu.vn/",
+      "message": "14/14 link nội bộ PASS, không có external link."
+    },
+    {
+      "id": "04_footer",
+      "name": "Crawl chân trang",
+      "status": "PASS",
+      "durationMs": 800,
+      "url": "https://mnhuukhanh.langson.edu.vn/",
+      "message": "4/4 link chân trang PASS."
+    },
+    {
+      "id": "05_theme",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 100,
+      "url": "https://mnhuukhanh.langson.edu.vn/",
+      "message": "detectedTheme=mamnon, expectedTheme=MN, themeMatch=true."
+    },
+    {
+      "id": "06_crawl_admin_menu",
+      "name": "Crawl menu Admin",
+      "status": "PASS",
+      "durationMs": 4200,
+      "url": "https://mnhuukhanh.langson.edu.vn/Admin",
+      "message": "25/25 (cap) mục admin PASS, tổng số link admin thật = 50 (truncated). Hướng dẫn sử dụng và Cấu hình nâng cao (proxy Thư viện tài nguyên) đều mở được."
+    },
+    {
+      "id": "07_theme_specific",
+      "name": "Check riêng theo theme",
+      "status": "PASS",
+      "durationMs": 50,
+      "url": "https://mnhuukhanh.langson.edu.vn/Admin",
+      "message": "Menu admin không chứa 'Tạo thời khóa biểu'."
+    },
+    {
+      "id": "08_etest",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 900,
+      "url": "https://mnhuukhanh-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', đủ text/selector yêu cầu, username hiển thị, không lỗi."
+    }
+  ]
+}
