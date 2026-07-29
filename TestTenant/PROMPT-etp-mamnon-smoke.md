@@ -11,27 +11,27 @@ Bạn là agent chạy smoke test portal ETP theme Mầm non bằng MCP Playwrig
 
 ## INPUT (điền trước khi chạy)
 
-BASE_URLS:   # mỗi site 1 dòng, định dạng: <STT> | <base_url> | <CAP_HOC>
-             # STT lấy từ cột "STT" trong Tenant.xlsx — BẮT BUỘC điền, dùng để đánh số đầu tên file JSON + gắn nhãn tenant trong BATCH REPORT (xem mục RESULT FILE / BATCH REPORT bên dưới)
+BASE_URLS:   # mỗi site 1 dòng, định dạng: <base_url> | <CAP_HOC>
              # CAP_HOC lấy từ cột "Cấp học" trong Tenant.xlsx (vd MN, TH, THCS...) — dùng để check theme
-             # Danh sách dưới đây = STT 101→111 trong Tenant.xlsx (cột "Link Portal mới")
-- 101 | https://mn19thang10ph1.langson.edu.vn/ | MN
-- 102 | https://mnhuukhanh.langson.edu.vn/ | MN
-- 103 | https://mndongbuc.langson.edu.vn/ | MN
-- 104 | https://mnkhanhxuan.langson.edu.vn/ | MN
-- 105 | https://mn1910.langson.edu.vn/ | MN
-- 106 | https://mntumich.langson.edu.vn/ | MN
-- 107 | https://mnyenkhoai.langson.edu.vn/ | MN
-- 108 | https://mnnaduong.langson.edu.vn/ | MN
-- 109 | https://mnmonaduong.langson.edu.vn/ | MN
-- 110 | https://mndongquan.langson.edu.vn/ | MN
-- 111 | https://mntudoan1.langson.edu.vn/ | MN
+             # Danh sách dưới đây = STT 35 (bù lại 1 site bị bỏ sót ở batch 25-34 trước) + STT 47→57 trong Tenant.xlsx (cột "Link Portal mới")
+- https://mnyenlo.langson.edu.vn/ | MN
+- https://mnvulang1ph1.langson.edu.vn/ | MN
+- https://mnvulang2ph1.langson.edu.vn/ | MN
+- https://mnvulang2.langson.edu.vn/ | MN
+- https://mnnhathoa.langson.edu.vn/ | MN
+- https://mnnhattien.langson.edu.vn/ | MN
+- https://mnnhathoaph1.langson.edu.vn/ | MN
+- https://mnvule.langson.edu.vn/ | MN
+- https://mnvusonph1.langson.edu.vn/ | MN
+- https://mnvuson.langson.edu.vn/ | MN
+- https://mntantri.langson.edu.vn/ | MN
+- https://mndongyph1.langson.edu.vn/ | MN
 
 USERNAME: quantri
 PASSWORD: QcB5iE@286
 
 SELECTOR_FILE: qa/playwright-smoke/selectors.etp-mamnon.json
-RESULT_DIR: qa/playwright-smoke/results9
+RESULT_DIR: qa/playwright-smoke/Results4
 
 CRAWL_MAX_LINKS: 25   # số link tối đa được viếng cho MỖI loại crawl (menu công khai, chân trang, menu admin) trên MỖI site
 
@@ -141,10 +141,6 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
   - Quản lý dung lượng tệp tin
 - Quy trình biên tập
 - Quản lý đồng bộ
-- Đơn vị
-- Ngân hàng đề thi & câu hỏi
-  - Ngân hàng đề thi
-  - Ngân hàng câu hỏi
 - Hướng dẫn sử dụng
 ```
 
@@ -179,7 +175,7 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
 - **Liên kết ngoài (Bộ GD&ĐT, dịch vụ công, SMAS...):** trong lúc snapshot, lọc thêm các `<a>` có `href` khác domain BASE_URL (external). Chỉ assert `href` không rỗng và là URL hợp lệ (bắt đầu `http`) — theo Hard Rule 9, KHÔNG goto các link này. Ghi vào `externalLinks` của step: url, text hiển thị, `hrefValid: true/false`.
 - Step FAIL nếu có ≥1 internal link fail hoặc ≥1 external link có href rỗng/không hợp lệ.
 
-### Step 04 — Chân trang
+### Step 04 — Chân trangh
 - Từ trang chủ, `browser_snapshot` lấy toàn bộ link trong footer (khu vực chứa `h3.mamnon-footer__site-title` hoặc footer selector tương đương).
 - Cùng logic lọc/giới hạn/goto/ghi kết quả như Step 03 (dùng chung CRAWL_MAX_LINKS riêng cho footer, không cộng chung với Step 03).
 - Step FAIL nếu có ≥1 link chân trang fail (404/500/error).
@@ -211,14 +207,13 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
 
 **Chỉ ghi file JSON cho site FAIL** (`status: "FAIL"`). Site PASS toàn bộ → **không ghi file**, chỉ tính vào số đếm PASS ở bảng tóm tắt cuối cùng.
 
-Với site cần ghi file, ghi vào RESULT_DIR, tên file đánh STT (lấy từ INPUT) ở đầu để dễ đối chiếu với cột STT trong Tenant.xlsx:
+Với site cần ghi file, ghi vào RESULT_DIR:
 
-`{RESULT_DIR}/{stt}-{host}-{yyyyMMdd-HHmmss}.json`
+`qa/playwright-smoke/results/{host}-{yyyyMMdd-HHmmss}.json`
 
-Schema (field `stt` = số STT của site, luôn đặt làm field đầu tiên):
+Schema:
 ```json
 {
-  "stt": 0,
   "baseUrl": "",
   "etestUrl": "",
   "username": "",
@@ -259,9 +254,9 @@ Schema (field `stt` = số STT của site, luôn đặt làm field đầu tiên)
 
 ## BATCH REPORT (bắt buộc — ghi ra file, không chỉ in ra chat)
 
-Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lần chạy, ghi trong chính RESULT_DIR của batch (không dùng chung folder `results/` gốc):
+Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lần chạy:
 
-`{RESULT_DIR}/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
+`qa/playwright-smoke/results/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
 
 **Sau khi chạy xong MỖI tenant** (không phải chỉ ở cuối), ghi đè (overwrite) lại toàn bộ file này với nội dung tổng hợp tính đến thời điểm đó — để nếu batch dài (chạy hàng chục/trăm tenant) mà bị dừng giữa chừng, file vẫn phản ánh đúng tiến độ đã chạy. Nội dung:
 
@@ -277,22 +272,22 @@ Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lầ
 
 ## Chi tiết tenant FAIL
 
-### {host} (STT{stt})
+### {host} ({domain hoặc tên tenant})
 - Step FAIL: `{stepId}` — {tên step ngắn}
   - Actual: {message/lỗi thực tế ghi lại từ step, vd "HTTP 500 - Đã xảy ra lỗi khi xử lý yêu cầu" hoặc "timeout 5s chờ selector X"}
 - Step FAIL: `{stepId2}` — ...
   - Actual: {...}
-- Result file: `{RESULT_DIR}/{stt}-{host}-{timestamp}.json`
+- Result file: `results/{host}-{timestamp}.json`
 
 (Lặp lại 1 khối `###` cho mỗi tenant FAIL. Không thêm mục riêng cho tenant PASS.)
 
 ## Tenant PASS toàn bộ (chỉ liệt kê gọn, không chi tiết)
 
-{host1} (STT{stt1}), {host2} (STT{stt2}), {host3} (STT{stt3}), ...
+{host1}, {host2}, {host3}, ...
 
 ## Tenant SKIPPED (không có site riêng / đã sáp nhập)
 
-{host4} (STT{stt4}), {host5} (STT{stt5}), ...
+{host4}, {host5}, ...
 ```
 
 - Nếu ≥2 tenant FAIL cùng 1 `stepId` với `message` giống/tương tự nhau, được phép thêm 1 mục **"Nhóm lỗi lặp lại"** ngay trên "Chi tiết tenant FAIL", liệt kê các host cùng nhóm + step + lỗi chung — best-effort, không bắt buộc phải phân tích sâu.
@@ -336,3 +331,155 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy 8 step/site (Login → check menu admin → Admin TinTuc → crawl menu công khai → chân trang → xác định theme → crawl menu Admin → check riêng theo theme → etest), đóng browser sau mỗi site.
 5. Các step có `discoverAtRuntime: true` trong selector file sẽ tự dò ở lần chạy đầu và ghi lại selector — kiểm tra `selectors.etp-mamnon.json` sau lần chạy đầu để xác nhận selector dò được hợp lý trước khi chạy loạt lớn.
 6. Xem tiến độ + kết quả tại `qa/playwright-smoke/results/BATCH-REPORT-{timestamp}.md` — file này tự cập nhật sau mỗi tenant, chỉ nêu chi tiết tenant FAIL, tenant PASS chỉ liệt kê gọn 1 dòng. File JSON riêng từng tenant (`results/{host}-{timestamp}.json`) chỉ được tạo cho tenant FAIL.
+
+---
+
+# Phiên bản rút gọn — 9 step (chạy nhanh thủ công qua Cursor)
+
+Bản dưới đây là bản cũ hơn, đầy đủ cả các step trang công khai trước khi login (Home, Giới thiệu, Tin tức - Sự kiện, Thông báo, Hỏi đáp, Nhân sự) mà bản 8-step ở trên đã cố ý bỏ (xem mục **Đối chiếu checklist**). Dùng bản này khi cần check nhanh 1-2 site thủ công qua Cursor (Agent mode, MCP Playwright), không cần tracking STT/batch report như bản chính.
+
+Copy toàn bộ khối dưới đây vào chat Cursor (Agent mode, MCP Playwright đã bật). Thay phần `INPUT` rồi gửi.
+
+---
+
+```text
+Bạn là agent chạy smoke test portal ETP theme Mầm non bằng MCP Playwright.
+
+## INPUT (điền trước khi chạy)
+
+BASE_URLS:   # mỗi site 1 dòng; thêm bao nhiêu cũng được
+- https://mndongdang.langson.edu.vn/
+- https://mnmaipha.langson.edu.vn/
+
+USERNAME: quantri
+PASSWORD: QcB5iE@286
+
+SELECTOR_FILE: qa/playwright-smoke/selectors.etp-mamnon.json
+RESULT_DIR: qa/playwright-smoke/results
+
+## HARD RULES (bắt buộc)
+
+1. Không hỏi lại người dùng. Không xin thêm quyền / allow / run sau lần đầu. Không chờ xác nhận giữa các step. Tự chạy hết theo checklist.
+2. Timeout mỗi lần navigate / chờ selector / chờ redirect = 5000ms. Quá 5s → FAIL step đó ngay.
+3. Fail ở bất kỳ step nào → dừng case đó ngay (không chạy step sau), ghi FAIL cho cả case, chuyển sang BASE_URL tiếp theo (nếu còn).
+4. Sau mỗi case (PASS hoặc FAIL) phải đóng browser (`browser_close`) để xóa session trước case sau.
+5. Empty content hợp lệ (vd. "Chưa có tin tức.", "Chưa có câu hỏi…", "Chưa có hồ sơ nhân sự.", "Không có dữ liệu") = PASS — không coi là lỗi.
+6. **Ngoại lệ — hero slider trống = FAIL:** nếu trang chủ hiện `.etp-slideshow-hero-widget.is-empty` / `.etp-slideshow-hero__empty` hoặc text "Chưa có ảnh hero…" (không có ảnh slide) → FAIL step `01_home` ngay. Phải có ít nhất 1 `img` trong hero widget.
+7. Lỗi trang = text khớp errorPatterns trong SELECTOR_FILE (404, 500, Internal Server, Page not found, Access Denied, …) hoặc selector assertion không thấy trong 5s; hoặc dính `failIfVisible.homeHeroEmpty`.
+8. Không tạo / sửa / xóa dữ liệu nghiệp vụ. Chỉ navigate + login + assert UI.
+9. Không ghi PASSWORD vào file result / selector. Result chỉ ghi username + PASS/FAIL.
+
+## SELECTOR SOURCE
+
+- Đọc SELECTOR_FILE trước khi chạy.
+- Dùng đúng selector / assertion trong file. Không đoán lại từ ảnh.
+- Chỉ ghi đè SELECTOR_FILE nếu selector trong file rõ ràng hỏng trên nhiều site cùng theme; khi đó cập nhật file rồi ghi note trong result.
+- Lần chạy sau: luôn đọc SELECTOR_FILE, không discovery lại từ đầu trừ khi file thiếu step.
+
+## ETEST URL
+
+Từ mỗi BASE_URL suy host etest:
+- `https://{sub}.{domain}/` → `https://{sub}-etest.{domain}/admin/exams`
+- Ví dụ: `https://mndongdang.langson.edu.vn/` → `https://mndongdang-etest.langson.edu.vn/admin/exams`
+
+## WORKFLOW từng BASE_URL
+
+Mở browser mới → chạy tuần tự steps trong SELECTOR_FILE → ghi result → `browser_close`.
+
+### Step 01 — Home
+- goto BASE_URL
+- Assert trong ≤5s: `body.mamnon-body.mamnon-body--home`, hero widget `.etp-slideshow-hero-widget` / `.mamnon-slideshow-hero-widget` **có ảnh** (ít nhất 1 `img` trong hero).
+- **FAIL ngay** nếu thấy: `.etp-slideshow-hero-widget.is-empty`, `.mamnon-slideshow-hero-widget.is-empty`, `.etp-slideshow-hero__empty`, hoặc text "Chưa có ảnh hero — chọn Slide show trong cấu hình widget."
+- Thêm: nav `a.etp-nav__link…[href='/gioi-thieu']`, `a.btn-login-icon`, không error text.
+
+### Step 02 — /gioi-thieu
+- goto `{BASE}/gioi-thieu`
+- Assert: `h1.etp-content-page__title` = "Giới thiệu", crumb `.etp-content-page__crumb`, `h2.etp-about__subtitle`, không error.
+
+### Step 03 — /tin-tuc-su-kien
+- goto `{BASE}/tin-tuc-su-kien`
+- Assert: title "Tin tức - Sự kiện", crumb, sidebar `h3.etp-most-read-sidebar__title`, và (empty `p.etp-cat-page__empty` HOẶC có list tin), không error.
+
+### Step 04 — /tin-tuc-su-kien/thong-bao
+- goto `{BASE}/tin-tuc-su-kien/thong-bao`
+- Assert: title "Thông báo", crumb có "Thông báo", empty hoặc list, không error.
+
+### Step 05 — /hoi-dap
+- goto `{BASE}/hoi-dap`
+- Assert: `h1` "Hỏi đáp", `button.etp-hoidap-btn-send`, `input.etp-hoidap-list-filter__input[name='q']`, empty `p.etp-hoidap-empty__text` hoặc list, không error.
+
+### Step 06 — /chuyen-muc-nhan-su
+- goto `{BASE}/chuyen-muc-nhan-su`
+- Assert: title "Nhân sự", crumb, empty `p.etp-nhansu-cat__empty` hoặc list, không error.
+
+### Step 07 — Login SSO
+- goto `{BASE}/`
+- Click `a.btn-login-icon` (≤5s hiện trang auth chứa `auth.qchub.vn`)
+- Fill `#LoginInput_UserNameOrEmailAddress` = USERNAME
+- Fill `#AuthLoginPassword` = PASSWORD
+- Click `button.auth-btn-primary[type='submit']`
+- Trong ≤5s phải về BASE home:
+  - URL là trang chủ BASE
+  - Có `button.etp-topbar__user-trigger`
+  - Không còn `a.btn-login-icon`
+  - Hero vẫn visible
+  - Không error
+
+### Step 08 — Admin TinTuc Create
+- goto `{BASE}/Admin/EducationTrainingPortal/TinTuc/Create`
+- Assert ≤5s: `.etp-editorial-edit-title` = "Thêm tin tức", nút submit "Tạo tin", `#title`, chuyên mục toggle/search, `#EtpArticleBodyPart_Summary_Html`, `#EtpTinTucBodyPart_NoiDung_Html`, `#anhDaiDien` / label, `#tinNoiBat`, `#tinTieuDiem`, `#dongBoTinTuc`, `#trangThaiHienThi`, `#yeuCauDangNhap`, `#ngayGhimDisplay`, `#ngayXuatBanDisplay`, `#ngayHetHanDisplay`, `#etp-tintuc-source-search`, không error.
+
+### Step 09 — Etest exams
+- goto ETEST_URL suy từ BASE
+- Assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
+
+## RESULT FILE
+
+Sau mỗi BASE_URL ghi 1 file JSON vào RESULT_DIR:
+
+`qa/playwright-smoke/results/{host}-{yyyyMMdd-HHmmss}.json`
+
+Schema:
+```json
+{
+  "baseUrl": "",
+  "etestUrl": "",
+  "username": "",
+  "startedAt": "",
+  "finishedAt": "",
+  "status": "PASS|FAIL",
+  "failedStepId": null,
+  "failedStepName": null,
+  "error": null,
+  "steps": [
+    {
+      "id": "01_home",
+      "name": "",
+      "status": "PASS|FAIL|SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": ""
+    }
+  ]
+}
+```
+
+- Step chưa chạy sau fail = `SKIPPED`.
+- Cuối cùng in bảng tóm tắt tất cả BASE_URL: host | PASS/FAIL | failedStep | result file path.
+- Luôn `browser_close` trước khi kết thúc (kể cả khi fail).
+
+## TOOLS
+
+Dùng MCP Playwright: `browser_navigate`, `browser_click`, `browser_fill_form` / type, `browser_snapshot` / `browser_evaluate` để assert, `browser_wait_for` chỉ khi cần và vẫn tôn trọng tổng wait ≤5s mỗi bước chuyển trang, `browser_close`.
+
+Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
+```
+
+---
+
+### Cách dùng nhanh (bản 9 step)
+
+1. Mở Agent chat, MCP **user-playwright** đã enable.
+2. Copy khối prompt trong fence `text` ở trên.
+3. Sửa `BASE_URLS`, `USERNAME`, `PASSWORD`.
+4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy, ghi `results/`, đóng browser.
