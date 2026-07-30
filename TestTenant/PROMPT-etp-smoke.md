@@ -19,7 +19,7 @@ USERNAME: quantri
 PASSWORD: QcB5iE@286
 
 SELECTOR_FILE: qa/playwright-smoke/selectors.etp-mamnon.json
-RESULT_DIR: qa/playwright-smoke/results
+RESULT_DIR: qa/playwright-smoke/results_th
 
 ## HARD RULES (bắt buộc)
 
@@ -169,7 +169,7 @@ Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa ch�
 
 Với site cần ghi file, ghi vào RESULT_DIR:
 
-`qa/playwright-smoke/results/{host}-{yyyyMMdd-HHmmss}.json`
+`qa/playwright-smoke/results_th/{host}-{yyyyMMdd-HHmmss}.json`
 
 Schema:
 ```json
@@ -209,7 +209,7 @@ Schema:
 
 Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lần chạy:
 
-`qa/playwright-smoke/results/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
+`qa/playwright-smoke/results_th/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
 
 **Sau khi chạy xong MỖI tenant** (không phải chỉ ở cuối), ghi đè (overwrite) lại toàn bộ file này với nội dung tổng hợp tính đến thời điểm đó. Nội dung:
 
@@ -228,7 +228,7 @@ Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lầ
 ### {host}
 - Step FAIL: `{stepId}` — {tên step ngắn}
   - Actual: {message/lỗi thực tế}
-- Result file: `results/{host}-{timestamp}.json`
+- Result file: `results_th/{host}-{timestamp}.json`
 
 (Lặp lại 1 khối `###` cho mỗi tenant FAIL. Không thêm mục riêng cho tenant PASS.)
 
