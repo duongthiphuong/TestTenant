@@ -2,7 +2,7 @@
 
 Copy toàn bộ khối dưới đây vào chat (Agent mode, MCP Playwright đã bật). Thay phần `INPUT` rồi gửi.
 
-Bản này nhân bản từ `PROMPT-etp-mamnon-smoke.md`, dùng cho site có menu quản trị **khác** mamnon: có **Thời khóa biểu** và **Ngân hàng câu hỏi**, **không có** Đơn vị. Đã bỏ toàn bộ step crawl link sau khi login (menu công khai, chân trang, menu admin) — chỉ còn kiểm tra 1 link cụ thể: **Đổi mật khẩu**, và kiểm tra truy cập được **Ngân hàng câu hỏi**.
+Bản này nhân bản từ `PROMPT-etp-mamnon-smoke.md`, dùng cho site có menu quản trị **khác** mamnon: có nhóm **Thời khóa biểu** (9 mục con) và **Ngân hàng đề thi & câu hỏi** (Ngân hàng đề thi, Ngân hàng câu hỏi); mục **"Đơn vị"** trong menu admin là **CẤM** (thấy = FAIL, không phải tùy chọn). Thứ tự chạy: **01 (crawl menu công khai, chạy trước vì không cần login, mặc định check toàn bộ link — `CRAWL_MAX_LINKS=0`, check nhanh bằng `fetch`) → 02 (login) → 03 (check đủ menu admin, gộp luôn check truy cập được Ngân hàng câu hỏi) → 04 → 05 (check toàn bộ user menu, mọi mục hiển thị text + click không lỗi, riêng Đổi mật khẩu có link cố định `auth.qchub.vn/Account/Manage?tab=password`) → 06 → 07**. Không crawl chân trang.
 
 ---
 
@@ -11,32 +11,38 @@ Bạn là agent chạy smoke test portal ETP bằng MCP Playwright.
 
 ## INPUT (điền trước khi chạy)
 
-BASE_URLS:   # mỗi site 1 dòng, định dạng: <base_url> | <CAP_HOC>
-             # CAP_HOC lấy từ cột "Cấp học" trong Tenant.xlsx (vd MN, TH, THCS...) — dùng để check theme
-- https://example.langson.edu.vn/ | MN
+BASE_URLS:   # mỗi site 1 dòng, định dạng: <STT> | <base_url> | <CAP_HOC>
+             # STT lấy từ cột "STT" trong Tenant_th.xlsx (dùng để đặt tên file result + ghi vào đầu file JSON, dễ đối chiếu ngược lại hàng trong Tenant_th.xlsx)
+             # CAP_HOC lấy từ cột "Cấp học" trong Tenant_th.xlsx (vd MN, TH, THCS...) — dùng để check theme
+- <STT> | https://ththatkhe.langson.edu.vn/ | TH   # thay <STT> bằng số thật lấy từ Tenant_th.xlsx trước khi chạy
 
 USERNAME: quantri
 PASSWORD: QcB5iE@286
 
-SELECTOR_FILE: qa/playwright-smoke/selectors.etp-mamnon.json
+SELECTOR_FILE: qa/playwright-smoke/selectors.etp-th.json
 RESULT_DIR: qa/playwright-smoke/results_th
+
+CRAWL_MAX_LINKS: 0   # 0 = không giới hạn, check TOÀN BỘ link nội bộ tìm được trong step 01 trên MỖI site. Đặt số dương (vd 40) nếu muốn cắt bớt.
 
 ## HARD RULES (bắt buộc)
 
 1. Không hỏi lại người dùng. Không xin thêm quyền / allow / run sau lần đầu. Không chờ xác nhận giữa các step. Tự chạy hết theo checklist.
 2. Timeout mỗi lần navigate / chờ selector / chờ redirect = 5000ms. Quá 5s → coi mục đó FAIL ngay, **không retry, không chờ thêm**, lập tức chuyển sang step kế tiếp.
 3. **Step fail KHÔNG dừng case.** Chạy hết toàn bộ step của 1 site rồi mới đóng browser sang site khác. Case chỉ tính FAIL nếu có ≥1 step FAIL, nhưng tất cả step vẫn được chạy để có dữ liệu đầy đủ.
+   - Trong **step crawl** (01 — nhiều link con): 1 link fail (timeout/404/500) chỉ ghi FAIL cho link đó, **không dừng crawl** — tiếp tục check các link còn lại tới hết danh sách (tối đa `CRAWL_MAX_LINKS`).
 4. Sau mỗi case (PASS hoặc FAIL) phải đóng browser (`browser_close`) để xóa session trước case sau.
 5. Empty content hợp lệ = PASS — không coi là lỗi.
 6. Lỗi trang = text khớp errorPatterns trong SELECTOR_FILE (404, 500, Internal Server, Page not found, Access Denied, …) hoặc selector assertion không thấy trong 5s; hoặc bị đá về trang login khi lẽ ra phải vào được trang quản trị.
-7. **Không tạo / sửa / xóa dữ liệu nghiệp vụ.** Chỉ navigate + login + assert UI. Step `02_admin_tintuc_create` và `03_doi_mat_khau` chỉ kiểm tra field/nút hiển thị đúng trên form — KHÔNG điền, KHÔNG submit. Không mutate bất kỳ dữ liệu/cấu hình nào (không đổi mật khẩu thật, không đổi theme/màu/logo/banner, không sửa widget, không tạo/xoá/sửa tin có sẵn).
+7. **Không tạo / sửa / xóa dữ liệu nghiệp vụ.** Chỉ navigate + login + assert UI. Step `04_admin_tintuc_create` và `05_user_menu_check` (mục "Đổi mật khẩu") chỉ kiểm tra field/nút hiển thị đúng trên form — KHÔNG điền, KHÔNG submit. Trong `05_user_menu_check`, KHÔNG click mục "Đăng xuất"/logout (sẽ kết thúc session, coi là mutate trạng thái). Không mutate bất kỳ dữ liệu/cấu hình nào (không đổi mật khẩu thật, không đổi theme/màu/logo/banner, không sửa widget, không tạo/xoá/sửa tin có sẵn).
 8. Không ghi PASSWORD vào file result / selector. Result chỉ ghi username + PASS/FAIL.
+9. **Liên kết ra ngoài domain BASE** (Bộ GD&ĐT, dịch vụ công, SMAS...) gặp trong lúc crawl (step 01): chỉ kiểm tra `href` tồn tại/hợp lệ (bắt đầu `http`), **KHÔNG điều hướng/fetch thật sang site đó** — tránh dội traffic lên hệ thống bên thứ 3.
 
 ## SELECTOR SOURCE
 
 - Đọc SELECTOR_FILE trước khi chạy.
 - Dùng đúng selector / assertion trong file cho các step đã có `"discoverAtRuntime": false`.
-- Với mục chưa có selector cố định (link Đổi mật khẩu trong user menu, mục Thời khóa biểu / Ngân hàng câu hỏi trong menu admin): tự dò bằng `browser_snapshot`, sau khi dò xong ghi lại selector/pattern tìm được vào SELECTOR_FILE kèm note nguồn site đã dò, để lần chạy site khác cùng theme dùng lại.
+- "Đổi mật khẩu" đã có link cố định (`https://auth.qchub.vn/Account/Manage?tab=password`) — không cần dò runtime cho mục này nữa.
+- Với các mục khác trong user menu (ngoài "Đổi mật khẩu"/"Đăng xuất") và các mục con trong menu admin (Thời khóa biểu / Ngân hàng đề thi & câu hỏi): tự dò bằng `browser_snapshot`, sau khi dò xong ghi lại selector/pattern tìm được vào SELECTOR_FILE kèm note nguồn site đã dò, để lần chạy site khác cùng theme dùng lại.
 
 ## ETEST URL
 
@@ -45,9 +51,18 @@ Từ mỗi BASE_URL suy host etest:
 
 ## WORKFLOW từng BASE_URL
 
-Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa chừng khi fail, xem Hard Rule 3) → ghi result → `browser_close`.
+Mở browser mới → chạy tuần tự: **01 → 02 → 03 → 04 → 05 → 06 → 07** (01 chạy trước vì không cần login; không dừng giữa chừng khi fail, xem Hard Rule 3) → ghi result → `browser_close`.
 
-### Step 01 — Login SSO
+### Step 01 — Crawl menu công khai
+- Chạy **đầu tiên**, trước khi login — trang công khai không cần auth.
+- goto `{BASE}/`.
+- Lấy toàn bộ `<a href>` cùng domain BASE qua `browser_evaluate` (loại `#`/`mailto:`/`tel:`/`javascript:`, dedupe theo cặp href+text). Link khác domain (liên kết ngoài: Bộ GD&ĐT, dịch vụ công, SMAS...) tách riêng, chỉ assert `href` không rỗng và bắt đầu bằng `http` (Hard Rule 9), ghi vào `externalLinks` — **KHÔNG** goto/fetch các link này.
+- Nếu `CRAWL_MAX_LINKS > 0` và tổng số link cùng domain vượt quá: chỉ lấy `CRAWL_MAX_LINKS` link đầu, ghi `truncated: true` kèm tổng số link thật tìm được. Nếu `CRAWL_MAX_LINKS = 0` (mặc định bản này): **check TOÀN BỘ link nội bộ tìm được, không cắt**, `truncated` luôn `false`.
+- Check từng link nội bộ (toàn bộ, hoặc tối đa `CRAWL_MAX_LINKS` nếu > 0): dùng `browser_evaluate` gọi `fetch(href)` trong trang theo từng batch nhỏ (song song vài chục request/lần, không nhất thiết tuần tự từng cái — miễn mỗi request có timeout riêng ≤5s bằng `AbortController`), đọc `status` + khoảng 500 ký tự đầu response để so khớp `errorPatterns`. HTTP 404/500 hoặc khớp `errorPatterns` → FAIL link đó, không dừng crawl (Hard Rule 3). Site có rất nhiều link (100+) vẫn phải check hết, không được tự ý bỏ bớt.
+- Ghi từng link vào `checkedLinks` của step (`url`, `status`, `PASS`/`FAIL`, `message`).
+- Step FAIL nếu có ≥1 link nội bộ fail, hoặc ≥1 external link có `href` rỗng/không hợp lệ.
+
+### Step 02 — Login SSO
 - goto `{BASE}/`
 - Click `a.btn-login-icon` (≤5s hiện trang auth chứa `auth.qchub.vn`)
 - Fill `#LoginInput_UserNameOrEmailAddress` = USERNAME
@@ -58,10 +73,10 @@ Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa ch�
   - Có `button.etp-topbar__user-trigger`
   - Không còn `a.btn-login-icon`
   - Không error
-- Nếu step này FAIL, các step 02→04 (yêu cầu đăng nhập) tự động `SKIPPED` — vẫn chạy step 06 etest thử độc lập, nếu cần session sẽ tự FAIL do chưa auth.
+- Nếu step này FAIL, các step 03, 04, 05 (yêu cầu đăng nhập) tự động `SKIPPED`; step 07 etest vẫn thử độc lập, nếu cần session sẽ tự FAIL do chưa auth.
 
-### Step 01b — Mở trang quản trị, check đủ menu
-- Điều kiện: chỉ chạy nếu Step 01 (Login) PASS. Nếu Step 01 FAIL → step này `SKIPPED`.
+### Step 03 — Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi
+- Điều kiện: chỉ chạy nếu Step 02 (Login) PASS. Nếu Step 02 FAIL → step này `SKIPPED`.
 - goto `{BASE}/Admin`.
 - `browser_snapshot` để đọc toàn bộ menu sidebar. Với **mọi** mục cha có thể mở rộng, phải bấm mở hết trước khi đọc menu con.
 - Đối chiếu danh sách menu (so khớp text, không phân biệt hoa/thường, bỏ qua khác biệt khoảng trắng) với baseline sau:
@@ -75,6 +90,7 @@ Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa ch�
   - Thống kê đăng nhập
 - Quản lý tài khoản
   - Người dùng
+  - Vai trò
 - Quản lí bài viết
   - Hỏi đáp
   - Nhân sự
@@ -95,7 +111,17 @@ Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa ch�
   - Quản lý bình luận
   - Tin thư
 - Thời khóa biểu
+  - Thời khóa biểu
+  - Năm học
+  - Học kỳ
+  - Lớp học
+  - Chương trình học
+  - Phân công giảng dạy
+  - Ràng buộc
+  - Tổ hợp (HS nhiều lớp)
+  - Cấu hình dữ liệu
 - Ngân hàng đề thi & câu hỏi
+  - Ngân hàng đề thi
   - Ngân hàng câu hỏi
 - Cấu hình hệ thống
   - Cấu hình nâng cao
@@ -129,37 +155,34 @@ Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa ch�
 - Hướng dẫn sử dụng
 ```
 
-- **Không cần "Đơn vị"** — mục này cố ý không có trong baseline, không tính là thiếu nếu site không có.
+- **"Vai trò" xuất hiện 2 lần trong baseline** (dưới "Quản lý tài khoản" và dưới "Nhuận bút") — đây là 2 mục riêng biệt (href khác nhau: `/Admin/Roles/Index` và `/Admin/Portal.NhuanBut/Roles`), so khớp theo đúng nhóm cha, không gộp thành 1.
+- **"Đơn vị" là mục CẤM (forbidden) — hễ thấy trong menu admin (ở bất kỳ nhóm nào) → FAIL step này ngay**, ghi rõ vào `forbiddenItemsFound` (khác với `missingMenuItems`/`extraMenuItems`). Đây không phải baseline thiếu, mà là site không được phép có mục này.
 - "Danh sách trang (8)": số trong ngoặc là số trang động, khác nhau theo tenant — chỉ cần khớp phần chữ "Danh sách trang".
-- "Ngân hàng đề thi" (link đi kèm "Ngân hàng câu hỏi" trong cùng group) không nằm trong baseline bắt buộc của bản này — nếu thấy thì ghi vào `extraMenuItems`, không FAIL vì thiếu nó.
-- Mục thấy trong menu thật nhưng KHÔNG có trong baseline → thêm vào `extraMenuItems` (không FAIL, chỉ để review).
-- Step FAIL nếu `missingMenuItems` khác rỗng. Chỉ bấm mở dropdown để đọc tên menu, không click vào mục con nào để điều hướng/mutate.
-- Ghi `missingMenuItems`, `extraMenuItems`, và toàn bộ danh sách đọc được vào `adminMenuItemsFull` của step.
+- Mục khác thấy trong menu thật nhưng KHÔNG có trong baseline (và không phải "Đơn vị") → thêm vào `extraMenuItems` (không FAIL, chỉ để review).
+- **Ngân hàng câu hỏi** (nếu tìm thấy mục này trong menu — theo baseline trên): click vào mục "Ngân hàng câu hỏi" (thường redirect sang `{sub}-etest.{domain}/admin/questions`), trong ≤5s assert KHÔNG bị đá về trang login (không thấy `#AuthLoginPassword` / URL không chứa `auth.qchub.vn`), không lỗi trang (404/500/errorPatterns theo SELECTOR_FILE). Đây là click con **duy nhất được phép** trong step này (ngoại lệ so với rule "không click mục con" ở trên). Không thấy mục "Ngân hàng câu hỏi" trong menu → phần này `SKIPPED` kèm note "site không bật module Ngân hàng câu hỏi", không tính là thiếu.
+- Step FAIL nếu `missingMenuItems` khác rỗng, HOẶC `forbiddenItemsFound` khác rỗng (thấy "Đơn vị"), HOẶC click "Ngân hàng câu hỏi" bị đá về login/lỗi trang. Ngoài việc click vào "Ngân hàng câu hỏi" nêu trên, chỉ bấm mở dropdown để đọc tên menu, không click vào mục con nào khác để điều hướng/mutate.
+- Ghi `missingMenuItems`, `extraMenuItems`, `forbiddenItemsFound`, `nganHangCauHoiAccess` (`PASS`/`FAIL`/`SKIPPED` + message), và toàn bộ danh sách đọc được vào `adminMenuItemsFull` của step.
 
-### Step 02 — Admin TinTuc Create (chỉ check field hiển thị)
+### Step 04 — Admin TinTuc Create (chỉ check field hiển thị)
 - goto `{BASE}/Admin/EducationTrainingPortal/TinTuc/Create`
 - Assert ≤5s: `.etp-editorial-edit-title` = "Thêm tin tức", nút submit "Tạo tin" (`button.btn.btn-sm.btn-primary[type='submit']`), `#title`, `#EtpArticleBodyPart_Summary_Html`, `#EtpTinTucBodyPart_NoiDung_Html`, không error.
 - Không điền, không submit, không tạo tin thật (Hard Rule 7).
 
-### Step 03 — Check link Đổi mật khẩu
+### Step 05 — Check toàn bộ user menu (mọi mục hiển thị text + click được không lỗi)
 - Sau khi login (đã ở trang chủ), click `button.etp-topbar__user-trigger` để mở user menu (`.etp-topbar__user-menu`).
-- `browser_snapshot` khu vực user menu, tìm link/mục có text "Đổi mật khẩu" (chưa có selector cố định — dò tại chỗ, sau khi dò xong ghi lại selector vào SELECTOR_FILE).
-- Không thấy mục "Đổi mật khẩu" trong user menu → FAIL step này.
-- Click vào mục "Đổi mật khẩu", trong ≤5s assert trang đổi mật khẩu load được (có field mật khẩu cũ / mật khẩu mới, không lỗi trang). **KHÔNG điền, KHÔNG submit form** (Hard Rule 7).
-- Step FAIL nếu không thấy mục trong user menu, hoặc trang đổi mật khẩu lỗi/không load được.
+- `browser_snapshot` khu vực user menu, liệt kê **toàn bộ** mục trong dropdown (không chỉ riêng "Đổi mật khẩu") vào `userMenuItemsFull` (text + href nếu có).
+- Với **mọi** mục: assert có text hiển thị rõ ràng, không rỗng/không ẩn (`textVisible`). Mục nào không hiển thị được text → FAIL step, ghi rõ tên mục.
+- **"Đổi mật khẩu"** — selector cố định, link đích là `https://auth.qchub.vn/Account/Manage?tab=password`. Click vào mục này, trong ≤5s assert: URL chứa `auth.qchub.vn/Account/Manage`, có field mật khẩu cũ / mật khẩu mới hiển thị, không lỗi trang. **KHÔNG điền, KHÔNG submit form** (Hard Rule 7). Sau khi assert xong, goto lại `{BASE}/` để quay về portal trước khi kiểm tra mục kế tiếp.
+- **Các mục khác trong dropdown** (trừ "Đăng xuất"/logout — xem bên dưới): lần lượt click từng mục, trong ≤5s assert trang đích load không lỗi (theo `errorPatterns` / Hard Rule 6). Sau mỗi lần click, goto lại `{BASE}/` rồi mở lại user menu trước khi click mục kế tiếp.
+- **"Đăng xuất" (logout)**: chỉ assert có hiển thị text, **KHÔNG click** — click sẽ kết thúc session và làm hỏng step 07 phía sau (mutate trạng thái đăng nhập, vi phạm tinh thần Hard Rule 7).
+- Step FAIL nếu có ≥1 mục không hiển thị text, hoặc "Đổi mật khẩu" lỗi/không load được, hoặc bất kỳ mục click-được nào khác (trừ Đăng xuất) dẫn tới lỗi trang.
 
-### Step 04 — Ngân hàng câu hỏi (truy cập được)
-- Điều kiện: chỉ chạy nếu Step 01b tìm thấy mục "Ngân hàng câu hỏi" trong menu admin. Không thấy mục này → step `SKIPPED` kèm note "site không bật module Ngân hàng câu hỏi".
-- Click vào mục "Ngân hàng câu hỏi" trong menu admin (thường redirect sang `{sub}-etest.{domain}/admin/questions`).
-- Trong ≤5s assert: KHÔNG bị đá về trang login (không thấy `#AuthLoginPassword` / URL không chứa `auth.qchub.vn`), không lỗi trang (404/500/errorPatterns theo SELECTOR_FILE).
-- Step FAIL nếu bị đá về login hoặc lỗi trang.
-
-### Step 05 — Xác định theme
-- Từ trang chủ đã load ở Step 01, lấy class `body`.
-- So sánh với CAP_HOC khai trong INPUT cho BASE_URL này (map: MN → theme chứa "mamnon"; TH/THCS/THPT → theme tương ứng nếu có class riêng, nếu chưa biết mapping thì ghi `themeMatch: null` kèm note, không FAIL oan).
+### Step 06 — Xác định theme
+- Không phụ thuộc kết quả Step 02 (Login) — dùng lại trang chủ đã load ở **Step 01** (luôn chạy đầu tiên, luôn có trang chủ dù login PASS hay FAIL) để lấy class `body`. Nếu vì lý do nào đó chưa có sẵn (vd session đã điều hướng đi nơi khác), goto lại `{BASE}/` trước khi đọc.
+- So sánh với CAP_HOC khai trong INPUT cho BASE_URL này (map: MN → theme chứa "mamnon"; TH → theme chứa "tieuhoc" (xác nhận trên ththatkhe.langson.edu.vn: `body.tieuhoc-body`); THCS/THPT → theme tương ứng nếu có class riêng, nếu chưa biết mapping thì ghi `themeMatch: null` kèm note, không FAIL oan).
 - Ghi `detectedTheme`, `expectedTheme` (= CAP_HOC input), `themeMatch` vào result. `themeMatch: false` → FAIL step này.
 
-### Step 06 — Etest exams
+### Step 07 — Etest exams
 - goto ETEST_URL suy từ BASE
 - Assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
 
@@ -169,11 +192,12 @@ Mở browser mới → chạy tuần tự step 01→06 (không dừng giữa ch�
 
 Với site cần ghi file, ghi vào RESULT_DIR:
 
-`qa/playwright-smoke/results_th/{host}-{yyyyMMdd-HHmmss}.json`
+`qa/playwright-smoke/results_th/{stt}-{host}-{yyyyMMdd-HHmmss}.json`
 
-Schema:
+Schema (`stt` luôn là field đầu tiên):
 ```json
 {
+  "stt": 0,
   "baseUrl": "",
   "etestUrl": "",
   "username": "",
@@ -187,7 +211,7 @@ Schema:
   "adminMenuItems": [],
   "steps": [
     {
-      "id": "01_login",
+      "id": "02_login",
       "name": "",
       "status": "PASS|FAIL|SKIPPED",
       "durationMs": 0,
@@ -195,14 +219,26 @@ Schema:
       "message": "",
       "missingMenuItems": [],
       "extraMenuItems": [],
-      "adminMenuItemsFull": []
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS|FAIL|SKIPPED",
+      "adminMenuItemsFull": [],
+      "userMenuItemsFull": [],
+      "checkedLinks": [
+        { "url": "", "status": 0, "result": "PASS|FAIL", "message": "" }
+      ],
+      "externalLinks": [
+        { "url": "", "text": "", "hrefValid": true }
+      ],
+      "truncated": false
     }
   ]
 }
 ```
-(Các field `missingMenuItems`/`extraMenuItems`/`adminMenuItemsFull` chỉ xuất hiện ở step 01b.)
+(Các field `missingMenuItems`/`extraMenuItems`/`forbiddenItemsFound`/`nganHangCauHoiAccess`/`adminMenuItemsFull` chỉ xuất hiện ở step 03. Field `userMenuItemsFull` chỉ xuất hiện ở step 05. Field `checkedLinks`/`externalLinks`/`truncated` chỉ xuất hiện ở step 01.)
 
-- Step chưa chạy do phụ thuộc step trước fail hoàn toàn (vd. chưa login) hoặc module không có (Ngân hàng câu hỏi) = `SKIPPED`.
+- `stt`: lấy đúng số STT của site đó khai trong INPUT (BASE_URLS), để đối chiếu ngược lại đúng hàng trong Tenant_th.xlsx. Bắt buộc điền, không để `0`/rỗng.
+
+- Step chưa chạy do phụ thuộc step trước fail hoàn toàn (vd. chưa login) = `SKIPPED`. Riêng phần "Ngân hàng câu hỏi" trong 03: module không có trên site = `nganHangCauHoiAccess: "SKIPPED"`, không phải cả step 03 bị skip.
 - Luôn `browser_close` trước khi kết thúc case, và trước khi qua BASE_URL kế tiếp.
 
 ## BATCH REPORT (bắt buộc — ghi ra file, không chỉ in ra chat)
@@ -225,10 +261,10 @@ Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lầ
 
 ## Chi tiết tenant FAIL
 
-### {host}
+### {stt} — {host}
 - Step FAIL: `{stepId}` — {tên step ngắn}
   - Actual: {message/lỗi thực tế}
-- Result file: `results_th/{host}-{timestamp}.json`
+- Result file: `results_th/{stt}-{host}-{timestamp}.json`
 
 (Lặp lại 1 khối `###` cho mỗi tenant FAIL. Không thêm mục riêng cho tenant PASS.)
 

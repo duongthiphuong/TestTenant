@@ -1,0 +1,96 @@
+{
+  "theme": "EducationTrainingPortalTheme / tieuhoc",
+  "discoveredFrom": [
+    "https://ththatkhe.langson.edu.vn/ (public/home, không login)",
+    "https://ththcsquocviet.langson.edu.vn/ (login thật + dò user menu + admin sidebar)"
+  ],
+  "discoveredAt": "2026-07-30",
+  "timeoutMs": 5000,
+  "errorPatterns": [
+    "404",
+    "500",
+    "Internal Server",
+    "Page not found",
+    "không tìm thấy trang",
+    "Access Denied",
+    "không có quyền"
+  ],
+  "shared": {
+    "body": "body.tieuhoc-body",
+    "navLink": "a.etp-nav__link",
+    "navLinkNote": "Khác theme mamnon: mamnon dùng 'a.etp-nav__link.mamnon-nav__link' (có class theme riêng), theme tieuhoc quan sát trên ththatkhe KHÔNG có class theme riêng trên link nav, chỉ 'etp-nav__link' trơn (kèm 'is-active active' khi đang ở trang đó).",
+    "breadcrumb": ".etp-content-page__crumb",
+    "pageTitle": ".etp-content-page__title",
+    "footerSiteTitle": "h3.tieuhoc-footer__site-title",
+    "loginButton": "a.btn-login-icon[href='/Portal/Sso/SignIn']",
+    "loginButtonAlt": "a.btn-login-icon[title='Dang nhap']",
+    "searchButton": "button.btn-search-icon",
+    "settingsButton": "button.etp-topbar__settings-trigger",
+    "userMenuTrigger": "button.etp-topbar__user-trigger.tieuhoc-topbar__user-trigger",
+    "userMenu": ".etp-topbar__user-menu",
+    "userMenuItemDoiMatKhau": "a.etp-topbar__user-menu-item[href='/ChangePassword']",
+    "userMenuItemTrangQuanTri": "a.etp-topbar__user-menu-item[href='/Admin']",
+    "userMenuItemDangXuatForm": "form.etp-topbar__user-logout[action='/Portal/Sso/LogOff']",
+    "adminLinkInUserMenu": "a.etp-topbar__user-menu-item[href='/Admin']",
+    "doiMatKhauLink": "https://auth.qchub.vn/Account/Manage?tab=password",
+    "doiMatKhauLinkNote": "Click DOM 'a.etp-topbar__user-menu-item[href=/ChangePassword]' (link tương đối trên domain BASE) -> server redirect 302 sang https://auth.qchub.vn/Account/Manage?tab=password. Xác nhận qua login thật trên ththcsquocviet.langson.edu.vn 2026-07-30. Field trên trang đích: #CurrentPassword, #NewPassword, #NewPasswordConfirm.",
+    "homeHeroWidget": ".etp-slideshow-hero-widget",
+    "homeHeroEmpty": ".etp-slideshow-hero-widget.is-empty, .etp-slideshow-hero__empty",
+    "homeHeroSlideImage": ".etp-slideshow-hero-widget img, .etp-slideshow-hero img",
+    "weatherWidget": ".etp-weather",
+    "adminTinTucSubmit": "button.btn.btn-sm.btn-primary[type='submit']",
+    "doiMatKhauPageFields": "#CurrentPassword, #NewPassword, #NewPasswordConfirm"
+  },
+  "verifiedOnPublicHome_ththatkhe_20260730": {
+    "note": "Xác nhận qua browser_navigate + browser_evaluate (không cần login) trên https://ththatkhe.langson.edu.vn/, không mutate gì.",
+    "bodyClass": "tieuhoc-body tieuhoc-body--home",
+    "pageTitle": "Trường Tiểu học Thất Khê",
+    "hasHeroImg": true,
+    "hasHeroEmpty": false,
+    "hasSearchButton": true,
+    "hasSettingsButton": true,
+    "hasWeatherWidget": true,
+    "loginButtonHref": "/Portal/Sso/SignIn",
+    "ssoAuthHost": "auth.qchub.vn",
+    "ssoTenantParam": "tenant=th_thatkhe"
+  },
+  "verifiedWithLogin_ththcsquocviet_20260730": {
+    "note": "Xác nhận qua login thật (quantri) trên https://ththcsquocviet.langson.edu.vn/ 2026-07-30. Không mutate — chỉ đọc DOM, click Đổi mật khẩu (không điền/submit), không click Đăng xuất, không click vào mục con menu admin.",
+    "userMenuItemsFull": [
+      { "text": "Đổi mật khẩu", "tag": "A", "class": "etp-topbar__user-menu-item", "href": "/ChangePassword" },
+      { "text": "Trang quản trị", "tag": "A", "class": "etp-topbar__user-menu-item", "href": "/Admin" },
+      { "text": "Đăng xuất", "tag": "FORM", "class": "etp-topbar__user-logout", "action": "/Portal/Sso/LogOff", "note": "form + button lồng nhau, thực chất là 1 hành động logout, KHÔNG click khi chạy smoke test" }
+    ],
+    "adminSidebarThoiKhoaBieu": [
+      { "text": "Thời khóa biểu", "href": "/Admin/EducationTrainingPortal/Schedule" },
+      { "text": "Năm học", "href": "/Admin/EducationTrainingPortal/Schedule/AcademicYears" },
+      { "text": "Học kỳ", "href": "/Admin/EducationTrainingPortal/Schedule/Semesters" },
+      { "text": "Lớp học", "href": "/Admin/EducationTrainingPortal/Schedule/ClassInstances" },
+      { "text": "Chương trình học", "href": "/Admin/EducationTrainingPortal/Schedule/CurriculumSubjects" },
+      { "text": "Phân công giảng dạy", "href": "/Admin/EducationTrainingPortal/Schedule/TeachingAssignments" },
+      { "text": "Ràng buộc", "href": "/Admin/EducationTrainingPortal/Schedule/ConstraintCenter" },
+      { "text": "Tổ hợp (HS nhiều lớp)", "href": "/Admin/EducationTrainingPortal/Schedule/Cohorts" },
+      { "text": "Cấu hình dữ liệu", "href": "/Admin/EducationTrainingPortal/Schedule/SchoolDataConfig" }
+    ],
+    "adminSidebarNganHangDeThiCauHoi": [
+      { "text": "Ngân hàng đề thi", "href": "/Admin/ThirdParty/Launch/ngan-hang-de-thi" },
+      { "text": "Ngân hàng câu hỏi", "href": "/Admin/ThirdParty/Launch/ngan-hang-cau-hoi" }
+    ],
+    "matchesUserProvidedBaseline_20260730": "Khớp 100% với danh sách người dùng cung cấp (9 mục Thời khóa biểu + 2 mục Ngân hàng đề thi & câu hỏi) — không thiếu, không thừa trong 2 group này.",
+    "vaiTroDuplicateConfirmed": "'Vai trò' xuất hiện 2 lần với href khác nhau: /Admin/Roles/Index (dưới 'Quản lý tài khoản') và /Admin/Portal.NhuanBut/Roles (dưới 'Nhuận bút'). Theo quyết định người dùng 2026-07-30, CẢ HAI đều thuộc baseline bắt buộc (không phải extra) — đã thêm vào PROMPT-etp-smoke.md.",
+    "donViForbiddenConfirmed": "'Đơn vị' (href /Admin/EducationTrainingPortal/DonVi) xuất hiện dưới group Thời khóa biểu trên tenant này. Theo quyết định người dùng 2026-07-30: mục này là FORBIDDEN — site nào có mục 'Đơn vị' trong menu admin = FAIL step 01b ngay (ghi vào forbiddenItemsFound), không phải chỉ log extra."
+  },
+  "adminMenuBaselineConfirmedByUser_20260730": {
+    "note": "Xác nhận thủ công bởi người dùng 2026-07-30, sau đó xác nhận lại qua login thật trên ththcsquocviet (xem verifiedWithLogin_ththcsquocviet_20260730) — dùng làm baseline cho step 01b trong PROMPT-etp-smoke.md.",
+    "Thời khóa biểu": ["Thời khóa biểu", "Năm học", "Học kỳ", "Lớp học", "Chương trình học", "Phân công giảng dạy", "Ràng buộc", "Tổ hợp (HS nhiều lớp)", "Cấu hình dữ liệu"],
+    "Ngân hàng đề thi & câu hỏi": ["Ngân hàng đề thi", "Ngân hàng câu hỏi"],
+    "Quản lý tài khoản": ["Người dùng", "Vai trò"],
+    "forbiddenItems": ["Đơn vị"]
+  },
+  "credentials": {
+    "note": "Không lưu password trong repo. Truyền qua biến môi trường hoặc input khi chạy prompt.",
+    "usernameEnv": "ETP_SMOKE_USER",
+    "passwordEnv": "ETP_SMOKE_PASS",
+    "sampleUsername": "quantri"
+  }
+}
