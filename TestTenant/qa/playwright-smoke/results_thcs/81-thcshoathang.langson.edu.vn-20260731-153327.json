@@ -1,0 +1,115 @@
+{
+  "stt": 81,
+  "baseUrl": "https://thcshoathang.langson.edu.vn/",
+  "etestUrl": "https://thcshoathang-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T15:30:08",
+  "finishedAt": "2026-07-31T15:33:27",
+  "status": "FAIL",
+  "failedSteps": ["05_user_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoathang.langson.edu.vn/",
+      "message": "70/70 internal link entries (64 unique href) checked, all PASS. 6 external links (facebook/youtube/zalo x2) hợp lệ.",
+      "checkedLinks": [],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true },
+        { "url": "https://facebook.com/", "text": "", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "", "hrefValid": true }
+      ],
+      "truncated": false,
+      "note": "9 link trong widget Chuyên mục (footer) loại theo KNOWN ISSUE (lặp path 2 lần), không tính vào checkedLinks."
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoathang.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn, về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoathang.langson.edu.vn/Admin",
+      "message": "missingMenuItems=[], forbiddenItemsFound=[]. Click 'Ngân hàng câu hỏi' redirect thành công sang thcshoathang-etest.langson.edu.vn/admin/questions, không lỗi.",
+      "missingMenuItems": [],
+      "extraMenuItems": [
+        "Danh sách bình luận (0) (/Admin/EducationTrainingPortal/BinhLuan)",
+        "Hạn chế / chặn email (0) (/Admin/EducationTrainingPortal/BinhLuan/ChanEmail)",
+        "Người nhận (/Admin/Portal.TinThu/Subscribers)",
+        "Mẫu tin (/Admin/Portal.TinThu/Templates)",
+        "Chiến dịch (/Admin/Portal.TinThu/Campaigns)",
+        "Địa chỉ Mail (/Admin/Settings/email)"
+      ],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận (Danh sách bình luận (0), Hạn chế / chặn email (0)), Tin thư (Người nhận, Mẫu tin, Chiến dịch, Địa chỉ Mail)",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang (7)), Cấu hình menu, Danh mục (Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoathang.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcshoathang.langson.edu.vn/",
+      "message": "3 mục hiển thị text rõ ràng: Đổi mật khẩu, Trang quản trị, Đăng xuất. Click 'Đổi mật khẩu' FAIL theo assertion cố định: URL không chứa auth.qchub.vn/Account/Manage - dừng ở /ChangePassword nội bộ nhúng iframe (src=auth.qchub.vn/thcs_hoathang/iframe/change-password). Field mật khẩu hiện tại/mới/xác nhận VẪN hiển thị đầy đủ qua iframe (xác nhận qua browser_snapshot, không phải lỗi rỗng) - cùng biến thể kiến trúc đã ghi nhận ở site 80 (xem selectors.etp-th.json.doiMatKhauIframeVariantNote_thcshoson_20260731). Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword" },
+        { "text": "Trang quản trị", "href": "/Admin" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoathang.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home', khớp CAP_HOC=THCS."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoathang-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng."
+    }
+  ]
+}

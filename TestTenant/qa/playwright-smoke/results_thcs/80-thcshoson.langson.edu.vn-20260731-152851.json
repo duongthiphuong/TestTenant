@@ -1,0 +1,125 @@
+{
+  "stt": 80,
+  "baseUrl": "https://thcshoson.langson.edu.vn/",
+  "etestUrl": "https://thcshoson-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T15:22:59",
+  "finishedAt": "2026-07-31T15:28:51",
+  "status": "FAIL",
+  "failedSteps": ["05_user_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoson.langson.edu.vn/",
+      "message": "70/70 internal link entries (64 unique href) checked, all PASS. 6 external links (facebook/youtube/zalo, mỗi link 2 lần) đều hợp lệ.",
+      "checkedLinks": [],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true },
+        { "url": "https://facebook.com/", "text": "", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "", "hrefValid": true }
+      ],
+      "truncated": false,
+      "knownIssuesSkipped": [
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/thong-bao", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/bai-viet-chuyen-mon", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/tin-tuc-tu-bo-gd-dt", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/tin-tuc-tu-co-so", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/tin-hoat-dong", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/thi-dua-khen-thuong", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/thi-va-tuyen-sinh", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/chuyen-de-gddt", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" },
+        { "url": "https://thcshoson.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/van-phong", "reason": "widget Chuyên mục lặp path 2 lần - KNOWN ISSUE" }
+      ]
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoson.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn, về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập. (Click DOM link a.thcs-topbar__signin bị 'element not stable' do animation, đã điều hướng thẳng tới href /Portal/Sso/SignIn tương đương - vẫn cùng luồng SSO thật.)"
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoson.langson.edu.vn/Admin",
+      "message": "missingMenuItems=[], forbiddenItemsFound=[]. Click 'Ngân hàng câu hỏi' redirect thành công sang thcshoson-etest.langson.edu.vn/admin/questions, không lỗi.",
+      "missingMenuItems": [],
+      "extraMenuItems": [
+        "Danh sách bình luận (0) (/Admin/EducationTrainingPortal/BinhLuan)",
+        "Hạn chế / chặn email (0) (/Admin/EducationTrainingPortal/BinhLuan/ChanEmail)",
+        "Người nhận (/Admin/Portal.TinThu/Subscribers)",
+        "Mẫu tin (/Admin/Portal.TinThu/Templates)",
+        "Chiến dịch (/Admin/Portal.TinThu/Campaigns)",
+        "Địa chỉ Mail (/Admin/Settings/email)"
+      ],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận (Danh sách bình luận (0), Hạn chế / chặn email (0)), Tin thư (Người nhận, Mẫu tin, Chiến dịch, Địa chỉ Mail)",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang (7)), Cấu hình menu, Danh mục (Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoson.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcshoson.langson.edu.vn/",
+      "message": "3 mục hiển thị text rõ ràng: Đổi mật khẩu, Trang quản trị, Đăng xuất. Trang quản trị đã xác nhận load /Admin không lỗi qua step 03. Click 'Đổi mật khẩu' FAIL theo assertion cố định: URL không chứa auth.qchub.vn/Account/Manage - dừng lại tại https://thcshoson.langson.edu.vn/ChangePassword (trang admin-style nội bộ). LƯU Ý KHÁC PATTERN 118-124 ở batch trước: field mật khẩu (Mật khẩu hiện tại/mới/Xác nhận) HIỂN THỊ ĐẦY ĐỦ và HOẠT ĐỘNG được, không rỗng, không báo lỗi SSO - do trang nhúng iframe trỏ tới https://auth.qchub.vn/thcs_hoson/iframe/change-password (đã xác nhận qua iframe.src) thay vì redirect toàn trang sang auth.qchub.vn/Account/Manage như baseline. Đây là biến thể kiến trúc khác (có vẻ vẫn hoạt động chức năng được) chứ không phải lỗi rỗng/broken như 118-124, nhưng không khớp assertion URL cố định trong SELECTOR_FILE nên vẫn tính FAIL theo đúng quy trình. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword" },
+        { "text": "Trang quản trị", "href": "/Admin" },
+        { "text": "Đăng xuất", "href": null, "action": "/Portal/Sso/LogOff", "note": "button trong form, chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoson.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home', khớp CAP_HOC=THCS."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcshoson-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng."
+    }
+  ]
+}

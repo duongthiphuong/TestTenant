@@ -1,0 +1,107 @@
+{
+  "stt": 144,
+  "baseUrl": "https://thchilanglvt.langson.edu.vn",
+  "etestUrl": "https://thchilanglvt-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-30T04:50:57Z",
+  "finishedAt": "2026-07-30T04:53:00Z",
+  "status": "FAIL",
+  "failedSteps": ["01_crawl"],
+  "steps": [
+    {
+      "id": "01_crawl",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "url": "https://thchilanglvt.langson.edu.vn/",
+      "message": "79 link nội bộ check hết. 8 link 404, tất cả dưới /tra-cuu/* (cùng pattern với STT143 thquanglac). 71 link còn lại PASS.",
+      "truncated": false,
+      "externalLinks": [
+        { "url": "https://www.moet.gov.vn/van-ban/vbdh/Pages/default.aspx", "text": "Hệ thống quản lý văn bản", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/trang-chu/tra-cuu/bo-thu-tuc?ma-co-quan=SGD&active-tab=cap-so", "text": "Dịch vụ công trực tuyến", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/dichvucong/danhgiacongchuc", "text": "Đánh giá chất lượng hành chính", "hrefValid": true },
+        { "url": "https://login.microsoftonline.com/login.srf?wa=wsignin1.0&rpsnv=2&ct=1376463820&rver=6.1.6206.0&wp=MCMBI&wreply=https:%2F%2Fportal.microsoftonline.com%2Flanding.aspx%3Ftarget%3D%252fdefault.aspx%253flc%253d1066&lc=1033&id=271346", "text": "Hệ thống email giáo dục", "hrefValid": true },
+        { "url": "https://hop.moet.edu.vn/", "text": "Hệ thống họp trực tuyến", "hrefValid": true },
+        { "url": "https://smas.edu.vn/", "text": "Hệ thống quản lý trường học", "hrefValid": true }
+      ],
+      "checkedLinks": [
+        { "url": "/tra-cuu/tra-cuu-diem-thi-tot-nghiep-thpt-nam-2026", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/diem-thi-tuyen-sinh-vao-10", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/bang-tot-nghiep", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/diem-thi-tuyen-sinh-10-nam-2023", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/danh-ba-don-vi", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/phong-ban-so-giao-duc-va-dao-tao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/cac-phong-giao-duc-va-dao-tao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tra-cuu/cac-truong-thpt-gdtx-gdnn-truc-thuoc", "status": 404, "result": "FAIL", "message": "HTTP 404" }
+      ]
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "url": "https://thchilanglvt.langson.edu.vn/",
+      "message": "Login OK, redirect về BASE home, có button.etp-topbar__user-trigger, không còn a.btn-login-icon."
+    },
+    {
+      "id": "03_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "url": "https://thchilanglvt.langson.edu.vn/Admin",
+      "message": "Không thiếu mục baseline nào, không có mục CẤM 'Đơn vị'. Ngân hàng câu hỏi truy cập OK.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê", "Tổng quan", "Theo loại bài", "Theo tác giả", "Theo lượt xem chi tiết", "Thống kê đăng nhập",
+        "Quản lý tài khoản", "Người dùng", "Vai trò",
+        "Quản lí bài viết", "Hỏi đáp", "Nhân sự", "Tin tức", "Văn bản pháp quy", "Tài liệu", "Video clip", "Thư viện ảnh", "Đề tài khoa học", "Lịch làm việc", "Infographic", "Câu hỏi thường gặp",
+        "Quản lý Khai báo", "Khai báo", "Thăm dò ý kiến", "Slide ảnh",
+        "Cộng đồng", "Quản lý bình luận", "Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Tin thư", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail",
+        "Cấu hình hệ thống", "Cấu hình nâng cao", "Thông tin cơ quan", "Cấu hình giao diện", "Thư viện tài nguyên", "Danh sách trang (7)", "Cấu hình menu", "Danh mục", "Chuyên mục", "Từ khóa", "Tác giả - Nguồn", "Người ký", "Lĩnh vực", "Cơ quan ban hành", "Loại văn bản", "Loại đề tài", "Lĩnh vực nghiên cứu",
+        "Log",
+        "Nhuận bút", "Vai trò", "Hệ số & Đơn giá", "Cộng tác viên", "Bài trả nhuận bút", "Thống kê",
+        "Gói thuê dịch vụ", "Tổng quan", "Quản lý dung lượng tệp tin",
+        "Quy trình biên tập", "Quản lý đồng bộ",
+        "Thời khóa biểu", "Thời khóa biểu", "Năm học", "Học kỳ", "Lớp học", "Chương trình học", "Phân công giảng dạy", "Ràng buộc", "Tổ hợp (HS nhiều lớp)", "Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi", "Ngân hàng đề thi", "Ngân hàng câu hỏi",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "url": "https://thchilanglvt.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', đủ field #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "url": "https://thchilanglvt.langson.edu.vn/",
+      "message": "User menu có 3 mục: 'Đổi mật khẩu' (redirect đúng auth.qchub.vn/Account/Manage?tab=password), 'Trang quản trị' (/Admin), 'Đăng xuất' (chỉ check hiển thị, không click). Tất cả hiển thị text rõ ràng.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword" },
+        { "text": "Trang quản trị", "href": "/Admin" },
+        { "text": "Đăng xuất", "href": null, "note": "form logout, không click" }
+      ]
+    },
+    {
+      "id": "06_theme",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "url": "https://thchilanglvt.langson.edu.vn/",
+      "message": "detectedTheme chứa 'tieuhoc' (body.tieuhoc-body), khớp expectedTheme=TH."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "url": "https://thchilanglvt-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', có text 'Danh sách đề thi', .ant-table, ô tìm kiếm, text 'Tạo đề thi', text 'quantri', không lỗi."
+    }
+  ]
+}

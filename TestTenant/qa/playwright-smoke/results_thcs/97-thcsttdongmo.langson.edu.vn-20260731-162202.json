@@ -1,0 +1,83 @@
+{
+  "stt": 97,
+  "baseUrl": "https://thcsttdongmo.langson.edu.vn/",
+  "etestUrl": "https://thcsttdongmo-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T16:20:18",
+  "finishedAt": "2026-07-31T16:22:02",
+  "status": "FAIL",
+  "failedSteps": ["02_login", "07_etest_exams"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsttdongmo.langson.edu.vn/",
+      "message": "104/104 internal link entries (75 unique href) checked, all PASS. Site này có nội dung thật (10 bài viết) khác các site template rỗng khác trong batch, tất cả đều PASS 200. 6 external links (facebook/youtube/zalo x2) hợp lệ. LƯU Ý: domain thật đang deploy là thcsttdongmo.langson.edu.vn (khác cột 'Domain' trong Tenant_thcs.xlsx ghi 'thcsdongmo') - đã dùng đúng theo 'Link Portal mới', và tenant param SSO xác nhận là 'thcs_dongmo' (không phải 'thcs_ttdongmo').",
+      "checkedLinks": [],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true },
+        { "url": "https://facebook.com/", "text": "", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "", "hrefValid": true }
+      ],
+      "truncated": false,
+      "note": "9 link trong widget Chuyên mục (footer) loại theo KNOWN ISSUE."
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://auth.qchub.vn/Account/Login?tenant=thcs_dongmo",
+      "message": "HẠ TẦNG (tiếp diễn, xem site 83-96): POST /Account/Login trả HTTP 431 (Request Header Fields Too Large). Steps 03/04/05 SKIPPED."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": "SKIPPED do step 02 (Login) FAIL."
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": "SKIPPED do step 02 (Login) FAIL."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": "SKIPPED do step 02 (Login) FAIL."
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsttdongmo.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home', khớp CAP_HOC=THCS. Không phụ thuộc login."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsttdongmo-etest.langson.edu.vn/admin/exams",
+      "message": "Bị đá về auth.qchub.vn/Account/Login (chưa có session hợp lệ, hệ quả step 02 FAIL)."
+    }
+  ]
+}
