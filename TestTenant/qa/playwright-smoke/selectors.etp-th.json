@@ -1,8 +1,10 @@
 {
-  "theme": "EducationTrainingPortalTheme / tieuhoc",
+  "theme": "EducationTrainingPortalTheme / dùng chung cho MỌI cấp học KHÁC mầm non (TH, THCS, THPT...) — mầm non dùng riêng selectors.etp-mamnon.json vì PROMPT-etp-mamnon-smoke.md là prompt riêng.",
+  "themeVariantsNote": "Bản thân theme HIỂN THỊ CÔNG KHAI khác nhau theo cấp học (vd tieuhoc-body cho TH, thcs-body cho THCS/liên cấp) nhưng cấu trúc trang quản trị (Admin), TinTuc Create, Đổi mật khẩu, Ngân hàng câu hỏi, Etest đều GIỐNG HỆT nhau — xem 'nonMamnonVariants' bên dưới để biết đúng field nào khác theo cấp học.",
   "discoveredFrom": [
-    "https://ththatkhe.langson.edu.vn/ (public/home, không login)",
-    "https://ththcsquocviet.langson.edu.vn/ (login thật + dò user menu + admin sidebar)"
+    "https://ththatkhe.langson.edu.vn/ (public/home, không login) — theme tieuhoc, CAP_HOC=TH",
+    "https://ththcsquocviet.langson.edu.vn/ (login thật + dò user menu + admin sidebar) — theme tieuhoc, CAP_HOC=TH",
+    "https://ththcslungvaiph1.langson.edu.vn/, ththcshoangvanthuph5/6.langson.edu.vn/, ththcsbaclaph1.langson.edu.vn/ (login thật) — theme thcs, CAP_HOC=TH trong Tenant_th.xlsx nhưng site liên cấp TH&THCS thực tế render theme thcs"
   ],
   "discoveredAt": "2026-07-30",
   "timeoutMs": 5000,
@@ -16,13 +18,14 @@
     "không có quyền"
   ],
   "shared": {
-    "body": "body.tieuhoc-body",
+    "body": "body.tieuhoc-body (TH) hoặc body.thcs-body (THCS/liên cấp) — xem themeVariantsNote/nonMamnonVariants",
     "navLink": "a.etp-nav__link",
-    "navLinkNote": "Khác theme mamnon: mamnon dùng 'a.etp-nav__link.mamnon-nav__link' (có class theme riêng), theme tieuhoc quan sát trên ththatkhe KHÔNG có class theme riêng trên link nav, chỉ 'etp-nav__link' trơn (kèm 'is-active active' khi đang ở trang đó).",
+    "navLinkNote": "Khác theme mamnon: mamnon dùng 'a.etp-nav__link.mamnon-nav__link' (có class theme riêng), theme tieuhoc/thcs quan sát KHÔNG có class theme riêng trên link nav, chỉ 'etp-nav__link' trơn (kèm 'is-active active' khi đang ở trang đó).",
     "breadcrumb": ".etp-content-page__crumb",
     "pageTitle": ".etp-content-page__title",
-    "footerSiteTitle": "h3.tieuhoc-footer__site-title",
-    "loginButton": "a.btn-login-icon[href='/Portal/Sso/SignIn']",
+    "footerSiteTitle": "h3.tieuhoc-footer__site-title (TH) hoặc h3.thcs-footer__site-title (THCS, suy theo pattern — chưa xác nhận trực tiếp)",
+    "loginButtonCandidates": ["a.btn-login-icon[href='/Portal/Sso/SignIn']", "a.thcs-topbar__signin"],
+    "loginButtonCandidatesNote": "QUAN TRỌNG: đây là điểm khác biệt DUY NHẤT đã xác nhận ảnh hưởng trực tiếp tới Step 02 (Login). TH dùng 'a.btn-login-icon' (href /Portal/Sso/SignIn), THCS dùng 'a.thcs-topbar__signin' (href vẫn /Portal/Sso/SignIn, chỉ khác class/text-wrapper). Prompt phải thử lần lượt các candidate này, KHÔNG hardcode 1 cái — nếu cả 2 đều không có, dò runtime qua browser_snapshot (link/text 'Đăng nhập' trong topbar) rồi ghi thêm candidate mới vào đây.",
     "loginButtonAlt": "a.btn-login-icon[title='Dang nhap']",
     "searchButton": "button.btn-search-icon",
     "settingsButton": "button.etp-topbar__settings-trigger",
@@ -86,6 +89,21 @@
     "Ngân hàng đề thi & câu hỏi": ["Ngân hàng đề thi", "Ngân hàng câu hỏi"],
     "Quản lý tài khoản": ["Người dùng", "Vai trò"],
     "forbiddenItems": ["Đơn vị"]
+  },
+  "nonMamnonVariants": {
+    "note": "Các cấp học KHÁC mầm non đã test thực tế (TH và các site liên cấp TH&THCS render theme thcs trong Tenant_th.xlsx). Tenant_thcs.xlsx (site THCS thuần) CHƯA được test trực tiếp — giả định tạm dùng chung theme thcs bên dưới, prompt sẽ tự dò/điều chỉnh runtime nếu khác (xem SELECTOR SOURCE trong PROMPT-etp-smoke.md).",
+    "TH_theme_tieuhoc": {
+      "bodyClass": "tieuhoc-body tieuhoc-body--home",
+      "loginButton": "a.btn-login-icon",
+      "publicMenuLinkCountTypical": "78 link, thường 54/78 404 (template dùng chung, nội dung chưa tạo — không phải bug riêng site)"
+    },
+    "THCS_theme_thcs_confirmedOn4LienCapSites_20260730": {
+      "sites": ["ththcslungvaiph1.langson.edu.vn", "ththcshoangvanthuph5.langson.edu.vn", "ththcshoangvanthuph6.langson.edu.vn", "ththcsbaclaph1.langson.edu.vn"],
+      "bodyClass": "thcs-body thcs-body--home",
+      "loginButton": "a.thcs-topbar__signin",
+      "publicMenuLinkCountTypical": "63 link, 0/63 404 trên cả 4 site test — menu công khai đơn giản hơn theme tieuhoc và không dính pattern 404 hệ thống",
+      "adminPanelIdentical": "Admin sidebar (aside a[href]), baseline 77 mục, TinTuc Create, Đổi mật khẩu (/ChangePassword), Ngân hàng câu hỏi (/Admin/ThirdParty/Launch/ngan-hang-cau-hoi), Etest URL pattern — TẤT CẢ giống hệt theme tieuhoc, không cần selector riêng."
+    }
   },
   "credentials": {
     "note": "Không lưu password trong repo. Truyền qua biến môi trường hoặc input khi chạy prompt.",

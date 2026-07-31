@@ -1,0 +1,21 @@
+{
+  "stt": 32,
+  "baseUrl": "https://thtranyenph1.langson.edu.vn/",
+  "etestUrl": "https://thtranyenph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc",
+  "themeMatch": true,
+  "status": "FAIL",
+  "failedSteps": ["01_public_menu_crawl"],
+  "steps": [
+    { "id": "01_public_menu_crawl", "name": "Crawl menu công khai", "status": "FAIL", "message": "78 link check hết. Chỉ 8 link HTTP 404, 0 lỗi 500, 70 PASS." },
+    { "id": "02_login", "name": "Login SSO", "status": "PASS" },
+    { "id": "03_admin_menu", "name": "Menu admin + Ngân hàng câu hỏi", "status": "PASS", "missingMenuItems": [], "forbiddenItemsFound": [], "nganHangCauHoiAccess": "PASS" },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "HTTP 200, title 'Thêm tin tức'" },
+    { "id": "05_user_menu_check", "name": "Đổi mật khẩu", "status": "PASS" },
+    { "id": "06_theme", "name": "Xác định theme", "status": "PASS" },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "PASS" }
+  ],
+  "notes": ["Title đúng: 'Phân hiệu 1 Trường TH Trấn Yên'. Menu admin đầy đủ bình thường — khác hẳn site chính STT31 (thtranyen) bị thu hẹp mạnh."]
+}

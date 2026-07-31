@@ -1,0 +1,79 @@
+{
+  "stt": 24,
+  "baseUrl": "https://ththcsquangtrungph1.langson.edu.vn/",
+  "etestUrl": "https://ththcsquangtrungph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": false,
+  "startedAt": "2026-07-30T04:51:23Z",
+  "finishedAt": "2026-07-30T04:52:59Z",
+  "status": "FAIL",
+  "failedSteps": ["06_theme"],
+  "steps": [
+    {
+      "id": "01_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "url": "https://ththcsquangtrungph1.langson.edu.vn/",
+      "message": "64/64 link nội bộ OK, không lỗi 404/500. Lưu ý: site này dùng theme THCS (footer/topbar class 'thcs-*'), khác hẳn cấu trúc menu công khai kiểu 'Cổng Sở GD&ĐT' của các tenant theme tieuhoc khác trong batch — không có link Đăng nhập class 'a.btn-login-icon', mà là 'a.thcs-topbar__signin' href '/Portal/Sso/SignIn'.",
+      "truncated": false,
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true }
+      ],
+      "checkedLinks": []
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "url": "https://ththcsquangtrungph1.langson.edu.vn/",
+      "message": "Login OK qua link 'Đăng nhập' (theme THCS, không có a.btn-login-icon) -> auth.qchub.vn (tenant param 'ththcs_quangtrungph1') -> quay về home, có đủ user menu (Đổi mật khẩu/Trang quản trị/Đăng xuất), không còn link đăng nhập."
+    },
+    {
+      "id": "03_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "url": "https://ththcsquangtrungph1.langson.edu.vn/Admin",
+      "message": "Đủ toàn bộ menu baseline (kể cả Thời khóa biểu 9 mục, Cộng đồng, Danh mục, Gói thuê dịch vụ...). Không thấy 'Đơn vị'. Ngân hàng câu hỏi PASS.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS"
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "url": "https://ththcsquangtrungph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', đủ field, không lỗi."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "url": "https://ththcsquangtrungph1.langson.edu.vn/",
+      "message": "User menu 3 mục chuẩn, Đổi mật khẩu redirect đúng, đủ field."
+    },
+    {
+      "id": "06_theme",
+      "name": "Xác định theme",
+      "status": "FAIL",
+      "url": "https://ththcsquangtrungph1.langson.edu.vn/",
+      "message": "detectedTheme = 'thcs-body thcs-body--home' (theme THCS thật sự), KHÔNG chứa 'tieuhoc'. Tenant_th.xlsx khai CAP_HOC=TH cho STT24 nhưng site được cấu hình/deploy theme THCS. Tên tenant SSO cũng là 'ththcs_quangtrungph1' (prefix ththcs, không phải th_). Đây là sai lệch cấu hình thật, không phải lỗi crawl.",
+      "themeMatch": false
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "url": "https://ththcsquangtrungph1-etest.langson.edu.vn/admin/exams",
+      "message": "Đủ title/text/table/search/username, không lỗi."
+    }
+  ],
+  "notes": [
+    "QUAN TRỌNG: Site https://ththcsquangtrungph1.langson.edu.vn/ được deploy với theme/tenant-type THCS (class 'thcs-body', SSO tenant 'ththcs_quangtrungph1'), không phải TH/tieuhoc như Tenant_th.xlsx ghi ở cột Cấp học cho STT24 ('Phân hiệu 1 Trường PTDTBT TH&THCS Quang Trung'). Toàn bộ chức năng (login, admin menu, tin tức, etest) vẫn hoạt động đúng — chỉ riêng theme/giao diện công khai không khớp cấp học khai báo. Cần đối chiếu lại với đội deploy xem đây là chủ ý (trường liên cấp TH&THCS dùng theme THCS) hay do gán nhầm site."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "stt": 31,
+  "baseUrl": "https://thtranyen.langson.edu.vn/",
+  "etestUrl": "https://thtranyen-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc",
+  "themeMatch": true,
+  "status": "FAIL",
+  "failedSteps": ["01_public_menu_crawl", "03_admin_menu"],
+  "steps": [
+    { "id": "01_public_menu_crawl", "name": "Crawl menu công khai", "status": "FAIL", "message": "78 link check hết. 37 link HTTP 404 (mức trung bình, cao hơn nhóm 8-lỗi nhưng thấp hơn nhóm 54-lỗi), 0 lỗi 500, 41 PASS." },
+    { "id": "02_login", "name": "Login SSO", "status": "PASS" },
+    { "id": "03_admin_menu", "name": "Menu admin + Ngân hàng câu hỏi", "status": "FAIL", "message": "Menu admin bị thu hẹp MẠNH — CÙNG DANH SÁCH THIẾU Y HỆT STT29 (thbacquynh): 36 mục, 35/77 còn lại. Xác nhận đây là pattern lặp lại (Nhóm B), không phải lỗi ngẫu nhiên riêng 1 site.", "missingMenuItems": ["Tổng quan (thiếu 1)", "Người dùng", "Hỏi đáp", "Lịch làm việc", "Cộng đồng", "Quản lý bình luận", "Tin thư", "Thời khóa biểu", "Năm học", "Học kỳ", "Lớp học", "Chương trình học", "Phân công giảng dạy", "Ràng buộc", "Tổ hợp (HS nhiều lớp)", "Cấu hình dữ liệu", "Cấu hình hệ thống", "Thông tin cơ quan", "Cấu hình giao diện", "Danh sách trang", "Cấu hình menu", "Danh mục", "Chuyên mục", "Từ khóa", "Tác giả - Nguồn", "Người ký", "Lĩnh vực", "Cơ quan ban hành", "Loại văn bản", "Loại đề tài", "Lĩnh vực nghiên cứu", "Log", "Gói thuê dịch vụ", "Quản lý dung lượng tệp tin", "Quy trình biên tập", "Quản lý đồng bộ"], "forbiddenItemsFound": [], "nganHangCauHoiAccess": "PASS" },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "HTTP 200, title 'Thêm tin tức'" },
+    { "id": "05_user_menu_check", "name": "Đổi mật khẩu", "status": "PASS" },
+    { "id": "06_theme", "name": "Xác định theme", "status": "PASS" },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "PASS" }
+  ],
+  "notes": ["Title đúng: 'Trường TH Trần Yên'. Cùng nhóm lỗi menu thu hẹp với STT29 — nghi ngờ 2 site này dùng chung 1 cấu hình quyền/role bị giới hạn."]
+}

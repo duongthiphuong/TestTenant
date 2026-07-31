@@ -1,0 +1,79 @@
+{
+  "stt": 39,
+  "baseUrl": "https://ththcsvusonph1.langson.edu.vn/",
+  "etestUrl": "https://ththcsvusonph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": false,
+  "startedAt": "2026-07-30T05:34:35Z",
+  "finishedAt": "2026-07-30T05:36:15Z",
+  "status": "FAIL",
+  "failedSteps": ["06_theme"],
+  "steps": [
+    {
+      "id": "01_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "url": "https://ththcsvusonph1.langson.edu.vn/",
+      "message": "64/64 link nội bộ OK, không lỗi 404/500. Site dùng theme THCS (topbar/footer class 'thcs-*'), link đăng nhập là href '/Portal/Sso/SignIn' không có class a.btn-login-icon.",
+      "truncated": false,
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true }
+      ],
+      "checkedLinks": []
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "url": "https://ththcsvusonph1.langson.edu.vn/",
+      "message": "Login OK qua /Portal/Sso/SignIn (tenant SSO 'ththcs_vusonph1') -> quay về home, đủ user menu (Đổi mật khẩu/Trang quản trị/Đăng xuất)."
+    },
+    {
+      "id": "03_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "url": "https://ththcsvusonph1.langson.edu.vn/Admin",
+      "message": "Đủ toàn bộ menu baseline (kể cả Thời khóa biểu 9 mục, Cộng đồng, Danh mục, Gói thuê dịch vụ...). Không thấy 'Đơn vị'. Ngân hàng câu hỏi PASS.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS"
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "url": "https://ththcsvusonph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', đủ field, không lỗi."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "url": "https://ththcsvusonph1.langson.edu.vn/",
+      "message": "User menu 3 mục chuẩn, Đổi mật khẩu redirect đúng, đủ field."
+    },
+    {
+      "id": "06_theme",
+      "name": "Xác định theme",
+      "status": "FAIL",
+      "url": "https://ththcsvusonph1.langson.edu.vn/",
+      "message": "detectedTheme = 'thcs-body thcs-body--home' (theme THCS thật sự), KHÔNG chứa 'tieuhoc'. Tenant_th.xlsx khai CAP_HOC=TH cho STT39 nhưng site cấu hình theme THCS — giống hệt tình huống STT24 (ththcsquangtrungph1) ở batch trước. Mọi chức năng khác vẫn PASS.",
+      "themeMatch": false
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "url": "https://ththcsvusonph1-etest.langson.edu.vn/admin/exams",
+      "message": "Đủ title/text/table/search/username, không lỗi."
+    }
+  ],
+  "notes": [
+    "Đây là tenant thứ 2 (sau STT24 ththcsquangtrungph1) trong toàn bộ đợt smoke test khai CAP_HOC=TH nhưng thực tế deploy theme THCS. Cả hai đều là trường 'TH&THCS' liên cấp, phân hiệu 1. Có thể là quy luật: các trường liên cấp TH&THCS luôn deploy theme THCS bất kể CAP_HOC khai trong Tenant_th.xlsx — nên cân nhắc sửa lại cột CAP_HOC hoặc bỏ qua check theme cho nhóm trường liên cấp này thay vì tính FAIL."
+  ]
+}

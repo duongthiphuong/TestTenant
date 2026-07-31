@@ -1,0 +1,21 @@
+{
+  "stt": 54,
+  "baseUrl": "https://ththcslungvaiph1.langson.edu.vn/",
+  "etestUrl": "https://ththcslungvaiph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "thcs",
+  "themeMatch": false,
+  "status": "FAIL",
+  "failedSteps": ["06_theme"],
+  "steps": [
+    { "id": "01_public_menu_crawl", "name": "Crawl menu công khai", "status": "PASS", "message": "63/63 link PASS, 0 lỗi. Ít link hơn thường lệ (63 thay vì 78) do cấu trúc nav theme thcs khác theme tieuhoc." },
+    { "id": "02_login", "name": "Login SSO", "status": "PASS", "message": "Selector nút đăng nhập KHÁC theme tieuhoc: dùng 'a.thcs-topbar__signin' thay vì 'a.btn-login-icon'." },
+    { "id": "03_admin_menu", "name": "Menu admin + Ngân hàng câu hỏi", "status": "PASS", "missingMenuItems": [], "forbiddenItemsFound": [], "nganHangCauHoiAccess": "PASS" },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "HTTP 200, title 'Thêm tin tức'" },
+    { "id": "05_user_menu_check", "name": "Đổi mật khẩu", "status": "PASS" },
+    { "id": "06_theme", "name": "Xác định theme", "status": "FAIL", "message": "body class = 'thcs-body thcs-body--home' — KHÔNG khớp 'tieuhoc' như kỳ vọng cho CAP_HOC=TH trong Tenant_th.xlsx. Site 'Phân hiệu 1 Trường TH&THCS Lũng Vài' (trường liên cấp) dùng theme thcs dù dòng Tenant_th.xlsx ghi Cấp học = TH." },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "PASS" }
+  ],
+  "notes": ["QUAN TRỌNG: đây là site liên cấp TH&THCS — cột 'Cấp học' trong Tenant_th.xlsx ghi TH nhưng portal thực tế dùng theme thcs. Nên xem lại rule map theme cho các site liên cấp TH&THCS (tên trường có 'TH&THCS' hoặc 'PTDTBT TH&THCS') — không nên áp cứng CAP_HOC=TH -> theme tieuhoc cho nhóm này."]
+}

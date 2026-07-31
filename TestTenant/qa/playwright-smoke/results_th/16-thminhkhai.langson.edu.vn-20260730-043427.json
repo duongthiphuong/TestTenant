@@ -1,0 +1,116 @@
+{
+  "stt": 16,
+  "baseUrl": "https://thminhkhai.langson.edu.vn/",
+  "etestUrl": "https://thminhkhai-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-30T04:24:17Z",
+  "finishedAt": "2026-07-30T04:34:16Z",
+  "status": "FAIL",
+  "failedSteps": ["01_public_menu_crawl"],
+  "steps": [
+    {
+      "id": "01_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "url": "https://thminhkhai.langson.edu.vn/",
+      "message": "80 link nội bộ check hết (CRAWL_MAX_LINKS=0, không giới hạn). 29 link HTTP 404 (8 link dưới /chuyen-muc-nhan-su/*, 21 link dưới /tin-tuc-su-kien/*), 51 link OK. Đây là các submenu con thuộc template menu dùng chung theme tieuhoc chưa tạo nội dung.",
+      "truncated": false,
+      "externalLinks": [
+        { "url": "https://www.moet.gov.vn/van-ban/vbdh/Pages/default.aspx", "text": "Hệ thống quản lý văn bản", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/trang-chu/tra-cuu/bo-thu-tuc?ma-co-quan=SGD&active-tab=cap-so", "text": "Dịch vụ công trực tuyến", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/dichvucong/danhgiacongchuc", "text": "Đánh giá chất lượng hành chính", "hrefValid": true },
+        { "url": "https://login.microsoftonline.com/login.srf?wa=wsignin1.0&rpsnv=2&ct=1376463820&rver=6.1.6206.0&wp=MCMBI&wreply=https:%2F%2Fportal.microsoftonline.com%2Flanding.aspx%3Ftarget%3D%252fdefault.aspx%253flc%253d1066&lc=1033&id=271346", "text": "Hệ thống email giáo dục", "hrefValid": true },
+        { "url": "https://hop.moet.edu.vn/", "text": "Hệ thống họp trực tuyến", "hrefValid": true },
+        { "url": "https://smas.edu.vn/", "text": "Hệ thống quản lý trường học", "hrefValid": true }
+      ],
+      "checkedLinks": [
+        { "url": "/chuyen-muc-nhan-su/ban-giam-doc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/hanh-chinh-tong-hop", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/phong-to-chuc-can-bo", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/phong-ke-hoach-tai-chinh", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/phong-giao-duc-mam-non-va-tieu-hoc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/phong-giao-duc-trung-hoc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/phong-giao-duc-thuong-xuyen-va-nghe-nghiep", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/chuyen-muc-nhan-su/cac-trung-tam-gdtx-gdnn-truc-thuoc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/thong-bao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/bai-viet-chuyen-mon", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/tin-tuc-tu-bo-gd-dt", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/tin-tuc-tu-co-so", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/tin-hoat-dong", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/thi-dua-khen-thuong", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/thi-va-tuyen-sinh", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/chuyen-de-gddt", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/van-phong", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/thanh-tra", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/guong-nguoi-tot-viec-tot", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/xay-dung-truong-hoc-hanh-phuc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/chuyen-de-truong-hoc-hanh-phuc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/chuyen-muc-binh-dang-gioi", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/to-chuc-can-bo", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/ke-hoach-tai-chinh", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/giao-duc-mam-non", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/giao-duc-trung-hoc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/giao-duc-chuyen-nghiep", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/khao-thi-kiem-dinh-clgd-cntt", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "/tin-tuc-su-kien/cong-doan", "status": 404, "result": "FAIL", "message": "HTTP 404" }
+      ]
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "url": "https://thminhkhai.langson.edu.vn/",
+      "message": "Login OK, redirect về BASE home, có button.etp-topbar__user-trigger, không còn a.btn-login-icon."
+    },
+    {
+      "id": "03_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "url": "https://thminhkhai.langson.edu.vn/Admin",
+      "message": "Đủ toàn bộ menu baseline, không thiếu mục nào. Không thấy mục CẤM 'Đơn vị'. Ngân hàng câu hỏi truy cập OK (redirect sang thminhkhai-etest.langson.edu.vn/admin/questions, title đúng, không bị đá login).",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS"
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "url": "https://thminhkhai.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', đủ field #title/#EtpArticleBodyPart_Summary_Html/#EtpTinTucBodyPart_NoiDung_Html, không lỗi."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "url": "https://thminhkhai.langson.edu.vn/",
+      "message": "User menu có 3 mục: 'Đổi mật khẩu' (redirect đúng auth.qchub.vn/Account/Manage?tab=password, đủ field CurrentPassword/NewPassword/NewPasswordConfirm), 'Trang quản trị' (/Admin), 'Đăng xuất' (chỉ check hiển thị, không click). Cả 3 mục hiển thị text rõ ràng.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword" },
+        { "text": "Trang quản trị", "href": "/Admin" },
+        { "text": "Đăng xuất", "href": null, "note": "form logout, không click" }
+      ]
+    },
+    {
+      "id": "06_theme",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "url": "https://thminhkhai.langson.edu.vn/",
+      "message": "detectedTheme chứa 'tieuhoc' (body.tieuhoc-body), khớp expectedTheme=TH."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "url": "https://thminhkhai-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', có text 'Danh sách đề thi', .ant-table, ô tìm kiếm, text 'Tạo đề thi', text 'quantri', không lỗi."
+    }
+  ],
+  "notes": [
+    "Site title rỗng (document.title = '') trên trang chủ — không thuộc tiêu chí FAIL nào trong prompt nhưng đáng lưu ý để đối chiếu cấu hình site."
+  ]
+}

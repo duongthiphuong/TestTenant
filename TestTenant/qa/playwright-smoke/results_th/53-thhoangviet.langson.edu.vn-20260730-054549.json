@@ -1,0 +1,21 @@
+{
+  "stt": 53,
+  "baseUrl": "https://thhoangviet.langson.edu.vn/",
+  "etestUrl": "https://thhoangviet-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc",
+  "themeMatch": true,
+  "status": "FAIL",
+  "failedSteps": ["03_admin_menu"],
+  "steps": [
+    { "id": "01_public_menu_crawl", "name": "Crawl menu công khai", "status": "PASS", "message": "78/78 link PASS, 0 lỗi." },
+    { "id": "02_login", "name": "Login SSO", "status": "PASS" },
+    { "id": "03_admin_menu", "name": "Menu admin + Ngân hàng câu hỏi", "status": "FAIL", "message": "Menu admin thu hẹp NẶNG NHẤT trong toàn bộ chiến dịch test: chỉ 32/77 mục (thiếu 39). Khác các case 'Nhóm B' trước (STT29/31, thiếu 36) — lần này CẢ NHÓM 'Ngân hàng đề thi & câu hỏi' cũng biến mất khỏi menu.", "missingMenuItems": ["Tổng quan (thiếu 1)", "Người dùng", "Hỏi đáp", "Lịch làm việc", "Cộng đồng", "Quản lý bình luận", "Tin thư", "Thời khóa biểu", "Năm học", "Học kỳ", "Lớp học", "Chương trình học", "Phân công giảng dạy", "Ràng buộc", "Tổ hợp (HS nhiều lớp)", "Cấu hình dữ liệu", "Ngân hàng đề thi & câu hỏi", "Ngân hàng đề thi", "Ngân hàng câu hỏi", "Cấu hình hệ thống", "Thông tin cơ quan", "Cấu hình giao diện", "Danh sách trang", "Cấu hình menu", "Danh mục", "Chuyên mục", "Từ khóa", "Tác giả - Nguồn", "Người ký", "Lĩnh vực", "Cơ quan ban hành", "Loại văn bản", "Loại đề tài", "Lĩnh vực nghiên cứu", "Log", "Gói thuê dịch vụ", "Quản lý dung lượng tệp tin", "Quy trình biên tập", "Quản lý đồng bộ"], "forbiddenItemsFound": [], "nganHangCauHoiAccess": "SKIPPED", "nganHangCauHoiNote": "Xác nhận qua goto trực tiếp /Admin/ThirdParty/Launch/ngan-hang-cau-hoi -> HTTP 404 'Không tìm thấy' — module thực sự KHÔNG tồn tại trên tenant này, khớp với việc mất khỏi menu (không phải link chết đơn thuần)." },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "HTTP 200, title 'Thêm tin tức'" },
+    { "id": "05_user_menu_check", "name": "Đổi mật khẩu", "status": "PASS" },
+    { "id": "06_theme", "name": "Xác định theme", "status": "PASS" },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "PASS", "message": "Vẫn hoạt động bình thường dù menu Ngân hàng đề thi & câu hỏi biến mất — 2 module etest (exams/questions) độc lập với hiển thị menu admin." }
+  ],
+  "notes": ["<title> trang chủ RỖNG (không tính FAIL lượt này). Site FAIL nặng nhất về quyền/module trong cả 3 batch đã test."]
+}

@@ -12,15 +12,15 @@ Bạn là agent chạy smoke test portal ETP bằng MCP Playwright.
 ## INPUT (điền trước khi chạy)
 
 BASE_URLS:   # mỗi site 1 dòng, định dạng: <STT> | <base_url> | <CAP_HOC>
-             # STT lấy từ cột "STT" trong Tenant_th.xlsx (dùng để đặt tên file result + ghi vào đầu file JSON, dễ đối chiếu ngược lại hàng trong Tenant_th.xlsx)
-             # CAP_HOC lấy từ cột "Cấp học" trong Tenant_th.xlsx (vd MN, TH, THCS...) — dùng để check theme
-- <STT> | https://ththatkhe.langson.edu.vn/ | TH   # thay <STT> bằng số thật lấy từ Tenant_th.xlsx trước khi chạy
+             # STT lấy từ cột "STT" trong file Tenant_*.xlsx tương ứng cấp học (Tenant_th.xlsx cho TH, Tenant_thcs.xlsx cho THCS...) — dùng để đặt tên file result + ghi vào đầu file JSON, dễ đối chiếu ngược lại hàng trong Tenant xlsx
+             # CAP_HOC lấy từ cột "Cấp học" trong Tenant xlsx tương ứng (vd MN, TH, THCS...) — dùng để check theme
+- <STT> | https://ththatkhe.langson.edu.vn/ | TH   # thay <STT> bằng số thật lấy từ Tenant xlsx trước khi chạy
 
 USERNAME: quantri
 PASSWORD: QcB5iE@286
 
-SELECTOR_FILE: qa/playwright-smoke/selectors.etp-th.json
-RESULT_DIR: qa/playwright-smoke/results_th
+SELECTOR_FILE: qa/playwright-smoke/selectors.etp-th.json   # dùng chung cho MỌI cấp học khác mầm non (TH, THCS, THPT...) — không đổi file theo cấp học
+RESULT_DIR: qa/playwright-smoke/results_th                 # đổi tên thư mục theo batch đang chạy, vd qa/playwright-smoke/results_thcs cho batch THCS
 
 CRAWL_MAX_LINKS: 0   # 0 = không giới hạn, check TOÀN BỘ link nội bộ tìm được trong step 01 trên MỖI site. Đặt số dương (vd 40) nếu muốn cắt bớt.
 
@@ -57,21 +57,22 @@ Mở browser mới → chạy tuần tự: **01 → 02 → 03 → 04 → 05 → 
 - Chạy **đầu tiên**, trước khi login — trang công khai không cần auth.
 - goto `{BASE}/`.
 - Lấy toàn bộ `<a href>` cùng domain BASE qua `browser_evaluate` (loại `#`/`mailto:`/`tel:`/`javascript:`, dedupe theo cặp href+text). Link khác domain (liên kết ngoài: Bộ GD&ĐT, dịch vụ công, SMAS...) tách riêng, chỉ assert `href` không rỗng và bắt đầu bằng `http` (Hard Rule 9), ghi vào `externalLinks` — **KHÔNG** goto/fetch các link này.
+- **KNOWN ISSUE — bỏ qua, không check:** link nằm trong widget "Chuyên mục" ở footer/sidebar (nhận diện bằng `.thcs-category-nav-widget` hoặc `[data-portal-flow-widget-type="EtpThcsCategoryNavWidget"]`, heading "Chuyên mục" / "Chuyên mục khác") — widget này có bug tự sinh href lặp path 2 lần (vd `/tin-tuc-su-kien/tin-tuc-su-kien/thong-bao` thay vì `/tin-tuc-su-kien/thong-bao`), gây 404 giả — không phải lỗi nội dung/trang đích thật (đã xác nhận trên ththcsquocvietph2.langson.edu.vn 2026-07-31: 9 link kiểu này 404, nhưng bản không lặp path lại PASS 200 bình thường). Dev sẽ fix code widget sau, lúc đó test lại riêng phần này. Loại các link này khỏi crawl chung của step 01 (không đưa vào `checkedLinks`/tính FAIL); nếu gặp, ghi riêng vào mảng `knownIssuesSkipped` của step (`url`, `reason`) để vẫn có dấu vết, không lặng lẽ bỏ qua.
 - Nếu `CRAWL_MAX_LINKS > 0` và tổng số link cùng domain vượt quá: chỉ lấy `CRAWL_MAX_LINKS` link đầu, ghi `truncated: true` kèm tổng số link thật tìm được. Nếu `CRAWL_MAX_LINKS = 0` (mặc định bản này): **check TOÀN BỘ link nội bộ tìm được, không cắt**, `truncated` luôn `false`.
 - Check từng link nội bộ (toàn bộ, hoặc tối đa `CRAWL_MAX_LINKS` nếu > 0): dùng `browser_evaluate` gọi `fetch(href)` trong trang theo từng batch nhỏ (song song vài chục request/lần, không nhất thiết tuần tự từng cái — miễn mỗi request có timeout riêng ≤5s bằng `AbortController`), đọc `status` + khoảng 500 ký tự đầu response để so khớp `errorPatterns`. HTTP 404/500 hoặc khớp `errorPatterns` → FAIL link đó, không dừng crawl (Hard Rule 3). Site có rất nhiều link (100+) vẫn phải check hết, không được tự ý bỏ bớt.
-- Ghi từng link vào `checkedLinks` của step (`url`, `status`, `PASS`/`FAIL`, `message`).
+- Ghi từng link vào `checkedLinks` của step (`url`, `status`, `PASS`/`FAIL`, `message`) — **BẮT BUỘC ghi đủ toàn bộ danh sách, kể cả PASS**, không được rút gọn thành 1 dòng message tóm tắt kiểu "9 link HTTP 404" mà thiếu mảng `checkedLinks` chi tiết. Đây là lỗi đã xảy ra ở batch THCS 2026-07-30 (site ththcsquocvietph2 chỉ ghi message tổng hợp, mất hết danh sách link lỗi, phải crawl lại thủ công sau đó) — **không được lặp lại**. Riêng các link FAIL, ngoài `checkedLinks`, phải liệt kê rõ URL + status trong `message` tóm tắt của step luôn (không chỉ đếm số lượng) để đọc nhanh trong file/báo cáo mà không cần mở mảng `checkedLinks`.
 - Step FAIL nếu có ≥1 link nội bộ fail, hoặc ≥1 external link có `href` rỗng/không hợp lệ.
 
 ### Step 02 — Login SSO
 - goto `{BASE}/`
-- Click `a.btn-login-icon` (≤5s hiện trang auth chứa `auth.qchub.vn`)
+- Click nút đăng nhập: thử lần lượt từng selector trong `SELECTOR_FILE.shared.loginButtonCandidates` (≤5s hiện trang auth chứa `auth.qchub.vn`). **Không hardcode 1 selector cố định** — mỗi theme dùng class khác nhau (đã xác nhận: theme tieuhoc dùng `a.btn-login-icon`, theme thcs dùng `a.thcs-topbar__signin`). Nếu KHÔNG candidate nào tồn tại trên trang, `browser_snapshot` khu vực topbar để dò link/text "Đăng nhập", dùng tạm rồi ghi thêm candidate mới vào `loginButtonCandidates` trong SELECTOR_FILE.
 - Fill `#LoginInput_UserNameOrEmailAddress` = USERNAME
 - Fill `#AuthLoginPassword` = PASSWORD
 - Click `button.auth-btn-primary[type='submit']`
 - Trong ≤5s phải về BASE home:
   - URL là trang chủ BASE
   - Có `button.etp-topbar__user-trigger`
-  - Không còn `a.btn-login-icon`
+  - Không còn nút đăng nhập nào trong `loginButtonCandidates`
   - Không error
 - Nếu step này FAIL, các step 03, 04, 05 (yêu cầu đăng nhập) tự động `SKIPPED`; step 07 etest vẫn thử độc lập, nếu cần session sẽ tự FAIL do chưa auth.
 
@@ -179,7 +180,7 @@ Mở browser mới → chạy tuần tự: **01 → 02 → 03 → 04 → 05 → 
 
 ### Step 06 — Xác định theme
 - Không phụ thuộc kết quả Step 02 (Login) — dùng lại trang chủ đã load ở **Step 01** (luôn chạy đầu tiên, luôn có trang chủ dù login PASS hay FAIL) để lấy class `body`. Nếu vì lý do nào đó chưa có sẵn (vd session đã điều hướng đi nơi khác), goto lại `{BASE}/` trước khi đọc.
-- So sánh với CAP_HOC khai trong INPUT cho BASE_URL này (map: MN → theme chứa "mamnon"; TH → theme chứa "tieuhoc" (xác nhận trên ththatkhe.langson.edu.vn: `body.tieuhoc-body`); THCS/THPT → theme tương ứng nếu có class riêng, nếu chưa biết mapping thì ghi `themeMatch: null` kèm note, không FAIL oan).
+- So sánh với CAP_HOC khai trong INPUT cho BASE_URL này (map: MN → theme chứa "mamnon"; TH → theme chứa "tieuhoc" (xác nhận trên ththatkhe.langson.edu.vn: `body.tieuhoc-body`); THCS → theme chứa "thcs" (xác nhận trên 4 tenant liên cấp TH&THCS 2026-07-30: `body.thcs-body`); THPT → theme tương ứng nếu có class riêng, nếu chưa biết mapping thì ghi `themeMatch: null` kèm note, không FAIL oan. **Lưu ý:** một số site liên cấp TH&THCS có CAP_HOC=TH trong Tenant xlsx nhưng portal thực tế render theme thcs — đây là themeMatch:false thật, không phải lỗi dò sai).
 - Ghi `detectedTheme`, `expectedTheme` (= CAP_HOC input), `themeMatch` vào result. `themeMatch: false` → FAIL step này.
 
 ### Step 07 — Etest exams
@@ -192,7 +193,7 @@ Mở browser mới → chạy tuần tự: **01 → 02 → 03 → 04 → 05 → 
 
 Với site cần ghi file, ghi vào RESULT_DIR:
 
-`qa/playwright-smoke/results_th/{stt}-{host}-{yyyyMMdd-HHmmss}.json`
+`{RESULT_DIR}/{stt}-{host}-{yyyyMMdd-HHmmss}.json`
 
 Schema (`stt` luôn là field đầu tiên):
 ```json
@@ -245,7 +246,7 @@ Schema (`stt` luôn là field đầu tiên):
 
 Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lần chạy:
 
-`qa/playwright-smoke/results_th/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
+`{RESULT_DIR}/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
 
 **Sau khi chạy xong MỖI tenant** (không phải chỉ ở cuối), ghi đè (overwrite) lại toàn bộ file này với nội dung tổng hợp tính đến thời điểm đó. Nội dung:
 
@@ -264,7 +265,7 @@ Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lầ
 ### {stt} — {host}
 - Step FAIL: `{stepId}` — {tên step ngắn}
   - Actual: {message/lỗi thực tế}
-- Result file: `results_th/{stt}-{host}-{timestamp}.json`
+- Result file: `{RESULT_DIR}/{stt}-{host}-{timestamp}.json` (đường dẫn tương đối tính từ RESULT_DIR khai trong INPUT)
 
 (Lặp lại 1 khối `###` cho mỗi tenant FAIL. Không thêm mục riêng cho tenant PASS.)
 

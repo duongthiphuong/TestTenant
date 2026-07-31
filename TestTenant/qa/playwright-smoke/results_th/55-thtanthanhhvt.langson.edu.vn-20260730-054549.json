@@ -1,0 +1,21 @@
+{
+  "stt": 55,
+  "baseUrl": "https://thtanthanhhvt.langson.edu.vn/",
+  "etestUrl": "https://thtanthanhhvt-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc",
+  "themeMatch": true,
+  "status": "FAIL",
+  "failedSteps": ["02_login", "03_admin_menu", "04_admin_tintuc_create", "05_user_menu_check", "07_etest_exams"],
+  "steps": [
+    { "id": "01_public_menu_crawl", "name": "Crawl menu công khai", "status": "PASS", "message": "105/105 link PASS, 0 lỗi — site có nhiều trang thật hơn baseline 78 link thông thường." },
+    { "id": "02_login", "name": "Login SSO", "status": "FAIL", "message": "LỖI THẬT NGHIÊM TRỌNG: click nút đăng nhập -> redirect tới https://auth.qchub.vn/Error?httpStatusCode=404, nội dung 'Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn'. SSO/OIDC client cho tenant này bị lỗi cấu hình trên auth server — không đăng nhập được, không phải lỗi thoáng qua." },
+    { "id": "03_admin_menu", "name": "Menu admin + Ngân hàng câu hỏi", "status": "SKIPPED", "message": "Phụ thuộc Step 02 (Login) FAIL." },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "SKIPPED" },
+    { "id": "05_user_menu_check", "name": "Đổi mật khẩu", "status": "SKIPPED" },
+    { "id": "06_theme", "name": "Xác định theme", "status": "PASS", "message": "Lấy từ trang chủ công khai (không cần login): body chứa 'tieuhoc', khớp TH." },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "FAIL", "message": "Thử độc lập vẫn FAIL: trang hiển thị 'Không đăng nhập được / Failed to fetch' — do không có session SSO hợp lệ (hệ quả trực tiếp của lỗi Step 02)." }
+  ],
+  "notes": ["ƯU TIÊN CAO — báo ngay cho đội vận hành: SSO client của tenant 'thtanthanhhvt' (th_tanthanhhvt) bị lỗi 404 trên auth.qchub.vn khi thực hiện OIDC authorize. Site công khai hoàn toàn khỏe mạnh (105/105 link PASS), chỉ đăng nhập/admin/etest bị chặn hoàn toàn."]
+}

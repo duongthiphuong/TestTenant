@@ -1,0 +1,26 @@
+{
+  "stt": 2,
+  "baseUrl": "https://ththcsquocvietph1.langson.edu.vn/",
+  "etestUrl": "https://ththcsquocvietph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc",
+  "themeMatch": true,
+  "status": "FAIL",
+  "failedSteps": ["01_public_menu_crawl"],
+  "steps": [
+    {
+      "id": "01_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "message": "79 link check hết (CRAWL_MAX_LINKS=0). 54 link HTTP 404 (cùng pattern hệ thống chung mọi site TH), 0 lỗi 500 thật, 24 PASS. 1 link '/Portal/Sso/SignIn' bị flag do khớp text pattern (chứa '500' trong nội dung trang auth) nhưng thực chất PASS (false-positive của cách check bằng substring, không phải lỗi thật)."
+    },
+    { "id": "02_login", "name": "Login SSO", "status": "PASS" },
+    { "id": "03_admin_menu", "name": "Menu admin + Ngân hàng câu hỏi", "status": "PASS", "missingMenuItems": [], "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"], "forbiddenItemsFound": [], "nganHangCauHoiAccess": "PASS" },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "message": "HTTP 200, title 'Thêm tin tức'" },
+    { "id": "05_user_menu_check", "name": "Đổi mật khẩu", "status": "PASS", "message": "Redirect đúng auth.qchub.vn/Account/Manage?tab=password, có đủ field" },
+    { "id": "06_theme", "name": "Xác định theme", "status": "PASS", "message": "body chứa 'tieuhoc', khớp TH" },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "PASS" }
+  ],
+  "notes": ["Site title đúng: 'Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Quốc Việt' (không có vấn đề title như 1 số site khác trong batch này)."]
+}
