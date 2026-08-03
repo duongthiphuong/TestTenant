@@ -177,6 +177,10 @@
     ],
     "summary": "themeMatch true: 11/22 (1 Sở + 10 DTNT). themeMatch false: 11/22 (toàn bộ 11 GDTX — 10 site thật sự render gdtx-body thay vì thpt-body như kỳ vọng, 1 site STT8 lỗi trang trắng không đọc được). Kết luận: GDTX là theme RIÊNG (gdtx-body), không dùng chung thpt-body với DTNT như giả định ban đầu."
   },
+  "doiMatKhauIframeVariantNote_thcshoson_20260731": {
+    "note": "Phát hiện trên https://thcshoson.langson.edu.vn/ (STT 80, batch THCS 2026-07-31): mục 'Đổi mật khẩu' (/ChangePassword) KHÔNG redirect toàn trang sang auth.qchub.vn/Account/Manage?tab=password như baseline, mà render 1 trang admin-style nội bộ nhúng iframe trỏ tới https://auth.qchub.vn/{tenant}/iframe/change-password?culture=vi&ui-culture=vi&bg=%23ffffff&padding=0 (xác nhận qua iframe.src). Field Mật khẩu hiện tại/Mật khẩu mới/Xác nhận mật khẩu mới VẪN hiển thị đầy đủ và có vẻ hoạt động được (không giống pattern lỗi rỗng/SSO-required đã thấy ở batch trước site 118-124). Theo PROMPT-etp-smoke.md, step 05 vẫn assert cứng URL chứa auth.qchub.vn/Account/Manage nên site kiểu này vẫn bị tính FAIL step 05, nhưng cần phân biệt rõ trong message là biến thể kiến trúc khác (có vẻ hoạt động) chứ không phải lỗi broken thật.",
+    "loginButtonClickInstabilityNote": "Trên thcshoson, click DOM vào a.thcs-topbar__signin bị Playwright báo 'element is not stable' (timeout 5s) dù element resolve đúng - có thể do CSS animation topbar. Khi gặp lỗi này, điều hướng thẳng (browser_navigate) tới href của link đó (vd /Portal/Sso/SignIn) làm hành động tương đương, vẫn đi qua đúng luồng SSO thật, không phải bypass giả."
+  },
   "credentials": {
     "note": "Không lưu password trong repo. Truyền qua biến môi trường hoặc input khi chạy prompt.",
     "usernameEnv": "ETP_SMOKE_USER",

@@ -1,0 +1,36 @@
+{
+  "stt": 2,
+  "name": "Trường Mầm non 10-10 Thất Khê",
+  "domain": "mn1010",
+  "baseUrl": "https://mn1010.langson.edu.vn",
+  "originalCmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, edtech",
+  "checkedAt": "2026-08-03T10:48:12+07:00",
+  "bugs": [
+    {
+      "claim": "menu thiếu Quản lý tài khoản",
+      "status": "FIXED",
+      "evidence": "Sidebar admin ({BASE}/Admin) có mục 'Quản lý tài khoản' với submenu 'Người dùng', 'Vai trò'."
+    },
+    {
+      "claim": "menu thiếu Cộng đồng",
+      "status": "FIXED",
+      "evidence": "Sidebar admin có mục 'Cộng đồng' với submenu 'Quản lý bình luận', 'Tin thư'."
+    },
+    {
+      "claim": "menu thiếu Cấu hình hệ thống",
+      "status": "FIXED",
+      "evidence": "Sidebar admin có mục 'Cấu hình hệ thống' với đầy đủ submenu (Cấu hình nâng cao, Cấu hình menu, Danh mục, Log, Nhuận bút, Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ...)."
+    },
+    {
+      "claim": "menu thiếu Đơn vị",
+      "status": "STILL_BUG",
+      "evidence": "Trích toàn bộ text các thẻ <a> trong sidebar admin (bao gồm cả nhóm cha và mục con, không phụ thuộc trạng thái mở/đóng accordion) — không có mục nào tên 'Đơn vị'."
+    },
+    {
+      "claim": "edtech (hiển thị branding EdTech)",
+      "status": "STILL_BUG",
+      "evidence": "Trang chủ {BASE}/ title = 'Trường Mầm non 10-10 Thất Khê' (sạch). Trang etest https://mn1010-etest.langson.edu.vn/admin/exams title = 'Quản lý đề thi | EdTech' — vẫn còn hiển thị EdTech."
+    }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}
