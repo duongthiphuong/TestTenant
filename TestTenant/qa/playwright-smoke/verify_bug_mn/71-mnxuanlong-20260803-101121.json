@@ -1,0 +1,12 @@
+{
+  "stt": 71,
+  "name": "Trường Mầm non Xuân Dương",
+  "domain": "mnxuanlong",
+  "baseUrl": "https://mnxuanlong.langson.edu.vn",
+  "originalCmt": "Tên trường Xuân Dương - Domain Xuân Long",
+  "checkedAt": "2026-08-03T10:11:21Z",
+  "bugs": [
+    { "claim": "Tên trường Xuân Dương - Domain Xuân Long (domain/tên trường không khớp)", "status": "STILL_BUG", "evidence": "Trang chủ có title 'Trường Mầm non Xuân Dương' nhưng domain/subdomain là 'mnxuanlong' (Xuân Long) — vẫn còn mismatch giữa tên trường thực tế và domain như claim gốc mô tả." }
+  ],
+  "overallStatus": "STILL_HAS_BUGS"
+}

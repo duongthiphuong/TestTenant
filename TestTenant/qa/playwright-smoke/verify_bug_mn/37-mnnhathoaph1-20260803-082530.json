@@ -1,0 +1,13 @@
+{
+  "stt": 37,
+  "name": "Phân hiệu 1 Trường Mầm non Nhất Hòa",
+  "domain": "mnnhathoaph1",
+  "baseUrl": "https://mnnhathoaph1.langson.edu.vn",
+  "originalCmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị",
+  "checkedAt": "2026-08-03T08:25:30Z",
+  "bugs": [
+    { "claim": "Cấu hình nâng cao / Cấu hình menu / Cấu hình giao diện", "status": "FIXED", "evidence": "Cả 3 mục đều có mặt trong sidebar dưới nhóm 'Cấu hình hệ thống' (dạng mục con ngang hàng, không lồng 3 cấp đúng nghĩa đen như claim viết)." },
+    { "claim": "Đơn vị", "status": "STILL_BUG", "evidence": "Không tìm thấy mục 'Đơn vị' ở bất kỳ đâu trong toàn bộ sidebar admin." }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

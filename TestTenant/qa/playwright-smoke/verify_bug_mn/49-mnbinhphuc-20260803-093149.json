@@ -1,0 +1,12 @@
+{
+  "stt": 49,
+  "name": "Trường MN Bình Phúc",
+  "domain": "mnbinhphuc",
+  "baseUrl": "https://mnbinhphuc.langson.edu.vn",
+  "originalCmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện",
+  "checkedAt": "2026-08-03T09:31:49Z",
+  "bugs": [
+    { "claim": "Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện", "status": "FIXED", "evidence": "'Cấu hình nâng cao' và 'Cấu hình giao diện' đều có mặt dưới nhóm 'Cấu hình hệ thống' trong sidebar admin." }
+  ],
+  "overallStatus": "ALL_FIXED"
+}

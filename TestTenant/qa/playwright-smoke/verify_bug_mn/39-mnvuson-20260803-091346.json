@@ -1,0 +1,13 @@
+{
+  "stt": 39,
+  "name": "Trường Mầm non Vũ Sơn",
+  "domain": "mnvuson",
+  "baseUrl": "https://mnvuson.langson.edu.vn",
+  "originalCmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị",
+  "checkedAt": "2026-08-03T09:13:46Z",
+  "bugs": [
+    { "claim": "Cấu hình nâng cao / Cấu hình menu / Cấu hình giao diện", "status": "FIXED", "evidence": "Cả 3 mục đều có mặt trong sidebar dưới nhóm 'Cấu hình hệ thống'." },
+    { "claim": "Đơn vị", "status": "STILL_BUG", "evidence": "Không tìm thấy mục 'Đơn vị' ở bất kỳ đâu trong sidebar admin." }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

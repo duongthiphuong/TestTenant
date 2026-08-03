@@ -1,0 +1,12 @@
+{
+  "stt": 96,
+  "name": "Trường mầm non 19-5",
+  "domain": "mn195",
+  "baseUrl": "https://mn195.langson.edu.vn",
+  "originalCmt": "hiển thị edtech",
+  "checkedAt": "2026-08-03T10:52:12Z",
+  "bugs": [
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." }
+  ],
+  "overallStatus": "STILL_HAS_BUGS"
+}

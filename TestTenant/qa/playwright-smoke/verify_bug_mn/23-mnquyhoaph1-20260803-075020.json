@@ -1,0 +1,26 @@
+{
+  "stt": 23,
+  "name": "Phân hiệu 1 Trường Mầm non Quý Hòa",
+  "domain": "mnquyhoaph1",
+  "baseUrl": "https://mnquyhoaph1.langson.edu.vn",
+  "originalCmt": "1, Thiếu link\n2. menu thiếu màn đơn vị, edtech",
+  "checkedAt": "2026-08-03T07:50:20Z",
+  "bugs": [
+    {
+      "claim": "Thiếu link",
+      "status": "UNCLEAR",
+      "evidence": "Cmt gốc không đủ chi tiết để verify chính xác (không rõ thiếu link gì, ở trang nào)."
+    },
+    {
+      "claim": "menu thiếu màn Đơn vị",
+      "status": "STILL_BUG",
+      "evidence": "Đọc toàn bộ text link sidebar admin {BASE}/Admin — không có mục nào tên 'Đơn vị'."
+    },
+    {
+      "claim": "Hiển thị edtech",
+      "status": "FIXED",
+      "evidence": "Sidebar admin KHÔNG có nhóm menu 'Ngân hàng đề thi & câu hỏi' / 'Ngân hàng đề thi' / 'Ngân hàng câu hỏi' ở bất kỳ đâu."
+    }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

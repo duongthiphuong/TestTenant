@@ -1,0 +1,36 @@
+{
+  "stt": 24,
+  "name": "Trường Mầm non Thiện Hòa",
+  "domain": "mnthienhoa",
+  "baseUrl": "https://mnthienhoa.langson.edu.vn",
+  "originalCmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, edtech",
+  "checkedAt": "2026-08-03T07:52:16Z",
+  "bugs": [
+    {
+      "claim": "menu thiếu Quản lý tài khoản",
+      "status": "FIXED",
+      "evidence": "Sidebar admin {BASE}/Admin có mục top-level 'Quản lý tài khoản' với submenu 'Người dùng', 'Vai trò'."
+    },
+    {
+      "claim": "menu thiếu Cộng đồng",
+      "status": "FIXED",
+      "evidence": "Sidebar admin có mục top-level 'Cộng đồng' với submenu 'Quản lý bình luận', 'Tin thư'."
+    },
+    {
+      "claim": "menu thiếu Cấu hình hệ thống",
+      "status": "FIXED",
+      "evidence": "Sidebar admin có mục top-level 'Cấu hình hệ thống' với đầy đủ submenu."
+    },
+    {
+      "claim": "menu thiếu Đơn vị",
+      "status": "STILL_BUG",
+      "evidence": "Đọc toàn bộ text link sidebar admin — không có mục nào tên 'Đơn vị'."
+    },
+    {
+      "claim": "Hiển thị edtech",
+      "status": "FIXED",
+      "evidence": "Sidebar admin KHÔNG có nhóm 'Ngân hàng đề thi & câu hỏi' / 'Ngân hàng đề thi' / 'Ngân hàng câu hỏi'."
+    }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

@@ -1,0 +1,13 @@
+{
+  "stt": 85,
+  "name": "Trường Mầm non Công Sơn",
+  "domain": "mncongson",
+  "baseUrl": "https://mncongson.langson.edu.vn",
+  "originalCmt": "_ TIn tức sự kiện 404\nhiển thị edtech",
+  "checkedAt": "2026-08-03T10:35:32Z",
+  "bugs": [
+    { "claim": "Tin tức sự kiện 404", "status": "FIXED", "evidence": "Trang /tin-tuc-su-kien tải bình thường, hiển thị empty-state hợp lệ 'Chưa có tin tức.' — không có lỗi 404." },
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}
