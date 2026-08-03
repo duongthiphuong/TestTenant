@@ -1,0 +1,21 @@
+{
+  "stt": 3,
+  "name": "Trường Mầm non Hoa Hồng",
+  "domain": "mnhoahong",
+  "baseUrl": "https://mnhoahong.langson.edu.vn",
+  "originalCmt": "_menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống\n- Hiển thị edtech",
+  "checkedAt": "2026-08-03T10:49:34+07:00",
+  "bugs": [
+    {
+      "claim": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống",
+      "status": "FIXED",
+      "evidence": "Sidebar admin ({BASE}/Admin) có đầy đủ cả 3 mục top-level: 'Quản lý tài khoản' (Người dùng, Vai trò), 'Cộng đồng' (Quản lý bình luận, Tin thư), 'Cấu hình hệ thống' (Cấu hình nâng cao, Cấu hình menu, Danh mục, Log, Nhuận bút, Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ)."
+    },
+    {
+      "claim": "Hiển thị edtech",
+      "status": "STILL_BUG",
+      "evidence": "Trang chủ {BASE}/ title = 'Trường Mầm non Hoa Hồng' (sạch). Trang etest https://mnhoahong-etest.langson.edu.vn/admin/exams title = 'Quản lý đề thi | EdTech' — vẫn còn hiển thị EdTech."
+    }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}
