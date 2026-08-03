@@ -1,0 +1,108 @@
+{
+  "stt": 20,
+  "baseUrl": "https://ththcsvinhyen.langson.edu.vn",
+  "etestUrl": "https://ththcsvinhyen-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH&THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-03T11:02:26",
+  "finishedAt": "2026-08-03T11:06:05",
+  "status": "FAIL",
+  "failedSteps": ["01_crawl_public_menu", "03_admin_menu_check", "07_etest_exams"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen.langson.edu.vn/",
+      "message": "18/64 internal links PASS, 46/64 link FAIL HTTP 404 — toàn bộ mục Tài liệu (9 link), Tin tức - Sự kiện (18 link), Văn bản (19 link) đều 404. Đây là pattern 'nội dung chưa tạo, template dùng chung' tương tự đã ghi nhận ở theme tieuhoc (không phải lỗi crawl sai), nhưng vẫn tính là FAIL theo Hard Rule (≥1 link nội bộ lỗi). Danh sách 46 link lỗi: /tai-lieu/phan-mem-tien-ich, /tai-lieu/thu-vien-bai-giang-e-learning, /tai-lieu/giao-an-mau, /tai-lieu/nghien-cuu-khoa-hoc, /tai-lieu/phuong-phap-giai-bai-tap, /tai-lieu/tai-lieu-giao-trinh, /tai-lieu/de-cuong-de-thi, /tai-lieu/de-thi-hoc-sinh-gioi, /tai-lieu/danh-muc-tai-nguyen, /tin-tuc-su-kien/thong-bao, /tin-tuc-su-kien/bai-viet-chuyen-mon, /tin-tuc-su-kien/tin-tuc-tu-bo-gd-dt, /tin-tuc-su-kien/tin-tuc-tu-co-so, /tin-tuc-su-kien/tin-hoat-dong, /tin-tuc-su-kien/thi-dua-khen-thuong, /tin-tuc-su-kien/thi-va-tuyen-sinh, /tin-tuc-su-kien/chuyen-de-gddt, /tin-tuc-su-kien/van-phong, /tin-tuc-su-kien/thanh-tra, /tin-tuc-su-kien/guong-nguoi-tot-viec-tot, /tin-tuc-su-kien/xay-dung-truong-hoc-hanh-phuc, /tin-tuc-su-kien/chuyen-de-truong-hoc-hanh-phuc, /tin-tuc-su-kien/chuyen-muc-binh-dang-gioi, /tin-tuc-su-kien/to-chuc-can-bo, /tin-tuc-su-kien/ke-hoach-tai-chinh, /tin-tuc-su-kien/giao-duc-mam-non, /tin-tuc-su-kien/giao-duc-trung-hoc, /tin-tuc-su-kien/giao-duc-chuyen-nghiep, /tin-tuc-su-kien/khao-thi-kiem-dinh-clgd-cntt, /tin-tuc-su-kien/cong-doan, /van-ban-cong-van/thong-bao-gioi-thieu, /van-ban-cong-van/van-ban-chi-dao-dieu-hanh-cua-so-gddt, /van-ban-cong-van/van-ban-moi, /van-ban-cong-van/van-ban-cua-chinh-phu, /van-ban-cong-van/van-ban-cua-bo-gd-dt, /van-ban-cong-van/van-ban-cua-tinh-uy-hdnd-ubnd-tinh, /van-ban-cong-van/van-ban-so-gd-dt, /van-ban-cong-van/van-ban-quy-pham-phap-luat, /van-ban-cong-van/vbqppl-bo-giao-duc-va-dao-tao, /van-ban-cong-van/vbqppl-bo-tai-chinh, /van-ban-cong-van/vbqppl-hdnd-ubnd-tinh, /van-ban-cong-van/vbqppl-tong-hop-chuyen-nganh, /van-ban-cong-van/bai-bo-thu-tuc-hanh-chinh, /van-ban-cong-van/cong-khai-thu-tuc-hanh-chinh, /van-ban-cong-van/cac-van-ban-chi-dao-ve-cchc, /van-ban-cong-van/xet-tuyen-sinh-vao-truong-pho-thong-dan-toc-noi-tru (tất cả HTTP 404).",
+      "checkedLinks": [
+        { "url": "https://ththcsvinhyen.langson.edu.vn/tai-lieu/phan-mem-tien-ich", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcsvinhyen.langson.edu.vn/tin-tuc-su-kien/thong-bao", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcsvinhyen.langson.edu.vn/van-ban-cong-van/thong-bao-gioi-thieu", "status": 404, "result": "FAIL" }
+      ],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true }
+      ],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn (tenant=ththcs_vinhyen), về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen.langson.edu.vn/Admin",
+      "message": "Menu admin đầy đủ 79/79 (baseline khớp, không có 'Đơn vị'). Tuy nhiên Ngân hàng câu hỏi FAIL: click vào, redirect sang ththcsvinhyen-etest.langson.edu.vn/auth/login rồi báo lỗi 'Không đăng nhập được - Network Error' (không phải bị đá về login form thường, mà là lỗi network thật). Thử lại 1 lần bằng nút 'Thử đăng nhập lại' vẫn lỗi y hệt — xác nhận lỗi ổn định, không phải blip. Domain etest của tenant này (ththcsvinhyen-etest.langson.edu.vn) có vấn đề kết nối/xác thực.",
+      "missingMenuItems": [],
+      "extraMenuItems": [],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "FAIL",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận, Tin thư",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang), Cấu hình menu, Danh mục (9 mục)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen.langson.edu.vn/ChangePassword",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất - đều hiển thị text rõ ràng. 'Đổi mật khẩu' dùng biến thể iframe, hiện đúng form. Không điền/submit. 'Trang quản trị' load /Admin không lỗi. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword", "result": "PASS" },
+        { "text": "Trang quản trị", "href": "/Admin", "result": "PASS" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home'. expectedTheme (CAP_HOC input) = TH&THCS -> theo baseline liên cấp TH&THCS render theme thcs -> khớp."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcsvinhyen-etest.langson.edu.vn/admin/exams",
+      "message": "Goto trực tiếp ETEST_URL cũng gặp cùng lỗi 'Không đăng nhập được - Network Error' như step 03 phần Ngân hàng câu hỏi — xác nhận toàn bộ domain ththcsvinhyen-etest.langson.edu.vn (không chỉ route /admin/questions) đang gặp sự cố kết nối/xác thực, không hiển thị được Quản lý đề thi."
+    }
+  ]
+}

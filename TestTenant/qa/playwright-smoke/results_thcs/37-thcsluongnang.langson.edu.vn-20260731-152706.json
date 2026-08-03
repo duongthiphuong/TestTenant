@@ -1,0 +1,134 @@
+{
+  "stt": 37,
+  "baseUrl": "https://thcsluongnang.langson.edu.vn",
+  "etestUrl": "https://thcsluongnang-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T15:17:51",
+  "finishedAt": "2026-07-31T15:27:06",
+  "status": "FAIL",
+  "failedSteps": ["01_crawl_public_menu", "03_admin_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsluongnang.langson.edu.vn/",
+      "message": "Lần check đầu tiên (theo đúng quy trình, không retry): 17/81 link nội bộ FAIL do timeout 5s (đều thuộc nhóm /bai-viet/... - các bài viết cụ thể), 64/81 PASS. Danh sách 17 link FAIL: /bai-viet/truong-thcs-luong-nang-tung-bung-to-chuc-hoi-trai-chao-mung-94-nam-ngay-thanh-lap-doan-tncs-ho-chi-minh-26-3-1931-26-3-2-html-31381277, /bai-viet/sinh-hoat-cum-chuyen-mon-so-3-html-34d7ef84, /bai-viet/le-khai-giang-nam-hoc-2024-2025-html-cf3b265f, /bai-viet/stem-den-voi-hoc-sinh-truong-thcs-luong-nang-html-c3b50923, /bai-viet/hoat-dong-trai-nghiem-html-5498bb0b, /bai-viet/ngay-hoi-tien-buoc-len-doan-html-f16dc4dd, /bai-viet/xuan-am-ap-tet-se-chia-html-e81b1cba, /bai-viet/hoat-dong-trai-nghiem-chao-xuan-giap-thin-trang-tri-goi-banh-trung-ngay-tet-html-833a1f6d, /bai-viet/hoat-dong-ngoai-khoa-rung-chuong-vang-html-a55e7970, /bai-viet/hoi-khoe-phu-dong-huyen-van-quan-nam-hoc-2023-2024-html-5ad65483, /bai-viet/tham-du-le-trao-giai-cuoc-thi-sang-tao-thanh-thieu-nien-nhi-dong-toan-quoc-lan-thu-18-nam-2022-html-b640683c, /bai-viet/dien-dan-tre-em-html-f521d0c7, /bai-viet/hoi-thao-truc-tuyen-tuyen-truyen-giao-duc-cong-dong-ve-cong-html-21cd4c2c, /bai-viet/so-gd-dt-lang-son-kiem-tra-nhiem-vu-hoc-ky-ii-nam-hoc-2021-2-html-846ae58f, /bai-viet/lang-son-diem-sang-trong-cong-tac-xoa-mu-chu2-html-1b8b37f0, /bai-viet/phong-giao-duc-va-dao-tao-huyen-van-quan-to-chuc-hoi-thi-gia-html-0be3d307, /bai-viet/tkb-on-thi-thpt-qg-2017-html-98809624. Xác nhận đây KHÔNG phải lỗi công cụ test: retry riêng lẻ (tuần tự, không batch) từng URL vẫn timeout y hệt, và thử goto trực tiếp 1 URL trong đó bằng browser thật cũng bị treo tới 60s+ (vượt xa 5s), kèm sau đó browser_close cũng timeout và trang hiện chrome-error 500. Đây là dấu hiệu site có sự cố tạm thời (server chậm/quá tải) tại thời điểm check. Ghi nhận thêm: khi retry lại toàn bộ crawl sau đó (site đã hồi phục), cả 82/82 link đều PASS - xác nhận vấn đề mang tính TẠM THỜI (transient), không phải 404/500 vĩnh viễn. Theo Hard Rule 2 (không retry), kết quả CHÍNH THỨC của step này vẫn là FAIL dựa trên lần check đầu tiên.",
+      "checkedLinks": [
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/truong-thcs-luong-nang-tung-bung-to-chuc-hoi-trai-chao-mung-94-nam-ngay-thanh-lap-doan-tncs-ho-chi-minh-26-3-1931-26-3-2-html-31381277", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/sinh-hoat-cum-chuyen-mon-so-3-html-34d7ef84", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/le-khai-giang-nam-hoc-2024-2025-html-cf3b265f", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/stem-den-voi-hoc-sinh-truong-thcs-luong-nang-html-c3b50923", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/hoat-dong-trai-nghiem-html-5498bb0b", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/ngay-hoi-tien-buoc-len-doan-html-f16dc4dd", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/xuan-am-ap-tet-se-chia-html-e81b1cba", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/hoat-dong-trai-nghiem-chao-xuan-giap-thin-trang-tri-goi-banh-trung-ngay-tet-html-833a1f6d", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/hoat-dong-ngoai-khoa-rung-chuong-vang-html-a55e7970", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/hoi-khoe-phu-dong-huyen-van-quan-nam-hoc-2023-2024-html-5ad65483", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/tham-du-le-trao-giai-cuoc-thi-sang-tao-thanh-thieu-nien-nhi-dong-toan-quoc-lan-thu-18-nam-2022-html-b640683c", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/dien-dan-tre-em-html-f521d0c7", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/hoi-thao-truc-tuyen-tuyen-truyen-giao-duc-cong-dong-ve-cong-html-21cd4c2c", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/so-gd-dt-lang-son-kiem-tra-nhiem-vu-hoc-ky-ii-nam-hoc-2021-2-html-846ae58f", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/lang-son-diem-sang-trong-cong-tac-xoa-mu-chu2-html-1b8b37f0", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/phong-giao-duc-va-dao-tao-huyen-van-quan-to-chuc-hoi-thi-gia-html-0be3d307", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" },
+        { "url": "https://thcsluongnang.langson.edu.vn/bai-viet/tkb-on-thi-thpt-qg-2017-html-98809624", "status": 0, "result": "FAIL", "message": "timeout 5s (transient - retry sau đó PASS 200)" }
+      ],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true }
+      ],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsluongnang.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn (tenant=thcs_luongnang), về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập. (Lần thử đầu bị treo >60s ở /Portal/Sso/SignIn do site đang gặp sự cố tạm thời cùng lúc với step 01 - đã đóng và mở lại browser, lần 2 thành công bình thường.)"
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsluongnang.langson.edu.vn/Admin",
+      "message": "CHỈ 35/77 mục so với baseline - thiếu rất nhiều (đã xác nhận ổn định qua 3 lần load lại trang /Admin, không phải lỗi tạm thời như step 01). Ngân hàng câu hỏi VẪN xuất hiện trong menu (link còn đó) nhưng click vào bị 404 'Không tìm thấy' (xác nhận lại 2 lần, ổn định) thay vì vào được /admin/questions - nganHangCauHoiAccess FAIL thật sự (khác trường hợp SKIPPED do site không bật module - ở đây module CÓ trong menu nhưng route bị hỏng).",
+      "missingMenuItems": [
+        "Người dùng (dưới Quản lý tài khoản)",
+        "Hỏi đáp (dưới Quản lí bài viết)",
+        "Lịch làm việc (dưới Quản lí bài viết)",
+        "Cộng đồng (toàn bộ nhóm: Quản lý bình luận, Tin thư)",
+        "Thời khóa biểu (toàn bộ nhóm 9 mục)",
+        "Cấu hình hệ thống (nhóm cha)",
+        "Thông tin cơ quan",
+        "Cấu hình giao diện",
+        "Danh sách trang",
+        "Cấu hình menu",
+        "Danh mục (toàn bộ nhóm 9 mục con)",
+        "Log",
+        "Gói thuê dịch vụ (toàn bộ nhóm: Tổng quan, Quản lý dung lượng tệp tin)",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ"
+      ],
+      "extraMenuItems": ["Lịch sử hoạt động (mục lạ không khớp tên nào trong baseline, có thể là bản rút gọn/đổi tên của 'Log')"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "FAIL",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Vai trò (thiếu Người dùng)",
+        "Quản lí bài viết > Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Infographic, Câu hỏi thường gặp (thiếu Hỏi đáp, Lịch làm việc)",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cấu hình nâng cao (không rõ nhóm cha) > Thư viện tài nguyên",
+        "Lịch sử hoạt động (mục lạ)",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi (click vào Ngân hàng câu hỏi = 404)",
+        "Hướng dẫn sử dụng",
+        "KHÔNG CÓ: Cộng đồng, Thời khóa biểu, Cấu hình hệ thống (Thông tin cơ quan/Cấu hình giao diện/Danh sách trang/Cấu hình menu/Danh mục), Log, Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsluongnang.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng dù menu admin bị thiếu nhiều mục. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsluongnang.langson.edu.vn/ChangePassword",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất - đều hiển thị text rõ ràng (đọc qua DOM vì click button.etp-topbar__user-trigger bị lỗi 'element not stable' 2 lần liên tiếp - đã dùng browser_evaluate đọc trực tiếp .etp-topbar__user-menu thay thế, nội dung menu vẫn đọc được đầy đủ). 'Trang quản trị' OK (đã xác nhận qua step 03). 'Đổi mật khẩu' OK: iframe auth.qchub.vn/thcs_luongnang/iframe/change-password hiện đúng form đổi mật khẩu, xác nhận qua browser_snapshot. Không điền/submit. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword", "result": "PASS" },
+        { "text": "Trang quản trị", "href": "/Admin", "result": "PASS" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsluongnang.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home', chứa 'thcs' -> khớp expectedTheme THCS."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsluongnang-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng - hoạt động độc lập, không bị ảnh hưởng bởi vấn đề menu admin/Ngân hàng câu hỏi ở portal chính."
+    }
+  ]
+}

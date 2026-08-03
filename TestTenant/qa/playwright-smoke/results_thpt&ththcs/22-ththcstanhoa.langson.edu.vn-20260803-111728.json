@@ -1,0 +1,144 @@
+{
+  "stt": 22,
+  "baseUrl": "https://ththcstanhoa.langson.edu.vn",
+  "etestUrl": "https://ththcstanhoa-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH&THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-03T11:14:35",
+  "finishedAt": "2026-08-03T11:17:28",
+  "status": "FAIL",
+  "failedSteps": ["01_crawl_public_menu", "03_admin_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa.langson.edu.vn/",
+      "message": "55/64 internal links PASS, 9/64 link FAIL HTTP 404 — toàn bộ mục Tài liệu (/tai-lieu/*) do nội dung chưa được tạo, cùng pattern content-chưa-tạo nhưng phạm vi nhỏ hơn STT20/21 (chỉ nhóm Tài liệu, không phải cả Tin tức + Văn bản). Danh sách 9 link lỗi: /tai-lieu/phan-mem-tien-ich, /tai-lieu/thu-vien-bai-giang-e-learning, /tai-lieu/giao-an-mau, /tai-lieu/nghien-cuu-khoa-hoc, /tai-lieu/phuong-phap-giai-bai-tap, /tai-lieu/tai-lieu-giao-trinh, /tai-lieu/de-cuong-de-thi, /tai-lieu/de-thi-hoc-sinh-gioi, /tai-lieu/danh-muc-tai-nguyen (tất cả HTTP 404).",
+      "checkedLinks": [
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/phan-mem-tien-ich", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/thu-vien-bai-giang-e-learning", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/giao-an-mau", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/nghien-cuu-khoa-hoc", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/phuong-phap-giai-bai-tap", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/tai-lieu-giao-trinh", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/de-cuong-de-thi", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/de-thi-hoc-sinh-gioi", "status": 404, "result": "FAIL" },
+        { "url": "https://ththcstanhoa.langson.edu.vn/tai-lieu/danh-muc-tai-nguyen", "status": 404, "result": "FAIL" }
+      ],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true }
+      ],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn (tenant=ththcs_tanhoa), về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa.langson.edu.vn/Admin",
+      "message": "Menu admin THIẾU đúng 34/68 mục — cùng pattern PTDTBT đã ghi nhận nhiều lần trong batch: mất toàn bộ Cộng đồng, Thời khóa biểu (9 mục), Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ, phần lớn Cấu hình hệ thống; 'Quản lý tài khoản' chỉ còn Vai trò; 'Quản lí bài viết' mất Hỏi đáp + Lịch làm việc. Không có 'Đơn vị'. Ngân hàng câu hỏi vẫn truy cập được bình thường (redirect ththcstanhoa-etest.langson.edu.vn/admin/questions, không bị đá login).",
+      "missingMenuItems": [
+        "Người dùng (/Admin/Users/Index)",
+        "Hỏi đáp (/Admin/EducationTrainingPortal/HoiDap)",
+        "Lịch làm việc (/Admin/EducationTrainingPortal/LichLamViec)",
+        "Danh sách bình luận (/Admin/EducationTrainingPortal/BinhLuan)",
+        "Hạn chế/chặn email (/Admin/EducationTrainingPortal/BinhLuan/ChanEmail)",
+        "Người nhận (/Admin/Portal.TinThu/Subscribers)",
+        "Mẫu tin (/Admin/Portal.TinThu/Templates)",
+        "Chiến dịch (/Admin/Portal.TinThu/Campaigns)",
+        "Thông tin cơ quan (/Admin/EducationTrainingPortal/Pages/SiteContact)",
+        "Cấu hình giao diện (/Admin/EducationTrainingPortal/Pages/ThcsSiteLayout)",
+        "Danh sách trang (/Admin/EducationTrainingPortal/Pages)",
+        "Cấu hình menu (/Admin/Portal/Menus/Configure/4etp00001menu00000000001)",
+        "Chuyên mục (/Admin/Contents/ContentItems/Taxonomy)",
+        "Từ khóa (/Admin/Contents/ContentItems/4etp00036taxonomyblogtags1/Edit)",
+        "Tác giả - Nguồn (/Admin/Contents/ContentItems/4etp00037taxonomytacgia1/Edit)",
+        "Người ký (/Admin/Contents/ContentItems/4etp00035taxonomysign001/Edit)",
+        "Lĩnh vực (/Admin/Contents/ContentItems/4etp00035taxonomyfield01/Edit)",
+        "Cơ quan ban hành (/Admin/Contents/ContentItems/4etp00035taxonomyagency1/Edit)",
+        "Loại văn bản (/Admin/Contents/ContentItems/4etp00035taxonomydoctype/Edit)",
+        "Loại đề tài (/Admin/Contents/ContentItems/4etp00047taxonomylodt01/Edit)",
+        "Lĩnh vực nghiên cứu (/Admin/Contents/ContentItems/4etp00047taxonomylvnc01/Edit)",
+        "Tổng quan - Gói thuê dịch vụ (/Admin/Portal.TenantPlans.Tenant/Overview)",
+        "Quản lý dung lượng tệp tin (/Admin/Portal.TenantPlans.Tenant/Storage)",
+        "Quy trình biên tập (/Admin/Portal/EditorialWorkflows)",
+        "Quản lý đồng bộ (/Admin/ContentSync/History)",
+        "Thời khóa biểu (/Admin/EducationTrainingPortal/Schedule)",
+        "Năm học (/Admin/EducationTrainingPortal/Schedule/AcademicYears)",
+        "Học kỳ (/Admin/EducationTrainingPortal/Schedule/Semesters)",
+        "Lớp học (/Admin/EducationTrainingPortal/Schedule/ClassInstances)",
+        "Chương trình học (/Admin/EducationTrainingPortal/Schedule/CurriculumSubjects)",
+        "Phân công giảng dạy (/Admin/EducationTrainingPortal/Schedule/TeachingAssignments)",
+        "Ràng buộc (/Admin/EducationTrainingPortal/Schedule/ConstraintCenter)",
+        "Tổ hợp (HS nhiều lớp) (/Admin/EducationTrainingPortal/Schedule/Cohorts)",
+        "Cấu hình dữ liệu (/Admin/EducationTrainingPortal/Schedule/SchoolDataConfig)"
+      ],
+      "extraMenuItems": [],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Vai trò",
+        "Quản lí bài viết > Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cấu hình nâng cao > Thư viện tài nguyên",
+        "Lịch sử hoạt động (link trực tiếp, tương đương Log, href /Admin/AuditTrail)",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa.langson.edu.vn/ChangePassword",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất - đều hiển thị text rõ ràng. 'Đổi mật khẩu' dùng biến thể iframe, hiện đúng form. Không điền/submit. 'Trang quản trị' load /Admin không lỗi. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword", "result": "PASS" },
+        { "text": "Trang quản trị", "href": "/Admin", "result": "PASS" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home'. expectedTheme (CAP_HOC input) = TH&THCS -> theo baseline liên cấp TH&THCS render theme thcs -> khớp."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcstanhoa-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng."
+    }
+  ]
+}

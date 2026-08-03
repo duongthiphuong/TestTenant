@@ -1,0 +1,115 @@
+{
+  "stt": 76,
+  "baseUrl": "https://thtudoan.langson.edu.vn/",
+  "etestUrl": "https://thtudoan-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T08:54:04Z",
+  "finishedAt": "2026-07-31T08:56:19Z",
+  "status": "FAIL",
+  "failedSteps": ["01_public_menu_crawl"],
+  "adminMenuItems": [
+    "Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập",
+    "Quản lý tài khoản","Người dùng","Vai trò",
+    "Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp",
+    "Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh",
+    "Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail",
+    "Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (7)","Cấu hình menu",
+    "Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu",
+    "Log",
+    "Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê",
+    "Gói thuê dịch vụ","Tổng quan","Quản lý dung lượng tệp tin",
+    "Quy trình biên tập","Quản lý đồng bộ",
+    "Thời khóa biểu","Thời khóa biểu","Năm học","Học kỳ","Lớp học","Chương trình học","Phân công giảng dạy","Ràng buộc","Tổ hợp (HS nhiều lớp)","Cấu hình dữ liệu",
+    "Ngân hàng đề thi & câu hỏi","Ngân hàng đề thi","Ngân hàng câu hỏi",
+    "Hướng dẫn sử dụng"
+  ],
+  "steps": [
+    {
+      "id": "01_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "durationMs": 8000,
+      "url": "https://thtudoan.langson.edu.vn/",
+      "message": "8/79 link nội bộ FAIL (HTTP 404 thật), toàn bộ dưới mục 'Tra cứu': /tra-cuu/tra-cuu-diem-thi-tot-nghiep-thpt-nam-2026, /tra-cuu/diem-thi-tuyen-sinh-vao-10, /tra-cuu/bang-tot-nghiep, /tra-cuu/diem-thi-tuyen-sinh-10-nam-2023, /tra-cuu/danh-ba-don-vi, /tra-cuu/phong-ban-so-giao-duc-va-dao-tao, /tra-cuu/cac-phong-giao-duc-va-dao-tao, /tra-cuu/cac-truong-thpt-gdtx-gdnn-truc-thuoc. Cùng pattern lỗi hệ thống đã thấy ở STT58, 75. 71/79 link còn lại PASS.",
+      "truncated": false,
+      "checkedLinks": [
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/tra-cuu-diem-thi-tot-nghiep-thpt-nam-2026", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/diem-thi-tuyen-sinh-vao-10", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/bang-tot-nghiep", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/diem-thi-tuyen-sinh-10-nam-2023", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/danh-ba-don-vi", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/phong-ban-so-giao-duc-va-dao-tao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/cac-phong-giao-duc-va-dao-tao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://thtudoan.langson.edu.vn/tra-cuu/cac-truong-thpt-gdtx-gdnn-truc-thuoc", "status": 404, "result": "FAIL", "message": "HTTP 404" }
+      ],
+      "externalLinks": [
+        { "url": "https://www.moet.gov.vn/van-ban/vbdh/Pages/default.aspx", "text": "Hệ thống quản lý văn bản", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/trang-chu/tra-cuu/bo-thu-tuc?ma-co-quan=SGD&active-tab=cap-so", "text": "Dịch vụ công trực tuyến", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/dichvucong/danhgiacongchuc", "text": "Đánh giá chất lượng hành chính", "hrefValid": true },
+        { "url": "https://login.microsoftonline.com/login.srf", "text": "Hệ thống email giáo dục", "hrefValid": true },
+        { "url": "https://hop.moet.edu.vn/", "text": "Hệ thống họp trực tuyến", "hrefValid": true },
+        { "url": "https://smas.edu.vn/", "text": "Hệ thống quản lý trường học", "hrefValid": true }
+      ]
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 4000,
+      "url": "https://thtudoan.langson.edu.vn/",
+      "message": "Login qua a.btn-login-icon thành công, về đúng home, user-trigger hiện, không error."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Check đủ menu admin + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "durationMs": 3000,
+      "url": "https://thtudoan.langson.edu.vn/Admin",
+      "message": "Đủ 100% baseline. Không thấy 'Đơn vị' (forbidden). Ngân hàng câu hỏi mở đúng /admin/questions, không bị đá login.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS"
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create - check field hiển thị",
+      "status": "PASS",
+      "durationMs": 1500,
+      "url": "https://thtudoan.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút submit 'Tạo tin', field cơ bản đều hiển thị, không error."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 3000,
+      "url": "https://thtudoan.langson.edu.vn/",
+      "message": "3 mục đều hiển thị text. Đổi mật khẩu load iframe đúng form, không lỗi SSO, không điền/submit. Trang quản trị OK. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword" },
+        { "text": "Trang quản trị", "href": "/Admin" },
+        { "text": "Đăng xuất", "href": null, "note": "form action /Portal/Sso/LogOff, không click" }
+      ]
+    },
+    {
+      "id": "06_theme",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 200,
+      "url": "https://thtudoan.langson.edu.vn/",
+      "message": "detectedTheme=tieuhoc-body tieuhoc-body--home khớp expectedTheme=TH -> themeMatch=true."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 2000,
+      "url": "https://thtudoan-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', đủ Danh sách đề thi, .ant-table, ô tìm kiếm, nút Tạo đề thi, username quantri hiển thị, không error."
+    }
+  ]
+}

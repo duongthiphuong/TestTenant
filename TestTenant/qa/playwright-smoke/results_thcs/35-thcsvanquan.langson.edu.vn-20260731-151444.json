@@ -1,0 +1,104 @@
+{
+  "stt": 35,
+  "baseUrl": "https://thcsvanquan.langson.edu.vn",
+  "etestUrl": "https://thcsvanquan-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T15:12:39",
+  "finishedAt": "2026-07-31T15:14:44",
+  "status": "FAIL",
+  "failedSteps": ["03_admin_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsvanquan.langson.edu.vn/",
+      "message": "85/85 internal links checked, all PASS (HTTP 200). 3 external links (facebook.com, youtube.com, zalo.me) hrefValid=true. Link trong widget Chuyên mục loại theo KNOWN ISSUE. (document.title trống trên trang chủ - empty content hợp lệ, không tính lỗi.)",
+      "checkedLinks": [],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true }
+      ],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsvanquan.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn (tenant=thcs_vanquan), về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsvanquan.langson.edu.vn/Admin",
+      "message": "74/77 mục so với baseline. Toàn bộ nhóm 'Ngân hàng đề thi & câu hỏi' (gồm cả tiêu đề nhóm, 'Ngân hàng đề thi' và 'Ngân hàng câu hỏi') KHÔNG xuất hiện trong sidebar admin - site này không bật module Ngân hàng đề thi/câu hỏi (cùng pattern đã gặp ở STT44 thcsttnasam, STT2 thcsthatkhe batch trước). Không có mục 'Đơn vị'.",
+      "missingMenuItems": ["Ngân hàng đề thi (nhóm Ngân hàng đề thi & câu hỏi)", "Ngân hàng câu hỏi (nhóm Ngân hàng đề thi & câu hỏi)"],
+      "extraMenuItems": ["Địa chỉ Mail (dưới Cộng đồng > Tin thư)"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "SKIPPED",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận (Danh sách bình luận (0), Hạn chế / chặn email (0)), Tin thư (Người nhận, Mẫu tin, Chiến dịch, Địa chỉ Mail)",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang (7)), Cấu hình menu, Danh mục (Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Hướng dẫn sử dụng",
+        "KHÔNG CÓ nhóm 'Ngân hàng đề thi & câu hỏi'"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsvanquan.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsvanquan.langson.edu.vn/ChangePassword",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất - đều hiển thị text rõ ràng. 'Trang quản trị' OK. 'Đổi mật khẩu' OK: iframe auth.qchub.vn/thcs_vanquan/iframe/change-password hiện đúng form (Mật khẩu hiện tại/Mật khẩu mới/Xác nhận mật khẩu mới + nút Lưu mật khẩu), xác nhận qua browser_snapshot. Không điền/submit. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword", "result": "PASS" },
+        { "text": "Trang quản trị", "href": "/Admin", "result": "PASS" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsvanquan.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home', chứa 'thcs' -> khớp expectedTheme THCS."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsvanquan-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng - vẫn hoạt động bình thường dù thiếu module Ngân hàng đề thi & câu hỏi trong menu admin."
+    }
+  ]
+}
