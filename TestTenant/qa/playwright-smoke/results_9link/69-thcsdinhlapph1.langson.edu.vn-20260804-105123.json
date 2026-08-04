@@ -1,0 +1,117 @@
+{
+  "stt": 69,
+  "baseUrl": "https://thcsdinhlapph1.langson.edu.vn/",
+  "checkedAt": "2026-08-04T03:51:19.779Z",
+  "widgetFound": true,
+  "widgetLinksFound": 9,
+  "links": [
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/thong-bao",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/bai-viet-chuyen-mon",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/bai-viet-chuyen-mon",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/tin-tuc-tu-bo-gd-dt",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-tu-bo-gd-dt",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/tin-tuc-tu-co-so",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-tu-co-so",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/tin-hoat-dong",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-hoat-dong",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/thi-dua-khen-thuong",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/thi-va-tuyen-sinh",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/thi-va-tuyen-sinh",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/chuyen-de-gddt",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/chuyen-de-gddt",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    },
+    {
+      "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/tin-tuc-su-kien/van-phong",
+      "duplicatePathPattern": true,
+      "httpStatus": 404,
+      "status": "STILL_BROKEN",
+      "message": "HTTP 404",
+      "dedupedUrlCheck": {
+        "url": "https://thcsdinhlapph1.langson.edu.vn/tin-tuc-su-kien/van-phong",
+        "httpStatus": 200,
+        "result": "PASS"
+      }
+    }
+  ]
+}
