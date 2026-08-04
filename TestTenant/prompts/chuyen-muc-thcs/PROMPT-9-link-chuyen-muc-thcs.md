@@ -15,8 +15,8 @@ BASE_URLS:   # mỗi site 1 dòng, định dạng: <STT> | <base_url>
              # STT lấy từ cột "STT" trong Tenant xlsx tương ứng, dùng để đặt tên file result + đối chiếu ngược lại hàng trong Tenant xlsx
 - <STT> | https://ththcsquocvietph2.langson.edu.vn/   # thay bằng site thật cần dò lại, có thể liệt kê nhiều site
 
-SELECTOR_FILE: qa/playwright-smoke/selectors.etp-th.json   # chỉ dùng để lấy errorPatterns dùng chung
-RESULT_DIR: qa/playwright-smoke/results_chuyenmuc-recheck   # đổi tên nếu muốn tách theo batch/ngày chạy
+SELECTOR_FILE: prompts/etp-smoke/selectors.etp-th.json   # chỉ dùng để lấy errorPatterns dùng chung
+RESULT_DIR: results/chuyenmuc_9link                       # đổi tên nếu muốn tách theo batch/ngày chạy
 
 ## HARD RULES (bắt buộc)
 

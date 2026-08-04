@@ -30,8 +30,8 @@ BASE_URLS:   # mỗi site 1 dòng, định dạng: <base_url> | <CAP_HOC>
 USERNAME: quantri
 PASSWORD: QcB5iE@286
 
-SELECTOR_FILE: qa/playwright-smoke/selectors.etp-mamnon.json
-RESULT_DIR: qa/playwright-smoke/Results4
+SELECTOR_FILE: prompts/etp-mamnon-smoke/selectors.etp-mamnon.json
+RESULT_DIR: results/mn
 
 CRAWL_MAX_LINKS: 25   # số link tối đa được viếng cho MỖI loại crawl (menu công khai, chân trang, menu admin) trên MỖI site
 
@@ -209,7 +209,7 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
 
 Với site cần ghi file, ghi vào RESULT_DIR:
 
-`qa/playwright-smoke/results/{host}-{yyyyMMdd-HHmmss}.json`
+`results/mn/{host}-{yyyyMMdd-HHmmss}.json`
 
 Schema:
 ```json
@@ -256,7 +256,7 @@ Schema:
 
 Ngay khi bắt đầu batch, xác định 1 tên file cố định cho cả lần chạy:
 
-`qa/playwright-smoke/results/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
+`results/mn/BATCH-REPORT-{yyyyMMdd-HHmmss theo lúc bắt đầu}.md`
 
 **Sau khi chạy xong MỖI tenant** (không phải chỉ ở cuối), ghi đè (overwrite) lại toàn bộ file này với nội dung tổng hợp tính đến thời điểm đó — để nếu batch dài (chạy hàng chục/trăm tenant) mà bị dừng giữa chừng, file vẫn phản ánh đúng tiến độ đã chạy. Nội dung:
 
@@ -330,7 +330,7 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 3. Sửa `BASE_URLS` (mỗi dòng `url | CAP_HOC` lấy từ `Tenant.xlsx`), `USERNAME`, `PASSWORD`.
 4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy 8 step/site (Login → check menu admin → Admin TinTuc → crawl menu công khai → chân trang → xác định theme → crawl menu Admin → check riêng theo theme → etest), đóng browser sau mỗi site.
 5. Các step có `discoverAtRuntime: true` trong selector file sẽ tự dò ở lần chạy đầu và ghi lại selector — kiểm tra `selectors.etp-mamnon.json` sau lần chạy đầu để xác nhận selector dò được hợp lý trước khi chạy loạt lớn.
-6. Xem tiến độ + kết quả tại `qa/playwright-smoke/results/BATCH-REPORT-{timestamp}.md` — file này tự cập nhật sau mỗi tenant, chỉ nêu chi tiết tenant FAIL, tenant PASS chỉ liệt kê gọn 1 dòng. File JSON riêng từng tenant (`results/{host}-{timestamp}.json`) chỉ được tạo cho tenant FAIL.
+6. Xem tiến độ + kết quả tại `results/mn/BATCH-REPORT-{timestamp}.md` — file này tự cập nhật sau mỗi tenant, chỉ nêu chi tiết tenant FAIL, tenant PASS chỉ liệt kê gọn 1 dòng. File JSON riêng từng tenant (`results/{host}-{timestamp}.json`) chỉ được tạo cho tenant FAIL.
 
 ---
 
@@ -354,8 +354,8 @@ BASE_URLS:   # mỗi site 1 dòng; thêm bao nhiêu cũng được
 USERNAME: quantri
 PASSWORD: QcB5iE@286
 
-SELECTOR_FILE: qa/playwright-smoke/selectors.etp-mamnon.json
-RESULT_DIR: qa/playwright-smoke/results
+SELECTOR_FILE: prompts/etp-mamnon-smoke/selectors.etp-mamnon.json
+RESULT_DIR: results/mn
 
 ## HARD RULES (bắt buộc)
 
@@ -437,7 +437,7 @@ Mở browser mới → chạy tuần tự steps trong SELECTOR_FILE → ghi resu
 
 Sau mỗi BASE_URL ghi 1 file JSON vào RESULT_DIR:
 
-`qa/playwright-smoke/results/{host}-{yyyyMMdd-HHmmss}.json`
+`results/mn/{host}-{yyyyMMdd-HHmmss}.json`
 
 Schema:
 ```json
