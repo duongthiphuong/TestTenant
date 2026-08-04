@@ -1,0 +1,93 @@
+{
+  "stt": 53,
+  "baseUrl": "https://thhoangviet.langson.edu.vn/",
+  "etestUrl": "https://thhoangviet-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "finishedAt": "2026-08-04T09:32:02.850Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "03_admin_menu",
+    "05_user_menu_check",
+    "07_etest_exams"
+  ],
+  "steps": {
+    "01_crawl_public_menu": {
+      "status": "PASS",
+      "totalInternal": 102,
+      "failCount": 0,
+      "checkedLinksFail": [],
+      "externalInvalid": [],
+      "widgetSkippedCount": 0,
+      "siteError": null
+    },
+    "02_login": {
+      "status": "PASS"
+    },
+    "03_admin_menu": {
+      "status": "FAIL",
+      "hasDonVi": false,
+      "nganHangCauHoiAccess": "SKIPPED",
+      "menuCount": 32,
+      "missingMenuItems": [
+        "Người dùng",
+        "Hỏi đáp",
+        "Lịch làm việc",
+        "Quản lý bình luận",
+        "Tin thư",
+        "Thời khóa biểu",
+        "Năm học",
+        "Học kỳ",
+        "Lớp học",
+        "Chương trình học",
+        "Phân công giảng dạy",
+        "Ràng buộc",
+        "Tổ hợp (HS nhiều lớp)",
+        "Cấu hình dữ liệu",
+        "Ngân hàng đề thi",
+        "Ngân hàng câu hỏi",
+        "Thông tin cơ quan",
+        "Cấu hình giao diện",
+        "Cấu hình menu",
+        "Chuyên mục",
+        "Từ khóa",
+        "Tác giả - Nguồn",
+        "Người ký",
+        "Lĩnh vực",
+        "Cơ quan ban hành",
+        "Loại văn bản",
+        "Loại đề tài",
+        "Lĩnh vực nghiên cứu",
+        "Log",
+        "Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ"
+      ],
+      "extraMenuItems": [
+        "Lịch sử hoạt động"
+      ]
+    },
+    "04_admin_tintuc_create": {
+      "status": "PASS"
+    },
+    "05_user_menu_check": {
+      "status": "FAIL",
+      "doiMatKhau": {
+        "hasIframe": true,
+        "iframeSrc": "https://auth.qchub.vn/th_hoangviet/iframe/change-password"
+      }
+    },
+    "06_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+      "expectedTheme": "TH",
+      "themeMatch": true
+    },
+    "07_etest_exams": {
+      "status": "FAIL",
+      "message": "Trang kẹt ở URL callback OAuth thay vì hoàn tất redirect sang /admin/exams — xác nhận lặp lại ở lần test độc lập thứ 2, giống hệt pattern STT97 (th1huulung)."
+    }
+  }
+}
