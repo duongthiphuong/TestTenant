@@ -1,0 +1,63 @@
+{
+  "stt": 110,
+  "baseUrl": "https://thnhattienhl.langson.edu.vn/",
+  "etestUrl": "https://thnhattienhl-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": null,
+  "themeMatch": null,
+  "finishedAt": "2026-08-04T09:11:13.317Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "05_user_menu_check",
+    "01_crawl_public_menu"
+  ],
+  "steps": {
+    "01_crawl_public_menu": {
+      "status": "FAIL",
+      "totalInternal": null,
+      "failCount": 0,
+      "checkedLinksFail": [],
+      "externalInvalid": [],
+      "widgetSkippedCount": 0,
+      "siteError": "homepage fetch failed: Failed to parse URL from /"
+    },
+    "02_login": {
+      "status": "PASS"
+    },
+    "03_admin_menu": {
+      "status": "PASS",
+      "hasDonVi": false,
+      "nganHangCauHoiAccess": "PASS",
+      "missingMenuItems": [],
+      "extraMenuItems": [
+        "Danh sách bình luận (0)",
+        "Hạn chế / chặn email (0)",
+        "Người nhận",
+        "Mẫu tin",
+        "Chiến dịch",
+        "Địa chỉ Mail"
+      ]
+    },
+    "04_admin_tintuc_create": {
+      "status": "PASS"
+    },
+    "05_user_menu_check": {
+      "status": "FAIL",
+      "doiMatKhau": {
+        "hasIframe": true,
+        "iframeSrc": "https://auth.qchub.vn/th_nhattienhl/iframe/change-password"
+      }
+    },
+    "06_theme_check": {
+      "status": "SKIPPED",
+      "detectedTheme": null,
+      "expectedTheme": "TH",
+      "themeMatch": null
+    },
+    "07_etest_exams": {
+      "status": "PASS",
+      "note": "portal URL missing in Tenant_th.xlsx, derived from domain thnhattienhl; re-verified isolated after batch-collision false-negative"
+    }
+  }
+}
