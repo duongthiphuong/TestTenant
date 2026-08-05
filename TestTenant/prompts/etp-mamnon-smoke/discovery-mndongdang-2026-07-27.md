@@ -3,7 +3,7 @@
 - **Base URL:** https://mndongdang.langson.edu.vn/
 - **Date:** 2026-07-27
 - **Result:** PASS (all steps reachable; selectors captured)
-- **Selectors file:** `qa/playwright-smoke/selectors.etp-mamnon.json`
+- **Selectors file:** `prompts/etp-mamnon-smoke/selectors.etp-mamnon.json`
 
 ## Step results
 

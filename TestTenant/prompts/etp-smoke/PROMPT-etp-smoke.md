@@ -12,15 +12,15 @@ Bạn là agent chạy smoke test portal ETP bằng MCP Playwright.
 ## INPUT (điền trước khi chạy)
 
 BASE_URLS:   # mỗi site 1 dòng, định dạng: <STT> | <base_url> | <CAP_HOC>
-             # STT lấy từ cột "STT" trong file Tenant_*.xlsx tương ứng cấp học (Tenant_th.xlsx cho TH, Tenant_thcs.xlsx cho THCS...) — dùng để đặt tên file result + ghi vào đầu file JSON, dễ đối chiếu ngược lại hàng trong Tenant xlsx
+             # STT lấy từ cột "STT" trong file tenants/Tenant_*.xlsx tương ứng cấp học (tenants/Tenant_th.xlsx cho TH, tenants/Tenant_thcs.xlsx cho THCS...) — dùng để đặt tên file result + ghi vào đầu file JSON, dễ đối chiếu ngược lại hàng trong Tenant xlsx
              # CAP_HOC lấy từ cột "Cấp học" trong Tenant xlsx tương ứng (vd MN, TH, THCS...) — dùng để check theme
 - <STT> | https://ththatkhe.langson.edu.vn/ | TH   # thay <STT> bằng số thật lấy từ Tenant xlsx trước khi chạy
 
 USERNAME: quantri
 PASSWORD: QcB5iE@286
 
-SELECTOR_FILE: qa/playwright-smoke/selectors.etp-th.json   # dùng chung cho MỌI cấp học khác mầm non (TH, THCS, THPT...) — không đổi file theo cấp học
-RESULT_DIR: qa/playwright-smoke/results_th                 # đổi tên thư mục theo batch đang chạy, vd qa/playwright-smoke/results_thcs cho batch THCS
+SELECTOR_FILE: prompts/etp-smoke/selectors.etp-th.json   # dùng chung cho MỌI cấp học khác mầm non (TH, THCS, THPT...) — không đổi file theo cấp học
+RESULT_DIR: results/th                                    # đổi tên thư mục theo batch đang chạy, vd results/thcs cho batch THCS, results/thpt_ththcs, results/so_gdtx_dtnt...
 
 CRAWL_MAX_LINKS: 0   # 0 = không giới hạn, check TOÀN BỘ link nội bộ tìm được trong step 01 trên MỖI site. Đặt số dương (vd 40) nếu muốn cắt bớt.
 
@@ -237,7 +237,7 @@ Schema (`stt` luôn là field đầu tiên):
 ```
 (Các field `missingMenuItems`/`extraMenuItems`/`forbiddenItemsFound`/`nganHangCauHoiAccess`/`adminMenuItemsFull` chỉ xuất hiện ở step 03. Field `userMenuItemsFull` chỉ xuất hiện ở step 05. Field `checkedLinks`/`externalLinks`/`truncated` chỉ xuất hiện ở step 01.)
 
-- `stt`: lấy đúng số STT của site đó khai trong INPUT (BASE_URLS), để đối chiếu ngược lại đúng hàng trong Tenant_th.xlsx. Bắt buộc điền, không để `0`/rỗng.
+- `stt`: lấy đúng số STT của site đó khai trong INPUT (BASE_URLS), để đối chiếu ngược lại đúng hàng trong tenants/Tenant_th.xlsx (hoặc file tenants/Tenant_*.xlsx tương ứng cấp học). Bắt buộc điền, không để `0`/rỗng.
 
 - Step chưa chạy do phụ thuộc step trước fail hoàn toàn (vd. chưa login) = `SKIPPED`. Riêng phần "Ngân hàng câu hỏi" trong 03: module không có trên site = `nganHangCauHoiAccess: "SKIPPED"`, không phải cả step 03 bị skip.
 - Luôn `browser_close` trước khi kết thúc case, và trước khi qua BASE_URL kế tiếp.
