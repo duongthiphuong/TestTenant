@@ -1,0 +1,244 @@
+{
+  "id": "TBL-16",
+  "file": "TBL-16.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "DANHSACH",
+  "format": "png",
+  "difficulty": 4,
+  "seed": 1036,
+  "bytes": 397033,
+  "render": {
+    "deviceScaleFactor": 1.89,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.55,
+      "contrast": 0.86,
+      "rotate": 0.71
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC KỲ LỪA\nLạng Sơn, ngày 26 tháng 11 năm 2025\nDANH SÁCH HỌC SINH\nLớp 11B2 — Năm học 2025-2026\nDanh sách lớp 11B2\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Nguyễn Văn Tưởng 03/08/2014 Nam Dao Thôn Nà Sầm Khuyết tật\n2 Trần Văn Đức 15/05/2013 Nam Mông Thôn Bản Mạc \n3 Nông Văn Sỹ 24/06/2010 Nữ Dao Thôn Nà Sầm \n4 Lý Thị Kim Oanh 07/05/2010 Nam Sán Chay Thôn Pò Đứa \n5 Dương Văn Sửu 19/05/2012 Nữ Kinh Thôn Bản Mạc \n6 Hoàng Văn Cường 27/09/2010 Nữ Dao Thôn Bó Củng \n7 Hà Thị Tuyết Nhung 24/11/2012 Nữ Tày Thôn Bản Mạc Con thương binh\n8 Bùi Thị Hường 14/09/2014 Nữ Dao Thôn Pò Đứa \n9 Lê Hữu Thọ 14/09/2014 Nam Mông Thôn Nà Sầm \n10 Đặng Quốc Tuấn 12/04/2013 Nam Tày Thôn Nà Sầm Khuyết tật\n11 Nguyễn Hữu Ước 15/07/2014 Nữ Tày Thôn Khòn Sli \n12 Phan Đình Trứ 25/02/2010 Nữ Sán Chay Thôn Pò Đứa Khuyết tật\n13 Chu Thị Nữ 09/05/2011 Nam Kinh Thôn Bó Củng \n14 Đàm Thị Ngọc Tú 19/02/2014 Nữ Kinh Thôn Bản Mạc Hộ nghèo\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nGIÁO VIÊN CHỦ NHIỆM\nĐàm Thị Ngọc Tú",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC KỲ LỪA",
+      "Lạng Sơn, ngày 26 tháng 11 năm 2025",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 11B2 — Năm học 2025-2026",
+      "Danh sách lớp 11B2",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Nguyễn Văn Tưởng 03/08/2014 Nam Dao Thôn Nà Sầm Khuyết tật",
+      "2 Trần Văn Đức 15/05/2013 Nam Mông Thôn Bản Mạc ",
+      "3 Nông Văn Sỹ 24/06/2010 Nữ Dao Thôn Nà Sầm ",
+      "4 Lý Thị Kim Oanh 07/05/2010 Nam Sán Chay Thôn Pò Đứa ",
+      "5 Dương Văn Sửu 19/05/2012 Nữ Kinh Thôn Bản Mạc ",
+      "6 Hoàng Văn Cường 27/09/2010 Nữ Dao Thôn Bó Củng ",
+      "7 Hà Thị Tuyết Nhung 24/11/2012 Nữ Tày Thôn Bản Mạc Con thương binh",
+      "8 Bùi Thị Hường 14/09/2014 Nữ Dao Thôn Pò Đứa ",
+      "9 Lê Hữu Thọ 14/09/2014 Nam Mông Thôn Nà Sầm ",
+      "10 Đặng Quốc Tuấn 12/04/2013 Nam Tày Thôn Nà Sầm Khuyết tật",
+      "11 Nguyễn Hữu Ước 15/07/2014 Nữ Tày Thôn Khòn Sli ",
+      "12 Phan Đình Trứ 25/02/2010 Nữ Sán Chay Thôn Pò Đứa Khuyết tật",
+      "13 Chu Thị Nữ 09/05/2011 Nam Kinh Thôn Bó Củng ",
+      "14 Đàm Thị Ngọc Tú 19/02/2014 Nữ Kinh Thôn Bản Mạc Hộ nghèo",
+      "Ghi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Đàm Thị Ngọc Tú"
+    ],
+    "charCount": 1070,
+    "wordCount": 230,
+    "table": {
+      "caption": "Danh sách lớp 11B2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Nguyễn Văn Tưởng",
+          "03/08/2014",
+          "Nam",
+          "Dao",
+          "Thôn Nà Sầm",
+          "Khuyết tật"
+        ],
+        [
+          "2",
+          "Trần Văn Đức",
+          "15/05/2013",
+          "Nam",
+          "Mông",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "3",
+          "Nông Văn Sỹ",
+          "24/06/2010",
+          "Nữ",
+          "Dao",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "4",
+          "Lý Thị Kim Oanh",
+          "07/05/2010",
+          "Nam",
+          "Sán Chay",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "5",
+          "Dương Văn Sửu",
+          "19/05/2012",
+          "Nữ",
+          "Kinh",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "6",
+          "Hoàng Văn Cường",
+          "27/09/2010",
+          "Nữ",
+          "Dao",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "7",
+          "Hà Thị Tuyết Nhung",
+          "24/11/2012",
+          "Nữ",
+          "Tày",
+          "Thôn Bản Mạc",
+          "Con thương binh"
+        ],
+        [
+          "8",
+          "Bùi Thị Hường",
+          "14/09/2014",
+          "Nữ",
+          "Dao",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "9",
+          "Lê Hữu Thọ",
+          "14/09/2014",
+          "Nam",
+          "Mông",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "10",
+          "Đặng Quốc Tuấn",
+          "12/04/2013",
+          "Nam",
+          "Tày",
+          "Thôn Nà Sầm",
+          "Khuyết tật"
+        ],
+        [
+          "11",
+          "Nguyễn Hữu Ước",
+          "15/07/2014",
+          "Nữ",
+          "Tày",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "12",
+          "Phan Đình Trứ",
+          "25/02/2010",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Pò Đứa",
+          "Khuyết tật"
+        ],
+        [
+          "13",
+          "Chu Thị Nữ",
+          "09/05/2011",
+          "Nam",
+          "Kinh",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "14",
+          "Đàm Thị Ngọc Tú",
+          "19/02/2014",
+          "Nữ",
+          "Kinh",
+          "Thôn Bản Mạc",
+          "Hộ nghèo"
+        ]
+      ],
+      "cellCount": 105
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Đàm Thị Ngọc Tú"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 26 tháng 11 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "03/08/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/05/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/06/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "07/05/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "19/05/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "27/09/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/11/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "14/09/2014"
+      }
+    ]
+  }
+}

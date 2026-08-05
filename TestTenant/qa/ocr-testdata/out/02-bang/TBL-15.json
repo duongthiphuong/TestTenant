@@ -1,0 +1,157 @@
+{
+  "id": "TBL-15",
+  "file": "TBL-15.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BAOCAO",
+  "format": "png",
+  "difficulty": 4,
+  "seed": 1035,
+  "bytes": 350063,
+  "render": {
+    "deviceScaleFactor": 1.97,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.52,
+      "contrast": 0.87,
+      "rotate": -0.66
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nSố: 70/BC-NT\nHữu Lũng, ngày 17 tháng 12 năm 2024\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2024-2025\nTổng số học sinh toàn trường là 506 em, chia thành 21 lớp. Tổng số cán bộ, giáo viên, nhân viên là 55 người, trong đó 53 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 3 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 3.579.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 133 31 52 48 2 98,50\n2 Khối 7 204 19 51 132 2 99,02\n3 Khối 8 200 24 50 124 2 99,00\n4 Khối 9 98 16 27 53 2 97,96\nGhi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm\nHIỆU TRƯỞNG\nHoàng Thị Nữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM",
+      "Số: 70/BC-NT",
+      "Hữu Lũng, ngày 17 tháng 12 năm 2024",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2024-2025",
+      "Tổng số học sinh toàn trường là 506 em, chia thành 21 lớp. Tổng số cán bộ, giáo viên, nhân viên là 55 người, trong đó 53 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 3 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 3.579.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 133 31 52 48 2 98,50",
+      "2 Khối 7 204 19 51 132 2 99,02",
+      "3 Khối 8 200 24 50 124 2 99,00",
+      "4 Khối 9 98 16 27 53 2 97,96",
+      "Ghi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm",
+      "HIỆU TRƯỞNG",
+      "Hoàng Thị Nữ"
+    ],
+    "charCount": 999,
+    "wordCount": 230,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "133",
+          "31",
+          "52",
+          "48",
+          "2",
+          "98,50"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "204",
+          "19",
+          "51",
+          "132",
+          "2",
+          "99,02"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "200",
+          "24",
+          "50",
+          "124",
+          "2",
+          "99,00"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "98",
+          "16",
+          "27",
+          "53",
+          "2",
+          "97,96"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "70/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Hoàng Thị Nữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 17 tháng 12 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.579.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,50"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "99,02"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "99,00"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "97,96"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.234.567"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1,5%"
+      }
+    ]
+  }
+}

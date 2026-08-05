@@ -1,0 +1,244 @@
+{
+  "id": "TBL-01",
+  "file": "TBL-01.pdf",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BANGDIEM",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1021,
+  "bytes": 97910,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG\nBắc Sơn, ngày 27 tháng 11 năm 2024\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 12C3 — Học kỳ I, năm học 2024-2025\nBảng điểm lớp 12C3\nSTT Họ và tên Âm nhạc Tin học Công nghệ Sinh học Hoạt động trải nghiệm Hoá học ĐTB Học lực Hạnh kiểm\n1 Hoàng Văn Cường 6,2 9,5 4,6 9,2 5,0 9,5 7,3 Đạt Cần cố gắng\n2 Hứa Văn Đường 6,9 6,4 5,3 7,2 9,7 9,4 7,5 Đạt Cần cố gắng\n3 Lê Văn Ửng 5,5 6,5 6,8 7,2 9,7 9,8 7,6 Tốt Tốt\n4 Dương Văn Sửu 8,4 7,5 5,7 10,0 5,2 9,9 7,8 Đạt Đạt\n5 Phạm Thị Mỹ Duyên 8,4 4,4 9,3 4,2 4,3 9,4 6,7 Khá Tốt\n6 Hoàng Thị Ngữ 6,9 9,1 9,7 6,6 5,0 6,9 7,4 Tốt Cần cố gắng\n7 Lương Thị Ửng 8,0 4,4 7,3 7,2 9,8 4,6 6,9 Khá Khá\n8 Nguyễn Thị Tường Vi 5,4 9,1 10,0 6,9 4,9 4,4 6,8 Tốt Đạt\n9 Vi Văn Thưởng 5,5 9,7 7,9 6,3 4,5 8,7 7,1 Tốt Khá\n10 Đinh Công Tráng 6,1 9,2 7,2 9,6 7,3 7,1 7,8 Đạt Đạt\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nNguyễn Văn Tưởng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG",
+      "Bắc Sơn, ngày 27 tháng 11 năm 2024",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 12C3 — Học kỳ I, năm học 2024-2025",
+      "Bảng điểm lớp 12C3",
+      "STT Họ và tên Âm nhạc Tin học Công nghệ Sinh học Hoạt động trải nghiệm Hoá học ĐTB Học lực Hạnh kiểm",
+      "1 Hoàng Văn Cường 6,2 9,5 4,6 9,2 5,0 9,5 7,3 Đạt Cần cố gắng",
+      "2 Hứa Văn Đường 6,9 6,4 5,3 7,2 9,7 9,4 7,5 Đạt Cần cố gắng",
+      "3 Lê Văn Ửng 5,5 6,5 6,8 7,2 9,7 9,8 7,6 Tốt Tốt",
+      "4 Dương Văn Sửu 8,4 7,5 5,7 10,0 5,2 9,9 7,8 Đạt Đạt",
+      "5 Phạm Thị Mỹ Duyên 8,4 4,4 9,3 4,2 4,3 9,4 6,7 Khá Tốt",
+      "6 Hoàng Thị Ngữ 6,9 9,1 9,7 6,6 5,0 6,9 7,4 Tốt Cần cố gắng",
+      "7 Lương Thị Ửng 8,0 4,4 7,3 7,2 9,8 4,6 6,9 Khá Khá",
+      "8 Nguyễn Thị Tường Vi 5,4 9,1 10,0 6,9 4,9 4,4 6,8 Tốt Đạt",
+      "9 Vi Văn Thưởng 5,5 9,7 7,9 6,3 4,5 8,7 7,1 Tốt Khá",
+      "10 Đinh Công Tráng 6,1 9,2 7,2 9,6 7,3 7,1 7,8 Đạt Đạt",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Nguyễn Văn Tưởng"
+    ],
+    "charCount": 974,
+    "wordCount": 230,
+    "table": {
+      "caption": "Bảng điểm lớp 12C3",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Âm nhạc",
+        "Tin học",
+        "Công nghệ",
+        "Sinh học",
+        "Hoạt động trải nghiệm",
+        "Hoá học",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Hoàng Văn Cường",
+          "6,2",
+          "9,5",
+          "4,6",
+          "9,2",
+          "5,0",
+          "9,5",
+          "7,3",
+          "Đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "2",
+          "Hứa Văn Đường",
+          "6,9",
+          "6,4",
+          "5,3",
+          "7,2",
+          "9,7",
+          "9,4",
+          "7,5",
+          "Đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "3",
+          "Lê Văn Ửng",
+          "5,5",
+          "6,5",
+          "6,8",
+          "7,2",
+          "9,7",
+          "9,8",
+          "7,6",
+          "Tốt",
+          "Tốt"
+        ],
+        [
+          "4",
+          "Dương Văn Sửu",
+          "8,4",
+          "7,5",
+          "5,7",
+          "10,0",
+          "5,2",
+          "9,9",
+          "7,8",
+          "Đạt",
+          "Đạt"
+        ],
+        [
+          "5",
+          "Phạm Thị Mỹ Duyên",
+          "8,4",
+          "4,4",
+          "9,3",
+          "4,2",
+          "4,3",
+          "9,4",
+          "6,7",
+          "Khá",
+          "Tốt"
+        ],
+        [
+          "6",
+          "Hoàng Thị Ngữ",
+          "6,9",
+          "9,1",
+          "9,7",
+          "6,6",
+          "5,0",
+          "6,9",
+          "7,4",
+          "Tốt",
+          "Cần cố gắng"
+        ],
+        [
+          "7",
+          "Lương Thị Ửng",
+          "8,0",
+          "4,4",
+          "7,3",
+          "7,2",
+          "9,8",
+          "4,6",
+          "6,9",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "8",
+          "Nguyễn Thị Tường Vi",
+          "5,4",
+          "9,1",
+          "10,0",
+          "6,9",
+          "4,9",
+          "4,4",
+          "6,8",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "9",
+          "Vi Văn Thưởng",
+          "5,5",
+          "9,7",
+          "7,9",
+          "6,3",
+          "4,5",
+          "8,7",
+          "7,1",
+          "Tốt",
+          "Khá"
+        ],
+        [
+          "10",
+          "Đinh Công Tráng",
+          "6,1",
+          "9,2",
+          "7,2",
+          "9,6",
+          "7,3",
+          "7,1",
+          "7,8",
+          "Đạt",
+          "Đạt"
+        ]
+      ],
+      "cellCount": 121
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Nguyễn Văn Tưởng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 27 tháng 11 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,2"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,5"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,6"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,2"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5,0"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,4"
+      }
+    ]
+  }
+}

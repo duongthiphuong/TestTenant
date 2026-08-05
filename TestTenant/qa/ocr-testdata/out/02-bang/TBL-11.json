@@ -1,0 +1,153 @@
+{
+  "id": "TBL-11",
+  "file": "TBL-11.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BAOCAO",
+  "format": "png",
+  "difficulty": 3,
+  "seed": 1031,
+  "bytes": 432567,
+  "render": {
+    "deviceScaleFactor": 2.26,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": true,
+    "degrade": {
+      "blur": 0.37,
+      "contrast": 0.91,
+      "rotate": -0.47
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TRÀNG ĐỊNH\nSố: 190/BC-NT\nVăn Quan, ngày 26 tháng 10 năm 2025\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2025-2026\nTổng số học sinh toàn trường là 1.177 em, chia thành 14 lớp. Tổng số cán bộ, giáo viên, nhân viên là 31 người, trong đó 26 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 2 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 9.068.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 101 24 22 53 2 98,02\n2 Khối 7 150 39 23 86 2 98,67\n3 Khối 8 82 12 26 42 2 97,56\n4 Khối 9 153 32 36 83 2 98,69\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nHIỆU TRƯỞNG\nTrần Đức Hữu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TRÀNG ĐỊNH",
+      "Số: 190/BC-NT",
+      "Văn Quan, ngày 26 tháng 10 năm 2025",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2025-2026",
+      "Tổng số học sinh toàn trường là 1.177 em, chia thành 14 lớp. Tổng số cán bộ, giáo viên, nhân viên là 31 người, trong đó 26 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 2 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 9.068.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 101 24 22 53 2 98,02",
+      "2 Khối 7 150 39 23 86 2 98,67",
+      "3 Khối 8 82 12 26 42 2 97,56",
+      "4 Khối 9 153 32 36 83 2 98,69",
+      "Ghi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%",
+      "HIỆU TRƯỞNG",
+      "Trần Đức Hữu"
+    ],
+    "charCount": 984,
+    "wordCount": 230,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "101",
+          "24",
+          "22",
+          "53",
+          "2",
+          "98,02"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "150",
+          "39",
+          "23",
+          "86",
+          "2",
+          "98,67"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "82",
+          "12",
+          "26",
+          "42",
+          "2",
+          "97,56"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "153",
+          "32",
+          "36",
+          "83",
+          "2",
+          "98,69"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "190/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Trần Đức Hữu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Văn Quan, ngày 26 tháng 10 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.177"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9.068.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,02"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,67"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "97,56"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,69"
+      }
+    ]
+  }
+}

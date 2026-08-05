@@ -1,0 +1,69 @@
+{
+  "id": "IMG-04",
+  "file": "IMG-04.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "PHIEUTHU",
+  "format": "jpeg",
+  "difficulty": 1,
+  "seed": 1004,
+  "bytes": 177058,
+  "render": {
+    "deviceScaleFactor": 2.71,
+    "jpegQuality": 87,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": 0.28,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nQuyển số: 1 — Số: 0557\nVăn Quan, ngày 05 tháng 04 năm 2025\nPHIẾU THU\nHọ tên người nộp tiền: Phan Đình Trứ\nĐịa chỉ: Thôn Nà Rào, xã Hữu Lũng\nLý do nộp: Nộp quỹ hoạt động Đoàn - Đội\nSố tiền: 6.395.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 6.395.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nNguyễn Thị Phượng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC LỘC BÌNH",
+      "Quyển số: 1 — Số: 0557",
+      "Văn Quan, ngày 05 tháng 04 năm 2025",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Phan Đình Trứ",
+      "Địa chỉ: Thôn Nà Rào, xã Hữu Lũng",
+      "Lý do nộp: Nộp quỹ hoạt động Đoàn - Đội",
+      "Số tiền: 6.395.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 6.395.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Nguyễn Thị Phượng"
+    ],
+    "charCount": 403,
+    "wordCount": 89,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 1 — Số: 0557"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Nguyễn Thị Phượng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Văn Quan, ngày 05 tháng 04 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6.395.000"
+      }
+    ]
+  }
+}

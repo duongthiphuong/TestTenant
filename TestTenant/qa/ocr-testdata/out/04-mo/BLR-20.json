@@ -1,0 +1,85 @@
+{
+  "id": "BLR-20",
+  "file": "BLR-20.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "THONGBAO",
+  "format": "jpeg",
+  "difficulty": 5,
+  "seed": 1080,
+  "bytes": 11578,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": 35,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 3.6,
+      "contrast": 0.34,
+      "brightness": 1.22,
+      "noise": 0.42,
+      "noiseFreq": 0.55,
+      "bleed": 0.22,
+      "rotate": 2.2,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT ĐÌNH LẬP\nSố: 387/TB-NT\nCao Lộc, ngày 27 tháng 08 năm 2025\nTHÔNG BÁO\nVề việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh\nThực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh như sau:\n1. Thời gian và địa điểm\nThời gian: từ 27/08/2025 đến 28/08/2025\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Bế Văn Cường chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"\nPHÓ HIỆU TRƯỞNG\nHứa Văn Đường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT ĐÌNH LẬP",
+      "Số: 387/TB-NT",
+      "Cao Lộc, ngày 27 tháng 08 năm 2025",
+      "THÔNG BÁO",
+      "Về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh",
+      "Thực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh như sau:",
+      "1. Thời gian và địa điểm",
+      "Thời gian: từ 27/08/2025 đến 28/08/2025",
+      "Địa điểm: Hội trường tầng 2, khu nhà A",
+      "2. Thành phần tham dự",
+      "Ban Giám hiệu nhà trường",
+      "Toàn thể giáo viên chủ nhiệm các khối lớp",
+      "Đại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên",
+      "3. Tổ chức thực hiện",
+      "Giao đồng chí Bế Văn Cường chịu trách nhiệm chuẩn bị cơ sở vật chất",
+      "Các tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc",
+      "Ghi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"",
+      "PHÓ HIỆU TRƯỞNG",
+      "Hứa Văn Đường"
+    ],
+    "charCount": 887,
+    "wordCount": 187,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "387/TB-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "THÔNG BÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Hứa Văn Đường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 27 tháng 08 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "27/08/2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "28/08/2025"
+      }
+    ]
+  }
+}

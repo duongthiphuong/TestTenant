@@ -1,0 +1,66 @@
+{
+  "id": "HWR-04",
+  "file": "HWR-04.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "PHIEUTHU",
+  "format": "png",
+  "difficulty": 2,
+  "seed": 1084,
+  "bytes": 355538,
+  "render": {
+    "deviceScaleFactor": 2.59,
+    "jpegQuality": null,
+    "font": "Brush Script MT",
+    "handwriting": true,
+    "jitter": 0.45,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TAM THANH\nQuyển số: 18 — Số: 0257\nHữu Lũng, ngày 03 tháng 12 năm 2024\nPHIẾU THU\nHọ tên người nộp tiền: Lê Thị Ngữ\nĐịa chỉ: Thôn Nà Rào, xã Hữu Lũng\nLý do nộp: Nộp học phí học kỳ I\nSố tiền: 7.308.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 7.308.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nTriệu Văn Ngữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TAM THANH",
+      "Quyển số: 18 — Số: 0257",
+      "Hữu Lũng, ngày 03 tháng 12 năm 2024",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Lê Thị Ngữ",
+      "Địa chỉ: Thôn Nà Rào, xã Hữu Lũng",
+      "Lý do nộp: Nộp học phí học kỳ I",
+      "Số tiền: 7.308.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 7.308.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Triệu Văn Ngữ"
+    ],
+    "charCount": 386,
+    "wordCount": 87,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 18 — Số: 0257"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Triệu Văn Ngữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 03 tháng 12 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7.308.000"
+      }
+    ]
+  }
+}

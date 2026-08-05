@@ -1,0 +1,81 @@
+{
+  "id": "HWR-05",
+  "file": "HWR-05.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "BIENBAN",
+  "format": "png",
+  "difficulty": 2,
+  "seed": 1085,
+  "bytes": 597075,
+  "render": {
+    "deviceScaleFactor": 2.53,
+    "jpegQuality": null,
+    "font": "Freestyle Script",
+    "handwriting": true,
+    "jitter": 0.51,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC MẪU SƠN\nSố: 52/BB-HĐ\nLạng Sơn, ngày 10 tháng 07 năm 2025\nBIÊN BẢN HỌP\nRà soát cơ sở vật chất, thiết bị dạy học chuẩn bị cho năm học mới\nHôm nay, vào hồi 12 giờ 30 phút, ngày 10 tháng 07 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Nông Văn Sỹ\nThư ký: Phùng Văn Ổn\nThành viên: Vũ Thị Ngọc Ánh\nThành viên: Lương Thị Ửng\nII. Nội dung cuộc họp\nĐồng chí Nông Văn Sỹ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 3 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 38/41 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 11 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nTHƯ KÝ\nPhùng Văn Ổn\nCHỦ TRÌ\nNông Văn Sỹ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC MẪU SƠN",
+      "Số: 52/BB-HĐ",
+      "Lạng Sơn, ngày 10 tháng 07 năm 2025",
+      "BIÊN BẢN HỌP",
+      "Rà soát cơ sở vật chất, thiết bị dạy học chuẩn bị cho năm học mới",
+      "Hôm nay, vào hồi 12 giờ 30 phút, ngày 10 tháng 07 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Nông Văn Sỹ",
+      "Thư ký: Phùng Văn Ổn",
+      "Thành viên: Vũ Thị Ngọc Ánh",
+      "Thành viên: Lương Thị Ửng",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Nông Văn Sỹ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 3 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 38/41 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 11 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "THƯ KÝ",
+      "Phùng Văn Ổn",
+      "CHỦ TRÌ",
+      "Nông Văn Sỹ"
+    ],
+    "charCount": 1040,
+    "wordCount": 225,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "52/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Phùng Văn Ổn"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Nông Văn Sỹ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 10 tháng 07 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.812.345"
+      }
+    ]
+  }
+}

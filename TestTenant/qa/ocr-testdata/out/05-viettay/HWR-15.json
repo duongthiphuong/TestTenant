@@ -1,0 +1,67 @@
+{
+  "id": "HWR-15",
+  "file": "HWR-15.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "DONXIN",
+  "format": "png",
+  "difficulty": 4,
+  "seed": 1095,
+  "bytes": 525479,
+  "render": {
+    "deviceScaleFactor": 1.84,
+    "jpegQuality": null,
+    "font": "Segoe Print",
+    "handwriting": true,
+    "jitter": 1.17,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.17,
+      "contrast": 0.96,
+      "rotate": -0.34
+    }
+  },
+  "groundTruth": {
+    "plainText": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nCao Lộc, ngày 20 tháng 12 năm 2026\nĐƠN XIN PHÉP NGHỈ HỌC\nKính gửi: Ban Giám hiệu TRƯỜNG THCS TAM THANH\nĐồng kính gửi: Giáo viên chủ nhiệm lớp 11B2\nTên tôi là: Bế Văn Cường\nLà phụ huynh của em: Nguyễn Thị Phượng, học sinh lớp 11B2\nTôi làm đơn này xin phép cho con tôi được nghỉ học 4 ngày, kể từ 20/12/2026.\nLý do: cháu bị đau răng, phải điều trị tại phòng khám nha khoa.\nGia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.\nKính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.\nTôi xin chân thành cảm ơn!\nNGƯỜI LÀM ĐƠN\nĐặng Quốc Tuấn",
+    "lines": [
+      "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Độc lập - Tự do - Hạnh phúc",
+      "Cao Lộc, ngày 20 tháng 12 năm 2026",
+      "ĐƠN XIN PHÉP NGHỈ HỌC",
+      "Kính gửi: Ban Giám hiệu TRƯỜNG THCS TAM THANH",
+      "Đồng kính gửi: Giáo viên chủ nhiệm lớp 11B2",
+      "Tên tôi là: Bế Văn Cường",
+      "Là phụ huynh của em: Nguyễn Thị Phượng, học sinh lớp 11B2",
+      "Tôi làm đơn này xin phép cho con tôi được nghỉ học 4 ngày, kể từ 20/12/2026.",
+      "Lý do: cháu bị đau răng, phải điều trị tại phòng khám nha khoa.",
+      "Gia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.",
+      "Kính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.",
+      "Tôi xin chân thành cảm ơn!",
+      "NGƯỜI LÀM ĐƠN",
+      "Đặng Quốc Tuấn"
+    ],
+    "charCount": 651,
+    "wordCount": 143,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "ĐƠN XIN PHÉP NGHỈ HỌC"
+      },
+      {
+        "label": "Người ký",
+        "value": "Đặng Quốc Tuấn"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 20 tháng 12 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "20/12/2026"
+      }
+    ]
+  }
+}

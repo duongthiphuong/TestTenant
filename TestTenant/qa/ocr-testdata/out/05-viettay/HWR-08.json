@@ -1,0 +1,77 @@
+{
+  "id": "HWR-08",
+  "file": "HWR-08.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "BIENBAN",
+  "format": "png",
+  "difficulty": 3,
+  "seed": 1088,
+  "bytes": 611736,
+  "render": {
+    "deviceScaleFactor": 2.32,
+    "jpegQuality": null,
+    "font": "Vladimir Script",
+    "handwriting": true,
+    "jitter": 0.71,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nSố: 59/BB-HĐ\nBắc Sơn, ngày 01 tháng 06 năm 2026\nBIÊN BẢN HỌP\nXây dựng kế hoạch chuyển đổi số và ứng dụng công nghệ thông tin trong quản lý\nHôm nay, vào hồi 10 giờ 00 phút, ngày 01 tháng 06 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Hoàng Văn Cường\nThư ký: Ngô Thị Bích Liễu\nThành viên: Vũ Thị Ngọc Ánh\nThành viên: Trịnh Xuân Nghĩa\nII. Nội dung cuộc họp\nĐồng chí Hoàng Văn Cường thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 5 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 40/41 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 10 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nTHƯ KÝ\nNgô Thị Bích Liễu\nCHỦ TRÌ\nHoàng Văn Cường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC LỘC BÌNH",
+      "Số: 59/BB-HĐ",
+      "Bắc Sơn, ngày 01 tháng 06 năm 2026",
+      "BIÊN BẢN HỌP",
+      "Xây dựng kế hoạch chuyển đổi số và ứng dụng công nghệ thông tin trong quản lý",
+      "Hôm nay, vào hồi 10 giờ 00 phút, ngày 01 tháng 06 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Hoàng Văn Cường",
+      "Thư ký: Ngô Thị Bích Liễu",
+      "Thành viên: Vũ Thị Ngọc Ánh",
+      "Thành viên: Trịnh Xuân Nghĩa",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Hoàng Văn Cường thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 5 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 40/41 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 10 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)",
+      "THƯ KÝ",
+      "Ngô Thị Bích Liễu",
+      "CHỦ TRÌ",
+      "Hoàng Văn Cường"
+    ],
+    "charCount": 1072,
+    "wordCount": 234,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "59/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Ngô Thị Bích Liễu"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Hoàng Văn Cường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 01 tháng 06 năm 2026"
+      }
+    ]
+  }
+}

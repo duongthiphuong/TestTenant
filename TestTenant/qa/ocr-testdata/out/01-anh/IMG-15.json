@@ -1,0 +1,80 @@
+{
+  "id": "IMG-15",
+  "file": "IMG-15.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "CONGVAN",
+  "format": "jpeg",
+  "difficulty": 4,
+  "seed": 1015,
+  "bytes": 116879,
+  "render": {
+    "deviceScaleFactor": 1.64,
+    "jpegQuality": 56,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": -1.33,
+      "grayscale": 0
+    }
+  },
+  "groundTruth": {
+    "plainText": "UBND TỈNH LẠNG SƠN\nSỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nSố: 3375/SGDĐT-VP\nV/v hướng dẫn triển khai nhiệm vụ chuyển đổi số\nLạng Sơn, ngày 08 tháng 12 năm 2025\nKính gửi:\n- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;\n- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.\nThực hiện Kế hoạch số 153/KH-UBND ngày 08/12/2025 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:\n1. Về hạ tầng kỹ thuật\nRà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.\nBảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.\n2. Về dữ liệu và học liệu\nCập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.\nXây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.\n3. Về nhân lực\nCử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 08/12/2025.\nNhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nKT. GIÁM ĐỐC PHÓ GIÁM ĐỐC\nMai Thị Lựu",
+    "lines": [
+      "UBND TỈNH LẠNG SƠN",
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "Số: 3375/SGDĐT-VP",
+      "V/v hướng dẫn triển khai nhiệm vụ chuyển đổi số",
+      "Lạng Sơn, ngày 08 tháng 12 năm 2025",
+      "Kính gửi:",
+      "- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;",
+      "- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.",
+      "Thực hiện Kế hoạch số 153/KH-UBND ngày 08/12/2025 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:",
+      "1. Về hạ tầng kỹ thuật",
+      "Rà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.",
+      "Bảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.",
+      "2. Về dữ liệu và học liệu",
+      "Cập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.",
+      "Xây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.",
+      "3. Về nhân lực",
+      "Cử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 08/12/2025.",
+      "Nhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.",
+      "Ghi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng",
+      "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC",
+      "Mai Thị Lựu"
+    ],
+    "charCount": 1167,
+    "wordCount": 251,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "3375/SGDĐT-VP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Mai Thị Lựu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 08 tháng 12 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "08/12/2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "987.654"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "PRT-01",
+  "file": "PRT-01.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "QUYETDINH",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1041,
+  "bytes": 101871,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT BẮC SƠN\nSố: 203/QĐ-NT\nCao Lộc, ngày 13 tháng 05 năm 2025\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2025-2026\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nCăn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;\nCăn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;\nHIỆU TRƯỞNG TRƯỜNG THPT BẮC SƠN\nĐiều 1.\nKhen thưởng 44 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 3.470.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)\nHIỆU TRƯỞNG\nNgô Thị Bích Liễu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT BẮC SƠN",
+      "Số: 203/QĐ-NT",
+      "Cao Lộc, ngày 13 tháng 05 năm 2025",
+      "QUYẾT ĐỊNH",
+      "Về việc khen thưởng học sinh đạt thành tích cao năm học 2025-2026",
+      "Căn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;",
+      "Căn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;",
+      "Căn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;",
+      "HIỆU TRƯỞNG TRƯỜNG THPT BẮC SƠN",
+      "Điều 1.",
+      "Khen thưởng 44 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).",
+      "Điều 2.",
+      "Mức thưởng: 3.470.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.",
+      "Điều 3.",
+      "Các ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.",
+      "Ghi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)",
+      "HIỆU TRƯỞNG",
+      "Ngô Thị Bích Liễu"
+    ],
+    "charCount": 943,
+    "wordCount": 194,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "203/QĐ-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "QUYẾT ĐỊNH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Ngô Thị Bích Liễu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 13 tháng 05 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.470.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,75%"
+      }
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "BLR-06",
+  "file": "BLR-06.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "BAOCAO",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1066,
+  "bytes": 103712,
+  "render": {
+    "deviceScaleFactor": 2.18,
+    "jpegQuality": 74,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 1.09,
+      "contrast": 0.83,
+      "brightness": 1.06,
+      "noise": 0.11,
+      "noiseFreq": 0.81,
+      "bleed": 0,
+      "rotate": 0.58,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC MẪU SƠN\nSố: 59/BC-NT\nChi Lăng, ngày 06 tháng 03 năm 2026\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2026-2027\nTổng số học sinh toàn trường là 957 em, chia thành 12 lớp. Tổng số cán bộ, giáo viên, nhân viên là 62 người, trong đó 41 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 3 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 7.370.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 207 50 24 131 2 99,03\n2 Khối 7 87 25 30 30 2 97,70\n3 Khối 8 195 27 69 97 2 98,97\n4 Khối 9 111 10 35 64 2 98,20\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nHIỆU TRƯỞNG\nLý Thị Kim Oanh",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC MẪU SƠN",
+      "Số: 59/BC-NT",
+      "Chi Lăng, ngày 06 tháng 03 năm 2026",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2026-2027",
+      "Tổng số học sinh toàn trường là 957 em, chia thành 12 lớp. Tổng số cán bộ, giáo viên, nhân viên là 62 người, trong đó 41 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 3 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 7.370.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 207 50 24 131 2 99,03",
+      "2 Khối 7 87 25 30 30 2 97,70",
+      "3 Khối 8 195 27 69 97 2 98,97",
+      "4 Khối 9 111 10 35 64 2 98,20",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "HIỆU TRƯỞNG",
+      "Lý Thị Kim Oanh"
+    ],
+    "charCount": 994,
+    "wordCount": 226,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "207",
+          "50",
+          "24",
+          "131",
+          "2",
+          "99,03"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "87",
+          "25",
+          "30",
+          "30",
+          "2",
+          "97,70"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "195",
+          "27",
+          "69",
+          "97",
+          "2",
+          "98,97"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "111",
+          "10",
+          "35",
+          "64",
+          "2",
+          "98,20"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "59/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Lý Thị Kim Oanh"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 06 tháng 03 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7.370.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "99,03"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "97,70"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,97"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,20"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.812.345"
+      }
+    ]
+  }
+}

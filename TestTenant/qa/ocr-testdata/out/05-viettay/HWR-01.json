@@ -1,0 +1,66 @@
+{
+  "id": "HWR-01",
+  "file": "HWR-01.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "PHIEUTHU",
+  "format": "png",
+  "difficulty": 2,
+  "seed": 1081,
+  "bytes": 434239,
+  "render": {
+    "deviceScaleFactor": 2.8,
+    "jpegQuality": null,
+    "font": "Segoe Script",
+    "handwriting": true,
+    "jitter": 0.25,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS CHI LĂNG\nQuyển số: 4 — Số: 0020\nHữu Lũng, ngày 01 tháng 08 năm 2024\nPHIẾU THU\nHọ tên người nộp tiền: Lê Thị Ngữ\nĐịa chỉ: Thôn Nà Rào, xã Lạng Sơn\nLý do nộp: Nộp tiền đồng phục và sách giáo khoa\nSố tiền: 1.097.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 1.097.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nNguyễn Văn Tưởng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS CHI LĂNG",
+      "Quyển số: 4 — Số: 0020",
+      "Hữu Lũng, ngày 01 tháng 08 năm 2024",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Lê Thị Ngữ",
+      "Địa chỉ: Thôn Nà Rào, xã Lạng Sơn",
+      "Lý do nộp: Nộp tiền đồng phục và sách giáo khoa",
+      "Số tiền: 1.097.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 1.097.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Nguyễn Văn Tưởng"
+    ],
+    "charCount": 403,
+    "wordCount": 89,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 4 — Số: 0020"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Nguyễn Văn Tưởng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 01 tháng 08 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.097.000"
+      }
+    ]
+  }
+}

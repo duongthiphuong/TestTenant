@@ -1,0 +1,80 @@
+{
+  "id": "PRT-20",
+  "file": "PRT-20.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "THONGBAO",
+  "format": "pdf",
+  "difficulty": 3,
+  "seed": 1060,
+  "bytes": 100899,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 3,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nSố: 72/TB-NT\nChi Lăng, ngày 24 tháng 11 năm 2026\nTHÔNG BÁO\nVề việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh\nThực hiện kế hoạch nhiệm vụ năm học 2026-2027, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh như sau:\n1. Thời gian và địa điểm\nThời gian: từ 24/11/2026 đến 28/11/2026\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Cao Thị Ửu chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)\nHIỆU TRƯỞNG\nĐặng Quốc Tuấn",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC LỘC BÌNH",
+      "Số: 72/TB-NT",
+      "Chi Lăng, ngày 24 tháng 11 năm 2026",
+      "THÔNG BÁO",
+      "Về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh",
+      "Thực hiện kế hoạch nhiệm vụ năm học 2026-2027, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh như sau:",
+      "1. Thời gian và địa điểm",
+      "Thời gian: từ 24/11/2026 đến 28/11/2026",
+      "Địa điểm: Hội trường tầng 2, khu nhà A",
+      "2. Thành phần tham dự",
+      "Ban Giám hiệu nhà trường",
+      "Toàn thể giáo viên chủ nhiệm các khối lớp",
+      "Đại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên",
+      "3. Tổ chức thực hiện",
+      "Giao đồng chí Cao Thị Ửu chịu trách nhiệm chuẩn bị cơ sở vật chất",
+      "Các tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc",
+      "Ghi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)",
+      "HIỆU TRƯỞNG",
+      "Đặng Quốc Tuấn"
+    ],
+    "charCount": 859,
+    "wordCount": 182,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "72/TB-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "THÔNG BÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Đặng Quốc Tuấn"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 24 tháng 11 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/11/2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "28/11/2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,75%"
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "IMG-06",
+  "file": "IMG-06.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "BAOCAO",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1006,
+  "bytes": 304385,
+  "render": {
+    "deviceScaleFactor": 2.51,
+    "jpegQuality": 81,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": 0.47,
+      "grayscale": 0
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TAM THANH\nSố: 47/BC-NT\nBắc Sơn, ngày 10 tháng 03 năm 2026\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2026-2027\nTổng số học sinh toàn trường là 1.221 em, chia thành 21 lớp. Tổng số cán bộ, giáo viên, nhân viên là 72 người, trong đó 33 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 6 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 7.213.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 130 35 23 70 2 98,46\n2 Khối 7 183 53 52 76 2 98,91\n3 Khối 8 93 20 22 49 2 97,85\n4 Khối 9 212 40 65 105 2 99,06\nGhi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm\nHIỆU TRƯỞNG\nPhùng Văn Ổn",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TAM THANH",
+      "Số: 47/BC-NT",
+      "Bắc Sơn, ngày 10 tháng 03 năm 2026",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2026-2027",
+      "Tổng số học sinh toàn trường là 1.221 em, chia thành 21 lớp. Tổng số cán bộ, giáo viên, nhân viên là 72 người, trong đó 33 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 6 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 7.213.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 130 35 23 70 2 98,46",
+      "2 Khối 7 183 53 52 76 2 98,91",
+      "3 Khối 8 93 20 22 49 2 97,85",
+      "4 Khối 9 212 40 65 105 2 99,06",
+      "Ghi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm",
+      "HIỆU TRƯỞNG",
+      "Phùng Văn Ổn"
+    ],
+    "charCount": 991,
+    "wordCount": 228,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "130",
+          "35",
+          "23",
+          "70",
+          "2",
+          "98,46"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "183",
+          "53",
+          "52",
+          "76",
+          "2",
+          "98,91"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "93",
+          "20",
+          "22",
+          "49",
+          "2",
+          "97,85"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "212",
+          "40",
+          "65",
+          "105",
+          "2",
+          "99,06"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "47/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Phùng Văn Ổn"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 10 tháng 03 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.221"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7.213.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,46"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,91"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "97,85"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "99,06"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.234.567"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1,5%"
+      }
+    ]
+  }
+}

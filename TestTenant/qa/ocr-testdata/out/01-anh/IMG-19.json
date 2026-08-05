@@ -1,0 +1,125 @@
+{
+  "id": "IMG-19",
+  "file": "IMG-19.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "THOIKHOABIEU",
+  "format": "jpeg",
+  "difficulty": 5,
+  "seed": 1019,
+  "bytes": 56175,
+  "render": {
+    "deviceScaleFactor": 1.25,
+    "jpegQuality": 45,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": -1.71,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT CHUYÊN CHU VĂN AN\nTràng Định, ngày 02 tháng 12 năm 2026\nTHỜI KHOÁ BIỂU\nLớp 7B2 — Áp dụng từ 02/12/2026\nThời khoá biểu lớp 7B2\nTiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy\n1 Tiếng Anh Tin học Giáo dục công dân Công nghệ Thể dục Lịch sử\n2 Ngữ văn Toán học Ngữ văn Âm nhạc Toán học Toán học\n3 Hoạt động trải nghiệm Toán học Sinh học Toán học Âm nhạc Giáo dục công dân\n4 Hoá học Hoạt động trải nghiệm Âm nhạc Lịch sử Hoá học Địa lí\n5 Thể dục Toán học Mĩ thuật Ngữ văn Công nghệ Thể dục\nGhi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.\nPHÓ HIỆU TRƯỞNG\nNguyễn Văn Tưởng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT CHUYÊN CHU VĂN AN",
+      "Tràng Định, ngày 02 tháng 12 năm 2026",
+      "THỜI KHOÁ BIỂU",
+      "Lớp 7B2 — Áp dụng từ 02/12/2026",
+      "Thời khoá biểu lớp 7B2",
+      "Tiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy",
+      "1 Tiếng Anh Tin học Giáo dục công dân Công nghệ Thể dục Lịch sử",
+      "2 Ngữ văn Toán học Ngữ văn Âm nhạc Toán học Toán học",
+      "3 Hoạt động trải nghiệm Toán học Sinh học Toán học Âm nhạc Giáo dục công dân",
+      "4 Hoá học Hoạt động trải nghiệm Âm nhạc Lịch sử Hoá học Địa lí",
+      "5 Thể dục Toán học Mĩ thuật Ngữ văn Công nghệ Thể dục",
+      "Ghi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.",
+      "PHÓ HIỆU TRƯỞNG",
+      "Nguyễn Văn Tưởng"
+    ],
+    "charCount": 659,
+    "wordCount": 152,
+    "table": {
+      "caption": "Thời khoá biểu lớp 7B2",
+      "headers": [
+        "Tiết",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu",
+        "Thứ Bảy"
+      ],
+      "rows": [
+        [
+          "1",
+          "Tiếng Anh",
+          "Tin học",
+          "Giáo dục công dân",
+          "Công nghệ",
+          "Thể dục",
+          "Lịch sử"
+        ],
+        [
+          "2",
+          "Ngữ văn",
+          "Toán học",
+          "Ngữ văn",
+          "Âm nhạc",
+          "Toán học",
+          "Toán học"
+        ],
+        [
+          "3",
+          "Hoạt động trải nghiệm",
+          "Toán học",
+          "Sinh học",
+          "Toán học",
+          "Âm nhạc",
+          "Giáo dục công dân"
+        ],
+        [
+          "4",
+          "Hoá học",
+          "Hoạt động trải nghiệm",
+          "Âm nhạc",
+          "Lịch sử",
+          "Hoá học",
+          "Địa lí"
+        ],
+        [
+          "5",
+          "Thể dục",
+          "Toán học",
+          "Mĩ thuật",
+          "Ngữ văn",
+          "Công nghệ",
+          "Thể dục"
+        ]
+      ],
+      "cellCount": 42
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "THỜI KHOÁ BIỂU"
+      },
+      {
+        "label": "Người ký",
+        "value": "Nguyễn Văn Tưởng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 02 tháng 12 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "02/12/2026"
+      }
+    ]
+  }
+}

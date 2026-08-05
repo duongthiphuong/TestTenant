@@ -1,0 +1,75 @@
+{
+  "id": "BLR-04",
+  "file": "BLR-04.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "PHIEUTHU",
+  "format": "jpeg",
+  "difficulty": 1,
+  "seed": 1064,
+  "bytes": 88555,
+  "render": {
+    "deviceScaleFactor": 2.35,
+    "jpegQuality": 80,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.74,
+      "contrast": 0.9,
+      "brightness": 1.03,
+      "noise": 0.07,
+      "noiseFreq": 0.84,
+      "bleed": 0,
+      "rotate": 0.35,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT CHUYÊN CHU VĂN AN\nQuyển số: 6 — Số: 0813\nChi Lăng, ngày 27 tháng 02 năm 2024\nPHIẾU THU\nHọ tên người nộp tiền: Ngô Thị Bích Liễu\nĐịa chỉ: Thôn Bản Mạc, xã Cao Lộc\nLý do nộp: Nộp quỹ hoạt động Đoàn - Đội\nSố tiền: 7.243.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 7.243.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nTriệu Văn Ngữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT CHUYÊN CHU VĂN AN",
+      "Quyển số: 6 — Số: 0813",
+      "Chi Lăng, ngày 27 tháng 02 năm 2024",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Ngô Thị Bích Liễu",
+      "Địa chỉ: Thôn Bản Mạc, xã Cao Lộc",
+      "Lý do nộp: Nộp quỹ hoạt động Đoàn - Đội",
+      "Số tiền: 7.243.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 7.243.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Triệu Văn Ngữ"
+    ],
+    "charCount": 408,
+    "wordCount": 91,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 6 — Số: 0813"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Triệu Văn Ngữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 27 tháng 02 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7.243.000"
+      }
+    ]
+  }
+}

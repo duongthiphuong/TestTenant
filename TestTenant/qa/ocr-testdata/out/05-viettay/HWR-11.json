@@ -1,0 +1,85 @@
+{
+  "id": "HWR-11",
+  "file": "HWR-11.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "BIENBAN",
+  "format": "png",
+  "difficulty": 4,
+  "seed": 1091,
+  "bytes": 430514,
+  "render": {
+    "deviceScaleFactor": 2.12,
+    "jpegQuality": null,
+    "font": "Juice ITC",
+    "handwriting": true,
+    "jitter": 0.91,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TRÀNG ĐỊNH\nSố: 60/BB-HĐ\nCao Lộc, ngày 16 tháng 05 năm 2024\nBIÊN BẢN HỌP\nTriển khai công tác bồi dưỡng thường xuyên cho cán bộ quản lý và giáo viên\nHôm nay, vào hồi 13 giờ 45 phút, ngày 16 tháng 05 năm 2024, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Dương Văn Sửu\nThư ký: Đỗ Minh Khôi\nThành viên: Nguyễn Văn Tưởng\nThành viên: Phạm Thị Mỹ Duyên\nII. Nội dung cuộc họp\nĐồng chí Dương Văn Sửu thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 8 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 28/45 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 16 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm\nTHƯ KÝ\nĐỗ Minh Khôi\nCHỦ TRÌ\nDương Văn Sửu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TRÀNG ĐỊNH",
+      "Số: 60/BB-HĐ",
+      "Cao Lộc, ngày 16 tháng 05 năm 2024",
+      "BIÊN BẢN HỌP",
+      "Triển khai công tác bồi dưỡng thường xuyên cho cán bộ quản lý và giáo viên",
+      "Hôm nay, vào hồi 13 giờ 45 phút, ngày 16 tháng 05 năm 2024, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Dương Văn Sửu",
+      "Thư ký: Đỗ Minh Khôi",
+      "Thành viên: Nguyễn Văn Tưởng",
+      "Thành viên: Phạm Thị Mỹ Duyên",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Dương Văn Sửu thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 8 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 28/45 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 16 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm",
+      "THƯ KÝ",
+      "Đỗ Minh Khôi",
+      "CHỦ TRÌ",
+      "Dương Văn Sửu"
+    ],
+    "charCount": 1059,
+    "wordCount": 228,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "60/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Đỗ Minh Khôi"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Dương Văn Sửu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 16 tháng 05 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.234.567"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1,5%"
+      }
+    ]
+  }
+}

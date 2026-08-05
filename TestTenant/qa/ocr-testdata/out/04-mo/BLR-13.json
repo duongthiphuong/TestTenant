@@ -1,0 +1,72 @@
+{
+  "id": "BLR-13",
+  "file": "BLR-13.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "DONXIN",
+  "format": "jpeg",
+  "difficulty": 4,
+  "seed": 1073,
+  "bytes": 25253,
+  "render": {
+    "deviceScaleFactor": 1.59,
+    "jpegQuality": 55,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 2.35,
+      "contrast": 0.58,
+      "brightness": 1.14,
+      "noise": 0.27,
+      "noiseFreq": 0.68,
+      "bleed": 0.05,
+      "rotate": -1.39,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nBắc Sơn, ngày 15 tháng 04 năm 2024\nĐƠN XIN PHÉP NGHỈ HỌC\nKính gửi: Ban Giám hiệu TRƯỜNG THCS TRÀNG ĐỊNH\nĐồng kính gửi: Giáo viên chủ nhiệm lớp 11B2\nTên tôi là: Lý Thị Kim Oanh\nLà phụ huynh của em: Lê Thị Ngữ, học sinh lớp 11B2\nTôi làm đơn này xin phép cho con tôi được nghỉ học 3 ngày, kể từ 15/04/2024.\nLý do: cháu gia đình có việc hiếu ở quê nội.\nGia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.\nKính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.\nTôi xin chân thành cảm ơn!\nNGƯỜI LÀM ĐƠN\nVi Văn Thưởng",
+    "lines": [
+      "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Độc lập - Tự do - Hạnh phúc",
+      "Bắc Sơn, ngày 15 tháng 04 năm 2024",
+      "ĐƠN XIN PHÉP NGHỈ HỌC",
+      "Kính gửi: Ban Giám hiệu TRƯỜNG THCS TRÀNG ĐỊNH",
+      "Đồng kính gửi: Giáo viên chủ nhiệm lớp 11B2",
+      "Tên tôi là: Lý Thị Kim Oanh",
+      "Là phụ huynh của em: Lê Thị Ngữ, học sinh lớp 11B2",
+      "Tôi làm đơn này xin phép cho con tôi được nghỉ học 3 ngày, kể từ 15/04/2024.",
+      "Lý do: cháu gia đình có việc hiếu ở quê nội.",
+      "Gia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.",
+      "Kính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.",
+      "Tôi xin chân thành cảm ơn!",
+      "NGƯỜI LÀM ĐƠN",
+      "Vi Văn Thưởng"
+    ],
+    "charCount": 628,
+    "wordCount": 141,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "ĐƠN XIN PHÉP NGHỈ HỌC"
+      },
+      {
+        "label": "Người ký",
+        "value": "Vi Văn Thưởng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 15 tháng 04 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/04/2024"
+      }
+    ]
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "id": "IMG-08",
+  "file": "IMG-08.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "BANGDIEM",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1008,
+  "bytes": 293113,
+  "render": {
+    "deviceScaleFactor": 2.32,
+    "jpegQuality": 75,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": 0.66,
+      "grayscale": 0
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TAM THANH\nVăn Quan, ngày 22 tháng 09 năm 2025\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 12C3 — Học kỳ I, năm học 2025-2026\nBảng điểm lớp 12C3\nSTT Họ và tên Lịch sử Tin học Toán học Sinh học Mĩ thuật Hoá học ĐTB Học lực Hạnh kiểm\n1 Nguyễn Hữu Ước 9,9 4,2 6,2 6,1 6,2 8,9 6,9 Khá Đạt\n2 Đỗ Minh Khôi 4,1 6,1 8,3 6,0 8,4 9,5 7,1 Đạt Cần cố gắng\n3 Trần Văn Đức 8,4 9,7 8,3 5,4 6,1 7,4 7,6 Khá Tốt\n4 Bế Văn Cường 9,3 7,0 7,3 5,0 8,1 5,1 7,0 Đạt Đạt\n5 Hứa Văn Đường 6,4 6,2 7,8 5,0 4,9 4,8 5,9 Khá Khá\n6 Đinh Công Tráng 7,2 7,1 4,3 9,8 5,2 7,1 6,8 Tốt Đạt\n7 Phan Đình Trứ 6,7 7,0 6,2 7,3 8,6 5,1 6,8 Chưa đạt Tốt\n8 Lương Thị Ửng 4,1 10,0 5,3 8,2 8,0 9,3 7,5 Tốt Cần cố gắng\n9 Triệu Văn Ngữ 5,6 8,2 4,8 5,2 7,6 6,4 6,3 Chưa đạt Cần cố gắng\n10 Đặng Quốc Tuấn 7,6 8,9 8,2 5,8 4,6 9,2 7,4 Khá Cần cố gắng\n11 Chu Thị Nữ 9,1 4,3 4,2 5,8 9,3 4,9 6,3 Tốt Đạt\n12 Lý Thị Kim Oanh 5,5 10,0 5,9 4,4 8,9 5,0 6,6 Chưa đạt Tốt\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nLý Thị Kim Oanh",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TAM THANH",
+      "Văn Quan, ngày 22 tháng 09 năm 2025",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 12C3 — Học kỳ I, năm học 2025-2026",
+      "Bảng điểm lớp 12C3",
+      "STT Họ và tên Lịch sử Tin học Toán học Sinh học Mĩ thuật Hoá học ĐTB Học lực Hạnh kiểm",
+      "1 Nguyễn Hữu Ước 9,9 4,2 6,2 6,1 6,2 8,9 6,9 Khá Đạt",
+      "2 Đỗ Minh Khôi 4,1 6,1 8,3 6,0 8,4 9,5 7,1 Đạt Cần cố gắng",
+      "3 Trần Văn Đức 8,4 9,7 8,3 5,4 6,1 7,4 7,6 Khá Tốt",
+      "4 Bế Văn Cường 9,3 7,0 7,3 5,0 8,1 5,1 7,0 Đạt Đạt",
+      "5 Hứa Văn Đường 6,4 6,2 7,8 5,0 4,9 4,8 5,9 Khá Khá",
+      "6 Đinh Công Tráng 7,2 7,1 4,3 9,8 5,2 7,1 6,8 Tốt Đạt",
+      "7 Phan Đình Trứ 6,7 7,0 6,2 7,3 8,6 5,1 6,8 Chưa đạt Tốt",
+      "8 Lương Thị Ửng 4,1 10,0 5,3 8,2 8,0 9,3 7,5 Tốt Cần cố gắng",
+      "9 Triệu Văn Ngữ 5,6 8,2 4,8 5,2 7,6 6,4 6,3 Chưa đạt Cần cố gắng",
+      "10 Đặng Quốc Tuấn 7,6 8,9 8,2 5,8 4,6 9,2 7,4 Khá Cần cố gắng",
+      "11 Chu Thị Nữ 9,1 4,3 4,2 5,8 9,3 4,9 6,3 Tốt Đạt",
+      "12 Lý Thị Kim Oanh 5,5 10,0 5,9 4,4 8,9 5,0 6,6 Chưa đạt Tốt",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Lý Thị Kim Oanh"
+    ],
+    "charCount": 1074,
+    "wordCount": 258,
+    "table": {
+      "caption": "Bảng điểm lớp 12C3",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Lịch sử",
+        "Tin học",
+        "Toán học",
+        "Sinh học",
+        "Mĩ thuật",
+        "Hoá học",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Nguyễn Hữu Ước",
+          "9,9",
+          "4,2",
+          "6,2",
+          "6,1",
+          "6,2",
+          "8,9",
+          "6,9",
+          "Khá",
+          "Đạt"
+        ],
+        [
+          "2",
+          "Đỗ Minh Khôi",
+          "4,1",
+          "6,1",
+          "8,3",
+          "6,0",
+          "8,4",
+          "9,5",
+          "7,1",
+          "Đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "3",
+          "Trần Văn Đức",
+          "8,4",
+          "9,7",
+          "8,3",
+          "5,4",
+          "6,1",
+          "7,4",
+          "7,6",
+          "Khá",
+          "Tốt"
+        ],
+        [
+          "4",
+          "Bế Văn Cường",
+          "9,3",
+          "7,0",
+          "7,3",
+          "5,0",
+          "8,1",
+          "5,1",
+          "7,0",
+          "Đạt",
+          "Đạt"
+        ],
+        [
+          "5",
+          "Hứa Văn Đường",
+          "6,4",
+          "6,2",
+          "7,8",
+          "5,0",
+          "4,9",
+          "4,8",
+          "5,9",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "6",
+          "Đinh Công Tráng",
+          "7,2",
+          "7,1",
+          "4,3",
+          "9,8",
+          "5,2",
+          "7,1",
+          "6,8",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "7",
+          "Phan Đình Trứ",
+          "6,7",
+          "7,0",
+          "6,2",
+          "7,3",
+          "8,6",
+          "5,1",
+          "6,8",
+          "Chưa đạt",
+          "Tốt"
+        ],
+        [
+          "8",
+          "Lương Thị Ửng",
+          "4,1",
+          "10,0",
+          "5,3",
+          "8,2",
+          "8,0",
+          "9,3",
+          "7,5",
+          "Tốt",
+          "Cần cố gắng"
+        ],
+        [
+          "9",
+          "Triệu Văn Ngữ",
+          "5,6",
+          "8,2",
+          "4,8",
+          "5,2",
+          "7,6",
+          "6,4",
+          "6,3",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "10",
+          "Đặng Quốc Tuấn",
+          "7,6",
+          "8,9",
+          "8,2",
+          "5,8",
+          "4,6",
+          "9,2",
+          "7,4",
+          "Khá",
+          "Cần cố gắng"
+        ],
+        [
+          "11",
+          "Chu Thị Nữ",
+          "9,1",
+          "4,3",
+          "4,2",
+          "5,8",
+          "9,3",
+          "4,9",
+          "6,3",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "12",
+          "Lý Thị Kim Oanh",
+          "5,5",
+          "10,0",
+          "5,9",
+          "4,4",
+          "8,9",
+          "5,0",
+          "6,6",
+          "Chưa đạt",
+          "Tốt"
+        ]
+      ],
+      "cellCount": 143
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Lý Thị Kim Oanh"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Văn Quan, ngày 22 tháng 09 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,2"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,2"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,1"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,1"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,3"
+      }
+    ]
+  }
+}

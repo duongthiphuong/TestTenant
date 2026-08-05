@@ -1,0 +1,80 @@
+{
+  "id": "BLR-11",
+  "file": "BLR-11.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "QUYETDINH",
+  "format": "jpeg",
+  "difficulty": 3,
+  "seed": 1071,
+  "bytes": 43089,
+  "render": {
+    "deviceScaleFactor": 1.76,
+    "jpegQuality": 60,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 1.99,
+      "contrast": 0.65,
+      "brightness": 1.12,
+      "noise": 0.22,
+      "noiseFreq": 0.72,
+      "bleed": 0,
+      "rotate": -1.16,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC MẪU SƠN\nSố: 882/QĐ-NT\nVăn Quan, ngày 19 tháng 06 năm 2024\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025\nXét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;\nCăn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;\nCăn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;\nHIỆU TRƯỞNG TRƯỜNG TIỂU HỌC MẪU SƠN\nĐiều 1.\nKhen thưởng 21 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 4.249.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"\nHIỆU TRƯỞNG\nPhạm Thị Mỹ Duyên",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC MẪU SƠN",
+      "Số: 882/QĐ-NT",
+      "Văn Quan, ngày 19 tháng 06 năm 2024",
+      "QUYẾT ĐỊNH",
+      "Về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025",
+      "Xét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;",
+      "Căn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;",
+      "Căn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;",
+      "HIỆU TRƯỞNG TRƯỜNG TIỂU HỌC MẪU SƠN",
+      "Điều 1.",
+      "Khen thưởng 21 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).",
+      "Điều 2.",
+      "Mức thưởng: 4.249.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.",
+      "Điều 3.",
+      "Các ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.",
+      "Ghi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"",
+      "HIỆU TRƯỞNG",
+      "Phạm Thị Mỹ Duyên"
+    ],
+    "charCount": 920,
+    "wordCount": 188,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "882/QĐ-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "QUYẾT ĐỊNH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Phạm Thị Mỹ Duyên"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Văn Quan, ngày 19 tháng 06 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4.249.000"
+      }
+    ]
+  }
+}

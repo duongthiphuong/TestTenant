@@ -1,0 +1,75 @@
+{
+  "id": "BLR-14",
+  "file": "BLR-14.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "PHIEUTHU",
+  "format": "jpeg",
+  "difficulty": 4,
+  "seed": 1074,
+  "bytes": 21527,
+  "render": {
+    "deviceScaleFactor": 1.51,
+    "jpegQuality": 52,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 2.53,
+      "contrast": 0.55,
+      "brightness": 1.15,
+      "noise": 0.29,
+      "noiseFreq": 0.66,
+      "bleed": 0.07,
+      "rotate": 1.51,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT BẮC SƠN\nQuyển số: 13 — Số: 0683\nChi Lăng, ngày 15 tháng 03 năm 2026\nPHIẾU THU\nHọ tên người nộp tiền: Nông Văn Sỹ\nĐịa chỉ: Thôn Bản Mạc, xã Lạng Sơn\nLý do nộp: Nộp học phí học kỳ I\nSố tiền: 2.246.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 2.246.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nBùi Thị Hường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT BẮC SƠN",
+      "Quyển số: 13 — Số: 0683",
+      "Chi Lăng, ngày 15 tháng 03 năm 2026",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Nông Văn Sỹ",
+      "Địa chỉ: Thôn Bản Mạc, xã Lạng Sơn",
+      "Lý do nộp: Nộp học phí học kỳ I",
+      "Số tiền: 2.246.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 2.246.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Bùi Thị Hường"
+    ],
+    "charCount": 386,
+    "wordCount": 87,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 13 — Số: 0683"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Bùi Thị Hường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 15 tháng 03 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "2.246.000"
+      }
+    ]
+  }
+}

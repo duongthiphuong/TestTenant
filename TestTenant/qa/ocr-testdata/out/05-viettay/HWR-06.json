@@ -1,0 +1,63 @@
+{
+  "id": "HWR-06",
+  "file": "HWR-06.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "DONXIN",
+  "format": "png",
+  "difficulty": 3,
+  "seed": 1086,
+  "bytes": 393212,
+  "render": {
+    "deviceScaleFactor": 2.46,
+    "jpegQuality": null,
+    "font": "Mistral",
+    "handwriting": true,
+    "jitter": 0.58,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nTràng Định, ngày 07 tháng 05 năm 2024\nĐƠN XIN PHÉP NGHỈ HỌC\nKính gửi: Ban Giám hiệu TRƯỜNG THPT VIỆT BẮC\nĐồng kính gửi: Giáo viên chủ nhiệm lớp 8C2\nTên tôi là: Bùi Thị Hường\nLà phụ huynh của em: Phạm Thị Mỹ Duyên, học sinh lớp 8C2\nTôi làm đơn này xin phép cho con tôi được nghỉ học 5 ngày, kể từ 07/05/2024.\nLý do: cháu tham gia giải bóng đá học sinh cấp tỉnh.\nGia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.\nKính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.\nTôi xin chân thành cảm ơn!\nNGƯỜI LÀM ĐƠN\nDương Văn Sửu",
+    "lines": [
+      "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Độc lập - Tự do - Hạnh phúc",
+      "Tràng Định, ngày 07 tháng 05 năm 2024",
+      "ĐƠN XIN PHÉP NGHỈ HỌC",
+      "Kính gửi: Ban Giám hiệu TRƯỜNG THPT VIỆT BẮC",
+      "Đồng kính gửi: Giáo viên chủ nhiệm lớp 8C2",
+      "Tên tôi là: Bùi Thị Hường",
+      "Là phụ huynh của em: Phạm Thị Mỹ Duyên, học sinh lớp 8C2",
+      "Tôi làm đơn này xin phép cho con tôi được nghỉ học 5 ngày, kể từ 07/05/2024.",
+      "Lý do: cháu tham gia giải bóng đá học sinh cấp tỉnh.",
+      "Gia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.",
+      "Kính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.",
+      "Tôi xin chân thành cảm ơn!",
+      "NGƯỜI LÀM ĐƠN",
+      "Dương Văn Sửu"
+    ],
+    "charCount": 640,
+    "wordCount": 142,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "ĐƠN XIN PHÉP NGHỈ HỌC"
+      },
+      {
+        "label": "Người ký",
+        "value": "Dương Văn Sửu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 07 tháng 05 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "07/05/2024"
+      }
+    ]
+  }
+}

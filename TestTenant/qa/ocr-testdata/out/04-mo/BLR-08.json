@@ -1,0 +1,267 @@
+{
+  "id": "BLR-08",
+  "file": "BLR-08.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "BANGDIEM",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1068,
+  "bytes": 101009,
+  "render": {
+    "deviceScaleFactor": 2.01,
+    "jpegQuality": 68,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 1.45,
+      "contrast": 0.76,
+      "brightness": 1.08,
+      "noise": 0.15,
+      "noiseFreq": 0.77,
+      "bleed": 0,
+      "rotate": 0.81,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU\nBắc Sơn, ngày 13 tháng 01 năm 2025\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 8C1 — Học kỳ I, năm học 2025-2026\nBảng điểm lớp 8C1\nSTT Họ và tên Sinh học Âm nhạc Vật lí Thể dục Hoạt động trải nghiệm Giáo dục công dân ĐTB Học lực Hạnh kiểm\n1 Vũ Thị Ngọc Ánh 4,7 8,0 4,3 6,9 6,8 9,7 6,7 Tốt Đạt\n2 Triệu Văn Ngữ 9,2 8,8 5,2 5,2 7,1 5,6 6,9 Khá Tốt\n3 Lý Thị Kim Oanh 5,3 5,1 9,2 4,2 5,7 4,0 5,6 Chưa đạt Đạt\n4 La Thị Ưng 8,9 8,2 9,4 8,6 7,0 9,0 8,5 Tốt Đạt\n5 Mai Thị Lựu 6,0 4,1 6,5 6,0 6,9 9,9 6,6 Tốt Khá\n6 Trịnh Xuân Nghĩa 7,2 5,4 6,9 6,5 9,3 5,9 6,9 Đạt Tốt\n7 Chu Thị Nữ 8,6 9,5 9,1 9,9 6,3 4,2 7,9 Đạt Tốt\n8 Nguyễn Hữu Ước 9,6 7,5 8,0 8,0 5,2 5,4 7,3 Chưa đạt Khá\n9 Bế Văn Cường 7,3 6,1 5,7 6,3 4,8 9,7 6,6 Tốt Tốt\n10 Trần Đức Hữu 6,4 7,1 6,4 8,7 9,9 4,5 7,2 Khá Khá\n11 Nguyễn Thị Phượng 9,1 8,2 5,4 9,0 6,4 6,4 7,4 Khá Đạt\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nVũ Thị Ngọc Ánh",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU",
+      "Bắc Sơn, ngày 13 tháng 01 năm 2025",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 8C1 — Học kỳ I, năm học 2025-2026",
+      "Bảng điểm lớp 8C1",
+      "STT Họ và tên Sinh học Âm nhạc Vật lí Thể dục Hoạt động trải nghiệm Giáo dục công dân ĐTB Học lực Hạnh kiểm",
+      "1 Vũ Thị Ngọc Ánh 4,7 8,0 4,3 6,9 6,8 9,7 6,7 Tốt Đạt",
+      "2 Triệu Văn Ngữ 9,2 8,8 5,2 5,2 7,1 5,6 6,9 Khá Tốt",
+      "3 Lý Thị Kim Oanh 5,3 5,1 9,2 4,2 5,7 4,0 5,6 Chưa đạt Đạt",
+      "4 La Thị Ưng 8,9 8,2 9,4 8,6 7,0 9,0 8,5 Tốt Đạt",
+      "5 Mai Thị Lựu 6,0 4,1 6,5 6,0 6,9 9,9 6,6 Tốt Khá",
+      "6 Trịnh Xuân Nghĩa 7,2 5,4 6,9 6,5 9,3 5,9 6,9 Đạt Tốt",
+      "7 Chu Thị Nữ 8,6 9,5 9,1 9,9 6,3 4,2 7,9 Đạt Tốt",
+      "8 Nguyễn Hữu Ước 9,6 7,5 8,0 8,0 5,2 5,4 7,3 Chưa đạt Khá",
+      "9 Bế Văn Cường 7,3 6,1 5,7 6,3 4,8 9,7 6,6 Tốt Tốt",
+      "10 Trần Đức Hữu 6,4 7,1 6,4 8,7 9,9 4,5 7,2 Khá Khá",
+      "11 Nguyễn Thị Phượng 9,1 8,2 5,4 9,0 6,4 6,4 7,4 Khá Đạt",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Vũ Thị Ngọc Ánh"
+    ],
+    "charCount": 1010,
+    "wordCount": 242,
+    "table": {
+      "caption": "Bảng điểm lớp 8C1",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Sinh học",
+        "Âm nhạc",
+        "Vật lí",
+        "Thể dục",
+        "Hoạt động trải nghiệm",
+        "Giáo dục công dân",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Vũ Thị Ngọc Ánh",
+          "4,7",
+          "8,0",
+          "4,3",
+          "6,9",
+          "6,8",
+          "9,7",
+          "6,7",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "2",
+          "Triệu Văn Ngữ",
+          "9,2",
+          "8,8",
+          "5,2",
+          "5,2",
+          "7,1",
+          "5,6",
+          "6,9",
+          "Khá",
+          "Tốt"
+        ],
+        [
+          "3",
+          "Lý Thị Kim Oanh",
+          "5,3",
+          "5,1",
+          "9,2",
+          "4,2",
+          "5,7",
+          "4,0",
+          "5,6",
+          "Chưa đạt",
+          "Đạt"
+        ],
+        [
+          "4",
+          "La Thị Ưng",
+          "8,9",
+          "8,2",
+          "9,4",
+          "8,6",
+          "7,0",
+          "9,0",
+          "8,5",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "5",
+          "Mai Thị Lựu",
+          "6,0",
+          "4,1",
+          "6,5",
+          "6,0",
+          "6,9",
+          "9,9",
+          "6,6",
+          "Tốt",
+          "Khá"
+        ],
+        [
+          "6",
+          "Trịnh Xuân Nghĩa",
+          "7,2",
+          "5,4",
+          "6,9",
+          "6,5",
+          "9,3",
+          "5,9",
+          "6,9",
+          "Đạt",
+          "Tốt"
+        ],
+        [
+          "7",
+          "Chu Thị Nữ",
+          "8,6",
+          "9,5",
+          "9,1",
+          "9,9",
+          "6,3",
+          "4,2",
+          "7,9",
+          "Đạt",
+          "Tốt"
+        ],
+        [
+          "8",
+          "Nguyễn Hữu Ước",
+          "9,6",
+          "7,5",
+          "8,0",
+          "8,0",
+          "5,2",
+          "5,4",
+          "7,3",
+          "Chưa đạt",
+          "Khá"
+        ],
+        [
+          "9",
+          "Bế Văn Cường",
+          "7,3",
+          "6,1",
+          "5,7",
+          "6,3",
+          "4,8",
+          "9,7",
+          "6,6",
+          "Tốt",
+          "Tốt"
+        ],
+        [
+          "10",
+          "Trần Đức Hữu",
+          "6,4",
+          "7,1",
+          "6,4",
+          "8,7",
+          "9,9",
+          "4,5",
+          "7,2",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "11",
+          "Nguyễn Thị Phượng",
+          "9,1",
+          "8,2",
+          "5,4",
+          "9,0",
+          "6,4",
+          "6,4",
+          "7,4",
+          "Khá",
+          "Đạt"
+        ]
+      ],
+      "cellCount": 132
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Vũ Thị Ngọc Ánh"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 13 tháng 01 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,0"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,8"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,2"
+      }
+    ]
+  }
+}

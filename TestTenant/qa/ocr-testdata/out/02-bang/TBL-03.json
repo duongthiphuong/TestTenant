@@ -1,0 +1,149 @@
+{
+  "id": "TBL-03",
+  "file": "TBL-03.pdf",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BAOCAO",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1023,
+  "bytes": 105425,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "borderless",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU\nSố: 42/BC-NT\nChi Lăng, ngày 16 tháng 12 năm 2024\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2024-2025\nTổng số học sinh toàn trường là 770 em, chia thành 27 lớp. Tổng số cán bộ, giáo viên, nhân viên là 61 người, trong đó 53 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 4 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 5.100.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 114 30 40 42 2 98,25\n2 Khối 7 145 22 40 81 2 98,62\n3 Khối 8 105 30 29 44 2 98,10\n4 Khối 9 160 26 39 93 2 98,75\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nHIỆU TRƯỞNG\nVũ Thị Ngọc Ánh",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU",
+      "Số: 42/BC-NT",
+      "Chi Lăng, ngày 16 tháng 12 năm 2024",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2024-2025",
+      "Tổng số học sinh toàn trường là 770 em, chia thành 27 lớp. Tổng số cán bộ, giáo viên, nhân viên là 61 người, trong đó 53 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 4 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 5.100.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 114 30 40 42 2 98,25",
+      "2 Khối 7 145 22 40 81 2 98,62",
+      "3 Khối 8 105 30 29 44 2 98,10",
+      "4 Khối 9 160 26 39 93 2 98,75",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "HIỆU TRƯỞNG",
+      "Vũ Thị Ngọc Ánh"
+    ],
+    "charCount": 1000,
+    "wordCount": 226,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "114",
+          "30",
+          "40",
+          "42",
+          "2",
+          "98,25"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "145",
+          "22",
+          "40",
+          "81",
+          "2",
+          "98,62"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "105",
+          "30",
+          "29",
+          "44",
+          "2",
+          "98,10"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "160",
+          "26",
+          "39",
+          "93",
+          "2",
+          "98,75"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "42/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Vũ Thị Ngọc Ánh"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 16 tháng 12 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5.100.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,25"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,62"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,10"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,75"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.812.345"
+      }
+    ]
+  }
+}

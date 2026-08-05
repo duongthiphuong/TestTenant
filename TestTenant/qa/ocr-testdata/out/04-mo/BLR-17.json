@@ -1,0 +1,269 @@
+{
+  "id": "BLR-17",
+  "file": "BLR-17.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "DANHSACH",
+  "format": "jpeg",
+  "difficulty": 5,
+  "seed": 1077,
+  "bytes": 25912,
+  "render": {
+    "deviceScaleFactor": 1.25,
+    "jpegQuality": 43,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 3.06,
+      "contrast": 0.44,
+      "brightness": 1.19,
+      "noise": 0.35,
+      "noiseFreq": 0.61,
+      "bleed": 0.15,
+      "rotate": -1.85,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT VIỆT BẮC\nHữu Lũng, ngày 26 tháng 08 năm 2024\nDANH SÁCH HỌC SINH\nLớp 7B2 — Năm học 2024-2025\nDanh sách lớp 7B2\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Chu Văn Lượng 22/03/2014 Nữ Mông Thôn Khòn Sli Khuyết tật\n2 Phan Đình Trứ 08/02/2012 Nam Kinh Thôn Khòn Sli \n3 Lê Văn Ửng 15/09/2010 Nam Nùng Thôn Khòn Sli \n4 Hoàng Thị Ngữ 27/03/2010 Nữ Tày Thôn Bó Củng \n5 Nguyễn Thị Tường Vi 02/02/2012 Nữ Dao Thôn Bản Mạc Hộ nghèo\n6 Mai Thị Lựu 14/10/2012 Nam Mông Thôn Pò Đứa \n7 Nguyễn Văn Tưởng 12/05/2012 Nam Mông Thôn Pò Đứa Khuyết tật\n8 Dương Văn Sửu 02/02/2013 Nam Kinh Thôn Nà Rào \n9 Vi Văn Thưởng 24/04/2014 Nam Kinh Thôn Bản Mạc Khuyết tật\n10 Nguyễn Hữu Ước 22/09/2011 Nữ Kinh Thôn Nà Sầm Hộ nghèo\n11 Đặng Quốc Tuấn 02/06/2010 Nam Tày Thôn Khòn Sli Hộ nghèo\n12 Lê Hữu Thọ 02/06/2010 Nam Dao Thôn Bản Mạc Hộ nghèo\n13 Phạm Thị Mỹ Duyên 16/11/2011 Nữ Mông Thôn Bó Củng \n14 Lâm Thị Sửu 03/08/2014 Nữ Kinh Thôn Khòn Sli \n15 Chu Thị Nữ 06/03/2011 Nữ Kinh Thôn Bó Củng Con thương binh\n16 Tạ Thị Ửng 05/08/2014 Nam Dao Thôn Nà Rào Khuyết tật\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nGIÁO VIÊN CHỦ NHIỆM\nPhùng Văn Ổn",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT VIỆT BẮC",
+      "Hữu Lũng, ngày 26 tháng 08 năm 2024",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 7B2 — Năm học 2024-2025",
+      "Danh sách lớp 7B2",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Chu Văn Lượng 22/03/2014 Nữ Mông Thôn Khòn Sli Khuyết tật",
+      "2 Phan Đình Trứ 08/02/2012 Nam Kinh Thôn Khòn Sli ",
+      "3 Lê Văn Ửng 15/09/2010 Nam Nùng Thôn Khòn Sli ",
+      "4 Hoàng Thị Ngữ 27/03/2010 Nữ Tày Thôn Bó Củng ",
+      "5 Nguyễn Thị Tường Vi 02/02/2012 Nữ Dao Thôn Bản Mạc Hộ nghèo",
+      "6 Mai Thị Lựu 14/10/2012 Nam Mông Thôn Pò Đứa ",
+      "7 Nguyễn Văn Tưởng 12/05/2012 Nam Mông Thôn Pò Đứa Khuyết tật",
+      "8 Dương Văn Sửu 02/02/2013 Nam Kinh Thôn Nà Rào ",
+      "9 Vi Văn Thưởng 24/04/2014 Nam Kinh Thôn Bản Mạc Khuyết tật",
+      "10 Nguyễn Hữu Ước 22/09/2011 Nữ Kinh Thôn Nà Sầm Hộ nghèo",
+      "11 Đặng Quốc Tuấn 02/06/2010 Nam Tày Thôn Khòn Sli Hộ nghèo",
+      "12 Lê Hữu Thọ 02/06/2010 Nam Dao Thôn Bản Mạc Hộ nghèo",
+      "13 Phạm Thị Mỹ Duyên 16/11/2011 Nữ Mông Thôn Bó Củng ",
+      "14 Lâm Thị Sửu 03/08/2014 Nữ Kinh Thôn Khòn Sli ",
+      "15 Chu Thị Nữ 06/03/2011 Nữ Kinh Thôn Bó Củng Con thương binh",
+      "16 Tạ Thị Ửng 05/08/2014 Nam Dao Thôn Nà Rào Khuyết tật",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Phùng Văn Ổn"
+    ],
+    "charCount": 1200,
+    "wordCount": 247,
+    "table": {
+      "caption": "Danh sách lớp 7B2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Chu Văn Lượng",
+          "22/03/2014",
+          "Nữ",
+          "Mông",
+          "Thôn Khòn Sli",
+          "Khuyết tật"
+        ],
+        [
+          "2",
+          "Phan Đình Trứ",
+          "08/02/2012",
+          "Nam",
+          "Kinh",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "3",
+          "Lê Văn Ửng",
+          "15/09/2010",
+          "Nam",
+          "Nùng",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "4",
+          "Hoàng Thị Ngữ",
+          "27/03/2010",
+          "Nữ",
+          "Tày",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "5",
+          "Nguyễn Thị Tường Vi",
+          "02/02/2012",
+          "Nữ",
+          "Dao",
+          "Thôn Bản Mạc",
+          "Hộ nghèo"
+        ],
+        [
+          "6",
+          "Mai Thị Lựu",
+          "14/10/2012",
+          "Nam",
+          "Mông",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "7",
+          "Nguyễn Văn Tưởng",
+          "12/05/2012",
+          "Nam",
+          "Mông",
+          "Thôn Pò Đứa",
+          "Khuyết tật"
+        ],
+        [
+          "8",
+          "Dương Văn Sửu",
+          "02/02/2013",
+          "Nam",
+          "Kinh",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "9",
+          "Vi Văn Thưởng",
+          "24/04/2014",
+          "Nam",
+          "Kinh",
+          "Thôn Bản Mạc",
+          "Khuyết tật"
+        ],
+        [
+          "10",
+          "Nguyễn Hữu Ước",
+          "22/09/2011",
+          "Nữ",
+          "Kinh",
+          "Thôn Nà Sầm",
+          "Hộ nghèo"
+        ],
+        [
+          "11",
+          "Đặng Quốc Tuấn",
+          "02/06/2010",
+          "Nam",
+          "Tày",
+          "Thôn Khòn Sli",
+          "Hộ nghèo"
+        ],
+        [
+          "12",
+          "Lê Hữu Thọ",
+          "02/06/2010",
+          "Nam",
+          "Dao",
+          "Thôn Bản Mạc",
+          "Hộ nghèo"
+        ],
+        [
+          "13",
+          "Phạm Thị Mỹ Duyên",
+          "16/11/2011",
+          "Nữ",
+          "Mông",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "14",
+          "Lâm Thị Sửu",
+          "03/08/2014",
+          "Nữ",
+          "Kinh",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "15",
+          "Chu Thị Nữ",
+          "06/03/2011",
+          "Nữ",
+          "Kinh",
+          "Thôn Bó Củng",
+          "Con thương binh"
+        ],
+        [
+          "16",
+          "Tạ Thị Ửng",
+          "05/08/2014",
+          "Nam",
+          "Dao",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ]
+      ],
+      "cellCount": 119
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Phùng Văn Ổn"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 26 tháng 08 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "22/03/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "08/02/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/09/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "27/03/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "02/02/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "14/10/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "12/05/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "02/02/2013"
+      }
+    ]
+  }
+}

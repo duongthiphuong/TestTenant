@@ -1,0 +1,74 @@
+{
+  "id": "IMG-01",
+  "file": "IMG-01.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "QUYETDINH",
+  "format": "jpeg",
+  "difficulty": 1,
+  "seed": 1001,
+  "bytes": 471897,
+  "render": {
+    "deviceScaleFactor": 3,
+    "jpegQuality": 95,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": 0,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTNT THCS BÌNH GIA\nSố: 625/QĐ-NT\nTràng Định, ngày 04 tháng 04 năm 2024\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nXét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;\nCăn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;\nHIỆU TRƯỞNG TRƯỜNG PTDTNT THCS BÌNH GIA\nĐiều 1.\nKhen thưởng 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 1.642.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nHIỆU TRƯỞNG\nNguyễn Thị Tường Vi",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTNT THCS BÌNH GIA",
+      "Số: 625/QĐ-NT",
+      "Tràng Định, ngày 04 tháng 04 năm 2024",
+      "QUYẾT ĐỊNH",
+      "Về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025",
+      "Căn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;",
+      "Xét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;",
+      "Căn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;",
+      "HIỆU TRƯỞNG TRƯỜNG PTDTNT THCS BÌNH GIA",
+      "Điều 1.",
+      "Khen thưởng 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).",
+      "Điều 2.",
+      "Mức thưởng: 1.642.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.",
+      "Điều 3.",
+      "Các ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.",
+      "Ghi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)",
+      "HIỆU TRƯỞNG",
+      "Nguyễn Thị Tường Vi"
+    ],
+    "charCount": 974,
+    "wordCount": 200,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "625/QĐ-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "QUYẾT ĐỊNH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Nguyễn Thị Tường Vi"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 04 tháng 04 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.642.000"
+      }
+    ]
+  }
+}

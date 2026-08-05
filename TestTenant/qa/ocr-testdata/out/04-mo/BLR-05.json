@@ -1,0 +1,78 @@
+{
+  "id": "BLR-05",
+  "file": "BLR-05.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "CONGVAN",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1065,
+  "bytes": 125171,
+  "render": {
+    "deviceScaleFactor": 2.26,
+    "jpegQuality": 77,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.92,
+      "contrast": 0.86,
+      "brightness": 1.05,
+      "noise": 0.09,
+      "noiseFreq": 0.83,
+      "bleed": 0,
+      "rotate": -0.46,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "UBND TỈNH LẠNG SƠN\nSỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nSố: 2417/SGDĐT-VP\nV/v hướng dẫn triển khai nhiệm vụ chuyển đổi số\nLạng Sơn, ngày 21 tháng 05 năm 2026\nKính gửi:\n- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;\n- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.\nThực hiện Kế hoạch số 103/KH-UBND ngày 21/05/2026 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:\n1. Về hạ tầng kỹ thuật\nRà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.\nBảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.\n2. Về dữ liệu và học liệu\nCập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.\nXây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.\n3. Về nhân lực\nCử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 21/05/2026.\nNhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.\nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nKT. GIÁM ĐỐC PHÓ GIÁM ĐỐC\nBế Văn Cường",
+    "lines": [
+      "UBND TỈNH LẠNG SƠN",
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "Số: 2417/SGDĐT-VP",
+      "V/v hướng dẫn triển khai nhiệm vụ chuyển đổi số",
+      "Lạng Sơn, ngày 21 tháng 05 năm 2026",
+      "Kính gửi:",
+      "- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;",
+      "- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.",
+      "Thực hiện Kế hoạch số 103/KH-UBND ngày 21/05/2026 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:",
+      "1. Về hạ tầng kỹ thuật",
+      "Rà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.",
+      "Bảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.",
+      "2. Về dữ liệu và học liệu",
+      "Cập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.",
+      "Xây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.",
+      "3. Về nhân lực",
+      "Cử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 21/05/2026.",
+      "Nhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.",
+      "Ghi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)",
+      "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC",
+      "Bế Văn Cường"
+    ],
+    "charCount": 1166,
+    "wordCount": 252,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "2417/SGDĐT-VP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Bế Văn Cường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 21 tháng 05 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "21/05/2026"
+      }
+    ]
+  }
+}

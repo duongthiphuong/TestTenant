@@ -1,0 +1,264 @@
+{
+  "id": "TBL-20",
+  "file": "TBL-20.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "DANHSACH",
+  "format": "png",
+  "difficulty": 5,
+  "seed": 1040,
+  "bytes": 350459,
+  "render": {
+    "deviceScaleFactor": 1.6,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": true,
+    "degrade": {
+      "blur": 0.7,
+      "contrast": 0.82,
+      "rotate": 0.9
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU\nTràng Định, ngày 04 tháng 08 năm 2024\nDANH SÁCH HỌC SINH\nLớp 7B1 — Năm học 2024-2025\nDanh sách lớp 7B1\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Trần Văn Đức 11/09/2011 Nam Sán Chay Thôn Nà Rào Khuyết tật\n2 Phùng Văn Ổn 25/07/2012 Nữ Tày Thôn Nà Rào Khuyết tật\n3 Lý Thị Kim Oanh 18/08/2011 Nam Mông Thôn Nà Rào \n4 Đinh Công Tráng 28/07/2014 Nữ Nùng Thôn Nà Sầm \n5 Nguyễn Hữu Ước 18/02/2013 Nữ Dao Thôn Bản Mạc Khuyết tật\n6 Nguyễn Văn Tưởng 26/11/2013 Nữ Nùng Thôn Bản Mạc \n7 Nguyễn Thị Tường Vi 17/02/2014 Nam Dao Thôn Nà Rào \n8 Chu Văn Lượng 11/04/2014 Nữ Mông Thôn Khòn Sli Con thương binh\n9 Trịnh Xuân Nghĩa 02/08/2013 Nữ Dao Thôn Khòn Sli \n10 Hà Thị Tuyết Nhung 17/07/2011 Nữ Nùng Thôn Nà Rào Hộ nghèo\n11 Lâm Thị Sửu 21/11/2013 Nữ Dao Thôn Bó Củng \n12 Tạ Thị Ửng 10/11/2010 Nam Tày Thôn Nà Rào Hộ nghèo\n13 Bùi Thị Hường 03/10/2010 Nam Nùng Thôn Bản Mạc Khuyết tật\n14 Hoàng Thị Ngữ 27/02/2012 Nữ Nùng Thôn Nà Rào Con thương binh\n15 Hoàng Văn Cường 06/01/2014 Nam Nùng Thôn Bản Mạc Con thương binh\n16 Phan Đình Trứ 03/06/2012 Nữ Dao Thôn Nà Sầm Hộ nghèo\nGhi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm\nGIÁO VIÊN CHỦ NHIỆM\nBế Văn Cường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU",
+      "Tràng Định, ngày 04 tháng 08 năm 2024",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 7B1 — Năm học 2024-2025",
+      "Danh sách lớp 7B1",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Trần Văn Đức 11/09/2011 Nam Sán Chay Thôn Nà Rào Khuyết tật",
+      "2 Phùng Văn Ổn 25/07/2012 Nữ Tày Thôn Nà Rào Khuyết tật",
+      "3 Lý Thị Kim Oanh 18/08/2011 Nam Mông Thôn Nà Rào ",
+      "4 Đinh Công Tráng 28/07/2014 Nữ Nùng Thôn Nà Sầm ",
+      "5 Nguyễn Hữu Ước 18/02/2013 Nữ Dao Thôn Bản Mạc Khuyết tật",
+      "6 Nguyễn Văn Tưởng 26/11/2013 Nữ Nùng Thôn Bản Mạc ",
+      "7 Nguyễn Thị Tường Vi 17/02/2014 Nam Dao Thôn Nà Rào ",
+      "8 Chu Văn Lượng 11/04/2014 Nữ Mông Thôn Khòn Sli Con thương binh",
+      "9 Trịnh Xuân Nghĩa 02/08/2013 Nữ Dao Thôn Khòn Sli ",
+      "10 Hà Thị Tuyết Nhung 17/07/2011 Nữ Nùng Thôn Nà Rào Hộ nghèo",
+      "11 Lâm Thị Sửu 21/11/2013 Nữ Dao Thôn Bó Củng ",
+      "12 Tạ Thị Ửng 10/11/2010 Nam Tày Thôn Nà Rào Hộ nghèo",
+      "13 Bùi Thị Hường 03/10/2010 Nam Nùng Thôn Bản Mạc Khuyết tật",
+      "14 Hoàng Thị Ngữ 27/02/2012 Nữ Nùng Thôn Nà Rào Con thương binh",
+      "15 Hoàng Văn Cường 06/01/2014 Nam Nùng Thôn Bản Mạc Con thương binh",
+      "16 Phan Đình Trứ 03/06/2012 Nữ Dao Thôn Nà Sầm Hộ nghèo",
+      "Ghi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Bế Văn Cường"
+    ],
+    "charCount": 1244,
+    "wordCount": 258,
+    "table": {
+      "caption": "Danh sách lớp 7B1",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Trần Văn Đức",
+          "11/09/2011",
+          "Nam",
+          "Sán Chay",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ],
+        [
+          "2",
+          "Phùng Văn Ổn",
+          "25/07/2012",
+          "Nữ",
+          "Tày",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ],
+        [
+          "3",
+          "Lý Thị Kim Oanh",
+          "18/08/2011",
+          "Nam",
+          "Mông",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "4",
+          "Đinh Công Tráng",
+          "28/07/2014",
+          "Nữ",
+          "Nùng",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "5",
+          "Nguyễn Hữu Ước",
+          "18/02/2013",
+          "Nữ",
+          "Dao",
+          "Thôn Bản Mạc",
+          "Khuyết tật"
+        ],
+        [
+          "6",
+          "Nguyễn Văn Tưởng",
+          "26/11/2013",
+          "Nữ",
+          "Nùng",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "7",
+          "Nguyễn Thị Tường Vi",
+          "17/02/2014",
+          "Nam",
+          "Dao",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "8",
+          "Chu Văn Lượng",
+          "11/04/2014",
+          "Nữ",
+          "Mông",
+          "Thôn Khòn Sli",
+          "Con thương binh"
+        ],
+        [
+          "9",
+          "Trịnh Xuân Nghĩa",
+          "02/08/2013",
+          "Nữ",
+          "Dao",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "10",
+          "Hà Thị Tuyết Nhung",
+          "17/07/2011",
+          "Nữ",
+          "Nùng",
+          "Thôn Nà Rào",
+          "Hộ nghèo"
+        ],
+        [
+          "11",
+          "Lâm Thị Sửu",
+          "21/11/2013",
+          "Nữ",
+          "Dao",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "12",
+          "Tạ Thị Ửng",
+          "10/11/2010",
+          "Nam",
+          "Tày",
+          "Thôn Nà Rào",
+          "Hộ nghèo"
+        ],
+        [
+          "13",
+          "Bùi Thị Hường",
+          "03/10/2010",
+          "Nam",
+          "Nùng",
+          "Thôn Bản Mạc",
+          "Khuyết tật"
+        ],
+        [
+          "14",
+          "Hoàng Thị Ngữ",
+          "27/02/2012",
+          "Nữ",
+          "Nùng",
+          "Thôn Nà Rào",
+          "Con thương binh"
+        ],
+        [
+          "15",
+          "Hoàng Văn Cường",
+          "06/01/2014",
+          "Nam",
+          "Nùng",
+          "Thôn Bản Mạc",
+          "Con thương binh"
+        ],
+        [
+          "16",
+          "Phan Đình Trứ",
+          "03/06/2012",
+          "Nữ",
+          "Dao",
+          "Thôn Nà Sầm",
+          "Hộ nghèo"
+        ]
+      ],
+      "cellCount": 119
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Bế Văn Cường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 04 tháng 08 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "11/09/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "25/07/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "18/08/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "28/07/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "18/02/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/11/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "17/02/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "11/04/2014"
+      }
+    ]
+  }
+}

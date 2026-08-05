@@ -1,0 +1,71 @@
+{
+  "id": "PRT-11",
+  "file": "PRT-11.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "QUYETDINH",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1051,
+  "bytes": 102184,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "borderless",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nSố: 277/QĐ-NT\nCao Lộc, ngày 08 tháng 07 năm 2024\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025\nCăn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;\nXét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nHIỆU TRƯỞNG TRƯỜNG TIỂU HỌC LỘC BÌNH\nĐiều 1.\nKhen thưởng 9 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 8.741.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nHIỆU TRƯỞNG\nĐỗ Minh Khôi",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC LỘC BÌNH",
+      "Số: 277/QĐ-NT",
+      "Cao Lộc, ngày 08 tháng 07 năm 2024",
+      "QUYẾT ĐỊNH",
+      "Về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025",
+      "Căn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;",
+      "Xét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;",
+      "Căn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;",
+      "HIỆU TRƯỞNG TRƯỜNG TIỂU HỌC LỘC BÌNH",
+      "Điều 1.",
+      "Khen thưởng 9 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).",
+      "Điều 2.",
+      "Mức thưởng: 8.741.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.",
+      "Điều 3.",
+      "Các ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.",
+      "Ghi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)",
+      "HIỆU TRƯỞNG",
+      "Đỗ Minh Khôi"
+    ],
+    "charCount": 931,
+    "wordCount": 193,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "277/QĐ-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "QUYẾT ĐỊNH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Đỗ Minh Khôi"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 08 tháng 07 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8.741.000"
+      }
+    ]
+  }
+}
