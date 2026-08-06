@@ -1,0 +1,84 @@
+{
+  "id": "DOCX-07",
+  "file": "DOCX-07.docx",
+  "category": "DOCX",
+  "categoryLabel": "DOCX có heading",
+  "docType": "BAOCAO",
+  "maxHeadingDepth": 3,
+  "hasTableOfContents": false,
+  "seed": 3066,
+  "bytes": 9160,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "BÁO CÁO"
+    },
+    {
+      "level": 2,
+      "text": "II. Đánh giá chung"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "III. Kiến nghị, đề xuất"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    }
+  ],
+  "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS CAO LỘC\nSố: 63/BC-NT\nVăn Quan, ngày 05 tháng 02 năm 2025\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2025-2026\nTổng số học sinh toàn trường là 1.243 em, chia thành 21 lớp. Tổng số cán bộ, giáo viên, nhân viên là 49 người, trong đó 49 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 6 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 3.872.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 192 11 49 130 2 98,96\n2 Khối 7 121 15 28 76 2 98,35\n3 Khối 8 196 52 68 74 2 98,98\n4 Khối 9 169 20 35 112 2 98,82\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nHIỆU TRƯỞNG\nHà Thị Tuyết Nhung",
+  "keyFacts": [
+    {
+      "label": "Số hiệu văn bản",
+      "value": "63/BC-NT"
+    },
+    {
+      "label": "Tên loại văn bản",
+      "value": "BÁO CÁO"
+    },
+    {
+      "label": "Người ký",
+      "value": "Hà Thị Tuyết Nhung"
+    },
+    {
+      "label": "Địa danh và ngày tháng",
+      "value": "Văn Quan, ngày 05 tháng 02 năm 2025"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "1.243"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "3.872.000"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "98,96"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "98,35"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "98,98"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "98,82"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "1.024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "987.654"
+    }
+  ]
+}

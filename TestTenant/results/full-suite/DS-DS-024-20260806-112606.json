@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-024",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Tải lên file vượt xa dung lượng tối đa",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "oversize.pdf, 600MB (sparse file, kích thước logic đúng 629.145.600 byte báo qua File API của trình duyệt)",
+  "expected": "Người dùng nhận thông báo lỗi nêu rõ giới hạn cụ thể trong vòng 2 giây. Tab Network xác nhận không có nội dung file nào được truyền lên. Server phải từ chối độc lập khi gọi thẳng API.",
+  "actual": "Chọn file 600MB rồi tải lên: KHÔNG bị chặn ở client. Giao diện chuyển sang trạng thái 'Đang tải lên...' và browser_network_requests xác nhận có 1 request POST /api/v1/datasets/{id}/documents với content-type multipart/form-data đang truyền dữ liệu thực sự (không phải preflight rỗng). Sau tổng cộng ~75 giây theo dõi, request vẫn đang trong trạng thái pending (chưa có response), giao diện vẫn hiển thị 'Đang tải lên...', chưa hề có bất kỳ thông báo lỗi nào — vượt xa mốc 2 giây kỳ vọng rất nhiều. Đây là bằng chứng trực tiếp: KHÔNG có việc chặn kích thước ở tầng client trước khi truyền, dữ liệu file lớn ĐANG được truyền lên server thực sự. Đã hủy bằng cách điều hướng sang trang khác để dừng request, không chờ tới khi hoàn tất truyền hết 600MB (không cần thiết — bằng chứng vi phạm đã đủ rõ: dù server cuối cùng có từ chối hay chấp nhận, việc từ chối chỉ có thể xảy ra SAU KHI đã truyền một phần/toàn bộ dữ liệu, đúng điều kiện FAIL mà case đã nêu).",
+  "stepsRun": [
+    { "step": "Tạo file 600MB, chọn và tải lên", "result": "FAIL", "note": "Không bị chặn ở client, request upload thực sự bắt đầu truyền dữ liệu" },
+    { "step": "Theo dõi thông báo lỗi trong 2 giây", "result": "FAIL", "note": "Không có thông báo nào sau 75 giây" },
+    { "step": "Kiểm tra Network tab xác nhận không truyền nội dung", "result": "FAIL", "note": "Request POST /documents đang truyền multipart/form-data thực sự" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T04:22:54Z",
+  "finishedAt": "2026-08-06T04:26:06Z"
+}

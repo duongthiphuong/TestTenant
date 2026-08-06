@@ -1,0 +1,34 @@
+{
+  "id": "LNG-06",
+  "file": "LNG-06.pdf",
+  "category": "LNG",
+  "categoryLabel": "Tài liệu đa ngôn ngữ",
+  "language": "Français",
+  "languageCode": "fr",
+  "direction": "ltr",
+  "bytes": 43626,
+  "groundTruth": {
+    "plainText": "Ceci est un document de test pour l'extraction de texte multilingue. Le système doit lire correctement les accents français et la ponctuation. Date du test : le 6 août 2026.\nLangue: Français\nN° de document: LNG-06/2026\nMontant: 1 250,00 €",
+    "table": {
+      "headers": [
+        "field",
+        "value"
+      ],
+      "rows": [
+        [
+          "Langue",
+          "Français"
+        ],
+        [
+          "N° de document",
+          "LNG-06/2026"
+        ],
+        [
+          "Montant",
+          "1 250,00 €"
+        ]
+      ]
+    },
+    "charCount": 238
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "XLS-03",
+  "file": "XLS-03.xlsx",
+  "category": "XLS",
+  "categoryLabel": "Excel nhiều sheet",
+  "seed": 4026,
+  "sheetCount": 4,
+  "bytes": 10438,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table",
+      "rowCount": 6,
+      "colCount": 7,
+      "headers": [
+        "Tiết",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu",
+        "Thứ Bảy"
+      ],
+      "sampleRow": [
+        "1",
+        "Âm nhạc",
+        "Mĩ thuật",
+        "Lịch sử",
+        "Tiếng Anh",
+        "Công nghệ",
+        "Vật lí"
+      ]
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula",
+      "rowCount": 6,
+      "colCount": 4,
+      "formulas": [
+        "B2*C2 .. B5*C5",
+        "SUM(D2:D5)"
+      ]
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged",
+      "rowCount": 6,
+      "colCount": 4,
+      "mergedRanges": [
+        "A1:D1",
+        "A2:A3",
+        "B2:D2"
+      ]
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide",
+      "rowCount": 6,
+      "colCount": 32
+    }
+  ]
+}

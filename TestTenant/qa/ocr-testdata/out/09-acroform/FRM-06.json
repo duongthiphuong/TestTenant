@@ -1,0 +1,32 @@
+{
+  "id": "FRM-06",
+  "file": "FRM-06.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 22223,
+  "fieldCount": 1,
+  "fields": [
+    {
+      "name": "monHoc",
+      "type": "listBox",
+      "page": 1,
+      "options": [
+        "Toán học",
+        "Ngữ văn",
+        "Tiếng Anh",
+        "Vật lí",
+        "Hoá học",
+        "Sinh học",
+        "Lịch sử",
+        "Địa lí"
+      ],
+      "selected": [
+        "Toán học",
+        "Tiếng Anh",
+        "Vật lí"
+      ],
+      "multiSelect": true
+    }
+  ],
+  "formTitle": "Đăng ký môn học (list box)"
+}

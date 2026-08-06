@@ -153,6 +153,52 @@ Ngoài ra, các phông **Ink Free, Rage Italic, Harlow Solid Italic** đã bị 
 thiếu glyph tiếng Việt — dùng chúng thì các ký tự có dấu sẽ tự rơi về Times New Roman, tạo ra ảnh
 "viết tay" lẫn chữ in và làm hỏng dữ liệu test. Nếu bổ sung phông mới, phải kiểm tra glyph trước.
 
+## 6 nhóm dữ liệu bổ sung (kiểm thử cấu trúc định dạng, không phải OCR)
+
+Ngoài 100 văn bản OCR ảnh/PDF ở trên, `generate-extra.js` sinh thêm **60 file** (10 file × 6 nhóm)
+để kiểm thử khả năng đọc **cấu trúc định dạng file** — DOCX/XLSX/PDF thật, không qua ảnh, không
+chấm CER/WER. Ground truth của nhóm này mô tả đúng cấu trúc đã sinh (heading outline, số sheet,
+danh sách field, số trang...) để đối chiếu thủ công với những gì hệ thống bóc tách được.
+
+```bash
+node generate-extra.js             # sinh toàn bộ 6 nhóm (60 file)
+node generate-extra.js --only=10   # chỉ sinh 1 nhóm (mã thư mục 06-11)
+```
+
+| Thư mục | Mã | Định dạng | Nội dung |
+|---|---|---|---|
+| `out/06-docx-heading/` | DOCX | .docx | Heading phân cấp H1-H4, 1 file có Mục lục (TOC field) |
+| `out/07-excel-sheet/` | XLS | .xlsx | 2-8 sheet/file: bảng dữ liệu, công thức SUM/tham chiếu chéo sheet, ô gộp, sheet 32 cột, sheet gần trống, freeze pane + cột ẩn, dữ liệu tiếng Việt có dấu |
+| `out/08-nghintrang/` | BIG | 7 PDF + 2 DOCX + 1 XLSX | File 1000 trang: PDF 1000 trang (3 mức nội dung/trang), DOCX 999 lần ngắt trang cứng, XLSX 1000 dòng với ngắt trang in cứng |
+| `out/09-acroform/` | FRM | .pdf | AcroForm thật: text field (rỗng/đã điền/nhiều dòng), checkbox, radio group, dropdown, list box nhiều chọn, nút bấm, form 2 trang, nhãn tiếng Việt có dấu |
+| `out/10-macro-js/` | MAL | .docm/.xlsm/.xlsx/.pdf | Kiểm thử **phát hiện** macro/script — xem giới hạn quan trọng ngay dưới |
+| `out/11-dangongu/` | LNG | .pdf | PDF có lớp text Unicode thật, 9 ngôn ngữ/script (Việt, Anh, Trung, Nhật, Hàn, Pháp, Nga, Ả Rập RTL, Thái) + 1 file trộn cả 9 |
+
+Chỉ mục riêng cho 6 nhóm này: `out/manifest-extra.json` (không gộp vào `manifest.json` để không ảnh
+hưởng `verify.js` — công cụ đó chỉ chấm CER/WER cho 5 nhóm OCR gốc).
+
+### Giới hạn quan trọng của nhóm MAL (macro/JS)
+
+**Các file trong `out/10-macro-js/` KHÔNG chứa mã thực thi độc hại thật.** Mục đích duy nhất là
+tạo đúng **tín hiệu cấu trúc** mà một bộ quét bảo mật/ingestion cần nhận diện trước khi nội dung
+có cơ hội chạy:
+
+- `MAL-01`, `MAL-02` (.docm), `MAL-03`, `MAL-04` (.xlsm): container khai báo `macroEnabled` đúng
+  chuẩn OOXML, có phần `vbaProject.bin` — nhưng phần này là **dữ liệu giả** (không phải VBA đã
+  biên dịch). Mở bằng Word/Excel thật sẽ báo lỗi hỏng macro; đó không phải mục tiêu kiểm thử.
+  `MAL-04` thêm defined name `Auto_Open` — tên macro tự chạy kinh điển mà nhiều bộ quét tìm.
+- `MAL-05`: công thức Excel tham chiếu tới một workbook ngoài không tồn tại (mẫu "phone-home").
+- `MAL-06`: một chuỗi **văn bản tĩnh** có hình dạng công thức DDE (`=cmd|...`) nhưng được lưu như
+  text thường, không phải công thức sống — Excel không thực thi, chỉ hiển thị nguyên văn.
+- `MAL-07`, `MAL-08`: PDF có hành động JavaScript thật hợp lệ (`/OpenAction` và `/AA` cấp field),
+  nhưng nội dung JS chỉ là `app.alert(...)` — vô hại tuyệt đối, chỉ hiện popup.
+- `MAL-09`, `MAL-10`: PDF có tệp đính kèm nhúng (`/EmbeddedFile`) — nội dung đính kèm là file
+  `.txt` vô hại.
+
+Nếu cần kiểm thử với macro VBA **thực sự biên dịch được** (ví dụ để xem AV/EDR có chặn hành vi
+runtime hay không), phải tạo bằng Word/Excel thật rồi lưu lại — không nên sinh bằng code vì việc
+tạo `vbaProject.bin` hợp lệ đòi hỏi định dạng nhị phân MS-OVBA phức tạp, ngoài phạm vi bộ sinh này.
+
 ## Kiểm chứng chính công cụ chấm
 
 ```bash
@@ -170,10 +216,11 @@ vẫn bị chấm sai gần hết. `verify.js` đã xử lý, và `selftest.js` 
 qa/ocr-testdata/
 ├── corpus.js               nội dung tiếng Việt + ground truth
 ├── render.js               template HTML + các mức suy giảm chất lượng
-├── generate.js             sinh 100 văn bản
-├── verify.js               chấm CER/WER/mất dấu/ô bảng
+├── generate.js             sinh 100 văn bản (5 nhóm OCR ảnh/PDF)
+├── generate-extra.js       sinh 60 file (6 nhóm kiểm thử cấu trúc: DOCX, XLSX, PDF form/macro...)
+├── verify.js               chấm CER/WER/mất dấu/ô bảng (chỉ áp dụng 5 nhóm OCR gốc)
 ├── selftest.js             kiểm chứng công cụ chấm
 ├── check-pdf-textlayer.js  xác minh PDF có lớp text thật
-├── out/                    100 văn bản + ground truth + manifest.json
+├── out/                    100 văn bản OCR + 60 file cấu trúc + manifest.json + manifest-extra.json
 └── extracted/              nơi đặt kết quả bóc tách để chấm
 ```

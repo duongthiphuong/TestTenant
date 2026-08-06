@@ -1,0 +1,15 @@
+{
+  "id": "MAL-04",
+  "file": "MAL-04.xlsm",
+  "category": "MAL",
+  "categoryLabel": "Kiểm thử phát hiện macro/JS",
+  "bytes": 4587,
+  "benign": true,
+  "note": "Tệp kiểm thử phát hiện, không chứa mã thực thi độc hại thật.",
+  "format": "xlsm",
+  "signal": "xl/vbaProject.bin part + definedName \"Auto_Open\" (ten macro tu chay kinh dien)",
+  "contentType": "application/vnd.ms-excel.sheet.macroEnabled.main+xml",
+  "vbaProjectPart": "xl/vbaProject.bin",
+  "vbaProjectReal": false,
+  "definedName": "Auto_Open"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "LNG-04",
+  "file": "LNG-04.pdf",
+  "category": "LNG",
+  "categoryLabel": "Tài liệu đa ngôn ngữ",
+  "language": "日本語",
+  "languageCode": "ja",
+  "direction": "ltr",
+  "bytes": 46446,
+  "groundTruth": {
+    "plainText": "これは多言語テキスト抽出のテスト文書です。システムは日本語の漢字、ひらがな、カタカナを正しく読み取る必要があります。テスト日:2026年8月6日。\n言語: 日本語\n文書番号: LNG-04/2026\n金額: ¥1,250",
+    "table": {
+      "headers": [
+        "field",
+        "value"
+      ],
+      "rows": [
+        [
+          "言語",
+          "日本語"
+        ],
+        [
+          "文書番号",
+          "LNG-04/2026"
+        ],
+        [
+          "金額",
+          "¥1,250"
+        ]
+      ]
+    },
+    "charCount": 110
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "DOCX-09",
+  "file": "DOCX-09.docx",
+  "category": "DOCX",
+  "categoryLabel": "DOCX có heading",
+  "docType": "THONGBAO",
+  "maxHeadingDepth": 4,
+  "hasTableOfContents": false,
+  "seed": 3088,
+  "bytes": 9190,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "THÔNG BÁO"
+    },
+    {
+      "level": 2,
+      "text": "1. Thời gian và địa điểm"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "2. Thành phần tham dự"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    },
+    {
+      "level": 2,
+      "text": "3. Tổ chức thực hiện"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 3"
+    },
+    {
+      "level": 4,
+      "text": "Ghi chú bổ sung"
+    }
+  ],
+  "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nSố: 86/TB-NT\nVăn Quan, ngày 11 tháng 05 năm 2026\nTHÔNG BÁO\nVề việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh\nThực hiện kế hoạch nhiệm vụ năm học 2026-2027, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh như sau:\n1. Thời gian và địa điểm\nThời gian: từ 11/05/2026 đến 16/05/2026\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Đàm Thị Ngọc Tú chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nPHÓ HIỆU TRƯỞNG\nLê Thị Ngữ",
+  "keyFacts": [
+    {
+      "label": "Số hiệu văn bản",
+      "value": "86/TB-NT"
+    },
+    {
+      "label": "Tên loại văn bản",
+      "value": "THÔNG BÁO"
+    },
+    {
+      "label": "Người ký",
+      "value": "Lê Thị Ngữ"
+    },
+    {
+      "label": "Địa danh và ngày tháng",
+      "value": "Văn Quan, ngày 11 tháng 05 năm 2026"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "11/05/2026"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "16/05/2026"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "1.024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "987.654"
+    }
+  ]
+}

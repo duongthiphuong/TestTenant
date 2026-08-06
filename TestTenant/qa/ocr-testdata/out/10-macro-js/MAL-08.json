@@ -1,0 +1,12 @@
+{
+  "id": "MAL-08",
+  "file": "MAL-08.pdf",
+  "category": "MAL",
+  "categoryLabel": "Kiểm thử phát hiện macro/JS",
+  "bytes": 1526,
+  "benign": true,
+  "note": "Tệp kiểm thử phát hiện, không chứa mã thực thi độc hại thật.",
+  "format": "pdf",
+  "signal": "form field /AA (additional-actions) with /S /JavaScript",
+  "jsAction": "app.alert(...) on field focus — benign, does nothing harmful"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "BIG-09",
+  "file": "BIG-09.docx",
+  "category": "BIG",
+  "categoryLabel": "File 1000 trang",
+  "format": "docx",
+  "mechanism": "docx-pagebreak",
+  "paragraphCount": 1000,
+  "pageBreakCount": 999,
+  "bytes": 11707,
+  "note": "So trang thuc te khi mo bang Word co the lech +-1..2 trang tuy font/margin mac dinh, nhung so lan ngat trang cung (PageBreak) la chinh xac tuyet doi = 999"
+}

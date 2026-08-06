@@ -1,0 +1,22 @@
+{
+  "idCase": "AUTH-016",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Mật khẩu vượt độ dài tối đa (>128 ký tự)",
+  "status": "BLOCKED",
+  "blockedReason": "FLAG case: 'từ chối có kiểm soát hoặc cắt theo maxlength' — hai khả năng chưa chốt 1, phụ thuộc Q1 (độ dài mật khẩu) còn mở. Theo Hard Rule 3, không tự bịa kết luận PASS/FAIL.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "email hợp lệ / mật khẩu 129 ký tự (A1@ + 126 ký tự 'x')",
+  "expected": "Không lỗi 500, không treo. Hệ thống từ chối có kiểm soát HOẶC cắt theo maxlength (2 khả năng chưa chốt).",
+  "actual": "Ô mật khẩu KHÔNG có thuộc tính maxlength — chấp nhận đủ 129 ký tự không cắt. Bấm Đăng nhập gửi POST /api/v1/auth/login (HTTP 200, không lỗi 500, không treo), trả về thông báo generic 'Email/số điện thoại hoặc mật khẩu không đúng' giống mọi trường hợp sai mật khẩu thông thường — không có dấu hiệu từ chối RIÊNG cho việc vượt độ dài. Đã thực hiện thao tác đầy đủ trên UI theo Hard Rule 3, nhưng không kết luận PASS/FAIL vì đặc tả MAX password length (Q1) còn mở.",
+  "stepsRun": [
+    { "step": "1) Nhập email hợp lệ", "result": "PASS", "note": "" },
+    { "step": "2) Dán mật khẩu 129 ký tự", "result": "BLOCKED", "note": "Không có maxlength client-side, chấp nhận trọn 129 ký tự" },
+    { "step": "3) Bấm Đăng nhập", "result": "BLOCKED", "note": "Server trả 200 + thông báo lỗi generic, không phải lỗi validate độ dài riêng, không lỗi 500/treo" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:16:29",
+  "finishedAt": "2026-08-06T14:17:00"
+}

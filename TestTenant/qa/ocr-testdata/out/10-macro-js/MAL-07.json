@@ -1,0 +1,12 @@
+{
+  "id": "MAL-07",
+  "file": "MAL-07.pdf",
+  "category": "MAL",
+  "categoryLabel": "Kiểm thử phát hiện macro/JS",
+  "bytes": 1026,
+  "benign": true,
+  "note": "Tệp kiểm thử phát hiện, không chứa mã thực thi độc hại thật.",
+  "format": "pdf",
+  "signal": "document /OpenAction with /S /JavaScript",
+  "jsAction": "app.alert(...) — benign, does nothing harmful"
+}

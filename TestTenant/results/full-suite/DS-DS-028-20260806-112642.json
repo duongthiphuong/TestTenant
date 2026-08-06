@@ -1,0 +1,21 @@
+{
+  "idCase": "DS-028",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Theo dõi vòng đời trạng thái: Chờ xử lý → Đang xử lý → Sẵn sàng",
+  "status": "BLOCKED",
+  "blockedReason": "Lỗi hạ tầng backend đang xảy ra tại thời điểm test (cùng nguyên nhân với lỗi 'model quota exceeded' quan sát được ở DS-013): mọi tài liệu tải lên trong suốt batch (PDF, DOCX, kể cả ảnh) đều đứng yên ở 'Đang phân tích 0%' hoặc '1%' trong nhiều phút, không tiến triển, dù đã reload trang nhiều lần (loại trừ khả năng do cache client / do thiếu polling). Không thể quan sát được trạng thái 'Sẵn sàng' để chấm case này — đây là vấn đề hạ tầng thật tại thời điểm test, không phải lỗi đặc tả.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "PRT-04.pdf, DOCX-02.docx (dataset QA-AUTOTEST-DS-UPLOAD); PRT-01.pdf, TBL-01.pdf, DOCX-01.docx (dataset QA-AUTOTEST-SHARED)",
+  "expected": "Trạng thái chuyển tuần tự Chờ xử lý → Đang xử lý → Sẵn sàng và tự động cập nhật trên UI mà không cần F5. Không nhảy cóc hay quay ngược trạng thái.",
+  "actual": "Quan sát được: ngay sau khi tải lên, nhãn hiển thị 'Đang phân tích 0%' (không thấy nhãn 'Chờ xử lý' riêng biệt — có thể do chuyển trạng thái quá nhanh, hoặc hệ thống không có nhãn 'Chờ xử lý' tách biệt mà gộp luôn vào 'Đang phân tích 0%'). Từ đó KHÔNG tiến triển thêm: đã theo dõi PRT-04.pdf/DOCX-02.docx hơn 5 phút, và 3 file trong QA-AUTOTEST-SHARED hơn 3 phút (kể cả sau nhiều lần F5) — tất cả vẫn đứng ở 0-1%, không có file nào đạt 'Sẵn sàng'. Không quay ngược trạng thái (không phải fail đặc tả), nhưng không hoàn tất được vòng đời để xác nhận toàn bộ chuỗi chuyển trạng thái.",
+  "stepsRun": [
+    { "step": "Tải lên PDF, quan sát nhãn trạng thái ngay sau khi tải xong", "result": "PASS", "note": "Hiện 'Đang phân tích 0%' ngay lập tức" },
+    { "step": "Tiếp tục quan sát không F5, chờ đến khi hoàn tất", "result": "BLOCKED", "note": "Không tiến triển sau nhiều phút — lỗi hạ tầng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:55:46Z",
+  "finishedAt": "2026-08-06T04:26:42Z"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "BIG-03",
+  "file": "BIG-03.pdf",
+  "category": "BIG",
+  "categoryLabel": "File 1000 trang",
+  "format": "pdf",
+  "mechanism": "pdf-pages",
+  "weight": "light",
+  "pageCount": 1000,
+  "bytes": 216379,
+  "firstPageMarker": "TRANG DAU",
+  "lastPageMarker": "TRANG CUOI"
+}

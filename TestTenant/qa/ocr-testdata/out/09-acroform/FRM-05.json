@@ -1,0 +1,24 @@
+{
+  "id": "FRM-05",
+  "file": "FRM-05.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 18789,
+  "fieldCount": 1,
+  "fields": [
+    {
+      "name": "tinhThanh",
+      "type": "dropdown",
+      "page": 1,
+      "options": [
+        "Lạng Sơn",
+        "Hà Nội",
+        "TP. Hồ Chí Minh",
+        "Đà Nẵng",
+        "Cần Thơ"
+      ],
+      "selected": "Lạng Sơn"
+    }
+  ],
+  "formTitle": "Địa chỉ thường trú (dropdown)"
+}

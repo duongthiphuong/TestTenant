@@ -1,0 +1,484 @@
+{
+  "generatedAt": "2026-08-06T03:39:11.183Z",
+  "totalDocs": 60,
+  "categories": [
+    {
+      "dir": "06-docx-heading",
+      "code": "DOCX",
+      "label": "DOCX có heading",
+      "desc": "File .docx sinh bằng thư viện docx (không qua render ảnh), có phân cấp heading H1-H4, một file có Mục lục (TOC field). Ground truth ghi outline heading đầy đủ để đối chiếu trích xuất cấu trúc, không phải OCR.",
+      "docs": [
+        {
+          "id": "DOCX-01",
+          "file": "06-docx-heading/DOCX-01.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-01.json",
+          "docType": "THONGBAO",
+          "headings": 4,
+          "maxDepth": 2,
+          "bytes": 9142
+        },
+        {
+          "id": "DOCX-02",
+          "file": "06-docx-heading/DOCX-02.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-02.json",
+          "docType": "QUYETDINH",
+          "headings": 4,
+          "maxDepth": 2,
+          "bytes": 9008
+        },
+        {
+          "id": "DOCX-03",
+          "file": "06-docx-heading/DOCX-03.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-03.json",
+          "docType": "BIENBAN",
+          "headings": 4,
+          "maxDepth": 2,
+          "bytes": 9190
+        },
+        {
+          "id": "DOCX-04",
+          "file": "06-docx-heading/DOCX-04.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-04.json",
+          "docType": "CONGVAN",
+          "headings": 4,
+          "maxDepth": 2,
+          "bytes": 9225
+        },
+        {
+          "id": "DOCX-05",
+          "file": "06-docx-heading/DOCX-05.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-05.json",
+          "docType": "CONGVAN",
+          "headings": 4,
+          "maxDepth": 2,
+          "bytes": 9230
+        },
+        {
+          "id": "DOCX-06",
+          "file": "06-docx-heading/DOCX-06.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-06.json",
+          "docType": "CONGVAN",
+          "headings": 7,
+          "maxDepth": 3,
+          "bytes": 9257
+        },
+        {
+          "id": "DOCX-07",
+          "file": "06-docx-heading/DOCX-07.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-07.json",
+          "docType": "BAOCAO",
+          "headings": 5,
+          "maxDepth": 3,
+          "bytes": 9160
+        },
+        {
+          "id": "DOCX-08",
+          "file": "06-docx-heading/DOCX-08.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-08.json",
+          "docType": "THONGBAO",
+          "headings": 8,
+          "maxDepth": 4,
+          "bytes": 9197
+        },
+        {
+          "id": "DOCX-09",
+          "file": "06-docx-heading/DOCX-09.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-09.json",
+          "docType": "THONGBAO",
+          "headings": 8,
+          "maxDepth": 4,
+          "bytes": 9190
+        },
+        {
+          "id": "DOCX-10",
+          "file": "06-docx-heading/DOCX-10.docx",
+          "groundTruthFile": "06-docx-heading/DOCX-10.json",
+          "docType": "THONGBAO",
+          "headings": 8,
+          "maxDepth": 4,
+          "bytes": 9357
+        }
+      ]
+    },
+    {
+      "dir": "07-excel-sheet",
+      "code": "XLS",
+      "label": "Excel nhiều sheet",
+      "desc": "File .xlsx sinh bằng exceljs, 2-8 sheet mỗi file, xen các loại: bảng dữ liệu, công thức (SUM, tham chiếu chéo sheet), ô gộp (merge), sheet nhiều cột (32), sheet gần trống, sheet có freeze pane + cột ẩn, sheet tiếng Việt có dấu + định dạng ngày/tiền VNĐ.",
+      "docs": [
+        {
+          "id": "XLS-01",
+          "file": "07-excel-sheet/XLS-01.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-01.json",
+          "sheetCount": 2,
+          "bytes": 8380
+        },
+        {
+          "id": "XLS-02",
+          "file": "07-excel-sheet/XLS-02.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-02.json",
+          "sheetCount": 3,
+          "bytes": 9247
+        },
+        {
+          "id": "XLS-03",
+          "file": "07-excel-sheet/XLS-03.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-03.json",
+          "sheetCount": 4,
+          "bytes": 10438
+        },
+        {
+          "id": "XLS-04",
+          "file": "07-excel-sheet/XLS-04.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-04.json",
+          "sheetCount": 8,
+          "bytes": 13704
+        },
+        {
+          "id": "XLS-05",
+          "file": "07-excel-sheet/XLS-05.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-05.json",
+          "sheetCount": 3,
+          "bytes": 9223
+        },
+        {
+          "id": "XLS-06",
+          "file": "07-excel-sheet/XLS-06.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-06.json",
+          "sheetCount": 5,
+          "bytes": 11640
+        },
+        {
+          "id": "XLS-07",
+          "file": "07-excel-sheet/XLS-07.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-07.json",
+          "sheetCount": 6,
+          "bytes": 12063
+        },
+        {
+          "id": "XLS-08",
+          "file": "07-excel-sheet/XLS-08.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-08.json",
+          "sheetCount": 4,
+          "bytes": 10402
+        },
+        {
+          "id": "XLS-09",
+          "file": "07-excel-sheet/XLS-09.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-09.json",
+          "sheetCount": 7,
+          "bytes": 13212
+        },
+        {
+          "id": "XLS-10",
+          "file": "07-excel-sheet/XLS-10.xlsx",
+          "groundTruthFile": "07-excel-sheet/XLS-10.json",
+          "sheetCount": 8,
+          "bytes": 14419
+        }
+      ]
+    },
+    {
+      "dir": "08-nghintrang",
+      "code": "BIG",
+      "label": "File 1000 trang",
+      "desc": "File dung luong lon / rat nhieu trang de kiem thu hieu nang & gioi han he thong: 7 PDF 1000 trang (3 muc do noi dung/trang khac nhau), 2 DOCX voi 999 lan ngat trang cung, 1 XLSX 1000 dong voi ngat trang in cung sau moi dong.",
+      "docs": [
+        {
+          "id": "BIG-01",
+          "file": "08-nghintrang/BIG-01.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-01.json",
+          "pageCount": 1000,
+          "bytes": 216379
+        },
+        {
+          "id": "BIG-02",
+          "file": "08-nghintrang/BIG-02.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-02.json",
+          "pageCount": 1000,
+          "bytes": 216379
+        },
+        {
+          "id": "BIG-03",
+          "file": "08-nghintrang/BIG-03.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-03.json",
+          "pageCount": 1000,
+          "bytes": 216379
+        },
+        {
+          "id": "BIG-04",
+          "file": "08-nghintrang/BIG-04.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-04.json",
+          "pageCount": 1000,
+          "bytes": 344213
+        },
+        {
+          "id": "BIG-05",
+          "file": "08-nghintrang/BIG-05.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-05.json",
+          "pageCount": 1000,
+          "bytes": 344171
+        },
+        {
+          "id": "BIG-06",
+          "file": "08-nghintrang/BIG-06.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-06.json",
+          "pageCount": 1000,
+          "bytes": 932641
+        },
+        {
+          "id": "BIG-07",
+          "file": "08-nghintrang/BIG-07.pdf",
+          "groundTruthFile": "08-nghintrang/BIG-07.json",
+          "pageCount": 1000,
+          "bytes": 932733
+        },
+        {
+          "id": "BIG-08",
+          "file": "08-nghintrang/BIG-08.docx",
+          "groundTruthFile": "08-nghintrang/BIG-08.json",
+          "pageBreakCount": 999,
+          "bytes": 11706
+        },
+        {
+          "id": "BIG-09",
+          "file": "08-nghintrang/BIG-09.docx",
+          "groundTruthFile": "08-nghintrang/BIG-09.json",
+          "pageBreakCount": 999,
+          "bytes": 11707
+        },
+        {
+          "id": "BIG-10",
+          "file": "08-nghintrang/BIG-10.xlsx",
+          "groundTruthFile": "08-nghintrang/BIG-10.json",
+          "rowCount": 1000,
+          "bytes": 30410
+        }
+      ]
+    },
+    {
+      "dir": "09-acroform",
+      "code": "FRM",
+      "label": "PDF AcroForm",
+      "desc": "PDF có field tương tác thật (AcroForm) sinh bằng pdf-lib: text field (rỗng/đã điền/nhiều dòng), checkbox, radio group, dropdown, list box nhiều lựa chọn, nút bấm, form nhiều trang, nhãn/giá trị tiếng Việt có dấu (embed font Arial qua fontkit). Ground truth ghi đúng tên field, loại, trang, giá trị/lựa chọn đã đặt.",
+      "docs": [
+        {
+          "id": "FRM-01",
+          "file": "09-acroform/FRM-01.pdf",
+          "groundTruthFile": "09-acroform/FRM-01.json",
+          "fieldCount": 3,
+          "bytes": 21131
+        },
+        {
+          "id": "FRM-02",
+          "file": "09-acroform/FRM-02.pdf",
+          "groundTruthFile": "09-acroform/FRM-02.json",
+          "fieldCount": 3,
+          "bytes": 25071
+        },
+        {
+          "id": "FRM-03",
+          "file": "09-acroform/FRM-03.pdf",
+          "groundTruthFile": "09-acroform/FRM-03.json",
+          "fieldCount": 3,
+          "bytes": 24579
+        },
+        {
+          "id": "FRM-04",
+          "file": "09-acroform/FRM-04.pdf",
+          "groundTruthFile": "09-acroform/FRM-04.json",
+          "fieldCount": 1,
+          "bytes": 21015
+        },
+        {
+          "id": "FRM-05",
+          "file": "09-acroform/FRM-05.pdf",
+          "groundTruthFile": "09-acroform/FRM-05.json",
+          "fieldCount": 1,
+          "bytes": 18789
+        },
+        {
+          "id": "FRM-06",
+          "file": "09-acroform/FRM-06.pdf",
+          "groundTruthFile": "09-acroform/FRM-06.json",
+          "fieldCount": 1,
+          "bytes": 22223
+        },
+        {
+          "id": "FRM-07",
+          "file": "09-acroform/FRM-07.pdf",
+          "groundTruthFile": "09-acroform/FRM-07.json",
+          "fieldCount": 4,
+          "bytes": 28209
+        },
+        {
+          "id": "FRM-08",
+          "file": "09-acroform/FRM-08.pdf",
+          "groundTruthFile": "09-acroform/FRM-08.json",
+          "fieldCount": 3,
+          "bytes": 27098
+        },
+        {
+          "id": "FRM-09",
+          "file": "09-acroform/FRM-09.pdf",
+          "groundTruthFile": "09-acroform/FRM-09.json",
+          "fieldCount": 3,
+          "bytes": 29630
+        },
+        {
+          "id": "FRM-10",
+          "file": "09-acroform/FRM-10.pdf",
+          "groundTruthFile": "09-acroform/FRM-10.json",
+          "fieldCount": 6,
+          "bytes": 31711
+        }
+      ]
+    },
+    {
+      "dir": "10-macro-js",
+      "code": "MAL",
+      "label": "Kiểm thử phát hiện macro/JS",
+      "desc": "Tệp kiểm thử KHẢ NĂNG PHÁT HIỆN của hệ thống trước các tín hiệu macro/script thường gặp trong tấn công qua văn bản: DOCM/XLSM khai báo macroEnabled kèm phần vbaProject.bin (dữ liệu giả, không phải VBA đã biên dịch), defined name \"Auto_Open\", công thức tham chiếu workbook ngoài, chuỗi văn bản tĩnh có hình dạng DDE, PDF có JavaScript OpenAction/field-action (chỉ app.alert vô hại), PDF có tệp đính kèm nhúng. KHÔNG chứa mã thực thi độc hại thật — xem README mục Giới hạn.",
+      "docs": [
+        {
+          "id": "MAL-01",
+          "file": "10-macro-js/MAL-01.docm",
+          "groundTruthFile": "10-macro-js/MAL-01.json",
+          "bytes": 3848
+        },
+        {
+          "id": "MAL-02",
+          "file": "10-macro-js/MAL-02.docm",
+          "groundTruthFile": "10-macro-js/MAL-02.json",
+          "bytes": 3888
+        },
+        {
+          "id": "MAL-03",
+          "file": "10-macro-js/MAL-03.xlsm",
+          "groundTruthFile": "10-macro-js/MAL-03.json",
+          "bytes": 4506
+        },
+        {
+          "id": "MAL-04",
+          "file": "10-macro-js/MAL-04.xlsm",
+          "groundTruthFile": "10-macro-js/MAL-04.json",
+          "bytes": 4587
+        },
+        {
+          "id": "MAL-05",
+          "file": "10-macro-js/MAL-05.xlsx",
+          "groundTruthFile": "10-macro-js/MAL-05.json",
+          "bytes": 6502
+        },
+        {
+          "id": "MAL-06",
+          "file": "10-macro-js/MAL-06.xlsx",
+          "groundTruthFile": "10-macro-js/MAL-06.json",
+          "bytes": 6486
+        },
+        {
+          "id": "MAL-07",
+          "file": "10-macro-js/MAL-07.pdf",
+          "groundTruthFile": "10-macro-js/MAL-07.json",
+          "bytes": 1026
+        },
+        {
+          "id": "MAL-08",
+          "file": "10-macro-js/MAL-08.pdf",
+          "groundTruthFile": "10-macro-js/MAL-08.json",
+          "bytes": 1526
+        },
+        {
+          "id": "MAL-09",
+          "file": "10-macro-js/MAL-09.pdf",
+          "groundTruthFile": "10-macro-js/MAL-09.json",
+          "bytes": 1287
+        },
+        {
+          "id": "MAL-10",
+          "file": "10-macro-js/MAL-10.pdf",
+          "groundTruthFile": "10-macro-js/MAL-10.json",
+          "bytes": 1298
+        }
+      ]
+    },
+    {
+      "dir": "11-dangongu",
+      "code": "LNG",
+      "label": "Tài liệu đa ngôn ngữ",
+      "desc": "PDF có lớp text Unicode thật (không phải ảnh scan) bằng 9 ngôn ngữ/script khác nhau: Việt, Anh, Trung (giản thể), Nhật, Hàn, Pháp, Nga, Ả Rập (RTL), Thái — cộng 1 file trộn toàn bộ 9 ngôn ngữ trong cùng một tài liệu để kiểm thử trường hợp khó nhất.",
+      "docs": [
+        {
+          "id": "LNG-01",
+          "file": "11-dangongu/LNG-01.pdf",
+          "groundTruthFile": "11-dangongu/LNG-01.json",
+          "language": "Tiếng Việt",
+          "bytes": 47399
+        },
+        {
+          "id": "LNG-02",
+          "file": "11-dangongu/LNG-02.pdf",
+          "groundTruthFile": "11-dangongu/LNG-02.json",
+          "language": "English",
+          "bytes": 42515
+        },
+        {
+          "id": "LNG-03",
+          "file": "11-dangongu/LNG-03.pdf",
+          "groundTruthFile": "11-dangongu/LNG-03.json",
+          "language": "中文（简体）",
+          "bytes": 54292
+        },
+        {
+          "id": "LNG-04",
+          "file": "11-dangongu/LNG-04.pdf",
+          "groundTruthFile": "11-dangongu/LNG-04.json",
+          "language": "日本語",
+          "bytes": 46446
+        },
+        {
+          "id": "LNG-05",
+          "file": "11-dangongu/LNG-05.pdf",
+          "groundTruthFile": "11-dangongu/LNG-05.json",
+          "language": "한국어",
+          "bytes": 40170
+        },
+        {
+          "id": "LNG-06",
+          "file": "11-dangongu/LNG-06.pdf",
+          "groundTruthFile": "11-dangongu/LNG-06.json",
+          "language": "Français",
+          "bytes": 43626
+        },
+        {
+          "id": "LNG-07",
+          "file": "11-dangongu/LNG-07.pdf",
+          "groundTruthFile": "11-dangongu/LNG-07.json",
+          "language": "Русский",
+          "bytes": 44011
+        },
+        {
+          "id": "LNG-08",
+          "file": "11-dangongu/LNG-08.pdf",
+          "groundTruthFile": "11-dangongu/LNG-08.json",
+          "language": "العربية",
+          "bytes": 39811
+        },
+        {
+          "id": "LNG-09",
+          "file": "11-dangongu/LNG-09.pdf",
+          "groundTruthFile": "11-dangongu/LNG-09.json",
+          "language": "ภาษาไทย",
+          "bytes": 25230
+        },
+        {
+          "id": "LNG-10",
+          "file": "11-dangongu/LNG-10.pdf",
+          "groundTruthFile": "11-dangongu/LNG-10.json",
+          "language": "Trộn 9 ngôn ngữ",
+          "bytes": 171058
+        }
+      ]
+    }
+  ]
+}

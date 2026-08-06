@@ -1,0 +1,20 @@
+{
+  "idCase": "DS-026",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Tải lên file PDF được bảo vệ bằng mật khẩu",
+  "status": "BLOCKED",
+  "blockedReason": "THIẾU DỮ LIỆU theo DATA MAPPING gốc: cần công cụ tạo PDF có mật khẩu, không có sẵn trong môi trường. Đã kiểm tra lại: thư viện pdf-lib có trong package.json KHÔNG hỗ trợ mã hoá/đặt mật khẩu PDF (giới hạn đã biết của thư viện này), không có công cụ nào khác trong môi trường (không có qpdf/pdftk/Ghostscript khả dụng qua PowerShell/Bash) để tạo file PDF có mật khẩu hợp lệ.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Không có — không tạo được PDF có mật khẩu bằng công cụ hiện có",
+  "expected": "Trạng thái chuyển sang 'Lỗi' kèm lý do dễ hiểu ('File được bảo vệ bằng mật khẩu, không thể đọc nội dung'). Không treo vĩnh viễn ở 'Đang xử lý'.",
+  "actual": "Không thực hiện được thao tác trên UI vì không có file fixture hợp lệ để test — đã rà soát toàn bộ môi trường (package.json chỉ có @pdf-lib/fontkit, docx, exceljs, jszip, pdf-lib — không thư viện nào hỗ trợ tạo PDF mã hoá mật khẩu) và không tìm thấy CLI nào khác (qpdf/pdftk) để tạo ad-hoc.",
+  "stepsRun": [
+    { "step": "1) Tải lên file PDF có mật khẩu", "result": "BLOCKED", "note": "Không tạo được fixture" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:11:37",
+  "finishedAt": "2026-08-06T15:11:37"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "FRM-01",
+  "file": "FRM-01.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 21131,
+  "fieldCount": 3,
+  "fields": [
+    {
+      "name": "hoTen",
+      "type": "text",
+      "page": 1,
+      "label": "Họ và tên",
+      "value": "",
+      "required": true
+    },
+    {
+      "name": "lyDo",
+      "type": "text",
+      "page": 1,
+      "label": "Lý do",
+      "value": "",
+      "required": true
+    },
+    {
+      "name": "soNgay",
+      "type": "text",
+      "page": 1,
+      "label": "Số ngày nghỉ",
+      "value": "",
+      "required": true
+    }
+  ],
+  "formTitle": "Đơn xin nghỉ phép (trống)"
+}

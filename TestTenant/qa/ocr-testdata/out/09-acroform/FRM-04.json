@@ -1,0 +1,22 @@
+{
+  "id": "FRM-04",
+  "file": "FRM-04.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 21015,
+  "fieldCount": 1,
+  "fields": [
+    {
+      "name": "gioiTinh",
+      "type": "radioGroup",
+      "page": 1,
+      "options": [
+        "Nam",
+        "Nữ",
+        "Khác"
+      ],
+      "selected": "Nữ"
+    }
+  ],
+  "formTitle": "Thông tin cá nhân (radio)"
+}

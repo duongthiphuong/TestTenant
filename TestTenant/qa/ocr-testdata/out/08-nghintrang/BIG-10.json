@@ -1,0 +1,12 @@
+{
+  "id": "BIG-10",
+  "file": "BIG-10.xlsx",
+  "category": "BIG",
+  "categoryLabel": "File 1000 trang",
+  "format": "xlsx",
+  "mechanism": "xlsx-rowbreak",
+  "rowCount": 1000,
+  "manualRowBreaks": 1000,
+  "bytes": 30410,
+  "note": "Mot ngat trang in cung sau moi dong du lieu -> 1000 trang khi xuat PDF/in."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "XLS-08",
+  "file": "XLS-08.xlsx",
+  "category": "XLS",
+  "categoryLabel": "Excel nhiều sheet",
+  "seed": 4091,
+  "sheetCount": 4,
+  "bytes": 10402,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table",
+      "rowCount": 5,
+      "colCount": 8,
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "sampleRow": [
+        "1",
+        "Khối 6",
+        "165",
+        "37",
+        "47",
+        "79",
+        "2",
+        "98,79"
+      ]
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula",
+      "rowCount": 6,
+      "colCount": 4,
+      "formulas": [
+        "B2*C2 .. B5*C5",
+        "SUM(D2:D5)"
+      ]
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged",
+      "rowCount": 6,
+      "colCount": 4,
+      "mergedRanges": [
+        "A1:D1",
+        "A2:A3",
+        "B2:D2"
+      ]
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide",
+      "rowCount": 6,
+      "colCount": 32
+    }
+  ]
+}

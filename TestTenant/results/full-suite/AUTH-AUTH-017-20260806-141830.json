@@ -1,0 +1,23 @@
+{
+  "idCase": "AUTH-017",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Nút hiện/ẩn mật khẩu hoạt động đúng",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "",
+  "testData": "Test@12345",
+  "expected": "Lần bấm 1: input đổi type sang text, mật khẩu hiển thị rõ, icon đổi trạng thái. Lần bấm 2: quay lại type password. Con trỏ không nhảy về đầu ô. Nút có aria-label mô tả trạng thái.",
+  "actual": "Toggle hoạt động đúng cơ chế: bấm lần 1 → input.type đổi 'password'→'text', giá trị hiển thị đúng nguyên vẹn 'Test@12345'; bấm lần 2 → quay lại 'password', giá trị vẫn giữ nguyên. TUY NHIÊN nút icon con mắt KHÔNG có aria-label (getAttribute('aria-label') = null) — vi phạm trực tiếp yêu cầu 'Nút có aria-label mô tả trạng thái' trong Kỳ vọng, đây là lỗi accessibility cụ thể được nêu rõ trong tiêu chí case.",
+  "stepsRun": [
+    { "step": "1) Nhập mật khẩu bất kỳ", "result": "PASS", "note": "" },
+    { "step": "2) Bấm icon con mắt lần 1", "result": "PASS", "note": "type đổi sang text, hiển thị đúng giá trị" },
+    { "step": "3) Quan sát nội dung", "result": "PASS", "note": "Giá trị hiển thị chính xác" },
+    { "step": "4) Bấm lại icon con mắt", "result": "FAIL", "note": "type quay lại password đúng, nhưng nút không có aria-label mô tả trạng thái ở bất kỳ lần bấm nào" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:17:56",
+  "finishedAt": "2026-08-06T14:18:30"
+}

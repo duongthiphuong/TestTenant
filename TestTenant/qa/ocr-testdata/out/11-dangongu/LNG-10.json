@@ -1,0 +1,25 @@
+{
+  "id": "LNG-10",
+  "file": "LNG-10.pdf",
+  "category": "LNG",
+  "categoryLabel": "Tài liệu đa ngôn ngữ",
+  "language": "Trộn 9 ngôn ngữ",
+  "languageCode": "mul",
+  "direction": "mixed",
+  "bytes": 171058,
+  "languages": [
+    "vi",
+    "en",
+    "zh",
+    "ja",
+    "ko",
+    "fr",
+    "ru",
+    "ar",
+    "th"
+  ],
+  "groundTruth": {
+    "plainText": "Đây là tài liệu kiểm thử trích xuất văn bản đa ngôn ngữ. Hệ thống cần đọc đúng chữ tiếng Việt có dấu, bao gồm các nguyên âm đôi và thanh điệu. Ngày kiểm thử: 06/08/2026.\nThis is a multilingual text-extraction test document. The system must correctly read Latin text including punctuation, numbers, and mixed case. Test date: 2026-08-06.\n这是一份多语言文本提取测试文档。系统需要正确读取简体中文字符,包括标点符号和数字。测试日期:2026年8月6日。\nこれは多言語テキスト抽出のテスト文書です。システムは日本語の漢字、ひらがな、カタカナを正しく読み取る必要があります。テスト日:2026年8月6日。\n이것은 다국어 텍스트 추출 테스트 문서입니다. 시스템은 한글 자모와 문장 부호를 정확하게 읽어야 합니다. 테스트 날짜: 2026년 8월 6일.\nCeci est un document de test pour l'extraction de texte multilingue. Le système doit lire correctement les accents français et la ponctuation. Date du test : le 6 août 2026.\nЭто тестовый документ для проверки извлечения многоязычного текста. Система должна правильно читать кириллические символы и знаки пунктуации. Дата теста: 6 августа 2026 года.\nهذا مستند اختبار لاستخراج النصوص متعددة اللغات. يجب على النظام قراءة الحروف العربية وعلامات الترقيم بشكل صحيح. تاريخ الاختبار: 6 أغسطس 2026.\nนี่คือเอกสารทดสอบการแยกข้อความหลายภาษา ระบบต้องอ่านตัวอักษรไทยและเครื่องหมายวรรคตอนได้อย่างถูกต้อง วันที่ทดสอบ: 6 สิงหาคม 2569",
+    "charCount": 1164
+  }
+}
