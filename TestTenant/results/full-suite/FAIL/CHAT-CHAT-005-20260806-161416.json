@@ -1,0 +1,22 @@
+{
+  "idCase": "CHAT-005",
+  "module": "CHAT",
+  "priority": "P2",
+  "title": "Tự động đặt tên theo câu hỏi đầu tiên",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "'Quy trình xin nghỉ phép gồm mấy bước?' — gửi trong hội thoại mới tạo trên Trợ lý AI QA-AUTOTEST-SHARED",
+  "expected": "Tên tự sinh có ý nghĩa dựa trên câu hỏi đầu tiên (hoặc do AI tóm tắt). Tên dài bị cắt gọn hợp lý.",
+  "actual": "Tạo hội thoại mới, gửi câu hỏi đầu tiên, chờ AI trả lời xong đầy đủ (không có tài liệu liên quan nên AI trả lời chung, đúng hành vi không bịa). Tên hội thoại trong sidebar VẪN giữ nguyên 'Hội thoại mới', KHÔNG tự đổi tên theo câu hỏi/nội dung. Kiểm tra lại sau khi mở lại danh sách 'Hội thoại' — vẫn là 'Hội thoại mới'. Không có tính năng tự đặt tên theo câu hỏi đầu tiên.",
+  "stepsRun": [
+    { "step": "Tạo hội thoại mới trong Trợ lý AI QA-AUTOTEST-SHARED", "result": "PASS", "note": "Tạo được, tên mặc định 'Hội thoại mới'" },
+    { "step": "Gửi câu hỏi đầu tiên, chờ trả lời xong", "result": "PASS", "note": "AI trả lời đầy đủ sau ~8s" },
+    { "step": "Quan sát tên hội thoại trong danh sách sau khi có câu trả lời", "result": "FAIL", "note": "Tên vẫn là 'Hội thoại mới', không tự sinh theo nội dung câu hỏi" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:13:24Z",
+  "finishedAt": "2026-08-06T09:14:16Z"
+}

@@ -1,0 +1,20 @@
+{
+  "idCase": "DS-030",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Xóa một tài liệu khỏi bộ dữ liệu đã Sẵn sàng — giao diện và số đếm",
+  "status": "BLOCKED",
+  "blockedReason": "Case yêu cầu tiền điều kiện 'bộ dữ liệu có 3 tài liệu đều Sẵn sàng' — không thể thoả mãn được vì pipeline xử lý AI/OCR toàn hệ thống đang bị nghẽn (đã xác nhận độc lập 6 lần trong phiên: SHARED dataset, DS-017, DS-019, DS-025, DS-027, DS-039 — không có tài liệu hợp lệ nào đạt 'Sẵn sàng' trong toàn bộ phiên làm việc). Theo Hard Rule 6, phải tự tạo bộ dữ liệu ad-hoc riêng cho case này (không dùng chung QA-AUTOTEST-SHARED dù nó cũng đang cùng cảnh ngộ chưa Sẵn sàng) — không có cách nào khác để đạt tiền điều kiện trong điều kiện hạ tầng hiện tại.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Không thực hiện được — không có bộ dữ liệu nào với tài liệu ở trạng thái Sẵn sàng trong phiên này",
+  "expected": "Hộp thoại xác nhận nêu rõ tên tài liệu sẽ bị xóa. Sau khi xác nhận: tài liệu biến mất khỏi danh sách, số lượng giảm đúng, thông báo thành công, giữ nguyên sau F5.",
+  "actual": "Không thao tác được trên UI vì không tạo được tiền điều kiện (3 tài liệu Sẵn sàng) do pipeline xử lý toàn hệ thống bị nghẽn liên tục suốt phiên làm việc. Đã thử tạo dataset ad-hoc và upload nhiều lần ở các case khác (DS-017/019/025/027/039) trong cùng phiên, không lần nào đạt Sẵn sàng.",
+  "stepsRun": [
+    { "step": "1) Chuẩn bị bộ dữ liệu có 3 tài liệu Sẵn sàng", "result": "BLOCKED", "note": "Không đạt được do pipeline hệ thống bị nghẽn" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:14:28",
+  "finishedAt": "2026-08-06T15:14:28"
+}

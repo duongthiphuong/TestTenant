@@ -1,0 +1,18 @@
+{
+  "idCase": "BOT-010",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Bot tổng hợp thông tin từ nhiều tài liệu khác nhau",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý AI/OCR toàn hệ thống vẫn nghẽn 0% — cả 4 tài liệu trong QA-AUTOTEST-SHARED chưa có tài liệu nào Sẵn sàng, không thể kiểm chứng khả năng tổng hợp/ghép thông tin từ nhiều nguồn.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad)",
+  "expected": "Câu trả lời tổng hợp đúng từ nhiều nguồn, có trích dẫn trỏ tới các tài liệu khác nhau, không bỏ sót/gán nhầm nguồn.",
+  "actual": "Không có tài liệu nào đã lập chỉ mục để kiểm khả năng tổng hợp đa nguồn. Bằng chứng gián tiếp từ các câu hỏi khác trong cùng phiên (BOT-005, BOT-011): Bot nhất quán từ chối bịa số liệu/thông tin khi không có dữ liệu, hành vi tích cực nhưng không đủ để chấm case này.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:46:40Z",
+  "finishedAt": "2026-08-06T09:46:40Z"
+}

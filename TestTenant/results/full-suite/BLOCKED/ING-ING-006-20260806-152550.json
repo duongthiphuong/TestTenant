@@ -1,0 +1,21 @@
+{
+  "idCase": "ING-006",
+  "module": "ING",
+  "priority": "P1",
+  "title": "OCR tài liệu scan tiếng Việt có dấu",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý AI/OCR toàn hệ thống bị nghẽn — đã xác nhận độc lập ≥8 lần trong phiên này (SHARED dataset, DS-017/019/025/027/039, ING-005(P0,ngoài phạm vi nhưng vẫn quan sát được), ING-017, ING-020). Tài liệu không đạt trạng thái 'Sẵn sàng' để kiểm tra chất lượng OCR. FLAG gốc cũng ghi nhận thiếu ngưỡng CER cụ thể (Q11) nên dù pipeline hoạt động lại cũng chỉ đối chiếu định tính được, không kết luận PASS/FAIL theo ngưỡng chính thức.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "qa/ocr-testdata/out/01-anh/IMG-02.jpg",
+  "expected": "Nhận diện đúng dấu tiếng Việt, tỷ lệ lỗi ký tự ở mức chấp nhận được (chưa có ngưỡng chính thức — Q11 mở).",
+  "actual": "Không kiểm tra được do pipeline xử lý toàn hệ thống bị nghẽn.",
+  "stepsRun": [
+    { "step": "1) Tải file scan lên", "result": "BLOCKED", "note": "" },
+    { "step": "2) Chờ xử lý", "result": "BLOCKED", "note": "Pipeline nghẽn toàn hệ thống" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "01-anh/IMG-02.jpg",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

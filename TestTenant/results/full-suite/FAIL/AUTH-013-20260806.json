@@ -1,0 +1,17 @@
+{
+  "idCase": "AUTH-013",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Số điện thoại 12 chữ số — trên biên hợp lệ",
+  "status": "FAIL",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "091234567890 (12 số) / 123456",
+  "expected": "Báo lỗi định dạng số điện thoại, không gửi request.",
+  "actual": "Cùng pattern với AUTH-011: không có validate độ dài SĐT ở client, request vẫn gửi lên POST /api/v1/auth/login, server trả lỗi kiểu 'not registered' thay vì lỗi định dạng. Cho thấy hệ thống có thể KHÔNG kiểm tra độ dài SĐT ở bất kỳ tầng nào (chỉ kiểm tồn tại tài khoản) — cần dev xác nhận đây có phải hành vi chủ đích không.",
+  "stepsRun": [
+    { "step": "Nhập 091234567890 (12 số) vào ô định danh, nhập mật khẩu, bấm Đăng nhập", "result": "FAIL", "note": "request vẫn gửi lên server thay vì bị chặn ở client" }
+  ],
+  "evidenceUrl": "POST https://lumina-qctech.ddns.net/api/v1/auth/login -> 200, response tương tự AUTH-011",
+  "startedAt": "2026-08-06T03:54:00Z",
+  "finishedAt": "2026-08-06T03:54:40Z"
+}

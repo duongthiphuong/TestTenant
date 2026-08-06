@@ -1,0 +1,18 @@
+{
+  "idCase": "SRCH-003",
+  "module": "SRCH",
+  "priority": "P0",
+  "title": "Tìm bằng câu hỏi ngôn ngữ tự nhiên",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng nguyên nhân với SRCH-002 — không có tài liệu Sẵn sàng để đối chiếu chất lượng tìm kiếm ngữ nghĩa.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH001",
+  "expected": "Tìm kiếm ngữ nghĩa trả về đoạn văn đúng ý nghĩa ngay cả khi không chứa nguyên văn từ trong câu hỏi.",
+  "actual": "Không có nội dung nào được lập chỉ mục để đánh giá chất lượng ngữ nghĩa.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:34:06Z",
+  "finishedAt": "2026-08-06T08:34:06Z"
+}

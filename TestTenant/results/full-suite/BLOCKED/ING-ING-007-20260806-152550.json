@@ -1,0 +1,20 @@
+{
+  "idCase": "ING-007",
+  "module": "ING",
+  "priority": "P1",
+  "title": "Biểu đồ và hình ảnh có chú thích",
+  "status": "BLOCKED",
+  "blockedReason": "BLOCKED theo flag gốc: 'Cần chốt phạm vi này với dev trước khi kết luận Pass/Fail' — không có tiêu chí PASS/FAIL rõ ràng (Hard Rule 3), đồng thời cũng THIẾU DỮ LIỆU (không có file PPTX/PDF có biểu đồ trong ocr-testdata) và phụ thuộc Q12 còn mở.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Không có",
+  "expected": "Không xác định được — kết quả mong đợi chính là chỉ thị xin xác nhận phạm vi.",
+  "actual": "Không thực hiện vì case không có tiêu chí kiểm chứng và thiếu fixture.",
+  "stepsRun": [
+    { "step": "1) Tải file lên và chờ xử lý xong", "result": "BLOCKED", "note": "Không có fixture, không có tiêu chí PASS/FAIL" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

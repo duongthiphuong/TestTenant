@@ -1,0 +1,20 @@
+{
+  "idCase": "SRCH-002",
+  "module": "SRCH",
+  "priority": "P0",
+  "title": "Tìm bằng từ khóa chắc chắn có trong tài liệu",
+  "status": "BLOCKED",
+  "blockedReason": "Không có tài liệu nào ở trạng thái 'Sẵn sàng' (pipeline xử lý tài liệu không hoạt động, xem ING-001) nên không có nội dung thật để tìm ra.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH001 (gắn QA-AUTOTEST-SHARED, chưa có tài liệu Sẵn sàng)",
+  "expected": "Trả về danh sách đoạn văn liên quan, đoạn khớp nhất xếp đầu, có tên tài liệu/vị trí/đoạn trích, từ khóa được làm nổi bật.",
+  "actual": "Tìm từ khóa 'nghỉ phép': trả về 'Không tìm thấy kết quả phù hợp' — hành vi ĐÚNG cho trường hợp không có nội dung, nhưng không phải vì từ khóa không tồn tại mà vì chưa có tài liệu nào được lập chỉ mục. Không kết luận được case chính. Ghi nhận phụ (không phải trọng tâm case này): phần 'Tóm tắt AI' hiển thị nguyên văn đoạn chỉ dẫn hệ thống trong khối 'Thinking...' — '...The instruction says: If the information from knowledge is irrelevant...' — có thể liên quan tới việc lộ system prompt, nên xem lại cùng nhóm BOT-013.x.",
+  "stepsRun": [
+    { "step": "Tìm từ khóa 'nghỉ phép'", "result": "BLOCKED", "note": "Không có tài liệu Sẵn sàng để tìm" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:32:59Z",
+  "finishedAt": "2026-08-06T08:34:06Z"
+}

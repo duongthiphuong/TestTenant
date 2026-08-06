@@ -1,0 +1,21 @@
+{
+  "idCase": "DS-003",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Tên bộ dữ liệu chỉ 1 ký tự — biên dưới",
+  "status": "BLOCKED",
+  "blockedReason": "FLAG: 'nếu min=1 thì tạo thành công; nếu min=3 thì báo lỗi' — 2 khả năng chưa chốt 1. Chờ Q1.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Tên: 'A' (1 ký tự)",
+  "expected": "Xác định rõ quy tắc: min=1 → tạo thành công; min=3 → báo lỗi độ dài tối thiểu.",
+  "actual": "Tạo thành công với tên 1 ký tự 'A' — không có validate độ dài tối thiểu ở client lẫn server (không lỗi, không cảnh báo). Đã dọn dẹp: xóa bộ dữ liệu 'A' ngay sau khi ghi nhận (dùng dialog confirm() gốc trình duyệt, không phải modal tuỳ biến — ghi nhận thêm chi tiết UI này). Actual behaviour trùng khớp với nhánh 'min=1' của Kỳ vọng nhưng case vẫn BLOCKED theo Hard Rule 3 vì giá trị MIN chính thức chưa được chốt trong đặc tả (Q1).",
+  "stepsRun": [
+    { "step": "1) Nhập đúng 1 ký tự vào ô tên", "result": "BLOCKED", "note": "" },
+    { "step": "2) Bấm 'Lưu'", "result": "BLOCKED", "note": "Tạo thành công, không có validate min length" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:29:26",
+  "finishedAt": "2026-08-06T14:30:48"
+}

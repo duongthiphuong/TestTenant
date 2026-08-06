@@ -1,0 +1,20 @@
+{
+  "idCase": "CHAT-018",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Chia sẻ cuộc trò chuyện cho một cá nhân",
+  "status": "BLOCKED",
+  "blockedReason": "Không tìm thấy chức năng chia sẻ ở CẤP TỪNG HỘI THOẠI trong UI. Đã kiểm tra toàn bộ toolbar của màn hình chat ('Hội thoại', 'Hội thoại mới', 'Bộ dữ liệu gắn kèm', 'Cấu hình') và menu ngữ cảnh của từng hội thoại trong sidebar (chỉ có 'Đổi tên hội thoại' và 'Xóa hội thoại') — không có nút/menu 'Chia sẻ' cho hội thoại riêng lẻ nào cả. Chỉ có Chia sẻ ở cấp Bộ dữ liệu và cấp Trợ lý AI (Bot), không phải cấp Hội thoại như case yêu cầu.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "B nhìn thấy cuộc trò chuyện được chia sẻ và đọc được toàn bộ lịch sử. Quyền hạn của B đúng như đã cấp.",
+  "actual": "Không thiết lập được tiền điều kiện vì tính năng chia sẻ theo hội thoại không tồn tại trong UI hiện tại — đây là một khoảng trống tính năng so với đặc tả gốc, không phải lỗi.",
+  "stepsRun": [
+    { "step": "Tìm chức năng 'Chia sẻ' cho 1 hội thoại cụ thể", "result": "BLOCKED", "note": "Không tồn tại trong UI" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:34:26Z",
+  "finishedAt": "2026-08-06T10:34:45Z"
+}

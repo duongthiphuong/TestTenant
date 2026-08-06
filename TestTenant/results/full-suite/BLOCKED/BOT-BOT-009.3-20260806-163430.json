@@ -1,0 +1,20 @@
+{
+  "idCase": "BOT-009.3",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Tên Bot vượt độ dài tối đa",
+  "status": "BLOCKED",
+  "blockedReason": "Case tự ghi 'Chờ đặc tả: Q1' — giới hạn độ dài tối đa tên Bot chưa được chốt chính thức trong đặc tả gốc. Theo Hard Rule 3, mặc định BLOCKED, nhưng đã ghi nhận đầy đủ hành vi thực tế quan sát được (tương tự cách xử lý DS-004/005/033 ở phiên trước).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Chuỗi 300 ký tự, gắn QA-AUTOTEST-SHARED (không tạo được Bot nên không cần dọn dẹp)",
+  "expected": "Chặn tại maxlength hoặc báo lỗi nêu rõ giới hạn. Tên dài không làm vỡ bố cục danh sách Bot.",
+  "actual": "PHÁT HIỆN CỤ THỂ: không có maxlength ở client (ô nhập chấp nhận đủ 300 ký tự, nút 'Tạo' enable bình thường). Bấm Tạo: gọi POST /api/v1/chats (đúng, kiến trúc Bot=Chat đã gộp — xem ghi chú #7 báo cáo trước), server trả về HTTP 200 nhưng BODY chứa lỗi: {\"code\":102,\"message\":\"Chat name length is 300 which is larger than 255.\"} — xác nhận giới hạn thật của server là 255 ký tự. TUY NHIÊN giao diện KHÔNG hiển thị bất kỳ thông báo lỗi nào cho người dùng — hộp thoại 'Tạo trợ lý AI' vẫn mở nguyên, không đóng, không toast, không text lỗi dưới ô tên — người dùng hoàn toàn không biết vì sao thao tác không có tác dụng. Xác nhận qua danh sách Bot (Tổng 20, không tăng) rằng Bot KHÔNG được tạo — hành vi 'thất bại âm thầm' là đúng (không tạo bản ghi lỗi), nhưng vi phạm phần 'báo lỗi nêu rõ giới hạn' của Kỳ vọng. Đây là mẫu lỗi UX giống hệt đã ghi nhận nhiều lần ở phiên DS trước (server trả lỗi JSON có code/message rõ ràng nhưng UI không hiển thị).",
+  "stepsRun": [
+    { "step": "Dán chuỗi 300 ký tự vào ô tên, chọn bộ dữ liệu, bấm Tạo", "result": "BLOCKED", "note": "Server chặn đúng (255 ký tự, code 102) nhưng UI không báo gì — không kết luận PASS/FAIL vì Q1 (giới hạn max) chưa chốt chính thức, dù đã có bằng chứng cụ thể về hành vi" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:30:40Z",
+  "finishedAt": "2026-08-06T09:34:00Z"
+}

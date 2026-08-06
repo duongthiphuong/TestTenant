@@ -1,0 +1,23 @@
+{
+  "idCase": "SRCH-017",
+  "module": "SRCH",
+  "priority": "P2",
+  "title": "Sửa và xóa mục tìm kiếm đã lưu",
+  "status": "BLOCKED",
+  "blockedReason": "Phần cơ chế CRUD (đổi tên, đổi bộ dữ liệu gắn kèm, xóa có xác nhận, không hồi sinh sau F5) đã kiểm chứng đầy đủ và ĐẠT. Nhưng 1 tiêu chí trong Kỳ vọng — 'Sau khi đổi bộ dữ liệu, kết quả tìm kiếm đến từ bộ dữ liệu MỚI' — không thể xác nhận vì cả bộ dữ liệu cũ (QA-SCRIPT-RECON) lẫn bộ mới (QA-AUTOTEST-SHARED) đều không có tài liệu Sẵn sàng nào để tạo ra kết quả thật khác biệt. Theo Hard Rule 3, không bịa PASS cho tiêu chí chưa kiểm chứng được.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH017 (ad-hoc, ban đầu gắn QA-SCRIPT-RECON, đã xóa sau khi case xong)",
+  "expected": "Sau khi đổi bộ dữ liệu, kết quả tìm kiếm đến từ bộ dữ liệu MỚI. Xóa có hộp thoại xác nhận, sau khi xóa không quay lại khi F5.",
+  "actual": "Tạo mục tìm kiếm QA-AUTOTEST-SRCH017 gắn QA-SCRIPT-RECON. Vào Cấu hình: đổi tên thành QA-AUTOTEST-SRCH017-RENAMED, bỏ chọn QA-SCRIPT-RECON, chọn QA-AUTOTEST-SHARED, Lưu → tên và bộ dữ liệu gắn kèm cập nhật NGAY trong danh sách, không cần F5 (ĐẠT). Xóa mục tìm kiếm: hộp thoại confirm() 'Xóa tìm kiếm \"QA-AUTOTEST-SRCH017-RENAMED\"?' hiện đúng, chấp nhận xóa thành công, F5 lại trang /portal/tim-kiem xác nhận mục KHÔNG còn xuất hiện (ĐẠT, không hồi sinh). Không xác nhận được tiêu chí 'kết quả tìm kiếm đến từ bộ dữ liệu MỚI' vì cả 2 bộ dữ liệu đều rỗng nội dung đã index.",
+  "stepsRun": [
+    { "step": "Tạo mục tìm kiếm gắn QA-SCRIPT-RECON", "result": "PASS", "note": "" },
+    { "step": "Đổi tên + đổi bộ dữ liệu gắn kèm sang QA-AUTOTEST-SHARED, lưu", "result": "PASS", "note": "Cập nhật ngay trong danh sách" },
+    { "step": "Xác nhận kết quả tìm kiếm đến từ bộ dữ liệu mới", "result": "BLOCKED", "note": "Cả 2 bộ dữ liệu đều chưa có nội dung Sẵn sàng để so sánh" },
+    { "step": "Xóa mục tìm kiếm, xác nhận dialog, F5 kiểm tra không hồi sinh", "result": "PASS", "note": "" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:15:10Z",
+  "finishedAt": "2026-08-06T09:16:50Z"
+}

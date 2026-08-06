@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-002",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Tạo bộ dữ liệu với tên để trống",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "(rỗng)",
+  "expected": "Hiển thị lỗi bắt buộc dưới ô tên. Nút Lưu bị vô hiệu hoặc bấm không có tác dụng. Không tạo bản ghi rỗng trong CSDL.",
+  "actual": "Để trống ô tên rồi bấm 'Tạo': dialog vẫn mở, KHÔNG có request POST /api/v1/datasets nào được gửi (xác nhận qua browser_network_requests), tổng số bộ dữ liệu không đổi (14 trước và sau) → không tạo bản ghi rỗng, đúng 1/3 tiêu chí. NHƯNG hoàn toàn KHÔNG có bất kỳ thông báo lỗi nào hiển thị dưới ô tên — kiểm tra DOM trực tiếp: input không có aria-invalid, không có validationMessage, không phải HTML5 required. Đây là silent no-op, không phải 'hiển thị lỗi bắt buộc' như kỳ vọng — người dùng bấm Tạo mà không hiểu vì sao không có phản hồi gì.",
+  "stepsRun": [
+    { "step": "Mở hộp thoại Tạo bộ dữ liệu", "result": "PASS", "note": "" },
+    { "step": "Để trống ô tên, bấm 'Tạo'", "result": "FAIL", "note": "Không hiện lỗi bắt buộc dưới ô tên" },
+    { "step": "Kiểm tra không tạo bản ghi rỗng", "result": "PASS", "note": "Tổng số bộ dữ liệu không đổi, không có request POST nào gửi lên" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:59:48Z",
+  "finishedAt": "2026-08-06T04:00:52Z"
+}

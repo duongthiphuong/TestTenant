@@ -1,0 +1,18 @@
+{
+  "idCase": "SRCH-009",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Tìm kiếm bằng tiếng Việt KHÔNG dấu",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng nguyên nhân SRCH-008/SRCH-002 — pipeline nghẽn 0%, không có nội dung PRT-01.pdf nào đã lập chỉ mục để so sánh việc chuẩn hóa dấu khi tìm kiếm.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Truy vấn không dấu 'che do bao hiem xa hoi' vẫn tìm ra đúng đoạn văn có dấu tương ứng (hệ thống chuẩn hóa dấu khi so khớp).",
+  "actual": "Không thể kiểm chứng khả năng chuẩn hóa dấu vì bộ dữ liệu chưa có nội dung nào Sẵn sàng để so khớp. Không thực hiện thêm thao tác lặp lại (đã đủ bằng chứng từ SRCH-007/008 cùng nguyên nhân hạ tầng).",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:09:45Z",
+  "finishedAt": "2026-08-06T09:09:45Z"
+}

@@ -1,0 +1,24 @@
+{
+  "idCase": "BOT-022",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Xóa bộ dữ liệu đang được gắn với Bot",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-BOT022 (dataset ad-hoc, 0 tài liệu) + Trợ lý AI QA-AUTOTEST-BOT022 (tự động tạo kèm), dataset đã xóa giữa case, Bot đã xóa sau khi case xong",
+  "expected": "Lịch sử cũ vẫn đọc được. Câu hỏi mới nhận thông báo thân thiện rằng bộ dữ liệu nguồn đã bị xóa — KHÔNG lỗi 500, KHÔNG bịa câu trả lời. Cấu hình hiển thị rõ trạng thái nguồn không còn khả dụng và cho phép gắn bộ khác. Sau khi gắn bộ mới, Bot hoạt động lại bình thường.",
+  "actual": "PASS một phần, FAIL 1 tiêu chí quan trọng. ĐẠT: (1) Lịch sử hội thoại cũ (câu hỏi + trả lời trước khi xóa) vẫn đọc được nguyên vẹn sau khi xóa dataset. (2) Không lỗi 500, không bịa câu trả lời — hỏi câu hỏi mới trung lập 'Nội dung tài liệu là gì?' sau khi xóa, Bot trả lời đúng kiểu 'chưa nhận được nội dung tài liệu nào'. (3) Cấu hình hiển thị SẠCH 'Đã chọn 0/14' (không như tình trạng mơ hồ '1/30' đã gặp ở SRCH-021), cho phép chọn lại dataset khác/mới bình thường, Lưu thành công không lỗi. FAIL: hoàn toàn KHÔNG có 'thông báo thân thiện rằng bộ dữ liệu nguồn đã bị xóa' ở bất kỳ đâu — không toast, không banner, không dòng chữ nào đề cập việc nguồn dữ liệu đã mất. Bot chỉ phản hồi như thể CHƯA TỪNG có tài liệu nào từ đầu ('chưa nhận được nội dung tài liệu nào để tra cứu'), khiến người dùng không phân biệt được giữa 'Bot chưa từng có dữ liệu' và 'dữ liệu đã bị xóa' — vi phạm trực tiếp yêu cầu chính của case (cùng họ vấn đề với SRCH-021, dù mức độ nhẹ hơn vì không lộ mã lỗi thô ra UI).",
+  "stepsRun": [
+    { "step": "Hỏi 1 câu trước khi xóa dataset, xác nhận có trả lời", "result": "PASS", "note": "" },
+    { "step": "Xóa dataset Y ở tab khác", "result": "PASS", "note": "" },
+    { "step": "Mở lại Bot, xem lịch sử cũ", "result": "PASS", "note": "Vẫn đọc được đầy đủ" },
+    { "step": "Đặt câu hỏi mới trung lập sau khi xóa", "result": "FAIL", "note": "Không có thông báo 'nguồn đã bị xóa', chỉ trả lời chung chung như chưa từng có dữ liệu" },
+    { "step": "Kiểm tra Cấu hình, thử gắn lại bộ dữ liệu khác", "result": "PASS", "note": "Hiển thị sạch 0/14, chọn lại và lưu thành công" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:12:50Z",
+  "finishedAt": "2026-08-06T10:18:15Z"
+}

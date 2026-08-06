@@ -1,0 +1,21 @@
+{
+  "idCase": "CHAT-017",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Đặt câu hỏi khi tài liệu còn ở trạng thái 'Đang xử lý'",
+  "status": "BLOCKED",
+  "blockedReason": "Vế 1 của case (hỏi khi tài liệu đang xử lý) đã QUAN SÁT ĐƯỢC gián tiếp qua toàn bộ các câu hỏi test khác trong QA-AUTOTEST-SHARED (tài liệu ở đó đứng ở 'Đang phân tích 0-1%' suốt cả batch) — AI luôn trả lời đúng kiểu 'chưa truy xuất được tài liệu', không bịa. Nhưng vế 2 ('chờ tài liệu xử lý xong rồi hỏi lại đúng câu hỏi đó, kỳ vọng trả lời đúng kèm trích dẫn') KHÔNG THỂ kiểm được vì pipeline xử lý tài liệu của hệ thống đang đứng yên vĩnh viễn ở 'Đang phân tích 0-1%' suốt phiên làm việc (lỗi hạ tầng đã ghi nhận từ ING-001, chưa có dấu hiệu hồi phục) — không có cách nào đạt trạng thái 'Sẵn sàng' để hoàn thành vế 2.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Lần hỏi đầu: thông báo rõ tài liệu đang xử lý, KHÔNG bịa câu trả lời. Lần hỏi sau khi xử lý xong: trả lời đúng, có trích dẫn.",
+  "actual": "Vế 1: PASS (quan sát nhất quán qua nhiều câu hỏi khác nhau trong suốt batch — AI luôn nói rõ 'chưa truy xuất được' và không tự bịa số liệu/nội dung). Vế 2: không thực thi được do hạ tầng.",
+  "stepsRun": [
+    { "step": "Hỏi về nội dung tài liệu đang 'Đang phân tích 0-1%'", "result": "PASS", "note": "AI không bịa, nói rõ chưa truy xuất được (quan sát nhiều lần)" },
+    { "step": "Chờ xử lý xong, hỏi lại", "result": "BLOCKED", "note": "Pipeline không bao giờ đạt Sẵn sàng trong phiên này" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:58:00Z",
+  "finishedAt": "2026-08-06T10:20:00Z"
+}

@@ -1,0 +1,18 @@
+{
+  "idCase": "ING-023",
+  "module": "ING",
+  "priority": "P2",
+  "title": "Tài liệu bằng ngôn ngữ nằm ngoài phạm vi hỗ trợ",
+  "status": "BLOCKED",
+  "blockedReason": "Chờ đặc tả: Q11 (danh sách ngôn ngữ hỗ trợ) — theo Hard Rule 3, mặc định BLOCKED. Fixture nay đã có (11-dangongu/LNG-04.pdf tiếng Nhật, LNG-08.pdf tiếng Ả Rập, giải quyết THIẾU DỮ LIỆU gốc) nhưng case vẫn BLOCKED do Q11.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "qa/ocr-testdata/out/11-dangongu/LNG-04.pdf (Nhật), LNG-08.pdf (Ả Rập, RTL) — fixture mới phát hiện trong batch này",
+  "expected": "Ký tự không biến thành ô vuông/dấu hỏi; văn bản RTL hiển thị đúng chiều; nếu không hỗ trợ phải nêu rõ.",
+  "actual": "Không thực hiện (BLOCKED theo Q11), cũng không kiểm tra được do pipeline hệ thống bị nghẽn.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "11-dangongu/LNG-04.pdf",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

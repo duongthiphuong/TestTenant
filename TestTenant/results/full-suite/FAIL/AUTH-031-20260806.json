@@ -1,0 +1,17 @@
+{
+  "idCase": "AUTH-031",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Bấm nút 'Đăng nhập' liên tục nhiều lần (double submit)",
+  "status": "FAIL",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "phuongduongthi220602@gmail.com / 123456, bấm submit 5 lần liên tiếp không có độ trễ",
+  "expected": "Chỉ có 1 request xác thực được gửi đi. Nút chuyển sang trạng thái disabled/loading ngay sau lần bấm đầu.",
+  "actual": "Cả 5 lần click đều bắn ra 5 request POST /api/v1/auth/login riêng biệt — không có cơ chế khóa (debounce/isSubmitting) chặn re-entrancy ngay trong handler. LƯU Ý VỀ PHƯƠNG PHÁP: 5 lần click được kích bằng gọi .click() liên tiếp trong 1 vòng lặp JS đồng bộ (0ms giữa các lần) — nhanh hơn thao tác tay người dùng thật (thường cách nhau hàng chục-hàng trăm ms). Dù vậy, đây vẫn là rủi ro thật với double-tap trên mobile hoặc thao tác lặp lại bằng công cụ, vì handler không có guard đồng bộ (vd isSubmitting.current check ngay dòng đầu handler) mà chỉ dựa vào re-render để disable nút — độ trễ 1 render cycle là đủ để lọt nhiều request.",
+  "stepsRun": [
+    { "step": "Điền form, gọi click() 5 lần liên tiếp không delay", "result": "FAIL", "note": "5 request POST /api/v1/auth/login được ghi nhận, kỳ vọng 1" }
+  ],
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:58:00Z",
+  "finishedAt": "2026-08-06T03:58:10Z"
+}

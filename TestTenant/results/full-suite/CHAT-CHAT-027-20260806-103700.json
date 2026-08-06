@@ -1,0 +1,18 @@
+{
+  "idCase": "CHAT-027",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Thu hồi chia sẻ cuộc trò chuyện",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng nguyên nhân CHAT-018/019: không có tính năng chia sẻ hội thoại (và do đó không có 'thu hồi chia sẻ hội thoại') trong UI hiện tại. Không thiết lập được tiền điều kiện 'hội thoại đã chia sẻ cho B'.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Hội thoại biến mất khỏi danh sách của B. Gửi tin nhắn mới bị từ chối (403). Lịch sử cũ không còn đọc được.",
+  "actual": "Không thực thi được — thiếu tiền điều kiện. LƯU Ý QUAN TRỌNG: CHAT-021 (cùng phiên) đã cho thấy B (Admin) truy cập được hội thoại của A dù CHƯA TỪNG được chia sẻ (không qua bước cấp quyền nào) — nên nếu tính năng chia sẻ/thu hồi hội thoại được bổ sung trong tương lai, rất cần kiểm tra lại việc thu hồi có thực sự chặn được Admin/tenant_super_admin hay không, vì nhóm tài khoản này đã xác nhận bypass toàn bộ cơ chế phân quyền ở nhiều cấp (dataset — DS-032, hội thoại — CHAT-021).",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:37:00Z",
+  "finishedAt": "2026-08-06T10:37:00Z"
+}

@@ -1,0 +1,23 @@
+{
+  "idCase": "ING-017",
+  "module": "ING",
+  "priority": "P1",
+  "title": "Tải lại tài liệu cùng tên — xử lý phiên bản",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "qa/ocr-testdata/out/03-in/PRT-01.pdf tải lên 2 lần liên tiếp vào cùng 1 bộ dữ liệu (Q5 đã chốt: hệ thống phải CẢNH BÁO trùng tên, không tự ghi đè, không tự tạo bản 2 âm thầm)",
+  "expected": "Theo Q5 đã chốt: hệ thống CẢNH BÁO đã có file tương tự, hỏi có muốn tiếp tục đẩy lên không (không tự động ghi đè, không tự động tạo bản 2 âm thầm).",
+  "actual": "TRÁI VỚI Q5: không có bất kỳ cảnh báo/hộp thoại nào xuất hiện khi chọn lại đúng file PRT-01.pdf lần 2. Sau khi chọn lại, tổng số tài liệu VẪN LÀ 1 (không tăng lên 2). Kiểm tra network: chỉ có DUY NHẤT 1 request POST /api/v1/datasets/{id}/documents được ghi nhận trong toàn bộ phiên (dù đã thao tác chọn file 2 lần) — cho thấy lần chọn file thứ 2 hoặc bị client âm thầm bỏ qua (không gửi request nào lên server) hoặc bị de-duplicate hoàn toàn ở phía client mà không có bất kỳ thông báo nào cho người dùng biết. Đây là FAIL rõ ràng: không cảnh báo (như Q5 yêu cầu), và hành vi thực tế (âm thầm bỏ qua, không tạo bản ghi mới) khiến người dùng không biết file lần 2 có được xử lý hay không — tệ hơn cả 2 nhánh được liệt kê trong Kỳ vọng gốc.",
+  "stepsRun": [
+    { "step": "1) Tải lên PRT-01.pdf lần 1", "result": "PASS", "note": "Thành công, vào hàng đợi" },
+    { "step": "2) Tải lên lại PRT-01.pdf lần 2 (cùng tên, cùng nội dung)", "result": "FAIL", "note": "Không có cảnh báo trùng tên, không có request upload thứ 2 nào được gửi, tổng tài liệu vẫn = 1" },
+    { "step": "3) Chờ xử lý xong", "result": "BLOCKED", "note": "Không kiểm tra được do pipeline hệ thống bị nghẽn (xem ghi chú hạ tầng)" },
+    { "step": "4) Hỏi về số liệu vừa sửa", "result": "BLOCKED", "note": "Không thực hiện được, tài liệu chưa Sẵn sàng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "03-in/PRT-01.pdf",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:19:54",
+  "finishedAt": "2026-08-06T15:22:14"
+}

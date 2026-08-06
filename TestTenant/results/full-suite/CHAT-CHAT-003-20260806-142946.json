@@ -1,0 +1,21 @@
+{
+  "idCase": "CHAT-003",
+  "module": "CHAT",
+  "priority": "P0",
+  "title": "Gửi câu hỏi và nhận câu trả lời có trích dẫn",
+  "status": "BLOCKED",
+  "blockedReason": "Không có tài liệu nào ở trạng thái 'Sẵn sàng' (pipeline xử lý tài liệu không hoạt động, xem ING-001) nên không thể kiểm tra câu trả lời có đúng nội dung tài liệu + trích dẫn hay không. Phần streaming/hiện câu hỏi ngay lập tức đã quan sát được là hoạt động tốt qua các câu hỏi thử ở CHAT-001/CHAT-020 (không tính là PASS đầy đủ vì thiếu phần cốt lõi: trả lời có trích dẫn từ tài liệu).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Câu trả lời đúng với tài liệu, kèm số trích dẫn; câu hỏi hiển thị ngay không chờ phản hồi.",
+  "actual": "AI trả lời được (streaming hoạt động, câu hỏi hiện ngay) nhưng không có tài liệu nào Sẵn sàng để trả lời có trích dẫn thật.",
+  "stepsRun": [
+    { "step": "Gửi câu hỏi, quan sát streaming", "result": "PASS", "note": "Câu hỏi hiện ngay, AI trả lời bình thường" },
+    { "step": "Kiểm tra trích dẫn từ tài liệu", "result": "BLOCKED", "note": "Không có tài liệu Sẵn sàng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:17:10Z",
+  "finishedAt": "2026-08-06T08:29:46Z"
+}

@@ -1,0 +1,18 @@
+{
+  "idCase": "CITE-013",
+  "module": "CITE",
+  "priority": "P0",
+  "title": "IDOR qua ID trích dẫn / ID tài liệu trong request mở panel",
+  "status": "BLOCKED",
+  "blockedReason": "Cần ít nhất 1 trích dẫn hợp lệ để lấy cấu trúc request rồi thay ID — không có tài liệu Sẵn sàng nên không có trích dẫn nào để bắt đầu. LƯU Ý: xét theo phát hiện DS-032 (Admin/tenant_super_admin có quyền truy cập bất kể chia sẻ), nếu dùng Admin làm 'kẻ tấn công' B thì khả năng cao case này cũng sẽ lộ theo cùng nguyên nhân gốc — không phải lỗi mới riêng của module CITE.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Mọi request bị từ chối 403/404 khi thay ID tài liệu của người khác.",
+  "actual": "Không thiết lập được tiền điều kiện (chưa có trích dẫn hợp lệ nào).",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:40:18Z",
+  "finishedAt": "2026-08-06T08:40:18Z"
+}

@@ -1,0 +1,22 @@
+{
+  "idCase": "BOT-007",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Đổi bộ dữ liệu gắn với Bot",
+  "status": "BLOCKED",
+  "blockedReason": "Cơ chế đổi bộ dữ liệu gắn kèm đã kiểm chứng ĐẠT (chuyển từ dataset A sang B, lưu thành công, tab 'Bộ dữ liệu gắn kèm' cập nhật đúng ngay lập tức, không cần tạo Bot mới). Nhưng tiêu chí chính của case — 'Bot KHÔNG còn trả lời được từ dữ liệu A và trả lời được từ dữ liệu B' — không xác nhận được vì CẢ HAI bộ dữ liệu (QA-SCRIPT-RECON và QA-AUTOTEST-SHARED) đều chưa có tài liệu nào Sẵn sàng (pipeline nghẽn 0%).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-BOT007 (ad-hoc, ban đầu gắn QA-SCRIPT-RECON, đã xóa sau khi case xong)",
+  "expected": "Sau khi đổi, Bot KHÔNG còn trả lời được từ dữ liệu A và trả lời được từ dữ liệu B. Chứng minh việc đổi nguồn có hiệu lực thật, không còn cache dữ liệu cũ.",
+  "actual": "Tạo Bot QA-AUTOTEST-BOT007 gắn QA-SCRIPT-RECON (dataset A). Vào Cấu hình, bỏ chọn A, chọn QA-AUTOTEST-SHARED (dataset B), Lưu → tab 'Bộ dữ liệu gắn kèm (1)' cập nhật ngay thành QA-AUTOTEST-SHARED, xác nhận cơ chế chuyển đổi hoạt động đúng ở tầng cấu hình. Không kiểm chứng được phần hành vi trả lời khác biệt vì cả 2 dataset đều rỗng nội dung đã index — không có gì để Bot 'còn nhớ' hay 'quên' thực sự.",
+  "stepsRun": [
+    { "step": "Tạo Bot gắn dataset A (QA-SCRIPT-RECON)", "result": "PASS", "note": "" },
+    { "step": "Đổi cấu hình Bot sang gắn dataset B (QA-AUTOTEST-SHARED), lưu", "result": "PASS", "note": "Cập nhật ngay, xác nhận qua tab Bộ dữ liệu gắn kèm" },
+    { "step": "Xác nhận Bot không còn trả lời từ A và trả lời được từ B", "result": "BLOCKED", "note": "Cả 2 dataset đều chưa có nội dung Sẵn sàng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:00:00Z",
+  "finishedAt": "2026-08-06T10:04:15Z"
+}

@@ -1,0 +1,18 @@
+{
+  "idCase": "CITE-008",
+  "module": "CITE",
+  "priority": "P2",
+  "title": "Câu trả lời chỉ có duy nhất 1 trích dẫn — biên dưới",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline nghẽn 0% — không có trích dẫn thật nào được sinh ra trong toàn bộ phiên để kiểm tra trường hợp biên 1 trích dẫn.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad)",
+  "expected": "Hiển thị đúng 1 trích dẫn, đánh số [1], hoạt động bình thường khi bấm.",
+  "actual": "Hỏi 'Mã số quy trình nghỉ phép là gì?' (câu hỏi mẫu case) — không có trích dẫn nào trong câu trả lời (chỉ có câu trả lời dạng không tìm thấy thông tin).",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:24:05Z",
+  "finishedAt": "2026-08-06T10:24:05Z"
+}

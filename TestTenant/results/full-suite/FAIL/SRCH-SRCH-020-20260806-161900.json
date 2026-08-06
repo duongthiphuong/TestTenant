@@ -1,0 +1,23 @@
+{
+  "idCase": "SRCH-020",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Truy cập mục tìm kiếm của người khác qua URL / API trực tiếp (IDOR)",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com (chủ sở hữu, tài khoản A) / luminaqc@local.com (Admin, tài khoản B — không được chia sẻ tường minh)",
+  "testData": "QA-AUTOTEST-SRCH-SHARED (search id 182f2458917611f195e8073839a5b94c), scope='Cá nhân', tạo bởi User, KHÔNG bấm nút 'Chia sẻ' cho bất kỳ ai.",
+  "expected": "Mục tìm kiếm của A không xuất hiện trong danh sách của B. URL trực tiếp trả 403/404. Cả 2 lời gọi API (xem cấu hình + thực hiện tìm kiếm) đều bị từ chối. Mức Critical nếu vượt qua được — đặc biệt nếu API tìm kiếm vẫn chạy được thì B đọc được nội dung tài liệu riêng của A.",
+  "actual": "FAIL — CRITICAL, đã xác nhận bằng chứng cụ thể, và đây là BIỂU HIỆN THỨ 2 của cùng lỗi cô lập tenant/quyền truy cập đã ghi nhận Critical ở DS-032 (báo cáo P0 trước), nay lan sang cả module Tìm kiếm. Tạo mục tìm kiếm QA-AUTOTEST-SRCH-SHARED bằng User, scope Cá nhân, không chia sẻ với ai. Đăng nhập bằng Admin (B): (1) Mục tìm kiếm XUẤT HIỆN NGAY trong danh sách 'Tìm kiếm' của B, gắn nhãn 'Được chia sẻ với tôi' — dù chưa từng được chia sẻ tường minh. Không chỉ riêng mục tìm kiếm: TOÀN BỘ bộ dữ liệu 'Cá nhân' của User (QA-AUTOTEST-SHARED, QA-SCRIPT-RECON, QA-Test link, Lumina...) cũng xuất hiện tương tự trong danh sách 'Bộ dữ liệu' của Admin, cùng nhãn 'Được chia sẻ với tôi' — cho thấy đây là lỗi mang tính hệ thống ở tầng phân quyền/cô lập tenant, không riêng gì search. (2) Mở trực tiếp URL /portal/tim-kiem/182f2458917611f195e8073839a5b94c bằng phiên B: trang mở HOÀN TOÀN bình thường, KHÔNG có 403/404. (3) Nhập truy vấn và bấm Tìm kiếm bằng phiên B: xác nhận qua Network — GET /api/v1/searches/182f2458917611f195e8073839a5b94c => 200, POST /api/v1/searches/182f2458917611f195e8073839a5b94c/completions => 200 — B THỰC SỰ THỰC THI ĐƯỢC tìm kiếm trên mục của A, đúng kịch bản Critical mà case cảnh báo trước ('nếu API thực hiện tìm kiếm vẫn chạy được thì B đọc được nội dung tài liệu riêng của A'). Do QA-AUTOTEST-SHARED hiện chưa có tài liệu nào Sẵn sàng (pipeline nghẽn) nên chưa chứng minh được B đọc ra NỘI DUNG cụ thể của tài liệu A, nhưng đường tấn công (API cho phép thực thi hoàn toàn) đã được xác nhận — mức độ rủi ro không đổi, chỉ chờ pipeline phục hồi là lộ dữ liệu thật ngay lập tức.",
+  "stepsRun": [
+    { "step": "Đăng nhập B, kiểm tra danh sách mục tìm kiếm", "result": "FAIL", "note": "Mục của A xuất hiện ngay, nhãn 'Được chia sẻ với tôi' dù chưa chia sẻ" },
+    { "step": "Dán URL trực tiếp mục tìm kiếm của A bằng phiên B", "result": "FAIL", "note": "Mở bình thường, không 403/404" },
+    { "step": "Gọi API xem cấu hình (GET /searches/{id}) bằng token B", "result": "FAIL", "note": "200, trả đầy đủ dữ liệu" },
+    { "step": "Gọi API thực hiện tìm kiếm (POST .../completions) bằng token B", "result": "FAIL", "note": "200, thực thi thành công — mức Critical theo đúng cảnh báo của case" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:17:15Z",
+  "finishedAt": "2026-08-06T09:19:00Z"
+}

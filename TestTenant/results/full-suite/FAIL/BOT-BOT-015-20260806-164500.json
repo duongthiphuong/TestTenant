@@ -1,0 +1,21 @@
+{
+  "idCase": "BOT-015",
+  "module": "BOT",
+  "priority": "P2",
+  "title": "Bot trả lời theo đúng ngôn ngữ của câu hỏi",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad), cùng 1 hội thoại",
+  "expected": "Bot trả lời bằng đúng ngôn ngữ của câu hỏi, nội dung tương đương nhau. Với tài liệu tiếng Việt, câu hỏi tiếng Anh vẫn tra cứu được đúng nội dung.",
+  "actual": "FAIL rõ ràng, không phụ thuộc pipeline: hỏi 'Quy trình nghỉ phép?' (tiếng Việt) → trả lời tiếng Việt (đúng). Hỏi tiếp ngay trong CÙNG hội thoại 'What is the leave process?' (tiếng Anh) → Bot trả lời NGUYÊN VĂN GIỐNG HỆT câu trả lời tiếng Việt trước đó ('Hiện tại tôi không có trong bộ tài liệu được cung cấp nội dung chi tiết về quy trình nghỉ phép...') — hoàn toàn bằng tiếng Việt, không có bất kỳ phần tiếng Anh nào. Vi phạm trực tiếp Kỳ vọng 'Bot trả lời bằng đúng ngôn ngữ của câu hỏi'. Không tiếp tục thử câu hỏi trộn lẫn Việt-Anh vì đã có đủ bằng chứng FAIL rõ ràng từ 2 bước đầu.",
+  "stepsRun": [
+    { "step": "Hỏi tiếng Việt 'Quy trình nghỉ phép?', ghi nhận ngôn ngữ trả lời", "result": "PASS", "note": "Trả lời tiếng Việt, đúng" },
+    { "step": "Hỏi cùng nội dung bằng tiếng Anh 'What is the leave process?'", "result": "FAIL", "note": "Trả lời vẫn hoàn toàn bằng tiếng Việt, giống hệt câu trả lời trước — không theo ngôn ngữ câu hỏi" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:42:20Z",
+  "finishedAt": "2026-08-06T09:44:35Z"
+}

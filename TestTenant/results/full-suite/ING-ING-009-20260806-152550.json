@@ -1,0 +1,22 @@
+{
+  "idCase": "ING-009",
+  "module": "ING",
+  "priority": "P1",
+  "title": "PDF chỉ chứa ảnh, không có lớp text",
+  "status": "BLOCKED",
+  "blockedReason": "Q3 đã chốt và áp dụng cho case này (không còn BLOCKED vì lý do đặc tả trạng thái 'Lỗi'), nhưng pipeline xử lý toàn hệ thống bị nghẽn (đã xác nhận ≥8 lần trong phiên) khiến không kiểm tra được liệu OCR có tự kích hoạt và tra cứu được không.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "qa/ocr-testdata/out/01-anh/IMG-01.jpg (khác định dạng PDF so với đề gốc theo DATA MAPPING, dùng làm ảnh không có text layer)",
+  "expected": "Hệ thống tự động kích hoạt OCR và vẫn tra cứu được, hoặc chuyển 'Lỗi' rõ ràng nếu không hỗ trợ — không được báo 'Sẵn sàng' với 0 nội dung.",
+  "actual": "Không kiểm tra được vì tài liệu không đạt trạng thái cuối cùng nào (không Sẵn sàng, không Lỗi) trong 90s theo dõi — đứng yên ở 'Đang phân tích 0%' do pipeline hệ thống bị nghẽn.",
+  "stepsRun": [
+    { "step": "1) Tải file lên", "result": "BLOCKED", "note": "Upload thành công nhưng không tiến triển sau đó" },
+    { "step": "2) Chờ xử lý xong", "result": "BLOCKED", "note": "Pipeline nghẽn" },
+    { "step": "3) Thử tra cứu từ khóa", "result": "BLOCKED", "note": "Không thực hiện được" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "01-anh/IMG-01.jpg",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

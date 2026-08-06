@@ -1,0 +1,20 @@
+{
+  "idCase": "CHAT-005",
+  "module": "CHAT",
+  "priority": "P2",
+  "title": "Tự động đặt tên theo câu hỏi đầu tiên",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SHARED (bot), câu hỏi 'Quy trình xin nghỉ phép gồm mấy bước?'",
+  "expected": "Tên tự sinh có ý nghĩa dựa trên câu hỏi đầu tiên (hoặc do AI tóm tắt). Tên dài bị cắt gọn hợp lý.",
+  "actual": "Hành vi KHÔNG NHẤT QUÁN: tạo 'Hội thoại mới', gửi câu hỏi đầu tiên, chờ AI trả lời xong (đã xác nhận có 'Gợi ý câu hỏi tiếp theo' hiện ra) — tên hội thoại trong sidebar VẪN giữ nguyên 'Hội thoại mới', không tự đổi, kể cả sau khi F5 và chờ thêm >1 phút. Một hội thoại KHÁC (đã có sẵn từ trước, không phải do tôi tạo trong lần chạy này) lại có tên đúng bằng câu hỏi gốc của nó ('Quy trình nghỉ phép?') — không rõ đây là do tự đặt tên hoạt động lúc tạo hội thoại đó (trước đây) hay do cơ chế nào khác. Với hội thoại tạo MỚI trong lần kiểm thử này, tính năng tự đặt tên không kích hoạt.",
+  "stepsRun": [
+    { "step": "Tạo hội thoại mới, gửi câu hỏi đầu tiên, chờ trả lời xong", "result": "FAIL", "note": "Tên sidebar không đổi từ 'Hội thoại mới'" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:58:20Z",
+  "finishedAt": "2026-08-06T10:03:52Z"
+}

@@ -1,0 +1,22 @@
+{
+  "idCase": "AUTH-014",
+  "module": "AUTH",
+  "priority": "P1",
+  "title": "Mật khẩu ngắn hơn độ dài tối thiểu",
+  "status": "BLOCKED",
+  "blockedReason": "FLAG case: 'Hoặc chặn ở client..., hoặc trả về lỗi xác thực chung' — hai khả năng chưa chốt 1, kèm giả định 'tối thiểu 8 ký tự' chưa chốt. Chờ Q1.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "email hợp lệ / mật khẩu 1 ký tự ('a')",
+  "expected": "Hoặc chặn ở client với lỗi độ dài, hoặc trả về lỗi xác thực chung — hành vi phải nhất quán và không lộ chính sách mật khẩu.",
+  "actual": "KHÔNG chặn ở client (không có validate độ dài tối thiểu phía UI). Request gửi lên server (POST /api/v1/auth/login, HTTP 200), trả về đúng thông báo generic 'Email/số điện thoại hoặc mật khẩu không đúng' — không tiết lộ chính sách độ dài mật khẩu. Đây là 1 trong 2 nhánh hợp lệ theo Kỳ vọng (nhánh 'trả lỗi xác thực chung'), nhưng vẫn BLOCKED theo Hard Rule 3 vì case tự thân chưa chốt 1 tiêu chí PASS/FAIL rõ ràng và giá trị MIN=8 chỉ là giả định minh họa chưa chốt (Q1).",
+  "stepsRun": [
+    { "step": "1) Nhập email hợp lệ", "result": "PASS", "note": "" },
+    { "step": "2) Nhập mật khẩu 1 ký tự", "result": "BLOCKED", "note": "Không có validate độ dài tối thiểu ở client" },
+    { "step": "3) Bấm Đăng nhập", "result": "BLOCKED", "note": "Trả lỗi xác thực chung, không lộ chính sách — nhưng case vẫn BLOCKED do tiêu chí PASS/FAIL kép chưa chốt" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:17:11",
+  "finishedAt": "2026-08-06T14:18:00"
+}
