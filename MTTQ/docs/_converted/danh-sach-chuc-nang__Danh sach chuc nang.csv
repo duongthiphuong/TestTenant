@@ -1,0 +1,51 @@
+﻿"DANH MỤC CHỨC NĂNG HỆ THỐNG CỔNG THÔNG TIN ""LẮNG NGHE DÂN NÓI""",,,
+STT,Tên chức năng,Mô tả,Đối tượng sử dụng
+1. PHÂN HỆ TRANG CÔNG KHAI (DÀNH CHO NGƯỜI DÂN & CỬ TRI),,,
+1,Trang chủ và Thống kê số liệu,"Hiển thị bảng số liệu và biểu đồ trực quan về tình hình tiếp nhận, kết quả xử lý kiến nghị cử tri trên toàn tỉnh để người dân dễ dàng theo dõi.","Người dân, cử tri, doanh nghiệp, lãnh đạo các cấp, cán bộ"
+2,"Gửi ý kiến, kiến nghị","Biểu mẫu trực tuyến giúp người dân dễ dàng gửi phản ánh, đề xuất; hỗ trợ chọn địa bàn, lĩnh vực, đính kèm hình ảnh/tài liệu và có chế độ gửi ""ẩn danh"" để bảo vệ thông tin cá nhân.","Người dân, cử tri"
+3,Mã kiểm tra chống gửi tự động (CAPTCHA),"Tạo một mã kiểm tra ngẫu nhiên buộc người gửi phải nhập đúng, giúp ngăn chặn phần mềm tự động gửi tin rác (spam) phá hoại hệ thống.","Người dân, cử tri (Hệ thống tự động kiểm tra)"
+4,Tải tệp tin đính kèm,"Cho phép đính kèm hình ảnh hoặc tài liệu văn bản (như đơn thư, ảnh chụp hiện trạng) để làm minh chứng trực quan cho nội dung phản ánh.","Người dân, cử tri"
+5,Cấp mã số tra cứu tự động,"Tự động cấp một mã số tra cứu riêng biệt ngay sau khi người dân gửi ý kiến thành công để lưu trữ, phục vụ việc tra cứu tiến độ về sau.","Người dân, cử tri"
+6,Tra cứu tiến độ và kết quả,"Người dân nhập mã số tra cứu để xem ý kiến của mình đang ở bước nào, cơ quan nào đang xử lý và xem nội dung câu trả lời chính thức kèm văn bản kết quả khi hoàn thành.","Người dân, cử tri"
+7,Tìm kiếm toàn văn nâng cao,"Công cụ tìm kiếm thông minh cho phép tìm nhanh các bài viết, văn bản pháp quy hoặc kết quả giải quyết ý kiến bằng cách gõ từ khóa nội dung bất kỳ.","Người dân, cử tri, cán bộ các đơn vị"
+8,"Đọc tin tức, tin bài","Hiển thị các tin tức hoạt động, thông tin tuyên truyền, bài viết liên quan đến hoạt động dân nguyện và tiếp xúc cử tri của tỉnh.","Người dân, cử tri, cán bộ, toàn xã hội"
+9,Xem thư viện hình ảnh và video,"Hiển thị các album ảnh, các đoạn phim tư liệu về các cuộc tiếp xúc cử tri, hoạt động thực tế của Mặt trận Tổ quốc và Hội đồng nhân dân các cấp.","Người dân, cử tri, toàn xã hội"
+10,Tham gia thăm dò ý kiến,"Nơi người dân có thể trực tiếp tham gia bình chọn, biểu quyết hoặc trả lời các câu hỏi khảo sát trực tuyến của chính quyền về các vấn đề nóng tại địa phương.","Người dân, cử tri"
+11,Tra cứu văn bản pháp quy,"Cho phép xem, tìm kiếm và tải xuống các văn bản quy phạm pháp luật, nghị quyết, văn bản chỉ đạo điều hành công khai của các cơ quan nhà nước.","Người dân, cử tri, cán bộ"
+12,Xem tài liệu hướng dẫn,"Cung cấp tài liệu hướng dẫn sử dụng cổng thông tin, các biểu mẫu nghiệp vụ, giúp người dân dễ dàng thao tác gửi và tra cứu ý kiến.","Người dân, cử tri, cán bộ"
+,,,
+2. PHÂN HỆ TRANG QUẢN TRỊ (DÀNH CHO CÁN BỘ & QUẢN TRỊ VIÊN),,,
+13,Đăng nhập và quản lý phiên làm việc,"Cổng đăng nhập an toàn dành cho cán bộ, yêu cầu đổi mật khẩu trong lần đầu đăng nhập, tự động khóa tài khoản tạm thời nếu nhập sai mật khẩu liên tiếp nhiều lần.","Cán bộ xử lý các cấp, quản trị viên hệ thống"
+14,Quản lý thông tin tài khoản cá nhân,"Cho phép cán bộ tự cập nhật thông tin cá nhân (họ tên, số điện thoại, email) và đổi mật khẩu định kỳ để bảo đảm an toàn tài khoản.",Tất cả cán bộ sử dụng hệ thống
+15,Quản lý người dùng và phân quyền,"Tạo mới, chỉnh sửa, khóa hoặc mở khóa tài khoản cán bộ; phân chia quyền hạn chính xác theo đơn vị công tác và vai trò nghiệp vụ (Mặt trận Tổ quốc, Hội đồng nhân dân, Ủy ban nhân dân, Sở ngành).",Quản trị viên hệ thống (Admin)
+16,Danh sách ý kiến nội bộ,"Hiển thị toàn bộ các ý kiến, kiến nghị thuộc phạm vi xử lý của đơn vị mình, hỗ trợ bộ lọc mạnh mẽ theo trạng thái, lĩnh vực, địa bàn hoặc thời gian.","Cán bộ MTTQ, HĐND, UBND, các Sở/Ban/Ngành chuyên môn"
+17,Xem chi tiết ý kiến và lịch sử xử lý,"Hiển thị toàn bộ nội dung ý kiến, thông tin người gửi (nếu không ẩn danh), các tệp đính kèm và nhật ký ghi rõ cán bộ nào đã xử lý ở những bước trước.","Cán bộ xử lý các cấp, Lãnh đạo giám sát"
+18,Nhập ý kiến thủ công,Dành cho cán bộ Mặt trận Tổ quốc tự nhập các ý kiến thu thập trực tiếp từ các hội nghị tiếp xúc cử tri trực tiếp hoặc đơn thư giấy gửi đến cơ quan.,"Cán bộ MTTQ, HĐND các cấp"
+19,Nhập danh sách ý kiến từ tệp Excel (Import),Hỗ trợ cán bộ tải hàng loạt hàng trăm ý kiến từ file Excel có sẵn vào hệ thống sau khi phần mềm đã kiểm tra tự động tính hợp lệ của từng dòng dữ liệu.,"Cán bộ tổng hợp MTTQ, HĐND các cấp"
+20,Cảnh báo trùng lặp ý kiến,"Hệ thống tự động so sánh nội dung, thông tin người gửi để cảnh báo cán bộ khi nhập liệu nếu phát hiện ý kiến này đã có trên hệ thống, tránh xử lý trùng.","Cán bộ nhập liệu (MTTQ, HĐND)"
+21,Hủy bỏ ý kiến nhập sai (Hủy mềm),Cho phép cán bộ Mặt trận Tổ quốc ẩn các ý kiến bị nhập sai thông tin ở bước tiếp nhận ban đầu (chỉ ẩn đi chứ không xóa mất dữ liệu gốc để phục vụ giám sát).,Cán bộ MTTQ các cấp
+22,Phân loại ý kiến bước 1 (Mặt trận Tổ quốc),"Tiếp nhận ý kiến người dân gửi lên, phân loại đúng lĩnh vực, địa bàn, cấp thẩm quyền; chuyển tiếp sang Hội đồng nhân dân hoặc tự giải quyết nếu thuộc thẩm quyền.","Cán bộ Mặt trận Tổ quốc các cấp (Tỉnh, Huyện, Xã)"
+23,Phân loại ý kiến bước 2 (Hội đồng nhân dân),"Kiểm tra lại việc phân loại của Mặt trận Tổ quốc, phê duyệt chuyển sang Ủy ban nhân dân để xử lý, hoặc trả lại bước trước nếu chưa chính xác.","Cán bộ Hội đồng nhân dân các cấp (Tỉnh, Huyện, Xã)"
+24,Tiếp nhận và phân công xử lý (Ủy ban nhân dân),"Ủy ban nhân dân tiếp nhận ý kiến từ Hội đồng nhân dân, phân công cho các sở, ban, ngành chuyên trách giải quyết (đối với cấp tỉnh) hoặc trực tiếp xử lý (đối với cấp xã).",Cán bộ Ủy ban nhân dân các cấp
+25,Cập nhật tiến độ giải quyết,"Đơn vị được giao xử lý cập nhật tỷ lệ hoàn thành (%), ghi chú quá trình xử lý thực tế và đính kèm các tài liệu làm việc trung gian.","Cán bộ Sở/Ngành chuyên môn, cán bộ UBND cấp xã"
+26,Nộp kết quả giải quyết,"Soạn thảo câu trả lời chính thức cho người dân và đính kèm văn bản, quyết định giải quyết cuối cùng để trình Hội đồng nhân dân phê duyệt.","Cán bộ Sở/Ngành chuyên môn, cán bộ UBND cấp xã"
+27,Phê duyệt và công khai kết quả,Hội đồng nhân dân kiểm tra kết quả trả lời của Ủy ban nhân dân; nếu đạt yêu cầu sẽ phê duyệt để hệ thống tự động công khai cho người dân tra cứu trực tuyến.,Cán bộ Hội đồng nhân dân các cấp
+28,Trả lại bước trước,"Cho phép cán bộ ở bước sau trả ngược hồ sơ về bước trước (kèm lý do cụ thể) nếu phát hiện phân loại sai, phân công chưa đúng đơn vị, hoặc kết quả trả lời chưa đạt yêu cầu.","Cán bộ HĐND, UBND, Sở/Ngành chuyên môn"
+29,Theo dõi kiến nghị chuyển Trung ương,"Chức năng dành riêng cho cấp tỉnh để quản lý, cập nhật thông tin đối với các kiến nghị vượt quá thẩm quyền của tỉnh và đã được chuyển lên các cơ quan Trung ương giải quyết.",Cán bộ HĐND cấp tỉnh
+30,"Quản lý tin tức, tin bài (CMS)","Viết bài, biên tập, phê duyệt và đăng tải các tin tức, bài tuyên truyền lên trang chủ của cổng thông tin.","Ban biên tập, cán bộ phụ trách nội dung"
+31,Quản lý thư viện hình ảnh và video,"Tải lên, sắp xếp và tạo các album ảnh, video về các buổi tiếp xúc cử tri, hoạt động dân nguyện để đưa lên trang chủ công khai.","Ban biên tập, cán bộ phụ trách nội dung"
+32,Quản lý văn bản pháp quy,"Đăng tải, phân loại các văn bản luật, nghị quyết, quyết định chỉ đạo liên quan để hiển thị ở mục tra cứu văn bản công khai.","Ban biên tập, cán bộ phụ trách nội dung"
+33,Quản lý tài liệu và hướng dẫn,"Đăng tải các file hướng dẫn sử dụng hệ thống, các tài liệu nghiệp vụ, biểu mẫu biểu báo phục vụ cán bộ và người dân tải về.","Ban biên tập, quản trị viên hệ thống"
+34,Quản lý nhuận bút,"Định mức, tính toán và duyệt chi trả tiền nhuận bút cho các bài viết, hình ảnh, tài liệu được cán bộ hoặc cộng tác viên đóng góp trên hệ thống.","Ban biên tập, Cán bộ kế toán/duyệt nhuận bút"
+35,Quản lý thăm dò ý kiến,"Thiết lập các cuộc khảo sát, thăm dò dư luận trực tuyến, quản lý thời hạn biểu quyết và xem thống kê kết quả biểu quyết của người dân.","Ban biên tập, Cán bộ quản trị hệ thống"
+36,"Quản lý nhân sự, cán bộ","Lưu trữ và cập nhật danh bạ thông tin cán bộ xử lý của các cơ quan (họ tên, đơn vị, chức vụ, số điện thoại) để thuận tiện liên hệ khi luân chuyển ý kiến.","Cán bộ quản trị, Cán bộ tổng hợp các bên"
+37,Cấu hình giao diện và thông tin liên hệ,"Thay đổi ảnh banner, logo, chân trang website, địa chỉ cơ quan, số điện thoại đường dây nóng hỗ trợ hiển thị trên trang chủ.",Quản trị viên hệ thống (Admin)
+38,Cấu hình và quản lý thông báo,"Thiết lập bật/tắt và nội dung các mẫu thông báo tự động (qua email, tin nhắn hoặc hiển thị trên màn hình) khi có ý kiến mới, khi hồ sơ sắp quá hạn hoặc khi kết quả được duyệt.",Quản trị viên hệ thống (Admin)
+39,Báo cáo đến (Hộp thư báo cáo),"Tiếp nhận các báo cáo định kỳ từ cấp dưới gửi lên, hiển thị thông báo báo cáo mới chưa đọc để phục vụ việc duyệt và tổng hợp.","Lãnh đạo, cán bộ tổng hợp MTTQ, HĐND"
+40,Tự lập báo cáo định kỳ,"Hệ thống tự động tổng hợp số liệu tiếp nhận, xử lý ý kiến theo các biểu mẫu có sẵn, cho phép cán bộ bổ sung nhận định đánh giá và xuất ra file Word/Excel.","Cán bộ tổng hợp MTTQ, HĐND"
+41,Gửi và thu hồi báo cáo,Gửi báo cáo đã hoàn thành lên cơ quan cấp trên hoặc thu hồi lại báo cáo đã gửi nếu phát hiện có sai sót cần điều chỉnh.,"Cán bộ tổng hợp MTTQ, HĐND các cấp"
+42,Tra cứu lịch sử báo cáo,"Tìm kiếm, xem lại toàn bộ các báo cáo đã lập trong quá khứ theo thời gian, theo đơn vị gửi hoặc theo trạng thái.","Cán bộ tổng hợp, Lãnh đạo các cấp"
+43,Trang thông tin dành cho lãnh đạo (Dashboard chỉ xem),"Giao diện biểu đồ trực quan giúp lãnh đạo nắm bắt nhanh số liệu tiếp nhận, đơn vị nào đang giải quyết tốt, đơn vị nào đang trễ hạn mà không được sửa đổi dữ liệu.","Lãnh đạo các cấp (MTTQ, HĐND, UBND)"
+44,Nhật ký giám sát hệ thống (Audit log),"Tự động ghi lại lịch sử hoạt động của tất cả tài khoản cán bộ (thời gian đăng nhập, hành động thêm/sửa/xóa/phê duyệt) để phục vụ giám sát, bảo mật ứng dụng.","Quản trị viên hệ thống (Admin), Lãnh đạo giám sát"
+,,,
+,,,

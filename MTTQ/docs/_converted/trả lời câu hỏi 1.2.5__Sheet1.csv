@@ -1,0 +1,12 @@
+﻿STT,Câu hỏi,Trả lời
+1,"Về quy trình:
+Khi người dân gửi kiến nghị cho MTTQ cấp xã -> MTTQ cấp xã xem xét và phân loại lại phạm vi kiến nghị thuộc cấp tỉnh thì giải quyết như nào?
+Cách 1: Chuyển luôn cho HĐND cấp tỉnh.
+Cách 2: Chuyển cho MTTQ cấp tỉnh
+Cách 3: Chuyển cho HĐND cấp xã để HĐND cấp xã quyết định gửi cho MTTQ tỉnh
+Cách 4: Chuyển cho HĐND cấp xã để HĐND cấp xã quyết định gửi cho HĐND cấp tỉnh
+Tương tự, ngược lại khi người dân gửi kiến nghị cho MTTQ cấp tỉnh -> MTTQ cấp tỉnh phân loại lại phạm vi thuộc cấp xã thì giải quyết như nào?","Cho phép chuyển trực tiếp theo cấp có thẩm quyền xử lý. Cụ thể: MTTQ cấp xã được chuyển trực tiếp hồ sơ thuộc phạm vi cấp tỉnh đến HĐND cấp tỉnh, không bắt buộc phải chuyển qua MTTQ cấp tỉnh hoặc HĐND cấp xã. Ngược lại, MTTQ cấp tỉnh được chuyển trực tiếp hồ sơ thuộc phạm vi cấp xã đến HĐND cấp xã. Hệ thống phải lưu đầy đủ đơn vị chuyển, đơn vị nhận, người thực hiện, thời gian, lý do chuyển và lịch sử xử lý hồ sơ."
+2,Phần cấu hình SLA được phân quyền cho những ai?,"Chỉ phân quyền cấu hình SLA cho Quản trị viên hệ thống và tài khoản quản trị nghiệp vụ cấp tỉnh được giao thẩm quyền. Các tài khoản MTTQ cấp xã, HĐND, UBND, sở, ban, ngành và cán bộ xử lý chỉ được xem thời hạn SLA áp dụng đối với hồ sơ, không được tự ý sửa cấu hình. Mọi thay đổi SLA phải được ghi nhật ký, gồm người thay đổi, nội dung trước và sau khi thay đổi, thời gian áp dụng và lý do thay đổi."
+3,"Xin thông tin 186 đơn vị, danh mục 15 lĩnh vực và thông tin và 189 tài khoản.",
+4,Có thông tin dữ liệu để chuyển đổi dữ liệu (migration) không?,
+5,Có cấu hình quy trình động (tức là có thể thay đổi quy trình tiếp nhận và xử lý) qua các cấp không?,"Có yêu cầu hỗ trợ cấu hình quy trình động, nhưng phải trong phạm vi quy trình nghiệp vụ được phê duyệt. Quản trị viên có thẩm quyền được cấu hình các bước xử lý, đơn vị tiếp nhận, điều kiện chuyển bước, trạng thái, vai trò được thao tác, SLA và nhánh xử lý theo cấp xã hoặc cấp tỉnh. Hệ thống phải hỗ trợ chuyển trực tiếp giữa các cấp khi hồ sơ được xác định lại thẩm quyền. Mỗi phiên bản quy trình phải có thời điểm hiệu lực, lịch sử thay đổi và khả năng xác định hồ sơ đang áp dụng phiên bản nào. Không cho phép cán bộ xử lý thông thường tự thay đổi quy trình."
