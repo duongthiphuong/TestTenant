@@ -1,0 +1,21 @@
+{
+  "idCase": "CHAT-002",
+  "module": "CHAT",
+  "priority": "P0",
+  "title": "Gắn bộ dữ liệu vào cuộc trò chuyện",
+  "status": "BLOCKED",
+  "blockedReason": "Không có 3 bộ dữ liệu 'Sẵn sàng' như tiền điều kiện yêu cầu — pipeline xử lý tài liệu hiện không hoạt động (xem ING-001), nên không thể xác nhận việc gắn thêm dataset có làm Bot trả lời được nội dung mới hay không. Riêng CƠ CHẾ gắn nhiều bộ dữ liệu ĐÃ XÁC NHẬN hoạt động (xem actual) — sửa lại so với ghi nhận ban đầu (lúc đó tìm nhầm ở popover 'Bộ dữ liệu gắn kèm' vốn chỉ để xem, không phải để thêm).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED",
+  "expected": "Bộ dữ liệu được gắn thành công và hiển thị rõ trên giao diện; kiểm tra có hỗ trợ gắn nhiều bộ dữ liệu cùng lúc.",
+  "actual": "Tìm đúng cơ chế ở dialog 'Cấu hình trợ lý AI' (không phải popover 'Bộ dữ liệu gắn kèm' — cái đó chỉ xem/tìm trong danh sách đã gắn, không có nút thêm). Trong Cấu hình có danh sách checkbox toàn bộ 15 bộ dữ liệu, tick thêm 'QA-AUTOTEST-ING005-019' rồi Lưu → badge 'Bộ dữ liệu gắn kèm' tăng từ 1 lên 2 ngay, xác nhận HỖ TRỢ gắn nhiều bộ dữ liệu cùng lúc. Đã bỏ tick lại để khôi phục cấu hình gốc. Phần còn lại (dùng được ngay cho hỏi đáp sau khi gắn) không kiểm được vì thiếu dataset Sẵn sàng.",
+  "stepsRun": [
+    { "step": "Mở Cấu hình Bot, tick thêm 1 dataset, Lưu", "result": "PASS", "note": "Badge tăng đúng, xác nhận hỗ trợ đa dataset" },
+    { "step": "Kiểm tra Bot trả lời được từ dataset mới gắn", "result": "BLOCKED", "note": "Không có dataset Sẵn sàng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:24:42Z",
+  "finishedAt": "2026-08-06T08:37:21Z"
+}

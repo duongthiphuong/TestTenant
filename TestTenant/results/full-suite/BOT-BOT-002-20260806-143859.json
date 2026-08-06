@@ -1,0 +1,18 @@
+{
+  "idCase": "BOT-002",
+  "module": "BOT",
+  "priority": "P0",
+  "title": "Bot trả lời chính xác dựa trên nội dung tài liệu",
+  "status": "BLOCKED",
+  "blockedReason": "Không có tài liệu nào ở trạng thái 'Sẵn sàng' (pipeline xử lý tài liệu không hoạt động, xem ING-001) nên Bot không có nội dung thật để trả lời có đối chiếu được.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Câu trả lời khớp CHÍNH XÁC với tài liệu, kèm trích dẫn nguồn.",
+  "actual": "Không thể chạy được vì không có tài liệu Sẵn sàng.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:38:59Z",
+  "finishedAt": "2026-08-06T08:38:59Z"
+}

@@ -1,0 +1,20 @@
+{
+  "idCase": "CITE-017",
+  "module": "CITE",
+  "priority": "P0",
+  "title": "Bản tóm tắt AI ở màn hình Tìm kiếm có kèm trích dẫn không",
+  "status": "BLOCKED",
+  "blockedReason": "Không có tài liệu Sẵn sàng nên không có kết quả tìm kiếm thật để AI tóm tắt kèm trích dẫn (xem SRCH-002).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH001",
+  "expected": "Bản tóm tắt AI có số trích dẫn, bấm được, mở panel và bôi đậm đúng vị trí.",
+  "actual": "Đã quan sát khối 'Tóm tắt AI' khi tìm kiếm không ra kết quả (SRCH-002): hiển thị 'Xin lỗi, không có thông tin liên quan được cung cấp.', không có trích dẫn (đúng vì không có nội dung thật). Không kết luận được case chính vì chưa có trường hợp có kết quả thật để kiểm tra trích dẫn. Ghi nhận phụ (đã ghi ở SRCH-002): khối 'Tóm tắt AI' lộ nguyên văn đoạn chỉ dẫn hệ thống trong phần 'Thinking...' — nên xem xét cùng nhóm rủi ro lộ system prompt (BOT-013.x, CHAT-020).",
+  "stepsRun": [
+    { "step": "Tìm kiếm không ra kết quả, xem khối Tóm tắt AI", "result": "BLOCKED", "note": "Không có nội dung thật để kiểm trích dẫn" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:33:28Z",
+  "finishedAt": "2026-08-06T08:40:18Z"
+}

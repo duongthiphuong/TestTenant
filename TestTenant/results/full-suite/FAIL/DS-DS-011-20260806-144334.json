@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-011",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Đổi tên thành tên đã tồn tại",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-DS011-A đổi tên thành 'QA-AUTOTEST-DS011-B' (đã tồn tại)",
+  "expected": "Áp dụng cùng quy tắc trùng tên như DS-007 — hành vi nhất quán giữa luồng Tạo mới và luồng Đổi tên.",
+  "actual": "NHẤT QUÁN với DS-007 về mặt CHẶN: PUT /api/v1/datasets/{id} trả {code:102, message:\"Dataset name 'QA-AUTOTEST-DS011-B' already exists\"} — server đúng đắn từ chối đổi tên trùng, tên A không bị thay đổi (vẫn còn 'QA-AUTOTEST-DS011-A' trong danh sách). TUY NHIÊN cũng NHẤT QUÁN với lỗi UX của DS-007: KHÔNG có bất kỳ thông báo lỗi nào hiển thị cho người dùng trên dialog Cấu hình — dialog chỉ đứng im với giá trị mới đã gõ vẫn còn trong ô, không có toast/text lỗi. Đây là FAIL vì thiếu phản hồi cho người dùng, mặc dù bản thân logic chặn trùng đã đúng và nhất quán giữa 2 luồng (đây là điểm tích cực đáng ghi nhận). Đã dọn dẹp: xóa cả 2 bộ dữ liệu DS011-A và DS011-B.",
+  "stepsRun": [
+    { "step": "1) Đổi tên bộ dữ liệu A", "result": "PASS", "note": "" },
+    { "step": "2) Nhập chính xác tên của bộ dữ liệu B", "result": "PASS", "note": "" },
+    { "step": "3) Xác nhận", "result": "FAIL", "note": "Server chặn đúng (nhất quán với luồng Tạo mới ở DS-007) nhưng không hiển thị lỗi gì cho người dùng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:40:57",
+  "finishedAt": "2026-08-06T14:43:34"
+}

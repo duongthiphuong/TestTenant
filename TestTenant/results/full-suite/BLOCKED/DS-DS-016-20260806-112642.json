@@ -1,0 +1,21 @@
+{
+  "idCase": "DS-016",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Tải lên tài liệu Word (.docx)",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng lỗi hạ tầng đã ghi nhận ở DS-028/DS-013: pipeline xử lý tài liệu đứng yên ở 'Đang phân tích 0%', không đạt 'Sẵn sàng' để kiểm tra nội dung bóc tách.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "DOCX-02.docx (out/06-docx-heading/DOCX-02.docx — có tiêu đề phân cấp H1-H2, KHÔNG có bảng biểu thật do bộ sinh dữ liệu hiện chỉ tạo heading, ghi nhận làm giới hạn dữ liệu test)",
+  "expected": "Tải lên và xử lý thành công đến trạng thái 'Sẵn sàng'. Nội dung được bóc tách đúng.",
+  "actual": "Upload thành công (tên/dung lượng hiển thị đúng), nhưng đứng yên ở 'Đang phân tích 0%' hơn 5 phút, không đạt 'Sẵn sàng' — không thể xác nhận nội dung bóc tách. Ghi nhận thêm giới hạn dữ liệu: file test hiện có heading nhưng chưa có bảng biểu thật để kiểm phần 'bảng biểu' của kỳ vọng.",
+  "stepsRun": [
+    { "step": "Tải lên file .docx có tiêu đề phân cấp", "result": "PASS", "note": "" },
+    { "step": "Chờ xử lý xong, kiểm tra nội dung bóc tách", "result": "BLOCKED", "note": "Không đạt Sẵn sàng do lỗi hạ tầng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T04:19:49Z",
+  "finishedAt": "2026-08-06T04:26:42Z"
+}

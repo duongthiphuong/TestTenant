@@ -1,0 +1,21 @@
+{
+  "idCase": "SRCH-006",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Truy vấn vượt giới hạn ký tự",
+  "status": "BLOCKED",
+  "blockedReason": "FLAG ghi rõ 'KHÔNG QUYẾT ĐỊNH ĐƯỢC: Chặn tại giới hạn, hoặc xử lý được mà không timeout' — Chờ đặc tả Q1 (CÒN MỞ). Theo Hard Rule 3, mặc định BLOCKED.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Chặn tại giới hạn với thông báo rõ ràng, hoặc xử lý được mà không timeout. Không lỗi 500 hay lỗi vượt token hiển thị thô.",
+  "actual": "Nhập chuỗi tiếng Việt lặp ~2990 ký tự vào ô tìm kiếm: không có maxlength client-side (chuỗi được chấp nhận đầy đủ), nút Tìm kiếm enable bình thường. Bấm Tìm: request xử lý thành công trong <5s, không timeout, không lỗi 500, không lộ lỗi token thô. Trả về 'Không tìm thấy kết quả phù hợp' + gợi ý câu hỏi liên quan (do dataset chưa có nội dung Sẵn sàng). Vậy nhánh thực tế quan sát được là 'xử lý được mà không timeout' — nhưng vì Kỳ vọng cho phép CẢ 2 nhánh và case tự flag chưa chốt nhánh nào là tiêu chí PASS/FAIL chính thức, vẫn giữ BLOCKED theo Hard Rule 3.",
+  "stepsRun": [
+    { "step": "Dán chuỗi ~2990 ký tự vào ô tìm kiếm", "result": "PASS", "note": "Không có giới hạn client-side chặn" },
+    { "step": "Bấm Tìm kiếm", "result": "BLOCKED", "note": "Xử lý thành công không timeout/không lỗi 500 — nhánh hợp lệ nhưng case chưa chốt tiêu chí PASS/FAIL rõ ràng (Q1)" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:07:50Z",
+  "finishedAt": "2026-08-06T09:08:30Z"
+}

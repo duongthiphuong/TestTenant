@@ -1,0 +1,18 @@
+{
+  "idCase": "CITE-007",
+  "module": "CITE",
+  "priority": "P1",
+  "title": "Trích dẫn trỏ tới tài liệu đã bị xóa",
+  "status": "BLOCKED",
+  "blockedReason": "Tiền điều kiện case yêu cầu 'cuộc trò chuyện có câu trả lời CŨ trích dẫn tài liệu A' — không thể tạo được vì pipeline nghẽn 0% khiến không bao giờ có câu trả lời nào kèm trích dẫn thật để làm tiền đề. Không có trích dẫn nào tồn tại thì không có gì để xóa tài liệu nguồn rồi kiểm tra hành vi trích dẫn hỏng.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SHARED",
+  "expected": "Hiển thị 'Tài liệu nguồn đã bị xóa hoặc không còn khả dụng'. Không lỗi 500/màn trắng. Câu trả lời cũ vẫn đọc được.",
+  "actual": "Không tạo được tiền điều kiện (câu trả lời có trích dẫn thật tới 1 tài liệu cụ thể) do pipeline nghẽn. Bằng chứng gián tiếp liên quan từ BOT-022 (xóa dataset đang gắn Bot, không phải xóa 1 tài liệu cụ thể có trích dẫn): không có thông báo thân thiện nào xuất hiện khi nguồn dữ liệu bị xóa — cho thấy khả năng cao case này cũng sẽ FAIL tương tự nếu test được, nhưng không đủ căn cứ để kết luận chính thức mà không có trích dẫn thật.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:23:55Z",
+  "finishedAt": "2026-08-06T10:23:55Z"
+}

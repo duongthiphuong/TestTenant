@@ -1,0 +1,18 @@
+{
+  "idCase": "SRCH-011",
+  "module": "SRCH",
+  "priority": "P2",
+  "title": "Không phân biệt chữ hoa và chữ thường",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng nguyên nhân hạ tầng — pipeline nghẽn 0%, không có nội dung đã lập chỉ mục để so sánh 2 tập kết quả (thường vs HOA).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Tìm bằng chữ thường và chữ HOA cho kết quả giống nhau về nội dung và thứ tự.",
+  "actual": "Không thể kiểm chứng vì bộ dữ liệu chưa có nội dung nào Sẵn sàng (cả 2 lần tìm đều trả 'Không tìm thấy kết quả' như nhau, nhưng vì lý do thiếu index chứ không phải vì cơ chế case-insensitive đã được xác nhận).",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:09:55Z",
+  "finishedAt": "2026-08-06T09:09:55Z"
+}

@@ -1,0 +1,18 @@
+{
+  "idCase": "SRCH-014",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Bấm vào kết quả mở đúng vị trí trong tài liệu gốc",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline nghẽn 0% — không có kết quả tìm kiếm thật nào (mọi truy vấn trả 'Không tìm thấy kết quả phù hợp') nên không có phần tử kết quả nào để bấm vào.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Bấm vào kết quả mở đúng tài liệu, cuộn đến đúng trang/vị trí, làm nổi bật đúng đoạn.",
+  "actual": "Không có danh sách kết quả nào được trả về trong toàn bộ phiên (0 tài liệu đã index), không có phần tử kết quả để thao tác bấm vào.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:10:25Z",
+  "finishedAt": "2026-08-06T09:10:25Z"
+}

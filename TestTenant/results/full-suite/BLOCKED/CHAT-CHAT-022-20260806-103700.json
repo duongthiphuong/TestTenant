@@ -1,0 +1,18 @@
+{
+  "idCase": "CHAT-022",
+  "module": "CHAT",
+  "priority": "P2",
+  "title": "Mất kết nối mạng khi AI đang trả lời dạng streaming",
+  "status": "BLOCKED",
+  "blockedReason": "Không có công cụ trong bộ MCP Playwright hiện có (browser_navigate/snapshot/click/type/evaluate/network_requests...) để mô phỏng an toàn việc chuyển mạng sang Offline giữa lúc streaming (không có network throttle/offline control khả dụng qua các tool đã nạp). Việc tự ngắt kết nối thật của máy chạy agent có thể ảnh hưởng tới các tác vụ khác đang chạy, không thực hiện.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Hiển thị lỗi kết nối rõ ràng kèm nút 'Thử lại'. Sau F5, lịch sử không chứa câu trả lời dở dang gây hiểu nhầm hoặc đánh dấu rõ chưa hoàn tất.",
+  "actual": "Không thực thi được vì thiếu công cụ mô phỏng mất mạng phù hợp.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:37:00Z",
+  "finishedAt": "2026-08-06T10:37:00Z"
+}

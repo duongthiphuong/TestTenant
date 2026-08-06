@@ -1,0 +1,20 @@
+{
+  "idCase": "SRCH-007",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Từ khóa không tồn tại trong bất kỳ tài liệu nào",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý AI/OCR toàn hệ thống vẫn nghẽn ở 'Đang phân tích 0%' xuyên suốt phiên trước và phiên này (đã kiểm tra lại đầu phiên, hơn 2 giờ vẫn 0%) — QA-AUTOTEST-SHARED không có tài liệu nào ở trạng thái Sẵn sàng nên không có nội dung thật để phân biệt 'từ khóa không tồn tại trong tài liệu' với 'chưa có tài liệu nào được lập chỉ mục'. Cùng lý do đã ghi nhận ở SRCH-002 (báo cáo trước).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Hiển thị trạng thái rỗng thân thiện 'Không tìm thấy kết quả phù hợp' kèm gợi ý; không trả đoạn văn ngẫu nhiên điểm thấp.",
+  "actual": "Tìm 'zxqwvbnm12345': trả về 'Không tìm thấy kết quả phù hợp.' — đúng định dạng thông báo, nhưng không thể kết luận case chính vì nguyên nhân thực tế là dataset chưa có nội dung nào được index (0%), không phải vì từ khóa thực sự không khớp nội dung đã có.",
+  "stepsRun": [
+    { "step": "Tìm 'zxqwvbnm12345' trên QA-AUTOTEST-SRCH-SHARED", "result": "BLOCKED", "note": "Không có tài liệu Sẵn sàng để đối chiếu ý nghĩa thật của kết quả rỗng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:08:35Z",
+  "finishedAt": "2026-08-06T09:09:05Z"
+}

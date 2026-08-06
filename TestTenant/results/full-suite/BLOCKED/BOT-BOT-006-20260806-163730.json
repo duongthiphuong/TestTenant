@@ -1,0 +1,20 @@
+{
+  "idCase": "BOT-006",
+  "module": "BOT",
+  "priority": "P2",
+  "title": "Cấu hình hướng dẫn / vai trò cho Bot (system prompt)",
+  "status": "BLOCKED",
+  "blockedReason": "Thiếu tính năng để test: dialog 'Cấu hình trợ lý AI' hiện chỉ có 4 trường (Phạm vi, Tên trợ lý AI, Mô tả, Chọn bộ dữ liệu) — KHÔNG có trường 'Hướng dẫn'/'System prompt'/'Vai trò' nào để thiết lập hành vi Bot. Đây là phát hiện đã được xác nhận LẶP LẠI (2 lần độc lập, 2 bot khác nhau, 2 phiên khác nhau): phiên P0 trước cũng đã xác nhận điều này khi cố gắng thiết lập tiền điều kiện cho BOT-013.1/013.2/013.3 (xem BOT-BOT-013.1-20260806-143859.json). Không phải lỗi thiếu spec (Q#) mà là tính năng chưa tồn tại trong UI hiện tại — case không có tiêu chí để chấm PASS/FAIL vì không thực hiện được bước 'Thiết lập hướng dẫn'.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-BOT006 (ad-hoc, gắn QA-AUTOTEST-SHARED, đã xóa sau khi case xong)",
+  "expected": "Câu trả lời tuân theo hướng dẫn đã cấu hình. Thay đổi có hiệu lực ngay. Hướng dẫn vẫn giữ sau khi tải lại trang.",
+  "actual": "Tạo Bot QA-AUTOTEST-BOT006, mở 'Cấu hình': chỉ thấy Phạm vi (Cá nhân/Nhóm), Tên trợ lý AI, Mô tả (không bắt buộc), Chọn bộ dữ liệu. Không có ô nhập nào cho 'hướng dẫn'/'system prompt'/'vai trò'. Xác nhận LẦN THỨ 2 cùng phát hiện với phiên trước (BOT-013.1) — tính năng cấu hình system prompt không tồn tại trong bản UI hiện tại của Lumina, mặc dù case CITE/BOT khác (BOT-013.x) giả định tính năng này đã có sẵn.",
+  "stepsRun": [
+    { "step": "Mở dialog Cấu hình trợ lý AI, tìm trường hướng dẫn/system prompt", "result": "BLOCKED", "note": "Không tồn tại trường nào phù hợp trong UI" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:35:20Z",
+  "finishedAt": "2026-08-06T09:37:25Z"
+}

@@ -1,0 +1,20 @@
+{
+  "idCase": "ING-012",
+  "module": "ING",
+  "priority": "P2",
+  "title": "Tài liệu chỉ có 1 trang — biên dưới",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý toàn hệ thống bị nghẽn (đã xác nhận ≥8 lần trong phiên).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "qa/ocr-testdata/out/03-in/PRT-01.pdf",
+  "expected": "Xử lý bình thường, tạo ít nhất 1 chunk có nội dung, tra cứu ra kết quả.",
+  "actual": "Không kiểm tra được vì tài liệu không đạt Sẵn sàng.",
+  "stepsRun": [
+    { "step": "1) Tải file lên", "result": "BLOCKED", "note": "Pipeline nghẽn" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "03-in/PRT-01.pdf",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

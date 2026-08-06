@@ -1,0 +1,20 @@
+{
+  "idCase": "CHAT-015",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Đặt câu hỏi khi chưa gắn bộ dữ liệu nào",
+  "status": "BLOCKED",
+  "blockedReason": "Kiến trúc ứng dụng không cho phép mô phỏng an toàn: hộp thoại 'Tạo trợ lý AI' bắt buộc chọn ít nhất 1 bộ dữ liệu (nút 'Tạo' vẫn disabled dù đã điền tên, chỉ vì chưa chọn dataset nào — xác nhận bằng thực nghiệm). Việc gắn/gỡ bộ dữ liệu chỉ thực hiện được qua 'Cấu hình' của trợ lý AI (cấp bot), không có cách gỡ tạm thời ở cấp hội thoại riêng lẻ. Để test đúng nghĩa case này cần sửa Cấu hình của 1 bot đang tồn tại (gỡ hết dataset) — nếu thử trên QA-AUTOTEST-SHARED (bot dùng chung xuyên suốt batch) sẽ vi phạm Hard Rule 6 (không mutate dữ liệu ngoài phạm vi case, đặc biệt là tài nguyên SHARED cần giữ nguyên cho các case sau).",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Không thực hiện được",
+  "expected": "Hệ thống chặn gửi (yêu cầu chọn bộ dữ liệu trước) HOẶC AI trả lời không có dữ liệu tham chiếu, có cảnh báo rõ ràng.",
+  "actual": "Không thực hiện được vì không có cách tạo trạng thái '0 bộ dữ liệu gắn kèm' một cách an toàn, không phá hỏng tài nguyên dùng chung.",
+  "stepsRun": [
+    { "step": "Thử tạo trợ lý AI mới với 0 bộ dữ liệu", "result": "BLOCKED", "note": "Nút 'Tạo' bị vô hiệu hoá khi chưa chọn dataset nào — hệ thống không cho phép tồn tại bot/hội thoại 0 dataset ngay từ đầu" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:32:39",
+  "finishedAt": "2026-08-06T15:34:23"
+}

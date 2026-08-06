@@ -1,0 +1,15 @@
+{
+  "idCase": "AUTH-029",
+  "module": "AUTH",
+  "priority": "P1",
+  "title": "Phiên hết hạn khi để idle quá thời gian quy định",
+  "status": "BLOCKED",
+  "blockedReason": "Thời gian timeout thật chưa được xác nhận (Q10 mở một phần) và có thể rất dài (vd 30-60 phút) — chờ thật trong 1 lần chạy là không khả thi với timeout 15s của suite. Cần API rút ngắn thời gian hệ thống hoặc xác nhận ngưỡng thật trước khi viết test.",
+  "username": "",
+  "testData": "Idle > thời gian timeout cấu hình (chưa biết giá trị thật)",
+  "expected": "Hiển thị thông báo phiên hết hạn và chuyển về trang đăng nhập, không hiện lỗi kỹ thuật thô.",
+  "actual": "Chưa thực thi — Thời gian timeout thật chưa được xác nhận (Q10 mở một phần) và có thể rất dài (vd 30-60 phút) — chờ thật trong 1 lần chạy là không khả thi với timeout 15s của suite. Cần API rút ngắn thời gian hệ thống hoặc xác nhận ngưỡng thật trước khi viết test.",
+  "stepsRun": [],
+  "startedAt": "",
+  "finishedAt": ""
+}

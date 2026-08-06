@@ -1,0 +1,18 @@
+{
+  "idCase": "DS-034",
+  "module": "DS",
+  "priority": "P0",
+  "title": "File vượt giới hạn đúng 1 byte — biên thật sự",
+  "status": "BLOCKED",
+  "blockedReason": "Case tự ghi 'Chờ đặc tả: Q2' — cần biết chính xác {MAX_MB} (giới hạn dung lượng tối đa/tài liệu) mới tạo được file đúng MAX_MB + 1 byte. Q2 nằm trong danh sách CÒN MỞ (chưa chốt), không được tự suy diễn theo Hard Rule 3.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "",
+  "expected": "Bị từ chối, thông báo nêu rõ giới hạn cụ thể. Tab Network không ghi nhận request upload nội dung file nào.",
+  "actual": "Không thực thi được vì thiếu {MAX_MB} chính xác để tạo file biên đúng nghĩa. Tham khảo thêm: DS-024 (test với file 600MB, vượt XA giới hạn giả định) cho thấy hệ thống KHÔNG chặn client trước khi truyền dữ liệu — nếu {MAX_MB} được chốt, rất có khả năng DS-034 cũng sẽ FAIL vì lý do tương tự.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T04:26:42Z",
+  "finishedAt": "2026-08-06T04:26:42Z"
+}

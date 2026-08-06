@@ -1,0 +1,21 @@
+{
+  "idCase": "CITE-015",
+  "module": "CITE",
+  "priority": "P1",
+  "title": "Trích dẫn trong câu trả lời bị dừng giữa chừng",
+  "status": "BLOCKED",
+  "blockedReason": "Cơ chế dừng streaming ('Dừng' giữa chừng) tự nó hoạt động bình thường (đã quan sát nhiều lần trong phiên, ví dụ BOT-012), nhưng tiêu chí chính của case ('đếm số trích dẫn còn lại trong phần đã trả lời, bấm từng cái') không thể kiểm chứng vì pipeline nghẽn 0% khiến không bao giờ có câu trả lời nào kèm trích dẫn thật — không có gì để đếm/bấm dù dừng streaming ở bất kỳ thời điểm nào.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad)",
+  "expected": "Mọi trích dẫn còn hiển thị đều bấm được, trỏ đúng vị trí. Không có trích dẫn cụt/nhảy số. Giữ nguyên sau F5.",
+  "actual": "Đã xác nhận cơ chế 'Dừng' streaming hoạt động (nút chuyển trạng thái đúng khi AI đang trả lời), nhưng vì câu trả lời không bao giờ chứa trích dẫn thật (0 tài liệu index), không có trích dẫn nào để kiểm tra tính toàn vẹn sau khi dừng giữa chừng.",
+  "stepsRun": [
+    { "step": "Gửi câu hỏi yêu cầu trả lời dài, quan sát cơ chế Dừng khi đang stream", "result": "PASS", "note": "Cơ chế Dừng/Đang tìm kiếm hoạt động đúng (quan sát chung, không riêng cho case này)" },
+    { "step": "Đếm/bấm trích dẫn còn lại sau khi dừng", "result": "BLOCKED", "note": "Không có trích dẫn nào tồn tại để kiểm tra" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:24:30Z",
+  "finishedAt": "2026-08-06T10:24:45Z"
+}

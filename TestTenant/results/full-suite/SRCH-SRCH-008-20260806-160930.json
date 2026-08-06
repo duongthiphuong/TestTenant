@@ -1,0 +1,20 @@
+{
+  "idCase": "SRCH-008",
+  "module": "SRCH",
+  "priority": "P2",
+  "title": "Tìm kiếm bằng tiếng Việt có dấu",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý AI/OCR toàn hệ thống vẫn nghẽn 0% — QA-AUTOTEST-SHARED (gồm PRT-01.pdf có cụm 'khen thưởng học sinh' trong groundTruth) chưa có tài liệu nào Sẵn sàng nên không có nội dung thật đã lập chỉ mục để tìm ra.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "QA-AUTOTEST-SRCH-SHARED, truy vấn 'khen thưởng học sinh' (cụm có thật trong groundTruth PRT-01.pdf)",
+  "expected": "Tìm ra đúng đoạn văn liên quan; ký tự có dấu hiển thị đúng ở ô nhập/kết quả/phần làm nổi bật, không lỗi encoding.",
+  "actual": "Nhập 'khen thưởng học sinh' — dấu tiếng Việt hiển thị đúng, không lỗi encoding trong ô nhập/AI Thinking/kết quả. Nhưng trả về 'Không tìm thấy kết quả phù hợp' vì tài liệu PRT-01.pdf trong QA-AUTOTEST-SHARED chưa qua xử lý/lập chỉ mục (vẫn 'Đang phân tích 0%'), nên không thể xác nhận việc TÌM RA đúng đoạn văn.",
+  "stepsRun": [
+    { "step": "Tìm 'khen thưởng học sinh' trên QA-AUTOTEST-SRCH-SHARED", "result": "BLOCKED", "note": "Không có nội dung đã lập chỉ mục; chỉ xác nhận được phần hiển thị dấu tiếng Việt không lỗi encoding" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:09:10Z",
+  "finishedAt": "2026-08-06T09:09:40Z"
+}

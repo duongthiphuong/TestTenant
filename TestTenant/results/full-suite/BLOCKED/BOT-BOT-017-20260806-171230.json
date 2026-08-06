@@ -1,0 +1,18 @@
+{
+  "idCase": "BOT-017",
+  "module": "BOT",
+  "priority": "P2",
+  "title": "Nhiều Bot cùng dùng chung một bộ dữ liệu",
+  "status": "BLOCKED",
+  "blockedReason": "Tiêu chí cốt lõi của case ('Phong cách trả lời khác nhau đúng theo hướng dẫn riêng') không thể kiểm chứng vì tính năng cấu hình hướng dẫn/system prompt cho Bot KHÔNG tồn tại trong UI hiện tại — đã xác nhận ĐỘC LẬP 3 LẦN trong 2 phiên (BOT-013.1 ở phiên P0, BOT-006 và lần kiểm tra lại ở phiên này): dialog 'Cấu hình trợ lý AI' chỉ có Phạm vi/Tên/Mô tả/Chọn bộ dữ liệu.",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "Không tạo object mới cho case này — dựa trên bằng chứng đã có sẵn từ BOT-006/BOT-013.1 cùng phiên/phiên trước",
+  "expected": "Cả 2 Bot đều truy cập được dữ liệu X độc lập. Phong cách trả lời khác nhau đúng theo hướng dẫn riêng. Cấu hình của Bot này không ảnh hưởng Bot kia.",
+  "actual": "Phần 'nhiều Bot cùng gắn 1 dataset hoạt động độc lập' về mặt kỹ thuật hoàn toàn khả thi (đã thấy nhiều Bot khác nhau cùng gắn QA-AUTOTEST-SHARED trong danh sách, ví dụ Bot chính và các Bot ad-hoc đã tạo/xóa trong phiên này mà không gây xung đột). Nhưng không thể thiết lập '2 Bot với hướng dẫn khác nhau' theo đúng thiết kế case vì tính năng hướng dẫn không tồn tại — không có gì để so sánh 'phong cách khác nhau theo hướng dẫn riêng'.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:12:00Z",
+  "finishedAt": "2026-08-06T10:12:30Z"
+}

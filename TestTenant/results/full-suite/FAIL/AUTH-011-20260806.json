@@ -1,0 +1,17 @@
+{
+  "idCase": "AUTH-011",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Số điện thoại 9 chữ số — dưới biên hợp lệ",
+  "status": "FAIL",
+  "username": "phuongduongthi220602@gmail.com",
+  "testData": "091234567 (9 số) / 123456",
+  "expected": "Báo lỗi định dạng, không đăng nhập được (ngụ ý chặn ở client, không gửi request).",
+  "actual": "Không có validate định dạng ở client — request vẫn được gửi lên POST /api/v1/auth/login (HTTP 200, không phải lỗi mạng). Server trả về payload lỗi {\"code\":109,\"data\":false,\"message\":\"Phone: 091234567 is not registered!\"} — tức server xử lý số 9 chữ số như một số điện thoại CÓ ĐỊNH DẠNG HỢP LỆ và chỉ báo 'chưa đăng ký', không phải lỗi định dạng. Không đăng nhập thành công (phần an toàn của case vẫn đúng), nhưng cách báo lỗi sai loại so với kỳ vọng.",
+  "stepsRun": [
+    { "step": "Nhập 091234567 vào ô định danh, nhập mật khẩu, bấm Đăng nhập", "result": "FAIL", "note": "request vẫn gửi lên server thay vì bị chặn ở client" }
+  ],
+  "evidenceUrl": "POST https://lumina-qctech.ddns.net/api/v1/auth/login -> 200 {\"code\":109,\"message\":\"Phone: 091234567 is not registered!\"}",
+  "startedAt": "2026-08-06T03:54:00Z",
+  "finishedAt": "2026-08-06T03:54:40Z"
+}
