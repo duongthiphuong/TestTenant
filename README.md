@@ -153,6 +153,11 @@ Sau khi dev sửa: chạy lại đúng nhóm case liên quan (`/run-tc <project>
 `run-tc` là đường chính. Các file `prompts/PROMPT-*.md` là thế hệ trước, viết tay cho từng dự án — giữ để
 tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
 
+**Load test là đường riêng, không đi qua `run-tc`.** Bốn skill trên đo tính đúng-sai của chức năng;
+đo hiệu năng cần k6 và một quy trình khác hẳn (chia lô, dọn dữ liệu rác, phân biệt lỗi hệ thống với
+lỗi script). Dùng `Portal/perf/PROMPT-load-test.md` — chưng cất từ đợt load test 633 tenant production
+của Portal, áp được cho mọi dự án.
+
 ---
 
 ## Cấu trúc thư mục
@@ -182,7 +187,7 @@ Ba dự án hiện có:
 
 | Thư mục | Hệ thống | Ghi chú riêng |
 |---|---|---|
-| `Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6 |
+| `Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6, quy trình dùng chung ở `perf/PROMPT-load-test.md` |
 | `Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
 | `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân — xem cảnh báo trong `qa/playwright-tests/README.md` |
 
