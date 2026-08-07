@@ -19,3 +19,8 @@ __pycache__/
 .claude/settings.local.json
 .vscode/settings.json
 ~$*.xlsx
+
+# --- Thu muc lam viec cuc bo (giai nen tu Claude.zip) ---
+# Ban sao trung lap cua noi dung repo, VAN CON chua credential that.
+# Chan commit de tranh lo lai. Truoc khi go dong nay: phai don credential truoc.
+Claude/
