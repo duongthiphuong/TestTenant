@@ -16,7 +16,7 @@ CER/WER tự động được cho cả 100 văn bản thay vì đọc thủ côn
 ## Cài đặt
 
 ```bash
-cd qa/ocr-testdata
+cd Lumina/qa/ocr-testdata
 npm install                  # chỉ cần playwright-core, không tải browser
 node generate.js             # sinh toàn bộ 100 văn bản vào out/
 ```
@@ -213,7 +213,7 @@ vẫn bị chấm sai gần hết. `verify.js` đã xử lý, và `selftest.js` 
 ## Cấu trúc thư mục
 
 ```
-qa/ocr-testdata/
+Lumina/qa/ocr-testdata/
 ├── corpus.js               nội dung tiếng Việt + ground truth
 ├── render.js               template HTML + các mức suy giảm chất lượng
 ├── generate.js             sinh 100 văn bản (5 nhóm OCR ảnh/PDF)

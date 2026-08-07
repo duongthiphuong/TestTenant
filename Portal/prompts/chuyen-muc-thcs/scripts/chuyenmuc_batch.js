@@ -3,7 +3,7 @@
 // /tin-tuc-su-kien/tin-tuc-su-kien/...). Dùng Node fetch() thuần, KHÔNG cần browser/login.
 //
 // Usage:
-//   1) node ../../etp-smoke/scripts/read_tenant_xlsx.js ../../../tenants/Tenant_thcs.xlsx tenant_thcs_full.json
+//   1) node ../../etp-smoke/scripts/read_tenant_xlsx.js ../../../docs/tenants/Tenant_thcs.xlsx tenant_thcs_full.json
 //      (hoặc dùng file read_tenant_xlsx.js copy sẵn trong scripts/ này)
 //   2) Sửa CONFIG bên dưới (STT_FROM/STT_TO, RESULT_DIR nếu cần)
 //   3) node --use-system-ca chuyenmuc_batch.js

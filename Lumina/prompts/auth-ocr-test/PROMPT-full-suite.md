@@ -6,8 +6,8 @@ Copy toàn bộ khối `text` dưới đây vào chat (Agent mode, MCP Playwrigh
 
 Nếu xlsx được sửa lại sau ngày này, tái sinh lại phần case bằng:
 ```bash
-cd prompts/auth-ocr-test
-cp ../../Lumina_TestCase_v2.xlsx scripts/_tc_copy.xlsx
+cd Lumina/prompts/auth-ocr-test
+cp ../../docs/Lumina_TestCase_v2.xlsx scripts/_tc_copy.xlsx
 node scripts/read_testcase_xlsx.js scripts/_tc_copy.xlsx "Bộ Test Case" scripts/_testcases_all.json
 rm scripts/_tc_copy.xlsx
 ```

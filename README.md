@@ -1,6 +1,7 @@
 # Kho kiểm thử — quy trình nhận và chạy một dự án mới
 
-Kho này chứa **quy trình** (`.claude/skills/`) và **kết quả** (`results/`, `verify/`) của các đợt kiểm thử.
+Kho này chứa **quy trình dùng chung** (`.claude/skills/`) và **kết quả** của các đợt kiểm thử, tách theo
+từng dự án: `Portal/`, `Lumina/`, `MTTQ/`.
 
 Bối cảnh áp dụng: dự án tiến độ nhanh (2–3 ngày test), bàn giao khách chạy thử một lượt rồi phản hồi để
 dev sửa. Nhiều dự án có tính pháp lý / cơ quan nhà nước — nên **truy vết và bằng chứng quan trọng ngang
@@ -156,16 +157,38 @@ tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
 
 ## Cấu trúc thư mục
 
+Gốc kho chỉ chứa thứ **dùng chung**. Mọi thứ còn lại nằm trong thư mục của dự án sở hữu nó.
+
 ```
 .claude/skills/        quy trình (run-tc, gen-tc-manual, gen-tc-auto, review-tc-auto)
-prompts/               prompt viết tay theo dự án — thế hệ trước run-tc
-qa/                    công cụ và dữ liệu test
-  ocr-testdata/          bộ 100 văn bản + ground truth để chấm CER/WER
-results/<project>/     kết quả theo đợt chạy
-verify/                kết quả chạy lại sau khi dev sửa
-tenants/               danh sách tenant (.xlsx) làm nguồn targets
-docs/                  đặc tả, tài liệu nghiệp vụ
+.claude/agents/        agent phụ (debugger, generator, refactorer, reviewer)
+README.md              file này
 ```
+
+Mỗi dự án theo cùng một bố cục, nên `testproject.yml` copy sang dự án nào cũng chạy được mà không sửa
+đường dẫn:
+
+```
+<Dự án>/
+  docs/                đặc tả, tài liệu nghiệp vụ, danh sách tenant (.xlsx)
+  prompts/             prompt viết tay — thế hệ trước run-tc
+  qa/                  công cụ và dữ liệu test (bộ Playwright, bộ sinh dữ liệu)
+  results/             kết quả theo đợt chạy
+  verify/              kết quả chạy lại sau khi dev sửa
+  testproject.yml      cấu hình run-tc của dự án (chưa tạo — copy từ template)
+```
+
+Ba dự án hiện có:
+
+| Thư mục | Hệ thống | Ghi chú riêng |
+|---|---|---|
+| `Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6 |
+| `Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
+| `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân — xem cảnh báo trong `qa/mttq-playwright-tests/README.md` |
+
+**Đường dẫn trong file của một dự án tính từ gốc dự án đó**, không phải gốc repo. Trong
+`MTTQ/prompts/…`, `results/mttq-caobang/` nghĩa là `MTTQ/results/mttq-caobang/`. Khi cần trỏ sang dự án
+khác thì ghi đủ từ gốc repo (`Lumina/prompts/auth-ocr-test/…`).
 
 ---
 

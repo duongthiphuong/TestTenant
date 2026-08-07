@@ -19,7 +19,7 @@ const path = require('path');
 
 // ====================== CONFIG — sửa mỗi lần chạy batch mới ======================
 const RESULT_DIR = path.join(__dirname, '..', '..', '..', 'results', 'th'); // vd. results/th | results/thcs
-// TENANTS_JSON: chạy trước `node read_tenant_xlsx.js ../../../tenants/Tenant_th.xlsx tenant_th_full.json`
+// TENANTS_JSON: chạy trước `node read_tenant_xlsx.js ../../../docs/tenants/Tenant_th.xlsx tenant_th_full.json`
 // (file .json sinh ra không commit vào git, xem scripts/.gitignore)
 const TENANTS_JSON = path.join(__dirname, 'tenant_th_full.json');
 const RAW_STEP0207_FILES = [

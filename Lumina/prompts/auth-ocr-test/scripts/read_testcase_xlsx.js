@@ -1,12 +1,12 @@
 // Đọc 1 sheet theo TÊN (không phải theo vị trí sheet1/sheet2...) từ file .xlsx bằng Node thuần
-// (không cần cài thư viện, không cần PowerShell). Dựa trên read_tenant_xlsx.js (prompts/chuyen-muc-thcs/scripts),
+// (không cần cài thư viện, không cần PowerShell). Dựa trên read_tenant_xlsx.js (Portal/prompts/chuyen-muc-thcs/scripts),
 // mở rộng thêm bước đọc xl/workbook.xml + xl/_rels/workbook.xml.rels để tra đúng sheetN.xml theo tên sheet,
 // vì Lumina_TestCase_v2.xlsx có nhiều sheet (Tổng quan, Bộ Test Case, Sổ câu hỏi, ...), không phải lúc nào
 // sheet cần đọc cũng nằm ở vị trí đầu tiên.
 //
 // Usage:
 //   node read_testcase_xlsx.js <path-to.xlsx> "<Tên sheet>" [output.json]
-//   node read_testcase_xlsx.js ../../../Lumina_TestCase_v2.xlsx "Bộ Test Case" testcases-all.json
+//   node read_testcase_xlsx.js ../../../docs/Lumina_TestCase_v2.xlsx "Bộ Test Case" testcases-all.json
 //
 // Nếu file .xlsx đang mở trong Excel, copy sang 1 bản tạm trước rồi trỏ script vào bản copy đó.
 

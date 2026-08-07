@@ -3,7 +3,7 @@
 Copy toàn bộ khối `text` dưới đây vào chat (Agent mode, MCP Playwright đã bật, thư mục làm việc là
 `TestTenant/TestTenant` trong repo này — tức thư mục chứa `prompts/`, `qa/`, `results/`).
 
-**Prompt này SINH case, KHÔNG chạy case.** Khác với `prompts/auth-ocr-test/PROMPT-full-suite.md` (đã có sẵn
+**Prompt này SINH case, KHÔNG chạy case.** Khác với `Lumina/prompts/auth-ocr-test/PROMPT-full-suite.md` (đã có sẵn
 210 case trích từ 1 xlsx test-case có sẵn, chỉ việc chạy), dự án MTTQ **chưa có** file test-case chi tiết —
 chỉ có danh mục chức năng cấp cao (`MTTQ/docs/Danh sách chức năng.xlsx` — **nguồn duy nhất được công nhận
 cho danh sách chức năng, hard rule**) và vài tài liệu nghiệp vụ/checklist rời rạc. Lượt chạy prompt này sẽ
@@ -187,7 +187,7 @@ case vì đây chỉ là khảo sát nhanh, chưa vào hết từng màn hình)
 - **Hệ thống** (SYS-01 quản lý người dùng, SYS-02 audit log): case CRUD user cơ bản + case audit log ghi đúng
   hành động/người/thời gian cho ít nhất 1 hành động workflow đã soạn ở case khác (tham chiếu chéo case).
 
-## ĐỊNH DẠNG CASE (giống hệt `prompts/auth-ocr-test/PROMPT-full-suite.md`, có thêm 1 field riêng cho MTTQ)
+## ĐỊNH DẠNG CASE (giống hệt `Lumina/prompts/auth-ocr-test/PROMPT-full-suite.md`, có thêm 1 field riêng cho MTTQ)
 
 ```
 **{Mã}-{số}** [{P0|P1|P2}/{Positive|Negative|Edge}] {Tiêu đề ngắn}
