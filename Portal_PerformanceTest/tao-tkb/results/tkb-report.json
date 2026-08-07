@@ -1,0 +1,213 @@
+{
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "GET Login -> 200": {
+                    "name": "GET Login -> 200",
+                    "path": "::GET Login -> 200",
+                    "id": "416d4ea01ed9de73744076c8b53daed7",
+                    "passes": 4,
+                    "fails": 0
+                },
+                "Redirect toi trang login cua identity server": {
+                    "name": "Redirect toi trang login cua identity server",
+                    "path": "::Redirect toi trang login cua identity server",
+                    "id": "65f967bc7130a1ab4bb92a0a8207e42f",
+                    "passes": 4,
+                    "fails": 0
+                },
+                "Dang nhap SSO thanh cong (khong con o trang Login)": {
+                    "name": "Dang nhap SSO thanh cong (khong con o trang Login)",
+                    "path": "::Dang nhap SSO thanh cong (khong con o trang Login)",
+                    "id": "e8c025cf05bfc7d5a4df026ce9ef12d9",
+                    "passes": 4,
+                    "fails": 0
+                },
+                "GET Schedule/Create -> 200": {
+                    "name": "GET Schedule/Create -> 200",
+                    "path": "::GET Schedule/Create -> 200",
+                    "id": "62f3b80d93212ad93bd5871e40ce357b",
+                    "passes": 4,
+                    "fails": 0
+                },
+                "Preflight -> 200": {
+                    "passes": 4,
+                    "fails": 0,
+                    "name": "Preflight -> 200",
+                    "path": "::Preflight -> 200",
+                    "id": "e0839ae9285fa4d632058751c1098e0d"
+                },
+                "Preflight canGenerate = true": {
+                    "name": "Preflight canGenerate = true",
+                    "path": "::Preflight canGenerate = true",
+                    "id": "4d0b2eed652d4b1774205b039289afa6",
+                    "passes": 4,
+                    "fails": 0
+                },
+                "Generate -> 302 redirect sang Processing/<jobId>": {
+                    "id": "07fbbc777331e65cf3b004a86f6d18b5",
+                    "passes": 4,
+                    "fails": 0,
+                    "name": "Generate -> 302 redirect sang Processing/<jobId>",
+                    "path": "::Generate -> 302 redirect sang Processing/<jobId>"
+                },
+                "JobStatus -> 200": {
+                    "name": "JobStatus -> 200",
+                    "path": "::JobStatus -> 200",
+                    "id": "1bf97e00b9a084b9a3f05aa0ce2f17a4",
+                    "passes": 754,
+                    "fails": 0
+                },
+                "Job ket thuc thanh cong (status Done)": {
+                    "name": "Job ket thuc thanh cong (status Done)",
+                    "path": "::Job ket thuc thanh cong (status Done)",
+                    "id": "66704151d9c12294084d99ac5e96aa51",
+                    "passes": 3,
+                    "fails": 1
+                },
+                "Verify -> 200": {
+                    "id": "eac9d0a751ca443ac9143102eab12aea",
+                    "passes": 3,
+                    "fails": 0,
+                    "name": "Verify -> 200",
+                    "path": "::Verify -> 200"
+                },
+                "Verify feasible = true": {
+                    "path": "::Verify feasible = true",
+                    "id": "5b25a2d34c3718a3316b57bd185ed8b1",
+                    "passes": 3,
+                    "fails": 0,
+                    "name": "Verify feasible = true"
+                }
+            }
+    },
+    "metrics": {
+        "tkb_job_duration_seconds": {
+            "med": 46.0456925,
+            "max": 110.066972,
+            "p(90)": 97.2627161,
+            "p(95)": 103.66484405,
+            "avg": 53.378044433333336,
+            "min": 4.0214688
+        },
+        "tkb_job_queue_wait_seconds": {
+            "avg": 30.5,
+            "min": 29,
+            "med": 30.5,
+            "max": 32,
+            "p(90)": 31.7,
+            "p(95)": 31.85
+        },
+        "data_sent": {
+            "count": 7775656,
+            "rate": 4130.770821065395
+        },
+        "iteration_duration": {
+            "p(95)": 1878622.694595,
+            "avg": 951542.5542,
+            "min": 13285.5616,
+            "med": 955255.2784,
+            "max": 1882374.0984,
+            "p(90)": 1874871.29079
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 28.9617,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.25116608695652176,
+            "min": 0
+        },
+        "http_reqs": {
+            "count": 805,
+            "rate": 0.42765144329399896
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 805,
+            "value": 0
+        },
+        "http_req_blocked": {
+            "max": 176.8263,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 1.4312299378881987,
+            "min": 0,
+            "med": 0
+        },
+        "http_req_receiving": {
+            "avg": 0.8383633540372666,
+            "min": 0,
+            "med": 0.07,
+            "max": 114.7472,
+            "p(90)": 0.76216,
+            "p(95)": 0.9459399999999999
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 4
+        },
+        "http_req_duration": {
+            "med": 47.1941,
+            "max": 1004.2675,
+            "p(90)": 53.96636,
+            "p(95)": 98.88785999999986,
+            "avg": 60.287554534161465,
+            "min": 26.9008
+        },
+        "http_req_tls_handshaking": {
+            "med": 0,
+            "max": 57.0495,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.412687950310559,
+            "min": 0
+        },
+        "http_req_waiting": {
+            "p(95)": 97.70153999999987,
+            "avg": 59.13204645962736,
+            "min": 26.9008,
+            "med": 46.6389,
+            "max": 888.9314,
+            "p(90)": 53.28596
+        },
+        "checks": {
+            "passes": 791,
+            "fails": 1,
+            "value": 0.9987373737373737
+        },
+        "vus_max": {
+            "value": 4,
+            "min": 4,
+            "max": 4
+        },
+        "data_received": {
+            "count": 1799066,
+            "rate": 955.7430701629335
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 60.287554534161465,
+            "min": 26.9008,
+            "med": 47.1941,
+            "max": 1004.2675,
+            "p(90)": 53.96636,
+            "p(95)": 98.88785999999986
+        },
+        "iterations": {
+            "count": 4,
+            "rate": 0.0021249761157465783
+        },
+        "http_req_sending": {
+            "med": 0,
+            "max": 5.5044,
+            "p(90)": 0.98884,
+            "p(95)": 1.00702,
+            "avg": 0.3171447204968941,
+            "min": 0
+        }
+    }
+}

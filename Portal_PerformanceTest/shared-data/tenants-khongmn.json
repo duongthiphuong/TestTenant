@@ -1,0 +1,2450 @@
+[
+  {
+    "stt": 1,
+    "key": "ththcsquocviet",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Quốc Việt",
+    "baseUrl": "https://ththcsquocviet.langson.edu.vn"
+  },
+  {
+    "stt": 2,
+    "key": "ththcsquocvietph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Quốc Việt",
+    "baseUrl": "https://ththcsquocvietph1.langson.edu.vn"
+  },
+  {
+    "stt": 3,
+    "key": "ththcsquocvietph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Quốc Việt",
+    "baseUrl": "https://ththcsquocvietph2.langson.edu.vn"
+  },
+  {
+    "stt": 4,
+    "key": "ththatkhe",
+    "name": "Trường Tiểu học Thất Khê",
+    "baseUrl": "https://ththatkhe.langson.edu.vn"
+  },
+  {
+    "stt": 5,
+    "key": "thchilang",
+    "name": "Trường Tiểu học Chi Lăng",
+    "baseUrl": "https://thchilang.langson.edu.vn"
+  },
+  {
+    "stt": 6,
+    "key": "thdaidong",
+    "name": "Trường TH Đại Đồng",
+    "baseUrl": "https://thdaidong.langson.edu.vn"
+  },
+  {
+    "stt": 7,
+    "key": "thcsthatkhe",
+    "name": "Trường THCS Thất Khê",
+    "baseUrl": "https://thcsthatkhe.langson.edu.vn"
+  },
+  {
+    "stt": 8,
+    "key": "thcschilang",
+    "name": "Trường THCS Chi Lăng",
+    "baseUrl": "https://thcschilang.langson.edu.vn"
+  },
+  {
+    "stt": 9,
+    "key": "thcsdaidong",
+    "name": "Trường THCS Đại Đồng",
+    "baseUrl": "https://thcsdaidong.langson.edu.vn"
+  },
+  {
+    "stt": 10,
+    "key": "ththcschiminh",
+    "name": "Trường PTDTBT TH& THCS Chí Minh",
+    "baseUrl": "https://ththcschiminh.langson.edu.vn"
+  },
+  {
+    "stt": 11,
+    "key": "ththcsdoanket",
+    "name": "Trường PTDTBT TH, THCS Đoàn Kết",
+    "baseUrl": "https://ththcsdoanket.langson.edu.vn"
+  },
+  {
+    "stt": 12,
+    "key": "ththcscaominh",
+    "name": "Phân hiệu 1 Trường Mầm non Đoàn Kết (cấp MN); cấp TH, THCS giữ nguyên tại Trường PTDTBT TH,THCS Cao Minh",
+    "baseUrl": "https://ththcscaominh.langson.edu.vn"
+  },
+  {
+    "stt": 13,
+    "key": "ththcskhanhlong",
+    "name": "Phân hiệu 2 Trường Mầm non Đoàn Kết (cấp MN); cấp TH, THCS giữ nguyên tại Trường PTDTBT TH,THCS Khánh Long",
+    "baseUrl": "https://ththcskhanhlong.langson.edu.vn"
+  },
+  {
+    "stt": 14,
+    "key": "ththcsvinhtien",
+    "name": "Trường PTDTBT TH, THCS Vĩnh Tiến",
+    "baseUrl": "https://ththcsvinhtien.langson.edu.vn"
+  },
+  {
+    "stt": 15,
+    "key": "thtantien",
+    "name": "Tiểu học Tân Tiến",
+    "baseUrl": "https://thtantien.langson.edu.vn"
+  },
+  {
+    "stt": 16,
+    "key": "thkimdong",
+    "name": "Tiểu học Kim Đồng",
+    "baseUrl": "https://thkimdong.langson.edu.vn"
+  },
+  {
+    "stt": 17,
+    "key": "thcstantien",
+    "name": "Trường THCS Tân Tiến",
+    "baseUrl": "https://thcstantien.langson.edu.vn"
+  },
+  {
+    "stt": 18,
+    "key": "thcstantienph1",
+    "name": "Phân hiệu 1 Trường THCS Tân Tiến",
+    "baseUrl": "https://thcstantienph1.langson.edu.vn"
+  },
+  {
+    "stt": 19,
+    "key": "ththcstanyen",
+    "name": "PT DTBT TH, THCS Tân Yên",
+    "baseUrl": "https://ththcstanyen.langson.edu.vn"
+  },
+  {
+    "stt": 20,
+    "key": "ththcsbacai2",
+    "name": "PT DTBT TH, THCS Bắc Ái II",
+    "baseUrl": "https://ththcsbacai2.langson.edu.vn"
+  },
+  {
+    "stt": 21,
+    "key": "thdetham",
+    "name": "Trường Tiểu học Đề Thám",
+    "baseUrl": "https://thdetham.langson.edu.vn"
+  },
+  {
+    "stt": 22,
+    "key": "thcsdetham",
+    "name": "Trường THCS Đề Thám",
+    "baseUrl": "https://thcsdetham.langson.edu.vn"
+  },
+  {
+    "stt": 23,
+    "key": "ththcshungson",
+    "name": "Trường Tiểu học, THCS Hùng Sơn",
+    "baseUrl": "https://ththcshungson.langson.edu.vn"
+  },
+  {
+    "stt": 24,
+    "key": "ththcshungviet",
+    "name": "Trường Tiểu học, THCS Hùng Việt",
+    "baseUrl": "https://ththcshungviet.langson.edu.vn"
+  },
+  {
+    "stt": 25,
+    "key": "ththcsbacai1",
+    "name": "Trường PTDTBT TH&THCS Bắc Ái I",
+    "baseUrl": "https://ththcsbacai1.langson.edu.vn"
+  },
+  {
+    "stt": 26,
+    "key": "thquockhanh",
+    "name": "Trường TH Quốc Khánh",
+    "baseUrl": "https://thquockhanh.langson.edu.vn"
+  },
+  {
+    "stt": 27,
+    "key": "thquockhanhph1",
+    "name": "Phân hiệu 1 Trường TH Quốc Khánh",
+    "baseUrl": "https://thquockhanhph1.langson.edu.vn"
+  },
+  {
+    "stt": 28,
+    "key": "ththcsquockhanhph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Quốc Khánh",
+    "baseUrl": "https://ththcsquockhanhph1.langson.edu.vn"
+  },
+  {
+    "stt": 29,
+    "key": "ththcsquockhanh",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Quốc Khánh",
+    "baseUrl": "https://ththcsquockhanh.langson.edu.vn"
+  },
+  {
+    "stt": 30,
+    "key": "ththcsquockhanhph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Quốc Khánh",
+    "baseUrl": "https://ththcsquockhanhph2.langson.edu.vn"
+  },
+  {
+    "stt": 31,
+    "key": "thtriphuong",
+    "name": "Trường Tiểu học Tri Phương",
+    "baseUrl": "https://thtriphuong.langson.edu.vn"
+  },
+  {
+    "stt": 32,
+    "key": "ththcskhangchien",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Kháng Chiến",
+    "baseUrl": "https://ththcskhangchien.langson.edu.vn"
+  },
+  {
+    "stt": 33,
+    "key": "ththcskhangchienph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Kháng Chiến",
+    "baseUrl": "https://ththcskhangchienph1.langson.edu.vn"
+  },
+  {
+    "stt": 34,
+    "key": "ththcskhangchienph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Kháng Chiến",
+    "baseUrl": "https://ththcskhangchienph2.langson.edu.vn"
+  },
+  {
+    "stt": 35,
+    "key": "thbinhgia",
+    "name": "Trường Tiểu học Bình Gia",
+    "baseUrl": "https://thbinhgia.langson.edu.vn"
+  },
+  {
+    "stt": 36,
+    "key": "thtohieu",
+    "name": "Trường Tiểu học Tô Hiệu",
+    "baseUrl": "https://thtohieu.langson.edu.vn"
+  },
+  {
+    "stt": 37,
+    "key": "ththcshoangvanthubgph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthubgph1.langson.edu.vn"
+  },
+  {
+    "stt": 38,
+    "key": "thcstohieu",
+    "name": "Trường THCS Tô Hiệu",
+    "baseUrl": "https://thcstohieu.langson.edu.vn"
+  },
+  {
+    "stt": 39,
+    "key": "ththcshoangvanthubg",
+    "name": "Trường TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthubg.langson.edu.vn"
+  },
+  {
+    "stt": 40,
+    "key": "ththcsmongan",
+    "name": "Trường PTDTBT TH và THCS Mông Ân",
+    "baseUrl": "https://ththcsmongan.langson.edu.vn"
+  },
+  {
+    "stt": 41,
+    "key": "thtanvan",
+    "name": "Trường Tiểu học Tân Văn",
+    "baseUrl": "https://thtanvan.langson.edu.vn"
+  },
+  {
+    "stt": 42,
+    "key": "thcstanvan",
+    "name": "Trường THCS Tân Văn",
+    "baseUrl": "https://thcstanvan.langson.edu.vn"
+  },
+  {
+    "stt": 43,
+    "key": "ththcshongthai",
+    "name": "Trường PTDTBT TH&THCS Hồng Thái",
+    "baseUrl": "https://ththcshongthai.langson.edu.vn"
+  },
+  {
+    "stt": 44,
+    "key": "ththcsbinhla",
+    "name": "Trường PTDTBT TH&THCS Bình La",
+    "baseUrl": "https://ththcsbinhla.langson.edu.vn"
+  },
+  {
+    "stt": 45,
+    "key": "thminhkhai",
+    "name": "Trường Tiểu học Minh Khai",
+    "baseUrl": "https://thminhkhai.langson.edu.vn"
+  },
+  {
+    "stt": 46,
+    "key": "thhongphong",
+    "name": "Trường PTDTBT TH Hồng Phong",
+    "baseUrl": "https://thhongphong.langson.edu.vn"
+  },
+  {
+    "stt": 47,
+    "key": "ththcshongphongph1",
+    "name": "Phân hiệu 1 Trường PTDTBT THCS Hồng Phong",
+    "baseUrl": "https://ththcshongphongph1.langson.edu.vn"
+  },
+  {
+    "stt": 48,
+    "key": "ththcshongphong",
+    "name": "Trường PTDTBT THCS Hồng Phong",
+    "baseUrl": "https://ththcshongphongph1.langson.edu.vn"
+  },
+  {
+    "stt": 49,
+    "key": "thhoatham",
+    "name": "Trường PTDTBT TH Hoa Thám",
+    "baseUrl": "https://thhoatham.langson.edu.vn"
+  },
+  {
+    "stt": 50,
+    "key": "thhoathamph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH Hoa Thám",
+    "baseUrl": "https://thhoathamph1.langson.edu.vn"
+  },
+  {
+    "stt": 51,
+    "key": "thcshoatham",
+    "name": "Trường PTDTBT THCS Hoa Thám",
+    "baseUrl": "https://thcshoatham.langson.edu.vn"
+  },
+  {
+    "stt": 52,
+    "key": "thcshoathamph1",
+    "name": "Phân hiệu 1 Trường PTDTBT THCS Hoa Thám",
+    "baseUrl": "https://thcshoathamph1.langson.edu.vn"
+  },
+  {
+    "stt": 53,
+    "key": "ththcsvinhyen",
+    "name": "Trường PTDTBT - TH&THCS Vĩnh Yên",
+    "baseUrl": "https://ththcsvinhyen-etest.langson.edu.vn"
+  },
+  {
+    "stt": 54,
+    "key": "ththcsquyhoa",
+    "name": "Trường PTDTBT - TH&THCS Quý Hòa",
+    "baseUrl": "https://ththcsquyhoa.langson.edu.vn"
+  },
+  {
+    "stt": 55,
+    "key": "ththienhoa",
+    "name": "Trường PTDTBT TH Thiện Hòa",
+    "baseUrl": "https://ththienhoa.langson.edu.vn"
+  },
+  {
+    "stt": 56,
+    "key": "thyenlo",
+    "name": "Trường PTDTBT TH Yên Lỗ",
+    "baseUrl": "https://thyenlo.langson.edu.vn"
+  },
+  {
+    "stt": 57,
+    "key": "thyenloph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH Yên Lỗ",
+    "baseUrl": "https://thyenloph1.langson.edu.vn"
+  },
+  {
+    "stt": 58,
+    "key": "thcsthienhoa",
+    "name": "Trường PTDTBT THCS Thiện Hòa",
+    "baseUrl": "https://thcsthienhoa.langson.edu.vn"
+  },
+  {
+    "stt": 59,
+    "key": "thcsyenlo",
+    "name": "Trường PTDTBT THCS Yên Lỗ",
+    "baseUrl": "https://thcsyenlo.langson.edu.vn"
+  },
+  {
+    "stt": 60,
+    "key": "ththienthuat",
+    "name": "Trường PTDTBT Tiểu học Thiện Thuật",
+    "baseUrl": "https://ththienthuat.langson.edu.vn"
+  },
+  {
+    "stt": 61,
+    "key": "ththcsquangtrungph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH&THCS Quang Trung",
+    "baseUrl": "https://ththcsquangtrungph1.langson.edu.vn"
+  },
+  {
+    "stt": 62,
+    "key": "thcsthptthienthuat",
+    "name": "Trường THCS&THPT Thiện Thuật",
+    "baseUrl": "https://thcsthptthienthuat.langson.edu.vn"
+  },
+  {
+    "stt": 63,
+    "key": "ththcsquangtrung",
+    "name": "Trường PTDTBT TH&THCS Quang Trung",
+    "baseUrl": "https://ththcsquangtrung.langson.edu.vn"
+  },
+  {
+    "stt": 64,
+    "key": "ththienlong",
+    "name": "Trường PTDTBT Tiểu học Thiện Long",
+    "baseUrl": "https://ththienlong.langson.edu.vn"
+  },
+  {
+    "stt": 65,
+    "key": "ththcshoabinhtlph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH&THCS Hòa Bình",
+    "baseUrl": "https://ththcshoabinhtlph1.langson.edu.vn"
+  },
+  {
+    "stt": 66,
+    "key": "thcsthienlong",
+    "name": "Trường PTDTBT THCS Thiện Long",
+    "baseUrl": "https://thcsthienlong.langson.edu.vn"
+  },
+  {
+    "stt": 67,
+    "key": "ththcshoabinhtl",
+    "name": "Trường PTDTBT TH&THCS Hòa Bình",
+    "baseUrl": "https://ththcshoabinhtl.langson.edu.vn"
+  },
+  {
+    "stt": 68,
+    "key": "ththcstanhoa",
+    "name": "Trường PTDTBT TH&THCS Tân Hòa",
+    "baseUrl": "https://ththcstanhoa.langson.edu.vn"
+  },
+  {
+    "stt": 69,
+    "key": "thbacson",
+    "name": "Trường TH Bắc Sơn",
+    "baseUrl": "https://thbacson.langson.edu.vn"
+  },
+  {
+    "stt": 70,
+    "key": "thlongdong",
+    "name": "Trường TH Long Đống",
+    "baseUrl": "https://thlongdong.langson.edu.vn"
+  },
+  {
+    "stt": 71,
+    "key": "thbacquynh",
+    "name": "Trường TH Bắc Quỳnh",
+    "baseUrl": "https://thbacquynh.langson.edu.vn"
+  },
+  {
+    "stt": 72,
+    "key": "thcsbacson",
+    "name": "Trường THCS Bắc Sơn",
+    "baseUrl": "https://thcsbacson.langson.edu.vn"
+  },
+  {
+    "stt": 73,
+    "key": "thcslongdong",
+    "name": "Trường THCS Long Đống",
+    "baseUrl": "https://thcslongdong.langson.edu.vn"
+  },
+  {
+    "stt": 74,
+    "key": "thcsbacquynh",
+    "name": "Trường THCS Bắc Quỳnh",
+    "baseUrl": "https://thcsbacquynh.langson.edu.vn"
+  },
+  {
+    "stt": 75,
+    "key": "thhungvu",
+    "name": "Trường Tiểu học Hưng Vũ",
+    "baseUrl": "https://thhungvu.langson.edu.vn"
+  },
+  {
+    "stt": 76,
+    "key": "thtranyen",
+    "name": "Trường TH Trấn Yên",
+    "baseUrl": "https://thtranyen.langson.edu.vn"
+  },
+  {
+    "stt": 77,
+    "key": "thtranyenph1",
+    "name": "Phân hiệu 1 Trường TH Trấn Yên",
+    "baseUrl": "https://thtranyenph1.langson.edu.vn"
+  },
+  {
+    "stt": 78,
+    "key": "thcshungvu",
+    "name": "Trường THCS Hưng Vũ",
+    "baseUrl": "https://thcshungvu.langson.edu.vn"
+  },
+  {
+    "stt": 79,
+    "key": "thcstranyen",
+    "name": "Trường THCS Trấn Yên",
+    "baseUrl": "https://thcstranyen.langson.edu.vn"
+  },
+  {
+    "stt": 80,
+    "key": "thvulangph1",
+    "name": "Phân hiệu 1 Trường TH Vũ Lăng",
+    "baseUrl": "https://thvulangph1.langson.edu.vn"
+  },
+  {
+    "stt": 81,
+    "key": "thvulang",
+    "name": "Trường TH Vũ Lăng",
+    "baseUrl": "https://thvulang.langson.edu.vn"
+  },
+  {
+    "stt": 82,
+    "key": "ththcstanlapvlph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Tân Lập",
+    "baseUrl": "https://ththcstanlapvlph1.langson.edu.vn"
+  },
+  {
+    "stt": 83,
+    "key": "ththcstanhuong",
+    "name": "Trường TH&THCS Tân Hương",
+    "baseUrl": "https://ththcstanhuong.langson.edu.vn"
+  },
+  {
+    "stt": 84,
+    "key": "ththcstanlapvl",
+    "name": "Trường TH&THCS Tân Lập",
+    "baseUrl": "https://ththcstanlapvl.langson.edu.vn"
+  },
+  {
+    "stt": 85,
+    "key": "ththcschieuvu",
+    "name": "Trường TH&THCS Chiêu Vũ",
+    "baseUrl": "https://ththcschieuvu.langson.edu.vn"
+  },
+  {
+    "stt": 86,
+    "key": "thcsvulung",
+    "name": "Trường THCS Vũ Lăng",
+    "baseUrl": "https://thcsvulung.langson.edu.vn"
+  },
+  {
+    "stt": 87,
+    "key": "thnhathoa",
+    "name": "Trường TH Nhất Hòa",
+    "baseUrl": "https://thnhathoa.langson.edu.vn"
+  },
+  {
+    "stt": 88,
+    "key": "thnhattien",
+    "name": "Trường TH Nhất Tiến",
+    "baseUrl": "https://thnhattien.langson.edu.vn"
+  },
+  {
+    "stt": 89,
+    "key": "thcsnhathoa",
+    "name": "Trường THCS Nhất Hòa",
+    "baseUrl": "https://thcsnhathoa.langson.edu.vn"
+  },
+  {
+    "stt": 90,
+    "key": "thcsnhattien",
+    "name": "Trường PTDTBT THCS Nhất Tiến",
+    "baseUrl": "https://thcsnhattien.langson.edu.vn"
+  },
+  {
+    "stt": 91,
+    "key": "ththcstanthanh",
+    "name": "Trường TH&THCS Tân Thành",
+    "baseUrl": "https://ththcstanthanh.langson.edu.vn"
+  },
+  {
+    "stt": 92,
+    "key": "thvule",
+    "name": "Trường Tiểu học Vũ Lễ",
+    "baseUrl": "https://thvule.langson.edu.vn"
+  },
+  {
+    "stt": 93,
+    "key": "ththcsvusonph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Vũ Sơn",
+    "baseUrl": "https://ththcsvusonph1.langson.edu.vn"
+  },
+  {
+    "stt": 94,
+    "key": "ththcschienthang",
+    "name": "Trường Tiểu học và THCS Chiến Thắng",
+    "baseUrl": "https://ththcschienthang.langson.edu.vn"
+  },
+  {
+    "stt": 95,
+    "key": "ththcsvuson",
+    "name": "Trường TH&THCS Vũ Sơn",
+    "baseUrl": "https://ththcsvuson.langson.edu.vn"
+  },
+  {
+    "stt": 96,
+    "key": "thcsvule",
+    "name": "Trường THCS Vũ Lễ",
+    "baseUrl": "https://thcsvule.langson.edu.vn"
+  },
+  {
+    "stt": 97,
+    "key": "thdongy",
+    "name": "Trường Tiểu học Đồng Ý",
+    "baseUrl": "https://thdongy.langson.edu.vn"
+  },
+  {
+    "stt": 98,
+    "key": "thtantri",
+    "name": "Trường Tiểu học Tân Tri",
+    "baseUrl": "https://thtantri.langson.edu.vn"
+  },
+  {
+    "stt": 99,
+    "key": "thcstantri",
+    "name": "Trường THCS Tân Tri",
+    "baseUrl": "https://thcstantri.langson.edu.vn"
+  },
+  {
+    "stt": 100,
+    "key": "thcsdongy",
+    "name": "Trường THCS Đồng Ý",
+    "baseUrl": "https://thcsdongy.langson.edu.vn"
+  },
+  {
+    "stt": 101,
+    "key": "ththcsvanthuytt",
+    "name": "Trường PTDTBT TH-THCS Vạn Thủy",
+    "baseUrl": "https://ththcsvanthuytt.langson.edu.vn"
+  },
+  {
+    "stt": 102,
+    "key": "th1vanquan",
+    "name": "Tiểu học 1 Văn Quan",
+    "baseUrl": "https://th1vanquan.langson.edu.vn"
+  },
+  {
+    "stt": 103,
+    "key": "th2vanquan",
+    "name": "Tiểu học 2 Văn Quan",
+    "baseUrl": "https://th2vanquan.langson.edu.vn"
+  },
+  {
+    "stt": 104,
+    "key": "thcsvanquan",
+    "name": "Trung học cơ sở Văn Quan",
+    "baseUrl": "https://thcsvanquan.langson.edu.vn"
+  },
+  {
+    "stt": 105,
+    "key": "ththcstuxuyen",
+    "name": "Tiểu học và Trung học cơ sở Tú Xuyên",
+    "baseUrl": "https://ththcstuxuyen.langson.edu.vn"
+  },
+  {
+    "stt": 106,
+    "key": "ththcshoabinh",
+    "name": "Phổ thông dân tộc bán trú Tiểu học và Trung học cơ sở Hòa Bình",
+    "baseUrl": "https://ththcshoabinh.langson.edu.vn"
+  },
+  {
+    "stt": 107,
+    "key": "ththcsdiemhe",
+    "name": "Trường TH&THCS Điềm He",
+    "baseUrl": "https://ththcsdiemhe.langson.edu.vn"
+  },
+  {
+    "stt": 108,
+    "key": "ptdtbtththcsdiemhe",
+    "name": "Trường PTDT BT TH&THCS Điềm He",
+    "baseUrl": "https://ptdtbtththcsdiemhe.langson.edu.vn"
+  },
+  {
+    "stt": 109,
+    "key": "ththcslienhoi",
+    "name": "Trường TH&THCS Liên Hội",
+    "baseUrl": "https://ththcslienhoi.langson.edu.vn"
+  },
+  {
+    "stt": 110,
+    "key": "ptdtbtththcslienhoi",
+    "name": "Trường PTDT BT TH&THCS Liên Hội",
+    "baseUrl": "https://ptdtbtththcslienhoi.langson.edu.vn"
+  },
+  {
+    "stt": 111,
+    "key": "ththcstranninh",
+    "name": "Trường TH&THCS Trấn Ninh",
+    "baseUrl": "https://ththcstranninh.langson.edu.vn"
+  },
+  {
+    "stt": 112,
+    "key": "thyenphuc",
+    "name": "Trường TH Yên Phúc",
+    "baseUrl": "https://thyenphuc.langson.edu.vn"
+  },
+  {
+    "stt": 113,
+    "key": "thcsyenphuc",
+    "name": "Trường THCS Yên Phúc",
+    "baseUrl": "https://thcsyenphuc.langson.edu.vn"
+  },
+  {
+    "stt": 114,
+    "key": "ththcs1anson",
+    "name": "Trường TH&THCS 1 An Sơn",
+    "baseUrl": "https://ththcs1anson.langson.edu.vn"
+  },
+  {
+    "stt": 115,
+    "key": "ththcs2anson",
+    "name": "Trường TH&THCS 2 An Sơn",
+    "baseUrl": "https://ththcs2anson.langson.edu.vn"
+  },
+  {
+    "stt": 116,
+    "key": "ththcs3anson",
+    "name": "Trường TH&THCS 3 An Sơn",
+    "baseUrl": "https://ththcs3anson.langson.edu.vn"
+  },
+  {
+    "stt": 117,
+    "key": "ththcsbinhphuc",
+    "name": "Trường TH&THCS Bình Phúc",
+    "baseUrl": "https://ththcsbinhphuc.langson.edu.vn"
+  },
+  {
+    "stt": 118,
+    "key": "thluongnang",
+    "name": "Phân hiệu 1 Trường TH&THCS Lương Năng",
+    "baseUrl": "https://thluongnang.langson.edu.vn"
+  },
+  {
+    "stt": 119,
+    "key": "th1trile",
+    "name": "PTDTBT TH1 Tri Lễ",
+    "baseUrl": "https://th1trile.langson.edu.vn"
+  },
+  {
+    "stt": 120,
+    "key": "th2trile",
+    "name": "PTDTBT TH2 Tri Lễ",
+    "baseUrl": "https://th2trile.langson.edu.vn"
+  },
+  {
+    "stt": 121,
+    "key": "ihoan",
+    "name": "Trường TH&THCS Lương Năng",
+    "baseUrl": "https://thcsluongnang.langson.edu.vn"
+  },
+  {
+    "stt": 122,
+    "key": "thcstrile",
+    "name": "PTDTBT THCS Tri Lễ",
+    "baseUrl": "https://thcstrile.langson.edu.vn"
+  },
+  {
+    "stt": 123,
+    "key": "ththcshuule",
+    "name": "PTDTBT TH&THCS Hữu Lễ",
+    "baseUrl": "https://ththcshuule.langson.edu.vn"
+  },
+  {
+    "stt": 124,
+    "key": "thtanthanhtd",
+    "name": "Triểu học Tân Thành",
+    "baseUrl": "https://thtanthanhtd.langson.edu.vn"
+  },
+  {
+    "stt": 125,
+    "key": "thcstanthanhtd",
+    "name": "THCS Tân Thành",
+    "baseUrl": "https://thcstanthanhtd.langson.edu.vn"
+  },
+  {
+    "stt": 126,
+    "key": "thtandoan",
+    "name": "Trường TH Tân Đoàn (cấp TH)",
+    "baseUrl": "https://thtandoan.langson.edu.vn"
+  },
+  {
+    "stt": 127,
+    "key": "thcstandoan",
+    "name": "Trường THCS Tân Đoàn (cấp THCS) – điểm trường chính",
+    "baseUrl": "https://thcstandoan.langson.edu.vn"
+  },
+  {
+    "stt": 128,
+    "key": "ththcsxuanlongph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Xuân Long",
+    "baseUrl": "https://ththcsxuanlongph1.langson.edu.vn"
+  },
+  {
+    "stt": 129,
+    "key": "ththcskhanhkhe",
+    "name": "Trường Tiểu học và THCS Khánh Khê",
+    "baseUrl": "https://ththcskhanhkhe.langson.edu.vn"
+  },
+  {
+    "stt": 130,
+    "key": "ththcsxuanlong",
+    "name": "Trường TH&THCS Xuân Long",
+    "baseUrl": "https://ththcsxuanlong.langson.edu.vn"
+  },
+  {
+    "stt": 131,
+    "key": "ththcstrangcac",
+    "name": "Trường TH&THCS Tràng Các",
+    "baseUrl": "https://ththcstrangcac.langson.edu.vn"
+  },
+  {
+    "stt": 132,
+    "key": "ththcsbinhtrung",
+    "name": "Trường TH&THCS Bình Trung",
+    "baseUrl": "https://ththcsbinhtrung.langson.edu.vn"
+  },
+  {
+    "stt": 133,
+    "key": "thnasam",
+    "name": "Trường TH Na Sầm",
+    "baseUrl": "https://thnasam.langson.edu.vn"
+  },
+  {
+    "stt": 134,
+    "key": "thnasamph1",
+    "name": "Phân hiệu 1 Trường TH Na Sầm",
+    "baseUrl": "https://thnasamph1.langson.edu.vn"
+  },
+  {
+    "stt": 135,
+    "key": "thhoangviet",
+    "name": "Trường Tiểu học Hoàng Việt",
+    "baseUrl": "https://thhoangviet.langson.edu.vn"
+  },
+  {
+    "stt": 136,
+    "key": "ththcslungvaiph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Lũng Vài",
+    "baseUrl": "https://ththcslungvaiph1.langson.edu.vn"
+  },
+  {
+    "stt": 137,
+    "key": "ththcslungvai",
+    "name": "Trường TH&THCS Lũng Vài",
+    "baseUrl": "https://ththcslungvaiph1.langson.edu.vn"
+  },
+  {
+    "stt": 138,
+    "key": "thcshoangviet",
+    "name": "Trường THCS Hoàng Việt",
+    "baseUrl": "https://thcshoangviet.langson.edu.vn"
+  },
+  {
+    "stt": 139,
+    "key": "thcsttnasam",
+    "name": "Trường THCS Na Sầm",
+    "baseUrl": "https://thcsttnasam.langson.edu.vn"
+  },
+  {
+    "stt": 140,
+    "key": "thtanthanhhvt",
+    "name": "Trường Tiểu học Tân Thanh",
+    "baseUrl": "https://thtanthanhhvt.langson.edu.vn"
+  },
+  {
+    "stt": 141,
+    "key": "ththcshoangvanthuph5",
+    "name": "Phân hiệu 5 Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthuph5.langson.edu.vn"
+  },
+  {
+    "stt": 142,
+    "key": "ththcshoangvanthuph6",
+    "name": "Phân hiệu 6 Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthuph6.langson.edu.vn"
+  },
+  {
+    "stt": 143,
+    "key": "ththcshoangvanthuph3",
+    "name": "Phân hiệu 3 Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthuph3.langson.edu.vn"
+  },
+  {
+    "stt": 144,
+    "key": "ththcshoangvanthuph4",
+    "name": "Phân hiệu 4 Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthuph4.langson.edu.vn"
+  },
+  {
+    "stt": 145,
+    "key": "ththcshoangvanthu",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthu.langson.edu.vn"
+  },
+  {
+    "stt": 146,
+    "key": "ththcshoangvanthuph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthuph1.langson.edu.vn"
+  },
+  {
+    "stt": 147,
+    "key": "ththcshoangvanthuph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Hoàng Văn Thụ",
+    "baseUrl": "https://ththcshoangvanthuph2.langson.edu.vn"
+  },
+  {
+    "stt": 148,
+    "key": "ththcsthuyhungph1",
+    "name": "Phân hiệu 1 Trường Phổ thông bán trú liên cấp TH&THCS xã Thụy Hùng",
+    "baseUrl": "https://ththcsthuyhungph1.langson.edu.vn"
+  },
+  {
+    "stt": 149,
+    "key": "ththcsthuyhungph3",
+    "name": "Phân hiệu 3 Trường Phổ thông bán trú liên cấp TH&THCS xã Thụy Hùng",
+    "baseUrl": "https://ththcsthuyhungph3.langson.edu.vn"
+  },
+  {
+    "stt": 150,
+    "key": "ththcsthuyhung",
+    "name": "Trường Phổ thông bán trú liên cấp TH&THCS xã Thụy Hùng",
+    "baseUrl": "https://ththcsthuyhung.langson.edu.vn"
+  },
+  {
+    "stt": 151,
+    "key": "ththcsthuyhungph2",
+    "name": "Phân hiệu 2 Trường Phổ thông bán trú liên cấp TH&THCS xã Thụy Hùng",
+    "baseUrl": "https://ththcsthuyhungph2.langson.edu.vn"
+  },
+  {
+    "stt": 152,
+    "key": "ththcsbaclaph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH&THCS Bắc La",
+    "baseUrl": "https://ththcsbaclaph1.langson.edu.vn"
+  },
+  {
+    "stt": 153,
+    "key": "thtantac",
+    "name": "Trường Tiểu học Tân Tác",
+    "baseUrl": "https://thtantac.langson.edu.vn"
+  },
+  {
+    "stt": 154,
+    "key": "ththanhhoa",
+    "name": "Trường Tiểu học Thành Hoà",
+    "baseUrl": "https://ththanhhoa.langson.edu.vn"
+  },
+  {
+    "stt": 155,
+    "key": "ththcsbacla",
+    "name": "Trường PTDTBT TH&THCS Bắc La",
+    "baseUrl": "https://ththcsbacla.langson.edu.vn"
+  },
+  {
+    "stt": 156,
+    "key": "thcsbacviet",
+    "name": "Trường THCS Bắc Việt",
+    "baseUrl": "https://thcsbacviet.langson.edu.vn"
+  },
+  {
+    "stt": 157,
+    "key": "ththcsbacviet",
+    "name": "Trường TH và THCS Bắc Việt",
+    "baseUrl": "https://ththcsbacviet.langson.edu.vn"
+  },
+  {
+    "stt": 158,
+    "key": "ththcsgiamienph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Gia Miễn",
+    "baseUrl": "https://ththcsgiamienph1.langson.edu.vn"
+  },
+  {
+    "stt": 159,
+    "key": "ththcsgiamien",
+    "name": "Trường TH&THCS Gia Miễn",
+    "baseUrl": "https://ththcsgiamien.langson.edu.vn"
+  },
+  {
+    "stt": 160,
+    "key": "ththcsnamla",
+    "name": "Trường PTDTBT TH&THCS Nam La",
+    "baseUrl": "https://ththcsnamla.langson.edu.vn"
+  },
+  {
+    "stt": 161,
+    "key": "thcsthpthoihoanph1",
+    "name": "Phân hiệu 1 Trường THCS&THPT Hội Hoan",
+    "baseUrl": "https://thcsthpthoihoanph1.langson.edu.vn"
+  },
+  {
+    "stt": 162,
+    "key": "ththcsnamlaph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH&THCS Nam La",
+    "baseUrl": "https://ththcsnamlaph1.langson.edu.vn"
+  },
+  {
+    "stt": 163,
+    "key": "thhoihoan",
+    "name": "Trường PTDTBT TH Hội Hoan",
+    "baseUrl": "https://thhoihoan.langson.edu.vn"
+  },
+  {
+    "stt": 164,
+    "key": "th1910",
+    "name": "Trường TH 19 tháng 10",
+    "baseUrl": "https://th1910.langson.edu.vn"
+  },
+  {
+    "stt": 165,
+    "key": "th1910ph1",
+    "name": "Phân hiệu 1 Trường TH 19 tháng 10",
+    "baseUrl": "https://th1910ph1.langson.edu.vn"
+  },
+  {
+    "stt": 166,
+    "key": "thhoabinh",
+    "name": "Trường Tiểu học Hòa Bình",
+    "baseUrl": "https://thhoabinh.langson.edu.vn"
+  },
+  {
+    "stt": 167,
+    "key": "thdongbuc",
+    "name": "Trường Tiểu Học Đồng Bục",
+    "baseUrl": "https://thdongbuc.langson.edu.vn"
+  },
+  {
+    "stt": 168,
+    "key": "thkhanhxuan",
+    "name": "Trường Tiểu học Khánh Xuân",
+    "baseUrl": "https://thkhanhxuan.langson.edu.vn"
+  },
+  {
+    "stt": 169,
+    "key": "ththcshuukhanh",
+    "name": "Trường Tiểu học và THCS Hữu Khánh",
+    "baseUrl": "https://ththcshuukhanh.langson.edu.vn"
+  },
+  {
+    "stt": 170,
+    "key": "thcslocbinh",
+    "name": "Trường THCS Lộc Bình",
+    "baseUrl": "https://thcslocbinh.langson.edu.vn"
+  },
+  {
+    "stt": 171,
+    "key": "thcsdongbuc",
+    "name": "Trường THCS Đồng Bục",
+    "baseUrl": "https://thcsdongbuc.langson.edu.vn"
+  },
+  {
+    "stt": 172,
+    "key": "thcskhanhxuan",
+    "name": "Trường THCS Khánh Xuân",
+    "baseUrl": "https://thcskhanhxuan.langson.edu.vn"
+  },
+  {
+    "stt": 173,
+    "key": "thtumich",
+    "name": "Trường Tiểu học Tú Mịch",
+    "baseUrl": "https://thtumich.langson.edu.vn"
+  },
+  {
+    "stt": 174,
+    "key": "thyenkhoai",
+    "name": "Trường Tiểu học Yên Khoái",
+    "baseUrl": "https://thyenkhoai.langson.edu.vn"
+  },
+  {
+    "stt": 175,
+    "key": "ththcsmausonmsph3",
+    "name": "Phân hiệu 3 Trường Phổ thông nội trú liên cấp TH&THCS Mẫu Sơn",
+    "baseUrl": "https://ththcsmausonmsph3.langson.edu.vn"
+  },
+  {
+    "stt": 176,
+    "key": "ththcsmausonmsph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Mẫu Sơn",
+    "baseUrl": "https://ththcsmausonmsph2.langson.edu.vn"
+  },
+  {
+    "stt": 177,
+    "key": "ththcsmausonms",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Mẫu Sơn",
+    "baseUrl": "https://ththcsmausonms.langson.edu.vn"
+  },
+  {
+    "stt": 178,
+    "key": "thmonaduong",
+    "name": "Tiểu học Mỏ Na Dương",
+    "baseUrl": "https://thmonaduong.langson.edu.vn"
+  },
+  {
+    "stt": 179,
+    "key": "thnaduong",
+    "name": "Tiểu học Na Dương",
+    "baseUrl": "https://thnaduong.langson.edu.vn"
+  },
+  {
+    "stt": 180,
+    "key": "thdongquan",
+    "name": "Tiểu học Đông Quan",
+    "baseUrl": "https://thdongquan.langson.edu.vn"
+  },
+  {
+    "stt": 181,
+    "key": "thtudoan",
+    "name": "Tiểu học Tú Đoạn",
+    "baseUrl": "https://thtudoan.langson.edu.vn"
+  },
+  {
+    "stt": 182,
+    "key": "thcsnaduong",
+    "name": "THCS Na Dương",
+    "baseUrl": "https://thcsnaduong.langson.edu.vn"
+  },
+  {
+    "stt": 183,
+    "key": "thcsdongquan",
+    "name": "THCS Đông Quan",
+    "baseUrl": "https://thcsdongquan.langson.edu.vn"
+  },
+  {
+    "stt": 184,
+    "key": "thcstudoan",
+    "name": "THCS Tú Đoạn",
+    "baseUrl": "https://thcstudoan.langson.edu.vn"
+  },
+  {
+    "stt": 185,
+    "key": "ththcstudoan",
+    "name": "Tiểu học và THCS Tú Đoạn",
+    "baseUrl": "https://ththcstudoan.langson.edu.vn"
+  },
+  {
+    "stt": 186,
+    "key": "ththcsquanban",
+    "name": "Tiểu học và THCS Quan Bản",
+    "baseUrl": "https://ththcsquanban.langson.edu.vn"
+  },
+  {
+    "stt": 187,
+    "key": "thsanvien",
+    "name": "Tiểu học Sàn Viên",
+    "baseUrl": "https://thsanvien.langson.edu.vn"
+  },
+  {
+    "stt": 188,
+    "key": "ththcsloibacph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH&THCS Lợi Bác",
+    "baseUrl": "https://ththcsloibacph1.langson.edu.vn"
+  },
+  {
+    "stt": 189,
+    "key": "thcssanvien",
+    "name": "THCS Sàn Viên",
+    "baseUrl": "https://thcssanvien.langson.edu.vn"
+  },
+  {
+    "stt": 190,
+    "key": "ththcsloibac",
+    "name": "Trường PTDTBT TH&THCS Lợi Bác",
+    "baseUrl": "https://ththcsloibac.langson.edu.vn"
+  },
+  {
+    "stt": 191,
+    "key": "ththcsminhphatph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH&THCS Minh Phát",
+    "baseUrl": "https://ththcsminhphatph1.langson.edu.vn"
+  },
+  {
+    "stt": 192,
+    "key": "ththcsminhphat",
+    "name": "Trường PTDTBT TH&THCS Minh Phát",
+    "baseUrl": "https://ththcsminhphatph1.langson.edu.vn"
+  },
+  {
+    "stt": 193,
+    "key": "thhuulan",
+    "name": "Trường PTDT bán trú Tiểu học Hữu Lân",
+    "baseUrl": "https://thhuulan.langson.edu.vn"
+  },
+  {
+    "stt": 194,
+    "key": "thcshuulan",
+    "name": "Trường PTDT bán trú THCS Hữu Lân",
+    "baseUrl": "https://thcshuulan.langson.edu.vn"
+  },
+  {
+    "stt": 195,
+    "key": "ththcsvanmong",
+    "name": "Trường Tiểu học và THCS Vân Mộng",
+    "baseUrl": "https://ththcsvanmong.langson.edu.vn"
+  },
+  {
+    "stt": 196,
+    "key": "ththcsthongnhat",
+    "name": "Trường Tiểu học và THCS Thống Nhất",
+    "baseUrl": "https://ththcsthongnhat.langson.edu.vn"
+  },
+  {
+    "stt": 197,
+    "key": "ththcsnhuongban",
+    "name": "Trường Tiểu học và THCS Nhượng Bạn",
+    "baseUrl": "https://ththcsnhuongban.langson.edu.vn"
+  },
+  {
+    "stt": 198,
+    "key": "ththcshiepha",
+    "name": "Trường Tiểu học và THCS Hiệp Hạ",
+    "baseUrl": "https://ththcshiepha.langson.edu.vn"
+  },
+  {
+    "stt": 199,
+    "key": "thaiquoc",
+    "name": "Trường PTDTBT Tiểu học Ái Quốc",
+    "baseUrl": "https://thaiquoc.langson.edu.vn"
+  },
+  {
+    "stt": 200,
+    "key": "ththcsaiquoc",
+    "name": "Trường PTDTBT Tiểu học và THCS Ái Quốc",
+    "baseUrl": "https://ththcsaiquoc.langson.edu.vn"
+  },
+  {
+    "stt": 201,
+    "key": "ththcsxuanduong",
+    "name": "Trường PTDTBT Tiểu học và THCS Xuân Dương",
+    "baseUrl": "https://ththcsxuanduong.langson.edu.vn"
+  },
+  {
+    "stt": 202,
+    "key": "ththcsnamquan",
+    "name": "Trường Tiểu học và THCS Nam Quan",
+    "baseUrl": "https://ththcsnamquan.langson.edu.vn"
+  },
+  {
+    "stt": 203,
+    "key": "ththcskhuatxaph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Khuất Xá",
+    "baseUrl": "https://ththcskhuatxaph1.langson.edu.vn"
+  },
+  {
+    "stt": 204,
+    "key": "thkhuatxa",
+    "name": "Trường TH Khuất Xá",
+    "baseUrl": "https://thkhuatxa.langson.edu.vn"
+  },
+  {
+    "stt": 205,
+    "key": "ththcskhuatxa",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Khuất Xá",
+    "baseUrl": "https://ththcskhuatxa.langson.edu.vn"
+  },
+  {
+    "stt": 206,
+    "key": "ththcskhuatxaph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Khuất Xá",
+    "baseUrl": "https://ththcskhuatxaph2.langson.edu.vn"
+  },
+  {
+    "stt": 207,
+    "key": "th1dinhlap",
+    "name": "Trường Tiểu học I Đình Lập",
+    "baseUrl": "https://th1dinhlap.langson.edu.vn"
+  },
+  {
+    "stt": 208,
+    "key": "th2dinhlap",
+    "name": "Trường Tiểu học II Đình Lập",
+    "baseUrl": "https://th2dinhlap.langson.edu.vn"
+  },
+  {
+    "stt": 209,
+    "key": "thcsdinhlapph1",
+    "name": "Phân hiệu 1 Trường THCS Đình Lập",
+    "baseUrl": "https://thcsdinhlapph1.langson.edu.vn"
+  },
+  {
+    "stt": 210,
+    "key": "thcsdinhlap",
+    "name": "Trường THCS Đình Lập",
+    "baseUrl": "https://thcsdinhlap.langson.edu.vn"
+  },
+  {
+    "stt": 211,
+    "key": "thnongtruongthaibinh",
+    "name": "Trường TH Nông Trường Thái Bình",
+    "baseUrl": "https://thnongtruongthaibinh.langson.edu.vn"
+  },
+  {
+    "stt": 212,
+    "key": "thnongtruongthaibinhph1",
+    "name": "Phân hiệu 1 Trường TH Nông Trường Thái Bình",
+    "baseUrl": "https://thnongtruongthaibinhph1.langson.edu.vn"
+  },
+  {
+    "stt": 213,
+    "key": "thnongtruongthaibinhph2",
+    "name": "Phân hiệu 2 Trường TH Nông Trường Thái Bình",
+    "baseUrl": "https://thnongtruongthaibinhph2.langson.edu.vn"
+  },
+  {
+    "stt": 214,
+    "key": "thlamca",
+    "name": "Trường Tiểu học Lâm Ca",
+    "baseUrl": "https://thlamca.langson.edu.vn"
+  },
+  {
+    "stt": 215,
+    "key": "thcsnongtruongthaibinhph1",
+    "name": "Phân hiệu 1 Trường THCS Nông Trường Thái Bình",
+    "baseUrl": "https://thcsnongtruongthaibinhph1.langson.edu.vn"
+  },
+  {
+    "stt": 216,
+    "key": "thcsnongtruongthaibinh",
+    "name": "Trường THCS Nông Trường Thái Bình",
+    "baseUrl": "https://thcsnongtruongthaibinhph1.langson.edu.vn"
+  },
+  {
+    "stt": 217,
+    "key": "thcslamca",
+    "name": "Trường PTDTBT THCS Lâm Ca",
+    "baseUrl": "https://thcslamca.langson.edu.vn"
+  },
+  {
+    "stt": 218,
+    "key": "thchauson",
+    "name": "Trường TH Châu Sơn",
+    "baseUrl": "https://thchauson.langson.edu.vn"
+  },
+  {
+    "stt": 219,
+    "key": "thcschauson",
+    "name": "Trường PTDTBT THCS Châu Sơn",
+    "baseUrl": "https://thcschauson.langson.edu.vn"
+  },
+  {
+    "stt": 220,
+    "key": "ththcscuongloiph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Cường Lợi (điểm trường Đồng Thắng)",
+    "baseUrl": "https://ththcscuongloiph1.langson.edu.vn"
+  },
+  {
+    "stt": 221,
+    "key": "ththcscuongloi",
+    "name": "Trường TH&THCS Cường Lợi",
+    "baseUrl": "https://ththcscuongloiph1.langson.edu.vn"
+  },
+  {
+    "stt": 222,
+    "key": "thbacxa",
+    "name": "Trường Tiểu học Bắc Xa",
+    "baseUrl": "https://thbacxa.langson.edu.vn"
+  },
+  {
+    "stt": 223,
+    "key": "thkienmocph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH Kiên Mộc",
+    "baseUrl": "https://thkienmocph1.langson.edu.vn"
+  },
+  {
+    "stt": 224,
+    "key": "thkienmoc",
+    "name": "Trường PTDTBT TH Kiên Mộc",
+    "baseUrl": "https://thkienmoc.langson.edu.vn"
+  },
+  {
+    "stt": 225,
+    "key": "ththcskienmocph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Kiên Mộc",
+    "baseUrl": "https://ththcskienmocph1.langson.edu.vn"
+  },
+  {
+    "stt": 226,
+    "key": "ththcskienmocph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Kiên Mộc",
+    "baseUrl": "https://ththcskienmocph2.langson.edu.vn"
+  },
+  {
+    "stt": 227,
+    "key": "ththcskienmoc",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Kiên Mộc",
+    "baseUrl": "https://ththcskienmoc.langson.edu.vn"
+  },
+  {
+    "stt": 228,
+    "key": "ththcskienmocph4",
+    "name": "Phân hiệu 4 Trường Phổ thông nội trú liên cấp TH&THCS Kiên Mộc",
+    "baseUrl": "https://ththcskienmocph4.langson.edu.vn"
+  },
+  {
+    "stt": 229,
+    "key": "ththcskienmocph3",
+    "name": "Phân hiệu 3 Trường Phổ thông nội trú liên cấp TH&THCS Kiên Mộc",
+    "baseUrl": "https://ththcskienmocph3.langson.edu.vn"
+  },
+  {
+    "stt": 230,
+    "key": "th1huulung",
+    "name": "Tiểu học 1 Hữu Lũng",
+    "baseUrl": "https://th1huulung.langson.edu.vn"
+  },
+  {
+    "stt": 231,
+    "key": "th2huulung",
+    "name": "Tiểu học 2 Hữu Lũng",
+    "baseUrl": "https://th2huulung.langson.edu.vn"
+  },
+  {
+    "stt": 232,
+    "key": "thhoson",
+    "name": "Tiểu học Hồ Sơn",
+    "baseUrl": "https://thhoson.langson.edu.vn"
+  },
+  {
+    "stt": 233,
+    "key": "thsonha",
+    "name": "Tiểu học Sơn Hà",
+    "baseUrl": "https://thsonha.langson.edu.vn"
+  },
+  {
+    "stt": 234,
+    "key": "thdongtan",
+    "name": "Tiểu học Đồng Tân",
+    "baseUrl": "https://thdongtan.langson.edu.vn"
+  },
+  {
+    "stt": 235,
+    "key": "thcshuulung",
+    "name": "Trường THCS Hữu Lũng",
+    "baseUrl": "https://thcshuulung.langson.edu.vn"
+  },
+  {
+    "stt": 236,
+    "key": "thcssonha",
+    "name": "Phân hiệu 1 Trường THCS Hữu Lũng",
+    "baseUrl": "https://thcssonha.langson.edu.vn"
+  },
+  {
+    "stt": 237,
+    "key": "thcsdongtan",
+    "name": "THCS Đồng Tân",
+    "baseUrl": "https://thcsdongtan.langson.edu.vn"
+  },
+  {
+    "stt": 238,
+    "key": "thcshoson",
+    "name": "THCS Hồ Sơn",
+    "baseUrl": "https://thcshoson.langson.edu.vn"
+  },
+  {
+    "stt": 239,
+    "key": "thminhhoa",
+    "name": "Trường TH Minh Hoà",
+    "baseUrl": "https://thminhhoa.langson.edu.vn"
+  },
+  {
+    "stt": 240,
+    "key": "th2minhson",
+    "name": "Trường TH 2 Minh Sơn",
+    "baseUrl": "https://th2minhson.langson.edu.vn"
+  },
+  {
+    "stt": 241,
+    "key": "thhoathang",
+    "name": "Trường TH Hòa Thắng",
+    "baseUrl": "https://thhoathang.langson.edu.vn"
+  },
+  {
+    "stt": 242,
+    "key": "th1minhson",
+    "name": "Trường TH 1 Minh Sơn",
+    "baseUrl": "https://th1minhson.langson.edu.vn"
+  },
+  {
+    "stt": 243,
+    "key": "thcshoathang",
+    "name": "Trường THCS Hòa Thắng",
+    "baseUrl": "https://thcshoathang.langson.edu.vn"
+  },
+  {
+    "stt": 244,
+    "key": "thcsminhson",
+    "name": "Trường THCS Minh Sơn",
+    "baseUrl": "https://thcsminhson.langson.edu.vn"
+  },
+  {
+    "stt": 245,
+    "key": "thcsminhhoa",
+    "name": "Trường THCS Minh Hoà",
+    "baseUrl": "https://thcsminhhoa.langson.edu.vn"
+  },
+  {
+    "stt": 246,
+    "key": "ththcshoathang",
+    "name": "Trường TH&THCS Hoà Thắng",
+    "baseUrl": "https://ththcshoathang.langson.edu.vn"
+  },
+  {
+    "stt": 247,
+    "key": "thhoalac",
+    "name": "Trường Tiểu học Hoà Lạc",
+    "baseUrl": "https://thhoalac.langson.edu.vn"
+  },
+  {
+    "stt": 248,
+    "key": "thhoason",
+    "name": "Trường Tiểu học Hoà Sơn",
+    "baseUrl": "https://thhoason.langson.edu.vn"
+  },
+  {
+    "stt": 249,
+    "key": "thtanthanh",
+    "name": "Trường Tiểu học Tân Thành",
+    "baseUrl": "https://thtanthanh.langson.edu.vn"
+  },
+  {
+    "stt": 250,
+    "key": "thcstanthanh",
+    "name": "Trường THCS Tân Thành",
+    "baseUrl": "https://thcstanthanh.langson.edu.vn"
+  },
+  {
+    "stt": 251,
+    "key": "thcshoason",
+    "name": "Trường THCS Hoà Sơn",
+    "baseUrl": "https://thcshoason.langson.edu.vn"
+  },
+  {
+    "stt": 252,
+    "key": "thcshoalac",
+    "name": "Trường THCS Hoà Lạc",
+    "baseUrl": "https://thcshoalac.langson.edu.vn"
+  },
+  {
+    "stt": 253,
+    "key": "thvannham",
+    "name": "TH Vân Nham",
+    "baseUrl": "https://thvannham.langson.edu.vn"
+  },
+  {
+    "stt": 254,
+    "key": "thnhattienhl",
+    "name": "TH Nhật Tiến",
+    "baseUrl": "https://thnhattienhl.langson.edu.vn"
+  },
+  {
+    "stt": 255,
+    "key": "thcsvannham",
+    "name": "THCS Vân Nham",
+    "baseUrl": "https://thcsvannham.langson.edu.vn"
+  },
+  {
+    "stt": 256,
+    "key": "thcsnhattienhl",
+    "name": "THCS Nhật Tiến",
+    "baseUrl": "https://thcsnhattienhl.langson.edu.vn"
+  },
+  {
+    "stt": 257,
+    "key": "ththcsvannham",
+    "name": "TH&THCS Vân Nham",
+    "baseUrl": "https://ththcsvannham.langson.edu.vn"
+  },
+  {
+    "stt": 258,
+    "key": "ththcsminhtien",
+    "name": "TH&THCS Minh Tiến",
+    "baseUrl": "https://ththcsminhtien.langson.edu.vn"
+  },
+  {
+    "stt": 259,
+    "key": "ththcstanlapph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Tân Lập",
+    "baseUrl": "https://ththcstanlapph1.langson.edu.vn"
+  },
+  {
+    "stt": 260,
+    "key": "ththcsthienky",
+    "name": "Trường TH&THCS Thiện Kỵ",
+    "baseUrl": "https://ththcsthienky.langson.edu.vn"
+  },
+  {
+    "stt": 261,
+    "key": "ththcstanlap",
+    "name": "Trường TH&THCS Tân Lập",
+    "baseUrl": "https://ththcstanlap.langson.edu.vn"
+  },
+  {
+    "stt": 262,
+    "key": "ththcsthienkyph1",
+    "name": "Phân hiệu 1 Trường TH&THCS Thiện Kỵ",
+    "baseUrl": "https://ththcsthienkyph1.langson.edu.vn"
+  },
+  {
+    "stt": 263,
+    "key": "ththcsdongtien",
+    "name": "Trường Tiểu học & THCS Đồng Tiến",
+    "baseUrl": "https://ththcsdongtien.langson.edu.vn"
+  },
+  {
+    "stt": 264,
+    "key": "ththcsthanhson",
+    "name": "Trường Tiểu học & THCS Thanh Sơn",
+    "baseUrl": "https://ththcsthanhson.langson.edu.vn"
+  },
+  {
+    "stt": 265,
+    "key": "thyenbinh",
+    "name": "Trường Tiểu học Yên Bình",
+    "baseUrl": "https://thyenbinh.langson.edu.vn"
+  },
+  {
+    "stt": 266,
+    "key": "thquyetthang",
+    "name": "Trường Tiểu học Quyết Thắng",
+    "baseUrl": "https://thquyetthang.langson.edu.vn"
+  },
+  {
+    "stt": 267,
+    "key": "thcsquyetthang",
+    "name": "Trường THCS Quyết Thắng",
+    "baseUrl": "https://thcsquyetthang.langson.edu.vn"
+  },
+  {
+    "stt": 268,
+    "key": "thcsyenbinh",
+    "name": "Trường THCS Yên Bình",
+    "baseUrl": "https://thcsyenbinh.langson.edu.vn"
+  },
+  {
+    "stt": 269,
+    "key": "ththcshoabinhhl",
+    "name": "Trường TH và THCS Hoà Bình",
+    "baseUrl": "https://ththcshoabinhhl.langson.edu.vn"
+  },
+  {
+    "stt": 270,
+    "key": "thyenthinh",
+    "name": "Trường Tiểu học Yên Thịnh",
+    "baseUrl": "https://thyenthinh.langson.edu.vn"
+  },
+  {
+    "stt": 271,
+    "key": "ththcshuulien",
+    "name": "Trường TH&THCS Hữu Liên",
+    "baseUrl": "https://ththcshuulien.langson.edu.vn"
+  },
+  {
+    "stt": 272,
+    "key": "thcsyenthinh",
+    "name": "Trường THCS Yên Thịnh",
+    "baseUrl": "https://thcsyenthinh.langson.edu.vn"
+  },
+  {
+    "stt": 273,
+    "key": "thcaikinh",
+    "name": "Trường Tiểu học Cai Kinh",
+    "baseUrl": "https://thcaikinh.langson.edu.vn"
+  },
+  {
+    "stt": 274,
+    "key": "thcscaikinh",
+    "name": "Trường THCS Cai Kinh",
+    "baseUrl": "https://thcscaikinh.langson.edu.vn"
+  },
+  {
+    "stt": 275,
+    "key": "ththcsyenson",
+    "name": "Trường TH và THCS Yên Sơn",
+    "baseUrl": "https://ththcsyenson.langson.edu.vn"
+  },
+  {
+    "stt": 276,
+    "key": "ththcsyenvuong",
+    "name": "Trường TH và THCS Yên Vượng",
+    "baseUrl": "https://ththcsyenvuong.langson.edu.vn"
+  },
+  {
+    "stt": 277,
+    "key": "thleloiph1",
+    "name": "Phân hiệu 1 Trường TH Lê Lợi",
+    "baseUrl": "https://thleloiph1.langson.edu.vn"
+  },
+  {
+    "stt": 278,
+    "key": "thleloi",
+    "name": "Trường TH Lê Lợi",
+    "baseUrl": "https://thleloi.langson.edu.vn"
+  },
+  {
+    "stt": 279,
+    "key": "th2dongmo",
+    "name": "Trường Tiểu học 2 Đồng Mỏ",
+    "baseUrl": "https://th2dongmo.langson.edu.vn"
+  },
+  {
+    "stt": 280,
+    "key": "thchilangcl",
+    "name": "Trường Tiểu học Chi Lăng",
+    "baseUrl": "https://thchilangcl.langson.edu.vn"
+  },
+  {
+    "stt": 281,
+    "key": "thdongbanh",
+    "name": "Trường TH Đồng Bành",
+    "baseUrl": "https://thdongbanh.langson.edu.vn"
+  },
+  {
+    "stt": 282,
+    "key": "thcschilangcl",
+    "name": "Trường THCS Chi Lăng",
+    "baseUrl": "https://thcschilangcl.langson.edu.vn"
+  },
+  {
+    "stt": 283,
+    "key": "thcsdongbanh",
+    "name": "Trường THCS Đồng Bành",
+    "baseUrl": "https://thcsdongbanh.langson.edu.vn"
+  },
+  {
+    "stt": 284,
+    "key": "thcsdongmo",
+    "name": "Trường THCS Đồng Mỏ",
+    "baseUrl": "https://thcsttdongmo.langson.edu.vn"
+  },
+  {
+    "stt": 285,
+    "key": "thcsquanglang",
+    "name": "Trường THCS Quang Lang",
+    "baseUrl": "https://thcsquanglang.langson.edu.vn"
+  },
+  {
+    "stt": 286,
+    "key": "ththcsmoda",
+    "name": "Trường TH-THCS Mỏ Đá",
+    "baseUrl": "https://ththcsmoda.langson.edu.vn"
+  },
+  {
+    "stt": 287,
+    "key": "thhuukienph1",
+    "name": "Phân hiệu 1 Trường PTDTBT TH Hữu Kiên",
+    "baseUrl": "https://thhuukienph1.langson.edu.vn"
+  },
+  {
+    "stt": 288,
+    "key": "thhuukien",
+    "name": "Trường PTDTBT TH Hữu Kiên",
+    "baseUrl": "https://thhuukienph1.langson.edu.vn"
+  },
+  {
+    "stt": 289,
+    "key": "thquanson",
+    "name": "Trường Tiểu học Quan Sưn",
+    "baseUrl": "https://thquanson.langson.edu.vn"
+  },
+  {
+    "stt": 290,
+    "key": "thcsquanson",
+    "name": "Trường THCS Quan Sơn",
+    "baseUrl": "https://thcsquanson.langson.edu.vn"
+  },
+  {
+    "stt": 291,
+    "key": "thcshuukien",
+    "name": "Trường PTDTBT THCS Hữu Kiên",
+    "baseUrl": "https://thcshuukien.langson.edu.vn"
+  },
+  {
+    "stt": 292,
+    "key": "thchienthang",
+    "name": "Trường Tiểu học Chiến Thắng",
+    "baseUrl": "https://thchienthang.langson.edu.vn"
+  },
+  {
+    "stt": 293,
+    "key": "thvanan",
+    "name": "Trường Tiểu học Vân An",
+    "baseUrl": "https://thvanan.langson.edu.vn"
+  },
+  {
+    "stt": 294,
+    "key": "ththcsvanthuy",
+    "name": "Trường TH&THCS Vân Thủy",
+    "baseUrl": "https://ththcsvanthuy.langson.edu.vn"
+  },
+  {
+    "stt": 295,
+    "key": "ththcslienson",
+    "name": "Trường TH&THCS Liên Sơn",
+    "baseUrl": "https://ththcslienson.langson.edu.vn"
+  },
+  {
+    "stt": 296,
+    "key": "thcsvanan",
+    "name": "Trường PTDTBT THCS Vân An",
+    "baseUrl": "https://thcsvanan.langson.edu.vn"
+  },
+  {
+    "stt": 297,
+    "key": "thcsthptchienthang",
+    "name": "Trường THCS&THPT Chiến Thắng",
+    "baseUrl": "https://thcsthptchienthang.langson.edu.vn"
+  },
+  {
+    "stt": 298,
+    "key": "thnhanly",
+    "name": "Trường Tiểu học Nhân Lý",
+    "baseUrl": "https://thnhanly.langson.edu.vn"
+  },
+  {
+    "stt": 299,
+    "key": "thmaisao",
+    "name": "Tiểu học Mai Sao",
+    "baseUrl": "https://thmaisao.langson.edu.vn"
+  },
+  {
+    "stt": 300,
+    "key": "thcsmaisao",
+    "name": "Trường THCS Mai Sao",
+    "baseUrl": "https://thcsmaisao.langson.edu.vn"
+  },
+  {
+    "stt": 301,
+    "key": "ththcsbacthuy",
+    "name": "Trường TH-THCS Bắc Thuỷ",
+    "baseUrl": "https://ththcsbacthuy.langson.edu.vn"
+  },
+  {
+    "stt": 302,
+    "key": "ththcslamson",
+    "name": "Trường TH-THCS Lâm Sơn",
+    "baseUrl": "https://ththcslamson.langson.edu.vn"
+  },
+  {
+    "stt": 303,
+    "key": "thbangmac",
+    "name": "Trường TH Bằng Mạc",
+    "baseUrl": "https://thbangmac.langson.edu.vn"
+  },
+  {
+    "stt": 304,
+    "key": "ththcsthuongcuong",
+    "name": "TH và THCS Thượng Cường",
+    "baseUrl": "https://ththcsthuongcuong.langson.edu.vn"
+  },
+  {
+    "stt": 305,
+    "key": "ththcsgialoc",
+    "name": "Trường TH và THCS Gia Lộc",
+    "baseUrl": "https://ththcsgialoc.langson.edu.vn"
+  },
+  {
+    "stt": 306,
+    "key": "ththcsbanghuu",
+    "name": "Trường TH và THCS Bằng Hữu",
+    "baseUrl": "https://ththcsbanghuu.langson.edu.vn"
+  },
+  {
+    "stt": 307,
+    "key": "thhoabinhcl",
+    "name": "Trường TH Hòa Bình",
+    "baseUrl": "https://thhoabinhcl.langson.edu.vn"
+  },
+  {
+    "stt": 308,
+    "key": "thcshoabinhcl",
+    "name": "Trường THCS Hòa Bình",
+    "baseUrl": "https://thcshoabinhcl.langson.edu.vn"
+  },
+  {
+    "stt": 309,
+    "key": "thvanlinh",
+    "name": "Trường TH Vạn Linh",
+    "baseUrl": "https://thvanlinh.langson.edu.vn"
+  },
+  {
+    "stt": 310,
+    "key": "thcsvanlinh",
+    "name": "THCS Vạn Linh",
+    "baseUrl": "https://thcsvanlinh.langson.edu.vn"
+  },
+  {
+    "stt": 311,
+    "key": "thytich",
+    "name": "Trường TH Y Tịch",
+    "baseUrl": "https://thytich.langson.edu.vn"
+  },
+  {
+    "stt": 312,
+    "key": "thcsytich",
+    "name": "Trường THCS Y Tịch",
+    "baseUrl": "https://thcsytich.langson.edu.vn"
+  },
+  {
+    "stt": 313,
+    "key": "thdongdang",
+    "name": "TH Đồng Đăng",
+    "baseUrl": "https://thdongdang.langson.edu.vn"
+  },
+  {
+    "stt": 314,
+    "key": "ththcsdongdangph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Đồng Đăng",
+    "baseUrl": "https://ththcsdongdangph1.langson.edu.vn"
+  },
+  {
+    "stt": 315,
+    "key": "ththuyhung",
+    "name": "TH Thụy Hùng",
+    "baseUrl": "https://ththuyhung.langson.edu.vn"
+  },
+  {
+    "stt": 316,
+    "key": "thcsdongdang",
+    "name": "THCS Đồng Đăng",
+    "baseUrl": "https://thcsdongdang.langson.edu.vn"
+  },
+  {
+    "stt": 317,
+    "key": "ththcsdongdang",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Đồng Đăng",
+    "baseUrl": "https://ththcsdongdang.langson.edu.vn"
+  },
+  {
+    "stt": 318,
+    "key": "ththcsdongdangph3",
+    "name": "Phân hiệu 3 Trường Phổ thông nội trú liên cấp TH&THCS Đồng Đăng",
+    "baseUrl": "https://ththcsdongdangph3.langson.edu.vn"
+  },
+  {
+    "stt": 319,
+    "key": "ththcsbaolam",
+    "name": "TH&THCS Bảo Lâm",
+    "baseUrl": "https://ththcsbaolam.langson.edu.vn"
+  },
+  {
+    "stt": 320,
+    "key": "ththcsdongdangph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Đồng Đăng",
+    "baseUrl": "https://ththcsdongdangph2.langson.edu.vn"
+  },
+  {
+    "stt": 321,
+    "key": "thcsthachdanph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Cao Lộc",
+    "baseUrl": "https://thcsthachdanph1.langson.edu.vn"
+  },
+  {
+    "stt": 322,
+    "key": "thcsthachdanph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Cao Lộc",
+    "baseUrl": "https://thcsthachdanph2.langson.edu.vn"
+  },
+  {
+    "stt": 323,
+    "key": "thcsthachdanph3",
+    "name": "Phân hiệu 3 Trường Phổ thông nội trú liên cấp TH&THCS Cao Lộc",
+    "baseUrl": "https://thcsthachdanph3.langson.edu.vn"
+  },
+  {
+    "stt": 324,
+    "key": "thcsthachdan",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Cao Lộc",
+    "baseUrl": "https://thcsthachdan.langson.edu.vn"
+  },
+  {
+    "stt": 325,
+    "key": "ththcshaiyen",
+    "name": "Trường TH&THCS Hải Yến",
+    "baseUrl": "https://ththcshaiyen.langson.edu.vn"
+  },
+  {
+    "stt": 326,
+    "key": "ththcshoacu",
+    "name": "Trường TH&THCS Hòa Cư",
+    "baseUrl": "https://ththcshoacu.langson.edu.vn"
+  },
+  {
+    "stt": 327,
+    "key": "ththcsbasonph2",
+    "name": "Phân hiệu 2 Trường Phổ thông nội trú liên cấp TH&THCS Ba Sơn",
+    "baseUrl": "https://ththcsbasonph2.langson.edu.vn"
+  },
+  {
+    "stt": 328,
+    "key": "ththcsbason",
+    "name": "Trường Phổ thông nội trú liên cấp TH&THCS Ba Sơn",
+    "baseUrl": "https://ththcsbason.langson.edu.vn"
+  },
+  {
+    "stt": 329,
+    "key": "ththcsbasonph1",
+    "name": "Phân hiệu 1 Trường Phổ thông nội trú liên cấp TH&THCS Ba Sơn",
+    "baseUrl": "https://ththcsbasonph1.langson.edu.vn"
+  },
+  {
+    "stt": 330,
+    "key": "ththcsbasonph3",
+    "name": "Phân hiệu 3 Trường Phổ thông nội trú liên cấp TH&THCS Ba Sơn",
+    "baseUrl": "https://ththcsbasonph3.langson.edu.vn"
+  },
+  {
+    "stt": 331,
+    "key": "ththcsbasonph4",
+    "name": "Phân hiệu 4 Trường Phổ thông nội trú liên cấp TH&THCS Ba Sơn",
+    "baseUrl": "https://ththcsbasonph4.langson.edu.vn"
+  },
+  {
+    "stt": 332,
+    "key": "ththcsmauson",
+    "name": "Trường PTDTBT TH&THCS Mẫu Sơn",
+    "baseUrl": "https://ththcsmauson.langson.edu.vn"
+  },
+  {
+    "stt": 333,
+    "key": "thhoangdong",
+    "name": "Trường TH Hoàng Đồng",
+    "baseUrl": "https://thhoangdong.langson.edu.vn"
+  },
+  {
+    "stt": 334,
+    "key": "thtamthanh",
+    "name": "Trường Tiểu học Tam Thanh",
+    "baseUrl": "https://thtamthanh.langson.edu.vn"
+  },
+  {
+    "stt": 335,
+    "key": "thlevantam",
+    "name": "Trường Tiểu học Lê Văn Tám",
+    "baseUrl": "https://thlevantam.langson.edu.vn"
+  },
+  {
+    "stt": 336,
+    "key": "thcstamthanh",
+    "name": "Trường THCS Tam Thanh",
+    "baseUrl": "https://thcstamthanh.langson.edu.vn"
+  },
+  {
+    "stt": 337,
+    "key": "thcshoangdong",
+    "name": "Trường THCS Hoàng Đồng",
+    "baseUrl": "https://thcshoangdong.langson.edu.vn"
+  },
+  {
+    "stt": 338,
+    "key": "thquanglac",
+    "name": "Trường Tiểu học Quảng Lạc",
+    "baseUrl": "https://thquanglac.langson.edu.vn"
+  },
+  {
+    "stt": 339,
+    "key": "thchilanglvt",
+    "name": "Trường TH Chi Lăng",
+    "baseUrl": "https://thchilanglvt.langson.edu.vn"
+  },
+  {
+    "stt": 340,
+    "key": "thcsquanglac",
+    "name": "Trường THCS Quảng Lạc",
+    "baseUrl": "https://thcsquanglac.langson.edu.vn"
+  },
+  {
+    "stt": 341,
+    "key": "thcschilanglvt",
+    "name": "Trường THCS Chi Lăng",
+    "baseUrl": "https://thcschilanglvt.langson.edu.vn"
+  },
+  {
+    "stt": 342,
+    "key": "ththcslequydon",
+    "name": "Trường TH&THCS Lê Quý Đôn",
+    "baseUrl": "https://ththcslequydon.langson.edu.vn"
+  },
+  {
+    "stt": 343,
+    "key": "thcaoloc",
+    "name": "Trường Tiểu học Cao Lộc",
+    "baseUrl": "https://thcaoloc.langson.edu.vn"
+  },
+  {
+    "stt": 344,
+    "key": "thhopthanh",
+    "name": "Trường Tiểu học Hợp Thành",
+    "baseUrl": "https://thhopthanh.langson.edu.vn"
+  },
+  {
+    "stt": 345,
+    "key": "thhoangvanthu",
+    "name": "Trường Tiểu học Hoàng Văn Thụ",
+    "baseUrl": "https://thhoangvanthu.langson.edu.vn"
+  },
+  {
+    "stt": 346,
+    "key": "thnguyenbangoc",
+    "name": "Trường Tiểu học Nguyễn Bá Ngọc",
+    "baseUrl": "https://thnguyenbangoc.langson.edu.vn"
+  },
+  {
+    "stt": 347,
+    "key": "thtanlien",
+    "name": "Trường Tiểu học Tân Liên",
+    "baseUrl": "https://thtanlien.langson.edu.vn"
+  },
+  {
+    "stt": 348,
+    "key": "thcscaoloc",
+    "name": "Trường THCS Cao Lộc",
+    "baseUrl": "https://thcscaoloc.langson.edu.vn"
+  },
+  {
+    "stt": 349,
+    "key": "thcsgiacat",
+    "name": "Trường THCS Gia Cát",
+    "baseUrl": "https://thcsgiacat.langson.edu.vn"
+  },
+  {
+    "stt": 350,
+    "key": "thcshoangvanthu",
+    "name": "Trường THCS Hoàng Văn Thụ",
+    "baseUrl": "https://thcshoangvanthu.langson.edu.vn"
+  },
+  {
+    "stt": 351,
+    "key": "thcstanlien",
+    "name": "Trường THCS Tân Liên",
+    "baseUrl": "https://thcstanlien.langson.edu.vn"
+  },
+  {
+    "stt": 352,
+    "key": "thvinhtrai",
+    "name": "Trường Tiểu học Vĩnh Trại",
+    "baseUrl": "https://thvinhtrai.langson.edu.vn"
+  },
+  {
+    "stt": 353,
+    "key": "thkimdongkl",
+    "name": "Trường Tiểu học Kim Đồng",
+    "baseUrl": "https://thkimdongkl.langson.edu.vn"
+  },
+  {
+    "stt": 354,
+    "key": "thdongkinh",
+    "name": "Trường Tiểu học Đông Kinh",
+    "baseUrl": "https://thdongkinh.langson.edu.vn"
+  },
+  {
+    "stt": 355,
+    "key": "thmaipha",
+    "name": "Trường Tiểu học Mai Pha",
+    "baseUrl": "https://thmaipha.langson.edu.vn"
+  },
+  {
+    "stt": 356,
+    "key": "thyentrach",
+    "name": "Trường Tiểu học Yên Trạch",
+    "baseUrl": "https://thyentrach.langson.edu.vn"
+  },
+  {
+    "stt": 357,
+    "key": "thcsvinhtrai",
+    "name": "Trường THCS Vĩnh Trại",
+    "baseUrl": "https://thcsvinhtrai.langson.edu.vn"
+  },
+  {
+    "stt": 358,
+    "key": "thcsdongkinh",
+    "name": "Trường THCS Đông Kinh",
+    "baseUrl": "https://thcsdongkinh.langson.edu.vn"
+  },
+  {
+    "stt": 359,
+    "key": "thcsmaipha",
+    "name": "Trường THCS Mai Pha",
+    "baseUrl": "https://thcsmaipha.langson.edu.vn"
+  },
+  {
+    "stt": 360,
+    "key": "thcsyentrach",
+    "name": "Trường THCS Yên Trạch",
+    "baseUrl": "https://thcsyentrach.langson.edu.vn"
+  },
+  {
+    "stt": 361,
+    "key": "thcsthpthoihoan",
+    "name": "Trường THCS&THPT Hội Hoan",
+    "baseUrl": "https://thcsthpthoihoan.langson.edu.vn"
+  },
+  {
+    "stt": 362,
+    "key": "thptvietbac",
+    "name": "Trường THPT Việt Bắc",
+    "baseUrl": "https://thptvietbac.langson.edu.vn"
+  },
+  {
+    "stt": 363,
+    "key": "thptchilang",
+    "name": "Trường THPT Chi Lăng",
+    "baseUrl": "https://thptchilang.langson.edu.vn"
+  },
+  {
+    "stt": 364,
+    "key": "thpthuulung",
+    "name": "Trường THPT Hữu Lũng",
+    "baseUrl": "https://thpthuulung.langson.edu.vn"
+  },
+  {
+    "stt": 365,
+    "key": "thptvannham",
+    "name": "Trường THPT Vân Nham",
+    "baseUrl": "https://thptvannham.langson.edu.vn"
+  },
+  {
+    "stt": 366,
+    "key": "thptlocbinh",
+    "name": "Trường THPT Lộc Bình",
+    "baseUrl": "https://thptlocbinh.langson.edu.vn"
+  },
+  {
+    "stt": 367,
+    "key": "thptvanlang",
+    "name": "Trường THPT Văn Lãng",
+    "baseUrl": "https://thptvanlang.langson.edu.vn"
+  },
+  {
+    "stt": 368,
+    "key": "thpttrangdinh",
+    "name": "TRƯỜNG THPT TRÀNG ĐỊNH",
+    "baseUrl": "https://thpttrangdinh.langson.edu.vn"
+  },
+  {
+    "stt": 369,
+    "key": "thptluongvantri",
+    "name": "Trường THPT Lương Văn Tri",
+    "baseUrl": "https://thptluongvantri.langson.edu.vn"
+  },
+  {
+    "stt": 370,
+    "key": "thptvanquan",
+    "name": "Trường THPT Văn Quan",
+    "baseUrl": "https://thptvanquan.langson.edu.vn"
+  },
+  {
+    "stt": 371,
+    "key": "thptbinhgia",
+    "name": "Trường THPT Bình Gia",
+    "baseUrl": "https://thptbinhgia.langson.edu.vn"
+  },
+  {
+    "stt": 372,
+    "key": "thptbacson",
+    "name": "THPT Bắc Sơn",
+    "baseUrl": "https://thptbacson.langson.edu.vn"
+  },
+  {
+    "stt": 373,
+    "key": "thptvule",
+    "name": "Trường THPT Vũ Lễ",
+    "baseUrl": "https://thptvule.langson.edu.vn"
+  },
+  {
+    "stt": 374,
+    "key": "thptcaoloc",
+    "name": "Trường THPT Cao Lộc",
+    "baseUrl": "https://thptcaoloc.langson.edu.vn"
+  },
+  {
+    "stt": 375,
+    "key": "thptdongdang",
+    "name": "Trường THPT Đồng Đăng",
+    "baseUrl": "https://thptdongdang.langson.edu.vn"
+  },
+  {
+    "stt": 376,
+    "key": "thptnaduong",
+    "name": "Trường THPT Na Dương",
+    "baseUrl": "https://thptnaduong.langson.edu.vn"
+  },
+  {
+    "stt": 377,
+    "key": "thcsthptthienthuatph1",
+    "name": "Phân hiệu 1 Trường THCS&THPT Thiện Thuật",
+    "baseUrl": "https://thcsthptthienthuatph1.langson.edu.vn"
+  },
+  {
+    "stt": 378,
+    "key": "thptbinhdo",
+    "name": "Trường THCS amp; THPT Bình Độ",
+    "baseUrl": "https://thptbinhdo.langson.edu.vn"
+  },
+  {
+    "stt": 379,
+    "key": "thpthoabinh",
+    "name": "Trường THPT Hòa Bình",
+    "baseUrl": "https://thpthoabinh.langson.edu.vn"
+  },
+  {
+    "stt": 380,
+    "key": "thptdinhlap",
+    "name": "Trường THPT Đình Lập",
+    "baseUrl": "https://thptdinhlap.langson.edu.vn"
+  },
+  {
+    "stt": 381,
+    "key": "thptdongbanh",
+    "name": "Trường THPT Đồng Bành",
+    "baseUrl": "https://thptdongbanh.langson.edu.vn"
+  },
+  {
+    "stt": 382,
+    "key": "thpttudoan",
+    "name": "Trường THPT Tú Đoạn",
+    "baseUrl": "https://thpttudoan.langson.edu.vn"
+  },
+  {
+    "stt": 383,
+    "key": "thpttanthanh",
+    "name": "Trường THPT Tân Thành",
+    "baseUrl": "https://thpttanthanh.langson.edu.vn"
+  },
+  {
+    "stt": 384,
+    "key": "thptbason",
+    "name": "Trường Trung Học Phổ Thông Ba Sơn",
+    "baseUrl": "https://thptbason.langson.edu.vn"
+  },
+  {
+    "stt": 385,
+    "key": "thptdantocnoitru",
+    "name": "THPT Dân Tộc Nội Trú Tỉnh",
+    "baseUrl": "https://thptdantocnoitru.langson.edu.vn"
+  },
+  {
+    "stt": 386,
+    "key": "thptchuyenchuvanan",
+    "name": "Trường THPT chuyên Chu Văn An",
+    "baseUrl": "https://thptchuyenchuvanan.langson.edu.vn"
+  },
+  {
+    "stt": 387,
+    "key": "thpthoangvanthu",
+    "name": "THPT Hoàng Văn Thụ",
+    "baseUrl": "https://thpthoangvanthu.langson.edu.vn"
+  },
+  {
+    "stt": 388,
+    "key": "trungtamgdtxtinhocngoaingutinh",
+    "name": "Trung tâm GDTX,Tin học và Ngoại Ngữ Tỉnh",
+    "baseUrl": "https://trungtamgdtxtinhocngoaingutinh.langson.edu.vn"
+  },
+  {
+    "stt": 389,
+    "key": "gdtx2",
+    "name": "Trung tâm GDNN - GDTX Hữu Lũng",
+    "baseUrl": "https://trungtamgdtx2.langson.edu.vn"
+  },
+  {
+    "stt": 390,
+    "key": "gdtxlocbinh",
+    "name": "Trung Tâm GDNN-GDTX Lộc Bình",
+    "baseUrl": "https://gdtxlocbinh.langson.edu.vn"
+  },
+  {
+    "stt": 391,
+    "key": "gdtxdinhlap",
+    "name": "Trung tâm giáo dục nghề nghiệp - giáo dục thường xuyên Huyện Đình Lập",
+    "baseUrl": "https://gdtxdinhlap.langson.edu.vn"
+  },
+  {
+    "stt": 392,
+    "key": "gdtxchilang",
+    "name": "Trung Tâm GDNN-GDTX Chi Lăng",
+    "baseUrl": "https://gdtxchilang.langson.edu.vn"
+  },
+  {
+    "stt": 393,
+    "key": "gdtxcaoloc",
+    "name": "Trung tâm GDNN- GDTX Cao Lộc",
+    "baseUrl": "https://gdtxcaoloc.langson.edu.vn"
+  },
+  {
+    "stt": 394,
+    "key": "ttgdtxvanlang",
+    "name": "Trung tâm GDNN - GDTX Văn Lãng",
+    "baseUrl": "https://ttgdtxvanlang.langson.edu.vn"
+  },
+  {
+    "stt": 395,
+    "key": "gdtxtrangdinh",
+    "name": "Trung tâm GDNN-GDTX Tràng Định",
+    "baseUrl": "https://gdtxtrangdinh.langson.edu.vn"
+  },
+  {
+    "stt": 396,
+    "key": "gdtxvanquan",
+    "name": "Trung Tâm GDNN - GDTX Văn Quan",
+    "baseUrl": "https://gdtxvanquan.langson.edu.vn"
+  },
+  {
+    "stt": 397,
+    "key": "gdtxbinhgia",
+    "name": "Trung tâm Giáo dục nghề nghiệp – Giáo dục thường xuyên huyện Bình Gia",
+    "baseUrl": "https://gdtxbinhgia.langson.edu.vn"
+  },
+  {
+    "stt": 398,
+    "key": "gdtxbacson",
+    "name": "Trung Tâm GDNN - GDTX Bắc Sơn",
+    "baseUrl": "https://gdtxbacson.langson.edu.vn"
+  },
+  {
+    "stt": 399,
+    "key": "dtnttrangdinh",
+    "name": "TRƯỜNG PTDTNT-THCS và THPT HUYỆN TRÀNG ĐỊNH",
+    "baseUrl": "https://dtnttrangdinh.langson.edu.vn"
+  },
+  {
+    "stt": 400,
+    "key": "dtntbinhgia",
+    "name": "Trường PT DTNT THCS và THPT Bình Gia",
+    "baseUrl": "https://dtntbinhgia.langson.edu.vn"
+  },
+  {
+    "stt": 401,
+    "key": "dtntvanlang",
+    "name": "Trường Phổ thông DTNT THCS và THPT Văn Lãng",
+    "baseUrl": "https://dtntvanlang.langson.edu.vn"
+  },
+  {
+    "stt": 402,
+    "key": "dtntcaoloc",
+    "name": "Trường PTDTNT THCS và THPT Cao Lộc",
+    "baseUrl": "https://dtntcaoloc.langson.edu.vn"
+  },
+  {
+    "stt": 403,
+    "key": "dtntvanquan",
+    "name": "Trường PT DTNT THCS Và THPT Huyện Văn Quan",
+    "baseUrl": "https://dtntvanquan.langson.edu.vn"
+  },
+  {
+    "stt": 404,
+    "key": "dtntthcsbacson",
+    "name": "PT DTNT THCS và THPT Bắc Sơn",
+    "baseUrl": "https://dtntthcsbacson.langson.edu.vn"
+  },
+  {
+    "stt": 405,
+    "key": "dtnthuulung",
+    "name": "TRƯỜNG PTDTNT THCS VÀ THPT HỮU LŨNG",
+    "baseUrl": "https://dtnthuulung.langson.edu.vn"
+  },
+  {
+    "stt": 406,
+    "key": "dtntchilang",
+    "name": "Trường Phổ thông DTNT THCS và THPT Chi Lăng",
+    "baseUrl": "https://dtntchilang.langson.edu.vn"
+  },
+  {
+    "stt": 407,
+    "key": "dtntlocbinh",
+    "name": "Trường Phổ Thông DTNT THCS và THPT Lộc Bình",
+    "baseUrl": "https://dtntlocbinh.langson.edu.vn"
+  },
+  {
+    "stt": 408,
+    "key": "dtntdinhlap",
+    "name": "Trường PT DTNT THCS và THPT H. Đình Lập",
+    "baseUrl": "https://dtntdinhlap.langson.edu.vn"
+  }
+]

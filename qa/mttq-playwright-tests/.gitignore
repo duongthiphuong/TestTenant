@@ -1,0 +1,5 @@
+node_modules/
+playwright-report/
+test-results/
+# Tệp upload sinh bằng `npm run gen-files` (có 3 file ~8MB) — sinh lại được, không commit.
+tests/files/

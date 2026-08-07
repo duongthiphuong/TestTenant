@@ -1,0 +1,1362 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\qctec\\Downloads\\Portal\\TestTenant\\TestTenant\\qa\\mttq-playwright-tests\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=pub",
+      "--grep-invert",
+      "@creates|@flood",
+      "--list"
+    ],
+    "configFile": "C:\\Users\\qctec\\Downloads\\Portal\\TestTenant\\TestTenant\\qa\\mttq-playwright-tests\\playwright.config.ts",
+    "rootDir": "C:/Users/qctec/Downloads/Portal/TestTenant/TestTenant/qa/mttq-playwright-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/qctec/Downloads/Portal/TestTenant/TestTenant/qa/mttq-playwright-tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "seed",
+        "name": "seed",
+        "testDir": "C:/Users/qctec/Downloads/Portal/TestTenant/TestTenant/qa/mttq-playwright-tests/seed",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.setup\\.ts/"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/qctec/Downloads/Portal/TestTenant/TestTenant/qa/mttq-playwright-tests/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "pub",
+        "name": "pub",
+        "testDir": "C:/Users/qctec/Downloads/Portal/TestTenant/TestTenant/qa/mttq-playwright-tests/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../../results/mttq-caobang/playwright-report.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests\\pub-01-dashboard.spec.ts",
+      "file": "tests/pub-01-dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PUB-01 Dashboard công khai",
+          "file": "tests/pub-01-dashboard.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-01.1 [P0 · Negative · Functional] Hồ sơ chưa qua B1 không hiển thị trên Dashboard công khai",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-3650f9d09b9c679401af",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.2 [P0 · Positive · Functional] Hồ sơ đã qua B1 xuất hiện trên Dashboard với nhãn hợp lệ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-0d5f1f33d2669161115e",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 59,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.3 [P1 · Negative · Functional] Hồ sơ đã hủy tiếp nhận không hiển thị công khai",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-944f0cdf12c07ef0674b",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 90,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.4 [P1 · Positive · UI] Nhãn trạng thái bằng tiếng Việt, không lộ code nội bộ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-8d4b01bea5492984b69e",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 111,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.5 [P0 · Positive · Security] Hồ sơ ẩn danh: cột Người gửi hiện \"Ẩn danh\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-086e817d331c82760be4",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 137,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.5b [P0 · Positive · Security] Đối chứng chỉ-đọc trên hồ sơ ẩn danh THẬT của công dân",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-156d161da26f06296476",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 153,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.6 [P1 · Positive · Security] Ghi chú nội bộ không lộ trên trang công khai",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-fe295e7a10f4c3bbaf2e",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 161,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.7 [P1 · Positive · Functional] Lọc theo lĩnh vực ra đúng danh sách",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-6c534fb63cc0772ae65c",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 185,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.8 [P1 · Positive · Functional] Lọc theo trạng thái ra đúng danh sách",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-f8d0aed0af380cca09ff",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 212,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.9 [P0 · Positive · Functional] Tìm theo mã hồ sơ ra đúng 1 hồ sơ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-0eb229c38633bfaad70b",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 237,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.10 [P2 · Negative · Functional] Tìm mã không tồn tại → thông báo rõ ràng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-67ccdc0ed9751bb2ba33",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 247,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.11 [P2 · Positive · UI] Hiển thị đúng trên mobile viewport",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-984175c646e9ddda7816",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 264,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.12 [P1 · Positive · UI] 4 thẻ thống kê + 2 biểu đồ render không lỗi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-2f10f46847d563bd802b",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 285,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.13 [P1 · Positive · Data] Số ở thẻ thống kê khớp dữ liệu bảng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-a005305e8452fa721310",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 319,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.14 [P2 · Edge · Functional] Phân trang biên trên trang chủ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-c3097bd882be1128ab03",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 350,
+              "column": 7
+            },
+            {
+              "title": "PUB-01.15 [P2 · Edge · Functional] Lọc kết hợp nhiều tiêu chí + xoá bộ lọc",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "facd2ecc39d9678db400-c6180de04028612b4441",
+              "file": "tests/pub-01-dashboard.spec.ts",
+              "line": 387,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests\\pub-02-form.spec.ts",
+      "file": "tests/pub-02-form.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PUB-02 Form gửi kiến nghị",
+          "file": "tests/pub-02-form.spec.ts",
+          "line": 46,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-02.3a [P0 · Negative · Functional] Bỏ trống field bắt buộc: Nội dung phản ánh, kiến nghị",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-ef49617c788ad62deaab",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 129,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.3b [P0 · Negative · Functional] Bỏ trống field bắt buộc: Cấp giải quyết",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-24c8de1abf837ec40bf8",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 129,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.3c [P0 · Negative · Functional] Bỏ trống field bắt buộc: Lĩnh vực",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-60fc117995a51cd7e9fe",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 129,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.3d [P0 · Negative · Functional] Bỏ trống field bắt buộc: Mã xác minh (CAPTCHA)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-620363dff5867eafca69",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 129,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.3e [P0 · Negative · Functional] Bỏ trống Họ và tên khi KHÔNG tick ẩn danh — nhất quán với mô tả trên form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-9fdf90ad5585072e8589",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 157,
+              "column": 7
+            },
+            {
+              "title": "PUB-02.4 @devtools [P1 · Negative · Security] Bỏ qua validate phía client — gửi request thiếu field bắt buộc",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-16c8d354ec9441c89e50",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 192,
+              "column": 7
+            },
+            {
+              "title": "PUB-02.7 [P2 · Positive · UI] Form hiển thị đúng trên mobile",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-94995c67ae0ad0795725",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 302,
+              "column": 7
+            },
+            {
+              "title": "PUB-02.9 [P1 · Negative · Functional] Số điện thoại sai định dạng: \"abc\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-f5f43aa1c4a38b959df8",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 354,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.9 [P1 · Negative · Functional] Số điện thoại sai định dạng: \"12\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-2a8ecf45c5d8f4e19dd6",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 354,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.9 [P1 · Negative · Functional] Số điện thoại sai định dạng: \"0987654321098765\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-7e505f7d385653a4ea15",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 354,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.9 [P1 · Negative · Functional] Số điện thoại sai định dạng: \"097-123-4567\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-313442dbc8fb2d87a2ee",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 354,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.9 [P1 · Negative · Functional] Số điện thoại sai định dạng: \"<script>alert(1)</script>\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-7487d1d1e7e714d69835",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 354,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.10 [P1 · Negative · Functional] Email sai định dạng: \"abc\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-4826b66bc85663727fcf",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 384,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.10 [P1 · Negative · Functional] Email sai định dạng: \"a@\"",
+              "ok": true,
+              "tags": [
+                "\""
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-74fc658c8027e735d647",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 384,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.10 [P1 · Negative · Functional] Email sai định dạng: \"@b.com\"",
+              "ok": true,
+              "tags": [
+                "b.com\""
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-19d884093b00133dde4b",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 384,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.10 [P1 · Negative · Functional] Email sai định dạng: \"a b@c.com\"",
+              "ok": true,
+              "tags": [
+                "c.com\""
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-44cec2fd1a8c6e661a7e",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 384,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.10 [P1 · Negative · Functional] Email sai định dạng: \"a@b\"",
+              "ok": true,
+              "tags": [
+                "b\""
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-5646a42555c0c867b8f1",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 384,
+              "column": 9
+            },
+            {
+              "title": "PUB-02.10 [P1 · Negative · Functional] Email sai định dạng: \"xxxxxxxxxxxx…(306 ký tự)\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "350fc383f78234794dde-b35ddf0b5173f9b368f9",
+              "file": "tests/pub-02-form.spec.ts",
+              "line": 384,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests\\pub-03-captcha.spec.ts",
+      "file": "tests/pub-03-captcha.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PUB-03 CAPTCHA backend",
+          "file": "tests/pub-03-captcha.spec.ts",
+          "line": 36,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-03.1 [P1 · Positive · Functional] CAPTCHA đổi mã khi bấm \"Đổi mã\"",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a86b93189a20f46c647c-36833c0f070b7857c221",
+              "file": "tests/pub-03-captcha.spec.ts",
+              "line": 37,
+              "column": 7
+            },
+            {
+              "title": "PUB-03.2 [P0 · Negative · Security] Nhập sai CAPTCHA → chặn, không tạo hồ sơ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a86b93189a20f46c647c-13b0a278724401a51762",
+              "file": "tests/pub-03-captcha.spec.ts",
+              "line": 59,
+              "column": 7
+            },
+            {
+              "title": "PUB-03.4 @devtools [P0 · Negative · Security] Bỏ hẳn tham số CAPTCHA khỏi request",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "a86b93189a20f46c647c-e6a2356bb36029be867f",
+              "file": "tests/pub-03-captcha.spec.ts",
+              "line": 120,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests\\pub-04-upload.spec.ts",
+      "file": "tests/pub-04-upload.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PUB-04 Upload tệp kèm kiến nghị",
+          "file": "tests/pub-04-upload.spec.ts",
+          "line": 58,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-04.2 [P0 · Negative · Security] Whitelist loại file — .exe bị chặn",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-b632aa12a216a978661b",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "PUB-04.3 @devtools [P0 · Negative · Security] Đuôi kép / đổi đuôi để lách whitelist",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-36d713e9596717b316d9",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 115,
+              "column": 7
+            },
+            {
+              "title": "PUB-04.4 @devtools [P0 · Negative · Security] File SVG/HTML chứa script",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-13014ceb9c0f43b0d6ce",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 144,
+              "column": 7
+            },
+            {
+              "title": "PUB-04.5 @devtools [P1 · Negative · Functional] Vượt tổng dung lượng tối đa 20MB",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-ef52a8dbad05e620ca2a",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 188,
+              "column": 7
+            },
+            {
+              "title": "PUB-04.7 [P1 · Positive · Functional] Admin xem được file người dân gửi",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-566dabe4ca991f0b914e",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 256,
+              "column": 7
+            },
+            {
+              "title": "PUB-04.8 [P2 · Edge · Functional] File 0 byte",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-13b908664aa2aaae145e",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 279,
+              "column": 7
+            },
+            {
+              "title": "PUB-04.10 @devtools [P0 · Negative · Security] Path traversal trong tên file",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d6a0e828f6891d53af08-669e3a3a7a07cfce0275",
+              "file": "tests/pub-04-upload.spec.ts",
+              "line": 326,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests\\pub-05-tracking.spec.ts",
+      "file": "tests/pub-05-tracking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PUB-05 Cấp mã tra cứu",
+          "file": "tests/pub-05-tracking.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-05.3 [P1 · Positive · Functional] Tra cứu bằng mã hồ sơ và mã tra cứu đều ra đúng hồ sơ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "922141079cab1f7ca8da-540de826f34f60711d62",
+              "file": "tests/pub-05-tracking.spec.ts",
+              "line": 70,
+              "column": 7
+            },
+            {
+              "title": "PUB-05.3b [P2 · Positive · UI] Ghi nhận: tính năng \"phục hồi mã tra cứu\" (HS-03) có trên UI hay không",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "922141079cab1f7ca8da-9c4eab9c8ba44abd2490",
+              "file": "tests/pub-05-tracking.spec.ts",
+              "line": 100,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "tests\\pub-06-lookup.spec.ts",
+      "file": "tests/pub-06-lookup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "PUB-06 Tra cứu theo mã",
+          "file": "tests/pub-06-lookup.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PUB-06.1 [P0 · Positive · Functional] Tra cứu đúng mã → hiển thị đúng trạng thái thật",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-ff29a135e4fc5141e2d3",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 21,
+              "column": 7
+            },
+            {
+              "title": "PUB-06.2 [P2 · Negative · Functional] Tra cứu mã sai định dạng / không tồn tại: mã đúng định dạng nhưng không tồn tại",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-45d7d9956a705bd49cc4",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 76,
+              "column": 9
+            },
+            {
+              "title": "PUB-06.2 [P2 · Negative · Functional] Tra cứu mã sai định dạng / không tồn tại: chuỗi ngắn vô nghĩa",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-7a1791079eab91f7bbd2",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 76,
+              "column": 9
+            },
+            {
+              "title": "PUB-06.2 [P2 · Negative · Functional] Tra cứu mã sai định dạng / không tồn tại: chỉ khoảng trắng",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-429f4956dea1536f8758",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 76,
+              "column": 9
+            },
+            {
+              "title": "PUB-06.2 [P2 · Negative · Functional] Tra cứu mã sai định dạng / không tồn tại: chuỗi 500 ký tự",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-955f45e5d8fd7918ecf5",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 76,
+              "column": 9
+            },
+            {
+              "title": "PUB-06.2 [P2 · Negative · Functional] Tra cứu mã sai định dạng / không tồn tại: chuỗi kiểu SQL injection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-a0092625881f8c81e77f",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 76,
+              "column": 9
+            },
+            {
+              "title": "PUB-06.3 [P0 · Positive · Security] Hồ sơ ẩn danh tra cứu không lộ thông tin cá nhân",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-a0cd9f37ad0ef3d7a510",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 95,
+              "column": 7
+            },
+            {
+              "title": "PUB-06.4 [P0 · Positive · Functional] Kết quả chỉ hiện sau khi HĐND duyệt (câu hỏi #7)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-69c832d0245631718115",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 119,
+              "column": 7
+            },
+            {
+              "title": "PUB-06.5 [P0 · Positive · Functional] Tải được tệp công khai của kết quả",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-3788f53456e6d3b75b9f",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "PUB-06.6 @devtools [P0 · Negative · Security] Tệp KHÔNG công khai không tải được từ ngoài",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-962416a8fc9772f7df5d",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 165,
+              "column": 7
+            },
+            {
+              "title": "PUB-06.7 [P1 · Positive · Data] Tiến trình công khai khớp lịch sử nội bộ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "pub",
+                  "projectName": "pub",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "7b7a62c796a0eb723388-3dabc33035180fb91b98",
+              "file": "tests/pub-06-lookup.spec.ts",
+              "line": 211,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-08-07T05:16:43.821Z",
+    "duration": 124.34799999999996,
+    "expected": 0,
+    "skipped": 57,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

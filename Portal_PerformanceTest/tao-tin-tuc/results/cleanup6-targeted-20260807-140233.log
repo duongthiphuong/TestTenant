@@ -1,0 +1,113 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:/Users/qctec/Downloads/Portal_PerformanceTest/tao-tin-tuc/script/cleanup-news.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 8 max VUs, 15m30s max duration (incl. graceful stop):
+              * all_tenants_at_once: 1 iterations for each of 8 VUs (maxDuration: 15m0s, exec: cleanupFlow, gracefulStop: 30s)
+
+
+running (00m01.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m01.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m02.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m02.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m03.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m03.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m04.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m04.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m05.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m05.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m06.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m06.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m07.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m07.0s/15m0s  0/8 iters, 1 per VU
+
+running (00m08.0s), 8/8 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 8 VUs  00m08.0s/15m0s  0/8 iters, 1 per VU
+time="2026-08-07T14:02:41+07:00" level=info msg="[mntohieu] Da xoa vinh vien contentItemId=4z9pe7nr2kwpyvhds4csbknqdg" source=console
+time="2026-08-07T14:02:41+07:00" level=error msg="[ththcsquyhoa] KHONG CO QUYEN xoa contentItemId=4639dd6f7ba0s1evxf03peb6da (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:41+07:00" level=info msg="[mnvusonph1] Da xoa vinh vien contentItemId=42sdeqkkzgfqrwbc2eewwfp655" source=console
+time="2026-08-07T14:02:41+07:00" level=info msg="[thquockhanh] Da xoa vinh vien contentItemId=493tvtxz1927rr2dk8fh9t0xdq" source=console
+time="2026-08-07T14:02:41+07:00" level=error msg="[ththienthuat] KHONG CO QUYEN xoa contentItemId=4ywwk4evxe8vh3nppmmshzk15x (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:41+07:00" level=info msg="[ththcshoangvanthuph6] Da xoa vinh vien contentItemId=4ez3w1smj4mtk5gykrzk3g14x4" source=console
+time="2026-08-07T14:02:41+07:00" level=info msg="[ththcsnamlaph1] Da xoa vinh vien contentItemId=435zeqqaersz9v08j0axx1s142" source=console
+time="2026-08-07T14:02:41+07:00" level=error msg="[ththcshongthai] KHONG CO QUYEN xoa contentItemId=40jdtwq3tbbc0z2cx9hqxr3rmy (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:42+07:00" level=info msg="[mntohieu] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m09.0s), 7/8 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [  12% ] 8 VUs  00m09.0s/15m0s  1/8 iters, 1 per VU
+time="2026-08-07T14:02:42+07:00" level=error msg="[ththcsquyhoa] KHONG CO QUYEN xoa contentItemId=4nnzgkppz94gd02595c9gkxhc3 (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:42+07:00" level=error msg="[ththcsquyhoa] KHONG CO QUYEN xoa contentItemId=44vgmdnh41jg3xrevp0hy71fxb (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:42+07:00" level=error msg="[ththienthuat] KHONG CO QUYEN xoa contentItemId=4dhr44148f8apz9sppwbt1pewg (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[ththcshoangvanthuph6] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[thquockhanh] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:02:43+07:00" level=error msg="[ththcshongthai] KHONG CO QUYEN xoa contentItemId=4jv0b6dxaakme5n6a5etq2xpnw (302 -> /Error/403) — bo qua tin nay" source=console
+
+running (00m10.0s), 5/8 VUs, 3 complete and 0 interrupted iterations
+all_tenants_at_once   [  38% ] 8 VUs  00m10.0s/15m0s  3/8 iters, 1 per VU
+time="2026-08-07T14:02:43+07:00" level=info msg="[mnvusonph1] Da xoa vinh vien contentItemId=4rd8qy93krtafvma497phk17n1" source=console
+time="2026-08-07T14:02:43+07:00" level=error msg="[ththcsquyhoa] KHONG CO QUYEN xoa contentItemId=4x85sgqe78ws7zy1vk21h815d6 (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[ththcsnamlaph1] Da xoa vinh vien contentItemId=4hz9sgn0hchebtke6jt7bph150" source=console
+time="2026-08-07T14:02:43+07:00" level=error msg="[ththienthuat] KHONG CO QUYEN xoa contentItemId=4bp2bjxwz7smhsgkybaq3x61nk (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[mnvusonph1] Hoan tat cleanup — da xoa 2 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[ththcsquyhoa] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\", 4 tin khong co quyen xoa (403): 4639dd6f7ba0s1evxf03peb6da,4nnzgkppz94gd02595c9gkxhc3,44vgmdnh41jg3xrevp0hy71fxb,4x85sgqe78ws7zy1vk21h815d6" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[ththcsnamlaph1] Hoan tat cleanup — da xoa 2 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:02:43+07:00" level=error msg="[ththienthuat] KHONG CO QUYEN xoa contentItemId=4g87s0j3s3j473aehq7sr578wr (302 -> /Error/403) — bo qua tin nay" source=console
+time="2026-08-07T14:02:43+07:00" level=info msg="[ththcshongthai] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\", 2 tin khong co quyen xoa (403): 40jdtwq3tbbc0z2cx9hqxr3rmy,4jv0b6dxaakme5n6a5etq2xpnw" source=console
+
+running (00m11.0s), 1/8 VUs, 7 complete and 0 interrupted iterations
+all_tenants_at_once   [  88% ] 8 VUs  00m11.0s/15m0s  7/8 iters, 1 per VU
+time="2026-08-07T14:02:44+07:00" level=info msg="[ththienthuat] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\", 4 tin khong co quyen xoa (403): 4ywwk4evxe8vh3nppmmshzk15x,4dhr44148f8apz9sppwbt1pewg,4bp2bjxwz7smhsgkybaq3x61nk,4g87s0j3s3j473aehq7sr578wr" source=console
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 33     2.949741/s
+    checks_succeeded...: 69.69% 23 out of 33
+    checks_failed......: 30.30% 10 out of 33
+
+    ✓ Redirect toi trang login cua identity server
+    ✓ Dang nhap SSO thanh cong (khong con o trang Login)
+    ✗ Delete -> xoa vinh vien thanh cong (302, khong phai 403)
+      ↳  41% — ✓ 7 / ✗ 10
+
+    HTTP
+    http_req_duration..............: avg=732.94ms min=30.76ms med=387.98ms max=2.96s  p(90)=2.3s   p(95)=2.59s 
+      { expected_response:true }...: avg=732.94ms min=30.76ms med=387.98ms max=2.96s  p(90)=2.3s   p(95)=2.59s 
+    http_req_failed................: 0.00%  0 out of 106
+    http_reqs......................: 106    9.474925/s
+
+    EXECUTION
+    iteration_duration.............: avg=10.34s   min=8.96s   med=10.61s   max=11.18s p(90)=10.94s p(95)=11.06s
+    iterations.....................: 8      0.715089/s
+    vus............................: 1      min=1        max=8
+    vus_max........................: 8      min=8        max=8
+
+    NETWORK
+    data_received..................: 5.7 MB 508 kB/s
+    data_sent......................: 406 kB 36 kB/s
+
+
+
+
+running (00m11.2s), 0/8 VUs, 8 complete and 0 interrupted iterations
+all_tenants_at_once ✓ [ 100% ] 8 VUs  00m11.2s/15m0s  8/8 iters, 1 per VU

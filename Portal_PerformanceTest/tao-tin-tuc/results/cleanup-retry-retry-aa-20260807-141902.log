@@ -1,0 +1,147 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:/Users/qctec/Downloads/Portal_PerformanceTest/tao-tin-tuc/script/cleanup-news.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 20m30s max duration (incl. graceful stop):
+              * all_tenants_at_once: 1 iterations for each of 30 VUs (maxDuration: 20m0s, exec: cleanupFlow, gracefulStop: 30s)
+
+time="2026-08-07T14:19:02+07:00" level=error msg="[dtntchilang] Khong redirect toi identity server nhu ky vong — status: 200, url: https://dtntchilang.langson.edu.vn/Login" source=console
+
+running (00m01.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m01.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m02.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m02.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m03.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m03.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m04.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m04.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m05.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m05.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m06.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m06.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m07.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m07.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m08.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m08.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m09.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m09.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m10.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m10.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m11.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m11.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m12.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m12.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m13.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m13.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m14.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m14.0s/20m0s  01/30 iters, 1 per VU
+
+running (00m15.0s), 29/30 VUs, 1 complete and 0 interrupted iterations
+all_tenants_at_once   [   3% ] 30 VUs  00m15.0s/20m0s  01/30 iters, 1 per VU
+time="2026-08-07T14:19:18+07:00" level=info msg="[mnmaisao] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:18+07:00" level=info msg="[mnnhattienhl] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m16.0s), 27/30 VUs, 3 complete and 0 interrupted iterations
+all_tenants_at_once   [  10% ] 30 VUs  00m16.0s/20m0s  03/30 iters, 1 per VU
+time="2026-08-07T14:19:18+07:00" level=info msg="[mndongbanh] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:18+07:00" level=info msg="[mnchienthang] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:19+07:00" level=info msg="[mn2thientan] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m17.0s), 24/30 VUs, 6 complete and 0 interrupted iterations
+all_tenants_at_once   [  20% ] 30 VUs  00m17.0s/20m0s  06/30 iters, 1 per VU
+time="2026-08-07T14:19:19+07:00" level=info msg="[mnsonca] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:19+07:00" level=info msg="[mnquanson] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:20+07:00" level=info msg="[mnhuukien] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:20+07:00" level=info msg="[mnbangmac] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:20+07:00" level=info msg="[mnminhtien] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:20+07:00" level=info msg="[mndongtien] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m18.0s), 18/30 VUs, 12 complete and 0 interrupted iterations
+all_tenants_at_once   [  40% ] 30 VUs  00m18.0s/20m0s  12/30 iters, 1 per VU
+time="2026-08-07T14:19:20+07:00" level=info msg="[mn1thientan] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:20+07:00" level=info msg="[mn2vannham] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:21+07:00" level=info msg="[mnbacthuy] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:21+07:00" level=info msg="[mncaikinh] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:21+07:00" level=info msg="[mnquyetthang] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:21+07:00" level=info msg="[mnhuulien] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m19.0s), 12/30 VUs, 18 complete and 0 interrupted iterations
+all_tenants_at_once   [  60% ] 30 VUs  00m19.0s/20m0s  18/30 iters, 1 per VU
+time="2026-08-07T14:19:21+07:00" level=info msg="[mn1vannham] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m20.0s), 11/30 VUs, 19 complete and 0 interrupted iterations
+all_tenants_at_once   [  63% ] 30 VUs  00m20.0s/20m0s  19/30 iters, 1 per VU
+time="2026-08-07T14:19:22+07:00" level=info msg="[mndongdangph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mncaoloccl] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnquanglac] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnmaipha] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mn195] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnhopthanh] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mncaolocph2] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnhoahongtt] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m21.0s), 03/30 VUs, 27 complete and 0 interrupted iterations
+all_tenants_at_once   [  90% ] 30 VUs  00m21.0s/20m0s  27/30 iters, 1 per VU
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnbangmacph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnhoacu] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:19:23+07:00" level=info msg="[mnhoangvanthu] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 59     2.76467/s
+    checks_succeeded...: 98.30% 58 out of 59
+    checks_failed......: 1.69%  1 out of 59
+
+    ✗ Redirect toi trang login cua identity server
+      ↳  96% — ✓ 29 / ✗ 1
+    ✓ Dang nhap SSO thanh cong (khong con o trang Login)
+
+    HTTP
+    http_req_duration..............: avg=2.04s  min=30.67ms  med=1.02s  max=14.84s p(90)=4.93s  p(95)=6.25s 
+      { expected_response:true }...: avg=2.04s  min=30.67ms  med=1.02s  max=14.84s p(90)=4.93s  p(95)=6.25s 
+    http_req_failed................: 0.00%  0 out of 263
+    http_reqs......................: 263    12.323867/s
+
+    EXECUTION
+    iteration_duration.............: avg=18.19s min=219.24ms med=18.66s max=21.34s p(90)=20.92s p(95)=21.03s
+    iterations.....................: 30     1.405764/s
+    vus............................: 3      min=3        max=29
+    vus_max........................: 30     min=30       max=30
+
+    NETWORK
+    data_received..................: 6.3 MB 294 kB/s
+    data_sent......................: 1.1 MB 49 kB/s
+
+
+
+
+running (00m21.3s), 00/30 VUs, 30 complete and 0 interrupted iterations
+all_tenants_at_once ✓ [ 100% ] 30 VUs  00m21.3s/20m0s  30/30 iters, 1 per VU

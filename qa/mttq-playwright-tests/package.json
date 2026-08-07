@@ -1,0 +1,20 @@
+{
+  "name": "mttq-caobang-playwright-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Script tự động cho CASE-LIST-v2.md — MTTQ Cao Bằng \"Lắng nghe dân nói\" (phân hệ PUB, 54 case)",
+  "scripts": {
+    "gen-files": "node tests/gen-files.js",
+    "seed": "playwright test --project=seed",
+    "test": "playwright test --project=pub",
+    "test:pub01": "playwright test --project=pub tests/pub-01-dashboard.spec.ts",
+    "test:readonly": "playwright test --project=pub --grep-invert \"@creates|@flood\"",
+    "list": "playwright test --project=pub --list",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.1.2",
+    "typescript": "^5.9.3"
+  }
+}

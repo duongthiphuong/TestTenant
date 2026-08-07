@@ -1,0 +1,355 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: C:/Users/qctec/Downloads/Portal_PerformanceTest/tao-tin-tuc/script/cleanup-news.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 20m30s max duration (incl. graceful stop):
+              * all_tenants_at_once: 1 iterations for each of 100 VUs (maxDuration: 20m0s, exec: cleanupFlow, gracefulStop: 30s)
+
+
+running (00m01.0s), 100/100 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 100 VUs  00m01.0s/20m0s  000/100 iters, 1 per VU
+
+running (00m02.0s), 100/100 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 100 VUs  00m02.0s/20m0s  000/100 iters, 1 per VU
+
+running (00m03.0s), 100/100 VUs, 0 complete and 0 interrupted iterations
+all_tenants_at_once   [   0% ] 100 VUs  00m03.0s/20m0s  000/100 iters, 1 per VU
+time="2026-08-07T14:12:07+07:00" level=info msg="[ththcshoangvanthuph6] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:08+07:00" level=info msg="[ththcsnamlaph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m04.0s), 098/100 VUs, 2 complete and 0 interrupted iterations
+all_tenants_at_once   [   2% ] 100 VUs  00m04.0s/20m0s  002/100 iters, 1 per VU
+
+running (00m05.0s), 098/100 VUs, 2 complete and 0 interrupted iterations
+all_tenants_at_once   [   2% ] 100 VUs  00m05.0s/20m0s  002/100 iters, 1 per VU
+
+running (00m06.0s), 098/100 VUs, 2 complete and 0 interrupted iterations
+all_tenants_at_once   [   2% ] 100 VUs  00m06.0s/20m0s  002/100 iters, 1 per VU
+time="2026-08-07T14:12:10+07:00" level=info msg="[mnxuanlongkk] Da xoa vinh vien contentItemId=4nsde2w2g3zsfr03qgf835p7ca" source=console
+time="2026-08-07T14:12:10+07:00" level=info msg="[ththcsxuanlong] Da xoa vinh vien contentItemId=4bcxtmeqsnsnmrk9yg3yq7wzx3" source=console
+time="2026-08-07T14:12:11+07:00" level=info msg="[ththcslungvai] Da xoa vinh vien contentItemId=4zhs47h1vj25d58ey8s0h624xd" source=console
+time="2026-08-07T14:12:11+07:00" level=info msg="[ththcsbacla] Da xoa vinh vien contentItemId=4fhz5qjrjbc7c5vmtvackkkznq" source=console
+
+running (00m07.0s), 098/100 VUs, 2 complete and 0 interrupted iterations
+all_tenants_at_once   [   2% ] 100 VUs  00m07.0s/20m0s  002/100 iters, 1 per VU
+time="2026-08-07T14:12:11+07:00" level=info msg="[thcsbacviet] Da xoa vinh vien contentItemId=4bfjtgfrs0xjx1fhn07542mzna" source=console
+time="2026-08-07T14:12:11+07:00" level=info msg="[mnxuanlongkk] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:12+07:00" level=info msg="[ththcslungvai] Da xoa vinh vien contentItemId=436kb79dmt1z9wtvk3ga09vaww" source=console
+time="2026-08-07T14:12:12+07:00" level=info msg="[ththcsxuanlong] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:12+07:00" level=error msg="[ththcsthuyhungph3] Dang nhap identity server that bai — status: 200, url: https://auth.qchub.vn/Account/Login?tenant=ththcs_thuyhungph3&prefix=1&ReturnUrl=%2Fththcs_thuyhungph3%2Fconnect%2Fauthorize%3Fclient_id%3Dportal-client-ththcs_thuyhungph3%26redirect_uri%3Dhttps%253A%252F%252Fththcsthuyhungph3.langson.edu.vn%252Fsignin-oidc%26response_type%3Dcode%2520id_token%26scope%3Dopenid%2520profile%2520address%2520auth_server_api%2520email%2520phone%2520roles%26response_mode%3Dform_post%26nonce%3D639216835256144044.YjMxYmQ4MmMtY2EyOS00MTA4LTk4NDAtNWUwYzM3Y2U0ZWM1MDZmZTVhNjUtNzQyNy00N2RkLTkzNTItNzFiOWM4OTBmZmIw%26state%3DCfDJ8IWc723jTWVMj0LwQ7TA8DfUoMmPZUPQ1r031f6UHVk9TQNN-D4fL4u2vEvFRopIyVSqmxbboVG4WL8CEgTDfiSnnlEX_WGwBTW8SGlAze6jab-fjt4g92-m1_PIkbU6ln8ewB01qhSepiqpNab2WDxG_EVYP7dK1apcxSlXwoPE_C7--GtApOkYihFLQDV1_zzvP2muwPC2AjKgDKQmwSepcwzYIl6Hcvn9bEfhAYf9YLsKZVi57xlG6KT1eLulOaCfh7vLiqqcwdCJH9YIriN-TQCkiUxic6ZlMuNCq5rUTRLl92SK2XYZ3sSUrByd_nJsNaGhnTP9uHvBYgN0PUxOEnw58kq1GUL8rB56uB-ihNAsw1gICLNDowU5ESLrfakJjt7oaOfdTu2prj0EKo9tLcAZBSJPRr07bWAz3v3FkoDS4bRWMah06X-LOUjbrvH7E2dDowCeZ28Os7r09G4%26x-client-SKU%3DID_NET8_0%26x-client-ver%3D8.12.0.0" source=console
+time="2026-08-07T14:12:12+07:00" level=info msg="[ththcsbacla] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:12+07:00" level=info msg="[mnnaduong] Da xoa vinh vien contentItemId=4h44vvm1rc57e55kdfra9k5snd" source=console
+
+running (00m08.0s), 094/100 VUs, 6 complete and 0 interrupted iterations
+all_tenants_at_once   [   6% ] 100 VUs  00m08.0s/20m0s  006/100 iters, 1 per VU
+time="2026-08-07T14:12:12+07:00" level=info msg="[ththcslungvai] Hoan tat cleanup — da xoa 2 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:12+07:00" level=info msg="[thcsbacviet] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:12+07:00" level=info msg="[mnnasam] Da xoa vinh vien contentItemId=4z3mcfxfgjsb4vb9jamv8rfsxz" source=console
+time="2026-08-07T14:12:13+07:00" level=info msg="[mnnaduong] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:13+07:00" level=info msg="[mnhuukhanh] Da xoa vinh vien contentItemId=4cm6fh9hppjhxs693jkb6k3cm3" source=console
+
+running (00m09.0s), 091/100 VUs, 9 complete and 0 interrupted iterations
+all_tenants_at_once   [   9% ] 100 VUs  00m09.0s/20m0s  009/100 iters, 1 per VU
+time="2026-08-07T14:12:13+07:00" level=info msg="[mnnasam] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:14+07:00" level=info msg="[mnhuukhanh] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:14+07:00" level=info msg="[mnthanglong] Da xoa vinh vien contentItemId=42pfq7pxbbkzgy17pbe633r2w1" source=console
+
+running (00m10.0s), 089/100 VUs, 11 complete and 0 interrupted iterations
+all_tenants_at_once   [  11% ] 100 VUs  00m10.0s/20m0s  011/100 iters, 1 per VU
+time="2026-08-07T14:12:14+07:00" level=info msg="[mnhoangvanthuph2] Da xoa vinh vien contentItemId=4yrzcvf58cxsz2yh2a3x4m8v5k" source=console
+time="2026-08-07T14:12:15+07:00" level=info msg="[ththcshoangvanthuph3] Da xoa vinh vien contentItemId=4kysyvqjkj9511yhtz127tdsdr" source=console
+time="2026-08-07T14:12:15+07:00" level=info msg="[mnthanglong] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m11.0s), 088/100 VUs, 12 complete and 0 interrupted iterations
+all_tenants_at_once   [  12% ] 100 VUs  00m11.0s/20m0s  012/100 iters, 1 per VU
+time="2026-08-07T14:12:15+07:00" level=info msg="[mnhoangvanthuph2] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:15+07:00" level=info msg="[ththcsthuyhung] Da xoa vinh vien contentItemId=44p0pfdjgqzd0ymd46ghpmt2mv" source=console
+time="2026-08-07T14:12:16+07:00" level=info msg="[ththcshoangvanthuph3] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:16+07:00" level=info msg="[ththcsgiamien] Da xoa vinh vien contentItemId=48fx8m19fhf8z42sgprxmses4p" source=console
+
+running (00m12.0s), 086/100 VUs, 14 complete and 0 interrupted iterations
+all_tenants_at_once   [  14% ] 100 VUs  00m12.0s/20m0s  014/100 iters, 1 per VU
+time="2026-08-07T14:12:16+07:00" level=info msg="[ththcsthuyhung] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:16+07:00" level=info msg="[thcskhanhxuan] Da xoa vinh vien contentItemId=4yzvt1t535yae5y1gzgjace4n4" source=console
+time="2026-08-07T14:12:16+07:00" level=info msg="[ththanhhoa] Da xoa vinh vien contentItemId=4t14zr7yj06c6x2r0y7s46eemc" source=console
+time="2026-08-07T14:12:17+07:00" level=info msg="[ththcsgiamien] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m13.0s), 084/100 VUs, 16 complete and 0 interrupted iterations
+all_tenants_at_once   [  16% ] 100 VUs  00m13.0s/20m0s  016/100 iters, 1 per VU
+time="2026-08-07T14:12:17+07:00" level=info msg="[thcstanthanhtd] Da xoa vinh vien contentItemId=4km9e99ywjhgn6xrchkgycybwk" source=console
+time="2026-08-07T14:12:17+07:00" level=info msg="[thcskhanhxuan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:18+07:00" level=info msg="[ththanhhoa] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:18+07:00" level=info msg="[mnhoangvanthuph1] Da xoa vinh vien contentItemId=4mtyw78g36q7s009qcgk4ywncf" source=console
+
+running (00m14.0s), 082/100 VUs, 18 complete and 0 interrupted iterations
+all_tenants_at_once   [  18% ] 100 VUs  00m14.0s/20m0s  018/100 iters, 1 per VU
+time="2026-08-07T14:12:18+07:00" level=info msg="[mnthuyhung] Da xoa vinh vien contentItemId=4499cteg6bjg6s4mnx1hvtpqnw" source=console
+time="2026-08-07T14:12:18+07:00" level=info msg="[thcstanthanhtd] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:18+07:00" level=info msg="[mndongquan] Da xoa vinh vien contentItemId=4wfvpt4yxk618taa3phg3azfd4" source=console
+time="2026-08-07T14:12:19+07:00" level=info msg="[mnhoangvanthuph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:19+07:00" level=info msg="[ththcsgiamienph1] Da xoa vinh vien contentItemId=4n52q6d8m7hs8vys8pg9k2jwmb" source=console
+
+running (00m15.0s), 080/100 VUs, 20 complete and 0 interrupted iterations
+all_tenants_at_once   [  20% ] 100 VUs  00m15.0s/20m0s  020/100 iters, 1 per VU
+time="2026-08-07T14:12:19+07:00" level=info msg="[mnthuyhung] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:20+07:00" level=info msg="[thcshoangviet] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:20+07:00" level=info msg="[mndongquan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:20+07:00" level=info msg="[ththcsgiamienph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:20+07:00" level=info msg="[thnasamph1] Da xoa vinh vien contentItemId=4mx0cnjf0vxmv6mt6vzg7n005h" source=console
+
+running (00m16.0s), 076/100 VUs, 24 complete and 0 interrupted iterations
+all_tenants_at_once   [  24% ] 100 VUs  00m16.0s/20m0s  024/100 iters, 1 per VU
+time="2026-08-07T14:12:20+07:00" level=info msg="[thtandoan] Da xoa vinh vien contentItemId=4ms1yktr1n4va3ptm9tgxv1wx0" source=console
+time="2026-08-07T14:12:21+07:00" level=info msg="[ththcshoangvanthuph2] Da xoa vinh vien contentItemId=4cjag6q1rert7x4v29banrrdmk" source=console
+time="2026-08-07T14:12:21+07:00" level=info msg="[thnasamph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:21+07:00" level=info msg="[mndonggiap] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m17.0s), 074/100 VUs, 26 complete and 0 interrupted iterations
+all_tenants_at_once   [  26% ] 100 VUs  00m17.0s/20m0s  026/100 iters, 1 per VU
+time="2026-08-07T14:12:21+07:00" level=info msg="[thtudoan] Da xoa vinh vien contentItemId=4gjayk91nkvv84wny7226hq2xr" source=console
+time="2026-08-07T14:12:21+07:00" level=info msg="[ththcstrangcac] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:21+07:00" level=info msg="[thtandoan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:21+07:00" level=info msg="[ththcshoangvanthuph2] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:22+07:00" level=info msg="[thtudoan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m18.0s), 070/100 VUs, 30 complete and 0 interrupted iterations
+all_tenants_at_once   [  30% ] 100 VUs  00m18.0s/20m0s  030/100 iters, 1 per VU
+time="2026-08-07T14:12:22+07:00" level=info msg="[mntudoan2] Da xoa vinh vien contentItemId=4rrbe283v7kd563yb0w70rs5d0" source=console
+time="2026-08-07T14:12:23+07:00" level=info msg="[thcsdongquan] Da xoa vinh vien contentItemId=4zgvjtkxbcwpkrq0zakx8gg1my" source=console
+time="2026-08-07T14:12:23+07:00" level=info msg="[thcsnaduong] Da xoa vinh vien contentItemId=4f744y1z5wpp50qq9w1ccm5pmn" source=console
+time="2026-08-07T14:12:23+07:00" level=info msg="[mntudoan2] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m19.0s), 069/100 VUs, 31 complete and 0 interrupted iterations
+all_tenants_at_once   [  31% ] 100 VUs  00m19.0s/20m0s  031/100 iters, 1 per VU
+time="2026-08-07T14:12:23+07:00" level=info msg="[thmonaduong] Da xoa vinh vien contentItemId=40n9babf66ybp7h3bk6gg8m54v" source=console
+time="2026-08-07T14:12:23+07:00" level=info msg="[mntrungkhanh] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:24+07:00" level=info msg="[ththcslungvaiph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:24+07:00" level=info msg="[thcsdongquan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:24+07:00" level=info msg="[thcsnaduong] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m20.0s), 065/100 VUs, 35 complete and 0 interrupted iterations
+all_tenants_at_once   [  35% ] 100 VUs  00m20.0s/20m0s  035/100 iters, 1 per VU
+time="2026-08-07T14:12:24+07:00" level=info msg="[thmonaduong] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:24+07:00" level=info msg="[mn19thang10ph1] Da xoa vinh vien contentItemId=4v1dfcma1yyyayseatq379974h" source=console
+
+running (00m21.0s), 064/100 VUs, 36 complete and 0 interrupted iterations
+all_tenants_at_once   [  36% ] 100 VUs  00m21.0s/20m0s  036/100 iters, 1 per VU
+time="2026-08-07T14:12:25+07:00" level=info msg="[mnhoangvanthuhvt] Da xoa vinh vien contentItemId=4zhhej2k13vvn3yp3jwx6kczw9" source=console
+time="2026-08-07T14:12:25+07:00" level=info msg="[mn19thang10ph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:26+07:00" level=info msg="[mnkhanhkhe] Da xoa vinh vien contentItemId=41wttq9z8gpnv31zvw10m3r4cq" source=console
+
+running (00m22.0s), 063/100 VUs, 37 complete and 0 interrupted iterations
+all_tenants_at_once   [  37% ] 100 VUs  00m22.0s/20m0s  037/100 iters, 1 per VU
+time="2026-08-07T14:12:26+07:00" level=info msg="[mnhoangvanthuhvt] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:26+07:00" level=info msg="[mnhoihoan] Da xoa vinh vien contentItemId=4pbv3smgaycms7sr0vtzfc52xh" source=console
+time="2026-08-07T14:12:27+07:00" level=info msg="[thtanthanhhvt] Da xoa vinh vien contentItemId=4gw9t2t02eg91ydy3bx0xptr4b" source=console
+time="2026-08-07T14:12:27+07:00" level=info msg="[mnnaduongph1] Da xoa vinh vien contentItemId=49mh6wgy7pqkardm9kpmp2ss4h" source=console
+time="2026-08-07T14:12:27+07:00" level=info msg="[mnkhanhkhe] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m23.0s), 061/100 VUs, 39 complete and 0 interrupted iterations
+all_tenants_at_once   [  39% ] 100 VUs  00m23.0s/20m0s  039/100 iters, 1 per VU
+time="2026-08-07T14:12:27+07:00" level=info msg="[mnhoihoan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:27+07:00" level=info msg="[thdongquan] Da xoa vinh vien contentItemId=4j532803pmsdy4eegz2zjbwpwb" source=console
+time="2026-08-07T14:12:28+07:00" level=info msg="[thtanthanhhvt] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:28+07:00" level=info msg="[ththcshoangvanthuph1] Da xoa vinh vien contentItemId=44akzve9jnvvbsf3bv80fd2dxf" source=console
+
+running (00m24.0s), 059/100 VUs, 41 complete and 0 interrupted iterations
+all_tenants_at_once   [  41% ] 100 VUs  00m24.0s/20m0s  041/100 iters, 1 per VU
+time="2026-08-07T14:12:28+07:00" level=info msg="[mnnaduongph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:28+07:00" level=info msg="[thdongquan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:29+07:00" level=info msg="[mntanthanh] Da xoa vinh vien contentItemId=47bed93fak9wc4zmp5jvzxg0cy" source=console
+
+running (00m25.0s), 057/100 VUs, 43 complete and 0 interrupted iterations
+all_tenants_at_once   [  43% ] 100 VUs  00m25.0s/20m0s  043/100 iters, 1 per VU
+time="2026-08-07T14:12:29+07:00" level=info msg="[ththcshoangvanthuph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:29+07:00" level=info msg="[ththcsnamla] Da xoa vinh vien contentItemId=4cnz599xrxzryr65f94hsfznc2" source=console
+time="2026-08-07T14:12:29+07:00" level=info msg="[ththcsbinhtrung] Da xoa vinh vien contentItemId=4gz18j4eq9n4c4h7y3jff7xqct" source=console
+time="2026-08-07T14:12:30+07:00" level=info msg="[mntanthanh] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:30+07:00" level=info msg="[mntanmy] Da xoa vinh vien contentItemId=42ehp0cc8v5gw5gc8a4qgedwwv" source=console
+
+running (00m26.0s), 055/100 VUs, 45 complete and 0 interrupted iterations
+all_tenants_at_once   [  45% ] 100 VUs  00m26.0s/20m0s  045/100 iters, 1 per VU
+time="2026-08-07T14:12:30+07:00" level=info msg="[thhoabinh] Da xoa vinh vien contentItemId=47ssf28232mgz0r634efyec8dp" source=console
+time="2026-08-07T14:12:31+07:00" level=info msg="[ththcsnamla] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:31+07:00" level=info msg="[mnhoihoanph1] Da xoa vinh vien contentItemId=4j08kmp038kqjwe2kkrbqf2xd2" source=console
+
+running (00m27.0s), 054/100 VUs, 46 complete and 0 interrupted iterations
+all_tenants_at_once   [  46% ] 100 VUs  00m27.0s/20m0s  046/100 iters, 1 per VU
+time="2026-08-07T14:12:31+07:00" level=info msg="[ththcsbinhtrung] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m28.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m28.0s/20m0s  047/100 iters, 1 per VU
+
+running (00m29.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m29.0s/20m0s  047/100 iters, 1 per VU
+
+running (00m30.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m30.0s/20m0s  047/100 iters, 1 per VU
+
+running (00m31.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m31.0s/20m0s  047/100 iters, 1 per VU
+
+running (00m32.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m32.0s/20m0s  047/100 iters, 1 per VU
+
+running (00m33.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m33.0s/20m0s  047/100 iters, 1 per VU
+
+running (00m34.0s), 053/100 VUs, 47 complete and 0 interrupted iterations
+all_tenants_at_once   [  47% ] 100 VUs  00m34.0s/20m0s  047/100 iters, 1 per VU
+time="2026-08-07T14:12:39+07:00" level=info msg="[mntanmy] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:39+07:00" level=info msg="[thhoabinh] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:39+07:00" level=info msg="[mntrangcac] Da xoa vinh vien contentItemId=4ebe5xxg5499g62an3qtbnhdx2" source=console
+
+running (00m35.0s), 051/100 VUs, 49 complete and 0 interrupted iterations
+all_tenants_at_once   [  49% ] 100 VUs  00m35.0s/20m0s  049/100 iters, 1 per VU
+time="2026-08-07T14:12:39+07:00" level=info msg="[mnyenkhoai] Da xoa vinh vien contentItemId=48054jvz09t7wykyx5r60z075w" source=console
+time="2026-08-07T14:12:39+07:00" level=info msg="[thyenkhoai] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[mnbachung] Da xoa vinh vien contentItemId=46b5y6ap6q88w5dw5ch6y00d5g" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[thcstudoan] Da xoa vinh vien contentItemId=4b2rqqntvan550x1twa9jgfqxs" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[th1910ph1] Da xoa vinh vien contentItemId=4bartjeg4n3h50pdycgf8hysm0" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[ththcshoangvanthu] Da xoa vinh vien contentItemId=4xb0n7fxynd3q229nca76j8n5p" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[ththcshoangvanthuph5] Da xoa vinh vien contentItemId=4y5wjwtejej8msttvwzzgepxw3" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[thdongbuc] Da xoa vinh vien contentItemId=4mkqpw9k7r9m9vktnankzqh2d4" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[thcslocbinh] Da xoa vinh vien contentItemId=4m6jrdwekq2ga1bdp4jdcfzq5z" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[thtantac] Da xoa vinh vien contentItemId=44hkzxyb1kgjvvg3a847t4gqwr" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[ththcsbaclaph1] Da xoa vinh vien contentItemId=4wp6tne3rt77cz8e141bp2xtcx" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[thhoangviet] Da xoa vinh vien contentItemId=48yyrntcetcjc6q7jjydbv8nd7" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[ththcstudoan] Da xoa vinh vien contentItemId=4nkhh4p8ntfftzx35ew91h81x8" source=console
+time="2026-08-07T14:12:40+07:00" level=info msg="[ththcskhanhkhe] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m36.0s), 049/100 VUs, 51 complete and 0 interrupted iterations
+all_tenants_at_once   [  51% ] 100 VUs  00m36.0s/20m0s  051/100 iters, 1 per VU
+
+running (00m37.0s), 049/100 VUs, 51 complete and 0 interrupted iterations
+all_tenants_at_once   [  51% ] 100 VUs  00m37.0s/20m0s  051/100 iters, 1 per VU
+time="2026-08-07T14:12:41+07:00" level=info msg="[mnhoihoanph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:42+07:00" level=info msg="[thhoihoan] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m38.0s), 047/100 VUs, 53 complete and 0 interrupted iterations
+all_tenants_at_once   [  53% ] 100 VUs  00m38.0s/20m0s  053/100 iters, 1 per VU
+time="2026-08-07T14:12:42+07:00" level=info msg="[thcsttnasam] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:42+07:00" level=info msg="[ththcsmausonmsph3] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:43+07:00" level=info msg="[mntrangcac] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:43+07:00" level=info msg="[mnnasamph1] Da xoa vinh vien contentItemId=4hpxyswgjz7q50ekkw5tfgmc5p" source=console
+time="2026-08-07T14:12:43+07:00" level=info msg="[ththcshuukhanh] Da xoa vinh vien contentItemId=4rsmzhskg2f115v67wcn2zz5mp" source=console
+time="2026-08-07T14:12:43+07:00" level=info msg="[mnthanhhoa] Da xoa vinh vien contentItemId=4bxpr0r2pjvtwv5d12rhyhhvxe" source=console
+time="2026-08-07T14:12:43+07:00" level=info msg="[thcsdongbuc] Da xoa vinh vien contentItemId=44rd5h08q7btjw9yf1t11nw0wr" source=console
+time="2026-08-07T14:12:43+07:00" level=info msg="[thcsthpthoihoanph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m39.0s), 043/100 VUs, 57 complete and 0 interrupted iterations
+all_tenants_at_once   [  57% ] 100 VUs  00m39.0s/20m0s  057/100 iters, 1 per VU
+time="2026-08-07T14:12:44+07:00" level=info msg="[mnyenkhoai] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[mnbachung] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[thcstandoan] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[thcstudoan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+
+running (00m40.0s), 039/100 VUs, 61 complete and 0 interrupted iterations
+all_tenants_at_once   [  61% ] 100 VUs  00m40.0s/20m0s  061/100 iters, 1 per VU
+time="2026-08-07T14:12:44+07:00" level=info msg="[thhoangviet] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[thcslocbinh] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[thtantac] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[th1910ph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[ththcshoangvanthuph5] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[ththcshoangvanthu] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[thdongbuc] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[ththcsbaclaph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[thnaduong] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:44+07:00" level=info msg="[ththcstudoan] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[ththcsxuanlongph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m41.0s), 028/100 VUs, 72 complete and 0 interrupted iterations
+all_tenants_at_once   [  72% ] 100 VUs  00m41.0s/20m0s  072/100 iters, 1 per VU
+time="2026-08-07T14:12:45+07:00" level=info msg="[ththcsquanban] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[ththcsthuyhungph1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[ththcsthuyhungph2] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[mnnasamph1] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[mnthanhhoa] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[ththcshuukhanh] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:45+07:00" level=info msg="[thcsdongbuc] Hoan tat cleanup — da xoa 1 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[ththcshoangvanthuph4] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[mnbinhtrung] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[ththcsbacviet] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[thtumich] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m42.0s), 017/100 VUs, 83 complete and 0 interrupted iterations
+all_tenants_at_once   [  83% ] 100 VUs  00m42.0s/20m0s  083/100 iters, 1 per VU
+time="2026-08-07T14:12:46+07:00" level=info msg="[th1910] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[mnhoangviet] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[mn1910] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:46+07:00" level=info msg="[ththcsmausonms] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:47+07:00" level=info msg="[mngiamien] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m43.0s), 012/100 VUs, 88 complete and 0 interrupted iterations
+all_tenants_at_once   [  88% ] 100 VUs  00m43.0s/20m0s  088/100 iters, 1 per VU
+time="2026-08-07T14:12:47+07:00" level=info msg="[ththcsmausonmsph2] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:48+07:00" level=info msg="[mnsanvien] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m44.0s), 010/100 VUs, 90 complete and 0 interrupted iterations
+all_tenants_at_once   [  90% ] 100 VUs  00m44.0s/20m0s  090/100 iters, 1 per VU
+time="2026-08-07T14:12:48+07:00" level=info msg="[mnbacviet] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:48+07:00" level=info msg="[mndongbuc] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:49+07:00" level=info msg="[thnasam] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m45.0s), 007/100 VUs, 93 complete and 0 interrupted iterations
+all_tenants_at_once   [  93% ] 100 VUs  00m45.0s/20m0s  093/100 iters, 1 per VU
+time="2026-08-07T14:12:49+07:00" level=info msg="[mnkhanhxuan] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:50+07:00" level=info msg="[thkhanhxuan] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m46.0s), 005/100 VUs, 95 complete and 0 interrupted iterations
+all_tenants_at_once   [  95% ] 100 VUs  00m46.0s/20m0s  095/100 iters, 1 per VU
+time="2026-08-07T14:12:50+07:00" level=info msg="[mntumich] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:51+07:00" level=info msg="[mntudoan1] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:51+07:00" level=info msg="[mnmonaduong] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+running (00m47.0s), 002/100 VUs, 98 complete and 0 interrupted iterations
+all_tenants_at_once   [  98% ] 100 VUs  00m47.0s/20m0s  098/100 iters, 1 per VU
+time="2026-08-07T14:12:51+07:00" level=info msg="[mnbacla] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+time="2026-08-07T14:12:52+07:00" level=info msg="[mnlocbinh] Hoan tat cleanup — da xoa 0 tin khop \"LoadTest\"" source=console
+
+
+  █ THRESHOLDS 
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 259     5.415305/s
+    checks_succeeded...: 100.00% 259 out of 259
+    checks_failed......: 0.00%   0 out of 259
+
+    ✓ Redirect toi trang login cua identity server
+    ✓ Dang nhap SSO thanh cong (khong con o trang Login)
+    ✓ Delete -> xoa vinh vien thanh cong (302, khong phai 403)
+
+    HTTP
+    http_req_duration..............: avg=2.82s  min=64.8ms med=552.66ms max=36.89s p(90)=5.74s  p(95)=19.03s
+      { expected_response:true }...: avg=2.82s  min=64.8ms med=552.66ms max=36.89s p(90)=5.74s  p(95)=19.03s
+    http_req_failed................: 0.00%  0 out of 1015
+    http_reqs......................: 1015   21.222141/s
+
+    EXECUTION
+    iteration_duration.............: avg=29.29s min=3.28s  med=35.66s   max=47.82s p(90)=43.62s p(95)=45.64s
+    iterations.....................: 100    2.090851/s
+    vus............................: 2      min=2         max=100
+    vus_max........................: 100    min=100       max=100
+
+    NETWORK
+    data_received..................: 37 MB  766 kB/s
+    data_sent......................: 4.9 MB 103 kB/s
+
+
+
+
+running (00m47.8s), 000/100 VUs, 100 complete and 0 interrupted iterations
+all_tenants_at_once ✓ [ 100% ] 100 VUs  00m47.8s/20m0s  100/100 iters, 1 per VU
