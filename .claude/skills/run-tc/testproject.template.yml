@@ -1,0 +1,95 @@
+# testproject.yml — cấu hình riêng của MỘT dự án.
+# Skill run-tc chứa QUY TRÌNH (không đổi giữa các dự án).
+# File này chứa PHẦN THAY ĐỔI. Copy sang thư mục dự án rồi điền.
+#
+# Field đánh dấu [BẮT BUỘC]: thiếu thì run-tc DỪNG và hỏi, không tự đoán.
+
+# ---------------------------------------------------------------- định danh
+project: etp-langson                 # [BẮT BUỘC] tên thư mục kết quả
+env: prod                            # dev | stag | prod — ghi vào mọi result
+
+# ---------------------------------------------------------------- chạy vào đâu
+# [BẮT BUỘC] một trong hai dạng:
+targets:
+  # Dạng 1 — một site:
+  # - https://lumina-qctech.ddns.net
+
+  # Dạng 2 — nhiều tenant cùng template (fan-out: agent ghi 1, node chạy phần còn lại)
+  from_file: docs/tenants/Tenant_thcs.xlsx
+  url_column: "Tên miền"             # cột chứa URL
+  skip_column: "Ghi chú"             # tùy chọn — dòng có giá trị ở cột này thì SKIP
+  # limit: 20                        # tùy chọn — chạy thử vài tenant trước
+
+# ---------------------------------------------------------------- kiểm cái gì
+source:                              # [BẮT BUỘC] ít nhất một trong ba
+  checklist: prompts/etp-smoke/checklist.md
+  # testcases: output/testcase_lumina_20260807.xlsx      # từ gen-tc-manual
+  # autotests: features/xxx/auto-testcase.json           # từ gen-tc-auto
+
+# ---------------------------------------------------------------- tài khoản
+# [BẮT BUỘC nếu có ≥1 case cần login] — thiếu thì run-tc DỪNG NGAY, không chạy case nào.
+# File này PHẢI nằm trong .gitignore. Không bao giờ commit.
+# Trong result chỉ ghi alias (user_admin), không ghi giá trị thật.
+accounts_file: account.md            # hoặc accounts.local.yml
+#   Mỗi VAI TRÒ cần một tài khoản riêng. Case kiểm quyền truy cập chéo (IDOR/chia sẻ)
+#   cần TỐI THIỂU 2 tài khoản khác chủ sở hữu.
+#   Vai trò nào không có tài khoản → case của vai trò đó là BLOCKED (cause: ACCOUNT),
+#   ghi rõ trong sổ câu hỏi, không bỏ quên.
+#
+#   ví dụ nội dung:
+#   user_admin:  { username: "...", password: "...", role: "quan tri", can_mutate: true }
+#   user_normal: { username: "...", password: "...", role: "nguoi dung", can_mutate: false }
+
+# ---------------------------------------------------------------- cổng kiểm tra môi trường
+# Chạy trước MỌI batch (~15 phút). Không đạt → không chạy batch chính.
+env_gate:
+  enabled: true
+  canary_timeout_ms: 120000          # ngưỡng chờ canary nghiệp vụ về trạng thái cuối
+  canary: upload_small_file          # upload_small_file | open_admin_page | advance_workflow_step | none
+  # canary_file: qa/ocr-testdata/out/03-in/PRT-01.pdf   # file nhỏ nhất đại diện luồng cốt lõi
+
+# ---------------------------------------------------------------- ngắt mạch
+# Dừng batch khi nó không còn sinh ra thông tin mới, chỉ lặp lại 1 phát hiện.
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30                # 1 nguyên nhân chiếm >30% case đã chạy → dừng
+  check_every: 10                    # kiểm lại sau mỗi N case
+
+# ---------------------------------------------------------------- cache khám phá
+# Agent dò một lần rồi đóng băng vào đây; lần sau không phải dò lại.
+cache:
+  selectors: cache/selectors.etp-langson.json
+  api_map:   cache/api.etp-langson.json     # endpoint dùng để dọn dữ liệu bằng API
+  replay_dir: replay/etp-langson            # script replay sinh tự động
+
+# ---------------------------------------------------------------- dữ liệu & dọn dẹp
+mutations_allowed: false             # false = CẤM tạo/sửa/xóa dữ liệu nghiệp vụ.
+                                     #         Bộ smoke cổng thông tin nên để false.
+cleanup:
+  strategy: api                      # api | none  (api = dọn bằng REST, không click)
+  prefix: "QA-AUTOTEST-"             # mọi object test tạo ra mang tiền tố này
+  sweeper: true                      # cuối batch quét theo prefix dọn nốt phần sót
+
+# ---------------------------------------------------------------- căn cứ pháp lý
+# Assert liên quan quy định BẮT BUỘC trích được điều khoản từ các file này.
+# Không trích được → BLOCKED. TUYỆT ĐỐI không lấy luật từ trí nhớ model.
+legal_refs: []
+  # - docs/legal/nghi-dinh-42-2022-ND-CP.pdf
+  # - docs/legal/thong-tu-huong-dan.docx
+
+# ---------------------------------------------------------------- vận hành
+concurrency: 10                      # số worker chạy song song ở tầng T1/T2
+timeout_ms: 8000                     # timeout mặc định mỗi thao tác
+slow_ops:                            # thao tác được phép chờ lâu hơn
+  upload_processing_ms: 90000
+
+# Case rủi ro cao — CHỈ chạy khi user gọi tên rõ ràng trong yêu cầu.
+# (tải nặng lên server dùng chung, brute-force tài khoản thật...)
+high_risk_cases: []
+  # - DS-024
+  # - AUTH-022
+
+# ---------------------------------------------------------------- báo cáo
+report:
+  group_similar_failures: true       # 13 tenant lỗi giống nhau → gom 1 mục, nêu nguyên nhân gốc
+  customer_summary: false            # true = sinh thêm bản tóm tắt 1 trang cho nghiệm thu
