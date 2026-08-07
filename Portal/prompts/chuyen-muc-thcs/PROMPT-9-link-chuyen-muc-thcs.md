@@ -16,7 +16,7 @@ BASE_URLS:   # mỗi site 1 dòng, định dạng: <STT> | <base_url>
 - <STT> | https://ththcsquocvietph2.langson.edu.vn/   # thay bằng site thật cần dò lại, có thể liệt kê nhiều site
 
 SELECTOR_FILE: prompts/etp-smoke/selectors.etp-th.json   # chỉ dùng để lấy errorPatterns dùng chung
-RESULT_DIR: results/chuyenmuc_9link                       # đổi tên nếu muốn tách theo batch/ngày chạy
+RESULT_DIR: results/chuyen-muc-9-link                       # đổi tên nếu muốn tách theo batch/ngày chạy
 
 ## HARD RULES (bắt buộc)
 

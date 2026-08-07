@@ -20,7 +20,7 @@ USERNAME: quantri
 PASSWORD: ${ETP_ADMIN_PASSWORD}
 
 SELECTOR_FILE: prompts/etp-smoke/selectors.etp-th.json   # dùng chung cho MỌI cấp học khác mầm non (TH, THCS, THPT...) — không đổi file theo cấp học
-RESULT_DIR: results/th                                    # đổi tên thư mục theo batch đang chạy, vd results/thcs cho batch THCS, results/thpt_ththcs, results/so_gdtx_dtnt...
+RESULT_DIR: results/th                                    # đổi tên thư mục theo batch đang chạy, vd results/thcs cho batch THCS, results/thpt-ththcs, results/so-gdtx-dtnt...
 
 CRAWL_MAX_LINKS: 0   # 0 = không giới hạn, check TOÀN BỘ link nội bộ tìm được trong step 01 trên MỖI site. Đặt số dương (vd 40) nếu muốn cắt bớt.
 

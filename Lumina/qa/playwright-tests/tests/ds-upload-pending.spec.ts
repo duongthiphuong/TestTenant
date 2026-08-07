@@ -6,7 +6,7 @@ import { loginAsUser, logout, dsSel, createDataset, openDataset, deleteDataset }
 // TẠM DỪNG — chờ hạ tầng backend Lumina phục hồi.
 //
 // Phát hiện lúc 2026-08-06 (cả qua dò tay MCP Playwright lẫn agent P0 chạy song song, xem
-// results/full-suite/DS-DS-028-20260806-112642.json): MỌI tài liệu tải lên (PDF/DOCX/ảnh, bất kể định
+// results/full-suite/DS-028-20260806-112642.json): MỌI tài liệu tải lên (PDF/DOCX/ảnh, bất kể định
 // dạng, bất kể bộ dữ liệu mới hay cũ) đều đứng yên ở "Đang phân tích 0-1%" hàng phút không tiến triển,
 // kể cả sau nhiều lần F5 — nguyên nhân ghi nhận: lỗi "model quota exceeded" phía backend, KHÔNG phải lỗi
 // đặc tả/lỗi code cần test ở đây. Toàn bộ 10 case dưới đây phụ thuộc việc tài liệu xử lý xong (Sẵn sàng

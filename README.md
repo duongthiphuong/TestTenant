@@ -184,11 +184,23 @@ Ba dự án hiện có:
 |---|---|---|
 | `Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6 |
 | `Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
-| `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân — xem cảnh báo trong `qa/mttq-playwright-tests/README.md` |
+| `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân — xem cảnh báo trong `qa/playwright-tests/README.md` |
 
 **Đường dẫn trong file của một dự án tính từ gốc dự án đó**, không phải gốc repo. Trong
-`MTTQ/prompts/…`, `results/mttq-caobang/` nghĩa là `MTTQ/results/mttq-caobang/`. Khi cần trỏ sang dự án
-khác thì ghi đủ từ gốc repo (`Lumina/prompts/auth-ocr-test/…`).
+`MTTQ/prompts/…`, `results/caobang/` nghĩa là `MTTQ/results/caobang/`. Khi cần trỏ sang dự án
+khác thì ghi đủ từ gốc repo (`Lumina/prompts/full-suite/…`).
+
+### Quy ước đặt tên
+
+- **Không lặp tên thư mục cha.** Trong `MTTQ/` thì thư mục là `qa/playwright-tests`, không phải
+  `qa/mttq-playwright-tests`.
+- **Gạch ngang, không gạch dưới**, cho tên thư mục và file mới.
+- **Tên phải nói đúng phạm vi.** `Lumina/prompts/full-suite/` chứa cả 210 case / 8 module — trước đây
+  nó tên `auth-ocr-test` nên bị hiểu nhầm là chỉ có AUTH với OCR.
+- **Hai tài liệu gần giống nhau thì tên phải tách được chúng ra.** `MTTQ/docs/` có hai danh sách chức
+  năng: `danh-sach-chuc-nang-CHINH-THUC.xlsx` (30 chức năng, hard rule, kèm trạng thái/coder/tester) và
+  `danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` (44 chức năng kế thừa cổng V4 cũ, phạm vi **chưa chốt** —
+  không dùng làm căn cứ test).
 
 ---
 

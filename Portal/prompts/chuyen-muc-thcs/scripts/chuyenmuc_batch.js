@@ -17,7 +17,7 @@ const path = require('path');
 
 // ====================== CONFIG ======================
 const TENANTS_JSON = path.join(__dirname, 'tenant_thcs_full.json'); // output của read_tenant_xlsx.js, không commit (xem .gitignore)
-const RESULT_DIR = path.join(__dirname, '..', '..', '..', 'results', 'chuyenmuc_9link');
+const RESULT_DIR = path.join(__dirname, '..', '..', '..', 'results', 'chuyen-muc-9-link');
 const STT_FROM = 1;
 const STT_TO = 124;
 const SKIP_HOSTS = new Set([

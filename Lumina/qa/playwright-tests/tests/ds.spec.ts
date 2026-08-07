@@ -156,7 +156,7 @@ test('DS-014 — hủy thao tác xóa ở hộp thoại xác nhận: bộ dữ l
 // CASE LIÊN QUAN UPLOAD ĐÃ CHUYỂN SANG ds-upload-pending.spec.ts (2026-08-06)
 // Lý do: agent chạy P0 song song phát hiện lỗi hạ tầng backend thật đang xảy ra ("model quota exceeded")
 // — MỌI upload (PDF/DOCX/ảnh/bất kỳ định dạng nào) đều đứng yên ở "Đang phân tích 0-1%" nhiều phút không
-// tiến triển (xem results/full-suite/DS-DS-028-...json). Không phải lỗi test, không phải lỗi đặc tả — chờ
+// tiến triển (xem results/full-suite/DS-028-...json). Không phải lỗi test, không phải lỗi đặc tả — chờ
 // hạ tầng phục hồi rồi chạy lại. Danh sách đã chuyển: DS-017, DS-019, DS-021, DS-022, DS-025, DS-027,
 // DS-029, DS-030, DS-039, DS-042 (10 case).
 // ---------------------------------------------------------------------------

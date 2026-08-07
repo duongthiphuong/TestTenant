@@ -10,8 +10,8 @@ import {
   readAuthStorage,
 } from './fixtures';
 
-// Case P1/P2 của module AUTH (Lumina_TestCase_v2.xlsx, sheet "Bộ Test Case").
-// 13 case P0 CHẠY QUA AGENT (prompts/auth-ocr-test/PROMPT-full-suite.md), không lặp lại ở đây.
+// Case P1/P2 của module AUTH (bo-test-case-v2.xlsx, sheet "Bộ Test Case").
+// 13 case P0 CHẠY QUA AGENT (prompts/full-suite/PROMPT-full-suite.md), không lặp lại ở đây.
 // 6/28 case P1/P2 bị SKIP có lý do rõ ràng (xem từng `test.skip` bên dưới) — không bịa dữ liệu/kết luận
 // khi thiếu tài khoản đặc thù hoặc đặc tả (Q1) chưa chốt, đúng nguyên tắc đã thống nhất.
 
@@ -336,7 +336,7 @@ test('AUTH-039 — định danh sai định dạng + mật khẩu rỗng: cả 2
 
 // ---------------------------------------------------------------------------
 // SKIPPED — không bịa kết quả khi thiếu dữ liệu/tài khoản đặc thù hoặc đặc tả (Q#) chưa chốt.
-// Đối chiếu nguyên tắc HARD RULE #3 của prompts/auth-ocr-test/PROMPT-full-suite.md.
+// Đối chiếu nguyên tắc HARD RULE #3 của prompts/full-suite/PROMPT-full-suite.md.
 // ---------------------------------------------------------------------------
 
 test.skip('AUTH-015 — mật khẩu đúng bằng độ dài tối thiểu (8 ký tự)', async () => {

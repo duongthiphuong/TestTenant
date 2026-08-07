@@ -2,7 +2,7 @@
   "name": "lumina-playwright-tests",
   "private": true,
   "version": "1.0.0",
-  "description": "Playwright test thật cho case P1/P2 của Lumina (case P0 chạy qua agent MCP Playwright theo prompts/auth-ocr-test/PROMPT-full-suite.md)",
+  "description": "Playwright test thật cho case P1/P2 của Lumina (case P0 chạy qua agent MCP Playwright theo prompts/full-suite/PROMPT-full-suite.md)",
   "scripts": {
     "test": "playwright test",
     "test:auth": "playwright test tests/auth.spec.ts",
