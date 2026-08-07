@@ -1,0 +1,22 @@
+{
+  "idCase": "ING-018",
+  "module": "ING",
+  "priority": "P1",
+  "title": "Chỉ mục được cập nhật đúng sau khi xóa tài liệu",
+  "status": "BLOCKED",
+  "blockedReason": "Cần tài liệu đạt 'Sẵn sàng' để tra cứu trước/sau khi xóa — pipeline xử lý toàn hệ thống bị nghẽn (đã xác nhận ≥8 lần trong phiên).",
+  "username": "user_A@example.test",
+  "testData": "Ad-hoc: .txt chứa 'mã số XYZ-999 — tài liệu kiểm thử xóa chỉ mục'",
+  "expected": "Sau khi xóa, tra cứu 'XYZ-999' không còn kết quả nào.",
+  "actual": "Không thực hiện được đầy đủ vì tài liệu không đạt Sẵn sàng để tra cứu lần đầu — không có gì để xác nhận việc gỡ khỏi chỉ mục sau khi xóa.",
+  "stepsRun": [
+    { "step": "1) Tra cứu XYZ-999 xác nhận có kết quả", "result": "BLOCKED", "note": "Tài liệu chưa Sẵn sàng để tra cứu" },
+    { "step": "2) Xóa tài liệu A", "result": "BLOCKED", "note": "Không thực hiện vì bước 1 chưa hoàn tất có ý nghĩa" },
+    { "step": "3) Tra cứu lại", "result": "BLOCKED", "note": "" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

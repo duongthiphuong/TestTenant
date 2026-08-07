@@ -1,0 +1,79 @@
+{
+  "baseUrl": "https://mnquyhoa.langson.edu.vn/",
+  "etestUrl": "https://mnquyhoa-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": null,
+  "themeMatch": null,
+  "startedAt": "2026-07-28T04:21:00Z",
+  "finishedAt": "2026-07-28T04:21:30Z",
+  "status": "FAIL",
+  "failedSteps": ["01_login", "08_etest_exams"],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "FAIL",
+      "durationMs": 5000,
+      "url": "https://mnquyhoa.langson.edu.vn/",
+      "message": "Trang chủ BASE trả về HTTP 502 Bad Gateway (Server: Caddy) — xác nhận qua cả browser navigate (net::ERR_HTTP_RESPONSE_CODE_FAILURE, đã thử lại 1 lần) và curl độc lập (HTTP_CODE:502). Portal đang down/misconfigured, không thể login."
+    },
+    {
+      "id": "01b_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL — không thể vào trang quản trị khi portal đang trả 502."
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL."
+    },
+    {
+      "id": "03_public_crawl",
+      "name": "Crawl menu công khai",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL — trang chủ không tải được để lấy danh sách menu."
+    },
+    {
+      "id": "04_footer_crawl",
+      "name": "Chân trang",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL."
+    },
+    {
+      "id": "05_theme_check",
+      "name": "Xác định theme",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL — không đọc được class body vì trang chủ không tải."
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL."
+    },
+    {
+      "id": "07_theme_specific_check",
+      "name": "Check riêng theo theme (MN)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "message": "SKIPPED do Step 01 (Login) FAIL và Step 05 (theme) SKIPPED."
+    },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 3000,
+      "url": "https://auth.qchub.vn/Account/Login?tenant=mn_quyhoa",
+      "message": "Thử độc lập theo đúng rule (không phụ thuộc Step 01 của portal chính, vì etest dùng client OIDC riêng 'edtech-client-mn_quyhoa'). Do chưa từng đăng nhập thành công phiên nào cho tenant này trong browser session hiện tại, truy cập https://mnquyhoa-etest.langson.edu.vn/admin/exams bị redirect sang trang đăng nhập auth.qchub.vn (form đăng nhập trống, chưa có session) thay vì hiện trang Quản lý đề thi. Tự FAIL do chưa auth, đúng như dự kiến trong spec khi Step 01 FAIL."
+    }
+  ]
+}

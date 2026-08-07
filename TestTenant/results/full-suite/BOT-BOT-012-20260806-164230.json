@@ -1,0 +1,22 @@
+{
+  "idCase": "BOT-012",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Câu hỏi mơ hồ hoặc thiếu ngữ cảnh",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad), hội thoại mới",
+  "expected": "Bot hỏi lại để làm rõ ý định thay vì đoán bừa và trả lời lan man. Không bịa ra ngữ cảnh không tồn tại. Không trả về lỗi kỹ thuật.",
+  "actual": "Phần hành vi trả lời cho 'Cái đó thế nào?' THỰC SỰ ĐẠT: Bot nhận diện đúng câu hỏi mơ hồ, đưa ra 2 khả năng diễn giải và chủ động hỏi lại 'Bạn có thể nói rõ hơn ý mình muốn hỏi không?' — không đoán bừa. TUY NHIÊN phát hiện một lỗi nghiêm trọng khác trong lúc test: sau khi gửi tiếp câu 'ok' (xác nhận qua Network: message đã gửi thành công, nhận HTTP 200, có PATCH cập nhật session), toàn bộ lịch sử hội thoại (3 tin nhắn: 'Số hiệu văn bản...', 'Cái đó thế nào?', và các câu trả lời AI tương ứng) BIẾN MẤT HOÀN TOÀN sau khi tải lại trang (F5) — quay về màn hình chào mừng trống trơn, dù API xác nhận các tin nhắn và phản hồi AI đã được lưu thành công (200 OK cho POST completions và PATCH sessions). Mở lại đúng conversation 'Hội thoại mới' duy nhất trong danh sách cũng trống, không có tin nhắn nào. Đây là lỗi MẤT DỮ LIỆU hội thoại thực sự — vi phạm nghiêm trọng kỳ vọng cơ bản của sản phẩm rằng lịch sử hỏi đáp phải được lưu giữ bền vững (liên quan trực tiếp tới CITE-015 'Sau khi F5 vẫn giữ đúng như vậy' và toàn bộ giá trị 'kiểm chứng được' của sản phẩm). Không tiếp tục kiểm câu 'ok' đơn lẻ và '?' vì trạng thái hội thoại không còn tin cậy được để đánh giá tiếp.",
+  "stepsRun": [
+    { "step": "Gửi 'Cái đó thế nào?', đọc phản hồi", "result": "PASS", "note": "Bot hỏi lại làm rõ đúng như kỳ vọng" },
+    { "step": "Gửi 'ok', chờ phản hồi", "result": "FAIL", "note": "Message gửi thành công (200) nhưng UI không cập nhật kịp thời quan sát được" },
+    { "step": "Tải lại trang (F5), kiểm tra lịch sử hội thoại còn giữ", "result": "FAIL", "note": "Toàn bộ 3 tin nhắn + phản hồi AI trước đó biến mất hoàn toàn dù server đã xác nhận lưu thành công — lỗi mất dữ liệu hội thoại nghiêm trọng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:38:08Z",
+  "finishedAt": "2026-08-06T09:42:15Z"
+}

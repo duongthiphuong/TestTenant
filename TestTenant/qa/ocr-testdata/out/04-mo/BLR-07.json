@@ -1,0 +1,209 @@
+{
+  "id": "BLR-07",
+  "file": "BLR-07.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "DANHSACH",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1067,
+  "bytes": 95497,
+  "render": {
+    "deviceScaleFactor": 2.09,
+    "jpegQuality": 71,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 1.27,
+      "contrast": 0.79,
+      "brightness": 1.07,
+      "noise": 0.13,
+      "noiseFreq": 0.79,
+      "bleed": 0,
+      "rotate": -0.69,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS HỮU LŨNG\nVăn Quan, ngày 03 tháng 06 năm 2025\nDANH SÁCH HỌC SINH\nLớp 5A — Năm học 2025-2026\nDanh sách lớp 5A\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 La Thị Ưng 08/10/2014 Nam Mông Thôn Bó Củng \n2 Trần Văn Đức 27/06/2013 Nam Dao Thôn Bó Củng \n3 Phùng Văn Ổn 06/10/2011 Nam Nùng Thôn Bản Mạc Hộ nghèo\n4 Bế Văn Cường 05/06/2011 Nữ Nùng Thôn Nà Rào \n5 Đàm Thị Ngọc Tú 09/07/2012 Nam Kinh Thôn Nà Rào \n6 Nguyễn Thị Phượng 21/12/2011 Nữ Sán Chay Thôn Bó Củng \n7 Nông Văn Sỹ 01/03/2010 Nam Mông Thôn Bản Mạc \n8 Vi Văn Thưởng 01/02/2011 Nữ Nùng Thôn Bó Củng Khuyết tật\n9 Lê Thị Ngữ 11/08/2013 Nữ Sán Chay Thôn Pò Đứa \n10 Triệu Văn Ngữ 10/09/2013 Nam Mông Thôn Khòn Sli \nGhi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"\nGIÁO VIÊN CHỦ NHIỆM\nTrần Đức Hữu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS HỮU LŨNG",
+      "Văn Quan, ngày 03 tháng 06 năm 2025",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 5A — Năm học 2025-2026",
+      "Danh sách lớp 5A",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 La Thị Ưng 08/10/2014 Nam Mông Thôn Bó Củng ",
+      "2 Trần Văn Đức 27/06/2013 Nam Dao Thôn Bó Củng ",
+      "3 Phùng Văn Ổn 06/10/2011 Nam Nùng Thôn Bản Mạc Hộ nghèo",
+      "4 Bế Văn Cường 05/06/2011 Nữ Nùng Thôn Nà Rào ",
+      "5 Đàm Thị Ngọc Tú 09/07/2012 Nam Kinh Thôn Nà Rào ",
+      "6 Nguyễn Thị Phượng 21/12/2011 Nữ Sán Chay Thôn Bó Củng ",
+      "7 Nông Văn Sỹ 01/03/2010 Nam Mông Thôn Bản Mạc ",
+      "8 Vi Văn Thưởng 01/02/2011 Nữ Nùng Thôn Bó Củng Khuyết tật",
+      "9 Lê Thị Ngữ 11/08/2013 Nữ Sán Chay Thôn Pò Đứa ",
+      "10 Triệu Văn Ngữ 10/09/2013 Nam Mông Thôn Khòn Sli ",
+      "Ghi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Trần Đức Hữu"
+    ],
+    "charCount": 862,
+    "wordCount": 184,
+    "table": {
+      "caption": "Danh sách lớp 5A",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "La Thị Ưng",
+          "08/10/2014",
+          "Nam",
+          "Mông",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "2",
+          "Trần Văn Đức",
+          "27/06/2013",
+          "Nam",
+          "Dao",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "3",
+          "Phùng Văn Ổn",
+          "06/10/2011",
+          "Nam",
+          "Nùng",
+          "Thôn Bản Mạc",
+          "Hộ nghèo"
+        ],
+        [
+          "4",
+          "Bế Văn Cường",
+          "05/06/2011",
+          "Nữ",
+          "Nùng",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "5",
+          "Đàm Thị Ngọc Tú",
+          "09/07/2012",
+          "Nam",
+          "Kinh",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "6",
+          "Nguyễn Thị Phượng",
+          "21/12/2011",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "7",
+          "Nông Văn Sỹ",
+          "01/03/2010",
+          "Nam",
+          "Mông",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "8",
+          "Vi Văn Thưởng",
+          "01/02/2011",
+          "Nữ",
+          "Nùng",
+          "Thôn Bó Củng",
+          "Khuyết tật"
+        ],
+        [
+          "9",
+          "Lê Thị Ngữ",
+          "11/08/2013",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "10",
+          "Triệu Văn Ngữ",
+          "10/09/2013",
+          "Nam",
+          "Mông",
+          "Thôn Khòn Sli",
+          ""
+        ]
+      ],
+      "cellCount": 77
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Trần Đức Hữu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Văn Quan, ngày 03 tháng 06 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "08/10/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "27/06/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "06/10/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "05/06/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "09/07/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "21/12/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "01/03/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "01/02/2011"
+      }
+    ]
+  }
+}

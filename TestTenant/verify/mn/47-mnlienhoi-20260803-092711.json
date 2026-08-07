@@ -1,0 +1,13 @@
+{
+  "stt": 47,
+  "name": "Trường Mầm non Liên Hội",
+  "domain": "mnlienhoi",
+  "baseUrl": "https://mnlienhoi.langson.edu.vn",
+  "originalCmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện",
+  "checkedAt": "2026-08-03T09:27:11Z",
+  "bugs": [
+    { "claim": "Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện", "status": "FIXED", "evidence": "'Cấu hình nâng cao' và 'Cấu hình giao diện' đều có mặt dưới nhóm 'Cấu hình hệ thống' trong sidebar admin." }
+  ],
+  "overallStatus": "ALL_FIXED",
+  "note": "Gặp lỗi mạng thoáng qua (HTTP 502 / net::ERR_HTTP_RESPONSE_CODE_FAILURE) ở các lần navigate đầu tới trang chủ, retry vài lần thành công bình thường — không phải bug ứng dụng."
+}

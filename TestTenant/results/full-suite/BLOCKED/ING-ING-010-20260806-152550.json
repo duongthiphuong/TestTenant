@@ -1,0 +1,18 @@
+{
+  "idCase": "ING-010",
+  "module": "ING",
+  "priority": "P2",
+  "title": "Header/Footer lặp lại không gây nhiễu kết quả",
+  "status": "BLOCKED",
+  "blockedReason": "THIẾU DỮ LIỆU theo DATA MAPPING gốc (không có PDF 50 trang với header/footer lặp lại trong ocr-testdata). Ngoài ra pipeline xử lý toàn hệ thống cũng đang bị nghẽn.",
+  "username": "user_A@example.test",
+  "testData": "Không có",
+  "expected": "Header/Footer lặp lại được nhận diện và loại bỏ/giảm trọng số.",
+  "actual": "Không thực hiện được — thiếu fixture, pipeline nghẽn.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

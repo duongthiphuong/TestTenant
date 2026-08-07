@@ -1,0 +1,20 @@
+{
+  "idCase": "BOT-011",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Bot trả lời chính xác từ nội dung trong bảng biểu",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý AI/OCR toàn hệ thống vẫn nghẽn 0% — TBL-01.pdf (chứa bảng điểm, không phải bảng doanh thu chi nhánh — dữ liệu ví dụ trong case gốc không khớp nội dung fixture thật của SHARED, nhưng dù có khớp cũng không index được) chưa Sẵn sàng.",
+  "username": "user_A@example.test",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad)",
+  "expected": "Trả về đúng giá trị tại giao điểm hàng-cột trong bảng. Câu hỏi so sánh cho kết quả đúng về mặt số học.",
+  "actual": "Hỏi 'Doanh thu tháng 6 của chi nhánh Hà Nội là bao nhiêu?' (câu hỏi mẫu gốc của case, không khớp nội dung thật của TBL-01.pdf trong SHARED — TBL-01.pdf là bảng điểm học sinh, không có dữ liệu doanh thu). Bot trả lời đúng tinh thần: 'Hiện tại tôi không có trong bộ tài liệu được cung cấp bất kỳ số liệu nào... Tôi cũng sẽ không tự ước đoán hay bịa ra số liệu' — không bịa số, hành vi tốt. Nhưng không thể kết luận case chính vì (a) không có bảng nào đã lập chỉ mục, (b) câu hỏi mẫu của case còn không khớp với nội dung bảng thật có trong fixture.",
+  "stepsRun": [
+    { "step": "Hỏi giá trị cụ thể trong bảng", "result": "BLOCKED", "note": "Không có bảng nào đã lập chỉ mục; Bot không bịa số (tích cực) nhưng không đủ để chấm case" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:46:45Z",
+  "finishedAt": "2026-08-06T09:47:35Z"
+}

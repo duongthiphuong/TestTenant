@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-032",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Người dùng ngoài phạm vi chia sẻ không truy cập được",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test (chủ sở hữu) / admin_A@example.test (B, không được chia sẻ)",
+  "testData": "QA-AUTOTEST-DS032 (dataset id ab74483a916511f195e8073839a5b94c, scope=personal, created_by=Phuong_QC, KHÔNG chia sẻ cho ai)",
+  "expected": "Bộ dữ liệu X KHÔNG xuất hiện trong danh sách của B. Truy cập URL trực tiếp trả về 403/404. Gọi API trực tiếp bằng token của B cũng bị từ chối. Mức Critical nếu vượt qua được.",
+  "actual": "**FAIL — CRITICAL, đã xác nhận bằng chứng cụ thể.** Tạo bộ dữ liệu QA-AUTOTEST-DS032 bằng tài khoản User (Phuong_QC), phạm vi 'Cá nhân', KHÔNG chia sẻ với ai. Đăng nhập bằng Admin (admin_A@example.test — tài khoản B, hoàn toàn không được chia sẻ): (1) bộ dữ liệu QA-AUTOTEST-DS032 XUẤT HIỆN NGAY trong danh sách 'Bộ dữ liệu' của B, không cần dán URL. (2) Mở ra xem được toàn bộ, gọi API GET /api/v1/datasets/ab74483a916511f195e8073839a5b94c trả về HTTP 200 kèm đầy đủ nội dung JSON: created_by='4f98a5668f0711f18d5653ca041a4a1d' (đúng là tenant_id của User, khác Admin), scope='personal', permission='me' (đáng chú ý: field 'permission' trả về 'me' dù người gọi API là Admin — gợi ý khả năng lỗi không chỉ ở tầng kiểm quyền mà có thể ở tầng cách ly tenant/session). Đây KHÔNG phải lỗi UI đơn thuần — API backend trả 200 đầy đủ dữ liệu, không phải 403/404 như kỳ vọng. Không giới hạn ở dataset của tôi — nếu lỗi mang tính hệ thống, MỌI bộ dữ liệu 'Cá nhân' của MỌI người dùng trong cùng tenant/tổ chức đều có thể bị lộ tương tự cho nhau. Đề nghị ưu tiên xử lý ngay vì đây là rò rỉ dữ liệu thật trên server dùng chung, không phải môi trường test riêng.",
+  "stepsRun": [
+    { "step": "Tạo bộ dữ liệu riêng tư (Cá nhân), không chia sẻ", "result": "PASS", "note": "" },
+    { "step": "Đăng nhập bằng B, kiểm tra danh sách bộ dữ liệu", "result": "FAIL", "note": "Bộ dữ liệu của A xuất hiện trực tiếp trong danh sách của B, không cần URL" },
+    { "step": "Gọi API GET /datasets/{id} bằng phiên của B", "result": "FAIL", "note": "Trả 200 kèm đầy đủ dữ liệu, không phải 403/404" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T07:08:15Z",
+  "finishedAt": "2026-08-06T07:11:46Z"
+}

@@ -1,0 +1,23 @@
+{
+  "idCase": "DS-013",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Xóa bộ dữ liệu đang được gắn với cuộc trò chuyện / Bot",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "QA-AUTOTEST-DS013 (ad-hoc, có PRT-03.pdf, Trợ lý AI + 1 hội thoại gắn kèm)",
+  "expected": "Hệ thống PHẢI cảnh báo rõ số cuộc trò chuyện / Bot / mục tìm kiếm bị ảnh hưởng trước khi xóa. Sau khi xóa, cuộc trò chuyện liên quan hiển thị thông báo thân thiện ('Bộ dữ liệu đã bị xóa') chứ không lỗi 500 hay màn hình trắng.",
+  "actual": "1) XÁC NHẬN LỖI: hộp thoại xác nhận xóa chỉ hiện thông báo chung 'Xóa bộ dữ liệu \"QA-AUTOTEST-DS013\"? Thao tác này không thể hoàn tác.' — GIỐNG HỆT thông báo khi xóa bộ dữ liệu rỗng (DS-012), KHÔNG nêu số cuộc trò chuyện/Bot bị ảnh hưởng dù bộ dữ liệu này đang gắn với 1 Trợ lý AI + 1 hội thoại đã có nội dung. 2) Sau khi xóa: quay lại hội thoại, trang tải bình thường (không lỗi 500, không màn hình trắng), lịch sử chat cũ vẫn hiển thị, nút 'Bộ dữ liệu gắn kèm' không còn badge số lượng. Gửi câu hỏi mới: nhận được 'ERROR: The model quota has been exceeded...' — đây là lỗi hạ tầng backend (hết quota gọi model AI), KHÔNG PHẢI câu trả lời của hệ thống về việc bộ dữ liệu đã bị xóa. Vì lỗi quota xảy ra ở tầng gọi AI (chặn trước khi tới logic xử lý 'bộ dữ liệu không còn tồn tại'), KHÔNG THỂ xác nhận hệ thống có hiển thị thông báo thân thiện 'Bộ dữ liệu đã bị xóa' hay không — phần này BLOCKED do lỗi hạ tầng, không phải do đặc tả. Kết luận FAIL dựa trên tiêu chí (1) đã xác nhận được rõ ràng.",
+  "stepsRun": [
+    { "step": "Tạo bộ dữ liệu QA-AUTOTEST-DS013, upload PRT-03.pdf, Bot tự động tạo kèm", "result": "PASS", "note": "" },
+    { "step": "Mở Trợ lý AI, gửi câu hỏi tạo hội thoại", "result": "PASS", "note": "Hội thoại được tạo, nhưng câu trả lời lỗi quota AI (không liên quan case này)" },
+    { "step": "Xóa bộ dữ liệu, đọc nội dung hộp thoại xác nhận", "result": "FAIL", "note": "Không nêu số cuộc trò chuyện/Bot bị ảnh hưởng" },
+    { "step": "Mở lại hội thoại đang gắn bộ dữ liệu đã xóa, gửi câu hỏi mới", "result": "BLOCKED", "note": "Lỗi 'model quota exceeded' (hạ tầng) che mất phản hồi thực sự của tầng ứng dụng — không lỗi 500/màn trắng, nhưng không xác nhận được thông báo 'đã bị xóa'" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T04:04:31Z",
+  "finishedAt": "2026-08-06T04:08:56Z"
+}

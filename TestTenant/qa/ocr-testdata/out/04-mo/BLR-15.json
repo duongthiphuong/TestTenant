@@ -1,0 +1,78 @@
+{
+  "id": "BLR-15",
+  "file": "BLR-15.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "CONGVAN",
+  "format": "jpeg",
+  "difficulty": 4,
+  "seed": 1075,
+  "bytes": 26910,
+  "render": {
+    "deviceScaleFactor": 1.42,
+    "jpegQuality": 49,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 2.71,
+      "contrast": 0.51,
+      "brightness": 1.16,
+      "noise": 0.31,
+      "noiseFreq": 0.64,
+      "bleed": 0.1,
+      "rotate": -1.62,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "UBND TỈNH LẠNG SƠN\nSỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nSố: 1377/SGDĐT-VP\nV/v hướng dẫn triển khai nhiệm vụ chuyển đổi số\nLạng Sơn, ngày 20 tháng 01 năm 2025\nKính gửi:\n- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;\n- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.\nThực hiện Kế hoạch số 284/KH-UBND ngày 20/01/2025 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:\n1. Về hạ tầng kỹ thuật\nRà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.\nBảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.\n2. Về dữ liệu và học liệu\nCập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.\nXây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.\n3. Về nhân lực\nCử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 20/01/2025.\nNhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nKT. GIÁM ĐỐC PHÓ GIÁM ĐỐC\nNguyễn Thị Tường Vi",
+    "lines": [
+      "UBND TỈNH LẠNG SƠN",
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "Số: 1377/SGDĐT-VP",
+      "V/v hướng dẫn triển khai nhiệm vụ chuyển đổi số",
+      "Lạng Sơn, ngày 20 tháng 01 năm 2025",
+      "Kính gửi:",
+      "- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;",
+      "- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.",
+      "Thực hiện Kế hoạch số 284/KH-UBND ngày 20/01/2025 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:",
+      "1. Về hạ tầng kỹ thuật",
+      "Rà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.",
+      "Bảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.",
+      "2. Về dữ liệu và học liệu",
+      "Cập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.",
+      "Xây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.",
+      "3. Về nhân lực",
+      "Cử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 20/01/2025.",
+      "Nhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.",
+      "Ghi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%",
+      "KT. GIÁM ĐỐC PHÓ GIÁM ĐỐC",
+      "Nguyễn Thị Tường Vi"
+    ],
+    "charCount": 1177,
+    "wordCount": 257,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "1377/SGDĐT-VP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Nguyễn Thị Tường Vi"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 20 tháng 01 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "20/01/2025"
+      }
+    ]
+  }
+}

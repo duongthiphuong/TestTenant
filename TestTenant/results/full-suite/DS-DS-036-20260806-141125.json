@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-036",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Thu hồi chia sẻ — quyền phải mất hiệu lực ngay lập tức",
+  "status": "BLOCKED",
+  "blockedReason": "Kết quả bị nhiễu bởi lỗi đã ghi nhận ở DS-032: tài khoản B (Admin) có user_type='tenant_super_admin' và đã được xác nhận có quyền truy cập ĐẦY ĐỦ tới dữ liệu 'Cá nhân' của người khác BẤT KỂ có chia sẻ hay không. Với chỉ 2 tài khoản thật hiện có (không có tài khoản B thường, không phải super-admin), không thể tách bạch 'thu hồi chia sẻ không có tác dụng ngay' khỏi 'B vốn đã bypass toàn bộ kiểm tra chia sẻ do là tenant_super_admin'. Không tính là FAIL riêng để tránh đếm trùng với DS-032 — nhưng chưa thể kết luận PASS.",
+  "username": "user_A@example.test (chủ sở hữu) / admin_A@example.test (B — tenant_super_admin)",
+  "testData": "QA-AUTOTEST-DS035 (tái sử dụng ngay sau case DS-035)",
+  "expected": "X biến mất khỏi danh sách của B. Mọi thao tác trên trang đang mở sẵn đều bị từ chối (403). API trả 403 ngay khi gọi, không cần B đăng xuất/đăng nhập lại.",
+  "actual": "Kỹ thuật thực hiện: lấy token thật của B (Authorization header) trước khi thu hồi, xác nhận baseline gọi API trả 200. Chủ sở hữu thu hồi chia sẻ trên UI, xác nhận 'Chưa chia sẻ với ai'. Ngay sau đó, gọi lại CHÍNH request đó bằng token cũ của B (mô phỏng B đang mở sẵn trang, chưa reload) → vẫn trả 200 kèm đầy đủ dữ liệu. Không xác định được đây là do thu hồi chia sẻ không có tác dụng ngay, hay do B (tenant_super_admin) chưa bao giờ thực sự bị ràng buộc bởi cơ chế chia sẻ ngay từ đầu (giống DS-032).",
+  "stepsRun": [
+    { "step": "Lấy token B, xác nhận baseline truy cập được (200)", "result": "PASS", "note": "" },
+    { "step": "Chủ sở hữu thu hồi chia sẻ", "result": "PASS", "note": "UI xác nhận 'Chưa chia sẻ với ai'" },
+    { "step": "Gọi lại API bằng token cũ của B ngay sau thu hồi", "result": "BLOCKED", "note": "Vẫn trả 200 — không tách được nguyên nhân do nhiễu với DS-032" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:07:46Z",
+  "finishedAt": "2026-08-06T08:11:25Z"
+}

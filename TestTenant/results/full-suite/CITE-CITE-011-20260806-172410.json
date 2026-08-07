@@ -1,0 +1,18 @@
+{
+  "idCase": "CITE-011",
+  "module": "CITE",
+  "priority": "P2",
+  "title": "Panel tài liệu gốc cho phép cuộn, phóng to và đọc toàn văn",
+  "status": "BLOCKED",
+  "blockedReason": "Tiền điều kiện 'đã mở panel tài liệu gốc từ 1 trích dẫn' không thực hiện được — pipeline nghẽn 0% khiến không có trích dẫn nào tồn tại để bấm mở panel.",
+  "username": "user_A@example.test",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad)",
+  "expected": "Cuộn mượt, đọc được toàn văn. Vùng bôi đậm giữ nguyên khi cuộn. Bấm lại trích dẫn cuộn về đúng vị trí.",
+  "actual": "Không có trích dẫn nào để bấm mở panel — không thực hiện được bất kỳ bước nào của case.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:24:15Z",
+  "finishedAt": "2026-08-06T10:24:15Z"
+}

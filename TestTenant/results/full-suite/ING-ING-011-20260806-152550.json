@@ -1,0 +1,18 @@
+{
+  "idCase": "ING-011",
+  "module": "ING",
+  "priority": "P2",
+  "title": "Tài liệu song ngữ Việt - Anh xen kẽ",
+  "status": "BLOCKED",
+  "blockedReason": "THIẾU DỮ LIỆU đúng nghĩa (tài liệu song ngữ Việt-Anh xen kẽ trong cùng trang) theo DATA MAPPING gốc. Bộ fixture đa ngôn ngữ mới phát hiện (11-dangongu) có LNG-10 trộn 9 ngôn ngữ nhưng không phải cấu trúc song ngữ VI-EN xen kẽ chính xác như case yêu cầu. Ngoài ra pipeline xử lý toàn hệ thống cũng đang bị nghẽn.",
+  "username": "user_A@example.test",
+  "testData": "Không có fixture khớp chính xác",
+  "expected": "Tra cứu đúng nội dung ở cả 2 ngôn ngữ, không mất đoạn nào.",
+  "actual": "Không thực hiện được — thiếu fixture khớp, pipeline nghẽn.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

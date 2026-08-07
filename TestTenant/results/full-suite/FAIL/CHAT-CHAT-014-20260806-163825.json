@@ -1,0 +1,23 @@
+{
+  "idCase": "CHAT-014",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Dừng câu trả lời giữa chừng",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "'Hãy viết một bài luận rất dài khoảng 1500 từ, chia thành 10 phần...' — gửi trong hội thoại ad-hoc trên Trợ lý AI QA-AUTOTEST-SHARED, bấm nút 'Dừng' khi câu trả lời đang ở giai đoạn 'Đang tìm kiếm' (trước khi có token nào được stream ra)",
+  "expected": "Việc sinh văn bản dừng ngay lập tức. Phần đã trả lời được giữ lại và đánh dấu là bị dừng. Ô nhập mở khóa lại. Câu hỏi mới hoạt động bình thường, không bị kẹt trạng thái.",
+  "actual": "Bấm nút 'Dừng' trong lúc trạng thái đang là 'Đang tìm kiếm' (chưa có token nào xuất hiện) — nút 'Dừng' biến mất khỏi giao diện ngay sau khi bấm, nhưng KHÔNG dừng việc sinh câu trả lời: AI tiếp tục xử lý và cuối cùng trả về ĐẦY ĐỦ toàn bộ bài luận 10 phần dài như yêu cầu ban đầu, không có bất kỳ dấu hiệu 'đã bị dừng' nào. Ô nhập bị khóa suốt quá trình (hiện thông báo 'Đang có người hỏi AI trong hội thoại này...') và chỉ mở lại SAU KHI AI trả lời xong hoàn toàn — không mở khóa ngay như kỳ vọng. Kết luận: nút Dừng không có tác dụng thực khi bấm ở giai đoạn 'Đang tìm kiếm' (trước khi bắt đầu stream nội dung) — đây là lỗi rõ ràng, khác hẳn hành vi mong đợi.",
+  "stepsRun": [
+    { "step": "Gửi câu hỏi yêu cầu trả lời dài (1500 từ)", "result": "PASS", "note": "Gửi thành công" },
+    { "step": "Bấm 'Dừng' khi đang ở giai đoạn 'Đang tìm kiếm'", "result": "FAIL", "note": "Nút biến mất nhưng không dừng sinh văn bản" },
+    { "step": "Quan sát trạng thái sau khi bấm Dừng", "result": "FAIL", "note": "AI tiếp tục sinh và trả về đầy đủ toàn bộ 10 phần, không đánh dấu 'đã dừng'" },
+    { "step": "Kiểm tra ô nhập có mở khóa ngay không", "result": "FAIL", "note": "Ô nhập vẫn khóa (thông báo 'Đang có người hỏi AI...') cho đến khi AI trả lời xong hoàn toàn" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:35:28Z",
+  "finishedAt": "2026-08-06T09:38:25Z"
+}

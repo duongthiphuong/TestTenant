@@ -1,0 +1,18 @@
+{
+  "idCase": "CHAT-019",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Chia sẻ cuộc trò chuyện cho cả nhóm",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng nguyên nhân CHAT-018: không có tính năng chia sẻ theo hội thoại trong UI. Ngoài ra, batch trước đã xác nhận thêm: không có luồng chia sẻ theo NHÓM cho bất kỳ đối tượng nào (chỉ chia sẻ trực tiếp theo từng cá nhân, 2 mức quyền) — nên dù có tính năng chia sẻ hội thoại, vẫn thiếu khái niệm 'nhóm' để test vế 'người mới thêm vào nhóm sau vẫn thấy được'.",
+  "username": "user_A@example.test",
+  "testData": "",
+  "expected": "Mọi thành viên trong nhóm truy cập được. Người mới thêm vào nhóm SAU khi chia sẻ cũng thấy được.",
+  "actual": "Không thực thi được — thiếu cả 2 tiền điều kiện (chia sẻ theo hội thoại, và khái niệm nhóm).",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:34:45Z",
+  "finishedAt": "2026-08-06T10:34:45Z"
+}

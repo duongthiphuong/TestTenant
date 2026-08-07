@@ -1,0 +1,19 @@
+{
+  "idCase": "AUTH-038",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Số điện thoại có mã quốc gia +84",
+  "status": "FAIL",
+  "username": "user_A@example.test",
+  "testData": "+84348609376 | 84348609376 | 0348609376 (cùng 1 số thật, 3 cách viết)",
+  "expected": "Hành vi phải NHẤT QUÁN giữa 3 biến thể: hoặc cả 3 đều đăng nhập được, hoặc chỉ dạng 0xxx được chấp nhận còn 2 dạng kia báo lỗi định dạng.",
+  "actual": "KHÔNG nhất quán: '+84348609376' đăng nhập THÀNH CÔNG, '0348609376' đăng nhập THÀNH CÔNG, nhưng '84348609376' (không dấu +) đăng nhập THẤT BẠI. Hệ thống chuẩn hoá được dạng có dấu '+' và dạng nội địa '0xxx', nhưng bỏ sót dạng '84xxx' không dấu '+' — đúng như case mô tả 'FAIL nếu 2 biến thể cùng hợp lệ nhưng cho kết quả khác nhau'.",
+  "stepsRun": [
+    { "step": "Login bằng +84348609376", "result": "PASS", "note": "thành công" },
+    { "step": "Login bằng 84348609376 (không +)", "result": "FAIL", "note": "thất bại — không nhất quán với 2 dạng còn lại" },
+    { "step": "Login bằng 0348609376", "result": "PASS", "note": "thành công" }
+  ],
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:59:00Z",
+  "finishedAt": "2026-08-06T03:59:20Z"
+}

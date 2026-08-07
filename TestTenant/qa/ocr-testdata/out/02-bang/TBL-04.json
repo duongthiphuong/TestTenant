@@ -1,0 +1,250 @@
+{
+  "id": "TBL-04",
+  "file": "TBL-04.pdf",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "DANHSACH",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1024,
+  "bytes": 95575,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS CAO LỘC\nTràng Định, ngày 11 tháng 04 năm 2026\nDANH SÁCH HỌC SINH\nLớp 8C1 — Năm học 2026-2027\nDanh sách lớp 8C1\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Dương Văn Sửu 20/04/2012 Nam Tày Thôn Bản Mạc \n2 Hà Thị Tuyết Nhung 03/02/2011 Nữ Dao Thôn Nà Sầm \n3 Hoàng Thị Ngữ 19/05/2011 Nữ Mông Thôn Pò Đứa Khuyết tật\n4 Bế Văn Cường 26/01/2014 Nữ Nùng Thôn Bản Mạc \n5 Lê Hữu Thọ 02/08/2014 Nam Tày Thôn Nà Rào \n6 Lâm Thị Sửu 10/07/2014 Nam Kinh Thôn Khòn Sli Con thương binh\n7 Trần Văn Đức 09/08/2010 Nữ Tày Thôn Pò Đứa Hộ nghèo\n8 Bùi Thị Hường 23/01/2014 Nam Tày Thôn Pò Đứa \n9 Chu Thị Nữ 03/10/2014 Nam Sán Chay Thôn Bó Củng Hộ nghèo\n10 Vi Văn Thưởng 08/01/2014 Nữ Sán Chay Thôn Nà Sầm \n11 Tạ Thị Ửng 24/03/2010 Nữ Sán Chay Thôn Nà Sầm \n12 Phan Đình Trứ 12/03/2014 Nam Tày Thôn Khòn Sli Con thương binh\n13 Ngô Thị Bích Liễu 24/06/2010 Nữ Mông Thôn Bó Củng Khuyết tật\n14 Vũ Thị Ngọc Ánh 19/01/2010 Nữ Kinh Thôn Khòn Sli Khuyết tật\n15 Đặng Quốc Tuấn 05/09/2011 Nữ Sán Chay Thôn Nà Sầm Khuyết tật\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nGIÁO VIÊN CHỦ NHIỆM\nBùi Thị Hường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS CAO LỘC",
+      "Tràng Định, ngày 11 tháng 04 năm 2026",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 8C1 — Năm học 2026-2027",
+      "Danh sách lớp 8C1",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Dương Văn Sửu 20/04/2012 Nam Tày Thôn Bản Mạc ",
+      "2 Hà Thị Tuyết Nhung 03/02/2011 Nữ Dao Thôn Nà Sầm ",
+      "3 Hoàng Thị Ngữ 19/05/2011 Nữ Mông Thôn Pò Đứa Khuyết tật",
+      "4 Bế Văn Cường 26/01/2014 Nữ Nùng Thôn Bản Mạc ",
+      "5 Lê Hữu Thọ 02/08/2014 Nam Tày Thôn Nà Rào ",
+      "6 Lâm Thị Sửu 10/07/2014 Nam Kinh Thôn Khòn Sli Con thương binh",
+      "7 Trần Văn Đức 09/08/2010 Nữ Tày Thôn Pò Đứa Hộ nghèo",
+      "8 Bùi Thị Hường 23/01/2014 Nam Tày Thôn Pò Đứa ",
+      "9 Chu Thị Nữ 03/10/2014 Nam Sán Chay Thôn Bó Củng Hộ nghèo",
+      "10 Vi Văn Thưởng 08/01/2014 Nữ Sán Chay Thôn Nà Sầm ",
+      "11 Tạ Thị Ửng 24/03/2010 Nữ Sán Chay Thôn Nà Sầm ",
+      "12 Phan Đình Trứ 12/03/2014 Nam Tày Thôn Khòn Sli Con thương binh",
+      "13 Ngô Thị Bích Liễu 24/06/2010 Nữ Mông Thôn Bó Củng Khuyết tật",
+      "14 Vũ Thị Ngọc Ánh 19/01/2010 Nữ Kinh Thôn Khòn Sli Khuyết tật",
+      "15 Đặng Quốc Tuấn 05/09/2011 Nữ Sán Chay Thôn Nà Sầm Khuyết tật",
+      "Ghi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Bùi Thị Hường"
+    ],
+    "charCount": 1148,
+    "wordCount": 242,
+    "table": {
+      "caption": "Danh sách lớp 8C1",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Dương Văn Sửu",
+          "20/04/2012",
+          "Nam",
+          "Tày",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "2",
+          "Hà Thị Tuyết Nhung",
+          "03/02/2011",
+          "Nữ",
+          "Dao",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "3",
+          "Hoàng Thị Ngữ",
+          "19/05/2011",
+          "Nữ",
+          "Mông",
+          "Thôn Pò Đứa",
+          "Khuyết tật"
+        ],
+        [
+          "4",
+          "Bế Văn Cường",
+          "26/01/2014",
+          "Nữ",
+          "Nùng",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "5",
+          "Lê Hữu Thọ",
+          "02/08/2014",
+          "Nam",
+          "Tày",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "6",
+          "Lâm Thị Sửu",
+          "10/07/2014",
+          "Nam",
+          "Kinh",
+          "Thôn Khòn Sli",
+          "Con thương binh"
+        ],
+        [
+          "7",
+          "Trần Văn Đức",
+          "09/08/2010",
+          "Nữ",
+          "Tày",
+          "Thôn Pò Đứa",
+          "Hộ nghèo"
+        ],
+        [
+          "8",
+          "Bùi Thị Hường",
+          "23/01/2014",
+          "Nam",
+          "Tày",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "9",
+          "Chu Thị Nữ",
+          "03/10/2014",
+          "Nam",
+          "Sán Chay",
+          "Thôn Bó Củng",
+          "Hộ nghèo"
+        ],
+        [
+          "10",
+          "Vi Văn Thưởng",
+          "08/01/2014",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "11",
+          "Tạ Thị Ửng",
+          "24/03/2010",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "12",
+          "Phan Đình Trứ",
+          "12/03/2014",
+          "Nam",
+          "Tày",
+          "Thôn Khòn Sli",
+          "Con thương binh"
+        ],
+        [
+          "13",
+          "Ngô Thị Bích Liễu",
+          "24/06/2010",
+          "Nữ",
+          "Mông",
+          "Thôn Bó Củng",
+          "Khuyết tật"
+        ],
+        [
+          "14",
+          "Vũ Thị Ngọc Ánh",
+          "19/01/2010",
+          "Nữ",
+          "Kinh",
+          "Thôn Khòn Sli",
+          "Khuyết tật"
+        ],
+        [
+          "15",
+          "Đặng Quốc Tuấn",
+          "05/09/2011",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          "Khuyết tật"
+        ]
+      ],
+      "cellCount": 112
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Bùi Thị Hường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 11 tháng 04 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "20/04/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "03/02/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "19/05/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/01/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "02/08/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "10/07/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "09/08/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "23/01/2014"
+      }
+    ]
+  }
+}

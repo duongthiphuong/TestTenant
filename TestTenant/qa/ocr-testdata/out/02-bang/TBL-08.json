@@ -1,0 +1,214 @@
+{
+  "id": "TBL-08",
+  "file": "TBL-08.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "DANHSACH",
+  "format": "png",
+  "difficulty": 2,
+  "seed": 1028,
+  "bytes": 586509,
+  "render": {
+    "deviceScaleFactor": 2.48,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "borderless",
+    "multiTierHeader": true,
+    "degrade": {
+      "blur": 0.26,
+      "contrast": 0.93,
+      "rotate": 0.33
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT BẮC SƠN\nTràng Định, ngày 03 tháng 03 năm 2026\nDANH SÁCH HỌC SINH\nLớp 8C2 — Năm học 2026-2027\nDanh sách lớp 8C2\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Trần Đức Hữu 14/01/2012 Nam Tày Thôn Pò Đứa \n2 Đàm Thị Ngọc Tú 24/05/2013 Nam Tày Thôn Bản Mạc Con thương binh\n3 Hoàng Văn Cường 07/09/2011 Nữ Kinh Thôn Nà Rào Khuyết tật\n4 Nguyễn Văn Tưởng 12/11/2013 Nam Kinh Thôn Khòn Sli \n5 Hoàng Thị Nữ 26/04/2010 Nam Tày Thôn Pò Đứa Con thương binh\n6 Chu Văn Lượng 27/02/2010 Nam Dao Thôn Khòn Sli Hộ nghèo\n7 Lê Văn Ửng 01/10/2013 Nữ Mông Thôn Nà Sầm Con thương binh\n8 Dương Văn Sửu 19/04/2012 Nữ Nùng Thôn Bản Mạc Hộ nghèo\n9 Ngô Thị Bích Liễu 19/11/2010 Nữ Mông Thôn Khòn Sli Hộ nghèo\n10 Hoàng Thị Ngữ 09/12/2014 Nữ Tày Thôn Bản Mạc \n11 Nguyễn Thị Tường Vi 28/05/2012 Nữ Sán Chay Thôn Bản Mạc Con thương binh\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nGIÁO VIÊN CHỦ NHIỆM\nLê Hữu Thọ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT BẮC SƠN",
+      "Tràng Định, ngày 03 tháng 03 năm 2026",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 8C2 — Năm học 2026-2027",
+      "Danh sách lớp 8C2",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Trần Đức Hữu 14/01/2012 Nam Tày Thôn Pò Đứa ",
+      "2 Đàm Thị Ngọc Tú 24/05/2013 Nam Tày Thôn Bản Mạc Con thương binh",
+      "3 Hoàng Văn Cường 07/09/2011 Nữ Kinh Thôn Nà Rào Khuyết tật",
+      "4 Nguyễn Văn Tưởng 12/11/2013 Nam Kinh Thôn Khòn Sli ",
+      "5 Hoàng Thị Nữ 26/04/2010 Nam Tày Thôn Pò Đứa Con thương binh",
+      "6 Chu Văn Lượng 27/02/2010 Nam Dao Thôn Khòn Sli Hộ nghèo",
+      "7 Lê Văn Ửng 01/10/2013 Nữ Mông Thôn Nà Sầm Con thương binh",
+      "8 Dương Văn Sửu 19/04/2012 Nữ Nùng Thôn Bản Mạc Hộ nghèo",
+      "9 Ngô Thị Bích Liễu 19/11/2010 Nữ Mông Thôn Khòn Sli Hộ nghèo",
+      "10 Hoàng Thị Ngữ 09/12/2014 Nữ Tày Thôn Bản Mạc ",
+      "11 Nguyễn Thị Tường Vi 28/05/2012 Nữ Sán Chay Thôn Bản Mạc Con thương binh",
+      "Ghi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Lê Hữu Thọ"
+    ],
+    "charCount": 958,
+    "wordCount": 201,
+    "table": {
+      "caption": "Danh sách lớp 8C2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Trần Đức Hữu",
+          "14/01/2012",
+          "Nam",
+          "Tày",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "2",
+          "Đàm Thị Ngọc Tú",
+          "24/05/2013",
+          "Nam",
+          "Tày",
+          "Thôn Bản Mạc",
+          "Con thương binh"
+        ],
+        [
+          "3",
+          "Hoàng Văn Cường",
+          "07/09/2011",
+          "Nữ",
+          "Kinh",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ],
+        [
+          "4",
+          "Nguyễn Văn Tưởng",
+          "12/11/2013",
+          "Nam",
+          "Kinh",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "5",
+          "Hoàng Thị Nữ",
+          "26/04/2010",
+          "Nam",
+          "Tày",
+          "Thôn Pò Đứa",
+          "Con thương binh"
+        ],
+        [
+          "6",
+          "Chu Văn Lượng",
+          "27/02/2010",
+          "Nam",
+          "Dao",
+          "Thôn Khòn Sli",
+          "Hộ nghèo"
+        ],
+        [
+          "7",
+          "Lê Văn Ửng",
+          "01/10/2013",
+          "Nữ",
+          "Mông",
+          "Thôn Nà Sầm",
+          "Con thương binh"
+        ],
+        [
+          "8",
+          "Dương Văn Sửu",
+          "19/04/2012",
+          "Nữ",
+          "Nùng",
+          "Thôn Bản Mạc",
+          "Hộ nghèo"
+        ],
+        [
+          "9",
+          "Ngô Thị Bích Liễu",
+          "19/11/2010",
+          "Nữ",
+          "Mông",
+          "Thôn Khòn Sli",
+          "Hộ nghèo"
+        ],
+        [
+          "10",
+          "Hoàng Thị Ngữ",
+          "09/12/2014",
+          "Nữ",
+          "Tày",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "11",
+          "Nguyễn Thị Tường Vi",
+          "28/05/2012",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Bản Mạc",
+          "Con thương binh"
+        ]
+      ],
+      "cellCount": 84
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Lê Hữu Thọ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 03 tháng 03 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "14/01/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/05/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "07/09/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "12/11/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/04/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "27/02/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "01/10/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "19/04/2012"
+      }
+    ]
+  }
+}

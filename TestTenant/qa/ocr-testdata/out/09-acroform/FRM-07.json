@@ -1,0 +1,41 @@
+{
+  "id": "FRM-07",
+  "file": "FRM-07.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 28209,
+  "fieldCount": 4,
+  "fields": [
+    {
+      "name": "hoTen",
+      "type": "text",
+      "page": 1,
+      "value": "Trần Thị Mai"
+    },
+    {
+      "name": "cccd",
+      "type": "text",
+      "page": 1,
+      "value": "020123456789"
+    },
+    {
+      "name": "dongY",
+      "type": "checkbox",
+      "page": 2,
+      "checked": true
+    },
+    {
+      "name": "khuVuc",
+      "type": "dropdown",
+      "page": 2,
+      "options": [
+        "Miền Bắc",
+        "Miền Trung",
+        "Miền Nam"
+      ],
+      "selected": "Miền Bắc"
+    }
+  ],
+  "formTitle": "Form 2 trang",
+  "pageCount": 2
+}

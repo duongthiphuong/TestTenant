@@ -1,0 +1,18 @@
+{
+  "idCase": "ING-016",
+  "module": "ING",
+  "priority": "P2",
+  "title": "File chỉ chứa trang trắng hoặc toàn khoảng trắng",
+  "status": "BLOCKED",
+  "blockedReason": "Q3 đã chốt và áp dụng cho case này, nhưng pipeline xử lý toàn hệ thống bị nghẽn khiến không xác định được tài liệu có đạt trạng thái cuối (Lỗi/Sẵn sàng) hay đứng yên vĩnh viễn. Chưa tạo được file PDF trắng ad-hoc (không có công cụ render PDF trắng nhanh trong thời gian còn lại của phiên).",
+  "username": "user_A@example.test",
+  "testData": "Chưa tạo được ad-hoc PDF 3 trang trắng",
+  "expected": "Trạng thái 'Lỗi' hoặc 'Sẵn sàng' kèm cảnh báo không tìm thấy nội dung, không treo ở 'Đang xử lý'.",
+  "actual": "Không thực hiện được trong thời gian còn lại của phiên.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

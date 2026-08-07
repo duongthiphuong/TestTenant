@@ -1,0 +1,32 @@
+{
+  "id": "FRM-03",
+  "file": "FRM-03.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 24579,
+  "fieldCount": 3,
+  "fields": [
+    {
+      "name": "daDoc",
+      "type": "checkbox",
+      "page": 1,
+      "label": "Đã đọc quy định",
+      "checked": true
+    },
+    {
+      "name": "dongYDieuKhoan",
+      "type": "checkbox",
+      "page": 1,
+      "label": "Đồng ý điều khoản sử dụng",
+      "checked": false
+    },
+    {
+      "name": "nhanEmail",
+      "type": "checkbox",
+      "page": 1,
+      "label": "Nhận thông báo qua email",
+      "checked": true
+    }
+  ],
+  "formTitle": "Phiếu xác nhận (checkbox)"
+}

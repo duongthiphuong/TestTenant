@@ -1,0 +1,22 @@
+{
+  "idCase": "AUTH-010",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Email vượt độ dài tối đa cho phép (>254 ký tự)",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "email 255 ký tự (local 60 + '@' + domain 194) / Test@12345",
+  "expected": "Địa chỉ 255 ký tự bị TỪ CHỐI ở tầng client (maxlength=254) hoặc tầng server (lỗi định dạng có kiểm soát). Server bắt buộc chặn độc lập kể cả khi client đã chặn. Không lỗi 500, không treo UI.",
+  "actual": "Ô nhập KHÔNG có thuộc tính maxlength (input.getAttribute('maxlength') = null) — chấp nhận trọn vẹn 255 ký tự, không cắt/chặn ở client. Bấm Đăng nhập gửi POST /api/v1/auth/login thành công (HTTP 200), trả về đúng thông báo generic 'Email/số điện thoại hoặc mật khẩu không đúng' — GIỐNG HỆT phản hồi cho một tài khoản không tồn tại bình thường (như AUTH-007), không có bất kỳ dấu hiệu nào cho thấy server kiểm tra độ dài email riêng biệt (không có lỗi 400/422 dạng 'email quá dài'). Không lỗi 500, không treo UI — nhưng không có bằng chứng nào cho thấy hệ thống thực sự validate giới hạn RFC 5321 (254 ký tự) ở BẤT KỲ tầng nào; hệ thống chỉ đơn thuần thử xác thực với chuỗi bất kỳ độ dài nào rồi trả lỗi chung vì tài khoản không khớp.",
+  "stepsRun": [
+    { "step": "1) Dán email 255 ký tự vào ô email", "result": "FAIL", "note": "Không bị chặn/cắt bởi maxlength, ô nhập chấp nhận đủ 255 ký tự" },
+    { "step": "2) Nhập mật khẩu hợp lệ", "result": "PASS", "note": "" },
+    { "step": "3) Bấm Đăng nhập", "result": "FAIL", "note": "Request gửi lên server thành công (200), không có lỗi validate độ dài riêng — chỉ trả lỗi generic sai thông tin đăng nhập giống mọi tài khoản không tồn tại khác" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:15:12",
+  "finishedAt": "2026-08-06T14:16:00"
+}

@@ -1,0 +1,20 @@
+{
+  "idCase": "ING-005",
+  "module": "ING",
+  "priority": "P0",
+  "title": "Nhận diện đúng hệ thống tiêu đề phân cấp",
+  "status": "BLOCKED",
+  "blockedReason": "Cùng nguyên nhân hạ tầng — pipeline xử lý tài liệu không hoạt động. Ghi chú riêng: DATA MAPPING gốc của batch từng liệt kê case này là 'THIẾU DỮ LIỆU (.docx)' vì bộ ocr-testdata cũ không sinh .docx — khoảng trống này ĐÃ ĐƯỢC LẤP bằng bộ sinh DOCX mới (qa/ocr-testdata/out/06-docx-heading/, có heading phân cấp H1-H4 thật) được bổ sung trong phiên làm việc trước. Vấn đề còn lại thuần là hạ tầng, không còn thiếu dữ liệu.",
+  "username": "user_A@example.test",
+  "testData": "out/06-docx-heading/DOCX-06.docx (heading phân cấp 4 tầng) — đã tải lên, kẹt 0%",
+  "expected": "Đoạn văn được gán đúng ngữ cảnh phân cấp (VD: Chương II > Điều 5 > Khoản 3).",
+  "actual": "Không thể chạy được vì tài liệu chưa bao giờ đạt 'Sẵn sàng'.",
+  "stepsRun": [
+    { "step": "Tải DOCX-06.docx, chờ Sẵn sàng", "result": "BLOCKED", "note": "Đứng ở 0%" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:20:52Z",
+  "finishedAt": "2026-08-06T08:21:44Z"
+}

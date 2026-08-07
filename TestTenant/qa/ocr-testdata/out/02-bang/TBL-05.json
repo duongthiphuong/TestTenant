@@ -1,0 +1,300 @@
+{
+  "id": "TBL-05",
+  "file": "TBL-05.pdf",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BANGDIEM",
+  "format": "pdf",
+  "difficulty": 2,
+  "seed": 1025,
+  "bytes": 101481,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": true,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT VĂN QUAN\nHữu Lũng, ngày 28 tháng 07 năm 2025\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 9D2 — Học kỳ I, năm học 2025-2026\nBảng điểm lớp 9D2\nSTT Họ và tên Toán học Sinh học Giáo dục công dân Tiếng Anh Địa lí Lịch sử ĐTB Học lực Hạnh kiểm\n1 Đặng Quốc Tuấn 9,3 7,6 4,9 5,3 9,3 8,1 7,4 Khá Khá\n2 Nguyễn Văn Tưởng 4,7 4,4 6,6 7,1 7,4 5,4 5,9 Đạt Tốt\n3 Phạm Thị Mỹ Duyên 4,8 8,9 9,3 9,7 8,7 8,2 8,3 Tốt Đạt\n4 Dương Văn Sửu 9,7 4,5 6,0 6,0 10,0 8,9 7,5 Tốt Khá\n5 Phùng Văn Ổn 5,2 5,6 8,9 7,4 6,5 7,1 6,8 Khá Khá\n6 Cao Thị Ửu 5,7 5,8 8,0 7,5 9,6 10,0 7,8 Chưa đạt Đạt\n7 Hoàng Thị Ngữ 6,9 5,2 5,0 5,0 8,0 4,5 5,8 Chưa đạt Cần cố gắng\n8 Lê Văn Ửng 4,6 7,5 6,5 7,9 4,4 6,4 6,2 Tốt Đạt\n9 Lê Thị Ngữ 7,6 6,5 4,1 4,4 5,6 9,4 6,3 Chưa đạt Tốt\n10 Trần Thị Tửu 6,2 8,3 10,0 8,0 4,9 5,7 7,2 Chưa đạt Cần cố gắng\n11 Bùi Thị Hường 7,0 4,4 8,8 6,7 9,6 8,4 7,5 Tốt Tốt\n12 Chu Văn Lượng 7,8 4,0 5,7 9,8 4,4 9,1 6,8 Khá Đạt\n13 Lương Thị Ửng 8,9 10,0 9,8 4,3 8,0 7,3 8,0 Chưa đạt Cần cố gắng\n14 Trịnh Xuân Nghĩa 8,7 9,7 5,2 8,0 6,9 9,6 8,0 Tốt Cần cố gắng\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nNgô Thị Bích Liễu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT VĂN QUAN",
+      "Hữu Lũng, ngày 28 tháng 07 năm 2025",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 9D2 — Học kỳ I, năm học 2025-2026",
+      "Bảng điểm lớp 9D2",
+      "STT Họ và tên Toán học Sinh học Giáo dục công dân Tiếng Anh Địa lí Lịch sử ĐTB Học lực Hạnh kiểm",
+      "1 Đặng Quốc Tuấn 9,3 7,6 4,9 5,3 9,3 8,1 7,4 Khá Khá",
+      "2 Nguyễn Văn Tưởng 4,7 4,4 6,6 7,1 7,4 5,4 5,9 Đạt Tốt",
+      "3 Phạm Thị Mỹ Duyên 4,8 8,9 9,3 9,7 8,7 8,2 8,3 Tốt Đạt",
+      "4 Dương Văn Sửu 9,7 4,5 6,0 6,0 10,0 8,9 7,5 Tốt Khá",
+      "5 Phùng Văn Ổn 5,2 5,6 8,9 7,4 6,5 7,1 6,8 Khá Khá",
+      "6 Cao Thị Ửu 5,7 5,8 8,0 7,5 9,6 10,0 7,8 Chưa đạt Đạt",
+      "7 Hoàng Thị Ngữ 6,9 5,2 5,0 5,0 8,0 4,5 5,8 Chưa đạt Cần cố gắng",
+      "8 Lê Văn Ửng 4,6 7,5 6,5 7,9 4,4 6,4 6,2 Tốt Đạt",
+      "9 Lê Thị Ngữ 7,6 6,5 4,1 4,4 5,6 9,4 6,3 Chưa đạt Tốt",
+      "10 Trần Thị Tửu 6,2 8,3 10,0 8,0 4,9 5,7 7,2 Chưa đạt Cần cố gắng",
+      "11 Bùi Thị Hường 7,0 4,4 8,8 6,7 9,6 8,4 7,5 Tốt Tốt",
+      "12 Chu Văn Lượng 7,8 4,0 5,7 9,8 4,4 9,1 6,8 Khá Đạt",
+      "13 Lương Thị Ửng 8,9 10,0 9,8 4,3 8,0 7,3 8,0 Chưa đạt Cần cố gắng",
+      "14 Trịnh Xuân Nghĩa 8,7 9,7 5,2 8,0 6,9 9,6 8,0 Tốt Cần cố gắng",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Ngô Thị Bích Liễu"
+    ],
+    "charCount": 1201,
+    "wordCount": 288,
+    "table": {
+      "caption": "Bảng điểm lớp 9D2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Toán học",
+        "Sinh học",
+        "Giáo dục công dân",
+        "Tiếng Anh",
+        "Địa lí",
+        "Lịch sử",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Đặng Quốc Tuấn",
+          "9,3",
+          "7,6",
+          "4,9",
+          "5,3",
+          "9,3",
+          "8,1",
+          "7,4",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "2",
+          "Nguyễn Văn Tưởng",
+          "4,7",
+          "4,4",
+          "6,6",
+          "7,1",
+          "7,4",
+          "5,4",
+          "5,9",
+          "Đạt",
+          "Tốt"
+        ],
+        [
+          "3",
+          "Phạm Thị Mỹ Duyên",
+          "4,8",
+          "8,9",
+          "9,3",
+          "9,7",
+          "8,7",
+          "8,2",
+          "8,3",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "4",
+          "Dương Văn Sửu",
+          "9,7",
+          "4,5",
+          "6,0",
+          "6,0",
+          "10,0",
+          "8,9",
+          "7,5",
+          "Tốt",
+          "Khá"
+        ],
+        [
+          "5",
+          "Phùng Văn Ổn",
+          "5,2",
+          "5,6",
+          "8,9",
+          "7,4",
+          "6,5",
+          "7,1",
+          "6,8",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "6",
+          "Cao Thị Ửu",
+          "5,7",
+          "5,8",
+          "8,0",
+          "7,5",
+          "9,6",
+          "10,0",
+          "7,8",
+          "Chưa đạt",
+          "Đạt"
+        ],
+        [
+          "7",
+          "Hoàng Thị Ngữ",
+          "6,9",
+          "5,2",
+          "5,0",
+          "5,0",
+          "8,0",
+          "4,5",
+          "5,8",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "8",
+          "Lê Văn Ửng",
+          "4,6",
+          "7,5",
+          "6,5",
+          "7,9",
+          "4,4",
+          "6,4",
+          "6,2",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "9",
+          "Lê Thị Ngữ",
+          "7,6",
+          "6,5",
+          "4,1",
+          "4,4",
+          "5,6",
+          "9,4",
+          "6,3",
+          "Chưa đạt",
+          "Tốt"
+        ],
+        [
+          "10",
+          "Trần Thị Tửu",
+          "6,2",
+          "8,3",
+          "10,0",
+          "8,0",
+          "4,9",
+          "5,7",
+          "7,2",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "11",
+          "Bùi Thị Hường",
+          "7,0",
+          "4,4",
+          "8,8",
+          "6,7",
+          "9,6",
+          "8,4",
+          "7,5",
+          "Tốt",
+          "Tốt"
+        ],
+        [
+          "12",
+          "Chu Văn Lượng",
+          "7,8",
+          "4,0",
+          "5,7",
+          "9,8",
+          "4,4",
+          "9,1",
+          "6,8",
+          "Khá",
+          "Đạt"
+        ],
+        [
+          "13",
+          "Lương Thị Ửng",
+          "8,9",
+          "10,0",
+          "9,8",
+          "4,3",
+          "8,0",
+          "7,3",
+          "8,0",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "14",
+          "Trịnh Xuân Nghĩa",
+          "8,7",
+          "9,7",
+          "5,2",
+          "8,0",
+          "6,9",
+          "9,6",
+          "8,0",
+          "Tốt",
+          "Cần cố gắng"
+        ]
+      ],
+      "cellCount": 165
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Ngô Thị Bích Liễu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 28 tháng 07 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7,6"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,1"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7,4"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,4"
+      }
+    ]
+  }
+}

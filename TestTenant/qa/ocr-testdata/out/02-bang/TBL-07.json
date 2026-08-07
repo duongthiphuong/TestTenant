@@ -1,0 +1,153 @@
+{
+  "id": "TBL-07",
+  "file": "TBL-07.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BAOCAO",
+  "format": "png",
+  "difficulty": 2,
+  "seed": 1027,
+  "bytes": 474583,
+  "render": {
+    "deviceScaleFactor": 2.56,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.22,
+      "contrast": 0.94,
+      "rotate": -0.28
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT VIỆT BẮC\nSố: 136/BC-NT\nHữu Lũng, ngày 12 tháng 11 năm 2024\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2024-2025\nTổng số học sinh toàn trường là 1.141 em, chia thành 26 lớp. Tổng số cán bộ, giáo viên, nhân viên là 65 người, trong đó 50 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 3 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 1.711.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 90 17 35 36 2 97,78\n2 Khối 7 145 12 41 90 2 98,62\n3 Khối 8 138 29 48 59 2 98,55\n4 Khối 9 121 21 30 68 2 98,35\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nHIỆU TRƯỞNG\nCao Thị Ửu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT VIỆT BẮC",
+      "Số: 136/BC-NT",
+      "Hữu Lũng, ngày 12 tháng 11 năm 2024",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2024-2025",
+      "Tổng số học sinh toàn trường là 1.141 em, chia thành 26 lớp. Tổng số cán bộ, giáo viên, nhân viên là 65 người, trong đó 50 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 3 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 1.711.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 90 17 35 36 2 97,78",
+      "2 Khối 7 145 12 41 90 2 98,62",
+      "3 Khối 8 138 29 48 59 2 98,55",
+      "4 Khối 9 121 21 30 68 2 98,35",
+      "Ghi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)",
+      "HIỆU TRƯỞNG",
+      "Cao Thị Ửu"
+    ],
+    "charCount": 983,
+    "wordCount": 230,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "90",
+          "17",
+          "35",
+          "36",
+          "2",
+          "97,78"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "145",
+          "12",
+          "41",
+          "90",
+          "2",
+          "98,62"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "138",
+          "29",
+          "48",
+          "59",
+          "2",
+          "98,55"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "121",
+          "21",
+          "30",
+          "68",
+          "2",
+          "98,35"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "136/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Cao Thị Ửu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 12 tháng 11 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.141"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.711.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "97,78"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,62"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,55"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,35"
+      }
+    ]
+  }
+}

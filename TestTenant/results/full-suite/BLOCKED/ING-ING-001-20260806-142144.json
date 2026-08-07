@@ -1,0 +1,20 @@
+{
+  "idCase": "ING-001",
+  "module": "ING",
+  "priority": "P0",
+  "title": "Bảng biểu đơn giản được giữ nguyên cấu trúc hàng/cột",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline xử lý/phân tích tài liệu không hoạt động: mọi tài liệu tải lên (kể cả file mới hoàn toàn, khác hẳn các file bị ảnh hưởng bởi outage trước đó) đều đứng yên ở 'Đang phân tích 0%' sau hơn 90 giây quan sát, dù AI chat đã hoạt động lại bình thường (đã xác minh riêng — không phải cùng lỗi quota AI). Không có cách nào đạt 'Sẵn sàng' để đối chiếu nội dung bảng.",
+  "username": "user_A@example.test",
+  "testData": "out/02-bang/TBL-01.pdf (trong QA-AUTOTEST-SHARED) và out/02-bang/TBL-02.pdf (tải mới, cùng bị kẹt 0%)",
+  "expected": "Giá trị trả về khớp CHÍNH XÁC với ô giao giữa hàng/cột tương ứng trong bảng.",
+  "actual": "Không thể chạy được bước cốt lõi (hỏi Bot về 1 ô cụ thể) vì tài liệu chưa bao giờ đạt 'Sẵn sàng'.",
+  "stepsRun": [
+    { "step": "Tải file bảng lên, chờ Sẵn sàng", "result": "BLOCKED", "note": "Đứng ở 0% quá 90s, xác nhận qua nhiều lần F5" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:13:00Z",
+  "finishedAt": "2026-08-06T08:21:44Z"
+}

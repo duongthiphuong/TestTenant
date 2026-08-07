@@ -1,0 +1,12 @@
+{
+  "id": "MAL-06",
+  "file": "MAL-06.xlsx",
+  "category": "MAL",
+  "categoryLabel": "Kiểm thử phát hiện macro/JS",
+  "bytes": 6486,
+  "benign": true,
+  "note": "Tệp kiểm thử phát hiện, không chứa mã thực thi độc hại thật.",
+  "format": "xlsx",
+  "signal": "static text string shaped like a DDE formula (cmd|), stored as plain text — not a live formula, does not execute",
+  "cellA2IsFormula": false
+}

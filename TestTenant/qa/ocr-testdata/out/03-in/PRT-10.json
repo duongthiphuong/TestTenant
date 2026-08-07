@@ -1,0 +1,80 @@
+{
+  "id": "PRT-10",
+  "file": "PRT-10.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "THONGBAO",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1050,
+  "bytes": 100001,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT CHUYÊN CHU VĂN AN\nSố: 17/TB-NT\nHữu Lũng, ngày 20 tháng 09 năm 2025\nTHÔNG BÁO\nVề việc tổ chức kỳ thi khảo sát chất lượng học kỳ I\nThực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:\n1. Thời gian và địa điểm\nThời gian: từ 20/09/2025 đến 25/09/2025\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Phùng Văn Ổn chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nCHỦ TỊCH CÔNG ĐOÀN\nTrần Đức Hữu",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT CHUYÊN CHU VĂN AN",
+      "Số: 17/TB-NT",
+      "Hữu Lũng, ngày 20 tháng 09 năm 2025",
+      "THÔNG BÁO",
+      "Về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I",
+      "Thực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:",
+      "1. Thời gian và địa điểm",
+      "Thời gian: từ 20/09/2025 đến 25/09/2025",
+      "Địa điểm: Hội trường tầng 2, khu nhà A",
+      "2. Thành phần tham dự",
+      "Ban Giám hiệu nhà trường",
+      "Toàn thể giáo viên chủ nhiệm các khối lớp",
+      "Đại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên",
+      "3. Tổ chức thực hiện",
+      "Giao đồng chí Phùng Văn Ổn chịu trách nhiệm chuẩn bị cơ sở vật chất",
+      "Các tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "CHỦ TỊCH CÔNG ĐOÀN",
+      "Trần Đức Hữu"
+    ],
+    "charCount": 848,
+    "wordCount": 179,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "17/TB-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "THÔNG BÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Trần Đức Hữu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 20 tháng 09 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "20/09/2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "25/09/2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.812.345"
+      }
+    ]
+  }
+}

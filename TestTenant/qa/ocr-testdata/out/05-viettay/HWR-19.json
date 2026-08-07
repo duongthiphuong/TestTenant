@@ -1,0 +1,70 @@
+{
+  "id": "HWR-19",
+  "file": "HWR-19.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "PHIEUTHU",
+  "format": "png",
+  "difficulty": 5,
+  "seed": 1099,
+  "bytes": 287061,
+  "render": {
+    "deviceScaleFactor": 1.57,
+    "jpegQuality": null,
+    "font": "Mistral",
+    "handwriting": true,
+    "jitter": 1.43,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.51,
+      "contrast": 0.87,
+      "rotate": -1.03
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS CAO LỘC\nQuyển số: 19 — Số: 0181\nCao Lộc, ngày 17 tháng 06 năm 2026\nPHIẾU THU\nHọ tên người nộp tiền: Trần Văn Đức\nĐịa chỉ: Thôn Bản Mạc, xã Chi Lăng\nLý do nộp: Nộp quỹ hoạt động Đoàn - Đội\nSố tiền: 6.405.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 6.405.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nLý Thị Kim Oanh",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS CAO LỘC",
+      "Quyển số: 19 — Số: 0181",
+      "Cao Lộc, ngày 17 tháng 06 năm 2026",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Trần Văn Đức",
+      "Địa chỉ: Thôn Bản Mạc, xã Chi Lăng",
+      "Lý do nộp: Nộp quỹ hoạt động Đoàn - Đội",
+      "Số tiền: 6.405.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 6.405.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Lý Thị Kim Oanh"
+    ],
+    "charCount": 396,
+    "wordCount": 89,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 19 — Số: 0181"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Lý Thị Kim Oanh"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 17 tháng 06 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6.405.000"
+      }
+    ]
+  }
+}

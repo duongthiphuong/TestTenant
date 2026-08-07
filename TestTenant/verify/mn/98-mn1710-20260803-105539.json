@@ -1,0 +1,14 @@
+{
+  "stt": 98,
+  "name": "Trường Mầm non 17-10",
+  "domain": "mn1710",
+  "baseUrl": "https://mn1710.langson.edu.vn",
+  "originalCmt": "_ Hiển thị edtech\n- Đội ngũ giáo viên 404\n_ Không hiển thị đơn vị",
+  "checkedAt": "2026-08-03T10:55:39Z",
+  "bugs": [
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." },
+    { "claim": "Đội ngũ giáo viên 404", "status": "FIXED", "evidence": "Trang /chuyen-muc-nhan-su/doi-ngu-giao-vien tải bình thường, empty-state hợp lệ 'Chưa có hồ sơ nhân sự.'" },
+    { "claim": "Không hiển thị đơn vị (thiếu mục Đơn vị)", "status": "STILL_BUG", "evidence": "Không tìm thấy mục 'Đơn vị' ở bất kỳ đâu trong sidebar admin." }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

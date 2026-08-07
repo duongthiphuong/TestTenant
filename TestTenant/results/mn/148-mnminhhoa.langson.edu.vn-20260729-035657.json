@@ -1,0 +1,44 @@
+{
+  "stt": 148,
+  "baseUrl": "https://mnminhhoa.langson.edu.vn/",
+  "etestUrl": "https://mnminhhoa-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-29T03:55:06Z",
+  "finishedAt": "2026-07-29T03:56:57Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_check"],
+  "adminMenuItems": [
+    "Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập",
+    "Quản lý tài khoản","Người dùng",
+    "Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp",
+    "Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh",
+    "Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail",
+    "Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu",
+    "Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu",
+    "Log",
+    "Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê",
+    "Gói thuê dịch vụ","Tổng quan","Quản lý dung lượng tệp tin",
+    "Quy trình biên tập","Quản lý đồng bộ",
+    "Hướng dẫn sử dụng"
+  ],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "durationMs": 4000, "url": "https://mnminhhoa.langson.edu.vn/", "message": "Login OK." },
+    {
+      "id": "01b_admin_menu_check", "name": "Mở trang quản trị, check đủ menu theo baseline quantri", "status": "FAIL", "durationMs": 3000, "url": "https://mnminhhoa.langson.edu.vn/Admin",
+      "message": "Cùng pattern lỗi như các tenant trước: thiếu 'Đơn vị' và 'Ngân hàng đề thi & câu hỏi'.",
+      "missingMenuItems": ["Đơn vị","Ngân hàng đề thi & câu hỏi","Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi","Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Cộng đồng > Quản lý bình luận > Danh sách bình luận (0)","Cộng đồng > Quản lý bình luận > Hạn chế / chặn email (0)","Cộng đồng > Tin thư > Người nhận","Cộng đồng > Tin thư > Mẫu tin","Cộng đồng > Tin thư > Chiến dịch","Cộng đồng > Tin thư > Địa chỉ Mail"],
+      "adminMenuItemsFull": ["(xem field adminMenuItems ở gốc JSON)"]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "durationMs": 2000, "url": "https://mnminhhoa.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create", "message": "Tất cả field hiển thị đủ. 0 tin -> dropdown hành động SKIPPED. Combobox trạng thái có đủ option." },
+    { "id": "03_public_menu_crawl", "name": "Crawl menu công khai", "status": "PASS", "durationMs": 3000, "url": "https://mnminhhoa.langson.edu.vn/", "message": "16/16 internal link PASS, không truncated, không external link." },
+    { "id": "04_footer_links", "name": "Chân trang", "status": "PASS", "durationMs": 1000, "url": "https://mnminhhoa.langson.edu.vn/", "message": "4/4 link chân trang PASS." },
+    { "id": "05_theme_check", "name": "Xác định theme", "status": "PASS", "durationMs": 200, "url": "https://mnminhhoa.langson.edu.vn/", "message": "body class chứa 'mamnon', khớp CAP_HOC=MN." },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "PASS", "durationMs": 6000, "url": "https://mnminhhoa.langson.edu.vn/Admin", "message": "51 link tìm thấy (truncated=true), 25/25 link đầu PASS. Hướng dẫn sử dụng PASS. Cấu hình nâng cao (Thư viện tài nguyên) PASS." },
+    { "id": "07_theme_specific_check", "name": "Check riêng theo theme MN", "status": "PASS", "durationMs": 100, "url": "https://mnminhhoa.langson.edu.vn/Admin", "message": "Không có 'Tạo thời khóa biểu'." },
+    { "id": "08_etest_exams", "name": "Etest exams", "status": "PASS", "durationMs": 3000, "url": "https://mnminhhoa-etest.langson.edu.vn/admin/exams", "message": "Tất cả assertion PASS." }
+  ]
+}

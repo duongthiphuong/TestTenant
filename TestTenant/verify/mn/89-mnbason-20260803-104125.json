@@ -1,0 +1,13 @@
+{
+  "stt": 89,
+  "name": "Trường MN Ba Sơn",
+  "domain": "mnbason",
+  "baseUrl": "https://mnbason.langson.edu.vn",
+  "originalCmt": "_ Hỏi đáp lỗi 500\nhiển thị edtech",
+  "checkedAt": "2026-08-03T10:41:25Z",
+  "bugs": [
+    { "claim": "Hỏi đáp lỗi 500", "status": "FIXED", "evidence": "Trang /hoi-dap tải bình thường, hiển thị empty-state hợp lệ 'Chưa có câu hỏi nào được công bố.' — không có lỗi 500." },
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

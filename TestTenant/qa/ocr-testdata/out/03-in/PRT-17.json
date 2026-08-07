@@ -1,0 +1,200 @@
+{
+  "id": "PRT-17",
+  "file": "PRT-17.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "DANHSACH",
+  "format": "pdf",
+  "difficulty": 3,
+  "seed": 1057,
+  "bytes": 95024,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 2,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC KỲ LỪA\nLạng Sơn, ngày 16 tháng 11 năm 2026\nDANH SÁCH HỌC SINH\nLớp 7B2 — Năm học 2026-2027\nDanh sách lớp 7B2\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Lê Văn Ửng 07/04/2012 Nữ Sán Chay Thôn Bó Củng Khuyết tật\n2 Đỗ Minh Khôi 10/03/2011 Nam Tày Thôn Bó Củng Hộ nghèo\n3 Vi Văn Thưởng 16/09/2011 Nam Tày Thôn Pò Đứa Khuyết tật\n4 Triệu Văn Ngữ 26/11/2011 Nam Tày Thôn Pò Đứa Con thương binh\n5 Trần Thị Tửu 26/07/2013 Nam Nùng Thôn Bó Củng \n6 Bế Văn Cường 08/09/2012 Nam Kinh Thôn Pò Đứa Con thương binh\n7 Lê Hữu Thọ 08/02/2011 Nữ Nùng Thôn Bó Củng Con thương binh\n8 La Thị Ưng 10/09/2010 Nữ Kinh Thôn Bó Củng Khuyết tật\n9 Trịnh Xuân Nghĩa 15/11/2013 Nữ Tày Thôn Nà Rào \n10 Mai Thị Lựu 25/02/2011 Nữ Kinh Thôn Nà Sầm \nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nGIÁO VIÊN CHỦ NHIỆM\nVi Văn Thưởng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC KỲ LỪA",
+      "Lạng Sơn, ngày 16 tháng 11 năm 2026",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 7B2 — Năm học 2026-2027",
+      "Danh sách lớp 7B2",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Lê Văn Ửng 07/04/2012 Nữ Sán Chay Thôn Bó Củng Khuyết tật",
+      "2 Đỗ Minh Khôi 10/03/2011 Nam Tày Thôn Bó Củng Hộ nghèo",
+      "3 Vi Văn Thưởng 16/09/2011 Nam Tày Thôn Pò Đứa Khuyết tật",
+      "4 Triệu Văn Ngữ 26/11/2011 Nam Tày Thôn Pò Đứa Con thương binh",
+      "5 Trần Thị Tửu 26/07/2013 Nam Nùng Thôn Bó Củng ",
+      "6 Bế Văn Cường 08/09/2012 Nam Kinh Thôn Pò Đứa Con thương binh",
+      "7 Lê Hữu Thọ 08/02/2011 Nữ Nùng Thôn Bó Củng Con thương binh",
+      "8 La Thị Ưng 10/09/2010 Nữ Kinh Thôn Bó Củng Khuyết tật",
+      "9 Trịnh Xuân Nghĩa 15/11/2013 Nữ Tày Thôn Nà Rào ",
+      "10 Mai Thị Lựu 25/02/2011 Nữ Kinh Thôn Nà Sầm ",
+      "Ghi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Vi Văn Thưởng"
+    ],
+    "charCount": 875,
+    "wordCount": 186,
+    "table": {
+      "caption": "Danh sách lớp 7B2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Lê Văn Ửng",
+          "07/04/2012",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Bó Củng",
+          "Khuyết tật"
+        ],
+        [
+          "2",
+          "Đỗ Minh Khôi",
+          "10/03/2011",
+          "Nam",
+          "Tày",
+          "Thôn Bó Củng",
+          "Hộ nghèo"
+        ],
+        [
+          "3",
+          "Vi Văn Thưởng",
+          "16/09/2011",
+          "Nam",
+          "Tày",
+          "Thôn Pò Đứa",
+          "Khuyết tật"
+        ],
+        [
+          "4",
+          "Triệu Văn Ngữ",
+          "26/11/2011",
+          "Nam",
+          "Tày",
+          "Thôn Pò Đứa",
+          "Con thương binh"
+        ],
+        [
+          "5",
+          "Trần Thị Tửu",
+          "26/07/2013",
+          "Nam",
+          "Nùng",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "6",
+          "Bế Văn Cường",
+          "08/09/2012",
+          "Nam",
+          "Kinh",
+          "Thôn Pò Đứa",
+          "Con thương binh"
+        ],
+        [
+          "7",
+          "Lê Hữu Thọ",
+          "08/02/2011",
+          "Nữ",
+          "Nùng",
+          "Thôn Bó Củng",
+          "Con thương binh"
+        ],
+        [
+          "8",
+          "La Thị Ưng",
+          "10/09/2010",
+          "Nữ",
+          "Kinh",
+          "Thôn Bó Củng",
+          "Khuyết tật"
+        ],
+        [
+          "9",
+          "Trịnh Xuân Nghĩa",
+          "15/11/2013",
+          "Nữ",
+          "Tày",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "10",
+          "Mai Thị Lựu",
+          "25/02/2011",
+          "Nữ",
+          "Kinh",
+          "Thôn Nà Sầm",
+          ""
+        ]
+      ],
+      "cellCount": 77
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Vi Văn Thưởng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 16 tháng 11 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "07/04/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "10/03/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "16/09/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/11/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/07/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "08/09/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "08/02/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "10/09/2010"
+      }
+    ]
+  }
+}

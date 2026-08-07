@@ -1,0 +1,18 @@
+{
+  "idCase": "AUTH-022",
+  "module": "AUTH",
+  "priority": "P0",
+  "title": "Chống brute-force — khóa/giới hạn sau N lần sai liên tiếp",
+  "status": "BLOCKED",
+  "blockedReason": "Hard Rule 7: không có tài khoản throwaway riêng. Chỉ có 2 tài khoản thật (User/Admin) dùng cho toàn bộ 210 case — brute-force sai mật khẩu 5-10 lần liên tiếp lên tài khoản chính có rủi ro tự khóa mất quyền test giữa batch, quá tốn kém so với lợi ích của 1 case. Không thực thi thật.",
+  "username": "user_A@example.test",
+  "testData": "qa.lock@lumina.vn / sai_x10 (dữ liệu minh họa gốc, không dùng)",
+  "expected": "Từ ngưỡng quy định: hiện CAPTCHA, hoặc khóa tạm thời có đếm ngược, hoặc trả HTTP 429. Ngay cả khi nhập đúng mật khẩu trong thời gian khóa cũng phải bị chặn.",
+  "actual": "Không thực thi trên UI để tránh rủi ro tự khóa tài khoản chính. Không có bằng chứng quan sát được.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:53:36Z",
+  "finishedAt": "2026-08-06T03:53:36Z"
+}

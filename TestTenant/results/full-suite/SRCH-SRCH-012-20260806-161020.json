@@ -1,0 +1,18 @@
+{
+  "idCase": "SRCH-012",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Kết quả sắp xếp theo độ liên quan giảm dần",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline nghẽn 0% — không có tài liệu Sẵn sàng nào để tạo ra danh sách kết quả thật cho việc kiểm tra thứ tự sắp xếp.",
+  "username": "user_A@example.test",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Kết quả liên quan nhất ở vị trí đầu, điểm tương đồng giảm dần đúng thứ tự.",
+  "actual": "Không có kết quả nào được trả về (0 tài liệu đã index) nên không có danh sách để kiểm tra thứ tự.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:10:00Z",
+  "finishedAt": "2026-08-06T09:10:00Z"
+}

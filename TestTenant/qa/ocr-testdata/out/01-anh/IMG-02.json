@@ -1,0 +1,88 @@
+{
+  "id": "IMG-02",
+  "file": "IMG-02.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "BIENBAN",
+  "format": "jpeg",
+  "difficulty": 1,
+  "seed": 1002,
+  "bytes": 500805,
+  "render": {
+    "deviceScaleFactor": 2.9,
+    "jpegQuality": 92,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": 0.09,
+      "grayscale": 0
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS HỮU LŨNG\nSố: 53/BB-HĐ\nLạng Sơn, ngày 13 tháng 07 năm 2025\nBIÊN BẢN HỌP\nRà soát cơ sở vật chất, thiết bị dạy học chuẩn bị cho năm học mới\nHôm nay, vào hồi 11 giờ 00 phút, ngày 13 tháng 07 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Hà Thị Tuyết Nhung\nThư ký: Vi Văn Thưởng\nThành viên: Nguyễn Thị Tường Vi\nThành viên: Trịnh Xuân Nghĩa\nII. Nội dung cuộc họp\nĐồng chí Hà Thị Tuyết Nhung thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 11 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 23/42 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 10 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm\nTHƯ KÝ\nVi Văn Thưởng\nCHỦ TRÌ\nHà Thị Tuyết Nhung",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS HỮU LŨNG",
+      "Số: 53/BB-HĐ",
+      "Lạng Sơn, ngày 13 tháng 07 năm 2025",
+      "BIÊN BẢN HỌP",
+      "Rà soát cơ sở vật chất, thiết bị dạy học chuẩn bị cho năm học mới",
+      "Hôm nay, vào hồi 11 giờ 00 phút, ngày 13 tháng 07 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Hà Thị Tuyết Nhung",
+      "Thư ký: Vi Văn Thưởng",
+      "Thành viên: Nguyễn Thị Tường Vi",
+      "Thành viên: Trịnh Xuân Nghĩa",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Hà Thị Tuyết Nhung thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 11 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 23/42 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 10 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm",
+      "THƯ KÝ",
+      "Vi Văn Thưởng",
+      "CHỦ TRÌ",
+      "Hà Thị Tuyết Nhung"
+    ],
+    "charCount": 1069,
+    "wordCount": 231,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "53/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Vi Văn Thưởng"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Hà Thị Tuyết Nhung"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 13 tháng 07 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.234.567"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1,5%"
+      }
+    ]
+  }
+}

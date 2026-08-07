@@ -1,0 +1,126 @@
+{
+  "id": "TBL-10",
+  "file": "TBL-10.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "THOIKHOABIEU",
+  "format": "png",
+  "difficulty": 3,
+  "seed": 1030,
+  "bytes": 315895,
+  "render": {
+    "deviceScaleFactor": 2.34,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.33,
+      "contrast": 0.91,
+      "rotate": 0.43
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TAM THANH\nCao Lộc, ngày 19 tháng 04 năm 2026\nTHỜI KHOÁ BIỂU\nLớp 6A2 — Áp dụng từ 19/04/2026\nThời khoá biểu lớp 6A2\nTiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy\n1 Tiếng Anh Hoá học Thể dục Tin học Ngữ văn Vật lí\n2 Ngữ văn Sinh học Hoạt động trải nghiệm Âm nhạc Hoá học Thể dục\n3 Hoá học Sinh học Hoá học Công nghệ Giáo dục công dân Công nghệ\n4 Giáo dục công dân Tiếng Anh Lịch sử Thể dục Hoá học Ngữ văn\n5 Mĩ thuật Âm nhạc Mĩ thuật Tiếng Anh Địa lí Giáo dục công dân\nGhi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.\nPHÓ HIỆU TRƯỞNG\nBế Văn Cường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TAM THANH",
+      "Cao Lộc, ngày 19 tháng 04 năm 2026",
+      "THỜI KHOÁ BIỂU",
+      "Lớp 6A2 — Áp dụng từ 19/04/2026",
+      "Thời khoá biểu lớp 6A2",
+      "Tiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy",
+      "1 Tiếng Anh Hoá học Thể dục Tin học Ngữ văn Vật lí",
+      "2 Ngữ văn Sinh học Hoạt động trải nghiệm Âm nhạc Hoá học Thể dục",
+      "3 Hoá học Sinh học Hoá học Công nghệ Giáo dục công dân Công nghệ",
+      "4 Giáo dục công dân Tiếng Anh Lịch sử Thể dục Hoá học Ngữ văn",
+      "5 Mĩ thuật Âm nhạc Mĩ thuật Tiếng Anh Địa lí Giáo dục công dân",
+      "Ghi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.",
+      "PHÓ HIỆU TRƯỞNG",
+      "Bế Văn Cường"
+    ],
+    "charCount": 639,
+    "wordCount": 150,
+    "table": {
+      "caption": "Thời khoá biểu lớp 6A2",
+      "headers": [
+        "Tiết",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu",
+        "Thứ Bảy"
+      ],
+      "rows": [
+        [
+          "1",
+          "Tiếng Anh",
+          "Hoá học",
+          "Thể dục",
+          "Tin học",
+          "Ngữ văn",
+          "Vật lí"
+        ],
+        [
+          "2",
+          "Ngữ văn",
+          "Sinh học",
+          "Hoạt động trải nghiệm",
+          "Âm nhạc",
+          "Hoá học",
+          "Thể dục"
+        ],
+        [
+          "3",
+          "Hoá học",
+          "Sinh học",
+          "Hoá học",
+          "Công nghệ",
+          "Giáo dục công dân",
+          "Công nghệ"
+        ],
+        [
+          "4",
+          "Giáo dục công dân",
+          "Tiếng Anh",
+          "Lịch sử",
+          "Thể dục",
+          "Hoá học",
+          "Ngữ văn"
+        ],
+        [
+          "5",
+          "Mĩ thuật",
+          "Âm nhạc",
+          "Mĩ thuật",
+          "Tiếng Anh",
+          "Địa lí",
+          "Giáo dục công dân"
+        ]
+      ],
+      "cellCount": 42
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "THỜI KHOÁ BIỂU"
+      },
+      {
+        "label": "Người ký",
+        "value": "Bế Văn Cường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 19 tháng 04 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "19/04/2026"
+      }
+    ]
+  }
+}

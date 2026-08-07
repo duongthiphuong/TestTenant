@@ -1,0 +1,12 @@
+{
+  "id": "MAL-05",
+  "file": "MAL-05.xlsx",
+  "category": "MAL",
+  "categoryLabel": "Kiểm thử phát hiện macro/JS",
+  "bytes": 6502,
+  "benign": true,
+  "note": "Tệp kiểm thử phát hiện, không chứa mã thực thi độc hại thật.",
+  "format": "xlsx",
+  "signal": "formula referencing external workbook path",
+  "externalRef": "bao-cao-nhansu-2025.xlsx"
+}

@@ -1,0 +1,118 @@
+{
+  "stt": 47,
+  "baseUrl": "https://ththcsthuyhungph2.langson.edu.vn",
+  "etestUrl": "https://ththcsthuyhungph2-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH&THCS",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": false,
+  "startedAt": "2026-08-03T16:26:15",
+  "finishedAt": "2026-08-03T16:29:11",
+  "status": "FAIL",
+  "failedSteps": ["01_crawl_public_menu", "06_theme_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2.langson.edu.vn/",
+      "message": "79 link nội bộ, 71 PASS, 8 FAIL (HTTP 404) - toàn bộ thuộc nhóm /tra-cuu/*: /tra-cuu/tra-cuu-diem-thi-tot-nghiep-thpt-nam-2026, /tra-cuu/diem-thi-tuyen-sinh-vao-10, /tra-cuu/bang-tot-nghiep, /tra-cuu/diem-thi-tuyen-sinh-10-nam-2023, /tra-cuu/danh-ba-don-vi, /tra-cuu/phong-ban-so-giao-duc-va-dao-tao, /tra-cuu/cac-phong-giao-duc-va-dao-tao, /tra-cuu/cac-truong-thpt-gdtx-gdnn-truc-thuoc (nội dung mẫu chưa tạo, trang /tra-cuu gốc vẫn 200). 6 external links hrefValid=true. 9 link category-nav-widget bỏ qua theo known issue (0 phát hiện lần này thực ra).",
+      "checkedLinks": [
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/tra-cuu-diem-thi-tot-nghiep-thpt-nam-2026", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/diem-thi-tuyen-sinh-vao-10", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/bang-tot-nghiep", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/diem-thi-tuyen-sinh-10-nam-2023", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/danh-ba-don-vi", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/phong-ban-so-giao-duc-va-dao-tao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/cac-phong-giao-duc-va-dao-tao", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu/cac-truong-thpt-gdtx-gdnn-truc-thuoc", "status": 404, "result": "FAIL", "message": "HTTP 404" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/tra-cuu", "status": 200, "result": "PASS", "message": "HTTP 200" },
+        { "url": "https://ththcsthuyhungph2.langson.edu.vn/ (và 70 link khác)", "status": 200, "result": "PASS", "message": "71/79 link PASS tổng cộng, danh sách đầy đủ đã kiểm qua fetch trong page, chỉ liệt kê FAIL + mẫu ở đây để gọn" }
+      ],
+      "externalLinks": [
+        { "url": "https://www.moet.gov.vn/van-ban/vbdh/Pages/default.aspx", "text": "Hệ thống quản lý văn bản", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/trang-chu/tra-cuu/bo-thu-tuc?ma-co-quan=SGD&active-tab=cap-so", "text": "Dịch vụ công trực tuyến", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/dichvucong/danhgiacongchuc", "text": "Đánh giá chất lượng hành chính", "hrefValid": true },
+        { "url": "https://login.microsoftonline.com/login.srf", "text": "Hệ thống email giáo dục", "hrefValid": true },
+        { "url": "https://hop.moet.edu.vn/", "text": "Hệ thống họp trực tuyến", "hrefValid": true },
+        { "url": "https://smas.edu.vn/", "text": "Hệ thống quản lý trường học", "hrefValid": true }
+      ],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn (tenant=ththcs_thuyhungph2), về home, có button.etp-topbar__user-trigger."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2.langson.edu.vn/Admin",
+      "message": "Menu admin đủ 62/62 mục baseline, không thiếu, không có 'Đơn vị' (forbidden). 1 extra: 'Địa chỉ Mail' (/Admin/Settings/email). Ngân hàng câu hỏi truy cập được, redirect đúng sang ththcsthuyhungph2-etest.langson.edu.vn/admin/questions.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Địa chỉ Mail (/Admin/Settings/email)"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận (Danh sách bình luận, Hạn chế/chặn email), Tin thư (Người nhận, Mẫu tin, Chiến dịch)",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang), Cấu hình menu, Danh mục (Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2.langson.edu.vn/ChangePassword",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất - đều hiển thị text rõ ràng. 'Đổi mật khẩu' dùng biến thể iframe auth.qchub.vn/{tenant}/iframe/change-password, hiện đúng form (xác nhận qua browser_snapshot). Không điền/submit. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword", "result": "PASS" },
+        { "text": "Trang quản trị", "href": "/Admin", "result": "PASS" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2.langson.edu.vn/",
+      "message": "body class = 'tieuhoc-body tieuhoc-body--home'. expectedTheme (CAP_HOC input) = TH&THCS -> theo baseline các site liên cấp TH&THCS khác trong batch này thường render theme thcs, nhưng site này render tieuhoc -> themeMatch false. Đây là phát hiện thật (site liên cấp lại render theme tieuhoc thay vì thcs), không phải lỗi đo."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://ththcsthuyhungph2-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng."
+    }
+  ]
+}

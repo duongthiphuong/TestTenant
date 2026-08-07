@@ -1,0 +1,68 @@
+{
+  "id": "FRM-10",
+  "file": "FRM-10.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 31711,
+  "fieldCount": 6,
+  "fields": [
+    {
+      "name": "ten",
+      "type": "text",
+      "page": 1,
+      "value": "Phạm Thị Mỹ Duyên"
+    },
+    {
+      "name": "xacNhan",
+      "type": "checkbox",
+      "page": 1,
+      "checked": true
+    },
+    {
+      "name": "hinhThuc",
+      "type": "radioGroup",
+      "page": 1,
+      "options": [
+        "Trực tiếp",
+        "Trực tuyến"
+      ],
+      "selected": "Trực tuyến"
+    },
+    {
+      "name": "phongBan",
+      "type": "dropdown",
+      "page": 1,
+      "options": [
+        "Kế toán",
+        "Nhân sự",
+        "Kỹ thuật",
+        "Kinh doanh"
+      ],
+      "selected": "Kỹ thuật"
+    },
+    {
+      "name": "kyNang",
+      "type": "listBox",
+      "page": 1,
+      "options": [
+        "Excel",
+        "Word",
+        "PDF",
+        "OCR",
+        "Lập trình"
+      ],
+      "selected": [
+        "Excel",
+        "OCR"
+      ],
+      "multiSelect": true
+    },
+    {
+      "name": "nutGui",
+      "type": "button",
+      "page": 1,
+      "label": "Gửi"
+    }
+  ],
+  "formTitle": "Tổng hợp mọi loại field"
+}

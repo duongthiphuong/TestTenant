@@ -1,0 +1,90 @@
+{
+  "baseUrl": "https://mnvulang1ph1.langson.edu.vn/",
+  "etestUrl": "https://mnvulang1ph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T13:37:16+07:00",
+  "finishedAt": "2026-07-28T13:39:14+07:00",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_check"],
+  "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Gói thuê dịch vụ","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 400,
+      "url": "https://mnvulang1ph1.langson.edu.vn/",
+      "message": "Session đã đăng nhập sẵn (cookie SSO dùng chung); post-login assertions PASS."
+    },
+    {
+      "id": "01b_admin_menu_check",
+      "name": "Check đủ menu admin theo baseline",
+      "status": "FAIL",
+      "durationMs": 600,
+      "url": "https://mnvulang1ph1.langson.edu.vn/Admin",
+      "message": "Menu admin thiếu 3/50 mục baseline: 'Đơn vị', 'Ngân hàng đề thi', 'Ngân hàng câu hỏi' (nhóm 'Ngân hàng đề thi & câu hỏi' hoàn toàn không có trong sidebar). Các nhóm khác đầy đủ.",
+      "missingMenuItems": ["(root) > Đơn vị", "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi", "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"],
+      "extraMenuItems": ["Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch", "Địa chỉ Mail"],
+      "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Gói thuê dịch vụ","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create - check field hiển thị",
+      "status": "PASS",
+      "durationMs": 700,
+      "url": "https://mnvulang1ph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Toàn bộ field nhóm 'Thông tin bài viết' hiển thị đủ, nút 'Tạo tin' đúng. Combobox 'Trạng thái biên tập' có đủ option. Danh sách tin RỖNG (0 tin) -> 'Gửi biên tập'/'Gửi xuất bản' SKIPPED."
+    },
+    {
+      "id": "03_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 900,
+      "url": "https://mnvulang1ph1.langson.edu.vn/",
+      "message": "16/16 link nội bộ PASS (HTTP 200), không truncate, không external link."
+    },
+    {
+      "id": "04_footer_crawl",
+      "name": "Crawl chân trang",
+      "status": "PASS",
+      "durationMs": 400,
+      "url": "https://mnvulang1ph1.langson.edu.vn/",
+      "message": "4/4 link footer PASS (HTTP 200), không external link."
+    },
+    {
+      "id": "05_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 50,
+      "url": "https://mnvulang1ph1.langson.edu.vn/",
+      "message": "body class = 'mamnon-body mamnon-body--home' -> detectedTheme=mamnon, expectedTheme=MN -> match."
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin (404/500 check)",
+      "status": "PASS",
+      "durationMs": 2500,
+      "url": "https://mnvulang1ph1.langson.edu.vn/Admin",
+      "message": "Tổng 51 link admin tìm được, kiểm tra 25 link đầu (CRAWL_MAX_LINKS, truncated=true) - toàn bộ HTTP 200, không error."
+    },
+    {
+      "id": "07_theme_specific_check",
+      "name": "Check riêng theo theme MN",
+      "status": "PASS",
+      "durationMs": 30,
+      "url": "https://mnvulang1ph1.langson.edu.vn/Admin",
+      "message": "Menu admin không chứa 'Tạo thời khóa biểu'."
+    },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 2200,
+      "url": "https://mnvulang1ph1-etest.langson.edu.vn/admin/exams",
+      "message": "Sau khi đợi SPA load (~2s), title='Quản lý đề thi | EdTech', đủ text/table/nút/username 'quantri'. Ghi nhận: MCP browser bị rớt kết nối tạm thời ngay khi mới goto etest URL, đã navigate lại 1 lần theo Hard Rule retry và thành công ngay."
+    }
+  ]
+}

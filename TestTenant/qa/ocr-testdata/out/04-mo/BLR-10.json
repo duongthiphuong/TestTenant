@@ -1,0 +1,85 @@
+{
+  "id": "BLR-10",
+  "file": "BLR-10.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "THONGBAO",
+  "format": "jpeg",
+  "difficulty": 3,
+  "seed": 1070,
+  "bytes": 48468,
+  "render": {
+    "deviceScaleFactor": 1.84,
+    "jpegQuality": 63,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 1.81,
+      "contrast": 0.69,
+      "brightness": 1.1,
+      "noise": 0.2,
+      "noiseFreq": 0.73,
+      "bleed": 0,
+      "rotate": 1.04,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS CAO LỘC\nSố: 453/TB-NT\nLạng Sơn, ngày 24 tháng 04 năm 2025\nTHÔNG BÁO\nVề việc tổ chức kỳ thi khảo sát chất lượng học kỳ I\nThực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:\n1. Thời gian và địa điểm\nThời gian: từ 24/04/2025 đến 28/04/2025\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Mai Thị Lựu chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nCHỦ TỊCH CÔNG ĐOÀN\nTạ Thị Ửng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS CAO LỘC",
+      "Số: 453/TB-NT",
+      "Lạng Sơn, ngày 24 tháng 04 năm 2025",
+      "THÔNG BÁO",
+      "Về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I",
+      "Thực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:",
+      "1. Thời gian và địa điểm",
+      "Thời gian: từ 24/04/2025 đến 28/04/2025",
+      "Địa điểm: Hội trường tầng 2, khu nhà A",
+      "2. Thành phần tham dự",
+      "Ban Giám hiệu nhà trường",
+      "Toàn thể giáo viên chủ nhiệm các khối lớp",
+      "Đại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên",
+      "3. Tổ chức thực hiện",
+      "Giao đồng chí Mai Thị Lựu chịu trách nhiệm chuẩn bị cơ sở vật chất",
+      "Các tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc",
+      "Ghi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)",
+      "CHỦ TỊCH CÔNG ĐOÀN",
+      "Tạ Thị Ửng"
+    ],
+    "charCount": 824,
+    "wordCount": 179,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "453/TB-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "THÔNG BÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Tạ Thị Ửng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 24 tháng 04 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/04/2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "28/04/2025"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-033",
+  "module": "DS",
+  "priority": "P2",
+  "title": "Tên bộ dữ liệu {MAX−1} ký tự — biên trên liền kề",
+  "status": "BLOCKED",
+  "blockedReason": "Chờ đặc tả: Q1 (giá trị MAX chưa chốt chính thức trong đặc tả — dù đã có bằng chứng thực tế từ server).",
+  "username": "user_A@example.test",
+  "testData": "Chuỗi đúng 254 ký tự ('z' lặp lại) — minh hoạ theo giả định MAX=255 của case gốc",
+  "expected": "Tạo thành công. Tên lưu xuống đúng 254 ký tự, không bị cắt.",
+  "actual": "TRÁI VỚI Kỳ vọng: server TỪ CHỐI tạo với lỗi 'String should have at most 128 characters' (code 101) vì giới hạn thật của server là 128 ký tự (xác nhận nhất quán qua DS-004/DS-005 cùng batch), không phải 255 như case giả định — 254 ký tự vượt xa giới hạn thật. UI không hiển thị lỗi nào cho người dùng, dialog treo im lặng. Case chính thức vẫn BLOCKED vì Q1 (giá trị MAX) chưa được chốt trong đặc tả, nhưng bằng chứng thực nghiệm cho thấy giả định 255 trong toàn bộ case DS-003/004/005/033 là SAI — giá trị thật là 128.",
+  "stepsRun": [
+    { "step": "1) Dán chuỗi đúng 254 ký tự vào ô tên", "result": "BLOCKED", "note": "" },
+    { "step": "2) Bấm 'Lưu'", "result": "FAIL-observed", "note": "Bị từ chối ở giới hạn thật 128 ký tự, trái với Kỳ vọng 'tạo thành công'; không có lỗi hiển thị cho người dùng" },
+    { "step": "3) Mở lại chi tiết và đếm độ dài tên đã lưu", "result": "BLOCKED", "note": "Không thực hiện được vì không tạo thành công" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:33:48",
+  "finishedAt": "2026-08-06T14:34:16"
+}

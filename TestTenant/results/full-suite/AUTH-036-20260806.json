@@ -1,0 +1,18 @@
+{
+  "idCase": "AUTH-036",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Local-part 64 / 65 ký tự — biên riêng của RFC 5321",
+  "status": "FAIL",
+  "username": "user_A@example.test",
+  "testData": "a×64@lumina.vn (hợp lệ) | a×65@lumina.vn (vượt biên)",
+  "expected": "64 ký tự: chấp nhận định dạng (request được gửi). 65 ký tự: bị chặn định dạng (không gửi request). Hai kết quả phải KHÁC nhau.",
+  "actual": "Cả 2 trường hợp (64 và 65 ký tự) cho kết quả GIỐNG HỆT nhau: request đều được gửi lên server, aria-invalid đều là 'false' (client coi cả 2 là hợp lệ về mặt cú pháp). Hệ thống không kiểm tra biên 64 ký tự của local-part — cùng pattern thiếu validate độ dài như AUTH-011/013 (SĐT). Có vẻ client chỉ kiểm tra có ký tự '@' và phần sau '@', không kiểm độ dài bất kỳ phần nào.",
+  "stepsRun": [
+    { "step": "Submit email 64 ký tự local-part", "result": "FAIL", "note": "request gửi lên, aria-invalid=false" },
+    { "step": "Submit email 65 ký tự local-part", "result": "FAIL", "note": "kết quả giống hệt trường hợp 64 ký tự — không phân biệt được biên" }
+  ],
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:56:00Z",
+  "finishedAt": "2026-08-06T03:56:40Z"
+}

@@ -1,0 +1,21 @@
+# --- Credential: TUYET DOI khong commit ---
+account.md
+**/account.md
+.env
+.env.*
+!.env.example
+selectors.*.json
+api-map.*.json
+
+# --- Rac cong cu ---
+node_modules/
+.playwright-mcp/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+
+# --- Cau hinh may ca nhan ---
+.claude/settings.local.json
+.vscode/settings.json
+~$*.xlsx

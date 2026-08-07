@@ -1,0 +1,64 @@
+{
+  "id": "XLS-02",
+  "file": "XLS-02.xlsx",
+  "category": "XLS",
+  "categoryLabel": "Excel nhiều sheet",
+  "seed": 4013,
+  "sheetCount": 3,
+  "bytes": 9247,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table",
+      "rowCount": 11,
+      "colCount": 11,
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Lịch sử",
+        "Giáo dục công dân",
+        "Vật lí",
+        "Sinh học",
+        "Thể dục",
+        "Mĩ thuật",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "sampleRow": [
+        "1",
+        "Tạ Thị Ửng",
+        "9,5",
+        "6,7",
+        "4,0",
+        "6,0",
+        "4,3",
+        "6,0",
+        "6,1",
+        "Chưa đạt",
+        "Tốt"
+      ]
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula",
+      "rowCount": 6,
+      "colCount": 4,
+      "formulas": [
+        "B2*C2 .. B5*C5",
+        "SUM(D2:D5)"
+      ]
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged",
+      "rowCount": 6,
+      "colCount": 4,
+      "mergedRanges": [
+        "A1:D1",
+        "A2:A3",
+        "B2:D2"
+      ]
+    }
+  ]
+}

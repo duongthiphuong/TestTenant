@@ -1,0 +1,18 @@
+{
+  "idCase": "CHAT-026",
+  "module": "CHAT",
+  "priority": "P2",
+  "title": "Câu hỏi {MAX−1} ký tự — biên trên liền kề còn hợp lệ",
+  "status": "BLOCKED",
+  "blockedReason": "Chờ đặc tả: Q1 (giới hạn ký tự câu hỏi chưa chốt) — case tự ghi rõ tag này. Theo Hard Rule 3, tự động BLOCKED.",
+  "username": "user_A@example.test",
+  "testData": "",
+  "expected": "Gửi thành công, nhận câu trả lời hoàn chỉnh, không timeout.",
+  "actual": "Không xác định được giá trị MAX-1 cụ thể vì MAX chưa chốt. Ghi nhận liên quan (xem CHAT-010/011): ở các độ dài đã thử (lên tới 6088 ký tự) việc gửi/nhận đều hoạt động tốt, không timeout — nên nhiều khả năng vế 'gửi thành công' của case này sẽ PASS khi có số MAX chính thức, nhưng không tự kết luận PASS chính thức khi thiếu giá trị test đúng nghĩa.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:37:00Z",
+  "finishedAt": "2026-08-06T10:37:00Z"
+}

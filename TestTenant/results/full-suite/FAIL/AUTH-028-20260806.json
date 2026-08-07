@@ -1,0 +1,18 @@
+{
+  "idCase": "AUTH-028",
+  "module": "AUTH",
+  "priority": "P1",
+  "title": "Truy cập trực tiếp URL nội bộ khi chưa đăng nhập",
+  "status": "FAIL",
+  "username": "user_A@example.test",
+  "testData": "https://lumina-qctech.ddns.net/datasets (context ẩn danh, chưa đăng nhập)",
+  "expected": "Bị chuyển hướng về /login-next. Sau khi đăng nhập thành công phải quay lại đúng URL đã yêu cầu ban đầu (deep-link redirect: /datasets).",
+  "actual": "Phần redirect-về-login khi chưa đăng nhập hoạt động ĐÚNG (URL có kèm ?returnUrl=%2Fdatasets — hệ thống CÓ ghi nhận URL gốc). Nhưng sau khi đăng nhập thành công, trình duyệt vào /portal (trang chủ mặc định) thay vì quay lại /datasets như returnUrl đã lưu — deep-link redirect KHÔNG hoạt động dù dữ liệu cần thiết (returnUrl) đã có sẵn trong URL. Đây là bug rõ ràng: có lưu returnUrl nhưng không dùng.",
+  "stepsRun": [
+    { "step": "Mở context ẩn danh, goto /datasets", "result": "PASS", "note": "redirect về /login-next?returnUrl=%2Fdatasets" },
+    { "step": "Đăng nhập bằng tài khoản User thật", "result": "FAIL", "note": "vào /portal thay vì quay lại /datasets" }
+  ],
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T03:57:00Z",
+  "finishedAt": "2026-08-06T03:57:30Z"
+}

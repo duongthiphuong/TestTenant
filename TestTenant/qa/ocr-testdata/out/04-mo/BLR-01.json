@@ -1,0 +1,84 @@
+{
+  "id": "BLR-01",
+  "file": "BLR-01.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "QUYETDINH",
+  "format": "jpeg",
+  "difficulty": 1,
+  "seed": 1061,
+  "bytes": 287937,
+  "render": {
+    "deviceScaleFactor": 2.6,
+    "jpegQuality": 88,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.2,
+      "contrast": 1,
+      "brightness": 1,
+      "noise": 0,
+      "noiseFreq": 0.9,
+      "bleed": 0,
+      "rotate": 0,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS VŨ LĂNG\nSố: 151/QĐ-NT\nCao Lộc, ngày 21 tháng 11 năm 2026\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2026-2027\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nCăn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;\nCăn cứ Thông tư số 32/2020/TT-BGDĐT ngày 15 tháng 9 năm 2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường trung học cơ sở, trường trung học phổ thông;\nHIỆU TRƯỞNG TRƯỜNG THCS VŨ LĂNG\nĐiều 1.\nKhen thưởng 43 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 5.878.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nHIỆU TRƯỞNG\nPhạm Thị Mỹ Duyên",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS VŨ LĂNG",
+      "Số: 151/QĐ-NT",
+      "Cao Lộc, ngày 21 tháng 11 năm 2026",
+      "QUYẾT ĐỊNH",
+      "Về việc khen thưởng học sinh đạt thành tích cao năm học 2026-2027",
+      "Căn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;",
+      "Căn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;",
+      "Căn cứ Thông tư số 32/2020/TT-BGDĐT ngày 15 tháng 9 năm 2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường trung học cơ sở, trường trung học phổ thông;",
+      "HIỆU TRƯỞNG TRƯỜNG THCS VŨ LĂNG",
+      "Điều 1.",
+      "Khen thưởng 43 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).",
+      "Điều 2.",
+      "Mức thưởng: 5.878.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.",
+      "Điều 3.",
+      "Các ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "HIỆU TRƯỞNG",
+      "Phạm Thị Mỹ Duyên"
+    ],
+    "charCount": 1034,
+    "wordCount": 208,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "151/QĐ-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "QUYẾT ĐỊNH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Phạm Thị Mỹ Duyên"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 21 tháng 11 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5.878.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.812.345"
+      }
+    ]
+  }
+}

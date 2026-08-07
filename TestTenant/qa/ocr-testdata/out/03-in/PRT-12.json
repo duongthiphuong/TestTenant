@@ -1,0 +1,77 @@
+{
+  "id": "PRT-12",
+  "file": "PRT-12.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "BIENBAN",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1052,
+  "bytes": 98775,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TAM THANH\nSố: 6/BB-HĐ\nChi Lăng, ngày 20 tháng 09 năm 2025\nBIÊN BẢN HỌP\nĐánh giá kết quả thực hiện nhiệm vụ năm học và triển khai phương hướng học kỳ tiếp theo\nHôm nay, vào hồi 9 giờ 30 phút, ngày 20 tháng 09 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Nông Văn Sỹ\nThư ký: Đỗ Minh Khôi\nThành viên: Nguyễn Hữu Ước\nThành viên: Tạ Thị Ửng\nII. Nội dung cuộc họp\nĐồng chí Nông Văn Sỹ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 3 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 21/44 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 14 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"\nTHƯ KÝ\nĐỗ Minh Khôi\nCHỦ TRÌ\nNông Văn Sỹ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS TAM THANH",
+      "Số: 6/BB-HĐ",
+      "Chi Lăng, ngày 20 tháng 09 năm 2025",
+      "BIÊN BẢN HỌP",
+      "Đánh giá kết quả thực hiện nhiệm vụ năm học và triển khai phương hướng học kỳ tiếp theo",
+      "Hôm nay, vào hồi 9 giờ 30 phút, ngày 20 tháng 09 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Nông Văn Sỹ",
+      "Thư ký: Đỗ Minh Khôi",
+      "Thành viên: Nguyễn Hữu Ước",
+      "Thành viên: Tạ Thị Ửng",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Nông Văn Sỹ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 3 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 21/44 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 14 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Các tổ trưởng lưu ý: chữ \"ữ\" trong \"cứu\", \"ự\" trong \"sự\", \"ổ\" trong \"tổ\", \"ố\" trong \"số\"",
+      "THƯ KÝ",
+      "Đỗ Minh Khôi",
+      "CHỦ TRÌ",
+      "Nông Văn Sỹ"
+    ],
+    "charCount": 1084,
+    "wordCount": 237,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "6/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Đỗ Minh Khôi"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Nông Văn Sỹ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 20 tháng 09 năm 2025"
+      }
+    ]
+  }
+}

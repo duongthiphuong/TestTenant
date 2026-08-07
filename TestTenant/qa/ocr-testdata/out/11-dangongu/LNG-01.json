@@ -1,0 +1,34 @@
+{
+  "id": "LNG-01",
+  "file": "LNG-01.pdf",
+  "category": "LNG",
+  "categoryLabel": "Tài liệu đa ngôn ngữ",
+  "language": "Tiếng Việt",
+  "languageCode": "vi",
+  "direction": "ltr",
+  "bytes": 47399,
+  "groundTruth": {
+    "plainText": "Đây là tài liệu kiểm thử trích xuất văn bản đa ngôn ngữ. Hệ thống cần đọc đúng chữ tiếng Việt có dấu, bao gồm các nguyên âm đôi và thanh điệu. Ngày kiểm thử: 06/08/2026.\nNgôn ngữ: Tiếng Việt\nSố tài liệu: LNG-01/2026\nSố tiền: 1.250.000 ₫",
+    "table": {
+      "headers": [
+        "field",
+        "value"
+      ],
+      "rows": [
+        [
+          "Ngôn ngữ",
+          "Tiếng Việt"
+        ],
+        [
+          "Số tài liệu",
+          "LNG-01/2026"
+        ],
+        [
+          "Số tiền",
+          "1.250.000 ₫"
+        ]
+      ]
+    },
+    "charCount": 236
+  }
+}

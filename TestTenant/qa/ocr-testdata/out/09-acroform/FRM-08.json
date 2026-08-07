@@ -1,0 +1,32 @@
+{
+  "id": "FRM-08",
+  "file": "FRM-08.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 27098,
+  "fieldCount": 3,
+  "fields": [
+    {
+      "name": "hoTen",
+      "type": "text",
+      "page": 1,
+      "label": "Họ và tên đầy đủ",
+      "value": "Nguyễn Thị Diễm Quỳnh"
+    },
+    {
+      "name": "diaChi",
+      "type": "text",
+      "page": 1,
+      "label": "Nơi ở hiện tại",
+      "value": "Xã Đồng Ý, huyện Hữu Lũng, tỉnh Lạng Sơn"
+    },
+    {
+      "name": "chucVu",
+      "type": "text",
+      "page": 1,
+      "label": "Chức vụ mong muốn",
+      "value": "Chuyên viên phân tích dữ liệu"
+    }
+  ],
+  "formTitle": "Hồ sơ ứng viên (Unicode nặng dấu)"
+}

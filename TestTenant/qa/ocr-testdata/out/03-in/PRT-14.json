@@ -1,0 +1,66 @@
+{
+  "id": "PRT-14",
+  "file": "PRT-14.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "PHIEUTHU",
+  "format": "pdf",
+  "difficulty": 3,
+  "seed": 1054,
+  "bytes": 89488,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 2,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG\nQuyển số: 12 — Số: 0386\nCao Lộc, ngày 23 tháng 08 năm 2026\nPHIẾU THU\nHọ tên người nộp tiền: Phan Đình Trứ\nĐịa chỉ: Thôn Pò Đứa, xã Bắc Sơn\nLý do nộp: Nộp tiền bảo hiểm y tế học sinh\nSố tiền: 2.858.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 2.858.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nChu Thị Nữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG",
+      "Quyển số: 12 — Số: 0386",
+      "Cao Lộc, ngày 23 tháng 08 năm 2026",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Phan Đình Trứ",
+      "Địa chỉ: Thôn Pò Đứa, xã Bắc Sơn",
+      "Lý do nộp: Nộp tiền bảo hiểm y tế học sinh",
+      "Số tiền: 2.858.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 2.858.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Chu Thị Nữ"
+    ],
+    "charCount": 399,
+    "wordCount": 90,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 12 — Số: 0386"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Chu Thị Nữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 23 tháng 08 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "2.858.000"
+      }
+    ]
+  }
+}

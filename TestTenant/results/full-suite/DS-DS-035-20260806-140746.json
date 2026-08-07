@@ -1,0 +1,23 @@
+{
+  "idCase": "DS-035",
+  "module": "DS",
+  "priority": "P0",
+  "title": "Chia sẻ bộ dữ liệu với quyền 'Chỉnh sửa'",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test (chủ sở hữu) / admin_A@example.test (B)",
+  "testData": "QA-AUTOTEST-DS035 (có PRT-05.pdf), chia sẻ cho Admin với quyền 'Quản trị' — mức quyền cao nhất hệ thống có, gần nhất với 'Chỉnh sửa' trong case gốc. LƯU Ý SAI KHÁC UI: hệ thống không có bước 'chọn Nhóm' như case mô tả — chia sẻ trực tiếp cho từng người dùng; cũng không có 2 mức quyền tên 'Chỉ xem'/'Chỉnh sửa' mà là 'Xem & Trợ lý AI'/'Quản trị' (giá trị nội bộ option 'Quản trị' là literal 'owner').",
+  "expected": "B ĐỔI TÊN được và TẢI LÊN được. B KHÔNG được XÓA bộ dữ liệu và KHÔNG được cấp/thu quyền cho người khác — đó là đặc quyền của chủ sở hữu. Nếu gọi thẳng API bằng token của B thì trả 403.",
+  "actual": "Phần ĐÚNG: B (Admin) đổi tên/tải lên được (nút Cấu hình + khung upload hiển thị đầy đủ); menu '...' của B KHÔNG có nút Xóa (đúng kỳ vọng, dù text mô tả quyền 'Quản trị' trong UI lại ghi sai là 'có thể... xóa'). Phần SAI — FAIL: mở dialog 'Chia sẻ' với vai B, dialog KHÔNG bị khóa/ẩn — B chọn được người thứ 3 (Test1/test@gmail.com) và bấm 'Chia sẻ' THÀNH CÔNG, Test1 xuất hiện ngay trong danh sách 'Người đang được chia sẻ'. Đây là B (không phải chủ sở hữu) đã CẤP quyền cho người khác — vi phạm trực tiếp yêu cầu 'đặc quyền của chủ sở hữu'. Đã thu hồi lại quyền của Test1 ngay sau khi xác nhận để dọn dẹp.",
+  "stepsRun": [
+    { "step": "Chia sẻ dataset cho B với quyền cao nhất (Quản trị)", "result": "PASS", "note": "" },
+    { "step": "B thử đổi tên / tải lên", "result": "PASS", "note": "Cả hai đều khả dụng" },
+    { "step": "B thử xóa bộ dữ liệu", "result": "PASS", "note": "Không có nút Xóa trong menu của B" },
+    { "step": "B thử cấp quyền cho người thứ 3 (Test1)", "result": "FAIL", "note": "B cấp quyền thành công cho Test1 — không phải đặc quyền riêng của chủ sở hữu như kỳ vọng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:01:16Z",
+  "finishedAt": "2026-08-06T08:07:46Z"
+}

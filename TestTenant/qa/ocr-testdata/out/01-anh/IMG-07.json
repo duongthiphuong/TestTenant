@@ -1,0 +1,213 @@
+{
+  "id": "IMG-07",
+  "file": "IMG-07.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "DANHSACH",
+  "format": "jpeg",
+  "difficulty": 2,
+  "seed": 1007,
+  "bytes": 270633,
+  "render": {
+    "deviceScaleFactor": 2.42,
+    "jpegQuality": 78,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": -0.57,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT VIỆT BẮC\nChi Lăng, ngày 25 tháng 03 năm 2024\nDANH SÁCH HỌC SINH\nLớp 8C2 — Năm học 2024-2025\nDanh sách lớp 8C2\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Trần Văn Đức 15/11/2010 Nữ Sán Chay Thôn Pò Đứa \n2 Lê Hữu Thọ 02/08/2013 Nam Mông Thôn Bó Củng \n3 Triệu Văn Ngữ 20/12/2012 Nam Nùng Thôn Bó Củng Con thương binh\n4 Nguyễn Thị Phượng 04/10/2010 Nữ Nùng Thôn Khòn Sli Khuyết tật\n5 Nguyễn Hữu Ước 15/06/2013 Nam Tày Thôn Pò Đứa \n6 Vũ Thị Ngọc Ánh 26/10/2012 Nam Kinh Thôn Pò Đứa Khuyết tật\n7 Ngô Thị Bích Liễu 16/10/2014 Nữ Tày Thôn Khòn Sli \n8 La Thị Ưng 12/05/2011 Nam Dao Thôn Bản Mạc \n9 Hoàng Thị Ngữ 12/05/2010 Nam Mông Thôn Nà Rào \n10 Lương Thị Ửng 06/03/2013 Nam Dao Thôn Bản Mạc Khuyết tật\n11 Đàm Thị Ngọc Tú 10/05/2011 Nam Sán Chay Thôn Bó Củng \nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nGIÁO VIÊN CHỦ NHIỆM\nLê Văn Ửng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT VIỆT BẮC",
+      "Chi Lăng, ngày 25 tháng 03 năm 2024",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 8C2 — Năm học 2024-2025",
+      "Danh sách lớp 8C2",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Trần Văn Đức 15/11/2010 Nữ Sán Chay Thôn Pò Đứa ",
+      "2 Lê Hữu Thọ 02/08/2013 Nam Mông Thôn Bó Củng ",
+      "3 Triệu Văn Ngữ 20/12/2012 Nam Nùng Thôn Bó Củng Con thương binh",
+      "4 Nguyễn Thị Phượng 04/10/2010 Nữ Nùng Thôn Khòn Sli Khuyết tật",
+      "5 Nguyễn Hữu Ước 15/06/2013 Nam Tày Thôn Pò Đứa ",
+      "6 Vũ Thị Ngọc Ánh 26/10/2012 Nam Kinh Thôn Pò Đứa Khuyết tật",
+      "7 Ngô Thị Bích Liễu 16/10/2014 Nữ Tày Thôn Khòn Sli ",
+      "8 La Thị Ưng 12/05/2011 Nam Dao Thôn Bản Mạc ",
+      "9 Hoàng Thị Ngữ 12/05/2010 Nam Mông Thôn Nà Rào ",
+      "10 Lương Thị Ửng 06/03/2013 Nam Dao Thôn Bản Mạc Khuyết tật",
+      "11 Đàm Thị Ngọc Tú 10/05/2011 Nam Sán Chay Thôn Bó Củng ",
+      "Ghi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Lê Văn Ửng"
+    ],
+    "charCount": 911,
+    "wordCount": 196,
+    "table": {
+      "caption": "Danh sách lớp 8C2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Trần Văn Đức",
+          "15/11/2010",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "2",
+          "Lê Hữu Thọ",
+          "02/08/2013",
+          "Nam",
+          "Mông",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "3",
+          "Triệu Văn Ngữ",
+          "20/12/2012",
+          "Nam",
+          "Nùng",
+          "Thôn Bó Củng",
+          "Con thương binh"
+        ],
+        [
+          "4",
+          "Nguyễn Thị Phượng",
+          "04/10/2010",
+          "Nữ",
+          "Nùng",
+          "Thôn Khòn Sli",
+          "Khuyết tật"
+        ],
+        [
+          "5",
+          "Nguyễn Hữu Ước",
+          "15/06/2013",
+          "Nam",
+          "Tày",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "6",
+          "Vũ Thị Ngọc Ánh",
+          "26/10/2012",
+          "Nam",
+          "Kinh",
+          "Thôn Pò Đứa",
+          "Khuyết tật"
+        ],
+        [
+          "7",
+          "Ngô Thị Bích Liễu",
+          "16/10/2014",
+          "Nữ",
+          "Tày",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "8",
+          "La Thị Ưng",
+          "12/05/2011",
+          "Nam",
+          "Dao",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "9",
+          "Hoàng Thị Ngữ",
+          "12/05/2010",
+          "Nam",
+          "Mông",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "10",
+          "Lương Thị Ửng",
+          "06/03/2013",
+          "Nam",
+          "Dao",
+          "Thôn Bản Mạc",
+          "Khuyết tật"
+        ],
+        [
+          "11",
+          "Đàm Thị Ngọc Tú",
+          "10/05/2011",
+          "Nam",
+          "Sán Chay",
+          "Thôn Bó Củng",
+          ""
+        ]
+      ],
+      "cellCount": 84
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Lê Văn Ửng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 25 tháng 03 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/11/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "02/08/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "20/12/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "04/10/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/06/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/10/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "16/10/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "12/05/2011"
+      }
+    ]
+  }
+}

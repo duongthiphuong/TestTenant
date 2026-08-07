@@ -1,0 +1,13 @@
+{
+  "stt": 102,
+  "name": "Trường Mầm non Gia Cát",
+  "domain": "mngiacat",
+  "baseUrl": "https://mngiacat.langson.edu.vn",
+  "originalCmt": "hiển thị edtech\n_Đội ngũ giáo viên 404",
+  "checkedAt": "2026-08-03T11:02:25Z",
+  "bugs": [
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." },
+    { "claim": "Đội ngũ giáo viên 404", "status": "FIXED", "evidence": "Trang /chuyen-muc-nhan-su/doi-ngu-giao-vien tải bình thường, empty-state hợp lệ 'Chưa có hồ sơ nhân sự.'" }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

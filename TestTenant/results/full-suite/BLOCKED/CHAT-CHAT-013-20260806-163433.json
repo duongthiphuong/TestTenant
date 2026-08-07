@@ -1,0 +1,22 @@
+{
+  "idCase": "CHAT-013",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Gửi liên tiếp nhiều câu hỏi khi AI chưa trả lời xong",
+  "status": "BLOCKED",
+  "blockedReason": "FLAG gốc: 'KHÔNG QUYẾT ĐỊNH ĐƯỢC: Ô nhập bị khóa, HOẶC các câu hỏi được xếp hàng đợi — hai thiết kế khác hẳn nhau' — theo Hard Rule 3, FLAG mô tả ≥2 khả năng thiết kế chưa chốt 1 nên ghi BLOCKED thay vì tự chọn 1 trong 2 làm tiêu chí PASS. Đã thực hiện best-effort quan sát thực tế (xem actual).",
+  "username": "user_A@example.test",
+  "testData": "3 câu hỏi ngắn (A, B, C) gửi liên tiếp, cố gắng gửi câu D ngay khi AI đang trả lời C, trong hội thoại ad-hoc trên Trợ lý AI QA-AUTOTEST-SHARED",
+  "expected": "Ô nhập bị khóa trong lúc đang phản hồi, HOẶC các câu hỏi được xếp hàng đợi xử lý tuần tự. Không có câu trả lời nào bị trộn lẫn. Thứ tự hỏi-đáp vẫn đúng cặp.",
+  "actual": "Quan sát thực tế: hệ thống dùng thiết kế 'khóa ô nhập' (1 trong 2 thiết kế được liệt kê trong Kỳ vọng). Sau khi gửi câu A, ô nhập/nút Gửi chuyển sang disabled ngay trong lúc AI đang trả lời; thử set giá trị + click nút Gửi bằng JS ngay lúc đó cũng KHÔNG tìm thấy nút 'Gửi' nào khả dụng (đã đổi thành nút 'Dừng', không có cách nào gửi chồng). Câu A và B (gửi cách nhau ngắn, B gửi ngay khi ô mở khóa lại) đều nhận đúng cặp trả lời, không trộn lẫn, đúng thứ tự. Không phát hiện lỗi/mất câu hỏi nào. Vì Kỳ vọng gốc cho phép ĐÚNG 1 trong 2 thiết kế này là hợp lệ và hệ thống thể hiện nhất quán 1 thiết kế không lỗi, nên về mặt hành vi thực tế không phát hiện defect — chỉ BLOCKED vì lý do quy trình chấm (FLAG chưa chốt thiết kế nào là 'đúng' theo đặc tả), không phải vì phát hiện lỗi.",
+  "stepsRun": [
+    { "step": "Gửi câu hỏi A", "result": "PASS", "note": "Gửi và nhận trả lời đúng" },
+    { "step": "Gửi câu hỏi B ngay sau khi A vừa xong", "result": "PASS", "note": "Nhận trả lời đúng cặp, không trộn với A" },
+    { "step": "Gửi câu hỏi C rồi thử ép gửi câu D bằng JS ngay khi C đang xử lý", "result": "PASS", "note": "Ô nhập/nút Gửi bị khóa hoàn toàn, không có cách gửi chồng — xác nhận thiết kế 'khóa ô nhập'" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:32:29Z",
+  "finishedAt": "2026-08-06T09:34:33Z"
+}

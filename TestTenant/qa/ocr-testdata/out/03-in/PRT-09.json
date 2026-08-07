@@ -1,0 +1,122 @@
+{
+  "id": "PRT-09",
+  "file": "PRT-09.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "THOIKHOABIEU",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1049,
+  "bytes": 89374,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC TÂN TRI\nLạng Sơn, ngày 26 tháng 11 năm 2026\nTHỜI KHOÁ BIỂU\nLớp 12C3 — Áp dụng từ 26/11/2026\nThời khoá biểu lớp 12C3\nTiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy\n1 Vật lí Hoá học Giáo dục công dân Toán học Mĩ thuật Âm nhạc\n2 Vật lí Mĩ thuật Âm nhạc Tin học Tin học Âm nhạc\n3 Tin học Địa lí Giáo dục công dân Tin học Hoá học Ngữ văn\n4 Toán học Địa lí Sinh học Toán học Ngữ văn Thể dục\n5 Tiếng Anh Công nghệ Thể dục Sinh học Địa lí Toán học\nGhi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.\nPHÓ HIỆU TRƯỞNG\nLa Thị Ưng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC TÂN TRI",
+      "Lạng Sơn, ngày 26 tháng 11 năm 2026",
+      "THỜI KHOÁ BIỂU",
+      "Lớp 12C3 — Áp dụng từ 26/11/2026",
+      "Thời khoá biểu lớp 12C3",
+      "Tiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy",
+      "1 Vật lí Hoá học Giáo dục công dân Toán học Mĩ thuật Âm nhạc",
+      "2 Vật lí Mĩ thuật Âm nhạc Tin học Tin học Âm nhạc",
+      "3 Tin học Địa lí Giáo dục công dân Tin học Hoá học Ngữ văn",
+      "4 Toán học Địa lí Sinh học Toán học Ngữ văn Thể dục",
+      "5 Tiếng Anh Công nghệ Thể dục Sinh học Địa lí Toán học",
+      "Ghi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.",
+      "PHÓ HIỆU TRƯỞNG",
+      "La Thị Ưng"
+    ],
+    "charCount": 613,
+    "wordCount": 147,
+    "table": {
+      "caption": "Thời khoá biểu lớp 12C3",
+      "headers": [
+        "Tiết",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu",
+        "Thứ Bảy"
+      ],
+      "rows": [
+        [
+          "1",
+          "Vật lí",
+          "Hoá học",
+          "Giáo dục công dân",
+          "Toán học",
+          "Mĩ thuật",
+          "Âm nhạc"
+        ],
+        [
+          "2",
+          "Vật lí",
+          "Mĩ thuật",
+          "Âm nhạc",
+          "Tin học",
+          "Tin học",
+          "Âm nhạc"
+        ],
+        [
+          "3",
+          "Tin học",
+          "Địa lí",
+          "Giáo dục công dân",
+          "Tin học",
+          "Hoá học",
+          "Ngữ văn"
+        ],
+        [
+          "4",
+          "Toán học",
+          "Địa lí",
+          "Sinh học",
+          "Toán học",
+          "Ngữ văn",
+          "Thể dục"
+        ],
+        [
+          "5",
+          "Tiếng Anh",
+          "Công nghệ",
+          "Thể dục",
+          "Sinh học",
+          "Địa lí",
+          "Toán học"
+        ]
+      ],
+      "cellCount": 42
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "THỜI KHOÁ BIỂU"
+      },
+      {
+        "label": "Người ký",
+        "value": "La Thị Ưng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 26 tháng 11 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/11/2026"
+      }
+    ]
+  }
+}

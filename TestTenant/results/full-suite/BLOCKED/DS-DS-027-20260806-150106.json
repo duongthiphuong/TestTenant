@@ -1,0 +1,23 @@
+{
+  "idCase": "DS-027",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Tải lên file bị hỏng / cấu trúc lỗi",
+  "status": "BLOCKED",
+  "blockedReason": "Chờ trạng thái 'Sẵn sàng'/'Lỗi' vượt quá 90s (Hard Rule 2) — cùng pipeline xử lý tài liệu bị nghẽn toàn hệ thống đã ghi nhận ở DS-017. Khác với DS-021/DS-022 (file hoàn toàn không hợp lệ, bị chặn nhanh ở bước tiền kiểm tra), file PDF bị cắt cụt (còn header hợp lệ) vượt qua được bước tiền kiểm tra và rơi vào hàng đợi OCR/phân tích đang bị nghẽn.",
+  "username": "user_A@example.test",
+  "testData": "Ad-hoc: PRT-01.pdf cắt bớt 500 byte cuối (giữ header hợp lệ, phá cấu trúc cuối file)",
+  "expected": "Chuyển sang trạng thái 'Lỗi' với thông báo rõ ràng trong thời gian hợp lý (không treo vô hạn). Log server ghi nhận lỗi nhưng không làm sập tiến trình xử lý các tài liệu khác.",
+  "actual": "Sau khi upload, tài liệu vào hàng đợi 'Đang phân tích 0%' và đứng yên suốt 90s (poll 15s/30s/45s) — không đạt 'Lỗi' cũng không đạt 'Sẵn sàng', giống hệt vấn đề nghẽn pipeline đã ghi nhận ở DS-017. HIỆN TƯỢNG BẤT THƯỜNG BỔ SUNG: khi quay lại kiểm tra vài phút sau, TOÀN BỘ bộ dữ liệu 'QA-AUTOTEST-DS027' đã biến mất khỏi danh sách (không tìm thấy qua tìm kiếm tên, không tìm thấy trong 'Tổng 15' bộ dữ liệu hiện có) — truy cập trực tiếp URL cũ vẫn load được khung trang nhưng hiển thị 'Chưa có tài liệu' và tiêu đề generic 'Bộ dữ liệu' (không phải tên thật), gợi ý dataset đã bị xoá/purge phía server (có thể do cơ chế dọn dẹp tự động khi xử lý thất bại, hoặc do đúng lúc hệ thống đang gặp sự cố hạ tầng) — không xác định được nguyên nhân chính xác, ghi nhận làm phát hiện phụ đáng chú ý. Không cần dọn dẹp thêm vì đối tượng đã biến mất.",
+  "stepsRun": [
+    { "step": "1) Tạo file corrupt bằng cách cắt ngẫu nhiên byte giữa 1 PDF hợp lệ", "result": "PASS", "note": "" },
+    { "step": "2) Tải lên file PDF đã bị làm hỏng", "result": "PASS", "note": "Upload request thành công" },
+    { "step": "3) Chờ xử lý", "result": "BLOCKED", "note": "Đứng yên 0% quá 90s, không đạt Lỗi lẫn Sẵn sàng do pipeline hệ thống bị nghẽn" },
+    { "step": "4) Quan sát trạng thái", "result": "BLOCKED", "note": "Phát hiện phụ: toàn bộ dataset biến mất khỏi hệ thống sau đó, nguyên nhân chưa rõ" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:57:21",
+  "finishedAt": "2026-08-06T15:01:06"
+}

@@ -1,0 +1,18 @@
+{
+  "idCase": "ING-022",
+  "module": "ING",
+  "priority": "P2",
+  "title": "PDF dạng biểu mẫu có trường đã điền (form fields)",
+  "status": "BLOCKED",
+  "blockedReason": "Fixture nay đã có (09-acroform/FRM-01..10.pdf, giải quyết THIẾU DỮ LIỆU gốc) nhưng pipeline xử lý toàn hệ thống bị nghẽn (đã xác nhận ≥8 lần trong phiên).",
+  "username": "user_A@example.test",
+  "testData": "qa/ocr-testdata/out/09-acroform/FRM-01.pdf (AcroForm đã điền, fixture mới phát hiện trong batch này)",
+  "expected": "Giá trị trường biểu mẫu được bóc tách và gắn đúng nhãn trường tương ứng.",
+  "actual": "Không kiểm tra được vì tài liệu không đạt Sẵn sàng.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "09-acroform/FRM-01.pdf",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

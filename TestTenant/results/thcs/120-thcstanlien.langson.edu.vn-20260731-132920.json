@@ -1,0 +1,115 @@
+{
+  "stt": 120,
+  "baseUrl": "https://thcstanlien.langson.edu.vn/",
+  "etestUrl": "https://thcstanlien-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-31T13:23:36",
+  "finishedAt": "2026-07-31T13:29:20",
+  "status": "FAIL",
+  "failedSteps": ["05_user_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcstanlien.langson.edu.vn/",
+      "message": "70/70 internal links checked, all PASS. 3 external links (facebook/youtube/zalo, mỗi link xuất hiện 2 lần) đều hợp lệ.",
+      "checkedLinks": [],
+      "externalLinks": [
+        { "url": "https://facebook.com/", "text": "Facebook", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "YouTube", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "Zalo", "hrefValid": true },
+        { "url": "https://facebook.com/", "text": "", "hrefValid": true },
+        { "url": "https://youtube.com/", "text": "", "hrefValid": true },
+        { "url": "https://zalo.me/", "text": "", "hrefValid": true }
+      ],
+      "truncated": false,
+      "note": "9 link trong widget Chuyên mục (footer) bị loại theo KNOWN ISSUE, ghi riêng vào knownIssuesSkipped. checkedLinks đầy đủ không đính kèm do toàn bộ PASS."
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcstanlien.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn, về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcstanlien.langson.edu.vn/Admin",
+      "message": "missingMenuItems=[], forbiddenItemsFound=[]. Click 'Ngân hàng câu hỏi' redirect thành công sang thcstanlien-etest.langson.edu.vn/admin/questions, không lỗi.",
+      "missingMenuItems": [],
+      "extraMenuItems": [
+        "Danh sách bình luận (0) (/Admin/EducationTrainingPortal/BinhLuan)",
+        "Hạn chế / chặn email (0) (/Admin/EducationTrainingPortal/BinhLuan/ChanEmail)",
+        "Người nhận (/Admin/Portal.TinThu/Subscribers)",
+        "Mẫu tin (/Admin/Portal.TinThu/Templates)",
+        "Chiến dịch (/Admin/Portal.TinThu/Campaigns)",
+        "Địa chỉ Mail (/Admin/Settings/email)"
+      ],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận (Danh sách bình luận (0), Hạn chế / chặn email (0)), Tin thư (Người nhận, Mẫu tin, Chiến dịch, Địa chỉ Mail)",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang), Cấu hình menu, Danh mục (Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcstanlien.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcstanlien.langson.edu.vn/",
+      "message": "3 mục hiển thị text rõ ràng: Đổi mật khẩu, Trang quản trị, Đăng xuất. Trang quản trị đã xác nhận load /Admin không lỗi qua step 03. NHƯNG click 'Đổi mật khẩu' FAIL: không redirect sang auth.qchub.vn/Account/Manage?tab=password - dừng lại tại https://thcstanlien.langson.edu.vn/ChangePassword (theme admin nội bộ Orchard, KHÔNG phải trang SSO), snapshot cho thấy nội dung thực là 1 iframe chứa thông báo 'Bạn cần đăng nhập SSO để đổi mật khẩu.' kèm link 'Quay lại' - dù thực tế ĐANG đăng nhập SSO hợp lệ (đã xác nhận /Admin truy cập được bình thường qua step 03, và truy cập trực tiếp https://auth.qchub.vn/Account/Manage?tab=password cũng thành công, hiển thị đúng trang quản lý tài khoản). Đây là lỗi thật: cơ chế nhận diện phiên SSO của luồng Đổi mật khẩu trên tenant này không nhất quán với các phần khác của app. Cùng pattern (không có field mật khẩu, không redirect) đã thấy ở site 118 (thcsgiacat), 119 (thcshoangvanthu). Không điền/submit form (Hard Rule 7). Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword" },
+        { "text": "Trang quản trị", "href": "/Admin" },
+        { "text": "Đăng xuất", "href": "/Portal/Sso/LogOff", "note": "form action, chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcstanlien.langson.edu.vn/",
+      "message": "body class = 'thcs-body thcs-body--home', khớp CAP_HOC=THCS."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcstanlien-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', text 'Danh sách đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', username 'quantri' đều hiển thị đúng."
+    }
+  ]
+}

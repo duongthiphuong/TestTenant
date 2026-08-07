@@ -1,0 +1,92 @@
+{
+  "stt": 19,
+  "baseUrl": "https://thhoathamph1.langson.edu.vn",
+  "etestUrl": "https://thhoathamph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-04T08:47:29Z",
+  "finishedAt": "2026-08-04T08:50:23Z",
+  "status": "FAIL",
+  "failedSteps": ["03_admin_menu_check", "07_etest_exams"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thhoathamph1.langson.edu.vn/",
+      "message": "79/79 link nội bộ PASS (HTTP 200). 6/6 external link hrefValid.",
+      "truncated": false,
+      "checkedLinksCount": 79,
+      "externalLinks": [
+        { "url": "https://www.moet.gov.vn/van-ban/vbdh/Pages/default.aspx", "text": "Hệ thống quản lý văn bản", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/trang-chu/tra-cuu/bo-thu-tuc?ma-co-quan=SGD&active-tab=cap-so", "text": "Dịch vụ công trực tuyến", "hrefValid": true },
+        { "url": "https://dichvucong.langson.gov.vn/dichvucong/danhgiacongchuc", "text": "Đánh giá chất lượng hành chính", "hrefValid": true },
+        { "url": "https://login.microsoftonline.com/login.srf?wa=wsignin1.0&rpsnv=2&ct=1376463820&rver=6.1.6206.0&wp=MCMBI&wreply=https:%2F%2Fportal.microsoftonline.com%2Flanding.aspx%3Ftarget%3D%252fdefault.aspx%253flc%253d1066&lc=1033&id=271346", "text": "Hệ thống email giáo dục", "hrefValid": true },
+        { "url": "https://hop.moet.edu.vn/", "text": "Hệ thống họp trực tuyến", "hrefValid": true },
+        { "url": "https://smas.edu.vn/", "text": "Hệ thống quản lý trường học", "hrefValid": true }
+      ]
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thhoathamph1.langson.edu.vn/",
+      "message": "Login thành công qua a.btn-login-icon[href='/Portal/Sso/SignIn'], về home, có button.etp-topbar__user-trigger."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thhoathamph1.langson.edu.vn/Admin",
+      "message": "Menu admin đầy đủ 77 mục, không thiếu baseline, không có 'Đơn vị'. NHƯNG click 'Ngân hàng câu hỏi' FAIL: bị kẹt ở https://thhoathamph1-etest.langson.edu.vn/auth/login với thông báo 'Không đăng nhập được / Network Error'. Console xác nhận lỗi CORS thật: XHR tới https://eserver.qchub.vn/api/abp/application-configuration và /api/app/fe-auth/auth-config bị chặn ('No Access-Control-Allow-Origin header'). Đã thử lại 1 lần (goto lại đúng URL), lỗi lặp lại ổn định -> kết luận đây là bug CORS backend thật (giống pattern đã ghi nhận ở site ththcshoangvanthuph3/dtntthcsbacson/dtnthuulung các batch trước), không phải lỗi đo.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Địa chỉ Mail", "Người nhận", "Mẫu tin", "Chiến dịch", "Danh sách bình luận (0)", "Hạn chế / chặn email (0)"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "FAIL",
+      "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Vai trò","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Địa chỉ Mail","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Cấu hình giao diện","Thư viện tài nguyên","Danh sách trang (7)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê","Gói thuê dịch vụ","Tổng quan","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Thời khóa biểu","Thời khóa biểu","Năm học","Học kỳ","Lớp học","Chương trình học","Phân công giảng dạy","Ràng buộc","Tổ hợp (HS nhiều lớp)","Cấu hình dữ liệu","Ngân hàng đề thi & câu hỏi","Ngân hàng đề thi","Ngân hàng câu hỏi","Hướng dẫn sử dụng"]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thhoathamph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút Tạo tin, #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thhoathamph1.langson.edu.vn/",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất — đều hiển thị text rõ. Đổi mật khẩu dùng biến thể iframe, snapshot xác nhận form hiển thị đúng. Trang quản trị click PASS. Đăng xuất chỉ assert text, không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "tag": "A", "href": "/ChangePassword", "textVisible": true },
+        { "text": "Trang quản trị", "tag": "A", "href": "/Admin", "textVisible": true },
+        { "text": "Đăng xuất", "tag": "BUTTON", "href": null, "textVisible": true, "note": "Không click theo Hard Rule" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thhoathamph1.langson.edu.vn/",
+      "message": "detectedTheme='tieuhoc-body tieuhoc-body--home' khớp expectedTheme=TH."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thhoathamph1-etest.langson.edu.vn/admin/exams",
+      "message": "Cùng lỗi CORS như step 03: trang hiện 'Không đăng nhập được / Network Error' thay vì nội dung Quản lý đề thi. Không có .ant-table/search/'Tạo đề thi'/username. Hệ quả trực tiếp của lỗi CORS backend eserver.qchub.vn cho domain etest của tenant này."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "XLS-01",
+  "file": "XLS-01.xlsx",
+  "category": "XLS",
+  "categoryLabel": "Excel nhiều sheet",
+  "seed": 4000,
+  "sheetCount": 2,
+  "bytes": 8380,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table",
+      "rowCount": 15,
+      "colCount": 7,
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "sampleRow": [
+        "1",
+        "Hoàng Văn Cường",
+        "12/09/2013",
+        "Nữ",
+        "Nùng",
+        "Thôn Nà Rào",
+        "Con thương binh"
+      ]
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula",
+      "rowCount": 6,
+      "colCount": 4,
+      "formulas": [
+        "B2*C2 .. B5*C5",
+        "SUM(D2:D5)"
+      ]
+    }
+  ]
+}

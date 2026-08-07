@@ -1,0 +1,13 @@
+{
+  "stt": 81,
+  "name": "Trường MN Y Tịch",
+  "domain": "mnytich",
+  "baseUrl": "https://mnytich.langson.edu.vn",
+  "originalCmt": "hiển thị edtech",
+  "checkedAt": "2026-08-03T10:29:36Z",
+  "bugs": [
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." }
+  ],
+  "overallStatus": "STILL_HAS_BUGS",
+  "note": "Title trang chủ hiển thị 'Trường MN Y h' (có vẻ bị lỗi hiển thị/thiếu ký tự so với tên đầy đủ 'Y Tịch') — không nằm trong claim gốc, chỉ ghi chú quan sát."
+}

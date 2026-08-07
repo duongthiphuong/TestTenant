@@ -1,0 +1,20 @@
+{
+  "idCase": "SRCH-013",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Xem bản tóm tắt do AI soạn từ kết quả tìm kiếm",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline nghẽn 0% — mọi truy vấn đã thử trong phiên (SRCH-005/006/007/008/015/016...) đều cho 'Tóm tắt AI' trả lời chung chung 'Xin lỗi, không có thông tin liên quan được cung cấp' vì knowledge base rỗng, không thể đối chiếu tính trung thực của tóm tắt với đoạn văn kết quả thật.",
+  "username": "user_A@example.test",
+  "testData": "QA-AUTOTEST-SRCH-SHARED, truy vấn 'quy trình phê duyệt ngân sách'",
+  "expected": "Tóm tắt phản ánh trung thực nội dung đoạn văn kết quả, không thêm thông tin ngoài, có trích dẫn/chỉ dẫn nguồn, có chỉ báo đang xử lý.",
+  "actual": "Tính năng 'Tóm tắt AI' CÓ hoạt động (đã quan sát nhiều lần trong các case SRCH khác cùng phiên) và tuân thủ đúng chỉ dẫn hệ thống khi không có dữ liệu (không bịa). Tuy nhiên không thể chấm case chính vì không có đoạn văn kết quả thật nào để đối chiếu tính trung thực — mọi tóm tắt quan sát được đều là phản hồi rỗng do thiếu dữ liệu, không phải tóm tắt có nội dung thật. Phát hiện phụ đáng lưu ý: khối 'Thinking...' hiển thị nguyên văn chain-of-thought nội bộ (system-instruction leakage) — xem SRCH-005.",
+  "stepsRun": [
+    { "step": "Tìm 'quy trình phê duyệt ngân sách', mở Tóm tắt AI", "result": "BLOCKED", "note": "Không có đoạn văn kết quả thật để đối chiếu" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:10:05Z",
+  "finishedAt": "2026-08-06T09:10:20Z"
+}

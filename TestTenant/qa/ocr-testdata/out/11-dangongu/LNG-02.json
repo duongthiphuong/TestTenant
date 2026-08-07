@@ -1,0 +1,34 @@
+{
+  "id": "LNG-02",
+  "file": "LNG-02.pdf",
+  "category": "LNG",
+  "categoryLabel": "Tài liệu đa ngôn ngữ",
+  "language": "English",
+  "languageCode": "en",
+  "direction": "ltr",
+  "bytes": 42515,
+  "groundTruth": {
+    "plainText": "This is a multilingual text-extraction test document. The system must correctly read Latin text including punctuation, numbers, and mixed case. Test date: 2026-08-06.\nLanguage: English\nDocument No.: LNG-02/2026\nAmount: $1,250.00",
+    "table": {
+      "headers": [
+        "field",
+        "value"
+      ],
+      "rows": [
+        [
+          "Language",
+          "English"
+        ],
+        [
+          "Document No.",
+          "LNG-02/2026"
+        ],
+        [
+          "Amount",
+          "$1,250.00"
+        ]
+      ]
+    },
+    "charCount": 228
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "MAL-01",
+  "file": "MAL-01.docm",
+  "category": "MAL",
+  "categoryLabel": "Kiểm thử phát hiện macro/JS",
+  "bytes": 3848,
+  "benign": true,
+  "note": "Tệp kiểm thử phát hiện, không chứa mã thực thi độc hại thật.",
+  "format": "docm",
+  "signal": "content-type macroEnabled.main + word/vbaProject.bin part",
+  "contentType": "application/vnd.ms-word.document.macroEnabled.main+xml",
+  "vbaProjectPart": "word/vbaProject.bin",
+  "vbaProjectReal": false
+}

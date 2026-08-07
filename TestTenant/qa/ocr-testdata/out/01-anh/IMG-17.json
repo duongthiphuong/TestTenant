@@ -1,0 +1,233 @@
+{
+  "id": "IMG-17",
+  "file": "IMG-17.jpg",
+  "category": "IMG",
+  "categoryLabel": "Văn bản dạng ảnh",
+  "docType": "DANHSACH",
+  "format": "jpeg",
+  "difficulty": 5,
+  "seed": 1017,
+  "bytes": 111184,
+  "render": {
+    "deviceScaleFactor": 1.44,
+    "jpegQuality": 50,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "rotate": -1.52,
+      "grayscale": 0
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS CHI LĂNG\nChi Lăng, ngày 07 tháng 03 năm 2024\nDANH SÁCH HỌC SINH\nLớp 5A — Năm học 2024-2025\nDanh sách lớp 5A\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Chu Thị Nữ 02/08/2011 Nữ Sán Chay Thôn Nà Sầm \n2 Chu Văn Lượng 24/05/2014 Nam Mông Thôn Khòn Sli Con thương binh\n3 Đàm Thị Ngọc Tú 08/09/2010 Nam Mông Thôn Pò Đứa \n4 Ngô Thị Bích Liễu 06/11/2010 Nữ Kinh Thôn Khòn Sli \n5 Lê Văn Ửng 03/08/2014 Nữ Sán Chay Thôn Khòn Sli \n6 Trần Văn Đức 07/08/2012 Nam Mông Thôn Nà Sầm Hộ nghèo\n7 Nguyễn Thị Tường Vi 09/09/2011 Nữ Tày Thôn Bó Củng \n8 Đinh Công Tráng 03/02/2010 Nữ Mông Thôn Bó Củng \n9 Trịnh Xuân Nghĩa 22/08/2012 Nam Tày Thôn Nà Rào Khuyết tật\n10 Vi Văn Thưởng 08/01/2010 Nữ Nùng Thôn Bản Mạc \n11 Lê Hữu Thọ 24/10/2014 Nữ Sán Chay Thôn Nà Rào \n12 Nguyễn Thị Phượng 23/09/2011 Nam Kinh Thôn Pò Đứa \n13 Hoàng Thị Ngữ 01/07/2012 Nam Dao Thôn Khòn Sli \nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nGIÁO VIÊN CHỦ NHIỆM\nLa Thị Ưng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS CHI LĂNG",
+      "Chi Lăng, ngày 07 tháng 03 năm 2024",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 5A — Năm học 2024-2025",
+      "Danh sách lớp 5A",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Chu Thị Nữ 02/08/2011 Nữ Sán Chay Thôn Nà Sầm ",
+      "2 Chu Văn Lượng 24/05/2014 Nam Mông Thôn Khòn Sli Con thương binh",
+      "3 Đàm Thị Ngọc Tú 08/09/2010 Nam Mông Thôn Pò Đứa ",
+      "4 Ngô Thị Bích Liễu 06/11/2010 Nữ Kinh Thôn Khòn Sli ",
+      "5 Lê Văn Ửng 03/08/2014 Nữ Sán Chay Thôn Khòn Sli ",
+      "6 Trần Văn Đức 07/08/2012 Nam Mông Thôn Nà Sầm Hộ nghèo",
+      "7 Nguyễn Thị Tường Vi 09/09/2011 Nữ Tày Thôn Bó Củng ",
+      "8 Đinh Công Tráng 03/02/2010 Nữ Mông Thôn Bó Củng ",
+      "9 Trịnh Xuân Nghĩa 22/08/2012 Nam Tày Thôn Nà Rào Khuyết tật",
+      "10 Vi Văn Thưởng 08/01/2010 Nữ Nùng Thôn Bản Mạc ",
+      "11 Lê Hữu Thọ 24/10/2014 Nữ Sán Chay Thôn Nà Rào ",
+      "12 Nguyễn Thị Phượng 23/09/2011 Nam Kinh Thôn Pò Đứa ",
+      "13 Hoàng Thị Ngữ 01/07/2012 Nam Dao Thôn Khòn Sli ",
+      "Ghi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "La Thị Ưng"
+    ],
+    "charCount": 1008,
+    "wordCount": 215,
+    "table": {
+      "caption": "Danh sách lớp 5A",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Chu Thị Nữ",
+          "02/08/2011",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "2",
+          "Chu Văn Lượng",
+          "24/05/2014",
+          "Nam",
+          "Mông",
+          "Thôn Khòn Sli",
+          "Con thương binh"
+        ],
+        [
+          "3",
+          "Đàm Thị Ngọc Tú",
+          "08/09/2010",
+          "Nam",
+          "Mông",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "4",
+          "Ngô Thị Bích Liễu",
+          "06/11/2010",
+          "Nữ",
+          "Kinh",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "5",
+          "Lê Văn Ửng",
+          "03/08/2014",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Khòn Sli",
+          ""
+        ],
+        [
+          "6",
+          "Trần Văn Đức",
+          "07/08/2012",
+          "Nam",
+          "Mông",
+          "Thôn Nà Sầm",
+          "Hộ nghèo"
+        ],
+        [
+          "7",
+          "Nguyễn Thị Tường Vi",
+          "09/09/2011",
+          "Nữ",
+          "Tày",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "8",
+          "Đinh Công Tráng",
+          "03/02/2010",
+          "Nữ",
+          "Mông",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "9",
+          "Trịnh Xuân Nghĩa",
+          "22/08/2012",
+          "Nam",
+          "Tày",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ],
+        [
+          "10",
+          "Vi Văn Thưởng",
+          "08/01/2010",
+          "Nữ",
+          "Nùng",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "11",
+          "Lê Hữu Thọ",
+          "24/10/2014",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "12",
+          "Nguyễn Thị Phượng",
+          "23/09/2011",
+          "Nam",
+          "Kinh",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "13",
+          "Hoàng Thị Ngữ",
+          "01/07/2012",
+          "Nam",
+          "Dao",
+          "Thôn Khòn Sli",
+          ""
+        ]
+      ],
+      "cellCount": 98
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "La Thị Ưng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 07 tháng 03 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "02/08/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/05/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "08/09/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "06/11/2010"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "03/08/2014"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "07/08/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "09/09/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "03/02/2010"
+      }
+    ]
+  }
+}

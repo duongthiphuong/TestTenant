@@ -1,0 +1,77 @@
+{
+  "id": "PRT-02",
+  "file": "PRT-02.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "BIENBAN",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1042,
+  "bytes": 100438,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nSố: 57/BB-HĐ\nTràng Định, ngày 09 tháng 06 năm 2025\nBIÊN BẢN HỌP\nRà soát cơ sở vật chất, thiết bị dạy học chuẩn bị cho năm học mới\nHôm nay, vào hồi 14 giờ 30 phút, ngày 09 tháng 06 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Hoàng Văn Cường\nThư ký: Đàm Thị Ngọc Tú\nThành viên: Nguyễn Hữu Ước\nThành viên: Hoàng Thị Ngữ\nII. Nội dung cuộc họp\nĐồng chí Hoàng Văn Cường thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 4 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 16/44 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 16 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nTHƯ KÝ\nĐàm Thị Ngọc Tú\nCHỦ TRÌ\nHoàng Văn Cường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM",
+      "Số: 57/BB-HĐ",
+      "Tràng Định, ngày 09 tháng 06 năm 2025",
+      "BIÊN BẢN HỌP",
+      "Rà soát cơ sở vật chất, thiết bị dạy học chuẩn bị cho năm học mới",
+      "Hôm nay, vào hồi 14 giờ 30 phút, ngày 09 tháng 06 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Hoàng Văn Cường",
+      "Thư ký: Đàm Thị Ngọc Tú",
+      "Thành viên: Nguyễn Hữu Ước",
+      "Thành viên: Hoàng Thị Ngữ",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Hoàng Văn Cường thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 4 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 16/44 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 16 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)",
+      "THƯ KÝ",
+      "Đàm Thị Ngọc Tú",
+      "CHỦ TRÌ",
+      "Hoàng Văn Cường"
+    ],
+    "charCount": 1053,
+    "wordCount": 229,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "57/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Đàm Thị Ngọc Tú"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Hoàng Văn Cường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 09 tháng 06 năm 2025"
+      }
+    ]
+  }
+}

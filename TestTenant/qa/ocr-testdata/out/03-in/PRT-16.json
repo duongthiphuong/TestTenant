@@ -1,0 +1,145 @@
+{
+  "id": "PRT-16",
+  "file": "PRT-16.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "BAOCAO",
+  "format": "pdf",
+  "difficulty": 3,
+  "seed": 1056,
+  "bytes": 102116,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 2,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG\nSố: 179/BC-NT\nCao Lộc, ngày 24 tháng 05 năm 2025\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2025-2026\nTổng số học sinh toàn trường là 959 em, chia thành 12 lớp. Tổng số cán bộ, giáo viên, nhân viên là 66 người, trong đó 66 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 8 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 3.372.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 143 38 20 83 2 98,60\n2 Khối 7 203 41 68 92 2 99,01\n3 Khối 8 128 33 50 43 2 98,44\n4 Khối 9 217 62 69 84 2 99,08\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nHIỆU TRƯỞNG\nNguyễn Văn Tưởng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG",
+      "Số: 179/BC-NT",
+      "Cao Lộc, ngày 24 tháng 05 năm 2025",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2025-2026",
+      "Tổng số học sinh toàn trường là 959 em, chia thành 12 lớp. Tổng số cán bộ, giáo viên, nhân viên là 66 người, trong đó 66 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 8 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 3.372.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 143 38 20 83 2 98,60",
+      "2 Khối 7 203 41 68 92 2 99,01",
+      "3 Khối 8 128 33 50 43 2 98,44",
+      "4 Khối 9 217 62 69 84 2 99,08",
+      "Ghi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)",
+      "HIỆU TRƯỞNG",
+      "Nguyễn Văn Tưởng"
+    ],
+    "charCount": 992,
+    "wordCount": 231,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "143",
+          "38",
+          "20",
+          "83",
+          "2",
+          "98,60"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "203",
+          "41",
+          "68",
+          "92",
+          "2",
+          "99,01"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "128",
+          "33",
+          "50",
+          "43",
+          "2",
+          "98,44"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "217",
+          "62",
+          "69",
+          "84",
+          "2",
+          "99,08"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "179/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Nguyễn Văn Tưởng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 24 tháng 05 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.372.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,60"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "99,01"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,44"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "99,08"
+      }
+    ]
+  }
+}

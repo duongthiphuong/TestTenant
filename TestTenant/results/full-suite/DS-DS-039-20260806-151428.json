@@ -1,0 +1,23 @@
+{
+  "idCase": "DS-039",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Tải file mới lên trong khi file khác đang được xử lý",
+  "status": "BLOCKED",
+  "blockedReason": "Không xác nhận được phần 'cả hai đạt Sẵn sàng' + 'tra cứu ra nội dung của CẢ HAI' do pipeline xử lý toàn hệ thống bị nghẽn (đã xác nhận 6 lần độc lập trong phiên này). Phần hành vi không phụ thuộc pipeline (hàng đợi độc lập, không gián đoạn) đã quan sát và ĐẠT.",
+  "username": "user_A@example.test",
+  "testData": "File A: PRT-02.pdf, File B: PRT-03.pdf (tải B ngay sau khi A vào hàng đợi 'Đang phân tích')",
+  "expected": "B vào hàng đợi với trạng thái riêng, không làm gián đoạn hay khởi động lại tiến trình của A. Cả hai đều đạt 'Sẵn sàng'. Tra cứu ra được nội dung của CẢ HAI. Số lượng tài liệu tăng đúng 2.",
+  "actual": "PHẦN ĐẠT: sau khi tải B trong lúc A đang 'Đang phân tích 0%', A VẪN giữ nguyên trạng thái 'Đang phân tích 0%' (không bị đá về 'Chờ xử lý' hay khởi động lại), B vào hàng đợi độc lập cũng ở 'Đang phân tích 0%'. Tổng số tài liệu đúng 2 — không có tài liệu nào bị mất hay trùng lặp. PHẦN BLOCKED: cả A và B đều đứng yên ở 0% không tiến triển do pipeline xử lý AI/OCR toàn hệ thống bị nghẽn (cùng vấn đề hạ tầng đã ghi nhận nhiều lần trong batch) — không thể xác nhận cả hai có đạt 'Sẵn sàng' hay không, cũng không tra cứu được nội dung.",
+  "stepsRun": [
+    { "step": "1) Trong lúc file A đang xử lý, tải tiếp file B lên", "result": "PASS", "note": "B vào hàng đợi độc lập" },
+    { "step": "2) Quan sát trạng thái của cả A và B", "result": "PASS", "note": "A không bị gián đoạn/reset, B có trạng thái riêng" },
+    { "step": "3) Chờ cả hai hoàn tất", "result": "BLOCKED", "note": "Không tiến triển do pipeline hệ thống bị nghẽn" },
+    { "step": "4) Tra cứu nội dung độc nhất của A và B", "result": "BLOCKED", "note": "Không thực hiện được" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:12:22",
+  "finishedAt": "2026-08-06T15:14:28"
+}

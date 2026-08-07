@@ -1,0 +1,98 @@
+{
+  "id": "XLS-10",
+  "file": "XLS-10.xlsx",
+  "category": "XLS",
+  "categoryLabel": "Excel nhiều sheet",
+  "seed": 4117,
+  "sheetCount": 8,
+  "bytes": 14419,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table",
+      "rowCount": 13,
+      "colCount": 11,
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Tiếng Anh",
+        "Địa lí",
+        "Vật lí",
+        "Hoá học",
+        "Toán học",
+        "Tin học",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "sampleRow": [
+        "1",
+        "Lý Thị Kim Oanh",
+        "9,7",
+        "8,3",
+        "7,9",
+        "9,9",
+        "8,5",
+        "6,1",
+        "8,4",
+        "Khá",
+        "Đạt"
+      ]
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula",
+      "rowCount": 6,
+      "colCount": 4,
+      "formulas": [
+        "B2*C2 .. B5*C5",
+        "SUM(D2:D5)"
+      ]
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged",
+      "rowCount": 6,
+      "colCount": 4,
+      "mergedRanges": [
+        "A1:D1",
+        "A2:A3",
+        "B2:D2"
+      ]
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide",
+      "rowCount": 6,
+      "colCount": 32
+    },
+    {
+      "name": "empty_5",
+      "kind": "empty",
+      "rowCount": 5,
+      "colCount": 3,
+      "note": "chỉ có 2 ô có dữ liệu (A1, C5)"
+    },
+    {
+      "name": "unicode_6",
+      "kind": "unicode",
+      "rowCount": 4,
+      "colCount": 4,
+      "note": "chuỗi tiếng Việt có dấu + định dạng ngày/tiền VNĐ"
+    },
+    {
+      "name": "crossref_7",
+      "kind": "crossref",
+      "rowCount": 2,
+      "colCount": 1,
+      "refersToSheet": "table_1"
+    },
+    {
+      "name": "frozen_8",
+      "kind": "frozen",
+      "rowCount": 7,
+      "colCount": 4,
+      "note": "hàng 1 + cột 1 đóng băng, cột C bị ẩn"
+    }
+  ]
+}

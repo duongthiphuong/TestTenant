@@ -1,0 +1,63 @@
+{
+  "id": "HWR-09",
+  "file": "HWR-09.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "DONXIN",
+  "format": "png",
+  "difficulty": 3,
+  "seed": 1089,
+  "bytes": 431619,
+  "render": {
+    "deviceScaleFactor": 2.25,
+    "jpegQuality": null,
+    "font": "Viner Hand ITC",
+    "handwriting": true,
+    "jitter": 0.78,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nCao Lộc, ngày 11 tháng 04 năm 2026\nĐƠN XIN PHÉP NGHỈ HỌC\nKính gửi: Ban Giám hiệu TRƯỜNG TIỂU HỌC KỲ LỪA\nĐồng kính gửi: Giáo viên chủ nhiệm lớp 11B2\nTên tôi là: Trần Thị Tửu\nLà phụ huynh của em: La Thị Ưng, học sinh lớp 11B2\nTôi làm đơn này xin phép cho con tôi được nghỉ học 5 ngày, kể từ 11/04/2026.\nLý do: cháu tham gia giải bóng đá học sinh cấp tỉnh.\nGia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.\nKính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.\nTôi xin chân thành cảm ơn!\nNGƯỜI LÀM ĐƠN\nCao Thị Ửu",
+    "lines": [
+      "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Độc lập - Tự do - Hạnh phúc",
+      "Cao Lộc, ngày 11 tháng 04 năm 2026",
+      "ĐƠN XIN PHÉP NGHỈ HỌC",
+      "Kính gửi: Ban Giám hiệu TRƯỜNG TIỂU HỌC KỲ LỪA",
+      "Đồng kính gửi: Giáo viên chủ nhiệm lớp 11B2",
+      "Tên tôi là: Trần Thị Tửu",
+      "Là phụ huynh của em: La Thị Ưng, học sinh lớp 11B2",
+      "Tôi làm đơn này xin phép cho con tôi được nghỉ học 5 ngày, kể từ 11/04/2026.",
+      "Lý do: cháu tham gia giải bóng đá học sinh cấp tỉnh.",
+      "Gia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.",
+      "Kính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.",
+      "Tôi xin chân thành cảm ơn!",
+      "NGƯỜI LÀM ĐƠN",
+      "Cao Thị Ửu"
+    ],
+    "charCount": 630,
+    "wordCount": 142,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "ĐƠN XIN PHÉP NGHỈ HỌC"
+      },
+      {
+        "label": "Người ký",
+        "value": "Cao Thị Ửu"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 11 tháng 04 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "11/04/2026"
+      }
+    ]
+  }
+}

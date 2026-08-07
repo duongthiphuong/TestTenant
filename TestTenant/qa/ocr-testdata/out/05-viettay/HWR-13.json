@@ -1,0 +1,70 @@
+{
+  "id": "HWR-13",
+  "file": "HWR-13.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "PHIEUTHU",
+  "format": "png",
+  "difficulty": 4,
+  "seed": 1093,
+  "bytes": 184491,
+  "render": {
+    "deviceScaleFactor": 1.98,
+    "jpegQuality": null,
+    "font": "Gabriola",
+    "handwriting": true,
+    "jitter": 1.04,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0,
+      "contrast": 1,
+      "rotate": 0
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC MẪU SƠN\nQuyển số: 5 — Số: 0809\nBắc Sơn, ngày 05 tháng 10 năm 2024\nPHIẾU THU\nHọ tên người nộp tiền: Lê Thị Ngữ\nĐịa chỉ: Thôn Bản Mạc, xã Lạng Sơn\nLý do nộp: Nộp quỹ hoạt động Đoàn - Đội\nSố tiền: 2.971.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 2.971.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nTriệu Văn Ngữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC MẪU SƠN",
+      "Quyển số: 5 — Số: 0809",
+      "Bắc Sơn, ngày 05 tháng 10 năm 2024",
+      "PHIẾU THU",
+      "Họ tên người nộp tiền: Lê Thị Ngữ",
+      "Địa chỉ: Thôn Bản Mạc, xã Lạng Sơn",
+      "Lý do nộp: Nộp quỹ hoạt động Đoàn - Đội",
+      "Số tiền: 2.971.000 đồng",
+      "Kèm theo: 01 bản chứng từ gốc",
+      "Ghi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 2.971.000 đồng",
+      "NGƯỜI NỘP TIỀN",
+      "KẾ TOÁN",
+      "Triệu Văn Ngữ"
+    ],
+    "charCount": 395,
+    "wordCount": 89,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "Quyển số: 5 — Số: 0809"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "PHIẾU THU"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Triệu Văn Ngữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 05 tháng 10 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "2.971.000"
+      }
+    ]
+  }
+}

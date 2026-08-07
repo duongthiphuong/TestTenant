@@ -1,0 +1,33 @@
+{
+  "id": "FRM-09",
+  "file": "FRM-09.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 29630,
+  "fieldCount": 3,
+  "fields": [
+    {
+      "name": "email",
+      "type": "text",
+      "page": 1,
+      "value": "",
+      "required": true,
+      "note": "bỏ trống có chủ đích"
+    },
+    {
+      "name": "gopY",
+      "type": "text",
+      "page": 1,
+      "multiline": true,
+      "value": "Đây là một đoạn góp ý rất dài được sinh ra để kiểm thử việc hệ thống đọc field có bị cắt ngắn hay tràn số ký tự hay không, lặp lại nhiều lần cho đủ độ dài cần thiết. ngắn hay tràn số ký tự hay không, lặp lại nhiều lần cho đủ độ dài cần thiết. ngắn hay tràn số ký tự hay không, lặp lại nhiều lần cho đủ độ dài cần thiết. ",
+      "charCount": 320
+    },
+    {
+      "name": "soTien",
+      "type": "text",
+      "page": 1,
+      "value": "1.234.567 VNĐ"
+    }
+  ],
+  "formTitle": "Phiếu khảo sát (trường hợp biên)"
+}

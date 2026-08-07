@@ -1,0 +1,122 @@
+{
+  "id": "TBL-02",
+  "file": "TBL-02.pdf",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "THOIKHOABIEU",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1022,
+  "bytes": 92696,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "zebra",
+    "multiTierHeader": true,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nVăn Quan, ngày 26 tháng 05 năm 2025\nTHỜI KHOÁ BIỂU\nLớp 12C3 — Áp dụng từ 26/05/2025\nThời khoá biểu lớp 12C3\nTiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy\n1 Công nghệ Thể dục Hoạt động trải nghiệm Ngữ văn Tin học Hoạt động trải nghiệm\n2 Thể dục Giáo dục công dân Mĩ thuật Lịch sử Vật lí Tin học\n3 Hoạt động trải nghiệm Mĩ thuật Âm nhạc Vật lí Tiếng Anh Giáo dục công dân\n4 Hoạt động trải nghiệm Công nghệ Lịch sử Thể dục Lịch sử Công nghệ\n5 Sinh học Sinh học Vật lí Lịch sử Hoá học Tiếng Anh\nGhi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.\nPHÓ HIỆU TRƯỞNG\nLê Văn Ửng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM",
+      "Văn Quan, ngày 26 tháng 05 năm 2025",
+      "THỜI KHOÁ BIỂU",
+      "Lớp 12C3 — Áp dụng từ 26/05/2025",
+      "Thời khoá biểu lớp 12C3",
+      "Tiết Thứ Hai Thứ Ba Thứ Tư Thứ Năm Thứ Sáu Thứ Bảy",
+      "1 Công nghệ Thể dục Hoạt động trải nghiệm Ngữ văn Tin học Hoạt động trải nghiệm",
+      "2 Thể dục Giáo dục công dân Mĩ thuật Lịch sử Vật lí Tin học",
+      "3 Hoạt động trải nghiệm Mĩ thuật Âm nhạc Vật lí Tiếng Anh Giáo dục công dân",
+      "4 Hoạt động trải nghiệm Công nghệ Lịch sử Thể dục Lịch sử Công nghệ",
+      "5 Sinh học Sinh học Vật lí Lịch sử Hoá học Tiếng Anh",
+      "Ghi chú: Tiết 1 bắt đầu lúc 7 giờ 15 phút. Mỗi tiết 45 phút, nghỉ giữa giờ 20 phút sau tiết 2.",
+      "PHÓ HIỆU TRƯỞNG",
+      "Lê Văn Ửng"
+    ],
+    "charCount": 679,
+    "wordCount": 156,
+    "table": {
+      "caption": "Thời khoá biểu lớp 12C3",
+      "headers": [
+        "Tiết",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư",
+        "Thứ Năm",
+        "Thứ Sáu",
+        "Thứ Bảy"
+      ],
+      "rows": [
+        [
+          "1",
+          "Công nghệ",
+          "Thể dục",
+          "Hoạt động trải nghiệm",
+          "Ngữ văn",
+          "Tin học",
+          "Hoạt động trải nghiệm"
+        ],
+        [
+          "2",
+          "Thể dục",
+          "Giáo dục công dân",
+          "Mĩ thuật",
+          "Lịch sử",
+          "Vật lí",
+          "Tin học"
+        ],
+        [
+          "3",
+          "Hoạt động trải nghiệm",
+          "Mĩ thuật",
+          "Âm nhạc",
+          "Vật lí",
+          "Tiếng Anh",
+          "Giáo dục công dân"
+        ],
+        [
+          "4",
+          "Hoạt động trải nghiệm",
+          "Công nghệ",
+          "Lịch sử",
+          "Thể dục",
+          "Lịch sử",
+          "Công nghệ"
+        ],
+        [
+          "5",
+          "Sinh học",
+          "Sinh học",
+          "Vật lí",
+          "Lịch sử",
+          "Hoá học",
+          "Tiếng Anh"
+        ]
+      ],
+      "cellCount": 42
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "THỜI KHOÁ BIỂU"
+      },
+      {
+        "label": "Người ký",
+        "value": "Lê Văn Ửng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Văn Quan, ngày 26 tháng 05 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "26/05/2025"
+      }
+    ]
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "theme": "EducationTrainingPortalTheme / mamnon",
+  "discoveredFrom": [
+    "https://mndongdang.langson.edu.vn/",
+    "https://mnmaipha.langson.edu.vn/",
+    "https://mnquocviet.langson.edu.vn/",
+    "https://mndaovien.langson.edu.vn/",
+    "https://mn1010.langson.edu.vn/"
+  ],
+  "discoveredAt": "2026-07-27",
+  "timeoutMs": 5000,
+  "errorPatterns": [
+    "404",
+    "500",
+    "Internal Server",
+    "Page not found",
+    "không tìm thấy trang",
+    "Access Denied",
+    "không có quyền"
+  ],
+  "failIfVisible": {
+    "homeHeroEmpty": {
+      "note": "Slider trang chủ không có ảnh — FAIL (discovered mnmaipha)",
+      "selectors": [
+        ".etp-slideshow-hero-widget.is-empty",
+        ".mamnon-slideshow-hero-widget.is-empty",
+        ".etp-slideshow-hero__empty"
+      ],
+      "texts": [
+        "Chưa có ảnh hero — chọn Slide show trong cấu hình widget.",
+        "Chưa có ảnh hero"
+      ]
+    }
+  },
+  "shared": {
+    "body": "body.mamnon-body",
+    "navLink": "a.etp-nav__link.mamnon-nav__link",
+    "breadcrumb": ".etp-content-page__crumb",
+    "pageTitle": ".etp-content-page__title",
+    "footerSiteTitle": "h3.mamnon-footer__site-title",
+    "loginButton": "a.btn-login-icon[href='/Portal/Sso/SignIn']",
+    "loginButtonAlt": "a.btn-login-icon[title='Dang nhap']",
+    "searchButton": "button.btn-search-icon",
+    "settingsButton": "button.etp-topbar__settings-trigger",
+    "userMenuTrigger": "button.etp-topbar__user-trigger.mamnon-topbar__user-trigger",
+    "userMenu": ".etp-topbar__user-menu",
+    "logoutForm": "form.etp-topbar__user-logout[action='/Portal/Sso/LogOff']",
+    "adminLinkInUserMenu": "a.etp-topbar__user-menu-item[href='/Admin']",
+    "homeHeroWidget": ".etp-slideshow-hero-widget, .mamnon-slideshow-hero-widget",
+    "homeHeroEmpty": ".etp-slideshow-hero-widget.is-empty, .mamnon-slideshow-hero-widget.is-empty, .etp-slideshow-hero__empty",
+    "homeHeroSlideImage": ".etp-slideshow-hero-widget img, .mamnon-slideshow-hero-widget img, .etp-slideshow-hero img, .etp-slideshow-hero .vegas-slide-inner, .mamnon-slideshow-hero .vegas-slide-inner",
+    "homeHeroViewport": ".etp-slideshow-hero__viewport, .mamnon-slideshow-vegas",
+    "homeHeroSlideSecondsAttr": "data-slide-seconds (đọc trên section .etp-slideshow-hero / .mamnon-slideshow-hero, mnquocviet/mndaovien/mn1010 đều = 6)",
+    "homeHeroSlidesDataAttr": "data-slides (JSON array trên .etp-slideshow-hero__viewport, dùng .length để biết số slide thật)",
+    "weatherWidget": ".etp-weather",
+    "weatherLocation": ".etp-weather__location-control, .etp-weather__label",
+    "weatherCondition": ".etp-weather__condition, .etp-weather__description",
+    "adminSidebar": "aside a[href] (lấy toàn bộ, không cần mở dropdown — link submenu luôn có trong DOM dù group cha chưa expand)",
+    "adminChuyenMucToggle": ".etp-chuyenmuc__toggle",
+    "adminTinTucSubmit": "button.btn.btn-sm.btn-primary[type='submit']"
+  },
+  "steps": [
+    {
+      "id": "01_home",
+      "name": "Trang chủ load đủ thông tin (hero có ảnh)",
+      "path": "/",
+      "action": "goto",
+      "assertions": [
+        { "type": "urlEndsWith", "value": "/" },
+        { "type": "selectorVisible", "selector": "body.mamnon-body.mamnon-body--home" },
+        { "type": "selectorVisible", "selector": ".etp-slideshow-hero-widget, .mamnon-slideshow-hero-widget" },
+        { "type": "selectorHidden", "selector": ".etp-slideshow-hero-widget.is-empty, .mamnon-slideshow-hero-widget.is-empty" },
+        { "type": "selectorHidden", "selector": ".etp-slideshow-hero__empty" },
+        { "type": "textNotVisible", "value": "Chưa có ảnh hero" },
+        { "type": "selectorVisible", "selector": ".etp-slideshow-hero-widget img, .mamnon-slideshow-hero-widget img, .etp-slideshow-hero img, .etp-slideshow-hero .vegas-slide-inner, .mamnon-slideshow-hero .vegas-slide-inner" },
+        { "type": "selectorVisible", "selector": "a.etp-nav__link.mamnon-nav__link[href='/gioi-thieu']" },
+        { "type": "selectorVisible", "selector": "a.btn-login-icon" },
+        { "type": "noErrorText" }
+      ],
+      "bannerRotationCheck": {
+        "removed27072026": "Bỏ hẳn check này theo yêu cầu người dùng -- chỉ cần hero có ảnh là đủ PASS, KHÔNG cần kiểm tra banner có tự động chuyển slide hay không. Giữ note cũ lại để tham khảo nếu sau này cần bật lại.",
+        "note": "Đọc data-slides (JSON array) trên .etp-slideshow-hero__viewport để biết số slide thật. Nếu length<2 -> N/A. Nếu >=2: đọc data-slide-seconds trên section cha (mnquocviet/mndaovien/mn1010 đều =6), đợi (slideSeconds*1000 + 500)ms.",
+        "criticalBugFoundAndFixed27072026": "Vegas KHÔNG xoá .vegas-slide-inner cũ khỏi DOM — nó giữ đúng số lượng phần tử = số slide, tất cả đều có opacity:1, và chuyển slide bằng cách ĐỔI THỨ TỰ DOM (không phải thêm/xoá phần tử). document.querySelector('.vegas-slide-inner') (lấy phần tử ĐẦU) cho kết quả KHÔNG ổn định — verify trên mn1010 cho thấy có lúc bắt đúng có lúc bắt nhầm slide cũ, gây false FAIL 'không chuyển ảnh' dù ảnh thực sự đã chuyển.",
+        "correctMethod": "document.querySelectorAll('.vegas-slide-inner') lấy TOÀN BỘ phần tử theo thứ tự DOM, .map(el => el.style.backgroundImage).join(' | ') thành 1 chuỗi. So chuỗi này TRƯỚC và SAU khi đợi — khác nhau (thứ tự đổi) = đã chuyển slide = PASS. Giống nhau = FAIL thật."
+      },
+      "weatherWidgetCheck": {
+        "discoverAtRuntime": false,
+        "note": "document.querySelector('.etp-weather'). Không thấy = N/A/PASS (widget tuỳ chọn). Thấy thì assert .etp-weather__condition có text (vd '30°'), không rỗng."
+      }
+    },
+    {
+      "id": "02_gioi_thieu",
+      "name": "Truy cập /gioi-thieu không lỗi",
+      "path": "/gioi-thieu",
+      "action": "goto",
+      "assertions": [
+        { "type": "urlContains", "value": "/gioi-thieu" },
+        { "type": "selectorVisible", "selector": "h1.etp-content-page__title" },
+        { "type": "textContains", "selector": "h1.etp-content-page__title", "value": "Giới thiệu" },
+        { "type": "textContains", "selector": ".etp-content-page__crumb", "value": "Giới thiệu" },
+        { "type": "selectorVisible", "selector": "h2.etp-about__subtitle" },
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "03_tin_tuc_su_kien",
+      "name": "Truy cập /tin-tuc-su-kien không lỗi",
+      "path": "/tin-tuc-su-kien",
+      "action": "goto",
+      "assertions": [
+        { "type": "urlContains", "value": "/tin-tuc-su-kien" },
+        { "type": "selectorVisible", "selector": "h2.etp-content-page__title" },
+        { "type": "textContains", "selector": "h2.etp-content-page__title", "value": "Tin tức - Sự kiện" },
+        { "type": "textContains", "selector": ".etp-content-page__crumb", "value": "Tin tức - Sự kiện" },
+        { "type": "selectorVisible", "selector": "h3.etp-most-read-sidebar__title" },
+        { "type": "anyOf", "assertions": [
+          { "type": "selectorVisible", "selector": "p.etp-cat-page__empty" },
+          { "type": "selectorVisible", "selector": ".etp-cat-page__list, .etp-news-list, article" }
+        ]},
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "04_thong_bao",
+      "name": "Truy cập /tin-tuc-su-kien/thong-bao không lỗi",
+      "path": "/tin-tuc-su-kien/thong-bao",
+      "action": "goto",
+      "assertions": [
+        { "type": "urlContains", "value": "/tin-tuc-su-kien/thong-bao" },
+        { "type": "selectorVisible", "selector": "h2.etp-content-page__title" },
+        { "type": "textContains", "selector": "h2.etp-content-page__title", "value": "Thông báo" },
+        { "type": "textContains", "selector": ".etp-content-page__crumb", "value": "Thông báo" },
+        { "type": "anyOf", "assertions": [
+          { "type": "selectorVisible", "selector": "p.etp-cat-page__empty" },
+          { "type": "selectorVisible", "selector": ".etp-cat-page__list, .etp-news-list, article" }
+        ]},
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "05_hoi_dap",
+      "name": "Truy cập /hoi-dap không lỗi",
+      "path": "/hoi-dap",
+      "action": "goto",
+      "assertions": [
+        { "type": "urlContains", "value": "/hoi-dap" },
+        { "type": "textContains", "selector": "h1", "value": "Hỏi đáp" },
+        { "type": "selectorVisible", "selector": "button.etp-hoidap-btn-send" },
+        { "type": "selectorVisible", "selector": "input.etp-hoidap-list-filter__input[name='q']" },
+        { "type": "anyOf", "assertions": [
+          { "type": "selectorVisible", "selector": "p.etp-hoidap-empty__text" },
+          { "type": "selectorVisible", "selector": ".etp-hoidap-list, .etp-hoidap-item" }
+        ]},
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "06_nhan_su",
+      "name": "Truy cập /chuyen-muc-nhan-su không lỗi",
+      "path": "/chuyen-muc-nhan-su",
+      "action": "goto",
+      "assertions": [
+        { "type": "urlContains", "value": "/chuyen-muc-nhan-su" },
+        { "type": "selectorVisible", "selector": "h2.etp-content-page__title" },
+        { "type": "textContains", "selector": "h2.etp-content-page__title", "value": "Nhân sự" },
+        { "type": "textContains", "selector": ".etp-content-page__crumb", "value": "Nhân sự" },
+        { "type": "anyOf", "assertions": [
+          { "type": "selectorVisible", "selector": "p.etp-nhansu-cat__empty" },
+          { "type": "selectorVisible", "selector": ".etp-nhansu-list, .etp-nhansu-card" }
+        ]},
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "07_login",
+      "name": "Click đăng nhập và login SSO",
+      "path": "/",
+      "action": "login",
+      "selectors": {
+        "openLogin": "a.btn-login-icon",
+        "authHostContains": "auth.qchub.vn",
+        "username": "#LoginInput_UserNameOrEmailAddress",
+        "password": "#AuthLoginPassword",
+        "submit": "button.auth-btn-primary[type='submit']",
+        "form": "form.auth-form-stack"
+      },
+      "assertions": [
+        { "type": "urlContains", "value": "auth.qchub.vn/Account/Login" },
+        { "type": "selectorVisible", "selector": "#LoginInput_UserNameOrEmailAddress" },
+        { "type": "selectorVisible", "selector": "#AuthLoginPassword" },
+        { "type": "selectorVisible", "selector": "button.auth-btn-primary" }
+      ],
+      "postLoginAssertions": [
+        { "type": "urlIsBaseHome" },
+        { "type": "selectorVisible", "selector": "body.mamnon-body.mamnon-body--home" },
+        { "type": "selectorVisible", "selector": "button.etp-topbar__user-trigger" },
+        { "type": "selectorHidden", "selector": "a.btn-login-icon" },
+        { "type": "selectorHidden", "selector": ".etp-slideshow-hero-widget.is-empty, .mamnon-slideshow-hero-widget.is-empty, .etp-slideshow-hero__empty" },
+        { "type": "textNotVisible", "value": "Chưa có ảnh hero" },
+        { "type": "selectorVisible", "selector": ".etp-slideshow-hero-widget img, .mamnon-slideshow-hero-widget img, .etp-slideshow-hero img, .etp-slideshow-hero .vegas-slide-inner, .mamnon-slideshow-hero .vegas-slide-inner" },
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "08_admin_tintuc_create",
+      "name": "Admin tạo tin tức layout đúng (chỉ check field hiển thị)",
+      "path": "/Admin/EducationTrainingPortal/TinTuc/Create",
+      "action": "goto",
+      "requiresAuth": true,
+      "mutatesData": false,
+      "note": "Chỉ check field hiển thị đúng trên form, KHÔNG điền/submit/tạo tin (Hard Rule 8 — không tạo/sửa/xoá dữ liệu thật).",
+      "assertions": [
+        { "type": "urlContains", "value": "/Admin/EducationTrainingPortal/TinTuc/Create" },
+        { "type": "selectorVisible", "selector": ".etp-editorial-edit-title" },
+        { "type": "textContains", "selector": ".etp-editorial-edit-title", "value": "Thêm tin tức" },
+        { "type": "selectorVisible", "selector": "button.btn.btn-sm.btn-primary[type='submit']" },
+        { "type": "textContains", "selector": "button.btn.btn-sm.btn-primary[type='submit']", "value": "Tạo tin" },
+        { "type": "selectorVisible", "selector": "#title" },
+        { "type": "selectorVisible", "selector": "label[for='title']" },
+        { "type": "selectorVisible", "selector": ".etp-chuyenmuc__toggle, #chuyenMucTermIds-search" },
+        { "type": "selectorVisible", "selector": "#EtpArticleBodyPart_Summary_Html" },
+        { "type": "selectorVisible", "selector": "#EtpTinTucBodyPart_NoiDung_Html" },
+        { "type": "selectorVisible", "selector": "#anhDaiDien, label[for='anhDaiDien']" },
+        { "type": "selectorVisible", "selector": "#tinNoiBat" },
+        { "type": "selectorVisible", "selector": "#tinTieuDiem" },
+        { "type": "selectorVisible", "selector": "#dongBoTinTuc" },
+        { "type": "selectorVisible", "selector": "#trangThaiHienThi" },
+        { "type": "selectorVisible", "selector": "#yeuCauDangNhap" },
+        { "type": "selectorVisible", "selector": "#ngayGhimDisplay" },
+        { "type": "selectorVisible", "selector": "#ngayXuatBanDisplay" },
+        { "type": "selectorVisible", "selector": "#ngayHetHanDisplay" },
+        { "type": "selectorVisible", "selector": "#etp-tintuc-source-search" },
+        { "type": "textVisible", "value": "Danh sách file đính kèm" },
+        { "type": "textVisible", "value": "Thêm file mới" },
+        { "type": "textVisible", "value": "Từ khóa" },
+        { "type": "selectorVisible", "selector": "input[placeholder*='từ khóa' i]" },
+        { "type": "noErrorText" }
+      ],
+      "fieldSelectorNotes": {
+        "themFileMoi": "Đây là <label class=\"form-label small mb-1\"> trong .etp-tintuc-attachments-panel, KHÔNG phải <button>. Test 27/07/2026 trên mn1010: dùng roleButtonVisible sẽ FAIL SAI vì đây không có role button. Dùng textVisible.",
+        "tuKhoaInput": "Placeholder thật khác nhau theo site — mn1010 dùng 'Chọn hoặc nhập từ khóa mới...', không phải 'Tìm hoặc thêm từ khóa' (đó chỉ là accessible name suy từ label lân cận trong snapshot, không phải placeholder attribute thật). Dùng contains-case-insensitive [placeholder*='từ khóa' i], không hard-code chuỗi chính xác."
+      },
+      "actionButtonsCheck": {
+        "note": "Nút/trạng thái theo yêu cầu 27/07/2026 KHÔNG nằm cùng chỗ — không phải tất cả assert được trên trang Create trống.",
+        "onCreatePage": ["Tạo tin"],
+        "onExistingRowWorkflowDropdown": {
+          "path": "/Admin/EducationTrainingPortal/TinTuc",
+          "openButtonText": "Hành động quy trình",
+          "expectedItems": ["Gửi biên tập", "Gửi xuất bản"],
+          "rule": "Chỉ MỞ dropdown của dòng đầu tiên trong list để xem tên nút, KHÔNG click vào action nào. Nếu list rỗng (0 tin) -> SKIPPED, không FAIL.",
+          "alsoObservedInSameDropdown": ["Xóa bài viết", "Lịch sử nội dung", "Xóa vĩnh viễn"]
+        },
+        "onListPageFilterCombobox": {
+          "path": "/Admin/EducationTrainingPortal/TinTuc",
+          "comboboxLabel": "Trạng thái biên tập",
+          "expectedOptions": ["Đang biên tập", "Xuất bản"],
+          "rule": "Chỉ assert option có trong combobox, không cần chọn/submit.",
+          "allOptionsObserved": ["Tất cả","Biên soạn","Chờ biên tập","Đang biên tập","Chờ biên tập kỹ thuật","Biên tập kỹ thuật","Trả lại biên tập viên","Chờ kiểm duyệt","Đang kiểm duyệt","Chờ xuất bản","Chờ ngày xuất bản","Đang xuất bản","Xuất bản","Gỡ bài","Hết hạn","Xóa bài viết"]
+        }
+      }
+    },
+    {
+      "id": "02b_doi_ngu_giao_vien",
+      "name": "Truy cập /chuyen-muc-nhan-su/doi-ngu-giao-vien không lỗi",
+      "path": "/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+      "action": "goto",
+      "discoverAtRuntime": false,
+      "note": "ĐỔI 27/07/2026: step này trước đây test /co-cau-to-chuc nhưng path đó 404 trên CẢ 3/3 tenant (mnquocviet, mndaovien, mn1010) và không có trong nav ở đâu cả — theme etp-mamnon không có trang riêng 'Cơ cấu tổ chức'. Đổi sang /chuyen-muc-nhan-su/doi-ngu-giao-vien ('Đội ngũ giáo viên') — link thật, luôn có trong nav/footer theme này, và đã từng bắt được 1 lỗi 404 thật trên mn1010 (khi cùng link này PASS bình thường trên mnquocviet/mndaovien) nên đáng để giữ làm step riêng ngoài crawl chung.",
+      "assertions": [
+        { "type": "urlContains", "value": "/chuyen-muc-nhan-su/doi-ngu-giao-vien" },
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "09_public_menu_crawl",
+      "name": "Crawl toàn bộ menu công khai + liên kết ngoài",
+      "action": "crawl",
+      "discoverAtRuntime": false,
+      "note": "Lấy qua document.querySelectorAll('a[href]') toàn trang (không cần mở dropdown, submenu đã có sẵn trong DOM), lọc same-origin, loại #/mailto/tel/javascript. Danh sách 'common' bên dưới thấy lặp lại y hệt trên cả 3 tenant test 27/07/2026 — dùng làm baseline, nhưng KHÔNG giả định site khác giống hệt, vẫn phải tự lấy lại danh sách thật của từng site (chỉ dùng list này để biết cỡ ~10-15 link là bình thường).",
+      "commonLinksObservedAcross3Tenants": [
+        "/tin-tuc-su-kien/hoat-dong-truong", "/tin-tuc-su-kien/thi-dua-khen-thuong",
+        "/de-tai-khoa-hoc-categories", "/tin-tuc-su-kien/ky-nang-song",
+        "/gallery-categories", "/video-clip-categories", "/tai-lieu",
+        "/infographic-categories"
+      ],
+      "note2": "/chuyen-muc-nhan-su/doi-ngu-giao-vien đã tách thành step riêng 02b_doi_ngu_giao_vien (27/07/2026) — loại khỏi danh sách crawl ở đây để tránh test trùng, thêm vào excludePaths.",
+      "scope": {
+        "sameDomainOnly": true,
+        "excludePaths": ["/gioi-thieu", "/tin-tuc-su-kien", "/tin-tuc-su-kien/thong-bao", "/hoi-dap", "/chuyen-muc-nhan-su", "/chuyen-muc-nhan-su/doi-ngu-giao-vien"],
+        "excludeSchemes": ["mailto:", "tel:", "javascript:"]
+      },
+      "externalLinkCheck": {
+        "mode": "hrefOnly",
+        "note": "Chỉ check href hợp lệ (bắt đầu http), KHÔNG goto — tránh dội traffic lên site bên thứ 3 (Bộ GD&ĐT, DVC, SMAS)."
+      },
+      "assertions": [
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "10_footer_links",
+      "name": "Crawl toàn bộ link chân trang",
+      "action": "crawl",
+      "discoverAtRuntime": false,
+      "note": "Lấy link trong khu vực footer (gần h3.mamnon-footer__site-title, selector footer, .mamnon-footer, .etp-footer). Trên cả 3 tenant test 27/07/2026, footer chỉ có đúng 4 link: /gioi-thieu, /tin-tuc-su-kien, /hoi-dap, /chuyen-muc-nhan-su/doi-ngu-giao-vien — không có link ngoài nào khác. Vẫn phải tự lấy lại thật vì có thể site khác có thêm.",
+      "scope": {
+        "containerSelectorHint": "footer, .mamnon-footer, .etp-footer",
+        "sameDomainOnly": true,
+        "excludeSchemes": ["mailto:", "tel:", "javascript:"]
+      },
+      "assertions": [
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "11_theme_check",
+      "name": "Xác định theme thực tế và so khớp CAP_HOC input",
+      "action": "detectTheme",
+      "discoverAtRuntime": true,
+      "themeMapHint": {
+        "MN": "class body chứa 'mamnon'"
+      },
+      "note": "Nếu CAP_HOC không phải MN và chưa có mapping class tương ứng, ghi themeMatch=null kèm note, không FAIL oan.",
+      "assertions": []
+    },
+    {
+      "id": "12_admin_menu_crawl",
+      "name": "Crawl toàn bộ menu admin (sidebar + submenu), check Hướng dẫn sử dụng + Cấu hình nâng cao",
+      "path": "/Admin",
+      "action": "crawl",
+      "requiresAuth": true,
+      "discoverAtRuntime": false,
+      "note": "Lấy qua document.querySelectorAll('aside a[href]') — KHÔNG cần click mở từng group (#mXXXXX), toàn bộ link submenu đã có sẵn trong DOM dù group cha chưa expand. Cap theo CRAWL_MAX_LINKS riêng. Ghi toàn bộ text menu vào adminMenuItems để review quyền tay (không tự PASS/FAIL quyền).",
+      "commonAdminLinksObservedAcross3Tenants": [
+        "/Admin/EducationTrainingPortal.ThongKe/Overview", "/Admin/EducationTrainingPortal.ThongKe/ByContentType",
+        "/Admin/EducationTrainingPortal.ThongKe/ByAuthor", "/Admin/EducationTrainingPortal.ThongKe/ViewDetail",
+        "/Admin/EducationTrainingPortal.ThongKe/LoginStats", "/Admin/EducationTrainingPortal/NhanSu",
+        "/Admin/EducationTrainingPortal/TinTuc", "/Admin/EducationTrainingPortal/Document",
+        "/Admin/EducationTrainingPortal/Download", "/Admin/EducationTrainingPortal/VideoClip",
+        "/Admin/EducationTrainingPortal/Gallery", "/Admin/EducationTrainingPortal/SangKien",
+        "/Admin/EducationTrainingPortal/Infographic", "/Admin/EducationTrainingPortal/FAQ",
+        "/Admin/EducationTrainingPortal/KhaiBao", "/Admin/EducationTrainingPortal/ThamDoYKien",
+        "/Admin/EducationTrainingPortal/SlideShow", "/Admin/Media", "/Admin/AuditTrail", "/huong-dan-link"
+      ],
+      "variableExtraGroupsSeen": {
+        "note": "mn1010 có thêm group 'Ngân hàng đề thi & câu hỏi' chứa 2 link mà mnquocviet/mndaovien KHÔNG có: /Admin/ThirdParty/Launch/ngan-hang-de-thi (redirect -> {sub}-etest.{domain}/admin/exams) và /Admin/ThirdParty/Launch/ngan-hang-cau-hoi (redirect -> {sub}-etest.{domain}/admin/questions). Có thể tuỳ thuộc site có bật module etest hay không -> luôn crawl lại thật, không giả định danh sách common là đầy đủ."
+      },
+      "cauHinhNangCaoFinding": "'Cấu hình nâng cao' trong sidebar CHỈ là group header (href #mXXXXX), không phải trang riêng. Trên cả 3 tenant, group này chỉ chứa 1 link con: 'Thư viện tài nguyên' (/Admin/Media). Không có trang 'Cấu hình nâng cao' độc lập để test riêng — checklist item 'Trang Cấu hình nâng cao mở đúng' có thể cần hiểu là group này nói chung, không phải 1 URL cụ thể.",
+      "specialItems": {
+        "huongDanSuDung": { "matchText": "Hướng dẫn sử dụng", "href": "/huong-dan-link", "note": "Redirect sang https://eportal.qchub.vn/huong-dan (site trung tâm dùng chung nhiều tenant), có nội dung thật, không 404/trắng. Verify trên cả 3 tenant." },
+        "cauHinhNangCao": { "matchText": "Cấu hình nâng cao", "note": "Xem cauHinhNangCaoFinding — không có link riêng để goto, chỉ là group." }
+      },
+      "skipItems": {
+        "cauHinhGiaoDien": "Cố ý KHÔNG test — mutate giao diện toàn site thật (xem Hard Rule 8 trong prompt)"
+      },
+      "assertions": [
+        { "type": "noErrorText" }
+      ]
+    },
+    {
+      "id": "13_theme_specific_check",
+      "name": "Check phủ định theo theme (MN: không có Tạo thời khóa biểu)",
+      "action": "assertFromCrawl",
+      "dependsOn": ["11_theme_check", "12_admin_menu_crawl"],
+      "rules": [
+        { "ifTheme": "MN", "adminMenuMustNotContain": "Tạo thời khóa biểu" }
+      ],
+      "assertions": []
+    },
+    {
+      "id": "14_etest_exams",
+      "name": "EdTech admin exams không lỗi",
+      "pathTemplate": "https://{tenantHostWithoutPort}-etest.{baseDomain}/admin/exams",
+      "exampleUrl": "https://mndongdang-etest.langson.edu.vn/admin/exams",
+      "action": "gotoAbsolute",
+      "requiresAuth": true,
+      "note": "SSO cookie từ auth.qchub.vn sau login portal; hostname = {subdomain}-etest.{domain}",
+      "assertions": [
+        { "type": "urlContains", "value": "/admin/exams" },
+        { "type": "documentTitleContains", "value": "Quản lý đề thi" },
+        { "type": "textVisible", "value": "Danh sách đề thi" },
+        { "type": "textVisible", "value": "Quản lý đề thi" },
+        { "type": "selectorVisible", "selector": ".ant-table" },
+        { "type": "selectorVisible", "selector": "input.ant-input[placeholder='Tìm kiếm đề thi']" },
+        { "type": "roleButtonVisible", "name": "Tạo đề thi" },
+        { "type": "textVisible", "value": "quantri" },
+        { "type": "noErrorText" }
+      ]
+    }
+  ],
+  "credentials": {
+    "note": "Không lưu password trong repo. Truyền qua biến môi trường hoặc input khi chạy prompt.",
+    "usernameEnv": "ETP_SMOKE_USER",
+    "passwordEnv": "ETP_SMOKE_PASS",
+    "sampleUsername": "quantri"
+  },
+  "navHrefMap": {
+    "Trang chủ": "/",
+    "Giới thiệu": "/gioi-thieu",
+    "Tin tức - Sự kiện": "/tin-tuc-su-kien",
+    "Thông báo": "/tin-tuc-su-kien/thong-bao",
+    "Hỏi đáp": "/hoi-dap",
+    "Đội ngũ giáo viên": "/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+    "Nhân sự (list)": "/chuyen-muc-nhan-su"
+  }
+}

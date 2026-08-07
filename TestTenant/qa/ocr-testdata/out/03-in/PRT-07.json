@@ -1,0 +1,250 @@
+{
+  "id": "PRT-07",
+  "file": "PRT-07.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "DANHSACH",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1047,
+  "bytes": 106394,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "borderless",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTNT THCS BÌNH GIA\nTràng Định, ngày 16 tháng 10 năm 2025\nDANH SÁCH HỌC SINH\nLớp 12C3 — Năm học 2025-2026\nDanh sách lớp 12C3\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Dương Văn Sửu 15/08/2012 Nữ Tày Thôn Bó Củng \n2 Vũ Thị Ngọc Ánh 06/05/2013 Nam Sán Chay Thôn Nà Sầm Khuyết tật\n3 Phạm Thị Mỹ Duyên 22/09/2013 Nam Mông Thôn Bó Củng Con thương binh\n4 Hoàng Văn Cường 13/09/2012 Nữ Sán Chay Thôn Nà Rào Khuyết tật\n5 La Thị Ưng 14/09/2012 Nam Tày Thôn Nà Rào \n6 Đỗ Minh Khôi 09/01/2011 Nam Nùng Thôn Nà Sầm Khuyết tật\n7 Phùng Văn Ổn 24/10/2013 Nam Kinh Thôn Nà Rào Con thương binh\n8 Chu Thị Nữ 15/04/2011 Nữ Sán Chay Thôn Nà Sầm \n9 Lê Văn Ửng 03/07/2014 Nữ Mông Thôn Bản Mạc \n10 Hoàng Thị Nữ 23/11/2014 Nam Kinh Thôn Nà Rào Khuyết tật\n11 Bế Văn Cường 23/08/2014 Nam Mông Thôn Bó Củng \n12 Đặng Quốc Tuấn 21/01/2011 Nữ Sán Chay Thôn Nà Sầm \n13 Hà Thị Tuyết Nhung 18/07/2011 Nữ Kinh Thôn Nà Rào \n14 Vi Văn Thưởng 12/12/2010 Nữ Dao Thôn Pò Đứa \n15 Hứa Văn Đường 02/06/2013 Nữ Kinh Thôn Bản Mạc \nGhi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)\nGIÁO VIÊN CHỦ NHIỆM\nHoàng Văn Cường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTNT THCS BÌNH GIA",
+      "Tràng Định, ngày 16 tháng 10 năm 2025",
+      "DANH SÁCH HỌC SINH",
+      "Lớp 12C3 — Năm học 2025-2026",
+      "Danh sách lớp 12C3",
+      "STT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú",
+      "1 Dương Văn Sửu 15/08/2012 Nữ Tày Thôn Bó Củng ",
+      "2 Vũ Thị Ngọc Ánh 06/05/2013 Nam Sán Chay Thôn Nà Sầm Khuyết tật",
+      "3 Phạm Thị Mỹ Duyên 22/09/2013 Nam Mông Thôn Bó Củng Con thương binh",
+      "4 Hoàng Văn Cường 13/09/2012 Nữ Sán Chay Thôn Nà Rào Khuyết tật",
+      "5 La Thị Ưng 14/09/2012 Nam Tày Thôn Nà Rào ",
+      "6 Đỗ Minh Khôi 09/01/2011 Nam Nùng Thôn Nà Sầm Khuyết tật",
+      "7 Phùng Văn Ổn 24/10/2013 Nam Kinh Thôn Nà Rào Con thương binh",
+      "8 Chu Thị Nữ 15/04/2011 Nữ Sán Chay Thôn Nà Sầm ",
+      "9 Lê Văn Ửng 03/07/2014 Nữ Mông Thôn Bản Mạc ",
+      "10 Hoàng Thị Nữ 23/11/2014 Nam Kinh Thôn Nà Rào Khuyết tật",
+      "11 Bế Văn Cường 23/08/2014 Nam Mông Thôn Bó Củng ",
+      "12 Đặng Quốc Tuấn 21/01/2011 Nữ Sán Chay Thôn Nà Sầm ",
+      "13 Hà Thị Tuyết Nhung 18/07/2011 Nữ Kinh Thôn Nà Rào ",
+      "14 Vi Văn Thưởng 12/12/2010 Nữ Dao Thôn Pò Đứa ",
+      "15 Hứa Văn Đường 02/06/2013 Nữ Kinh Thôn Bản Mạc ",
+      "Ghi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Hoàng Văn Cường"
+    ],
+    "charCount": 1158,
+    "wordCount": 244,
+    "table": {
+      "caption": "Danh sách lớp 12C3",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Ngày sinh",
+        "Giới tính",
+        "Dân tộc",
+        "Nơi ở hiện tại",
+        "Ghi chú"
+      ],
+      "rows": [
+        [
+          "1",
+          "Dương Văn Sửu",
+          "15/08/2012",
+          "Nữ",
+          "Tày",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "2",
+          "Vũ Thị Ngọc Ánh",
+          "06/05/2013",
+          "Nam",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          "Khuyết tật"
+        ],
+        [
+          "3",
+          "Phạm Thị Mỹ Duyên",
+          "22/09/2013",
+          "Nam",
+          "Mông",
+          "Thôn Bó Củng",
+          "Con thương binh"
+        ],
+        [
+          "4",
+          "Hoàng Văn Cường",
+          "13/09/2012",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ],
+        [
+          "5",
+          "La Thị Ưng",
+          "14/09/2012",
+          "Nam",
+          "Tày",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "6",
+          "Đỗ Minh Khôi",
+          "09/01/2011",
+          "Nam",
+          "Nùng",
+          "Thôn Nà Sầm",
+          "Khuyết tật"
+        ],
+        [
+          "7",
+          "Phùng Văn Ổn",
+          "24/10/2013",
+          "Nam",
+          "Kinh",
+          "Thôn Nà Rào",
+          "Con thương binh"
+        ],
+        [
+          "8",
+          "Chu Thị Nữ",
+          "15/04/2011",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "9",
+          "Lê Văn Ửng",
+          "03/07/2014",
+          "Nữ",
+          "Mông",
+          "Thôn Bản Mạc",
+          ""
+        ],
+        [
+          "10",
+          "Hoàng Thị Nữ",
+          "23/11/2014",
+          "Nam",
+          "Kinh",
+          "Thôn Nà Rào",
+          "Khuyết tật"
+        ],
+        [
+          "11",
+          "Bế Văn Cường",
+          "23/08/2014",
+          "Nam",
+          "Mông",
+          "Thôn Bó Củng",
+          ""
+        ],
+        [
+          "12",
+          "Đặng Quốc Tuấn",
+          "21/01/2011",
+          "Nữ",
+          "Sán Chay",
+          "Thôn Nà Sầm",
+          ""
+        ],
+        [
+          "13",
+          "Hà Thị Tuyết Nhung",
+          "18/07/2011",
+          "Nữ",
+          "Kinh",
+          "Thôn Nà Rào",
+          ""
+        ],
+        [
+          "14",
+          "Vi Văn Thưởng",
+          "12/12/2010",
+          "Nữ",
+          "Dao",
+          "Thôn Pò Đứa",
+          ""
+        ],
+        [
+          "15",
+          "Hứa Văn Đường",
+          "02/06/2013",
+          "Nữ",
+          "Kinh",
+          "Thôn Bản Mạc",
+          ""
+        ]
+      ],
+      "cellCount": 112
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "DANH SÁCH HỌC SINH"
+      },
+      {
+        "label": "Người ký",
+        "value": "Hoàng Văn Cường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 16 tháng 10 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/08/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "06/05/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "22/09/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "13/09/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "14/09/2012"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "09/01/2011"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "24/10/2013"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "15/04/2011"
+      }
+    ]
+  }
+}

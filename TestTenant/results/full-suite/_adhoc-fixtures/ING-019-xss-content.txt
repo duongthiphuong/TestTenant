@@ -1,0 +1,5 @@
+XYZ-999-XSS-TEST — tai lieu kiem thu stored XSS trong noi dung.
+<img src=x onerror=alert(1)>
+Mot doan van ban binh thuong nam giua.
+<svg onload=alert(2)>
+Het noi dung kiem thu.

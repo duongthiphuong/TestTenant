@@ -1,0 +1,72 @@
+{
+  "id": "BLR-03",
+  "file": "BLR-03.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "DONXIN",
+  "format": "jpeg",
+  "difficulty": 1,
+  "seed": 1063,
+  "bytes": 109498,
+  "render": {
+    "deviceScaleFactor": 2.43,
+    "jpegQuality": 82,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.56,
+      "contrast": 0.93,
+      "brightness": 1.02,
+      "noise": 0.04,
+      "noiseFreq": 0.86,
+      "bleed": 0,
+      "rotate": -0.23,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\nTràng Định, ngày 04 tháng 07 năm 2025\nĐƠN XIN PHÉP NGHỈ HỌC\nKính gửi: Ban Giám hiệu TRƯỜNG THPT HOÀNG VĂN THỤ\nĐồng kính gửi: Giáo viên chủ nhiệm lớp 7B2\nTên tôi là: Vũ Thị Ngọc Ánh\nLà phụ huynh của em: Hứa Văn Đường, học sinh lớp 7B2\nTôi làm đơn này xin phép cho con tôi được nghỉ học 2 ngày, kể từ 04/07/2025.\nLý do: cháu phải về quê ngoại dự lễ giỗ tổ.\nGia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.\nKính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.\nTôi xin chân thành cảm ơn!\nNGƯỜI LÀM ĐƠN\nĐinh Công Tráng",
+    "lines": [
+      "CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "Độc lập - Tự do - Hạnh phúc",
+      "Tràng Định, ngày 04 tháng 07 năm 2025",
+      "ĐƠN XIN PHÉP NGHỈ HỌC",
+      "Kính gửi: Ban Giám hiệu TRƯỜNG THPT HOÀNG VĂN THỤ",
+      "Đồng kính gửi: Giáo viên chủ nhiệm lớp 7B2",
+      "Tên tôi là: Vũ Thị Ngọc Ánh",
+      "Là phụ huynh của em: Hứa Văn Đường, học sinh lớp 7B2",
+      "Tôi làm đơn này xin phép cho con tôi được nghỉ học 2 ngày, kể từ 04/07/2025.",
+      "Lý do: cháu phải về quê ngoại dự lễ giỗ tổ.",
+      "Gia đình xin cam kết sẽ hướng dẫn cháu học bù đầy đủ chương trình trong thời gian nghỉ.",
+      "Kính mong nhà trường và cô giáo chủ nhiệm xem xét, tạo điều kiện giúp đỡ.",
+      "Tôi xin chân thành cảm ơn!",
+      "NGƯỜI LÀM ĐƠN",
+      "Đinh Công Tráng"
+    ],
+    "charCount": 636,
+    "wordCount": 142,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "ĐƠN XIN PHÉP NGHỈ HỌC"
+      },
+      {
+        "label": "Người ký",
+        "value": "Đinh Công Tráng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Tràng Định, ngày 04 tháng 07 năm 2025"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "04/07/2025"
+      }
+    ]
+  }
+}

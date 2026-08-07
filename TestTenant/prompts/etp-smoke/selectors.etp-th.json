@@ -1,0 +1,208 @@
+{
+  "theme": "EducationTrainingPortalTheme / dùng chung cho MỌI cấp học KHÁC mầm non (TH, THCS, THPT...) — mầm non dùng riêng selectors.etp-mamnon.json vì PROMPT-etp-mamnon-smoke.md là prompt riêng.",
+  "themeVariantsNote": "Bản thân theme HIỂN THỊ CÔNG KHAI khác nhau theo cấp học (vd tieuhoc-body cho TH, thcs-body cho THCS/liên cấp) nhưng cấu trúc trang quản trị (Admin), TinTuc Create, Đổi mật khẩu, Ngân hàng câu hỏi, Etest đều GIỐNG HỆT nhau — xem 'nonMamnonVariants' bên dưới để biết đúng field nào khác theo cấp học.",
+  "discoveredFrom": [
+    "https://ththatkhe.langson.edu.vn/ (public/home, không login) — theme tieuhoc, CAP_HOC=TH",
+    "https://ththcsquocviet.langson.edu.vn/ (login thật + dò user menu + admin sidebar) — theme tieuhoc, CAP_HOC=TH",
+    "https://ththcslungvaiph1.langson.edu.vn/, ththcshoangvanthuph5/6.langson.edu.vn/, ththcsbaclaph1.langson.edu.vn/ (login thật) — theme thcs, CAP_HOC=TH trong Tenant_th.xlsx nhưng site liên cấp TH&THCS thực tế render theme thcs"
+  ],
+  "discoveredAt": "2026-07-30",
+  "timeoutMs": 5000,
+  "errorPatterns": [
+    "404",
+    "500",
+    "Internal Server",
+    "Page not found",
+    "không tìm thấy trang",
+    "Access Denied",
+    "không có quyền"
+  ],
+  "shared": {
+    "body": "body.tieuhoc-body (TH) hoặc body.thcs-body (THCS/liên cấp) — xem themeVariantsNote/nonMamnonVariants",
+    "navLink": "a.etp-nav__link",
+    "navLinkNote": "Khác theme mamnon: mamnon dùng 'a.etp-nav__link.mamnon-nav__link' (có class theme riêng), theme tieuhoc/thcs quan sát KHÔNG có class theme riêng trên link nav, chỉ 'etp-nav__link' trơn (kèm 'is-active active' khi đang ở trang đó).",
+    "breadcrumb": ".etp-content-page__crumb",
+    "pageTitle": ".etp-content-page__title",
+    "footerSiteTitle": "h3.tieuhoc-footer__site-title (TH) hoặc h3.thcs-footer__site-title (THCS, suy theo pattern — chưa xác nhận trực tiếp)",
+    "loginButtonCandidates": ["a.btn-login-icon[href='/Portal/Sso/SignIn']", "a.thcs-topbar__signin", "a.etp-topbar__login"],
+    "loginButtonCandidatesNote": "QUAN TRỌNG: đây là điểm khác biệt DUY NHẤT đã xác nhận ảnh hưởng trực tiếp tới Step 02 (Login). TH dùng 'a.btn-login-icon' (href /Portal/Sso/SignIn), THCS dùng 'a.thcs-topbar__signin' (href vẫn /Portal/Sso/SignIn, chỉ khác class/text-wrapper). Site Sở GD-ĐT (langson.edu.vn, theme 'etp-body', batch Sở/GDTX/DTNT 2026-08-03) dùng 'a.etp-topbar__login' với href='/Admin' thẳng (không phải /Portal/Sso/SignIn) — click vẫn redirect đúng sang auth.qchub.vn, nhưng sau login thành công quay thẳng vào /Admin/... thay vì về trang chủ; phải goto lại '/' để xác nhận session (button.etp-topbar__user-trigger). Prompt phải thử lần lượt các candidate này, KHÔNG hardcode 1 cái — nếu không candidate nào có, dò runtime qua browser_snapshot (link/text 'Đăng nhập' trong topbar) rồi ghi thêm candidate mới vào đây.",
+    "loginButtonAlt": "a.btn-login-icon[title='Dang nhap']",
+    "searchButton": "button.btn-search-icon",
+    "settingsButton": "button.etp-topbar__settings-trigger",
+    "userMenuTrigger": "button.etp-topbar__user-trigger.tieuhoc-topbar__user-trigger",
+    "userMenu": ".etp-topbar__user-menu",
+    "userMenuItemDoiMatKhau": "a.etp-topbar__user-menu-item[href='/ChangePassword']",
+    "userMenuItemTrangQuanTri": "a.etp-topbar__user-menu-item[href='/Admin']",
+    "userMenuItemDangXuatForm": "form.etp-topbar__user-logout[action='/Portal/Sso/LogOff']",
+    "adminLinkInUserMenu": "a.etp-topbar__user-menu-item[href='/Admin']",
+    "doiMatKhauLink": "https://auth.qchub.vn/Account/Manage?tab=password",
+    "doiMatKhauLinkNote": "Click DOM 'a.etp-topbar__user-menu-item[href=/ChangePassword]' (link tương đối trên domain BASE) -> server redirect 302 sang https://auth.qchub.vn/Account/Manage?tab=password. Xác nhận qua login thật trên ththcsquocviet.langson.edu.vn 2026-07-30. Field trên trang đích: #CurrentPassword, #NewPassword, #NewPasswordConfirm.",
+    "doiMatKhauVariantIframe_thcstranyen_20260731": "PATTERN UI (không phải lỗi): nhiều site (vd thcstranyen, ththcstanlapvl, thcsvulung, thcsnhathoa, thcsnhattien - batch THCS 26-40/53-55, 2026-07-31) dùng biến thể '/ChangePassword' KHÔNG redirect 302 sang auth.qchub.vn/Account/Manage như site cũ (ththcsquocviet), mà ở lại BASE domain và nhúng iframe src='https://auth.qchub.vn/{tenant}/iframe/change-password?culture=vi&ui-culture=vi&bg=%23ffffff&padding=0'. Đây là 1 biến thể UI hợp lệ, KHÔNG phải baseline sai.",
+    "doiMatKhauIframeFalsePositive_20260731_QUANTRONG": "CẢNH BÁO PHƯƠNG PHÁP TEST: lần đầu kiểm tra biến thể iframe ở trên (site thcstranyen, ngay sau khi chạy đủ step 01-04 lần ĐẦU TIÊN trong 1 browser profile Playwright còn 'sạch' chưa từng tương tác top-level với auth.qchub.vn nhiều lần), iframe báo 'Bạn cần đăng nhập SSO để đổi mật khẩu' dù đã login thật. Đã điều tra kỹ và xác nhận đây là FALSE POSITIVE do 'storage access heuristic' của Chromium (third-party cookie cho auth.qchub.vn trong ngữ cảnh iframe cross-domain cần vài lần tương tác top-level trước đó mới được cấp quyền) - không phải bug thật của site. Bằng chứng: chạy lại y hệt luồng 01->02->03->04->05 (kể cả full lại step 03 Ngân hàng câu hỏi qua domain etest + step 04 TinTuc Create) trên CHÍNH site thcstranyen 2 lần sau đó (browser profile đã 'ấm' hơn do đã login nhiều site khác trước) đều PASS bình thường, hiện đúng form đổi mật khẩu qua browser_snapshot. Cũng xác nhận goto thẳng bằng fetch(url,{credentials:'include'}) để kiểm tra nhanh KHÔNG đáng tin cậy - có thể trả về false negative dù browser_snapshot thực tế của iframe render đúng form. KHUYẾN NGHỊ cho các batch sau: (1) LUÔN dùng browser_snapshot (không dùng fetch thô) để xác nhận nội dung iframe đổi mật khẩu; (2) nếu lần đầu trong batch gặp iframe báo lỗi SSO, đừng vội kết luận site lỗi - login lại và thử lại 1 lần (browser profile cần 'làm ấm' quan hệ với auth.qchub.vn); (3) chỉ kết luận FAIL thật nếu lỗi lặp lại ổn định sau khi đã thử lại.",
+    "homeHeroWidget": ".etp-slideshow-hero-widget",
+    "homeHeroEmpty": ".etp-slideshow-hero-widget.is-empty, .etp-slideshow-hero__empty",
+    "homeHeroSlideImage": ".etp-slideshow-hero-widget img, .etp-slideshow-hero img",
+    "weatherWidget": ".etp-weather",
+    "adminTinTucSubmit": "button.btn.btn-sm.btn-primary[type='submit']",
+    "doiMatKhauPageFields": "#CurrentPassword, #NewPassword, #NewPasswordConfirm"
+  },
+  "verifiedOnPublicHome_ththatkhe_20260730": {
+    "note": "Xác nhận qua browser_navigate + browser_evaluate (không cần login) trên https://ththatkhe.langson.edu.vn/, không mutate gì.",
+    "bodyClass": "tieuhoc-body tieuhoc-body--home",
+    "pageTitle": "Trường Tiểu học Thất Khê",
+    "hasHeroImg": true,
+    "hasHeroEmpty": false,
+    "hasSearchButton": true,
+    "hasSettingsButton": true,
+    "hasWeatherWidget": true,
+    "loginButtonHref": "/Portal/Sso/SignIn",
+    "ssoAuthHost": "auth.qchub.vn",
+    "ssoTenantParam": "tenant=th_thatkhe"
+  },
+  "verifiedWithLogin_ththcsquocviet_20260730": {
+    "note": "Xác nhận qua login thật (quantri) trên https://ththcsquocviet.langson.edu.vn/ 2026-07-30. Không mutate — chỉ đọc DOM, click Đổi mật khẩu (không điền/submit), không click Đăng xuất, không click vào mục con menu admin.",
+    "userMenuItemsFull": [
+      { "text": "Đổi mật khẩu", "tag": "A", "class": "etp-topbar__user-menu-item", "href": "/ChangePassword" },
+      { "text": "Trang quản trị", "tag": "A", "class": "etp-topbar__user-menu-item", "href": "/Admin" },
+      { "text": "Đăng xuất", "tag": "FORM", "class": "etp-topbar__user-logout", "action": "/Portal/Sso/LogOff", "note": "form + button lồng nhau, thực chất là 1 hành động logout, KHÔNG click khi chạy smoke test" }
+    ],
+    "adminSidebarThoiKhoaBieu": [
+      { "text": "Thời khóa biểu", "href": "/Admin/EducationTrainingPortal/Schedule" },
+      { "text": "Năm học", "href": "/Admin/EducationTrainingPortal/Schedule/AcademicYears" },
+      { "text": "Học kỳ", "href": "/Admin/EducationTrainingPortal/Schedule/Semesters" },
+      { "text": "Lớp học", "href": "/Admin/EducationTrainingPortal/Schedule/ClassInstances" },
+      { "text": "Chương trình học", "href": "/Admin/EducationTrainingPortal/Schedule/CurriculumSubjects" },
+      { "text": "Phân công giảng dạy", "href": "/Admin/EducationTrainingPortal/Schedule/TeachingAssignments" },
+      { "text": "Ràng buộc", "href": "/Admin/EducationTrainingPortal/Schedule/ConstraintCenter" },
+      { "text": "Tổ hợp (HS nhiều lớp)", "href": "/Admin/EducationTrainingPortal/Schedule/Cohorts" },
+      { "text": "Cấu hình dữ liệu", "href": "/Admin/EducationTrainingPortal/Schedule/SchoolDataConfig" }
+    ],
+    "adminSidebarNganHangDeThiCauHoi": [
+      { "text": "Ngân hàng đề thi", "href": "/Admin/ThirdParty/Launch/ngan-hang-de-thi" },
+      { "text": "Ngân hàng câu hỏi", "href": "/Admin/ThirdParty/Launch/ngan-hang-cau-hoi" }
+    ],
+    "matchesUserProvidedBaseline_20260730": "Khớp 100% với danh sách người dùng cung cấp (9 mục Thời khóa biểu + 2 mục Ngân hàng đề thi & câu hỏi) — không thiếu, không thừa trong 2 group này.",
+    "vaiTroDuplicateConfirmed": "'Vai trò' xuất hiện 2 lần với href khác nhau: /Admin/Roles/Index (dưới 'Quản lý tài khoản') và /Admin/Portal.NhuanBut/Roles (dưới 'Nhuận bút'). Theo quyết định người dùng 2026-07-30, CẢ HAI đều thuộc baseline bắt buộc (không phải extra) — đã thêm vào PROMPT-etp-smoke.md.",
+    "donViForbiddenConfirmed": "'Đơn vị' (href /Admin/EducationTrainingPortal/DonVi) xuất hiện dưới group Thời khóa biểu trên tenant này. Theo quyết định người dùng 2026-07-30: mục này là FORBIDDEN — site nào có mục 'Đơn vị' trong menu admin = FAIL step 01b ngay (ghi vào forbiddenItemsFound), không phải chỉ log extra."
+  },
+  "adminMenuBaselineConfirmedByUser_20260730": {
+    "note": "Xác nhận thủ công bởi người dùng 2026-07-30, sau đó xác nhận lại qua login thật trên ththcsquocviet (xem verifiedWithLogin_ththcsquocviet_20260730) — dùng làm baseline cho step 01b trong PROMPT-etp-smoke.md.",
+    "Thời khóa biểu": ["Thời khóa biểu", "Năm học", "Học kỳ", "Lớp học", "Chương trình học", "Phân công giảng dạy", "Ràng buộc", "Tổ hợp (HS nhiều lớp)", "Cấu hình dữ liệu"],
+    "Ngân hàng đề thi & câu hỏi": ["Ngân hàng đề thi", "Ngân hàng câu hỏi"],
+    "Quản lý tài khoản": ["Người dùng", "Vai trò"],
+    "forbiddenItems": ["Đơn vị"]
+  },
+  "nonMamnonVariants": {
+    "note": "Các cấp học KHÁC mầm non đã test thực tế: TH, THCS (cả thuần và liên cấp TH&THCS) đã confirm ổn định qua nhiều batch. THPT mới chỉ có 1 bằng chứng gián tiếp (site liên cấp THCS&THPT) — CHƯA test trực tiếp site THPT thuần nào, prompt sẽ tự dò/điều chỉnh runtime nếu khác (xem SELECTOR SOURCE trong PROMPT-etp-smoke.md).",
+    "TH_theme_tieuhoc": {
+      "bodyClass": "tieuhoc-body tieuhoc-body--home",
+      "loginButton": "a.btn-login-icon",
+      "publicMenuLinkCountTypical": "78 link, thường 54/78 404 (template dùng chung, nội dung chưa tạo — không phải bug riêng site)"
+    },
+    "THCS_theme_thcs_confirmedMultipleBatches_20260730_to_20260803": {
+      "sites": ["ththcslungvaiph1.langson.edu.vn", "ththcshoangvanthuph5.langson.edu.vn", "ththcshoangvanthuph6.langson.edu.vn", "ththcsbaclaph1.langson.edu.vn", "thcskhanhxuan.langson.edu.vn", "ththcsmausonmsph3.langson.edu.vn", "ththcsmausonmsph2.langson.edu.vn", "ththcsmausonms.langson.edu.vn", "thcsnaduong.langson.edu.vn", "thcsdinhlap.langson.edu.vn"],
+      "bodyClass": "thcs-body thcs-body--home",
+      "loginButton": "a.thcs-topbar__signin",
+      "publicMenuLinkCountTypical": "63-64 link, 0/64 404 trên các site THCS thuần test 2026-08-03 (thcskhanhxuan, ththcsmausonmsph2/3, ththcsmausonms, thcsnaduong, STT 56-60) — menu công khai đơn giản hơn theme tieuhoc và không dính pattern 404 hệ thống",
+      "adminPanelIdentical": "Admin sidebar (aside a[href]), baseline 81 mục (đếm unique href, bao gồm cả 2 bản desktop+mobile trùng nhau trong DOM), TinTuc Create, Đổi mật khẩu (/ChangePassword, biến thể iframe auth.qchub.vn/{tenant}/iframe/change-password), Ngân hàng câu hỏi (/Admin/ThirdParty/Launch/ngan-hang-cau-hoi, redirect qua {tenant}-etest.langson.edu.vn/admin/questions), Etest URL pattern — TẤT CẢ giống hệt theme tieuhoc, không cần selector riêng."
+    },
+    "THPT_theme_thpt_UNCONFIRMED_20260731": {
+      "sites": ["thcsthpthoihoanph1.langson.edu.vn (site liên cấp THCS&THPT, CAP_HOC=THCS trong Tenant xlsx nhưng render thpt-body)"],
+      "bodyClass": "thpt-body",
+      "status": "CHƯA test trực tiếp site THPT thuần nào — đây là bằng chứng gián tiếp duy nhất (2026-07-31). loginButton/adminPanel giả định giống tieuhoc/thcs (cùng EducationTrainingPortalTheme) nhưng chưa xác nhận. Khi chạy batch THPT đầu tiên: xác nhận lại bodyClass, loginButtonCandidates (khả năng a.thpt-topbar__signin theo pattern đặt tên), và admin menu baseline có mục đặc thù THPT nào không, rồi cập nhật lại mục này thành 'confirmed'."
+    },
+    "THPT_theme_thpt_CONFIRMED_20260803": {
+      "sites": ["thptcaoloc.langson.edu.vn (STT101, site THPT thuần đầu tiên test trực tiếp, batch STT101-114)"],
+      "bodyClass": "thpt-body",
+      "loginButtonConfirmed": "a[href='/Portal/Sso/SignIn'] (click DOM bình thường, KHÔNG gặp lỗi 'element is not stable' như một số site TH&THCS) — text 'Đăng nhập', không có class riêng dạng '.thpt-topbar__signin' như suy đoán trước, nhưng candidate 'a.btn-login-icon[href=\\'/Portal/Sso/SignIn\\']' hiện có trong loginButtonCandidates vẫn khớp qua href.",
+      "adminMenuConfirmed": "Baseline admin sidebar giống hệt theme tieuhoc/thcs (81 mục chung) NGOẠI TRỪ toàn bộ nhóm 'Ngân hàng đề thi & câu hỏi' — site thptcaoloc không bật module này (không phải lỗi, missingMenuItems ghi đủ + nganHangCauHoiAccess=SKIPPED, step 03 vẫn FAIL theo Hard Rule vì missingMenuItems khác rỗng, giống pattern DTNT 'thieuNganHang'). Không có 'Đơn vị' (forbidden), không có mục extra.",
+      "publicMenuKnownIssue": "Cùng pattern 404 'template dùng chung, nội dung chưa tạo' như theme tieuhoc: nhóm /tai-lieu/* (9), /tin-tuc-su-kien/* (21), /van-ban-cong-van/* (16) = 46/105 link 404 trên thptcaoloc — không phải bug riêng site, nhưng vẫn tính FAIL step 01 theo Hard Rule (không có ngoại lệ). KHÔNG có bug duplicate-path-segment kiểu category-nav-widget của theme thcs.",
+      "doiMatKhauVariant": "Biến thể iframe (auth.qchub.vn/{tenant}/iframe/change-password), giống pattern nhiều site TH&THCS/THCS đã gặp, không phải redirect 302 trực tiếp.",
+      "note": "Cần theo dõi các site THPT tiếp theo trong batch để xác nhận: (1) pattern 404 tai-lieu/tin-tuc/van-ban có lặp lại ở MỌI site THPT không hay chỉ 1 số, (2) module Ngân hàng đề thi & câu hỏi có bật ở site THPT khác không (có thể tùy site)."
+    }
+  },
+  "batchThptThThcs23to45_20260803": {
+    "note": "Batch STT 23-45 (trừ STT40 sáp nhập) — nhóm tenant liên cấp TH&THCS (Tân Hương, Chiêu Vệ, Tân Thành, Chiến Thắng, Văn Thụy, Tú Xuyên, Hòa Bình, Điểm He x2, Liên Hội x2, Trần Ninh, An Sơn x3, Bình Phúc, Hữu Lễ, Khánh Khê, Tràng Các, Bình Trung, Hoàng Văn Thụ ph3/ph4), 2026-08-03. 20/22 PASS toàn bộ, baseline menu admin 62/62 khớp gần như tuyệt đối trên toàn bộ batch (khác hẳn nhóm STT1-11 trước đó thiếu 34/68 mục — nhóm 23-45 có vẻ là tenant khởi tạo đầy đủ module hơn).",
+    "extraMenuItemDiaChiMail_confirmedRepeatedPattern": "Mục extra 'Địa chỉ Mail' (href /Admin/Settings/email) xuất hiện lặp lại ở HẦU HẾT các site trong batch này (18/22 site PASS có mục này, chỉ vài site đầu batch — STT23,24,25,31 — không có). Không có trong baseline gốc, không phải lỗi, chỉ ghi extraMenuItems. Có thể là module mới được bật dần theo thời gian tạo tenant.",
+    "corsEtestBug_ththcshoangvanthuph3_STT44": "PHÁT HIỆN LỖI THẬT (không phải false positive crawl): site ththcshoangvanthuph3.langson.edu.vn (STT44) — cả 'Ngân hàng câu hỏi' (Admin/ThirdParty/Launch/ngan-hang-cau-hoi) và Etest URL trực tiếp (ththcshoangvanthuph3-etest.langson.edu.vn/admin/exams) đều hiện 'Không đăng nhập được / Network Error' thay vì nội dung. Console xác nhận: CORS policy chặn XHR từ origin ththcshoangvanthuph3-etest.langson.edu.vn tới https://eserver.qchub.vn/api/abp/application-configuration và /api/app/fe-auth/auth-config (thiếu Access-Control-Allow-Origin header). Đã thử lại 2 lần (loại trừ khả năng lỗi tạm thời kiểu SSO-warmup), lỗi lặp lại ổn định cả 2 lần -> kết luận đây là bug cấu hình CORS backend thật riêng cho subdomain etest của site này (site 'anh em' ph4 cùng lô không bị lỗi này, nên không phải lỗi hệ thống chung mà là cấu hình riêng từng subdomain). Khuyến nghị: nếu batch sau gặp 'Không đăng nhập được / Network Error' ở bước Etest, luôn check console errors tìm CORS/eserver.qchub.vn trước khi kết luận, và thử lại 1-2 lần trước khi FAIL hẳn."
+  },
+  "soGdtxDtntVariant_20260803": {
+    "note": "Batch Sở/GDTX/DTNT (langson.edu.vn tỉnh + 11 GDTX + 10 DTNT) 2026-08-03. STT1 langson.edu.vn (Sở GD-ĐT tỉnh, CAP_HOC='Sở') là site tổng, khác cấu trúc portal trường: bodyClass công khai = 'etp-body' (không tieuhoc/thcs/mamnon) -> themeMatch: null cho CAP_HOC='Sở'. Admin sidebar KHÔNG có nhóm 'Thời khóa biểu' (9 mục) — hợp lý vì Sở không quản lý lịch trường — ghi missingMenuItems nhưng không coi là bug. Vẫn có mục 'Đơn vị' (forbidden) dưới top-level sidebar -> FAIL step 03 giống các site khác. ETEST_URL không theo pattern chuẩn {sub}-etest.{domain} vì BASE là domain gốc (không sub) — phải suy host thật qua redirect SSO khi click 'Ngân hàng câu hỏi' (vd sgddt-langson-etest.qchub.vn), không đoán trước bằng công thức.",
+    "loginButtonSoGdDt": "a.etp-topbar__login[href='/Admin']",
+    "etestHostPatternException": "langson.edu.vn (apex domain, không sub) -> etest host thực tế là {tenant-slug}-etest.qchub.vn (vd sgddt-langson-etest.qchub.vn), KHÔNG phải {sub}-etest.langson.edu.vn. Xác nhận bằng cách click Ngân hàng câu hỏi trong Admin và đọc URL đích thực tế."
+  },
+  "dtntVariant_20260803_STT12to22": {
+    "note": "Tiếp batch Sở/GDTX/DTNT 2026-08-03, chạy STT12-22 (1 GDTX còn lại 'gdtxbacson' + 10 DTNT). Site GDTX/DTNT dùng lại nguyên loginButtonCandidates hiện có ('a[href=\\'/Portal/Sso/SignIn\\']' khớp candidate 'a.btn-login-icon[href=\\'/Portal/Sso/SignIn\\']' về href, class thực tế có thể khác nhưng selector theo href vẫn hoạt động) — không cần thêm candidate mới.",
+    "bodyClassByType": {
+      "GDTX_fullFeatured": "gdtx-body (site gdtxbacson STT12 — có đủ baseline kể cả Thời khóa biểu + Ngân hàng đề thi & câu hỏi, khác hẳn STT2 trungtamgdtxtinhocngoaingutinh rút gọn) — SUPERSEDED, xem 'themeCheckRerun_20260803b': gdtx-body thực ra là bodyClass CHUNG cho MỌI site GDTX đã test, không riêng gì gdtxbacson.",
+      "DTNT_all": "thpt-body (toàn bộ 10 site DTNT STT13,14,15,16,17,18,19,20,21,22 đều render theme thpt-body dù CAP_HOC ghi 'DTNT' trong Tenant xlsx nguồn — không có theme 'dtnt-body' riêng, dùng chung EducationTrainingPortalTheme biến thể thpt)"
+    },
+    "adminMenuPatternDTNT": {
+      "note": "Trong 10 site DTNT test, admin menu CMS chia 2 nhóm rõ rệt theo việc CÓ hay KHÔNG có nhóm 'Ngân hàng đề thi & câu hỏi' (2 mục con: Ngân hàng đề thi, Ngân hàng câu hỏi) trong sidebar — không liên quan gì đến baseline chung, có vẻ là cấu hình bật/tắt module theo từng tenant.",
+      "coDuNganHang": ["dtnttrangdinh (STT13)", "dtntcaoloc (STT16)", "dtntvanquan (STT17)", "dtntthcsbacson (STT18, nhưng etest bị lỗi CORS nên click Ngân hàng câu hỏi FAIL)", "dtntlocbinh (STT21)"],
+      "thieuNganHang": ["dtntbinhgia (STT14)", "dtntvanlang (STT15)", "dtnthuulung (STT19)", "dtntdinhlap (STT22)"],
+      "xuLy": "Khi thiếu, ghi missingMenuItems=['Ngân hàng đề thi & câu hỏi (nhóm)','Ngân hàng đề thi','Ngân hàng câu hỏi'], nganHangCauHoiAccess='SKIPPED', step 03 vẫn FAIL do missingMenuItems khác rỗng (theo Hard Rule prompt, không phải ngoại lệ). Etest exams (step 07, URL riêng /admin/exams) vẫn hoạt động bình thường độc lập với việc menu CMS có mục Ngân hàng câu hỏi hay không (đã xác nhận PASS trên cả 4 site thiếu)."
+    },
+    "publicContentPattern": {
+      "note": "Nhiều site DTNT (không phải tất cả) có pattern 404 hàng loạt giống theme tieuhoc cũ: các mục con /tai-lieu/* (9), /tin-tuc-su-kien/* (21), /van-ban-cong-van/* (16) = 46 link 404 do nội dung mẫu (template) chưa được tạo — KHÔNG phải lỗi hệ thống, chỉ là site chưa có nội dung.",
+      "sitesWith46Fail404": ["dtntbinhgia (STT14, 46/104)", "dtntvanlang (STT15, 46/116)", "dtntdinhlap (STT22, 46/93)"],
+      "sitesFullPass": ["dtnttrangdinh (STT13, 79/79)", "dtntcaoloc (STT16, 95/95)", "dtntvanquan (STT17, 79/79)", "dtnthuulung (STT19, 79/79)", "dtntlocbinh (STT21, 96/96)"],
+      "sitesPartial404": ["dtntthcsbacson (STT18, 8/79 fail — chỉ nhóm /tra-cuu/* 404, site có Deploy status 'Doing' trong Tenant xlsx nguồn, khớp với dữ liệu thiếu)"],
+      "false positive lưu ý": "Ảnh JPEG nhị phân đôi khi tình cờ chứa chuỗi byte trùng errorPatterns (vd '500') khi đọc 500 ký tự đầu response bằng .text() — đã gặp 1 lần trên dtntbinhgia, xác minh lại bằng fetch riêng thấy HTTP 200 thật + content-type image/jpeg. Khuyến nghị batch sau: bỏ qua kiểm tra errorPatterns text-match cho URL có đuôi ảnh/pdf/doc hoặc chứa '/api/portal/document-viewer/', chỉ dựa vào HTTP status cho các URL này."
+    },
+    "infraIssuesFound": {
+      "dtntchilang_STT20": "Lỗi kép: (1) /Portal/Sso/SignIn trả HTTP 500 'Lỗi 500' thật (xác nhận bằng click thật 2 lần, ổn định) -> step 02 Login FAIL -> step 03/04/05 SKIPPED. (2) etest riêng (dtntchilang-etest.langson.edu.vn) bị CORS chặn khi gọi eserver.qchub.vn (Network Error) -> step 07 FAIL. Cả 2 phía hạ tầng đều lỗi, nghiêm trọng nhất trong batch DTNT.",
+      "dtntthcsbacson_STT18": "Deploy status 'Doing' trong Tenant xlsx. etest (dtntthcsbacson-etest.langson.edu.vn) bị CORS chặn (No Access-Control-Allow-Origin) khi gọi eserver.qchub.vn/api/app/fe-auth/sso-token-exchange -> Ngân hàng câu hỏi (trong step 03) và Etest exams (step 07) đều FAIL 'Không đăng nhập được / Network Error'. Portal chính (login, admin CMS) vẫn hoạt động bình thường.",
+      "dtnthuulung_STT19": "etest (dtnthuulung-etest.langson.edu.vn) bị CORS chặn tương tự khi gọi eserver.qchub.vn/api/abp/application-configuration và .../fe-auth/auth-config -> step 07 Etest exams FAIL. Portal chính vẫn PASS toàn bộ (kể cả không có nhóm Ngân hàng đề thi & câu hỏi trong menu CMS nên không tự phát hiện lỗi này qua step 03).",
+      "pattern_CORS_etest": "3/10 site DTNT (STT18, 19, 20) gặp lỗi CORS y hệt trên domain {tenant}-etest.langson.edu.vn khi gọi eserver.qchub.vn — luôn kèm thông báo UI 'Không đăng nhập được / Network Error' + nút 'Thử đăng nhập lại' (đã thử lại 1 lần mỗi site, đều lỗi ổn định, không phải thoáng qua). Nghi vấn: các tenant etest này thiếu cấu hình CORS allow-origin ở backend eserver.qchub.vn cho domain {tenant}-etest.langson.edu.vn — cần dev kiểm tra cấu hình provisioning."
+    }
+  },
+  "themeCheckRerun_20260803b": {
+    "note": "Chạy lại RIÊNG step 06 (theme check, không chạy lại step 01-05/07) cho toàn bộ 22/22 site batch Sở/GDTX/DTNT, dùng expectedTheme mapping do user cung cấp: Sở->etp-body, GDTX->thpt-body, DTNT->thpt-body. Kết quả thực tế: DTNT khớp 100% (10/10 = thpt-body), Sở khớp (1/1 = etp-body), nhưng GDTX KHÔNG khớp mapping user đưa ra — thực tế đo được là gdtx-body ở toàn bộ 10/11 site GDTX đọc được (site còn lại STT8 trang trắng, không có body class). Đây là phát hiện thật, không phải lỗi đo — đã double-check tất cả 11 site GDTX cùng 1 lần chạy.",
+    "expectedThemeByType": { "Sở": "etp-body", "GDTX": "thpt-body (theo yêu cầu user)", "DTNT": "thpt-body" },
+    "results": [
+      { "stt": 1, "host": "langson.edu.vn", "capHoc": "Sở", "expectedTheme": "etp-body", "detectedTheme": "etp-body", "themeMatch": true },
+      { "stt": 2, "host": "trungtamgdtxtinhocngoaingutinh.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 3, "host": "trungtamgdtx2.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 4, "host": "gdtxlocbinh.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 5, "host": "gdtxdinhlap.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 6, "host": "gdtxchilang.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 7, "host": "gdtxcaoloc.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 8, "host": "ttgdtxvanlang.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": null, "themeMatch": false, "note": "body rỗng 0 byte (như batch trước) — không đọc được className, không phải theme sai mà là site lỗi hoàn toàn." },
+      { "stt": 9, "host": "gdtxtrangdinh.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 10, "host": "gdtxvanquan.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 11, "host": "gdtxbinhgia.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 12, "host": "gdtxbacson.langson.edu.vn", "capHoc": "GDTX", "expectedTheme": "thpt-body", "detectedTheme": "gdtx-body", "themeMatch": false },
+      { "stt": 13, "host": "dtnttrangdinh.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 14, "host": "dtntbinhgia.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 15, "host": "dtntvanlang.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 16, "host": "dtntcaoloc.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 17, "host": "dtntvanquan.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 18, "host": "dtntthcsbacson.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 19, "host": "dtnthuulung.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 20, "host": "dtntchilang.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 21, "host": "dtntlocbinh.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true },
+      { "stt": 22, "host": "dtntdinhlap.langson.edu.vn", "capHoc": "DTNT", "expectedTheme": "thpt-body", "detectedTheme": "thpt-body", "themeMatch": true }
+    ],
+    "summary": "themeMatch true: 11/22 (1 Sở + 10 DTNT). themeMatch false: 11/22 (toàn bộ 11 GDTX — 10 site thật sự render gdtx-body thay vì thpt-body như kỳ vọng, 1 site STT8 lỗi trang trắng không đọc được). Kết luận: GDTX là theme RIÊNG (gdtx-body), không dùng chung thpt-body với DTNT như giả định ban đầu."
+  },
+  "doiMatKhauIframeVariantNote_thcshoson_20260731": {
+    "note": "Phát hiện trên https://thcshoson.langson.edu.vn/ (STT 80, batch THCS 2026-07-31): mục 'Đổi mật khẩu' (/ChangePassword) KHÔNG redirect toàn trang sang auth.qchub.vn/Account/Manage?tab=password như baseline, mà render 1 trang admin-style nội bộ nhúng iframe trỏ tới https://auth.qchub.vn/{tenant}/iframe/change-password?culture=vi&ui-culture=vi&bg=%23ffffff&padding=0 (xác nhận qua iframe.src). Field Mật khẩu hiện tại/Mật khẩu mới/Xác nhận mật khẩu mới VẪN hiển thị đầy đủ và có vẻ hoạt động được (không giống pattern lỗi rỗng/SSO-required đã thấy ở batch trước site 118-124). Theo PROMPT-etp-smoke.md, step 05 vẫn assert cứng URL chứa auth.qchub.vn/Account/Manage nên site kiểu này vẫn bị tính FAIL step 05, nhưng cần phân biệt rõ trong message là biến thể kiến trúc khác (có vẻ hoạt động) chứ không phải lỗi broken thật.",
+    "loginButtonClickInstabilityNote": "Trên thcshoson, click DOM vào a.thcs-topbar__signin bị Playwright báo 'element is not stable' (timeout 5s) dù element resolve đúng - có thể do CSS animation topbar. Khi gặp lỗi này, điều hướng thẳng (browser_navigate) tới href của link đó (vd /Portal/Sso/SignIn) làm hành động tương đương, vẫn đi qua đúng luồng SSO thật, không phải bypass giả."
+  },
+  "crossTenantRedirectBug_ththcsthuyhung_STT46_20260803": {
+    "note": "Batch STT46-68 (2026-08-03). Phát hiện lỗi thật nghiêm trọng, tái hiện 2 lần độc lập: trên site ththcsthuyhung.langson.edu.vn (STT46), điều hướng tới step 04 (/Admin/EducationTrainingPortal/TinTuc/Create) sau ~2s tự chuyển hướng (client-side) sang https://ththcslamson.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/Overview — trang quản trị của MỘT TENANT KHÁC hoàn toàn ('Trường TH-THCS Lâm Sơn'), vẫn ở trạng thái đăng nhập (audit trail hiện user quantri của tenant lamson). Ngay sau đó domain ththcsthuyhung còn bị lỗi hạ tầng tạm thời ~30s (net::ERR_HTTP_RESPONSE_CODE_FAILURE / HTTP 502, error page title lại hiện 'ththcslamson.langson.edu.vn') rồi tự phục hồi, và lặp lại y hệt redirect sang lamson khi thử lại route TinTuc/Create. Nghi vấn: 2 tenant dùng chung hạ tầng/CDN và có lỗi cache-key hoặc HTTP/2 connection coalescing giữa các domain dùng chung IP/cert, gây lẫn response giữa 2 tenant tại đúng route này. Các step khác (01,02,03,05,06,07) trên ththcsthuyhung đều PASS bình thường, không bị ảnh hưởng. Khuyến nghị batch sau: nếu gặp hiện tượng trang chuyển sang domain/tenant lạ hoặc lỗi 502 với title domain lạ, thử lại 1 lần (site có thể tự phục hồi) nhưng vẫn ghi nhận FAIL nếu hành vi chuyển tenant lặp lại — đây là bug backend thật, không phải lỗi đo."
+  },
+  "crawlConcurrencyMethodNote_batchTH1to20_20260804": {
+    "note": "Batch TH STT1-20 (2026-08-04). Phát hiện phương pháp: dùng Promise.all bắn 20+ request đồng thời (như gợi ý 'vài chục request/lần' trong prompt gốc) trên site ththcsquocviet (STT1) khiến TOÀN BỘ request trong batch báo lỗi 'AbortError: signal is aborted without reason' dù server thực tế phản hồi rất nhanh (~50-100ms khi test đơn lẻ, xác nhận qua fetch() không AbortController). Nguyên nhân nghi vấn: giới hạn số kết nối đồng thời per-origin của Chromium (HTTP/1.1 thường 6 connection/host) khiến các request vượt ngưỡng bị xếp hàng chờ, cộng dồn thời gian chờ vượt quá 5000ms budget của AbortController riêng từng request -> abort hàng loạt dù server không lỗi thật (false positive). Đã test nhị phân: 3 và 8 request đồng thời PASS ổn định nhiều lần, 20 request đồng thời FAIL ổn định nhiều lần (kể cả sau khi retry). KẾT LUẬN & khuyến nghị batch sau: dùng batchSize=6 (thay vì 20+) cho vòng lặp tuần tự Promise.all khi check internal links, giữ nguyên AbortController 5000ms/request. Cũng bỏ luôn việc đọc response.text() để so khớp errorPatterns trong lúc check hàng loạt (chỉ dùng HTTP status 404/500 làm tiêu chí FAIL) — thử nghiệm cho thấy đọc text() của nhiều response HTML lớn đồng thời cũng góp phần gây chậm/abort giả tương tự. Việc chỉ dựa status code vẫn bắt đúng toàn bộ lỗi thật (xác nhận trên STT1: 8/79 link 404 thật dưới nhóm /tra-cuu/* khớp đúng pattern lỗi đã biết ở các batch trước — trang tra cứu điểm thi/tuyển sinh chưa tạo nội dung)."
+  },
+  "reducedAdminMenuPattern_PTDTBT_batchTH1to20_20260804": {
+    "note": "Batch TH STT1-20 (2026-08-04). Phát hiện 2 site (STT18 thhoatham.langson.edu.vn, STT20 ththienhoa.langson.edu.vn — cả 2 đều 'Trường PTDTBT TH ...' = Phổ thông dân tộc bán trú) có menu admin CHỈ 35 mục thay vì baseline ~77-81 mục ở các site TH thường khác trong cùng batch. Thiếu đồng loạt: 'Người dùng' (Quản lý tài khoản), 'Hỏi đáp'+'Lịch làm việc' (Quản lí bài viết), toàn bộ nhóm 'Cộng đồng', toàn bộ nhóm 'Thời khóa biểu' (9 mục), 'Thông tin cơ quan'/'Cấu hình giao diện'/'Danh sách trang' (dưới Cấu hình nâng cao), 'Cấu hình menu', toàn bộ nhóm 'Danh mục' (9 mục con), 'Log' (thay bằng mục extra 'Lịch sử hoạt động'), toàn bộ nhóm 'Gói thuê dịch vụ', 'Quy trình biên tập', 'Quản lý đồng bộ'. Ngân hàng câu hỏi vẫn hoạt động bình thường (module riêng). Không có 'Đơn vị' (không forbidden). Nghi vấn: nhóm trường PTDTBT dùng gói/cấu hình module rút gọn hơn trường TH thường (có thể do đặc thù trường bán trú không cần quản lý Thời khóa biểu/CMS đầy đủ). Khuyến nghị batch sau: nếu gặp site tên 'PTDTBT' và menu admin ít hơn hẳn baseline, kiểm tra xem có khớp đúng pattern 35-mục này không trước khi báo lỗi lạ — đây có vẻ là pattern hợp lệ theo loại hình trường, nhưng vẫn tính FAIL step 03 theo Hard Rule hiện tại (missingMenuItems khác rỗng) vì baseline yêu cầu đủ mọi mục không phân biệt loại trường."
+  },
+  "credentials": {
+    "note": "Không lưu password trong repo. Truyền qua biến môi trường hoặc input khi chạy prompt.",
+    "usernameEnv": "ETP_SMOKE_USER",
+    "passwordEnv": "ETP_SMOKE_PASS",
+    "sampleUsername": "quantri"
+  }
+}

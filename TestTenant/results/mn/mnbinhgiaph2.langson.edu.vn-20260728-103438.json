@@ -1,0 +1,170 @@
+{
+  "baseUrl": "https://mnbinhgiaph2.langson.edu.vn/",
+  "etestUrl": "https://mnbinhgiaph2-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T03:12:35Z",
+  "finishedAt": "2026-07-28T03:34:38Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu"],
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 20000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/",
+      "message": "Login qua auth.qchub.vn thanh cong, ve BASE home, co button.etp-topbar__user-trigger, khong con a.btn-login-icon."
+    },
+    {
+      "id": "01b_admin_menu",
+      "name": "Mo trang quan tri, check du menu",
+      "status": "FAIL",
+      "durationMs": 20000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/Admin",
+      "message": "Thieu 2 muc cha trong baseline: 'Don vi' va 'Ngan hang de thi & cau hoi' (cung 2 muc con cua no). Cac muc con khac cua baseline deu day du.",
+      "missingMenuItems": [
+        "Don vi",
+        "Ngan hang de thi & cau hoi",
+        "Ngan hang de thi & cau hoi > Ngan hang de thi",
+        "Ngan hang de thi & cau hoi > Ngan hang cau hoi"
+      ],
+      "extraMenuItems": [
+        "Cong dong > Quan ly binh luan > Danh sach binh luan (0)",
+        "Cong dong > Quan ly binh luan > Han che / chan email (0)",
+        "Cong dong > Tin thu > Nguoi nhan",
+        "Cong dong > Tin thu > Mau tin",
+        "Cong dong > Tin thu > Chien dich",
+        "Cong dong > Tin thu > Dia chi Mail"
+      ],
+      "adminMenuItemsFull": [
+        "Thong ke", "Tong quan", "Theo loai bai", "Theo tac gia", "Theo luot xem chi tiet", "Thong ke dang nhap",
+        "Quan ly tai khoan", "Nguoi dung",
+        "Quan li bai viet", "Hoi dap", "Nhan su", "Tin tuc", "Van ban phap quy", "Tai lieu", "Video clip", "Thu vien anh", "De tai khoa hoc", "Lich lam viec", "Infographic", "Cau hoi thuong gap",
+        "Quan ly Khai bao", "Khai bao", "Tham do y kien", "Slide anh",
+        "Cong dong", "Quan ly binh luan", "Danh sach binh luan (0)", "Han che / chan email (0)", "Tin thu", "Nguoi nhan", "Mau tin", "Chien dich", "Dia chi Mail",
+        "Cau hinh he thong", "Cau hinh nang cao", "Thong tin co quan", "Cau hinh giao dien", "Thu vien tai nguyen", "Danh sach trang (2)", "Cau hinh menu",
+        "Danh muc", "Chuyen muc", "Tu khoa", "Tac gia - Nguon", "Nguoi ky", "Linh vuc", "Co quan ban hanh", "Loai van ban", "Loai de tai", "Linh vuc nghien cuu",
+        "Log",
+        "Nhuan but", "Vai tro", "He so & Don gia", "Cong tac vien", "Bai tra nhuan but", "Thong ke (Nhuan but)",
+        "Goi thue dich vu", "Tong quan (Goi thue dich vu)", "Quan ly dung luong tep tin",
+        "Quy trinh bien tap", "Quan ly dong bo",
+        "Huong dan su dung"
+      ]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create - check field hien thi",
+      "status": "PASS",
+      "durationMs": 15000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Tat ca field/nhom 'Thong tin bai viet' hien thi day du. Nut 'Tao tin' PASS. Combobox 'Trang thai bien tap' co 'Dang bien tap' va 'Xuat ban' PASS. 'Gui bien tap'/'Gui xuat ban' SKIPPED vi danh sach tin tuc rong (0 tin, khong co dong de mo dropdown hanh dong). Ghi chu: text 'Thư viện tài nguyên'... false-positive regex '500' khop voi noi dung 'Tham chieu don gia - 500.000 d/bai' (khong phai loi HTTP 500), da xac nhan khong phai trang loi."
+    },
+    {
+      "id": "03_public_crawl",
+      "name": "Crawl menu cong khai",
+      "status": "PASS",
+      "durationMs": 60000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/",
+      "message": "13/13 link noi bo (nav chinh) PASS, khong co link ngoai (externalLinks rong) tren trang chu.",
+      "checkedLinks": [
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/gioi-thieu", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tin-tuc-su-kien", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tin-tuc-su-kien/thong-bao", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/de-tai-khoa-hoc-categories", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tin-tuc-su-kien/ky-nang-song", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/gallery-categories", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/video-clip-categories", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tai-lieu", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/infographic-categories", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/hoi-dap", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "PASS", "message": "" }
+      ],
+      "externalLinks": []
+    },
+    {
+      "id": "04_footer_crawl",
+      "name": "Crawl chan trang",
+      "status": "PASS",
+      "durationMs": 5000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/",
+      "message": "4/4 link footer PASS (trung voi link da kiem trong step03: /gioi-thieu, /tin-tuc-su-kien, /hoi-dap, /chuyen-muc-nhan-su/doi-ngu-giao-vien).",
+      "checkedLinks": [
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/gioi-thieu", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/tin-tuc-su-kien", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/hoi-dap", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "PASS", "message": "" }
+      ]
+    },
+    {
+      "id": "05_theme_check",
+      "name": "Xac dinh theme",
+      "status": "PASS",
+      "durationMs": 1000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/",
+      "message": "body class = 'mamnon-body mamnon-body--home', chua 'mamnon' -> khop CAP_HOC=MN."
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin",
+      "status": "PASS",
+      "durationMs": 120000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/Admin",
+      "message": "Tim thay 51 link trong sidebar admin, cap CRAWL_MAX_LINKS=25 (truncated=true). 25/25 link da crawl deu PASS (khong 404/500). 'Huong dan su dung' redirect eportal.qchub.vn/huong-dan co noi dung (khong trang trang). 'Cau hinh nang cao' (qua muc con 'Thu vien tai nguyen') mo duoc binh thuong.",
+      "adminMenuItems": [
+        "Tong quan", "Theo loai bai", "Theo tac gia", "Theo luot xem chi tiet", "Thong ke dang nhap",
+        "Nguoi dung", "Hoi dap", "Nhan su", "Van ban phap quy", "Tai lieu", "Video clip", "Thu vien anh",
+        "De tai khoa hoc", "Lich lam viec", "Infographic", "Cau hoi thuong gap", "Khai bao", "Tham do y kien",
+        "Slide anh", "Thu vien tai nguyen (Cau hinh nang cao)", "Huong dan su dung", "Log", "Quan ly binh luan",
+        "Nguoi nhan (Tin thu)", "Vai tro (Nhuan but)"
+      ],
+      "checkedLinks": [
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/Overview", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ByContentType", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ByAuthor", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/ViewDetail", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal.ThongKe/LoginStats", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/Users/Index", "status": "PASS", "message": "Redirect sang auth.qchub.vn/Identity/Users, load binh thuong." },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/HoiDap", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/NhanSu", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/Document", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/Download", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/VideoClip", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/Gallery", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/SangKien", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/LichLamViec", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/Infographic", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/FAQ", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/KhaiBao", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/ThamDoYKien", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/SlideShow", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/Media", "status": "PASS", "message": "Cau hinh nang cao > Thu vien tai nguyen." },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/huong-dan-link", "status": "PASS", "message": "Redirect eportal.qchub.vn/huong-dan, co noi dung." },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/AuditTrail", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/EducationTrainingPortal/BinhLuan", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/Portal.TinThu/Subscribers", "status": "PASS", "message": "" },
+        { "url": "https://mnbinhgiaph2.langson.edu.vn/Admin/Portal.NhuanBut/Roles", "status": "PASS", "message": "" }
+      ]
+    },
+    {
+      "id": "07_theme_specific_check",
+      "name": "Check rieng theo theme (MN: khong co Tao thoi khoa bieu)",
+      "status": "PASS",
+      "durationMs": 1000,
+      "url": "https://mnbinhgiaph2.langson.edu.vn/Admin",
+      "message": "Khong tim thay text 'Tao thoi khoa bieu' trong menu admin (theme MN)."
+    },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "durationMs": 10000,
+      "url": "https://mnbinhgiaph2-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quan ly de thi | EdTech', co 'Danh sach de thi', .ant-table, o tim kiem, nut 'Tao de thi', text 'quantri'. Khong loi."
+    }
+  ]
+}

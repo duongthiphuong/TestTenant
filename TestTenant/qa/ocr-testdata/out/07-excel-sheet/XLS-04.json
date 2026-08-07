@@ -1,0 +1,92 @@
+{
+  "id": "XLS-04",
+  "file": "XLS-04.xlsx",
+  "category": "XLS",
+  "categoryLabel": "Excel nhiều sheet",
+  "seed": 4039,
+  "sheetCount": 8,
+  "bytes": 13704,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table",
+      "rowCount": 5,
+      "colCount": 8,
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "sampleRow": [
+        "1",
+        "Khối 6",
+        "172",
+        "12",
+        "62",
+        "96",
+        "2",
+        "98,84"
+      ]
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula",
+      "rowCount": 6,
+      "colCount": 4,
+      "formulas": [
+        "B2*C2 .. B5*C5",
+        "SUM(D2:D5)"
+      ]
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged",
+      "rowCount": 6,
+      "colCount": 4,
+      "mergedRanges": [
+        "A1:D1",
+        "A2:A3",
+        "B2:D2"
+      ]
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide",
+      "rowCount": 6,
+      "colCount": 32
+    },
+    {
+      "name": "empty_5",
+      "kind": "empty",
+      "rowCount": 5,
+      "colCount": 3,
+      "note": "chỉ có 2 ô có dữ liệu (A1, C5)"
+    },
+    {
+      "name": "unicode_6",
+      "kind": "unicode",
+      "rowCount": 4,
+      "colCount": 4,
+      "note": "chuỗi tiếng Việt có dấu + định dạng ngày/tiền VNĐ"
+    },
+    {
+      "name": "crossref_7",
+      "kind": "crossref",
+      "rowCount": 2,
+      "colCount": 1,
+      "refersToSheet": "table_1"
+    },
+    {
+      "name": "frozen_8",
+      "kind": "frozen",
+      "rowCount": 7,
+      "colCount": 4,
+      "note": "hàng 1 + cột 1 đóng băng, cột C bị ẩn"
+    }
+  ]
+}

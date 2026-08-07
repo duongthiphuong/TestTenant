@@ -1,0 +1,15 @@
+{
+  "idCase": "AUTH-034",
+  "module": "AUTH",
+  "priority": "P2",
+  "title": "Mật khẩu đúng bằng độ dài tối đa hợp lệ (biên trên)",
+  "status": "BLOCKED",
+  "blockedReason": "Cần tài khoản qa.max@lumina.vn có mật khẩu THẬT đúng {MAX} ký tự (Q1 chưa chốt MAX) — không có tài khoản này, và cũng chưa biết chính xác MAX để tạo.",
+  "username": "",
+  "testData": "qa.max@lumina.vn / chuỗi đúng 128 ký tự (minh hoạ tạm)",
+  "expected": "Đăng nhập THÀNH CÔNG — biên trên hợp lệ được chấp nhận nguyên vẹn.",
+  "actual": "Chưa thực thi — Cần tài khoản qa.max@lumina.vn có mật khẩu THẬT đúng {MAX} ký tự (Q1 chưa chốt MAX) — không có tài khoản này, và cũng chưa biết chính xác MAX để tạo.",
+  "stepsRun": [],
+  "startedAt": "",
+  "finishedAt": ""
+}

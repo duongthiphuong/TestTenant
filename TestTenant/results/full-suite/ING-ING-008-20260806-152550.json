@@ -1,0 +1,18 @@
+{
+  "idCase": "ING-008",
+  "module": "ING",
+  "priority": "P2",
+  "title": "Công thức toán học và ký hiệu đặc biệt",
+  "status": "BLOCKED",
+  "blockedReason": "BLOCKED theo flag gốc: 'Ghi nhận mức độ hỗ trợ thực tế làm giới hạn đã biết nếu chưa hỗ trợ đầy đủ' — case không có điều kiện thất bại rõ ràng (Hard Rule 3).",
+  "username": "user_A@example.test",
+  "testData": "Không có",
+  "expected": "Không xác định được tiêu chí PASS/FAIL rõ ràng.",
+  "actual": "Không thực hiện vì case không thể FAIL theo định nghĩa gốc.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:25:50",
+  "finishedAt": "2026-08-06T15:25:50"
+}

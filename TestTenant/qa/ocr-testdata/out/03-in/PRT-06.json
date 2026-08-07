@@ -1,0 +1,153 @@
+{
+  "id": "PRT-06",
+  "file": "PRT-06.pdf",
+  "category": "PRT",
+  "categoryLabel": "Văn bản dạng in",
+  "docType": "BAOCAO",
+  "format": "pdf",
+  "difficulty": 1,
+  "seed": 1046,
+  "bytes": 101138,
+  "render": {
+    "deviceScaleFactor": 1,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS HỮU LŨNG\nSố: 31/BC-NT\nChi Lăng, ngày 18 tháng 03 năm 2024\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2024-2025\nTổng số học sinh toàn trường là 405 em, chia thành 25 lớp. Tổng số cán bộ, giáo viên, nhân viên là 73 người, trong đó 36 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 4 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 2.056.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 105 25 22 56 2 98,10\n2 Khối 7 177 28 40 107 2 98,87\n3 Khối 8 195 41 31 121 2 98,97\n4 Khối 9 145 37 30 76 2 98,62\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nHIỆU TRƯỞNG\nTrần Văn Đức",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS HỮU LŨNG",
+      "Số: 31/BC-NT",
+      "Chi Lăng, ngày 18 tháng 03 năm 2024",
+      "BÁO CÁO",
+      "Kết quả thực hiện nhiệm vụ năm học 2024-2025",
+      "Tổng số học sinh toàn trường là 405 em, chia thành 25 lớp. Tổng số cán bộ, giáo viên, nhân viên là 73 người, trong đó 36 người đạt chuẩn trình độ đào tạo trở lên.",
+      "II. Đánh giá chung",
+      "Chất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.",
+      "Công tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.",
+      "III. Kiến nghị, đề xuất",
+      "Đề nghị cấp trên bổ sung 4 biên chế giáo viên còn thiếu.",
+      "Đề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 2.056.000 đồng.",
+      "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "STT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)",
+      "1 Khối 6 105 25 22 56 2 98,10",
+      "2 Khối 7 177 28 40 107 2 98,87",
+      "3 Khối 8 195 41 31 121 2 98,97",
+      "4 Khối 9 145 37 30 76 2 98,62",
+      "Ghi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng",
+      "HIỆU TRƯỞNG",
+      "Trần Văn Đức"
+    ],
+    "charCount": 980,
+    "wordCount": 225,
+    "table": {
+      "caption": "Bảng 1. Kết quả xếp loại học lực học kỳ I",
+      "headers": [
+        "STT",
+        "Khối lớp",
+        "Sĩ số",
+        "Tốt",
+        "Khá",
+        "Đạt",
+        "Chưa đạt",
+        "Tỉ lệ đạt (%)"
+      ],
+      "rows": [
+        [
+          "1",
+          "Khối 6",
+          "105",
+          "25",
+          "22",
+          "56",
+          "2",
+          "98,10"
+        ],
+        [
+          "2",
+          "Khối 7",
+          "177",
+          "28",
+          "40",
+          "107",
+          "2",
+          "98,87"
+        ],
+        [
+          "3",
+          "Khối 8",
+          "195",
+          "41",
+          "31",
+          "121",
+          "2",
+          "98,97"
+        ],
+        [
+          "4",
+          "Khối 9",
+          "145",
+          "37",
+          "30",
+          "76",
+          "2",
+          "98,62"
+        ]
+      ],
+      "cellCount": 40
+    },
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "31/BC-NT"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BÁO CÁO"
+      },
+      {
+        "label": "Người ký",
+        "value": "Trần Văn Đức"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Chi Lăng, ngày 18 tháng 03 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "2.056.000"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,10"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,87"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,97"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "98,62"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "1.024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "987.654"
+      }
+    ]
+  }
+}

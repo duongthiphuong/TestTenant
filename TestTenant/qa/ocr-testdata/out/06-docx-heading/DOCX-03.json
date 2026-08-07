@@ -1,0 +1,52 @@
+{
+  "id": "DOCX-03",
+  "file": "DOCX-03.docx",
+  "category": "DOCX",
+  "categoryLabel": "DOCX có heading",
+  "docType": "BIENBAN",
+  "maxHeadingDepth": 2,
+  "hasTableOfContents": false,
+  "seed": 3022,
+  "bytes": 9190,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "BIÊN BẢN HỌP"
+    },
+    {
+      "level": 2,
+      "text": "I. Thành phần tham dự"
+    },
+    {
+      "level": 2,
+      "text": "II. Nội dung cuộc họp"
+    },
+    {
+      "level": 2,
+      "text": "III. Kết luận"
+    }
+  ],
+  "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nSố: 28/BB-HĐ\nBắc Sơn, ngày 03 tháng 05 năm 2025\nBIÊN BẢN HỌP\nTriển khai công tác bồi dưỡng thường xuyên cho cán bộ quản lý và giáo viên\nHôm nay, vào hồi 11 giờ 45 phút, ngày 03 tháng 05 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Lê Hữu Thọ\nThư ký: Đàm Thị Ngọc Tú\nThành viên: Nguyễn Thị Phượng\nThành viên: Phạm Thị Mỹ Duyên\nII. Nội dung cuộc họp\nĐồng chí Lê Hữu Thọ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 10 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 24/45 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 12 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nTHƯ KÝ\nĐàm Thị Ngọc Tú\nCHỦ TRÌ\nLê Hữu Thọ",
+  "keyFacts": [
+    {
+      "label": "Số hiệu văn bản",
+      "value": "28/BB-HĐ"
+    },
+    {
+      "label": "Tên loại văn bản",
+      "value": "BIÊN BẢN HỌP"
+    },
+    {
+      "label": "Người ký (trái)",
+      "value": "Đàm Thị Ngọc Tú"
+    },
+    {
+      "label": "Người ký (phải)",
+      "value": "Lê Hữu Thọ"
+    },
+    {
+      "label": "Địa danh và ngày tháng",
+      "value": "Bắc Sơn, ngày 03 tháng 05 năm 2025"
+    }
+  ]
+}

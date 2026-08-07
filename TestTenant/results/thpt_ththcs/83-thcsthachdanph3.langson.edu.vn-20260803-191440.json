@@ -1,0 +1,85 @@
+{
+  "stt": 83,
+  "baseUrl": "https://thcsthachdanph3.langson.edu.vn",
+  "etestUrl": "https://thcsthachdanph3-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS (TH&THCS liên cấp)",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": false,
+  "startedAt": "2026-08-03T19:08:17",
+  "finishedAt": "2026-08-03T19:14:40",
+  "status": "FAIL",
+  "failedSteps": ["03_admin_menu_check", "06_theme_check", "07_etest_exams"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3.langson.edu.vn/",
+      "message": "67/67 internal links checked, all PASS (HTTP 200). 0 external links tìm được trên trang này (khác ph2, không có widget mạng xã hội). Dùng batch=6 request song song (rút kinh nghiệm từ STT82, batch=20 gây false negative do giới hạn connection browser).",
+      "checkedLinks": [],
+      "externalLinks": [],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn (tenant=thcs_thachdanph3), về home, có button.etp-topbar__user-trigger, không còn nút đăng nhập. Login button dùng candidate 'a.btn-login-icon[href=/Portal/Sso/SignIn]' (theme tieuhoc)."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3.langson.edu.vn/Admin",
+      "message": "Menu admin đầy đủ theo baseline, không thiếu, không có 'Đơn vị' (forbidden). 1 mục extra 'Địa chỉ Mail' (/Admin/Settings/email) - không tính lỗi. NHƯNG click 'Ngân hàng câu hỏi' FAIL: redirect sang https://thcsthachdanph3-etest.langson.edu.vn/auth/login?returnUrl=... và hiện 'Không đăng nhập được / Network Error'. Đã thử lại 1 lần (nút 'Thử đăng nhập lại'), lỗi lặp lại ổn định. Cùng pattern lỗi cấu hình CORS backend đã ghi nhận ở STT81 (ththcsdongdangph2) và nhiều tenant khác các batch trước.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Địa chỉ Mail (/Admin/Settings/email)"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "FAIL",
+      "adminMenuItemsFull": []
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều hiển thị đúng. Không điền/submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "PASS",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3.langson.edu.vn/ChangePassword",
+      "message": "3 mục: Đổi mật khẩu, Trang quản trị, Đăng xuất - đều hiển thị text rõ ràng. 'Đổi mật khẩu' dùng biến thể iframe auth.qchub.vn/{tenant}/iframe/change-password (trên domain BASE, không bị ảnh hưởng bởi CORS của etest), hiện đúng form. Không điền/submit. Đăng xuất không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "href": "/ChangePassword", "result": "PASS" },
+        { "text": "Trang quản trị", "href": "/Admin", "result": "PASS" },
+        { "text": "Đăng xuất", "href": null, "note": "chỉ assert hiển thị, không click" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3.langson.edu.vn/",
+      "message": "body class = 'tieuhoc-body tieuhoc-body--home'. expectedTheme (CAP_HOC input) = THCS (site liên cấp TH&THCS) nhưng site này render theme TIEUHOC - themeMatch=false. Cùng hiện tượng đã gặp ở STT82 (thcsthachdanph2, cùng trường Cao Lộc, phân hiệu liền kề) - có vẻ là đặc thù của cụm phân hiệu Cao Lộc này, không phải lỗi đo."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thcsthachdanph3-etest.langson.edu.vn/admin/exams",
+      "message": "Title đúng 'Quản lý đề thi | EdTech' nhưng nội dung trang không load được - hiện 'Không đăng nhập được / Network Error' thay vì 'Danh sách đề thi'/.ant-table/nút Tạo đề thi/username. Cùng nguyên nhân CORS với step 03."
+    }
+  ]
+}

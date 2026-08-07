@@ -1,0 +1,12 @@
+{
+  "stt": 100,
+  "name": "Trường Mầm non Hoa Đào",
+  "domain": "mnhoadao",
+  "baseUrl": "https://mnhoadao.langson.edu.vn",
+  "originalCmt": "_Hiển thị edtech",
+  "checkedAt": "2026-08-03T10:58:44Z",
+  "bugs": [
+    { "claim": "Hiển thị edtech (nhóm 'Ngân hàng đề thi & câu hỏi')", "status": "STILL_BUG", "evidence": "Nhóm menu 'Ngân hàng đề thi & câu hỏi' (gồm 'Ngân hàng đề thi', 'Ngân hàng câu hỏi') vẫn hiển thị trong sidebar admin." }
+  ],
+  "overallStatus": "STILL_HAS_BUGS"
+}

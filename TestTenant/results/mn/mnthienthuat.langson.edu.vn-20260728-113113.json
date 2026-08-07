@@ -1,0 +1,142 @@
+{
+  "baseUrl": "https://mnthienthuat.langson.edu.vn/",
+  "etestUrl": "https://mnthienthuat-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T04:22:10Z",
+  "finishedAt": "2026-07-28T04:34:31Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu_check"],
+  "note": "Lần chạy này bị gián đoạn tạm thời do MCP Playwright rớt kết nối giữa Step 02 và Step 03/06/08 (đã retry và tự phục hồi được, không cần restart phiên). Đủ 8/8 step đã chạy THẬT, dữ liệu thật, không SKIPPED/bịa.",
+  "steps": [
+    {
+      "id": "01_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "url": "https://mnthienthuat.langson.edu.vn/",
+      "message": "Login thành công qua auth.qchub.vn. Về đúng trang chủ BASE, có button.etp-topbar__user-trigger, không còn a.btn-login-icon, không lỗi trang."
+    },
+    {
+      "id": "01b_admin_menu_check",
+      "name": "Check đủ menu admin theo baseline",
+      "status": "FAIL",
+      "url": "https://mnthienthuat.langson.edu.vn/Admin",
+      "message": "Nhiều mục menu trong baseline KHÔNG có trên site này với tài khoản quantri.",
+      "missingMenuItems": [
+        "Quản lý tài khoản",
+        "Quản lý tài khoản > Người dùng",
+        "Quản lí bài viết > Hỏi đáp",
+        "Quản lí bài viết > Lịch làm việc",
+        "Cấu hình hệ thống",
+        "Cấu hình hệ thống > Cấu hình nâng cao > Thông tin cơ quan",
+        "Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện",
+        "Cấu hình hệ thống > Cấu hình nâng cao > Danh sách trang",
+        "Cấu hình hệ thống > Cấu hình menu",
+        "Cấu hình hệ thống > Danh mục",
+        "Cấu hình hệ thống > Danh mục > Chuyên mục",
+        "Cấu hình hệ thống > Danh mục > Từ khóa",
+        "Cấu hình hệ thống > Danh mục > Tác giả - Nguồn",
+        "Cấu hình hệ thống > Danh mục > Người ký",
+        "Cấu hình hệ thống > Danh mục > Lĩnh vực",
+        "Cấu hình hệ thống > Danh mục > Cơ quan ban hành",
+        "Cấu hình hệ thống > Danh mục > Loại văn bản",
+        "Cấu hình hệ thống > Danh mục > Loại đề tài",
+        "Cấu hình hệ thống > Danh mục > Lĩnh vực nghiên cứu",
+        "Log",
+        "Gói thuê dịch vụ",
+        "Gói thuê dịch vụ > Tổng quan",
+        "Gói thuê dịch vụ > Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Đơn vị",
+        "Ngân hàng đề thi & câu hỏi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"
+      ],
+      "extraMenuItems": [
+        "Lịch sử hoạt động (top-level, có thể là biến thể của mục 'Log' trong baseline nhưng khác tên/vị trí, dẫn tới /Admin/AuditTrail)"
+      ],
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan", "Thống kê > Theo loại bài", "Thống kê > Theo tác giả", "Thống kê > Theo lượt xem chi tiết", "Thống kê > Thống kê đăng nhập",
+        "Quản lí bài viết > Nhân sự", "Quản lí bài viết > Tin tức", "Quản lí bài viết > Văn bản pháp quy", "Quản lí bài viết > Tài liệu", "Quản lí bài viết > Video clip", "Quản lí bài viết > Thư viện ảnh", "Quản lí bài viết > Đề tài khoa học", "Quản lí bài viết > Infographic", "Quản lí bài viết > Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo", "Quản lý Khai báo > Thăm dò ý kiến", "Quản lý Khai báo > Slide ảnh",
+        "Cấu hình nâng cao > Thư viện tài nguyên",
+        "Lịch sử hoạt động",
+        "Nhuận bút > Vai trò", "Nhuận bút > Hệ số & Đơn giá", "Nhuận bút > Cộng tác viên", "Nhuận bút > Bài trả nhuận bút", "Nhuận bút > Thống kê",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "02_admin_tintuc_create",
+      "name": "Admin TinTuc Create - check field hiển thị",
+      "status": "PASS",
+      "url": "https://mnthienthuat.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Toàn bộ field nhóm 'Thông tin bài viết' và field phụ hiển thị đúng. Nút 'Tạo tin' hiển thị đúng. Danh sách tin tức đang 0 tin nên 'Gửi biên tập'/'Gửi xuất bản' = SKIPPED hợp lệ. Combobox 'Trạng thái biên tập' có đủ 'Đang biên tập' và 'Xuất bản'. Không điền/không submit form."
+    },
+    {
+      "id": "03_public_menu_crawl",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "message": "16 link nội bộ (dưới CRAWL_MAX_LINKS=25), tất cả HTTP 200 không lỗi. 0 external link tìm thấy trên trang chủ.",
+      "checkedLinks": [
+        {"url": "https://mnthienthuat.langson.edu.vn/", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/ChangePassword", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/Admin", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/gioi-thieu", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tin-tuc-su-kien", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tin-tuc-su-kien/thong-bao", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/de-tai-khoa-hoc-categories", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tin-tuc-su-kien/ky-nang-song", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/gallery-categories", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/video-clip-categories", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tai-lieu", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/infographic-categories", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/hoi-dap", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "PASS"}
+      ],
+      "externalLinks": []
+    },
+    {
+      "id": "04_footer_links",
+      "name": "Crawl chân trang",
+      "status": "PASS",
+      "message": "4 link chân trang (/gioi-thieu, /tin-tuc-su-kien, /hoi-dap, /chuyen-muc-nhan-su/doi-ngu-giao-vien), đều đã PASS trong tập kiểm tra Step 03.",
+      "checkedLinks": [
+        {"url": "https://mnthienthuat.langson.edu.vn/gioi-thieu", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/tin-tuc-su-kien", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/hoi-dap", "status": "PASS"},
+        {"url": "https://mnthienthuat.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien", "status": "PASS"}
+      ]
+    },
+    {
+      "id": "05_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "message": "body class = 'mamnon-body mamnon-body--home' -> detectedTheme=mamnon, khớp expectedTheme=MN."
+    },
+    {
+      "id": "06_admin_menu_crawl",
+      "name": "Crawl menu Admin (404/500)",
+      "status": "PASS",
+      "message": "25/25 link admin (tất cả link thật trong sidebar, đã loại group header #href) HTTP 200 không lỗi, bao gồm Hướng dẫn sử dụng (redirect eportal.qchub.vn, không trắng trang).",
+      "adminMenuItems": ["Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Infographic","Câu hỏi thường gặp","Khai báo","Thăm dò ý kiến","Slide ảnh","Thư viện tài nguyên","Lịch sử hoạt động","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê","Hướng dẫn sử dụng"]
+    },
+    {
+      "id": "07_theme_specific_check",
+      "name": "Check riêng theo theme MN",
+      "status": "PASS",
+      "message": "Theme MN: menu admin không chứa 'Tạo thời khóa biểu' - đúng như kỳ vọng."
+    },
+    {
+      "id": "08_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "url": "https://mnthienthuat-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', có text 'Danh sách đề thi', 'Quản lý đề thi', .ant-table, input tìm kiếm đề thi, nút 'Tạo đề thi', text 'quantri'. Không lỗi. (SPA cần ~5s để render nội dung sau khi navigate xong.)"
+    }
+  ]
+}

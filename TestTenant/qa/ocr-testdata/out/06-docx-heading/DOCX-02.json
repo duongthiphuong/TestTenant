@@ -1,0 +1,56 @@
+{
+  "id": "DOCX-02",
+  "file": "DOCX-02.docx",
+  "category": "DOCX",
+  "categoryLabel": "DOCX có heading",
+  "docType": "QUYETDINH",
+  "maxHeadingDepth": 2,
+  "hasTableOfContents": false,
+  "seed": 3011,
+  "bytes": 9008,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "level": 2,
+      "text": "Điều 1."
+    },
+    {
+      "level": 2,
+      "text": "Điều 2."
+    },
+    {
+      "level": 2,
+      "text": "Điều 3."
+    }
+  ],
+  "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU\nSố: 766/QĐ-NT\nCao Lộc, ngày 28 tháng 07 năm 2024\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025\nXét đề nghị của Tổ trưởng chuyên môn và Hội đồng thi đua khen thưởng nhà trường;\nCăn cứ Thông tư số 32/2020/TT-BGDĐT ngày 15 tháng 9 năm 2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường trung học cơ sở, trường trung học phổ thông;\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nHIỆU TRƯỞNG TRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU\nĐiều 1.\nKhen thưởng 42 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 4.714.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Tỉ lệ đạt: 98,75% (chín mươi tám phẩy bảy mươi lăm phần trăm)\nHIỆU TRƯỞNG\nĐinh Công Tráng",
+  "keyFacts": [
+    {
+      "label": "Số hiệu văn bản",
+      "value": "766/QĐ-NT"
+    },
+    {
+      "label": "Tên loại văn bản",
+      "value": "QUYẾT ĐỊNH"
+    },
+    {
+      "label": "Người ký",
+      "value": "Đinh Công Tráng"
+    },
+    {
+      "label": "Địa danh và ngày tháng",
+      "value": "Cao Lộc, ngày 28 tháng 07 năm 2024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "4.714.000"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "98,75%"
+    }
+  ]
+}

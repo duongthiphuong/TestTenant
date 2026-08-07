@@ -1,0 +1,35 @@
+{
+  "id": "FRM-02",
+  "file": "FRM-02.pdf",
+  "category": "FRM",
+  "categoryLabel": "PDF AcroForm",
+  "bytes": 25071,
+  "fieldCount": 3,
+  "fields": [
+    {
+      "name": "hoTen",
+      "type": "text",
+      "page": 1,
+      "label": "Họ và tên",
+      "value": "Nguyễn Văn An",
+      "required": true
+    },
+    {
+      "name": "lyDo",
+      "type": "text",
+      "page": 1,
+      "label": "Lý do",
+      "value": "Nghỉ ốm, có giấy khám bệnh",
+      "required": true
+    },
+    {
+      "name": "soNgay",
+      "type": "text",
+      "page": 1,
+      "label": "Số ngày nghỉ",
+      "value": "3",
+      "required": true
+    }
+  ],
+  "formTitle": "Đơn xin nghỉ phép (đã điền)"
+}

@@ -1,0 +1,103 @@
+{
+  "stt": 80,
+  "baseUrl": "https://thhuulan.langson.edu.vn/",
+  "etestUrl": "https://thhuulan-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-04T13:48:57+07:00",
+  "finishedAt": "2026-08-04T13:55:01+07:00",
+  "status": "FAIL",
+  "failedSteps": ["05_user_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "PASS",
+      "url": "https://thhuulan.langson.edu.vn/",
+      "message": "79/79 link nội bộ PASS, 6/6 external link hợp lệ. Không có link nào thuộc widget Chuyên mục trên site này.",
+      "checkedLinksCount": 79,
+      "checkedLinksFail": 0,
+      "externalLinks": [
+        { "url": "external link 1", "hrefValid": true },
+        { "url": "external link 2", "hrefValid": true },
+        { "url": "external link 3", "hrefValid": true },
+        { "url": "external link 4", "hrefValid": true },
+        { "url": "external link 5", "hrefValid": true },
+        { "url": "external link 6", "hrefValid": true }
+      ],
+      "knownIssuesSkipped": [],
+      "truncated": false
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "PASS",
+      "url": "https://thhuulan.langson.edu.vn/",
+      "message": "Login thành công qua a.btn-login-icon[href='/Portal/Sso/SignIn'], về đúng trang chủ, có button.etp-topbar__user-trigger, không còn nút đăng nhập."
+    },
+    {
+      "id": "03_admin_menu",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "PASS",
+      "url": "https://thhuulan.langson.edu.vn/Admin",
+      "message": "Menu đầy đủ so với baseline, không thiếu, không có 'Đơn vị'. Click 'Ngân hàng câu hỏi' PASS: tab mới thhuulan-etest.langson.edu.vn/admin/questions load đúng, có username quantri, không lỗi CORS.",
+      "missingMenuItems": [],
+      "extraMenuItems": ["Địa chỉ Mail", "Danh sách bình luận (0)", "Hạn chế / chặn email (0)", "Người nhận", "Mẫu tin", "Chiến dịch"],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "PASS",
+      "adminMenuItemsFull": [
+        "Thống kê > Tổng quan, Theo loại bài, Theo tác giả, Theo lượt xem chi tiết, Thống kê đăng nhập",
+        "Quản lý tài khoản > Người dùng, Vai trò",
+        "Quản lí bài viết > Hỏi đáp, Nhân sự, Tin tức, Văn bản pháp quy, Tài liệu, Video clip, Thư viện ảnh, Đề tài khoa học, Lịch làm việc, Infographic, Câu hỏi thường gặp",
+        "Quản lý Khai báo > Khai báo, Thăm dò ý kiến, Slide ảnh",
+        "Cộng đồng > Quản lý bình luận (Danh sách bình luận, Hạn chế/chặn email), Tin thư (Người nhận, Mẫu tin, Chiến dịch)",
+        "Địa chỉ Mail (extra, top-level)",
+        "Thời khóa biểu > Thời khóa biểu, Năm học, Học kỳ, Lớp học, Chương trình học, Phân công giảng dạy, Ràng buộc, Tổ hợp (HS nhiều lớp), Cấu hình dữ liệu",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi, Ngân hàng câu hỏi",
+        "Cấu hình hệ thống > Cấu hình nâng cao (Thông tin cơ quan, Cấu hình giao diện, Thư viện tài nguyên, Danh sách trang (7)), Cấu hình menu, Danh mục (Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu)",
+        "Log",
+        "Nhuận bút > Vai trò, Hệ số & Đơn giá, Cộng tác viên, Bài trả nhuận bút, Thống kê",
+        "Gói thuê dịch vụ > Tổng quan, Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (chỉ check field hiển thị)",
+      "status": "PASS",
+      "url": "https://thhuulan.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Title 'Thêm tin tức', nút submit 'Tạo tin', #title, #EtpArticleBodyPart_Summary_Html, #EtpTinTucBodyPart_NoiDung_Html đều có mặt. Không điền, không submit."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "FAIL",
+      "url": "https://thhuulan.langson.edu.vn/",
+      "message": "3 mục trong dropdown, tất cả hiển thị text rõ ràng. 'Trang quản trị' PASS. 'Đổi mật khẩu' FAIL theo rule cứng: URL là thhuulan.langson.edu.vn/ChangePassword (không chứa auth.qchub.vn/Account/Manage) — biến thể iframe (auth.qchub.vn/th_huulan/iframe/change-password), field mật khẩu hiển thị đầy đủ qua snapshot, hoạt động bình thường, không phải lỗi broken thật. 'Đăng xuất' chỉ xác nhận có text, không click.",
+      "userMenuItemsFull": [
+        { "text": "Đổi mật khẩu", "tag": "A", "href": "/ChangePassword", "textVisible": true, "clickResult": "FAIL - iframe variant, URL không khớp auth.qchub.vn/Account/Manage nhưng form hoạt động" },
+        { "text": "Trang quản trị", "tag": "A", "href": "/Admin", "textVisible": true, "clickResult": "PASS" },
+        { "text": "Đăng xuất", "tag": "FORM/BUTTON", "href": null, "textVisible": true, "clickResult": "SKIPPED - không click theo Hard Rule 7" }
+      ]
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "PASS",
+      "url": "https://thhuulan.langson.edu.vn/",
+      "message": "detectedTheme 'tieuhoc-body tieuhoc-body--home' khớp expectedTheme TH -> themeMatch true."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "PASS",
+      "url": "https://thhuulan-etest.langson.edu.vn/admin/exams",
+      "message": "Title 'Quản lý đề thi | EdTech', có text 'Danh sách đề thi', .ant-table, input tìm kiếm, nút 'Tạo đề thi', username quantri. Không lỗi trang."
+    }
+  ]
+}

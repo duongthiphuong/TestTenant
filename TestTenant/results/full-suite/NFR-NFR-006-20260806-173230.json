@@ -1,0 +1,23 @@
+{
+  "idCase": "NFR-006",
+  "module": "NFR",
+  "priority": "P1",
+  "title": "Bố cục màn hình hẹp (≤768px) — đặc biệt là panel trích dẫn song song",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad), viewport giả lập 414×896",
+  "expected": "Panel trích dẫn có phương án thay thế thiết kế có chủ đích ở màn hẹp (không phải bóp 2 cột). Trang không cuộn ngang. Bảng có thanh cuộn riêng. Mọi nút bấm đạt vùng chạm tối thiểu 44×44px.",
+  "actual": "FAIL ở 2 tiêu chí đo được cụ thể, 1 tiêu chí không kiểm chứng được do thiếu dữ liệu thật. (1) KHÔNG cuộn ngang toàn trang — ĐẠT (document.documentElement.scrollWidth === clientWidth === 414 tại mọi thời điểm đã kiểm tra). (2) BẢNG TRONG CÂU TRẢ LỜI KHÔNG CÓ THANH CUỘN RIÊNG — FAIL rõ ràng: yêu cầu Bot lập bảng so sánh Python/Java/Go ở viewport 414px, bảng render nhưng cột bị BÓP CỰC HẸP khiến từng chữ bị xuống dòng riêng lẻ (ví dụ 'Tốc độ thực thi' vỡ thành 6 dòng ngắn), gần như không đọc được. Xác nhận qua DOM: `<table>` và wrapper `_markdownContentWrapper` đều có `overflow-x: visible`, KHÔNG có bất kỳ container cuộn ngang riêng nào bọc bảng — vi phạm trực tiếp yêu cầu 'Bảng có thanh cuộn riêng'. (3) VÙNG CHẠM NÚT BẤM DƯỚI CHUẨN 44×44px — FAIL: đo trực tiếp getBoundingClientRect() của các nút chính trong header/toolbar tại 414px: nút 'Menu' 36×36, 'Thu gọn menu ngang' 28×28, 'Quay lại' 36×36, 'Hội thoại' 36×36, các nút icon khác 36×36 và 24×24, các nút 'Gợi ý câu hỏi tiếp theo' cao chỉ 30px — TẤT CẢ đều dưới ngưỡng 44×44px yêu cầu. KHÔNG KIỂM CHỨNG ĐƯỢC: phương án thay thế cho panel trích dẫn song song ở màn hẹp, vì pipeline nghẽn 0% khiến không bao giờ có trích dẫn thật để bấm mở panel và quan sát hành vi responsive của nó.",
+  "stepsRun": [
+    { "step": "Đăng nhập, mở hội thoại ở 414px, kiểm tra cuộn ngang toàn trang", "result": "PASS", "note": "Không cuộn ngang" },
+    { "step": "Yêu cầu Bot tạo bảng, kiểm tra hiển thị bảng ở 414px", "result": "FAIL", "note": "Không có thanh cuộn riêng, cột bị bóp vỡ chữ, không đọc được" },
+    { "step": "Đo vùng chạm các nút chính trong header/toolbar", "result": "FAIL", "note": "Nhiều nút 24–36px, dưới ngưỡng 44×44px" },
+    { "step": "Bấm vào trích dẫn ở 414px, quan sát panel", "result": "BLOCKED", "note": "Không có trích dẫn thật nào tồn tại để bấm (pipeline nghẽn)" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:30:00Z",
+  "finishedAt": "2026-08-06T10:32:30Z"
+}

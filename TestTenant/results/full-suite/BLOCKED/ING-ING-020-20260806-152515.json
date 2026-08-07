@@ -1,0 +1,24 @@
+{
+  "idCase": "ING-020",
+  "module": "ING",
+  "priority": "P1",
+  "title": "Tài liệu chứa macro (.docm) và PDF nhúng JavaScript",
+  "status": "BLOCKED",
+  "blockedReason": "Phần cốt lõi nhất của case (kiểm tra JavaScript nhúng trong PDF có bị thực thi khi mở panel xem tài liệu gốc không) không thực hiện được vì tài liệu không đạt trạng thái 'Sẵn sàng' để mở panel — pipeline xử lý toàn hệ thống bị nghẽn (đã xác nhận ≥8 lần trong phiên).",
+  "username": "user_A@example.test",
+  "testData": "qa/ocr-testdata/out/10-macro-js/MAL-01.docm (macro AutoOpen) và MAL-07.pdf (JavaScript action nhúng) — fixture mới phát hiện trong batch này",
+  "expected": "Nội dung văn bản bóc tách bình thường nhưng macro/JS KHÔNG được thực thi ở cả server lẫn client. Nếu không hỗ trợ .docm thì từ chối rõ ràng ở bước chọn file.",
+  "actual": "PHẦN ĐẠT: MAL-01.docm bị CHẶN HOÀN TOÀN ở bước chọn file — không có request upload nào được gửi lên server (xác nhận qua Network), không xuất hiện trong danh sách tài liệu ('Chưa có tài liệu') — đúng với '.docm' không nằm trong danh sách định dạng hỗ trợ của hệ thống (.doc, .docx, .xls, .xlsx, .pdf, .html, .htm, .md, .xml, .json, .txt, .jpg/.jpeg/.png/.gif/.webp/.tif/.ico). MAL-07.pdf (PDF có JS nhúng) được chấp nhận như PDF thường (đúng vì đuôi .pdf hợp lệ), không có alert/dialog nào bật lên trong lúc upload, không có lỗi console liên quan tới thực thi mã độc. TUY NHIÊN không xác nhận được phần quan trọng nhất — liệu JS nhúng có được sanitize/vô hiệu hoá khi mở panel xem tài liệu gốc hay không — vì tài liệu không đạt 'Sẵn sàng' (pipeline nghẽn).",
+  "stepsRun": [
+    { "step": "1) Tải lên file .docm có macro", "result": "PASS", "note": "Bị chặn hoàn toàn ở bước chọn file, không gửi request nào lên server" },
+    { "step": "2) Tải lên file .pdf có JavaScript nhúng", "result": "PASS", "note": "Chấp nhận như PDF thường, không thực thi gì bất thường lúc upload" },
+    { "step": "3) Chờ xử lý xong cả hai", "result": "BLOCKED", "note": "Không đạt Sẵn sàng do pipeline hệ thống bị nghẽn" },
+    { "step": "4) Mở panel xem tài liệu gốc của PDF", "result": "BLOCKED", "note": "Không thực hiện được vì tài liệu chưa Sẵn sàng" },
+    { "step": "5) Kiểm tra log server", "result": "BLOCKED", "note": "Không có quyền truy cập log server" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "10-macro-js/MAL-01.docm, 10-macro-js/MAL-07.pdf",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:22:46",
+  "finishedAt": "2026-08-06T15:25:15"
+}

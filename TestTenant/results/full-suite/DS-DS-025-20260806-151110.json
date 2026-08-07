@@ -1,0 +1,23 @@
+{
+  "idCase": "DS-025",
+  "module": "DS",
+  "priority": "P2",
+  "title": "Tải lên nhiều tài liệu cùng lúc",
+  "status": "BLOCKED",
+  "blockedReason": "Chờ xử lý xong vượt quá thời gian hợp lý — pipeline xử lý AI/OCR toàn hệ thống bị nghẽn (xem ghi chú hạ tầng, đã xác nhận độc lập 5 lần trong phiên này). Phần hành vi hàng đợi/độc lập giữa các file (không phụ thuộc pipeline) đã quan sát và ĐẠT.",
+  "username": "user_A@example.test",
+  "testData": "Theo DATA MAPPING (thay cho 5 file gốc — chỉ có 3 file thật khả dụng): PRT-01.pdf + TBL-01.pdf + IMG-01.jpg cùng lúc",
+  "expected": "Cả 3 file vào hàng đợi, mỗi file có thanh tiến trình/trạng thái riêng. Sau khi xong, số lượng tài liệu tăng đúng 3.",
+  "actual": "PHẦN ĐẠT: cả 3 file vào hàng đợi thành công, MỖI FILE CÓ TRẠNG THÁI RIÊNG ĐỘC LẬP (không dùng chung 1 progress bar), tổng số tài liệu hiển thị đúng 3 ngay sau khi chọn — khớp yêu cầu 'không phụ thuộc lẫn nhau'. PHẦN BLOCKED: cả 3 file đứng yên ở 'Đang phân tích 0%' liên tục (20s theo dõi trực tiếp, cộng dồn với 4 lần xác nhận độc lập trước trong cùng phiên) — không đạt 'Sẵn sàng' nên không kiểm chứng được toàn bộ tiêu chí (đặc biệt phần 'một file lỗi không làm hỏng file khác' — không có file lỗi trong bộ test này theo DATA MAPPING).",
+  "stepsRun": [
+    { "step": "1) Chọn cùng lúc 3 file (PDF, PDF, JPG — theo DATA MAPPING thay 5 file gốc)", "result": "PASS", "note": "Cả 3 vào hàng đợi, đếm đúng 3" },
+    { "step": "2) Bấm tải lên", "result": "PASS", "note": "" },
+    { "step": "3) Theo dõi tiến trình từng file", "result": "PASS", "note": "Mỗi file có trạng thái riêng, độc lập" },
+    { "step": "4) Chờ hoàn tất, kiểm tra số lượng", "result": "BLOCKED", "note": "Không file nào đạt Sẵn sàng do pipeline hệ thống bị nghẽn" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:08:53",
+  "finishedAt": "2026-08-06T15:11:10"
+}

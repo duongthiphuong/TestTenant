@@ -1,0 +1,68 @@
+{
+  "baseUrl": "https://mndongy.langson.edu.vn/",
+  "etestUrl": "https://mndongy-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-07-28T09:15:44Z",
+  "finishedAt": "2026-07-28T09:21:13Z",
+  "status": "FAIL",
+  "failedSteps": ["01b_admin_menu"],
+  "steps": [
+    { "id": "01_login", "name": "Login SSO", "status": "PASS", "url": "https://mndongy.langson.edu.vn/", "message": "Login OK, user-trigger visible, login icon gone, no error." },
+    {
+      "id": "01b_admin_menu", "name": "Mở trang quản trị, check đủ menu", "status": "FAIL",
+      "url": "https://mndongy.langson.edu.vn/Admin",
+      "message": "Thiếu 5 mục so với baseline (pattern 'thiếu nhẹ', biến thể có thêm Cấu hình giao diện).",
+      "missingMenuItems": [
+        "Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện",
+        "Đơn vị",
+        "Ngân hàng đề thi & câu hỏi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng đề thi",
+        "Ngân hàng đề thi & câu hỏi > Ngân hàng câu hỏi"
+      ],
+      "extraMenuItems": ["Cộng đồng > Quản lý bình luận > Danh sách bình luận (0)", "Cộng đồng > Quản lý bình luận > Hạn chế / chặn email (0)"],
+      "adminMenuItemsFull": ["Thống kê","Tổng quan","Theo loại bài","Theo tác giả","Theo lượt xem chi tiết","Thống kê đăng nhập","Quản lý tài khoản","Người dùng","Quản lí bài viết","Hỏi đáp","Nhân sự","Tin tức","Văn bản pháp quy","Tài liệu","Video clip","Thư viện ảnh","Đề tài khoa học","Lịch làm việc","Infographic","Câu hỏi thường gặp","Quản lý Khai báo","Khai báo","Thăm dò ý kiến","Slide ảnh","Cộng đồng","Quản lý bình luận","Danh sách bình luận (0)","Hạn chế / chặn email (0)","Tin thư","Người nhận","Mẫu tin","Chiến dịch","Cấu hình hệ thống","Cấu hình nâng cao","Thông tin cơ quan","Thư viện tài nguyên","Danh sách trang (2)","Cấu hình menu","Danh mục","Chuyên mục","Từ khóa","Tác giả - Nguồn","Người ký","Lĩnh vực","Cơ quan ban hành","Loại văn bản","Loại đề tài","Lĩnh vực nghiên cứu","Log","Nhuận bút","Vai trò","Hệ số & Đơn giá","Cộng tác viên","Bài trả nhuận bút","Thống kê","Gói thuê dịch vụ","Tổng quan","Quản lý dung lượng tệp tin","Quy trình biên tập","Quản lý đồng bộ","Hướng dẫn sử dụng"]
+    },
+    { "id": "02_admin_tintuc_create", "name": "Admin TinTuc Create field check", "status": "PASS",
+      "url": "https://mndongy.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create",
+      "message": "Tất cả field nhóm 'Thông tin bài viết' hiển thị đủ; nút 'Tạo tin' hiển thị đúng; option 'Đang biên tập'/'Xuất bản' có trong combobox Trạng thái biên tập. 'Gửi biên tập'/'Gửi xuất bản' SKIPPED (danh sách TinTuc rỗng - 'Không có dữ liệu', không có dòng nào để mở dropdown Hành động quy trình)." },
+    { "id": "03_public_crawl", "name": "Crawl menu công khai", "status": "PASS",
+      "message": "15 link cùng domain, tất cả HTTP 200 không lỗi. Không có liên kết ngoài domain nào trên trang chủ.",
+      "checkedLinks": [
+        {"url":"https://mndongy.langson.edu.vn/gioi-thieu","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tin-tuc-su-kien","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tin-tuc-su-kien/thong-bao","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/de-tai-khoa-hoc-categories","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tin-tuc-su-kien/ky-nang-song","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/gallery-categories","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/video-clip-categories","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tai-lieu","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/infographic-categories","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/hoi-dap","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/ChangePassword","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/Admin","status":"PASS"}
+      ],
+      "externalLinks": []
+    },
+    { "id": "04_footer_crawl", "name": "Chân trang", "status": "PASS",
+      "message": "4 link chân trang (Giới thiệu, Tin tức, Hỏi đáp, Đội ngũ giáo viên) - tất cả PASS (trùng với step 03).",
+      "checkedLinks": [
+        {"url":"https://mndongy.langson.edu.vn/gioi-thieu","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/tin-tuc-su-kien","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/hoi-dap","status":"PASS"},
+        {"url":"https://mndongy.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien","status":"PASS"}
+      ]
+    },
+    { "id": "05_theme_check", "name": "Xác định theme", "status": "PASS", "message": "body class = mamnon-body mamnon-body--home, khớp CAP_HOC=MN." },
+    { "id": "06_admin_menu_crawl", "name": "Crawl menu Admin", "status": "PASS",
+      "message": "49 link admin (toàn bộ link thật tìm được, vượt CRAWL_MAX_LINKS=25 nhưng vẫn kiểm hết vì dùng fetch song song trong session - không tốn thêm thời gian đáng kể). Tất cả PASS. 'Hướng dẫn sử dụng' redirect sang https://eportal.qchub.vn/huong-dan có nội dung thật (đã xác nhận qua navigate thật). 'Cấu hình nâng cao' là group chứa Thông tin cơ quan/Thư viện tài nguyên/Danh sách trang - đều PASS (thiếu 'Cấu hình giao diện' đã ghi ở 01b)." },
+    { "id": "07_theme_specific_check", "name": "Check riêng theo theme MN", "status": "PASS", "message": "Không thấy 'Tạo thời khóa biểu' trong menu admin." },
+    { "id": "08_etest_exams", "name": "Etest exams", "status": "PASS", "message": "Title 'Quản lý đề thi | EdTech', có Danh sách đề thi, .ant-table, ô tìm kiếm, nút Tạo đề thi, username quantri hiển thị." }
+  ],
+  "notes": "Trong lúc chạy có 4 lần bị 1 phiên Playwright khác (không phải agent này) điều hướng tab dùng chung sang tenant mntudoan2.langson.edu.vn giữa chừng (browser contention đã biết trước) - đã retry (navigate lại + chờ) theo đúng chính sách, không ảnh hưởng kết quả cuối."
+}

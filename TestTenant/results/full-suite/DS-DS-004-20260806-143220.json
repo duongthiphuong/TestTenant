@@ -1,0 +1,21 @@
+{
+  "idCase": "DS-004",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Tên bộ dữ liệu đúng bằng độ dài tối đa",
+  "status": "BLOCKED",
+  "blockedReason": "FLAG: giả định 'max=255' đặt sai chỗ (ở Tiền điều kiện thay vì là dữ liệu thật đã chốt). Chờ Q1.",
+  "username": "user_A@example.test",
+  "testData": "Chuỗi 255 ký tự (QA-AUTOTEST-DS004- + 'x' lặp lại)",
+  "expected": "Tạo thành công. Tên hiển thị trong danh sách bị cắt bằng ellipsis, hover hiện tooltip đầy đủ tên.",
+  "actual": "PHÁT HIỆN QUAN TRỌNG: ô nhập KHÔNG có maxlength (chấp nhận đủ 255 ký tự ở client), nhưng khi bấm 'Tạo', POST /api/v1/datasets trả về HTTP 200 kèm body lỗi {code:101, message:'Field: <name> - Message: <String should have at most 128 characters>...'} — nghĩa là giới hạn THẬT SỰ của server là 128 ký tự (KHÔNG PHẢI 255 như giả định trong case). Nghiêm trọng hơn: dialog 'Tạo bộ dữ liệu' hoàn toàn KHÔNG hiển thị bất kỳ thông báo lỗi nào cho người dùng (không toast, không text lỗi dưới ô tên) — người dùng bấm Tạo, không có gì xảy ra, không biết vì sao. Đây là 1 defect UX/lỗi xử lý riêng biệt (im lặng nuốt lỗi server) ngoài phạm vi câu hỏi Q1, nhưng case tổng thể vẫn BLOCKED theo Hard Rule 3 vì giá trị MAX chính thức (255 theo case, 128 theo thực tế server) chưa được chốt trong đặc tả.",
+  "stepsRun": [
+    { "step": "1) Dán chuỗi đúng 255 ký tự vào ô tên", "result": "BLOCKED", "note": "Ô nhập chấp nhận đủ, không cắt" },
+    { "step": "2) Bấm 'Lưu'", "result": "FAIL-observed", "note": "Server trả lỗi 'at most 128 characters' (code 101) nhưng UI không hiển thị lỗi này cho người dùng — dialog treo im lặng" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:31:12",
+  "finishedAt": "2026-08-06T14:32:20"
+}

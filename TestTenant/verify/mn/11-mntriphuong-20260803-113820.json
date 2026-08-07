@@ -1,0 +1,61 @@
+{
+  "stt": 11,
+  "name": "Trường Mầm non Tri Phương",
+  "domain": "mntriphuong",
+  "baseUrl": "https://mntriphuong.langson.edu.vn",
+  "originalCmt": "1. \"missingMenuItems\": [\n        \"Quản lí bài viết > Hỏi đáp\",\n        \"Quản lí bài viết > Lịch làm việc\",\n        \"Cộng đồng\",\n        \"Cấu hình hệ thống\",\n        \"Log\",\n        \"Gói thuê dịch vụ\",\n        \"Quy trình biên tập\",\n        \"Quản lý đồng bộ\",\n      ],\n      \"extraMenuItems\": [\n        \"Lịch sử hoạt động\"\n      ],\n 2. Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404\n\n- Hiển thị edtech",
+  "checkedAt": "2026-08-03T11:38:20+07:00",
+  "bugs": [
+    {
+      "claim": "menu thiếu Quản lí bài viết > Hỏi đáp",
+      "status": "FIXED",
+      "evidence": "Sidebar admin {BASE}/Admin: nhóm 'Quản lí bài viết' chứa mục con 'Hỏi đáp' (đọc qua document.querySelectorAll('nav a'))."
+    },
+    {
+      "claim": "menu thiếu Quản lí bài viết > Lịch làm việc",
+      "status": "FIXED",
+      "evidence": "Nhóm 'Quản lí bài viết' chứa mục con 'Lịch làm việc'."
+    },
+    {
+      "claim": "menu thiếu Cộng đồng",
+      "status": "FIXED",
+      "evidence": "Mục top-level 'Cộng đồng' có mặt với submenu 'Quản lý bình luận' (Danh sách bình luận, Hạn chế/chặn email), 'Tin thư' (Người nhận, Mẫu tin, Chiến dịch, Địa chỉ Mail)."
+    },
+    {
+      "claim": "menu thiếu Cấu hình hệ thống",
+      "status": "FIXED",
+      "evidence": "Mục top-level 'Cấu hình hệ thống' có mặt với đầy đủ submenu (Cấu hình nâng cao, Cấu hình menu, Danh mục, Log, Nhuận bút, Gói thuê dịch vụ, Quy trình biên tập, Quản lý đồng bộ)."
+    },
+    {
+      "claim": "menu thiếu Log",
+      "status": "FIXED",
+      "evidence": "Mục 'Log' có mặt trong nhóm 'Cấu hình hệ thống'."
+    },
+    {
+      "claim": "menu thiếu Gói thuê dịch vụ",
+      "status": "FIXED",
+      "evidence": "Mục top-level 'Gói thuê dịch vụ' có mặt với submenu 'Tổng quan', 'Quản lý dung lượng tệp tin'."
+    },
+    {
+      "claim": "menu thiếu Quy trình biên tập",
+      "status": "FIXED",
+      "evidence": "Mục 'Quy trình biên tập' có mặt trong sidebar admin."
+    },
+    {
+      "claim": "menu thiếu Quản lý đồng bộ",
+      "status": "FIXED",
+      "evidence": "Mục 'Quản lý đồng bộ' có mặt trong sidebar admin."
+    },
+    {
+      "claim": "Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404",
+      "status": "FIXED",
+      "evidence": "goto {BASE}/chuyen-muc-nhan-su/doi-ngu-giao-vien tải bình thường, breadcrumb 'Trang chủ › Nhân sự › Đội ngũ giáo viên', nội dung empty-state hợp lệ 'Chưa có hồ sơ nhân sự.', không có text lỗi 404/500."
+    },
+    {
+      "claim": "Hiển thị edtech",
+      "status": "STILL_BUG",
+      "evidence": "Ý nghĩa claim (đã xác nhận lại): theme Mầm non KHÔNG được phép hiển thị nhóm menu thi cử/edtech (Ngân hàng đề thi & câu hỏi) trong sidebar admin, vì tính năng này chỉ dành cho TH/THCS/THPT. Thực tế: sidebar admin {BASE}/Admin VẪN có nhóm menu cha top-level 'Ngân hàng đề thi & câu hỏi' (id=third-party-ngan-hang-de-thi-va-cau-hoi, target #m20753817), gồm 2 mục con 'Ngân hàng đề thi' (href /Admin/ThirdParty/Launch/ngan-hang-de-thi) và 'Ngân hàng câu hỏi'. Chỉ đọc label hiển thị qua DOM textContent, KHÔNG click điều hướng vào 2 mục con. Sự TỒN TẠI của cả nhóm menu này trên tenant Mầm non chính là bug — chưa fix."
+    }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "DOCX-01",
+  "file": "DOCX-01.docx",
+  "category": "DOCX",
+  "categoryLabel": "DOCX có heading",
+  "docType": "THONGBAO",
+  "maxHeadingDepth": 2,
+  "hasTableOfContents": false,
+  "seed": 3000,
+  "bytes": 9142,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "THÔNG BÁO"
+    },
+    {
+      "level": 2,
+      "text": "1. Thời gian và địa điểm"
+    },
+    {
+      "level": 2,
+      "text": "2. Thành phần tham dự"
+    },
+    {
+      "level": 2,
+      "text": "3. Tổ chức thực hiện"
+    }
+  ],
+  "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nSố: 369/TB-NT\nChi Lăng, ngày 21 tháng 05 năm 2024\nTHÔNG BÁO\nVề việc tổ chức kỳ thi khảo sát chất lượng học kỳ I\nThực hiện kế hoạch nhiệm vụ năm học 2024-2025, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:\n1. Thời gian và địa điểm\nThời gian: từ 21/05/2024 đến 26/05/2024\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Nông Văn Sỹ chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nTRƯỞNG PHÒNG\nPhan Đình Trứ",
+  "keyFacts": [
+    {
+      "label": "Số hiệu văn bản",
+      "value": "369/TB-NT"
+    },
+    {
+      "label": "Tên loại văn bản",
+      "value": "THÔNG BÁO"
+    },
+    {
+      "label": "Người ký",
+      "value": "Phan Đình Trứ"
+    },
+    {
+      "label": "Địa danh và ngày tháng",
+      "value": "Chi Lăng, ngày 21 tháng 05 năm 2024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "21/05/2024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "26/05/2024"
+    }
+  ]
+}

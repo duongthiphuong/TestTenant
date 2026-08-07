@@ -1,0 +1,387 @@
+{
+  "stt": 129,
+  "baseUrl": "https://thbangmac.langson.edu.vn/",
+  "etestUrl": "https://thbangmac-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+  "themeMatch": true,
+  "finishedAt": "2026-08-04T09:11:13.317Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "05_user_menu_check",
+    "01_crawl_public_menu"
+  ],
+  "steps": {
+    "01_crawl_public_menu": {
+      "status": "FAIL",
+      "totalInternal": 79,
+      "failCount": 54,
+      "checkedLinksFail": [
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/phan-mem-tien-ich",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/thu-vien-bai-giang-e-learning",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/giao-an-mau",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/nghien-cuu-khoa-hoc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/phuong-phap-giai-bai-tap",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/tai-lieu-giao-trinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/de-cuong-de-thi",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/de-thi-hoc-sinh-gioi",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tai-lieu/danh-muc-tai-nguyen",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/ban-giam-doc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/hanh-chinh-tong-hop",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/phong-to-chuc-can-bo",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/phong-ke-hoach-tai-chinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/phong-giao-duc-mam-non-va-tieu-hoc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/phong-giao-duc-trung-hoc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/phong-giao-duc-thuong-xuyen-va-nghe-nghiep",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/chuyen-muc-nhan-su/cac-trung-tam-gdtx-gdnn-truc-thuoc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/bai-viet-chuyen-mon",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/tin-tuc-tu-bo-gd-dt",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/tin-tuc-tu-co-so",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/tin-hoat-dong",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/thi-va-tuyen-sinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/chuyen-de-gddt",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/van-phong",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/thanh-tra",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/guong-nguoi-tot-viec-tot",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/xay-dung-truong-hoc-hanh-phuc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/chuyen-de-truong-hoc-hanh-phuc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/chuyen-muc-binh-dang-gioi",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/to-chuc-can-bo",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/ke-hoach-tai-chinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/giao-duc-mam-non",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/giao-duc-trung-hoc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/giao-duc-chuyen-nghiep",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/khao-thi-kiem-dinh-clgd-cntt",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/tin-tuc-su-kien/cong-doan",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/thong-bao-gioi-thieu",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-chi-dao-dieu-hanh-cua-so-gddt",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-moi",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-cua-chinh-phu",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-cua-bo-gd-dt",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-cua-tinh-uy-hdnd-ubnd-tinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-so-gd-dt",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/van-ban-quy-pham-phap-luat",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/vbqppl-bo-giao-duc-va-dao-tao",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/vbqppl-bo-tai-chinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/vbqppl-hdnd-ubnd-tinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/vbqppl-tong-hop-chuyen-nganh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/bai-bo-thu-tuc-hanh-chinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/cong-khai-thu-tuc-hanh-chinh",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/cac-van-ban-chi-dao-ve-cchc",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        },
+        {
+          "url": "https://thbangmac.langson.edu.vn/van-ban-cong-van/xet-tuyen-sinh-vao-truong-pho-thong-dan-toc-noi-tru",
+          "status": 404,
+          "result": "FAIL",
+          "message": "HTTP 404"
+        }
+      ],
+      "externalInvalid": [],
+      "widgetSkippedCount": 0,
+      "siteError": null
+    },
+    "02_login": {
+      "status": "PASS"
+    },
+    "03_admin_menu": {
+      "status": "PASS",
+      "hasDonVi": false,
+      "nganHangCauHoiAccess": "PASS",
+      "missingMenuItems": [],
+      "extraMenuItems": [
+        "Danh sách bình luận (0)",
+        "Hạn chế / chặn email (0)",
+        "Người nhận",
+        "Mẫu tin",
+        "Chiến dịch",
+        "Địa chỉ Mail"
+      ]
+    },
+    "04_admin_tintuc_create": {
+      "status": "PASS"
+    },
+    "05_user_menu_check": {
+      "status": "FAIL",
+      "doiMatKhau": {
+        "hasIframe": true,
+        "iframeSrc": "https://auth.qchub.vn/th_bangmac/iframe/change-password"
+      }
+    },
+    "06_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "tieuhoc-body tieuhoc-body--home",
+      "expectedTheme": "TH",
+      "themeMatch": true
+    },
+    "07_etest_exams": {
+      "status": "PASS"
+    }
+  }
+}

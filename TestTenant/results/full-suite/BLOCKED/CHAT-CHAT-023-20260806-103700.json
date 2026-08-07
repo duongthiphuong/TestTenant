@@ -1,0 +1,20 @@
+{
+  "idCase": "CHAT-023",
+  "module": "CHAT",
+  "priority": "P2",
+  "title": "Sao chép câu trả lời của AI",
+  "status": "BLOCKED",
+  "blockedReason": "Nút 'Sao chép' bấm được, không lỗi UI (chuyển trạng thái active), nhưng không thể xác minh NỘI DUNG thực tế đã copy vào clipboard: lệnh navigator.clipboard.readText() trong trình duyệt tự động hóa bị treo vô hạn (chờ permission prompt không có ai xác nhận), phải hủy tác vụ. Đây là hạn chế của công cụ kiểm thử tự động (Playwright MCP không có sẵn quyền clipboard-read đã cấp trước), không phải quan sát được về sản phẩm.",
+  "username": "user_A@example.test",
+  "testData": "",
+  "expected": "Sao chép được toàn bộ nội dung, giữ định dạng Markdown hợp lý. Hiện phản hồi xác nhận đã sao chép. Không kèm rác HTML.",
+  "actual": "Nút phản hồi khi bấm (không lỗi), nhưng không xác minh được nội dung clipboard qua công cụ tự động. Không quan sát thấy toast 'Đã sao chép' rõ ràng trong snapshot DOM tại thời điểm bấm.",
+  "stepsRun": [
+    { "step": "Bấm nút Sao chép trên câu trả lời có bảng+code", "result": "BLOCKED", "note": "Không xác minh được clipboard; không thấy toast xác nhận trong DOM" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T10:20:42Z",
+  "finishedAt": "2026-08-06T10:23:00Z"
+}

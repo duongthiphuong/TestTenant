@@ -1,0 +1,22 @@
+{
+  "idCase": "DS-018",
+  "module": "DS",
+  "priority": "P2",
+  "title": "Tải lên bản trình chiếu PowerPoint (.pptx)",
+  "status": "BLOCKED",
+  "blockedReason": "BLOCKED theo flag gốc: Kết quả mong đợi chứa chỉ thị cho team ('Xác nhận với dev phần ghi chú diễn giả có nằm trong phạm vi không') thay vì tiêu chí kiểm chứng rõ ràng — đúng theo Hard Rule 3. Bổ sung: không có thư viện tạo .pptx trong môi trường (package.json chỉ có docx/exceljs/pdf-lib/jszip, không có pptxgenjs hay tương đương) nên cũng THIẾU DỮ LIỆU thật.",
+  "username": "user_A@example.test",
+  "testData": "Không có — thiếu công cụ tạo file .pptx hợp lệ trong môi trường",
+  "expected": "Xử lý thành công, nội dung text các slide bóc tách đúng thứ tự. Xác nhận với dev phần ghi chú diễn giả.",
+  "actual": "Không tạo được file .pptx thật để test (không có thư viện phù hợp). Đã kiểm tra hộp thoại tải lên tài liệu của hệ thống: danh sách định dạng hỗ trợ hiển thị rõ là '.doc, .docx, .xls, .xlsx, .pdf, .html, .htm, .md, .xml, .json, .txt, .jpg, .jpeg, .png, .gif, .webp, .tif, .ico' — KHÔNG có '.pptx' trong danh sách này, cho thấy định dạng PowerPoint hiện KHÔNG được hệ thống hỗ trợ chính thức (phát hiện quan trọng, độc lập với vấn đề thiếu dữ liệu/flag).",
+  "stepsRun": [
+    { "step": "1) Tải lên file .pptx", "result": "BLOCKED", "note": "Không có file .pptx thật; quan sát danh sách định dạng hỗ trợ của hệ thống không có .pptx" },
+    { "step": "2) Chờ xử lý xong", "result": "BLOCKED", "note": "Không thực hiện được" },
+    { "step": "3) Kiểm tra nội dung đã bóc tách", "result": "BLOCKED", "note": "Không thực hiện được" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T15:11:37",
+  "finishedAt": "2026-08-06T15:11:37"
+}

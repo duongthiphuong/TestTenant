@@ -1,0 +1,72 @@
+{
+  "id": "DOCX-10",
+  "file": "DOCX-10.docx",
+  "category": "DOCX",
+  "categoryLabel": "DOCX có heading",
+  "docType": "THONGBAO",
+  "maxHeadingDepth": 4,
+  "hasTableOfContents": true,
+  "seed": 3099,
+  "bytes": 9357,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "THÔNG BÁO"
+    },
+    {
+      "level": 2,
+      "text": "1. Thời gian và địa điểm"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "2. Thành phần tham dự"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    },
+    {
+      "level": 2,
+      "text": "3. Tổ chức thực hiện"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 3"
+    },
+    {
+      "level": 4,
+      "text": "Ghi chú bổ sung"
+    }
+  ],
+  "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC ĐỒNG ĐĂNG\nSố: 326/TB-NT\nBắc Sơn, ngày 23 tháng 09 năm 2024\nTHÔNG BÁO\nVề việc tổ chức kỳ thi khảo sát chất lượng học kỳ I\nThực hiện kế hoạch nhiệm vụ năm học 2024-2025, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:\n1. Thời gian và địa điểm\nThời gian: từ 23/09/2024 đến 28/09/2024\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Hứa Văn Đường chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nCHỦ TỊCH CÔNG ĐOÀN\nVi Văn Thưởng",
+  "keyFacts": [
+    {
+      "label": "Số hiệu văn bản",
+      "value": "326/TB-NT"
+    },
+    {
+      "label": "Tên loại văn bản",
+      "value": "THÔNG BÁO"
+    },
+    {
+      "label": "Người ký",
+      "value": "Vi Văn Thưởng"
+    },
+    {
+      "label": "Địa danh và ngày tháng",
+      "value": "Bắc Sơn, ngày 23 tháng 09 năm 2024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "23/09/2024"
+    },
+    {
+      "label": "Chuỗi số",
+      "value": "28/09/2024"
+    }
+  ]
+}

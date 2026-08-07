@@ -1,0 +1,82 @@
+{
+  "stt": 17,
+  "baseUrl": "https://thhongphong.langson.edu.vn",
+  "etestUrl": "https://thhongphong-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "TH",
+  "detectedTheme": null,
+  "themeMatch": false,
+  "startedAt": "2026-08-04T08:41:24Z",
+  "finishedAt": "2026-08-04T08:42:30Z",
+  "status": "FAIL",
+  "failedSteps": ["01_crawl_public_menu", "02_login", "03_admin_menu_check", "04_admin_tintuc_create", "05_user_menu_check", "06_theme_check", "07_etest_exams"],
+  "adminMenuItems": [],
+  "steps": [
+    {
+      "id": "01_crawl_public_menu",
+      "name": "Crawl menu công khai",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thhongphong.langson.edu.vn/",
+      "message": "LỖI HẠ TẦNG NGHIÊM TRỌNG: trang chủ BASE trả về HTTP 404 'Trang không tồn tại' (không phải lỗi content thường, mà toàn bộ trang chủ portal broken). Xác nhận lặp lại 2 lần (goto lại y hệt lỗi ổn định, không phải thoáng qua). body không có class (bodyClass rỗng). Chỉ tìm thấy 2 link trên trang lỗi: 'Quản trị' (href /admin) và 'Trang chủ' (href / — tự trỏ lại chính trang lỗi này). Không crawl được menu công khai thực sự vì trang chủ không tồn tại.",
+      "truncated": false,
+      "checkedLinksCount": 0,
+      "checkedLinksFailCount": 0,
+      "externalLinks": []
+    },
+    {
+      "id": "02_login",
+      "name": "Login SSO",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thhongphong.langson.edu.vn/",
+      "message": "Không tìm thấy nút đăng nhập nào trong loginButtonCandidates trên trang chủ (vì trang chủ 404). Thử click link 'Quản trị' (href /admin) trên trang lỗi -> redirect sang https://thhongphong.langson.edu.vn/Login?ReturnUrl=%2Fadmin, hiện 1 form đăng nhập GENERIC kiểu framework mặc định (heading 'QC TECH', 'Log in', field 'Username or email address' + 'User secret' + checkbox 'Remember me') — KHÁC HOÀN TOÀN so với luồng SSO chuẩn (auth.qchub.vn, field #LoginInput_UserNameOrEmailAddress/#AuthLoginPassword) mà mọi site khác trong batch đều dùng. Đây là dấu hiệu tenant chưa được provision/cấu hình đúng theme+SSO, không phải lỗi đo. Không thử đăng nhập vào form lạ này vì không phải luồng SSO chính thức đang test."
+    },
+    {
+      "id": "03_admin_menu_check",
+      "name": "Mở trang quản trị, check đủ menu + Ngân hàng câu hỏi",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": "SKIPPED do Step 02 (Login) FAIL — không có session hợp lệ để vào /Admin.",
+      "missingMenuItems": [],
+      "extraMenuItems": [],
+      "forbiddenItemsFound": [],
+      "nganHangCauHoiAccess": "SKIPPED",
+      "adminMenuItemsFull": []
+    },
+    {
+      "id": "04_admin_tintuc_create",
+      "name": "Admin TinTuc Create (check field hiển thị)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": "SKIPPED do Step 02 (Login) FAIL."
+    },
+    {
+      "id": "05_user_menu_check",
+      "name": "Check toàn bộ user menu",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "url": "",
+      "message": "SKIPPED do Step 02 (Login) FAIL — không có user menu vì chưa đăng nhập được.",
+      "userMenuItemsFull": []
+    },
+    {
+      "id": "06_theme_check",
+      "name": "Xác định theme",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thhongphong.langson.edu.vn/",
+      "message": "Không đọc được detectedTheme vì trang chủ 404, body không có class. themeMatch=false (không phải lỗi dò sai, do trang chủ broken hoàn toàn)."
+    },
+    {
+      "id": "07_etest_exams",
+      "name": "Etest exams",
+      "status": "FAIL",
+      "durationMs": 0,
+      "url": "https://thhongphong-etest.langson.edu.vn/admin/exams",
+      "message": "Trang etest load được (title 'Quản lý đề thi | EdTech') nhưng đứng yên ở trạng thái 'Đang tải' (loading) vô thời hạn, không hiện .ant-table/search/username — do chưa có session đăng nhập hợp lệ (hệ quả trực tiếp của Step 02 FAIL, không phải lỗi etest riêng). Đã chờ thêm 3s vẫn không đổi."
+    }
+  ]
+}

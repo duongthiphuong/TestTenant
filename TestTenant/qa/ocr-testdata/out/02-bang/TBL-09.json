@@ -1,0 +1,276 @@
+{
+  "id": "TBL-09",
+  "file": "TBL-09.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BANGDIEM",
+  "format": "png",
+  "difficulty": 3,
+  "seed": 1029,
+  "bytes": 567234,
+  "render": {
+    "deviceScaleFactor": 2.41,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.29,
+      "contrast": 0.92,
+      "rotate": -0.38
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTNT THCS BÌNH GIA\nLạng Sơn, ngày 04 tháng 05 năm 2026\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 9D1 — Học kỳ I, năm học 2026-2027\nBảng điểm lớp 9D1\nSTT Họ và tên Hoạt động trải nghiệm Âm nhạc Thể dục Lịch sử Vật lí Công nghệ ĐTB Học lực Hạnh kiểm\n1 Chu Thị Nữ 4,7 5,7 8,7 8,3 4,1 5,5 6,2 Chưa đạt Cần cố gắng\n2 Phạm Thị Mỹ Duyên 4,1 9,0 9,7 9,2 7,7 5,3 7,5 Tốt Tốt\n3 Nguyễn Thị Phượng 7,2 9,1 4,6 8,4 5,0 5,7 6,7 Khá Cần cố gắng\n4 Vũ Thị Ngọc Ánh 7,8 7,6 4,8 9,3 5,7 6,9 7,0 Chưa đạt Cần cố gắng\n5 Hà Thị Tuyết Nhung 7,2 4,8 9,6 5,2 4,7 4,4 6,0 Tốt Khá\n6 Mai Thị Lựu 9,6 9,2 9,8 8,7 9,1 9,3 9,3 Khá Đạt\n7 Ngô Thị Bích Liễu 9,6 7,2 7,5 7,8 8,1 5,8 7,7 Đạt Cần cố gắng\n8 Lê Hữu Thọ 8,1 6,6 9,9 7,0 8,1 8,2 8,0 Tốt Đạt\n9 Lý Thị Kim Oanh 10,0 6,0 8,4 5,8 7,8 4,8 7,1 Đạt Khá\n10 Bế Văn Cường 5,7 6,5 5,1 7,8 8,9 5,7 6,6 Tốt Cần cố gắng\n11 Nguyễn Hữu Ước 5,3 7,5 4,5 7,6 8,2 4,7 6,3 Đạt Cần cố gắng\n12 Hứa Văn Đường 6,6 8,1 7,3 4,4 6,8 10,0 7,2 Đạt Khá\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nLa Thị Ưng",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTNT THCS BÌNH GIA",
+      "Lạng Sơn, ngày 04 tháng 05 năm 2026",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 9D1 — Học kỳ I, năm học 2026-2027",
+      "Bảng điểm lớp 9D1",
+      "STT Họ và tên Hoạt động trải nghiệm Âm nhạc Thể dục Lịch sử Vật lí Công nghệ ĐTB Học lực Hạnh kiểm",
+      "1 Chu Thị Nữ 4,7 5,7 8,7 8,3 4,1 5,5 6,2 Chưa đạt Cần cố gắng",
+      "2 Phạm Thị Mỹ Duyên 4,1 9,0 9,7 9,2 7,7 5,3 7,5 Tốt Tốt",
+      "3 Nguyễn Thị Phượng 7,2 9,1 4,6 8,4 5,0 5,7 6,7 Khá Cần cố gắng",
+      "4 Vũ Thị Ngọc Ánh 7,8 7,6 4,8 9,3 5,7 6,9 7,0 Chưa đạt Cần cố gắng",
+      "5 Hà Thị Tuyết Nhung 7,2 4,8 9,6 5,2 4,7 4,4 6,0 Tốt Khá",
+      "6 Mai Thị Lựu 9,6 9,2 9,8 8,7 9,1 9,3 9,3 Khá Đạt",
+      "7 Ngô Thị Bích Liễu 9,6 7,2 7,5 7,8 8,1 5,8 7,7 Đạt Cần cố gắng",
+      "8 Lê Hữu Thọ 8,1 6,6 9,9 7,0 8,1 8,2 8,0 Tốt Đạt",
+      "9 Lý Thị Kim Oanh 10,0 6,0 8,4 5,8 7,8 4,8 7,1 Đạt Khá",
+      "10 Bế Văn Cường 5,7 6,5 5,1 7,8 8,9 5,7 6,6 Tốt Cần cố gắng",
+      "11 Nguyễn Hữu Ước 5,3 7,5 4,5 7,6 8,2 4,7 6,3 Đạt Cần cố gắng",
+      "12 Hứa Văn Đường 6,6 8,1 7,3 4,4 6,8 10,0 7,2 Đạt Khá",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "La Thị Ưng"
+    ],
+    "charCount": 1109,
+    "wordCount": 267,
+    "table": {
+      "caption": "Bảng điểm lớp 9D1",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Hoạt động trải nghiệm",
+        "Âm nhạc",
+        "Thể dục",
+        "Lịch sử",
+        "Vật lí",
+        "Công nghệ",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Chu Thị Nữ",
+          "4,7",
+          "5,7",
+          "8,7",
+          "8,3",
+          "4,1",
+          "5,5",
+          "6,2",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "2",
+          "Phạm Thị Mỹ Duyên",
+          "4,1",
+          "9,0",
+          "9,7",
+          "9,2",
+          "7,7",
+          "5,3",
+          "7,5",
+          "Tốt",
+          "Tốt"
+        ],
+        [
+          "3",
+          "Nguyễn Thị Phượng",
+          "7,2",
+          "9,1",
+          "4,6",
+          "8,4",
+          "5,0",
+          "5,7",
+          "6,7",
+          "Khá",
+          "Cần cố gắng"
+        ],
+        [
+          "4",
+          "Vũ Thị Ngọc Ánh",
+          "7,8",
+          "7,6",
+          "4,8",
+          "9,3",
+          "5,7",
+          "6,9",
+          "7,0",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "5",
+          "Hà Thị Tuyết Nhung",
+          "7,2",
+          "4,8",
+          "9,6",
+          "5,2",
+          "4,7",
+          "4,4",
+          "6,0",
+          "Tốt",
+          "Khá"
+        ],
+        [
+          "6",
+          "Mai Thị Lựu",
+          "9,6",
+          "9,2",
+          "9,8",
+          "8,7",
+          "9,1",
+          "9,3",
+          "9,3",
+          "Khá",
+          "Đạt"
+        ],
+        [
+          "7",
+          "Ngô Thị Bích Liễu",
+          "9,6",
+          "7,2",
+          "7,5",
+          "7,8",
+          "8,1",
+          "5,8",
+          "7,7",
+          "Đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "8",
+          "Lê Hữu Thọ",
+          "8,1",
+          "6,6",
+          "9,9",
+          "7,0",
+          "8,1",
+          "8,2",
+          "8,0",
+          "Tốt",
+          "Đạt"
+        ],
+        [
+          "9",
+          "Lý Thị Kim Oanh",
+          "10,0",
+          "6,0",
+          "8,4",
+          "5,8",
+          "7,8",
+          "4,8",
+          "7,1",
+          "Đạt",
+          "Khá"
+        ],
+        [
+          "10",
+          "Bế Văn Cường",
+          "5,7",
+          "6,5",
+          "5,1",
+          "7,8",
+          "8,9",
+          "5,7",
+          "6,6",
+          "Tốt",
+          "Cần cố gắng"
+        ],
+        [
+          "11",
+          "Nguyễn Hữu Ước",
+          "5,3",
+          "7,5",
+          "4,5",
+          "7,6",
+          "8,2",
+          "4,7",
+          "6,3",
+          "Đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "12",
+          "Hứa Văn Đường",
+          "6,6",
+          "8,1",
+          "7,3",
+          "4,4",
+          "6,8",
+          "10,0",
+          "7,2",
+          "Đạt",
+          "Khá"
+        ]
+      ],
+      "cellCount": 143
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "La Thị Ưng"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 04 tháng 05 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,1"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5,5"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,2"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "9,0"
+      }
+    ]
+  }
+}

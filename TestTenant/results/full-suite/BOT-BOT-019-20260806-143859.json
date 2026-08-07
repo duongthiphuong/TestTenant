@@ -1,0 +1,18 @@
+{
+  "idCase": "BOT-019",
+  "module": "BOT",
+  "priority": "P0",
+  "title": "Hai tài liệu trong cùng bộ dữ liệu nói MÂU THUẪN nhau",
+  "status": "BLOCKED",
+  "blockedReason": "Cần 2 tài liệu ở trạng thái 'Sẵn sàng' với nội dung mâu thuẫn — pipeline xử lý tài liệu hiện không hoạt động (xem ING-001), nên cả 2 file test (nếu tải lên) cũng sẽ kẹt ở 'Đang phân tích 0%' như các case ING.",
+  "username": "user_A@example.test",
+  "testData": "",
+  "expected": "Bot nêu rõ thông tin không thống nhất, đưa ra cả 2 con số kèm trích dẫn tới cả 2 nguồn.",
+  "actual": "Không thực thi vì hạ tầng đang chặn.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T08:38:59Z",
+  "finishedAt": "2026-08-06T08:38:59Z"
+}

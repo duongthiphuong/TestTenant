@@ -1,0 +1,737 @@
+[
+  {
+    "stt": 1,
+    "name": "Trường MN Đào Viên",
+    "domain": "mndaovien",
+    "baseUrl": "https://mndaovien.langson.edu.vn/",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, edtech"
+  },
+  {
+    "stt": 2,
+    "name": "Trường Mầm non 10-10 Thất Khê",
+    "domain": "mn1010",
+    "baseUrl": "https://mn1010.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, edtech"
+  },
+  {
+    "stt": 3,
+    "name": "Trường Mầm non Hoa Hồng",
+    "domain": "mnhoahong",
+    "baseUrl": "https://mnhoahong.langson.edu.vn",
+    "cmt": "_menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống\n- Hiển thị edtech"
+  },
+  {
+    "stt": 4,
+    "name": "Trường Mầm non Chi Lăng",
+    "domain": "mnchilangtk",
+    "baseUrl": "https://mnchilangtk.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống\n- Hiển thị edtech"
+  },
+  {
+    "stt": 5,
+    "name": "Trường Mầm non Đại Đồng",
+    "domain": "mndaidong",
+    "baseUrl": "https://mndaidong.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống\n- Hiển thị edtech"
+  },
+  {
+    "stt": 6,
+    "name": "Trường Mầm non Đoàn Kết",
+    "domain": "mndoanket",
+    "baseUrl": "https://mndoanket.langson.edu.vn",
+    "cmt": "_ sai site-title\n- Hiển thị edtech\n_ Menu thiếu người dùng, Hỏi đáp, Lịch làm việc, Cộng đồng, Quản lý bình luận, Tin thư, \"Thông tin cơ quan\",\"Danh sách trang\",\"Cấu hình menu\",\"Danh mục (nhóm)\",\"Chuyên mục\",\"Từ khóa\",\"Tác giả - Nguồn\",\"Người ký\",\"Lĩnh vực\",\"Cơ quan ban hành\",\"Loại văn bản\",\"Loại đề tài\",\"Lĩnh vực nghiên cứu\",\"Gói thuê dịch vụ (nhóm)\",\"Quản lý dung lượng tệp tin\",\"Quy trình biên tập\",\"Quản lý đồng bộ\"]"
+  },
+  {
+    "stt": 7,
+    "name": "Mầm non Tân Tiến",
+    "domain": "mntantien",
+    "baseUrl": "https://mntantien.langson.edu.vn",
+    "cmt": "_Hiển thị edtech\n_ Menu thiếu: \"Người dùng\",\"Hỏi đáp\",\"Lịch làm việc\",\"Cộng đồng (nhóm)\",\"Quản lý bình luận\",\"Tin thư\",\"Thông tin cơ quan\",\"Cấu hình giao diện\",\"Danh sách trang\",\"Cấu hình menu\",\"Danh mục (nhóm)\",\"Chuyên mục\",\"Từ khóa\",\"Tác giả - Nguồn\",\"Người ký\",\"Lĩnh vực\",\"Cơ quan ban hành\",\"Loại văn bản\",\"Loại đề tài\",\"Lĩnh vực nghiên cứu\",\"Gói thuê dịch vụ (nhóm)\",\"Quản lý dung lượng tệp tin\",\"Quy trình biên tập\",\"Quản lý đồng bộ\"]"
+  },
+  {
+    "stt": 8,
+    "name": "Mầm Non Kim Đồng",
+    "domain": "mnkimdong",
+    "baseUrl": "https://mnkimdong.langson.edu.vn",
+    "cmt": "_Hiển thị edtech\n_ Menu thiếu: [\"Người dùng\",\"Hỏi đáp\",\"Lịch làm việc\",\"Cộng đồng (nhóm)\",\"Quản lý bình luận\",\"Tin thư\",\"Thông tin cơ quan\",\"Cấu hình giao diện\",\"Danh sách trang\",\"Cấu hình menu\",\"Danh mục (nhóm)\",\"Chuyên mục\",\"Từ khóa\",\"Tác giả - Nguồn\",\"Người ký\",\"Lĩnh vực\",\"Cơ quan ban hành\",\"Loại văn bản\",\"Loại đề tài\",\"Lĩnh vực nghiên cứu\",\"Gói thuê dịch vụ (nhóm)\",\"Quản lý dung lượng tệp tin\",\"Quy trình biên tập\",\"Quản lý đồng bộ\"]"
+  },
+  {
+    "stt": 9,
+    "name": "Trường Mầm non Hùng Sơn",
+    "domain": "mnhungson",
+    "baseUrl": "https://mnhungson.langson.edu.vn",
+    "cmt": "Hiển thị edtech\n_ Menu thiếu: [\"Người dùng\",\"Hỏi đáp\",\"Lịch làm việc\",\"Cộng đồng (nhóm)\",\"Quản lý bình luận\",\"Tin thư\",\"Thông tin cơ quan\",\"Danh sách trang\",\"Cấu hình menu\",\"Danh mục (nhóm)\",\"Chuyên mục\",\"Từ khóa\",\"Tác giả - Nguồn\",\"Người ký\",\"Lĩnh vực\",\"Cơ quan ban hành\",\"Loại văn bản\",\"Loại đề tài\",\"Lĩnh vực nghiên cứu\",\"Gói thuê dịch vụ (nhóm)\",\"Quản lý dung lượng tệp tin\",\"Quy trình biên tập\",\"Quản lý đồng bộ\"]\n_ Đội ngũ giáo viên 404"
+  },
+  {
+    "stt": 10,
+    "name": "Trường Mầm non Đề Thám",
+    "domain": "mndetham",
+    "baseUrl": "https://mndetham.langson.edu.vn",
+    "cmt": "Hiển thị edtech\n_ Menu thiếu: ' [\"Người dùng\",\"Hỏi đáp\",\"Lịch làm việc\",\"Cộng đồng (nhóm)\",\"Quản lý bình luận\",\"Tin thư\",\"Thông tin cơ quan\",\"Danh sách trang\",\"Cấu hình menu\",\"Danh mục (nhóm)\",\"Chuyên mục\",\"Từ khóa\",\"Tác giả - Nguồn\",\"Người ký\",\"Lĩnh vực\",\"Cơ quan ban hành\",\"Loại văn bản\",\"Loại đề tài\",\"Lĩnh vực nghiên cứu\",\"Gói thuê dịch vụ (nhóm)\",\"Quản lý dung lượng tệp tin\",\"Quy trình biên tập\",\"Quản lý đồng bộ\"]\n_Đội ngũ giáo viên 404"
+  },
+  {
+    "stt": 11,
+    "name": "Trường Mầm non Tri Phương",
+    "domain": "mntriphuong",
+    "baseUrl": "https://mntriphuong.langson.edu.vn",
+    "cmt": "1. \"missingMenuItems\": [\n        \"Quản lí bài viết > Hỏi đáp\",\n        \"Quản lí bài viết > Lịch làm việc\",\n        \"Cộng đồng\",\n        \"Cấu hình hệ thống\",\n        \"Log\",\n        \"Gói thuê dịch vụ\",\n        \"Quy trình biên tập\",\n        \"Quản lý đồng bộ\",\n      ],\n      \"extraMenuItems\": [\n        \"Lịch sử hoạt động\"\n      ],\n 2. Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404\n\n- Hiển thị edtech"
+  },
+  {
+    "stt": 12,
+    "name": "Trường Mầm non Quốc Khánh",
+    "domain": "mnquockhanh",
+    "baseUrl": "https://mnquockhanh.langson.edu.vn",
+    "cmt": "1. Hiển thị edtech\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404"
+  },
+  {
+    "stt": 13,
+    "name": "Mầm non Kháng Chiến",
+    "domain": "mnkhangchien",
+    "baseUrl": "https://mnkhangchien.langson.edu.vn",
+    "cmt": "1. menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 14,
+    "name": "Trường Mầm non Tân Minh",
+    "domain": "mntanminh",
+    "baseUrl": "https://mntanminh.langson.edu.vn",
+    "cmt": "1. menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 15,
+    "name": "Trường Mầm non Bình Gia",
+    "domain": "mnbinhgia",
+    "baseUrl": "https://mnbinhgia.langson.edu.vn",
+    "cmt": "1. menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 16,
+    "name": "Trường Mầm non Tô Hiệu",
+    "domain": "mntohieu",
+    "baseUrl": "https://mntohieu.langson.edu.vn",
+    "cmt": "1. menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 17,
+    "name": "Trường Mầm non Thái Bình",
+    "domain": "mnthaibinh",
+    "baseUrl": "https://mnthaibinh.langson.edu.vn",
+    "cmt": "1. Đội ngữ giáo viên 404\n2. menu thiếu  Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 18,
+    "name": "Trường Mầm non Tân Văn",
+    "domain": "mntanvan",
+    "baseUrl": "https://mntanvan.langson.edu.vn",
+    "cmt": "1. Đội ngũ giáo viên 404\n2. menu thiếu  Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 19,
+    "name": "Trường Mầm Non Minh Khai",
+    "domain": "mnminhkhai",
+    "baseUrl": "https://mnminhkhai.langson.edu.vn/",
+    "cmt": "1. menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n2. Hiển thị edtech"
+  },
+  {
+    "stt": 20,
+    "name": "Trường Mầm non Hồng Phong",
+    "domain": "mnhongphonghp",
+    "baseUrl": "https://mnhongphonghp.langson.edu.vn",
+    "cmt": "1. Đội ngũ giáo viên 404\n2. menu thiếu  Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n3. Hiển thị edtech"
+  },
+  {
+    "stt": 21,
+    "name": "Trường Mầm non Hoa Thám",
+    "domain": "mnhoatham",
+    "baseUrl": "https://mnhoatham.langson.edu.vn",
+    "cmt": "1. Đội ngũ giáo viên 404\n2. menu thiếu  Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị"
+  },
+  {
+    "stt": 22,
+    "name": "Trường Mầm non Quý Hòa",
+    "domain": "mnquyhoa",
+    "baseUrl": "https://mnquyhoa.langson.edu.vn/",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, edtech"
+  },
+  {
+    "stt": 23,
+    "name": "Phân hiệu 1 Trường Mầm non Quý Hòa",
+    "domain": "mnquyhoaph1",
+    "baseUrl": "https://mnquyhoaph1.langson.edu.vn",
+    "cmt": "1, Thiếu link\n2. menu thiếu màn đơn vị, edtech"
+  },
+  {
+    "stt": 24,
+    "name": "Trường Mầm non Thiện Hòa",
+    "domain": "mnthienhoa",
+    "baseUrl": "https://mnthienhoa.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, edtech"
+  },
+  {
+    "stt": 25,
+    "name": "Trường Mầm non Yên Lỗ",
+    "domain": "mnyenlo",
+    "baseUrl": "https://mnyenlo.langson.edu.vn",
+    "cmt": "1. menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404"
+  },
+  {
+    "stt": 26,
+    "name": "Trường Mầm non Thiện Thuật",
+    "domain": "mnthienthuat",
+    "baseUrl": "https://mnthienthuat.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 27,
+    "name": "Trường Mầm non Quang Trung",
+    "domain": "mnquangtrung",
+    "baseUrl": "https://mnquangtrung.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 28,
+    "name": "Trường Mầm non Thiện Long",
+    "domain": "mnthienlong",
+    "baseUrl": "https://mnthienlong.langson.edu.vn",
+    "cmt": "Menu thiếu: [\"Người dùng\",\"Hỏi đáp\",\"Lịch làm việc\",\"Cộng đồng (nhóm)\",\"Quản lý bình luận\",\"Tin thư\",\"Thông tin cơ quan\",\"Cấu hình giao diện\",\"Danh sách trang\",\"Cấu hình menu\",\"Danh mục (nhóm)\",\"Chuyên mục\",\"Từ khóa\",\"Tác giả - Nguồn\",\"Người ký\",\"Lĩnh vực\",\"Cơ quan ban hành\",\"Loại văn bản\",\"Loại đề tài\",\"Lĩnh vực nghiên cứu\",\"Gói thuê dịch vụ (nhóm)\",\"Quản lý dung lượng tệp tin\",\"Quy trình biên tập\",\"Quản lý đồng bộ\"]"
+  },
+  {
+    "stt": 29,
+    "name": "Trường MN Bắc Sơn",
+    "domain": "mnbacson",
+    "baseUrl": "https://mnbacson.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 30,
+    "name": "Trường MN Bắc Quỳnh",
+    "domain": "mnbacquynh",
+    "baseUrl": "https://mnbacquynh.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 31,
+    "name": "Trường MN Long Đống",
+    "domain": "mnlongdong",
+    "baseUrl": "https://mnlongdong.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 32,
+    "name": "Trường Mầm non Hưng Vũ",
+    "domain": "mnhungvu",
+    "baseUrl": "https://mnhungvu.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 33,
+    "name": "Trường Mầm non Trấn Yên",
+    "domain": "mntranyen",
+    "baseUrl": "https://mntranyen.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 34,
+    "name": "Trường Mầm non Vũ Lăng 1",
+    "domain": "mnvulang1",
+    "baseUrl": "https://mnvulang1.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 35,
+    "name": "Trường Mầm non Vũ Lăng 2",
+    "domain": "mnvulang2",
+    "baseUrl": "https://mnvulang2.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, Đơn vị, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 36,
+    "name": "Trường Mầm non Nhất Hòa",
+    "domain": "mnnhathoa",
+    "baseUrl": "https://mnnhathoa.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị"
+  },
+  {
+    "stt": 37,
+    "name": "Phân hiệu 1 Trường Mầm non Nhất Hòa",
+    "domain": "mnnhathoaph1",
+    "baseUrl": "https://mnnhathoaph1.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị"
+  },
+  {
+    "stt": 38,
+    "name": "Trường Mầm non Vũ Lễ",
+    "domain": "mnvule",
+    "baseUrl": "https://mnvule.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị"
+  },
+  {
+    "stt": 39,
+    "name": "Trường Mầm non Vũ Sơn",
+    "domain": "mnvuson",
+    "baseUrl": "https://mnvuson.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị"
+  },
+  {
+    "stt": 40,
+    "name": "Trường Mầm non Tân Tri",
+    "domain": "mntantri",
+    "baseUrl": "https://mntantri.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình nâng cao > cấu hình menu > cấu hình giao diện , đơn vị"
+  },
+  {
+    "stt": 41,
+    "name": "Trường Mầm non Đồng Ý",
+    "domain": "mndongy",
+    "baseUrl": "https://mndongy.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 42,
+    "name": "Mầm non Văn Quan",
+    "domain": "mnvanquan",
+    "baseUrl": "https://mnvanquan.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 43,
+    "name": "Mầm non Tú Xuyên",
+    "domain": "mntuxuyen",
+    "baseUrl": "https://mntuxuyen.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 44,
+    "name": "Mầm non Hòa Bình",
+    "domain": "mnhoabinh",
+    "baseUrl": "https://mnhoabinh.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 45,
+    "name": "Trường Mầm non 1 Điềm He",
+    "domain": "mn1diemhe",
+    "baseUrl": "https://mn1diemhe.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 46,
+    "name": "Trường Mầm non 2 Điềm He",
+    "domain": "mn2diemhe",
+    "baseUrl": "https://mn2diemhe.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 47,
+    "name": "Trường Mầm non Liên Hội",
+    "domain": "mnlienhoi",
+    "baseUrl": "https://mnlienhoi.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 48,
+    "name": "Trường Mầm non Trấn Ninh",
+    "domain": "mntranninh",
+    "baseUrl": "https://mntranninh.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 49,
+    "name": "Trường MN Bình Phúc",
+    "domain": "mnbinhphuc",
+    "baseUrl": "https://mnbinhphuc.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 50,
+    "name": "Trường MN Yên Phúc",
+    "domain": "mnyenphuc",
+    "baseUrl": "https://mnyenphuc.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 51,
+    "name": "Trường MN 1 An Sơn",
+    "domain": "mn1anson",
+    "baseUrl": "https://mn1anson.langson.edu.vn",
+    "cmt": "menu thiếu Quản lý tài khoản, Cộng đồng, Cấu hình hệ thống, \"Quản lí bài viết > Hỏi đáp\",Lịch làm việc\""
+  },
+  {
+    "stt": 52,
+    "name": "Trường MN 2 An Sơn",
+    "domain": "mn2anson",
+    "baseUrl": "https://mn2anson.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 53,
+    "name": "MN Lương Năng",
+    "domain": "mnluongnang",
+    "baseUrl": "https://mnluongnang.langson.edu.vn",
+    "cmt": "Thiếu 30 mục so với baseline: Quản lý tài khoản, Người dùng, Hỏi đáp, Lịch làm việc, Cộng đồng, Quản lý bình luận, Tin thư, Cấu hình hệ thống, Thông tin cơ quan, Danh sách trang, Cấu hình menu, Danh mục, Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu, Log, Gói thuê dịch vụ, Quản lý dung lượng tệp tin, Quy trình biên tập, Quản lý đồng bộ, Đơn vị"
+  },
+  {
+    "stt": 54,
+    "name": "MN Hữu Lễ",
+    "domain": "mnhuule",
+    "baseUrl": "https://mnhuule.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 55,
+    "name": "MN1 Tri Lễ",
+    "domain": "mn1trile",
+    "baseUrl": "https://mn1trile.langson.edu.vn",
+    "cmt": "Thiếu 30 mục so với baseline: Quản lý tài khoản, Người dùng, Hỏi đáp, Lịch làm việc, Cộng đồng, Quản lý bình luận, Tin thư, Cấu hình hệ thống, Thông tin cơ quan, Danh sách trang, Cấu hình menu, Danh mục, Chuyên mục, Từ khóa, Tác giả - Nguồn, Người ký, Lĩnh vực, Cơ quan ban hành, Loại văn bản, Loại đề tài, Lĩnh vực nghiên cứu, Log, Gói thuê dịch vụ, Quản lý dung lượng tệp tin, Quy trình biên tập, Quản lý đồng bộ, Đơn vị"
+  },
+  {
+    "stt": 56,
+    "name": "MN2 Tri Lễ",
+    "domain": "mn2trile",
+    "baseUrl": "https://mn2trile.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 57,
+    "name": "Mầm non Tân Đoàn",
+    "domain": "mntandoan",
+    "baseUrl": "https://mntandoan.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 58,
+    "name": "Mầm non Tràng Phái",
+    "domain": "mntrangphai",
+    "baseUrl": "https://mntrangphai.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 59,
+    "name": "Mầm non Tân Thành",
+    "domain": "mntanthanhtd",
+    "baseUrl": "https://mntanthanhtd.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 60,
+    "name": "Trường Mầm non Xuân Lonvg",
+    "domain": "mnxuanlongkk",
+    "baseUrl": "https://mnxuanlongkk.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 61,
+    "name": "Trường mầm non Bình Trung",
+    "domain": "mnbinhtrung",
+    "baseUrl": "https://mnbinhtrung.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 62,
+    "name": "Trường Mầm non Khánh Khê",
+    "domain": "mnkhanhkhe",
+    "baseUrl": "https://mnkhanhkhe.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 63,
+    "name": "Trường Mầm non Đổng Giáp",
+    "domain": "mndonggiap",
+    "baseUrl": "https://mndonggiap.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 64,
+    "name": "Trường Mầm non Tràng Các",
+    "domain": "mntrangcac",
+    "baseUrl": "https://mntrangcac.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 65,
+    "name": "Trường Mầm non Na Sầm",
+    "domain": "mnnasam",
+    "baseUrl": "https://mnnasam.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 66,
+    "name": "Trường Mầm non Bắc Hùng",
+    "domain": "mnbachung",
+    "baseUrl": "https://mnbachung.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 67,
+    "name": "Trường Mầm non Tân Thanh",
+    "domain": "mntanthanh",
+    "baseUrl": "https://mntanthanh.langson.edu.vn",
+    "cmt": "Menu thiếu Cấu hình giao diện, Đơn vị"
+  },
+  {
+    "stt": 68,
+    "name": "Trường MN xã Thụy Hùng",
+    "domain": "mnthuyhung",
+    "baseUrl": "https://mnthuyhung.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 69,
+    "name": "Trường Mầm non Bắc La",
+    "domain": "mnbacla",
+    "baseUrl": "https://mnbacla.langson.edu.vn",
+    "cmt": "menu thiếu đơn vị\nhiển thị edtech"
+  },
+  {
+    "stt": 70,
+    "name": "Mầm non Lợi Bác",
+    "domain": "mnloibac",
+    "baseUrl": "https://mnloibac.langson.edu.vn",
+    "cmt": "menu thiếu Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện"
+  },
+  {
+    "stt": 71,
+    "name": "Trường Mầm non Xuân Dương",
+    "domain": "mnxuanlong",
+    "baseUrl": "https://mnxuanlong.langson.edu.vn",
+    "cmt": "Tên trường Xuân Dương - Domain Xuân Long"
+  },
+  {
+    "stt": 72,
+    "name": "Trường Mầm non Cường Lợi",
+    "domain": "mncuongloi",
+    "baseUrl": "https://mncuongloi.langson.edu.vn",
+    "cmt": "menu thiếu \"Cấu hình hệ thống > Cấu hình nâng cao > Cấu hình giao diện\""
+  },
+  {
+    "stt": 73,
+    "name": "MN Nhật Tiến",
+    "domain": "mnnhattienhl",
+    "baseUrl": "https://mnnhattienhl.langson.edu.vn/",
+    "cmt": "Sai domain"
+  },
+  {
+    "stt": 74,
+    "name": "Trường Mầm non Mai Sao",
+    "domain": "mnmaisao",
+    "baseUrl": "https://mnmaisao.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 75,
+    "name": "Trường Mầm non Lâm Sơn",
+    "domain": "mnlamson",
+    "baseUrl": "https://mnlamson.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 76,
+    "name": "Trường Mầm non Bằng Mạc",
+    "domain": "mnbangmac",
+    "baseUrl": "https://mnbangmac.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 77,
+    "name": "Trường MN Gia Lộc",
+    "domain": "mngialoc",
+    "baseUrl": "https://mngialoc.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 78,
+    "name": "Trường MN Thượng Cường",
+    "domain": "mnthuongcuong",
+    "baseUrl": "https://mnthuongcuong.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 79,
+    "name": "Trường MN Hòa Bình",
+    "domain": "mnhoabinhcl",
+    "baseUrl": "https://mnhoabinhcl.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 80,
+    "name": "Trường MN Vạn Linh",
+    "domain": "mnvanlinh",
+    "baseUrl": "https://mnvanlinh.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 81,
+    "name": "Trường MN Y Tịch",
+    "domain": "mnytich",
+    "baseUrl": "https://mnytich.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 82,
+    "name": "Trường Mầm non Đồng Đăng",
+    "domain": "mndongdang",
+    "baseUrl": "https://mndongdang.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 83,
+    "name": "MN Thụy Hùng",
+    "domain": "mnthuyhungcl",
+    "baseUrl": "https://mnthuyhungcl.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 84,
+    "name": "Phân hiệu 1 Trường Mầm non Cao Lộc",
+    "domain": "mncaolocph1",
+    "baseUrl": "https://mncaolocph1.langson.edu.vn",
+    "cmt": "_Không đăng nhập được edtech"
+  },
+  {
+    "stt": 85,
+    "name": "Trường Mầm non Công Sơn",
+    "domain": "mncongson",
+    "baseUrl": "https://mncongson.langson.edu.vn",
+    "cmt": "_ TIn  tức sự kiện 404\nhiển thị edtech"
+  },
+  {
+    "stt": 86,
+    "name": "Trường Mầm non Hoà Cư",
+    "domain": "mnhoacu",
+    "baseUrl": "https://mnhoacu.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 87,
+    "name": "Trường MN Cao Lâu",
+    "domain": "mncaolau",
+    "baseUrl": "https://mncaolau.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 88,
+    "name": "Trường Mầm non Xuất Lễ",
+    "domain": "mnxuatle",
+    "baseUrl": "https://mnxuatle.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 89,
+    "name": "Trường MN Ba Sơn",
+    "domain": "mnbason",
+    "baseUrl": "https://mnbason.langson.edu.vn",
+    "cmt": "_ Hỏi đáp lỗi 500\nhiển thị edtech"
+  },
+  {
+    "stt": 90,
+    "name": "Trường mầm non Hoa Hướng Dương",
+    "domain": "mnhoahuongduong",
+    "baseUrl": "https://mnhoahuongduong.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 91,
+    "name": "Trường mầm non Hoa Hồng",
+    "domain": "mnhoahongtt",
+    "baseUrl": "https://mnhoahongtt.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 92,
+    "name": "Nhóm trẻ Ánh Dương",
+    "domain": "nhomtreanhduong",
+    "baseUrl": "https://nhomtreanhduong.langson.edu.vn/",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 93,
+    "name": "Nhóm trẻ Hoa Mai",
+    "domain": "nhomtrehoamai",
+    "baseUrl": "https://nhomtrehoamai.langson.edu.vn/",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 94,
+    "name": "Trường MN Hoa Sữa",
+    "domain": "mnhoasua",
+    "baseUrl": "https://mnhoasua.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 95,
+    "name": "Trường mầm non 8-3",
+    "domain": "mn83",
+    "baseUrl": "https://mn83.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 96,
+    "name": "Trường mầm non 19-5",
+    "domain": "mn195",
+    "baseUrl": "https://mn195.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 97,
+    "name": "Trường mầm non Quảng Lạc",
+    "domain": "mnquanglac",
+    "baseUrl": "https://mnquanglac.langson.edu.vn",
+    "cmt": "hiển thị edtech"
+  },
+  {
+    "stt": 98,
+    "name": "Trường Mầm non 17-10",
+    "domain": "mn1710",
+    "baseUrl": "https://mn1710.langson.edu.vn",
+    "cmt": "_ Hiển thị edtech\n- Đội ngũ giáo viên 404\n_ Không hiển thị đơn vị"
+  },
+  {
+    "stt": 99,
+    "name": "Trường Mầm non Cao Lộc",
+    "domain": "mncaoloc",
+    "baseUrl": "https://mncaoloc.langson.edu.vn",
+    "cmt": "_Hiển thị edtech\n_ Đội ngũ giáo viên 404"
+  },
+  {
+    "stt": 100,
+    "name": "Trường Mầm non Hoa Đào",
+    "domain": "mnhoadao",
+    "baseUrl": "https://mnhoadao.langson.edu.vn",
+    "cmt": "_Hiển thị edtech"
+  },
+  {
+    "stt": 101,
+    "name": "Trường Mầm non Hợp Thành",
+    "domain": "mnhopthanh",
+    "baseUrl": "https://mnhopthanh.langson.edu.vn",
+    "cmt": "hiển thị edtech\n_Đội ngũ giáo viên 404"
+  },
+  {
+    "stt": 102,
+    "name": "Trường Mầm non Gia Cát",
+    "domain": "mngiacat",
+    "baseUrl": "https://mngiacat.langson.edu.vn",
+    "cmt": "hiển thị edtech\n_Đội ngũ giáo viên 404"
+  },
+  {
+    "stt": 103,
+    "name": "Trường Mầm non Tân Liên",
+    "domain": "mntanlien",
+    "baseUrl": "https://mntanlien.langson.edu.vn",
+    "cmt": "hiển thị edtech\n_Đỗi ngũ giáo viên 404"
+  },
+  {
+    "stt": 104,
+    "name": "Trường Mầm non 2-9",
+    "domain": "mn29",
+    "baseUrl": "https://mn29.langson.edu.vn",
+    "cmt": "hiển thị edtech\n_Đội ngũ giáo viên 404"
+  },
+  {
+    "stt": 105,
+    "name": "Trường Mầm non Liên Cơ",
+    "domain": "mnlienco",
+    "baseUrl": "https://mnlienco.langson.edu.vn",
+    "cmt": "hiển thị edtech\n_Đội ngũ giáo viên 404"
+  }
+]

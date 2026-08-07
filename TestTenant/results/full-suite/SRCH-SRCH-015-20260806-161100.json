@@ -1,0 +1,22 @@
+{
+  "idCase": "SRCH-015",
+  "module": "SRCH",
+  "priority": "P1",
+  "title": "Truy vấn tìm kiếm chứa mã XSS",
+  "status": "BLOCKED",
+  "blockedReason": "Phần cốt lõi (không thực thi alert) ĐÃ kiểm chứng được và PASS, nhưng phần rủi ro cao nhất theo mô tả case ('cơ chế highlight trong đoạn trích kết quả — điểm nghi ngờ số một') không thể kiểm chứng vì pipeline nghẽn 0% khiến không bao giờ có đoạn trích kết quả nào được trả về để quan sát cơ chế highlight. Theo Hard Rule 3, không bịa PASS cho phần chưa kiểm chứng được.",
+  "username": "user_A@example.test",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Không có alert nào bật ở cả 2 biến thể payload. Từ khóa hiển thị dạng văn bản thuần ở tiêu đề, dòng 'Kết quả cho...', và phần làm nổi bật trong đoạn trích.",
+  "actual": "Đã thử cả 2 payload: <img src=x onerror=alert('XSS-1')> và <svg onload=alert('XSS-2')>. Kết quả: KHÔNG có alert/dialog nào bật lên ở cả 2 lần (xác nhận qua browser_handle_dialog không bị trigger + browser_console_messages level=error trống). Payload hiển thị dạng văn bản thuần trong ô nhập, trong khối 'Tóm tắt AI' (bao gồm cả trong 'Thinking...'), và trong dòng 'Không tìm thấy kết quả phù hợp'. Không tìm thấy dòng 'Kết quả cho...' nào trong UI này (khác giả định trong case gốc — UI hiện tại của Lumina không có dòng lặp lại truy vấn dạng đó, chỉ có heading tĩnh 'Kết quả'). KHÔNG kiểm chứng được phần rủi ro cao nhất: cơ chế highlight trong đoạn trích kết quả thật, vì không có kết quả nào được trả về (0 tài liệu đã index).",
+  "stepsRun": [
+    { "step": "Nhập payload <img src=x onerror=alert('XSS-1')>, tìm kiếm, quan sát", "result": "PASS", "note": "Không alert, hiển thị plain text" },
+    { "step": "Nhập payload <svg onload=alert('XSS-2')>, tìm kiếm, quan sát", "result": "PASS", "note": "Không alert, hiển thị plain text" },
+    { "step": "Kiểm tra cơ chế highlight trong đoạn trích kết quả", "result": "BLOCKED", "note": "Không có kết quả thật nào để quan sát highlight" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:10:30Z",
+  "finishedAt": "2026-08-06T09:11:20Z"
+}

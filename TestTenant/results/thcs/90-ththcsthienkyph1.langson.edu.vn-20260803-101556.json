@@ -1,0 +1,23 @@
+{
+  "stt": 90,
+  "baseUrl": "https://ththcsthienkyph1.langson.edu.vn/",
+  "etestUrl": "https://ththcsthienkyph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "THCS",
+  "detectedTheme": "thcs-body thcs-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-03T10:12:51",
+  "finishedAt": "2026-08-03T10:15:56",
+  "status": "FAIL",
+  "failedSteps": ["05_user_menu_check"],
+  "adminMenuItems": [],
+  "steps": [
+    { "id": "01_crawl_public_menu", "name": "Crawl menu cong khai", "status": "PASS", "durationMs": 0, "url": "https://ththcsthienkyph1.langson.edu.vn/", "message": "65/65 unique internal link checked, tat ca PASS 200.", "checkedLinks": [], "externalLinks": [], "truncated": false, "note": "9 link trong widget Chuyen muc (footer) loai theo KNOWN ISSUE." },
+    { "id": "02_login", "name": "Login SSO", "status": "PASS", "durationMs": 0, "url": "https://ththcsthienkyph1.langson.edu.vn/", "message": "Login thanh cong sau khi xoa site-data auth.qchub.vn. Ve dung trang chu, user-trigger hien 'quantri'." },
+    { "id": "03_admin_menu_check", "name": "Mo trang quan tri, check du menu + Ngan hang cau hoi", "status": "PASS", "durationMs": 0, "url": "https://ththcsthienkyph1.langson.edu.vn/Admin", "message": "Du toan bo baseline, khong thieu, khong co muc cam 'Don vi'. Ngan hang cau hoi truy cap duoc.", "missingMenuItems": [], "extraMenuItems": ["Danh sach binh luan (0)", "Han che / chan email (0)", "Nguoi nhan", "Mau tin", "Chien dich", "Dia chi Mail"], "forbiddenItemsFound": [], "nganHangCauHoiAccess": "PASS", "adminMenuItemsFull": [] },
+    { "id": "04_admin_tintuc_create", "name": "Admin TinTuc Create", "status": "PASS", "durationMs": 0, "url": "https://ththcsthienkyph1.langson.edu.vn/Admin/EducationTrainingPortal/TinTuc/Create", "message": "Title 'Them tin tuc', nut 'Tao tin', 3 field deu hien thi day du." },
+    { "id": "05_user_menu_check", "name": "Check toan bo user menu", "status": "FAIL", "durationMs": 0, "url": "https://ththcsthienkyph1.langson.edu.vn/ChangePassword", "message": "FAIL theo dung assertion goc: 'Doi mat khau' KHONG redirect sang auth.qchub.vn/Account/Manage, o lai {BASE}/ChangePassword va nhung iframe (src=https://auth.qchub.vn/ththcs_thienkyph1/iframe/change-password...).", "userMenuItemsFull": [ { "text": "Doi mat khau", "tag": "A", "href": "/ChangePassword" }, { "text": "Trang quan tri", "tag": "A", "href": "/Admin" }, { "text": "Dang xuat", "tag": "FORM", "action": "/Portal/Sso/LogOff" } ] },
+    { "id": "06_theme_check", "name": "Xac dinh theme", "status": "PASS", "durationMs": 0, "url": "https://ththcsthienkyph1.langson.edu.vn/", "message": "body class = 'thcs-body thcs-body--home', khop CAP_HOC=THCS." },
+    { "id": "07_etest_exams", "name": "Etest exams", "status": "PASS", "durationMs": 0, "url": "https://ththcsthienkyph1-etest.langson.edu.vn/admin/exams", "message": "Title/text/table/search/button/username deu hien thi day du." }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "id": "BLR-18",
+  "file": "BLR-18.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "BANGDIEM",
+  "format": "jpeg",
+  "difficulty": 5,
+  "seed": 1078,
+  "bytes": 22417,
+  "render": {
+    "deviceScaleFactor": 1.17,
+    "jpegQuality": 41,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 3.24,
+      "contrast": 0.41,
+      "brightness": 1.2,
+      "noise": 0.38,
+      "noiseFreq": 0.59,
+      "bleed": 0.17,
+      "rotate": 1.97,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU\nLạng Sơn, ngày 26 tháng 07 năm 2024\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 7B1 — Học kỳ I, năm học 2024-2025\nBảng điểm lớp 7B1\nSTT Họ và tên Địa lí Âm nhạc Vật lí Hoá học Giáo dục công dân Tiếng Anh ĐTB Học lực Hạnh kiểm\n1 Hoàng Thị Ngữ 5,7 8,4 7,1 8,3 6,0 7,4 7,1 Chưa đạt Tốt\n2 Hoàng Văn Cường 7,0 6,4 7,3 10,0 4,5 7,7 7,2 Chưa đạt Đạt\n3 Trần Thị Tửu 4,6 5,5 5,8 4,6 7,9 8,1 6,1 Chưa đạt Khá\n4 Phùng Văn Ổn 8,3 8,1 6,8 7,6 9,6 5,6 7,7 Chưa đạt Khá\n5 Đinh Công Tráng 6,8 5,2 4,7 9,1 6,5 7,9 6,7 Khá Đạt\n6 Nguyễn Hữu Ước 5,6 7,3 5,0 8,6 6,4 5,9 6,5 Đạt Cần cố gắng\n7 Nguyễn Thị Tường Vi 5,8 5,8 4,0 7,2 5,0 8,3 6,0 Chưa đạt Tốt\n8 Lý Thị Kim Oanh 6,2 8,2 9,6 7,2 9,4 7,1 8,0 Đạt Khá\n9 Mai Thị Lựu 6,7 8,5 4,8 7,2 7,4 8,6 7,2 Đạt Đạt\n10 Bùi Thị Hường 10,0 9,5 8,1 7,4 8,8 4,7 8,1 Chưa đạt Cần cố gắng\n11 Đàm Thị Ngọc Tú 7,4 9,6 7,2 6,8 4,6 6,9 7,1 Tốt Tốt\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nChu Thị Nữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THCS NGUYỄN ĐÌNH CHIỂU",
+      "Lạng Sơn, ngày 26 tháng 07 năm 2024",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 7B1 — Học kỳ I, năm học 2024-2025",
+      "Bảng điểm lớp 7B1",
+      "STT Họ và tên Địa lí Âm nhạc Vật lí Hoá học Giáo dục công dân Tiếng Anh ĐTB Học lực Hạnh kiểm",
+      "1 Hoàng Thị Ngữ 5,7 8,4 7,1 8,3 6,0 7,4 7,1 Chưa đạt Tốt",
+      "2 Hoàng Văn Cường 7,0 6,4 7,3 10,0 4,5 7,7 7,2 Chưa đạt Đạt",
+      "3 Trần Thị Tửu 4,6 5,5 5,8 4,6 7,9 8,1 6,1 Chưa đạt Khá",
+      "4 Phùng Văn Ổn 8,3 8,1 6,8 7,6 9,6 5,6 7,7 Chưa đạt Khá",
+      "5 Đinh Công Tráng 6,8 5,2 4,7 9,1 6,5 7,9 6,7 Khá Đạt",
+      "6 Nguyễn Hữu Ước 5,6 7,3 5,0 8,6 6,4 5,9 6,5 Đạt Cần cố gắng",
+      "7 Nguyễn Thị Tường Vi 5,8 5,8 4,0 7,2 5,0 8,3 6,0 Chưa đạt Tốt",
+      "8 Lý Thị Kim Oanh 6,2 8,2 9,6 7,2 9,4 7,1 8,0 Đạt Khá",
+      "9 Mai Thị Lựu 6,7 8,5 4,8 7,2 7,4 8,6 7,2 Đạt Đạt",
+      "10 Bùi Thị Hường 10,0 9,5 8,1 7,4 8,8 4,7 8,1 Chưa đạt Cần cố gắng",
+      "11 Đàm Thị Ngọc Tú 7,4 9,6 7,2 6,8 4,6 6,9 7,1 Tốt Tốt",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Chu Thị Nữ"
+    ],
+    "charCount": 1039,
+    "wordCount": 248,
+    "table": {
+      "caption": "Bảng điểm lớp 7B1",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Địa lí",
+        "Âm nhạc",
+        "Vật lí",
+        "Hoá học",
+        "Giáo dục công dân",
+        "Tiếng Anh",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Hoàng Thị Ngữ",
+          "5,7",
+          "8,4",
+          "7,1",
+          "8,3",
+          "6,0",
+          "7,4",
+          "7,1",
+          "Chưa đạt",
+          "Tốt"
+        ],
+        [
+          "2",
+          "Hoàng Văn Cường",
+          "7,0",
+          "6,4",
+          "7,3",
+          "10,0",
+          "4,5",
+          "7,7",
+          "7,2",
+          "Chưa đạt",
+          "Đạt"
+        ],
+        [
+          "3",
+          "Trần Thị Tửu",
+          "4,6",
+          "5,5",
+          "5,8",
+          "4,6",
+          "7,9",
+          "8,1",
+          "6,1",
+          "Chưa đạt",
+          "Khá"
+        ],
+        [
+          "4",
+          "Phùng Văn Ổn",
+          "8,3",
+          "8,1",
+          "6,8",
+          "7,6",
+          "9,6",
+          "5,6",
+          "7,7",
+          "Chưa đạt",
+          "Khá"
+        ],
+        [
+          "5",
+          "Đinh Công Tráng",
+          "6,8",
+          "5,2",
+          "4,7",
+          "9,1",
+          "6,5",
+          "7,9",
+          "6,7",
+          "Khá",
+          "Đạt"
+        ],
+        [
+          "6",
+          "Nguyễn Hữu Ước",
+          "5,6",
+          "7,3",
+          "5,0",
+          "8,6",
+          "6,4",
+          "5,9",
+          "6,5",
+          "Đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "7",
+          "Nguyễn Thị Tường Vi",
+          "5,8",
+          "5,8",
+          "4,0",
+          "7,2",
+          "5,0",
+          "8,3",
+          "6,0",
+          "Chưa đạt",
+          "Tốt"
+        ],
+        [
+          "8",
+          "Lý Thị Kim Oanh",
+          "6,2",
+          "8,2",
+          "9,6",
+          "7,2",
+          "9,4",
+          "7,1",
+          "8,0",
+          "Đạt",
+          "Khá"
+        ],
+        [
+          "9",
+          "Mai Thị Lựu",
+          "6,7",
+          "8,5",
+          "4,8",
+          "7,2",
+          "7,4",
+          "8,6",
+          "7,2",
+          "Đạt",
+          "Đạt"
+        ],
+        [
+          "10",
+          "Bùi Thị Hường",
+          "10,0",
+          "9,5",
+          "8,1",
+          "7,4",
+          "8,8",
+          "4,7",
+          "8,1",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "11",
+          "Đàm Thị Ngọc Tú",
+          "7,4",
+          "9,6",
+          "7,2",
+          "6,8",
+          "4,6",
+          "6,9",
+          "7,1",
+          "Tốt",
+          "Tốt"
+        ]
+      ],
+      "cellCount": 132
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Chu Thị Nữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Lạng Sơn, ngày 26 tháng 07 năm 2024"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5,7"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,4"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7,1"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,0"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7,4"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "7,0"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,4"
+      }
+    ]
+  }
+}

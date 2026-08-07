@@ -1,0 +1,77 @@
+{
+  "id": "HWR-02",
+  "file": "HWR-02.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "BIENBAN",
+  "format": "png",
+  "difficulty": 2,
+  "seed": 1082,
+  "bytes": 924751,
+  "render": {
+    "deviceScaleFactor": 2.73,
+    "jpegQuality": null,
+    "font": "Segoe Print",
+    "handwriting": true,
+    "jitter": 0.32,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": null
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nSố: 46/BB-HĐ\nBắc Sơn, ngày 15 tháng 02 năm 2025\nBIÊN BẢN HỌP\nXét duyệt danh sách học sinh được miễn giảm học phí theo Nghị định 81/2021/NĐ-CP\nHôm nay, vào hồi 11 giờ 30 phút, ngày 15 tháng 02 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Triệu Văn Ngữ\nThư ký: Tạ Thị Ửng\nThành viên: Vũ Thị Ngọc Ánh\nThành viên: Hoàng Thị Ngữ\nII. Nội dung cuộc họp\nĐồng chí Triệu Văn Ngữ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 6 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 35/41 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 17 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nTHƯ KÝ\nTạ Thị Ửng\nCHỦ TRÌ\nTriệu Văn Ngữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM",
+      "Số: 46/BB-HĐ",
+      "Bắc Sơn, ngày 15 tháng 02 năm 2025",
+      "BIÊN BẢN HỌP",
+      "Xét duyệt danh sách học sinh được miễn giảm học phí theo Nghị định 81/2021/NĐ-CP",
+      "Hôm nay, vào hồi 11 giờ 30 phút, ngày 15 tháng 02 năm 2025, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Triệu Văn Ngữ",
+      "Thư ký: Tạ Thị Ửng",
+      "Thành viên: Vũ Thị Ngọc Ánh",
+      "Thành viên: Hoàng Thị Ngữ",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Triệu Văn Ngữ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 6 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 35/41 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 17 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)",
+      "THƯ KÝ",
+      "Tạ Thị Ửng",
+      "CHỦ TRÌ",
+      "Triệu Văn Ngữ"
+    ],
+    "charCount": 1057,
+    "wordCount": 231,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "46/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Tạ Thị Ửng"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Triệu Văn Ngữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Bắc Sơn, ngày 15 tháng 02 năm 2025"
+      }
+    ]
+  }
+}

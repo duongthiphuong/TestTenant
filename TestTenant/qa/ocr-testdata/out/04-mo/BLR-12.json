@@ -1,0 +1,86 @@
+{
+  "id": "BLR-12",
+  "file": "BLR-12.jpg",
+  "category": "BLR",
+  "categoryLabel": "Văn bản mờ",
+  "docType": "BIENBAN",
+  "format": "jpeg",
+  "difficulty": 3,
+  "seed": 1072,
+  "bytes": 37590,
+  "render": {
+    "deviceScaleFactor": 1.67,
+    "jpegQuality": 57,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 2.17,
+      "contrast": 0.62,
+      "brightness": 1.13,
+      "noise": 0.24,
+      "noiseFreq": 0.7,
+      "bleed": 0.02,
+      "rotate": 1.27,
+      "grayscale": 1
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT CHUYÊN CHU VĂN AN\nSố: 48/BB-HĐ\nCao Lộc, ngày 04 tháng 02 năm 2026\nBIÊN BẢN HỌP\nĐánh giá kết quả thực hiện nhiệm vụ năm học và triển khai phương hướng học kỳ tiếp theo\nHôm nay, vào hồi 12 giờ 30 phút, ngày 04 tháng 02 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Triệu Văn Ngữ\nThư ký: Lương Thị Ửng\nThành viên: Mai Thị Lựu\nThành viên: Lê Thị Ngữ\nII. Nội dung cuộc họp\nĐồng chí Triệu Văn Ngữ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 9 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 25/41 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 16 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nTHƯ KÝ\nLương Thị Ửng\nCHỦ TRÌ\nTriệu Văn Ngữ",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT CHUYÊN CHU VĂN AN",
+      "Số: 48/BB-HĐ",
+      "Cao Lộc, ngày 04 tháng 02 năm 2026",
+      "BIÊN BẢN HỌP",
+      "Đánh giá kết quả thực hiện nhiệm vụ năm học và triển khai phương hướng học kỳ tiếp theo",
+      "Hôm nay, vào hồi 12 giờ 30 phút, ngày 04 tháng 02 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Triệu Văn Ngữ",
+      "Thư ký: Lương Thị Ửng",
+      "Thành viên: Mai Thị Lựu",
+      "Thành viên: Lê Thị Ngữ",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Triệu Văn Ngữ thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 9 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 25/41 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 16 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)",
+      "THƯ KÝ",
+      "Lương Thị Ửng",
+      "CHỦ TRÌ",
+      "Triệu Văn Ngữ"
+    ],
+    "charCount": 1056,
+    "wordCount": 230,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "48/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Lương Thị Ửng"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Triệu Văn Ngữ"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Cao Lộc, ngày 04 tháng 02 năm 2026"
+      }
+    ]
+  }
+}

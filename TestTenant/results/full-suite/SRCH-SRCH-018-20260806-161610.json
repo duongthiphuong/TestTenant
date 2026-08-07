@@ -1,0 +1,18 @@
+{
+  "idCase": "SRCH-018",
+  "module": "SRCH",
+  "priority": "P2",
+  "title": "Phân trang / tải thêm khi có nhiều kết quả",
+  "status": "BLOCKED",
+  "blockedReason": "Pipeline nghẽn 0% — không có tài liệu Sẵn sàng nào, không thể tạo ra đủ số lượng kết quả để kiểm tra phân trang. Ngoài ra QA-AUTOTEST-SHARED chỉ có 3-4 tài liệu nguồn (không phải 'bộ dữ liệu lớn' như tiền điều kiện case yêu cầu), nên kể cả khi pipeline phục hồi cũng khó tạo đủ khối lượng kết quả vượt 1 trang mà không phá quy tắc Hard Rule 6 (không tạo dữ liệu ngoài phạm vi cần thiết).",
+  "username": "user_A@example.test",
+  "testData": "QA-AUTOTEST-SRCH-SHARED",
+  "expected": "Tải thêm/phân trang mượt, không trùng lặp, không nhảy cóc kết quả ở ranh giới trang.",
+  "actual": "Không thể kiểm chứng — không có kết quả nào được trả về để có phân trang.",
+  "stepsRun": [],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:16:55Z",
+  "finishedAt": "2026-08-06T09:16:55Z"
+}

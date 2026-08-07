@@ -1,0 +1,276 @@
+{
+  "id": "TBL-13",
+  "file": "TBL-13.png",
+  "category": "TBL",
+  "categoryLabel": "Văn bản dạng bảng",
+  "docType": "BANGDIEM",
+  "format": "png",
+  "difficulty": 4,
+  "seed": 1033,
+  "bytes": 491316,
+  "render": {
+    "deviceScaleFactor": 2.12,
+    "jpegQuality": null,
+    "font": "Times New Roman",
+    "handwriting": false,
+    "jitter": 0,
+    "columns": 1,
+    "tableStyle": "borderless",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.44,
+      "contrast": 0.89,
+      "rotate": -0.57
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nHữu Lũng, ngày 21 tháng 10 năm 2026\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 7B2 — Học kỳ I, năm học 2026-2027\nBảng điểm lớp 7B2\nSTT Họ và tên Toán học Âm nhạc Vật lí Tin học Hoá học Tiếng Anh ĐTB Học lực Hạnh kiểm\n1 Hà Thị Tuyết Nhung 4,4 10,0 6,2 8,4 6,3 6,1 6,9 Khá Khá\n2 Đặng Quốc Tuấn 5,2 5,7 7,9 8,0 6,9 5,0 6,5 Đạt Đạt\n3 Trần Đức Hữu 9,0 8,7 5,8 4,6 9,8 5,5 7,2 Khá Cần cố gắng\n4 Đỗ Minh Khôi 7,7 6,3 5,0 5,2 5,2 8,4 6,3 Khá Cần cố gắng\n5 Phan Đình Trứ 8,1 9,0 6,2 8,6 7,9 6,0 7,6 Chưa đạt Cần cố gắng\n6 Phạm Thị Mỹ Duyên 4,2 5,5 5,0 7,3 7,5 5,0 5,8 Đạt Khá\n7 Lê Thị Ngữ 8,9 8,3 7,8 7,4 7,0 5,5 7,5 Chưa đạt Khá\n8 Trịnh Xuân Nghĩa 6,7 9,9 9,3 5,0 5,8 8,1 7,5 Khá Khá\n9 Nguyễn Thị Phượng 4,7 8,6 9,3 5,0 8,4 5,3 6,9 Chưa đạt Khá\n10 Triệu Văn Ngữ 7,0 6,2 4,5 7,6 7,0 4,5 6,1 Đạt Tốt\n11 Nguyễn Thị Tường Vi 4,0 5,1 9,1 8,3 7,5 6,5 6,8 Tốt Cần cố gắng\n12 Đinh Công Tráng 6,6 7,8 6,5 8,6 8,1 8,8 7,7 Đạt Đạt\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nBùi Thị Hường",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG TIỂU HỌC LỘC BÌNH",
+      "Hữu Lũng, ngày 21 tháng 10 năm 2026",
+      "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP",
+      "Lớp 7B2 — Học kỳ I, năm học 2026-2027",
+      "Bảng điểm lớp 7B2",
+      "STT Họ và tên Toán học Âm nhạc Vật lí Tin học Hoá học Tiếng Anh ĐTB Học lực Hạnh kiểm",
+      "1 Hà Thị Tuyết Nhung 4,4 10,0 6,2 8,4 6,3 6,1 6,9 Khá Khá",
+      "2 Đặng Quốc Tuấn 5,2 5,7 7,9 8,0 6,9 5,0 6,5 Đạt Đạt",
+      "3 Trần Đức Hữu 9,0 8,7 5,8 4,6 9,8 5,5 7,2 Khá Cần cố gắng",
+      "4 Đỗ Minh Khôi 7,7 6,3 5,0 5,2 5,2 8,4 6,3 Khá Cần cố gắng",
+      "5 Phan Đình Trứ 8,1 9,0 6,2 8,6 7,9 6,0 7,6 Chưa đạt Cần cố gắng",
+      "6 Phạm Thị Mỹ Duyên 4,2 5,5 5,0 7,3 7,5 5,0 5,8 Đạt Khá",
+      "7 Lê Thị Ngữ 8,9 8,3 7,8 7,4 7,0 5,5 7,5 Chưa đạt Khá",
+      "8 Trịnh Xuân Nghĩa 6,7 9,9 9,3 5,0 5,8 8,1 7,5 Khá Khá",
+      "9 Nguyễn Thị Phượng 4,7 8,6 9,3 5,0 8,4 5,3 6,9 Chưa đạt Khá",
+      "10 Triệu Văn Ngữ 7,0 6,2 4,5 7,6 7,0 4,5 6,1 Đạt Tốt",
+      "11 Nguyễn Thị Tường Vi 4,0 5,1 9,1 8,3 7,5 6,5 6,8 Tốt Cần cố gắng",
+      "12 Đinh Công Tráng 6,6 7,8 6,5 8,6 8,1 8,8 7,7 Đạt Đạt",
+      "Ghi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.",
+      "GIÁO VIÊN CHỦ NHIỆM",
+      "Bùi Thị Hường"
+    ],
+    "charCount": 1091,
+    "wordCount": 260,
+    "table": {
+      "caption": "Bảng điểm lớp 7B2",
+      "headers": [
+        "STT",
+        "Họ và tên",
+        "Toán học",
+        "Âm nhạc",
+        "Vật lí",
+        "Tin học",
+        "Hoá học",
+        "Tiếng Anh",
+        "ĐTB",
+        "Học lực",
+        "Hạnh kiểm"
+      ],
+      "rows": [
+        [
+          "1",
+          "Hà Thị Tuyết Nhung",
+          "4,4",
+          "10,0",
+          "6,2",
+          "8,4",
+          "6,3",
+          "6,1",
+          "6,9",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "2",
+          "Đặng Quốc Tuấn",
+          "5,2",
+          "5,7",
+          "7,9",
+          "8,0",
+          "6,9",
+          "5,0",
+          "6,5",
+          "Đạt",
+          "Đạt"
+        ],
+        [
+          "3",
+          "Trần Đức Hữu",
+          "9,0",
+          "8,7",
+          "5,8",
+          "4,6",
+          "9,8",
+          "5,5",
+          "7,2",
+          "Khá",
+          "Cần cố gắng"
+        ],
+        [
+          "4",
+          "Đỗ Minh Khôi",
+          "7,7",
+          "6,3",
+          "5,0",
+          "5,2",
+          "5,2",
+          "8,4",
+          "6,3",
+          "Khá",
+          "Cần cố gắng"
+        ],
+        [
+          "5",
+          "Phan Đình Trứ",
+          "8,1",
+          "9,0",
+          "6,2",
+          "8,6",
+          "7,9",
+          "6,0",
+          "7,6",
+          "Chưa đạt",
+          "Cần cố gắng"
+        ],
+        [
+          "6",
+          "Phạm Thị Mỹ Duyên",
+          "4,2",
+          "5,5",
+          "5,0",
+          "7,3",
+          "7,5",
+          "5,0",
+          "5,8",
+          "Đạt",
+          "Khá"
+        ],
+        [
+          "7",
+          "Lê Thị Ngữ",
+          "8,9",
+          "8,3",
+          "7,8",
+          "7,4",
+          "7,0",
+          "5,5",
+          "7,5",
+          "Chưa đạt",
+          "Khá"
+        ],
+        [
+          "8",
+          "Trịnh Xuân Nghĩa",
+          "6,7",
+          "9,9",
+          "9,3",
+          "5,0",
+          "5,8",
+          "8,1",
+          "7,5",
+          "Khá",
+          "Khá"
+        ],
+        [
+          "9",
+          "Nguyễn Thị Phượng",
+          "4,7",
+          "8,6",
+          "9,3",
+          "5,0",
+          "8,4",
+          "5,3",
+          "6,9",
+          "Chưa đạt",
+          "Khá"
+        ],
+        [
+          "10",
+          "Triệu Văn Ngữ",
+          "7,0",
+          "6,2",
+          "4,5",
+          "7,6",
+          "7,0",
+          "4,5",
+          "6,1",
+          "Đạt",
+          "Tốt"
+        ],
+        [
+          "11",
+          "Nguyễn Thị Tường Vi",
+          "4,0",
+          "5,1",
+          "9,1",
+          "8,3",
+          "7,5",
+          "6,5",
+          "6,8",
+          "Tốt",
+          "Cần cố gắng"
+        ],
+        [
+          "12",
+          "Đinh Công Tráng",
+          "6,6",
+          "7,8",
+          "6,5",
+          "8,6",
+          "8,1",
+          "8,8",
+          "7,7",
+          "Đạt",
+          "Đạt"
+        ]
+      ],
+      "cellCount": 143
+    },
+    "keyFacts": [
+      {
+        "label": "Tên loại văn bản",
+        "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+      },
+      {
+        "label": "Người ký",
+        "value": "Bùi Thị Hường"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 21 tháng 10 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "4,4"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "10,0"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,2"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "8,4"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,3"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,1"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "6,9"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "5,2"
+      }
+    ]
+  }
+}

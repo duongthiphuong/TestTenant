@@ -1,0 +1,21 @@
+{
+  "stt": 12,
+  "name": "Trường Mầm non Quốc Khánh",
+  "domain": "mnquockhanh",
+  "baseUrl": "https://mnquockhanh.langson.edu.vn",
+  "originalCmt": "1. Hiển thị edtech\n2.  Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404",
+  "checkedAt": "2026-08-03T11:40:00+07:00",
+  "bugs": [
+    {
+      "claim": "Hiển thị edtech",
+      "status": "STILL_BUG",
+      "evidence": "Ý nghĩa claim (đã xác nhận lại): theme Mầm non KHÔNG được phép hiển thị nhóm menu thi cử/edtech trong sidebar admin, chỉ dành cho TH/THCS/THPT. Thực tế: sidebar admin {BASE}/Admin VẪN có nhóm menu cha top-level 'Ngân hàng đề thi & câu hỏi' gồm 2 mục con 'Ngân hàng đề thi' và 'Ngân hàng câu hỏi'. Chỉ đọc label qua DOM textContent, không click điều hướng. Sự tồn tại của nhóm menu này trên tenant Mầm non chính là bug — chưa fix."
+    },
+    {
+      "claim": "Click chuyen-muc-nhan-su/doi-ngu-giao-vien lỗi 404",
+      "status": "FIXED",
+      "evidence": "goto {BASE}/chuyen-muc-nhan-su/doi-ngu-giao-vien tải bình thường, breadcrumb 'Trang chủ › Nhân sự › Đội ngũ giáo viên', nội dung empty-state hợp lệ 'Chưa có hồ sơ nhân sự.', không có text lỗi 404/500."
+    }
+  ],
+  "overallStatus": "PARTIALLY_FIXED"
+}

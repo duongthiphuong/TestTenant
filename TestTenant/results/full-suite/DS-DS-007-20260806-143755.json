@@ -1,0 +1,23 @@
+{
+  "idCase": "DS-007",
+  "module": "DS",
+  "priority": "P1",
+  "title": "Tạo bộ dữ liệu trùng tên với bộ đã có",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "'QA-AUTOTEST-DS007' (trùng chính xác) và 'qa-autotest-ds007' (trùng khác hoa/thường)",
+  "expected": "Theo Q4 đã chốt: hệ thống BẮT trùng tên (không cho tạo trùng), với thông báo cụ thể. Không báo lỗi kỹ thuật thô.",
+  "actual": "Server ĐÚNG chức năng chặn trùng tên ở cả 2 trường hợp (trùng chính xác VÀ trùng khác hoa/thường): POST /api/v1/datasets trả {code:102, message:'Duplicated dataset name.'} cho cả hai lần thử. TUY NHIÊN giao diện KHÔNG hiển thị BẤT KỲ thông báo nào cho người dùng ở cả 2 lần — dialog chỉ đứng im, không có toast, không có text lỗi dưới ô tên. Đây là FAIL vì vi phạm trực tiếp phần 'với thông báo cụ thể' trong Kỳ vọng — người dùng không có cách nào biết vì sao thao tác không thành công. Đã dọn dẹp: xóa QA-AUTOTEST-DS007 sau khi test.",
+  "stepsRun": [
+    { "step": "1) Tạo bộ dữ liệu mới", "result": "PASS", "note": "QA-AUTOTEST-DS007 tạo thành công lần đầu" },
+    { "step": "2) Nhập chính xác tên đã tồn tại", "result": "PASS", "note": "Server chặn đúng (code 102)" },
+    { "step": "3) Bấm 'Lưu'", "result": "FAIL", "note": "Không có thông báo lỗi nào hiển thị cho người dùng" },
+    { "step": "4) Thử lại với tên khác hoa/thường", "result": "FAIL", "note": "Server cũng chặn đúng nhưng UI vẫn im lặng không báo gì" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T14:36:01",
+  "finishedAt": "2026-08-06T14:37:55"
+}

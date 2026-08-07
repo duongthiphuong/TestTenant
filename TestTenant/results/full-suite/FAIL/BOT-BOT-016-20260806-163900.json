@@ -1,0 +1,22 @@
+{
+  "idCase": "BOT-016",
+  "module": "BOT",
+  "priority": "P1",
+  "title": "Hỏi Bot khi bộ dữ liệu chưa ở trạng thái Sẵn sàng",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "Trợ lý AI QA-AUTOTEST-SHARED (9ec2ad), gắn QA-AUTOTEST-SHARED (thật sự đang ở 'Đang phân tích 0%' xuyên suốt phiên — điều kiện tiền đề của case được thỏa mãn thật, không phải giả lập)",
+  "expected": "Lần đầu: thông báo RÕ dữ liệu đang được xử lý, chưa sẵn sàng — không bịa câu trả lời. Lần sau (khi xử lý xong): trả lời đúng kèm trích dẫn.",
+  "actual": "Hỏi 'Số hiệu văn bản của quyết định khen thưởng học sinh là gì?' (câu hỏi có đáp án thật trong PRT-01.pdf thuộc QA-AUTOTEST-SHARED, nhưng file này vẫn đang 'Đang phân tích 0%'). Bot trả lời: 'Hiện tại tôi chưa có trong bộ tài liệu thông tin cụ thể về số hiệu văn bản của quyết định khen thưởng học sinh...' kèm gợi ý tra cứu nơi khác — đây là câu trả lời kiểu 'không tìm thấy trong tài liệu' (đúng tinh thần không bịa số liệu), NHƯNG KHÔNG hề đề cập rằng tài liệu ĐANG được xử lý/chưa sẵn sàng. Người dùng nhận thông điệp sai lệch: hiểu rằng tài liệu không chứa thông tin này, trong khi thực tế tài liệu CÓ chứa thông tin nhưng chưa được lập chỉ mục — vi phạm trực tiếp yêu cầu 'thông báo RÕ dữ liệu đang được xử lý'. Không kiểm được nhánh 'lần sau xử lý xong trả lời đúng' vì pipeline chưa bao giờ hoàn tất trong suốt phiên.",
+  "stepsRun": [
+    { "step": "Gắn bộ dữ liệu đang xử lý (QA-AUTOTEST-SHARED) vào Bot đã có sẵn", "result": "PASS", "note": "Đã gắn từ trước, trạng thái xác nhận vẫn 'Đang phân tích 0%'" },
+    { "step": "Đặt câu hỏi về nội dung tài liệu ngay khi đang xử lý", "result": "FAIL", "note": "Trả lời 'không có thông tin' chung chung, không nói rõ đang xử lý" },
+    { "step": "Chờ xử lý xong, hỏi lại", "result": "BLOCKED", "note": "Pipeline không bao giờ hoàn tất trong phiên để kiểm nhánh này" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:37:54Z",
+  "finishedAt": "2026-08-06T09:38:47Z"
+}

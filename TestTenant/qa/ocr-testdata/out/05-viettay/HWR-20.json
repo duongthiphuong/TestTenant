@@ -1,0 +1,85 @@
+{
+  "id": "HWR-20",
+  "file": "HWR-20.png",
+  "category": "HWR",
+  "categoryLabel": "Văn bản viết tay",
+  "docType": "BIENBAN",
+  "format": "png",
+  "difficulty": 5,
+  "seed": 1100,
+  "bytes": 580736,
+  "render": {
+    "deviceScaleFactor": 1.5,
+    "jpegQuality": null,
+    "font": "Pristina",
+    "handwriting": true,
+    "jitter": 1.5,
+    "columns": 1,
+    "tableStyle": "default",
+    "multiTierHeader": false,
+    "degrade": {
+      "blur": 0.6,
+      "contrast": 0.85,
+      "rotate": 1.2
+    }
+  },
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT HOÀNG VĂN THỤ\nSố: 49/BB-HĐ\nHữu Lũng, ngày 21 tháng 10 năm 2026\nBIÊN BẢN HỌP\nTriển khai công tác bồi dưỡng thường xuyên cho cán bộ quản lý và giáo viên\nHôm nay, vào hồi 12 giờ 15 phút, ngày 21 tháng 10 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Trần Văn Đức\nThư ký: Chu Văn Lượng\nThành viên: Đàm Thị Ngọc Tú\nThành viên: Vi Văn Thưởng\nII. Nội dung cuộc họp\nĐồng chí Trần Văn Đức thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 8 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 34/41 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 18 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn\nTHƯ KÝ\nChu Văn Lượng\nCHỦ TRÌ\nTrần Văn Đức",
+    "lines": [
+      "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN",
+      "TRƯỜNG THPT HOÀNG VĂN THỤ",
+      "Số: 49/BB-HĐ",
+      "Hữu Lũng, ngày 21 tháng 10 năm 2026",
+      "BIÊN BẢN HỌP",
+      "Triển khai công tác bồi dưỡng thường xuyên cho cán bộ quản lý và giáo viên",
+      "Hôm nay, vào hồi 12 giờ 15 phút, ngày 21 tháng 10 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.",
+      "I. Thành phần tham dự",
+      "Chủ trì: Trần Văn Đức",
+      "Thư ký: Chu Văn Lượng",
+      "Thành viên: Đàm Thị Ngọc Tú",
+      "Thành viên: Vi Văn Thưởng",
+      "II. Nội dung cuộc họp",
+      "Đồng chí Trần Văn Đức thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.",
+      "Hội nghị thảo luận, có 8 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.",
+      "Kết quả biểu quyết: 34/41 thành viên nhất trí, đạt tỉ lệ trên 90%.",
+      "III. Kết luận",
+      "Thống nhất thông qua toàn văn kế hoạch đã trình.",
+      "Giao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.",
+      "Cuộc họp kết thúc vào hồi 18 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.",
+      "Ghi chú: Liên hệ: (0205) 3.812.345 — Email: vanphong@langson.edu.vn",
+      "THƯ KÝ",
+      "Chu Văn Lượng",
+      "CHỦ TRÌ",
+      "Trần Văn Đức"
+    ],
+    "charCount": 1056,
+    "wordCount": 225,
+    "table": null,
+    "keyFacts": [
+      {
+        "label": "Số hiệu văn bản",
+        "value": "49/BB-HĐ"
+      },
+      {
+        "label": "Tên loại văn bản",
+        "value": "BIÊN BẢN HỌP"
+      },
+      {
+        "label": "Người ký (trái)",
+        "value": "Chu Văn Lượng"
+      },
+      {
+        "label": "Người ký (phải)",
+        "value": "Trần Văn Đức"
+      },
+      {
+        "label": "Địa danh và ngày tháng",
+        "value": "Hữu Lũng, ngày 21 tháng 10 năm 2026"
+      },
+      {
+        "label": "Chuỗi số",
+        "value": "3.812.345"
+      }
+    ]
+  }
+}

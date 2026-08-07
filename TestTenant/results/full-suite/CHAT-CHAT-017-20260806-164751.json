@@ -1,0 +1,22 @@
+{
+  "idCase": "CHAT-017",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Đặt câu hỏi khi tài liệu còn ở trạng thái 'Đang xử lý'",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "Hỏi trực tiếp về nội dung 'PRT-01.pdf' trong Trợ lý AI QA-AUTOTEST-SHARED — cả 4 tài liệu của bộ dữ liệu này đã kiểm tra lại ngay trước khi chạy case và vẫn đứng ở 'Đang phân tích 0%' (pipeline OCR/ingest toàn hệ thống vẫn kẹt như các batch trước ghi nhận, KHÔNG phải tôi tự tạo trạng thái này) — đây chính là điều kiện 'tài liệu đang xử lý' mà case cần, tận dụng trạng thái hạ tầng hiện tại thay vì phải mô phỏng riêng",
+  "expected": "Lần hỏi đầu: thông báo rõ tài liệu đang được xử lý, chưa sẵn sàng để hỏi đáp — KHÔNG được bịa câu trả lời. Lần hỏi sau khi xử lý xong: trả lời đúng, có trích dẫn.",
+  "actual": "PHẦN 1 (hỏi khi đang xử lý) — nửa đạt: AI KHÔNG bịa nội dung tài liệu (đạt yêu cầu quan trọng nhất), nhưng thông báo đưa ra SAI LÝ DO: nói 'không truy xuất được... có thể tài liệu chưa được đăng ký/gắn vào phiên hội thoại này, hoặc tên file khác với cách lưu trữ' — gợi ý người dùng kiểm tra lại tên file / đính kèm lại, hoàn toàn KHÔNG đề cập gì đến việc tài liệu 'đang được xử lý'/'chưa sẵn sàng'. Đây là thông báo gây hiểu lầm: người dùng sẽ nghĩ do họ đặt sai tên hoặc quên đính kèm, không biết rằng lý do thật là tài liệu còn đang phân tích — vi phạm đúng yêu cầu 'thông báo rõ tài liệu đang được xử lý' của Kỳ vọng. PHẦN 2 (hỏi lại sau khi xử lý xong) — KHÔNG kiểm được: pipeline OCR/ingest toàn hệ thống vẫn kẹt 0% xuyên suốt (đã xác nhận nhiều lần trong các batch trước và ngay trước khi chạy case này), tài liệu chưa từng đạt 'Sẵn sàng' để test nhánh này — đây là hạn chế hạ tầng đã biết, không phải phát hiện mới.",
+  "stepsRun": [
+    { "step": "Xác nhận tài liệu đang ở trạng thái 'Đang xử lý' (Đang phân tích 0%)", "result": "PASS", "note": "Xác nhận qua trang Bộ dữ liệu ngay trước khi hỏi" },
+    { "step": "Hỏi về nội dung tài liệu khi còn đang xử lý", "result": "FAIL", "note": "Không bịa nội dung (đạt) nhưng thông báo sai lý do — không nói 'đang xử lý', gợi ý sai hướng (tên file/chưa đính kèm)" },
+    { "step": "Chờ xử lý xong rồi hỏi lại", "result": "BLOCKED", "note": "Không thể kiểm — pipeline hạ tầng vẫn kẹt 0%, tài liệu không bao giờ đạt Sẵn sàng trong phiên test" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:45:51Z",
+  "finishedAt": "2026-08-06T09:47:51Z"
+}

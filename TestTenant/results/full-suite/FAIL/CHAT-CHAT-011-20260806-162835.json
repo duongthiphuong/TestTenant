@@ -1,0 +1,21 @@
+{
+  "idCase": "CHAT-011",
+  "module": "CHAT",
+  "priority": "P1",
+  "title": "Câu hỏi đúng bằng giới hạn ký tự tối đa",
+  "status": "FAIL",
+  "blockedReason": "",
+  "username": "user_A@example.test",
+  "testData": "Chuỗi đúng 4000 ký tự (câu 'Xin chào, đây là câu hỏi kiểm thử biên trên 4000 ký tự.' lặp lại, cắt đúng 4000 ký tự) gửi trong hội thoại ad-hoc trên Trợ lý AI QA-AUTOTEST-SHARED",
+  "expected": "Gửi thành công và nhận được câu trả lời hoàn chỉnh — biên trên hợp lệ hoạt động đúng. Không bị timeout hay lỗi vượt cửa sổ ngữ cảnh của mô hình.",
+  "actual": "Gửi thành công (request lên server OK, tin nhắn 4000 ký tự hiển thị đúng trong lịch sử). NHƯNG AI bị TREO Ở TRẠNG THÁI 'Đang tìm kiếm' hơn 90 giây liên tục, không tiến triển, không có token nào được stream ra — phải bấm 'Dừng' để hủy vì không có dấu hiệu sẽ hoàn tất. Không timeout theo đúng nghĩa 'nhận câu trả lời hoàn chỉnh, không bị timeout' như Kỳ vọng. Lưu ý khách quan: các câu hỏi NGẮN trước đó (CHAT-005, CHAT-008) trên cùng Trợ lý AI đều nhận phản hồi đầy đủ trong 6-10s bình thường — chỉ riêng câu hỏi ~4000 ký tự này mới bị treo ở bước tìm kiếm, cho thấy khả năng cao đây là vấn đề thật liên quan đến độ dài input (không hoàn toàn loại trừ khả năng trùng với vấn đề pipeline OCR/embedding đang kẹt nêu trong BATCH-REPORT gốc, nhưng nếu vậy thì các câu hỏi ngắn cũng phải bị ảnh hưởng tương tự khi cần tra cứu — ở đây câu ngắn không hề bị treo).",
+  "stepsRun": [
+    { "step": "Dán đúng 4000 ký tự vào ô nhập, bấm gửi", "result": "PASS", "note": "Gửi thành công, tin nhắn lưu đúng nội dung 4000 ký tự" },
+    { "step": "Chờ AI trả lời hoàn chỉnh", "result": "FAIL", "note": "Treo ở 'Đang tìm kiếm' >90s không tiến triển, phải bấm Dừng để hủy" }
+  ],
+  "metrics": { "cer": null, "wer": null, "cerNoDiacritics": null, "diacriticsDrop": null },
+  "sourceFile": "",
+  "evidenceUrl": "",
+  "startedAt": "2026-08-06T09:24:43Z",
+  "finishedAt": "2026-08-06T09:28:35Z"
+}
