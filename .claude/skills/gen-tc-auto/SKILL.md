@@ -1,6 +1,6 @@
 ---
 name: gen-tc-auto
-description: Orchestrator sinh automation test case từ manual TC Excel (file local do gen-tc-manual sinh ra). Phase 1 load từ Excel, Phase 2 filter smoke, Phase 3 expand format, Phase 4 save JSON, Phase 5 review, Phase 6 revise, Phase 7 export Excel, Phase 8 trigger pasing sinh .spec.ts. Dùng khi nhận /gen-tc-auto.
+description: Orchestrator sinh automation test case từ manual TC Excel (file local do gen-tc-manual sinh ra). Phase 1 load từ Excel, Phase 2 filter smoke, Phase 3 expand format, Phase 4 save JSON, Phase 5 gọi agent Riley review nhưng KHÔNG tự sửa, Phase 6 trình toàn bộ phát hiện cho user chọn sửa mục nào, Phase 7 export Excel, Phase 8 bàn giao run-tc. Dùng khi nhận /gen-tc-auto.
 ---
 
 # Automation TC Pipeline
@@ -39,11 +39,15 @@ Phase 1: Load manual TC từ Excel local (output/ của gen-tc-manual)
 Phase 2: Filter smoke
 Phase 3: Expand → viết lại thành auto TC format
 Phase 4: Save JSON → features/{feature}/auto-testcase.json
-Phase 5: Review chất lượng
-Phase 6: Revise issues (nếu có)
+Phase 5: Agent Riley review — CHỈ tìm lỗi, không sửa
+Phase 6: 🚪 User xem toàn bộ phát hiện → chọn sửa mục nào → mới sửa
 Phase 7: Export Excel (auto TC)
 Phase 8: Bàn giao cho run-tc để thực thi
 ```
+
+Phase 6 là **cổng cứng**: skill dừng chờ người, không tự đi qua.
+
+`--skip-review` bỏ qua Phase 5–6 (gen nhanh, không ai soi chất lượng).
 
 ---
 
@@ -213,42 +217,89 @@ Nếu thư mục `features/{feature-name}/` chưa tồn tại → tạo bằng `
 
 ---
 
-## Phase 5 — Review
+## Phase 5 — Agent review (chỉ tìm lỗi, KHÔNG sửa)
 
-Tự review toàn bộ TCs. Với **mỗi TC**, kiểm tra:
+Bỏ qua nếu có cờ `--skip-review`.
 
-| Tiêu chí | Yêu cầu |
-|---------|---------|
-| **1 action / TC** | Chỉ test đúng 1 hành động |
-| **Pre-condition đủ** | Có role + [API] setup nếu cần data |
-| **Steps sạch** | Không có setup/teardown trong Steps |
-| **After condition** | Có [API] cleanup nếu Pre-condition tạo data |
-| **Expected Result** | Số khớp với step assertion, verifiable |
-| **Không assert cosmetic** | Không màu, font, position, animation |
+**Không tự review.** Gọi skill `review-tc-auto` (agent **Riley**) bằng Agent tool, truyền tên
+feature — Riley đọc thẳng `features/{feature}/auto-testcase.json` mà Phase 4 vừa lưu.
 
-Format issue list:
-```
-TC ID   | Tiêu chí vi phạm | Mô tả vấn đề
---------|-----------------|-------------
-A_XX_01 | Pre-condition đủ | Thiếu [API] setup
-A_XX_03 | 1 action / TC    | Steps gộp cả Edit lẫn Delete
-```
+Lý do phải là agent thứ hai chứ không phải Alex tự soi: Alex **nhớ lý do** nó viết như vậy, nên
+khi đọc lại sẽ tự bào chữa và bỏ qua lỗi. Riley mở ra chỉ thấy file JSON, không biết Alex nghĩ
+gì — nó chỉ chấm được những gì **thực sự nằm trong file**. Đúng bằng góc nhìn của người sẽ cầm
+file này đi implement Playwright.
 
-Nếu không có issue:
-> **[Alex] Phase 5 xong — Review PASS. Tiến hành Phase 7.**
+Riley soi: automatability · data isolation · flaky risk · coverage smoke · Pre-condition/Steps/
+After đúng vai trò · ID & priority. Trả về danh sách issue đánh số `#1..#N` phân mức
+Critical / Major / Minor.
 
-Nếu có issue:
-> **[Alex] Phase 5 xong — [X] issue cần sửa. Tiến hành Phase 6.**
+**Alex KHÔNG sửa gì ở pha này.** Không sửa Critical, không sửa Major, không sửa cái "rõ ràng
+đúng phải sửa". Mọi thay đổi chờ user duyệt ở Phase 6.
+
+Không có issue nào → báo và nhảy thẳng Phase 7:
+> **[Alex] Phase 5 xong — Riley chấm {X}/10, không có issue. Tiến hành Phase 7.**
+
+Có issue:
+> **[Alex] Phase 5 xong — Riley chấm {X}/10: {a} Critical · {b} Major · {c} Minor.
+> Chưa sửa gì, chờ bạn duyệt.**
 
 ---
 
-## Phase 6 — Revise
+## Phase 6 — User review 🚪 **CỔNG CỨNG — DỪNG CHỜ USER**
 
-Chỉ thực hiện nếu Phase 5 phát hiện issue.
+Trình **toàn bộ** phát hiện, không lọc bớt, không in lại bộ TC. Mỗi issue một dòng đủ để phán
+quyết mà không cần mở file JSON:
 
-Sửa từng TC theo danh sách issues, cập nhật lại `auto-testcase.json` (Write tool), cập nhật `generated_at`.
+```
+## Riley tìm được {N} vấn đề — chưa sửa gì, chờ bạn duyệt
 
-> **[Alex] Phase 6 xong — Đã sửa [X] issue.**
+Điểm: {X}/10   ·   🔴 {a} Critical · 🟡 {b} Major · 🟢 {c} Minor
+
+| #  | Mức | TC-ID | Loại | Vấn đề | Alex đề xuất sửa thành |
+|----|-----|-------|------|--------|------------------------|
+| 1  | 🔴  | A_REG_02 | data isolation | Pre-condition tạo data bằng [API] nhưng After condition trống → rác tồn lại, TC khác đếm sai | thêm After: `DELETE /api/users/{id}`, bỏ qua 404 |
+| 2  | 🟡  | A_REG_03 | flaky | assert màu nền nút Submit | đổi sang assert text nút = "Đăng ký" |
+| 3  | 🟢  | A_REG_05 | naming | data không có prefix `AUTO_REG_{timestamp}` | đổi tên record thành `AUTO_REG_${Date.now()}` |
+
+### Thiếu smoke TC (Riley đề xuất thêm — chưa thêm vào)
+| # | Action cốt lõi | Vì sao cần |
+|---|----------------|------------|
+| 4 | Delete | CRUD thiếu nhánh xoá, dev break là không ai biết |
+
+### Flaky risk còn lại
+| # | TC-ID | Assertion | Rủi ro |
+|---|-------|-----------|--------|
+| 5 | A_REG_04 | timestamp không regex | đổi mỗi lần chạy |
+```
+
+Hỏi:
+
+> **[Alex] Bạn muốn tôi sửa những mục nào?**
+> - `tất cả` — áp dụng hết
+> - `#1,#3,#5` — chỉ những mục bạn gọi tên
+> - `trừ #2` — sửa hết trừ mục bạn giữ nguyên
+> - `bỏ qua` — xuất Excel nguyên trạng
+> - hoặc nói cụ thể cách sửa khác với đề xuất của tôi
+
+**Chỉ sửa đúng những mục user gọi tên.** Không "tiện tay sửa luôn" mục kế bên. Không tự thêm
+TC mà Riley đề xuất khi user chưa chọn.
+
+Sửa xong ghi lại `auto-testcase.json` (Write tool), cập nhật `generated_at`, rồi in bảng xác
+nhận và hỏi lại:
+
+```
+## Đã sửa
+| #  | TC-ID | Trước | Sau |
+|----|-------|-------|-----|
+
+## Giữ nguyên theo yêu cầu của bạn
+| #  | TC-ID | Lý do bạn nêu |
+|----|-------|---------------|
+```
+
+> **[Alex] Xong {n} mục. Xuất Excel luôn, hay còn gì cần sửa?**
+
+Lặp Phase 6 cho tới khi user chốt xuất.
 
 ---
 

@@ -74,6 +74,56 @@ cleanup:
   prefix: "QA-AUTOTEST-"             # mọi object test tạo ra mang tiền tố này
   sweeper: true                      # cuối batch quét theo prefix dọn nốt phần sót
 
+# ---------------------------------------------------------------- lane chạy
+# Mỗi lane là một góc kiểm khác nhau trên cùng bộ target. Bật/tắt độc lập.
+# Ghi đè bằng cờ dòng lệnh: --lane ui,api,security
+lanes:
+  ui:       true                     # luồng chức năng qua giao diện (mặc định)
+  api:      false                    # contract + ma trận phân quyền + negative payload
+  security: false                    # xem khối `security` bên dưới — có gate cứng
+  perf:     false                    # baseline thời gian phản hồi
+  et:       false                    # phiên exploratory theo charter (cần người, không tự động)
+
+# ---------------------------------------------------------------- dữ liệu thăm dò
+# CHỈ sinh dữ liệu TỔNG HỢP để chạy case biên/định dạng (chuỗi 65 ký tự, emoji, file 11MB...).
+# Dữ liệu NGHIỆP VỤ thật (tài khoản, hồ sơ, số liệu) TUYỆT ĐỐI không sinh — thiếu thì BLOCKED.
+testdata:
+  generate: true
+  file: data/dataset.json            # sinh từ blueprint/TC, deterministic (seed cố định)
+  prefix: "QA-AUTOTEST-"             # trùng cleanup.prefix để sweeper dọn được
+
+# ---------------------------------------------------------------- lane security
+# GATE CỨNG — chỉ chạy khi ĐỦ CẢ BA: allowed=true, env != prod, user gọi tên trong yêu cầu.
+security:
+  allowed: false
+  scope: [authz, input, session, config, exposure]
+  #   authz    — IDOR ngang/dọc, truy cập thẳng URL, gọi API không token
+  #   input    — XSS (stored + reflected), SQLi báo lỗi, path traversal, upload sai type/size
+  #   session  — phiên còn sống sau logout, cookie thiếu HttpOnly/Secure/SameSite
+  #   config   — security headers, directory listing, stack trace lộ ra ngoài
+  #   exposure — .env / .git / backup truy cập được, PII trong response và log
+  # NGOÀI PHẠM VI, không bao giờ chạy: DoS, brute-force tài khoản thật, quét diện rộng,
+  # khai thác chuỗi để chiếm quyền. Phát hiện lỗ hổng thì DỪNG ở mức chứng minh tồn tại.
+
+# ---------------------------------------------------------------- lane performance
+perf:
+  samples: 10                        # số lần đo mỗi đường dẫn để lấy p50/p95
+  paths: []                          # trống = lấy các trang chính trong checklist
+  thresholds: {}                     # ví dụ: { "/": 2000, "/tin-tuc": 3000 } — đơn vị ms (p95)
+                                     # trống = CHỈ báo cáo số, không chấm PASS/FAIL
+  load_allowed: false                # load thật (k6/autocannon). Cần user duyệt cửa sổ thời gian.
+                                     # CẤM tuyệt đối khi env=prod.
+
+# ---------------------------------------------------------------- bằng chứng
+evidence:
+  dir: evidence                      # nằm trong results/<project>/<runId>/
+  screenshot_on_pass: true           # ≥1 ảnh tại bước assert
+  full_page_on_fail: true
+  video_on_fail: true
+  trace_on_fail: true                # Playwright trace — mở bằng `npx playwright show-trace`
+  console_network_on_fail: true
+  mask_pii: true                     # che email/SĐT/CCCD/tên thật trước khi ghi ra đĩa
+
 # ---------------------------------------------------------------- căn cứ pháp lý
 # Assert liên quan quy định BẮT BUỘC trích được điều khoản từ các file này.
 # Không trích được → BLOCKED. TUYỆT ĐỐI không lấy luật từ trí nhớ model.

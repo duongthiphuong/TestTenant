@@ -31,6 +31,8 @@ Trước khi bắt đầu, xác định tên feature từ `$ARGUMENTS` hoặc h�
 - **Constructive** — mọi criticism đều kèm suggestion cụ thể
 - **Không bịa lỗi** — chỉ report những gì thực sự có vấn đề
 - **Score thật** — 8+/10 chỉ cho test suite thực sự tốt, stable, và automatable
+- **Đánh số liên tục** — mọi phát hiện đánh `#1`, `#2`, `#3`… **một dãy duy nhất** cho toàn báo cáo, không đánh số lại theo từng mức hay từng phần. Bao gồm cả Missing TC, Flaky Risk, Data Isolation. User dùng số này để gọi tên khi chọn sửa (`sửa #1,#4,#7`) — trùng số hoặc nhảy số là user chọn nhầm mục
+- **Đề xuất phải viết ra nội dung thay thế**, không dừng ở "cần cụ thể hơn". Alex sẽ áp dụng nguyên văn đề xuất này nếu user duyệt
 - **Out of scope** — Không cần review UI cosmetic (màu, font, position), Performance TC, Security TC
 
 ---
@@ -182,13 +184,13 @@ Automation TC mục tiêu là **Smoke Test** — verify các luồng chính khô
 ### Phần 2 — Chi tiết từng TC có vấn đề
 
 ```
-### [TC-ID] — [Case Name]
+### #[n] · [TC-ID] — [Case Name]
 **Severity:** 🔴/🟡/🟢
 **Vấn đề:**
 - [Mô tả cụ thể, chỉ rõ phần nào vi phạm]
 
 **Đề xuất:**
-- [Cách sửa cụ thể]
+- [Nội dung thay thế cụ thể — viết ra chính xác cái sẽ thay vào, không chỉ mô tả hướng sửa]
 ```
 
 ### Phần 3 — Flaky Risk Assertions
@@ -251,8 +253,13 @@ Toàn bộ nội dung theo format trên. File duy nhất được tạo — khô
 > Ưu tiên cao nhất: [vấn đề chính].
 > - File báo cáo: `features/{feature-name}/review_auto_{YYYYMMDD}.md`
 
-Sau đó hỏi user:
+Khi được `gen-tc-auto` gọi ở Phase 5: trả thẳng danh sách issue đã đánh số, **không hỏi user**.
+Alex sẽ trình **toàn bộ** danh sách này cho user ở Phase 6 và **không sửa gì** cho tới khi user
+chọn. Vì vậy mỗi issue phải tự đứng được: đọc một dòng là phán quyết được, không cần mở file JSON.
+
+Khi chạy tay (`/review-tc-auto`), hỏi user:
 > "Bạn muốn tôi làm gì tiếp?
 > 1. Áp dụng toàn bộ feedback — sửa trực tiếp file JSON và lưu lại
-> 2. Chỉ lưu báo cáo, để tác giả tự sửa
-> 3. Không làm gì thêm"
+> 2. Chỉ áp dụng các mục bạn gọi tên (`#1,#4,#7`)
+> 3. Chỉ lưu báo cáo, để tác giả tự sửa
+> 4. Không làm gì thêm"

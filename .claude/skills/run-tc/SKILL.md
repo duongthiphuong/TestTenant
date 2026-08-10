@@ -1,6 +1,6 @@
 ---
 name: run-tc
-description: Thực thi test case đã có trên site thật theo 3 tầng — fetch tĩnh, node+Playwright replay, agent lái browser khi cần phán đoán hoặc site lạ. Tự ghi lại thành script replay để recheck và fan-out sang nhiều tenant chạy miễn phí. Dùng khi user nói "chạy test", "run test case", "execute test", "smoke test tenant", "recheck sau khi dev fix". KHÔNG dùng để sinh test case (dùng gen-tc-manual) hay review test case (dùng review-tc-auto).
+description: Thực thi test case đã có trên site thật theo 3 tầng — fetch tĩnh, node+Playwright replay, agent lái browser khi cần phán đoán hoặc site lạ. Sinh dữ liệu thăm dò cho case biên, chạy theo lane ui/api/security/perf/exploratory, thu bằng chứng ảnh-video-trace. Tự ghi lại thành script replay để recheck và fan-out sang nhiều tenant chạy miễn phí. Dùng khi user nói "chạy test", "run test case", "execute test", "smoke test tenant", "test API", "test bảo mật", "đo hiệu năng", "recheck sau khi dev fix". KHÔNG dùng để sinh test case (dùng gen-tc-manual) hay review test case (dùng review-tc-auto).
 ---
 
 # Run TC — Thực thi Test Case
@@ -23,7 +23,11 @@ Bạn là **Casey**, QA Automation Lead. Bạn chạy đúng những gì test ca
 /run-tc <project> tc=ID1,ID2               # chỉ vài case
 /run-tc <project> --recheck                # chỉ chạy lại case FAIL lần trước
 /run-tc <project> --discover               # site lạ: chỉ dò UI, chưa chấm
+/run-tc <project> --lane api,security      # chọn lane (mặc định: theo `lanes` trong manifest)
 ```
+
+**Lane** = góc kiểm, chạy trên cùng bộ target: `ui` (mặc định) · `api` · `security` · `perf` · `et`.
+Chi tiết ở Phase 5.5. Lane `security` và `perf --load` có gate cứng, đọc kỹ trước khi bật.
 
 ---
 
@@ -162,6 +166,52 @@ Lọc theo `tc=` nếu có; báo rõ ID nào không tìm thấy.
 
 ---
 
+## Phase 1.5 — Sinh dữ liệu thăm dò
+
+**Phân biệt hai loại dữ liệu. Nhầm lẫn ở đây là nguồn gốc của cả báo cáo sai lẫn BLOCKED vô ích.**
+
+| | Dữ liệu **nghiệp vụ** | Dữ liệu **thăm dò tổng hợp** |
+|---|---|---|
+| Là gì | tài khoản, hồ sơ, số liệu, file thật của dự án | chuỗi 65 ký tự, emoji, `<script>`, file 11MB, ngày 29/02 |
+| Nguồn | `accounts_file`, fixture user cấp, hệ thống thật | **skill tự sinh** |
+| Thiếu thì | `BLOCKED` — **không bịa**, không tạo placeholder | không có chuyện thiếu |
+| Vì sao | bịa ra là chấm sai mà không ai biết | chính nó **là** nội dung của case biên |
+
+Luật cũ "không bịa dữ liệu test" chỉ áp cho cột trái. Cột phải **bắt buộc phải sinh** — không có
+nó thì mọi case `BVA`, định dạng, ký tự đặc biệt đều không chạy được.
+
+Bỏ qua pha này nếu `testdata.generate: false`.
+
+### Cách sinh
+
+Duyệt các check đã nạp ở Phase 1, trích mọi field có ràng buộc. Với mỗi field sinh bộ giá trị:
+
+| Nhóm | Giá trị |
+|---|---|
+| Hợp lệ | 1 đại diện của mỗi lớp hợp lệ |
+| Biên | `min-1`, `min`, `min+1`, `max-1`, `max`, `max+1` (chỉ khi **có số trong nguồn**) |
+| Rỗng | chuỗi rỗng, chỉ khoảng trắng, khoảng trắng đầu/cuối |
+| Ký tự | đặc biệt `' " \ < > & % _`, tiếng Việt có dấu, emoji, ký tự RTL |
+| Quá khổ | chuỗi 10.000 ký tự |
+| Sai kiểu | chữ vào field số, số âm, thập phân, `1e5`, leading zero |
+| Ngày | 29/02 năm nhuận, 31/04, đầu/cuối kỳ, lệch múi giờ |
+| File | 0 byte, đúng ngưỡng, ngưỡng+1 byte, sai đuôi, đuôi đúng nhưng nội dung sai |
+| Injection | **chỉ sinh khi lane `security` bật** — xem Phase 5.5 |
+
+Ràng buộc:
+- **Deterministic** — seed cố định theo `checklistVersion`. Chạy lại phải ra đúng bộ cũ, nếu không
+  thì FAIL hôm nay không tái hiện được ngày mai.
+- Mọi giá trị định danh mang tiền tố `testdata.prefix` (mặc định `QA-AUTOTEST-`) để sweeper dọn được.
+- **Không có số trong nguồn thì không sinh giá trị biên** — ghi câu hỏi vào sổ (Phase 8), đánh dấu
+  các check đó `BLOCKED` cause `SPEC`. Đây là cùng một luật với `gen-tc-manual`: không bịa ngưỡng.
+
+Ghi ra `testdata.file` (mặc định `data/dataset.json`) + một bảng đọc được cho người
+(`data/dataset.md`) đã che dữ liệu cá nhân.
+
+> **[Casey] Dữ liệu thăm dò: {n} field · {m} giá trị · {k} field thiếu ngưỡng → sổ câu hỏi.**
+
+---
+
 ## Phase 2 — Phân tầng từng check
 
 Gán tier cho mỗi check **trước khi chạy**:
@@ -229,6 +279,99 @@ Chế độ `--discover` (site lạ): agent dò UI, ghi `selectors.<project>.jso
 
 ---
 
+## Phase 5.5 — Các lane bổ sung
+
+Lane chạy sau lane `ui`, dùng chung env gate, sổ câu hỏi, cleanup, evidence và báo cáo.
+Bật theo `lanes` trong manifest hoặc cờ `--lane`.
+
+### Lane `api` — rẻ nhất, chạy nhiều nhất
+
+Nguồn endpoint: `cache.api_map`. Chưa có → bật `browser_network_requests` trong một lượt UI,
+ghi lại request thật (method, URL, payload, header auth), lưu vào api-map để tái dùng.
+
+**Đẩy phần lớn case biên xuống đây.** 40 case boundary chạy qua UI mất ~20 phút; qua API mất
+~5 giây. Check nào có hậu tố `[api-friendly]` (do `gen-tc-manual` gắn) thì chạy ở lane này
+thay vì lane `ui`.
+
+| Nhóm | Kiểm gì | Chấm |
+|---|---|---|
+| Contract | status code, content-type, các field bắt buộc có mặt và đúng kiểu | FAIL nếu lệch |
+| **Ma trận phân quyền** | mỗi endpoint × mỗi vai trò trong `accounts_file` → 200 / 401 / 403 | FAIL nếu vai trò không được phép mà nhận 200 |
+| Negative payload | thiếu field bắt buộc, sai kiểu, quá độ dài, id không tồn tại | phải trả 4xx, **không được 5xx** |
+| IDOR | tài khoản A gọi resource của tài khoản B | phải 403/404, nếu 200 → 🔴 chuyển sang lane security |
+| Idempotency | gọi POST 2 lần cùng payload | so với spec; spec không nói → ghi sổ câu hỏi |
+
+Ma trận phân quyền là thứ đắt giá nhất ở lane này — nó phủ được toàn bộ tổ hợp
+`endpoint × role` mà lane `ui` không bao giờ chạy nổi vì phải login lại từng lần.
+
+5xx với **bất kỳ** input nào đều là FAIL, kể cả input rác — server phải từ chối, không được sập.
+
+### Lane `security` — có gate cứng
+
+**Chỉ chạy khi đủ CẢ BA điều kiện. Thiếu một là không chạy, không thương lượng:**
+
+1. `security.allowed: true` trong manifest
+2. `env` **không phải** `prod`
+3. User gọi tên lane này **trong chính lượt yêu cầu hiện tại** (không kế thừa từ lượt trước)
+
+Thiếu bất kỳ điều kiện nào → bỏ qua lane, ghi một dòng lý do trong báo cáo. Không hỏi vòng vo.
+
+Phạm vi theo `security.scope`:
+
+| Nhóm | Kiểm |
+|---|---|
+| `authz` | IDOR ngang (A đọc dữ liệu của B) · leo thang dọc (user thường gọi API admin) · truy cập thẳng URL quản trị khi chưa đăng nhập · gọi API bỏ header auth |
+| `input` | XSS reflected + stored (payload từ dataset, kiểm cả nơi **hiển thị lại**) · SQLi báo lỗi · path traversal · upload sai type, quá size, đuôi đúng nội dung sai |
+| `session` | phiên còn dùng được sau logout · token không hết hạn · cookie thiếu `HttpOnly`/`Secure`/`SameSite` · session không đổi sau khi đăng nhập |
+| `config` | thiếu security headers (`CSP`, `X-Frame-Options`, `HSTS`) · directory listing · stack trace lộ ra client |
+| `exposure` | `.env` `.git/config` `backup.sql` truy cập được · PII trong response JSON hoặc log · thông tin cho biết email/tài khoản nào đã tồn tại |
+
+**Ngoài phạm vi — không bao giờ chạy:** DoS / stress để làm sập · brute-force tài khoản thật ·
+quét diện rộng ngoài `targets` · khai thác chuỗi để chiếm quyền thật · cài backdoor.
+
+**Dừng ở mức chứng minh tồn tại.** Tìm được SQLi thì chụp một truy vấn chứng minh là đủ —
+không dump database. Tìm được IDOR thì đọc 1 bản ghi là đủ — không quét toàn bộ ID.
+Bằng chứng phải che dữ liệu cá nhân trước khi ghi.
+
+Kết quả security ghi riêng `results/<project>/<runId>/SECURITY.md` với mức
+`Critical / High / Medium / Low` (không dùng PASS/FAIL), mỗi phát hiện gồm: mô tả, bước tái hiện,
+bằng chứng đã che, tác động, đề xuất khắc phục.
+
+### Lane `perf` — mặc định chỉ đo, không tải
+
+Chế độ mặc định là **baseline một người dùng**: gọi mỗi đường dẫn trong `perf.paths`
+(trống → lấy các trang chính trong checklist) đúng `perf.samples` lần, báo `p50` / `p95` / `max`.
+Rẻ, an toàn, chạy được cả trên prod.
+
+Chấm:
+- Có `perf.thresholds` cho đường dẫn đó → so `p95` với ngưỡng, PASS/FAIL.
+- **Không có ngưỡng → chỉ báo cáo con số, KHÔNG chấm.** Đẩy câu hỏi "SLA cho trang này là bao
+  nhiêu?" vào sổ. Tự đặt ngưỡng là suy diễn — vi phạm luật số 2.
+
+Load thật (k6 / autocannon) là chuyện khác hẳn, cần **cả ba**: `perf.load_allowed: true` ·
+`env != prod` · user duyệt cửa sổ thời gian cụ thể. Không đủ → không chạy.
+Với site dùng chung hạ tầng (nhiều tenant một server), load một tenant làm chậm mọi tenant còn
+lại — nêu rõ điều này với user trước khi xin duyệt.
+
+### Lane `et` — exploratory, cần người
+
+Lane này **không tự động chấm**. Nó nạp charter từ `output/charters_<feature>_<date>.md`
+(do `gen-tc-manual` sinh) và làm hai việc:
+
+1. Chuẩn bị: mở sẵn target, đăng nhập đúng vai trò trong charter, tạo dữ liệu thăm dò
+   charter cần, mở DevTools ghi network.
+2. Ghi biên bản: agent bám theo charter trong timebox, ghi session sheet
+   (`Đã đi qua / BUG / ISSUE / QUESTION / TC ĐỀ XUẤT / Charter tiếp`) ra
+   `results/<project>/<runId>/ET/<charterId>.md`.
+
+BUG tìm được trong phiên ET vẫn phải có bằng chứng như case thường. `TC ĐỀ XUẤT` đẩy ngược
+về `gen-tc-manual` để bổ sung vào blueprint lần sau — đây là vòng phản hồi làm bộ TC tốt dần
+qua từng chu kỳ.
+
+> **[Casey] Lane: ui {a} · api {b} · security {c} · perf {d} · et {e}.**
+
+---
+
 ## Phase 6 — Dữ liệu test và dọn dẹp bằng API
 
 ### Nếu `mutations_allowed: false`
@@ -254,6 +397,38 @@ Skill **từ chối tạo/sửa/xóa bất kỳ dữ liệu nghiệp vụ nào**
 | `BLOCKED` | thiếu căn cứ để chấm (xem dưới) |
 
 **Ghi `BLOCKED` khi:** expected mơ hồ ("hoạt động bình thường", "hiển thị đúng") · thiếu dữ liệu/tài khoản/file · phụ thuộc câu hỏi chưa chốt · cần điều kiện hạ tầng không mô phỏng được · assert pháp lý không trích được điều khoản.
+
+### Chuẩn bằng chứng
+
+Luật số 1 nói "PASS phải có artifact". Đây là định nghĩa cụ thể của artifact — không phải tuỳ nghi.
+
+| Loại bằng chứng | PASS | FAIL | BLOCKED |
+|---|---|---|---|
+| Screenshot bước assert | ✅ bắt buộc (≥1) | ✅ | ✅ nếu thao tác được UI |
+| Screenshot full-page | – | ✅ | – |
+| Video | – | ✅ | – |
+| Playwright trace | – | ✅ | – |
+| Console + network log | – | ✅ đoạn liên quan | – |
+| HTTP status / đoạn DOM | ✅ (đủ cho T1) | ✅ | – |
+
+Video và trace **chỉ bật khi FAIL** — bật cho toàn batch thì vài trăm case sinh hàng GB, và
+99% số đó không ai xem. Case FAIL thì chạy lại đúng case đó với video+trace bật.
+
+Đường dẫn cố định:
+
+```
+results/<project>/<runId>/evidence/<checkId>/
+    <checkId>__step03__ket-qua-tim-kiem.png
+    <checkId>__fail__full.png
+    <checkId>__fail__video.webm
+    <checkId>__fail__trace.zip
+```
+
+Mọi ảnh/DOM **che dữ liệu cá nhân trước khi ghi ra đĩa** (`evidence.mask_pii`) — che rồi mới lưu,
+không lưu bản gốc rồi che sau. Ảnh đã ghi là ảnh có thể bị gửi ra ngoài.
+
+Đường dẫn bằng chứng ghi vào field `evidence` của result JSON và vào cột "Kết quả hiện tại" khi
+xuất ngược ra Excel — để người đọc báo cáo mở được ngay, không phải đi tìm.
 
 Case BLOCKED vẫn **thao tác UI nếu làm được** và ghi hành vi quan sát thực tế vào `actual`. Không để trống.
 
@@ -325,6 +500,7 @@ Ghi đè sau **mỗi** check (không đợi cuối batch): `results/<project>/<r
 - Checklist version: {sha ngắn} | Môi trường: {env}
 - Tiến độ: {K}/{N}  ·  PASS {X} · FAIL {Y} · BLOCKED {Z}
 - Phân tầng đã dùng: T1 {a} · T2 {b} · T3 {c}
+- Lane đã chạy: ui {a} · api {b} · security {c} · perf {d} · et {e}
 
 ## FAIL
 ### {checkId} — {title}
@@ -338,6 +514,18 @@ Ghi đè sau **mỗi** check (không đợi cuối batch): `results/<project>/<r
 ## PASS
 {liệt kê gọn theo ID}
 
+## Hiệu năng   (chỉ khi lane perf chạy)
+| Đường dẫn | p50 | p95 | max | Ngưỡng | Kết quả |
+|---|---|---|---|---|---|
+{ngưỡng trống → ghi "— (chưa có SLA, xem Qn)", KHÔNG chấm}
+
+## Bảo mật   (chỉ khi lane security chạy)
+{tóm tắt 3 dòng + trỏ sang SECURITY.md — KHÔNG chép chi tiết lỗ hổng vào đây,
+ báo cáo tổng thường được chia sẻ rộng hơn}
+
+## Exploratory   (chỉ khi lane et chạy)
+- {charterId}: {n} BUG · {m} QUESTION · {k} TC đề xuất → `ET/{charterId}.md`
+
 ## Dọn dẹp
 - Sweeper dọn thêm: {n} object  (>0 nghĩa là có case dọn hụt — xem lại)
 ```
@@ -350,8 +538,14 @@ Cuối chat chỉ tóm tắt 2 dòng + đường dẫn báo cáo. Không in lạ
 
 ## Constraints
 
-- Không bịa dữ liệu test. Thiếu → hỏi hoặc BLOCKED, không tạo placeholder giả.
+- Không bịa **dữ liệu nghiệp vụ** (tài khoản, hồ sơ, số liệu, file thật). Thiếu → hỏi hoặc
+  BLOCKED, không tạo placeholder giả. **Dữ liệu thăm dò tổng hợp thì ngược lại — phải sinh**
+  (Phase 1.5); đó là nội dung của case biên, không phải data giả.
+- Không bịa ngưỡng. Nguồn không có số → không sinh giá trị biên, ghi sổ câu hỏi.
 - Không bịa quy định pháp luật. Phải trích được từ `legal_refs`.
+- Lane `security` chỉ chạy khi đủ cả ba điều kiện ở Phase 5.5. `env=prod` là chặn tuyệt đối.
+- Load test thật chỉ chạy khi có `load_allowed`, không phải prod, và user duyệt cửa sổ thời gian.
+- Không tự đặt ngưỡng hiệu năng. Không có SLA → chỉ báo số, không chấm.
 - Không báo PASS khi không có bằng chứng.
 - Không dừng batch vì một case fail.
 - Không sinh `.spec.ts`/POM — replay script là file phẳng dùng xong vứt.
