@@ -26,6 +26,10 @@ Khách xác nhận **2026-08-10**. Đây là căn cứ chấm đúng/sai.
 | **R-06** | **Super admin được thao tác nghiệp vụ** — hủy hồ sơ, công khai, chuyển quy trình đều làm được |
 | **R-07** | Vai trò **admin không phải super** (`ADMIN_HDND`, `ADMIN_UBND`): **được cấu hình người dùng**, **không được cấu hình quy trình** |
 | **R-08** | Chế độ **"Theo dõi"** chỉ gom hồ sơ đơn vị **đã từng xử lý** rồi chuyển đi — **không** gom hồ sơ chưa tới lượt |
+| **R-09** | Đơn vị thấy **hồ sơ đã từng được gửi tới mình** — không thì thôi. **KHÔNG phân biệt cấp xã / cấp tỉnh.** Cấp thụ lý chỉ quyết định hồ sơ đi theo quy trình nào, không phải ai được xem |
+| **R-10** | `VIEWER_TINH` và `VIEWER_DON_VI` **như nhau** — cùng quyền, cùng phạm vi |
+| **R-11** | **Sở/ngành ĐƯỢC** tạo hồ sơ thủ công **và** lập báo cáo |
+| **R-12** | **Màn hình không phân biệt cấp.** Xã và tỉnh thấy **cùng một bộ màn**. Khác biệt duy nhất là **nhóm admin** với **nhóm nghiệp vụ** |
 
 ---
 
@@ -35,27 +39,24 @@ Không điền phần này thì mọi case về "màn hình" đều phải ghi `
 
 ### 2.1 Màn hình theo vai trò
 
-Đánh dấu `✓` = phải thấy và vào được · `✗` = phải bị chặn.
+Theo `R-12`, **không cần bảng 15×9**: màn hình **không phân biệt cấp**, chỉ phân biệt **ba nhóm**.
 
-| Màn hình | Đường dẫn | SUPER_ADMIN | MTTQ tỉnh | HĐND tỉnh | UBND tỉnh | Sở/ngành | MTTQ xã | HĐND xã | UBND xã | VIEWER |
-|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Tổng quan | `/admin/Home` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Hồ sơ kiến nghị | `/admin/Petitions` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Thêm hồ sơ thủ công | `/admin/Petitions/CreateManual` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Import hồ sơ từ Excel | `/admin/Petitions/Import` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Hồ sơ đã xoá | `/admin/Petitions?deleted=1` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Báo cáo | `/admin/Reports` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Thông báo | `/admin/Notifications` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Cấu hình quy trình | `/admin/WorkflowConfig` | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Vai trò | `/admin/Identity/Roles` | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Người dùng | `/admin/Identity/Users` | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Đơn vị tổ chức | `/admin/Identity/OrganizationUnits` | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Danh mục (Lĩnh vực, Địa bàn…) | `/admin/Catalog/*` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Cài đặt hệ thống | `/admin/SettingManagement` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Nhật ký kiểm tra | `/admin/AuditLogs` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Tin tức / CMS | `/admin/Cms/*` | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Nhóm | Gồm vai trò | Thấy màn nào |
+|---|---|---|
+| **Nghiệp vụ** | `MTTQ_*` · `HDND_*` · `UBND_*` · `SO_NGANH_*` · `VIEWER_*` — **mọi cấp** | nhóm nghiệp vụ (Tổng quan · Hồ sơ kiến nghị · Báo cáo · Thông báo). **Không** thấy nhóm quản trị, **không** thấy cấu hình quy trình |
+| **Admin** | `ADMIN_HDND` · `ADMIN_UBND` | nghiệp vụ **+ quản trị** (Người dùng · Vai trò · Đơn vị · Danh mục · Cài đặt). **Không** cấu hình quy trình *(R-07)* |
+| **Super admin** | `ADMIN_SUPER` | tất cả, **gồm cả cấu hình quy trình** *(R-04)* |
 
-*(Bốn dòng cấu hình/quản trị đã điền sẵn theo `R-04`.)*
+**Hai bất biến kiểm được ngay, không cần khách điền thêm:**
+
+1. **Mọi vai trò nghiệp vụ có bộ màn giống hệt nhau.** MTTQ xã và MTTQ tỉnh và Sở/ngành phải thấy y
+   như nhau. Khác một màn là sai.
+2. **Menu phải khớp thứ thực sự vào được.** Màn vào được mà không có trong menu = người dùng không có
+   đường vào; màn có trong menu mà bị chặn = menu lừa người dùng. Cả hai đều sai.
+
+> ⬜ **Còn cần khách chốt:** danh sách **chính xác** các màn thuộc "nhóm nghiệp vụ" — cụ thể là
+> **Danh mục** (Lĩnh vực · Địa bàn · Trạng thái…), **Tin tức/CMS**, **Nhật ký kiểm tra** thuộc nhóm
+> nghiệp vụ hay nhóm quản trị. Chưa chốt thì ba màn này ghi `BLOCKED`.
 
 ### 2.2 Phạm vi hồ sơ theo vai trò
 
