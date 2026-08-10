@@ -62,7 +62,7 @@ HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài, **không cần brow
 | Tệp | Việc | Có mutate? |
 |---|---|---|
 | `cases.js` | ★ định nghĩa case — ID khớp `CASE-LIST-v2.md`, kỳ vọng, hàm kiểm | **không** |
-| `run-cases.js` | ★ chạy case, ghi `results/RESULT-<ts>.md` + `.json` | **không** |
+| `run-cases.js` | ★ chạy case → báo cáo vào `results/caobang/RESULT-<ngày>.md` | **không** |
 | `accounts.json` | danh sách tài khoản fixture (không chứa mật khẩu) | — |
 | `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | có — `MTTQ_ALLOW_CREATE=1` |
 | `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | có — `MTTQ_ALLOW_CREATE=1` |
@@ -88,9 +88,11 @@ ghi `BLOCKED`, không lấy hiện trạng làm kỳ vọng.
 | Tệp | Nội dung |
 |---|---|
 | `BUG-LIST-20260810.md` | **mới nhất** — danh sách lỗi để log, kèm bước tái hiện |
-| `qa/runner/results/RESULT-*.md` | kết quả chạy case tự động (gitignore, sinh lại bằng `run-cases.js`) |
+| `RESULT-<ngày>.md` | **kết quả chạy case** — `run-cases.js` ghi thẳng vào đây, được commit làm bằng chứng đợt test |
 
-Kết quả thô của `qa/runner` nằm ở `qa/runner/results/` — đã `.gitignore` vì là trạng thái cục bộ.
+Chỉ **dữ liệu thô `.json`** của lượt chạy nằm ở `qa/runner/results/` và bị `.gitignore`. Báo cáo `.md`
+luôn được commit — báo cáo một lượt chạy là bằng chứng tại một thời điểm, hệ thống đổi thì chạy lại ra
+kết quả khác, không tái tạo được.
 
 ---
 

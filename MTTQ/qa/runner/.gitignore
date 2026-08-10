@@ -1,3 +1,4 @@
-# Kết quả chạy + trạng thái cục bộ (id hồ sơ đã tạo). Sinh lại được, không commit.
-# Báo cáo đã chọn lọc để giao khách nằm ở MTTQ/results/caobang/.
+# Trạng thái cục bộ + dữ liệu thô. Báo cáo .md KHÔNG nằm ở đây —
+# run-cases.js ghi thẳng vào MTTQ/results/caobang/RESULT-<ngày>.md và bản đó ĐƯỢC COMMIT,
+# vì báo cáo một lượt chạy là bằng chứng của đợt test, không tái tạo được.
 results/

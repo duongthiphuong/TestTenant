@@ -8,8 +8,8 @@
 //   ... --id=PQ-05                   chạy mọi case có ID bắt đầu bằng PQ-05
 //
 // Đầu ra (ghi đè sau MỖI case — crash giữa chừng vẫn còn kết quả đã chạy):
-//   results/RESULT-<yyyymmdd-hhmmss>.json   dữ liệu thô
-//   results/RESULT-<yyyymmdd-hhmmss>.md     báo cáo đọc được
+//   MTTQ/results/caobang/RESULT-<yyyymmdd>.md  BÁO CÁO — được commit
+//   qa/runner/results/RESULT-<ts>.json         dữ liệu thô — .gitignore
 
 const fs = require('fs');
 const path = require('path');
@@ -29,12 +29,20 @@ const plain = (h) => decodeEntities(String(h || '')
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
 
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').replace(/^(\d{8})(\d{6}).*$/, '$1-$2');
+
+// Hai đích khác nhau, cố ý:
+//   .json → qa/runner/results/   dữ liệu thô, .gitignore, chỉ để soi khi cần
+//   .md   → MTTQ/results/caobang/ BÁO CÁO, ĐƯỢC COMMIT
+// Báo cáo một lượt chạy là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại
+// ra kết quả khác, không tái tạo được. Để nó trong .gitignore là mất dấu vết đợt test.
 const OUT = path.join(__dirname, 'results');
+const OUT_BAOCAO = path.join(__dirname, '..', '..', 'results', 'caobang');
 const OUT_JSON = path.join(OUT, `RESULT-${stamp}.json`);
-const OUT_MD = path.join(OUT, `RESULT-${stamp}.md`);
+const OUT_MD = path.join(OUT_BAOCAO, `RESULT-${stamp.slice(0, 8)}.md`);
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(OUT_BAOCAO, { recursive: true });
 
   // ---- Bối cảnh dùng chung cho mọi case ----
   const admin = new Client();
@@ -106,7 +114,8 @@ const OUT_MD = path.join(OUT, `RESULT-${stamp}.md`);
 
   const dem = (s) => kq.filter((x) => x.status === s).length;
   console.log(`\nPASS ${dem('PASS')} · FAIL ${dem('FAIL')} · BLOCKED ${dem('BLOCKED')}`);
-  console.log(`Báo cáo: ${path.relative(process.cwd(), OUT_MD)}`);
+  console.log(`Báo cáo (commit): ${path.relative(path.join(__dirname, '..', '..', '..'), OUT_MD)}`);
+  console.log(`Dữ liệu thô     : ${path.relative(process.cwd(), OUT_JSON)}`);
 })();
 
 function render(kq, ctx) {
