@@ -304,8 +304,14 @@ export function mainFlow() {
   bước nào được; không có `tenant` thì 633 target lỗi trông giống hệt nhau trong báo cáo.
 - **`redirects: 0` ở request cần đo.** Không đi theo redirect sang trang tiếp theo — chỉ đo bản thân
   request đó, và đọc được `Location` để phân biệt thành công thật với 403 trá hình.
-- **Timeout dài hơn bình thường nhiều** khi chạy đông (`180s` cho login, `60s` cho save). Ở 300 VU
-  đồng thời, timeout 15s cắt nhầm request thành công thành lỗi và làm hỏng số đo.
+- **Timeout dài hơn bình thường nhiều** khi chạy đông. Bộ giá trị đang dùng cho `tao-tin-tuc`
+  (chốt 2026-08-10): `240s` cho GET SSO SignIn, `240s` cho POST Account/Login, `180s` cho POST
+  signin-oidc callback, `60s` cho GET trang Create và `60s` cho POST Save. Ở 300 VU đồng thời,
+  timeout 15s cắt nhầm request thành công thành lỗi và làm hỏng số đo. Ba bước SSO cần rộng tay
+  nhất vì cùng dồn vào `auth.qchub.vn` — xem §6 sự cố #2.
+- **Nâng timeout thì phải nâng `maxDuration` theo.** Worst-case một iteration của `tao-tin-tuc` giờ
+  là 240+240+180+60+60 ≈ 13 phút, nên `maxDuration` mặc định đã đổi từ `15m` sang `30m`; để `15m`
+  thì VU chậm nhất bị cắt giữa chừng và số đo hỏng đúng ở nhóm đáng quan tâm nhất.
 - **Thiếu dữ liệu cấu hình thì target đó tự bỏ qua, không `throw`.** Portal có `TKB_CONFIG_ID` mà dev
   chưa migrate xong: script cảnh báo *"x/y target sẵn sàng"* rồi chạy phần sẵn sàng, thay vì chết cả
   đợt. Khi dev báo xong chỉ cần chạy lại với env var mới, không sửa script.

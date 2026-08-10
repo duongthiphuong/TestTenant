@@ -1,5 +1,5 @@
 {
-  "name": "mttq-caobang-playwright-tests",
+  "name": "mttq-caobang-playwright-pub",
   "private": true,
   "version": "1.0.0",
   "description": "Script tự động cho CASE-LIST-v2.md — MTTQ Cao Bằng \"Lắng nghe dân nói\" (phân hệ PUB, 54 case)",

@@ -189,7 +189,7 @@ Ba dự án hiện có:
 |---|---|---|
 | `Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6, quy trình dùng chung ở `perf/PROMPT-load-test.md` |
 | `Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
-| `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân — xem cảnh báo trong `qa/playwright-tests/README.md` |
+| `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân. Bố cục **khác hai dự án kia** — test case ở `testcase/` chứ không ở `prompts/`. Đọc `MTTQ/README.md` trước |
 
 **Đường dẫn trong file của một dự án tính từ gốc dự án đó**, không phải gốc repo. Trong
 `MTTQ/prompts/…`, `results/caobang/` nghĩa là `MTTQ/results/caobang/`. Khi cần trỏ sang dự án
@@ -197,8 +197,11 @@ khác thì ghi đủ từ gốc repo (`Lumina/prompts/full-suite/…`).
 
 ### Quy ước đặt tên
 
-- **Không lặp tên thư mục cha.** Trong `MTTQ/` thì thư mục là `qa/playwright-tests`, không phải
-  `qa/mttq-playwright-tests`.
+- **Không lặp tên thư mục cha.** Trong `Lumina/` thì thư mục là `qa/playwright-tests`, không phải
+  `qa/lumina-playwright-tests`.
+- **Tên thư mục nói đúng phạm vi bộ script, không nói công cụ.** `MTTQ/qa/playwright-pub` (bộ PUB) và
+  `MTTQ/qa/runner` (bộ chạy case nội bộ) tách nhau vì phục vụ hai phân hệ khác nhau — đặt tên theo
+  công cụ (`playwright-tests`) thì hai bộ trông như một, và bộ thứ hai không biết đặt tên gì.
 - **Gạch ngang, không gạch dưới**, cho tên thư mục và file mới.
 - **Tên phải nói đúng phạm vi.** `Lumina/prompts/full-suite/` chứa cả 210 case / 8 module — trước đây
   nó tên `auth-ocr-test` nên bị hiểu nhầm là chỉ có AUTH với OCR.

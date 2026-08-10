@@ -7,13 +7,18 @@ load test truoc.
 ## Cach dung
 
 Ca `tao-tin-tuc/script/create-news.js` va `cleanup-news.js` MAC DINH doc file
-nay. Muon chay tren danh sach day du (`tenants.json`) thi them `-e TENANT_SET=full`:
+nay, va MAC DINH lay **300 tenant dau** (`TENANT_LIMIT=300`) — quy mo kiem thu
+da chot 2026-08-10 la **300 CCU tren danh sach pass**, vi 1 VU = 1 tenant.
 
 ```
-k6 run tao-tin-tuc/script/create-news.js                      # tenants-pass.json
-k6 run -e TENANT_SET=full tao-tin-tuc/script/create-news.js   # tenants.json
-k6 run -e TENANT_LIMIT=300 tao-tin-tuc/script/create-news.js  # 300 tenant dau cua pass
+k6 run tao-tin-tuc/script/create-news.js                        # pass + 300 CCU (mac dinh)
+k6 run -e TENANT_LIMIT=1 tao-tin-tuc/script/create-news.js      # smoke 1 tenant
+k6 run -e TENANT_LIMIT=all tao-tin-tuc/script/create-news.js    # het 633 tenant pass
+k6 run -e TENANT_SET=full tao-tin-tuc/script/create-news.js     # doi nguon sang tenants.json
 ```
+
+Chay `cleanup-news.js` voi DUNG quy mo da dung luc tao: mac dinh 300 tenant dau,
+neu tao bang `-e TENANT_LIMIT=all` thi cleanup cung phai `-e TENANT_LIMIT=all`.
 
 ## 3 tenant dung domain rieng, khong suy tu key
 

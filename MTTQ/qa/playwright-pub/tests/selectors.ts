@@ -3,7 +3,7 @@ import { Page, Locator } from '@playwright/test';
 /**
  * NGUỒN GỐC SELECTOR — đọc kỹ trước khi sửa.
  *
- * [CONFIRMED]  = đã chạm DOM thật ngày 2026-08-06 (prompts/caobang/scripts/01..07_*.js +
+ * [CONFIRMED]  = đã chạm DOM thật ngày 2026-08-06 (testcase/cu/scripts-b1-b7/01..07_*.js +
  *                results/caobang/BATCH-REPORT-key-features-20260806.md). Đổi chỉ khi app đổi.
  * [FROM-SPEC]  = nhãn trích nguyên văn từ CASE-LIST-v2.md (người soạn case đọc trên UI thật) nhưng
  *                CHƯA được script nào chạm vào DOM. Nếu locator không khớp lúc chạy → đó là việc phải

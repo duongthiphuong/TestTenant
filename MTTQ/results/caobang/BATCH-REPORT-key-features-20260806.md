@@ -1,7 +1,7 @@
 # Batch report — MTTQ Cao Bằng, chạy thử tính năng key (lần đầu, 2026-08-06)
 
 - Môi trường: https://ubmattran-caobang.ddns.net/ (UAT), tài khoản admin/${MTTQ_ADMIN_PASSWORD}
-- Cách chạy: script Playwright (`prompts/caobang/scripts/01..07_*.js`) qua
+- Cách chạy: script Playwright (`testcase/cu/scripts-b1-b7/01..07_*.js`) qua
   `mcp__playwright__browser_run_code_unsafe`, KHÔNG dùng file case list có sẵn (chưa có — xem
   `PROMPT-generate-testcase.md`). Đây là 1 lượt chạy thực nghiệm để (a) xác nhận luồng lõi hoạt động
   được đầu-cuối, (b) trả lời thực nghiệm câu hỏi mở #7, (c) dò UI thật cho các script/case sau này.

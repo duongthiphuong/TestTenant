@@ -25,7 +25,7 @@ import { SharedArray } from 'k6/data';
 // token bi stale khi tai su dung nhieu lan.
 //
 // Vi du chay (tu thu muc goc project):
-//   k6 run -e QC_USER=... -e QC_PASS=... tao-tin-tuc/script/cleanup-news.js
+//   k6 run -e QC_USER=... -e QC_PASS=... tao-tin-tuc/script/cleanup-news.js   # 300 tenant pass — khop create-news.js
 //   k6 run -e QC_USER=... -e QC_PASS=... -e TENANT_LIMIT=5 tao-tin-tuc/script/cleanup-news.js
 //   k6 run -e QC_USER=... -e QC_PASS=... -e TITLE_FILTER="LoadTest600-mnquocviet" tao-tin-tuc/script/cleanup-news.js
 // ============================================================
@@ -41,8 +41,16 @@ if (!USERNAME || !PASSWORD) {
 // dat trong create-news.js. Doi lai bang -e TITLE_FILTER=... neu can loc hep hon.
 const TITLE_FILTER = __ENV.TITLE_FILTER || 'LoadTest';
 
-// Gioi han so tenant xu ly, dung de smoke-test cleanup truoc khi chay full
-const TENANT_LIMIT = __ENV.TENANT_LIMIT ? Number(__ENV.TENANT_LIMIT) : null;
+// Gioi han so tenant xu ly — mac dinh 300, KHOP voi quy mo chot cua
+// create-news.js (300 CCU tren danh sach pass) de don dung nhung tenant vua
+// tao tin. Neu lan chay tao dung quy mo khac thi cleanup phai truyen dung quy
+// mo do, vd -e TENANT_LIMIT=all khi da tao tren ca 633 tenant.
+const TENANT_LIMIT_RAW = __ENV.TENANT_LIMIT === undefined ? '300' : String(__ENV.TENANT_LIMIT);
+const TENANT_LIMIT =
+  TENANT_LIMIT_RAW === '0' || TENANT_LIMIT_RAW.toLowerCase() === 'all' ? null : Number(TENANT_LIMIT_RAW);
+if (TENANT_LIMIT !== null && (!Number.isFinite(TENANT_LIMIT) || TENANT_LIMIT < 1)) {
+  throw new Error(`TENANT_LIMIT khong hop le: "${TENANT_LIMIT_RAW}" — dung so nguyen >= 1, hoac "all" de chay het`);
+}
 
 // Chay DUNG mot so tenant chi dinh (danh sach key ngan cach bang dau phay), vd:
 //   -e TENANT_KEYS=thquockhanh,ththcshongthai
@@ -57,9 +65,9 @@ const TENANT_KEYS = __ENV.TENANT_KEYS
 // vo han neu co loi logic khien danh sach khong bao gio rong
 const MAX_ITEMS_PER_TENANT = Number(__ENV.MAX_ITEMS_PER_TENANT || 200);
 
-// Nguon tenant — MAC DINH la tenants-pass.json (sinh tu shared-data/tenant_pass.xlsx,
-// day la danh sach tenant duoc chon de load test truoc). Muon chay tren danh sach
-// day du thi them -e TENANT_SET=full. Xem shared-data/tenants-pass-README.md.
+// Nguon tenant — CHOT 2026-08-10: danh sach tenant PASS
+// (shared-data/tenant_pass.xlsx -> shared-data/tenants-pass.json), giong
+// create-news.js. Xem shared-data/tenants-pass-README.md.
 const TENANT_SET = __ENV.TENANT_SET || 'pass';
 const TENANTS = new SharedArray('tenants', function () {
   const raw = TENANT_SET === 'full'
@@ -117,7 +125,7 @@ function extractFormAction(html) {
 // ---- Login SSO — giong het create-news.js, xem comment o do de biet chi tiet ----
 function doLogin(tenant) {
   const signInUrl = `${tenant.baseUrl}/Portal/Sso/SignIn`;
-  const idpLoginPage = http.get(signInUrl, { tags: { name: 'Login', tenant: tenant.key }, timeout: '180s' });
+  const idpLoginPage = http.get(signInUrl, { tags: { name: 'Login', tenant: tenant.key }, timeout: '240s' });
 
   const onIdpLoginPage = check(idpLoginPage, {
     'Redirect toi trang login cua identity server': (r) => r.url.includes('auth.qchub.vn/Account/Login'),
@@ -150,7 +158,7 @@ function doLogin(tenant) {
       Action: 'Login',
       __RequestVerificationToken: token,
     },
-    { tags: { name: 'IdpLogin', tenant: tenant.key }, timeout: '120s' }
+    { tags: { name: 'IdpLogin', tenant: tenant.key }, timeout: '240s' }
   );
 
   const formAction = extractFormAction(oidcFormPage.body);
@@ -166,7 +174,7 @@ function doLogin(tenant) {
   const finalPage = http.post(
     formAction,
     { code, id_token: idToken, state, iss, culture: 'en', 'ui-culture': 'en' },
-    { tags: { name: 'SigninOidcCallback', tenant: tenant.key }, timeout: '90s' }
+    { tags: { name: 'SigninOidcCallback', tenant: tenant.key }, timeout: '180s' }
   );
 
   const loginOk = check(finalPage, {

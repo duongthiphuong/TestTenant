@@ -28,6 +28,10 @@ import { SharedArray } from 'k6/data';
 // va xac nhan lai voi stakeholder ve rui ro/tac dong truoc khi chay full. NHO
 // chay cleanup-news.js ngay sau do de don rac tren production.
 //
+// LENH CHAY CHUAN (quy mo da chot — 300 CCU tren danh sach tenant pass):
+//   k6 run -e QC_USER=... -e QC_PASS=... -e MAX_DURATION=30m tao-tin-tuc/script/create-news.js
+// (khong can -e TENANT_SET / -e TENANT_LIMIT: mac dinh da la pass + 300 tenant)
+//
 // DANG NHAP — XAC NHAN 2026-08-05: tenant production (*.langson.edu.vn)
 // KHONG dung form thuong o /Login (GET /Login chi 302 redirect ve trang chu,
 // khong co form/token gi ca — da kiem chung bang curl tren mnquocviet).
@@ -67,15 +71,25 @@ const CHUYEN_MUC_TERM_ID = __ENV.CHUYEN_MUC_TERM_ID || '4etp40ttskthongbao00001'
 // So iteration moi VU thuc hien (moi VU = 1 tenant) — mac dinh moi VU tao 1 bai
 const ITERATIONS_PER_VU = Number(__ENV.ITERATIONS || 1);
 
-// Gioi han so tenant dung de smoke-test truoc khi chay full 633 tenant, vd:
-//   k6 run -e QC_USER=... -e QC_PASS=... -e TENANT_LIMIT=5 tao-tin-tuc/script/create-news.js
-const TENANT_LIMIT = __ENV.TENANT_LIMIT ? Number(__ENV.TENANT_LIMIT) : null;
+// QUY MO CHOT 2026-08-10: kiem thu tren danh sach tenant PASS (tenant_pass.xlsx
+// -> tenants-pass.json) o 300 CCU. Vi 1 VU = 1 tenant nen 300 CCU = 300 tenant
+// dau cua danh sach pass -> TENANT_LIMIT mac dinh la 300, khong con la "chay het".
+// Muon quy mo khac thi truyen tay, vd:
+//   -e TENANT_LIMIT=1     smoke 1 tenant (bat buoc cho lan chay dau, xem PROMPT-load-test.md)
+//   -e TENANT_LIMIT=all   chay het danh sach (633 tenant) — CAN CAN NHAC, xem canh bao 502 duoi day
+const TENANT_LIMIT_RAW = __ENV.TENANT_LIMIT === undefined ? '300' : String(__ENV.TENANT_LIMIT);
+const TENANT_LIMIT =
+  TENANT_LIMIT_RAW === '0' || TENANT_LIMIT_RAW.toLowerCase() === 'all' ? null : Number(TENANT_LIMIT_RAW);
+if (TENANT_LIMIT !== null && (!Number.isFinite(TENANT_LIMIT) || TENANT_LIMIT < 1)) {
+  throw new Error(`TENANT_LIMIT khong hop le: "${TENANT_LIMIT_RAW}" — dung so nguyen >= 1, hoac "all" de chay het`);
+}
 
 // Danh sach tenant nap 1 lan, dung chung giua cac VU (SharedArray — khong copy
 // rieng cho tung VU, quan trong khi co toi 631 VU song song)
-// Nguon tenant — MAC DINH la tenants-pass.json (sinh tu shared-data/tenant_pass.xlsx,
-// day la danh sach tenant duoc chon de load test truoc). Muon chay tren danh sach
-// day du thi them -e TENANT_SET=full. Xem shared-data/tenants-pass-README.md.
+// Nguon tenant — CHOT 2026-08-10: kiem thu tren danh sach tenant PASS
+// (shared-data/tenant_pass.xlsx -> shared-data/tenants-pass.json). Day la mac
+// dinh, khong can truyen gi. -e TENANT_SET=full chi dung khi co yeu cau rieng
+// phai chay tren tenants.json. Xem shared-data/tenants-pass-README.md.
 const TENANT_SET = __ENV.TENANT_SET || 'pass';
 const TENANTS = new SharedArray('tenants', function () {
   const raw = TENANT_SET === 'full'
@@ -96,7 +110,10 @@ export const options = {
       exec: 'createNewsFlow',
       vus: TENANTS.length,
       iterations: ITERATIONS_PER_VU,
-      maxDuration: __ENV.MAX_DURATION || '15m',
+      // 30m thay vi 15m: sau khi nang timeout (240+240+180+60+60), worst-case 1
+      // iteration da la ~13 phut, sat nut 15m — VU cham nhat se bi executor cat
+      // giua chung va lam hong so do.
+      maxDuration: __ENV.MAX_DURATION || '30m',
     },
   },
   thresholds: {
@@ -135,10 +152,15 @@ function extractFormAction(html) {
 // ---- Buoc dung chung: Login SSO vao 1 tenant cu the, tra ve true/false ----
 // Xac nhan 2026-08-05 (xem canh bao DANG NHAP o dau file): GET /Portal/Sso/SignIn
 // -> k6 tu follow redirect qua auth.qchub.vn, dung lai o form login that su.
+//
+// TIMEOUT (cap nhat 2026-08-10): 3 buoc SSO deu di qua auth.qchub.vn — identity
+// server la diem nghen khi hang tram tenant login cung luc, nen cho lau hon de
+// phan biet "cham" voi "that bai": Login 240s, IdpLogin 240s,
+// SigninOidcCallback 180s.
 function doLogin(tenant) {
   const signInUrl = `${tenant.baseUrl}/Portal/Sso/SignIn`;
   console.log(`[VU ${__VU} / ${tenant.key}] Bat dau iteration — GET ${signInUrl}`);
-  const idpLoginPage = http.get(signInUrl, { tags: { name: 'Login', tenant: tenant.key }, timeout: '180s' });
+  const idpLoginPage = http.get(signInUrl, { tags: { name: 'Login', tenant: tenant.key }, timeout: '240s' });
   console.log(`[VU ${__VU} / ${tenant.key}] GET SignIn xong — status: ${idpLoginPage.status}, url: ${idpLoginPage.url}`);
 
   const onIdpLoginPage = check(idpLoginPage, {
@@ -172,7 +194,7 @@ function doLogin(tenant) {
       Action: 'Login',
       __RequestVerificationToken: token,
     },
-    { tags: { name: 'IdpLogin', tenant: tenant.key }, timeout: '120s' }
+    { tags: { name: 'IdpLogin', tenant: tenant.key }, timeout: '240s' }
   );
 
   const formAction = extractFormAction(oidcFormPage.body);
@@ -190,7 +212,7 @@ function doLogin(tenant) {
   const finalPage = http.post(
     formAction,
     { code, id_token: idToken, state, iss, culture: 'en', 'ui-culture': 'en' },
-    { tags: { name: 'SigninOidcCallback', tenant: tenant.key }, timeout: '90s' }
+    { tags: { name: 'SigninOidcCallback', tenant: tenant.key }, timeout: '180s' }
   );
   console.log(`[VU ${__VU} / ${tenant.key}] POST signin-oidc xong — status: ${finalPage.status}, url: ${finalPage.url}`);
 
@@ -218,7 +240,7 @@ export function createNewsFlow() {
 
   // ---- BUOC 2: GET trang Create -> lay antiforgery token cho form Save ----
   const createUrl = `${tenant.baseUrl}/Admin/EducationTrainingPortal/TinTuc/Create`;
-  const createPage = http.get(createUrl, { tags: { name: 'GetCreatePage', tenant: tenant.key }, timeout: '30s' });
+  const createPage = http.get(createUrl, { tags: { name: 'GetCreatePage', tenant: tenant.key }, timeout: '60s' });
   const createOk = check(createPage, { 'GET Create -> 200': (r) => r.status === 200 });
 
   const saveToken = extractToken(createPage.body);
