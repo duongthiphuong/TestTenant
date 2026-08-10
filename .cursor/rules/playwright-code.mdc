@@ -1,0 +1,60 @@
+---
+description: Quy tắc viết code Playwright — spec, POM, fixture, script replay
+globs: ["**/*.spec.ts", "**/POM/**/*.ts", "**/fixtures/**/*.ts", "**/replay/**/*.js"]
+alwaysApply: false
+---
+
+# Quy tắc code Playwright
+
+Áp cho bộ khung Playwright trong `Claude/tools/` và `MTTQ/qa/playwright-tests/`.
+Bản đầy đủ: `Claude/tools/.claude/rules/coding_rules.md`.
+
+## Kiến trúc 3 lớp
+
+`src/POM/` (mọi tương tác UI + API) → `src/fixtures/fixture.ts` (context đã đăng nhập sẵn) →
+`tests/` (chỉ chứa logic test). Mỗi `.spec.ts` có file `.json` cùng tên chứa data theo môi trường.
+
+Test case nhận diện bằng tag `@CASE_CODE` trong tiêu đề; fixture `conf` tự đọc data khớp tag.
+
+## Bắt buộc
+
+- Tiêu đề test: `@<CASE_ID> - <Case Name>` (vd `@LOBBY_15 - Verify player balance`).
+- **Selector không bao giờ viết thẳng trong `.spec`** — thuộc về POM.
+- Mọi code nằm trong `test.step()`. Mỗi step map 1-1 với step trong test case spec.
+- **Mỗi step phải có verification** — không có step nào thiếu assertion.
+- Hàm assertion đặt tên tiền tố `verify` (`verifyBalance`, `verifyTableVisible`).
+- Hook (`beforeEach`/`beforeAll`/`afterEach`/`afterAll`) đặt ở đầu file, trước mọi test case.
+- Mọi hàm trong POM có JSDoc: mục đích, tham số, giá trị trả về.
+
+## Selector — thứ tự ưu tiên
+
+1. `getByRole` — ngữ nghĩa, accessible
+2. `getByLabel` / `getByPlaceholder` / `getByText` / `getByTestId`
+3. `data-*` hoặc CSS class ổn định
+4. XPath — chỉ khi hết cách, và phải **tương đối** (không bao giờ tuyệt đối)
+
+Chain locator tối đa **3 tầng**. CSS không quá **3 class anh em** hoặc **3 tầng lồng**.
+
+## Dữ liệu
+
+- Data có thể đổi → để trong `.json`, không hard-code trong `.spec` hay POM.
+- **Không bịa dữ liệu test.** Thiếu ảnh, config, URL → dừng và hỏi người dùng.
+  Không tạo file rỗng, URL giả, hay stub JSON làm vật thay thế.
+- Pre-condition ưu tiên gọi API (`lobbyAuthRequests`, `boAuthRequest`) hơn thao tác UI.
+
+## Chờ đợi
+
+Ưu tiên `waitForSelector`, `waitForResponse`, `expect().toPass()`, `waitForURL`.
+`waitForTimeout` chỉ dùng khi hết cách, **bắt buộc kèm comment giải thích** vì sao không dùng
+được cơ chế chờ theo sự kiện.
+
+## Sạch sẽ
+
+Không `console.log`, không `page.pause()`, không code debug, không code bị comment lại.
+Tái dùng fixture và hàm POM có sẵn — không nhân bản hàm đã tồn tại.
+
+## Script replay của run-tc thì ngược lại
+
+`run-tc` sinh script replay **phẳng và vứt được** — không POM, không fixture, không lớp config.
+Đó là bản ghi của một lần chạy, không phải framework. Đừng áp quy tắc kiến trúc ở trên vào
+`replay/*.js`.

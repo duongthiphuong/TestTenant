@@ -1,0 +1,48 @@
+---
+description: Luật nền của kho kiểm thử — áp cho mọi việc liên quan test case, chạy test, báo cáo kết quả
+alwaysApply: true
+---
+
+# Kho kiểm thử — luật nền
+
+Kho này chứa quy trình kiểm thử dùng chung và kết quả các đợt test (`Portal/`, `Lumina/`, `MTTQ/`).
+Nhiều dự án thuộc cơ quan nhà nước — **truy vết và bằng chứng quan trọng ngang với việc tìm ra lỗi**.
+
+Đọc `AGENTS.md` để nắm toàn cảnh. Quy trình chi tiết nằm trong `.claude/skills/*/SKILL.md`.
+
+## Không được vi phạm
+
+1. **PASS phải có bằng chứng.** Không artifact (HTTP status / DOM / ảnh) → ghi `BLOCKED`, không ghi PASS.
+2. **Không suy diễn.** Spec mơ hồ, thiếu dữ liệu, thiếu tài khoản → `BLOCKED` + ghi sổ câu hỏi.
+   **Không tự chọn ngưỡng số** khi spec không ghi — đây là lỗi nguy hiểm nhất, vì test case trông
+   đúng nhưng chấm sai mà không ai phát hiện được.
+3. **Không lấy quy định pháp luật từ trí nhớ.** Phải trích được điều khoản từ file trong `legal_refs`.
+4. **Không commit credential.** `account.md`, `.env`, `selectors.*.json` đã trong `.gitignore`.
+5. **Cổng chờ người là cổng cứng.** Blueprint chưa duyệt thì không gen. Danh sách review chưa
+   được chọn thì không sửa. Không tự đi qua.
+6. **Chỉ sửa đúng mục người dùng gọi tên.** Không sửa kèm mục khác.
+
+## Ngôn ngữ
+
+Test case, báo cáo, câu hỏi: **tiếng Việt UTF-8 có dấu**, không ngoại lệ.
+
+## Hai loại dữ liệu — đừng nhầm
+
+- **Dữ liệu nghiệp vụ** (tài khoản, hồ sơ, số liệu, file thật): thiếu → `BLOCKED`. Tuyệt đối không bịa.
+- **Dữ liệu thăm dò tổng hợp** (chuỗi 65 ký tự, emoji, `<script>`, file 11MB): bắt buộc phải sinh —
+  chính nó là nội dung của case biên.
+
+## Khi người dùng nhờ việc liên quan test case
+
+Đừng tự nghĩ ra quy trình. Kho đã có sẵn:
+
+| Việc | Đọc file này rồi làm theo |
+|---|---|
+| sinh test case manual từ spec | `.claude/skills/gen-tc-manual/SKILL.md` |
+| review test case manual | `.claude/skills/review-tc-manual/SKILL.md` |
+| soi spec xem UI control thiếu behavior gì | `.claude/skills/ui-checklist/SKILL.md` |
+| sinh automation TC từ manual TC | `.claude/skills/gen-tc-auto/SKILL.md` |
+| review automation TC | `.claude/skills/review-tc-auto/SKILL.md` |
+| chạy test trên hệ thống thật | `.claude/skills/run-tc/SKILL.md` |
+
+Đọc **nguyên file** rồi làm theo **từng phase**, không làm tắt, không bỏ cổng chờ người.

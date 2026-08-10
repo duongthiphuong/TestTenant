@@ -110,6 +110,22 @@ người nhận thấy cần trả lời gấp. Gửi ngay.
 - **Dọn dữ liệu ngay sau mỗi case**, không dồn cuối batch. Mọi object tạo ra mang tiền tố `QA-AUTOTEST-`.
 - **Case rủi ro cao** (tải nặng server dùng chung, brute-force tài khoản thật) chỉ chạy khi được gọi tên rõ ràng.
 
+**Lane** (`--lane ui,api,security,perf,et`) — cùng bộ target, khác góc kiểm:
+
+| Lane | Kiểm | Gate |
+|---|---|---|
+| `ui` | luồng chức năng qua giao diện | mặc định |
+| `api` | contract · **ma trận endpoint × vai trò** · negative payload · IDOR | – |
+| `security` | authz · XSS/SQLi · session · headers · lộ dữ liệu | `allowed:true` **và** không phải prod **và** user gọi tên trong lượt hiện tại |
+| `perf` | baseline p50/p95 một người dùng | load thật cần `load_allowed` + cửa sổ thời gian được duyệt |
+| `et` | phiên exploratory theo charter | cần người |
+
+Đẩy case biên xuống lane `api` bất cứ khi nào được — 40 case boundary qua UI mất ~20 phút, qua API ~5 giây.
+
+**Bằng chứng**: PASS cần ≥1 ảnh tại bước assert; FAIL thêm full-page + video + trace + console/network.
+Video/trace chỉ bật khi FAIL — bật cả batch thì sinh hàng GB không ai xem. Che dữ liệu cá nhân **trước khi**
+ghi ra đĩa.
+
 **Ngắt mạch**: sau mỗi 10 case, nếu một `blockedCause` chiếm >30% → dừng, ghi `CIRCUIT-BREAK.md`, báo đúng
 người gỡ được nguyên nhân đó, rồi chạy tiếp nhóm case không dính nguyên nhân ấy.
 
@@ -145,10 +161,12 @@ Sau khi dev sửa: chạy lại đúng nhóm case liên quan (`/run-tc <project>
 
 | Skill | Khi nào | Đầu ra |
 |---|---|---|
-| `gen-tc-manual` | có spec, chưa có test case | `.xlsx` test case tiếng Việt, có dropdown kết quả |
+| `gen-tc-manual` | có spec, chưa có test case | blueprint ASCII → `.xlsx` TC tiếng Việt + charter exploratory + sổ câu hỏi |
+| `review-tc-manual` | `gen-tc-manual` tự gọi, hoặc review lại bộ TC cũ | báo cáo Critical/Major/Minor đánh số `#n` + đối chiếu blueprint — **không sửa file** |
+| `ui-checklist` | spec có UI control (input/dropdown/checkbox…) | danh sách behavior spec chưa định nghĩa |
 | `gen-tc-auto` | có manual TC, muốn sinh automation | `auto-testcase.json` → `.spec.ts` |
-| `review-tc-auto` | trước khi chạy bộ auto | báo cáo Critical/Major/Minor, flaky risk, coverage |
-| `run-tc` | **chạy test trên hệ thống thật** | result JSON + `BATCH-REPORT.md` + `QUESTIONS.md` |
+| `review-tc-auto` | `gen-tc-auto` tự gọi, hoặc review lại bộ auto cũ | báo cáo Critical/Major/Minor đánh số `#n`, flaky risk, coverage — **không sửa file** |
+| `run-tc` | **chạy test trên hệ thống thật** | result JSON + `BATCH-REPORT.md` + `QUESTIONS.md` + bằng chứng |
 
 `run-tc` là đường chính. Các file `prompts/PROMPT-*.md` là thế hệ trước, viết tay cho từng dự án — giữ để
 tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
@@ -158,6 +176,111 @@ tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
 lỗi script). Dùng `Portal/perf/PROMPT-load-test.md` — chưng cất từ đợt load test 633 tenant production
 của Portal, áp được cho mọi dự án.
 
+### Luồng đầy đủ
+
+```
+spec ──► /gen-tc-manual ──► blueprint ASCII ──🚪 bạn duyệt "đủ loại chưa"
+                                │
+                                ▼ gen TC theo kỹ thuật EP · BVA · DT · ST · EG · CL
+                          agent Jordan review ──► CHỈ tìm lỗi, không sửa
+                                │
+                                ▼ 🚪 bạn xem toàn bộ phát hiện, chọn sửa mục nào
+                          áp dụng đúng mục bạn chọn ──► .xlsx + charter ET + questions.md
+                                │
+                ┌───────────────┴───────────────┐
+                ▼                               ▼
+        /gen-tc-auto                        /run-tc
+      lọc smoke → auto TC              lane ui · api · security · perf · et
+                │                               │
+        agent Riley review                      ▼
+        ──► CHỈ tìm lỗi, không sửa      BATCH-REPORT + bằng chứng + sổ câu hỏi
+                │
+                ▼ 🚪 bạn chọn sửa mục nào
+        auto-testcase.json ──────────────► /run-tc
+```
+
+Ba cổng 🚪 là chỗ dừng bắt buộc chờ người — skill không tự đi qua.
+
+**Luật chung cho mọi bước review:** agent review (Jordan / Riley) **chỉ tìm lỗi, không sửa file**.
+Danh sách phát hiện đánh số `#1..#N` liên tục, kèm nội dung thay thế cụ thể. Bạn chọn
+(`tất cả` / `#1,#3,#5` / `trừ #2` / `bỏ qua`), sau đó orchestrator (Morgan / Alex) mới sửa —
+và chỉ sửa đúng mục bạn gọi tên.
+
+Vì sao phải là agent thứ hai chứ không để tự soi: người vừa viết thì **nhớ lý do** mình viết
+như vậy, đọc lại sẽ tự bào chữa. Agent review mở ra chỉ thấy trang giấy trắng — nó chỉ chấm
+được thứ **thực sự nằm trên giấy**, đúng bằng góc nhìn của tester sẽ cầm file đi chạy.
+
+---
+
+## Dùng trong Cursor
+
+Cursor không đọc `.claude/skills/`, nên kho có thêm một lớp mỏng trỏ ngược về đó. **Nội dung quy
+trình chỉ nằm ở một chỗ duy nhất** — `.claude/skills/`. Bên `.cursor/` chỉ là con trỏ.
+
+### Gọi bằng slash command
+
+Gõ trong khung chat của Cursor (Agent mode), kèm tham số sau tên lệnh:
+
+```
+/gen-tc-manual     OTD/04-disclosure-v2.md
+/review-tc-manual  output/testcase_disclosure_20260810.xlsx
+/ui-checklist      docs/payment-flow.md
+/gen-tc-auto       one-time-tournament
+/review-tc-auto    one-time-tournament
+/run-tc            Portal --lane api,security
+```
+
+Cursor đọc file lệnh tương ứng trong `.cursor/commands/`, file đó bảo nó mở
+`.claude/skills/<tên>/SKILL.md` rồi chạy theo từng phase — giống hệt khi gõ trong Claude Code.
+
+### Cursor CLI trong terminal
+
+Cursor không có extension cắm vào IDE khác (nó **là** một IDE). Muốn dùng trong terminal như
+`claude` thì cài Cursor CLI:
+
+```powershell
+irm 'https://cursor.com/install?win32=true' | iex     # Windows native
+curl https://cursor.com/install -fsS | bash           # macOS / Linux / WSL
+agent login
+```
+
+Cài vào `%LOCALAPPDATA%\cursor-agent\`, thêm vào PATH người dùng (terminal đang mở phải khởi
+động lại mới nhận lệnh `agent`).
+
+**Phải chạy từ trong thư mục repo** — command và rule cấp dự án chỉ được tìm thấy khi cwd nằm
+trong repo (hoặc dùng `--workspace <path>`).
+
+```bash
+cd C:/Users/PCTEST/Downloads/TestTenant
+agent                                    # chế độ tương tác
+agent -p --mode ask "câu hỏi"            # không tương tác, chỉ đọc — hợp để script hoá
+agent --plan                             # phân tích và đề xuất, không sửa file
+agent models                             # xem model khả dụng
+```
+
+### Những gì đã xác nhận chạy được (test ngày 2026-08-10, CLI `2026.08.04`)
+
+| File | Cursor CLI nạp tự động | Ghi chú |
+|---|---|---|
+| `.cursor/rules/qa-core.mdc` | ✅ | luôn áp (`alwaysApply: true`) |
+| `.cursor/rules/playwright-code.mdc` | theo glob | chỉ áp khi đụng `*.spec.ts`, `POM/`, `fixtures/`, `replay/` |
+| `AGENTS.md` | ✅ | |
+| `CLAUDE.md` | ✅ | Cursor CLI đọc luôn cả file của Claude — một file ăn cả hai bên |
+| `.cursor/commands/*.md` | ✅ | đã test bằng chuỗi đánh dấu; hoạt động **cả trong chế độ `-p`** |
+
+Sửa luật chung thì sửa ở `AGENTS.md`, cả Cursor lẫn Claude Code cùng ăn theo.
+
+### Sửa quy trình
+
+```
+Sửa nội dung  →  .claude/skills/<tên>/SKILL.md        ← nguồn sự thật duy nhất
+Sửa luật chung →  AGENTS.md
+KHÔNG sửa      →  .cursor/commands/*.md                ← chỉ là con trỏ, sửa ở đây sẽ lệch
+```
+
+Chỉ đụng vào `.cursor/commands/` khi **thêm skill mới** (tạo file mỏng trỏ tới skill đó) hoặc
+**đổi tên skill**.
+
 ---
 
 ## Cấu trúc thư mục
@@ -165,8 +288,14 @@ của Portal, áp được cho mọi dự án.
 Gốc kho chỉ chứa thứ **dùng chung**. Mọi thứ còn lại nằm trong thư mục của dự án sở hữu nó.
 
 ```
-.claude/skills/        quy trình (run-tc, gen-tc-manual, gen-tc-auto, review-tc-auto)
+.claude/skills/        quy trình — gen-tc-manual (+ references/techniques.md, tc-format.md),
+                       review-tc-manual, ui-checklist, gen-tc-auto, review-tc-auto, run-tc
+                       ← NGUỒN SỰ THẬT DUY NHẤT, sửa quy trình là sửa ở đây
 .claude/agents/        agent phụ (debugger, generator, refactorer, reviewer)
+.cursor/commands/      file mỏng trỏ về .claude/skills/ — để gõ /lệnh trong Cursor
+.cursor/rules/         rule tự áp trong Cursor (qa-core luôn bật, playwright-code theo file)
+AGENTS.md              tóm tắt dùng chung cho mọi AI agent
+CLAUDE.md              trỏ về AGENTS.md
 README.md              file này
 ```
 
@@ -218,4 +347,11 @@ khác thì ghi đủ từ gốc repo (`Lumina/prompts/full-suite/…`).
 - Ghi mật khẩu / email thật / dữ liệu cá nhân vào file kết quả — dùng alias (`user_A`)
 - Commit `account.md` hoặc bất kỳ credential nào
 - Chạy case tải nặng lên server dùng chung khi chưa được đồng ý rõ ràng
-- Bịa quy định pháp luật, bịa dữ liệu test, bịa kết luận khi đặc tả chưa rõ
+- Chạy lane `security` trên `prod`, hoặc khi user chưa gọi tên nó trong chính lượt yêu cầu
+- Sửa test case theo feedback của agent review **trước khi** bạn duyệt — kể cả lỗi rõ ràng.
+  Vẫn báo cáo, vẫn chờ. Và chỉ sửa đúng mục bạn gọi tên, không sửa kèm mục khác
+- Bịa quy định pháp luật, bịa **dữ liệu nghiệp vụ**, bịa **ngưỡng**, bịa kết luận khi đặc tả chưa rõ
+
+> Phân biệt: **dữ liệu nghiệp vụ** (tài khoản, hồ sơ, số liệu thật) — thiếu thì BLOCKED, tuyệt đối không bịa.
+> **Dữ liệu thăm dò tổng hợp** (chuỗi 65 ký tự, emoji, `<script>`, file 11MB) — bắt buộc phải sinh, vì chính
+> nó là nội dung của case biên. Nhầm hai loại này là nguồn gốc của cả báo cáo sai lẫn BLOCKED vô ích.
