@@ -2,18 +2,18 @@
 // Đi hết luồng "tạo → duyệt → công khai" trên MỘT hồ sơ QA-AUTOTEST và kiểm từng bước.
 //
 // !!! MUTATE DỮ LIỆU — đòi MTTQ_ALLOW_ADVANCE=1 !!!
-// Chỉ chạy trên hồ sơ có trong results/created-petitions.json (do 01-create-petitions.js tạo).
+// Chỉ chạy trên hồ sơ có trong results/created-petitions.json (do fixture-petitions.js tạo).
 // Từ chối chạy nếu hồ sơ không mang tiền tố QA-AUTOTEST.
 //
-// Cơ chế chuyển bước (dò 2026-08-10 bằng 04-discover-workflow.js):
+// Cơ chế chuyển bước:
 //   POST /admin/Petitions/Detail/{id}?handler=ExecuteTransition
 //        ActionCode=<mã>  PrimaryOrganizationUnitId=<guid hoặc rỗng>
 //   Mã hành động nằm ở thuộc tính data-action-code của nút trên trang chi tiết,
 //   KHÔNG cố định — do cấu hình quy trình sinh ra, phải đọc lại sau mỗi bước.
 //
-//   MTTQ_ADMIN_PASS=... node 05-walk-workflow.js --dry            # chỉ in đường đi, không chuyển
-//   MTTQ_ADMIN_PASS=... MTTQ_ALLOW_ADVANCE=1 node 05-walk-workflow.js --path=full
-//   MTTQ_ADMIN_PASS=... MTTQ_ALLOW_ADVANCE=1 node 05-walk-workflow.js --path=shortcut
+//   MTTQ_ADMIN_PASS=... node fixture-advance.js --dry            # chỉ in đường đi, không chuyển
+//   MTTQ_ADMIN_PASS=... MTTQ_ALLOW_ADVANCE=1 node fixture-advance.js --path=full
+//   MTTQ_ADMIN_PASS=... MTTQ_ALLOW_ADVANCE=1 node fixture-advance.js --path=shortcut
 
 const fs = require('fs');
 const path = require('path');
@@ -61,18 +61,32 @@ function readState(html) {
   };
 }
 
-/** Hồ sơ có tra cứu được trên cổng công khai không (không đăng nhập). */
-async function checkPublic(maTraCuu) {
+/**
+ * Cổng công khai — HAI khái niệm KHÁC NHAU, trước đây bị gộp làm một nên đo sai:
+ *
+ *   traCuuDuoc  : tra cứu bằng mã → theo khách chốt 2026-08-10, LUÔN ra hồ sơ,
+ *                 bất kể cờ công khai. KHÔNG phải thước đo "đã công khai".
+ *   hienTrenTrangCongKhai : hồ sơ nằm trong danh sách trên trang công khai —
+ *                 ĐÂY mới là thứ cờ "Công khai hồ sơ" điều khiển.
+ *
+ * Trang /tra-cuu render kết quả bằng JS nên HTML từ server luôn rỗng; phải gọi
+ * API mà JS dùng: GET /api/public/petitions/{maTraCuu}. Cách đo cũ (đọc HTML)
+ * luôn cho "không thấy" và đã dẫn tới kết luận sai.
+ */
+async function checkPublic(maTraCuu, maHoSo) {
   if (!maTraCuu) return { ket: 'không có mã tra cứu' };
   const anon = new Client('anon');
-  const res = await anon.get(`/tra-cuu?code=${encodeURIComponent(maTraCuu)}`);
-  const t = plain(await res.text());
-  return {
-    status: res.status,
-    thayHoSo: /KN-\d{8}/.test(t),
-    coNoiDungQA: t.includes('QA-AUTOTEST'),
-    trich: t.slice(0, 140),
-  };
+
+  const api = await anon.get(`/api/public/petitions/${encodeURIComponent(maTraCuu)}`, { Accept: 'application/json' });
+  const body = await api.text();
+  const traCuuDuoc = api.status === 200 && body.includes(maTraCuu);
+
+  let hienTrenTrangCongKhai = null;
+  if (maHoSo) {
+    const home = await anon.get('/');
+    hienTrenTrangCongKhai = (await home.text()).includes(maHoSo);
+  }
+  return { status: api.status, traCuuDuoc, hienTrenTrangCongKhai, thayHoSo: traCuuDuoc };
 }
 
 (async () => {
@@ -83,7 +97,7 @@ async function checkPublic(maTraCuu) {
   const file = path.join(__dirname, 'results', 'created-petitions.json');
   const created = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : [];
   const pid = PET_ARG || (created.find((p) => p.id) || {}).id;
-  if (!pid) { console.error('Không có hồ sơ test. Chạy 01-create-petitions.js trước.'); process.exit(1); }
+  if (!pid) { console.error('Không có hồ sơ test. Chạy fixture-petitions.js trước.'); process.exit(1); }
   if (!PET_ARG && !created.some((p) => p.id === pid)) {
     console.error('Hồ sơ không nằm trong danh sách QA-AUTOTEST — từ chối chuyển bước.');
     process.exit(1);
@@ -104,19 +118,19 @@ async function checkPublic(maTraCuu) {
       process.exit(1);
     }
 
-    const pub = await checkPublic(s.maTraCuu);
+    const pub = await checkPublic(s.maTraCuu, s.maHoSo);
     console.log(
       `\n[${i}] ${s.giaiDoan}\n` +
       `    trạng thái   : ${s.trangThai}\n` +
       `    đơn vị giữ   : ${s.donViDangGiu}\n` +
-      `    công khai    : ${s.congKhai}  · cổng công khai: ${pub.thayHoSo ? 'TRA CỨU RA' : 'chưa ra'}\n` +
+      `    công khai    : ${s.congKhai}  · tra cứu: ${pub.traCuuDuoc ? 'RA' : 'KHÔNG RA'} · trên trang công khai: ${pub.hienTrenTrangCongKhai ? 'CÓ' : 'không'}\n` +
       `    hành động    : ${s.hanhDong.map((a) => `${a.code} (${a.label})`).join(' · ') || '(không có)'}` +
       (s.chuyenQuyTrinh.length ? `\n    chuyển QT    : ${s.chuyenQuyTrinh.join(' · ')}` : ''),
     );
 
     trace.push({
       buoc: i, giaiDoan: s.giaiDoan, trangThai: s.trangThai, donViDangGiu: s.donViDangGiu,
-      congKhai: s.congKhai, congKhaiThat: pub.thayHoSo, soMocLichSu: s.soMocLichSu,
+      congKhai: s.congKhai, traCuuDuoc: pub.traCuuDuoc, hienTrenTrangCongKhai: pub.hienTrenTrangCongKhai, soMocLichSu: s.soMocLichSu,
       hanhDongKhaDung: s.hanhDong, chuyenQuyTrinh: s.chuyenQuyTrinh,
     });
 

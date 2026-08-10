@@ -4,10 +4,10 @@
 // Chạy RIÊNG, SAU KHI các script khác đã xong. Mặc định chỉ IN RA những gì sẽ xoá
 // (dry-run) — phải thêm --confirm mới xoá thật.
 //
-//   node 03-cleanup.js                      # liệt kê, không xoá gì
-//   MTTQ_ADMIN_PASS=... node 03-cleanup.js --confirm --what=petitions
-//   MTTQ_ADMIN_PASS=... node 03-cleanup.js --confirm --what=accounts
-//   MTTQ_ADMIN_PASS=... node 03-cleanup.js --confirm --what=all
+//   node cleanup.js                      # liệt kê, không xoá gì
+//   MTTQ_ADMIN_PASS=... node cleanup.js --confirm --what=petitions
+//   MTTQ_ADMIN_PASS=... node cleanup.js --confirm --what=accounts
+//   MTTQ_ADMIN_PASS=... node cleanup.js --confirm --what=all
 
 const fs = require('fs');
 const path = require('path');

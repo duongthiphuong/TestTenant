@@ -122,7 +122,7 @@ Chuỗi chuyển bước dùng nhánh chính **QT_XA** đã dò đủ B1→B8 ng
 
 ## Kết quả
 
-- `results/caobang/playwright-report.json` — báo cáo máy đọc
+- `results/caobang/playwright-report.json` — báo cáo máy đọc (sinh lúc chạy, không commit)
 - `playwright-report/` — báo cáo HTML (`npm run report`)
 - `results/caobang/fixtures.json` — fixture đã dựng
 - `results/caobang/cleanup-queue.json` — **danh sách phải dọn cuối batch (CLN-01/CLN-02)**

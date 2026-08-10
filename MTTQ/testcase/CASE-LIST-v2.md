@@ -4,7 +4,7 @@ Ngày: 2026-08-06. Bản v2 chỉnh sửa & bổ sung từ `CASE-LIST-generated.
 review Senior QA. Nguồn: `MTTQ/docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` (hard rule, 30 chức năng chính thức) +
 `HS-03_Danh_muc_chuc_nang.docx` + `WORKFLOW_V4.md` + `ROLE_PERMISSION_MATRIX_V4.md` +
 `TEST_CHECKLIST_V4.md` + `SECURITY_NOTICE.md` + `00_PHAN_TICH_VA_CAU_HOI_LAM_RO.md` + thực nghiệm UAT
-2026-08-06 (`results/caobang/BATCH-REPORT-key-features-20260806.md`).
+2026-08-06 (báo cáo đợt đó đã xoá 2026-08-10 vì mô tả luồng cũ — các mốc `Trace: BATCH-20260806#…` bên dưới nay chỉ là dấu vết ngày khảo sát, không tra ngược được nữa).
 
 **Chưa chạy case nào trong file này.** Không có field `status`/PASS/FAIL/BLOCKED. Bằng chứng thực nghiệm
 đã có được ghi ở field `Trace:` riêng (KHÔNG phải trạng thái case, chỉ là tham chiếu tài liệu).
@@ -1064,13 +1064,14 @@ Cấu trúc xác nhận 2026-08-10 — khối: thông tin hồ sơ · `Nội dun
 - FLAG:
 - Vai trò: quyền 30
 
-**INT-05.2** [P0 · Negative · Data] Hồ sơ tạo thủ công không tự lọt cổng công khai
+**INT-05.2** [P0 · Negative · Data] Hồ sơ mới tạo: tra cứu được bằng mã, nhưng chưa lên trang công khai
 - TĐK: Vừa tạo hồ sơ `QA-AUTOTEST` (`INT-05.1`).
-- Bước: 1) VERIFY: trường `Công khai hồ sơ` = "Không công khai" / 2) Mở cổng công khai, tra bằng `{maTraCuu}` / 3) VERIFY: không ra kết quả (hoặc ra trạng thái "đang xử lý", **không** lộ nội dung) / 4) VERIFY: không xuất hiện ở danh sách trang chủ
-- Dữ liệu: —
-- Kỳ vọng: Mặc định **không công khai**. Đây là ranh giới bảo vệ dữ liệu công dân trên UAT.
-- FLAG: `DESTRUCTIVE` nếu sai — dữ liệu test lọt cổng thật.
-- Vai trò: —
+- Bước: 1) VERIFY: trường `Công khai hồ sơ` = "Không công khai" / 2) `GET /api/public/petitions/{maTraCuu}` **không đăng nhập** / 3) VERIFY: trả `200` **có** dữ liệu hồ sơ — tra cứu bằng mã luôn ra / 4) VERIFY: phản hồi **không** chứa tên người gửi, điện thoại, email, địa chỉ / 5) Mở trang công khai `/` / 6) VERIFY: hồ sơ **không** có trong danh sách
+- Dữ liệu: `{maTraCuu}` dạng `TC-YYYYMMDD-xxxxxxxxxx`
+- Kỳ vọng (bất biến): **Hai trục độc lập** — tra cứu bằng mã **luôn** ra (khách chốt 2026-08-10); cờ "Công khai hồ sơ" chỉ điều khiển việc hiện trên **trang công khai**. Mặc định hồ sơ mới: tra cứu được, chưa lên trang công khai.
+- Trace: đo 2026-08-10 trên `KN-20260810-84FE608F` — đúng cả hai; API không trả dữ liệu cá nhân
+- FLAG: **Không đo bằng HTML của `/tra-cuu`** — trang đó render bằng JS nên HTML server luôn rỗng, đo kiểu đó luôn cho "không thấy" và đã dẫn tới kết luận sai một lần. Phải gọi API.
+- Vai trò: (không cần đăng nhập)
 
 **INT-05.3** [P1 · Negative · Functional] Cảnh báo nghi trùng chặn đúng, không chặn nhầm
 - TĐK: Tài khoản có quyền 35. Đã đọc `/admin/Catalog/DuplicateCheckSettings`.

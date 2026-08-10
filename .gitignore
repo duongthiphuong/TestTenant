@@ -12,6 +12,7 @@ node_modules/
 .playwright-mcp/
 test-results/
 playwright-report/
+playwright-report.json
 __pycache__/
 *.pyc
 

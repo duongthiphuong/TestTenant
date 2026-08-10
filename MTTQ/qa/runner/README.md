@@ -1,92 +1,98 @@
-# Bộ script chạy case phân quyền — MTTQ Cao Bằng
+# Bộ chạy case — MTTQ Cao Bằng
 
-Hiện thực nhóm `PQ` và một phần `INT` của `../../testcase/CASE-LIST-v2.md` **PART 2**.
+Hiện thực các case của `../../testcase/CASE-LIST-v2.md` thành script chạy được.
 
-**Không cần browser.** Toàn bộ chạy bằng HTTP thuần (Node ≥ 18, `fetch` sẵn có, không phụ thuộc gói
-ngoài). Một lượt 18 tài khoản mất khoảng một phút — so với hàng chục lượt thao tác nếu để agent lái
-browser. Đây là tầng **T2** trong phân tầng chi phí của skill `run-tc`.
+**Không cần browser.** HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài. Một lượt toàn bộ case mất
+khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của skill `run-tc`.
 
-## An toàn — đọc trước khi chạy
+## Cấu trúc
 
-UAT chứa **dữ liệu thật của công dân**. Ba mức:
-
-| Script | Tác động | Cờ bắt buộc |
+| Tệp | Vai trò | Mutate dữ liệu? |
 |---|---|---|
-| `02-run-perm-matrix.js` | **chỉ đọc** — không tạo/sửa/xoá gì | không cần |
-| `01-create-petitions.js --discover` | **chỉ đọc** form | không cần |
-| `01-create-petitions.js` | **TẠO hồ sơ thật** | `MTTQ_ALLOW_CREATE=1` |
-| `03-cleanup.js` | liệt kê | không cần |
-| `03-cleanup.js --confirm` | **XOÁ thật** | `--confirm` |
+| `cases.js` | ★ **định nghĩa case** — ID khớp case list, kỳ vọng, hàm kiểm | không |
+| `run-cases.js` | ★ **chạy case**, ghi `results/RESULT-<ts>.md` + `.json` | không |
+| `accounts.json` | danh sách tài khoản fixture (không chứa mật khẩu) | — |
+| `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | **CÓ** |
+| `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | **CÓ** |
+| `fixture-advance.js` | đẩy hồ sơ qua các bước để có fixture ở đúng trạng thái | **CÓ** |
+| `cleanup.js` | xoá hồ sơ + tài khoản test | **CÓ** (cần `--confirm`) |
+| `lib/client.js` | HTTP client: cookie theo `(name,path)`, antiforgery, parse form | — |
 
-Mọi hồ sơ tạo ra mang tiền tố `QA-AUTOTEST`; mọi tài khoản mang tiền tố `QA-AT-`. Không script nào
-đụng vào dữ liệu không mang tiền tố đó.
+`run-cases.js` **chỉ đọc** — chạy lại bao nhiêu lần cũng được, kể cả giờ hành chính.
+Bốn script `fixture-*`/`cleanup` có cờ chặn riêng vì UAT chứa dữ liệu thật của công dân.
+
+## Ba quy tắc của bộ case
+
+1. **`PASS` phải có bằng chứng.** Mỗi case trả trường `bangChung` — số đo, status code, danh sách ID.
+   Không bằng chứng thì không PASS (luật kho, `README.md` §Nguyên tắc).
+2. **Thiếu tiền điều kiện → `BLOCKED`, không phải `PASS`.** Thiếu tài khoản, hồ sơ không ở đúng bước,
+   không quan sát được thứ cần đo — đều `BLOCKED`. **`BLOCKED` không phải PASS ngầm.**
+3. **Lỗi kỹ thuật của script → `BLOCKED`, không phải `FAIL`.** `FAIL` chỉ dành cho sản phẩm sai.
+
+> **Bẫy đã sập hai lần — đọc kỹ.** Cả hai đều là *đo thứ không quan sát được rồi coi "không thấy gì"
+> là "không có lỗi"*:
+> - `PQ-06.5` đọc chuyển bước trên hồ sơ đang ở **bước cuối** → không có chuyển bước nào → kết luận
+>   "không có đường tắt". Sai. Nay: không quan sát được thì trả `BLOCKED`.
+> - `INT-05.2` bản đầu đọc HTML `/tra-cuu`, mà trang đó render bằng **JS** nên HTML server luôn rỗng.
+>   Nay: gọi thẳng `GET /api/public/petitions/{maTraCuu}`.
+>
+> **Khi phép đo không nhìn thấy gì, mặc định phải là `BLOCKED`.**
 
 ## Chuẩn bị
 
 ```bash
 cd MTTQ/qa/runner
-export MTTQ_ADMIN_PASS='...'      # mật khẩu admin, lấy từ ../account.md (đã .gitignore)
+export MTTQ_ADMIN_PASS='...'      # mật khẩu admin — lấy từ ../account.md (đã .gitignore)
 export MTTQ_QA_PASS='...'         # mật khẩu chung của các tài khoản QA-AT-*
 ```
 
-PowerShell: `$env:MTTQ_ADMIN_PASS='...'`
-
-Đổi môi trường: `export MTTQ_BASE_URL='https://...'` (mặc định UAT Cao Bằng).
+PowerShell: `$env:MTTQ_ADMIN_PASS='...'` · Đổi môi trường: `MTTQ_BASE_URL='https://...'`
 
 ## Chạy
 
 ```bash
-# 1. Xem form tạo hồ sơ có những field gì (chưa tạo gì cả)
-node 01-create-petitions.js --discover
+# Chạy case (an toàn, chỉ đọc)
+node run-cases.js
+node run-cases.js --id=PQ-05                 # chỉ nhóm PQ-05
+node run-cases.js --only=PQ-03.1,INT-05.2
 
-# 2. Tạo hồ sơ test — 1 hồ sơ cấp xã + 1 hồ sơ cấp tỉnh
-MTTQ_ALLOW_CREATE=1 node 01-create-petitions.js --count=1 --level=xa
-MTTQ_ALLOW_CREATE=1 node 01-create-petitions.js --count=1 --level=tinh
+# Dựng fixture (mutate — chỉ khi cần)
+MTTQ_ALLOW_CREATE=1  node fixture-accounts.js --ward="Phường Thục Phán"
+MTTQ_ALLOW_CREATE=1  node fixture-petitions.js --count=1 --level=xa
+MTTQ_ALLOW_ADVANCE=1 node fixture-advance.js --path=full
 
-# 3. Chạy ma trận phân quyền trên toàn bộ 18 tài khoản
-node 02-run-perm-matrix.js
-
-# Chỉ vài tài khoản
-node 02-run-perm-matrix.js --only=QA-AT-songanh,QA-AT-viewer-dv
-
-# 4. Dọn (liệt kê trước, xoá sau)
-node 03-cleanup.js
-MTTQ_ADMIN_PASS=... node 03-cleanup.js --confirm --what=all
+# Dọn (liệt kê trước, xoá sau)
+node cleanup.js
+node cleanup.js --confirm --what=all
 ```
+
+Mọi hồ sơ tạo ra mang tiền tố `QA-AUTOTEST`; mọi tài khoản mang tiền tố `QA-AT-`.
+Không script nào đụng dữ liệu ngoài hai tiền tố đó.
 
 ## Đầu ra
 
 | Tệp | Nội dung |
 |---|---|
+| `results/RESULT-<ts>.md` | báo cáo: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
+| `results/RESULT-<ts>.json` | dữ liệu thô |
 | `results/created-petitions.json` | hồ sơ đã tạo — **nguồn để dọn**, đừng xoá tay |
-| `results/perm-matrix-<ts>.json` | dữ liệu thô của lượt chạy |
-| `results/perm-matrix-<ts>.md` | báo cáo đọc được: bảng truy cập trang · phạm vi dữ liệu · nút hành động |
 
-Báo cáo được **ghi đè sau mỗi tài khoản**, nên crash giữa chừng vẫn còn dữ liệu của các tài khoản đã chạy.
+Báo cáo ghi đè sau **mỗi case**, nên crash giữa chừng vẫn còn kết quả đã chạy.
+Cả thư mục `results/` nằm trong `.gitignore` — bản chọn lọc giao khách ở `MTTQ/results/caobang/`.
 
-## Case được bao phủ
+## Ba cái bẫy kỹ thuật của hệ thống, đã xử lý trong `lib/client.js`
 
-| Case | Cách kiểm |
-|---|---|
-| `PQ-01.3` | truy cập `/admin/SeedTools`, `/admin/Settings/EmailTemplates` — chức năng không vai trò nào có quyền |
-| `PQ-01.5` | so nút hành động trên hồ sơ với ma trận quyền §0.5 → trả lời `Q-MTTQ-44` |
-| `PQ-03.1` | cột "Tổng hồ sơ" theo từng đơn vị |
-| `PQ-03.2` | cột "Đơn vị trong dropdown" — bộ lọc có áp phạm vi không |
-| `PQ-03.4` | so `VIEWER_TINH` với `VIEWER_DON_VI` |
-| `PQ-04.1` | `QA-AT-multirole` — quyền có hợp nhất không |
-| `PQ-04.3` | `QA-AT-norole`, `QA-AT-selfreg` — fail-closed hay fail-open |
-| `PQ-05.5` | endpoint `PermissionManagementModal` có bị chặn với tài khoản thường không |
+1. **Cookie phải lưu theo cặp `(name, path)`.** `GET /admin/Petitions/CreateManual` trả lệnh xoá
+   cookie antiforgery ở `path=/admin`, trong khi cookie gốc đặt ở `path=/`. Jar bỏ qua path sẽ xoá
+   nhầm → mọi POST form sau đó `400`.
+2. **Form `CreateManual` dùng `multipart/form-data`.** Gửi `urlencoded` cho ra `400` y hệt lỗi trên,
+   rất dễ chẩn đoán nhầm.
+3. **Razor mã hoá tiếng Việt thành entity** (`T&#x1ED5;ng h&#x1ED3; s&#x1A1;`). Bỏ thẻ HTML không đủ,
+   phải decode entity mới khớp được nhãn tiếng Việt.
 
-**Chưa bao phủ** (cần thao tác ghi, phải viết riêng): `PQ-01.2` (bấm nút admin không có quyền),
-`PQ-02.1` (phát lại request bằng tài khoản thiếu quyền), `PQ-02.2`/`PQ-02.3` (đổi quyền / khoá tài
-khoản — nhóm `DESTRUCTIVE`).
+## Ba cái bẫy của chính hệ thống khi chấm kết quả
 
-## Ba cái bẫy đã gặp, đừng lặp lại
-
-1. **Đăng nhập ABP trả 3–4 hop redirect, `Set-Cookie` nằm ở hop giữa.** `fetch` với `redirect:'follow'`
-   nuốt mất chúng → phiên không được thiết lập. `lib/client.js` đi từng hop bằng `redirect:'manual'`.
-2. **`POST /api/identity/users` nhận `organizationUnitIds` nhưng bỏ qua âm thầm**, vẫn trả `200`.
-   Phải gọi thêm `PUT /api/identity/users/{id}` mới gán được đơn vị. Đã báo dev (lỗi #3 trong
-   `results/caobang/BATCH-REPORT-phanquyen-20260810.md`).
-3. **`MustChangePassword` là trường bắt buộc nhưng nằm trong `extraProperties`**, không phải trường
-   cấp 1. Thiếu → `400`.
+1. **Trả `200` cho thao tác bị từ chối** — không thông báo lỗi, không redirect sang AccessDenied.
+   Dấu hiệu phân biệt: URL cuối **giữ `?handler=…`** thay vì quay về trang chi tiết sạch.
+2. **`POST /api/identity/users` bỏ qua `organizationUnitIds`** mà vẫn trả `200`. Phải `PUT` lần hai.
+3. **`MustChangePassword` là trường bắt buộc nhưng nằm trong `extraProperties`.**

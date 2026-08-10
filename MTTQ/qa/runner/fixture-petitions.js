@@ -4,14 +4,14 @@
 // !!! UAT CHỨA DỮ LIỆU THẬT CỦA CÔNG DÂN !!!
 // Script này TẠO hồ sơ trên hệ thống thật → phải bật cờ MTTQ_ALLOW_CREATE=1 mới chạy.
 // Mọi hồ sơ tạo ra mang tiền tố QA-AUTOTEST và được ghi vào results/created-petitions.json
-// để 03-cleanup.js dọn. Không mutate bất kỳ hồ sơ có sẵn nào.
+// để cleanup.js dọn. Không mutate bất kỳ hồ sơ có sẵn nào.
 //
 // KHÔNG đoán tên field: script tự đọc form thật, liệt kê input/select, chọn option hợp lệ
 // đầu tiên cho các dropdown bắt buộc. Chạy `--discover` để xem form có gì trước khi tạo.
 //
-//   node 01-create-petitions.js --discover          # chỉ in cấu trúc form, KHÔNG tạo gì
-//   MTTQ_ALLOW_CREATE=1 node 01-create-petitions.js --count=2 --level=xa
-//   MTTQ_ALLOW_CREATE=1 node 01-create-petitions.js --count=2 --level=tinh
+//   node fixture-petitions.js --discover          # chỉ in cấu trúc form, KHÔNG tạo gì
+//   MTTQ_ALLOW_CREATE=1 node fixture-petitions.js --count=2 --level=xa
+//   MTTQ_ALLOW_CREATE=1 node fixture-petitions.js --count=2 --level=tinh
 
 const fs = require('fs');
 const path = require('path');
@@ -175,5 +175,5 @@ function firstRealOption(field) {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify(created, null, 2), 'utf8');
   console.log(`\nĐã ghi ${created.length} hồ sơ vào ${path.relative(process.cwd(), OUT_FILE)}`);
-  console.log('Nhớ chạy 03-cleanup.js khi kết thúc đợt kiểm thử.');
+  console.log('Nhớ chạy cleanup.js khi kết thúc đợt kiểm thử.');
 })();

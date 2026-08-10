@@ -5,7 +5,7 @@ Ngày sinh: 2026-08-06. Nguồn: `MTTQ/docs/danh-sach-chuc-nang-CHINH-THUC.xlsx`
 `TEST_CHECKLIST_V4.md` (153 dòng `□`, chuyển đổi toàn bộ, không bỏ sót — con số "73" trong bảng tổng hợp
 cuối `TEST_CHECKLIST_V4.md` là gộp thô theo nhóm lớn, KHÔNG khớp số dòng `□` thật; case list này dùng số
 dòng `□` thật, đầy đủ hơn) + `00_PHAN_TICH_VA_CAU_HOI_LAM_RO.md` (21 câu hỏi mở) + kết quả chạy thử thật
-trên UAT ngày 2026-08-06 (xem `results/caobang/BATCH-REPORT-key-features-20260806.md`).
+trên UAT ngày 2026-08-06 (báo cáo đợt đó đã xoá 2026-08-10 vì mô tả luồng cũ, nay không còn đúng).
 
 **Chưa chạy case nào trong file này** (đây là bước SINH, không phải RUN — xem hard rule 6 của
 `PROMPT-generate-testcase.md`). Không có field `status`/PASS/FAIL/BLOCKED.

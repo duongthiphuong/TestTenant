@@ -1,23 +1,110 @@
 {
   "_note": "Tài khoản fixture do 00-create-accounts tạo (hoặc tạo tay). KHÔNG ghi mật khẩu vào file này — truyền qua MTTQ_QA_PASS. Xem README.",
   "accounts": [
-    { "user": "QA-AT-mttq-xa-a",      "role": "MTTQ_XA_PHUONG",      "unit": "Ủy ban MTTQ Việt Nam Xã Đình Phong" },
-    { "user": "QA-AT-mttq-xa-b",      "role": "MTTQ_XA_PHUONG",      "unit": "Ủy ban MTTQ Việt Nam Xã Đàm Thủy" },
-    { "user": "QA-AT-mttq-tinh",      "role": "MTTQ_TINH",           "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng" },
-    { "user": "QA-AT-hdnd-xa-a",      "role": "HDND_XA_PHUONG",      "unit": "HĐND Xã Đình Phong" },
-    { "user": "QA-AT-hdnd-tinh",      "role": "HDND_TINH",           "unit": "HĐND tỉnh Cao Bằng" },
-    { "user": "QA-AT-ubnd-xa-a",      "role": "UBND_XA_PHUONG",      "unit": "UBND Xã Đình Phong" },
-    { "user": "QA-AT-ubnd-tinh",      "role": "UBND_TINH",           "unit": "UBND tỉnh Cao Bằng" },
-    { "user": "QA-AT-songanh",        "role": "SO_NGANH_UBND_TINH",  "unit": "Sở Nông nghiệp và Môi trường" },
-    { "user": "QA-AT-so-congthuong",  "role": "SO_NGANH_UBND_TINH",  "unit": "Sở Công Thương" },
-    { "user": "QA-AT-so-giaoduc",     "role": "SO_NGANH_UBND_TINH",  "unit": "Sở Giáo dục và Đào tạo" },
-    { "user": "QA-AT-admin-super",    "role": "ADMIN_SUPER",         "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng" },
-    { "user": "QA-AT-admin-hdnd",     "role": "ADMIN_HDND",          "unit": "HĐND tỉnh Cao Bằng" },
-    { "user": "QA-AT-admin-ubnd",     "role": "ADMIN_UBND",          "unit": "UBND tỉnh Cao Bằng" },
-    { "user": "QA-AT-viewer-tinh",    "role": "VIEWER_TINH",         "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng" },
-    { "user": "QA-AT-viewer-dv",      "role": "VIEWER_DON_VI",       "unit": "UBND Xã Đình Phong" },
-    { "user": "QA-AT-multirole",      "role": "MTTQ_XA_PHUONG+HDND_XA_PHUONG", "unit": "Ủy ban MTTQ Việt Nam Xã Đình Phong" },
-    { "user": "QA-AT-norole",         "role": "(không vai trò)",     "unit": "UBND Xã Đình Phong" },
-    { "user": "QA-AT-selfreg",        "role": "(không vai trò)",     "unit": "(không đơn vị)" }
+    {
+      "user": "QA-AT-mttq-xa-a",
+      "role": "MTTQ_XA_PHUONG",
+      "unit": "Ủy ban MTTQ Việt Nam Xã Đình Phong"
+    },
+    {
+      "user": "QA-AT-mttq-xa-b",
+      "role": "MTTQ_XA_PHUONG",
+      "unit": "Ủy ban MTTQ Việt Nam Xã Đàm Thủy"
+    },
+    {
+      "user": "QA-AT-mttq-tinh",
+      "role": "MTTQ_TINH",
+      "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-hdnd-xa-a",
+      "role": "HDND_XA_PHUONG",
+      "unit": "HĐND Xã Đình Phong"
+    },
+    {
+      "user": "QA-AT-hdnd-tinh",
+      "role": "HDND_TINH",
+      "unit": "HĐND tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-ubnd-xa-a",
+      "role": "UBND_XA_PHUONG",
+      "unit": "UBND Xã Đình Phong"
+    },
+    {
+      "user": "QA-AT-ubnd-tinh",
+      "role": "UBND_TINH",
+      "unit": "UBND tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-songanh",
+      "role": "SO_NGANH_UBND_TINH",
+      "unit": "Sở Nông nghiệp và Môi trường"
+    },
+    {
+      "user": "QA-AT-so-congthuong",
+      "role": "SO_NGANH_UBND_TINH",
+      "unit": "Sở Công Thương"
+    },
+    {
+      "user": "QA-AT-so-giaoduc",
+      "role": "SO_NGANH_UBND_TINH",
+      "unit": "Sở Giáo dục và Đào tạo"
+    },
+    {
+      "user": "QA-AT-admin-super",
+      "role": "ADMIN_SUPER",
+      "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-admin-hdnd",
+      "role": "ADMIN_HDND",
+      "unit": "HĐND tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-admin-ubnd",
+      "role": "ADMIN_UBND",
+      "unit": "UBND tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-viewer-tinh",
+      "role": "VIEWER_TINH",
+      "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-viewer-dv",
+      "role": "VIEWER_DON_VI",
+      "unit": "UBND Xã Đình Phong"
+    },
+    {
+      "user": "QA-AT-multirole",
+      "role": "MTTQ_XA_PHUONG+HDND_XA_PHUONG",
+      "unit": "Ủy ban MTTQ Việt Nam Xã Đình Phong"
+    },
+    {
+      "user": "QA-AT-norole",
+      "role": "(không vai trò)",
+      "unit": "UBND Xã Đình Phong"
+    },
+    {
+      "user": "QA-AT-selfreg",
+      "role": "(không vai trò)",
+      "unit": "(không đơn vị)"
+    },
+    {
+      "user": "QA-AT-mttq-phuong-thuc-phan",
+      "role": "MTTQ_XA_PHUONG",
+      "unit": "Ủy ban MTTQ Việt Nam Phường Thục Phán"
+    },
+    {
+      "user": "QA-AT-hdnd-phuong-thuc-phan",
+      "role": "HDND_XA_PHUONG",
+      "unit": "HĐND Phường Thục Phán"
+    },
+    {
+      "user": "QA-AT-ubnd-phuong-thuc-phan",
+      "role": "UBND_XA_PHUONG",
+      "unit": "UBND Phường Thục Phán"
+    }
   ]
 }

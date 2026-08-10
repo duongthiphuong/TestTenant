@@ -54,24 +54,29 @@ Dự kiến 220 case, **đã viết 115**. Chưa viết: `WF` (quy trình — ph
 |---|---|---|
 | `CASE-LIST-generated.md` | v1, 148 case | v2 đã liệt kê 14 lỗi của nó (kỳ vọng "chưa rõ", không có bước VERIFY, không teardown…) |
 | `PROMPT-generate-testcase.md` | prompt đã sinh ra v1 | đường dẫn trong file trỏ về bố cục cũ |
-| `scripts-b1-b7/` | script Playwright đi luồng B1→B7 | **đã hỏng** — mọi tên bước/nút trong đó không còn tồn tại |
 
 ### `qa/runner/` — bộ script đang dùng
 
-HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài, **không cần browser**. Một lượt 18 tài khoản ~1 phút.
+HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài, **không cần browser**. Một lượt toàn bộ case ~1 phút.
 
-| Script | Việc | Có mutate? |
+| Tệp | Việc | Có mutate? |
 |---|---|---|
-| `01-create-petitions.js` | tạo hồ sơ test (`--discover` để xem form trước) | có — cần `MTTQ_ALLOW_CREATE=1` |
-| `02-run-perm-matrix.js` | ma trận phân quyền toàn bộ tài khoản | **không** |
-| `03-cleanup.js` | dọn hồ sơ + tài khoản | có — cần `--confirm` |
-| `04-discover-workflow.js` | dò cấu hình quy trình + cơ chế chuyển bước | **không** |
-| `05-walk-workflow.js` | đi hết luồng tạo → duyệt | có — cần `MTTQ_ALLOW_ADVANCE=1` |
-| `06-check-publish.js` | kiểm bước công khai ở cuối luồng | có — cần `MTTQ_ALLOW_ADVANCE=1` |
-| `07-check-identity-crud.js` | ai thêm/sửa/xoá được người dùng | có — tự dọn ngay |
-| `08-check-login.js` | tài khoản đăng nhập được không | **không** |
+| `cases.js` | ★ định nghĩa case — ID khớp `CASE-LIST-v2.md`, kỳ vọng, hàm kiểm | **không** |
+| `run-cases.js` | ★ chạy case, ghi `results/RESULT-<ts>.md` + `.json` | **không** |
+| `accounts.json` | danh sách tài khoản fixture (không chứa mật khẩu) | — |
+| `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | có — `MTTQ_ALLOW_CREATE=1` |
+| `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | có — `MTTQ_ALLOW_CREATE=1` |
+| `fixture-advance.js` | đẩy hồ sơ qua các bước để có fixture đúng trạng thái | có — `MTTQ_ALLOW_ADVANCE=1` |
+| `cleanup.js` | xoá hồ sơ + tài khoản test | có — cần `--confirm` |
 
-Chi tiết cách chạy: `qa/runner/README.md`.
+Chi tiết cách chạy và ba luật chấm (PASS phải có bằng chứng · thiếu tiền điều kiện là BLOCKED · lỗi
+script là BLOCKED chứ không FAIL): `qa/runner/README.md`.
+
+### `testcase/PROMPT-kiem-phan-quyen.md`
+
+Prompt kiểm phân quyền: ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì. Chứa 8 quy tắc nghiệp vụ
+khách đã chốt (`R-01`…`R-08`) và **bảng kỳ vọng cần khách điền** — chưa điền thì case màn hình phải
+ghi `BLOCKED`, không lấy hiện trạng làm kỳ vọng.
 
 ### `qa/playwright-pub/` — bộ PUB
 
@@ -82,8 +87,8 @@ Chi tiết cách chạy: `qa/runner/README.md`.
 
 | Tệp | Nội dung |
 |---|---|
-| `BATCH-REPORT-key-features-20260806.md` | đợt khảo sát đầu, luồng cũ |
-| `BATCH-REPORT-phanquyen-20260810.md` | **mới nhất** — phân quyền + luồng tạo→duyệt, 13 lỗi ghi nhận |
+| `BUG-LIST-20260810.md` | **mới nhất** — danh sách lỗi để log, kèm bước tái hiện |
+| `qa/runner/results/RESULT-*.md` | kết quả chạy case tự động (gitignore, sinh lại bằng `run-cases.js`) |
 
 Kết quả thô của `qa/runner` nằm ở `qa/runner/results/` — đã `.gitignore` vì là trạng thái cục bộ.
 
@@ -96,9 +101,8 @@ cd MTTQ/qa/runner
 export MTTQ_ADMIN_PASS='...'      # lấy từ ../account.md (đã .gitignore)
 export MTTQ_QA_PASS='...'         # mật khẩu chung các tài khoản QA-AT-*
 
-node 02-run-perm-matrix.js                    # an toàn, chỉ đọc
-node 04-discover-workflow.js                  # an toàn, chỉ đọc
-node 08-check-login.js --all                  # an toàn, chỉ đọc
+node run-cases.js                 # toàn bộ case — an toàn, chỉ đọc
+node run-cases.js --id=PQ-05      # riêng nhóm quản trị
 ```
 
 PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`.
@@ -109,8 +113,10 @@ PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`.
 
 | Việc | Chặn ở đâu |
 |---|---|
-| Bước **công khai** cuối luồng | chưa chạy được — nghi không vai trò nào vừa giữ bước vừa có quyền 42 (`PQ-06.6`) |
-| Luồng `QT_TINH` 6 bước | chưa chạy, có thêm nhánh "Chuyển Trung ương" |
+| **Bảng kỳ vọng màn hình theo vai trò** | chờ khách điền §2 của `testcase/PROMPT-kiem-phan-quyen.md` — chưa có thì case màn hình `BLOCKED` |
+| `VIEWER_TINH` vs `VIEWER_DON_VI` | chờ khách chốt phạm vi từng loại |
+| Sở/ngành có được tạo hồ sơ / lập báo cáo không | chờ khách chốt |
 | Phân hệ `WF` | chưa viết case — phải viết lại theo cấu hình quy trình động |
 | Rà lại `PUB` 54 case | tên bước cũ đã biến mất |
-| **Dọn 18 tài khoản + 2 hồ sơ test** | đang giữ để chạy tiếp — **phải xoá khi kết thúc đợt** |
+| Case cần thao tác ghi (`R-02a`, `R-02b`, `R-02c`) | chạy riêng có kiểm soát, chưa đưa vào bộ tự động |
+| **Dọn 21 tài khoản + 2 hồ sơ test** | đang giữ để chạy tiếp — **phải xoá khi kết thúc đợt** |
