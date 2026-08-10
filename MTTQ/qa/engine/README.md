@@ -1,6 +1,7 @@
 # Bộ chạy case — MTTQ Cao Bằng
 
-Hiện thực các case của `../../testcase/CASE-LIST-v2.md` thành script chạy được.
+Hiện thực các case của `../../testcase/CASE-LIST-pub-int-rpt.md` (nhóm `INT`, `RPT`) và
+`../../phanquyen/testcase.md` (nhóm `PQ`) thành script chạy được.
 
 **Không cần browser.** HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài. Một lượt toàn bộ case mất
 khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của skill `run-tc`.
@@ -11,7 +12,7 @@ khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của 
 |---|---|---|
 | `cases.js` | ★ **định nghĩa case** — ID khớp case list, kỳ vọng, hàm kiểm | không |
 | `run-cases.js` | ★ **chạy case** → báo cáo vào `../../results/caobang/`, thô vào `results/` | không |
-| `accounts.json` | danh sách tài khoản fixture (không chứa mật khẩu) | — |
+| `../../phanquyen/tai-khoan.json` | danh sách tài khoản fixture (không chứa mật khẩu) — đọc bởi `run-cases.js` | — |
 | `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | **CÓ** |
 | `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | **CÓ** |
 | `fixture-advance.js` | đẩy hồ sơ qua các bước để có fixture ở đúng trạng thái | **CÓ** |
@@ -41,7 +42,7 @@ Bốn script `fixture-*`/`cleanup` có cờ chặn riêng vì UAT chứa dữ li
 ## Chuẩn bị
 
 ```bash
-cd MTTQ/qa/runner
+cd MTTQ/qa/engine
 export MTTQ_ADMIN_PASS='...'      # mật khẩu admin — lấy từ ../account.md (đã .gitignore)
 export MTTQ_QA_PASS='...'         # mật khẩu chung của các tài khoản QA-AT-*
 ```

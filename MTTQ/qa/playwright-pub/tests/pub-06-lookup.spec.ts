@@ -152,7 +152,7 @@ test.describe('PUB-06 Tra cứu theo mã', () => {
     test.skip(
       n === 0,
       'DEPENDS:WF-05.5 — hồ sơ FIX-08 chưa có tệp nào được đánh dấu công khai. WF-05.5 nằm ở PART2 của ' +
-        'CASE-LIST-v2.md (chưa soạn), nên fixture chưa gắn được tệp công khai.',
+        'CASE-LIST-pub-int-rpt.md (chưa soạn), nên fixture chưa gắn được tệp công khai.',
     );
 
     const href = await fileLinks.first().getAttribute('href');

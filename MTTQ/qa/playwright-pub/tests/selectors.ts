@@ -5,7 +5,7 @@ import { Page, Locator } from '@playwright/test';
  *
  * [CONFIRMED]  = đã chạm DOM thật ngày 2026-08-06 (bộ script B1→B7 nay đã xoá vì luồng đổi +
  *                báo cáo khảo sát 2026-08-06, nay đã xoá). Đổi chỉ khi app đổi.
- * [FROM-SPEC]  = nhãn trích nguyên văn từ CASE-LIST-v2.md (người soạn case đọc trên UI thật) nhưng
+ * [FROM-SPEC]  = nhãn trích nguyên văn từ CASE-LIST-pub-int-rpt.md (người soạn case đọc trên UI thật) nhưng
  *                CHƯA được script nào chạm vào DOM. Nếu locator không khớp lúc chạy → đó là việc phải
  *                dò UI (D-xx), KHÔNG được tự đổi assertion cho khớp.
  *

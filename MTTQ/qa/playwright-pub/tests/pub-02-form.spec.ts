@@ -449,7 +449,7 @@ test.describe('PUB-02 Form gửi kiến nghị', () => {
     // Nơi 3 — xuất Excel: cần nút export ở danh sách nội bộ.
     test.info().annotations.push({
       type: 'note',
-      description: 'VERIFY bước 5 (xuất Excel) thuộc phân hệ RPT/INT — nằm ở PART2 của CASE-LIST-v2.md, chưa soạn case.',
+      description: 'VERIFY bước 5 (xuất Excel) thuộc phân hệ RPT/INT — nằm ở PART2 của CASE-LIST-pub-int-rpt.md, chưa soạn case.',
     });
   });
 

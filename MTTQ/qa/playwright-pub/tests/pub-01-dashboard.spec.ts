@@ -20,7 +20,7 @@ import {
   realOptions,
 } from './dom';
 
-// PUB-01 Dashboard công khai — 15 case (PUB-01.1 … PUB-01.15) của CASE-LIST-v2.md.
+// PUB-01 Dashboard công khai — 15 case (PUB-01.1 … PUB-01.15) của CASE-LIST-pub-int-rpt.md.
 // Case đọc-only, KHÔNG mutate dữ liệu. Case cần fixture sẽ skip kèm lý do nếu chưa `npm run seed`.
 
 test.describe('PUB-01 Dashboard công khai', () => {

@@ -1,10 +1,10 @@
-# Script tự động — CASE-LIST-v2.md (MTTQ Cao Bằng)
+# Script tự động — CASE-LIST-pub-int-rpt.md (MTTQ Cao Bằng)
 
 Hiện thực bằng Playwright cho **phân hệ PUB** của
-`../../testcase/CASE-LIST-v2.md` — 54 case (PUB-01.1 … PUB-06.8), chạy ra **73 test** vì các
+`../../testcase/CASE-LIST-pub-int-rpt.md` — 54 case (PUB-01.1 … PUB-06.8), chạy ra **73 test** vì các
 case data-driven được tách thành 1 test cho mỗi bộ dữ liệu.
 
-> **Phạm vi:** `CASE-LIST-v2.md` kết thúc ở dòng `<!--PART2-->` sau PUB-06.8. Các phân hệ INT / WF / TA /
+> **Phạm vi:** `CASE-LIST-pub-int-rpt.md` kết thúc ở dòng `<!--PART2-->` sau PUB-06.8. Các phân hệ INT / WF / TA /
 > RPT / SYS / SEC / PERF / CLN / EXT (166 case còn lại theo Mục lục) **chưa có trong file**, nên chưa
 > viết được script. Chỗ nào case PUB tham chiếu sang PART2 (vd `WF-05.5` tạo tệp công khai cho PUB-06.5)
 > thì test skip kèm đúng lý do đó thay vì giả định hành vi.

@@ -1,5 +1,10 @@
 'use strict';
-// Bộ case thực thi được, ánh xạ 1–1 với ../../testcase/CASE-LIST-v2.md.
+// ĐÂY LÀ CODE (tầng 2) — không phải kịch bản. Mỗi ID dưới đây (vd `PQ-03.1`) là bản DỊCH SANG CODE
+// của đúng case cùng ID trong tầng 1 (văn bản, người đọc):
+//   ID bắt đầu PUB-/INT-/RPT-  → mô tả bằng lời nằm ở ../../testcase/CASE-LIST-pub-int-rpt.md
+//   ID bắt đầu PQ-             → mô tả bằng lời nằm ở ../../phanquyen/testcase.md
+// KHÔNG PHẢI mọi case ở hai file trên đều có mặt ở đây — thiếu thì phải test tay theo file gốc.
+// Xem sơ đồ đầy đủ + bảng coverage: ../../README.md §"Hai tầng" và ../../phanquyen/nghiep-vu.md §5.
 //
 // Mỗi case trả về { status, kyVong, thucTe, bangChung }:
 //   PASS    — kỳ vọng đúng, CÓ bằng chứng
@@ -137,7 +142,11 @@ module.exports = [
     id: 'PQ-01.2', uuTien: 'P0', loai: 'Security',
     ten: 'Super admin có đủ quyền thao tác nghiệp vụ (hủy · công khai · chuyển quy trình)',
     async run(ctx) {
-      // R-06: khách chốt "admin được thao tác". Đọc thẳng ma trận quyền của ADMIN_SUPER.
+      // R-06 (chốt 2026-08-11, mở rộng): ADMIN_SUPER phải có MỌI quyền thao tác nghiệp vụ.
+      // Case này chỉ kiểm được 3 quyền tồn tại như mục riêng trong ma trận 63 quyền (Hủy/Công khai/
+      // Move) — các khả năng khác của R-06 (chuyển bước, tiến độ, file, kết quả, phối hợp) không
+      // phải quyền rời trong ma trận này, đi theo cơ chế "người được giao xử lý bước" (xem PQ-01.5),
+      // nên KHÔNG kiểm được ở đây — cần case hành vi riêng, chưa viết.
       const r = await ctx.admin.get(
         '/AbpPermissionManagement/PermissionManagementModal?providerName=R&providerKey=ADMIN_SUPER',
         { 'X-Requested-With': 'XMLHttpRequest' });
@@ -155,9 +164,9 @@ module.exports = [
         if (!o) { thieu.push(`${nhan} (không tìm thấy trong ma trận)`); continue; }
         if (!/\bchecked\b/.test(o.the)) thieu.push(nhan);
       }
-      const kyVong = 'R-06: ADMIN_SUPER được cấp cả 3 quyền Hủy hồ sơ · Công khai hồ sơ · Chuyển quy trình';
+      const kyVong = 'R-06 (chốt 2026-08-11): ADMIN_SUPER được cấp cả 3 quyền Hủy hồ sơ · Công khai hồ sơ · Chuyển quy trình';
       return thieu.length
-        ? FAIL(kyVong, `thiếu ${thieu.length}/3 quyền: ${thieu.join(', ')}`, 'đọc từ PermissionManagementModal của ADMIN_SUPER')
+        ? FAIL(kyVong, `thiếu ${thieu.length}/3 quyền: ${thieu.join(', ')} — đây là LỖI cần sửa, không còn là câu hỏi mở`, 'đọc từ PermissionManagementModal của ADMIN_SUPER')
         : PASS(kyVong, 'đủ cả 3 quyền', 'ma trận ADMIN_SUPER');
     },
   },
@@ -307,9 +316,13 @@ module.exports = [
       if (!da || !db) return BLOCKED('không mở được màn hồ sơ');
       const chung = da.ids.filter((x) => db.ids.includes(x));
       const kyVong = 'Hai đơn vị khác nhau không thấy chung hồ sơ nào ở chế độ Đang xử lý';
-      return chung.length
-        ? FAIL(kyVong, `${chung.length} hồ sơ trùng`, `trùng: ${chung.slice(0, 3).join(', ')}`)
-        : PASS(kyVong, `A=${da.tong} hồ sơ · B=${db.tong} hồ sơ · giao nhau 0`, `A ids=${da.ids.length}, B ids=${db.ids.length}`);
+      if (chung.length) return FAIL(kyVong, `${chung.length} hồ sơ trùng`, `trùng: ${chung.slice(0, 3).join(', ')}`);
+      // Cả hai cùng 0 không chứng minh được phạm vi tách biệt đúng — có thể cả hai đang bị lỗi
+      // khác (sai địa bàn, fixture chưa xong). Cùng luật đã áp cho PQ-03.4.
+      if (!da.tong && !db.tong) {
+        return BLOCKED(`cả hai đều thấy 0 hồ sơ — chưa chứng minh được phạm vi tách biệt (A=${da.tong}, B=${db.tong}); kiểm lại địa bàn tài khoản có khớp hồ sơ test không`);
+      }
+      return PASS(kyVong, `A=${da.tong} hồ sơ · B=${db.tong} hồ sơ · giao nhau 0`, `A ids=${da.ids.length}, B ids=${db.ids.length}`);
     },
   },
   {
@@ -513,6 +526,33 @@ module.exports = [
       const kyVong = 'Đơn vị chỉ theo dõi: chỉ đọc, không có form ghi nào';
       const bc = co.length ? co.map(([k]) => k).join(', ') : '(không có form ghi)';
       return co.length ? FAIL(kyVong, `còn ${co.length} chức năng ghi: ${bc}`, bc) : PASS(kyVong, 'chỉ đọc', bc);
+    },
+  },
+  {
+    id: 'PQ-06.8', uuTien: 'P1', loai: 'Functional',
+    ten: 'Đơn vị đang giữ có đủ nút Hủy tiếp nhận · Giao phối hợp · Chuyển quy trình',
+    canHoSo: true,
+    can: ['QA-AT-mttq-tinh'],
+    async run(ctx) {
+      // Chốt 2026-08-11: đơn vị đang giữ được cả 3 thao tác này (khác PQ-06.7 — chiều ngược lại,
+      // đơn vị chỉ theo dõi thì KHÔNG được cái nào). Đây mới là kiểm bằng chứng có nút — theo luật 5
+      // (thấy nút ≠ bấm được), case này KHÔNG thay thế việc bấm thật; chỉ xác nhận nút không bị ẩn sai.
+      const hs = ctx.hoSo.find((h) => h.level === 'tinh') || ctx.hoSo[0];
+      if (!hs) return BLOCKED('chưa có hồ sơ test');
+      const c = await ctx.dangNhap('QA-AT-mttq-tinh');
+      if (!c) return BLOCKED('không đăng nhập được');
+      const p = await danhSach(c, 'Processing');
+      if (!p || !p.ids.includes(hs.id)) return BLOCKED('hồ sơ test không nằm ở chế độ Đang xử lý của tài khoản này');
+      const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
+      if (isDenied(r) || r.status === 404) return BLOCKED(`không mở được chi tiết (${r.status})`);
+      const kn = khaNangGhi(await r.text());
+      const kyVong = 'Đơn vị đang giữ có nút Hủy tiếp nhận · Giao đơn vị phối hợp · Chuyển quy trình (chốt 2026-08-11)';
+      const thieu = [];
+      if (!kn.huy) thieu.push('Hủy tiếp nhận');
+      if (!kn.giaoPhoiHop) thieu.push('Giao đơn vị phối hợp');
+      if (!kn.chuyenQT) thieu.push('Chuyển quy trình');
+      const bc = `huy=${kn.huy} · giaoPhoiHop=${kn.giaoPhoiHop} · chuyenQT=${kn.chuyenQT}`;
+      return thieu.length ? FAIL(kyVong, `thiếu: ${thieu.join(', ')}`, bc) : PASS(kyVong, 'đủ cả ba', bc);
     },
   },
   {

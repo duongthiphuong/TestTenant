@@ -122,7 +122,7 @@ function firstRealOption(field) {
     set('Input.SenderAddress', `${MARK} địa chỉ kiểm thử`);
     set('Input.Content', `${MARK} nội dung kiểm thử ${stamp} — hồ sơ do QA tạo tự động, vui lòng bỏ qua.`);
     set('Input.Proposal', `${MARK} kiến nghị kiểm thử ${stamp}`);
-    set('Input.SourceNote', `${MARK} nguồn: script qa/runner`);
+    set('Input.SourceNote', `${MARK} nguồn: script qa/engine`);
     // ResultContent là kết quả giải quyết — KHÔNG điền lúc tạo, để hồ sơ bắt đầu ở trạng thái sạch
     set('Input.ResultContent', '');
 
