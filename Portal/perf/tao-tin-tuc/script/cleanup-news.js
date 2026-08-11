@@ -37,9 +37,17 @@ if (!USERNAME || !PASSWORD) {
   throw new Error('Thieu QC_USER / QC_PASS — chay: k6 run -e QC_USER=... -e QC_PASS=... tao-tin-tuc/script/cleanup-news.js');
 }
 
-// Tu khoa loc tieu de — khop voi tien to "[LoadTest] Tin tuc LoadTest600-..."
-// dat trong create-news.js. Doi lai bang -e TITLE_FILTER=... neu can loc hep hon.
-const TITLE_FILTER = __ENV.TITLE_FILTER || 'LoadTest';
+// Tu khoa loc tieu de — MAC DINH 'LoadTest600', khop DUY NHAT voi tieu de do
+// create-news.js sinh ra: "[LoadTest] Tin tuc LoadTest600-{tenant}-VU{n}-...".
+//
+// SIET LAI 2026-08-10 (truoc do la 'LoadTest'): tren tenant that con ton tai
+// tin cua mot bo load test KHAC, tieu de dang "[LoadTest PRO lt-300-2]
+// thtranyen VU121" — chuoi "LoadTest PRO" khong ton tai o bat ky dau trong
+// repo nay. Bo loc cu 'LoadTest' khop ca chung, nghia la cleanup dang xoa du
+// lieu KHONG PHAI cua minh. Dot 2026-08-10 xoa 461 tin nhung chi 278 la cua
+// dot do, 183 tin con lai khong xac dinh duoc nguon (log cu chi ghi ID, khong
+// ghi tieu de — nay da ghi ca ten, xem deleteOneMatch).
+const TITLE_FILTER = __ENV.TITLE_FILTER || 'LoadTest600';
 
 // Gioi han so tenant xu ly — mac dinh 300, KHOP voi quy mo chot cua
 // create-news.js (300 CCU tren danh sach pass) de don dung nhung tenant vua
@@ -120,6 +128,23 @@ function extractFormAction(html) {
   if (!html) return null;
   const m = html.match(/<form[^>]*action="([^"]+)"/);
   return m ? m[1] : null;
+}
+
+// Map contentItemId -> tieu de, doc tu checkbox chon dong o trang danh sach:
+//   <input ... name="selectedContentItemIds" ... value="{id}" aria-label="Chon {tieu de}" />
+// Da xac minh bang cach tai that trang danh sach cua thtranyen 2026-08-10.
+// Dung de (1) chi xoa tin dung ten cua minh, (2) ghi ten vao log de sau nay
+// con truy duoc da xoa cai gi — log cu chi co ID nen khong doi chieu duoc.
+function extractTitles(html) {
+  const titles = {};
+  if (!html) return titles;
+  const re = /name="selectedContentItemIds"[^>]*value="([a-zA-Z0-9]+)"[^>]*aria-label="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    // Bo tien to "Chon " (thuong bi encode thanh Ch&#x1ECD;n) o dau aria-label
+    titles[m[1]] = m[2].replace(/^Ch[^ ]* /, '').replace(/&#x([0-9A-Fa-f]+);/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  }
+  return titles;
 }
 
 // ---- Login SSO — giong het create-news.js, xem comment o do de biet chi tiet ----
@@ -207,10 +232,31 @@ function deleteOneMatch(tenant, skipIds) {
   while ((m = re.exec(listPage.body)) !== null) {
     if (allIds.indexOf(m[1]) < 0) allIds.push(m[1]);
   }
-  const contentItemId = allIds.find((id) => skipIds.indexOf(id) < 0);
+
+  // KIEM TRA TEN TRUOC KHI XOA. Bo loc "ten=" cua server la so khop chuoi con
+  // nen van co the tra ve tin cua bo load test khac (xem ghi chu o TITLE_FILTER).
+  // Chi xoa tin co tieu de that su chua TITLE_FILTER; tin khong doc duoc tieu de
+  // thi BO QUA thay vi xoa mu — xoa nham du lieu nguoi khac khong hoan tac duoc.
+  const titles = extractTitles(listPage.body);
+  const contentItemId = allIds.find((id) => {
+    if (skipIds.indexOf(id) >= 0) return false;
+    const title = titles[id];
+    if (!title) {
+      console.error(`[${tenant.key}] BO QUA ${id} — khong doc duoc tieu de tu trang danh sach`);
+      skipIds.push(id);
+      return false;
+    }
+    if (title.indexOf(TITLE_FILTER) < 0) {
+      console.log(`[${tenant.key}] BO QUA ${id} — tieu de khong phai cua script nay: "${title}"`);
+      skipIds.push(id);
+      return false;
+    }
+    return true;
+  });
   if (!contentItemId) {
     return 'empty'; // khong con tin nao khop bo loc (hoac tat ca deu da bi skip)
   }
+  const contentItemTitle = titles[contentItemId];
 
   const token = extractToken(listPage.body);
   if (!token) {
@@ -247,11 +293,11 @@ function deleteOneMatch(tenant, skipIds) {
     'Delete -> xoa vinh vien thanh cong (302, khong phai 403)': (r) => r.status === 302 && !forbidden,
   });
   if (ok) {
-    console.log(`[${tenant.key}] Da xoa vinh vien contentItemId=${contentItemId}`);
+    console.log(`[${tenant.key}] Da xoa vinh vien contentItemId=${contentItemId} | "${contentItemTitle}"`);
     return 'deleted';
   }
   if (forbidden) {
-    console.error(`[${tenant.key}] KHONG CO QUYEN xoa contentItemId=${contentItemId} (302 -> /Error/403) — bo qua tin nay`);
+    console.error(`[${tenant.key}] KHONG CO QUYEN xoa contentItemId=${contentItemId} | "${contentItemTitle}" (302 -> /Error/403) — bo qua tin nay`);
     skipIds.push(contentItemId);
     return 'forbidden';
   }
