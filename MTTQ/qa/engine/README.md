@@ -16,21 +16,47 @@ khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của 
 | `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | **CÓ** |
 | `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | **CÓ** |
 | `fixture-advance.js` | đẩy hồ sơ qua các bước để có fixture ở đúng trạng thái | **CÓ** |
+| `fixture-coordinator.js` | giao / gỡ đơn vị phối hợp (fixture cho `PQ-06.9`) | **CÓ** |
+| `verify-flow.js` | ★ **verify đầu-cuối**: tạo hồ sơ mới → đi từng bước → sau mỗi bước chụp quyền ghi của mọi tài khoản trong luồng | **CÓ** |
 | `cleanup.js` | xoá hồ sơ + tài khoản test | **CÓ** (cần `--confirm`) |
+| `xuat-buglist-excel.js` | xuất `BUG-LIST.md` ra `.xlsx` để log lỗi (không cần cài gói ngoài) | không |
 | `lib/client.js` | HTTP client: cookie theo `(name,path)`, antiforgery, parse form | — |
 
 `run-cases.js` **chỉ đọc** — chạy lại bao nhiêu lần cũng được, kể cả giờ hành chính.
 Bốn script `fixture-*`/`cleanup` có cờ chặn riêng vì UAT chứa dữ liệu thật của công dân.
 
-## Ba quy tắc của bộ case
+## Năm quy tắc của bộ case
 
 1. **`PASS` phải có bằng chứng.** Mỗi case trả trường `bangChung` — số đo, status code, danh sách ID.
    Không bằng chứng thì không PASS (luật kho, `README.md` §Nguyên tắc).
 2. **Thiếu tiền điều kiện → `BLOCKED`, không phải `PASS`.** Thiếu tài khoản, hồ sơ không ở đúng bước,
    không quan sát được thứ cần đo — đều `BLOCKED`. **`BLOCKED` không phải PASS ngầm.**
 3. **Lỗi kỹ thuật của script → `BLOCKED`, không phải `FAIL`.** `FAIL` chỉ dành cho sản phẩm sai.
+4. **Phạm vi phép đo phải phủ hết phạm vi của lỗi.** Lỗi mô tả "mọi tài khoản" thì phải quét mọi tài
+   khoản; lỗi về *chuyển giao* quyền thì phải quan sát đúng lúc chuyển, trên hồ sơ tạo mới.
+5. **Verify = chạy ĐỦ bộ, không `--only`.** Xem mục dưới.
+
+> **Luật 5 — vì sao verify phải chạy đủ bộ.** Chạy lẻ trả lời được "lỗi này hết chưa" nhưng **không**
+> trả lời được "fix có làm hỏng chỗ khác không". Một thay đổi phân quyền chạm vào nhiều màn cùng lúc,
+> nên bản vá cho lỗi A rất dễ mở ra lỗi B ở case không ai nghĩ tới. `--only` chỉ dùng để soi nhanh lúc
+> đang sửa; kết luận "đã fix" phải dựa trên một lượt đủ bộ. `run-cases.js` in cảnh báo khi chạy lẻ.
+
+> **Luật 4 — hai lần đã sập.** Cả hai đều là *phép đo hẹp hơn lỗi*:
+> - Lỗi "`/admin/SettingManagement` mở cho **mọi** tài khoản" nhưng case chỉ thử **một** tài khoản
+>   không vai trò. Chặn được một tài khoản không chứng minh chặn được nhóm vai trò nghiệp vụ.
+> - Lỗi "đơn vị **đã chuyển đi** vẫn thấy nút Công khai" nhưng lại kiểm trên hồ sơ có sẵn giữa luồng —
+>   không chứng kiến được chính lúc quyền chuyển giao. Nay dùng `verify-flow.js` trên hồ sơ tạo mới.
 
 > **Bẫy đã sập hai lần — đọc kỹ.** Cả hai đều là *đo thứ không quan sát được rồi coi "không thấy gì"
+> là "không có lỗi"*:
+> - `PQ-06.5` đọc chuyển bước trên hồ sơ đang ở **bước cuối** → không có chuyển bước nào → kết luận
+>   "không có đường tắt". Sai. Nay: không quan sát được thì trả `BLOCKED`.
+> - `INT-05.2` bản đầu đọc HTML `/tra-cuu`, mà trang đó render bằng **JS** nên HTML server luôn rỗng.
+>   Nay: gọi thẳng `GET /api/public/petitions/{maTraCuu}`.
+>
+> **Khi phép đo không nhìn thấy gì, mặc định phải là `BLOCKED`.**
+
+> **Luật 2 — hai lần đã sập.** Cả hai đều là *đo thứ không quan sát được rồi coi "không thấy gì"
 > là "không có lỗi"*:
 > - `PQ-06.5` đọc chuyển bước trên hồ sơ đang ở **bước cuối** → không có chuyển bước nào → kết luận
 >   "không có đường tắt". Sai. Nay: không quan sát được thì trả `BLOCKED`.
@@ -52,10 +78,15 @@ PowerShell: `$env:MTTQ_ADMIN_PASS='...'` · Đổi môi trường: `MTTQ_BASE_UR
 ## Chạy
 
 ```bash
-# Chạy case (an toàn, chỉ đọc)
+# Chạy case (an toàn, chỉ đọc). ĐÂY là lệnh dùng để verify.
 node run-cases.js
-node run-cases.js --id=PQ-05                 # chỉ nhóm PQ-05
+
+# Chỉ để soi nhanh lúc đang sửa — KHÔNG dùng để kết luận "đã fix" (luật 5)
+node run-cases.js --id=PQ-05
 node run-cases.js --only=PQ-03.1,INT-05.2
+
+# Verify đầu-cuối trên hồ sơ MỚI (mutate — tạo và chuyển bước hồ sơ thật)
+MTTQ_ALLOW_CREATE=1 MTTQ_ALLOW_ADVANCE=1 node verify-flow.js --ward="Phường Thục Phán"
 
 # Dựng fixture (mutate — chỉ khi cần)
 MTTQ_ALLOW_CREATE=1  node fixture-accounts.js --ward="Phường Thục Phán"
@@ -74,7 +105,7 @@ Không script nào đụng dữ liệu ngoài hai tiền tố đó.
 
 | Tệp | Nội dung |
 |---|---|
-| `../../phanquyen/ket-qua/RESULT-<ngày>.md` | **báo cáo — được commit**: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
+| `../../phanquyen/ket-qua/RESULT.md` | **báo cáo — được commit**, ghi đè mỗi lượt: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
 | `results/RESULT-<ts>.json` | dữ liệu thô — `.gitignore` |
 | `results/created-petitions.json` | hồ sơ đã tạo — **nguồn để dọn**, đừng xoá tay |
 

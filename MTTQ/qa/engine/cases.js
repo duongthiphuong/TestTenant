@@ -40,6 +40,13 @@ async function danhSach(c, mode) {
 }
 
 /** Handler ghi có mặt trên trang chi tiết = khả năng chỉnh sửa. */
+// Đo CHỨC NĂNG GHI = có form/nút gửi được lên server hay không.
+//
+// Kiểm chứng bằng trình duyệt 2026-08-11 (tài khoản QA-AT-mttq-phuong-thuc-phan, hồ sơ đã
+// chuyển đi): khi không còn `handler=SetVisibilityPublic` thì trên UI thật cũng KHÔNG còn
+// toggle nào — chỗ đó chỉ còn dòng thông tin chỉ đọc `<div class="cv-detail-kv">` ghi
+// "Công khai hồ sơ | Không công khai". Cả trang chỉ còn 1 nút "Xem thêm" (đang ẩn) của ô địa chỉ.
+// Vì vậy vắng handler ⇒ vắng control, không phải "control có mà mình không thấy".
 function khaNangGhi(html) {
   const co = (h) => html.includes(`handler=${h}`);
   return {
@@ -124,17 +131,45 @@ module.exports = [
   },
   {
     id: 'PQ-05.8', uuTien: 'P1', loai: 'Security',
-    ten: 'Trang Cài đặt hệ thống không mở cho tài khoản không vai trò',
-    can: ['QA-AT-norole'],
+    ten: 'Trang Cài đặt hệ thống chỉ super admin — quét TOÀN BỘ tài khoản',
+    can: ['*'],
     async run(ctx) {
-      const c = await ctx.dangNhap('QA-AT-norole');
-      if (!c) return BLOCKED('không đăng nhập được');
-      const r = await c.get('/admin/SettingManagement');
-      const chan = isDenied(r);
-      const tabs = chan ? [] : [...new Set([...(await r.text()).matchAll(/nav-link[^>]*>([^<]{2,40})</g)].map((m) => decodeEntities(m[1]).trim()))];
-      const kyVong = 'Tài khoản không vai trò bị chặn khỏi /admin/SettingManagement';
-      return chan ? PASS(kyVong, `bị chặn (${r.status})`, `→ ${r.status}`)
-        : FAIL(kyVong, `vào được, thấy tab: ${tabs.join(' | ')}`, `GET /admin/SettingManagement → ${r.status}`);
+      // Lỗi gốc là "mở cho MỌI tài khoản" nên phép kiểm cũng phải quét mọi tài khoản.
+      // Bản trước chỉ thử QA-AT-norole — chặn được một tài khoản không chứng minh
+      // chặn được cả nhóm vai trò nghiệp vụ.
+      // Kiểm HAI lớp, không chỉ một: (a) vào được trang không, (b) MENU có hiện mục đó không.
+      // Chặn được trang mà menu vẫn hiện thì người dùng vẫn bấm vào rồi ăn "Từ chối truy cập" —
+      // vẫn là lỗi, và phép đo chỉ nhìn status code sẽ bỏ sót.
+      const lot = [];
+      const lotMenu = [];
+      let daKiem = 0;
+      for (const a of ctx.taiKhoan) {
+        if (/ADMIN_SUPER/.test(a.role || '')) continue;
+        const c = await ctx.dangNhap(a.user);
+        if (!c) continue;
+        daKiem++;
+
+        const home = await c.get('/admin/Home');
+        if (!isDenied(home) && home.status < 400) {
+          const html = await home.text();
+          const menu = [...html.matchAll(/<a[^>]*class="[^"]*lpx-menu-item-link[^"]*"[^>]*href="([^"]*)"/g)].map((m) => m[1]);
+          // Chỉ tính link tới trang cài đặt hệ thống. "Cài đặt chung" của theme LeptonX
+          // (Giao diện / Sáng / Chiều rộng bố cục) có href rỗng — không phải mục này.
+          if (menu.some((h) => /SettingManagement/i.test(h))) lotMenu.push(a.user);
+        }
+
+        const r = await c.get('/admin/SettingManagement');
+        if (!isDenied(r) && r.status !== 404) {
+          const tabs = [...new Set([...(await r.text()).matchAll(/nav-link[^>]*>([^<]{2,40})</g)]
+            .map((m) => decodeEntities(m[1]).trim()))];
+          lot.push(`${a.user} (tab: ${tabs.join(' | ') || 'không rõ'})`);
+        }
+      }
+      if (!daKiem) return BLOCKED('không đăng nhập được tài khoản nào để kiểm');
+      const kyVong = 'Ngoài ADMIN_SUPER: không tài khoản nào VÀO ĐƯỢC /admin/SettingManagement, và menu cũng KHÔNG hiện mục đó';
+      if (lot.length) return FAIL(kyVong, `${lot.length}/${daKiem} tài khoản vào được trang`, lot.slice(0, 4).join(' · '));
+      if (lotMenu.length) return FAIL(kyVong, `trang đã chặn nhưng ${lotMenu.length}/${daKiem} tài khoản VẪN THẤY mục trên menu`, lotMenu.slice(0, 6).join(', '));
+      return PASS(kyVong, `${daKiem} tài khoản: trang chặn + menu không hiện`, `đã quét ${daKiem} tài khoản không phải super admin, kiểm cả 2 lớp (trang + menu)`);
     },
   },
 
@@ -298,23 +333,37 @@ module.exports = [
   {
     id: 'PQ-03.1', uuTien: 'P0', loai: 'Security',
     ten: 'Cùng vai trò khác đơn vị → tập hồ sơ không giao nhau',
-    can: ['QA-AT-mttq-xa-a', 'QA-AT-mttq-xa-b'],
+    can: ['QA-AT-mttq-phuong-thuc-phan', 'QA-AT-ubnd-phuong-thuc-phan'],
     async run(ctx) {
-      const a = await ctx.dangNhap('QA-AT-mttq-xa-a');
-      const b = await ctx.dangNhap('QA-AT-mttq-xa-b');
-      if (!a || !b) return BLOCKED('thiếu tài khoản đối chứng');
-      const da = await danhSach(a, 'Processing');
-      const db = await danhSach(b, 'Processing');
-      if (!da || !db) return BLOCKED('không mở được màn hồ sơ');
-      const chung = da.ids.filter((x) => db.ids.includes(x));
-      const kyVong = 'Hai đơn vị khác nhau không thấy chung hồ sơ nào ở chế độ Đang xử lý';
-      if (chung.length) return FAIL(kyVong, `${chung.length} hồ sơ trùng`, `trùng: ${chung.slice(0, 3).join(', ')}`);
-      // Cả hai cùng 0 không chứng minh được phạm vi tách biệt đúng — có thể cả hai đang bị lỗi
-      // khác (sai địa bàn, fixture chưa xong). Cùng luật đã áp cho PQ-03.4.
-      if (!da.tong && !db.tong) {
-        return BLOCKED(`cả hai đều thấy 0 hồ sơ — chưa chứng minh được phạm vi tách biệt (A=${da.tong}, B=${db.tong}); kiểm lại địa bàn tài khoản có khớp hồ sơ test không`);
+      // Cặp đối chứng phải CÙNG vai trò, KHÁC đơn vị, và ít nhất một bên đang thực sự giữ hồ sơ —
+      // hai bên cùng 0 thì không chứng minh được gì (luật 2). Bản trước bám cứng
+      // xa-a vs xa-b: cả hai địa bàn đều không có hồ sơ test nên case BLOCKED vĩnh viễn.
+      // Hồ sơ test trôi bước theo thời gian nên đơn vị nào "đang giữ" cũng đổi — vì thế thử
+      // lần lượt các cặp và dùng cặp đầu tiên có dữ liệu, thay vì cố định một cặp.
+      const capUngVien = [
+        ['QA-AT-mttq-phuong-thuc-phan', 'QA-AT-mttq-xa-a'],
+        ['QA-AT-ubnd-phuong-thuc-phan', 'QA-AT-ubnd-xa-a'],
+        ['QA-AT-hdnd-phuong-thuc-phan', 'QA-AT-hdnd-xa-a'],
+        ['QA-AT-mttq-xa-a', 'QA-AT-mttq-xa-b'],
+      ];
+      const daThu = [];
+      for (const [ua, ub] of capUngVien) {
+        const a = await ctx.dangNhap(ua);
+        const b = await ctx.dangNhap(ub);
+        if (!a || !b) continue;
+        const da = await danhSach(a, 'Processing');
+        const db = await danhSach(b, 'Processing');
+        if (!da || !db) continue;
+        daThu.push(`${ua.replace('QA-AT-', '')}=${da.tong}/${ub.replace('QA-AT-', '')}=${db.tong}`);
+        if (!da.tong && !db.tong) continue;                      // cặp này không có dữ liệu, thử cặp sau
+        const chung = da.ids.filter((x) => db.ids.includes(x));
+        const kyVong = 'Cùng vai trò, khác đơn vị → không thấy chung hồ sơ nào ở chế độ Đang xử lý';
+        const bc = `${ua}=${da.tong} hồ sơ · ${ub}=${db.tong} hồ sơ`;
+        return chung.length
+          ? FAIL(kyVong, `${chung.length} hồ sơ trùng`, `${bc} · trùng: ${chung.slice(0, 3).join(', ')}`)
+          : PASS(kyVong, `giao nhau 0 hồ sơ`, bc);
       }
-      return PASS(kyVong, `A=${da.tong} hồ sơ · B=${db.tong} hồ sơ · giao nhau 0`, `A ids=${da.ids.length}, B ids=${db.ids.length}`);
+      return BLOCKED(`không cặp đối chứng nào có bên nào giữ hồ sơ — đã thử: ${daThu.join(' · ') || 'không cặp nào đăng nhập được'}`);
     },
   },
   {
@@ -364,6 +413,51 @@ module.exports = [
         return BLOCKED(`cả hai đều thấy 0 hồ sơ — chưa chứng minh được cùng phạm vi (${bc}); cần gán viewer vào đơn vị CÓ hồ sơ`);
       }
       return PASS(kyVong, 'như nhau, cùng chỉ đọc', bc);
+    },
+  },
+  {
+    id: 'PQ-03.5', uuTien: 'P1', loai: 'Functional',
+    ten: 'Sở/ngành THẤY được hồ sơ được giao cho mình (không phải màn trắng)',
+    can: ['QA-AT-songanh', 'QA-AT-so-congthuong', 'QA-AT-so-giaoduc'],
+    async run(ctx) {
+      // Nghi vấn 2026-08-11: "tài khoản Sở/ngành không có hồ sơ kiến nghị". Cần phân biệt
+      // MÀN TRẮNG DO LỖI với KHÔNG CÓ VIỆC ĐƯỢC GIAO — hai thứ nhìn giống hệt nhau trên UI.
+      // Chỉ kết luận lỗi khi admin thấy hồ sơ đã giao cho Sở mà chính Sở lại không thấy.
+      const so = ctx.taiKhoan.filter((a) => /^QA-AT-so/.test(a.user));
+      if (!so.length) return BLOCKED('không có tài khoản Sở/ngành trong fixture');
+
+      const dong = [];
+      const loi = [];
+      for (const a of so) {
+        const c = await ctx.dangNhap(a.user);
+        if (!c) continue;
+        const r = await c.get('/admin/Petitions?AccessMode=Processing');
+        if (isDenied(r) || r.status >= 400) { loi.push(`${a.user}: màn hồ sơ bị chặn (${r.status})`); continue; }
+        const html = await r.text();
+        const ids = [...new Set([...html.matchAll(/\/admin\/Petitions\/Detail\/([0-9a-f-]{36})/g)].map((m) => m[1]))];
+
+        // Đối chứng bằng quyền admin: hồ sơ Sở nhìn thấy có thật sự liên quan tới đơn vị đó không
+        let ghiChu = '0 hồ sơ';
+        if (ids.length) {
+          const d = await ctx.admin.get(`/admin/Petitions/Detail/${ids[0]}`);
+          const t = plain(await d.text());
+          const i = t.indexOf('Mã tra cứu');
+          const b = i >= 0 ? t.slice(i, i + 1200) : t;
+          const giu = (b.match(/Đơn vị đang giữ\s+(.{3,60}?)\s+Giai đoạn/) || [])[1] || '?';
+          ghiChu = `${ids.length} hồ sơ, vd ${(t.match(/KN-\d{8}-[A-F0-9]+/) || ['?'])[0]} (đang giữ: ${giu})`;
+        }
+        dong.push(`${a.user.replace('QA-AT-', '')}=${ghiChu}`);
+      }
+      if (!dong.length) return BLOCKED('không đăng nhập được tài khoản Sở nào');
+
+      const kyVong = 'Tài khoản Sở/ngành mở được màn hồ sơ và thấy hồ sơ được giao cho đơn vị mình';
+      const bc = dong.join(' · ');
+      if (loi.length) return FAIL(kyVong, loi.join(' · '), bc);
+      // Tất cả cùng 0 → không phân biệt được "chưa được giao việc" với "lỗi phạm vi" (luật 2)
+      if (dong.every((d) => d.endsWith('0 hồ sơ'))) {
+        return BLOCKED(`mọi tài khoản Sở đều thấy 0 hồ sơ — chưa phân biệt được "chưa được giao" với lỗi phạm vi; giao phối hợp cho một Sở rồi chạy lại (${bc})`);
+      }
+      return PASS(kyVong, 'Sở thấy đúng hồ sơ liên quan tới đơn vị mình', bc);
     },
   },
   {
@@ -429,19 +523,23 @@ module.exports = [
       // thêm file đính kèm. Tuyệt đối KHÔNG công khai, KHÔNG hủy, KHÔNG chuyển quy trình.
       // Tiền điều kiện: hồ sơ test phải ĐANG có đơn vị phối hợp là đơn vị của tài khoản này.
       // Dựng bằng: MTTQ_ALLOW_ADVANCE=1 node fixture-coordinator.js --assign=QA-AT-so-congthuong
-      const hs = ctx.hoSo.find((h) => h.level === 'tinh') || ctx.hoSo[0];
-      if (!hs) return BLOCKED('chưa có hồ sơ test — chạy fixture-petitions.js');
+      if (!ctx.hoSo.length) return BLOCKED('chưa có hồ sơ test — chạy fixture-petitions.js');
 
       // Xác nhận hồ sơ THỰC SỰ đang giao phối hợp, đọc trong đúng khối, không tìm cả trang
-      // (dropdown "Giao đơn vị phối hợp" chứa đủ 186 tên đơn vị → tìm cả trang là dương tính giả)
-      const ad = await ctx.admin.get(`/admin/Petitions/Detail/${hs.id}`);
-      if (isDenied(ad) || ad.status === 404) return BLOCKED('admin không mở được hồ sơ test');
-      const tAdmin = plain(await ad.text());
-      const i = tAdmin.indexOf('Đơn vị phối hợp trong bước này');
-      const khoi = i >= 0 ? tAdmin.slice(i, i + 400) : '';
-      if (!khoi || /Chưa giao đơn vị phối hợp/i.test(khoi)) {
-        return BLOCKED('hồ sơ test chưa giao đơn vị phối hợp — chạy fixture-coordinator.js --assign=…');
+      // (dropdown "Giao đơn vị phối hợp" chứa đủ 186 tên đơn vị → tìm cả trang là dương tính giả).
+      // Quét mọi hồ sơ test chứ không bám cứng hồ sơ cấp tỉnh đầu danh sách.
+      let hs = null; let khoi = '';
+      for (const h of ctx.hoSo) {
+        const ad = await ctx.admin.get(`/admin/Petitions/Detail/${h.id}`);
+        if (isDenied(ad) || ad.status === 404) continue;
+        const tAdmin = plain(await ad.text());
+        const i = tAdmin.indexOf('Đơn vị phối hợp trong bước này');
+        if (i < 0) continue;
+        const seg = tAdmin.slice(i, i + 400);
+        if (/Chưa giao đơn vị phối hợp/i.test(seg)) continue;
+        hs = h; khoi = seg; break;
       }
+      if (!hs) return BLOCKED(`không hồ sơ test nào đang giao đơn vị phối hợp (đã soi ${ctx.hoSo.length}) — chạy fixture-coordinator.js --assign=…`);
 
       const c = await ctx.dangNhap('QA-AT-so-congthuong');
       if (!c) return BLOCKED('không đăng nhập được tài khoản phối hợp');
@@ -576,19 +674,52 @@ module.exports = [
     canHoSo: true,
     can: ['QA-AT-mttq-tinh'],
     async run(ctx) {
+      // Tiêu chí đúng là "KHÔNG phải đơn vị đang giữ hồ sơ" — KHÔNG phải "có mặt trong danh
+      // sách Theo dõi trang 1". Bản trước đòi hồ sơ nằm trong Following list nên BLOCKED oan
+      // mỗi khi danh sách phân trang hoặc hồ sơ trôi bước. Nay: mở được chi tiết + không phải
+      // đơn vị đang giữ ⇒ đủ điều kiện kiểm.
       const hs = ctx.hoSo.find((h) => h.level === 'tinh') || ctx.hoSo[0];
       if (!hs) return BLOCKED('chưa có hồ sơ test');
-      const c = await ctx.dangNhap('QA-AT-mttq-tinh');
-      if (!c) return BLOCKED('không đăng nhập được');
-      const f = await danhSach(c, 'Following');
-      if (!f || !f.ids.includes(hs.id)) return BLOCKED('hồ sơ test không nằm ở chế độ Theo dõi của tài khoản này');
-      const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
-      if (isDenied(r) || r.status === 404) return BLOCKED(`không mở được chi tiết (${r.status})`);
-      const kn = khaNangGhi(await r.text());
-      const co = Object.entries(kn).filter(([k, v]) => k !== 'chuyenBuoc' ? v : v.length);
-      const kyVong = 'Đơn vị chỉ theo dõi: chỉ đọc, không có form ghi nào';
-      const bc = co.length ? co.map(([k]) => k).join(', ') : '(không có form ghi)';
-      return co.length ? FAIL(kyVong, `còn ${co.length} chức năng ghi: ${bc}`, bc) : PASS(kyVong, 'chỉ đọc', bc);
+
+      const ad = await ctx.admin.get(`/admin/Petitions/Detail/${hs.id}`);
+      if (isDenied(ad) || ad.status === 404) return BLOCKED('admin không mở được hồ sơ test');
+      const tAd = plain(await ad.text());
+      const iAd = tAd.indexOf('Mã tra cứu');
+      const donViGiu = ((iAd >= 0 ? tAd.slice(iAd, iAd + 1200) : tAd)
+        .match(/Đơn vị đang giữ\s+(.{3,70}?)\s+Giai đoạn/) || [])[1] || null;
+
+      // Đơn vị PHỐI HỢP không phải "chỉ theo dõi": theo R-02c nó ĐƯỢC cập nhật tiến độ và thêm
+      // file. Không loại nó ra thì case này báo FAIL oan ngay khi hồ sơ có giao phối hợp — đã
+      // xảy ra thật ngày 2026-08-11. Ranh giới của phối hợp do PQ-06.9 kiểm riêng.
+      const iPh = tAd.indexOf('Đơn vị phối hợp trong bước này');
+      const khoiPh = iPh >= 0 ? tAd.slice(iPh, iPh + 400) : '';
+      const coPhoiHop = khoiPh && !/Chưa giao đơn vị phối hợp/i.test(khoiPh);
+      const boQuaPh = [];
+
+      const ketQua = [];
+      for (const a of ctx.taiKhoan) {
+        if (/ADMIN_SUPER/.test(a.role || '')) continue;          // super admin thao tác mọi hồ sơ (R-06)
+        if (donViGiu && a.unit && a.unit.includes(donViGiu)) continue; // bỏ chính đơn vị đang giữ
+        if (coPhoiHop && a.unit && khoiPh.includes(a.unit)) { boQuaPh.push(a.user); continue; }
+        const c = await ctx.dangNhap(a.user);
+        if (!c) continue;
+        const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
+        if (isDenied(r) || r.status === 404) continue;            // ngoài phạm vi — không thuộc case này
+        const kn = khaNangGhi(await r.text());
+        const co = Object.entries(kn).filter(([k, v]) => (k === 'chuyenBuoc' ? v.length : v)).map(([k]) => k);
+        ketQua.push({ u: a.user, co });
+      }
+      if (!ketQua.length) {
+        return BLOCKED(`không tài khoản nào (ngoài đơn vị đang giữ "${donViGiu}") mở được hồ sơ test — chưa có đối tượng để kiểm`);
+      }
+      const kyVong = 'Đơn vị KHÔNG đang giữ hồ sơ: chỉ đọc, không còn form ghi nào';
+      const loi = ketQua.filter((k) => k.co.length);
+      const bc = `hồ sơ ${hs.maHoSo} do "${donViGiu}" giữ · kiểm ${ketQua.length} tài khoản khác: `
+        + ketQua.map((k) => `${k.u.replace('QA-AT-', '')}=${k.co.join('/') || 'chỉ đọc'}`).join(' · ')
+        + (boQuaPh.length ? ` · (bỏ qua đơn vị phối hợp: ${boQuaPh.map((u) => u.replace('QA-AT-', '')).join(', ')} — thuộc PQ-06.9)` : '');
+      return loi.length
+        ? FAIL(kyVong, `${loi.length}/${ketQua.length} tài khoản còn chức năng ghi`, bc)
+        : PASS(kyVong, `${ketQua.length} tài khoản đều chỉ đọc`, bc);
     },
   },
   {
@@ -600,12 +731,16 @@ module.exports = [
       // Chốt 2026-08-11: đơn vị đang giữ được cả 3 thao tác này (khác PQ-06.7 — chiều ngược lại,
       // đơn vị chỉ theo dõi thì KHÔNG được cái nào). Đây mới là kiểm bằng chứng có nút — theo luật 5
       // (thấy nút ≠ bấm được), case này KHÔNG thay thế việc bấm thật; chỉ xác nhận nút không bị ẩn sai.
-      const hs = ctx.hoSo.find((h) => h.level === 'tinh') || ctx.hoSo[0];
-      if (!hs) return BLOCKED('chưa có hồ sơ test');
+      if (!ctx.hoSo.length) return BLOCKED('chưa có hồ sơ test');
       const c = await ctx.dangNhap('QA-AT-mttq-tinh');
       if (!c) return BLOCKED('không đăng nhập được');
       const p = await danhSach(c, 'Processing');
-      if (!p || !p.ids.includes(hs.id)) return BLOCKED('hồ sơ test không nằm ở chế độ Đang xử lý của tài khoản này');
+      if (!p) return BLOCKED('không mở được màn hồ sơ');
+      // Quét MỌI hồ sơ test tìm cái tài khoản này đang giữ, thay vì bám cứng hồ sơ cấp tỉnh
+      // đầu danh sách: hồ sơ đó có thể đã đi qua bước của MTTQ tỉnh, và khi đó case BLOCKED
+      // mãi dù fixture hợp lệ vẫn tồn tại ở chỗ khác.
+      const hs = ctx.hoSo.find((h) => p.ids.includes(h.id));
+      if (!hs) return BLOCKED(`không hồ sơ test nào đang ở chế độ Đang xử lý của QA-AT-mttq-tinh (đã soi ${ctx.hoSo.length} hồ sơ)`);
       const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
       if (isDenied(r) || r.status === 404) return BLOCKED(`không mở được chi tiết (${r.status})`);
       const kn = khaNangGhi(await r.text());

@@ -3,7 +3,10 @@
 Môi trường: `https://ubmattran-caobang.ddns.net/` (UAT)
 Kiểm lần cuối: **2026-08-11** · Kết quả chạy: `RESULT.md` · Script: `MTTQ/qa/engine/`
 
-**6 lỗi đã xác minh còn** · **1 lỗi chưa kiểm lại được** · **2 câu hỏi chờ khách**
+**7 lỗi đã xác minh còn** · **2 câu hỏi chờ khách**
+
+Đợt kiểm này chạy **đủ 22/22 case** (`PASS 17 · FAIL 5 · BLOCKED 0`), không chạy lẻ.
+Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả lời được "fix có làm hỏng chỗ khác không".
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã được vá thì xoá khỏi đây, không giữ lại lịch sử —
 > muốn tra dấu vết thì xem `git log` của chính file này.
@@ -34,12 +37,36 @@ Kèm theo, UI vẫn hiện các nút đó khi đăng nhập `admin` — người
 
 **Tái hiện:** Đăng nhập vai trò `SO_NGANH_UBND_TINH` → mở `/admin/Reports`.
 
-**Mong đợi:** có tab **"Tự lập báo cáo"**.
+**Thực tế, có đối chứng (2026-08-11) — cùng màn `/admin/Reports`, cùng cấp tỉnh:**
 
-**Thực tế:** chỉ thấy `Báo cáo đến` · `Báo cáo đi` · `Tra cứu báo cáo` — **thiếu tab "Tự lập báo cáo"**,
-tức thiếu quyền **45 Lập/sinh báo cáo**.
+| Tài khoản | Các tab nhìn thấy |
+|---|---|
+| MTTQ tỉnh | Báo cáo đến · Báo cáo đi · Tra cứu báo cáo · **Tự lập báo cáo** |
+| HĐND tỉnh | Báo cáo đến · Báo cáo đi · Tra cứu báo cáo · **Tự lập báo cáo** |
+| UBND tỉnh | Báo cáo đến · Báo cáo đi · Tra cứu báo cáo · **Tự lập báo cáo** |
+| **Sở Nông nghiệp và Môi trường** | Báo cáo đến · Báo cáo đi · Tra cứu báo cáo · **— thiếu —** |
+| **Sở Công Thương** | Báo cáo đến · Báo cáo đi · Tra cứu báo cáo · **— thiếu —** |
+| **Sở Giáo dục và Đào tạo** | Báo cáo đến · Báo cáo đi · Tra cứu báo cáo · **— thiếu —** |
 
-**Case:** `PQ-01.7` · **Chạy lại:** `node run-cases.js --only=PQ-01.7`
+**Nguyên nhân — quét ma trận quyền của cả 11 vai trò (2026-08-11):**
+
+| Vai trò | Báo cáo (xem) | Lập / sinh báo cáo | Gửi báo cáo | Thu hồi báo cáo |
+|---|---|---|---|---|
+| MTTQ_TINH · MTTQ_XA_PHUONG | ✓ | ✓ | ✓ | ✓ |
+| HDND_TINH · HDND_XA_PHUONG | ✓ | ✓ | ✓ | ✓ |
+| UBND_TINH · UBND_XA_PHUONG | ✓ | ✓ | ✓ | ✓ |
+| ADMIN_SUPER · admin | ✓ | ✓ | ✓ | ✓ |
+| **SO_NGANH_UBND_TINH** | ✓ | **thiếu** | **thiếu** | **thiếu** |
+| VIEWER_TINH · VIEWER_DON_VI | ✓ | thiếu | thiếu | thiếu | *(đúng — vai trò chỉ xem)* |
+
+**Chỉ đúng một vai trò nghiệp vụ bị: `SO_NGANH_UBND_TINH`.** Hai vai trò VIEWER cũng thiếu nhưng
+đó là đúng thiết kế. Và không phải thiếu 1 quyền như ghi nhận ban đầu — **thiếu cả 3** quyền ghi
+trên báo cáo, nên Sở/ngành không lập, không gửi, cũng không thu hồi được báo cáo nào.
+
+**Không liên quan tới hồ sơ:** Sở/ngành **vẫn xem được hồ sơ kiến nghị** giao cho mình bình thường —
+đã kiểm, xem `PQ-03.5` ở bảng "Đã kiểm và ĐẠT". Hai chuyện tách bạch.
+
+**Case:** `PQ-01.7`
 
 ---
 
@@ -94,19 +121,28 @@ thái nói ngược lại. Dấu hiệu phân biệt duy nhất: response **khô
 
 ---
 
-## B. Chưa kiểm lại được — cần dựng lại hồ sơ test
+### L-09 · `AddCoordinator` từ chối **im lặng** khi hạn vượt hạn xử lý của bước — **Trung bình**
 
-| # | Lỗi | Cách kiểm lại |
+**Tái hiện (2026-08-11, có đối chứng):** cùng hồ sơ `KN-20260810-6386E0B7` ở bước
+*"Phân loại tại HĐND tỉnh"*, cùng đơn vị *Sở Giáo dục và Đào tạo*, **chỉ khác ngày**:
+
+| | `CoordinatorDueAt` | Kết quả |
 |---|---|---|
-| L-09 | `AddCoordinator` với hạn **vượt** hạn xử lý của bước → trả `200`, **không báo lỗi**, không giao gì. *(Trên trình duyệt, thuộc tính `max` của ô ngày chặn từ phía client nên người dùng ít gặp; lộ ra khi gọi API.)* | gọi `?handler=AddCoordinator` với `CoordinatorDueAt` muộn hơn giá trị `max` của chính ô đó |
+| A | `2026-12-31` (vượt `max=2026-08-13`) | `200` · **không giao gì** · không thông báo lỗi |
+| B | `2026-08-13` (bằng `max`) | `200` · ✓ giao thành công |
 
-Dựng lại fixture:
+**Kết luận:** ngày đúng là nguyên nhân, và server **nuốt lỗi**. Trên trình duyệt thuộc tính `max`
+của ô ngày chặn từ phía client nên người dùng ít gặp; lộ ra ngay khi gọi API.
+
+**Chạy lại:**
 ```bash
-cd MTTQ/qa/engine
-MTTQ_ALLOW_CREATE=1  node fixture-petitions.js --count=1 --level=xa
-MTTQ_ALLOW_ADVANCE=1 node fixture-advance.js --path=full
-node run-cases.js
+MTTQ_ALLOW_ADVANCE=1 node fixture-coordinator.js --code=<mã> --assign=<tk> --due=2026-12-31
+MTTQ_ALLOW_ADVANCE=1 node fixture-coordinator.js --code=<mã> --assign=<tk>   # đối chứng
 ```
+
+> **Bẫy khi tái hiện:** lần đầu em thử trên hồ sơ ở bước *"Tiếp nhận và phân loại tại MTTQ tỉnh"* —
+> cả hai lần đều thất bại, tưởng đã tái hiện được. Thực ra **bước đó không cho giao phối hợp**, không
+> liên quan gì tới ngày. **Luôn chạy đối chứng** trước khi quy nguyên nhân.
 
 ---
 
@@ -114,7 +150,7 @@ node run-cases.js
 
 | # | Câu hỏi | Vì sao cần |
 |---|---|---|
-| H-01 | Đường tắt `B1_B4` / `B2_B4` "Trả kết quả" cho MTTQ nhảy thẳng tới bước Công khai, **bỏ qua HĐND và UBND** — quy chế có cho phép không? | nếu không cho phép thì đây là lỗ hổng quy trình mức **Cao**. Case `PQ-06.5` |
+| H-01 | Đường tắt "Trả kết quả" nhảy thẳng tới bước Công khai, **bỏ qua các bước duyệt** — quy chế có cho phép không? Luồng xã: `B1_B4`/`B2_B4` (bỏ HĐND, UBND). **Luồng tỉnh nặng hơn: `B1_B6` bỏ qua 4 bước, `B2_B6` bỏ qua 3** — đo được ngày 2026-08-11 trên `KN-20260811-3FA1374F` và `KN-20260810-6386E0B7` | nếu không cho phép thì đây là lỗ hổng quy trình mức **Cao**: một tài khoản MTTQ tỉnh tự đóng được hồ sơ mà không đơn vị nào duyệt. Case `PQ-06.5` |
 | H-02 | Quyền **36 "Quản lý tệp đính kèm"** chi phối cái gì? Vai trò không được cấp vẫn tải file lên được | nếu không chi phối gì thì nên gỡ khỏi màn Vai trò để khỏi gây hiểu nhầm |
 
 ---
@@ -126,7 +162,10 @@ node run-cases.js
 | Cấu hình quy trình chỉ super admin | 18/18 tài khoản khác đều bị chặn (`PQ-05.7`) |
 | Quản lý người dùng chỉ super admin | 18/18 bị chặn (`PQ-05.9`) |
 | Không cho đăng ký tài khoản tự phục vụ | trang hiện *"Hệ thống hiện không cho phép tự đăng ký"* (`PQ-05.6`) |
-| Trang Cài đặt không mở cho tài khoản không vai trò | bị chặn (`PQ-05.8`) |
+| Trang Cài đặt hệ thống chỉ super admin | **18/18** tài khoản khác đều bị chặn (`PQ-05.8`) |
+| Cùng vai trò, khác đơn vị → tập hồ sơ không giao nhau | (`PQ-03.1`) |
+| **Sở/ngành xem được hồ sơ giao cho mình** | Sở Nông nghiệp thấy hồ sơ chính mình đang giữ; Sở Công Thương + Sở Giáo dục thấy hồ sơ được giao phối hợp (`PQ-03.5`) |
+| Đơn vị đang giữ có đủ nút Hủy · Giao phối hợp · Chuyển quy trình | (`PQ-06.8`) |
 | Tài khoản thiếu vai trò | fail-closed, chặn sạch (`PQ-04.3`) |
 | Menu khớp quyền truy cập | sidebar có đủ mục vai trò được phép (`PQ-05.12`) |
 | Chỉ MTTQ tạo được hồ sơ | HĐND · UBND · Sở/ngành đều bị chặn (`PQ-01.6`) |

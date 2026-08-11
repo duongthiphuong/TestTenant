@@ -22,6 +22,8 @@ const LIST = args.includes('--list');
 const REMOVE = args.includes('--remove');
 const ASSIGN = val('assign', null);
 const LEVEL = val('level', 'tinh');
+const CODE = val('code', null);   // chỉ định hồ sơ theo mã, thay vì lấy hồ sơ đầu tiên của --level
+const DUE = val('due', null);     // ép hạn phối hợp, KHÔNG kẹp theo `max` — để tái hiện lỗi L-09
 
 const PASS = process.env.MTTQ_ADMIN_PASS;
 if (!PASS) { console.error('Thiếu MTTQ_ADMIN_PASS.'); process.exit(1); }
@@ -51,7 +53,7 @@ function khoiPhoiHop(html) {
 
   const f = path.join(__dirname, 'results', 'created-petitions.json');
   const ds = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];
-  const hs = ds.find((p) => p.level === LEVEL) || ds[0];
+  const hs = (CODE ? ds.find((p) => p.code === CODE) : ds.find((p) => p.level === LEVEL)) || ds[0];
   if (!hs) { console.error('Không có hồ sơ test. Chạy fixture-petitions.js trước.'); process.exit(1); }
 
   const page = await c.get(`/admin/Petitions/Detail/${hs.id}`);
@@ -92,7 +94,10 @@ function khoiPhoiHop(html) {
   const fields = parseForm(form);
   const maxAttr = (form.match(/name="CoordinatorDueAt"[^>]*max="([^"]+)"/) || [])[1];
   const mong = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
-  const due = maxAttr && maxAttr < mong ? maxAttr : mong;
+  // --due bỏ qua việc kẹp theo `max`: đó chính là cách tái hiện L-09 (server nhận ngày vượt hạn
+  // rồi trả 200 mà không giao gì và không báo lỗi). Không có --due thì luôn kẹp cho an toàn.
+  const due = DUE || (maxAttr && maxAttr < mong ? maxAttr : mong);
+  if (DUE && maxAttr && DUE > maxAttr) console.log(`  (ép hạn ${DUE} > max ${maxAttr} — đang tái hiện L-09)`);
 
   const body = {
     CoordinatorOrganizationUnitId: ou.id,

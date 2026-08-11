@@ -89,6 +89,13 @@ const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
 
   const chay = CASES.filter((c) => (!ONLY || ONLY.includes(c.id)) && (!PREFIX || c.id.startsWith(PREFIX)));
   console.log(`Môi trường: ${BASE}`);
+  if (ONLY || PREFIX) {
+    // Chạy lẻ chỉ để soi nhanh lúc đang sửa. Nó KHÔNG phải một lượt verify:
+    // fix một chỗ có thể làm hỏng chỗ khác, chạy lẻ thì không bao giờ thấy.
+    console.log(`\n⚠  CHẠY LẺ ${chay.length}/${CASES.length} case — KHÔNG dùng kết quả này để kết luận "đã fix".`);
+    console.log('   Verify phải chạy ĐỦ bộ: node run-cases.js (không kèm --only/--id).');
+    console.log('   Báo cáo RESULT.md sinh ra từ lượt lẻ chỉ phản ánh các case đã chạy.\n');
+  }
   console.log(`Hồ sơ test: ${ctx.hoSo.length ? ctx.hoSo.map((h) => `${h.maHoSo}(${h.giaiDoan})`).join(' · ') : '(không có)'}`);
   console.log(`Chạy ${chay.length}/${CASES.length} case\n`);
 
