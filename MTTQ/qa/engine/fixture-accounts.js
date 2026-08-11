@@ -84,5 +84,5 @@ const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
   }
 
   console.log('\nMật khẩu: giá trị của MTTQ_QA_PASS (mặc định QaAtTest@2026).');
-  console.log('Nhớ thêm các tài khoản này vào accounts.json để run-cases.js quét luôn.');
+  console.log('Nhớ thêm các tài khoản này vào ../../phanquyen/tai-khoan.json để run-cases.js quét luôn.');
 })();

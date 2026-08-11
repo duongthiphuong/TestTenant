@@ -1,5 +1,10 @@
 'use strict';
-// Bộ case thực thi được, ánh xạ 1–1 với ../../testcase/CASE-LIST-v2.md.
+// ĐÂY LÀ CODE (tầng 2) — không phải kịch bản. Mỗi ID dưới đây (vd `PQ-03.1`) là bản DỊCH SANG CODE
+// của đúng case cùng ID trong tầng 1 (văn bản, người đọc):
+//   ID bắt đầu PUB-/INT-/RPT-  → mô tả bằng lời nằm ở ../../testcase/CASE-LIST-pub-int-rpt.md
+//   ID bắt đầu PQ-             → mô tả bằng lời nằm ở ../../phanquyen/testcase.md
+// KHÔNG PHẢI mọi case ở hai file trên đều có mặt ở đây — thiếu thì phải test tay theo file gốc.
+// Xem sơ đồ đầy đủ + bảng coverage: ../../README.md §"Hai tầng" và ../../phanquyen/nghiep-vu.md §5.
 //
 // Mỗi case trả về { status, kyVong, thucTe, bangChung }:
 //   PASS    — kỳ vọng đúng, CÓ bằng chứng
@@ -137,7 +142,11 @@ module.exports = [
     id: 'PQ-01.2', uuTien: 'P0', loai: 'Security',
     ten: 'Super admin có đủ quyền thao tác nghiệp vụ (hủy · công khai · chuyển quy trình)',
     async run(ctx) {
-      // R-06: khách chốt "admin được thao tác". Đọc thẳng ma trận quyền của ADMIN_SUPER.
+      // R-06 (chốt 2026-08-11, mở rộng): ADMIN_SUPER phải có MỌI quyền thao tác nghiệp vụ.
+      // Case này chỉ kiểm được 3 quyền tồn tại như mục riêng trong ma trận 63 quyền (Hủy/Công khai/
+      // Move) — các khả năng khác của R-06 (chuyển bước, tiến độ, file, kết quả, phối hợp) không
+      // phải quyền rời trong ma trận này, đi theo cơ chế "người được giao xử lý bước" (xem PQ-01.5),
+      // nên KHÔNG kiểm được ở đây — cần case hành vi riêng, chưa viết.
       const r = await ctx.admin.get(
         '/AbpPermissionManagement/PermissionManagementModal?providerName=R&providerKey=ADMIN_SUPER',
         { 'X-Requested-With': 'XMLHttpRequest' });
@@ -155,9 +164,9 @@ module.exports = [
         if (!o) { thieu.push(`${nhan} (không tìm thấy trong ma trận)`); continue; }
         if (!/\bchecked\b/.test(o.the)) thieu.push(nhan);
       }
-      const kyVong = 'R-06: ADMIN_SUPER được cấp cả 3 quyền Hủy hồ sơ · Công khai hồ sơ · Chuyển quy trình';
+      const kyVong = 'R-06 (chốt 2026-08-11): ADMIN_SUPER được cấp cả 3 quyền Hủy hồ sơ · Công khai hồ sơ · Chuyển quy trình';
       return thieu.length
-        ? FAIL(kyVong, `thiếu ${thieu.length}/3 quyền: ${thieu.join(', ')}`, 'đọc từ PermissionManagementModal của ADMIN_SUPER')
+        ? FAIL(kyVong, `thiếu ${thieu.length}/3 quyền: ${thieu.join(', ')} — đây là LỖI cần sửa, không còn là câu hỏi mở`, 'đọc từ PermissionManagementModal của ADMIN_SUPER')
         : PASS(kyVong, 'đủ cả 3 quyền', 'ma trận ADMIN_SUPER');
     },
   },
@@ -204,6 +213,95 @@ module.exports = [
     },
   },
 
+  {
+    id: 'PQ-05.11', uuTien: 'P0', loai: 'Functional',
+    ten: 'Mọi vai trò nghiệp vụ thấy CÙNG một bộ màn hình (không phân biệt cấp)',
+    can: ['*'],
+    async run(ctx) {
+      // R-12 khách chốt 2026-08-10: màn hình không phân biệt cấp, chỉ phân biệt admin / nghiệp vụ.
+      const man = [
+        ['Tổng quan', '/admin/Home'], ['Hồ sơ kiến nghị', '/admin/Petitions'],
+        ['Tạo thủ công', '/admin/Petitions/CreateManual'], ['Báo cáo', '/admin/Reports'],
+        ['Thông báo', '/admin/Notifications'], ['Cấu hình quy trình', '/admin/WorkflowConfig'],
+        ['Người dùng', '/admin/Identity/Users'], ['Danh mục lĩnh vực', '/admin/Catalog/PetitionCategories'],
+      ];
+      const nghiepVu = ctx.taiKhoan.filter((a) => /^(MTTQ|HDND|UBND|SO_NGANH)_/.test(a.role || ''));
+      if (nghiepVu.length < 2) return BLOCKED('cần ≥2 tài khoản vai trò nghiệp vụ để so');
+
+      const bo = new Map();
+      for (const a of nghiepVu) {
+        const c = await ctx.dangNhap(a.user);
+        if (!c) continue;
+        const thay = [];
+        for (const [nhan, u] of man) {
+          const r = await c.get(u);
+          if (!isDenied(r) && r.status !== 404) thay.push(nhan);
+        }
+        bo.set(a.user, thay.join('|'));
+      }
+      if (bo.size < 2) return BLOCKED('không đăng nhập đủ tài khoản để so');
+
+      const nhom = new Map();
+      for (const [u, k] of bo) { if (!nhom.has(k)) nhom.set(k, []); nhom.get(k).push(u); }
+      const kyVong = 'R-12: mọi vai trò nghiệp vụ có bộ màn giống hệt nhau';
+      if (nhom.size === 1) {
+        return PASS(kyVong, `cả ${bo.size} tài khoản cùng bộ màn`, [...nhom.keys()][0]);
+      }
+      const bc = [...nhom.entries()].map(([k, us]) => `[${us.length} tk: ${us[0]}…] ${k || '(không màn nào)'}`).join('  ||  ');
+      return FAIL(kyVong, `${nhom.size} bộ màn khác nhau giữa các vai trò nghiệp vụ`, bc);
+    },
+  },
+  {
+    id: 'PQ-05.12', uuTien: 'P0', loai: 'Functional',
+    ten: 'Menu khớp với màn thực sự vào được (không thiếu, không thừa)',
+    can: ['QA-AT-mttq-xa-a', 'QA-AT-songanh'],
+    async run(ctx) {
+      const man = [
+        ['Hồ sơ kiến nghị', '/admin/Petitions'],
+        ['Báo cáo', '/admin/Reports'],
+        ['Thông báo', '/admin/Notifications'],
+      ];
+      // Sidebar do JS dựng — HTML từ server không phản ánh menu người dùng thật sự nhìn thấy.
+      // Bản trước của case này đọc MỌI link `/admin/...` trên trang (kể cả breadcrumb, thẻ,
+      // liên kết trong nội dung) rồi coi đó là "menu" → cho PASS trong khi khảo sát bằng
+      // browser lại thấy sidebar của MTTQ xã KHÔNG có "Hồ sơ kiến nghị" (BUG-05).
+      // Hai phép đo nhìn hai thứ khác nhau ⇒ theo luật 3, không được kết luận.
+      const loi = [];
+      let doDuocMenu = false;
+      for (const u of ['QA-AT-mttq-xa-a', 'QA-AT-songanh', 'QA-AT-mttq-tinh']) {
+        const c = await ctx.dangNhap(u);
+        if (!c) continue;
+        const home = await c.get('/admin/Home');
+        if (isDenied(home)) continue;
+        const html = await home.text();
+
+        // Chỉ đọc link NẰM TRONG khối sidebar, không đọc cả trang
+        const khoi = html.match(/<(?:aside|nav|div)[^>]*(?:lpx-sidebar|sidebar-menu)[^>]*>[\s\S]*?<\/(?:aside|nav|div)>/i);
+        const menu = khoi ? [...new Set([...khoi[0].matchAll(/href="(\/admin\/[^"?#]*)"/g)].map((m) => m[1]))] : [];
+        if (menu.length >= 2) doDuocMenu = true; else continue;
+
+        for (const [nhan, url] of man) {
+          const r = await c.get(url);
+          const vaoDuoc = !isDenied(r) && r.status !== 404;
+          const trongMenu = menu.some((h) => h.toLowerCase() === url.toLowerCase());
+          if (vaoDuoc && !trongMenu) loi.push(`${u}: "${nhan}" vào được nhưng KHÔNG có trong menu`);
+          if (!vaoDuoc && trongMenu) loi.push(`${u}: "${nhan}" có trong menu nhưng BỊ CHẶN`);
+        }
+      }
+
+      if (!doDuocMenu) {
+        return BLOCKED(
+          'không đọc được sidebar từ HTML server — menu do JS dựng. Case này phải đo bằng browser '
+          + '(MCP Playwright), không đo bằng HTTP thuần. Khảo sát 2026-08-10 bằng browser cho thấy '
+          + 'sidebar của MTTQ xã thiếu "Hồ sơ kiến nghị" và "Báo cáo" dù vai trò có quyền — xem BUG-05.');
+      }
+      const kyVong = 'Màn vào được thì phải có trong menu, và ngược lại';
+      return loi.length
+        ? FAIL(kyVong, `${loi.length} chỗ lệch`, loi.slice(0, 4).join(' · '))
+        : PASS(kyVong, 'menu khớp quyền truy cập', 'đọc từ khối sidebar của HTML server');
+    },
+  },
+
   // ─────────────────────────── PQ-03 · Phạm vi dữ liệu ───────────────────────────
   {
     id: 'PQ-03.1', uuTien: 'P0', loai: 'Security',
@@ -218,9 +316,13 @@ module.exports = [
       if (!da || !db) return BLOCKED('không mở được màn hồ sơ');
       const chung = da.ids.filter((x) => db.ids.includes(x));
       const kyVong = 'Hai đơn vị khác nhau không thấy chung hồ sơ nào ở chế độ Đang xử lý';
-      return chung.length
-        ? FAIL(kyVong, `${chung.length} hồ sơ trùng`, `trùng: ${chung.slice(0, 3).join(', ')}`)
-        : PASS(kyVong, `A=${da.tong} hồ sơ · B=${db.tong} hồ sơ · giao nhau 0`, `A ids=${da.ids.length}, B ids=${db.ids.length}`);
+      if (chung.length) return FAIL(kyVong, `${chung.length} hồ sơ trùng`, `trùng: ${chung.slice(0, 3).join(', ')}`);
+      // Cả hai cùng 0 không chứng minh được phạm vi tách biệt đúng — có thể cả hai đang bị lỗi
+      // khác (sai địa bàn, fixture chưa xong). Cùng luật đã áp cho PQ-03.4.
+      if (!da.tong && !db.tong) {
+        return BLOCKED(`cả hai đều thấy 0 hồ sơ — chưa chứng minh được phạm vi tách biệt (A=${da.tong}, B=${db.tong}); kiểm lại địa bàn tài khoản có khớp hồ sơ test không`);
+      }
+      return PASS(kyVong, `A=${da.tong} hồ sơ · B=${db.tong} hồ sơ · giao nhau 0`, `A ids=${da.ids.length}, B ids=${db.ids.length}`);
     },
   },
   {
@@ -242,22 +344,62 @@ module.exports = [
   },
   {
     id: 'PQ-03.4', uuTien: 'P1', loai: 'Security',
-    ten: 'VIEWER_TINH và VIEWER_DON_VI khác phạm vi, và đều không có nút ghi',
+    ten: 'VIEWER_TINH và VIEWER_DON_VI như nhau, và đều chỉ đọc',
     can: ['QA-AT-viewer-tinh', 'QA-AT-viewer-dv'],
     async run(ctx) {
+      // R-10 khách chốt 2026-08-10: hai vai trò NHƯ NHAU. Kỳ vọng đảo so với bản trước.
       const t = await ctx.dangNhap('QA-AT-viewer-tinh');
       const d = await ctx.dangNhap('QA-AT-viewer-dv');
       if (!t || !d) return BLOCKED('thiếu tài khoản viewer');
-      const dt = await danhSach(t, 'Processing');
-      const dd = await danhSach(d, 'Processing');
-      if (!dt || !dd) return BLOCKED('không mở được màn hồ sơ');
-      const kyVong = 'Hai vai trò viewer có bộ quyền giống nhau ⇒ phạm vi phải do đơn vị quyết định, và khác nhau';
-      const bc = `VIEWER_TINH=${dt.tong} · VIEWER_DON_VI=${dd.tong}`;
-      return dt.tong === dd.tong && dt.tong === 0
-        ? BLOCKED(`cả hai đều thấy 0 hồ sơ — không phân biệt được (${bc}); cần đơn vị có hồ sơ`)
-        : dt.tong === dd.tong
-          ? FAIL(kyVong, `cùng thấy ${dt.tong} hồ sơ — một trong hai vai trò vô nghĩa`, bc)
-          : PASS(kyVong, `phạm vi khác nhau`, bc);
+      const kq = {};
+      for (const [nhan, c] of [['TINH', t], ['DON_VI', d]]) {
+        const ds = await danhSach(c, 'Processing');
+        if (!ds) return BLOCKED('không mở được màn hồ sơ');
+        // Chỉ đọc: không được có nút tạo/import trên màn danh sách
+        const r = await c.get('/admin/Petitions');
+        const html = await r.text();
+        kq[nhan] = { tong: ds.tong, coNutGhi: /Thêm thủ công|Import từ Excel/.test(plain(html)) };
+      }
+      const kyVong = 'R-10: hai vai trò cùng phạm vi; và cả hai chỉ đọc (không có nút Thêm/Import)';
+      const bc = `TINH=${kq.TINH.tong} hồ sơ (nút ghi: ${kq.TINH.coNutGhi}) · DON_VI=${kq.DON_VI.tong} hồ sơ (nút ghi: ${kq.DON_VI.coNutGhi})`;
+      const loi = [];
+      if (kq.TINH.tong !== kq.DON_VI.tong) loi.push(`phạm vi khác nhau (${kq.TINH.tong} vs ${kq.DON_VI.tong})`);
+      if (kq.TINH.coNutGhi || kq.DON_VI.coNutGhi) loi.push('viewer có nút ghi');
+      if (loi.length) return FAIL(kyVong, loi.join(' | '), bc);
+      // Cả hai cùng 0 thì "như nhau" là đúng về hình thức nhưng không chứng minh được gì —
+      // không phân biệt nổi "cùng phạm vi" với "cả hai cùng hỏng". Theo luật 3: BLOCKED.
+      if (!kq.TINH.tong && !kq.DON_VI.tong) {
+        return BLOCKED(`cả hai đều thấy 0 hồ sơ — chưa chứng minh được cùng phạm vi (${bc}); cần gán viewer vào đơn vị CÓ hồ sơ`);
+      }
+      return PASS(kyVong, 'như nhau, cùng chỉ đọc', bc);
+    },
+  },
+  {
+    id: 'PQ-01.6', uuTien: 'P0', loai: 'Functional',
+    ten: 'Sở/ngành được tạo hồ sơ thủ công và lập báo cáo',
+    can: ['QA-AT-songanh'],
+    async run(ctx) {
+      // R-11 khách chốt 2026-08-10: Sở/ngành ĐƯỢC tạo hồ sơ và lập báo cáo.
+      const c = await ctx.dangNhap('QA-AT-songanh');
+      if (!c) return BLOCKED('không đăng nhập được');
+      const ds = await c.get('/admin/Petitions');
+      if (isDenied(ds)) return BLOCKED('không mở được màn hồ sơ');
+      const tDs = plain(await ds.text());
+      const coNutTao = /Thêm thủ công/.test(tDs);
+      const coNutImport = /Import từ Excel/.test(tDs);
+      const form = await c.get('/admin/Petitions/CreateManual');
+      const vaoFormTao = !isDenied(form) && form.status !== 404;
+      const bc = await c.get('/admin/Reports');
+      const tBc = isDenied(bc) ? '' : plain(await bc.text());
+      const coLapBaoCao = /Tự lập báo cáo/.test(tBc);
+
+      const kyVong = 'R-11: Sở/ngành có nút "Thêm thủ công", vào được form tạo, và có tab "Tự lập báo cáo"';
+      const thieu = [];
+      if (!coNutTao) thieu.push('không có nút Thêm thủ công');
+      if (!vaoFormTao) thieu.push('không vào được /admin/Petitions/CreateManual');
+      if (!coLapBaoCao) thieu.push('không có tab Tự lập báo cáo');
+      const bangChung = `nútTạo=${coNutTao} · nútImport=${coNutImport} · formTạo=${vaoFormTao} · tabLậpBC=${coLapBaoCao}`;
+      return thieu.length ? FAIL(kyVong, thieu.join(' | '), bangChung) : PASS(kyVong, 'đủ cả ba', bangChung);
     },
   },
 
@@ -384,6 +526,33 @@ module.exports = [
       const kyVong = 'Đơn vị chỉ theo dõi: chỉ đọc, không có form ghi nào';
       const bc = co.length ? co.map(([k]) => k).join(', ') : '(không có form ghi)';
       return co.length ? FAIL(kyVong, `còn ${co.length} chức năng ghi: ${bc}`, bc) : PASS(kyVong, 'chỉ đọc', bc);
+    },
+  },
+  {
+    id: 'PQ-06.8', uuTien: 'P1', loai: 'Functional',
+    ten: 'Đơn vị đang giữ có đủ nút Hủy tiếp nhận · Giao phối hợp · Chuyển quy trình',
+    canHoSo: true,
+    can: ['QA-AT-mttq-tinh'],
+    async run(ctx) {
+      // Chốt 2026-08-11: đơn vị đang giữ được cả 3 thao tác này (khác PQ-06.7 — chiều ngược lại,
+      // đơn vị chỉ theo dõi thì KHÔNG được cái nào). Đây mới là kiểm bằng chứng có nút — theo luật 5
+      // (thấy nút ≠ bấm được), case này KHÔNG thay thế việc bấm thật; chỉ xác nhận nút không bị ẩn sai.
+      const hs = ctx.hoSo.find((h) => h.level === 'tinh') || ctx.hoSo[0];
+      if (!hs) return BLOCKED('chưa có hồ sơ test');
+      const c = await ctx.dangNhap('QA-AT-mttq-tinh');
+      if (!c) return BLOCKED('không đăng nhập được');
+      const p = await danhSach(c, 'Processing');
+      if (!p || !p.ids.includes(hs.id)) return BLOCKED('hồ sơ test không nằm ở chế độ Đang xử lý của tài khoản này');
+      const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
+      if (isDenied(r) || r.status === 404) return BLOCKED(`không mở được chi tiết (${r.status})`);
+      const kn = khaNangGhi(await r.text());
+      const kyVong = 'Đơn vị đang giữ có nút Hủy tiếp nhận · Giao đơn vị phối hợp · Chuyển quy trình (chốt 2026-08-11)';
+      const thieu = [];
+      if (!kn.huy) thieu.push('Hủy tiếp nhận');
+      if (!kn.giaoPhoiHop) thieu.push('Giao đơn vị phối hợp');
+      if (!kn.chuyenQT) thieu.push('Chuyển quy trình');
+      const bc = `huy=${kn.huy} · giaoPhoiHop=${kn.giaoPhoiHop} · chuyenQT=${kn.chuyenQT}`;
+      return thieu.length ? FAIL(kyVong, `thiếu: ${thieu.join(', ')}`, bc) : PASS(kyVong, 'đủ cả ba', bc);
     },
   },
   {
