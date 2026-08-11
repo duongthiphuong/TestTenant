@@ -1,5 +1,5 @@
 {
-  "_note": "Tài khoản fixture do 00-create-accounts tạo (hoặc tạo tay). KHÔNG ghi mật khẩu vào file này — truyền qua MTTQ_QA_PASS. Xem README.",
+  "_note": "Tài khoản fixture do qa/engine/fixture-accounts.js tạo. KHÔNG ghi mật khẩu vào file này — mật khẩu ở MTTQ/qa/account.md (đã gitignore), truyền vào script qua biến MTTQ_QA_PASS.",
   "accounts": [
     {
       "user": "QA-AT-mttq-xa-a",
@@ -55,16 +55,6 @@
       "user": "QA-AT-admin-super",
       "role": "ADMIN_SUPER",
       "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
-    },
-    {
-      "user": "QA-AT-admin-hdnd",
-      "role": "ADMIN_HDND",
-      "unit": "HĐND tỉnh Cao Bằng"
-    },
-    {
-      "user": "QA-AT-admin-ubnd",
-      "role": "ADMIN_UBND",
-      "unit": "UBND tỉnh Cao Bằng"
     },
     {
       "user": "QA-AT-viewer-tinh",

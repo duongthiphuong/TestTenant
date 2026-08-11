@@ -36,19 +36,19 @@ mã — đọc câu mô tả là đủ.
 |---|---|
 | R-02a | Người được giao xử lý làm được **mọi thao tác xử lý**, nhưng **chỉ từ bước mình được giao trở đi** |
 | R-02b | **Không** được sửa kết quả xử lý **của người khác** trên cùng hồ sơ |
-| R-02c | Đơn vị **phối hợp**: chỉ cập nhật tiến độ + thêm file đính kèm — **không** tiếp nhận cuối cùng |
+| R-02c | Đơn vị **phối hợp**: **cập nhật tiến độ** và **thêm file đính kèm** — đúng hai việc này. **KHÔNG** công khai, **KHÔNG** hủy, **KHÔNG** chuyển quy trình, **không** tiếp nhận cuối cùng. *Chốt 2026-08-11.* |
 | R-03 | Công khai / bỏ công khai hồ sơ: chỉ **đơn vị đang giữ trực tiếp** + **admin**. Đơn vị theo dõi **không** có quyền này |
 | R-05 | Công khai hồ sơ = hiện trên trang công khai. **Tra cứu bằng mã luôn ra**, bất kể cờ công khai |
 | R-06 | Super admin thao tác được **mọi** hành động nghiệp vụ trên **mọi** hồ sơ, không giới hạn theo bước/đơn vị đang giữ: hủy, công khai, chuyển quy trình, chuyển bước, cập nhật tiến độ, thêm file đính kèm, nhập/sửa kết quả (kể cả **của người khác** — ngoại lệ duy nhất với R-02b), giao đơn vị phối hợp. Xác nhận 2026-08-11. |
-| R-11 | Sở/ngành **được** tạo hồ sơ thủ công **và** lập báo cáo |
+| R-11 | **CHỈ MTTQ** được tạo hồ sơ kiến nghị — Sở/ngành · HĐND · UBND **không** tạo được. Nhưng Sở/ngành **VẪN ĐƯỢC lập báo cáo**. *Chốt 2026-08-11: tách bạch hai quyền, bản trước gộp làm một.* |
 
 **Nhóm C — Ai quản trị được gì**
 
 | Mã | Quy tắc |
 |---|---|
 | R-04 | Cấu hình quy trình: **chỉ** super admin |
-| R-07 | Admin không phải super (`ADMIN_HDND`, `ADMIN_UBND`): **được** cấu hình người dùng, **không** cấu hình quy trình |
-| R-12 | Màn hình **không phân biệt cấp** — xã và tỉnh thấy cùng bộ màn. Khác biệt duy nhất là **admin** vs **nghiệp vụ** |
+| R-07 | **CHỈ super admin** được tạo/sửa/xoá tài khoản. `ADMIN_HDND` và `ADMIN_UBND` **KHÔNG** được tạo tài khoản, và **không** cấu hình quy trình. *Sửa 2026-08-11 — bản trước ghi admin được cấu hình người dùng, nay đảo lại.* |
+| R-12 | Màn hình **không phân biệt cấp** — xã và tỉnh thấy cùng bộ màn. Khác biệt: **admin** vs **nghiệp vụ**, và **màn tạo hồ sơ chỉ MTTQ có** (R-11) |
 | R-13 | Trong bộ màn: **Danh mục** (Lĩnh vực · Địa bàn · Trạng thái…) và **Nhật ký kiểm tra** thuộc nhóm **quản trị**; **Tin tức/CMS** thuộc nhóm **nghiệp vụ** |
 
 ---

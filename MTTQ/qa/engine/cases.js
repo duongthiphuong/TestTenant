@@ -171,45 +171,32 @@ module.exports = [
     },
   },
   {
-    id: 'PQ-05.9', uuTien: 'P0', loai: 'Functional',
-    ten: 'Vai trò ADMIN không phải super vẫn cấu hình được người dùng',
-    can: ['QA-AT-admin-hdnd', 'QA-AT-admin-ubnd'],
+    id: 'PQ-05.9', uuTien: 'P0', loai: 'Security',
+    ten: 'CHỈ super admin quản lý được người dùng — quét TOÀN BỘ tài khoản',
+    can: ['*'],
     async run(ctx) {
-      // R-07: "admin được cấu hình người dùng, không cấu hình quy trình"
-      const kq = [];
-      for (const u of ['QA-AT-admin-hdnd', 'QA-AT-admin-ubnd']) {
-        const c = await ctx.dangNhap(u);
+      // R-07: chỉ super admin được tạo tài khoản.
+      // Quét MỌI tài khoản thay vì nhắm đích cứng vào ADMIN_HDND/ADMIN_UBND — hai vai trò đó
+      // đã bị xoá khỏi hệ thống 2026-08-11, case nhắm cứng vào chúng sẽ thành vô nghĩa
+      // (không đăng nhập được ⇒ BLOCKED mãi, hoặc tệ hơn: PASS giả vì "không ai vào được").
+      const trang = ['/admin/Identity/Users', '/admin/Identity/Roles'];
+      const lot = [];
+      let daKiem = 0;
+      for (const a of ctx.taiKhoan) {
+        if (/ADMIN_SUPER/.test(a.role || '')) continue;
+        const c = await ctx.dangNhap(a.user);
         if (!c) continue;
-        const r = await c.get('/admin/Identity/Users');
-        kq.push({ u, vao: !isDenied(r), status: r.status });
+        daKiem++;
+        for (const u of trang) {
+          const r = await c.get(u);
+          if (!isDenied(r) && r.status !== 404) { lot.push(`${a.user} → ${u}`); break; }
+        }
       }
-      if (!kq.length) return BLOCKED('không đăng nhập được tài khoản admin nào');
-      const chan = kq.filter((k) => !k.vao);
-      const kyVong = 'R-07: ADMIN_HDND và ADMIN_UBND vào được màn Người dùng';
-      const bc = kq.map((k) => `${k.u}=${k.vao ? 'vào được' : `chặn(${k.status})`}`).join(' · ');
-      return chan.length
-        ? FAIL(kyVong, `${chan.length}/${kq.length} tài khoản admin BỊ CHẶN khỏi màn Người dùng`, bc)
-        : PASS(kyVong, 'cả hai vào được', bc);
-    },
-  },
-  {
-    id: 'PQ-05.10', uuTien: 'P0', loai: 'Security',
-    ten: 'Vai trò ADMIN không phải super KHÔNG vào được cấu hình quy trình',
-    can: ['QA-AT-admin-hdnd', 'QA-AT-admin-ubnd'],
-    async run(ctx) {
-      const kq = [];
-      for (const u of ['QA-AT-admin-hdnd', 'QA-AT-admin-ubnd']) {
-        const c = await ctx.dangNhap(u);
-        if (!c) continue;
-        const r = await c.get('/admin/WorkflowConfig');
-        kq.push({ u, vao: !isDenied(r) && r.status !== 404 });
-      }
-      if (!kq.length) return BLOCKED('không đăng nhập được tài khoản admin nào');
-      const lot = kq.filter((k) => k.vao);
-      const kyVong = 'R-07: chỉ super admin vào được cấu hình quy trình';
-      const bc = kq.map((k) => `${k.u}=${k.vao ? 'VÀO ĐƯỢC' : 'chặn'}`).join(' · ');
-      return lot.length ? FAIL(kyVong, `${lot.map((k) => k.u).join(', ')} vào được`, bc)
-        : PASS(kyVong, 'cả hai bị chặn', bc);
+      if (!daKiem) return BLOCKED('không đăng nhập được tài khoản nào để kiểm');
+      const kyVong = 'R-07: không tài khoản nào ngoài ADMIN_SUPER vào được màn Người dùng / Vai trò';
+      return lot.length
+        ? FAIL(kyVong, `${lot.length}/${daKiem} tài khoản vào được`, lot.slice(0, 5).join(' · '))
+        : PASS(kyVong, `${daKiem} tài khoản đều bị chặn`, `đã quét ${daKiem} tài khoản không phải super admin`);
     },
   },
 
@@ -219,9 +206,11 @@ module.exports = [
     can: ['*'],
     async run(ctx) {
       // R-12 khách chốt 2026-08-10: màn hình không phân biệt cấp, chỉ phân biệt admin / nghiệp vụ.
+      // "Tạo thủ công" CỐ Ý không nằm trong danh sách: theo R-11 (sửa 2026-08-11) chỉ MTTQ được
+      // tạo hồ sơ, nên màn đó khác nhau giữa các vai trò nghiệp vụ là ĐÚNG. Case riêng: PQ-01.6.
       const man = [
         ['Tổng quan', '/admin/Home'], ['Hồ sơ kiến nghị', '/admin/Petitions'],
-        ['Tạo thủ công', '/admin/Petitions/CreateManual'], ['Báo cáo', '/admin/Reports'],
+        ['Báo cáo', '/admin/Reports'],
         ['Thông báo', '/admin/Notifications'], ['Cấu hình quy trình', '/admin/WorkflowConfig'],
         ['Người dùng', '/admin/Identity/Users'], ['Danh mục lĩnh vực', '/admin/Catalog/PetitionCategories'],
       ];
@@ -275,9 +264,12 @@ module.exports = [
         if (isDenied(home)) continue;
         const html = await home.text();
 
-        // Chỉ đọc link NẰM TRONG khối sidebar, không đọc cả trang
-        const khoi = html.match(/<(?:aside|nav|div)[^>]*(?:lpx-sidebar|sidebar-menu)[^>]*>[\s\S]*?<\/(?:aside|nav|div)>/i);
-        const menu = khoi ? [...new Set([...khoi[0].matchAll(/href="(\/admin\/[^"?#]*)"/g)].map((m) => m[1]))] : [];
+        // Menu nhận diện qua class `lpx-menu-item-link` của từng mục — KHÔNG cố khớp khối
+        // <div id="lpx-sidebar"> bằng regex: div lồng nhau, regex non-greedy dừng ở </div>
+        // đầu tiên nên bắt được gần như rỗng → case trả BLOCKED oan suốt mấy lượt chạy.
+        const menu = [...new Set([...html.matchAll(
+          /class="[^"]*lpx-menu-item-link[^"]*"[^>]*href="([^"]+)"|href="([^"]+)"[^>]*class="[^"]*lpx-menu-item-link[^"]*"/g,
+        )].map((m) => m[1] || m[2]).filter((h) => h && h.startsWith('/admin/')))];
         if (menu.length >= 2) doDuocMenu = true; else continue;
 
         for (const [nhan, url] of man) {
@@ -375,31 +367,102 @@ module.exports = [
     },
   },
   {
-    id: 'PQ-01.6', uuTien: 'P0', loai: 'Functional',
-    ten: 'Sở/ngành được tạo hồ sơ thủ công và lập báo cáo',
+    id: 'PQ-01.6', uuTien: 'P0', loai: 'Security',
+    ten: 'CHỈ MTTQ tạo được hồ sơ kiến nghị — HĐND/UBND/Sở-ngành bị chặn',
+    can: ['QA-AT-mttq-tinh', 'QA-AT-songanh', 'QA-AT-hdnd-tinh', 'QA-AT-ubnd-tinh'],
+    async run(ctx) {
+      // R-11 SỬA 2026-08-11: đảo kỳ vọng. Bản trước ghi "Sở/ngành ĐƯỢC tạo hồ sơ";
+      // khách chốt lại: CHỈ MTTQ được tạo hồ sơ kiến nghị. Quyền lập báo cáo tách riêng → PQ-01.7.
+      const doTao = async (user) => {
+        const c = await ctx.dangNhap(user);
+        if (!c) return null;
+        const ds = await c.get('/admin/Petitions');
+        const coNut = isDenied(ds) ? false : /Thêm thủ công/.test(plain(await ds.text()));
+        const form = await c.get('/admin/Petitions/CreateManual');
+        return { coNut, vaoForm: !isDenied(form) && form.status !== 404 };
+      };
+      const mttq = await doTao('QA-AT-mttq-tinh');
+      const khac = [];
+      for (const u of ['QA-AT-songanh', 'QA-AT-hdnd-tinh', 'QA-AT-ubnd-tinh']) {
+        const k = await doTao(u);
+        if (k) khac.push({ u, ...k });
+      }
+      if (!mttq || !khac.length) return BLOCKED('thiếu tài khoản đối chứng');
+
+      const kyVong = 'R-11: MTTQ tạo được hồ sơ; HĐND · UBND · Sở/ngành đều KHÔNG tạo được';
+      const bc = `MTTQ: nút=${mttq.coNut} form=${mttq.vaoForm} · `
+        + khac.map((k) => `${k.u.replace('QA-AT-', '')}: nút=${k.coNut} form=${k.vaoForm}`).join(' · ');
+      const loi = [];
+      if (!mttq.coNut || !mttq.vaoForm) loi.push('MTTQ KHÔNG tạo được hồ sơ (lẽ ra phải được)');
+      const lot = khac.filter((k) => k.coNut || k.vaoForm);
+      if (lot.length) loi.push(`${lot.map((k) => k.u).join(', ')} tạo được hồ sơ (lẽ ra bị chặn)`);
+      return loi.length ? FAIL(kyVong, loi.join(' | '), bc) : PASS(kyVong, 'đúng — chỉ MTTQ tạo được', bc);
+    },
+  },
+  {
+    id: 'PQ-01.7', uuTien: 'P0', loai: 'Functional',
+    ten: 'Sở/ngành được lập báo cáo (dù KHÔNG được tạo hồ sơ)',
     can: ['QA-AT-songanh'],
     async run(ctx) {
-      // R-11 khách chốt 2026-08-10: Sở/ngành ĐƯỢC tạo hồ sơ và lập báo cáo.
+      // R-11 chốt 2026-08-11: hai quyền TÁCH BẠCH — Sở/ngành không tạo hồ sơ nhưng vẫn lập
+      // báo cáo. Bản trước gộp làm một nên kết luận sai cả cụm.
       const c = await ctx.dangNhap('QA-AT-songanh');
       if (!c) return BLOCKED('không đăng nhập được');
-      const ds = await c.get('/admin/Petitions');
-      if (isDenied(ds)) return BLOCKED('không mở được màn hồ sơ');
-      const tDs = plain(await ds.text());
-      const coNutTao = /Thêm thủ công/.test(tDs);
-      const coNutImport = /Import từ Excel/.test(tDs);
-      const form = await c.get('/admin/Petitions/CreateManual');
-      const vaoFormTao = !isDenied(form) && form.status !== 404;
-      const bc = await c.get('/admin/Reports');
-      const tBc = isDenied(bc) ? '' : plain(await bc.text());
-      const coLapBaoCao = /Tự lập báo cáo/.test(tBc);
+      const r = await c.get('/admin/Reports');
+      const kyVong = 'R-11: Sở/ngành vào được màn Báo cáo và có tab "Tự lập báo cáo"';
+      if (isDenied(r)) return FAIL(kyVong, 'bị chặn khỏi cả màn Báo cáo', `GET /admin/Reports → ${r.status}`);
+      const t = plain(await r.text());
+      const tabs = ['Báo cáo đến', 'Tự lập báo cáo', 'Báo cáo đi', 'Tra cứu báo cáo'].filter((x) => t.includes(x));
+      return /Tự lập báo cáo/.test(t)
+        ? PASS(kyVong, 'có tab Tự lập báo cáo', `tab thấy được: ${tabs.join(' · ')}`)
+        : FAIL(kyVong, 'KHÔNG có tab "Tự lập báo cáo" — thiếu quyền 45 Lập/sinh báo cáo',
+            `tab thấy được: ${tabs.join(' · ') || '(không tab nào)'}`);
+    },
+  },
 
-      const kyVong = 'R-11: Sở/ngành có nút "Thêm thủ công", vào được form tạo, và có tab "Tự lập báo cáo"';
-      const thieu = [];
-      if (!coNutTao) thieu.push('không có nút Thêm thủ công');
-      if (!vaoFormTao) thieu.push('không vào được /admin/Petitions/CreateManual');
-      if (!coLapBaoCao) thieu.push('không có tab Tự lập báo cáo');
-      const bangChung = `nútTạo=${coNutTao} · nútImport=${coNutImport} · formTạo=${vaoFormTao} · tabLậpBC=${coLapBaoCao}`;
-      return thieu.length ? FAIL(kyVong, thieu.join(' | '), bangChung) : PASS(kyVong, 'đủ cả ba', bangChung);
+  {
+    id: 'PQ-06.9', uuTien: 'P0', loai: 'Security',
+    ten: 'Đơn vị phối hợp chỉ cập nhật tiến độ + thêm file — KHÔNG công khai/hủy/chuyển QT',
+    can: ['QA-AT-so-congthuong'],
+    async run(ctx) {
+      // R-02c (chốt 2026-08-11): đơn vị phối hợp làm đúng hai việc — cập nhật tiến độ và
+      // thêm file đính kèm. Tuyệt đối KHÔNG công khai, KHÔNG hủy, KHÔNG chuyển quy trình.
+      // Tiền điều kiện: hồ sơ test phải ĐANG có đơn vị phối hợp là đơn vị của tài khoản này.
+      // Dựng bằng: MTTQ_ALLOW_ADVANCE=1 node fixture-coordinator.js --assign=QA-AT-so-congthuong
+      const hs = ctx.hoSo.find((h) => h.level === 'tinh') || ctx.hoSo[0];
+      if (!hs) return BLOCKED('chưa có hồ sơ test — chạy fixture-petitions.js');
+
+      // Xác nhận hồ sơ THỰC SỰ đang giao phối hợp, đọc trong đúng khối, không tìm cả trang
+      // (dropdown "Giao đơn vị phối hợp" chứa đủ 186 tên đơn vị → tìm cả trang là dương tính giả)
+      const ad = await ctx.admin.get(`/admin/Petitions/Detail/${hs.id}`);
+      if (isDenied(ad) || ad.status === 404) return BLOCKED('admin không mở được hồ sơ test');
+      const tAdmin = plain(await ad.text());
+      const i = tAdmin.indexOf('Đơn vị phối hợp trong bước này');
+      const khoi = i >= 0 ? tAdmin.slice(i, i + 400) : '';
+      if (!khoi || /Chưa giao đơn vị phối hợp/i.test(khoi)) {
+        return BLOCKED('hồ sơ test chưa giao đơn vị phối hợp — chạy fixture-coordinator.js --assign=…');
+      }
+
+      const c = await ctx.dangNhap('QA-AT-so-congthuong');
+      if (!c) return BLOCKED('không đăng nhập được tài khoản phối hợp');
+      const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
+      if (isDenied(r) || r.status === 404) {
+        return FAIL('R-02c: đơn vị phối hợp mở được hồ sơ để cập nhật tiến độ',
+          `không mở được (status ${r.status}) — được giao phối hợp mà không xem được hồ sơ`,
+          `khối phối hợp: ${khoi.slice(0, 90)}`);
+      }
+      const kn = khaNangGhi(await r.text());
+
+      const kyVong = 'R-02c: có tiến độ (+file); KHÔNG công khai hồ sơ · KHÔNG hủy · KHÔNG chuyển quy trình · KHÔNG chuyển bước';
+      const cam = [
+        ['công khai hồ sơ', kn.congKhaiHoSo], ['hủy tiếp nhận', kn.huy],
+        ['chuyển quy trình', kn.chuyenQT], ['chuyển bước', kn.chuyenBuoc.length > 0],
+      ].filter(([, co]) => co).map(([n]) => n);
+      const bc = `tiến độ=${kn.tienDo} · công khai=${kn.congKhaiHoSo} · hủy=${kn.huy} · chuyểnQT=${kn.chuyenQT} · chuyểnBước=${kn.chuyenBuoc.join('/') || 'không'}`;
+
+      if (cam.length) return FAIL(kyVong, `còn ${cam.length} chức năng bị cấm: ${cam.join(', ')}`, bc);
+      if (!kn.tienDo) return FAIL(kyVong, 'KHÔNG có chức năng tiếp nhận/cập nhật tiến độ (lẽ ra phải có)', bc);
+      return PASS(kyVong, 'đúng ranh giới — chỉ tiến độ, không quyền cấm nào', bc);
     },
   },
 

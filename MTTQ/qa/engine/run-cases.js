@@ -8,7 +8,7 @@
 //   ... --id=PQ-05                   chạy mọi case có ID bắt đầu bằng PQ-05
 //
 // Đầu ra (ghi đè sau MỖI case — crash giữa chừng vẫn còn kết quả đã chạy):
-//   MTTQ/results/caobang/RESULT-<yyyymmdd>.md  BÁO CÁO — được commit
+//   MTTQ/phanquyen/ket-qua/RESULT.md   BÁO CÁO — được commit, ghi đè mỗi lượt
 //   qa/engine/results/RESULT-<ts>.json         dữ liệu thô — .gitignore
 
 const fs = require('fs');
@@ -32,13 +32,15 @@ const stamp = new Date().toISOString().replace(/[-:T]/g, '').replace(/^(\d{8})(\
 
 // Hai đích khác nhau, cố ý:
 //   .json → qa/engine/results/   dữ liệu thô, .gitignore, chỉ để soi khi cần
-//   .md   → MTTQ/results/caobang/ BÁO CÁO, ĐƯỢC COMMIT
+//   .md   → MTTQ/phanquyen/ket-qua/  BÁO CÁO, ĐƯỢC COMMIT
 // Báo cáo một lượt chạy là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại
 // ra kết quả khác, không tái tạo được. Để nó trong .gitignore là mất dấu vết đợt test.
 const OUT = path.join(__dirname, 'results');
-const OUT_BAOCAO = path.join(__dirname, '..', '..', 'results', 'caobang');
+const OUT_BAOCAO = path.join(__dirname, '..', '..', 'phanquyen', 'ket-qua');
 const OUT_JSON = path.join(OUT, `RESULT-${stamp}.json`);
-const OUT_MD = path.join(OUT_BAOCAO, `RESULT-${stamp.slice(0, 8)}.md`);
+// MỘT file duy nhất, ghi đè mỗi lượt chạy — đính ngày vào tên thì mỗi ngày đẻ một file,
+// vài tuần sau không ai biết file nào là hiện trạng. Muốn tra lịch sử thì xem git log.
+const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

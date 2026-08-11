@@ -1,0 +1,140 @@
+# Lỗi còn tồn tại — MTTQ Cao Bằng
+
+Môi trường: `https://ubmattran-caobang.ddns.net/` (UAT)
+Kiểm lần cuối: **2026-08-11** · Kết quả chạy: `RESULT.md` · Script: `MTTQ/qa/engine/`
+
+**6 lỗi đã xác minh còn** · **1 lỗi chưa kiểm lại được** · **2 câu hỏi chờ khách**
+
+> File này **chỉ chứa lỗi hiện còn**. Lỗi đã được vá thì xoá khỏi đây, không giữ lại lịch sử —
+> muốn tra dấu vết thì xem `git log` của chính file này.
+
+---
+
+## A. Đã xác minh còn lỗi (2026-08-11)
+
+### L-01 · `ADMIN_SUPER` thiếu 3 quyền thao tác nghiệp vụ — **CAO**
+
+**Luật:** `R-06` — super admin thao tác được **mọi** hành động nghiệp vụ trên **mọi** hồ sơ.
+
+**Tái hiện:** Màn Vai trò → `ADMIN_SUPER` → Quyền → nhóm CitizenVoice.
+
+**Thực tế:** **không** được cấp cả ba — **Hủy hồ sơ (41)** · **Công khai hồ sơ (42)** ·
+**Chuyển quy trình (43)**.
+
+**Ảnh hưởng:** Vai trò cao nhất hệ thống không hủy, không công khai, không chuyển quy trình được.
+Kèm theo, UI vẫn hiện các nút đó khi đăng nhập `admin` — người dùng bấm mà không có gì xảy ra.
+
+**Case:** `PQ-01.2` · **Chạy lại:** `node run-cases.js --only=PQ-01.2`
+
+---
+
+### L-02 · Sở/ngành không lập được báo cáo — **CAO**
+
+**Luật:** `R-11` — chỉ MTTQ được **tạo hồ sơ**, nhưng Sở/ngành **vẫn được lập báo cáo**. Hai quyền tách bạch.
+
+**Tái hiện:** Đăng nhập vai trò `SO_NGANH_UBND_TINH` → mở `/admin/Reports`.
+
+**Mong đợi:** có tab **"Tự lập báo cáo"**.
+
+**Thực tế:** chỉ thấy `Báo cáo đến` · `Báo cáo đi` · `Tra cứu báo cáo` — **thiếu tab "Tự lập báo cáo"**,
+tức thiếu quyền **45 Lập/sinh báo cáo**.
+
+**Case:** `PQ-01.7` · **Chạy lại:** `node run-cases.js --only=PQ-01.7`
+
+---
+
+### L-03 · Hai vai trò VIEWER khác phạm vi — **Trung bình**
+
+**Luật:** `R-10` — `VIEWER_TINH` và `VIEWER_DON_VI` **như nhau**, cùng quyền cùng phạm vi.
+
+**Thực tế:** `VIEWER_TINH` thấy **2 hồ sơ**, `VIEWER_DON_VI` thấy **0**. Nếu hai vai trò như nhau thì
+một trong hai **thừa**; nếu khác nhau thì `R-10` cần sửa.
+
+**Ghi chú:** cả hai đều **không** có nút ghi — phần đó đúng.
+
+**Case:** `PQ-03.4`
+
+---
+
+### L-04 · Bộ lọc "Đơn vị xử lý" lộ toàn bộ cơ cấu tổ chức — **Thấp**
+
+**Tái hiện:** Tài khoản cấp xã (thấy 0 hồ sơ) → `/admin/Petitions` → "Bộ lọc hồ sơ" → dropdown
+"Đơn vị xử lý".
+
+**Thực tế:** liệt kê **186 đơn vị** — toàn bộ cây đơn vị, khớp `totalCount` của
+`/api/identity/organization-units`. Không lọc theo phạm vi.
+
+**Ảnh hưởng:** không rò rỉ hồ sơ, nhưng lộ cơ cấu tổ chức cho tài khoản cấp thấp.
+
+**Case:** `PQ-03.2`
+
+---
+
+### L-05 · API từ chối bằng `200` + HTML thay vì `401`/`403` — **Trung bình**
+
+**Tái hiện:** Đăng nhập vai trò không có quyền quản lý danh tính → `POST /api/identity/users`.
+
+**Thực tế:** trả **`200`** kèm HTML trang AccessDenied. Thao tác **có** bị chặn đúng, nhưng mã trạng
+thái nói ngược lại. Dấu hiệu phân biệt duy nhất: response **không có trường `id`**, và URL cuối là
+`/admin/Account/AccessDenied?ReturnUrl=…`.
+
+**Ảnh hưởng:** client REST chỉ kiểm status code sẽ hiểu nhầm là **đã tạo thành công**.
+
+**Kiểm lại 2026-08-11: vẫn còn.**
+
+---
+
+### L-06 · `GET /api/identity/users/{id}/organization-units` trả mảng thuần — **Thấp**
+
+**Mong đợi:** `{ "items": [...], "totalCount": n }` như các endpoint danh sách khác.
+**Thực tế:** trả mảng JSON thuần `[{...}]`. Client viết theo mẫu chung đọc `.items` sẽ nhận
+`undefined` — lỗi im lặng.
+
+**Kiểm lại 2026-08-11: vẫn còn.**
+
+---
+
+## B. Chưa kiểm lại được — cần dựng lại hồ sơ test
+
+| # | Lỗi | Cách kiểm lại |
+|---|---|---|
+| L-09 | `AddCoordinator` với hạn **vượt** hạn xử lý của bước → trả `200`, **không báo lỗi**, không giao gì. *(Trên trình duyệt, thuộc tính `max` của ô ngày chặn từ phía client nên người dùng ít gặp; lộ ra khi gọi API.)* | gọi `?handler=AddCoordinator` với `CoordinatorDueAt` muộn hơn giá trị `max` của chính ô đó |
+
+Dựng lại fixture:
+```bash
+cd MTTQ/qa/engine
+MTTQ_ALLOW_CREATE=1  node fixture-petitions.js --count=1 --level=xa
+MTTQ_ALLOW_ADVANCE=1 node fixture-advance.js --path=full
+node run-cases.js
+```
+
+---
+
+## C. Chờ khách chốt
+
+| # | Câu hỏi | Vì sao cần |
+|---|---|---|
+| H-01 | Đường tắt `B1_B4` / `B2_B4` "Trả kết quả" cho MTTQ nhảy thẳng tới bước Công khai, **bỏ qua HĐND và UBND** — quy chế có cho phép không? | nếu không cho phép thì đây là lỗ hổng quy trình mức **Cao**. Case `PQ-06.5` |
+| H-02 | Quyền **36 "Quản lý tệp đính kèm"** chi phối cái gì? Vai trò không được cấp vẫn tải file lên được | nếu không chi phối gì thì nên gỡ khỏi màn Vai trò để khỏi gây hiểu nhầm |
+
+---
+
+## Đã kiểm và ĐẠT
+
+| Hạng mục | Bằng chứng |
+|---|---|
+| Cấu hình quy trình chỉ super admin | 18/18 tài khoản khác đều bị chặn (`PQ-05.7`) |
+| Quản lý người dùng chỉ super admin | 18/18 bị chặn (`PQ-05.9`) |
+| Không cho đăng ký tài khoản tự phục vụ | trang hiện *"Hệ thống hiện không cho phép tự đăng ký"* (`PQ-05.6`) |
+| Trang Cài đặt không mở cho tài khoản không vai trò | bị chặn (`PQ-05.8`) |
+| Tài khoản thiếu vai trò | fail-closed, chặn sạch (`PQ-04.3`) |
+| Menu khớp quyền truy cập | sidebar có đủ mục vai trò được phép (`PQ-05.12`) |
+| Chỉ MTTQ tạo được hồ sơ | HĐND · UBND · Sở/ngành đều bị chặn (`PQ-01.6`) |
+| Mọi vai trò nghiệp vụ cùng bộ màn | (`PQ-05.11`) |
+| "Theo dõi" chỉ gom hồ sơ đã từng xử lý | 8/8 hồ sơ đều có mốc của đơn vị (`INT-03.3`) |
+| Hai chế độ xem tách bạch | (`INT-03.2`) |
+| Đơn vị đã chuyển đi vẫn xem được | (`PQ-06.4`) |
+| Tra cứu bằng mã luôn ra · không lộ dữ liệu cá nhân · chưa công khai thì không lên trang công khai | (`INT-05.2`) |
+| Endpoint đọc ma trận quyền được bảo vệ | (`PQ-05.5`) |
+| Đơn vị **phối hợp** chỉ cập nhật tiến độ, không công khai/hủy/chuyển quy trình | `tiến độ=true · công khai=false · hủy=false · chuyểnQT=false · chuyểnBước=không` (`PQ-06.9`) |
+| Đơn vị **chỉ theo dõi** không còn chức năng ghi nào | mở được chi tiết nhưng công khai=false · hủy=false · chuyểnQT=false · tiến độ=false |
