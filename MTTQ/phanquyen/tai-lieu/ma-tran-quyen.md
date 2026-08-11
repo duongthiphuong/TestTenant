@@ -59,7 +59,7 @@ cần dev/PO xác nhận chủ ý.
 | **A2** | **Không vai trò nào** có 53–59 (mẫu email, seed, khôi phục nháp, xóa toàn bộ hồ sơ, seed lại danh mục) — nhưng sidebar vẫn hiện "Mẫu email" và "Seed dữ liệu mẫu" | `PQ-01.3` |
 | **A3** | `VIEWER_TINH` và `VIEWER_DON_VI` có **bộ quyền giống hệt nhau** → khác biệt "toàn tỉnh vs đơn vị mình" **không** nằm ở tầng quyền | `PQ-03.4` |
 | **A4** | `SO_NGANH_UBND_TINH` có bộ quyền **giống hệt** `UBND_XA_PHUONG` | `PQ-01.5` |
-| **A5** | `MTTQ_XA_PHUONG` (cấp xã) có 38 Cấu hình quy trình, nhưng `ADMIN_UBND` (cấp quản trị) **không** có | `PQ-01.6` |
-| **A6** | 43 Move: `UBND_TINH` có, `UBND_XA_PHUONG` không — trong khi `QT_XA` B1–B3 mới là nơi cấu hình Move lên tỉnh | `PQ-01.7` |
+| **A5** | `MTTQ_XA_PHUONG` (cấp xã) có 38 Cấu hình quy trình, nhưng `ADMIN_UBND` (cấp quản trị) **không** có | `PQ-01.8` |
+| **A6** | 43 Move: `UBND_TINH` có, `UBND_XA_PHUONG` không — trong khi `QT_XA` B1–B3 mới là nơi cấu hình Move lên tỉnh | `PQ-01.9` |
 | **A7** | Hệ thống có **13 vai trò**; `ROLE_PERMISSION_MATRIX_V4.md` ghi 10, `danh-sach-chuc-nang-CHINH-THUC.xlsx` ghi 12 | `PQ-05.1` |
 

@@ -49,14 +49,15 @@ testcase/testcase.md  ──(ID: PQ-03.1)──►  script/cases/  ──►  ke
 
 | | Số case | Nghĩa là |
 |---|---|---|
-| Có kịch bản, có code | 12 | chạy được bằng `run-cases.js` |
-| Có kịch bản, **chưa** có code | 18 | phải test tay theo đúng bước ghi trong `testcase.md` |
-| **Có code, chưa có kịch bản** | 9 | `PQ-03.5` `PQ-05.7…05.12` `PQ-06.7` `PQ-06.9` `PQ-06.10` — cần bổ sung mô tả |
+| Có kịch bản, có code | 21 | chạy được bằng `run-cases.js` |
+| Có kịch bản, **chưa** có code | 20 | phải test tay theo đúng bước ghi trong `testcase.md` |
+| Có code, chưa có kịch bản | **0** | đã dựng đủ 2026-08-11 |
 
-Bảng đối chiếu đầy đủ nằm ở sheet **"Doi chieu code"** của `testcase/PQ-testcase.xlsx`.
+Tổng **41 case**. Bảng đối chiếu từng ID nằm ở sheet **"Doi chieu code"** của `testcase/PQ-testcase.xlsx`.
 
-> ⚠ **Hai ID đang xung đột** — `PQ-01.6` và `PQ-01.7` được kịch bản và code dùng cho **hai case
-> khác hẳn nhau**. Cần chốt lại trước khi ai đó đọc nhầm kết quả (chi tiết ở sheet đối chiếu).
+> **Xung đột ID đã xử lý 2026-08-11.** `PQ-01.6`/`PQ-01.7` từng được kịch bản và code dùng cho hai
+> case khác hẳn nhau. Nay **code giữ ID** (vì đã có bằng chứng trong `ket-qua/`), hai case kịch bản
+> đánh số lại thành `PQ-01.8` (cấu hình quy trình) và `PQ-01.9` (quyền Move).
 
 ## Chạy
 

@@ -150,8 +150,7 @@ PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`.
 | Việc | Chặn ở đâu |
 |---|---|
 | **Bảng kỳ vọng màn hình theo vai trò** | chờ khách điền §2 của `phanquyen/tai-lieu/nghiep-vu.md` — chưa có thì case màn hình `BLOCKED` |
-| **`PQ-01.6` và `PQ-01.7` xung đột ID** | kịch bản và code dùng cùng ID cho hai case khác nhau — cần chốt lại |
-| **9 case có code nhưng chưa có kịch bản** | `PQ-03.5` `PQ-05.7…05.12` `PQ-06.7` `PQ-06.9` `PQ-06.10` — cần bổ sung mô tả vào `testcase.md` |
+| **Verify lượt refactor 2026-08-11** | chưa chạy được (server tắt) — phải chạy `phanquyen/script/run-cases.js` đủ bộ khi server lên |
 | `VIEWER_TINH` vs `VIEWER_DON_VI` | chờ khách chốt phạm vi từng loại |
 | Sở/ngành có được tạo hồ sơ / lập báo cáo không | chờ khách chốt |
 | Phân hệ `WF` | chưa viết case — phải viết lại theo cấu hình quy trình động |

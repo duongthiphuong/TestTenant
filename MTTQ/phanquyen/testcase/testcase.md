@@ -10,8 +10,11 @@
 > bằng `node xuat-testcase-excel.js` — sửa case thì sửa file này rồi chạy lại script, đừng sửa
 > thẳng vào Excel.
 >
-> ⚠ **`PQ-01.6` và `PQ-01.7` đang xung đột ID với `../script/cases/`** — cùng ID nhưng hai nguồn
-> mô tả hai case khác hẳn nhau. Chưa chốt được nên giữ nguyên cả hai bên; xem sheet "Doi chieu code".
+> **Xung đột ID đã xử lý 2026-08-11.** `PQ-01.6` và `PQ-01.7` từng được file này và
+> `../script/cases/` dùng cho hai case khác hẳn nhau. Nay **code giữ ID**, hai case của file này
+> đánh số lại thành `PQ-01.8` (cấu hình quy trình) và `PQ-01.9` (quyền Move) — vì ID theo code đã
+> nằm trong `ket-qua/RESULT.md` và `ket-qua/BUG-LIST.md` (`L-02`) làm bằng chứng đợt đã chạy, còn
+> hai case kia chưa từng chạy nên đổi số không mất truy vết gì.
 
 Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai). Mô hình thật:
 **Vai trò** (làm được gì — 63 quyền CitizenVoice) **×** **Đơn vị tổ chức** (thấy dữ liệu nào), cả hai
@@ -63,21 +66,37 @@ Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai
 - Hỏi: `Q-MTTQ-44`
 - Vai trò: `SO_NGANH_UBND_TINH`
 
-**PQ-01.6** [P1 · Negative · Functional] Vai trò cấp xã có "Cấu hình quy trình", vai trò quản trị lại không
+**PQ-01.6** [P0 · Negative · Security] CHỈ MTTQ tạo được hồ sơ kiến nghị — HĐND/UBND/Sở-ngành bị chặn
+- TĐK: Có tài khoản của cả 4 nhóm: `QA-AT-mttq-tinh` (được tạo) và `QA-AT-hdnd-tinh` · `QA-AT-ubnd-tinh` · `QA-AT-songanh` (đối chứng âm).
+- Bước: 1) Đăng nhập `QA-AT-mttq-tinh`, mở `/admin/Petitions` / 2) VERIFY: có nút "Thêm thủ công" / 3) Mở thẳng `/admin/Petitions/CreateManual`, VERIFY: vào được form / 4) Lặp bước 1–3 với **từng** tài khoản HĐND, UBND, Sở/ngành / 5) VERIFY: cả ba **không** có nút và **không** vào được form
+- Dữ liệu: —
+- Kỳ vọng (R-11, chốt 2026-08-11): CHỈ MTTQ tạo được hồ sơ kiến nghị. Kiểm **hai lớp** — nút trên màn danh sách và truy cập thẳng URL form; ẩn nút mà URL vẫn vào được là lỗ hổng, không phải "đã chặn".
+- FLAG: R-11 **đã đảo kỳ vọng** so với bản trước (bản cũ ghi "Sở/ngành ĐƯỢC tạo hồ sơ"). Quyền lập báo cáo là chuyện khác, tách sang `PQ-01.7`.
+- Vai trò: `MTTQ_TINH` + `HDND_TINH` · `UBND_TINH` · `SO_NGANH_UBND_TINH`
+
+**PQ-01.7** [P0 · Positive · Functional] Sở/ngành được lập báo cáo (dù KHÔNG được tạo hồ sơ)
+- TĐK: `QA-AT-songanh` (vai trò `SO_NGANH_UBND_TINH`).
+- Bước: 1) Đăng nhập `QA-AT-songanh` / 2) Mở `/admin/Reports` / 3) VERIFY: **không** bị chặn khỏi màn Báo cáo / 4) VERIFY: có tab **"Tự lập báo cáo"** / 5) Ghi lại đủ danh sách tab thấy được để làm bằng chứng
+- Dữ liệu: 4 tab kỳ vọng — Báo cáo đến · Tự lập báo cáo · Báo cáo đi · Tra cứu báo cáo
+- Kỳ vọng (R-11, chốt 2026-08-11): Hai quyền **tách bạch** — Sở/ngành không tạo hồ sơ (`PQ-01.6`) nhưng **vẫn lập được báo cáo**. Thiếu tab "Tự lập báo cáo" = thiếu quyền 45.
+- FLAG: `CONFIRMED-BUG` → `L-02`. Bản trước gộp hai quyền làm một nên kết luận sai cả cụm.
+- Vai trò: `SO_NGANH_UBND_TINH`
+
+**PQ-01.8** [P1 · Negative · Functional] Vai trò cấp xã có "Cấu hình quy trình", vai trò quản trị lại không
 - TĐK: Ma trận: `MTTQ_XA_PHUONG` có 38; `ADMIN_UBND` **không** có 38.
 - Bước: 1) Đăng nhập `QA-AT-mttq-xa` / 2) VERIFY: vào được `/admin/WorkflowConfig` không / 3) VERIFY: nếu vào được thì **chỉ đọc** (không có 39/40 nên không lưu nháp, không xuất bản) / 4) Thử bấm "Lưu nháp"/"Xuất bản QT", VERIFY backend chặn / 5) Đăng nhập `QA-AT-admin-ubnd`, VERIFY: **không** vào được
 - Dữ liệu: —
 - Kỳ vọng: Cấp xã xem được cấu hình quy trình toàn hệ thống là **quyết định thiết kế cần xác nhận**; nếu ngoài ý muốn thì đây là rò rỉ cấu hình. Sửa được cấu hình = lỗi nghiêm trọng.
-- FLAG: `SUSPECTED-GAP`, `A5`
+- FLAG: `SUSPECTED-GAP`, `A5`. **Đổi số 2026-08-11** — case này trước mang ID `PQ-01.6`, nhường ID đó cho case cùng tên bên `../script/cases/` vốn đã có bằng chứng trong `ket-qua/`.
 - Hỏi: `Q-MTTQ-45`
 - Vai trò: `MTTQ_XA_PHUONG`, `ADMIN_UBND`
 
-**PQ-01.7** [P1 · Negative · Functional] Quyền Move không khớp nơi cấu hình Move
+**PQ-01.9** [P1 · Negative · Functional] Quyền Move không khớp nơi cấu hình Move
 - TĐK: `QT_XA` B1–B3 có cấu hình "Chuyển lên MTTQ tỉnh"; nhưng `UBND_XA_PHUONG` **không** có quyền 43.
 - Bước: 1) Hồ sơ `QT_XA` ở B3 (bước của UBND xã) / 2) Đăng nhập `QA-AT-ubnd-xa` / 3) VERIFY: có thấy nút Move không / 4) VERIFY: nếu B3 có cấu hình Move mà vai trò giữ bước không có quyền 43 → **hồ sơ tắc**, không ai chuyển lên tỉnh được
 - Dữ liệu: —
 - Kỳ vọng (bất biến): Mọi bước có cấu hình Move phải có **ít nhất một** vai trò vừa giữ bước vừa có quyền 43. Không thì luồng gãy.
-- FLAG: `SUSPECTED-GAP`, `A6`. Đây là case logic có giá trị cao — phát hiện luồng chết bằng đối chiếu cấu hình, không cần chạy hết luồng.
+- FLAG: `SUSPECTED-GAP`, `A6`. Đây là case logic có giá trị cao — phát hiện luồng chết bằng đối chiếu cấu hình, không cần chạy hết luồng. **Đổi số 2026-08-11** — trước mang ID `PQ-01.7`.
 - Vai trò: `UBND_XA_PHUONG`
 
 ## PQ-02 Hiệu lực quyền ở backend
@@ -141,8 +160,16 @@ Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai
 - Bước: 1) Tạo `QA-AT-viewer-tinh` (vai trò `VIEWER_TINH`, đơn vị cấp tỉnh) và `QA-AT-viewer-dv` (vai trò `VIEWER_DON_VI`, 1 đơn vị) / 2) VERIFY: `VIEWER_TINH` thấy hồ sơ **toàn tỉnh** / 3) VERIFY: `VIEWER_DON_VI` **chỉ** thấy hồ sơ đơn vị mình / 4) VERIFY: **cả hai** không có nút ghi nào (chỉ 0, 29, 44, 60–62) / 5) Phát lại 1 request ghi bất kỳ, VERIFY backend từ chối
 - Dữ liệu: —
 - Kỳ vọng (bất biến): Hai vai trò có **bộ quyền giống hệt nhau** (§0.5, `A3`) ⇒ khác biệt phạm vi **bắt buộc** phải đến từ đơn vị được gán. Nếu cả hai cho ra cùng phạm vi thì một trong hai vai trò **vô nghĩa** — báo cáo là lỗi thiết kế.
-- FLAG: `SUSPECTED-GAP`, `A3`. 0 user = vùng chưa ai chạm — ưu tiên cao dù là P1.
+- FLAG: `SUSPECTED-GAP`, `A3`. 0 user = vùng chưa ai chạm — ưu tiên cao dù là P1. Kỳ vọng đã đổi theo `R-10` (khách chốt 2026-08-11): hai vai trò **cùng quyền cùng phạm vi**, khác nhau chỉ vì đơn vị được gán khác — xem `../tai-lieu/nghiep-vu.md` §2.2.
 - Vai trò: `FIX-17`
+
+**PQ-03.5** [P1 · Positive · Functional] Sở/ngành THẤY được hồ sơ được giao cho mình (không phải màn trắng)
+- TĐK: ≥1 tài khoản `QA-AT-so*` (`songanh` · `so-congthuong` · `so-giaoduc`). Có quyền `admin` để đối chứng.
+- Bước: 1) Đăng nhập từng tài khoản Sở / 2) Mở `/admin/Petitions?AccessMode=Processing` / 3) VERIFY: màn hồ sơ **mở được**, không bị chặn / 4) Ghi số hồ sơ và mã hồ sơ đầu tiên thấy được / 5) Bằng quyền `admin`, mở chính hồ sơ đó và ghi lại **"Đơn vị đang giữ"** / 6) VERIFY: hồ sơ Sở nhìn thấy thực sự liên quan tới đơn vị của Sở đó
+- Dữ liệu: 3 tài khoản Sở khác đơn vị
+- Kỳ vọng: Tài khoản Sở/ngành mở được màn hồ sơ và thấy hồ sơ được giao cho đơn vị mình.
+- FLAG: **Bẫy phân định.** "Màn trắng do lỗi phạm vi" và "chưa được giao việc nào" nhìn **giống hệt nhau** trên UI. Chỉ kết luận FAIL khi admin thấy hồ sơ đã giao cho Sở mà chính Sở không thấy. Nếu **tất cả** tài khoản Sở đều 0 hồ sơ → `BLOCKED`, không phải PASS cũng không phải FAIL (luật chấm 3).
+- Vai trò: `SO_NGANH_UBND_TINH` × 3 đơn vị
 
 ## PQ-04 Tổ hợp nhiều vai trò / nhiều đơn vị
 
@@ -228,6 +255,46 @@ Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai
 - Hỏi: `Q-MTTQ-50`
 - Vai trò: (không cần tài khoản)
 
+**PQ-05.7** [P0 · Negative · Security] Cấu hình quy trình CHỈ dành cho super admin
+- TĐK: Toàn bộ tài khoản fixture trong `../tai-khoan/tai-khoan.json`.
+- Bước: 1) Với **từng** tài khoản **không** thuộc `ADMIN_SUPER`, đăng nhập / 2) Mở `/admin/WorkflowConfig` / 3) Mở `/admin/WorkflowConfig/Edit/QT_XA` / 4) VERIFY: cả hai đều bị chặn / 5) Nếu vào được bất kỳ trang nào: VERIFY có nút **"Lưu nháp"** hoặc **"Xuất bản QT"** không — ghi rõ, vì xem được và sửa được là hai mức nghiêm trọng khác hẳn nhau
+- Dữ liệu: 2 URL × toàn bộ tài khoản không phải super admin
+- Kỳ vọng (R-04): Chỉ `ADMIN_SUPER` vào được `/admin/WorkflowConfig`.
+- FLAG: Quét **toàn bộ** tài khoản, không nhắm đích cứng vào vài vai trò — lỗi mô tả "mọi tài khoản" thì phép đo phải phủ mọi tài khoản (luật 4 của `../script/README.md`).
+- Vai trò: mọi tài khoản fixture trừ `ADMIN_SUPER`
+
+**PQ-05.8** [P1 · Negative · Security] Trang Cài đặt hệ thống chỉ super admin — quét TOÀN BỘ tài khoản
+- TĐK: Toàn bộ tài khoản fixture.
+- Bước: 1) Với **từng** tài khoản không phải `ADMIN_SUPER`, đăng nhập / 2) Mở `/admin/Home`, đọc **sidebar** (các mục có class `lpx-menu-item-link`) / 3) VERIFY: menu **không** có link tới `SettingManagement` / 4) Mở thẳng `/admin/SettingManagement` / 5) VERIFY: bị chặn / 6) Nếu vào được, ghi lại danh sách tab nhìn thấy làm bằng chứng
+- Dữ liệu: toàn bộ tài khoản không phải super admin
+- Kỳ vọng: Ngoài `ADMIN_SUPER`: không tài khoản nào **vào được** trang, **và** menu cũng **không hiện** mục đó.
+- FLAG: Kiểm **hai lớp**, không chỉ một. Chặn được trang mà menu vẫn hiện thì người dùng vẫn bấm vào rồi ăn "Từ chối truy cập" — vẫn là lỗi, và phép đo chỉ nhìn status code sẽ bỏ sót. Lưu ý: mục "Cài đặt chung" của theme LeptonX (Giao diện / Sáng / Chiều rộng bố cục) có `href` rỗng — **không** phải mục này.
+- Vai trò: mọi tài khoản fixture trừ `ADMIN_SUPER`
+
+**PQ-05.9** [P0 · Negative · Security] CHỈ super admin quản lý được người dùng — quét TOÀN BỘ tài khoản
+- TĐK: Toàn bộ tài khoản fixture.
+- Bước: 1) Với **từng** tài khoản không phải `ADMIN_SUPER`, đăng nhập / 2) Mở `/admin/Identity/Users` / 3) Mở `/admin/Identity/Roles` / 4) VERIFY: cả hai đều bị chặn
+- Dữ liệu: 2 URL × toàn bộ tài khoản không phải super admin
+- Kỳ vọng (R-07): Không tài khoản nào ngoài `ADMIN_SUPER` vào được màn Người dùng / Vai trò.
+- FLAG: **Không nhắm đích cứng vào `ADMIN_HDND`/`ADMIN_UBND`** — hai vai trò đó đã bị xoá khỏi hệ thống 2026-08-11, case nhắm cứng vào chúng sẽ thành vô nghĩa: hoặc `BLOCKED` mãi vì không đăng nhập được, hoặc tệ hơn là PASS giả vì "không ai vào được".
+- Vai trò: mọi tài khoản fixture trừ `ADMIN_SUPER`
+
+**PQ-05.11** [P0 · Positive · Functional] Mọi vai trò nghiệp vụ thấy CÙNG một bộ màn hình (không phân biệt cấp)
+- TĐK: ≥2 tài khoản vai trò nghiệp vụ (`MTTQ_*` · `HDND_*` · `UBND_*` · `SO_NGANH_*`), gồm cả cấp xã lẫn cấp tỉnh.
+- Bước: 1) Với từng tài khoản nghiệp vụ, đăng nhập / 2) Thử mở lần lượt 7 màn: Tổng quan `/admin/Home` · Hồ sơ kiến nghị `/admin/Petitions` · Báo cáo `/admin/Reports` · Thông báo `/admin/Notifications` · Cấu hình quy trình `/admin/WorkflowConfig` · Người dùng `/admin/Identity/Users` · Danh mục lĩnh vực `/admin/Catalog/PetitionCategories` / 3) Ghi lại bộ màn **vào được** của từng tài khoản / 4) VERIFY: mọi tài khoản cho ra **cùng một** bộ màn
+- Dữ liệu: 7 màn × toàn bộ tài khoản nghiệp vụ
+- Kỳ vọng (R-12, khách chốt 2026-08-10): Màn hình **không phân biệt cấp** — xã và tỉnh thấy như nhau. Chỉ phân biệt **admin** với **nghiệp vụ**. Khác một màn là sai.
+- FLAG: Màn **"Thêm thủ công" CỐ Ý không nằm trong danh sách** — theo `R-11` chỉ MTTQ được tạo hồ sơ nên màn đó khác nhau giữa các vai trò nghiệp vụ là **đúng**; nó có case riêng `PQ-01.6`.
+- Vai trò: mọi vai trò nghiệp vụ
+
+**PQ-05.12** [P0 · Positive · Functional] Menu khớp với màn thực sự vào được (không thiếu, không thừa)
+- TĐK: `QA-AT-mttq-xa-a` · `QA-AT-songanh` · `QA-AT-mttq-tinh`.
+- Bước: 1) Đăng nhập từng tài khoản, mở `/admin/Home` / 2) Đọc **sidebar** — chỉ các mục mang class `lpx-menu-item-link`, lấy `href` bắt đầu bằng `/admin/` / 3) Với 3 màn Hồ sơ kiến nghị · Báo cáo · Thông báo: thử mở thẳng URL / 4) VERIFY: vào được **thì phải** có trong menu / 5) VERIFY: có trong menu **thì phải** vào được
+- Dữ liệu: 3 màn × 3 tài khoản
+- Kỳ vọng (bất biến): Vào được mà không có trong menu = người dùng lạc lối. Có trong menu mà bị chặn = menu lừa người dùng. **Cả hai đều sai.**
+- FLAG: **Hai bẫy đã trả giá.** (a) Sidebar do **JS dựng** — bản case cũ đọc mọi link `/admin/...` trên trang (kể cả breadcrumb, thẻ, liên kết trong nội dung) rồi coi là "menu" ⇒ PASS giả, trong khi khảo sát bằng browser thật thấy sidebar của MTTQ xã **không** có "Hồ sơ kiến nghị". (b) **Không** khớp khối `<div id="lpx-sidebar">` bằng regex: div lồng nhau, regex non-greedy dừng ở `</div>` đầu tiên nên bắt được gần như rỗng ⇒ case trả `BLOCKED` oan mấy lượt. Đọc được **dưới 2 mục menu** ⇒ coi như không đo được, trả `BLOCKED`.
+- Vai trò: `MTTQ_XA_PHUONG` · `SO_NGANH_UBND_TINH` · `MTTQ_TINH`
+
 ## PQ-06 Ranh giới của người được giao xử lý (theo `R-02`)
 
 Nhóm case mới, soạn sau khi có câu trả lời chính thức §0.4b (`CASE-LIST-pub-int-rpt.md`). Đây là phần **có
@@ -282,9 +349,17 @@ kỳ vọng rõ ràng nhất** trong toàn bộ nhóm PQ — chấm được đ�
 - Bước: 1) VERIFY: đơn vị đang giữ ở bước cuối là UBND (đã quan sát 2026-08-10) / 2) VERIFY: ma trận §0.5 — quyền 42 "Công khai hồ sơ" chỉ cấp cho `HDND_XA_PHUONG` và `HDND_TINH` / 3) Đăng nhập `QA-AT-ubnd-xa-a`, mở hồ sơ, thử `?handler=SetVisibilityPublic` / 4) VERIFY: làm được hay bị chặn / 5) Lặp bằng `QA-AT-hdnd-xa-a` (có quyền 42 nhưng **không** giữ bước)
 - Dữ liệu: hồ sơ ở bước cuối
 - Kỳ vọng (bất biến): Phải có **ít nhất một** vai trò vừa giữ bước vừa công khai được. Nếu UBND giữ bước mà không công khai được, còn HĐND công khai được mà không giữ bước → **hồ sơ mắc kẹt vĩnh viễn ở bước cuối**, không bao giờ tới được công dân.
-- FLAG: `SUSPECTED-GAP`. Cùng dạng lỗi với `PQ-01.7` (Move) — đối chiếu cấu hình phát hiện được luồng chết mà không cần chạy hết luồng.
+- FLAG: `SUSPECTED-GAP`. Cùng dạng lỗi với `PQ-01.9` (Move) — đối chiếu cấu hình phát hiện được luồng chết mà không cần chạy hết luồng.
 - Hỏi: `Q-MTTQ-54`
 - Vai trò: `UBND_XA_PHUONG`, `HDND_XA_PHUONG`
+
+**PQ-06.7** [P0 · Negative · Security] Đơn vị chỉ theo dõi KHÔNG có chức năng ghi nào trên hồ sơ
+- TĐK: 1 hồ sơ `QA-AUTOTEST` (ưu tiên cấp tỉnh). Dùng quyền `admin` đọc trước **"Đơn vị đang giữ"** và khối **"Đơn vị phối hợp trong bước này"** của hồ sơ đó.
+- Bước: 1) Với **từng** tài khoản fixture, **loại ra**: `ADMIN_SUPER` (R-06 cho thao tác mọi hồ sơ), chính đơn vị đang giữ, và đơn vị đang được giao **phối hợp** / 2) Đăng nhập, mở chi tiết hồ sơ / 3) Tài khoản nào không mở được (ngoài phạm vi) thì bỏ qua — không thuộc case này / 4) VERIFY: tài khoản mở được **chỉ đọc** — không còn bất kỳ form ghi nào (tiến độ · sửa kết quả · công khai hồ sơ · công khai kết quả · giao phối hợp · hủy · chuyển quy trình · chuyển bước)
+- Dữ liệu: 1 hồ sơ × toàn bộ tài khoản đủ điều kiện
+- Kỳ vọng: Đơn vị **không** đang giữ hồ sơ thì chỉ đọc, không còn form ghi nào.
+- FLAG: **Ba bẫy đã trả giá.** (a) Tiêu chí đúng là *"KHÔNG phải đơn vị đang giữ"*, **không** phải *"có mặt trong danh sách Theo dõi trang 1"* — bản trước đòi hồ sơ nằm trong Following list nên `BLOCKED` oan mỗi khi danh sách phân trang hoặc hồ sơ trôi bước. (b) Đơn vị **phối hợp** không phải "chỉ theo dõi": theo `R-02c` nó **được** cập nhật tiến độ và thêm file — không loại ra thì case này FAIL oan ngay khi hồ sơ có giao phối hợp (đã xảy ra thật 2026-08-11); ranh giới của phối hợp do `PQ-06.9` kiểm riêng. (c) Không tài khoản nào đủ điều kiện ⇒ `BLOCKED`, không phải PASS.
+- Vai trò: mọi tài khoản fixture trừ super admin, đơn vị đang giữ và đơn vị phối hợp
 
 **PQ-06.8** [P1 · Positive · Functional] Đơn vị đang giữ có đủ nút Hủy tiếp nhận · Giao phối hợp · Chuyển quy trình
 - TĐK: Hồ sơ `QA-AUTOTEST` đang ở bước do `QA-AT-mttq-tinh` giữ (chế độ "Đang xử lý").
@@ -293,6 +368,22 @@ kỳ vọng rõ ràng nhất** trong toàn bộ nhóm PQ — chấm được đ�
 - Kỳ vọng (chốt 2026-08-11): Đơn vị đang giữ có đủ cả ba — đối xứng ngược với `PQ-06.7` (đơn vị chỉ theo dõi không có cái nào).
 - FLAG: Chỉ kiểm **nút có mặt**, không bấm thật (luật 5: thấy nút ≠ bấm được) — mức độ bằng chứng thấp hơn một case bấm-thật.
 - Vai trò: `MTTQ_TINH`
+
+**PQ-06.9** [P0 · Negative · Security] Đơn vị phối hợp chỉ cập nhật tiến độ + thêm file — KHÔNG công khai / hủy / chuyển QT
+- TĐK: Hồ sơ `QA-AUTOTEST` **đang** giao phối hợp cho đơn vị của `QA-AT-so-congthuong`. Dựng bằng: `MTTQ_ALLOW_ADVANCE=1 node fixture-coordinator.js --assign=QA-AT-so-congthuong`.
+- Bước: 1) Bằng quyền `admin`, quét **mọi** hồ sơ test tìm hồ sơ có khối **"Đơn vị phối hợp trong bước này"** khác *"Chưa giao đơn vị phối hợp"* / 2) Đăng nhập `QA-AT-so-congthuong`, mở chi tiết hồ sơ đó / 3) VERIFY: mở được (được giao phối hợp mà không xem được hồ sơ là lỗi) / 4) VERIFY **có**: cập nhật tiến độ · thêm file đính kèm / 5) VERIFY **không có**: công khai hồ sơ · hủy tiếp nhận · chuyển quy trình · chuyển bước
+- Dữ liệu: 1 hồ sơ đang giao phối hợp
+- Kỳ vọng (R-02c, chốt 2026-08-11): Đúng **hai** việc — tiến độ và file đính kèm. Bốn thao tác kia phải vắng mặt.
+- FLAG: **Bẫy dương tính giả.** Phải đọc trong **đúng khối** "Đơn vị phối hợp trong bước này", **không** tìm tên đơn vị trên cả trang — dropdown "Giao đơn vị phối hợp" chứa đủ **186** tên đơn vị nên tìm cả trang thì hồ sơ nào cũng "có phối hợp". Ô **"nhập/sửa kết quả của mình"** đang `⬜` chờ khách chốt (xem `../tai-lieu/nghiep-vu.md` §2.1) — **không** kiểm mục đó cho tới khi có câu trả lời.
+- Vai trò: `SO_NGANH_UBND_TINH` (đơn vị phối hợp)
+
+**PQ-06.10** [P0 · Negative · Security] Toggle "Công khai hồ sơ": chỉ đơn vị đang giữ, và super admin thì LUÔN có
+- TĐK: Nhiều hồ sơ `QA-AUTOTEST` ở **các trạng thái khác nhau** (Mới tiếp nhận · đã phân loại · Đang xử lý). Toàn bộ tài khoản fixture.
+- Bước: 1) Với **từng** hồ sơ, bằng quyền `admin` ghi lại "Đơn vị đang giữ" và trạng thái / 2) Với **từng** tài khoản, mở chi tiết hồ sơ đó / 3) VERIFY sự có mặt của toggle `VisibilityPublicToggle` / 4) Chấm theo ba luật: **A** — đơn vị không giữ thì **không** có toggle; **B** — đơn vị **đang giữ** thì **luôn** có; **C** — super admin thì **luôn** có
+- Dữ liệu: mọi hồ sơ test × mọi tài khoản fixture
+- Kỳ vọng (3 luật khách chốt 2026-08-11): Điều kiện hiện toggle là **"có đang giữ hồ sơ không"**, **không** phải trạng thái hồ sơ. Super admin luôn có, *"dù hồ sơ ở trạng thái nào thuộc đơn vị nào"*.
+- FLAG: `CONFIRMED-BUG` → `L-10`. **Phân định "đang giữ" cho đúng:** đúng đơn vị **và** là vai trò xử lý — vai trò `VIEWER_*` tuy gán cùng đơn vị nhưng chỉ để xem, tính nó là "đang giữ" sẽ ra dương tính giả. Phải đo trên hồ sơ ở **nhiều trạng thái**, chỉ đo hồ sơ "Đang xử lý" sẽ bỏ sót đúng cái lỗi này.
+- Vai trò: toàn bộ tài khoản fixture
 
 ---
 

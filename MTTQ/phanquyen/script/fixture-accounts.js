@@ -17,9 +17,10 @@ const { val, co, dung, bienBatBuoc } = require('./lib/cli');
 
 const DRY = co('dry');
 const WARD = val('ward');
-// KHÔNG đặt giá trị mặc định cho mật khẩu ở đây. File này được commit, nên giá trị mặc định nào
-// viết vào code cũng là credential bị lộ — bản trước hardcode sẵn mật khẩu chung của các tài
-// khoản QA-AT-*, đã gỡ 2026-08-11.
+// KHÔNG đặt giá trị mặc định cho mật khẩu ở đây — bản trước hardcode sẵn mật khẩu chung của các
+// tài khoản QA-AT-*, đã gỡ 2026-08-11. Mật khẩu đó là của bộ fixture do chính đội QA tạo nên
+// không phải sự cố bảo mật, nhưng script được commit thì giá trị mặc định trong code sẽ theo
+// mọi bản clone và tồn tại mãi trong lịch sử git — cứ đi qua biến môi trường là sạch.
 const PW = bienBatBuoc('MTTQ_QA_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
 const PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
 

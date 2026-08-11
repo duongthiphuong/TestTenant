@@ -1161,7 +1161,7 @@ Câu hỏi mở (`Q-MTTQ-xx`) và thứ tự chạy đề xuất chung cho `PQ`/
 | `Q-MTTQ-42` | `ADMIN_SUPER` **không** có quyền Hủy/Công khai/Move — cố ý hay thiếu sót cấu hình? | `PQ-01.2` |
 | `Q-MTTQ-43` | Ngữ nghĩa quyền 37 "Xử lý mọi hồ sơ" | `PQ-01.4` |
 | ~~`Q-MTTQ-44`~~ | ~~Quyền thao tác tại một bước do 63 quyền hay do "Loại xử lý chính"?~~ → **ĐÃ TRẢ LỜI 2026-08-10, xem `R-02` §0.4b.** Do người được giao xử lý, giới hạn theo bước | `PQ-06.1…3` |
-| `Q-MTTQ-45` | Vai trò cấp xã xem được cấu hình quy trình toàn hệ thống — cố ý? | `PQ-01.6` |
+| `Q-MTTQ-45` | Vai trò cấp xã xem được cấu hình quy trình toàn hệ thống — cố ý? | `PQ-01.8` |
 | `Q-MTTQ-46` | Đổi quyền vai trò có hiệu lực ngay hay chờ hết phiên? Độ trễ tối đa? | `PQ-02.2` |
 | `Q-MTTQ-47` | Phạm vi dữ liệu có kế thừa theo cây đơn vị không? | `PQ-03.3` |
 | `Q-MTTQ-48` | Một người vừa xử lý vừa duyệt — quy chế có cấm không? | `PQ-04.1` |
@@ -1177,7 +1177,7 @@ Câu hỏi mở (`Q-MTTQ-xx`) và thứ tự chạy đề xuất chung cho `PQ`/
 1. `PQ-01.1` — chốt đường cơ sở ma trận quyền (mọi case sau dựa vào)
 2. `PQ-05.6` · `PQ-01.3` · `PQ-04.3` — ba case bảo mật chi phí thấp, hậu quả cao
 3. `FIX-13`…`FIX-19` — dựng tài khoản và hồ sơ
-4. `PQ-01.5` · `PQ-01.7` — hai case quyết định mô hình quyền; kết quả có thể làm đổi cách viết `WF`
+4. `PQ-01.5` · `PQ-01.9` — hai case quyết định mô hình quyền; kết quả có thể làm đổi cách viết `WF`
 5. `INT-03` → `INT-04` → `INT-05`
 6. `RPT`
 7. `PQ-02` · `PQ-03` · `PQ-04`

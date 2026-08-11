@@ -105,13 +105,14 @@ const CODE = require('../script/cases').map((c) => ({ id: c.id, ten: c.ten }));
 const idKichBan = new Set(cases.map((c) => c.id));
 const idCode = new Set(CODE.map((c) => c.id));
 
-// ID mà hai nguồn mô tả HAI CASE KHÁC HẲN NHAU. Danh sách này do người đối chiếu tay
-// (2026-08-11) chứ không so chuỗi tự động: đa số case diễn đạt khác nhau giữa kịch bản và code
-// mà vẫn là cùng một case, nên so chuỗi chỉ đẻ ra báo động giả. Chốt được ID nào thì xoá khỏi đây.
-const XUNG_DOT = {
-  'PQ-01.6': 'Kịch bản nói về quyền 38 Cấu hình quy trình; code kiểm quyền tạo hồ sơ (R-11). Hai case khác nhau dùng chung một ID.',
-  'PQ-01.7': 'Kịch bản nói về quyền 43 Move; code kiểm quyền lập báo cáo của Sở/ngành (R-11). Hai case khác nhau dùng chung một ID.',
-};
+// ID mà hai nguồn mô tả HAI CASE KHÁC HẲN NHAU. Danh sách này do người đối chiếu tay chứ không
+// so chuỗi tự động: đa số case diễn đạt khác nhau giữa kịch bản và code mà vẫn là cùng một case,
+// nên so chuỗi chỉ đẻ ra báo động giả.
+//
+// Hiện TRỐNG — hai xung đột `PQ-01.6`/`PQ-01.7` đã xử lý 2026-08-11: code giữ ID (đã có bằng
+// chứng trong ket-qua/), hai case kịch bản đánh số lại thành `PQ-01.8`/`PQ-01.9`.
+// Phát hiện xung đột mới thì thêm vào đây kèm lý do, đừng để im.
+const XUNG_DOT = {};
 
 const doiChieu = [['ID', 'Có kịch bản (testcase.md)', 'Có code (script/cases/)', 'Tên theo kịch bản', 'Tên theo code', 'Ghi chú']];
 for (const id of [...new Set([...idKichBan, ...idCode])].sort()) {
