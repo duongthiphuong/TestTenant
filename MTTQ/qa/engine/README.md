@@ -1,7 +1,9 @@
-# Bộ chạy case — MTTQ Cao Bằng
+# Bộ chạy case INT/RPT — MTTQ Cao Bằng
 
-Hiện thực các case của `../../testcase/CASE-LIST-pub-int-rpt.md` (nhóm `INT`, `RPT`) và
-`../../phanquyen/testcase.md` (nhóm `PQ`) thành script chạy được.
+Hiện thực các case `INT`/`RPT` của `../../testcase/CASE-LIST-pub-int-rpt.md` thành script chạy được.
+
+> ★ **Nhóm `PQ` (phân quyền) đã chuyển sang `../../phanquyen/`** — case, script, fixture, kết quả
+> nay gom cả ở đó. Xem `../../phanquyen/README.md`.
 
 **Không cần browser.** HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài. Một lượt toàn bộ case mất
 khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của skill `run-tc`.
@@ -10,20 +12,23 @@ khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của 
 
 | Tệp | Vai trò | Mutate dữ liệu? |
 |---|---|---|
-| `cases.js` | ★ **định nghĩa case** — ID khớp case list, kỳ vọng, hàm kiểm | không |
-| `run-cases.js` | ★ **chạy case** → báo cáo vào `../../phanquyen/ket-qua/`, thô vào `results/` | không |
-| `../../phanquyen/tai-khoan.json` | danh sách tài khoản fixture (không chứa mật khẩu) — đọc bởi `run-cases.js` | — |
-| `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | **CÓ** |
-| `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | **CÓ** |
-| `fixture-advance.js` | đẩy hồ sơ qua các bước để có fixture ở đúng trạng thái | **CÓ** |
-| `fixture-coordinator.js` | giao / gỡ đơn vị phối hợp (fixture cho `PQ-06.9`) | **CÓ** |
-| `verify-flow.js` | ★ **verify đầu-cuối**: tạo hồ sơ mới → đi từng bước → sau mỗi bước chụp quyền ghi của mọi tài khoản trong luồng | **CÓ** |
-| `cleanup.js` | xoá hồ sơ + tài khoản test | **CÓ** (cần `--confirm`) |
-| `xuat-buglist-excel.js` | xuất `BUG-LIST.md` ra `.xlsx` để log lỗi (không cần cài gói ngoài) | không |
+| `cases.js` | ★ **định nghĩa case** — 3 case `INT`, ID khớp case list, kỳ vọng, hàm kiểm | không |
+| `run-cases.js` | ★ **chạy case** → báo cáo vào `../../results/caobang/`, thô vào `results/` | không |
 | `lib/client.js` | HTTP client: cookie theo `(name,path)`, antiforgery, parse form | — |
 
 `run-cases.js` **chỉ đọc** — chạy lại bao nhiêu lần cũng được, kể cả giờ hành chính.
-Bốn script `fixture-*`/`cleanup` có cờ chặn riêng vì UAT chứa dữ liệu thật của công dân.
+
+**Fixture và dọn dẹp không nằm ở đây.** Các script `fixture-*` và `cleanup.js`
+chỉ có **một bản duy nhất**, đặt ở `../../phanquyen/script/`. Nhân đôi chúng sẽ đẻ ra hai sổ hồ sơ
+đã tạo rời nhau, và hồ sơ do bản này tạo thì bản kia không dọn được — trên UAT có dữ liệu công dân
+thật, đó là rủi ro không chấp nhận được.
+
+Hai dữ liệu bộ này đọc nhờ từ đó:
+
+| Tệp | Dùng để |
+|---|---|
+| `../../phanquyen/tai-khoan/tai-khoan.json` | danh sách tài khoản fixture (không chứa mật khẩu) |
+| `../../phanquyen/script/results/created-petitions.json` | hồ sơ test để nạp bối cảnh chạy case |
 
 ## Năm quy tắc của bộ case
 
@@ -45,7 +50,8 @@ Bốn script `fixture-*`/`cleanup` có cờ chặn riêng vì UAT chứa dữ li
 > - Lỗi "`/admin/SettingManagement` mở cho **mọi** tài khoản" nhưng case chỉ thử **một** tài khoản
 >   không vai trò. Chặn được một tài khoản không chứng minh chặn được nhóm vai trò nghiệp vụ.
 > - Lỗi "đơn vị **đã chuyển đi** vẫn thấy nút Công khai" nhưng lại kiểm trên hồ sơ có sẵn giữa luồng —
->   không chứng kiến được chính lúc quyền chuyển giao. Nay dùng `verify-flow.js` trên hồ sơ tạo mới.
+>   không chứng kiến được chính lúc quyền chuyển giao. Nay dùng
+>   `../../phanquyen/script/fixture-advance.js --verify-quyen` trên hồ sơ tạo mới.
 
 > **Bẫy đã sập hai lần — đọc kỹ.** Cả hai đều là *đo thứ không quan sát được rồi coi "không thấy gì"
 > là "không có lỗi"*:
@@ -69,7 +75,7 @@ Bốn script `fixture-*`/`cleanup` có cờ chặn riêng vì UAT chứa dữ li
 
 ```bash
 cd MTTQ/qa/engine
-export MTTQ_ADMIN_PASS='...'      # mật khẩu admin — lấy từ ../account.md (đã .gitignore)
+export MTTQ_ADMIN_PASS='...'      # mật khẩu admin — xem ../../phanquyen/tai-khoan/mat-khau.example.md
 export MTTQ_QA_PASS='...'         # mật khẩu chung của các tài khoản QA-AT-*
 ```
 
@@ -82,20 +88,14 @@ PowerShell: `$env:MTTQ_ADMIN_PASS='...'` · Đổi môi trường: `MTTQ_BASE_UR
 node run-cases.js
 
 # Chỉ để soi nhanh lúc đang sửa — KHÔNG dùng để kết luận "đã fix" (luật 5)
-node run-cases.js --id=PQ-05
-node run-cases.js --only=PQ-03.1,INT-05.2
+node run-cases.js --only=INT-05.2
 
-# Verify đầu-cuối trên hồ sơ MỚI (mutate — tạo và chuyển bước hồ sơ thật)
-MTTQ_ALLOW_CREATE=1 MTTQ_ALLOW_ADVANCE=1 node verify-flow.js --ward="Phường Thục Phán"
-
-# Dựng fixture (mutate — chỉ khi cần)
-MTTQ_ALLOW_CREATE=1  node fixture-accounts.js --ward="Phường Thục Phán"
+# Dựng fixture và dọn — chạy từ thư mục phân quyền (mutate, chỉ khi cần)
+cd ../../phanquyen/script
 MTTQ_ALLOW_CREATE=1  node fixture-petitions.js --count=1 --level=xa
 MTTQ_ALLOW_ADVANCE=1 node fixture-advance.js --path=full
-
-# Dọn (liệt kê trước, xoá sau)
-node cleanup.js
-node cleanup.js --confirm --what=all
+node cleanup.js                       # liệt kê trước
+node cleanup.js --confirm --what=all  # xoá thật
 ```
 
 Mọi hồ sơ tạo ra mang tiền tố `QA-AUTOTEST`; mọi tài khoản mang tiền tố `QA-AT-`.
@@ -105,14 +105,15 @@ Không script nào đụng dữ liệu ngoài hai tiền tố đó.
 
 | Tệp | Nội dung |
 |---|---|
-| `../../phanquyen/ket-qua/RESULT.md` | **báo cáo — được commit**, ghi đè mỗi lượt: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
+| `../../results/caobang/RESULT.md` | **báo cáo — được commit**, ghi đè mỗi lượt: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
 | `results/RESULT-<ts>.json` | dữ liệu thô — `.gitignore` |
-| `results/created-petitions.json` | hồ sơ đã tạo — **nguồn để dọn**, đừng xoá tay |
 
 Báo cáo ghi đè sau **mỗi case**, nên crash giữa chừng vẫn còn kết quả đã chạy.
 Thư mục `results/` ở đây **chỉ chứa dữ liệu thô + trạng thái cục bộ**, nằm trong `.gitignore`.
-Báo cáo `.md` được ghi thẳng sang `MTTQ/phanquyen/ket-qua/` và **luôn được commit** — báo cáo một lượt
+Báo cáo `.md` được ghi thẳng sang `MTTQ/results/caobang/` và **luôn được commit** — báo cáo một lượt
 chạy là bằng chứng tại một thời điểm, hệ thống đổi thì chạy lại ra kết quả khác, không tái tạo được.
+
+> Báo cáo của nhóm `PQ` nằm ở `../../phanquyen/ket-qua/RESULT.md`, do bộ script riêng ghi.
 
 ## Ba cái bẫy kỹ thuật của hệ thống, đã xử lý trong `lib/client.js`
 

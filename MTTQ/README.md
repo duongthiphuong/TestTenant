@@ -1,4 +1,4 @@
-# MTTQ Cao Bằng — "Lắng nghe dân nói"
+﻿# MTTQ Cao Bằng — "Lắng nghe dân nói"
 
 Cổng tiếp nhận phản ánh/kiến nghị của công dân, UAT tại `https://ubmattran-caobang.ddns.net/`.
 
@@ -20,25 +20,22 @@ nối với nhau bằng **ID case** (vd `PQ-03.1`, `INT-03.2`) — không nằm 
 ```
 Tầng 1 — KỊCH BẢN (Markdown, người viết/đọc)      Tầng 2 — CODE (JS, máy chạy)
 ─────────────────────────────────────────────      ──────────────────────────────
-testcase/CASE-LIST-pub-int-rpt.md            ──┐
-  (mô tả bằng lời: PUB-xx, INT-xx, RPT-xx)      │
-                                                 ├──►  qa/engine/cases.js
-phanquyen/testcase.md                           │       (hàm run() cho từng ID —
-  (mô tả bằng lời: PQ-01 … PQ-06)              ──┘        gọi hệ thống thật, so kỳ vọng)
-                                                            │
-                                                            ▼
-                                                   qa/engine/run-cases.js
-                                                     (chạy toàn bộ cases.js)
-                                                            │
-                                                            ▼
-                                          results/caobang/RESULT-*.md · phanquyen/ket-qua/RESULT-*.md
-                                                     (bằng chứng đã chạy)
+testcase/CASE-LIST-pub-int-rpt.md            ────►  qa/engine/cases.js ──► run-cases.js
+  (mô tả bằng lời: PUB-xx, INT-xx, RPT-xx)            (3 case INT)           │
+                                                                            ▼
+                                                             results/caobang/RESULT.md
+
+phanquyen/testcase/testcase.md               ────►  phanquyen/script/cases/  ──► run-cases.js
+  (mô tả bằng lời: PQ-01 … PQ-06, 30 case)            (21 case PQ)                  │
+                                                                                    ▼
+                                                                  phanquyen/ket-qua/RESULT.md
 ```
 
 **Không phải case nào trong Tầng 1 cũng có code ở Tầng 2.** Viết kịch bản xong không có nghĩa đã tự
-động hoá — phải tự tay viết thêm hàm trong `cases.js` thì `run-cases.js` mới chạy được case đó. Case
+động hoá — phải tự tay viết thêm hàm trong `cases/` thì `run-cases.js` mới chạy được case đó. Case
 chưa có code thì phải test tay theo đúng bước ghi trong Tầng 1. Muốn biết case nào đã có code, case
-nào chưa: xem bảng coverage ở `phanquyen/nghiep-vu.md` mục 5 (cho nhóm PQ).
+nào chưa: bảng coverage ở `phanquyen/tai-lieu/nghiep-vu.md` §5, và sheet **"Doi chieu code"** của
+`phanquyen/testcase/PQ-testcase.xlsx` (đối chiếu từng ID).
 
 ---
 
@@ -47,12 +44,17 @@ nào chưa: xem bảng coverage ở `phanquyen/nghiep-vu.md` mục 5 (cho nhóm 
 ```
 docs/         tài liệu khách gửi — CHỈ ĐỌC, không sửa
 testcase/
-  CASE-LIST-pub-int-rpt.md      ★ NGUỒN CHUẨN của test case nhóm PUB · INT · RPT (nhóm PQ đã chuyển sang phanquyen/)
-phanquyen/    ★ MỌI THỨ về kiểm phân quyền (PQ) gom về một chỗ — nghiệp vụ, tài khoản, testcase, kết quả
+  CASE-LIST-pub-int-rpt.md      ★ NGUỒN CHUẨN của test case nhóm PUB · INT · RPT
+phanquyen/    ★ MỌI THỨ về kiểm phân quyền (PQ) gom về một chỗ:
+  tai-lieu/     nghiệp vụ (R-01…R-13) · ma trận quyền 13 vai trò × 63 quyền
+  tai-khoan/    tài khoản fixture (json, được commit) · sổ mật khẩu (bản mẫu)
+  testcase/     30 case PQ dạng .md + script xuất ra Excel 8 cột
+  script/       code chạy case PQ + fixture + dọn dẹp (bản DUY NHẤT của fixture/cleanup)
+  ket-qua/      RESULT.md (kết quả chạy) · BUG-LIST.md (lỗi còn lại)
 qa/
-  runner/              ★ bộ script đang dùng (HTTP thuần, không cần browser)
+  engine/              bộ script nhóm INT/RPT (HTTP thuần, không cần browser)
   playwright-pub/      bộ Playwright cho phân hệ PUB (cổng công khai)
-results/caobang/       báo cáo giao khách của nhóm PUB · INT · RPT (báo cáo PQ nằm ở phanquyen/ket-qua/)
+results/caobang/       báo cáo giao khách của nhóm PUB · INT · RPT (báo cáo PQ ở phanquyen/ket-qua/)
 ```
 
 `MTTQ/` **không có** thư mục `prompts/` như `Portal/` và `Lumina/` — test case của dự án này nằm ở
@@ -72,44 +74,43 @@ Bộ test case đang dùng. Cấu trúc:
 | §0.1–0.3 | quy ước · dữ liệu môi trường · fixture | dùng được, trừ chỗ §0.4 nói là đã lỗi thời |
 | §0.4 | **luồng nghiệp vụ đã đổi những gì** (2026-08-10) | đọc trước tiên |
 | §0.4b | **quy tắc nghiệp vụ đã chốt** `R-01`, `R-02a/b/c` | kỳ vọng chuẩn để chấm đúng/sai |
-| §0.5 | **ma trận quyền thật** 13 vai trò × 63 quyền | căn cứ cho mọi case phân quyền |
+| §0.5 | ma trận quyền thật — **đã chuyển sang `phanquyen/tai-lieu/ma-tran-quyen.md`** | căn cứ cho mọi case phân quyền |
 | PART 1 | phân hệ `PUB` — 54 case | **chưa rà lại** theo luồng mới |
-| PART 2 | `INT` (hồ sơ) · `RPT` (báo cáo) · `PQ` (phân quyền — nay ở `phanquyen/testcase.md`) — 61 case | mới viết 2026-08-10 |
+| PART 2 | `INT` (hồ sơ) · `RPT` (báo cáo) · `PQ` (phân quyền — nay ở `phanquyen/testcase/`) — 61 case | mới viết 2026-08-10 |
 
 Dự kiến 220 case, **đã viết 115**. Chưa viết: `WF` (quy trình — phải viết lại toàn bộ theo cấu hình
 động), `TA`, `SYS`, `SEC`, `PERF`, `CLN`, `EXT`.
 
-### `qa/engine/` — bộ script đang dùng
+### `phanquyen/` — mọi thứ về kiểm phân quyền, gom một chỗ
 
-HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài, **không cần browser**. Một lượt toàn bộ case ~1 phút.
+Trước đây rải rác giữa `testcase/`, `qa/engine/` và `results/caobang/`. Nay gom cả về `phanquyen/`:
+
+| Thư mục | Nội dung |
+|---|---|
+| `tai-lieu/nghiep-vu.md` | ★ **đọc đầu tiên** — quy tắc đã chốt (`R-01`…`R-13`), bảng kỳ vọng, luật chấm, bảng coverage |
+| `tai-lieu/ma-tran-quyen.md` | ma trận quyền thật 13 vai trò × 63 quyền (chính là §0.5 cũ của CASE-LIST) |
+| `tai-khoan/tai-khoan.json` | 19 tài khoản fixture — ai vai trò gì, đơn vị nào. **Không** chứa mật khẩu, được commit |
+| `tai-khoan/mat-khau.example.md` | bản mẫu sổ mật khẩu; bản thật `mat-khau.md` đã `.gitignore` |
+| `testcase/testcase.md` | ★ nguồn chuẩn — 30 case `PQ-01`…`PQ-06` mô tả bằng lời |
+| `testcase/xuat-testcase-excel.js` | sinh `PQ-testcase.xlsx` 8 cột theo chuẩn `.claude/skills/gen-tc-manual` |
+| `script/` | code chạy 21 case PQ + fixture + dọn dẹp — **bản duy nhất** của `fixture-*`/`cleanup` |
+| `ket-qua/` | `RESULT.md` (kết quả chạy) · `BUG-LIST.md` (lỗi hiện còn) |
+
+Đọc `tai-lieu/nghiep-vu.md` trước — ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì, và bảng kỳ
+vọng chưa điền thì case màn hình phải ghi `BLOCKED`, không lấy hiện trạng làm kỳ vọng.
+
+### `qa/engine/` — bộ script nhóm INT/RPT
+
+HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài, **không cần browser**.
 
 | Tệp | Việc | Có mutate? |
 |---|---|---|
-| `cases.js` | ★ định nghĩa case — ID khớp `CASE-LIST-pub-int-rpt.md`/`phanquyen/testcase.md`, kỳ vọng, hàm kiểm | **không** |
-| `run-cases.js` | ★ chạy case → báo cáo vào `results/caobang/RESULT-<ngày>.md` | **không** |
-| `../../phanquyen/tai-khoan.json` | danh sách tài khoản fixture (không chứa mật khẩu) | — |
-| `fixture-accounts.js` | dựng tài khoản theo vai trò × đơn vị | có — `MTTQ_ALLOW_CREATE=1` |
-| `fixture-petitions.js` | tạo hồ sơ test `QA-AUTOTEST` | có — `MTTQ_ALLOW_CREATE=1` |
-| `fixture-advance.js` | đẩy hồ sơ qua các bước để có fixture đúng trạng thái | có — `MTTQ_ALLOW_ADVANCE=1` |
-| `cleanup.js` | xoá hồ sơ + tài khoản test | có — cần `--confirm` |
+| `cases.js` | định nghĩa 3 case `INT` — ID khớp `CASE-LIST-pub-int-rpt.md`, kỳ vọng, hàm kiểm | **không** |
+| `run-cases.js` | chạy case → báo cáo vào `results/caobang/RESULT.md` | **không** |
 
-Chi tiết cách chạy và ba luật chấm (PASS phải có bằng chứng · thiếu tiền điều kiện là BLOCKED · lỗi
-script là BLOCKED chứ không FAIL): `qa/engine/README.md`.
-
-### `phanquyen/` — mọi thứ về kiểm phân quyền, gom một chỗ
-
-Trước đây rải rác giữa `testcase/PROMPT-kiem-phan-quyen.md`, `qa/engine/accounts.json` (tên cũ của
-`phanquyen/tai-khoan.json`) và `results/caobang/`. Nay gom về `phanquyen/`:
-
-| Tệp | Nội dung |
-|---|---|
-| `nghiep-vu.md` | quy tắc nghiệp vụ đã chốt (`R-01`…`R-12`), bảng kỳ vọng cần khách điền, cách chạy, luật chấm, bảng coverage (case nào đã tự động) |
-| `tai-khoan.json` | danh sách tài khoản fixture đã tạo để test quyền (không chứa mật khẩu) — `qa/engine/run-cases.js` đọc trực tiếp từ đây |
-| `testcase.md` | test case nhóm `PQ-01`…`PQ-06`, tách từ `testcase/CASE-LIST-pub-int-rpt.md` |
-| `ket-qua/` | `RESULT-<ngày>.md` (kết quả chạy) và `BUG-LIST-<ngày>.md` (lỗi để log) của các đợt kiểm phân quyền |
-
-Đọc `nghiep-vu.md` trước — ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì, và bảng kỳ vọng
-chưa điền thì case màn hình phải ghi `BLOCKED`, không lấy hiện trạng làm kỳ vọng.
+Fixture và dọn dẹp không nằm ở đây — dùng chung bản ở `phanquyen/script/`, xem lý do trong
+`qa/engine/README.md`. Chi tiết cách chạy và ba luật chấm (PASS phải có bằng chứng · thiếu tiền
+điều kiện là BLOCKED · lỗi script là BLOCKED chứ không FAIL) cũng ở file đó.
 
 ### `qa/playwright-pub/` — bộ PUB
 
@@ -133,12 +134,11 @@ kết quả khác, không tái tạo được.
 ## Chạy nhanh
 
 ```bash
-cd MTTQ/qa/engine
-export MTTQ_ADMIN_PASS='...'      # lấy từ ../account.md (đã .gitignore)
+export MTTQ_ADMIN_PASS='...'      # xem MTTQ/phanquyen/tai-khoan/mat-khau.example.md
 export MTTQ_QA_PASS='...'         # mật khẩu chung các tài khoản QA-AT-*
 
-node run-cases.js                 # toàn bộ case — an toàn, chỉ đọc
-node run-cases.js --id=PQ-05      # riêng nhóm quản trị
+cd MTTQ/phanquyen/script && node run-cases.js   # 21 case phân quyền — an toàn, chỉ đọc
+cd MTTQ/qa/engine        && node run-cases.js   # 3 case INT       — an toàn, chỉ đọc
 ```
 
 PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`.
@@ -149,7 +149,9 @@ PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`.
 
 | Việc | Chặn ở đâu |
 |---|---|
-| **Bảng kỳ vọng màn hình theo vai trò** | chờ khách điền §2 của `phanquyen/nghiep-vu.md` — chưa có thì case màn hình `BLOCKED` |
+| **Bảng kỳ vọng màn hình theo vai trò** | chờ khách điền §2 của `phanquyen/tai-lieu/nghiep-vu.md` — chưa có thì case màn hình `BLOCKED` |
+| **`PQ-01.6` và `PQ-01.7` xung đột ID** | kịch bản và code dùng cùng ID cho hai case khác nhau — cần chốt lại |
+| **9 case có code nhưng chưa có kịch bản** | `PQ-03.5` `PQ-05.7…05.12` `PQ-06.7` `PQ-06.9` `PQ-06.10` — cần bổ sung mô tả vào `testcase.md` |
 | `VIEWER_TINH` vs `VIEWER_DON_VI` | chờ khách chốt phạm vi từng loại |
 | Sở/ngành có được tạo hồ sơ / lập báo cáo không | chờ khách chốt |
 | Phân hệ `WF` | chưa viết case — phải viết lại theo cấu hình quy trình động |

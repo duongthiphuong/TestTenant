@@ -14,26 +14,19 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, decodeEntities, extractToken, parseForm, isDenied, BASE } = require('./lib/client');
+const { Client, extractToken, parseForm, isDenied, BASE } = require('./lib/client');
+const { plain, docTrangThaiHoSo } = require('./lib/dom');
+const { val, co, bienBatBuoc, congChanGhi } = require('./lib/cli');
 
-const args = process.argv.slice(2);
-const val = (f, d) => { const a = args.find((x) => x.startsWith(`--${f}=`)); return a ? a.split('=')[1] : d; };
-const LIST = args.includes('--list');
-const REMOVE = args.includes('--remove');
-const ASSIGN = val('assign', null);
+const LIST = co('list');
+const REMOVE = co('remove');
+const ASSIGN = val('assign');
 const LEVEL = val('level', 'tinh');
-const CODE = val('code', null);   // chỉ định hồ sơ theo mã, thay vì lấy hồ sơ đầu tiên của --level
-const DUE = val('due', null);     // ép hạn phối hợp, KHÔNG kẹp theo `max` — để tái hiện lỗi L-09
+const CODE = val('code');   // chỉ định hồ sơ theo mã, thay vì lấy hồ sơ đầu tiên của --level
+const DUE = val('due');     // ép hạn phối hợp, KHÔNG kẹp theo `max` — để tái hiện lỗi L-09
 
-const PASS = process.env.MTTQ_ADMIN_PASS;
-if (!PASS) { console.error('Thiếu MTTQ_ADMIN_PASS.'); process.exit(1); }
-if (!LIST && process.env.MTTQ_ALLOW_ADVANCE !== '1') {
-  console.error('Script sửa hồ sơ thật. Dùng --list để xem, hoặc đặt MTTQ_ALLOW_ADVANCE=1.');
-  process.exit(1);
-}
-
-const plain = (h) => decodeEntities(String(h || '')
-  .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+const PASS = bienBatBuoc('MTTQ_ADMIN_PASS');
+congChanGhi('MTTQ_ALLOW_ADVANCE', 'giao/gỡ đơn vị phối hợp trên hồ sơ thật', 'list');
 
 /** Đọc khối "Đơn vị phối hợp trong bước này" — KHÔNG tìm tên đơn vị trên cả trang:
  *  dropdown "Giao đơn vị phối hợp" chứa đủ 186 tên, tìm kiểu đó luôn dương tính giả. */
@@ -61,7 +54,7 @@ function khoiPhoiHop(html) {
   const html = await page.text();
   const kp = khoiPhoiHop(html);
 
-  console.log(`Hồ sơ: ${hs.code} · bước "${(plain(html).match(/Giai đoạn\s+(.{3,60}?)\s+Trạng thái/) || [])[1]}"`);
+  console.log(`Hồ sơ: ${hs.code} · bước "${docTrangThaiHoSo(html).giaiDoan ?? '?'}"`);
   console.log(`Phối hợp hiện tại: ${kp.co ? kp.text.slice(0, 120) : 'chưa giao ai'}`);
   if (LIST) return;
 

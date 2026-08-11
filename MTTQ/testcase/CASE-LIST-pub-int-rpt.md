@@ -1,4 +1,4 @@
-# CASE LIST v2 — MTTQ Cao Bằng "Lắng nghe dân nói"
+﻿# CASE LIST v2 — MTTQ Cao Bằng "Lắng nghe dân nói"
 
 Ngày: 2026-08-06. Bản v2 chỉnh sửa & bổ sung từ `CASE-LIST-generated.md` (v1, 148 case) theo kết quả
 review Senior QA. Nguồn: `MTTQ/docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` (hard rule, 30 chức năng chính thức) +
@@ -771,57 +771,13 @@ không phải lỗi. Nhưng kéo theo hai hệ quả vẫn phải xử lý:
    được cấp quyền 36 nhưng vẫn tải file lên được (đúng R-02a). Vậy quyền 36 đang chi phối cái gì?
    Nếu không chi phối gì thì nên gỡ khỏi màn Vai trò để khỏi gây hiểu nhầm. → `Q-MTTQ-52`
 
-## 0.5 MA TRẬN QUYỀN THẬT — chụp 2026-08-10
+## 0.5 MA TRẬN QUYỀN THẬT — ĐÃ CHUYỂN CHỖ
 
-Nguồn: `GET /AbpPermissionManagement/PermissionManagementModal?providerName=R&providerKey=<VAI_TRÒ>`,
-nhóm **CitizenVoice** (63 quyền, chỉ số `Groups[1].Permissions[i]`). Đây là **kỳ vọng chuẩn** của mọi
-case `PQ-01`.
+Ma trận 13 vai trò × 63 quyền (chụp 2026-08-10) và bảy bất thường rút ra từ nó nay nằm ở
+**`../phanquyen/tai-lieu/ma-tran-quyen.md`**, cùng chỗ với mọi thứ khác về phân quyền.
 
-| # | Quyền | ADMIN_SUPER | ADMIN_HDND | ADMIN_UBND | MTTQ_TINH | MTTQ_XA | HDND_TINH | HDND_XA | UBND_TINH | UBND_XA | SO_NGANH | VIEWER_TINH | VIEWER_DV |
-|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| 0 | Xem dashboard quản trị | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 1–28 | Danh mục (Đơn vị·Lĩnh vực·Nhóm LV·Địa bàn·Trạng thái·Cấp ĐV·Loại ĐV + CRUD) | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — |
-| 29 | **Hồ sơ kiến nghị** | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 30 | Thêm hồ sơ thủ công | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — |
-| 31 | Thêm hồ sơ thủ công (chi tiết) | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — |
-| 32 | Import hồ sơ từ Excel | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — |
-| 33 | Xóa hồ sơ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — |
-| 34 | Xem hồ sơ đã xóa | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — |
-| 35 | Kiểm tra nghi trùng | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — |
-| 36 | Quản lý tệp đính kèm | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — | — | — | — |
-| 37 | **Xử lý mọi hồ sơ** | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| 38 | Cấu hình quy trình | ✓ | ✓ | — | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
-| 39 | Sửa bản nháp quy trình | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| 40 | Xuất bản quy trình | ✓ | — | — | — | — | — | — | — | — | — | — | — |
-| 41 | **Hủy hồ sơ** | — | — | — | ✓ | ✓ | — | — | — | — | — | — | — |
-| 42 | **Công khai hồ sơ** | — | — | — | — | — | ✓ | ✓ | — | — | — | — | — |
-| 43 | **Chuyển quy trình (Move)** | — | — | — | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | — |
-| 44 | Báo cáo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 45 | Lập / sinh báo cáo | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ | — | — | — | — |
-| 46 | Gửi báo cáo | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ | — | — | — | — |
-| 47 | Thu hồi báo cáo | ✓ | ✓ | ✓ | ✓ | — | ✓ | — | ✓ | — | — | — | — |
-| 48 | Đánh dấu đã đọc / hoàn thành | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
-| 49–52 | Cấu hình hệ thống · lọc trùng · thông tin trang · Captcha | ✓ | ✓ | ✓ | — | — | — | — | — | — | — | — | — |
-| 53 | Cấu hình mẫu email | — | — | — | — | — | — | — | — | — | — | — | — |
-| 54–56 | Seed dữ liệu / tin tức / kiến nghị mẫu | — | — | — | — | — | — | — | — | — | — | — | — |
-| 57 | Khôi phục bản nháp quy trình mặc định | — | — | — | — | — | — | — | — | — | — | — | — |
-| 58 | Xóa toàn bộ hồ sơ yêu cầu kiến nghị | — | — | — | — | — | — | — | — | — | — | — | — |
-| 59 | Xóa / seed lại danh mục | — | — | — | — | — | — | — | — | — | — | — | — |
-| 60–62 | Xem hướng dẫn · thông báo hệ thống · thông báo đơn vị | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-### Bảy bất thường rút ra từ chính ma trận này
-
-Đây là nguồn của `PQ-01.x`. **Chưa cái nào được kết luận là lỗi** — tất cả cần dev/PO xác nhận chủ ý.
-
-| # | Bất thường | Case |
-|---|---|---|
-| **A1** | `ADMIN_SUPER` **không** có 41 Hủy hồ sơ, 42 Công khai, 43 Move — nhưng UI hồ sơ vẫn hiện các nút đó khi đăng nhập `admin` | `PQ-01.2` |
-| **A2** | **Không vai trò nào** có 53–59 (mẫu email, seed, khôi phục nháp, xóa toàn bộ hồ sơ, seed lại danh mục) — nhưng sidebar vẫn hiện "Mẫu email" và "Seed dữ liệu mẫu" | `PQ-01.3` |
-| **A3** | `VIEWER_TINH` và `VIEWER_DON_VI` có **bộ quyền giống hệt nhau** → khác biệt "toàn tỉnh vs đơn vị mình" **không** nằm ở tầng quyền | `PQ-03.4` |
-| **A4** | `SO_NGANH_UBND_TINH` có bộ quyền **giống hệt** `UBND_XA_PHUONG` | `PQ-01.5` |
-| **A5** | `MTTQ_XA_PHUONG` (cấp xã) có 38 Cấu hình quy trình, nhưng `ADMIN_UBND` (cấp quản trị) **không** có | `PQ-01.6` |
-| **A6** | 43 Move: `UBND_TINH` có, `UBND_XA_PHUONG` không — trong khi `QT_XA` B1–B3 mới là nơi cấu hình Move lên tỉnh | `PQ-01.7` |
-| **A7** | Hệ thống có **13 vai trò**; `ROLE_PERMISSION_MATRIX_V4.md` ghi 10, `danh-sach-chuc-nang-CHINH-THUC.xlsx` ghi 12 | `PQ-05.1` |
+Giữ một bản duy nhất là cố ý: ma trận nằm hai nơi thì sớm muộn hai bản lệch nhau, và không ai
+biết bản nào đang đúng.
 
 ## 0.6 FIXTURE BỔ SUNG — thay thế FIX-11/FIX-12 của PART 1
 
@@ -1169,10 +1125,16 @@ Bộ lọc: `Từ khóa` · `Trạng thái` (Chưa đọc/Đã đọc/Đã hoàn
 
 ## PQ — Phân quyền & màn vai trò
 
-**Đã chuyển sang `phanquyen/testcase.md`** (cùng cấp `MTTQ/`, đi kèm `phanquyen/nghiep-vu.md` —
-quy tắc R-xx + bảng kỳ vọng — và `phanquyen/ket-qua/` — kết quả chạy). Lý do: toàn bộ tài liệu
-nghiệp vụ, tài khoản fixture, testcase và kết quả của nhóm PQ đã được gom về một thư mục riêng để
-dễ tra cứu, thay vì rải rác giữa `testcase/`, `qa/engine/` và `results/caobang/`.
+**Đã chuyển sang `../phanquyen/`** — toàn bộ nhóm PQ gom về một thư mục riêng, thay vì rải rác
+giữa `testcase/`, `qa/engine/` và `results/caobang/`:
+
+| Cần gì | Ở đâu |
+|---|---|
+| Quy tắc nghiệp vụ `R-01`…`R-13`, bảng kỳ vọng, luật chấm, coverage | `../phanquyen/tai-lieu/nghiep-vu.md` |
+| Ma trận quyền thật 13 vai trò × 63 quyền (§0.5 cũ) | `../phanquyen/tai-lieu/ma-tran-quyen.md` |
+| Test case `PQ-01`…`PQ-06` | `../phanquyen/testcase/` |
+| Script chạy case · fixture · dọn dẹp | `../phanquyen/script/` |
+| Kết quả chạy · lỗi còn lại | `../phanquyen/ket-qua/` |
 
 Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai). Mô hình thật:
 **Vai trò** (làm được gì — 63 quyền CitizenVoice) **×** **Đơn vị tổ chức** (thấy dữ liệu nào), cả hai

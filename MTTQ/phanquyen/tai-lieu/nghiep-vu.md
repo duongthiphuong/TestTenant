@@ -1,4 +1,4 @@
-# Kiểm phân quyền MTTQ Cao Bằng — Hướng dẫn
+﻿# Kiểm phân quyền MTTQ Cao Bằng — Hướng dẫn
 
 **Mục tiêu:** trả lời 3 câu — *ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì* — trên cả luồng
 xã và luồng tỉnh.
@@ -6,8 +6,8 @@ xã và luồng tỉnh.
 **Cách đọc file này:** đọc theo thứ tự từ trên xuống, đừng nhảy cóc. Mục 1 là luật chơi, mục 2 là
 dữ liệu cần có trước khi chạy, mục 3 là cách chạy, mục 4 là cách chấm điểm.
 
-Chạy bằng `qa/engine/` (HTTP thuần, không cần browser, không phụ thuộc gói ngoài). Case đã hiện
-thực nằm ở `qa/engine/cases.js`. **Không phải mọi case dưới đây đã có code** — xem bảng coverage
+Chạy bằng `../script/` (HTTP thuần, không cần browser, không phụ thuộc gói ngoài). Case đã hiện
+thực nằm ở `../script/cases/`. **Không phải mọi case dưới đây đã có code** — xem bảng coverage
 ở mục 5.
 
 > ⚠️ **Luật số một:** bảng kỳ vọng ở mục 2.2/2.3 là do **khách chốt**, không phải suy ra từ quan
@@ -143,7 +143,8 @@ node run-cases.js                 # toàn bộ, chỉ đọc, an toàn
 node run-cases.js --id=PQ-05      # riêng một nhóm
 ```
 
-Kết quả ghi vào `qa/engine/results/RESULT-<ts>.md`.
+Chạy từ thư mục `../script/`. Báo cáo ghi vào `../ket-qua/RESULT.md` (được commit); dữ liệu thô
+vào `../script/results/RESULT-<ts>.json` (đã `.gitignore`).
 
 ---
 
@@ -162,12 +163,16 @@ Kết quả ghi vào `qa/engine/results/RESULT-<ts>.md`.
 
 ## 5. Coverage — case nào đã tự động, case nào còn thủ công
 
-Đối chiếu với `testcase/CASE-LIST-pub-int-rpt.md` phần PQ. Cột "Tự động" trống nghĩa là **chưa có code**,
-phải chạy tay theo bước mô tả trong CASE-LIST.
+Đối chiếu với `../testcase/testcase.md`. Cột "Tự động" trống nghĩa là **chưa có code**,
+phải chạy tay theo bước mô tả trong file đó.
 
-| Nhóm | Việc kiểm | Tự động (`cases.js`) |
+> Bảng dưới đây tổng hợp theo nhóm. Đối chiếu **từng ID** — gồm cả 9 case đã có code mà chưa có
+> kịch bản, và 2 ID đang xung đột — xem sheet **"Doi chieu code"** của `../testcase/PQ-testcase.xlsx`
+> (sinh bằng `node ../testcase/xuat-testcase-excel.js`).
+
+| Nhóm | Việc kiểm | Tự động (`../script/cases/`) |
 |---|---|---|
-| `PQ-01` | Đối chiếu ma trận quyền thật vs §0.5 | ⚠️ chỉ có `PQ-01.2`, `PQ-01.6` — **`PQ-01.1` (chốt đường cơ sở, chạy đầu tiên) chưa có code**. `PQ-01.2` giờ đã CONFIRMED-BUG (không còn suspected) sau khi R-06 chốt mở rộng 2026-08-11 — nhưng chỉ kiểm được 3/9 khả năng của `ADMIN_SUPER` (phần còn lại không phải quyền trong ma trận, cần case hành vi riêng, **chưa viết**) |
+| `PQ-01` | Đối chiếu ma trận quyền thật vs `ma-tran-quyen.md` | ⚠️ chỉ có `PQ-01.2`, `PQ-01.6` — **`PQ-01.1` (chốt đường cơ sở, chạy đầu tiên) chưa có code**. `PQ-01.2` giờ đã CONFIRMED-BUG (không còn suspected) sau khi R-06 chốt mở rộng 2026-08-11 — nhưng chỉ kiểm được 3/9 khả năng của `ADMIN_SUPER` (phần còn lại không phải quyền trong ma trận, cần case hành vi riêng, **chưa viết**) |
 | `PQ-02` | Hiệu lực quyền ở backend (gọi thẳng API, đổi quyền có hiệu lực ngay, khóa tài khoản) | ❌ chưa có case nào — đây là nhóm lõi của kiểm phân quyền, ưu tiên viết trước |
 | `PQ-03` | Phạm vi dữ liệu theo đơn vị | ✅ `PQ-03.1`, `PQ-03.2`, `PQ-03.4` |
 | `PQ-04` | Tổ hợp nhiều vai trò / nhiều đơn vị | ⚠️ chỉ có `PQ-04.3` (tài khoản trắng) — `PQ-04.1`/`PQ-04.2` (hợp quyền, hợp phạm vi) chưa có |

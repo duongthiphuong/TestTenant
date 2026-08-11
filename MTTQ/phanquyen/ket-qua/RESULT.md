@@ -1,7 +1,12 @@
 # Kết quả chạy case — MTTQ Cao Bằng
 
 Ngày: 2026-08-11 11:54 · Môi trường: `https://ubmattran-caobang.ddns.net`
-Nguồn case: `../../testcase/CASE-LIST-pub-int-rpt.md (nhóm PUB/INT/RPT) và ../../phanquyen/testcase.md (nhóm PQ)` · Chạy bởi: `qa/engine/run-cases.js` (chỉ đọc)
+Nguồn case: `../testcase/testcase.md` (nhóm PQ) và `../../testcase/CASE-LIST-pub-int-rpt.md` (3 case INT) · Chạy bởi: `qa/engine/run-cases.js` (chỉ đọc)
+
+> Lượt chạy này thực hiện **trước** khi tách bộ phân quyền sang `phanquyen/script/` (2026-08-11),
+> nên gồm cả 3 case `INT`. Từ lượt sau, `phanquyen/script/run-cases.js` chỉ chạy 21 case `PQ`;
+> 3 case `INT` chuyển sang báo cáo `../../results/caobang/RESULT.md`. Chỉ đường dẫn trong dòng
+> trên được cập nhật — **số liệu và kết luận giữ nguyên như lúc chạy**.
 
 **PASS 17 · FAIL 5 · BLOCKED 2** trên tổng 24 case
 

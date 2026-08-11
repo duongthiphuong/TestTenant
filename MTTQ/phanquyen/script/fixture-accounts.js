@@ -13,16 +13,17 @@
 //   MTTQ_ADMIN_PASS=... MTTQ_ALLOW_CREATE=1 node fixture-accounts.js --ward="Phường Thục Phán"
 
 const { Client } = require('./lib/client');
+const { val, co, dung, bienBatBuoc } = require('./lib/cli');
 
-const args = process.argv.slice(2);
-const val = (f, d) => { const a = args.find((x) => x.startsWith(`--${f}=`)); return a ? a.split('=')[1] : d; };
-const DRY = args.includes('--dry');
-const WARD = val('ward', null);
-const PW = process.env.MTTQ_QA_PASS || 'QaAtTest@2026';
+const DRY = co('dry');
+const WARD = val('ward');
+// KHÔNG đặt giá trị mặc định cho mật khẩu ở đây. File này được commit, nên giá trị mặc định nào
+// viết vào code cũng là credential bị lộ — bản trước hardcode sẵn mật khẩu chung của các tài
+// khoản QA-AT-*, đã gỡ 2026-08-11.
+const PW = bienBatBuoc('MTTQ_QA_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
+const PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
 
-const PASS = process.env.MTTQ_ADMIN_PASS;
-if (!PASS) { console.error('Thiếu MTTQ_ADMIN_PASS.'); process.exit(1); }
-if (!WARD) { console.error('Cần --ward="<tên xã/phường>", vd --ward="Phường Thục Phán".'); process.exit(1); }
+if (!WARD) dung('Cần --ward="<tên xã/phường>", vd --ward="Phường Thục Phán".');
 if (!DRY && process.env.MTTQ_ALLOW_CREATE !== '1') {
   console.error('Script tạo tài khoản thật. Dùng --dry để xem trước, hoặc đặt MTTQ_ALLOW_CREATE=1.');
   process.exit(1);
@@ -83,6 +84,6 @@ const slug = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '')
     console.log(`  ${ok ? '✓' : '⚠'} ${user.padEnd(30)} ${role.padEnd(16)} ${ok ? ou.displayName : 'GÁN ĐƠN VỊ THẤT BẠI'}`);
   }
 
-  console.log('\nMật khẩu: giá trị của MTTQ_QA_PASS (mặc định QaAtTest@2026).');
-  console.log('Nhớ thêm các tài khoản này vào ../../phanquyen/tai-khoan.json để run-cases.js quét luôn.');
+  console.log('\nMật khẩu: giá trị của MTTQ_QA_PASS đang đặt trong môi trường.');
+  console.log('Nhớ thêm các tài khoản này vào ../tai-khoan/tai-khoan.json để run-cases.js quét luôn.');
 })();

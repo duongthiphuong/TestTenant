@@ -1,14 +1,95 @@
 # phanquyen/ — Kiểm phân quyền MTTQ Cao Bằng
 
-Mọi thứ liên quan tới kiểm **ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì**, gom về một chỗ
-thay vì rải rác giữa `testcase/`, `qa/engine/` và `results/caobang/`.
+Mọi thứ để trả lời ba câu — **ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì** — gom về một
+thư mục: tài liệu nghiệp vụ, tài khoản, test case, script chạy, kết quả.
 
-| File / thư mục | Là gì | Đọc khi nào |
+> ⚠ Môi trường UAT `https://ubmattran-caobang.ddns.net/` chứa **dữ liệu thật của công dân**
+> (~640 hồ sơ) và đẩy hồ sơ lên **cổng công khai thật**. Mọi dữ liệu test mang tiền tố
+> `QA-AUTOTEST` (hồ sơ) hoặc `QA-AT-` (tài khoản), và **phải dọn** khi kết thúc đợt.
+
+## Bố cục
+
+```
+phanquyen/
+├── tai-lieu/
+│   ├── nghiep-vu.md         ★ ĐỌC ĐẦU TIÊN — quy tắc R-01…R-13 do khách chốt, bảng kỳ vọng,
+│   │                          luật chấm, bảng coverage (case nào đã có code)
+│   └── ma-tran-quyen.md     ma trận quyền THẬT 13 vai trò × 63 quyền (§0.5 cũ của CASE-LIST)
+├── tai-khoan/
+│   ├── tai-khoan.json       19 tài khoản fixture: ai mang vai trò gì, thuộc đơn vị nào
+│   │                          — KHÔNG chứa mật khẩu, được commit
+│   └── mat-khau.example.md  bản mẫu sổ mật khẩu; bản thật `mat-khau.md` đã .gitignore
+├── testcase/
+│   ├── testcase.md          ★ NGUỒN CHUẨN — 30 case PQ-01…PQ-06 mô tả bằng lời
+│   ├── xuat-testcase-excel.js  sinh Excel 8 cột từ testcase.md
+│   └── PQ-testcase.xlsx     bản giao khách (sinh ra, .gitignore — chạy script để có)
+├── script/                  ★ CODE CHẠY — HTTP thuần, Node ≥ 18, không cần browser
+│   ├── cases/                 21 case PQ, chia theo nhóm pq-01…pq-06 + index.js áp thứ tự chạy
+│   ├── run-cases.js           chạy case → ket-qua/RESULT.md · CHỈ ĐỌC
+│   ├── fixture-*.js           dựng tài khoản · hồ sơ · đẩy bước · giao phối hợp (CÓ mutate)
+│   │                            fixture-advance.js --verify-quyen = verify đầu-cuối hồ sơ mới
+│   ├── cleanup.js             xoá hồ sơ + tài khoản test (CÓ mutate, cần --confirm)
+│   ├── xuat-buglist-excel.js  đọc BUG-LIST.md → Excel
+│   └── lib/                   tầng dùng chung: client · dom · ket-luan · cli · xlsx
+└── ket-qua/
+    ├── RESULT.md            kết quả lượt chạy gần nhất — ghi đè mỗi lượt, ĐƯỢC COMMIT
+    └── BUG-LIST.md          lỗi HIỆN CÒN (đã vá thì xoá khỏi đây, tra lịch sử bằng git log)
+```
+
+## Hai tầng — kịch bản và code
+
+Chỗ hay gây nhầm nhất: **test case là văn bản, không phải code.** Hai tầng nối nhau bằng **ID**:
+
+```
+testcase/testcase.md  ──(ID: PQ-03.1)──►  script/cases/  ──►  ket-qua/RESULT.md
+   30 case mô tả bằng lời                 21 case có code      bằng chứng đã chạy
+```
+
+**Viết kịch bản xong không có nghĩa đã tự động hoá.** Hiện trạng đối chiếu (2026-08-11):
+
+| | Số case | Nghĩa là |
 |---|---|---|
-| `nghiep-vu.md` | Quy tắc nghiệp vụ đã chốt (R-01…R-12), bảng kỳ vọng, cách dựng fixture, cách chạy, luật chấm, bảng coverage | **Đọc đầu tiên** — trước khi chạy hoặc sửa bất kỳ case PQ nào |
-| `tai-khoan.json` | Danh sách tài khoản fixture đã tạo để test quyền (không chứa mật khẩu) | Khi cần biết tài khoản nào ứng với vai trò/đơn vị nào; `qa/engine/run-cases.js` đọc file này trực tiếp |
-| `testcase.md` | Test case `PQ-01`…`PQ-06` | Khi viết case tự động mới hoặc chạy tay case chưa tự động hoá |
-| `ket-qua/` | Báo cáo kết quả chạy (`RESULT-*.md`) và danh sách lỗi để log (`BUG-LIST-*.md`) | Khi cần bằng chứng của một đợt kiểm thử đã chạy |
+| Có kịch bản, có code | 12 | chạy được bằng `run-cases.js` |
+| Có kịch bản, **chưa** có code | 18 | phải test tay theo đúng bước ghi trong `testcase.md` |
+| **Có code, chưa có kịch bản** | 9 | `PQ-03.5` `PQ-05.7…05.12` `PQ-06.7` `PQ-06.9` `PQ-06.10` — cần bổ sung mô tả |
 
-Script chạy case (`node run-cases.js`) và các script dựng/dọn fixture vẫn nằm ở `../qa/engine/` —
-`phanquyen/` chỉ chứa tài liệu và dữ liệu, không chứa code chạy được.
+Bảng đối chiếu đầy đủ nằm ở sheet **"Doi chieu code"** của `testcase/PQ-testcase.xlsx`.
+
+> ⚠ **Hai ID đang xung đột** — `PQ-01.6` và `PQ-01.7` được kịch bản và code dùng cho **hai case
+> khác hẳn nhau**. Cần chốt lại trước khi ai đó đọc nhầm kết quả (chi tiết ở sheet đối chiếu).
+
+## Chạy
+
+```bash
+cd MTTQ/phanquyen/script
+export MTTQ_ADMIN_PASS='...'      # xem ../tai-khoan/mat-khau.example.md
+export MTTQ_QA_PASS='...'
+
+node run-cases.js                 # ĐỦ BỘ — đây là lệnh dùng để verify. Chỉ đọc, an toàn.
+node run-cases.js --id=PQ-05      # chỉ để soi nhanh lúc đang sửa, KHÔNG dùng để kết luận "đã fix"
+```
+
+PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`. Chi tiết cách chạy, fixture và các bẫy kỹ thuật:
+`script/README.md`.
+
+## Bốn luật chấm — đọc trước khi ghi kết quả
+
+1. **`PASS` phải có bằng chứng** cụ thể (status code, số đo, danh sách ID). Không có thì `BLOCKED`.
+2. **Ô kỳ vọng khách chưa chốt ⇒ `BLOCKED`**, không lấy hiện trạng làm kỳ vọng.
+3. **Đo ra kết quả mơ hồ ⇒ `BLOCKED`**, không phải PASS (vd. cả hai bên cùng 0 hồ sơ).
+4. **Lỗi kỹ thuật của script ⇒ `BLOCKED`**, không phải `FAIL`. `FAIL` chỉ dành cho sản phẩm sai.
+
+Đầy đủ 6 luật + ba bài học đã trả giá: `tai-lieu/nghiep-vu.md` §4 và §6.
+
+## Quan hệ với phần còn lại của `MTTQ/`
+
+| Thư mục | Chứa gì | Quan hệ |
+|---|---|---|
+| `../testcase/CASE-LIST-pub-int-rpt.md` | case nhóm `PUB` · `INT` · `RPT` | nguồn chuẩn của các nhóm khác; §0.5 ma trận quyền đã chuyển sang đây |
+| `../qa/engine/` | 3 case `INT` + `run-cases.js` riêng | dùng chung `tai-khoan/tai-khoan.json` và `script/results/created-petitions.json` của thư mục này |
+| `../qa/playwright-pub/` | 54 case `PUB` bằng Playwright | không liên quan phân quyền |
+| `../docs/` | tài liệu khách gửi | **chỉ đọc**; mô tả luồng cũ trước 2026-08-10, phần lớn không còn đúng |
+
+> Các script `fixture-*` và `cleanup.js` chỉ có **một bản duy nhất**, đặt ở `script/`. Nhân đôi
+> chúng sẽ đẻ ra hai sổ hồ sơ đã tạo rời nhau, và hồ sơ do bản này tạo thì bản kia không dọn được —
+> trên UAT có dữ liệu công dân thật, đó là rủi ro không chấp nhận được.

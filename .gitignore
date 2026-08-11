@@ -1,6 +1,9 @@
 # --- Credential: TUYET DOI khong commit ---
 account.md
 **/account.md
+# So mat khau cua bo tai khoan kiem phan quyen MTTQ. Ban mau: mat-khau.example.md
+mat-khau.md
+**/mat-khau.md
 .env
 .env.*
 !.env.example
@@ -26,6 +29,7 @@ __pycache__/
 # Chan commit de tranh lo lai. Truoc khi go dong nay: phai don credential truoc.
 Claude/
 
-# Ban Excel sinh ra tu xuat-buglist-excel.js — file nhi phan, git khong diff duoc.
-# Nguon goc la BUG-LIST.md. Can file Excel thi chay lai script.
+# Ban Excel sinh ra tu script — file nhi phan, git khong diff duoc.
+# Nguon goc luon la file .md tuong ung. Can Excel thi chay lai script sinh ra no.
 BUG-LIST.xlsx
+PQ-testcase.xlsx

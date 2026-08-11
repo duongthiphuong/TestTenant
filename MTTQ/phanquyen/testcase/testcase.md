@@ -1,10 +1,17 @@
-# Testcase — Phân quyền (PQ-01 … PQ-06)
+﻿# Testcase — Phân quyền (PQ-01 … PQ-06)
 
-> Tách ra từ `testcase/CASE-LIST-pub-int-rpt.md` để gom mọi thứ về phân quyền vào một chỗ. `CASE-LIST-pub-int-rpt.md`
-> vẫn là nguồn chuẩn cho các nhóm khác (`PUB`, `INT`, `RPT`); file này chỉ chứa nhóm `PQ`.
+> Tách ra từ `../../testcase/CASE-LIST-pub-int-rpt.md` để gom mọi thứ về phân quyền vào một chỗ.
+> File đó vẫn là nguồn chuẩn cho các nhóm khác (`PUB`, `INT`, `RPT`); file này chỉ chứa nhóm `PQ`.
 >
-> Đọc `nghiep-vu.md` (cùng thư mục) trước — quy tắc R-xx và bảng kỳ vọng là căn cứ chấm đúng/sai
-> cho mọi case dưới đây. Xem coverage (case nào đã tự động) ở mục 5 của `nghiep-vu.md`.
+> Đọc `../tai-lieu/nghiep-vu.md` trước — quy tắc `R-xx` và bảng kỳ vọng là căn cứ chấm đúng/sai
+> cho mọi case dưới đây. Ma trận quyền thật (§0.5 cũ) ở `../tai-lieu/ma-tran-quyen.md`.
+>
+> **File này là NGUỒN CHUẨN.** `PQ-testcase.xlsx` (bản giao khách, 8 cột) được **sinh ra** từ đây
+> bằng `node xuat-testcase-excel.js` — sửa case thì sửa file này rồi chạy lại script, đừng sửa
+> thẳng vào Excel.
+>
+> ⚠ **`PQ-01.6` và `PQ-01.7` đang xung đột ID với `../script/cases/`** — cùng ID nhưng hai nguồn
+> mô tả hai case khác hẳn nhau. Chưa chốt được nên giữ nguyên cả hai bên; xem sheet "Doi chieu code".
 
 Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai). Mô hình thật:
 **Vai trò** (làm được gì — 63 quyền CitizenVoice) **×** **Đơn vị tổ chức** (thấy dữ liệu nào), cả hai
@@ -290,5 +297,5 @@ kỳ vọng rõ ràng nhất** trong toàn bộ nhóm PQ — chấm được đ�
 ---
 
 Câu hỏi mở (`Q-MTTQ-xx`), thứ tự chạy đề xuất chung cho cả PART 2, và bảng câu hỏi/case còn lại vẫn
-nằm ở `testcase/CASE-LIST-pub-int-rpt.md` (mục "Phụ lục C" và "Thứ tự chạy đề xuất") vì chúng dùng chung cho
-cả `PQ`, `INT`, `RPT`.
+nằm ở `../../testcase/CASE-LIST-pub-int-rpt.md` (mục "Phụ lục C" và "Thứ tự chạy đề xuất") vì chúng
+dùng chung cho cả `PQ`, `INT`, `RPT`.
