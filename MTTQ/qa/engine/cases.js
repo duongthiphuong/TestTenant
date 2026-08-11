@@ -741,6 +741,19 @@ module.exports = [
       // mãi dù fixture hợp lệ vẫn tồn tại ở chỗ khác.
       const hs = ctx.hoSo.find((h) => p.ids.includes(h.id));
       if (!hs) return BLOCKED(`không hồ sơ test nào đang ở chế độ Đang xử lý của QA-AT-mttq-tinh (đã soi ${ctx.hoSo.length} hồ sơ)`);
+
+      // Hồ sơ chưa được TIẾP NHẬN (trạng thái "Mới tiếp nhận") thì Hủy tiếp nhận / Chuyển quy
+      // trình chưa áp dụng — vắng nút là ĐÚNG, không phải lỗi. Chấm FAIL ở đây là dương tính
+      // giả (đã xảy ra 2026-08-11). Luật 2: không quan sát được thì BLOCKED.
+      const ad = await ctx.admin.get(`/admin/Petitions/Detail/${hs.id}`);
+      const tAd = plain(await ad.text());
+      const iAd = tAd.indexOf('Mã tra cứu');
+      const trangThai = ((iAd >= 0 ? tAd.slice(iAd, iAd + 1200) : tAd)
+        .match(/Trạng thái\s+(.{3,30}?)\s+(Hạn|Lĩnh)/) || [])[1] || '?';
+      if (/Mới tiếp nhận/i.test(trangThai)) {
+        return BLOCKED(`hồ sơ ${hs.maHoSo} đang ở "${trangThai}" — chưa tiếp nhận thì chưa có Hủy/Chuyển quy trình;`
+          + ' cần fixture đã bấm Tiếp nhận (StartAssignment)');
+      }
       const r = await c.get(`/admin/Petitions/Detail/${hs.id}`);
       if (isDenied(r) || r.status === 404) return BLOCKED(`không mở được chi tiết (${r.status})`);
       const kn = khaNangGhi(await r.text());
@@ -751,6 +764,60 @@ module.exports = [
       if (!kn.chuyenQT) thieu.push('Chuyển quy trình');
       const bc = `huy=${kn.huy} · giaoPhoiHop=${kn.giaoPhoiHop} · chuyenQT=${kn.chuyenQT}`;
       return thieu.length ? FAIL(kyVong, `thiếu: ${thieu.join(', ')}`, bc) : PASS(kyVong, 'đủ cả ba', bc);
+    },
+  },
+  {
+    id: 'PQ-06.10', uuTien: 'P0', loai: 'Security',
+    ten: 'Toggle "Công khai hồ sơ": chỉ đơn vị đang giữ, và super admin thì LUÔN có',
+    canHoSo: true,
+    can: ['QA-AT-admin-super'],
+    async run(ctx) {
+      // Luật do khách chốt 2026-08-11:
+      //   A. Đơn vị KHÔNG trực tiếp giữ và xử lý hồ sơ  → KHÔNG có toggle công khai
+      //   B. Đơn vị ĐANG GIỮ → LUÔN có toggle, bật/tắt được ở cả hai trạng thái công khai và
+      //      không công khai. Điều kiện duy nhất là đang giữ hồ sơ, không phụ thuộc bước.
+      //   C. Super admin → LUÔN có toggle, "dù hồ sơ ở trạng thái nào thuộc đơn vị nào"
+      if (!ctx.hoSo.length) return BLOCKED('chưa có hồ sơ test');
+
+      const viPhamA = []; const viPhamB = []; const viPhamC = [];
+      let daDo = 0;
+      for (const h of ctx.hoSo) {
+        const ad = await ctx.admin.get(`/admin/Petitions/Detail/${h.id}`);
+        if (isDenied(ad) || ad.status === 404) continue;
+        const t = plain(await ad.text());
+        const i = t.indexOf('Mã tra cứu');
+        const b = i >= 0 ? t.slice(i, i + 1200) : t;
+        const giu = (b.match(/Đơn vị đang giữ\s+(.{3,60}?)\s+(Giai đoạn|Trạng thái)/) || [])[1];
+        const trangThai = (b.match(/Trạng thái\s+(.{3,30}?)\s+(Hạn|Lĩnh)/) || [])[1] || '?';
+
+        for (const a of ctx.taiKhoan) {
+          const c = await ctx.dangNhap(a.user);
+          if (!c) continue;
+          const r = await c.get(`/admin/Petitions/Detail/${h.id}`);
+          if (isDenied(r) || r.status === 404) continue;
+          daDo++;
+          const co = (await r.text()).includes('VisibilityPublicToggle');
+          const laSuper = /ADMIN_SUPER/.test(a.role || '');
+          // "Đang giữ" = đúng đơn vị VÀ là vai trò xử lý. Vai trò VIEWER tuy gán cùng đơn vị
+          // nhưng chỉ để xem — tính nó là "đang giữ" sẽ ra dương tính giả.
+          const laGiu = !!(giu && a.unit && a.unit.includes(giu)) && !/VIEWER/.test(a.role || '') && !laSuper;
+
+          if (laSuper && !co) viPhamC.push(`${h.maHoSo}[${trangThai}]`);
+          else if (!laGiu && !laSuper && co) viPhamA.push(`${h.maHoSo}: ${a.user}`);
+          else if (laGiu && !co) viPhamB.push(`${h.maHoSo}[${trangThai}] ${a.user.replace('QA-AT-', '')}`);
+        }
+      }
+      if (!daDo) return BLOCKED('không mở được hồ sơ test bằng tài khoản nào');
+
+      const kyVong = 'A: đơn vị không giữ KHÔNG có toggle · B: đơn vị đang giữ LUÔN có · C: super admin LUÔN có';
+      const bc = `đã đo ${daDo} lượt (tài khoản × hồ sơ)`;
+      const loi = [];
+      if (viPhamA.length) loi.push(`A: ${viPhamA.length} lượt đơn vị KHÔNG giữ vẫn có toggle (${viPhamA.join(', ')})`);
+      if (viPhamB.length) loi.push(`B: ${viPhamB.length} lượt đơn vị ĐANG GIỮ lại thiếu toggle (${viPhamB.join(', ')})`);
+      if (viPhamC.length) loi.push(`C: super admin thiếu toggle trên ${viPhamC.length} hồ sơ (${viPhamC.join(', ')})`);
+      return loi.length
+        ? FAIL(kyVong, loi.join(' · '), bc)
+        : PASS(kyVong, 'đúng cả ba luật A, B, C', bc);
     },
   },
   {

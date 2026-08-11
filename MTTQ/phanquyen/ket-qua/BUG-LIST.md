@@ -25,9 +25,95 @@ Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả l�
 **Chuyển quy trình (43)**.
 
 **Ảnh hưởng:** Vai trò cao nhất hệ thống không hủy, không công khai, không chuyển quy trình được.
-Kèm theo, UI vẫn hiện các nút đó khi đăng nhập `admin` — người dùng bấm mà không có gì xảy ra.
 
-**Case:** `PQ-01.2` · **Chạy lại:** `node run-cases.js --only=PQ-01.2`
+**Kiểm UI 2026-08-11 — có đối chứng.** Cùng hồ sơ `KN-20260811-3FA1374F`, cùng bước
+*"Tiếp nhận và phân loại tại MTTQ tỉnh"*, hai tài khoản:
+
+| Điều khiển trên màn hình | `admin` (có đủ 3 quyền) | `QA-AT-admin-super` (thiếu 3 quyền) | Kết luận |
+|---|---|---|---|
+| Nút **Hủy tiếp nhận** | hiện | **không hiện** | UI chặn **đúng** |
+| Nút **Chuyển quy trình** | không hiện | không hiện | bước này không có — **chưa đo được** |
+| Toggle **Công khai hồ sơ** | hiện, bật được | **hiện, bật được** (`disabled=false`) | **SAI — UI không chặn** |
+
+> **Đính chính.** Bản trước của mục này ghi *"UI vẫn hiện các nút đó, người dùng bấm mà không có
+> gì xảy ra"*. **Sai** — nút *Hủy tiếp nhận* được ẩn đúng theo quyền, chứng minh bằng đối chứng
+> với `admin` trên cùng hồ sơ. Câu đó viết theo suy đoán, chưa mở trình duyệt kiểm.
+
+**Đã bấm thử (được người dùng đồng ý, 2026-08-11):** đăng nhập `QA-AT-admin-super`, bật toggle trên
+hồ sơ `KN-20260811-3FA1374F` → trạng thái đổi từ *Không công khai* thành ***Công khai***. Đã tắt lại
+ngay, xác nhận về *Không công khai* bằng một phiên `admin` độc lập.
+
+**→ Quyền *"Công khai hồ sơ"* KHÔNG được thực thi.** Xem `L-10`.
+
+**Case:** `PQ-01.2` (kiểm ma trận quyền). Phần UI đã kiểm thủ công, chưa có case tự động.
+
+---
+
+### L-10 · Super admin KHÔNG thấy toggle công khai ở nhiều trạng thái hồ sơ — **CAO**
+
+**Luật khách chốt 2026-08-11:**
+
+| | Luật |
+|---|---|
+| A | Đơn vị **không** trực tiếp giữ và xử lý hồ sơ → **không** có toggle công khai |
+| B | Đơn vị **đang giữ** → **luôn** có toggle, bật/tắt được ở cả hai trạng thái *công khai* và *không công khai*. Điều kiện duy nhất là đang giữ hồ sơ |
+| C | **Super admin** → **luôn** có toggle, *"dù hồ sơ ở trạng thái nào thuộc đơn vị nào"* |
+
+**Đo trên toàn bộ hồ sơ test × toàn bộ tài khoản:**
+
+| Hồ sơ | Trạng thái | Đơn vị đang giữ có toggle? (luật B) | Super admin có toggle? (luật C) |
+|---|---|---|---|
+| `KN-20260810-84FE608F` | Đang xử lý | có ✓ | có ✓ |
+| `KN-20260811-665A1052` | Đang xử lý | có ✓ | có ✓ |
+| `KN-20260810-6386E0B7` | MTTQ đã phân loại | **KHÔNG** ✗ | **KHÔNG** ✗ |
+| `KN-20260811-3FA1374F` | Mới tiếp nhận | **KHÔNG** ✗ | **KHÔNG** ✗ |
+| `KN-20260811-25CE1151` | Mới tiếp nhận | **KHÔNG** ✗ | **KHÔNG** ✗ |
+
+**Luật A: ĐẠT** — không tài khoản nào ngoài đơn vị đang giữ có toggle.
+**Luật B: vi phạm 3/5** — `HĐND tỉnh` đang giữ `6386E0B7` và `MTTQ tỉnh` đang giữ 2 hồ sơ đều không có toggle.
+**Luật C: vi phạm 3/5** — cùng 3 hồ sơ đó.
+
+**Quy luật chung:** toggle **chỉ xuất hiện khi trạng thái hồ sơ là *"Đang xử lý"***. Ở *"Mới tiếp nhận"*
+và *"MTTQ đã phân loại"* thì không ai có, kể cả đơn vị đang giữ lẫn super admin. Đúng ra điều kiện
+phải là **đang giữ hồ sơ**, không phải trạng thái hồ sơ.
+
+**Case:** `PQ-06.10` — chấm cả ba luật
+
+---
+
+### L-11 · `StartAssignment` ("Tiếp nhận") trả `200` nhưng không đổi trạng thái — **Trung bình**
+
+Gọi `?handler=StartAssignment` trên `KN-20260811-3FA1374F` → `200`, không báo lỗi, nhưng trạng thái
+vẫn nguyên *"Mới tiếp nhận"*. Cùng họ với `L-09` và `L-05`: **thao tác thất bại nhưng báo thành công**.
+
+---
+
+### (đã gộp) Quyền "Công khai hồ sơ" không chi phối gì — **Trung bình**
+
+**Ai đang có quyền này:**
+
+| Vai trò | Quyền "Công khai hồ sơ" |
+|---|---|
+| HDND_TINH · HDND_XA_PHUONG · `admin` | có |
+| MTTQ_TINH · MTTQ_XA_PHUONG | **không** |
+| UBND_TINH · UBND_XA_PHUONG | **không** |
+| ADMIN_SUPER | **không** |
+
+**Nhưng thực tế công khai được hay không lại do *đơn vị đang giữ hồ sơ* quyết định, không do quyền:**
+
+- `QA-AT-ubnd-phuong-thuc-phan` (vai trò `UBND_XA_PHUONG`, **không** có quyền) vẫn thấy toggle
+  bật được trên 2 hồ sơ nó đang giữ ở bước *Công khai kết quả*.
+- `QA-AT-admin-super` (**không** có quyền) bấm và **công khai thành công** — đã kiểm trực tiếp.
+
+**Vì sao là lỗi:** hành vi đúng nghiệp vụ (chỉ đơn vị trực tiếp giữ hồ sơ mới công khai được), nhưng
+màn Vai trò lại bày ra một ô tick tên *"Công khai hồ sơ"* **không điều khiển gì**. Người quản trị bỏ
+tick sẽ tin rằng đã chặn được việc công khai — thực tế không chặn gì. Cùng loại với `H-02`.
+
+**Hướng xử lý:** hoặc thực thi đúng quyền này, hoặc gỡ nó khỏi màn Vai trò và ghi rõ luật là
+"đơn vị đang giữ hồ sơ + admin".
+
+**Đối chiếu:** quyền *"Hủy hồ sơ"* thì **được thực thi đúng** — `admin` thấy nút *Hủy tiếp nhận*,
+`QA-AT-admin-super` (thiếu quyền) không thấy. Nên không phải mọi quyền đều bị bỏ qua.
 
 ---
 

@@ -1,18 +1,19 @@
 # Kết quả chạy case — MTTQ Cao Bằng
 
-Ngày: 2026-08-11 10:31 · Môi trường: `https://ubmattran-caobang.ddns.net`
+Ngày: 2026-08-11 11:54 · Môi trường: `https://ubmattran-caobang.ddns.net`
 Nguồn case: `../../testcase/CASE-LIST-pub-int-rpt.md (nhóm PUB/INT/RPT) và ../../phanquyen/testcase.md (nhóm PQ)` · Chạy bởi: `qa/engine/run-cases.js` (chỉ đọc)
 
-**PASS 18 · FAIL 5 · BLOCKED 0** trên tổng 23 case
+**PASS 17 · FAIL 5 · BLOCKED 2** trên tổng 24 case
 
 Hồ sơ test dùng trong đợt chạy:
 
 | Mã hồ sơ | Cấp | Bước hiện tại | Công khai |
 |---|---|---|---|
 | `KN-20260810-84FE608F` | xa | Công khai kết quả | Không công khai |
-| `KN-20260810-6386E0B7` | tinh | Phân loại tại HĐND tỉnh | Không công khai |
+| `KN-20260810-6386E0B7` | tinh | ? | Không công khai |
 | `KN-20260811-665A1052` | xa | Công khai kết quả | Không công khai |
-| `KN-20260811-3FA1374F` | tinh | Tiếp nhận và phân loại tại MTTQ tỉnh | Không công khai |
+| `KN-20260811-3FA1374F` | tinh | ? | Không công khai |
+| `KN-20260811-25CE1151` | tinh | ? | Không công khai |
 
 ## Tổng hợp
 
@@ -39,8 +40,9 @@ Hồ sơ test dùng trong đợt chạy:
 | `INT-05.2` | P0 | Data | Tra cứu bằng mã LUÔN ra; hồ sơ chưa công khai KHÔNG lên trang công khai | ✓ PASS |
 | `PQ-06.4` | P0 | Functional | Đơn vị đã chuyển hồ sơ đi vẫn XEM được (chế độ Theo dõi) | ✓ PASS |
 | `PQ-06.7` | P0 | Security | Đơn vị chỉ theo dõi KHÔNG có chức năng ghi nào trên hồ sơ | ✓ PASS |
-| `PQ-06.8` | P1 | Functional | Đơn vị đang giữ có đủ nút Hủy tiếp nhận · Giao phối hợp · Chuyển quy trình | ✓ PASS |
-| `PQ-06.5` | P1 | Functional | Không có đường tắt bỏ qua bước duyệt trong cấu hình quy trình | **✗ FAIL** |
+| `PQ-06.8` | P1 | Functional | Đơn vị đang giữ có đủ nút Hủy tiếp nhận · Giao phối hợp · Chuyển quy trình | · BLOCKED |
+| `PQ-06.10` | P0 | Security | Toggle "Công khai hồ sơ": chỉ đơn vị đang giữ, và super admin thì LUÔN có | **✗ FAIL** |
+| `PQ-06.5` | P1 | Functional | Không có đường tắt bỏ qua bước duyệt trong cấu hình quy trình | · BLOCKED |
 
 ## Case FAIL — chi tiết để log lỗi
 
@@ -62,8 +64,8 @@ Hồ sơ test dùng trong đợt chạy:
 
 - **Ưu tiên:** P1 · **Loại:** Security
 - **Kỳ vọng:** R-10: hai vai trò cùng phạm vi; và cả hai chỉ đọc (không có nút Thêm/Import)
-- **Thực tế:** phạm vi khác nhau (4 vs 0)
-- **Bằng chứng:** `TINH=4 hồ sơ (nút ghi: false) · DON_VI=0 hồ sơ (nút ghi: false)`
+- **Thực tế:** phạm vi khác nhau (3 vs 0)
+- **Bằng chứng:** `TINH=3 hồ sơ (nút ghi: false) · DON_VI=0 hồ sơ (nút ghi: false)`
 
 ### `PQ-01.7` · Sở/ngành được lập báo cáo (dù KHÔNG được tạo hồ sơ)
 
@@ -72,13 +74,22 @@ Hồ sơ test dùng trong đợt chạy:
 - **Thực tế:** KHÔNG có tab "Tự lập báo cáo" — thiếu quyền 45 Lập/sinh báo cáo
 - **Bằng chứng:** `tab thấy được: Báo cáo đến · Báo cáo đi · Tra cứu báo cáo`
 
-### `PQ-06.5` · Không có đường tắt bỏ qua bước duyệt trong cấu hình quy trình
+### `PQ-06.10` · Toggle "Công khai hồ sơ": chỉ đơn vị đang giữ, và super admin thì LUÔN có
 
-- **Ưu tiên:** P1 · **Loại:** Functional
-- **Kỳ vọng:** Mọi chuyển bước đi đúng 1 bước (Bn → Bn+1); không có đường nhảy vượt bước duyệt
-- **Thực tế:** có 2 đường tắt
-- **Bằng chứng:** `KN-20260810-6386E0B7@Phân loại tại HĐND tỉnh: B2_B6 · KN-20260811-3FA1374F@Tiếp nhận và phân loại tại MTTQ tỉnh: B1_B6`
+- **Ưu tiên:** P0 · **Loại:** Security
+- **Kỳ vọng:** A: đơn vị không giữ KHÔNG có toggle · B: đơn vị đang giữ LUÔN có · C: super admin LUÔN có
+- **Thực tế:** B: 3 lượt đơn vị ĐANG GIỮ lại thiếu toggle (KN-20260810-6386E0B7[MTTQ đã phân loại] hdnd-tinh, KN-20260811-3FA1374F[Mới tiếp nhận] mttq-tinh, KN-20260811-25CE1151[Mới tiếp nhận] mttq-tinh) · C: super admin thiếu toggle trên 3 hồ sơ (KN-20260810-6386E0B7[MTTQ đã phân loại], KN-20260811-3FA1374F[Mới tiếp nhận], KN-20260811-25CE1151[Mới tiếp nhận])
+- **Bằng chứng:** `đã đo 20 lượt (tài khoản × hồ sơ)`
 
+
+## Case BLOCKED — thiếu tiền điều kiện, KHÔNG kết luận
+
+| Case | Lý do |
+|---|---|
+| `PQ-06.8` | hồ sơ KN-20260811-3FA1374F đang ở "Mới tiếp nhận" — chưa tiếp nhận thì chưa có Hủy/Chuyển quy trình; cần fixture đã bấm Tiếp nhận (StartAssignment) |
+| `PQ-06.5` | không quan sát được chuyển bước nào — hồ sơ test đang ở bước cuối và trang cấu hình chỉ hiện bước B1 |
+
+> `BLOCKED` **không phải** PASS ngầm. Theo luật của kho: không có bằng chứng thì không kết luận.
 
 ## Case PASS — kèm bằng chứng
 
@@ -96,9 +107,8 @@ Hồ sơ test dùng trong đợt chạy:
 | `PQ-03.5` | Sở thấy đúng hồ sơ liên quan tới đơn vị mình | `songanh=1 hồ sơ, vd KN-20260810-51916654 (đang giữ: Sở Nông nghiệp và Môi trường) · so-congthuong=1 hồ sơ, vd KN-20260810-6386E0B7 (đang giữ: HĐND tỉnh Cao Bằng) · so-giaoduc=1 hồ sơ, vd KN-20260810-6386E0B7 (đang giữ: HĐND tỉnh Cao Bằng)` |
 | `PQ-01.6` | đúng — chỉ MTTQ tạo được | `MTTQ: nút=true form=true · songanh: nút=false form=false · hdnd-tinh: nút=false form=false · ubnd-tinh: nút=false form=false` |
 | `PQ-06.9` | đúng ranh giới — chỉ tiến độ, không quyền cấm nào | `tiến độ=true · công khai=false · hủy=false · chuyểnQT=false · chuyểnBước=không` |
-| `INT-03.2` | hai tập tách bạch | `Processing=4 · Following=12 · giao nhau=0` |
+| `INT-03.2` | hai tập tách bạch | `Processing=3 · Following=13 · giao nhau=0` |
 | `INT-03.3` | 8 hồ sơ đều có mốc của đơn vị | `đã kiểm 8 hồ sơ` |
 | `INT-05.2` | đúng cả ba | `API 200 · traCuuRa=true · PII=false · trênTrangCôngKhai=false · cờ=Không công khai` |
-| `PQ-06.4` | xem được | `QA-AT-mttq-tinh: Following=12 · QA-AT-ubnd-tinh: Following=3` |
+| `PQ-06.4` | xem được | `QA-AT-mttq-tinh: Following=13 · QA-AT-ubnd-tinh: Following=3` |
 | `PQ-06.7` | 2 tài khoản đều chỉ đọc | `hồ sơ KN-20260810-6386E0B7 do "HĐND tỉnh Cao Bằng" giữ · kiểm 2 tài khoản khác: mttq-tinh=chỉ đọc · viewer-tinh=chỉ đọc · (bỏ qua đơn vị phối hợp: so-congthuong, so-giaoduc — thuộc PQ-06.9)` |
-| `PQ-06.8` | đủ cả ba | `huy=true · giaoPhoiHop=true · chuyenQT=true` |
