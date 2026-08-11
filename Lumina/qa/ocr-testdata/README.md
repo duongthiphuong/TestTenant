@@ -3,6 +3,20 @@
 100 văn bản test (5 dạng × 20) kèm **ground truth chính xác tuyệt đối**, dùng để trả lời câu hỏi:
 *hệ thống đọc tài liệu lên có đúng với văn bản ban đầu không, và sai ở đâu?*
 
+## Chạy batch OCR theo nhóm (giữ lại để check manual)
+
+Xem prompt: `../../prompts/full-suite/PROMPT-ocr-cao-anh.md`
+
+```bash
+node run-ocr-batch-compare.js --per-group=5
+node run-ocr-batch-compare.js --only=anh,bang
+```
+
+- Mỗi nhóm = **1** dataset `QA-AUTOTEST-OCR-KEEP-<slug>` + **1** trợ lý `QA-AUTOTEST-OCR-auto-<slug>`
+- **Không xóa** KEEP/auto sau khi chạy (QA/dev check tay)
+- Case test thường khác: dọn bằng `DELETE /api/v1/datasets` body `{ids:[...]}` — xem prompt
+- Script dọn QA thường: `node cleanup-qa-testdata.js` (tự bỏ qua KEEP/auto)
+
 ## Vì sao phải sinh bằng code thay vì đi thu thập tài liệu thật
 
 Muốn chấm được "đúng hay sai" thì phải có **đáp án gốc**. Nếu lấy tài liệu thật rồi gõ tay lại

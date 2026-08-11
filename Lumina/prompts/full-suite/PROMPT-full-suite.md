@@ -101,16 +101,23 @@ CÒN MỞ (không được tự suy diễn để chấm PASS/FAIL, xem HARD RULE
    trò chuyện/Bot/mục tìm kiếm/file tạm tạo trên máy để test đều đặt tên tiền tố `QA-AUTOTEST-`. Ngay sau khi
    1 case xong (PASS/FAIL/BLOCKED):
    - Xóa toàn bộ đối tượng ad-hoc case đó tự tạo (bộ dữ liệu, tài liệu, hội thoại, Bot, mục tìm kiếm, file
-     test tạo trên máy), TRỪ: (a) đối tượng thuộc `QA-AUTOTEST-SHARED` — giữ xuyên suốt batch; (b) đối tượng
-     mà DATA MAPPING/SHARED DATASET đã ghi rõ case SAU cần dùng lại — chỉ giữ khi có ghi chú rõ, không tự
-     đoán; (c) case đang test CHÍNH hành vi xóa/không xóa (VD DS-012, DS-013) — việc xóa đã là 1 bước của
-     case đó, không cần dọn thêm lần 2.
+     test tạo trên máy), TRỪ:
+     (a) `QA-AUTOTEST-SHARED` — giữ xuyên suốt batch;
+     (b) đối tượng DATA MAPPING/SHARED DATASET ghi rõ case SAU cần dùng lại;
+     (c) case đang test CHÍNH hành vi xóa/không xóa (VD DS-012, DS-013);
+     (d) **Ngoại lệ OCR cào ảnh:** mọi `QA-AUTOTEST-OCR-KEEP-*` (bộ dữ liệu theo nhóm) và
+         `QA-AUTOTEST-OCR-auto-*` (trợ lý theo nhóm) — **GIỮ NGUYÊN** để QA/dev check manual. Chi tiết
+         luồng: `PROMPT-ocr-cao-anh.md`.
    - **Case nào cần bộ dữ liệu/dữ liệu riêng để chạy → PHẢI tự tạo ad-hoc ngay trong bước Tiền điều kiện của
      chính case đó** (đặt tên `QA-AUTOTEST-<idCase>`), KHÔNG dùng chung với bộ dữ liệu/đối tượng mà case khác
      đã tạo trừ khi DATA MAPPING/SHARED DATASET ghi rõ dùng chung. Mục đích: mỗi case độc lập, không để rác
      chồng chéo khó dọn, không vô tình phá dữ liệu case khác đang cần dùng tiếp.
-   - Dọn dẹp thất bại (VD nút Xóa không hoạt động) → tự nó có thể là 1 defect, ghi vào `actual`/note của
-     case đó, không bỏ qua âm thầm; thử dọn lại 1 lần nữa vào cuối batch.
+   - **API xóa dataset (bắt buộc):** `DELETE /api/v1/datasets` với body JSON `{ "ids": ["..."] }` — phản hồi
+     phải có `code:0` và `success_count`. **CẤM** tin `DELETE /api/v1/datasets/{id}` chỉ vì HTTP 200 (thường
+     `code:100`, data vẫn còn trên hệ thống — đã xác nhận 2026-08-11). Xóa chat/trợ lý: `DELETE /api/v1/chats/{id}`.
+   - Dọn dẹp thất bại (VD nút/API xóa không hoạt động, `success_count=0` trong khi vẫn còn object) → tự nó
+     có thể là 1 defect, ghi vào `actual`/note của case đó, không bỏ qua âm thầm; thử dọn lại 1 lần nữa vào
+     cuối batch.
 7. **AUTH-022 (chống brute-force) → BLOCKED, KHÔNG thực thi thật lên tài khoản chính.** Không có tài khoản
    throwaway riêng, brute-force sai mật khẩu 5-10 lần lên User/Admin (2 tài khoản DUY NHẤT dùng cho toàn bộ
    210 case) có rủi ro tự khóa mất quyền test giữa batch — quá tốn kém so với lợi ích của 1 case.

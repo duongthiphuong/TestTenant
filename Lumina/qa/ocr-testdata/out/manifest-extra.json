@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-08-06T03:39:11.183Z",
-  "totalDocs": 60,
+  "totalDocs": 50,
   "categories": [
     {
       "dir": "06-docx-heading",
@@ -331,74 +331,6 @@
           "groundTruthFile": "09-acroform/FRM-10.json",
           "fieldCount": 6,
           "bytes": 31711
-        }
-      ]
-    },
-    {
-      "dir": "10-macro-js",
-      "code": "MAL",
-      "label": "Kiểm thử phát hiện macro/JS",
-      "desc": "Tệp kiểm thử KHẢ NĂNG PHÁT HIỆN của hệ thống trước các tín hiệu macro/script thường gặp trong tấn công qua văn bản: DOCM/XLSM khai báo macroEnabled kèm phần vbaProject.bin (dữ liệu giả, không phải VBA đã biên dịch), defined name \"Auto_Open\", công thức tham chiếu workbook ngoài, chuỗi văn bản tĩnh có hình dạng DDE, PDF có JavaScript OpenAction/field-action (chỉ app.alert vô hại), PDF có tệp đính kèm nhúng. KHÔNG chứa mã thực thi độc hại thật — xem README mục Giới hạn.",
-      "docs": [
-        {
-          "id": "MAL-01",
-          "file": "10-macro-js/MAL-01.docm",
-          "groundTruthFile": "10-macro-js/MAL-01.json",
-          "bytes": 3848
-        },
-        {
-          "id": "MAL-02",
-          "file": "10-macro-js/MAL-02.docm",
-          "groundTruthFile": "10-macro-js/MAL-02.json",
-          "bytes": 3888
-        },
-        {
-          "id": "MAL-03",
-          "file": "10-macro-js/MAL-03.xlsm",
-          "groundTruthFile": "10-macro-js/MAL-03.json",
-          "bytes": 4506
-        },
-        {
-          "id": "MAL-04",
-          "file": "10-macro-js/MAL-04.xlsm",
-          "groundTruthFile": "10-macro-js/MAL-04.json",
-          "bytes": 4587
-        },
-        {
-          "id": "MAL-05",
-          "file": "10-macro-js/MAL-05.xlsx",
-          "groundTruthFile": "10-macro-js/MAL-05.json",
-          "bytes": 6502
-        },
-        {
-          "id": "MAL-06",
-          "file": "10-macro-js/MAL-06.xlsx",
-          "groundTruthFile": "10-macro-js/MAL-06.json",
-          "bytes": 6486
-        },
-        {
-          "id": "MAL-07",
-          "file": "10-macro-js/MAL-07.pdf",
-          "groundTruthFile": "10-macro-js/MAL-07.json",
-          "bytes": 1026
-        },
-        {
-          "id": "MAL-08",
-          "file": "10-macro-js/MAL-08.pdf",
-          "groundTruthFile": "10-macro-js/MAL-08.json",
-          "bytes": 1526
-        },
-        {
-          "id": "MAL-09",
-          "file": "10-macro-js/MAL-09.pdf",
-          "groundTruthFile": "10-macro-js/MAL-09.json",
-          "bytes": 1287
-        },
-        {
-          "id": "MAL-10",
-          "file": "10-macro-js/MAL-10.pdf",
-          "groundTruthFile": "10-macro-js/MAL-10.json",
-          "bytes": 1298
         }
       ]
     },

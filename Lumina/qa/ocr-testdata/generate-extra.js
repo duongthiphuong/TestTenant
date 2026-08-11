@@ -887,8 +887,6 @@ async function genMacroJs() {
         + 'độc hại thật — xem README mục Giới hạn.', docs: entries };
 }
 
-module.exports.genMacroJs = genMacroJs;
-
 // ===========================================================================
 // NHÓM 11 — Tài liệu đa ngôn ngữ (out/11-dangongu, mã LNG)
 //
@@ -1027,12 +1025,18 @@ async function main() {
   const onlyArg = process.argv.find(a => a.startsWith('--only='));
   const only = onlyArg ? onlyArg.split('=')[1] : null;
 
+  // Nhóm 10 (macro/JS) đã được loại khỏi luồng sinh.
+  // Nếu người dùng cố tình chạy lại `--only=10` thì không sinh gì.
+  if (only === '10') {
+    console.log('Nhóm 10 (10-macro-js / MAL) đã bị loại khỏi generate-extra.js — không sinh.');
+    return;
+  }
+
   const GENERATORS = [
     ['06', genDocxHeading],
     ['07', genExcelMultiSheet],
     ['08', genBigFiles],
     ['09', genAcroForms],
-    ['10', genMacroJs],
     ['11', genMultiLanguage]
   ];
 
@@ -1053,7 +1057,7 @@ async function main() {
     categories
   };
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
-  console.log(`\nĐã sinh ${manifest.totalDocs} file (6 nhóm bổ sung) vào ${OUT}`);
+  console.log(`\nĐã sinh ${manifest.totalDocs} file (5 nhóm bổ sung) vào ${OUT}`);
   console.log(`Chỉ mục: ${manifestPath}`);
 }
 
