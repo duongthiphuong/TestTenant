@@ -3,10 +3,23 @@
 Môi trường: `https://ubmattran-caobang.ddns.net/` (UAT)
 Kiểm lần cuối: **2026-08-11** · Kết quả chạy: `RESULT.md` · Script: `MTTQ/qa/engine/`
 
-**10 lỗi đã xác minh còn** · **2 câu hỏi chờ khách** · **2 hạng mục chưa đo được**
+**11 lỗi đã xác minh còn** · **2 câu hỏi chờ khách** · **2 hạng mục chưa đo được**
 
 Lượt kiểm cuối chạy **đủ 24/24 case** (`PASS 17 · FAIL 5 · BLOCKED 2`), không chạy lẻ.
 Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả lời được "fix có làm hỏng chỗ khác không".
+
+> **Phép đo lẻ 2026-08-12** (ma trận 19 tài khoản × 10 hồ sơ, chỉ đọc, **không** phải lượt đủ bộ):
+> phát hiện `L-13`, và đo lại `L-10` thì **luật B/C không còn tái hiện** — chi tiết trong mục
+> `L-10`. Hệ thống đã đổi so với 11/8: tổng hồ sơ 640 → **657**, có hồ sơ đổi bước ngay trong
+> lúc đo.
+> **Phải chạy lại đủ bộ** rồi mới được xoá lỗi nào khỏi danh sách này.
+>
+> ⚠ **UAT không ổn định trong khung 04:00–04:40 ngày 12/8 — số đo sau 04:20 KHÔNG dùng được.**
+> Trang `/admin/Petitions` trả `200` nhưng không còn hồ sơ nào, ô "Tổng hồ sơ" hiện `—`; tài khoản
+> `admin` mất cả 3 quyền *Hủy · Công khai · Chuyển quy trình* trên 7/10 hồ sơ, trong đó có hồ sơ
+> mà 15 phút trước nó còn đủ quyền. Cùng tài khoản, cùng hồ sơ, hai kết quả ngược nhau ⇒ `BLOCKED`.
+> Các số đo ghi trong `L-10` và `L-13` lấy **trước 04:20**, đo lặp 2 lần khớp nhau — nhưng vẫn phải
+> **đo lại toàn bộ khi môi trường đứng yên**.
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã được vá thì xoá khỏi đây, không giữ lại lịch sử —
 > muốn tra dấu vết thì xem `git log` của chính file này.
@@ -15,9 +28,10 @@ Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả l�
 
 | # | Lỗi | Mức | Sửa ở đâu | Case |
 |---|---|---|---|---|
+| L-13 | Vai trò VIEWER ghi được trên hồ sơ do chính đơn vị mình đang giữ | Cao | Backend | — |
 | L-10 | Toggle công khai chỉ hiện khi hồ sơ ở trạng thái "Đang xử lý" | Cao | Backend/UI | `PQ-06.10` |
-| L-02 | Vai trò Sở/ngành thiếu cả 3 quyền ghi trên báo cáo | Cao | Màn Vai trò | `PQ-01.7` |
 | L-01 | `ADMIN_SUPER` không hủy được hồ sơ | Cao | Màn Vai trò | `PQ-01.2` |
+| L-14 | MTTQ cấp xã chỉ tạo được hồ sơ cho đúng địa bàn của mình | Trung bình | Backend | — |
 | L-11 | "Tiếp nhận" trả `200` nhưng trạng thái không đổi | Trung bình | Backend | — |
 | L-09 | Giao đơn vị phối hợp quá hạn bị từ chối im lặng | Trung bình | Backend | — |
 | L-12 | Quyền "Công khai hồ sơ" không chi phối gì | Trung bình | Màn Vai trò | `PQ-06.10` |
@@ -30,17 +44,57 @@ Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả l�
 
 ## A. Mức CAO
 
+### L-13 · Vai trò VIEWER có đủ quyền ghi trên hồ sơ do chính đơn vị mình đang giữ
+
+**Luật:** `R-10` — `VIEWER_TINH` và `VIEWER_DON_VI` là vai trò **chỉ xem**.
+
+**Thực tế — đo 2026-08-12, có đối chứng.** `QA-AT-viewer-tinh` (vai trò `VIEWER_TINH`, thuộc đơn vị
+*Ủy ban MTTQ Việt Nam tỉnh Cao Bằng*) mở hồ sơ do **chính đơn vị đó** đang giữ:
+
+| Hồ sơ | Trạng thái | Đơn vị đang giữ | `viewer-tinh` có gì |
+|---|---|---|---|
+| `KN-20260812-BA4F48B4` | Mới tiếp nhận | **MTTQ tỉnh** — *đơn vị của viewer* | **CÔNG KHAI · HỦY · giao phối hợp · chuyển quy trình** |
+| `KN-20260812-0DF703B7` | Theo dõi Trung ương | HĐND tỉnh | chỉ đọc |
+| `KN-20260812-3C2B2A3C` | Đã xử lý | Sở Xây dựng | chỉ đọc |
+
+Hai hàng dưới là **đối chứng**: khác đơn vị thì viewer chỉ đọc. Điều kiện cấp quyền ghi là **đơn vị
+đang giữ**, hoàn toàn bỏ qua **vai trò**. Cùng một phép quét rộng: **6/38 lượt** vi phạm luật A của
+`PQ-06.10`, toàn bộ đều là `viewer-tinh` trên hồ sơ của MTTQ tỉnh. Đo lặp 2 lần, kết quả như nhau.
+
+**Vì sao mức Cao:** `VIEWER` cấp cho người chỉ theo dõi. Trong tình trạng này họ **hủy được hồ sơ
+của công dân** và **công khai** hồ sơ lên cổng công khai thật.
+
+**Bằng chứng đo bằng handler**, không phải bằng nút nhìn thấy (`lib/dom.js` · `khaNangGhi()` —
+ghi chú trong file đó đã kiểm chứng bằng trình duyệt 2026-08-11: vắng handler ⇒ vắng control).
+**Không bấm thử** — bấm *Hủy* trên hồ sơ thật là thao tác phá dữ liệu.
+
+**Chưa đo được — `VIEWER_DON_VI`:** `QA-AT-viewer-dv` thuộc *UBND Xã Đình Phong*, đơn vị đó không
+giữ hồ sơ nào trong tập quan sát nên tài khoản không mở được hồ sơ nào ⇒ `BLOCKED`. **Không** suy
+ra từ `VIEWER_TINH`.
+
+**Nhiều khả năng là hồi quy do bản vá `L-10`**, chưa chứng minh được: lượt 11/8 luật A đạt sạch,
+mà cách cấp quyền theo đơn vị lại đúng là cách vá `L-10`. Không chứng minh được vì dữ liệu thô
+lượt 11/8 nằm ở `script/results/` (đã `.gitignore`), không còn để đối chiếu từng cặp.
+
+**Case:** chưa có. `PQ-03.4` chấm VIEWER ở mức danh sách, `PQ-06.10` chỉ chấm toggle công khai —
+cả hai đều không phủ được "vai trò chỉ đọc nhưng đơn vị đang giữ".
+
+---
+
 ### L-10 · Toggle "Công khai hồ sơ" chỉ hiện khi trạng thái là "Đang xử lý"
 
-**Luật khách chốt 2026-08-11:**
+**Luật khách chốt 2026-08-11, xác nhận lại 2026-08-12:**
 
 | | Luật |
 |---|---|
 | A | Đơn vị **không** trực tiếp giữ và xử lý hồ sơ → **không** có toggle |
-| B | Đơn vị **đang giữ** → **luôn** có toggle, bật/tắt được ở cả hai trạng thái *công khai* và *không công khai*. Điều kiện duy nhất là đang giữ hồ sơ |
-| C | **Super admin** → **luôn** có toggle, *"dù hồ sơ ở trạng thái nào thuộc đơn vị nào"* |
+| B | Đơn vị **đang giữ** → **luôn** có toggle, bật/tắt được ở cả hai trạng thái *công khai* và *không công khai*. **Điều kiện duy nhất là đang giữ hồ sơ** — không cần bấm "Tiếp nhận" trước |
+| C | **Super admin** → **luôn** có toggle, *"dù hồ sơ ở trạng thái nào thuộc đơn vị nào"*; và có quyền **Hủy hồ sơ · Công khai · Move** *(khách xác nhận 12/8)* |
 
-**Đo trên toàn bộ hồ sơ test × toàn bộ tài khoản:**
+> Luật *"phải bấm Tiếp nhận mới hiện toggle"* nêu ngày 12/8 đã được khách **rút lại ngay trong
+> ngày** — **không có hiệu lực**, đừng chấm theo nó.
+
+**Đo 2026-08-11 — trên toàn bộ hồ sơ test × toàn bộ tài khoản:**
 
 | Hồ sơ | Trạng thái | Đơn vị đang giữ (luật B) | Super admin (luật C) |
 |---|---|---|---|
@@ -54,39 +108,23 @@ Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả l�
 - **Luật B: vi phạm 3/5** — `HĐND tỉnh` (giữ `6386E0B7`) và `MTTQ tỉnh` (giữ 2 hồ sơ) đều không có.
 - **Luật C: vi phạm 3/5** — cùng 3 hồ sơ đó.
 
-**Điều kiện đang bị cài sai:** hệ thống lấy **trạng thái hồ sơ** làm điều kiện hiện toggle, đúng ra
-phải lấy **"có đang giữ hồ sơ không"**.
+**Điều kiện bị nghi cài sai:** hệ thống có vẻ lấy **trạng thái hồ sơ** làm điều kiện hiện toggle,
+đúng ra phải lấy **"có đang giữ hồ sơ không"**. **Đây là giả thuyết, không phải kết luận** — lượt
+11/8 có ba biến đi cùng nhau mà không tách được: *đã tiếp nhận chưa* · *giai đoạn* · *cấp xã hay
+tỉnh*. Cả 2 hồ sơ có toggle đều đồng thời là xã + "Công khai kết quả" + "Đang xử lý"; cả 3 hồ sơ
+thiếu toggle đều là tỉnh + chưa tiếp nhận.
 
-**Case:** `PQ-06.10` — chấm cả ba luật
+> **Đo lại 2026-08-12 04:00 — không tái hiện được.** Ma trận 19 tài khoản × 10 hồ sơ: luật B
+> **9/9 CÓ toggle** (kể cả hồ sơ ở `Mới tiếp nhận`), luật C **10/10 CÓ**. Tài khoản `admin` cũng
+> có toggle ở mọi trạng thái. Theo đúng luật A/B/C ở trên thì phần B và C nay **ĐẠT**.
+>
+> **Chưa xoá khỏi danh sách** vì đây là phép đo lẻ chứ không phải một lượt đủ bộ: hai hồ sơ của
+> lượt 11/8 (`84FE608F`, `6386E0B7`) đã trôi khỏi trang 1 nên chưa đo lại, và theo luật 5 của kho
+> chỉ một lượt đủ bộ mới kết luận được "đã fix". Đúng lý do đó — chính lượt đo này lòi ra `L-13`,
+> là **vi phạm luật A** (vai trò VIEWER trong đơn vị đang giữ cũng được cấp toggle).
 
----
-
-### L-02 · Vai trò Sở/ngành thiếu cả 3 quyền ghi trên báo cáo
-
-**Luật:** `R-11` — chỉ MTTQ được **tạo hồ sơ**, nhưng Sở/ngành **vẫn được lập báo cáo**. Hai việc tách bạch.
-
-**Tái hiện:** đăng nhập vai trò `SO_NGANH_UBND_TINH` → mở `/admin/Reports` → thiếu tab
-**"Tự lập báo cáo"**, chỉ còn *Báo cáo đến · Báo cáo đi · Tra cứu báo cáo*.
-
-**Đối chứng — cùng màn, cùng cấp tỉnh:** MTTQ tỉnh, HĐND tỉnh, UBND tỉnh đều có đủ 4 tab.
-Ba tài khoản Sở (Nông nghiệp và Môi trường · Công Thương · Giáo dục và Đào tạo) đều thiếu.
-
-**Nguyên nhân — quét ma trận quyền của cả 11 vai trò:**
-
-| Vai trò | Báo cáo (xem) | Lập / sinh | Gửi | Thu hồi |
-|---|---|---|---|---|
-| MTTQ · HĐND · UBND (tỉnh và xã/phường) | ✓ | ✓ | ✓ | ✓ |
-| ADMIN_SUPER · admin | ✓ | ✓ | ✓ | ✓ |
-| **SO_NGANH_UBND_TINH** | ✓ | **thiếu** | **thiếu** | **thiếu** |
-| VIEWER_TINH · VIEWER_DON_VI | ✓ | thiếu | thiếu | thiếu *(đúng — vai trò chỉ xem)* |
-
-**Chỉ đúng một vai trò nghiệp vụ bị.** Và **thiếu cả 3** quyền chứ không phải 1 như ghi nhận ban đầu —
-Sở/ngành không lập, không gửi, cũng không thu hồi được báo cáo nào.
-
-**Không liên quan tới hồ sơ:** Sở/ngành **vẫn xem được hồ sơ kiến nghị** giao cho mình bình thường
-(`PQ-03.5`). Hai chuyện tách bạch.
-
-**Case:** `PQ-01.7`
+**Case:** `PQ-06.10` — kỳ vọng trong `script/cases/pq-06.js` đang cài đúng luật A/B/C này,
+**không cần sửa**.
 
 ---
 
@@ -114,6 +152,43 @@ Tick quyền *Công khai hồ sơ* thì **vô tác dụng** — xem `L-12`.
 ---
 
 ## B. Mức TRUNG BÌNH
+
+### L-14 · MTTQ cấp xã chỉ tạo được hồ sơ cho đúng địa bàn của chính mình
+
+**Luật:** `R-14` (chốt 2026-08-12) — đơn vị tạo **không** bị giới hạn bởi cấp lẫn địa bàn: MTTQ tỉnh
+tạo được hồ sơ cấp xã và ngược lại, và **MTTQ xã này tạo được hồ sơ cho xã/phường khác**.
+
+**Đo 2026-08-12 07:07 — đọc hai ô select của `/admin/Petitions/CreateManual`:**
+
+| Tài khoản | `Input.HandlingLevel` | `Input.AreaWardId` |
+|---|---|---|
+| `admin` | `TINH` · `XA` | **56** xã/phường |
+| `QA-AT-mttq-tinh` | `TINH` · `XA` | **56** xã/phường |
+| `QA-AT-mttq-phuong-thuc-phan` | `TINH` · `XA` | **1** — chỉ *Phường Thục Phán* |
+| `QA-AT-mttq-xa-a` | `TINH` · `XA` | **1** — chỉ *Xã Đình Phong* |
+| `QA-AT-hdnd-tinh` | *không vào được form* | — *(đúng `R-11`)* |
+
+**Phần ĐẠT:** ô **cấp** đúng cả hai chiều — tài khoản xã chọn được `TINH`, tài khoản tỉnh chọn được
+`XA`. Không có vi phạm ở đây.
+
+**Phần SAI:** ô **địa bàn** của tài khoản cấp xã chỉ có **đúng một** lựa chọn là xã của chính nó ⇒
+không tạo chéo cho xã khác được, trái `R-14`.
+
+**Đã loại trừ khả năng đo nhầm:** thẻ `<select name="Input.AreaWardId">` được **server render sẵn**
+đủ option — 56 với tài khoản tỉnh, 1 với tài khoản xã, trên **cùng một trang**. Trong HTML không có
+URL nào nạp địa bàn động, nên đây **không** phải danh sách do JS lọc lại theo cấp. Tài khoản tỉnh
+chính là **đối chứng**: cùng ô đó chứa được 56 option.
+
+**Mức Trung bình, không phải Cao** — vì có đường vòng: nhờ MTTQ tỉnh tạo hộ. Nếu nghiệp vụ thực tế
+cần xã tạo chéo thường xuyên thì nâng lên Cao.
+
+**Chưa chứng minh được ở mức ghi:** đây là đo **form**, theo luật chấm số 5 (`nghiep-vu.md` §4)
+*thấy nút ≠ bấm được*. Chưa thử POST thẳng một `AreaWardId` của xã khác để xem backend có chặn
+không — thao tác ghi trên UAT có dữ liệu công dân thật, phải chạy có kiểm soát.
+
+**Case:** chưa có. `PQ-01.6` chỉ chấm *ai* được tạo, không chấm *tạo được cho cấp/địa bàn nào*.
+
+---
 
 ### L-11 · "Tiếp nhận" (`StartAssignment`) trả `200` nhưng trạng thái không đổi
 
@@ -248,6 +323,7 @@ Không rò rỉ hồ sơ, chỉ lộ cơ cấu tổ chức. **Case:** `PQ-03.2`
 | Menu khớp quyền truy cập | (`PQ-05.12`) |
 | Mọi vai trò nghiệp vụ cùng bộ màn | (`PQ-05.11`) |
 | Chỉ MTTQ tạo được hồ sơ | HĐND · UBND · Sở/ngành đều bị chặn (`PQ-01.6`) |
+| **Sở/ngành lập được báo cáo** — đã fix, verify 2026-08-12 | 3/3 tài khoản Sở có đủ 4 tab; ma trận `SO_NGANH_UBND_TINH` tick đủ *Lập/sinh · Gửi · Thu hồi*, khớp đối chứng `MTTQ_TINH` (`PQ-01.7`) |
 | Cùng vai trò, khác đơn vị → hồ sơ không giao nhau | (`PQ-03.1`) |
 | Sở/ngành xem được hồ sơ giao cho mình | (`PQ-03.5`) |
 | "Theo dõi" chỉ gom hồ sơ đã từng xử lý | 8/8 hồ sơ đều có mốc của đơn vị (`INT-03.3`) |
