@@ -6,7 +6,6 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright-core');
 
 const BASE = process.env.LUMINA_BASE_URL || 'https://lumina-qctech.ddns.net';
 
@@ -34,13 +33,18 @@ function parseAccount(filePath) {
   return acc;
 }
 
+const INCLUDE_OCR = process.argv.includes('--ocr');
+
+function isOcr(name) {
+  return /QA-AUTOTEST-OCR/i.test(String(name || ''));
+}
+
 function isQa(name) {
   const n = String(name || '');
-  // KHÔNG đụng bộ OCR giữ lại để check manual
-  if (/^QA-AUTOTEST-OCR-KEEP-/i.test(n)) return false;
-  if (/^QA-AUTOTEST-OCR-auto-/i.test(n)) return false;
-  if (/^Trợ lý AI QA-AUTOTEST-OCR-auto-/i.test(n)) return false;
-  if (/^Trợ lý AI QA-AUTOTEST-OCR-KEEP-/i.test(n)) return false;
+  if (INCLUDE_OCR) return isOcr(n);
+  // KHÔNG đụng bộ OCR giữ lại để check manual — trừ khi --ocr
+  if (/QA-AUTOTEST-OCR-KEEP-/i.test(n)) return false;
+  if (/QA-AUTOTEST-OCR-auto-/i.test(n)) return false;
   return /^(QA-AUTOTEST|QA-SCRIPT|QA-Test\b|Trợ lý AI QA-AUTOTEST)/i.test(n);
 }
 
@@ -79,69 +83,142 @@ async function hardDeleteDatasets(req, headers, ids) {
   return { success };
 }
 
+function loadAccount() {
+  const file = path.join(__dirname, 'account.md');
+  if (fs.existsSync(file)) return parseAccount(file);
+  // fallback: fixtures Playwright (không commit secret mới)
+  return {
+    user: {
+      email: process.env.LUMINA_USER_EMAIL || 'user_A@example.test',
+      password: process.env.LUMINA_USER_PASSWORD || '123456',
+    },
+    admin: {},
+  };
+}
+
+async function loadPw() {
+  try {
+    return require('playwright-core');
+  } catch { /* */ }
+  try {
+    return require(path.join(__dirname, '..', 'playwright-tests', 'node_modules', 'playwright-core'));
+  } catch { /* */ }
+  return require(path.join(__dirname, '..', '..', '..', 'MTTQ', 'qa', 'playwright-pub', 'node_modules', 'playwright'));
+}
+
 (async () => {
-  const acc = parseAccount(path.join(__dirname, 'account.md'));
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const acc = loadAccount();
+  if (!acc.user?.email || !acc.user?.password) {
+    console.error('Thiếu tài khoản Lumina (account.md hoặc LUMINA_USER_PASSWORD)');
+    process.exit(1);
+  }
+  const { chromium: cr } = await loadPw();
+  const browser = await cr.launch({
+    channel: 'chrome',
+    headless: process.env.LUMINA_HEADED === '1' ? false : true,
+  }).catch(() => cr.launch({
+    executablePath: process.env.PLAYWRIGHT_CHROME || undefined,
+    headless: true,
+  }));
   const ctx = await browser.newContext({ ignoreHTTPSErrors: true });
   const page = await ctx.newPage();
+  // Ưu tiên API login (ổn định hơn form)
+  let token = null;
+  const apiLogin = await ctx.request.post(`${BASE}/api/v1/auth/login`, {
+    data: { email: acc.user.email, password: acc.user.password },
+  });
+  const apiBody = await apiLogin.json().catch(() => ({}));
+  token =
+    apiLogin.headers()['authorization']
+    || apiBody?.data?.access_token
+    || apiBody?.data?.token
+    || apiBody?.access_token
+    || apiBody?.token
+    || null;
+  console.log('API login HTTP', apiLogin.status(), 'code=', apiBody?.code, 'msg=', (apiBody?.message || apiBody?.msg || '').slice(0, 80));
+
   await page.goto(`${BASE}/login-next`, { waitUntil: 'domcontentloaded' });
-  await page.locator('input[type="email"], input[type="text"], input:not([type])').first().fill(acc.user.email);
-  await page.locator('input[type="password"]').first().fill(acc.user.password);
-  const btn = page.getByRole('button', { name: /đăng nhập|login/i });
+  const emailBox = page.getByTestId('auth-email').or(page.locator('input[type="email"], input[type="text"]').first());
+  const passBox = page.getByTestId('auth-password').or(page.locator('input[type="password"]').first());
+  await passBox.waitFor({ state: 'visible', timeout: 15000 });
+  await emailBox.fill(acc.user.email);
+  await passBox.fill(acc.user.password);
+  const btn = page.getByTestId('auth-submit').or(page.getByRole('button', { name: /đăng nhập|login/i }));
   if ((await btn.count()) > 0) await btn.first().click();
   else await page.locator('button[type="submit"]').first().click();
-  await page.waitForTimeout(2000);
-  const token = await page.evaluate(() => localStorage.getItem('Authorization') || localStorage.getItem('token'));
+  await page.waitForTimeout(3000);
+  if (!token) {
+    token = await page.evaluate(() => localStorage.getItem('Authorization') || localStorage.getItem('token'));
+  } else {
+    await page.evaluate((t) => {
+      localStorage.setItem('Authorization', t);
+    }, token);
+  }
   const headers = authHeaders(token);
   const req = ctx.request;
 
+  if (!token) {
+    console.error('Login fail — không lấy được Authorization. URL=', page.url());
+    await browser.close();
+    process.exit(2);
+  }
+  console.log('Login OK', acc.user.email);
+
+  async function listChatsAll() {
+    const all = [];
+    for (let pageNo = 1; pageNo <= 20; pageNo++) {
+      const r = await req.get(`${BASE}/api/v1/chats?page=${pageNo}&page_size=100`, { headers });
+      const b = await r.json().catch(() => ({}));
+      const list = Array.isArray(b?.data)
+        ? b.data
+        : Array.isArray(b?.data?.chats)
+          ? b.data.chats
+          : [];
+      all.push(...list);
+      if (list.length < 100) break;
+    }
+    return all;
+  }
+
   const before = await listDatasets(req, headers);
   const qa = before.filter((d) => isQa(d.name));
-  console.log(`BEFORE total=${before.length} QA=${qa.length}`);
+  const chatsBefore = await listChatsAll();
+  const qaChats = chatsBefore.filter((c) => isQa(c.name));
+  console.log(`BEFORE datasets=${before.length} match=${qa.length} · chats=${chatsBefore.length} match=${qaChats.length} · mode=${INCLUDE_OCR ? 'OCR-only' : 'QA trừ OCR-KEEP'}`);
+  qa.forEach((d) => console.log('  DS', d.name, d.id));
+  qaChats.forEach((c) => console.log('  CHAT', c.name, c.id));
+
+  for (const c of qaChats) {
+    const r = await req.delete(`${BASE}/api/v1/chats/${c.id}`, { headers });
+    const body = await r.json().catch(() => ({}));
+    console.log('DEL chat', r.status(), c.name, JSON.stringify(body).slice(0, 120));
+  }
   await hardDeleteDatasets(
     req,
     headers,
     qa.map((d) => d.id)
   );
 
-  // chats / assistants
-  const chatsRes = await req.get(`${BASE}/api/v1/chats?page=1&page_size=100`, { headers });
-  const chatsBody = await chatsRes.json().catch(() => ({}));
-  const chats = Array.isArray(chatsBody?.data) ? chatsBody.data : [];
-  const qaChats = chats.filter((c) => isQa(c.name));
-  console.log(`Chats QA=${qaChats.length}`);
-  for (const c of qaChats) {
-    const r = await req.delete(`${BASE}/api/v1/chats/${c.id}`, { headers });
-    console.log('DEL chat', r.status(), c.name);
-  }
-  // more pages if needed
-  for (let pageNo = 2; pageNo <= 10; pageNo++) {
-    const r = await req.get(`${BASE}/api/v1/chats?page=${pageNo}&page_size=100`, { headers });
-    const b = await r.json().catch(() => ({}));
-    const list = Array.isArray(b?.data) ? b.data : [];
-    if (!list.length) break;
-    for (const c of list.filter((x) => isQa(x.name))) {
-      const d = await req.delete(`${BASE}/api/v1/chats/${c.id}`, { headers });
-      console.log('DEL chat', d.status(), c.name);
-    }
-    if (list.length < 100) break;
-  }
-
   const after = await listDatasets(req, headers);
   const left = after.filter((d) => isQa(d.name));
-  console.log(`AFTER total=${after.length} QA left=${left.length}`);
-  left.forEach((d) => console.log(' LEFT', d.name));
+  const chatsAfter = await listChatsAll();
+  const leftChats = chatsAfter.filter((c) => isQa(c.name));
+  console.log(`AFTER datasets=${after.length} left=${left.length} · chats left=${leftChats.length}`);
+  left.forEach((d) => console.log(' LEFT DS', d.name));
+  leftChats.forEach((c) => console.log(' LEFT CHAT', c.name));
 
   const out = {
     deletedDatasetCount: qa.length,
+    deletedChatCount: qaChats.length,
     leftover: left.map((d) => ({ id: d.id, name: d.name })),
+    leftoverChats: leftChats.map((c) => ({ id: c.id, name: c.name })),
   };
   const outPath = path.resolve(__dirname, '..', '..', 'results', 'full-suite', '_adhoc-fixtures', `cleanup-hard-${Date.now()}.json`);
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
   console.log('wrote', outPath);
   await browser.close();
-  process.exit(left.length ? 1 : 0);
+  process.exit(left.length || leftChats.length ? 1 : 0);
 })().catch((e) => {
   console.error(e);
   process.exit(2);

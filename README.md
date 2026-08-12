@@ -144,7 +144,7 @@ nguyên nhân để sửa, không cần 4 vé vá chỗ.
 | Thành phần | Nội dung |
 |---|---|
 | Tóm tắt 1 trang | phạm vi đã test, số case PASS/FAIL/BLOCKED, mức độ rủi ro còn lại |
-| Danh sách lỗi | ID · mức độ · module · mô tả · bằng chứng · trạng thái |
+| Danh sách lỗi | ID · mức độ · module · mô tả · bằng chứng · trạng thái · link ADO (nếu đã `/log-bug`) |
 | Sổ câu hỏi còn mở | câu nào chưa được trả lời, đang chặn bao nhiêu case |
 | Phạm vi **không** test | và lý do (ngoài phạm vi / thiếu môi trường / hoãn vì rủi ro tải) |
 | Known-issue được chấp nhận | khách đã đồng ý bỏ qua, có ghi nhận |
@@ -161,14 +161,13 @@ Sau khi dev sửa: chạy lại đúng nhóm case liên quan (`/run-tc <project>
 
 | Skill | Khi nào | Đầu ra |
 |---|---|---|
-| `gen-tc-manual` | có spec, chưa có test case | blueprint ASCII → `.xlsx` TC tiếng Việt + charter exploratory + sổ câu hỏi |
-| `review-tc-manual` | `gen-tc-manual` tự gọi, hoặc review lại bộ TC cũ | báo cáo Critical/Major/Minor đánh số `#n` + đối chiếu blueprint — **không sửa file** |
+| `gen-tc-manual` | có spec, chưa có test case (gồm agent Jordan review) | blueprint ASCII → `.xlsx` TC tiếng Việt + charter exploratory + sổ câu hỏi |
 | `ui-checklist` | spec có UI control (input/dropdown/checkbox…) | danh sách behavior spec chưa định nghĩa |
-| `gen-tc-auto` | có manual TC, muốn sinh automation | `auto-testcase.json` → `.spec.ts` |
-| `review-tc-auto` | `gen-tc-auto` tự gọi, hoặc review lại bộ auto cũ | báo cáo Critical/Major/Minor đánh số `#n`, flaky risk, coverage — **không sửa file** |
+| `gen-tc-auto` | có manual TC, muốn sinh automation (gồm agent Riley review) | `auto-testcase.json` |
 | `run-tc` | **chạy test trên hệ thống thật** | result JSON + `BATCH-REPORT.md` + `QUESTIONS.md` + bằng chứng |
+| `log-bug` | sau batch test, log Bug lên Azure DevOps (cổng QA) | work item ADO + cập nhật `BUG-LIST.md` |
 
-`run-tc` là đường chính. Các file `prompts/PROMPT-*.md` là thế hệ trước, viết tay cho từng dự án — giữ để
+`run-tc` là đường chính. Sau batch FAIL đã xác minh → `/log-bug` (không auto tạo ticket). Các file `prompts/PROMPT-*.md` là thế hệ trước, viết tay cho từng dự án — giữ để
 tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
 
 **Load test là đường riêng, không đi qua `run-tc`.** Bốn skill trên đo tính đúng-sai của chức năng;
@@ -223,11 +222,11 @@ Gõ trong khung chat của Cursor (Agent mode), kèm tham số sau tên lệnh:
 
 ```
 /gen-tc-manual     OTD/04-disclosure-v2.md
-/review-tc-manual  output/testcase_disclosure_20260810.xlsx
 /ui-checklist      docs/payment-flow.md
 /gen-tc-auto       one-time-tournament
-/review-tc-auto    one-time-tournament
 /run-tc            Portal --lane api,security
+/log-bug           MTTQ --source=engine --path=MTTQ/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
+                   ↑ gợi ý: <Portal|Lumina|MTTQ> [--source=...] [--path=...] [--testId=...]
 ```
 
 Cursor đọc file lệnh tương ứng trong `.cursor/commands/`, file đó bảo nó mở
@@ -288,8 +287,8 @@ Chỉ đụng vào `.cursor/commands/` khi **thêm skill mới** (tạo file m�
 Gốc kho chỉ chứa thứ **dùng chung**. Mọi thứ còn lại nằm trong thư mục của dự án sở hữu nó.
 
 ```
-.claude/skills/        quy trình — gen-tc-manual (+ references/techniques.md, tc-format.md),
-                       review-tc-manual, ui-checklist, gen-tc-auto, review-tc-auto, run-tc
+.claude/skills/        quy trình — gen-tc-manual (+ references/), ui-checklist,
+                       gen-tc-auto, run-tc, log-bug
                        ← NGUỒN SỰ THẬT DUY NHẤT, sửa quy trình là sửa ở đây
 .claude/agents/        agent phụ (debugger, generator, refactorer, reviewer)
 .cursor/commands/      file mỏng trỏ về .claude/skills/ — để gõ /lệnh trong Cursor

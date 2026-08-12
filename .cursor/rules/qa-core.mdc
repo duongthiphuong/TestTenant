@@ -21,6 +21,15 @@ Nhiều dự án thuộc cơ quan nhà nước — **truy vết và bằng chứ
 5. **Cổng chờ người là cổng cứng.** Blueprint chưa duyệt thì không gen. Danh sách review chưa
    được chọn thì không sửa. Không tự đi qua.
 6. **Chỉ sửa đúng mục người dùng gọi tên.** Không sửa kèm mục khác.
+7. **Chạy test phải quan sát UI, không chỉ đọc step.** Step trong file TC là danh sách kiểm tối thiểu —
+   khi thực thi (đặc biệt headed/browser) phải nhìn màn hình thật: popup confirm, dropdown chưa
+   đóng, nút bị ẩn sau overlay, toast lỗi, field bắt buộc trên modal. Thấy control liên quan luồng
+   (vd «Xem phụ lục chi tiết», «Xem danh sách đơn vị đã gửi», chọn nhiều đơn vị nhận) thì phải
+   thao tác hoặc ghi TC đề xuất — không bỏ vì “step không ghi”.
+8. **Batch tạo data test xong phải dọn.** Prefix `QA-AUTOTEST` phải được dọn trước khi báo xong
+   (tick cờ «đã xóa/thu hồi» + Lọc nếu UI có). Chỉ bỏ qua khi user nói SKIP_CLEANUP trong lượt đó.
+9. **Mỗi lần chạy = một bài học.** UI mới nhìn thấy → ghi LESSONS / TC đề xuất vào CASE-LIST,
+   không để chỉ trong chat.
 
 ## Ngôn ngữ
 
@@ -39,10 +48,8 @@ Test case, báo cáo, câu hỏi: **tiếng Việt UTF-8 có dấu**, không ngo
 | Việc | Đọc file này rồi làm theo |
 |---|---|
 | sinh test case manual từ spec | `.claude/skills/gen-tc-manual/SKILL.md` |
-| review test case manual | `.claude/skills/review-tc-manual/SKILL.md` |
 | soi spec xem UI control thiếu behavior gì | `.claude/skills/ui-checklist/SKILL.md` |
 | sinh automation TC từ manual TC | `.claude/skills/gen-tc-auto/SKILL.md` |
-| review automation TC | `.claude/skills/review-tc-auto/SKILL.md` |
 | chạy test trên hệ thống thật | `.claude/skills/run-tc/SKILL.md` |
 
 Đọc **nguyên file** rồi làm theo **từng phase**, không làm tắt, không bỏ cổng chờ người.

@@ -75,7 +75,7 @@ Không script nào đụng dữ liệu ngoài hai tiền tố đó.
 | Tệp | Nội dung |
 |---|---|
 | `../../phanquyen/ket-qua/RESULT-<ngày>.md` | **báo cáo — được commit**: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
-| `results/RESULT-<ts>.json` | dữ liệu thô — `.gitignore` |
+| `results/RESULT-latest.json` | dữ liệu thô — `.gitignore`, ghi đè mỗi lượt |
 | `results/created-petitions.json` | hồ sơ đã tạo — **nguồn để dọn**, đừng xoá tay |
 
 Báo cáo ghi đè sau **mỗi case**, nên crash giữa chừng vẫn còn kết quả đã chạy.

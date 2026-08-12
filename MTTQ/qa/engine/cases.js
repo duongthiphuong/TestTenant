@@ -405,18 +405,86 @@ module.exports = [
     can: ['QA-AT-songanh'],
     async run(ctx) {
       // R-11 chốt 2026-08-11: hai quyền TÁCH BẠCH — Sở/ngành không tạo hồ sơ nhưng vẫn lập
-      // báo cáo. Bản trước gộp làm một nên kết luận sai cả cụm.
+      // báo cáo. Tab do JS dựng → đo bằng Playwright (không tin HTML server).
       const c = await ctx.dangNhap('QA-AT-songanh');
       if (!c) return BLOCKED('không đăng nhập được');
       const r = await c.get('/admin/Reports');
       const kyVong = 'R-11: Sở/ngành vào được màn Báo cáo và có tab "Tự lập báo cáo"';
       if (isDenied(r)) return FAIL(kyVong, 'bị chặn khỏi cả màn Báo cáo', `GET /admin/Reports → ${r.status}`);
-      const t = plain(await r.text());
-      const tabs = ['Báo cáo đến', 'Tự lập báo cáo', 'Báo cáo đi', 'Tra cứu báo cáo'].filter((x) => t.includes(x));
-      return /Tự lập báo cáo/.test(t)
-        ? PASS(kyVong, 'có tab Tự lập báo cáo', `tab thấy được: ${tabs.join(' · ')}`)
-        : FAIL(kyVong, 'KHÔNG có tab "Tự lập báo cáo" — thiếu quyền 45 Lập/sinh báo cáo',
-            `tab thấy được: ${tabs.join(' · ') || '(không tab nào)'}`);
+
+      const tHtml = plain(await r.text());
+      if (/Tự lập báo cáo/.test(tHtml)) {
+        return PASS(kyVong, 'có tab Tự lập báo cáo (HTML server)', 'GET /admin/Reports có chuỗi tab');
+      }
+
+      // Browser: so sánh songanh vs admin trên UI thật
+      let chromium;
+      try {
+        ({ chromium } = require('playwright'));
+      } catch {
+        try {
+          ({ chromium } = require(require('path').join(__dirname, '..', 'playwright-pub', 'node_modules', 'playwright')));
+        } catch {
+          return BLOCKED(
+            `vào được /admin/Reports (HTTP ${r.status}) nhưng tab do JS dựng — cần playwright `
+            + '(cd MTTQ/qa/playwright-pub && npm i && npx playwright install chromium) '
+            + 'hoặc chạy: node probe-reports-tabs.js');
+        }
+      }
+
+      const fs = require('fs');
+      const path = require('path');
+      const BASE_URL = process.env.MTTQ_BASE_URL || 'https://ubmattran-caobang.ddns.net';
+      const QA_PASS = process.env.MTTQ_QA_PASS;
+      const ADMIN_PASS = process.env.MTTQ_ADMIN_PASS;
+      if (!QA_PASS) return BLOCKED('thiếu MTTQ_QA_PASS để đo browser');
+
+      const headed = process.env.MTTQ_HEADED === '1';
+      const evDir = path.join(__dirname, '..', '..', 'phanquyen', 'ket-qua', 'evidence');
+      fs.mkdirSync(evDir, { recursive: true });
+
+      const browser = await chromium.launch({ headless: !headed });
+      const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+      const loginUi = async (user, pass) => {
+        await page.goto(`${BASE_URL}/admin/Account/Login`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.locator('input[name="LoginInput.UserNameOrEmailAddress"], input[type="text"]').first().fill(user);
+        await page.locator('input[name="LoginInput.Password"], input[type="password"]').first().fill(pass);
+        await page.getByRole('button', { name: /đăng nhập|login/i }).first().click();
+        await page.waitForURL(/\/admin\//, { timeout: 30000 }).catch(() => {});
+        await page.waitForTimeout(1000);
+      };
+      const tabsOn = async (label) => {
+        await page.goto(`${BASE_URL}/admin/Reports`, { waitUntil: 'networkidle', timeout: 60000 });
+        await page.waitForTimeout(2000);
+        const body = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+        const shot = path.join(evDir, `PQ-01.7-${label}.png`);
+        await page.screenshot({ path: shot, fullPage: false });
+        const all = ['Báo cáo đến', 'Tự lập báo cáo', 'Báo cáo đi', 'Tra cứu báo cáo'];
+        return { found: all.filter((x) => body.includes(x)), shot, coTuLap: body.includes('Tự lập báo cáo') };
+      };
+
+      try {
+        await loginUi('QA-AT-songanh', QA_PASS);
+        const qa = await tabsOn('songanh');
+        let adminCo = null;
+        if (ADMIN_PASS) {
+          await page.context().clearCookies();
+          await loginUi(process.env.MTTQ_ADMIN_USER || 'admin', ADMIN_PASS);
+          adminCo = await tabsOn('admin');
+        }
+        const bc = `songanh tab: ${qa.found.join(' · ') || '(không)'} · ảnh ${qa.shot}`
+          + (adminCo ? ` · admin tab: ${adminCo.found.join(' · ')} · ảnh ${adminCo.shot}` : '');
+        if (qa.coTuLap) {
+          return PASS(kyVong, 'browser: có tab Tự lập báo cáo', bc);
+        }
+        if (adminCo && adminCo.coTuLap) {
+          return FAIL(kyVong,
+            'browser: Sở/ngành KHÔNG có "Tự lập báo cáo" trong khi admin CÓ đủ 4 tab', bc);
+        }
+        return FAIL(kyVong, 'browser: không thấy tab "Tự lập báo cáo"', bc);
+      } finally {
+        await browser.close();
+      }
     },
   },
 

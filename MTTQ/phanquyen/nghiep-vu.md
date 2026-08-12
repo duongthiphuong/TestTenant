@@ -143,7 +143,7 @@ node run-cases.js                 # toàn bộ, chỉ đọc, an toàn
 node run-cases.js --id=PQ-05      # riêng một nhóm
 ```
 
-Kết quả ghi vào `qa/engine/results/RESULT-<ts>.md`.
+Kết quả ghi vào `qa/engine/results/RESULT-latest.json` (thô) và `phanquyen/ket-qua/RESULT.md` (báo cáo).
 
 ---
 

@@ -1,0 +1,96 @@
+{
+  "bundleVersion": "1.0",
+  "source": "mcp-batch",
+  "sourcePath": "Portal/results/thcs/4-thcsdaidong.langson.edu.vn-20260730-090351.json",
+  "project": "Portal",
+  "projectKey": "Portal",
+  "env": "prod",
+  "testId": "01_public_menu_crawl",
+  "testName": "Crawl menu công khai",
+  "testFile": null,
+  "testTitle": "Portal smoke — https://thcsdaidong.langson.edu.vn/",
+  "status": "FAIL",
+  "url": "https://thcsdaidong.langson.edu.vn/",
+  "browser": null,
+  "os": null,
+  "timestamp": "2026-07-30T09:03:51Z",
+  "errorMessage": "72 link check hết. 9 link HTTP 404, 0 lỗi 500, 63 PASS.",
+  "stackTrace": null,
+  "expected": "Smoke Portal pass toàn bộ step (THCS).",
+  "actual": "01_public_menu_crawl: 72 link check hết. 9 link HTTP 404, 0 lỗi 500, 63 PASS.",
+  "evidence": {
+    "screenshot": null,
+    "trace": null,
+    "video": null,
+    "networkTrace": null,
+    "domSnippet": "{\"failedSteps\":[\"01_public_menu_crawl\"],\"steps\":[{\"id\":\"01_public_menu_crawl\",\"name\":\"Crawl menu công khai\",\"status\":\"FAIL\",\"message\":\"72 link check hết. 9 link HTTP 404, 0 lỗi 500, 63 PASS.\"}]}",
+    "httpStatus": null
+  },
+  "run": {
+    "runId": "4-thcsdaidong.langson.edu.vn-20260730-090351",
+    "gitBranch": null,
+    "gitSha": null,
+    "tier": null
+  },
+  "blockedCause": null,
+  "raw": {
+    "stt": 4,
+    "baseUrl": "https://thcsdaidong.langson.edu.vn/",
+    "etestUrl": "https://thcsdaidong-etest.langson.edu.vn/admin/exams",
+    "username": "quantri",
+    "expectedTheme": "THCS",
+    "detectedTheme": "thcs",
+    "themeMatch": true,
+    "status": "FAIL",
+    "failedSteps": [
+      "01_public_menu_crawl"
+    ],
+    "steps": [
+      {
+        "id": "01_public_menu_crawl",
+        "name": "Crawl menu công khai",
+        "status": "FAIL",
+        "message": "72 link check hết. 9 link HTTP 404, 0 lỗi 500, 63 PASS."
+      },
+      {
+        "id": "02_login",
+        "name": "Login SSO",
+        "status": "PASS"
+      },
+      {
+        "id": "03_admin_menu",
+        "name": "Menu admin + Ngân hàng câu hỏi",
+        "status": "PASS",
+        "missingMenuItems": [],
+        "forbiddenItemsFound": [],
+        "nganHangCauHoiAccess": "PASS"
+      },
+      {
+        "id": "04_admin_tintuc_create",
+        "name": "Admin TinTuc Create",
+        "status": "PASS",
+        "message": "HTTP 200, title 'Thêm tin tức'"
+      },
+      {
+        "id": "05_user_menu_check",
+        "name": "Đổi mật khẩu",
+        "status": "PASS"
+      },
+      {
+        "id": "06_theme",
+        "name": "Xác định theme",
+        "status": "PASS"
+      },
+      {
+        "id": "07_etest_exams",
+        "name": "Etest exams",
+        "status": "PASS"
+      }
+    ],
+    "notes": [
+      "Title đúng: 'Trường THCS Đại Đồng'."
+    ]
+  },
+  "evidenceStrength": "strong",
+  "evidenceMissing": []
+}

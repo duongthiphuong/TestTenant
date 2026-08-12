@@ -15,6 +15,10 @@ Bốn chỗ không được bỏ qua:
 - **Phân tầng chi phí.** T1 `fetch` → T2 `node` + Playwright → T3 agent. Luôn hạ tầng thấp nhất
   có thể. Check chỉ hỏi "trang này có tồn tại không" thì không được mở browser.
 - **PASS phải có bằng chứng.** Không artifact → `BLOCKED`, không phải PASS.
+- **Phase 6.9 — dọn data test.** Batch đã tạo `QA-AUTOTEST` → phải chạy sweeper/cleanup trước khi
+  báo xong (trừ SKIP_CLEANUP). UI có cờ đã xóa/thu hồi → tick + Lọc rồi mới kết luận sạch.
+- **UI > step giấy + bài học.** Thấy nút/modal liên quan luồng thì click/điền theo màn; sau batch
+  ghi TC đề xuất từ control mới nhìn thấy.
 
 Lane `security` chỉ chạy khi đủ **cả ba**: `security.allowed: true` · `env` không phải `prod` ·
 người dùng gọi tên lane này trong **chính lượt yêu cầu hiện tại**. Thiếu một là không chạy.

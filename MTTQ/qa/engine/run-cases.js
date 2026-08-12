@@ -9,7 +9,7 @@
 //
 // Đầu ra (ghi đè sau MỖI case — crash giữa chừng vẫn còn kết quả đã chạy):
 //   MTTQ/phanquyen/ket-qua/RESULT.md   BÁO CÁO — được commit, ghi đè mỗi lượt
-//   qa/engine/results/RESULT-<ts>.json         dữ liệu thô — .gitignore
+//   qa/engine/results/RESULT-latest.json       dữ liệu thô — .gitignore, ghi đè mỗi lượt
 
 const fs = require('fs');
 const path = require('path');
@@ -28,18 +28,15 @@ if (!ADMIN_PASS || !QA_PASS) { console.error('Cần cả MTTQ_ADMIN_PASS và MTT
 const plain = (h) => decodeEntities(String(h || '')
   .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
 
-const stamp = new Date().toISOString().replace(/[-:T]/g, '').replace(/^(\d{8})(\d{6}).*$/, '$1-$2');
-
 // Hai đích khác nhau, cố ý:
-//   .json → qa/engine/results/   dữ liệu thô, .gitignore, chỉ để soi khi cần
-//   .md   → MTTQ/phanquyen/ket-qua/  BÁO CÁO, ĐƯỢC COMMIT
-// Báo cáo một lượt chạy là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại
-// ra kết quả khác, không tái tạo được. Để nó trong .gitignore là mất dấu vết đợt test.
+//   .json → qa/engine/results/RESULT-latest.json  dữ liệu thô, .gitignore, ghi đè mỗi lượt
+//   .md   → MTTQ/phanquyen/ket-qua/RESULT.md      BÁO CÁO, ĐƯỢC COMMIT
+// Báo cáo .md là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại ra kết quả khác,
+// không tái tạo được. Để .md trong .gitignore là mất dấu vết đợt test (xem git log).
+// JSON thô chỉ để soi khi cần — một file latest, không đẻ RESULT-<ts>.json mỗi lần chạy.
 const OUT = path.join(__dirname, 'results');
 const OUT_BAOCAO = path.join(__dirname, '..', '..', 'phanquyen', 'ket-qua');
-const OUT_JSON = path.join(OUT, `RESULT-${stamp}.json`);
-// MỘT file duy nhất, ghi đè mỗi lượt chạy — đính ngày vào tên thì mỗi ngày đẻ một file,
-// vài tuần sau không ai biết file nào là hiện trạng. Muốn tra lịch sử thì xem git log.
+const OUT_JSON = path.join(OUT, 'RESULT-latest.json');
 const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
 
 (async () => {

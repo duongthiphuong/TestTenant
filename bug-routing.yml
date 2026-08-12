@@ -1,0 +1,46 @@
+# bug-routing.yml — ánh xạ dự án trong repo → Azure DevOps project
+#
+# Org: bpn25106 (https://dev.azure.com/bpn25106)
+#
+# | Repo    | ADO project | Ghi chú |
+# |---------|-------------|---------|
+# | Portal  | Portal      | https://dev.azure.com/bpn25106/Portal |
+# | Lumina  | Lumina      | https://dev.azure.com/bpn25106/Lumina |
+# | MTTQ    | Portal      | log chung board Portal (theo quy ước team) |
+#
+# PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
+#
+# Lịch sprint ADO: ado-sprints.yml (log-bug chọn Iteration theo ngày log)
+
+org: bpn25106
+
+routes:
+  Portal:
+    repoRoot: Portal
+    adoProject: Portal
+    adoTeam: Portal Team
+    workItemType: Issue
+    bugListFile: Portal/results/BUG-LIST.md
+    aliases:
+      - etp-langson
+      - etp
+
+  Lumina:
+    repoRoot: Lumina
+    adoProject: Lumina
+    workItemType: Issue
+    bugListFile: Lumina/results/BUG-LIST.md
+    aliases:
+      - lumina
+
+  MTTQ:
+    repoRoot: MTTQ
+    adoProject: Portal
+    adoTeam: Portal Team
+    workItemType: Issue
+    bugListFile: MTTQ/phanquyen/ket-qua/BUG-LIST.md
+    aliases:
+      - mttq
+      - mttq-caobang
+
+fallback: PROJECT_UNKNOWN

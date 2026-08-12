@@ -3,6 +3,10 @@
     "playwright": {
       "command": "npx",
       "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "azure-devops-log-bug": {
+      "command": "node",
+      "args": [".claude/skills/log-bug/mcp/ado-bridge.mjs"]
     }
   }
 }

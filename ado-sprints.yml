@@ -1,0 +1,29 @@
+# ado-sprints.yml — lịch Iteration (sprint) Azure DevOps
+#
+# Dùng khi log-bug: chọn System.IterationPath theo **ngày log bug**
+# (mặc định hôm nay; hoặc bundle.timestamp nếu có).
+#
+# Cập nhật khi team mở sprint mới. path phải khớp ADO (Project\Iteration\...).
+# timezone: Asia/Ho_Chi_Minh
+
+timezone: Asia/Ho_Chi_Minh
+
+projects:
+  Portal:
+    iterations:
+      - path: Portal\Sprint 33-2026 form 10-8 to 14-8
+        start: 2026-08-10
+        end: 2026-08-14
+
+  Lumina:
+    iterations:
+      - path: Lumina\Sprint 2026-08-01
+        start: 2026-08-01
+        end: 2026-08-14
+      - path: Lumina\Sprint 2026-08-15
+        start: 2026-08-15
+        end: 2026-08-28
+
+# MTTQ log vào ADO project Portal — dùng chung lịch Portal trừ khi ghi đè:
+# MTTQ:
+#   inheritFrom: Portal

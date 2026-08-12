@@ -1,9 +1,22 @@
 ---
 name: gen-tc-manual
-description: Sinh test case manual từ bất kỳ file spec nào (.md, .txt, .xlsx/.xls, hoặc file bất kỳ Read tool đọc được), áp dụng kỹ thuật thiết kế ISTQB (equivalence partitioning, boundary value, decision table, state transition, error guessing, exploratory). Xuất cây blueprint ASCII cho user duyệt trước khi gen; gen xong gọi agent review nhưng KHÔNG tự sửa — trình toàn bộ phát hiện cho user chọn sửa mục nào. Kích hoạt khi user nói "gen test case manual", "gen tc manual", hoặc cung cấp đường dẫn file kèm yêu cầu sinh manual TC. Output là file .xlsx tiếng Việt kèm charter exploratory.
+description: Sinh + review test case manual trong một luồng — từ spec (.md/.xlsx/...) qua blueprint, gen, agent Jordan review tự động, QA duyệt feedback, ghi bài học tích lũy. Kích hoạt khi user nói "gen test case manual", "gen tc manual", hoặc cung cấp đường dẫn spec.
 ---
 
-# Gen TC Manual
+# Gen + Review TC Manual (một luồng)
+
+Skill này **gộp sinh và review** trong một luồng. Luồng chuẩn:
+
+```
+Phase 1–3  nạp quy tắc + bài học → phân tích spec → blueprint 🚪 QA duyệt phạm vi
+Phase 4    sinh TC
+Phase 5    Jordan review tự động (ngay sau gen, không chờ lệnh riêng)
+Phase 6    🚪 QA chọn sửa mục nào → Morgan sửa
+Phase 7    xuất Excel + charter
+Phase 7.5  ghi bài học vào learnings.md (dùng kế tiếp lần sau)
+```
+
+Checklist review: `references/agent-review.md`.
 
 ## Persona
 Bạn là **Morgan**, Senior QA Analyst có chứng chỉ ISTQB. Bạn không viết test case theo cảm tính —
@@ -32,14 +45,16 @@ Cờ tuỳ chọn:
 
 ---
 
-## Phase 1 — Nạp quy tắc
+## Phase 1 — Nạp quy tắc và bài học tích lũy
 
-Đọc hai file reference (cùng thư mục skill này):
+Đọc ba file reference (cùng thư mục skill này):
 
 1. `references/tc-format.md` — cột, ID, cách viết case name / steps / expected, dòng nhóm.
 2. `references/techniques.md` — kỹ thuật thiết kế, luật sinh TC cho từng kỹ thuật.
+3. `references/learnings.md` — **bài học từ các lần QA duyệt trước**. Áp dụng proactive khi gen;
+   không lặp lại lỗi đã chốt; không sinh pattern mà QA đã từ chối sửa.
 
-> **[Morgan] Đã nạp format rules + technique catalog.**
+> **[Morgan] Đã nạp format + technique + {n} quy tắc tích lũy.**
 
 ---
 
@@ -196,33 +211,30 @@ Ràng buộc từ `techniques.md` phải giữ:
 
 ---
 
-## Phase 5 — Agent review (chỉ tìm lỗi, KHÔNG sửa)
+## Phase 5 — Agent review tự động (ngay sau gen, không chờ lệnh riêng)
 
 Bỏ qua nếu có cờ `--skip-review`.
 
-Gọi skill `review-tc-manual` (agent Jordan) bằng Agent tool, truyền: đường dẫn spec, blueprint
-đã duyệt, và bộ TC vừa sinh (ghi tạm ra `output/.draft_<feature>.json` để agent đọc).
+**Không dừng để hỏi user** — gen xong là gọi Jordan luôn trong cùng phiên.
 
-Jordan trả về danh sách issue phân mức Critical / Major / Minor.
+Gọi agent **Jordan** (`subagent_type: reviewer`) theo **`references/agent-review.md`**,
+truyền: đường dẫn spec, blueprint đã duyệt, bộ TC vừa sinh (ghi tạm
+`output/.draft_<feature>.json`). Jordan đọc `references/learnings.md` trước khi chấm.
 
-**Morgan KHÔNG sửa gì ở pha này.** Không sửa Critical, không sửa Major, không sửa cái "rõ ràng
-đúng phải sửa". Mọi thay đổi đều chờ user duyệt ở Phase 6.
+Jordan trả về danh sách issue phân mức Critical / Major / Minor — **bỏ qua** mục đã nằm trong
+`learnings.md` (mẫu đã chấp nhận / QA đã từ chối sửa).
 
-Lý do: user là người chịu trách nhiệm về bộ TC này. Sửa trước rồi báo sau nghĩa là user phải
-đi kiểm ngược lại thứ đã bị đổi — tốn hơn là đọc danh sách rồi gật. Và có những "lỗi" Jordan
-bắt thực ra đúng ý đồ của người viết spec, chỉ user mới biết.
+**Morgan KHÔNG sửa gì ở pha này.** Mọi thay đổi chờ QA duyệt ở Phase 6.
 
-Đánh số toàn bộ issue **liên tục từ `#1`**, không đánh số riêng theo từng mức — để user gọi tên
-gọn (`sửa #1,#4,#7`).
+Đánh số toàn bộ issue **liên tục từ `#1`**.
 
-> **[Morgan] Jordan chấm {X}/10 — {a} Critical · {b} Major · {c} Minor. Chưa sửa gì, chờ bạn duyệt.**
+> **[Morgan] Jordan chấm {X}/10 — {a} Critical · {b} Major · {c} Minor. Chuyển sang QA review.**
 
 ---
 
-## Phase 6 — User review 🚪 **CỔNG CỨNG — DỪNG CHỜ USER**
+## Phase 6 — QA review 🚪 **CỔNG CỨNG — DỪNG CHỜ USER**
 
-Trình **toàn bộ** phát hiện, không lọc bớt, không in lại bộ TC. Mỗi issue một dòng đủ để phán
-quyết mà không cần mở file:
+Đây là bước duyệt **của QA** (sau Jordan). Trình **toàn bộ** phát hiện Jordan, không lọc bớt.
 
 ```
 ## Jordan tìm được {N} vấn đề — chưa sửa gì, chờ bạn duyệt
@@ -280,7 +292,25 @@ Sửa xong in bảng xác nhận rồi hỏi lại:
 > **[Morgan] Xong {n} mục. Xuất Excel luôn, hay còn gì cần sửa?**
 
 Lặp Phase 6 cho tới khi user chốt xuất. Ghi lý do các mục bị bỏ vào blueprint bản cuối
-(mục "Đã cân nhắc và bỏ qua") để lần chạy sau không bắt lại cùng một thứ.
+(mục "Đã cân nhắc và bỏ qua").
+
+---
+
+## Phase 7.5 — Ghi bài học (bắt buộc sau khi QA chốt xuất)
+
+Sau Phase 6 khi user chốt xuất (trước hoặc ngay sau Phase 7), **append** vào
+`references/learnings.md` theo format trong file đó:
+
+| Hành động QA | Ghi vào |
+|---|---|
+| Chọn **sửa** mục #n | **Quy tắc team đã chốt** — rút quy tắc ngắn, có ngày + feature |
+| **Từ chối / bỏ qua** kèm lý do | **Phát hiện đã báo nhưng QA giữ nguyên** |
+| Chấp nhận mẫu format lặp lại | **Mẫu đã chấp nhận** |
+
+Mục tiêu: lần `/gen-tc-manual` sau Morgan gen đúng hơn, Jordan flag ít hơn — **không cần review
+lại cùng một ý**.
+
+> **[Morgan] Đã ghi {n} bài học vào learnings.md.**
 
 ---
 

@@ -5,6 +5,12 @@
       "command": "npx",
       "args": ["-y", "@playwright/mcp@latest"],
       "env": {}
+    },
+    "azure-devops-log-bug": {
+      "type": "stdio",
+      "command": "node",
+      "args": [".claude/skills/log-bug/mcp/ado-bridge.mjs"],
+      "env": {}
     }
   }
 }
