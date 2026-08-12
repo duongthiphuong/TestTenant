@@ -3,7 +3,8 @@
 Môi trường: `https://ubmattran-caobang.ddns.net/` (UAT)
 Kiểm lần cuối: **2026-08-11** · Kết quả chạy: `RESULT.md` · Script: `MTTQ/qa/engine/`
 
-**11 lỗi đã xác minh còn** · **2 câu hỏi chờ khách** · **2 hạng mục chưa đo được**
+**11 lỗi đã xác minh còn** — trong đó **8 cần sửa đợt này**, **3 tạm hoãn** (tầng API) ·
+**2 câu hỏi chờ khách** · **2 hạng mục chưa đo được**
 
 Lượt kiểm cuối chạy **đủ 24/24 case** (`PASS 17 · FAIL 5 · BLOCKED 2`), không chạy lẻ.
 Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả lời được "fix có làm hỏng chỗ khác không".
@@ -33,12 +34,15 @@ Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả l�
 | L-01 | `ADMIN_SUPER` không hủy được hồ sơ | Cao | Màn Vai trò | `PQ-01.2` |
 | L-14 | MTTQ cấp xã chỉ tạo được hồ sơ cho đúng địa bàn của mình | Trung bình | Backend | — |
 | L-11 | "Tiếp nhận" trả `200` nhưng trạng thái không đổi | Trung bình | Backend | — |
-| L-09 | Giao đơn vị phối hợp quá hạn bị từ chối im lặng | Trung bình | Backend | — |
 | L-12 | Quyền "Công khai hồ sơ" không chi phối gì | Trung bình | Màn Vai trò | `PQ-06.10` |
 | L-03 | Hai vai trò VIEWER khác phạm vi | Trung bình | Chốt nghiệp vụ | `PQ-03.4` |
-| L-05 | API từ chối bằng `200` thay vì `403` | Trung bình | Backend | — |
 | L-04 | Bộ lọc "Đơn vị xử lý" lộ toàn bộ 186 đơn vị | Thấp | Backend | `PQ-03.2` |
-| L-06 | Một API trả mảng thuần thay vì `{items, totalCount}` | Thấp | Backend | — |
+| ⏸ L-09 | Giao đơn vị phối hợp quá hạn bị từ chối im lặng | Trung bình | Backend | — |
+| ⏸ L-05 | API từ chối bằng `200` thay vì `403` | Trung bình | Backend | — |
+| ⏸ L-06 | Một API trả mảng thuần thay vì `{items, totalCount}` | Thấp | Backend | — |
+
+**⏸ = tạm hoãn theo yêu cầu 2026-08-12** — ba lỗi tầng API, **không sửa đợt này**. Vẫn giữ trong
+danh sách vì chưa được vá; xoá khỏi đây chỉ dành cho lỗi đã fix và đã verify.
 
 ---
 
@@ -200,7 +204,10 @@ nên 2 case đang `BLOCKED` (mục D).
 
 ---
 
-### L-09 · `AddCoordinator` từ chối **im lặng** khi hạn vượt hạn xử lý của bước
+### ⏸ L-09 · `AddCoordinator` từ chối **im lặng** khi hạn vượt hạn xử lý của bước
+
+> **Tạm hoãn 2026-08-12** — lỗi tầng API, không sửa đợt này. Người dùng trên trình duyệt gần như
+> không gặp vì ô chọn ngày đã chặn sẵn ở client.
 
 **Tái hiện — có đối chứng.** Cùng hồ sơ `KN-20260810-6386E0B7` ở bước *"Phân loại tại HĐND tỉnh"*,
 cùng đơn vị *Sở Giáo dục và Đào tạo*, **chỉ khác ngày**:
@@ -261,7 +268,10 @@ một trong hai **thừa**; nếu khác nhau thì `R-10` cần sửa.
 
 ---
 
-### L-05 · API từ chối bằng `200` + HTML thay vì `401`/`403`
+### ⏸ L-05 · API từ chối bằng `200` + HTML thay vì `401`/`403`
+
+> **Tạm hoãn 2026-08-12** — lỗi tầng API, không sửa đợt này. Thao tác **vẫn bị chặn đúng**, chỉ mã
+> trạng thái trả về là sai.
 
 **Tái hiện:** đăng nhập vai trò không có quyền quản lý danh tính → `POST /api/identity/users`.
 
@@ -284,7 +294,9 @@ Không rò rỉ hồ sơ, chỉ lộ cơ cấu tổ chức. **Case:** `PQ-03.2`
 
 ---
 
-### L-06 · `GET /api/identity/users/{id}/organization-units` trả mảng thuần
+### ⏸ L-06 · `GET /api/identity/users/{id}/organization-units` trả mảng thuần
+
+> **Tạm hoãn 2026-08-12** — lỗi tầng API, không sửa đợt này. Không ảnh hưởng người dùng cuối.
 
 **Mong đợi:** `{ "items": [...], "totalCount": n }` như các endpoint danh sách khác.
 **Thực tế:** trả mảng JSON thuần. Client viết theo mẫu chung đọc `.items` sẽ nhận `undefined` — lỗi im lặng.
