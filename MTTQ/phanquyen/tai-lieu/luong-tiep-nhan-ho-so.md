@@ -134,8 +134,43 @@ xã/phường khác**.
 > xem hồ sơ sinh ra có đúng cấp không — mà đó là thao tác ghi trên UAT có dữ liệu công dân thật,
 > phải chạy có kiểm soát.
 
-> Con số 4 bước của luồng xã lấy từ ghi nhận cũ trong `../ket-qua/BUG-LIST.md` (`H-01`: đường tắt
-> `B1_B4`, `B2_B4`). **Chưa xác minh lại ngày 12/8** vì hồ sơ xã quan sát được đều đã ở bước cuối.
+**Luồng xã `QT_XA` — đi trọn 4 bước ngày 2026-08-12** trên hồ sơ mới tạo `KN-20260812-BB822396`
+(`fixture-advance.js --path=full`, trace lưu ở `script/results/workflow-trace-full-*.json`):
+
+| Bước | Tên bước (Giai đoạn) | Đơn vị giữ | Trạng thái | Nút có ở bước đó |
+|:--:|---|---|---|---|
+| **B1** | Tiếp nhận và phân loại tại MTTQ xã/phường | Ủy ban MTTQ Việt Nam Phường Thục Phán | `Mới tiếp nhận` | `B1_B2` *Chuyển HĐND* · `B1_B4` *Trả kết quả* |
+| **B2** | Phân loại tại HĐND xã/phường | HĐND Phường Thục Phán | `MTTQ đã phân loại` | `RETURN` · `B2_B3` *Chuyển UBND* · `B2_B4` *Trả kết quả* |
+| **B3** | Tiếp nhận và xử lý tại UBND xã/phường | UBND Phường Thục Phán | `UBND tiếp nhận/giao xử lý` | `RETURN` · `B3_B4` *Trả kết quả* |
+| **B4** | Công khai kết quả | UBND Phường Thục Phán | `Đang xử lý` | `RETURN` — hết đường tiến |
+
+```
+[B1] MTTQ xã ──B1_B2──► [B2] HĐND xã ──B2_B3──► [B3] UBND xã ──B3_B4──► [B4] Công khai kết quả
+      │                        │                                              ▲
+      └────── B1_B4 ───────────┴──────────── B2_B4 ───────────────────────────┘
+              (bỏ 2 bước)                    (bỏ 1 bước)
+```
+
+**Đường tắt của luồng xã đã xác minh:** `B1_B4` bỏ qua **2 bước** (HĐND + UBND), `B2_B4` bỏ **1 bước**.
+Khớp với ghi nhận trong `H-01` — vẫn đang chờ khách trả lời quy chế có cho phép không.
+
+**Chuyển quy trình (Move) sang luồng tỉnh** — mã đọc được ở mỗi bước, riêng B4 thì không có:
+
+| Ở bước | Mã chuyển quy trình |
+|---|---|
+| B1 | `XA_B1_TO_TINH_B1` |
+| B2 | `XA_B2_TO_TINH_B2` |
+| B3 | `XA_B3_TO_TINH_B3` |
+| B4 | *(không có)* |
+
+**Hai điều đáng chú ý từ trace:**
+
+1. **`Đã xử lý` không đến từ việc tới bước cuối.** Hồ sơ đứng ở B4 *Công khai kết quả* mà trạng thái
+   vẫn là `Đang xử lý` — trạng thái `Đã xử lý` chỉ đến khi **lưu kết quả / hoàn thành** (xem §5).
+2. **Cờ công khai không tự bật theo bước.** Suốt cả 4 bước hồ sơ giữ `Không công khai` và **không**
+   lên trang công khai; nhưng **tra cứu bằng mã luôn ra** ở mọi bước — đúng `R-05`.
+
+Trạng thái `UBND tiếp nhận/giao xử lý` là giá trị thứ **7**, bổ sung cho 6 giá trị liệt kê ở §2.
 >
 > Trang `/admin/WorkflowConfig/Edit/{mã}` **không đọc được bằng HTTP** — nó render danh sách bước
 > bằng JS, HTML server chỉ có khung form rỗng ("Đang tải bước…"). Muốn đọc cấu hình gốc phải dùng
@@ -286,7 +321,7 @@ thực bằng bộ lọc *"Chế độ xem"*: `Đang xử lý` (đang giữ) và
 
 | # | Chưa rõ | Vì sao chưa đo được |
 |---|---|---|
-| 1 | Luồng xã `QT_XA` — tên 4 bước, mã chuyển bước | hồ sơ xã quan sát được đều ở bước cuối |
+| ~~1~~ | ~~Luồng xã `QT_XA`~~ | **đã đo đủ 4 bước ngày 12/8** — xem §3.1 |
 | 2 | `B3_B4` — nút chuyển từ UBND tỉnh sang Sở/ngành | hồ sơ ở B3 lúc đo **không hiện nút nào** |
 | 3 | Nhãn của `B5_B6` | chỉ bắt được mã, chưa ghi nhãn |
 | 4 | Hủy tiếp nhận xong hồ sơ đi đâu | chưa ai trả lời — câu hỏi mở trong `nghiep-vu.md` §2.1 |
