@@ -13,7 +13,7 @@
 > **Xung đột ID đã xử lý 2026-08-11.** `PQ-01.6` và `PQ-01.7` từng được file này và
 > `../script/cases/` dùng cho hai case khác hẳn nhau. Nay **code giữ ID**, hai case của file này
 > đánh số lại thành `PQ-01.8` (cấu hình quy trình) và `PQ-01.9` (quyền Move) — vì ID theo code đã
-> nằm trong `ket-qua/RESULT.md` và `ket-qua/BUG-LIST.md` (`L-02`) làm bằng chứng đợt đã chạy, còn
+> nằm trong `ket-qua/RESULT.md` làm bằng chứng đợt đã chạy, còn
 > hai case kia chưa từng chạy nên đổi số không mất truy vết gì.
 
 Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai). Mô hình thật:
@@ -79,7 +79,7 @@ Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai
 - Bước: 1) Đăng nhập `QA-AT-songanh` / 2) Mở `/admin/Reports` / 3) VERIFY: **không** bị chặn khỏi màn Báo cáo / 4) VERIFY: có tab **"Tự lập báo cáo"** / 5) Ghi lại đủ danh sách tab thấy được để làm bằng chứng
 - Dữ liệu: 4 tab kỳ vọng — Báo cáo đến · Tự lập báo cáo · Báo cáo đi · Tra cứu báo cáo
 - Kỳ vọng (R-11, chốt 2026-08-11): Hai quyền **tách bạch** — Sở/ngành không tạo hồ sơ (`PQ-01.6`) nhưng **vẫn lập được báo cáo**. Thiếu tab "Tự lập báo cáo" = thiếu quyền 45.
-- FLAG: `CONFIRMED-BUG` → `L-02`. Bản trước gộp hai quyền làm một nên kết luận sai cả cụm.
+- FLAG: `FIXED` — từng là lỗi `L-02` (thiếu cả 3 quyền 45 · 46 · 47). **Verify 2026-08-12: đã vá**, 3/3 tài khoản Sở đủ 4 tab, ma trận tick đủ. Đã xoá khỏi BUG-LIST. Case này giữ lại để chống hồi quy. Bản trước gộp hai quyền làm một nên kết luận sai cả cụm.
 - Vai trò: `SO_NGANH_UBND_TINH`
 
 **PQ-01.8** [P1 · Negative · Functional] Vai trò cấp xã có "Cấu hình quy trình", vai trò quản trị lại không

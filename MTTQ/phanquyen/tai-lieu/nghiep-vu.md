@@ -41,6 +41,7 @@ mã — đọc câu mô tả là đủ.
 | R-05 | Công khai hồ sơ = hiện trên trang công khai. **Tra cứu bằng mã luôn ra**, bất kể cờ công khai |
 | R-06 | Super admin thao tác được **mọi** hành động nghiệp vụ trên **mọi** hồ sơ, không giới hạn theo bước/đơn vị đang giữ: hủy, công khai, chuyển quy trình, chuyển bước, cập nhật tiến độ, thêm file đính kèm, nhập/sửa kết quả (kể cả **của người khác** — ngoại lệ duy nhất với R-02b), giao đơn vị phối hợp. Xác nhận 2026-08-11. |
 | R-11 | **CHỈ MTTQ** được tạo hồ sơ kiến nghị — Sở/ngành · HĐND · UBND **không** tạo được. Nhưng Sở/ngành **VẪN ĐƯỢC lập báo cáo**. *Chốt 2026-08-11: tách bạch hai quyền, bản trước gộp làm một.* |
+| R-14 | **Đơn vị tạo không bị giới hạn bởi cấp lẫn địa bàn của hồ sơ.** MTTQ **cấp tỉnh** tạo được hồ sơ **cấp xã/phường** và ngược lại; **MTTQ xã này tạo được hồ sơ cho xã/phường khác**. *Chốt 2026-08-12.* |
 
 **Nhóm C — Ai quản trị được gì**
 

@@ -6,7 +6,11 @@
 >
 > Đây là **ảnh chụp hiện trạng**, không phải kỳ vọng nghiệp vụ. Kỳ vọng do khách chốt nằm ở
 > `nghiep-vu.md` (`R-01`…`R-13`). Khi hai bên lệch nhau thì `nghiep-vu.md` đúng, ma trận này sai —
-> đó chính là lỗi cần log (xem `L-01`, `L-02` trong `../ket-qua/BUG-LIST.md`).
+> đó chính là lỗi cần log (xem `L-01` trong `../ket-qua/BUG-LIST.md`).
+>
+> ⚠️ **Ảnh chụp này đã lệch ở ba ô.** Verify 2026-08-12: `SO_NGANH` nay **CÓ** cả 45 Lập/sinh · 46
+> Gửi · 47 Thu hồi báo cáo (lỗi `L-02` đã được vá, đã xoá khỏi BUG-LIST). Bảng dưới vẫn ghi `—` vì
+> nó là ảnh chụp ngày **2026-08-10** — chụp lại bằng `PQ-01.1` trước đợt tới.
 
 ## Ma trận — chụp 2026-08-10
 
@@ -49,9 +53,14 @@ nhóm **CitizenVoice** (63 quyền, chỉ số `Groups[1].Permissions[i]`). Đâ
 ### Bảy bất thường rút ra từ chính ma trận này
 
 Đây là nguồn của `PQ-01.x`. Bản gốc (2026-08-10) ghi "chưa cái nào được kết luận là lỗi". Sau khi
-khách chốt `R-06` và `R-11` ngày **2026-08-11**, hai cái đã thành lỗi xác nhận: **A1** → `L-01`,
-và phần Sở/ngành thiếu quyền báo cáo → `L-02` (xem `../ket-qua/BUG-LIST.md`). Năm cái còn lại vẫn
-cần dev/PO xác nhận chủ ý.
+khách chốt `R-06` và `R-11` ngày **2026-08-11**, hai cái đã thành lỗi xác nhận:
+
+- **A1** → `L-01`, **vẫn còn** (xem `../ket-qua/BUG-LIST.md`).
+- Sở/ngành thiếu quyền báo cáo → từng là `L-02`, **đã vá — verify 2026-08-12**: 3/3 tài khoản Sở có
+  đủ 4 tab ở `/admin/Reports`, ma trận `SO_NGANH_UBND_TINH` tick đủ 45 · 46 · 47, khớp đối chứng
+  `MTTQ_TINH`. Đã xoá khỏi BUG-LIST; tra dấu vết bằng `git log` của file đó.
+
+Năm cái còn lại vẫn cần dev/PO xác nhận chủ ý.
 
 | # | Bất thường | Case |
 |---|---|---|
