@@ -42,6 +42,7 @@ mã — đọc câu mô tả là đủ.
 | R-06 | Super admin thao tác được **mọi** hành động nghiệp vụ trên **mọi** hồ sơ, không giới hạn theo bước/đơn vị đang giữ: hủy, công khai, chuyển quy trình, chuyển bước, cập nhật tiến độ, thêm file đính kèm, nhập/sửa kết quả (kể cả **của người khác** — ngoại lệ duy nhất với R-02b), giao đơn vị phối hợp. Xác nhận 2026-08-11. |
 | R-11 | **CHỈ MTTQ** được tạo hồ sơ kiến nghị — Sở/ngành · HĐND · UBND **không** tạo được. Nhưng Sở/ngành **VẪN ĐƯỢC lập báo cáo**. *Chốt 2026-08-11: tách bạch hai quyền, bản trước gộp làm một.* |
 | R-14 | **Đơn vị tạo không bị giới hạn bởi cấp lẫn địa bàn của hồ sơ.** MTTQ **cấp tỉnh** tạo được hồ sơ **cấp xã/phường** và ngược lại; **MTTQ xã này tạo được hồ sơ cho xã/phường khác**. *Chốt 2026-08-12.* |
+| R-15 | **Đi tắt các bước là ĐƯỢC PHÉP.** Nút *"Trả kết quả"* nhảy thẳng tới bước Công khai, bỏ qua các bước duyệt trung gian — luồng xã `B1_B4`/`B2_B4`, luồng tỉnh `B1_B6`/`B2_B6` — là hành vi hợp lệ, **không** phải lỗ hổng quy trình. *Chốt 2026-08-12, đóng câu hỏi `H-01`.* |
 
 **Nhóm C — Ai quản trị được gì**
 

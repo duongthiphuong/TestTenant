@@ -4,7 +4,7 @@ Môi trường: `https://ubmattran-caobang.ddns.net/` (UAT)
 Kiểm lần cuối: **2026-08-11** · Kết quả chạy: `RESULT.md` · Script: `MTTQ/qa/engine/`
 
 **11 lỗi đã xác minh còn** — trong đó **8 cần sửa đợt này**, **3 tạm hoãn** (tầng API) ·
-**2 câu hỏi chờ khách** · **2 hạng mục chưa đo được**
+**1 câu hỏi chờ khách** · **2 hạng mục chưa đo được**
 
 Lượt kiểm cuối chạy **đủ 24/24 case** (`PASS 17 · FAIL 5 · BLOCKED 2`), không chạy lẻ.
 Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả lời được "fix có làm hỏng chỗ khác không".
@@ -127,6 +127,17 @@ thiếu toggle đều là tỉnh + chưa tiếp nhận.
 > chỉ một lượt đủ bộ mới kết luận được "đã fix". Đúng lý do đó — chính lượt đo này lòi ra `L-13`,
 > là **vi phạm luật A** (vai trò VIEWER trong đơn vị đang giữ cũng được cấp toggle).
 
+> **Kiểm lại 2026-08-12 11:34 → `BLOCKED`, không kết luận được.** Lượt này ra "luật B vi phạm 3 ·
+> luật C vi phạm 8", nhưng **con số đó là rác đo, không phải bằng chứng**: kiểm tiếp thì **8/10 hồ
+> sơ mất sạch MỌI nút thao tác, kể cả với tài khoản `admin`** — mất luôn chuyển bước · tiến độ ·
+> hủy · giao phối hợp · chuyển quy trình, không riêng toggle. Hồ sơ không có nút nào thì việc thiếu
+> toggle chẳng nói gì về luật hiện toggle.
+>
+> Chỉ 2 hồ sơ còn hoạt động bình thường (`25CE1151`, `661B4B35` — đều đủ 6 nút). Cộng với trang
+> `/admin/Petitions` trả 0 hồ sơ cho mọi tài khoản từ ~04:20, đây là **hỏng ở tầng hệ thống**, phải
+> chờ môi trường ổn định rồi đo lại. Theo luật chấm 3 và 4: đo ra mơ hồ hoặc lỗi kỹ thuật ⇒
+> `BLOCKED`, **không** được ghi `FAIL`.
+
 **Case:** `PQ-06.10` — kỳ vọng trong `script/cases/pq-06.js` đang cài đúng luật A/B/C này,
 **không cần sửa**.
 
@@ -201,6 +212,25 @@ nguyên *"Mới tiếp nhận"*.
 
 **Ảnh hưởng kép:** người dùng tưởng đã tiếp nhận; và không dựng được hồ sơ ở trạng thái sau tiếp nhận,
 nên 2 case đang `BLOCKED` (mục D).
+
+**Xác minh lại 2026-08-12 trên hồ sơ SẠCH — tái hiện, và nặng hơn bản ghi cũ.**
+
+| | |
+|---|---|
+| Hồ sơ | `KN-20260812-D67D5CE0` — vừa tạo, `Mới tiếp nhận`, cấp xã |
+| Ai bấm | `QA-AT-mttq-phuong-thuc-phan` — **đúng đơn vị đang giữ** |
+| Kết quả | `200` · redirect **sạch** về `/admin/Petitions/Detail/{id}` = dấu hiệu **thành công** theo luật chấm 5 |
+| Trạng thái sau | **`Mới tiếp nhận`** — không đổi |
+| Mốc lịch sử | **0** — không ghi mốc nào |
+| Nút *Tiếp nhận* | **BIẾN MẤT** khỏi trang sau khi bấm |
+
+Nút biến mất là phần **mới**, chưa có trong bản ghi trước: người dùng không bấm lại được, hồ sơ kẹt
+vĩnh viễn ở `Mới tiếp nhận`.
+
+**Đã loại trừ "gửi thiếu trường".** Đọc trọn thẻ `<form>` trên hồ sơ chưa đụng tới: nó chỉ chứa
+`AssignmentId` + `__RequestVerificationToken` — đúng hai trường tôi đã gửi. Nhãn nút đọc được nguyên
+văn là **"Tiếp nhận"** (icon `fa-handshake`), nên đây đúng là nút Tiếp nhận chứ không phải nút cập
+nhật tiến độ.
 
 ---
 
@@ -308,7 +338,7 @@ Không rò rỉ hồ sơ, chỉ lộ cơ cấu tổ chức. **Case:** `PQ-03.2`
 | Case | Thiếu gì | Vướng ở đâu |
 |---|---|---|
 | `PQ-06.8` | hồ sơ đã **tiếp nhận** để kiểm đủ nút Hủy · Giao phối hợp · Chuyển quy trình | chính `L-11` — bấm Tiếp nhận không ăn |
-| `PQ-06.5` | hồ sơ đứng ở bước **còn chuyển tiếp** để soi đường tắt | hồ sơ test hoặc ở bước cuối, hoặc chưa tiếp nhận |
+| `PQ-06.5` | ~~hồ sơ đứng ở bước còn chuyển tiếp để soi đường tắt~~ | **KỲ VỌNG ĐÃ HẾT HIỆU LỰC** — khách chốt 12/8: **đi tắt các bước là ĐƯỢC PHÉP**. Case này viết theo kỳ vọng "không được có đường tắt", nay phải viết lại hoặc bỏ |
 
 `BLOCKED` **không phải** PASS ngầm. Theo luật của kho: không có bằng chứng thì không kết luận.
 
@@ -318,7 +348,6 @@ Không rò rỉ hồ sơ, chỉ lộ cơ cấu tổ chức. **Case:** `PQ-03.2`
 
 | # | Câu hỏi | Vì sao cần |
 |---|---|---|
-| H-01 | Đường tắt "Trả kết quả" nhảy thẳng tới bước Công khai, **bỏ qua các bước duyệt** — quy chế có cho phép không? Luồng xã: `B1_B4`/`B2_B4` (bỏ HĐND, UBND). Luồng tỉnh nặng hơn: **`B1_B6` bỏ qua 4 bước**, `B2_B6` bỏ qua 3 | nếu không cho phép thì đây là lỗ hổng quy trình mức **Cao**: một tài khoản tự đóng được hồ sơ mà không đơn vị nào duyệt |
 | H-02 | Quyền **"Quản lý tệp đính kèm"** chi phối cái gì? Vai trò không được cấp vẫn tải file lên được | nếu không chi phối gì thì nên gỡ khỏi màn Vai trò. Cùng loại với `L-12` |
 
 ---
