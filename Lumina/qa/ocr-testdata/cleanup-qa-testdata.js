@@ -27,8 +27,9 @@ function parseAccount(filePath) {
     const m = line.match(/^(email|passw+ord|password)\s*[:=]\s*(.+)$/i);
     if (!m) continue;
     if (!section) section = 'user';
-    if (m[1].toLowerCase() === 'email') acc[section].email = m[2].trim();
-    else acc[section].password = m[2].trim();
+    const rawVal = m[2].trim().replace(/^<|>$/g, '');
+    if (m[1].toLowerCase() === 'email') acc[section].email = rawVal;
+    else acc[section].password = rawVal;
   }
   return acc;
 }
@@ -108,7 +109,11 @@ async function loadPw() {
 
 (async () => {
   const acc = loadAccount();
-  if (!acc.user?.email || !acc.user?.password) {
+  const candidates = [
+    acc.user?.email && acc.user?.password ? acc.user : null,
+    acc.admin?.email && acc.admin?.password ? acc.admin : null,
+  ].filter(Boolean);
+  if (!candidates.length) {
     console.error('Thiếu tài khoản Lumina (account.md hoặc LUMINA_USER_PASSWORD)');
     process.exit(1);
   }
@@ -122,33 +127,42 @@ async function loadPw() {
   }));
   const ctx = await browser.newContext({ ignoreHTTPSErrors: true });
   const page = await ctx.newPage();
-  // Ưu tiên API login (ổn định hơn form)
+  // Ưu tiên API login (ổn định hơn form) — thử user rồi admin
   let token = null;
-  const apiLogin = await ctx.request.post(`${BASE}/api/v1/auth/login`, {
-    data: { email: acc.user.email, password: acc.user.password },
-  });
-  const apiBody = await apiLogin.json().catch(() => ({}));
-  token =
-    apiLogin.headers()['authorization']
-    || apiBody?.data?.access_token
-    || apiBody?.data?.token
-    || apiBody?.access_token
-    || apiBody?.token
-    || null;
-  console.log('API login HTTP', apiLogin.status(), 'code=', apiBody?.code, 'msg=', (apiBody?.message || apiBody?.msg || '').slice(0, 80));
+  let loginEmail = null;
+  for (const who of candidates) {
+    const apiLogin = await ctx.request.post(`${BASE}/api/v1/auth/login`, {
+      data: { email: who.email, password: who.password },
+    });
+    const apiBody = await apiLogin.json().catch(() => ({}));
+    console.log('API login', who.email.slice(0, 3) + '***', 'HTTP', apiLogin.status(), 'code=', apiBody?.code, 'msg=', (apiBody?.message || apiBody?.msg || '').slice(0, 80));
+    token =
+      apiLogin.headers()['authorization']
+      || apiBody?.data?.access_token
+      || apiBody?.data?.token
+      || apiBody?.access_token
+      || apiBody?.token
+      || null;
+    if (token) {
+      loginEmail = who.email;
+      break;
+    }
+  }
 
+  const formWho = candidates[0];
   await page.goto(`${BASE}/login-next`, { waitUntil: 'domcontentloaded' });
   const emailBox = page.getByTestId('auth-email').or(page.locator('input[type="email"], input[type="text"]').first());
   const passBox = page.getByTestId('auth-password').or(page.locator('input[type="password"]').first());
   await passBox.waitFor({ state: 'visible', timeout: 15000 });
-  await emailBox.fill(acc.user.email);
-  await passBox.fill(acc.user.password);
+  await emailBox.fill(formWho.email);
+  await passBox.fill(formWho.password);
   const btn = page.getByTestId('auth-submit').or(page.getByRole('button', { name: /đăng nhập|login/i }));
   if ((await btn.count()) > 0) await btn.first().click();
   else await page.locator('button[type="submit"]').first().click();
   await page.waitForTimeout(3000);
   if (!token) {
     token = await page.evaluate(() => localStorage.getItem('Authorization') || localStorage.getItem('token'));
+    if (token) loginEmail = formWho.email;
   } else {
     await page.evaluate((t) => {
       localStorage.setItem('Authorization', t);
@@ -162,7 +176,7 @@ async function loadPw() {
     await browser.close();
     process.exit(2);
   }
-  console.log('Login OK', acc.user.email);
+  console.log('Login OK', loginEmail ? loginEmail.slice(0, 3) + '***' : '?');
 
   async function listChatsAll() {
     const all = [];

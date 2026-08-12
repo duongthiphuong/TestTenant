@@ -14,24 +14,19 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, decodeEntities, extractToken, parseForm, isDenied, BASE } = require('./lib/client');
+const { Client, extractToken, parseForm, isDenied, BASE } = require('./lib/client');
+const { plain, docTrangThaiHoSo } = require('./lib/dom');
+const { val, co, bienBatBuoc, congChanGhi } = require('./lib/cli');
 
-const args = process.argv.slice(2);
-const val = (f, d) => { const a = args.find((x) => x.startsWith(`--${f}=`)); return a ? a.split('=')[1] : d; };
-const LIST = args.includes('--list');
-const REMOVE = args.includes('--remove');
-const ASSIGN = val('assign', null);
+const LIST = co('list');
+const REMOVE = co('remove');
+const ASSIGN = val('assign');
 const LEVEL = val('level', 'tinh');
+const CODE = val('code');   // chỉ định hồ sơ theo mã, thay vì lấy hồ sơ đầu tiên của --level
+const DUE = val('due');     // ép hạn phối hợp, KHÔNG kẹp theo `max` — để tái hiện lỗi L-09
 
-const PASS = process.env.MTTQ_ADMIN_PASS;
-if (!PASS) { console.error('Thiếu MTTQ_ADMIN_PASS.'); process.exit(1); }
-if (!LIST && process.env.MTTQ_ALLOW_ADVANCE !== '1') {
-  console.error('Script sửa hồ sơ thật. Dùng --list để xem, hoặc đặt MTTQ_ALLOW_ADVANCE=1.');
-  process.exit(1);
-}
-
-const plain = (h) => decodeEntities(String(h || '')
-  .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+const PASS = bienBatBuoc('MTTQ_ADMIN_PASS');
+congChanGhi('MTTQ_ALLOW_ADVANCE', 'giao/gỡ đơn vị phối hợp trên hồ sơ thật', 'list');
 
 /** Đọc khối "Đơn vị phối hợp trong bước này" — KHÔNG tìm tên đơn vị trên cả trang:
  *  dropdown "Giao đơn vị phối hợp" chứa đủ 186 tên, tìm kiểu đó luôn dương tính giả. */
@@ -51,7 +46,7 @@ function khoiPhoiHop(html) {
 
   const f = path.join(__dirname, 'results', 'created-petitions.json');
   const ds = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : [];
-  const hs = ds.find((p) => p.level === LEVEL) || ds[0];
+  const hs = (CODE ? ds.find((p) => p.code === CODE) : ds.find((p) => p.level === LEVEL)) || ds[0];
   if (!hs) { console.error('Không có hồ sơ test. Chạy fixture-petitions.js trước.'); process.exit(1); }
 
   const page = await c.get(`/admin/Petitions/Detail/${hs.id}`);
@@ -59,7 +54,7 @@ function khoiPhoiHop(html) {
   const html = await page.text();
   const kp = khoiPhoiHop(html);
 
-  console.log(`Hồ sơ: ${hs.code} · bước "${(plain(html).match(/Giai đoạn\s+(.{3,60}?)\s+Trạng thái/) || [])[1]}"`);
+  console.log(`Hồ sơ: ${hs.code} · bước "${docTrangThaiHoSo(html).giaiDoan ?? '?'}"`);
   console.log(`Phối hợp hiện tại: ${kp.co ? kp.text.slice(0, 120) : 'chưa giao ai'}`);
   if (LIST) return;
 
@@ -92,7 +87,10 @@ function khoiPhoiHop(html) {
   const fields = parseForm(form);
   const maxAttr = (form.match(/name="CoordinatorDueAt"[^>]*max="([^"]+)"/) || [])[1];
   const mong = new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10);
-  const due = maxAttr && maxAttr < mong ? maxAttr : mong;
+  // --due bỏ qua việc kẹp theo `max`: đó chính là cách tái hiện L-09 (server nhận ngày vượt hạn
+  // rồi trả 200 mà không giao gì và không báo lỗi). Không có --due thì luôn kẹp cho an toàn.
+  const due = DUE || (maxAttr && maxAttr < mong ? maxAttr : mong);
+  if (DUE && maxAttr && DUE > maxAttr) console.log(`  (ép hạn ${DUE} > max ${maxAttr} — đang tái hiện L-09)`);
 
   const body = {
     CoordinatorOrganizationUnitId: ou.id,

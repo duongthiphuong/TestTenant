@@ -12,20 +12,31 @@
 const fs = require('fs');
 const path = require('path');
 const { Client, isDenied } = require('./lib/client');
+const { plain } = require('./lib/dom');
+const { val, co, bienBatBuoc } = require('./lib/cli');
 
-const args = process.argv.slice(2);
-const CONFIRM = args.includes('--confirm');
-const WHAT = (args.find((a) => a.startsWith('--what=')) || '--what=all').split('=')[1];
+const CONFIRM = co('confirm');
+const WHAT = val('what', 'all');
 
 const USER = process.env.MTTQ_ADMIN_USER || 'admin';
-const PASS = process.env.MTTQ_ADMIN_PASS;
-if (!PASS) {
-  console.error('Thiếu MTTQ_ADMIN_PASS.');
-  process.exit(1);
-}
+const PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
 
 const OUT_DIR = path.join(__dirname, 'results');
 const CREATED = path.join(OUT_DIR, 'created-petitions.json');
+
+/**
+ * Tiền tố BẮT BUỘC của tài khoản test. Đây là ranh giới cuối cùng giữa script này và
+ * ~640 hồ sơ thật của công dân trên UAT.
+ *
+ * Vì sao không tin mỗi `?Filter=QA-AT` của API: Filter của ABP là tìm CHUỖI CON, và quét cả
+ * userName lẫn email lẫn tên hiển thị. Một tài khoản thật có email chứa "qa-at" ở bất kỳ đâu
+ * cũng lọt vào danh sách, và `--confirm --what=all` sẽ xoá nó không hỏi lại. Lọc lại phía
+ * client theo đúng tiền tố đầu chuỗi là rẻ, và xoá nhầm thì không hoàn tác được.
+ */
+const TIEN_TO_TK = 'QA-AT-';
+
+/** Dấu hiệu nội dung của hồ sơ test — phải thấy trên chính trang chi tiết mới cho xoá. */
+const MARK = 'QA-AUTOTEST';
 
 (async () => {
   const c = new Client('admin');
@@ -44,6 +55,20 @@ const CREATED = path.join(OUT_DIR, 'created-petitions.json');
     for (const p of list) {
       if (!p.id) { console.log(`  ? ${p.code || '(không mã)'} — thiếu id, phải xoá tay`); remain.push(p); continue; }
       if (!CONFIRM) { console.log(`  · ${p.code || p.id}`); remain.push(p); continue; }
+
+      // Kiểm nội dung thật trước khi xoá, không chỉ tin file json cục bộ. File đó có thể đã cũ,
+      // bị sửa tay, hoặc id đã được cấp lại cho hồ sơ khác. Cùng lớp bảo vệ như fixture-advance.js.
+      const detail = await c.get(`/admin/Petitions/Detail/${p.id}`);
+      if (isDenied(detail) || detail.status === 404) {
+        console.log(`  · ${p.code || p.id} — không mở được (${detail.status}), có thể đã bị xoá; bỏ qua`);
+        continue;
+      }
+      if (!plain(await detail.text()).includes(MARK)) {
+        console.log(`  ⚠ ${p.code || p.id} — KHÔNG chứa "${MARK}", TỪ CHỐI xoá (có thể là hồ sơ thật)`);
+        remain.push(p);
+        continue;
+      }
+
       // Xoá mềm qua route thật của module (nút "Xóa hồ sơ" ở màn danh sách)
       const res = await c.postForm(`/admin/Petitions/Delete/${p.id}`, {});
       const ok = res.status < 400 && !isDenied(res);
@@ -58,9 +83,20 @@ const CREATED = path.join(OUT_DIR, 'created-petitions.json');
 
   // ---- Tài khoản ----
   if (WHAT === 'all' || WHAT === 'accounts') {
-    const r = await c.json('GET', '/api/identity/users?Filter=QA-AT&MaxResultCount=100');
-    const users = r.data?.items || [];
-    console.log(`\nTài khoản QA-AT-*: ${users.length}`);
+    const r = await c.json('GET', `/api/identity/users?Filter=${TIEN_TO_TK}&MaxResultCount=100`);
+    const traVe = r.data?.items || [];
+
+    // Lọc lại phía client — KHÔNG tin kết quả Filter của server (xem chú thích ở TIEN_TO_TK)
+    const users = traVe.filter((u) => String(u.userName || '').startsWith(TIEN_TO_TK));
+    const biLoai = traVe.filter((u) => !String(u.userName || '').startsWith(TIEN_TO_TK));
+
+    console.log(`\nTài khoản ${TIEN_TO_TK}*: ${users.length}`);
+    if (biLoai.length) {
+      // Không im lặng bỏ qua: server khớp mà tiền tố không khớp là dấu hiệu đáng xem,
+      // có thể là tài khoản thật có email chứa chuỗi này.
+      console.log(`  ⚠ BỎ QUA ${biLoai.length} tài khoản server trả về nhưng KHÔNG bắt đầu bằng ${TIEN_TO_TK}:`);
+      for (const u of biLoai) console.log(`      ${u.userName}${u.email ? ` <${u.email}>` : ''}`);
+    }
     for (const u of users) {
       if (!CONFIRM) { console.log(`  · ${u.userName}`); continue; }
       const d = await c.json('DELETE', `/api/identity/users/${u.id}`);

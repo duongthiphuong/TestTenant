@@ -7,36 +7,36 @@
 //   ... --only=PQ-03.1,INT-05.2      chỉ chạy vài case
 //   ... --id=PQ-05                   chạy mọi case có ID bắt đầu bằng PQ-05
 //
+// Bộ này chạy nhóm INT/RPT. Nhóm PQ (phân quyền) đã tách sang MTTQ/phanquyen/script/.
+//
 // Đầu ra (ghi đè sau MỖI case — crash giữa chừng vẫn còn kết quả đã chạy):
-//   MTTQ/phanquyen/ket-qua/RESULT.md   BÁO CÁO — được commit, ghi đè mỗi lượt
-//   qa/engine/results/RESULT-latest.json       dữ liệu thô — .gitignore, ghi đè mỗi lượt
+//   MTTQ/results/caobang/RESULT.md      BÁO CÁO — được commit, ghi đè mỗi lượt
+//   qa/engine/results/RESULT-<ts>.json  dữ liệu thô — .gitignore
 
 const fs = require('fs');
 const path = require('path');
-const { Client, decodeEntities, isDenied, BASE } = require('./lib/client');
+const { Client, isDenied, BASE } = require('./lib/client');
+const { docTrangThaiHoSo } = require('./lib/dom');
+const { val, bienBatBuoc } = require('./lib/cli');
 const CASES = require('./cases');
 
-const args = process.argv.slice(2);
-const val = (f, d) => { const a = args.find((x) => x.startsWith(`--${f}=`)); return a ? a.split('=')[1] : d; };
-const ONLY = val('only', null)?.split(',').map((s) => s.trim());
-const PREFIX = val('id', null);
+const ONLY = val('only')?.split(',').map((s) => s.trim());
+const PREFIX = val('id');
 
-const ADMIN_PASS = process.env.MTTQ_ADMIN_PASS;
-const QA_PASS = process.env.MTTQ_QA_PASS;
-if (!ADMIN_PASS || !QA_PASS) { console.error('Cần cả MTTQ_ADMIN_PASS và MTTQ_QA_PASS.'); process.exit(1); }
-
-const plain = (h) => decodeEntities(String(h || '')
-  .replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ');
+const ADMIN_PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../../phanquyen/tai-khoan/mat-khau.example.md.');
+const QA_PASS = bienBatBuoc('MTTQ_QA_PASS', 'Xem ../../phanquyen/tai-khoan/mat-khau.example.md.');
 
 // Hai đích khác nhau, cố ý:
-//   .json → qa/engine/results/RESULT-latest.json  dữ liệu thô, .gitignore, ghi đè mỗi lượt
-//   .md   → MTTQ/phanquyen/ket-qua/RESULT.md      BÁO CÁO, ĐƯỢC COMMIT
-// Báo cáo .md là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại ra kết quả khác,
-// không tái tạo được. Để .md trong .gitignore là mất dấu vết đợt test (xem git log).
-// JSON thô chỉ để soi khi cần — một file latest, không đẻ RESULT-<ts>.json mỗi lần chạy.
+//   .json → qa/engine/results/       dữ liệu thô, .gitignore, chỉ để soi khi cần
+//   .md   → MTTQ/results/caobang/    BÁO CÁO, ĐƯỢC COMMIT
+// Báo cáo một lượt chạy là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại
+// ra kết quả khác, không tái tạo được. Để nó trong .gitignore là mất dấu vết đợt test.
+const stamp = new Date().toISOString().replace(/[-:T]/g, '').replace(/^(\d{8})(\d{6}).*$/, '$1-$2');
 const OUT = path.join(__dirname, 'results');
-const OUT_BAOCAO = path.join(__dirname, '..', '..', 'phanquyen', 'ket-qua');
-const OUT_JSON = path.join(OUT, 'RESULT-latest.json');
+const OUT_BAOCAO = path.join(__dirname, '..', '..', 'results', 'caobang');
+const OUT_JSON = path.join(OUT, `RESULT-${stamp}.json`);
+// MỘT file duy nhất, ghi đè mỗi lượt chạy — đính ngày vào tên thì mỗi ngày đẻ một file,
+// vài tuần sau không ai biết file nào là hiện trạng. Muốn tra lịch sử thì xem git log.
 const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
 
 (async () => {
@@ -52,7 +52,8 @@ const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
   const cacheDangNhap = new Map();
   const ctx = {
     admin,
-    taiKhoan: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'phanquyen', 'tai-khoan.json'), 'utf8')).accounts,
+    // Danh sách tài khoản fixture dùng chung với bộ phân quyền — nguồn duy nhất ở phanquyen/.
+    taiKhoan: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'phanquyen', 'tai-khoan', 'tai-khoan.json'), 'utf8')).accounts,
     hoSo: [],
     async dangNhap(user) {
       if (cacheDangNhap.has(user)) return cacheDangNhap.get(user);
@@ -64,28 +65,32 @@ const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
     },
   };
 
-  // Nạp hồ sơ test + đọc trạng thái hiện thời (mã tra cứu, cờ công khai) — nhiều case cần
-  const f = path.join(OUT, 'created-petitions.json');
+  // Nạp hồ sơ test + đọc trạng thái hiện thời (mã tra cứu, cờ công khai) — nhiều case cần.
+  //
+  // Đọc từ phanquyen/script/results/ vì các script fixture-*/cleanup chỉ có MỘT bản duy nhất,
+  // đặt ở phanquyen/script/. Nhân đôi chúng sẽ đẻ ra hai sổ hồ sơ đã tạo rời nhau, và hồ sơ
+  // do bản này tạo thì bản kia không dọn được — trên UAT có dữ liệu công dân thật, đó là
+  // rủi ro không chấp nhận được.
+  const f = path.join(__dirname, '..', '..', 'phanquyen', 'script', 'results', 'created-petitions.json');
   if (fs.existsSync(f)) {
     for (const p of JSON.parse(fs.readFileSync(f, 'utf8'))) {
       if (!p.id) continue;
       const r = await admin.get(`/admin/Petitions/Detail/${p.id}`);
       if (isDenied(r) || r.status === 404) continue;
-      const t = plain(await r.text());
-      const i = t.indexOf('Mã tra cứu');
-      const b = i >= 0 ? t.slice(i, i + 1200) : t;
-      ctx.hoSo.push({
-        ...p,
-        maHoSo: (t.match(/KN-\d{8}-[A-F0-9]+/) || [])[0] || p.code,
-        maTraCuu: (t.match(/TC-\d{8}-[A-F0-9]+/) || [])[0] || null,
-        giaiDoan: (b.match(/Giai đoạn\s+(.{3,70}?)\s+Trạng thái/) || [])[1] || null,
-        congKhai: (b.match(/Công khai hồ sơ\s+(Không công khai|Công khai)/) || [])[1] || null,
-      });
+      const s = docTrangThaiHoSo(await r.text());
+      ctx.hoSo.push({ ...p, ...s, maHoSo: s.maHoSo || p.code });
     }
   }
 
   const chay = CASES.filter((c) => (!ONLY || ONLY.includes(c.id)) && (!PREFIX || c.id.startsWith(PREFIX)));
   console.log(`Môi trường: ${BASE}`);
+  if (ONLY || PREFIX) {
+    // Chạy lẻ chỉ để soi nhanh lúc đang sửa. Nó KHÔNG phải một lượt verify:
+    // fix một chỗ có thể làm hỏng chỗ khác, chạy lẻ thì không bao giờ thấy.
+    console.log(`\n⚠  CHẠY LẺ ${chay.length}/${CASES.length} case — KHÔNG dùng kết quả này để kết luận "đã fix".`);
+    console.log('   Verify phải chạy ĐỦ bộ: node run-cases.js (không kèm --only/--id).');
+    console.log('   Báo cáo RESULT.md sinh ra từ lượt lẻ chỉ phản ánh các case đã chạy.\n');
+  }
   console.log(`Hồ sơ test: ${ctx.hoSo.length ? ctx.hoSo.map((h) => `${h.maHoSo}(${h.giaiDoan})`).join(' · ') : '(không có)'}`);
   console.log(`Chạy ${chay.length}/${CASES.length} case\n`);
 
@@ -122,7 +127,8 @@ function render(kq, ctx) {
   const L = [];
   L.push('# Kết quả chạy case — MTTQ Cao Bằng', '');
   L.push(`Ngày: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} · Môi trường: \`${BASE}\``);
-  L.push(`Nguồn case: \`../../testcase/CASE-LIST-pub-int-rpt.md (nhóm PUB/INT/RPT) và ../../phanquyen/testcase.md (nhóm PQ)\` · Chạy bởi: \`qa/engine/run-cases.js\` (chỉ đọc)`, '');
+  L.push(`Nguồn case: \`MTTQ/testcase/CASE-LIST-pub-int-rpt.md\` (nhóm PUB/INT/RPT) · Chạy bởi: \`qa/engine/run-cases.js\` (chỉ đọc)`, '');
+  L.push('', '> Nhóm `PQ` (phân quyền) có bộ riêng: `MTTQ/phanquyen/` — kết quả ở `phanquyen/ket-qua/RESULT.md`.', '');
   L.push(`**PASS ${dem('PASS')} · FAIL ${dem('FAIL')} · BLOCKED ${dem('BLOCKED')}** trên tổng ${kq.length} case`, '');
   if (ctx.hoSo.length) {
     L.push('Hồ sơ test dùng trong đợt chạy:', '');

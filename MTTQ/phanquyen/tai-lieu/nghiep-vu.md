@@ -1,4 +1,4 @@
-# Kiểm phân quyền MTTQ Cao Bằng — Hướng dẫn
+﻿# Kiểm phân quyền MTTQ Cao Bằng — Hướng dẫn
 
 **Mục tiêu:** trả lời 3 câu — *ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì* — trên cả luồng
 xã và luồng tỉnh.
@@ -6,8 +6,8 @@ xã và luồng tỉnh.
 **Cách đọc file này:** đọc theo thứ tự từ trên xuống, đừng nhảy cóc. Mục 1 là luật chơi, mục 2 là
 dữ liệu cần có trước khi chạy, mục 3 là cách chạy, mục 4 là cách chấm điểm.
 
-Chạy bằng `qa/engine/` (HTTP thuần, không cần browser, không phụ thuộc gói ngoài). Case đã hiện
-thực nằm ở `qa/engine/cases.js`. **Không phải mọi case dưới đây đã có code** — xem bảng coverage
+Chạy bằng `../script/` (HTTP thuần, không cần browser, không phụ thuộc gói ngoài). Case đã hiện
+thực nằm ở `../script/cases/`. **Không phải mọi case dưới đây đã có code** — xem bảng coverage
 ở mục 5.
 
 > ⚠️ **Luật số một:** bảng kỳ vọng ở mục 2.2/2.3 là do **khách chốt**, không phải suy ra từ quan
@@ -143,7 +143,8 @@ node run-cases.js                 # toàn bộ, chỉ đọc, an toàn
 node run-cases.js --id=PQ-05      # riêng một nhóm
 ```
 
-Kết quả ghi vào `qa/engine/results/RESULT-latest.json` (thô) và `phanquyen/ket-qua/RESULT.md` (báo cáo).
+Chạy từ thư mục `../script/`. Báo cáo ghi vào `../ket-qua/RESULT.md` (được commit); dữ liệu thô
+vào `../script/results/RESULT-<ts>.json` (đã `.gitignore`).
 
 ---
 
@@ -162,17 +163,29 @@ Kết quả ghi vào `qa/engine/results/RESULT-latest.json` (thô) và `phanquye
 
 ## 5. Coverage — case nào đã tự động, case nào còn thủ công
 
-Đối chiếu với `testcase/CASE-LIST-pub-int-rpt.md` phần PQ. Cột "Tự động" trống nghĩa là **chưa có code**,
-phải chạy tay theo bước mô tả trong CASE-LIST.
+Đối chiếu với `../testcase/testcase.md`. Cột "Tự động" trống nghĩa là **chưa có code**,
+phải chạy tay theo bước mô tả trong file đó.
 
-| Nhóm | Việc kiểm | Tự động (`cases.js`) |
-|---|---|---|
-| `PQ-01` | Đối chiếu ma trận quyền thật vs §0.5 | ⚠️ chỉ có `PQ-01.2`, `PQ-01.6` — **`PQ-01.1` (chốt đường cơ sở, chạy đầu tiên) chưa có code**. `PQ-01.2` giờ đã CONFIRMED-BUG (không còn suspected) sau khi R-06 chốt mở rộng 2026-08-11 — nhưng chỉ kiểm được 3/9 khả năng của `ADMIN_SUPER` (phần còn lại không phải quyền trong ma trận, cần case hành vi riêng, **chưa viết**) |
-| `PQ-02` | Hiệu lực quyền ở backend (gọi thẳng API, đổi quyền có hiệu lực ngay, khóa tài khoản) | ❌ chưa có case nào — đây là nhóm lõi của kiểm phân quyền, ưu tiên viết trước |
-| `PQ-03` | Phạm vi dữ liệu theo đơn vị | ✅ `PQ-03.1`, `PQ-03.2`, `PQ-03.4` |
-| `PQ-04` | Tổ hợp nhiều vai trò / nhiều đơn vị | ⚠️ chỉ có `PQ-04.3` (tài khoản trắng) — `PQ-04.1`/`PQ-04.2` (hợp quyền, hợp phạm vi) chưa có |
-| `PQ-05` | Quản trị vai trò, menu, màn hình | ✅ phần lớn: `.5` `.6` `.7` `.8` `.9` `.10` `.11` `.12` |
-| `PQ-06` | Ranh giới người được giao xử lý (R-02) | ⚠️ chỉ có `PQ-06.4`, `PQ-06.5`, `PQ-06.7`, `PQ-06.8` (mới, 2026-08-11) — **`PQ-06.1`/`.2`/`.3`/`.6` (đúng phần lõi của R-02) chưa có**, phải chạy tay |
+> **41 case có kịch bản · 21 đã có code · 20 phải chạy tay.** Không còn case nào có code mà thiếu
+> kịch bản (dựng đủ 2026-08-11). Đối chiếu **từng ID** ở sheet **"Doi chieu code"** của
+> `../testcase/PQ-testcase.xlsx` (sinh bằng `node ../testcase/xuat-testcase-excel.js`).
+
+| Nhóm | Việc kiểm | Đã có code | Còn chạy tay |
+|---|---|---|---|
+| `PQ-01` | Đối chiếu ma trận quyền thật vs `ma-tran-quyen.md` | `.2` `.6` `.7` | `.1` `.3` `.4` `.5` `.8` `.9` |
+| `PQ-02` | Hiệu lực quyền ở backend (gọi thẳng API, đổi quyền có hiệu lực ngay, khoá tài khoản) | ❌ **không có case nào** | `.1` `.2` `.3` |
+| `PQ-03` | Phạm vi dữ liệu theo đơn vị | `.1` `.2` `.4` `.5` | `.3` |
+| `PQ-04` | Tổ hợp nhiều vai trò / nhiều đơn vị | `.3` (tài khoản trắng) | `.1` `.2` |
+| `PQ-05` | Quản trị vai trò, menu, màn hình | `.5` `.6` `.7` `.8` `.9` `.11` `.12` | `.1` `.2` `.3` `.4` |
+| `PQ-06` | Ranh giới người được giao xử lý (R-02) | `.4` `.5` `.7` `.8` `.9` `.10` | `.1` `.2` `.3` `.6` |
+
+**Hai chỗ hổng lớn nhất, dù bảng trên trông đã phủ nhiều:**
+- `PQ-02` **trống hoàn toàn** — đây là nhóm lõi: quyền có được backend thực thi không, hay chỉ ẩn
+  nút ở UI. Không có nó thì mọi case khác chỉ chứng minh được "giao diện trông đúng".
+- `PQ-01.2` tuy có code nhưng chỉ đọc được **3/9** khả năng của `ADMIN_SUPER` theo `R-06`. Sáu khả
+  năng còn lại không tồn tại như mục riêng trong ma trận 63 quyền (chúng đi theo cơ chế "người
+  được giao xử lý bước"), nên **không thể** kiểm bằng cách đọc ma trận — cần case hành vi riêng,
+  chưa viết.
 
 **Ưu tiên viết tiếp theo thứ tự:** `PQ-01.1` → `PQ-02.1` (gọi thẳng handler ghi bằng tài khoản
 thiếu quyền) → `PQ-06.1`/`.2` (ranh giới người xử lý — case quan trọng nhất nhóm PQ-06, theo ghi

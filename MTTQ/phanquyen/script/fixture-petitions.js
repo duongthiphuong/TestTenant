@@ -16,35 +16,19 @@
 const fs = require('fs');
 const path = require('path');
 const { Client, parseForm, extractToken, isDenied } = require('./lib/client');
+const { val, co, bienBatBuoc, congChanGhi } = require('./lib/cli');
 
 const MARK = 'QA-AUTOTEST';
 const OUT_DIR = path.join(__dirname, 'results');
 const OUT_FILE = path.join(OUT_DIR, 'created-petitions.json');
 
-const args = process.argv.slice(2);
-const has = (f) => args.includes(f);
-const val = (f, d) => {
-  const a = args.find((x) => x.startsWith(`--${f}=`));
-  return a ? a.split('=')[1] : d;
-};
-
-const DISCOVER = has('--discover');
+const DISCOVER = co('discover');
 const COUNT = Number(val('count', 1));
 const LEVEL = val('level', 'xa'); // xa | tinh
 
 const USER = process.env.MTTQ_ADMIN_USER || 'admin';
-const PASS = process.env.MTTQ_ADMIN_PASS;
-if (!PASS) {
-  console.error('Thiếu MTTQ_ADMIN_PASS. Lấy từ qa/account.md (đã .gitignore) rồi export.');
-  process.exit(1);
-}
-if (!DISCOVER && process.env.MTTQ_ALLOW_CREATE !== '1') {
-  console.error(
-    'Script này TẠO hồ sơ trên UAT có dữ liệu thật của công dân.\n' +
-      'Chạy `--discover` để xem form trước, hoặc đặt MTTQ_ALLOW_CREATE=1 nếu thực sự muốn tạo.',
-  );
-  process.exit(1);
-}
+const PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
+congChanGhi('MTTQ_ALLOW_CREATE', 'TẠO hồ sơ trên UAT có dữ liệu thật của công dân', 'discover');
 
 /** Chọn option "thật" đầu tiên: bỏ value rỗng và các mục giữ chỗ kiểu "Tất cả"/"— Chọn —". */
 function firstRealOption(field) {
