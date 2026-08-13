@@ -4,7 +4,7 @@
 // Mô tả bằng lời của từng case: ../../testcase/testcase.md (cùng ID).
 // Ba kết luận được phép và luật chấm: ../lib/ket-luan.js.
 
-const { isDenied } = require('../lib/client');
+const { isDenied, decodeEntities } = require('../lib/client');
 const { plain, danhSach, khaNangGhi, docTrangThaiHoSo } = require('../lib/dom');
 const { PASS, FAIL, BLOCKED } = require('../lib/ket-luan');
 
@@ -239,23 +239,40 @@ module.exports = [
 
   {
     id: 'PQ-06.5', uuTien: 'P1', loai: 'Functional',
-    ten: 'Không có đường tắt bỏ qua bước duyệt trong cấu hình quy trình',
+    ten: 'Đường tắt bỏ bước chỉ được là "Trả kết quả" theo R-15',
     async run(ctx) {
+      // ★ KỲ VỌNG ĐÃ ĐẢO CHIỀU 2026-08-12 (R-15). Bản trước chấm "mọi đường tắt đều là lỗi"
+      // và vì thế FAIL oan: khách đã chốt **đi tắt các bước là ĐƯỢC PHÉP** với nút "Trả kết quả"
+      // (xã `B1_B4`/`B2_B4`, tỉnh `B1_B6`/`B2_B6`), đóng câu hỏi H-01.
+      //
+      // Nhưng R-15 chỉ hợp thức hoá đúng nút "Trả kết quả" — KHÔNG nói gì về các cú nhảy khác.
+      // Nên case này chia ba, thay vì gộp tất cả thành "đường tắt":
+      //   · đi 1 bước (Bn → Bn+1)          → bình thường
+      //   · nhảy bước nhưng nhãn "Trả kết quả" → hợp lệ theo R-15
+      //   · nhảy bước với nhãn KHÁC        → ngoài phạm vi R-15, KHÔNG tự chấm.
+      //     Không có quy tắc nào phủ thì không được suy diễn thành lỗi, cũng không được coi
+      //     là hợp lệ — trả BLOCKED và đẩy thành câu hỏi cho khách (luật chấm 2).
+      //
       // Hai nguồn, vì mỗi nguồn chỉ thấy một phần:
-      //  · Trang chi tiết hồ sơ: có data-action-code thật, NHƯNG chỉ của bước hồ sơ đang đứng.
-      //  · Trang cấu hình quy trình: liệt kê chuyển bước dạng chữ "… → B4 — <tên bước>",
-      //    NHƯNG mặc định chỉ hiện bước đang chọn (B1).
-      // Không nguồn nào phủ hết mọi bước ⇒ khi không quan sát được chuyển bước nào thì
-      // phải trả BLOCKED, KHÔNG được kết luận "không có đường tắt".
-      const tat = [];
+      //  · Trang chi tiết hồ sơ: có data-action-code THẬT kèm nhãn, nhưng chỉ của bước đang đứng.
+      //  · Trang cấu hình quy trình: liệt kê dạng chữ "… → B4 — <tên bước>", mặc định chỉ hiện B1.
+      // Không nguồn nào phủ hết mọi bước ⇒ không quan sát được thì BLOCKED, không kết luận.
+      const hopLe = [];      // nhảy bước, nhãn "Trả kết quả" — R-15 cho phép
+      const chuaRo = [];     // nhảy bước, nhãn khác — chưa có quy tắc
       let soChuyenBuocQuanSatDuoc = 0;
 
       for (const hs of ctx.hoSo) {
         const r = await ctx.admin.get(`/admin/Petitions/Detail/${hs.id}`);
         if (isDenied(r) || r.status === 404) continue;
-        for (const m of (await r.text()).matchAll(/data-action-code="(B(\d+)_B(\d+))"/g)) {
+        const html = await r.text();
+        const nhan = new Map([...html.matchAll(/data-action-code="([^"]+)"[^>]*data-action-label="([^"]+)"/g)]
+          .map((m) => [m[1], decodeEntities(m[2])]));
+        for (const m of html.matchAll(/data-action-code="(B(\d+)_B(\d+))"/g)) {
           soChuyenBuocQuanSatDuoc++;
-          if (+m[3] - +m[2] > 1) tat.push(`${hs.maHoSo}@${hs.giaiDoan}: ${m[1]}`);
+          if (+m[3] - +m[2] <= 1) continue;
+          const label = nhan.get(m[1]) || '(không đọc được nhãn)';
+          const dong = `${m[1]} "${label}" @${hs.giaiDoan}`;
+          (/trả kết quả/i.test(label) ? hopLe : chuaRo).push(dong);
         }
       }
       for (const qt of ['QT_XA', 'QT_TINH']) {
@@ -265,17 +282,21 @@ module.exports = [
         const buocDangMo = Number((t.match(/\bB(\d+)\b/) || [])[1] || 1);
         for (const m of t.matchAll(/→\s*B(\d+)\s*—/g)) {
           soChuyenBuocQuanSatDuoc++;
-          if (+m[1] - buocDangMo > 1) tat.push(`${qt}: B${buocDangMo} → B${m[1]}`);
+          // Nguồn này không kèm nhãn hành động nên không phân loại được theo R-15 — chỉ đếm.
+          if (+m[1] - buocDangMo > 1) chuaRo.push(`${qt}: B${buocDangMo} → B${m[1]} (trang cấu hình, không có nhãn)`);
         }
       }
 
-      const kyVong = 'Mọi chuyển bước đi đúng 1 bước (Bn → Bn+1); không có đường nhảy vượt bước duyệt';
+      const kyVong = 'R-15: nhảy bước chỉ hợp lệ khi là nút "Trả kết quả"; cú nhảy mang nhãn khác chưa có quy tắc';
       if (!soChuyenBuocQuanSatDuoc) {
         return BLOCKED('không quan sát được chuyển bước nào — hồ sơ test đang ở bước cuối và trang cấu hình chỉ hiện bước B1');
       }
-      return tat.length
-        ? FAIL(kyVong, `có ${[...new Set(tat)].length} đường tắt`, [...new Set(tat)].join(' · '))
-        : BLOCKED(`quan sát được ${soChuyenBuocQuanSatDuoc} chuyển bước, chưa thấy đường tắt — nhưng CHƯA phủ hết mọi bước của cả hai quy trình nên không kết luận PASS`);
+      const bc = `quan sát ${soChuyenBuocQuanSatDuoc} chuyển bước · hợp lệ theo R-15: ${[...new Set(hopLe)].join(', ') || 'không có'}`;
+      if (chuaRo.length) {
+        return BLOCKED(`${[...new Set(chuaRo)].length} cú nhảy bước KHÔNG mang nhãn "Trả kết quả" nên R-15 không phủ`
+          + ` — cần khách chốt có hợp lệ không: ${[...new Set(chuaRo)].join(' · ')} · (${bc})`);
+      }
+      return PASS(kyVong, `mọi cú nhảy quan sát được đều là "Trả kết quả"`, bc);
     },
   },
 ];

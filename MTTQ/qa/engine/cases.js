@@ -17,7 +17,13 @@ const { Client, isDenied } = require('./lib/client');
 const { plain, danhSach } = require('./lib/dom');
 const { PASS, FAIL, BLOCKED } = require('./lib/ket-luan');
 
+// Nhóm TQ (đúng đắn số liệu màn Tổng quan `/admin/Home`) để ở file riêng vì nó có tầng đo riêng
+// (`lib/tong-quan.js`) và quét TOÀN BỘ tài khoản — trộn vào đây thì file này phình và khó review.
+const TQ = require('./cases-tq');
+
 module.exports = [
+  ...TQ,
+
   // ─────────────────────────── INT-03 · Danh sách hồ sơ ───────────────────────────
   {
     id: 'INT-03.2', uuTien: 'P0', loai: 'Functional',

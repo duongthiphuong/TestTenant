@@ -4,7 +4,6 @@
 // Mô tả bằng lời của từng case: ../../testcase/testcase.md (cùng ID).
 // Ba kết luận được phép và luật chấm: ../lib/ket-luan.js.
 
-const { isDenied } = require('../lib/client');
 const { plain, danhSach } = require('../lib/dom');
 const { PASS, FAIL, BLOCKED } = require('../lib/ket-luan');
 
@@ -32,17 +31,26 @@ module.exports = [
         const a = await ctx.dangNhap(ua);
         const b = await ctx.dangNhap(ub);
         if (!a || !b) continue;
-        const da = await danhSach(a, 'Processing');
-        const db = await danhSach(b, 'Processing');
+        // Trần cao: đây là case chứng minh HAI PHẠM VI RỜI NHAU, mà kết luận đó chỉ đứng vững
+        // khi đối chiếu ĐỦ cả hai tập. Tài khoản Phường Thục Phán đang thấy ~2.700 hồ sơ nên
+        // trần mặc định 300 chỉ cho ra một mẫu, và mẫu thì không kết luận được (luật 4).
+        const da = await danhSach(a, 'Processing', 5000);
+        const db = await danhSach(b, 'Processing', 5000);
         if (!da || !db) continue;
         daThu.push(`${ua.replace('QA-AT-', '')}=${da.tong}/${ub.replace('QA-AT-', '')}=${db.tong}`);
         if (!da.tong && !db.tong) continue;                      // cặp này không có dữ liệu, thử cặp sau
         const chung = da.ids.filter((x) => db.ids.includes(x));
         const kyVong = 'Cùng vai trò, khác đơn vị → không thấy chung hồ sơ nào ở chế độ Đang xử lý';
-        const bc = `${ua}=${da.tong} hồ sơ · ${ub}=${db.tong} hồ sơ`;
-        return chung.length
-          ? FAIL(kyVong, `${chung.length} hồ sơ trùng`, `${bc} · trùng: ${chung.slice(0, 3).join(', ')}`)
-          : PASS(kyVong, `giao nhau 0 hồ sơ`, bc);
+        // Nói rõ phép đo phủ được bao nhiêu: bên nào vượt trần phân trang thì `ids` chỉ là MẪU.
+        // Tìm thấy hồ sơ trùng ⇒ chứng minh được sai; không tìm thấy trên mẫu ⇒ CHƯA chứng minh
+        // được hai phạm vi rời nhau, nên không được ghi PASS (luật 3: đo mơ hồ thì BLOCKED).
+        const du = da.duIds && db.duIds;
+        const bc = `${ua}=${da.tong} hồ sơ · ${ub}=${db.tong} hồ sơ`
+          + ` · đối chiếu ${da.ids.length}×${db.ids.length} ID${du ? ' (toàn bộ)' : ' (MẪU, chưa phủ hết)'}`;
+        if (chung.length) return FAIL(kyVong, `${chung.length} hồ sơ trùng`, `${bc} · trùng: ${chung.slice(0, 3).join(', ')}`);
+        return du
+          ? PASS(kyVong, 'giao nhau 0 hồ sơ', bc)
+          : BLOCKED(`giao nhau 0 hồ sơ trên mẫu, nhưng mẫu chưa phủ hết phạm vi — chưa kết luận được (${bc})`);
       }
       return BLOCKED(`không cặp đối chứng nào có bên nào giữ hồ sơ — đã thử: ${daThu.join(' · ') || 'không cặp nào đăng nhập được'}`);
     },
@@ -115,10 +123,11 @@ module.exports = [
       for (const a of so) {
         const c = await ctx.dangNhap(a.user);
         if (!c) continue;
-        const r = await c.get('/admin/Petitions?AccessMode=Processing');
-        if (isDenied(r) || r.status >= 400) { loi.push(`${a.user}: màn hồ sơ bị chặn (${r.status})`); continue; }
-        const html = await r.text();
-        const ids = [...new Set([...html.matchAll(/\/admin\/Petitions\/Detail\/([0-9a-f-]{36})/g)].map((m) => m[1]))];
+        // Phải qua danhSach(): màn danh sách render bằng JS nên đếm link Detail trong HTML
+        // server luôn ra 0, kể cả khi Sở thật sự được giao hồ sơ. Xem ghi chú ../lib/dom.js.
+        const ds = await danhSach(c, 'Processing');
+        if (!ds) { loi.push(`${a.user}: màn hồ sơ bị chặn`); continue; }
+        const ids = ds.ids;
 
         // Đối chứng bằng quyền admin: hồ sơ Sở nhìn thấy có thật sự liên quan tới đơn vị đó không
         let ghiChu = '0 hồ sơ';

@@ -69,15 +69,42 @@ const MARK = 'QA-AUTOTEST';
         continue;
       }
 
-      // Xoá mềm qua route thật của module (nút "Xóa hồ sơ" ở màn danh sách)
-      const res = await c.postForm(`/admin/Petitions/Delete/${p.id}`, {});
-      const ok = res.status < 400 && !isDenied(res);
+      // Xoá mềm — ĐÚNG request mà nút "Xóa hồ sơ" ở màn danh sách gửi đi.
+      // Bản trước gọi `POST /admin/Petitions/Delete/{id}`: route đó KHÔNG tồn tại, trả 404 cho
+      // mọi hồ sơ, nên cả lượt dọn báo "✗ … xoá tay" mà không ai đọc kỹ ⇒ dữ liệu test tồn đọng
+      // qua nhiều đợt (13 hồ sơ QA-AUTOTEST còn sống tính tới 2026-08-13). Bắt bằng Playwright
+      // network log 2026-08-13, xác nhận trả 204.
+      const res = await c.json('DELETE', `/api/app/petition/${p.id}`);
+      const ok = res.status === 204 || res.status === 200;
       console.log(`  ${ok ? '✓' : '✗'} ${p.code || p.id}${ok ? '' : ` — status ${res.status}, xoá tay tại /admin/Petitions`}`);
       if (!ok) remain.push(p);
     }
+
+    // ---- Sweeper: hồ sơ QA-AUTOTEST có trên hệ thống mà KHÔNG có trong sổ cục bộ ----
+    // `created-petitions.json` nằm trong .gitignore nên chỉ tồn tại trên máy đã chạy fixture;
+    // chạy dọn từ máy khác, hoặc sau khi script gãy giữa chừng, thì sổ luôn thiếu. Quét thẳng
+    // theo tiền tố mới biết thực sự còn sót gì.
+    const quet = await c.json('GET', '/api/app/petition?' + new URLSearchParams({
+      accessMode: 'Processing', filter: MARK, includeDeleted: 'false',
+      sorting: 'CreationTime DESC', skipCount: '0', maxResultCount: '100',
+    }));
+    const sot = (quet.data?.items || []).filter((p) => `${p.title || ''} ${p.contentPreview || ''} ${p.senderDisplayName || ''}`.includes(MARK));
+    if (sot.length) {
+      console.log(`\n  Sweeper: còn ${sot.length} hồ sơ mang "${MARK}" trên hệ thống ngoài sổ cục bộ`);
+      // Dùng `p.id` (GUID) chứ KHÔNG phải `p.petitionId` — field đó chứa MÃ hồ sơ dạng
+      // `KN-2026…`, gửi lên thì server trả 400 "The value 'KN-…' is not valid".
+      for (const p of sot) {
+        if (!CONFIRM) { console.log(`    · ${p.petitionId || p.trackingCode} — ${(p.title || '').slice(0, 50)}`); continue; }
+        const d = await c.json('DELETE', `/api/app/petition/${p.id}`);
+        console.log(`    ${d.status === 204 || d.status === 200 ? '✓' : '✗'} ${p.petitionId || p.trackingCode} (status ${d.status})`);
+      }
+    } else {
+      console.log(`\n  Sweeper: không còn hồ sơ "${MARK}" nào ngoài sổ.`);
+    }
+
     if (CONFIRM) {
       fs.writeFileSync(CREATED, JSON.stringify(remain, null, 2));
-      console.log(`  → còn lại ${remain.length} hồ sơ chưa dọn được.`);
+      console.log(`  → còn lại ${remain.length} hồ sơ trong sổ chưa dọn được.`);
     }
   }
 

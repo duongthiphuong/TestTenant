@@ -101,18 +101,67 @@ const tomTatQuyen = (kn) => [
  * Đếm hồ sơ + đọc bộ lọc trên màn danh sách, theo chế độ xem.
  * `mode`: `Processing` (đang giữ) · `Following` (đã chuyển đi) · bỏ trống = mặc định của hệ thống.
  * Trả `null` khi bị chặn — caller phải phân biệt "bị chặn" với "thấy 0 hồ sơ".
+ *
+ * ★ 2026-08-13 — ĐỔI NGUỒN SỐ LIỆU TỪ HTML SANG API. Đọc kỹ trước khi sửa lại.
+ *
+ * `/admin/Petitions` KHÔNG còn render danh sách ở phía server. HTML trả về chứa
+ * `<tbody id="cvPetitionListBody"></tbody>` rỗng và ô đếm là placeholder
+ * `<p class="cv-al-stat__value" data-cv-kpi="total">—</p>`; JS trên trang mới gọi
+ * `/api/app/petition` rồi đổ vào. Bản cũ của hàm này regex `Tổng hồ sơ\s+([\d.]+)` trên HTML
+ * server nên **luôn** trả `tong=NaN` và `ids=[]` — với MỌI tài khoản, kể cả `admin` đang thấy
+ * 3.841 hồ sơ trên trình duyệt. Đó là phép đo mù, và nó đã bị đọc nhầm thành "UAT sập"
+ * trong BUG-LIST ngày 12/8.
+ *
+ * Đây đúng là cái bẫy README §"Bẫy đã sập hai lần" mô tả ở `INT-05.2`: trang render bằng JS
+ * thì HTML server luôn rỗng. Lần này nó sập ở màn danh sách.
+ *
+ * Query string dưới đây chép đúng request trang thật gửi (bắt bằng Playwright network log
+ * 2026-08-13), kể cả các tham số rỗng — đừng lược bớt.
+ *
+ * Chỉ `soDonViDropdown` còn đọc từ HTML: `<select>` bộ lọc vẫn do server render.
  */
-async function danhSach(c, mode) {
+async function danhSach(c, mode, gioiHan = 300) {
   const r = await c.get(`/admin/Petitions${mode ? `?AccessMode=${mode}` : ''}`);
   if (isDenied(r)) return null;
-  const html = await r.text();
-  const t = plain(html);
-  const f = parseForm(html);
+  const f = parseForm(await r.text());
   const donVi = Object.entries(f).find(([n]) => /AssignedOrganizationUnit/i.test(n));
+  const soDonViDropdown = donVi ? donVi[1].options.filter((o) => o.value).length : null;
+
+  const trang = async (skip, lay) => c.json('GET', '/api/app/petition?' + new URLSearchParams({
+    accessMode: mode || 'Processing',
+    filter: '', status: '', categoryId: '', handlingLevel: '', assignedOrganizationUnitId: '',
+    fromDate: '', toDate: '', overdueOnly: 'false', includeDeleted: 'false',
+    sorting: 'CreationTime DESC', skipCount: String(skip), maxResultCount: String(lay),
+  }));
+
+  const dau = await trang(0, 100);
+  // Tài khoản không đủ quyền bị từ chối bằng `200` + HTML trang AccessDenied (lỗi L-05),
+  // nên `status` không phân biệt được. Mốc tin cậy duy nhất: đọc được `totalCount` hay không.
+  // Không đọc được ⇒ `null` (bị chặn), TUYỆT ĐỐI không quy về 0 — đó là hai kết luận khác nhau.
+  if (!dau.data || dau.data.totalCount === undefined) return null;
+
+  const tong = dau.data.totalCount;
+  // ★ GUID nằm ở `id`, KHÔNG phải `petitionId` — `petitionId` chứa MÃ HỒ SƠ dạng
+  // `KN-20260811-25CE1151`. Tên field đặt ngược trực giác và đã lừa được một lần: lấy nhầm
+  // `petitionId` thì `ids` toàn mã, mọi phép `ids.includes(hoSo.id)` đều trượt (PQ-06.8 BLOCKED
+  // oan) và DELETE theo id trả 400 "The value 'KN-…' is not valid".
+  const ids = (dau.data.items || []).map((p) => p.id).filter(Boolean);
+  // API chặn trần 100 bản ghi mỗi lượt, phải phân trang. Có trần `gioiHan` vì tài khoản tỉnh
+  // thấy hàng nghìn hồ sơ — tải hết chỉ để so giao nhau là lãng phí.
+  while (ids.length < Math.min(tong, gioiHan)) {
+    const tiep = await trang(ids.length, 100);
+    const items = (tiep.data && tiep.data.items) || [];
+    if (!items.length) break;
+    ids.push(...items.map((p) => p.id).filter(Boolean));
+  }
+
   return {
-    tong: Number((t.match(/Tổng hồ sơ\s+([\d.]+)/) || [])[1]?.replace(/\./g, '') ?? NaN),
-    ids: [...new Set([...html.matchAll(/\/admin\/Petitions\/Detail\/([a-f0-9-]{36})/gi)].map((m) => m[1]))],
-    soDonViDropdown: donVi ? donVi[1].options.filter((o) => o.value).length : null,
+    tong,
+    ids: [...new Set(ids)],
+    // `false` nghĩa là `ids` chỉ là MẪU chứ không phải toàn bộ phạm vi — case nào kết luận
+    // "không giao nhau" phải nói rõ điều đó trong bằng chứng, đừng khẳng định quá phép đo.
+    duIds: tong <= gioiHan,
+    soDonViDropdown,
   };
 }
 

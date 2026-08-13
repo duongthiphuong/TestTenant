@@ -12,6 +12,13 @@
 //   node fixture-petitions.js --discover          # chỉ in cấu trúc form, KHÔNG tạo gì
 //   MTTQ_ALLOW_CREATE=1 node fixture-petitions.js --count=2 --level=xa
 //   MTTQ_ALLOW_CREATE=1 node fixture-petitions.js --count=2 --level=tinh
+//   MTTQ_ALLOW_CREATE=1 node fixture-petitions.js --situation=dangxuly --ward="Xã Đình Phong"
+//
+// `--situation` (mặc định `moi`) đặt Input.SituationStatus lúc tạo: `moi` · `dangxuly` · `daxong`.
+// Có nó mới dựng được hồ sơ ở NHIỀU trạng thái khác nhau trong cùng một đợt — điều kiện bắt buộc
+// để tách ba biến mà lượt đo 2026-08-11 dính chùm ở lỗi L-10 (*đã tiếp nhận chưa* · *giai đoạn* ·
+// *cấp xã hay tỉnh*). Chỉ đổi một biến mỗi lần thì mới quy được nguyên nhân.
+// `--ward` chọn địa bàn ⇒ chọn luôn đơn vị đang giữ, để đo luật B trên nhiều đơn vị.
 
 const fs = require('fs');
 const path = require('path');
@@ -25,6 +32,17 @@ const OUT_FILE = path.join(OUT_DIR, 'created-petitions.json');
 const DISCOVER = co('discover');
 const COUNT = Number(val('count', 1));
 const LEVEL = val('level', 'xa'); // xa | tinh
+const SITUATION = val('situation', 'moi'); // moi | dangxuly | daxong
+const WARD = val('ward', ''); // tên xã/phường; rỗng = option thật đầu tiên của form
+
+// Khớp theo TEXT của option chứ không hardcode mã: form chỉ chốt `NEW`, hai mã còn lại chưa
+// đọc được từ tài liệu nào. Không khớp được thì DỪNG, không lặng lẽ tạo nhầm trạng thái —
+// hồ sơ sai trạng thái làm hỏng chính phép đo mà nó sinh ra để phục vụ.
+const SITUATION_TEXT = {
+  moi: /mới tiếp nhận/i,
+  dangxuly: /đang xử lý/i,
+  daxong: /đã giải quyết/i,
+};
 
 const USER = process.env.MTTQ_ADMIN_USER || 'admin';
 const PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../tai-khoan/mat-khau.example.md.');
@@ -107,8 +125,11 @@ function firstRealOption(field) {
     set('Input.Content', `${MARK} nội dung kiểm thử ${stamp} — hồ sơ do QA tạo tự động, vui lòng bỏ qua.`);
     set('Input.Proposal', `${MARK} kiến nghị kiểm thử ${stamp}`);
     set('Input.SourceNote', `${MARK} nguồn: script qa/engine`);
-    // ResultContent là kết quả giải quyết — KHÔNG điền lúc tạo, để hồ sơ bắt đầu ở trạng thái sạch
-    set('Input.ResultContent', '');
+    // ResultContent là kết quả giải quyết — để trống cho hồ sơ bắt đầu ở trạng thái sạch.
+    // Ngoại lệ: trạng thái "Đã giải quyết" thì server BẮT BUỘC có nội dung kết quả
+    // ("Vui lòng nhập nội dung kết quả/trả lời cho tình trạng đã giải quyết") — bỏ trống là
+    // bị từ chối, xác minh 2026-08-13.
+    set('Input.ResultContent', SITUATION === 'daxong' ? `${MARK} kết quả kiểm thử ${stamp}` : '');
 
     // Cấp thụ lý quyết định hồ sơ vào QT_XA hay QT_TINH (INT-05.1).
     // Value thật là mã 'XA' / 'TINH', khớp theo value trước rồi mới tới text.
@@ -120,6 +141,31 @@ function firstRealOption(field) {
         lv.options.find((o) => (LEVEL === 'tinh' ? /tỉnh/i : /xã|phường/i).test(o.text));
       if (opt) payload['Input.HandlingLevel'] = opt.value;
       else console.warn(`   ⚠ không tìm được option cấp thụ lý "${LEVEL}" — dùng mặc định ${lv.value}`);
+    }
+
+    // Trạng thái ban đầu — biến chính của phép đo L-10.
+    const sit = fields['Input.SituationStatus'];
+    if (sit && sit.type === 'select') {
+      const re = SITUATION_TEXT[SITUATION];
+      if (!re) { console.error(`✗ --situation="${SITUATION}" không hợp lệ (moi | dangxuly | daxong).`); process.exit(1); }
+      const opt = sit.options.find((o) => re.test(o.text));
+      if (!opt) {
+        console.error(`✗ form không có option trạng thái khớp "${SITUATION}" — có: ${sit.options.map((o) => o.text).join(' | ')}`);
+        process.exit(1);
+      }
+      payload['Input.SituationStatus'] = opt.value;
+    }
+
+    // Địa bàn — quyết định đơn vị nào ĐANG GIỮ hồ sơ, tức biến của luật B.
+    const wd = fields['Input.AreaWardId'];
+    if (WARD && wd && wd.type === 'select') {
+      const opt = wd.options.find((o) => o.text.trim().toLowerCase() === WARD.trim().toLowerCase())
+        || wd.options.find((o) => o.text.toLowerCase().includes(WARD.trim().toLowerCase()));
+      if (!opt) {
+        console.error(`✗ không có địa bàn "${WARD}" trong form (${wd.options.length} option).`);
+        process.exit(1);
+      }
+      payload['Input.AreaWardId'] = opt.value;
     }
 
     payload.__RequestVerificationToken = token;
@@ -137,19 +183,30 @@ function firstRealOption(field) {
         id: idMatch ? idMatch[1] : null,
         code: codeMatch ? codeMatch[0] : null,
         level: LEVEL,
+        situation: SITUATION,
+        ward: WARD || '(mặc định)',
         createdAt: new Date().toISOString(),
         url: res.finalUrl,
       };
       created.push(rec);
-      console.log(`✓ [${i}/${COUNT}] tạo được ${rec.code || '(chưa đọc được mã)'} — ${rec.id || res.finalUrl}`);
+      console.log(`✓ [${i}/${COUNT}] ${rec.code || '(chưa đọc được mã)'} — cấp ${LEVEL} · ${SITUATION} · ${rec.ward}`);
     } else {
-      // Lỗi validate trả về chính trang form kèm message — trích ra thay vì in cả HTML
-      const errs = [...body.matchAll(/<span[^>]*field-validation-error[^>]*>([\s\S]*?)<\/span>/gi)]
-        .map((m) => m[1].replace(/<[^>]*>/g, '').trim())
-        .filter(Boolean);
+      // Lỗi validate trả về chính trang form kèm message — trích ra thay vì in cả HTML.
+      // Hệ thống KHÔNG đặt message trong `span.field-validation-error` hay `validation-summary`
+      // như Razor mặc định; nó chèn thẳng một dòng chữ vào thân trang. Chỉ soi hai thẻ kia thì
+      // ra "thất bại, không rõ lý do" — đã mất thời gian vì đúng chỗ này ngày 2026-08-13.
+      const txt = body.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]*>/g, ' ')
+        .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+        .replace(/\s+/g, ' ');
+      const errs = [...new Set([
+        ...[...body.matchAll(/<span[^>]*field-validation-error[^>]*>([\s\S]*?)<\/span>/gi)]
+          .map((m) => m[1].replace(/<[^>]*>/g, '').trim()),
+        ...[/Vui lòng[^.]*\./g, /[^.]*không hợp lệ[^.]*/g, /[^.]*bắt buộc[^.]*/g]
+          .flatMap((re) => (txt.match(re) || []).map((s) => s.trim())),
+      ])].filter(Boolean).slice(0, 4);
       console.error(
         `✗ [${i}/${COUNT}] thất bại — status ${res.status}, url ${res.finalUrl}` +
-          (errs.length ? `\n   lỗi validate: ${errs.join(' | ')}` : ''),
+          (errs.length ? `\n   lỗi validate: ${errs.join(' | ')}` : '\n   (không trích được thông báo lỗi nào từ trang)'),
       );
       console.error('   → chạy lại với --discover để đối chiếu field bắt buộc.');
       break;
