@@ -29,6 +29,10 @@ __pycache__/
 # Chan commit de tranh lo lai. Truoc khi go dong nay: phai don credential truoc.
 Claude/
 
+# Bo test data upload dung chung: 117 file / 273MB, sinh lai bat cu luc nao bang
+# `node shared/upload-testdata/gen-upload-testdata.js`. Manifest + script thi VAN commit.
+shared/upload-testdata/data/
+
 # Ban Excel sinh ra tu script — file nhi phan, git khong diff duoc.
 # Nguon goc luon la file .md tuong ung. Can Excel thi chay lai script sinh ra no.
 BUG-LIST.xlsx

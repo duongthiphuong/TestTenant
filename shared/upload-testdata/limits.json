@@ -1,0 +1,70 @@
+{
+  "_doc": "Rule upload TÌM ĐƯỢC trong kho, kèm nguồn trích dẫn. Mọi mốc MAX của bộ test data đọc từ đây — sửa file này rồi chạy lại gen là data biên tự dịch theo. KHÔNG điền số phỏng đoán vào đây; chưa chốt thì để UNKNOWN.",
+  "_capNhat": "2026-08-13",
+  "_quyTacGhi": {
+    "UNKNOWN": "Chưa có nguồn chốt. Case liên quan → BLOCKED + ghi câu hỏi, không tự chọn ngưỡng (AGENTS.md luật #2).",
+    "nguon": "Bắt buộc trỏ file:dòng trong kho. Không có nguồn thì giá trị không được rời khỏi UNKNOWN."
+  },
+
+  "profiles": {
+    "mttq-public": {
+      "ten": "MTTQ — form công khai gửi kiến nghị",
+      "duongDan": "/gui-phan-anh",
+      "tongDungLuongToiDa": 20971520,
+      "tongDungLuongNguon": "Chữ hiện trên form UAT: \"tối đa 20MB tổng cộng\" — trích tại MTTQ/testcase/CASE-LIST-pub-int-rpt.md:501, dùng làm ngưỡng của PUB-04.5",
+      "dungLuongMoiFileToiDa": "UNKNOWN",
+      "dungLuongMoiFileNguon": "UNKNOWN — form chỉ ghi tổng, không ghi giới hạn từng file (Q-UPLOAD-03)",
+      "soFileToiDa": "UNKNOWN",
+      "soFileNguon": "UNKNOWN — không tài liệu nào ghi (Q-UPLOAD-04)",
+      "duoiChoPhep": "UNKNOWN",
+      "duoiChoPhepNguon": "UNKNOWN — HS-07_API.txt chỉ ghi POST /files/upload \"kiểm quyền và whitelist\" mà không liệt kê whitelist (Q-UPLOAD-01)",
+      "duoiKyVongDuocNhan": [".jpg", ".pdf"],
+      "duoiKyVongDuocNhanNguon": "KỲ VỌNG THIẾT KẾ, chưa phải quan sát: PUB-04.1 (.jpg) và PUB-04.6 (.pdf) trong MTTQ/qa/playwright-pub/tests/pub-04-upload.spec.ts. Nhóm PUB-04 CHƯA TỪNG CHẠY — không có file kết quả nào trong MTTQ/results hay */ket-qua nhắc tới PUB-04.",
+      "duoiDaQuanSatBiTuChoi": [".txt"],
+      "duoiDaQuanSatBiTuChoiNguon": "MTTQ/phanquyen/ket-qua/RESULT-RPT.md:12 (RPT-01.6 — luồng báo cáo thủ công, có thể khác luồng công khai)"
+    },
+
+    "mttq-internal-image": {
+      "ten": "MTTQ — nội bộ, Thêm file ảnh minh chứng",
+      "duongDan": "admin > chi tiết hồ sơ > File đính kèm",
+      "dungLuongMoiFileToiDa": 5242880,
+      "dungLuongMoiFileNguon": "MTTQ/docs/TEST_CHECKLIST_V4.md:53 — \"Bấm Thêm file, chọn ảnh (JPG/PNG ≤ 5MB)\"",
+      "duoiChoPhep": [".jpg", ".jpeg", ".png"],
+      "duoiChoPhepNguon": "MTTQ/docs/TEST_CHECKLIST_V4.md:53 — chỉ nêu JPG/PNG; CHƯA RÕ đây là whitelist đủ hay chỉ là ví dụ trong checklist (Q-UPLOAD-05)",
+      "tongDungLuongToiDa": "UNKNOWN",
+      "soFileToiDa": "UNKNOWN"
+    },
+
+    "lumina-ingest": {
+      "ten": "Lumina — tải tài liệu vào bộ dữ liệu (OCR ingest)",
+      "duongDan": "POST .../documents/ingest",
+      "dungLuongMoiFileToiDa": "UNKNOWN",
+      "dungLuongMoiFileNguon": "UNKNOWN — Q2 chưa chốt. Lumina/prompts/full-suite/PROMPT-full-suite.md:749 ghi rõ 50MB chỉ là GIẢ ĐỊNH và DS-023 đang BLOCKED vì thiếu số thật. Không được coi 50MB là requirement.",
+      "soFileToiDa": "UNKNOWN",
+      "soFileNguon": "UNKNOWN — PROMPT-ocr-cao-anh.md:61 có \"tối đa 5 file\" nhưng đó là cách nhóm dữ liệu của bài test, không phải giới hạn hệ thống",
+      "duoiChoPhep": "UNKNOWN",
+      "duoiDaQuanSatDuocNhan": [".pdf", ".png", ".jpg", ".docx", ".xlsx"],
+      "duoiDaQuanSatDuocNhanNguon": "Lumina/qa/ocr-testdata/README.md — bộ corpus OCR đang ingest các định dạng này (suy ra từ việc bộ corpus chạy được, không phải từ tài liệu đặc tả)"
+    }
+  },
+
+  "mbBase": 1048576,
+  "mbBaseGhiChu": "UNKNOWN thực chất: form chỉ ghi \"20MB\", không nói 1MB = 1048576 (MiB) hay 1000000 (MB thập phân). Bộ này mặc định MiB. Nếu server dùng thập phân thì mốc MAX của MiB đã vượt ngưỡng → phải sinh lại bằng --mb-base=1000000 (Q-UPLOAD-02).",
+
+  "thangDungLuong": [0, 1, 1024, 102400, 1048576, 5242880, 10485760, 20971520, 52428800, 104857600],
+  "thangDungLuongGhiChu": "Thang dung lượng cố định theo yêu cầu: 0B, 1B, 1KB, 100KB, 1MB, 5MB, 10MB, 20MB, 50MB, 100MB (base 1024).",
+
+  "cauHoiMo": {
+    "Q-UPLOAD-01": "Whitelist đuôi file / MIME thật của POST /files/upload gồm những gì? HS-07 nói có whitelist nhưng không liệt kê.",
+    "Q-UPLOAD-02": "\"20MB\" trên form là 20 × 1048576 hay 20 × 1000000? Quyết định mốc MAX/MAX±1B.",
+    "Q-UPLOAD-03": "Form công khai có giới hạn dung lượng TỪNG file không, hay chỉ giới hạn tổng 20MB?",
+    "Q-UPLOAD-04": "Số file tối đa mỗi lần gửi là bao nhiêu?",
+    "Q-UPLOAD-05": "\"JPG/PNG ≤ 5MB\" ở TEST_CHECKLIST_V4 là whitelist đầy đủ của luồng nội bộ, hay chỉ là ví dụ? PDF/DOCX có được không?",
+    "Q-UPLOAD-06": "Giới hạn dung lượng Lumina ingest (Q2 cũ) — chốt số để bỏ BLOCKED cho DS-023/DS-024.",
+    "Q-UPLOAD-07": "`.txt` bị từ chối ở luồng RPT — có phải quy tắc chung toàn hệ thống, hay chỉ riêng màn báo cáo?",
+    "Q-UPLOAD-08": "Độ dài tên file tối đa được nhận là bao nhiêu ký tự? Tên dài hơn thì cắt, từ chối, hay đổi tên?",
+    "Q-UPLOAD-09": "Hai file trùng tên trong cùng một hồ sơ xử lý thế nào: ghi đè, tự đổi tên, hay từ chối? Có dedup theo hash không?",
+    "Q-UPLOAD-10": "Khi hệ thống xuất dữ liệu ra Excel/CSV, ô mở đầu bằng `= + - @` có được escape không (chống formula injection)?",
+    "Q-UPLOAD-11": "Bộ parse OOXML/XML phía server có tắt external entity (chống XXE) không?"
+  }
+}
