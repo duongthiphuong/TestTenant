@@ -108,6 +108,8 @@ CÒN MỞ (không được tự suy diễn để chấm PASS/FAIL, xem HARD RULE
      (d) **Ngoại lệ OCR cào ảnh:** mọi `QA-AUTOTEST-OCR-KEEP-*` (bộ dữ liệu theo nhóm) và
          `QA-AUTOTEST-OCR-auto-*` (trợ lý theo nhóm) — **GIỮ NGUYÊN** để QA/dev check manual. Chi tiết
          luồng: `PROMPT-ocr-cao-anh.md`.
+     (e) **Ngoại lệ bước A/B:** mọi `QA-AUTOTEST-AB-*` (2 bộ dữ liệu + 2 trợ lý cùng nội dung khác
+         tên) — **GIỮ NGUYÊN** để QA mở trợ lý lên đối chiếu tay. Chi tiết: `PROMPT-ab-doi-chieu.md`.
    - **Case nào cần bộ dữ liệu/dữ liệu riêng để chạy → PHẢI tự tạo ad-hoc ngay trong bước Tiền điều kiện của
      chính case đó** (đặt tên `QA-AUTOTEST-<idCase>`), KHÔNG dùng chung với bộ dữ liệu/đối tượng mà case khác
      đã tạo trừ khi DATA MAPPING/SHARED DATASET ghi rõ dùng chung. Mục đích: mỗi case độc lập, không để rác

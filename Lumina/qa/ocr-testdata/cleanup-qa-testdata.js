@@ -35,17 +35,27 @@ function parseAccount(filePath) {
 }
 
 const INCLUDE_OCR = process.argv.includes('--ocr');
+const INCLUDE_AB = process.argv.includes('--ab');
 
 function isOcr(name) {
   return /QA-AUTOTEST-OCR/i.test(String(name || ''));
 }
 
+// Bộ A/B (run-ab-consistency.js) cũng được GIỮ LẠI sau khi chạy để QA mở trợ lý xem tay và đưa
+// dev cùng xem — cùng lý do với OCR-KEEP. Dọn có chủ đích bằng `--ab`.
+function isAb(name) {
+  return /QA-AUTOTEST-AB-/i.test(String(name || ''));
+}
+
 function isQa(name) {
   const n = String(name || '');
   if (INCLUDE_OCR) return isOcr(n);
+  if (INCLUDE_AB) return isAb(n);
   // KHÔNG đụng bộ OCR giữ lại để check manual — trừ khi --ocr
   if (/QA-AUTOTEST-OCR-KEEP-/i.test(n)) return false;
   if (/QA-AUTOTEST-OCR-auto-/i.test(n)) return false;
+  // KHÔNG đụng bộ A/B giữ lại — trừ khi --ab
+  if (isAb(n)) return false;
   return /^(QA-AUTOTEST|QA-SCRIPT|QA-Test\b|Trợ lý AI QA-AUTOTEST)/i.test(n);
 }
 
@@ -198,7 +208,8 @@ async function loadPw() {
   const qa = before.filter((d) => isQa(d.name));
   const chatsBefore = await listChatsAll();
   const qaChats = chatsBefore.filter((c) => isQa(c.name));
-  console.log(`BEFORE datasets=${before.length} match=${qa.length} · chats=${chatsBefore.length} match=${qaChats.length} · mode=${INCLUDE_OCR ? 'OCR-only' : 'QA trừ OCR-KEEP'}`);
+  const mode = INCLUDE_OCR ? 'OCR-only' : INCLUDE_AB ? 'AB-only' : 'QA trừ OCR-KEEP và AB';
+  console.log(`BEFORE datasets=${before.length} match=${qa.length} · chats=${chatsBefore.length} match=${qaChats.length} · mode=${mode}`);
   qa.forEach((d) => console.log('  DS', d.name, d.id));
   qaChats.forEach((c) => console.log('  CHAT', c.name, c.id));
 

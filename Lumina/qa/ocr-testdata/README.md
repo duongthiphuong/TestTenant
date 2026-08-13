@@ -15,7 +15,26 @@ node run-ocr-batch-compare.js --only=anh,bang
 - Mỗi nhóm = **1** dataset `QA-AUTOTEST-OCR-KEEP-<slug>` + **1** trợ lý `QA-AUTOTEST-OCR-auto-<slug>`
 - **Không xóa** KEEP/auto sau khi chạy (QA/dev check tay)
 - Case test thường khác: dọn bằng `DELETE /api/v1/datasets` body `{ids:[...]}` — xem prompt
-- Script dọn QA thường: `node cleanup-qa-testdata.js` (tự bỏ qua KEEP/auto)
+- Script dọn QA thường: `node cleanup-qa-testdata.js` (tự bỏ qua KEEP/auto và AB)
+
+## Bước A/B — cùng dữ liệu, hai bộ khác tên, hỏi y hệt nhau
+
+Xem prompt: `../../prompts/full-suite/PROMPT-ab-doi-chieu.md`
+
+```bash
+node ab-selftest.js                      # BẮT BUỘC chạy trước — kiểm chứng công cụ chấm
+node run-ab-consistency.js --dry-run     # xem trước ngân hàng câu hỏi, KHÔNG đụng hệ thống
+node run-ab-consistency.js               # chạy thật
+```
+
+Nạp **cùng 15 tài liệu** vào hai bộ độc lập (`QA-AUTOTEST-AB-A` / `-B`), tạo hai trợ lý cấu hình
+giống hệt nhau, hỏi **cùng một bộ câu hỏi sinh từ ground truth**, rồi đo hai thứ:
+
+- **độ chính xác** từng trợ lý so với đáp án gốc,
+- **tỉ lệ khớp dữ kiện giữa A và B** — cùng nguồn dữ liệu thì không thể ra hai đáp án.
+
+Phần trên của README chấm **hệ thống đọc tài liệu có đúng không**; bước A/B chấm **trợ lý trả lời
+có đúng và có tái lập được không**. Khác câu hỏi, khác công cụ chấm, không thay thế nhau.
 
 ## Vì sao phải sinh bằng code thay vì đi thu thập tài liệu thật
 

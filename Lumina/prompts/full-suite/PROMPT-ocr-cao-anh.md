@@ -93,4 +93,8 @@ DELETE /api/v1/chats/{id}
 
 - Hard Rule cleanup chung của full suite: `PROMPT-full-suite.md` Hard Rule 6 (đã bổ sung ngoại lệ OCR-KEEP).
 - Case nặng tải khác: `HEAVY-CASES-DEFERRED.md`.
-- Script dọn QA thường: `qa/ocr-testdata/cleanup-qa-testdata.js` (phải **bỏ qua** `OCR-KEEP` / `OCR-auto`).
+- Script dọn QA thường: `qa/ocr-testdata/cleanup-qa-testdata.js` (phải **bỏ qua** `OCR-KEEP` / `OCR-auto` / `AB`).
+- **Bước A/B**: `PROMPT-ab-doi-chieu.md` — cùng nguồn dữ liệu nạp vào **hai** bộ khác tên rồi hỏi y
+  hệt nhau, đo độ chính xác và độ trùng khớp giữa hai trợ lý. Batch ở đây chấm **bóc tách**
+  (CER/WER trên chunk); bước A/B chấm **câu trả lời của trợ lý** — hai việc khác nhau, không thay
+  thế nhau.
