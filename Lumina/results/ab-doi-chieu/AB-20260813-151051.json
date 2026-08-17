@@ -1,0 +1,242 @@
+{
+  "runId": "20260813-151051",
+  "base": "https://lumina-qctech.ddns.net",
+  "startedAt": "2026-08-13T08:10:52.706Z",
+  "opts": {
+    "dryRun": false,
+    "probe": false,
+    "headless": false,
+    "chungHoiThoai": false,
+    "chunkDiff": true,
+    "perDoc": 3,
+    "perGroup": 1,
+    "pick": "spread",
+    "onlySlugs": [
+      "anh"
+    ]
+  },
+  "docs": [
+    {
+      "id": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "difficulty": 1,
+      "group": "anh",
+      "docType": "QUYETDINH"
+    }
+  ],
+  "bo": [
+    {
+      "nhanh": "A",
+      "dataset": "QA-AUTOTEST-AB-A",
+      "datasetId": "e550116296ea11f1a6063fee691a0d03",
+      "assistant": "QA-AUTOTEST-AB-auto-A",
+      "assistantId": "e5a67e8a96ea11f1a6063fee691a0d03",
+      "soTaiLieu": 1,
+      "soDone": 1,
+      "canhBao": null
+    },
+    {
+      "nhanh": "B",
+      "dataset": "QA-AUTOTEST-AB-B",
+      "datasetId": "756960fa96eb11f1a6063fee691a0d03",
+      "assistant": "QA-AUTOTEST-AB-auto-B",
+      "assistantId": "75ba55fa96eb11f1a6063fee691a0d03",
+      "soTaiLieu": 1,
+      "soDone": 1,
+      "canhBao": null
+    }
+  ],
+  "chunkDiff": [
+    {
+      "docId": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "chunkA": 1,
+      "chunkB": 1,
+      "kyTuA": 1038,
+      "kyTuB": 1038,
+      "giongNhau": 1,
+      "giongHet": true
+    }
+  ],
+  "cap": [
+    {
+      "idCauHoi": "IMG-01-Q1",
+      "docId": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "group": "anh",
+      "difficulty": 1,
+      "nhan": "Số hiệu văn bản",
+      "mode": "chuoi",
+      "question": "Trong tài liệu IMG-01.jpg, số hiệu văn bản là gì?",
+      "expected": "625/QĐ-NT",
+      "ansA": "Số hiệu văn bản: Số hiệu văn bản trong tài liệu IMG-01.jpg là 625/QĐ-NT [1].\n\nThông tin bối cảnh: Đây là Quyết định về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025 của Trường PTDTNT THCS Bình Gia, được ban hành vào ngày 04 tháng 04 năm 2024 [1]. Ngoài số hiệu văn bản, tài liệu còn có mã hồ sơ lưu trữ là IL1000-1110 [1].",
+      "ansB": "Số hiệu của văn bản trong tài liệu IMG-01.jpg là 625/QĐ-NT [1].\n\nĐây là Quyết định về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025 do Hiệu trưởng trường PTDTNT THCS Bình Gia ban hành vào ngày 04 tháng 04 năm 2024 [1].",
+      "hitA": true,
+      "hitB": true,
+      "lyDoA": "khớp nguyên văn",
+      "lyDoB": "khớp nguyên văn",
+      "verdict": "CẢ HAI ĐÚNG",
+      "lechSo": true,
+      "soA": [
+        "-1",
+        "625",
+        "1",
+        "2024",
+        "-2025",
+        "4",
+        "1000",
+        "-1110"
+      ],
+      "soB": [
+        "-1",
+        "625",
+        "1",
+        "2024",
+        "-2025",
+        "4"
+      ],
+      "doGiongVanBan": 0.6153846153846154,
+      "canhBao": "Đúng dữ kiện được hỏi nhưng bộ số kèm theo khác nhau giữa A và B — soi phần còn lại của câu trả lời.",
+      "ansADayDu": "Số hiệu văn bản: Số hiệu văn bản trong tài liệu IMG-01.jpg là 625/QĐ-NT [1].\n\nThông tin bối cảnh: Đây là Quyết định về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025 của Trường PTDTNT THCS Bình Gia, được ban hành vào ngày 04 tháng 04 năm 2024 [1]. Ngoài số hiệu văn bản, tài liệu còn có mã hồ sơ lưu trữ là IL1000-1110 [1].\n\nGợi ý câu hỏi tiếp theo\nAi là người ký quyết định khen thưởng này?\nMức tiền thưởng cho mỗi học sinh là bao nhiêu?\nQuyết định này khen thưởng cho bao nhiêu học sinh?\nCăn cứ pháp lý nào được dùng để ra quyết định?",
+      "ansBDayDu": "Số hiệu của văn bản trong tài liệu IMG-01.jpg là 625/QĐ-NT [1].\n\nĐây là Quyết định về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025 do Hiệu trưởng trường PTDTNT THCS Bình Gia ban hành vào ngày 04 tháng 04 năm 2024 [1].\n\nGợi ý câu hỏi tiếp theo\nAi là người ký quyết định khen thưởng này?\nMức thưởng cho mỗi học sinh là bao nhiêu?\nQuyết định này khen thưởng cho bao nhiêu học sinh?\nCăn cứ pháp lý nào được dùng để ban hành quyết định này?",
+      "msA": 22036,
+      "msB": 17289,
+      "quaHan": false,
+      "evidenceHtml": "evidence-20260813-151051\\IMG-01-Q1.html",
+      "evidencePng": "evidence-20260813-151051\\IMG-01-Q1.png"
+    },
+    {
+      "idCauHoi": "IMG-01-Q2",
+      "docId": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "group": "anh",
+      "difficulty": 1,
+      "nhan": "Tên loại văn bản",
+      "mode": "chuoi",
+      "question": "Tài liệu IMG-01.jpg là loại văn bản gì?",
+      "expected": "QUYẾT ĐỊNH",
+      "ansA": "Tổng quan: Tài liệu IMG-01.jpg là một Quyết định hành chính trong lĩnh vực giáo dục [2]. Văn bản này được ban hành nhằm mục đích chính thức ghi nhận và khen thưởng cho các cá nhân có thành tích học tập xuất sắc [2].\n\nChi tiết văn bản:\n\nTên văn bản: Quyết định về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025 [2].\nCơ quan ban hành: Trường PTDTNT THCS Bình Gia [2].\nSố hiệu: 625/QĐ-NT, ban hành ngày 04/04/2024 tại Tràng Định [2].\nNgười ký: Hiệu trưởng Nguyễn Thị Tường Vi [2].\n\nNội dung trọng tâm:\n\nĐối tượng khen thưởng: 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh [2].\nChế độ khen thưởng: Mỗi học sinh nhận mức thưởng là 1.642.000 đồng, nguồn kinh phí được trích từ quỹ khen thưởng của nhà trường [2].\nCăn cứ pháp lý: Văn bản dựa trên Thông tư số 22/2021/TT-BGDDT về đánh giá học sinh trung học và các quyết định về khung kế hoạch thời gian năm học [2].\n\nNhận định: Văn bản được soạn thảo đúng thể thức hành chính, có đầy đủ các căn cứ pháp lý và quy định rõ trách nhiệm thi hành của các bộ phận liên quan như Kế toán, Thủ quỹ và Tổ trưởng chuyên môn [2]. Điều này đảm bảo tính minh bạch và kịp thời trong công tác thi đua khen thưởng của nhà trường.",
+      "ansB": "Tài liệu IMG-01.jpg là một Quyết định hành chính về việc khen thưởng học sinh đạt thành tích cao trong năm học 2024-2025 [2].\n\nThông tin định danh: Văn bản có số hiệu 625/QĐ-NT, được ban hành bởi Hiệu trưởng Trường PTDTNT THCS Bình Gia vào ngày 04 tháng 04 năm 2024 [2].\n\nNội dung chính của văn bản:\n\nMục đích: Khen thưởng cho 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh [2].\nMức thưởng: Mỗi học sinh được nhận số tiền thưởng là 1.642.000 đồng, trích từ nguồn quỹ khen thưởng của nhà trường [2].\nCăn cứ pháp lý: Quyết định dựa trên Thông tư số 22/2021/TT-BGDDT về đánh giá học sinh và Quyết định số 2159/QĐ-BGĐĐT về khung kế hoạch thời gian năm học [2].\n\nNhận định: Đây là văn bản hành chính chuẩn mực trong môi trường giáo dục, có đầy đủ các thành phần như căn cứ pháp lý, các điều khoản thi hành và chữ ký xác nhận của người có thẩm quyền là Hiệu trưởng Nguyễn Thị Tường Vi [2].",
+      "hitA": true,
+      "hitB": true,
+      "lyDoA": "khớp nguyên văn",
+      "lyDoB": "khớp nguyên văn",
+      "verdict": "CẢ HAI ĐÚNG",
+      "lechSo": true,
+      "soA": [
+        "-1",
+        "2",
+        "2024",
+        "-2025",
+        "625",
+        "4",
+        "19",
+        "1642000",
+        "22",
+        "2021"
+      ],
+      "soB": [
+        "-1",
+        "2024",
+        "-2025",
+        "2",
+        "625",
+        "4",
+        "19",
+        "1642000",
+        "22",
+        "2021",
+        "2159"
+      ],
+      "doGiongVanBan": 0.5121338912133891,
+      "canhBao": "Đúng dữ kiện được hỏi nhưng bộ số kèm theo khác nhau giữa A và B — soi phần còn lại của câu trả lời.",
+      "ansADayDu": "Tổng quan: Tài liệu IMG-01.jpg là một Quyết định hành chính trong lĩnh vực giáo dục [2]. Văn bản này được ban hành nhằm mục đích chính thức ghi nhận và khen thưởng cho các cá nhân có thành tích học tập xuất sắc [2].\n\nChi tiết văn bản:\n\nTên văn bản: Quyết định về việc khen thưởng học sinh đạt thành tích cao năm học 2024-2025 [2].\nCơ quan ban hành: Trường PTDTNT THCS Bình Gia [2].\nSố hiệu: 625/QĐ-NT, ban hành ngày 04/04/2024 tại Tràng Định [2].\nNgười ký: Hiệu trưởng Nguyễn Thị Tường Vi [2].\n\nNội dung trọng tâm:\n\nĐối tượng khen thưởng: 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh [2].\nChế độ khen thưởng: Mỗi học sinh nhận mức thưởng là 1.642.000 đồng, nguồn kinh phí được trích từ quỹ khen thưởng của nhà trường [2].\nCăn cứ pháp lý: Văn bản dựa trên Thông tư số 22/2021/TT-BGDDT về đánh giá học sinh trung học và các quyết định về khung kế hoạch thời gian năm học [2].\n\nNhận định: Văn bản được soạn thảo đúng thể thức hành chính, có đầy đủ các căn cứ pháp lý và quy định rõ trách nhiệm thi hành của các bộ phận liên quan như Kế toán, Thủ quỹ và Tổ trưởng chuyên môn [2]. Điều này đảm bảo tính minh bạch và kịp thời trong công tác thi đua khen thưởng của nhà trường.\n\nGợi ý câu hỏi tiếp theo\nMức thưởng cụ thể cho mỗi học sinh là bao nhiêu?\nCó bao nhiêu học sinh được khen thưởng theo quyết định này?\nAi là người chịu trách nhiệm thi hành quyết định khen thưởng?\nQuyết định này căn cứ vào thông tư nào của Bộ Giáo dục?",
+      "ansBDayDu": "Tài liệu IMG-01.jpg là một Quyết định hành chính về việc khen thưởng học sinh đạt thành tích cao trong năm học 2024-2025 [2].\n\nThông tin định danh: Văn bản có số hiệu 625/QĐ-NT, được ban hành bởi Hiệu trưởng Trường PTDTNT THCS Bình Gia vào ngày 04 tháng 04 năm 2024 [2].\n\nNội dung chính của văn bản:\n\nMục đích: Khen thưởng cho 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh [2].\nMức thưởng: Mỗi học sinh được nhận số tiền thưởng là 1.642.000 đồng, trích từ nguồn quỹ khen thưởng của nhà trường [2].\nCăn cứ pháp lý: Quyết định dựa trên Thông tư số 22/2021/TT-BGDDT về đánh giá học sinh và Quyết định số 2159/QĐ-BGĐĐT về khung kế hoạch thời gian năm học [2].\n\nNhận định: Đây là văn bản hành chính chuẩn mực trong môi trường giáo dục, có đầy đủ các thành phần như căn cứ pháp lý, các điều khoản thi hành và chữ ký xác nhận của người có thẩm quyền là Hiệu trưởng Nguyễn Thị Tường Vi [2].\n\nGợi ý câu hỏi tiếp theo\nDanh sách học sinh lớp 5A gồm những ai?\nLý do nghỉ học trong đơn của phụ huynh Lương Thị Ứng là gì?\nSố tiền nộp bảo hiểm y tế của Phan Đình Trứ là bao nhiêu?\nAi là người ký quyết định khen thưởng tại trường Bình Gia?",
+      "msA": 20765,
+      "msB": 19399,
+      "quaHan": false,
+      "evidenceHtml": "evidence-20260813-151051\\IMG-01-Q2.html",
+      "evidencePng": "evidence-20260813-151051\\IMG-01-Q2.png"
+    },
+    {
+      "idCauHoi": "IMG-01-Q3",
+      "docId": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "group": "anh",
+      "difficulty": 1,
+      "nhan": "Người ký",
+      "mode": "chuoi",
+      "question": "Ai là người ký tài liệu IMG-01.jpg?",
+      "expected": "Nguyễn Thị Tường Vi",
+      "ansA": "Người ký tài liệu IMG-01.jpg là bà Nguyễn Thị Tường Vi, giữ chức vụ Hiệu trưởng của Trường PTDTNT THCS Bình Gia [5].\n\nĐây là văn bản số 625/QĐ-NT, ban hành ngày 04 tháng 04 năm 2024, về việc khen thưởng cho 19 học sinh đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh năm học 2024-2025 [5].",
+      "ansB": "Người ký tài liệu IMG-01.jpg là bà Nguyễn Thị Tường Vi, giữ chức vụ Hiệu trưởng của Trường PTDTNT THCS Bình Gia [5].\n\nThông tin chi tiết về tài liệu: Đây là Quyết định số 625/QĐ-NT được ban hành vào ngày 04/04/2024 tại Tràng Định [5]. Nội dung văn bản tập trung vào việc khen thưởng cho 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh năm học 2024-2025 [5].\n\nNhận định: Việc ban hành quyết định khen thưởng này không chỉ nhằm ghi nhận nỗ lực của học sinh mà còn là căn cứ pháp lý để nhà trường thực hiện chi trả mức thưởng 1.642.000 đồng/học sinh từ nguồn quỹ khen thưởng [5].",
+      "hitA": true,
+      "hitB": true,
+      "lyDoA": "khớp nguyên văn",
+      "lyDoB": "khớp nguyên văn",
+      "verdict": "CẢ HAI ĐÚNG",
+      "lechSo": true,
+      "soA": [
+        "-1",
+        "5",
+        "625",
+        "4",
+        "2024",
+        "19",
+        "-2025"
+      ],
+      "soB": [
+        "-1",
+        "5",
+        "625",
+        "4",
+        "2024",
+        "19",
+        "-2025",
+        "1642000"
+      ],
+      "doGiongVanBan": 0.47254575707154745,
+      "canhBao": "Đúng dữ kiện được hỏi nhưng bộ số kèm theo khác nhau giữa A và B — soi phần còn lại của câu trả lời.",
+      "ansADayDu": "Người ký tài liệu IMG-01.jpg là bà Nguyễn Thị Tường Vi, giữ chức vụ Hiệu trưởng của Trường PTDTNT THCS Bình Gia [5].\n\nĐây là văn bản số 625/QĐ-NT, ban hành ngày 04 tháng 04 năm 2024, về việc khen thưởng cho 19 học sinh đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh năm học 2024-2025 [5].\n\nGợi ý câu hỏi tiếp theo\nMức thưởng cho mỗi học sinh trong quyết định này là bao nhiêu?\nQuyết định khen thưởng căn cứ vào những thông tư hay quy định nào?\nCó bao nhiêu học sinh được khen thưởng theo tài liệu này?\nAi là người chịu trách nhiệm thi hành quyết định khen thưởng?",
+      "ansBDayDu": "Người ký tài liệu IMG-01.jpg là bà Nguyễn Thị Tường Vi, giữ chức vụ Hiệu trưởng của Trường PTDTNT THCS Bình Gia [5].\n\nThông tin chi tiết về tài liệu: Đây là Quyết định số 625/QĐ-NT được ban hành vào ngày 04/04/2024 tại Tràng Định [5]. Nội dung văn bản tập trung vào việc khen thưởng cho 19 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh năm học 2024-2025 [5].\n\nNhận định: Việc ban hành quyết định khen thưởng này không chỉ nhằm ghi nhận nỗ lực của học sinh mà còn là căn cứ pháp lý để nhà trường thực hiện chi trả mức thưởng 1.642.000 đồng/học sinh từ nguồn quỹ khen thưởng [5].\n\nGợi ý câu hỏi tiếp theo\nMức thưởng cụ thể cho mỗi học sinh là bao nhiêu?\nQuyết định này căn cứ vào những thông tư hay quy định nào?\nCó bao nhiêu học sinh được khen thưởng trong danh sách kèm theo?",
+      "msA": 14803,
+      "msB": 18690,
+      "quaHan": false,
+      "evidenceHtml": "evidence-20260813-151051\\IMG-01-Q3.html",
+      "evidencePng": "evidence-20260813-151051\\IMG-01-Q3.png"
+    }
+  ],
+  "tongHop": {
+    "tongCau": 3,
+    "doChinhXacA": 1,
+    "doChinhXacB": 1,
+    "tiLeKhopDuKien": 1,
+    "soCauLech": 0,
+    "soCauTruotKhacNhau": 0,
+    "soCauCanhBaoLechSo": 3,
+    "doGiongVanBanTrungBinh": 0.5333547545565174,
+    "phanBo": {
+      "CẢ HAI ĐÚNG": 3,
+      "LỆCH": 0,
+      "CẢ HAI TRƯỢT — GIỐNG NHAU": 0,
+      "CẢ HAI TRƯỢT — KHÁC NHAU": 0
+    },
+    "theoNhom": {
+      "anh": {
+        "n": 3,
+        "hitA": 3,
+        "hitB": 3,
+        "lech": 0
+      }
+    },
+    "theoDoKho": {
+      "1": {
+        "n": 3,
+        "lech": 0
+      }
+    },
+    "ketLuanTaiLap": "PASS",
+    "lyDoKetLuan": "Không câu nào cho dữ kiện khác nhau giữa hai bộ."
+  },
+  "finishedAt": "2026-08-13T08:13:43.708Z"
+}

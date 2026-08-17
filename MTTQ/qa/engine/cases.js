@@ -1,6 +1,6 @@
 ﻿'use strict';
 // ĐÂY LÀ CODE (tầng 2) — không phải kịch bản. Mỗi ID dưới đây (vd `INT-03.2`) là bản DỊCH SANG CODE
-// của đúng case cùng ID trong tầng 1 (văn bản, người đọc): ../../testcase/CASE-LIST-pub-int-rpt.md
+// của đúng case cùng ID trong tầng 1 (văn bản, người đọc): ../../hoso/testcase/testcase.md (INT) và ../../baocao/testcase/testcase.md (RPT)
 // KHÔNG PHẢI mọi case ở file đó đều có mặt ở đây — thiếu thì phải test tay theo file gốc.
 // Xem sơ đồ đầy đủ: ../../README.md §"Hai tầng".
 //
@@ -13,9 +13,9 @@
 //   Sửa một bên thì phải chép sang bên kia, nếu không hai bản sẽ trôi khỏi nhau (đã xảy ra một
 //   lần với khaNangGhi, xem chú thích đầu lib/dom.js).
 
-const { Client, isDenied } = require('./lib/client');
+const { Client, isDenied } = require('../../lib/client');
 const { plain, danhSach } = require('./lib/dom');
-const { PASS, FAIL, BLOCKED } = require('./lib/ket-luan');
+const { PASS, FAIL, BLOCKED } = require('../../lib/ket-luan');
 
 // Nhóm TQ (đúng đắn số liệu màn Tổng quan `/admin/Home`) để ở file riêng vì nó có tầng đo riêng
 // (`lib/tong-quan.js`) và quét TOÀN BỘ tài khoản — trộn vào đây thì file này phình và khó review.

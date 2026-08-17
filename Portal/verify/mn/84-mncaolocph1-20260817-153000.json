@@ -1,0 +1,24 @@
+{
+  "stt": 84,
+  "name": "Phân hiệu 1 Trường Mầm non Cao Lộc",
+  "domain": "mncaolocph1",
+  "baseUrl": "https://mncaolocph1.langson.edu.vn",
+  "originalCmt": "_Không đăng nhập được edtech",
+  "checkedAt": "2026-08-17T15:30:00+07:00",
+  "lyDoVerifyLai": "Verify cũ (84-mncaolocph1-20260803-103353.json) kết luận ALL_FIXED vì ĐĂNG NHẬP ĐƯỢC vào mncaolocph1-etest/admin/exams. QA chốt 2026-08-17: theme Mầm non KHÔNG có Thời khóa biểu và Ngân hàng câu hỏi — không trên menu VÀ link cũng không truy cập được. Theo luật mới, 'vào được etest' trên tenant MN là FAIL, không phải FIXED. Cần verify lại để chốt kết luận nào đúng.",
+  "bugs": [
+    {
+      "claim": "Link admin Thời khóa biểu phải bị chặn trên tenant MN",
+      "status": "PASS",
+      "evidence": "GET https://mncaolocph1.langson.edu.vn/Admin/EducationTrainingPortal/Schedule → HTTP 404, body không chứa 'thời khóa biểu' / .ant-table / form. blockKind = http_404 → thuộc nhóm chặn đúng kiểu mong đợi (QA chốt 403/404 = OK)."
+    },
+    {
+      "claim": "Link etest (Ngân hàng câu hỏi / Ngân hàng đề thi) phải bị chặn trên tenant MN",
+      "status": "INCONCLUSIVE",
+      "evidence": "GET https://mncaolocph1-etest.langson.edu.vn/admin/questions → HTTP 200. GET .../admin/exams → HTTP 200. Cả 2 body KHÔNG chứa UI nào (không title 'Quản lý đề thi', không 'Danh sách đề thi', không .ant-table, không form login). App etest là SPA render bằng JS nên fetch tĩnh KHÔNG kết luận được truy cập được hay không. blockKind = http_200_khong_thay_ui → đúng nhóm 'cần review'.",
+      "canLamGiTiep": "Phải lặp lại bằng browser + đăng nhập SSO tài khoản quantri (đúng như verify cũ đã làm) mới kết luận được. BLOCKED: thiếu ETP_ADMIN_PASSWORD trong môi trường."
+    }
+  ],
+  "overallStatus": "INCONCLUSIVE_THIEU_CREDENTIAL",
+  "note": "Không sửa/không thu hồi kết luận ALL_FIXED của verify 2026-08-03 vì chưa có bằng chứng đủ. Kết luận cũ vẫn đang xung đột với luật mới — giữ nguyên trạng chờ chạy lại có đăng nhập. Chỉ GET, không mutate dữ liệu."
+}

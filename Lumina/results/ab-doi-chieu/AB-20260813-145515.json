@@ -1,0 +1,64 @@
+{
+  "runId": "20260813-145515",
+  "base": "https://lumina-qctech.ddns.net",
+  "startedAt": "2026-08-13T07:55:16.556Z",
+  "opts": {
+    "dryRun": false,
+    "probe": false,
+    "headless": false,
+    "chungHoiThoai": false,
+    "chunkDiff": true,
+    "perDoc": 1,
+    "perGroup": 1,
+    "pick": "spread",
+    "onlySlugs": [
+      "anh"
+    ]
+  },
+  "docs": [
+    {
+      "id": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "difficulty": 1,
+      "group": "anh",
+      "docType": "QUYETDINH"
+    }
+  ],
+  "bo": [
+    {
+      "nhanh": "A",
+      "dataset": "QA-AUTOTEST-AB-A",
+      "datasetId": "e550116296ea11f1a6063fee691a0d03",
+      "assistant": "QA-AUTOTEST-AB-auto-A",
+      "assistantId": null,
+      "soTaiLieu": 1,
+      "soDone": 1,
+      "canhBao": "Không tạo được trợ lý qua API"
+    },
+    {
+      "nhanh": "B",
+      "dataset": "QA-AUTOTEST-AB-B",
+      "datasetId": "756960fa96eb11f1a6063fee691a0d03",
+      "assistant": "QA-AUTOTEST-AB-auto-B",
+      "assistantId": null,
+      "soTaiLieu": 1,
+      "soDone": 1,
+      "canhBao": "Không tạo được trợ lý qua API"
+    }
+  ],
+  "chunkDiff": [
+    {
+      "docId": "IMG-01",
+      "fileName": "IMG-01.jpg",
+      "chunkA": 1,
+      "chunkB": 1,
+      "kyTuA": 1038,
+      "kyTuB": 1038,
+      "giongNhau": 1,
+      "giongHet": true
+    }
+  ],
+  "cap": [],
+  "fatal": "Error: BLOCKED_SELECTOR: không tìm thấy ô nhập câu hỏi — chạy `--probe` để dò selector\n    at hoiQuaUI (C:\\Users\\qctec\\Downloads\\QC\\Lumina\\qa\\ocr-testdata\\run-ab-consistency.js:327:17)\n    at async main (C:\\Users\\qctec\\Downloads\\QC\\Lumina\\qa\\ocr-testdata\\run-ab-consistency.js:596:18)",
+  "finishedAt": "2026-08-13T07:55:44.913Z"
+}

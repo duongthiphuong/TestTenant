@@ -11,7 +11,7 @@
 //   đồ, bảng — đều nằm sẵn trong HTML server trả về. Đọc thẳng HTML là đúng, KHÔNG phải phép đo mù.
 //   Đã kiểm chứng 2026-08-13: `admin` đọc ra 3.834 khớp `totalCount` của API.
 
-const { isDenied, decodeEntities } = require('./client');
+const { isDenied, decodeEntities } = require('../../../lib/client');
 
 /** "3.185" → 3185. Trả `null` khi không phải số — KHÔNG quy về 0 (hai kết luận khác nhau). */
 const so = (s) => {

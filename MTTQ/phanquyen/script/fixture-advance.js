@@ -31,9 +31,9 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { Client, extractToken, isDenied, BASE } = require('./lib/client');
+const { Client, extractToken, isDenied, BASE } = require('../../lib/client');
 const { plain, docTrangThaiHoSo, khaNangGhi, coChucNangGhi, tomTatQuyen, slugDiaBan } = require('./lib/dom');
-const { val, co, dung, bienBatBuoc, congChanGhi } = require('./lib/cli');
+const { val, co, dung, bienBatBuoc, congChanGhi } = require('../../lib/cli');
 
 const DRY = co('dry');
 const VERIFY = co('verify-quyen');

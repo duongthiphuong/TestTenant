@@ -86,8 +86,10 @@ PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`. Chi tiết cách chạy, fixture 
 
 | Thư mục | Chứa gì | Quan hệ |
 |---|---|---|
-| `../testcase/CASE-LIST-pub-int-rpt.md` | case nhóm `PUB` · `INT` · `RPT` | nguồn chuẩn của các nhóm khác; §0.5 ma trận quyền đã chuyển sang đây |
-| `../qa/engine/` | 3 case `INT` + `run-cases.js` riêng | dùng chung `tai-khoan/tai-khoan.json` và `script/results/created-petitions.json` của thư mục này |
+| `../congkhai/` `../hoso/` `../baocao/` | case nhóm `PUB` · `INT` · `RPT` | tách khỏi CASE-LIST ngày 2026-08-17, mỗi nhóm một thư mục |
+| `../chung/` | quy ước · môi trường · fixture · luồng nghiệp vụ · sổ câu hỏi `Q-MTTQ-xx` | phần dùng chung của mọi phân hệ |
+| `../qa/engine/` | 3 case `INT` + 6 case `TQ` + `run-cases.js` riêng | dùng chung `tai-khoan/tai-khoan.json` và `script/results/created-petitions.json` của thư mục này |
+| `../tongquan/` | case `TQ` (màn Tổng quan) + lỗi `L-15` `L-16` `L-17` | cùng kiểu gom như thư mục này. Dùng chung sổ tài khoản ở `tai-khoan/`. `ket-qua/BUG-LIST.md` bên này giữ **bảng tra nhanh toàn dự án**, chi tiết 3 lỗi TQ nằm bên đó |
 | `../qa/playwright-pub/` | 54 case `PUB` bằng Playwright | không liên quan phân quyền |
 | `../docs/` | tài liệu khách gửi | **chỉ đọc**; mô tả luồng cũ trước 2026-08-10, phần lớn không còn đúng |
 

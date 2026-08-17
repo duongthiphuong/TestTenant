@@ -23,8 +23,9 @@ const { cleanupReportsViaApi, ensureReportsContext } = require('./rpt-api-cleanu
 const BASE = process.env.MTTQ_BASE_URL || 'https://ubmattran-caobang.ddns.net';
 const PASS = process.env.MTTQ_QA_PASS;
 const HEADED = process.env.MTTQ_HEADED === '1';
-const OUT_EV = path.join(__dirname, '..', '..', 'phanquyen', 'ket-qua', 'evidence');
-const OUT_MD = path.join(__dirname, '..', '..', 'phanquyen', 'ket-qua', 'RESULT-RPT.md');
+// Nhóm RPT tách sang MTTQ/baocao/ ngày 2026-08-17 (trước đó kết quả ghi nhờ vào phanquyen/ket-qua/).
+const OUT_EV = path.join(__dirname, '..', '..', 'baocao', 'ket-qua', 'evidence');
+const OUT_MD = path.join(__dirname, '..', '..', 'baocao', 'ket-qua', 'RESULT.md');
 const DL = path.join(__dirname, 'results', 'rpt-downloads');
 const SKIP_CLEANUP = process.env.MTTQ_SKIP_CLEANUP === '1';
 

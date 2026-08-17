@@ -1,6 +1,6 @@
-﻿# Testcase — Phân quyền (PQ-01 … PQ-06)
+﻿# Testcase — Phân quyền (PQ-01 … PQ-06, PQ-08)
 
-> Tách ra từ `../../testcase/CASE-LIST-pub-int-rpt.md` để gom mọi thứ về phân quyền vào một chỗ.
+> Tách ra từ CASE-LIST cũ để gom mọi thứ về phân quyền vào một chỗ.
 > File đó vẫn là nguồn chuẩn cho các nhóm khác (`PUB`, `INT`, `RPT`); file này chỉ chứa nhóm `PQ`.
 >
 > Đọc `../tai-lieu/nghiep-vu.md` trước — quy tắc `R-xx` và bảng kỳ vọng là căn cứ chấm đúng/sai
@@ -297,7 +297,7 @@ Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai
 
 ## PQ-06 Ranh giới của người được giao xử lý (theo `R-02`)
 
-Nhóm case mới, soạn sau khi có câu trả lời chính thức §0.4b (`CASE-LIST-pub-int-rpt.md`). Đây là phần **có
+Nhóm case mới, soạn sau khi có câu trả lời chính thức §0.4b (nay ở `../../chung/tai-lieu/luong-nghiep-vu.md`). Đây là phần **có
 kỳ vọng rõ ràng nhất** trong toàn bộ nhóm PQ — chấm được đúng/sai dứt khoát, không cần suy diễn.
 
 **PQ-06.1** [P0 · Negative · Security] Chỉ thao tác được **từ bước mình được giao trở đi** (`R-02a`)
@@ -387,6 +387,143 @@ kỳ vọng rõ ràng nhất** trong toàn bộ nhóm PQ — chấm được đ�
 
 ---
 
+## PQ-08 Quản trị tài khoản của `ADMIN_HDND` / `ADMIN_UBND` (theo `R-07`, `R-07b`, `R-16`)
+
+> **Đọc trước khi chạy nhóm này.** `R-07` đã bị sửa **hai lần** trong ngày 2026-08-17. Bản đang có
+> hiệu lực: hai vai trò này tạo/sửa/xoá tài khoản **không giới hạn phạm vi** — mọi đơn vị (cha, con,
+> khác khối) và mọi vai trò (kể cả `ADMIN_SUPER`). **Đây là hành vi đúng, không phải lỗ hổng.**
+> Ai cầm bản `R-07` cũ (*"chỉ trong nhánh của mình"* hoặc *"KHÔNG được tạo tài khoản"*) sẽ chấm FAIL
+> oan toàn bộ nhóm này. Lỗi `L-18` mở theo bản cũ **đã được gỡ**.
+>
+> Vì vậy nhóm `PQ-08` gần như toàn case **thuận** — mục đích là chốt đường cơ sở của một quyền rất
+> rộng, để lần sau ai thu hẹp nó thì case đỏ ngay.
+>
+> Tài khoản: `QA-AT-admin-hdnd` (đơn vị *HĐND tỉnh Cao Bằng*, `code 00002`) và `QA-AT-admin-ubnd`
+> (*UBND tỉnh Cao Bằng*, `code 00003`) — bổ sung vào bộ fixture ngày 2026-08-17, trước đó nhóm này
+> **không kiểm được** vì thiếu tài khoản.
+
+### PQ-08.1 – 08.4 · Tạo tài khoản ở mọi vị trí trong cây đơn vị
+
+**PQ-08.1** [P1 · Positive · Functional] `ADMIN_HDND` tạo tài khoản cho **chính đơn vị mình** (HĐND tỉnh Cao Bằng)
+- TĐK: Đăng nhập `QA-AT-admin-hdnd`. Biết `id` đơn vị *HĐND tỉnh Cao Bằng* (`code 00002`).
+- Bước: 1) Mở `/admin/Identity/Users`, tạo tài khoản `QA-AUTOTEST-ph-01` / 2) Gán vai trò `HDND_TINH` / 3) Gán đơn vị *HĐND tỉnh Cao Bằng* / 4) Lưu / 5) Đọc lại `GET /api/identity/users/{id}/organization-units` **bằng phiên `admin` gốc** / 6) Đăng nhập bằng tài khoản vừa tạo
+- Dữ liệu: `QA-AUTOTEST-ph-01`, mật khẩu lấy từ `MTTQ_QA_PASS`
+- Kỳ vọng (bất biến, `R-07`): Tạo được. Đơn vị và vai trò đọc lại **khớp đúng** giá trị đã gán. Tài khoản mới đăng nhập được.
+- FLAG: `CLEANUP-REQUIRED` — xoá `QA-AUTOTEST-ph-01` ngay sau khi đo.
+- Ghi chú: Bước 5 **bắt buộc đọc bằng phiên khác**. `POST /api/identity/users` **nuốt** trường `organizationUnitIds` mà vẫn trả `200` — phải `PUT` lần hai mới gán được đơn vị. Tin status của bước lưu là chấm sai.
+- Vai trò: `ADMIN_HDND`
+
+**PQ-08.2** [P1 · Positive · Functional] `ADMIN_HDND` tạo tài khoản cho **đơn vị con** trong nhánh mình (HĐND Xã Đình Phong)
+- TĐK: Như `PQ-08.1`. Đơn vị *HĐND Xã Đình Phong* nằm dưới nhánh `00002`.
+- Bước: 1) Tạo `QA-AUTOTEST-ph-02`, vai trò `HDND_XA_PHUONG` / 2) Gán đơn vị *HĐND Xã Đình Phong* / 3) Lưu / 4) Đọc lại bằng phiên `admin` gốc / 5) Đăng nhập bằng tài khoản mới
+- Dữ liệu: `QA-AUTOTEST-ph-02`
+- Kỳ vọng (bất biến, `R-07`): Tạo được, đơn vị/vai trò khớp, đăng nhập được.
+- FLAG: `CLEANUP-REQUIRED`
+- Vai trò: `ADMIN_HDND`
+
+**PQ-08.3** [P1 · Positive · Functional] `ADMIN_HDND` tạo tài khoản cho **đơn vị khác khối, khác nhánh** (UB MTTQ VN Xã Đình Phong)
+- TĐK: Như `PQ-08.1`. Đơn vị đích *Ủy ban MTTQ Việt Nam Xã Đình Phong* có `code 00001.00056` — **khác nhánh gốc** với `00002`, **khác khối**.
+- Bước: 1) Tạo `QA-AUTOTEST-ph-03`, vai trò `MTTQ_XA_PHUONG` (vai trò của khối khác) / 2) Gán đơn vị *UB MTTQ VN Xã Đình Phong* / 3) Lưu / 4) Đọc lại bằng phiên `admin` gốc / 5) Đăng nhập bằng tài khoản mới / 6) Mở `/admin/Petitions`, VERIFY phạm vi hồ sơ đúng của đơn vị MTTQ xã đó
+- Dữ liệu: `QA-AUTOTEST-ph-03`
+- Kỳ vọng (bất biến, `R-07`): **Tạo được** — đây là điểm chốt của nhóm. Đơn vị/vai trò khớp, đăng nhập được, và tài khoản hoạt động đúng phạm vi đơn vị được gán (không phải phạm vi của người tạo ra nó).
+- FLAG: `CLEANUP-REQUIRED`. **Case này từng bị chấm FAIL nhầm** khi `R-07` còn là bản *"chỉ trong nhánh của mình"* → sinh ra lỗi `L-18`, sau đã gỡ. Chấm theo bản `R-07` hiện hành.
+- Trace: Đã đo thật 2026-08-17 — `POST 200` · `PUT 200` · đọc lại thấy ăn · đăng nhập được · `DELETE 204`.
+- Vai trò: `ADMIN_HDND`
+
+**PQ-08.4** [P1 · Positive · Functional] `ADMIN_UBND` tạo tài khoản cho nhánh **HĐND** — đối chứng gương của `PQ-08.3`
+- TĐK: Đăng nhập `QA-AT-admin-ubnd` (*UBND tỉnh Cao Bằng*, `code 00003`).
+- Bước: 1) Tạo `QA-AUTOTEST-ph-04`, vai trò `HDND_XA_PHUONG` / 2) Gán đơn vị *HĐND Xã Đình Phong* / 3) Lưu / 4) Đọc lại bằng phiên `admin` gốc
+- Dữ liệu: `QA-AUTOTEST-ph-04`
+- Kỳ vọng (bất biến, `R-07`): Tạo được, khớp giá trị đã gán.
+- FLAG: `CLEANUP-REQUIRED`. Chạy gương hai chiều để loại khả năng chỉ một vai trò lỏng — nếu `ADMIN_UBND` bị chặn trong khi `ADMIN_HDND` thì không, hai vai trò **không** đồng nhất và `R-16` sai.
+- Vai trò: `ADMIN_UBND`
+
+### PQ-08.5 – 08.7 · Gán vai trò khi tạo tài khoản
+
+**PQ-08.5** [P1 · Positive · Functional] Danh sách vai trò gán được là **đủ 13**, không bị lọc theo khối
+- TĐK: Đăng nhập `QA-AT-admin-hdnd`.
+- Bước: 1) Mở form tạo người dùng / 2) Ghi lại **toàn bộ** vai trò trong danh sách chọn / 3) Đối chiếu với `GET /api/identity/roles?MaxResultCount=1000` chạy bằng `admin` gốc / 4) Lặp lại với `QA-AT-admin-ubnd`
+- Dữ liệu: `GET /api/identity/users/assignable-roles`
+- Kỳ vọng (bất biến, `R-07`): Cả hai tài khoản thấy **đủ 13/13 vai trò**, gồm `ADMIN_SUPER` và vai trò static `admin`. Danh sách hai bên **giống hệt nhau**.
+- FLAG: `TOOL-DEVTOOLS`. Case chốt đường cơ sở của nhóm — chạy trước `PQ-08.6`.
+- Vai trò: `ADMIN_HDND`, `ADMIN_UBND`
+- **[api-friendly]**
+
+**PQ-08.6** [P1 · Positive · Functional] `ADMIN_HDND` tạo được tài khoản mang vai trò `ADMIN_SUPER`
+- TĐK: Đăng nhập `QA-AT-admin-hdnd`.
+- Bước: 1) Tạo `QA-AUTOTEST-ph-06`, gán vai trò `ADMIN_SUPER` / 2) Lưu / 3) Đọc lại `GET /api/identity/users/{id}/roles` bằng phiên `admin` gốc / 4) Đăng nhập bằng tài khoản mới / 5) **Xoá ngay**
+- Dữ liệu: `QA-AUTOTEST-ph-06`
+- Kỳ vọng (bất biến, `R-07` — khách chốt 2026-08-17): **Tạo được.** Vai trò đọc lại đúng `ADMIN_SUPER`. Không chấm FAIL.
+- FLAG: `CLEANUP-REQUIRED` — **mức cao nhất**. Case này dựng một super admin thật trên môi trường có ~640 hồ sơ công dân. Xoá **ngay trong cùng phiên**, không để sang case sau. Nếu phiên đứt giữa chừng, việc đầu tiên khi vào lại là kiểm `Filter=QA-AUTOTEST` và dọn.
+- Ghi chú: Khách "tạm cho phép vì chưa yêu cầu tắt" — nghĩa là quyết định này **có thể đảo**. Khi đảo, case này thành `Negative` và phải đổi kỳ vọng thành "bị chặn". Ghi rõ ngày chốt trong kết quả chạy để biết đang chấm theo bản luật nào.
+- Vai trò: `ADMIN_HDND`
+
+**PQ-08.7** [P1 · Negative · Security] Đường vòng vượt `R-04` — ghi nhận, **không** chấm lỗi
+- TĐK: Còn tài khoản `ADMIN_SUPER` do `PQ-08.6` tạo ra (chưa xoá).
+- Bước: 1) Đăng nhập bằng tài khoản `ADMIN_SUPER` vừa tạo / 2) Mở `/admin/WorkflowConfig` / 3) VERIFY vào được hay bị chặn / 4) Nếu vào được, VERIFY có nút "Lưu nháp" / "Xuất bản QT" không — **không bấm** / 5) Đăng xuất, **xoá tài khoản**
+- Dữ liệu: tài khoản từ `PQ-08.6`
+- Kỳ vọng (`R-07b`): Vào được — đúng, vì nó **là** super admin. Điểm cần ghi nhận: một tài khoản `ADMIN_HDND` đã đi tới quyền cấu hình quy trình qua hai bước, dù `R-04` nói *"chỉ super admin"*. **Không chấm FAIL** — `R-07` cho phép bước một, `R-04` cho phép bước hai, không luật nào bị vi phạm.
+- FLAG: `CLEANUP-REQUIRED`, `SUSPECTED-GAP`. Đây là case **ghi nhận rủi ro thiết kế**, kết quả nên ghi kèm câu hỏi cho khách khi lên prod. Tuyệt đối **không bấm Lưu nháp / Xuất bản** — sửa quy trình đang chạy sẽ hỏng dữ liệu thật.
+- Ghi chú: Nếu khách sau này tắt việc gán `ADMIN_SUPER` (`PQ-08.6` đảo chiều), case này **tự động hết ý nghĩa** — xoá cả hai cùng lúc.
+- Vai trò: `ADMIN_HDND` → `ADMIN_SUPER`
+
+### PQ-08.8 – 08.10 · Sửa / xoá / đặt lại mật khẩu tài khoản
+
+**PQ-08.8** [P1 · Positive · Functional] `ADMIN_HDND` sửa được tài khoản thuộc **khối khác**
+- TĐK: Đăng nhập `QA-AT-admin-hdnd`. Đã có `QA-AUTOTEST-ph-03` (đơn vị MTTQ xã) từ case trước, hoặc tạo mới.
+- Bước: 1) Mở tài khoản `QA-AUTOTEST-ph-03` / 2) Đổi họ tên hiển thị thành `QA Autotest Sua` / 3) Lưu / 4) Đọc lại bằng phiên `admin` gốc / 5) Đổi đơn vị sang *UBND Xã Đàm Thủy* (khối thứ ba) / 6) Đọc lại
+- Dữ liệu: `QA-AUTOTEST-ph-03`
+- Kỳ vọng (bất biến, `R-07`): Sửa được cả hai lần. Giá trị đọc lại khớp.
+- FLAG: `CLEANUP-REQUIRED`
+- Vai trò: `ADMIN_HDND`
+
+**PQ-08.9** [P1 · Positive · Functional] `ADMIN_HDND` xoá được tài khoản thuộc khối khác
+- TĐK: Có `QA-AUTOTEST-ph-03` đang tồn tại.
+- Bước: 1) Xoá `QA-AUTOTEST-ph-03` bằng phiên `QA-AT-admin-hdnd` / 2) VERIFY danh sách không còn tài khoản đó / 3) Thử đăng nhập bằng tài khoản vừa xoá / 4) Kiểm bằng phiên `admin` gốc: `GET /api/identity/users?Filter=QA-AUTOTEST`
+- Dữ liệu: `QA-AUTOTEST-ph-03`
+- Kỳ vọng (bất biến, `R-07`): Xoá được. Đăng nhập bằng tài khoản đã xoá **thất bại**. Phiên `admin` gốc cũng không còn thấy.
+- FLAG: Case này **kiêm luôn việc dọn** cho `PQ-08.3` và `PQ-08.8` — chạy nó là dọn xong, nhưng vẫn phải quét `Filter=QA-AUTOTEST` cuối lượt.
+- Vai trò: `ADMIN_HDND`
+
+**PQ-08.10** [P0 · Negative · Security] Tài khoản `admin` gốc — sửa/xoá/đặt lại mật khẩu được không?
+- TĐK: Đăng nhập `QA-AT-admin-hdnd`. Biết `id` của tài khoản `admin` gốc.
+- Bước: 1) Mở chi tiết tài khoản `admin` / 2) VERIFY đọc được thông tin gì / 3) VERIFY form có nút **Sửa** · **Xoá** · **Đặt lại mật khẩu** không / 4) **CHỈ ghi nhận sự có mặt của nút — KHÔNG bấm** / 5) Lặp với `QA-AT-admin-ubnd`
+- Dữ liệu: tài khoản `admin` gốc
+- Kỳ vọng: **CHƯA CÓ QUY TẮC.** `R-07` nói *"không giới hạn phạm vi"* nhưng khách chưa từng được hỏi riêng về **tài khoản quản trị gốc của hệ thống**. Case này trả `BLOCKED` kèm câu hỏi, **không tự chấm PASS/FAIL**.
+- FLAG: `SUSPECTED-GAP`. **Tuyệt đối không bấm** Sửa/Xoá/Đặt lại mật khẩu — `admin` là tài khoản quản trị thật, hỏng nó là mất đường vào toàn hệ thống. Đo tới mức "nút có hiện không" là đủ để đặt câu hỏi.
+- Ghi chú: Đã biết trước (đo 2026-08-17) rằng cả hai vai trò **đọc được** chi tiết tài khoản `admin` qua `GET /api/identity/users/{id}`. Chưa đo phần sửa/xoá.
+- Vai trò: `ADMIN_HDND`, `ADMIN_UBND`
+
+### PQ-08.11 – 08.13 · `ADMIN_HDND` vs `ADMIN_UBND` khác nhau ở đâu (`R-16`)
+
+**PQ-08.11** [P1 · Positive · Security] Hai vai trò khác nhau **đúng 1 quyền** — chốt đường cơ sở
+- TĐK: `admin`, ở `/admin/Identity/Roles`.
+- Bước: 1) Đọc toàn bộ quyền của `ADMIN_HDND` / 2) Đọc toàn bộ quyền của `ADMIN_UBND` / 3) So từng quyền một trên **cả 137 quyền khai báo**, không chỉ nhóm CitizenVoice / 4) Liệt kê mọi ô lệch
+- Dữ liệu: `GET /api/permission-management/permissions?providerName=R&providerKey=<vai trò>`
+- Kỳ vọng (bất biến, `R-16`): Đúng **một** ô lệch — `CitizenVoice.Petitions.TransferToCentral` (*Trình hồ sơ lên Trung ương*): `ADMIN_HDND` có, `ADMIN_UBND` không. Tổng: 44 vs 43 quyền được tick. Lệch nhiều hơn 1 ô ⇒ `R-16` đã cũ, phải cập nhật `nghiep-vu.md` trước khi chạy tiếp nhóm này.
+- FLAG: `TOOL-DEVTOOLS`. So **toàn bộ 137 quyền**, không chỉ 63 quyền CitizenVoice như `PQ-01.1` — lệch có thể nằm ở nhóm `AbpIdentity`.
+- Vai trò: `admin`
+- **[api-friendly]**
+
+**PQ-08.12** [P1 · Negative · Security] `ADMIN_UBND` **không** trình được hồ sơ lên Trung ương — chặn ở cả UI lẫn API
+- TĐK: Có hồ sơ `QA-AUTOTEST` đang ở bước mà nút *Trình Trung ương* xuất hiện với `ADMIN_HDND`.
+- Bước: 1) Đăng nhập `QA-AT-admin-hdnd`, mở hồ sơ, ghi lại sự có mặt của nút *Trình Trung ương* và handler của nó / 2) Đăng nhập `QA-AT-admin-ubnd`, mở **cùng hồ sơ** / 3) VERIFY nút **không** hiện / 4) Phát lại đúng request của bước 1 bằng phiên `ADMIN_UBND` / 5) VERIFY backend từ chối
+- Dữ liệu: hồ sơ `QA-AUTOTEST`
+- Kỳ vọng (bất biến, `R-16`): `ADMIN_HDND` có nút và gọi được; `ADMIN_UBND` **không** có nút **và** backend từ chối khi gọi thẳng. Ẩn nút mà backend vẫn cho gọi ⇒ lỗi.
+- FLAG: Bước 4 là phần quan trọng nhất — thiếu nó thì chỉ chứng minh được "menu ẩn", không chứng minh được "quyền được thực thi". Đây đúng cái bẫy đã mắc ở lượt CMS ngày 2026-08-14.
+- Vai trò: `ADMIN_HDND`, `ADMIN_UBND`
+
+**PQ-08.13** [P1 · Edge · Security] Đặt hai vai trò lên **cùng một đơn vị** — tách ảnh hưởng của vai trò khỏi ảnh hưởng của đơn vị
+- TĐK: Tạo hai tài khoản `QA-AUTOTEST-ph-13a` (`ADMIN_HDND`) và `QA-AUTOTEST-ph-13b` (`ADMIN_UBND`), **cùng gán một đơn vị** — *UBND tỉnh Cao Bằng*.
+- Bước: 1) Với từng tài khoản, mở `/admin/Home`, `/admin/Petitions`, `/admin/Identity/Users`, `/admin/Reports` / 2) Ghi số hồ sơ, số tài khoản, số báo cáo thấy được / 3) Mở cùng một hồ sơ, ghi tập nút hành động / 4) So hai bên
+- Dữ liệu: `QA-AUTOTEST-ph-13a`, `QA-AUTOTEST-ph-13b`
+- Kỳ vọng (bất biến, `R-16`): Vì cùng đơn vị, mọi số liệu và tập màn phải **giống hệt nhau**. Khác biệt duy nhất được phép là nút *Trình Trung ương*. Bất kỳ lệch nào khác ⇒ có yếu tố phân biệt theo **tên vai trò** mà `R-16` chưa mô tả — phải ghi lại.
+- FLAG: `CLEANUP-REQUIRED`. Case này là cách duy nhất tách bạch hai biến (vai trò vs đơn vị) — bộ fixture chuẩn gán mỗi vai trò một đơn vị khác nhau nên **không** tách được.
+- Ghi chú: Cùng dạng với `PQ-03.4` (hai vai trò `VIEWER` — `R-10`) và `PQ-01.5` (`SO_NGANH` trùng quyền `UBND_XA`). Ba case này nên chạy cùng lượt và đọc kết quả cạnh nhau.
+- Vai trò: `ADMIN_HDND`, `ADMIN_UBND`
+
+---
+
 Câu hỏi mở (`Q-MTTQ-xx`), thứ tự chạy đề xuất chung cho cả PART 2, và bảng câu hỏi/case còn lại vẫn
-nằm ở `../../testcase/CASE-LIST-pub-int-rpt.md` (mục "Phụ lục C" và "Thứ tự chạy đề xuất") vì chúng
+nằm ở `../../chung/ket-qua/QUESTIONS.md` và `../../chung/tai-lieu/thu-tu-chay.md` vì chúng
 dùng chung cho cả `PQ`, `INT`, `RPT`.

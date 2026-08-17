@@ -1,6 +1,6 @@
 # Bộ chạy case INT/RPT — MTTQ Cao Bằng
 
-Hiện thực các case `INT`/`RPT` của `../../testcase/CASE-LIST-pub-int-rpt.md` thành script chạy được.
+Hiện thực các case `INT`/`RPT` của `../../hoso/testcase/testcase.md` (INT) và `../../baocao/testcase/testcase.md` (RPT) thành script chạy được.
 
 > ★ **Nhóm `PQ` (phân quyền) đã chuyển sang `../../phanquyen/`** — case, script, fixture, kết quả
 > nay gom cả ở đó. Xem `../../phanquyen/README.md`.
@@ -13,7 +13,7 @@ khoảng một phút. Đây là tầng **T2** trong phân tầng chi phí của 
 | Tệp | Vai trò | Mutate dữ liệu? |
 |---|---|---|
 | `cases.js` | ★ **định nghĩa case** — 3 case `INT`, ID khớp case list, kỳ vọng, hàm kiểm | không |
-| `run-cases.js` | ★ **chạy case** → báo cáo vào `../../results/caobang/`, thô vào `results/` | không |
+| `run-cases.js` | ★ **chạy case** → báo cáo vào `../../<nhóm>/ket-qua/`, thô vào `results/` | không |
 | `lib/client.js` | HTTP client: cookie theo `(name,path)`, antiforgery, parse form | — |
 
 `run-cases.js` **chỉ đọc** — chạy lại bao nhiêu lần cũng được, kể cả giờ hành chính.
@@ -105,12 +105,12 @@ Không script nào đụng dữ liệu ngoài hai tiền tố đó.
 
 | Tệp | Nội dung |
 |---|---|
-| `../../results/caobang/RESULT.md` | **báo cáo — được commit**, ghi đè mỗi lượt: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
+| `ket-qua/RESULT.md` của từng nhóm | **báo cáo — được commit**, ghi đè mỗi lượt: bảng tổng hợp · chi tiết từng FAIL (kỳ vọng·thực tế·bằng chứng) · lý do BLOCKED · PASS kèm bằng chứng |
 | `results/RESULT-<ts>.json` | dữ liệu thô — `.gitignore` |
 
 Báo cáo ghi đè sau **mỗi case**, nên crash giữa chừng vẫn còn kết quả đã chạy.
 Thư mục `results/` ở đây **chỉ chứa dữ liệu thô + trạng thái cục bộ**, nằm trong `.gitignore`.
-Báo cáo `.md` được ghi thẳng sang `MTTQ/results/caobang/` và **luôn được commit** — báo cáo một lượt
+Báo cáo `.md` được ghi thẳng sang `MTTQ/<nhóm>/ket-qua/` và **luôn được commit** — báo cáo một lượt
 chạy là bằng chứng tại một thời điểm, hệ thống đổi thì chạy lại ra kết quả khác, không tái tạo được.
 
 > Báo cáo của nhóm `PQ` nằm ở `../../phanquyen/ket-qua/RESULT.md`, do bộ script riêng ghi.

@@ -1,0 +1,202 @@
+[
+  {
+    "u": "admin",
+    "v": "ADMIN_SUPER",
+    "sup": true,
+    "o": [
+      "danh sách bài=200 totalCount=258",
+      "chờ duyệt=200",
+      "danh sách blog=200 totalCount=1"
+    ]
+  },
+  {
+    "u": "QA-AT-mttq-xa-a",
+    "v": "MTTQ_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-mttq-xa-b",
+    "v": "MTTQ_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-mttq-tinh",
+    "v": "MTTQ_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-hdnd-xa-a",
+    "v": "HDND_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-hdnd-tinh",
+    "v": "HDND_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-ubnd-xa-a",
+    "v": "UBND_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-ubnd-tinh",
+    "v": "UBND_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-songanh",
+    "v": "SO_NGANH_UBND_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-so-congthuong",
+    "v": "SO_NGANH_UBND_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-so-giaoduc",
+    "v": "SO_NGANH_UBND_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-admin-super",
+    "v": "ADMIN_SUPER",
+    "sup": true,
+    "o": [
+      "danh sách bài=200 totalCount=258",
+      "chờ duyệt=200",
+      "danh sách blog=200 totalCount=1"
+    ]
+  },
+  {
+    "u": "QA-AT-viewer-tinh",
+    "v": "VIEWER_TINH",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-viewer-dv",
+    "v": "VIEWER_DON_VI",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-multirole",
+    "v": "MTTQ_XA_PHUONG+HDND_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-norole",
+    "v": "(không vai trò)",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-selfreg",
+    "v": "(không vai trò)",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-mttq-phuong-thuc-phan",
+    "v": "MTTQ_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-hdnd-phuong-thuc-phan",
+    "v": "HDND_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  },
+  {
+    "u": "QA-AT-ubnd-phuong-thuc-phan",
+    "v": "UBND_XA_PHUONG",
+    "sup": false,
+    "o": [
+      "danh sách bài=200",
+      "chờ duyệt=200",
+      "danh sách blog=200"
+    ]
+  }
+]

@@ -49,7 +49,9 @@ mã — đọc câu mô tả là đủ.
 | Mã | Quy tắc |
 |---|---|
 | R-04 | Cấu hình quy trình: **chỉ** super admin |
-| R-07 | **CHỈ super admin** được tạo/sửa/xoá tài khoản. `ADMIN_HDND` và `ADMIN_UBND` **KHÔNG** được tạo tài khoản, và **không** cấu hình quy trình. *Sửa 2026-08-11 — bản trước ghi admin được cấu hình người dùng, nay đảo lại.* |
+| R-07 | `ADMIN_HDND` và `ADMIN_UBND` **ĐƯỢC tạo/sửa/xoá tài khoản bình thường, KHÔNG giới hạn phạm vi**: mọi đơn vị trong hệ thống — **kể cả đơn vị cha, đơn vị con, và đơn vị khác khối** — và **mọi vai trò, kể cả `ADMIN_SUPER`**. Đây là hành vi **đúng thiết kế**, không chấm FAIL. Cả hai vẫn **không** cấu hình quy trình (`R-04`). *Sửa 2026-08-17 theo khách. Hai bản trước đều sai: bản 11/8 ghi "KHÔNG được tạo tài khoản"; bản đầu 17/8 ghi "chỉ trong nhánh của mình". Lỗi `L-18` mở theo bản giữa đã được **gỡ**, chuyển sang mục F của `ket-qua/BUG-LIST.md`.* |
+| R-07b | Hệ quả cần biết khi chấm `R-04`: vì `R-07` cho gán `ADMIN_SUPER`, một tài khoản `ADMIN_HDND`/`ADMIN_UBND` **có đường vòng** để đạt quyền cấu hình quy trình (tự tạo một super admin rồi dùng nó). `R-04` vì vậy chỉ còn hiệu lực ở mức **trực tiếp** — không phải bất biến của hệ thống. Ghi lại để lần sau không chấm nhầm là lỗ hổng. *Ghi nhận 2026-08-17.* |
+| R-16 | `ADMIN_HDND` và `ADMIN_UBND` **chỉ khác nhau đúng 1 quyền**: `CitizenVoice.Petitions.TransferToCentral` (Trình hồ sơ lên Trung ương) — HĐND có, UBND không. 43/44 quyền còn lại y hệt. Mọi khác biệt hành vi khác giữa hai vai trò **phải** đến từ đơn vị được gán, không phải từ tên vai trò. Cùng dạng với `R-10` (hai vai trò VIEWER). *Đo 2026-08-17 trên cả 137 quyền khai báo.* |
 | R-12 | Màn hình **không phân biệt cấp** — xã và tỉnh thấy cùng bộ màn. Khác biệt: **admin** vs **nghiệp vụ**, và **màn tạo hồ sơ chỉ MTTQ có** (R-11) |
 | R-13 | Trong bộ màn: **Danh mục** (Lĩnh vực · Địa bàn · Trạng thái…) và **Nhật ký kiểm tra** thuộc nhóm **quản trị**; **Tin tức/CMS** thuộc nhóm **nghiệp vụ** |
 

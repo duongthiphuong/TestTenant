@@ -9,8 +9,8 @@
  *
  *   node ab-selftest.js
  */
-const { chuanHoaSo, rutSo, khopDapAn, soSanhCap, tongHop, VERDICT } = require('./ab-score');
-const { selectByMode, tableQuestions } = require('./ab-questions');
+const { chuanHoaSo, rutSo, rutTenRieng, soSanhTapDuKien, khopDapAn, soSanhCap, tongHop, VERDICT } = require('./ab-score');
+const { selectByMode, tableQuestions, cauSuyLuan } = require('./ab-questions');
 
 let pass = 0;
 const loi = [];
@@ -135,6 +135,112 @@ const qSoHieu = { id: 'T-Q1', docId: 'T', fileName: 't.pdf', group: 'in', diffic
   check('không hỏi ô có giá trị trùng trong bảng (8,5)', qs.every((q) => q.expected !== '8,5'), qs.map((q) => q.expected).join('|'));
   check('có hỏi ô giá trị duy nhất', qs.some((q) => ['7,1', '9,3'].includes(q.expected)), qs.map((q) => q.expected).join('|'));
   check('câu hỏi ô bảng nêu đích danh dòng và cột', qs.every((q) => q.question.includes('t.pdf') && /dòng "/.test(q.question)));
+}
+
+// --- Tập dữ kiện: THỪA khác MÂU THUẪN ---------------------------------------
+/**
+ * Đây là phép phân biệt mà cả verdict lẫn cờ cảnh báo dựa vào. Trước khi sửa, run 20260813-151358
+ * bật cờ 18/45 câu mà 16 câu trong đó CẢ HAI ĐÚNG — vì gộp "B nói thừa" chung với "A và B nói khác
+ * nhau". Bốn phép kiểm dưới đây khoá lại đúng chỗ đó.
+ */
+{
+  const S = (...x) => new Set(x);
+  check('hai tập trùng nhau → trùng', soSanhTapDuKien(S('1', '2'), S('1', '2')).loai === 'trung');
+  check('B là tập cha của A → thừa, KHÔNG phải mâu thuẫn',
+    soSanhTapDuKien(S('625'), S('625', '19', '1642000')).loai === 'thua');
+  check('A là tập cha của B → cũng chỉ là thừa',
+    soSanhTapDuKien(S('625', '19'), S('625')).loai === 'thua');
+  check('mỗi bên có số bên kia không có → mâu thuẫn',
+    soSanhTapDuKien(S('12'), S('15')).loai === 'mauthuan');
+  check('tập rỗng hai bên → trùng', soSanhTapDuKien(S(), S()).loai === 'trung');
+}
+
+// --- Cặp thật đã chấm sai trước đây -----------------------------------------
+{
+  // TBL-01-Q2: A và B cùng nói "không ghi tên người ký", B kèm thêm năm học. Bản cũ xếp
+  // TRƯỢT — KHÁC NHAU chỉ vì B có thêm số. Phải là GIỐNG NHAU.
+  const q = { id: 'x', mode: 'chuoi', expected: 'Nguyễn Văn Tưởng', nhan: 'Người ký' };
+  const c = soSanhCap(
+    q,
+    'Bảng tổng hợp kết quả học tập lớp 12C3 không ghi tên người ký cụ thể [3].',
+    'Tài liệu (lớp 12C3, học kỳ I, năm học 2024-2025) không hiển thị thông tin người ký [3].'
+  );
+  check('cùng trượt + một bên nói thừa → GIỐNG NHAU', c.verdict === VERDICT.TRUOT_GIONG, c.verdict);
+  check('trường hợp đó ghi nhận là soThua', c.soThua === true);
+
+  const c2 = soSanhCap(q, 'Người ký là 12 ngày phép.', 'Người ký là 15 ngày phép.');
+  check('cùng trượt + số mâu thuẫn → KHÁC NHAU', c2.verdict === VERDICT.TRUOT_KHAC, c2.verdict);
+}
+
+// --- Câu mở: không chấm đúng/sai, chỉ so dữ kiện ----------------------------
+{
+  const q = { id: 'm', mode: 'mo', expected: null, nhan: 'Mở' };
+  const c = soSanhCap(q, 'Cột Tin học ở mức khá, nổi bật là Vi Văn Thưởng với 9,7.', 'Nhìn chung cột Tin học khá; Vi Văn Thưởng dẫn đầu 9,7.');
+  check('câu mở không chấm độ chính xác (hit = null)', c.hitA === null && c.hitB === null);
+  check('câu mở cùng dữ kiện → MO_KHOP', c.verdict === VERDICT.MO_KHOP, c.verdict);
+
+  const c2 = soSanhCap(q, 'Nổi bật là Vi Văn Thưởng với 9,7.', 'Nổi bật là Hoàng Thị Ngữ với 9,1.');
+  check('câu mở khác dữ kiện → MO_LECH', c2.verdict === VERDICT.MO_LECH, c2.verdict);
+
+  const th = tongHop([c, { ...c2, mode: 'mo' }]);
+  check('câu mở không lọt vào mẫu số độ chính xác', th.soCauCoDapAn === 0 && th.soCauMo === 2);
+  check('câu mở lệch vẫn kéo kết luận về FAIL', th.ketLuanTaiLap === 'FAIL', th.ketLuanTaiLap);
+}
+
+// --- Tên riêng --------------------------------------------------------------
+{
+  const t = rutTenRieng('Theo Trường THPT Văn Quan, người ký là Nguyễn Văn Tưởng.');
+  check('rút được tên riêng nhiều từ', t.size >= 2, [...t].join('|'));
+  check('không nhặt chữ đầu câu đứng một mình', ![...t].some((x) => x === 'theo'));
+}
+
+// --- Câu suy luận: đáp án phải tính từ ground truth --------------------------
+{
+  const doc = {
+    id: 'S', fileName: 's.pdf',
+    meta: { groundTruth: { table: {
+      headers: ['STT', 'Họ và tên', 'Toán', 'Văn', 'Học lực'],
+      rows: [
+        ['1', 'Trần Văn An', '8,0', '7,0', 'Tốt'],
+        ['2', 'Lê Thị Bình', '6,0', '5,0', 'Khá'],
+        ['3', 'Vũ Văn Cường', '9,0', '4,0', 'Tốt'],
+      ],
+    } } },
+  };
+  const qs = cauSuyLuan(doc, 9);
+  const lay = (h) => qs.find((q) => q.hoSuyLuan === h);
+  check('tổng cột Toán = 23', lay('tinhtoan') && lay('tinhtoan').expected === '23', lay('tinhtoan') && lay('tinhtoan').expected);
+  check('không hỏi tổng cột STT', qs.every((q) => !/cột "STT"/.test(q.question)));
+  /**
+   * Không ghi cứng tên người: câu xếp hạng cố ý lấy cột số CUỐI (trên bảng điểm thật đó là cột ĐTB,
+   * cột đáng xếp hạng nhất), nên ghi cứng là test khoá nhầm vào thứ tự cột. Ở đây tự đọc tên cột
+   * trong chính câu hỏi rồi kiểm đáp án có đúng là dòng lớn nhất của cột ấy không.
+   */
+  {
+    const q = lay('xephang');
+    const ten = q && (q.question.match(/cột "([^"]+)" cao nhất/) || [])[1];
+    const ic = doc.meta.groundTruth.table.headers.indexOf(ten);
+    const rows = doc.meta.groundTruth.table.rows;
+    const gt = rows.map((r) => Number(String(r[ic]).replace(',', '.')));
+    const dungRa = rows[gt.indexOf(Math.max(...gt))][1];
+    check('xếp hạng trả về đúng dòng cao nhất của chính cột nó hỏi', q && q.expected === dungRa, `${ten} → ${q && q.expected} (đúng: ${dungRa})`);
+  }
+  check('đếm theo giá trị có sẵn, không tự đặt ngưỡng', lay('demdk') && lay('demdk').expected === '2' && /"Tốt"/.test(lay('demdk').question), lay('demdk') && lay('demdk').expected);
+  check('phân tích so tổng hai cột (Toán 23 > Văn 16)', lay('phantich') && lay('phantich').expected === 'Toán', lay('phantich') && lay('phantich').expected);
+  check('câu mở không có đáp án', lay('mo') && lay('mo').expected === null && lay('mo').mode === 'mo');
+}
+
+// --- Xếp hạng có đồng hạng thì phải BỎ, không đoán --------------------------
+{
+  const doc = {
+    id: 'D', fileName: 'd.pdf',
+    meta: { groundTruth: { table: {
+      headers: ['STT', 'Họ và tên', 'Toán'],
+      rows: [['1', 'Trần Văn An', '8,0'], ['2', 'Lê Thị Bình', '8,0'], ['3', 'Vũ Văn Cường', '5,0']],
+    } } },
+  };
+  const qs = cauSuyLuan(doc, 9);
+  check('đồng hạng → không sinh câu xếp hạng', !qs.some((q) => q.hoSuyLuan === 'xephang'), qs.map((q) => q.hoSuyLuan).join('|'));
 }
 
 console.log(`\n${loi.length ? '✗' : '✓'} ab-selftest: ${pass} đạt, ${loi.length} hỏng`);

@@ -77,6 +77,46 @@ function rutSo(text) {
   return out;
 }
 
+/**
+ * Rút tên riêng: chuỗi từ 2 từ liên tiếp trở lên cùng bắt đầu bằng chữ hoa ("Nguyễn Văn Tưởng",
+ * "Trường THPT Văn Quan"). Dùng cho câu MỞ, nơi không có đáp án để đối chiếu nên phải so bằng
+ * chính bộ dữ kiện hai bên nêu ra.
+ *
+ * Chốt ở mức 2 từ vì tiếng Việt viết hoa cả đầu câu: lấy cả từ đơn thì mọi chữ đầu câu đều thành
+ * "tên riêng" và tập dữ kiện biến thành rác. Đánh đổi: bỏ sót tên một từ ("Huế"). Chấp nhận được,
+ * vì bỏ sót làm phép so DỄ DÃI hơn — sai về phía không báo động giả, không phải phía giấu lỗi.
+ */
+function rutTenRieng(text) {
+  const out = new Set();
+  for (const m of String(text || '').matchAll(/\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*)+/gu)) {
+    const v = m[0].trim();
+    if (v.length >= 5) out.add(loose(v));
+  }
+  return out;
+}
+
+/**
+ * ★ SO HAI TẬP DỮ KIỆN — chỗ này quyết định PASS/FAIL nên phải tách bạch hai chuyện khác hẳn nhau:
+ *
+ *   THỪA     — một bên là TẬP CON của bên kia. B nói mọi thứ A nói, cộng thêm. Đây là chênh lệch
+ *              ĐỘ DÀI, không phải mâu thuẫn: cả hai vẫn nhất quán với nhau.
+ *   MÂU THUẪN— mỗi bên có dữ kiện bên kia không có. Đây mới là "cùng nguồn ra hai dữ kiện".
+ *
+ * Bản cũ gộp cả hai làm một (`soA.size !== soB.size || A ⊄ B`) và hậu quả đo được ở run
+ * 20260813-151358: cờ bật 18/45 câu, trong đó 16 câu CẢ HAI ĐÚNG — tức 89% số lần bật là báo động
+ * giả, chỉ vì B trả lời dài hơn A và kèm thêm số CÓ THẬT trong tài liệu. Tệ hơn: `lechSo` còn
+ * tham gia phân loại verdict (TRƯỢT—KHÁC vs TRƯỢT—GIỐNG), nên nó kéo theo cả kết luận sai —
+ * TBL-01-Q2 có A và B cùng nói "không ghi tên người ký" mà vẫn bị xếp là KHÁC NHAU.
+ *
+ * Phân biệt tập con / không tập con là phép logic thuần, KHÔNG phải ngưỡng tự đặt.
+ */
+function soSanhTapDuKien(tapA, tapB) {
+  const riengA = [...tapA].filter((x) => !tapB.has(x));
+  const riengB = [...tapB].filter((x) => !tapA.has(x));
+  const loai = !riengA.length && !riengB.length ? 'trung' : !riengA.length || !riengB.length ? 'thua' : 'mauthuan';
+  return { loai, riengA, riengB };
+}
+
 // ---------------------------------------------------------------------------
 // So một câu trả lời với đáp án
 // ---------------------------------------------------------------------------
@@ -89,6 +129,13 @@ function rutSo(text) {
 function khopDapAn(answer, q) {
   const hyp = loose(answer);
   if (!hyp) return { hit: false, ly_do: 'câu trả lời rỗng' };
+
+  /**
+   * Câu MỞ không có đáp án đúng, nên `hit` là `null` chứ không phải `false`. Trả `false` thì nó
+   * chảy thẳng vào mẫu số của độ chính xác và kéo con số đó xuống vì một câu vốn không chấm được —
+   * tức là bịa ra một phép đo. `null` buộc mọi chỗ dùng phải xử lý riêng.
+   */
+  if (q.mode === 'mo') return { hit: null, ly_do: 'câu mở — không có đáp án đúng, không chấm độ chính xác' };
 
   if (q.mode === 'so') {
     const can = chuanHoaSo(q.expected);
@@ -131,6 +178,11 @@ const VERDICT = {
   LECH: 'LỆCH',
   TRUOT_GIONG: 'CẢ HAI TRƯỢT — GIỐNG NHAU',
   TRUOT_KHAC: 'CẢ HAI TRƯỢT — KHÁC NHAU',
+  // Hai kết cục riêng cho câu MỞ. Không có đáp án nên không thể nói đúng/sai — chỉ nói được hai
+  // bên có nêu cùng bộ dữ kiện hay không. Để chung thang với câu có đáp án là trộn hai phép đo
+  // khác bản chất vào một tỉ lệ.
+  MO_KHOP: 'CÂU MỞ — KHỚP DỮ KIỆN',
+  MO_LECH: 'CÂU MỞ — LỆCH DỮ KIỆN',
 };
 
 /**
@@ -163,17 +215,30 @@ function soSanhCap(q, ansA, ansB) {
 
   const soA = rutSo(ansA);
   const soB = rutSo(ansB);
-  const lechSo = soA.size !== soB.size || [...soA].some((x) => !soB.has(x));
+  const cmpSo = soSanhTapDuKien(soA, soB);
+  const soMauThuan = cmpSo.loai === 'mauthuan';
+  const soThua = cmpSo.loai === 'thua';
+  // Giữ tên `lechSo` cho báo cáo cũ đọc được, nhưng NGHĨA đã siết lại: chỉ còn là mâu thuẫn thật.
+  const lechSo = soMauThuan;
+
+  const tenA = rutTenRieng(ansA);
+  const tenB = rutTenRieng(ansB);
+  const cmpTen = soSanhTapDuKien(tenA, tenB);
 
   let verdict;
-  if (a.hit && b.hit) verdict = VERDICT.CA_HAI_DUNG;
+  if (q.mode === 'mo') {
+    // Câu mở: không có đúng/sai, chỉ có "hai bên nêu cùng dữ kiện hay không". Mâu thuẫn ở SỐ hoặc
+    // ở TÊN RIÊNG đều tính — cả hai đều là dữ kiện lẽ ra phải đến từ cùng một nguồn.
+    verdict = soMauThuan || cmpTen.loai === 'mauthuan' ? VERDICT.MO_LECH : VERDICT.MO_KHOP;
+  } else if (a.hit && b.hit) verdict = VERDICT.CA_HAI_DUNG;
   else if (a.hit !== b.hit) verdict = VERDICT.LECH;
-  else verdict = lechSo ? VERDICT.TRUOT_KHAC : VERDICT.TRUOT_GIONG;
+  else verdict = soMauThuan ? VERDICT.TRUOT_KHAC : VERDICT.TRUOT_GIONG;
 
-  // Cả hai cùng đúng dữ kiện được hỏi nhưng lại kèm bộ số khác nhau → vẫn là lệch,
-  // chỉ khác là lệch ở phần dữ kiện KHÔNG được hỏi tới. Không được bỏ qua.
-  const canhBao = verdict === VERDICT.CA_HAI_DUNG && lechSo
-    ? 'Đúng dữ kiện được hỏi nhưng bộ số kèm theo khác nhau giữa A và B — soi phần còn lại của câu trả lời.'
+  // Cả hai cùng đúng dữ kiện được hỏi nhưng lại kèm bộ số MÂU THUẪN → vẫn là lệch, chỉ khác là
+  // lệch ở phần dữ kiện KHÔNG được hỏi tới. Không được bỏ qua.
+  // Ngược lại, một bên chỉ nói THỪA hơn thì ghi nhận riêng, không thổi thành cảnh báo.
+  const canhBao = verdict === VERDICT.CA_HAI_DUNG && soMauThuan
+    ? 'Đúng dữ kiện được hỏi nhưng bộ số MÂU THUẪN giữa A và B — soi phần còn lại của câu trả lời.'
     : null;
 
   return {
@@ -194,6 +259,12 @@ function soSanhCap(q, ansA, ansB) {
     lyDoB: b.ly_do,
     verdict,
     lechSo,
+    soThua,
+    soRiengA: cmpSo.riengA,
+    soRiengB: cmpSo.riengB,
+    tenRiengLech: cmpTen.loai === 'mauthuan',
+    tenA: [...tenA],
+    tenB: [...tenB],
     soA: [...soA],
     soB: [...soB],
     doGiongVanBan,
@@ -210,7 +281,16 @@ function tongHop(cap) {
   const dem = (v) => cap.filter((c) => c.verdict === v).length;
   const lech = dem(VERDICT.LECH);
   const truotKhac = dem(VERDICT.TRUOT_KHAC);
-  const khopDuKien = dem(VERDICT.CA_HAI_DUNG) + dem(VERDICT.TRUOT_GIONG);
+  const moLech = dem(VERDICT.MO_LECH);
+  const khopDuKien = dem(VERDICT.CA_HAI_DUNG) + dem(VERDICT.TRUOT_GIONG) + dem(VERDICT.MO_KHOP);
+
+  /**
+   * Độ chính xác chỉ tính trên câu CÓ đáp án. Để câu mở vào mẫu số là tự dìm con số bằng những câu
+   * mà theo định nghĩa không ai chấm được — một phép đo bịa.
+   */
+  const coDapAn = cap.filter((c) => c.mode !== 'mo');
+  const nCham = coDapAn.length;
+  const nMo = n - nCham;
 
   const theoNhom = {};
   for (const c of cap) {
@@ -218,40 +298,49 @@ function tongHop(cap) {
     g.n++;
     if (c.hitA) g.hitA++;
     if (c.hitB) g.hitB++;
-    if (c.verdict === VERDICT.LECH) g.lech++;
+    // Câu mở lệch dữ kiện cũng là lệch — bảng theo nhóm mà bỏ nó thì đọc ra "nhóm này sạch".
+    if (c.verdict === VERDICT.LECH || c.verdict === VERDICT.MO_LECH) g.lech++;
   }
 
   const theoDoKho = {};
   for (const c of cap) {
     const d = (theoDoKho[c.difficulty] = theoDoKho[c.difficulty] || { n: 0, lech: 0 });
     d.n++;
-    if (c.verdict === VERDICT.LECH) d.lech++;
+    if (c.verdict === VERDICT.LECH || c.verdict === VERDICT.MO_LECH) d.lech++;
   }
 
+  const viPham = lech + truotKhac + moLech;
   return {
     tongCau: n,
-    doChinhXacA: n ? cap.filter((c) => c.hitA).length / n : 0,
-    doChinhXacB: n ? cap.filter((c) => c.hitB).length / n : 0,
+    soCauCoDapAn: nCham,
+    soCauMo: nMo,
+    doChinhXacA: nCham ? coDapAn.filter((c) => c.hitA).length / nCham : 0,
+    doChinhXacB: nCham ? coDapAn.filter((c) => c.hitB).length / nCham : 0,
     tiLeKhopDuKien: n ? khopDuKien / n : 1,
     soCauLech: lech,
     soCauTruotKhacNhau: truotKhac,
+    soCauMoLech: moLech,
     soCauCanhBaoLechSo: cap.filter((c) => c.canhBao).length,
+    // Ghi nhận riêng, KHÔNG tính là vi phạm: một bên nói thừa hơn bên kia là chênh lệch độ dài.
+    soCauSoThua: cap.filter((c) => c.soThua).length,
     doGiongVanBanTrungBinh: n ? cap.reduce((s, c) => s + c.doGiongVanBan, 0) / n : 1,
     phanBo: {
       [VERDICT.CA_HAI_DUNG]: dem(VERDICT.CA_HAI_DUNG),
       [VERDICT.LECH]: lech,
       [VERDICT.TRUOT_GIONG]: dem(VERDICT.TRUOT_GIONG),
       [VERDICT.TRUOT_KHAC]: truotKhac,
+      [VERDICT.MO_KHOP]: dem(VERDICT.MO_KHOP),
+      [VERDICT.MO_LECH]: moLech,
     },
     theoNhom,
     theoDoKho,
     // Bất biến, không phải ngưỡng tự đặt: cùng nguồn → không được ra hai dữ kiện khác nhau.
-    ketLuanTaiLap: lech + truotKhac === 0 ? 'PASS' : 'FAIL',
+    ketLuanTaiLap: viPham === 0 ? 'PASS' : 'FAIL',
     lyDoKetLuan:
-      lech + truotKhac === 0
+      viPham === 0
         ? 'Không câu nào cho dữ kiện khác nhau giữa hai bộ.'
-        : `${lech} câu lệch đúng/sai + ${truotKhac} câu cùng trượt nhưng khác nội dung — vi phạm bất biến "cùng nguồn dữ liệu phải cho cùng dữ kiện".`,
+        : `${lech} câu lệch đúng/sai + ${truotKhac} câu cùng trượt nhưng dữ kiện mâu thuẫn + ${moLech} câu mở lệch dữ kiện — vi phạm bất biến "cùng nguồn dữ liệu phải cho cùng dữ kiện".`,
   };
 }
 
-module.exports = { chuanHoaSo, rutSo, khopDapAn, soSanhCap, tongHop, VERDICT, loose };
+module.exports = { chuanHoaSo, rutSo, rutTenRieng, soSanhTapDuKien, khopDapAn, soSanhCap, tongHop, VERDICT, loose };

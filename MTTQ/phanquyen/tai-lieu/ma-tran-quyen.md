@@ -1,7 +1,7 @@
 ﻿# Ma trận quyền thật — 13 vai trò × 63 quyền
 
-> Tách từ §0.5 của `../../testcase/CASE-LIST-pub-int-rpt.md` (2026-08-11) để gom mọi thứ về phân
-> quyền vào một chỗ. `CASE-LIST-pub-int-rpt.md` vẫn là nguồn chuẩn cho các nhóm `PUB`, `INT`, `RPT`
+> Tách từ §0.5 của CASE-LIST cũ (2026-08-11) để gom mọi thứ về phân
+> quyền vào một chỗ. Các nhóm `PUB`/`INT`/`RPT` nay ở `../../congkhai/`, `../../hoso/`, `../../baocao/`
 > và trỏ ngược về đây.
 >
 > Đây là **ảnh chụp hiện trạng**, không phải kỳ vọng nghiệp vụ. Kỳ vọng do khách chốt nằm ở

@@ -1,7 +1,7 @@
 # Script tự động — CASE-LIST-pub-int-rpt.md (MTTQ Cao Bằng)
 
 Hiện thực bằng Playwright cho **phân hệ PUB** của
-`../../testcase/CASE-LIST-pub-int-rpt.md` — 54 case (PUB-01.1 … PUB-06.8), chạy ra **73 test** vì các
+`../../congkhai/testcase/testcase.md` — 54 case (PUB-01.1 … PUB-06.8), chạy ra **73 test** vì các
 case data-driven được tách thành 1 test cho mỗi bộ dữ liệu.
 
 > **Phạm vi:** `CASE-LIST-pub-int-rpt.md` kết thúc ở dòng `<!--PART2-->` sau PUB-06.8. Các phân hệ INT / WF / TA /
@@ -21,7 +21,7 @@ UAT chứa **dữ liệu thật của công dân** và bộ case này đẩy h�
 | `MTTQ_CAPTCHA_MODE=interactive` | Test cần gửi form công khai (`@manual`) | `skip` |
 
 - Mọi dữ liệu tạo ra mang tiền tố `QA-AUTOTEST` và được ghi vào
-  `results/caobang/cleanup-queue.json` để dọn cuối batch.
+  `<nhóm>/ket-qua/cleanup-queue.json` để dọn cuối batch.
 - **Không** test nào mutate hồ sơ có sẵn. `{hoSoThat_anDanh}` (PUB-01.5b) chỉ đọc.
 
 Chạy an toàn nhất — chỉ các case đọc-only, không tạo gì:
@@ -56,7 +56,7 @@ Form công khai `/gui-phan-anh` có CAPTCHA **ảnh do backend sinh, đổi mỗ
 3 cách chạy các case đó:
 
 ```bash
-# a) Bán tự động: test lưu ảnh CAPTCHA ra results/caobang/captcha/ rồi chờ bạn gõ mã vào stdin
+# a) Bán tự động: test lưu ảnh CAPTCHA ra <nhóm>/ket-qua/captcha/ rồi chờ bạn gõ mã vào stdin
 MTTQ_ALLOW_CREATE=1 MTTQ_CAPTCHA_MODE=interactive npx playwright test --project=pub -g "PUB-02.1" --headed
 
 # b) Một mã đọc sẵn (chạy đúng 1 case)
@@ -84,7 +84,7 @@ CAPTCHA.
 ### Fixture (§0.3)
 
 `npm run seed` tạo 10 hồ sơ độc lập ở 10 trạng thái và ghi
-`results/caobang/fixtures.json`. Mục đích là **cắt dây chuyền phụ thuộc của v1** — mỗi case chạy
+`<nhóm>/ket-qua/fixtures.json`. Mục đích là **cắt dây chuyền phụ thuộc của v1** — mỗi case chạy
 độc lập, không cần case khác chạy trước.
 
 Fixture nào dựng không được thì ghi `status: UNAVAILABLE` kèm lý do thật, và case dùng nó sẽ skip in
@@ -122,7 +122,7 @@ Chuỗi chuyển bước dùng nhánh chính **QT_XA** đã dò đủ B1→B8 ng
 
 ## Kết quả
 
-- `results/caobang/playwright-report.json` — báo cáo máy đọc (sinh lúc chạy, không commit)
+- `<nhóm>/ket-qua/playwright-report.json` — báo cáo máy đọc (sinh lúc chạy, không commit)
 - `playwright-report/` — báo cáo HTML (`npm run report`)
-- `results/caobang/fixtures.json` — fixture đã dựng
-- `results/caobang/cleanup-queue.json` — **danh sách phải dọn cuối batch (CLN-01/CLN-02)**
+- `<nhóm>/ket-qua/fixtures.json` — fixture đã dựng
+- `<nhóm>/ket-qua/cleanup-queue.json` — **danh sách phải dọn cuối batch (CLN-01/CLN-02)**

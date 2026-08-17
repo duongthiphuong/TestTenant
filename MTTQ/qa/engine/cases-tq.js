@@ -1,6 +1,8 @@
 'use strict';
 // ĐÂY LÀ CODE (tầng 2) — nhóm `TQ`: đúng đắn số liệu trên màn **Tổng quan** `/admin/Home`
-// (menu gọi là "Quản trị"). Kịch bản tầng 1: ../../testcase/CASE-LIST-pub-int-rpt.md §TQ.
+// (menu gọi là "Quản trị"). Kịch bản tầng 1: ../../tongquan/testcase/testcase.md
+// (chuyển ra khỏi CASE-LIST-pub-int-rpt.md §TQ ngày 2026-08-13; bên đó nay chỉ còn con trỏ).
+// Mô tả màn + bẫy đo: ../../tongquan/tai-lieu/man-hinh-tong-quan.md · lỗi: ../../tongquan/ket-qua/.
 //
 // PHẠM VI: câu hỏi "số trên màn có đúng không", chạy trên **toàn bộ tài khoản** fixture.
 // Không phải nhóm phân quyền (đó là ../../phanquyen/), dù TQ-01.4 có chạm tới phạm vi truy cập.
@@ -18,8 +20,8 @@
 //   sau khi đo xong; lệch mà KPI cũng đổi thì trả BLOCKED, không FAIL — không phân biệt được
 //   "sản phẩm sai" với "dữ liệu vừa đổi" thì theo luật kho là không kết luận.
 
-const { PASS, FAIL, BLOCKED } = require('./lib/ket-luan');
-const { decodeEntities } = require('./lib/client');
+const { PASS, FAIL, BLOCKED } = require('../../lib/ket-luan');
+const { decodeEntities } = require('../../lib/client');
 const {
   moTongQuan, tongBang, demTheoTrangThai, apiHoSo, TRANG_THAI_HOP_LE, GIUA_LUONG,
 } = require('./lib/tong-quan');

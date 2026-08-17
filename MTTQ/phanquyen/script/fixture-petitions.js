@@ -22,8 +22,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, parseForm, extractToken, isDenied } = require('./lib/client');
-const { val, co, bienBatBuoc, congChanGhi } = require('./lib/cli');
+const { Client, parseForm, extractToken, isDenied } = require('../../lib/client');
+const { val, co, bienBatBuoc, congChanGhi } = require('../../lib/cli');
 
 const MARK = 'QA-AUTOTEST';
 const OUT_DIR = path.join(__dirname, 'results');
@@ -172,7 +172,7 @@ function firstRealOption(field) {
 
     // Form khai báo enctype="multipart/form-data" → phải gửi multipart, xem chú thích postMultipart()
     const res = await c.postMultipart('/admin/Petitions/CreateManual', payload, {
-      Referer: `${require('./lib/client').BASE}/admin/Petitions/CreateManual`,
+      Referer: `${require('../../lib/client').BASE}/admin/Petitions/CreateManual`,
     });
     const body = await res.text();
     const idMatch = (res.finalUrl || '').match(/\/Petitions\/(?:Detail|Workspace)\/([a-f0-9-]{36})/i);

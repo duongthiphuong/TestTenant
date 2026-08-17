@@ -12,8 +12,8 @@
 //   MTTQ_ADMIN_PASS=... node fixture-accounts.js --ward="Phường Thục Phán" --dry
 //   MTTQ_ADMIN_PASS=... MTTQ_ALLOW_CREATE=1 node fixture-accounts.js --ward="Phường Thục Phán"
 
-const { Client } = require('./lib/client');
-const { val, co, dung, bienBatBuoc } = require('./lib/cli');
+const { Client } = require('../../lib/client');
+const { val, co, dung, bienBatBuoc } = require('../../lib/cli');
 
 const DRY = co('dry');
 const WARD = val('ward');

@@ -9,6 +9,10 @@ mat-khau.md
 !.env.example
 selectors.*.json
 api-map.*.json
+# Dump DOM tho tu `--probe`. Chup nguyen trang sau khi dang nhap nen luon keo theo
+# email tai khoan that tren thanh tai khoan. Sinh lai duoc bat cu luc nao — khong commit.
+PROBE-*.html
+PROBE-*.json
 
 # --- Rac cong cu ---
 node_modules/

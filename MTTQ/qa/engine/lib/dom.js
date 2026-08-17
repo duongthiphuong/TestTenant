@@ -10,7 +10,7 @@
 // Nguyên tắc khi sửa file này: mọi thay đổi ở đây ảnh hưởng TOÀN BỘ case. Sửa xong phải chạy
 // `node run-cases.js` đủ bộ, không chạy lẻ.
 
-const { decodeEntities, isDenied, parseForm } = require('./client');
+const { decodeEntities, isDenied, parseForm } = require('../../../lib/client');
 
 /**
  * HTML → text thuần đọc được: bỏ script/style, bỏ thẻ, giải entity, gộp khoảng trắng.

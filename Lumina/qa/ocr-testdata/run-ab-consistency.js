@@ -62,23 +62,38 @@ const BO = [
   { nhanh: 'B', dataset: 'QA-AUTOTEST-AB-B', assistant: 'QA-AUTOTEST-AB-auto-B' },
 ];
 
+/**
+ * Đường dẫn màn trò chuyện. KHÔNG phải `/chat` — đó là route của RAGFlow gốc, trên Lumina trả 404
+ * (xác minh 2026-08-13, run 20260813-131118). Lumina bọc ngoài bằng portal đặt tên tiếng Việt;
+ * danh sách route lấy từ chính HTML trang chủ: /portal/tro-chuyen, /portal/thu-muc, /portal/nhom…
+ */
+const ROUTE_CHAT = '/portal/tro-chuyen';
+
 // ---------------------------------------------------------------------------
-// SELECTOR — CHƯA XÁC NHẬN
+// SELECTOR — ĐÃ DÒ TRÊN UI THẬT 2026-08-13 (run 20260813-131341)
 // ---------------------------------------------------------------------------
 /**
- * PROMPT-full-suite.md §SELECTOR SOURCE ghi rõ: chưa có selector nào được xác nhận cho Lumina.
- * Nên phần dưới là DANH SÁCH ỨNG VIÊN, không phải sự thật. Script thử lần lượt và nếu không cái
- * nào bắt được thì DỪNG và báo BLOCKED — tuyệt đối không đoán bừa rồi ghi kết quả, vì một selector
- * bắt nhầm phần tử sẽ tạo ra "câu trả lời rỗng" cho cả A lẫn B và đẻ ra kết luận sai hoàn toàn.
+ * Nguồn: `src/pages/portal/chats/chat-composer.tsx` + `message-list.tsx` (đọc từ dump DOM của
+ * `--probe`). Vẫn giữ dạng DANH SÁCH ỨNG VIÊN: cái đầu là cái đã xác nhận, phía sau là dự phòng.
+ * Không cái nào bắt được thì DỪNG và báo BLOCKED — tuyệt đối không đoán bừa rồi ghi kết quả, vì một
+ * selector bắt nhầm phần tử sẽ tạo ra "câu trả lời rỗng" cho cả A lẫn B và đẻ ra kết luận sai hoàn toàn.
  *
- * Chạy `--probe` một lần để dò, kết quả ghi ra `selectors.lumina.json` (đã nằm trong .gitignore
- * theo mẫu `selectors.*.json`); lần sau script tự nạp file đó và dùng selector thật.
+ * ĐÃ GỠ `[class*="message"]` khỏi `chatMessages`. Nó khớp luôn icon `lucide-message-circle` /
+ * `lucide-bot-message-square`; `docTraLoiCuoi` lấy phần tử CUỐI nên sẽ đọc innerText của một cái
+ * icon SVG = chuỗi rỗng. Hậu quả: A và B cùng "rỗng" → chấm ra GIỐNG HỆT NHAU → báo cáo PASS trong
+ * khi thực tế chưa đọc được câu trả lời nào. Đúng cái bẫy đoạn chú thích trên cảnh báo.
+ *
+ * Class thật của khối tin nhắn là CSS-module có băm (`_messageBodyAssistant_t0vxg_22`); phần băm
+ * `t0vxg` đổi theo mỗi lần build nên phải khớp theo chuỗi con, không ghi cứng cả tên.
+ *
+ * Chạy `--probe` để dò lại, kết quả ghi ra `selectors.lumina.json` (đã nằm trong .gitignore theo
+ * mẫu `selectors.*.json`); lần sau script tự nạp file đó và dùng selector thật.
  */
 const SEL_MAC_DINH = {
-  chatNew: ['button:has-text("Cuộc trò chuyện mới")', 'button:has-text("Trò chuyện mới")', 'button:has-text("New chat")', '[data-testid="new-chat"]'],
-  chatInput: ['textarea[placeholder*="âu hỏi"]', 'textarea[placeholder*="hập"]', 'div[contenteditable="true"]', 'textarea', '[data-testid="chat-input"]'],
-  chatSend: ['button[type="submit"]', 'button:has-text("Gửi")', '[data-testid="send"]'],
-  chatMessages: ['[data-role="assistant"]', '[class*="assistant"]', '[class*="message"]', '[data-testid="message"]'],
+  chatNew: ['button:has-text("Hội thoại mới")', 'button:has-text("Cuộc trò chuyện mới")', 'button:has-text("Trò chuyện mới")', 'button:has-text("New chat")'],
+  chatInput: ['textarea[placeholder*="âu hỏi"]', 'textarea[placeholder*="hập"]', 'div[contenteditable="true"]', 'textarea'],
+  chatSend: ['button[aria-label="Gửi"]', 'button[title="Gửi"]', 'button[type="submit"]'],
+  chatMessages: ['[class*="messageBodyAssistant"]', '[class*="messageBubble"]', '[class*="messageItem"]'],
 };
 
 function napSelector() {
@@ -101,6 +116,31 @@ async function timDuoc(page, ungVien) {
   return null;
 }
 
+/**
+ * Bản có chờ. Sau khi bấm "Hội thoại mới" thì khung soạn bị gỡ ra dựng lại, nên kiểm ĐÚNG MỘT PHÁT
+ * là ăn may theo tốc độ máy: run 20260813-150542 qua được câu 1–2 rồi chết ở câu 3 với
+ * `BLOCKED_SELECTOR` dù selector không hề sai. Chờ có nhịp thì hết cảnh đó, mà vẫn giữ nguyên luật
+ * "hết giờ vẫn không thấy thì BLOCKED chứ không đoán".
+ */
+async function timDuocCho(page, ungVien, timeoutMs = 15000) {
+  const het = Date.now() + timeoutMs;
+  for (;;) {
+    const hit = await timDuoc(page, ungVien);
+    if (hit) return hit;
+    if (Date.now() >= het) return null;
+    await page.waitForTimeout(500);
+  }
+}
+
+/**
+ * Che email thật trước khi ghi bất kỳ thứ gì ra `results/`. Dump DOM luôn kéo theo email tài khoản
+ * đang đăng nhập (nó nằm ngay trên thanh tài khoản), mà `results/` thì được commit — AGENTS.md cấm
+ * ghi email thật / dữ liệu cá nhân vào file kết quả.
+ */
+function chePII(s) {
+  return String(s).replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '<email-da-che>');
+}
+
 // ---------------------------------------------------------------------------
 // Tiện ích chung (giữ đồng bộ với run-ocr-batch-compare.js)
 // ---------------------------------------------------------------------------
@@ -116,7 +156,18 @@ function parseArgs() {
     chungHoiThoai: process.argv.includes('--chung-hoi-thoai'),
     chunkDiff: !process.argv.includes('--khong-chunk-diff'),
     perDoc: Number(get('per-doc', 3)),
+    // Bao nhiêu suất trong `per-doc` dành cho câu SUY LUẬN (tính toán / xếp hạng / đếm / phân tích
+    // / mở). Chỉ dựng được trên tài liệu CÓ BẢNG; tài liệu không bảng tự trả suất về cho câu tra cứu.
+    suyLuan: Number(get('suy-luan', 2)),
     perGroup: Number(get('per-group', 5)),
+    /**
+     * Tách KHO khỏi PHẠM VI HỎI — hai thứ này không việc gì phải bằng nhau.
+     * Nạp cả kho vào rồi chỉ hỏi tài liệu khó là phép đo mạnh hơn hẳn: kho càng lớn thì tầng tìm
+     * đoạn càng phải chọn giữa nhiều ứng viên gần giống nhau, tức là chỗ A và B dễ trôi khác hướng
+     * nhất. Mà số lượt gọi AI thì chỉ phụ thuộc số CÂU HỎI, không phụ thuộc số tài liệu — nên mở
+     * rộng kho gần như miễn phí về mặt tải AI (chỉ tốn upload + bóc tách một lần).
+     */
+    doKhoTu: Number(get('do-kho-tu', 0)),
     pick: get('pick', 'spread'),
     onlySlugs: get('only', null) ? get('only', null).split(',').map((s) => s.trim()).filter(Boolean) : null,
   };
@@ -159,13 +210,40 @@ function mimeFor(f) {
   return 'image/jpeg';
 }
 
+/**
+ * Timeout mặc định của Playwright là 30 giây, quá ngắn cho server này lúc đông.
+ * Đo 2026-08-14 khi hệ thống đang tải: `GET /chats` mất 48,9 giây, `GET /datasets` 16,2 giây,
+ * đăng nhập 17,4 giây. Với 30 giây thì lượt chạy chết ngay ở request đầu tiên và trông hệt như
+ * lỗi code, trong khi thật ra chỉ là server chậm.
+ *
+ * Thử lại có giãn cách (2s → 6s), tối đa 3 lượt. Giãn cách chứ không dồn dập: đang chậm mà nện
+ * tiếp là góp phần làm nó chậm thêm.
+ */
+const API_TIMEOUT_MS = Number(process.env.AB_API_TIMEOUT_MS || 90000);
+
+async function thuLai(ten, fn) {
+  let cuoi;
+  for (let i = 0; i < 3; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      cuoi = e;
+      const cho = 2000 * (i + 1) * (i + 1);
+      console.log(`[A/B] ${ten} lỗi (lượt ${i + 1}/3): ${String(e.message).split('\n')[0].slice(0, 80)} — chờ ${cho}ms rồi thử lại`);
+      await new Promise((r) => setTimeout(r, cho));
+    }
+  }
+  throw cuoi;
+}
+
 function withAuth(request, token) {
   const headers = token ? (token.length > 40 ? { Authorization: token } : { Authorization: `Bearer ${token}` }) : {};
+  const opt = (o = {}) => ({ timeout: API_TIMEOUT_MS, ...o, headers: { ...headers, ...(o.headers || {}) } });
   return {
     headers,
-    get: (url) => request.get(url, { headers }),
-    post: (url, o = {}) => request.post(url, { ...o, headers: { ...headers, ...(o.headers || {}) } }),
-    put: (url, o = {}) => request.put(url, { ...o, headers: { ...headers, ...(o.headers || {}) } }),
+    get: (url) => thuLai(`GET ${url.replace(BASE, '')}`, () => request.get(url, opt())),
+    post: (url, o = {}) => thuLai(`POST ${url.replace(BASE, '')}`, () => request.post(url, opt(o))),
+    put: (url, o = {}) => thuLai(`PUT ${url.replace(BASE, '')}`, () => request.put(url, opt(o))),
   };
 }
 
@@ -180,16 +258,43 @@ async function login(page, email, password) {
   const submit = page.getByRole('button', { name: /đăng nhập|login/i });
   if ((await submit.count()) > 0) await submit.first().click();
   else await page.locator('button[type="submit"]').first().click();
-  await page.waitForTimeout(2500);
-  if (/login/i.test(page.url())) throw new Error('Đăng nhập thất bại');
+
+  /**
+   * Chờ CÓ NHỊP cho tới khi rời khỏi /login VÀ có token, thay vì ngủ cứng 2500ms rồi phán.
+   * Chờ cứng là đánh cược vào tốc độ server tại đúng khoảnh khắc đó: run 20260814-095139 chết ở
+   * "Đăng nhập thất bại" ngay sau khi vừa dọn xong kho, trong khi cùng tài khoản đó script chẩn
+   * đoán đăng nhập được bình thường — khác nhau đúng ở chỗ script kia có vòng chờ.
+   */
+  const han = Date.now() + 30000;
+  let token = null;
+  while (Date.now() < han) {
+    await page.waitForTimeout(500);
+    token = await page.evaluate(() => localStorage.getItem('Authorization') || localStorage.getItem('token')).catch(() => null);
+    if (token && !/login/i.test(page.url())) return;
+  }
+  throw new Error(`Đăng nhập thất bại sau 30s — URL hiện tại: ${page.url()}, có token: ${!!token}`);
 }
 
+/**
+ * Hai endpoint trả hai hình dạng khác nhau, phải đỡ cả hai:
+ *   /api/v1/datasets → { data: [ ... ] }
+ *   /api/v1/chats    → { data: { chats: [ ... ] } }   ← bọc thêm một lớp
+ *
+ * Bản cũ chỉ nhận `Array.isArray(body.data)` nên với /chats luôn đọc ra mảng rỗng. Hệ quả:
+ * `findOrCreateAssistant` không bao giờ THẤY trợ lý đã có, đi tạo lại thì server trả
+ * `code 102 Duplicated chat name`, rồi nhánh "tìm lại sau khi tạo" cũng rỗng nốt → báo
+ * "Không tạo được trợ lý qua API" dù trợ lý vẫn nằm sờ sờ trên hệ thống. Khi đó `assistantId`
+ * = null, script điều hướng về màn DANH SÁCH thay vì vào trong trợ lý, và chết ở
+ * `BLOCKED_SELECTOR: không tìm thấy ô nhập câu hỏi` — một lỗi trông như hỏng selector nhưng gốc
+ * nằm ở đây (xác minh 2026-08-13 run 20260813-145515).
+ */
 async function listPaged(api, url) {
   const all = [];
   for (let p = 1; p <= 30; p++) {
     const res = await api.get(`${url}?page=${p}&page_size=100`);
     const body = await res.json().catch(() => ({}));
-    const chunk = Array.isArray(body?.data) ? body.data : [];
+    const d = body?.data;
+    const chunk = Array.isArray(d) ? d : Array.isArray(d?.chats) ? d.chats : Array.isArray(d?.items) ? d.items : [];
     all.push(...chunk);
     if (chunk.length < 100) break;
   }
@@ -231,14 +336,41 @@ async function findOrCreateAssistant(api, name, datasetId) {
   return { id: null, created: false, name, warning: 'Không tạo được trợ lý qua API' };
 }
 
+/**
+ * ★ PHẢI PHÂN TRANG. Không truyền tham số thì endpoint trả về ĐÚNG 30 tài liệu đầu, kèm `total`
+ * cho biết thật ra có bao nhiêu (đo 2026-08-13: `total=125` mà chỉ trả 30). Một thiếu sót ở đây
+ * đẻ ra ba triệu chứng trông chẳng liên quan gì đến nhau:
+ *
+ *   1. `waitDocsDone` không bao giờ thấy quá 30 tài liệu → báo "30/60 DONE" mãi mãi. Con số 30
+ *      giống hệt nhau ở cả A lẫn B không phải trùng hợp, cũng KHÔNG phải bóc tách chậm — nó là
+ *      trần của trang đầu.
+ *   2. `uploadIfMissing` không thấy file đã có (nằm ngoài trang 1) nên tải lên lại; server không
+ *      đè mà đặt tên mới → sinh ra `PRT-12(1).pdf`. Chạy vài lượt là kho phình từ 60 lên 125 tài
+ *      liệu, trong đó 65 là bản trùng.
+ *   3. Bước "chỉ ingest cái chưa xong" đọc nhầm là chưa cái nào xong, nên vẫn ingest đè cả kho.
+ *
+ * Triệu chứng 2 nguy hiểm nhất với chính bước A/B: kho bị nhân bản thì phép so "hai bộ giống hệt
+ * nhau" không còn nghĩa gì, mà nhìn log thì mọi thứ vẫn chạy bình thường.
+ */
 async function listDocuments(api, datasetId) {
-  const res = await api.get(`${BASE}/api/v1/datasets/${datasetId}/documents`);
-  const body = await res.json().catch(() => ({}));
-  return body?.data?.docs || [];
+  const all = [];
+  for (let p = 1; p <= 50; p++) {
+    const res = await api.get(`${BASE}/api/v1/datasets/${datasetId}/documents?page=${p}&page_size=100`);
+    const body = await res.json().catch(() => ({}));
+    const chunk = body?.data?.docs || [];
+    all.push(...chunk);
+    if (chunk.length < 100) break;
+  }
+  return all;
 }
 
-async function uploadIfMissing(api, datasetId, doc) {
-  const docs = await listDocuments(api, datasetId);
+/**
+ * `daCo` là danh sách tài liệu đã lấy sẵn MỘT LẦN cho cả vòng lặp. Trước đây hàm này tự gọi
+ * `listDocuments` cho từng file — với kho 60 file × 2 bộ và listing đã phân trang thì thành hàng
+ * trăm request chỉ để hỏi đi hỏi lại cùng một câu.
+ */
+async function uploadIfMissing(api, datasetId, doc, daCo) {
+  const docs = daCo || (await listDocuments(api, datasetId));
   const existing = docs.find((d) => d.name === doc.fileName || d.location === doc.fileName);
   if (existing) return { docId: existing.id, uploaded: false };
   const res = await api.post(`${BASE}/api/v1/datasets/${datasetId}/documents`, {
@@ -295,12 +427,18 @@ async function fetchChunks(api, datasetId, docId) {
  */
 async function hoiQuaUI(page, sel, cauHoi, opts) {
   if (!opts.chungHoiThoai) {
-    const nut = await timDuoc(page, sel.chatNew);
+    const nut = await timDuocCho(page, sel.chatNew, 8000);
     if (nut) { await nut.loc.click(); await page.waitForTimeout(1200); }
   }
 
-  const o = await timDuoc(page, sel.chatInput);
-  if (!o) throw new Error('BLOCKED_SELECTOR: không tìm thấy ô nhập câu hỏi — chạy `--probe` để dò selector');
+  const o = await timDuocCho(page, sel.chatInput);
+  if (!o) {
+    // Chụp lại hiện trường thay vì chỉ ném lỗi — không có cái này thì lần sau lại ngồi đoán.
+    const f = path.join(EVI, `BLOCKED-${Date.now()}.html`);
+    fs.writeFileSync(f, chePII(await page.content()), 'utf8');
+    await page.screenshot({ path: f.replace(/\.html$/, '.png'), fullPage: true }).catch(() => {});
+    throw new Error(`BLOCKED_SELECTOR: không tìm thấy ô nhập câu hỏi sau 15s tại ${page.url()} — hiện trường: ${f}`);
+  }
 
   const truoc = await demTinNhan(page, sel);
   await o.loc.click();
@@ -317,7 +455,8 @@ async function hoiQuaUI(page, sel, cauHoi, opts) {
   while (Date.now() - t0 < ANSWER_MS) {
     await page.waitForTimeout(700);
     const txt = await docTraLoiCuoi(page, sel, truoc);
-    if (txt && txt === truocDo) {
+    // Chữ chờ KHÔNG được tính là đứng yên: nó vốn đứng yên sẵn.
+    if (txt && !laChuCho(txt) && txt === truocDo) {
       if (!onDinhTu) onDinhTu = Date.now();
       if (Date.now() - onDinhTu >= STABLE_MS) return { text: txt, msDoi: Date.now() - t0 };
     } else {
@@ -325,8 +464,40 @@ async function hoiQuaUI(page, sel, cauHoi, opts) {
       truocDo = txt;
     }
   }
-  return { text: truocDo, msDoi: Date.now() - t0, quaHan: true };
+  return { text: truocDo, msDoi: Date.now() - t0, quaHan: true, conDangCho: laChuCho(truocDo) };
 }
+
+/**
+ * UI hiện chữ chờ ("Đang tìm kiếm") trong lúc gọi mô hình. Chữ đó ĐỨNG YÊN theo đúng nghĩa đen,
+ * nên nguyên tắc "đứng yên STABLE_MS là xong" bắt nhầm nó làm câu trả lời hoàn chỉnh: run
+ * 20260813-145856 chốt cả A lẫn B = "Đang tìm kiếm" sau 5,6 giây rồi chấm `CẢ HAI TRƯỢT —
+ * GIỐNG NHAU`. Đọc lên thành "hệ thống ổn định nhưng trả lời sai", trong khi thật ra chưa đợi
+ * xong câu trả lời nào — sai còn tệ hơn không có số liệu.
+ */
+/**
+ * Bong bóng trả lời còn kèm khối "Gợi ý câu hỏi tiếp theo" do UI tự sinh. Khối đó KHÔNG phải câu
+ * trả lời và A/B gần như luôn gợi ý khác nhau, nên để nguyên thì `rutSo` (ab-score.js) sẽ hút cả
+ * con số nằm trong câu gợi ý và bật cờ `LỆCH SỐ` sai — đúng vào cái cờ mà AB-003 dựa vào để kết
+ * luận "có phần câu trả lời không đến từ tài liệu". Cắt trước khi chấm; bản đầy đủ vẫn giữ trong
+ * JSON thô để truy vết.
+ */
+const catBoGoiY = (s) => String(s || '').split(/\n\s*Gợi ý câu hỏi tiếp theo\s*\n/i)[0].trim();
+
+/**
+ * Ngoài chữ chờ, còn phải bắt THÔNG BÁO LỖI của hệ thống. "Đã có lỗi khi sinh câu trả lời. Vui
+ * lòng thử lại." là chuỗi ĐỨNG YÊN và có nội dung, nên nó vượt qua mọi phép kiểm về độ ổn định và
+ * bị đem đi chấm như một câu trả lời thật. Hai bên cùng lỗi thì ra `CẢ HAI TRƯỢT — GIỐNG NHAU`,
+ * đọc lên thành "hệ thống ổn định nhưng đọc sai dữ liệu" — một kết luận về chất lượng RAG rút ra
+ * từ chỗ hệ thống còn chưa sinh nổi câu trả lời (run 20260814-114902: cả 8 câu đầu đều như vậy,
+ * và 8 câu đó ở lượt liền trước đều CẢ HAI ĐÚNG).
+ */
+const CHU_LOI = [/đã có lỗi khi sinh câu trả lời/i, /vui lòng thử lại/i, /^error/i, /^something went wrong/i];
+
+const CHU_CHO = [/^đang\s/i, /^thinking/i, /^searching/i, /^\.{1,3}$/];
+const laChuCho = (s) => {
+  const t = String(s || '').trim();
+  return !t || CHU_CHO.some((r) => r.test(t)) || CHU_LOI.some((r) => r.test(t));
+};
 
 async function demTinNhan(page, sel) {
   for (const s of sel.chatMessages) {
@@ -376,13 +547,26 @@ async function main() {
   const opts = parseArgs();
   const runId = stamp();
   const docs = pickDocs({ perGroup: opts.perGroup, pick: opts.pick, onlySlugs: opts.onlySlugs });
-  const questions = buildQuestions(docs, opts.perDoc);
+  // Kho = `docs` (nạp hết). Phạm vi hỏi = `docsHoi` (lọc theo độ khó). Xem chú thích ở `doKhoTu`.
+  const docsHoi = opts.doKhoTu > 0 ? docs.filter((d) => d.difficulty >= opts.doKhoTu) : docs;
+  const questions = buildQuestions(docsHoi, opts.perDoc, opts.suyLuan);
 
   if (!docs.length) throw new Error('Không chọn được tài liệu nào — kiểm tra thư mục out/');
+  if (!docsHoi.length) {
+    throw new Error(
+      `BLOCKED: không tài liệu nào đạt độ khó ≥ ${opts.doKhoTu} trong phạm vi đã chọn — ` +
+        'không có gì để hỏi. Hạ --do-kho-tu hoặc mở rộng --only.'
+    );
+  }
 
   console.log(`[A/B] run ${runId} · ${BASE}`);
-  console.log(`[A/B] Tài liệu: ${docs.length} (cách chọn: ${opts.pick})`);
-  for (const d of docs) console.log(`   - ${d.fileName} · ${d.docType} · độ khó ${d.difficulty} · nhóm ${d.group}`);
+  console.log(`[A/B] Kho nạp vào mỗi bộ: ${docs.length} tài liệu (cách chọn: ${opts.pick})`);
+  if (opts.doKhoTu > 0) {
+    console.log(`[A/B] Chỉ HỎI tài liệu độ khó ≥ ${opts.doKhoTu}: ${docsHoi.length}/${docs.length} tài liệu`);
+    for (const d of docsHoi) console.log(`   - ${d.fileName} · ${d.docType} · độ khó ${d.difficulty} · nhóm ${d.group}`);
+  } else {
+    for (const d of docs) console.log(`   - ${d.fileName} · ${d.docType} · độ khó ${d.difficulty} · nhóm ${d.group}`);
+  }
   console.log(`[A/B] Câu hỏi: ${questions.length} → ${questions.length * 2} lượt gọi AI thật (A + B)`);
   console.log(`[A/B] Mỗi câu một hội thoại mới: ${opts.chungHoiThoai ? 'KHÔNG (--chung-hoi-thoai)' : 'CÓ'}`);
 
@@ -393,7 +577,9 @@ async function main() {
       '# Ngân hàng câu hỏi bước A/B (xem trước — chưa chạy)',
       '',
       `- Sinh lúc: ${new Date().toISOString()}`,
-      `- Tài liệu: ${docs.length} · Câu hỏi: ${questions.length} · Lượt gọi AI nếu chạy thật: ${questions.length * 2}`,
+      `- Kho nạp vào mỗi bộ: ${docs.length} tài liệu · Phạm vi hỏi: ${docsHoi.length} tài liệu` +
+        (opts.doKhoTu > 0 ? ` (lọc độ khó ≥ ${opts.doKhoTu})` : ''),
+      `- Câu hỏi: ${questions.length} · Lượt gọi AI nếu chạy thật: ${questions.length * 2}`,
       `- Cách chọn tài liệu: \`${opts.pick}\` · ${opts.perGroup} file/nhóm · ${opts.perDoc} câu/tài liệu`,
       '',
       '| # | Tài liệu | Độ khó | Nhãn | Câu hỏi | Đáp án đúng | Cách chấm |',
@@ -435,15 +621,66 @@ async function main() {
     const api = withAuth(context.request, token);
 
     if (opts.probe) {
-      const f = path.join(RESULT_DIR, `PROBE-${runId}.html`);
-      fs.writeFileSync(f, await page.content(), 'utf8');
-      const dump = await page.evaluate(() =>
-        [...document.querySelectorAll('button,textarea,input,[contenteditable="true"],[data-testid]')]
-          .slice(0, 400)
-          .map((e) => ({ tag: e.tagName, testid: e.getAttribute('data-testid'), ph: e.getAttribute('placeholder'), cls: (e.className || '').toString().slice(0, 120), txt: (e.innerText || '').trim().slice(0, 60) }))
-      );
-      fs.writeFileSync(path.join(RESULT_DIR, `PROBE-${runId}.json`), JSON.stringify(dump, null, 2), 'utf8');
-      console.log(`[A/B] PROBE ghi ra ${f} + .json — điền selector thật vào selectors.lumina.json rồi chạy lại.`);
+      /**
+       * Dò PHẢI đi qua màn /chat.
+       *
+       * `login()` thả xuống trang chủ, mà trang chủ KHÔNG có ô nhập câu hỏi — ba khoá cần dò nhất
+       * (`chatInput`, `chatSend`, `chatMessages`) chỉ tồn tại ở màn chat. Bản dò cũ chụp ngay sau
+       * login nên về mặt cấu trúc không bao giờ thấy được thứ nó được giao đi tìm (xác minh
+       * 2026-08-13, run 20260813-130847: 28 phần tử, toàn BUTTON, không một textarea nào), rồi
+       * lần chạy thật sẽ chết ở `BLOCKED_SELECTOR: không tìm thấy ô nhập câu hỏi`.
+       */
+      const dumpTrang = (p) =>
+        p.evaluate(() =>
+          [...document.querySelectorAll('button,textarea,input,[contenteditable="true"],[data-testid]')]
+            .slice(0, 400)
+            .map((e) => ({ tag: e.tagName, testid: e.getAttribute('data-testid'), ph: e.getAttribute('placeholder'), cls: (e.className || '').toString().slice(0, 120), txt: (e.innerText || '').trim().slice(0, 60) }))
+        );
+
+      const trangs = [];
+      for (const [ten, url] of [['trang-chu', null], ['tro-chuyen', `${BASE}${ROUTE_CHAT}`]]) {
+        if (url) {
+          await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
+          await page.waitForTimeout(2500);
+        }
+        fs.writeFileSync(path.join(RESULT_DIR, `PROBE-${runId}-${ten}.html`), chePII(await page.content()), 'utf8');
+        const els = (await dumpTrang(page)).map((e) => ({ ...e, txt: chePII(e.txt) }));
+        trangs.push({ ten, url: page.url(), soPhanTu: els.length, els });
+        console.log(`[A/B] PROBE ${ten}: ${els.length} phần tử (${els.filter((e) => e.tag === 'TEXTAREA' || e.tag === 'INPUT').length} ô nhập) — ${page.url()}`);
+      }
+
+      /**
+       * `/portal/tro-chuyen` mới là màn DANH SÁCH trợ lý (nút "Tạo trợ lý AI", ô "Tìm trợ lý AI
+       * theo tên...", bộ lọc chủ sở hữu). Ô nhập câu hỏi nằm bên trong một trợ lý ĐÃ MỞ, nên phải
+       * bấm vào thẻ trợ lý rồi mới dò tiếp — dừng ở màn danh sách là dò thiếu y như dừng ở trang chủ.
+       */
+      // Phải lọc theo tên trợ lý: `.portal-heading` cũng là class của tiêu đề thẻ trên trang chủ và
+      // thanh bên, bấm nhầm cái đầu tiên thì bị đá ngược về /portal (đã dính 2026-08-13 run …131309).
+      const the = page.locator('.portal-heading', { hasText: 'QA-AUTOTEST' }).first();
+      if ((await the.count()) > 0) {
+        await the.click();
+        await page.waitForTimeout(3000);
+        fs.writeFileSync(path.join(RESULT_DIR, `PROBE-${runId}-tro-ly-mo.html`), chePII(await page.content()), 'utf8');
+        const els = (await dumpTrang(page)).map((e) => ({ ...e, txt: chePII(e.txt) }));
+        trangs.push({ ten: 'tro-ly-mo', url: page.url(), soPhanTu: els.length, els });
+        console.log(`[A/B] PROBE tro-ly-mo: ${els.length} phần tử (${els.filter((e) => e.tag === 'TEXTAREA' || e.tag === 'INPUT').length} ô nhập) — ${page.url()}`);
+      } else {
+        console.log('[A/B] PROBE tro-ly-mo: KHÔNG bấm được thẻ trợ lý nào (.portal-heading rỗng)');
+      }
+
+      // Ứng viên nào thật sự bắt được trên màn chat — chỉ GỢI Ý, người xác nhận.
+      const banNhap = {};
+      for (const [khoa, ungVien] of Object.entries(SEL_MAC_DINH)) {
+        const hit = await timDuoc(page, ungVien);
+        banNhap[khoa] = hit ? hit.selector : null;
+        console.log(`[A/B]   ${khoa.padEnd(13)} ${hit ? '✓ ' + hit.selector : '✗ không ứng viên nào bắt được'}`);
+      }
+
+      fs.writeFileSync(path.join(RESULT_DIR, `PROBE-${runId}.json`), JSON.stringify({ runId, base: BASE, trangs }, null, 2), 'utf8');
+      const fNhap = path.join(ROOT, 'selectors.lumina.DRAFT.json');
+      fs.writeFileSync(fNhap, JSON.stringify({ doNgay: new Date().toISOString(), _ghiChu: 'BẢN NHÁP do --probe sinh. Kiểm bằng mắt trên PROBE-*-chat.html rồi đổi tên thành selectors.lumina.json.', ...banNhap }, null, 2), 'utf8');
+      console.log(`[A/B] PROBE ghi ra PROBE-${runId}-{trang-chu,chat}.html + PROBE-${runId}.json`);
+      console.log(`[A/B] Bản nháp selector: ${fNhap} — XEM LẠI rồi đổi tên thành selectors.lumina.json mới chạy thật.`);
       return;
     }
 
@@ -453,17 +690,67 @@ async function main() {
       const ds = await findOrCreateDataset(api, b.dataset);
       const asst = await findOrCreateAssistant(api, b.assistant, ds.id);
       const docIds = [];
+      const daCo = await listDocuments(api, ds.id); // lấy một lần, dùng cho cả vòng lặp
+      let soTaiLen = 0;
       for (const d of docs) {
-        const up = await uploadIfMissing(api, ds.id, d);
-        if (up.docId) docIds.push({ id: d.id, docId: up.docId, uploaded: up.uploaded });
-        else console.log(`  [${b.nhanh}] upload ${d.fileName}: LỖI ${up.error}`);
+        const up = await uploadIfMissing(api, ds.id, d, daCo);
+        if (up.docId) {
+          docIds.push({ id: d.id, docId: up.docId, uploaded: up.uploaded });
+          if (up.uploaded) {
+            soTaiLen++;
+            // Ghi vào danh sách đang giữ để file vừa tải lên không bị coi là thiếu ở vòng sau.
+            daCo.push({ id: up.docId, name: d.fileName });
+          }
+        } else console.log(`  [${b.nhanh}] upload ${d.fileName}: LỖI ${up.error}`);
+      }
+      console.log(`[A/B] Bộ ${b.nhanh}: kho có sẵn ${daCo.length - soTaiLen} tài liệu, tải lên mới ${soTaiLen}.`);
+      /**
+       * BẢO ingest TRƯỚC rồi mới CHỜ. Thứ tự cũ là chờ DONE xong mới gọi ingest — mà chưa ai bảo hệ
+       * thống bóc tách thì tài liệu nằm im ở trạng thái chờ, nên vòng chờ luôn cháy hết `READY_MS`
+       * rồi trả 0 DONE, và lệnh ingest chỉ chạy sau khi đã hết chờ (xác minh 2026-08-13 run
+       * 20260813-144458: cả hai bộ "0 DONE sau 240s", chunk A=1038 ký tự / B=0 — B chưa từng được bóc).
+       */
+      /**
+       * CHỈ ingest tài liệu CHƯA xong. Gọi đè lên cả kho là bảo hệ thống bóc tách lại từ đầu những
+       * file đã DONE, đưa chúng về trạng thái chờ — với kho 60 tài liệu thì mỗi lần chạy lại tốn
+       * thêm ~15 phút và lần nào cũng cháy hết thời gian chờ y như lần trước (run 20260813-173116:
+       * 30/60 DONE sau 902s, nhưng kiểm lại sau đó thì cả 65/65 đều đã xong — chỉ là chậm).
+       * Nhờ lọc ở đây, chạy lại trên kho đã bóc tách xong là gần như tức thì.
+       */
+      const dsHienCo = await listDocuments(api, ds.id).catch(() => []);
+      const xongRoi = new Set(
+        dsHienCo
+          .filter((d) => String(d.run || '').toUpperCase() === 'DONE' || Number(d.progress) >= 1)
+          .map((d) => String(d.id))
+      );
+      const canIngest = docIds.filter((x) => !xongRoi.has(String(x.docId)));
+      if (canIngest.length) {
+        console.log(`[A/B] Bộ ${b.nhanh}: ${xongRoi.size} tài liệu đã bóc tách xong, chỉ ingest ${canIngest.length} cái còn lại.`);
+        await api.post(`${BASE}/api/v1/documents/ingest`, { data: { doc_ids: canIngest.map((x) => x.docId), run: 1 } }).catch(() => {});
+      } else {
+        console.log(`[A/B] Bộ ${b.nhanh}: toàn bộ ${docIds.length} tài liệu đã bóc tách xong từ trước — bỏ qua ingest.`);
       }
       const w = await waitDocsDone(api, ds.id, docIds.map((x) => x.docId), READY_MS);
       const soDone = Object.values(w.done).filter((x) => x.ok).length;
       console.log(`[A/B] Bộ ${b.nhanh} (${b.dataset}): ${docIds.length} tài liệu, ${soDone} DONE sau ${w.waitedMs}ms`);
-      if (docIds.length) await api.post(`${BASE}/api/v1/documents/ingest`, { data: { doc_ids: docIds.map((x) => x.docId), run: 1 } }).catch(() => {});
       daDung[b.nhanh] = { ...b, datasetId: ds.id, assistantId: asst.id, assistantWarning: asst.warning || null, docIds, soDone };
       report.bo.push({ nhanh: b.nhanh, dataset: b.dataset, datasetId: ds.id, assistant: b.assistant, assistantId: asst.id, soTaiLieu: docIds.length, soDone, canhBao: asst.warning || null });
+    }
+
+    /**
+     * CỔNG CỨNG: chưa bóc tách xong thì không được hỏi. Hỏi trên bộ dữ liệu rỗng thì A và B cùng trả
+     * "không tìm thấy", hàm chấm thấy hai câu như nhau và kết luận `CẢ HAI TRƯỢT — GIỐNG NHAU` — đọc
+     * ra thành "hệ thống ổn định, chỉ đọc sai dữ liệu", trong khi sự thật là chưa hề đo được gì.
+     * Một báo cáo sai kiểu đó nguy hiểm hơn hẳn việc không có báo cáo.
+     */
+    const chuaSan = BO.map((b) => daDung[b.nhanh]).filter((x) => x.soDone < x.docIds.length);
+    if (chuaSan.length) {
+      const chiTiet = chuaSan.map((x) => `${x.nhanh}: ${x.soDone}/${x.docIds.length}`).join(' · ');
+      report.blocked = `BLOCKED: tài liệu chưa bóc tách xong (${chiTiet}). Không hỏi trên bộ dữ liệu chưa sẵn sàng.`;
+      console.log(`[A/B] ${report.blocked}`);
+      console.log('[A/B] Nới thời gian chờ bằng biến môi trường AB_READY_TIMEOUT_MS rồi chạy lại; hai bộ giữ nguyên nên tài liệu đã nạp không phải nạp lại.');
+      return; // khối `finally` phía dưới vẫn ghi báo cáo
+
     }
 
     // --- Tầng chẩn đoán: chunk A có bằng chunk B không ----------------------
@@ -489,16 +776,71 @@ async function main() {
     const pageB = await context.newPage();
     for (const [nhanh, p] of [['A', pageA], ['B', pageB]]) {
       const id = daDung[nhanh].assistantId;
-      await p.goto(id ? `${BASE}/chat/${id}` : `${BASE}/chat`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await p.goto(id ? `${BASE}${ROUTE_CHAT}/${id}` : `${BASE}${ROUTE_CHAT}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
       await p.waitForTimeout(1500);
     }
 
-    const cap = [];
+    /**
+     * Gắn thẳng vào `report` NGAY từ đầu, không đợi chạy xong vòng lặp mới gán.
+     * Bản cũ chỉ gán `report.cap = cap` sau vòng lặp, nên bất kỳ lỗi nào giữa chừng cũng ném đi
+     * toàn bộ số liệu đã đo được: run 20260814-114902 chấm xong 8 câu rồi chết ở một cú click quá
+     * hạn, và file JSON ghi ra có `cap: []`. Đo rồi mà mất thì tệ hơn là chưa đo, vì phải chạy lại
+     * từ đầu trên đúng server đang yếu.
+     */
+    const cap = (report.cap = []);
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
       const ra = await hoiQuaUI(pageA, sel, q.question, opts);
       const rb = await hoiQuaUI(pageB, sel, q.question, opts);
-      const c = soSanhCap(q, ra.text, rb.text);
+
+      /**
+       * Chưa đọc được câu trả lời thì DỪNG, không chấm tiếp. Rỗng hoặc còn chữ chờ ở CẢ HAI bên sẽ
+       * được hàm chấm coi là "hai câu giống hệt nhau" và cho ra `CẢ HAI TRƯỢT — GIỐNG NHAU` — tức là
+       * một kết luận về độ ổn định của hệ thống rút ra từ chỗ chưa đo được gì. Thà không có số.
+       */
+      /**
+       * Một câu không đọc được thì THỬ LẠI một lần, rồi BỎ QUA câu đó và đi tiếp — không giết cả lượt.
+       * Bản trước dừng hẳn ở câu đầu tiên bị treo, nên lượt 48 câu chỉ chấm được 9 (run
+       * 20260814-113347: A kẹt "Đang tìm kiếm" quá 180s trong khi B đã trả lời xong). Đánh đổi 1 câu
+       * để lấy 47 câu còn lại là đúng, nhưng vẫn giữ nguyên luật: câu bỏ qua KHÔNG được chấm, chỉ
+       * đếm riêng và ghi rõ trong báo cáo.
+       */
+      if (laChuCho(ra.text) || laChuCho(rb.text)) {
+        console.log(`[A/B] ${q.id}: chưa đọc được câu trả lời — thử lại lần 2.`);
+        const ra2 = await hoiQuaUI(pageA, sel, q.question, opts);
+        const rb2 = await hoiQuaUI(pageB, sel, q.question, opts);
+        if (!laChuCho(ra2.text) && !laChuCho(rb2.text)) {
+          ra.text = ra2.text; ra.msDoi = ra2.msDoi;
+          rb.text = rb2.text; rb.msDoi = rb2.msDoi;
+        }
+      }
+
+      if (laChuCho(ra.text) || laChuCho(rb.text)) {
+        // Chụp hiện trường CẢ HAI bên: chỉ nhìn chuỗi rỗng thì không phân biệt được "mô hình chưa
+        // trả lời" với "đã trả lời nhưng ta đọc nhầm chỗ" — hai nguyên nhân cần hai cách sửa khác hẳn.
+        for (const [ten, p] of [['A', pageA], ['B', pageB]]) {
+          const f = path.join(EVI, `BLOCKED-${q.id || i + 1}-${ten}.html`);
+          await fs.promises.writeFile(f, chePII(await p.content()), 'utf8').catch(() => {});
+          await p.screenshot({ path: f.replace(/\.html$/, '.png'), fullPage: true }).catch(() => {});
+        }
+        (report.boQua = report.boQua || []).push({
+          id: q.id,
+          fileName: q.fileName,
+          nhan: q.nhan,
+          aText: String(ra.text).slice(0, 80),
+          bText: String(rb.text).slice(0, 80),
+          evidence: `BLOCKED-${q.id || i + 1}-{A,B}.html|.png`,
+        });
+        console.log(
+          `[A/B] ⚠ BỎ QUA ${q.id} (không chấm) — A=${JSON.stringify(String(ra.text).slice(0, 30))}, ` +
+            `B=${JSON.stringify(String(rb.text).slice(0, 30))}. Hiện trường đã chụp.`
+        );
+        continue;
+      }
+
+      const c = soSanhCap(q, catBoGoiY(ra.text), catBoGoiY(rb.text));
+      c.ansADayDu = ra.text;
+      c.ansBDayDu = rb.text;
       c.msA = ra.msDoi;
       c.msB = rb.msDoi;
       c.quaHan = !!(ra.quaHan || rb.quaHan);
@@ -520,11 +862,16 @@ async function main() {
       console.log(`  [${i + 1}/${questions.length}] ${c.idCauHoi} ${c.verdict}${c.lechSo ? ' · LỆCH SỐ' : ''}${c.quaHan ? ' · QUÁ HẠN' : ''}`);
     }
 
-    report.cap = cap;
     report.tongHop = tongHop(cap);
   } catch (e) {
     report.fatal = String(e.stack || e);
     console.error('[A/B] DỪNG:', e.message);
+    // Chết giữa chừng vẫn tổng hợp trên phần đã đo được, để lượt chạy không thành công cốc.
+    if (report.cap && report.cap.length) {
+      report.tongHop = tongHop(report.cap);
+      report.dangDo = `Lượt chạy DỪNG GIỮA CHỪNG: chỉ chấm được ${report.cap.length}/${questions.length} câu.`;
+      console.log(`[A/B] ${report.dangDo} Số liệu của phần đã chấm vẫn được ghi lại.`);
+    }
   } finally {
     await browser.close().catch(() => {});
     report.finishedAt = new Date().toISOString();
@@ -547,6 +894,27 @@ function vietBaoCao(r) {
     '',
   ];
   if (r.fatal) L.push('> **DỪNG GIỮA CHỪNG**', '> ```', '> ' + r.fatal.split('\n').slice(0, 6).join('\n> '), '> ```', '');
+  if (r.dangDo) L.push(`> ⚠ **${r.dangDo}** Mọi tỉ lệ dưới đây chỉ tính trên phần đã chấm, KHÔNG phải toàn bộ bộ câu hỏi.`, '');
+  if (r.blocked) L.push(`> **${r.blocked}**`, '>', '> Không có số liệu nào được chấm trong lần chạy này. Nới `AB_READY_TIMEOUT_MS` rồi chạy lại.', '');
+
+  /**
+   * Câu bỏ qua phải hiện ngay đầu báo cáo. Giấu nó xuống dưới thì mọi tỉ lệ phía trên đều bị đọc
+   * nhầm là tính trên đủ bộ câu hỏi, trong khi mẫu số đã nhỏ đi.
+   */
+  if (r.boQua && r.boQua.length) {
+    L.push(
+      `> ⚠ **${r.boQua.length} câu KHÔNG đọc được câu trả lời sau 2 lần hỏi → bị BỎ QUA, không chấm.**`,
+      '>',
+      '> Mọi tỉ lệ dưới đây tính trên số câu CÒN LẠI. Đây không phải câu trả lời sai — là câu chưa lấy được',
+      '> câu trả lời, thường do hệ thống còn đang sinh khi hết thời gian chờ. Ảnh chụp hiện trường nằm trong',
+      '> thư mục bằng chứng.',
+      '',
+      '| Câu | Tài liệu | Nhãn | A đọc được | B đọc được |',
+      '|---|---|---|---|---|',
+      ...r.boQua.map((x) => `| ${x.id} | \`${x.fileName}\` | ${x.nhan} | ${JSON.stringify(x.aText)} | ${JSON.stringify(x.bText)} |`),
+      ''
+    );
+  }
 
   L.push('## Hai bộ đã dựng', '', '| Bộ | Bộ dữ liệu | Trợ lý | Tài liệu | Sẵn sàng |', '|---|---|---|---|---|');
   for (const b of r.bo) L.push(`| ${b.nhanh} | \`${b.dataset}\` (\`${b.datasetId}\`) | \`${b.assistant}\` (\`${b.assistantId || 'n/a'}\`) | ${b.soTaiLieu} | ${b.soDone} |`);

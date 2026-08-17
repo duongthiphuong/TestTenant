@@ -57,6 +57,16 @@
       "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
     },
     {
+      "user": "QA-AT-admin-hdnd",
+      "role": "ADMIN_HDND",
+      "unit": "HĐND tỉnh Cao Bằng"
+    },
+    {
+      "user": "QA-AT-admin-ubnd",
+      "role": "ADMIN_UBND",
+      "unit": "UBND tỉnh Cao Bằng"
+    },
+    {
       "user": "QA-AT-viewer-tinh",
       "role": "VIEWER_TINH",
       "unit": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"

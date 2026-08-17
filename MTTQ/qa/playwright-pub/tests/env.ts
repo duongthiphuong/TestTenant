@@ -1,4 +1,4 @@
-// §0.2 DỮ LIỆU MÔI TRƯỜNG của CASE-LIST-pub-int-rpt.md — "cập nhật 1 chỗ duy nhất tại đây".
+// MTTQ/chung/tai-lieu/moi-truong.md (trước là §0.2 của CASE-LIST-pub-int-rpt.md) — "cập nhật 1 chỗ duy nhất tại đây".
 // Mọi tham số {…} trong case list được ánh xạ 1-1 xuống file này. Không hardcode lại ở spec.
 
 function requireEnv(name: string): string {

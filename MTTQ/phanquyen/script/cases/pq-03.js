@@ -5,7 +5,7 @@
 // Ba kết luận được phép và luật chấm: ../lib/ket-luan.js.
 
 const { plain, danhSach } = require('../lib/dom');
-const { PASS, FAIL, BLOCKED } = require('../lib/ket-luan');
+const { PASS, FAIL, BLOCKED } = require('../../../lib/ket-luan');
 
 module.exports = [
 

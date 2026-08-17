@@ -10,14 +10,18 @@
 // Bộ này chạy nhóm INT/RPT. Nhóm PQ (phân quyền) đã tách sang MTTQ/phanquyen/script/.
 //
 // Đầu ra (ghi đè sau MỖI case — crash giữa chừng vẫn còn kết quả đã chạy):
-//   MTTQ/results/caobang/RESULT.md      BÁO CÁO — được commit, ghi đè mỗi lượt
-//   qa/engine/results/RESULT-<ts>.json  dữ liệu thô — .gitignore
+//   MTTQ/<nhóm>/ket-qua/RESULT.md       BÁO CÁO — được commit, ghi đè mỗi lượt, MỘT FILE MỖI NHÓM
+//   qa/engine/results/RESULT-<ts>.json  dữ liệu thô, đủ mọi nhóm — .gitignore
+//
+// Trước 2026-08-17 runner này dồn cả ba nhóm vào MTTQ/<nhóm>/ket-qua/RESULT.md. Sai khuôn của
+// kho: mọi nhóm khác đều để kết quả trong <nhóm>/ket-qua/, và người đọc phải lọc tay phần mình
+// cần (nhóm TQ đã phải trích tay sang tongquan/ket-qua/RESULT-20260813.md vì lý do đó).
 
 const fs = require('fs');
 const path = require('path');
-const { Client, isDenied, BASE } = require('./lib/client');
+const { Client, isDenied, BASE } = require('../../lib/client');
 const { docTrangThaiHoSo } = require('./lib/dom');
-const { val, bienBatBuoc } = require('./lib/cli');
+const { val, bienBatBuoc } = require('../../lib/cli');
 const CASES = require('./cases');
 
 const ONLY = val('only')?.split(',').map((s) => s.trim());
@@ -28,20 +32,27 @@ const QA_PASS = bienBatBuoc('MTTQ_QA_PASS', 'Xem ../../phanquyen/tai-khoan/mat-k
 
 // Hai đích khác nhau, cố ý:
 //   .json → qa/engine/results/       dữ liệu thô, .gitignore, chỉ để soi khi cần
-//   .md   → MTTQ/results/caobang/    BÁO CÁO, ĐƯỢC COMMIT
+//   .md   → MTTQ/<nhóm>/ket-qua/     BÁO CÁO, ĐƯỢC COMMIT
 // Báo cáo một lượt chạy là bằng chứng tại một thời điểm — hệ thống đổi thì chạy lại
 // ra kết quả khác, không tái tạo được. Để nó trong .gitignore là mất dấu vết đợt test.
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').replace(/^(\d{8})(\d{6}).*$/, '$1-$2');
 const OUT = path.join(__dirname, 'results');
-const OUT_BAOCAO = path.join(__dirname, '..', '..', 'results', 'caobang');
 const OUT_JSON = path.join(OUT, `RESULT-${stamp}.json`);
-// MỘT file duy nhất, ghi đè mỗi lượt chạy — đính ngày vào tên thì mỗi ngày đẻ một file,
+
+/** Tiền tố ID → thư mục nhóm. Thêm nhóm mới thì thêm một dòng ở đây, không sửa chỗ nào khác. */
+const NHOM = {
+  TQ: { thuMuc: 'tongquan', ten: 'Màn Tổng quan `/admin/Home`' },
+  INT: { thuMuc: 'hoso', ten: 'Hồ sơ kiến nghị' },
+  RPT: { thuMuc: 'baocao', ten: 'Báo cáo' },
+};
+const nhomCua = (id) => NHOM[String(id).split('-')[0]] ?? null;
+
+// MỘT file duy nhất mỗi nhóm, ghi đè mỗi lượt chạy — đính ngày vào tên thì mỗi ngày đẻ một file,
 // vài tuần sau không ai biết file nào là hiện trạng. Muốn tra lịch sử thì xem git log.
-const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
+const duongDanBaoCao = (thuMuc) => path.join(__dirname, '..', '..', thuMuc, 'ket-qua', 'RESULT.md');
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
-  fs.mkdirSync(OUT_BAOCAO, { recursive: true });
 
   // ---- Bối cảnh dùng chung cho mọi case ----
   const admin = new Client();
@@ -113,22 +124,45 @@ const OUT_MD = path.join(OUT_BAOCAO, 'RESULT.md');
     if (r.status !== 'PASS') console.log(`             ${r.thucTe}`);
 
     fs.writeFileSync(OUT_JSON, JSON.stringify({ base: BASE, at: new Date().toISOString(), hoSo: ctx.hoSo, ketQua: kq }, null, 2));
-    fs.writeFileSync(OUT_MD, render(kq, ctx));
+    ghiBaoCao(kq, ctx);
   }
 
   const dem = (s) => kq.filter((x) => x.status === s).length;
   console.log(`\nPASS ${dem('PASS')} · FAIL ${dem('FAIL')} · BLOCKED ${dem('BLOCKED')}`);
-  console.log(`Báo cáo (commit): ${path.relative(path.join(__dirname, '..', '..', '..'), OUT_MD)}`);
+  for (const [ma, n] of Object.entries(NHOM)) {
+    const so = kq.filter((c) => nhomCua(c.id) === n).length;
+    if (so) console.log(`Báo cáo ${ma.padEnd(3)} (commit): MTTQ/${n.thuMuc}/ket-qua/RESULT.md  (${so} case)`);
+  }
+  const lac = kq.filter((c) => !nhomCua(c.id));
+  if (lac.length) console.log(`⚠  ${lac.length} case không thuộc nhóm nào, KHÔNG được ghi báo cáo: ${lac.map((c) => c.id).join(', ')}`);
   console.log(`Dữ liệu thô     : ${path.relative(process.cwd(), OUT_JSON)}`);
 })();
 
-function render(kq, ctx) {
+/**
+ * Ghi mỗi nhóm một báo cáo riêng.
+ *
+ * Chỉ ghi nhóm nào CÓ case trong lượt này — chạy `--id=TQ` thì không được đụng vào
+ * `hoso/ket-qua/RESULT.md`, nếu không lượt lẻ sẽ xoá trắng báo cáo của nhóm khác.
+ */
+function ghiBaoCao(kq, ctx) {
+  for (const n of Object.values(NHOM)) {
+    const cua = kq.filter((c) => nhomCua(c.id) === n);
+    if (!cua.length) continue;
+    const f = duongDanBaoCao(n.thuMuc);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, render(cua, ctx, n));
+  }
+}
+
+function render(kq, ctx, nhom) {
   const dem = (s) => kq.filter((x) => x.status === s).length;
   const L = [];
-  L.push('# Kết quả chạy case — MTTQ Cao Bằng', '');
+  L.push(`# Kết quả chạy case — ${nhom.ten}`, '');
   L.push(`Ngày: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} · Môi trường: \`${BASE}\``);
-  L.push(`Nguồn case: \`MTTQ/testcase/CASE-LIST-pub-int-rpt.md\` (nhóm PUB/INT/RPT) · Chạy bởi: \`qa/engine/run-cases.js\` (chỉ đọc)`, '');
-  L.push('', '> Nhóm `PQ` (phân quyền) có bộ riêng: `MTTQ/phanquyen/` — kết quả ở `phanquyen/ket-qua/RESULT.md`.', '');
+  L.push(`Nguồn case: \`../testcase/testcase.md\` · Chạy bởi: \`MTTQ/qa/engine/run-cases.js\` (chỉ đọc)`, '');
+  L.push('', `> File này **chỉ chứa nhóm này**, do runner sinh và **ghi đè mỗi lượt chạy**. Các nhóm khác`,
+    '> của cùng runner nằm ở `MTTQ/tongquan/` · `MTTQ/hoso/` · `MTTQ/baocao/`; nhóm `PQ` có bộ riêng',
+    '> ở `MTTQ/phanquyen/`. Muốn giữ một lượt làm bằng chứng thì chép sang `RESULT-<ngày>.md`.', '');
   L.push(`**PASS ${dem('PASS')} · FAIL ${dem('FAIL')} · BLOCKED ${dem('BLOCKED')}** trên tổng ${kq.length} case`, '');
   if (ctx.hoSo.length) {
     L.push('Hồ sơ test dùng trong đợt chạy:', '');
