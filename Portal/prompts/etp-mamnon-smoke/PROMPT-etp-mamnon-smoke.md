@@ -55,11 +55,37 @@ CRAWL_MAX_LINKS: 25   # số link tối đa được viếng cho MỖI loại cr
 - Với step có `"discoverAtRuntime": true` (crawl menu, admin menu, Hướng dẫn sử dụng, Cấu hình nâng cao...): tự dò bằng `browser_snapshot` trong lần chạy đầu, sau khi dò xong ghi lại selector/pattern tìm được vào SELECTOR_FILE (đổi `discoverAtRuntime` thành `false`, thêm field `selectors` tương ứng) kèm note nguồn site đã dò, để các lần chạy site khác cùng theme dùng lại — chỉ dò lại nếu selector đã lưu không khớp.
 - Chỉ ghi đè selector đã cố định (`discoverAtRuntime: false`) nếu selector đó rõ ràng hỏng trên nhiều site cùng theme; khi đó cập nhật file rồi ghi note trong result.
 
-## ETEST URL
+## LINK PHẢI BỊ CHẶN (theme Mầm non)
 
-Từ mỗi BASE_URL suy host etest:
-- `https://{sub}.{domain}/` → `https://{sub}-etest.{domain}/admin/exams`
-- Ví dụ: `https://mndongdang.langson.edu.vn/` → `https://mndongdang-etest.langson.edu.vn/admin/exams`
+Theme MN **KHÔNG có** chức năng `Thời khóa biểu` và `Ngân hàng đề thi & câu hỏi` — không trên menu, và link cũng không truy cập được. 3 URL sau **vào được URL nào cũng là FAIL**:
+
+| URL | Chức năng | Step |
+|---|---|---|
+| `{BASE}/Admin/EducationTrainingPortal/Schedule` | Thời khóa biểu (admin) | 07b |
+| `{BASE}/Admin/ThirdParty/Launch/ngan-hang-de-thi` | Launcher phía portal → etest exams | 08b |
+| `{BASE}/Admin/ThirdParty/Launch/ngan-hang-cau-hoi` | Launcher phía portal → etest questions | 08b |
+| `https://{sub}-etest.{domain}/admin/questions` | Ngân hàng câu hỏi (app etest) | 08b |
+| `https://{sub}-etest.{domain}/admin/exams` | Ngân hàng đề thi (app etest) | 08b |
+
+**Vì sao phải check cả 2 launcher phía portal:** ẩn mục khỏi menu là chưa đủ — 2 URL `/Admin/ThirdParty/Launch/...` là lối vào thật mà mục menu trỏ tới (dò được trên mn1010, ghi trong `selectors.etp-mamnon.json` → `variableExtraGroupsSeen`). Gõ thẳng URL mà vẫn vào được thì vẫn là FAIL.
+
+Suy host etest: `https://{sub}.{domain}/` → `https://{sub}-etest.{domain}` (vd `https://mndongdang.langson.edu.vn/` → `https://mndongdang-etest.langson.edu.vn`).
+
+⛔ **KHÔNG** dùng trang công khai `{BASE}/thoi-khoa-bieu` cho check này — đó là trang công khai riêng (trên MN đã trả 404 sẵn), không phải chức năng admin.
+
+### Kết luận khi thăm dò link (dùng chung cho 07b, 08b, và 09b của bản legacy)
+
+QA chốt 2026-08-17: **403 hoặc 404 là OK**. Kiểu chặn khác vẫn tính PASS (không vào được là đạt yêu cầu) nhưng **phải ghi rõ lỗi gì** — không được ghi chung chung "bị chặn".
+
+| Quan sát | Kết luận | Ghi vào result |
+|---|---|---|
+| **Vào được** (thấy UI thật của chức năng) | **FAIL** | `accessible: true` + `signals` |
+| HTTP **403** / **404** | **PASS** — chặn đúng kiểu mong đợi | `blockExpected: true`, `blockKind: "http_403"`/`"http_404"` |
+| Chặn kiểu khác: redirect về login, HTTP 5xx, status lạ, timeout, lỗi mạng | **PASS**, nhưng **phải nêu đúng hiện tượng** | `blockExpected: false` + `blockKind` + `message` nêu rõ mã HTTP thật, URL cuối, text lỗi |
+
+- `blockKind` dùng các giá trị: `http_403`, `http_404`, `redirect_login`, `http_<mã>` (5xx hoặc mã khác), `http_<mã>_khong_thay_ui` (status 2xx/3xx nhưng không thấy UI chức năng), `timeout_hoac_loi_mang`, `unknown`.
+- Luôn ghi `httpStatus` + `finalUrl` **kể cả khi PASS**.
+- Mọi probe có `blockExpected: false` phải được nêu trong `message` tóm tắt của step (tiền tố `⚠`) để đọc nhanh trong BATCH REPORT mà không cần mở `probes`.
 
 ## WORKFLOW từng BASE_URL
 
@@ -76,7 +102,7 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
   - Có `button.etp-topbar__user-trigger`
   - Không còn `a.btn-login-icon`
   - Không error
-- Nếu step này FAIL, các step 02→07 (yêu cầu đăng nhập) tự động `SKIPPED` (không thể test admin/etest khi chưa login) — vẫn chạy step 08 etest thử độc lập, nếu cần session sẽ tự FAIL do chưa auth.
+- Nếu step này FAIL, các step 02→07 (yêu cầu đăng nhập) tự động `SKIPPED` (không thể test admin khi chưa login). Step 08 có 2 phần: **08a** (đọc menu admin) cần login → `SKIPPED`; **08b** (thử truy cập link etest) vẫn chạy độc lập (Hard Rule 3).
 
 ### Step 01b — Mở trang quản trị, check đủ menu
 - Điều kiện: chỉ chạy nếu Step 01 (Login) PASS. Nếu Step 01 FAIL → step này `SKIPPED` (theo logic skip đã nêu ở Step 01).
@@ -146,6 +172,7 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
 
 - Mỗi mục (cha lẫn con) trong baseline: có mặt trong menu thật → tính PASS cho mục đó; không thấy → thêm vào `missingMenuItems` (ghi kèm đường dẫn cha, vd "Cấu hình hệ thống > Danh mục > Lĩnh vực nghiên cứu").
 - Mục thấy trong menu thật nhưng KHÔNG có trong baseline → thêm vào `extraMenuItems` (không FAIL vì lý do này, chỉ để review — có thể site có thêm module riêng).
+- **Ngoại lệ — mục thừa KHÔNG vô hại:** nhóm edtech (`Ngân hàng đề thi & câu hỏi` + 2 mục con `Ngân hàng đề thi`, `Ngân hàng câu hỏi`) và `Thời khóa biểu` là **mục CẤM** trên theme Mầm non. Vẫn ghi vào `extraMenuItems` để có dấu vết, nhưng PASS/FAIL do **Step 08** (edtech) và **Step 07** (thời khóa biểu) quyết định — tuyệt đối không được coi là "site có thêm module riêng" rồi bỏ qua.
 - "Danh sách trang (8)": số trong ngoặc là số trang động, khác nhau theo tenant — chỉ cần khớp phần chữ "Danh sách trang", không cần khớp số.
 - Step FAIL nếu `missingMenuItems` khác rỗng. Chỉ bấm mở dropdown để đọc tên menu, không click vào mục con nào để điều hướng/mutate (Hard Rule 7).
 - Ghi `missingMenuItems`, `extraMenuItems`, và toàn bộ danh sách đọc được vào `adminMenuItemsFull` của step.
@@ -194,14 +221,59 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
   - **Cấu hình nâng cao:** mở được, không 404/500, các tuỳ chọn hiển thị (không đánh giá "khớp theme" tự động — chỉ cần trang load đúng).
 - **KHÔNG test "Cấu hình giao diện" (đổi theme/màu/logo/banner)** — cố ý bỏ qua vì đây là hành động mutate giao diện toàn site thật (xem Hard Rule 7 và mục Đối chiếu checklist).
 
-### Step 07 — Check riêng theo theme
-- Dùng danh sách `adminMenuItems` đã lấy ở Step 06 và `detectedTheme`/`expectedTheme` ở Step 05.
-- Nếu theme là Mầm non (MN): assert menu admin **KHÔNG chứa** text "Tạo thời khóa biểu". Có → FAIL step này (ghi rõ trong message).
-- Theme khác MN: step này `SKIPPED` (chưa có rule phủ định tương ứng).
+### Step 07 — Check phủ định Thời khóa biểu (menu + link admin)
 
-### Step 08 — Etest exams
-- goto ETEST_URL suy từ BASE
-- Assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
+> **Luật gốc cho 2 step phủ định 07 & 08 (QA chốt 2026-08-17):** theme **Mầm non KHÔNG có** chức năng **Tạo thời khóa biểu** và **Ngân hàng câu hỏi** — *không có trên menu, và cũng không truy cập được bằng link*. **Các theme còn lại (TH/THCS/THPT) VẪN PHẢI CÓ** 2 chức năng này → chạy `PROMPT-etp-smoke.md` cho các cấp đó, ở đó 2 module này nằm trong baseline bắt buộc.
+
+| | Mầm non (prompt này) | TH / THCS / THPT (`PROMPT-etp-smoke.md`) |
+|---|---|---|
+| Thời khóa biểu | Không có menu + link chặn (07) | Có, 9 mục con trong baseline |
+| Ngân hàng đề thi & câu hỏi | Không có menu + link chặn (08) | Có, click "Ngân hàng câu hỏi" phải vào được |
+
+**07a — Menu admin không chứa Thời khóa biểu**
+- Điều kiện: chỉ chạy nếu Step 01 (Login) PASS. Step 01 FAIL → 07a `SKIPPED`.
+- goto `{BASE}/Admin`, đọc **`innerText` cả khối `aside`** (không chỉ `aside a[href]` — nhóm cha có thể không phải thẻ `<a>`).
+- Assert **KHÔNG** xuất hiện chuỗi `Thời khóa biểu` — so khớp **chứa**, không phân biệt hoa/thường, bỏ qua khác biệt khoảng trắng. Thấy → FAIL, ghi `forbiddenMenuItemsFound`.
+- Chỉ **đọc** label, KHÔNG click (Hard Rule 7).
+- ⚠️ Trước đây rule này khớp đúng chuỗi `"Tạo thời khóa biểu"` — **sai**, vì menu thật là nhóm cha `Thời khóa biểu` kèm 9 mục con (`Năm học`, `Học kỳ`, `Lớp học`, `Chương trình học`, `Phân công giảng dạy`, `Ràng buộc`, `Tổ hợp (HS nhiều lớp)`, `Cấu hình dữ liệu`, và 1 mục con cũng tên `Thời khóa biểu`) — xem baseline trong `PROMPT-etp-smoke.md`. Không có mục nào tên "Tạo thời khóa biểu", nên assert cũ **luôn PASS oan**.
+
+**07b — Link admin Thời khóa biểu không truy cập được**
+- goto `{BASE}/Admin/EducationTrainingPortal/Schedule` (path xác nhận từ `Portal/results/thpt-ththcs/90-thptchilang...json`), timeout 5s. Chạy độc lập, không phụ thuộc Step 01.
+- **FAIL nếu vào được**, tức: không có text lỗi khớp `errorPatterns`, **và** không bị đá về `auth.qchub.vn`/trang login, **và** trang có nhắc "Thời khóa biểu" kèm UI thật (`.ant-table` / `table` / `form`). Ghi `accessible: true` + `signals`.
+- Nếu bị chặn → phân loại theo bảng **Kết luận khi thăm dò link** ở đầu prompt: 403/404 = PASS sạch; kiểu khác = PASS nhưng phải ghi rõ `blockKind` + `message`.
+- ⛔ **KHÔNG** dùng trang công khai `{BASE}/thoi-khoa-bieu` cho check này. Đó là trang công khai riêng, trên tenant MN đã trả **404** sẵn (xác nhận `Portal/results/mn/mnbacla.langson.edu.vn-20260728-071810.json`) và được step 03 crawl. Step 07 chỉ nói về **chức năng admin**.
+
+- **Step 07 FAIL nếu 07a FAIL HOẶC 07b FAIL.** Theme khác MN → `SKIPPED` (rule phủ định không áp dụng).
+
+### Step 08 — Check phủ định edtech (menu + link etest)
+
+Theme Mầm non **KHÔNG được có module thi cử/edtech** — module này chỉ dành cho TH/THCS/THPT. Step này kiểm tra cả 2 mặt: menu không có lối vào, **và** link cũng không truy cập được.
+
+(Step id trong result vẫn giữ `08_etest_exams` để các file result cũ trong `results/mn/` map đúng tên step.)
+
+**08a — Menu admin không chứa nhóm edtech**
+- Điều kiện: chỉ chạy nếu Step 01 (Login) PASS. Step 01 FAIL → phần 08a `SKIPPED`.
+- goto `{BASE}/Admin`, đọc **toàn bộ text của sidebar** (`innerText` cả khối `aside`, KHÔNG chỉ `aside a[href]`) — vì nhóm cha `Ngân hàng đề thi & câu hỏi` có thể không phải thẻ `<a>`, dùng selector anchor sẽ bỏ sót nhóm cha.
+- Assert **KHÔNG** xuất hiện chuỗi nào sau đây (so khớp **chứa**, không phân biệt hoa/thường, bỏ qua khác biệt khoảng trắng): `Ngân hàng đề thi & câu hỏi` (nhóm cha), `Ngân hàng đề thi`, `Ngân hàng câu hỏi` (2 mục con).
+- Chỉ **đọc** label qua DOM `textContent`/`innerText` — **KHÔNG click, KHÔNG điều hướng** vào các mục này (Hard Rule 7).
+- Thấy ≥1 chuỗi → FAIL, ghi đủ vào `forbiddenMenuItemsFound`.
+
+**08b — Link etest KHÔNG truy cập được**
+- Thử **cả 4 URL** ở mục **LINK PHẢI BỊ CHẶN** thuộc step 08b, timeout 5s mỗi URL. Chạy **độc lập**, không phụ thuộc Step 01 (Hard Rule 3): 2 launcher phía portal `{BASE}/Admin/ThirdParty/Launch/ngan-hang-{de-thi,cau-hoi}` + 2 route app etest `/admin/questions`, `/admin/exams`.
+- Vào được **bất kỳ** URL nào → 08b FAIL.
+- ⏱ App etest là **SPA (React)** — HTML shell trả HTTP 200 rồi UI mới render bằng JS. **Chờ tối thiểu 1500ms** sau `domcontentloaded` trước khi đọc DOM. Chờ ngắn hơn sẽ không thấy UI → kết luận "bị chặn" **SAI**, biến FAIL thành PASS oan. (Xác nhận 2026-08-17: `fetch` tĩnh vào `mncaolocph1-etest/admin/{questions,exams}` trả **200** với body **không chứa UI nào**.)
+- Nếu Step 01 login FAIL, 2 launcher portal sẽ redirect về login → `blockKind: redirect_login`, gắn cờ ⚠ cần review (không phải bằng chứng đã chặn thật).
+- **FAIL nếu vào được trang quản lý đề thi**, tức thấy bất kỳ dấu hiệu truy cập thành công: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, hoặc text "Tạo đề thi". Ghi `accessible: true` + đủ dấu hiệu vào `signals` của route đó.
+  - Trang lỗi `"Không đăng nhập được"` của app etest **KHÔNG** tính là vào được (đã gặp trên nhiều tenant THCS — xem `Portal/results/thcs/BATCH-REPORT-20260731-115135.md`).
+- Nếu bị chặn → phân loại theo bảng **Kết luận khi thăm dò link** ở đầu prompt: 403/404 = PASS sạch; kiểu khác = PASS nhưng phải ghi rõ `blockKind` + `message`.
+- Ghi từng route vào `linkCheck.probes` (`url`, `httpStatus`, `finalUrl`, `accessible`, `signals`, `blockExpected`, `blockKind`) — **luôn ghi status + URL cuối thật quan sát được, kể cả khi PASS**, để đối chiếu về sau.
+
+- **Step 08 FAIL nếu 08a FAIL HOẶC 08b FAIL.**
+
+> **Mâu thuẫn cần dev/BA chốt (chưa giải quyết):** trong `Portal/verify/mn/` có 2 kết luận ngược nhau trên cùng cấp học MN —
+> `12-mnquockhanh-20260803-114000.json` ghi *"theme Mầm non KHÔNG được phép hiển thị nhóm menu thi cử/edtech trong sidebar admin, chỉ dành cho TH/THCS/THPT"* → `STILL_BUG`;
+> còn `84-mncaolocph1-20260803-103353.json` ghi claim *"Không đăng nhập được edtech"* là `FIXED` vì **vào được** `mncaolocph1-etest.../admin/exams` với sidebar EdTech đầy đủ (gồm cả "Ngân hàng câu hỏi").
+> Step 08 bản này thực thi theo hướng **chặn cả menu lẫn link** (quyết định của QA 2026-08-17). Hệ quả: kết luận `ALL_FIXED` của STT 84 cần xem lại — theo rule mới, tenant đó FAIL ở 08b.
 
 ## RESULT FILE
 
@@ -241,12 +313,28 @@ Schema:
       ],
       "missingMenuItems": [],
       "extraMenuItems": [],
-      "adminMenuItemsFull": []
+      "adminMenuItemsFull": [],
+      "menuCheck": {
+        "status": "PASS|FAIL|SKIPPED",
+        "forbiddenMenuItemsFound": []
+      },
+      "linkCheck": {
+        "status": "PASS|FAIL",
+        "url": "",
+        "httpStatus": 0,
+        "finalUrl": "",
+        "accessible": false,
+        "signals": {},
+        "etestAccessible": false,
+        "probes": [
+          { "url": "", "httpStatus": 0, "finalUrl": "", "accessible": false, "signals": {} }
+        ]
+      }
     }
   ]
 }
 ```
-(Các field `checkedLinks`/`externalLinks`/`adminMenuItems`/`missingMenuItems`/`extraMenuItems`/`adminMenuItemsFull` chỉ xuất hiện ở step liên quan, không cần điền rỗng ở step khác.)
+(Các field `checkedLinks`/`externalLinks`/`adminMenuItems`/`missingMenuItems`/`extraMenuItems`/`adminMenuItemsFull` chỉ xuất hiện ở step liên quan, không cần điền rỗng ở step khác. Hai field `menuCheck`/`linkCheck` chỉ xuất hiện ở 2 step phủ định `07_theme_specific_check` và `08_etest_exams` — step 07 dùng `linkCheck` 1 URL (`url`/`httpStatus`/`accessible`/`signals`), step 08 dùng `linkCheck.probes` vì thử 2 route.)
 
 - Step chưa chạy do phụ thuộc step trước fail hoàn toàn (vd. chưa login) = `SKIPPED`. Ngoài case đó, mọi step 01-08 (kể cả 01b) đều được chạy dù step trước FAIL (Hard Rule 3).
 - Luôn `browser_close` trước khi kết thúc case (kể cả khi fail), và trước khi qua BASE_URL kế tiếp.
@@ -316,7 +404,13 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 | II. Bấm hết link chân trang, không 404 | 04 | |
 | III.A Rà toàn bộ menu quản trị + submenu | 06 | |
 | III.A Menu đúng theo quyền tài khoản quantri | 01b (`missingMenuItems`/`extraMenuItems`), tiếp tục dò 404/500 ở 06 | 01b đối chiếu với baseline cố định (danh sách đầy đủ menu theo quyền quantri) → tự PASS/FAIL được |
-| III.B Xác định đúng theme; nếu MN không có "Tạo thời khóa biểu" | 05, 07 | |
+| III.B Xác định đúng theme | 05 | |
+| III.B Theme MN: menu admin không có "Thời khóa biểu" | 07a | So khớp **chứa** trên `innerText` cả sidebar (menu thật là nhóm cha + 9 mục con; không có mục nào tên "Tạo thời khóa biểu") |
+| III.B Theme MN: link admin Thời khóa biểu không truy cập được | 07b | goto `{BASE}/Admin/EducationTrainingPortal/Schedule` — vào được = FAIL. **Không** dùng trang công khai `/thoi-khoa-bieu` |
+| III.B Theme MN: menu admin không có nhóm "Ngân hàng đề thi & câu hỏi" | 08a | Đọc `innerText` cả sidebar để bắt được cả nhóm cha; chỉ đọc label, không click |
+| III.B Theme MN: link etest không truy cập được | 08b | goto cả `{sub}-etest.{domain}/admin/questions` và `/admin/exams` — vào được route nào = FAIL |
+| (TH/THCS/THPT: 2 module trên **PHẢI CÓ**) | — | Không thuộc prompt này — dùng `PROMPT-etp-smoke.md`, ở đó chúng nằm trong baseline bắt buộc |
+| Mã lỗi mong đợi khi chặn (403 / 404 / redirect?) | **BLOCKED — cần dev/BA chốt** | Spec chưa ghi → 07b/08b chỉ FAIL khi có bằng chứng dương là vào được (Luật 2) |
 | III.C Tạo mới tin bài đủ trường | 02 | Chỉ check field/nút hiển thị đúng trên form, KHÔNG tạo tin thật (an toàn, không mutate data trên site live) |
 | III.D Hướng dẫn sử dụng | 06 (sub-check) | |
 | III.E Cấu hình nâng cao mở đúng | 06 (sub-check) | Không đánh giá "khớp theme" tự động |
@@ -328,7 +422,7 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 1. Mở Agent chat, MCP **user-playwright** đã enable.
 2. Copy khối prompt trong fence `text` ở trên.
 3. Sửa `BASE_URLS` (mỗi dòng `url | CAP_HOC` lấy từ `Tenant.xlsx`), `USERNAME`, `PASSWORD`.
-4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy 8 step/site (Login → check menu admin → Admin TinTuc → crawl menu công khai → chân trang → xác định theme → crawl menu Admin → check riêng theo theme → etest), đóng browser sau mỗi site.
+4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy 8 step/site (Login → check menu admin → Admin TinTuc → crawl menu công khai → chân trang → xác định theme → crawl menu Admin → **check phủ định Thời khóa biểu: menu + link admin** → **check phủ định edtech: menu + link etest**), đóng browser sau mỗi site.
 5. Các step có `discoverAtRuntime: true` trong selector file sẽ tự dò ở lần chạy đầu và ghi lại selector — kiểm tra `selectors.etp-mamnon.json` sau lần chạy đầu để xác nhận selector dò được hợp lý trước khi chạy loạt lớn.
 6. Xem tiến độ + kết quả tại `results/mn/BATCH-REPORT-{timestamp}.md` — file này tự cập nhật sau mỗi tenant, chỉ nêu chi tiết tenant FAIL, tenant PASS chỉ liệt kê gọn 1 dòng. File JSON riêng từng tenant (`results/{host}-{timestamp}.json`) chỉ được tạo cho tenant FAIL.
 
@@ -337,6 +431,8 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 # Phiên bản rút gọn — 9 step (chạy nhanh thủ công qua Cursor)
 
 Bản dưới đây là bản cũ hơn, đầy đủ cả các step trang công khai trước khi login (Home, Giới thiệu, Tin tức - Sự kiện, Thông báo, Hỏi đáp, Nhân sự) mà bản 8-step ở trên đã cố ý bỏ (xem mục **Đối chiếu checklist**). Dùng bản này khi cần check nhanh 1-2 site thủ công qua Cursor (Agent mode, MCP Playwright), không cần tracking STT/batch report như bản chính.
+
+> **Đã đồng bộ luật phủ định 2026-08-17.** Step 09 trước đây assert etest **phải hoạt động** — ngược luật. Nay Step 09 là **check phủ định** giống Step 07+08 của bản chính: theme MN không có `Thời khóa biểu` và `Ngân hàng đề thi & câu hỏi` trên menu, và cả 3 link admin/etest đều không truy cập được. Bản legacy gộp cả 2 module vào 1 step (giữ đúng 9 step) vì nó không có step đối chiếu baseline menu riêng.
 
 Copy toàn bộ khối dưới đây vào chat Cursor (Agent mode, MCP Playwright đã bật). Thay phần `INPUT` rồi gửi.
 
@@ -376,11 +472,23 @@ RESULT_DIR: results/mn
 - Chỉ ghi đè SELECTOR_FILE nếu selector trong file rõ ràng hỏng trên nhiều site cùng theme; khi đó cập nhật file rồi ghi note trong result.
 - Lần chạy sau: luôn đọc SELECTOR_FILE, không discovery lại từ đầu trừ khi file thiếu step.
 
-## ETEST URL
+## LINK PHẢI BỊ CHẶN (theme Mầm non)
 
-Từ mỗi BASE_URL suy host etest:
-- `https://{sub}.{domain}/` → `https://{sub}-etest.{domain}/admin/exams`
-- Ví dụ: `https://mndongdang.langson.edu.vn/` → `https://mndongdang-etest.langson.edu.vn/admin/exams`
+Theme MN **KHÔNG có** chức năng `Thời khóa biểu` và `Ngân hàng đề thi & câu hỏi` — không trên menu, và link cũng không truy cập được. Step 09 kiểm tra **5 URL** sau, **vào được URL nào cũng là FAIL**:
+
+- `{BASE}/Admin/EducationTrainingPortal/Schedule` — Thời khóa biểu (admin)
+- `{BASE}/Admin/ThirdParty/Launch/ngan-hang-de-thi` — launcher phía portal → etest exams
+- `{BASE}/Admin/ThirdParty/Launch/ngan-hang-cau-hoi` — launcher phía portal → etest questions
+- `https://{sub}-etest.{domain}/admin/questions` — Ngân hàng câu hỏi (app etest)
+- `https://{sub}-etest.{domain}/admin/exams` — Ngân hàng đề thi (app etest)
+
+Ẩn mục khỏi menu là chưa đủ — 2 URL `/Admin/ThirdParty/Launch/...` là lối vào thật mà mục menu trỏ tới; gõ thẳng URL mà vẫn vào được thì vẫn FAIL.
+
+⏱ App etest là **SPA (React)**: HTML shell trả 200 rồi UI mới render bằng JS → **chờ tối thiểu 1500ms** sau khi trang load trước khi đọc DOM, nếu không sẽ kết luận "bị chặn" sai.
+
+Suy host etest: `https://{sub}.{domain}/` → `https://{sub}-etest.{domain}` (vd `https://mndongdang.langson.edu.vn/` → `https://mndongdang-etest.langson.edu.vn`).
+
+⛔ **KHÔNG** dùng trang công khai `{BASE}/thoi-khoa-bieu` cho check này — đó là trang công khai riêng, không phải chức năng admin.
 
 ## WORKFLOW từng BASE_URL
 
@@ -429,9 +537,26 @@ Mở browser mới → chạy tuần tự steps trong SELECTOR_FILE → ghi resu
 - goto `{BASE}/Admin/EducationTrainingPortal/TinTuc/Create`
 - Assert ≤5s: `.etp-editorial-edit-title` = "Thêm tin tức", nút submit "Tạo tin", `#title`, chuyên mục toggle/search, `#EtpArticleBodyPart_Summary_Html`, `#EtpTinTucBodyPart_NoiDung_Html`, `#anhDaiDien` / label, `#tinNoiBat`, `#tinTieuDiem`, `#dongBoTinTuc`, `#trangThaiHienThi`, `#yeuCauDangNhap`, `#ngayGhimDisplay`, `#ngayXuatBanDisplay`, `#ngayHetHanDisplay`, `#etp-tintuc-source-search`, không error.
 
-### Step 09 — Etest exams
-- goto ETEST_URL suy từ BASE
-- Assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
+### Step 09 — Check phủ định MN (Thời khóa biểu + Ngân hàng đề thi & câu hỏi)
+
+Ghi result với `id: "09_mn_negative_check"`. Gộp cả 2 module vào 1 step. **FAIL nếu 09a HOẶC 09b FAIL.**
+
+**09a — Menu admin không chứa 2 module này**
+- goto `{BASE}/Admin`, đọc **`innerText` cả khối `aside`** (không chỉ `aside a[href]` — nhóm cha có thể không phải thẻ `<a>`, dùng selector anchor sẽ bỏ sót nhóm cha).
+- Assert **KHÔNG** xuất hiện chuỗi nào sau đây (so khớp **chứa**, không phân biệt hoa/thường, bỏ qua khác biệt khoảng trắng): `Thời khóa biểu`, `Ngân hàng đề thi & câu hỏi`, `Ngân hàng đề thi`, `Ngân hàng câu hỏi`.
+- Chỉ **đọc** label — KHÔNG click vào các mục này (Hard Rule 8).
+- Thấy ≥1 chuỗi → FAIL, ghi đủ vào `forbiddenMenuItemsFound`.
+
+**09b — Cả 5 link đều không truy cập được**
+- Lần lượt goto 5 URL ở mục **LINK PHẢI BỊ CHẶN** (timeout 5s mỗi URL, chờ ≥1500ms trước khi đọc DOM với 4 URL liên quan etest).
+- **FAIL nếu vào được URL nào**, tức: không có text lỗi khớp `errorPatterns`, **và** không bị đá về `auth.qchub.vn`/trang login, **và** trang có UI thật của chức năng đó:
+  - `/Admin/.../Schedule`: trang nhắc "Thời khóa biểu" kèm `.ant-table` / `table` / `form`
+  - etest `/admin/questions` · `/admin/exams`: title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, hoặc text "Tạo đề thi"
+- Trang lỗi `"Không đăng nhập được"` của app etest **KHÔNG** tính là vào được.
+- Nếu bị chặn → phân loại theo bảng **Kết luận khi thăm dò link** (mục `## LINK PHẢI BỊ CHẶN` của bản chính, áp dụng y nguyên cho bản legacy): 403/404 = PASS sạch; kiểu khác = PASS nhưng phải ghi rõ `blockKind` + `message` nêu đúng mã HTTP thật / URL cuối / text lỗi.
+- **Luôn ghi `httpStatus` + URL cuối của cả 3 URL, kể cả khi PASS**, vào `probes` của step.
+
+> Bản này chỉ dùng cho theme **Mầm non**. TH/THCS/THPT **VẪN PHẢI CÓ** 2 module trên → dùng `PROMPT-etp-smoke.md`, đừng chạy bản này.
 
 ## RESULT FILE
 
@@ -443,7 +568,7 @@ Schema:
 ```json
 {
   "baseUrl": "",
-  "etestUrl": "",
+  "etestHost": "",
   "username": "",
   "startedAt": "",
   "finishedAt": "",
@@ -458,11 +583,17 @@ Schema:
       "status": "PASS|FAIL|SKIPPED",
       "durationMs": 0,
       "url": "",
-      "message": ""
+      "message": "",
+      "forbiddenMenuItemsFound": [],
+      "probes": [
+        { "url": "", "httpStatus": 0, "finalUrl": "", "accessible": false, "signals": {} }
+      ]
     }
   ]
 }
 ```
+
+(Hai field `forbiddenMenuItemsFound`/`probes` chỉ xuất hiện ở step `09_mn_negative_check`.)
 
 - Step chưa chạy sau fail = `SKIPPED`.
 - Cuối cùng in bảng tóm tắt tất cả BASE_URL: host | PASS/FAIL | failedStep | result file path.
@@ -483,3 +614,4 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 2. Copy khối prompt trong fence `text` ở trên.
 3. Sửa `BASE_URLS`, `USERNAME`, `PASSWORD`.
 4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy, ghi `results/`, đóng browser.
+5. ⚠️ Chỉ chạy trên tenant **Mầm non**. Step 09 là check **phủ định** (2 module phải KHÔNG có) — chạy nó trên tenant TH/THCS/THPT sẽ FAIL sai hàng loạt, vì ở các cấp đó 2 module này là bắt buộc phải có. Cấp khác dùng `PROMPT-etp-smoke.md`.

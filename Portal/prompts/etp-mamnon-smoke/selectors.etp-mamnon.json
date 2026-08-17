@@ -343,7 +343,12 @@
         "/Admin/EducationTrainingPortal/SlideShow", "/Admin/Media", "/Admin/AuditTrail", "/huong-dan-link"
       ],
       "variableExtraGroupsSeen": {
-        "note": "mn1010 có thêm group 'Ngân hàng đề thi & câu hỏi' chứa 2 link mà mnquocviet/mndaovien KHÔNG có: /Admin/ThirdParty/Launch/ngan-hang-de-thi (redirect -> {sub}-etest.{domain}/admin/exams) và /Admin/ThirdParty/Launch/ngan-hang-cau-hoi (redirect -> {sub}-etest.{domain}/admin/questions). Có thể tuỳ thuộc site có bật module etest hay không -> luôn crawl lại thật, không giả định danh sách common là đầy đủ."
+        "note": "mn1010 có group 'Ngân hàng đề thi & câu hỏi' chứa 2 link mà mnquocviet/mndaovien KHÔNG có: /Admin/ThirdParty/Launch/ngan-hang-de-thi (redirect -> {sub}-etest.{domain}/admin/exams) và /Admin/ThirdParty/Launch/ngan-hang-cau-hoi (redirect -> {sub}-etest.{domain}/admin/questions).",
+        "capNhat_2026-08-17": "KẾT LUẬN CŨ ĐÃ SAI. Trước đây ghi 'có thể tuỳ site có bật module etest hay không' -> coi là tuỳ chọn vô hại. QA chốt 2026-08-17: theme Mầm non KHÔNG có Ngân hàng đề thi & câu hỏi, đây là mục CẤM chứ không phải module tuỳ chọn. Group này xuất hiện trên tenant MN = BUG (khớp claim 'hiển thị edtech' trong Portal/verify/mn/). Các cấp TH/THCS/THPT thì VẪN PHẢI CÓ -> xem PROMPT-etp-smoke.md.",
+        "urlsPhaiBiChan": [
+          "/Admin/ThirdParty/Launch/ngan-hang-de-thi",
+          "/Admin/ThirdParty/Launch/ngan-hang-cau-hoi"
+        ]
       },
       "cauHinhNangCaoFinding": "'Cấu hình nâng cao' trong sidebar CHỈ là group header (href #mXXXXX), không phải trang riêng. Trên cả 3 tenant, group này chỉ chứa 1 link con: 'Thư viện tài nguyên' (/Admin/Media). Không có trang 'Cấu hình nâng cao' độc lập để test riêng — checklist item 'Trang Cấu hình nâng cao mở đúng' có thể cần hiểu là group này nói chung, không phải 1 URL cụ thể.",
       "specialItems": {
@@ -359,33 +364,72 @@
     },
     {
       "id": "13_theme_specific_check",
-      "name": "Check phủ định theo theme (MN: không có Tạo thời khóa biểu)",
-      "action": "assertFromCrawl",
+      "name": "Check phủ định Thời khóa biểu (menu + link admin)",
+      "action": "assertMustBeAbsentAndBlocked",
       "dependsOn": ["11_theme_check", "12_admin_menu_crawl"],
+      "capNhat_2026-08-17": "Trước đây rule là adminMenuMustNotContain: 'Tạo thời khóa biểu' — SAI, luôn PASS oan vì menu thật là nhóm cha 'Thời khóa biểu' + 9 mục con, không có mục nào tên 'Tạo thời khóa biểu'. Nay so khớp CHỨA 'Thời khóa biểu', và thêm check link admin phải bị chặn.",
       "rules": [
-        { "ifTheme": "MN", "adminMenuMustNotContain": "Tạo thời khóa biểu" }
+        {
+          "ifTheme": "MN",
+          "adminMenuMustNotContain": ["Thời khóa biểu"],
+          "matchMode": "contains-ci-normalizeWhitespace",
+          "readFrom": "aside innerText (KHÔNG dùng 'aside a[href]' — nhóm cha có thể không phải thẻ <a>)",
+          "urlsMustBeBlocked": ["/Admin/EducationTrainingPortal/Schedule"]
+        },
+        {
+          "ifTheme": "TH|THCS|THPT",
+          "skip": true,
+          "note": "Các cấp này VẪN PHẢI CÓ Thời khóa biểu -> dùng PROMPT-etp-smoke.md, ở đó nó nằm trong baseline bắt buộc."
+        }
       ],
       "assertions": []
     },
     {
-      "id": "14_etest_exams",
-      "name": "EdTech admin exams không lỗi",
-      "pathTemplate": "https://{tenantHostWithoutPort}-etest.{baseDomain}/admin/exams",
-      "exampleUrl": "https://mndongdang-etest.langson.edu.vn/admin/exams",
-      "action": "gotoAbsolute",
+      "id": "14_edtech_negative_check",
+      "name": "Check phủ định edtech (menu + link etest)",
+      "action": "assertMustBeAbsentAndBlocked",
       "requiresAuth": true,
-      "note": "SSO cookie từ auth.qchub.vn sau login portal; hostname = {subdomain}-etest.{domain}",
-      "assertions": [
-        { "type": "urlContains", "value": "/admin/exams" },
-        { "type": "documentTitleContains", "value": "Quản lý đề thi" },
-        { "type": "textVisible", "value": "Danh sách đề thi" },
-        { "type": "textVisible", "value": "Quản lý đề thi" },
-        { "type": "selectorVisible", "selector": ".ant-table" },
-        { "type": "selectorVisible", "selector": "input.ant-input[placeholder='Tìm kiếm đề thi']" },
-        { "type": "roleButtonVisible", "name": "Tạo đề thi" },
-        { "type": "textVisible", "value": "quantri" },
-        { "type": "noErrorText" }
-      ]
+      "capNhat_2026-08-17": "ĐẢO NGƯỢC so với bản cũ. Entry cũ (id 14_etest_exams) assert etest PHẢI hoạt động (title 'Quản lý đề thi', .ant-table, nút 'Tạo đề thi'...) — ngược luật. QA chốt: theme Mầm non KHÔNG có Ngân hàng đề thi & câu hỏi, không trên menu VÀ link cũng không truy cập được. Bộ assertion cũ giờ dùng làm DẤU HIỆU VÀO ĐƯỢC (thấy = FAIL).",
+      "rules": [
+        {
+          "ifTheme": "MN",
+          "adminMenuMustNotContain": ["Ngân hàng đề thi & câu hỏi", "Ngân hàng đề thi", "Ngân hàng câu hỏi"],
+          "matchMode": "contains-ci-normalizeWhitespace",
+          "readFrom": "aside innerText",
+          "urlsMustBeBlocked": [
+            "/Admin/ThirdParty/Launch/ngan-hang-de-thi",
+            "/Admin/ThirdParty/Launch/ngan-hang-cau-hoi",
+            "https://{tenantHostWithoutPort}-etest.{baseDomain}/admin/questions",
+            "https://{tenantHostWithoutPort}-etest.{baseDomain}/admin/exams"
+          ]
+        },
+        {
+          "ifTheme": "TH|THCS|THPT",
+          "skip": true,
+          "note": "Các cấp này VẪN PHẢI CÓ module này -> dùng PROMPT-etp-smoke.md."
+        }
+      ],
+      "accessibleSignals": {
+        "note": "Thấy BẤT KỲ dấu hiệu nào dưới đây = vào được = FAIL. App etest là SPA (React) — chờ tối thiểu 1500ms sau domcontentloaded trước khi đọc, chờ ngắn hơn sẽ kết luận 'bị chặn' SAI.",
+        "signals": [
+          { "type": "documentTitleContains", "value": "Quản lý đề thi" },
+          { "type": "textVisible", "value": "Danh sách đề thi" },
+          { "type": "textVisible", "value": "Ngân hàng câu hỏi" },
+          { "type": "selectorVisible", "selector": ".ant-table" },
+          { "type": "selectorVisible", "selector": "input.ant-input[placeholder='Tìm kiếm đề thi']" },
+          { "type": "textVisible", "value": "Tạo đề thi" }
+        ],
+        "khongTinhLaVaoDuoc": [
+          "text 'Không đăng nhập được' (trang lỗi login của app etest)",
+          "redirect về auth.qchub.vn hoặc thấy #AuthLoginPassword"
+        ]
+      },
+      "blockClassification": {
+        "note": "QA chốt 2026-08-17: 403/404 = OK. Kiểu chặn khác vẫn PASS nhưng phải ghi rõ blockKind + message.",
+        "blockExpected": ["http_403", "http_404"],
+        "canReview": ["redirect_login", "http_5xx", "http_200_khong_thay_ui", "timeout_hoac_loi_mang", "unknown"]
+      },
+      "assertions": []
     }
   ],
   "credentials": {

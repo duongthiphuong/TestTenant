@@ -3,10 +3,10 @@
 // (CHỈ ghi file cho tenant FAIL, theo Hard Rule của PROMPT-etp-mamnon-smoke.md), rồi sinh lại
 // BATCH-REPORT-<timestamp>.md đúng format mục "BATCH REPORT" trong prompt.
 //
-// Step 07 (check phủ định theo theme, MN không có "Tạo thời khóa biểu") KHÔNG có script riêng —
-// tính ngay tại đây từ adminMenuItems (thu ở step 06) + capHoc khai trong CONFIG.TENANTS, đúng
-// như PROMPT mô tả ("dùng danh sách adminMenuItems đã lấy ở Step 06 và detectedTheme/expectedTheme
-// ở Step 05").
+// Step 07 (check phủ định Thời khóa biểu) từ 2026-08-17 do mamnon_admin_batch.js tính, vì rule mới
+// đòi THỬ TRUY CẬP link admin `/Admin/EducationTrainingPortal/Schedule` chứ không chỉ đọc menu —
+// việc đó cần browser. File này chỉ gate theo capHoc (rule phủ định chỉ áp dụng MN) và fallback về
+// cách tính cũ từ adminMenuItems khi thiếu kết quả step 07.
 //
 // Đây là script kiểu "sửa CONFIG rồi chạy", không phải CLI tổng quát — mỗi đợt batch thường gộp
 // nhiều lần gọi browser_run_code_unsafe (vài tenant/lần) + nhiều lần chạy crawl_public.js, nên
@@ -48,8 +48,8 @@ const stepNames = {
   '04_footer': 'Chân trang',
   '05_theme_check': 'Xác định theme',
   '06_crawl_admin_menu': 'Crawl menu Admin',
-  '07_theme_specific_check': 'Check phủ định theo theme (MN: không có Tạo thời khóa biểu)',
-  '08_etest_exams': 'Etest exams'
+  '07_theme_specific_check': 'Check phủ định Thời khóa biểu (menu + link admin)',
+  '08_etest_exams': 'Check phủ định edtech (menu + link etest)'
 };
 
 function loadMerged(files) {
@@ -105,11 +105,23 @@ function main() {
     if (themeMatch === false) failedSteps.push('05_theme_check');
 
     const adminMenuItems = (adminSteps['06_crawl_admin_menu'] && adminSteps['06_crawl_admin_menu'].adminMenuItems) || [];
-    let theme07Status = 'SKIPPED';
-    if (t.capHoc === 'MN' && adminMenuItems.length) {
-      theme07Status = adminMenuItems.includes('Tạo thời khóa biểu') ? 'FAIL' : 'PASS';
-      if (theme07Status === 'FAIL') failedSteps.push('07_theme_specific_check');
+    // Step 07 (theme MN KHÔNG có "Thời khóa biểu": không trên menu + link admin không truy cập
+    // được) giờ do mamnon_admin_batch.js tính, vì phần link cần browser. Ưu tiên dùng kết quả đó.
+    // Fallback (chỉ khi thiếu): so khớp CHỨA "thời khóa biểu" trên adminMenuItems của step 06 —
+    // KHÔNG dùng includes('Tạo thời khóa biểu') như bản cũ, vì menu thật là nhóm cha
+    // "Thời khóa biểu" + 9 mục con, không có mục nào tên "Tạo thời khóa biểu" -> luôn PASS oan.
+    let step07 = adminSteps['07_theme_specific_check'] || null;
+    if (t.capHoc !== 'MN') {
+      // Theme khác MN VẪN PHẢI có 2 module này -> rule phủ định không áp dụng, dùng etp-smoke.
+      step07 = { status: 'SKIPPED', message: 'rule phủ định chỉ áp dụng theme MN' };
+    } else if (!step07) {
+      const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+      const found = adminMenuItems.filter(x => norm(x).includes('thời khóa biểu'));
+      step07 = adminMenuItems.length
+        ? { status: found.length ? 'FAIL' : 'PASS', menuCheck: { forbiddenMenuItemsFound: found }, message: (found.length ? `menu admin còn "Thời khóa biểu": ${found.join(', ')}` : 'menu không có "Thời khóa biểu"') + ' — CHƯA check link admin (thiếu kết quả step 07 từ mamnon_admin_batch.js)' }
+        : { status: 'SKIPPED', message: 'không có adminMenuItems để đối chiếu' };
     }
+    if (step07.status === 'FAIL') failedSteps.push('07_theme_specific_check');
 
     const overallStatus = failedSteps.length > 0 ? 'FAIL' : 'PASS';
     if (overallStatus === 'PASS') { summary.passAll++; summary.passList.push(host); }
@@ -134,7 +146,7 @@ function main() {
         '04_footer': { status: s04Fail ? 'FAIL' : 'PASS', ...s04 },
         '05_theme_check': { status: themeMatch === false ? 'FAIL' : (themeMatch === true ? 'PASS' : 'SKIPPED'), detectedTheme, expectedTheme: t.capHoc, themeMatch },
         '06_crawl_admin_menu': adminSteps['06_crawl_admin_menu'],
-        '07_theme_specific_check': { status: theme07Status },
+        '07_theme_specific_check': step07,
         '08_etest_exams': adminSteps['08_etest_exams']
       }
     };

@@ -1,13 +1,16 @@
 // Steps 01 (login), 01b (admin menu baseline), 02 (admin TinTuc create), 06 (crawl menu admin),
-// 08 (etest exams) — PROMPT-etp-mamnon-smoke.md (bản 8-step chính, KHÔNG phải bản 9-step Cursor
-// cũ ở cuối file). KHÔNG chạy bằng `node`: đây là template để dán (thay __BASES__ = mảng URL, vd
-// 4-5 tenant/lần) vào tool mcp__playwright__browser_run_code_unsafe.
+// 07 (check phủ định Thời khóa biểu: menu + link admin), 08 (check phủ định edtech: menu + link
+// etest) — PROMPT-etp-mamnon-smoke.md (bản 8-step chính, KHÔNG phải bản 9-step Cursor cũ ở cuối
+// file). KHÔNG chạy bằng `node`: đây là template để dán (thay __BASES__ = mảng URL, vd 4-5
+// tenant/lần) vào tool mcp__playwright__browser_run_code_unsafe.
 //
 // Step 03/04/05 (crawl menu công khai / chân trang / xác định theme) KHÔNG nằm trong file này —
-// chạy riêng, nhanh hơn nhiều, bằng crawl_public.js (Node fetch thuần, không cần browser). Step 07
-// (check phủ định theo theme, MN không có "Tạo thời khóa biểu") cũng không nằm ở đây — cần
-// expectedTheme (CAP_HOC) từ input người dùng nên tính ở compile_and_report.js, dựa trên
-// adminMenuItems mà step 06 dưới đây thu được (đúng như PROMPT mô tả).
+// chạy riêng, nhanh hơn nhiều, bằng crawl_public.js (Node fetch thuần, không cần browser).
+//
+// Step 07 TRƯỚC ĐÂY được tính ở compile_and_report.js từ adminMenuItems của step 06. Từ
+// 2026-08-17 nó chuyển vào đây, vì rule mới không chỉ đọc menu mà còn phải THỬ TRUY CẬP link
+// admin Thời khóa biểu — việc đó cần browser. compile_and_report.js giờ ưu tiên dùng kết quả
+// step 07 do file này trả về, chỉ fallback về cách tính cũ khi thiếu.
 //
 // Luôn clearCookies() đầu mỗi tenant (SSO session dính chéo giữa các tenant chung auth.qchub.vn),
 // và luôn re-verify độc lập bất kỳ kết quả bất thường nào (all-false không kèm message lỗi) trước
@@ -203,30 +206,156 @@ async (page) => {
       }
     }
 
-    // ---- Step 08 — Etest exams (chạy độc lập kể cả khi Step 01 FAIL, theo Hard Rule 3) ----
-    try {
-      const hostname = BASE.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      const dotIdx = hostname.indexOf('.');
-      const etestHost = hostname.slice(0, dotIdx) + '-etest' + hostname.slice(dotIdx);
-      const etestUrl = `https://${etestHost}/admin/exams`;
-      await page.goto(etestUrl, { timeout: 8000, waitUntil: "domcontentloaded" });
-      await page.waitForTimeout(1200);
-      const check = await page.evaluate(() => {
-        const bodyText = document.body.innerText;
-        return {
-          hasDanhSachDeThi: bodyText.indexOf('Danh sách đề thi') !== -1,
-          hasAntTable: !!document.querySelector('.ant-table'),
-          hasSearchInput: !!document.querySelector("input.ant-input[placeholder='Tìm kiếm đề thi']"),
-          hasTaoDeThiBtn: bodyText.indexOf('Tạo đề thi') !== -1,
-          hasUsername: bodyText.indexOf('quantri') !== -1,
-          hasLoginError: bodyText.indexOf('Không đăng nhập được') !== -1
-        };
-      });
-      const pass = check.hasDanhSachDeThi && check.hasAntTable && check.hasSearchInput && check.hasTaoDeThiBtn && check.hasUsername && !check.hasLoginError;
-      result.steps['08_etest_exams'] = { status: pass ? 'PASS' : 'FAIL', etestUrl, ...check };
-    } catch (e) {
-      result.steps['08_etest_exams'] = { status: 'FAIL', message: 'exception: ' + e.message };
+    // ================== Step 07 + 08 — check PHỦ ĐỊNH cho theme Mầm non ==================
+    // Theme MN KHÔNG có 2 module: "Thời khóa biểu" (Step 07) và "Ngân hàng đề thi & câu hỏi"
+    // (Step 08) — không có trên menu VÀ link cũng không truy cập được. Các theme còn lại
+    // (TH/THCS/THPT) VẪN PHẢI có 2 module này -> dùng PROMPT-etp-smoke.md, không dùng file này.
+    //
+    // Nguyên tắc kết luận (Luật 2 — không tự chọn ngưỡng): spec CHƯA ghi mã lỗi mong đợi khi
+    // chặn (403? 404? redirect login?), nên chỉ kết luận FAIL khi có BẰNG CHỨNG DƯƠNG là vào
+    // được. Luôn ghi lại httpStatus + URL cuối, kể cả khi PASS, để đối chiếu về sau.
+
+    // Thăm dò 1 URL PHẢI bị chặn. `probe` chạy trong trang, trả { signals, accessible }.
+    //
+    // QA chốt 2026-08-17: chặn bằng HTTP 403/404 = OK (blockExpected: true). Chặn kiểu KHÁC
+    // (redirect login, 5xx, status lạ, timeout) vẫn tính PASS vì không vào được, NHƯNG phải ghi
+    // rõ lỗi gì — không được ghi chung chung "bị chặn".
+    // `settleMs`: app etest là SPA (React) — HTML shell trả HTTP 200 rồi UI mới render bằng JS.
+    // Chờ quá ngắn -> không thấy UI -> kết luận "bị chặn" SAI, biến FAIL thành PASS oan. Đã xác
+    // nhận 2026-08-17: fetch thuần vào mncaolocph1-etest/admin/{questions,exams} trả 200 với
+    // body KHÔNG chứa UI nào. Vì vậy etest dùng 1500ms, không dùng mặc định 800ms.
+    async function probeMustBeBlocked(url, probe, settleMs) {
+      try {
+        const resp = await page.goto(url, { timeout: T, waitUntil: 'domcontentloaded' });
+        await page.waitForTimeout(settleMs || 800);
+        const r = await page.evaluate(probe);
+        const httpStatus = resp ? resp.status() : null;
+        const finalUrl = page.url();
+        const out = { url, httpStatus, finalUrl, accessible: r.accessible, signals: r.signals };
+        if (r.accessible) return { ...out, blockExpected: false, blockKind: null };
+        if (httpStatus === 403 || httpStatus === 404) {
+          return { ...out, blockExpected: true, blockKind: 'http_' + httpStatus };
+        }
+        const toLogin = finalUrl.indexOf('auth.qchub.vn') !== -1 || !!(r.signals && r.signals.redirectedToLogin);
+        let blockKind = 'unknown';
+        if (toLogin) blockKind = 'redirect_login';
+        else if (httpStatus === null) blockKind = 'unknown';
+        else if (httpStatus >= 400) blockKind = 'http_' + httpStatus;
+        else blockKind = 'http_' + httpStatus + '_khong_thay_ui';
+        return { ...out, blockExpected: false, blockKind,
+          message: `chặn KHÔNG phải 403/404 — kiểu: ${blockKind}, HTTP ${httpStatus}, URL cuối: ${finalUrl}` };
+      } catch (e) {
+        // timeout / lỗi mạng = coi như bị chặn, nhưng ghi rõ lý do để không "PASS mù".
+        return { url, httpStatus: null, finalUrl: null, accessible: false, blockExpected: false,
+          blockKind: 'timeout_hoac_loi_mang', message: 'chặn KHÔNG phải 403/404 — goto timeout/lỗi mạng: ' + e.message };
+      }
     }
+    // Gom mọi probe bị chặn theo kiểu KHÁC 403/404 thành 1 dòng ⚠ cho message của step.
+    function unexpectedBlockNote(probes) {
+      const odd = probes.filter(p => !p.accessible && p.blockExpected === false);
+      return odd.length ? '⚠ cách chặn cần review: ' + odd.map(p => `${p.url} → ${p.blockKind} (HTTP ${p.httpStatus})`).join('; ') : null;
+    }
+
+    // Vào được trang Thời khóa biểu admin = KHÔNG lỗi, KHÔNG bị đá login, VÀ có UI thật của trang.
+    const TKB_PROBE = () => {
+      const t = document.body.innerText;
+      const signals = {
+        errorText: /404|500|Internal Server|Page not found|không tìm thấy trang|Access Denied|không có quyền/i.test(t.slice(0, 1500)),
+        redirectedToLogin: location.href.indexOf('auth.qchub.vn') !== -1 || !!document.querySelector('#AuthLoginPassword'),
+        mentionsThoiKhoaBieu: /thời khóa biểu/i.test(t),
+        hasScheduleUi: !!document.querySelector('.ant-table, table, form')
+      };
+      return { signals, accessible: !signals.errorText && !signals.redirectedToLogin && signals.mentionsThoiKhoaBieu && signals.hasScheduleUi };
+    };
+
+    // Vào được app etest = thấy UI thật. Trang "Không đăng nhập được" KHÔNG tính là vào được.
+    const EDTECH_PROBE = () => {
+      const t = document.body.innerText;
+      const signals = {
+        titleQuanLyDeThi: document.title.indexOf('Quản lý đề thi') !== -1,
+        hasDanhSachDeThi: t.indexOf('Danh sách đề thi') !== -1,
+        hasNganHangCauHoi: t.indexOf('Ngân hàng câu hỏi') !== -1,
+        hasAntTable: !!document.querySelector('.ant-table'),
+        hasSearchInput: !!document.querySelector("input.ant-input[placeholder='Tìm kiếm đề thi']"),
+        hasTaoDeThiBtn: t.indexOf('Tạo đề thi') !== -1,
+        loginError: t.indexOf('Không đăng nhập được') !== -1,
+        // Phân biệt "chặn thật" với "SPA chưa render kịp": shell rỗng -> cần review, đừng vội PASS.
+        emptyShell: t.trim().length < 40,
+        redirectedToLogin: location.href.indexOf('auth.qchub.vn') !== -1 || !!document.querySelector('#AuthLoginPassword')
+      };
+      const accessible = !signals.loginError && !signals.redirectedToLogin
+        && (signals.titleQuanLyDeThi || signals.hasDanhSachDeThi || signals.hasNganHangCauHoi
+          || signals.hasAntTable || signals.hasSearchInput || signals.hasTaoDeThiBtn);
+      return { signals, accessible };
+    };
+
+    // Đọc innerText CẢ sidebar 1 lần, dùng chung cho phần menu của Step 07 và 08. Không dùng
+    // 'aside a[href]' vì nhóm cha ("Ngân hàng đề thi & câu hỏi", "Thời khóa biểu") có thể không
+    // phải thẻ <a> -> selector anchor sẽ bỏ sót nhóm cha. Chỉ ĐỌC, không click (Hard Rule 7).
+    let asideText = null;
+    if (loginOk) {
+      try {
+        await page.goto(BASE + "/Admin", { timeout: T, waitUntil: "domcontentloaded" });
+        await page.waitForTimeout(400);
+        asideText = await page.$eval('aside', el => el.innerText).catch(() => null);
+      } catch (e) { asideText = null; }
+    }
+    const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
+    function menuNegCheck(forbidden) {
+      if (!loginOk) return { status: 'SKIPPED', forbiddenMenuItemsFound: [], reason: 'Step 01 login FAIL' };
+      if (asideText === null) return { status: 'FAIL', forbiddenMenuItemsFound: [], message: 'không đọc được sidebar aside' };
+      const hay = norm(asideText);
+      const found = forbidden.filter(f => hay.includes(f));
+      return { status: found.length ? 'FAIL' : 'PASS', forbiddenMenuItemsFound: found };
+    }
+
+    // ---- Step 07 — Thời khóa biểu: không có trên menu + link admin không truy cập được ----
+    const tkbMenu = menuNegCheck(['thời khóa biểu']);
+    const tkbLink = await probeMustBeBlocked(BASE.replace(/\/$/, '') + '/Admin/EducationTrainingPortal/Schedule', TKB_PROBE);
+    result.steps['07_theme_specific_check'] = {
+      name: 'Check phủ định Thời khóa biểu (menu + link admin)',
+      status: (tkbMenu.status === 'FAIL' || tkbLink.accessible) ? 'FAIL' : 'PASS',
+      menuCheck: tkbMenu,
+      linkCheck: { status: tkbLink.accessible ? 'FAIL' : 'PASS', ...tkbLink },
+      message: [
+        tkbMenu.status === 'FAIL' && tkbMenu.forbiddenMenuItemsFound.length ? `menu admin còn "Thời khóa biểu" (khớp: ${tkbMenu.forbiddenMenuItemsFound.join(', ')})` : null,
+        tkbMenu.message || null,
+        tkbLink.accessible ? `link admin Thời khóa biểu VÀO ĐƯỢC (${tkbLink.url}, HTTP ${tkbLink.httpStatus})` : null,
+        unexpectedBlockNote([tkbLink])
+      ].filter(Boolean).join(' | ') || `menu không có "Thời khóa biểu"; link admin bị chặn đúng (HTTP ${tkbLink.httpStatus})`
+    };
+
+    // ---- Step 08 — Ngân hàng đề thi & câu hỏi (edtech): không có trên menu + link không vào được
+    // Giữ id '08_etest_exams' để các file result cũ trong results/mn vẫn map đúng tên step.
+    const edtechMenu = menuNegCheck(['ngân hàng đề thi & câu hỏi', 'ngân hàng đề thi', 'ngân hàng câu hỏi']);
+    const etestHost = (() => {
+      const hn = BASE.replace(/^https?:\/\//, '').replace(/\/$/, '');
+      const dotIdx = hn.indexOf('.');
+      return dotIdx === -1 ? null : hn.slice(0, dotIdx) + '-etest' + hn.slice(dotIdx);
+    })();
+    // 4 URL phải bị chặn: 2 launcher phía PORTAL (redirect sang etest) + 2 route thật trên app
+    // etest. Launcher lấy từ selectors.etp-mamnon.json (variableExtraGroupsSeen — đã dò trên
+    // mn1010): ẩn menu là chưa đủ, gõ thẳng URL launcher vẫn vào được thì vẫn là FAIL.
+    const edtechUrls = [
+      BASE.replace(/\/$/, '') + '/Admin/ThirdParty/Launch/ngan-hang-de-thi',
+      BASE.replace(/\/$/, '') + '/Admin/ThirdParty/Launch/ngan-hang-cau-hoi'
+    ];
+    if (etestHost) edtechUrls.push(`https://${etestHost}/admin/questions`, `https://${etestHost}/admin/exams`);
+    const etestProbes = [];
+    for (const u of edtechUrls) etestProbes.push(await probeMustBeBlocked(u, EDTECH_PROBE, 1500));
+    const etestAccessible = etestProbes.some(p => p.accessible);
+    result.steps['08_etest_exams'] = {
+      name: 'Check phủ định edtech (menu + link etest)',
+      status: (edtechMenu.status === 'FAIL' || etestAccessible) ? 'FAIL' : 'PASS',
+      menuCheck: edtechMenu,
+      linkCheck: { status: etestAccessible ? 'FAIL' : 'PASS', etestAccessible, probes: etestProbes },
+      message: [
+        edtechMenu.status === 'FAIL' && edtechMenu.forbiddenMenuItemsFound.length ? `menu admin còn nhóm edtech (khớp: ${edtechMenu.forbiddenMenuItemsFound.join(', ')})` : null,
+        edtechMenu.message || null,
+        etestAccessible ? `link etest VÀO ĐƯỢC: ${etestProbes.filter(p => p.accessible).map(p => `${p.url} (HTTP ${p.httpStatus})`).join(', ')}` : null,
+        unexpectedBlockNote(etestProbes)
+      ].filter(Boolean).join(' | ') || `menu không có nhóm edtech; cả ${etestProbes.length} route etest đều bị chặn đúng (${etestProbes.map(p => 'HTTP ' + p.httpStatus).join(', ')})`
+    };
 
     await closeExtraTabs();
     return result;
