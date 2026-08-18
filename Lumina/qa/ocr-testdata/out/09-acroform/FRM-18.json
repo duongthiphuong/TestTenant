@@ -1,0 +1,26 @@
+{
+  "id": "FRM-18",
+  "file": "FRM-18.pdf",
+  "category": "FRM",
+  "bytes": 23088,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "DANH SÁCH HỌC SINH"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Kiểm thử AcroForm"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT BẮC SƠN\nHữu Lũng, ngày 17 tháng 04 năm 2025\nDANH SÁCH HỌC SINH\nLớp 12C3 — Năm học 2025-2026\nDanh sách lớp 12C3\nSTT Họ và tên Ngày sinh Giới tính Dân tộc Nơi ở hiện tại Ghi chú\n1 Lý Thị Kim Oanh 22/12/2013 Nam Dao Thôn Nà Rào \n2 Ngô Thị Bích Liễu 27/04/2012 Nam Mông Thôn Nà Sầm Hộ nghèo\n3 Hoàng Thị Nữ 01/07/2013 Nam Kinh Thôn Nà Rào \n4 Phùng Văn Ổn 10/11/2012 Nữ Kinh Thôn Pò Đứa \n5 Nguyễn Thị Tường Vi 16/02/2014 Nữ Tày Thôn Nà Rào \n6 Đỗ Minh Khôi 10/06/2013 Nữ Nùng Thôn Khòn Sli \n7 Vũ Thị Ngọc Ánh 26/03/2014 Nữ Tày Thôn Bó Củng Hộ nghèo\n8 Đinh Công Tráng 01/06/2011 Nam Tày Thôn Pò Đứa Khuyết tật\n9 Trần Đức Hữu 04/05/2012 Nữ Sán Chay Thôn Pò Đứa \n10 Hoàng Văn Cường 01/05/2013 Nữ Dao Thôn Bó Củng \n11 Bế Văn Cường 16/01/2011 Nữ Nùng Thôn Pò Đứa Con thương binh\n12 Cao Thị Ửu 08/08/2012 Nam Dao Thôn Nà Rào \nGhi chú: Số hiệu: QĐ-UBND/2026-rn/m (chú ý cặp rn và m)\nGIÁO VIÊN CHỦ NHIỆM\nHoàng Thị Nữ"
+  }
+}

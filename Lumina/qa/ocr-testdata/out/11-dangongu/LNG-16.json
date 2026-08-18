@@ -1,0 +1,11 @@
+{
+  "id": "LNG-16",
+  "file": "LNG-16.pdf",
+  "category": "LNG",
+  "language": "Русский",
+  "bytes": 45541,
+  "groundTruth": {
+    "plainText": "Это тестовый документ для извлечения текста. Дата: 13 августа 2026 года.\nLNG-16",
+    "charCount": 72
+  }
+}

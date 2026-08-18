@@ -1,0 +1,18 @@
+{
+  "id": "XLS-11",
+  "file": "XLS-11.xlsx",
+  "category": "XLS",
+  "seed": 4230,
+  "sheetCount": 2,
+  "bytes": 7516,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table"
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula"
+    }
+  ]
+}

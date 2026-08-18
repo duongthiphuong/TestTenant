@@ -1,0 +1,135 @@
+{
+  "baseUrl": "https://mndonggiap.langson.edu.vn/",
+  "etestUrl": "https://mndonggiap-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T08:56:43.101Z",
+  "finishedAt": "2026-08-17T09:28:08.017Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('button.auth-btn-primary[type=\\'submit\\']')\n    - locator resolved to <button type=\"submit\" name=\"Action\" value=\"Login\" class=\"auth-btn-primary\">Đăng nhập</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n    - click action done\n    - waiting for scheduled navigations to finish\n    - navigated to \"https://auth.qchub.vn/mn_donggiap/connect/authorize?client_id=portal-client-mn_donggiap&redirect_uri=https%3A%2F%2Fmndonggiap.langson.edu.vn%2Fsignin-oidc&response_type=code%20id_token&scope=openid%20profile%20address%20auth_server_api%20email%20phone%20roles&response_mode=form_post&nonce=639225556775106169.OGMyZWU0MTYtMDllZi00OTJhLWIzYjItMGQ3MDY2MTA1OTc1ZWFjNTZjZDktYzI4OS00M2ViLWE2NzEtODg3MDJhMjAyNjc2&state=CfDJ8Ez2WxbQtVFJjUSK-YWQwWMRQLLHnqIs9pcDA2wNs9RzbS-Yc_ahdr9M4Kxr-1z8CVxsp2KfMpbxvgyCTZQFEu9Qne-F9khcn2rUC923QGOPnm87e9YnpW5_Rwr05kAcdxnMItiaDeHI0c0D0AFLb0tvxOIEi6vCh5DciaMjx41S7jIL-tpovTHzPPTRxZLR-sKQdRPk7ayMMPgnImcHtNTSHNXq0aQXrCF85QcSJtxf7YAXTX1UK4u8yN1a7Xyb6n4z8eZkESeDfAn96iiVWmzWN64XRg2UKo8XquH-KoPEnzSvLioT6unn2Mh3TEdB7F4qmEZf51hVddnqfziqvOQSuhfxN8-ZYHarn3JlruHpnYlM9HQsjMhdzr6EnU-tS6dwrzN3a8PeeoozdUoXRrX88gTj9B-zd1E9Qab7jsHwhxoWWHA-V8vjPtCSc6f4Nw&x-client-SKU=ID_NET8_0&x-client-ver=8.12.0.0\"\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mndonggiap.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 11,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mndonggiap.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mndonggiap.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "SKIPPED",
+      "message": "Theme MN không hiển thị etest (Ngân hàng câu hỏi) trên menu — không goto ETEST_URL"
+    }
+  },
+  "_fname": "mndonggiap.langson.edu.vn-20260817-162808.json"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "LNG-15",
+  "file": "LNG-15.pdf",
+  "category": "LNG",
+  "language": "Français",
+  "bytes": 42866,
+  "groundTruth": {
+    "plainText": "Ceci est un document de test d'extraction. Date : le 13 août 2026.\nLNG-15",
+    "charCount": 66
+  }
+}

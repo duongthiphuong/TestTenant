@@ -1,0 +1,42 @@
+{
+  "idCase": "ING-009",
+  "module": "ING",
+  "priority": "P1",
+  "title": "PDF chỉ chứa ảnh, không có lớp text (dùng JPG scan theo DATA MAPPING)",
+  "status": "PASS",
+  "blockedReason": "",
+  "username": "user_A",
+  "testData": "01-anh/IMG-01.jpg",
+  "expected": "Hệ thống tự động kích hoạt OCR và vẫn tra cứu được, hoặc chuyển 'Lỗi' rõ ràng nếu không hỗ trợ — không được báo 'Sẵn sàng' với 0 nội dung.",
+  "actual": "Upload OK, đạt Sẵn sàng sau 10201ms. Tiến trình quan sát được (không đứng im vô hạn). waited=10201ms status=1 progress=1 msg=\n09:50:46 Task has been received.\n09:50:47 Page(1~100000001): [MinerU] Received binary PDF -> /tmp/mineru_bin_pdf_s4m4ooi8/IMG-01(1).pdf\n09:50:47 Page(1~1000000. Lưu ý: CER/WER định lượng cần bước lấy extracted text (verify.js) — sẽ bổ sung nếu API trả nội dung.",
+  "stepsRun": [
+    {
+      "step": "1) Tải lên file ảnh",
+      "result": "PASS",
+      "note": "HTTP 200; docId=c7d43ff696c111f1a7b305d5fb5da042"
+    },
+    {
+      "step": "1b) Kích hoạt phân tích/OCR",
+      "result": "PASS",
+      "note": "[{\"url\":\"https://lumina-qctech.ddns.net/api/v1/documents/ingest\",\"status\":200,\"code\":0,\"message\":\"success\"}]"
+    },
+    {
+      "step": "2) Chờ hệ thống OCR xử lý",
+      "result": "PASS",
+      "note": "waited=10201ms status=1 progress=1 msg=\n09:50:46 Task has been received.\n09:50:47 Page(1~100000001): [MinerU] Received binary PDF -> /tmp/mineru_bin_pdf_s4m4ooi8/IMG-01(1).pdf\n09:50:47 Page(1~1000000"
+    },
+    {
+      "step": "3) Kiểm tra văn bản đã nhận diện",
+      "result": "PASS",
+      "note": "Có tín hiệu nội dung trên document metadata"
+    }
+  ],
+  "evidence": [
+    "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\evidence-ocr-img\\20260813-095022__ING-009__after-upload.png",
+    "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\evidence-ocr-img\\20260813-095022__ING-009__ready.png"
+  ],
+  "sourceFile": "01-anh/IMG-01.jpg",
+  "datasetId": "bf179b2496c111f1a7b305d5fb5da042",
+  "startedAt": "2026-08-13T02:50:42.990Z",
+  "finishedAt": "2026-08-13T02:50:55.389Z"
+}

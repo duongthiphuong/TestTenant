@@ -5,9 +5,8 @@
 //
 // Step 03/04/05 (crawl menu công khai / chân trang / xác định theme) KHÔNG nằm trong file này —
 // chạy riêng, nhanh hơn nhiều, bằng crawl_public.js (Node fetch thuần, không cần browser). Step 07
-// (check phủ định theo theme, MN không có "Tạo thời khóa biểu") cũng không nằm ở đây — cần
-// expectedTheme (CAP_HOC) từ input người dùng nên tính ở compile_and_report.js, dựa trên
-// adminMenuItems mà step 06 dưới đây thu được (đúng như PROMPT mô tả).
+// (MN không có "Tạo thời khóa biểu" và không có menu etest Ngân hàng câu hỏi) tính ở compile.
+// Step 08 etest SKIPPED trên MN — không goto {sub}-etest.
 //
 // Luôn clearCookies() đầu mỗi tenant (SSO session dính chéo giữa các tenant chung auth.qchub.vn),
 // và luôn re-verify độc lập bất kỳ kết quả bất thường nào (all-false không kèm message lỗi) trước
@@ -203,30 +202,11 @@ async (page) => {
       }
     }
 
-    // ---- Step 08 — Etest exams (chạy độc lập kể cả khi Step 01 FAIL, theo Hard Rule 3) ----
-    try {
-      const hostname = BASE.replace(/^https?:\/\//, '').replace(/\/$/, '');
-      const dotIdx = hostname.indexOf('.');
-      const etestHost = hostname.slice(0, dotIdx) + '-etest' + hostname.slice(dotIdx);
-      const etestUrl = `https://${etestHost}/admin/exams`;
-      await page.goto(etestUrl, { timeout: 8000, waitUntil: "domcontentloaded" });
-      await page.waitForTimeout(1200);
-      const check = await page.evaluate(() => {
-        const bodyText = document.body.innerText;
-        return {
-          hasDanhSachDeThi: bodyText.indexOf('Danh sách đề thi') !== -1,
-          hasAntTable: !!document.querySelector('.ant-table'),
-          hasSearchInput: !!document.querySelector("input.ant-input[placeholder='Tìm kiếm đề thi']"),
-          hasTaoDeThiBtn: bodyText.indexOf('Tạo đề thi') !== -1,
-          hasUsername: bodyText.indexOf('quantri') !== -1,
-          hasLoginError: bodyText.indexOf('Không đăng nhập được') !== -1
-        };
-      });
-      const pass = check.hasDanhSachDeThi && check.hasAntTable && check.hasSearchInput && check.hasTaoDeThiBtn && check.hasUsername && !check.hasLoginError;
-      result.steps['08_etest_exams'] = { status: pass ? 'PASS' : 'FAIL', etestUrl, ...check };
-    } catch (e) {
-      result.steps['08_etest_exams'] = { status: 'FAIL', message: 'exception: ' + e.message };
-    }
+    // ---- Step 08 — Etest exams: SKIPPED trên MN (menu không có Ngân hàng câu hỏi) ----
+    result.steps['08_etest_exams'] = {
+      status: 'SKIPPED',
+      message: 'Theme MN không hiển thị etest (Ngân hàng câu hỏi / Ngân hàng đề thi) trên menu admin — không goto ETEST_URL'
+    };
 
     await closeExtraTabs();
     return result;

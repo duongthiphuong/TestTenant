@@ -1,0 +1,42 @@
+{
+  "id": "XLS-20",
+  "file": "XLS-20.xlsx",
+  "category": "XLS",
+  "seed": 4347,
+  "sheetCount": 8,
+  "bytes": 11986,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table"
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula"
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged"
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide"
+    },
+    {
+      "name": "empty_5",
+      "kind": "empty"
+    },
+    {
+      "name": "unicode_6",
+      "kind": "unicode"
+    },
+    {
+      "name": "crossref_7",
+      "kind": "crossref"
+    },
+    {
+      "name": "frozen_8",
+      "kind": "frozen"
+    }
+  ]
+}

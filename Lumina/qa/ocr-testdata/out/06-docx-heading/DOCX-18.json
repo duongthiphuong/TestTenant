@@ -1,0 +1,40 @@
+{
+  "id": "DOCX-18",
+  "file": "DOCX-18.docx",
+  "category": "DOCX",
+  "seed": 3287,
+  "bytes": 9080,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "THÔNG BÁO"
+    },
+    {
+      "level": 2,
+      "text": "1. Thời gian và địa điểm"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "2. Thành phần tham dự"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    },
+    {
+      "level": 2,
+      "text": "3. Tổ chức thực hiện"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 3"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nSố: 313/TB-NT\nVăn Quan, ngày 22 tháng 12 năm 2024\nTHÔNG BÁO\nVề việc tổ chức kỳ thi khảo sát chất lượng học kỳ I\nThực hiện kế hoạch nhiệm vụ năm học 2024-2025, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc tổ chức kỳ thi khảo sát chất lượng học kỳ I như sau:\n1. Thời gian và địa điểm\nThời gian: từ 22/12/2024 đến 27/12/2024\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí La Thị Ưng chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nTỔ TRƯỞNG CHUYÊN MÔN\nNguyễn Thị Tường Vi"
+  }
+}

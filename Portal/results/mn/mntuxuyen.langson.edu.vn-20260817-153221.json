@@ -1,0 +1,182 @@
+{
+  "baseUrl": "https://mntuxuyen.langson.edu.vn/",
+  "etestUrl": "https://mntuxuyen-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T07:49:32.676Z",
+  "finishedAt": "2026-08-17T08:32:21.934Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login",
+    "08_etest_exams"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.goto: net::ERR_ABORTED at https://mntuxuyen.langson.edu.vn/\nCall log:\n  - navigating to \"https://mntuxuyen.langson.edu.vn/\", waiting until \"domcontentloaded\"\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/van-ban/bao-cao-thuong-nien-nam-2024-html-713cc626",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/bai-viet/truong-mam-non-tu-xuyen-voi-hoi-thi-tai-nang-nhi-cap-truong-nam-hoc-2024-2025-html-130f9340",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/bai-viet/tu-xuyen-html-07b8608d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/bai-viet/cac-em-hoc-sinh-khoi-6-chia-se-ve-muc-dich-hoc-tap-html-f98d84ed",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/thu-vien-anh/we-are-family-html-797bbd81",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/media/Gallery/615ffd74a8b0a675bb15df2e_000_thumb_woman-girl-taking-notes_9622edf2a6.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/thu-vien-anh/ngay-khai-giang-html-72e04ceb",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/media/Gallery/615ffd74a8b0a675bb15df2f_000_thumb_education-idea-concept-reading-researching-exam_a520b36f54.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 19,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mntuxuyen.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "FAIL",
+      "etestUrl": "https://mntuxuyen-etest.langson.edu.vn/admin/exams",
+      "hasDanhSachDeThi": false,
+      "hasAntTable": false,
+      "hasSearchInput": false,
+      "hasTaoDeThiBtn": false,
+      "hasUsername": false,
+      "hasLoginError": false
+    }
+  },
+  "_fname": "mntuxuyen.langson.edu.vn-20260817-153221.json"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "LNG-13",
+  "file": "LNG-13.pdf",
+  "category": "LNG",
+  "language": "日本語",
+  "bytes": 57305,
+  "groundTruth": {
+    "plainText": "これは多言語テキスト抽出のテスト文書です。テスト日:2026年8月13日。\nLNG-13",
+    "charCount": 37
+  }
+}

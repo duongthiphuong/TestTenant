@@ -1,0 +1,11 @@
+{
+  "id": "LNG-18",
+  "file": "LNG-18.pdf",
+  "category": "LNG",
+  "language": "ไทย",
+  "bytes": 59634,
+  "groundTruth": {
+    "plainText": "นี่คือเอกสารทดสอบการแยกข้อความ วันที่ทดสอบ: 13 สิงหาคม 2569\nLNG-18",
+    "charCount": 59
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "FRM-19",
+  "file": "FRM-19.pdf",
+  "category": "FRM",
+  "bytes": 24635,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "BẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Kiểm thử AcroForm"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT VĂN QUAN\nVăn Quan, ngày 08 tháng 06 năm 2024\nBẢNG TỔNG HỢP KẾT QUẢ HỌC TẬP\nLớp 8C1 — Học kỳ I, năm học 2024-2025\nBảng điểm lớp 8C1\nSTT Họ và tên Địa lí Âm nhạc Tin học Mĩ thuật Hoá học Công nghệ ĐTB Học lực Hạnh kiểm\n1 Nguyễn Thị Phượng 5,9 6,8 5,7 5,9 8,0 5,7 6,3 Khá Tốt\n2 Chu Thị Nữ 4,8 6,9 4,9 5,4 5,6 8,8 6,1 Khá Cần cố gắng\n3 Dương Văn Sửu 5,5 5,1 7,8 6,1 9,2 6,0 6,6 Khá Tốt\n4 Đặng Quốc Tuấn 4,9 7,5 7,3 8,9 7,7 6,3 7,1 Chưa đạt Đạt\n5 Nguyễn Văn Tưởng 8,4 5,7 4,9 7,7 7,0 6,8 6,8 Tốt Khá\n6 Trần Đức Hữu 9,1 4,9 6,3 8,8 5,9 5,1 6,7 Chưa đạt Tốt\n7 Lý Thị Kim Oanh 6,9 5,4 7,7 4,7 7,7 7,5 6,6 Tốt Đạt\n8 Cao Thị Ửu 5,3 5,1 6,4 5,2 6,8 4,3 5,5 Khá Đạt\n9 Lê Văn Ửng 8,0 8,7 9,2 5,1 4,4 9,9 7,5 Khá Đạt\n10 Đinh Công Tráng 9,3 6,9 9,0 9,6 6,5 5,4 7,8 Tốt Tốt\nGhi chú: Điểm trung bình được làm tròn đến một chữ số thập phân, dùng dấu phẩy làm dấu thập phân.\nGIÁO VIÊN CHỦ NHIỆM\nLâm Thị Sửu"
+  }
+}

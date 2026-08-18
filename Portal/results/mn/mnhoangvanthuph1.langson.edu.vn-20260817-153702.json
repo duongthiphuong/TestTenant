@@ -1,0 +1,212 @@
+{
+  "baseUrl": "https://mnhoangvanthuph1.langson.edu.vn/",
+  "etestUrl": "https://mnhoangvanthuph1-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T07:49:32.676Z",
+  "finishedAt": "2026-08-17T08:37:02.175Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login",
+    "08_etest_exams"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.goto: net::ERR_ABORTED at https://mnhoangvanthuph1.langson.edu.vn/\nCall log:\n  - navigating to \"https://mnhoangvanthuph1.langson.edu.vn/\", waiting until \"domcontentloaded\"\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/bai-viet/hoi-thi-tai-nang-tieng-viet-nhi-cap-huyen-html-bc67a7a2",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/bai-viet/ngay-27-5-2022-truong-mam-non-xa-hong-thai-da-to-chuc-le-tong-ket-nam-hoc-va-vui-tet-thieu-nhi-01-06-html-b0e86ed4",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/thu-vien-anh/anh-cac-hoat-dong2-html-a2578740",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/bai-viet/tap-huan-phan-mem-cong-thong-tin-dien-tu-tai-phong-giao-duc-html-26d71de9",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/bai-viet/thoi-gian-cho-qua-ngot-html-abd8bed0",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/thu-vien-anh/sinh-hoat-cum-chuyen-mon-tai-truong-th-tan-my-ve-phuong-phap-day-hoc-so-do-tu-duy-lop-4-day-hoc-mon-tin-hoc-dpa-ung-ctgd-html-4384549c",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl4384549cd8576af0a4b32",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/thu-vien-anh/sinh-hoat-cum-chuyen-mon-iii-lan-i-nam-hoc-2022-2023-tai-truong-thcs-xa-tan-thanh-html-ae146834",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpglae14683484f9ed49ee05c",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/thu-vien-anh/hoc-sinh-truong-thcs-xa-tan-thanh-nhan-giai-thuong-cuoc-thi-dai-su-hoc-duong-trong-khac-phuc-hau-qua-bom-min-vat-lieu-no-html-0346b8fe",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl0346b8fe50945dd196db5",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/thu-vien-anh/sang-ngay-02-12-2022-hoc-sinh-truong-thcs-xa-tan-thanh-nhan-giai-ve-tranh-phong-tranh-tai-nan-bom-min-vat-no-sau-chien-t-html-5a0e1e8c",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl5a0e1e8ce096c57308bf9",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/video-clip/video-hoc-sinh-truong-thcs-xa-tan-thanh-nhan-giai-thuong-cuoc-thi-dai-su-hoc-duong-trong-khac-phuc-hau-qua-bom-min-vat-l-html-77de7fc9",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": true,
+      "totalFound": 28,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnhoangvanthuph1.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "FAIL",
+      "etestUrl": "https://mnhoangvanthuph1-etest.langson.edu.vn/admin/exams",
+      "hasDanhSachDeThi": false,
+      "hasAntTable": false,
+      "hasSearchInput": false,
+      "hasTaoDeThiBtn": false,
+      "hasUsername": false,
+      "hasLoginError": false
+    }
+  },
+  "_fname": "mnhoangvanthuph1.langson.edu.vn-20260817-153702.json"
+}

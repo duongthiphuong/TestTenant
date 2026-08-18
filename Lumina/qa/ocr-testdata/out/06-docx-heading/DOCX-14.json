@@ -1,0 +1,40 @@
+{
+  "id": "DOCX-14",
+  "file": "DOCX-14.docx",
+  "category": "DOCX",
+  "seed": 3243,
+  "bytes": 9171,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "VĂN BẢN"
+    },
+    {
+      "level": 2,
+      "text": "1. Về hạ tầng kỹ thuật"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "2. Về dữ liệu và học liệu"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    },
+    {
+      "level": 2,
+      "text": "3. Về nhân lực"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 3"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "UBND TỈNH LẠNG SƠN\nSỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nSố: 2225/SGDĐT-VP\nV/v hướng dẫn triển khai nhiệm vụ chuyển đổi số\nLạng Sơn, ngày 26 tháng 12 năm 2025\nKính gửi:\n- Trưởng phòng Giáo dục và Đào tạo các huyện, thành phố;\n- Hiệu trưởng các trường THPT, PTDTNT trực thuộc.\nThực hiện Kế hoạch số 241/KH-UBND ngày 26/12/2025 của Ủy ban nhân dân tỉnh về chuyển đổi số ngành giáo dục, Sở Giáo dục và Đào tạo đề nghị các đơn vị triển khai một số nội dung sau:\n1. Về hạ tầng kỹ thuật\nRà soát, nâng cấp đường truyền Internet bảo đảm tốc độ tối thiểu 100 Mbps.\nBảo đảm mỗi phòng học có ít nhất 01 thiết bị trình chiếu hoạt động ổn định.\n2. Về dữ liệu và học liệu\nCập nhật đầy đủ hồ sơ học sinh lên hệ thống cơ sở dữ liệu ngành trước ngày 30 hằng tháng.\nXây dựng kho học liệu số dùng chung của đơn vị, tối thiểu 50 bài giảng điện tử.\n3. Về nhân lực\nCử cán bộ tham gia tập huấn tại Trung tâm Tin học, thời gian 26/12/2025.\nNhận được Công văn này, đề nghị các đơn vị nghiêm túc triển khai thực hiện. Trong quá trình thực hiện nếu có vướng mắc, đề nghị phản ánh về Sở để được hướng dẫn.\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nKT. GIÁM ĐỐC PHÓ GIÁM ĐỐC\nMai Thị Lựu"
+  }
+}

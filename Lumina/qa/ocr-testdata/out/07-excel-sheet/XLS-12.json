@@ -1,0 +1,22 @@
+{
+  "id": "XLS-12",
+  "file": "XLS-12.xlsx",
+  "category": "XLS",
+  "seed": 4243,
+  "sheetCount": 3,
+  "bytes": 8262,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table"
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula"
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged"
+    }
+  ]
+}

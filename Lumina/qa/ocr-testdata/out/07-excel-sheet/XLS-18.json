@@ -1,0 +1,26 @@
+{
+  "id": "XLS-18",
+  "file": "XLS-18.xlsx",
+  "category": "XLS",
+  "seed": 4321,
+  "sheetCount": 4,
+  "bytes": 9132,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table"
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula"
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged"
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide"
+    }
+  ]
+}

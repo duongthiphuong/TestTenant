@@ -1,0 +1,205 @@
+{
+  "baseUrl": "https://mnthanglong.langson.edu.vn/",
+  "etestUrl": "https://mnthanglong-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T08:56:43.101Z",
+  "finishedAt": "2026-08-17T09:29:16.019Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('button.auth-btn-primary[type=\\'submit\\']')\n    - locator resolved to <button type=\"submit\" name=\"Action\" value=\"Login\" class=\"auth-btn-primary\">Đăng nhập</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - performing click action\n    - click action done\n    - waiting for scheduled navigations to finish\n    - navigated to \"https://auth.qchub.vn/mn_thanglong/connect/authorize?client_id=portal-client-mn_thanglong&redirect_uri=https%3A%2F%2Fmnthanglong.langson.edu.vn%2Fsignin-oidc&response_type=code%20id_token&scope=openid%20profile%20address%20auth_server_api%20email%20phone%20roles&response_mode=form_post&nonce=639225557506004748.NWE2MjQwNGQtMDM4NC00MTE3LTk2Y2EtMTUwNGM3YWUxM2UwMzFjNTZjMzAtN2QwYy00NzE2LThhZmEtODBlMDYxM2VjOTYy&state=CfDJ8DiBmkOGJkRLoxEHAjehZ-s8kHvMxpJ1KqH4mKmWvLbGi8MZGdVR2EB1oU9yDmGJbqSlF-59zr1fIjx2Tw_0PV-zYBt3ub9I1C7tvvSnSLKMClgl8xzce7OoOCCtOlOb9rtGoU3x17MpzzkySKoCbaM714INT3wire_4G55d_PEMlRNJSYWi2F1mW1q1kqPQ3_lVtOZ1TkzH0im_lTAHuwwu15jFi1nM-0Fp3a5vaUVjH3JOu4ZtWDOmlkOauRiR9gzK84kg4ssmmNI-WUYSzIS7_yBfIeOzZp8g3i5ku8PAinBiKvCti3UIpVjCqxmy-qMGmzSzLWN3Whvofb7UW8rTP_x9rg0mq353DOBTFEnmFa69xsfVwGsZb1Rzu84ZI_2uZTdwiGl6FQJ6--lrNZpcT2_FvZXGcQEwKyAWEOziLYFioShWttxSA_ZNJ-8RMw&x-client-SKU=ID_NET8_0&x-client-ver=8.12.0.0\"\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnthanglong.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/bai-viet/cum-chuyen-mon-so-1-to-chuc-bua-an-than-thien-tai-truong-mam-non-xa-tan-my-html-39ba77d2",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/bai-viet/truong-mam-non-xa-thanh-long-to-chuc-cho-tre-buoi-ngoai-khoa-di-tham-quan-ban-trai-nghiem-tai-don-bien-phong-na-hinh-html-8b3a503d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/bai-viet/ngay-hoi-doc-sach-cua-cac-be-truong-mam-non-thanh-long-html-5c57d8ec",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/thu-vien-anh/anh-cac-hoat-dong2-html-a2578740",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/bai-viet/thoi-gian-cho-qua-ngot-html-abd8bed0",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/thu-vien-anh/sinh-hoat-cum-chuyen-mon-tai-truong-th-tan-my-ve-phuong-phap-day-hoc-so-do-tu-duy-lop-4-day-hoc-mon-tin-hoc-dpa-ung-ctgd-html-4384549c",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl4384549cd8576af0a4b32",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/thu-vien-anh/sinh-hoat-cum-chuyen-mon-iii-lan-i-nam-hoc-2022-2023-tai-truong-thcs-xa-tan-thanh-html-ae146834",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpglae14683484f9ed49ee05c",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/thu-vien-anh/hoc-sinh-truong-thcs-xa-tan-thanh-nhan-giai-thuong-cuoc-thi-dai-su-hoc-duong-trong-khac-phuc-hau-qua-bom-min-vat-lieu-no-html-0346b8fe",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl0346b8fe50945dd196db5",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/thu-vien-anh/sang-ngay-02-12-2022-hoc-sinh-truong-thcs-xa-tan-thanh-nhan-giai-ve-tranh-phong-tranh-tai-nan-bom-min-vat-no-sau-chien-t-html-5a0e1e8c",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl5a0e1e8ce096c57308bf9",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/video-clip/video-hoc-sinh-truong-thcs-xa-tan-thanh-nhan-giai-thuong-cuoc-thi-dai-su-hoc-duong-trong-khac-phuc-hau-qua-bom-min-vat-l-html-77de7fc9",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": true,
+      "totalFound": 28,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnthanglong.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnthanglong.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "SKIPPED",
+      "message": "Theme MN không hiển thị etest (Ngân hàng câu hỏi) trên menu — không goto ETEST_URL"
+    }
+  },
+  "_fname": "mnthanglong.langson.edu.vn-20260817-162916.json"
+}

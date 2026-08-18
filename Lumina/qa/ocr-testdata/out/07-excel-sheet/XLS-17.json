@@ -1,0 +1,34 @@
+{
+  "id": "XLS-17",
+  "file": "XLS-17.xlsx",
+  "category": "XLS",
+  "seed": 4308,
+  "sheetCount": 6,
+  "bytes": 10469,
+  "sheets": [
+    {
+      "name": "table_1",
+      "kind": "table"
+    },
+    {
+      "name": "formula_2",
+      "kind": "formula"
+    },
+    {
+      "name": "merged_3",
+      "kind": "merged"
+    },
+    {
+      "name": "wide_4",
+      "kind": "wide"
+    },
+    {
+      "name": "empty_5",
+      "kind": "empty"
+    },
+    {
+      "name": "unicode_6",
+      "kind": "unicode"
+    }
+  ]
+}

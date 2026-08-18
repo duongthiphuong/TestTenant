@@ -1,0 +1,11 @@
+{
+  "id": "LNG-12",
+  "file": "LNG-12.pdf",
+  "category": "LNG",
+  "language": "中文",
+  "bytes": 60388,
+  "groundTruth": {
+    "plainText": "这是一份多语言文本提取测试文档。测试日期:2026年8月13日。\nLNG-12",
+    "charCount": 32
+  }
+}

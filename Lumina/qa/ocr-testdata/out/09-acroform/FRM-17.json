@@ -1,0 +1,26 @@
+{
+  "id": "FRM-17",
+  "file": "FRM-17.pdf",
+  "category": "FRM",
+  "bytes": 24578,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "18/BC-NT"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Tổng số học sinh toàn trường là 1.076 em, chia thành 16 lớp. Tổng số cán bộ, giá"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC LỘC BÌNH\nSố: 18/BC-NT\nVăn Quan, ngày 27 tháng 08 năm 2024\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2024-2025\nTổng số học sinh toàn trường là 1.076 em, chia thành 16 lớp. Tổng số cán bộ, giáo viên, nhân viên là 35 người, trong đó 35 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 2 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 7.803.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 191 18 37 134 2 98,95\n2 Khối 7 145 16 28 99 2 98,62\n3 Khối 8 109 23 21 63 2 98,17\n4 Khối 9 141 11 41 87 2 98,58\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nHIỆU TRƯỞNG\nChu Văn Lượng"
+  }
+}

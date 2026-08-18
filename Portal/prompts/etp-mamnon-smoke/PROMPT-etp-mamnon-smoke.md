@@ -57,7 +57,7 @@ CRAWL_MAX_LINKS: 25   # số link tối đa được viếng cho MỖI loại cr
 
 ## ETEST URL
 
-Từ mỗi BASE_URL suy host etest:
+Từ mỗi BASE_URL suy host etest (chỉ dùng khi Step 08 **không** SKIPPED — theme MN thì không goto URL này):
 - `https://{sub}.{domain}/` → `https://{sub}-etest.{domain}/admin/exams`
 - Ví dụ: `https://mndongdang.langson.edu.vn/` → `https://mndongdang-etest.langson.edu.vn/admin/exams`
 
@@ -76,7 +76,7 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
   - Có `button.etp-topbar__user-trigger`
   - Không còn `a.btn-login-icon`
   - Không error
-- Nếu step này FAIL, các step 02→07 (yêu cầu đăng nhập) tự động `SKIPPED` (không thể test admin/etest khi chưa login) — vẫn chạy step 08 etest thử độc lập, nếu cần session sẽ tự FAIL do chưa auth.
+- Nếu step này FAIL, các step 02→07 (yêu cầu đăng nhập) tự động `SKIPPED` (không thể test admin khi chưa login). Step 08 etest trên theme MN **không chạy** (SKIPPED — xem Step 08).
 
 ### Step 01b — Mở trang quản trị, check đủ menu
 - Điều kiện: chỉ chạy nếu Step 01 (Login) PASS. Nếu Step 01 FAIL → step này `SKIPPED` (theo logic skip đã nêu ở Step 01).
@@ -196,12 +196,17 @@ Mở browser mới → chạy tuần tự step 01→08 (không dừng giữa ch�
 
 ### Step 07 — Check riêng theo theme
 - Dùng danh sách `adminMenuItems` đã lấy ở Step 06 và `detectedTheme`/`expectedTheme` ở Step 05.
-- Nếu theme là Mầm non (MN): assert menu admin **KHÔNG chứa** text "Tạo thời khóa biểu". Có → FAIL step này (ghi rõ trong message).
+- Nếu theme là Mầm non (MN): assert menu admin **KHÔNG chứa** bất kỳ text nào sau (khớp nguyên chuỗi, không phân biệt hoa/thường):
+  - `Tạo thời khóa biểu`
+  - `Ngân hàng câu hỏi`
+  - `Ngân hàng đề thi`
+  - `Ngân hàng đề thi & câu hỏi`
+- Có ≥1 mục cấm → FAIL step này, ghi các text bắt được vào `message` (vd. `menu không được có trên MN: Ngân hàng câu hỏi`).
 - Theme khác MN: step này `SKIPPED` (chưa có rule phủ định tương ứng).
 
 ### Step 08 — Etest exams
-- goto ETEST_URL suy từ BASE
-- Assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
+- Theme Mầm non (MN): **SKIPPED** — module etest (menu «Ngân hàng đề thi & câu hỏi» / «Ngân hàng câu hỏi» / «Ngân hàng đề thi») **không hiển thị** trên menu admin theme này. Không goto ETEST_URL, không chấm PASS/FAIL trang `{sub}-etest.{domain}/admin/exams`. Site nào vẫn hiện các mục etest trên menu → FAIL ở **Step 07**, không dùng step này.
+- Theme khác MN: mới goto ETEST_URL suy từ BASE và assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
 
 ## RESULT FILE
 
@@ -316,7 +321,8 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 | II. Bấm hết link chân trang, không 404 | 04 | |
 | III.A Rà toàn bộ menu quản trị + submenu | 06 | |
 | III.A Menu đúng theo quyền tài khoản quantri | 01b (`missingMenuItems`/`extraMenuItems`), tiếp tục dò 404/500 ở 06 | 01b đối chiếu với baseline cố định (danh sách đầy đủ menu theo quyền quantri) → tự PASS/FAIL được |
-| III.B Xác định đúng theme; nếu MN không có "Tạo thời khóa biểu" | 05, 07 | |
+| III.B Xác định đúng theme; nếu MN không có "Tạo thời khóa biểu" và không có menu etest ("Ngân hàng câu hỏi" / "Ngân hàng đề thi") | 05, 07 | Theme MN không hiện module etest trên menu — thấy các mục đó là FAIL 07 |
+| III.B Etest / Quản lý đề thi | **08 SKIPPED** trên MN | Không goto `{sub}-etest` vì menu không có; các cấp học khác mới chạy step 08 |
 | III.C Tạo mới tin bài đủ trường | 02 | Chỉ check field/nút hiển thị đúng trên form, KHÔNG tạo tin thật (an toàn, không mutate data trên site live) |
 | III.D Hướng dẫn sử dụng | 06 (sub-check) | |
 | III.E Cấu hình nâng cao mở đúng | 06 (sub-check) | Không đánh giá "khớp theme" tự động |
@@ -328,7 +334,7 @@ Bắt đầu chạy ngay với INPUT ở trên. Không hỏi lại.
 1. Mở Agent chat, MCP **user-playwright** đã enable.
 2. Copy khối prompt trong fence `text` ở trên.
 3. Sửa `BASE_URLS` (mỗi dòng `url | CAP_HOC` lấy từ `Tenant.xlsx`), `USERNAME`, `PASSWORD`.
-4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy 8 step/site (Login → check menu admin → Admin TinTuc → crawl menu công khai → chân trang → xác định theme → crawl menu Admin → check riêng theo theme → etest), đóng browser sau mỗi site.
+4. Gửi — agent tự đọc `selectors.etp-mamnon.json`, chạy 8 step/site (Login → check menu admin → Admin TinTuc → crawl menu công khai → chân trang → xác định theme → crawl menu Admin → check riêng theo theme; step 08 etest **SKIPPED** trên MN), đóng browser sau mỗi site.
 5. Các step có `discoverAtRuntime: true` trong selector file sẽ tự dò ở lần chạy đầu và ghi lại selector — kiểm tra `selectors.etp-mamnon.json` sau lần chạy đầu để xác nhận selector dò được hợp lý trước khi chạy loạt lớn.
 6. Xem tiến độ + kết quả tại `results/mn/BATCH-REPORT-{timestamp}.md` — file này tự cập nhật sau mỗi tenant, chỉ nêu chi tiết tenant FAIL, tenant PASS chỉ liệt kê gọn 1 dòng. File JSON riêng từng tenant (`results/{host}-{timestamp}.json`) chỉ được tạo cho tenant FAIL.
 
@@ -430,8 +436,8 @@ Mở browser mới → chạy tuần tự steps trong SELECTOR_FILE → ghi resu
 - Assert ≤5s: `.etp-editorial-edit-title` = "Thêm tin tức", nút submit "Tạo tin", `#title`, chuyên mục toggle/search, `#EtpArticleBodyPart_Summary_Html`, `#EtpTinTucBodyPart_NoiDung_Html`, `#anhDaiDien` / label, `#tinNoiBat`, `#tinTieuDiem`, `#dongBoTinTuc`, `#trangThaiHienThi`, `#yeuCauDangNhap`, `#ngayGhimDisplay`, `#ngayXuatBanDisplay`, `#ngayHetHanDisplay`, `#etp-tintuc-source-search`, không error.
 
 ### Step 09 — Etest exams
-- goto ETEST_URL suy từ BASE
-- Assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
+- Theme Mầm non: **SKIPPED** — menu admin không hiển thị «Ngân hàng câu hỏi» / module etest. Không goto ETEST_URL.
+- Theme khác MN: goto ETEST_URL suy từ BASE; assert ≤5s: document title chứa "Quản lý đề thi", text "Danh sách đề thi", `.ant-table`, `input.ant-input[placeholder='Tìm kiếm đề thi']`, button text "Tạo đề thi", text username (vd. quantri), không error trang.
 
 ## RESULT FILE
 

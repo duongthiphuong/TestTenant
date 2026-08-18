@@ -1,0 +1,42 @@
+{
+  "idCase": "CANARY",
+  "module": "OCR",
+  "priority": "P0",
+  "title": "Canary — upload 1 ảnh nhỏ, chờ Sẵn sàng",
+  "status": "PASS",
+  "blockedReason": "",
+  "username": "user_A",
+  "testData": "01-anh/IMG-01.jpg",
+  "expected": "Pipeline xử lý ảnh và về Sẵn sàng",
+  "actual": "Canary ĐẠT — tài liệu Sẵn sàng sau 10293ms. waited=10293ms status=1 progress=1 msg=\n09:49:55 Task has been received.\n09:49:55 Page(1~100000001): [MinerU] Received binary PDF -> /tmp/mineru_bin_pdf_1whnrfas/IMG-01.pdf\n09:49:55 Page(1~100000001)",
+  "stepsRun": [
+    {
+      "step": "1) Tải lên file ảnh",
+      "result": "PASS",
+      "note": "HTTP 200; docId=a973baaa96c111f1a7b305d5fb5da042"
+    },
+    {
+      "step": "1b) Kích hoạt phân tích/OCR",
+      "result": "PASS",
+      "note": "[{\"url\":\"https://lumina-qctech.ddns.net/api/v1/documents/ingest\",\"status\":200,\"code\":0,\"message\":\"success\"}]"
+    },
+    {
+      "step": "2) Chờ hệ thống OCR xử lý",
+      "result": "PASS",
+      "note": "waited=10293ms status=1 progress=1 msg=\n09:49:55 Task has been received.\n09:49:55 Page(1~100000001): [MinerU] Received binary PDF -> /tmp/mineru_bin_pdf_1whnrfas/IMG-01.pdf\n09:49:55 Page(1~100000001)"
+    },
+    {
+      "step": "3) Canary xác nhận pipeline sống",
+      "result": "PASS",
+      "note": ""
+    }
+  ],
+  "evidence": [
+    "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\evidence-ocr-img\\20260813-094945__CANARY__after-upload.png",
+    "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\evidence-ocr-img\\20260813-094945__CANARY__ready.png"
+  ],
+  "sourceFile": "01-anh/IMG-01.jpg",
+  "datasetId": "a94e628c96c111f1a7b305d5fb5da042",
+  "startedAt": "2026-08-13T02:49:52.412Z",
+  "finishedAt": "2026-08-13T02:50:04.540Z"
+}

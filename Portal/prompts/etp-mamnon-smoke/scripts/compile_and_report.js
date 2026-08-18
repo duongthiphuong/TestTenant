@@ -32,6 +32,7 @@ const RAW_ADMIN_FILES = [
   // dạng { [baseUrl]: { steps: {...} } } — baseUrl phải khớp y hệt chuỗi dùng trong __BASES__.
 ];
 const THEME_MAP = { MN: 'mamnon' }; // capHoc -> chuỗi con cần thấy trong detectedTheme (bodyClass)
+const MN_FORBIDDEN_MENU = ['Tạo thời khóa biểu', 'Ngân hàng câu hỏi', 'Ngân hàng đề thi', 'Ngân hàng đề thi & câu hỏi'];
 // ===================================================================================
 
 function tsSlug(d) {
@@ -48,8 +49,8 @@ const stepNames = {
   '04_footer': 'Chân trang',
   '05_theme_check': 'Xác định theme',
   '06_crawl_admin_menu': 'Crawl menu Admin',
-  '07_theme_specific_check': 'Check phủ định theo theme (MN: không có Tạo thời khóa biểu)',
-  '08_etest_exams': 'Etest exams'
+  '07_theme_specific_check': 'Check phủ định theo theme (MN: không có Tạo thời khóa biểu, không có Ngân hàng câu hỏi)',
+  '08_etest_exams': 'Etest exams (SKIPPED trên MN)'
 };
 
 function loadMerged(files) {
@@ -87,7 +88,7 @@ function main() {
 
     const adminSteps = (admin && admin.steps) || {};
     const failedSteps = [];
-    for (const key of ['01_login', '01b_admin_menu', '02_admin_tintuc_create', '06_crawl_admin_menu', '08_etest_exams']) {
+    for (const key of ['01_login', '01b_admin_menu', '02_admin_tintuc_create', '06_crawl_admin_menu']) {
       if (adminSteps[key] && adminSteps[key].status === 'FAIL') failedSteps.push(key);
     }
 
@@ -106,9 +107,14 @@ function main() {
 
     const adminMenuItems = (adminSteps['06_crawl_admin_menu'] && adminSteps['06_crawl_admin_menu'].adminMenuItems) || [];
     let theme07Status = 'SKIPPED';
+    let theme07Message = '';
     if (t.capHoc === 'MN' && adminMenuItems.length) {
-      theme07Status = adminMenuItems.includes('Tạo thời khóa biểu') ? 'FAIL' : 'PASS';
-      if (theme07Status === 'FAIL') failedSteps.push('07_theme_specific_check');
+      const forbiddenHit = MN_FORBIDDEN_MENU.filter(f => adminMenuItems.includes(f));
+      theme07Status = forbiddenHit.length ? 'FAIL' : 'PASS';
+      if (forbiddenHit.length) {
+        theme07Message = 'menu không được có trên MN: ' + forbiddenHit.join(', ');
+        failedSteps.push('07_theme_specific_check');
+      }
     }
 
     const overallStatus = failedSteps.length > 0 ? 'FAIL' : 'PASS';
@@ -134,8 +140,10 @@ function main() {
         '04_footer': { status: s04Fail ? 'FAIL' : 'PASS', ...s04 },
         '05_theme_check': { status: themeMatch === false ? 'FAIL' : (themeMatch === true ? 'PASS' : 'SKIPPED'), detectedTheme, expectedTheme: t.capHoc, themeMatch },
         '06_crawl_admin_menu': adminSteps['06_crawl_admin_menu'],
-        '07_theme_specific_check': { status: theme07Status },
-        '08_etest_exams': adminSteps['08_etest_exams']
+        '07_theme_specific_check': { status: theme07Status, message: theme07Message || undefined },
+        '08_etest_exams': t.capHoc === 'MN'
+          ? { status: 'SKIPPED', message: 'Theme MN không hiển thị etest (Ngân hàng câu hỏi) trên menu — không goto ETEST_URL' }
+          : adminSteps['08_etest_exams']
       }
     };
 
