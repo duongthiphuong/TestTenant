@@ -343,7 +343,7 @@
         "/Admin/EducationTrainingPortal/SlideShow", "/Admin/Media", "/Admin/AuditTrail", "/huong-dan-link"
       ],
       "variableExtraGroupsSeen": {
-        "note": "mn1010 có thêm group 'Ngân hàng đề thi & câu hỏi' chứa 2 link mà mnquocviet/mndaovien KHÔNG có: /Admin/ThirdParty/Launch/ngan-hang-de-thi (redirect -> {sub}-etest.{domain}/admin/exams) và /Admin/ThirdParty/Launch/ngan-hang-cau-hoi (redirect -> {sub}-etest.{domain}/admin/questions). Có thể tuỳ thuộc site có bật module etest hay không -> luôn crawl lại thật, không giả định danh sách common là đầy đủ."
+        "note": "Một số tenant MN (vd mn1010, mnhungson) LỠ hiện group 'Ngân hàng đề thi & câu hỏi' (/Admin/ThirdParty/Launch/ngan-hang-de-thi, ngan-hang-cau-hoi). Theo đặc tả theme MN, các mục etest này KHÔNG được hiện trên menu — Step 07 FAIL nếu thấy, Step 08 SKIPPED (không goto {sub}-etest)."
       },
       "cauHinhNangCaoFinding": "'Cấu hình nâng cao' trong sidebar CHỈ là group header (href #mXXXXX), không phải trang riêng. Trên cả 3 tenant, group này chỉ chứa 1 link con: 'Thư viện tài nguyên' (/Admin/Media). Không có trang 'Cấu hình nâng cao' độc lập để test riêng — checklist item 'Trang Cấu hình nâng cao mở đúng' có thể cần hiểu là group này nói chung, không phải 1 URL cụ thể.",
       "specialItems": {
@@ -359,22 +359,27 @@
     },
     {
       "id": "13_theme_specific_check",
-      "name": "Check phủ định theo theme (MN: không có Tạo thời khóa biểu)",
+      "name": "Check phủ định theo theme (MN: không có Tạo thời khóa biểu, không có menu etest Ngân hàng câu hỏi)",
       "action": "assertFromCrawl",
       "dependsOn": ["11_theme_check", "12_admin_menu_crawl"],
       "rules": [
-        { "ifTheme": "MN", "adminMenuMustNotContain": "Tạo thời khóa biểu" }
+        { "ifTheme": "MN", "adminMenuMustNotContain": "Tạo thời khóa biểu" },
+        { "ifTheme": "MN", "adminMenuMustNotContain": "Ngân hàng câu hỏi" },
+        { "ifTheme": "MN", "adminMenuMustNotContain": "Ngân hàng đề thi" },
+        { "ifTheme": "MN", "adminMenuMustNotContain": "Ngân hàng đề thi & câu hỏi" }
       ],
       "assertions": []
     },
     {
       "id": "14_etest_exams",
-      "name": "EdTech admin exams không lỗi",
+      "name": "EdTech admin exams — SKIPPED trên theme MN",
       "pathTemplate": "https://{tenantHostWithoutPort}-etest.{baseDomain}/admin/exams",
       "exampleUrl": "https://mndongdang-etest.langson.edu.vn/admin/exams",
-      "action": "gotoAbsolute",
+      "action": "skipIfTheme",
+      "skipIfTheme": "MN",
+      "skipReason": "Theme MN không hiển thị etest (Ngân hàng câu hỏi) trên menu admin — không goto ETEST_URL",
       "requiresAuth": true,
-      "note": "SSO cookie từ auth.qchub.vn sau login portal; hostname = {subdomain}-etest.{domain}",
+      "note": "Chỉ chạy khi theme khác MN. Theme MN: SKIPPED; nếu menu vẫn có Ngân hàng câu hỏi thì FAIL ở 13_theme_specific_check.",
       "assertions": [
         { "type": "urlContains", "value": "/admin/exams" },
         { "type": "documentTitleContains", "value": "Quản lý đề thi" },
