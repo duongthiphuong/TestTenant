@@ -47,6 +47,11 @@ const path = require('path');
 // lại đúng công dụng của nó.
 const { pickDocs, buildQuestions } = require('./ab-questions');
 const { soSanhCap, tongHop, VERDICT, loose } = require('./ab-score');
+// Bộ kiểm toàn vẹn phép đo dùng chung cho mọi dự án — `E-01b` và `E-02`.
+// Ở `shared/` chứ không copy vào từng dự án (`D-03`): bản sao sẽ trôi khỏi nhau, rồi hai dự án
+// dùng hai danh sách chuỗi mẫu khác nhau mà tưởng là giống.
+const { kiemVeSinh } = require('../../../../shared/qa-integrity/ve-sinh');
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
 const { levenshtein } = require('./verify');
 
 const ROOT = __dirname;
@@ -667,6 +672,16 @@ async function main() {
   const page = await context.newPage();
   const report = { runId, base: BASE, startedAt: new Date().toISOString(), opts, docs: docs.map((d) => ({ id: d.id, fileName: d.fileName, difficulty: d.difficulty, group: d.group, docType: d.docType })), bo: [], chunkDiff: [], cap: [] };
 
+  /**
+   * `E-02` — dấu vân tay môi trường, in ra TRƯỚC khi tốn thời gian chạy.
+   * Chạy nhầm hệ không làm script chết; nó cho ra một báo cáo hợp lý và sai. Dòng log này là chỗ
+   * rẻ nhất để phát hiện, và cũng là thứ ba tuần sau còn dùng để cãi số liệu thuộc hệ nào.
+   * Đặt `LUMINA_TARGET_DU_KIEN` thì script tự chặn khi bắn nhầm hệ.
+   */
+  report.vanTay = dauVanTay({ baseUrl: BASE, taiKhoan: account.user.email, runId });
+  console.log(`[A/B] ${dongLog(report.vanTay)}`);
+  xacNhanDungHe(BASE, process.env.LUMINA_TARGET_DU_KIEN);
+
   try {
     await login(page, account.user.email, account.user.password);
     const token = await page.evaluate(() => localStorage.getItem('Authorization') || localStorage.getItem('token'));
@@ -914,7 +929,37 @@ async function main() {
       console.log(`  [${i + 1}/${questions.length}] ${c.idCauHoi} ${c.verdict}${c.lechSo ? ' · LỆCH SỐ' : ''}${c.quaHan ? ' · QUÁ HẠN' : ''}`);
     }
 
-    report.tongHop = tongHop(cap);
+    /**
+     * `E-01b` — assertion VỆ SINH trên dữ liệu vừa thu, chạy TRƯỚC khi tổng hợp.
+     *
+     * Kiểm chính cái mình vừa đọc về, không kiểm sản phẩm. Ba dấu hiệu: hai câu liên tiếp giống
+     * hệt nhau từng byte (đọc lại câu trước) · trùng chuỗi mẫu đã biết (lời chào, "Đang tìm
+     * kiếm", thông báo lỗi) · ngắn bất thường so với trung vị batch (bắt nhầm phần tử).
+     *
+     * Có dấu hiệu → `INVALIDATED`: số liệu vẫn được GHI LẠI làm bằng chứng cho lỗi dụng cụ, nhưng
+     * `tongHop` KHÔNG chạy — không sinh ra tỉ lệ nào để người ta lỡ tay trích đi.
+     */
+    const veSinhA = kiemVeSinh(cap.map((c) => ({ id: c.idCauHoi + '·A', text: c.ansADayDu })));
+    const veSinhB = kiemVeSinh(cap.map((c) => ({ id: c.idCauHoi + '·B', text: c.ansBDayDu })));
+    report.veSinh = {
+      sach: veSinhA.sach && veSinhB.sach,
+      A: { soCanhBao: veSinhA.soCanhBao, canhBao: veSinhA.canhBao },
+      B: { soCanhBao: veSinhB.soCanhBao, canhBao: veSinhB.canhBao },
+    };
+    console.log(`[A/B] A — ${veSinhA.tomTat()}`);
+    console.log(`[A/B] B — ${veSinhB.tomTat()}`);
+
+    if (!report.veSinh.sach) {
+      report.invalidated =
+        `INVALIDATED: phép đo không đáng tin — A ${veSinhA.soCanhBao} cảnh báo, B ${veSinhB.soCanhBao} cảnh báo. ` +
+        'Số liệu KHÔNG được chấm và KHÔNG được trích. Sửa dụng cụ đo rồi chạy lại.';
+      console.log(`[A/B] ⛔ ${report.invalidated}`);
+      for (const c of [...veSinhA.canhBao, ...veSinhB.canhBao].slice(0, 12)) {
+        console.log(`      ${c.loai} · ${c.id} · ${c.chiTiet}`);
+      }
+    } else {
+      report.tongHop = tongHop(cap);
+    }
   } catch (e) {
     report.fatal = String(e.stack || e);
     console.error('[A/B] DỪNG:', e.message);
@@ -939,12 +984,49 @@ function vietBaoCao(r) {
   const L = [
     '# Báo cáo A/B — cùng dữ liệu, hai bộ khác tên',
     '',
+  ];
+
+  // `E-04` — cảnh báo INVALIDATED phải nằm TRÊN mọi con số. Đặt ở cuối file thì người ta đã trích
+  // số xong mới đọc tới, và lúc đó nó vô dụng.
+  if (r.invalidated) {
+    L.push(
+      '> # ⛔ KẾT QUẢ KHÔNG DÙNG ĐƯỢC — ĐỪNG TRÍCH SỐ TỪ FILE NÀY',
+      '>',
+      `> ${r.invalidated}`,
+      '>',
+      '> Đây là lỗi **công cụ đo**, không phải kết luận về sản phẩm. File giữ lại làm bằng chứng',
+      '> cho chính lỗi đó. Chi tiết cảnh báo xem mục «Vệ sinh dữ liệu» bên dưới.',
+      ''
+    );
+  }
+
+  // `E-02` — dấu vân tay môi trường, ngay đầu báo cáo.
+  if (r.vanTay) L.push(khoiMarkdown(r.vanTay));
+
+  L.push(
     `- Run: \`${r.runId}\` · Môi trường: ${r.base}`,
     `- Bắt đầu ${r.startedAt} → kết thúc ${r.finishedAt}`,
     `- Tài liệu: ${r.docs.length} (chọn kiểu \`${r.opts.pick}\`) · Câu hỏi: ${(r.cap || []).length}`,
     `- Mỗi câu một hội thoại mới: ${r.opts.chungHoiThoai ? '**KHÔNG** — kết luận yếu hơn, câu sau chịu ngữ cảnh câu trước' : 'CÓ'}`,
-    '',
-  ];
+    ''
+  );
+
+  // Luôn in kết quả kiểm vệ sinh, kể cả khi SẠCH — để có dấu vết là đã kiểm, không phải quên kiểm.
+  if (r.veSinh) {
+    L.push('## Vệ sinh dữ liệu (`E-01b`)', '');
+    if (r.veSinh.sach) {
+      L.push('Không phát hiện dấu hiệu lỗi dụng cụ đo. Số liệu bên dưới dùng được.', '');
+    } else {
+      L.push('| Bộ | Câu | Dấu hiệu | Chi tiết |', '|---|---|---|---|');
+      for (const [ten, v] of [['A', r.veSinh.A], ['B', r.veSinh.B]]) {
+        for (const c of (v.canhBao || []).slice(0, 30)) {
+          L.push(`| ${ten} | \`${c.id}\` | \`${c.loai}\` | ${c.chiTiet} |`);
+        }
+      }
+      L.push('', '**Không chấm điểm khi phép đo chưa sạch.** Sửa dụng cụ đo rồi chạy lại.', '');
+    }
+  }
+
   if (r.fatal) L.push('> **DỪNG GIỮA CHỪNG**', '> ```', '> ' + r.fatal.split('\n').slice(0, 6).join('\n> '), '> ```', '');
   if (r.dangDo) L.push(`> ⚠ **${r.dangDo}** Mọi tỉ lệ dưới đây chỉ tính trên phần đã chấm, KHÔNG phải toàn bộ bộ câu hỏi.`, '');
   if (r.blocked) L.push(`> **${r.blocked}**`, '>', '> Không có số liệu nào được chấm trong lần chạy này. Nới `AB_READY_TIMEOUT_MS` rồi chạy lại.', '');
