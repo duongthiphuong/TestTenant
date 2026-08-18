@@ -94,7 +94,7 @@ Một kết quả **hỏng ở lớp nào thì vô giá trị theo kiểu của 
     │                         │
   Sinh TC                     │
     │                         │
-  AI review (chỉ tìm lỗi)     │                  ← H-02
+  AI review (chỉ tìm lỗi)     │                  ← H-01
     │                         │
   QA chọn sửa gì              │
     │                         │
@@ -110,7 +110,7 @@ Một kết quả **hỏng ở lớp nào thì vô giá trị theo kiểu của 
          │
          ▼
   ┌──────────────────────────────────────┐
-  │ E-01  TỰ KIỂM DỤNG CỤ ĐO             │   Bộ chấm điểm, bộ đọc kết quả,
+  │ E-01a TỰ KIỂM DỤNG CỤ ĐO             │   Bộ chấm điểm, bộ đọc kết quả,
   │       self-test bộ chấm / bộ đọc     │   bộ so khớp có còn đúng không?
   └──────────────┬───────────────────────┘
                  │
@@ -129,7 +129,7 @@ Một kết quả **hỏng ở lớp nào thì vô giá trị theo kiểu của 
                    RUN-TC
                       │
   ┌───────────────────┴──────────────────┐
-  │ E-05  ASSERTION VỆ SINH              │   Kiểm chính DỮ LIỆU THU ĐƯỢC,
+  │ E-01b ASSERTION VỆ SINH              │   Kiểm chính DỮ LIỆU THU ĐƯỢC,
   │       trên dữ liệu thu được          │   không phải kiểm sản phẩm
   └───────────────────┬──────────────────┘
                       │
