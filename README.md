@@ -9,13 +9,26 @@ với việc tìm ra lỗi**.
 
 ---
 
-## Nguyên tắc xuyên suốt
+## Nguyên tắc xuyên suốt — bốn lớp kiểm soát
 
-Ba luật này có trước mọi quy trình bên dưới. Vi phạm là hỏng toàn bộ giá trị của đợt test:
+Kho vận hành theo **QA Workflow v1.1**. Bốn lớp này không phải bốn chặng nối tiếp — chúng là bốn thứ
+**vi phạm được độc lập với nhau**, nên hỏi được với bất kỳ kết quả nào, ở bất kỳ thời điểm nào:
 
-1. **PASS phải có bằng chứng.** Không artifact (HTTP status / DOM / ảnh chụp) thì ghi `BLOCKED`, không ghi PASS.
-2. **Không suy diễn.** Spec mơ hồ, thiếu dữ liệu, thiếu tài khoản → `BLOCKED` + ghi sổ câu hỏi. Không đoán.
-3. **Không lấy quy định pháp luật từ trí nhớ.** Mọi assert pháp lý phải trích được điều khoản từ `legal_refs`.
+| Lớp | Câu hỏi | Hỏng thì hậu quả |
+|---|---|---|
+| **K** Knowledge | Ta có hiểu đúng thứ cần test không? | PASS mà sản phẩm vẫn sai |
+| **E** Execution Integrity | Lượt chạy có đo đúng thứ nó nói nó đo không? | Log bug oan, hoặc bỏ sót lỗi thật |
+| **D** Data Integrity | Hệ thống có được trả về như lúc nhận không? | Lượt sau nhiễu, không ai biết từ đâu |
+| **H** Human Decision | Quyết định khó đảo có người đứng tên không? | Không ai chịu trách nhiệm khi sai |
+
+Bốn luật hay bị vi phạm nhất, vi phạm là hỏng toàn bộ giá trị của đợt test:
+
+1. **PASS phải có bằng chứng** (`E-03`). Không artifact (HTTP status / DOM / ảnh chụp) thì ghi `BLOCKED`, không ghi PASS.
+2. **Không suy diễn** (`K-01`). Spec mơ hồ, thiếu dữ liệu, thiếu tài khoản → `BLOCKED` + ghi `pending/`. Không tự chọn ngưỡng số.
+3. **Dụng cụ đo phải tự chứng minh** (`E-01`). Self-test fail thì không chạy batch. Bằng chứng chứng minh *đã quan sát thấy*, không chứng minh *đã quan sát đúng chỗ*.
+4. **Không lấy quy định pháp luật từ trí nhớ** (`K-01`). Mọi assert pháp lý phải trích được điều khoản từ `legal_refs`.
+
+Bộ luật đầy đủ: `AGENTS.md` (bản làm việc) · `QA AUTOMATION FRAMEWORK — WORKFLOW v1.1.md` (kèm lý do).
 
 Và một luật vận hành, học từ sự cố thật:
 
