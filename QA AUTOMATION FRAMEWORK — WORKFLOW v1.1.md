@@ -363,8 +363,12 @@ Application Bug · Testcase Issue · Automation Issue · Data Issue
 Environment Issue · Flaky · Requirement Unclear · Unknown
 ```
 
-**Mỗi nhãn phải có tiêu chí viết ra**, kể cả `Flaky` — bao nhiêu lần chạy lại, bao nhiêu lần đổi kết
-quả thì gọi là flaky. Không có tiêu chí thì `Flaky` biến thành thùng rác để phủi mọi FAIL khó chịu.
+**Mỗi nhãn phải có tiêu chí viết ra**, kể cả `Flaky`. Không có tiêu chí thì `Flaky` biến thành thùng
+rác để phủi mọi FAIL khó chịu.
+
+> **Kho này chốt (2026-08-18):** `retries = 0` — một lần fail là fail thật, không che bằng retry tự
+> động. Gọi là `Flaky` **chỉ khi** chạy lại đúng **3 lần** mà kết quả đổi **ít nhất 1 lần**, và báo
+> cáo phải **ghi rõ số lần chạy + kết quả từng lần**. Không ghi số lần thì nhãn không hợp lệ.
 
 Dự án chọn `retries = 0` hay `retries > 0` là quyết định phải ghi rõ và giải thích, không để mặc
 định thư viện quyết thay.
@@ -498,15 +502,26 @@ Recheck và regression là hai việc khác nhau. AI **đề xuất** scope regr
 
 ### `H-04` — Một nguồn sự thật cho defect
 
-Dự án phải **chọn một** và ghi vào README:
+Hai mô hình, phải chọn một và ghi vào README dự án:
 
 | Mô hình | Nguồn sự thật | Cái còn lại |
 |---|---|---|
 | **A** | Bug tracker (ADO/Jira) | file trong repo là bản chiếu, có link ngược |
 | **B** | File trong repo | tracker chỉ nhận bug đã chốt để dev nhận việc |
 
-Không chọn thì sẽ có hai danh sách lệch nhau, và không ai biết cái nào đúng. Chi tiết đồng bộ bằng
-tay giữa hai nơi phải được ghi rõ ai làm, lúc nào.
+> **Kho này chọn mô hình B (QA chốt 2026-08-18): `BUG-LIST.md` trong repo là sổ gốc.**
+> Azure DevOps là nơi dev nhận việc.
+
+Bốn hệ quả vận hành:
+
+```
+· Bug mới ghi BUG-LIST.md TRƯỚC, log ADO sau
+· File chỉ chứa lỗi HIỆN CÒN — lỗi đã vá thì XOÁ khỏi file
+· Trạng thái ADO lệch với BUG-LIST.md  →  BUG-LIST.md đúng
+· Mỗi mục có link ngược /_sprints/taskboard/<team>/<sprint>?workitem=<id>
+```
+
+Không chọn thì sẽ có hai danh sách lệch nhau, và không ai biết cái nào đúng.
 
 ---
 
@@ -556,57 +571,63 @@ ký tự đặc biệt, file hỏng). Sinh một lần, dùng cho mọi dự án
 
 ## VI. CẤU TRÚC KHO
 
+Đây là cấu trúc **thật của kho này** sau khi triển khai v1.1 (2026-08-18), không phải sơ đồ lý thuyết.
+
 ```
-automation-project/
+QC/
 │
-├── README.md
+├── README.md                 ← quy trình 6 bước, 4 lớp
+├── AGENTS.md                 ← bộ luật bản làm việc, mọi agent đọc trước
+├── CLAUDE.md                 ← trỏ về AGENTS.md
+├── QA AUTOMATION FRAMEWORK — WORKFLOW v1.1.md   ← file này, bộ luật kèm lý do
+├── bug-routing.yml           ← dự án → ADO project/team, đường dẫn BUG-LIST
+├── ado-sprints.yml           ← lịch sprint, path lấy từ API classificationnodes
 ├── .env.example              ← commit (placeholder)
-├── .env                      ← .gitignore, KHÔNG commit          D-04
-├── .gitignore
-├── playwright.config.ts
-├── package.json
+├── .env                      ← .gitignore, KHÔNG commit               D-04
 │
 ├── projects/
-│   ├── PROJECT-A/
-│   │   ├── README.md         ← đọc đầu tiên                       K-04
-│   │   ├── decisions.md      ← nghiệp vụ đã chốt                  K-03
-│   │   ├── not-a-bug.md      ← FAIL đã kết luận không phải bug    K-03
-│   │   ├── pending/          ← chưa ai chốt                       K-01
-│   │   ├── docs/
-│   │   ├── testcases/
-│   │   ├── automation/
-│   │   ├── reports/
-│   │   └── defects/          ← xem H-04 trước khi dùng
-│   └── PROJECT-B/
+│   ├── Portal/               ← ETP Lạng Sơn, 628 tenant
+│   ├── Lumina/               ← Trợ lý AI / kho tri thức
+│   └── MTTQ/                 ← MTTQ Cao Bằng
+│       │
+│       │  Mỗi dự án BẮT BUỘC có 4 thứ đầu:
+│       ├── README.md         ← môi trường · fixture · nguồn sự thật   K-04
+│       ├── decisions.md      ← nghiệp vụ đã chốt                      K-03
+│       ├── not-a-bug.md      ← FAIL đã kết luận không phải bug        K-03
+│       ├── pending/          ← chưa ai chốt                           K-01
+│       │
+│       │  Phần còn lại tuỳ dự án — bố cục KHÔNG bắt buộc giống nhau:
+│       ├── docs/  prompts/  qa/  results/  verify/  perf/  testcase/
+│       └── results/BUG-LIST.md   ← SỔ LỖI GỐC                         H-04
 │
-├── shared/
-│   ├── test-data/
-│   │   ├── README.md
-│   │   ├── files/
-│   │   │   ├── valid/
-│   │   │   ├── invalid/
-│   │   │   └── boundary/
-│   │   ├── users/
-│   │   └── api/
-│   ├── fixtures/
-│   └── utils/
+├── shared/                   ← dùng chung, KHÔNG copy vào từng dự án  D-03
+│   ├── qa-integrity/         ← toàn vẹn phép đo                  E-01 · E-02
+│   │   ├── ve-sinh.js            assertion vệ sinh + danh sách chuỗi mẫu
+│   │   ├── dau-van-tay.js        dấu vân tay môi trường + chặn sai hệ
+│   │   └── selftest.js           self-test của chính bộ trên     E-01a
+│   └── upload-testdata/      ← bộ file test dùng chung (data/ đã .gitignore)
 │
-└── skills/
-    ├── gen-tc-manual/
-    ├── gen-tc-auto/
-    ├── ui-checklist/         ← tìm behavior UI chưa được định nghĩa
-    ├── run-tc/
-    ├── analyze-failure/
-    ├── log-bug/
-    ├── verify-bug/
-    └── update-knowledge/
+├── .claude/skills/           ← 8 quy trình, NƠI DUY NHẤT chứa nội dung
+│   ├── gen-tc-manual/  gen-tc-auto/  ui-checklist/      lớp K
+│   ├── run-tc/                                          lớp E · D
+│   ├── analyze-failure/                                 lớp E
+│   ├── log-bug/  verify-bug/                            lớp H
+│   └── update-knowledge/                                lớp K
+│
+└── .cursor/commands/         ← con trỏ mỏng về .claude/skills/, KHÔNG chứa nội dung
 ```
 
-> Không bắt buộc mọi dự án có đủ folder — chỉ tạo khi thực sự cần. Nhưng `README.md`,
-> `decisions.md`, `pending/` thì dự án nào cũng phải có, vì `K-03` và `K-04` dựa vào chúng.
+**Ba điều bắt buộc:**
 
-**Cấu trúc này chỉ được in một lần trong tài liệu.** v1.0 in hai lần với nội dung khác nhau — hai
-bản sao thì chắc chắn sẽ trôi khỏi nhau.
+1. `README.md` · `decisions.md` · `not-a-bug.md` · `pending/` — dự án nào cũng phải có, vì `K-03`
+   và `K-04` dựa vào chúng. Phần còn lại tuỳ dự án.
+2. **Sửa quy trình thì sửa ở `.claude/skills/`**, không sửa ở `.cursor/` — bên đó chỉ là con trỏ.
+3. **Cấu trúc này chỉ in một lần trong tài liệu.** v1.0 in hai lần với nội dung khác nhau — hai bản
+   sao thì chắc chắn sẽ trôi khỏi nhau.
+
+> **Bố cục bên trong mỗi dự án KHÔNG bắt buộc giống nhau.** MTTQ để test case ở `testcase/`, hai dự
+> án kia để ở `prompts/`. Ép chúng giống nhau là dời file mà không giải quyết vấn đề gì — cái phải
+> giống nhau là **4 file tri thức** và **`BUG-LIST.md`**, vì đó là thứ agent và người mới đọc trước.
 
 ---
 
@@ -692,3 +713,33 @@ Và câu kiểm tra nhanh cho bất kỳ kết quả nào trước khi đem đi 
 
 Tổng: 20 luật v1.0 → 6 luật bị gộp thành 3 → 1 luật bị xoá → 7 luật mới → **20 luật v1.1**.
 Cùng con số, phủ thêm bảy lỗ hổng, bớt một rủi ro rò rỉ credential.
+
+---
+
+## PHỤ LỤC B — Tình trạng triển khai trong kho này
+
+Cập nhật 2026-08-18. Luật viết ra mà không có gì thi hành thì chỉ là lời khuyên — bảng này nói luật
+nào **đã có răng**, luật nào mới nằm trên giấy.
+
+| Luật | Nơi thi hành | Trạng thái |
+|---|---|---|
+| `K-01` `K-02` | `gen-tc-manual` · `ui-checklist` · `run-tc` Phase 0 | tài liệu |
+| `K-03` | `decisions.md` · `not-a-bug.md` · `pending/` của 3 dự án · `update-knowledge` | **file đã tạo** |
+| `K-04` `K-05` `K-06` | `gen-tc-manual` · `gen-tc-auto` | tài liệu |
+| `E-01a` self-test | `shared/qa-integrity/selftest.js` (29 assertion) · `ab-selftest.js` (56) · `run-tc` Phase 0.4 | **code chạy được** |
+| `E-01b` vệ sinh | `shared/qa-integrity/ve-sinh.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
+| `E-02` vân tay + đúng hệ | `shared/qa-integrity/dau-van-tay.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
+| `E-03` | `run-tc` Phase 7 | tài liệu |
+| `E-04` INVALIDATED | `run-ab-consistency.js` — không sạch thì **không gọi `tongHop`** | **code chạy được** |
+| `E-05` phân loại | `analyze-failure` (skill mới) | tài liệu |
+| `D-01` fixture đăng ký | `run-tc` Phase 6.9 · `README.md` Lumina đã đăng ký 2 fixture | **một phần** |
+| `D-02` verify cleanup | `run-tc` Phase 6.9 · `cleanup-qa-testdata.js` | code có sẵn |
+| `D-03` shared | `shared/qa-integrity/` đặt ở `shared/`, không copy | **đã theo** |
+| `D-04` không commit secret | `.gitignore` · `.env.example` · `log-bug` luật 3 | **đã theo** |
+| `H-01`…`H-03` | `gen-tc-*` · `log-bug` · `verify-bug` | tài liệu |
+| `H-04` nguồn sự thật | `log-bug` Phase 5 · `verify-bug` Phase 5 · README 3 dự án | **đã chốt** |
+| `X-01` | `bug-routing.yml` · ID case xuyên suốt | một phần |
+
+**Còn nợ — `E-01`/`E-02` mới nối vào runner A/B của Lumina.** Bốn runner còn lại (`run-ocr-*` của
+Lumina, engine MTTQ, batch Portal) chưa gọi `shared/qa-integrity/`. Đó là việc tiếp theo, và cho tới
+khi xong thì kết quả từ chúng chưa được bảo vệ bởi `E-01`/`E-02`.
