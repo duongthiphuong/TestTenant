@@ -5,6 +5,21 @@ description: Orchestrator sinh + review automation TC trong một luồng — lo
 
 # Gen + Review Automation TC (một luồng)
 
+Lớp chính: **K** (Knowledge) — luật `K-02`, `K-06`. Cổng người: `H-01`.
+Sinh automation là lúc quyết định **dụng cụ đo sau này có tự chứng minh được không** — nên đọc kèm
+`E-01` trước khi viết bộ đọc kết quả.
+
+**Ba luật không được vi phạm khi sinh automation:**
+
+1. **`E-01` Sinh dụng cụ đo thì sinh cả cách kiểm nó.** Script có bộ chấm điểm / bộ so khớp / bộ
+   đọc kết quả thì **phải có self-test đi kèm** (mẫu: `ab-selftest.js`). Selector đọc kết quả phải
+   là **danh sách ứng viên**, không cái nào bắt được thì `BLOCKED` — tuyệt đối không đoán bừa rồi
+   ghi kết quả, vì một selector bắt nhầm phần tử sinh ra kết quả rỗng cho mọi nhánh và đẻ ra kết
+   luận sai hoàn toàn.
+2. **`K-06` Cập nhật gia tăng.** Không regenerate toàn bộ file automation — regenerate làm mất mọi
+   chỉnh tay và mọi selector đã dò được trên UI thật.
+3. **`H-01` Review chỉ tìm lỗi, không tự sửa.**
+
 Skill này **gộp sinh và review** trong một luồng.
 
 ```

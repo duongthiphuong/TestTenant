@@ -5,6 +5,18 @@ description: Sinh + review test case manual trong một luồng — từ spec (.
 
 # Gen + Review TC Manual (một luồng)
 
+Lớp chính: **K** (Knowledge) — luật `K-01`, `K-02`, `K-03`, `K-05`. Cổng người: `H-01`.
+
+**Bốn luật không được vi phạm khi sinh TC:**
+
+1. **`K-05` Blueprint trước, TC sau.** Chưa duyệt phạm vi thì không sinh hàng loạt.
+2. **`K-01` Không đoán.** Spec mơ hồ → ghi `pending/`, không tự chọn ngưỡng số, không lấy quy định
+   pháp luật từ trí nhớ. Case dựa trên spec mơ hồ sẽ cho `BLOCKED` hàng loạt lúc chạy.
+3. **`K-02` Hai loại dữ liệu.** Dữ liệu **nghiệp vụ** thiếu → `BLOCKED`, tuyệt đối không bịa. Dữ
+   liệu **thăm dò tổng hợp** (chuỗi 65 ký tự, emoji, `<script>`, file 11MB) → **bắt buộc sinh ra**,
+   vì chính nó là nội dung của case biên. Nhầm hai loại này là hoặc bịa số liệu, hoặc bỏ trắng case biên.
+4. **`H-01` Review chỉ tìm lỗi, không tự sửa.** Đánh số `#1..#N`, người chọn rồi mới sửa.
+
 Skill này **gộp sinh và review** trong một luồng. Luồng chuẩn:
 
 ```

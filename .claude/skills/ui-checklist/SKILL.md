@@ -5,9 +5,22 @@ description: Dùng khi phân tích tài liệu spec có liên quan đến UI con
 
 # UI Control Checklist — Spec Analysis
 
+Lớp chính: **K** (Knowledge) — luật `K-01`, `K-03`.
+
 ## Mục đích
 Khi đọc spec có mô tả UI control, áp checklist này để xác định xem spec đã định nghĩa đủ behavior chưa.  
 Với mỗi mục trong checklist: **spec nói gì** → **đã đủ chưa** → **nếu thiếu thì ghi vào danh sách câu hỏi**.
+
+Đây là skill **phòng bệnh cho lớp K**: mỗi behavior chưa được định nghĩa mà lọt qua đây sẽ quay lại
+dưới dạng `BLOCKED` lúc chạy, hoặc tệ hơn — dưới dạng một test case tự đoán ra ngưỡng, PASS đều đặn,
+và không ai biết nó đang kiểm cái gì.
+
+**Hai luật:**
+- **`K-01` Không tự chọn ngưỡng.** Spec không ghi "tối đa bao nhiêu ký tự", "file bao nhiêu MB",
+  "bao lâu thì timeout" → đó là **câu hỏi**, không phải chỗ để agent điền số hợp lý.
+- **`K-03` Câu hỏi phải rời khỏi chat.** Mọi mục thiếu ghi vào `projects/<X>/pending/` kèm: phát
+  sinh ở đâu · ảnh hưởng bao nhiêu case · **cần ai trả lời** (PO / BA / Dev). Được trả lời rồi thì
+  chuyển sang `decisions.md` và xoá khỏi `pending/`.
 
 ---
 

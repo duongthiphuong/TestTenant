@@ -102,6 +102,24 @@ Thiếu nhóm 1 → không chạy được. Thiếu nhóm 2 → chạy được 
 
 ---
 
+## Phase 0.4 — Cổng dụng cụ đo (`E-01a`) — chạy TRƯỚC cổng môi trường
+
+Trước khi hỏi *"môi trường có chạy được không"*, hỏi *"cái thước của mình có còn đúng không"*.
+
+| # | Kiểm | Hỏng thì sao |
+|---|---|---|
+| 1 | Self-test của bộ chấm điểm / bộ so khớp / bộ đọc kết quả (vd `ab-selftest.js`) | **DỪNG** — không chạy batch |
+| 2 | Selector chính còn bắt được phần tử trên UI hiện tại | DỪNG hoặc chạy `--probe` dò lại |
+| 3 | Script nạp được cấu hình môi trường (đúng `BASE_URL`, đúng tài khoản) | DỪNG |
+
+Dụng cụ đo hỏng thì batch không sinh ra kết quả sai **lộ liễu** — nó sinh ra kết quả sai **trông
+hợp lý**, kèm ảnh chụp đầy đủ, qua sạch mọi cổng bằng chứng. Đó là dạng hỏng đắt nhất vì nó đi
+thẳng tới báo cáo và tới bug ticket.
+
+> **[Casey] Cổng dụng cụ đo: {ĐẠT / KHÔNG ĐẠT}. Self-test {x}/{y}.**
+
+---
+
 ## Phase 0.5 — Cổng kiểm tra môi trường (~15 phút, chạy trước MỌI batch)
 
 Mục đích: xác nhận môi trường **có khả năng cho ra phán quyết** trước khi đổ cả ngày công vào nó. Một
@@ -111,10 +129,16 @@ Chạy tuần tự, mỗi bước ≤3 phút:
 
 | # | Kiểm | Hỏng thì sao |
 |---|---|---|
+| 0 | **Đúng hệ** (`E-02`): target thực tế == target dự kiến | **DỪNG** — xem dưới |
 | 1 | `targets` phản hồi HTTP 2xx/3xx | DỪNG — sai URL hoặc hệ thống sập |
 | 2 | Đăng nhập được bằng tài khoản trong `account.md`, mỗi vai trò 1 lần | DỪNG — sai/hết hạn tài khoản |
 | 3 | Gọi được 1-2 API cốt lõi sau đăng nhập (vd `/users/me`) | DỪNG — phiên không hợp lệ |
 | 4 | **Canary nghiệp vụ**: chạy thử 1 lượt ngắn nhất của luồng cốt lõi và chờ nó về trạng thái cuối | xem dưới |
+
+**Bước 0 — vì sao nó đứng trước cả bước 1.** Khi một sản phẩm có nhiều hệ chạy song song (cùng mã
+nguồn, khác dữ liệu, đôi khi khác cả sơ đồ route), chạy nhầm hệ thì **cả 4 bước dưới đều ĐẠT** và
+bạn nhận về một báo cáo sạch sẽ, hợp lý, sai. In `BASE_URL` thực tế ra log ngay dòng đầu và đối
+chiếu với `testproject.yml` trước khi đi tiếp.
 
 **Canary nghiệp vụ** là bước quan trọng nhất và hay bị bỏ qua nhất. Chọn thao tác rẻ nhất đại diện cho
 luồng mà phần lớn case phụ thuộc vào, rồi chờ nó thực sự hoàn tất:
@@ -416,7 +440,52 @@ nếu case không bắt buộc kiểm nhánh đó.
 4. Chỉ bỏ qua khi user nói rõ `SKIP_CLEANUP` / `MTTQ_SKIP_CLEANUP=1` **trong chính lượt này**.
 5. Agent **không** được trả lời user “xong batch” nếu chưa chạy bước dọn (hoặc chưa ghi lý do bỏ qua).
 
-> **[Casey] Dọn dẹp: đã xoá {n} · còn sót {k}. {k>0 → chưa đóng batch.}**
+### Fixture giữ lâu — ngoại lệ hợp lệ của `D-01`, nhưng phải đăng ký
+
+Một số bộ dữ liệu **cố tình giữ lại** giữa các lượt chạy: dựng lại tốn hàng chục phút (nạp + chờ
+bóc tách), QA cần mở xem tay, hoặc lượt sau tái sử dụng để khỏi upload lại. Đó là nhu cầu chính
+đáng — nhưng **phải đăng ký, không được ngầm hiểu**. Đủ 4 thứ, thiếu một là rác chứ không phải fixture:
+
+```
+1. Tên có tiền tố nhận diện được          vd QA-AUTOTEST-<mục đích>-KEEP
+2. Ghi trong README dự án                 giữ để làm gì · ai chịu trách nhiệm
+3. Có cờ dọn riêng trong script cleanup    vd cleanup-qa-testdata.js --ab / --ocr
+4. Có lịch quét định kỳ                    để nó không sống mãi
+```
+
+Dọn mặc định **không** được chạm vào fixture đã đăng ký; dọn chúng phải gọi cờ riêng, có chủ đích.
+
+> **[Casey] Dọn dẹp: đã xoá {n} · còn sót {k} · fixture giữ lại {m} (đã đăng ký). {k>0 → chưa đóng batch.}**
+
+---
+
+## Phase 6.95 — Assertion vệ sinh trên dữ liệu thu được (`E-01b`)
+
+Chạy **trước khi chấm**, và kiểm **chính dữ liệu vừa thu về** — không phải kiểm sản phẩm:
+
+| # | Dấu hiệu | Nghĩa |
+|---|---|---|
+| 1 | Hai case liên tiếp có kết quả **giống hệt nhau từng byte** | Đọc lại kết quả của case trước |
+| 2 | Kết quả trùng **chuỗi mẫu đã biết** | Đọc trúng trạng thái chờ, chưa phải kết quả |
+| 3 | Kết quả **ngắn bất thường** so với phân bố batch | Bắt nhầm phần tử (icon, wrapper rỗng) |
+
+Chuỗi mẫu tối thiểu — **danh sách này là tài sản tích luỹ, gặp chuỗi mới thì thêm vào kèm lý do**:
+
+```
+lời chào mở đầu của trợ lý/bot    "Đang tải…"  "Đang tìm kiếm"  "Loading"
+"Đã có lỗi…"  "Vui lòng thử lại"  chuỗi rỗng  chỉ dấu chấm "..."
+```
+
+Có bất kỳ dấu hiệu nào → **`INVALIDATED`** (`E-04`), không phải FAIL, không phải BLOCKED:
+
+```
+· DỪNG, không chấm case nào
+· Giữ file kết quả + gắn cảnh báo ở ĐẦU file
+· CẤM trích số từ lượt này sang bất kỳ báo cáo nào
+· Sửa dụng cụ đo → chạy lại
+```
+
+> **[Casey] Vệ sinh dữ liệu: {SẠCH / INVALIDATED — {dấu hiệu}, {n}/{tổng} case}.**
 
 ---
 
@@ -427,8 +496,20 @@ nếu case không bắt buộc kiểm nhánh đó.
 | `PASS` | khớp expected **và** có artifact bằng chứng |
 | `FAIL` | không khớp expected, có bằng chứng cho thấy sai |
 | `BLOCKED` | thiếu căn cứ để chấm (xem dưới) |
+| `INVALIDATED` | phép đo không đáng tin — xem Phase 6.95 (`E-04`) |
 
 **Ghi `BLOCKED` khi:** expected mơ hồ ("hoạt động bình thường", "hiển thị đúng") · thiếu dữ liệu/tài khoản/file · phụ thuộc câu hỏi chưa chốt · cần điều kiện hạ tầng không mô phỏng được · assert pháp lý không trích được điều khoản.
+
+**Phân biệt `BLOCKED` với `INVALIDATED`:** `BLOCKED` là *chưa đo được, và biết rõ vì sao*.
+`INVALIDATED` là *tưởng đã đo được, hoá ra không* — nguy hiểm hơn hẳn vì nó có sẵn số liệu để trích.
+
+### Luật đối chứng (`E-04`)
+
+Kết quả **lệch mạnh so với lượt chạy trước trên cùng phạm vi** thì phải giải thích được nguyên nhân
+**trước khi báo**. Nhảy vọt bất thường là tín hiệu dừng, không phải một phát hiện.
+
+Trước khi đổ cho sản phẩm, hỏi theo thứ tự: dụng cụ đo có đổi không · môi trường có đổi không ·
+phạm vi/dữ liệu có đổi không · **rồi mới** tới sản phẩm.
 
 ### Chuẩn bằng chứng
 
@@ -527,13 +608,25 @@ Cuối batch trình bày sổ câu hỏi cho user. **Đây là output hạng nh�
 
 Ghi đè sau **mỗi** check (không đợi cuối batch): `results/<project>/<runId>/BATCH-REPORT.md`
 
+**Dấu vân tay môi trường (`E-02`) là bắt buộc và phải nằm ở ĐẦU file.** Không có nó thì ba tuần sau
+không ai xác định được số liệu này thuộc hệ nào — và khi một sản phẩm có nhiều hệ chạy song song,
+đó là khác biệt giữa một báo cáo dùng được và một báo cáo phải bỏ.
+
 ```markdown
 # Báo cáo kiểm thử — {project}
-- Run ID: {runId} | Bắt đầu: {t0} | Cập nhật: {t}
-- Checklist version: {sha ngắn} | Môi trường: {env}
-- Tiến độ: {K}/{N}  ·  PASS {X} · FAIL {Y} · BLOCKED {Z}
+
+## Dấu vân tay môi trường          ← E-02, KHÔNG được thiếu
+- URL đã bắn vào: {BASE_URL thực tế, không phải giá trị trong config}
+- Commit / phiên bản: {sha ngắn}   | Tài khoản: {alias, KHÔNG email thật}
+- Thời điểm: {t0} → {t}
+
+- Run ID: {runId} | Môi trường: {env}
+- Tiến độ: {K}/{N}  ·  PASS {X} · FAIL {Y} · BLOCKED {Z} · INVALIDATED {W}
+- Cổng dụng cụ đo: {ĐẠT — self-test x/y}  ·  Vệ sinh dữ liệu: {SẠCH / INVALIDATED}
 - Phân tầng đã dùng: T1 {a} · T2 {b} · T3 {c}
 - Lane đã chạy: ui {a} · api {b} · security {c} · perf {d} · et {e}
+
+## Giới hạn của phép đo này        ← phạm vi nào KHÔNG được kết luận từ báo cáo này
 
 ## FAIL
 ### {checkId} — {title}
