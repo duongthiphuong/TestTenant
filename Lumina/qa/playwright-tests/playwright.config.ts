@@ -13,7 +13,7 @@ export default defineConfig({
   timeout: 15_000,
   expect: { timeout: 8_000 },
   use: {
-    baseURL: 'https://lumina-qctech.ddns.net',
+    baseURL: 'https://lumina.qctechnology.vn',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',

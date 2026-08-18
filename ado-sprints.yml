@@ -16,13 +16,14 @@ projects:
         end: 2026-08-14
 
   Lumina:
+    # Path lấy từ URL taskboard thật trên ADO (2026-08-17), KHÔNG tự đặt tên.
+    # Hai entry cũ `Lumina\Sprint 2026-08-01` và `Lumina\Sprint 2026-08-15` đã gỡ: chúng theo
+    # quy ước tên tự nghĩ ra, không tồn tại trên ADO — tạo Bug với path đó sẽ lỗi TF401347
+    # (Invalid tree name). Board Lumina đặt tên cùng kiểu Portal: "Sprint <n>-<năm> form <d-m> to <d-m>".
     iterations:
-      - path: Lumina\Sprint 2026-08-01
-        start: 2026-08-01
-        end: 2026-08-14
-      - path: Lumina\Sprint 2026-08-15
-        start: 2026-08-15
-        end: 2026-08-28
+      - path: Lumina\Sprint 34-2026 form 17-8 to 21-8
+        start: 2026-08-17
+        end: 2026-08-21
 
 # MTTQ log vào ADO project Portal — dùng chung lịch Portal trừ khi ghi đè:
 # MTTQ:

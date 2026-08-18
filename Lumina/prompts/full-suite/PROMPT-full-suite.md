@@ -22,7 +22,7 @@ CASE LIST — đọc trực tiếp từ đó, KHÔNG tự diễn giải/thêm b�
 
 ## INPUT
 
-BASE_URL: https://lumina-qctech.ddns.net/login-next
+BASE_URL: https://lumina.qctechnology.vn/login-next
 
 ACCOUNTS (nguồn: qa/ocr-testdata/account.md):
 - User:  user_A@example.test / ${LUMINA_USER_PASSWORD}   — tài khoản chính, dùng cho toàn bộ case trừ khi ghi rõ khác.
@@ -514,7 +514,7 @@ tự xác định theo Hard Rule 3 (thiếu dữ liệu → BLOCKED).
 **AUTH-028** [P1/Negative] Truy cập trực tiếp URL nội bộ khi chưa đăng nhập
 - Tiền điều kiện: Trình duyệt sạch, chưa đăng nhập (dùng cửa sổ ẩn danh).
 - Bước: 1) Mở cửa sổ ẩn danh / 2) Dán trực tiếp URL một trang nội bộ (VD: /datasets, /chat, /settings) / 3) Nhấn Enter
-- Dữ liệu: https://lumina-qctech.ddns.net/datasets
+- Dữ liệu: https://lumina.qctechnology.vn/datasets
 - Kỳ vọng: Bị chuyển hướng về /login-next. Sau khi đăng nhập thành công nên quay lại đúng URL đã yêu cầu ban đầu (deep-link redirect). Không hiển thị thoáng qua nội dung trang trước khi redirect.
 
 **AUTH-029** [P1/Negative] Phiên hết hạn khi để idle quá thời gian quy định

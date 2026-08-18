@@ -9,11 +9,46 @@
 
 const fs = require('fs');
 const path = require('path');
-const { loadRouting, resolveRoute } = require('./load-routing');
+const { loadRouting, resolveRoute, REPO_ROOT } = require('./load-routing');
 const { resolveIteration } = require('./resolve-iteration');
 const { buildAdoUrls } = require('./build-ado-urls');
 
 const API_VERSION = '7.1';
+
+/**
+ * Nạp `.env` ở gốc repo nếu có — để PAT không phải gõ lại mỗi phiên terminal.
+ *
+ * `.env` và `.env.*` đã nằm trong `.gitignore`, nên đây là chỗ duy nhất trong repo được phép giữ
+ * token. KHÔNG ghi đè biến đã có sẵn trong môi trường: biến user-level hoặc biến truyền kèm lệnh
+ * luôn thắng, vì đó là cách người dùng ghi đè có chủ đích (ví dụ chạy bằng PAT khác cho org khác).
+ *
+ * Tự đọc file chứ không dùng `dotenv`: thêm một phụ thuộc chỉ để tách `KEY=VALUE` là không đáng,
+ * và skill này phải chạy được trên máy chưa `npm install` gì cả.
+ */
+function napDotEnv() {
+  let noiDung;
+  try {
+    noiDung = fs.readFileSync(path.join(REPO_ROOT, '.env'), 'utf8');
+  } catch {
+    return; // không có `.env` là trường hợp bình thường, không phải lỗi
+  }
+  for (const dong of noiDung.split(/\r?\n/)) {
+    const s = dong.trim();
+    if (!s || s.startsWith('#')) continue;
+    const m = s.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+    if (!m) continue;
+    const khoa = m[1];
+    if (process.env[khoa] !== undefined) continue; // biến có sẵn thắng
+    let giaTri = m[2].trim();
+    // Bỏ một lớp nháy bao ngoài nếu có: PAT dán từ ADO vốn không có nháy, nhưng người dùng hay thêm.
+    if ((giaTri.startsWith('"') && giaTri.endsWith('"')) || (giaTri.startsWith("'") && giaTri.endsWith("'"))) {
+      giaTri = giaTri.slice(1, -1);
+    }
+    process.env[khoa] = giaTri;
+  }
+}
+
+napDotEnv();
 
 function getAuth() {
   const pat = process.env.AZURE_DEVOPS_PAT;

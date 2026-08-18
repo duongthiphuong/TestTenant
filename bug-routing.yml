@@ -28,6 +28,7 @@ routes:
   Lumina:
     repoRoot: Lumina
     adoProject: Lumina
+    adoTeam: Lumina Team
     workItemType: Issue
     bugListFile: Lumina/results/BUG-LIST.md
     aliases:

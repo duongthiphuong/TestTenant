@@ -51,7 +51,7 @@ const { levenshtein } = require('./verify');
 
 const ROOT = __dirname;
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'results', 'ab-doi-chieu');
-const BASE = process.env.LUMINA_BASE_URL || 'https://lumina-qctech.ddns.net';
+const BASE = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
 const READY_MS = Number(process.env.AB_READY_TIMEOUT_MS || 240000);
 const ANSWER_MS = Number(process.env.AB_ANSWER_TIMEOUT_MS || 120000);
 const STABLE_MS = Number(process.env.AB_STABLE_MS || 3000); // câu trả lời đứng yên bao lâu thì coi là xong
@@ -64,10 +64,15 @@ const BO = [
 
 /**
  * Đường dẫn màn trò chuyện. KHÔNG phải `/chat` — đó là route của RAGFlow gốc, trên Lumina trả 404
- * (xác minh 2026-08-13, run 20260813-131118). Lumina bọc ngoài bằng portal đặt tên tiếng Việt;
- * danh sách route lấy từ chính HTML trang chủ: /portal/tro-chuyen, /portal/thu-muc, /portal/nhom…
+ * (xác minh 2026-08-13, run 20260813-131118). Lumina bọc ngoài bằng portal đặt tên tiếng Việt.
+ *
+ * ĐÃ BỎ TIỀN TỐ `/portal` (xác minh 2026-08-17 trên https://lumina.qctechnology.vn, run
+ * 20260817-174841). Domain cũ dùng `/portal/tro-chuyen`; domain mới trả 404 cho mọi đường có
+ * `/portal`, route thật lấy từ chính thẻ <a> của thanh bên: /tro-chuyen, /cong-viec,
+ * /huong-dan-su-dung. Lưu ý `/tin-nhan` là màn TIN NHẮN giữa người dùng, KHÔNG phải chat AI —
+ * nó vẫn trả 200 nên rất dễ nhầm là route đúng rồi dò selector trên trang sai.
  */
-const ROUTE_CHAT = '/portal/tro-chuyen';
+const ROUTE_CHAT = process.env.LUMINA_ROUTE_CHAT || '/tro-chuyen';
 
 // ---------------------------------------------------------------------------
 // SELECTOR — ĐÃ DÒ TRÊN UI THẬT 2026-08-13 (run 20260813-131341)
@@ -445,9 +450,33 @@ async function hoiQuaUI(page, sel, cauHoi, opts) {
   await o.loc.fill('');
   await o.loc.type(cauHoi, { delay: 8 });
 
+  /**
+   * Nút Gửi bị VÔ HIỆU trong lúc hệ thống còn bận, và nó bật/tắt ngay giữa hai lệnh liên tiếp.
+   *
+   * Bản cũ hỏi `isEnabled()` một lần rồi mới `click()`. Giữa hai lệnh đó nút kịp tắt trở lại, mà
+   * `click()` của Playwright lại tự chờ "visible, enabled and stable" tới 30 giây rồi NÉM LỖI —
+   * lỗi này thoát khỏi vòng lặp câu hỏi và giết cả lượt chạy. Đã hạ gục hai lượt: 20260814-114902
+   * (chết ở câu 1) và 20260817-190546 (chết ở câu 21/48, mất 28 câu đã trả tiền gọi AI).
+   *
+   * Sửa: chờ có nhịp cho tới khi nút bật, click với hạn NGẮN, và mọi đường thất bại đều rơi về
+   * phím Enter thay vì ném lỗi. Nếu cả hai đường đều không gửi được thì vòng chờ bên dưới đọc ra
+   * chuỗi rỗng → `laChuCho` bắt được → câu đó bị BỎ QUA chứ không bị chấm bừa. Hỏng một câu vẫn
+   * hơn hỏng cả lượt chạy.
+   */
   const nutGui = await timDuoc(page, sel.chatSend);
-  if (nutGui && (await nutGui.loc.isEnabled().catch(() => false))) await nutGui.loc.click();
-  else await o.loc.press('Enter');
+  let daGui = false;
+  if (nutGui) {
+    const hanGui = Date.now() + 30000;
+    while (Date.now() < hanGui) {
+      if (await nutGui.loc.isEnabled().catch(() => false)) break;
+      await page.waitForTimeout(500);
+    }
+    daGui = await nutGui.loc
+      .click({ timeout: 5000 })
+      .then(() => true)
+      .catch(() => false);
+  }
+  if (!daGui) await o.loc.press('Enter').catch(() => {});
 
   const t0 = Date.now();
   let truocDo = '';
@@ -493,10 +522,22 @@ const catBoGoiY = (s) => String(s || '').split(/\n\s*Gợi ý câu hỏi tiếp 
  */
 const CHU_LOI = [/đã có lỗi khi sinh câu trả lời/i, /vui lòng thử lại/i, /^error/i, /^something went wrong/i];
 
+/**
+ * LỜI CHÀO MỞ ĐẦU của trợ lý ("prologue" trong cấu hình chat) cũng phải bị coi là CHƯA TRẢ LỜI.
+ *
+ * Mỗi câu hỏi mở một hội thoại mới, và hội thoại mới nào cũng hiện sẵn bong bóng chào
+ * "Xin chào! Tôi là trợ lý của bạn, tôi có thể giúp gì cho bạn?". Chuỗi đó ĐỨNG YÊN, CÓ NỘI DUNG,
+ * và không khớp `CHU_CHO` lẫn `CHU_LOI` — nên nó lọt qua toàn bộ hàng rào cũ và được chấm như một
+ * câu trả lời thật. Hậu quả đo được ở run 20260817-175514: 27/96 lượt đọc ra lời chào (A 9, B 18),
+ * đẩy báo cáo tới kết luận "FAIL — 16 câu LỆCH" trong khi phần lớn chỉ là một bên chưa kịp trả lời.
+ * Đây đúng loại lỗi mà hai khối chú thích ngay trên đã cảnh báo, chỉ khác chuỗi bị bắt nhầm.
+ */
+const CHU_MO_DAU = [/^xin chào[!,.\s].{0,20}tôi là trợ lý/i, /^hi[!,.\s].{0,20}i'?m your assistant/i];
+
 const CHU_CHO = [/^đang\s/i, /^thinking/i, /^searching/i, /^\.{1,3}$/];
 const laChuCho = (s) => {
   const t = String(s || '').trim();
-  return !t || CHU_CHO.some((r) => r.test(t)) || CHU_LOI.some((r) => r.test(t));
+  return !t || CHU_CHO.some((r) => r.test(t)) || CHU_LOI.some((r) => r.test(t)) || CHU_MO_DAU.some((r) => r.test(t));
 };
 
 async function demTinNhan(page, sel) {
@@ -507,12 +548,23 @@ async function demTinNhan(page, sel) {
   return { selector: null, n: 0 };
 }
 
+/**
+ * Chỉ đọc bong bóng SINH RA SAU khi gửi câu hỏi — `truoc.n` là số bong bóng đếm được ngay trước
+ * lúc gửi, nên câu trả lời thật bắt buộc phải nâng số đếm lên.
+ *
+ * Bản cũ nhận `truoc` nhưng chỉ dùng `truoc.selector` và bỏ qua `truoc.n`, tức luôn đọc bong bóng
+ * CUỐI bất kể nó có mới hay không. Khi nút "Hội thoại mới" bấm chưa ăn (hoặc hội thoại mới chưa
+ * kịp dựng), nó đọc lại nguyên câu trả lời của CÂU HỎI TRƯỚC và đem đi chấm cho câu hiện tại.
+ * Dấu vết ở run 20260817-175514: TBL-15-Q2 và Q3 cùng độ dài 831 với nội dung y hệt, IMG-20-Q2/Q3
+ * cùng 2108, TBL-13-Q1/Q2 cùng 961 — Q3 được chấm ĐÚNG bằng câu trả lời của Q2.
+ */
 async function docTraLoiCuoi(page, sel, truoc) {
   const s = truoc.selector || (await demTinNhan(page, sel)).selector;
   if (!s) return '';
   const loc = page.locator(s);
   const n = await loc.count();
   if (!n) return '';
+  if (n <= (truoc.n || 0)) return ''; // chưa có bong bóng mới → coi như đang chờ, không đọc bản cũ
   return (await loc.nth(n - 1).innerText().catch(() => '')).trim();
 }
 
@@ -650,12 +702,12 @@ async function main() {
       }
 
       /**
-       * `/portal/tro-chuyen` mới là màn DANH SÁCH trợ lý (nút "Tạo trợ lý AI", ô "Tìm trợ lý AI
+       * `/tro-chuyen` mới là màn DANH SÁCH trợ lý (nút "Tạo trợ lý AI", ô "Tìm trợ lý AI
        * theo tên...", bộ lọc chủ sở hữu). Ô nhập câu hỏi nằm bên trong một trợ lý ĐÃ MỞ, nên phải
        * bấm vào thẻ trợ lý rồi mới dò tiếp — dừng ở màn danh sách là dò thiếu y như dừng ở trang chủ.
        */
       // Phải lọc theo tên trợ lý: `.portal-heading` cũng là class của tiêu đề thẻ trên trang chủ và
-      // thanh bên, bấm nhầm cái đầu tiên thì bị đá ngược về /portal (đã dính 2026-08-13 run …131309).
+      // thanh bên, bấm nhầm cái đầu tiên thì bị đá ngược về trang chủ (đã dính 2026-08-13 run …131309).
       const the = page.locator('.portal-heading', { hasText: 'QA-AUTOTEST' }).first();
       if ((await the.count()) > 0) {
         await the.click();

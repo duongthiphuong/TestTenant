@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const BASE = process.env.LUMINA_BASE_URL || 'https://lumina-qctech.ddns.net';
+const BASE = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
 
 function parseAccount(filePath) {
   const text = fs.readFileSync(filePath, 'utf8');

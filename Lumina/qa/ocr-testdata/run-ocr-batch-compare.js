@@ -21,7 +21,7 @@ const OUT = path.join(ROOT, 'out');
 const EXTRACTED = path.join(ROOT, 'extracted');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'results', 'full-suite');
 const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-compare');
-const BASE = process.env.LUMINA_BASE_URL || 'https://lumina-qctech.ddns.net';
+const BASE = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
 const READY_MS = Number(process.env.OCR_READY_TIMEOUT_MS || 180000);
 const POLL_MS = 4000;
 
