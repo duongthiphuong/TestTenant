@@ -1,0 +1,212 @@
+{
+  "baseUrl": "https://mnkhanhkhe.langson.edu.vn/",
+  "etestUrl": "https://mnkhanhkhe-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T07:49:32.676Z",
+  "finishedAt": "2026-08-17T08:35:06.712Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login",
+    "08_etest_exams"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.goto: net::ERR_ABORTED at https://mnkhanhkhe.langson.edu.vn/\nCall log:\n  - navigating to \"https://mnkhanhkhe.langson.edu.vn/\", waiting until \"domcontentloaded\"\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/bai-viet/bai-tuyen-truyen-ve-sinh-ca-nhan-va-tuyen-truyen-giao-duc-bao-ve-moi-truong-cho-tre-mam-non-html-cb91e070",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/bai-viet/bai-tuyen-truyen-cach-phong-chong-suy-dinh-duong-thua-can-beo-phi-va-cach-nuoi-con-theo-khoa-hoc-html-967c8df2",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/bai-viet/bai-tuyen-truyen-phong-tranh-mot-so-dich-benh-benh-tay-chan-mieng-benh-sot-xuat-huyet-benh-dau-mua-khi-benh-dau-mat-do-html-71302228",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/bai-viet/bai-tuyen-truyen-phong-tranh-tai-nan-thuong-tich-cho-tre-mam-non-html-30997b2d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/thu-vien-anh/anh-can-do-tre-html-891edbad",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl891edbad696639b4b69e8",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/thu-vien-anh/anh-truc-tet-va-trong-cay-dau-xuan-html-76470771",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl76470771a914c59c5fcb8",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/thu-vien-anh/phu-huynh-truong-mn-khanh-khe-ho-tro-nha-truong-lao-dong-html-403e1fc6",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl403e1fc6ad1429f4c07e3",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/thu-vien-anh/kho-tu-lieu-do-dung-do-choi-html-8370bb05",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl8370bb05603fef47c5d7a",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/video-clip/truong-mam-non-khanh-khe-tang-cuong-cong-tac-tuyen-truyen-phong-chong-duoi-nuoc-cho-tre-html-2976379d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/video-clip/phu-huynh-truong-mn-khanh-khe-ho-tro-nha-truong-lam-do-dung-do-choi-tu-tao-html-d64ded08",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 25,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnkhanhkhe.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "FAIL",
+      "etestUrl": "https://mnkhanhkhe-etest.langson.edu.vn/admin/exams",
+      "hasDanhSachDeThi": false,
+      "hasAntTable": false,
+      "hasSearchInput": false,
+      "hasTaoDeThiBtn": false,
+      "hasUsername": false,
+      "hasLoginError": false
+    }
+  },
+  "_fname": "mnkhanhkhe.langson.edu.vn-20260817-153506.json"
+}

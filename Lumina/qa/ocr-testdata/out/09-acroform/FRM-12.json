@@ -1,0 +1,26 @@
+{
+  "id": "FRM-12",
+  "file": "FRM-12.pdf",
+  "category": "FRM",
+  "bytes": 23471,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "300/QĐ-NT"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Kiểm thử AcroForm"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS VŨ LĂNG\nSố: 300/QĐ-NT\nChi Lăng, ngày 14 tháng 11 năm 2026\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2026-2027\nCăn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nCăn cứ Quyết định số 2159/QĐ-BGDĐT về khung kế hoạch thời gian năm học 2025-2026;\nHIỆU TRƯỞNG TRƯỜNG THCS VŨ LĂNG\nĐiều 1.\nKhen thưởng 40 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 6.261.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nHIỆU TRƯỞNG\nMai Thị Lựu"
+  }
+}

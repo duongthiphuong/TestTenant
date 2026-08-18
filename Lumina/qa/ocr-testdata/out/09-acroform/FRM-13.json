@@ -1,0 +1,26 @@
+{
+  "id": "FRM-13",
+  "file": "FRM-13.pdf",
+  "category": "FRM",
+  "bytes": 23708,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "33/BB-HĐ"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Hôm nay, vào hồi 14 giờ 00 phút, ngày 20 tháng 05 năm 2026, tại phòng họp nhà tr"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTNT THCS BÌNH GIA\nSố: 33/BB-HĐ\nCao Lộc, ngày 20 tháng 05 năm 2026\nBIÊN BẢN HỌP\nĐánh giá kết quả thực hiện nhiệm vụ năm học và triển khai phương hướng học kỳ tiếp theo\nHôm nay, vào hồi 14 giờ 00 phút, ngày 20 tháng 05 năm 2026, tại phòng họp nhà trường đã diễn ra cuộc họp với nội dung nêu trên.\nI. Thành phần tham dự\nChủ trì: Hứa Văn Đường\nThư ký: Lý Thị Kim Oanh\nThành viên: Trần Văn Đức\nThành viên: Đặng Quốc Tuấn\nII. Nội dung cuộc họp\nĐồng chí Hứa Văn Đường thông qua dự thảo kế hoạch và báo cáo tình hình thực hiện.\nHội nghị thảo luận, có 5 lượt ý kiến phát biểu, tập trung vào công tác chuyên môn.\nKết quả biểu quyết: 25/45 thành viên nhất trí, đạt tỉ lệ trên 90%.\nIII. Kết luận\nThống nhất thông qua toàn văn kế hoạch đã trình.\nGiao bộ phận chuyên môn hoàn thiện văn bản trong 05 ngày làm việc.\nCuộc họp kết thúc vào hồi 11 giờ cùng ngày. Biên bản đã được đọc lại cho toàn thể thành viên nghe và nhất trí thông qua.\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nTHƯ KÝ\nLý Thị Kim Oanh\nCHỦ TRÌ\nHứa Văn Đường"
+  }
+}

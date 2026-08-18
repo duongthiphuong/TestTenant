@@ -1,0 +1,26 @@
+{
+  "id": "FRM-11",
+  "file": "FRM-11.pdf",
+  "category": "FRM",
+  "bytes": 24579,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "370/TB-NT"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Thực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTNT THCS BÌNH GIA\nSố: 370/TB-NT\nCao Lộc, ngày 18 tháng 11 năm 2025\nTHÔNG BÁO\nVề việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh\nThực hiện kế hoạch nhiệm vụ năm học 2025-2026, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc triển khai tiêm chủng vắc xin phòng bệnh cho học sinh như sau:\n1. Thời gian và địa điểm\nThời gian: từ 18/11/2025 đến 23/11/2025\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Lý Thị Kim Oanh chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Mã hồ sơ: IL1O0O-l1I0 (phân biệt chữ l, I và số 1, 0)\nPHÓ HIỆU TRƯỞNG\nHoàng Thị Ngữ"
+  }
+}

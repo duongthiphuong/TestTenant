@@ -1,0 +1,11 @@
+{
+  "id": "LNG-14",
+  "file": "LNG-14.pdf",
+  "category": "LNG",
+  "language": "한국어",
+  "bytes": 55734,
+  "groundTruth": {
+    "plainText": "이것은 다국어 텍스트 추출 테스트 문서입니다. 테스트 날짜: 2026년 8월 13일.\nLNG-14",
+    "charCount": 47
+  }
+}

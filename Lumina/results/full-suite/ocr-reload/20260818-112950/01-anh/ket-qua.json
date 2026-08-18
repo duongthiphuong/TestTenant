@@ -1,0 +1,46 @@
+{
+  "slug": "anh",
+  "round1": [
+    {
+      "id": "IMG-01",
+      "file": "IMG-01.jpg",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 72.18,
+      "cer": 0.2782340862422998,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\01-anh\\01-IMG-01\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1234,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/e7e1392a96c111f1a7b305d5fb5da042/tai-lieu/4149ca3896de11f1a6063fee691a0d03/chunks",
+      "actual": "Khớp ~72,18%. CER 27,82%. KHÔNG ĐẠT. [ui 1234c, cuộn 827px]"
+    }
+  ],
+  "round2": [
+    {
+      "id": "IMG-01",
+      "file": "IMG-01.jpg",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 72.18,
+      "cer": 0.2782340862422998,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\01-anh\\01-IMG-01\\r2-ui-chunks.png"
+      ],
+      "uiChars": 1234,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/e7e1392a96c111f1a7b305d5fb5da042/tai-lieu/4149ca3896de11f1a6063fee691a0d03/chunks",
+      "actual": "Khớp ~72,18%. CER 27,82%. KHÔNG ĐẠT. [ui 1234c, cuộn 827px]"
+    }
+  ],
+  "reloadLog": [
+    {
+      "id": "IMG-01",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    }
+  ]
+}

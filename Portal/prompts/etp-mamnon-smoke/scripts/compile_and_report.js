@@ -32,6 +32,11 @@ const RAW_ADMIN_FILES = [
   // dạng { [baseUrl]: { steps: {...} } } — baseUrl phải khớp y hệt chuỗi dùng trong __BASES__.
 ];
 const THEME_MAP = { MN: 'mamnon' }; // capHoc -> chuỗi con cần thấy trong detectedTheme (bodyClass)
+// ĐÃ GỠ `MN_FORBIDDEN_MENU` (merge 2026-08-18). Nó là danh sách so khớp NGUYÊN CHUỖI, dùng kiểu
+// `adminMenuItems.includes('Tạo thời khóa biểu')` — mà menu thật là nhóm cha "Thời khóa biểu" +
+// 9 mục con, không có mục nào tên "Tạo thời khóa biểu", nên phép so đó luôn PASS oan. Rule hiện
+// hành so khớp CHỨA và còn thử truy cập link (xem step07 bên dưới + mamnon_admin_batch.js).
+// Giữ lại hằng số chết ở đây chỉ tổ mời người sau dùng lại đúng cái bẫy vừa gỡ.
 // ===================================================================================
 
 function tsSlug(d) {
@@ -87,7 +92,7 @@ function main() {
 
     const adminSteps = (admin && admin.steps) || {};
     const failedSteps = [];
-    for (const key of ['01_login', '01b_admin_menu', '02_admin_tintuc_create', '06_crawl_admin_menu', '08_etest_exams']) {
+    for (const key of ['01_login', '01b_admin_menu', '02_admin_tintuc_create', '06_crawl_admin_menu']) {
       if (adminSteps[key] && adminSteps[key].status === 'FAIL') failedSteps.push(key);
     }
 

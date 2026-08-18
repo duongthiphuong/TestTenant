@@ -1,0 +1,40 @@
+{
+  "id": "DOCX-12",
+  "file": "DOCX-12.docx",
+  "category": "DOCX",
+  "seed": 3221,
+  "bytes": 8923,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "level": 2,
+      "text": "Điều 1."
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "Điều 2."
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    },
+    {
+      "level": 2,
+      "text": "Điều 3."
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 3"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THPT ĐÌNH LẬP\nSố: 199/QĐ-NT\nLạng Sơn, ngày 08 tháng 03 năm 2025\nQUYẾT ĐỊNH\nVề việc khen thưởng học sinh đạt thành tích cao năm học 2025-2026\nCăn cứ Luật Giáo dục số 43/2019/QH14 ngày 14 tháng 6 năm 2019;\nCăn cứ Thông tư số 32/2020/TT-BGDĐT ngày 15 tháng 9 năm 2020 của Bộ Giáo dục và Đào tạo ban hành Điều lệ trường trung học cơ sở, trường trung học phổ thông;\nCăn cứ Thông tư số 22/2021/TT-BGDĐT ngày 20 tháng 7 năm 2021 quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông;\nHIỆU TRƯỞNG TRƯỜNG THPT ĐÌNH LẬP\nĐiều 1.\nKhen thưởng 13 học sinh đã đạt thành tích xuất sắc trong kỳ thi học sinh giỏi cấp tỉnh (có danh sách kèm theo).\nĐiều 2.\nMức thưởng: 3.345.000 đồng/học sinh, trích từ nguồn quỹ khen thưởng của nhà trường.\nĐiều 3.\nCác ông (bà) Tổ trưởng chuyên môn, Kế toán, Thủ quỹ và các học sinh có tên tại Điều 1 chịu trách nhiệm thi hành Quyết định này.\nGhi chú: Tổng kinh phí: 1.234.567 đồng, tương đương 1,5% dự toán năm\nHIỆU TRƯỞNG\nHà Thị Tuyết Nhung"
+  }
+}

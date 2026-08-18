@@ -1,0 +1,212 @@
+{
+  "baseUrl": "https://mnluongnang.langson.edu.vn/",
+  "etestUrl": "https://mnluongnang-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T07:49:32.676Z",
+  "finishedAt": "2026-08-17T08:33:42.240Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login",
+    "08_etest_exams"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.goto: net::ERR_ABORTED at https://mnluongnang.langson.edu.vn/\nCall log:\n  - navigating to \"https://mnluongnang.langson.edu.vn/\", waiting until \"domcontentloaded\"\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnluongnang.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/bai-viet/loi-keu-goi-ung-ho-giao-vien-linh-thi-toan-html-d3e7d88d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/bai-viet/cac-anh-chi-e-lop-b-02-2022-tai-truong-trung-cap-ly-luan-chinh-tri-hoang-van-thu-ung-ho-giao-vien-linh-thi-toan-html-911e0bcb",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/bai-viet/cach-ren-tinh-tu-lap-cho-tre-html-eff40fa1",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/bai-viet/cac-em-hoc-sinh-khoi-6-chia-se-ve-muc-dich-hoc-tap-html-438883f9",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/thu-vien-anh/hoat-dong-cua-truong-nam-hoc-2020-2021-html-a8d3867d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgla8d3867dedb68343201b6",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/thu-vien-anh/ngay-khai-giang-html-4d8bdd0f",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/media/Gallery/615ffd76a8b0a675bb15df3f_000_thumb_education-idea-concept-reading-researching-exam_a520b36f54.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/thu-vien-anh/we-are-family-html-02168019",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/media/Gallery/615ffd76a8b0a675bb15df3e_000_thumb_woman-girl-taking-notes_9622edf2a6.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/video-clip/ky-nang-song-html-c96e5e81",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/video-clip/nhac-be-xuan-mai-html-8f757f35",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/video-clip/kns-html-6aefec6d",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/video-clip/video-tuyen-truyen-covit-19-html-6a916a86",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 25,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnluongnang.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnluongnang.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "FAIL",
+      "etestUrl": "https://mnluongnang-etest.langson.edu.vn/admin/exams",
+      "hasDanhSachDeThi": false,
+      "hasAntTable": false,
+      "hasSearchInput": false,
+      "hasTaoDeThiBtn": false,
+      "hasUsername": false,
+      "hasLoginError": false
+    }
+  },
+  "_fname": "mnluongnang.langson.edu.vn-20260817-153342.json"
+}

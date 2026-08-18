@@ -13,6 +13,7 @@ node run-ocr-batch-compare.js --only=anh,bang
 ```
 
 - Mỗi nhóm = **1** dataset `QA-AUTOTEST-OCR-KEEP-<slug>` + **1** trợ lý `QA-AUTOTEST-OCR-auto-<slug>`
+- Evidence = screenshot UI màn **Kết quả khối** (`evidence-ocr-ui/`), **scroll hết panel** (không chỉ phần trên). **Cấm** HTML compare / `file://`
 - **Không xóa** KEEP/auto sau khi chạy (QA/dev check tay)
 - Case test thường khác: dọn bằng `DELETE /api/v1/datasets` body `{ids:[...]}` — xem prompt
 - Script dọn QA thường: `node cleanup-qa-testdata.js` (tự bỏ qua KEEP/auto và AB)

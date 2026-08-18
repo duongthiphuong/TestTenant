@@ -1,0 +1,11 @@
+{
+  "id": "LNG-11",
+  "file": "LNG-11.pdf",
+  "category": "LNG",
+  "language": "English",
+  "bytes": 41615,
+  "groundTruth": {
+    "plainText": "This is a multilingual extraction test document. Test date: 2026-08-13.\nLNG-11",
+    "charCount": 71
+  }
+}

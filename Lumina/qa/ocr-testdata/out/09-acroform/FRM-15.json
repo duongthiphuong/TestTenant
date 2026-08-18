@@ -1,0 +1,26 @@
+{
+  "id": "FRM-15",
+  "file": "FRM-15.pdf",
+  "category": "FRM",
+  "bytes": 23981,
+  "fields": [
+    {
+      "name": "hoTen",
+      "label": "Họ và tên",
+      "value": "Quyển số: 1 — Số: 0776"
+    },
+    {
+      "name": "noiDung",
+      "label": "Nội dung",
+      "value": "Họ tên người nộp tiền: Cao Thị Ửu"
+    },
+    {
+      "name": "ngay",
+      "label": "Ngày",
+      "value": "13/08/2026"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG THCS TAM THANH\nQuyển số: 1 — Số: 0776\nHữu Lũng, ngày 11 tháng 07 năm 2025\nPHIẾU THU\nHọ tên người nộp tiền: Cao Thị Ửu\nĐịa chỉ: Thôn Khòn Sli, xã Hữu Lũng\nLý do nộp: Nộp tiền bảo hiểm y tế học sinh\nSố tiền: 4.163.000 đồng\nKèm theo: 01 bản chứng từ gốc\nGhi chú: Số tiền bằng chữ phải khớp với số tiền bằng số: 4.163.000 đồng\nNGƯỜI NỘP TIỀN\nKẾ TOÁN\nLê Văn Ửng"
+  }
+}

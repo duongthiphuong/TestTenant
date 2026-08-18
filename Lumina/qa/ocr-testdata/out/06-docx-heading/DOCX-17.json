@@ -1,0 +1,32 @@
+{
+  "id": "DOCX-17",
+  "file": "DOCX-17.docx",
+  "category": "DOCX",
+  "seed": 3276,
+  "bytes": 9051,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "BÁO CÁO"
+    },
+    {
+      "level": 2,
+      "text": "II. Đánh giá chung"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "III. Kiến nghị, đề xuất"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG PTDTBT TIỂU HỌC NÀ SẦM\nSố: 193/BC-NT\nTràng Định, ngày 21 tháng 09 năm 2024\nBÁO CÁO\nKết quả thực hiện nhiệm vụ năm học 2024-2025\nTổng số học sinh toàn trường là 1.216 em, chia thành 19 lớp. Tổng số cán bộ, giáo viên, nhân viên là 29 người, trong đó 23 người đạt chuẩn trình độ đào tạo trở lên.\nII. Đánh giá chung\nChất lượng giáo dục đại trà được giữ vững, tỉ lệ học sinh chưa đạt giảm so với năm học trước.\nCông tác bồi dưỡng học sinh giỏi đạt kết quả khích lệ ở các môn Toán học, Ngữ văn và Tiếng Anh.\nIII. Kiến nghị, đề xuất\nĐề nghị cấp trên bổ sung 2 biên chế giáo viên còn thiếu.\nĐề nghị cấp kinh phí sửa chữa phòng học bộ môn, dự toán 6.640.000 đồng.\nBảng 1. Kết quả xếp loại học lực học kỳ I\nSTT Khối lớp Sĩ số Tốt Khá Đạt Chưa đạt Tỉ lệ đạt (%)\n1 Khối 6 140 31 35 72 2 98,57\n2 Khối 7 184 49 21 112 2 98,91\n3 Khối 8 109 18 20 69 2 98,17\n4 Khối 9 125 12 26 85 2 98,40\nGhi chú: Diện tích: 1.024 m², kinh phí 987.654 đồng/tháng\nHIỆU TRƯỞNG\nNguyễn Thị Phượng"
+  }
+}

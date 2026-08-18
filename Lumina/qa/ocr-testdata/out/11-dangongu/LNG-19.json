@@ -1,0 +1,11 @@
+{
+  "id": "LNG-19",
+  "file": "LNG-19.pdf",
+  "category": "LNG",
+  "language": "Tiếng Việt",
+  "bytes": 46169,
+  "groundTruth": {
+    "plainText": "Đây là tài liệu kiểm thử trích xuất tiếng Việt có dấu. Ngày kiểm: 13/08/2026.\nLNG-19",
+    "charCount": 77
+  }
+}

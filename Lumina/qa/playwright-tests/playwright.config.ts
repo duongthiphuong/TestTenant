@@ -13,7 +13,9 @@ export default defineConfig({
   timeout: 15_000,
   expect: { timeout: 8_000 },
   use: {
-    baseURL: 'https://lumina.qctechnology.vn',
+    // Lấy từ môi trường, không ghi cứng: có nhiều hệ Lumina chạy song song và chúng khác nhau cả
+    // dữ liệu lẫn sơ đồ route. Xem `../ocr-testdata/base-url.js` để biết lý do đầy đủ.
+    baseURL: require('../ocr-testdata/base-url').layBaseUrl(),
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'off',

@@ -1,0 +1,40 @@
+{
+  "id": "DOCX-19",
+  "file": "DOCX-19.docx",
+  "category": "DOCX",
+  "seed": 3298,
+  "bytes": 9080,
+  "headingOutline": [
+    {
+      "level": 1,
+      "text": "THÔNG BÁO"
+    },
+    {
+      "level": 2,
+      "text": "1. Thời gian và địa điểm"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 1"
+    },
+    {
+      "level": 2,
+      "text": "2. Thành phần tham dự"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 2"
+    },
+    {
+      "level": 2,
+      "text": "3. Tổ chức thực hiện"
+    },
+    {
+      "level": 3,
+      "text": "Chi tiết mục 3"
+    }
+  ],
+  "groundTruth": {
+    "plainText": "SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN\nTRƯỜNG TIỂU HỌC MẪU SƠN\nSố: 275/TB-NT\nTràng Định, ngày 27 tháng 05 năm 2024\nTHÔNG BÁO\nVề việc thu các khoản đầu năm học theo quy định\nThực hiện kế hoạch nhiệm vụ năm học 2024-2025, nhà trường thông báo tới toàn thể cán bộ, giáo viên, nhân viên và học sinh về việc thu các khoản đầu năm học theo quy định như sau:\n1. Thời gian và địa điểm\nThời gian: từ 27/05/2024 đến 28/05/2024\nĐịa điểm: Hội trường tầng 2, khu nhà A\n2. Thành phần tham dự\nBan Giám hiệu nhà trường\nToàn thể giáo viên chủ nhiệm các khối lớp\nĐại diện Ban Chấp hành Công đoàn và Đoàn Thanh niên\n3. Tổ chức thực hiện\nGiao đồng chí Đặng Quốc Tuấn chịu trách nhiệm chuẩn bị cơ sở vật chất\nCác tổ chuyên môn báo cáo danh sách trước 03 ngày làm việc\nGhi chú: Nhiệt độ phòng máy duy trì 25°C ± 2°C, độ ẩm ≤ 60%\nPHÓ HIỆU TRƯỞNG\nĐinh Công Tráng"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "LNG-17",
+  "file": "LNG-17.pdf",
+  "category": "LNG",
+  "language": "العربية",
+  "bytes": 45858,
+  "groundTruth": {
+    "plainText": "هذا مستند اختبار لاستخراج النصوص. تاريخ الاختبار: 13 أغسطس 2026.\nLNG-17",
+    "charCount": 64
+  }
+}

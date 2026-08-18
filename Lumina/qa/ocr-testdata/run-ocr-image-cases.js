@@ -17,7 +17,7 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'results', 'full-suite');
 const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-img');
-const BASE_URL = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
+const BASE_URL = require('./base-url').layBaseUrl();
 const PREFIX = 'QA-AUTOTEST-OCR-IMG';
 const READY_TIMEOUT_MS = Number(process.env.OCR_READY_TIMEOUT_MS || 120000);
 const POLL_MS = 5000;
@@ -94,7 +94,7 @@ function parseAccount(filePath) {
     const m = line.match(/^(email|passw+ord|password|base_url)\s*[:=]\s*(.+)$/i);
     if (!m) continue;
     const key = m[1].toLowerCase();
-    const val = m[2].trim();
+    const val = m[2].trim().replace(/^<|>$/g, '');
     if (key === 'base_url') {
       acc.baseUrl = val;
       continue;
@@ -198,8 +198,11 @@ async function withAuth(request, token) {
         headers: { ...(options.headers || {}), ...headers },
       });
     },
-    async del(url) {
-      return request.delete(url, { headers });
+    async del(url, options = {}) {
+      return request.delete(url, {
+        ...options,
+        headers: { ...(options.headers || {}), ...headers },
+      });
     },
   };
 }
@@ -310,8 +313,12 @@ async function waitReady(api, datasetId, docId, timeoutMs) {
 
 async function deleteDataset(api, datasetId) {
   try {
-    const res = await api.del(`${BASE_URL}/api/v1/datasets/${datasetId}`);
-    return res.status();
+    const res = await api.del(`${BASE_URL}/api/v1/datasets`, {
+      data: { ids: [datasetId] },
+      headers: { 'Content-Type': 'application/json' },
+    });
+    const body = await res.json().catch(() => ({}));
+    return { status: res.status(), code: body?.code, success_count: body?.data?.success_count };
   } catch (e) {
     return `err:${e.message}`;
   }

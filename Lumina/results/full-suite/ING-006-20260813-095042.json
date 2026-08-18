@@ -1,0 +1,42 @@
+{
+  "idCase": "ING-006",
+  "module": "ING",
+  "priority": "P1",
+  "title": "OCR tài liệu scan tiếng Việt có dấu",
+  "status": "PASS",
+  "blockedReason": "",
+  "username": "user_A",
+  "testData": "01-anh/IMG-02.jpg",
+  "expected": "Nhận diện đúng dấu tiếng Việt, tỷ lệ lỗi ký tự ở mức chấp nhận được (Q11 ngưỡng CER còn mở — chấm định tính + ghi CER nếu lấy được text).",
+  "actual": "Upload OK, đạt Sẵn sàng sau 5142ms. Tiến trình quan sát được (không đứng im vô hạn). waited=5142ms status=1 progress=1 msg=\n09:50:38 Task has been received.\n09:50:38 Page(1~100000001): [MinerU] Received binary PDF -> /tmp/mineru_bin_pdf_4v6n7fnd/IMG-02.pdf\n09:50:38 Page(1~100000001). Lưu ý: CER/WER định lượng cần bước lấy extracted text (verify.js) — sẽ bổ sung nếu API trả nội dung.",
+  "stepsRun": [
+    {
+      "step": "1) Tải lên file ảnh",
+      "result": "PASS",
+      "note": "HTTP 200; docId=c36f036096c111f1a7b305d5fb5da042"
+    },
+    {
+      "step": "1b) Kích hoạt phân tích/OCR",
+      "result": "PASS",
+      "note": "[{\"url\":\"https://lumina-qctech.ddns.net/api/v1/documents/ingest\",\"status\":200,\"code\":0,\"message\":\"success\"}]"
+    },
+    {
+      "step": "2) Chờ hệ thống OCR xử lý",
+      "result": "PASS",
+      "note": "waited=5142ms status=1 progress=1 msg=\n09:50:38 Task has been received.\n09:50:38 Page(1~100000001): [MinerU] Received binary PDF -> /tmp/mineru_bin_pdf_4v6n7fnd/IMG-02.pdf\n09:50:38 Page(1~100000001)"
+    },
+    {
+      "step": "3) Kiểm tra văn bản đã nhận diện",
+      "result": "PASS",
+      "note": "Có tín hiệu nội dung trên document metadata"
+    }
+  ],
+  "evidence": [
+    "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\evidence-ocr-img\\20260813-095022__ING-006__after-upload.png",
+    "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\evidence-ocr-img\\20260813-095022__ING-006__ready.png"
+  ],
+  "sourceFile": "01-anh/IMG-02.jpg",
+  "datasetId": "bf179b2496c111f1a7b305d5fb5da042",
+  "startedAt": "2026-08-13T02:50:35.880Z",
+  "finishedAt": "2026-08-13T02:50:42.989Z"
+}

@@ -3,7 +3,7 @@
  * Batch OCR theo NHÓM (PROMPT-ocr-cao-anh.md):
  * - Mỗi nhóm: 1 dataset QA-AUTOTEST-OCR-KEEP-<slug> + 1 trợ lý QA-AUTOTEST-OCR-auto-<slug>
  * - Upload tối đa N file nhẹ nhất vào CÙNG dataset → ingest → chấm CER
- * - Evidence chỉ lúc đối chiếu khớp
+ * - Evidence = screenshot UI màn Kết quả khối (CẤM file:// HTML compare)
  * - KHÔNG xóa KEEP/auto (giữ cho QA/dev check manual)
  * - Bỏ 08-nghintrang
  *
@@ -15,13 +15,14 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
 const { scoreDoc } = require('./verify');
+const { captureChunksPanel, fetchAllChunks } = require('./ocr-ui-capture');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');
 const EXTRACTED = path.join(ROOT, 'extracted');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'results', 'full-suite');
-const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-compare');
-const BASE = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
+const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-ui');
+const BASE = require('./base-url').layBaseUrl();
 const READY_MS = Number(process.env.OCR_READY_TIMEOUT_MS || 180000);
 const POLL_MS = 4000;
 
@@ -75,8 +76,9 @@ function parseAccount(filePath) {
     const m = line.match(/^(email|passw+ord|password)\s*[:=]\s*(.+)$/i);
     if (!m) continue;
     if (!section) section = 'user';
-    if (m[1].toLowerCase() === 'email') acc[section].email = m[2].trim();
-    else acc[section].password = m[2].trim();
+    const rawVal = m[2].trim().replace(/^<|>$/g, '');
+    if (m[1].toLowerCase() === 'email') acc[section].email = rawVal;
+    else acc[section].password = rawVal;
   }
   if (!acc.user.email || !acc.user.password) throw new Error('account.md thiếu User');
   return acc;
@@ -101,6 +103,19 @@ function mimeFor(filePath) {
   if (e === '.docm') return 'application/vnd.ms-word.document.macroEnabled.12';
   if (e === '.xlsm') return 'application/vnd.ms-excel.sheet.macroEnabled.12';
   return 'image/jpeg';
+}
+
+function stripHtml(s) {
+  return String(s)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function authHeaders(token) {
@@ -301,36 +316,15 @@ async function waitDocsDone(api, datasetId, docIds, timeoutMs) {
 }
 
 async function fetchChunks(api, datasetId, docId) {
-  const urls = [
-    `${BASE}/api/v1/datasets/${datasetId}/documents/${docId}/chunks?page=1&page_size=200`,
-    `${BASE}/api/v1/datasets/${datasetId}/chunks?document_id=${docId}&page=1&page_size=200`,
-  ];
-  for (const url of urls) {
-    const res = await api.get(url);
-    const body = await res.json().catch(() => ({}));
-    if (res.status() !== 200 || body?.code !== 0) continue;
-    const chunks = body?.data?.chunks || (Array.isArray(body?.data) ? body.data : []);
-    const text = chunks.map((c) => c.content_with_weight || c.content || c.text || '').filter(Boolean).join('\n');
-    if (text.trim()) return { ok: true, text, chunkCount: chunks.length };
-  }
-  return { ok: false, text: '', chunkCount: 0 };
+  return fetchAllChunks(api, BASE, datasetId, docId);
 }
 
-function writeCompareEvidence(page, runId, fileId, meta, hyp, metrics, sourceFile) {
-  const escape = (s) =>
-    String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const matchPct = Math.max(0, (1 - metrics.cer) * 100).toFixed(2).replace('.', ',') + '%';
-  const htmlPath = path.join(EVIDENCE_DIR, `${runId}__${fileId}__compare.html`);
-  const html = `<!doctype html><meta charset="utf-8"><title>${escape(fileId)}</title>
-  <body style="font-family:Segoe UI,Arial;margin:20px">
-  <h1>Đối chiếu ${escape(fileId)} — ${escape(metrics.verdict)} — khớp ~${matchPct} — CER ${pct(metrics.cer)}</h1>
-  <div>${escape(sourceFile)}</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-    <div><h3>JSON gốc</h3><pre style="white-space:pre-wrap;border:1px solid #ccc;padding:8px;max-height:480px;overflow:auto">${escape(meta.groundTruth.plainText)}</pre></div>
-    <div><h3>Bóc tách hệ thống</h3><pre style="white-space:pre-wrap;border:1px solid #ccc;padding:8px;max-height:480px;overflow:auto">${escape(hyp)}</pre></div>
-  </div></body>`;
-  fs.writeFileSync(htmlPath, html, 'utf8');
-  return htmlPath;
+async function shotUiChunks(page, datasetId, docId, runId, fileId) {
+  const url = `${BASE}/portal/thu-muc/${datasetId}/tai-lieu/${docId}/chunks`;
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 25000 });
+  await page.waitForTimeout(1000);
+  const shot = path.join(EVIDENCE_DIR, `${runId}__${fileId}__ui-chunks.png`);
+  return captureChunksPanel(page, shot);
 }
 
 async function main() {
@@ -491,32 +485,38 @@ async function main() {
           status = w.doc && String(w.doc.run).toUpperCase() === 'FAIL' ? 'FAIL' : 'BLOCKED';
           actual = `File chưa DONE trong dataset nhóm. ${steps[steps.length - 1].note}`;
         } else {
+          const cap = await shotUiChunks(page, ds.id, info.docId, runId, f.id).catch(() => null);
+          if (cap && cap.shots) {
+            evidence.push(...cap.shots);
+            steps.push({
+              step: 'Chụp UI Kết quả khối (scroll hết panel)',
+              result: 'PASS',
+              note: `${cap.shots.length} ảnh, cuộn ${cap.scrollHeight}px, UI ${stripHtml(cap.uiText || '').length} ký tự`,
+            });
+          }
           const chunks = await fetchChunks(api, ds.id, info.docId);
+          const apiText = chunks.ok ? stripHtml(chunks.text) : '';
+          const uiText = cap ? stripHtml(cap.uiText || '') : '';
+          const hyp = uiText.length > apiText.length ? uiText : apiText;
           steps.push({
-            step: 'Lấy chunk',
-            result: chunks.ok ? 'PASS' : 'FAIL',
-            note: chunks.ok ? `${chunks.chunkCount} chunks` : 'empty',
+            step: 'Lấy chunk (API phân trang + UI sau scroll)',
+            result: hyp.trim() ? 'PASS' : 'FAIL',
+            note: `API ${apiText.length} / UI ${uiText.length} ký tự, chunks=${chunks.chunkCount || 0}`,
           });
-          if (!chunks.ok) {
+          if (!hyp.trim()) {
             status = 'FAIL';
-            actual = 'DONE nhưng không lấy được text chunk';
+            actual = 'DONE nhưng không lấy được text chunk (API+UI sau scroll)';
           } else if (g.scoreCer && info.hasJson) {
-            fs.writeFileSync(path.join(EXTRACTED, `${f.id}.txt`), chunks.text, 'utf8');
+            fs.writeFileSync(path.join(EXTRACTED, `${f.id}.txt`), hyp, 'utf8');
             const meta = JSON.parse(fs.readFileSync(info.jsonPath, 'utf8'));
-            metrics = scoreDoc(meta, chunks.text);
+            metrics = scoreDoc(meta, hyp);
             const matchPct = Math.max(0, (1 - metrics.cer) * 100).toFixed(2);
             actual = `Khớp ~${matchPct.replace('.', ',')}%. CER ${pct(metrics.cer)}, WER ${pct(metrics.wer)}, mất dấu ${pct(metrics.diacriticLoss)}. ${metrics.verdict}.`;
             steps.push({ step: 'Đối chiếu JSON gốc', result: 'PASS', note: actual });
-            const htmlPath = writeCompareEvidence(page, runId, f.id, meta, chunks.text, metrics, info.sourceFile);
-            await page.goto('file:///' + htmlPath.replace(/\\/g, '/'), { waitUntil: 'domcontentloaded' });
-            await page.waitForTimeout(300);
-            const shot = path.join(EVIDENCE_DIR, `${runId}__${f.id}__compare.png`);
-            await page.screenshot({ path: shot, fullPage: true });
-            evidence.push(shot, htmlPath);
             status = 'PASS';
           } else {
             status = 'PASS';
-            actual = `DONE, có ${chunks.chunkCount} chunk / ${chunks.text.length} ký tự. Nhóm này không chấm CER (không có / không dùng GT plainText). Giữ trong ${names.dataset}.`;
+            actual = `DONE, có ${chunks.chunkCount || 0} chunk / ${hyp.length} ký tự. Nhóm này không chấm CER (không có / không dùng GT plainText). Giữ trong ${names.dataset}.`;
             steps.push({ step: 'Ghi nhận nội dung', result: 'PASS', note: actual });
           }
         }
@@ -606,7 +606,9 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(2);
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(2);
+  });
+}

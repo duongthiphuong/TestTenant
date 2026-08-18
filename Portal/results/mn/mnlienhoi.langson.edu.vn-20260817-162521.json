@@ -1,0 +1,190 @@
+{
+  "baseUrl": "https://mnlienhoi.langson.edu.vn/",
+  "etestUrl": "https://mnlienhoi-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T08:56:43.101Z",
+  "finishedAt": "2026-08-17T09:25:21.129Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01_login"
+  ],
+  "adminMenuItems": [],
+  "steps": {
+    "01_login": {
+      "status": "FAIL",
+      "message": "exception: page.fill: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#LoginInput_UserNameOrEmailAddress')\n"
+    },
+    "01b_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "02_admin_tintuc_create": {
+      "status": "SKIPPED"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/bai-viet/cac-em-hoc-sinh-khoi-6-chia-se-ve-muc-dich-hoc-tap-html-affa1b8a",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/bai-viet/cac-ban-lop-6-hao-hung-trong-gio-hoat-dong-ngoai-gio-len-lop-html-70cfc44c",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/thu-vien-anh/anh-html-3b930f49",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/media/Gallery/6164fd06e138232926732dd2_000_thumb_Hinh-nen-mot-hoa-tim_ce4eb02278.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/thu-vien-anh/khai-giang-nam-hoc-2021-2022-html-015f91b1",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/api/portal/document-viewer/attachments/download?scope=etp-gallery&amp;contentItemId=etpgl015f91b1bc9f6f8a954e9",
+          "status": "PASS",
+          "message": "HTTP 400"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/thu-vien-anh/ngay-khai-giang-html-d69cbb74",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/media/Gallery/615ffd7da8b0a675bb15df6f_000_thumb_education-idea-concept-reading-researching-exam_a520b36f54.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/thu-vien-anh/we-are-family-html-94041b41",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/media/Gallery/615ffd7da8b0a675bb15df6e_000_thumb_woman-girl-taking-notes_9622edf2a6.jpg",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/video-clip/video-phong-chong-dich-covid-html-eda9f497",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 22,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mnlienhoi.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "SKIPPED"
+    },
+    "07_theme_specific_check": {
+      "status": "SKIPPED"
+    },
+    "08_etest_exams": {
+      "status": "SKIPPED",
+      "message": "Theme MN không hiển thị etest (Ngân hàng câu hỏi) trên menu — không goto ETEST_URL"
+    }
+  },
+  "_fname": "mnlienhoi.langson.edu.vn-20260817-162521.json"
+}

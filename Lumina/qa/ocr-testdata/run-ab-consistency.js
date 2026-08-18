@@ -51,7 +51,7 @@ const { levenshtein } = require('./verify');
 
 const ROOT = __dirname;
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'results', 'ab-doi-chieu');
-const BASE = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
+const BASE = require('./base-url').layBaseUrl();
 const READY_MS = Number(process.env.AB_READY_TIMEOUT_MS || 240000);
 const ANSWER_MS = Number(process.env.AB_ANSWER_TIMEOUT_MS || 120000);
 const STABLE_MS = Number(process.env.AB_STABLE_MS || 3000); // câu trả lời đứng yên bao lâu thì coi là xong

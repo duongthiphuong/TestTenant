@@ -1,0 +1,397 @@
+{
+  "baseUrl": "https://mn1dinhlap.langson.edu.vn/",
+  "etestUrl": "https://mn1dinhlap-etest.langson.edu.vn/admin/exams",
+  "username": "quantri",
+  "expectedTheme": "MN",
+  "detectedTheme": "mamnon-body mamnon-body--home",
+  "themeMatch": true,
+  "startedAt": "2026-08-17T08:56:43.101Z",
+  "finishedAt": "2026-08-17T09:32:55.491Z",
+  "status": "FAIL",
+  "failedSteps": [
+    "01b_admin_menu"
+  ],
+  "adminMenuItems": [
+    "Tổng quan",
+    "Theo loại bài",
+    "Theo tác giả",
+    "Theo lượt xem chi tiết",
+    "Thống kê đăng nhập",
+    "Người dùng",
+    "Vai trò",
+    "Hỏi đáp",
+    "Nhân sự",
+    "Tin tức",
+    "Văn bản pháp quy",
+    "Tài liệu",
+    "Video clip",
+    "Thư viện ảnh",
+    "Đề tài khoa học",
+    "Lịch làm việc",
+    "Infographic",
+    "Câu hỏi thường gặp",
+    "Khai báo",
+    "Thăm dò ý kiến",
+    "Slide ảnh",
+    "Danh sách bình luận (0)",
+    "Hạn chế / chặn email (0)",
+    "Người nhận",
+    "Mẫu tin",
+    "Chiến dịch",
+    "Địa chỉ Mail",
+    "Thông tin cơ quan",
+    "Cấu hình giao diện",
+    "Thư viện tài nguyên",
+    "Danh sách trang (2)",
+    "Cấu hình menu",
+    "Chuyên mục",
+    "Từ khóa",
+    "Tác giả - Nguồn",
+    "Người ký",
+    "Lĩnh vực",
+    "Cơ quan ban hành",
+    "Loại văn bản",
+    "Loại đề tài",
+    "Lĩnh vực nghiên cứu",
+    "Log",
+    "Vai trò",
+    "Hệ số & Đơn giá",
+    "Cộng tác viên",
+    "Bài trả nhuận bút",
+    "Thống kê",
+    "Tổng quan",
+    "Quản lý dung lượng tệp tin",
+    "Quy trình biên tập",
+    "Quản lý đồng bộ",
+    "Hướng dẫn sử dụng"
+  ],
+  "steps": {
+    "01_login": {
+      "status": "PASS",
+      "hasUserTrigger": true,
+      "stillHasLogin": false,
+      "url": "https://mn1dinhlap.langson.edu.vn/"
+    },
+    "01b_admin_menu": {
+      "status": "FAIL",
+      "message": "exception: page.goto: Timeout 5000ms exceeded.\nCall log:\n  - navigating to \"https://mn1dinhlap.langson.edu.vn/Admin\", waiting until \"domcontentloaded\"\n"
+    },
+    "02_admin_tintuc_create": {
+      "status": "PASS",
+      "titleText": "Thêm tin tức",
+      "submitText": "Tạo tin",
+      "hasTitleField": true,
+      "hasChuyenMuc": true,
+      "hasSummary": true,
+      "hasNoiDung": true,
+      "hasAnhDaiDien": true,
+      "hasTinNoiBat": true,
+      "hasTinTieuDiem": true,
+      "hasDongBoTinTuc": true,
+      "hasTrangThaiHienThi": true,
+      "hasYeuCauDangNhap": true,
+      "hasNgayGhim": true,
+      "hasNgayXuatBan": true,
+      "hasNgayHetHan": true,
+      "hasSource": true,
+      "hasTuKhoaInput": true,
+      "hasDanhSachFileText": true,
+      "hasThemFileMoiText": true,
+      "hasTuKhoaText": true,
+      "workflowActions": "SKIPPED",
+      "statusOptions": "PASS"
+    },
+    "03_crawl_public_menu": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/Portal/Sso/SignIn",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/tin-tuc-su-kien/thong-bao",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/tin-tuc-su-kien/hoat-dong-truong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/tin-tuc-su-kien/thi-dua-khen-thuong",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/de-tai-khoa-hoc-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/tin-tuc-su-kien/ky-nang-song",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/gallery-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/video-clip-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/tai-lieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/infographic-categories",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 11,
+      "externalLinks": [],
+      "externalInvalid": []
+    },
+    "04_footer": {
+      "status": "PASS",
+      "checked": [
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/gioi-thieu",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/tin-tuc-su-kien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/hoi-dap",
+          "status": "PASS",
+          "message": "HTTP 200"
+        },
+        {
+          "url": "https://mn1dinhlap.langson.edu.vn/chuyen-muc-nhan-su/doi-ngu-giao-vien",
+          "status": "PASS",
+          "message": "HTTP 200"
+        }
+      ],
+      "truncated": false,
+      "totalFound": 4
+    },
+    "05_theme_check": {
+      "status": "PASS",
+      "detectedTheme": "mamnon-body mamnon-body--home",
+      "expectedTheme": "MN",
+      "themeMatch": true
+    },
+    "06_crawl_admin_menu": {
+      "status": "PASS",
+      "truncated": true,
+      "totalFound": 52,
+      "checkedLinks": [
+        {
+          "url": "/Admin/EducationTrainingPortal.ThongKe/Overview?admin=-613655400",
+          "text": "Tổng quan",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal.ThongKe/ByContentType?admin=-668736866",
+          "text": "Theo loại bài",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal.ThongKe/ByAuthor?admin=-548498655",
+          "text": "Theo tác giả",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal.ThongKe/ViewDetail?admin=593390241",
+          "text": "Theo lượt xem chi tiết",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal.ThongKe/LoginStats?admin=1582588020",
+          "text": "Thống kê đăng nhập",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/Users/Index?admin=244903847",
+          "text": "Người dùng",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/Roles/Index?admin=216286042",
+          "text": "Vai trò",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/HoiDap?admin=-1902297671",
+          "text": "Hỏi đáp",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/NhanSu?admin=1225002868",
+          "text": "Nhân sự",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/TinTuc?admin=861477538",
+          "text": "Tin tức",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/Document?admin=-1755155678",
+          "text": "Văn bản pháp quy",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/Download?admin=-1520094451",
+          "text": "Tài liệu",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/VideoClip?admin=1217450438",
+          "text": "Video clip",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/Gallery?admin=-1163144367",
+          "text": "Thư viện ảnh",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/SangKien?admin=-928023950",
+          "text": "Đề tài khoa học",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/LichLamViec?admin=389748199",
+          "text": "Lịch làm việc",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/Infographic?admin=273906832",
+          "text": "Infographic",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/FAQ?admin=571052894",
+          "text": "Câu hỏi thường gặp",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/KhaiBao?admin=493185570",
+          "text": "Khai báo",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/ThamDoYKien?admin=441497162",
+          "text": "Thăm dò ý kiến",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/SlideShow?admin=1188718014",
+          "text": "Slide ảnh",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/BinhLuan?admin=-1505937603",
+          "text": "Danh sách bình luận (0)",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/EducationTrainingPortal/BinhLuan/ChanEmail?admin=774504535",
+          "text": "Hạn chế / chặn email (0)",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/Portal.TinThu/Subscribers?admin=493175659",
+          "text": "Người nhận",
+          "status": "PASS"
+        },
+        {
+          "url": "/Admin/Portal.TinThu/Templates?admin=909877497",
+          "text": "Mẫu tin",
+          "status": "PASS"
+        }
+      ],
+      "huongDanSuDung": "NOT_CHECKED",
+      "adminMenuItems": [
+        "Tổng quan",
+        "Theo loại bài",
+        "Theo tác giả",
+        "Theo lượt xem chi tiết",
+        "Thống kê đăng nhập",
+        "Người dùng",
+        "Vai trò",
+        "Hỏi đáp",
+        "Nhân sự",
+        "Tin tức",
+        "Văn bản pháp quy",
+        "Tài liệu",
+        "Video clip",
+        "Thư viện ảnh",
+        "Đề tài khoa học",
+        "Lịch làm việc",
+        "Infographic",
+        "Câu hỏi thường gặp",
+        "Khai báo",
+        "Thăm dò ý kiến",
+        "Slide ảnh",
+        "Danh sách bình luận (0)",
+        "Hạn chế / chặn email (0)",
+        "Người nhận",
+        "Mẫu tin",
+        "Chiến dịch",
+        "Địa chỉ Mail",
+        "Thông tin cơ quan",
+        "Cấu hình giao diện",
+        "Thư viện tài nguyên",
+        "Danh sách trang (2)",
+        "Cấu hình menu",
+        "Chuyên mục",
+        "Từ khóa",
+        "Tác giả - Nguồn",
+        "Người ký",
+        "Lĩnh vực",
+        "Cơ quan ban hành",
+        "Loại văn bản",
+        "Loại đề tài",
+        "Lĩnh vực nghiên cứu",
+        "Log",
+        "Vai trò",
+        "Hệ số & Đơn giá",
+        "Cộng tác viên",
+        "Bài trả nhuận bút",
+        "Thống kê",
+        "Tổng quan",
+        "Quản lý dung lượng tệp tin",
+        "Quy trình biên tập",
+        "Quản lý đồng bộ",
+        "Hướng dẫn sử dụng"
+      ]
+    },
+    "07_theme_specific_check": {
+      "status": "PASS"
+    },
+    "08_etest_exams": {
+      "status": "SKIPPED",
+      "message": "Theme MN không hiển thị etest (Ngân hàng câu hỏi) trên menu — không goto ETEST_URL"
+    }
+  },
+  "_fname": "mn1dinhlap.langson.edu.vn-20260817-163255.json"
+}

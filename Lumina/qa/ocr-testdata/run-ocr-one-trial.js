@@ -17,7 +17,7 @@ const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'results', 'full-suite');
 const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-compare');
-const BASE = process.env.LUMINA_BASE_URL || 'https://lumina.qctechnology.vn';
+const BASE = require('./base-url').layBaseUrl();
 const READY_MS = 180000;
 
 function parseAccount(filePath) {
