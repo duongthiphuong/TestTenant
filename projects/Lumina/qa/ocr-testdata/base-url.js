@@ -18,7 +18,7 @@ const MAC_DINH = 'https://lumina.qctechnology.vn';
 const fs = require('fs');
 const path = require('path');
 
-const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
+const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 
 /** Nạp `.env` ở gốc repo. Biến đã có sẵn trong môi trường luôn thắng — đó là cách ghi đè có chủ đích. */
 function napDotEnv() {

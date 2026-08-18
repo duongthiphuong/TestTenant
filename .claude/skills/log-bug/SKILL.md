@@ -53,9 +53,9 @@ node .claude/skills/log-bug/scripts/collect-failure.js --source=<source> --path=
 | Adapter | `--source` | Path mẫu |
 |---|---|---|
 | run-tc | `run-tc` | `results/<project>/<runId>/FAIL/<checkId>.json` |
-| MTTQ engine | `engine` | `MTTQ/qa/engine/results/RESULT-latest.json` |
-| Playwright JSON | `playwright-json` | `Lumina/results/full-suite/playwright-report.json` |
-| Portal MCP batch | `mcp-batch` | `Portal/results/thcs/<tenant>.json` |
+| MTTQ engine | `engine` | `projects/MTTQ/qa/engine/results/RESULT-latest.json` |
+| Playwright JSON | `playwright-json` | `projects/Lumina/results/full-suite/playwright-report.json` |
+| Portal MCP batch | `mcp-batch` | `projects/Portal/results/thcs/<tenant>.json` |
 
 **Thiếu path / không có FAIL** → DỪNG, hỏi user chỉ rõ file hoặc chạy lại test.
 
@@ -173,10 +173,10 @@ ghi chú QA chọn sprint trên app. Cập nhật `ado-sprints.yml` khi có path
 **Format link BUG-LIST (link chính = Sprint Taskboard, không dùng `/_workitems/edit`):**
 
 ```
-#7842 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2033-2026%20form%2010-8%20to%2014-8?workitem=7842
+#7842 — https://dev.azure.com/bpn25106/projects/Portal/_sprints/taskboard/Portal%20Team/Sprint%2033-2026%20form%2010-8%20to%2014-8?workitem=7842
 ```
 
-Cấu hình team: `adoTeam` trong `bug-routing.yml` (Portal/MTTQ → `Portal Team`).
+Cấu hình team: `adoTeam` trong `bug-routing.yml` (projects/Portal/MTTQ → `Portal Team`).
 Work item lên taskboard nhờ `System.IterationPath` đúng sprint — API vẫn tạo qua WIT, URL output
 trỏ `/_sprints/taskboard/...?workitem={id}`.
 

@@ -9,7 +9,7 @@ không được vi phạm**.
 ## Kho này là gì
 
 Kho kiểm thử phần mềm. Chứa **quy trình dùng chung** (`.claude/skills/`) và **kết quả** các đợt
-test, tách theo dự án: `Portal/`, `Lumina/`, `MTTQ/`.
+test, tách theo dự án: `projects/Portal/`, `projects/Lumina/`, `projects/MTTQ/`.
 
 Bối cảnh: dự án tiến độ nhanh (2–3 ngày test), nhiều dự án thuộc cơ quan nhà nước — **truy vết
 và bằng chứng quan trọng ngang với việc tìm ra lỗi**.

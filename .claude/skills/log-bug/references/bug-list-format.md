@@ -1,6 +1,6 @@
 # Format BUG-LIST.md
 
-Mirror [`MTTQ/phanquyen/ket-qua/BUG-LIST.md`](../../../MTTQ/phanquyen/ket-qua/BUG-LIST.md).
+Mirror [`projects/MTTQ/phanquyen/ket-qua/BUG-LIST.md`](../../../../projects/MTTQ/phanquyen/ket-qua/BUG-LIST.md).
 
 Skill log-bug **append hoặc cập nhật** mục khi QA confirm bug và (tùy chọn) sau khi tạo ADO work item.
 

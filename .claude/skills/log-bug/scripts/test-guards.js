@@ -49,7 +49,7 @@ function testAdoGuardConfirmed() {
 
 function testMcpAdapter() {
   const { fromMcpBatch } = require('../adapters/from-mcp-batch');
-  const sample = require('path').join(__dirname, '..', '..', '..', '..', 'Portal', 'results', 'thcs', '4-thcsdaidong.langson.edu.vn-20260730-090351.json');
+  const sample = require('path').join(__dirname, '..', '..', '..', '..', 'projects', 'Portal', 'results', 'thcs', '4-thcsdaidong.langson.edu.vn-20260730-090351.json');
   const b = fromMcpBatch(sample);
   assert.strictEqual(b.project, 'Portal');
   assert.strictEqual(b.status, 'FAIL');

@@ -1,10 +1,10 @@
 # testproject.yml — cấu hình riêng của MỘT dự án.
 # Skill run-tc chứa QUY TRÌNH (không đổi giữa các dự án).
-# File này chứa PHẦN THAY ĐỔI. Copy vào thư mục dự án (Portal/, Lumina/, MTTQ/) rồi điền.
+# File này chứa PHẦN THAY ĐỔI. Copy vào thư mục dự án (projects/Portal/, projects/Lumina/, projects/MTTQ/) rồi điền.
 #
 # MỌI đường dẫn dưới đây tính TƯƠNG ĐỐI TỪ THƯ MỤC DỰ ÁN, không phải từ gốc repo.
-# Ví dụ trong Portal/testproject.yml thì `docs/tenants/Tenant_thcs.xlsx` là
-# `Portal/docs/tenants/Tenant_thcs.xlsx`.
+# Ví dụ trong projects/Portal/testproject.yml thì `docs/tenants/Tenant_thcs.xlsx` là
+# `projects/Portal/docs/tenants/Tenant_thcs.xlsx`.
 #
 # Field đánh dấu [BẮT BUỘC]: thiếu thì run-tc DỪNG và hỏi, không tự đoán.
 

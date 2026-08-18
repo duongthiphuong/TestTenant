@@ -1,7 +1,7 @@
 # Kho kiểm thử — quy trình nhận và chạy một dự án mới
 
 Kho này chứa **quy trình dùng chung** (`.claude/skills/`) và **kết quả** của các đợt kiểm thử, tách theo
-từng dự án: `Portal/`, `Lumina/`, `MTTQ/`.
+từng dự án: `projects/Portal/`, `projects/Lumina/`, `projects/MTTQ/`.
 
 Bối cảnh áp dụng: dự án tiến độ nhanh (2–3 ngày test), bàn giao khách chạy thử một lượt rồi phản hồi để
 dev sửa. Nhiều dự án có tính pháp lý / cơ quan nhà nước — nên **truy vết và bằng chứng quan trọng ngang
@@ -172,7 +172,7 @@ tham khảo, dự án mới nên dùng `run-tc` + `testproject.yml`.
 
 **Load test là đường riêng, không đi qua `run-tc`.** Bốn skill trên đo tính đúng-sai của chức năng;
 đo hiệu năng cần k6 và một quy trình khác hẳn (chia lô, dọn dữ liệu rác, phân biệt lỗi hệ thống với
-lỗi script). Dùng `Portal/perf/PROMPT-load-test.md` — chưng cất từ đợt load test 633 tenant production
+lỗi script). Dùng `projects/Portal/perf/PROMPT-load-test.md` — chưng cất từ đợt load test 633 tenant production
 của Portal, áp được cho mọi dự án.
 
 ### Luồng đầy đủ
@@ -225,7 +225,7 @@ Gõ trong khung chat của Cursor (Agent mode), kèm tham số sau tên lệnh:
 /ui-checklist      docs/payment-flow.md
 /gen-tc-auto       one-time-tournament
 /run-tc            Portal --lane api,security
-/log-bug           MTTQ --source=engine --path=MTTQ/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
+/log-bug           MTTQ --source=engine --path=projects/MTTQ/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
                    ↑ gợi ý: <Portal|Lumina|MTTQ> [--source=...] [--path=...] [--testId=...]
 ```
 
@@ -315,25 +315,25 @@ Ba dự án hiện có:
 
 | Thư mục | Hệ thống | Ghi chú riêng |
 |---|---|---|
-| `Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6, quy trình dùng chung ở `perf/PROMPT-load-test.md` |
-| `Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
-| `MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân. Bố cục **khác hai dự án kia** — test case ở `testcase/` chứ không ở `prompts/`. Đọc `MTTQ/README.md` trước |
+| `projects/Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6, quy trình dùng chung ở `perf/PROMPT-load-test.md` |
+| `projects/Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
+| `projects/MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân. Bố cục **khác hai dự án kia** — test case ở `testcase/` chứ không ở `prompts/`. Đọc `projects/MTTQ/README.md` trước |
 
 **Đường dẫn trong file của một dự án tính từ gốc dự án đó**, không phải gốc repo. Trong
-`MTTQ/prompts/…`, `results/caobang/` nghĩa là `MTTQ/results/caobang/`. Khi cần trỏ sang dự án
-khác thì ghi đủ từ gốc repo (`Lumina/prompts/full-suite/…`).
+`projects/MTTQ/prompts/…`, `results/caobang/` nghĩa là `projects/MTTQ/results/caobang/`. Khi cần trỏ sang dự án
+khác thì ghi đủ từ gốc repo (`projects/Lumina/prompts/full-suite/…`).
 
 ### Quy ước đặt tên
 
-- **Không lặp tên thư mục cha.** Trong `Lumina/` thì thư mục là `qa/playwright-tests`, không phải
+- **Không lặp tên thư mục cha.** Trong `projects/Lumina/` thì thư mục là `qa/playwright-tests`, không phải
   `qa/lumina-playwright-tests`.
-- **Tên thư mục nói đúng phạm vi bộ script, không nói công cụ.** `MTTQ/qa/playwright-pub` (bộ PUB) và
-  `MTTQ/qa/runner` (bộ chạy case nội bộ) tách nhau vì phục vụ hai phân hệ khác nhau — đặt tên theo
+- **Tên thư mục nói đúng phạm vi bộ script, không nói công cụ.** `projects/MTTQ/qa/playwright-pub` (bộ PUB) và
+  `projects/MTTQ/qa/runner` (bộ chạy case nội bộ) tách nhau vì phục vụ hai phân hệ khác nhau — đặt tên theo
   công cụ (`playwright-tests`) thì hai bộ trông như một, và bộ thứ hai không biết đặt tên gì.
 - **Gạch ngang, không gạch dưới**, cho tên thư mục và file mới.
-- **Tên phải nói đúng phạm vi.** `Lumina/prompts/full-suite/` chứa cả 210 case / 8 module — trước đây
+- **Tên phải nói đúng phạm vi.** `projects/Lumina/prompts/full-suite/` chứa cả 210 case / 8 module — trước đây
   nó tên `auth-ocr-test` nên bị hiểu nhầm là chỉ có AUTH với OCR.
-- **Hai tài liệu gần giống nhau thì tên phải tách được chúng ra.** `MTTQ/docs/` có hai danh sách chức
+- **Hai tài liệu gần giống nhau thì tên phải tách được chúng ra.** `projects/MTTQ/docs/` có hai danh sách chức
   năng: `danh-sach-chuc-nang-CHINH-THUC.xlsx` (30 chức năng, hard rule, kèm trạng thái/coder/tester) và
   `danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` (44 chức năng kế thừa cổng V4 cũ, phạm vi **chưa chốt** —
   không dùng làm căn cứ test).
