@@ -21,6 +21,11 @@ const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Applic
 const OUT = path.join(__dirname, 'out');
 const A4 = { width: 794, height: 1123 };
 const PER_CATEGORY = 20;
+const TARGET = (() => {
+  const a = process.argv.find((x) => x.startsWith('--target='));
+  const n = a ? Number(a.split('=')[1]) : 35;
+  return Number.isFinite(n) && n > 0 ? n : 35;
+})();
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const round = (n, p = 2) => Math.round(n * 10 ** p) / 10 ** p;
@@ -36,7 +41,7 @@ const CATEGORIES = {
         + 'Độ khó tăng theo độ phân giải giảm, nén JPEG mạnh dần và góc nghiêng lớn dần.',
     constraint: null,
     spec(i) {
-      const t = i / (PER_CATEGORY - 1);
+      const t = Math.min(1, i / Math.max(TARGET - 1, 1));
       return {
         format: 'jpeg',
         ext: 'jpg',
@@ -63,7 +68,7 @@ const CATEGORIES = {
     constraint: 'table',
     spec(i) {
       const asPdf = i < 5;
-      const t = i / (PER_CATEGORY - 1);
+      const t = Math.min(1, i / Math.max(TARGET - 1, 1));
       const styles = ['', 'zebra', 'borderless', '', 'zebra'];
       return {
         format: asPdf ? 'pdf' : 'png',
@@ -91,7 +96,7 @@ const CATEGORIES = {
         + 'chứ không phải ở OCR. Biến thể: 1 cột, 2 cột, 3 cột, cỡ chữ khác nhau.',
     constraint: null,
     spec(i) {
-      const t = i / (PER_CATEGORY - 1);
+      const t = Math.min(1, i / Math.max(TARGET - 1, 1));
       const cols = i < 12 ? 0 : i < 17 ? 2 : 3;
       return {
         format: 'pdf',
@@ -115,7 +120,7 @@ const CATEGORIES = {
         + 'văn bản số mấy thì độ chính xác tụt dưới mức chấp nhận được.',
     constraint: null,
     spec(i) {
-      const t = i / (PER_CATEGORY - 1);
+      const t = Math.min(1, i / Math.max(TARGET - 1, 1));
       return {
         format: 'jpeg',
         ext: 'jpg',
@@ -147,7 +152,7 @@ const CATEGORIES = {
         + 'nên kết quả sẽ lạc quan hơn thực tế — xem mục Giới hạn trong README.',
     constraint: 'short',
     spec(i) {
-      const t = i / (PER_CATEGORY - 1);
+      const t = Math.min(1, i / Math.max(TARGET - 1, 1));
       return {
         format: 'png',
         ext: 'png',
@@ -205,9 +210,30 @@ async function main() {
     const catEntry = { dir: dirName, code: cat.code, label: cat.label, desc: cat.desc, docs: [] };
     process.stdout.write(`\n[${cat.code}] ${cat.label}\n`);
 
-    for (let i = 0; i < PER_CATEGORY; i++) {
-      seed++;
+    for (let i = 0; i < TARGET; i++) {
       const spec = cat.spec(i);
+      const id = `${cat.code}-${String(i + 1).padStart(2, '0')}`;
+      const fileName = `${id}.${spec.ext}`;
+      const filePath = path.join(dir, fileName);
+      if (fs.existsSync(filePath) && fs.existsSync(path.join(dir, `${id}.json`))) {
+        process.stdout.write(`  ${id}  SKIP (đã có)\n`);
+        const prevMeta = JSON.parse(fs.readFileSync(path.join(dir, `${id}.json`), 'utf8'));
+        catEntry.docs.push({
+          id,
+          file: `${dirName}/${fileName}`,
+          groundTruthFile: `${dirName}/${id}.json`,
+          docType: prevMeta.docType,
+          difficulty: prevMeta.difficulty,
+          bytes: prevMeta.bytes,
+          chars: prevMeta.groundTruth ? prevMeta.groundTruth.charCount : 0,
+          words: prevMeta.groundTruth ? prevMeta.groundTruth.wordCount : 0,
+          tableCells: prevMeta.groundTruth && prevMeta.groundTruth.table ? prevMeta.groundTruth.table.cellCount : 0,
+          keyFacts: prevMeta.groundTruth && prevMeta.groundTruth.keyFacts ? prevMeta.groundTruth.keyFacts.length : 0,
+        });
+        manifest.totalDocs++;
+        continue;
+      }
+      seed = 9000 + Object.keys(CATEGORIES).indexOf(dirName) * 50 + i;
       const { doc, groundTruth } = buildDoc(seed, cat.constraint);
 
       const renderOpts = Object.assign({}, spec.render);
@@ -215,10 +241,6 @@ async function main() {
         renderOpts.rngForJitter = makeRng(seed * 7 + 13);
       }
       const html = buildHtml(doc, renderOpts);
-
-      const id = `${cat.code}-${String(i + 1).padStart(2, '0')}`;
-      const fileName = `${id}.${spec.ext}`;
-      const filePath = path.join(dir, fileName);
 
       const ctx = await getCtx(spec.deviceScaleFactor);
       const page = await ctx.newPage();
