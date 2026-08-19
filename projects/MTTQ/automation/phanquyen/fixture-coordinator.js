@@ -14,9 +14,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, extractToken, parseForm, isDenied, BASE } = require('../../lib/client');
+const { Client, extractToken, parseForm, isDenied, BASE } = require('../lib/client');
 const { plain, docTrangThaiHoSo } = require('./lib/dom');
-const { val, co, bienBatBuoc, congChanGhi } = require('../../lib/cli');
+const { val, co, bienBatBuoc, congChanGhi } = require('../lib/cli');
 
 const LIST = co('list');
 const REMOVE = co('remove');

@@ -15,8 +15,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client } = require('../../lib/client');
-const { co, dung, bienBatBuoc, congChanGhi } = require('../../lib/cli');
+const { Client } = require('../lib/client');
+const { co, dung, bienBatBuoc, congChanGhi } = require('../lib/cli');
 
 const DS = path.join(__dirname, '..', 'tai-khoan', 'tai-khoan.json');
 const KHONG_VAI_TRO = /^\(không vai trò\)$/i;

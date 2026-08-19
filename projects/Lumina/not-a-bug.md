@@ -16,7 +16,7 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 - **Đối chứng:** cùng 48 câu, cùng hệ thống, chỉ khác công cụ đo — 16 câu lệch → **5**;
   khớp dữ kiện 64,58% → **77,50%**.
 - **Đã xử lý:** thêm `CHU_MO_DAU`, sửa `docTraLoiCuoi`, và nâng thành luật chung
-  `shared/qa-integrity/ve-sinh.js` (`E-01b`).
+  `shared/measurement-integrity/ve-sinh.js` (`E-01b`).
 - **File:** `results/ab-doi-chieu/AB-REPORT-20260817-175514.md` (đã gắn cảnh báo ⛔ ở đầu)
 
 ### N-02 · 8 câu BỎ QUA trong run `20260817-193139`

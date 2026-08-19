@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 const { Client, isDenied, BASE } = require('../../lib/client');
 // `E-02` — dấu vân tay môi trường dùng chung, đặt ở `shared/` chứ không copy (`D-03`).
-const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../../shared/measurement-integrity/dau-van-tay');
 
 /**
  * Dấu vân tay dựng MỘT LẦN lúc nạp module, dùng lại cho mọi báo cáo nhóm — để ba file RESULT.md

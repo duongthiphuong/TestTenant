@@ -13,8 +13,8 @@ const path = require('path');
 const { chromium } = require('playwright-core');
 const { scoreDoc } = require('./verify');
 // Toàn vẹn phép đo dùng chung — E-01b và E-02. Đặt ở shared/ chứ không copy (D-03).
-const { laChuoiMau } = require('../../../../shared/qa-integrity/ve-sinh');
-const { dauVanTay, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
+const { laChuoiMau } = require('../../../../shared/measurement-integrity/ve-sinh');
+const { dauVanTay, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');

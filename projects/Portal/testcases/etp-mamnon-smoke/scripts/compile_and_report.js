@@ -20,7 +20,7 @@ const path = require('path');
 // KHÔNG áp `E-01b` ở đây: script này chỉ TỔNG HỢP file JSON do `mamnon_admin_batch.js` sinh ra,
 // nó không đọc gì từ sản phẩm. Assertion vệ sinh phải đặt ở chỗ dữ liệu được ĐỌC VỀ, không đặt ở
 // chỗ dữ liệu được gộp lại — đặt sai chỗ thì nó kiểm được đúng cái mình vừa tự viết ra.
-const { dauVanTay, khoiMarkdown } = require('../../../../../shared/qa-integrity/dau-van-tay');
+const { dauVanTay, khoiMarkdown } = require('../../../../../shared/measurement-integrity/dau-van-tay');
 
 // ====================== CONFIG — sửa mỗi lần chạy batch mới ======================
 const RESULT_DIR = path.join(__dirname, '..', '..', '..', 'reports', 'mn');

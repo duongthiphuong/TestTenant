@@ -51,7 +51,7 @@ nhận việc. Ghi file trước, log ADO sau. Lệch nhau thì file đúng. L�
 ## Chạy
 
 ```bash
-node shared/qa-integrity/selftest.js                    # E-01a — dụng cụ đo chung
+node shared/measurement-integrity/selftest.js                    # E-01a — dụng cụ đo chung
 node projects/Lumina/automation/ocr-testdata/ab-selftest.js     # E-01a — bộ chấm A/B
 cd projects/Lumina/automation/ocr-testdata
 node run-ab-consistency.js --dry-run                    # xem trước, không đụng hệ thống

@@ -15,9 +15,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, isDenied, BASE } = require('../../lib/client');
+const { Client, isDenied, BASE } = require('../lib/client');
 const { docTrangThaiHoSo } = require('./lib/dom');
-const { val, bienBatBuoc } = require('../../lib/cli');
+const { val, bienBatBuoc } = require('../lib/cli');
 const CASES = require('./cases');
 
 const ONLY = val('only')?.split(',').map((s) => s.trim());

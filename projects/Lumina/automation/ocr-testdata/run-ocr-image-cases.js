@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
 // `E-02` — dấu vân tay môi trường, dùng chung ở `shared/` (`D-03`).
-const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');

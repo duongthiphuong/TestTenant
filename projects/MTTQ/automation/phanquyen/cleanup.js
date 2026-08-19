@@ -11,9 +11,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, isDenied } = require('../../lib/client');
+const { Client, isDenied } = require('../lib/client');
 const { plain } = require('./lib/dom');
-const { val, co, bienBatBuoc } = require('../../lib/cli');
+const { val, co, bienBatBuoc } = require('../lib/cli');
 
 const CONFIRM = co('confirm');
 const WHAT = val('what', 'all');

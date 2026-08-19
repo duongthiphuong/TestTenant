@@ -10,8 +10,8 @@
 // Mọi tài khoản tạo ra mang tiền tố QA-AUTOTEST- và được ghi vào ctx.soDon NGAY sau khi
 // tạo — trước cả khi assert — để case crash giữa chừng vẫn dọn được.
 
-const { isDenied } = require('../../../lib/client');
-const { PASS, FAIL, BLOCKED } = require('../../../lib/ket-luan');
+const { isDenied } = require('../../lib/client');
+const { PASS, FAIL, BLOCKED } = require('../../lib/ket-luan');
 
 const P = 'QA-AUTOTEST-ph';
 

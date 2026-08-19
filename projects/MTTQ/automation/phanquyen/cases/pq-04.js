@@ -4,8 +4,8 @@
 // Mô tả bằng lời của từng case: ../../testcase/testcase.md (cùng ID).
 // Ba kết luận được phép và luật chấm: ../lib/ket-luan.js.
 
-const { isDenied } = require('../../../lib/client');
-const { PASS, FAIL, BLOCKED } = require('../../../lib/ket-luan');
+const { isDenied } = require('../../lib/client');
+const { PASS, FAIL, BLOCKED } = require('../../lib/ket-luan');
 
 module.exports = [
   {

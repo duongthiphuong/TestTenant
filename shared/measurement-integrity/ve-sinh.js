@@ -16,7 +16,7 @@
  * sửa dụng cụ: 5 câu lệch, 77,50%. Suýt log thành bug sản phẩm.
  *
  * DÙNG:
- *   const { kiemVeSinh } = require('<repo>/shared/qa-integrity/ve-sinh');
+ *   const { kiemVeSinh } = require('<repo>/shared/measurement-integrity/ve-sinh');
  *   const vs = kiemVeSinh(mau);            // mau = [{ id, text }, ...] theo ĐÚNG thứ tự đã chạy
  *   if (!vs.sach) { ...ghi INVALIDATED, không chấm... }
  */

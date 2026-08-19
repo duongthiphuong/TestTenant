@@ -17,8 +17,8 @@ const { chromium } = require('playwright-core');
 const { scoreDoc } = require('./verify');
 const { captureChunksPanel, fetchAllChunks } = require('./ocr-ui-capture');
 // Toàn vẹn phép đo dùng chung — `E-01b` và `E-02`. Đặt ở `shared/` chứ không copy vào từng dự án (`D-03`).
-const { kiemVeSinh } = require('../../../../shared/qa-integrity/ve-sinh');
-const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
+const { kiemVeSinh } = require('../../../../shared/measurement-integrity/ve-sinh');
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');

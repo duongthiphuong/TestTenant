@@ -21,7 +21,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { sheet, workbook } = require('../script/lib/xlsx');
+const { sheet, workbook } = require('../../automation/phanquyen/lib/xlsx');
 
 // ---------- đọc testcase.md ----------
 // Tag kỹ thuật thiết kế của từng nhóm (ký hiệu lấy từ
@@ -101,7 +101,7 @@ for (const c of cases) {
 }
 
 // ---------- dựng sheet 2: đối chiếu với code ----------
-const CODE = require('../script/cases').map((c) => ({ id: c.id, ten: c.ten }));
+const CODE = require('../../automation/phanquyen/cases').map((c) => ({ id: c.id, ten: c.ten }));
 const idKichBan = new Set(cases.map((c) => c.id));
 const idCode = new Set(CODE.map((c) => c.id));
 

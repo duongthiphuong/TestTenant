@@ -50,8 +50,8 @@ const { soSanhCap, tongHop, VERDICT, loose } = require('./ab-score');
 // Bộ kiểm toàn vẹn phép đo dùng chung cho mọi dự án — `E-01b` và `E-02`.
 // Ở `shared/` chứ không copy vào từng dự án (`D-03`): bản sao sẽ trôi khỏi nhau, rồi hai dự án
 // dùng hai danh sách chuỗi mẫu khác nhau mà tưởng là giống.
-const { kiemVeSinh } = require('../../../../shared/qa-integrity/ve-sinh');
-const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
+const { kiemVeSinh } = require('../../../../shared/measurement-integrity/ve-sinh');
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 const { levenshtein } = require('./verify');
 
 const ROOT = __dirname;

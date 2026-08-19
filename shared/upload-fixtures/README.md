@@ -3,7 +3,7 @@
 Dùng cho **cả ba dự án** (`Portal/`, `Lumina/`, `MTTQ/`). Data không commit — sinh lại bằng script.
 
 ```bash
-cd shared/upload-testdata
+cd shared/upload-fixtures
 node gen-upload-testdata.js        # sinh vào data/ (117 file · 273 MB) + ghi TEST_DATA_MANIFEST.csv
 node verify-upload-testdata.js     # tự kiểm 10 nhóm, exit 1 nếu có FAIL
 ```
@@ -58,7 +58,7 @@ vào sổ, **không** kết luận PASS/FAIL. Trong manifest, 32/117 dòng đang
 ## 2. Cấu trúc
 
 ```
-shared/upload-testdata/
+shared/upload-fixtures/
 ├── limits.json                  ← registry rule + câu hỏi mở (nguồn duy nhất của mọi mốc MAX)
 ├── gen-upload-testdata.js       ← sinh data (chỉ dùng module sẵn của Node, không cài thêm gì)
 ├── verify-upload-testdata.js    ← tự kiểm 10 nhóm

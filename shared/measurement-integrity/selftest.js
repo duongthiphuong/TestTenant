@@ -5,7 +5,7 @@
  * Nghe hơi vòng vo, nhưng đây đúng là chỗ dễ hỏng nhất: `ve-sinh.js` là dụng cụ đo của dụng cụ đo.
  * Nó hỏng thì mọi lượt chạy đều báo "SẠCH" và ta quay về đúng tình trạng chưa có gì.
  *
- *   node shared/qa-integrity/selftest.js
+ *   node shared/measurement-integrity/selftest.js
  */
 const { kiemVeSinh, laChuoiMau } = require('./ve-sinh');
 const { cheTaiKhoan, xacNhanDungHe } = require('./dau-van-tay');
@@ -120,8 +120,8 @@ la('bỏ qua khi không khai báo dự kiến', xacNhanDungHe('https://a.test', 
 
 // ── kết quả ─────────────────────────────────────────────────────────────────
 if (hong.length) {
-  console.error(`✗ qa-integrity selftest: ${dat} đạt, ${hong.length} HỎNG`);
+  console.error(`✗ measurement-integrity selftest: ${dat} đạt, ${hong.length} HỎNG`);
   for (const h of hong) console.error('   - ' + h);
   process.exit(1);
 }
-console.log(`✓ qa-integrity selftest: ${dat} đạt, 0 hỏng`);
+console.log(`✓ measurement-integrity selftest: ${dat} đạt, 0 hỏng`);

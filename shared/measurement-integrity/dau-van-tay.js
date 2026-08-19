@@ -13,7 +13,7 @@
  * khác dữ liệu, và khác sơ đồ route (`/portal/thu-muc` vs `/thu-muc`).
  *
  * DÙNG:
- *   const { dauVanTay, khoiMarkdown, xacNhanDungHe } = require('<repo>/shared/qa-integrity/dau-van-tay');
+ *   const { dauVanTay, khoiMarkdown, xacNhanDungHe } = require('<repo>/shared/measurement-integrity/dau-van-tay');
  *   xacNhanDungHe(BASE, duKien);          // ném lỗi nếu lệch — gọi TRƯỚC khi chạy
  *   const vt = dauVanTay({ baseUrl: BASE, taiKhoan: email });
  *   fs.writeFileSync(f, khoiMarkdown(vt) + noiDungBaoCao);

@@ -608,11 +608,11 @@ QC/
 │          tầng nào — vd Portal có `perf/` (bộ k6) và `verify/` (đối chiếu claim).
 │
 ├── shared/                   ← dùng chung, KHÔNG copy vào từng dự án  D-03
-│   ├── qa-integrity/         ← toàn vẹn phép đo                  E-01 · E-02
+│   ├── measurement-integrity/  ← toàn vẹn phép đo               E-01 · E-02
 │   │   ├── ve-sinh.js            assertion vệ sinh + danh sách chuỗi mẫu
 │   │   ├── dau-van-tay.js        dấu vân tay môi trường + chặn sai hệ
 │   │   └── selftest.js           self-test của chính bộ trên     E-01a
-│   └── upload-testdata/      ← bộ file test dùng chung (data/ đã .gitignore)
+│   └── upload-fixtures/      ← bộ file test upload (data/ đã .gitignore)
 │
 ├── .claude/skills/           ← 8 quy trình, NƠI DUY NHẤT chứa nội dung
 │   ├── gen-tc-manual/  gen-tc-auto/  ui-checklist/      lớp K
@@ -759,15 +759,15 @@ nào **đã có răng**, luật nào mới nằm trên giấy.
 | `K-01` `K-02` | `gen-tc-manual` · `ui-checklist` · `run-tc` Phase 0 | tài liệu |
 | `K-03` | `decisions.md` · `not-a-bug.md` · `pending/` của 3 dự án · `update-knowledge` | **file đã tạo** |
 | `K-04` `K-05` `K-06` | `gen-tc-manual` · `gen-tc-auto` | tài liệu |
-| `E-01a` self-test | `shared/qa-integrity/selftest.js` (29 assertion) · `ab-selftest.js` (56) · `run-tc` Phase 0.4 | **code chạy được** |
-| `E-01b` vệ sinh | `shared/qa-integrity/ve-sinh.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
-| `E-02` vân tay + đúng hệ | `shared/qa-integrity/dau-van-tay.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
+| `E-01a` self-test | `shared/measurement-integrity/selftest.js` (29 assertion) · `ab-selftest.js` (56) · `run-tc` Phase 0.4 | **code chạy được** |
+| `E-01b` vệ sinh | `shared/measurement-integrity/ve-sinh.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
+| `E-02` vân tay + đúng hệ | `shared/measurement-integrity/dau-van-tay.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
 | `E-03` | `run-tc` Phase 7 | tài liệu |
 | `E-04` INVALIDATED | `run-ab-consistency.js` — không sạch thì **không gọi `tongHop`** | **code chạy được** |
 | `E-05` phân loại | `analyze-failure` (skill mới) | tài liệu |
 | `D-01` fixture đăng ký | `run-tc` Phase 6.9 · `README.md` Lumina đã đăng ký 2 fixture | **một phần** |
 | `D-02` verify cleanup | `run-tc` Phase 6.9 · `cleanup-qa-testdata.js` | code có sẵn |
-| `D-03` shared | `shared/qa-integrity/` đặt ở `shared/`, không copy | **đã theo** |
+| `D-03` shared | `shared/measurement-integrity/` đặt ở `shared/`, không copy | **đã theo** |
 | `D-04` không commit secret | `.gitignore` · `.env.example` · `log-bug` luật 3 | **đã theo** |
 | `H-01`…`H-03` | `gen-tc-*` · `log-bug` · `verify-bug` | tài liệu |
 | `H-04` nguồn sự thật | `log-bug` Phase 5 · `verify-bug` Phase 5 · README 3 dự án | **đã chốt** |

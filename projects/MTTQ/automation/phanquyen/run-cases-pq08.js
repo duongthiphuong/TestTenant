@@ -13,8 +13,8 @@
 
 const fs = require('fs');
 const path = require('path');
-const { Client, BASE } = require('../../lib/client');
-const { val, bienBatBuoc, dung } = require('../../lib/cli');
+const { Client, BASE } = require('../lib/client');
+const { val, bienBatBuoc, dung } = require('../lib/cli');
 const CASES = require('./cases/pq-08');
 
 const ONLY = val('only')?.split(',').map((s) => s.trim());
