@@ -1,0 +1,765 @@
+{
+  "slug": "docx",
+  "round1": [
+    {
+      "id": "DOCX-01",
+      "file": "DOCX-01.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 77.74,
+      "cer": 0.2226233453670277,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\01-DOCX-01\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\01-DOCX-01\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 727,
+      "scrollHeight": 780,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a3bbd4496c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~77,74%. CER 22,26%. KHÔNG ĐẠT. [ui 727c, cuộn 780px]"
+    },
+    {
+      "id": "DOCX-02",
+      "file": "DOCX-02.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 37.19,
+      "cer": 0.6280834914611005,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\02-DOCX-02\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1203,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a258dda96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~37,19%. CER 62,81%. KHÔNG ĐẠT. [ui 1203c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-03",
+      "file": "DOCX-03.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 62.51,
+      "cer": 0.3748810656517602,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\03-DOCX-03\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\03-DOCX-03\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 789,
+      "scrollHeight": 828,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a68082c96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~62,51%. CER 37,49%. KHÔNG ĐẠT. [ui 789c, cuộn 828px]"
+    },
+    {
+      "id": "DOCX-04",
+      "file": "DOCX-04.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 60.18,
+      "cer": 0.3981788079470199,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\04-DOCX-04\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\04-DOCX-04\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 750,
+      "scrollHeight": 732,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/e54d2d2a97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~60,18%. CER 39,82%. KHÔNG ĐẠT. [ui 750c, cuộn 732px]"
+    },
+    {
+      "id": "DOCX-05",
+      "file": "DOCX-05.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 61.81,
+      "cer": 0.38187976291278575,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\05-DOCX-05\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\05-DOCX-05\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 753,
+      "scrollHeight": 732,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/e903ca6e97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~61,81%. CER 38,19%. KHÔNG ĐẠT. [ui 753c, cuộn 732px]"
+    },
+    {
+      "id": "DOCX-06",
+      "file": "DOCX-06.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 48.22,
+      "cer": 0.5177966101694915,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\06-DOCX-06\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1125,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/ec779de297c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~48,22%. CER 51,78%. KHÔNG ĐẠT. [ui 1125c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-07",
+      "file": "DOCX-07.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 58.16,
+      "cer": 0.41843971631205673,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\07-DOCX-07\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\07-DOCX-07\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 697,
+      "scrollHeight": 776,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a510ff096c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~58,16%. CER 41,84%. KHÔNG ĐẠT. [ui 697c, cuộn 776px]"
+    },
+    {
+      "id": "DOCX-08",
+      "file": "DOCX-08.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 41.96,
+      "cer": 0.5803782505910166,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\08-DOCX-08\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1121,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/f0132eda97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~41,96%. CER 58,04%. KHÔNG ĐẠT. [ui 1121c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-09",
+      "file": "DOCX-09.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 69.21,
+      "cer": 0.3078730904817861,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\09-DOCX-09\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\09-DOCX-09\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 811,
+      "scrollHeight": 1000,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a7edd9a96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~69,21%. CER 30,79%. KHÔNG ĐẠT. [ui 811c, cuộn 1000px]"
+    },
+    {
+      "id": "DOCX-10",
+      "file": "DOCX-10.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 69.32,
+      "cer": 0.30677764565992865,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\10-DOCX-10\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\10-DOCX-10\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 803,
+      "scrollHeight": 976,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/f3a75e4097c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~69,32%. CER 30,68%. KHÔNG ĐẠT. [ui 803c, cuộn 976px]"
+    },
+    {
+      "id": "DOCX-11",
+      "file": "DOCX-11.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 63.94,
+      "cer": 0.36061684460260973,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\11-DOCX-11\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\11-DOCX-11\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 661,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/f70aaa2497c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~63,94%. CER 36,06%. KHÔNG ĐẠT. [ui 661c, cuộn 784px]"
+    },
+    {
+      "id": "DOCX-12",
+      "file": "DOCX-12.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 38.33,
+      "cer": 0.6166666666666667,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\12-DOCX-12\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1036,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/fafd289697c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~38,33%. CER 61,67%. KHÔNG ĐẠT. [ui 1036c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-13",
+      "file": "DOCX-13.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 54.3,
+      "cer": 0.4569842738205365,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\13-DOCX-13\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\13-DOCX-13\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 719,
+      "scrollHeight": 872,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/fe82f4aa97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~54,3%. CER 45,70%. KHÔNG ĐẠT. [ui 719c, cuộn 872px]"
+    },
+    {
+      "id": "DOCX-14",
+      "file": "DOCX-14.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 51.92,
+      "cer": 0.48075278015397777,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\14-DOCX-14\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\14-DOCX-14\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 720,
+      "scrollHeight": 768,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/01f7fbda97c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~51,92%. CER 48,08%. KHÔNG ĐẠT. [ui 720c, cuộn 768px]"
+    },
+    {
+      "id": "DOCX-15",
+      "file": "DOCX-15.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 52.01,
+      "cer": 0.47986289631533846,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\15-DOCX-15\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\15-DOCX-15\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 720,
+      "scrollHeight": 768,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/058c74d897c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~52,01%. CER 47,99%. KHÔNG ĐẠT. [ui 720c, cuộn 768px]"
+    },
+    {
+      "id": "DOCX-16",
+      "file": "DOCX-16.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 51.75,
+      "cer": 0.4825234441602728,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\16-DOCX-16\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\16-DOCX-16\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 720,
+      "scrollHeight": 768,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/09e9aca897c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~51,75%. CER 48,25%. KHÔNG ĐẠT. [ui 720c, cuộn 768px]"
+    },
+    {
+      "id": "DOCX-17",
+      "file": "DOCX-17.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 28.06,
+      "cer": 0.7194388777555111,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\17-DOCX-17\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1362,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/0ca81f4c97c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~28,06%. CER 71,94%. KHÔNG ĐẠT. [ui 1362c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-18",
+      "file": "DOCX-18.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 62.97,
+      "cer": 0.37028301886792453,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\18-DOCX-18\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\18-DOCX-18\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 656,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/0fe10e1c97c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~62,97%. CER 37,03%. KHÔNG ĐẠT. [ui 656c, cuộn 784px]"
+    },
+    {
+      "id": "DOCX-19",
+      "file": "DOCX-19.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 64.14,
+      "cer": 0.358604091456077,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\19-DOCX-19\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\19-DOCX-19\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 656,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/1317599297c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~64,14%. CER 35,86%. KHÔNG ĐẠT. [ui 656c, cuộn 784px]"
+    },
+    {
+      "id": "DOCX-20",
+      "file": "DOCX-20.docx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 63.81,
+      "cer": 0.3618817852834741,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\20-DOCX-20\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\20-DOCX-20\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 652,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/18bd3de497c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~63,81%. CER 36,19%. KHÔNG ĐẠT. [ui 652c, cuộn 784px]"
+    }
+  ],
+  "round2": [
+    {
+      "id": "DOCX-01",
+      "file": "DOCX-01.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 77.74,
+      "cer": 0.2226233453670277,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\01-DOCX-01\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\01-DOCX-01\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 727,
+      "scrollHeight": 780,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a3bbd4496c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~77,74%. CER 22,26%. KHÔNG ĐẠT. [ui 727c, cuộn 780px]"
+    },
+    {
+      "id": "DOCX-02",
+      "file": "DOCX-02.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 37.19,
+      "cer": 0.6280834914611005,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\02-DOCX-02\\r2-ui-chunks.png"
+      ],
+      "uiChars": 1203,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a258dda96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~37,19%. CER 62,81%. KHÔNG ĐẠT. [ui 1203c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-03",
+      "file": "DOCX-03.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 62.51,
+      "cer": 0.3748810656517602,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\03-DOCX-03\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\03-DOCX-03\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 789,
+      "scrollHeight": 828,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a68082c96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~62,51%. CER 37,49%. KHÔNG ĐẠT. [ui 789c, cuộn 828px]"
+    },
+    {
+      "id": "DOCX-04",
+      "file": "DOCX-04.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 60.18,
+      "cer": 0.3981788079470199,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\04-DOCX-04\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\04-DOCX-04\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 750,
+      "scrollHeight": 732,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/e54d2d2a97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~60,18%. CER 39,82%. KHÔNG ĐẠT. [ui 750c, cuộn 732px]"
+    },
+    {
+      "id": "DOCX-05",
+      "file": "DOCX-05.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 61.81,
+      "cer": 0.38187976291278575,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\05-DOCX-05\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\05-DOCX-05\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 753,
+      "scrollHeight": 732,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/e903ca6e97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~61,81%. CER 38,19%. KHÔNG ĐẠT. [ui 753c, cuộn 732px]"
+    },
+    {
+      "id": "DOCX-06",
+      "file": "DOCX-06.docx",
+      "round": 2,
+      "status": "FAIL",
+      "actual": "Sau reload UI chưa «Sẵn sàng» (thấy: Lỗi) — chưa mở chunks",
+      "matchPercent": null,
+      "cer": null
+    },
+    {
+      "id": "DOCX-07",
+      "file": "DOCX-07.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 58.16,
+      "cer": 0.41843971631205673,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\07-DOCX-07\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\07-DOCX-07\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 697,
+      "scrollHeight": 776,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a510ff096c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~58,16%. CER 41,84%. KHÔNG ĐẠT. [ui 697c, cuộn 776px]"
+    },
+    {
+      "id": "DOCX-08",
+      "file": "DOCX-08.docx",
+      "round": 2,
+      "status": "FAIL",
+      "actual": "Sau reload UI chưa «Sẵn sàng» (thấy: Lỗi) — chưa mở chunks",
+      "matchPercent": null,
+      "cer": null
+    },
+    {
+      "id": "DOCX-09",
+      "file": "DOCX-09.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 69.21,
+      "cer": 0.3078730904817861,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\09-DOCX-09\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\09-DOCX-09\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 811,
+      "scrollHeight": 1000,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/3a7edd9a96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~69,21%. CER 30,79%. KHÔNG ĐẠT. [ui 811c, cuộn 1000px]"
+    },
+    {
+      "id": "DOCX-10",
+      "file": "DOCX-10.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 69.32,
+      "cer": 0.30677764565992865,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\10-DOCX-10\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\10-DOCX-10\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 803,
+      "scrollHeight": 976,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/f3a75e4097c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~69,32%. CER 30,68%. KHÔNG ĐẠT. [ui 803c, cuộn 976px]"
+    },
+    {
+      "id": "DOCX-11",
+      "file": "DOCX-11.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 63.94,
+      "cer": 0.36061684460260973,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\11-DOCX-11\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\11-DOCX-11\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 661,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/f70aaa2497c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~63,94%. CER 36,06%. KHÔNG ĐẠT. [ui 661c, cuộn 784px]"
+    },
+    {
+      "id": "DOCX-12",
+      "file": "DOCX-12.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 38.33,
+      "cer": 0.6166666666666667,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\12-DOCX-12\\r2-ui-chunks.png"
+      ],
+      "uiChars": 1036,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/fafd289697c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~38,33%. CER 61,67%. KHÔNG ĐẠT. [ui 1036c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-13",
+      "file": "DOCX-13.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 54.3,
+      "cer": 0.4569842738205365,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\13-DOCX-13\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\13-DOCX-13\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 719,
+      "scrollHeight": 872,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/fe82f4aa97c711f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~54,3%. CER 45,70%. KHÔNG ĐẠT. [ui 719c, cuộn 872px]"
+    },
+    {
+      "id": "DOCX-14",
+      "file": "DOCX-14.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 51.92,
+      "cer": 0.48075278015397777,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\14-DOCX-14\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\14-DOCX-14\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 720,
+      "scrollHeight": 768,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/01f7fbda97c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~51,92%. CER 48,08%. KHÔNG ĐẠT. [ui 720c, cuộn 768px]"
+    },
+    {
+      "id": "DOCX-15",
+      "file": "DOCX-15.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 52.01,
+      "cer": 0.47986289631533846,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\15-DOCX-15\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\15-DOCX-15\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 720,
+      "scrollHeight": 768,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/058c74d897c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~52,01%. CER 47,99%. KHÔNG ĐẠT. [ui 720c, cuộn 768px]"
+    },
+    {
+      "id": "DOCX-16",
+      "file": "DOCX-16.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 51.75,
+      "cer": 0.4825234441602728,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\16-DOCX-16\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\16-DOCX-16\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 720,
+      "scrollHeight": 768,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/09e9aca897c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~51,75%. CER 48,25%. KHÔNG ĐẠT. [ui 720c, cuộn 768px]"
+    },
+    {
+      "id": "DOCX-17",
+      "file": "DOCX-17.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 28.06,
+      "cer": 0.7194388777555111,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\17-DOCX-17\\r2-ui-chunks.png"
+      ],
+      "uiChars": 1362,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/0ca81f4c97c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~28,06%. CER 71,94%. KHÔNG ĐẠT. [ui 1362c, cuộn 827px]"
+    },
+    {
+      "id": "DOCX-18",
+      "file": "DOCX-18.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 62.97,
+      "cer": 0.37028301886792453,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\18-DOCX-18\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\18-DOCX-18\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 656,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/0fe10e1c97c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~62,97%. CER 37,03%. KHÔNG ĐẠT. [ui 656c, cuộn 784px]"
+    },
+    {
+      "id": "DOCX-19",
+      "file": "DOCX-19.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 64.14,
+      "cer": 0.358604091456077,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\19-DOCX-19\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\19-DOCX-19\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 656,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/1317599297c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~64,14%. CER 35,86%. KHÔNG ĐẠT. [ui 656c, cuộn 784px]"
+    },
+    {
+      "id": "DOCX-20",
+      "file": "DOCX-20.docx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 63.81,
+      "cer": 0.3618817852834741,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\20-DOCX-20\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\06-docx-heading\\20-DOCX-20\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 652,
+      "scrollHeight": 784,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/18bd3de497c811f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~63,81%. CER 36,19%. KHÔNG ĐẠT. [ui 652c, cuộn 784px]"
+    }
+  ],
+  "reloadLog": [
+    {
+      "id": "DOCX-01",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-02",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-03",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-04",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-05",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-06",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-07",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-08",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-09",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-10",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-11",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-12",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-13",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-14",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-15",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-16",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-17",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-18",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-19",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "DOCX-20",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    }
+  ]
+}

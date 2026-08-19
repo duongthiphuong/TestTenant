@@ -3,9 +3,11 @@
  * OCR 2 vòng reload — đúng plan QA:
  *   1 nhóm = 1 bộ QA-AUTOTEST-OCR-KEEP-<slug> = đúng 20 file (đã dọn 21+)
  *   Mỗi file: mở UI → chụp L1 → «Xử lý lại tài liệu» → chụp L2 → so Δ
- *   Kết quả gom theo folder nhóm: results/full-suite/ocr-reload/<runId>/<slug>/
+ *   Kết quả gom theo folder nhóm: reports/full-suite/ocr-reload/<runId>/<slug>/
  *
- *   node run-ocr-reload-rounds.js --headed --per-group=20 --only=anh
+ *   node run-ocr-reload-rounds.js --headed --per-group=20 --only=anh,bang,in,mo,viettay
+ *   Nối vào folder cũ: --continue-dir=20260818-112950 --only=docx,excel,acroform,dangongu
+ *   Không chạy 08-nghintrang (nặng) và 10-macro-js (UI từ chối .docm).
  */
 const fs = require('fs');
 const path = require('path');
@@ -44,10 +46,10 @@ const GROUPS = [
   { dir: '03-in', slug: 'in', label: 'In (PDF text)', media: /\.pdf$/i, scoreCer: true },
   { dir: '04-mo', slug: 'mo', label: 'Mờ / nhiễu', media: /\.(jpg|jpeg|png)$/i, scoreCer: true },
   { dir: '05-viettay', slug: 'viettay', label: 'Viết tay', media: /\.(jpg|jpeg|png)$/i, scoreCer: true },
-  { dir: '06-docx-heading', slug: 'docx', label: 'DOCX heading', media: /\.docx$/i, scoreCer: false },
+  { dir: '06-docx-heading', slug: 'docx', label: 'DOCX heading', media: /\.docx$/i, scoreCer: true },
   { dir: '07-excel-sheet', slug: 'excel', label: 'Excel sheet', media: /\.xlsx$/i, scoreCer: false },
   { dir: '09-acroform', slug: 'acroform', label: 'AcroForm', media: /\.pdf$/i, scoreCer: false },
-  { dir: '11-dangongu', slug: 'dangongu', label: 'Đa ngôn ngữ', media: /\.pdf$/i, scoreCer: false },
+  { dir: '11-dangongu', slug: 'dangongu', label: 'Đa ngôn ngữ', media: /\.pdf$/i, scoreCer: true },
 ];
 
 function parseArgs() {
@@ -55,14 +57,26 @@ function parseArgs() {
   const per = process.argv.find((a) => a.startsWith('--per-group='));
   const only = process.argv.find((a) => a.startsWith('--only='));
   const from = process.argv.find((a) => a.startsWith('--from-group='));
+  const cont = process.argv.find((a) => a.startsWith('--continue-dir='));
+  const ids = process.argv.find((a) => a.startsWith('--ids='));
   const perGroup = per ? Number(per.split('=')[1]) : 20;
   const onlySlugs = only ? only.split('=')[1].split(',').map((s) => s.trim()).filter(Boolean) : null;
   const fromGroup = from ? from.split('=')[1].trim() : null;
+  const continueDir = cont ? cont.split('=').slice(1).join('=').trim() : null;
+  const onlyIds = ids
+    ? ids
+        .split('=')[1]
+        .split(',')
+        .map((s) => s.trim().toUpperCase())
+        .filter(Boolean)
+    : null;
   return {
     headed,
     perGroup: Number.isFinite(perGroup) && perGroup > 0 ? perGroup : 20,
     onlySlugs,
     fromGroup,
+    continueDir,
+    onlyIds,
   };
 }
 
@@ -713,8 +727,16 @@ function scoreFile(group, fileInfo, rawText) {
     return { metrics: null, matchPercent: rawText.trim() ? null : 0, actual: `chunk ${rawText.length} ký tự (không CER)` };
   }
   const meta = JSON.parse(fs.readFileSync(fileInfo.jsonPath, 'utf8'));
+  const gt = meta.groundTruth?.plainText
+    ? { ...meta.groundTruth, keyFacts: meta.groundTruth.keyFacts || [] }
+    : meta.plainText
+      ? { plainText: meta.plainText, keyFacts: meta.keyFacts || [] }
+      : null;
+  if (!gt) {
+    return { metrics: null, matchPercent: rawText.trim() ? null : 0, actual: `chunk ${rawText.length} ký tự (không CER)` };
+  }
   const hyp = stripHtml(rawText);
-  const metrics = scoreDoc(meta, hyp);
+  const metrics = scoreDoc({ ...meta, groundTruth: gt }, hyp);
   const matchPercent = Number(Math.max(0, (1 - metrics.cer) * 100).toFixed(2));
   return {
     metrics: { ...metrics, matchPercent, hypLen: hyp.length },
@@ -787,28 +809,54 @@ function parseDocStatus(text) {
   return 'unknown';
 }
 
-/** Ở danh sách bộ: chờ đúng file này hiện «Sẵn sàng» trên UI (không tin API DONE sớm). */
-async function waitFileUiSanSang(page, fileName, timeoutMs) {
+/** Ở danh sách bộ: chờ đúng file này hiện «Sẵn sàng» trên UI (không tin API DONE sớm).
+ * Reload quá nhanh có thể không kịp thấy badge rời «Sẵn sàng» — không ngồi hết READY_MS.
+ * Vẫn quan sát UI ≥ LEFT_READY_GRACE_MS sau click reload. */
+const LEFT_READY_GRACE_MS = Number(process.env.OCR_LEFT_READY_GRACE_MS || 25000);
+/** Badge «Lỗi» phải giữ ổn định từng này mới FAIL — tránh dừng khi UI chỉ nháy Lỗi rồi về Sẵn sàng. */
+const LOI_HOLD_MS = Number(process.env.OCR_LOI_HOLD_MS || 45000);
+
+async function waitFileUiSanSang(page, fileName, timeoutMs, evidenceDir) {
   const t0 = Date.now();
   let leftReady = false;
   let last = '';
+  let loiSince = null;
+  let loiShot = false;
   while (Date.now() - t0 < timeoutMs) {
     const row = await fileRowLocator(page, fileName);
     const text = row ? await row.innerText().catch(() => '') : '';
     const st = parseDocStatus(text);
+    const elapsed = Date.now() - t0;
     if (st !== last) {
-      console.log(`  ui-status ${fileName}: ${st} (${Date.now() - t0}ms)`);
+      console.log(`  ui-status ${fileName}: ${st} (${elapsed}ms) row="${String(text).replace(/\s+/g, ' ').slice(0, 180)}"`);
       last = st;
     }
     if (st !== 'Sẵn sàng') leftReady = true;
-    if (st === 'Lỗi' && leftReady) return { ok: false, status: st, waitedMs: Date.now() - t0 };
-    if (st === 'Sẵn sàng' && leftReady) return { ok: true, status: st, waitedMs: Date.now() - t0 };
+    if (st === 'Lỗi') {
+      if (!loiSince) loiSince = Date.now();
+      if (!loiShot && evidenceDir) {
+        fs.mkdirSync(evidenceDir, { recursive: true });
+        fs.writeFileSync(path.join(evidenceDir, 'r2-ui-row-loi.txt'), text || '(empty row)', 'utf8');
+        await page.screenshot({ path: path.join(evidenceDir, 'r2-ui-list-loi.png'), fullPage: false }).catch(() => {});
+        loiShot = true;
+      }
+      if (Date.now() - loiSince >= LOI_HOLD_MS) {
+        return { ok: false, status: st, waitedMs: elapsed, stableLoi: true, rowText: text };
+      }
+    } else {
+      loiSince = null;
+    }
+    if (st === 'Sẵn sàng' && leftReady) return { ok: true, status: st, waitedMs: elapsed };
+    if (st === 'Sẵn sàng' && !leftReady && elapsed >= LEFT_READY_GRACE_MS) {
+      console.log(`  ui-status ${fileName}: Sẵn sàng suốt ${elapsed}ms (reload xong nhanh, không thấy rời badge)`);
+      return { ok: true, status: st, waitedMs: elapsed, fastReload: true };
+    }
     await page.waitForTimeout(1500);
   }
   const row = await fileRowLocator(page, fileName);
   const text = row ? await row.innerText().catch(() => '') : '';
   const st = parseDocStatus(text);
-  return { ok: st === 'Sẵn sàng', status: st, waitedMs: Date.now() - t0, timeout: true };
+  return { ok: st === 'Sẵn sàng', status: st, waitedMs: Date.now() - t0, timeout: true, rowText: text };
 }
 
 async function reparseViaUi(page, dsName, fileName, opts = {}) {
@@ -900,7 +948,7 @@ async function captureOneRound(session, headed, account, g, dsName, ds, f, info,
 }
 
 async function main() {
-  const { headed, perGroup, onlySlugs, fromGroup } = parseArgs();
+  const { headed, perGroup, onlySlugs, fromGroup, continueDir, onlyIds } = parseArgs();
   fs.mkdirSync(RUN_ROOT, { recursive: true });
   let groups = GROUPS.filter((g) => !onlySlugs || onlySlugs.includes(g.slug));
   if (fromGroup) {
@@ -908,14 +956,34 @@ async function main() {
     if (idx < 0) throw new Error(`--from-group=${fromGroup} không có trong danh sách`);
     groups = groups.slice(idx);
   }
-  const runId = stamp();
-  const runDir = path.join(RUN_ROOT, runId);
+  const parentDir = continueDir
+    ? (path.isAbsolute(continueDir) ? continueDir : path.join(RUN_ROOT, continueDir))
+    : path.join(RUN_ROOT, stamp());
+  const runDir = onlyIds ? path.join(parentDir, 'retry-l2-fail') : parentDir;
+  const runId = path.basename(parentDir);
   fs.mkdirSync(runDir, { recursive: true });
   const account = parseAccount(path.join(ROOT, 'account.md'));
   console.log(`[Casey] OCR từng file 2 vòng ${runId} · ${perGroup} file/nhóm · ${BASE}`);
-  console.log(`[Casey] Folder: ${runDir}`);
+  if (onlyIds) console.log(`[Casey] Chỉ file: ${onlyIds.join(', ')} → ${runDir}`);
+  else console.log(`[Casey] Folder: ${runDir}`);
 
-  const report = { runId, base: BASE, startedAt: new Date().toISOString(), groups: [], runDir };
+  const report = {
+    runId,
+    base: BASE,
+    startedAt: new Date().toISOString(),
+    groups: [],
+    runDir,
+    onlyIds: onlyIds || undefined,
+  };
+  const prevReport = path.join(runDir, 'run.json');
+  if (continueDir && !onlyIds && fs.existsSync(prevReport)) {
+    try {
+      const old = JSON.parse(fs.readFileSync(prevReport, 'utf8'));
+      report.groups = Array.isArray(old.groups) ? old.groups : [];
+      if (old.startedAt) report.startedAt = old.startedAt;
+      report.continuedAt = new Date().toISOString();
+    } catch (_) {}
+  }
   const session = { browser: null, context: null, page: null, token: null, inDataset: null };
   let api = null;
 
@@ -929,8 +997,10 @@ async function main() {
     for (let gi = 0; gi < groups.length; gi++) {
       const g = groups[gi];
       const dsName = `QA-AUTOTEST-OCR-KEEP-${g.slug}`;
-      const files = pickFiles(g, perGroup);
-      const groupDir = path.join(runDir, `${String(gi + 1).padStart(2, '0')}-${g.slug}`);
+      let files = pickFiles(g, perGroup);
+      if (onlyIds) files = files.filter((f) => onlyIds.includes(String(f.id).toUpperCase()));
+      if (!files.length) continue;
+      const groupDir = path.join(runDir, g.dir);
       fs.mkdirSync(groupDir, { recursive: true });
       console.log(`\n=== ${g.label} (${g.slug}) ${files.length} file → ${groupDir} ===`);
 
@@ -954,7 +1024,8 @@ async function main() {
       for (let fi = 0; fi < files.length; fi++) {
         const f = files[fi];
         const info = docMap[f.id];
-        const fileDir = path.join(groupDir, `${String(fi + 1).padStart(2, '0')}-${f.id}`);
+        const seq = String(f.id).match(/(\d+)$/);
+        const fileDir = path.join(groupDir, `${String(seq ? Number(seq[1]) : fi + 1).padStart(2, '0')}-${f.id}`);
         fs.mkdirSync(fileDir, { recursive: true });
         console.log(`\n  -- ${f.id} file ${fi + 1}/${files.length} --`);
 
@@ -962,13 +1033,12 @@ async function main() {
         round1.push(r1);
         console.log(`  L1 ${f.id} ${r1.status}` + (r1.cer != null ? ` CER=${pct(r1.cer)} khớp=${r1.matchPercent}` : '') + ` ${r1.actual || ''}`);
 
-        if (fi === 0 && r1.status !== 'PASS') {
-          console.log('  STOP: file đầu FAIL/BLOCKED — không chạy nốt cho khỏi mất time. Sửa UI rồi chạy lại.');
+        if (!onlyIds && fi === 0 && r1.status !== 'PASS') {
+          console.log(`  STOP nhóm ${g.slug}: file đầu L1 ${r1.status} — không chạy nốt 19 file. Sang nhóm kế.`);
           writeGroupReport(g, groupDir, round1, round2, reloadLog);
-          report.groups.push({ slug: g.slug, label: g.label, datasetId: ds.id, datasetName: dsName, groupDir, round1, round2, reloadLog });
+          report.groups.push({ slug: g.slug, label: g.label, datasetId: ds.id, datasetName: dsName, groupDir, round1, round2, reloadLog, stopped: `${f.id} L1 ${r1.status}` });
           writeIndex(runDir, report);
-          report.fatal = `Dừng ở ${g.slug}/${f.id} L1 ${r1.status}`;
-          throw new Error(report.fatal);
+          break;
         }
 
         page = await ensureUi(session, headed, account);
@@ -985,7 +1055,7 @@ async function main() {
         if (reload.ok) {
           await page.goto(`${BASE}/thu-muc/${ds.id}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
           await waitUiReady(page);
-          const uiReady = await waitFileUiSanSang(page, f.basename, READY_MS);
+          const uiReady = await waitFileUiSanSang(page, f.basename, READY_MS, fileDir);
           console.log(`  ui-Sẵn sàng ${f.id}: ${uiReady.ok ? 'OK' : 'FAIL'} ${uiReady.status} ${uiReady.waitedMs}ms`);
           if (!uiReady.ok) {
             const r2fail = {
@@ -993,9 +1063,13 @@ async function main() {
               file: f.basename,
               round: 2,
               status: 'FAIL',
-              actual: `Sau reload UI chưa «Sẵn sàng» (thấy: ${uiReady.status}) — chưa mở chunks`,
+              actual: `Sau reload UI chưa «Sẵn sàng» (thấy: ${uiReady.status}${uiReady.stableLoi ? ', giữ Lỗi ≥45s' : ''}) — chưa mở chunks`,
               matchPercent: null,
               cer: null,
+              evidence: fs.existsSync(path.join(fileDir, 'r2-ui-list-loi.png'))
+                ? [path.join(fileDir, 'r2-ui-list-loi.png')]
+                : null,
+              rowText: uiReady.rowText || undefined,
             };
             round2.push(r2fail);
             writeFileNote(fileDir, f, r1, r2fail, '—');

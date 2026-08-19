@@ -1,0 +1,187 @@
+{
+  "runId": "20260818-112950",
+  "base": "https://lumina.qctechnology.vn",
+  "startedAt": "2026-08-19T07:48:02.381Z",
+  "groups": [
+    {
+      "slug": "docx",
+      "label": "DOCX heading",
+      "datasetId": "39f08e8296c211f1a7b305d5fb5da042",
+      "datasetName": "QA-AUTOTEST-OCR-KEEP-docx",
+      "groupDir": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading",
+      "round1": [
+        {
+          "id": "DOCX-06",
+          "file": "DOCX-06.docx",
+          "round": 1,
+          "status": "PASS",
+          "matchPercent": 57.88,
+          "cer": 0.4211864406779661,
+          "verdict": "KHÔNG ĐẠT",
+          "evidence": [
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\06-DOCX-06\\r1-ui-chunks.png",
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\06-DOCX-06\\r1-ui-chunks-p2.png"
+          ],
+          "uiChars": 796,
+          "scrollHeight": 864,
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/562a40789ba111f1a741e13382865b09/chunks",
+          "actual": "Khớp ~57,88%. CER 42,12%. KHÔNG ĐẠT. [ui 796c, cuộn 864px]"
+        },
+        {
+          "id": "DOCX-08",
+          "file": "DOCX-08.docx",
+          "round": 1,
+          "status": "PASS",
+          "matchPercent": 69.74,
+          "cer": 0.30260047281323876,
+          "verdict": "KHÔNG ĐẠT",
+          "evidence": [
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\08-DOCX-08\\r1-ui-chunks.png",
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\08-DOCX-08\\r1-ui-chunks-p2.png"
+          ],
+          "uiChars": 796,
+          "scrollHeight": 952,
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/81067c9e9ba111f1a741e13382865b09/chunks",
+          "actual": "Khớp ~69,74%. CER 30,26%. KHÔNG ĐẠT. [ui 796c, cuộn 952px]"
+        }
+      ],
+      "round2": [
+        {
+          "id": "DOCX-06",
+          "file": "DOCX-06.docx",
+          "round": 2,
+          "status": "PASS",
+          "matchPercent": 57.88,
+          "cer": 0.4211864406779661,
+          "verdict": "KHÔNG ĐẠT",
+          "evidence": [
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\06-DOCX-06\\r2-ui-chunks.png",
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\06-DOCX-06\\r2-ui-chunks-p2.png"
+          ],
+          "uiChars": 796,
+          "scrollHeight": 864,
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/562a40789ba111f1a741e13382865b09/chunks",
+          "actual": "Khớp ~57,88%. CER 42,12%. KHÔNG ĐẠT. [ui 796c, cuộn 864px]"
+        },
+        {
+          "id": "DOCX-08",
+          "file": "DOCX-08.docx",
+          "round": 2,
+          "status": "PASS",
+          "matchPercent": 69.74,
+          "cer": 0.30260047281323876,
+          "verdict": "KHÔNG ĐẠT",
+          "evidence": [
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\08-DOCX-08\\r2-ui-chunks.png",
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\06-docx-heading\\08-DOCX-08\\r2-ui-chunks-p2.png"
+          ],
+          "uiChars": 796,
+          "scrollHeight": 952,
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/39f08e8296c211f1a7b305d5fb5da042/tai-lieu/81067c9e9ba111f1a741e13382865b09/chunks",
+          "actual": "Khớp ~69,74%. CER 30,26%. KHÔNG ĐẠT. [ui 796c, cuộn 952px]"
+        }
+      ],
+      "reloadLog": [
+        {
+          "id": "DOCX-06",
+          "ok": true,
+          "via": "xu-ly-lai+modal"
+        },
+        {
+          "id": "DOCX-08",
+          "ok": true,
+          "via": "xu-ly-lai+modal"
+        }
+      ]
+    },
+    {
+      "slug": "excel",
+      "label": "Excel sheet",
+      "datasetId": "3d543f4296c211f1a7b305d5fb5da042",
+      "datasetName": "QA-AUTOTEST-OCR-KEEP-excel",
+      "groupDir": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\07-excel-sheet",
+      "round1": [
+        {
+          "id": "XLS-17",
+          "file": "XLS-17.xlsx",
+          "round": 1,
+          "status": "PASS",
+          "matchPercent": null,
+          "cer": null,
+          "verdict": null,
+          "evidence": [
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\07-excel-sheet\\17-XLS-17\\r1-ui-chunks.png"
+          ],
+          "uiChars": 272,
+          "scrollHeight": 827,
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/09f7abcc97c911f184e62561dcbd61b7/chunks",
+          "actual": "chunk 272 ký tự (không CER) [ui 272c, cuộn 827px]"
+        },
+        {
+          "id": "XLS-18",
+          "file": "XLS-18.xlsx",
+          "round": 1,
+          "status": "FAIL",
+          "matchPercent": null,
+          "cer": null,
+          "verdict": null,
+          "evidence": null,
+          "shotError": "Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+          "actual": "Không chụp được UI Kết quả khối: Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042"
+        }
+      ],
+      "round2": [
+        {
+          "id": "XLS-17",
+          "file": "XLS-17.xlsx",
+          "round": 2,
+          "status": "FAIL",
+          "matchPercent": null,
+          "cer": null,
+          "verdict": null,
+          "evidence": null,
+          "shotError": "Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+          "actual": "Không chụp được UI Kết quả khối: Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042"
+        },
+        {
+          "id": "XLS-18",
+          "file": "XLS-18.xlsx",
+          "round": 2,
+          "status": "PASS",
+          "matchPercent": null,
+          "cer": null,
+          "verdict": null,
+          "evidence": [
+            "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\07-excel-sheet\\18-XLS-18\\r2-ui-chunks.png"
+          ],
+          "uiChars": 33,
+          "scrollHeight": 672,
+          "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/6673134a9ba311f1a741e13382865b09/chunks",
+          "actual": "chunk 33 ký tự (không CER) [ui 33c, cuộn 672px]"
+        }
+      ],
+      "reloadLog": [
+        {
+          "id": "XLS-17",
+          "ok": true,
+          "via": "xu-ly-lai+dialog-or-direct"
+        },
+        {
+          "id": "XLS-18",
+          "ok": false,
+          "error": "không thấy nút Xử lý lại tài liệu"
+        }
+      ]
+    }
+  ],
+  "runDir": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail",
+  "onlyIds": [
+    "DOCX-06",
+    "DOCX-08",
+    "XLS-17",
+    "XLS-18"
+  ],
+  "finishedAt": "2026-08-19T07:56:28.100Z"
+}
