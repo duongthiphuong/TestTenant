@@ -8,6 +8,7 @@ tưởng là giống — kiểu lệch không lộ ra ở log.
 |---|---|---|
 | [`measurement-integrity/`](measurement-integrity/) | Kiểm **toàn vẹn phép đo** — `E-01`, `E-02` | mọi runner |
 | [`upload-fixtures/`](upload-fixtures/) | Bộ file test **upload** — hợp lệ, hỏng, biên, độc hại | test upload của mọi dự án |
+| [`figma/`](figma/) | **Kéo design về repo** thành snapshot đối chiếu được — `K-06`, `X-01` | dự án nào có design Figma |
 
 ---
 
@@ -74,6 +75,33 @@ node shared/upload-fixtures/verify-upload-testdata.js         # kiểm bộ đã
 > Đây là **dữ liệu thăm dò tổng hợp** theo `K-02` — bắt buộc phải sinh ra, vì chính nó là nội dung
 > của case biên. Khác hẳn **dữ liệu nghiệp vụ** (tài khoản, hồ sơ, số liệu thật) — thiếu thì
 > `BLOCKED`, tuyệt đối không bịa.
+
+---
+
+## `figma/` — kéo design về repo
+
+Chụp design thành file nằm trong repo, thay vì chỉ đọc bằng mắt qua MCP.
+
+```bash
+node shared/figma/selftest.js                       # kiểm dụng cụ đo — offline, không cần token
+node shared/figma/keo-design.js --kiem              # kiểm token
+node shared/figma/keo-design.js \
+  --url="https://www.figma.com/design/<key>/<ten>" \
+  --out=projects/<DuAn>/docs/figma
+```
+
+Sinh ra hai file: `.json` là **bằng chứng** (bản thô), `.md` là bản **đọc và `git diff`** được —
+trang → màn → chuỗi văn bản. Diff trên JSON thô vô nghĩa vì toạ độ và id đổi liên tục; diff trên
+`.md` chỉ ra đúng màn nào và câu chữ nào đã đổi.
+
+**Vì sao không đọc thẳng qua MCP.** MCP tiện lúc đang làm, nhưng câu trả lời chỉ nằm trong khung
+chat: design đổi thì không ai biết, và hỏi *"TC này căn cứ vào đâu"* thì không chỉ ra được gì
+(`X-01`). Snapshot đã commit là nguồn sự thật để viết TC; MCP để xem cho dễ hiểu.
+
+Lượt sau kéo lại rồi `git diff` — thấy đổi chỗ nào thì **chỉ sửa TC bị ảnh hưởng** (`K-06`), không
+sinh lại toàn bộ. Đổi mà chưa rõ có chủ đích không thì ghi `pending/` rồi hỏi, đừng đoán (`K-01`).
+
+Token để ở `.env` (`FIGMA_TOKEN`, xem `.env.example`) — `D-04`.
 
 ---
 
