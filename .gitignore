@@ -48,3 +48,9 @@ PQ-testcase.xlsx
 # Phat hien 2026-08-19: "Hop tong ket 2024-2025.m4a" 108MB lam push bi tu choi
 # (GH001 Large files detected).
 *.m4a
+
+# File .docx sinh ra tu pending/README.md de mang di hoi — ban dan xuat, git khong
+# diff duoc. Nguon goc luon la file .md tuong ung, sinh lai bang:
+#   node shared/xuat-cau-hoi/xuat-docx.js <TenDuAn>
+# Cung ly do voi BUG-LIST.xlsx o tren.
+CAU-HOI-*.docx
