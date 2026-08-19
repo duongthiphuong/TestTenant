@@ -81,9 +81,13 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
   - **2 file `.vsdx`** — `Huy_Meeting_Activity`, `UC Màn hình chờ - Tài liệu cá nhân`,
     `UC Màn Hình Phiên họp đang diễn ra` (Activity/UseCase diagram)
   - **2 file `.mdj`** — `UseCase-PhongHop-SoDoChoNgoi`, `UseCaseUyQuyen` (StarUML)
-- **Nghi ngờ đáng chú ý:** các `.mp4` nói về **Văn phòng số** (văn bản đến/đi), không phải Họp
-  không giấy — có thể là tài liệu của module khác lẫn vào, hoặc HKG có tích hợp với Văn phòng số.
-  Nếu có tích hợp thì đó là phạm vi test chưa được nhắc ở đâu khác.
+- **ĐÃ SÁNG TỎ MỘT PHẦN (2026-08-19):** `Danh sách liên kết thiết kế.xlsx` có **hai sheet** —
+  `Meeting` và **`VBĐH` (Văn bản điều hành)**. VBĐH là **sản phẩm riêng**, không phải Họp không
+  giấy. Vậy 12 file `.mp4` về văn bản đến/đi là **tài liệu sản phẩm khác lẫn vào**, không phải
+  dấu hiệu HKG có tích hợp.
+  → **Còn lại cần người xem:** ghi âm `Họp tổng kết 2024-2025.m4a` và **4 sơ đồ** `.vsdx`/`.mdj`
+  (Activity Diagram, UseCase ủy quyền, UseCase sơ đồ chỗ ngồi) — đây mới là thứ có thể chứa luồng
+  mà tài liệu chữ thiếu.
 - **Ảnh hưởng:** chưa rõ — chính vì thế mới cần người xem
 - **Cần ai trả lời:** QA / BA — nhờ xem và tóm tắt, hoặc xác nhận là tài liệu thừa
 
@@ -120,3 +124,35 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Ảnh hưởng:** chưa xác định được — có thể là 2 module nằm ngoài phạm vi hiện tại, hoặc 2 mảng
   bị bỏ sót khỏi danh sách chức năng. Cả hai khả năng đều đáng hỏi.
 - **Cần ai trả lời:** PO / BA
+
+---
+
+### Q-HKG-09 · Kết nối Figma MCP để đọc thiết kế
+- **Điền vào:** `README.md` §4.1 (Q-HKG-03 tên trạng thái) · §4.5 (Q-HKG-05 trạng thái phiếu) —
+  thiết kế là nguồn tốt nhất để chốt cả hai
+- **Phát sinh:** QA cung cấp link Figma Meeting 2026-08-19; `.mcp.json` đã khai báo server `figma`
+- **Vấn đề:** server kiểu `http` trỏ `https://mcp.figma.com/mcp` **chưa dùng được** — phiên hiện tại
+  không có tool nào của nó. Nhiều khả năng cần OAuth với tài khoản Figma, hoặc cần khởi động lại
+  phiên sau khi thêm vào `.mcp.json`.
+- **Đọc được thì trả lời được ngay 2 câu đang treo:**
+  - `Q-HKG-03` — tên hiển thị chính xác của trạng thái phiên họp (assert theo chuỗi hiển thị, sai
+    một chữ là FAIL oan)
+  - `Q-HKG-05` — hai bộ tên trạng thái phiếu biểu quyết là một hay hai thực thể
+- **Giới hạn phải nhớ:** **thiết kế ≠ hệ thống thật**. Figma nói cái gì *được vẽ ra*, không nói cái
+  gì *đã dựng đúng*. Lấy tên từ Figma vẫn phải xác minh lại trên UI trước khi chốt vào README.
+- **Ảnh hưởng:** không chặn — chỉ là đường tắt cho Q-HKG-03 và Q-HKG-05
+- **Cần ai trả lời:** không cần ai — cần kết nối/uỷ quyền Figma MCP
+
+---
+
+### Q-HKG-10 · 8 tính năng «Đã Duyệt» nhưng không có link thiết kế
+- **Điền vào:** `README.md` §8 bảng Figma — điền link cho 8 dòng đang ghi *(không có link)*
+- **Phát sinh:** `Danh sách liên kết thiết kế.xlsx` §Meeting, đọc theo hàng 2026-08-19
+- **Vấn đề:** 13 tính năng, 12 ghi **«Đã Duyệt»**, nhưng **chỉ 5 có link Figma**. Tám tính năng sau
+  ghi đã duyệt thiết kế mà không có link để xem:
+  Cấu hình quản lý đơn vị · Loại phiên họp · Phiếu biểu quyết · Quản lý khách mời ·
+  Quản trị phiên họp · Quản lý nhóm tổng hợp · Cấu hình trưởng đơn vị · (và Tham gia họp — «Chờ Duyệt»)
+- **Vì sao đáng hỏi:** **Phiếu biểu quyết** và **Quản trị phiên họp** là hai module có test report
+  riêng và đang có câu hỏi treo (`Q-HKG-05`). Thiết kế của chúng sẽ trả lời được, nhưng không có link.
+- **Ảnh hưởng:** không chặn, nhưng mất đường tắt cho nhiều câu hỏi
+- **Cần ai trả lời:** BA / designer — xin link, hoặc xác nhận thiết kế nằm chung trong file `Meeting`

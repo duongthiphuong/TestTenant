@@ -298,10 +298,41 @@ ký đủ 4 thứ vào bảng này: tên có tiền tố · giữ để làm gì
 4. `ecabinet_hdsd_nguoi-dung_v2.4.pdf` / `ecabinet_hdsd_quan-tri_v2.4_dang.pdf` — hướng dẫn sử dụng
 5. `1. Tài liệu dự án/Tài liệu Test/` — **9 test report đã có sẵn**, dùng lại được làm cơ sở case
 
-**12 file `.mp4` / `.m4a` chưa ai xem** (hướng dẫn sử dụng Văn phòng số, ghi âm họp tổng kết) và
-**4 file `.vsdx` / `.mdj`** (Activity Diagram, UseCase diagram) — định dạng nhị phân, agent không đọc
-được. Nếu chúng chứa luồng mà tài liệu chữ không có thì cần người xem và tóm tắt lại.
-⚠ CHƯA CÓ — Q-HKG-06 · cần hỏi QA/BA
+**12 file `.mp4` / `.m4a`** (hướng dẫn sử dụng Văn phòng số, ghi âm họp tổng kết) và **4 file
+`.vsdx` / `.mdj`** (Activity Diagram, UseCase diagram) — định dạng nhị phân, agent không đọc được.
+
+> **Phần Văn phòng số đã sáng tỏ:** `Danh sách liên kết thiết kế.xlsx` có **hai sheet** —
+> `Meeting` và **`VBĐH` (Văn bản điều hành)**. VBĐH là **sản phẩm riêng**, không phải Họp không giấy.
+> Đó là lý do có 12 file `.mp4` về văn bản đến/đi lẫn trong thư mục này.
+> Còn lại cần người xem: **ghi âm họp tổng kết** và **4 sơ đồ `.vsdx`/`.mdj`**.
+> ⚠ CHƯA CÓ — Q-HKG-06 · cần hỏi QA/BA
+
+### Thiết kế Figma
+
+`Danh sách liên kết thiết kế.xlsx` §Meeting — **13 tính năng, 12 «Đã Duyệt», 1 «Chờ Duyệt»**.
+Chỉ 5 tính năng có link Figma; 8 tính năng còn lại **không có link trong file**.
+
+| # | Tính năng | Trạng thái TK | Figma |
+|---|---|---|---|
+| 1 | Sơ đồ chỗ ngồi | Đã Duyệt | [`2NdPgNko…`](https://www.figma.com/design/2NdPgNkoI9YUfXRnopWuB4/) |
+| 4 | Cuộc họp nhiều nội dung | Đã Duyệt | [`sj0hC3og…`](https://www.figma.com/design/sj0hC3og66I9uLN7fThxgK/) |
+| 7 | Màn hình chờ | Đã Duyệt | [`vwzdcoTK…/Meeting`](https://www.figma.com/design/vwzdcoTKWnoD00ivYwg7dK/Meeting?node-id=180-4202) |
+| 9 | Quản lý phòng họp | Đã Duyệt | [`VLzJ7VR7…`](https://www.figma.com/design/VLzJ7VR7hNks9dQmJHwwwY/) |
+| 12 | Quản lý lịch họp | Đã Duyệt | [`Nllv3L13…`](https://www.figma.com/design/Nllv3L13UHK2mq9udoI1X7/) |
+| 13 | **Tham gia họp** | **Chờ Duyệt** | *(không có link)* |
+| 2·3·5·6·8·10·11 | Cấu hình quản lý đơn vị · Loại phiên họp · Phiếu biểu quyết · Quản lý khách mời · Quản trị phiên họp · Quản lý nhóm tổng hợp · Cấu hình trưởng đơn vị | Đã Duyệt | *(không có link)* |
+
+**File Figma gốc của Meeting:** `https://www.figma.com/design/vwzdcoTKWnoD00ivYwg7dK/Meeting`
+(QA cung cấp 2026-08-19). Node `180-4202` là màn hình chờ.
+
+> **Thiết kế là nguồn tốt nhất để chốt `Q-HKG-03`** (tên hiển thị chính xác của trạng thái phiên
+> họp) — assert theo chuỗi hiển thị, sai một chữ là FAIL oan.
+>
+> ⚠ **Figma MCP đã khai báo trong `.mcp.json` nhưng chưa dùng được** — server `http` tới
+> `mcp.figma.com` cần OAuth, phiên hiện tại chưa có tool nào của nó. Xem `pending/` Q-HKG-09.
+>
+> Và lưu ý: **thiết kế ≠ hệ thống thật**, giống như tài liệu ≠ hệ thống thật. Figma nói cái gì
+> *được vẽ ra*, không nói cái gì *đã dựng đúng*. Vẫn phải xác minh trên UI.
 
 ---
 
