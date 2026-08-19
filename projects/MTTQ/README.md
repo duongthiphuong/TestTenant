@@ -1,196 +1,343 @@
-﻿# MTTQ Cao Bằng — "Lắng nghe dân nói"
+# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
 
-Cổng tiếp nhận phản ánh/kiến nghị của công dân, UAT tại `https://ubmattran-caobang.ddns.net/`.
-
-> ## ⚠ Hai điều phải biết trước khi chạm vào bất cứ thứ gì
->
-> 1. **UAT chứa dữ liệu thật của công dân** (~640 hồ sơ), và hệ thống đẩy hồ sơ lên **cổng công khai
->    thật**. Mọi dữ liệu test phải mang tiền tố `QA-AUTOTEST` (hồ sơ) hoặc `QA-AT-` (tài khoản), và
->    **phải dọn** khi kết thúc đợt.
-> 2. **Luồng nghiệp vụ đã đổi căn bản ngày 2026-08-10.** Mọi tài liệu trong `docs/` mô tả luồng cũ —
->    **không còn đúng**. Xem `chung/tai-lieu/luong-nghiep-vu.md`.
+> **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
+> Nghiệp vụ dưới đây rút từ **tài liệu + khảo sát UAT ngày 2026-08-10**. Với dự án này, tài liệu và
+> hệ thống thật **đã lệch nhau nghiêm trọng một lần** — bộ `*_V4.md` mô tả một mô hình quy trình
+> **không còn tồn tại**. Thấy hệ thống chạy khác mô tả thì **hệ thống là căn cứ để viết test**, còn
+> chênh lệch đó phải thành câu hỏi gửi khách. Xem `decisions.md` D-01.
 
 ---
 
-## Hai tầng: kịch bản (người đọc) và code (máy chạy)
+## 1. Hệ thống này làm gì
 
-Chỗ hay gây nhầm nhất trong kho này: **testcase là văn bản, không phải code.** Có 2 tầng tách biệt,
-nối với nhau bằng **ID case** (vd `PQ-03.1`, `INT-03.2`) — không nằm chung 1 file:
+Cử tri gửi kiến nghị lên chính quyền. Hệ thống theo dõi mỗi kiến nghị từ lúc nhận tới lúc công khai
+kết quả trả lời, đi qua tay nhiều cơ quan: **MTTQ** tiếp nhận và phân loại → **HĐND** phân loại tiếp
+→ **UBND** giao cho sở/ngành xử lý → trả kết quả → **công khai** cho dân xem.
 
-```
-Tầng 1 — KỊCH BẢN (Markdown, người viết/đọc)      Tầng 2 — CODE (JS, máy chạy)
-─────────────────────────────────────────────      ──────────────────────────────
-hoso/testcase/testcase.md   (INT-xx)         ────►  qa/engine/cases.js ──► run-cases.js
-baocao/testcase/testcase.md (RPT-xx)                  (3 case INT)           │
-congkhai/testcase/testcase.md (PUB-xx)  ──► qa/playwright-pub/               ▼
-                                                             <nhóm>/ket-qua/RESULT.md
+Chạy ở **hai cấp**: tỉnh và xã/phường, mỗi cấp một quy trình riêng, và hồ sơ **chuyển được giữa hai
+cấp** khi vượt thẩm quyền.
 
-phanquyen/testcase/testcase.md               ────►  phanquyen/script/cases/  ──► run-cases.js
-  (mô tả bằng lời: PQ-01 … PQ-06, 30 case)            (21 case PQ)                  │
-                                                                                    ▼
-                                                                  reports/phanquyen/RESULT.md
-```
+Ngoài luồng hồ sơ còn có phân hệ **báo cáo** (tổng hợp kiến nghị gửi lên cấp trên) và **trang công
+khai** cho người dân tra cứu.
 
-**Không phải case nào trong Tầng 1 cũng có code ở Tầng 2.** Viết kịch bản xong không có nghĩa đã tự
-động hoá — phải tự tay viết thêm hàm trong `cases/` thì `run-cases.js` mới chạy được case đó. Case
-chưa có code thì phải test tay theo đúng bước ghi trong Tầng 1. Muốn biết case nào đã có code, case
-nào chưa: bảng coverage ở `phanquyen/tai-lieu/nghiep-vu.md` §5, và sheet **"Doi chieu code"** của
-`phanquyen/testcase/PQ-testcase.xlsx` (đối chiếu từng ID).
+**Nguồn:** `docs/chung/luong-nghiep-vu.md` · `docs/ARCHITECTURE_V4.md` · `docs/REPORT_MODULE_V4.md`
+
+> ⛔ **UAT chứa dữ liệu thật của công dân.** Xem §6 trước khi chạy bất cứ thứ gì.
 
 ---
 
-## Bố cục
+## 2. Vai trò
 
-```
-docs/         tài liệu khách gửi — CHỈ ĐỌC, không sửa
-chung/        ★ PHẦN DÙNG CHUNG cho mọi phân hệ:
-  tai-lieu/     quy ước · dữ liệu môi trường · fixture · luồng nghiệp vụ · thứ tự chạy
-  ket-qua/      QUESTIONS.md — sổ câu hỏi mở Q-MTTQ-xx, đánh số chung toàn dự án
-congkhai/     ★ phân hệ công khai (PUB) — 54 case, chạy bằng qa/playwright-pub/
-hoso/         ★ hồ sơ kiến nghị (INT) — chạy bằng qa/engine/
-baocao/       ★ báo cáo (RPT) — chạy bằng qa/engine/run-rpt.js, CÓ MUTATE nên phải dọn
-testcase/
-  CASE-LIST-pub-int-rpt.md      con trỏ — nội dung đã tách ra 5 thư mục, giữ lại vì nhiều chỗ trỏ tới
-phanquyen/    ★ MỌI THỨ về kiểm phân quyền (PQ) gom về một chỗ:
-  tai-lieu/     nghiệp vụ (R-01…R-13) · ma trận quyền 13 vai trò × 63 quyền
-  tai-khoan/    tài khoản fixture (json, được commit) · sổ mật khẩu (bản mẫu)
-  testcase/     30 case PQ dạng .md + script xuất ra Excel 8 cột
-  script/       code chạy case PQ + fixture + dọn dẹp (bản DUY NHẤT của fixture/cleanup)
-  ket-qua/      RESULT.md (kết quả chạy) · BUG-LIST.md (lỗi còn lại)
-tongquan/     ★ MỌI THỨ về kiểm màn Tổng quan /admin/Home (menu "Quản trị", nhóm TQ):
-  tai-lieu/     cấu trúc màn · cơ chế render · 6 bẫy đo · 4 câu hỏi mở
-  testcase/     10 case TQ-01.1…TQ-01.10 (6 có code, 4 chưa)
-  ket-qua/      BUG-LIST.md (L-15/16/17) · RESULT-<ngày>.md · LESSONS.md
-                code vẫn ở qa/engine/ — xem lý do trong tongquan/README.md
-qa/
-  engine/              bộ script nhóm INT/RPT (HTTP thuần, không cần browser)
-  playwright-pub/      bộ Playwright cho phân hệ PUB (cổng công khai)
+⚠ **Mô hình phân quyền đã đổi căn bản.** Tài liệu `ROLE_PERMISSION_MATRIX_V4.md` mô tả **10 role
+code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền chi tiết nhóm CitizenVoice gán cho
+13 vai trò**, quản lý tại `/admin/Identity/Roles`.
 
-```
+**10 role code trong tài liệu V4** — dùng để hiểu *ý đồ thiết kế*, **không** dùng làm kỳ vọng test:
 
-`MTTQ/` **không có** thư mục `testcases/` như `Portal/` và `Lumina/` — test case của dự án này nằm ở
-`testcase/` (và `phanquyen/` riêng cho nhóm PQ) vì đó là bộ đang dùng chính, không phải prompt viết
-tay thế hệ trước.
-
----
-
-## Từng thứ là gì
-
-### `chung/` + ba thư mục phân hệ — nguồn chuẩn
-
-`testcase/CASE-LIST-pub-int-rpt.md` được **tách ra ngày 2026-08-17** cho đúng khuôn `phanquyen/` và
-`tongquan/`. File cũ nay chỉ còn bản đồ con trỏ (giữ lại vì ~18 chỗ trong kho đang trỏ tới tên nó).
-
-| Nội dung cũ | Nay ở | Trạng thái |
+| Role code | Cấp | Là ai |
 |---|---|---|
-| §0, §0.1, Giới hạn | `chung/tai-lieu/quy-uoc.md` | đọc đầu tiên |
-| §0.2 dữ liệu môi trường | `chung/tai-lieu/moi-truong.md` | **chỗ cập nhật duy nhất** |
-| §0.3 + §0.6 fixture | `chung/tai-lieu/fixture.md` | `FIX-11`/`FIX-12` đã chết, dùng `FIX-13`…`FIX-19` |
-| §0.4 + §0.4b luồng nghiệp vụ, `R-01`/`R-02` | `chung/tai-lieu/luong-nghiep-vu.md` | **đọc trước khi chạy bất kỳ case nào** |
-| §0.5 ma trận quyền thật | `phanquyen/tai-lieu/ma-tran-quyen.md` | chuyển 2026-08-11 |
-| Phụ lục C — câu hỏi mở | `chung/ket-qua/QUESTIONS.md` | `Q-MTTQ-xx` đánh số chung |
-| PART 1 — `PUB` 54 case | `congkhai/testcase/testcase.md` | **chưa rà lại** theo luồng mới |
-| PART 2 — `INT` 25 case | `hoso/testcase/testcase.md` | viết 2026-08-10 |
-| PART 2 — `RPT` 13 case | `baocao/testcase/testcase.md` | viết 2026-08-10 |
-| PART 2 — `PQ` | `phanquyen/testcase/testcase.md` | chuyển 2026-08-11, nay 43 case tới `PQ-08.13` |
-| §TQ | `tongquan/testcase/testcase.md` | chuyển 2026-08-13 |
+| `ADMIN_SUPER` | — | admin tối cao, qua mọi kiểm tra quyền |
+| `MTTQ_TINH` / `MTTQ_XA_PHUONG` | tỉnh / xã | Ủy ban MTTQ — tiếp nhận, phân loại đầu tiên |
+| `HDND_TINH` / `HDND_XA_PHUONG` | tỉnh / xã | HĐND — phân loại bước 2 |
+| `UBND_TINH` / `UBND_XA_PHUONG` | tỉnh / xã | UBND — tiếp nhận, giao xử lý |
+| `SO_NGANH_UBND_TINH` | tỉnh | sở/ngành trực thuộc UBND — đơn vị xử lý thật |
+| `VIEWER_TINH` | tỉnh | xem toàn tỉnh, **không thao tác** |
+| `VIEWER_DON_VI` | — | xem đơn vị mình, **không thao tác** |
 
-Dự kiến 220 case, **đã viết 115**. Chưa viết: `WF` (quy trình — phải viết lại toàn bộ theo cấu hình
-động), `TA`, `SYS`, `SEC`, `PERF`, `CLN`, `EXT`.
+**Luật quan trọng nhất về quyền — và là cái bẫy lớn nhất của dự án này:**
 
-### `phanquyen/` — mọi thứ về kiểm phân quyền, gom một chỗ
+> **Quyền thao tác do BƯỚC quy trình quyết định, không do 63 quyền CitizenVoice.** Đọc màn
+> `/admin/Identity/Roles` **không suy ra được** người dùng làm được gì trên hồ sơ.
 
-Trước đây rải rác giữa `testcase/`, `qa/engine/` và `<nhóm>/ket-qua/`. Nay gom cả về `phanquyen/`:
+Đây là **đúng thiết kế**, không phải lỗi (`R-02`, người trả lời xác nhận 2026-08-10). Ba luật con:
 
-| Thư mục | Nội dung |
+| Mã | Luật |
 |---|---|
-| `tai-lieu/nghiep-vu.md` | ★ **đọc đầu tiên** — quy tắc đã chốt (`R-01`…`R-13`), bảng kỳ vọng, luật chấm, bảng coverage |
-| `tai-lieu/ma-tran-quyen.md` | ma trận quyền thật 13 vai trò × 63 quyền (chính là §0.5 cũ của CASE-LIST) |
-| `tai-khoan/tai-khoan.json` | 19 tài khoản fixture — ai vai trò gì, đơn vị nào. **Không** chứa mật khẩu, được commit |
-| `tai-khoan/mat-khau.example.md` | bản mẫu sổ mật khẩu; bản thật `mat-khau.md` đã `.gitignore` |
-| `testcase/testcase.md` | ★ nguồn chuẩn — 30 case `PQ-01`…`PQ-06` mô tả bằng lời |
-| `testcase/xuat-testcase-excel.js` | sinh `PQ-testcase.xlsx` 8 cột theo chuẩn `.claude/skills/gen-tc-manual` |
-| `script/` | code chạy 21 case PQ + fixture + dọn dẹp — **bản duy nhất** của `fixture-*`/`cleanup` |
-| `ket-qua/` | `RESULT.md` (kết quả chạy) · `BUG-LIST.md` (lỗi hiện còn) |
+| `R-02a` | Người được giao xử lý làm được **mọi** thao tác — nhưng **chỉ từ bước mình được giao trở đi** |
+| `R-02b` | **Không** sửa được phần kết quả xử lý **của người khác** trên cùng hồ sơ |
+| `R-02c` | Đơn vị **đồng xử lý** (phối hợp) chỉ **cập nhật tiến độ** và **thêm file** — không hơn |
 
-Đọc `tai-lieu/nghiep-vu.md` trước — ai thấy màn gì · ai thấy hồ sơ nào · ai làm được gì, và bảng kỳ
-vọng chưa điền thì case màn hình phải ghi `BLOCKED`, không lấy hiện trạng làm kỳ vọng.
+**Tài khoản test:** 19 tài khoản `QA-AT-*` đã tồn tại (`QA-AT-mttq-tinh`, `QA-AT-hdnd-xa`,
+`QA-AT-ubnd-tinh`, `QA-AT-ubnd-xa`, `QA-AT-mttq-xa`…). Mật khẩu ở `automation/tai-khoan/` và
+`automation/qa/account.md` (đã `.gitignore`).
 
-### `tongquan/` — mọi thứ về kiểm màn Tổng quan, gom một chỗ
+⚠ Danh sách **13 vai trò thật** trên `/admin/Identity/Roles` chưa được chép vào tài liệu nào.
+⚠ CHƯA CÓ — Q-MTTQ-60 · cần dò lại trên UAT
 
-Cùng kiểu gom như `phanquyen/`, tách ra 2026-08-13. Ba tên gọi cùng một màn: menu ghi **"Quản trị"**,
-tiêu đề trang ghi **"Tổng quan"**, mã case là **`TQ`**.
-
-| Đường dẫn | Nội dung |
-|---|---|
-| `tai-lieu/man-hinh-tong-quan.md` | ★ **đọc đầu tiên** — cấu trúc màn, cơ chế render (SERVER, khác `/admin/Petitions`), 6 bẫy đo, 4 câu hỏi mở |
-| `testcase/testcase.md` | ★ nguồn chuẩn — 10 case `TQ-01.1`…`TQ-01.10` (chuyển ra từ `CASE-LIST §TQ`) |
-| `ket-qua/BUG-LIST.md` | 3 lỗi hiện còn: `L-15` `L-16` `L-17` — chi tiết + bảng số đo |
-| `ket-qua/RESULT-20260813.md` | kết quả lượt 13/8 (PASS 1 · FAIL 5 trên 6 case có code) |
-| `ket-qua/LESSONS.md` | bài học phương pháp + control/UI mới thấy → TC đề xuất |
-
-**Code vẫn ở `qa/engine/`** (`cases-tq.js` + `lib/tong-quan.js`) vì chung runner với `INT`/`RPT` —
-lý do đầy đủ trong bảng cuối `tongquan/README.md`.
-
-> ⚠ **Chạy nhóm này trên `admin` là mù.** `admin` có `Following = 0` nên lỗi `L-15` biến mất sạch.
-> Phải quét đủ 18 tài khoản vai trò.
-
-### `qa/engine/` — bộ script nhóm TQ/INT/RPT
-
-HTTP thuần, Node ≥ 18, không phụ thuộc gói ngoài, **không cần browser**.
-
-| Tệp | Việc | Có mutate? |
-|---|---|---|
-| `cases.js` | định nghĩa 3 case `INT` — ID khớp `CASE-LIST-pub-int-rpt.md`, kỳ vọng, hàm kiểm | **không** |
-| `cases-tq.js` · `lib/tong-quan.js` | 6 case `TQ` — kịch bản ở `tongquan/testcase/testcase.md` | **không** |
-| `run-cases.js` | chạy case → báo cáo vào `<nhóm>/ket-qua/RESULT.md` | **không** |
-
-Fixture và dọn dẹp không nằm ở đây — dùng chung bản ở `phanquyen/script/`, xem lý do trong
-`qa/engine/README.md`. Chi tiết cách chạy và ba luật chấm (PASS phải có bằng chứng · thiếu tiền
-điều kiện là BLOCKED · lỗi script là BLOCKED chứ không FAIL) cũng ở file đó.
-
-### `qa/playwright-pub/` — bộ PUB
-
-54 case phân hệ công khai (`PUB-01…PUB-06`) viết bằng Playwright, có từ đợt 2026-08-06.
-**Cảnh báo:** một số test tham chiếu tên bước cũ nên sẽ gãy sau thay đổi 2026-08-10 — cần rà lại.
-
-### `<nhóm>/ket-qua/` — báo cáo giao khách (nhóm PUB · INT · RPT)
-
-| Tệp | Nội dung |
-|---|---|
-| `RESULT-<ngày>.md` | **kết quả chạy case** — `run-cases.js` ghi thẳng vào đây, được commit làm bằng chứng đợt test |
-
-> Báo cáo và bug-list của nhóm **PQ (phân quyền)** nằm ở `reports/phanquyen/`, không ở đây.
-
-Chỉ **dữ liệu thô `.json`** của lượt chạy nằm ở `qa/engine/results/` và bị `.gitignore`. Báo cáo `.md`
-luôn được commit — báo cáo một lượt chạy là bằng chứng tại một thời điểm, hệ thống đổi thì chạy lại ra
-kết quả khác, không tái tạo được.
+**Nguồn:** `docs/ROLE_PERMISSION_MATRIX_V4.md` (đã lỗi thời) · `docs/chung/luong-nghiep-vu.md` §0.4b
 
 ---
 
-## Chạy nhanh
+## 3. Module trong phạm vi
+
+| Phân hệ | Mã case | Nội dung | Trạng thái |
+|---|---|---|---|
+| **Phân quyền** | `PQ-xx` | ranh giới quyền theo vai trò × bước × cấp | 30 case kịch bản, 21 có code |
+| **Tổng quan** | `TQ-xx` | màn `/admin/Home` — thẻ thống kê, bộ lọc | có kết quả |
+| **Hồ sơ nội bộ** | `INT-xx` | danh sách + chi tiết hồ sơ trong admin | 3 case có code |
+| **Báo cáo** | `RPT-xx` | tạo, gửi, thu hồi báo cáo tổng hợp | có kết quả |
+| **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả |
+| **Quy trình (`WF`)** | `WF-xx` | cấu hình quy trình động | ⚠ **41 case phải viết lại từ đầu** — xem dưới |
+
+> **Toàn bộ phân hệ `WF` (41 case) đã chết** cùng mô hình quy trình cũ. Chúng được viết theo **dãy
+> bước cố định B1→B8**; hệ thống thật giờ dùng **cấu hình quy trình động**, tên bước và số bước do
+> cấu hình sinh ra. Phải viết lại theo cấu hình, không theo dãy bước.
+
+**Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · `testcases/<phân hệ>/`
+
+---
+
+## 4. Luồng nghiệp vụ chính
+
+### 4.1 Hai quy trình, hai cấp — và hồ sơ nhảy được giữa chúng
+
+```
+QUY TRÌNH CẤP TỈNH (QT_TINH) — 6 bước
+
+  [B1] Tiếp nhận & phân loại tại MTTQ tỉnh
+        │
+        ▼
+  [B2] Phân loại tại HĐND tỉnh
+        │
+        ▼
+  [B3] Tiếp nhận & giao xử lý tại UBND tỉnh
+        │
+        ▼
+  [B4] Thẩm định, xử lý, gửi kết quả  ──► [B5] Chuyển Trung ương
+        │
+        ▼
+  [B6] Công khai kết quả
+
+
+QUY TRÌNH CẤP XÃ/PHƯỜNG (QT_XA) — 4 bước
+
+  [B1] Tiếp nhận & phân loại tại MTTQ xã/phường
+        │
+        ▼
+  [B2] Phân loại tại HĐND xã/phường
+        │
+        ▼
+  [B3] Tiếp nhận & xử lý tại UBND xã/phường
+        │
+        ▼
+  [B4] Công khai kết quả
+
+
+CHUYỂN QUY TRÌNH (Move) — hồ sơ nhảy giữa hai cấp
+  QT_XA  B1/B2/B3 ──"Chuyển lên MTTQ tỉnh"(có lý do)──► QT_TINH B1
+  QT_TINH B1/B2/B3 ──"Move xuống xã"───────────────────► QT_XA
+```
+
+### 4.2 Bước ≠ Trạng thái — hai trục độc lập
+
+Đây là chỗ **rất dễ viết sai case**. Hồ sơ có **bước** (vị trí trong quy trình) và **trạng thái**
+(mã trạng thái), là **hai thứ khác nhau**. Mỗi bước *có thể* gán một trạng thái, hoặc «— Không gán —».
+
+**8 mã trạng thái hồ sơ:**
+
+| Mã | Nghĩa |
+|---|---|
+| `NEW` | Mới tiếp nhận |
+| `CLASSIFIED_MTTQ` | MTTQ đã phân loại |
+| `CLASSIFIED_HDND` | HĐND đã phân loại |
+| `ASSIGNED_UBND` | UBND tiếp nhận / giao xử lý |
+| `IN_PROGRESS` | Đang xử lý |
+| `PUBLIC_DONE` | Đã xử lý |
+| `CANCELLED` | Đã hủy tiếp nhận |
+| `CENTRAL_FOLLOWING` | Theo dõi Trung ương |
+
+> **Mọi case khẳng định trạng thái phải ĐỌC trạng thái, không suy từ tên bước.**
+
+### 4.3 Phạm vi xem ≠ phạm vi xử lý (`R-01`)
+
+Quy tắc đã được người trả lời chốt 2026-08-10:
+
+> *"Vẫn cho phép xem hồ sơ từ đầu đến cuối nhưng không được xử lý."*
+
+Đơn vị đã từng tham gia hồ sơ **xem được suốt vòng đời**, kể cả sau khi đã chuyển đi. Chỉ **quyền
+thao tác** mới mất theo bước.
+
+Thực hiện bằng bộ lọc **«Chế độ xem»** trên màn Hồ sơ kiến nghị:
+
+| Giá trị | Tham số | Hiện gì |
+|---|---|---|
+| `Đang xử lý` | `AccessMode=Processing` | hồ sơ đơn vị **đang giữ** — **mặc định** |
+| `Theo dõi` | `AccessMode=Following` | hồ sơ đơn vị **đã xử lý rồi chuyển đi** |
+
+> ⚠ **Bẫy đã sập một lần:** phép đo đầu chỉ đọc chế độ **mặc định** rồi kết luận *"đơn vị mất quyền
+> xem"* — sai, và suýt log thành bug mức Cao. **Mọi case đo phạm vi dữ liệu phải duyệt cả hai chế độ
+> xem**, không dừng ở mặc định.
+
+### 4.4 Luồng báo cáo
+
+`Gửi → chọn Đơn vị nhận → click ngoài dropdown → Gửi → **Đồng ý**`
+
+Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bản đầy đủ. Thấy nút liên quan luồng
+(Xem phụ lục, Danh sách đơn vị đã gửi, multi-select) thì phải thao tác hoặc ghi nhận. Xem
+`decisions.md` D-04.
+
+Đăng báo cáo **cần HĐND phê duyệt** — không phải publish-on-submit (`decisions.md` D-02).
+
+### 4.5 Khái niệm chưa case nào phủ
+
+| Khái niệm | Vì sao đáng test |
+|---|---|
+| **Đơn vị phối hợp trong bước** | đơn vị ngoài luồng chính được cấp quyền tạm — ranh giới quyền mới |
+| **Cập nhật trong bước** | máy trạng thái **con** bên trong một bước (Tiếp nhận → Đang làm → cập nhật tiến độ) |
+| **Phiên bản quy trình** | `ĐÃ XUẤT BẢN v1` vs `BẢN NHÁP v1.1` — hồ sơ đang chạy bám bản nào? |
+| **SLA theo bước** | sinh "Hạn xử lý"; danh sách có bộ đếm "Quá hạn 633" |
+| **Hành động đặc biệt theo bước** | 4 cờ bật/tắt: Hủy tiếp nhận · Công khai · Phân loại · Kết quả/hoàn thành |
+| **Xóa mềm hồ sơ** | hồ sơ xóa vẫn còn — phải kiểm **không lọt ra trang công khai** |
+| **Đăng ký tài khoản tự phục vụ** | `/admin/Account/Register` có link ngay trang đăng nhập admin |
+
+**Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · §0.4b
+
+---
+
+## 5. Từ vựng nghiệp vụ
+
+| Thuật ngữ | Nghĩa trong hệ thống này | Hay bị nhầm với |
+|---|---|---|
+| **Kiến nghị / Hồ sơ** | một đề đạt của cử tri, có mã `KN-<ngày>-<hash>` | *Báo cáo* — văn bản tổng hợp nhiều kiến nghị |
+| **Bước** | vị trí trong quy trình (B1…B6), tên do cấu hình sinh | *Trạng thái* — hai trục **độc lập** |
+| **Trạng thái** | 1 trong 8 mã (`NEW`, `IN_PROGRESS`…) | *Bước* |
+| **Chế độ xem** | bộ lọc `Đang xử lý` / `Theo dõi` | *quyền xem* — chế độ xem chỉ là bộ lọc, không phải giới hạn quyền |
+| **Chuyển quy trình (Move)** | hồ sơ nhảy giữa QT_XA ↔ QT_TINH | *chuyển bước* — đi tiếp trong cùng quy trình |
+| **Đồng xử lý / phối hợp** | đơn vị được kéo vào hỗ trợ, quyền hạn chế (`R-02c`) | *được giao xử lý* — quyền đầy đủ |
+| **Xóa mềm** | hồ sơ vẫn còn trong DB, ẩn khỏi danh sách | *xóa* — mất hẳn |
+| **Thu hồi** (báo cáo) | rút lại báo cáo đã gửi | *xóa báo cáo* |
+| **Đơn vị xử lý chính** | mỗi bước có **đúng một** (single-select): MTTQ · HĐND · UBND · Sở/ngành · hoặc "Xử lý chính của bước trước" | trước đây tưởng là checkbox nhiều lựa chọn |
+
+---
+
+## 6. Môi trường
+
+| | |
+|---|---|
+| **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
+| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MTTQ-61 · chưa ai xác nhận có hệ dev/staging riêng không |
+| Tài khoản | `automation/qa/account.md` · `automation/tai-khoan/tai-khoan.json` (đã `.gitignore`) |
+| **Được mutate dữ liệu** | CÓ — nhưng xem cảnh báo dưới |
+| **Có dữ liệu thật của người dùng** | **CÓ** |
+
+> ⛔ **UAT chứa dữ liệu thật của công dân** — 638 kiến nghị thật, có tên và địa chỉ người gửi.
+> - **Không** chạy lane `security`
+> - **Không** chạy case tải nặng
+> - Che dữ liệu cá nhân **trước khi** ghi ra đĩa; dùng alias trong mọi file kết quả (`D-04`)
+> - Hồ sơ thật `KN-20260806-28235FF0` — **chỉ đọc, KHÔNG mutate**
+> - Mọi đối tượng tạo ra phải mang tiền tố `QA-AUTOTEST`
+
+**Số liệu snapshot 2026-08-06** — chỉ dùng cho case "hợp lý/tương đối", case khẳng định tuyệt đối
+phải đọc lại giá trị hiện thời trong chính bước `VERIFY`:
+638 hồ sơ · 65 trang nội bộ · 633 quá hạn · >150 đơn vị · 16 lĩnh vực.
+
+**Cập nhật số liệu ở MỘT chỗ duy nhất:** `docs/chung/moi-truong.md`. Đừng chép sang file khác.
+
+---
+
+## 7. Fixture giữ lâu (`D-01`)
+
+Hiện **không có** fixture nào được đăng ký giữ lâu. Fixture hồ sơ do script sinh ra trong lúc chạy
+(`automation/phanquyen/fixture-*.js`) và phải dọn sau batch.
+
+Cờ dọn: `node automation/qa/engine/cleanup-rpt.js --confirm` (nhóm báo cáo) ·
+`automation/phanquyen/cleanup.js` (nhóm phân quyền).
+
+> Báo cáo **đã đọc/hoàn thành** API trả 403 khi dọn — ghi `stuck`, **không giả vờ đã sạch**.
+
+---
+
+## 8. Bộ tài liệu
+
+| File | Nội dung |
+|---|---|
+| `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** (`K-04`) |
+| `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
+| `pending/` | câu hỏi chưa ai chốt |
+| `defects/BUG-LIST-phanquyen.md` · `defects/BUG-LIST-tongquan.md` | **sổ lỗi gốc** (`H-04`) |
+| `docs/` | tài liệu khách gửi — **CHỈ ĐỌC, không sửa** |
+
+**Tài liệu nguồn đáng đọc nhất**, theo thứ tự:
+
+1. `docs/chung/luong-nghiep-vu.md` — **quan trọng nhất**, ghi rõ cái gì đã chết và quy tắc `R-01`…`R-16`
+2. `docs/chung/moi-truong.md` — số liệu snapshot, **chỗ cập nhật duy nhất**
+3. `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` — bản chuẩn, 30 chức năng
+4. `docs/ROLE_PERMISSION_MATRIX_V4.md` — **đã lỗi thời**, đọc để hiểu ý đồ thiết kế thôi
+
+> ⚠ `docs/KHONG-DUNG-danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` (44 chức năng) — **đã gây nhầm một lần**.
+> Tiền tố `KHONG-DUNG-` là cố ý. Xem `decisions.md` D-03.
+
+### Hai tầng: kịch bản (người đọc) và code (máy chạy)
+
+Chỗ hay gây nhầm nhất: **testcase là văn bản, không phải code.** Hai tầng tách biệt, nối bằng **ID
+case** (`PQ-03.1`, `INT-03.2`) — không nằm chung một file:
+
+```
+Tầng 1 — KỊCH BẢN (Markdown)                Tầng 2 — CODE (JS)
+──────────────────────────────              ────────────────────────
+testcases/hoso/     (INT-xx)      ────►  automation/qa/engine/cases.js
+testcases/baocao/   (RPT-xx)                    │
+testcases/congkhai/ (PUB-xx)      ────►  automation/qa/playwright-pub/
+                                                ▼
+testcases/phanquyen/ (PQ-01…06)   ────►  automation/phanquyen/cases/
+  30 case mô tả bằng lời                   21 case có code
+                                                ▼
+                                          reports/<phân hệ>/RESULT.md
+```
+
+**Không phải case nào ở Tầng 1 cũng có code ở Tầng 2.** Viết kịch bản xong ≠ đã tự động hoá. Case
+chưa có code thì **test tay** theo đúng bước ghi trong Tầng 1.
+
+Muốn biết case nào đã có code: `docs/phanquyen/nghiep-vu.md` §5, và sheet **"Doi chieu code"** của
+`testcases/phanquyen/PQ-testcase.xlsx`.
+
+---
+
+## 9. Defect — nguồn sự thật (`H-04`)
+
+**`defects/BUG-LIST-*.md` là sổ gốc.** ADO: org `bpn25106`, project **`Portal`** (dùng chung board
+Portal theo quy ước team), team `Portal Team`.
+
+Ghi file trước, log ADO sau. Lệch nhau thì file đúng. Lỗi đã vá → **xoá khỏi file**.
+
+> ⚠ 15 lỗi trong hai sổ **đã được QA log lên ADO** (2026-08-19) nhưng **chưa có link ngược** về work
+> item. Xem `decisions.md` D-05.
+
+Đọc `docs/Tài liệu hướng dẫn đánh giá Severity.docx` trước khi đánh mức severity.
+
+---
+
+## 10. Chạy
 
 ```bash
-export MTTQ_ADMIN_PASS='...'      # xem MTTQ/phanquyen/tai-khoan/mat-khau.example.md
-export MTTQ_QA_PASS='...'         # mật khẩu chung các tài khoản QA-AT-*
+node shared/measurement-integrity/selftest.js         # E-01a — bắt buộc trước mỗi batch
 
-cd MTTQ/phanquyen/script && node run-cases.js   # 21 case phân quyền — an toàn, chỉ đọc
-cd MTTQ/qa/engine        && node run-cases.js   # 3 case INT       — an toàn, chỉ đọc
+cd projects/MTTQ/automation/qa/engine
+node run-cases.js                                     # ĐỦ BỘ — dùng để verify
+node run-cases.js --only=PQ-01.2                      # chạy lẻ, CHỈ để soi nhanh
+
+cd projects/MTTQ/automation/phanquyen
+node run-cases.js                                     # nhóm PQ
+node ../qa/engine/cleanup-rpt.js --confirm            # dọn nhóm báo cáo
 ```
 
-PowerShell dùng `$env:MTTQ_ADMIN_PASS='...'`.
+Chặn chạy nhầm hệ: `MTTQ_TARGET_DU_KIEN=https://ubmattran-caobang.ddns.net/`
+
+> **Chạy lẻ (`--only` / `--id`) KHÔNG phải một lượt verify.** Fix một chỗ có thể làm hỏng chỗ khác;
+> chạy lẻ thì không bao giờ thấy. Verify phải chạy **đủ bộ**.
 
 ---
 
-## Đang còn dở
+## 11. Ràng buộc riêng
 
-| Việc | Chặn ở đâu |
-|---|---|
-| **Bảng kỳ vọng màn hình theo vai trò** | chờ khách điền §2 của `phanquyen/tai-lieu/nghiep-vu.md` — chưa có thì case màn hình `BLOCKED` |
-| **Verify lượt refactor 2026-08-11** | chưa chạy được (server tắt) — phải chạy `phanquyen/script/run-cases.js` đủ bộ khi server lên |
-| `VIEWER_TINH` vs `VIEWER_DON_VI` | chờ khách chốt phạm vi từng loại |
-| Sở/ngành có được tạo hồ sơ / lập báo cáo không | chờ khách chốt |
-| Phân hệ `WF` | chưa viết case — phải viết lại theo cấu hình quy trình động |
-| Rà lại `PUB` 54 case | tên bước cũ đã biến mất |
-| Case cần thao tác ghi (`R-02a`, `R-02b`, `R-02c`) | chạy riêng có kiểm soát, chưa đưa vào bộ tự động |
-| **Dọn 21 tài khoản + 2 hồ sơ test** | đang giữ để chạy tiếp — **phải xoá khi kết thúc đợt** |
+- **Dữ liệu thật của công dân** — xem §6. Đây là ràng buộc nặng nhất của dự án.
+- **Bước ≠ trạng thái.** Case khẳng định trạng thái phải **đọc** trạng thái, không suy từ tên bước.
+- **Đo phạm vi dữ liệu phải duyệt cả hai «Chế độ xem»** — dừng ở mặc định là kết luận sai (`R-01`).
+- **Quyền thao tác do bước quyết định, không do 63 quyền CitizenVoice.** Đọc `/admin/Identity/Roles`
+  không suy ra được người dùng làm được gì trên hồ sơ.
+- **Tài liệu `*_V4.md` đã lỗi thời** ở phần quy trình và phân quyền. Đọc để hiểu ý đồ, **không** dùng
+  làm kỳ vọng test. `docs/chung/luong-nghiep-vu.md` mới là bản đúng.
+- **Dùng `danh-sach-chuc-nang-CHINH-THUC.xlsx`**, không dùng bản `KHONG-DUNG-*` (`decisions.md` D-03).
+- **41 case phân hệ `WF` đã chết** — phải viết lại theo cấu hình quy trình động.
+- **Bố cục dự án khác hai dự án kia**: chia theo **mảng nghiệp vụ** làm tầng con
+  (`testcases/phanquyen/`, `reports/phanquyen/`…). Đây là chủ đích, xem v1.1 §VI.

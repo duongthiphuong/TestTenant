@@ -336,7 +336,10 @@ curl -s -u ":$AZURE_DEVOPS_PAT" \
 
 ```
 1. Mục 1–5 (nghiệp vụ) — mỗi mục có NGUỒN, hoặc có mã câu hỏi trong pending/
-2. Không còn placeholder <...> nào chưa thay
+2. Không còn placeholder chưa thay — CHỈ tính chỗ đáng lẽ phải điền giá trị thật.
+   KHÔNG tính ký hiệu mẫu hợp lệ: `<tên-trường>.langson.edu.vn` · `KN-<ngày>-<hash>` ·
+   `testcases/<phân hệ>/`. Grep máy móc `<...>` sẽ báo oan những chỗ này, và
+   người sửa theo nó sẽ làm hỏng nội dung đúng.
 3. Sơ đồ luồng: mỗi nhánh rẽ có đích đến, không mũi tên nào cụt
 4. LIÊN KẾT HAI CHIỀU khớp nhau — xem dưới
 5. bug-routing.yml nạp được:
@@ -377,7 +380,7 @@ comm -23 <(grep "⚠ CHƯA CÓ" "$X/README.md" | grep -oE "Q-[A-Z]+-[0-9]+" | so
 # RỖNG là đạt. Có dòng nào = mã đó đang ⚠ trong README mà không có câu hỏi nào chờ.
 
 # chiều 2 — mọi câu hỏi đều có "Điền vào"
-[ "$(grep -c '^### Q-' "$X"/pending/*.md)" = "$(grep -c 'Điền vào:' "$X"/pending/*.md)" ] \
+[ "$(grep -c '^### Q-' "$X"/pending/*.md)" = "$(grep -c '^- [*][*]Điền vào:[*][*]' "$X"/pending/*.md)" ] \
   && echo "đạt" || echo "thiếu Điền vào"
 ```
 

@@ -195,7 +195,7 @@ comm -23 <(grep "⚠ CHƯA CÓ" "$X/README.md" | grep -oE "Q-[A-Z]+-[0-9]+" | so
 # RỖNG là đạt
 
 # chiều 2 — mọi câu hỏi còn treo đều có "Điền vào"
-[ "$(grep -c '^### Q-' "$X"/pending/*.md)" = "$(grep -c 'Điền vào:' "$X"/pending/*.md)" ] \
+[ "$(grep -c '^### Q-' "$X"/pending/*.md)" = "$(grep -c '^- [*][*]Điền vào:[*][*]' "$X"/pending/*.md)" ] \
   && echo "đạt" || echo "thiếu Điền vào"
 ```
 
