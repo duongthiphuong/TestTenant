@@ -41,3 +41,10 @@ shared/upload-fixtures/data/
 # Nguon goc luon la file .md tuong ung. Can Excel thi chay lai script sinh ra no.
 BUG-LIST.xlsx
 PQ-testcase.xlsx
+
+# Ghi am / video tai lieu nguon > 100MB — vuot gioi han cung cua GitHub, va git
+# khong diff duoc file nhi phan kieu nay. GIU TREN DIA, khong commit.
+# Ban goc van o cho khach; can thi xin lai.
+# Phat hien 2026-08-19: "Hop tong ket 2024-2025.m4a" 108MB lam push bi tu choi
+# (GH001 Large files detected).
+*.m4a

@@ -11,6 +11,10 @@
       "command": "node",
       "args": [".claude/skills/log-bug/mcp/ado-bridge.mjs"],
       "env": {}
+    },
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
     }
   }
 }
