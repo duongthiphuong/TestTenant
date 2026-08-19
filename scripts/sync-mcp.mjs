@@ -50,6 +50,11 @@ const targets = [
   { path: '.vscode/mcp.json', body: { servers: mapAll(toVscode) }, comment: true },
 ];
 
+// So khớp bỏ qua CRLF: trên Windows `core.autocrlf=true` khiến git ghi CRLF vào
+// working tree, còn script này sinh ra LF — so từng byte sẽ báo lệch giả sau mỗi
+// lượt checkout dù nội dung y nguyên.
+const norm = (t) => (t === null ? null : t.replace(/\r\n/g, '\n'));
+
 let drift = false;
 for (const { path, body, comment } of targets) {
   const full = resolve(root, path);
@@ -58,7 +63,7 @@ for (const { path, body, comment } of targets) {
   let current = null;
   try { current = readFileSync(full, 'utf8'); } catch { /* chưa có file */ }
 
-  if (current === text) { console.log(`  = ${path} (đã khớp)`); continue; }
+  if (norm(current) === text) { console.log(`  = ${path} (đã khớp)`); continue; }
   drift = true;
   if (check) { console.error(`  ✗ ${path} LỆCH so với .mcp.json`); continue; }
   mkdirSync(dirname(full), { recursive: true });
