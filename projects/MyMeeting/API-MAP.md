@@ -6,9 +6,9 @@
 |---|---|
 | URL đã bắn vào | `https://mymeeting.vn/` · `https://mymeeting.vn:8443/` |
 | Thời điểm | 2026-08-19, ~17:30–17:40 (giờ máy) |
-| Tài khoản | `user_QC` — **đăng nhập KHÔNG thành công**, xem §5 |
+| Tài khoản | `user_QC` — đăng nhập **thành công** (sau khi sửa mật khẩu), tenant "QC Tech Meeting Note" |
 | Phiên bản / commit | chưa xác định được (không có endpoint version công khai) |
-| Đã làm | GET các endpoint công khai · 3 lần POST form đăng nhập |
+| Đã làm | GET các endpoint công khai · đăng nhập · xem dashboard · đọc request mà SPA tự gọi |
 | **Không** làm | không tải file lên · không tạo/sửa/xoá gì · không gọi webhook · không chạy lane `security` |
 
 > Đây là lượt **dò bề mặt**, không phải lượt test. **Không có PASS/FAIL nào ở đây.**
@@ -34,7 +34,7 @@
 
 | Thành phần | Địa chỉ | Ghi chú |
 |---|---|---|
-| SPA React | `https://mymeeting.vn` | `client_id` = `STT_Server_React` |
+| SPA React | `https://mymeeting.vn` | `client_id` = `STT_Server_React`. **Gọi endpoint sản phẩm qua chính origin này: `/api/v2/…`** (có proxy về 8443) |
 | API + Auth + SignalR | `https://mymeeting.vn:8443` | **cùng một host cho cả ba** |
 | Worker Python | không public | gọi ngược vào 3 endpoint webhook ở §4 |
 
@@ -44,7 +44,7 @@
 
 > **Đáng chú ý cho việc test API:** máy chủ khai báo hỗ trợ cả grant `password` và
 > `client_credentials`. Nếu grant `password` thật sự bật, QA lấy được token **không cần lái trình
-> duyệt** — rẻ hơn rất nhiều cho lane `api`. Chưa thử vì chưa có tài khoản đăng nhập được (§5).
+> duyệt** — rẻ hơn rất nhiều cho lane `api`. **Chưa thử** — việc tiếp theo nên làm (§6).
 > Hai grant `Impersonation` và `token-exchange` cũng bật — cần hỏi ai dùng, dùng để làm gì.
 
 ---
@@ -136,7 +136,20 @@ có, thì biết `id` là tải được audio cuộc họp mà không cần đ�
 
 ---
 
-## 5. Đăng nhập không thành công — chặn phần còn lại
+## 5. ~~Đăng nhập không thành công~~ — đã gỡ, mật khẩu ban đầu bị sai
+
+> **Cập nhật cùng ngày:** mật khẩu đúng có thêm ký tự cuối. Đăng nhập thành công vào `/dashboard`,
+> tenant **"QC Tech Meeting Note"**. Q-MYM-23 đã đóng (`decisions.md` D-05).
+>
+> **Dò thêm được sau khi vào:** SPA gọi endpoint sản phẩm qua **`https://mymeeting.vn/api/v2/…`**
+> (cổng 443, không phải 8443), còn thông báo gọi thẳng `:8443/api/notifications/…`. Vậy `v2` là bộ
+> đang sống — bộ `api/app/…` không thấy SPA gọi lần nào. Vẫn cần dev xác nhận **hệ khách** dùng bộ
+> nào (Q-MYM-25).
+>
+> Phần bên dưới giữ lại làm bằng chứng cho ứng viên bug #4 (`defects/BUG-LIST.md`): **đăng nhập sai
+> mà không hiện thông báo lỗi nào**.
+
+### Ghi nhận gốc lúc chưa đăng nhập được
 
 3 lần `POST /Account/Login` với `qc@mail.com` / mật khẩu được cấp:
 
@@ -153,15 +166,13 @@ Hai khả năng, chưa phân biệt được:
    dữ liệu prod có 6 tenant). Giao diện đăng nhập có sẵn CSS `tenant-box` / `tenant-select` nhưng
    **không hiện ô chọn tenant** — có thể phải vào bằng đường riêng của tenant.
 
-→ **Q-MYM-23**. Chưa gỡ được câu này thì không lấy được token, và không kiểm được endpoint nào cần
-quyền gì.
+→ Đã gỡ: **sai mật khẩu** (khả năng 1). Khả năng 2 (sai tenant) bị loại.
 
 ---
 
 ## 6. Làm được gì tiếp, theo thứ tự
 
-1. Gỡ **Q-MYM-23** (đăng nhập) → lấy token qua `authorization_code`, hoặc thử grant `password` để
-   khỏi phải lái trình duyệt.
+1. ~~Gỡ Q-MYM-23~~ ✅ xong. Tiếp: lấy token qua `authorization_code`, hoặc thử grant `password` để khỏi phải lái trình duyệt mỗi lượt.
 2. Chuyển `api-definition` → collection Postman + `.env.example` (chỉ placeholder, `D-04`).
 3. Đối chiếu **hai thế hệ API** (Q-MYM-25) để biết bộ nào là hợp đồng thật của tích hợp.
 4. Dựng ma trận `endpoint × vai trò` — cần tài khoản thứ hai (Q-MYM-06).

@@ -10,7 +10,10 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 ### D-01 · Phạm vi đợt test đầu là TÍCH HỢP, không phải chất lượng AI
 - **Chốt:** 2026-08-19 · PO (qua QA)
 - **Kết luận:** đợt này test việc nhúng **phiên họp trực tuyến · chi tiết bóc băng · cấu hình** của
-  MyMeeting vào hệ thống **Họp không giấy (eCabinet)** — xem `projects/HKG`.
+  MyMeeting vào **hệ Họp không giấy của khách**.
+- **Làm rõ 2026-08-19 (sửa hiểu nhầm ban đầu):** hệ đó là của **bên thứ ba, đơn vị khác phát triển**,
+  **không phải** `projects/HKG` (eCabinet) trong kho này. Hai dự án chỉ trùng tên gọi nghiệp vụ.
+  **Không được** mượn tài liệu/vai trò/vòng đời phiên họp của `projects/HKG` áp sang đây (`K-01`).
 - **Hệ quả:** transcript sai chữ **không phải mục tiêu đợt này**. Vẫn ghi lại quan sát để làm mốc
   so sánh, nhưng không chấm đạt/không đạt (`K-01`).
 
@@ -22,6 +25,17 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   được với đợt sau nếu báo cáo có ghi **phiên bản model** (`E-02`) — xem `pending/` Q-MYM-19.
 - **Lưu ý khi đổi:** ngưỡng chất lượng vẫn **chưa ai chốt** (Q-MYM-09). Có model mới mà vẫn chưa có
   ngưỡng thì đợt sau lặp lại đúng thế bí này.
+
+### D-05 · Đã đăng nhập được — mật khẩu ban đầu bị sai
+- **Chốt:** 2026-08-19 · QA
+- **Kết luận:** mật khẩu đúng có thêm ký tự cuối; đã cập nhật `account.md` (gitignore). Đăng nhập
+  thành công vào `https://mymeeting.vn/dashboard`, tenant hiển thị **"QC Tech Meeting Note"**,
+  31 task trong tenant. Đóng câu hỏi Q-MYM-23.
+- **Còn lại từ câu hỏi đó, KHÔNG đóng:** đăng nhập sai thì hệ thống **không hiện thông báo lỗi nào** —
+  chuyển sang `defects/BUG-LIST.md` phần ứng viên bug (#4).
+- **Dò được luôn:** SPA gọi endpoint sản phẩm qua `https://mymeeting.vn/api/v2/…` (cổng 443), còn
+  thông báo thì gọi thẳng `:8443/api/notifications/…`. Tức bộ **`v2`** là bộ đang sống — liên quan
+  Q-MYM-25.
 
 ### D-04 · Bộ audio test KHÔNG lên git — vì GitHub chặn, không phải vì chọn
 - **Chốt:** 2026-08-19 · QA
@@ -43,5 +57,5 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Chốt:** 2026-08-19 · PO cấp
 - **Kết luận:** có một tài khoản dùng được trên `https://mymeeting.vn/`, lưu trong `account.md`
   (đã `.gitignore`). Trong mọi file kết quả gọi là **`user_QC`** (`D-04`).
-- **Còn thiếu:** tài khoản thứ hai khác chủ sở hữu (để kiểm truy cập chéo) và tài khoản phía HKG —
-  xem `pending/` Q-MYM-05, Q-MYM-06.
+- **Còn thiếu:** tài khoản thứ hai khác chủ sở hữu (để kiểm truy cập chéo) và tài khoản phía **hệ
+  khách** — xem `pending/` Q-MYM-05, Q-MYM-06.

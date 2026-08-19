@@ -26,7 +26,15 @@ Ngoài ra có phần **cấu hình** cho việc bóc băng (⚠ CHƯA CÓ chi ti
 
 **Phạm vi đợt test này (theo PO, 2026-08-19):** không phải test toàn bộ MyMeeting, mà test
 **việc nhúng phần *phiên họp trực tuyến*, *chi tiết bóc băng* và *cấu hình* của MyMeeting vào hệ
-thống Họp không giấy (eCabinet)** — chính là dự án [`projects/HKG`](../HKG/README.md) trong kho này.
+thống Họp không giấy của khách**.
+
+> ⚠ **Hệ Họp không giấy của khách là hệ của bên thứ ba, do đơn vị khác phát triển.** Nó **không
+> phải** dự án [`projects/HKG`](../HKG/README.md) (eCabinet) trong kho này — hai thứ trùng tên gọi
+> nghiệp vụ nhưng không liên quan nhau. **Không được lấy tài liệu, vai trò, hay vòng đời phiên họp
+> của `projects/HKG` áp sang đây** (`K-01`): làm vậy là dựng cả bộ test case trên một hệ khác.
+> Toàn bộ hiểu biết về hệ khách phải đến từ tài liệu tích hợp của chính họ — hiện **chưa có**
+> (Q-MYM-04, Q-MYM-05).
+
 Kế hoạch: **test tích hợp hai bên trước** → sau đó bên phát triển train lại model AI → **model xong
 mới test lại chất lượng AI**. Chất lượng AI hiện tại được PO đánh giá là "khá ổn".
 
@@ -46,7 +54,7 @@ trong một tenant** — nhưng không nói ai được xem/sửa/xoá task củ
 | Người dùng trong tenant | người tải ghi âm lên, xem transcript | tạo task, xem kết quả, huỷ task | ✓ `qc@…` — xem `account.md` |
 | Quản trị / cấu hình | người chỉnh cấu hình bóc băng | ⚠ CHƯA CÓ — Q-MYM-06 | ⚠ CHƯA CÓ — Q-MYM-06 |
 | Người dùng tenant khác | dùng để kiểm truy cập chéo (IDOR) | không được thấy task của tenant khác | ⚠ CHƯA CÓ — Q-MYM-06 |
-| Vai trò phía HKG | 10 vai trò trong phiên họp | xem [`HKG/README.md` §2](../HKG/README.md) | ⚠ CHƯA CÓ — Q-MYM-05 |
+| Vai trò phía hệ khách | ⚠ CHƯA CÓ — hệ bên thứ ba, chưa có tài liệu | ⚠ CHƯA CÓ — Q-MYM-05 | ⚠ CHƯA CÓ — Q-MYM-05 |
 
 > Đợt này test **tích hợp**, nên thiếu tài khoản ở **một trong hai bên** là chặn cả đợt, không phải
 > chặn một nửa.
@@ -77,7 +85,7 @@ tồn tại một bản danh sách chức năng chính thức thì nó là căn 
 
 ### 4.1 Vòng đời một task bóc băng — **hai máy trạng thái, không phải một**
 
-Đây là điểm dễ hiểu sai nhất của hệ thống. Bên .NET (lớp MyMeeting/HKG) giữ một trạng thái, worker
+Đây là điểm dễ hiểu sai nhất của hệ thống. Bên .NET (lớp MyMeeting) giữ một trạng thái, worker
 Python (lớp ASR) giữ một trạng thái khác, và **trạng thái hiện lên UI là thứ suy ra từ cả hai**.
 
 ```
@@ -197,9 +205,9 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | **Cấp môi trường** | ⚠ CHƯA CÓ — Q-MYM-01 |
 | **Xác thực** | OAuth2 `authorization_code` + PKCE (S256); token: `POST :8443/connect/token`. Máy chủ khai báo hỗ trợ cả grant `password` → có thể lấy token không cần trình duyệt (chưa thử) |
 | **Hợp đồng API** | `GET :8443/api/abp/api-definition` — 471 endpoint, **không cần đăng nhập**. Swagger UI có nhưng `swagger/v1/swagger.json` **trả 500** — Q-MYM-24. Xem [`API-MAP.md`](API-MAP.md) |
-| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MYM-01 (có staging riêng không? bản nhúng trong HKG chạy ở đâu?) |
-| **Hệ phía đối tác** | Họp không giấy / eCabinet — [`projects/HKG`](../HKG/README.md), môi trường ⚠ Q-MYM-05 |
-| Tài khoản | `account.md` (đã `.gitignore`, **không commit**) — dùng alias `user_QC` trong mọi file kết quả. ⚠ **hiện đăng nhập KHÔNG được** — Q-MYM-23 |
+| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MYM-01 (có staging riêng không? bản nhúng cho khách chạy ở đâu?) |
+| **Hệ phía đối tác** | Họp không giấy **của khách** — bên thứ ba, đơn vị khác phát triển. Tên hệ · URL · môi trường thử: ⚠ CHƯA CÓ — Q-MYM-05. **Không phải** [`projects/HKG`](../HKG/README.md) |
+| Tài khoản | `account.md` (đã `.gitignore`, **không commit**) — dùng alias `user_QC` trong mọi file kết quả. Đăng nhập được từ 2026-08-19, tenant **"QC Tech Meeting Note"** (`decisions.md` D-05) |
 | **Được mutate dữ liệu** | ⚠ CHƯA CÓ — Q-MYM-02 |
 | **Có dữ liệu thật của người dùng** | **CÓ dấu hiệu rất mạnh** — xem cảnh báo dưới |
 
@@ -258,8 +266,9 @@ Tài liệu nguồn, xếp theo mức tin cậy để viết test:
 `FILL_ME`, cố ý — để `log-bug` dừng lại hỏi thay vì log nhầm sang board khác).
 Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá → **xoá khỏi file**.
 
-**Bug tích hợp thuộc bên nào** (MyMeeting hay HKG/eCabinet) phải chốt trước khi log — hai bên là hai
-board khác nhau. Chưa chốt thì ghi vào `BUG-LIST.md` của MyMeeting kèm ghi chú "chưa phân bên".
+**Bug tích hợp thuộc bên nào** phải chốt trước khi log. Hệ khách do **đơn vị khác** phát triển —
+bug bên họ không log được lên board của mình, phải đi qua PM. Ai làm phần ghép nối cũng **chưa biết**
+(Q-MYM-29). Chưa chốt thì ghi vào `BUG-LIST.md` của MyMeeting kèm ghi chú "chưa phân bên".
 
 ---
 
@@ -273,7 +282,7 @@ curl -sk https://mymeeting.vn:8443/api/abp/api-definition -o api-definition.json
 curl -sk https://mymeeting.vn/config.json
 curl -sk https://mymeeting.vn:8443/.well-known/openid-configuration
 
-# chưa có automation cho dự án này — chặn ở Q-MYM-23 (chưa đăng nhập được)
+# chưa có automation cho dự án này — bước tiếp theo: dựng collection Postman + script lấy token
 ```
 
 ---

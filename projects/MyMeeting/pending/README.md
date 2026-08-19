@@ -5,9 +5,10 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
-**Đang treo: 28 câu — 6 câu CHẶN (Q-MYM-01 … Q-MYM-05, Q-MYM-23).**
+**Đang treo: 28 câu — 6 câu CHẶN (Q-MYM-01 … Q-MYM-05, Q-MYM-29).**
 
-Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
+Q-MYM-24 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
+Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, đã sửa; xem `../decisions.md` D-05.
 
 ---
 
@@ -17,7 +18,7 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
 - **Điền vào:** `README.md` §6 — dòng `BASE_URL` và dòng `Hệ khác cùng tồn tại`
 - **Phát sinh:** PO đưa URL + tài khoản, không nói cấp môi trường
 - **Vấn đề:** đây là `prod`, `staging` hay `uat`? Có bản staging riêng để test không? Bản MyMeeting
-  **nhúng trong HKG** chạy ở địa chỉ nào — cùng hệ này hay một hệ khác? Phân biệt hai hệ bằng gì
+  **nhúng cho hệ khách** chạy ở địa chỉ nào — cùng hệ này hay một hệ khác? Phân biệt hai hệ bằng gì
   (endpoint version, banner, header)?
 - **Ảnh hưởng:** `E-02`. Nhiều hệ cùng mã nguồn khác dữ liệu thì chạy nhầm hệ **không làm script
   chết** — nó cho ra báo cáo hợp lý và sai. Lumina đã dính đúng chuyện này.
@@ -45,7 +46,7 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
     `/api/v1/health` · `/api/v1/stats` + WebSocket (nguồn: `FAQ ...docx`)
   - lớp **.NET/ABP của MyMeeting**: bảng `SttAudioProcessingSubmissions`, đa tenant, chính lớp này
     đẩy task sang Python (nguồn: `20260710_task_status_view.sql`)
-- **Vấn đề:** HKG sẽ gọi vào lớp nào? QA test lớp nào? Có Swagger / OpenAPI / collection Postman
+- **Vấn đề:** hệ khách sẽ gọi vào lớp nào? QA test lớp nào? Có Swagger / OpenAPI / collection Postman
   không — bản nào là nguồn sự thật? Swagger sinh tự động từ code hay viết tay?
 - **Ảnh hưởng:** **chặn toàn bộ việc dựng bộ case API.** Không có hợp đồng thì mọi kỳ vọng đều là
   phỏng đoán (`K-01`).
@@ -53,30 +54,37 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
 
 ---
 
-### Q-MYM-04 · Nhúng vào HKG bằng cách nào?
+### Q-MYM-04 · Nhúng vào hệ khách bằng cách nào?
 - **Điền vào:** `README.md` §1 — đoạn "Phạm vi đợt test này"
 - **Phát sinh:** PO nói "tích hợp các UI/chức năng phiên họp trực tuyến, chi tiết bóc băng và cấu
-  hình của bên mình vào hệ thống Họp không giấy", chưa nói hình thức
-- **Vấn đề:** nhúng `iframe`? micro-frontend? HKG tự dựng UI rồi gọi API MyMeeting? Ai giữ phiên
-  đăng nhập — SSO, token chuyển tiếp, hay đăng nhập hai lần? Tenant của HKG ánh xạ sang tenant của
-  MyMeeting bằng gì? File ghi âm lưu ở bên nào?
+  hình của bên mình vào hệ thống Họp không giấy" của khách, chưa nói hình thức
+- **Vấn đề:** nhúng `iframe`? micro-frontend? Bên khách tự dựng UI rồi gọi API MyMeeting? Ai giữ
+  phiên đăng nhập — SSO, token chuyển tiếp, hay người dùng đăng nhập hai lần? Người dùng bên khách
+  ánh xạ sang **tenant** nào của MyMeeting? File ghi âm lưu ở bên nào?
 - **Ảnh hưởng:** quyết định **toàn bộ hình dạng bộ test**. Nhúng `iframe` thì phải test cookie
-  bên thứ ba, CSP, kích thước khung; gọi API thì phải test hợp đồng và phân quyền chéo — hai bộ case
-  gần như không giao nhau.
-- **Cần ai trả lời:** Dev hai bên / kiến trúc sư
+  bên thứ ba, CSP, `X-Frame-Options`, kích thước khung; gọi API thì phải test hợp đồng và phân quyền
+  chéo — hai bộ case gần như không giao nhau. **Không đoán được**: đây là hệ của đơn vị khác.
+- **Cần ai trả lời:** kiến trúc sư bên mình **+ đầu mối kỹ thuật bên khách** (qua PM)
 
 ---
 
-### Q-MYM-05 · Môi trường và tài khoản phía HKG để test tích hợp
-- **Điền vào:** `README.md` §2 — dòng "Vai trò phía HKG"; và §6 dòng "Hệ phía đối tác"
-- **Phát sinh:** đợt này test **tích hợp hai bên**, mà `projects/HKG` hiện **chưa có tài khoản nào**
-  (xem `HKG/pending/README.md` Q-HKG-01)
-- **Vấn đề:** cần URL môi trường HKG có bản tích hợp, và tài khoản ít nhất cho: chủ trì (người mở
-  phiên họp trực tuyến), thư ký (người xem/sửa transcript), người tham dự thường (kiểm không được
-  thấy gì). Có phiên họp mẫu nào bật sẵn tính năng bóc băng không?
+### Q-MYM-05 · Hệ Họp không giấy của khách là hệ nào, có môi trường thử không?
+- **Điền vào:** `README.md` §2 — dòng "Vai trò phía hệ khách"; và §6 dòng "Hệ phía đối tác"
+- **Phát sinh:** hệ đích là của **bên thứ ba, đơn vị khác phát triển** (chốt 2026-08-19). Trong
+  `docs/` **không có một dòng nào** về hệ đó.
+- **Vấn đề:** cần tối thiểu:
+  - **tên hệ + đơn vị phát triển + đầu mối kỹ thuật** của họ
+  - có **môi trường thử (sandbox)** không, hay chỉ có prod của khách?
+  - **URL** môi trường có bản tích hợp
+  - **tài khoản** trên hệ đó: người mở/chủ trì phiên họp trực tuyến · người xem-sửa transcript ·
+    người tham dự thường (để kiểm *không* được thấy gì)
+  - có **phiên họp mẫu** bật sẵn tính năng bóc băng không
+  - **tài liệu tích hợp** của họ — API, sự kiện, định dạng, ai gọi ai
 - **Ảnh hưởng:** **chặn nửa tích hợp**. Chỉ có tài khoản MyMeeting thì chỉ test được một bên, mà một
-  bên chạy đúng không chứng minh được gì về tích hợp.
-- **Cần ai trả lời:** PM / Dev bên HKG — hỏi cùng lúc với Q-HKG-01 để đỡ một vòng chờ
+  bên chạy đúng **không chứng minh được gì** về tích hợp. Không có sandbox của họ thì phải dựng
+  **mock** — và mock đó phải có người bên họ xác nhận là đúng, nếu không thì mình chỉ đang test
+  chính giả định của mình.
+- **Cần ai trả lời:** PM (để nối sang đơn vị phát triển hệ khách)
 
 ---
 
@@ -202,7 +210,7 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
 
 ### Q-MYM-15 · "Cấu hình" gồm những gì?
 - **Điền vào:** `README.md` §1 (đoạn cuối) và §3 — dòng "Cấu hình"
-- **Phát sinh:** PO liệt kê "cấu hình" là một trong ba thứ cần nhúng vào HKG, không nói nội dung
+- **Phát sinh:** PO liệt kê "cấu hình" là một trong ba thứ cần nhúng vào hệ khách, không nói nội dung
 - **Vấn đề:** cấu hình gồm những mục nào? Tài liệu kiến trúc có nhắc: bật/tắt tăng cường audio,
   ngưỡng phân tách người nói, kích thước đoạn, timeout, bật/tắt hiệu chỉnh tiếng Việt, chọn mẫu biên
   bản. Mục nào lộ ra cho người dùng cuối? Ai sửa được? **Đổi cấu hình lúc đang có task chạy thì task
@@ -250,7 +258,7 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
 
 ---
 
-### Q-MYM-18 · Kết quả trả về HKG bằng đường nào — webhook hay HKG tự hỏi?
+### Q-MYM-18 · Kết quả trả về hệ khách bằng đường nào — webhook hay họ tự hỏi?
 - **Điền vào:** `README.md` §4.1 — sơ đồ, mũi tên "kết quả / lỗi" từ worker về .NET
 - **Phát sinh:** `FAQ ...docx` nhắc "webhook thông báo hoàn thành"; view CSDL cho thấy .NET lưu
   `CompletionTaskStatusJson` — tức có nhận kết quả về, nhưng không rõ cơ chế
@@ -278,7 +286,7 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
 ### Q-MYM-20 · Log bug của MyMeeting vào board nào?
 - **Điền vào:** `README.md` §9; và `bug-routing.yml` — khoá `adoProject` của route `MyMeeting`
 - **Phát sinh:** `bug-routing.yml` đang để `FILL_ME` (cố ý, để `log-bug` dừng lại hỏi)
-- **Vấn đề:** MyMeeting có ADO project riêng, hay log chung với `eCabinet` (board của HKG)? **Bug
+- **Vấn đề:** MyMeeting có ADO project riêng, hay log chung với board nào sẵn có? **Bug
   tích hợp** thì thuộc bên nào — ai quyết?
 - **Ảnh hưởng:** log nhầm board thì dev không thấy, bug nằm im.
 - **Cần ai trả lời:** PM
@@ -308,24 +316,6 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
 
 ---
 
-### Q-MYM-23 · 🔴 CHẶN — Tài khoản `qc@mail.com` đăng nhập không được
-- **Điền vào:** `../decisions.md` D-03 (tài khoản test); và `API-MAP.md` §5
-- **Phát sinh:** lượt dò 2026-08-19 — 3 lần `POST /Account/Login` đều trả **HTTP 200 + hiện lại
-  trang đăng nhập**, **không có thông báo lỗi nào**. Đã dừng ở 3 lần vì ABP mặc định khoá tài khoản
-  sau 5 lần sai.
-- **Vấn đề:** cần phân biệt hai khả năng:
-  1. sai thông tin đăng nhập → xin lại đúng tên đăng nhập/mật khẩu
-  2. đúng thông tin nhưng **sai tenant** — hệ đa tenant, có 4 endpoint `tenant-resolution`, dữ liệu
-     prod có 6 tenant, giao diện đăng nhập **không hiện ô chọn tenant** dù CSS có sẵn
-     (`tenant-box`, `tenant-select`). Có đường đăng nhập riêng theo tenant không (subdomain? tham số?)
-- **Hỏi thêm luôn:** đăng nhập sai **có nên hiện thông báo lỗi không**? Hiện không hiện gì — người
-  dùng không biết mình sai ở đâu. Nếu đây là hành vi ngoài ý muốn thì là một defect riêng.
-- **Ảnh hưởng:** **chặn tất cả** — không token thì không gọi được endpoint nào, không kiểm được
-  phân quyền, không dựng được ma trận vai trò.
-- **Cần ai trả lời:** Dev
-
----
-
 ### Q-MYM-24 · Swagger có UI nhưng tài liệu OpenAPI trả 500
 - **Điền vào:** `API-MAP.md` §2 — bảng nguồn hợp đồng API
 - **Phát sinh:** `GET :8443/swagger/index.html` → 200 (UI có), nhưng
@@ -348,7 +338,7 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
   | Cấu hình OCR | `api/ocr/settings` | `api/app/ocr-setting` |
   | SMS · kiểu dữ liệu · nhóm dữ liệu OCR | `api/sms/...`, `api/field-data-types`, … | `api/app/sms-...`, `api/app/field-data-types`, … |
   | Task bóc băng | `api/app/transcription-job` (5 action) | `api/v{version}/processing/tasks/...` (11 action) |
-- **Vấn đề:** bộ nào còn sống, bộ nào sắp bỏ? **HKG sẽ gọi vào bộ nào?** Hai bộ có dùng chung tầng
+- **Vấn đề:** bộ nào còn sống, bộ nào sắp bỏ? **Hệ khách sẽ gọi vào bộ nào?** (SPA của MyMeeting đang gọi `api/v2` — dò 2026-08-19) Hai bộ có dùng chung tầng
   dưới không, hay đã trôi khỏi nhau? Có versioning thật (`api/v{version}` — version nào đang chạy)?
 - **Ảnh hưởng:** test nhầm bộ = test một API sắp chết. Đây là câu hỏi phải chốt **trước khi** sinh
   test case, không phải sau.
@@ -392,3 +382,21 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
   `id` là tải được ghi âm cuộc họp mà không cần đăng nhập.
 - **Ảnh hưởng:** liên quan trực tiếp tới `D-04` và tới việc khách là cơ quan nhà nước.
 - **Cần ai trả lời:** Dev
+
+---
+
+### Q-MYM-29 · 🔴 CHẶN — Ai làm phần ghép nối giữa hai hệ?
+- **Điền vào:** `README.md` §9 — đoạn "Bug tích hợp thuộc bên nào"; và `defects/BUG-LIST.md` phần đầu
+- **Phát sinh:** hỏi PO 2026-08-19, trả lời **chưa biết**. Hệ Họp không giấy của khách do **đơn vị
+  khác** phát triển.
+- **Vấn đề:** ba khả năng, mỗi khả năng ra một bộ test khác nhau:
+  1. **Bên mình làm cả hai đầu** — viết luôn phần gọi sang/nhận từ hệ khách. QA test được đầu-cuối,
+     bug log về board MyMeeting.
+  2. **Mỗi bên một đầu** — mình làm API + UI nhúng, bên khách tự gọi vào. QA **chỉ test được nửa của
+     mình**; nửa kia phải mock, và mock phải có bên họ xác nhận.
+  3. Thuê ngoài / bên thứ ba làm phần ghép.
+- **Hỏi kèm:** có **tài liệu hợp đồng tích hợp** được hai bên thống nhất bằng văn bản chưa, hay mới
+  trao đổi miệng? Ai là người quyết khi hai bên đổ lỗi cho nhau?
+- **Ảnh hưởng:** quyết định **phạm vi test được tới đâu** và **bug đi về đâu**. Bug tích hợp không rõ
+  chủ là loại trôi lâu nhất — mà đây là loại bug đợt này sinh ra nhiều nhất.
+- **Cần ai trả lời:** PM
