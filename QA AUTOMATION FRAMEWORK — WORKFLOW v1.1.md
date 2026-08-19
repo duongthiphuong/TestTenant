@@ -614,8 +614,8 @@ QC/
 │   │   └── selftest.js           self-test của chính bộ trên     E-01a
 │   └── upload-fixtures/      ← bộ file test upload (data/ đã .gitignore)
 │
-├── .claude/skills/           ← 8 quy trình, NƠI DUY NHẤT chứa nội dung
-│   ├── gen-tc-manual/  gen-tc-auto/  ui-checklist/      lớp K
+├── .claude/skills/           ← 9 quy trình, NƠI DUY NHẤT chứa nội dung
+│   ├── init-project/  gen-tc-manual/  gen-tc-auto/  ui-checklist/   lớp K
 │   ├── run-tc/                                          lớp E · D
 │   ├── analyze-failure/                                 lớp E
 │   ├── log-bug/  verify-bug/                            lớp H

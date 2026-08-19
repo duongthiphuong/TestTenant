@@ -220,6 +220,7 @@ Mỗi quy trình là một file `SKILL.md`. **Đọc nguyên file rồi làm the
 
 | Quy trình | Gọi khi | Lớp chính | File |
 |---|---|---|---|
+| **init-project** | nhận dự án mới, chưa có thư mục nào | K | `.claude/skills/init-project/SKILL.md` |
 | **gen-tc-manual** | có spec, chưa có test case (gồm agent review) | K | `.claude/skills/gen-tc-manual/SKILL.md` |
 | **ui-checklist** | spec có UI control, muốn biết behavior nào chưa định nghĩa | K | `.claude/skills/ui-checklist/SKILL.md` |
 | **gen-tc-auto** | có manual TC, muốn sinh automation (gồm agent review) | K | `.claude/skills/gen-tc-auto/SKILL.md` |
@@ -238,6 +239,9 @@ Hai file tham chiếu mà `gen-tc-manual` bắt buộc đọc trước:
 ## Luồng đầy đủ
 
 ```
+dự án mới ──► init-project (dựng 5 tầng + 4 file tri thức + README)   K-03 · K-04
+                  │
+                  ▼
 spec ──► gen-tc-manual (gen + Jordan review trong 1 lượt)
               │
               ├─ blueprint ASCII 🚪 CỔNG 2 — QA duyệt phạm vi        K-05
