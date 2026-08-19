@@ -23,15 +23,21 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Lưu ý khi đổi:** ngưỡng chất lượng vẫn **chưa ai chốt** (Q-MYM-09). Có model mới mà vẫn chưa có
   ngưỡng thì đợt sau lặp lại đúng thế bí này.
 
-### D-04 · Bộ audio test được commit thẳng vào repo
-- **Chốt:** 2026-08-19 · QA (sau khi được cảnh báo về rủi ro)
-- **Kết luận:** `Audio_data_test/` (738 MB) và audio trong `docs/` (~2 GB) **commit vào git**, không
-  đưa vào `.gitignore`.
-- **Đã cân nhắc và chấp nhận:** repo nặng thêm ~2,7 GB, git không diff được file nhị phân, và nếu
-  sau này PO trả lời là **không được lưu ghi âm họp thật** thì phải viết lại lịch sử git (như vụ
-  TestTenant 2026-08-07).
-- **Chưa chốt, vẫn treo:** *được phép dùng* ghi âm họp thật làm dữ liệu test hay không, và xoá dữ
-  liệu QA tạo trên hệ thống bằng API nào — xem `pending/` Q-MYM-16.
+### D-04 · Bộ audio test KHÔNG lên git — vì GitHub chặn, không phải vì chọn
+- **Chốt:** 2026-08-19 · QA
+- **Diễn biến:** ban đầu chốt là commit hết vào git. Đã thử: commit `e8b4543` thêm 9 file (2,7 GB),
+  push **treo rồi timeout**. Nguyên nhân: **GitHub từ chối cứng mọi file > 100 MB** — bộ này có
+  6 file vượt (`hopgoccv.aup3` 1,8 GB · `full.mp3` 204 MB · file Điện Biên 125 MB ·
+  `hoptiendo_12062026.mp3` 127 MB · `team phát triển…` 104 MB · `hoptiendo_20260723.mp3` 103 MB).
+- **Kết luận:** gỡ commit đó, đưa vào `.gitignore`:
+  `projects/MyMeeting/Audio_data_test/Audios/` và thư mục `Video quay màn hình meeting/`.
+  File **vẫn nằm nguyên trên máy**, chỉ không lên git.
+- **Thay thế:** `Audio_data_test/README.md` giữ manifest đầy đủ — tên file, dung lượng, bitrate,
+  sample rate, thời lượng ước tính, và file nào đã từng chạy trên prod.
+- **Đường khác đã cân nhắc và bỏ:** Git LFS (đã cài 3.7.1) — gói miễn phí GitHub chỉ 1 GB
+  storage + 1 GB băng thông/tháng, 2,7 GB phải mua thêm data pack và mỗi lần clone tải 2,7 GB.
+- **Hệ quả tốt ngoài ý muốn:** không còn rủi ro phải viết lại lịch sử git nếu PO trả lời là
+  **không được lưu ghi âm họp thật** (`pending/` Q-MYM-16 vẫn treo).
 
 ### D-03 · Tài khoản test MyMeeting đã có
 - **Chốt:** 2026-08-19 · PO cấp

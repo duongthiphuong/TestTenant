@@ -219,8 +219,8 @@ Q-MYM-23 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-1
   audio/dự án Audacity nữa, gồm "Cuộc họp 15.4 … Điện Biên".
 - **Vấn đề:** còn hai việc phải trả lời:
   1. **Được phép dùng** ghi âm họp thật làm dữ liệu test không (có dữ liệu cá nhân, giọng nói, nội
-     dung nội bộ)? Câu này càng quan trọng vì bộ audio **đã được chốt commit vào git**
-     (`../decisions.md` D-04) — trả lời "không" thì phải viết lại lịch sử repo.
+     dung nội bộ)? Bộ audio **không nằm trong git** (`../decisions.md` D-04) nên trả lời "không"
+     thì chỉ cần xoá trên máy, không phải viết lại lịch sử repo.
   2. **Dọn thế nào:** task/transcript QA tạo trên hệ thống xoá bằng API nào? Có xoá hẳn không hay chỉ
      `IsDeleted = 1` (schema có cột này)? Không có đường xoá thì không chạy được batch lớn
      (`D-01`, `D-02`).

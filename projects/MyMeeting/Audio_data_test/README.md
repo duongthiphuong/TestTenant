@@ -1,7 +1,8 @@
 # Bộ audio test — MyMeeting
 
-Manifest của `Audios/`. Giữ file này **cạnh dữ liệu** để lần sau không phải đo lại, và để nếu bộ
-audio không được commit thì vẫn còn dấu vết biết bộ đó gồm những gì.
+Manifest của `Audios/`. **Thư mục `Audios/` không nằm trong git** — 2,7 GB, 6 file vượt trần
+100 MB của GitHub (`../decisions.md` D-04). File vẫn nằm trên máy; đây là chỗ duy nhất trong repo
+biết bộ đó gồm những gì.
 
 > ⚠ **Chưa phải fixture hợp lệ theo `D-01`** — thiếu tiền tố nhận diện, thiếu người chịu trách
 > nhiệm, thiếu cờ dọn, và **chưa rõ có được phép dùng ghi âm họp thật làm dữ liệu test hay không**.

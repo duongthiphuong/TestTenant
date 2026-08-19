@@ -54,3 +54,10 @@ PQ-testcase.xlsx
 #   node shared/xuat-cau-hoi/xuat-docx.js <TenDuAn>
 # Cung ly do voi BUG-LIST.xlsx o tren.
 CAU-HOI-*.docx
+
+# Audio ghi am cuoc hop MyMeeting: 2,7GB, 6 file vuot 100MB — GitHub tu choi cung.
+# Giu nguyen tren may, KHONG len git. Manifest day du (ten file, dung luong, bitrate,
+# thoi luong, file nao da chay prod) o projects/MyMeeting/Audio_data_test/README.md.
+projects/MyMeeting/Audio_data_test/Audios/
+projects/MyMeeting/docs/MM_docs/**/Video quay man hinh meeting/
+projects/MyMeeting/docs/MM_docs/**/Video quay màn hình meeting/
