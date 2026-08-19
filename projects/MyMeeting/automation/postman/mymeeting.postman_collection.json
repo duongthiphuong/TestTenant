@@ -1,0 +1,1474 @@
+{
+ "info": {
+  "name": "MyMeeting - Boc bang cuoc hop",
+  "description": "# MyMeeting API\n\nDung tu luot do 2026-08-19. Nguon: `GET :8443/api/abp/api-definition` (471 endpoint) + request that\nma SPA goi + schema da ban thu bang token cua phien dang nhap.\n\nTai lieu di kem trong kho: `projects/MyMeeting/API-MAP.md`, `README.md`, `pending/README.md`.\n\n## Hai cong, hanh xu KHAC NHAU\n\n| Bien | Gia tri | La gi |\n|---|---|---|\n| `baseUrl` | `https://mymeeting.vn` | cong 443 - duong SPA di, co proxy |\n| `authUrl` | `https://mymeeting.vn:8443` | cong 8443 - backend .NET/ABP + OpenIddict + SignalR |\n\n**Cong 443 tra `200 OK` + HTML cho moi duong dan ngoai danh sach proxy** - ke ca khi backend\ndang le tra `403` hoac `404`. Vi vay **moi request trong collection nay deu co test assert\n`Content-Type: application/json`**, khong chi assert ma trang thai (E-01). Dung go test do.\n\n## Truoc khi chay\n\n1. Dien `username` / `password` vao ENVIRONMENT, KHONG luu vao collection (D-04).\n2. Chay `00 - Xac thuc / Lay token` - token tu ghi vao bien `accessToken`.\n3. Dien `taskId` bang mot task co that (lay tu `01 - Danh sach task`).\n\n## Chua kiem chung\n\nGrant `password` moi chi thay trong `.well-known/openid-configuration`, CHUA ban thu.\nKhong dung duoc thi lay token bang `authorization_code` qua trinh duyet roi dan vao `accessToken`.\n\n## Thu muc 09 - CANH BAO\n\nChi thu muc `09` la ghi/xoa. Moi thu muc khac CHI DOC. Xem mo ta trong chinh thu muc do.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "event": [
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "// E-01 - 200 KHONG DU. Cong 443 tra 200 + HTML cho duong dan ngoai danh sach proxy,",
+     "// nen case chi assert status se PASS tren endpoint khong ton tai. Xem API-MAP.md muc 8.",
+     "const ct = pm.response.headers.get('Content-Type') || '';",
+     "pm.test('Tra ve JSON, khong phai HTML cua SPA', function () {",
+     "    pm.expect(ct, 'Content-Type').to.include('json');",
+     "});",
+     "pm.test('Khong phai trang index.html', function () {",
+     "    pm.expect(pm.response.text().slice(0, 60)).to.not.include('<!doctype html');",
+     "});"
+    ]
+   }
+  }
+ ],
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{accessToken}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "https://mymeeting.vn"
+  },
+  {
+   "key": "authUrl",
+   "value": "https://mymeeting.vn:8443"
+  },
+  {
+   "key": "clientId",
+   "value": "STT_Server_React"
+  },
+  {
+   "key": "accessToken",
+   "value": ""
+  },
+  {
+   "key": "taskId",
+   "value": ""
+  },
+  {
+   "key": "sessionId",
+   "value": ""
+  },
+  {
+   "key": "speakerId",
+   "value": ""
+  },
+  {
+   "key": "templateId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "00 - Xac thuc",
+   "description": "OAuth2/OpenIddict. authorization_code+PKCE la luong SPA dung that; grant password moi chi doc tu discovery, chua ban thu.",
+   "item": [
+    {
+     "name": "Discovery - openid-configuration",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{authUrl}}/.well-known/openid-configuration",
+       "host": [
+        "{{authUrl}}"
+       ],
+       "path": [
+        ".well-known",
+        "openid-configuration"
+       ],
+       "query": []
+      },
+      "description": "Khong can token. Liet ke grant type may chu khai bao ho tro.",
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    },
+    {
+     "name": "Hop dong API - abp/api-definition",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{authUrl}}/api/abp/api-definition",
+       "host": [
+        "{{authUrl}}"
+       ],
+       "path": [
+        "api",
+        "abp",
+        "api-definition"
+       ],
+       "query": []
+      },
+      "description": "471 endpoint kem tham so, kieu du lieu, co allowAnonymous. KHONG can dang nhap - ban than viec do la mot quan sat (API-MAP.md muc 2).",
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    },
+    {
+     "name": "Lay token (grant password) - CHUA KIEM CHUNG",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if (pm.response.code === 200 && (pm.response.headers.get('Content-Type') || '').includes('json')) {",
+         "    pm.collectionVariables.set('accessToken', pm.response.json().access_token);",
+         "    pm.test('Da luu accessToken', function () { pm.expect(pm.collectionVariables.get('accessToken')).to.be.a('string'); });",
+         "} else {",
+         "    pm.test('Grant password KHONG dung duoc - lay token bang authorization_code roi dan vao bien accessToken', function () {",
+         "        pm.expect.fail('HTTP ' + pm.response.code);",
+         "    });",
+         "}"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "auth": {
+       "type": "noauth"
+      },
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/x-www-form-urlencoded"
+       }
+      ],
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "grant_type",
+         "value": "password"
+        },
+        {
+         "key": "client_id",
+         "value": "{{clientId}}"
+        },
+        {
+         "key": "username",
+         "value": "{{username}}"
+        },
+        {
+         "key": "password",
+         "value": "{{password}}"
+        },
+        {
+         "key": "scope",
+         "value": "openid profile email STT_Server roles offline_access"
+        }
+       ]
+      },
+      "url": {
+       "raw": "{{authUrl}}/connect/token",
+       "host": [
+        "{{authUrl}}"
+       ],
+       "path": [
+        "connect",
+        "token"
+       ]
+      },
+      "description": "username/password lay tu ENVIRONMENT, khong luu trong collection (D-04)."
+     }
+    },
+    {
+     "name": "Quyen cua tai khoan hien tai",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{authUrl}}/api/permissions/user-permissions",
+       "host": [
+        "{{authUrl}}"
+       ],
+       "path": [
+        "api",
+        "permissions",
+        "user-permissions"
+       ],
+       "query": []
+      },
+      "description": "Tra danh sach quyen. user_QC hien co 62 quyen, gom du 18 quyen STTBusiness.* - decisions.md D-06."
+     }
+    }
+   ]
+  },
+  {
+   "name": "01 - Danh sach & bang cong viec",
+   "description": "Chi doc.",
+   "item": [
+    {
+     "name": "Danh sach task",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/tasks?skipCount=0&maxResultCount=20",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "tasks"
+       ],
+       "query": [
+        {
+         "key": "skipCount",
+         "value": "0"
+        },
+        {
+         "key": "maxResultCount",
+         "value": "20"
+        }
+       ]
+      },
+      "description": "Dat luon bien taskId bang task dau tien. Moc 2026-08-19: totalCount = 30, trong khi dashboard/summary bao 31 - ung vien bug so 6."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if ((pm.response.headers.get('Content-Type') || '').includes('json')) {",
+         "    var j = pm.response.json();",
+         "    pm.test('Co stats va items', function () { pm.expect(j).to.have.property('stats'); pm.expect(j.items).to.be.an('array'); });",
+         "    if (j.items && j.items.length) pm.collectionVariables.set('taskId', j.items[0].task_id);",
+         "}"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Bang cong viec (task-board)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/task-board?queueSkip=0&runningSkip=0&doneSkip=0&lanePageSize=10",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "task-board"
+       ],
+       "query": [
+        {
+         "key": "queueSkip",
+         "value": "0"
+        },
+        {
+         "key": "runningSkip",
+         "value": "0"
+        },
+        {
+         "key": "doneSkip",
+         "value": "0"
+        },
+        {
+         "key": "lanePageSize",
+         "value": "10"
+        }
+       ]
+      },
+      "description": "Tra {scope, lanes:{queue,running,done}, tenant_options}. scope=tenant -> co khai niem xem cheo tenant, dang test khi co tai khoan thu hai (Q-MYM-06)."
+     }
+    },
+    {
+     "name": "Tong quan dashboard",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/dashboard/summary",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "dashboard",
+        "summary"
+       ],
+       "query": []
+      },
+      "description": "Payload KHONG co truong nao bang 98, nhung giao dien hien \"Do chinh xac AI 98.0%\" - ung vien bug so 5. [chi tiet: API-MAP.md]"
+     }
+    },
+    {
+     "name": "Y te he xu ly",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/healthz",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "healthz"
+       ],
+       "query": []
+      },
+      "description": "Tra {healthy, detail, base_url}."
+     }
+    }
+   ]
+  },
+  {
+   "name": "02 - Chi tiet boc bang",
+   "description": "Trong tam dot test. Chi doc. Can bien taskId.",
+   "item": [
+    {
+     "name": "Trang thai task",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/status/{{taskId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "status",
+        "%7B%7BtaskId%7D%7D"
+       ],
+       "query": []
+      },
+      "description": "step_progress lo dung 5 buoc pipeline. post_summary_pipeline la MAY TRANG THAI THU BA, doc lap voi DispatchStatus/RunStatus (README muc 4.1)."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if ((pm.response.headers.get('Content-Type') || '').includes('json')) {",
+         "    var j = pm.response.json();",
+         "    pm.test('Co step_progress du 5 buoc', function () {",
+         "        pm.expect(Object.keys(j.step_progress || {})).to.have.members(['preprocessing','enhancement','transcription','diarization','speaker_identification']);",
+         "    });",
+         "}"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Ket qua day du",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/result/{{taskId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "result",
+        "%7B%7BtaskId%7D%7D"
+       ],
+       "query": []
+      },
+      "description": "NANG - 1 task 18 phut tra ~46KB text, 297 segment, 333 doan diarization. [chi tiet: API-MAP.md]"
+     }
+    },
+    {
+     "name": "Hoi thoai (phan trang)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/result/{{taskId}}/conversation?skip=0&take=100",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "result",
+        "%7B%7BtaskId%7D%7D",
+        "conversation"
+       ],
+       "query": [
+        {
+         "key": "skip",
+         "value": "0"
+        },
+        {
+         "key": "take",
+         "value": "100"
+        }
+       ]
+      },
+      "description": "Ban nhe cua endpoint tren. Dung cai nay cho case thuong."
+     }
+    },
+    {
+     "name": "Ket qua theo tu",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/result/{{taskId}}/words",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "result",
+        "%7B%7BtaskId%7D%7D",
+        "words"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Dang song audio (peaks)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/audio/{{taskId}}/peaks",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "audio",
+        "%7B%7BtaskId%7D%7D",
+        "peaks"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Doi chung - taskId khong ton tai phai tra 404",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/status/00000000-0000-0000-0000-000000000000",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "status",
+        "00000000-0000-0000-0000-000000000000"
+       ],
+       "query": []
+      },
+      "description": "DOI CHUNG. Da xac minh 2026-08-19: tra dung 404 + JSON error envelope cua ABP o CA HAI cong. Neu case nay bat dau tra 200 thi proxy da doi."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Phai 404, khong duoc 200', function () { pm.response.to.have.status(404); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "03 - Bien ban & tom tat",
+   "description": "Chi doc. Can taskId.",
+   "item": [
+    {
+     "name": "Metadata cuoc hop",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/meeting/metadata",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "meeting",
+        "metadata"
+       ],
+       "query": []
+      },
+      "description": "mode=audio_only. Phan lon truong (loai, ky_hop, chu_tri, thu_ky, dia_diem...) tra null voi task tai file  [chi tiet: API-MAP.md]"
+     }
+    },
+    {
+     "name": "Bien ban day du",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/meeting/full",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "meeting",
+        "full"
+       ],
+       "query": []
+      },
+      "description": "Tra {metadata, agenda_items, documents, content}. content khoa theo agendaItemId, moi muc co opinions[] + conclusion. [chi tiet: API-MAP.md]"
+     }
+    },
+    {
+     "name": "Tom tat co cau truc",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/structured-brief",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "structured-brief"
+       ],
+       "query": []
+      },
+      "description": "DAY moi la phan tom tat: {y_chinh[], quyet_dinh[], nguoi_phat_bieu[], cached}. Co co cached - can biet khi nao dung lai."
+     }
+    },
+    {
+     "name": "Trang thai tri thuc (KB/KG)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/knowledge-status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "knowledge-status"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Trang thai build",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/meeting/build-status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "meeting",
+        "build-status"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Tai lieu dinh kem",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/documents",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "documents"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Tai bien ban .docx",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/summary/tasks/{{taskId}}/meeting/bien-ban.docx",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "summary",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "meeting",
+        "bien-ban.docx"
+       ],
+       "query": []
+      },
+      "description": "Tra file .docx chu khong phai JSON - guard Content-Type JSON se bao fail o day, do la chu y: nhac nguoi chay rang day la ngoai le duy nhat."
+     }
+    }
+   ]
+  },
+  {
+   "name": "04 - Phien truc tuyen",
+   "description": "TRONG TAM dot test nhung CHUA do duoc: tenant chua co phien nao, va luong chay qua SignalR - chi quan sat duoc khi tao phien that (Q-MYM-02). [chi tiet: API-MAP.md]",
+   "item": [
+    {
+     "name": "Danh sach phien",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/sessions?page=1&page_size=20",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "sessions"
+       ],
+       "query": [
+        {
+         "key": "page",
+         "value": "1"
+        },
+        {
+         "key": "page_size",
+         "value": "20"
+        }
+       ]
+      },
+      "description": "2026-08-19: tra {sessions:[], total:0} - tenant chua co phien nao."
+     }
+    },
+    {
+     "name": "Chi tiet phien",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/sessions/{{sessionId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "sessions",
+        "%7B%7BsessionId%7D%7D"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Ngu canh truc tiep",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/sessions/{{sessionId}}/live-context",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "sessions",
+        "%7B%7BsessionId%7D%7D",
+        "live-context"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Tom tat truc tiep",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/sessions/{{sessionId}}/live-brief-overlay",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "sessions",
+        "%7B%7BsessionId%7D%7D",
+        "live-brief-overlay"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Audio cua phien",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/sessions/{{sessionId}}/audio",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "sessions",
+        "%7B%7BsessionId%7D%7D",
+        "audio"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "05 - Nguoi noi",
+   "description": "Chi doc.",
+   "item": [
+    {
+     "name": "Danh sach nguoi noi",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/speakers",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "speakers"
+       ],
+       "query": []
+      },
+      "description": "Moi nguoi noi co samples[] + average_embedding_path + embedding_count. 2026-08-19: tenant co 8 ho so."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if ((pm.response.headers.get('Content-Type') || '').includes('json')) {",
+         "    var j = pm.response.json();",
+         "    if (j.speakers && j.speakers.length) pm.collectionVariables.set('speakerId', j.speakers[0].speaker_id);",
+         "}"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Thong ke nguoi noi",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/speakers/stats",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "speakers",
+        "stats"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Chi tiet nguoi noi",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/speakers/{{speakerId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "speakers",
+        "%7B%7BspeakerId%7D%7D"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "06 - Cau hinh",
+   "description": "Mot trong ba module trong pham vi. CHU Y: nua so endpoint cau hinh KHONG di qua duoc cong 443 - xem thu muc 07.",
+   "item": [
+    {
+     "name": "Cau hinh bien ban",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/settings/bien-ban",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "settings",
+        "bien-ban"
+       ],
+       "query": []
+      },
+      "description": "Di qua duoc cong 443. Tra {to_chuc, tieu_ngu, thu_ky_ho_ten, thu_ky_chuc_vu, loai_dai_bieu, chu_tri_chuc_danh_ky, template_path, use_overall_opinions} [chi tiet: API-MAP.md]"
+     }
+    },
+    {
+     "name": "Loai cuoc hop",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "settings",
+        "meeting-loai-cuoc-hop"
+       ],
+       "query": []
+      },
+      "description": "Tra {options:[{value,label}]} - 4 lua chon."
+     }
+    },
+    {
+     "name": "Mau bien ban (templates)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/templates",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "templates"
+       ],
+       "query": []
+      },
+      "description": "Moi template co system_prompt - tuc prompt cua AI lo ra o API. Dang hoi: nguoi dung sua duoc khong, sua thi anh huong gi."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "if ((pm.response.headers.get('Content-Type') || '').includes('json')) {",
+         "    var j = pm.response.json();",
+         "    if (j.templates && j.templates.length) pm.collectionVariables.set('templateId', j.templates[0].template_id);",
+         "}"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Thuong hieu (cong khai)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/settings/branding/public",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "settings",
+        "branding",
+        "public"
+       ],
+       "query": []
+      },
+      "description": "allowAnonymous. SPA goi kem api/files/{id}/public-download cho logo - 2026-08-19 file do tra 404 ba lan moi lan tai trang (Q-MYM-28).",
+      "auth": {
+       "type": "noauth"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "07 - Doi chung hai cong (E-01)",
+   "description": "Bo nay KHONG kiem san pham - no kiem chinh dung cu do. Chay TRUOC moi batch. [chi tiet: API-MAP.md]",
+   "item": [
+    {
+     "name": "443 - duong dan bia ra -> hien tra 200 + HTML (SAI)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/khong-ton-tai-abc",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "khong-ton-tai-abc"
+       ],
+       "query": []
+      },
+      "description": "Ung vien bug so 8. Test nay ghi lai HIEN TRANG de phat hien luc no duoc sua, khong phai de khang dinh hien trang la dung."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Ghi nhan hien trang: cong 443 tra 200 + HTML cho duong dan khong ton tai', function () {",
+         "    pm.expect(pm.response.code).to.eql(200);",
+         "    pm.expect(pm.response.headers.get('Content-Type') || '').to.include('html');",
+         "});",
+         "// Khi dev sua xong, doi hai assert tren thanh: status 404 va Content-Type json."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "8443 - duong dan bia ra -> phai 404",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{authUrl}}/api/v2/khong-ton-tai-abc",
+       "host": [
+        "{{authUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "khong-ton-tai-abc"
+       ],
+       "query": []
+      },
+      "description": "DOI CHUNG: backend phan biet dung, chi proxy nuot loi."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Backend tra 404 dung', function () { pm.response.to.have.status(404); });"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "443 - endpoint khong du quyen -> hien tra 200 + HTML (SAI)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/finetune/settings",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "finetune",
+        "settings"
+       ],
+       "query": []
+      },
+      "description": "Day la cho nguy hiem nhat cho tich hop: he khach thieu quyen van nhan 200 OK."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Ghi nhan hien trang: thieu quyen ma van 200 qua cong 443', function () {",
+         "    pm.expect(pm.response.code).to.eql(200);",
+         "    pm.expect(pm.response.headers.get('Content-Type') || '').to.include('html');",
+         "});"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "8443 - endpoint khong du quyen -> phai 403",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{authUrl}}/api/v2/finetune/settings",
+       "host": [
+        "{{authUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "finetune",
+        "settings"
+       ],
+       "query": []
+      },
+      "description": "DOI CHUNG."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Backend tra 403 dung', function () { pm.response.to.have.status(403); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "09 - GHI / XOA - chi chay khi da co cau tra loi Q-MYM-02",
+   "description": "CANH BAO: thu muc nay TAO va XOA du lieu that. Hien chua biet mymeeting.vn la prod hay staging (Q-MYM-01) va co duoc mutate khong (Q-MYM-02). [chi tiet: API-MAP.md]",
+   "item": [
+    {
+     "name": "Tai file audio len",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/file",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "file"
+       ],
+       "query": []
+      },
+      "description": "multipart/form-data. CHUA cau hinh san body - co y, de khong ai bam nham roi tao task that."
+     }
+    },
+    {
+     "name": "Huy task",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/tasks/{{taskId}}/cancel",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "cancel"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "Chay lai task",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/tasks/{{taskId}}/retry",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "tasks",
+        "%7B%7BtaskId%7D%7D",
+        "retry"
+       ],
+       "query": []
+      },
+      "description": ""
+     }
+    },
+    {
+     "name": "XOA task - duong don dep (D-01)",
+     "request": {
+      "method": "DELETE",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/tasks/{{taskId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "tasks",
+        "%7B%7BtaskId%7D%7D"
+       ],
+       "query": []
+      },
+      "description": "Day la duong don sau moi case. CHUA biet la xoa han hay chi dat IsDeleted=1 (schema co cot nay)  [chi tiet: API-MAP.md]"
+     }
+    },
+    {
+     "name": "Doc lai sau khi xoa - phai 404 (D-02)",
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/processing/status/{{taskId}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "processing",
+        "status",
+        "%7B%7BtaskId%7D%7D"
+       ],
+       "query": []
+      },
+      "description": "D-02: xoa xong phai DOC LAI moi duoc ket luan la sach."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('Da xoa that: phai 404', function () { pm.response.to.have.status(404); });"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

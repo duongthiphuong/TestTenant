@@ -26,6 +26,15 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Lưu ý khi đổi:** ngưỡng chất lượng vẫn **chưa ai chốt** (Q-MYM-09). Có model mới mà vẫn chưa có
   ngưỡng thì đợt sau lặp lại đúng thế bí này.
 
+### D-06 · `user_QC` là quản trị tenant, không phải người dùng thường
+- **Chốt:** 2026-08-19 · QA đo trực tiếp (`GET :8443/api/permissions/user-permissions`)
+- **Kết luận:** tài khoản đang có mang **62 quyền**, gồm quản lý người dùng của tenant và đủ 18 quyền
+  `STTBusiness.*` (danh sách đầy đủ ở `API-MAP.md` §7.3). **Không có** quyền `finetune/*`, `admin/*` —
+  khớp với việc các endpoint đó trả `403`.
+- **Hệ quả cho việc test:** mọi case chạy bằng tài khoản này đều là **"người có quyền"**. Chưa chứng
+  minh được chiều ngược lại — cần tài khoản ít quyền hơn (`pending/` Q-MYM-06). Đừng đọc "PASS" ở đây
+  thành "phân quyền đúng".
+
 ### D-05 · Đã đăng nhập được — mật khẩu ban đầu bị sai
 - **Chốt:** 2026-08-19 · QA
 - **Kết luận:** mật khẩu đúng có thêm ký tự cuối; đã cập nhật `account.md` (gitignore). Đăng nhập

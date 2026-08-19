@@ -51,8 +51,8 @@ trong một tenant** — nhưng không nói ai được xem/sửa/xoá task củ
 
 | Vai trò | Là ai ngoài đời | Làm được gì | Tài khoản test |
 |---|---|---|---|
-| Người dùng trong tenant | người tải ghi âm lên, xem transcript | tạo task, xem kết quả, huỷ task | ✓ `qc@…` — xem `account.md` |
-| Quản trị / cấu hình | người chỉnh cấu hình bóc băng | ⚠ CHƯA CÓ — Q-MYM-06 | ⚠ CHƯA CÓ — Q-MYM-06 |
+| **Quản trị tenant** | người quản lý cả tenant | **62 quyền**, gồm `AbpIdentity.Users.Create/Delete/ManagePermissions` và **18 quyền `STTBusiness.*`** (xem [`API-MAP.md` §7.3](API-MAP.md)) | ✓ `user_QC` — chính là tài khoản đang có |
+| Người dùng thường (ít quyền hơn) | người chỉ tải ghi âm lên và xem kết quả | ⚠ CHƯA CÓ — Q-MYM-06. Cần để chứng minh chiều ngược lại của ma trận quyền | ⚠ CHƯA CÓ — Q-MYM-06 |
 | Người dùng tenant khác | dùng để kiểm truy cập chéo (IDOR) | không được thấy task của tenant khác | ⚠ CHƯA CÓ — Q-MYM-06 |
 | Vai trò phía hệ khách | ⚠ CHƯA CÓ — hệ bên thứ ba, chưa có tài liệu | ⚠ CHƯA CÓ — Q-MYM-05 | ⚠ CHƯA CÓ — Q-MYM-05 |
 
@@ -243,6 +243,7 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/README.md` | câu hỏi chưa ai chốt — **28 câu đang treo**, 6 câu chặn |
 | `API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
+| `automation/postman/` | bộ Postman 42 request — có guard `E-01` và bộ đối chứng hai cổng |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/` | tài liệu khách gửi (7 file) + dữ liệu phân tích prod |
 | `Audio_data_test/` | audio đầu vào để chạy test — xem cảnh báo §7 |
@@ -282,7 +283,12 @@ curl -sk https://mymeeting.vn:8443/api/abp/api-definition -o api-definition.json
 curl -sk https://mymeeting.vn/config.json
 curl -sk https://mymeeting.vn:8443/.well-known/openid-configuration
 
-# chưa có automation cho dự án này — bước tiếp theo: dựng collection Postman + script lấy token
+# bộ Postman: 42 request / 9 thư mục — automation/postman/
+# chạy bằng Newman (chưa thử):
+newman run projects/MyMeeting/automation/postman/mymeeting.postman_collection.json \
+  --folder "07 - Doi chung hai cong (E-01)"    # chạy TRƯỚC mỗi batch
+
+# chưa có automation nào khác
 ```
 
 ---

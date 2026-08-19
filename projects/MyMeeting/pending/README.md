@@ -5,7 +5,7 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
-**Đang treo: 28 câu — 6 câu CHẶN (Q-MYM-01 … Q-MYM-05, Q-MYM-29).**
+**Đang treo: 29 câu — 7 câu CHẶN (Q-MYM-01 … Q-MYM-05, Q-MYM-29, Q-MYM-30).**
 
 Q-MYM-24 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
 Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, đã sửa; xem `../decisions.md` D-05.
@@ -95,6 +95,12 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
 - **Phát sinh:** không có tài liệu phân quyền nào trong `docs/`; chỉ suy được từ schema là hệ đa tenant
 - **Vấn đề:** ai được xem/sửa/xoá task của người khác trong cùng tenant? Ai được sửa **cấu hình**
   bóc băng? Người dùng tenant A gọi API lấy task của tenant B thì trả gì?
+- **Đã đo được 2026-08-19 (thu hẹp câu hỏi):** mô hình quyền có thật và đặt tên rõ — 18 quyền
+  `STTBusiness.*` (`API-MAP.md` §7.3). `user_QC` là **quản trị tenant**, có đủ 18 quyền đó
+  (`../decisions.md` D-06). `task-board` có `scope:"tenant"` + `tenant_options` → **có khái niệm xem
+  chéo tenant**.
+- **Còn lại:** cần **tài khoản ít quyền hơn** trong cùng tenant, và **tài khoản ở tenant khác**. Hiện
+  mọi case đều chạy bằng tài khoản có quyền — chưa chứng minh được chiều "không có quyền thì bị chặn".
 - **Ảnh hưởng:** cả nhóm case phân quyền + IDOR. Cần **2 tài khoản khác chủ sở hữu** mới test được.
 - **Cần ai trả lời:** Dev / BA
 
@@ -380,6 +386,10 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
 - **Vấn đề:** endpoint này phục vụ loại file nào — chỉ logo/ảnh thương hiệu, hay cả **file ghi âm
   cuộc họp**? `id` là GUID hay số tăng dần? Có TTL không? Nếu audio nằm trong diện này thì biết
   `id` là tải được ghi âm cuộc họp mà không cần đăng nhập.
+- **Đã quan sát 2026-08-19:** SPA gọi endpoint này cho **ảnh thương hiệu** — và gọi **3 lần mỗi lần
+  tải trang**, cả 3 đều trả **404** (`api/files/5e483d72-…/public-download`). Tức có một file ảnh
+  được cấu hình nhưng không tồn tại. Chuyện nhỏ, nhưng nó chứng minh `id` là **GUID** và endpoint
+  dùng cho ảnh; vẫn chưa loại trừ được audio.
 - **Ảnh hưởng:** liên quan trực tiếp tới `D-04` và tới việc khách là cơ quan nhà nước.
 - **Cần ai trả lời:** Dev
 
@@ -400,3 +410,23 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
 - **Ảnh hưởng:** quyết định **phạm vi test được tới đâu** và **bug đi về đâu**. Bug tích hợp không rõ
   chủ là loại trôi lâu nhất — mà đây là loại bug đợt này sinh ra nhiều nhất.
 - **Cần ai trả lời:** PM
+
+---
+
+### Q-MYM-30 · 🔴 CHẶN — Hệ khách gọi vào cổng nào: `443` hay `8443`?
+- **Điền vào:** `API-MAP.md` §1 — bảng ba lớp; và `README.md` §6 dòng `BASE_URL (API + Auth + SignalR)`
+- **Phát sinh:** lượt dò 2026-08-19 phát hiện **hai cổng hành xử khác nhau** trên cùng đường dẫn
+  (`API-MAP.md` §8): `:8443` trả `403`/`404` đúng, còn `mymeeting.vn` (443) trả **`200 OK` + HTML**
+  cho mọi đường dẫn ngoài danh sách proxy.
+- **Vấn đề:**
+  - Hệ khách sẽ gọi vào cổng nào? Cổng 443 (như SPA) hay thẳng 8443?
+  - Cổng 443 là proxy có **danh sách tiền tố** cố ý, hay cấu hình thiếu? Danh sách đó gồm những gì?
+  - Cổng 8443 có mở ra ngoài cho đối tác không, hay chỉ nội bộ? Có tường lửa/IP allowlist không?
+  - CORS cấu hình cho origin nào — hệ khách gọi từ trình duyệt được không?
+- **Ảnh hưởng:** **quyết định bắn vào đâu để test**. Test trên cổng này rồi kết luận cho cổng kia là
+  sai — hai cổng đã chứng minh là hành xử khác nhau. Và nếu hệ khách đi cổng 443 thì họ **không phân
+  biệt được** *thiếu quyền* với *thành công* (ứng viên bug #8).
+- **Ràng buộc kèm theo cho mọi case API của dự án này:** assert **`Content-Type: application/json`**
+  hoặc một trường trong body, **không được** chỉ assert mã trạng thái — nếu không, case sẽ PASS trên
+  endpoint không tồn tại (`E-01`).
+- **Cần ai trả lời:** Dev / DevOps

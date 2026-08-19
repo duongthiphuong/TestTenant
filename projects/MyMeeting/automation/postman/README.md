@@ -1,0 +1,60 @@
+# Postman — MyMeeting
+
+| | |
+|---|---|
+| File nguồn (sổ gốc) | `mymeeting.postman_collection.json` — 42 request, 9 thư mục |
+| Bản trên Postman | workspace **My Workspace**, collection `MyMeeting - Boc bang cuoc hop`<br>`uid 36531050-8a138d98-58a1-4e19-9095-7e3799e6535e` |
+| Environment | `MyMeeting - dien tay (KHONG commit)`<br>`uid 36531050-832196ff-5d6f-4551-95d2-b10870de196c` |
+| Dựng ngày | 2026-08-19, từ lượt dò ở [`../../API-MAP.md`](../../API-MAP.md) |
+
+**File trong repo là sổ gốc.** Bản trên Postman lệch với file thì sửa file trước rồi đẩy lại, đừng
+sửa một bên.
+
+---
+
+## Điền tài khoản
+
+Environment trên Postman cố ý để **`username` và `password` rỗng**. Điền tay ở máy mình, đánh dấu
+kiểu `secret`. **Không** commit, **không** chia sẻ environment đã điền (`D-04`).
+Tài khoản thật nằm ở `projects/MyMeeting/account.md` (đã `.gitignore`).
+
+## Thứ tự chạy
+
+1. `00 · Xác thực` → **Lấy token**. Grant `password` **chưa kiểm chứng** — máy chủ khai báo có hỗ trợ
+   trong `.well-known/openid-configuration` nhưng chưa ai bắn thử. Không được thì lấy token bằng
+   `authorization_code` qua trình duyệt rồi dán vào biến `accessToken`.
+2. `07 · Đối chứng hai cổng` — **chạy trước mỗi batch** (`E-01`). Bộ này không kiểm sản phẩm, nó kiểm
+   xem cấu hình hai cổng có còn như lúc dò không. Kết quả đổi → mọi kết luận cũ phải xem lại.
+3. `01 · Danh sách task` — tự đặt biến `taskId` cho các thư mục sau.
+4. Còn lại chạy tự do, **đều là GET**.
+
+## Vì sao mọi request đều assert `Content-Type: application/json`
+
+Đây là điểm khác thường nhất của collection này, và nó **không được gỡ**.
+
+Cổng 443 (`mymeeting.vn`) trả **`200 OK` + HTML của SPA** cho mọi đường dẫn ngoài danh sách proxy —
+kể cả khi backend đáng lẽ trả `403` hoặc `404`. Case chỉ assert mã trạng thái sẽ **PASS trên một
+endpoint không hề tồn tại**. Guard nằm ở **cấp collection** nên chạy sau mọi request.
+
+Chi tiết kèm bảng đối chứng: [`../../API-MAP.md`](../../API-MAP.md) §8.
+
+**Một ngoại lệ có chủ ý:** `03 · Tải biên bản .docx` trả file `.docx`, nên guard sẽ báo fail ở đúng
+request đó. Giữ nguyên — nó nhắc người chạy rằng đây là request duy nhất không trả JSON.
+
+## Thư mục `09` — chưa được chạy
+
+Là thư mục duy nhất **ghi và xoá dữ liệu thật**. Chưa biết `mymeeting.vn` là prod hay staging
+(Q-MYM-01) và có được mutate không (Q-MYM-02). Giữ sẵn ở đây để khi được phép thì đã có đường dọn
+(`D-01`, `D-02`), không phải dựng lại từ đầu.
+
+Request **Tải file audio lên** cố ý **không cấu hình sẵn body** — để không ai bấm nhầm rồi tạo task
+thật trên hệ có dữ liệu khách.
+
+## Sinh lại file
+
+```bash
+node <scratchpad>/gen-postman.js    # script sinh, chạy từ gốc repo
+```
+
+Script sinh nằm ở scratchpad của phiên làm việc, chưa đưa vào repo — sửa collection thì hiện sửa
+thẳng file JSON.

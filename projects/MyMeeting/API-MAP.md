@@ -177,3 +177,140 @@ Hai khả năng, chưa phân biệt được:
 3. Đối chiếu **hai thế hệ API** (Q-MYM-25) để biết bộ nào là hợp đồng thật của tích hợp.
 4. Dựng ma trận `endpoint × vai trò` — cần tài khoản thứ hai (Q-MYM-06).
 5. Chốt Q-MYM-26/27/28 với dev **trước khi** đụng tới lane `security`.
+
+---
+
+## 7. Luồng thật quan sát được (lượt dò 2026-08-19, chỉ đọc)
+
+Đăng nhập bằng `user_QC`, đi qua các màn trong phạm vi, đọc request SPA tự gọi rồi bắn lại bằng
+token của chính phiên đó. **Không tải file, không tạo phiên, không sửa, không xoá.**
+
+### 7.1 Màn "Danh sách Bóc băng" (`/tasks`)
+
+```
+GET /api/v2/processing/tasks?skipCount=0&maxResultCount=20
+  -> {stats:{total,completed,running,failed,awaiting}, totalCount, items:[{
+        task_id, status, progress, current_step,
+        created_at, started_at, completed_at,   ← epoch giây, KHÔNG phải ISO
+        error_message, meeting_title }]}
+
+GET /api/v2/processing/task-board?queueSkip=0&runningSkip=0&doneSkip=0&lanePageSize=10
+  -> {scope:"tenant", lanes:{queue:{total_count,items}, running:{…}, done:{…}}, tenant_options:[…]}
+```
+
+`task-board` có `scope` và `tenant_options` → bảng công việc **xem được theo tenant**, tức có khái
+niệm xem chéo tenant cho vai trò đủ quyền. Đáng test khi có tài khoản thứ hai (Q-MYM-06).
+
+### 7.2 Màn "Chi tiết bóc băng" — luồng gọi theo thứ tự
+
+```
+GET /api/v2/processing/status/{taskId}
+  -> {task_id, file_id, status, progress, current_step, created_at, started_at, completed_at,
+      error_message, meeting_title, source_session_id,
+      step_progress:{preprocessing, enhancement, transcription, diarization, speaker_identification},
+      conversation_derivatives_pipeline,
+      post_summary_pipeline:{state, phase, chunk_done, chunk_total, started_at, finished_at, error}}
+
+GET /api/v2/processing/result/{taskId}                 ← trả TOÀN BỘ, nặng
+  -> {transcription:{text, summary, language:"vi", segments[…]},
+      diarization:{segments[…], speakers:["SPEAKER_03", …]},
+      speaker_identification:[{detected_speaker_id, identified_speaker_id, identified_speaker_name,
+                               similarity_score, threshold_met}],
+      conversation:[{speaker, start, end, text, words[…], word_count, confidence,
+                     transcription_segment_index}],
+      statistics:{<SPEAKER_xx>:{speaker_id, total_words, total_duration, segments_count, …}}}
+
+GET /api/v2/processing/result/{taskId}/conversation    ← bản phân trang, nhẹ
+  -> {task_id, total_count, skip, take, items:[{segment_index, speaker, start, end, text,
+                                                word_count, confidence}]}
+
+GET /api/v2/summary/tasks/{taskId}/meeting/metadata
+  -> {mode:"audio_only", loai, ky_hop, nhiem_ky, ten_cuoc_hop, so_bien_ban, ngay_hop[],
+      gio_bat_dau, gio_ket_thuc, dia_diem, chu_tri, thu_ky, thanh_phan_tham_du,
+      thanh_phan_vang, dai_bieu_moi, bao_chi}
+
+GET /api/v2/summary/tasks/{taskId}/meeting/full
+  -> {metadata:{…}, agenda_items:[{id, stt, tieu_de, chu_tri_noi_dung, ngay_thao_luan, source:"auto"}],
+      documents:[], content:{<agendaItemId>:{opinions:[…], conclusion:{…}}}}
+
+GET /api/v2/summary/tasks/{taskId}/structured-brief
+  -> {y_chinh:[{tieu_de, mo_ta, nguoi_phat_bieu}], quyet_dinh:[…],
+      nguoi_phat_bieu:[{ten, chuc_danh, tom_tat}], generated_at, template_id, task_id, cached}
+
+GET /api/v2/summary/tasks/{taskId}/knowledge-status
+  -> {has_aspects, is_stale, kb_stale, kg_stale, total_aspects, total_documents,
+      documents_processing, has_graph, is_graph_stale, total_entities, total_relationships,
+      total_communities, graph_built_at, kb_built_at, kg_built_at}
+```
+
+**Ba chỗ đáng viết case ngay khi có ngưỡng:**
+- `speaker_identification[].threshold_met` + `similarity_score` — **ngưỡng nhận dạng người nói lộ
+  ra ở API**. Case: đổi ngưỡng ở cấu hình rồi xem `threshold_met` có đổi theo không.
+- `post_summary_pipeline.{state, chunk_done, chunk_total}` — **máy trạng thái thứ ba**, riêng cho
+  phần tóm tắt, độc lập với `DispatchStatus`/`RunStatus` ở §4.1 của README.
+- `transcription.summary` trả **chuỗi rỗng** dù task đã `completed` — phần tóm tắt nằm ở
+  `structured-brief`, không nằm ở đây. Dễ đọc nhầm trường rồi báo "AI không tóm tắt".
+
+> `identified_speaker_name` chứa **tên người thật**. Mọi file kết quả phải thay bằng alias (`D-04`).
+
+### 7.3 Quyền của `user_QC` — trả lời được phần lớn Q-MYM-06
+
+`GET :8443/api/permissions/user-permissions` → **62 quyền**. Tài khoản này là **quản trị tenant**
+(có cả `AbpIdentity.Users.Create/Delete/ManagePermissions`). Nhóm quyền của sản phẩm:
+
+```
+STTBusiness.TranscriptionJobs                STTBusiness.Settings
+STTBusiness.TranscriptionJobs.Create         STTBusiness.Settings.Manage
+STTBusiness.TranscriptionJobs.Delete         STTBusiness.Settings.Speakers
+STTBusiness.Processing                       STTBusiness.Settings.Layout
+STTBusiness.Processing.FileUpload            STTBusiness.Settings.Templates
+STTBusiness.Processing.BocBang               STTBusiness.Settings.BienBan
+STTBusiness.Processing.TaskStatus            STTBusiness.Settings.MeetingLoai
+STTBusiness.Processing.TaskBoard.Tenant      STTBusiness.Settings.Maintenance
+STTBusiness.Processing.MeetingNoteFromChatlog
+STTBusiness.Processing.LiveSession
+```
+
+**Không có** quyền cho `finetune/*` và `admin/*` — khớp với việc các endpoint đó trả `403`.
+Đây là danh sách quyền để dựng **ma trận `endpoint × quyền`**; còn thiếu tài khoản **ít quyền hơn**
+để chứng minh chiều ngược lại (Q-MYM-06).
+
+### 7.4 Chưa dò được: luồng phiên trực tuyến
+
+`GET /api/v2/sessions` trả `{sessions:[], total:0}` — tenant này **chưa có phiên nào**. Luồng trực
+tuyến chạy qua **SignalR** (`config.json` khai báo hub ở `:8443`) và chỉ quan sát được khi **tạo một
+phiên thật** — tức tạo dữ liệu, nằm ngoài phạm vi lượt dò này.
+
+→ Cần một lượt riêng, sau khi có câu trả lời Q-MYM-02 (được mutate không). Đây là **trọng tâm đợt
+test** nhưng hiện là phần **trắng thông tin** lớn nhất.
+
+---
+
+## 8. 🔴 Cổng 443 nuốt lỗi thành `200 OK` — phát hiện nặng nhất lượt này
+
+Cùng một đường dẫn, hai cổng, hai kết quả khác hẳn:
+
+| Đường dẫn | `:8443` (backend) | `mymeeting.vn` (cổng 443, đường SPA đi) |
+|---|---|---|
+| `/api/v2/settings/streaming-phase1` | **403** | **200 + HTML** |
+| `/api/v2/settings/diarization-overlap` | **403** | **200 + HTML** |
+| `/api/v2/settings/kb` | **403** | **200 + HTML** |
+| `/api/v2/admin/processing-metrics` | **403** | **200 + HTML** |
+| `/api/v2/finetune/settings` · `/finetune/jobs` | **403** | **200 + HTML** |
+| `/api/v2/khong-ton-tai-abc` (bịa ra) | **404** | **200 + HTML** |
+| `/api/v2/templates` (đối chứng, có quyền) | **200 JSON** | **200 JSON** |
+| `/api/v2/processing/status/000…000` (đối chứng, id không có) | **404 JSON** | **404 JSON** |
+
+**Đọc ra:** cổng 443 chỉ chuyển tiếp một **danh sách tiền tố** sang backend. Đường dẫn ngoài danh
+sách đó **rơi vào SPA** và trả về `200` kèm `index.html`.
+
+**Vì sao nghiêm trọng với chính đợt test này:**
+1. Hệ khách gọi nhầm đường dẫn, hoặc gọi đúng nhưng **không đủ quyền**, đều nhận `200 OK`. Client nào
+   kiểm `if (status === 200)` sẽ coi **từ chối quyền là thành công**.
+2. Mất luôn khả năng phân biệt ba tình huống khác hẳn nhau: *chưa định tuyến* · *không có quyền* ·
+   *không tồn tại*. Backend phân biệt đúng cả ba, proxy xoá sạch.
+3. Với bộ test của chính mình: đây đúng là bẫy `E-01` — case assert `200` sẽ **PASS trên một endpoint
+   không hề tồn tại**. Mọi case API của dự án này bắt buộc phải assert **`Content-Type: application/json`**
+   (hoặc một trường trong body), **không được** chỉ assert mã trạng thái.
+
+Ghi thành ứng viên bug #8 trong `defects/BUG-LIST.md`. **Chưa log** — chờ cổng QA (`H-02`).
