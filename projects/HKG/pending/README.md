@@ -66,7 +66,10 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
   Là hai thực thể khác nhau (**mẫu phiếu** vs **phiếu trong phiên họp**) hay hai cách gọi một thứ?
   Và `Bản nháp` khác `Lưu nháp` chỗ nào?
 - **Ảnh hưởng:** toàn bộ module Phiếu biểu quyết (2 test report)
-- **Cần ai trả lời:** BA
+- **⚠ Đợi tích hợp xong rồi mới chốt.** QA thông báo 2026-08-19 sắp tích hợp Phiếu biểu quyết vào
+  module Meeting (`decisions.md` D-04). Hai bộ tên rất có thể được thống nhất trong chính lần tích
+  hợp đó — chốt theo tài liệu cũ bây giờ là chốt vào thứ sắp thay đổi.
+- **Cần ai trả lời:** BA — hoặc tự đọc UI sau khi dev tích hợp xong
 
 ---
 

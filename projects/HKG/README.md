@@ -231,8 +231,16 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 → `Kết thúc` (tự động khi tới giờ, hoặc **dừng và công bố thủ công**) → `Công bố kết quả`.
 
 **Hạn chế đã ghi trong tài liệu test:** *«Chưa tích hợp với Tham gia phiên họp nên chưa khởi chạy
-được phiếu từ nơi sử dụng (Phiên họp)»* — kiểm lại còn đúng không trước khi viết case, nếu còn thì
-case đó `BLOCKED` chứ không phải FAIL.
+được phiếu từ nơi sử dụng (Phiên họp)»*.
+
+> 🔨 **Đang được gỡ.** QA thông báo 2026-08-19: **sắp tích hợp Phiếu biểu quyết vào module Meeting**
+> (xem `decisions.md` D-04). Ba hệ quả:
+>
+> - Case chạy phiếu **từ trong phiên họp** hiện là **`BLOCKED`, không phải `FAIL`** — chưa có chức
+>   năng thì không có gì để hỏng (`E-05`)
+> - **Soạn case trước đi.** Luồng đã biết đủ; dev xong là chạy được ngay, không mất một vòng chờ
+> - **Kiểm lại tên trạng thái SAU khi tích hợp xong.** Hai bộ tên ở trên rất có thể được thống nhất
+>   trong chính lần tích hợp này — đừng chốt `Q-HKG-05` theo tài liệu cũ
 
 **Nguồn:** `Test report Quản lý phiếu biểu quyết.xlsx` · `Test Report Quản lý mẫu phiếu biểu quyết.xlsx`
 
