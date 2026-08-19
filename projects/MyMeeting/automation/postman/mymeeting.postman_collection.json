@@ -1344,7 +1344,124 @@
        ],
        "query": []
       },
-      "description": "multipart/form-data. CHUA cau hinh san body - co y, de khong ai bam nham roi tao task that."
+      "description": "multipart/form-data. 16 tham so doc tu api/abp/api-definition - day la DANH SACH THAT, khong phai doan.\n\nTAT CA de DISABLED co y: request nay TAO TASK THAT tren he co du lieu khach. Chi bat tick khi da co cau tra loi Q-MYM-01 (prod hay staging) va Q-MYM-02 (duoc mutate khong).\n\nDang chu y: identificationThreshold / identificationMargin / useEnhancer / phase2*Seconds / templateSystemPrompt la CAU HINH BOC BANG dat duoc THEO TUNG LAN TAI LEN, khong phai chi o man Cau hinh - lien quan Q-MYM-15.",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": null,
+         "disabled": true,
+         "description": "BAT BUOC. File audio. Dinh dang duoc chap nhan: dang tranh cai giua tai lieu va du lieu prod - Q-MYM-07."
+        },
+        {
+         "key": "meetingTitle",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Ten cuoc hop, hien tren danh sach task."
+        },
+        {
+         "key": "language",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Ngon ngu. Mac dinh nghi la vi - chua xac nhan."
+        },
+        {
+         "key": "priority",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Do uu tien trong hang doi. Gia tri hop le: CHUA BIET - Q-MYM-22."
+        },
+        {
+         "key": "useEnhancer",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Bat/tat buoc tang cuong audio (Demucs + DeepFilterNet). true/false."
+        },
+        {
+         "key": "diagnostic",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Che do chan doan - ghi so lieu hieu nang tung buoc (FAQ muc Che do chan doan). true/false."
+        },
+        {
+         "key": "identificationThreshold",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "NGUONG nhan dang nguoi noi. Chinh cai nay se doi threshold_met trong ket qua - xem API-MAP muc 7.2."
+        },
+        {
+         "key": "identificationMargin",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Bien do nhan dang nguoi noi."
+        },
+        {
+         "key": "templateId",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Mau bien ban. Lay tu 06 - Mau bien ban (templates)."
+        },
+        {
+         "key": "templateSystemPrompt",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "GHI DE prompt he thong cua mau. Nguoi dung truyen thang prompt vao AI - dang test ky."
+        },
+        {
+         "key": "phase2MinSeconds",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Giai doan 2 cua bóc bang thoi gian thuc - do dai doan toi thieu."
+        },
+        {
+         "key": "phase2MaxSeconds",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Giai doan 2 - do dai doan toi da."
+        },
+        {
+         "key": "phase2GapSeconds",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Giai doan 2 - khoang lang kich hoat xu ly."
+        },
+        {
+         "key": "meetingMetadata",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Metadata cuoc hop dang chuoi (nghi la JSON). Cac truong: xem 03 - Metadata cuoc hop."
+        },
+        {
+         "key": "includeSpeakersSnapshot",
+         "type": "text",
+         "value": "",
+         "disabled": true,
+         "description": "Co kem ban chup ho so nguoi noi luc tao task khong. true/false."
+        },
+        {
+         "key": "reference_documents",
+         "type": "file",
+         "src": null,
+         "disabled": true,
+         "description": "Tai lieu tham chieu kem theo (nhieu file)."
+        }
+       ]
+      }
      }
     },
     {

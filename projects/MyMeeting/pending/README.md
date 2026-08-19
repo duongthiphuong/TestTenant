@@ -221,6 +221,17 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
   ngưỡng phân tách người nói, kích thước đoạn, timeout, bật/tắt hiệu chỉnh tiếng Việt, chọn mẫu biên
   bản. Mục nào lộ ra cho người dùng cuối? Ai sửa được? **Đổi cấu hình lúc đang có task chạy thì task
   đó theo cấu hình cũ hay mới?**
+- **Đã dò được 2026-08-19 (thu hẹp câu hỏi):** một phần cấu hình **đặt được theo từng lần tải file**,
+  không chỉ ở màn Cấu hình. `POST /api/v2/processing/file` nhận 16 tham số, trong đó có:
+  `useEnhancer` (bật/tắt tăng cường audio) · `identificationThreshold` + `identificationMargin`
+  (**ngưỡng nhận dạng người nói**) · `phase2MinSeconds`/`MaxSeconds`/`GapSeconds` (giai đoạn 2 của
+  bóc băng thời gian thực) · `templateId` + `templateSystemPrompt` (**ghi đè prompt hệ thống của AI**)
+  · `diagnostic` · `priority` · `includeSpeakersSnapshot` · `meetingMetadata`.
+  Danh sách đầy đủ nằm trong request `09 · Tải file audio lên` của bộ Postman.
+- **Câu hỏi thu hẹp lại thành:** mục nào **lộ ra cho người dùng cuối**, mục nào chỉ có ở API? Giá trị
+  hợp lệ của `priority` là gì? Đổi cấu hình ở màn Cấu hình có ghi đè tham số truyền lúc tải lên không,
+  hay ngược lại? Và **`templateSystemPrompt` cho người dùng truyền thẳng prompt vào AI** — có giới
+  hạn gì không, ai được dùng?
 - **Ảnh hưởng:** một trong ba module trọng tâm mà hiện chưa viết được case nào.
 - **Cần ai trả lời:** BA / Dev
 

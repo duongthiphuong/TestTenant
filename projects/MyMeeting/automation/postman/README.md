@@ -62,3 +62,38 @@ node <scratchpad>/gen-postman.js    # script sinh, chạy từ gốc repo
 
 Script sinh nằm ở scratchpad của phiên làm việc, chưa đưa vào repo — sửa collection thì hiện sửa
 thẳng file JSON.
+
+---
+
+## Đồng nghiệp muốn tự dựng collection thì lấy gì?
+
+**Đừng trông vào `projects/MyMeeting/api-map.mymeeting.json`** — file đó **không nằm trong git**
+(`.gitignore` chặn mọi `api-map.*.json`, vì loại file này thường chứa header auth bắt được từ
+request thật). Nó chỉ tồn tại trên máy người đã dò.
+
+Ba đường, theo thứ tự nên dùng:
+
+**1. Import chính file này** — `mymeeting.postman_collection.json`, có trong repo. Nhanh nhất, và
+là bản đã có sẵn những thứ **không đọc được từ hợp đồng API**: guard `E-01`, bộ đối chứng hai cổng,
+cảnh báo thư mục `09`, và các ghi chú số liệu mốc.
+
+**2. Xin vào workspace `QC - Test API`** — dùng chung bản trên Postman.
+
+**3. Tự sinh lại từ máy chủ** — một lệnh, **không cần đăng nhập**:
+
+```bash
+curl -sk https://mymeeting.vn:8443/api/abp/api-definition -o api-definition.json
+```
+
+Cách 3 cho ra **471 endpoint** kèm: đường dẫn · method · tham số (tên, kiểu, bind từ query/path/form)
+· cờ `allowAnonymous` · tên lớp DTO trả về. Đủ để dựng khung, **nhưng thiếu bốn thứ** mà bộ này đã có:
+
+| Thiếu gì | Vì sao quan trọng |
+|---|---|
+| `{version}` là **`v2`** | đường dẫn trong api-definition ghi `api/v{version}/…`, không thay thì gọi hụt |
+| **Schema phản hồi thật** | api-definition chỉ cho **tên lớp** (`TaskStatusResponseDto`), không có cấu trúc. Cấu trúc thật nằm ở `API-MAP.md` §7 |
+| **Chuyện hai cổng** | không endpoint nào tự khai rằng qua cổng 443 thì `403`/`404` biến thành `200`+HTML |
+| **Endpoint nào thật sự đi qua được cổng 443** | api-definition liệt kê cả những cái proxy không chuyển tiếp |
+
+Nói gọn: api-definition trả lời *"có những endpoint nào"*, còn bộ Postman này trả lời thêm
+*"gọi vào đâu, nhận về cái gì, và cái gì đang sai"*.
