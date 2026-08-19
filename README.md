@@ -348,7 +348,7 @@ khác thì ghi đủ từ gốc repo (`projects/Lumina/prompts/full-suite/…`).
   nó tên `auth-ocr-test` nên bị hiểu nhầm là chỉ có AUTH với OCR.
 - **Hai tài liệu gần giống nhau thì tên phải tách được chúng ra.** `projects/MTTQ/docs/` có hai danh sách chức
   năng: `danh-sach-chuc-nang-CHINH-THUC.xlsx` (30 chức năng, hard rule, kèm trạng thái/coder/tester) và
-  `danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` (44 chức năng kế thừa cổng V4 cũ, phạm vi **chưa chốt** —
+  `KHONG-DUNG-danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` (44 chức năng kế thừa cổng V4 cũ, phạm vi **chưa chốt** —
   không dùng làm căn cứ test).
 
 ---

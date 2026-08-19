@@ -15,8 +15,14 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 
 ### D-03 · Danh sách chức năng dùng bản CHÍNH THỨC
 - **Chốt:** trước 2026-08-06
-- **Kết luận:** dùng `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx`.
-  **Không** dùng bản `THAM-KHAO-V4` trông rất giống — đây là bẫy đã dính một lần.
+- **Kết luận:** dùng `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` (30 chức năng).
+- **Bẫy:** bản `THAM-KHAO-V4` (44 chức năng) trông rất giống và **đã gây nhầm một lần**. Nó kế thừa
+  phạm vi cổng thông tin V4 cũ — có nguyên một khối CMS tin bài / thư viện ảnh / thăm dò ý kiến /
+  nhuận bút **không có** trong bản chính thức.
+- **Đã đổi tên thành `KHONG-DUNG-danh-sach-chuc-nang-THAM-KHAO-V4.xlsx`** (2026-08-19) — giữ lại vì
+  vẫn cần đối chiếu khi chốt phạm vi với khách (xem `pending/` Q về 30 vs 44 chức năng), nhưng tiền
+  tố khiến không ai mở nhầm nữa. Một luật trong `decisions.md` chỉ bảo vệ được người **đã đọc** nó;
+  đổi tên file bảo vệ cả người chưa đọc.
 
 ### D-04 · Luồng gửi báo cáo có bước xác nhận không ghi trong TC
 - **Chốt:** 2026-08-13 · quan sát UI thật
