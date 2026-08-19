@@ -3,9 +3,13 @@
 | | |
 |---|---|
 | File nguồn (sổ gốc) | `mymeeting.postman_collection.json` — 42 request, 9 thư mục |
-| Bản trên Postman | workspace **My Workspace**, collection `MyMeeting - Boc bang cuoc hop`<br>`uid 36531050-8a138d98-58a1-4e19-9095-7e3799e6535e` |
-| Environment | `MyMeeting - dien tay (KHONG commit)`<br>`uid 36531050-832196ff-5d6f-4551-95d2-b10870de196c` |
+| Workspace Postman | **`QC - Test API`** — workspace riêng cho việc test của kho này<br>`id b26a5f92-b2ca-4457-b1f0-b023a3d1c09a` |
+| Collection | `MyMeeting - Boc bang cuoc hop`<br>`uid 36531050-3d9e3534-44ad-4b81-a65f-2754bb47bd32` |
+| Environment | `MyMeeting - dien tay (KHONG commit)`<br>`uid 36531050-433c1b8a-5d42-4489-ae04-70b549dbcf91` |
 | Dựng ngày | 2026-08-19, từ lượt dò ở [`../../API-MAP.md`](../../API-MAP.md) |
+
+> Bản đầu tiên nằm ở workspace *My Workspace* (lẫn với 10 collection mẫu từ 2024) đã **xoá** —
+> chuyển sang workspace riêng ngày 2026-08-19.
 
 **File trong repo là sổ gốc.** Bản trên Postman lệch với file thì sửa file trước rồi đẩy lại, đừng
 sửa một bên.
