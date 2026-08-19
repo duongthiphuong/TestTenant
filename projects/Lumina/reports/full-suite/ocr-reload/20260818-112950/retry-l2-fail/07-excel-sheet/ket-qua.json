@@ -1,0 +1,77 @@
+{
+  "slug": "excel",
+  "round1": [
+    {
+      "id": "XLS-17",
+      "file": "XLS-17.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\07-excel-sheet\\17-XLS-17\\r1-ui-chunks.png"
+      ],
+      "uiChars": 272,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/09f7abcc97c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 272 ký tự (không CER) [ui 272c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-18",
+      "file": "XLS-18.xlsx",
+      "round": 1,
+      "status": "FAIL",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": null,
+      "shotError": "Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+      "actual": "Không chụp được UI Kết quả khối: Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042"
+    }
+  ],
+  "round2": [
+    {
+      "id": "XLS-17",
+      "file": "XLS-17.xlsx",
+      "round": 2,
+      "status": "FAIL",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": null,
+      "shotError": "Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+      "actual": "Không chụp được UI Kết quả khối: Error: không vào được màn chunks: https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042",
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042"
+    },
+    {
+      "id": "XLS-18",
+      "file": "XLS-18.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\retry-l2-fail\\07-excel-sheet\\18-XLS-18\\r2-ui-chunks.png"
+      ],
+      "uiChars": 33,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/6673134a9ba311f1a741e13382865b09/chunks",
+      "actual": "chunk 33 ký tự (không CER) [ui 33c, cuộn 672px]"
+    }
+  ],
+  "reloadLog": [
+    {
+      "id": "XLS-17",
+      "ok": true,
+      "via": "xu-ly-lai+dialog-or-direct"
+    },
+    {
+      "id": "XLS-18",
+      "ok": false,
+      "error": "không thấy nút Xử lý lại tài liệu"
+    }
+  ]
+}

@@ -1,0 +1,751 @@
+{
+  "slug": "dangongu",
+  "round1": [
+    {
+      "id": "LNG-01",
+      "file": "LNG-01.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.4110169491525424,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\01-LNG-01\\r1-ui-chunks.png"
+      ],
+      "uiChars": 802,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/44db46e49a3b11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 241,10%. KHÔNG ĐẠT. [ui 802c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-02",
+      "file": "LNG-02.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.2982456140350878,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\02-LNG-02\\r1-ui-chunks.png"
+      ],
+      "uiChars": 748,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/582bc17896c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 229,82%. KHÔNG ĐẠT. [ui 748c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-03",
+      "file": "LNG-03.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.8686868686868685,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\03-LNG-03\\r1-ui-chunks.png"
+      ],
+      "uiChars": 478,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/754a6f7a9a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 386,87%. KHÔNG ĐẠT. [ui 478c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-04",
+      "file": "LNG-04.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.690909090909091,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\04-LNG-04\\r1-ui-chunks.png"
+      ],
+      "uiChars": 512,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/a64be8929a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 369,09%. KHÔNG ĐẠT. [ui 512c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-05",
+      "file": "LNG-05.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.3057851239669422,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\05-LNG-05\\r1-ui-chunks.png"
+      ],
+      "uiChars": 517,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/58157dfa96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 330,58%. KHÔNG ĐẠT. [ui 517c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-06",
+      "file": "LNG-06.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.2478991596638656,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\06-LNG-06\\r1-ui-chunks.png"
+      ],
+      "uiChars": 769,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/5842628496c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 224,79%. KHÔNG ĐẠT. [ui 769c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-07",
+      "file": "LNG-07.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.1872340425531913,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\07-LNG-07\\r1-ui-chunks.png"
+      ],
+      "uiChars": 745,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/c794c42e9a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 218,72%. KHÔNG ĐẠT. [ui 745c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-08",
+      "file": "LNG-08.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.154228855721393,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\08-LNG-08\\r1-ui-chunks.png"
+      ],
+      "uiChars": 786,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/57fd441096c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 315,42%. KHÔNG ĐẠT. [ui 786c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-09",
+      "file": "LNG-09.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.00531914893617,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\09-LNG-09\\r1-ui-chunks.png"
+      ],
+      "uiChars": 747,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/57e6093096c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 300,53%. KHÔNG ĐẠT. [ui 747c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-10",
+      "file": "LNG-10.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 85.14,
+      "cer": 0.1486254295532646,
+      "verdict": "TẠM ĐƯỢC",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\10-LNG-10\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\10-LNG-10\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 1330,
+      "scrollHeight": 869,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/e496534e9a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~85,14%. CER 14,86%. TẠM ĐƯỢC. [ui 1330c, cuộn 869px]"
+    },
+    {
+      "id": "LNG-11",
+      "file": "LNG-11.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.294871794871795,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\11-LNG-11\\r1-ui-chunks.png"
+      ],
+      "uiChars": 491,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/1411d4729a3d11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 529,49%. KHÔNG ĐẠT. [ui 491c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-12",
+      "file": "LNG-12.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 9.461538461538462,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\12-LNG-12\\r1-ui-chunks.png"
+      ],
+      "uiChars": 408,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/5f531e829a3d11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 946,15%. KHÔNG ĐẠT. [ui 408c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-13",
+      "file": "LNG-13.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 8.704545454545455,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\13-LNG-13\\r1-ui-chunks.png"
+      ],
+      "uiChars": 427,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/8c0a8c029a3e11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 870,45%. KHÔNG ĐẠT. [ui 427c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-14",
+      "file": "LNG-14.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 7.148148148148148,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\14-LNG-14\\r1-ui-chunks.png"
+      ],
+      "uiChars": 440,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/610b61c49a3f11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 714,81%. KHÔNG ĐẠT. [ui 440c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-15",
+      "file": "LNG-15.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.616438356164384,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\15-LNG-15\\r1-ui-chunks.png"
+      ],
+      "uiChars": 483,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/411e7f129a4011f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 561,64%. KHÔNG ĐẠT. [ui 483c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-16",
+      "file": "LNG-16.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.2405063291139244,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\16-LNG-16\\r1-ui-chunks.png"
+      ],
+      "uiChars": 493,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/1a2b898a9a4111f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 524,05%. KHÔNG ĐẠT. [ui 493c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-17",
+      "file": "LNG-17.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 6.323943661971831,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\17-LNG-17\\r1-ui-chunks.png"
+      ],
+      "uiChars": 515,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/a9735bc69a4211f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 632,39%. KHÔNG ĐẠT. [ui 515c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-18",
+      "file": "LNG-18.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 6.409090909090909,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\18-LNG-18\\r1-ui-chunks.png"
+      ],
+      "uiChars": 489,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/87e206e69a4311f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 640,91%. KHÔNG ĐẠT. [ui 489c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-19",
+      "file": "LNG-19.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.059523809523809,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\19-LNG-19\\r1-ui-chunks.png"
+      ],
+      "uiChars": 509,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/67fbf1ec9a4411f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 505,95%. KHÔNG ĐẠT. [ui 509c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-20",
+      "file": "LNG-20.pdf",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.294871794871795,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\20-LNG-20\\r1-ui-chunks.png"
+      ],
+      "uiChars": 491,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/512f45769a4511f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 529,49%. KHÔNG ĐẠT. [ui 491c, cuộn 827px]"
+    }
+  ],
+  "round2": [
+    {
+      "id": "LNG-01",
+      "file": "LNG-01.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.4110169491525424,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\01-LNG-01\\r2-ui-chunks.png"
+      ],
+      "uiChars": 802,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/44db46e49a3b11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 241,10%. KHÔNG ĐẠT. [ui 802c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-02",
+      "file": "LNG-02.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.2982456140350878,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\02-LNG-02\\r2-ui-chunks.png"
+      ],
+      "uiChars": 748,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/582bc17896c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 229,82%. KHÔNG ĐẠT. [ui 748c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-03",
+      "file": "LNG-03.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.8686868686868685,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\03-LNG-03\\r2-ui-chunks.png"
+      ],
+      "uiChars": 478,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/754a6f7a9a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 386,87%. KHÔNG ĐẠT. [ui 478c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-04",
+      "file": "LNG-04.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.690909090909091,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\04-LNG-04\\r2-ui-chunks.png"
+      ],
+      "uiChars": 512,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/a64be8929a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 369,09%. KHÔNG ĐẠT. [ui 512c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-05",
+      "file": "LNG-05.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.3057851239669422,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\05-LNG-05\\r2-ui-chunks.png"
+      ],
+      "uiChars": 517,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/58157dfa96c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 330,58%. KHÔNG ĐẠT. [ui 517c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-06",
+      "file": "LNG-06.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.2478991596638656,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\06-LNG-06\\r2-ui-chunks.png"
+      ],
+      "uiChars": 769,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/5842628496c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 224,79%. KHÔNG ĐẠT. [ui 769c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-07",
+      "file": "LNG-07.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 2.1872340425531913,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\07-LNG-07\\r2-ui-chunks.png"
+      ],
+      "uiChars": 745,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/c794c42e9a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 218,72%. KHÔNG ĐẠT. [ui 745c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-08",
+      "file": "LNG-08.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.154228855721393,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\08-LNG-08\\r2-ui-chunks.png"
+      ],
+      "uiChars": 786,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/57fd441096c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 315,42%. KHÔNG ĐẠT. [ui 786c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-09",
+      "file": "LNG-09.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 3.00531914893617,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\09-LNG-09\\r2-ui-chunks.png"
+      ],
+      "uiChars": 747,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/57e6093096c211f1a7b305d5fb5da042/chunks",
+      "actual": "Khớp ~0%. CER 300,53%. KHÔNG ĐẠT. [ui 747c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-10",
+      "file": "LNG-10.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 85.14,
+      "cer": 0.1486254295532646,
+      "verdict": "TẠM ĐƯỢC",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\10-LNG-10\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\10-LNG-10\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 1330,
+      "scrollHeight": 869,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/e496534e9a3c11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~85,14%. CER 14,86%. TẠM ĐƯỢC. [ui 1330c, cuộn 869px]"
+    },
+    {
+      "id": "LNG-11",
+      "file": "LNG-11.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.294871794871795,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\11-LNG-11\\r2-ui-chunks.png"
+      ],
+      "uiChars": 491,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/1411d4729a3d11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 529,49%. KHÔNG ĐẠT. [ui 491c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-12",
+      "file": "LNG-12.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 9.461538461538462,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\12-LNG-12\\r2-ui-chunks.png"
+      ],
+      "uiChars": 408,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/5f531e829a3d11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 946,15%. KHÔNG ĐẠT. [ui 408c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-13",
+      "file": "LNG-13.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 8.704545454545455,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\13-LNG-13\\r2-ui-chunks.png"
+      ],
+      "uiChars": 427,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/8c0a8c029a3e11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 870,45%. KHÔNG ĐẠT. [ui 427c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-14",
+      "file": "LNG-14.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 7.148148148148148,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\14-LNG-14\\r2-ui-chunks.png"
+      ],
+      "uiChars": 440,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/610b61c49a3f11f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 714,81%. KHÔNG ĐẠT. [ui 440c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-15",
+      "file": "LNG-15.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.616438356164384,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\15-LNG-15\\r2-ui-chunks.png"
+      ],
+      "uiChars": 483,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/411e7f129a4011f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 561,64%. KHÔNG ĐẠT. [ui 483c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-16",
+      "file": "LNG-16.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.2405063291139244,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\16-LNG-16\\r2-ui-chunks.png"
+      ],
+      "uiChars": 493,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/1a2b898a9a4111f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 524,05%. KHÔNG ĐẠT. [ui 493c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-17",
+      "file": "LNG-17.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 6.323943661971831,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\17-LNG-17\\r2-ui-chunks.png"
+      ],
+      "uiChars": 515,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/a9735bc69a4211f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 632,39%. KHÔNG ĐẠT. [ui 515c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-18",
+      "file": "LNG-18.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 6.409090909090909,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\18-LNG-18\\r2-ui-chunks.png"
+      ],
+      "uiChars": 489,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/87e206e69a4311f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 640,91%. KHÔNG ĐẠT. [ui 489c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-19",
+      "file": "LNG-19.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.059523809523809,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\19-LNG-19\\r2-ui-chunks.png"
+      ],
+      "uiChars": 509,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/67fbf1ec9a4411f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 505,95%. KHÔNG ĐẠT. [ui 509c, cuộn 827px]"
+    },
+    {
+      "id": "LNG-20",
+      "file": "LNG-20.pdf",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": 0,
+      "cer": 5.294871794871795,
+      "verdict": "KHÔNG ĐẠT",
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\11-dangongu\\20-LNG-20\\r2-ui-chunks.png"
+      ],
+      "uiChars": 491,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/57ab755e96c211f1a7b305d5fb5da042/tai-lieu/512f45769a4511f184e62561dcbd61b7/chunks",
+      "actual": "Khớp ~0%. CER 529,49%. KHÔNG ĐẠT. [ui 491c, cuộn 827px]"
+    }
+  ],
+  "reloadLog": [
+    {
+      "id": "LNG-01",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-02",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-03",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-04",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-05",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-06",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-07",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-08",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-09",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-10",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-11",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-12",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-13",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-14",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-15",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-16",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-17",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-18",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-19",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "LNG-20",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    }
+  ]
+}

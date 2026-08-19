@@ -1,7 +1,7 @@
 # Prompt — OCR cào ảnh / đối chiếu ground truth (Lumina)
 
-Dùng khi chạy batch bóc tách từ `Lumina/qa/ocr-testdata/out/`.
-Runner 2 vòng: `Lumina/qa/ocr-testdata/run-ocr-reload-rounds.js`.
+Dùng khi chạy batch bóc tách từ `projects/Lumina/automation/ocr-testdata/out/`.
+Runner 2 vòng: `projects/Lumina/automation/ocr-testdata/run-ocr-reload-rounds.js`.
 
 **Tenant qctech (đã xác nhận 2026-08-18):** `https://lumina.qctechnology.vn`  
 Sau login URL là `/` — **không có path `/portal`**. Gõ `/portal` hoặc `/portal/thu-muc` → `/404`.
@@ -10,7 +10,7 @@ Sau login URL là `/` — **không có path `/portal`**. Gõ `/portal` hoặc `/
 
 ## Phạm vi nhóm
 
-Trong `out/` có **11 nhóm**. Chạy **9 nhóm** (bỏ nặng + macro):
+Trong `out/` có **11 nhóm**. Đợt này chạy **9 nhóm** (01–05 đã xong; nối 06, 07, 09, 11). Không chạy 08 và 10.
 
 | Chạy | Thư mục | Tên bộ dữ liệu / trợ lý (giữ lại) |
 |---|---|---|
@@ -21,9 +21,9 @@ Trong `out/` có **11 nhóm**. Chạy **9 nhóm** (bỏ nặng + macro):
 | ✅ | `05-viettay` | `QA-AUTOTEST-OCR-KEEP-viettay` / `QA-AUTOTEST-OCR-auto-viettay` |
 | ✅ | `06-docx-heading` | `QA-AUTOTEST-OCR-KEEP-docx` / `QA-AUTOTEST-OCR-auto-docx` |
 | ✅ | `07-excel-sheet` | `QA-AUTOTEST-OCR-KEEP-excel` / `QA-AUTOTEST-OCR-auto-excel` |
-| ❌ | `08-nghintrang` | **KHÔNG chạy** — nặng, rủi ro sập (cùng tinh thần `HEAVY-CASES-DEFERRED.md`) |
+| ❌ | `08-nghintrang` | **KHÔNG chạy** — nặng, rủi ro sập |
 | ✅ | `09-acroform` | `QA-AUTOTEST-OCR-KEEP-acroform` / `QA-AUTOTEST-OCR-auto-acroform` |
-| ❌ | `10-macro-js` | **KHÔNG chạy** — UI toast từ chối `.docm` đúng kỳ vọng (đã xác nhận manual) |
+| ❌ | `10-macro-js` | **KHÔNG chạy** — UI toast từ chối `.docm` |
 | ✅ | `11-dangongu` | `QA-AUTOTEST-OCR-KEEP-dangongu` / `QA-AUTOTEST-OCR-auto-dangongu` |
 
 Mỗi nhóm: **đúng 20 file** (`IMG-01`…`20`, `TBL-01`…`20`, …) trên server **và** trong `out/`. Không upload `21+`. Không upload trùng tên.
@@ -48,7 +48,7 @@ Mở bộ QA-AUTOTEST-OCR-KEEP-<slug> (20 file, không upload trùng)
         CẤM mở chunks khi API DONE sớm mà UI chưa «Sẵn sàng»
     L2  chỉ khi UI đã «Sẵn sàng»: mở lại URL chunks như L1
         chụp r2-ui-chunks.png → chấm khớp/CER → so Δ với L1
-  xong 20 file → sang nhóm kế
+  xong 20 file → sang nhóm kế (06-docx → 07-excel → 09-acroform → 11-dangongu; không chạy 08/10)
 ```
 
 **PASS L1/L2:** có ảnh UI màn chunks + text bóc được. Không PASS bằng API khi UI `/404` hoặc rỗng.
@@ -56,7 +56,7 @@ Mở bộ QA-AUTOTEST-OCR-KEEP-<slug> (20 file, không upload trùng)
 Kết quả gom **1 folder / 1 nhóm**:
 
 ```
-results/full-suite/ocr-reload/<runId>/
+reports/full-suite/ocr-reload/<runId>/
   README.md
   01-anh/
     BAO-CAO.md
@@ -68,7 +68,7 @@ results/full-suite/ocr-reload/<runId>/
 Lệnh:
 
 ```bash
-node run-ocr-reload-rounds.js --headed --per-group=20 --only=anh
+node run-ocr-reload-rounds.js --headed --per-group=20 --only=docx,excel,acroform,dangongu --continue-dir=20260818-112950
 ```
 
 File đầu FAIL → DỪNG nhóm (không chạy nốt 19 file).
@@ -129,7 +129,7 @@ DELETE /api/v1/chats/{id}
 - Phải thấy nội dung đã render (không thẻ `<tr>` `<td>` dạng text).
 - **Scroll hết** panel nội bộ rồi mới chụp (`-p2` `-p3` nếu dài).
 - **CẤM:** HTML compare, `file://`, `<pre>` hai cột GT/extracted.
-- Folder: `results/full-suite/ocr-reload/<runId>/<nhóm>/`.
+- Folder: `reports/full-suite/ocr-reload/<runId>/<nhóm>/`.
 
 ---
 
@@ -137,8 +137,8 @@ DELETE /api/v1/chats/{id}
 
 - Hard Rule cleanup chung của full suite: `PROMPT-full-suite.md` Hard Rule 6 (đã bổ sung ngoại lệ OCR-KEEP).
 - Case nặng tải khác: `HEAVY-CASES-DEFERRED.md`.
-- Script dọn QA thường: `qa/ocr-testdata/cleanup-qa-testdata.js` (phải **bỏ qua** `OCR-KEEP` / `OCR-auto` / `AB`).
-- Dọn document thừa còn 20/nhóm: `qa/ocr-testdata/prune-ocr-docs-keep-20.js`.
+- Script dọn QA thường: `projects/Lumina/automation/ocr-testdata/cleanup-qa-testdata.js` (phải **bỏ qua** `OCR-KEEP` / `OCR-auto` / `AB`).
+- Dọn document thừa còn 20/nhóm: `projects/Lumina/automation/ocr-testdata/prune-ocr-docs-keep-20.js`.
 - **Bước A/B**: `PROMPT-ab-doi-chieu.md` — cùng nguồn dữ liệu nạp vào **hai** bộ khác tên rồi hỏi y
   hệt nhau, đo độ chính xác và độ trùng khớp giữa hai trợ lý. Batch ở đây chấm **bóc tách**
   (CER/WER trên chunk); bước A/B chấm **câu trả lời của trợ lý** — hai việc khác nhau, không thay

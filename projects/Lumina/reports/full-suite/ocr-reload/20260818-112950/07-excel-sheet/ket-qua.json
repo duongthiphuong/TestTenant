@@ -1,0 +1,780 @@
+{
+  "slug": "excel",
+  "round1": [
+    {
+      "id": "XLS-01",
+      "file": "XLS-01.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\01-XLS-01\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\01-XLS-01\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 2115,
+      "scrollHeight": 1089,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3d8a77b096c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2115 ký tự (không CER) [ui 2115c, cuộn 1089px]"
+    },
+    {
+      "id": "XLS-02",
+      "file": "XLS-02.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\02-XLS-02\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\02-XLS-02\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\02-XLS-02\\r1-ui-chunks-p3.png"
+      ],
+      "uiChars": 2299,
+      "scrollHeight": 1294,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3db68a8096c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2299 ký tự (không CER) [ui 2299c, cuộn 1294px]"
+    },
+    {
+      "id": "XLS-03",
+      "file": "XLS-03.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\03-XLS-03\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\03-XLS-03\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\03-XLS-03\\r1-ui-chunks-p3.png"
+      ],
+      "uiChars": 3155,
+      "scrollHeight": 1407,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3de2898c96c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 3155 ký tự (không CER) [ui 3155c, cuộn 1407px]"
+    },
+    {
+      "id": "XLS-04",
+      "file": "XLS-04.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\04-XLS-04\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\04-XLS-04\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 71,
+      "scrollHeight": 712,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/e2e0ea2697c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 71 ký tự (không CER) [ui 71c, cuộn 712px]"
+    },
+    {
+      "id": "XLS-05",
+      "file": "XLS-05.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\05-XLS-05\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\05-XLS-05\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 2353,
+      "scrollHeight": 1203,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3da03e0696c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2353 ký tự (không CER) [ui 2353c, cuộn 1203px]"
+    },
+    {
+      "id": "XLS-06",
+      "file": "XLS-06.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r1-ui-chunks-p3.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r1-ui-chunks-p4.png"
+      ],
+      "uiChars": 4189,
+      "scrollHeight": 2029,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/e77203f497c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 4189 ký tự (không CER) [ui 4189c, cuộn 2029px]"
+    },
+    {
+      "id": "XLS-07",
+      "file": "XLS-07.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\07-XLS-07\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\07-XLS-07\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\07-XLS-07\\r1-ui-chunks-p3.png"
+      ],
+      "uiChars": 3581,
+      "scrollHeight": 1673,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/ea4ea9ba97c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 3581 ký tự (không CER) [ui 3581c, cuộn 1673px]"
+    },
+    {
+      "id": "XLS-08",
+      "file": "XLS-08.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\08-XLS-08\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\08-XLS-08\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\08-XLS-08\\r1-ui-chunks-p3.png"
+      ],
+      "uiChars": 2916,
+      "scrollHeight": 1362,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3dcca3ba96c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2916 ký tự (không CER) [ui 2916c, cuộn 1362px]"
+    },
+    {
+      "id": "XLS-09",
+      "file": "XLS-09.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r1-ui-chunks-p3.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r1-ui-chunks-p4.png"
+      ],
+      "uiChars": 4698,
+      "scrollHeight": 2143,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/ebec900297c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 4698 ký tự (không CER) [ui 4698c, cuộn 2143px]"
+    },
+    {
+      "id": "XLS-10",
+      "file": "XLS-10.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r1-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r1-ui-chunks-p3.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r1-ui-chunks-p4.png"
+      ],
+      "uiChars": 5122,
+      "scrollHeight": 2340,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/ef44cf5897c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 5122 ký tự (không CER) [ui 5122c, cuộn 2340px]"
+    },
+    {
+      "id": "XLS-11",
+      "file": "XLS-11.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\11-XLS-11\\r1-ui-chunks.png"
+      ],
+      "uiChars": 827,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/f26c23ca97c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 827 ký tự (không CER) [ui 827c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-12",
+      "file": "XLS-12.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\12-XLS-12\\r1-ui-chunks.png"
+      ],
+      "uiChars": 978,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/f605bfe697c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 978 ký tự (không CER) [ui 978c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-13",
+      "file": "XLS-13.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\13-XLS-13\\r1-ui-chunks.png"
+      ],
+      "uiChars": 33,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/f97df09497c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 33 ký tự (không CER) [ui 33c, cuộn 672px]"
+    },
+    {
+      "id": "XLS-14",
+      "file": "XLS-14.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\14-XLS-14\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\14-XLS-14\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 1312,
+      "scrollHeight": 778,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/fc9e80e097c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 1312 ký tự (không CER) [ui 1312c, cuộn 778px]"
+    },
+    {
+      "id": "XLS-15",
+      "file": "XLS-15.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\15-XLS-15\\r1-ui-chunks.png"
+      ],
+      "uiChars": 978,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/037005d897c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 978 ký tự (không CER) [ui 978c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-16",
+      "file": "XLS-16.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\16-XLS-16\\r1-ui-chunks.png"
+      ],
+      "uiChars": 41,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/06b31afa97c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 41 ký tự (không CER) [ui 41c, cuộn 672px]"
+    },
+    {
+      "id": "XLS-17",
+      "file": "XLS-17.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\17-XLS-17\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1242,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/09f7abcc97c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 1242 ký tự (không CER) [ui 1242c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-18",
+      "file": "XLS-18.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\18-XLS-18\\r1-ui-chunks.png"
+      ],
+      "uiChars": 1139,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/0e29406697c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 1139 ký tự (không CER) [ui 1139c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-19",
+      "file": "XLS-19.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\19-XLS-19\\r1-ui-chunks.png"
+      ],
+      "uiChars": 62,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/1138835c97c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 62 ký tự (không CER) [ui 62c, cuộn 672px]"
+    },
+    {
+      "id": "XLS-20",
+      "file": "XLS-20.xlsx",
+      "round": 1,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\20-XLS-20\\r1-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\20-XLS-20\\r1-ui-chunks-p2.png"
+      ],
+      "uiChars": 1313,
+      "scrollHeight": 778,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/15009e5297c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 1313 ký tự (không CER) [ui 1313c, cuộn 778px]"
+    }
+  ],
+  "round2": [
+    {
+      "id": "XLS-01",
+      "file": "XLS-01.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\01-XLS-01\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\01-XLS-01\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 2115,
+      "scrollHeight": 1089,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3d8a77b096c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2115 ký tự (không CER) [ui 2115c, cuộn 1089px]"
+    },
+    {
+      "id": "XLS-02",
+      "file": "XLS-02.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\02-XLS-02\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\02-XLS-02\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\02-XLS-02\\r2-ui-chunks-p3.png"
+      ],
+      "uiChars": 2299,
+      "scrollHeight": 1294,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3db68a8096c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2299 ký tự (không CER) [ui 2299c, cuộn 1294px]"
+    },
+    {
+      "id": "XLS-03",
+      "file": "XLS-03.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\03-XLS-03\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\03-XLS-03\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\03-XLS-03\\r2-ui-chunks-p3.png"
+      ],
+      "uiChars": 3155,
+      "scrollHeight": 1407,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3de2898c96c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 3155 ký tự (không CER) [ui 3155c, cuộn 1407px]"
+    },
+    {
+      "id": "XLS-04",
+      "file": "XLS-04.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\04-XLS-04\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\04-XLS-04\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\04-XLS-04\\r2-ui-chunks-p3.png"
+      ],
+      "uiChars": 3593,
+      "scrollHeight": 1764,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/e2e0ea2697c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 3593 ký tự (không CER) [ui 3593c, cuộn 1764px]"
+    },
+    {
+      "id": "XLS-05",
+      "file": "XLS-05.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\05-XLS-05\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\05-XLS-05\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 2353,
+      "scrollHeight": 1203,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3da03e0696c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2353 ký tự (không CER) [ui 2353c, cuộn 1203px]"
+    },
+    {
+      "id": "XLS-06",
+      "file": "XLS-06.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r2-ui-chunks-p3.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\06-XLS-06\\r2-ui-chunks-p4.png"
+      ],
+      "uiChars": 4189,
+      "scrollHeight": 2029,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/e77203f497c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 4189 ký tự (không CER) [ui 4189c, cuộn 2029px]"
+    },
+    {
+      "id": "XLS-07",
+      "file": "XLS-07.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\07-XLS-07\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\07-XLS-07\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\07-XLS-07\\r2-ui-chunks-p3.png"
+      ],
+      "uiChars": 3581,
+      "scrollHeight": 1673,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/ea4ea9ba97c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 3581 ký tự (không CER) [ui 3581c, cuộn 1673px]"
+    },
+    {
+      "id": "XLS-08",
+      "file": "XLS-08.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\08-XLS-08\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\08-XLS-08\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\08-XLS-08\\r2-ui-chunks-p3.png"
+      ],
+      "uiChars": 2916,
+      "scrollHeight": 1362,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/3dcca3ba96c211f1a7b305d5fb5da042/chunks",
+      "actual": "chunk 2916 ký tự (không CER) [ui 2916c, cuộn 1362px]"
+    },
+    {
+      "id": "XLS-09",
+      "file": "XLS-09.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r2-ui-chunks-p3.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\09-XLS-09\\r2-ui-chunks-p4.png"
+      ],
+      "uiChars": 4698,
+      "scrollHeight": 2143,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/ebec900297c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 4698 ký tự (không CER) [ui 4698c, cuộn 2143px]"
+    },
+    {
+      "id": "XLS-10",
+      "file": "XLS-10.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r2-ui-chunks-p2.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r2-ui-chunks-p3.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\10-XLS-10\\r2-ui-chunks-p4.png"
+      ],
+      "uiChars": 5122,
+      "scrollHeight": 2340,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/ef44cf5897c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 5122 ký tự (không CER) [ui 5122c, cuộn 2340px]"
+    },
+    {
+      "id": "XLS-11",
+      "file": "XLS-11.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\11-XLS-11\\r2-ui-chunks.png"
+      ],
+      "uiChars": 827,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/f26c23ca97c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 827 ký tự (không CER) [ui 827c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-12",
+      "file": "XLS-12.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\12-XLS-12\\r2-ui-chunks.png"
+      ],
+      "uiChars": 978,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/f605bfe697c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 978 ký tự (không CER) [ui 978c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-13",
+      "file": "XLS-13.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\13-XLS-13\\r2-ui-chunks.png"
+      ],
+      "uiChars": 33,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/f97df09497c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 33 ký tự (không CER) [ui 33c, cuộn 672px]"
+    },
+    {
+      "id": "XLS-14",
+      "file": "XLS-14.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\14-XLS-14\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\14-XLS-14\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 1312,
+      "scrollHeight": 778,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/fc9e80e097c811f184e62561dcbd61b7/chunks",
+      "actual": "chunk 1312 ký tự (không CER) [ui 1312c, cuộn 778px]"
+    },
+    {
+      "id": "XLS-15",
+      "file": "XLS-15.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\15-XLS-15\\r2-ui-chunks.png"
+      ],
+      "uiChars": 978,
+      "scrollHeight": 827,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/037005d897c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 978 ký tự (không CER) [ui 978c, cuộn 827px]"
+    },
+    {
+      "id": "XLS-16",
+      "file": "XLS-16.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\16-XLS-16\\r2-ui-chunks.png"
+      ],
+      "uiChars": 41,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/06b31afa97c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 41 ký tự (không CER) [ui 41c, cuộn 672px]"
+    },
+    {
+      "id": "XLS-17",
+      "file": "XLS-17.xlsx",
+      "round": 2,
+      "status": "FAIL",
+      "actual": "Sau reload UI chưa «Sẵn sàng» (thấy: Lỗi) — chưa mở chunks",
+      "matchPercent": null,
+      "cer": null
+    },
+    {
+      "id": "XLS-18",
+      "file": "XLS-18.xlsx",
+      "round": 2,
+      "status": "FAIL",
+      "actual": "Sau reload UI chưa «Sẵn sàng» (thấy: Lỗi) — chưa mở chunks",
+      "matchPercent": null,
+      "cer": null
+    },
+    {
+      "id": "XLS-19",
+      "file": "XLS-19.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\19-XLS-19\\r2-ui-chunks.png"
+      ],
+      "uiChars": 62,
+      "scrollHeight": 672,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/1138835c97c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 62 ký tự (không CER) [ui 62c, cuộn 672px]"
+    },
+    {
+      "id": "XLS-20",
+      "file": "XLS-20.xlsx",
+      "round": 2,
+      "status": "PASS",
+      "matchPercent": null,
+      "cer": null,
+      "verdict": null,
+      "evidence": [
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\20-XLS-20\\r2-ui-chunks.png",
+        "C:\\Users\\PCTEST\\Downloads\\TestTenant\\Lumina\\results\\full-suite\\ocr-reload\\20260818-112950\\07-excel-sheet\\20-XLS-20\\r2-ui-chunks-p2.png"
+      ],
+      "uiChars": 1313,
+      "scrollHeight": 778,
+      "pageUrl": "https://lumina.qctechnology.vn/thu-muc/3d543f4296c211f1a7b305d5fb5da042/tai-lieu/15009e5297c911f184e62561dcbd61b7/chunks",
+      "actual": "chunk 1313 ký tự (không CER) [ui 1313c, cuộn 778px]"
+    }
+  ],
+  "reloadLog": [
+    {
+      "id": "XLS-01",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-02",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-03",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-04",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-05",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-06",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-07",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-08",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-09",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-10",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-11",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-12",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-13",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-14",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-15",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-16",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-17",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-18",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-19",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    },
+    {
+      "id": "XLS-20",
+      "ok": true,
+      "via": "xu-ly-lai+modal"
+    }
+  ]
+}
