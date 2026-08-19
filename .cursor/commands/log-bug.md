@@ -20,17 +20,17 @@ Log bug sau test — chuyển FAIL sang Azure DevOps (Issue) qua cổng QA.
 
 | Project | `--source` gợi ý | `--path` mẫu |
 |---|---|---|
-| **MTTQ** | `engine` | `projects/MTTQ/qa/engine/results/RESULT-latest.json` |
-| **Portal** | `mcp-batch` | `projects/Portal/results/thcs/<tenant-fail>.json` |
-| **Lumina** | `playwright-json` | `projects/Lumina/results/full-suite/playwright-report.json` |
+| **MTTQ** | `engine` | `projects/MTTQ/automation/qa/engine/results/RESULT-latest.json` |
+| **Portal** | `mcp-batch` | `projects/Portal/reports/thcs/<tenant-fail>.json` |
+| **Lumina** | `playwright-json` | `projects/Lumina/reports/full-suite/playwright-report.json` |
 | **run-tc** | `run-tc` | `results/<project>/<runId>/FAIL/<checkId>.json` |
 
 **Ví dụ đầy đủ:**
 
 ```
-/log-bug MTTQ --source=engine --path=projects/MTTQ/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
-/log-bug Portal --source=mcp-batch --path=projects/Portal/results/thcs/4-thcsdaidong....json
-/log-bug Lumina --source=playwright-json --path=projects/Lumina/results/full-suite/playwright-report.json
+/log-bug MTTQ --source=engine --path=projects/MTTQ/automation/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
+/log-bug Portal --source=mcp-batch --path=projects/Portal/reports/thcs/4-thcsdaidong....json
+/log-bug Lumina --source=playwright-json --path=projects/Lumina/reports/full-suite/playwright-report.json
 ```
 
 **Nếu user chỉ gõ `/log-bug` không kèm gì** → in bảng gợi ý trên (1 lần, ngắn) rồi hỏi: project nào, file FAIL ở đâu, testId (nếu file có nhiều FAIL).

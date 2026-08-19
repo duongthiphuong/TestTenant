@@ -28,7 +28,7 @@ congkhai/testcase/testcase.md (PUB-xx)  ──► qa/playwright-pub/            
 phanquyen/testcase/testcase.md               ────►  phanquyen/script/cases/  ──► run-cases.js
   (mô tả bằng lời: PQ-01 … PQ-06, 30 case)            (21 case PQ)                  │
                                                                                     ▼
-                                                                  phanquyen/ket-qua/RESULT.md
+                                                                  reports/phanquyen/RESULT.md
 ```
 
 **Không phải case nào trong Tầng 1 cũng có code ở Tầng 2.** Viết kịch bản xong không có nghĩa đã tự
@@ -68,7 +68,7 @@ qa/
 
 ```
 
-`MTTQ/` **không có** thư mục `prompts/` như `Portal/` và `Lumina/` — test case của dự án này nằm ở
+`MTTQ/` **không có** thư mục `testcases/` như `Portal/` và `Lumina/` — test case của dự án này nằm ở
 `testcase/` (và `phanquyen/` riêng cho nhóm PQ) vì đó là bộ đang dùng chính, không phải prompt viết
 tay thế hệ trước.
 
@@ -160,7 +160,7 @@ Fixture và dọn dẹp không nằm ở đây — dùng chung bản ở `phanqu
 |---|---|
 | `RESULT-<ngày>.md` | **kết quả chạy case** — `run-cases.js` ghi thẳng vào đây, được commit làm bằng chứng đợt test |
 
-> Báo cáo và bug-list của nhóm **PQ (phân quyền)** nằm ở `phanquyen/ket-qua/`, không ở đây.
+> Báo cáo và bug-list của nhóm **PQ (phân quyền)** nằm ở `reports/phanquyen/`, không ở đây.
 
 Chỉ **dữ liệu thô `.json`** của lượt chạy nằm ở `qa/engine/results/` và bị `.gitignore`. Báo cáo `.md`
 luôn được commit — báo cáo một lượt chạy là bằng chứng tại một thời điểm, hệ thống đổi thì chạy lại ra

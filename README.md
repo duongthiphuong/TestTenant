@@ -238,7 +238,7 @@ Gõ trong khung chat của Cursor (Agent mode), kèm tham số sau tên lệnh:
 /ui-checklist      docs/payment-flow.md
 /gen-tc-auto       one-time-tournament
 /run-tc            Portal --lane api,security
-/log-bug           MTTQ --source=engine --path=projects/MTTQ/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
+/log-bug           MTTQ --source=engine --path=projects/MTTQ/automation/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
                    ↑ gợi ý: <Portal|Lumina|MTTQ> [--source=...] [--path=...] [--testId=...]
 ```
 
@@ -340,8 +340,8 @@ khác thì ghi đủ từ gốc repo (`projects/Lumina/prompts/full-suite/…`).
 
 - **Không lặp tên thư mục cha.** Trong `projects/Lumina/` thì thư mục là `qa/playwright-tests`, không phải
   `qa/lumina-playwright-tests`.
-- **Tên thư mục nói đúng phạm vi bộ script, không nói công cụ.** `projects/MTTQ/qa/playwright-pub` (bộ PUB) và
-  `projects/MTTQ/qa/runner` (bộ chạy case nội bộ) tách nhau vì phục vụ hai phân hệ khác nhau — đặt tên theo
+- **Tên thư mục nói đúng phạm vi bộ script, không nói công cụ.** `projects/MTTQ/automation/qa/playwright-pub` (bộ PUB) và
+  `projects/MTTQ/automation/qa/runner` (bộ chạy case nội bộ) tách nhau vì phục vụ hai phân hệ khác nhau — đặt tên theo
   công cụ (`playwright-tests`) thì hai bộ trông như một, và bộ thứ hai không biết đặt tên gì.
 - **Gạch ngang, không gạch dưới**, cho tên thư mục và file mới.
 - **Tên phải nói đúng phạm vi.** `projects/Lumina/prompts/full-suite/` chứa cả 210 case / 8 module — trước đây

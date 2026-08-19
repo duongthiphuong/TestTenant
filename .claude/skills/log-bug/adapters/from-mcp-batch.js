@@ -6,7 +6,7 @@ const { normalizeBundle } = require('../scripts/normalize-bundle');
 
 /**
  * Adapter: Portal MCP batch tenant JSON
- * Ví dụ: Portal/results/thcs/4-thcsdaidong.langson.edu.vn-20260730-090351.json
+ * Ví dụ: Portal/reports/thcs/4-thcsdaidong.langson.edu.vn-20260730-090351.json
  */
 function fromMcpBatch(jsonPath, opts = {}) {
   const abs = path.resolve(jsonPath);

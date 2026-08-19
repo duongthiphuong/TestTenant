@@ -13,7 +13,7 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   `ai.quanglam.gov.vn`. Cùng mã nguồn, **khác dữ liệu và khác cả sơ đồ route**.
 - **Kết luận:** hai hệ riêng biệt. Mặc định dùng `lumina.qctechnology.vn`; đổi hệ thì đặt
   `LUMINA_BASE_URL` (env hoặc `.env`), không sửa file.
-- **Ảnh hưởng:** mọi script trong `qa/ocr-testdata/` đều lấy qua `base-url.js`.
+- **Ảnh hưởng:** mọi script trong `automation/ocr-testdata/` đều lấy qua `base-url.js`.
 - **Cảnh báo vận hành:** chạy nhầm hệ **không** làm script chết — nó cho ra báo cáo hợp lý và sai.
   Trước khi tin số, đối chiếu dòng `[môi trường] …` ở đầu log (`E-02`).
 

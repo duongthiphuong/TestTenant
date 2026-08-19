@@ -3,9 +3,9 @@
 /**
  * CLI: thu thập FailureBundle từ nhiều nguồn.
  *
- *   node collect-failure.js --source=engine --path=MTTQ/qa/engine/results/RESULT-latest.json
- *   node collect-failure.js --source=mcp-batch --path=Portal/results/thcs/4-....json
- *   node collect-failure.js --source=playwright-json --path=Lumina/results/full-suite/playwright-report.json
+ *   node collect-failure.js --source=engine --path=MTTQ/automation/qa/engine/results/RESULT-latest.json
+ *   node collect-failure.js --source=mcp-batch --path=Portal/reports/thcs/4-....json
+ *   node collect-failure.js --source=playwright-json --path=Lumina/reports/full-suite/playwright-report.json
  *   node collect-failure.js --source=run-tc --path=results/Portal/20260812/FAIL/ETP-03.json
  */
 

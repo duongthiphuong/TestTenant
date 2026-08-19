@@ -5,7 +5,7 @@ const path = require('path');
 const { normalizeBundle } = require('../scripts/normalize-bundle');
 
 /**
- * Adapter: MTTQ/qa/engine/results/RESULT-latest.json
+ * Adapter: MTTQ/automation/qa/engine/results/RESULT-latest.json
  * Chỉ trích các case status FAIL (BLOCKED không log bug sản phẩm).
  */
 function fromEngineResult(jsonPath, opts = {}) {

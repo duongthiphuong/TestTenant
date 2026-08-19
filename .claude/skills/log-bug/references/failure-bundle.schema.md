@@ -17,7 +17,7 @@ xuất hoặc chuẩn hoá về cấu trúc này trước khi agent phân tích.
 
   "testId": "PQ-01.2",
   "testName": "ADMIN_SUPER thiếu quyền hủy hồ sơ",
-  "testFile": "MTTQ/qa/engine/cases.js",
+  "testFile": "MTTQ/automation/qa/engine/cases.js",
   "testTitle": "optional — title đầy đủ từ runner",
 
   "status": "FAIL | BLOCKED",

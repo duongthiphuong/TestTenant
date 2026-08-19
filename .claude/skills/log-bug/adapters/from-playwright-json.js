@@ -6,7 +6,7 @@ const { normalizeBundle } = require('../scripts/normalize-bundle');
 
 /**
  * Adapter: Playwright JSON reporter output
- * Lumina: Lumina/results/full-suite/playwright-report.json
+ * Lumina: Lumina/reports/full-suite/playwright-report.json
  * MTTQ:   MTTQ/results/caobang/playwright-report.json
  */
 function fromPlaywrightJson(jsonPath, opts = {}) {

@@ -596,9 +596,16 @@ QC/
 │       ├── not-a-bug.md      ← FAIL đã kết luận không phải bug        K-03
 │       ├── pending/          ← chưa ai chốt                           K-01
 │       │
-│       │  Phần còn lại tuỳ dự án — bố cục KHÔNG bắt buộc giống nhau:
-│       ├── docs/  prompts/  qa/  results/  verify/  perf/  testcase/
-│       └── results/BUG-LIST.md   ← SỔ LỖI GỐC                         H-04
+│       │
+│       │  Và 5 tầng chuẩn — mọi dự án dùng CÙNG tên:
+│       ├── docs/             ← tài liệu nguồn, đặc tả, tài liệu khách gửi
+│       ├── testcases/        ← định nghĩa test case (prompt · CASE-LIST · .xlsx)
+│       ├── automation/       ← script chạy được: runner · fixture · lib · selector
+│       ├── reports/          ← kết quả từng lượt chạy + bằng chứng
+│       └── defects/          ← SỔ LỖI GỐC (`BUG-LIST*.md`)             H-04
+│
+│          Ngoài 5 tầng, dự án được phép có thư mục riêng khi nó KHÔNG thuộc
+│          tầng nào — vd Portal có `perf/` (bộ k6) và `verify/` (đối chiếu claim).
 │
 ├── shared/                   ← dùng chung, KHÔNG copy vào từng dự án  D-03
 │   ├── qa-integrity/         ← toàn vẹn phép đo                  E-01 · E-02
@@ -617,17 +624,43 @@ QC/
 └── .cursor/commands/         ← con trỏ mỏng về .claude/skills/, KHÔNG chứa nội dung
 ```
 
-**Ba điều bắt buộc:**
+**Bốn điều bắt buộc:**
 
 1. `README.md` · `decisions.md` · `not-a-bug.md` · `pending/` — dự án nào cũng phải có, vì `K-03`
-   và `K-04` dựa vào chúng. Phần còn lại tuỳ dự án.
-2. **Sửa quy trình thì sửa ở `.claude/skills/`**, không sửa ở `.cursor/` — bên đó chỉ là con trỏ.
-3. **Cấu trúc này chỉ in một lần trong tài liệu.** v1.0 in hai lần với nội dung khác nhau — hai bản
+   và `K-04` dựa vào chúng.
+2. **Năm tầng `docs/ testcases/ automation/ reports/ defects/` dùng cùng tên ở mọi dự án.** Thư mục
+   ngoài 5 tầng chỉ được tạo khi nội dung thật sự không thuộc tầng nào.
+3. **Sửa quy trình thì sửa ở `.claude/skills/`**, không sửa ở `.cursor/` — bên đó chỉ là con trỏ.
+4. **Cấu trúc này chỉ in một lần trong tài liệu.** v1.0 in hai lần với nội dung khác nhau — hai bản
    sao thì chắc chắn sẽ trôi khỏi nhau.
 
-> **Bố cục bên trong mỗi dự án KHÔNG bắt buộc giống nhau.** MTTQ để test case ở `testcase/`, hai dự
-> án kia để ở `prompts/`. Ép chúng giống nhau là dời file mà không giải quyết vấn đề gì — cái phải
-> giống nhau là **4 file tri thức** và **`BUG-LIST.md`**, vì đó là thứ agent và người mới đọc trước.
+### Dự án chia theo mảng nghiệp vụ thì mảng làm TẦNG CON
+
+MTTQ có 6 mảng (`phanquyen`, `tongquan`, `baocao`, `hoso`, `congkhai`, `chung`), mỗi mảng trước đây
+là một thư mục riêng chứa `testcase/` + `ket-qua/` + `tai-lieu/`. Cách nhóm đó có giá trị thật, nên
+giữ — nhưng **đảo trục**: tầng chuẩn đứng trước, mảng làm cấp con.
+
+```
+trước:  phanquyen/testcase/   phanquyen/ket-qua/   phanquyen/tai-lieu/
+sau:    testcases/phanquyen/  reports/phanquyen/   docs/phanquyen/
+```
+
+Nhờ vậy người mới mở dự án nào cũng thấy cùng 5 tầng, mà vẫn không mất cách nhóm theo mảng.
+
+### Ánh xạ đã dùng khi chuyển (2026-08-19)
+
+| Cũ | Mới | Ghi chú |
+|---|---|---|
+| `prompts/` (Portal · Lumina) | `testcases/` | automation **ở lại** trong `testcases/*/scripts/` — tách ra sẽ gãy đường dẫn tương đối bên trong chính prompt |
+| `qa/` (Lumina) | `automation/` | |
+| `qa/` + `lib/` (MTTQ) | `automation/qa/` + `automation/lib/` | |
+| `phanquyen/script/` · `phanquyen/tai-khoan/` | `automation/phanquyen/` · `automation/tai-khoan/` | |
+| `results/` (Portal · Lumina) | `reports/` | |
+| `<mảng>/ket-qua/` (MTTQ) | `reports/<mảng>/` | |
+| `<mảng>/tai-lieu/` · `<mảng>/README.md` | `docs/<mảng>/` · `docs/<mảng>-README.md` | |
+| `results/BUG-LIST.md` | `defects/BUG-LIST.md` | `bug-routing.yml` trỏ theo |
+| `MTTQ/«Báo cáo MTTQ»/` | `docs/bao-cao-mttq-nguon/` | tên cũ có **dấu cách + dấu tiếng Việt**, làm vỡ mọi lệnh shell không quote |
+| `perf/` · `verify/` (Portal) | giữ nguyên | không thuộc tầng nào trong 5 tầng |
 
 ---
 

@@ -20,7 +20,7 @@ routes:
     adoProject: Portal
     adoTeam: Portal Team
     workItemType: Issue
-    bugListFile: projects/Portal/results/BUG-LIST.md
+    bugListFile: projects/Portal/defects/BUG-LIST.md
     aliases:
       - etp-langson
       - etp
@@ -30,7 +30,7 @@ routes:
     adoProject: Lumina
     adoTeam: Lumina Team
     workItemType: Issue
-    bugListFile: projects/Lumina/results/BUG-LIST.md
+    bugListFile: projects/Lumina/defects/BUG-LIST.md
     aliases:
       - lumina
 
@@ -39,7 +39,7 @@ routes:
     adoProject: Portal
     adoTeam: Portal Team
     workItemType: Issue
-    bugListFile: projects/MTTQ/phanquyen/ket-qua/BUG-LIST.md
+    bugListFile: projects/MTTQ/defects/BUG-LIST-phanquyen.md
     aliases:
       - mttq
       - mttq-caobang

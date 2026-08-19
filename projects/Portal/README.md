@@ -21,19 +21,37 @@ Mỗi cấp học có bộ chức năng khác nhau. Với **Mầm non (MN)** có
 | Ngân hàng đề thi & câu hỏi | **không có menu + link etest phải bị chặn** | có, phải mở được |
 
 Vì vậy **hai prompt khác nhau**, không dùng lẫn:
-- `prompts/etp-mamnon-smoke/` — cho MN, chạy check **phủ định**
-- `prompts/etp-smoke/` — cho các cấp còn lại, hai module trên nằm trong baseline **bắt buộc có**
+- `testcases/etp-mamnon-smoke/` — cho MN, chạy check **phủ định**
+- `testcases/etp-smoke/` — cho các cấp còn lại, hai module trên nằm trong baseline **bắt buộc có**
 
 > Rule cũ `adminMenuMustNotContain: "Tạo thời khóa biểu"` so khớp **nguyên chuỗi** — menu thật là
 > nhóm cha "Thời khóa biểu" + 9 mục con, không có mục nào tên "Tạo thời khóa biểu", nên nó **luôn
 > PASS oan**. Rule hiện hành so khớp **chứa** và còn thử truy cập link.
 
+## Bố cục — vì sao Portal không có `automation/`
+
+Năm tầng chuẩn của v1.1 là `docs/ testcases/ automation/ reports/ defects/`. Portal **cố ý không có
+`automation/` riêng**: mỗi bộ test ở `testcases/<tên>/` gồm *cả* file prompt `.md` (định nghĩa case)
+*lẫn* `scripts/` (automation của chính bộ đó), và chúng tham chiếu nhau bằng đường dẫn tương đối.
+Tách `scripts/` ra một cây riêng sẽ làm gãy các tham chiếu đó mà không đổi lại được gì.
+
+```
+testcases/etp-mamnon-smoke/    PROMPT-*.md · selectors.*.json · scripts/
+testcases/etp-smoke/           …
+testcases/chuyen-muc-thcs/     …
+```
+
+`perf/` (bộ load test k6) và `verify/` (đối chiếu claim) nằm **ngoài 5 tầng** vì chúng không thuộc
+tầng nào — ngoại lệ được v1.1 §VI cho phép, không phải sót.
+
+---
+
 ## Phạm vi test
 
 | Mảng | Nơi để |
 |---|---|
-| Smoke đa tenant | `prompts/etp-mamnon-smoke/` · `prompts/etp-smoke/` |
-| Kết quả theo cấp | `results/mn/` `results/th/` `results/thcs/` `results/thpt-ththcs/` `results/so-gdtx-dtnt/` |
+| Smoke đa tenant | `testcases/etp-mamnon-smoke/` · `testcases/etp-smoke/` |
+| Kết quả theo cấp | `reports/mn/` `reports/th/` `reports/thcs/` `reports/thpt-ththcs/` `reports/so-gdtx-dtnt/` |
 | Load test k6 | `perf/PROMPT-load-test.md` — chưng cất từ đợt 633 tenant production |
 | Verify claim | `verify/` |
 
@@ -44,11 +62,11 @@ Vì vậy **hai prompt khác nhau**, không dùng lẫn:
 | `decisions.md` | nghiệp vụ đã chốt — **đọc trước khi làm** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm |
 | `pending/` | câu hỏi chưa ai chốt |
-| `results/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
+| `reports/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
 
 ## Defect — nguồn sự thật (`H-04`)
 
-**`results/BUG-LIST.md` là sổ gốc.** ADO project `Portal`, team `Portal Team`.
+**`reports/BUG-LIST.md` là sổ gốc.** ADO project `Portal`, team `Portal Team`.
 
 ## Fixture giữ lâu (`D-01`)
 
