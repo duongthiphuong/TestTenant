@@ -55,6 +55,17 @@ routes:
       - hop-khong-giay
       - ecabinet
 
+  # FILL_ME là CỐ Ý — chưa chốt bug DiGo log vào board nào (pending/ Q-DIGO-06).
+  DiGo:
+    repoRoot: projects/DiGo
+    adoProject: FILL_ME
+    adoTeam:
+    workItemType: Issue
+    bugListFile: projects/DiGo/defects/BUG-LIST.md
+    aliases:
+      - digo
+      - digital-gov
+
   # FILL_ME là CỐ Ý — chưa chốt bug MyMeeting log vào board nào (pending/ Q-MYM-20).
   # Để nguyên cho tới khi PM trả lời: log-bug sẽ dừng lại hỏi thay vì log nhầm sang eCabinet.
   MyMeeting:
