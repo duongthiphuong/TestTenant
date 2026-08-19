@@ -49,6 +49,13 @@ const CHUOI_MAU = [
   { re: /^(error|something went wrong)\b/i, ten: 'thông báo lỗi (tiếng Anh)' },
 ];
 
+/**
+ * GIỚI HẠN ĐÃ BIẾT: các mẫu trên khớp tiếng Việt **có dấu**. Chuỗi không dấu ("Dang tim kiem")
+ * lọt qua phép kiểm này. Chấp nhận có chủ đích, vì hai lý do: sản phẩm luôn render có dấu, và mẫu
+ * không dấu dễ đụng từ thật ("dang" là một từ hợp lệ) — thêm vào sẽ đổi lấy báo động giả. Trường
+ * hợp đó vẫn còn hai lưới sau đỡ: kiểm độ dài và kiểm trùng liền kề.
+ */
+
 /** Chuỗi này có phải trạng thái trung gian không? Trả về tên dạng đã khớp, hoặc null. */
 function laChuoiMau(s) {
   const t = String(s == null ? '' : s).trim();

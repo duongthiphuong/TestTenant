@@ -16,6 +16,9 @@ const path = require('path');
 const { chromium } = require('playwright-core');
 const { scoreDoc } = require('./verify');
 const { captureChunksPanel, fetchAllChunks } = require('./ocr-ui-capture');
+// Toàn vẹn phép đo dùng chung — `E-01b` và `E-02`. Đặt ở `shared/` chứ không copy vào từng dự án (`D-03`).
+const { kiemVeSinh } = require('../../../../shared/qa-integrity/ve-sinh');
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');
@@ -352,6 +355,22 @@ async function main() {
     kept: [],
   };
 
+  /**
+   * `E-02` — dấu vân tay môi trường, in ra TRƯỚC khi tốn thời gian chạy.
+   * Lumina có nhiều hệ cùng sống, khác dữ liệu và khác cả sơ đồ route. Chạy nhầm hệ không làm
+   * script chết — nó cho ra một báo cáo hợp lý và sai.
+   */
+  report.vanTay = dauVanTay({ baseUrl: BASE, taiKhoan: account.user.email, runId });
+  console.log('[Casey] ' + dongLog(report.vanTay));
+  xacNhanDungHe(BASE, process.env.LUMINA_TARGET_DU_KIEN);
+
+  /**
+   * `E-01b` — gom text bóc tách của TỪNG file theo đúng thứ tự chạy, để kiểm vệ sinh trước khi
+   * chốt báo cáo. Với OCR, phép kiểm "trùng liền kề" đặc biệt có ý nghĩa: hai file liên tiếp bóc
+   * ra text giống hệt nhau nghĩa là đang đọc lại chunk của file trước, không phải hai file giống nhau.
+   */
+  const mauVeSinh = [];
+
   try {
     await login(page, account.user.email, account.user.password);
     const token = await page.evaluate(
@@ -427,6 +446,9 @@ async function main() {
         let status = 'BLOCKED';
         let actual = '';
         let metrics = null;
+        // Text bóc tách được, hoisted ra scope này để `E-01b` gom mẫu ở cuối vòng lặp.
+        // `hyp` bên dưới nằm trong block con, tới chỗ push thì đã ra khỏi tầm nhìn.
+        let textBocTach = '';
         const evidence = [];
         const steps = [
           { step: 'Dataset/trợ lý theo nhóm', result: 'PASS', note: `${names.dataset} / ${names.assistant}` },
@@ -498,6 +520,7 @@ async function main() {
           const apiText = chunks.ok ? stripHtml(chunks.text) : '';
           const uiText = cap ? stripHtml(cap.uiText || '') : '';
           const hyp = uiText.length > apiText.length ? uiText : apiText;
+          textBocTach = hyp;
           steps.push({
             step: 'Lấy chunk (API phân trang + UI sau scroll)',
             result: hyp.trim() ? 'PASS' : 'FAIL',
@@ -552,6 +575,7 @@ async function main() {
         };
         const outFile = path.join(RESULT_DIR, `${result.idCase}-${stamp()}.json`);
         fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
+        mauVeSinh.push({ id: f.id, text: textBocTach });
         groupReport.files.push({
           id: f.id,
           status,
@@ -574,7 +598,45 @@ async function main() {
   } finally {
     await browser.close().catch(() => {});
     report.finishedAt = new Date().toISOString();
-    const lines = [
+
+    /**
+     * `E-01b` — kiểm vệ sinh trên text bóc tách, TRƯỚC khi chốt báo cáo.
+     * Không sạch thì đánh dấu `INVALIDATED`: báo cáo vẫn ghi để làm bằng chứng cho lỗi dụng cụ,
+     * nhưng cảnh báo nằm ở ĐẦU file và mọi số CER bên dưới không được đem đi trích.
+     */
+    const veSinh = kiemVeSinh(mauVeSinh);
+    report.veSinh = { sach: veSinh.sach, soCanhBao: veSinh.soCanhBao, canhBao: veSinh.canhBao };
+    console.log('[Casey] ' + veSinh.tomTat());
+    if (!veSinh.sach) {
+      report.invalidated =
+        `INVALIDATED: phép đo không đáng tin — ${veSinh.soCanhBao}/${mauVeSinh.length} mẫu có dấu hiệu lỗi dụng cụ. ` +
+        'Số CER/WER bên dưới KHÔNG được trích. Sửa dụng cụ đo rồi chạy lại.';
+      console.log('[Casey] ⛔ ' + report.invalidated);
+      for (const c of veSinh.canhBao.slice(0, 12)) {
+        console.log(`      ${c.loai} · ${c.id} · ${c.chiTiet}`);
+      }
+    }
+
+    const lines = [];
+    if (report.invalidated) {
+      lines.push(
+        '> # ⛔ KẾT QUẢ KHÔNG DÙNG ĐƯỢC — ĐỪNG TRÍCH SỐ TỪ FILE NÀY',
+        '>',
+        '> ' + report.invalidated,
+        '>',
+        '> Đây là lỗi **công cụ đo**, không phải kết luận về chất lượng OCR.',
+        ''
+      );
+    }
+    if (report.vanTay) lines.push(khoiMarkdown(report.vanTay));
+    if (report.veSinh && !report.veSinh.sach) {
+      lines.push('## Vệ sinh dữ liệu (`E-01b`)', '', '| File | Dấu hiệu | Chi tiết |', '|---|---|---|');
+      for (const c of report.veSinh.canhBao.slice(0, 40)) {
+        lines.push(`| \`${c.id}\` | \`${c.loai}\` | ${c.chiTiet} |`);
+      }
+      lines.push('');
+    }
+    lines.push(
       `# Báo cáo OCR theo nhóm (KEEP)`,
       `- Run: ${runId}`,
       `- Mode: 1 nhóm = 1 dataset KEEP + 1 trợ lý auto — **không xóa**`,
@@ -585,8 +647,8 @@ async function main() {
         (k) => `- Dataset \`${k.dataset}\` (\`${k.datasetId}\`) · Trợ lý \`${k.assistant}\` (\`${k.assistantId || 'n/a'}\`)`
       ),
       '',
-      '## Chi tiết',
-    ];
+      '## Chi tiết'
+    );
     for (const g of report.groups) {
       lines.push(`### ${g.label} (\`${g.slug}\`)`);
       lines.push(`- Dataset: \`${g.datasetName}\` · Assistant: \`${g.assistantName}\``);

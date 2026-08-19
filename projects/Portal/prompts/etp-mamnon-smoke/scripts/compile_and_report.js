@@ -15,6 +15,12 @@
 
 const fs = require('fs');
 const path = require('path');
+// `E-02` — dấu vân tay môi trường dùng chung, đặt ở `shared/` chứ không copy (`D-03`).
+//
+// KHÔNG áp `E-01b` ở đây: script này chỉ TỔNG HỢP file JSON do `mamnon_admin_batch.js` sinh ra,
+// nó không đọc gì từ sản phẩm. Assertion vệ sinh phải đặt ở chỗ dữ liệu được ĐỌC VỀ, không đặt ở
+// chỗ dữ liệu được gộp lại — đặt sai chỗ thì nó kiểm được đúng cái mình vừa tự viết ra.
+const { dauVanTay, khoiMarkdown } = require('../../../../../shared/qa-integrity/dau-van-tay');
 
 // ====================== CONFIG — sửa mỗi lần chạy batch mới ======================
 const RESULT_DIR = path.join(__dirname, '..', '..', '..', 'results', 'mn');
@@ -74,6 +80,9 @@ function main() {
   const now = new Date();
   const summary = { total: 0, done: 0, passAll: 0, fail: 0, skipped: 0, failList: [], passList: [], skippedList: [] };
 
+  // E-01b — gom canh bao loi DUNG CU (khong phai loi san pham). Xem giai thich trong vong lap.
+  const canhBaoDungCu = [];
+
   for (const t of TENANTS) {
     const baseUrl = t.url.endsWith('/') ? t.url : t.url + '/';
     const host = hostOf(baseUrl);
@@ -110,6 +119,24 @@ function main() {
     if (themeMatch === false) failedSteps.push('05_theme_check');
 
     const adminMenuItems = (adminSteps['06_crawl_admin_menu'] && adminSteps['06_crawl_admin_menu'].adminMenuItems) || [];
+
+    /**
+     * `E-01b` — bản dành riêng cho hình dạng dữ liệu Portal.
+     *
+     * Ba phép kiểm chung (trùng liền kề · chuỗi mẫu · ngắn bất thường) không áp được ở đây: các
+     * tenant CÙNG THEME có menu giống hệt nhau một cách hoàn toàn hợp lệ, nên "trùng liền kề" sẽ
+     * báo động giả trên gần như toàn bộ batch.
+     *
+     * Nhưng có một dấu hiệu lỗi dụng cụ đặc thù và rất đáng bắt: **đăng nhập PASS mà crawl menu
+     * đọc về 0 mục**. Đó không phải "tenant này không có menu" — đăng nhập được thì phải có menu.
+     * Nó nghĩa là bước crawl đọc trượt (trang chưa dựng xong, selector đổi, đọc nhầm frame). Nếu
+     * để lọt, mọi rule phủ định của Step 07/08 sẽ **PASS oan hàng loạt**: không đọc được mục cấm
+     * nào thì đương nhiên "không thấy mục cấm nào".
+     */
+    const loginOk = adminSteps['01_login'] && adminSteps['01_login'].status === 'PASS';
+    if (loginOk && adminSteps['06_crawl_admin_menu'] && adminMenuItems.length === 0) {
+      canhBaoDungCu.push({ host, chiTiet: 'login PASS nhưng crawl menu admin đọc về 0 mục' });
+    }
     // Step 07 (theme MN KHÔNG có "Thời khóa biểu": không trên menu + link admin không truy cập
     // được) giờ do mamnon_admin_batch.js tính, vì phần link cần browser. Ưu tiên dùng kết quả đó.
     // Fallback (chỉ khi thiếu): so khớp CHỨA "thời khóa biểu" trên adminMenuItems của step 06 —
@@ -175,6 +202,25 @@ function main() {
   const allFail = [...byHostDedup.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
   let md = `# Batch report — Smoke test ETP Mầm non\n\n`;
+
+  // `E-04` — cảnh báo lỗi dụng cụ nằm TRÊN mọi con số, không nằm cuối file.
+  if (canhBaoDungCu.length) {
+    md += `> # ⚠ NGHI NGỜ LỖI DỤNG CỤ ĐO — ĐỌC TRƯỚC KHI TRÍCH SỐ\n>\n`;
+    md += `> **${canhBaoDungCu.length} tenant** đăng nhập PASS nhưng crawl menu admin đọc về **0 mục**.\n`;
+    md += `> Đăng nhập được thì phải có menu — 0 mục nghĩa là bước crawl đọc trượt, không phải tenant không có menu.\n>\n`;
+    md += `> Hậu quả nếu bỏ qua: mọi rule **phủ định** của Step 07/08 sẽ **PASS oan** trên các tenant này —\n`;
+    md += `> không đọc được mục cấm nào thì đương nhiên "không thấy mục cấm nào".\n>\n`;
+    for (const c of canhBaoDungCu.slice(0, 25)) md += `> - \`${c.host}\` — ${c.chiTiet}\n`;
+    if (canhBaoDungCu.length > 25) md += `> - … và ${canhBaoDungCu.length - 25} tenant nữa\n`;
+    md += `\n`;
+  }
+
+  // `E-02` — dấu vân tay môi trường ở ĐẦU báo cáo, trước mọi con số.
+  // Portal chạy đa tenant nên `urlThucTe` ghi phạm vi batch, không phải một host đơn lẻ.
+  md += khoiMarkdown(dauVanTay({
+    baseUrl: `${summary.total} tenant · nguồn targets: docs/tenants/*.xlsx`,
+    ghiChu: 'Batch đa tenant — URL từng tenant nằm trong mục chi tiết bên dưới',
+  }));
   md += `- Bắt đầu: ${BATCH_STARTED_AT}\n`;
   md += `- Cập nhật lần cuối: ${now.toISOString()}\n`;
   md += `- Tổng số tenant trong batch: ${summary.total}\n`;

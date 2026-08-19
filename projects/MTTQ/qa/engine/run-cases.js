@@ -20,6 +20,20 @@
 const fs = require('fs');
 const path = require('path');
 const { Client, isDenied, BASE } = require('../../lib/client');
+// `E-02` — dấu vân tay môi trường dùng chung, đặt ở `shared/` chứ không copy (`D-03`).
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
+
+/**
+ * Dấu vân tay dựng MỘT LẦN lúc nạp module, dùng lại cho mọi báo cáo nhóm — để ba file RESULT.md
+ * của ba nhóm mang cùng một dấu, không phải ba thời điểm khác nhau của cùng một lượt chạy.
+ *
+ * KHÔNG áp `E-01b` ở runner này, và đây là quyết định có chủ đích. Assertion vệ sinh kiểm dữ liệu
+ * ĐỌC VỀ TỪ SẢN PHẨM; ở đây trường `thucTe` phần lớn là chuỗi do chính case soạn ra
+ * ("không thấy nút Xóa", "bị chặn đúng"). Nhiều case cùng nhóm sinh ra `thucTe` giống hệt nhau một
+ * cách hợp lệ, nên phép kiểm "trùng liền kề" sẽ báo động giả liên tục — và một phép kiểm báo động
+ * giả đều đặn thì sẽ bị tắt, mất luôn tác dụng ở nơi nó thật sự cần.
+ */
+const VAN_TAY = dauVanTay({ baseUrl: BASE });
 const { docTrangThaiHoSo } = require('./lib/dom');
 const { val, bienBatBuoc } = require('../../lib/cli');
 const CASES = require('./cases');
@@ -94,6 +108,8 @@ const duongDanBaoCao = (thuMuc) => path.join(__dirname, '..', '..', thuMuc, 'ket
   }
 
   const chay = CASES.filter((c) => (!ONLY || ONLY.includes(c.id)) && (!PREFIX || c.id.startsWith(PREFIX)));
+  console.log(dongLog(VAN_TAY));
+  xacNhanDungHe(BASE, process.env.MTTQ_TARGET_DU_KIEN);
   console.log(`Môi trường: ${BASE}`);
   if (ONLY || PREFIX) {
     // Chạy lẻ chỉ để soi nhanh lúc đang sửa. Nó KHÔNG phải một lượt verify:
@@ -158,6 +174,8 @@ function render(kq, ctx, nhom) {
   const dem = (s) => kq.filter((x) => x.status === s).length;
   const L = [];
   L.push(`# Kết quả chạy case — ${nhom.ten}`, '');
+  // `E-02` — dấu vân tay môi trường ở ĐẦU báo cáo, trước mọi con số.
+  L.push(khoiMarkdown(VAN_TAY));
   L.push(`Ngày: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} · Môi trường: \`${BASE}\``);
   L.push(`Nguồn case: \`../testcase/testcase.md\` · Chạy bởi: \`MTTQ/qa/engine/run-cases.js\` (chỉ đọc)`, '');
   L.push('', `> File này **chỉ chứa nhóm này**, do runner sinh và **ghi đè mỗi lượt chạy**. Các nhóm khác`,

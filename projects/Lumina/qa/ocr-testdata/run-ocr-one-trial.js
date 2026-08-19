@@ -12,6 +12,9 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
 const { scoreDoc } = require('./verify');
+// Toàn vẹn phép đo dùng chung — E-01b và E-02. Đặt ở shared/ chứ không copy (D-03).
+const { laChuoiMau } = require('../../../../shared/qa-integrity/ve-sinh');
+const { dauVanTay, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');
@@ -248,6 +251,12 @@ ${metrics.cells ? `<div class="card" style="margin-bottom:16px"><span class="lab
   const caseId = `OCR-TRIAL-${id}`;
   const dsName = `QA-AUTOTEST-OCR-${id}-${runId}`;
   const acc = parseAccount(path.join(ROOT, 'account.md'));
+
+  // `E-02` — dấu vân tay môi trường + chặn chạy nhầm hệ, TRƯỚC khi dựng browser.
+  const vanTay = dauVanTay({ baseUrl: BASE, taiKhoan: acc.user.email, runId });
+  console.log('[Casey] ' + dongLog(vanTay));
+  xacNhanDungHe(BASE, process.env.LUMINA_TARGET_DU_KIEN);
+
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1400, height: 900 } });
   const page = await ctx.newPage();
@@ -314,6 +323,26 @@ ${metrics.cells ? `<div class="card" style="margin-bottom:16px"><span class="lab
     });
     if (!chunks.ok) throw new Error('Không lấy được chunk text');
 
+    /**
+     * `E-01b` — phiên bản một mẫu.
+     *
+     * Runner này chỉ chạy MỘT tài liệu nên hai phép kiểm cần nhiều mẫu (trùng liền kề, ngắn bất
+     * thường so với trung vị) không áp được — phép kiểm còn lại vẫn áp được và vẫn là phép kiểm
+     * quan trọng nhất: text bóc tách có phải trạng thái trung gian trá hình không.
+     *
+     * Chấm CER trên một chuỗi placeholder cho ra một con số CER hoàn toàn hợp lệ về mặt số học và
+     * hoàn toàn vô nghĩa về mặt nội dung — đúng dạng hỏng mà `E-04` gọi là `INVALIDATED`.
+     */
+    const dangChuoiMau = laChuoiMau(chunks.text);
+    if (dangChuoiMau) {
+      result.invalidated =
+        `INVALIDATED: text bóc tách là "${dangChuoiMau}", không phải nội dung tài liệu. ` +
+        'Không chấm CER/WER trên chuỗi này.';
+      result.status = 'INVALIDATED';
+      console.log('[Casey] ⛔ ' + result.invalidated);
+      throw new Error(result.invalidated);
+    }
+
     const meta = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
     const metrics = scoreDoc(meta, chunks.text);
     const matchPct = Math.max(0, (1 - metrics.cer) * 100).toFixed(2);
@@ -370,6 +399,7 @@ ${metrics.cells ? `<div class="card" style="margin-bottom:16px"><span class="lab
     }
     await browser.close().catch(() => {});
     result.finishedAt = new Date().toISOString();
+    result.vanTay = vanTay;
     const outFile = path.join(RESULT_DIR, `${caseId}-${runId}.json`);
     fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
     console.log('[Casey] Result', outFile);

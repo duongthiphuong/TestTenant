@@ -740,6 +740,33 @@ nào **đã có răng**, luật nào mới nằm trên giấy.
 | `H-04` nguồn sự thật | `log-bug` Phase 5 · `verify-bug` Phase 5 · README 3 dự án | **đã chốt** |
 | `X-01` | `bug-routing.yml` · ID case xuyên suốt | một phần |
 
-**Còn nợ — `E-01`/`E-02` mới nối vào runner A/B của Lumina.** Bốn runner còn lại (`run-ocr-*` của
-Lumina, engine MTTQ, batch Portal) chưa gọi `shared/qa-integrity/`. Đó là việc tiếp theo, và cho tới
-khi xong thì kết quả từ chúng chưa được bảo vệ bởi `E-01`/`E-02`.
+### `E-01`/`E-02` đã nối vào những runner nào
+
+Cập nhật 2026-08-19 — đã phủ hết 5 runner. Nhưng **mức phủ khác nhau theo hình dạng dữ liệu**, và
+chỗ nào không áp được thì ghi rõ lý do ngay trong code chứ không lặng lẽ bỏ qua:
+
+| Runner | `E-02` vân tay + chặn sai hệ | `E-01b` vệ sinh | Ghi chú |
+|---|---|---|---|
+| `run-ab-consistency.js` | ✅ | ✅ đủ 3 phép kiểm | không sạch → **không gọi `tongHop`** |
+| `run-ocr-batch-compare.js` | ✅ | ✅ đủ 3 phép kiểm | kiểm trên text bóc tách từng file |
+| `run-ocr-one-trial.js` | ✅ | ✅ **một mẫu** | chỉ chạy 1 tài liệu → chỉ kiểm được chuỗi mẫu |
+| `run-ocr-image-cases.js` | ✅ | ❌ **có chủ đích** | chấm định tính, `actual` do script soạn |
+| MTTQ `run-cases.js` | ✅ | ❌ **có chủ đích** | `thucTe` do case soạn, không đọc từ sản phẩm |
+| Portal `compile_and_report.js` | ✅ | ✅ **bản riêng** | xem dưới |
+
+**Vì sao có chỗ cố ý không áp `E-01b`.** Assertion vệ sinh kiểm **dữ liệu đọc về từ sản phẩm**. Ở
+`run-ocr-image-cases.js` và MTTQ engine, trường được ghi lại là chuỗi do **chính script soạn ra** —
+nhiều case sinh ra chuỗi giống hệt nhau một cách hợp lệ, nên "trùng liền kề" sẽ báo động giả liên
+tục. Một phép kiểm báo động giả đều đặn thì sẽ bị người ta tắt, và lúc đó ta mất luôn nó ở nơi nó
+thật sự cần. Áp sai chỗ tệ hơn không áp.
+
+**Portal có bản `E-01b` riêng.** Ba phép kiểm chung không dùng được (tenant cùng theme có menu giống
+hệt nhau một cách hợp lệ). Thay bằng một dấu hiệu đặc thù và đắt giá hơn: **đăng nhập PASS mà crawl
+menu admin đọc về 0 mục**. Đăng nhập được thì phải có menu — 0 mục nghĩa là bước crawl đọc trượt.
+Nếu để lọt, mọi rule **phủ định** của Step 07/08 sẽ **PASS oan hàng loạt**: không đọc được mục cấm
+nào thì đương nhiên "không thấy mục cấm nào". Cảnh báo in ở **đầu** batch report.
+
+> Bài học rút ra khi triển khai: `E-01b` không phải một hàm gọi ở mọi nơi. Nó là một **câu hỏi** —
+> *"dữ liệu tôi vừa đọc về có phải thứ tôi tưởng không?"* — và mỗi loại dữ liệu trả lời câu hỏi đó
+> bằng một phép kiểm khác nhau. Ép một khuôn duy nhất lên cả 5 runner thì được 2 runner có phép
+> kiểm thật và 3 runner có phép kiểm phiền nhiễu.

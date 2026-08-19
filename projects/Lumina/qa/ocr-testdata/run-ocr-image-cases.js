@@ -12,6 +12,8 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
+// `E-02` — dấu vân tay môi trường, dùng chung ở `shared/` (`D-03`).
+const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/qa-integrity/dau-van-tay');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'out');
@@ -363,6 +365,27 @@ async function main() {
     envGate: {},
   };
 
+  /**
+   * `E-02` — dấu vân tay môi trường + chặn chạy nhầm hệ.
+   * Lumina có nhiều hệ cùng sống, khác dữ liệu và khác cả sơ đồ route.
+   */
+  report.vanTay = dauVanTay({ baseUrl: BASE_URL, taiKhoan: account.user.email, runId });
+  console.log('[Casey] ' + dongLog(report.vanTay));
+  xacNhanDungHe(BASE_URL, process.env.LUMINA_TARGET_DU_KIEN);
+
+  /**
+   * KHÔNG áp `E-01b` ở runner này — và đây là quyết định có chủ đích, không phải bỏ sót.
+   *
+   * Assertion vệ sinh kiểm **dữ liệu đọc về từ sản phẩm**. Runner này không lấy text bóc tách; nó
+   * chấm định tính ("đạt trạng thái Sẵn sàng trong ngưỡng, tiến trình có nhúc nhích"), và trường
+   * `actual` là chuỗi do CHÍNH SCRIPT soạn. Đem `actual` đi kiểm vệ sinh thì "trùng liền kề" sẽ
+   * nổ liên tục vì các case cùng nhánh sinh ra câu chữ giống nhau — một phép kiểm báo động giả
+   * đều đặn sẽ bị người ta tắt đi, và lúc đó ta mất luôn cả phép kiểm ở nơi nó thật sự cần.
+   *
+   * Muốn `E-01b` có nghĩa ở đây thì phải bổ sung bước lấy extracted text (xem ghi chú CER/WER
+   * trong chính file này) — khi có bước đó thì gom mẫu và gọi `kiemVeSinh` như `run-ocr-batch-compare.js`.
+   */
+
   let token = null;
   let api = null;
   let datasetId = null;
@@ -591,6 +614,7 @@ async function main() {
     report.finishedAt = new Date().toISOString();
     const reportPath = path.join(RESULT_DIR, `BATCH-REPORT-OCR-IMG-${runId}.md`);
     const lines = [
+      ...(report.vanTay ? [khoiMarkdown(report.vanTay)] : []),
       `# Báo cáo kiểm thử — Lumina OCR ảnh (cào ảnh)`,
       `- Run ID: ${runId}`,
       `- Bắt đầu: ${report.startedAt} | Kết thúc: ${report.finishedAt}`,
