@@ -15,3 +15,6 @@ skill — không cần đọc tay trừ khi người dùng hỏi về nội dung
 Cursor dùng cùng bộ quy trình này thông qua `.cursor/commands/*.md` (file mỏng trỏ ngược về
 `.claude/skills/`). **Sửa quy trình thì sửa ở `.claude/skills/`, không sửa ở `.cursor/`** — bên
 Cursor chỉ là con trỏ, không chứa nội dung.
+
+Cấu hình MCP server cũng theo nguyên tắc đó: nguồn gốc là `.mcp.json`, còn `.cursor/mcp.json`
+và `.vscode/mcp.json` được **sinh ra** bằng `node scripts/sync-mcp.mjs` — đừng sửa tay hai file sau.

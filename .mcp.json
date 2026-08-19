@@ -23,7 +23,7 @@
     },
     "postman": {
       "type": "http",
-      "url": "https://mcp.postman.com/mcp"
+      "url": "https://mcp.postman.com/minimal"
     }
   }
 }
