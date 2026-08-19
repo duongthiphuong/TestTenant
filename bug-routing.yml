@@ -44,4 +44,15 @@ routes:
       - mttq
       - mttq-caobang
 
+  HKG:
+    repoRoot: projects/HKG
+    adoProject: eCabinet
+    adoTeam: eCabinet Team
+    workItemType: Issue
+    bugListFile: projects/HKG/defects/BUG-LIST.md
+    aliases:
+      - hkg
+      - hop-khong-giay
+      - ecabinet
+
 fallback: PROJECT_UNKNOWN
