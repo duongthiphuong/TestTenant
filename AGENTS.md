@@ -308,6 +308,8 @@ spec ──► gen-tc-manual (gen + Jordan review trong 1 lượt)
 - Sửa test case theo feedback của agent review **trước khi** người dùng duyệt — `H-01`
 - Tự tạo bug ticket khi QA chưa xác nhận — `H-02`
 - Bịa quy định pháp luật, bịa **dữ liệu nghiệp vụ**, bịa **ngưỡng**, bịa kết luận khi spec chưa rõ — `K-01`
+- Sửa tay `.cursor/mcp.json` hoặc `.vscode/mcp.json` — hai file này **sinh ra** từ `.mcp.json`.
+  Sửa `.mcp.json` rồi chạy `node scripts/sync-mcp.mjs` (xem README §MCP server)
 
 ---
 

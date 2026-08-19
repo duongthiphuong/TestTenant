@@ -1,0 +1,29 @@
+// File này được SINH RA từ .mcp.json — đừng sửa tay.
+// Sửa .mcp.json rồi chạy: node scripts/sync-mcp.mjs
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+    "azure-devops-log-bug": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        ".claude/skills/log-bug/mcp/ado-bridge.mjs"
+      ]
+    },
+    "figma": {
+      "type": "http",
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "postman": {
+      "type": "http",
+      "url": "https://mcp.postman.com/minimal"
+    }
+  }
+}

@@ -2,11 +2,22 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
     },
     "azure-devops-log-bug": {
       "command": "node",
-      "args": [".claude/skills/log-bug/mcp/ado-bridge.mjs"]
+      "args": [
+        ".claude/skills/log-bug/mcp/ado-bridge.mjs"
+      ]
+    },
+    "figma": {
+      "url": "https://mcp.figma.com/mcp"
+    },
+    "postman": {
+      "url": "https://mcp.postman.com/minimal"
     }
   }
 }

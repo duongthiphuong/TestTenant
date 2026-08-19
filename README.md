@@ -295,6 +295,61 @@ Chỉ đụng vào `.cursor/commands/` khi **thêm skill mới** (tạo file m�
 
 ---
 
+## MCP server — cấu hình dùng chung
+
+Bốn server dùng chung cho cả kho. **Nguồn gốc là `.mcp.json`** — file duy nhất được sửa tay.
+
+| Server | Loại | Dùng để | Đăng nhập |
+|---|---|---|---|
+| `playwright` | cục bộ (npx) | lái browser thật khi chạy `/run-tc` tầng 2–3 | không cần |
+| `azure-devops-log-bug` | cục bộ (node) | tạo Bug trên ADO ở skill `/log-bug` | `AZURE_DEVOPS_PAT` trong `.env` |
+| `figma` | từ xa (HTTP) | đọc design để đối chiếu UI với spec | OAuth — mỗi người tự cấp một lần |
+| `postman` | từ xa (HTTP) | đọc collection/environment để dựng case API | OAuth — mỗi người tự cấp một lần |
+
+### Vì sao có ba file cấu hình
+
+Mỗi công cụ AI đọc **một đường dẫn và một schema riêng** — không có file dùng chung cho tất cả.
+Kho này giải quyết bằng một nguồn gốc rồi sinh ra phần còn lại:
+
+```
+.mcp.json  ← SỬA Ở ĐÂY (Claude Code đọc trực tiếp)
+   │
+   │  node scripts/sync-mcp.mjs
+   │
+   ├─► .cursor/mcp.json    Cursor           (khoá `mcpServers`)
+   └─► .vscode/mcp.json    VS Code/Copilot  (khoá `servers`, bắt buộc có `type`)
+```
+
+Thêm hoặc sửa server: sửa `.mcp.json` → chạy `node scripts/sync-mcp.mjs` → commit cả ba file.
+`node scripts/sync-mcp.mjs --check` kiểm tra lệch mà không ghi (exit 1 nếu lệch) — hợp để cắm
+vào pre-commit sau này.
+
+> Vì sao phải sinh tự động: `figma` từng được thêm vào `.mcp.json` (commit `42e8507`) nhưng không
+> ai mirror sang `.cursor/mcp.json` — bên Cursor thiếu server suốt từ đó mà không ai biết.
+
+### Người mới clone kho về cần làm gì
+
+1. **Không phải khai báo lại server nào** — ba file cấu hình đã nằm trong repo, và
+   `.claude/settings.json` bật sẵn `enableAllProjectMcpServers` nên Claude Code không hỏi duyệt.
+2. **Cấp quyền OAuth cho `figma` và `postman`** — mỗi người một lần, bằng tài khoản của mình:
+   gõ `/mcp` trong Claude Code → chọn server → `Authenticate`. Cursor có nút tương đương ở
+   Settings → MCP.
+3. Kiểm tra: `claude mcp list` — phải đủ 4 server `✔ Connected`.
+
+**Token OAuth không nằm trong repo và sẽ không bao giờ nằm trong repo** (`D-04`). Cấu hình dùng
+chung được, quyền truy cập thì mỗi người tự đứng tên — đó cũng là điều mình muốn: log bên Figma và
+Postman truy ra đúng người, không phải một tài khoản dùng chung vô danh.
+
+### Hai chỗ dễ sai
+
+- **Đừng khai `playwright` ở user scope** (`claude mcp add playwright -s user …`) với endpoint khác
+  bản trong `.mcp.json`. Hai scope khác endpoint thì Claude Code cảnh báo xung đột và token OAuth
+  không dùng chung được. Đã gỡ bản user scope ngày 2026-08-19 vì lý do này; bản trong repo là bản đúng.
+- **`postman` đang trỏ `/minimal`** — bộ tool gọn, đỡ ngốn context. Cần toàn bộ API của Postman thì
+  đổi sang `https://mcp.postman.com/mcp` trong `.mcp.json` rồi chạy lại script.
+
+---
+
 ## Cấu trúc thư mục
 
 Gốc kho chỉ chứa thứ **dùng chung**. Mọi thứ còn lại nằm trong thư mục của dự án sở hữu nó.
