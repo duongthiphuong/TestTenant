@@ -29,3 +29,12 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Kết luận:** `Gửi → chọn Đơn vị nhận → click ngoài dropdown → Gửi → **Đồng ý**`.
   Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bản đầy đủ. Thấy nút liên quan
   luồng (Xem phụ lục, Danh sách đơn vị đã gửi, multi-select) thì phải thao tác hoặc ghi nhận.
+
+### D-05 · 15 lỗi trong hai sổ đã được QA log lên ADO
+- **Chốt:** 2026-08-19 · QA tự log
+- **Phạm vi:** `defects/BUG-LIST-phanquyen.md` (12 lỗi) và `defects/BUG-LIST-tongquan.md` (3 lỗi).
+- **Còn thiếu để đúng `H-04`:** mỗi mục trong hai sổ **chưa có link ngược** về work item. `H-04`
+  quy định sổ trong repo là nguồn sự thật và mỗi mục phải kèm link dạng
+  `/_sprints/taskboard/<team>/<sprint>?workitem=<id>`.
+- **Vì sao cần:** không có link thì lần recheck sau không biết lỗi nào ứng với ticket nào, và khi
+  dev báo "đã fix #xxxx" thì phải dò tay. Bổ sung ID khi tiện.

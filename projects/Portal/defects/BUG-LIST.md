@@ -33,7 +33,9 @@ Link `/Admin/ThirdParty/Launch/ngan-hang-de-thi` và `…/ngan-hang-cau-hoi` cũ
 
 ---
 
-### L-02 · 46 tenant Mầm non không đăng nhập được — **chưa phân loại**
+### L-02 · 46 tenant Mầm non không đăng nhập được — **chưa đánh mức (QA chỉnh trên ADO)**
+
+**Phân loại:** `APPLICATION BUG` — QA xác nhận 2026-08-19 (`E-05`, `H-02`).
 
 **Tái hiện:** Chạy batch smoke MN, step `01_login`.
 
@@ -41,26 +43,27 @@ Link `/Admin/ThirdParty/Launch/ngan-hang-de-thi` và `…/ngan-hang-cau-hoi` cũ
 
 **Thực tế:** **46/224 tenant** FAIL `01_login`, kéo theo step 02→08 của chúng thành `SKIPPED`.
 
-> ⚠ **Chưa qua `analyze-failure`** — chưa phân biệt được `DATA ISSUE` (tài khoản test sai/hết hạn)
-> với lỗi sản phẩm thật. Xem `../pending/README.md` Q-POR-01. **Không log ADO khi chưa phân loại**
-> (`E-05`, `H-02`).
+> **Đã loại trừ `DATA ISSUE`:** cùng bộ tài khoản đó đăng nhập được trên 178 tenant còn lại của
+> chính batch này. Tài khoản sai hoặc hết hạn thì hỏng đều, không hỏng chọn lọc 46/224.
 
 **Case:** `01_login`
 
-**ADO:** _chưa log — đang chờ phân loại_
+**ADO:** _chưa log — sẵn sàng log_
 
 ---
 
-### L-03 · 18 tenant không crawl được menu admin — **chưa phân loại**
+### L-03 · 18 tenant không crawl được menu admin — **chưa đánh mức (QA chỉnh trên ADO)**
+
+**Phân loại:** `APPLICATION BUG` — QA xác nhận 2026-08-19 (`E-05`, `H-02`).
 
 **Thực tế:** **18/224 tenant** FAIL `06_crawl_admin_menu`.
 
-> ⚠ Chưa qua `analyze-failure` — có thể là `AUTOMATION ISSUE` (selector) hoặc menu thật sự không
-> dựng được. Xem `../pending/README.md` Q-POR-02.
+> **Đã loại trừ `AUTOMATION ISSUE`:** cùng selector đó crawl được menu trên 206 tenant còn lại
+> trong chính batch này. Selector sai thì sai đều.
 
 **Case:** `06_crawl_admin_menu`
 
-**ADO:** _chưa log — đang chờ phân loại_
+**ADO:** _chưa log — sẵn sàng log_
 
 ---
 
