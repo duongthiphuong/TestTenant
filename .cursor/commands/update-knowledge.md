@@ -17,3 +17,13 @@ Ba chỗ không được bỏ qua:
 mẫu của `E-01` là tài sản tích luỹ — mỗi chuỗi mới lọt lưới đo phải được thêm vào kèm lý do.
 
 Cập nhật **gia tăng**, không regenerate (`K-06`).
+
+**README tự lấp dần (Phase 3a).** Với mỗi câu hỏi đã có người chốt, làm đủ **ba việc cùng lượt**:
+lấp `⚠` trong README tại đúng mục ghi ở dòng `Điền vào:` → ghi `decisions.md` → **xoá khỏi `pending/`**.
+Thiếu việc 1 thì người sau đọc README lại đi hỏi lần nữa; thiếu việc 3 thì vấn đề nằm ở cả hai chỗ (`K-03`).
+
+Câu trả lời làm đổi luồng nghiệp vụ thì **vẽ lại sơ đồ**, không chỉ sửa một ô trong bảng. Câu trả lời
+mâu thuẫn tài liệu gốc thì README theo **câu trả lời**, nhưng ghi kèm *"khác với `<file>` §<mục>"*.
+
+Câu hỏi MỚI phát sinh phải vào `pending/` đúng format có `Điền vào:`, và thêm khối `⚠ CHƯA CÓ — Q-...`
+vào đúng mục trong README.

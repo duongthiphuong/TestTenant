@@ -30,3 +30,18 @@ nào phải giữ giữa các lượt chạy không?"*
 
 Phép thử cuối: đọc lại như người chưa biết gì — trả lời được cả 3 câu (hệ thống phục vụ ai · một hồ
 sơ đi qua những tay nào · tôi được đụng cái gì) thì mới xong.
+
+**Liên kết hai chiều — thứ khiến README tự lấp dần về sau:**
+
+```
+README.md                       pending/README.md
+⚠ CHƯA CÓ — Q-MTTQ-07  ◄─────►  ### Q-MTTQ-07 · ...
+                                 - Điền vào: README §4.1 cột "Sửa được không"
+```
+
+Mọi `⚠` trong README phải mang mã `Q-<XX>-<nn>` có thật trong `pending/`, và mọi câu hỏi trong
+`pending/` phải có dòng `Điền vào:` trỏ tới mục có thật trong README. Thiếu chiều nào cũng hỏng âm
+thầm: README có `⚠` mà không có câu hỏi → không ai đi hỏi; câu hỏi không có `Điền vào` → trả lời rồi
+không ai biết nhét vào đâu, README chết cứng ở bản đầu.
+
+Mã câu hỏi đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.

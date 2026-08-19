@@ -19,7 +19,8 @@ Route: `/tro-chuyen` (chat AI) · `/cong-viec` · `/huong-dan-su-dung`. **Không
 
 | Mảng | Nơi để | Trạng thái |
 |---|---|---|
-| OCR / bóc tách tài liệu | `automation/ocr-testdata/` — 100 văn bản + ground truth chấm CER/WER | đang chạy |
+| OCR / bóc tách tài liệu | `automation/ocr-testdata/` — 100 văn bản + ground truth chấm CER/WER | đang chạy — **ngưỡng chấm PASS/FAIL** ⚠ CHƯA CÓ — Q-LUM-11 · cần hỏi PO/BA |
+| Bóc tách biểu đồ | ⚠ CHƯA CÓ — Q-LUM-12 · cần hỏi Dev/PO — chỉ caption hay cả Vision? | chưa rõ có trong phạm vi |
 | Tái lập A/B (cùng dữ liệu, hai bộ) | `automation/ocr-testdata/run-ab-consistency.js` | đã có kết quả |
 | Full-suite UI | `automation/playwright-tests/` · `testcases/full-suite/` | một phần |
 

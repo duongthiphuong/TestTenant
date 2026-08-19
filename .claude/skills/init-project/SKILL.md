@@ -157,7 +157,32 @@ Thiếu bốn thứ đó thì đấy không phải fixture, là rác.
 Thứ tự các mục là **cố ý**: nghiệp vụ trước, vận hành sau. Tester cần hiểu *đang test cái gì* trước
 khi biết *bắn vào URL nào*.
 
-Chỗ chưa biết ghi `⚠ CHƯA CÓ — cần hỏi <ai>` kèm mã câu hỏi trong `pending/`. **Không xoá dòng đó đi.**
+### Chỗ trống phải NỐI được với câu hỏi — liên kết hai chiều
+
+README này **sẽ tự lấp dần** khi câu hỏi được trả lời. Muốn vậy thì mỗi chỗ trống phải nói rõ nó
+đang chờ câu nào, và mỗi câu hỏi phải nói rõ nó điền vào đâu.
+
+**Trong README** — mọi chỗ chưa biết ghi đúng dạng này, **không xoá dòng đi**:
+
+```
+⚠ CHƯA CÓ — Q-<XX>-<nn> · cần hỏi <PO / BA / Dev / khách>
+```
+
+**Trong `pending/`** — mỗi câu hỏi bắt buộc có dòng `Điền vào`:
+
+```markdown
+### Q-<XX>-<nn> · <câu hỏi>
+- **Phát sinh:** <tài liệu / màn hình nào>
+- **Điền vào:** `README.md` §4.1 — bảng trạng thái, cột "Sửa được không"
+- **Ảnh hưởng:** <bao nhiêu case>
+- **Cần ai trả lời:** <PO / BA / Dev / khách>
+```
+
+Không có dòng `Điền vào` thì khi câu trả lời về, người ta phải đọc lại cả README để tìm chỗ nhét —
+và thường là không tìm, để đó luôn. Đó là lý do README ở nhiều dự án chết cứng ở bản đầu tiên.
+
+> Mã câu hỏi `Q-<XX>-<nn>`: `XX` là tên viết tắt dự án, `nn` đánh số liên tục **không dùng lại** kể
+> cả khi câu cũ đã đóng. Dùng lại số làm hỏng truy vết trong lịch sử git.
 
 ````markdown
 # <Tên dự án>
@@ -312,13 +337,56 @@ curl -s -u ":$AZURE_DEVOPS_PAT" \
 ```
 1. Mục 1–5 (nghiệp vụ) — mỗi mục có NGUỒN, hoặc có mã câu hỏi trong pending/
 2. Không còn placeholder <...> nào chưa thay
-3. Mọi chỗ chưa biết ghi "⚠ CHƯA CÓ — cần hỏi <ai>", không bỏ trống lặng lẽ
-4. Sơ đồ luồng: mỗi nhánh rẽ có đích đến, không mũi tên nào cụt
+3. Sơ đồ luồng: mỗi nhánh rẽ có đích đến, không mũi tên nào cụt
+4. LIÊN KẾT HAI CHIỀU khớp nhau — xem dưới
 5. bug-routing.yml nạp được:
      node -e "const{loadRouting,resolveRoute}=require('./.claude/skills/log-bug/scripts/load-routing');
               console.log(resolveRoute(loadRouting(),'<TenDuAn>').bugListFile)"
 6. Không thư mục rỗng nào được tạo cho đủ bộ
 ```
+
+### Kiểm liên kết hai chiều
+
+Đây là phép kiểm giữ cho README tự lấp được về sau. **Hai luật, không đối xứng:**
+
+```
+1. Mọi "⚠ CHƯA CÓ — Q-<XX>-<nn>" trong README  →  mã đó PHẢI có trong pending/
+2. Mọi câu hỏi trong pending/                   →  PHẢI có dòng "Điền vào:" trỏ tới
+                                                    một chỗ CÓ THẬT (file + mục)
+```
+
+**Không đối xứng là có chủ đích.** Chiều 1 chặt: `⚠` trong README mà không có câu hỏi thì chỗ trống
+đó **không ai đi hỏi**, nằm mãi. Chiều 2 lỏng hơn: `Điền vào` không bắt buộc trỏ README — nhiều câu
+hỏi khi được trả lời sẽ điền vào `not-a-bug.md`, `defects/BUG-LIST.md`, hoặc một bộ test case. Ép
+mọi câu hỏi phải có `⚠` trong README sẽ nhồi README bằng thứ không thuộc về nó.
+
+| Lệch | Hậu quả |
+|---|---|
+| README có `⚠ Q-07` mà `pending/` không có `Q-07` | chỗ trống **không ai đi hỏi** |
+| Câu hỏi thiếu dòng `Điền vào:` | trả lời rồi **không ai biết nhét vào đâu** — README chết cứng ở bản đầu |
+| `Điền vào:` trỏ tới mục không tồn tại | tưởng có liên kết, thực ra đứt |
+
+Kiểm nhanh:
+
+```bash
+X=projects/<TenDuAn>
+
+# chiều 1 — mã ⚠ trong README phải là TẬP CON của mã trong pending/
+comm -23 <(grep "⚠ CHƯA CÓ" "$X/README.md" | grep -oE "Q-[A-Z]+-[0-9]+" | sort -u) \
+         <(grep -oE "Q-[A-Z]+-[0-9]+" "$X"/pending/*.md | sort -u)
+# RỖNG là đạt. Có dòng nào = mã đó đang ⚠ trong README mà không có câu hỏi nào chờ.
+
+# chiều 2 — mọi câu hỏi đều có "Điền vào"
+[ "$(grep -c '^### Q-' "$X"/pending/*.md)" = "$(grep -c 'Điền vào:' "$X"/pending/*.md)" ] \
+  && echo "đạt" || echo "thiếu Điền vào"
+```
+
+> **Hai chi tiết của lệnh trên, sai là báo oan:**
+> `grep -oE` chứ không phải `grep -o` — `+` cần regex mở rộng, dùng `-o` thì `+` là ký tự thường.
+> Và `[0-9]+` chứ không phải `[0-9]*` — `*` khớp cả **không chữ số nào**, nên nó bắt trúng chuỗi
+> `Q-MTTQ-xx` viết trong văn xuôi và báo lệch oan. Đã dính đúng lỗi này lúc soạn skill.
+> Chỉ quét **dòng có `⚠ CHƯA CÓ`**, không quét cả README — README được phép nhắc tới mã câu hỏi
+> trong văn xuôi mà đó không phải chỗ trống.
 
 ### Phép thử cuối — đọc lại như người chưa biết gì
 

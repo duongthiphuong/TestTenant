@@ -89,9 +89,44 @@ còn tồn tại**. Còn sót lỗi đã vá thì lần sau có người đi log
 
 ---
 
-## Phase 3 — `README.md` dự án: những gì đổi thì phải phản ánh
+## Phase 3 — `README.md` dự án tự lấp dần
 
-Rà 6 mục hay lỗi thời nhất:
+### 3a. Câu hỏi được trả lời → lấp đúng chỗ trống trong README
+
+Đây là cơ chế khiến README **sống** thay vì chết cứng ở bản đầu tiên.
+
+`init-project` để lại **liên kết hai chiều**: mỗi chỗ trống trong README mang mã câu hỏi, mỗi câu
+hỏi trong `pending/` có dòng `Điền vào:` trỏ ngược lại. Nhờ vậy việc cập nhật là **cơ học** — không
+phải đọc lại cả README để đoán chỗ nhét.
+
+```
+README.md                          pending/README.md
+─────────                          ─────────────────
+§4.1 bảng trạng thái               ### Q-MTTQ-07 · Đã duyệt có sửa được không?
+  Sửa được không                    - Điền vào: README §4.1 bảng trạng thái,
+  ⚠ CHƯA CÓ — Q-MTTQ-07  ◄───────►              cột "Sửa được không"
+```
+
+Với **mỗi câu hỏi đã có người chốt** trong chu kỳ này, làm đủ **ba việc, cùng một lượt**:
+
+```
+1. README   đi tới mục ghi trong "Điền vào:", THAY khối ⚠ bằng câu trả lời
+            + ghi nguồn: "Chốt <ngày> · <ai>" thay cho "Nguồn: <file>"
+2. decisions.md   thêm mục mới: câu hỏi gốc · ai trả lời · ngày · kết luận · ảnh hưởng
+3. pending/       XOÁ câu hỏi đó
+```
+
+Thiếu việc 1 thì README giữ nguyên `⚠` trong khi câu đã có đáp án — người sau đọc README lại đi hỏi
+lần nữa. Thiếu việc 3 thì vấn đề nằm ở cả hai chỗ, vi phạm `K-03`.
+
+**Câu trả lời làm đổi luồng nghiệp vụ thì phải vẽ lại sơ đồ**, không chỉ sửa một ô trong bảng. Sơ đồ
+là thứ tester đọc để tự nghĩ ra case; bảng chỉ là phần phụ chú.
+
+> Nếu câu trả lời **mâu thuẫn với tài liệu gốc**: README ghi theo **câu trả lời** (người chốt thắng
+> tài liệu), nhưng phải ghi kèm *"khác với `<file>` §<mục>"*. Chênh lệch đó là thông tin thật —
+> xoá đi là lần sau có người đọc tài liệu gốc rồi lại hiểu sai.
+
+### 3b. Rà 6 mục hay lỗi thời nhất
 
 ```
 · Môi trường / BASE_URL     đổi domain chưa cập nhật là bẫy lớn nhất
@@ -101,6 +136,14 @@ Rà 6 mục hay lỗi thời nhất:
 · Nguồn sự thật cho defect  H-04
 · Phase hiện tại của dự án
 ```
+
+### 3c. Câu hỏi MỚI phát sinh trong chu kỳ
+
+Chu kỳ nào cũng đẻ ra câu hỏi mới. Chúng phải vào `pending/` **theo đúng format có `Điền vào:`** —
+nếu không thì liên kết hai chiều đứt ngay từ câu đầu tiên, và README lại chết cứng.
+
+Câu hỏi mới mà README chưa có chỗ trống tương ứng → **thêm khối `⚠ CHƯA CÓ — Q-<XX>-<nn>`** vào đúng
+mục nó thuộc về. Chỗ trống nhìn thấy được thì có người đi hỏi.
 
 ---
 
@@ -124,21 +167,54 @@ kèm lý do và lượt chạy phát hiện — đây là phần có giá trị 
 
 ## Phase 5 — Đối soát chéo, rồi báo
 
-Bốn phép kiểm, cái nào không đạt thì sửa trước khi báo xong:
+Năm phép kiểm, cái nào không đạt thì sửa trước khi báo xong:
 
 ```
 1. Không vấn đề nào nằm ở CẢ pending/ lẫn decisions.md      K-03
-2. Mọi mục trong BUG-LIST.md đều là lỗi đã xác minh còn      H-04
-3. README dự án khớp thực tế: môi trường, route, fixture     D-01 · E-02
-4. Mỗi FAIL của chu kỳ đã đi về ĐÚNG MỘT chỗ:
+2. LIÊN KẾT HAI CHIỀU README ↔ pending/ còn khớp            xem dưới
+3. Mọi mục trong BUG-LIST.md đều là lỗi đã xác minh còn      H-04
+4. README dự án khớp thực tế: môi trường, route, fixture     D-01 · E-02
+5. Mỗi FAIL của chu kỳ đã đi về ĐÚNG MỘT chỗ:
      bug        → BUG-LIST.md + ADO
      không bug  → not-a-bug.md
      chưa rõ    → pending/
    Không FAIL nào biến mất không dấu vết.
 ```
 
-Báo cho người dùng **ngắn gọn**: mỗi file đã thêm/sửa/xoá mấy mục, và những gì còn treo.
-Không dựng lại toàn bộ nội dung trong chat.
+### Kiểm liên kết hai chiều
+
+Hai luật, **không đối xứng** — `Điền vào:` được phép trỏ tới `not-a-bug.md`, `defects/BUG-LIST.md`
+hay một bộ test case, không bắt buộc trỏ README:
+
+```bash
+X=projects/<TenDuAn>
+
+# chiều 1 — mã ⚠ trong README phải là TẬP CON của mã còn treo trong pending/
+comm -23 <(grep "⚠ CHƯA CÓ" "$X/README.md" | grep -oE "Q-[A-Z]+-[0-9]+" | sort -u) \
+         <(grep -oE "Q-[A-Z]+-[0-9]+" "$X"/pending/*.md | sort -u)
+# RỖNG là đạt
+
+# chiều 2 — mọi câu hỏi còn treo đều có "Điền vào"
+[ "$(grep -c '^### Q-' "$X"/pending/*.md)" = "$(grep -c 'Điền vào:' "$X"/pending/*.md)" ] \
+  && echo "đạt" || echo "thiếu Điền vào"
+```
+
+> `grep -oE` và `[0-9]+`, không phải `grep -o` và `[0-9]*`. `*` khớp cả không-chữ-số-nào nên nó bắt
+> trúng `Q-XXX-xx` viết trong văn xuôi rồi báo lệch oan. Và chỉ quét **dòng có `⚠ CHƯA CÓ`**.
+
+Ba kiểu lệch, mỗi kiểu hỏng một cách và **cả ba đều âm thầm**:
+
+| Lệch | Nghĩa | Hậu quả |
+|---|---|---|
+| README còn `⚠ Q-07`, pending không còn `Q-07` | **quên lấp README sau khi chốt** | người sau đọc README lại đi hỏi lần nữa |
+| Câu hỏi thiếu dòng `Điền vào:` | đứt liên kết | README chết cứng ở bản đầu tiên |
+| `Điền vào:` trỏ mục không tồn tại | tưởng có liên kết | trả lời xong nhét nhầm chỗ, hoặc không nhét |
+
+> Kiểu lệch thứ nhất là kiểu hay gặp nhất sau mỗi chu kỳ, vì lúc chốt xong người ta nhớ ghi
+> `decisions.md` nhưng quên README. `comm -23` ở trên bắt đúng nó.
+
+Báo cho người dùng **ngắn gọn**: mỗi file đã thêm/sửa/xoá mấy mục, **README đã lấp được mấy chỗ
+trống**, và những gì còn treo. Không dựng lại toàn bộ nội dung trong chat.
 
 ---
 

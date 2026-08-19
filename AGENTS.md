@@ -63,6 +63,22 @@ Lẫn hai loại này thì hoặc bịa số liệu nghiệp vụ, hoặc bỏ t
 
 Không để một vấn đề nằm ở cả `pending/` lẫn `decisions.md`.
 
+**Liên kết hai chiều README ↔ `pending/`** — thứ khiến README dự án tự lấp dần thay vì chết cứng ở
+bản đầu tiên:
+
+```
+README.md                        pending/README.md
+⚠ CHƯA CÓ — Q-MTTQ-07  ◄──────►  ### Q-MTTQ-07 · <câu hỏi>
+                                  - Điền vào: README §4.1 cột "Sửa được không"
+```
+
+Khi câu hỏi được chốt, làm đủ **ba việc cùng một lượt**: lấp `⚠` trong README tại đúng mục ghi ở
+`Điền vào:` → ghi `decisions.md` → **xoá khỏi `pending/`**. Thiếu việc đầu thì người sau đọc README
+lại đi hỏi lần nữa; thiếu việc cuối thì vi phạm luật ngay trên.
+
+Mã câu hỏi đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng — dùng lại số làm hỏng truy
+vết trong lịch sử git.
+
 ### `K-04` Đọc context trước khi làm
 `README → decisions.md → pending/ → docs/ → TC cũ → automation cũ`.
 Không tự dựng lại hiểu biết về dự án nếu context đã tồn tại.
