@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STT Processing Report — File Size vs Thời gian xử lý</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .card.wide { grid-column: 1 / -1; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .stat .value { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+    .stat .label { font-size: .85rem; color: var(--muted); }
+    canvas { max-height: 360px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .methodology ul { margin: 8px 0 0 18px; }
+    footer { margin-top: 24px; font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Báo cáo xử lý audio — File Size vs Thời gian</h1>
+      <p class="muted">
+        Nguồn: <code>Results.csv</code> ·
+        Tạo lúc 2026-07-10 16:51:45 ·
+        Khoảng dữ liệu: 2026-06-02 16:57:04.898000 → 2026-07-10 09:04:58.545000
+      </p>
+    </header>
+
+    <section class="card wide">
+      <h2>Tổng quan</h2>
+      <div class="stats">
+        <div class="stat"><div class="value">53</div><div class="label">Tổng task</div></div>
+        <div class="stat"><div class="value">37</div><div class="label">Completed</div></div>
+        <div class="stat"><div class="value">8</div><div class="label">Failed</div></div>
+        <div class="stat"><div class="value">6</div><div class="label">Cancelled</div></div>
+        <div class="stat"><div class="value">35</div><div class="label">Task dùng phân tích</div></div>
+        <div class="stat"><div class="value">0.298</div><div class="label">Realtime factor (median)</div></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Phân bố trạng thái</h2>
+        <canvas id="statusChart"></canvas>
+      </section>
+      <section class="card">
+        <h2>Median processing theo nhóm file size</h2>
+        <canvas id="bucketChart"></canvas>
+      </section>
+      <section class="card wide">
+        <h2>File Size (MB) vs Thời gian xử lý pipeline (giây)</h2>
+        <p class="muted">Chỉ completed, lọc outlier · r = 0.613, R² = 0.376 · n=35</p>
+        <canvas id="fileSizeChart"></canvas>
+      </section>
+      <section class="card wide">
+        <h2>Audio Duration (giây) vs Thời gian xử lý (giây)</h2>
+        <p class="muted">Tương quan mạnh hơn file size · r = 0.823, R² = 0.678 · n=35</p>
+        <canvas id="audioChart"></canvas>
+      </section>
+      <section class="card wide">
+        <h2>File Size vs End-to-End (giây)</h2>
+        <p class="muted">Creation → Terminal (bao gồm queue chờ) · r = 0.616, R² = 0.379</p>
+        <canvas id="e2eChart"></canvas>
+      </section>
+      <section class="card wide">
+        <h2>Xu hướng theo ngày (avg processing)</h2>
+        <canvas id="trendChart"></canvas>
+      </section>
+    </div>
+
+    <section class="card wide" style="margin-top:16px">
+      <h2>Top 10 nhanh nhất (đã lọc)</h2>
+      <table><thead><tr><th>Task ID</th><th>File</th><th>Meeting</th><th>Size (MB)</th><th>Processing</th><th>Audio</th><th>Status</th><th>Error</th></tr></thead><tbody><tr><td>bad0ea9f-f2d1-bd6d-d2f6-3a21b7432d92</td><td>Recording.mp3</td><td>Test 8/6</td><td>0.60</td><td>54s</td><td>21s</td><td>completed</td><td>—</td></tr><tr><td>e43385a1-960d-1b8d-aa1e-3a2223ab580a</td><td>vtv4.mp3</td><td>test</td><td>4.93</td><td>1m 45s</td><td>5m 9s</td><td>completed</td><td>—</td></tr><tr><td>cabaa484-220e-dd8c-303c-3a221475cb71</td><td>comme_cut.mp3</td><td>test new ver deploy</td><td>3.90</td><td>1m 57s</td><td>4m 15s</td><td>completed</td><td>—</td></tr><tr><td>c645a735-c004-bd82-c90b-3a2205ca55ef</td><td>vtv4.mp3</td><td>test</td><td>4.93</td><td>2m 10s</td><td>5m 9s</td><td>completed</td><td>—</td></tr><tr><td>6510e7ba-f567-a5df-42dd-3a22057c68f1</td><td>vtv4.mp3</td><td>test</td><td>4.93</td><td>2m 14s</td><td>5m 9s</td><td>completed</td><td>—</td></tr><tr><td>d4b34f30-7db9-fb9c-dca4-3a21b79a2e47</td><td>GM-661.mp3</td><td>—</td><td>16.76</td><td>4m 3s</td><td>19m 7s</td><td>completed</td><td>—</td></tr><tr><td>fd6fb15e-5ebe-cc03-63f6-3a21b77d7f3c</td><td>GM-661.mp3</td><td>—</td><td>16.76</td><td>4m 18s</td><td>19m 7s</td><td>completed</td><td>—</td></tr><tr><td>0bbb2bee-3b2d-9f0a-99c5-3a21b78689a4</td><td>hop8626.mp3</td><td>Họp tiến độ ngày 8/6/2026</td><td>30.94</td><td>6m 27s</td><td>26m 2s</td><td>completed</td><td>—</td></tr><tr><td>6ef8dd3a-aad9-dee9-097c-3a21b7a84341</td><td>2026.mp3</td><td>Họp tiến độ ngày 8/6/2026 - Điện thoại androi</td><td>22.07</td><td>6m 32s</td><td>25m 53s</td><td>completed</td><td>—</td></tr><tr><td>0078be0e-eb4f-b31b-f70a-3a2209f98316</td><td>Bản ghi mới 7.mp3</td><td>TT1597 - Giày Mun Shoes - 24/06</td><td>20.97</td><td>6m 39s</td><td>22m 46s</td><td>completed</td><td>—</td></tr></tbody></table>
+    </section>
+    <section class="card wide" style="margin-top:16px">
+      <h2>Top 10 chậm nhất (đã lọc)</h2>
+      <table><thead><tr><th>Task ID</th><th>File</th><th>Meeting</th><th>Size (MB)</th><th>Processing</th><th>Audio</th><th>Status</th><th>Error</th></tr></thead><tbody><tr><td>8f6c1309-8874-cb3b-6a9c-3a2233f2879b</td><td>hn bcdtinh 02062026-01_02_09CH.wav</td><td>test</td><td>40.22</td><td>1h 18m</td><td>2h 0m</td><td>completed</td><td>—</td></tr><tr><td>895241ff-52e7-907f-8fe0-3a21a3e9fcab</td><td>260602_001.MP3</td><td>Họp ngày 04-06</td><td>293.66</td><td>47m 29s</td><td>3h 33m</td><td>completed</td><td>—</td></tr><tr><td>09edcd9f-37e9-4672-16a3-3a21be0cd290</td><td>Ho Tung Mau 2.mp3</td><td>Họp Team TikTok 09/06/2026</td><td>59.54</td><td>45m 19s</td><td>1h 4m</td><td>completed</td><td>—</td></tr><tr><td>a6c731bd-5f9e-9226-8504-3a222376a9a9</td><td>hoptiendo_12062026.mp3</td><td>test</td><td>127.09</td><td>44m 27s</td><td>2h 28m</td><td>completed</td><td>—</td></tr><tr><td>a11eaf73-a649-2fc0-4da0-3a2205d07822</td><td>hoptiendo_12062026.mp3</td><td>hoptiendo_12062026 - recreate 1</td><td>127.09</td><td>44m 12s</td><td>2h 28m</td><td>completed</td><td>—</td></tr><tr><td>18fa7391-fb73-03a1-4c06-3a21cd73d767</td><td>Androi - Team phát triển - Họp tiến độ 12062026.mp3</td><td>Androi - Team phát triển - Họp tiến độ 12062026</td><td>127.09</td><td>43m 4s</td><td>2h 28m</td><td>completed</td><td>—</td></tr><tr><td>b6402ece-3493-91b9-2985-3a21cd464f97</td><td>Maxhub - Team phát triển - Họp tiến độ 12062026.mp3</td><td>Maxhub - Team phát triển - Họp tiến độ 12062026</td><td>183.29</td><td>42m 39s</td><td>2h 28m</td><td>completed</td><td>—</td></tr><tr><td>5774f5e9-5450-9753-3361-3a220acbc67a</td><td>260623_2215.mp3</td><td>—</td><td>247.70</td><td>35m 22s</td><td>1h 48m</td><td>completed</td><td>—</td></tr><tr><td>e2c5ac1a-056d-6882-714e-3a225c4358ce</td><td>hn bcdtinh 02062026-01_02_09CH.wav</td><td>HỘI NGHỊ BAN CHỈ ĐẠO TỈNH</td><td>40.22</td><td>26m 29s</td><td>2h 0m</td><td>completed</td><td>—</td></tr><tr><td>f92ba6c3-5e57-fd86-7865-3a21c6b95af7</td><td>team phát triển - họp tiến độ 2026-06-06.mp3</td><td>test (gemma)</td><td>104.71</td><td>23m 51s</td><td>1h 54m</td><td>completed</td><td>—</td></tr></tbody></table>
+    </section>
+    <section class="card wide" style="margin-top:16px">
+      <h2>Failed / Cancelled</h2>
+      <table><thead><tr><th>Task ID</th><th>File</th><th>Meeting</th><th>Size (MB)</th><th>Processing</th><th>Audio</th><th>Status</th><th>Error</th></tr></thead><tbody><tr><td>294aed74-94ef-2213-d126-3a225c2acc4a</td><td>thu-tuong-trinh-bay.mp3</td><td>test</td><td>33.71</td><td>12m 3s</td><td>—</td><td>cancelled</td><td>—</td></tr><tr><td>60a62935-3732-c662-6ab3-3a22164d4847</td><td>AGS.m4a</td><td>—</td><td>173.42</td><td>7m 46s</td><td>—</td><td>failed</td><td>Task interrupted by application restart</td></tr><tr><td>ddc5b4f7-49ce-b29d-9764-3a22163230bd</td><td>AGS.m4a</td><td>—</td><td>173.42</td><td>7m 25s</td><td>—</td><td>failed</td><td>Task interrupted by application restart</td></tr><tr><td>2d235608-6a55-3ee3-6e8a-3a22159f1734</td><td>AGS.m4a</td><td>—</td><td>173.42</td><td>7m 28s</td><td>—</td><td>failed</td><td>Task interrupted by application restart</td></tr><tr><td>d9d2f3a6-3370-797f-df7c-3a2215679824</td><td>AGS.m4a</td><td>—</td><td>173.42</td><td>8m 0s</td><td>—</td><td>failed</td><td>—</td></tr><tr><td>6b47c7c0-f261-7644-b424-3a220aaeb30e</td><td>hopdautuan.mp3</td><td>test hop dau tuan</td><td>22.07</td><td>1m 1s</td><td>—</td><td>cancelled</td><td>—</td></tr><tr><td>3e1c1910-7705-d652-8d50-3a2209ca155a</td><td>Bản ghi mới 7.m4a</td><td>TT1597 - Giày Mun Shoes - 24/06</td><td>11.04</td><td>11s</td><td>—</td><td>failed</td><td>Error opening 'temp/workspace_3e1c1910-7705-d652-8d50-3a2209ca155a/input/c0a3f687-a511-4a0f-abcc-9b50d53c5a36.m4a': Format not recognised.</td></tr><tr><td>b70d13ea-f746-decf-f80d-3a2209c54602</td><td>Bản ghi mới 7.m4a</td><td>TT1597 - Giày Mun Shoes - 24/06</td><td>11.04</td><td>27s</td><td>—</td><td>failed</td><td>Error opening 'temp/workspace_b70d13ea-f746-decf-f80d-3a2209c54602/input/c62878bd-636f-45f9-aaa8-b3de3357731a.m4a': Format not recognised.</td></tr><tr><td>e556cb78-d519-919a-4ede-3a220648ffa0</td><td>hopdautuan.mp3</td><td>hopdautuan test</td><td>22.07</td><td>2m 20s</td><td>—</td><td>cancelled</td><td>—</td></tr><tr><td>3b9cc769-96a7-d509-7d68-3a22061e08c8</td><td>hoptiendo_maxhub.mp3</td><td>hoptiendo maxhub - recreate</td><td>183.29</td><td>8m 1s</td><td>—</td><td>failed</td><td>Task interrupted by application restart</td></tr><tr><td>57774426-2b98-83b0-b510-3a22061901be</td><td>hoptiendo_maxhub.mp3</td><td>hoptiendo maxhub - recreate</td><td>183.29</td><td>4m 31s</td><td>—</td><td>failed</td><td>Task interrupted by application restart</td></tr><tr><td>7bc1eb3f-a70e-b0c2-0c95-3a2205bb1d85</td><td>hoptiendo_12062026.mp3</td><td>hoptiendo_12062026 - recreate</td><td>127.09</td><td>12m 24s</td><td>—</td><td>cancelled</td><td>—</td></tr><tr><td>5c0c7781-ef79-19d7-5788-3a2205a9e6a3</td><td>hoptiendo_12062026.mp3</td><td>hoptiendo_12062026</td><td>127.09</td><td>14m 9s</td><td>—</td><td>cancelled</td><td>—</td></tr><tr><td>3456f40d-2964-4349-d538-3a2205842fa5</td><td>hoptiendo_12062026.mp3</td><td>hoptiendo 12/06/2026 - regenerate</td><td>127.09</td><td>23m 22s</td><td>—</td><td>cancelled</td><td>—</td></tr></tbody></table>
+    </section>
+
+    <section class="card wide methodology" style="margin-top:16px">
+      <h2>Phương pháp</h2>
+      <ul>
+        <li><strong>Processing time</strong>: <code>DispatchedAtUtc</code> → <code>TerminalAtUtc</code> (thời gian pipeline thực).</li>
+        <li><strong>End-to-end</strong>: <code>CreationTime</code> → <code>TerminalAtUtc</code> (có thể bị ảnh hưởng bởi queue/timezone).</li>
+        <li><strong>Audio duration</strong>: <code>CompletionTotalDurationSeconds</code> từ kết quả hoàn thành.</li>
+        <li><strong>Lọc phân tích</strong>: <code>completed</code>, processing 10–10000s, audio duration &gt; 0.</li>
+        <li><strong>Realtime factor</strong> = processing / audio duration (càng thấp càng nhanh so với độ dài audio).</li>
+      </ul>
+    </section>
+
+    <footer>STT-Service · Báo cáo tự động từ database export</footer>
+  </div>
+
+  <script>
+    const analysis = {"total_tasks": 53, "status_counts": {"uistatus": 1, "--------": 1, "completed": 37, "cancelled": 6, "failed": 8}, "date_min": "2026-06-02 16:57:04.898000", "date_max": "2026-07-10 09:04:58.545000", "correlation_count": 35, "file_size_points": [{"x": 37.09, "y": 1255.0, "label": "Bản ghi mới 15.m4a", "meeting": "Họp khách coaching Magic_25/06", "task_id": "27d767ef"}, {"x": 40.22, "y": 1589.0, "label": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "HỘI NGHỊ BAN CHỈ ĐẠO TỈNH", "task_id": "e2c5ac1a"}, {"x": 72.37, "y": 950.0, "label": "Họp tối ưu tăng trưởng TT1471 7-7.m4a", "meeting": "Họp tối ưu tăng trưởng TT1471 ngày 7-7", "task_id": "f8a2ee52"}, {"x": 22.07, "y": 495.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan abc", "task_id": "cc0da370"}, {"x": 95.81, "y": 689.0, "label": "260701_2331.mp3", "meeting": "123 tb", "task_id": "10655f2d"}, {"x": 40.22, "y": 4694.0, "label": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "test", "task_id": "8f6c1309"}, {"x": 38.93, "y": 1034.0, "label": "Họp TiKTok 10-11h 30.6.2026.m4a", "meeting": "Họp team TikTok ngày 30/6/2026", "task_id": "b9c64d15"}, {"x": 4.93, "y": 105.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "e43385a1"}, {"x": 127.09, "y": 2667.0, "label": "hoptiendo_12062026.mp3", "meeting": "test", "task_id": "a6c731bd"}, {"x": 66.43, "y": 827.0, "label": "AGS3.m4a", "meeting": "AGS", "task_id": "12b00456"}, {"x": 34.79, "y": 694.0, "label": "Họp Svanor 26.6.m4a", "meeting": "Svanor - 26/06", "task_id": "47bca8b7"}, {"x": 3.9, "y": 117.0, "label": "comme_cut.mp3", "meeting": "test new ver deploy", "task_id": "cabaa484"}, {"x": 83.97, "y": 1117.0, "label": "Anh Hai chị Vân.MP3", "meeting": "", "task_id": "a5068dda"}, {"x": 247.7, "y": 2122.0, "label": "260623_2215.mp3", "meeting": "", "task_id": "5774f5e9"}, {"x": 17.49, "y": 585.0, "label": "hopdautuan.m4a", "meeting": "hopdautuan.m4a - test m4a file", "task_id": "acee3bcf"}, {"x": 20.97, "y": 399.0, "label": "Bản ghi mới 7.mp3", "meeting": "TT1597 - Giày Mun Shoes - 24/06", "task_id": "0078be0e"}, {"x": 22.07, "y": 516.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan - test", "task_id": "d4e7825c"}, {"x": 22.07, "y": 517.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan - recreate", "task_id": "087d97a1"}, {"x": 127.09, "y": 2652.0, "label": "hoptiendo_12062026.mp3", "meeting": "hoptiendo_12062026 - recreate 1", "task_id": "a11eaf73"}, {"x": 4.93, "y": 130.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "c645a735"}, {"x": 4.93, "y": 134.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "6510e7ba"}, {"x": 22.07, "y": 614.0, "label": "hopdautuan.mp3", "meeting": "test", "task_id": "0d34e466"}, {"x": 127.09, "y": 2584.0, "label": "Androi - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Androi - Team phát triển - Họp tiến độ 12062026", "task_id": "18fa7391"}, {"x": 183.29, "y": 2559.0, "label": "Maxhub - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Maxhub - Team phát triển - Họp tiến độ 12062026", "task_id": "b6402ece"}, {"x": 104.71, "y": 1431.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "test (gemma)", "task_id": "f92ba6c3"}, {"x": 59.54, "y": 2719.0, "label": "Ho Tung Mau 2.mp3", "meeting": "Họp Team TikTok 09/06/2026", "task_id": "09edcd9f"}, {"x": 104.71, "y": 1028.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "Test", "task_id": "fa86c44e"}, {"x": 104.71, "y": 1021.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "Team phát triển - họp tiến độ 2026-06-05", "task_id": "bc417231"}, {"x": 22.07, "y": 392.0, "label": "2026.mp3", "meeting": "Họp tiến độ ngày 8/6/2026 - Điện thoại androi", "task_id": "6ef8dd3a"}, {"x": 16.76, "y": 243.0, "label": "GM-661.mp3", "meeting": "", "task_id": "d4b34f30"}, {"x": 30.94, "y": 387.0, "label": "hop8626.mp3", "meeting": "Họp tiến độ ngày 8/6/2026", "task_id": "0bbb2bee"}, {"x": 16.76, "y": 258.0, "label": "GM-661.mp3", "meeting": "", "task_id": "fd6fb15e"}, {"x": 0.6, "y": 54.0, "label": "Recording.mp3", "meeting": "Test 8/6", "task_id": "bad0ea9f"}, {"x": 293.66, "y": 2849.0, "label": "260602_001.MP3", "meeting": "Họp ngày 04-06", "task_id": "895241ff"}, {"x": 64.29, "y": 691.0, "label": "họp tiến độ 29.05.2026.mp3", "meeting": "Team phát triển - Họp tiến độ 29/05/2026", "task_id": "f2d02c6e"}], "end_to_end_points": [{"x": 37.09, "y": 1255.0, "label": "Bản ghi mới 15.m4a", "meeting": "Họp khách coaching Magic_25/06", "task_id": "27d767ef"}, {"x": 40.22, "y": 1590.0, "label": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "HỘI NGHỊ BAN CHỈ ĐẠO TỈNH", "task_id": "e2c5ac1a"}, {"x": 72.37, "y": 950.0, "label": "Họp tối ưu tăng trưởng TT1471 7-7.m4a", "meeting": "Họp tối ưu tăng trưởng TT1471 ngày 7-7", "task_id": "f8a2ee52"}, {"x": 22.07, "y": 495.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan abc", "task_id": "cc0da370"}, {"x": 95.81, "y": 690.0, "label": "260701_2331.mp3", "meeting": "123 tb", "task_id": "10655f2d"}, {"x": 40.22, "y": 4694.0, "label": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "test", "task_id": "8f6c1309"}, {"x": 38.93, "y": 1034.0, "label": "Họp TiKTok 10-11h 30.6.2026.m4a", "meeting": "Họp team TikTok ngày 30/6/2026", "task_id": "b9c64d15"}, {"x": 4.93, "y": 106.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "e43385a1"}, {"x": 127.09, "y": 2667.0, "label": "hoptiendo_12062026.mp3", "meeting": "test", "task_id": "a6c731bd"}, {"x": 66.43, "y": 828.0, "label": "AGS3.m4a", "meeting": "AGS", "task_id": "12b00456"}, {"x": 34.79, "y": 694.0, "label": "Họp Svanor 26.6.m4a", "meeting": "Svanor - 26/06", "task_id": "47bca8b7"}, {"x": 3.9, "y": 118.0, "label": "comme_cut.mp3", "meeting": "test new ver deploy", "task_id": "cabaa484"}, {"x": 83.97, "y": 1117.0, "label": "Anh Hai chị Vân.MP3", "meeting": "", "task_id": "a5068dda"}, {"x": 247.7, "y": 2123.0, "label": "260623_2215.mp3", "meeting": "", "task_id": "5774f5e9"}, {"x": 17.49, "y": 585.0, "label": "hopdautuan.m4a", "meeting": "hopdautuan.m4a - test m4a file", "task_id": "acee3bcf"}, {"x": 20.97, "y": 399.0, "label": "Bản ghi mới 7.mp3", "meeting": "TT1597 - Giày Mun Shoes - 24/06", "task_id": "0078be0e"}, {"x": 22.07, "y": 516.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan - test", "task_id": "d4e7825c"}, {"x": 22.07, "y": 518.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan - recreate", "task_id": "087d97a1"}, {"x": 127.09, "y": 2652.0, "label": "hoptiendo_12062026.mp3", "meeting": "hoptiendo_12062026 - recreate 1", "task_id": "a11eaf73"}, {"x": 4.93, "y": 130.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "c645a735"}, {"x": 4.93, "y": 134.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "6510e7ba"}, {"x": 22.07, "y": 614.0, "label": "hopdautuan.mp3", "meeting": "test", "task_id": "0d34e466"}, {"x": 127.09, "y": 2585.0, "label": "Androi - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Androi - Team phát triển - Họp tiến độ 12062026", "task_id": "18fa7391"}, {"x": 183.29, "y": 2560.0, "label": "Maxhub - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Maxhub - Team phát triển - Họp tiến độ 12062026", "task_id": "b6402ece"}, {"x": 104.71, "y": 1444.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "test (gemma)", "task_id": "f92ba6c3"}, {"x": 59.54, "y": 2727.0, "label": "Ho Tung Mau 2.mp3", "meeting": "Họp Team TikTok 09/06/2026", "task_id": "09edcd9f"}, {"x": 104.71, "y": 1042.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "Test", "task_id": "fa86c44e"}, {"x": 104.71, "y": 1035.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "Team phát triển - họp tiến độ 2026-06-05", "task_id": "bc417231"}, {"x": 22.07, "y": 395.0, "label": "2026.mp3", "meeting": "Họp tiến độ ngày 8/6/2026 - Điện thoại androi", "task_id": "6ef8dd3a"}, {"x": 16.76, "y": 245.0, "label": "GM-661.mp3", "meeting": "", "task_id": "d4b34f30"}, {"x": 30.94, "y": 390.0, "label": "hop8626.mp3", "meeting": "Họp tiến độ ngày 8/6/2026", "task_id": "0bbb2bee"}, {"x": 16.76, "y": 261.0, "label": "GM-661.mp3", "meeting": "", "task_id": "fd6fb15e"}, {"x": 0.6, "y": 56.0, "label": "Recording.mp3", "meeting": "Test 8/6", "task_id": "bad0ea9f"}, {"x": 293.66, "y": 2875.0, "label": "260602_001.MP3", "meeting": "Họp ngày 04-06", "task_id": "895241ff"}, {"x": 64.29, "y": 698.0, "label": "họp tiến độ 29.05.2026.mp3", "meeting": "Team phát triển - Họp tiến độ 29/05/2026", "task_id": "f2d02c6e"}], "audio_points": [{"x": 3419.376, "y": 1255.0, "label": "Bản ghi mới 15.m4a", "meeting": "Họp khách coaching Magic_25/06", "task_id": "27d767ef"}, {"x": 7222.224, "y": 1589.0, "label": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "HỘI NGHỊ BAN CHỈ ĐẠO TỈNH", "task_id": "e2c5ac1a"}, {"x": 3185.9249999999997, "y": 950.0, "label": "Họp tối ưu tăng trưởng TT1471 7-7.m4a", "meeting": "Họp tối ưu tăng trưởng TT1471 ngày 7-7", "task_id": "f8a2ee52"}, {"x": 1553.1200000000001, "y": 495.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan abc", "task_id": "cc0da370"}, {"x": 2510.4280000000003, "y": 689.0, "label": "260701_2331.mp3", "meeting": "123 tb", "task_id": "10655f2d"}, {"x": 7223.348, "y": 4694.0, "label": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "test", "task_id": "8f6c1309"}, {"x": 3419.268, "y": 1034.0, "label": "Họp TiKTok 10-11h 30.6.2026.m4a", "meeting": "Họp team TikTok ngày 30/6/2026", "task_id": "b9c64d15"}, {"x": 309.5, "y": 105.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "e43385a1"}, {"x": 8907.684, "y": 2667.0, "label": "hoptiendo_12062026.mp3", "meeting": "test", "task_id": "a6c731bd"}, {"x": 3196.3160000000003, "y": 827.0, "label": "AGS3.m4a", "meeting": "AGS", "task_id": "12b00456"}, {"x": 3137.3050000000003, "y": 694.0, "label": "Họp Svanor 26.6.m4a", "meeting": "Svanor - 26/06", "task_id": "47bca8b7"}, {"x": 255.32500000000002, "y": 117.0, "label": "comme_cut.mp3", "meeting": "test new ver deploy", "task_id": "cabaa484"}, {"x": 3653.125, "y": 1117.0, "label": "Anh Hai chị Vân.MP3", "meeting": "", "task_id": "a5068dda"}, {"x": 6485.868, "y": 2122.0, "label": "260623_2215.mp3", "meeting": "", "task_id": "5774f5e9"}, {"x": 1553.3, "y": 585.0, "label": "hopdautuan.m4a", "meeting": "hopdautuan.m4a - test m4a file", "task_id": "acee3bcf"}, {"x": 1366.164, "y": 399.0, "label": "Bản ghi mới 7.mp3", "meeting": "TT1597 - Giày Mun Shoes - 24/06", "task_id": "0078be0e"}, {"x": 1553.3, "y": 516.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan - test", "task_id": "d4e7825c"}, {"x": 1553.3, "y": 517.0, "label": "hopdautuan.mp3", "meeting": "hop dau tuan - recreate", "task_id": "087d97a1"}, {"x": 8907.684, "y": 2652.0, "label": "hoptiendo_12062026.mp3", "meeting": "hoptiendo_12062026 - recreate 1", "task_id": "a11eaf73"}, {"x": 309.5, "y": 130.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "c645a735"}, {"x": 309.5, "y": 134.0, "label": "vtv4.mp3", "meeting": "test", "task_id": "6510e7ba"}, {"x": 1553.628, "y": 614.0, "label": "hopdautuan.mp3", "meeting": "test", "task_id": "0d34e466"}, {"x": 8891.004, "y": 2584.0, "label": "Androi - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Androi - Team phát triển - Họp tiến độ 12062026", "task_id": "18fa7391"}, {"x": 8927.452, "y": 2559.0, "label": "Maxhub - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Maxhub - Team phát triển - Họp tiến độ 12062026", "task_id": "b6402ece"}, {"x": 6860.444, "y": 1431.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "test (gemma)", "task_id": "f92ba6c3"}, {"x": 3895.9, "y": 2719.0, "label": "Ho Tung Mau 2.mp3", "meeting": "Họp Team TikTok 09/06/2026", "task_id": "09edcd9f"}, {"x": 6860.444, "y": 1028.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "Test", "task_id": "fa86c44e"}, {"x": 6860.444, "y": 1021.0, "label": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "Team phát triển - họp tiến độ 2026-06-05", "task_id": "bc417231"}, {"x": 1553.628, "y": 392.0, "label": "2026.mp3", "meeting": "Họp tiến độ ngày 8/6/2026 - Điện thoại androi", "task_id": "6ef8dd3a"}, {"x": 1147.996, "y": 243.0, "label": "GM-661.mp3", "meeting": "", "task_id": "d4b34f30"}, {"x": 1562.972, "y": 387.0, "label": "hop8626.mp3", "meeting": "Họp tiến độ ngày 8/6/2026", "task_id": "0bbb2bee"}, {"x": 1147.996, "y": 258.0, "label": "GM-661.mp3", "meeting": "", "task_id": "fd6fb15e"}, {"x": 21.7173125, "y": 54.0, "label": "Recording.mp3", "meeting": "Test 8/6", "task_id": "bad0ea9f"}, {"x": 12793.98, "y": 2849.0, "label": "260602_001.MP3", "meeting": "Họp ngày 04-06", "task_id": "895241ff"}, {"x": 3192.1209375, "y": 691.0, "label": "họp tiến độ 29.05.2026.mp3", "meeting": "Team phát triển - Họp tiến độ 29/05/2026", "task_id": "f2d02c6e"}], "file_stats": {"r": 0.6134105691638804, "r_squared": 0.3762725263619557, "regression": {"slope": 9.631124721052995, "intercept": 517.1042423999478}, "line": [{"x": 0.6, "y": 522.8829172325796}, {"x": 293.66, "y": 3345.3803279843705}], "count": 35}, "audio_stats": {"r": 0.8233006936695687, "r_squared": 0.677824032196793, "regression": {"slope": 0.26929562793863365, "intercept": 105.19871881146946}, "line": [{"x": 21.7173125, "y": 111.0470961182965}, {"x": 12793.98, "y": 3550.5615967457893}], "count": 35}, "e2e_stats": {"r": 0.6155627393031045, "r_squared": 0.37891748601834174, "regression": {"slope": 9.675792353300755, "intercept": 517.157891897688}, "line": [{"x": 0.6, "y": 522.9633673096685}, {"x": 293.66, "y": 3358.551074367988}], "count": 35}, "bucket_medians": [{"label": "0–5 MB", "count": 5, "median": 117}, {"label": "5–25 MB", "count": 9, "median": 495}, {"label": "25–70 MB", "count": 9, "median": 1034}, {"label": "70–130 MB", "count": 9, "median": 1117}, {"label": "130+ MB", "count": 3, "median": 2559}], "realtime_factor_median": 0.29818655492517876, "fastest": [{"task_id": "bad0ea9f-f2d1-bd6d-d2f6-3a21b7432d92", "file": "Recording.mp3", "meeting": "Test 8/6", "size_mb": 0.6, "processing": 54, "audio_duration": 21.7173125, "status": "completed", "error": null}, {"task_id": "e43385a1-960d-1b8d-aa1e-3a2223ab580a", "file": "vtv4.mp3", "meeting": "test", "size_mb": 4.93, "processing": 105, "audio_duration": 309.5, "status": "completed", "error": null}, {"task_id": "cabaa484-220e-dd8c-303c-3a221475cb71", "file": "comme_cut.mp3", "meeting": "test new ver deploy", "size_mb": 3.9, "processing": 117, "audio_duration": 255.32500000000002, "status": "completed", "error": null}, {"task_id": "c645a735-c004-bd82-c90b-3a2205ca55ef", "file": "vtv4.mp3", "meeting": "test", "size_mb": 4.93, "processing": 130, "audio_duration": 309.5, "status": "completed", "error": null}, {"task_id": "6510e7ba-f567-a5df-42dd-3a22057c68f1", "file": "vtv4.mp3", "meeting": "test", "size_mb": 4.93, "processing": 134, "audio_duration": 309.5, "status": "completed", "error": null}, {"task_id": "d4b34f30-7db9-fb9c-dca4-3a21b79a2e47", "file": "GM-661.mp3", "meeting": null, "size_mb": 16.76, "processing": 243, "audio_duration": 1147.996, "status": "completed", "error": null}, {"task_id": "fd6fb15e-5ebe-cc03-63f6-3a21b77d7f3c", "file": "GM-661.mp3", "meeting": null, "size_mb": 16.76, "processing": 258, "audio_duration": 1147.996, "status": "completed", "error": null}, {"task_id": "0bbb2bee-3b2d-9f0a-99c5-3a21b78689a4", "file": "hop8626.mp3", "meeting": "Họp tiến độ ngày 8/6/2026", "size_mb": 30.94, "processing": 387, "audio_duration": 1562.972, "status": "completed", "error": null}, {"task_id": "6ef8dd3a-aad9-dee9-097c-3a21b7a84341", "file": "2026.mp3", "meeting": "Họp tiến độ ngày 8/6/2026 - Điện thoại androi", "size_mb": 22.07, "processing": 392, "audio_duration": 1553.628, "status": "completed", "error": null}, {"task_id": "0078be0e-eb4f-b31b-f70a-3a2209f98316", "file": "Bản ghi mới 7.mp3", "meeting": "TT1597 - Giày Mun Shoes - 24/06", "size_mb": 20.97, "processing": 399, "audio_duration": 1366.164, "status": "completed", "error": null}], "slowest": [{"task_id": "8f6c1309-8874-cb3b-6a9c-3a2233f2879b", "file": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "test", "size_mb": 40.22, "processing": 4694, "audio_duration": 7223.348, "status": "completed", "error": null}, {"task_id": "895241ff-52e7-907f-8fe0-3a21a3e9fcab", "file": "260602_001.MP3", "meeting": "Họp ngày 04-06", "size_mb": 293.66, "processing": 2849, "audio_duration": 12793.98, "status": "completed", "error": null}, {"task_id": "09edcd9f-37e9-4672-16a3-3a21be0cd290", "file": "Ho Tung Mau 2.mp3", "meeting": "Họp Team TikTok 09/06/2026", "size_mb": 59.54, "processing": 2719, "audio_duration": 3895.9, "status": "completed", "error": null}, {"task_id": "a6c731bd-5f9e-9226-8504-3a222376a9a9", "file": "hoptiendo_12062026.mp3", "meeting": "test", "size_mb": 127.09, "processing": 2667, "audio_duration": 8907.684, "status": "completed", "error": null}, {"task_id": "a11eaf73-a649-2fc0-4da0-3a2205d07822", "file": "hoptiendo_12062026.mp3", "meeting": "hoptiendo_12062026 - recreate 1", "size_mb": 127.09, "processing": 2652, "audio_duration": 8907.684, "status": "completed", "error": null}, {"task_id": "18fa7391-fb73-03a1-4c06-3a21cd73d767", "file": "Androi - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Androi - Team phát triển - Họp tiến độ 12062026", "size_mb": 127.09, "processing": 2584, "audio_duration": 8891.004, "status": "completed", "error": null}, {"task_id": "b6402ece-3493-91b9-2985-3a21cd464f97", "file": "Maxhub - Team phát triển - Họp tiến độ 12062026.mp3", "meeting": "Maxhub - Team phát triển - Họp tiến độ 12062026", "size_mb": 183.29, "processing": 2559, "audio_duration": 8927.452, "status": "completed", "error": null}, {"task_id": "5774f5e9-5450-9753-3361-3a220acbc67a", "file": "260623_2215.mp3", "meeting": null, "size_mb": 247.7, "processing": 2122, "audio_duration": 6485.868, "status": "completed", "error": null}, {"task_id": "e2c5ac1a-056d-6882-714e-3a225c4358ce", "file": "hn bcdtinh 02062026-01_02_09CH.wav", "meeting": "HỘI NGHỊ BAN CHỈ ĐẠO TỈNH", "size_mb": 40.22, "processing": 1589, "audio_duration": 7222.224, "status": "completed", "error": null}, {"task_id": "f92ba6c3-5e57-fd86-7865-3a21c6b95af7", "file": "team phát triển - họp tiến độ 2026-06-06.mp3", "meeting": "test (gemma)", "size_mb": 104.71, "processing": 1431, "audio_duration": 6860.444, "status": "completed", "error": null}], "failed_cancelled": [{"task_id": "294aed74-94ef-2213-d126-3a225c2acc4a", "file": "thu-tuong-trinh-bay.mp3", "meeting": "test", "size_mb": 33.71, "processing": 723, "audio_duration": null, "status": "cancelled", "error": null}, {"task_id": "60a62935-3732-c662-6ab3-3a22164d4847", "file": "AGS.m4a", "meeting": null, "size_mb": 173.42, "processing": 466, "audio_duration": null, "status": "failed", "error": "Task interrupted by application restart"}, {"task_id": "ddc5b4f7-49ce-b29d-9764-3a22163230bd", "file": "AGS.m4a", "meeting": null, "size_mb": 173.42, "processing": 445, "audio_duration": null, "status": "failed", "error": "Task interrupted by application restart"}, {"task_id": "2d235608-6a55-3ee3-6e8a-3a22159f1734", "file": "AGS.m4a", "meeting": null, "size_mb": 173.42, "processing": 448, "audio_duration": null, "status": "failed", "error": "Task interrupted by application restart"}, {"task_id": "d9d2f3a6-3370-797f-df7c-3a2215679824", "file": "AGS.m4a", "meeting": null, "size_mb": 173.42, "processing": 480, "audio_duration": null, "status": "failed", "error": null}, {"task_id": "6b47c7c0-f261-7644-b424-3a220aaeb30e", "file": "hopdautuan.mp3", "meeting": "test hop dau tuan", "size_mb": 22.07, "processing": 61, "audio_duration": null, "status": "cancelled", "error": null}, {"task_id": "3e1c1910-7705-d652-8d50-3a2209ca155a", "file": "Bản ghi mới 7.m4a", "meeting": "TT1597 - Giày Mun Shoes - 24/06", "size_mb": 11.04, "processing": 11, "audio_duration": null, "status": "failed", "error": "Error opening 'temp/workspace_3e1c1910-7705-d652-8d50-3a2209ca155a/input/c0a3f687-a511-4a0f-abcc-9b50d53c5a36.m4a': Format not recognised."}, {"task_id": "b70d13ea-f746-decf-f80d-3a2209c54602", "file": "Bản ghi mới 7.m4a", "meeting": "TT1597 - Giày Mun Shoes - 24/06", "size_mb": 11.04, "processing": 27, "audio_duration": null, "status": "failed", "error": "Error opening 'temp/workspace_b70d13ea-f746-decf-f80d-3a2209c54602/input/c62878bd-636f-45f9-aaa8-b3de3357731a.m4a': Format not recognised."}, {"task_id": "e556cb78-d519-919a-4ede-3a220648ffa0", "file": "hopdautuan.mp3", "meeting": "hopdautuan test", "size_mb": 22.07, "processing": 140, "audio_duration": null, "status": "cancelled", "error": null}, {"task_id": "3b9cc769-96a7-d509-7d68-3a22061e08c8", "file": "hoptiendo_maxhub.mp3", "meeting": "hoptiendo maxhub - recreate", "size_mb": 183.29, "processing": 481, "audio_duration": null, "status": "failed", "error": "Task interrupted by application restart"}, {"task_id": "57774426-2b98-83b0-b510-3a22061901be", "file": "hoptiendo_maxhub.mp3", "meeting": "hoptiendo maxhub - recreate", "size_mb": 183.29, "processing": 271, "audio_duration": null, "status": "failed", "error": "Task interrupted by application restart"}, {"task_id": "7bc1eb3f-a70e-b0c2-0c95-3a2205bb1d85", "file": "hoptiendo_12062026.mp3", "meeting": "hoptiendo_12062026 - recreate", "size_mb": 127.09, "processing": 744, "audio_duration": null, "status": "cancelled", "error": null}, {"task_id": "5c0c7781-ef79-19d7-5788-3a2205a9e6a3", "file": "hoptiendo_12062026.mp3", "meeting": "hoptiendo_12062026", "size_mb": 127.09, "processing": 849, "audio_duration": null, "status": "cancelled", "error": null}, {"task_id": "3456f40d-2964-4349-d538-3a2205842fa5", "file": "hoptiendo_12062026.mp3", "meeting": "hoptiendo 12/06/2026 - regenerate", "size_mb": 127.09, "processing": 1402, "audio_duration": null, "status": "cancelled", "error": null}], "daily_trend": [{"date": "2026-06-03", "count": 1, "avg_processing": 691.0}, {"date": "2026-06-04", "count": 1, "avg_processing": 2849.0}, {"date": "2026-06-08", "count": 6, "avg_processing": 392.5}, {"date": "2026-06-09", "count": 2, "avg_processing": 1873.5}, {"date": "2026-06-11", "count": 1, "avg_processing": 1431.0}, {"date": "2026-06-12", "count": 2, "avg_processing": 2571.5}, {"date": "2026-06-22", "count": 1, "avg_processing": 614.0}, {"date": "2026-06-23", "count": 5, "avg_processing": 789.8}, {"date": "2026-06-24", "count": 3, "avg_processing": 1035.3333333333333}, {"date": "2026-06-25", "count": 1, "avg_processing": 1117.0}, {"date": "2026-06-26", "count": 3, "avg_processing": 546.0}, {"date": "2026-06-29", "count": 2, "avg_processing": 1386.0}, {"date": "2026-06-30", "count": 1, "avg_processing": 1034.0}, {"date": "2026-07-02", "count": 2, "avg_processing": 2691.5}, {"date": "2026-07-07", "count": 2, "avg_processing": 722.5}, {"date": "2026-07-10", "count": 2, "avg_processing": 1422.0}], "generated_at": "2026-07-10 16:51:45"};
+
+    function scatterWithRegression(canvasId, points, linePoints, xLabel, yLabel, color) {
+      const ctx = document.getElementById(canvasId);
+      const datasets = [
+        {
+          type: 'scatter',
+          label: 'Task',
+          data: points.map(p => ({ x: p.x, y: p.y, label: p.label, meeting: p.meeting, task_id: p.task_id })),
+          backgroundColor: color,
+          pointRadius: 4,
+        },
+      ];
+      if (linePoints.length === 2) {
+        datasets.push({
+          type: 'line',
+          label: 'Hồi quy tuyến tính',
+          data: linePoints,
+          borderColor: '#ef4444',
+          backgroundColor: 'transparent',
+          pointRadius: 0,
+          borderWidth: 2,
+          tension: 0,
+        });
+      }
+      new Chart(ctx, {
+        data: { datasets },
+        options: {
+          responsive: true,
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label(ctx) {
+                  const raw = ctx.raw;
+                  const lines = [`${xLabel}: ${raw.x}`, `${yLabel}: ${raw.y}`];
+                  if (raw.label) lines.push(`File: ${raw.label}`);
+                  if (raw.meeting) lines.push(`Meeting: ${raw.meeting}`);
+                  if (raw.task_id) lines.push(`Task: ${raw.task_id}`);
+                  return lines;
+                },
+              },
+            },
+            legend: { position: 'bottom' },
+          },
+          scales: {
+            x: { title: { display: true, text: xLabel } },
+            y: { title: { display: true, text: yLabel } },
+          },
+        },
+      });
+    }
+
+    new Chart(document.getElementById('statusChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ["uistatus", "--------", "completed", "cancelled", "failed"],
+        datasets: [{ data: [1, 1, 37, 6, 8], backgroundColor: ['#22c55e','#ef4444','#f59e0b','#3b82f6','#9ca3af'] }],
+      },
+      options: { plugins: { legend: { position: 'bottom' } } },
+    });
+
+    new Chart(document.getElementById('bucketChart'), {
+      type: 'bar',
+      data: {
+        labels: ["0–5 MB", "5–25 MB", "25–70 MB", "70–130 MB", "130+ MB"],
+        datasets: [
+          {
+            label: 'Median processing (s)',
+            data: [117, 495, 1034, 1117, 2559],
+            backgroundColor: '#2563eb',
+          },
+          {
+            label: 'Số task',
+            data: [5, 9, 9, 9, 3],
+            backgroundColor: '#93c5fd',
+            yAxisID: 'y1',
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Giây' } },
+          y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false } },
+        },
+      },
+    });
+
+    scatterWithRegression(
+      'fileSizeChart',
+      analysis.file_size_points,
+      analysis.file_stats.line,
+      'File Size (MB)',
+      'Processing (s)',
+      'rgba(37, 99, 235, 0.65)',
+    );
+    scatterWithRegression(
+      'audioChart',
+      analysis.audio_points,
+      analysis.audio_stats.line,
+      'Audio Duration (s)',
+      'Processing (s)',
+      'rgba(16, 185, 129, 0.65)',
+    );
+    scatterWithRegression(
+      'e2eChart',
+      analysis.end_to_end_points,
+      analysis.e2e_stats.line,
+      'File Size (MB)',
+      'End-to-End (s)',
+      'rgba(245, 158, 11, 0.65)',
+    );
+
+    const trend = analysis.daily_trend;
+    new Chart(document.getElementById('trendChart'), {
+      type: 'line',
+      data: {
+        labels: trend.map(t => t.date),
+        datasets: [
+          {
+            label: 'Avg processing (s)',
+            data: trend.map(t => t.avg_processing),
+            borderColor: '#2563eb',
+            tension: 0.2,
+          },
+          {
+            label: 'Số task',
+            data: trend.map(t => t.count),
+            borderColor: '#9ca3af',
+            yAxisID: 'y1',
+            tension: 0.2,
+          },
+        ],
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true },
+          y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false } },
+        },
+      },
+    });
+  </script>
+</body>
+</html>

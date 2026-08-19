@@ -55,4 +55,18 @@ routes:
       - hop-khong-giay
       - ecabinet
 
+  # FILL_ME là CỐ Ý — chưa chốt bug MyMeeting log vào board nào (pending/ Q-MYM-20).
+  # Để nguyên cho tới khi PM trả lời: log-bug sẽ dừng lại hỏi thay vì log nhầm sang eCabinet.
+  MyMeeting:
+    repoRoot: projects/MyMeeting
+    adoProject: FILL_ME
+    adoTeam:
+    workItemType: Issue
+    bugListFile: projects/MyMeeting/defects/BUG-LIST.md
+    aliases:
+      - mymeeting
+      - meeting-note
+      - meetingnotes
+      - asr
+
 fallback: PROJECT_UNKNOWN
