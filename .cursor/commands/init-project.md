@@ -1,24 +1,32 @@
-Dựng dự án mới theo đúng format QA Workflow v1.1.
+Đọc tài liệu dự án mới rồi viết README giúp tester hiểu nghiệp vụ.
 
 **Đọc `.claude/skills/init-project/SKILL.md` và làm theo đúng từng phase.**
 
-Tên dự án là phần người dùng gõ sau tên lệnh.
+Luồng: user tạo `projects/<TenDuAn>/` và đẩy doc vào → agent đọc → viết README → dựng nốt cây.
 
-Bốn chỗ không được bỏ qua:
+Năm chỗ không được bỏ qua:
 
-- **Phase 0 — cổng đầu vào.** Thiếu tên dự án / BASE_URL / "có được mutate không" → **DỪNG**, chưa
-  tạo gì. Dựng dự án mà không biết bắn vào đâu là dựng một cái vỏ. Ba mục còn lại (tài liệu nguồn,
-  ADO, số vai trò) thiếu thì ghi `pending/` rồi chạy tiếp.
-- **Hai câu hỏi thêm.** *"Sản phẩm có mấy hệ đang chạy?"* — từ 2 hệ trở lên phải ghi cả danh sách
-  kèm cảnh báo, vì chạy nhầm hệ không làm script chết mà chỉ làm báo cáo sai. *"Có bộ dữ liệu nào
-  phải giữ giữa các lượt chạy không?"* — có thì đăng ký đủ 4 cột theo `D-01`.
-- **Không bịa.** Chưa biết thì ghi `⚠ CHƯA CÓ — cần hỏi <ai>`. README điền đầy bằng giá trị nghe
-  hợp lý còn tệ hơn README bỏ trống, vì nó ngăn người ta đi hỏi.
-- **Không tạo thư mục rỗng cho đủ 5 tầng.** Chỉ 4 file tri thức (README, decisions.md, not-a-bug.md,
-  pending/) và `defects/` tạo ngay; các tầng khác tạo khi có nội dung.
+- **Phase 0 đọc HẾT tài liệu trước, chưa hỏi gì.** Hỏi trước khi đọc thì hỏi trúng thứ tài liệu đã
+  trả lời. Hai bẫy kiểm ngay: file trùng tên gần giống nhau (đã dính: `CHINH-THUC` 30 chức năng vs
+  `THAM-KHAO-V4` 44 — **hỏi bản nào chuẩn**, đừng tự chọn bản mới hơn), và tài liệu mâu thuẫn nhau.
 
-Bố cục bên trong tầng là **tự do**: chia theo mảng nghiệp vụ thì mảng làm tầng con
-(`testcases/<mảng>/`); automation gắn chặt với từng bộ case thì để `testcases/<bộ>/scripts/`.
+- **Luồng nghiệp vụ là phần quan trọng nhất.** Vẽ sơ đồ ASCII trạng thái + bước chuyển + vai trò,
+  không viết văn xuôi. Đủ: bắt đầu từ đâu · tên chính xác từng trạng thái · mỗi bước do vai trò nào
+  · nhánh rẽ (từ chối/trả lại/thu hồi/hết hạn) đi về đâu · điểm không quay lui được.
 
-Đăng ký `bug-routing.yml` (dùng `FILL_ME` khi chưa có ADO — nó khiến log-bug dừng lại và hỏi thay vì
-đoán nhầm). Sprint path phải **lấy từ API `classificationnodes`**, không tự đặt tên.
+- **Không bịa nghiệp vụ.** Mỗi khối phải trích được nguồn (tên file + mục). Không trích được thì đó
+  là **câu hỏi**, không phải kiến thức. Chỗ tài liệu không nói rõ thì ghi thẳng `⚠` vào sơ đồ —
+  **đừng làm mượt bằng phỏng đoán**. Lỗ hổng nhìn thấy được thì có người đi hỏi; lỗ hổng đã lấp thì
+  không ai biết mà hỏi.
+
+- **README là "theo tài liệu", chưa phải "theo hệ thống thật".** Hai thứ đã từng lệch nhau (MTTQ).
+  Ghi rõ điều đó trong file.
+
+- **Phase 2 chỉ hỏi thứ tài liệu không trả lời được**, gom một lần. Nhóm CHẶN: BASE_URL, có được
+  mutate không, có dữ liệu thật không. Nhóm không chặn → `pending/`.
+
+Hai câu hỏi thêm, mỗi câu đã cứu một đợt test: *"sản phẩm có mấy hệ đang chạy?"* và *"có bộ dữ liệu
+nào phải giữ giữa các lượt chạy không?"*
+
+Phép thử cuối: đọc lại như người chưa biết gì — trả lời được cả 3 câu (hệ thống phục vụ ai · một hồ
+sơ đi qua những tay nào · tôi được đụng cái gì) thì mới xong.
