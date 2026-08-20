@@ -314,3 +314,113 @@ sách đó **rơi vào SPA** và trả về `200` kèm `index.html`.
    (hoặc một trường trong body), **không được** chỉ assert mã trạng thái.
 
 Ghi thành ứng viên bug #8 trong `defects/BUG-LIST.md`. **Chưa log** — chờ cổng QA (`H-02`).
+
+---
+
+## 9. Hợp đồng tích hợp chính thức — Swagger dev cấp 2026-08-20
+
+Dev gửi link Swagger + access key + một tài khoản thứ hai. **Đây là thứ Q-MYM-03 chờ từ đầu.**
+
+### 9.1 Lấy được bằng cách nào
+
+Swagger giờ **có trang cổng chắn**, nhập access key mới vào được (hôm 2026-08-19 chưa có, và
+`swagger/v1/swagger.json` khi đó trả **500** — hệ đã đổi giữa hai ngày, xem §9.5):
+
+```bash
+curl -sk -c cj.txt "https://mymeeting.vn:8443/swagger/index.html?access_key=<KEY>"
+curl -sk -b cj.txt "https://mymeeting.vn:8443/swagger/v1/swagger.json" -o swagger.json
+```
+
+Access key nằm ở `account.md` (đã `.gitignore`). Bản spec đã tải về:
+[`docs/swagger-v2-tich-hop.json`](docs/swagger-v2-tich-hop.json) — commit được, **không chứa key**.
+
+### 9.2 Spec này là gì
+
+> **`API STT — Tích hợp (/api/v2)`** · `openapi 3.0.4` · version `v2`
+> *"REST cho đối tác tích hợp: (1) phiên live — truy vấn/tạo, (2) task bóc băng — truy vấn/tạo,
+> (3) cấu hình — settings/mẫu/người nói."*
+
+**29 path · 40 operation** — tức **chỉ ~8% của 471 endpoint** ở §3. Đây là **bề mặt dành cho đối
+tác**, không phải toàn bộ API nội bộ. Chốt luôn hai câu hỏi cũ:
+
+| Câu hỏi | Trả lời |
+|---|---|
+| Q-MYM-03 · API nào là API tích hợp | **`/api/v2`**, lớp .NET/ABP. Lớp Python ASR trong `FAQ.docx` là chuyện nội bộ, đối tác không chạm |
+| Q-MYM-25 · hai thế hệ đường dẫn | **`api/v2` là hợp đồng**. `api/app/…` **không có trong spec đối tác** |
+
+**Xác thực** (khai ở cấp toàn spec, mọi path như nhau):
+- `oauth2` — authorizationCode, scope **`STT_Server` = "API STT (đối tác)"**
+- `Bearer` — JWT, mô tả ghi rõ *"user Bearer hoặc **machine token client_credentials**"*
+  → **đây là đường hệ khách sẽ dùng**. Chưa ai cấp `client_id`/`secret` cho máy — Q-MYM-31.
+
+### 9.3 Trái tim của tích hợp: `POST /api/v2/sessions`
+
+```
+POST /api/v2/sessions        "Tạo phiên họp (idempotent theo external_meeting_id)"
+{
+  "name":                  string?,
+  "description":           string?,
+  "external_meeting_id":   string?,   ← KHOÁ ÁNH XẠ giữa hai hệ
+  "participants":          [{ "name": string?, "title": string?, "role": string? }],
+  "content_list":          [string],  ← nội dung / chương trình họp
+  "expected_start_time":   date-time?,
+  "expected_end_time":     date-time?
+}
+```
+
+Trả về `SessionDto`, trong đó đáng chú ý:
+`id` · `status` · `is_active` · `is_recording` · `host_client_id` · `actual_start_time/end_time` ·
+`total_transcriptions` · `total_duration` · `speaker_identification_threshold` ·
+**`full_pipeline_task_ids[]`** ← nối phiên live sang task bóc băng · `audio_download_url` ·
+`live_brief_auto_dismiss_seconds` / `live_brief_extract_notes` / `live_brief_extract_tasks`.
+
+**Đọc ra ba điều lớn:**
+1. **`external_meeting_id` là khoá ánh xạ** — hệ khách truyền id cuộc họp của họ, MyMeeting tạo phiên
+   **idempotent** theo id đó. Trả lời phần lớn Q-MYM-13.
+2. **`participants[]` là đường danh sách người dự đi vào** — có `name`/`title`/`role`. Đây là nguồn
+   để gọi đúng tên người nói. Liên quan Q-MYM-12/19.
+3. **`full_pipeline_task_ids[]`** trả lời một nửa Q-MYM-14: kết thúc phiên thì sinh ra task bóc băng,
+   và id task nằm ngay trong phiên.
+
+### 9.4 🔴 Ba lỗ hổng của chính bản hợp đồng này
+
+Đây **không phải lỗi sản phẩm** — là thiếu sót của tài liệu hợp đồng, mà với API dành cho đối tác
+thì hậu quả ngang nhau: bên kia không biết phải xử lý gì khi có chuyện.
+
+| # | Thiếu gì | Đo được | Hậu quả |
+|---|---|---|---|
+| 1 | **Không có mã lỗi nào được tài liệu hoá** | **40/40 operation chỉ khai `200`**. Không `400`, `401`, `403`, `404`, `409`, `422`, `429` | Đối tác không biết gọi sai thì nhận gì. Cộng với chuyện cổng 443 trả `200`+HTML (§8) thì thành: **không có cách nào phân biệt thành công với thất bại theo tài liệu** |
+| 2 | **Không có ràng buộc dữ liệu nào** | `maxLength` 0 · `minLength` 0 · `enum` 0 · `pattern` 0 trên toàn spec (chỉ 2 chỗ `min/max`, là phân trang) | Không biết `priority` nhận giá trị gì, `language` nhận mã nào, tên dài bao nhiêu thì bị chặn → **không viết được case biên** (Q-MYM-08) |
+| 3 | **Không trường nào đánh dấu bắt buộc** | `POST /processing/file` — kể cả `file` cũng **không** `required` | Gửi thiếu `file` thì sao? Gửi phiên không có `external_meeting_id` thì idempotent theo gì? |
+
+Ngoài ra, bề mặt đối tác **không có**: xoá/huỷ/chạy lại task · biên bản & tóm tắt
+(`summary/tasks/…`) · webhook. Nghĩa là theo tài liệu, đối tác **không có đường dọn dữ liệu mình
+tạo ra** — chạm thẳng `D-01`/`D-02`, xem Q-MYM-16.
+
+### 9.5 Hệ đã đổi giữa hai ngày — phải nhớ khi đọc lại số cũ (`E-02`)
+
+| | 2026-08-19 | 2026-08-20 |
+|---|---|---|
+| `:8443/swagger/index.html` | `200`, Swagger UI mở tự do | `401` → trang cổng hỏi access key |
+| `:8443/swagger/v1/swagger.json` | **`500`** | `200` sau khi qua cổng |
+
+Tức bản Swagger hỏng hôm qua **đã được sửa và bọc thêm cổng**. Q-MYM-24 đóng.
+
+> **Chưa kiểm lại được** ứng viên bug #8 (cổng 443 nuốt lỗi thành `200`+HTML): lượt đo hôm qua chạy
+> **có token**, hôm nay chưa lấy được token nên **không so được** (`E-04` — đổi điều kiện thì không
+> so). Phải chạy lại thư mục `07 · Đối chứng hai cổng` trong Postman sau khi có token.
+
+### 9.6 Grant `password` — đã thử, KHÔNG dùng được
+
+```
+POST /connect/token  grant_type=password  client_id=STT_Server_React
+→ {"error":"unauthorized_client",
+   "error_description":"This client application is not allowed to use the specified grant type."}
+```
+
+`.well-known/openid-configuration` khai `password` trong `grant_types_supported`, nhưng đó là danh
+sách **của máy chủ**, không phải của từng client. **Bài học chung:** discovery nói máy chủ *hỗ trợ*,
+không nói client *được phép*.
+
+→ Lấy token bằng **authorization_code + PKCE**, đúng như dev hướng dẫn. Tham số đã cấu hình sẵn
+trong collection Postman (`00 · Xác thực`).

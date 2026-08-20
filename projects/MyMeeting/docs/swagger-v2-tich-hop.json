@@ -1,0 +1,3475 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "API STT — Tích hợp (/api/v2)",
+    "description": "REST cho đối tác tích hợp: (1) phiên live — truy vấn/tạo, (2) task bóc băng — truy vấn/tạo, (3) cấu hình — settings/mẫu/người nói. Swagger UI được bảo vệ bằng App:Swagger:AccessKey; Try-it-out vẫn cần OAuth2 (PKCE) hoặc Bearer.",
+    "version": "v2"
+  },
+  "paths": {
+    "/api/v{version}/settings/bien-ban": {
+      "get": {
+        "tags": [
+          "Cài đặt — Biên bản"
+        ],
+        "summary": "Lấy cấu hình biên bản",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Cài đặt — Biên bản"
+        ],
+        "summary": "Cập nhật cấu hình biên bản",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.BienBan.BienBanSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/settings/branding": {
+      "get": {
+        "tags": [
+          "Cài đặt — Thương hiệu"
+        ],
+        "summary": "Lấy cấu hình thương hiệu (nội bộ tenant)",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Cài đặt — Thương hiệu"
+        ],
+        "summary": "Cập nhật cấu hình thương hiệu",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsUpdateDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsUpdateDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/settings/branding/public": {
+      "get": {
+        "tags": [
+          "Cài đặt — Thương hiệu"
+        ],
+        "summary": "Lấy branding công khai (embed/iframe)",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Branding.BrandingSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/settings/meeting-loai-cuoc-hop": {
+      "get": {
+        "tags": [
+          "Cài đặt — Loại cuộc họp"
+        ],
+        "summary": "Lấy danh mục loại cuộc họp",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Cài đặt — Loại cuộc họp"
+        ],
+        "summary": "Cập nhật danh mục loại cuộc họp",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/processing/file": {
+      "post": {
+        "tags": [
+          "Bóc băng — Tải file"
+        ],
+        "summary": "Tải file audio lên để bóc băng",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "language": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "string"
+                  },
+                  "useEnhancer": {
+                    "type": "boolean"
+                  },
+                  "diagnostic": {
+                    "type": "boolean"
+                  },
+                  "identificationThreshold": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "identificationMargin": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "templateId": {
+                    "type": "string"
+                  },
+                  "templateSystemPrompt": {
+                    "type": "string"
+                  },
+                  "phase2MinSeconds": {
+                    "type": "number",
+                    "format": "double",
+                    "nullable": true
+                  },
+                  "phase2MaxSeconds": {
+                    "type": "number",
+                    "format": "double",
+                    "nullable": true
+                  },
+                  "phase2GapSeconds": {
+                    "type": "number",
+                    "format": "double",
+                    "nullable": true
+                  },
+                  "meetingTitle": {
+                    "type": "string"
+                  },
+                  "meetingMetadata": {
+                    "type": "string"
+                  },
+                  "includeSpeakersSnapshot": {
+                    "type": "boolean"
+                  },
+                  "reference_documents": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskCreateResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskCreateResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskCreateResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/processing/status/{taskId}": {
+      "get": {
+        "tags": [
+          "Bóc băng — Tác vụ"
+        ],
+        "summary": "Lấy trạng thái tác vụ bóc băng",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskStatusResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskStatusResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskStatusResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/processing/result/{taskId}": {
+      "get": {
+        "tags": [
+          "Bóc băng — Tác vụ"
+        ],
+        "summary": "Lấy kết quả bóc băng (transcript)",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_word_timings",
+            "in": "query",
+            "description": "Bao gồm word timings trong kết quả.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/processing/result/{taskId}/conversation": {
+      "get": {
+        "tags": [
+          "Bóc băng — Tác vụ"
+        ],
+        "summary": "Lấy hội thoại theo segment",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "skipCount",
+            "in": "query",
+            "description": "Số bản ghi bỏ qua (phân trang).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "maxResultCount",
+            "in": "query",
+            "description": "Số bản ghi tối đa trả về.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskConversationPageDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskConversationPageDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskConversationPageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/processing/result/{taskId}/words": {
+      "get": {
+        "tags": [
+          "Bóc băng — Tác vụ"
+        ],
+        "summary": "Lấy word timings theo segment",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from_segment",
+            "in": "query",
+            "description": "Segment bắt đầu (word timings).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "to_segment",
+            "in": "query",
+            "description": "Segment kết thúc (word timings).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 50
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskResultWordsPageDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskResultWordsPageDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskResultWordsPageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/processing/tasks": {
+      "get": {
+        "tags": [
+          "Bóc băng — Tác vụ"
+        ],
+        "summary": "Danh sách tác vụ bóc băng",
+        "parameters": [
+          {
+            "name": "Search",
+            "in": "query",
+            "description": "Từ khóa tìm kiếm.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "description": "Lọc theo trạng thái tác vụ.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Sorting",
+            "in": "query",
+            "description": "Sắp xếp (ví dụ: creationTime desc).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SkipCount",
+            "in": "query",
+            "description": "Số bản ghi bỏ qua (phân trang).",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MaxResultCount",
+            "in": "query",
+            "description": "Số bản ghi tối đa trả về.",
+            "schema": {
+              "maximum": 2147483647,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskListPagedResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskListPagedResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskListPagedResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/sessions": {
+      "get": {
+        "tags": [
+          "Phiên họp trực tuyến"
+        ],
+        "summary": "Danh sách phiên họp trực tuyến",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Trang (bắt đầu từ 1).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "description": "Số bản ghi mỗi trang.",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          },
+          {
+            "name": "external_meeting_id",
+            "in": "query",
+            "description": "Mã họp đối tác — lọc phiên đã tạo (idempotent).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionListResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionListResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionListResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Phiên họp trực tuyến"
+        ],
+        "summary": "Tạo phiên họp (idempotent theo external_meeting_id)",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.CreateSessionRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.CreateSessionRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.CreateSessionRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/sessions/{sessionId}": {
+      "get": {
+        "tags": [
+          "Phiên họp trực tuyến"
+        ],
+        "summary": "Chi tiết phiên họp",
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers": {
+      "get": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Danh sách hồ sơ người nói",
+        "parameters": [
+          {
+            "name": "include_drafts",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerListResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerListResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerListResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Tạo hồ sơ người nói",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.CreateSpeakerRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.CreateSpeakerRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.CreateSpeakerRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.CreateSpeakerResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.CreateSpeakerResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.CreateSpeakerResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/stats": {
+      "get": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Thống kê người nói",
+        "parameters": [
+          {
+            "name": "include_drafts",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerStatsDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerStatsDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerStatsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}": {
+      "get": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Chi tiết hồ sơ người nói",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Cập nhật hồ sơ người nói",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Xóa hồ sơ người nói",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/by-task/{taskId}/{diarizationSpeakerId}": {
+      "patch": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Gán người nói cho segment trên task",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "diarizationSpeakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/drafts": {
+      "delete": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Xóa bản nháp người nói",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.DeleteAllDraftSpeakersResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.DeleteAllDraftSpeakersResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.DeleteAllDraftSpeakersResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/samples": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Tải mẫu giọng cho hồ sơ",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerSampleUploadResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerSampleUploadResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerSampleUploadResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/samples/{sampleId}/audio": {
+      "get": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Tải audio mẫu giọng",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sampleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/samples/{sampleId}": {
+      "delete": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Xóa mẫu giọng",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sampleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/samples/{sampleId}/accept": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Chấp nhận mẫu giọng",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sampleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/samples/accept-task-drafts": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Chấp nhận mẫu nháp từ task",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "task_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/samples/task-drafts": {
+      "delete": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Xóa mẫu nháp từ task",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "task_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/identify": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Nhận diện người nói từ mẫu",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "margin": {
+                    "type": "number",
+                    "format": "double"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/merge": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Gộp hai hồ sơ người nói",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.MergeSpeakersRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.MergeSpeakersRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.MergeSpeakersRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/{speakerId}/task-links": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Liên kết người nói với task",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.LinkTaskSpeakerRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.LinkTaskSpeakerRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.LinkTaskSpeakerRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Gỡ liên kết người nói khỏi task",
+        "parameters": [
+          {
+            "name": "speakerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "task_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "diarization_speaker_id",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v{version}/speakers/auto-register": {
+      "post": {
+        "tags": [
+          "Người nói"
+        ],
+        "summary": "Tự đăng ký người nói từ task",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/templates": {
+      "get": {
+        "tags": [
+          "Mẫu"
+        ],
+        "summary": "Danh sách mẫu",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.TemplateListResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.TemplateListResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.TemplateListResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Mẫu"
+        ],
+        "summary": "Tạo mẫu mới",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.CreateTemplateRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.CreateTemplateRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.CreateTemplateRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.CreateTemplateResponseDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.CreateTemplateResponseDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.CreateTemplateResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/templates/{templateId}": {
+      "get": {
+        "tags": [
+          "Mẫu"
+        ],
+        "summary": "Chi tiết mẫu",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Mẫu"
+        ],
+        "summary": "Cập nhật mẫu",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.UpdateTemplateRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.UpdateTemplateRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.UpdateTemplateRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mẫu"
+        ],
+        "summary": "Xóa mẫu",
+        "parameters": [
+          {
+            "name": "templateId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "description": "Phiên bản API (dùng 2).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "STT.Business.Application.Dtos.BienBan.BienBanSettingsDto": {
+        "type": "object",
+        "properties": {
+          "to_chuc": {
+            "type": "string",
+            "nullable": true
+          },
+          "tieu_ngu": {
+            "type": "string",
+            "nullable": true
+          },
+          "thu_ky_ho_ten": {
+            "type": "string",
+            "nullable": true
+          },
+          "thu_ky_chuc_vu": {
+            "type": "string",
+            "nullable": true
+          },
+          "loai_dai_bieu": {
+            "type": "string",
+            "nullable": true
+          },
+          "chu_tri_chuc_danh_ky": {
+            "type": "string",
+            "nullable": true
+          },
+          "template_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "use_overall_opinions": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.BienBan.BienBanSettingsUpdateDto": {
+        "type": "object",
+        "properties": {
+          "to_chuc": {
+            "type": "string",
+            "nullable": true
+          },
+          "tieu_ngu": {
+            "type": "string",
+            "nullable": true
+          },
+          "thu_ky_ho_ten": {
+            "type": "string",
+            "nullable": true
+          },
+          "thu_ky_chuc_vu": {
+            "type": "string",
+            "nullable": true
+          },
+          "loai_dai_bieu": {
+            "type": "string",
+            "nullable": true
+          },
+          "chu_tri_chuc_danh_ky": {
+            "type": "string",
+            "nullable": true
+          },
+          "template_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "use_overall_opinions": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Branding.BrandingSettingsDto": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "logo_file_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "logo_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "favicon_url": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Branding.BrandingSettingsUpdateDto": {
+        "type": "object",
+        "properties": {
+          "app_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "subtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "logo_file_id": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopOptionDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "label": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopSettingsDto": {
+        "type": "object",
+        "properties": {
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.MeetingLoai.MeetingLoaiCuocHopOptionDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Sessions.CreateSessionRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "external_meeting_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionParticipantDto"
+            },
+            "nullable": true
+          },
+          "content_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "expected_start_time": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "expected_end_time": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Sessions.SessionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "external_meeting_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionParticipantDto"
+            },
+            "nullable": true
+          },
+          "content_list": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "expected_start_time": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "expected_end_time": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "actual_start_time": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "actual_end_time": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "host_client_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_transcriptions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_duration": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "speaker_identification_threshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "is_recording": {
+            "type": "boolean"
+          },
+          "audio_download_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "full_pipeline_task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "live_brief_auto_dismiss_seconds": {
+            "type": "number",
+            "format": "double"
+          },
+          "live_brief_extract_notes": {
+            "type": "boolean"
+          },
+          "live_brief_extract_tasks": {
+            "type": "boolean"
+          },
+          "expected_duration": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "audio_blob_file_entry_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Sessions.SessionListResponseDto": {
+        "type": "object",
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Sessions.SessionDto"
+            },
+            "nullable": true
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "page_size": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Sessions.SessionParticipantDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.AcceptSpeakerSampleResponseDto": {
+        "type": "object",
+        "properties": {
+          "speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "sample_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "embedding_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerRequestDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "diarization_speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "profile_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerSampleInputDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerResponseDto": {
+        "type": "object",
+        "properties": {
+          "speaker": {
+            "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+          },
+          "sample_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.AutoRegisterSpeakerSampleInputDto": {
+        "type": "object",
+        "properties": {
+          "file_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "content_base64": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.CreateSpeakerRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.CreateSpeakerResponseDto": {
+        "type": "object",
+        "properties": {
+          "speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.DeleteAllDraftSpeakersResponseDto": {
+        "type": "object",
+        "properties": {
+          "deleted_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deleted_speaker_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.LinkTaskSpeakerRequestDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "diarization_speaker_id": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.MergeSpeakersRequestDto": {
+        "type": "object",
+        "properties": {
+          "target_speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "delete_source": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.SpeakerListResponseDto": {
+        "type": "object",
+        "properties": {
+          "speakers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerProfileDto"
+            },
+            "nullable": true
+          },
+          "total_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.SpeakerProfileDto": {
+        "type": "object",
+        "properties": {
+          "speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerSampleDto"
+            },
+            "nullable": true
+          },
+          "average_embedding_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "embedding_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.SpeakerSampleDto": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "file_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "number",
+            "format": "double"
+          },
+          "embedding_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Speakers.SpeakerSegmentDto"
+            },
+            "nullable": true
+          },
+          "uploaded_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.SpeakerSampleUploadResponseDto": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "speaker_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "file_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "duration": {
+            "type": "number",
+            "format": "double"
+          },
+          "embedding_extracted": {
+            "type": "boolean"
+          },
+          "segments_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "segments_embeddings_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.SpeakerSegmentDto": {
+        "type": "object",
+        "properties": {
+          "segment_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "start_time": {
+            "type": "number",
+            "format": "double"
+          },
+          "end_time": {
+            "type": "number",
+            "format": "double"
+          },
+          "duration": {
+            "type": "number",
+            "format": "double"
+          },
+          "embedding_path": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_task_id": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.SpeakerStatsDto": {
+        "type": "object",
+        "properties": {
+          "total_speakers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_samples": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total_embeddings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "average_samples_per_speaker": {
+            "type": "number",
+            "format": "double"
+          },
+          "speakers_with_embeddings": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "draft_samples_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Speakers.UpdateSpeakerRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Templates.CreateTemplateRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "system_prompt": {
+            "type": "string",
+            "nullable": true
+          },
+          "is_default": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Templates.CreateTemplateResponseDto": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Templates.SummarizationTemplateDto": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "system_prompt": {
+            "type": "string",
+            "nullable": true
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "updated_at": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Templates.TemplateListResponseDto": {
+        "type": "object",
+        "properties": {
+          "templates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Dtos.Templates.SummarizationTemplateDto"
+            },
+            "nullable": true
+          },
+          "total_count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Dtos.Templates.UpdateTemplateRequestDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "system_prompt": {
+            "type": "string",
+            "nullable": true
+          },
+          "is_default": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.ConversationDerivativesPipelineStatusDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "started_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.PostSummaryPipelineStatusDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "phase": {
+            "type": "string",
+            "nullable": true
+          },
+          "chunk_done": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "chunk_total": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "started_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskConversationPageDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "total_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skip": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "take": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskConversationSegmentDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskConversationSegmentDto": {
+        "type": "object",
+        "properties": {
+          "segment_index": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "speaker": {
+            "type": "string",
+            "nullable": true
+          },
+          "start": {
+            "type": "number",
+            "format": "double"
+          },
+          "end": {
+            "type": "number",
+            "format": "double"
+          },
+          "text": {
+            "type": "string",
+            "nullable": true
+          },
+          "word_count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "confidence": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskCreateResponseDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "file_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "number",
+            "format": "double"
+          },
+          "file_info": {
+            "type": "object",
+            "additionalProperties": {
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "meeting_title": {
+            "type": "string",
+            "nullable": true
+          },
+          "speakers_in_snapshot": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "queue_position": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskListItemDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "progress": {
+            "type": "number",
+            "format": "double"
+          },
+          "current_step": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "number",
+            "format": "double"
+          },
+          "started_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "completed_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "error_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "meeting_title": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskListPagedResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskListItemDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskListStatsDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskListStatsDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "running": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "awaiting": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskResultWordDto": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "nullable": true
+          },
+          "start": {
+            "type": "number",
+            "format": "double"
+          },
+          "end": {
+            "type": "number",
+            "format": "double"
+          },
+          "probability": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskResultWordGroupDto": {
+        "type": "object",
+        "properties": {
+          "segment_index": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskResultWordDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskResultWordsPageDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "from_segment": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to_segment": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskResultWordGroupDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskStatusResponseDto": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "file_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "progress": {
+            "type": "number",
+            "format": "double"
+          },
+          "current_step": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "number",
+            "format": "double"
+          },
+          "started_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "completed_at": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "error_message": {
+            "type": "string",
+            "nullable": true
+          },
+          "meeting_title": {
+            "type": "string",
+            "nullable": true
+          },
+          "source_session_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "step_progress": {
+            "$ref": "#/components/schemas/STT.Business.Application.Processing.TaskStatusStepProgressDto"
+          },
+          "conversation_derivatives_pipeline": {
+            "$ref": "#/components/schemas/STT.Business.Application.Processing.ConversationDerivativesPipelineStatusDto"
+          },
+          "post_summary_pipeline": {
+            "$ref": "#/components/schemas/STT.Business.Application.Processing.PostSummaryPipelineStatusDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "STT.Business.Application.Processing.TaskStatusStepProgressDto": {
+        "type": "object",
+        "properties": {
+          "preprocessing": {
+            "type": "number",
+            "format": "double"
+          },
+          "enhancement": {
+            "type": "number",
+            "format": "double"
+          },
+          "transcription": {
+            "type": "number",
+            "format": "double"
+          },
+          "diarization": {
+            "type": "number",
+            "format": "double"
+          },
+          "speaker_identification": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "oauth2": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://mymeeting.vn:8443/connect/authorize",
+            "tokenUrl": "https://mymeeting.vn:8443/connect/token",
+            "scopes": {
+              "STT_Server": "API STT (đối tác)"
+            }
+          }
+        }
+      },
+      "Bearer": {
+        "type": "http",
+        "description": "JWT access token. Ví dụ: Bearer eyJhbGciOi... (user Bearer hoặc machine token client_credentials).",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2": [ ]
+    },
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Bóc băng — Tác vụ",
+      "description": "Trạng thái, kết quả và quản lý tác vụ bóc băng"
+    },
+    {
+      "name": "Bóc băng — Tải file",
+      "description": "Tải file audio lên hàng đợi bóc băng"
+    },
+    {
+      "name": "Cài đặt — Biên bản",
+      "description": "Cấu hình mẫu biên bản mặc định"
+    },
+    {
+      "name": "Cài đặt — Loại cuộc họp",
+      "description": "Danh mục loại cuộc họp"
+    },
+    {
+      "name": "Cài đặt — Thương hiệu",
+      "description": "Logo, màu và branding tenant"
+    },
+    {
+      "name": "Mẫu",
+      "description": "Mẫu prompt / biên bản"
+    },
+    {
+      "name": "Người nói",
+      "description": "Hồ sơ giọng, mẫu và nhận diện người nói"
+    },
+    {
+      "name": "Phiên họp trực tuyến",
+      "description": "Tạo/quản lý phiên live, overlay brief, chuyển full pipeline"
+    }
+  ]
+}

@@ -5,10 +5,11 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
-**Đang treo: 29 câu — 7 câu CHẶN (Q-MYM-01 … Q-MYM-05, Q-MYM-29, Q-MYM-30).**
+**Đang treo: 30 câu — 6 câu CHẶN (Q-MYM-01, Q-MYM-02, Q-MYM-04, Q-MYM-05, Q-MYM-29, Q-MYM-30).**
 
-Q-MYM-24 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
-Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, đã sửa; xem `../decisions.md` D-05.
+Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
+Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `API-MAP.md` §9.
+**Đã đóng:** Q-MYM-03 · Q-MYM-23 · Q-MYM-24 · Q-MYM-25 — xem `../decisions.md`.
 
 ---
 
@@ -38,22 +39,6 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
 
 ---
 
-### Q-MYM-03 · API nào là API cần test, và tài liệu hợp đồng ở đâu?
-- **Điền vào:** `README.md` §3 — dòng «API tích hợp», cột "Chức năng chính"
-- **Phát sinh:** tài liệu mô tả **hai lớp API khác nhau** mà không nói lớp nào dùng để tích hợp:
-  - lớp **Python ASR**: `POST /api/v1/upload` · `/api/v1/file` · `/api/v1/process` ·
-    `GET /api/v1/status/{task_id}` · `/api/v1/result/{task_id}` · `/api/v1/speakers` ·
-    `/api/v1/health` · `/api/v1/stats` + WebSocket (nguồn: `FAQ ...docx`)
-  - lớp **.NET/ABP của MyMeeting**: bảng `SttAudioProcessingSubmissions`, đa tenant, chính lớp này
-    đẩy task sang Python (nguồn: `20260710_task_status_view.sql`)
-- **Vấn đề:** hệ khách sẽ gọi vào lớp nào? QA test lớp nào? Có Swagger / OpenAPI / collection Postman
-  không — bản nào là nguồn sự thật? Swagger sinh tự động từ code hay viết tay?
-- **Ảnh hưởng:** **chặn toàn bộ việc dựng bộ case API.** Không có hợp đồng thì mọi kỳ vọng đều là
-  phỏng đoán (`K-01`).
-- **Cần ai trả lời:** Dev
-
----
-
 ### Q-MYM-04 · Nhúng vào hệ khách bằng cách nào?
 - **Điền vào:** `README.md` §1 — đoạn "Phạm vi đợt test này"
 - **Phát sinh:** PO nói "tích hợp các UI/chức năng phiên họp trực tuyến, chi tiết bóc băng và cấu
@@ -61,6 +46,14 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
 - **Vấn đề:** nhúng `iframe`? micro-frontend? Bên khách tự dựng UI rồi gọi API MyMeeting? Ai giữ
   phiên đăng nhập — SSO, token chuyển tiếp, hay người dùng đăng nhập hai lần? Người dùng bên khách
   ánh xạ sang **tenant** nào của MyMeeting? File ghi âm lưu ở bên nào?
+- **Đã có câu trả lời một phần 2026-08-20 (Swagger đối tác):** khoá ánh xạ giữa hai hệ là
+  **`external_meeting_id`** — hệ khách truyền id cuộc họp của họ vào `POST /api/v2/sessions`,
+  MyMeeting tạo phiên **idempotent** theo id đó. Danh sách người dự đi kèm ngay trong payload
+  (`participants[]` gồm `name`/`title`/`role`), và phiên nối sang task bóc băng qua
+  **`full_pipeline_task_ids[]`**. Xem `API-MAP.md` §9.3.
+- **Nhưng vẫn chưa biết:** ai gọi ai trước (hệ khách tạo phiên, hay MyMeeting hỏi sang?), người dùng
+  bên khách ánh xạ sang **tenant** nào, phần UI nhúng bằng cách gì, ai giữ phiên đăng nhập. Swagger
+  chỉ mô tả **hợp đồng REST**, không mô tả **cách nhúng giao diện** — mà PO nói đợt này nhúng cả UI.
 - **Ảnh hưởng:** quyết định **toàn bộ hình dạng bộ test**. Nhúng `iframe` thì phải test cookie
   bên thứ ba, CSP, `X-Frame-Options`, kích thước khung; gọi API thì phải test hợp đồng và phân quyền
   chéo — hai bộ case gần như không giao nhau. **Không đoán được**: đây là hệ của đơn vị khác.
@@ -101,6 +94,10 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
   chéo tenant**.
 - **Còn lại:** cần **tài khoản ít quyền hơn** trong cùng tenant, và **tài khoản ở tenant khác**. Hiện
   mọi case đều chạy bằng tài khoản có quyền — chưa chứng minh được chiều "không có quyền thì bị chặn".
+- **Đã có thêm 2026-08-20:** dev cấp **tài khoản thứ hai** `user_DEV` (xem `account.md`). **Chưa đo
+  quyền** — chạy `00 · Quyền của tài khoản hiện tại` bằng cả hai tài khoản rồi so. Nếu quyền khác
+  nhau thì đây chính là tài khoản đã chờ từ đầu; nếu giống hệt thì vẫn chưa kiểm được gì.
+- **Vẫn thiếu:** tài khoản ở **tenant khác** — không có thì không kiểm được cách ly giữa hai tenant.
 - **Ảnh hưởng:** cả nhóm case phân quyền + IDOR. Cần **2 tài khoản khác chủ sở hữu** mới test được.
 - **Cần ai trả lời:** Dev / BA
 
@@ -208,6 +205,15 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
     đã stream? Nếu giữa chừng mất mạng thì bản cuối có thủng đoạn không?
   - Kết quả "tạm" (giai đoạn 1) bị thay bằng kết quả "cuối" (giai đoạn 2) — nếu người dùng đang sửa
     tay đúng đoạn đó thì sửa đổi có bị đè không?
+- **Đã có một phần 2026-08-20 (Swagger đối tác):** bề mặt đối tác chỉ có **3 endpoint** cho phiên
+  trực tuyến — `GET /sessions`, `POST /sessions`, `GET /sessions/{id}`. `SessionDto` trả về
+  `status` · `is_active` · `is_recording` · `host_client_id` · `actual_start_time/end_time` ·
+  `total_transcriptions` · **`full_pipeline_task_ids[]`** (kết thúc phiên → sinh task bóc băng, id
+  nằm ở đây) · `audio_download_url` · `live_brief_*`.
+- **Vẫn trắng:** `host_client_id` chính là "audio-active-client" trong tài liệu kiến trúc — nhưng
+  **không có endpoint nào để giành/nhường quyền stream** trong bề mặt đối tác. Vậy việc đó làm qua
+  **SignalR**, không qua REST → **không test được bằng Postman**, phải lái trình duyệt hoặc có client
+  SignalR riêng. Đây là phần khó nhất của đợt test và hiện chưa có đường vào.
 - **Ảnh hưởng:** đây là **trọng tâm đợt test**; thiếu định nghĩa thì không biết kỳ vọng là gì, mọi
   FAIL đều thành `Requirement Unclear`.
 - **Cần ai trả lời:** BA / Dev
@@ -333,36 +339,6 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
 
 ---
 
-### Q-MYM-24 · Swagger có UI nhưng tài liệu OpenAPI trả 500
-- **Điền vào:** `API-MAP.md` §2 — bảng nguồn hợp đồng API
-- **Phát sinh:** `GET :8443/swagger/index.html` → 200 (UI có), nhưng
-  `GET :8443/swagger/v1/swagger.json` → **500 Internal Server Error** (cả `.yaml` cũng 500)
-- **Vấn đề:** lỗi sinh tài liệu OpenAPI. Dev có biết chưa? Có bản OpenAPI ở nơi khác không? Hiện QA
-  phải dùng `api/abp/api-definition` thay thế — được, nhưng đó là định dạng riêng của ABP, không nạp
-  thẳng vào Postman được.
-- **Ảnh hưởng:** không có hợp đồng chuẩn để đối chiếu; và bản thân Swagger hỏng cũng có thể là một
-  defect (chưa log — `H-02`).
-- **Cần ai trả lời:** Dev
-
----
-
-### Q-MYM-25 · Hai thế hệ API chạy song song — bản nào là hợp đồng của tích hợp?
-- **Điền vào:** `API-MAP.md` §3 — bảng nhóm endpoint
-- **Phát sinh:** trong 256 endpoint của module `app` có **hai bộ đường dẫn cùng chức năng**:
-  | Chức năng | Bộ cũ | Bộ mới |
-  |---|---|---|
-  | Biên bản cuộc họp | `api/app/meeting/...` (18 action) | `api/v{version}/summary/tasks/{taskId}/meeting/...` (18 action) |
-  | Cấu hình OCR | `api/ocr/settings` | `api/app/ocr-setting` |
-  | SMS · kiểu dữ liệu · nhóm dữ liệu OCR | `api/sms/...`, `api/field-data-types`, … | `api/app/sms-...`, `api/app/field-data-types`, … |
-  | Task bóc băng | `api/app/transcription-job` (5 action) | `api/v{version}/processing/tasks/...` (11 action) |
-- **Vấn đề:** bộ nào còn sống, bộ nào sắp bỏ? **Hệ khách sẽ gọi vào bộ nào?** (SPA của MyMeeting đang gọi `api/v2` — dò 2026-08-19) Hai bộ có dùng chung tầng
-  dưới không, hay đã trôi khỏi nhau? Có versioning thật (`api/v{version}` — version nào đang chạy)?
-- **Ảnh hưởng:** test nhầm bộ = test một API sắp chết. Đây là câu hỏi phải chốt **trước khi** sinh
-  test case, không phải sau.
-- **Cần ai trả lời:** Dev / kiến trúc sư
-
----
-
 ### Q-MYM-26 · Ba webhook mở ẩn danh — bảo vệ bằng gì?
 - **Điền vào:** `API-MAP.md` §4.1
 - **Phát sinh:** metadata `api/abp/api-definition` ghi `allowAnonymous: true` cho:
@@ -441,3 +417,62 @@ Q-MYM-23 (không đăng nhập được) **đã đóng** — sai mật khẩu, �
   hoặc một trường trong body, **không được** chỉ assert mã trạng thái — nếu không, case sẽ PASS trên
   endpoint không tồn tại (`E-01`).
 - **Cần ai trả lời:** Dev / DevOps
+
+---
+
+### Q-MYM-31 · Hệ khách xác thực bằng gì — chưa ai cấp machine token
+- **Điền vào:** `API-MAP.md` §9.2 — dòng `Bearer`
+- **Phát sinh:** Swagger đối tác mô tả `Bearer` là *"user Bearer hoặc **machine token client_credentials**"*
+- **Vấn đề:** hệ khách chạy máy-với-máy, không có người ngồi bấm đăng nhập — nên phải dùng
+  `client_credentials`. Nhưng **chưa ai cấp `client_id` / `client_secret`** cho việc đó. Ai cấp?
+  Mỗi đối tác một client riêng hay dùng chung? Scope nào? Token sống bao lâu, xoay vòng thế nào?
+- **Ảnh hưởng:** **không có cái này thì không test được đúng cách hệ khách sẽ gọi.** Token của
+  `user_QC` là token người dùng — quyền khác, vòng đời khác. Test bằng token người rồi kết luận cho
+  máy là sai phép đo (`E-02`).
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-MYM-32 · Hợp đồng chỉ khai mã `200` — đối tác xử lý lỗi kiểu gì?
+- **Điền vào:** `API-MAP.md` §9.4 — bảng lỗ hổng, dòng 1
+- **Phát sinh:** đếm trên bản Swagger dev cấp: **40/40 operation chỉ khai `200`**. Không một mã
+  `400`, `401`, `403`, `404`, `409`, `422`, `429` nào được tài liệu hoá.
+- **Vấn đề:** gửi thiếu trường thì trả gì? Token hết hạn trả gì? `taskId` không tồn tại trả gì?
+  Trùng `external_meeting_id` trả `200` với phiên cũ hay `409`? Body lỗi có cấu trúc thế nào —
+  đo thực tế thấy ABP trả `{error:{code,message,details,validationErrors}}`, nhưng **không có trong spec**.
+- **Ảnh hưởng:** nặng gấp đôi bình thường vì cộng với ứng viên bug #8 (cổng 443 trả `200`+HTML):
+  **theo tài liệu, đối tác không có cách nào phân biệt thành công với thất bại.** Và QA thì không
+  có kỳ vọng để viết case negative — mà case negative là phần lớn giá trị của lane `api` (`K-01`).
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-MYM-33 · Spec không có ràng buộc và không có trường bắt buộc
+- **Điền vào:** `API-MAP.md` §9.4 — bảng lỗ hổng, dòng 2 và 3
+- **Phát sinh:** quét toàn bản Swagger: `maxLength` **0** · `minLength` **0** · `enum` **0** ·
+  `pattern` **0** (chỉ 2 chỗ `min/max`, là phân trang). Và **không trường nào** đánh dấu `required`
+  — kể cả `file` ở `POST /processing/file`.
+- **Vấn đề:** `priority` nhận những giá trị nào? `language` nhận mã gì (`vi`, `vi-VN`, `Vietnamese`)?
+  `name` phiên họp dài bao nhiêu thì bị chặn? `identificationThreshold` nằm trong khoảng nào?
+  Gửi `POST /processing/file` mà không có `file` thì sao?
+- **Ảnh hưởng:** **không viết được case biên** — mà case biên là chỗ lane `api` rẻ nhất và bắt
+  được nhiều lỗi nhất. Trùng một phần với Q-MYM-08 (trần dung lượng/thời lượng).
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-MYM-34 · Bề mặt đối tác không có đường dọn dữ liệu, cũng không có webhook
+- **Điền vào:** `API-MAP.md` §9.4 — đoạn cuối
+- **Phát sinh:** so bề mặt đối tác (29 path) với API nội bộ (471 endpoint): bên đối tác **không có**
+  xoá / huỷ / chạy lại task · **không có** biên bản & tóm tắt (`summary/tasks/…`) · **không có** webhook.
+- **Vấn đề, ba nhánh:
+  1. **Dọn dữ liệu (`D-01`, `D-02`):** đối tác — và QA khi test bằng đúng bề mặt đối tác — **không có
+     đường xoá thứ mình vừa tạo**. Vậy dọn bằng gì? Dùng endpoint nội bộ thì đã không còn test đúng
+     bề mặt đối tác nữa.
+  2. **Kết quả về bằng đường nào:** không có webhook trong spec thì hệ khách phải **poll**?
+     Poll bao lâu một lần thì được phép (Q-MYM-22)? Hay có webhook nhưng không tài liệu hoá (Q-MYM-18)?
+  3. **Biên bản/tóm tắt có nằm ngoài phạm vi tích hợp thật không**, hay chỉ là spec chưa cập nhật?
+     Nếu nằm ngoài thì phần "chi tiết bóc băng" nhúng vào hệ khách lấy dữ liệu từ đâu?
+- **Ảnh hưởng:** nhánh 1 chặn việc chạy batch (không dọn được thì không được chạy nhiều lần).
+  Nhánh 3 chạm thẳng phạm vi đợt test.
+- **Cần ai trả lời:** Dev / kiến trúc sư

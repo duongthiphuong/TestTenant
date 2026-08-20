@@ -26,6 +26,35 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Lưu ý khi đổi:** ngưỡng chất lượng vẫn **chưa ai chốt** (Q-MYM-09). Có model mới mà vẫn chưa có
   ngưỡng thì đợt sau lặp lại đúng thế bí này.
 
+### D-08 · Grant `password` không dùng được — phải OAuth2 authorization_code + PKCE
+- **Chốt:** 2026-08-20 · QA đo trực tiếp
+- **Kết luận:** `POST /connect/token` với `grant_type=password`, `client_id=STT_Server_React` trả
+  `400 unauthorized_client` — *"This client application is not allowed to use the specified grant type"*.
+- **Vì sao trước đó tưởng là được:** `.well-known/openid-configuration` có khai `password` trong
+  `grant_types_supported`. **Bài học chung:** discovery nói **máy chủ hỗ trợ**, không nói **client
+  được phép** — hai chuyện khác nhau.
+- **Cách lấy token đúng:** OAuth2 `authorization_code` + PKCE (S256), đã cấu hình sẵn ở **auth cấp
+  collection** trong bộ Postman. Tham số đầy đủ ở `account.md`.
+- **Còn treo:** hệ khách sẽ dùng `client_credentials` (machine token) — chưa ai cấp
+  `client_id`/`secret`, xem `pending/` Q-MYM-31.
+
+### D-07 · Hợp đồng tích hợp là `/api/v2`, có Swagger chính thức
+- **Chốt:** 2026-08-20 · dev cấp link Swagger + access key
+- **Kết luận:** bản hợp đồng dành cho **đối tác tích hợp** là
+  **`API STT — Tích hợp (/api/v2)`**, OpenAPI 3.0.4, **29 path / 40 operation** — tức chỉ ~8% của
+  471 endpoint nội bộ. Spec đã lưu: `docs/swagger-v2-tich-hop.json`.
+- **Đóng ba câu hỏi:**
+  - **Q-MYM-03** — API cần test là `/api/v2` (lớp .NET/ABP). Lớp Python ASR là nội bộ, đối tác không chạm.
+  - **Q-MYM-25** — `api/v2` là hợp đồng; `api/app/…` **không có** trong spec đối tác.
+  - **Q-MYM-24** — Swagger đã sửa (hôm 19/08 `swagger.json` còn trả `500`) và bọc thêm trang cổng
+    hỏi access key.
+- **Hệ quả cho việc test:** phạm vi lane `api` co lại còn **29 path** thay vì 471 — nhưng phải test
+  **đúng bằng bề mặt đối tác**, vì đó mới là thứ hệ khách gọi. Dùng endpoint nội bộ để dọn dữ liệu
+  là đã ra ngoài bề mặt đó (Q-MYM-34).
+- **Ba lỗ hổng của chính bản hợp đồng**, đã ghi ở `API-MAP.md` §9.4 và thành Q-MYM-32/33/34:
+  40/40 operation chỉ khai `200` · không một ràng buộc nào (`maxLength`/`enum`/`pattern` đều bằng 0) ·
+  không trường nào bắt buộc, kể cả `file` khi tải lên.
+
 ### D-06 · `user_QC` là quản trị tenant, không phải người dùng thường
 - **Chốt:** 2026-08-19 · QA đo trực tiếp (`GET :8443/api/permissions/user-permissions`)
 - **Kết luận:** tài khoản đang có mang **62 quyền**, gồm quản lý người dùng của tenant và đủ 18 quyền
