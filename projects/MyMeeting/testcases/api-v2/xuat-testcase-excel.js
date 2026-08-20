@@ -52,6 +52,17 @@ function kiemTraId() {
   const thieuData = TEST_CASES.filter(tc => !tc.testData);
   if (thieuData.length) throw new Error('Thieu cot Test Data o: ' + thieuData.map(t => t.id).join(', '));
 
+  const ten = TEST_CASES.map(tc => tc.caseName);
+  const tenTrung = ten.filter((v, i) => ten.indexOf(v) !== i);
+  if (tenTrung.length) throw new Error('Ten case trung: ' + [...new Set(tenTrung)].join(' | '));
+
+  const daGap = new Set(); let nhomTruoc = null;
+  for (const tc of TEST_CASES) {
+    if (tc.group === nhomTruoc) continue;
+    if (daGap.has(tc.group)) throw new Error('Nhom bi mo lai (Excel se co 2 dong nhom trung): ' + tc.group + ' tai ' + tc.id);
+    daGap.add(tc.group); nhomTruoc = tc.group;
+  }
+
   const uuTienLa = ['High', 'Medium', 'Low'];
   const saiUuTien = TEST_CASES.filter(tc => !uuTienLa.includes(tc.priority));
   if (saiUuTien.length) throw new Error('Do uu tien khong hop le o: ' + saiUuTien.map(t => t.id).join(', '));
@@ -132,7 +143,9 @@ async function main() {
 
   const theoKyThuat = {};
   TEST_CASES.forEach(tc => {
-    const m = tc.group.match(/\[([A-Z]+)\]/);
+    // [A-Z0-9-] chu khong phai [A-Z]: nhom UC-11 dung nhan [E-01] — do la cong quy trinh,
+    // co y KHONG phai mot ky thuat thiet ke TC trong techniques.md (review #19).
+    const m = tc.group.match(/\[([A-Z0-9-]+)\]/);
     const tag = m ? m[1] : '(khong tag)';
     theoKyThuat[tag] = (theoKyThuat[tag] || 0) + 1;
   });

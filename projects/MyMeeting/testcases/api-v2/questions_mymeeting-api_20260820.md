@@ -1,6 +1,7 @@
 # Câu hỏi chặn việc sinh test case — MyMeeting API `/api/v2`
 
-Ngày: 2026-08-20 · sinh từ `gen-tc-manual` khi dựng 159 test case cho bề mặt đối tác
+Ngày: 2026-08-20 · sinh từ `gen-tc-manual` khi dựng bộ test case cho bề mặt đối tác
+Cập nhật sau khi áp 33 phát hiện review: **175 TC**, bao phủ **40/40 operation**, **168 TC chạy được**
 
 **File này không phải phụ lục.** Nó là thứ ép chốt đặc tả: mỗi câu dưới đây đang chặn một số
 test case cụ thể, và số đó ghi rõ bên cạnh.
@@ -18,10 +19,11 @@ Câu nào chốt được thì cập nhật cả `projects/MyMeeting/pending/REA
 | **Q2** | Gọi lại cùng `external_meeting_id` với nội dung khác thì bản nào thắng? | 2 rule trong bảng quyết định | Dev |
 | **Q3** | Spec không có `maxLength`, `enum`, `pattern`, không trường nào bắt buộc | ~18 TC | Dev |
 | **Q4** | ~~Trần dung lượng file~~ | **ĐÃ CHỐT: 500 MB, 1 file 1 task** | ✓ 2026-08-20 |
+| — | ~~Q-MYM-01 prod hay staging~~ · ~~Q-MYM-02 được mutate~~ | **ĐÃ CHỐT: staging, được mutate** | ✓ 2026-08-20 |
 | **Q5** | Bề mặt đối tác không có xoá/huỷ/chạy lại và không có webhook | dọn dữ liệu + 3 chuyển trạng thái | Dev / kiến trúc sư |
 | **Q6** | Tài khoản ít quyền hơn và tài khoản ở tenant khác | **9 TC ghi BLOCKED** | Dev |
-| **Q7** | "500 MB" là 1024 hay 1000? | độ chính xác của 3 TC biên | Dev |
-| **Q8** | Được dùng giọng người thật làm mẫu nhận dạng không? | 25 TC của UC-10 | PO / pháp chế |
+| **Q7** → `Q-MYM-35` | "500 MB" là 1024 hay 1000? | độ chính xác của 3 TC biên | Dev |
+| **Q8** → `Q-MYM-36` | Được dùng giọng người thật làm mẫu nhận dạng không? | 27 TC của UC-10 | PO / pháp chế |
 
 ---
 
@@ -36,7 +38,7 @@ cấp `client_id`/`client_secret`** cho việc đó.
 Cần biết: ai cấp · mỗi đối tác một client riêng hay dùng chung · scope nào · token sống bao lâu ·
 xoay vòng thế nào.
 
-**Vì sao không bỏ qua được:** hiện 159 TC đều chạy bằng **token người dùng**. Token người và token
+**Vì sao không bỏ qua được:** hiện toàn bộ TC đều chạy bằng **token người dùng**. Token người và token
 máy khác nhau về quyền và vòng đời — test bằng token người rồi kết luận cho token máy là **sai phép
 đo** (`E-02`), không phải chỉ là thiếu sót nhỏ.
 
@@ -109,7 +111,7 @@ Ba nhánh phải trả lời:
 
 ## Q6 · Thiếu tài khoản để kiểm phân quyền
 
-**Chặn: 9 TC phải ghi `BLOCKED`** — MM_API_10, 40, 59, 72, 120, 130, 155 và 2 charter ET-04.
+**Chặn: 7 TC + 1 charter** — `MM_API_12`, `43`, `62`, `78`, `133`, `143`, `170` (đánh số sau khi áp review) và charter ET-04.
 
 Hiện chỉ có `user_QC` (**quản trị tenant**, 62 quyền) và `user_DEV` (**chưa đo quyền**).
 
@@ -144,12 +146,12 @@ Mẫu giọng sẽ lấy từ 7 file ghi âm họp thật trong `Audio_data_test
 Cần: những người trong ghi âm có đồng ý không · hồ sơ tạo ra có xoá được hết sau test không ·
 và nếu `mymeeting.vn` là **prod** (Q-MYM-01 chưa trả lời) thì hồ sơ đó nằm cạnh dữ liệu khách thật.
 
-→ ghi mới vào `pending/`, chưa có mã `Q-MYM-*`
+→ đã vào sổ gốc `pending/README.md` thành **`Q-MYM-35`** và **`Q-MYM-36`** (2026-08-20)
 
 ---
 
 ## Việc làm được ngay, không cần chờ ai
 
-1. Chạy `00 · Quyền của tài khoản hiện tại` bằng cả `user_QC` và `user_DEV` → gỡ một nửa **Q6**.
-2. Chạy thư mục `07 · Đối chứng hai cổng` để biết ứng viên bug #8 còn hay đã sửa.
-3. Chạy 61 TC chỉ-đọc (UC-01, 03, 05, 06, 07, 11) — không đụng dữ liệu, không cần Q-MYM-02.
+1. Chạy `00 · Quyền của tài khoản hiện tại` bằng cả `user_QC` và `user_DEV` → gỡ được 6 trong 7 TC đang BLOCKED (mỗi TC đã có sẵn bước 0 làm việc này).
+2. Chạy thư mục `07 · Đối chứng hai cổng` để biết ứng viên bug #8 còn hay đã sửa — giờ có đủ 6 rule, gồm cả ô `443 × thiếu quyền` là ô nặng nhất.
+3. Chạy **168 TC** — staging và được mutate đã chốt (`decisions.md` D-09), chỉ còn 7 TC chéo tenant phải chờ.

@@ -2,7 +2,7 @@
 
 Ngày sinh: 2026-08-20 · từ blueprint `blueprint_mymeeting-api_20260820.md`
 
-Charter **không thay thế** 159 test case có cấu trúc. Nó bù đúng chỗ EP/BVA/DT/ST không với tới:
+Charter **không thay thế** 175 test case có cấu trúc. Nó bù đúng chỗ EP/BVA/DT/ST không với tới:
 tương tác ngoài kịch bản, và những thứ không ai nghĩ ra lúc viết spec — mà bản spec này thì thiếu
 rất nhiều (không mã lỗi, không ràng buộc, không trường bắt buộc).
 

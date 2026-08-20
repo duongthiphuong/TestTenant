@@ -296,6 +296,15 @@ Không sinh được vì thiếu dữ kiện: **~27 TC** (Q1–Q4).
 | \+ BVA dung lượng 500 MB | +3 |
 | \+ EP số file mỗi request | +2 |
 | − nhánh BVA dung lượng cũ (`⚠0`) | −0 |
-| **Tổng** | **159** |
+| **Tổng (bản trình)** | **159** |
+| \+ MM_API_156 — POST /speakers/{speakerId}/task-links (script bao phủ phát hiện) | +1 |
+| \+ 16 TC từ 33 phát hiện review của Jordan (2026-08-20) | +16 |
+| − 1 TC trùng (MM_API_14 cũ, gộp vào rule R4 của bảng quyết định) | −1 |
+| **Tổng cuối** | **175** |
+
+> **Kiểm tra bắt buộc trước khi đóng blueprint:** tổng dòng UC phải bằng tổng các nhánh con.
+> Bản trình này lệch ở ba chỗ (UC-07 ghi 14 nhưng nhánh con cộng lại 16 · UC-04 ma trận ghi EP 16
+> nhưng cây liệt kê 19 · UC-06 ghi 10 nhưng nhánh con cộng lại 8). Chính chỗ lệch ở UC-07 làm mất
+> hẳn nhánh `[EG]` khi sinh TC — xem review `#1` và `#31`.
 
 Chỗ hở còn treo: **Q1, Q2, Q3 (một phần), Q5, Q6, Q7, Q8** — Q4 đã đóng nhờ con số 500 MB.

@@ -245,7 +245,7 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | `docs/swagger-v2-tich-hop.json` | **hợp đồng tích hợp chính thức** — Swagger dev cấp 2026-08-20 |
 | `API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
 | `automation/postman/` | bộ Postman 42 request — có guard `E-01` và bộ đối chứng hai cổng |
-| `testcases/api-v2/` | **159 test case** cho bề mặt đối tác `/api/v2` + blueprint + charter + sổ câu hỏi |
+| `testcases/api-v2/` | **175 test case** cho bề mặt đối tác `/api/v2` + blueprint + charter + coverage + sổ câu hỏi + báo cáo review |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/` | tài liệu khách gửi (7 file) + dữ liệu phân tích prod |
 | `Audio_data_test/` | audio đầu vào để chạy test — xem cảnh báo §7 |

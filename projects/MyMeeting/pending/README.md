@@ -5,10 +5,11 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
-**Đang treo: 28 câu — 4 câu CHẶN (Q-MYM-04, Q-MYM-05, Q-MYM-29, Q-MYM-30).**
+**Đang treo: 30 câu — 5 câu CHẶN (Q-MYM-04, Q-MYM-05, Q-MYM-29, Q-MYM-30, Q-MYM-36).**
 
 Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
 Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `API-MAP.md` §9.
+Q-MYM-35 · Q-MYM-36 phát sinh từ **review 33 phát hiện của Jordan** — xem `testcases/api-v2/review_manual_mymeeting-api_20260820.md` mục #18.
 **Đã đóng:** Q-MYM-01 · Q-MYM-02 · Q-MYM-03 · Q-MYM-23 · Q-MYM-24 · Q-MYM-25 — xem `../decisions.md`.
 Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153/160 test case chạy được.
 
@@ -451,3 +452,29 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Ảnh hưởng:** nhánh 1 chặn việc chạy batch (không dọn được thì không được chạy nhiều lần).
   Nhánh 3 chạm thẳng phạm vi đợt test.
 - **Cần ai trả lời:** Dev / kiến trúc sư
+
+---
+
+### Q-MYM-35 · "Trần 500 MB" là 1024 hay 1000?
+- **Điền vào:** `README.md` §12 — dòng "Dung lượng file"; và blueprint UC-04 nhánh BVA dung lượng
+- **Phát sinh:** dev xác nhận miệng 2026-08-20 "dung lượng tối đa 500 MB", không nói đơn vị
+- **Vấn đề:** `500 × 1024 × 1024 = 524 288 000` hay `500 × 1000 × 1000 = 500 000 000`? Lệch **24,3 MB**
+  — đúng vùng mà ba TC biên nhắm vào. Chưa chốt thì TC biên chấm được *"có chặn hay không"*, **chưa
+  chấm được** *"chặn đúng chỗ hay không"*.
+- **Ảnh hưởng:** độ chính xác của 3 TC biên dung lượng. TC giữa đã viết theo hướng chạy cả hai kích
+  thước để tự tìm ra câu trả lời — nhưng vẫn nên hỏi cho nhanh.
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-MYM-36 · 🔴 CHẶN — Được dùng giọng người thật làm mẫu nhận dạng không?
+- **Điền vào:** `README.md` §7 — bảng fixture giữ lâu; và `decisions.md` khi chốt
+- **Phát sinh:** UC-10 (27 TC) lấy mẫu giọng từ 7 file ghi âm họp thật trong `Audio_data_test/Audios/`
+- **Vấn đề:** đưa giọng người đang làm việc vào hệ thống làm hồ sơ nhận dạng là tạo **dữ liệu sinh
+  trắc**. Những người trong ghi âm có đồng ý không? Hồ sơ tạo ra xoá được hết sau test không — TC
+  `Xoá hồ sơ người nói rồi đọc lại xác nhận đã mất thật (D-02)` chính là để kiểm chuyện này, và nếu
+  xoá chỉ đánh dấu thì dấu giọng vẫn nằm lại trong hệ.
+- **Không giải quyết được bằng "đây là staging":** staging vẫn là hệ thật, vẫn lưu embedding giọng.
+  `decisions.md` D-09 đã ghi rõ điều này.
+- **Ảnh hưởng:** **chặn toàn bộ 27 TC của UC-10** — chặn về **pháp lý**, không phải kỹ thuật (`D-04`).
+- **Cần ai trả lời:** PO / pháp chế

@@ -12,7 +12,32 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | Feature / nguồn | Quy tắc |
 |------|-----------------|---------|
-| _(chưa có — sẽ được ghi sau lần chạy đầu)_ | | |
+| 2026-08-20 | MyMeeting API `/api/v2` · review #3 | **Đo bao phủ endpoint phải khớp `METHOD + path`, không khớp path không.** Spec REST thường có nhiều operation trên cùng path (ở đây: 29 path / 40 operation). Khớp path cho ra con số cao giả. Trước khi đưa số bao phủ vào báo cáo, đối chứng bằng tay ít nhất một endpoint dùng chung path |
+| 2026-08-20 | MyMeeting · review #3 | **Endpoint chỉ xuất hiện ở cột `Điều kiện tiên quyết` KHÔNG được tính là đã phủ.** Chỉ lấy từ `Các bước thực hiện` và `Test Data` |
+| 2026-08-20 | MyMeeting · review #3, #16, #17 | **Mọi con số trong file giao nộp phải sinh bằng script và đối chứng lại**, không gõ tay. Ba con số sai cùng lúc (bao phủ · số TC chạy được · danh sách ID bị chặn) đều do gõ tay rồi không rà lại sau khi bộ TC đổi |
+| 2026-08-20 | MyMeeting · review #9 | **Mọi TC dạng "ghi nhận hành vi" phải có một khối sàn chấm được**: không 5xx · `Content-Type` là JSON · thân không lộ stack trace. TC mà mọi kết cục đều "chấp nhận được" thì không bao giờ bắt được bug |
+| 2026-08-20 | MyMeeting · review #10, #11, #12 | **Không ghi cứng mã lỗi khi spec không khai.** Mẫu chuẩn: *"Mã 4xx (kỳ vọng NNN), ghi lại mã thực tế"* + mệnh đề **"KHÔNG được 200"** — vế sau mới là phần chấm được. Nếu mã suy từ một phép đo trên endpoint khác thì phải **ghi rõ nguồn** ngay trong kỳ vọng |
+| 2026-08-20 | MyMeeting · review #10 | **Ràng buộc trong spec (`minimum`, `maximum`) cho phép chấm hành vi chặn, KHÔNG cho phép chấm mã trả về.** Hai chuyện khác nhau |
+| 2026-08-20 | MyMeeting · review #13 | **Cấm assert mã trạng thái trần** khi hệ có proxy trả `200 + HTML` cho đường dẫn ngoài danh sách. Luôn kèm `Content-Type` hoặc một trường trong body, nếu không case sẽ PASS trên endpoint không tồn tại (`E-01`) |
+| 2026-08-20 | MyMeeting · review #8 | **Phép kiểm vệ sinh dữ liệu (`E-01b`) so với phân bố của chính batch, không so ngưỡng tuyệt đối.** Ngưỡng tuyệt đối tự nghĩ ra là bịa (`K-01`), và mâu thuẫn với chính câu "không dùng để chấm đạt/không đạt" thường đi kèm |
+| 2026-08-20 | MyMeeting · review #1, #31 | **Blueprint phải tự nhất quán trước khi đóng cổng duyệt: tổng dòng UC = tổng các nhánh con.** Ở đây UC-07 ghi tổng 14 trong khi nhánh con cộng lại 16 → người sinh lấy 14 và **lặng lẽ bỏ mất cả nhánh `[EG]`** |
+| 2026-08-20 | MyMeeting · review #4, #5, #26 | **Nhánh đã duyệt trong blueprint mà không sinh TC là Critical**, kể cả khi thay bằng nhánh khác tốt hơn. Muốn đổi thì báo ở Phase 6, không tự thay |
+| 2026-08-20 | MyMeeting · review #5 | **Lỗi đã xảy ra thật trên môi trường thật là case bắt buộc, không phải case giả định.** Đối chiếu danh sách lỗi prod với bộ TC trước khi đóng; lỗi xảy ra nhiều nhất mà không có TC là dấu hiệu đọc tài liệu chưa kỹ |
+| 2026-08-20 | MyMeeting · review #6 | **Khi spec khai nhiều kiểu dữ liệu khác nhau cho cùng một tên trường, phải có TC kiểm kiểu.** Lỗi kiểu mốc thời gian hỏng **lặng lẽ** (ra 1970 hoặc `Invalid Date`), không phải lỗi HTTP nên không TC nào khác bắt được |
+| 2026-08-20 | MyMeeting · review #7 | **Bảng quyết định phải đủ mọi rule khả thi**, nhất là ô đang là bằng chứng cho một ứng viên bug đã ghi nhận. Bỏ ô đó là bỏ bằng chứng |
+| 2026-08-20 | MyMeeting · review #14 | **EP và DT sinh cùng một phép đo thì giữ bản DT**, thu hẹp phạm vi bản EP thay vì xoá nếu nó còn được TC khác tham chiếu tới dữ liệu |
+| 2026-08-20 | MyMeeting · review #15, #29 | **Không mở lại một nhóm đã đóng** — Excel sẽ có hai dòng nhóm trùng tên. Script xuất phải có guard bắt "nhóm bị mở lại" và "tên case trùng", ngoài guard ID liên tục |
+| 2026-08-20 | MyMeeting · review #18 | **Câu hỏi phát sinh trong blueprint phải vào sổ gốc `pending/` ngay, có mã `Q-<XX>-<nn>`.** File `questions_*.md` chỉ là bản trích mang đi hỏi (`K-03`). Câu hỏi chặn TC mà không có trong sổ gốc thì người sau đọc sổ sẽ không thấy |
+| 2026-08-20 | MyMeeting · review #19, #33 | **Không gắn tag kỹ thuật cho thứ không phải kỹ thuật.** Cổng quy trình (`E-01`) dùng nhãn riêng, không mượn `[DT]`. TC quy trình để lẫn trong TC sản phẩm làm sai con số bao phủ theo góc rủi ro |
+| 2026-08-20 | MyMeeting · review #20, #21 | **Trước khi đánh dấu một nhánh BVA là `⚠0`, quét lại spec cho hết**: `maximum` của một tham số, và **giá trị mặc định** — mặc định tự nó là con số spec khai, kiểm được mà không bịa gì |
+| 2026-08-20 | MyMeeting · review #22 | **Hai trường trỏ về nhau giữa hai tài nguyên (A→B và B→A) phải có TC kiểm cả hai chiều.** Đây là chỗ tích hợp hay lệch nhất và không endpoint đơn lẻ nào phát hiện được |
+| 2026-08-20 | MyMeeting · review #23 | **Case tải nặng phải có cổng đồng ý riêng trong `Điều kiện tiên quyết`**, ghi rõ: cần đồng ý trong chính lượt chạy · chạy ngoài giờ · chạy từng case · ghi lại hàng đợi trước khi bắn. "Được mutate" **không** bao gồm "được bắn tải nặng" |
+| 2026-08-20 | MyMeeting · review #24 | **Không tuyên bố `BLOCKED` khi chưa làm phép kiểm rẻ nhất để gỡ chặn.** Thêm bước 0 đo thực tế; kết quả nào cũng tốt hơn phỏng đoán |
+| 2026-08-20 | MyMeeting · review #25 | **Endpoint có cặp "bản công khai / bản có xác thực" phải có TC đối chiếu tập trường.** Khẳng định "bản public không lộ gì" mà không có bản đầy đủ để so thì không kiểm được |
+| 2026-08-20 | MyMeeting · review #26 | **TC phụ thuộc TC khác phải ghi rõ: tiền đề FAIL/BLOCKED thì TC này ghi `BLOCKED`, không ghi `Failed`** — tránh một nguyên nhân bị đếm thành nhiều lỗi (`E-05`) |
+| 2026-08-20 | MyMeeting · review #30 | **Comment trong mã nguồn của bộ TC cũng viết tiếng Việt có dấu**, nhất quán với nội dung TC |
+| 2026-08-20 | MyMeeting · quyết định ở cổng duyệt | **Bộ TC API dùng 9 cột**: 8 cột của `tc-format.md` + `Test Data` chèn giữa `Các bước thực hiện` và `Kết quả mong đợi` |
+| 2026-08-20 | MyMeeting · quyết định ở cổng duyệt | **Số do dev trả lời miệng dùng được làm BVA**, nhưng phải ghi rõ nguồn và ngày trong `Điều kiện tiên quyết`, và mở câu hỏi cho phần còn mơ hồ (ở đây: "500 MB" chưa rõ 1024 hay 1000) |
 
 ---
 
@@ -20,7 +45,10 @@ không flag lại mục QA đã từ chối sửa.
 
 | Mẫu | Ghi chú |
 |-----|---------|
-| _(chưa có)_ | |
+| Kỳ vọng dạng *"Mã 4xx (kỳ vọng NNN), ghi lại mã thực tế"* + *"KHÔNG được 200"* | Chuẩn cho mọi case âm tính khi spec không khai mã lỗi (QA chốt 2026-08-20) |
+| TC "ghi nhận hành vi" liệt kê các nhánh có thể thay vì chấm đúng/sai | Được phép **khi và chỉ khi** spec thật sự im lặng, và **phải kèm khối sàn** (không 5xx · JSON · không lộ stack trace) |
+| Ghi chú `★ Sau case: xoá/khôi phục …` ở cuối `Kết quả mong đợi` | Cách ghi cleanup `D-01` trong bộ TC API |
+| Mượn endpoint nội bộ để dọn dữ liệu, kèm câu ghi rõ "ngoài bề mặt đối tác" | Chấp nhận được khi bề mặt đối tác không có đường dọn — nhưng phải ghi rõ trong báo cáo |
 
 ---
 
@@ -28,7 +56,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | # issue | TC-ID | Lý do QA giữ nguyên |
 |------|---------|-------|---------------------|
-| _(chưa có)_ | | | |
+| _(chưa có — lượt 2026-08-20 QA chọn `sửa tất cả`, không bỏ mục nào)_ | | | |
 
 ---
 
