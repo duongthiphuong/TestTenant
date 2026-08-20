@@ -65,6 +65,9 @@ Cờ tuỳ chọn:
 2. `references/techniques.md` — kỹ thuật thiết kế, luật sinh TC cho từng kỹ thuật.
 3. `references/learnings.md` — **bài học từ các lần QA duyệt trước**. Áp dụng proactive khi gen;
    không lặp lại lỗi đã chốt; không sinh pattern mà QA đã từ chối sửa.
+4. `references/api-test-design.md` — **bắt buộc đọc khi spec là Swagger/OpenAPI, một endpoint,
+   hoặc tài liệu nghiệp vụ có API.** Quy định luồng 5 bước, 9 góc rủi ro, cột `Test Data`, và
+   cách báo coverage. Spec không có API thì bỏ qua file này.
 
 > **[Morgan] Đã nạp format + technique + {n} quy tắc tích lũy.**
 
@@ -96,6 +99,18 @@ const ExcelJS = require('exceljs');
 
 Chạy `node <script>.js "<đường dẫn .xlsx>"`. Nhiều sheet mà không rõ sheet nào là spec →
 liệt kê tên sheet, hỏi user chọn.
+
+### 2.1b Spec là API? — đổi luồng
+
+Đầu vào là **Swagger/OpenAPI (`.json`/`.yaml`), một endpoint, hoặc tài liệu nghiệp vụ có API** thì
+theo **`references/api-test-design.md`**: mở đầu câu trả lời bằng đúng dòng
+
+```
+Phân tích API → Xác định rủi ro → Sinh test case → Đánh giá coverage → Câu hỏi cần làm rõ.
+```
+
+rồi đi đủ 5 bước trong file đó. Blueprint (Phase 3) và cổng duyệt vẫn giữ nguyên — file kia bổ sung
+**nội dung** phân tích, không thay **quy trình duyệt**.
 
 ### 2.2 Phân tích
 
@@ -497,6 +512,9 @@ Xoá `<OUT>/.draft_<feature>.json` sau khi xuất xong.
 - Không xuất Excel trước khi user chốt ở Phase 6.
 - Không bịa ngưỡng, không bịa business rule, không bịa dữ liệu nghiệp vụ.
 - Không sinh TC không gắn được kỹ thuật nào.
+- Spec là API mà không đi theo `references/api-test-design.md` — thiếu bước coverage hoặc thiếu
+  câu hỏi là **giao thiếu hàng**, không phải rút gọn.
+- Mỗi TC của bộ API phải nêu được **vì sao cần** và **rủi ro nếu bỏ sót**. Không trả lời chung chung.
 - Không gộp nhiều giá trị không hợp lệ vào một TC.
 - Tiếng Việt có dấu, không ngoại lệ.
 - Skill này hoạt động với **bất kỳ file spec nào** trong workspace. Sản phẩm luôn ghi vào
