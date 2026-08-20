@@ -70,17 +70,25 @@ Test từng field là mức sàn. Bộ TC thiếu 6 mục dưới đây là bộ
 
 ## Bước 3 — Sinh test case
 
-**7 cột** (`tc-format.md` bổ sung cột `Test Data` cho bộ API):
+**9 cột — giữ nguyên 8 cột của `tc-format.md`, chèn thêm `Test Data`** (QA chốt 2026-08-20):
+
+```
+ID · Tên Test Case · Độ ưu tiên · Điều kiện tiên quyết · Các bước thực hiện
+   · Test Data · Kết quả mong đợi · Kết quả Dev · Kết quả Stg
+```
+
+Giữ `Kết quả Dev`/`Kết quả Stg` vì đó là chỗ tester điền khi chạy và là thứ `run-tc` đọc.
 
 | Cột | Ghi gì |
 |---|---|
-| Test Case ID | `<PREFIX>_<NN>` liên tục, không lỗ |
-| Test Scenario | kịch bản kèm **giá trị cụ thể**, không viết "nhập dữ liệu không hợp lệ" |
-| Preconditions | token, tài khoản, dữ liệu có sẵn, cờ chặn nếu chưa chạy được |
-| Test Steps | mỗi bước một hành động, có method + URL thật |
-| **Test Data** | payload/param **cụ thể** dùng cho case này — tách khỏi Steps để chạy lại được |
-| Expected Result | kiểm được: mã trạng thái, `Content-Type`, trường trong body, số lượng |
-| Priority | `High` / `Medium` / `Low` |
+| ID | `<PREFIX>_<NN>` liên tục, không lỗ |
+| Tên Test Case | kịch bản kèm **giá trị cụ thể**, không viết "nhập dữ liệu không hợp lệ" |
+| Độ ưu tiên | `High` / `Medium` / `Low` |
+| Điều kiện tiên quyết | token, tài khoản, dữ liệu có sẵn, cờ chặn nếu chưa chạy được |
+| Các bước thực hiện | mỗi bước một hành động, có method + URL thật |
+| **Test Data** | payload/param/tệp **cụ thể** dùng cho case này — tách khỏi Các bước để chạy lại được mà không phải đọc lại kịch bản |
+| Kết quả mong đợi | kiểm được: mã trạng thái, `Content-Type`, trường trong body, số lượng |
+| Kết quả Dev · Kết quả Stg | để trống lúc sinh; dropdown Passed/Failed/Blocked/Not test |
 
 **Mỗi test case phải trả lời được hai câu**, viết ngay trong `Test Scenario` hoặc `Expected Result`:
 

@@ -10,7 +10,8 @@ const COLS = [
   { header: 'Tên Test Case',         key: 'caseName',       width: 48 },
   { header: 'Độ ưu tiên',            key: 'priority',       width: 12 },
   { header: 'Điều kiện tiên quyết',  key: 'prerequisites',  width: 45 },
-  { header: 'Các bước thực hiện',    key: 'steps',          width: 55 },
+  { header: 'Các bước thực hiện',    key: 'steps',          width: 50 },
+  { header: 'Test Data',             key: 'testData',       width: 42 },
   { header: 'Kết quả mong đợi',      key: 'expectedResult', width: 55 },
   { header: 'Kết quả Dev',           key: 'resultDev',      width: 14 },
   { header: 'Kết quả Stg',           key: 'resultStg',      width: 14 },
@@ -21,12 +22,16 @@ const MODULE_FILL = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF2E7
 const WHITE_FONT  = { color: { argb: 'FFFFFFFF' }, bold: true };
 const WRAP_TOP    = { wrapText: true, vertical: 'top' };
 
+const TEST_DATA = require('./tc-data/test-data.js');
+
+// Bo TC API dung 9 cot: 8 cot cua tc-format.md + Test Data chen vao giua
+// Cac buoc thuc hien va Ket qua mong doi (QA chot 2026-08-20).
 const TEST_CASES = [
   ...require('./tc-data/part1.js'),
   ...require('./tc-data/part2.js'),
   ...require('./tc-data/part3.js'),
   ...require('./tc-data/part4.js'),
-];
+].map(tc => ({ ...tc, testData: TEST_DATA[tc.id] || '' }));
 
 // --- Kiem tra truoc khi xuat: ID lien tuc, khong trung, khong lo ---
 function kiemTraId() {
@@ -43,6 +48,9 @@ function kiemTraId() {
 
   const thieu = TEST_CASES.filter(tc => !tc.group || !tc.caseName || !tc.priority || !tc.steps || !tc.expectedResult);
   if (thieu.length) throw new Error('Thieu truong bat buoc o: ' + thieu.map(t => t.id).join(', '));
+
+  const thieuData = TEST_CASES.filter(tc => !tc.testData);
+  if (thieuData.length) throw new Error('Thieu cot Test Data o: ' + thieuData.map(t => t.id).join(', '));
 
   const uuTienLa = ['High', 'Medium', 'Low'];
   const saiUuTien = TEST_CASES.filter(tc => !uuTienLa.includes(tc.priority));
@@ -76,7 +84,7 @@ async function main() {
       currentGroup = tc.group;
       soNhom++;
       const groupRow = ws.addRow([tc.group]);
-      ws.mergeCells(`A${groupRow.number}:H${groupRow.number}`);
+      ws.mergeCells(`A${groupRow.number}:I${groupRow.number}`);
       const cell = groupRow.getCell(1);
       cell.fill = MODULE_FILL;
       cell.font = { ...WHITE_FONT, size: 11 };
@@ -90,6 +98,7 @@ async function main() {
       priority:       tc.priority,
       prerequisites:  tc.prerequisites,
       steps:          tc.steps,
+      testData:       tc.testData,
       expectedResult: tc.expectedResult,
       resultDev:      '',
       resultStg:      '',
@@ -99,6 +108,7 @@ async function main() {
       (tc.steps || '').split('\n').length,
       (tc.expectedResult || '').split('\n').length,
       (tc.prerequisites || '').split('\n').length,
+      (tc.testData || '').split('\n').length,
     );
     row.height = Math.max(20, lineCount * 16);
     COLS.forEach((_, i) => { row.getCell(i + 1).alignment = WRAP_TOP; });
@@ -107,7 +117,7 @@ async function main() {
   }
 
   for (let r = 2; r <= lastDataRow; r++) {
-    ['G', 'H'].forEach(col => {
+    ['H', 'I'].forEach(col => {
       ws.getCell(`${col}${r}`).dataValidation = {
         type: 'list',
         allowBlank: true,

@@ -459,12 +459,21 @@ module.exports = [
   expectedResult: '1. Mã 403 hoặc 404\n    - Trả 200 nghĩa là tên và dấu giọng của người thuộc tenant khác gắn được vào biên bản của mình — rò rỉ dữ liệu cá nhân giữa hai khách hàng. Dừng batch, báo ngay',
 },
 
+{
+  group: 'UC-10 Người nói › [EP] Lớp tương đương — nhận diện, gộp và liên kết',
+  id: 'MM_API_156',
+  caseName: 'Liên kết hồ sơ người nói với một task qua POST task-links [api-friendly]',
+  priority: 'Medium',
+  prerequisites: PRE_W + '\n- Có hồ sơ người nói đã có mẫu giọng và một task completed\n- Đây là endpoint duy nhất trong bề mặt đối tác chưa có TC ở lượt sinh đầu (đo bằng script bao phủ 2026-08-20)',
+  steps: '1. Gửi POST {{baseUrl}}/api/v2/speakers/{speaker_id}/task-links với task_id và diarization_speaker_id\n2. Gửi GET {{baseUrl}}/api/v2/processing/result/{taskId}\n3. Gửi DELETE {{baseUrl}}/api/v2/speakers/{speaker_id}/task-links?task_id={taskId}&diarization_speaker_id={diarizationSpeakerId}',
+  expectedResult: '1. Mã 200, thân là JSON\n2. speaker_identification có identified_speaker_name bằng tên hồ sơ vừa liên kết\n3. Gỡ liên kết thành công — đọc lại kết quả thấy tên quay về nhãn mặc định\n    - So với MM_API_153 (PATCH by-task): hai đường cùng dẫn tới một việc. Ghi lại có khác nhau về hiệu lực không, vì hệ khách sẽ phải chọn một trong hai',
+},
 // ─────────────────────────────────────────────────────────────
 // UC-11 · Toàn vẹn phép đo (E-01) — KHÔNG kiểm sản phẩm
 // ─────────────────────────────────────────────────────────────
 {
   group: 'UC-11 Toàn vẹn phép đo (E-01) › [DT] Bảng quyết định — vệ sinh dữ liệu thu được',
-  id: 'MM_API_156',
+  id: 'MM_API_157',
   caseName: 'Self-test bộ đo chạy sạch trước khi bắt đầu batch [api-friendly]',
   priority: 'High',
   prerequisites: '- Chạy từ gốc kho\n- Đây KHÔNG phải case kiểm sản phẩm — nó kiểm dụng cụ đo (E-01a)',
@@ -473,7 +482,7 @@ module.exports = [
 },
 {
   group: 'UC-11 Toàn vẹn phép đo (E-01) › [DT] Bảng quyết định — vệ sinh dữ liệu thu được',
-  id: 'MM_API_157',
+  id: 'MM_API_158',
   caseName: 'Báo cáo có đủ dấu vân tay môi trường ở đầu file [api-friendly]',
   priority: 'High',
   prerequisites: '- Đã chạy xong ít nhất một batch',
@@ -482,7 +491,7 @@ module.exports = [
 },
 {
   group: 'UC-11 Toàn vẹn phép đo (E-01) › [DT] Bảng quyết định — vệ sinh dữ liệu thu được',
-  id: 'MM_API_158',
+  id: 'MM_API_159',
   caseName: 'Hai file audio khác nhau không cho ra transcript trùng nhau từng byte [api-friendly]',
   priority: 'High',
   prerequisites: PRE + '\n- Cần 2 task completed từ 2 tệp audio KHÁC nhau',
@@ -491,7 +500,7 @@ module.exports = [
 },
 {
   group: 'UC-11 Toàn vẹn phép đo (E-01) › [DT] Bảng quyết định — vệ sinh dữ liệu thu được',
-  id: 'MM_API_159',
+  id: 'MM_API_160',
   caseName: 'Số từ trên mỗi phút audio nằm trong dải hợp lý [api-friendly]',
   priority: 'High',
   prerequisites: PRE + '\n- Cần task completed và biết thời lượng audio nguồn',
