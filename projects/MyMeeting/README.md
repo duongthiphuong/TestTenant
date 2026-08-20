@@ -202,14 +202,14 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 |---|---|
 | **BASE_URL (giao diện)** | `https://mymeeting.vn` — SPA React, `client_id` `STT_Server_React` |
 | **BASE_URL (API + Auth + SignalR)** | `https://mymeeting.vn:8443` — .NET/ABP + OpenIddict. **Cùng một host cho cả ba** |
-| **Cấp môi trường** | ⚠ CHƯA CÓ — Q-MYM-01 |
+| **Cấp môi trường** | **staging** — chốt 2026-08-20 (`decisions.md` D-09) |
 | **Xác thực** | OAuth2 `authorization_code` + PKCE (S256); token: `POST :8443/connect/token`. Máy chủ khai báo hỗ trợ cả grant `password` → có thể lấy token không cần trình duyệt (chưa thử) |
 | **Hợp đồng API** | **Swagger đối tác** (dev cấp 2026-08-20): [`docs/swagger-v2-tich-hop.json`](docs/swagger-v2-tich-hop.json) — 29 path / 40 operation, đây là bề mặt hệ khách gọi (`decisions.md` D-07). Toàn bộ API nội bộ 471 endpoint: `GET :8443/api/abp/api-definition`, không cần đăng nhập. Xem [`API-MAP.md`](API-MAP.md) §9 |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MYM-01 (có staging riêng không? bản nhúng cho khách chạy ở đâu?) |
 | **Hệ phía đối tác** | Họp không giấy **của khách** — bên thứ ba, đơn vị khác phát triển. Tên hệ · URL · môi trường thử: ⚠ CHƯA CÓ — Q-MYM-05. **Không phải** [`projects/HKG`](../HKG/README.md) |
 | Tài khoản | `account.md` (đã `.gitignore`, **không commit**) — dùng alias `user_QC` trong mọi file kết quả. Đăng nhập được từ 2026-08-19, tenant **"QC Tech Meeting Note"** (`decisions.md` D-05) |
-| **Được mutate dữ liệu** | ⚠ CHƯA CÓ — Q-MYM-02 |
-| **Có dữ liệu thật của người dùng** | **CÓ dấu hiệu rất mạnh** — xem cảnh báo dưới |
+| **Được mutate dữ liệu** | **CÓ** — vẫn phải dọn ngay sau từng case (`D-01`) |
+| **Có dữ liệu thật của người dùng** | Không phải dữ liệu khách (staging), **nhưng có giọng và tên thật của team** — `D-04` vẫn áp dụng |
 
 > ⛔ **Dữ liệu thật.** File `docs/.../Dữ liệu phân tích/20260710_Results.csv` là **kết xuất từ
 > prod**: 51 task của **6 tenant** và **6 người dùng** khác nhau, kèm tên cuộc họp thật của khách

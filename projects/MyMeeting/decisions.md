@@ -26,6 +26,26 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Lưu ý khi đổi:** ngưỡng chất lượng vẫn **chưa ai chốt** (Q-MYM-09). Có model mới mà vẫn chưa có
   ngưỡng thì đợt sau lặp lại đúng thế bí này.
 
+### D-09 · `mymeeting.vn` là **staging**, và **được mutate dữ liệu**
+- **Chốt:** 2026-08-20 · QA
+- **Kết luận:** hệ ở `https://mymeeting.vn` là **staging**, không phải prod. **Được phép tạo / sửa /
+  xoá dữ liệu** khi test. Đóng `Q-MYM-01` và `Q-MYM-02`.
+- **Hệ quả ngay:** 153/160 test case chạy được (trước đó 54). Đã gỡ dấu `⛔ CHƯA ĐƯỢC CHẠY` khỏi
+  10 chỗ trong `testcases/api-v2/tc-data/`.
+- **Ba kỷ luật KHÔNG mất đi vì là staging:**
+  1. **Vẫn dọn ngay sau từng case** (`D-01`). Staging dùng chung với dev — để rác `QA-AUTOTEST` lại
+     thì lượt sau chạy trên dữ liệu nhiễu mà không ai biết từ đâu.
+  2. **Vẫn là giọng và tên người thật.** Tenant `QC Tech Meeting Note` có hồ sơ người nói tên thật và
+     ghi âm họp của chính team. `D-04` giữ nguyên: alias trong mọi file kết quả. Câu hỏi về việc
+     dùng giọng người thật làm mẫu nhận dạng **vẫn treo**, staging không giải quyết được chuyện đó.
+  3. **Case tải nặng vẫn cần đồng ý riêng từng lượt.** Staging chạy chung với dev; bắn
+     `MaxResultCount` 2 tỉ hoặc tải liên tiếp tệp 500 MB có thể làm nghẽn máy người khác.
+- **Mở thêm:** lane `security` giờ **được phép** (luật kho chỉ cấm trên `prod`) — nhưng vẫn phải
+  người dùng gọi tên lane đó trong chính lượt yêu cầu, không kế thừa từ quyết định này.
+- **Còn chặn sau quyết định này:** 7 TC kiểm cách ly chéo tenant — `MM_API_10`, `40`, `59`, `72`,
+  `120`, `130`, `155`. Cần tài khoản ở tenant thứ hai (`pending/` Q-MYM-06), staging hay prod đều
+  không thay được.
+
 ### D-08 · Grant `password` không dùng được — phải OAuth2 authorization_code + PKCE
 - **Chốt:** 2026-08-20 · QA đo trực tiếp
 - **Kết luận:** `POST /connect/token` với `grant_type=password`, `client_id=STT_Server_React` trả

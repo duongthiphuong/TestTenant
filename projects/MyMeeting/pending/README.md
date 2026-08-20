@@ -5,37 +5,12 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
-**Đang treo: 30 câu — 6 câu CHẶN (Q-MYM-01, Q-MYM-02, Q-MYM-04, Q-MYM-05, Q-MYM-29, Q-MYM-30).**
+**Đang treo: 28 câu — 4 câu CHẶN (Q-MYM-04, Q-MYM-05, Q-MYM-29, Q-MYM-30).**
 
 Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
 Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `API-MAP.md` §9.
-**Đã đóng:** Q-MYM-03 · Q-MYM-23 · Q-MYM-24 · Q-MYM-25 — xem `../decisions.md`.
-
----
-
-## 🔴 NHÓM CHẶN — chưa có thì chưa bắn được phát nào
-
-### Q-MYM-01 · `https://mymeeting.vn/` là môi trường cấp nào, có mấy hệ cùng chạy?
-- **Điền vào:** `README.md` §6 — dòng `BASE_URL` và dòng `Hệ khác cùng tồn tại`
-- **Phát sinh:** PO đưa URL + tài khoản, không nói cấp môi trường
-- **Vấn đề:** đây là `prod`, `staging` hay `uat`? Có bản staging riêng để test không? Bản MyMeeting
-  **nhúng cho hệ khách** chạy ở địa chỉ nào — cùng hệ này hay một hệ khác? Phân biệt hai hệ bằng gì
-  (endpoint version, banner, header)?
-- **Ảnh hưởng:** `E-02`. Nhiều hệ cùng mã nguồn khác dữ liệu thì chạy nhầm hệ **không làm script
-  chết** — nó cho ra báo cáo hợp lý và sai. Lumina đã dính đúng chuyện này.
-- **Cần ai trả lời:** Dev / DevOps
-
----
-
-### Q-MYM-02 · Được tạo / sửa / xoá dữ liệu trên hệ đó không?
-- **Điền vào:** `README.md` §6 — dòng `Được mutate dữ liệu` và `Có dữ liệu thật của người dùng`
-- **Phát sinh:** `20260710_Results.csv` là kết xuất prod, có **6 tenant thật, 6 người dùng thật**,
-  tên cuộc họp thật của khách
-- **Vấn đề:** tài khoản `qc@…` nằm ở tenant nào? Task QA tạo ra có lẫn vào dữ liệu khách không?
-  Được tải file lên bao nhiêu lần? Được xoá task của chính mình không?
-- **Ảnh hưởng:** quyết định có được chạy batch hay không. Chưa trả lời thì mặc định coi là hệ có dữ
-  liệu thật: cấm lane `security`, cấm case tải nặng (`D-04`).
-- **Cần ai trả lời:** PO / Dev
+**Đã đóng:** Q-MYM-01 · Q-MYM-02 · Q-MYM-03 · Q-MYM-23 · Q-MYM-24 · Q-MYM-25 — xem `../decisions.md`.
+Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153/160 test case chạy được.
 
 ---
 

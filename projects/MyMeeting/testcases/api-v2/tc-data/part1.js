@@ -3,7 +3,7 @@
 // Ky vong case loi theo quyet dinh cua QA: "ma 4xx + than JSON", ghi lai ma thuc te.
 
 const PRE_TOKEN = '- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)';
-const PRE_TOKEN_WRITE = PRE_TOKEN + '\n- ⛔ CHƯA ĐƯỢC CHẠY tới khi chốt Q-MYM-01 (prod hay staging) và Q-MYM-02 (được mutate không)';
+const PRE_TOKEN_WRITE = PRE_TOKEN + '\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)';
 
 module.exports = [
 

@@ -1,7 +1,7 @@
 // MyMeeting API /api/v2 — UC-04 Tải file audio (MM_API_42..68)
 // Tran dung luong 500 MB va "1 file 1 task" do dev xac nhan 2026-08-20.
 
-const PRE = '- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⛔ CHƯA ĐƯỢC CHẠY tới khi chốt Q-MYM-01 (prod hay staging) và Q-MYM-02 (được mutate không)';
+const PRE = '- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)';
 const PRE_FILE = PRE + '\n- Bộ audio: projects/MyMeeting/Audio_data_test/Audios/ (7 file .mp3, 64–205 MB)';
 const CLEANUP = '\n\n★ Sau case: xoá task vừa tạo. Bề mặt đối tác KHÔNG có endpoint xoá (Q-MYM-34) — dùng đường nội bộ DELETE /api/v2/processing/tasks/{taskId} và ghi rõ trong báo cáo là đã ra ngoài bề mặt đối tác (D-01, D-02).';
 

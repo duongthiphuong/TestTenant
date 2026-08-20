@@ -1,7 +1,7 @@
 // MyMeeting API /api/v2 — UC-08..UC-11 (MM_API_107..159)
 
 const PRE = '- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)';
-const PRE_W = PRE + '\n- ⛔ CHƯA ĐƯỢC CHẠY tới khi chốt Q-MYM-01 (prod hay staging) và Q-MYM-02 (được mutate không)';
+const PRE_W = PRE + '\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)';
 const RESTORE = '\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).';
 
 module.exports = [
