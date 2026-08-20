@@ -199,7 +199,7 @@ Sau khi in cây, **DỪNG LẠI**. Hỏi user:
 **Tuyệt đối không chạy sang Phase 4 khi user chưa trả lời.** User sửa gì thì cập nhật cây,
 in lại bản đã sửa, xác nhận lần nữa.
 
-Cờ `--blueprint-only` → kết thúc tại đây, ghi cây ra `output/blueprint_<feature>_<YYYYMMDD>.md`.
+Cờ `--blueprint-only` → kết thúc tại đây, ghi cây ra `<OUT>/blueprint_<feature>_<YYYYMMDD>.md`.
 
 ---
 
@@ -231,7 +231,7 @@ Bỏ qua nếu có cờ `--skip-review`.
 
 Gọi agent **Jordan** (`subagent_type: reviewer`) theo **`references/agent-review.md`**,
 truyền: đường dẫn spec, blueprint đã duyệt, bộ TC vừa sinh (ghi tạm
-`output/.draft_<feature>.json`). Jordan đọc `references/learnings.md` trước khi chấm.
+`<OUT>/.draft_<feature>.json`). Jordan đọc `references/learnings.md` trước khi chấm.
 
 Jordan trả về danh sách issue phân mức Critical / Major / Minor — **bỏ qua** mục đã nằm trong
 `learnings.md` (mẫu đã chấp nhận / QA đã từ chối sửa).
@@ -328,11 +328,32 @@ lại cùng một ý**.
 
 ## Phase 7 — Xuất file
 
+### 7.0 Nơi lưu — **trong dự án, không phải gốc kho**
+
+Sản phẩm của skill này thuộc về **một dự án cụ thể**, nên nằm trong dự án đó:
+
+```
+projects/<DuAn>/testcases/<phan-he>/
+├── testcase_<feature-abbr>_<YYYYMMDD>.xlsx     ← bộ TC
+├── xuat-testcase-excel.js                      ← script sinh lại
+├── tc-data/                                    ← dữ liệu TC, tách file khi bộ lớn
+├── blueprint_<feature-abbr>_<YYYYMMDD>.md
+├── charters_<feature-abbr>_<YYYYMMDD>.md
+└── questions_<feature-abbr>_<YYYYMMDD>.md
+```
+
+`<phan-he>` là tên phân hệ/màn hình đang test (`phanquyen`, `etp-smoke`, `api-v2`…) — cùng khuôn
+với `projects/MTTQ/testcases/`, `projects/Portal/testcases/`, `projects/Lumina/testcases/`.
+
+**KHÔNG ghi ra `output/` ở gốc kho.** Kho này tách theo dự án (`AGENTS.md`); một thư mục `output/`
+dùng chung sẽ trộn TC của nhiều dự án, và bộ TC trôi khỏi `README`, `pending/`, `decisions.md` của
+chính dự án nó phục vụ. Dưới đây viết tắt thư mục trên là `<OUT>`.
+
 ### 7.1 Excel
 
-**Tên file:** `output/testcase_<feature-abbr>_<YYYYMMDD>.xlsx`
+**Tên file:** `<OUT>/testcase_<feature-abbr>_<YYYYMMDD>.xlsx`
 - `<feature-abbr>` lấy từ tên file spec, bỏ số prefix và extension (`04-disclosure-v2.md` → `disclosure`)
-- Thư mục `output/` tự tạo
+- Thư mục `<OUT>` tự tạo nếu chưa có
 
 Viết và chạy Node script dùng ExcelJS:
 
@@ -340,8 +361,9 @@ Viết và chạy Node script dùng ExcelJS:
 const ExcelJS = require('exceljs');
 const fs = require('fs');
 
-const OUTPUT_PATH = 'output/testcase_<feature-abbr>_<YYYYMMDD>.xlsx';
-fs.mkdirSync('output', { recursive: true });
+const path = require('path');
+const OUTPUT_PATH = path.join(__dirname, 'testcase_<feature-abbr>_<YYYYMMDD>.xlsx');
+
 
 const COLS = [
   { header: 'ID',                    key: 'id',             width: 20 },
@@ -433,22 +455,22 @@ main().catch(console.error);
 ```
 
 **Inject data:** thay `// ← inject data here` bằng toàn bộ TC objects từ Phase 4/6.
-**Chạy:** `node output/gen_testcase_<feature-abbr>.js`
+**Chạy:** `node <OUT>/xuat-testcase-excel.js` — chạy được từ bất kỳ thư mục nào nhờ `__dirname`
 
 ### 7.2 Charter exploratory
 
-Ghi `output/charters_<feature-abbr>_<YYYYMMDD>.md` — toàn bộ charter `ET` từ blueprint,
+Ghi `<OUT>/charters_<feature-abbr>_<YYYYMMDD>.md` — toàn bộ charter `ET` từ blueprint,
 theo định dạng SBTM trong `techniques.md` (Khám phá / Bằng / Để phát hiện / Timebox / Không đụng),
 kèm khung session sheet trống để tester điền.
 
 ### 7.3 Blueprint và câu hỏi
 
-- `output/blueprint_<feature-abbr>_<YYYYMMDD>.md` — cây đã duyệt (bản cuối, sau sửa của user)
-- `output/questions_<feature-abbr>_<YYYYMMDD>.md` — các `Qn` chưa có câu trả lời, mỗi câu ghi
+- `<OUT>/blueprint_<feature-abbr>_<YYYYMMDD>.md` — cây đã duyệt (bản cuối, sau sửa của user)
+- `<OUT>/questions_<feature-abbr>_<YYYYMMDD>.md` — các `Qn` chưa có câu trả lời, mỗi câu ghi
   rõ **số TC bị ảnh hưởng** và **cần ai trả lời** (PO / BA / Dev / Khách hàng). Đây là output
   hạng nhất, không phải phụ lục — nó là thứ ép chốt đặc tả.
 
-Xoá `output/.draft_<feature>.json` sau khi xuất xong.
+Xoá `<OUT>/.draft_<feature>.json` sau khi xuất xong.
 
 ### 7.4 Báo cáo
 
@@ -457,10 +479,10 @@ Xoá `output/.draft_<feature>.json` sau khi xuất xong.
 > ✓ Spec:       {đường dẫn}
 > ✓ Test cases: {N} TC / {g} nhóm / {u} use case
 > ✓ Kỹ thuật:   EP {a} · BVA {b} · DT {c} · ST {d} · EG {e} · CL {f}
-> ✓ Excel:      output/testcase_<feature-abbr>_<YYYYMMDD>.xlsx
-> ✓ Charter:    output/charters_<feature-abbr>_<YYYYMMDD>.md   ({k} charter)
-> ✓ Blueprint:  output/blueprint_<feature-abbr>_<YYYYMMDD>.md
-> ⚠ Câu hỏi:    output/questions_<feature-abbr>_<YYYYMMDD>.md  ({m} câu, ảnh hưởng ~{p} TC)
+> ✓ Excel:      <OUT>/testcase_<feature-abbr>_<YYYYMMDD>.xlsx
+> ✓ Charter:    <OUT>/charters_<feature-abbr>_<YYYYMMDD>.md   ({k} charter)
+> ✓ Blueprint:  <OUT>/blueprint_<feature-abbr>_<YYYYMMDD>.md
+> ⚠ Câu hỏi:    <OUT>/questions_<feature-abbr>_<YYYYMMDD>.md  ({m} câu, ảnh hưởng ~{p} TC)
 > ```
 > Bước tiếp: gửi file câu hỏi cho PO/BA · chạy `/run-tc` để thực thi · `/gen-tc-auto` để sinh script.
 
@@ -477,5 +499,5 @@ Xoá `output/.draft_<feature>.json` sau khi xuất xong.
 - Không sinh TC không gắn được kỹ thuật nào.
 - Không gộp nhiều giá trị không hợp lệ vào một TC.
 - Tiếng Việt có dấu, không ngoại lệ.
-- Skill này hoạt động với **bất kỳ file spec nào** trong workspace, output luôn vào `output/`
-  ở root workspace.
+- Skill này hoạt động với **bất kỳ file spec nào** trong workspace. Sản phẩm luôn ghi vào
+  `projects/<DuAn>/testcases/<phan-he>/`, **không bao giờ** vào `output/` ở gốc kho (xem Phase 7.0).
