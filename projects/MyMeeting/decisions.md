@@ -26,6 +26,55 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Lưu ý khi đổi:** ngưỡng chất lượng vẫn **chưa ai chốt** (Q-MYM-09). Có model mới mà vẫn chưa có
   ngưỡng thì đợt sau lặp lại đúng thế bí này.
 
+### D-09 · `mymeeting.vn` là **staging**, và **được mutate dữ liệu**
+- **Chốt:** 2026-08-20 · QA
+- **Kết luận:** hệ ở `https://mymeeting.vn` là **staging**, không phải prod. **Được phép tạo / sửa /
+  xoá dữ liệu** khi test. Đóng `Q-MYM-01` và `Q-MYM-02`.
+- **Hệ quả ngay:** 153/160 test case chạy được (trước đó 54). Đã gỡ dấu `⛔ CHƯA ĐƯỢC CHẠY` khỏi
+  10 chỗ trong `testcases/api-v2/tc-data/`.
+- **Ba kỷ luật KHÔNG mất đi vì là staging:**
+  1. **Vẫn dọn ngay sau từng case** (`D-01`). Staging dùng chung với dev — để rác `QA-AUTOTEST` lại
+     thì lượt sau chạy trên dữ liệu nhiễu mà không ai biết từ đâu.
+  2. **Vẫn là giọng và tên người thật.** Tenant `QC Tech Meeting Note` có hồ sơ người nói tên thật và
+     ghi âm họp của chính team. `D-04` giữ nguyên: alias trong mọi file kết quả. Câu hỏi về việc
+     dùng giọng người thật làm mẫu nhận dạng **vẫn treo**, staging không giải quyết được chuyện đó.
+  3. **Case tải nặng vẫn cần đồng ý riêng từng lượt.** Staging chạy chung với dev; bắn
+     `MaxResultCount` 2 tỉ hoặc tải liên tiếp tệp 500 MB có thể làm nghẽn máy người khác.
+- **Mở thêm:** lane `security` giờ **được phép** (luật kho chỉ cấm trên `prod`) — nhưng vẫn phải
+  người dùng gọi tên lane đó trong chính lượt yêu cầu, không kế thừa từ quyết định này.
+- **Còn chặn sau quyết định này:** 7 TC kiểm cách ly chéo tenant — `MM_API_10`, `40`, `59`, `72`,
+  `120`, `130`, `155`. Cần tài khoản ở tenant thứ hai (`pending/` Q-MYM-06), staging hay prod đều
+  không thay được.
+
+### D-08 · Grant `password` không dùng được — phải OAuth2 authorization_code + PKCE
+- **Chốt:** 2026-08-20 · QA đo trực tiếp
+- **Kết luận:** `POST /connect/token` với `grant_type=password`, `client_id=STT_Server_React` trả
+  `400 unauthorized_client` — *"This client application is not allowed to use the specified grant type"*.
+- **Vì sao trước đó tưởng là được:** `.well-known/openid-configuration` có khai `password` trong
+  `grant_types_supported`. **Bài học chung:** discovery nói **máy chủ hỗ trợ**, không nói **client
+  được phép** — hai chuyện khác nhau.
+- **Cách lấy token đúng:** OAuth2 `authorization_code` + PKCE (S256), đã cấu hình sẵn ở **auth cấp
+  collection** trong bộ Postman. Tham số đầy đủ ở `account.md`.
+- **Còn treo:** hệ khách sẽ dùng `client_credentials` (machine token) — chưa ai cấp
+  `client_id`/`secret`, xem `pending/` Q-MYM-31.
+
+### D-07 · Hợp đồng tích hợp là `/api/v2`, có Swagger chính thức
+- **Chốt:** 2026-08-20 · dev cấp link Swagger + access key
+- **Kết luận:** bản hợp đồng dành cho **đối tác tích hợp** là
+  **`API STT — Tích hợp (/api/v2)`**, OpenAPI 3.0.4, **29 path / 40 operation** — tức chỉ ~8% của
+  471 endpoint nội bộ. Spec đã lưu: `docs/swagger-v2-tich-hop.json`.
+- **Đóng ba câu hỏi:**
+  - **Q-MYM-03** — API cần test là `/api/v2` (lớp .NET/ABP). Lớp Python ASR là nội bộ, đối tác không chạm.
+  - **Q-MYM-25** — `api/v2` là hợp đồng; `api/app/…` **không có** trong spec đối tác.
+  - **Q-MYM-24** — Swagger đã sửa (hôm 19/08 `swagger.json` còn trả `500`) và bọc thêm trang cổng
+    hỏi access key.
+- **Hệ quả cho việc test:** phạm vi lane `api` co lại còn **29 path** thay vì 471 — nhưng phải test
+  **đúng bằng bề mặt đối tác**, vì đó mới là thứ hệ khách gọi. Dùng endpoint nội bộ để dọn dữ liệu
+  là đã ra ngoài bề mặt đó (Q-MYM-34).
+- **Ba lỗ hổng của chính bản hợp đồng**, đã ghi ở `API-MAP.md` §9.4 và thành Q-MYM-32/33/34:
+  40/40 operation chỉ khai `200` · không một ràng buộc nào (`maxLength`/`enum`/`pattern` đều bằng 0) ·
+  không trường nào bắt buộc, kể cả `file` khi tải lên.
+
 ### D-06 · `user_QC` là quản trị tenant, không phải người dùng thường
 - **Chốt:** 2026-08-19 · QA đo trực tiếp (`GET :8443/api/permissions/user-permissions`)
 - **Kết luận:** tài khoản đang có mang **62 quyền**, gồm quản lý người dùng của tenant và đủ 18 quyền

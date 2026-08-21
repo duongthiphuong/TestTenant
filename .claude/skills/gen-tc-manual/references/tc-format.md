@@ -24,6 +24,21 @@ Tone: chuyên nghiệp, súc tích.
 
 Cột G, H để trống lúc sinh — tester điền khi chạy. Dropdown: `Passed / Failed / Blocked / Not test`.
 
+### Biến thể cho bộ TC API — 9 cột
+
+Bộ TC sinh từ Swagger/OpenAPI hoặc endpoint dùng **9 cột**: giữ nguyên 8 cột trên, **chèn thêm**
+`Test Data` vào giữa `Các bước thực hiện` và `Kết quả mong đợi` (QA chốt 2026-08-20).
+
+| # | Header | Key | Width |
+|---|---|---|---|
+| F | Test Data | `testData` | 40 |
+
+Vì sao tách riêng: payload và tham số của case API thường dài và cần **sao chép nguyên văn** để chạy
+lại. Để lẫn trong `Các bước thực hiện` thì người chạy phải đọc cả kịch bản mới lấy được dữ liệu, và
+rất dễ gõ lại sai một ký tự.
+
+Chi tiết: `api-test-design.md` Bước 3.
+
 ---
 
 ## Dòng nhóm — nơi mang kỹ thuật thiết kế

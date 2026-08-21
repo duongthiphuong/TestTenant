@@ -1,7 +1,7 @@
 {
  "info": {
   "name": "MyMeeting - Boc bang cuoc hop",
-  "description": "# MyMeeting API\n\nDung tu luot do 2026-08-19. Nguon: `GET :8443/api/abp/api-definition` (471 endpoint) + request that\nma SPA goi + schema da ban thu bang token cua phien dang nhap.\n\nTai lieu di kem trong kho: `projects/MyMeeting/API-MAP.md`, `README.md`, `pending/README.md`.\n\n## Hai cong, hanh xu KHAC NHAU\n\n| Bien | Gia tri | La gi |\n|---|---|---|\n| `baseUrl` | `https://mymeeting.vn` | cong 443 - duong SPA di, co proxy |\n| `authUrl` | `https://mymeeting.vn:8443` | cong 8443 - backend .NET/ABP + OpenIddict + SignalR |\n\n**Cong 443 tra `200 OK` + HTML cho moi duong dan ngoai danh sach proxy** - ke ca khi backend\ndang le tra `403` hoac `404`. Vi vay **moi request trong collection nay deu co test assert\n`Content-Type: application/json`**, khong chi assert ma trang thai (E-01). Dung go test do.\n\n## Truoc khi chay\n\n1. Dien `username` / `password` vao ENVIRONMENT, KHONG luu vao collection (D-04).\n2. Chay `00 - Xac thuc / Lay token` - token tu ghi vao bien `accessToken`.\n3. Dien `taskId` bang mot task co that (lay tu `01 - Danh sach task`).\n\n## Chua kiem chung\n\nGrant `password` moi chi thay trong `.well-known/openid-configuration`, CHUA ban thu.\nKhong dung duoc thi lay token bang `authorization_code` qua trinh duyet roi dan vao `accessToken`.\n\n## Thu muc 09 - CANH BAO\n\nChi thu muc `09` la ghi/xoa. Moi thu muc khac CHI DOC. Xem mo ta trong chinh thu muc do.",
+  "description": "# MyMeeting API — /api/v2 (bề mặt dành cho ĐỐI TÁC tích hợp)\n\nHợp đồng chính thức: Swagger dev cấp 2026-08-20 — 29 path / 40 operation.\nBản spec lưu tại `projects/MyMeeting/docs/swagger-v2-tich-hop.json`.\nSổ gốc của collection này: `projects/MyMeeting/automation/postman/mymeeting.postman_collection.json`.\nGhi chép đầy đủ: `projects/MyMeeting/API-MAP.md` — mục 9 là phần hợp đồng tích hợp.\n\n## Xác thực\n\nAuth đã cấu hình sẵn ở **cấp collection**: OAuth2 authorization_code + PKCE (S256).\nBấm tab Authorization > Get New Access Token, đăng nhập bằng tài khoản trong `account.md`.\n\nGrant `password` KHÔNG dùng được — đã thử 2026-08-20, client `STT_Server_React` bị chặn\n(`unauthorized_client`). Request trong thư mục `00` giữ lại làm bằng chứng.\nHệ khách sẽ dùng `client_credentials` (machine token) — chưa ai cấp client_id/secret.\n\n## Hai cổng, hành xử KHÁC NHAU\n\n| Biến | Giá trị | Là gì |\n|---|---|---|\n| `baseUrl` | https://mymeeting.vn | cổng 443 — đường SPA đi, có proxy |\n| `authUrl` | https://mymeeting.vn:8443 | cổng 8443 — backend .NET/ABP + OpenIddict + SignalR |\n\nCổng 443 từng trả `200 OK` + HTML cho đường dẫn ngoài danh sách proxy (đo 2026-08-19),\nkể cả khi backend đáng lẽ trả `403`/`404`. Vì vậy collection có test ở **cấp collection**\nassert `Content-Type: application/json`, chạy sau mọi request. Đừng gỡ (E-01).\n\nChạy thư mục `07 - Đối chứng hai cổng` TRƯỚC mỗi batch: hệ đã đổi giữa 19 và 20/08,\nkết quả có thể khác — đổi thì mọi kết luận cũ phải xem lại.\n\n## Lỗ hổng của chính bản hợp đồng (API-MAP mục 9.4)\n\n- 40/40 operation chỉ khai mã `200` — không có 400/401/403/404/409\n- Không có ràng buộc nào: maxLength 0, enum 0, pattern 0\n- Không trường nào đánh dấu bắt buộc, kể cả `file` khi tải lên\n- Bề mặt đối tác KHÔNG có: xoá/huỷ/chạy lại task, biên bản & tóm tắt, webhook\n\n## CẢNH BÁO\n\nThư mục `09` và request tạo phiên họp trong thư mục `04` là những chỗ GHI/XOÁ dữ liệu thật.\nCHƯA ĐƯỢC CHẠY cho tới khi có câu trả lời Q-MYM-01 (prod hay staging) và Q-MYM-02 (được mutate không).",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
  },
  "event": [
@@ -24,11 +24,56 @@
   }
  ],
  "auth": {
-  "type": "bearer",
-  "bearer": [
+  "type": "oauth2",
+  "oauth2": [
    {
-    "key": "token",
-    "value": "{{accessToken}}",
+    "key": "grant_type",
+    "value": "authorization_code_with_pkce",
+    "type": "string"
+   },
+   {
+    "key": "authUrl",
+    "value": "{{authUrl}}/connect/authorize",
+    "type": "string"
+   },
+   {
+    "key": "accessTokenUrl",
+    "value": "{{authUrl}}/connect/token",
+    "type": "string"
+   },
+   {
+    "key": "clientId",
+    "value": "{{clientId}}",
+    "type": "string"
+   },
+   {
+    "key": "redirect_uri",
+    "value": "{{baseUrl}}/auth/callback",
+    "type": "string"
+   },
+   {
+    "key": "scope",
+    "value": "openid profile email STT_Server roles offline_access",
+    "type": "string"
+   },
+   {
+    "key": "challengeAlgorithm",
+    "value": "S256",
+    "type": "string"
+   },
+   {
+    "key": "client_authentication",
+    "value": "body",
+    "type": "string"
+   },
+   {
+    "key": "addTokenTo",
+    "value": "header",
+    "type": "string"
+   },
+   {
+    "key": "tokenName",
+    "value": "MyMeeting token",
     "type": "string"
    }
   ]
@@ -65,6 +110,10 @@
   {
    "key": "templateId",
    "value": ""
+  },
+  {
+   "key": "externalMeetingId",
+   "value": "QA-AUTOTEST-{{$timestamp}}"
   }
  ],
  "item": [
@@ -128,21 +177,18 @@
      }
     },
     {
-     "name": "Lay token (grant password) - CHUA KIEM CHUNG",
+     "name": "Grant password - DA THU, KHONG DUNG DUOC (giu lam bang chung)",
      "event": [
       {
        "listen": "test",
        "script": {
         "type": "text/javascript",
         "exec": [
-         "if (pm.response.code === 200 && (pm.response.headers.get('Content-Type') || '').includes('json')) {",
-         "    pm.collectionVariables.set('accessToken', pm.response.json().access_token);",
-         "    pm.test('Da luu accessToken', function () { pm.expect(pm.collectionVariables.get('accessToken')).to.be.a('string'); });",
-         "} else {",
-         "    pm.test('Grant password KHONG dung duoc - lay token bang authorization_code roi dan vao bien accessToken', function () {",
-         "        pm.expect.fail('HTTP ' + pm.response.code);",
-         "    });",
-         "}"
+         "pm.test('Van bi chan grant password (ky vong hien tai)', function () {",
+         "    pm.expect(pm.response.code).to.eql(400);",
+         "    pm.expect(pm.response.json().error).to.eql('unauthorized_client');",
+         "});",
+         "// Neu test nay FAIL nghia la dev DA MO grant password -> cap nhat lai account.md va API-MAP muc 9.6."
         ]
        }
       }
@@ -193,7 +239,7 @@
         "token"
        ]
       },
-      "description": "username/password lay tu ENVIRONMENT, khong luu trong collection (D-04)."
+      "description": "DA THU 2026-08-20. Ket qua: 400 {\"error\":\"unauthorized_client\",\"error_description\":\"This client application is not allowed to use the specified grant type.\"}\n\nDiscovery (.well-known/openid-configuration) CO khai `password` trong grant_types_supported, nhung do la danh sach cua MAY CHU, khong phai cua tung client. Client STT_Server_React bi chan grant nay.\n\nLay token bang OAuth2 authorization_code + PKCE - da cau hinh san o AUTH CAP COLLECTION, bam tab Authorization > Get New Access Token.\n\nGiu request nay lai de neu sau nay dev mo grant password thi biet ngay."
      }
     },
     {
@@ -789,8 +835,66 @@
   },
   {
    "name": "04 - Phien truc tuyen",
-   "description": "TRONG TAM dot test nhung CHUA do duoc: tenant chua co phien nao, va luong chay qua SignalR - chi quan sat duoc khi tao phien that (Q-MYM-02). [chi tiet: API-MAP.md]",
+   "description": "TRONG TAM dot test. Swagger doi tac (docs/swagger-v2-tich-hop.json) chi khai 3 endpoint o nhom nay: GET danh sach, POST tao phien, GET chi tiet. POST tao phien la KHOA ANH XA giua hai he - xem API-MAP muc 9.3.",
    "item": [
+    {
+     "name": "TAO phien hop (idempotent theo external_meeting_id) - GHI DU LIEU",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "// CHUA DUOC CHAY: request nay TAO DU LIEU. Cho Q-MYM-01 (prod hay staging) va Q-MYM-02 (duoc mutate khong).",
+         "if ((pm.response.headers.get('Content-Type') || '').includes('json')) {",
+         "    var j = pm.response.json();",
+         "    if (j.id) pm.collectionVariables.set('sessionId', j.id);",
+         "    pm.test('Tra ve external_meeting_id dung nhu da gui', function () {",
+         "        pm.expect(j.external_meeting_id).to.eql(pm.collectionVariables.get('externalMeetingId'));",
+         "    });",
+         "    pm.test('Co full_pipeline_task_ids (noi phien -> task boc bang)', function () {",
+         "        pm.expect(j).to.have.property('full_pipeline_task_ids');",
+         "    });",
+         "}"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       },
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"QA-AUTOTEST phien thu\",\n  \"description\": \"Tao boi QA de kiem hop dong tich hop. Xoa sau khi test.\",\n  \"external_meeting_id\": \"{{externalMeetingId}}\",\n  \"participants\": [\n    {\n      \"name\": \"Nguoi du A\",\n      \"title\": \"Chu tri\",\n      \"role\": \"chairman\"\n    },\n    {\n      \"name\": \"Nguoi du B\",\n      \"title\": \"Thu ky\",\n      \"role\": \"secretary\"\n    }\n  ],\n  \"content_list\": [\n    \"Noi dung 1\",\n    \"Noi dung 2\"\n  ],\n  \"expected_start_time\": \"2026-08-21T08:00:00Z\",\n  \"expected_end_time\": \"2026-08-21T10:00:00Z\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "url": {
+       "raw": "{{baseUrl}}/api/v2/sessions",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "api",
+        "v2",
+        "sessions"
+       ]
+      },
+      "description": "GHI DU LIEU - CHUA DUOC CHAY cho toi khi co cau tra loi Q-MYM-01 va Q-MYM-02.\n\nDay la diem noi giua he khach va MyMeeting: he khach truyen external_meeting_id cua ho, MyMeeting tao phien IDEMPOTENT theo id do.\n\nBa case phai co khi duoc phep chay:\n1. Goi HAI LAN cung external_meeting_id -> phai ra CUNG MOT phien, khong tao trung.\n2. Goi hai lan cung id nhung NOI DUNG KHAC (doi participants) -> ban nao thang? Swagger khong noi.\n3. BO TRONG external_meeting_id (spec cho phep null) -> idempotent theo gi? Tao bao nhieu phien?\n\nLuu y hop dong: Swagger chi khai ma 200 cho endpoint nay, khong co 400/401/409 - xem API-MAP muc 9.4."
+     }
+    },
     {
      "name": "Danh sach phien",
      "request": {
