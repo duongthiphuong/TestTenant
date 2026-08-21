@@ -478,3 +478,63 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
   `decisions.md` D-09 đã ghi rõ điều này.
 - **Ảnh hưởng:** **chặn toàn bộ 27 TC của UC-10** — chặn về **pháp lý**, không phải kỹ thuật (`D-04`).
 - **Cần ai trả lời:** PO / pháp chế
+
+---
+
+### Q-MYM-37 · Giữa 19/08 và 21/08 có đổi cấu hình proxy hay middleware xác thực không?
+- **Điền vào:** `decisions.md` khi chốt; nếu là bản vá thì cập nhật trạng thái ứng viên bug #8 trong
+  `defects/BUG-LIST.md`
+- **Phát sinh:** lượt chạy `reports/api/2026-08-21-batch-01-chi-doc.md` §2 — bảng quyết định cổng ×
+  quyền đổi hẳn so với mốc 19/08. Cổng 443 **không còn** nuốt lỗi thành `200` + HTML.
+- **Vấn đề:** đây là tin tốt, nhưng chưa biết do dev sửa hay là tác dụng phụ của thay đổi khác.
+  Không giải thích được nguyên nhân thì **không đóng được ứng viên bug #8** (`E-04` — lệch mạnh so
+  với lượt trước trên cùng phạm vi phải giải thích được trước khi báo).
+- **Ảnh hưởng:** trạng thái ứng viên bug #8 · kỳ vọng của `MM_API_09`, `MM_API_10`
+- **Cần ai trả lời:** Dev
+
+### Q-MYM-38 · `401` và `403` trả thân rỗng — cố ý hay thiếu sót?
+- **Điền vào:** `README.md` §4 — mô tả hợp đồng lỗi; ghép chung với Q-MYM-32
+- **Phát sinh:** lượt chạy 21/08 — đo được 3 request `401` và 2 request `403`, **tất cả 0 byte,
+  không `Content-Type`**. Trong khi `400` trả `application/problem+json` và `404` trả
+  `application/json`, đều có envelope đầy đủ.
+- **Vấn đề:** đúng hai mã cần thông tin nhất lại không có gì. Hệ khách biết mình bị từ chối nhưng
+  không biết vì sao — token hết hạn? sai tenant? thiếu permission nào? Không có gì để hiển thị cho
+  người dùng cuối.
+- **Hỏi kèm:** `400` dùng `application/problem+json` còn `404` dùng `application/json` — hai kiểu
+  envelope trong cùng một API là cố ý?
+- **Ảnh hưởng:** mọi TC kỳ vọng đọc được nội dung lỗi; `MM_API_07`
+- **Cần ai trả lời:** Dev
+
+### Q-MYM-39 · Đường dẫn không khớp route trả `401` thay vì `404` — cố ý?
+- **Điền vào:** `README.md` §4 — mô tả hợp đồng lỗi
+- **Phát sinh:** lượt chạy 21/08 — `/api/v2/khong-ton-tai-abc` trả `401` trên **cả hai cổng**, kể cả
+  khi đã gửi token hợp lệ. Gọi **không kèm token** cũng ra `401` — mã giống hệt nhau.
+  Cùng hiện tượng ở `MM_API_42` (`/sessions/abc`, GUID sai định dạng).
+- **Vấn đề:** đối tác không phân biệt được **"token của tôi hỏng"** với **"tôi gọi sai đường dẫn"** —
+  hai việc cần hai cách xử lý hoàn toàn khác nhau. Lưu ý `404` **vẫn hoạt động** với GUID đúng định
+  dạng mà không tồn tại (22 request đo được), nên chỉ nhánh không khớp route mới bị.
+- **Ảnh hưởng:** `MM_API_08`, `MM_API_09`, `MM_API_42`
+- **Cần ai trả lời:** Dev
+
+### Q-MYM-40 · Hợp đồng `/api/v2` không có endpoint xoá phiên — dọn dữ liệu test bằng cách nào?
+- **Điền vào:** `README.md` §7 — bảng fixture giữ lâu; `decisions.md` khi chốt
+- **Phát sinh:** dựng lượt chạy 21/08 — hợp đồng có `POST /sessions` và `GET /sessions`, nhưng
+  **không có `DELETE`**. Tạo phiên xong không có đường dọn.
+- **Vấn đề:** `D-01` bắt buộc dọn dữ liệu do test tạo, mà ở đây không có cách nào dọn qua API.
+  Hai TC `MM_API_14`, `MM_API_15` đang bị chặn khỏi lượt chạy vì lý do này — chạy chúng là để lại
+  rác vĩnh viễn trên staging.
+- **Ba lối ra, cần chọn:** (a) bổ sung `DELETE /sessions/{id}` vào hợp đồng · (b) cấp một cơ chế dọn
+  ngoài API (script DB, endpoint nội bộ) · (c) chấp nhận phiên test tồn tại vĩnh viễn và đăng ký
+  chúng thành fixture theo đủ 4 điều kiện của `D-01`.
+- **Ảnh hưởng:** 2 TC chặn; và mọi TC tạo phiên về sau
+- **Cần ai trả lời:** Dev / PO
+
+### Q-MYM-41 · Hệ không lộ phiên bản — báo cáo thiếu một mục của dấu vân tay
+- **Điền vào:** `README.md` §6 — bảng môi trường
+- **Phát sinh:** cả hai lượt chạy 19/08 và 21/08 đều phải ghi "phiên bản: chưa xác định"
+- **Vấn đề:** `E-02` bắt buộc mọi báo cáo có dấu vân tay môi trường gồm **phiên bản/commit**.
+  Không có nó thì lần sau hệ đổi hành xử (đã xảy ra giữa 19/08 và 21/08) sẽ không biết đổi từ bản
+  nào sang bản nào — mất khả năng điều tra ngược.
+- **Đề nghị cụ thể:** một endpoint `GET /api/v2/version` hoặc header `X-App-Version` trên mọi phản hồi.
+- **Ảnh hưởng:** độ tin cậy của mọi báo cáo về sau
+- **Cần ai trả lời:** Dev

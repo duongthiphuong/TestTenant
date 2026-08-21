@@ -1,0 +1,65 @@
+{
+  "id": "MM_API_134",
+  "caseName": "Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt [api-friendly]",
+  "nhom": "UC-09 Mẫu biên bản › [EP] Lớp tương đương — tạo và đọc mẫu",
+  "uuTien": "High",
+  "mucDich": "UC-09 Mẫu biên bản. Chia miền tương đương — kiểm một giá trị đại diện cho cả lớp, để không phải thử mọi giá trị.",
+  "moiTruong": {
+    "capDo": "staging (decisions.md D-09)",
+    "url": [
+      "https://mymeeting.vn",
+      "https://mymeeting.vn:8443"
+    ],
+    "taiKhoan": "user_QC (alias)",
+    "phienBanHeThong": null,
+    "phienBanModelASR": null,
+    "ghiChu": "Hai trường null là lỗ hổng truy vết đã biết — hệ không lộ endpoint version (E-02, Q-MYM-41)"
+  },
+  "batDau": "2026-08-21T03:37:46.432Z",
+  "xong": "2026-08-21T03:38:10.396Z",
+  "status": "FAIL",
+  "kiemTraHong": [
+    "MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt → Không phải 5xx"
+  ],
+  "dieuKienTienQuyet": "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
+  "cacBuoc": "1. Gửi POST {{baseUrl}}/api/v2/templates với name=\"QA-AUTOTEST Mẫu 1\", description=\"Mẫu do QA tạo\", system_prompt=\"Tóm tắt theo ba mục\"\n2. Ghi lại template_id\n3. Gửi GET {{baseUrl}}/api/v2/templates/{template_id}",
+  "testData": "POST {{baseUrl}}/api/v2/templates\n{\n  \"name\": \"QA-AUTOTEST Mẫu 1\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}",
+  "ketQuaMongDoi": "1. Mã 200, trả về template_id\n3. Chi tiết mẫu có đủ name, description, system_prompt, is_default, created_at, updated_at\n    - is_default là false (mẫu mới không tự thành mặc định)\n\n★ Sau case: xoá mẫu vừa tạo (D-01)",
+  "loiGoi": [
+    {
+      "ten": "MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt",
+      "method": "POST",
+      "url": "https://mymeeting.vn/api/v2/templates",
+      "ma": 500,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 134,
+      "ms": 81,
+      "kiemTra": [
+        {
+          "ten": "Không phải 5xx",
+          "ketQua": "FAIL",
+          "loi": "expected 500 to be below 500"
+        },
+        {
+          "ten": "Không trả HTML của SPA thay cho phản hồi API (E-01)",
+          "ketQua": "PASS"
+        },
+        {
+          "ten": "Phản hồi lỗi 4xx phải có thân giải thích",
+          "ketQua": "PASS"
+        },
+        {
+          "ten": "Không lộ stack trace hay đường dẫn máy chủ",
+          "ketQua": "PASS"
+        }
+      ]
+    }
+  ],
+  "phanTich": {
+    "nhanE05": "Application Bug (đề xuất) — mức cao",
+    "ketLuan": "POST /templates trả 500 khi tên trùng với một mẫu ĐÃ BỊ XOÁ. Xoá mẫu xong thì không bao giờ tạo lại được mẫu cùng tên.",
+    "doiChung": "Thí nghiệm vòng đời 4 bước, tái hiện 100%:\n  1. POST tên \"X\" mới hoàn toàn      → 200, tạo được\n  2. POST lại \"X\" khi bản ghi còn sống → 403 (đã xử lý, dù mã 403 cho trùng tên là sai ngữ nghĩa)\n  3. DELETE bản ghi \"X\"               → 200\n  4. POST lại \"X\" sau khi xoá         → 500 \"An internal error occurred during your request!\"\nĐã loại trừ: mã hoá UTF-8, em dash, JSON nhiều dòng, trường is_default, độ dài — 11 biến thể tên mới đều cho 200. Chỉ tên đã từng bị xoá mới 500. Nghi ràng buộc duy nhất trên tên không lọc bản ghi xoá mềm.",
+    "anhHuong": "Đối tác xoá nhầm một mẫu rồi tạo lại đúng tên cũ sẽ gặp 500 vĩnh viễn, không có thông báo nào giải thích. Chính bộ test này cũng dính: fixture dùng tên cố định sẽ hỏng từ lượt thứ hai — đã phải đổi sang {{$timestamp}}.",
+    "hoiO": "chưa có mã — cần QA xác nhận rồi mới vào BUG-LIST.md (H-02)"
+  }
+}
