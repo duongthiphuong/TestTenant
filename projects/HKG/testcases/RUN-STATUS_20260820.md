@@ -8,7 +8,7 @@ Ngày ghi: 2026-08-20 · cập nhật TC: 2026-08-21 (D-08/10/12/13 + meta Q-HKG
 
 | Cổng | Trạng thái |
 |---|---|
-| Bộ TC | Đã gen — `testcase_HKG_smoke_shared_20260820.xlsx` (45 TC) · đã khớp D-08/10/12/13 |
+| Bộ TC | Đã gen — `testcase_HKG_smoke_shared_20260820.xlsx` (**58 TC**) · khớp D-08/10/12/13 · QA review 2026-08-21 (SM_46–58) |
 | Tài khoản Q-HKG-01 | **CHƯA CÓ** → mọi case thực thi = `Blocked` (QA sẽ tự tạo `account.md`) |
 | Mục tiêu phase (dev) | `D-06` · scope APK `D-07` · checklist `CHECKLIST-APK-20260825.md` |
 | App mobile URL/build | Chưa có — điền vào checklist khi nhận APK (mốc 25/8) |

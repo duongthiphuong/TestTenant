@@ -32,7 +32,11 @@ function tc(group, id, caseName, priority, prerequisites, steps, expectedResult)
 }
 
 const G01 = 'UC-01 Đăng nhập / vào hệ › [EP] Đăng nhập';
+const G01n = 'UC-01 Đăng nhập / vào hệ › [EG] Đăng nhập âm tính';
 const G01b = 'UC-01 Đăng nhập / vào hệ › [EG] Quên mật khẩu OTP';
+const G01bf = 'UC-01 Đăng nhập / vào hệ › [EG] Quên mật khẩu — email';
+const G03e = 'UC-03 Bắt đầu phiên và điểm danh › [EP] Thống kê thành phần';
+const G10b = 'UC-10 Xem kết quả › [EP] Số liệu phiếu / đã vote';
 const G02 = 'UC-02 Lịch và mở phiên họp › [EP] Lịch / mở phiên';
 const G02b = 'UC-02 Lịch và mở phiên họp › [CL] Mobile đổi chế độ xem';
 const G02c = 'UC-02 Lịch và mở phiên họp › [EG] Phiên không được mời';
@@ -79,6 +83,26 @@ const TEST_CASES = [
     '4. Vẫn ở màn đăng nhập; có thông báo lỗi (không vào được hệ).\n5. Evidence chứa đúng chuỗi thông báo UI lần chạy đó — không bịa chuỗi trước khi chạy.'
   ),
   tc(
+    G01n,
+    'HKG_SM_46',
+    '[Both] Đăng nhập thất bại khi email sai định dạng',
+    'Medium',
+    PRE_ACC +
+      '\n- Nền tảng: Web và Mobile\n- Dữ liệu thăm dò: chuỗi không phải email hợp lệ (vd không có @, hoặc thiếu phần domain)',
+    '1. Mở màn Đăng nhập\n2. Nhập email sai định dạng (vd: qa-autotest-sai-email hoặc abc@)\n3. Nhập mật khẩu bất kỳ\n4. Nhấn Đăng nhập\n5. Chép nguyên văn thông báo / validation trên UI vào evidence',
+    '4. Không vào được hệ; vẫn ở màn đăng nhập.\n5. Có thông báo lỗi hoặc validation email (ghi đúng chuỗi UI — không bịa trước khi chạy).'
+  ),
+  tc(
+    G01n,
+    'HKG_SM_47',
+    '[Both] Đăng nhập thất bại khi tài khoản / email không tồn tại',
+    'Medium',
+    PRE_ACC +
+      '\n- Nền tảng: Web và Mobile\n- Email đúng định dạng nhưng chưa từng tạo trên hệ (tiền tố QA-AUTOTEST, vd qa-autotest-khong-ton-tai-YYYYMMDD@example.com)',
+    '1. Mở màn Đăng nhập\n2. Nhập email không tồn tại trên hệ\n3. Nhập mật khẩu bất kỳ\n4. Nhấn Đăng nhập\n5. Chép nguyên văn thông báo lỗi vào evidence',
+    '4. Không vào được hệ; vẫn ở màn đăng nhập.\n5. Có thông báo lỗi (ghi đúng chuỗi UI). Không Passed nếu đăng nhập thành công bằng email chưa cấp.'
+  ),
+  tc(
     G01b,
     'HKG_SM_03',
     '[Mobile] Quên mật khẩu — nhập OTP (assert có mã; D-13 không bắt 4|6)',
@@ -86,6 +110,26 @@ const TEST_CASES = [
     PRE_ACC + '\n- Nền tảng: Mobile\n- D-13: có ô/mã OTP là đủ — không chấm Fail vì độ dài 4 vs 6',
     '1. Từ Đăng nhập chọn Quên mật khẩu?\n2. Nhập email đã đăng ký\n3. Nhấn Gửi mã xác thực\n4. Quan sát màn Nhập mã xác thực (có ô/mã)',
     '3–4. Hiện luồng/ô nhập mã xác thực. Passed nếu có mã (không bắt số chữ số). Thiếu account hoặc không gửi được mã → Blocked + ảnh. Evidence ghi số ô UI thấy được.'
+  ),
+  tc(
+    G01bf,
+    'HKG_SM_48',
+    '[Both] Quên mật khẩu — email sai định dạng không gửi được mã',
+    'Medium',
+    PRE_ACC +
+      '\n- Nền tảng: Web và Mobile (nếu Web chưa có Quên MK → Not test + ghi chú)\n- Email sai định dạng (cùng kiểu thăm dò như HKG_SM_46)',
+    '1. Từ Đăng nhập chọn Quên mật khẩu?\n2. Nhập email sai định dạng\n3. Nhấn Gửi mã / tiếp tục\n4. Chép thông báo UI vào evidence',
+    '3–4. Không chuyển sang màn nhập OTP thành công; có validation/thông báo lỗi. Evidence ghi đúng chuỗi UI.'
+  ),
+  tc(
+    G01bf,
+    'HKG_SM_49',
+    '[Both] Quên mật khẩu — email không tồn tại trên hệ',
+    'Medium',
+    PRE_ACC +
+      '\n- Nền tảng: Web và Mobile (nếu Web chưa có Quên MK → Not test + ghi chú)\n- Email đúng định dạng, chưa tạo trên hệ (QA-AUTOTEST…@example.com)',
+    '1. Từ Đăng nhập chọn Quên mật khẩu?\n2. Nhập email không tồn tại\n3. Nhấn Gửi mã / tiếp tục\n4. Chép thông báo UI vào evidence',
+    '3–4. Không gửi mã thành công tới hộp thư thật; có thông báo lỗi hoặc thông báo theo thiết kế hệ thống. Ghi đúng chuỗi UI — không bịa. Nếu UI cố ý trả cùng thông báo với email tồn tại (chống enumeration) → Passed + ghi chú hành vi quan sát được.'
   ),
   tc(
     G02,
@@ -152,6 +196,16 @@ const TEST_CASES = [
     PRE_ACC + '\n- Phiên đang diễn ra\n- User còn ở trạng thái chưa báo vắng',
     '1. Mở Điểm danh\n2. Chọn Báo vắng\n3. Xác nhận nếu có popup',
     '3. Trạng thái chuyển sang Báo vắng (ký hiệu/chữ theo UI)'
+  ),
+  tc(
+    G03e,
+    'HKG_SM_52',
+    '[Both] Thống kê thành phần — số đã tham gia / chưa tham gia (hoặc vắng) khớp dữ liệu điểm danh',
+    'High',
+    PRE_ACC +
+      '\n- Phiên đang diễn ra\n- Đăng nhập Chủ trì / Thư ký / Quản trị (vai nhìn được danh sách thành phần + điểm danh)\n- Đã biết trước (ghi vào evidence trước khi assert): số người được mời; số đã xác nhận có mặt; số báo vắng / chưa điểm danh — từ chính thao tác test, không bịa',
+    '1. Mở Điểm danh / danh sách thành phần tham dự\n2. Đếm hoặc đọc số liệu UI: đã tham gia (có mặt) · chưa tham gia / chưa điểm danh · vắng (nếu UI tách)\n3. Đối chiếu với số liệu đã ghi ở điều kiện tiên quyết / nhật ký chạy\n4. Chụp màn hình thống kê hoặc danh sách có số đếm',
+    '2–3. Số trên UI khớp số đã biết từ dữ liệu chạy (sai lệch 1 người = Failed).\nKhông tự đặt ngưỡng «bao nhiêu là đủ» — chỉ đối chiếu đúng/sai với bộ đếm của lượt chạy.\nThiếu control thống kê trên UI → Blocked + ảnh, ghi rõ control tìm thấy.'
   ),
   tc(
     G03c,
@@ -410,11 +464,32 @@ const TEST_CASES = [
   tc(
     G10,
     'HKG_SM_38',
-    '[Both] Xem kết quả phần trăm theo phương án sau khi kết thúc hoặc công bố',
+    '[Both] Kết quả phiếu — tỉ lệ % theo phương án khớp số phiếu đã đếm',
     'High',
-    PRE_ACC + '\n- Phiếu đã Kết thúc hoặc Công bố\n- Có ≥1 lượt vote',
-    '1. Mở Xem kết quả\n2. Đọc % / tỉ lệ từng phương án theo vấn đề',
-    '2. Hiển thị tổng hợp theo vấn đề và phương án (số phiếu hoặc % như UI).\nKhông tự đặt ngưỡng đạt/không đạt — chỉ đối chiếu đúng số liệu hệ thống hiển thị với số liệu đã vote (nếu đếm được).'
+    PRE_ACC +
+      '\n- Phiếu đã Kết thúc hoặc Công bố\n- Có ≥2 lượt vote đã ghi nhật ký khi chạy (số Đồng ý / Không đồng ý / phương án khác — đếm tay, không bịa)\n- Tổng vote biết trước = N',
+    '1. Mở Xem kết quả\n2. Đọc số phiếu (hoặc đếm) từng phương án theo vấn đề\n3. Đọc % / tỉ lệ từng phương án trên UI\n4. Đối chiếu: tổng số phiếu các phương án = N; % UI khớp tỉ lệ số phiếu/N (làm tròn theo UI nếu có)',
+    '2–4. Số phiếu và % hiển thị khớp nhật ký vote của lượt chạy.\nSai số hoặc % lệch không giải thích được bằng làm tròn UI = Failed.\nKhông tự đặt ngưỡng «đạt bao nhiêu %» — chỉ đối chiếu đúng/sai với số đã đếm.\nThiếu hiển thị số hoặc % → Blocked + ảnh.'
+  ),
+  tc(
+    G10b,
+    'HKG_SM_50',
+    '[Both] Kết quả phiếu — số vote Đồng ý (và phương án khác) đúng với người đã gửi',
+    'High',
+    PRE_ACC +
+      '\n- Phiếu loại Biểu quyết (Đồng ý/Không đồng ý) đã Kết thúc hoặc Công bố\n- Nhật ký chạy: biết rõ bao nhiêu user đã chọn Đồng ý, bao nhiêu Không đồng ý (tối thiểu 1 Đồng ý nếu UI có nhãn đó)',
+    '1. Mở Xem kết quả / chi tiết kết quả\n2. Đọc số (hoặc thanh) cho Đồng ý và Không đồng ý\n3. Đối chiếu với nhật ký vote\n4. Chụp evidence số liệu',
+    '2–3. Số vote Đồng ý / Không đồng ý trên UI = số trong nhật ký.\nKhông Passed nếu chỉ thấy % mà không đối chiếu được với số đếm (trừ khi UI chỉ có % — khi đó tính lại từ nhật ký và đối chiếu %).'
+  ),
+  tc(
+    G10b,
+    'HKG_SM_51',
+    '[Both] Kết quả / list phiếu — số người đã tham gia vote và chưa tham gia vote',
+    'High',
+    PRE_ACC +
+      '\n- Phiếu gắn phiên đã có ≥1 người vote và ≥1 người đủ quyền nhưng chưa vote (hoặc đã kết thúc với một phần chưa vote)\n- Biết trước số đã vote / chưa vote từ nhật ký\n- Vai trò thấy được tổng đã/chưa (chủ trì hoặc màn kết quả có «đã/chưa» — Figma desktop có tổng đã/chưa vote)',
+    '1. Mở Xem kết quả hoặc list/chi tiết phiếu (đúng màn UI có thống kê đã/chưa)\n2. Đọc số (hoặc danh sách) người đã tham gia biểu quyết\n3. Đọc số (hoặc danh sách) người chưa tham gia biểu quyết\n4. Đối chiếu nhật ký; chụp evidence',
+    '2–3. Số đã vote / chưa vote khớp nhật ký.\nHKG_SM_25 chỉ kiểm nhãn list mobile của chính user — case này kiểm số liệu tổng.\nThiếu control «đã/chưa» trên build → Blocked + ảnh (không Failed).'
   ),
   tc(
     G10,
@@ -480,6 +555,66 @@ const TEST_CASES = [
     PRE_ACC + '\n- Có ghi chú tiền tố QA-AUTOTEST của chính user\n- D-01: dọn sau case',
     '1. Mở ghi chú QA-AUTOTEST\n2. Sửa nội dung thành QA-AUTOTEST đã sửa\n3. Lưu\n4. Xoá ghi chú đó\n5. Xác nhận danh sách không còn ghi chú vừa xoá',
     '3. Nội dung cập nhật đúng\n5. Ghi chú đã biến mất khỏi danh sách (cleanup xong)'
+  ),
+  tc(
+    'UC-14 Lên lịch phiên họp (ngày/giờ) › [EP] Happy',
+    'HKG_SM_53',
+    '[Web] Tạo phiên nháp — set Ngày bắt đầu và Thời gian bắt đầu (và kết thúc) hợp lệ rồi lưu',
+    'High',
+    PRE_ACC +
+      '\n- Nền tảng: Web only (CRUD phiên ngoài APK — D-07; Mobile → Not test)\n- User có quyền tạo phiên họp\n- Tiêu đề tiền tố QA-AUTOTEST…\n- Chọn ngày/giờ bắt đầu trong tương lai; kết thúc sau bắt đầu (cùng ngày hoặc ngày sau — theo form UI: Ngày bắt đầu* / Ngày kết thúc* / Thời gian bắt đầu / Thời gian kết thúc)',
+    '1. Mở Thêm / Tạo phiên họp (Bản nháp)\n2. Nhập tiêu đề QA-AUTOTEST lịch smoke YYYYMMDD-HHmm\n3. Điền Ngày bắt đầu và Thời gian bắt đầu hợp lệ\n4. Điền Ngày kết thúc và Thời gian kết thúc sau thời điểm bắt đầu\n5. Lưu (nháp hoặc lưu theo nút UI)\n6. Chụp form đã lưu / chi tiết phiên',
+    '5. Lưu thành công; phiên tồn tại ở Bản nháp (hoặc trạng thái sau lưu theo UI).\n6. Evidence thấy đúng ngày/giờ đã nhập.\n★ Sau case hoặc cuối batch: xoá/thu hồi phiên QA-AUTOTEST (D-01).'
+  ),
+  tc(
+    'UC-14 Lên lịch phiên họp (ngày/giờ) › [EP] Happy',
+    'HKG_SM_54',
+    '[Web] Sau khi lưu lịch — chi tiết/lịch hiển thị đúng ngày giờ đã set',
+    'High',
+    PRE_ACC +
+      '\n- Web\n- Có phiên QA-AUTOTEST vừa tạo ở HKG_SM_53 (hoặc tạo lại cùng bước) với ngày/giờ đã ghi nhật ký\n- Nếu SM_53 Failed/Blocked → case này Blocked, không Failed',
+    '1. Mở chi tiết phiên QA-AUTOTEST vừa lưu\n2. Đọc Ngày/Thời gian bắt đầu và kết thúc trên UI\n3. Mở Lịch / danh sách phiên — tìm phiên theo tiêu đề\n4. Đối chiếu khung thời gian hiển thị với nhật ký lúc tạo',
+    '2–4. Ngày giờ trên chi tiết và trên lịch khớp nhật ký đã set (sai lệch so với đã nhập = Failed).\nKhông tự suy «đủ sớm / đủ muộn».'
+  ),
+  tc(
+    'UC-14 Lên lịch phiên họp (ngày/giờ) › [EG] Ngày giờ không hợp lý',
+    'HKG_SM_55',
+    '[Web] Không lưu được khi Thời gian kết thúc trước Thời gian bắt đầu (cùng ngày)',
+    'High',
+    PRE_ACC +
+      '\n- Web · form tạo/sửa phiên\n- Cùng một Ngày bắt đầu = Ngày kết thúc\n- Giờ kết thúc < giờ bắt đầu (ví dụ bắt đầu 15:00, kết thúc 14:00)',
+    '1. Mở form tạo hoặc sửa phiên\n2. Điền đủ field bắt buộc khác (tiêu đề QA-AUTOTEST…)\n3. Set cùng ngày; giờ kết thúc trước giờ bắt đầu\n4. Nhấn Lưu\n5. Chép thông báo / validation UI vào evidence',
+    '4. Không lưu thành công (hoặc không chuyển sang trạng thái đã lưu).\n5. Có validation/thông báo lỗi — ghi đúng chuỗi UI, không bịa trước khi chạy.'
+  ),
+  tc(
+    'UC-14 Lên lịch phiên họp (ngày/giờ) › [EG] Ngày giờ không hợp lý',
+    'HKG_SM_56',
+    '[Web] Không lưu được khi Ngày kết thúc trước Ngày bắt đầu',
+    'High',
+    PRE_ACC +
+      '\n- Web · form tạo/sửa phiên\n- Ngày kết thúc < Ngày bắt đầu (ví dụ bắt đầu 22/08/2026, kết thúc 20/08/2026)',
+    '1. Mở form tạo hoặc sửa phiên\n2. Điền tiêu đề QA-AUTOTEST…\n3. Set Ngày kết thúc trước Ngày bắt đầu (giờ tùy ý)\n4. Nhấn Lưu\n5. Chép thông báo UI vào evidence',
+    '4. Không lưu thành công.\n5. Có validation/thông báo — ghi đúng chuỗi UI.'
+  ),
+  tc(
+    'UC-14 Lên lịch phiên họp (ngày/giờ) › [EG] Ngày giờ không hợp lý',
+    'HKG_SM_57',
+    '[Web] Không lưu được khi bỏ trống Ngày bắt đầu hoặc Thời gian bắt đầu (field bắt buộc)',
+    'Medium',
+    PRE_ACC +
+      '\n- Web · form tạo phiên\n- Figma/form có Ngày bắt đầu* (bắt buộc); điền đủ field khác hợp lệ',
+    '1. Mở form tạo phiên\n2. Nhập tiêu đề QA-AUTOTEST…\n3. Để trống Ngày bắt đầu (hoặc Thời gian bắt đầu nếu UI tách và bắt buộc)\n4. Điền các field khác tối thiểu nếu cần\n5. Nhấn Lưu\n6. Chép validation UI',
+    '5. Không lưu thành công.\n6. Có chỉ báo field bắt buộc / thông báo lỗi trên đúng field để trống.\nNếu UI gộp ngày+giờ một control → để trống control đó.'
+  ),
+  tc(
+    'UC-14 Lên lịch phiên họp (ngày/giờ) › [EG] Ngày giờ không hợp lý',
+    'HKG_SM_58',
+    '[Web] Thời gian bắt đầu trong quá khứ — ghi nhận chặn hoặc cho phép (không Fail oan)',
+    'Medium',
+    PRE_ACC +
+      '\n- Web · form tạo/sửa phiên\n- Spec chưa chốt có cấm quá khứ hay không → không tự đặt ngưỡng; chỉ quan sát hành vi\n- Ví dụ: Ngày/giờ bắt đầu = hôm qua hoặc 1 giờ trước (theo đồng hồ máy chạy test)',
+    '1. Mở form tạo phiên\n2. Nhập tiêu đề QA-AUTOTEST quá khứ …\n3. Set Thời gian bắt đầu trong quá khứ; kết thúc sau bắt đầu\n4. Nhấn Lưu\n5. Ghi: bị chặn (kèm chuỗi UI) hay lưu thành công',
+    '5. Một trong hai kết cục hợp lệ để Passed:\n(a) Hệ thống chặn + có thông báo — evidence chuỗi UI; hoặc\n(b) Hệ thống cho lưu — evidence phiên đã lưu với đúng thời điểm quá khứ, ghi chú «cho phép quá khứ».\nFailed chỉ khi lưu thành công nhưng hiển thị sai ngày/giờ đã nhập, hoặc crash/lỗi 5xx không thông báo.\nKhông Failed chỉ vì «nên cấm quá khứ» khi spec chưa chốt.'
   ),
 ];
 

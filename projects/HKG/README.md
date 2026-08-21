@@ -366,8 +366,8 @@ Dự án có sẵn `Tài liệu hướng dẫn đánh giá Severity.docx` — đ
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
 ```
 
-**Bộ smoke dùng chung Web+Mobile (2026-08-20):** `testcases/testcase_HKG_smoke_shared_20260820.xlsx`
-(45 TC: diễn biến, tài liệu, biểu quyết, ghi chú + E2E) · blueprint/charter/questions cùng thư mục ·
+**Bộ smoke dùng chung Web+Mobile (2026-08-20, cập nhật 2026-08-21):** `testcases/testcase_HKG_smoke_shared_20260820.xlsx`
+(58 TC: auth, lên lịch ngày/giờ Web, diễn biến, tài liệu, biểu quyết + số liệu, ghi chú + E2E) · blueprint/charter/questions cùng thư mục ·
 trạng thái chạy: `testcases/RUN-STATUS_20260820.md` (**Blocked** đến khi có Q-HKG-01).
 
 **Mốc APK Android 2026-08-25** (đủ tính năng / chạy được, chưa săn lỗi):  
