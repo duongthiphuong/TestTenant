@@ -62,15 +62,12 @@
 
 | Số case | Tình trạng |
 |---|---|
-| 84 | Chạy được bằng HTTP |
-| 42 | Test Data không có lời gọi API |
-| 13 | Q-MYM-36 |
+| 96 | Chạy được bằng HTTP |
+| 48 | Test Data không có lời gọi API |
 | 7 | BLOCKED |
 | 5 | tải tệp lên (multipart/form-data) |
-| 5 | tải nặng |
 | 5 | ghi/xoá lên task có thật của tenant |
-| 2 | hợp đồng không có endpoint xoá phiên |
-| 2 | lane security |
+| 3 | auto-register sinh hồ sơ giọng tên do hệ đặt |
 | 2 | không rút được thân request cho PUT từ Test Data |
 | 2 | còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId A}, {taskId B} |
 | 1 | còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId vừa tạo} |
@@ -78,6 +75,7 @@
 | 1 | còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId của task failed ở «MM_API_173»} |
 | 1 | còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId của task completed} |
 | 1 | còn chỗ giữ chỗ chưa có dữ liệu thật: {template_id đang được task dùng} |
+| 1 | DELETE /speakers/drafts xoá MỌI hồ sơ nháp của tenant, kể cả của người khác |
 | 1 | còn chỗ giữ chỗ chưa có dữ liệu thật: {diarizationSpeakerId} |
 
 ---
@@ -638,7 +636,7 @@ Cookie: <cookie phiên của user_DEV>
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ hợp đồng không có endpoint xoá phiên — tạo xong không dọn được (D-01, Q-MYM-40) |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -693,7 +691,7 @@ POST {{baseUrl}}/api/v2/sessions
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ hợp đồng không có endpoint xoá phiên — tạo xong không dọn được (D-01, Q-MYM-40) |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -1952,7 +1950,7 @@ Authorization: Bearer <token user_QC>
 |---|---|
 | **Độ ưu tiên** | Low |
 | **Kỹ thuật** | EG |
-| **Chạy tự động** | ✗ lane security — chỉ chạy khi người dùng gọi tên trong chính lượt yêu cầu |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -2414,7 +2412,7 @@ file = họp tiến độ 29.05.2026.mp3
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | BVA |
-| **Chạy tự động** | ✗ tải nặng — cần đồng ý riêng trong chính lượt chạy |
+| **Chạy tự động** | ✗ Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -2462,7 +2460,7 @@ file = <tệp .mp3 dung lượng 499 MB>  (dưới trần 500 MB theo cả hai c
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | BVA |
-| **Chạy tự động** | ✗ tải nặng — cần đồng ý riêng trong chính lượt chạy |
+| **Chạy tự động** | ✗ Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -2512,7 +2510,7 @@ Chạy HAI lượt, ghi riêng kết quả:
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | BVA |
-| **Chạy tự động** | ✗ tải nặng — cần đồng ý riêng trong chính lượt chạy |
+| **Chạy tự động** | ✗ Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -2651,7 +2649,7 @@ Sinh bằng: "A".repeat(10000)
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ lane security — chỉ chạy khi người dùng gọi tên trong chính lượt yêu cầu |
+| **Chạy tự động** | ✗ Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -3162,7 +3160,7 @@ file = hoptiendo_20260730_conv.mp3  — gửi 2 lần liên tiếp, payload y h�
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EG |
-| **Chạy tự động** | ✗ tải nặng — cần đồng ý riêng trong chính lượt chạy |
+| **Chạy tự động** | ✗ Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -3254,7 +3252,7 @@ file = "Họp tiến độ 14072026.mp3"  (tên có dấu + khoảng trắng, 64
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EG |
-| **Chạy tự động** | ✗ tải nặng — cần đồng ý riêng trong chính lượt chạy |
+| **Chạy tự động** | ✗ Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -6570,7 +6568,7 @@ GET {{baseUrl}}/api/v2/speakers
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -6614,7 +6612,7 @@ POST {{baseUrl}}/api/v2/speakers
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -6697,7 +6695,7 @@ GET {{baseUrl}}/api/v2/speakers/00000000-0000-0000-0000-000000000000
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 2 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -6875,7 +6873,7 @@ file = fake.mp3  (tệp văn bản đổi đuôi, tạo ở ««««««««««
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -6917,7 +6915,7 @@ DELETE {{baseUrl}}/api/v2/speakers/{{speakerId}}/samples/{sampleId}
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7086,7 +7084,7 @@ POST {{baseUrl}}/api/v2/speakers/{{speakerId}}/samples/accept-task-drafts?task_i
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | ST |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✗ DELETE /speakers/drafts xoá MỌI hồ sơ nháp của tenant, kể cả của người khác — không giới hạn được về dữ liệu lượt test (D-01) |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7129,7 +7127,7 @@ DELETE {{baseUrl}}/api/v2/speakers/drafts
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | ST |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7215,7 +7213,7 @@ DELETE {{baseUrl}}/api/v2/speakers/{{speakerId}}/samples/task-drafts?task_id={{t
 |---|---|
 | **Độ ưu tiên** | High |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✗ auto-register sinh hồ sơ giọng tên do hệ đặt — bộ dọn theo tiền tố QA-AUTOTEST không nhận ra, không bảo đảm dọn được (D-01 + Q-MYM-36) |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7260,7 +7258,7 @@ POST {{baseUrl}}/api/v2/speakers/auto-register  { "task_id": "{{taskId}}" }
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✗ auto-register sinh hồ sơ giọng tên do hệ đặt — bộ dọn theo tiền tố QA-AUTOTEST không nhận ra, không bảo đảm dọn được (D-01 + Q-MYM-36) |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7300,7 +7298,7 @@ POST {{baseUrl}}/api/v2/speakers/auto-register  { "task_id": "<taskId đang pend
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✗ auto-register sinh hồ sơ giọng tên do hệ đặt — bộ dọn theo tiền tố QA-AUTOTEST không nhận ra, không bảo đảm dọn được (D-01 + Q-MYM-36) |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7387,7 +7385,7 @@ file = <đoạn audio của CHÍNH người đã có hồ sơ>
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7475,7 +7473,7 @@ DELETE {{baseUrl}}/api/v2/speakers/{{speakerId}}/task-links?task_id={{taskId}}&d
 |---|---|
 | **Độ ưu tiên** | Medium |
 | **Kỹ thuật** | EP |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 
@@ -7524,7 +7522,7 @@ Gỡ: DELETE {{baseUrl}}/api/v2/speakers/{{speakerId}}/task-links?task_id={{task
 |---|---|
 | **Độ ưu tiên** | Low |
 | **Kỹ thuật** | EG |
-| **Chạy tự động** | ✗ Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật |
+| **Chạy tự động** | ✓ được — 1 lời gọi HTTP |
 
 **Mục đích —** vì sao case này tồn tại:
 

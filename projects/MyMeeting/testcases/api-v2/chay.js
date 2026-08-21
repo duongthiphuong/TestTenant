@@ -3,7 +3,6 @@
  * Một script cho cả vòng đời bộ test API MyMeeting. Thay cho 4 script rời trước đây.
  *
  *   node chay.js md                    → sinh DANH-SACH-TESTCASE.md (tài liệu case, đọc bằng mắt)
- *   node chay.js dung                  → sinh chay-api-v2.postman_collection.json (chạy bằng Newman)
  *   node chay.js baocao <newman.json>  → sinh báo cáo theo chuẩn projects/Portal/reports/thpt-ththcs
  *
  * Nguồn sự thật là `tc-data/` — sửa test thì sửa ở đó, KHÔNG sửa file sinh ra.
@@ -25,6 +24,20 @@ const TD = require(path.join(D, 'tc-data', 'test-data.js'));
 const CHAN = /⚠ CHẶN/;
 const TAI_NANG = /CASE TẢI NẶNG/;
 const BAO_MAT = /injection|OR 1=1|SQL/i;
+
+/**
+ * Cổng người (lớp H). Mặc định ĐÓNG — không được tự mở.
+ * Mở ngày 2026-08-21 khi QA trả lời trực tiếp câu hỏi phạm vi, chọn cả bốn nhóm.
+ * Xem `decisions.md` D-10 để biết QA đã chấp nhận rủi ro gì.
+ *
+ * Đóng lại thì đổi về false — đừng xoá dòng, để lần sau còn biết nó từng được mở.
+ */
+const DA_DUYET = {
+  taiNang: true,    // 5 case 499/500/501 MB — ~2,4 GB lên server dùng chung
+  security: true,   // 2 case SQL injection + prompt injection, chỉ trên staging
+  giongNoi: true,   // 13 case UC-10 — dữ liệu sinh trắc, Q-MYM-36 VẪN treo
+  taoPhien: true    // 21 case UC-02 — để lại phiên không xoá được, Q-MYM-40 VẪN treo
+};
 
 // Chỗ giữ chỗ MỘT ngoặc trong Test Data → biến Postman HAI ngoặc.
 // ★ Phải dùng lookaround: bản đầu thay chuỗi thẳng nên `{{taskId}}` (đã đúng sẵn) bị thay
@@ -95,8 +108,8 @@ function tachLoiGoi(id) {
 
 function phanLoai(tc) {
   if (CHAN.test(tc.prerequisites)) return { chay: false, ly: 'BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)', trangThai: 'BLOCKED' };
-  if (TAI_NANG.test(tc.prerequisites)) return { chay: false, ly: 'tải nặng — cần đồng ý riêng trong chính lượt chạy', trangThai: 'NOT_RUN' };
-  if (BAO_MAT.test(tc.caseName)) return { chay: false, ly: 'lane security — chỉ chạy khi người dùng gọi tên trong chính lượt yêu cầu', trangThai: 'NOT_RUN' };
+  if (TAI_NANG.test(tc.prerequisites) && !DA_DUYET.taiNang) return { chay: false, ly: 'tải nặng — cần đồng ý riêng trong chính lượt chạy', trangThai: 'NOT_RUN' };
+  if (BAO_MAT.test(tc.caseName) && !DA_DUYET.security) return { chay: false, ly: 'lane security — chỉ chạy khi người dùng gọi tên trong chính lượt yêu cầu', trangThai: 'NOT_RUN' };
 
   const goi = tachLoiGoi(tc.id);
   if (goi.length === 0) return { chay: false, ly: 'Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện', trangThai: 'NOT_RUN' };
@@ -134,22 +147,54 @@ function phanLoai(tc) {
   }
 
   // 2. Dữ liệu giọng nói là dữ liệu sinh trắc. Q-MYM-36 đang treo ở PO/pháp chế.
-  if (/UC-10/.test(tc.group) && ghi.length) {
+  if (/UC-10/.test(tc.group) && ghi.length && !DA_DUYET.giongNoi) {
     return { chay: false, ly: 'Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật', trangThai: 'BLOCKED' };
   }
 
   // 3. Tạo phiên: hợp đồng /api/v2 có POST /sessions nhưng KHÔNG có DELETE — tạo xong
   //    không có đường dọn, vi phạm D-01 mà không có cách khắc phục. Xem Q-MYM-40.
-  if (ghi.some(g => /\/api\/v2\/sessions(\?|$)/.test(g.url))) {
+  if (ghi.some(g => /\/api\/v2\/sessions(\?|$)/.test(g.url)) && !DA_DUYET.taoPhien) {
     return { chay: false, ly: 'hợp đồng không có endpoint xoá phiên — tạo xong không dọn được (D-01, Q-MYM-40)', trangThai: 'BLOCKED' };
   }
 
-  // 4. Còn lại: mọi thao tác ghi/xoá phải nhắm vào fixture do thư mục 00 tự tạo,
-  //    không nhắm vào bản ghi đầu tiên có sẵn.
-  goi.forEach(g => { if (g.method !== 'GET') g.url = g.url.replace(/\{\{templateId\}\}/g, '{{templateIdTest}}'); });
+  // 4. Xoá toàn bộ hồ sơ nháp của tenant — không scope được về dữ liệu của lượt test.
+  //    QA duyệt UC-10 là duyệt việc TẠO dữ liệu giọng nói, không phải xoá của người khác.
+  if (ghi.some(g => /\/speakers\/drafts/.test(g.url))) {
+    return { chay: false, ly: 'DELETE /speakers/drafts xoá MỌI hồ sơ nháp của tenant, kể cả của người khác — không giới hạn được về dữ liệu lượt test (D-01)', trangThai: 'BLOCKED' };
+  }
+
+  // 4b. auto-register sinh hồ sơ giọng từ task thật, TÊN DO HỆ ĐẶT — không mang tiền tố
+  //     QA-AUTOTEST nên bộ dọn không nhận ra. Tạo xong không bảo đảm xoá được, mà đây là
+  //     dữ liệu sinh trắc (Q-MYM-36 vẫn treo). Không đánh đổi được.
+  if (ghi.some(g => /\/speakers\/auto-register/.test(g.url))) {
+    return { chay: false, ly: 'auto-register sinh hồ sơ giọng tên do hệ đặt — bộ dọn theo tiền tố QA-AUTOTEST không nhận ra, không bảo đảm dọn được (D-01 + Q-MYM-36)', trangThai: 'BLOCKED' };
+  }
+
+  // 5. Mọi thao tác ghi/xoá phải nhắm vào fixture do thư mục 00 tự tạo,
+  //    không nhắm vào bản ghi đầu tiên có sẵn của tenant.
+  goi.forEach(g => {
+    if (g.method === 'GET') return;
+    g.url = g.url.replace(/\{\{templateId\}\}/g, '{{templateIdTest}}')
+                 .replace(/\{\{speakerId\}\}/g, '{{speakerIdTest}}');
+    if (g.body) {
+      // Ánh xạ CÓ CHỦ ĐÍCH, không đoán: hai chỗ giữ chỗ này của case merge trỏ tới
+      // "hai hồ sơ bất kỳ" — dùng đúng hai fixture của lượt test.
+      g.body = g.body.replace(/"<hồ sơ A>"/g, '"{{speakerIdTest}}"')
+                     .replace(/"<hồ sơ B>"/g, '"{{speakerIdTest2}}"')
+                     .replace(/\{\{speakerId\}\}/g, '{{speakerIdTest}}');
+    }
+  });
+
+  // 6. Chỗ giữ chỗ dạng <mô tả> còn sót trong THÂN request sẽ được gửi nguyên văn
+  //    → server nhận rác, kết quả vô nghĩa mà trông như thật.
+  const sotThan = goi.filter(g => g.body && /"<[^">]+>"/.test(g.body))
+    .flatMap(g => g.body.match(/"<[^">]+>"/g) || []);
+  if (sotThan.length) {
+    return { chay: false, ly: 'thân request còn chỗ giữ chỗ chưa có dữ liệu thật: ' + [...new Set(sotThan)].join(', '), trangThai: 'BLOCKED' };
+  }
 
   // Biến do thư mục 00 nạp. Biến ngoài danh sách này thì không ai nạp → phải chặn.
-  const NAP_DUOC = ['baseUrl', 'authUrl', 'accessToken', 'taskId', 'sessionId', 'speakerId', 'templateId', 'templateIdTest', 'sampleId'];
+  const NAP_DUOC = ['baseUrl', 'authUrl', 'accessToken', 'taskId', 'sessionId', 'speakerId', 'templateId', 'templateIdTest', 'speakerIdTest', 'speakerIdTest2', 'sampleId'];
   const canBien = [...new Set(goi.flatMap(g =>
     [...(g.url + (g.body || '')).matchAll(/\{\{([^}]+)\}\}/g)].map(m => m[1])))];
   const laKhongNap = canBien.filter(b => !NAP_DUOC.includes(b));
@@ -347,7 +392,41 @@ const req = (ten, method, url, body, script, moTa, canBien, truocScript) => ({
   }
 });
 
-function lenhDung(im) {
+/**
+ * Xếp case vào một trong bốn nhóm của bản toàn bộ.
+ * ★ Đây phải là NƠI DUY NHẤT quyết định nhóm. Bản đầu có hai chỗ phân loại độc lập
+ *   (lenhToanBo và danhSachKhongChay) nên 19 case UC-02 bị đếm cả ở "đã chạy" lẫn
+ *   "không chạy" → tổng ra 194/175. Bộ kiểm cuối lenhBaoCao bắt được. Sửa 21/08.
+ */
+function phanNhom(tc) {
+  const p = phanLoai(tc);
+  const laUC02 = /UC-02/.test(tc.group), laUC04 = /UC-04/.test(tc.group);
+
+  if (TAI_NANG.test(tc.prerequisites) && DA_DUYET.taiNang) return { loai: 'nang', p };
+  if (p.chay) return { loai: 'auto', p };
+  if (laUC04 || /tải tệp lên/.test(p.ly)) {
+    // Có tệp mẫu rồi thì chạy được bằng Newman; chưa có thì vẫn phải bấm tay.
+    if (TEP[tc.id]) return { loai: 'auto', p };
+    return { loai: 'file', p, canGi: KHONG_SINH[tc.id] || p.ly };
+  }
+  if (laUC02 && !tachLoiGoi(tc.id).length) {
+    return {
+      loai: DA_DUYET.taoPhien ? 'auto' : 'nguoi', p,
+      canGi: 'tạo phiên mới nhưng hợp đồng KHÔNG có DELETE /sessions — chạy xong KHÔNG dọn được (D-01, Q-MYM-40). QA đã chấp nhận rủi ro này ở D-10.'
+    };
+  }
+  if (p.trangThai === 'BLOCKED') return { loai: 'nguoi', p, canGi: p.ly };
+  return { loai: 'dulieu', p, canGi: p.ly };
+}
+
+/** Danh sách case không nằm trong lượt tự động — suy từ đúng một nguồn phân loại. */
+function danhSachKhongChay() {
+  return TC.map(tc => ({ tc, n: phanNhom(tc) })).filter(x => x.n.loai !== 'auto')
+    .map(({ tc, n }) => ({ id: tc.id, ten: tc.caseName, ly: n.canGi || n.p.ly, trangThai: n.p.trangThai }));
+}
+
+/** Bộ 84 case chạy được — dùng làm thư mục 01 của bản toàn bộ. Không ghi ra file riêng. */
+function dungBoChay() {
   const chon = [], loai = [];
   TC.forEach(tc => {
     const p = phanLoai(tc);
@@ -381,6 +460,23 @@ function lenhDung(im) {
         "const j = pm.response.json();",
         "if (j.sessions && j.sessions.length) pm.collectionVariables.set('sessionId', j.sessions[0].id);",
         "else pm.collectionVariables.set('sessionId', '00000000-0000-0000-0000-000000000000');"
+      ]),
+      req('★ Tạo hồ sơ người nói FIXTURE #1 (D-01)', 'POST', '{{baseUrl}}/api/v2/speakers',
+        JSON.stringify({ name: 'QA-AUTOTEST nguoi noi 1 {{$timestamp}}', status: 'active' }, null, 2), [
+        "const j = pm.response.json();",
+        "const id = j.speaker_id || j.id || (j.speaker && j.speaker.speaker_id);",
+        "if (id) pm.collectionVariables.set('speakerIdTest', id);",
+        "pm.test('Tạo được fixture hồ sơ người nói #1', function () {",
+        "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+        "    pm.expect(id, 'id fixture').to.be.a('string');",
+        "});"
+      ]),
+      req('★ Tạo hồ sơ người nói FIXTURE #2 (cho case merge)', 'POST', '{{baseUrl}}/api/v2/speakers',
+        JSON.stringify({ name: 'QA-AUTOTEST nguoi noi 2 {{$timestamp}}', status: 'active' }, null, 2), [
+        "const j = pm.response.json();",
+        "const id = j.speaker_id || j.id || (j.speaker && j.speaker.speaker_id);",
+        "if (id) pm.collectionVariables.set('speakerIdTest2', id);",
+        "pm.test('Tạo được fixture hồ sơ người nói #2', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"
       ]),
       req('★ Tạo mẫu biên bản FIXTURE để các case ghi/xoá nhắm vào (D-01)', 'POST', '{{baseUrl}}/api/v2/templates',
         // ★ Tên phải DUY NHẤT mỗi lượt, dùng {{$timestamp}} của Postman.
@@ -457,6 +553,32 @@ function lenhDung(im) {
       req('Khôi phục settings/branding', 'PUT', '{{baseUrl}}/api/v2/settings/branding', '{{__anhBranding}}', [
         "pm.test('Khôi phục branding thành công', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
       ]),
+      // Nhóm tải tệp sinh ra task ASR thật — phải dọn, nếu không mỗi lượt chạy để lại
+      // hàng chục bản bóc băng rác trong tenant (D-01).
+      req('Quét task do test tạo', 'GET', '{{baseUrl}}/api/v2/processing/tasks?SkipCount=0&MaxResultCount=200', null, [
+        "const rac = ((pm.response.json().items) || []).filter(t => /qa[-_]?autotest/i.test(t.meeting_title || ''));",
+        "pm.collectionVariables.set('__racTask', JSON.stringify(rac.map(t => t.task_id)));",
+        "console.log('Task cần dọn: ' + rac.length);",
+        "if (!rac.length) postman.setNextRequest('★ D-02 — đọc lại xác nhận đã sạch (task)');"
+      ]),
+      req('Xoá một task rác', 'DELETE', '{{baseUrl}}/api/v2/processing/tasks/{{__mucDangXoa}}', null, [
+        "const con = JSON.parse(pm.collectionVariables.get('__racTask') || '[]');",
+        "pm.test('Xoá được task rác ' + pm.collectionVariables.get('__mucDangXoa'), function () {",
+        "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+        "});",
+        "postman.setNextRequest(con.length ? 'Xoá một task rác' : '★ D-02 — đọc lại xác nhận đã sạch (task)');"
+      ], null, null, [
+        "const con = JSON.parse(pm.collectionVariables.get('__racTask') || '[]');",
+        "if (!con.length) { postman.setNextRequest('★ D-02 — đọc lại xác nhận đã sạch (task)'); pm.execution.skipRequest(); }",
+        "else { pm.collectionVariables.set('__mucDangXoa', con.shift()); pm.collectionVariables.set('__racTask', JSON.stringify(con)); }"
+      ]),
+      req('★ D-02 — đọc lại xác nhận đã sạch (task)', 'GET', '{{baseUrl}}/api/v2/processing/tasks?SkipCount=0&MaxResultCount=200', null, [
+        "const con = ((pm.response.json().items) || []).filter(t => /qa[-_]?autotest/i.test(t.meeting_title || ''));",
+        "pm.test('D-02 · không còn task mang tiền tố QA-AUTOTEST', function () {",
+        "    if (con.length) console.log('CLEANUP_FAILED — còn lại: ' + con.map(t => t.task_id).join(', '));",
+        "    pm.expect(con.length, 'số task rác còn lại').to.eql(0);",
+        "});"
+      ]),
       req('Quét mẫu biên bản do test tạo', 'GET', '{{baseUrl}}/api/v2/templates', null, [
         "const rac = ((pm.response.json().templates) || []).filter(t => /qa[-_]?autotest/i.test(t.name || ''));",
         "pm.collectionVariables.set('__racTemplate', JSON.stringify(rac.map(t => t.template_id)));",
@@ -516,31 +638,114 @@ function lenhDung(im) {
     info: {
       name: 'MyMeeting /api/v2 — ' + chon.length + ' test case chạy được',
       schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
-      description: 'Sinh tự động bằng `node chay.js dung`. Mỗi request ánh xạ về một MM_API_xx.\n' +
-        'Thư mục 00 chụp ảnh cấu hình, thư mục ZZ khôi phục và xác nhận đã sạch (D-01, D-02).\n' +
-        'Sửa nội dung test thì sửa tc-data/, không sửa file này.'
+      description: 'Bộ 84 case chạy được bằng HTTP. Thư mục 00 chụp ảnh cấu hình,\n' +
+        'thư mục ZZ khôi phục và đọc lại xác nhận đã sạch (D-01, D-02).'
     },
     auth: { type: 'bearer', bearer: [{ key: 'token', value: '{{accessToken}}', type: 'string' }] },
     variable: ['baseUrl', 'authUrl', 'accessToken', 'taskId', 'sessionId', 'speakerId', 'templateId', 'sampleId',
-      '__anhBienBan', '__anhLoaiCuocHop', '__anhBranding', '__daTao', '__racSpeaker', '__racTemplate', '__mucDangXoa']
+      '__anhBienBan', '__anhLoaiCuocHop', '__anhBranding', '__daTao', '__racSpeaker', '__racTemplate', '__racTask', '__mucDangXoa']
       .map(k => ({ key: k, value: k === 'baseUrl' ? 'https://mymeeting.vn' : k === 'authUrl' ? 'https://mymeeting.vn:8443' : '' })),
     item: items
   };
 
-  fs.writeFileSync(path.join(D, 'chay-api-v2.postman_collection.json'), JSON.stringify(collection, null, 1), 'utf8');
-  fs.writeFileSync(path.join(D, '.khong-chay.json'), JSON.stringify(loai, null, 1), 'utf8');
+  // Không ghi ra file: bộ này chính là thư mục 01 của toan-bo-api-v2.postman_collection.json.
+  // Giữ hai bản song song chỉ tạo nguy cơ chúng trôi khỏi nhau.
 
-  const soReq = items.reduce((n, f) => n + f.item.length, 0);
-  if (!im) {
-    console.log('Đã sinh chay-api-v2.postman_collection.json');
-    console.log('  Test case chạy được: ' + chon.length + ' → ' + soReq + ' request (kể cả chuẩn bị và dọn dẹp)');
-    console.log('  Không chạy:          ' + loai.length);
-    const nhom = {};
-    loai.forEach(l => { const k = l.ly.split('—')[0].trim(); nhom[k] = (nhom[k] || 0) + 1; });
-    Object.entries(nhom).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log('    ' + String(v).padStart(3) + ' · ' + k));
-  }
   if (chon.length + loai.length !== TC.length) throw new Error('Có case rơi mất: ' + (chon.length + loai.length) + ' ≠ ' + TC.length);
   return collection;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LỆNH: tep — sinh tệp mẫu cho nhóm tải lên
+// ─────────────────────────────────────────────────────────────────────────────
+
+const AUDIO = path.join(D, '..', '..', 'Audio_data_test', 'Audios');
+const SINH = path.join(AUDIO, 'sinh-ra');
+const GOC = path.join(AUDIO, 'hoptiendo_20260730_conv.mp3');
+
+/**
+ * Case nào dùng tệp nào. Ánh xạ TAY, có chủ đích — không suy từ text.
+ * `null` = chưa sinh được, ghi rõ lý do ở KHONG_SINH bên dưới.
+ *
+ * K-02: đây là **dữ liệu thăm dò tổng hợp** (tệp rỗng, tệp hỏng, tệp quá cỡ) — bắt buộc
+ * phải sinh ra, vì chính nó là nội dung của case biên. Khác hẳn dữ liệu nghiệp vụ (không bịa).
+ */
+const TEP = {
+  MM_API_45: 'hoptiendo_20260730_conv.mp3',
+  MM_API_46: 'sinh-ra/mau-60s.wav',
+  MM_API_49: 'sinh-ra/empty.mp3',
+  MM_API_50: 'sinh-ra/fake.mp3',
+  MM_API_51: 'sinh-ra/evil.mp3',
+  MM_API_52: 'sinh-ra/ngan.mp3',
+  MM_API_53: 'hoptiendo_20260730_conv.mp3',
+  MM_API_54: 'sinh-ra/499mb.mp3',
+  MM_API_55: 'sinh-ra/500mib.mp3',
+  MM_API_56: 'sinh-ra/501mb.mp3',
+  MM_API_57: 'sinh-ra/ngan.mp3',
+  MM_API_58: 'sinh-ra/ngan.mp3',
+  MM_API_59: 'sinh-ra/ngan.mp3',
+  MM_API_60: 'sinh-ra/ngan.mp3',
+  MM_API_61: 'sinh-ra/ngan.mp3',
+  MM_API_63: 'sinh-ra/ngan.mp3',
+  MM_API_64: 'sinh-ra/ngan.mp3',
+  MM_API_65: 'sinh-ra/ngan.mp3',
+  MM_API_66: 'sinh-ra/ngan.mp3',
+  MM_API_67: 'sinh-ra/ngan.mp3',
+  MM_API_68: 'sinh-ra/ngan.mp3',
+  MM_API_69: 'hoptiendo_20260730_conv.mp3',
+  MM_API_71: 'Họp tiến độ 14072026.mp3',
+  MM_API_72: 'full.mp3',
+  MM_API_73: 'sinh-ra/ngan.mp3',
+  MM_API_153: 'sinh-ra/fake.mp3'
+};
+
+const KHONG_SINH = {
+  MM_API_47: 'cần tệp .m4a hợp lệ — không có ffmpeg trên máy, không dựng được container MP4 hợp lệ',
+  MM_API_82: 'cần tệp .m4a — như trên',
+  MM_API_70: 'cần NGẮT kết nối giữa chừng khi đã gửi ~50% — Newman không làm được, phải viết riêng',
+  MM_API_151: 'cần cắt đoạn audio của MỘT người từ ghi âm nhiều người — không có ffmpeg',
+  MM_API_165: 'cần đoạn audio của chính người đã có hồ sơ — như trên',
+  MM_API_48: 'Test Data không nêu tệp, cũng không nêu tham số nào khác — cần đọc lại TC'
+};
+
+function lenhTep() {
+  fs.mkdirSync(SINH, { recursive: true });
+  const goc = fs.readFileSync(GOC);
+  const ra = [];
+  const ghi = (ten, buf) => { fs.writeFileSync(path.join(SINH, ten), buf); ra.push([ten, buf.length]); };
+
+  ghi('empty.mp3', Buffer.alloc(0));
+  ghi('fake.mp3', Buffer.from('day khong phai audio\n', 'utf8'));
+  ghi('evil.mp3', fs.readFileSync(process.execPath).subarray(0, 2 * 1024 * 1024)); // 2 MB đầu của node.exe
+  ghi('ngan.mp3', goc.subarray(0, 2 * 1024 * 1024));
+
+  // WAV 60 giây, 16 kHz mono PCM — dựng thẳng từ header RIFF, không cần công cụ ngoài.
+  const tanSo = 16000, giay = 60, soMau = tanSo * giay;
+  const pcm = Buffer.alloc(soMau * 2);
+  for (let i = 0; i < soMau; i++) pcm.writeInt16LE(Math.round(3000 * Math.sin(2 * Math.PI * 440 * i / tanSo)), i * 2);
+  const h = Buffer.alloc(44);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8);
+  h.write('fmt ', 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22);
+  h.writeUInt32LE(tanSo, 24); h.writeUInt32LE(tanSo * 2, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34);
+  h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+  ghi('mau-60s.wav', Buffer.concat([h, pcm]));
+
+  // Tệp lớn: nối chính khung MP3 thật rồi cắt đúng số byte. Nối MP3 là hợp lệ,
+  // nên đây vẫn là audio đọc được — khác hẳn việc nhồi byte ngẫu nhiên.
+  const lon = { '499mb.mp3': 499 * 1024 * 1024, '500mib.mp3': 524288000, '500mb.mp3': 500000000, '501mb.mp3': 501 * 1024 * 1024 };
+  for (const [ten, cỡ] of Object.entries(lon)) {
+    const f = fs.openSync(path.join(SINH, ten), 'w');
+    let da = 0;
+    while (da < cỡ) { const n = Math.min(goc.length, cỡ - da); fs.writeSync(f, goc, 0, n); da += n; }
+    fs.closeSync(f);
+    ra.push([ten, cỡ]);
+  }
+
+  console.log('Đã sinh vào ' + path.relative(process.cwd(), SINH) + ':');
+  ra.forEach(([t, n]) => console.log('  ' + t.padEnd(16) + (n / 1048576).toFixed(1).padStart(8) + ' MB'));
+  console.log();
+  console.log('Không sinh được (' + Object.keys(KHONG_SINH).length + ' case):');
+  Object.entries(KHONG_SINH).forEach(([k, v]) => console.log('  ' + k + ' — ' + v));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -572,7 +777,9 @@ function dungFormData(id, nen) {
   return [...truong].map(([key, gt]) => {
     const moTa = gt.replace(/^"|"$/g, '');
     if (key === 'file' || /^file\d*$/i.test(key)) {
-      return { key, type: 'file', src: null, description: 'Chọn tệp: ' + moTa };
+      // Newman nhận đường dẫn tuyệt đối; app Postman chặn, người dùng phải tự bấm Select Files.
+      const t = TEP[id] ? path.join(AUDIO, TEP[id]) : null;
+      return { key, type: 'file', src: t, description: t ? 'Tệp mẫu: ' + TEP[id] : 'Chọn tệp: ' + moTa };
     }
     return { key, type: 'text', value: /^</.test(moTa) ? '' : moTa, description: /^</.test(moTa) ? moTa : undefined };
   });
@@ -586,37 +793,24 @@ function lenhToanBo() {
     auto: { ten: '01 · Chạy tự động được — bấm Run cả thư mục', mo: 'Đã bắn thử bằng Newman, kết quả trong reports/api/.' },
     file: { ten: '02 · Phải tự chọn tệp trước khi bấm Send', mo: 'Postman không nhận đường dẫn tệp từ file import (chặn vì bảo mật). Mở request → tab Body → dòng `file` → bấm Select Files → chọn tệp trong Audio_data_test/.' },
     dulieu: { ten: '03 · Phải có dữ liệu ở trạng thái cụ thể', mo: 'Cần một task đang pending / đã failed / vừa tạo… Chuẩn bị dữ liệu trước, điền vào biến rồi mới Send.' },
+    nang: { ten: '05 · Tải nặng — chạy riêng, khoảng 2 GB', mo: 'QA đã duyệt (D-10). Tách riêng vì tải ~2 GB lên server dùng chung, mất nhiều thời gian. Đừng gộp vào lượt thường.' },
     nguoi: { ten: '04 · ⛔ Cần người quyết định trước khi chạy', mo: 'KHÔNG bấm Send cho tới khi mục "Cần gì để mở khoá" trong mô tả từng request được đáp ứng. Có case động vào dữ liệu sinh trắc và dữ liệu thật của tenant.' }
   };
-  const gio = { auto: {}, file: {}, dulieu: {}, nguoi: {} };
-  const dem = { auto: 0, file: 0, dulieu: 0, nguoi: 0 };
+  const gio = { auto: {}, file: {}, dulieu: {}, nguoi: {}, nang: {} };
+  const dem = { auto: 0, file: 0, dulieu: 0, nguoi: 0, nang: 0 };
 
   TC.forEach(tc => {
     const p = phanLoai(tc);
     const uc = (tc.group.match(/UC-\d+[^›]*/) || ['UC-??'])[0].trim();
     const laUC02 = /UC-02/.test(tc.group), laUC04 = /UC-04/.test(tc.group);
 
-    let loai, canGi = null, method, url, body = null, formdata = null;
+    const xep = phanNhom(tc);
+    const loai = xep.loai;
+    let canGi = xep.canGi || null, method, url, body = null, formdata = null;
 
-    if (p.chay) {
-      loai = 'auto';
-    } else if (/Q-MYM-36|chéo tenant|xoá phiên|tải nặng|lane security|task có thật/.test(p.ly)) {
-      loai = 'nguoi'; canGi = p.ly;
-    } else if (laUC04 || /multipart/.test(p.ly)) {
-      loai = 'file';
-    } else if (/chỗ giữ chỗ/.test(p.ly)) {
-      loai = 'dulieu'; canGi = p.ly;
-    } else if (laUC02) {
-      // ★ KHÔNG được xếp vào nhóm "bấm Run cả thư mục". Mỗi case UC-02 tạo một phiên,
-      //   mà hợp đồng không có DELETE /sessions — chạy cả thư mục là để lại 19 phiên rác
-      //   vĩnh viễn trên staging, không có cách nào dọn (D-01, Q-MYM-40).
-      loai = 'nguoi';
-      canGi = 'tạo phiên mới nhưng hợp đồng KHÔNG có DELETE /sessions — chạy xong không dọn được (D-01, Q-MYM-40). Chờ dev trả lời trước.';
-    } else {
-      loai = 'dulieu'; canGi = p.ly;
-    }
-
-    // Dựng request kể cả khi không chạy tự động được
+    // Dựng request kể cả khi không chạy tự động được.
+    // ★ Case nhiều bước phải sinh ĐỦ các lời gọi. Bản đầu chỉ lấy goi[0] nên 13 case
+    //   mất bước thứ hai/ba mà không báo gì — sửa ngày 21/08.
     const goi = p.chay ? p.goi : tachLoiGoi(tc.id);
     if (goi.length) {
       method = goi[0].method; url = goi[0].url; body = goi[0].body;
@@ -642,17 +836,25 @@ function lenhToanBo() {
       '', '### Kết quả mong đợi', '```', tc.expectedResult, '```'
     ].filter(x => x !== '').join('\n');
 
-    const r = req(tc.id + ' · ' + tc.caseName.replace(' [api-friendly]', ''), method, url, body,
-      loai === 'auto' ? SAN.concat(GHI_ID_TAO) : SAN, moTa, loai === 'auto' ? p.canBien : null);
-    if (formdata) { r.request.body = { mode: 'formdata', formdata }; r.request.header = [{ key: 'Accept', value: 'application/json' }]; }
+    const nhieuBuoc = goi.length > 1 && !formdata;
+    const cacGoi = nhieuBuoc ? goi : [{ method, url, body }];
+    const tenGoc = tc.id + ' · ' + tc.caseName.replace(' [api-friendly]', '');
 
-    (gio[loai][uc] = gio[loai][uc] || []).push(r);
+    cacGoi.forEach((g, k) => {
+      const nhan = nhieuBuoc
+        ? tc.id + ' · [' + (k + 1) + '/' + cacGoi.length + '] · ' + tc.caseName.replace(' [api-friendly]', '')
+        : tenGoc;
+      const r = req(nhan, g.method, g.url, g.body,
+        loai === 'auto' ? SAN.concat(GHI_ID_TAO) : SAN, moTa, loai === 'auto' ? p.canBien : null);
+      if (formdata) { r.request.body = { mode: 'formdata', formdata }; r.request.header = [{ key: 'Accept', value: 'application/json' }]; }
+      (gio[loai][uc] = gio[loai][uc] || []).push(r);
+    });
     dem[loai]++;
   });
 
   // Thư mục 01 phải TỰ ĐỦ: có bước chụp ảnh cấu hình ở đầu và dọn dẹp + xác nhận ở cuối.
   // Thiếu chúng thì bấm Run cả thư mục sẽ ghi đè cấu hình tenant mà không khôi phục lại.
-  const banChay = lenhDung(true);
+  const banChay = dungBoChay();
   const chuanBi = banChay.item[0];
   const donDep = banChay.item[banChay.item.length - 1];
 
@@ -660,8 +862,8 @@ function lenhToanBo() {
   Object.entries(NHOM).forEach(([k, n]) => {
     const trongThuMuc = Object.keys(gio[k]).sort().map(uc => ({ name: uc, item: gio[k][uc] }));
     items.push({
-      name: n.ten + '  (' + dem[k] + ' case)',
-      description: n.mo,
+      name: n.ten,
+      description: '**' + dem[k] + ' case.** ' + n.mo,
       item: k === 'auto' ? [chuanBi, ...trongThuMuc, donDep] : trongThuMuc
     });
   });
@@ -705,7 +907,40 @@ function lenhToanBo() {
       ].join('\n')
     },
     auth: { type: 'bearer', bearer: [{ key: 'token', value: '{{accessToken}}', type: 'string' }] },
-    variable: ['baseUrl', 'authUrl', 'accessToken', 'taskId', 'sessionId', 'speakerId', 'templateId', 'templateIdTest', 'sampleId']
+    // ★ Chặn ngay ở cổng: token trống / dán nhầm / hết hạn thì báo đúng nguyên nhân,
+    //   thay vì để cả trăm request trả 401 rồi người chạy phải tự đoán.
+    event: [{
+      listen: 'prerequest',
+      script: {
+        type: 'text/javascript', exec: [
+          "const t = (pm.variables.get('accessToken') || '').trim();",
+          "const chiDan = '\\n\\nĐiền vào: collection → tab Variables → dòng accessToken → cột CURRENT VALUE.'",
+          "  + '\\nLấy token: đăng nhập https://mymeeting.vn → F12 → Application → Local Storage'",
+          "  + '\\n           → khoá oidc.user:… → copy ĐÚNG giá trị của trường access_token.';",
+          "",
+          "if (!t) {",
+          "    throw new Error('❌ accessToken đang TRỐNG — mọi request sẽ trả 401.' + chiDan);",
+          "}",
+          "if (t[0] === '{') {",
+          "    throw new Error('❌ Đang dán cả đối tượng JSON của oidc.user. Chỉ cần giá trị bên trong trường access_token.' + chiDan);",
+          "}",
+          "if (t.split('.').length !== 3) {",
+          "    throw new Error('❌ Chuỗi này không phải JWT (JWT có đúng 3 phần ngăn bởi dấu chấm). Có thể chị copy nhầm id_token hoặc thiếu ký tự.' + chiDan);",
+          "}",
+          "try {",
+          "    const than = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));",
+          "    if (than.exp && than.exp * 1000 < Date.now()) {",
+          "        throw new Error('❌ Token ĐÃ HẾT HẠN lúc ' + new Date(than.exp * 1000).toLocaleString('vi-VN')",
+          "            + '. Token chỉ sống 24 giờ.' + chiDan);",
+          "    }",
+          "} catch (e) {",
+          "    if (String(e.message).indexOf('HẾT HẠN') >= 0) { throw e; }",
+          "    // giải mã hỏng thì bỏ qua — cứ để server phán quyết",
+          "}"
+        ]
+      }
+    }],
+    variable: ['baseUrl', 'authUrl', 'accessToken', 'taskId', 'sessionId', 'speakerId', 'templateId', 'templateIdTest', 'speakerIdTest', 'speakerIdTest2', 'sampleId']
       .map(k => ({ key: k, value: k === 'baseUrl' ? 'https://mymeeting.vn' : k === 'authUrl' ? 'https://mymeeting.vn:8443' : '' })),
     item: items
   };
@@ -782,7 +1017,7 @@ const PHAN_TICH = {
 
 function lenhBaoCao(nguon) {
   const tho = JSON.parse(fs.readFileSync(nguon, 'utf8'));
-  const loai = JSON.parse(fs.readFileSync(path.join(D, '.khong-chay.json'), 'utf8'));
+  const loai = danhSachKhongChay();
   const tra = Object.fromEntries(TC.map(t => [t.id, t]));
   fs.mkdirSync(RA_REPORT, { recursive: true });
 
@@ -872,6 +1107,26 @@ function lenhBaoCao(nguon) {
   md.push('- Không đưa vào lượt: **' + loai.length + '**');
   md.push('- Assertion: ' + tho.run.stats.assertions.total + ' · hỏng ' + tho.run.stats.assertions.failed);
   md.push('');
+  // ★ Dọn dẹp hỏng là trạng thái môi trường, không phải một dòng phụ lục.
+  //   Lượt sau chạy trên môi trường bẩn sẽ cho số liệu sai mà không ai biết vì sao (D-02).
+  const donHong = hoTro.filter(g => g.kiemTra.some(k => k.ketQua === 'FAIL'));
+  if (donHong.length) {
+    md.push('## 🔴 CLEANUP_FAILED — môi trường CHƯA sạch sau lượt này');
+    md.push('');
+    md.push('`D-02` bắt buộc đọc lại xác nhận dữ liệu test đã mất thật. Lượt này **không đạt**:');
+    md.push('');
+    donHong.forEach(g => {
+      g.kiemTra.filter(k => k.ketQua === 'FAIL').forEach(k => {
+        md.push('- `' + g.ten + '` → **' + g.ma + '** — ' + k.ten);
+        if (k.loi) md.push('  - ' + String(k.loi).split('\n')[0].slice(0, 160));
+      });
+    });
+    md.push('');
+    md.push('**Hệ quả:** dữ liệu test còn nằm lại trên môi trường. Phải dọn tay rồi mới chạy lượt sau,');
+    md.push('nếu không lượt sau đo trên môi trường bẩn (`D-01`, `D-02`).');
+    md.push('');
+  }
+
   md.push('## Chi tiết case FAIL');
   md.push('');
   if (!fail.length) md.push('_(không có)_');
@@ -912,6 +1167,30 @@ function lenhBaoCao(nguon) {
   Object.entries(nhomLoai).sort((a, b) => b[1].length - a[1].length)
     .forEach(([k, v]) => md.push('| ' + v.length + ' | ' + k + ' | ' + v.join(', ') + ' |'));
   md.push('');
+  // Nợ kỹ thuật: phiên tạo ra mà hợp đồng không cho xoá (Q-MYM-40). Phải liệt kê ID,
+  // không thì sau này dev bổ sung DELETE cũng không ai biết phải dọn cái nào.
+  const phienTao = [];
+  tho.run.executions.forEach(e => {
+    if (!e.request || e.request.method !== 'POST') return;
+    if (!/\bsessions$/.test((e.request.url.path || []).join('/'))) return;
+    if (!e.response || e.response.code >= 300) return;
+    try {
+      const j = JSON.parse(Buffer.from(e.response.stream).toString('utf8'));
+      phienTao.push({ id: j.id || j.session_id || '(không thấy id)', ten: e.item.name.split(' ·')[0] });
+    } catch (err) { phienTao.push({ id: '(thân không phải JSON)', ten: e.item.name.split(' ·')[0] }); }
+  });
+  if (phienTao.length) {
+    md.push('## ⚠ Nợ dọn dẹp — ' + phienTao.length + ' phiên đã tạo mà KHÔNG xoá được');
+    md.push('');
+    md.push('Hợp đồng `/api/v2` không có `DELETE /sessions` (Q-MYM-40). QA chấp nhận rủi ro này ở');
+    md.push('`decisions.md` D-10. Danh sách dưới đây để khi dev bổ sung endpoint thì còn biết dọn cái nào:');
+    md.push('');
+    md.push('| Test case | session id |');
+    md.push('|---|---|');
+    phienTao.forEach(p => md.push('| ' + p.ten + ' | `' + p.id + '` |'));
+    md.push('');
+  }
+
   md.push('## Request hỗ trợ (chuẩn bị và dọn dẹp — không phải test case)');
   md.push('');
   hoTro.forEach(g => {
@@ -935,12 +1214,12 @@ function lenhBaoCao(nguon) {
 
 const LENH = process.argv[2];
 if (LENH === 'md') lenhMd();
-else if (LENH === 'dung') lenhDung();
+else if (LENH === 'tep') lenhTep();
 else if (LENH === 'toanbo') lenhToanBo();
 else if (LENH === 'baocao') {
   if (!process.argv[3]) { console.error('Thiếu đường dẫn file kết quả thô của Newman.'); process.exit(1); }
   lenhBaoCao(process.argv[3]);
 } else {
-  console.error('Dùng: node chay.js md | dung | toanbo | baocao <newman.json>');
+  console.error('Dùng: node chay.js md | tep | toanbo | baocao <newman.json>');
   process.exit(1);
 }

@@ -117,3 +117,23 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   (đã `.gitignore`). Trong mọi file kết quả gọi là **`user_QC`** (`D-04`).
 - **Còn thiếu:** tài khoản thứ hai khác chủ sở hữu (để kiểm truy cập chéo) và tài khoản phía **hệ
   khách** — xem `pending/` Q-MYM-05, Q-MYM-06.
+
+### D-10 · QA mở cả bốn cổng người cho lượt chạy 2026-08-21
+- **Chốt:** 2026-08-21 · QA trả lời trực tiếp câu hỏi phạm vi, chọn cả 4 nhóm
+- **Nội dung:** cho chạy toàn bộ, gồm bốn nhóm trước đó đang bị chặn bởi cổng người:
+
+| Nhóm | Số case | Rủi ro QA đã chấp nhận |
+|---|---|---|
+| Tải nặng | 5 | ~2,4 GB tải lên staging dùng chung; đồng nghiệp có thể thấy chậm |
+| Lane `security` | 2 | dò SQL injection + prompt injection — chỉ trên staging, không bao giờ trên prod |
+| `UC-10` giọng nói | 13 | tạo hồ sơ nhận dạng từ giọng người thật — **dữ liệu sinh trắc** |
+| `UC-02` tạo phiên | 21 | để lại ~21 phiên rác **không xoá được** (hợp đồng thiếu `DELETE /sessions`) |
+
+- **Vẫn còn treo, KHÔNG được coi là đã giải quyết:**
+  - **Q-MYM-36** (đồng ý của người trong ghi âm) vẫn mở. QA chấp nhận rủi ro cho lượt test này,
+    nhưng câu hỏi pháp lý chưa ai trả lời. Hồ sơ giọng tạo ra phải dọn sau lượt và **verify đã mất**
+    (`D-02`); nếu xoá chỉ đánh dấu thì dấu giọng vẫn nằm trong hệ — phải báo lại.
+  - **Q-MYM-40** (thiếu `DELETE /sessions`) vẫn mở. Phiên tạo ra trong lượt này là **nợ kỹ thuật**,
+    phải liệt kê trong báo cáo để sau này dọn khi dev bổ sung endpoint.
+- **Không mở được bằng quyết định:** 7 case chéo tenant — thiếu **tài khoản tenant thứ hai**
+  (Q-MYM-06), là thiếu dữ liệu chứ không phải thiếu phép.
