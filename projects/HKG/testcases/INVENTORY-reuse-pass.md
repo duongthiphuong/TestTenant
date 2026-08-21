@@ -33,3 +33,4 @@
 - Biến thể chữ phiếu: Web **Công bố** · Mobile **Công khai kết quả** — cùng nghĩa (`D-12`); ghi text UI thật
 - OTP: có mã là đủ (`D-13`); không bịa ngưỡng 4|6
 - UC «chưa ưu tiên» (tọa độ / kết luận giao việc / chat emoji…): ngoài scope (`D-17`) — không gen
+- **Ngoại lệ QA 2026-08-21:** smoke Web lên lịch Ngày/Thời gian bắt đầu–kết thúc (UC-14 / SM_53–58) — không gen lại cả module Cấu hình phiên

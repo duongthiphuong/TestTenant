@@ -1,8 +1,8 @@
 # Blueprint — HKG Smoke Shared (Web + Mobile)
 
 FEATURE: HKG Smoke Shared — E2E đang họp + phiếu + trước họp tối giản
-prefix `HKG_SM` · dự kiến **45 TC** + **4 charter ET**
-Ngày: 2026-08-20 · cập nhật: sửa Jordan + thêm UC-13 Ghi chú
+prefix `HKG_SM` · **58 TC** + **4 charter ET**
+Ngày: 2026-08-20 · cập nhật: 2026-08-21 QA review (login · quên MK · số liệu phiếu · lên lịch ngày/giờ)
 Spec: `README.md` §4 · `docs/figma/hop-khong-giay-mobile.md` · `docs/figma/REVIEW-mobile-vs-desktop.md` · test report Tham dự / Phiếu · `decisions.md` D-04/D-05
 Inventory: `INVENTORY-reuse-pass.md`
 
@@ -10,14 +10,19 @@ Phạm vi đã chốt theo plan 4 ngày (user implement plan = duyệt scope):
 - Gen tối giản, một Excel dùng chung, cột nền tảng trong tên case
 - Không gen lại admin đã PASS (loại/phòng/cấu hình/mẫu phiếu)
 - Luồng 1 → 2 → 3
+- 2026-08-21: bổ sung theo QA review (không regenerate toàn bộ)
 
 ```
-FEATURE: HKG Smoke Shared          prefix HKG_SM          dự kiến 42 TC + 4 charter
+FEATURE: HKG Smoke Shared          prefix HKG_SM          58 TC + 4 charter
 │
-├─ UC-01  Đăng nhập / vào hệ ..................................... 3 TC
+├─ UC-01  Đăng nhập / vào hệ ..................................... 7 TC
 │  ├─ [EP]  Đăng nhập hợp lệ (email+MK đúng) ............... 1  HKG_SM_01  High  [Both]
 │  ├─ [EP]  Đăng nhập sai mật khẩu ......................... 1  HKG_SM_02  Medium [Both]
-│  └─ [EG]  Quên mật khẩu / OTP — có mã là đủ (D-13) ....... 1  HKG_SM_03  Low   [Mobile]
+│  ├─ [EG]  Đăng nhập email sai định dạng .................. 1  HKG_SM_46  Medium [Both]
+│  ├─ [EG]  Đăng nhập tài khoản không tồn tại .............. 1  HKG_SM_47  Medium [Both]
+│  ├─ [EG]  Quên mật khẩu / OTP — có mã là đủ (D-13) ....... 1  HKG_SM_03  Low   [Mobile]
+│  ├─ [EG]  Quên MK — email sai định dạng .................. 1  HKG_SM_48  Medium [Both]
+│  └─ [EG]  Quên MK — email không tồn tại .................. 1  HKG_SM_49  Medium [Both]
 │
 ├─ UC-02  Lịch và mở phiên họp ................................... 4 TC
 │  ├─ [EP]  Xem danh sách/lịch có phiên được mời ........... 1  HKG_SM_04  High  [Both]
@@ -25,10 +30,11 @@ FEATURE: HKG Smoke Shared          prefix HKG_SM          dự kiến 42 TC + 4 
 │  ├─ [CL]  Mobile đổi xem Tháng / Tuần / Ngày ............. 1  HKG_SM_06  Medium [Mobile]
 │  └─ [EG]  Phiên không được mời không mở được (nếu UI chặn) 1  HKG_SM_07  Low   [Both]
 │
-├─ UC-03  Bắt đầu phiên và điểm danh ............................. 5 TC
+├─ UC-03  Bắt đầu phiên và điểm danh ............................. 6 TC
 │  ├─ [ST]  Bản công bố → Đang diễn ra (chủ trì bắt đầu) ... 1  HKG_SM_08  High  [Both]
 │  ├─ [EP]  Điểm danh thủ công — xác nhận có mặt ........... 1  HKG_SM_09  High  [Both]
 │  ├─ [EP]  Điểm danh — báo vắng ........................... 1  HKG_SM_10  Medium [Both]
+│  ├─ [EP]  Thống kê đã/chưa tham gia (hoặc vắng) .......... 1  HKG_SM_52  High  [Both]
 │  ├─ [EG]  Người chưa xác nhận tham dự bị cảnh báo khi thao tác quan trọng 1 HKG_SM_11 Medium [Both]
 │  └─ [ST]  ✗ Kết thúc phiên khi chưa bắt đầu (không hợp lệ) 1  HKG_SM_12  Low   [Web]
 │
@@ -69,8 +75,10 @@ FEATURE: HKG Smoke Shared          prefix HKG_SM          dự kiến 42 TC + 4 
 │  ├─ [EP]  Mobile Huỷ công khai (nếu có trên UI) .......... 1  HKG_SM_36  Low   [Mobile]
 │  └─ [EG]  ✗ Công bố khi phiếu còn Đang biểu quyết ........ 1  HKG_SM_37  Medium [Both]
 │
-├─ UC-10  Xem kết quả ............................................ 2 TC
-│  ├─ [EP]  Xem % theo phương án sau khi kết thúc/công bố .. 1  HKG_SM_38  High  [Both]
+├─ UC-10  Xem kết quả ............................................ 4 TC
+│  ├─ [EP]  % / tỉ lệ khớp số phiếu đã đếm ................. 1  HKG_SM_38  High  [Both]
+│  ├─ [EP]  Số vote Đồng ý / Không đồng ý khớp nhật ký ..... 1  HKG_SM_50  High  [Both]
+│  ├─ [EP]  Số đã vote / chưa vote (tổng) .................. 1  HKG_SM_51  High  [Both]
 │  └─ [DT]  Chưa xác nhận tham dự → không xem kết quả phiếu gắn phiên 1 HKG_SM_39 Medium [Web]
 │
 ├─ UC-11  Trước họp — xác nhận / báo vắng ........................ 2 TC
@@ -85,6 +93,14 @@ FEATURE: HKG Smoke Shared          prefix HKG_SM          dự kiến 42 TC + 4 
 │  ├─ [EP]  Chỉ mình thấy .................................. 1  HKG_SM_44  High  [Both]
 │  └─ [EP]  Sửa + xoá (cleanup QA-AUTOTEST) ................ 1  HKG_SM_45  Medium [Both]
 │
+├─ UC-14  Lên lịch phiên (ngày/giờ) — Web ........................ 6 TC
+│  ├─ [EP]  Set ngày+giờ bắt đầu/kết thúc hợp lệ, lưu nháp . 1  HKG_SM_53  High  [Web]
+│  ├─ [EP]  Chi tiết/lịch hiển thị đúng ngày giờ đã set .... 1  HKG_SM_54  High  [Web]
+│  ├─ [EG]  Giờ kết thúc trước giờ bắt đầu (cùng ngày) ..... 1  HKG_SM_55  High  [Web]
+│  ├─ [EG]  Ngày kết thúc trước ngày bắt đầu ............... 1  HKG_SM_56  High  [Web]
+│  ├─ [EG]  Bỏ trống Ngày/Thời gian bắt đầu bắt buộc ....... 1  HKG_SM_57  Medium [Web]
+│  └─ [EG]  Bắt đầu trong quá khứ — quan sát chặn/cho phép . 1  HKG_SM_58  Medium [Web]
+│
 └─ ⚠ CHỖ HỞ — cần quyết / chấp nhận BLOCKED
    ├─ Q1  Q-HKG-01 tài khoản — chờ QA tạo account.md (chặn chạy)
    ├─ Q2  D-13 OTP — có mã là đủ (không Blocked vì 4|6)
@@ -92,21 +108,24 @@ FEATURE: HKG Smoke Shared          prefix HKG_SM          dự kiến 42 TC + 4 
    ├─ Q4  D-04 tích hợp phiếu Meeting → HKG_SM_27 BLOCKED đến khi dev xong
    ├─ Q5  D-08 badge «Đang diễn ra»
    ├─ Q6  D-07 phạm vi mobile → UC-12 ủy quyền chỉ Web; APK theo CHECKLIST-APK-20260825
-   └─ Q8  D-17 «chưa ưu tiên» → không nằm trong blueprint này
+   ├─ Q8  D-17 «chưa ưu tiên» → không nằm trong blueprint này
+   └─ Q9  Cấm thời gian bắt đầu quá khứ? — SM_58 chỉ quan sát đến khi PO chốt
 
 MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
-  UC-01 Đăng nhập           2    ⚠0    –    –    1    –    –
+  UC-01 Đăng nhập           2    ⚠0    –    –    5    –    –
   UC-02 Lịch                2    –     –    –    1    1    –
-  UC-03 Điểm danh           2    –     –    2    1    –    –
+  UC-03 Điểm danh           3    –     –    2    1    –    –
   UC-04 Diễn biến           3    –     2    –    1    –    –
   UC-05 Tài liệu            2    –     –    –    1    –    –
   UC-06 List phiếu          3    –     –    1    –    –    –
   UC-07 Khởi chạy           –    –     1    1    1    –    –
   UC-08 Vote                4    –     1    –    –    –    –
   UC-09 Kết thúc/công bố    1    –     –    2    1    –    –
-  UC-10 Kết quả             1    –     1    –    –    –    –
+  UC-10 Kết quả             3    –     1    –    –    –    –
   UC-11 Trước họp           2    –     –    –    –    –    –
   UC-12 Ủy quyền            –    –     1    –    –    –    –
+  UC-13 Ghi chú             3    –     –    –    –    –    –
+  UC-14 Lên lịch ngày/giờ   2    –     –    –    4    –    –
 
 Charter ET:
   ET-01 · Phiên nhiều nội dung + 2 phiếu song song · 45–60 phút
