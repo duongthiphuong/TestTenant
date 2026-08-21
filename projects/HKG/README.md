@@ -61,20 +61,23 @@ màn tham gia · phân tích ủy quyền) · `Phân tích nghiệp vụ tham gi
 | Quản lý loại phiên họp | CRUD loại phiên họp | ✓ | có test report |
 | Quản lý phiên họp | tạo/sửa/xoá · gửi duyệt · công bố · từ chối · hủy · sao chép · cấu hình (thành phần, nội dung, tài liệu, chỗ ngồi, mail-SMS, phiếu, giấy mời) | ✓ | lớn nhất |
 | Màn hình chờ | xem thông tin phiên họp · xác nhận tham dự · báo vắng · ủy quyền · tài liệu cá nhân · sơ đồ chỗ ngồi · giấy mời | ✓ | có test report |
-| Tham gia phiên họp | điểm danh · diễn biến · phát biểu · tài liệu · biểu quyết · kết luận · ghi chú cá nhân · chat · hỗ trợ | ✓ | có test report |
+| Tham gia phiên họp | điểm danh · diễn biến · phát biểu · tài liệu · biểu quyết · kết luận · ghi chú cá nhân · chat · hỗ trợ | ✓ | có test report · **mobile APK mốc 25/8:** xem phạm vi dưới |
 | Quản trị phiên họp | quản trị tài liệu · thành phần tham dự · phiếu biểu quyết | ✓ | có test report |
-| Phiếu biểu quyết | quản lý mẫu phiếu · quản lý phiếu · chạy phiếu · công bố kết quả | ✓ | 2 test report |
+| Phiếu biểu quyết | quản lý mẫu phiếu · quản lý phiếu · chạy phiếu · công bố kết quả | ✓ | 2 test report · tích hợp Meeting: `D-04` |
 | Quản lý lịch cá nhân | xem lịch theo vai trò (tham dự / chuẩn bị-duyệt tài liệu / nhận ủy quyền) | ✓ | |
 | Quản lý lịch đơn vị | xem lịch họp của đơn vị | ✓ | |
+| *(chức năng)* Thư viện tài liệu | chọn từ thư viện dùng chung/cá nhân · thêm/xoá/tải tài liệu trong phiên | ✓ | không phải sheet riêng — `D-15` · Figma mobile + desktop |
+| *(thư mục Test rỗng)* Đơn vị tổ chức | — | ✗ ngoài phạm vi | không có màn Figma riêng — `D-15` |
 
-**Có 5 mục tài liệu ghi rõ «chưa ưu tiên»** — cần chốt còn trong phạm vi test hay không:
-điểm danh theo tọa độ · Kết luận → tạo công việc/văn bản đến/văn bản đi · Kết luận → giao việc ·
-Chat → gửi biểu tượng cảm xúc.
-⚠ CHƯA CÓ — Q-HKG-02 · cần hỏi PO
+**Phạm vi app mobile (APK Android) — đã chốt `D-07` (đóng Q-HKG-13):** trong APK đợt
+2026-08-25 gồm đăng nhập · lịch · trong phiên (điểm danh, diễn biến/phát biểu, tài liệu, phiếu,
+ghi chú). **Không** bắt buộc trên APK: ủy quyền · báo vắng/màn chờ · CRUD phiên/mẫu phiếu · khách
+mời · sơ đồ chỗ ngồi · kết luận · chat (vẫn test trên web nếu cần). Checklist nghiệm thu:
+`testcases/CHECKLIST-APK-20260825.md` · roadmap phase: `decisions.md` **D-06**.
 
-**Hai module có thư mục Test nhưng KHÔNG có trong danh sách 9 module:** `Thư viện tài liệu` và
-`Đơn vị tổ chức` — cả hai thư mục đều **rỗng**, chưa rõ trong hay ngoài phạm vi.
-⚠ CHƯA CÓ — Q-HKG-08 · cần hỏi PO/BA
+**Mục «chưa ưu tiên»** (sheet `Tham gia phiên họp`, không phải Danh mục) — **ngoài phạm vi test
+phase này** (`D-17`): điểm danh theo tọa độ · Kết luận tạo CV/VB · Kết luận giao việc · Chat emoji
+(và dòng tương tự). Không gen TC / không Fail vì thiếu.
 
 **Nguồn:** `Module Họp Không Giấy.xlsx` — bản duy nhất, không có bản danh sách chức năng nào khác
 trong thư mục tài liệu.
@@ -102,16 +105,15 @@ trong thư mục tài liệu.
 | `Bản nháp` | người tạo | mặc định khi thêm mới |
 | `Chờ duyệt` | người tạo (nút **Gửi duyệt**) | người duyệt nhận thông báo |
 | `Đã công bố` | người có **quyền quản lý lịch đơn vị** | công bố → gửi thông báo tới **mọi** thành phần: cá nhân, nhóm người dùng, khách mời, người hỗ trợ, người đại diện đơn vị |
-| `Đang diễn ra` | chủ trì / thư ký (**Bắt đầu phiên họp**) | ⚠ CHƯA CÓ — Q-HKG-03 · tên hiển thị chính xác của trạng thái này |
-| `Đã kết thúc` | chủ trì / thư ký (**Kết thúc phiên họp**) | |
-| `Đã hủy` | người tạo hoặc QL lịch đơn vị | |
+| `Đang diễn ra` | chủ trì / thư ký (**Bắt đầu phiên họp**) | **Chuỗi UI đã chốt:** `Đang diễn ra` (`D-08`). Bộ badge Figma: `Bản nháp` · `Công bố` · `Chờ duyệt` · `Đã hủy` · `Bị từ chối` · `Đã diễn ra` · `Đang diễn ra` |
+| `Đã kết thúc` | chủ trì / thư ký (**Kết thúc phiên họp**) | **Không sửa · không khôi phục** (`D-09`) |
+| `Đã hủy` | người tạo hoặc QL lịch đơn vị | **Không sửa · không khôi phục** (`D-09`) |
 
 **Nhánh rẽ:** *Từ chối* → quay về `Bản nháp` để sửa rồi gửi duyệt lại · *Hủy* → `Đã hủy`, cần gửi
 thông báo (tài liệu ghi «Cần gửi thông báo khi hủy, duyệt, từ chối phiên họp» — tức **đang thiếu**).
 
-**Điểm không quay lui:** chưa xác định được từ tài liệu — `Đang diễn ra` và `Đã kết thúc` có sửa
-được không, hủy được không?
-⚠ CHƯA CÓ — Q-HKG-04 · cần hỏi BA
+**Điểm không quay lui (đã chốt một phần — `D-09`):** `Đã kết thúc` và `Đã hủy` không sửa / không
+khôi phục. `Đang diễn ra` còn sửa hoặc hủy được không — **chưa nêu**, không tự suy.
 
 **Toggle «Công bố»** (cấu hình phiên họp) đổi hẳn luật chuẩn bị tài liệu:
 `off` → người chuẩn bị tài liệu làm được **trước và sau** khi công bố · `on` → **chỉ sau** khi công bố.
@@ -217,32 +219,29 @@ sơ đồ chỗ ngồi).
 
 ### 4.5 Phiếu biểu quyết
 
-Tài liệu dùng **hai bộ tên trạng thái** cho phiếu và chưa nói rõ quan hệ:
+**Trạng thái phiếu — bộ assert chung Web + Mobile (`D-10`):**  
+`Bản nháp` · `Đang biểu quyết` · `Kết thúc` / `Đã kết thúc` · `Công bố` · `Hoạt động`
 
-```
-bộ A (mẫu phiếu?):    Bản nháp · Lưu nháp · Hoạt động
-bộ B (phiếu đang chạy?): Đang biểu quyết · Kết thúc biểu quyết
-```
+Tài liệu test cũ từng dùng bộ khác (`Lưu nháp` · `Kết thúc biểu quyết`…) — **không** dùng để assert
+mới. List mobile có thể hiện thêm lớp «Chưa/Đã tham gia» / chữ «Công khai kết quả» — đó là UI kèm
+trạng thái cá nhân, không thay bộ 5 trên.
 
-⚠ CHƯA CÓ — Q-HKG-05 · cần hỏi BA: hai bộ này là hai thực thể khác nhau (mẫu phiếu vs phiếu trong
-phiên họp) hay hai cách gọi của một thứ?
+**Thuật ngữ:** **Phiếu biểu quyết** (`D-14`). Frame Figma «Phiếu bầu» = nhầm tên, không dùng.
+
+**Công bố kết quả phiếu:** mobile «Công khai kết quả» và desktop «Công bố» = **cùng nghĩa** (`D-12`);
+khi chạy ghi đúng text UI vào evidence.
 
 Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Khởi chạy` → người dự `Thực hiện biểu quyết`
-→ `Kết thúc` (tự động khi tới giờ, hoặc **dừng và công bố thủ công**) → `Công bố kết quả`.
+→ `Kết thúc` (tự động khi tới giờ, hoặc **dừng và công bố thủ công**) → `Công bố` / `Công khai kết quả`.
 
 **Hạn chế đã ghi trong tài liệu test:** *«Chưa tích hợp với Tham gia phiên họp nên chưa khởi chạy
 được phiếu từ nơi sử dụng (Phiên họp)»*.
 
 > 🔨 **Đang được gỡ.** QA thông báo 2026-08-19: **sắp tích hợp Phiếu biểu quyết vào module Meeting**
-> (xem `decisions.md` D-04). Ba hệ quả:
->
-> - Case chạy phiếu **từ trong phiên họp** hiện là **`BLOCKED`, không phải `FAIL`** — chưa có chức
->   năng thì không có gì để hỏng (`E-05`)
-> - **Soạn case trước đi.** Luồng đã biết đủ; dev xong là chạy được ngay, không mất một vòng chờ
-> - **Kiểm lại tên trạng thái SAU khi tích hợp xong.** Hai bộ tên ở trên rất có thể được thống nhất
->   trong chính lần tích hợp này — đừng chốt `Q-HKG-05` theo tài liệu cũ
+> (xem `decisions.md` D-04). Case chạy phiếu **từ trong phiên họp** hiện là **`BLOCKED`, không phải
+> `FAIL`** cho tới khi build có chức năng.
 
-**Nguồn:** `Test report Quản lý phiếu biểu quyết.xlsx` · `Test Report Quản lý mẫu phiếu biểu quyết.xlsx`
+**Nguồn:** `Test report Quản lý phiếu biểu quyết.xlsx` · `Test Report Quản lý mẫu phiếu biểu quyết.xlsx` · `D-10` · `D-12` · `D-14`
 
 ---
 
@@ -252,7 +251,8 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 |---|---|---|
 | **Phiên họp** | một cuộc họp cụ thể, có ngày giờ | *Loại phiên họp* — danh mục phân loại, không phải cuộc họp |
 | **Nội dung** | một mục trong chương trình phiên họp; một phiên có nhiều nội dung, mỗi nội dung có tài liệu và chỗ ngồi riêng | *tài liệu* |
-| **Công bố** | duyệt xong và phát thông báo mời | *Gửi duyệt* — mới là xin duyệt, chưa ai thấy |
+| **Công bố** | (1) duyệt phiên xong và phát thông báo mời · (2) badge trạng thái phiên trên Figma · (3) công bố kết quả phiếu (= «Công khai kết quả» trên mobile, `D-12`) | *Gửi duyệt* — mới xin duyệt; đừng nhầm ba nghĩa — ghi rõ ngữ cảnh khi assert |
+| **Phiếu biểu quyết** | phiếu lấy ý kiến / biểu quyết trong hoặc ngoài phiên | Frame Figma «Phiếu bầu» — **không dùng** (`D-14`) |
 | **Thu hồi** (tài liệu) | rút lại tài liệu **đã gửi duyệt** để sửa; tài liệu vẫn còn | *Xoá* — mất hẳn |
 | **Ủy quyền** | nhờ người khác đi họp thay; **người nhận phải đồng ý** mới có hiệu lực | *Báo vắng* — vắng luôn, không ai đi thay |
 | **Người đại diện đơn vị** | người quản lý lịch của đơn vị, ủy quyền thay mặt cả đơn vị | *Người được ủy quyền* — người đi thay |
@@ -269,8 +269,9 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 |---|---|
 | **BASE_URL** | `https://qctech.ddns.net:44383/` — **test/dev** |
 | Đăng nhập | `/Account/Login?ReturnUrl=%2Fmeetings` |
+| **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
 | **Hệ khác cùng tồn tại** | Không có — chỉ một hệ (QA xác nhận 2026-08-19) |
-| Tài khoản | ⚠ CHƯA CÓ — Q-HKG-01 · cần hỏi Dev/PO |
+| Tài khoản | ⚠ CHƯA CÓ — Q-HKG-01 · QA sẽ tự tạo `account.md` (gitignore) rồi điền alias vào đây |
 | **Được mutate dữ liệu** | **CÓ — tự do** |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** — dữ liệu giả |
 
@@ -294,9 +295,10 @@ ký đủ 4 thứ vào bảng này: tên có tiền tố · giữ để làm gì
 |---|---|
 | `decisions.md` | nghiệp vụ/kỹ thuật đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/` | câu hỏi chưa ai chốt — **5 câu đang treo** |
+| `pending/` | câu hỏi còn treo — **Q-HKG-01** (account — chờ QA tạo `account.md`) · **Q-HKG-10** (link Figma xlsx khi có UI) |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/HKG_doc/` | tài liệu nguồn khách gửi, giữ nguyên cấu trúc |
+| `docs/figma/` | snapshot Figma (`.md`) + `REVIEW-mobile-vs-desktop.md` — đọc trước khi gen TC UI |
 
 **Tài liệu nguồn đáng đọc nhất**, theo thứ tự:
 
@@ -306,19 +308,13 @@ ký đủ 4 thứ vào bảng này: tên có tiền tố · giữ để làm gì
 4. `ecabinet_hdsd_nguoi-dung_v2.4.pdf` / `ecabinet_hdsd_quan-tri_v2.4_dang.pdf` — hướng dẫn sử dụng
 5. `1. Tài liệu dự án/Tài liệu Test/` — **9 test report đã có sẵn**, dùng lại được làm cơ sở case
 
-**12 file `.mp4` / `.m4a`** (hướng dẫn sử dụng Văn phòng số, ghi âm họp tổng kết) và **4 file
-`.vsdx` / `.mdj`** (Activity Diagram, UseCase diagram) — định dạng nhị phân, agent không đọc được.
-
-> **Phần Văn phòng số đã sáng tỏ:** `Danh sách liên kết thiết kế.xlsx` có **hai sheet** —
-> `Meeting` và **`VBĐH` (Văn bản điều hành)**. VBĐH là **sản phẩm riêng**, không phải Họp không giấy.
-> Đó là lý do có 12 file `.mp4` về văn bản đến/đi lẫn trong thư mục này.
-> Còn lại cần người xem: **ghi âm họp tổng kết** và **4 sơ đồ `.vsdx`/`.mdj`**.
-> ⚠ CHƯA CÓ — Q-HKG-06 · cần hỏi QA/BA
+**12 file `.mp4` / `.m4a`** và **4 file `.vsdx` / `.mdj`:** coi **thừa** cho nghiệp vụ HKG (`D-11`).
+mp4 thuộc VBĐH (sản phẩm khác). Không bắt buộc đọc khi gen/chạy TC.
 
 ### Thiết kế Figma
 
-`Danh sách liên kết thiết kế.xlsx` §Meeting — **13 tính năng, 12 «Đã Duyệt», 1 «Chờ Duyệt»**.
-Chỉ 5 tính năng có link Figma; 8 tính năng còn lại **không có link trong file**.
+`Danh sách liên kết thiết kế.xlsx` §Meeting — **13 tính năng**; một số dòng thiếu link trong xlsx —
+⚠ còn treo **Q-HKG-10** (xem khi UI lên). Snapshot đã kéo vẫn dùng được.
 
 | # | Tính năng | Trạng thái TK | Figma |
 |---|---|---|---|
@@ -327,20 +323,26 @@ Chỉ 5 tính năng có link Figma; 8 tính năng còn lại **không có link t
 | 7 | Màn hình chờ | Đã Duyệt | [`vwzdcoTK…/Meeting`](https://www.figma.com/design/vwzdcoTKWnoD00ivYwg7dK/Meeting?node-id=180-4202) |
 | 9 | Quản lý phòng họp | Đã Duyệt | [`VLzJ7VR7…`](https://www.figma.com/design/VLzJ7VR7hNks9dQmJHwwwY/) |
 | 12 | Quản lý lịch họp | Đã Duyệt | [`Nllv3L13…`](https://www.figma.com/design/Nllv3L13UHK2mq9udoI1X7/) |
-| 13 | **Tham gia họp** | **Chờ Duyệt** | *(không có link)* |
-| 2·3·5·6·8·10·11 | Cấu hình quản lý đơn vị · Loại phiên họp · Phiếu biểu quyết · Quản lý khách mời · Quản trị phiên họp · Quản lý nhóm tổng hợp · Cấu hình trưởng đơn vị | Đã Duyệt | *(không có link)* |
+| 13 | **Tham gia họp** | **Chờ Duyệt** | *(không có link trong xlsx)* |
+| — | **App mobile (Họp không giấy)** | Nguồn UI mobile hiện tại (`D-16`) | [`WtuE9…`](https://www.figma.com/design/WtuE9ORJoVtuDoteTgj8pW/Hop-khong-giay?node-id=4-931) · snapshot `docs/figma/hop-khong-giay-mobile.md` |
+| 2·3·5·6·8·10·11 | Cấu hình quản lý đơn vị · Loại phiên họp · Phiếu biểu quyết · Quản lý khách mời · Quản trị phiên họp · Quản lý nhóm tổng hợp · Cấu hình trưởng đơn vị | Đã Duyệt | *(thiếu link xlsx — Q-HKG-10; phiếu/khách mời có trong snapshot `sj0hC3og…`)* |
 
-**File Figma gốc của Meeting:** `https://www.figma.com/design/vwzdcoTKWnoD00ivYwg7dK/Meeting`
+**File đã kéo về repo** (`docs/figma/`, 2026-08-20 · `decisions.md` D-05):
+
+| Snapshot | File key | Vai trò khi gen TC |
+|---|---|---|
+| `hop-khong-giay-mobile.md` | `WtuE9ORJoVtuDoteTgj8pW` | Lane **mobile** (auth, lịch, diễn biến, phiếu, tài liệu trong phiên) |
+| `cuoc-hop-nhieu-noi-dung.md` | `sj0hC3og66I9uLN7fThxgK` | Lane **web** CRUD phiên / phiếu / khách mời |
+| `meeting.md` | `vwzdcoTKWnoD00ivYwg7dK` | Lane **web** màn chờ + quản trị phiên |
+| `REVIEW-mobile-vs-desktop.md` | — | So sánh lệch chữ / phạm vi — đọc trước blueprint |
+
+**File Figma gốc của Meeting (web):** `https://www.figma.com/design/vwzdcoTKWnoD00ivYwg7dK/Meeting`
 (QA cung cấp 2026-08-19). Node `180-4202` là màn hình chờ.
 
-> **Thiết kế là nguồn tốt nhất để chốt `Q-HKG-03`** (tên hiển thị chính xác của trạng thái phiên
-> họp) — assert theo chuỗi hiển thị, sai một chữ là FAIL oan.
+> Assert badge phiên / trạng thái phiếu / thuật ngữ theo `D-08` · `D-10` · `D-12` · `D-14` · `D-16`.
+> OTP: có mã là đủ (`D-13`). Roadmap phase Meeting: **D-06**.
 >
-> ⚠ **Figma MCP đã khai báo trong `.mcp.json` nhưng chưa dùng được** — server `http` tới
-> `mcp.figma.com` cần OAuth, phiên hiện tại chưa có tool nào của nó. Xem `pending/` Q-HKG-09.
->
-> Và lưu ý: **thiết kế ≠ hệ thống thật**, giống như tài liệu ≠ hệ thống thật. Figma nói cái gì
-> *được vẽ ra*, không nói cái gì *đã dựng đúng*. Vẫn phải xác minh trên UI.
+> Và lưu ý: **thiết kế ≠ hệ thống thật**. Figma nói cái gì *được vẽ ra*, không nói cái gì *đã dựng đúng*.
 
 ---
 
@@ -364,7 +366,14 @@ Dự án có sẵn `Tài liệu hướng dẫn đánh giá Severity.docx` — đ
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
 ```
 
-Chưa có automation. Chưa có test case trong `testcases/` — 9 test report của khách nằm ở
+**Bộ smoke dùng chung Web+Mobile (2026-08-20):** `testcases/testcase_HKG_smoke_shared_20260820.xlsx`
+(45 TC: diễn biến, tài liệu, biểu quyết, ghi chú + E2E) · blueprint/charter/questions cùng thư mục ·
+trạng thái chạy: `testcases/RUN-STATUS_20260820.md` (**Blocked** đến khi có Q-HKG-01).
+
+**Mốc APK Android 2026-08-25** (đủ tính năng / chạy được, chưa săn lỗi):  
+`testcases/CHECKLIST-APK-20260825.md` · phạm vi `D-07` · phase `D-06`.
+
+Chưa có automation. 9 test report của khách (baseline web) nằm ở
 `docs/HKG_doc/14. Họp không giấy/1. Tài liệu dự án/Tài liệu Test/`.
 
 ---
@@ -378,7 +387,6 @@ Chưa có automation. Chưa có test case trong `testcases/` — 9 test report c
 - **Trạng thái tài liệu phụ thuộc người thêm nó** — chủ trì/thư ký thêm thì mặc định *đã duyệt*,
   người khác thêm thì *chờ duyệt*. Viết case mà quên luật này sẽ ra kỳ vọng sai.
 - **Toggle «Công bố»** đổi hẳn luật chuẩn bị tài liệu — kiểm cả hai trạng thái toggle.
-- **5 mục ghi «chưa ưu tiên»** trong danh sách chức năng: chưa chốt có test hay không (Q-HKG-02).
-  Không tự quyết định bỏ hay giữ.
+- **Mục «chưa ưu tiên»** trong sheet `Tham gia phiên họp`: **không test** phase này (`D-17`).
 - Tài liệu test cũ ghi *«chưa tích hợp Tham gia phiên họp»* cho phiếu biểu quyết — **kiểm lại trước
   khi viết case**; nếu còn đúng thì đó là `BLOCKED`, không phải `FAIL`.

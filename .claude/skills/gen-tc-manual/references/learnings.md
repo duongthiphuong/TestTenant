@@ -12,7 +12,9 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | Feature / nguồn | Quy tắc |
 |------|-----------------|---------|
-| _(chưa có — sẽ được ghi sau lần chạy đầu)_ | | |
+| 2026-08-20 | HKG Smoke Shared | Bộ smoke dùng chung Web+Mobile: ghi nền tảng `[Both]`/`[Web]`/`[Mobile]` đầu tên case; không gen lại module admin đã PASS trên test report khách; chỗ lệch chữ Công bố/Công khai ghi biến thể, không Fail oan (`Q-HKG-11`). |
+| 2026-08-20 | HKG Smoke Shared | Case khởi chạy phiếu từ phiên khi chưa tích hợp Meeting = `Blocked` theo D-04, không ghi Failed. |
+| 2026-08-20 | HKG Smoke Shared · Jordan | QA chọn sửa tất cả #1–#8: bỏ deep link SM_07; ghim bước Biểu quyết/Khởi chạy SM_11; Blocked từng phần SM_24; bắt buộc verify A sau ủy quyền SM_42. Thêm UC ghi chú SM_43–45. |
 
 ---
 

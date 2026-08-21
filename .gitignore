@@ -49,6 +49,10 @@ PQ-testcase.xlsx
 # (GH001 Large files detected).
 *.m4a
 
+# Snapshot Figma JSON thô — hàng chục MB, git không diff được nghĩa.
+# Nguồn đọc / diff là file .md cùng thư mục (kéo lại bằng shared/figma/keo-design.js).
+projects/*/docs/figma/*.json
+
 # File .docx sinh ra tu pending/README.md de mang di hoi — ban dan xuat, git khong
 # diff duoc. Nguon goc luon la file .md tuong ung, sinh lai bang:
 #   node shared/xuat-cau-hoi/xuat-docx.js <TenDuAn>

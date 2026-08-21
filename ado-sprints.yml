@@ -25,6 +25,14 @@ projects:
         start: 2026-08-17
         end: 2026-08-21
 
+  eCabinet:
+    # Path lấy từ URL taskboard thật (QA 2026-08-21) — đóng Q-HKG-07.
+    # https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8
+    iterations:
+      - path: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8
+        start: 2026-08-17
+        end: 2026-08-21
+
 # MTTQ log vào ADO project Portal — dùng chung lịch Portal trừ khi ghi đè:
 # MTTQ:
 #   inheritFrom: Portal
