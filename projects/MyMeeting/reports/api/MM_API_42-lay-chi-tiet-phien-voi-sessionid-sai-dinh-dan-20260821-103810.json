@@ -1,0 +1,64 @@
+{
+  "id": "MM_API_42",
+  "caseName": "Lấy chi tiết phiên với sessionId sai định dạng GUID (\"abc\") [api-friendly]",
+  "nhom": "UC-03 Truy vấn phiên họp › [EP] Lớp tương đương — sessionId",
+  "uuTien": "Medium",
+  "mucDich": "UC-03 Truy vấn phiên họp. Chia miền tương đương — kiểm một giá trị đại diện cho cả lớp, để không phải thử mọi giá trị.",
+  "moiTruong": {
+    "capDo": "staging (decisions.md D-09)",
+    "url": [
+      "https://mymeeting.vn",
+      "https://mymeeting.vn:8443"
+    ],
+    "taiKhoan": "user_QC (alias)",
+    "phienBanHeThong": null,
+    "phienBanModelASR": null,
+    "ghiChu": "Hai trường null là lỗ hổng truy vết đã biết — hệ không lộ endpoint version (E-02, Q-MYM-41)"
+  },
+  "batDau": "2026-08-21T03:37:46.432Z",
+  "xong": "2026-08-21T03:38:10.396Z",
+  "status": "FAIL",
+  "kiemTraHong": [
+    "MM_API_42 · Lấy chi tiết phiên với sessionId sai định dạng GUID (\"abc\") → Phản hồi lỗi 4xx phải có thân giải thích"
+  ],
+  "dieuKienTienQuyet": "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)",
+  "cacBuoc": "1. Gửi GET {{baseUrl}}/api/v2/sessions/abc",
+  "testData": "GET {{baseUrl}}/api/v2/sessions/abc",
+  "ketQuaMongDoi": "1. Phản hồi:\n    - Mã 4xx (400 hoặc 404)\n    - Thân là JSON\n    - Ghi lại mã thực tế và đối chiếu với «««««««««««««««MM_API_107»»»»»»»»»»»»»»»: hệ có phân biệt \"sai định dạng\" với \"không tồn tại\" không",
+  "loiGoi": [
+    {
+      "ten": "MM_API_42 · Lấy chi tiết phiên với sessionId sai định dạng GUID (\"abc\")",
+      "method": "GET",
+      "url": "https://mymeeting.vn/api/v2/sessions/abc",
+      "ma": 401,
+      "contentType": null,
+      "bytes": 0,
+      "ms": 45,
+      "kiemTra": [
+        {
+          "ten": "Không phải 5xx",
+          "ketQua": "PASS"
+        },
+        {
+          "ten": "Không trả HTML của SPA thay cho phản hồi API (E-01)",
+          "ketQua": "PASS"
+        },
+        {
+          "ten": "Phản hồi lỗi 4xx phải có thân giải thích",
+          "ketQua": "FAIL",
+          "loi": "số byte thân phản hồi: expected +0 to be above +0"
+        },
+        {
+          "ten": "Không lộ stack trace hay đường dẫn máy chủ",
+          "ketQua": "PASS"
+        }
+      ]
+    }
+  ],
+  "phanTich": {
+    "nhanE05": "Application Bug (đề xuất)",
+    "ketLuan": "GUID sai định dạng (\"abc\") trả 401 + thân rỗng, thay vì 400/404.",
+    "doiChung": "Cùng nhánh với MM_API_08 — không khớp route thì rơi vào 401.",
+    "hoiO": "Q-MYM-39"
+  }
+}

@@ -1,0 +1,548 @@
+[
+ {
+  "id": "MM_API_12",
+  "ten": "Token của tenant khác không đọc được dữ liệu tenant hiện tại [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_14",
+  "ten": "Tạo phiên thành công và trả về đủ trường SessionDto [api-friendly]",
+  "ly": "hợp đồng không có endpoint xoá phiên — tạo xong không dọn được (D-01, Q-MYM-40)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_15",
+  "ten": "Gửi lại cùng external_meeting_id không làm đổi id phiên đã trả về [api-friendly]",
+  "ly": "hợp đồng không có endpoint xoá phiên — tạo xong không dọn được (D-01, Q-MYM-40)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_16",
+  "ten": "Tạo phiên với external_meeting_id là chuỗi rỗng \"\" [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_17",
+  "ten": "Tạo phiên với external_meeting_id chứa dấu tiếng Việt và ký tự đặc biệt (HỌP/2026#01) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_18",
+  "ten": "Tạo phiên với 2 người dự đủ name, title, role [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_19",
+  "ten": "Tạo phiên với participants là mảng rỗng [] [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_20",
+  "ten": "Tạo phiên với một người dự thiếu trường name [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_21",
+  "ten": "Tạo phiên với role không có trong danh mục (\"abcxyz\") [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_22",
+  "ten": "Tạo phiên với content_list gồm 2 nội dung họp [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_23",
+  "ten": "Tạo phiên với content_list là mảng rỗng [] [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_24",
+  "ten": "Tạo phiên với thời gian bắt đầu trước thời gian kết thúc (08:00 → 10:00) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_25",
+  "ten": "Tạo phiên với thời gian bắt đầu SAU thời gian kết thúc (10:00 → 08:00) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_26",
+  "ten": "Tạo phiên với thời gian sai định dạng (\"21/08/2026 08:00\") [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_27",
+  "ten": "Tạo phiên với thời gian kèm múi giờ +07:00 và đối chiếu giá trị trả về [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_28",
+  "ten": "R1 · id mới và chưa tồn tại: tạo phiên mới [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_29",
+  "ten": "R2 · id đã tồn tại và nội dung giống hệt: trả về phiên cũ [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_30",
+  "ten": "R3 · id đã tồn tại nhưng nội dung khác (đổi participants): ghi nhận bản nào thắng [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_31",
+  "ten": "R4 · không gửi external_meeting_id: ghi nhận hệ idempotent theo gì [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_32",
+  "ten": "Gửi 2 request tạo phiên cùng lúc với cùng external_meeting_id (đua) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_33",
+  "ten": "Tạo phiên với thân JSON sai cú pháp (thiếu dấu ngoặc đóng) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_34",
+  "ten": "Tạo phiên với Content-Type: text/plain thay vì application/json [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_43",
+  "ten": "Đọc chi tiết phiên bằng sessionId thuộc tenant khác [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_44",
+  "ten": "Lọc phiên với external_meeting_id chứa ký tự SQL (' OR 1=1--) [api-friendly]",
+  "ly": "lane security — chỉ chạy khi người dùng gọi tên trong chính lượt yêu cầu",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_45",
+  "ten": "Tải lên thành công file .mp3 hợp lệ (hoptiendo_20260730_conv.mp3, 68,8 MB) [api-friendly]",
+  "ly": "tải tệp lên (multipart/form-data) — cần đính tệp thật, không dựng từ Test Data được",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_46",
+  "ten": "Tải lên thành công file .wav hợp lệ [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_47",
+  "ten": "Tải lên file .m4a — dựng lại lỗi \"Format not recognised\" đã xảy ra trên prod [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_48",
+  "ten": "Gửi request tải lên mà KHÔNG có trường file [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_49",
+  "ten": "Tải lên file .mp3 dung lượng 0 byte [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_50",
+  "ten": "Tải lên tệp văn bản đổi đuôi thành .mp3 [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_51",
+  "ten": "Tải lên tệp thực thi .exe đổi đuôi thành .mp3 [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_52",
+  "ten": "Gửi đúng 1 trường file trong một request tạo được đúng 1 task [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_53",
+  "ten": "Gửi 2 trường file trong cùng một request [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_54",
+  "ten": "Tải lên file 499 MB (ngay dưới trần 500 MB) — được chấp nhận [api-friendly]",
+  "ly": "tải nặng — cần đồng ý riêng trong chính lượt chạy",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_55",
+  "ten": "Tải lên file đúng 500 MB (bằng trần) — được chấp nhận [api-friendly]",
+  "ly": "tải nặng — cần đồng ý riêng trong chính lượt chạy",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_56",
+  "ten": "Tải lên file 501 MB (vượt trần 500 MB) — bị từ chối [api-friendly]",
+  "ly": "tải nặng — cần đồng ý riêng trong chính lượt chạy",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_57",
+  "ten": "Truyền templateSystemPrompt là chuỗi hướng dẫn thường [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_58",
+  "ten": "Truyền templateSystemPrompt dài 10 000 ký tự [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_59",
+  "ten": "Truyền templateSystemPrompt chứa chỉ thị ghi đè (prompt injection) [api-friendly]",
+  "ly": "lane security — chỉ chạy khi người dùng gọi tên trong chính lượt yêu cầu",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_60",
+  "ten": "Truyền templateId hợp lệ lấy từ GET /templates [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_61",
+  "ten": "Truyền templateId không tồn tại (GUID toàn số 0) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_62",
+  "ten": "Truyền templateId thuộc tenant khác [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_63",
+  "ten": "Tải lên với useEnhancer=true bật bước tăng cường audio [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_64",
+  "ten": "Tải lên với useEnhancer=false bỏ qua bước tăng cường audio [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_65",
+  "ten": "Tải lên với diagnostic=true bật chế độ chẩn đoán [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_66",
+  "ten": "Tải lên với language=\"vi\" [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_67",
+  "ten": "Tải lên với language=\"xx\" (mã ngôn ngữ không tồn tại) [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_68",
+  "ten": "Tải lên KHÔNG truyền language, kiểm giá trị mặc định [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_69",
+  "ten": "Tải lên cùng một tệp hai lần liên tiếp [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_70",
+  "ten": "Ngắt kết nối giữa chừng khi đang tải tệp lớn lên [api-friendly]",
+  "ly": "tải nặng — cần đồng ý riêng trong chính lượt chạy",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_71",
+  "ten": "Tải lên với tên tệp tiếng Việt có dấu và khoảng trắng [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_72",
+  "ten": "Tệp lớn 205 MB chạy tới cùng, không chết vì \"Task interrupted by application restart\" [api-friendly]",
+  "ly": "tải nặng — cần đồng ý riêng trong chính lượt chạy",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_73",
+  "ten": "Tải file với Content-Type multipart/form-data nhưng thiếu boundary [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_78",
+  "ten": "Lấy trạng thái task thuộc tenant khác [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_79",
+  "ten": "Task mới tạo ở trạng thái pending, chưa có completed_at [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId vừa tạo}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_82",
+  "ten": "Task chuyển sang failed có error_message nêu được lý do [api-friendly]",
+  "ly": "tải tệp lên (multipart/form-data) — cần đính tệp thật, không dựng từ Test Data được",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_83",
+  "ten": "Task chuyển running → cancelled, worker dừng thật và giải phóng tài nguyên [api-friendly]",
+  "ly": "ghi/xoá lên task có thật của tenant — cần task do chính lượt test tạo, mà tạo task phải tải audio lên (D-01)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_84",
+  "ten": "Đọc trạng thái task đã bị xoá trả 404, không trả bản ghi cũ [api-friendly]",
+  "ly": "ghi/xoá lên task có thật của tenant — cần task do chính lượt test tạo, mà tạo task phải tải audio lên (D-01)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_85",
+  "ten": "Lấy kết quả khi task còn pending — không trả transcript rỗng như thể đã xong [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId vừa tạo, còn pending}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_86",
+  "ten": "Lấy kết quả của task đã failed [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId của task failed ở «MM_API_173»}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_92",
+  "ten": "Lấy kết quả của task completed trả đủ transcript và danh sách người nói [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId của task completed}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_131",
+  "ten": "Cập nhật branding với mã màu sai định dạng (\"khong-phai-mau\") [api-friendly]",
+  "ly": "không rút được thân request cho PUT từ Test Data — cần viết tay",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_132",
+  "ten": "R1 · Tài khoản CÓ quyền Settings.Manage cập nhật được cấu hình [api-friendly]",
+  "ly": "không rút được thân request cho PUT từ Test Data — cần viết tay",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_133",
+  "ten": "R2 · Tài khoản KHÔNG có quyền Settings.Manage bị từ chối cập nhật [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_142",
+  "ten": "Xoá mẫu đang được một task sử dụng [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {template_id đang được task dùng}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_143",
+  "ten": "Sửa mẫu thuộc tenant khác [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_147",
+  "ten": "Tạo hồ sơ người nói mới [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_148",
+  "ten": "Sửa tên hồ sơ người nói [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_150",
+  "ten": "Xoá hồ sơ người nói rồi đọc lại xác nhận đã mất thật (D-02) [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_151",
+  "ten": "Tải mẫu giọng lên cho hồ sơ, embedding_count tăng [api-friendly]",
+  "ly": "tải tệp lên (multipart/form-data) — cần đính tệp thật, không dựng từ Test Data được",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_153",
+  "ten": "Tải mẫu giọng lên bằng tệp không phải audio [api-friendly]",
+  "ly": "tải tệp lên (multipart/form-data) — cần đính tệp thật, không dựng từ Test Data được",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_154",
+  "ten": "Xoá một mẫu giọng khỏi hồ sơ [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_155",
+  "ten": "Chấp nhận một mẫu giọng nháp [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_156",
+  "ten": "Xoá toàn bộ mẫu nháp sinh ra từ một task [api-friendly]",
+  "ly": "ghi/xoá lên task có thật của tenant — cần task do chính lượt test tạo, mà tạo task phải tải audio lên (D-01)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_158",
+  "ten": "Hồ sơ nháp chuyển sang chính thức qua accept-task-drafts [api-friendly]",
+  "ly": "ghi/xoá lên task có thật của tenant — cần task do chính lượt test tạo, mà tạo task phải tải audio lên (D-01)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_159",
+  "ten": "Hồ sơ nháp chuyển sang đã xoá qua DELETE /speakers/drafts [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_160",
+  "ten": "Chấp nhận lại mẫu đã chấp nhận (chuyển trạng thái không hợp lệ) [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_161",
+  "ten": "Xoá mẫu nháp của task đã xoá nháp (chuyển trạng thái không hợp lệ) [api-friendly]",
+  "ly": "ghi/xoá lên task có thật của tenant — cần task do chính lượt test tạo, mà tạo task phải tải audio lên (D-01)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_162",
+  "ten": "Tự đăng ký người nói từ một task đã bóc băng xong [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_163",
+  "ten": "Tự đăng ký người nói từ task chưa xử lý xong [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_164",
+  "ten": "Chạy auto-register hai lần trên cùng một task [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_165",
+  "ten": "Nhận diện người nói từ một đoạn mẫu [api-friendly]",
+  "ly": "tải tệp lên (multipart/form-data) — cần đính tệp thật, không dựng từ Test Data được",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_166",
+  "ten": "Gộp hai hồ sơ người nói [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_167",
+  "ten": "Gán người nói cho một segment trên task rồi gỡ liên kết [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {diarizationSpeakerId}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_168",
+  "ten": "Liên kết hồ sơ người nói với một task qua POST task-links [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_169",
+  "ten": "Gộp một hồ sơ với chính nó [api-friendly]",
+  "ly": "Q-MYM-36 — chưa có phép tạo/sửa dữ liệu giọng nói (sinh trắc) của người thật",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_170",
+  "ten": "Gán hồ sơ người nói của tenant khác cho task của mình [api-friendly]",
+  "ly": "BLOCKED — chéo tenant, thiếu tenant thứ hai (Q-MYM-06)",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_171",
+  "ten": "Self-test bộ đo chạy sạch trước khi bắt đầu batch [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_172",
+  "ten": "Báo cáo có đủ dấu vân tay môi trường ở đầu file [api-friendly]",
+  "ly": "Test Data không có lời gọi API — case thao tác tay hoặc qua giao diện",
+  "trangThai": "NOT_RUN"
+ },
+ {
+  "id": "MM_API_173",
+  "ten": "Hai lần gọi status liên tiếp không trả kết quả trùng byte cho hai task khác nhau [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId A}, {taskId B}",
+  "trangThai": "BLOCKED"
+ },
+ {
+  "id": "MM_API_174",
+  "ten": "Hai file audio khác nhau không cho ra transcript trùng nhau từng byte [api-friendly]",
+  "ly": "còn chỗ giữ chỗ chưa có dữ liệu thật: {taskId A}, {taskId B}",
+  "trangThai": "BLOCKED"
+ }
+]
