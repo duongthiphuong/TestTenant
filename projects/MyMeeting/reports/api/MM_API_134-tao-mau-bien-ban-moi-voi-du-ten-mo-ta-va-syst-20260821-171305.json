@@ -15,8 +15,8 @@
     "phienBanModelASR": null,
     "ghiChu": "Hai trường null là lỗ hổng truy vết đã biết — hệ không lộ endpoint version (E-02, Q-MYM-41)"
   },
-  "batDau": "2026-08-21T03:37:46.432Z",
-  "xong": "2026-08-21T03:38:10.396Z",
+  "batDau": "2026-08-21T10:11:18.534Z",
+  "xong": "2026-08-21T10:13:05.581Z",
   "status": "FAIL",
   "kiemTraHong": [
     "MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt → Không phải 5xx"
@@ -33,7 +33,8 @@
       "ma": 500,
       "contentType": "application/json; charset=utf-8",
       "bytes": 134,
-      "ms": 81,
+      "ms": 62,
+      "than": "{\"error\":{\"code\":null,\"message\":\"An internal error occurred during your request!\",\"details\":null,\"data\":null,\"validationErrors\":null}}",
       "kiemTra": [
         {
           "ten": "Không phải 5xx",

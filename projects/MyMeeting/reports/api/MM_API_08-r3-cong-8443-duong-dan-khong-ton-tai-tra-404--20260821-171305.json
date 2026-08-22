@@ -15,8 +15,8 @@
     "phienBanModelASR": null,
     "ghiChu": "Hai trường null là lỗ hổng truy vết đã biết — hệ không lộ endpoint version (E-02, Q-MYM-41)"
   },
-  "batDau": "2026-08-21T03:37:46.432Z",
-  "xong": "2026-08-21T03:38:10.396Z",
+  "batDau": "2026-08-21T10:11:18.534Z",
+  "xong": "2026-08-21T10:13:05.581Z",
   "status": "FAIL",
   "kiemTraHong": [
     "MM_API_08 · R3 · Cổng 8443 + đường dẫn không tồn tại: trả 404 → Phản hồi lỗi 4xx phải có thân giải thích"
@@ -33,7 +33,8 @@
       "ma": 401,
       "contentType": null,
       "bytes": 0,
-      "ms": 34,
+      "ms": 42,
+      "than": "",
       "kiemTra": [
         {
           "ten": "Không phải 5xx",

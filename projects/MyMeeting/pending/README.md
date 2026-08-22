@@ -9,7 +9,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 
 Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
 Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `API-MAP.md` §9.
-Q-MYM-35 · Q-MYM-36 phát sinh từ **review 33 phát hiện của Jordan** — xem `testcases/api-v2/review_manual_mymeeting-api_20260820.md` mục #18.
+Q-MYM-35 · Q-MYM-36 phát sinh từ **review 33 phát hiện của Jordan** — xem `.claude/agent-memory/reviewer/project-mymeeting-api-tc-review.md` (bản review đầy đủ đã xoá khỏi cây làm việc sau khi áp hết, còn trong lịch sử git tại commit d225b25).
 **Đã đóng:** Q-MYM-01 · Q-MYM-02 · Q-MYM-03 · Q-MYM-23 · Q-MYM-24 · Q-MYM-25 — xem `../decisions.md`.
 Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153/160 test case chạy được.
 
@@ -538,3 +538,41 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Đề nghị cụ thể:** một endpoint `GET /api/v2/version` hoặc header `X-App-Version` trên mọi phản hồi.
 - **Ảnh hưởng:** độ tin cậy của mọi báo cáo về sau
 - **Cần ai trả lời:** Dev
+
+### Q-MYM-42 · Có hạn ngạch xử lý (`ProcessingQuotaExceeded`) — hợp đồng không hề nhắc
+- **Điền vào:** `README.md` §4 — mô tả hợp đồng; `docs/swagger-v2-tich-hop.json` cần bổ sung `429`
+- **Phát sinh:** lượt chạy 21/08 — 9 request `POST /processing/file` trả
+  `429` kèm `{"detail":"STT:ProcessingQuotaExceeded","retryAfterSeconds":60}`
+- **Vấn đề:** swagger khai `200` cho cả 40/40 operation (Q-MYM-32), **không có `429`**, không nói
+  hạn ngạch là bao nhiêu, tính theo gì (số tệp? tổng dung lượng? phút audio?), theo tenant hay theo
+  tài khoản, cửa sổ thời gian bao lâu. Đối tác tích hợp sẽ gặp `429` mà không biết đường xử lý.
+- **Hỏi cụ thể:** ngưỡng là bao nhiêu · tính trên đơn vị nào · reset sau bao lâu · có header
+  `Retry-After` chuẩn không (hiện chỉ có trong thân JSON)
+- **Ảnh hưởng:** mọi TC tải tệp; và thiết kế retry của hệ khách
+- **Cần ai trả lời:** Dev
+
+### Q-MYM-43 · `DELETE /processing/tasks/{id}` trả `409` khi task đang xử lý
+- **Điền vào:** `README.md` §4.1 — máy trạng thái task; `not-a-bug.md` nếu là cố ý
+- **Phát sinh:** lượt 21/08 — 6/10 lệnh xoá task trả `409`
+  `"The data you have submitted has already been changed by another user."`
+- **Vấn đề:** đây là thông báo **đồng thời lạc quan của ABP**, không phải thông báo nghiệp vụ.
+  Người gọi đọc xong không hiểu phải làm gì. Nếu ý đồ là "không cho xoá task đang chạy" thì phải
+  trả `409` kèm thông điệp nghiệp vụ, hoặc `423 Locked`.
+- **Hệ quả trực tiếp cho QA:** bộ dọn `D-01` **thất bại** — 6 task `QA-AUTOTEST` nằm lại trên
+  staging. Xem `reports/api/BATCH-REPORT-20260821-171305.md` mục CLEANUP_FAILED.
+- **Hỏi cụ thể:** task ở trạng thái nào thì xoá được · có cần huỷ (`/cancel`) trước không ·
+  bao lâu sau khi huỷ thì xoá được
+- **Cần ai trả lời:** Dev
+
+### Q-MYM-44 · 🔴 Toàn bộ token đang lưu hành bị vô hiệu giữa chừng
+- **Điền vào:** `README.md` §6 — môi trường; `decisions.md` nếu chốt là hành vi bình thường
+- **Phát sinh:** 21/08 khoảng 12:40 — token còn hạn tới 22/08 02:44 đột ngột trả `401` ở **mọi**
+  request. Kiểm chứng: gọi từ chính SPA đang mở cũng `401`; đổi `refresh_token` cũng bị
+  `invalid_grant` — tức trạng thái phiên phía server đã bị xoá, không phải token hỏng.
+- **Vấn đề:** JWT còn hạn theo `exp` nhưng server từ chối, và **thân phản hồi rỗng** (Q-MYM-38).
+  Hệ khách không phân biệt được "token của tôi sai" với "server vừa xoá sạch phiên" — hai việc cần
+  hai cách xử lý khác nhau (một bên là bug của mình, một bên phải đăng nhập lại).
+- **Hỏi cụ thể:** server có restart lúc đó không · phiên có bị purge theo lịch không · `refresh_token`
+  có sống qua restart không · đối tác nên phát hiện tình huống này bằng dấu hiệu gì
+- **Ảnh hưởng:** chặn phần còn lại của lượt chạy 21/08 (dọn dẹp chưa xong)
+- **Cần ai trả lời:** Dev / vận hành

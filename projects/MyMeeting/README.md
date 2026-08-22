@@ -241,7 +241,7 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 |---|---|
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/README.md` | câu hỏi chưa ai chốt — **35 câu đang treo**, 6 câu chặn |
+| `pending/README.md` | câu hỏi chưa ai chốt — **38 câu đang treo**, 7 câu chặn |
 | `docs/swagger-v2-tich-hop.json` | **hợp đồng tích hợp chính thức** — Swagger dev cấp 2026-08-20 |
 | `API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
 | `automation/postman/` | bộ Postman 42 request — có guard `E-01` và bộ đối chứng hai cổng |

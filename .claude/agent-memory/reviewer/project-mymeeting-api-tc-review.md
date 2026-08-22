@@ -6,7 +6,7 @@ metadata:
 ---
 
 Tôi (Jordan) review bộ **160 TC** `MM_API_01..160` cho bề mặt đối tác MyMeeting `/api/v2`, báo cáo ở
-`projects/MyMeeting/testcases/api-v2/review_manual_mymeeting-api_20260820.md`:
+bản review đầy đủ (đã xoá khỏi cây làm việc sau khi áp hết 33 phát hiện; còn trong git tại commit d225b25):
 **6,5/10 · 8 Critical · 18 Major · 7 Minor**, đánh số `#1`…`#33`.
 
 **QA duyệt `tất cả` 33 mục — ngày 2026-08-20.** Không mục nào bị từ chối.

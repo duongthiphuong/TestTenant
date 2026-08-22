@@ -3,7 +3,7 @@
 Ngày: 2026-08-20 · bộ TC `testcase_mymeeting-api_20260820.xlsx` (**175 TC**)
 Theo `.claude/skills/gen-tc-manual/references/api-test-design.md` Bước 4.
 
-> **Bản này là bản sau khi áp 33 phát hiện của Jordan** (`review_manual_mymeeting-api_20260820.md`).
+> **Bản này là bản sau khi áp 33 phát hiện của Jordan** (bản review đã xoá sau khi áp hết — còn trong git tại commit d225b25).
 > Bản trước ghi 160 TC và **40/40 bao phủ — con số đó sai**, xem §6.
 
 ---

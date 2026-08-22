@@ -92,11 +92,31 @@ hồi, điền vào biến `taskId` ở tab **Variables** của collection, rồ
 ## 5. Sinh lại các file này
 
 ```bash
-node chay.js toanbo    # collection 175 case (1 file, đã kèm biến)
-node chay.js md        # DANH-SACH-TESTCASE.md
-node chay.js dung      # collection rút gọn cho Newman (chỉ 84 case tự chạy được)
-node chay.js baocao <ketqua-newman.json>
+node chay.js toanbo                        # collection 175 case (1 file, đã kèm biến)
+node chay.js md                            # DANH-SACH-TESTCASE.md
+node chay.js baocao <ketqua-newman.json>   # báo cáo vào reports/api/
 ```
 
 Nguồn sự thật là `tc-data/`. Sửa test thì sửa ở đó rồi sinh lại — **đừng sửa file `.json` sinh ra**,
 lần sinh sau sẽ ghi đè.
+
+## 6. Chạy bằng Newman (dòng lệnh, không mở Postman)
+
+Chỉ chạy thư mục `01` — ba thư mục còn lại cần người can thiệp nên đừng đưa vào lệnh tự động.
+
+```bash
+newman run toan-bo-api-v2.postman_collection.json \
+  --folder "01 · Chạy tự động được — bấm Run cả thư mục" \
+  --env-var "accessToken=<token>" \
+  --reporters cli,json --reporter-json-export ketqua.json
+
+node chay.js baocao ketqua.json
+```
+
+Trước khi chạy batch, chạy cổng `E-01a`:
+
+```bash
+node ../../../../shared/measurement-integrity/selftest.js
+```
+
+Fail thì **không chạy batch** — dụng cụ đo hỏng thì số liệu thu về là rác.
