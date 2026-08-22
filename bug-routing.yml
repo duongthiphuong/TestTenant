@@ -7,6 +7,8 @@
 # | Portal  | Portal      | https://dev.azure.com/bpn25106/Portal |
 # | Lumina  | Lumina      | https://dev.azure.com/bpn25106/Lumina |
 # | MTTQ    | Portal      | log chung board Portal (theo quy ước team) |
+# | HKG     | eCabinet    | https://dev.azure.com/bpn25106/eCabinet |
+# | DiGo    | GovServices-Platform | https://dev.azure.com/bpn25106/GovServices-Platform |
 #
 # PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
 #
@@ -55,16 +57,16 @@ routes:
       - hop-khong-giay
       - ecabinet
 
-  # FILL_ME là CỐ Ý — chưa chốt bug DiGo log vào board nào (pending/ Q-DIGO-06).
   DiGo:
     repoRoot: projects/DiGo
-    adoProject: FILL_ME
-    adoTeam:
+    adoProject: GovServices-Platform
+    adoTeam: GovServices-Platform Team
     workItemType: Issue
     bugListFile: projects/DiGo/defects/BUG-LIST.md
     aliases:
       - digo
       - digital-gov
+      - thon-ban-so
 
   # FILL_ME là CỐ Ý — chưa chốt bug MyMeeting log vào board nào (pending/ Q-MYM-20).
   # Để nguyên cho tới khi PM trả lời: log-bug sẽ dừng lại hỏi thay vì log nhầm sang eCabinet.

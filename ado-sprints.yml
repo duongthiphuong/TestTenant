@@ -33,6 +33,14 @@ projects:
         start: 2026-08-17
         end: 2026-08-21
 
+  GovServices-Platform:
+    # Path lấy từ URL taskboard (QA 2026-08-22) — đóng Q-DIGO-06.
+    # https://dev.azure.com/bpn25106/GovServices-Platform/_sprints/taskboard/GovServices-Platform%20Team/GovServices-Platform/Sprint%2034-2026%20form%2017-8%20to%2021-8
+    iterations:
+      - path: GovServices-Platform\Sprint 34-2026 form 17-8 to 21-8
+        start: 2026-08-17
+        end: 2026-08-21
+
 # MTTQ log vào ADO project Portal — dùng chung lịch Portal trừ khi ghi đè:
 # MTTQ:
 #   inheritFrom: Portal

@@ -11,26 +11,22 @@
 
 | | |
 |---|---|
-| Tài liệu có | `docs/Bao_cao_Nen_tang_Thon_ban_so_So_KHCN_Lang_Son_1 (1).docx` — **1 file duy nhất** |
-| Loại | Báo cáo của **Sở KH&CN Lạng Sơn** trình **UBND tỉnh Lạng Sơn**, tháng 8/2026, xin chủ trương triển khai |
-| Truy cập hệ thống | **vẫn không vào được** — server tắt (kiểm 2026-08-19), chưa kiểm lại |
+| Tài liệu có | (1) `docs/Bao_cao_Nen_tang_Thon_ban_so_So_KHCN_Lang_Son_1 (1).docx` — tờ trình xin chủ trương · (2) `docs/Tóm_tắt_chức_năng.md` — tóm tắt chức năng xã/thôn |
+| Vai trò tài liệu | **Hướng phát triển / base cho dev** (`D-09`) — trong quá trình làm sẽ bổ sung; **chưa** phải bản chi tiết, đầy đủ, chính xác nhất |
+| Truy cập hệ thống | URL đã có; **chưa sẵn sàng chạy** theo QA 2026-08-22 — Q-DIGO-02 |
 
-**Nó trả lời được:** hệ thống *dự kiến* làm gì · có những nhóm người dùng nào · các luồng nghiệp vụ
-chính đi qua những bước nào · phạm vi triển khai và lộ trình.
+**Nó trả lời được:** hệ thống *hướng tới* làm gì · nhóm người dùng · nhóm chức năng · luồng chính ·
+phạm vi triển khai.
 
-**Nó KHÔNG có:** màn hình · tên trường · quy tắc kiểm tra dữ liệu · tên trạng thái · thông báo lỗi ·
-phân quyền chi tiết · bất kỳ ràng buộc kỹ thuật nào. Tức là **chưa viết được test case chi tiết**
-từ tài liệu này (`K-01`, `K-05`).
+**Nó KHÔNG đủ để:** chốt tên field / validation / trạng thái UI / thông báo lỗi / ma trận quyền đầy
+đủ. Gen TC **dần** theo base + chỗ hở; khi UI/demo lệch → **hệ thật là căn cứ**, cập nhật gia tăng
+(`K-06`). Không bịa chi tiết thiếu (`K-01`).
 
-**Bẫy nguy hiểm nhất của tài liệu này:** nó đầy **con số mục tiêu chính sách** — "dưới 05 phút",
-"trong khoảng 01 phút", "trên 90%", "100% thôn". Đây là **cam kết chính trị trong tờ trình**, không
-phải tiêu chí nghiệm thu phần mềm. **Không được** biến chúng thành assert (Q-DIGO-13).
+**Bẫy nguy hiểm nhất:** con số mục tiêu chính sách trong tờ trình ("dưới 05 phút", "trên 90%"…) —
+**chỉ báo số đo, không chấm đạt/không đạt** (`D-13`).
 
-**Một chi tiết đáng lưu ý về nguồn gốc sản phẩm:** báo cáo ghi rõ các phân hệ *"đều đã có sản phẩm
-hoàn chỉnh của doanh nghiệp công nghệ số trong nước, đang vận hành ổn định"*, và việc triển khai
-*"chủ yếu là cài đặt, tùy biến"*. Nghĩa là thứ ở `digital-gov.ddns.net` **nhiều khả năng là sản phẩm
-sẵn có của một nhà cung cấp**, không phải hệ viết mới theo báo cáo này — nên **hệ thật có thể khác
-tài liệu khá nhiều**. Q-DIGO-08.
+**Nguồn gốc sản phẩm:** do **bên mình xây**, đề xuất khách; hướng ký HĐ và nhân bản nhiều xã
+(`D-08`). Không tự nối MyMeeting hay vendor ngoài.
 
 ---
 
@@ -65,15 +61,14 @@ cách test:
 
 | Nhóm | Là ai ngoài đời | Dùng gì | Làm được gì | Tài khoản test |
 |---|---|---|---|---|
-| **Lãnh đạo, công chức xã/phường** | người điều hành cấp xã | **web điều hành + app di động** | giao nhiệm vụ, phát cảnh báo, duyệt báo cáo, xem bảng điều hành + bản đồ | ⚠ CHƯA CÓ — Q-DIGO-04 |
-| **Cán bộ thôn, tổ dân phố** | trưởng thôn · bí thư chi bộ · ban công tác Mặt trận · công an viên · y tế thôn bản | **chỉ app di động**, "05 nút chức năng lớn, chữ to", **có chế độ offline** | nhận việc, xác nhận, báo cáo hiện trường, điền biểu mẫu, gửi kiến nghị | ⚠ CHƯA CÓ — Q-DIGO-04 |
-| **Người dân** | dân trong thôn | app hoặc **Zalo OA** | nhận thông báo, gửi phản ánh, theo dõi kết quả | ⚠ CHƯA CÓ — Q-DIGO-04 |
+| **Lãnh đạo, công chức xã/phường** | người điều hành cấp xã | **web điều hành + app di động** | giao nhiệm vụ, phát cảnh báo, duyệt báo cáo, xem bảng điều hành + bản đồ | ⚠ CHƯA CÓ — Q-DIGO-04 (gen TC trước, chạy sau) |
+| **Cán bộ thôn, tổ dân phố** | trưởng thôn · bí thư chi bộ · ban công tác Mặt trận · công an viên · y tế thôn bản | **chỉ app di động**, "05 nút chức năng lớn, chữ to", **có chế độ offline** (`D-12`) | nhận việc, xác nhận, báo cáo hiện trường, điền biểu mẫu, gửi kiến nghị | ⚠ CHƯA CÓ — Q-DIGO-04 |
+| **Người dân** | dân trong thôn | app hoặc **Zalo OA** (`D-11`) | nhận thông báo, gửi phản ánh, theo dõi kết quả | ⚠ CHƯA CÓ — Q-DIGO-04 |
 
-> **Năm chức danh cán bộ thôn** nêu ở trên là **năm vai trò khác nhau trong cùng một nhóm**. Tài liệu
-> không nói họ có quyền khác nhau hay không — đây là câu hỏi phân quyền quan trọng nhất của dự án.
-> ⚠ CHƯA CÓ — Q-DIGO-04
+> **Năm chức danh cán bộ thôn** là năm vai trò trong cùng nhóm — quyền khác nhau hay chỉ khác nhãn:
+> chưa có account để kiểm (Q-DIGO-04). Phase hiện tại: phân tích + gen dần (`D-05`).
 
-Tài khoản `admin` hiện có nằm ở đâu trong ba nhóm này: **chưa rõ**.
+Tài khoản `admin` hiện có nằm ở đâu trong ba nhóm: **chưa rõ** (Q-DIGO-04).
 
 **Nguồn:** báo cáo §III.2.
 
@@ -85,21 +80,19 @@ Tài liệu chia **7 nhóm chức năng mức cơ bản** (áp dụng thống nh
 
 | # | Nhóm chức năng | Nội dung chính | Trong phạm vi test |
 |---|---|---|---|
-| 1 | **Chỉ đạo, điều hành xã → thôn** | gửi văn bản/thông báo tới 1 thôn / nhóm thôn / toàn bộ; theo dõi **đã nhận – đã đọc – đã thực hiện**; giao nhiệm vụ có hạn + nhắc việc; **cảnh báo khẩn** qua app + SMS; lịch họp, giấy mời điện tử | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 2 | **Báo cáo, phản ánh thôn → xã** | báo cáo nhanh hiện trường (ảnh/video + **tự gắn định vị và thời gian**); **biểu mẫu điện tử** do xã tự thiết kế, hệ thống tự cộng dồn; **chế độ offline** | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 3 | **Phục vụ trực tiếp thôn** *(tài liệu ghi là trọng tâm)* | **sổ tay điện tử địa bàn** (dân cư, hộ nghèo, đối tượng chính sách, hạ tầng) **bàn giao nguyên vẹn khi đổi trưởng thôn**; kiến nghị của thôn có thời hạn trả lời; gửi thông báo tới dân qua app/Zalo OA/**loa truyền thanh**; **sổ công khai các khoản đóng góp**; **tự ghi nhận khối lượng công việc** của người hoạt động không chuyên trách | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 4 | **Giao ban trực tuyến xã – thôn** | họp trực tuyến trên nền tảng, tài liệu điện tử, điểm danh, **kết luận họp chuyển thành nhiệm vụ** | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 5 | **Bảng điều hành + bản đồ địa bàn** | tiến độ từng thôn theo thời gian thực; bản đồ ranh giới thôn, điểm trường, trạm y tế, vị trí vụ việc; **xếp hạng thôn theo tháng/quý**; trích xuất lên **IOC tỉnh** | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 6 | **Tương tác với người dân** | nhận thông báo chính thống, gửi phản ánh, kết nối **truyền thanh thôn** | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 7 | **Quản trị + an toàn thông tin** | phân quyền theo vai trò/vị trí công tác, **nhật ký lưu vết toàn bộ thao tác**, đăng nhập nhiều lớp, sẵn sàng **VNeID** | ⚠ CHƯA CÓ — Q-DIGO-09 |
-| 8 | **Nâng cao — tuỳ chọn, không bắt buộc** | **trợ lý AI ghi biên bản: tự động bóc băng tiếng Việt, tóm tắt kết luận** · AI phát hiện số liệu bất thường · trợ lý hỏi–đáp nghiệp vụ · **chuyển văn bản thành giọng nói phát trên loa truyền thanh** | ⚠ CHƯA CÓ — Q-DIGO-09 |
+| 1 | **Chỉ đạo, điều hành xã → thôn** | gửi văn bản/thông báo tới 1 thôn / nhóm thôn / toàn bộ; theo dõi **đã nhận – đã đọc – đã thực hiện**; giao nhiệm vụ có hạn + nhắc việc; **cảnh báo khẩn** qua app + SMS; lịch họp, giấy mời điện tử | ✓ tất cả (`D-10`) |
+| 2 | **Báo cáo, phản ánh thôn → xã** | báo cáo nhanh hiện trường (ảnh/video + **tự gắn định vị và thời gian** — bản đồ số `D-11`); **biểu mẫu điện tử**; **offline** (`D-12`) | ✓ |
+| 3 | **Phục vụ trực tiếp thôn** *(tài liệu ghi là trọng tâm)* | **sổ tay điện tử địa bàn**; kiến nghị thôn; thông báo dân qua app/Zalo OA/loa; sổ đóng góp; ghi nhận khối lượng việc không chuyên trách | ✓ |
+| 4 | **Giao ban trực tuyến xã – thôn** | họp trực tuyến, tài liệu điện tử, điểm danh, **kết luận → nhiệm vụ** | ✓ |
+| 5 | **Bảng điều hành + bản đồ địa bàn** | tiến độ thôn realtime; bản đồ ranh giới/điểm trường/trạm y tế/vụ việc; xếp hạng thôn; trích xuất IOC tỉnh | ✓ |
+| 6 | **Tương tác với người dân** | thông báo chính thống, phản ánh, **Zalo OA theo dõi** (`D-11`), truyền thanh thôn | ✓ |
+| 7 | **Quản trị + an toàn thông tin** | phân quyền, nhật ký thao tác, đăng nhập nhiều lớp, sẵn sàng VNeID | ✓ |
+| 8 | **Nâng cao — AI / TTS** | trợ lý AI biên bản · phát hiện số liệu bất thường · hỏi–đáp · TTS loa truyền thanh | ✓ (có trên build thì test; thiếu → Blocked) |
 
-> **Nhóm 8 chính là năng lực của [`projects/MyMeeting`](../MyMeeting/README.md)** — bóc băng tiếng
-> Việt + tóm tắt kết luận cuộc họp. Chưa ai xác nhận hai dự án có liên quan nhau về sản phẩm hay
-> nhà cung cấp; **không được tự nối** (Q-DIGO-08). Nhưng nếu đúng thì hiểu biết ở `MyMeeting`
-> dùng lại được cho nhóm 8.
+> **Cách gen TC Web+App** (`D-04`): chức năng chung → một case `[Both]`; riêng nền tảng → `[Web]` /
+> `[App]`; tránh duplicate step.
 
-**Nguồn:** báo cáo §IV.
+**Nguồn:** báo cáo §IV · `docs/Tóm_tắt_chức_năng.md` · `D-10`.
 
 ---
 
@@ -150,7 +143,7 @@ dự kiến trong tờ trình**, chưa đối chiếu hệ thật.
 ### 4.3 Báo cáo nhanh sự cố hiện trường
 
 ```
- [Cán bộ thôn chụp ảnh/quay video]  ──► hệ thống TỰ GẮN vị trí + thời gian
+ [Cán bộ thôn chụp ảnh/quay video]  ──► hệ thống TỰ GẮN vị trí + thời gian (bản đồ số — D-11)
         ▼
  [Chọn loại vụ việc theo danh mục, gửi]
         ▼
@@ -163,8 +156,8 @@ dự kiến trong tờ trình**, chưa đối chiếu hệ thật.
         └─► QUÁ HẠN: hệ thống tự nhắc và báo lãnh đạo xã
 ```
 
-⚠ Danh mục loại vụ việc, quy tắc "tự chuyển đến đúng công chức", ngưỡng "nghiêm trọng", thời hạn xử
-lý: **tài liệu không nói** — Q-DIGO-15.
+⚠ Danh mục loại vụ việc, quy tắc "tự chuyển", ngưỡng "nghiêm trọng", thời hạn: **chưa đủ trong doc
+base** — Q-DIGO-15 (lấp khi có UI/demo).
 
 ### 4.4 Người dân phản ánh, kiến nghị
 
@@ -191,8 +184,8 @@ lý: **tài liệu không nói** — Q-DIGO-15.
  [Xã tổng hợp tự động theo thời gian thực, sẵn sàng báo cáo tỉnh]
 ```
 
-> Luồng này chạm **4 kênh gửi khác nhau**, trong đó SMS và loa truyền thanh là hệ bên ngoài.
-> Test kiểu gì khi một kênh chết: Q-DIGO-11.
+> Luồng này chạm nhiều kênh. **Đã chốt trong phạm vi:** Zalo OA (dân theo dõi) · bản đồ/định vị khi
+> sự cố (`D-11`). SMS / loa / VNeID / IOC: chưa nêu trong lượt chốt — không tự assert đã nối.
 
 **Nguồn:** báo cáo §V.
 
@@ -217,21 +210,21 @@ lý: **tài liệu không nói** — Q-DIGO-15.
 
 | | |
 |---|---|
-| **BASE_URL** | `https://digital-gov.ddns.net/` — **không truy cập được** (kiểm 2026-08-19: DNS không phân giải) — Q-DIGO-02 |
-| **Cấp môi trường** | ⚠ CHƯA CÓ — Q-DIGO-03 |
-| **Ứng dụng di động** | tài liệu nêu có **app Android + iOS** cho cán bộ thôn và công chức xã — **chưa có bản cài, chưa rõ có trong phạm vi test không** — Q-DIGO-10 |
-| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-DIGO-03 |
-| **Mô hình dữ liệu** | tài liệu ghi **"mỗi xã một không gian dữ liệu riêng"** → nhiều tenant trên một hệ dùng chung toàn tỉnh. Cách ly giữa các xã là nhóm case bắt buộc — Q-DIGO-14 |
-| Tài khoản | `account.md` (đã `.gitignore`) — alias `admin_A` trong mọi file kết quả |
-| **Được mutate dữ liệu** | ⚠ CHƯA CÓ — Q-DIGO-03 |
-| **Có dữ liệu thật của người dùng** | ⚠ CHƯA CÓ — Q-DIGO-03. Lưu ý: nếu đã chạy thí điểm thì dữ liệu là **dân cư, hộ nghèo, đối tượng chính sách** — dữ liệu cá nhân nhạy cảm |
+| **BASE_URL** | `https://digital-gov.ddns.net/` — **chưa sẵn sàng chạy** (QA 2026-08-22: Q-DIGO-02 **chưa**) |
+| **Cấp môi trường** | Có **dữ liệu thật** — `D-03` |
+| **Ứng dụng di động** | **Trong phạm vi gen/test** (`D-04`) — APK/TestFlight khi nào có: điền khi nhận bản |
+| **Hệ khác cùng tồn tại** | ⚠ có thể chung MTTQ (cùng ddns) — **chưa rõ**, không mượn — Q-DIGO-05 |
+| **Mô hình dữ liệu** | Mỗi xã một không gian riêng (tờ trình) — cách ly chưa kiểm được thiếu 2 xã — Q-DIGO-14 |
+| Tài khoản | `account.md` (gitignore) — alias `admin_A`; thiếu bộ theo vai trò — Q-DIGO-04 |
+| **Được mutate dữ liệu** | Chỉ dữ liệu test tự tạo; **sau case phải xoá bằng API** (`D-03`) |
+| **Có dữ liệu thật của người dùng** | **CÓ** — cấm lane `security`, cấm tải nặng, không đụng PII nhạy cảm (`D-03`) |
 
-> ⛔ Chưa trả lời Q-DIGO-03 thì **mặc định coi là hệ có dữ liệu thật**: không chạy lane `security`,
-> không chạy case tải nặng, không xoá gì (`D-04`).
+> ⛔ **Có dữ liệu thật:** không security · không tải nặng · không xuất PII · cleanup API bắt buộc.
 
-**Một điểm trùng hợp đáng hỏi, không phải kết luận:** DiGo dùng cùng khuôn tên miền (`*.ddns.net`)
-và **cùng mật khẩu admin** với `projects/MTTQ`. Có thể cùng đơn vị triển khai. Chưa ai xác nhận —
-Q-DIGO-05.
+**Lịch:** join test ~**2026-08-24** · demo khách ~**25–26/8** (`D-07`).
+
+**Trùng hợp MTTQ:** cùng kiểu `*.ddns.net` — **có thể chung**, QA chưa rõ (Q-DIGO-05). Không mượn
+selector/case đến khi chốt.
 
 ## 7. Fixture giữ lâu (`D-01`)
 
@@ -243,39 +236,41 @@ Hiện **không có**. Mọi dữ liệu tạo trong lúc test phải dọn ngay
 |---|---|
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/README.md` | câu hỏi chưa ai chốt — **15 câu đang treo**, 4 câu chặn |
+| `pending/README.md` | câu hỏi còn treo — **Q-DIGO-02** (server) · **04** (account) · **05** (MTTQ) · **14** · **15** |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
-| `docs/` | 1 file — báo cáo đề xuất chủ trương (xem §0 về giới hạn của nó) |
+| `docs/` | tờ trình + `Tóm_tắt_chức_năng.md` (base — `D-09`) |
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 
-**`defects/BUG-LIST.md` là sổ gốc.** ADO project: ⚠ CHƯA CÓ — Q-DIGO-06 (`bug-routing.yml` đang để
-`FILL_ME`, cố ý).
+**`defects/BUG-LIST.md` là sổ gốc.** Azure DevOps: org `bpn25106`, project
+**`GovServices-Platform`**, team **`GovServices-Platform Team`** (`D-06` · `bug-routing.yml`).
+
+Ghi file trước, log ADO sau. Lệch nhau thì file đúng. Sprint path lấy từ `ado-sprints.yml` (không
+đoán tên iteration).
 
 ## 10. Chạy
 
 ```bash
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
 
-# kiểm server đã bật lại chưa:
+# kiểm server:
 curl -sk -o /dev/null -m 15 -w "%{http_code}\n" https://digital-gov.ddns.net/
-# 000 = vẫn chưa vào được
 ```
 
-Chưa có automation.
+**Wave 1 (2026-08-22):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx` (**51 TC** Web+App, sau Jordan review) ·
+charter/questions cùng thư mục. **Chạy** Blocked đến Q-DIGO-02; thiếu vai trò → Blocked Q-DIGO-04.
+
+Chưa có automation. Bổ sung doc/UI sau → cập nhật gia tăng (`K-06`), không regenerate toàn bộ.
 
 ## 11. Ràng buộc riêng
 
-- **Tài liệu là tờ trình, không phải spec.** Đọc kỹ §0 trước khi lấy bất cứ dòng nào làm kỳ vọng.
-- **Không biến con số chính sách thành assert** (`K-01`) — "dưới 05 phút", "trên 90%", "01 phút" là
-  mục tiêu trong báo cáo gửi UBND tỉnh, chưa ai nói đó là tiêu chí nghiệm thu. Q-DIGO-13.
-- **Sản phẩm nhiều khả năng là hàng có sẵn của nhà cung cấp**, chỉ tuỳ biến. Hệ thật lệch tài liệu
-  là chuyện bình thường ở đây — lệch thì **hệ thật là căn cứ viết test**, còn chênh lệch thành câu
-  hỏi gửi khách.
-- **Trọng tâm nghiệp vụ là app di động**, không phải web. Cán bộ thôn — nhóm người dùng đông nhất và
-  là "trung tâm phục vụ" theo tài liệu — **chỉ dùng app**. Test mỗi web là bỏ sót phần lớn sản phẩm.
-  Q-DIGO-10.
-- **Chế độ offline là chức năng nghiệp vụ, không phải chi tiết kỹ thuật.** Nó tồn tại vì thôn vùng
-  cao mất sóng. Không test được offline thì không kết luận được gì về nhóm chức năng 2. Q-DIGO-12.
-- **Dữ liệu chạm tới dân cư, hộ nghèo, đối tượng chính sách** — dữ liệu cá nhân nhạy cảm. Mọi file
-  kết quả phải che, dùng alias (`D-04`).
+- **Tài liệu = base / hướng phát triển**, chưa đủ chi tiết (`D-09`). Gen dần; thiếu → chỗ hở /
+  Blocked khi chạy — không bịa.
+- **Con số tờ trình:** chỉ báo số đo, **không** chấm đạt/không đạt (`D-13`).
+- **Sản phẩm bên mình xây**, hướng nhân bản nhiều xã (`D-08`). Hệ thật lệch doc → hệ thật là căn cứ.
+- **Gen Web + App**, case chung `[Both]`, tránh duplicate (`D-04`).
+- **Offline** (`D-12`): thao tác được khi mất sóng, chưa báo thành công; có mạng thì tự đồng bộ —
+  không trùng, không mất, không bắt nhập lại.
+- **Dữ liệu thật** (`D-03`): cấm security / tải nặng / PII; cleanup **bằng API** sau case.
+- **Lịch:** join ~24/8 · demo khách ~25–26/8 (`D-07`).
+- **Không mượn MTTQ** đến khi chốt Q-DIGO-05.

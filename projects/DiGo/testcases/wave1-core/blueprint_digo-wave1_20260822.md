@@ -1,0 +1,132 @@
+# Blueprint — DiGo Wave 1 (luồng cốt lõi Web + App)
+
+FEATURE: DiGo / Thôn bản số — Wave 1  
+prefix `DIGO_W1` · **51 TC** + **3 charter ET**  
+Ngày: 2026-08-22 · cập nhật: 2026-08-22 Jordan review QA chọn **tất cả**  
+Spec base: `README.md` §3–4 · `docs/Tóm_tắt_chức_năng.md` · `decisions.md` D-03…D-13  
+**Đợt:** gen dần (`D-05`) — bổ sung sau khi QA gửi thêm doc (`K-06`)
+
+Quy ước nền tảng (`D-04`): `[Both]` chung · `[Web]` / `[App]` riêng · không nhân đôi step.
+
+```
+FEATURE: DiGo Wave 1               prefix DIGO_W1          51 TC + 3 charter
+│
+├─ UC-01  Đăng nhập / vào hệ ..................................... 4 TC
+│  ├─ [EP]  Đăng nhập hợp lệ ............................... 1  DIGO_W1_01  High  [Both]
+│  ├─ [EG]  Sai mật khẩu ................................... 1  DIGO_W1_02  Medium [Both]
+│  ├─ [EG]  Email/tài khoản không tồn tại .................. 1  DIGO_W1_03  Medium [Both]
+│  └─ [EG]  Email sai định dạng ............................ 1  DIGO_W1_04  Low    [Both]
+│
+├─ UC-02  Gửi thông báo xã → thôn ................................ 4 TC
+│  ├─ [EP]  Xã soạn + gửi thông báo tới 1 thôn ............. 1  DIGO_W1_05  High  [Web]
+│  ├─ [EP]  Thôn nhận / mở thông báo trên app .............. 1  DIGO_W1_06  High  [App]
+│  ├─ [EG]  Thiếu thôn nhận (giữ tiêu đề QA-AUTOTEST) ...... 1  DIGO_W1_07  Medium [Web]
+│  └─ [EG]  Thiếu nội dung (Blocked đến khi có API cleanup) 1  DIGO_W1_07B Medium [Web]
+│
+├─ UC-03  Giao nhiệm vụ xã → thôn ................................ 7 TC
+│  ├─ [EP]  Xã giao nhiệm vụ tới thôn_A + thôn_B ........... 1  DIGO_W1_08  High  [Web]
+│  ├─ [ST]  Chỉ thôn_A xác nhận đã nhận ..................... 1  DIGO_W1_09  High  [App]
+│  ├─ [EP]  Thôn cập nhật kết quả + ảnh — xã phải thấy ..... 1  DIGO_W1_10  High  [App]
+│  ├─ [ST]  Xã xác nhận hoàn thành ......................... 1  DIGO_W1_11  High  [Web]
+│  ├─ [EG]  Xã phân biệt thôn_A đã nhận / thôn_B chưa ...... 1  DIGO_W1_12  High  [Web]
+│  ├─ [ST]  Xã hoàn thành khi thôn chưa cập nhật (✗) ........ 1  DIGO_W1_48  Medium [Web]
+│  └─ [ST]  Thôn cập nhật khi chưa bấm Đã nhận (✗) ......... 1  DIGO_W1_49  Medium [App]
+│
+├─ UC-04  Phản ánh nhanh hiện trường + định vị ................... 6 TC
+│  ├─ [EP]  Thôn gửi phản ánh kèm ảnh + định vị (online) ... 1  DIGO_W1_13  High  [App]
+│  ├─ [EP]  Xã tiếp nhận / thấy trên danh sách ............. 1  DIGO_W1_14  High  [Web]
+│  ├─ [EP]  Xã chia việc / cập nhật xử lý .................. 1  DIGO_W1_15  High  [Web]
+│  ├─ [EG]  Thiếu ảnh ...................................... 1  DIGO_W1_16  Medium [App]
+│  ├─ [EG]  Thiếu loại vụ việc ............................. 1  DIGO_W1_16B Medium [App]
+│  └─ [EP]  Marker phản ánh trên bản đồ (D-11) ............. 1  DIGO_W1_17  High  [Both]
+│
+├─ UC-05  Báo cáo định kỳ thôn → xã .............................. 5 TC
+│  ├─ [EP]  Xã phát hành báo cáo cho thôn_A + thôn_B ....... 1  DIGO_W1_18  High  [Web]
+│  ├─ [EP]  thôn_A nộp số = 3 ............................... 1  DIGO_W1_19  High  [App]
+│  ├─ [EP]  thôn_B nộp số = 5 ............................... 1  DIGO_W1_19B High  [App]
+│  ├─ [EP]  Xã cộng dồn 3+5=8 .............................. 1  DIGO_W1_20  High  [Web]
+│  └─ [EG]  Nộp thiếu field * (một field/lượt) ............. 1  DIGO_W1_21  Medium [App]
+│
+├─ UC-06  Offline đồng bộ (D-12) ................................. 4 TC
+│  ├─ [EP]  Soạn/gửi khi offline — chưa báo thành công ..... 1  DIGO_W1_22  High  [App]
+│  ├─ [EP]  Có mạng — tự đồng bộ (quan sát ≤10 phút) ...... 1  DIGO_W1_23  High  [App]
+│  ├─ [EG]  Không tạo bản ghi trùng sau đồng bộ ............ 1  DIGO_W1_24  High  [App]
+│  └─ [EP]  Mất sóng giữa lúc đang soạn — không mất form ... 1  DIGO_W1_47  High  [App]
+│
+├─ UC-07  Cảnh báo khẩn cấp ...................................... 3 TC
+│  ├─ [EP]  Xã phát cảnh báo (cổng đồng ý · D-03) ......... 1  DIGO_W1_25  High  [Web]
+│  ├─ [EP]  Thôn nhận trên app ............................. 1  DIGO_W1_26  High  [App]
+│  └─ [EP]  Thôn xác nhận triển khai + xã tổng hợp ......... 1  DIGO_W1_27  Medium [App]
+│
+├─ UC-08  Ý kiến dân / thôn · Zalo OA (D-11) ..................... 3 TC
+│  ├─ [EP]  Thôn gửi kiến nghị QA-AUTOTEST .................. 1  DIGO_W1_28  High  [App]
+│  ├─ [EP]  Xã thấy kiến nghị + hai nguồn dân/thôn ......... 1  DIGO_W1_29  High  [Web]
+│  └─ [EP]  Presence Zalo OA (không bắn tin thật) .......... 1  DIGO_W1_30  Medium [Both]
+│
+├─ UC-09  Sổ tay điện tử / quản lý dân cư (smoke, tránh PII) ..... 2 TC
+│  ├─ [EP]  Mở danh mục sổ tay / dân cư .................... 1  DIGO_W1_31  High  [Both]
+│  └─ [EP]  Sổ theo dõi đóng góp — mở list .................. 1  DIGO_W1_32  Medium [Both]
+│  (Cổng evidence PII: GATE-PII — không tính vào ma trận phủ)
+│
+├─ UC-10  Giao ban (smoke) ....................................... 3 TC
+│  ├─ [EP]  Xã gửi giấy mời điện tử ........................ 1  DIGO_W1_34  Medium [Web]
+│  ├─ [EP]  Thôn nhận lịch + presence tham gia họp ........ 1  DIGO_W1_35  Medium [App]
+│  └─ [EP]  Biên bản có kết luận (presence) ................. 1  DIGO_W1_36  Low    [Web]
+│
+├─ UC-11  Bảng điều hành + bản đồ ................................ 3 TC
+│  ├─ [EP]  Bảng điều hành — neo QA-AUTOTEST vừa tạo ....... 1  DIGO_W1_37  High  [Web]
+│  ├─ [EP]  Bản đồ — lớp ranh giới (marker: W1_17) .......... 1  DIGO_W1_38  High  [Web]
+│  └─ [EP]  App thôn — list có nhiệm vụ đã giao ............. 1  DIGO_W1_39  Medium [App]
+│
+├─ UC-12  Cleanup API sau dữ liệu test (D-03) .................... 2 TC
+│  ├─ [EP]  Xoá/thu hồi QA-AUTOTEST qua API ................ 1  DIGO_W1_40  High  [Both]
+│  └─ [EP]  Verify + cờ đã xoá/thu hồi + Lọc ............... 1  DIGO_W1_41  High  [Both]
+│
+├─ UC-13  AI nâng cao — presence Wave 1 .......................... 1 TC
+│  └─ [EP]  Presence trợ lý AI + TTS (ghi nhận) ............ 1  DIGO_W1_42  Low    [Both]
+│
+├─ UC-14  Quản trị & phiên làm việc (nhóm 7 — D-10) .............. 4 TC
+│  ├─ [ST]  Đăng xuất kết thúc phiên ....................... 1  DIGO_W1_43  High   [Both]
+│  ├─ [EP]  Nhật ký thao tác khớp W1_08 ..................... 1  DIGO_W1_44  High   [Web]
+│  ├─ [EP]  Presence màn phân quyền ........................ 1  DIGO_W1_45  Medium [Web]
+│  └─ [EG]  Sau đăng xuất không thao tác được bảo vệ ....... 1  DIGO_W1_46  Medium [Both]
+│
+└─ ⚠ CHỖ HỞ
+   ├─ Q1  Q-DIGO-02 server sẵn sàng chạy chưa → chặn thực thi, không chặn gen
+   ├─ Q2  Q-DIGO-04 account thôn_A/thôn_B → Blocked nếu thiếu 2 thôn (W1_08/20)
+   ├─ Q3  Q-DIGO-15 tên trạng thái → expected quan sát UI; ST ✗ ghi chặn/cho phép
+   ├─ Q4  Q-DIGO-14 cách ly 2 xã → ngoài Wave 1
+   ├─ Q5  API cleanup + W1_07B (thiếu nội dung) → Blocked đến khi Dev cung cấp
+   └─ BVA ⚠0 mọi field — doc base không có ngưỡng số (D-13 / D-09)
+
+MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
+  UC-01 Đăng nhập           1    ⚠0    –    –    3    –    –
+  UC-02 Thông báo           2    ⚠0    –    –    2    –    –
+  UC-03 Nhiệm vụ            2    ⚠0    –    3    1    –    –
+  UC-04 Hiện trường         4    ⚠0    –    –    2    –    –
+  UC-05 Báo cáo             4    ⚠0    –    –    1    –    –
+  UC-06 Offline             3    –     –    –    1    –    –
+  UC-07 Cảnh báo            3    –     –    –    –    –    –
+  UC-08 Ý kiến/Zalo         3    –     –    –    –    –    –
+  UC-09 Sổ tay/PII          2    –     –    –    –    –    –
+  UC-10 Giao ban            3    –     –    –    –    –    –
+  UC-11 Điều hành/bản đồ    3    –     –    –    –    –    –
+  UC-12 Cleanup API         2    –     –    –    –    –    –
+  UC-13 AI presence         1    –     –    –    –    –    –
+  UC-14 Quản trị/phiên      2    –     –    1    1    –    –
+
+Charter ET:
+  ET-01 · E2E giao nhiệm vụ Web→App→Web (có ảnh lên xã) · 45–60 phút
+  ET-02 · Offline soạn báo cáo rồi bật mạng · 30 phút [App]
+  ET-03 · Phản ánh hiện trường + kiểm định vị trên bản đồ xã · 30 phút
+```
+
+## Ngoài Wave 1 (gen sau khi có thêm doc/UI)
+
+- Cấu hình hệ thống chi tiết · SMS thật · VNeID · IOC · truyền thanh phát tin
+- Ma trận 5 chức danh thôn · cách ly 2 xã · W1_50–56 (Jordan nice-to-have)
+- Toàn bộ BVA khi có ngưỡng spec
+
+## Duyệt phạm vi
+
+QA 2026-08-22: «gen dần» + Jordan review → **sửa tất cả #1–#36** (Phase 6).
