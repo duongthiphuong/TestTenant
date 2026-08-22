@@ -257,7 +257,7 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 curl -sk -o /dev/null -m 15 -w "%{http_code}\n" https://digital-gov.ddns.net/
 ```
 
-**Wave 1 (2026-08-22):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx` (**61 TC** Web+App, Jordan review + UI probe UC-15) ·
+**Wave 1 (2026-08-22):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx` (**70 TC** Web+App) ·
 charter/questions cùng thư mục. **Chạy** Blocked đến Q-DIGO-02; thiếu vai trò → Blocked Q-DIGO-04.
 
 Chưa có automation. Bổ sung doc/UI sau → cập nhật gia tăng (`K-06`), không regenerate toàn bộ.
@@ -269,8 +269,11 @@ Chưa có automation. Bổ sung doc/UI sau → cập nhật gia tăng (`K-06`), 
 - **Con số tờ trình:** chỉ báo số đo, **không** chấm đạt/không đạt (`D-13`).
 - **Sản phẩm bên mình xây**, hướng nhân bản nhiều xã (`D-08`). Hệ thật lệch doc → hệ thật là căn cứ.
 - **Gen Web + App**, case chung `[Both]`, tránh duplicate (`D-04`).
-- **Offline** (`D-12`): thao tác được khi mất sóng, chưa báo thành công; có mạng thì tự đồng bộ —
-  không trùng, không mất, không bắt nhập lại.
+- **Offline** (`D-12`): thao tác được khi mất sóng, chưa báo thành công; có mạng thì **tự đồng bộ**
+  (không bấm Gửi lại) — không trùng, không mất (`W1_65`). Timestamp nhận = lúc gửi thật; timestamp
+  gửi = lúc đồng bộ (`D-18` · `W1_68`–`69`).
+- **Upload App** (`D-14`): chặn sai định dạng + file **>15MB** (`W1_61`–`62`).
+- **Push App** (`D-16`): background/tắt → notification → màn chi tiết (`W1_60`).
 - **Dữ liệu thật** (`D-03`): cấm security / tải nặng / PII; cleanup **bằng API** sau case.
 - **Lịch:** join ~24/8 · demo khách ~25–26/8 (`D-07`).
 - **Không mượn MTTQ** đến khi chốt Q-DIGO-05.

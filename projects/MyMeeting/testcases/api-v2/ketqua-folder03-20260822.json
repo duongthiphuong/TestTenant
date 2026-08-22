@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "id": "MM_API_131",
+      "name": "Cập nhật branding mã màu sai định dạng",
+      "status": "PASS",
+      "evidence": "PUT primary_color=\"khong-phai-mau\" → 200, CT=application/json; charset=utf-8, 286b | ⚠ hệ CHẤP NHẬN mã màu sai | khôi phục PUT → 200, GET sau khôi phục primary_color=undefined",
+      "bodySnippet": "PUT primary_color=\"khong-phai-mau\" → 200, CT=application/json; charset=utf-8, 286b | ⚠ hệ CHẤP NHẬN mã màu sai | khôi phục PUT → 200, GET sau khôi phục primary_color=undefined"
+    },
+    {
+      "id": "MM_API_132",
+      "name": "R1 · CÓ quyền Settings.Manage cập nhật cấu hình",
+      "status": "PASS",
+      "evidence": "permissions → 200, có Settings.Manage=true | PUT → 200, PUT body thu_ky=\"QA-AUTOTEST Thư ký\", GET thu_ky_ho_ten=\"QA-AUTOTEST Thư ký\" | khôi phục → 200, verify thu_ky=\"\""
+    },
+    {
+      "id": "MM_API_171",
+      "name": "Self-test bộ đo (E-01a)",
+      "status": "PASS",
+      "evidence": "exit=0 · ✓ measurement-integrity selftest: 29 đạt, 0 hỏng"
+    },
+    {
+      "id": "MM_API_172",
+      "name": "Báo cáo có dấu vân tay môi trường",
+      "status": "PASS",
+      "evidence": "BATCH-REPORT-FOLDER03-20260822-095931.md: URL=true thời điểm=true alias=true commit=false modelASR_đủ=false (3/5) | ⚠ thiếu phiên bản model ASR (Q-MYM-19) — ghi nhận, không kết luận bug | ⚠ thiếu commit/phiên bản hệ thống rõ ràng"
+    }
+  ],
+  "baseUrl": "https://mymeeting.vn",
+  "authUrl": "https://mymeeting.vn:8443",
+  "stamp": "20260822-100709"
+}

@@ -1,15 +1,15 @@
 # Blueprint — DiGo Wave 1 (luồng cốt lõi Web + App)
 
 FEATURE: DiGo / Thôn bản số — Wave 1  
-prefix `DIGO_W1` · **61 TC** + **3 charter ET**  
-Ngày: 2026-08-22 · cập nhật: 2026-08-22 Jordan «tất cả» + UI probe → **UC-15** (+10 TC)  
+prefix `DIGO_W1` · **70 TC** + **3 charter ET**  
+Ngày: 2026-08-22 · cập nhật: Jordan «tất cả» + UI probe UC-15 + QA bổ sung UC-16–18  
 Spec base: `README.md` §3–4 · `docs/Tóm_tắt_chức_năng.md` · `decisions.md` D-03…D-13  
 **Đợt:** gen dần (`D-05`) — bổ sung sau khi QA gửi thêm doc (`K-06`)
 
 Quy ước nền tảng (`D-04`): `[Both]` chung · `[Web]` / `[App]` riêng · không nhân đôi step.
 
 ```
-FEATURE: DiGo Wave 1               prefix DIGO_W1          61 TC + 3 charter
+FEATURE: DiGo Wave 1               prefix DIGO_W1          70 TC + 3 charter
 │
 ├─ UC-01  Đăng nhập / vào hệ ..................................... 4 TC
 │  ├─ [EP]  Đăng nhập hợp lệ ............................... 1  DIGO_W1_01  High  [Both]
@@ -103,6 +103,23 @@ FEATURE: DiGo Wave 1               prefix DIGO_W1          61 TC + 3 charter
 │  ├─ [EP]  Dò Gửi thông báo / Cảnh báo khẩn trên build .... 1  DIGO_W1_58  High   [Web]
 │  └─ [EP]  Toggle locale VI — menu vẫn đọc được ........... 1  DIGO_W1_59  Low    [Both]
 │
+├─ UC-16  App push & phiên làm việc (QA 2026-08-22) .............. 3 TC
+│  ├─ [EP]  Push background → deep link chi tiết .......... 1  DIGO_W1_60  High   [App]
+│  ├─ [ST]  Idle 15–30p → Login ........................... 1  DIGO_W1_63  Medium [Both]
+│  └─ [EP]  Cùng account 2 máy — quan sát máy cũ ........ 1  DIGO_W1_64  High   [App]
+│
+├─ UC-17  Upload file (D-14) ...................................... 2 TC
+│  ├─ [EG]  Sai định dạng .................................. 1  DIGO_W1_61  High   [App]
+│  └─ [BVA]  File >15MB .................................... 1  DIGO_W1_62  High   [App]
+│
+├─ UC-18  Lọc danh sách Web ....................................... 1 TC
+│  └─ [EP]  Trạng thái + thời gian ......................... 1  DIGO_W1_66  High   [Web]
+│
+│  (UC-06 bổ sung offline nâng cao — cùng nhóm D-12/D-18)
+│  ├─ [EG]  Mất mạng giữa lúc gửi — tự sync, không trùng .. 1  DIGO_W1_65  High   [App]
+│  ├─ [EP]  Timestamp nhận offline (T1 ≠ T2) ............... 1  DIGO_W1_68  High   [App]
+│  └─ [EP]  Timestamp gửi offline (T1 sync, ≠ T0 soạn) .... 1  DIGO_W1_69  High   [App]
+│
 └─ ⚠ CHỖ HỞ
    ├─ Q1  Q-DIGO-02 server sẵn sàng chạy chưa → chặn thực thi, không chặn gen
    ├─ Q2  Q-DIGO-04 account thôn_A/thôn_B → Blocked nếu thiếu 2 thôn (W1_08/20)
@@ -117,7 +134,7 @@ MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
   UC-03 Nhiệm vụ            2    ⚠0    –    3    1    –    –
   UC-04 Hiện trường         4    ⚠0    –    –    2    –    –
   UC-05 Báo cáo             4    ⚠0    –    –    1    –    –
-  UC-06 Offline             3    –     –    –    1    –    –
+  UC-06 Offline             5    –     –    –    2    –    –
   UC-07 Cảnh báo            3    –     –    –    –    –    –
   UC-08 Ý kiến/Zalo         3    –     –    –    –    –    –
   UC-09 Sổ tay/PII          2    –     –    –    –    –    –
@@ -127,6 +144,9 @@ MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
   UC-13 AI presence         1    –     –    –    –    –    –
   UC-14 Quản trị/phiên      2    –     –    1    1    –    –
   UC-15 UI probe bổ sung   10    –     –    –    –    –    –
+  UC-16 Push/phiên           2    –     –    1    –    –    –
+  UC-17 Upload               –    1     –    –    1    –    –
+  UC-18 Lọc list             1    –     –    –    –    –    –
 
 Charter ET:
   ET-01 · E2E giao nhiệm vụ Web→App→Web (có ảnh lên xã) · 45–60 phút
@@ -143,4 +163,5 @@ Charter ET:
 ## Duyệt phạm vi
 
 QA 2026-08-22: «gen dần» + Jordan review → **sửa tất cả #1–#36** (Phase 6).  
-QA 2026-08-22: UI probe → **gen tất cả W1_50–59** (UC-15).
+QA 2026-08-22: UI probe → **gen tất cả W1_50–59** (UC-15).  
+QA 2026-08-22: Phuong bổ sung push/upload/phiên/offline/lọc → **W1_60–69** (UC-16–18 + UC-06).

@@ -113,6 +113,47 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Hệ quả TC:** case offline assert đồng bộ tự động + không trùng/mất + UX “chưa thành công” khi
   offline; thiếu thiết bị/môi trường giả lập mất sóng → `BLOCKED` (không Failed).
 
+### D-14 · Upload file: giới hạn 15MB và chặn sai định dạng (đóng yêu cầu QA 2026-08-22)
+- **Chốt:** 2026-08-22 · QA (Phuong)
+- **Kết luận:**
+  - File **>15MB** phải bị chặn (validation UI hoặc server).
+  - File **sai định dạng** (đuôi/MIME không được phép) phải bị chặn, không lên hệ.
+- **Hệ quả TC:** dùng file thăm dò từ `shared/upload-fixtures/` (invalid + file >15MB sinh tại chỗ);
+  whitelist đuôi chi tiết chưa có doc → expected ghi **quan sát** chặn/nhận, không bịa chuỗi lỗi.
+- **Chưa chốt:** danh sách đuôi cho phép đầy đủ → `Q-DIGO-16` nếu cần assert cụ thể.
+
+### D-15 · Phiên idle 15–30 phút → về màn Login (đóng yêu cầu QA 2026-08-22)
+- **Chốt:** 2026-08-22 · QA (Phuong)
+- **Kết luận:** không thao tác **15–30 phút** (tester ghi đúng số phút đã dùng vào nhật ký) rồi thao
+  tác tiếp → hệ **đưa về màn Login** (hoặc yêu cầu đăng nhập lại).
+- **Hệ quả TC:** không tự chọn ngưỡng khác 15–30p trong một lượt; nếu hệ dùng ngưỡng khác → báo số
+  đo quan sát (D-13), không chấm đạt SLA.
+
+### D-16 · Push notification App — deep link màn chi tiết (đóng yêu cầu QA 2026-08-22)
+- **Chốt:** 2026-08-22 · QA (Phuong)
+- **Kết luận:** App **tắt hoặc background** vẫn **nhận push**; bấm notification → mở **đúng màn
+  chi tiết** bản ghi (thông báo/nhiệm vụ/…), không chỉ mở splash/home.
+- **Hệ quả TC:** chỉ `[App]`; cần 2 thiết bị hoặc Web gửi + App nhận; không phát cảnh báo thật ngoài
+  cổng W1_25.
+
+### D-17 · Đăng nhập cùng account trên 2 máy — quan sát máy cũ (đóng yêu cầu QA 2026-08-22)
+- **Chốt:** 2026-08-22 · QA (Phuong)
+- **Kết luận:** cần case kiểm khi login cùng account trên máy thứ hai — **ghi nhận hành vi máy cũ**
+  (còn phiên / bị đăng xuất / thông báo trùng phiên…).
+- **Hệ quả TC:** cần **2 thiết bị App** (hoặc 1 App + 1 Web nếu cùng account); thiếu thiết bị →
+  `BLOCKED`. Expected: mô tả hành vi quan sát + so khớp khi PO chốt chính sách phiên (treo
+  `Q-DIGO-17` nếu chưa có quy định).
+
+### D-18 · Timestamp offline — nhận vs gửi (đóng yêu cầu QA 2026-08-22)
+- **Chốt:** 2026-08-22 · QA (Phuong)
+- **Kết luận:**
+  - **Nhận khi offline:** máy offline lúc T0; bản ghi phát sinh lúc T1; máy online lúc T2 → UI hiển
+    thị thời gian **T1** (thời điểm gửi/phát sinh thật), không phải T2.
+  - **Gửi khi offline:** soạn/gửi lúc T0 offline; đồng bộ thành công lúc T1 → timestamp trên hệ =
+    **T1** (lúc đồng bộ), **không** ghi T0 (lúc soạn offline).
+- **Hệ quả TC:** đồng hồ thiết bị + server phải ghi vào nhật ký; chỉ assert quan hệ thời gian, không
+  chấm SLA (D-13).
+
 ### D-13 · Con số tờ trình: chỉ báo số đo, không chấm đạt (đóng Q-DIGO-13)
 - **Chốt:** 2026-08-22 · QA (Phuong) — khớp `K-01`
 - **Kết luận:** các con số trong báo cáo ("dưới 05 phút", "trên 90%"…) **không** dùng làm tiêu chí

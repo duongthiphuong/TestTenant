@@ -1,0 +1,65 @@
+{
+  "id": "MM_API_09",
+  "caseName": "R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8) [api-friendly]",
+  "nhom": "UC-01 Xác thực và phạm vi truy cập › [DT] Bảng quyết định — cổng × quyền (đối chứng E-01)",
+  "uuTien": "High",
+  "mucDich": "UC-01 Xác thực và phạm vi truy cập. Bảng quyết định — kiểm một tổ hợp điều kiện cụ thể, tổ hợp khác có thể ra kết quả khác.",
+  "moiTruong": {
+    "capDo": "staging (decisions.md D-09)",
+    "url": [
+      "https://mymeeting.vn",
+      "https://mymeeting.vn:8443"
+    ],
+    "taiKhoan": "user_QC (alias)",
+    "phienBanHeThong": null,
+    "phienBanModelASR": null,
+    "ghiChu": "Hai trường null là lỗ hổng truy vết đã biết — hệ không lộ endpoint version (E-02, Q-MYM-41)"
+  },
+  "batDau": "2026-08-22T09:47:51.116Z",
+  "xong": "2026-08-22T09:48:16.794Z",
+  "status": "FAIL",
+  "kiemTraHong": [
+    "MM_API_09 · R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8) → Phản hồi lỗi 4xx phải có thân giải thích"
+  ],
+  "dieuKienTienQuyet": "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (API-MAP.md §8)",
+  "cacBuoc": "1. Gửi GET https://mymeeting.vn/api/v2/khong-ton-tai-abc kèm token hợp lệ",
+  "testData": "GET https://mymeeting.vn/api/v2/khong-ton-tai-abc\nAuthorization: Bearer <token user_QC>",
+  "ketQuaMongDoi": "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8\n    - Kết quả khác hai trường hợp trên → cấu hình cổng đã đổi, mọi kết luận cũ phải xem lại (E-04)",
+  "loiGoi": [
+    {
+      "ten": "MM_API_09 · R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8)",
+      "method": "GET",
+      "url": "https://mymeeting.vn/api/v2/khong-ton-tai-abc",
+      "ma": 401,
+      "contentType": null,
+      "bytes": 0,
+      "ms": 33,
+      "than": "",
+      "kiemTra": [
+        {
+          "ten": "Không phải 5xx",
+          "ketQua": "PASS"
+        },
+        {
+          "ten": "Không trả HTML của SPA thay cho phản hồi API (E-01)",
+          "ketQua": "PASS"
+        },
+        {
+          "ten": "Phản hồi lỗi 4xx phải có thân giải thích",
+          "ketQua": "FAIL",
+          "loi": "số byte thân phản hồi: expected +0 to be above +0"
+        },
+        {
+          "ten": "Không lộ stack trace hay đường dẫn máy chủ",
+          "ketQua": "PASS"
+        }
+      ]
+    }
+  ],
+  "phanTich": {
+    "nhanE05": "Testcase Issue",
+    "ketLuan": "TC ghi nhận hiện trạng cũ (200 + HTML). Hiện trạng đã đổi sang 401 — cần cập nhật kỳ vọng, không phải lỗi sản phẩm.",
+    "doiChung": "So mốc 19/08: cổng 443 khi đó nuốt lỗi thành 200 + HTML. Nay trả 401 thật.",
+    "hoiO": "Q-MYM-37"
+  }
+}

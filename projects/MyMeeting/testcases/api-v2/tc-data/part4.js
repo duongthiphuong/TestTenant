@@ -161,8 +161,8 @@ module.exports = [
   caseName: "Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt [api-friendly]",
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
-  steps: "1. Gửi POST {{baseUrl}}/api/v2/templates với name=\"QA-AUTOTEST Mẫu 1\", description=\"Mẫu do QA tạo\", system_prompt=\"Tóm tắt theo ba mục\"\n2. Ghi lại template_id\n3. Gửi GET {{baseUrl}}/api/v2/templates/{template_id}",
-  expectedResult: "1. Mã 200, trả về template_id\n3. Chi tiết mẫu có đủ name, description, system_prompt, is_default, created_at, updated_at\n    - is_default là false (mẫu mới không tự thành mặc định)\n\n★ Sau case: xoá mẫu vừa tạo (D-01)",
+  steps: "1. Gửi POST {{baseUrl}}/api/v2/templates với name=\"QA-AUTOTEST Mẫu {{timestamp}}\" (Unix ms — tránh trùng tên mẫu đã xoá mềm), description=\"Mẫu do QA tạo\", system_prompt=\"Tóm tắt theo ba mục\"\n2. Ghi lại template_id\n3. Gửi GET {{baseUrl}}/api/v2/templates/{template_id}",
+  expectedResult: "1. Mã 200, trả về template_id\n    - ⚠ Tên cố định \"QA-AUTOTEST Mẫu 1\" sau khi DELETE trước đó → **500** (BUG-MYM-003, recheck 22/08). Case này dùng tên unique\n3. Chi tiết mẫu có đủ name, description, system_prompt, is_default, created_at, updated_at\n    - is_default là false (mẫu mới không tự thành mặc định)\n\n★ Sau case: xoá mẫu vừa tạo (D-01)",
 },
 
 {

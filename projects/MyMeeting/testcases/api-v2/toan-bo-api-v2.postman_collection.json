@@ -2,7 +2,7 @@
  "info": {
   "name": "MyMeeting /api/v2 — TOÀN BỘ 175 test case",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-  "description": "# Toàn bộ 175 test case của bộ /api/v2\n\nSinh tự động bằng `node chay.js toanbo`. Mỗi request = một `MM_API_xx`; mô tả của request\nchứa đủ mục đích, tiên quyết, các bước, Test Data và kết quả mong đợi.\n\n## Bốn thư mục, bốn cách dùng\n\n| Thư mục | Số case | Làm gì |\n|---|---|---|\n| `01` Chạy tự động được | 137 | chọn thư mục → **Run** |\n| `02` Phải tự chọn tệp | 6 | mở từng request → Body → Select Files → Send |\n| `03` Cần dữ liệu trạng thái cụ thể | 4 | chuẩn bị dữ liệu, điền biến, rồi Send |\n| `04` ⛔ Cần người quyết định | 23 | **đọc mô tả trước**, chưa được phép thì đừng Send |\n\n## Trước khi chạy: điền `accessToken`\n\nCollection này đã mang sẵn `baseUrl`, `authUrl` và 7 biến khác — **không cần import thêm**\nfile environment nào. Chỉ cần: tab **Variables** của collection → dòng `accessToken` →\nđiền vào cột **Current value** (cột này nằm trên máy chị, không đi theo file export).\n\nLấy token: đăng nhập https://mymeeting.vn bằng tài khoản QA → F12 → Application →\nLocal Storage → khoá `oidc.user:...` → copy trường `access_token`. Token sống 24 giờ.\n\n## Dọn dẹp\n\nThư mục `01` có bước chụp ảnh cấu hình đầu lượt và khôi phục cuối lượt. Nếu chị chạy tay\ncác case ghi/xoá ở thư mục khác thì **tự dọn** — mọi dữ liệu tạo ra phải mang tiền tố\n`QA-AUTOTEST` và phải xoá xong đọc lại xác nhận (D-01, D-02).\n\n> ⚠ Đã biết: xoá một mẫu biên bản rồi thì **không tạo lại được mẫu cùng tên** — server trả 500.\n> Đặt tên có hậu tố thời gian để tránh."
+  "description": "# Toàn bộ 175 test case của bộ /api/v2\n\nSinh tự động bằng `node chay.js toanbo`. Mỗi request = một `MM_API_xx`; mô tả của request\nchứa đủ mục đích, tiên quyết, các bước, Test Data và kết quả mong đợi.\n\n## Bốn thư mục, bốn cách dùng\n\n| Thư mục | Số case | Làm gì |\n|---|---|---|\n| `01` Chạy tự động được | 136 | chọn thư mục → **Run** |\n| `02` Phải tự chọn tệp | 6 | mở từng request → Body → Select Files → Send |\n| `03` Cần dữ liệu trạng thái cụ thể | 4 | chuẩn bị dữ liệu, điền biến, rồi Send |\n| `04` ⛔ Cần người quyết định | 24 | **đọc mô tả trước**, chưa được phép thì đừng Send |\n\n## Trước khi chạy: điền `accessToken`\n\nCollection này đã mang sẵn `baseUrl`, `authUrl` và 7 biến khác — **không cần import thêm**\nfile environment nào. Chỉ cần: tab **Variables** của collection → dòng `accessToken` →\nđiền vào cột **Current value** (cột này nằm trên máy chị, không đi theo file export).\n\nLấy token: đăng nhập https://mymeeting.vn bằng tài khoản QA → F12 → Application →\nLocal Storage → khoá `oidc.user:...` → copy trường `access_token`. Token sống 24 giờ.\n\n## Dọn dẹp\n\nThư mục `01` có bước chụp ảnh cấu hình đầu lượt và khôi phục cuối lượt. Nếu chị chạy tay\ncác case ghi/xoá ở thư mục khác thì **tự dọn** — mọi dữ liệu tạo ra phải mang tiền tố\n`QA-AUTOTEST` và phải xoá xong đọc lại xác nhận (D-01, D-02).\n\n> ⚠ Đã biết: xoá một mẫu biên bản rồi thì **không tạo lại được mẫu cùng tên** — server trả 500.\n> Đặt tên có hậu tố thời gian để tránh."
  },
  "auth": {
   "type": "bearer",
@@ -97,7 +97,7 @@
  "item": [
   {
    "name": "01 · Chạy tự động được — bấm Run cả thư mục",
-   "description": "**137 case.** Đã bắn thử bằng Newman, kết quả trong reports/api/.",
+   "description": "**136 case.** Đã bắn thử bằng Newman, kết quả trong reports/api/.",
    "item": [
     {
      "name": "00 · Chuẩn bị — lấy id thật và chụp ảnh cấu hình",
@@ -994,7 +994,7 @@
          }
         ],
         "url": "{{baseUrl}}/api/v2/khong-ton-tai-abc",
-        "description": "## MM_API_09 · R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8)\n**Mục đích:** UC-01 Xác thực và phạm vi truy cập. Bảng quyết định — kiểm một tổ hợp điều kiện cụ thể, tổ hợp khác có thể ra kết quả khác.\n**Độ ưu tiên:** High · **Nhóm:** UC-01 Xác thực và phạm vi truy cập › [DT] Bảng quyết định — cổng × quyền (đối chứng E-01)\n### Điều kiện tiên quyết\n```\n- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (API-MAP.md §8)\n```\n### Các bước thực hiện\n```\n1. Gửi GET https://mymeeting.vn/api/v2/khong-ton-tai-abc kèm token hợp lệ\n```\n### Test Data\n```\nGET https://mymeeting.vn/api/v2/khong-ton-tai-abc\nAuthorization: Bearer <token user_QC>\n```\n### Kết quả mong đợi\n```\n1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8\n    - Kết quả khác hai trường hợp trên → cấu hình cổng đã đổi, mọi kết luận cũ phải xem lại (E-04)\n```"
+        "description": "## MM_API_09 · R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8)\n**Mục đích:** UC-01 Xác thực và phạm vi truy cập. Bảng quyết định — kiểm một tổ hợp điều kiện cụ thể, tổ hợp khác có thể ra kết quả khác.\n**Độ ưu tiên:** High · **Nhóm:** UC-01 Xác thực và phạm vi truy cập › [DT] Bảng quyết định — cổng × quyền (đối chứng E-01)\n### Điều kiện tiên quyết\n```\n- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (API-MAP.md §8)\n```\n### Các bước thực hiện\n```\n1. Gửi GET https://mymeeting.vn/api/v2/khong-ton-tai-abc kèm token hợp lệ\n```\n### Test Data\n```\nGET https://mymeeting.vn/api/v2/khong-ton-tai-abc\nAuthorization: Bearer <token user_QC>\n```\n### Kết quả mong đợi\n```\n1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8\n    - Mã 401 hoặc 403 (kể cả thân rỗng) → cấu hình cổng đã đổi so mốc 19/08 (recheck 22/08: **401**). Bug #8 không còn 200+HTML; ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Kết quả khác các nhánh trên → ghi rõ và xem lại mọi kết luận cũ (E-04)\n```"
        }
       },
       {
@@ -1054,7 +1054,7 @@
          }
         ],
         "url": "{{baseUrl}}/api/v2/finetune/settings",
-        "description": "## MM_API_10 · R5 · Cổng 443 + thiếu quyền (finetune/settings): hiện nuốt 403 thành 200 kèm HTML (ứng viên bug #8)\n**Mục đích:** UC-01 Xác thực và phạm vi truy cập. Bảng quyết định — kiểm một tổ hợp điều kiện cụ thể, tổ hợp khác có thể ra kết quả khác.\n**Độ ưu tiên:** High · **Nhóm:** UC-01 Xác thực và phạm vi truy cập › [DT] Bảng quyết định — cổng × quyền (đối chứng E-01)\n### Điều kiện tiên quyết\n```\n- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19 (API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML\n```\n### Các bước thực hiện\n```\n1. Gửi GET https://mymeeting.vn/api/v2/finetune/settings kèm token user_QC\n```\n### Test Data\n```\nGET https://mymeeting.vn/api/v2/finetune/settings\nAuthorization: Bearer <token user_QC>\n```\n### Kết quả mong đợi\n```\n1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK\n    - Mã 403 và Content-Type JSON → proxy đã được sửa; cập nhật API-MAP.md §8, BUG-LIST mục 8 và Q-MYM-30\n    - Đối chiếu trực tiếp với MM_API_07 (cùng đường dẫn, cổng 8443): chênh lệch giữa hai TC này CHÍNH LÀ giá trị đo được của ứng viên bug #8\n```"
+        "description": "## MM_API_10 · R5 · Cổng 443 + thiếu quyền (finetune/settings): hiện nuốt 403 thành 200 kèm HTML (ứng viên bug #8)\n**Mục đích:** UC-01 Xác thực và phạm vi truy cập. Bảng quyết định — kiểm một tổ hợp điều kiện cụ thể, tổ hợp khác có thể ra kết quả khác.\n**Độ ưu tiên:** High · **Nhóm:** UC-01 Xác thực và phạm vi truy cập › [DT] Bảng quyết định — cổng × quyền (đối chứng E-01)\n### Điều kiện tiên quyết\n```\n- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19 (API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML\n```\n### Các bước thực hiện\n```\n1. Gửi GET https://mymeeting.vn/api/v2/finetune/settings kèm token user_QC\n```\n### Test Data\n```\nGET https://mymeeting.vn/api/v2/finetune/settings\nAuthorization: Bearer <token user_QC>\n```\n### Kết quả mong đợi\n```\n1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK\n    - Mã 403 (kể cả thân rỗng) → proxy cổng 443 **không còn nuốt 403 thành 200+HTML** (recheck 22/08). Cập nhật BUG-LIST #8 · API-MAP.md §8. Ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Mã 403 và Content-Type JSON đầy đủ → hành vi lý tưởng\n    - Đối chiếu với MM_API_07 (cùng đường dẫn, cổng 8443): hai cổng cùng mã 403 là kỳ vọng sau khi sửa bug #8\n```"
        }
       },
       {
@@ -3429,7 +3429,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\hoptiendo_20260730_conv.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\hoptiendo_20260730_conv.mp3",
            "description": "Tệp mẫu: hoptiendo_20260730_conv.mp3"
           },
           {
@@ -3505,7 +3505,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\mau-60s.wav",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\mau-60s.wav",
            "description": "Tệp mẫu: sinh-ra/mau-60s.wav"
           },
           {
@@ -3581,7 +3581,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\empty.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\empty.mp3",
            "description": "Tệp mẫu: sinh-ra/empty.mp3"
           },
           {
@@ -3657,7 +3657,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\fake.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\fake.mp3",
            "description": "Tệp mẫu: sinh-ra/fake.mp3"
           },
           {
@@ -3733,7 +3733,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\evil.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\evil.mp3",
            "description": "Tệp mẫu: sinh-ra/evil.mp3"
           },
           {
@@ -3809,7 +3809,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -3885,7 +3885,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\hoptiendo_20260730_conv.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\hoptiendo_20260730_conv.mp3",
            "description": "Tệp mẫu: hoptiendo_20260730_conv.mp3"
           },
           {
@@ -3961,7 +3961,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4042,7 +4042,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4124,7 +4124,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4205,7 +4205,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4287,7 +4287,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4368,7 +4368,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4449,7 +4449,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4530,7 +4530,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4611,7 +4611,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4692,7 +4692,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4773,7 +4773,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -4849,7 +4849,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\hoptiendo_20260730_conv.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\hoptiendo_20260730_conv.mp3",
            "description": "Tệp mẫu: hoptiendo_20260730_conv.mp3"
           },
           {
@@ -4925,7 +4925,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\Họp tiến độ 14072026.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\Họp tiến độ 14072026.mp3",
            "description": "Tệp mẫu: Họp tiến độ 14072026.mp3"
           },
           {
@@ -5001,7 +5001,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\ngan.mp3",
            "description": "Tệp mẫu: sinh-ra/ngan.mp3"
           },
           {
@@ -8771,79 +8771,6 @@
      "name": "UC-09 Mẫu biên bản",
      "item": [
       {
-       "name": "MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt",
-       "event": [
-        {
-         "listen": "test",
-         "script": {
-          "type": "text/javascript",
-          "exec": [
-           "// ★ Sàn bắt buộc — áp cho mọi request, không phụ thuộc câu hỏi đặc tả đang treo",
-           "const ct = pm.response.headers.get('Content-Type') || '';",
-           "const body = pm.response.text();",
-           "",
-           "pm.test('Không phải 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
-           "",
-           "// Đo đúng thứ E-01 lo: SPA nuốt lỗi rồi trả trang HTML kèm 200.",
-           "// Bản đầu assert 'phải là JSON' nên bắn oan endpoint tải audio/.docx — sửa 21/08.",
-           "pm.test('Không trả HTML của SPA thay cho phản hồi API (E-01)', function () {",
-           "    pm.expect(ct).to.not.include('text/html');",
-           "});",
-           "",
-           "// Phản hồi lỗi mà rỗng thì hệ đối tác biết mình bị từ chối nhưng không biết vì sao.",
-           "pm.test('Phản hồi lỗi 4xx phải có thân giải thích', function () {",
-           "    if (pm.response.code < 400) return;",
-           "    pm.expect(body.length, 'số byte thân phản hồi').to.be.above(0);",
-           "});",
-           "",
-           "pm.test('Không lộ stack trace hay đường dẫn máy chủ', function () {",
-           "    pm.expect(body).to.not.include('at System.');",
-           "    pm.expect(body).to.not.include('C:\\\\');",
-           "    pm.expect(body).to.not.match(/\\bStackTrace\\b/);",
-           "});",
-           "",
-           "// D-01: mọi id vừa tạo phải vào sổ để thư mục ZZ dọn được",
-           "if ([200,201].includes(pm.response.code) && ['POST','PUT'].includes(pm.request.method)) {",
-           "    try {",
-           "        const j = pm.response.json();",
-           "        const id = j.speaker_id || j.template_id || j.id;",
-           "        if (id) {",
-           "            const so = JSON.parse(pm.collectionVariables.get('__daTao') || '[]');",
-           "            so.push({ id: id, url: pm.request.url.toString() });",
-           "            pm.collectionVariables.set('__daTao', JSON.stringify(so));",
-           "        }",
-           "    } catch (e) { /* thân không phải JSON — bỏ qua, sàn ở trên đã chấm */ }",
-           "}"
-          ]
-         }
-        }
-       ],
-       "request": {
-        "method": "POST",
-        "header": [
-         {
-          "key": "Accept",
-          "value": "application/json"
-         },
-         {
-          "key": "Content-Type",
-          "value": "application/json"
-         }
-        ],
-        "body": {
-         "mode": "raw",
-         "raw": "{\n  \"name\": \"QA-AUTOTEST Mẫu 1\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}",
-         "options": {
-          "raw": {
-           "language": "json"
-          }
-         }
-        },
-        "url": "{{baseUrl}}/api/v2/templates",
-        "description": "## MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt\n**Mục đích:** UC-09 Mẫu biên bản. Chia miền tương đương — kiểm một giá trị đại diện cho cả lớp, để không phải thử mọi giá trị.\n**Độ ưu tiên:** High · **Nhóm:** UC-09 Mẫu biên bản › [EP] Lớp tương đương — tạo và đọc mẫu\n### Điều kiện tiên quyết\n```\n- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n```\n### Các bước thực hiện\n```\n1. Gửi POST {{baseUrl}}/api/v2/templates với name=\"QA-AUTOTEST Mẫu 1\", description=\"Mẫu do QA tạo\", system_prompt=\"Tóm tắt theo ba mục\"\n2. Ghi lại template_id\n3. Gửi GET {{baseUrl}}/api/v2/templates/{template_id}\n```\n### Test Data\n```\nPOST {{baseUrl}}/api/v2/templates\n{\n  \"name\": \"QA-AUTOTEST Mẫu 1\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}\n```\n### Kết quả mong đợi\n```\n1. Mã 200, trả về template_id\n3. Chi tiết mẫu có đủ name, description, system_prompt, is_default, created_at, updated_at\n    - is_default là false (mẫu mới không tự thành mặc định)\n\n★ Sau case: xoá mẫu vừa tạo (D-01)\n```"
-       }
-      },
-      {
        "name": "MM_API_135 · Tạo mẫu thứ hai trùng tên với mẫu đã có",
        "event": [
         {
@@ -12015,7 +11942,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\499mb.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\499mb.mp3",
            "description": "Tệp mẫu: sinh-ra/499mb.mp3"
           },
           {
@@ -12078,7 +12005,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\500mib.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\500mib.mp3",
            "description": "Tệp mẫu: sinh-ra/500mib.mp3"
           },
           {
@@ -12141,7 +12068,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\501mb.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\sinh-ra\\501mb.mp3",
            "description": "Tệp mẫu: sinh-ra/501mb.mp3"
           },
           {
@@ -12267,7 +12194,7 @@
           {
            "key": "file",
            "type": "file",
-           "src": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MyMeeting\\Audio_data_test\\Audios\\full.mp3",
+           "src": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\Audio_data_test\\Audios\\full.mp3",
            "description": "Tệp mẫu: full.mp3"
           },
           {
@@ -12287,7 +12214,7 @@
   },
   {
    "name": "04 · ⛔ Cần người quyết định trước khi chạy",
-   "description": "**23 case.** KHÔNG bấm Send cho tới khi mục \"Cần gì để mở khoá\" trong mô tả từng request được đáp ứng. Có case động vào dữ liệu sinh trắc và dữ liệu thật của tenant.",
+   "description": "**24 case.** KHÔNG bấm Send cho tới khi mục \"Cần gì để mở khoá\" trong mô tả từng request được đáp ứng. Có case động vào dữ liệu sinh trắc và dữ liệu thật của tenant.",
    "item": [
     {
      "name": "UC-01 Xác thực và phạm vi truy cập",
@@ -12834,6 +12761,66 @@
     {
      "name": "UC-09 Mẫu biên bản",
      "item": [
+      {
+       "name": "MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt",
+       "event": [
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "// ★ Sàn bắt buộc — áp cho mọi request, không phụ thuộc câu hỏi đặc tả đang treo",
+           "const ct = pm.response.headers.get('Content-Type') || '';",
+           "const body = pm.response.text();",
+           "",
+           "pm.test('Không phải 5xx', () => pm.expect(pm.response.code).to.be.below(500));",
+           "",
+           "// Đo đúng thứ E-01 lo: SPA nuốt lỗi rồi trả trang HTML kèm 200.",
+           "// Bản đầu assert 'phải là JSON' nên bắn oan endpoint tải audio/.docx — sửa 21/08.",
+           "pm.test('Không trả HTML của SPA thay cho phản hồi API (E-01)', function () {",
+           "    pm.expect(ct).to.not.include('text/html');",
+           "});",
+           "",
+           "// Phản hồi lỗi mà rỗng thì hệ đối tác biết mình bị từ chối nhưng không biết vì sao.",
+           "pm.test('Phản hồi lỗi 4xx phải có thân giải thích', function () {",
+           "    if (pm.response.code < 400) return;",
+           "    pm.expect(body.length, 'số byte thân phản hồi').to.be.above(0);",
+           "});",
+           "",
+           "pm.test('Không lộ stack trace hay đường dẫn máy chủ', function () {",
+           "    pm.expect(body).to.not.include('at System.');",
+           "    pm.expect(body).to.not.include('C:\\\\');",
+           "    pm.expect(body).to.not.match(/\\bStackTrace\\b/);",
+           "});"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "POST",
+        "header": [
+         {
+          "key": "Accept",
+          "value": "application/json"
+         },
+         {
+          "key": "Content-Type",
+          "value": "application/json"
+         }
+        ],
+        "body": {
+         "mode": "raw",
+         "raw": "{\n  \"name\": \"QA-AUTOTEST Mẫu {{timestamp}}\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}",
+         "options": {
+          "raw": {
+           "language": "json"
+          }
+         }
+        },
+        "url": "{{baseUrl}}/api/v2/templates",
+        "description": "## MM_API_134 · Tạo mẫu biên bản mới với đủ tên, mô tả và system_prompt\n**Mục đích:** UC-09 Mẫu biên bản. Chia miền tương đương — kiểm một giá trị đại diện cho cả lớp, để không phải thử mọi giá trị.\n**Độ ưu tiên:** High · **Nhóm:** UC-09 Mẫu biên bản › [EP] Lớp tương đương — tạo và đọc mẫu\n\n> ⚠ **Cần gì để chạy được:** cần biến chưa ai nạp: timestamp\n### Điều kiện tiên quyết\n```\n- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n```\n### Các bước thực hiện\n```\n1. Gửi POST {{baseUrl}}/api/v2/templates với name=\"QA-AUTOTEST Mẫu {{timestamp}}\" (Unix ms — tránh trùng tên mẫu đã xoá mềm), description=\"Mẫu do QA tạo\", system_prompt=\"Tóm tắt theo ba mục\"\n2. Ghi lại template_id\n3. Gửi GET {{baseUrl}}/api/v2/templates/{template_id}\n```\n### Test Data\n```\nPOST {{baseUrl}}/api/v2/templates\n{\n  \"name\": \"QA-AUTOTEST Mẫu {{timestamp}}\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}\n```\n### Kết quả mong đợi\n```\n1. Mã 200, trả về template_id\n    - ⚠ Tên cố định \"QA-AUTOTEST Mẫu 1\" sau khi DELETE trước đó → **500** (BUG-MYM-003, recheck 22/08). Case này dùng tên unique\n3. Chi tiết mẫu có đủ name, description, system_prompt, is_default, created_at, updated_at\n    - is_default là false (mẫu mới không tự thành mặc định)\n\n★ Sau case: xoá mẫu vừa tạo (D-01)\n```"
+       }
+      },
       {
        "name": "MM_API_142 · [1/2] · Xoá mẫu đang được một task sử dụng",
        "event": [

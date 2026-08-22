@@ -6,10 +6,11 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
 **Đã đóng 2026-08-22:** Q-DIGO-01→D-09 · 03→D-03 · 06→D-06 · 07→D-07 · 08→D-08 · 09→D-10 ·
-10→D-04 · 11→D-11 · 12→D-12 · 13→D-13. (Q-DIGO-04 cập nhật phase → D-05, **vẫn treo** phần account.)
+10→D-04 · 11→D-11 · 12→D-12 · 13→D-13 · upload/phiên/offline bổ sung → **D-14…D-18** (QA Phuong).
 
 **Đang treo:** Q-DIGO-02 (server) · Q-DIGO-04 (account/phân quyền) · Q-DIGO-05 (MTTQ) ·
-Q-DIGO-14 · Q-DIGO-15.
+Q-DIGO-14 · Q-DIGO-15 · Q-DIGO-16 (whitelist upload) · Q-DIGO-17 (phiên 2 máy) ·
+**offline/sync** → `offline-sync-chua-chot.md` (chờ confirm, tạm không dùng D-12 làm spec kỹ thuật).
 
 ---
 
@@ -57,3 +58,17 @@ Q-DIGO-14 · Q-DIGO-15.
 - **Vấn đề:** từ chối/thu hồi nhiệm vụ · cộng dồn khi trả sửa · danh mục vụ việc · ngưỡng nghiêm trọng…
 - **Ảnh hưởng:** không đoán (`K-01`). Gen case mức luồng + chỗ hở; khi có UI thì lấp expected.
 - **Cần ai trả lời:** BA / khi demo ~25–26/8 (`D-07`)
+
+---
+
+### Q-DIGO-16 · Whitelist đuôi file upload App — danh sách đầy đủ?
+- **Điền vào:** `decisions.md` D-14 — bổ sung danh sách đuôi cho phép
+- **Phát sinh:** QA chốt chặn sai định dạng + >15MB (`D-14`); W1_61 cần biết đuôi nào **được** để đối chiếu
+- **Cần ai trả lời:** Dev / BA
+
+---
+
+### Q-DIGO-17 · Đăng nhập cùng account trên 2 thiết bị — hành vi máy cũ mong muốn?
+- **Điền vào:** `decisions.md` D-17 — bổ sung chính sách (đăng xuất máy cũ / song song / cảnh báo)
+- **Phát sinh:** W1_64 — hiện chỉ ghi quan sát
+- **Cần ai trả lời:** PO / Dev bảo mật

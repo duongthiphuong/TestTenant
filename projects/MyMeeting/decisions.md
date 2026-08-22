@@ -137,3 +137,15 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
     phải liệt kê trong báo cáo để sau này dọn khi dev bổ sung endpoint.
 - **Không mở được bằng quyết định:** 7 case chéo tenant — thiếu **tài khoản tenant thứ hai**
   (Q-MYM-06), là thiếu dữ liệu chứ không phải thiếu phép.
+
+### D-11 · QA xác nhận log bug + cập nhật TC sau recheck 22/08
+- **Chốt:** 2026-08-22 · QA (Phuong — «tất cả»)
+- **Kết luận:**
+  1. Ghi **4 bug** vào `defects/BUG-LIST.md` từ recheck folder 01 (07, 08, 42, 134) + quan sát 131.
+  2. **Ứng viên bug #8** (cổng 443 nuốt 403/404 → 200+HTML): **không còn tái hiện** trên
+     finetune/settings và đường dẫn không tồn tại (recheck trả 401/403). Chuyển sang mục «đã sửa /
+     đóng» trong BUG-LIST; theo dõi hồi quy bằng MM_API_09/10.
+  3. Cập nhật kỳ vọng **MM_API_09, MM_API_10** trong `tc-data/part1.js` — thêm nhánh 401/403.
+  4. **MM_API_134** dùng tên `QA-AUTOTEST Mẫu {{timestamp}}` — tránh 500 do tên đã xoá mềm.
+- **Hệ quả:** chưa log ADO (`bug-routing.yml` vẫn `FILL_ME`, Q-MYM-20). Dev nhận việc qua BUG-LIST
+  cho tới khi có project ADO.

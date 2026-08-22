@@ -63,5 +63,10 @@ CAU-HOI-*.docx
 # Giu nguyen tren may, KHONG len git. Manifest day du (ten file, dung luong, bitrate,
 # thoi luong, file nao da chay prod) o projects/MyMeeting/Audio_data_test/README.md.
 projects/MyMeeting/Audio_data_test/Audios/
+# Audio tham do bien >100MB — sinh tai choi (K-02), khong len GitHub
+projects/MyMeeting/Audio_data_test/sinh-ra/499mb.mp3
+projects/MyMeeting/Audio_data_test/sinh-ra/500mb.mp3
+projects/MyMeeting/Audio_data_test/sinh-ra/500mib.mp3
+projects/MyMeeting/Audio_data_test/sinh-ra/501mb.mp3
 projects/MyMeeting/docs/MM_docs/**/Video quay man hinh meeting/
 projects/MyMeeting/docs/MM_docs/**/Video quay màn hình meeting/

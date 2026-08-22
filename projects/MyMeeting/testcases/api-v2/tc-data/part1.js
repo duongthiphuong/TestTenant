@@ -92,7 +92,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (API-MAP.md §8)",
   steps: "1. Gửi GET https://mymeeting.vn/api/v2/khong-ton-tai-abc kèm token hợp lệ",
-  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8\n    - Kết quả khác hai trường hợp trên → cấu hình cổng đã đổi, mọi kết luận cũ phải xem lại (E-04)",
+  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8\n    - Mã 401 hoặc 403 (kể cả thân rỗng) → cấu hình cổng đã đổi so mốc 19/08 (recheck 22/08: **401**). Bug #8 không còn 200+HTML; ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Kết quả khác các nhánh trên → ghi rõ và xem lại mọi kết luận cũ (E-04)",
 },
 
 {
@@ -102,7 +102,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19 (API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML",
   steps: "1. Gửi GET https://mymeeting.vn/api/v2/finetune/settings kèm token user_QC",
-  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK\n    - Mã 403 và Content-Type JSON → proxy đã được sửa; cập nhật API-MAP.md §8, BUG-LIST mục 8 và Q-MYM-30\n    - Đối chiếu trực tiếp với MM_API_07 (cùng đường dẫn, cổng 8443): chênh lệch giữa hai TC này CHÍNH LÀ giá trị đo được của ứng viên bug #8",
+  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK\n    - Mã 403 (kể cả thân rỗng) → proxy cổng 443 **không còn nuốt 403 thành 200+HTML** (recheck 22/08). Cập nhật BUG-LIST #8 · API-MAP.md §8. Ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Mã 403 và Content-Type JSON đầy đủ → hành vi lý tưởng\n    - Đối chiếu với MM_API_07 (cùng đường dẫn, cổng 8443): hai cổng cùng mã 403 là kỳ vọng sau khi sửa bug #8",
 },
 
 {

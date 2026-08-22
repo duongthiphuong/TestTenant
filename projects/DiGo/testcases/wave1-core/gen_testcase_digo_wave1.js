@@ -626,6 +626,96 @@ const TEST_CASES = [
     '1. Ghi trạng thái menu trước toggle\n2. Bấm VI / đổi locale nếu có\n3. Quan sát menu chính sau toggle\n4. Đổi lại locale ban đầu nếu cần',
     '3. Menu vẫn hiển thị, không trắng/lỗi; ghi nhận có đổi nhãn hay không. Không có toggle = Blocked phần locale + ghi chú (không Failed toàn bộ Wave 1).'
   ),
+  tc(
+    'UC-16 App push & phiên › [EP] Push deep link',
+    'DIGO_W1_60',
+    '[App] Tắt/background — nhận push → mở đúng màn chi tiết (D-16)',
+    'High',
+    PRE_CREATE +
+      '\n- App · thôn_A (hoặc vai nhận thông báo)\n- Thiết bị thật hoặc emulator có push (FCM/APNs)\n- Web/xã gửi thông báo hoặc nhiệm vụ QA-AUTOTEST tới thôn test\n- Không dùng cảnh báo khẩn thật ngoài cổng W1_25',
+    '1. Đăng nhập App, mở một màn bất kỳ\n2. Đưa App background hoặc tắt (không force-stop nếu OS cấm nhận push)\n3. Từ Web/xã tạo và gửi bản ghi QA-AUTOTEST tới thôn (ghi tiêu đề vào nhật ký)\n4. Chờ notification trên thiết bị\n5. Bấm notification',
+    '4. Có notification liên quan bản ghi (ghi tiêu đề/routing).\n5. App mở **đúng màn chi tiết** bản ghi vừa gửi (khớp tiêu đề/nội dung nhật ký), không dừng ở home/splash.\nKhông có push = Blocked (thiết bị/cấu hình), không Failed sản phẩm nếu chưa bật push trên build.'
+  ),
+  tc(
+    'UC-17 Upload file › [EG] Sai định dạng',
+    'DIGO_W1_61',
+    '[App] Upload file sai định dạng — hệ chặn, không lên server (D-14)',
+    'High',
+    PRE +
+      '\n- App · luồng có upload (phản ánh hiện trường W1_13 hoặc báo cáo có đính kèm)\n- File thăm dò: `shared/upload-fixtures/data/invalid/` (vd .exe) — **không** upload dữ liệu thật\n- Whitelist đuôi chi tiết: Q-DIGO-16 nếu chưa có doc',
+    '1. Mở form có upload\n2. Chọn file đuôi không hợp lệ (vd .exe từ bộ shared)\n3. Thử gửi/lưu\n4. Chép nguyên văn thông báo UI',
+    '3–4. Không upload thành công; file không xuất hiện trên list/phía xã. UI chặn rõ (toast/validation).\nNếu hệ nhận file cấm = Failed. Không có control upload = Blocked.'
+  ),
+  tc(
+    'UC-17 Upload file › [BVA] Vượt 15MB',
+    'DIGO_W1_62',
+    '[App] Upload file >15MB — hệ chặn (D-14)',
+    'High',
+    PRE +
+      '\n- App · cùng luồng upload W1_61\n- File thăm dò **>15MB** (vd ~16MB sinh tại chỗ hoặc boundary shared phù hợp) — không file hộ dân thật',
+    '1. Mở form upload\n2. Chọn file >15MB\n3. Thử gửi\n4. Ghi dung lượng file (byte) + thông báo UI',
+    '3–4. Không gửi thành công; không tạo bản ghi mới trên hệ. UI/server báo vượt giới hạn (chép nguyên văn).\nNếu >15MB vẫn lên = Failed.'
+  ),
+  tc(
+    'UC-16 App push & phiên › [ST] Idle timeout',
+    'DIGO_W1_63',
+    '[Both] Idle 15–30 phút không thao tác → thao tác tiếp đưa về Login (D-15)',
+    'Medium',
+    PRE +
+      '\n- Web hoặc App đã đăng nhập\n- Ghi vào nhật ký: số phút idle đã chọn (trong khoảng 15–30p)\n- Không chạy song song tab/app khác cùng account trên cùng máy (tránh nhiễu W1_64)',
+    '1. Đăng nhập, vào màn có thao tác được\n2. Không thao tác 15–30 phút (ghi số phút)\n3. Thực hiện một thao tác (mở menu, bấm nút, refresh)\n4. Quan sát màn hình',
+    '3–4. Hệ đưa về **màn Login** hoặc bắt đăng nhập lại trước khi thao tác được.\nNếu vẫn dùng bình thường sau idle = Failed. Ghi số phút idle thực tế vào báo cáo (D-13).'
+  ),
+  tc(
+    'UC-16 App push & phiên › [EP] Multi-device',
+    'DIGO_W1_64',
+    '[App] Login cùng account trên 2 máy — ghi nhận hành vi máy cũ (D-17)',
+    'High',
+    PRE +
+      '\n- **2 thiết bị App** (hoặc App + Web nếu cùng account được)\n- Cùng alias thôn_A\n- Chính sách phiên đa thiết bị chưa chốt → Q-DIGO-17',
+    '1. Máy A: đăng nhập, vào màn list bất kỳ\n2. Máy B: đăng nhập **cùng account**\n3. Quan sát máy A (refresh hoặc thao tác nhẹ)\n4. Ghi nhận: còn phiên / bị đăng xuất / toast cảnh báo / lỗi',
+    '3–4. Nhật ký mô tả **đủ** hành vi máy A sau bước 2.\nThiếu máy thứ hai = Blocked.\nChưa có quy định PO → ghi quan sát, không tự kết luận Pass/Fail chính sách bảo mật.'
+  ),
+  tc(
+    'UC-06 Offline đồng bộ › [EG] Mất mạng giữa lúc gửi',
+    'DIGO_W1_65',
+    '[App] Đang gửi → mất mạng → có mạng: tự gửi, không trùng/rác (D-12)',
+    'High',
+    PRE_CREATE +
+      '\n- App · online lúc bắt đầu\n- Soạn QA-AUTOTEST (phản ánh/báo cáo/kiến nghị)',
+    '1. Điền form QA-AUTOTEST đủ field\n2. Bấm Gửi\n3. **Ngay khi** đang xử lý (spinner/upload), tắt mạng\n4. Chờ 1–2 phút\n5. Bật mạng — **KHÔNG** bấm Gửi lại\n6. Đếm bản ghi QA-AUTOTEST trên list (và phía xã nếu có)',
+    '5–6. Bản ghi lên hệ **tự động** sau có mạng, tester **không** bấm Gửi lại (D-12).\nĐúng **1** bản ghi cho một lần thao tác — không trùng, không bản rác/pending vô hạn.\nNếu phải bấm Gửi lại = Failed. Nếu >1 bản ghi cùng nội dung = Failed.'
+  ),
+  tc(
+    'UC-18 Lọc danh sách › [EP] Trạng thái + thời gian',
+    'DIGO_W1_66',
+    '[Web] Lọc trạng thái + khoảng thời gian — kết quả khớp tiêu chí',
+    'High',
+    PRE +
+      '\n- Web · màn list có filter (nhiệm vụ / phản ánh / sự cố — chọn màn có đủ 2 filter)\n- Có sẵn ≥2 bản ghi trạng thái/thời gian khác nhau (ưu tiên QA-AUTOTEST; không thì ghi số bản ghi thật đã đếm, che PII)',
+    '1. Mở màn list, ghi tổng số dòng trước lọc\n2. Chọn **một** trạng thái cụ thể (chép nguyên văn nhãn UI)\n3. Chọn khoảng thời gian bao trùm ít nhất 1 bản ghi biết trước (ghi Từ–Đến vào nhật ký)\n4. Áp dụng Lọc\n5. Kiểm từng dòng kết quả',
+    '5. Mọi dòng hiển thị **khớp** trạng thái đã chọn và nằm trong khoảng thời gian (đối chiếu cột ngày/giờ UI).\nDòng lệch = Failed. Không có filter = Blocked + ảnh màn.'
+  ),
+  tc(
+    'UC-06 Offline đồng bộ › [EP] Timestamp nhận',
+    'DIGO_W1_68',
+    '[App] Offline khi có bản ghi mới — hiển thị thời gian gửi thật T1, không phải lúc online T2 (D-18)',
+    'High',
+    PRE +
+      '\n- App thôn · **2 actor**: Web/xã gửi + App thôn nhận\n- Đồng bộ đồng hồ thiết bị (ghi lệch nếu >2 phút)\n- Cần phối hợp thời gian thực hoặc 2 tester',
+    '1. Ghi T0: App thôn **online**, mở list thông báo/nhiệm vụ\n2. Tắt mạng App (T0)\n3. Từ Web/xã gửi bản ghi QA-AUTOTEST tới thôn, ghi **T1** = giờ server/gửi xong\n4. Chờ ≥2 phút, bật mạng App tại **T2** (ghi T2)\n5. Mở list/chờ sync, xem cột thời gian bản ghi mới',
+    '5. Bản ghi xuất hiện với thời gian hiển thị **≈ T1** (thời điểm gửi/phát sinh), **không** hiển thị T2.\nLệch >2 phút so với T1 (trừ lệch đồng hồ đã ghi) = Failed. Không phối hợp được 2 actor = Blocked.'
+  ),
+  tc(
+    'UC-06 Offline đồng bộ › [EP] Timestamp gửi',
+    'DIGO_W1_69',
+    '[App] Gửi offline lúc T0 — sau đồng bộ T1 timestamp = T1, không phải T0 (D-18)',
+    'High',
+    PRE_CREATE +
+      '\n- App thôn · kiến nghị/báo cáo/phản ánh QA-AUTOTEST\n- Tắt mạng trước khi gửi',
+    '1. Ghi **T0** = giờ thiết bị\n2. Tắt mạng\n3. Soạn và bấm Gửi QA-AUTOTEST (UI chưa báo thành công — D-12)\n4. Chờ ≥2 phút, bật mạng tại **T1**, ghi T1\n5. **Không** bấm Gửi lại — chờ tự đồng bộ\n6. Xem timestamp trên list App và phía xã (nếu có)',
+    '6. Sau đồng bộ, timestamp hiển thị **≈ T1** (lúc đồng bộ/thành công), **không** ≈ T0 (lúc soạn offline).\nLệch >2 phút so với T1 = Failed. Hiển thị T0 = Failed.'
+  ),
 ]
 
 async function main() {

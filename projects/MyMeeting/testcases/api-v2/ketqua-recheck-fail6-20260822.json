@@ -1,0 +1,64 @@
+{
+  "results": [
+    {
+      "id": "MM_API_07",
+      "name": "8443 finetune/settings thiếu quyền → 403",
+      "status": "FAIL",
+      "evidence": "403 · CT=(rỗng) · 0b · 278ms",
+      "floor": "4xx thân rỗng",
+      "product": "403 đúng mã, thân rỗng (Q-MYM-38)",
+      "classify": "Application Bug (đề xuất)"
+    },
+    {
+      "id": "MM_API_08",
+      "name": "8443 đường dẫn không tồn tại → 404",
+      "status": "FAIL",
+      "evidence": "401 · CT=(rỗng) · 0b",
+      "floor": "4xx thân rỗng",
+      "product": "kỳ vọng 404, thực tế 401 (Q-MYM-39)",
+      "classify": "Application Bug (đề xuất)"
+    },
+    {
+      "id": "MM_API_09",
+      "name": "443 đường dẫn không tồn tại — ghi nhận hiện trạng",
+      "status": "FAIL",
+      "evidence": "401 · CT=(rỗng) · 0b · hiện trạng=401 — cấu hình đổi so mốc 19/08",
+      "floor": "4xx thân rỗng",
+      "product": "401 — cấu hình đổi so mốc 19/08",
+      "classify": "Testcase Issue + sàn 4xx rỗng"
+    },
+    {
+      "id": "MM_API_10",
+      "name": "443 finetune thiếu quyền — ghi nhận hiện trạng",
+      "status": "FAIL",
+      "evidence": "403 · CT=(rỗng) · 0b · hiện trạng=403 thân rỗng",
+      "floor": "4xx thân rỗng",
+      "product": "403 thân rỗng",
+      "classify": "Testcase Issue (hiện trạng OK) + sàn thân rỗng"
+    },
+    {
+      "id": "MM_API_42",
+      "name": "sessionId sai GUID \"abc\"",
+      "status": "FAIL",
+      "evidence": "401 · CT=(rỗng) · 0b",
+      "floor": "4xx thân rỗng",
+      "product": "401 thay 400/404 (Q-MYM-39)",
+      "classify": "Application Bug (đề xuất)"
+    },
+    {
+      "id": "MM_API_134",
+      "name": "Tạo mẫu biên bản mới",
+      "status": "PASS",
+      "evidence": "tên cố định \"QA-AUTOTEST Mẫu 1\" → 500 (134b) | tên mới \"QA-AUTOTEST Mẫu 1787393413892\" → 200, template_id=94c36405-b81e-4ffb-83e8-67b224992118",
+      "floor": "5xx trên tên đã xoá",
+      "product": "500 tái hiện khi tên trùng mẫu đã xoá — bug lifecycle",
+      "classify": "Application Bug (đề xuất) — mức cao",
+      "cleanup": {
+        "delete": 200,
+        "verify": 404,
+        "gone": true
+      }
+    }
+  ],
+  "stamp": "20260822-101013"
+}

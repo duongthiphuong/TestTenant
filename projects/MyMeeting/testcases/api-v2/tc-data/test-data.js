@@ -136,7 +136,7 @@ module.exports = {
   MM_API_131: "PUT {{baseUrl}}/api/v2/settings/branding — trường màu = \"khong-phai-mau\"",
   MM_API_132: "GET {{authUrl}}/api/permissions/user-permissions  (token user_QC)\nPUT {{baseUrl}}/api/v2/settings/bien-ban  với dữ liệu hợp lệ",
   MM_API_133: "GET {{authUrl}}/api/permissions/user-permissions  (token user_DEV)\nPUT {{baseUrl}}/api/v2/settings/bien-ban  bằng token user_DEV",
-  MM_API_134: "POST {{baseUrl}}/api/v2/templates\n{\n  \"name\": \"QA-AUTOTEST Mẫu 1\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}",
+  MM_API_134: "POST {{baseUrl}}/api/v2/templates\n{\n  \"name\": \"QA-AUTOTEST Mẫu {{timestamp}}\",\n  \"description\": \"Mẫu do QA tạo\",\n  \"system_prompt\": \"Tóm tắt theo ba mục\"\n}",
   MM_API_135: "POST {{baseUrl}}/api/v2/templates\n{ \"name\": \"QA-AUTOTEST Mẫu 1\", ... }   ← trùng tên với «««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»1»»»",
   MM_API_136: "POST {{baseUrl}}/api/v2/templates\n{ \"description\": \"Mẫu thiếu tên\", \"system_prompt\": \"...\" }   ← không có name",
   MM_API_137: "GET {{baseUrl}}/api/v2/templates/00000000-0000-0000-0000-000000000000",
