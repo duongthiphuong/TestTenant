@@ -1,7 +1,7 @@
 {
   "feature": "digo_wave1",
   "prefix": "DIGO_W1",
-  "count": 51,
+  "count": 61,
   "cases": [
     {
       "group": "UC-01 Đăng nhập / vào hệ › [EP] Đăng nhập",
@@ -461,6 +461,96 @@
       "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Sau W1_43 đã đăng xuất",
       "steps": "1. Không đăng nhập lại\n2. Thử mở URL/màn tạo nhiệm vụ hoặc gửi thông báo (nếu URL biết)\n3. Quan sát",
       "expectedResult": "2–3. Hệ chặn hoặc đưa về đăng nhập; không tạo được bản ghi mới."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Phản ánh dân",
+      "id": "DIGO_W1_50",
+      "caseName": "[Web] Mở Phản ánh của dân — list có cột/trạng thái (che PII)",
+      "priority": "High",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu Phản ánh của dân (UI probe)\n- D-03: evidence che tên/địa chỉ dân thật",
+      "steps": "1. Mở menu Phản ánh của dân\n2. Quan sát list/cột/trạng thái\n3. Mở 1 bản ghi nếu có (ưu tiên QA-AUTOTEST nếu tồn tại)\n4. Evidence đã che PII",
+      "expectedResult": "2. Màn mở được; ghi nguyên văn tên cột/trạng thái UI. Khối sàn: không trắng, không lỗi hệ thống.\n3–4. Empty state rõ = Passed phần list; có bản ghi = mở được chi tiết (che PII). Không có menu = Blocked + ảnh."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Dashboard 24h",
+      "id": "DIGO_W1_51",
+      "caseName": "[Web] Dashboard — Sự cố hiện trường (24h): Xem chi tiết, đối chiếu số badge",
+      "priority": "High",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · Bảng điều hành\n- Trước khi assert: ghi số badge «Sự cố hiện trường» trên dashboard vào nhật ký\n- D-13: chỉ đối chiếu số đo, không chấm đạt",
+      "steps": "1. Mở Bảng điều hành\n2. Đọc số badge/widget Sự cố hiện trường (24h) trên dashboard\n3. Bấm Xem chi tiết / Tất cả (control tương đương)\n4. Đếm số dòng/bản ghi trên list mở ra",
+      "expectedResult": "3–4. Số bản ghi trên list = số đã ghi ở bước 2 (lệch = Failed). Không có link chi tiết = Blocked phần drill-down + ảnh widget."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Thống kê",
+      "id": "DIGO_W1_52",
+      "caseName": "[Web] Mở Thống kê, xếp hạng — ghi nhận cột/widget (không chấm hạng đạt)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu BÁO CÁO & DỮ LIỆU → Thống kê, xếp hạng\n- D-13: không assert «top 1»/ngưỡng tờ trình",
+      "steps": "1. Mở Thống kê, xếp hạng\n2. Quan sát bảng/biểu đồ/widget\n3. Ghi nguyên văn tên cột/hàng thôn (alias nếu cần che)\n4. Evidence",
+      "expectedResult": "2–3. Màn render được; có dữ liệu hoặc empty state rõ. Không có màn = Blocked + ảnh menu."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Đóng góp",
+      "id": "DIGO_W1_53",
+      "caseName": "[Web] Mở Đóng góp minh bạch — list presence (tách khỏi W1_32)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu Đóng góp minh bạch\n- Không ghi số tiền/tên người thật vào báo cáo",
+      "steps": "1. Mở Đóng góp minh bạch\n2. Quan sát list/cột\n3. Evidence đã che",
+      "expectedResult": "2. Có màn sổ/list đóng góp minh bạch. Khối sàn: tiêu đề màn + cột đọc được; empty state rõ cũng Passed. Không có màn = Blocked."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Tệp văn bản",
+      "id": "DIGO_W1_54",
+      "caseName": "[Web] Tệp & văn bản — list và presence upload (không upload PII thật)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu HỆ THỐNG → Tệp & văn bản\n- Không upload file chứa dữ liệu cá nhân thật; không dùng file hộ dân thật",
+      "steps": "1. Mở Tệp & văn bản\n2. Quan sát list/thư mục\n3. Tìm nút Tải lên / Upload — ghi có/không, KHÔNG upload nếu chưa được phép hoặc không có file test sạch\n4. Evidence",
+      "expectedResult": "2. List/màn mở được.\n3. Nhật ký ghi có/không control upload. Có control nhưng chưa upload = Passed phần presence."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Cán bộ thôn",
+      "id": "DIGO_W1_55",
+      "caseName": "[Web] Cán bộ thôn — mở list và tìm kiếm (không sửa user thật)",
+      "priority": "High",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu Cán bộ thôn\n- D-03: không tạo/sửa/xoá cán bộ thật; chỉ quan sát list/tìm kiếm\n- Tạo QA-AUTOTEST user: chỉ khi có API cleanup — chưa có → không tạo",
+      "steps": "1. Mở Cán bộ thôn\n2. Quan sát list/cột\n3. Thử ô tìm kiếm với chuỗi vô hại (vd «QA-AUTOTEST» hoặc alias thôn)\n4. Evidence che PII (CMND, SĐT…)",
+      "expectedResult": "2. Có list cán bộ thôn.\n3. Tìm kiếm trả kết quả hoặc empty — ghi nhận, không Fail vì «không có QA-AUTOTEST». Lộ PII trong evidence = Failed quy trình (GATE-PII)."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Cấu hình LLM",
+      "id": "DIGO_W1_56",
+      "caseName": "[Web] Cấu hình LLM — presence form (không lưu key production)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu Cấu hình LLM\n- KHÔNG nhập/lưu API key production",
+      "steps": "1. Mở Cấu hình LLM\n2. Quan sát field/control trên form\n3. Không bấm Lưu nếu form có key thật — chỉ ghi nhận presence\n4. Evidence",
+      "expectedResult": "2. Có màn/form cấu hình LLM hoặc Blocked nếu chưa có trên build.\n3. Nhật ký liệt kê field nhìn thấy (không chụp key)."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Dân cư",
+      "id": "DIGO_W1_57",
+      "caseName": "[Web] Quản lý Dân cư — menu riêng, quan sát cấu trúc (che PII)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · menu Dân cư\n- D-03: evidence chỉ khung/cột che PII",
+      "steps": "1. Mở Dân cư\n2. Quan sát cột/mục con\n3. Không export/chụp dữ liệu hộ thật\n4. Evidence",
+      "expectedResult": "2. Màn mở được; ghi nguyên văn tên cột/mục (không giá trị PII). Thiếu màn = Blocked + ảnh menu."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Dò menu",
+      "id": "DIGO_W1_58",
+      "caseName": "[Web] Dò đường vào Gửi thông báo và Cảnh báo khẩn trên build hiện tại",
+      "priority": "High",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · UI probe: chưa thấy trên sidebar — có chuỗi trong bundle\n- Cập nhật W1_05/W1_25 nếu tìm thấy đường menu",
+      "steps": "1. Rà toàn menu: Điều hành · Chỉ đạo/nhiệm vụ · nút Tạo mới\n2. Tìm «thông báo» / «cảnh báo» / «khẩn»\n3. Ghi đường menu + URL nếu mở được\n4. Không phát cảnh báo thật trừ khi đã qua cổng W1_25",
+      "expectedResult": "3. Nhật ký: có/không từng chức năng + đường vào (menu/breadcrumb/URL).\nKhông tìm thấy cả hai = Blocked + ảnh toàn menu (không Failed sản phẩm nếu chưa build)."
+    },
+    {
+      "group": "UC-15 Bổ sung sau UI probe (2026-08-22) › [EP] Locale",
+      "id": "DIGO_W1_59",
+      "caseName": "[Both] Toggle ngôn ngữ VI — menu chính vẫn đọc được",
+      "priority": "Low",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web (ưu tiên) và App nếu có toggle VI/EN",
+      "steps": "1. Ghi trạng thái menu trước toggle\n2. Bấm VI / đổi locale nếu có\n3. Quan sát menu chính sau toggle\n4. Đổi lại locale ban đầu nếu cần",
+      "expectedResult": "3. Menu vẫn hiển thị, không trắng/lỗi; ghi nhận có đổi nhãn hay không. Không có toggle = Blocked phần locale + ghi chú (không Failed toàn bộ Wave 1)."
     }
   ]
 }

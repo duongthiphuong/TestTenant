@@ -257,7 +257,7 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 curl -sk -o /dev/null -m 15 -w "%{http_code}\n" https://digital-gov.ddns.net/
 ```
 
-**Wave 1 (2026-08-22):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx` (**51 TC** Web+App, sau Jordan review) ·
+**Wave 1 (2026-08-22):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx` (**61 TC** Web+App, Jordan review + UI probe UC-15) ·
 charter/questions cùng thư mục. **Chạy** Blocked đến Q-DIGO-02; thiếu vai trò → Blocked Q-DIGO-04.
 
 Chưa có automation. Bổ sung doc/UI sau → cập nhật gia tăng (`K-06`), không regenerate toàn bộ.

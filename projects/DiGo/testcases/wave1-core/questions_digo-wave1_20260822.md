@@ -1,6 +1,6 @@
 # Câu hỏi / chỗ hở — DiGo Wave 1
 
-Ảnh hưởng bộ `DIGO_W1_01`…`46` (+ suffix B) · **51 TC** · 2026-08-22 · cập nhật sau Jordan «tất cả»
+Ảnh hưởng bộ `DIGO_W1_01`…`59` (+ suffix B) · **61 TC** · 2026-08-22 · Jordan «tất cả» + UI probe UC-15
 
 | Q | Nguồn | Ảnh hưởng TC | Cần ai | Ghi chú |
 |---|---|---|---|---|

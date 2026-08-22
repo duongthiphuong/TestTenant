@@ -1,15 +1,15 @@
 # Blueprint — DiGo Wave 1 (luồng cốt lõi Web + App)
 
 FEATURE: DiGo / Thôn bản số — Wave 1  
-prefix `DIGO_W1` · **51 TC** + **3 charter ET**  
-Ngày: 2026-08-22 · cập nhật: 2026-08-22 Jordan review QA chọn **tất cả**  
+prefix `DIGO_W1` · **61 TC** + **3 charter ET**  
+Ngày: 2026-08-22 · cập nhật: 2026-08-22 Jordan «tất cả» + UI probe → **UC-15** (+10 TC)  
 Spec base: `README.md` §3–4 · `docs/Tóm_tắt_chức_năng.md` · `decisions.md` D-03…D-13  
 **Đợt:** gen dần (`D-05`) — bổ sung sau khi QA gửi thêm doc (`K-06`)
 
 Quy ước nền tảng (`D-04`): `[Both]` chung · `[Web]` / `[App]` riêng · không nhân đôi step.
 
 ```
-FEATURE: DiGo Wave 1               prefix DIGO_W1          51 TC + 3 charter
+FEATURE: DiGo Wave 1               prefix DIGO_W1          61 TC + 3 charter
 │
 ├─ UC-01  Đăng nhập / vào hệ ..................................... 4 TC
 │  ├─ [EP]  Đăng nhập hợp lệ ............................... 1  DIGO_W1_01  High  [Both]
@@ -91,6 +91,18 @@ FEATURE: DiGo Wave 1               prefix DIGO_W1          51 TC + 3 charter
 │  ├─ [EP]  Presence màn phân quyền ........................ 1  DIGO_W1_45  Medium [Web]
 │  └─ [EG]  Sau đăng xuất không thao tác được bảo vệ ....... 1  DIGO_W1_46  Medium [Both]
 │
+├─ UC-15  Bổ sung sau UI probe (2026-08-22) .................... 10 TC
+│  ├─ [EP]  Phản ánh của dân — list Web (che PII) .......... 1  DIGO_W1_50  High   [Web]
+│  ├─ [EP]  Dashboard Sự cố 24h — drill-down badge ......... 1  DIGO_W1_51  High   [Web]
+│  ├─ [EP]  Thống kê, xếp hạng — presence (D-13) ........... 1  DIGO_W1_52  Medium [Web]
+│  ├─ [EP]  Đóng góp minh bạch — list (tách W1_32) ......... 1  DIGO_W1_53  Medium [Web]
+│  ├─ [EP]  Tệp & văn bản — list/upload presence ........... 1  DIGO_W1_54  Medium [Web]
+│  ├─ [EP]  Cán bộ thôn — list/tìm (không sửa user thật) ... 1  DIGO_W1_55  High   [Web]
+│  ├─ [EP]  Cấu hình LLM — presence form .................... 1  DIGO_W1_56  Medium [Web]
+│  ├─ [EP]  Dân cư — menu riêng (che PII) .................. 1  DIGO_W1_57  Medium [Web]
+│  ├─ [EP]  Dò Gửi thông báo / Cảnh báo khẩn trên build .... 1  DIGO_W1_58  High   [Web]
+│  └─ [EP]  Toggle locale VI — menu vẫn đọc được ........... 1  DIGO_W1_59  Low    [Both]
+│
 └─ ⚠ CHỖ HỞ
    ├─ Q1  Q-DIGO-02 server sẵn sàng chạy chưa → chặn thực thi, không chặn gen
    ├─ Q2  Q-DIGO-04 account thôn_A/thôn_B → Blocked nếu thiếu 2 thôn (W1_08/20)
@@ -114,6 +126,7 @@ MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
   UC-12 Cleanup API         2    –     –    –    –    –    –
   UC-13 AI presence         1    –     –    –    –    –    –
   UC-14 Quản trị/phiên      2    –     –    1    1    –    –
+  UC-15 UI probe bổ sung   10    –     –    –    –    –    –
 
 Charter ET:
   ET-01 · E2E giao nhiệm vụ Web→App→Web (có ảnh lên xã) · 45–60 phút
@@ -124,9 +137,10 @@ Charter ET:
 ## Ngoài Wave 1 (gen sau khi có thêm doc/UI)
 
 - Cấu hình hệ thống chi tiết · SMS thật · VNeID · IOC · truyền thanh phát tin
-- Ma trận 5 chức danh thôn · cách ly 2 xã · W1_50–56 (Jordan nice-to-have)
+- Ma trận 5 chức danh thôn · cách ly 2 xã · Hạ tầng smoke chi tiết
 - Toàn bộ BVA khi có ngưỡng spec
 
 ## Duyệt phạm vi
 
-QA 2026-08-22: «gen dần» + Jordan review → **sửa tất cả #1–#36** (Phase 6).
+QA 2026-08-22: «gen dần» + Jordan review → **sửa tất cả #1–#36** (Phase 6).  
+QA 2026-08-22: UI probe → **gen tất cả W1_50–59** (UC-15).
