@@ -969,6 +969,28 @@ const dauThoiGian = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, 
  * thí nghiệm đối chứng đã chạy, ghi lại để lượt sau không phải điều tra lại (E-04).
  * Nhãn E-05 ở đây là ĐỀ XUẤT; QA xác nhận thì mới thành bug (H-02).
  */
+/**
+ * `E-01b` — assertion vệ sinh trên DỮ LIỆU THU ĐƯỢC, không phải kiểm sản phẩm.
+ *
+ * Một request có thể trả mã hợp lệ, thân JSON đẹp, qua hết mọi phép kiểm sàn — mà vẫn
+ * KHÔNG đo được thứ test case định đo. Gặp mẫu dưới đây thì kết quả là `BLOCKED`,
+ * tuyệt đối không được tính `PASS`.
+ *
+ * ★ Danh sách này là TÀI SẢN TÍCH LUỸ. Phát hiện mẫu mới lọt lưới thì thêm vào kèm lý do.
+ *   Lần đầu thêm: 21/08/2026 — 9 case tải tệp bị 429 mà báo cáo ghi PASS.
+ */
+const MAU_KHONG_DO_DUOC = [
+  {
+    ten: 'hạn ngạch xử lý',
+    khop: e => e.ma === 429 || /ProcessingQuotaExceeded/.test(e.than),
+    ly: 'server từ chối vì hết hạn ngạch — request KHÔNG chạm tới thứ test case định đo (Q-MYM-42)'
+  },
+  // ĐÃ CÂN NHẮC VÀ BỎ: mẫu "401 + thân rỗng = phiên bị vô hiệu".
+  // Nó chụp nhầm MM_API_08/09/42 — ba case CỐ Ý đo phản hồi 401, với chúng thì 401 chính là
+  // số liệu cần thu. Muốn bắt sự cố phiên phải nhìn ở mức cả lượt (đột nhiên mọi request 401),
+  // không nhìn từng request. Chưa làm.
+];
+
 const PHAN_TICH = {
   MM_API_07: {
     nhanE05: 'Application Bug (đề xuất)',
@@ -1037,6 +1059,9 @@ function lenhBaoCao(nguon) {
       contentType: ct,
       bytes: e.response && e.response.responseSize,
       ms: e.response && e.response.responseTime,
+      // Giữ 400 ký tự đầu của thân để phép kiểm vệ sinh E-01b soi được mẫu.
+      // Không giữ cả thân: file bằng chứng cam kết vào git, thân có thể chứa dữ liệu nghiệp vụ (D-04).
+      than: e.response && e.response.stream ? Buffer.from(e.response.stream).toString('utf8').slice(0, 400) : '',
       kiemTra: (e.assertions || []).map(a => ({ ten: a.assertion, ketQua: a.error ? 'FAIL' : 'PASS', loi: a.error ? a.error.message : undefined }))
     };
     if (id) (theoTC[id] = theoTC[id] || []).push(goi); else hoTro.push(goi);
@@ -1055,17 +1080,23 @@ function lenhBaoCao(nguon) {
     ghiChu: 'Hai trường null là lỗ hổng truy vết đã biết — hệ không lộ endpoint version (E-02, Q-MYM-41)'
   };
 
-  const fail = [], pass = [], boQua = [];
+  const fail = [], pass = [], boQua = [], chan = [];
   Object.entries(theoTC).forEach(([id, goi]) => {
     const tc = tra[id];
     const hong = goi.flatMap(g => g.kiemTra.filter(k => k.ketQua === 'FAIL').map(k => g.ten + ' → ' + k.ten));
-    // Request bị guard bỏ qua thì không có phản hồi — đó là BỎ QUA, không phải PASS.
     const chuaBan = goi.filter(g => g.ma === null || g.ma === undefined);
+
+    // E-01b: bắt trước cả FAIL. Không đo được thứ định đo thì mọi kết luận đều vô nghĩa,
+    // kể cả kết luận "hỏng".
+    const veSinh = [];
+    goi.forEach(g => MAU_KHONG_DO_DUOC.forEach(m => { if (m.khop(g)) veSinh.push(m.ten + ' — ' + m.ly); }));
+
     if (chuaBan.length === goi.length) boQua.push({ id, tc, goi, hong });
+    else if (veSinh.length) chan.push({ id, tc, goi, hong, veSinh: [...new Set(veSinh)] });
     else if (hong.length) fail.push({ id, tc, goi, hong });
     else pass.push({ id, tc, goi, hong });
   });
-  [fail, pass, boQua].forEach(a => a.sort((x, y) => x.id.localeCompare(y.id)));
+  [fail, pass, boQua, chan].forEach(a => a.sort((x, y) => x.id.localeCompare(y.id)));
 
   // Một file JSON cho mỗi case FAIL — chuẩn Portal
   const daGhi = [];
@@ -1102,7 +1133,7 @@ function lenhBaoCao(nguon) {
   md.push('- Phiên bản hệ thống / model ASR: ⚠ **chưa xác định** — Q-MYM-41, Q-MYM-19');
   md.push('- Cổng `E-01a`: `node shared/measurement-integrity/selftest.js`');
   md.push('- Tổng test case trong bộ: **' + TC.length + '**');
-  md.push('- Đã chạy: **' + (pass.length + fail.length) + '** · PASS **' + pass.length + '** · FAIL **' + fail.length + '**');
+  md.push('- Đã chạy: **' + (pass.length + fail.length + chan.length) + '** · PASS **' + pass.length + '** · FAIL **' + fail.length + '** · **BLOCKED ' + chan.length + '**');
   md.push('- Bỏ qua lúc chạy (thiếu dữ liệu tiên quyết): **' + boQua.length + '**');
   md.push('- Không đưa vào lượt: **' + loai.length + '**');
   md.push('- Assertion: ' + tho.run.stats.assertions.total + ' · hỏng ' + tho.run.stats.assertions.failed);
@@ -1148,6 +1179,17 @@ function lenhBaoCao(nguon) {
     md.push('- File kết quả: `' + (daGhi.find(x => x.id === id) || {}).ten + '`');
     md.push('');
   });
+  if (chan.length) {
+    md.push('## ⛔ Case BLOCKED — chạy rồi nhưng KHÔNG đo được (E-01b)');
+    md.push('');
+    md.push('Những case này trả về mã hợp lệ và qua hết phép kiểm sàn, nhưng phản hồi khớp mẫu');
+    md.push('"không đo được thứ định đo". **Không được tính PASS** (E-04) — cũng không phải lỗi sản phẩm.');
+    md.push('');
+    md.push('| Test case | Mã | Vì sao không đo được |');
+    md.push('|---|---|---|');
+    chan.forEach(c => md.push('| ' + c.id + ' | ' + [...new Set(c.goi.map(g => g.ma))].join(', ') + ' | ' + c.veSinh.join(' · ') + ' |'));
+    md.push('');
+  }
   md.push('## Case PASS (liệt kê gọn, không chi tiết)');
   md.push('');
   md.push(pass.length ? pass.map(p => p.id).join(', ') : '_(không có)_');
@@ -1204,8 +1246,8 @@ function lenhBaoCao(nguon) {
   console.log('Đã sinh báo cáo trong ' + path.relative(process.cwd(), RA_REPORT));
   console.log('  ' + path.basename(fBatch));
   console.log('  ' + daGhi.length + ' file JSON cho case FAIL: ' + daGhi.map(x => x.id).join(', '));
-  const tong = pass.length + fail.length + boQua.length + loai.length;
-  console.log('  PASS ' + pass.length + ' · FAIL ' + fail.length + ' · bỏ qua ' + boQua.length +
+  const tong = pass.length + fail.length + chan.length + boQua.length + loai.length;
+  console.log('  PASS ' + pass.length + ' · FAIL ' + fail.length + ' · BLOCKED ' + chan.length + ' · bỏ qua ' + boQua.length +
     ' · không đưa vào lượt ' + loai.length + ' · tổng ' + tong + '/' + TC.length);
   if (tong !== TC.length) console.error('  ⚠ Lệch ' + (TC.length - tong) + ' case — có case rơi mất, đừng tin số liệu.');
 }

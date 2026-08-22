@@ -34,6 +34,7 @@
       "contentType": "application/json; charset=utf-8",
       "bytes": 134,
       "ms": 62,
+      "than": "{\"error\":{\"code\":null,\"message\":\"An internal error occurred during your request!\",\"details\":null,\"data\":null,\"validationErrors\":null}}",
       "kiemTra": [
         {
           "ten": "Không phải 5xx",

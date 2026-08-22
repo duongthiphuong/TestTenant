@@ -45,6 +45,7 @@ không flag lại mục QA đã từ chối sửa.
 | 2026-08-20 | MyMeeting · review #30 | **Comment trong mã nguồn của bộ TC cũng viết tiếng Việt có dấu**, nhất quán với nội dung TC |
 | 2026-08-20 | MyMeeting · quyết định ở cổng duyệt | **Bộ TC API dùng 9 cột**: 8 cột của `tc-format.md` + `Test Data` chèn giữa `Các bước thực hiện` và `Kết quả mong đợi` |
 | 2026-08-20 | MyMeeting · quyết định ở cổng duyệt | **Số do dev trả lời miệng dùng được làm BVA**, nhưng phải ghi rõ nguồn và ngày trong `Điều kiện tiên quyết`, và mở câu hỏi cho phần còn mơ hồ (ở đây: "500 MB" chưa rõ 1024 hay 1000) |
+| 2026-08-21 | MyMeeting API · lượt chạy | **Phép kiểm sàn không đủ để kết luận PASS.** Request trả mã hợp lệ + JSON đẹp vẫn có thể **chưa chạm tới thứ TC định đo** — phải soi qua danh sách mẫu `MAU_KHONG_DO_DUOC` trước, khớp thì là `BLOCKED`, xếp trước cả `FAIL`. Dính thật: 9 case tải tệp nhận `429 ProcessingQuotaExceeded` bị báo `PASS` (`E-01b`, `E-04`) |
 
 ---
 
@@ -66,6 +67,8 @@ không flag lại mục QA đã từ chối sửa.
 | _(chưa có — lượt 2026-08-20 QA chọn `sửa tất cả`, không bỏ mục nào)_ | | | |
 
 ---
+
+- 2026-08-21 · MyMeeting API: **bỏ mẫu vệ sinh `401 + thân rỗng = phiên bị vô hiệu`** — nó chụp nhầm ba case *cố ý* đo phản hồi `401` (`MM_API_08/09/42`). Muốn bắt sự cố phiên phải nhìn ở mức cả lượt chạy, không nhìn từng request.
 
 ## Cách ghi thêm (agent tự làm, không hỏi)
 
