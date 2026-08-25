@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "id": "MM_API_48",
+      "name": "Gửi request tải lên mà KHÔNG có trường file",
+      "status": "PASS",
+      "evidence": "POST → 400, Content-Type: application/problem+json; charset=utf-8, 242 byte, 250ms",
+      "bodySnippet": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"file\":[\"The file field is required.\"]},\"traceId\":\"00-77518d4bc75063f82b0029d4655e03cd-246099a8e6b2bb58-00\"}"
+    },
+    {
+      "id": "MM_API_62",
+      "name": "Truyền templateId thuộc tenant khác",
+      "status": "BLOCKED",
+      "reason": "Cần token user_DEV + template_id tenant khác (Q-MYM-06, bước 0 TC). Chưa có ACCESS_TOKEN_DEV trong .env.local."
+    },
+    {
+      "id": "MM_API_82",
+      "name": "Task failed có error_message nêu lý do",
+      "status": "PASS",
+      "evidence": "Upload → 400, taskId=null, 646ms | từ chối ngay ở upload (không tạo task)",
+      "bodySnippet": "{\"detail\":\"File has no audio track or could not be read.\"}"
+    },
+    {
+      "id": "MM_API_151",
+      "name": "Tải mẫu giọng lên cho hồ sơ",
+      "status": "BLOCKED",
+      "reason": "Phụ thuộc MM_API_102 (speaker_id + task hoàn tất) và đoạn audio cắt từ Audios/ — chưa có trên máy."
+    },
+    {
+      "id": "MM_API_165",
+      "name": "Nhận diện người nói từ một đoạn mẫu",
+      "status": "BLOCKED",
+      "reason": "Phụ thuộc MM_API_102 (speaker_id + task hoàn tất) và đoạn audio cắt từ Audios/ — chưa có trên máy."
+    }
+  ],
+  "cleanupLog": [],
+  "baseUrl": "https://mymeeting.vn:8443",
+  "stamp": "20260825-064919"
+}

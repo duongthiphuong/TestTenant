@@ -5,35 +5,38 @@ Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`
 
 Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã đóng.
 
-**Đang treo: 30 câu — 5 câu CHẶN (Q-MYM-04, Q-MYM-05, Q-MYM-29, Q-MYM-30, Q-MYM-36).**
+**Đang treo: 36 câu — 1 câu CHẶN (Q-MYM-44, đang chờ QA thiết kế cách tái hiện).** Q-MYM-50 (mới,
+lỗi dữ liệu TC) chặn riêng nhóm UC-10, không tính vào CHẶN chung. Q-MYM-06, Q-MYM-20 đóng hẳn
+2026-08-25. Q-MYM-04 đóng hẳn
+2026-08-25, Q-MYM-05 hạ khỏi CHẶN 2026-08-25 (QA: mock hiện tại đủ dùng để test kỹ thuật, chỉ cần
+xác nhận trước khi bàn giao khách — xem cập nhật bên dưới).
+Q-MYM-04/05/29 đã có câu trả lời **một phần** ngày 2026-08-24 (`decisions.md` D-12) — có môi
+trường mock để test. **Cập nhật 2026-08-25 (`decisions.md` D-15):** kiến trúc tích hợp (iframe+API,
+ai làm phần nào, khách tên "Ecabinet" — KHÔNG liên quan dự án `HKG` trong kho) đã chốt thêm nhiều,
+xem D-15. **Q-MYM-29 đã hạ khỏi danh sách CHẶN** — phần cốt lõi (ai làm phần ghép nối) đã trả lời.
+**Q-MYM-30 đã ĐÓNG HẲN phần chặn** (cổng 443 đã chốt) — chuyển xuống nhóm không chặn, xem cập nhật
+bên dưới. Phần lõi còn treo của Q-MYM-04/05 (mock có được khách xác nhận đúng, ai gọi ai trước) vẫn
+CHẶN.
 
 Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
 Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `API-MAP.md` §9.
-Q-MYM-35 · Q-MYM-36 phát sinh từ **review 33 phát hiện của Jordan** — xem `.claude/agent-memory/reviewer/project-mymeeting-api-tc-review.md` (bản review đầy đủ đã xoá khỏi cây làm việc sau khi áp hết, còn trong lịch sử git tại commit d225b25).
-**Đã đóng:** Q-MYM-01 · Q-MYM-02 · Q-MYM-03 · Q-MYM-23 · Q-MYM-24 · Q-MYM-25 — xem `../decisions.md`.
+Q-MYM-35 phát sinh từ **review 33 phát hiện của Jordan** — xem `.claude/agent-memory/reviewer/project-mymeeting-api-tc-review.md` (bản review đầy đủ đã xoá khỏi cây làm việc sau khi áp hết, còn trong lịch sử git tại commit d225b25).
+**Đã đóng:** Q-MYM-01 · Q-MYM-02 · Q-MYM-03 · Q-MYM-04 · Q-MYM-06 · Q-MYM-07 · Q-MYM-20 · Q-MYM-23 ·
+Q-MYM-24 · Q-MYM-25 · Q-MYM-27 · Q-MYM-36 · Q-MYM-47 — xem `../decisions.md`. **Q-MYM-49** đóng bằng thiết kế TC
+(`testcases/sandbox-ui/`), không phải quyết định nghiệp vụ — không có mục tương ứng ở `decisions.md`.
+**Q-MYM-06** đóng **một phần** (còn treo nhánh "tài khoản ít quyền hơn" — cần QA xác nhận lại
+phạm vi câu trả lời 2026-08-25, xem mục Q-MYM-06 bên dưới).
 Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153/160 test case chạy được.
 
 ---
 
-### Q-MYM-04 · Nhúng vào hệ khách bằng cách nào?
+### Q-MYM-04 · ĐÃ ĐÓNG — xem `decisions.md` D-12, D-15, D-24
 - **Điền vào:** `README.md` §1 — đoạn "Phạm vi đợt test này"
-- **Phát sinh:** PO nói "tích hợp các UI/chức năng phiên họp trực tuyến, chi tiết bóc băng và cấu
-  hình của bên mình vào hệ thống Họp không giấy" của khách, chưa nói hình thức
-- **Vấn đề:** nhúng `iframe`? micro-frontend? Bên khách tự dựng UI rồi gọi API MyMeeting? Ai giữ
-  phiên đăng nhập — SSO, token chuyển tiếp, hay người dùng đăng nhập hai lần? Người dùng bên khách
-  ánh xạ sang **tenant** nào của MyMeeting? File ghi âm lưu ở bên nào?
-- **Đã có câu trả lời một phần 2026-08-20 (Swagger đối tác):** khoá ánh xạ giữa hai hệ là
-  **`external_meeting_id`** — hệ khách truyền id cuộc họp của họ vào `POST /api/v2/sessions`,
-  MyMeeting tạo phiên **idempotent** theo id đó. Danh sách người dự đi kèm ngay trong payload
-  (`participants[]` gồm `name`/`title`/`role`), và phiên nối sang task bóc băng qua
-  **`full_pipeline_task_ids[]`**. Xem `API-MAP.md` §9.3.
-- **Nhưng vẫn chưa biết:** ai gọi ai trước (hệ khách tạo phiên, hay MyMeeting hỏi sang?), người dùng
-  bên khách ánh xạ sang **tenant** nào, phần UI nhúng bằng cách gì, ai giữ phiên đăng nhập. Swagger
-  chỉ mô tả **hợp đồng REST**, không mô tả **cách nhúng giao diện** — mà PO nói đợt này nhúng cả UI.
-- **Ảnh hưởng:** quyết định **toàn bộ hình dạng bộ test**. Nhúng `iframe` thì phải test cookie
-  bên thứ ba, CSP, `X-Frame-Options`, kích thước khung; gọi API thì phải test hợp đồng và phân quyền
-  chéo — hai bộ case gần như không giao nhau. **Không đoán được**: đây là hệ của đơn vị khác.
-- **Cần ai trả lời:** kiến trúc sư bên mình **+ đầu mối kỹ thuật bên khách** (qua PM)
+Nhúng vào hệ khách bằng cách nào — đóng đủ: cách nhúng (IFrame + API, D-15), khoá ánh xạ
+(`external_meeting_id`, D-12), ánh xạ tenant (D-13), đăng nhập (SSO/VNeID/riêng, D-15). Nhánh cuối
+"ai gọi ai trước khi tạo phiên" đóng 2026-08-25 bằng tự kiểm chứng network log thật (`decisions.md`
+D-24): **client (hệ khách) gọi trước** — `GET .../sessions?external_meeting_id` rồi `POST
+.../sessions`, MyMeeting không chủ động hỏi sang.
 
 ---
 
@@ -49,49 +52,45 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
     người tham dự thường (để kiểm *không* được thấy gì)
   - có **phiên họp mẫu** bật sẵn tính năng bóc băng không
   - **tài liệu tích hợp** của họ — API, sự kiện, định dạng, ai gọi ai
-- **Ảnh hưởng:** **chặn nửa tích hợp**. Chỉ có tài khoản MyMeeting thì chỉ test được một bên, mà một
-  bên chạy đúng **không chứng minh được gì** về tích hợp. Không có sandbox của họ thì phải dựng
-  **mock** — và mock đó phải có người bên họ xác nhận là đúng, nếu không thì mình chỉ đang test
-  chính giả định của mình.
-- **Cần ai trả lời:** PM (để nối sang đơn vị phát triển hệ khách)
+- **Ảnh hưởng:** đã hạ mức 2026-08-25 (xem cập nhật dưới) — không còn chặn tiến độ hiện tại, mock đủ
+  dùng để test cơ chế kỹ thuật. Chỉ còn quan trọng ở mốc bàn giao/nghiệm thu với khách.
+- **Cập nhật 2026-08-24 (`decisions.md` D-12):** có mock rồi — `https://integration-sandbox.ddns.net/`,
+  tài khoản `admin`/`staff` (`hkg_admin`/`hkg_staff` trong `account.md`), do **chính đội dev tự
+  dựng**, KHÔNG phải hệ thật của bên thứ ba. Điền được URL/tài khoản, nhưng **chưa điền được**: tên
+  đơn vị phát triển thật + đầu mối kỹ thuật thật + tài liệu tích hợp của họ. Vẫn treo nguyên câu hỏi
+  gốc: **mock này có được bên khách thật xác nhận là đúng mô phỏng không?** Chưa xác nhận thì PASS
+  trên mock chỉ chứng minh giả định của mình, chưa chứng minh tích hợp thật (`E-02`).
+- **Cập nhật 2026-08-25 (`decisions.md` D-15):** khách tên **"Ecabinet"**. Yêu cầu chính của khách:
+  **Phiên Live** + **xem lại diễn biến phiên họp** — hẹp hơn mô tả đầy đủ trong tài liệu MyMeeting.
+  Khách **chưa có yêu cầu rõ ràng bằng văn bản** — đây chính là lý do mock hiện tại được thiết kế để
+  **tái dùng cho nhiều hệ khách khác**, không chỉ riêng "Họp không giấy".
+- **Cập nhật 2026-08-25 lần 2 (QA hạ mức):** việc mock chưa được Ecabinet xác nhận **không chặn tiến
+  độ hiện tại** — mock đủ dùng để test cơ chế kỹ thuật (iframe, API, luồng). Chỉ thật sự cần trước
+  khi **công bố/ký nghiệm thu tích hợp với khách** — lúc đó PASS trên mock chưa tự chứng minh khớp hệ
+  thật (`E-02`). Không cần hỏi gấp; để dành hỏi PM khi gần tới mốc bàn giao. **⚠ Lưu ý quan trọng đã
+  đính chính:** "Ecabinet" ở đây **KHÔNG phải** dự án `projects/HKG/` ("Họp không giấy (eCabinet)")
+  sẵn có trong kho này — trùng tên ngẫu nhiên, hai hệ khách hoàn toàn khác nhau. Đừng suy diễn chéo
+  giữa hai dự án.
+- **Cần ai trả lời:** PM (để nối sang đơn vị phát triển hệ khách) — riêng phần xác nhận mock đúng
+  hay chưa, hỏi luôn người đang dựng mock (dev)
 
 ---
 
 ## 🟡 NHÓM KHÔNG CHẶN — ghi lại rồi làm tiếp
 
-### Q-MYM-06 · Vai trò và phân quyền trong MyMeeting
-- **Điền vào:** `README.md` §2 — bảng vai trò, cột "Làm được gì" và "Tài khoản test"
-- **Phát sinh:** không có tài liệu phân quyền nào trong `docs/`; chỉ suy được từ schema là hệ đa tenant
-- **Vấn đề:** ai được xem/sửa/xoá task của người khác trong cùng tenant? Ai được sửa **cấu hình**
-  bóc băng? Người dùng tenant A gọi API lấy task của tenant B thì trả gì?
-- **Đã đo được 2026-08-19 (thu hẹp câu hỏi):** mô hình quyền có thật và đặt tên rõ — 18 quyền
-  `STTBusiness.*` (`API-MAP.md` §7.3). `user_QC` là **quản trị tenant**, có đủ 18 quyền đó
-  (`../decisions.md` D-06). `task-board` có `scope:"tenant"` + `tenant_options` → **có khái niệm xem
-  chéo tenant**.
-- **Còn lại:** cần **tài khoản ít quyền hơn** trong cùng tenant, và **tài khoản ở tenant khác**. Hiện
-  mọi case đều chạy bằng tài khoản có quyền — chưa chứng minh được chiều "không có quyền thì bị chặn".
-- **Đã có thêm 2026-08-20:** dev cấp **tài khoản thứ hai** `user_DEV` (xem `account.md`). **Chưa đo
-  quyền** — chạy `00 · Quyền của tài khoản hiện tại` bằng cả hai tài khoản rồi so. Nếu quyền khác
-  nhau thì đây chính là tài khoản đã chờ từ đầu; nếu giống hệt thì vẫn chưa kiểm được gì.
-- **Vẫn thiếu:** tài khoản ở **tenant khác** — không có thì không kiểm được cách ly giữa hai tenant.
-- **Ảnh hưởng:** cả nhóm case phân quyền + IDOR. Cần **2 tài khoản khác chủ sở hữu** mới test được.
-- **Cần ai trả lời:** Dev / BA
+### Q-MYM-06 · ĐÃ ĐÓNG — xem `decisions.md` D-06, D-13, D-14, D-25, D-26
+Vai trò/phân quyền MyMeeting. 18 quyền `STTBusiness.*` (D-06) · `user_DEV` khác tenant `user_QC`,
+xác nhận bằng chứng cứng 0 trùng task (D-13/D-25) · 7 TC chéo tenant mở, 6/7 đã chạy (D-14/D-25) ·
+**"vai trò ít quyền hơn": đóng 2026-08-25 (D-26) — QA xác nhận MyMeeting KHÔNG có vai trò nào thấp
+quyền hơn "Quản trị tenant"**, không phải thiếu tài khoản tạm thời. MM_API_133 chuyển N/A, không
+tính vào case còn treo.
 
 ---
 
-### Q-MYM-07 · Định dạng audio nào thực sự được hỗ trợ? — tài liệu mâu thuẫn, dữ liệu prod bác cả hai
-- **Điền vào:** `README.md` §12 — bảng lỗi, dòng `Format not recognised`
-- **Phát sinh:** ba nguồn nói ba kiểu:
-  | Nguồn | Nói gì |
-  |---|---|
-  | `Hệ thống ASR - Vietnamese.pdf` §Luồng 1 | WAV, MP3, **M4A**, FLAC, OGG |
-  | `FAQ Phần mềm Meeting Notes.docx` | chỉ MP3 và WAV |
-  | dữ liệu prod 2026-07-10 | `.m4a` **được nhận lên** rồi **chết** lúc xử lý: `Format not recognised` |
-- **Vấn đề:** danh sách đúng là gì? Nếu M4A không hỗ trợ thì **phải chặn ngay lúc tải lên**, không
-  phải để chạy 27 giây rồi báo lỗi kỹ thuật. Còn nếu có hỗ trợ thì đây là bug thật.
-- **Ảnh hưởng:** nhóm case định dạng + thông báo lỗi. Đây là ứng viên bug rõ ràng nhất hiện có,
-  nhưng **chưa log** vì chưa qua cổng QA (`H-02`).
-- **Cần ai trả lời:** Dev
+### Q-MYM-07 · ĐÃ ĐÓNG — xem `decisions.md` D-19
+Định dạng audio hỗ trợ: WAV, MP3, M4A, FLAC, OGG, MP4, MOV, AVI, MKV, WEBM, M4V, WMV, MPEG (1 file
+tại một thời điểm). Vì M4A **có** trong danh sách hỗ trợ, ứng viên bug `.m4a` chết `Format not
+recognised` càng chắc là bug thật — xem `defects/BUG-LIST.md` § "Ứng viên — chưa qua cổng QA" #1.
 
 ---
 
@@ -100,6 +99,8 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Phát sinh:** prod đã chạy file **293,66 MB** và audio **213 phút**; không tài liệu nào ghi trần
 - **Vấn đề:** trần dung lượng bao nhiêu MB, trần thời lượng bao nhiêu phút? Vượt thì trả mã lỗi gì,
   chặn ở đâu (trình duyệt / API / worker)? File 0 byte thì sao?
+- **Cập nhật 2026-08-25 (`decisions.md` D-19):** **trần dung lượng = 500 MB** (đơn vị 1024 hay 1000
+  vẫn treo — Q-MYM-35). Trần **thời lượng** vẫn chưa trả lời.
 - **Ảnh hưởng:** không có con số thì **không viết được case biên** — mà case biên là phần lớn giá trị
   của lane `api`.
 - **Cần ai trả lời:** Dev
@@ -113,9 +114,11 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Vấn đề:** đây là **tài liệu giới thiệu/bán hàng**. Nó là cam kết để nghiệm thu, hay chỉ là con số
   tiếp thị? Nếu là cam kết thì **đo bằng công thức nào** (WER? CER? "độ chính xác" tính ra sao?), đo
   trên bộ audio nào?
-- **Ảnh hưởng:** `K-01`. Chưa chốt thì QA **chỉ được báo số đo, không được chấm đạt/không đạt**.
-  Chưa chặn đợt này (đợt này test tích hợp), nhưng **chặn đợt test chất lượng sau khi train model** —
-  nên hỏi sớm.
+- **Cập nhật 2026-08-25 (`decisions.md` D-20):** **có — đây là cam kết nghiệm thu**, không phải số
+  tiếp thị. Vẫn treo: công thức đo cụ thể (WER? CER?), đo trên bộ audio nào.
+- **Ảnh hưởng:** `K-01`. Chưa chốt công thức đo thì QA **chỉ được báo số đo, không được chấm đạt/không
+  đạt**. Chưa chặn đợt này (đợt này test tích hợp), nhưng **chặn đợt test chất lượng sau khi train
+  model** — nên hỏi sớm.
 - **Cần ai trả lời:** PO — có thể phải hỏi lên khách
 
 ---
@@ -126,8 +129,11 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
   `hn bcdtinh...wav` chạy hai lần ra **1h18m** vs **26m29s** — lệch ~3 lần
 - **Vấn đề:** ngưỡng thời gian xử lý là cam kết hay chỉ là mô tả? Dao động bao nhiêu là bình thường
   (phụ thuộc hàng đợi, GPU đang bận, model khác nhau)? Có SLA cho thời gian chờ hàng đợi không?
-- **Ảnh hưởng:** `E-04`. Chưa chốt thì **mọi so sánh giữa hai lượt chạy đều vô nghĩa** — không kết
-  luận được "chậm hơn lần trước → có bug".
+- **Cập nhật 2026-08-25 (`decisions.md` D-21):** **không bình thường** — QA bác bỏ cách giải thích
+  "do hàng đợi/GPU bận". Đây là nghi vấn hiệu năng/hạ tầng thật, chưa đủ dữ liệu để log bug ngay
+  (mới 2 điểm đo) — cần Dev xác nhận nguyên nhân trước.
+- **Ảnh hưởng:** `E-04`. Chưa chốt nguyên nhân thì **mọi so sánh giữa hai lượt chạy đều vô nghĩa** —
+  không kết luận được "chậm hơn lần trước → có bug".
 - **Cần ai trả lời:** Dev
 
 ---
@@ -232,8 +238,13 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
      `IsDeleted = 1` (schema có cột này)? Không có đường xoá thì không chạy được batch lớn
      (`D-01`, `D-02`).
 - **Đã chốt:** việc commit audio vào git — có, xem `../decisions.md` D-04 (2026-08-19).
-- **Ảnh hưởng:** chặn việc chạy nhiều lần; và rủi ro pháp lý nếu commit nhầm.
-- **Cần ai trả lời:** PO (mục 1, 2) · Dev (mục 3)
+- **Cập nhật 2026-08-24 (`decisions.md` D-14 mục 3):** mục 1 **đã trả lời — được dùng**. Mở lại
+  5 TC từng bị chặn (`MM_API_83, 84, 156, 158, 161`).
+- **Vẫn treo — mục 2 (dọn thế nào):** task/transcript QA tạo trên hệ thống xoá bằng API nào? Xoá
+  hẳn hay chỉ `IsDeleted = 1`? Và **ai chịu trách nhiệm cho fixture** + **cờ dọn cụ thể trong script
+  cleanup** (`README.md` §7 vẫn còn `⚠ CHƯA CÓ`) — hai mục này chưa ai trả lời.
+- **Ảnh hưởng:** không có đường xoá rõ ràng thì không chạy được batch lớn nhiều lần (`D-01`, `D-02`).
+- **Cần ai trả lời:** Dev (API xoá) · PO (ai chịu trách nhiệm fixture)
 
 ---
 
@@ -282,13 +293,10 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 
 ---
 
-### Q-MYM-20 · Log bug của MyMeeting vào board nào?
-- **Điền vào:** `README.md` §9; và `bug-routing.yml` — khoá `adoProject` của route `MyMeeting`
-- **Phát sinh:** `bug-routing.yml` đang để `FILL_ME` (cố ý, để `log-bug` dừng lại hỏi)
-- **Vấn đề:** MyMeeting có ADO project riêng, hay log chung với board nào sẵn có? **Bug
-  tích hợp** thì thuộc bên nào — ai quyết?
-- **Ảnh hưởng:** log nhầm board thì dev không thấy, bug nằm im.
-- **Cần ai trả lời:** PM
+### Q-MYM-20 · ĐÃ ĐÓNG — xem `decisions.md` D-27
+Log bug MyMeeting chung board ADO **Portal** (team **Portal Team**), cùng quy ước với MTTQ.
+`bug-routing.yml` đã cập nhật. QA đã tự log 10 bug (BUG-MYM-001..010) — còn thiếu số work item cụ
+thể để điền cột **ADO** trong `defects/BUG-LIST.md` (không suy đoán số).
 
 ---
 
@@ -324,22 +332,21 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Vấn đề:** đây là đường worker Python báo kết quả về. Ẩn danh không tự nó là lỗi — nhưng phải có
   lớp bảo vệ khác: chữ ký HMAC? secret trong header? chặn IP ở tầng mạng? Nếu không có lớp nào thì
   người ngoài **gửi được kết quả bóc băng giả** vào hệ thống.
-- **Chưa tự kiểm chứng** — thử gọi là chạm lane `security`, mà lane đó có gate cứng và chưa được bật.
-- **Ảnh hưởng:** nếu không có bảo vệ thì đây là lỗ hổng nghiêm trọng, và nó nằm **đúng chỗ hai hệ
-  giao nhau** — chỗ đợt test này nhắm vào.
-- **Cần ai trả lời:** Dev / bảo mật
+- **Cập nhật 2026-08-25 (`decisions.md` D-23, lane `security` — QA gọi tên trực tiếp):** gửi POST ẩn
+  danh với `taskId` giả tới cả 3 endpoint → **cả 3 đều 401**, không endpoint nào xử lý payload giả.
+  **Không tái hiện được đường tấn công** bằng request trần. Cơ chế bảo vệ chính xác (HMAC/secret
+  thật hay chỉ là hiện tượng 401-khi-sai-route giống `BUG-MYM-002`) **vẫn chưa xác định** — không đủ
+  bằng chứng kết luận chắc, nhưng rủi ro thực tế không xác nhận được.
+- **Ảnh hưởng:** hạ mức — nếu không có bảo vệ thì đây là lỗ hổng nghiêm trọng, nhưng lượt kiểm tra
+  không tái hiện được lỗ hổng đó.
+- **Cần ai trả lời:** Dev / bảo mật (chỉ để biết cơ chế chính xác, không còn cấp bách)
 
 ---
 
-### Q-MYM-27 · Endpoint xuất danh sách người dùng mở ẩn danh
-- **Điền vào:** `API-MAP.md` §4.2
-- **Phát sinh:** `GET api/identity/users/export-as-excel` và `export-as-csv` có
-  `allowAnonymous: true`
-- **Vấn đề:** ABP **thường** để ẩn danh nhưng chặn bằng **token tải một lần** sinh từ một lời gọi đã
-  xác thực. Đúng vậy không? Nếu không thì đây là đường lộ dữ liệu người dùng.
-- **Chưa tự kiểm chứng** — nếu không có token thì lượt thử sẽ kéo về **dữ liệu người dùng thật**
-  (`D-04`). Cần dev xác nhận trước.
-- **Cần ai trả lời:** Dev
+### Q-MYM-27 · ĐÃ ĐÓNG — xem `decisions.md` D-23
+`GET api/identity/users/export-as-excel` / `export-as-csv` — xác nhận **an toàn**. Không token → 400
+"Token field is required". Token giả → 401. Đúng cơ chế token tải một lần của ABP, không có dữ liệu
+người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 2026-08-25).
 
 ---
 
@@ -358,7 +365,7 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 
 ---
 
-### Q-MYM-29 · 🔴 CHẶN — Ai làm phần ghép nối giữa hai hệ?
+### Q-MYM-29 · Ai làm phần ghép nối giữa hai hệ? — hạ khỏi CHẶN 2026-08-25 (D-15)
 - **Điền vào:** `README.md` §9 — đoạn "Bug tích hợp thuộc bên nào"; và `defects/BUG-LIST.md` phần đầu
 - **Phát sinh:** hỏi PO 2026-08-19, trả lời **chưa biết**. Hệ Họp không giấy của khách do **đơn vị
   khác** phát triển.
@@ -372,11 +379,19 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
   trao đổi miệng? Ai là người quyết khi hai bên đổ lỗi cho nhau?
 - **Ảnh hưởng:** quyết định **phạm vi test được tới đâu** và **bug đi về đâu**. Bug tích hợp không rõ
   chủ là loại trôi lâu nhất — mà đây là loại bug đợt này sinh ra nhiều nhất.
+- **Cập nhật 2026-08-24 (`decisions.md` D-12):** khớp **khả năng 2** — mình làm API + tự dựng mock
+  UI phía "hệ khách" (`integration-sandbox.ddns.net`) để test nửa của mình. Vẫn treo: tài liệu hợp
+  đồng bằng văn bản chưa có, và ai quyết khi hai bên đổ lỗi vẫn chưa ai trả lời.
+- **Cập nhật 2026-08-25 (`decisions.md` D-15) — hạ khỏi CHẶN:** đã rõ thêm — bên **meeting-note**
+  (mình) cung cấp IFrame + API + tài khoản + tài liệu; bên **khách "Ecabinet"** là bên **thực hiện
+  tích hợp**, cần cung cấp domain tích hợp trước. Câu hỏi gốc (ai làm phần nào) coi như đã trả lời
+  đủ để tiếp tục thiết kế test — hạ khỏi nhóm CHẶN. **Vẫn treo (không chặn nữa, chỉ ghi nhận):** tài
+  liệu hợp đồng bằng văn bản, ai quyết khi hai bên đổ lỗi cho nhau.
 - **Cần ai trả lời:** PM
 
 ---
 
-### Q-MYM-30 · 🔴 CHẶN — Hệ khách gọi vào cổng nào: `443` hay `8443`?
+### Q-MYM-30 · Hệ khách gọi vào cổng nào: `443` hay `8443`? — ĐÃ ĐÓNG phần chặn 2026-08-25 (D-15)
 - **Điền vào:** `API-MAP.md` §1 — bảng ba lớp; và `README.md` §6 dòng `BASE_URL (API + Auth + SignalR)`
 - **Phát sinh:** lượt dò 2026-08-19 phát hiện **hai cổng hành xử khác nhau** trên cùng đường dẫn
   (`API-MAP.md` §8): `:8443` trả `403`/`404` đúng, còn `mymeeting.vn` (443) trả **`200 OK` + HTML**
@@ -386,9 +401,13 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
   - Cổng 443 là proxy có **danh sách tiền tố** cố ý, hay cấu hình thiếu? Danh sách đó gồm những gì?
   - Cổng 8443 có mở ra ngoài cho đối tác không, hay chỉ nội bộ? Có tường lửa/IP allowlist không?
   - CORS cấu hình cho origin nào — hệ khách gọi từ trình duyệt được không?
-- **Ảnh hưởng:** **quyết định bắn vào đâu để test**. Test trên cổng này rồi kết luận cho cổng kia là
-  sai — hai cổng đã chứng minh là hành xử khác nhau. Và nếu hệ khách đi cổng 443 thì họ **không phân
-  biệt được** *thiếu quyền* với *thành công* (ứng viên bug #8).
+- **Cập nhật 2026-08-25 (`decisions.md` D-15):** **cổng = 443**, đã chốt. Câu hỏi "bắn vào đâu để
+  test" — thứ khiến mục này CHẶN — đã trả lời, hạ khỏi CHẶN. 3 gạch đầu dòng còn lại (danh sách tiền
+  tố proxy, 8443 có mở ra ngoài không, CORS origin nào) **vẫn treo nhưng không còn chặn** thiết kế
+  test, chỉ là chi tiết kỹ thuật cần biết thêm.
+- **Ảnh hưởng:** ~~quyết định bắn vào đâu để test~~ (đã xong — 443). Và nếu hệ khách đi cổng 443 thì
+  họ **không phân biệt được** *thiếu quyền* với *thành công* (ứng viên bug #8, đã đóng — xem
+  `defects/BUG-LIST.md` § "Đã sửa/đóng").
 - **Ràng buộc kèm theo cho mọi case API của dự án này:** assert **`Content-Type: application/json`**
   hoặc một trường trong body, **không được** chỉ assert mã trạng thái — nếu không, case sẽ PASS trên
   endpoint không tồn tại (`E-01`).
@@ -405,6 +424,10 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Ảnh hưởng:** **không có cái này thì không test được đúng cách hệ khách sẽ gọi.** Token của
   `user_QC` là token người dùng — quyền khác, vòng đời khác. Test bằng token người rồi kết luận cho
   máy là sai phép đo (`E-02`).
+- **Cập nhật 2026-08-24** (`reports/ui/EXPLORATORY-LOGIN-20260824.md` mục 5): mock
+  `integration-sandbox.ddns.net` có ô "Mã ứng dụng: `STT_HopKhongGiay`" + mật khẩu ứng dụng + nút
+  "Lấy phiên máy chủ" — có thể là hiện thân của cơ chế machine token, nhưng **chưa xác nhận được**
+  vì không có mật khẩu ứng dụng để thử (`K-01`, không đoán).
 - **Cần ai trả lời:** Dev
 
 ---
@@ -464,20 +487,6 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
 - **Ảnh hưởng:** độ chính xác của 3 TC biên dung lượng. TC giữa đã viết theo hướng chạy cả hai kích
   thước để tự tìm ra câu trả lời — nhưng vẫn nên hỏi cho nhanh.
 - **Cần ai trả lời:** Dev
-
----
-
-### Q-MYM-36 · 🔴 CHẶN — Được dùng giọng người thật làm mẫu nhận dạng không?
-- **Điền vào:** `README.md` §7 — bảng fixture giữ lâu; và `decisions.md` khi chốt
-- **Phát sinh:** UC-10 (27 TC) lấy mẫu giọng từ 7 file ghi âm họp thật trong `Audio_data_test/Audios/`
-- **Vấn đề:** đưa giọng người đang làm việc vào hệ thống làm hồ sơ nhận dạng là tạo **dữ liệu sinh
-  trắc**. Những người trong ghi âm có đồng ý không? Hồ sơ tạo ra xoá được hết sau test không — TC
-  `Xoá hồ sơ người nói rồi đọc lại xác nhận đã mất thật (D-02)` chính là để kiểm chuyện này, và nếu
-  xoá chỉ đánh dấu thì dấu giọng vẫn nằm lại trong hệ.
-- **Không giải quyết được bằng "đây là staging":** staging vẫn là hệ thật, vẫn lưu embedding giọng.
-  `decisions.md` D-09 đã ghi rõ điều này.
-- **Ảnh hưởng:** **chặn toàn bộ 27 TC của UC-10** — chặn về **pháp lý**, không phải kỹ thuật (`D-04`).
-- **Cần ai trả lời:** PO / pháp chế
 
 ---
 
@@ -574,5 +583,82 @@ Q-MYM-01/02 đóng ngày 2026-08-20: **staging, được mutate** (D-09) → 153
   hai cách xử lý khác nhau (một bên là bug của mình, một bên phải đăng nhập lại).
 - **Hỏi cụ thể:** server có restart lúc đó không · phiên có bị purge theo lịch không · `refresh_token`
   có sống qua restart không · đối tác nên phát hiện tình huống này bằng dấu hiệu gì
-- **Ảnh hưởng:** chặn phần còn lại của lượt chạy 21/08 (dọn dẹp chưa xong)
-- **Cần ai trả lời:** Dev / vận hành
+- **Cập nhật 2026-08-25 (`decisions.md` D-22):** Dev xác nhận **KHÔNG có cơ chế tự restart, KHÔNG có
+  job xoá session** — cả hai giả thuyết bị loại, sự kiện vẫn chưa giải thích được. Dev tự đánh giá
+  **có thể là bug**, cần check kỹ vì phiên họp thật có thể kéo dài cả ngày (ảnh hưởng cao nếu tái
+  diễn). **Vẫn treo:** nguyên nhân gốc, `refresh_token` có sống qua tình huống này không, dấu hiệu
+  nhận biết cho đối tác.
+- **Ảnh hưởng:** chặn phần còn lại của lượt chạy 21/08 (dọn dẹp chưa xong). Nâng mức — nghi vấn bug
+  thật ảnh hưởng cao, không còn nghi ngờ là vận hành bình thường.
+- **Cập nhật 2026-08-25 lần 2 (QA quyết định):** **chưa log** — muốn **kiểm tra lại** trước khi log
+  bug, thay vì log ngay theo triệu chứng đơn lẻ 21/08.
+- **Cập nhật 2026-08-25 lần 3:** đã có kế hoạch tái hiện cụ thể (theo dõi token định kỳ trong nhiều
+  giờ, xem đề xuất trong chat 2026-08-25) nhưng **QA chưa muốn bắt đầu ngay — để tạm đó**. Chưa chạy.
+- **Cần ai trả lời:** QA quyết định khi nào bắt đầu tái hiện
+
+---
+
+### Q-MYM-45 · UI chỉnh sửa biên bản cuộc họp — khách yêu cầu thêm, chưa rõ phạm vi/thời điểm sẵn sàng
+- **Điền vào:** `README.md` §3 — bảng module trong phạm vi
+- **Phát sinh:** dev báo 2026-08-24 (`decisions.md` D-12) — khách yêu cầu thêm UI chỉnh sửa biên bản
+  cuộc họp, hiện dev **đang xử lý**, chưa xong.
+- **Vấn đề:** đây có phải chức năng khác với "sửa tay transcript" đã có sẵn trong scope "Chi tiết
+  bóc băng" (README §3), hay là sửa **biên bản/tóm tắt AI** (khác transcript thô)? Bao giờ sẵn sàng
+  để test? Có tính vào phạm vi đợt test tích hợp hiện tại hay dời sang đợt sau?
+- **Ảnh hưởng:** nếu tính vào đợt hiện tại thì cần blueprint + TC riêng (`K-05`) trước khi test; nếu
+  không thì chỉ cần ghi nhận để không quên.
+- **Cần ai trả lời:** dev / PO
+
+---
+
+### Q-MYM-46 · Cổng admin thứ hai ở `:8443/` ("System Controller") — dữ liệu tĩnh hay thật? Có `Host admin` lộ ra ngoài
+- **Điền vào:** `README.md` §6 — môi trường
+- **Phát sinh:** khám phá 2026-08-24 khi kiểm tra cơ chế chọn tenant. Ngoài SPA `mymeeting.vn`,
+  `https://mymeeting.vn:8443/` (sau đăng nhập, hoặc lúc chưa đăng nhập) trả về một trang admin khác
+  hẳn — tự nhận "System Controller" / "Admin Dashboard", có link "Help Center → abp.io/docs" (dấu
+  hiệu template mẫu ABP chưa custom). Trang này có **hai lối đăng nhập tách biệt: "Tenant admin"
+  và "Host admin"** (`/Account/Login` vs `/Account/HostLogin`).
+- **Vấn đề:**
+  1. Số liệu hiển thị ("33 meetings / 99.1% accuracy / 30h / Total users: 1") **giống hệt nhau** dù
+     đăng nhập bằng `qc@mail.com` có/không kèm `__tenant` param khác — nghi là **dữ liệu demo tĩnh
+     của template**, chưa nối vào dữ liệu thật của tenant đang đăng nhập. Chưa đủ bằng chứng kết
+     luận, cần dev xác nhận đây có phải trang thật đang dùng không.
+  2. Lối **"Host admin"** (`/Account/HostLogin`) lộ công khai — có nên tồn tại ở môi trường mà đối
+     tác/khách có thể chạm tới không? Chưa thử đăng nhập (không đoán mật khẩu — `K-01`, `D-04`).
+- **Ảnh hưởng:** nếu trang này thật và không lọc theo tenant, đây là rò rỉ dữ liệu chéo tenant; nếu
+  `Host admin` lộ ra ngoài phạm vi tích hợp thì là rủi ro bảo mật cần dev xác nhận trước khi coi là
+  bug.
+- **Cần ai trả lời:** Dev
+
+---
+
+### Q-MYM-48 · Không có ngưỡng độ dài/ký tự cho các textbox trên mock "Họp không giấy"
+- **Điền vào:** `testcases/sandbox-ui/blueprint_sandbox-ui_20260824.md` khi chốt
+- **Phát sinh:** gen TC `MM_INTEG` 2026-08-24 (skill `ui-checklist`) — 3 form (đăng nhập, tạo cuộc
+  họp, tạo người dùng) không có thuộc tính `maxlength` hay ngưỡng nào quan sát được
+- **Vấn đề:** không viết được nhánh BVA cho username/password/mã cuộc họp/tiêu đề — chỉ có 1 TC EG
+  chung dò ký tự đặc biệt cơ bản mỗi UC liên quan
+- **Ảnh hưởng:** nhỏ — mock nội bộ, không phải hệ khách thật
+- **Cần ai trả lời:** Dev (không bắt buộc trả lời sớm)
+- **Cập nhật 2026-08-24 (Jordan review, `tất cả`):** mitigation đã có TC —
+  `MM_INTEG_10/26/43` dò ký tự đặc biệt/Unicode/chuỗi dài ở cả 3 UC liên quan. Câu hỏi gốc (ngưỡng
+  thật là bao nhiêu) vẫn treo.
+
+---
+
+### Q-MYM-50 · `tc-data/` bộ 175 TC có ~50 tham chiếu tiền đề bị hỏng — không đoán lại được ID gốc
+- **Điền vào:** không có file đích cụ thể — đây là lỗi trong chính nguồn dữ liệu TC
+  (`testcases/api-v2/tc-data/part1-4.js`), không phải nghiệp vụ sản phẩm
+- **Phát sinh:** 2026-08-25, khi tra tiền đề của MM_API_151 (và các case UC-10 khác) để chạy lại sau
+  khi có `Audios/` + token DEV — thấy tiền đề trỏ tới chuỗi dạng
+  `«««...MM_API_102»»»...{1 chữ số}»»` thay vì một ID case thật
+- **Vấn đề:** grep toàn bộ `tc-data/` ra **~50 chỗ** cùng dạng hỏng (8 ở part1, 5 ở part2, 11 ở
+  part3, 26 ở part4). `git log -p` xác nhận lỗi có sẵn từ commit `d225b25` ("ap toan bo 33 phat hien
+  review cua Jordan — 160 -> 175 TC") — nghi một lượt tìm-thay-thế để renumber ID sau khi chèn case
+  mới bị lỗi regex, xoá mất ID gốc, chỉ còn sót lại 1 chữ số cuối. **Không đoán lại ID gốc** (`K-01`)
+  — không có cách xác định chắc chắn case tiền đề thật sự là gì chỉ từ 1 chữ số còn sót
+- **Ảnh hưởng:** chặn toàn bộ nhóm case phụ thuộc tiền đề bị hỏng — chủ yếu UC-10 (giọng nói,
+  MM_API_151/152/153/156/158/161/162/163/164/167…) và một số case cấu hình PUT/khôi phục. Không chặn
+  case không có tiền đề hoặc tiền đề còn nguyên (như MM_API_62 vừa chạy được)
+- **Cần ai trả lời:** người đã chạy lượt renumber gốc (nếu còn nhớ ánh xạ ID cũ→mới), hoặc QA quyết
+  định viết lại tiền đề cho các case này từ đầu (đọc lại nghiệp vụ, không suy đoán từ mảnh còn sót)

@@ -68,12 +68,11 @@ routes:
       - digital-gov
       - thon-ban-so
 
-  # FILL_ME là CỐ Ý — chưa chốt bug MyMeeting log vào board nào (pending/ Q-MYM-20).
-  # Để nguyên cho tới khi PM trả lời: log-bug sẽ dừng lại hỏi thay vì log nhầm sang eCabinet.
+  # Chốt 2026-08-25 (Q-MYM-20): log chung board Portal, cùng quy ước với MTTQ.
   MyMeeting:
     repoRoot: projects/MyMeeting
-    adoProject: FILL_ME
-    adoTeam:
+    adoProject: Portal
+    adoTeam: Portal Team
     workItemType: Issue
     bugListFile: projects/MyMeeting/defects/BUG-LIST.md
     aliases:

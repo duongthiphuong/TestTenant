@@ -111,7 +111,10 @@ POST api/v{version}/finetune/webhooks/convert-completion       allowAnonymous: t
 vệ bằng chữ ký HMAC, secret trong header, hoặc chặn IP ở tầng mạng. Nhưng nếu **không có** lớp nào
 trong số đó thì bất kỳ ai cũng gửi được kết quả bóc băng giả vào hệ thống.
 
-**Phải hỏi dev bảo vệ bằng gì**, không tự kiểm chứng.
+**Đã kiểm tra 2026-08-25 (lane `security`, `decisions.md` D-23):** POST ẩn danh với `taskId` giả tới
+cả 3 endpoint (đúng path `api/v2/...`, xác nhận qua `api-definition`) → **cả 3 đều 401**, không xử
+lý payload giả. Không tái hiện được đường tấn công bằng request trần. Cơ chế bảo vệ chính xác vẫn
+chưa rõ (401 trả về HTML thay vì JSON — nghi liên quan `BUG-MYM-002`, chưa kết luận).
 
 ### 4.2 Xuất danh sách người dùng mở ẩn danh — Q-MYM-27
 
@@ -121,8 +124,11 @@ GET api/identity/users/export-as-csv     allowAnonymous: true
 ```
 
 Đây là endpoint của module ABP Identity. ABP **thường** để ẩn danh nhưng chặn bằng **token tải một
-lần** sinh ra từ một lời gọi đã xác thực trước đó. Cần dev xác nhận đúng là như vậy.
-**Không tự thử** — nếu không có token thì lượt thử đó kéo về dữ liệu người dùng thật (`D-04`).
+lần** sinh ra từ một lời gọi đã xác thực trước đó.
+
+**Đã kiểm tra 2026-08-25 (lane `security`, `decisions.md` D-23) — XÁC NHẬN AN TOÀN:** không kèm
+`token` → 400 "Token field is required". Kèm token giả → 401, thân rỗng (token có validate giá trị
+thật). Không có dữ liệu người dùng thật nào bị lộ (`D-04`) ở bất kỳ lượt gọi nào. Đóng Q-MYM-27.
 
 ### 4.3 Tải file công khai — Q-MYM-28
 

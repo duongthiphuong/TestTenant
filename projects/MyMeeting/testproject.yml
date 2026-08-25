@@ -1,0 +1,79 @@
+# testproject.yml — MyMeeting: bộ UI "Họp không giấy" (sandbox mock)
+# Lượt chạy 2026-08-24 · MM_INTEG_01..54 · testcases/sandbox-ui/
+
+project: mymeeting-sandbox-ui
+env: stag                            # mock nội bộ + mymeeting.vn (staging thật, decisions.md D-09)
+
+targets:
+  - https://integration-sandbox.ddns.net     # app "Họp không giấy" (mock, decisions.md D-12)
+  - https://mymeeting.vn                     # backend thật nhúng qua iframe/OAuth popup
+
+source:
+  testcases: testcases/sandbox-ui/testcase_sandbox-ui_20260824.xlsx
+
+accounts_file: account.md
+#   hkg_admin / hkg_staff — tài khoản mock "Họp không giấy"
+#   user_DEV — tài khoản MyMeeting thật, dùng theo quyết định "chỉ test trên dev" (decisions.md D-14)
+#   user_QC KHÔNG dùng cho lượt này (D-14 mục 2: giữ nguyên cho bộ 175 TC /api/v2 riêng)
+
+env_gate:
+  enabled: true
+  canary: open_admin_page            # đăng nhập hkg_admin → /meetings tải được là canary rẻ nhất
+  canary_timeout_ms: 120000
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.mymeeting-sandbox-ui.json
+  api_map: cache/api.mymeeting-sandbox-ui.json
+  replay_dir: replay/mymeeting-sandbox-ui
+
+mutations_allowed: true              # bộ TC có case tạo/sửa/xoá user + cuộc họp (D-01/D-02 đã thiết kế trong TC)
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST"              # khớp tiêu đề cuộc họp "QA-AUTOTEST ..." và username "qa-autotest-..."
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false                          # ET-01/ET-02 chạy riêng, có người lái — không tự động trong lượt này
+
+testdata:
+  generate: false                    # bộ TC đã tự chứa giá trị cụ thể (EG/EP), không cần sinh thêm — Q-MYM-48: không có ngưỡng để sinh BVA
+
+legal_refs: []
+
+security:
+  allowed: false   # đã dùng 1 lần 2026-08-25 (Q-MYM-26/27, xem decisions.md D-23) — trả về false, không kế thừa cho lượt sau (AGENTS.md)
+
+perf:
+  samples: 10
+  paths: []
+  thresholds: {}
+  load_allowed: false
+
+evidence:
+  dir: evidence
+  screenshot_on_pass: true
+  full_page_on_fail: true
+  video_on_fail: true
+  trace_on_fail: true
+  console_network_on_fail: true
+  mask_pii: true                     # bắt buộc: che JWT ở /admin/connection (D-04), che tên thật ở /settings
+
+concurrency: 5                       # site nhỏ, tenant dùng chung với dev — không cần cao
+timeout_ms: 10000
+slow_ops:
+  upload_processing_ms: 90000
+
+high_risk_cases: []                  # không có case tải nặng/brute-force trong bộ này
+
+report:
+  group_similar_failures: true
+  customer_summary: false

@@ -24,9 +24,13 @@ Hai chế độ dùng:
 
 Ngoài ra có phần **cấu hình** cho việc bóc băng (⚠ CHƯA CÓ chi tiết — Q-MYM-15).
 
-**Phạm vi đợt test này (theo PO, 2026-08-19):** không phải test toàn bộ MyMeeting, mà test
-**việc nhúng phần *phiên họp trực tuyến*, *chi tiết bóc băng* và *cấu hình* của MyMeeting vào hệ
-thống Họp không giấy của khách**.
+**Phạm vi đợt test này (theo PO, 2026-08-19; thu hẹp bởi dev 2026-08-24, `decisions.md` D-12):**
+không phải test toàn bộ MyMeeting, mà test **việc nhúng phần *phiên họp trực tuyến*, *chi tiết bóc
+băng* và *cấu hình* của MyMeeting vào hệ thống Họp không giấy của khách** — cụ thể là ba mảnh:
+**phiên live (diễn biến cuộc họp)** + **chi tiết bóc băng** + **danh sách kết quả bóc băng**.
+
+> Khách đã yêu cầu thêm **UI chỉnh sửa biên bản cuộc họp** — dev đang xử lý, **chưa sẵn sàng test**,
+> chưa tính vào phạm vi đợt này (Q-MYM-45).
 
 > ⚠ **Hệ Họp không giấy của khách là hệ của bên thứ ba, do đơn vị khác phát triển.** Nó **không
 > phải** dự án [`projects/HKG`](../HKG/README.md) (eCabinet) trong kho này — hai thứ trùng tên gọi
@@ -52,9 +56,9 @@ trong một tenant** — nhưng không nói ai được xem/sửa/xoá task củ
 | Vai trò | Là ai ngoài đời | Làm được gì | Tài khoản test |
 |---|---|---|---|
 | **Quản trị tenant** | người quản lý cả tenant | **62 quyền**, gồm `AbpIdentity.Users.Create/Delete/ManagePermissions` và **18 quyền `STTBusiness.*`** (xem [`API-MAP.md` §7.3](API-MAP.md)) | ✓ `user_QC` — chính là tài khoản đang có |
-| Người dùng thường (ít quyền hơn) | người chỉ tải ghi âm lên và xem kết quả | ⚠ CHƯA CÓ — Q-MYM-06. Cần để chứng minh chiều ngược lại của ma trận quyền | ⚠ CHƯA CÓ — Q-MYM-06 |
-| Người dùng tenant khác | dùng để kiểm truy cập chéo (IDOR) | không được thấy task của tenant khác | ⚠ CHƯA CÓ — Q-MYM-06 |
-| Vai trò phía hệ khách | ⚠ CHƯA CÓ — hệ bên thứ ba, chưa có tài liệu | ⚠ CHƯA CÓ — Q-MYM-05 | ⚠ CHƯA CÓ — Q-MYM-05 |
+| Người dùng thường (ít quyền hơn) | — | **KHÔNG TỒN TẠI** trong MyMeeting — QA xác nhận 2026-08-25 (`decisions.md` D-26): sản phẩm không có vai trò nào thấp quyền hơn Quản trị tenant, không phải thiếu tài khoản tạm thời | N/A — không có vai trò này để cấp tài khoản |
+| Người dùng tenant khác | dùng để kiểm truy cập chéo (IDOR) | không được thấy task của tenant khác — **đã xác nhận đúng**, 6/7 TC chéo tenant PASS (D-25) | ✓ `user_DEV` — tenant khác `user_QC` |
+| Vai trò phía hệ khách | ⚠ hệ thật CHƯA CÓ tài liệu — Q-MYM-05. Trên bản **mock**: `admin`, `staff` — quyền cụ thể mỗi vai trò chưa dò | ⚠ hệ thật CHƯA CÓ — Q-MYM-05 | `hkg_admin`, `hkg_staff` (mock, `account.md`) |
 
 > Đợt này test **tích hợp**, nên thiếu tài khoản ở **một trong hai bên** là chặn cả đợt, không phải
 > chặn một nửa.
@@ -201,12 +205,12 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | | |
 |---|---|
 | **BASE_URL (giao diện)** | `https://mymeeting.vn` — SPA React, `client_id` `STT_Server_React` |
-| **BASE_URL (API + Auth + SignalR)** | `https://mymeeting.vn:8443` — .NET/ABP + OpenIddict. **Cùng một host cho cả ba** |
+| **BASE_URL (API + Auth + SignalR)** | `https://mymeeting.vn:8443` — .NET/ABP + OpenIddict. **Cùng một host cho cả ba**. Đây là cổng QA tự test trực tiếp API; **hệ khách (Ecabinet) sẽ gọi vào qua cổng 443** (`decisions.md` D-15, 2026-08-25 — đóng phần chặn của Q-MYM-30) |
 | **Cấp môi trường** | **staging** — chốt 2026-08-20 (`decisions.md` D-09) |
 | **Xác thực** | OAuth2 `authorization_code` + PKCE (S256); token: `POST :8443/connect/token`. Máy chủ khai báo hỗ trợ cả grant `password` → có thể lấy token không cần trình duyệt (chưa thử) |
 | **Hợp đồng API** | **Swagger đối tác** (dev cấp 2026-08-20): [`docs/swagger-v2-tich-hop.json`](docs/swagger-v2-tich-hop.json) — 29 path / 40 operation, đây là bề mặt hệ khách gọi (`decisions.md` D-07). Toàn bộ API nội bộ 471 endpoint: `GET :8443/api/abp/api-definition`, không cần đăng nhập. Xem [`API-MAP.md`](API-MAP.md) §9 |
-| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MYM-01 (có staging riêng không? bản nhúng cho khách chạy ở đâu?) |
-| **Hệ phía đối tác** | Họp không giấy **của khách** — bên thứ ba, đơn vị khác phát triển. Tên hệ · URL · môi trường thử: ⚠ CHƯA CÓ — Q-MYM-05. **Không phải** [`projects/HKG`](../HKG/README.md) |
+| **Hệ khác cùng tồn tại** | Không có staging riêng — `mymeeting.vn` vừa là nơi QA test vừa là môi trường mock tích hợp trỏ vào (`decisions.md` D-09 đóng Q-MYM-01, 2026-08-20). Bản nhúng cho khách: xem dòng "Hệ phía đối tác" ngay dưới |
+| **Hệ phía đối tác** | Họp không giấy **của khách**, tên **"Ecabinet"** (`decisions.md` D-15, 2026-08-25) — bên thứ ba, đơn vị khác phát triển. **Không phải** [`projects/HKG`](../HKG/README.md) dù trùng tên — đã xác nhận trực tiếp với QA, hai hệ khác nhau, đừng suy diễn chéo. Yêu cầu chính của khách: Phiên Live + xem lại diễn biến phiên họp; khách chưa có yêu cầu bằng văn bản. Tên đơn vị phát triển thật · URL thật · môi trường thử thật: ⚠ CHƯA CÓ — Q-MYM-05 (phần lõi vẫn treo). **Có bản MOCK để test** (`decisions.md` D-12, 2026-08-24): `https://integration-sandbox.ddns.net/`, do chính đội dev tự dựng — **không phải hệ thật**, chưa xác nhận khớp hệ thật |
 | Tài khoản | `account.md` (đã `.gitignore`, **không commit**) — dùng alias `user_QC` trong mọi file kết quả. Đăng nhập được từ 2026-08-19, tenant **"QC Tech Meeting Note"** (`decisions.md` D-05) |
 | **Được mutate dữ liệu** | **CÓ** — vẫn phải dọn ngay sau từng case (`D-01`) |
 | **Có dữ liệu thật của người dùng** | Không phải dữ liệu khách (staging), **nhưng có giọng và tên thật của team** — `D-04` vẫn áp dụng |
@@ -241,7 +245,7 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 |---|---|
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/README.md` | câu hỏi chưa ai chốt — **38 câu đang treo**, 7 câu chặn |
+| `pending/README.md` | câu hỏi chưa ai chốt — số đếm nằm ở dòng đầu file, **đọc trực tiếp**, đừng chép số ra chỗ khác (dễ lệch, đã từng lệch) |
 | `docs/swagger-v2-tich-hop.json` | **hợp đồng tích hợp chính thức** — Swagger dev cấp 2026-08-20 |
 | `API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
 | `automation/postman/` | bộ Postman 42 request — có guard `E-01` và bộ đối chứng hai cổng |
@@ -265,8 +269,8 @@ Tài liệu nguồn, xếp theo mức tin cậy để viết test:
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 
-**`defects/BUG-LIST.md` là sổ gốc.** ADO project: ⚠ CHƯA CÓ — Q-MYM-20 (`bug-routing.yml` đang để
-`FILL_ME`, cố ý — để `log-bug` dừng lại hỏi thay vì log nhầm sang board khác).
+**`defects/BUG-LIST.md` là sổ gốc.** ADO project: **Portal**, team **Portal Team** — log chung board
+với MTTQ, chốt 2026-08-25 (`decisions.md` D-27, đóng Q-MYM-20).
 Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá → **xoá khỏi file**.
 
 **Bug tích hợp thuộc bên nào** phải chốt trước khi log. Hệ khách do **đơn vị khác** phát triển —
@@ -302,14 +306,16 @@ newman run projects/MyMeeting/automation/postman/mymeeting.postman_collection.js
   nhưng vẫn ghi lại quan sát để làm mốc so sánh cho đợt sau.
 - **`200 OK` không chứng minh bóc băng đúng.** Task `completed` mà transcript rỗng/cụt vẫn là
   `completed`. Mọi case phải kiểm nội dung trả về, không chỉ mã trạng thái.
-- **Không tự chọn ngưỡng chất lượng** (`K-01`). Các con số 95% / 90% / 85% / 75% trong tài liệu
-  giới thiệu là **tài liệu bán hàng**, chưa ai xác nhận là cam kết nghiệm thu — Q-MYM-09.
+- **Không tự chọn ngưỡng chất lượng** (`K-01`). Các con số 95% / 90% / 85% / 75% **LÀ cam kết nghiệm
+  thu** (`decisions.md` D-20, 2026-08-25) — không còn là "chỉ tài liệu bán hàng". Công thức đo cụ thể
+  (WER? CER?) vẫn chưa chốt — Q-MYM-09.
 - **Hai máy trạng thái** (§4.1): trước khi kết luận "trạng thái sai", phải đọc **cả hai** trường
   gốc, không chỉ nhìn UI.
 - **Không commit audio và transcript họp thật** (`D-04`) — kể cả repo private. Xem Q-MYM-16.
 - **Kết quả AI có thể không tất định.** Dữ liệu prod cho thấy **cùng một file** chạy hai lần lệch
-  nhau **3 lần** về thời gian xử lý (§12). Chưa chốt Q-MYM-10 thì **không được** kết luận "lần này
-  chậm/tệ hơn lần trước → có bug" (`E-04`).
+  nhau **3 lần** về thời gian xử lý (§12). QA xác nhận (`decisions.md` D-21, 2026-08-25) đây **KHÔNG
+  bình thường** — nghi vấn hiệu năng thật, đang chờ Dev xác nhận nguyên nhân trước khi log bug
+  (Q-MYM-10 chưa đóng hẳn).
 - **Model sẽ được train lại giữa chừng.** Mọi báo cáo phải ghi **phiên bản model** vào dấu vân tay
   môi trường, nếu không thì đợt sau không so sánh được với đợt này (`E-02`) — Q-MYM-19.
 
@@ -325,7 +331,7 @@ bên phát triển gửi kèm. Dùng làm **mốc đối chứng** (`E-04`) và 
 | Task | 51 (`completed` 37 · `failed` 8 · `cancelled` 6) | báo cáo HTML ghi "53 tổng task" — lệch 2, chưa rõ vì sao |
 | Realtime factor (trung vị) | **0,298** | khớp mức "20–50% thời lượng" tài liệu nêu |
 | Realtime factor (biên) | **14,9% → 248,6%** | **max vượt xa mức 50% tài liệu cam kết** — Q-MYM-10 |
-| Dung lượng file | 0,6 MB → **293,66 MB** | chưa biết trần thật — Q-MYM-08 |
+| Dung lượng file | 0,6 MB → **293,66 MB** | **trần = 500 MB** (`decisions.md` D-19, 2026-08-25; đơn vị 1024/1000 chưa chốt — Q-MYM-35). Trần thời lượng vẫn chưa biết — Q-MYM-08 |
 | Thời lượng audio | 0,4 phút → **213 phút** (3,5 giờ) | |
 | `CompletionAssignmentRate` | 0,9895 → 0,9947 | luôn ~0,99, dải rất hẹp — cần hiểu nó đo gì trước khi dùng |
 
@@ -334,7 +340,7 @@ bên phát triển gửi kèm. Dùng làm **mốc đối chứng** (`E-04`) và 
 | Lỗi | Số lần | Chi tiết |
 |---|---|---|
 | `Task interrupted by application restart` | 5 | file lớn (173 MB, 183 MB); **cùng một file thử lại 3 lần đều chết** → nghi không có resume/retry — Q-MYM-11 |
-| `Format not recognised` với `.m4a` | 2 | file 11 MB, chết sau 11–27 giây. Tài liệu kiến trúc **ghi M4A được hỗ trợ**, FAQ chỉ ghi MP3/WAV — Q-MYM-07 |
+| `Format not recognised` với `.m4a` | 2 | file 11 MB, chết sau 11–27 giây. **M4A CÓ trong danh sách định dạng hỗ trợ chính thức** (`decisions.md` D-19, 2026-08-25) — càng chắc đây là bug thật, xem `defects/BUG-LIST.md` § "Ứng viên — chưa qua cổng QA" #1. Q-MYM-07 đã đóng |
 | `failed` **không có thông báo lỗi** | 1 | task `AGS.m4a` 173 MB, cột lỗi rỗng → người dùng không biết vì sao |
 
 **Hai quan sát khác đáng chú ý:**
