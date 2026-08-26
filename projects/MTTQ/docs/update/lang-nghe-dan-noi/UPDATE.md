@@ -5,7 +5,8 @@
 > **Cùng file Figma:** Portal KH → `projects/Portal/docs/figma/portal-khanh-hoa/` · GGOV → `projects/DiGo/docs/figma/ggov/`.  
 > **Mục đích:** Gen lại TC mà không miss cái cũ · chung · đổi.  
 > **Baseline:** `README.md` · `docs/chung/luong-nghiep-vu.md` (UAT 2026-08-10).  
-> **Design mới:** [`LUONG-HE-THONG.md`](./LUONG-HE-THONG.md) · hỏi BA: [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md).
+> **Design mới:** [`LUONG-HE-THONG.md`](./LUONG-HE-THONG.md) · hỏi BA: [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md).  
+> **BA chốt 2026-08-26:** `decisions.md` **D-06** · SLA: [`SLA-TEST.md`](./SLA-TEST.md). **Chưa gen TC** cho đến khi QA ra lệnh.
 
 ---
 
@@ -36,9 +37,9 @@ Thứ tự đọc: file này → `LUONG-HE-THONG.md` → MTTQ README / `luong-ng
 |---|---|---|---|---|
 | G-01 | Hai cấp xã / tỉnh | `QT_XA` / `QT_TINH` | TH1 / TH2 | Giữ case theo cấp |
 | G-02 | MTTQ → HĐND → UBND (± Sở tỉnh) | B1–B3 (+ Sở) | Ba nhánh phân loại/xử lý | PQ / INT |
-| G-03 | Chuyển lên tỉnh / xuống xã | Move QT | Điểm rẽ TH1/TH2 | Case Move — khớp nhãn UI |
-| G-04 | Chuyển ngang (xã khác…) | Có | Có trên sơ đồ | Case chuyển địa bàn |
-| G-05 | Đơn vị hỗ trợ | `R-02c` | “thêm đơn vị hỗ trợ” | `PQ-06.x` |
+| G-03 | Chuyển lên tỉnh / xuống xã | Move QT | Điểm rẽ TH1/TH2; **giữ mã HS** (A-06); TT lên tỉnh = Đã chuyển cho … tỉnh (A-07) | Case Move — khớp nhãn UI |
+| G-04 | Chuyển ngang (xã khác…) | Có | Có trên sơ đồ; TT kiểu MTTQ xã tiếp nhận + tên xã; lý do bắt buộc (M-21) | Case chuyển địa bàn |
+| G-05 | Đơn vị hỗ trợ | `R-02c` | hỗ trợ; **xử lý chính** đóng + tên công khai (M-19) | `PQ-06.x` |
 | G-06 | Trả kết quả + công khai | B4 XA / B6 TINH | Đạt → trả KQ + công khai | PUB |
 | G-07 | Dân gửi → xử lý → nhận KQ | Có | `312-17` | PUB + E2E — xem Đ-05 |
 
@@ -46,23 +47,22 @@ Thứ tự đọc: file này → `LUONG-HE-THONG.md` → MTTQ README / `luong-ng
 
 ## 2. ĐÃ ĐỔI
 
-### Đ-01 · Cổng tiếp nhận đầu
+### Đ-01 · Cổng tiếp nhận đầu — **ĐÃ CHỐT C-08**
 
 Baseline: **MTTQ** B1 tiếp nhận & phân loại.  
-Figma: **Ban DC GS&PBXH** tiếp nhận · duyệt · biên soạn → rồi mới MTTQ phân loại.
+Figma + BA: **Ban DC GS&PBXH** và **MTTQ** = **2 vai trò / 2 queue**. Ban biên soạn lại nội dung KN + tệp (M-22). Sau Ban: cán bộ **chọn tay** nhánh (A-02).
 
-→ Viết lại sau khi BA chốt 1 hay 2 queue (C-08).
+→ Gen/sửa case 2 queue + phân quyền 2 role + biên soạn.
 
-### Đ-02 · Vòng Đạt / Không đạt
+### Đ-02 · Vòng Đạt / Không đạt — **ĐÃ CHỐT M-20**
 
-Figma: gửi KQ lên cấp trên đánh giá → Đạt = công khai · Không đạt = thu hồi / xử lý lại.  
-Baseline README đã chốt không mô tả máy này như vòng riêng.
+Gửi KQ lên cấp trên đánh giá → Đạt = công khai (cờ bắt buộc? còn **C-04**) · Không đạt = **trả lại**, xử lý chính xử lý lại, **không giới hạn** lần (**không** gọi thu hồi).
 
-→ Thêm/sửa case đánh giá + loop; không map “hết bước = PUBLIC_DONE” nếu UAT theo design mới.
+→ Thêm/sửa case đánh giá + loop trả lại; công khai tên **xử lý chính** (M-19).
 
-### Đ-03 · “Xử lý ngay”
+### Đ-03 · “Xử lý ngay” — **chốt một phần A-05**
 
-Nhiều nhánh tự xử lý không gửi đánh giá — cần BA (A-03).
+Mọi cơ quan các bước **đều có quyền** xử lý ngay. Tiêu chí *bắt buộc* gửi đánh giá cấp trên còn treo **A-03**.
 
 ### Đ-04 · Trung ương
 
@@ -70,11 +70,12 @@ Baseline: `QT_TINH` B5 · `CENTRAL_FOLLOWING`. Figma TH1/TH2: **không thấy**.
 
 → Không xóa case; probe UAT / hỏi BA.
 
-### Đ-05 · Luồng người dân (`312-17`, `316-1031`, `316-1138`)
+### Đ-05 · Luồng người dân — **ĐÃ CHỐT phần lớn (D-06)**
 
-OTP ĐK 1 lần · ĐN SĐT+MK · bắt buộc tài khoản khi gửi · autofill khóa họ tên/SĐT · không OTP khi gửi · theo dõi KN cá nhân · KQ qua TB/email.
+OTP ĐK · quên MK reset OTP · khóa 5 lần sai · đổi SĐT bắt OTP · thiết bị lạ không OTP · gửi không OTP · không sửa KN đã gửi (mở mới) · TB trong tài khoản · chưa eKYC/độ tuổi.  
+Còn: trả lại phía dân (`Q-MTTQ-62` · Dev). Dân xem bản biên soạn + audit vĩnh viễn = *QA suy luận* (D-06).
 
-→ Delta phía dân MTTQ; đối chiếu UAT PUB hiện tại.
+→ Delta PUB; đối chiếu UAT.
 
 ### Đ-06 · Số / tên bước
 
@@ -103,7 +104,7 @@ Baseline: XA 4 · TINH 6 (động). Figma: flowchart, không B1…Bn cố địn
 | K-03 | R-01 · R-02a/b/c | Giữ PQ trừ BA đổi |
 | K-04 | Chế độ xem Đang xử lý / Theo dõi | Probe |
 | K-05 | Module RPT | Giữ |
-| K-06 | SLA bước · quá hạn | Probe |
+| K-06 | SLA bước · quá hạn | **Mốc = lúc đơn vị nhận** (D-06); số ngày = cấu hình test — [`SLA-TEST.md`](./SLA-TEST.md) |
 | K-07 | Xóa mềm | Probe |
 | K-08 | Cập nhật trong bước | Probe |
 | K-09 | 16 lĩnh vực · 63 quyền CitizenVoice | Giữ / probe |

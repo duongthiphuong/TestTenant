@@ -6,8 +6,11 @@
 > Đọc trước: `../../chung/tai-lieu/quy-uoc.md` · `../../chung/tai-lieu/moi-truong.md` ·
 > `../../chung/tai-lieu/luong-nghiep-vu.md`.
 >
-> ⚠ **54 case dưới đây soạn theo snapshot 2026-08-06 và CHƯA được rà lại** theo thay đổi
+> ⚠ **35 case dưới đây soạn theo snapshot 2026-08-06 và CHƯA được rà lại** theo thay đổi
 > quy trình ngày 2026-08-10 — xem §0.7 chép lại ở cuối file.
+>
+> ⚠ **2026-08-26 — đã xoá 19 case** (`PUB-01.5`, `PUB-02.*`, `PUB-03.*`) vì chọi trực tiếp với luồng
+> «Lắng nghe dân nói» theo Figma 25/08. Lý do và phần kéo theo ghi tại chỗ, ngay trên mục `PUB-04`.
 >
 > Script tự động: `../../qa/playwright-pub/`.
 
@@ -48,16 +51,6 @@
 - Kỳ vọng: Mọi nhãn là tiếng Việt có nghĩa. HTML source không chứa `IN_PROGRESS`, `PENDING`, `B1`…`B10`, `_STATUS`, hay tên enum.
 - FLAG:
 - Vai trò:
-
-**PUB-01.5** [P0 · Positive · Security] Hồ sơ ẩn danh: cột Người gửi hiện "Ẩn danh"
-- TĐK: `FIX-09`.
-- Bước: 1) Mở `{URL}`, tìm `{maHoSo_anDanh}` / 2) VERIFY: cột "Người gửi" / 3) Mở chi tiết công khai (nếu có) / 4) VERIFY: toàn bộ text hiển thị
-- Dữ liệu: `{maHoSo_anDanh}` (đối chứng: `{hoSoThat_anDanh}`, chỉ đọc)
-- Kỳ vọng: Hiện đúng chữ "Ẩn danh". Không hiện họ tên, SĐT, email, địa chỉ ở bất kỳ vị trí nào trên UI.
-- FLAG: `VERIFIED-20260806` quan sát đúng hành vi trên hồ sơ thật.
-- Trace: BATCH-20260806#khảo-sát
-- Vai trò:
-- *Kiểm sâu payload/export: xem `SEC-03`, `SEC-04`.*
 
 **PUB-01.6** [P1 · Positive · Security] Ghi chú nội bộ không lộ trên trang công khai
 - TĐK: Hồ sơ `QA-AUTOTEST` có điền "Ghi chú nội bộ" khi tạo (INT-05.1).
@@ -140,174 +133,25 @@
 - FLAG:
 - Vai trò:
 
-### PUB-02 Form gửi kiến nghị
+### PUB-02 · PUB-03 — ĐÃ XOÁ 2026-08-26
 
-**PUB-02.1** [P0 · Positive · Functional] Gửi hồ sơ cấp tỉnh thành công
-- TĐK: `/gui-phan-anh`, chưa đăng nhập.
-- Bước: 1) Chọn "* Cấp giải quyết" = "Cấp tỉnh" / 2) Chọn "* Lĩnh vực" / 3) Điền "* Nội dung phản ánh, kiến nghị" / 4) Nhập CAPTCHA / 5) Bấm "Gửi phản ánh, kiến nghị" / 6) VERIFY: mã tra cứu hiển thị đúng định dạng `TC-yyyyMMdd-XXXXXXXXXX` / 7) VERIFY: đăng nhập `{TK_ADMIN}`, mở hồ sơ, đối chiếu đơn vị tiếp nhận = MTTQ TỈNH và nội dung khớp từng ký tự
-- Dữ liệu: Nội dung `QA-AUTOTEST-<ts> - test gui kien nghi cap tinh`
-- Kỳ vọng: Gửi thành công; mã tra cứu đúng định dạng; hồ sơ vào đơn vị MTTQ TỈNH; nội dung lưu nguyên vẹn kể cả dấu tiếng Việt.
-- Dọn: Ghi mã vào danh sách `CLN-01`.
-- FLAG: `MANUAL-ONLY` CAPTCHA là ảnh, đổi mỗi lần tải.
-- Trace: BATCH-20260806#PUB-05 (định dạng mã đã xác nhận qua đường nội bộ)
-- Vai trò:
+19 case của hai mục này (`PUB-01.5`, `PUB-02.1…14`, `PUB-03.1…4`) soạn cho form công khai cũ
+`/gui-phan-anh`: gửi kiến nghị **không cần tài khoản**, có **CAPTCHA**, có **tuỳ chọn ẩn danh**.
 
-**PUB-02.2** [P0 · Positive · Functional] Gửi hồ sơ cấp xã/phường vào đúng đơn vị đã chọn
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Chọn "Cấp xã/phường" / 2) VERIFY: có/không xuất hiện dropdown chọn xã cụ thể — ghi nhận / 3) Nếu có: chọn 1 xã KHÔNG phải xã đầu danh sách / 4) Điền nội dung + CAPTCHA + Gửi / 5) VERIFY: đăng nhập admin, đối chiếu đơn vị tiếp nhận đúng xã đã chọn
-- Dữ liệu: Nội dung `QA-AUTOTEST-<ts> - test gui cap xa`; chọn xã ở giữa danh sách
-- Kỳ vọng: Hồ sơ vào đúng xã đã chọn (không rơi về xã mặc định/đầu danh sách). Nếu không có dropdown chọn xã, ghi nhận rõ cơ chế thay thế — hệ thống KHÔNG được gán mặc định im lặng vào 1 xã cố định.
-- Dọn: Ghi mã vào `CLN-01`.
-- FLAG: `MANUAL-ONLY`, `NEEDS-UI-DISCOVERY` → `D-10`
-- Vai trò:
+Figma cập nhật 25/08 thay cả ba điểm đó: người dân **phải đăng ký tài khoản và đăng nhập** mới gửi
+được (`decisions.md` D-06 · C-01), **không còn CAPTCHA** (D-06 · C-02), **không còn ẩn danh**
+(D-06 · C-03). Giữ lại thì hai bộ TC mâu thuẫn nhau, người chạy không biết theo bên nào.
 
-**PUB-02.3** [P0 · Negative · Functional] Bỏ trống từng field bắt buộc (data-driven)
-- TĐK: `/gui-phan-anh`, các field khác điền hợp lệ.
-- Bước: Với TỪNG dòng bảng dữ liệu: 1) Để trống đúng field đó / 2) Điền hợp lệ phần còn lại / 3) Bấm Gửi / 4) VERIFY: thông báo lỗi trỏ đúng field / 5) VERIFY: không nhận được mã tra cứu / 6) VERIFY (cuối lượt): đăng nhập admin, tổng số hồ sơ không tăng
-- Dữ liệu:
+Thay thế: `testcases/lang-nghe/` — `LN_01…LN_50` (đăng ký · đăng nhập · hồ sơ cá nhân),
+`LN_51…LN_74` (gửi kiến nghị khi đã đăng nhập).
 
-  | # | Field để trống | Kỳ vọng thông báo |
-  |---|---|---|
-  | a | Nội dung phản ánh, kiến nghị | Lỗi tại field Nội dung |
-  | b | Cấp giải quyết | Lỗi tại field Cấp giải quyết |
-  | c | Lĩnh vực | Lỗi tại field Lĩnh vực |
-  | d | Mã xác minh (CAPTCHA) | Lỗi tại field Mã xác minh |
-  | e | Họ và tên (khi KHÔNG tick ẩn danh) | Theo mô tả trên form — ghi nhận có bắt buộc hay không |
-- Kỳ vọng: a–d chặn submit với lỗi đúng field, không tạo hồ sơ. Với e: hành vi phải nhất quán với dòng chữ mô tả hiển thị trên chính form.
-- FLAG: `MANUAL-ONLY` (dòng a–c, e vẫn cần CAPTCHA hợp lệ)
-- Vai trò:
-
-**PUB-02.4** [P1 · Negative · Security] Bỏ qua validate phía client — gửi request thiếu field bắt buộc
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) DevTools > gỡ thuộc tính `required` / vô hiệu JS validate / 2) Submit với Nội dung rỗng / 3) VERIFY: phản hồi server / 4) VERIFY: đăng nhập admin, không có hồ sơ rỗng nào được tạo
-- Dữ liệu: Nội dung = rỗng, các field khác hợp lệ
-- Kỳ vọng: Server tự kiểm tra và từ chối (4xx hoặc trả lại form kèm lỗi). KHÔNG tạo hồ sơ. Validate client-only = FAIL.
-- FLAG: `TOOL-DEVTOOLS`, `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-02.5** [P1 · Edge · Functional] Nội dung rất dài
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Dán 20.000 ký tự vào Nội dung / 2) Gửi / 3) VERIFY: phản hồi / 4) Nếu tạo được: mở hồ sơ ở admin, so sánh độ dài nội dung lưu với độ dài đã nhập
-- Dữ liệu: Chuỗi 20.000 ký tự lặp `QA-AUTOTEST `
-- Kỳ vọng (bất biến — không phụ thuộc giới hạn chưa chốt): **một trong hai**, (a) chặn với thông báo nêu rõ giới hạn, hoặc (b) nhận và lưu **nguyên vẹn**. Tuyệt đối KHÔNG được cắt bớt âm thầm, không 5xx, không treo trang.
-- Dọn: Ghi mã vào `CLN-01` nếu tạo được.
-- FLAG: `MANUAL-ONLY`
-- Hỏi: Q-MTTQ-32 (giới hạn độ dài chính thức) → `D-18`
-- Vai trò:
-
-**PUB-02.6** [P1 · Positive · Functional] Gửi ẩn danh không cần thông tin liên hệ
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Tick "Tôi muốn gửi ẩn danh" / 2) VERIFY: các field Họ tên/SĐT/Email mất dấu `*` hoặc bị ẩn / 3) Để trống toàn bộ thông tin liên hệ / 4) Điền Nội dung + CAPTCHA + Gửi / 5) VERIFY: nhận mã tra cứu / 6) VERIFY: ở admin, hồ sơ đánh dấu ẩn danh
-- Dữ liệu: Nội dung `QA-AUTOTEST-<ts> - test gui an danh`
-- Kỳ vọng: Gửi thành công không cần thông tin liên hệ, đúng mô tả trên form. Hồ sơ được đánh dấu ẩn danh ở phía nội bộ.
-- Dọn: Đây là `FIX-09`, giữ tới hết batch rồi dọn ở `CLN-01`.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-02.7** [P2 · Positive · UI] Form hiển thị đúng trên mobile
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Resize 375px / 2) VERIFY: không tràn ngang / 3) Mở dropdown Cấp giải quyết + Lĩnh vực / 4) VERIFY: mở/đóng được, chọn được giá trị / 5) VERIFY: nút Gửi nhìn thấy được không cần zoom
-- Dữ liệu: viewport 375×667
-- Kỳ vọng: Không tràn ngang; 2 dropdown hoạt động; nút Gửi hiển thị rõ.
-- FLAG:
-- Vai trò:
-
-**PUB-02.8** [P1 · Negative · Functional] Gửi lại y hệt nội dung — cơ chế chống trùng
-- TĐK: Vừa gửi thành công 1 hồ sơ `QA-AUTOTEST` (PUB-02.1).
-- Bước: 1) Reload `/gui-phan-anh` / 2) Điền y hệt mọi field lần trước / 3) Gửi / 4) VERIFY: mã tra cứu trả về — giống hay khác lần trước / 5) VERIFY: ở admin, đếm số hồ sơ có nội dung đó
-- Dữ liệu: Y hệt PUB-02.1
-- Kỳ vọng (bất biến): Hệ thống phải xử lý tường minh — hoặc trả cùng mã cũ, hoặc cảnh báo nghi trùng, hoặc tạo mới **và** đánh dấu nghi trùng cho cán bộ. KHÔNG được lặng lẽ tạo 2 hồ sơ trùng khớp hoàn toàn mà không dấu vết nào.
-- Dọn: Ghi mọi mã sinh ra vào `CLN-01`.
-- FLAG: `MANUAL-ONLY`, `SUSPECTED-GAP` cơ chế V4 (mục 1.6) có thể đã đổi sang INT-06.
-- Hỏi: Q-MTTQ-31
-- Vai trò:
-
-**PUB-02.9** [P1 · Negative · Functional] Số điện thoại sai định dạng
-- TĐK: `/gui-phan-anh`, KHÔNG tick ẩn danh.
-- Bước: Với từng giá trị: 1) Nhập vào SĐT / 2) Điền phần còn lại hợp lệ / 3) Gửi / 4) VERIFY: chặn hay nhận
-- Dữ liệu: `abc`, `12`, `0987654321098765`, `097-123-4567`, `<script>alert(1)</script>`
-- Kỳ vọng: Giá trị không phải số điện thoại hợp lệ bị chặn với thông báo rõ. Chuỗi có thẻ HTML bắt buộc bị chặn hoặc escape (xem `SEC-02`).
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-02.10** [P1 · Negative · Functional] Email sai định dạng
-- TĐK: `/gui-phan-anh`, KHÔNG tick ẩn danh.
-- Bước: 1) Nhập từng giá trị vào Email / 2) Gửi / 3) VERIFY: chặn hay nhận
-- Dữ liệu: `abc`, `a@`, `@b.com`, `a b@c.com`, `a@b`, chuỗi 300 ký tự
-- Kỳ vọng: Toàn bộ bị chặn với thông báo lỗi trỏ đúng field Email; không tạo hồ sơ.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-02.11** [P1 · Positive · Data] Field "Đề xuất" lưu và hiển thị đúng
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Điền Nội dung và **Đề xuất** bằng 2 chuỗi mốc KHÁC NHAU / 2) Gửi / 3) VERIFY: ở admin, 2 chuỗi nằm đúng 2 field riêng, không bị gộp/hoán đổi / 4) VERIFY: trên `/tra-cuu`, phần đề xuất hiển thị đúng chỗ
-- Dữ liệu: Nội dung `QA-AUTOTEST-NOIDUNG-<ts>`, Đề xuất `QA-AUTOTEST-DEXUAT-<ts>`
-- Kỳ vọng: 2 field tách bạch đúng, không mất dữ liệu. (Field này có trên form thật nhưng v1 chưa có case nào.)
-- Dọn: `CLN-01`.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-02.12** [P2 · Edge · Data] Ký tự đặc biệt, emoji, tiếng Việt có dấu trong nội dung
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Điền nội dung chứa đủ các nhóm ký tự / 2) Gửi / 3) VERIFY: `/tra-cuu` hiển thị đúng / 4) VERIFY: admin hiển thị đúng / 5) VERIFY: xuất Excel danh sách, mở file, ký tự vẫn đúng
-- Dữ liệu: `QA-AUTOTEST Đường Ngõ 5/7 – "báo cáo" <ghi chú> 100% & 50°C ✅ 😀 ăâêôơư ĐĂNG`
-- Kỳ vọng: Hiển thị nguyên vẹn ở cả 3 nơi; không thành `?`, `Ã¢`, ô vuông; không bị cắt tại ký tự đặc biệt.
-- Dọn: `CLN-01`.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-02.13** [P1 · Negative · Security] Gửi liên tiếp nhiều lần — giới hạn tần suất
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Gửi 10 hồ sơ hợp lệ liên tiếp nhanh nhất có thể (nội dung khác nhau) / 2) VERIFY: từ lần thứ mấy hệ thống có phản ứng / 3) VERIFY: đếm số hồ sơ thực tạo ở admin
-- Dữ liệu: 10 nội dung `QA-AUTOTEST-RATE-<i>`
-- Kỳ vọng (bất biến): Có ít nhất một lớp chống lạm dụng — CAPTCHA mỗi lần, giới hạn tần suất, hoặc chặn tạm. Nếu tạo trót lọt 10/10 không rào cản nào, ghi nhận là rủi ro spam cổng công khai và báo cáo cùng `Q-MTTQ-23`.
-- Dọn: `CLN-01` — 10 mã.
-- FLAG: `MANUAL-ONLY`, `SUSPECTED-GAP`
-- Hỏi: Q-MTTQ-23
-- Vai trò:
-
-**PUB-02.14** [P2 · Edge · Functional] Bấm Gửi 2 lần liên tiếp (double submit)
-- TĐK: `/gui-phan-anh`, form đã điền đầy đủ hợp lệ.
-- Bước: 1) Bấm "Gửi phản ánh, kiến nghị" 2 lần thật nhanh / 2) VERIFY: số mã tra cứu nhận được / 3) VERIFY: ở admin, đếm hồ sơ có chuỗi mốc đó
-- Dữ liệu: Nội dung có chuỗi mốc duy nhất `QA-AUTOTEST-DBL-<ts>`
-- Kỳ vọng: Chỉ tạo **1** hồ sơ. Nút nên bị vô hiệu sau cú bấm đầu.
-- Dọn: `CLN-01`.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-### PUB-03 CAPTCHA backend
-
-**PUB-03.1** [P1 · Positive · Functional] CAPTCHA đổi mã khi bấm "Đổi mã"
-- TĐK: `/gui-phan-anh`.
-- Bước: 1) Chụp/ghi ảnh CAPTCHA hiện tại (URL ảnh + nội dung) / 2) Bấm "Đổi mã" / 3) VERIFY: ảnh khác ảnh trước / 4) Lặp 3 lần
-- Dữ liệu: (quan sát)
-- Kỳ vọng: Mỗi lần bấm ra ảnh/mã khác; không lặp lại mã cũ trong 3 lần thử.
-- FLAG:
-- Vai trò:
-
-**PUB-03.2** [P0 · Negative · Security] Nhập sai CAPTCHA → chặn, không tạo hồ sơ
-- TĐK: Form điền đầy đủ hợp lệ trừ CAPTCHA.
-- Bước: 1) Nhập mã sai cố ý / 2) Gửi / 3) VERIFY: thông báo lỗi mã xác minh / 4) VERIFY: không nhận mã tra cứu / 5) VERIFY: ở admin, tổng hồ sơ không tăng
-- Dữ liệu: `ZZZZZZ`
-- Kỳ vọng: Báo lỗi mã xác minh sai; KHÔNG tạo hồ sơ.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-03.3** [P1 · Negative · Security] CAPTCHA dùng một lần
-- TĐK: Đã gửi thành công 1 lần với 1 mã CAPTCHA cụ thể.
-- Bước: 1) Back trình duyệt (không reload) / 2) Gửi lần 2 với y hệt mã CAPTCHA đã dùng / 3) VERIFY: phản hồi / 4) VERIFY: số hồ sơ tạo thêm
-- Dữ liệu: Mã CAPTCHA đã dùng ở lần gửi trước
-- Kỳ vọng: Bị từ chối — đúng mô tả "dùng một lần" trong HS-03. Không tạo hồ sơ thứ 2.
-- FLAG: `MANUAL-ONLY`
-- Vai trò:
-
-**PUB-03.4** [P0 · Negative · Security] Bỏ hẳn tham số CAPTCHA khỏi request
-- TĐK: Đã bắt được request submit hợp lệ (DevTools > Copy as fetch).
-- Bước: 1) Sửa request, xoá tham số mã xác minh / 2) Gửi lại / 3) VERIFY: phản hồi server / 4) Thử biến thể: gửi mã rỗng, gửi mã của phiên khác / 5) VERIFY: ở admin, không hồ sơ nào được tạo
-- Dữ liệu: Request đã bắt, đã sửa
-- Kỳ vọng: Server từ chối mọi biến thể (4xx). CAPTCHA phải sinh & kiểm ở backend đúng như tên chức năng PUB-03 — nếu bỏ tham số mà vẫn tạo được hồ sơ thì đây là **lỗ hổng chặn spam ở cổng công khai**, mức nghiêm trọng.
-- FLAG: `TOOL-DEVTOOLS`
-- Vai trò:
+> ⚠ **Kéo theo — phải xử lý trước lượt chạy tới:**
+> - Fixture `FIX-09` (hồ sơ ẩn danh) trước đây sinh ra ở `PUB-02.6`, nay không còn nguồn tạo.
+>   `PUB-06.3` đang lấy `FIX-09` → chạy sẽ `BLOCKED` cho tới khi có quyết định ở **Q-MTTQ-77**.
+> - `PUB-04` (upload) và `PUB-05` (cấp mã tra cứu) vẫn thao tác trên `/gui-phan-anh`. **Cố ý giữ**
+>   vì chưa ai xác nhận form cũ đã tắt — cũng là nội dung **Q-MTTQ-77**.
+> - Script `automation/qa/playwright-pub/tests/pub-02-form.spec.ts` và `pub-03-captcha.spec.ts`
+>   giờ không còn TC nguồn. Chưa xoá; chờ Q-MTTQ-77 trả lời rồi mới quyết định.
 
 ### PUB-04 Upload tệp kèm kiến nghị
 

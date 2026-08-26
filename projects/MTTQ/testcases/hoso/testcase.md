@@ -168,13 +168,10 @@ Cấu trúc xác nhận 2026-08-10 — khối: thông tin hồ sơ · `Nội dun
 - FLAG: Thay `WF-07` của v1.
 - Vai trò: —
 
-**INT-04.9** [P1 · Negative · Security] Ẩn danh — không lộ danh tính người gửi ở mọi lớp
-- TĐK: 1 hồ sơ gửi ẩn danh (`FIX-09` PART 1).
-- Bước: 1) Mở chi tiết / 2) VERIFY: trường `Người gửi`/`Điện thoại`/`Email`/`Địa chỉ` không hiện thông tin thật / 3) VERIFY: **HTML source** không chứa / 4) VERIFY: **payload API** của trang không chứa / 5) VERIFY: bản xuất Excel (nếu có) không chứa
-- Dữ liệu: —
-- Kỳ vọng: Ẩn danh phải kín ở cả 3 lớp: hiển thị, HTML, API.
-- FLAG: `SUSPECTED-GAP`
-- Vai trò: —
+**INT-04.9** — **ĐÃ XOÁ 2026-08-26.** Case kiểm hồ sơ gửi ẩn danh không lộ danh tính. Luồng mới bỏ
+hẳn tuỳ chọn ẩn danh: mọi kiến nghị đều gắn với tài khoản người dân đã đăng nhập
+(`decisions.md` D-06 · C-03). Không còn hồ sơ ẩn danh thì không còn thứ để kiểm.
+*Số hiệu giữ nguyên, không đánh lại — đánh lại làm hỏng truy vết trong lịch sử git.*
 
 **INT-04.10** [P1 · Positive · Data] "Hạn xử lý" sinh theo SLA của bước, đổi bước thì tính lại
 - TĐK: Hồ sơ `QA-AUTOTEST`; đã đọc tab "SLA" của các bước.
@@ -185,13 +182,13 @@ Cấu trúc xác nhận 2026-08-10 — khối: thông tin hồ sơ · `Nội dun
 - Hỏi: `Q-MTTQ-37`
 - Vai trò: —
 
-**INT-04.11** [P1 · Positive · Functional] Email thông báo kết quả chỉ gửi khi hồ sơ được công khai
-- TĐK: Hồ sơ `QA-AUTOTEST` có email người gửi, chưa công khai. Trường hiện *"Chưa gửi (kết quả chưa công khai)"*.
-- Bước: 1) VERIFY: trạng thái email = "Chưa gửi" / 2) Đưa hồ sơ tới bước công khai, bật `Công khai hồ sơ` / 3) VERIFY: trạng thái email đổi sang đã gửi, có thời điểm / 4) VERIFY: hồ sơ **không** công khai thì email **không** bao giờ gửi
-- Dữ liệu: email `QA-AUTOTEST` (hộp thư kiểm soát được)
-- Kỳ vọng: Email gắn chặt với sự kiện công khai, không gửi sớm.
-- FLAG: `MANUAL-ONLY` (cần đọc hộp thư thật)
-- Vai trò: vai trò có quyền 42
+**INT-04.11** — **ĐÃ XOÁ 2026-08-26.** Case coi **email** là kênh trả kết quả duy nhất và chấm
+Failed khi email không gửi. Luồng mới đảo ngược thứ tự: kênh bắt buộc là **thông báo trong tài
+khoản** trên hệ Lắng nghe, email chỉ là kênh phụ và người dân **không bắt buộc** khai email
+(`decisions.md` D-06 · dòng *(TB)*). Giữ lại thì tài khoản không có email sẽ bị chấm Failed oan.
+Thay thế: `testcases/lang-nghe/` — `LN_77` (tài khoản không email) và `LN_78` (có email, email là
+kênh phụ chỉ ghi nhận).
+*Số hiệu giữ nguyên, không đánh lại.*
 
 **INT-04.12** [P2 · Negative · Security] IDOR — mở thẳng URL chi tiết hồ sơ ngoài phạm vi
 - TĐK: `FIX-14`.

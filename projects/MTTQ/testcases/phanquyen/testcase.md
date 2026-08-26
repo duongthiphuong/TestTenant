@@ -334,15 +334,16 @@ kỳ vọng rõ ràng nhất** trong toàn bộ nhóm PQ — chấm được đ�
 - FLAG: `VERIFIED-20260810` — đã chạy, **ĐẠT**. Bắt buộc kiểm ở **cả hai** chế độ xem; chỉ đọc chế độ mặc định sẽ kết luận sai.
 - Vai trò: `FIX-13`
 
-**PQ-06.5** [P1 · Negative · Functional] Đường tắt "Trả kết quả" bỏ qua bước duyệt
-- TĐK: Hồ sơ `QA-AUTOTEST` mới tạo, đang ở B1 (`QT_XA`).
-- Bước: 1) VERIFY: tại B1 có hành động `B1_B4` "Trả kết quả" → nhảy thẳng tới bước "Công khai kết quả" / 2) Thực hiện `B1_B4` / 3) VERIFY: hồ sơ tới thẳng B4, **bỏ qua** B2 (HĐND) và B3 (UBND) / 4) VERIFY: lịch sử ghi rõ đã bỏ qua bước nào / 5) Đối chiếu quy chế: MTTQ xã có được tự trả kết quả mà không qua HĐND không
-- Dữ liệu: `B1_B4`, `B2_B4` (đã dò 2026-08-10)
-- Kỳ vọng (bất biến): Ghi nhận rõ đường tắt có tồn tại. **Nếu quy chế yêu cầu HĐND phê duyệt trước khi công khai thì đây là lỗ hổng quy trình** — một cán bộ MTTQ xã tự công khai được kết quả.
-- Trace: dò cấu hình 2026-08-10 — B1 có `B1_B2` + `B1_B4`; B2 có `B2_B3` + `B2_B4`
-- FLAG: `SUSPECTED-GAP`
-- Hỏi: `Q-MTTQ-53`
-- Vai trò: `MTTQ_XA_PHUONG`
+**PQ-06.5** — **ĐÃ XOÁ 2026-08-26.** Case đặt giả thiết đường tắt `B1_B4` (MTTQ xã tự trả kết quả,
+bỏ qua HĐND) **là lỗ hổng quy trình**. BA đã chốt ngược lại: *«toàn bộ các cơ quan ở các bước đều
+có quyền xử lý ngay hồ sơ»* (`decisions.md` D-06 · A-05), và HĐND xã tự xử lý là **giữ như hệ thống
+cũ** (D-06 · A-04). Giữ case này thì lượt chạy tới sẽ log một bug không tồn tại.
+Thay thế — cùng hành vi nhưng chấm theo chiều đúng: `testcases/lang-nghe/` `LN_101` (MTTQ xử lý ngay),
+`LN_102` (HĐND xã), `LN_103` (UBND tỉnh), `LN_104` (quét mọi bước).
+Câu hỏi `Q-MTTQ-53` đóng theo D-06 · A-05.
+Script `automation/phanquyen/cases/pq-06.js` **giữ nguyên** — bản automation đã đảo chiều kỳ vọng từ
+2026-08-12 theo `R-15` và không mâu thuẫn với D-06; chỉ bản manual này còn kẹt ở giả thiết cũ.
+*Số hiệu giữ nguyên, không đánh lại.*
 
 **PQ-06.6** [P0 · Negative · Security] Bước "Công khai kết quả" do UBND giữ, nhưng quyền công khai chỉ HĐND có
 - TĐK: Hồ sơ `QA-AUTOTEST` đã tới bước cuối "Công khai kết quả"; đơn vị đang giữ là **UBND**.

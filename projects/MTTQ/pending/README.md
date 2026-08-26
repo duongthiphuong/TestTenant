@@ -32,3 +32,135 @@ Chốt được rồi thì chuyển sang `../decisions.md` và **xoá khỏi đ�
   báo cáo hợp lý và sai.
 - **Ảnh hưởng:** không chặn gì hiện tại, nhưng là rủi ro âm thầm nếu về sau có người chạy nhầm
 - **Cần ai trả lời:** Dev / QA
+
+---
+
+### Q-MTTQ-62 · Hồ sơ bị trả lại — dân sửa và gửi lại (chờ Dev)
+- **Điền vào:** `docs/update/lang-nghe-dan-noi/LUONG-HE-THONG.md` §3–§4; chi tiết gửi Dev:
+  `docs/update/lang-nghe-dan-noi/DEV-HANDOFF.md`
+- **Phát sinh:** BA câu **14** (2026-08-26). QA làm rõ: “a Hoàng” = **Dev**. **Không** từ câu 5 hay câu 6.
+- **Vấn đề:** Cần thêm luồng: HS **bị trả lại** → dân **sửa + gửi lại**. Khác với “không đồng ý KQ” (= mở HS mới, câu 6) và khác “đã gửi” (= không sửa, câu 5).
+- **Ảnh hưởng:** case trả lại / từ chối phía cổng dân; sau khi Dev xong mới gen TC đầy đủ nhánh này
+- **Cần ai trả lời / làm:** **Dev a Hoàng** (rồi QA cập nhật LUONG + đóng pending)
+
+---
+
+### Q-MTTQ-32 · Độ dài tối đa nội dung kiến nghị
+- **Điền vào:** `docs/update/lang-nghe-dan-noi/LUONG-HE-THONG.md` §3 — bảng trường của form gửi kiến nghị
+- **Phát sinh:** nhóm `PUB` từ trước; nay chặn tiếp `LN_69` của bộ «Lắng nghe dân nói»
+- **Vấn đề:** không có giới hạn chính thức thì không viết được case biên độ dài, chỉ đo được
+- **Ảnh hưởng:** `LN_69` (đang ở dạng đo, không chấm)
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+## Phát sinh từ đợt gen TC «Lắng nghe dân nói» — 2026-08-26
+
+Mười ba câu dưới đây làm cho **26 test case** trong `testcases/lang-nghe/` phải viết ở dạng
+«đo rồi ghi nhận, không chấm đạt/không đạt» (`K-01`). Trả lời được câu nào thì sửa case tương ứng
+thành có kỳ vọng cứng.
+
+### Q-MTTQ-65 · Mở khoá tài khoản người dân — ai mở, bằng cách nào, bộ đếm về 0 khi nào
+- **Điền vào:** `decisions.md` D-06 · M-01 (bổ sung vế mở khoá)
+- **Phát sinh:** BA chốt «khoá sau 5 lần sai MK» nhưng không nói đường ra
+- **Vấn đề:** không có cơ chế mở khoá thì chuỗi ngưỡng khoá chỉ chạy được **một lượt** cho mỗi lần
+  cấp tài khoản mới — lượt sau phải xin tài khoản mới, không recheck được
+- **Ảnh hưởng:** `LN_21` (case dựng tiền đề), `LN_25…LN_28`, `LN_41`
+- **Cần ai trả lời:** Dev
+
+### Q-MTTQ-66 · Quy tắc mật khẩu người dân: độ dài tối thiểu, loại ký tự bắt buộc
+- **Điền vào:** `LUONG-HE-THONG.md` §3.3
+- **Vấn đề:** không có ngưỡng thì không sinh được case biên độ dài mật khẩu
+- **Ảnh hưởng:** nhánh `[BVA]` mật khẩu của UC-01 — **chưa sinh case nào**
+- **Cần ai trả lời:** BA / Dev
+
+### Q-MTTQ-67 · OTP: hiệu lực bao lâu, nhập sai mấy lần thì chặn, gửi lại tối đa mấy lần
+- **Điền vào:** `LUONG-HE-THONG.md` §3.2
+- **Ảnh hưởng:** `LN_12`, `LN_13`, `LN_38`, `LN_39`, `LN_40` (đều đang ở dạng đo)
+- **Rủi ro kèm theo:** không giới hạn gửi lại thì cổng OTP thành kênh lạm dụng SMS
+- **Cần ai trả lời:** Dev
+
+### Q-MTTQ-68 · Định dạng và độ dài số điện thoại đăng ký
+- **Điền vào:** `LUONG-HE-THONG.md` §3.3
+- **Vấn đề:** §3.3 chỉ ghi «bắt buộc», không nói 10 số hay đầu số nào hợp lệ
+- **Ảnh hưởng:** `LN_03`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-69 · Giới hạn dung lượng tệp trên form gửi kiến nghị MỚI
+- **Điền vào:** `LUONG-HE-THONG.md` §3 — bảng trường của form
+- **Vấn đề:** ngưỡng 20MB là số đọc trên form công khai **cũ** `/gui-phan-anh`. Form mới của
+  «Lắng nghe dân nói» là form khác — không được mặc định giống nhau
+- **Ảnh hưởng:** `LN_64`, `LN_65`, `LN_66` — cả ba đang bắt tester đọc ngưỡng trên form trước khi chạy;
+  form không in ngưỡng nào thì cả ba `BLOCKED`
+- **Cần ai trả lời:** BA / Dev
+
+### Q-MTTQ-70 · Đổi email sau đăng ký có bắt xác minh không
+- **Điền vào:** `decisions.md` D-06 · C-10
+- **Vấn đề:** C-10 chỉ chốt OTP cho việc đổi **số điện thoại**, im lặng về email
+- **Ảnh hưởng:** `LN_44`, `LN_48`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-71 · Đơn vị hỗ trợ được làm gì, và quyền còn lại khi hồ sơ sang bước khác
+- **Điền vào:** `decisions.md` D-06 · M-19
+- **Phát sinh:** M-19 chỉ chốt «xử lý chính đóng hồ sơ cuối». Trùng phạm vi với **M-18** đang treo
+  trên `REVIEW-BA-CONFIRM.md` §B
+- **Ảnh hưởng:** `LN_107`, `LN_110`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-72 · SLA: mốc bắt đầu của vòng xử lý lại, và «đúng hạn» tính là còn hạn hay quá hạn
+- **Điền vào:** `docs/update/lang-nghe-dan-noi/SLA-TEST.md`
+- **Vấn đề:** D-06 M-16 chỉ chốt «SLA bắt đầu từ khi đơn vị nhận». Hồ sơ bị trả lại rồi nhận lại thì
+  tính từ đâu, và tại đúng thời điểm chạm hạn thì hồ sơ đã quá hạn chưa — đều chưa ai nói
+- **Ảnh hưởng:** `LN_136`, `LN_138`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-73 · Vòng đời hồ sơ: đảo ngược kết quả đã Đạt, và hai cán bộ thao tác đồng thời
+- **Điền vào:** `LUONG-HE-THONG.md` §4.1
+- **Vấn đề:** (a) hồ sơ đã đánh giá Đạt có được trả lại nữa không; (b) hai cán bộ cùng đơn vị sửa
+  cùng một hồ sơ từ hai phiên thì hệ nên chặn hay ghi đè
+- **Ảnh hưởng:** `LN_116`, `LN_119`
+- **Cần ai trả lời:** BA / Dev
+
+### Q-MTTQ-74 · Cổng người dân trên thiết bị di động là ứng dụng riêng hay web co giãn
+- **Điền vào:** `README.md` §6 — danh sách hệ và kênh truy cập
+- **Phát sinh:** design 316-1011 vẽ 4 màn mobile (Tin tức · Dashboard · Thông tin cá nhân ·
+  Kiến nghị đã gửi); `UPDATE.md` §3 M-02 xếp cả khối là MỚI
+- **Ảnh hưởng:** `LN_83` — không có bản mobile nào thì `BLOCKED`
+- **Cần ai trả lời:** BA / Dev
+
+### Q-MTTQ-75 · Tiêu chí nhãn báo cáo tiến độ: đạt tiến độ với chậm tiến độ tính theo gì
+- **Điền vào:** `LUONG-HE-THONG.md` §3.5
+- **Vấn đề:** ghi chú 316-992 có 4 nhãn nhưng không nói nhãn dựa vào SLA hay dựa vào bước
+- **Ảnh hưởng:** `LN_82`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-76 · Nhánh Trung ương (`QT_TINH` B5 · `CENTRAL_FOLLOWING`) còn dùng không
+- **Điền vào:** `docs/update/lang-nghe-dan-noi/UPDATE.md` Đ-04
+- **Vấn đề:** hệ cũ có nhánh này, Figma mới không vẽ. `UPDATE.md` đã ghi «không xoá case, probe UAT
+  hoặc hỏi BA» — tới nay chưa probe, chưa hỏi
+- **Ảnh hưởng:** chưa gen TC nào cho nhánh Trung ương
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-77 · Form công khai cũ `/gui-phan-anh` còn chạy song song với cổng mới không
+- **Điền vào:** `README.md` §6 và `UPDATE.md` Đ-05
+- **Phát sinh:** ngày 2026-08-26 QA đã **xoá 22 test case cũ** chọi luồng mới (`PUB-02` gửi không cần
+  tài khoản, `PUB-03` CAPTCHA, hai case ẩn danh, `INT-04.11`, `PQ-06.5`) theo quyết định của QA lead
+- **Vấn đề:** nếu form cũ vẫn sống trên UAT thì đang **mất phủ** đúng thứ đang chạy thật. Câu này phải
+  trả lời trước lượt chạy đầu tiên
+- **Ảnh hưởng:** phạm vi phủ của cả hai bộ `PUB` và `lang-nghe`
+- **Cần ai trả lời:** Dev (probe UAT là đủ)
+
+---
+
+### Wave Figma còn treo (không đánh số Q riêng — theo dõi trên REVIEW)
+- **Điền vào:** `docs/update/lang-nghe-dan-noi/REVIEW-BA-CONFIRM.md` §B CÒN TREO
+- **Mã:** A-01, A-03, A-08, C-04, M-03, M-04, M-09…M-11, M-18, M-23, N-01…N-03
+- **Cần ai trả lời:** BA (theo wave gen TC)
+- **Chặn TC đã sinh:** C-04 → `LN_149` · M-04 → `LN_57` · M-09 → `LN_61` ·
+  M-18 → `LN_88`, `LN_107`, `LN_110`, `LN_113`, `LN_142`
+- **Chưa sinh được TC nào** (không phải «đã phủ», là **lỗ trống**): M-03 tra cứu không đăng nhập ·
+  M-10 thông báo mỗi lần chuyển đơn vị · M-11 dòng thời gian lịch sử cho người dân ·
+  M-23 che thông tin cá nhân trên trang công khai · A-01/M-08 · A-03 · A-08 · N-01…N-03.
+  BA trả lời xong thì đây là **wave gen tiếp theo**, không phải bổ sung lặt vặt
+
+> **Đã đóng 2026-08-26:** Q-MTTQ-63 (dân xem bản biên soạn — QA suy luận) · Q-MTTQ-64 (audit vĩnh viễn — QA suy luận) → `decisions.md` D-06.

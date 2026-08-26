@@ -23,12 +23,18 @@ tiền tố `QA-AUTOTEST`, tạo qua `/admin/Petitions/CreateManual` rồi đẩ
 | `FIX-06` | B5 Đang xử lý, **đã** "Bắt đầu" | WF-04.2…4.8, TA-01.x |
 | `FIX-07` | B6/B7 chờ duyệt, đã nộp KQ | PUB-06.4, WF-06.x, WF-07.3 |
 | `FIX-08` | B8 đã công khai kết quả | PUB-06.5, WF-09.x, SYS-03.1 |
-| `FIX-09` | Hồ sơ ẩn danh, đã qua B1 | PUB-01.5, PUB-06.3, SEC-03, SEC-04 |
+| `FIX-09` | Hồ sơ ẩn danh, đã qua B1 — ⚠ **mất nguồn tạo** (xem ghi chú dưới bảng) | PUB-06.3, SEC-03, SEC-04 |
 | `FIX-10` | Hồ sơ đã Hủy tiếp nhận | PUB-01.3, INT-07.5 |
 | `FIX-11` | 3 tài khoản: `QA-AT-mttq-xa`, `QA-AT-hdnd-xa`, `QA-AT-ubnd-xa` | toàn bộ case phân quyền |
 | `FIX-12` | 2 tài khoản khác đơn vị cùng cấp + 1 VIEWER | INT-02.x, SEC-05 |
 
 **Thứ tự chạy bắt buộc:** `SYS-01.1` (tạo tài khoản) → `FIX-11/12` → phần còn lại → `CLN-01/02`.
+
+> ⚠ **`FIX-09` mất nguồn tạo — 2026-08-26.** Hồ sơ ẩn danh trước đây sinh ra ở `PUB-02.6`; case đó
+> đã bị xoá vì luồng «Lắng nghe dân nói» bỏ hẳn tuỳ chọn ẩn danh (`decisions.md` D-06 · C-03).
+> `PUB-06.3`, `SEC-03`, `SEC-04` vẫn khai dùng `FIX-09` → **chạy sẽ `BLOCKED`**, không được ghi
+> Passed bằng cách tự dựng hồ sơ ẩn danh qua đường nội bộ. Chờ **Q-MTTQ-77** (form công khai cũ
+> `/gui-phan-anh` còn sống hay không) rồi mới quyết định giữ hay xoá tiếp ba case đó.
 
 ---
 

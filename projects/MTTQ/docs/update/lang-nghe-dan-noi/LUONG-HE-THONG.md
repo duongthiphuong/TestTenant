@@ -7,7 +7,8 @@
 > **Snapshot trích:** [`snapshot-lang-nghe-dan-noi.md`](./snapshot-lang-nghe-dan-noi.md) · raw cả file: `docs/thiet-ke-cong-viec/thiet-ke-cong-viec.md`  
 > **Lần sửa design trên Figma:** 2026-08-25 · kéo 2026-08-26  
 > Delta vs baseline UAT: [`UPDATE.md`](./UPDATE.md) · hỏi BA: [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md)  
-> Tóm tắt từ design — không suy diễn quy định pháp luật ngoài Figma.
+> **BA chốt wave 2026-08-26:** `decisions.md` **D-06** · SLA test: [`SLA-TEST.md`](./SLA-TEST.md)  
+> Tóm tắt từ design + phần đã chốt — chỗ còn treo xem REVIEW §B / `pending/` Q-62…64.
 
 ---
 
@@ -48,11 +49,11 @@ Nguồn: **Luồng gửi kiến nghị** (`312-17`) · **Luồng yêu cầu đă
 
 | Bước | Nội dung theo design |
 |---|---|
-| **1. Đăng ký** | Tạo tài khoản. **Xác minh 1 lần bằng SMS OTP**. |
-| **2. Đăng nhập** | **SĐT + mật khẩu**. Quản lý tài khoản và các kiến nghị đã gửi. |
-| **3. Gửi kiến nghị** | Form **tự điền** họ tên, SĐT (**không cho sửa**), địa chỉ (nếu có). **Bắt buộc tài khoản**. Gửi **không cần OTP** lần nữa. |
-| **4. Theo dõi** | Qua **quản lý kiến nghị cá nhân**. |
-| **5. Nhận kết quả** | **Thông báo hệ thống** và **email** (nếu có). |
+| **1. Đăng ký** | Tạo tài khoản. **Xác minh 1 lần bằng SMS OTP**. **Chưa** bắt CCCD/eKYC / độ tuổi (D-06). |
+| **2. Đăng nhập** | **SĐT + mật khẩu**. Quên MK: **reset OTP**. Sai MK **5 lần** → khóa (+ cảnh báo). Thiết bị lạ: **không** OTP lại. |
+| **3. Gửi kiến nghị** | Form **tự điền** họ tên, SĐT (**không cho sửa**), địa chỉ (nếu có). **Bắt buộc tài khoản**. Gửi **không cần OTP**. Đổi SĐT sau ĐK → **bắt OTP** xác minh lại. |
+| **4. Theo dõi** | Qua **quản lý kiến nghị cá nhân**. Đã gửi: **không** sửa/rút/bổ sung (câu 5). Không đồng ý KQ → **mở HS mới** (câu 6). HS **trả lại** → luồng sửa+gửi lại (**chờ Dev** · câu 14 · `DEV-HANDOFF.md` / `Q-MTTQ-62`). |
+| **5. Nhận kết quả** | Báo **trong tài khoản** trên hệ Lắng nghe; email nếu có (không bắt buộc). |
 
 ### 3.2 Chưa đăng nhập
 
@@ -99,33 +100,37 @@ Người dân chọn (hoặc hệ thống định tuyến) gửi **cấp xã** h
 Rút từ frame rút gọn (`316-717`, `316-851`):
 
 1. **Luồng chính:** tiếp nhận → phân loại / giao xử lý → xử lý (± đơn vị hỗ trợ) → gửi kết quả lên cấp trên theo **ngành dọc** để **đánh giá**.  
-2. **Đạt** → trả kết quả và công khai.  
-3. **Không đạt** → thu hồi, xử lý lại, gửi lại.  
-4. **Ngoài phạm vi:** chuyển ngang cấp hoặc lên/xuống cấp (xã ↔ tỉnh).  
-5. Nhiều nhánh **“Xử lý ngay”** — tự xử lý không chuyển đi.
+2. **Đạt** → trả kết quả và công khai (cờ công khai bắt buộc vs chọn tay: còn treo **C-04**).  
+3. **Không đạt** → hồ sơ **bị trả lại**, xử lý chính xử lý lại (**không** gọi thu hồi; **không giới hạn** lần — D-06 / M-20).  
+4. **Ngoài phạm vi:** chuyển ngang cấp hoặc lên/xuống cấp (xã ↔ tỉnh). Chuyển sai địa bàn: **bắt buộc lý do**; nhận **không từ chối**, có thể chuyển lại.  
+5. **“Xử lý ngay”:** mọi cơ quan ở các bước đều **có quyền** xử lý ngay (D-06 / A-05).  
+6. **SLA:** tính từ lúc **đơn vị nhận** HS — cấu hình test: [`SLA-TEST.md`](./SLA-TEST.md).
 
 ### 4.2 TH1 — Cấp xã / phường
 
 Nguồn: `312-43` · `316-717`.
 
-**Cổng tiếp nhận:** Ban DC GS&PBXH MTTQ xã — tiếp nhận · duyệt · biên soạn → MTTQ xã / chuyển Ban tỉnh / MTTQ xã khác.
+**Cổng tiếp nhận (2 vai trò trên hệ — C-08):**  
+1) **Ban DC GS&PBXH MTTQ xã** — tiếp nhận · duyệt · **biên soạn lại nội dung KN + tệp đính kèm** →  
+2) **MTTQ xã** — tiếp nhận và phân loại (cán bộ **chọn tay** nhánh MTTQ / HĐND / UBND — A-02).
 
 **Phân loại / xử lý:**
 
 | Nhánh | Xử lý | Đánh giá lên |
 |---|---|---|
-| MTTQ xã | ± hỗ trợ | MTTQ tỉnh |
-| HĐND xã | ± hỗ trợ | HĐND tỉnh |
+| MTTQ xã | ± hỗ trợ; **xử lý chính** đóng HS / tên công khai | MTTQ tỉnh |
+| HĐND xã | ± hỗ trợ; tự xử lý **như hệ cũ** (A-04) | HĐND tỉnh |
 | UBND xã | ± hỗ trợ | UBND tỉnh |
 
-**Đánh giá:** Đạt → trả KQ + công khai · Không đạt → thu hồi / xử lý lại / gửi lại.
+**Đánh giá:** Đạt → trả KQ + công khai · Không đạt → **trả lại** / xử lý chính xử lý lại.
 
-**Điểm rẽ:** chuyển xã khác · chuyển lên tỉnh · gửi HĐND/UBND xã sau MTTQ.
+**Điểm rẽ:** chuyển xã khác · chuyển lên tỉnh · gửi HĐND/UBND xã sau MTTQ.  
+Chuyển ngang xã: trạng thái kiểu MTTQ xã tiếp nhận + **hiển thị tên xã nhận**. Chuyển lên tỉnh: **Đã chuyển cho MTTQ/UBND/HĐND tỉnh**. Xuống/lên: **giữ mã HS**.
 
 ```mermaid
 flowchart TD
   A[Người dân gửi cấp xã] --> B[Ban DC GS&PBXH MTTQ xã\ntiếp nhận / duyệt / biên soạn]
-  B --> C[MTTQ xã tiếp nhận và phân loại]
+  B --> C[MTTQ xã tiếp nhận và phân loại\ncán bộ chọn tay]
   C --> D1[MTTQ xã xử lý]
   C --> D2[HĐND xã phân loại / xử lý]
   C --> D3[UBND xã tiếp nhận xử lý]
@@ -133,11 +138,11 @@ flowchart TD
   D2 --> E2[HĐND tỉnh đánh giá]
   D3 --> E3[UBND tỉnh đánh giá]
   E1 -->|Đạt| F1[Trả kết quả + công khai]
-  E1 -->|Không đạt| G1[Thu hồi / xử lý lại / gửi lại]
+  E1 -->|Không đạt| G1[Trả lại / xử lý chính xử lý lại]
   E2 -->|Đạt| F2[Trả kết quả + công khai]
-  E2 -->|Không đạt| G2[Thu hồi / xử lý lại / gửi lại]
+  E2 -->|Không đạt| G2[Trả lại / xử lý chính xử lý lại]
   E3 -->|Đạt| F3[Trả kết quả + công khai]
-  E3 -->|Không đạt| G3[Thu hồi / xử lý lại / gửi lại]
+  E3 -->|Không đạt| G3[Trả lại / xử lý chính xử lý lại]
   C -.->|Ngoài phạm vi| X1[Chuyển xã khác]
   C -.->|Ngoài phạm vi| X2[Chuyển lên tỉnh]
 ```
@@ -146,7 +151,7 @@ flowchart TD
 
 Nguồn: `313-322` · `316-851`.
 
-**Cổng:** Ban DC GS&PBXH MTTQ tỉnh — tiếp nhận · duyệt · biên soạn.
+**Cổng (2 vai trò):** Ban DC GS&PBXH MTTQ tỉnh → MTTQ tỉnh phân loại (chọn tay).
 
 | Nhánh | Luồng |
 |---|---|
@@ -154,24 +159,25 @@ Nguồn: `313-322` · `316-851`.
 | HĐND tỉnh | Phân loại → xử lý (± hỗ trợ) → trả KQ + công khai |
 | UBND tỉnh | Tiếp nhận → giao Sở/ban ngành (± hỗ trợ) **hoặc** tự xử lý |
 
-**Nhánh Sở:** Sở xử lý → UBND tỉnh đánh giá → Đạt / Không đạt như trên.
+**Nhánh Sở:** Sở xử lý → UBND tỉnh đánh giá → Đạt / Không đạt (**trả lại**, không thu hồi).
 
-**Xuống xã:** Ban/MTTQ/HĐND/UBND tỉnh → cùng ngành cấp xã (tiếp tục TH1).
+**Xuống xã:** giữ **mã hồ sơ cũ** → tiếp tục TH1.
 
 ```mermaid
 flowchart TD
   A[Người dân gửi cấp tỉnh] --> B[Ban DC GS&PBXH MTTQ tỉnh\ntiếp nhận / duyệt / biên soạn]
-  B --> C[MTTQ tỉnh tiếp nhận và phân loại]
+  B --> C[MTTQ tỉnh tiếp nhận và phân loại\ncán bộ chọn tay]
   C --> D1[MTTQ tỉnh xử lý]
   C --> D2[HĐND tỉnh phân loại / xử lý]
   C --> D3[UBND tỉnh tiếp nhận]
   D3 --> E[Giao Sở / ban ngành xử lý]
+  D3 --> E0[UBND tự xử lý ngay]
   E --> F[UBND tỉnh đánh giá]
   F -->|Đạt| G[Trả kết quả + công khai]
-  F -->|Không đạt| H[Thu hồi / xử lý lại / gửi lại]
+  F -->|Không đạt| H[Trả lại / xử lý chính xử lý lại]
   D1 --> G1[Trả kết quả + công khai]
   D2 --> G2[Trả kết quả + công khai]
-  C -.->|Ngoài phạm vi| Z[Chuyển xuống xã theo ngành dọc]
+  C -.->|Ngoài phạm vi · giữ mã| Z[Chuyển xuống xã theo ngành dọc]
 ```
 
 ---
@@ -179,25 +185,21 @@ flowchart TD
 ## 5. Bản đồ end-to-end
 
 ```
-Người dân: ĐK (OTP) → ĐN → Gửi (autofill, không OTP) → Theo dõi → TB / email
+Người dân: ĐK (OTP) → ĐN → Gửi (autofill, không OTP) → Theo dõi (TB trong TK) → KQ
         ↓ cấp xã | cấp tỉnh
-Ban DC GS&PBXH MTTQ: tiếp nhận / duyệt / biên soạn
+Ban DC GS&PBXH (vai trò 1) → biên soạn KN+file → MTTQ (vai trò 2) phân loại chọn tay
         ↓
-Phân loại & xử lý (MTTQ / HĐND / UBND ± Sở) · Xử lý ngay · Chuyển ngang/lên/xuống
+Phân loại & xử lý (MTTQ / HĐND / UBND ± Sở) · Xử lý ngay · Chuyển ngang/lên/xuống (giữ mã)
         ↓
-Đánh giá: Đạt → trả KQ + công khai | Không đạt → thu hồi / xử lý lại
+Đánh giá: Đạt → trả KQ + công khai | Không đạt → trả lại / xử lý chính xử lý lại
 ```
 
 ---
 
-## 6. Điểm mở (hỏi BA — `REVIEW-BA-CONFIRM.md`)
+## 6. Điểm mở còn lại
 
-1. Ban vs MTTQ: 1 bước hay 2 queue; ai duyệt/biên soạn.  
-2. Khi nào “Xử lý ngay” bỏ qua đánh giá cấp trên.  
-3. Map Đạt/Không đạt / công khai với bước + mã trạng thái trên UAT MTTQ.  
-4. OTP chỉ ĐK hay còn case khác; tra cứu guest còn không.  
-5. Note `316-992` áp dụng UI nào trên MTTQ.  
-6. Trung ương (có trên UAT, không thấy trên Figma trang này) — còn / bỏ.
+Xem [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md) §B và `pending/` **Q-MTTQ-62…64**.  
+Đã chốt: `decisions.md` **D-06**.
 
 ---
 

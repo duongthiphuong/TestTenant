@@ -76,14 +76,28 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 | **Tổng quan** | `TQ-xx` | màn `/admin/Home` — thẻ thống kê, bộ lọc | có kết quả |
 | **Hồ sơ nội bộ** | `INT-xx` | danh sách + chi tiết hồ sơ trong admin | 3 case có code |
 | **Báo cáo** | `RPT-xx` | tạo, gửi, thu hồi báo cáo tổng hợp | có kết quả |
-| **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả |
+| **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả — ⚠ **đã xoá 19 case 26/08**, xem dưới |
 | **Quy trình (`WF`)** | `WF-xx` | cấu hình quy trình động | ⚠ **41 case phải viết lại từ đầu** — xem dưới |
+| **Lắng nghe dân nói** | `LN_xx` | cổng người dân **có tài khoản** + cổng tiếp nhận hai lớp Ban → MTTQ | 150 case kịch bản, chưa có code |
 
 > **Toàn bộ phân hệ `WF` (41 case) đã chết** cùng mô hình quy trình cũ. Chúng được viết theo **dãy
 > bước cố định B1→B8**; hệ thống thật giờ dùng **cấu hình quy trình động**, tên bước và số bước do
 > cấu hình sinh ra. Phải viết lại theo cấu hình, không theo dãy bước.
 
-**Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · `testcases/<phân hệ>/`
+> **«Lắng nghe dân nói» thay cách người dân gửi kiến nghị** (Figma 25/08, BA chốt `decisions.md`
+> D-06): **phải đăng ký tài khoản và đăng nhập** mới gửi được · **không còn CAPTCHA** · **không còn
+> gửi ẩn danh**. Vì thế **22 case cũ đã bị xoá 2026-08-26** — `PUB-01.5`, `PUB-02.*`, `PUB-03.*`
+> (`testcases/congkhai/`), `INT-04.9`, `INT-04.11` (`testcases/hoso/`), `PQ-06.5`
+> (`testcases/phanquyen/`). Mỗi chỗ xoá đều để lại vết tại chỗ kèm lý do và TC thay thế.
+>
+> ⚠ **Kéo theo, chưa xử lý xong:** fixture `FIX-09` (hồ sơ ẩn danh) mất nguồn tạo → `PUB-06.3`,
+> `SEC-03`, `SEC-04` sẽ `BLOCKED`. `PUB-04`/`PUB-05` **cố ý giữ** vì chưa ai xác nhận form cũ
+> `/gui-phan-anh` đã tắt.
+> - Chờ: **Q-MTTQ-77** — phải trả lời **trước lượt chạy đầu tiên**
+> - Điền vào: README §3 (khối này) và §6 danh sách hệ
+
+**Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · `testcases/<phân hệ>/` ·
+`testcases/lang-nghe/blueprint_lang-nghe_20260826.md`
 
 ---
 
@@ -216,6 +230,8 @@ Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bả
 |---|---|
 | **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MTTQ-61 · chưa ai xác nhận có hệ dev/staging riêng không |
+| **Form gửi kiến nghị nào đang sống** | ⚠ CHƯA CÓ — Q-MTTQ-77 · form công khai cũ `/gui-phan-anh` còn chạy song song với cổng «Lắng nghe dân nói» không |
+| **Cổng người dân trên di động** | ⚠ CHƯA CÓ — Q-MTTQ-74 · ứng dụng riêng hay web co giãn |
 | Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` (đã `.gitignore`) |
 | **Được mutate dữ liệu** | CÓ — nhưng xem cảnh báo dưới |
 | **Có dữ liệu thật của người dùng** | **CÓ** |
@@ -245,6 +261,23 @@ Cờ dọn: `node automation/qa/engine/cleanup-rpt.js --confirm` (nhóm báo cá
 
 > Báo cáo **đã đọc/hoàn thành** API trả 403 khi dọn — ghi `stuck`, **không giả vờ đã sạch**.
 
+### Một đề nghị giữ lâu đang **chưa đủ điều kiện** — `dan_moi`
+
+`LN_76` (danh sách kiến nghị cá nhân khi tài khoản chưa gửi gì) cần một tài khoản **luôn rỗng**.
+Tài khoản như vậy chỉ thành fixture khi có **đủ 4 thứ** của `D-01` — thiếu một là rác, không phải
+fixture:
+
+| | Yêu cầu `D-01` | Trạng thái |
+|---|---|---|
+| 1 | tên có tiền tố nhận diện được (`QA-AUTOTEST-…`) | làm được ngay khi tạo |
+| 2 | đăng ký ở README dự án: giữ để làm gì, ai chịu trách nhiệm | **mục này** — giữ để test trạng thái rỗng, người chịu trách nhiệm: QA |
+| 3 | có cờ dọn riêng trong script cleanup | ⚠ **chưa có** — `testcases/lang-nghe/` chưa có script cleanup |
+| 4 | có lịch quét định kỳ | ⚠ **chưa có** |
+
+**Chừng nào 3 và 4 còn thiếu, `dan_moi` KHÔNG phải fixture giữ lâu.** `LN_76` đã ghi sẵn đường lui:
+tạo tài khoản mới ngay trong case rồi dọn ngay sau case. Đừng để lại một tài khoản rỗng trên UAT
+rồi gọi nó là fixture.
+
 ---
 
 ## 8. Bộ tài liệu
@@ -256,12 +289,13 @@ Cờ dọn: `node automation/qa/engine/cleanup-rpt.js --confirm` (nhóm báo cá
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST-phanquyen.md` · `defects/BUG-LIST-tongquan.md` | **sổ lỗi gốc** (`H-04`) |
 | `docs/` | tài liệu khách gửi — **CHỈ ĐỌC, không sửa** (trừ thư mục `docs/update/` do QA ghi) |
-| `docs/update/lang-nghe-dan-noi/` | **UPDATE design Figma** (2026-08-25) — `UPDATE.md` · `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` |
+| `docs/update/lang-nghe-dan-noi/` | **UPDATE design Figma** (2026-08-25) + **BA chốt 2026-08-26** (`decisions.md` D-06) — `UPDATE.md` · `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · `SLA-TEST.md` · `DEV-HANDOFF.md` |
+| `testcases/lang-nghe/` | bộ TC «Lắng nghe dân nói» (150 TC) — `testcase_lang-nghe_20260826.xlsx` · `blueprint_…md` (phạm vi đã duyệt + lý do xoá case cũ) · `charters_…md` (6 phiên ET) · `questions_…md` (bản trích để hỏi BA/Dev) · `tc-data/` + `xuat-testcase-excel.js` để sinh lại |
 
 **Tài liệu nguồn đáng đọc nhất**, theo thứ tự:
 
 1. `docs/chung/luong-nghiep-vu.md` — **quan trọng nhất**, ghi rõ cái gì đã chết và quy tắc `R-01`…`R-16`
-2. `docs/update/lang-nghe-dan-noi/UPDATE.md` — **delta design mới** so với baseline UAT (đọc trước khi gen TC lại)
+2. `docs/update/lang-nghe-dan-noi/UPDATE.md` — **delta design mới** so với baseline UAT (đọc trước khi gen TC lại); chốt BA: `decisions.md` **D-06**
 3. `docs/chung/moi-truong.md` — số liệu snapshot, **chỗ cập nhật duy nhất**
 4. `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` — bản chuẩn, 30 chức năng
 5. `docs/ROLE_PERMISSION_MATRIX_V4.md` — **đã lỗi thời**, đọc để hiểu ý đồ thiết kế thôi
