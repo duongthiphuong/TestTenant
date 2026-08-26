@@ -1,0 +1,6 @@
+# Báo cáo thô của WDIO JSON reporter — sinh lại mỗi lượt chạy, git không diff được nghĩa.
+# Nguồn để đọc là projects/DiGo/results/mobile/<runId>/.
+.wdio-json/
+
+# Cache của Appium 3 (hash package.json để quyết định nạp lại extension).
+node_modules/.cache/
