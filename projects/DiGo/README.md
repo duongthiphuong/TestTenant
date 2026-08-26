@@ -11,8 +11,8 @@
 
 | | |
 |---|---|
-| Tài liệu có | (1) `docs/Bao_cao_Nen_tang_Thon_ban_so_So_KHCN_Lang_Son_1 (1).docx` — tờ trình xin chủ trương · (2) `docs/Tóm_tắt_chức_năng.md` — tóm tắt chức năng xã/thôn |
-| Vai trò tài liệu | **Hướng phát triển / base cho dev** (`D-09`) — trong quá trình làm sẽ bổ sung; **chưa** phải bản chi tiết, đầy đủ, chính xác nhất |
+| Tài liệu có | (1) `docs/Bao_cao_Nen_tang_Thon_ban_so_So_KHCN_Lang_Son_1 (1).docx` — tờ trình xin chủ trương · (2) `docs/Tóm_tắt_chức_năng.md` — tóm tắt chức năng xã/thôn · (3) `docs/figma/ggov/` — Figma **GGOV** (mobile công khai) |
+| Vai trò tài liệu | **Hướng phát triển / base cho dev** (`D-09`) — trong quá trình làm sẽ bổ sung; **chưa** phải bản chi tiết, đầy đủ, chính xác nhất. GGOV: tóm tắt design — map với Thôn bản số còn hỏi BA |
 | Truy cập hệ thống | URL đã có; **chưa sẵn sàng chạy** theo QA 2026-08-22 — Q-DIGO-02 |
 
 **Nó trả lời được:** hệ thống *hướng tới* làm gì · nhóm người dùng · nhóm chức năng · luồng chính ·
@@ -239,6 +239,7 @@ Hiện **không có**. Mọi dữ liệu tạo trong lúc test phải dọn ngay
 | `pending/README.md` | câu hỏi còn treo — **Q-DIGO-02** (server) · **04** (account) · **05** (MTTQ) · **14** · **15** |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/` | tờ trình + `Tóm_tắt_chức_năng.md` (base — `D-09`) |
+| `docs/figma/ggov/` | Figma **GGOV** — `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · snapshot trích |
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 

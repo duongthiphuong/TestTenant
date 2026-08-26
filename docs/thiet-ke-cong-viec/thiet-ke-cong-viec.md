@@ -34,10 +34,10 @@
 **Văn bản** (6):
 
 - Luồng Người dân đăng ký và gửi kiến nghị
-- Đăng ký Người dân đăng ký tài khoản (Xác minh tài khoản 1 lần bằng SMS OTP)
-- Đăng nhập ( Đăng nhập bằng sđt và mật khẩu. Có mục quản lý tài khoản, có phần quản lý các kiến nghị đã gửi)
-- Gửi kiến nghị Tự động điền thông tin họ tên, số điện thoại (không được chỉnh sửa), địa chỉ (nếu có) vào form kiến nghị. Cần có tài khoản và khi gửi không cần xác minh OTP
-- Theo dõi kiến nghị Theo dõi kiến nghị đã gửi qua phần quản lý kiến nghị cá nhân
+- Đăng kýNgười dân đăng ký tài khoản (Xác minh tài khoản 1 lần bằng SMS OTP)
+- Đăng nhập( Đăng nhập bằng sđt và mật khẩu. Có mục quản lý tài khoản, có phần quản lý các kiến nghị đã gửi)
+- Gửi kiến nghịTự động điền thông tin họ tên, số điện thoại (không được chỉnh sửa), địa chỉ (nếu có) vào form kiến nghị. Cần có tài khoản và khi gửi không cần xác minh OTP
+- Theo dõi kiến nghịTheo dõi kiến nghị đã gửi qua phần quản lý kiến nghị cá nhân
 - Nhận kết quả kiến nghị ⏎ Nhận kết quả kiến nghị qua thông báo hệ thống, email (Nếu có email)
 
 ### Thông tin màn đăng ký
@@ -46,7 +46,7 @@
 
 **Văn bản** (1):
 
-- *Họ tên: ⏎ *Số điện thoại: ⏎ Ngày sinh: Email: Địa chỉ: Chi tiết -Xã/ Phường - Tỉnh ⏎ Ảnh đại diện
+- *Họ tên: ⏎ *Số điện thoại: ⏎ Ngày sinh:Email:Địa chỉ: Chi tiết -Xã/ Phường - Tỉnh ⏎ Ảnh đại diện
 
 ### Luồng yêu cầu đăng nhập khi gửi kiến nghị
 
@@ -55,14 +55,14 @@
 **Văn bản** (11):
 
 - Luồng yêu cầu đăng nhập khi gửi kiến nghị
-- Gửi kiến nghị Khi chưa đăng nhập người dân nhấn gửi kiến nghị
-- Yêu cầu Đăng nhập (Có mục quản lý tài khoản, có phần quản lý các kiến nghị đã gửi)
-- Đăng nhập Đăng nhập bằng số điện thoại và mật khẩu
+- Gửi kiến nghịKhi chưa đăng nhập người dân nhấn gửi kiến nghị
+- Yêu cầu Đăng nhập(Có mục quản lý tài khoản, có phần quản lý các kiến nghị đã gửi)
+- Đăng nhậpĐăng nhập bằng số điện thoại và mật khẩu
 - Đã có tài khoản
 - Chưa có tài khoản
-- Đăng ký Người dân đăng ký tài khoản (Xác minh tài khoản 1 lần bằng SMS OTP)
-- Gửi kiến nghị Tự động điền thông tin họ tên, số điện thoại (không được chỉnh sửa), địa chỉ (nếu có) vào form kiến nghị. Cần có tài khoản và khi gửi không cần xác minh OTP
-- Theo dõi kiến nghị Theo dõi kiến nghị đã gửi qua phần quản lý kiến nghị cá nhân
+- Đăng kýNgười dân đăng ký tài khoản (Xác minh tài khoản 1 lần bằng SMS OTP)
+- Gửi kiến nghịTự động điền thông tin họ tên, số điện thoại (không được chỉnh sửa), địa chỉ (nếu có) vào form kiến nghị. Cần có tài khoản và khi gửi không cần xác minh OTP
+- Theo dõi kiến nghịTheo dõi kiến nghị đã gửi qua phần quản lý kiến nghị cá nhân
 - Nhận kết quả kiến nghị ⏎ Nhận kết quả kiến nghị qua thông báo hệ thống, email (Nếu có email)
 - Tự động đăng nhập
 
@@ -72,7 +72,7 @@
 
 **Văn bản** (1):
 
-- ⁃	Phải có cảnh báo phía trên phần gửi phản ảnh kiến nghị. Cảnh báo này sẽ là các quy định về việc gửi phản ánh kiến nghị. (ví dụ: yêu cầu khi đưa thông tin phải đúng sự thật, ghi rõ địa điểm nơi xảy ra vụ việc... ) 	⁃	Báo cáo có phân loại trạng thái: hoàn thành, chưa hoàn thành, đạt tiến độ, chậm tiến độ 	⁃	Kiến nghị ở trạng thái đang xử lý phải nhìn thấy đk đơn vị nào đang xử lý 	⁃	Tạo hồ sơ mẫu đủ tất cả các vấn đề có thể xảy ra, luồng xử lý từ đâu đến đâu. Trong hồ sơ phải có hình ảnh, trong trả lời phải có hình ảnh tài liệu. Cái này liên quan đến việc tạo hồ sơ mẫu để sếp xem, e tạo 1 hồ sơ mà trong đó có dữ liệu trả lời và kết quả bằng hình ảnh (dữ liệu test); có đủ các trường hợp xảy ra (tạo dữ liệu hồ sơ mẫu với đủ các trường hợp), hiện nay các hồ sơ đã import lên chưa chuẩn (không có nội dung trả lời - e có thể xóa sạch đi cũng được)
+- ⁃	Phải có cảnh báo phía trên phần gửi phản ảnh kiến nghị. Cảnh báo này sẽ là các quy định về việc gửi phản ánh kiến nghị. (ví dụ: yêu cầu khi đưa thông tin phải đúng sự thật, ghi rõ địa điểm nơi xảy ra vụ việc... )	⁃	Báo cáo có phân loại trạng thái: hoàn thành, chưa hoàn thành, đạt tiến độ, chậm tiến độ	⁃	Kiến nghị ở trạng thái đang xử lý phải nhìn thấy đk đơn vị nào đang xử lý	⁃	Tạo hồ sơ mẫu đủ tất cả các vấn đề có thể xảy ra, luồng xử lý từ đâu đến đâu. Trong hồ sơ phải có hình ảnh, trong trả lời phải có hình ảnh tài liệu. Cái này liên quan đến việc tạo hồ sơ mẫu để sếp xem, e tạo 1 hồ sơ mà trong đó có dữ liệu trả lời và kết quả bằng hình ảnh (dữ liệu test); có đủ các trường hợp xảy ra (tạo dữ liệu hồ sơ mẫu với đủ các trường hợp), hiện nay các hồ sơ đã import lên chưa chuẩn (không có nội dung trả lời - e có thể xóa sạch đi cũng được)
 
 ### Yêu cầu mobile
 
@@ -97,14 +97,14 @@
 - Tiếp tục theo luồng từ MTTQ xã khác
 - MTTQ xã khác
 - MTTQ xã tiếp nhận và phân loại
-- MTTQ xã xử lý (Có thể thêm đơn vị hỗ trợ)
+- MTTQ xã xử lý(Có thể thêm đơn vị hỗ trợ)
 - MTTQ tỉnh đánh giá kết quả xử lý
 - MTTQ xã thu hồi, xử lý lại
 - MTTQ xã trả kết quả, công khai kết quả
 - Xử lý ngay
 - Gửi kết quả xử lý
 - HĐND xã phân loại
-- UBND xã tiếp nhận xử lý (Có thể thêm đơn vị hỗ trợ)
+- UBND xã tiếp nhận xử lý(Có thể thêm đơn vị hỗ trợ)
 - Tiếp tục theo luồng từ MTTQ tỉnh
 - MTTQ tỉnh
 - Tiếp tục theo luồng từ HĐND xã khác
@@ -117,7 +117,7 @@
 - UBND tỉnh
 - Không đạt
 - Đạt
-- HĐND xã xử lý (Có thể thêm đơn vị hỗ trợ)
+- HĐND xã xử lý(Có thể thêm đơn vị hỗ trợ)
 - HĐND tỉnh tỉnh đánh giá kết quả xử lý
 - HĐND xã thu hồi, xử lý lại
 - HĐND xã trả kết quả, công khai kết quả
@@ -133,7 +133,7 @@
 - Gửi kết quả xử lý
 - Không đạt
 - Gửi lại
-- Xử lý lại,  gửi lại kết quả
+- Xử lý lại, gửi lại kết quả
 - Gửi cho HĐND xã
 - Gửi cho HĐND xã
 - Gửi cho UBND xã
@@ -157,7 +157,7 @@
 - Ban dân chủ giám sát và phản biện xã hội MTTQ xã tiếp nhận, duyệt và biên soạn
 - MTTQ xã tiếp nhận và phân loại
 - HĐND xã phân loại
-- UBND xã tiếp nhận xử lý (Có thể thêm đơn vị hỗ trợ)
+- UBND xã tiếp nhận xử lý(Có thể thêm đơn vị hỗ trợ)
 - UBND tỉnh đánh giá kết quả
 - Mỗi cơ quan đều được xử lý ngay và kết quả xử lý gửi lên cấp tỉnh đánh giá, gửi theo ngành dọc. Nếu không đạt, đơn vị xử lý thu hồi và xử lý rồi gửi lại. Nếu đạt, gửi trả lời và công khai kết quả
 - Mỗi cơ quan đều được chuyển xử lý lên cấp tỉnh theo ngành dọc nếu kiến nghị không thuộc phạm vi xử lý
@@ -178,18 +178,18 @@
 - Người dân gửi cho cấp tỉnh
 - Ban dân chủ giám sát và phản biện xã hội MTTQ tỉnh tiếp nhận, duyệt và biên soạn
 - MTTQ tỉnh tiếp nhận và phân loại
-- MTTQ tỉnh xử lý (Có thể thêm đơn vị hỗ trợ)
+- MTTQ tỉnh xử lý(Có thể thêm đơn vị hỗ trợ)
 - MTTQ tỉnh trả kết quả, công khai kết quả
 - Xử lý ngay
 - HĐND tỉnh phân loại
 - UBND tỉnh tiếp nhận
-- Sở ban ngành xử lý chính (Có thể thêm các đơn vị khác hỗ trợ)
-- HĐND tỉnh xử lý (Có thể thêm đơn vị hỗ trợ)
+- Sở ban ngành xử lý chính(Có thể thêm các đơn vị khác hỗ trợ)
+- HĐND tỉnh xử lý(Có thể thêm đơn vị hỗ trợ)
 - HĐND tỉnh trả kết quả, công khai kết quả
 - Xử lý ngay
 - HĐND tỉnh trả kết quả, công khai kết quả
 - UBND tỉnh đánh giá kết quả xử lý
-- UBND tỉnh xử lý (Có thể thêm đơn vị hỗ trợ)
+- UBND tỉnh xử lý(Có thể thêm đơn vị hỗ trợ)
 - Xử lý ngay
 - Giao sở, ban ngành xử lý
 - Gửi kết quả xử lý
@@ -224,7 +224,7 @@
 - MTTQ tỉnh tiếp nhận và phân loại
 - HĐND tỉnh phân loại
 - UBND tỉnh tiếp nhận
-- Sở ban ngành xử lý chính (Có thể thêm các đơn vị khác hỗ trợ)
+- Sở ban ngành xử lý chính(Có thể thêm các đơn vị khác hỗ trợ)
 - UBND tỉnh đánh giá kết quả xử lý
 - Giao sở, ban ngành xử lý
 - Gửi kết quả xử lý

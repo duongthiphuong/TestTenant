@@ -255,14 +255,16 @@ Cờ dọn: `node automation/qa/engine/cleanup-rpt.js --confirm` (nhóm báo cá
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST-phanquyen.md` · `defects/BUG-LIST-tongquan.md` | **sổ lỗi gốc** (`H-04`) |
-| `docs/` | tài liệu khách gửi — **CHỈ ĐỌC, không sửa** |
+| `docs/` | tài liệu khách gửi — **CHỈ ĐỌC, không sửa** (trừ thư mục `docs/update/` do QA ghi) |
+| `docs/update/lang-nghe-dan-noi/` | **UPDATE design Figma** (2026-08-25) — `UPDATE.md` · `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` |
 
 **Tài liệu nguồn đáng đọc nhất**, theo thứ tự:
 
 1. `docs/chung/luong-nghiep-vu.md` — **quan trọng nhất**, ghi rõ cái gì đã chết và quy tắc `R-01`…`R-16`
-2. `docs/chung/moi-truong.md` — số liệu snapshot, **chỗ cập nhật duy nhất**
-3. `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` — bản chuẩn, 30 chức năng
-4. `docs/ROLE_PERMISSION_MATRIX_V4.md` — **đã lỗi thời**, đọc để hiểu ý đồ thiết kế thôi
+2. `docs/update/lang-nghe-dan-noi/UPDATE.md` — **delta design mới** so với baseline UAT (đọc trước khi gen TC lại)
+3. `docs/chung/moi-truong.md` — số liệu snapshot, **chỗ cập nhật duy nhất**
+4. `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` — bản chuẩn, 30 chức năng
+5. `docs/ROLE_PERMISSION_MATRIX_V4.md` — **đã lỗi thời**, đọc để hiểu ý đồ thiết kế thôi
 
 > ⚠ `docs/KHONG-DUNG-danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` (44 chức năng) — **đã gây nhầm một lần**.
 > Tiền tố `KHONG-DUNG-` là cố ý. Xem `decisions.md` D-03.

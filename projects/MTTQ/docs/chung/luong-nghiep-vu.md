@@ -6,6 +6,10 @@
 > **Đọc file này trước khi chạy bất kỳ case nào.** Quy trình đã đổi căn bản so với snapshot
 > 2026-08-06 mà PART 1 dựa vào.
 >
+> ⚠ **UPDATE design Figma (2026-08-25) — Lắng nghe dân nói:** xem
+> `docs/update/lang-nghe-dan-noi/` (`UPDATE.md` trước, rồi `LUONG-HE-THONG.md`). Baseline UAT trong
+> file này **vẫn đúng cho đến khi BA chốt** các mục REVIEW; gen TC theo `K-06` (gia tăng, không xóa trắng).
+>
 > Quy tắc `R-01`…`R-16` bản đầy đủ nằm ở `../../phanquyen/tai-lieu/nghiep-vu.md` §1 —
 > file này chỉ giữ `R-01`/`R-02` như lúc mới chốt, làm dấu vết nguồn gốc.
 

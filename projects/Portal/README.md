@@ -216,12 +216,12 @@ Hiện **không có**, và **không được có** — dự án này không tạ
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
-| `docs/tenants/*.xlsx` | danh sách tenant theo cấp — **nguồn target chuẩn** |
+| `docs/tenants/*.xlsx` | danh sách tenant theo cấp — **nguồn target chuẩn** (ETP Lạng Sơn) |
+| `docs/figma/portal-khanh-hoa/` | Figma **Portal Khánh Hòa** (cử tri / HĐND) — `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · snapshot trích |
 
-> ⚠ **Dự án này không có tài liệu đặc tả nào.** `docs/` chỉ có 7 file, toàn danh sách tenant. Nghiệp
-> vụ trong README này rút từ **prompt test** — tức từ *cách chúng ta đã quyết định test*, không từ
-> *cách hệ thống được thiết kế*. Hai thứ đó không giống nhau, và chỗ nào chúng lệch thì hiện không
-> ai biết.
+> ⚠ **Hai dòng sản phẩm trong cùng folder:** (1) cổng GDĐT Lạng Sơn (ETP) — README §1–§6, chưa có
+> đặc tả Figma; nghiệp vụ rút từ prompt test. (2) Portal Khánh Hòa — design Figma ở
+> `docs/figma/portal-khanh-hoa/`. **Chưa chốt** cùng codebase (xem P-09 trong REVIEW).
 
 ### Bố cục — vì sao Portal không có `automation/`
 
