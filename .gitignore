@@ -22,6 +22,46 @@ playwright-report/
 playwright-report.json
 __pycache__/
 *.pyc
+.wdio-json/
+**/_probe_shots/
+*.apk
+*.aab
+
+# Ket qua chay test: bo evidence nhi phan; van cho commit bao cao .md (FINGERPRINT, BATCH-REPORT).
+# Can un-ignore thu muc cha truoc (!**/) — neu khong, !*.md khong co hieu luc.
+projects/*/results/**
+!projects/*/results/**/
+!projects/*/results/**/*.md
+
+# Bao cao batch: anh / html / log tho phinh repo; giu .md (+ json tom tat neu co).
+projects/*/reports/**/*.png
+projects/*/reports/**/*.jpg
+projects/*/reports/**/*.jpeg
+projects/*/reports/**/*.html
+projects/*/reports/**/*.txt
+projects/*/reports/**/*.webm
+projects/*/reports/**/*.zip
+projects/*/reports/**/*.log
+
+# JSON tung case / tung tenant — nguon QA doc la BATCH-REPORT.md (run-tc: PASS khong sinh file le;
+# FAIL/BLOCKED chi giu tam trong results/<runId>/FAIL|BLOCKED/ tren dia, khong commit).
+projects/*/reports/**/*.json
+projects/*/verify/**/*.json
+# Cho phep: summary dat ten ro + file INPUT (danh sach tenant / fixture dau vao)
+!projects/*/reports/**/BATCH*.json
+!projects/*/reports/**/*-summary.json
+!projects/*/reports/**/SUMMARY*.json
+!projects/*/verify/**/INPUT*.json
+!projects/*/verify/**/*-summary.json
+
+# Log / dump perf (k6, locust, script noi bo) — tai sinh khi chay lai.
+projects/*/perf/**/results/*.log
+projects/*/perf/**/results/*.json
+!projects/*/perf/**/results/*-summary.json
+!projects/*/perf/**/results/*REPORT*.md
+
+# Dump ket qua API batch (vd ketqua-20260822.json ~37MB) — sinh lai khi chay collection.
+**/ketqua*.json
 
 # --- Cau hinh may ca nhan ---
 .claude/settings.local.json
@@ -52,6 +92,8 @@ PQ-testcase.xlsx
 # Snapshot Figma JSON thô — hàng chục MB, git không diff được nghĩa.
 # Nguồn đọc / diff là file .md cùng thư mục (kéo lại bằng shared/figma/keo-design.js).
 projects/*/docs/figma/*.json
+docs/**/figma*.json
+docs/thiet-ke-cong-viec/*.json
 
 # File .docx sinh ra tu pending/README.md de mang di hoi — ban dan xuat, git khong
 # diff duoc. Nguon goc luon la file .md tuong ung, sinh lai bang:
@@ -63,10 +105,7 @@ CAU-HOI-*.docx
 # Giu nguyen tren may, KHONG len git. Manifest day du (ten file, dung luong, bitrate,
 # thoi luong, file nao da chay prod) o projects/MyMeeting/Audio_data_test/README.md.
 projects/MyMeeting/Audio_data_test/Audios/
-# Audio tham do bien >100MB — sinh tai choi (K-02), khong len GitHub
-projects/MyMeeting/Audio_data_test/sinh-ra/499mb.mp3
-projects/MyMeeting/Audio_data_test/sinh-ra/500mb.mp3
-projects/MyMeeting/Audio_data_test/sinh-ra/500mib.mp3
-projects/MyMeeting/Audio_data_test/sinh-ra/501mb.mp3
+# Audio tham do bien (K-02) — ca thu muc sinh-ra, tai sinh khi can; khong len GitHub
+projects/MyMeeting/Audio_data_test/sinh-ra/
 projects/MyMeeting/docs/MM_docs/**/Video quay man hinh meeting/
 projects/MyMeeting/docs/MM_docs/**/Video quay màn hình meeting/
