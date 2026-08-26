@@ -1,7 +1,7 @@
 ---
 name: log-bug
 description: Log bug lên Azure DevOps sau batch test — cổng QA, không auto tạo ticket khi FAIL.
-argument-hint: <Portal|Lumina|MTTQ> [--source=engine|run-tc|playwright-json|mcp-batch] [--path=...] [--testId=...]
+argument-hint: <Portal|Lumina|MTTQ|DiGo> [--source=engine|run-tc|playwright-json|mcp-batch|wdio-json] [--path=...] [--testId=...]
 ---
 
 # Log Bug — QA → Azure DevOps
@@ -42,6 +42,7 @@ Nếu **thiếu project hoặc path** → in bảng gợi ý ngắn (Phase 0) r�
 /log-bug --source=mcp-batch --path=<tenant.json>
 /log-bug --source=playwright-json --path=<report.json>
 /log-bug --source=run-tc --path=<FAIL/check.json>
+/log-bug --source=wdio-json --path=<mobile-automation/.wdio-json> [--runDir=<results/DiGo/results/mobile/runId>]
 /log-bug tc=PQ-01.2                             # lọc testId
 ```
 
@@ -65,6 +66,7 @@ node .claude/skills/log-bug/scripts/collect-failure.js --source=<source> --path=
 | MTTQ engine | `engine` | `projects/MTTQ/automation/qa/engine/results/RESULT-latest.json` |
 | Playwright JSON | `playwright-json` | `projects/Lumina/reports/full-suite/playwright-report.json` |
 | Portal MCP batch | `mcp-batch` | `projects/Portal/reports/thcs/<tenant>.json` |
+| DiGo mobile (WDIO) | `wdio-json` | `mobile-automation/.wdio-json` (hoặc file `results-*.json` cụ thể) — tự lọc bỏ FAIL do INVALIDATED (`E-01b`) / BLOCKED môi trường trước khi đóng gói |
 
 **Thiếu path / không có FAIL** → DỪNG, hỏi user chỉ rõ file hoặc chạy lại test.
 

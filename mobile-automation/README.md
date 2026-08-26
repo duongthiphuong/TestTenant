@@ -453,11 +453,11 @@ ghi PASS là đúng thứ `E-03` cấm. Dấu vân tay tự in cảnh báo này 
 
 ### 7.2 Chưa nối vào quy trình của kho
 
-| Còn thiếu | Hệ quả |
-|---|---|
-| Adapter `from-wdio-json.js` trong `.claude/skills/log-bug/adapters/` | `/log-bug` **chưa đọc được** kết quả mobile (4 adapter hiện có đều cho Playwright / run-tc) |
-| `testproject.yml` cho DiGo | `/run-tc` dừng ở Phase 0 |
-| Chưa chạy case nghiệp vụ nào | bộ TC Wave 1 (~26 case `[App]`) còn nguyên. Smoke chỉ chứng minh **dây chuyền đo** chạy được — **không** phải kết luận gì về sản phẩm |
+| Còn thiếu | Hệ quả | Trạng thái |
+|---|---|---|
+| Adapter `from-wdio-json.js` trong `.claude/skills/log-bug/adapters/` | `/log-bug` chưa đọc được kết quả mobile | ✅ Đã có (2026-08-26) — `/log-bug --source=wdio-json --path=mobile-automation/.wdio-json`. Tự lọc bỏ FAIL do `INVALIDATED` (`E-01b`) / `BLOCKED` môi trường trước khi đóng gói, không để lọt vào bug ticket (`E-04`). |
+| `testproject.yml` cho DiGo | `/run-tc` dừng ở Phase 0 | ✅ Đã có (2026-08-26) — `projects/DiGo/testproject.yml`, phủ case `[Web]`/`[Both]`. Chỉ chạy khi `Q-DIGO-02` đóng (server chưa xác nhận sẵn sàng); `/run-tc` **không** lái được Appium nên case `[App]` vẫn đi qua bộ này, không qua run-tc. |
+| Chưa chạy case nghiệp vụ nào | bộ TC Wave 1 (~26 case `[App]`) còn nguyên. Smoke chỉ chứng minh **dây chuyền đo** chạy được — **không** phải kết luận gì về sản phẩm | ⚠ Còn treo — cần máy dựng xong + APK đúng bản (§1) rồi mới chạy được, không phải việc sửa code |
 
 ### 7.3 Ảnh chụp trong `results/` — cân nhắc trước khi commit
 

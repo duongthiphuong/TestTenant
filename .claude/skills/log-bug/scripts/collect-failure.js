@@ -7,6 +7,7 @@
  *   node collect-failure.js --source=mcp-batch --path=Portal/reports/thcs/4-....json
  *   node collect-failure.js --source=playwright-json --path=Lumina/reports/full-suite/playwright-report.json
  *   node collect-failure.js --source=run-tc --path=results/Portal/20260812/FAIL/ETP-03.json
+ *   node collect-failure.js --source=wdio-json --path=mobile-automation/.wdio-json
  */
 
 const fs = require('fs');
@@ -17,6 +18,7 @@ const ADAPTERS = {
   engine: require('../adapters/from-engine-result'),
   'playwright-json': require('../adapters/from-playwright-json'),
   'mcp-batch': require('../adapters/from-mcp-batch'),
+  'wdio-json': require('../adapters/from-wdio-json'),
 };
 
 function parseArgs(argv) {
@@ -36,7 +38,7 @@ function main() {
   const inputPath = args.path;
 
   if (!source || !inputPath) {
-    console.error('Usage: node collect-failure.js --source=<run-tc|engine|playwright-json|mcp-batch> --path=<file>');
+    console.error('Usage: node collect-failure.js --source=<run-tc|engine|playwright-json|mcp-batch|wdio-json> --path=<file>');
     process.exit(1);
   }
 
@@ -51,6 +53,7 @@ function main() {
     testTitle: args.testTitle,
     projectKey: args.project,
     env: args.env,
+    runDir: args.runDir,
   };
 
   let bundle;
@@ -58,6 +61,7 @@ function main() {
   else if (source === 'engine') bundle = adapter.fromEngineResult(inputPath, opts);
   else if (source === 'playwright-json') bundle = adapter.fromPlaywrightJson(inputPath, opts);
   else if (source === 'mcp-batch') bundle = adapter.fromMcpBatch(inputPath, opts);
+  else if (source === 'wdio-json') bundle = adapter.fromWdioJson(inputPath, opts);
 
   const outPath = args.out
     ? path.resolve(args.out)

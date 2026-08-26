@@ -1,0 +1,97 @@
+# testproject.yml — DiGo («Thôn bản số»): case [Web] và [Both] của Wave 1
+#
+# Chỉ phủ phần chạy được qua Playwright (web). Case [App] (~26 case, testcase_digo-wave1)
+# chạy qua bộ Appium/WebdriverIO riêng ở mobile-automation/ — /run-tc KHÔNG lái được Appium,
+# kết quả app đi qua adapter wdio-json của log-bug (xem mobile-automation/README.md §7.2).
+#
+# Field lấy từ quyết định đã chốt trong decisions.md — không suy diễn (K-01):
+#   env=prod        vì D-03 xác nhận môi trường có DỮ LIỆU THẬT — dùng env=prod để các cổng
+#                    cứng của run-tc (security hard-block, load hard-block khi env=prod) tự
+#                    khớp với cấm lệnh D-03 đã ghi, không cần nhớ tay áp lại.
+#   targets         D-01 / Q-DIGO-02 — URL nhận lúc bắt đầu dự án. Q-DIGO-02 VẪN ĐANG TREO
+#                    ("chưa" coi là sẵn sàng chạy dù từng thấy HTTP 200) — Phase 0.5 canary
+#                    của run-tc sẽ tự chặn nếu môi trường chưa lên, không cần sửa file này.
+#   mutations_allowed / cleanup.prefix   D-03
+#   security.allowed: false              D-03 (cấm lane security vì có dữ liệu thật)
+#   perf.load_allowed: false             D-03 (cấm case tải nặng) + env=prod (chặn kép)
+
+project: digo
+env: prod
+
+targets:
+  - https://digital-gov.ddns.net       # D-01 · Q-DIGO-02 còn treo — xác nhận lại trước khi chạy batch
+
+source:
+  testcases: testcases/wave1-core/testcase_digo-wave1_20260822.xlsx
+
+accounts_file: account.md
+#   Hiện chỉ có 1 tài khoản admin (D-01). Q-DIGO-04 (ma trận vai trò/account theo nhóm) còn
+#   treo — case của vai trò chưa có account sẽ BLOCKED (cause: ACCOUNT), không phải lỗi cấu hình.
+
+env_gate:
+  enabled: true
+  canary: open_admin_page              # rẻ nhất, không mutate — phù hợp môi trường có dữ liệu thật
+  canary_timeout_ms: 120000
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.digo.json
+  api_map: cache/api.digo.json
+  replay_dir: replay/digo
+
+mutations_allowed: true              # D-03: được mutate CHỈ trên dữ liệu test tự tạo
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST"               # đúng tiền tố D-03 đã chốt (không có dấu gạch cuối)
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false                          # bật khi có api-map (Phase 5.5 tự dò nếu cần)
+  security: false                     # D-03 cấm — env=prod cũng tự chặn cứng, không được bật tay
+  perf: false
+  et: false                           # charter đã có: testcases/wave1-core/charters_digo-wave1_20260822.md
+                                       # — chạy riêng bằng --lane et khi có người ngồi lái, không tự động
+
+testdata:
+  generate: true                      # case biên upload (D-14: >15MB, sai định dạng) cần sinh
+  file: data/dataset.json
+  prefix: "QA-AUTOTEST"
+
+legal_refs: []
+# Nghị định 13/2023/NĐ-CP (bảo vệ dữ liệu cá nhân) liên quan trực tiếp — QA-AT-* + D-03 đã
+# xử lý ở tầng vận hành (mask_pii, không xuất dữ liệu dân cư), nhưng CHƯA có file văn bản nào
+# trong repo để trích điều khoản. Assert pháp lý cụ thể vẫn phải BLOCKED cho tới khi có file ở đây.
+
+security:
+  allowed: false                      # D-03 — KHÔNG bật trừ khi QA đổi quyết định và ghi decisions.md mới
+
+perf:
+  samples: 10
+  paths: []
+  thresholds: {}                      # trống = chỉ báo số đo (D-13: không tự đặt SLA từ số trong tờ trình)
+  load_allowed: false                 # D-03 cấm case tải nặng
+
+evidence:
+  dir: evidence
+  screenshot_on_pass: true
+  full_page_on_fail: true
+  video_on_fail: true
+  trace_on_fail: true
+  console_network_on_fail: true
+  mask_pii: true                      # bắt buộc — D-03: không xuất dữ liệu dân cư/hộ nghèo/đối tượng chính sách
+
+concurrency: 5                        # hệ đang trong giai đoạn dev/pilot, dùng chung với dev — không đẩy cao
+timeout_ms: 8000
+slow_ops:
+  upload_processing_ms: 90000
+
+high_risk_cases: []
+
+report:
+  group_similar_failures: true
+  customer_summary: false
