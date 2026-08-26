@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Mobile automation cho app Android tren MuMu Player — Appium + UiAutomator2 + WebdriverIO",
   "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "setup:check": "node scripts/setup.mjs --check",
     "devices": "node src/utils/adb.js devices",
     "fingerprint": "node src/utils/fingerprint.js",
     "test": "wdio run wdio.conf.js",

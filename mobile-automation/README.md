@@ -60,7 +60,41 @@ Bộ khung chạy automation cho **app Android** trên giả lập **MuMu Player
 
 ---
 
-## 2. Setup — 6 bước
+## 2. Setup
+
+### Đường nhanh — để script tự dò
+
+```powershell
+git clone <repo> TestTenant
+cd TestTenant\mobile-automation
+npm install
+npm run setup          # tự dò MuMu, lấy cổng adb, dựng junction, cài driver, kiểm app
+npm run test:smoke
+```
+
+`npm run setup` làm thay bước 1→6 bên dưới: dò MuMu ở các đường dẫn quen thuộc **và trong
+registry**, hỏi `MuMuManager` lấy `adb_port` thật, dựng junction, cài driver UiAutomator2 vào
+kho dùng chung, `adb connect`, rồi kiểm app đã cài chưa. Chạy lại nhiều lần được — cái nào có
+rồi thì bỏ qua.
+
+Nó **báo đúng chỗ thiếu** thay vì để bạn dò: MuMu chưa boot xong, VT tắt trong BIOS, Hyper-V
+đang bật, nhiều instance cùng chạy, app chưa cài, hoặc `versionCode` khác bản đã dựng bộ này.
+
+```powershell
+npm run setup:check    # chỉ kiểm tra và báo cáo, KHÔNG tạo/cài gì
+npm run setup -- --no-driver   # bỏ qua bước cài driver (bước lâu nhất, ~88MB)
+```
+
+Máy có `adb_port` khác `16384` thì script in sẵn dòng cần chạy:
+`$env:MOBILE_UDID = "127.0.0.1:<cổng>"`.
+
+**Ba thứ script không làm được**, và nó sẽ nói rõ nếu thiếu: cài MuMu · cài APK cần test
+(phải xin dev/PO đúng bản build) · sửa PATH hệ thống (không đụng — mọi thứ khoanh trong
+`~\.mumu-sdk` và `~\.appium`).
+
+---
+
+### Đường tay — 6 bước, khi script không dò ra
 
 ### Bước 1 · Tìm MuMu và lấy cổng adb thật
 
@@ -229,6 +263,8 @@ Danh sách rỗng thì:
 mobile-automation/
 ├── wdio.conf.js              ← cấu hình WDIO + BA CỔNG CỨNG trước batch (§4)
 ├── package.json
+├── scripts/
+│   └── setup.mjs             ← `npm run setup` — dò MuMu, dựng junction, cài driver
 ├── config/
 │   └── device.js             ← MỘT chỗ duy nhất khai máy đích: adb, UDID, package
 ├── src/
