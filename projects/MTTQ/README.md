@@ -59,7 +59,7 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 
 **Tài khoản test:** 19 tài khoản `QA-AT-*` đã tồn tại (`QA-AT-mttq-tinh`, `QA-AT-hdnd-xa`,
 `QA-AT-ubnd-tinh`, `QA-AT-ubnd-xa`, `QA-AT-mttq-xa`…). Mật khẩu ở `automation/tai-khoan/` và
-`automation/qa/account.md` (đã `.gitignore`).
+`account.md` (đã `.gitignore`, root dự án).
 
 ⚠ Danh sách **13 vai trò thật** trên `/admin/Identity/Roles` chưa được chép vào tài liệu nào.
 ⚠ CHƯA CÓ — Q-MTTQ-60 · cần dò lại trên UAT
@@ -216,7 +216,7 @@ Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bả
 |---|---|
 | **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MTTQ-61 · chưa ai xác nhận có hệ dev/staging riêng không |
-| Tài khoản | `automation/qa/account.md` · `automation/tai-khoan/tai-khoan.json` (đã `.gitignore`) |
+| Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` (đã `.gitignore`) |
 | **Được mutate dữ liệu** | CÓ — nhưng xem cảnh báo dưới |
 | **Có dữ liệu thật của người dùng** | **CÓ** |
 

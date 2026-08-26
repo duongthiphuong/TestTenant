@@ -1,6 +1,6 @@
 import { Page, Locator, expect } from '@playwright/test';
 
-// Nguồn: qa/ocr-testdata/account.md. SĐT đã được liên kết thủ công vào tài khoản User
+// Nguồn: projects/Lumina/account.md. SĐT đã được liên kết thủ công vào tài khoản User
 // (+84348609376, dạng nội địa 0348609376) để phục vụ AUTH-002/038 — xem hội thoại brainstorm gốc.
 export const ACCOUNTS = {
   user: {

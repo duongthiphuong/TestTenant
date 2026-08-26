@@ -16,6 +16,7 @@ const { chromium } = require('playwright-core');
 const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const OUT = path.join(ROOT, 'out');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'reports', 'full-suite');
 const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-img');
@@ -336,7 +337,7 @@ function writeResult(obj) {
 async function main() {
   const { headed, only } = parseArgs();
   ensureDirs();
-  const account = parseAccount(path.join(ROOT, 'account.md'));
+  const account = parseAccount(ACCOUNT_MD);
   const runId = stamp();
   const cases = CASES.filter((c) => !only || only.includes(c.id));
 

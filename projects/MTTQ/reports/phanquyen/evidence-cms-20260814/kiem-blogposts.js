@@ -5,7 +5,7 @@
 // màn; mọi vai trò khác vừa không thấy menu vừa không truy cập được link trực tiếp.
 //
 // Đăng nhập qua /api/account/login vì trang /admin/Account/Login đang trả HTTP 500.
-// Mật khẩu đọc từ MTTQ/qa/account.md, không in ra.
+// Mật khẩu đọc từ MTTQ/account.md (root dự án), không in ra.
 
 const fs = require('fs');
 const path = require('path');
@@ -20,7 +20,7 @@ const DICH = '/admin/Cms/BlogPosts';
 const API = '/api/cms-kit-admin/blog-posts?MaxResultCount=1';
 
 function biMat() {
-  const s = fs.readFileSync(path.join(DU_AN, 'automation', 'qa', 'account.md'), 'utf8');
+  const s = fs.readFileSync(path.join(DU_AN, 'account.md'), 'utf8');
   const h = s.split(/\r?\n/).find((l) => /^\|\s*`/.test(l) && /khách cấp/i.test(l));
   const o = h ? [...h.matchAll(/`([^`]+)`/g)].map((m) => m[1]) : [];
   const q = s.match(/Mật khẩu chung[^`]*`[^`]*`[^`]*`([^`]+)`/);

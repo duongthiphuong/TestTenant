@@ -16,6 +16,7 @@ const { scoreDoc } = require('./verify');
 const { captureChunksPanel, fetchAllChunks } = require('./ocr-ui-capture');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const OUT = path.join(ROOT, 'out');
 const EXTRACTED = path.join(ROOT, 'extracted');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'reports', 'full-suite');
@@ -23,7 +24,7 @@ const RUN_ROOT = path.join(RESULT_DIR, 'ocr-reload');
 
 function originFromAccountFile() {
   try {
-    const text = fs.readFileSync(path.join(ROOT, 'account.md'), 'utf8');
+    const text = fs.readFileSync(ACCOUNT_MD, 'utf8');
     const m = text.match(/^BASE_URL\s*[:=]\s*(.+)$/im);
     if (!m) return null;
     const raw = m[1].trim().replace(/^<|>$/g, '');
@@ -962,7 +963,7 @@ async function main() {
   const runDir = onlyIds ? path.join(parentDir, 'retry-l2-fail') : parentDir;
   const runId = path.basename(parentDir);
   fs.mkdirSync(runDir, { recursive: true });
-  const account = parseAccount(path.join(ROOT, 'account.md'));
+  const account = parseAccount(ACCOUNT_MD);
   console.log(`[Casey] OCR từng file 2 vòng ${runId} · ${perGroup} file/nhóm · ${BASE}`);
   if (onlyIds) console.log(`[Casey] Chỉ file: ${onlyIds.join(', ')} → ${runDir}`);
   else console.log(`[Casey] Folder: ${runDir}`);

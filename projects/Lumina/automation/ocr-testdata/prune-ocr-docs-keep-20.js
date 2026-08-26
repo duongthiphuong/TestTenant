@@ -8,10 +8,11 @@ const path = require('path');
 const { chromium, request } = require('playwright-core');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const KEEP_N = 20;
 
 function originFromAccountFile() {
-  const text = fs.readFileSync(path.join(ROOT, 'account.md'), 'utf8');
+  const text = fs.readFileSync(ACCOUNT_MD, 'utf8');
   const m = text.match(/^BASE_URL\s*[:=]\s*(.+)$/im);
   if (!m) return null;
   return new URL(m[1].trim().replace(/^<|>$/g, '')).origin;
@@ -20,7 +21,7 @@ function originFromAccountFile() {
 const BASE = process.env.LUMINA_BASE_URL || originFromAccountFile() || 'https://lumina.qctechnology.vn';
 
 function parseAccount() {
-  const text = fs.readFileSync(path.join(ROOT, 'account.md'), 'utf8');
+  const text = fs.readFileSync(ACCOUNT_MD, 'utf8');
   let section = null;
   const acc = { user: {}, admin: {} };
   for (const raw of text.split(/\r?\n/)) {

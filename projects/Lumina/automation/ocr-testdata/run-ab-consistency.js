@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 /**
  * BƯỚC A/B — CÙNG DỮ LIỆU, HAI BỘ KHÁC TÊN, HỎI Y HỆT NHAU.
  *
@@ -55,6 +55,7 @@ const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../..
 const { levenshtein } = require('./verify');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'reports', 'ab-doi-chieu');
 const BASE = require('./base-url').layBaseUrl();
 const READY_MS = Number(process.env.AB_READY_TIMEOUT_MS || 240000);
@@ -648,11 +649,11 @@ async function main() {
     return;
   }
 
-  const accFile = path.join(ROOT, 'account.md');
+  const accFile = ACCOUNT_MD;
   if (!fs.existsSync(accFile)) {
     throw new Error(
       'BLOCKED: không có account.md. Theo luật dự án, thiếu tài khoản thì BLOCKED chứ không đoán.\n' +
-        `Tạo ${accFile} theo mẫu account.example.md (file này đã nằm trong .gitignore).`
+        `Tạo ${accFile} ở root dự án Lumina (file account.md đã nằm trong .gitignore).`
     );
   }
   const account = parseAccount(accFile);

@@ -5,7 +5,7 @@ function requireEnv(name: string): string {
   const v = process.env[name];
   if (!v) {
     throw new Error(
-      `Thiếu biến môi trường ${name}. Lấy giá trị từ qa/account.md ` +
+      `Thiếu biến môi trường ${name}. Lấy giá trị từ account.md (root dự án MTTQ) ` +
         `(file này đã .gitignore) rồi export trước khi chạy.`,
     );
   }
@@ -16,7 +16,7 @@ export const ENV = {
   BASE_URL: process.env.MTTQ_BASE_URL ?? 'https://ubmattran-caobang.ddns.net',
 
   /**
-   * {TK_ADMIN} — nguồn: qa/account.md (gitignore, không commit).
+   * {TK_ADMIN} — nguồn: account.md ở root dự án (gitignore, không commit).
    * Mật khẩu KHÔNG có giá trị mặc định: phải truyền qua env, thiếu là fail ngay.
    */
   ADMIN: {

@@ -44,7 +44,7 @@ Suy ra được từ danh sách chức năng — **chưa xác minh trên hệ th
 để **riêng bạn** hoặc **chia sẻ cho nhóm**. Case phân quyền chéo (user A xem được của user B không)
 là mảng chưa ai phủ.
 
-**Tài khoản test:** `automation/ocr-testdata/account.md` (đã `.gitignore`) — hiện có tài khoản
+**Tài khoản test:** `account.md` (đã `.gitignore`, nằm ở root dự án) — hiện có tài khoản
 admin và user. ⚠ Chưa có bộ tài khoản đủ để kiểm chia sẻ nhóm (cần ≥2 user khác chủ sở hữu).
 ⚠ CHƯA CÓ — Q-LUM-15 · cần hỏi Dev
 
@@ -157,7 +157,7 @@ thì dữ liệu đã chia sẻ với họ ra sao?
 | **BASE_URL mặc định** | `https://lumina.qctechnology.vn` |
 | **Hệ khác cùng tồn tại** | `https://ai.quanglam.gov.vn` — **khác dữ liệu VÀ khác route** |
 | Đổi hệ | đặt `LUMINA_BASE_URL` trong `.env` gốc kho hoặc kèm lệnh — **không sửa file** |
-| Tài khoản | `automation/ocr-testdata/account.md` (đã `.gitignore`) |
+| Tài khoản | `account.md` (đã `.gitignore`, root dự án) |
 | **Được mutate dữ liệu** | CÓ |
 | **Có dữ liệu thật của người dùng** | ⚠ CHƯA CÓ — Q-LUM-18 · chưa ai xác nhận |
 

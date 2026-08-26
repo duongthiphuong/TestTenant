@@ -8,6 +8,7 @@ const path = require('path');
 const { chromium } = require('playwright-core');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const BASE = process.env.LUMINA_BASE_URL || 'https://ai.quanglam.gov.vn';
 const OUT = path.resolve(ROOT, '..', '..', 'reports', 'full-suite', 'evidence-ocr-ui');
 const KEEP = [
@@ -63,7 +64,7 @@ async function dumpVisible(page, label) {
 }
 
 (async () => {
-  const acc = parseAccount(path.join(ROOT, 'account.md'));
+  const acc = parseAccount(ACCOUNT_MD);
   const browser = await chromium.launch({ channel: 'chrome', headless: false });
   const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();

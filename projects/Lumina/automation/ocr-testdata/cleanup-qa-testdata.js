@@ -95,7 +95,7 @@ async function hardDeleteDatasets(req, headers, ids) {
 }
 
 function loadAccount() {
-  const file = path.join(__dirname, 'account.md');
+  const file = path.join(__dirname, '..', '..', 'account.md');
   if (fs.existsSync(file)) return parseAccount(file);
   // fallback: fixtures Playwright (không commit secret mới)
   return {

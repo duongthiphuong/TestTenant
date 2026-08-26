@@ -22,7 +22,10 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
   Passed hợp lệ (`E-03`).
 - **Cập nhật 2026-08-21 · QA (Phuong):** chưa có account. QA sẽ **tự tạo** file `account.md` (gitignore)
   để agent đọc sau — không chờ Dev/PO cấp trong lượt này. Vẫn **treo** đến khi file có thật.
-- **Cần ai trả lời:** QA (khi đã có `account.md`) — đóng bằng cách điền alias vào README §2/§6 rồi xoá mục này
+- **Cập nhật 2026-08-26 · QA (Phuong):** đã có `account.md` + alias `admin_A` (admin hệ thống) +
+  BASE_URL `https://hopkhonggiay.ddns.net/`. **Vẫn treo** phần còn lại: bộ 10 vai trò phiên họp.
+- **Cần ai trả lời:** QA (bổ sung đủ 10 vai trò vào `account.md` rồi điền alias vào README §2/§6) —
+  đóng khi đủ bộ, không chỉ admin
 - **Gửi kèm khi hỏi:** danh sách 10 vai trò ở `README.md` §2, và ghi rõ cần cả tài khoản có
   **quyền quản lý lịch đơn vị** (người duyệt phiên họp) — quyền này ở cấp hệ thống, không phải vai
   trò trong phiên họp, rất dễ bị bỏ sót khi cấp tài khoản.

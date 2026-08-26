@@ -24,7 +24,7 @@ CASE LIST — đọc trực tiếp từ đó, KHÔNG tự diễn giải/thêm b�
 
 BASE_URL: https://lumina.qctechnology.vn/login-next
 
-ACCOUNTS (nguồn: qa/ocr-testdata/account.md):
+ACCOUNTS (nguồn: projects/Lumina/account.md):
 - User:  user_A@example.test / ${LUMINA_USER_PASSWORD}   — tài khoản chính, dùng cho toàn bộ case trừ khi ghi rõ khác.
 - User 2: user_B@example.test /${LUMINA_USER2_PASSWORD}
 - Admin: admin_A@example.test / ${LUMINA_ADMIN_PASSWORD}   — dùng làm "người thứ 2" cho mọi case cần kiểm tra chia sẻ/quyền

@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');
 // projects/, 2026-08-19 sang testcases|reports|automation) và bản hardcode gãy im lặng cả hai lần.
 const DU_AN = path.resolve(__dirname, '..', '..', '..');  // -> projects/MTTQ
 const { Client }=require(path.join(DU_AN, 'automation', 'lib', 'client.js'));
-function bm(){const s=fs.readFileSync(path.join(DU_AN, 'automation', 'qa', 'account.md'),'utf8');
+function bm(){const s=fs.readFileSync(path.join(DU_AN, 'account.md'),'utf8');
  const h=s.split(/\r?\n/).find(l=>/^\|\s*`/.test(l)&&/khách cấp/i.test(l));
  const o=h?[...h.matchAll(/`([^`]+)`/g)].map(m=>m[1]):[];
  const q=s.match(/Mật khẩu chung[^`]*`[^`]*`[^`]*`([^`]+)`/);return {au:o[0],ap:o[1],qp:q[1]};}

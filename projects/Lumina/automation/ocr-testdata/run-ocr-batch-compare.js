@@ -21,6 +21,7 @@ const { kiemVeSinh } = require('../../../../shared/measurement-integrity/ve-sinh
 const { dauVanTay, khoiMarkdown, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const OUT = path.join(ROOT, 'out');
 const EXTRACTED = path.join(ROOT, 'extracted');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'reports', 'full-suite');
@@ -338,7 +339,7 @@ async function main() {
 
   const groups = GROUPS.filter((g) => !onlySlugs || onlySlugs.includes(g.slug));
   const runId = stamp();
-  const account = parseAccount(path.join(ROOT, 'account.md'));
+  const account = parseAccount(ACCOUNT_MD);
 
   console.log(`[Casey] OCR-by-group KEEP ${runId}`);
   console.log(`[Casey] Nhóm: ${groups.map((g) => g.slug).join(', ')} · ${perGroup} file nhẹ/nhóm`);

@@ -100,7 +100,7 @@ không phải bấm từ giao diện. `Menus` thì không tồn tại (404).
 ## Cách chạy lại
 
 ```bash
-# Mật khẩu script tự đọc từ MTTQ/qa/account.md, không cần export biến môi trường
+# Mật khẩu script tự đọc từ MTTQ/account.md, không cần export biến môi trường
 node --use-system-ca evidence-cms-20260814/kiem-blogposts.js   # menu + link trực tiếp, 20 tài khoản
 node --use-system-ca evidence-cms-20260814/kiem-api.js         # API đứng sau màn
 ```

@@ -267,11 +267,11 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 
 | | |
 |---|---|
-| **BASE_URL** | `https://qctech.ddns.net:44383/` — **test/dev** |
+| **BASE_URL** | `https://hopkhonggiay.ddns.net/` — **test/dev** (cũng ghi trong `account.md`) |
 | Đăng nhập | `/Account/Login?ReturnUrl=%2Fmeetings` |
 | **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
 | **Hệ khác cùng tồn tại** | Không có — chỉ một hệ (QA xác nhận 2026-08-19) |
-| Tài khoản | ⚠ CHƯA CÓ — Q-HKG-01 · QA sẽ tự tạo `account.md` (gitignore) rồi điền alias vào đây |
+| Tài khoản | `account.md` (gitignore) — alias `admin_A` · ⚠ thiếu bộ 10 vai trò — Q-HKG-01 |
 | **Được mutate dữ liệu** | **CÓ — tự do** |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** — dữ liệu giả |
 
@@ -295,7 +295,7 @@ ký đủ 4 thứ vào bảng này: tên có tiền tố · giữ để làm gì
 |---|---|
 | `decisions.md` | nghiệp vụ/kỹ thuật đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/` | câu hỏi còn treo — **Q-HKG-01** (account — chờ QA tạo `account.md`) · **Q-HKG-10** (link Figma xlsx khi có UI) |
+| `pending/` | câu hỏi còn treo — **Q-HKG-01** (đủ bộ 10 vai trò — đã có `admin_A` trong `account.md`) · **Q-HKG-10** (link Figma xlsx khi có UI) |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/HKG_doc/` | tài liệu nguồn khách gửi, giữ nguyên cấu trúc |
 | `docs/figma/` | snapshot Figma (`.md`) + `REVIEW-mobile-vs-desktop.md` — đọc trước khi gen TC UI |

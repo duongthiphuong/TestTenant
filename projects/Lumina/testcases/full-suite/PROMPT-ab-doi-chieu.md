@@ -159,7 +159,7 @@ Kết quả ghi vào `Lumina/results/ab-doi-chieu/`:
 
 ## Tiền điều kiện
 
-- `Lumina/qa/ocr-testdata/account.md` (theo mẫu `account.example.md`) — **đã trong `.gitignore`**.
+- `Lumina/account.md` — **đã trong `.gitignore`**.
   Thiếu file này → script dừng với `BLOCKED`, **không đoán tài khoản**.
 - `selectors.lumina.json` — selector UI thật. **Chưa có trong repo**: `PROMPT-full-suite.md`
   §SELECTOR SOURCE ghi rõ chưa selector nào được xác nhận cho Lumina. Lần đầu phải chạy `--probe`.

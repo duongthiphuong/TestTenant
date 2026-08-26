@@ -17,6 +17,7 @@ const { laChuoiMau } = require('../../../../shared/measurement-integrity/ve-sinh
 const { dauVanTay, dongLog, xacNhanDungHe } = require('../../../../shared/measurement-integrity/dau-van-tay');
 
 const ROOT = __dirname;
+const ACCOUNT_MD = path.join(ROOT, '..', '..', 'account.md');
 const OUT = path.join(ROOT, 'out');
 const RESULT_DIR = path.resolve(ROOT, '..', '..', 'reports', 'full-suite');
 const EVIDENCE_DIR = path.join(RESULT_DIR, 'evidence-ocr-compare');
@@ -250,7 +251,7 @@ ${metrics.cells ? `<div class="card" style="margin-bottom:16px"><span class="lab
   const runId = stamp();
   const caseId = `OCR-TRIAL-${id}`;
   const dsName = `QA-AUTOTEST-OCR-${id}-${runId}`;
-  const acc = parseAccount(path.join(ROOT, 'account.md'));
+  const acc = parseAccount(ACCOUNT_MD);
 
   // `E-02` — dấu vân tay môi trường + chặn chạy nhầm hệ, TRƯỚC khi dựng browser.
   const vanTay = dauVanTay({ baseUrl: BASE, taiKhoan: acc.user.email, runId });
