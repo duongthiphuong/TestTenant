@@ -31,15 +31,15 @@ ví dụ vừa là thành phần tham dự vừa là người nhận ủy quyề
 
 | Vai trò | Là ai ngoài đời | Làm được gì (khác biệt chính) | Tài khoản test |
 |---|---|---|---|
-| **Chủ trì** | người chủ tọa phiên họp | điều hành: bắt đầu/kết thúc họp, bắt đầu/kết thúc nội dung, duyệt & chỉ định phát biểu, chạy phiếu, ghi kết luận | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Thư ký** | thư ký cuộc họp | gần như bằng Chủ trì: điểm danh hộ, thêm/duyệt tài liệu, thêm diễn biến, ghi kết luận | ⚠ CHƯA CÓ — Q-HKG-01 |
+| **Chủ trì** | người chủ tọa phiên họp | điều hành: bắt đầu/kết thúc họp, bắt đầu/kết thúc nội dung, duyệt & chỉ định phát biểu, chạy phiếu, ghi kết luận | `chu_tri` |
+| **Thư ký** | thư ký cuộc họp | gần như bằng Chủ trì: điểm danh hộ, thêm/duyệt tài liệu, thêm diễn biến, ghi kết luận | `thu_ky` |
 | **Người quản trị cuộc họp** | admin của phiên họp | **làm được tất cả thao tác** — `UpdateSuper`, sửa mọi tài liệu, chỉnh trạng thái người tham gia | ⚠ CHƯA CÓ — Q-HKG-01 |
 | **Người duyệt tài liệu** | người có quyền duyệt theo chủ đề | duyệt / từ chối duyệt tài liệu gửi lên phiên họp | ⚠ CHƯA CÓ — Q-HKG-01 |
 | **Người chuẩn bị tài liệu** | cán bộ soạn tài liệu | thêm tài liệu, gửi duyệt, thu hồi | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Hỗ trợ** | kỹ thuật viên trực phiên họp | xem mọi thứ + **thực hiện hỗ trợ**; **không** thêm/sửa tài liệu cuộc họp | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Cá nhân / Đơn vị / Nhóm tham gia** | người được mời | xác nhận tham dự · báo vắng · ủy quyền · biểu quyết · ghi chú cá nhân | ⚠ CHƯA CÓ — Q-HKG-01 |
+| **Hỗ trợ** | kỹ thuật viên trực phiên họp | xem mọi thứ + **thực hiện hỗ trợ**; **không** thêm/sửa tài liệu cuộc họp | `ho_tro` |
+| **Cá nhân / Đơn vị / Nhóm tham gia** | người được mời | xác nhận tham dự · báo vắng · ủy quyền · biểu quyết · ghi chú cá nhân | `thanh_vien` |
 | **Khách mời** | người ngoài đơn vị | như người tham gia nhưng **điểm danh cá nhân**, không có quyền đơn vị | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Người đại diện đơn vị** | người quản lý lịch của đơn vị | thay mặt đơn vị: xác nhận tham dự · báo vắng · **ủy quyền thành viên trong đơn vị đi thay** | ⚠ CHƯA CÓ — Q-HKG-01 |
+| **Người đại diện đơn vị** | người quản lý lịch của đơn vị | thay mặt đơn vị: xác nhận tham dự · báo vắng · **ủy quyền thành viên trong đơn vị đi thay** | ⚠ một phần: `quan_ly` (cần xác nhận đúng đại diện đơn vị) |
 | **Người được ủy quyền** | người đi họp thay | **đồng ý** hoặc **từ chối** ủy quyền; đồng ý rồi mới có quyền như người tham dự | ⚠ CHƯA CÓ — Q-HKG-01 |
 
 > Ngoài vai trò *trong phiên họp*, còn quyền ở cấp hệ thống: **Quyền quản lý lịch của đơn vị** —
@@ -271,7 +271,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 | Đăng nhập | `/Account/Login?ReturnUrl=%2Fmeetings` |
 | **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
 | **Hệ khác cùng tồn tại** | Không có — chỉ một hệ (QA xác nhận 2026-08-19) |
-| Tài khoản | `account.md` (gitignore) — alias `admin_A` · ⚠ thiếu bộ 10 vai trò — Q-HKG-01 |
+| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `ho_tro` · `thu_ky` · `thanh_vien` · `quan_ly` · ⚠ Q-HKG-01 còn thiếu vài vai trò |
 | **Được mutate dữ liệu** | **CÓ — tự do** |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** — dữ liệu giả |
 

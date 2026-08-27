@@ -152,6 +152,56 @@ thành có kỳ vọng cứng.
 
 ---
 
+## Phát sinh từ review QA «Lắng nghe dân nói» đợt 2 — 2026-08-27
+
+Bốn câu dưới đây từ feedback QA 2026-08-27 (edge chưa phủ về SLA vòng lặp, dữ liệu mồ côi, xung đột
+với job tự động, nguồn chân lý). Đã sinh **case ở dạng «đo, không chấm»** trong
+`testcases/lang-nghe/tc-data/bo-sung.js` (`LN_155`…`LN_164`), chờ câu trả lời để chuyển thành kỳ
+vọng cứng.
+
+### Q-MTTQ-78 · SLA khi chuyển ngược và lòng vòng
+- **Điền vào:** `docs/update/lang-nghe-dan-noi/SLA-TEST.md` (bổ sung mục vòng lặp); mở rộng `Q-MTTQ-72`
+- **Vấn đề:** ba chỗ chưa ai chốt: (a) hồ sơ bị trả lại rồi nhận lại (A→B→A) thì SLA vòng hai tính
+  từ mốc nào; (b) chuyển lòng vòng nhiều chặng (A→B→C→A) thì SLA reset mỗi chặng hay cộng dồn cả
+  vòng đời; (c) hồ sơ đang quá hạn được chuyển sang đơn vị mới thì nhãn quá hạn theo hồ sơ hay theo
+  chặng, và có bị đếm trùng ở hai đơn vị trên thẻ thống kê không
+- **Ảnh hưởng:** `LN_155`, `LN_156`, `LN_157`
+- **Cần ai trả lời:** BA (chính sách) + Dev (cách hiện thực)
+
+### Q-MTTQ-79 · Dữ liệu mồ côi khi vô hiệu hoá tài khoản/đơn vị đang giữ hồ sơ
+- **Điền vào:** `LUONG-HE-THONG.md` §4.1 (bổ sung mục quản trị tài khoản)
+- **Vấn đề:** cán bộ (hoặc cả đơn vị) đang giữ hồ sơ bị Admin vô hiệu hoá thì hồ sơ **kẹt** ở người
+  đã bị vô hiệu hay **trả về** hàng đợi chung của đơn vị / lên cấp trên? Enable lại thì hồ sơ có về
+  chỗ cũ không?
+- **Ảnh hưởng:** `LN_158`, `LN_159`, `LN_160`
+- **Bất biến đã chốt được (không chờ trả lời):** hồ sơ KHÔNG được mồ côi hoàn toàn (biến mất khỏi
+  mọi hàng đợi và mọi quyền), và vô hiệu hoá tài khoản phải chấm dứt phiên đang mở (`LN_160`)
+- **Cần ai trả lời:** Dev + BA
+
+### Q-MTTQ-80 · Xung đột thao tác tay với job tự động (cronjob quá hạn)
+- **Điền vào:** `LUONG-HE-THONG.md` §3.5 (báo cáo tiến độ / SLA)
+- **Vấn đề:** cán bộ bấm «Đánh giá» đúng lúc job đánh dấu «Quá hạn» chạy — ai thắng, hệ có khoá
+  (optimistic/pessimistic lock) không? Hồ sơ có thể rơi vào trạng thái mâu thuẫn (vừa Đạt-đóng vừa
+  Quá hạn) không?
+- **Ảnh hưởng:** `LN_161`, `LN_162`
+- **Lưu ý thực thi:** khó tái hiện thủ công (phải căn thời điểm job) → có thể cần chạy trên môi
+  trường Dev hoặc bằng automation. Hỏi Dev lịch chạy job trước
+- **Bất biến đã chốt được:** trạng thái cuối phải nhất quán, không lỗi 5xx, không mất kết quả vừa nộp
+- **Cần ai trả lời:** Dev
+
+### Q-MTTQ-81 · Nguồn chân lý — cổng công khai hiển thị bản gốc hay bản Ban biên soạn
+- **Điền vào:** `decisions.md` D-06 (mở rộng `M-22`, hiện mới chốt phía kênh cá nhân và còn là «QA
+  suy luận, chưa BA ký»)
+- **Vấn đề:** khi Ban biên soạn lại nội dung kiến nghị, **cổng công khai** (người ngoài xem) hiển
+  thị bản gốc người dân gửi hay bản đã biên soạn? Khác với `LN_94` (đã đo phía kênh cá nhân của
+  người dân)
+- **Ảnh hưởng:** `LN_163`
+- **Bất biến đã chốt được (không chờ trả lời):** bản gốc người dân gửi phải được **lưu bất biến**,
+  truy được để đối chứng dù công khai hiển thị bản nào (`LN_164`) — mất bản gốc là lỗi truy vết
+- **Cần ai trả lời:** BA
+
+---
+
 ### Wave Figma còn treo (không đánh số Q riêng — theo dõi trên REVIEW)
 - **Điền vào:** `docs/update/lang-nghe-dan-noi/REVIEW-BA-CONFIRM.md` §B CÒN TREO
 - **Mã:** A-01, A-03, A-08, C-04, M-03, M-04, M-09…M-11, M-18, M-23, N-01…N-03

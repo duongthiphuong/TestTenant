@@ -5,7 +5,7 @@
 > một lượt** (`K-03`): lấp `⚠` ở tài liệu đích → ghi `decisions.md` → **xoá khỏi `pending/`**.
 > Sửa ở đây mà quên sổ gốc thì lần sau có người đi hỏi lại.
 
-- **Bộ TC:** `testcase_lang-nghe_20260826.xlsx` — 150 TC
+- **Bộ TC:** `testcase_lang-nghe_20260826.xlsx` — 170 TC (150 gốc + 20 bổ sung review 27/08)
 - **Số TC phải viết ở dạng «đo rồi ghi nhận, không chấm»:** 26 (`K-01` cấm tự chọn ngưỡng)
 - **Nhánh chưa sinh được TC nào:** 3
 
@@ -22,10 +22,15 @@
 | `Q-MTTQ-71` | Đơn vị hỗ trợ làm được gì, và còn quyền gì khi hồ sơ sang bước khác (trùng phạm vi **M-18**) | `LN_107` `LN_110` (2) | BA |
 | `Q-MTTQ-72` | SLA: mốc bắt đầu của vòng xử lý lại · tại đúng thời điểm chạm hạn thì đã quá hạn chưa | `LN_136` `LN_138` (2) | BA |
 | `Q-MTTQ-73` | Đảo ngược kết quả đã Đạt có được phép không · hai cán bộ thao tác đồng thời thì chặn hay ghi đè | `LN_116` `LN_119` (2) | BA / Dev |
-| `Q-MTTQ-68` | Định dạng và độ dài số điện thoại đăng ký (§3.3 chỉ ghi «bắt buộc») | `LN_03` (1) | BA |
+| `Q-MTTQ-68` | Định dạng và độ dài số điện thoại đăng ký (§3.3 chỉ ghi «bắt buộc») | `LN_03` · `LN_154` (chuẩn hoá + tiền tố quốc tế) | BA |
 | `Q-MTTQ-32` | Độ dài tối đa nội dung kiến nghị (câu cũ, nay chặn tiếp bộ này) | `LN_69` (1) | BA / Dev |
 | `Q-MTTQ-74` | Cổng người dân trên di động là ứng dụng riêng hay web co giãn | `LN_83` (1) | BA / Dev |
 | `Q-MTTQ-75` | Nhãn báo cáo tiến độ «đạt / chậm» tính theo SLA hay theo bước | `LN_82` (1) | BA |
+
+> **Số điện thoại — bổ sung 27/08 (`LN_151`…`LN_154`):** phần lớn có **bất biến chấm được ngay**,
+> không chờ `Q-MTTQ-68`: số 0 ở đầu KHÔNG được bị cắt (`LN_151`), dấu trừ/số âm/thập phân/ký hiệu
+> khoa học phải bị chặn (`LN_152`, `LN_153`). Chỉ phần chuẩn hoá khoảng trắng và tiền tố `+84`/`0084`
+> (`LN_154`) mới đo theo `Q-MTTQ-68`.
 
 ---
 
@@ -47,6 +52,27 @@ Ba nhánh dưới đây không có TC — không phải vì đã phủ chỗ kh�
 | Mã | Câu hỏi | Vì sao gấp | Hỏi ai |
 |---|---|---|---|
 | `Q-MTTQ-77` | Form công khai cũ `/gui-phan-anh` còn chạy song song với cổng mới không | Ngày 26/08 đã **xoá 22 case cũ** soạn cho form đó. Nếu form cũ vẫn sống trên UAT thì đang mất phủ đúng thứ đang chạy thật. Kéo theo: `FIX-09` mất nguồn tạo → `PUB-06.3`, `SEC-03`, `SEC-04` sẽ `BLOCKED` | Dev (probe UAT là đủ) |
+
+---
+
+## C2 · Câu hỏi từ review đợt 2 (27/08) — case đã sinh ở dạng «đo»
+
+Bốn câu này chặn **10 case bổ sung** (`LN_155`…`LN_164`). Case đã viết nhưng chấm ở dạng «đo rồi
+ghi nhận», kèm một **khối sàn bất biến** chấm được ngay không cần chờ trả lời. Trả lời xong thì
+nâng phần đo thành kỳ vọng cứng.
+
+| Mã | Câu hỏi | Chặn TC | Bất biến chấm được ngay | Hỏi ai |
+|---|---|---|---|---|
+| `Q-MTTQ-78` | SLA khi chuyển ngược A→B→A · lòng vòng nhiều chặng · đã quá hạn rồi chuyển đơn vị (mở rộng Q-72) | `LN_155` `LN_156` `LN_157` | Hạn xử lý không rỗng / không Invalid Date; một hồ sơ không bị đếm quá hạn ở hai đơn vị | BA + Dev |
+| `Q-MTTQ-79` | Dữ liệu mồ côi: cán bộ/đơn vị đang giữ hồ sơ bị vô hiệu hoá thì hồ sơ kẹt hay trả về | `LN_158` `LN_159` `LN_160` | Hồ sơ không mồ côi hoàn toàn; vô hiệu hoá tài khoản phải chấm dứt phiên đang mở | Dev + BA |
+| `Q-MTTQ-80` | Xung đột thao tác tay với job quá hạn — ai thắng, có khoá không | `LN_161` `LN_162` | Trạng thái cuối nhất quán, không 5xx, không mất kết quả vừa nộp | Dev |
+| `Q-MTTQ-81` | Nguồn chân lý: cổng công khai hiển thị bản gốc hay bản Ban biên soạn (mở rộng M-22) | `LN_163` | Bản gốc phải lưu bất biến, truy được để đối chứng (`LN_164`) | BA |
+
+> **Lane security (`LN_165`…`LN_170`) không nằm trong bảng câu hỏi** — chúng có kỳ vọng bất biến rõ
+> (không nhân bản dữ liệu · không BOLA · không stored XSS · không DoS qua tệp · không thực thi
+> polyglot). Cái chúng cần là **cổng môi trường**: KHÔNG chạy trên UAT có dữ liệu công dân thật,
+> cần môi trường riêng hoặc dữ liệu đã ẩn danh + người dùng gọi tên lane security trong chính lượt
+> chạy. Trên UAT → `BLOCKED (cổng môi trường)`.
 
 ---
 

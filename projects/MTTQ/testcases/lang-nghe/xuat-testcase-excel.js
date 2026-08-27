@@ -11,7 +11,11 @@
 const ExcelJS = require('exceljs');
 const path = require('path');
 
-const TEST_CASES = [...require('./tc-data/cong-dan'), ...require('./tc-data/noi-bo')];
+const TEST_CASES = [
+  ...require('./tc-data/cong-dan'),
+  ...require('./tc-data/noi-bo'),
+  ...require('./tc-data/bo-sung'),
+];
 
 const OUTPUT_PATH = path.join(__dirname, 'testcase_lang-nghe_20260826.xlsx');
 

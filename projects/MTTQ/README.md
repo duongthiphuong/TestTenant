@@ -78,7 +78,7 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 | **Báo cáo** | `RPT-xx` | tạo, gửi, thu hồi báo cáo tổng hợp | có kết quả |
 | **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả — ⚠ **đã xoá 19 case 26/08**, xem dưới |
 | **Quy trình (`WF`)** | `WF-xx` | cấu hình quy trình động | ⚠ **41 case phải viết lại từ đầu** — xem dưới |
-| **Lắng nghe dân nói** | `LN_xx` | cổng người dân **có tài khoản** + cổng tiếp nhận hai lớp Ban → MTTQ | 150 case kịch bản, chưa có code |
+| **Lắng nghe dân nói** | `LN_xx` | cổng người dân **có tài khoản** + cổng tiếp nhận hai lớp Ban → MTTQ | 170 case kịch bản (150 gốc + 20 bổ sung review 27/08), chưa có code |
 
 > **Toàn bộ phân hệ `WF` (41 case) đã chết** cùng mô hình quy trình cũ. Chúng được viết theo **dãy
 > bước cố định B1→B8**; hệ thống thật giờ dùng **cấu hình quy trình động**, tên bước và số bước do

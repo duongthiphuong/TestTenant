@@ -1,0 +1,56 @@
+# testproject.yml — HKG (Họp không giấy)
+#
+# Target lấy từ account.md (2026-08-26). URL trong TC cũ `qctech.ddns.net:44383`
+# đã không resolve (env-gate 2026-08-27) — không dùng.
+#
+# Tài khoản: admin_A + chu_tri · ho_tro · thu_ky · thanh_vien · quan_ly (2026-08-27).
+# Q-HKG-01 còn thiếu: quản trị cuộc họp · duyệt/chuẩn bị TL · khách mời · ủy quyền.
+# Case ủy quyền / thiếu vai trò → BLOCKED (ACCOUNT), không bịa (K-01).
+
+project: hkg
+env: stag
+
+targets:
+  - https://hopkhonggiay.ddns.net
+
+source:
+  testcases: testcases/testcase_HKG_smoke_shared_20260820.xlsx
+
+accounts_file: account.md
+#   Đủ cho smoke chủ trì/thành viên/thư ký; ủy quyền vẫn BLOCKED.
+
+env_gate:
+  enabled: true
+  canary: open_admin_page
+  canary_timeout_ms: 120000
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.hkg.json
+  api_map: cache/api.hkg.json
+  replay_dir: replay/hkg
+
+mutations_allowed: true
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST-"
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false
+
+security:
+  allowed: true
+
+perf:
+  load_allowed: true
+
+results_dir: results

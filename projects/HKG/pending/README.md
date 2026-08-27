@@ -24,8 +24,12 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
   để agent đọc sau — không chờ Dev/PO cấp trong lượt này. Vẫn **treo** đến khi file có thật.
 - **Cập nhật 2026-08-26 · QA (Phuong):** đã có `account.md` + alias `admin_A` (admin hệ thống) +
   BASE_URL `https://hopkhonggiay.ddns.net/`. **Vẫn treo** phần còn lại: bộ 10 vai trò phiên họp.
-- **Cần ai trả lời:** QA (bổ sung đủ 10 vai trò vào `account.md` rồi điền alias vào README §2/§6) —
-  đóng khi đủ bộ, không chỉ admin
+- **Cập nhật 2026-08-27 · QA (Phuong):** đã bổ sung `chu_tri` · `ho_tro` · `thu_ky` · `thanh_vien` ·
+  `quan_ly` vào `account.md` và README §2. Fixture phiên `QA_Qc` (Công bố) đã gán thành phần.
+  **Chặn mới:** user QA **AccessDenied** trên `/scheduler` — thiếu quyền lịch cá nhân
+  (`MeetingManage.MANAGER_PERSONAL_SCHEDULE`). Case trong phiên vẫn BLOCKED đến khi Dev/Admin cấp quyền.
+  **Vẫn treo** phần còn lại: quản trị cuộc họp · duyệt/chuẩn bị tài liệu · khách mời · người được ủy quyền.
+- **Cần ai trả lời:** QA (bổ sung phần còn thiếu rồi đóng Q-HKG-01)
 - **Gửi kèm khi hỏi:** danh sách 10 vai trò ở `README.md` §2, và ghi rõ cần cả tài khoản có
   **quyền quản lý lịch đơn vị** (người duyệt phiên họp) — quyền này ở cấp hệ thống, không phải vai
   trò trong phiên họp, rất dễ bị bỏ sót khi cấp tài khoản.

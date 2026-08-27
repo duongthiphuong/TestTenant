@@ -3,8 +3,9 @@
 - **Nguồn spec:** Figma cập nhật 25/08 → `docs/update/lang-nghe-dan-noi/LUONG-HE-THONG.md` ·
   `UPDATE.md` · `REVIEW-BA-CONFIRM.md`; BA chốt → `decisions.md` **D-06** (2026-08-26)
 - **Duyệt phạm vi:** QA, 2026-08-26 — *«theo cái mới nhất; cái cũ không giống thì xoá, tránh conflict»*
-- **Kết quả:** 150 TC · 41 nhóm · 15 use case · 6 charter ET
+- **Kết quả:** 170 TC · 47 nhóm · 15 use case + 6 cụm bổ sung · 6 charter ET
 - **Prefix:** `LN`
+- **Bổ sung 27/08:** 20 TC (`LN_151`…`LN_170`) từ review đợt 2 của QA — xem mục cuối file
 
 ---
 
@@ -177,3 +178,49 @@ treo câu hỏi thay vì xoá.
 **Giữ lại dù nghi lệch** (`PUB-04` upload · `PUB-05` cấp mã tra cứu · `PUB-06.3` tra cứu hồ sơ ẩn
 danh · `SEC-03`/`SEC-04`): chưa ai xác nhận form cũ `/gui-phan-anh` đã tắt. Xoá sớm thì mất phủ
 đúng thứ đang chạy thật → `Q-MTTQ-77`, phải trả lời **trước lượt chạy đầu tiên**.
+
+---
+
+## Bổ sung sau review QA đợt 2 — 2026-08-27
+
+Feedback QA chỉ ra các edge chưa phủ. Thêm 20 TC (`LN_151`…`LN_170`) vào file riêng
+`tc-data/bo-sung.js`, nối vào cuối danh sách xuất. **Giữ nguyên `LN_01`…`LN_150`** — không đánh số
+lại để khỏi hỏng dẫn chiếu trong blueprint/questions/pending (`K-06`).
+
+```
+Bổ sung 27/08                                                      20 TC   LN_151…LN_170
+│
+├─ A · Số điện thoại (mở rộng UC-01) ............................... 4   LN_151…LN_154
+│  └─ [EG]  số 0 đầu bị cắt · dấu trừ/âm · thập phân/1e10 · chuẩn hoá+tiền tố
+│           ✓ phần lớn có bất biến chấm được ngay; chỉ chuẩn hoá bám Q-MTTQ-68
+│
+├─ B · SLA vòng lặp (mở rộng UC-13) ................................ 3   LN_155…LN_157
+│  └─ [ST]  A→B→A · lòng vòng nhiều chặng · đã quá hạn rồi chuyển    → Q-MTTQ-78
+│
+├─ C · Dữ liệu mồ côi .............................................. 3   LN_158…LN_160
+│  └─ [EG]  disable cán bộ đang giữ HS · disable đơn vị · phiên cũ sau disable  → Q-MTTQ-79
+│           ✓ bất biến: HS không mồ côi hoàn toàn; disable phải cắt phiên
+│
+├─ D · Xung đột trạng thái ......................................... 2   LN_161…LN_162
+│  └─ [EG]  thao tác tay trùng job quá hạn · nộp KQ sát mốc job     → Q-MTTQ-80
+│           ⚠ khó tái hiện thủ công — có thể cần Dev env / automation
+│
+├─ E · Nguồn chân lý .............................................. 2   LN_163…LN_164
+│  └─ [EG]  cổng công khai hiển thị bản gốc/biên soạn · bản gốc lưu bất biến  → Q-MTTQ-81
+│           ✓ bất biến: bản gốc phải truy được để đối chứng (LN_164)
+│
+└─ F · Lane security (CỔNG MÔI TRƯỜNG — không chạy UAT) ............ 6   LN_165…LN_170
+   └─ [EG]  idempotency API · IDOR/BOLA · stored XSS «Lý do trả lại» ·
+            stored XSS nội dung qua API · zip bomb · polyglot
+            ⛔ có kỳ vọng bất biến rõ, nhưng KHÔNG chạy trên UAT có dữ liệu công dân thật;
+               cần môi trường riêng/ẩn danh + gọi tên lane security trong lượt chạy
+```
+
+**Vì sao chọn đo, không chấm** ở B/C/D/E: chính sách nghiệp vụ chưa ai chốt (`K-01`). Mỗi case vẫn
+kèm **khối sàn bất biến** chấm được ngay (không 5xx · trạng thái nhất quán · không mất dữ liệu ·
+không mồ côi hoàn toàn) — không phải case «mọi kết cục đều chấp nhận được».
+
+**Quan hệ với case cũ** (mở rộng, không trùng): `LN_151`…`LN_154` nối `LN_02`/`LN_03` ·
+`LN_155`…`LN_157` nối `LN_136`/`LN_138` · `LN_165` nối `LN_68` (double-click UI → API) ·
+`LN_166` nối `LN_75`/`LN_86` (chặn UI → chặn API) · `LN_167`/`LN_168` nối `LN_70` (hiển thị an toàn
+→ stored XSS thực thi) · `LN_170` nối `LN_63` (đuôi kép/.svg → polyglot qua magic bytes).
