@@ -8,9 +8,12 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 **Đã đóng 2026-08-22:** Q-DIGO-01→D-09 · 03→D-03 · 06→D-06 · 07→D-07 · 08→D-08 · 09→D-10 ·
 10→D-04 · 11→D-11 · 12→D-12 · 13→D-13 · upload/phiên/offline bổ sung → **D-14…D-18** (QA Phuong).
 
+**Đóng 2026-08-27:** Q-DIGO-15 → D-19/D-20/D-21/D-22 (BA confirm 4 luồng §4.1–§4.4).
+
 **Đang treo:** Q-DIGO-02 (server) · Q-DIGO-04 (account/phân quyền) · Q-DIGO-05 (MTTQ) ·
-Q-DIGO-14 · Q-DIGO-15 · Q-DIGO-16 (whitelist upload) · Q-DIGO-17 (phiên 2 máy) ·
-Q-DIGO-18 (ảnh chụp results/mobile chứa PII) ·
+Q-DIGO-14 · Q-DIGO-16 (whitelist upload) · Q-DIGO-17 (phiên 2 máy) ·
+Q-DIGO-18 (ảnh chụp results/mobile chứa PII) · Q-DIGO-19 (danh sách thôn lệch giữa 3 module) ·
+Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau khi thôn từ chối) ·
 **offline/sync** → `offline-sync-chua-chot.md` (chờ confirm, tạm không dùng D-12 làm spec kỹ thuật).
 
 ---
@@ -53,15 +56,6 @@ Q-DIGO-18 (ảnh chụp results/mobile chứa PII) ·
 
 ---
 
-### Q-DIGO-15 · Chi tiết còn thiếu trong 5 luồng nghiệp vụ
-- **Điền vào:** `README.md` §4.1 và §4.3 — các dòng ⚠ dưới sơ đồ
-- **Phát sinh:** luồng có bước nhưng thiếu nhánh rẽ / tên trạng thái UI
-- **Vấn đề:** từ chối/thu hồi nhiệm vụ · cộng dồn khi trả sửa · danh mục vụ việc · ngưỡng nghiêm trọng…
-- **Ảnh hưởng:** không đoán (`K-01`). Gen case mức luồng + chỗ hở; khi có UI thì lấp expected.
-- **Cần ai trả lời:** BA / khi demo ~25–26/8 (`D-07`)
-
----
-
 ### Q-DIGO-16 · Whitelist đuôi file upload App — danh sách đầy đủ?
 - **Điền vào:** `decisions.md` D-14 — bổ sung danh sách đuôi cho phép
 - **Phát sinh:** QA chốt chặn sai định dạng + >15MB (`D-14`); W1_61 cần biết đuôi nào **được** để đối chiếu
@@ -77,7 +71,8 @@ Q-DIGO-18 (ảnh chụp results/mobile chứa PII) ·
 ---
 
 ### Q-DIGO-18 · Ảnh chụp trong `results/mobile/` có thể chứa dữ liệu dân cư — xử lý thế nào?
-- **Điền vào:** `mobile-automation/README.md` §7.3 (đổi ⚠ thành kết luận) + `decisions.md` D-19
+- **Điền vào:** `mobile-automation/README.md` §7.3 (đổi ⚠ thành kết luận) + `decisions.md` — **cấp số
+  D mới tại thời điểm chốt** (KHÔNG dùng D-19 — số đó đã bị BA-confirm luồng nhiệm vụ 2026-08-27 lấy)
 - **Phát sinh:** kho **có** commit `results/` (không gitignore ảnh). Bằng chứng E-03 của mobile-automation
   là ảnh chụp màn hình app **đang đăng nhập** — hiện màn "Sổ địa bàn" còn trống nên chưa lộ gì, nhưng
   chạy case UC-04 / sổ tay địa bàn trên dữ liệu thật thì ảnh sẽ chứa dữ liệu dân cư (chạm `D-04`, và
@@ -90,3 +85,39 @@ Q-DIGO-18 (ảnh chụp results/mobile chứa PII) ·
   trên hệ có dữ liệu thật — phải chốt trước, không chạy rồi tính sau.
 - **Cần ai trả lời:** QA (chọn phương án) — có thể tự chốt không cần PO/Dev, đây là quyết định vận
   hành nội bộ của kho, không phải nghiệp vụ sản phẩm.
+
+---
+
+### Q-DIGO-19 · Ba module cho ra ba danh sách tên thôn khác nhau, không trùng thôn nào
+- **Điền vào:** không có ⚠ cụ thể trong README — ghi trực tiếp `decisions.md` khi có câu trả lời
+- **Phát sinh:** UI probe 2026-08-27 (`testcases/wave1-core/UI-PROBE_20260827.md`), tenant xã Hữu Lễ.
+  Bản đồ địa bàn (dashboard) thấy ~12 thôn, form "Gửi phản ánh" công khai thấy 8 thôn, màn Tạo nhiệm
+  vụ → Đơn vị thực hiện thấy 4 thôn — ba tập tên **không giao nhau**. Trang chủ công khai ghi xã có
+  "24 thôn, tổ dân phố", không khớp con số nào.
+- **Vấn đề:** seed data giữa các module có đang đồng bộ không, hay mỗi module trỏ vào một nguồn dữ
+  liệu thôn khác nhau (bug tiềm ẩn)? Không tự suy diễn (`K-01`).
+- **Ảnh hưởng:** case nào cần nêu tên thôn cụ thể phải lấy đúng tên từ combobox của chính màn đang
+  test tại thời điểm chạy, không cố định theo danh sách nào trong 3 danh sách trên.
+- **Cần ai trả lời:** Dev — QA quyết định chưa đưa vào `analyze-failure`/`log-bug` cho tới khi có câu
+  trả lời (2026-08-27).
+
+---
+
+### Q-DIGO-20 · Toggle "Xã xác nhận" khi tắt thì khác gì so với bật?
+- **Điền vào:** `decisions.md` D-19 (bổ sung) + `gen_testcase_digo_wave1.js` DIGO_W1_08 bước 2
+- **Phát sinh:** Jordan review delta 2026-08-27 (`review_manual_digo-wave1-delta_20260827.md` #24).
+  Wizard tạo nhiệm vụ có toggle "Xã xác nhận" ở bước 2/4 — chưa rõ tắt thì luồng hoàn thành khác gì
+  (có bỏ qua bước xã xác nhận, thôn tự đóng được nhiệm vụ không?).
+- **Ảnh hưởng:** W1_08 hiện chỉ ghi lại trạng thái mặc định của toggle, không assert hành vi khi đổi.
+- **Cần ai trả lời:** BA/Dev.
+
+---
+
+### Q-DIGO-21 · Nhiệm vụ đi về đâu sau khi thôn từ chối?
+- **Điền vào:** `decisions.md` D-19 (bổ sung) + `gen_testcase_digo_wave1.js` DIGO_W1_70
+- **Phát sinh:** Jordan review delta 2026-08-27 (cùng báo cáo, #24). D-19 chốt "thôn được quyền từ
+  chối" nhưng không nói nhiệm vụ sau đó ở trạng thái gì lâu dài: xã phải giao lại cho thôn khác? Nhiệm
+  vụ tự đóng? Xã phải tự thao tác tiếp?
+- **Ảnh hưởng:** W1_70 hiện chỉ assert "khác Chưa nhận", chưa assert được trạng thái đích cụ thể —
+  cần câu trả lời này để viết assertion chặt hơn.
+- **Cần ai trả lời:** BA/Dev — cùng lúc với Q-DIGO-04 khi có account vai thôn để chạy thử thật.

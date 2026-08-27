@@ -1,7 +1,7 @@
 {
   "feature": "digo_wave1",
   "prefix": "DIGO_W1",
-  "count": 70,
+  "count": 76,
   "cases": [
     {
       "group": "UC-01 Đăng nhập / vào hệ › [EP] Đăng nhập",
@@ -80,9 +80,9 @@
       "id": "DIGO_W1_08",
       "caseName": "[Web] Xã giao nhiệm vụ tới đúng 2 thôn (thôn_A + thôn_B) — tiêu đề QA-AUTOTEST",
       "priority": "High",
-      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Dữ liệu tạo: tiền tố QA-AUTOTEST; ★ ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41\n- Web · vai xã\n- Chọn ĐÚNG 2 thôn nhận: thôn_A và thôn_B (alias); ghi tên vào nhật ký\n- Hạn hoàn thành trong tương lai (không assert ngưỡng tờ trình)\n- Thiếu account thôn thứ hai → Blocked (Q-DIGO-04), không hạ xuống 1 thôn",
-      "steps": "1. Mở Giao nhiệm vụ\n2. Soạn nội dung / chọn từ kết luận họp nếu UI có\n3. Tiêu đề: QA-AUTOTEST nhiệm vụ …\n4. Chọn thôn_A và thôn_B · hạn · gửi\n5. Ghi ID/tiêu đề + 2 thôn nhận vào nhật ký cleanup",
-      "expectedResult": "4. Nhiệm vụ được tạo/gửi thành công theo UI.\n5. Nhật ký có tiêu đề + thôn_A + thôn_B để case sau đối chiếu.\nTên trạng thái: ghi đúng chữ UI (Q-DIGO-15).\n★ Ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41."
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Dữ liệu tạo: tiền tố QA-AUTOTEST; ★ ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41\n- Web · vai xã\n- Chọn ĐÚNG 2 thôn nhận: thôn_A và thôn_B — LẤY TÊN THẬT từ combobox \"Đơn vị thực hiện\" ngay tại màn đang chạy (Q-DIGO-19: 3 màn khác nhau trên build đang ra 3 danh sách thôn không trùng nhau — cấm dùng tên thôn lấy từ màn khác hoặc từ tài liệu cũ); ghi tên vào nhật ký\n- Hạn hoàn thành trong tương lai (không assert ngưỡng tờ trình)\n- Thiếu account thôn thứ hai → Blocked (Q-DIGO-04), không hạ xuống 1 thôn",
+      "steps": "1. Mở Tạo Nhiệm vụ (bước 1/4 Thông tin cơ bản): chọn Độ ưu tiên (vd Cảnh báo), nhập Tiêu đề \"QA-AUTOTEST nhiệm vụ …\", nhập Nội dung, bấm Tiếp tục\n2. Bước 2/4 Thông tin & Đính kèm: giữ nguyên mặc định, ghi lại trạng thái toggle \"Xã xác nhận\" đang bật hay tắt, Tiếp tục\n3. Bước 3/4 Đơn vị thực hiện: chọn \"Chọn thôn/tổ\" (KHÔNG chọn Toàn xã), tick đúng thôn_A và thôn_B theo tên lấy từ chính combobox này, Tiếp tục\n4. Bước 4/4: bấm Phát hành\n5. Chép nguyên văn mã nhiệm vụ (dạng NV_…) + trạng thái hiển thị phía xã\n6. Mở tab \"Quá trình thực hiện\", chép nguyên văn trạng thái từng thôn\n7. Ghi mã/tiêu đề + đúng tên thôn_A/thôn_B (lấy ở bước 3) vào nhật ký cleanup",
+      "expectedResult": "4–6. Nhiệm vụ tạo/phát hành thành công, có mã dạng NV_ddMMyyyy_HHmmss. Trạng thái đã xác nhận trên chính build này (D-19 + UI-PROBE_20260827.md, xã Hữu Lễ): xã thấy đúng chữ \"Đã phát hành\"; MỖI thôn trong 2 thôn đã chọn thấy đúng chữ \"Chưa nhận\". Nhãn khác chữ nhưng rõ ràng cùng nghĩa → vẫn Passed, ghi biến thể vào nhật ký; thiếu 1 trong 2 thôn hoặc không sinh mã = Failed.\n7. Nhật ký có mã + tiêu đề + đúng tên thôn_A/thôn_B lấy từ combobox (không lấy từ màn khác — Q-DIGO-19) để case sau đối chiếu.\n★ Ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41."
     },
     {
       "group": "UC-03 Giao nhiệm vụ xã → thôn › [ST] Đã nhận",
@@ -137,6 +137,60 @@
       "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- App · thôn_B · nhiệm vụ W1_08 đã giao nhưng thôn_B CHƯA bấm Đã nhận\n- Nếu W1_08 Failed/Blocked → TC này ghi Blocked, KHÔNG ghi Failed (E-05)",
       "steps": "1. Mở nhiệm vụ QA-AUTOTEST trên App thôn_B\n2. Thử cập nhật kết quả / đính ảnh\n3. Chép nguyên văn thông báo/trạng thái UI",
       "expectedResult": "3. Ghi lại hệ CHẶN hay CHO PHÉP + chép nguyên văn chuỗi UI. Khối sàn: không màn trắng, không lỗi hệ thống, trạng thái sau thao tác đọc được."
+    },
+    {
+      "group": "UC-03 Giao nhiệm vụ xã → thôn › [ST] Từ chối",
+      "id": "DIGO_W1_70",
+      "caseName": "[App] Thôn từ chối nhiệm vụ QA-AUTOTEST đã giao (D-19)",
+      "priority": "High",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- App · vai thôn_B được giao ở W1_08 (KHÔNG dùng thôn_A — thôn_A đã \"Đã nhận\" từ W1_09, dùng thôn_B để không đụng trạng thái case khác)\n- Chạy SAU W1_12 và W1_49 (đảm bảo thôn_B trước case này vẫn ở \"Chưa nhận\")\n- Q-DIGO-04: hiện CHỈ có account admin xã (account.md) — CHƯA có account vai thôn\n- Nếu W1_08 Failed/Blocked → TC này ghi Blocked, KHÔNG ghi Failed (E-05)\n- Nếu W1_12 Failed/Blocked → TC này ghi Blocked, KHÔNG ghi Failed (E-05)\n- Nếu W1_49 Failed/Blocked → TC này ghi Blocked, KHÔNG ghi Failed (E-05)\n- Thiếu account vai thôn → Blocked ngay (cause: ACCOUNT), KHÔNG đoán hành vi/nhãn nút",
+      "steps": "1. Đăng nhập App vai thôn_B được giao ở W1_08\n2. Mở nhiệm vụ QA-AUTOTEST…\n3. Tìm nút từ chối — kiểm cả màn danh sách nhiệm vụ lẫn màn chi tiết; không thấy ở đâu thì chụp cả hai màn\n4. Nếu có: chép nguyên văn nhãn nút, bấm, xác nhận nếu có hộp thoại\n5. Quan sát trạng thái nhiệm vụ sau từ chối — cả phía App thôn_B lẫn Web xã (mở tab \"Quá trình thực hiện\")",
+      "expectedResult": "3. Không tìm thấy nút từ chối ở cả hai màn → Blocked (mâu thuẫn D-19, cần hỏi BA — KHÔNG ghi Failed vì có thể chỉ chưa lên UI).\n4–5. Có nút và bấm được: ghi đúng nguyên văn nhãn nút + trạng thái sau đó. Khối sàn: không màn trắng, không lỗi hệ thống, trạng thái đọc được và nhất quán giữa App và Web.\nPhía Web xã: dòng thôn_B trong \"Quá trình thực hiện\" PHẢI đổi khác \"Chưa nhận\" (không được im lặng giữ nguyên như chưa có gì xảy ra) — KHÔNG được mượn nguyên nhãn \"Đã thu hồi\" (đó là hành động của xã, không phải của thôn; trùng nhãn ở đây là Failed trừ khi UI probe sau xác nhận sản phẩm cố ý dùng chung nhãn).\nBấm nút nhưng trạng thái không đổi ở cả hai phía = Failed."
+    },
+    {
+      "group": "UC-03 Giao nhiệm vụ xã → thôn › [ST] Thu hồi/Sửa",
+      "id": "DIGO_W1_71",
+      "caseName": "[Web] Xã sửa nội dung, thu hồi rồi gửi lại nhiệm vụ QA-AUTOTEST đã phát hành (D-19)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Dữ liệu tạo: tiền tố QA-AUTOTEST; ★ ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41\n- Web · vai xã\n- Tiêu đề riêng \"QA-AUTOTEST-W71 …\" (KHÔNG trùng tiền tố W1_08) để không lẫn bản ghi với case khác khi đối chiếu nhật ký cleanup\n- Nhiệm vụ QA-AUTOTEST-W71 mới phát hành, chưa thôn nào bấm Đã nhận\n- Ghi chú môi trường đã biết (UI probe 2026-08-27): nút Xóa ở danh sách VẪN khoá kể cả sau khi thu hồi — không xoá được qua UI, \"Đã thu hồi\" coi như điểm dừng chấp nhận được cho dữ liệu QA-AUTOTEST-W71. Bước 8 dưới đây chỉ để XÁC NHẬN LẠI đúng giới hạn này trên bản ghi mới, không phải đi tìm cách xoá.",
+      "steps": "1. Tạo nhiệm vụ tiêu đề \"QA-AUTOTEST-W71 thu hồi sửa\", nội dung \"bản gốc\", bấm Phát hành\n2. Chép nguyên văn trạng thái ban đầu (mã NV_…, trạng thái)\n3. Mở lại ở chế độ Sửa, đổi nội dung thành \"bản gốc — đã sửa lần 1\", bấm \"Lưu\"\n4. Chép nguyên văn trạng thái ngay sau \"Lưu\" (không suy luận, chỉ chép)\n5. Mở lại, bấm \"Thu hồi\", chép trạng thái sau đó + kiểm nút \"Thu hồi\" còn hiển thị ở màn Sửa không\n6. Kiểm phía App thôn được giao: còn bấm Đã nhận / cập nhật kết quả được không\n7. Tạo nhiệm vụ QA-AUTOTEST mới (không sửa lại bản đã thu hồi — kiểm xem UI có đường \"gửi lại\" bản đã thu hồi hay bắt buộc tạo mới), nội dung \"bản gốc — đã sửa lần 2\", Phát hành\n8. Ở danh sách, mở menu \"...\" của bản ghi đã thu hồi (bước 5) — kiểm mục \"Xóa\" khoá hay mở",
+      "expectedResult": "2. Trạng thái ban đầu tham chiếu (D-19 + UI-PROBE_20260827.md): \"Đã phát hành\".\n4. Ghi nguyên văn trạng thái sau \"Lưu\" — đây là số đo, KHÔNG tự chấm Failed nếu khác kỳ vọng (UI probe 2026-08-27 chưa từng bấm \"Lưu\", nên chưa có tham chiếu xác nhận; nếu trạng thái đổi thành thu hồi ngay sau Lưu thì đó LÀ phát hiện đáng ghi câu hỏi, không phải lỗi tự suy ra).\n5. Sau \"Thu hồi\": trạng thái đổi thành \"Đã thu hồi\" (đã xác nhận qua UI probe cùng ngày, build hiện tại — copy mù nếu build đổi là sai); nút \"Thu hồi\" biến mất khỏi màn Sửa (hành động một chiều).\n6. Phía thôn: KHÔNG còn thao tác được (Đã nhận/cập nhật) trên nhiệm vụ đã thu hồi — còn thao tác được = Failed (thu hồi phải chặn thao tác tiếp, không chỉ đổi nhãn).\n7. Có đường \"gửi lại\" ngay trên bản đã thu hồi: nội dung bản mới phải là \"đã sửa lần 2\", không lẫn nội dung cũ. Không có đường gửi lại (chỉ tạo được nhiệm vụ hoàn toàn mới) → ghi nhận quan sát, KHÔNG chấm Failed — D-19 chỉ chốt \"được sửa và gửi lại\", chưa chốt cơ chế UI cụ thể.\n8. Mục \"Xóa\" vẫn khoá = khớp giới hạn đã biết, ghi nhận Passed (đo lại đúng giới hạn). Mục \"Xóa\" ĐÃ mở khoá = phát hiện mới, đáng báo (hành vi hệ thống đổi so với UI probe) — không phải Failed của case này, ghi chú vào nhật ký để cập nhật UI-PROBE.\n★ Ghi ID/tiêu đề (cả bản lần 1 và lần 2 nếu tạo mới) vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41."
+    },
+    {
+      "group": "UC-03 Giao nhiệm vụ xã → thôn › [ST] Quá hạn",
+      "id": "DIGO_W1_72",
+      "caseName": "[Web] Nhiệm vụ quá hạn — trạng thái KHÔNG đổi thành \"Quá hạn\", chỉ có cảnh báo (D-19)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Dữ liệu tạo: tiền tố QA-AUTOTEST; ★ ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41\n- Web · vai xã\n- Tạo nhiệm vụ QA-AUTOTEST với Ngày hết hạn đặt trong quá khứ gần (nếu UI cho phép) hoặc chờ tới khi hạn đã đặt trôi qua\n- Thôn nhận KHÔNG thao tác gì (giữ \"Chưa nhận\")",
+      "steps": "1. Tạo nhiệm vụ QA-AUTOTEST, đặt Ngày hết hạn đã/sắp qua\n2. Chờ tới sau thời điểm hết hạn (hoặc dùng hạn đã ở quá khứ nếu UI cho tạo)\n3. Mở lại nhiệm vụ, chép nguyên văn: (a) trường \"Trạng thái\" của nhiệm vụ, (b) trạng thái từng thôn trong \"Quá trình thực hiện\"\n4. Tìm dấu hiệu cảnh báo quá hạn riêng (icon, màu, nhãn \"Quá hạn\"/\"Trễ hạn\"…) — chép nguyên văn nếu có",
+      "expectedResult": "3. Theo D-19: trạng thái nhiệm vụ/thôn VẪN là trạng thái xử lý bình thường (\"Đã phát hành\"/\"Chưa nhận\" hoặc tương đương) — KHÔNG có giá trị trạng thái riêng tên \"Quá hạn\". Đổi hẳn thành một giá trị enum mới tên \"Quá hạn\" = Failed (mâu thuẫn D-19).\n4. Có thể có dấu hiệu cảnh báo (badge/màu/icon) tách biệt khỏi trường trạng thái chính — ghi nhận có/không, không chấm Pass/Fail riêng phần này (spec không cho biết dấu hiệu cụ thể — tránh bịa, K-01). Không thấy dấu hiệu nào = ghi nhận \"không thấy\", không phải Failed."
+    },
+    {
+      "group": "UC-03 Giao nhiệm vụ xã → thôn › [ST] Thu hồi/Sửa",
+      "id": "DIGO_W1_73",
+      "caseName": "[Web] Xã thu hồi nhiệm vụ QA-AUTOTEST sau khi thôn đã cập nhật kết quả",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · vai xã\n- Nhiệm vụ QA-AUTOTEST riêng (không dùng lại nhiệm vụ của W1_10) đã lặp lại chuỗi giao → nhận → cập nhật kết quả + ảnh từ thôn_A, theo đúng W1_08→W1_10\n- Nếu W1_10 Failed/Blocked → TC này ghi Blocked, KHÔNG ghi Failed (E-05)",
+      "steps": "1. Chuẩn bị nhiệm vụ QA-AUTOTEST riêng đã có kết quả + ảnh từ thôn (lặp lại W1_08→W1_10)\n2. Phía xã, mở nhiệm vụ ở chế độ Sửa, bấm \"Thu hồi\"\n3. Mở lại App phía thôn đã nộp kết quả — kiểm kết quả/ảnh đã nộp còn hiển thị được không\n4. Kiểm phía Web xã — kết quả/ảnh thôn đã gửi có còn đọc lại được không",
+      "expectedResult": "2. Trạng thái đổi thành \"Đã thu hồi\" (như W1_71).\n3–4. Kết quả/ảnh thôn đã gửi TRƯỚC KHI thu hồi phải còn nguyên, đọc lại được cả hai phía — thu hồi không được xoá minh chứng đã nộp (đây là hồ sơ, không phải nháp). Mất kết quả/ảnh sau thu hồi = Failed."
+    },
+    {
+      "group": "UC-03 Giao nhiệm vụ xã → thôn › [ST] Chuyển ✗",
+      "id": "DIGO_W1_74",
+      "caseName": "[Web] Xã bấm \"Xác nhận hoàn thành\" khi thôn còn \"Chưa nhận\" (chưa thao tác gì)",
+      "priority": "Medium",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Dữ liệu tạo: tiền tố QA-AUTOTEST; ★ ghi ID/tiêu đề vào nhật ký cleanup; xoá ở W1_40, verify ở W1_41\n- Web · vai xã\n- Nhiệm vụ QA-AUTOTEST vừa phát hành, thôn nhận CHƯA thao tác gì (đang \"Chưa nhận\") — UI probe 2026-08-27 quan sát thấy nút \"Xác nhận hoàn thành\" hiển thị VÀ bấm được ngay ở trạng thái này, chưa rõ hệ chặn hay cho qua",
+      "steps": "1. Mở nhiệm vụ QA-AUTOTEST phía xã, mở tab \"Quá trình thực hiện\", xác nhận thôn đang \"Chưa nhận\"\n2. Bấm \"Xác nhận hoàn thành\"\n3. Chép nguyên văn thông báo/trạng thái sau thao tác",
+      "expectedResult": "2–3. Ghi lại hệ CHẶN (có validation/thông báo không cho xác nhận khi chưa có gì) hay CHO PHÉP (chuyển thẳng sang hoàn thành dù thôn chưa làm gì) + chép nguyên văn chuỗi UI. Khối sàn: không màn trắng, không lỗi hệ thống. D-19 không nói rõ trường hợp này — không tự chấm Pass/Fail theo suy luận, chỉ ghi nhận hành vi quan sát được."
+    },
+    {
+      "group": "UC-03 Giao nhiệm vụ xã → thôn › [EG] Nhắc nhở",
+      "id": "DIGO_W1_75",
+      "caseName": "[Web] Xã bấm \"Nhắc nhở thực hiện\" nhiều lần liên tiếp — không gửi trùng/spam",
+      "priority": "Low",
+      "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Web · vai xã\n- Nhiệm vụ W1_08 đã giao, thôn còn \"Chưa nhận\"\n- Nếu W1_08 Failed/Blocked → TC này ghi Blocked, KHÔNG ghi Failed (E-05)",
+      "steps": "1. Mở nhiệm vụ QA-AUTOTEST phía xã\n2. Bấm \"Nhắc nhở thực hiện\"\n3. Bấm lại lần 2 ngay sau đó (trong vài giây)\n4. Quan sát UI: có chặn bấm liên tiếp không (nút disable/cooldown/toast), chép nguyên văn nếu có",
+      "expectedResult": "2. Có xác nhận đã gửi nhắc nhở (toast/thông báo) — chép nguyên văn.\n3–4. Bấm liên tiếp: hệ có cơ chế chặn spam (disable nút, cooldown, hoặc thông báo \"đã nhắc gần đây\") — ghi nhận có/không. Không thấy cơ chế nào thì ghi nhận quan sát, không tự chấm Failed (spec không định nghĩa ngưỡng — tránh bịa, K-01). Ứng dụng crash/lỗi hệ thống khi bấm nhanh = Failed."
     },
     {
       "group": "UC-04 Phản ánh hiện trường › [EP] Gửi từ thôn",
@@ -405,7 +459,7 @@
       "caseName": "[Both] Xoá/thu hồi đối tượng QA-AUTOTEST bằng API sau test (D-03)",
       "priority": "High",
       "prerequisites": "- Áp ràng buộc chung Wave 1 (README §6 + §11: D-03 · D-09 · Q-DIGO-02 · Q-DIGO-04)\n- Doc base chưa đủ chi tiết (D-09): expected ghi đúng UI quan sát được; không bịa chuỗi/trạng thái\n- Đã tạo dữ liệu QA-AUTOTEST trong Wave 1\n- Cần Dev cung cấp endpoint — chưa có → Blocked (không Failed)",
-      "steps": "1. Mở nhật ký cleanup, đối chiếu đủ ID của 9 case tạo dữ liệu (W1_05, 08, 13, 18, 19, 19B, 25, 28, 34); thiếu ID ghi rõ case nào\n2. Gọi API xoá/thu hồi theo hướng dẫn Dev\n3. Ghi request/response (che token)",
+      "steps": "1. Mở nhật ký cleanup, đối chiếu đủ ID của 11 case tạo dữ liệu (W1_05, 08, 13, 18, 19, 19B, 25, 28, 34, 71, 73); thiếu ID ghi rõ case nào\n2. Gọi API xoá/thu hồi theo hướng dẫn Dev\n3. Ghi request/response (che token)",
       "expectedResult": "2–3. Phản hồi có Content-Type JSON và thân chứa ID/kết quả xoá; mã 2xx kèm HTML = Failed. Chưa có API/doc → Blocked + liệt kê ID còn tồn."
     },
     {

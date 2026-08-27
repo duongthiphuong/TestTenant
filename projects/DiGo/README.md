@@ -119,9 +119,12 @@ dự kiến trong tờ trình**, chưa đối chiếu hệ thật.
  [Công chức xã kiểm tra, xác nhận hoàn thành]  ──► tự thống kê phục vụ đánh giá tháng/quý
 ```
 
-⚠ Tên trạng thái chính xác hiển thị trên giao diện: **CHƯA CÓ** — Q-DIGO-15.
-⚠ Quá hạn thì sao, thôn từ chối nhiệm vụ được không, xã thu hồi nhiệm vụ đã giao được không:
-**tài liệu không nói** — Q-DIGO-15.
+**Đã chốt (`D-19`, BA 2026-08-27):** thôn **được** từ chối nhiệm vụ; xã **sửa được** nhiệm vụ đã
+giao rồi gửi lại; **"Quá hạn" không phải trạng thái riêng** — chỉ là note/cảnh báo gắn trên nhiệm vụ
+đang *chưa tiếp nhận*/*đã nhận*/*đang thực hiện*; công chức xã xác nhận hoàn thành thì đóng luồng.
+
+⚠ Nhãn chữ **chính xác** hiển thị trên UI cho các trạng thái/nút trên vẫn **CHƯA CÓ** — BA mới xác
+nhận hành vi, chưa xác nhận chuỗi text. Lấy khi có UI probe, không bịa (`K-01`).
 
 ### 4.2 Báo cáo định kỳ thôn → xã
 
@@ -140,6 +143,10 @@ dự kiến trong tờ trình**, chưa đối chiếu hệ thật.
 > Bước **"hệ thống tự cộng dồn"** là chỗ đáng test nhất của luồng này: cộng sai thì cả báo cáo của
 > xã sai, mà không ai kiểm tay lại được.
 
+**Đã chốt (`D-20`, BA 2026-08-27):** nộp muộn **không bị chặn**; báo cáo đã nộp **thu hồi sửa được**;
+bảng tổng hợp xã **chỉ cộng số liệu của báo cáo xã đã nhấn "hoàn thành"** — báo cáo thôn nộp nhưng xã
+còn đang yêu cầu sửa thì **chưa** nằm trong số liệu tổng hợp.
+
 ### 4.3 Báo cáo nhanh sự cố hiện trường
 
 ```
@@ -156,8 +163,10 @@ dự kiến trong tờ trình**, chưa đối chiếu hệ thật.
         └─► QUÁ HẠN: hệ thống tự nhắc và báo lãnh đạo xã
 ```
 
-⚠ Danh mục loại vụ việc, quy tắc "tự chuyển", ngưỡng "nghiêm trọng", thời hạn: **chưa đủ trong doc
-base** — Q-DIGO-15 (lấp khi có UI/demo).
+**Đã chốt (`D-21`, BA 2026-08-27):** danh mục vụ việc do **xã tự cấu hình**; "tự chuyển" dựa vào
+**phòng ban** cán bộ (mỗi phòng ban được gán phụ trách loại vụ việc nào); "nghiêm trọng" **không có
+ngưỡng số** — cán bộ thôn tự đánh giá, tick chọn thủ công; thời hạn lấy từ **cấu hình SLA chung**
+nhưng cán bộ xã **sửa được ngay trên từng hồ sơ**. Không assert ngưỡng số cứng cho "nghiêm trọng".
 
 ### 4.4 Người dân phản ánh, kiến nghị
 
@@ -171,6 +180,10 @@ base** — Q-DIGO-15 (lấp khi có UI/demo).
         ▼
  [Kết quả phản hồi tới người dân và công khai theo quy định]
 ```
+
+**Đã chốt (`D-22`, BA 2026-08-27):** trưởng thôn nhập thay vẫn dùng đúng form người gửi — ghi **tên
+người dân thực sự phản ánh**, không phải tên trưởng thôn. Phản ánh trùng lặp: hệ **cảnh báo, không
+chặn** — xác nhận tiếp thì vẫn tạo được.
 
 ### 4.5 Cảnh báo khẩn cấp
 
@@ -258,8 +271,11 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 curl -sk -o /dev/null -m 15 -w "%{http_code}\n" https://digital-gov.ddns.net/
 ```
 
-**Wave 1 (2026-08-22):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx` (**70 TC** Web+App) ·
-charter/questions cùng thư mục. **Chạy** Blocked đến Q-DIGO-02; thiếu vai trò → Blocked Q-DIGO-04.
+**Wave 1 (2026-08-22, cập nhật 2026-08-27):** `testcases/wave1-core/` — blueprint + `testcase_digo-wave1_20260822.xlsx`
+(**76 TC** Web+App, tên file giữ nguyên ngày gốc — xem ghi chú trong `gen_testcase_digo_wave1.js`) ·
+charter/questions cùng thư mục · `UI-PROBE_20260827.md` (nhãn UI thật, xã Hữu Lễ) ·
+`review_manual_digo-wave1-delta_20260827.md` (Jordan review 6 case mới/sửa 27/8, đã áp dụng hết).
+**Chạy** Blocked đến Q-DIGO-02; thiếu vai trò → Blocked Q-DIGO-04.
 
 Chưa có automation. Bổ sung doc/UI sau → cập nhật gia tăng (`K-06`), không regenerate toàn bộ.
 
