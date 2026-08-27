@@ -1,15 +1,17 @@
 # Blueprint — DiGo Wave 1 (luồng cốt lõi Web + App)
 
 FEATURE: DiGo / Thôn bản số — Wave 1  
-prefix `DIGO_W1` · **70 TC** + **3 charter ET**  
-Ngày: 2026-08-22 · cập nhật: Jordan «tất cả» + UI probe UC-15 + QA bổ sung UC-16–18  
-Spec base: `README.md` §3–4 · `docs/Tóm_tắt_chức_năng.md` · `decisions.md` D-03…D-13  
+prefix `DIGO_W1` · **76 TC** + **3 charter ET**  
+Ngày: 2026-08-22 · cập nhật: Jordan «tất cả» + UI probe UC-15 + QA bổ sung UC-16–18 ·
+2026-08-27: +W1_70…75 (BA confirm D-19 + UI probe xã Hữu Lễ, đóng Q-DIGO-15) + Jordan review delta
+«sửa hết» 24 phát hiện — xem `UI-PROBE_20260827.md` · `review_manual_digo-wave1-delta_20260827.md`  
+Spec base: `README.md` §3–4 · `docs/Tóm_tắt_chức_năng.md` · `decisions.md` D-03…D-22  
 **Đợt:** gen dần (`D-05`) — bổ sung sau khi QA gửi thêm doc (`K-06`)
 
 Quy ước nền tảng (`D-04`): `[Both]` chung · `[Web]` / `[App]` riêng · không nhân đôi step.
 
 ```
-FEATURE: DiGo Wave 1               prefix DIGO_W1          70 TC + 3 charter
+FEATURE: DiGo Wave 1               prefix DIGO_W1          76 TC + 3 charter
 │
 ├─ UC-01  Đăng nhập / vào hệ ..................................... 4 TC
 │  ├─ [EP]  Đăng nhập hợp lệ ............................... 1  DIGO_W1_01  High  [Both]
@@ -23,14 +25,20 @@ FEATURE: DiGo Wave 1               prefix DIGO_W1          70 TC + 3 charter
 │  ├─ [EG]  Thiếu thôn nhận (giữ tiêu đề QA-AUTOTEST) ...... 1  DIGO_W1_07  Medium [Web]
 │  └─ [EG]  Thiếu nội dung (Blocked đến khi có API cleanup) 1  DIGO_W1_07B Medium [Web]
 │
-├─ UC-03  Giao nhiệm vụ xã → thôn ................................ 7 TC
-│  ├─ [EP]  Xã giao nhiệm vụ tới thôn_A + thôn_B ........... 1  DIGO_W1_08  High  [Web]
-│  ├─ [ST]  Chỉ thôn_A xác nhận đã nhận ..................... 1  DIGO_W1_09  High  [App]
-│  ├─ [EP]  Thôn cập nhật kết quả + ảnh — xã phải thấy ..... 1  DIGO_W1_10  High  [App]
-│  ├─ [ST]  Xã xác nhận hoàn thành ......................... 1  DIGO_W1_11  High  [Web]
-│  ├─ [EG]  Xã phân biệt thôn_A đã nhận / thôn_B chưa ...... 1  DIGO_W1_12  High  [Web]
+├─ UC-03  Giao nhiệm vụ xã → thôn ............................... 13 TC
+│  ├─ [EP]  Xã giao nhiệm vụ tới thôn_A + thôn_B ........... 1  DIGO_W1_08  High   [Web]
+│  ├─ [ST]  Chỉ thôn_A xác nhận đã nhận ..................... 1  DIGO_W1_09  High   [App]
+│  ├─ [EP]  Thôn cập nhật kết quả + ảnh — xã phải thấy ..... 1  DIGO_W1_10  High   [App]
+│  ├─ [ST]  Xã xác nhận hoàn thành ......................... 1  DIGO_W1_11  High   [Web]
+│  ├─ [EG]  Xã phân biệt thôn_A đã nhận / thôn_B chưa ...... 1  DIGO_W1_12  High   [Web]
 │  ├─ [ST]  Xã hoàn thành khi thôn chưa cập nhật (✗) ........ 1  DIGO_W1_48  Medium [Web]
-│  └─ [ST]  Thôn cập nhật khi chưa bấm Đã nhận (✗) ......... 1  DIGO_W1_49  Medium [App]
+│  ├─ [ST]  Thôn cập nhật khi chưa bấm Đã nhận (✗) ......... 1  DIGO_W1_49  Medium [App]
+│  ├─ [ST]  Thôn từ chối nhiệm vụ (D-19) ................... 1  DIGO_W1_70  High   [App]  ← 27/8, sửa theo Jordan
+│  ├─ [ST]  Xã sửa/thu hồi/gửi lại nhiệm vụ (D-19) ......... 1  DIGO_W1_71  Medium [Web]  ← 27/8, sửa theo Jordan
+│  ├─ [ST]  Quá hạn KHÔNG đổi trạng thái riêng (D-19) ....... 1  DIGO_W1_72  Medium [Web]  ← mới, Jordan #21
+│  ├─ [ST]  Thu hồi khi thôn ĐÃ nộp kết quả (D-19) ......... 1  DIGO_W1_73  Medium [Web]  ← mới, Jordan #22
+│  ├─ [ST]  Xác nhận hoàn thành khi thôn "Chưa nhận" (✗) .... 1  DIGO_W1_74  Medium [Web]  ← mới, Jordan #23
+│  └─ [EG]  Nhắc nhở liên tiếp — chống trùng/spam .......... 1  DIGO_W1_75  Low    [Web]  ← mới, Jordan #23
 │
 ├─ UC-04  Phản ánh nhanh hiện trường + định vị ................... 6 TC
 │  ├─ [EP]  Thôn gửi phản ánh kèm ảnh + định vị (online) ... 1  DIGO_W1_13  High  [App]
@@ -123,7 +131,9 @@ FEATURE: DiGo Wave 1               prefix DIGO_W1          70 TC + 3 charter
 └─ ⚠ CHỖ HỞ
    ├─ Q1  Q-DIGO-02 server sẵn sàng chạy chưa → chặn thực thi, không chặn gen
    ├─ Q2  Q-DIGO-04 account thôn_A/thôn_B → Blocked nếu thiếu 2 thôn (W1_08/20)
-   ├─ Q3  Q-DIGO-15 tên trạng thái → expected quan sát UI; ST ✗ ghi chặn/cho phép
+   ├─ ~~Q3~~ ~~Q-DIGO-15~~ tên trạng thái — **đã đóng 2026-08-27 → D-19/20/21/22**, xem
+   │        UI-PROBE_20260827.md. W1_48/49 (chặn/cho phép khi thiếu bước trước) VẪN MỞ —
+   │        chưa được BA/UI probe trả lời trực tiếp.
    ├─ Q4  Q-DIGO-14 cách ly 2 xã → ngoài Wave 1
    ├─ Q5  API cleanup + W1_07B (thiếu nội dung) → Blocked đến khi Dev cung cấp
    └─ BVA ⚠0 mọi field — doc base không có ngưỡng số (D-13 / D-09)
@@ -131,7 +141,7 @@ FEATURE: DiGo Wave 1               prefix DIGO_W1          70 TC + 3 charter
 MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
   UC-01 Đăng nhập           1    ⚠0    –    –    3    –    –
   UC-02 Thông báo           2    ⚠0    –    –    2    –    –
-  UC-03 Nhiệm vụ            2    ⚠0    –    3    1    –    –
+  UC-03 Nhiệm vụ            2    ⚠0    –    9    2    –    –
   UC-04 Hiện trường         4    ⚠0    –    –    2    –    –
   UC-05 Báo cáo             4    ⚠0    –    –    1    –    –
   UC-06 Offline             5    –     –    –    2    –    –

@@ -110,8 +110,12 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   - **Không gửi trùng, không mất** dữ liệu đã soạn.
   - Đang dùng mà mất sóng: **lưu lại**, không mất hết — tránh nhập lại từ đầu.
   - Offline vẫn **thao tác được hết**, nhưng **chưa báo thành công** (đến khi đồng bộ xong).
+- **Bổ sung 2026-08-27 · BA:** offline **hiển thị đầy đủ mọi tính năng** — không ẩn/khoá control nào
+  trên UI khi mất mạng. Khác biệt duy nhất là thao tác được lưu cục bộ + gắn trạng thái "chưa gửi",
+  tự gửi khi có mạng lại.
 - **Hệ quả TC:** case offline assert đồng bộ tự động + không trùng/mất + UX “chưa thành công” khi
-  offline; thiếu thiết bị/môi trường giả lập mất sóng → `BLOCKED` (không Failed).
+  offline; **thêm** assert mọi nút/control vẫn hiển thị và bấm được khi offline (không phải bị disable
+  hay ẩn đi); thiếu thiết bị/môi trường giả lập mất sóng → `BLOCKED` (không Failed).
 
 ### D-14 · Upload file: giới hạn 15MB và chặn sai định dạng (đóng yêu cầu QA 2026-08-22)
 - **Chốt:** 2026-08-22 · QA (Phuong)
@@ -158,3 +162,54 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Chốt:** 2026-08-22 · QA (Phuong) — khớp `K-01`
 - **Kết luận:** các con số trong báo cáo ("dưới 05 phút", "trên 90%"…) **không** dùng làm tiêu chí
   Pass/Fail. QA **chỉ được báo số đo** quan sát được, **không chấm đạt/không đạt**.
+
+### D-19 · Giao nhiệm vụ xã → thôn — từ chối, thu hồi/sửa, quá hạn, ai đóng luồng (đóng 1/4 Q-DIGO-15, §4.1)
+- **Chốt:** 2026-08-27 · BA (confirm qua user)
+- **Kết luận:**
+  - **Thôn được quyền từ chối** nhiệm vụ (trước đây tài liệu không nói tới).
+  - **Xã sửa được nhiệm vụ đã giao và gửi lại** (thu hồi + chỉnh + gửi lại, không phải giao mới từ đầu).
+  - **"Quá hạn" KHÔNG phải một trạng thái riêng** — nó là **note/cảnh báo** gắn trên nhiệm vụ đang ở
+    trạng thái *chưa tiếp nhận* / *đã nhận* / *đang thực hiện*, không đổi trạng thái nhiệm vụ.
+  - **Ai đóng luồng:** công chức xã xác nhận hoàn thành → hết luồng.
+- **Còn thiếu — KHÔNG bịa:** đây là mô tả **chức năng** theo lời BA, không phải **nhãn chữ chính xác**
+  hiển thị trên UI (nút "Từ chối" tên gì, tên 3-4 trạng thái hiển thị đúng ra sao). Nhãn chữ thật vẫn
+  phải lấy từ UI probe khi có build — `K-01` cấm bịa chuỗi UI.
+- **Hệ quả TC:** mở lại được các case `DIGO_W1_48/49` (giao nhiệm vụ nhánh ✗) theo đúng hành vi trên;
+  thêm case "thôn từ chối nhiệm vụ" + "xã thu hồi/sửa nhiệm vụ đã giao" (**chưa có trong 70 TC hiện
+  tại** — cần QA duyệt scope thêm case theo `K-06`, không tự regenerate cả bộ). Assert nhãn chữ UI thì
+  ghi **quan sát**, không so khớp chuỗi cứng cho tới khi có UI probe.
+
+### D-20 · Báo cáo định kỳ — nộp muộn, sửa, cộng dồn khi trả lại (đóng 2/4 Q-DIGO-15, §4.2)
+- **Chốt:** 2026-08-27 · BA (confirm qua user)
+- **Kết luận:**
+  - **Cho phép nộp muộn** — hệ **không chặn**.
+  - **Cho phép thu hồi để sửa lại** sau khi đã nộp.
+  - **Cộng dồn chỉ tính khi xã đã nhấn "hoàn thành"** — báo cáo thôn nộp nhưng chưa được xã chốt thì
+    **không** nằm trong số liệu tổng hợp. Không phải "cộng rồi trừ ra" — đơn giản là chưa tính.
+- **Hệ quả TC:** case cộng dồn (§4.2 note "chỗ đáng test nhất") phải test đúng: (a) thôn nộp, xã trả
+  lại sửa → số liệu **không xuất hiện** trong bảng tổng hợp xã; (b) xã nhấn hoàn thành → số liệu **mới**
+  cộng vào; (c) nộp sau hạn vẫn được nhận, không bị chặn ở form nộp.
+
+### D-21 · Sự cố hiện trường — danh mục, tự chuyển, ngưỡng "nghiêm trọng", thời hạn (đóng 3/4 Q-DIGO-15, §4.3)
+- **Chốt:** 2026-08-27 · BA (confirm qua user)
+- **Kết luận:**
+  - **Danh mục loại vụ việc: xã tự cấu hình** — không phải danh mục cứng chung toàn hệ.
+  - **"Tự chuyển đến đúng công chức phụ trách"** dựa trên **phòng ban** của cán bộ — mỗi phòng ban
+    được **gán phụ trách** một/nhiều loại vụ việc, hệ chuyển theo đúng ánh xạ đó.
+  - **"Nghiêm trọng" KHÔNG có ngưỡng số/công thức** — cán bộ thôn **tự đánh giá và tick chọn** thủ công.
+  - **Thời hạn xử lý** lấy từ **cấu hình chung SLA**, nhưng **cán bộ xã sửa được ngay trên từng hồ sơ**.
+- **Hệ quả TC — quan trọng:** **không được assert một ngưỡng số cứng** cho "nghiêm trọng" (đây là
+  quyết định chủ quan của người dùng qua tick chọn, không phải hệ tự tính — khớp tinh thần `K-01`/`D-13`
+  "không tự đặt ngưỡng"). TC nên test: tick "nghiêm trọng" → có báo đồng thời lãnh đạo xã hay không;
+  danh mục hiển thị đúng cấu hình của xã (không hardcode danh mục mẫu); sửa thời hạn trên hồ sơ có
+  ghi đè đúng cấu hình SLA chung hay không.
+
+### D-22 · Phản ánh của dân — trưởng thôn nhập thay, phản ánh trùng lặp (đóng 4/4 Q-DIGO-15, §4.4)
+- **Chốt:** 2026-08-27 · BA (confirm qua user)
+- **Kết luận:**
+  - **Trưởng thôn nhập thay vẫn dùng đúng form nhập người gửi như bình thường** — ghi tên **người dân
+    thực sự phản ánh**, không phải tên trưởng thôn. Trưởng thôn chỉ là người thao tác nhập hộ.
+  - **Phản ánh trùng lặp: hệ cảnh báo, KHÔNG chặn** — người dùng xác nhận thì vẫn tạo được bình thường.
+- **Hệ quả TC:** case "trưởng thôn nhập thay" phải assert đúng **tên người dân** trong hồ sơ (không phải
+  tên tài khoản đang đăng nhập); case trùng lặp assert **có cảnh báo + vẫn tạo được khi xác nhận tiếp
+  tục**, không phải case chặn cứng.
