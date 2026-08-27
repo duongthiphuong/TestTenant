@@ -96,6 +96,31 @@ runnable nhưng không đủ điều kiện tiên quyết nên BLOCKED thay vì 
 
 **Không kích hoạt circuit-breaker** — tỉ lệ BLOCKED vẫn cao nhưng KHÔNG phải một nguyên nhân lặp lại vô ích: phần lớn là giới hạn tài nguyên đã biết trước (App chưa xác nhận đăng nhập được, tạm hoãn theo QA), phần còn lại mỗi case có lý do riêng cụ thể (FEATURE/DATA). Không phải batch đang "đứng yên" giữa chừng.
 
+## Quét bổ sung ngoài 76 TC (2026-08-27, theo yêu cầu "quét nốt các màn còn lại")
+
+Rà toàn bộ 33 menu item trên sidebar để đối chiếu với phạm vi 76 TC hiện có. 18 menu đã có TC che phủ (batch 1+2 ở trên). **14 menu chưa từng có TC nào** — đã mở tay từng cái, không chấm PASS/FAIL theo TC (vì không có TC), chỉ ghi nhận presence + lỗi console:
+
+| Màn | URL | Kết quả |
+|---|---|---|
+| Công việc của tôi | `/admin/directives/my-tasks` | OK — filter Tiêu đề/Hạn/Ưu tiên, empty state đúng |
+| **Lịch trực** | `/admin/commune/incidents/duty` | 🔴 **CRASH — màn trắng hoàn toàn**, xem mục "Phát hiện #11" |
+| Loại vụ việc | `/admin/commune/incidents/types` | OK — 5 danh mục seed, có Thêm/Sửa |
+| Cư dân (thôn/tổ) | `/admin/handbooks/residents` | OK — empty, không có alert "chưa gán" (khác bản xã/phường) |
+| Hộ gia đình (thôn/tổ) | `/admin/handbooks/households` | OK |
+| Hộ nghèo/cận nghèo (thôn/tổ) | `/admin/handbooks/poverty` | OK — không lỗi console |
+| Đối tượng chính sách (thôn/tổ) | `/admin/handbooks/policy` | OK — không lỗi console |
+| Hạ tầng & tài sản (thôn/tổ) | `/admin/handbooks/assets` | OK — empty, functional |
+| Hộ gia đình (xã/phường) | `/admin/commune/handbooks/households` | OK — không lỗi console |
+| Hộ nghèo/cận nghèo (xã/phường) | `/admin/commune/handbooks/poverty` | OK — không lỗi console |
+| Đối tượng chính sách (xã/phường) | `/admin/commune/handbooks/policy` | OK — không lỗi console |
+| Hạ tầng & tài sản (xã/phường) | `/admin/commune/handbooks/assets` | OK — cùng alert "Chưa có thôn/tổ trong địa bàn" như Cư dân xã/phường |
+| **Quản lý đơn vị** | `/admin/org-units` | OK — xem mục "Phát hiện #12" (giải một phần Q-DIGO-19) |
+| Danh mục sổ địa bàn | `/admin/resident-catalogs` | OK — 3 tab (Đối tượng chính sách/Nhóm hạ tầng/Loại hạ tầng), CRUD đủ |
+
+Chưa mở: **Seeding** (Develop tool — công cụ nội bộ dev, không thuộc phạm vi kiểm nghiệp vụ, đề xuất bỏ qua trừ khi QA yêu cầu khác).
+
+**Đề xuất:** 10 mục "Sổ địa bàn" (thôn/tổ + xã/phường, trừ Cư dân) và 4 mục còn lại (Công việc của tôi, Lịch trực, Loại vụ việc, Quản lý đơn vị, Danh mục sổ địa bàn) hiện **chưa có TC chính thức nào** trong bộ 76 TC — nên bổ sung vào blueprint Wave 2 (K-05: cần QA duyệt phạm vi trước khi sinh hàng loạt).
+
 ## Phát hiện đáng chú ý (chưa phải bug — QA xác nhận trước khi log)
 
 1. **W1_74 — Xã có thể tự "Xác nhận hoàn thành" dù CẢ 4 thôn chưa ai bấm "Đã nhận".** Hệ mở dialog yêu cầu Nhận xét + Đánh giá (1–10) bắt buộc, nhưng không chặn theo trạng thái thôn — sau khi điền, cả 4 thôn nhảy thẳng "Chưa nhận" → "Hoàn thành" 100%. D-19 không nói rõ trường hợp này. **Đề xuất hỏi BA/PO:** đây có phải hành vi chủ đích (xã tự đóng thay) hay lỗ hổng quy trình?
@@ -108,8 +133,10 @@ runnable nhưng không đủ điều kiện tiên quyết nên BLOCKED thay vì 
 8. **W1_59 — i18n không đồng bộ.** Toggle ngôn ngữ EN dịch đúng toàn bộ khung điều hướng (sidebar, search, notification, page-size…) nhưng nội dung riêng của từng trang tính năng (tiêu đề màn, nút hành động, tên cột bảng, nhãn trạng thái) vẫn giữ nguyên tiếng Việt.
 9. **W1_07 — Cho phép phát hành chỉ đạo với 0 người nhận nếu xác nhận qua dialog.** Bấm "Phát hành" khi chưa chọn thôn nào hiện dialog cảnh báo "Chưa chọn đơn vị thực hiện… Bạn vẫn muốn phát hành?" nhưng vẫn có nút "Phát hành" thứ hai cho phép tiếp tục — không phải validation cứng chặn hẳn.
 10. **Nhiều màn Wave 1 vẫn là MOCK/demo, chưa nối API thật:** Thống kê xếp hạng, Đóng góp minh bạch, Bản đồ địa bàn (trang riêng), Phản ánh của dân, Cấu hình (Settings) — đều tự khai báo "Giao diện mô phỏng — chưa nối API. Dữ liệu trên trang này là dữ liệu mẫu." Badge "Phản ánh của dân: 7" trên sidebar không khớp với nội dung mock hiển thị bên trong.
+11. **🔴 CRASH — Màn "Lịch trực" (`/admin/commune/incidents/duty`) trắng hoàn toàn, không render gì.** Console ném lỗi `TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))` tại `DocumentWorkspace.module-mg6X2s9T.js` (component `useMemo`). **Tái hiện 100%** — thử lại bằng cách dán thẳng URL, lỗi y hệt cả hai lần. Đây là bug thật, không cần chờ BA phán xét (khác #1–3, #7–10): một màn trắng tinh không phải là "chưa rõ hành vi mong muốn", mà là crash kỹ thuật thuần túy — đủ điều kiện đưa thẳng vào `analyze-failure` ngay khi QA xác nhận muốn log. `evidence/DIGO_probe_lichtruc_jserror.png`.
+12. **Quản lý đơn vị giải một phần Q-DIGO-19.** Màn `/admin/org-units` cho danh sách đơn vị **chính thức** của xã Hữu Lễ: 10 đơn vị = UBND xã + **9 thôn** (Pò Háng, Lũng Cải, Bản Lải, Nà Tông — mỗi thôn 2 cán bộ; Bản Chặng, Bản Số, Nà Lùng, Bản Rượi, Hữu Nhất — mỗi thôn 0 cán bộ). 4 thôn có cán bộ trùng khớp chính xác với danh sách "Chọn thôn/tổ" trong wizard tạo nhiệm vụ/chỉ đạo — **hợp lý**: wizard chỉ hiện thôn có cán bộ để nhận việc, không phải bug. Nhưng **không thôn nào trong 9 thôn này trùng tên** với ~12 thôn hiển thị trên mini-map dashboard (Nà Lầu, Bản Cáy, Pắc Nà, Khuổi Ma…) — càng củng cố nghi vấn ở phát hiện #5 rằng dashboard đang dùng dữ liệu demo hoàn toàn tách biệt khỏi cấu trúc đơn vị thật.
 
-Các phát hiện #1–3, #5–10 **chưa đưa vào `analyze-failure`/`log-bug`** — cần QA xác nhận trước theo `H-02`. #5 và #6 đã đủ bằng chứng để lên `analyze-failure` ngay khi QA đồng ý (khác các mục presence/observation còn lại).
+Các phát hiện #1–3, #5–12 **chưa đưa vào `analyze-failure`/`log-bug`** — cần QA xác nhận trước theo `H-02`, **trừ #11** (crash) đã đủ điều kiện kỹ thuật để lên thẳng `analyze-failure` bất cứ lúc nào QA đồng ý, không cần chờ phán xét nghiệp vụ. #5 và #6 cũng đã đủ bằng chứng tương tự.
 
 ## Dọn dẹp (D-01/D-02)
 

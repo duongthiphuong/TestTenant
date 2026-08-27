@@ -96,10 +96,19 @@ Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau kh
   "24 thôn, tổ dân phố", không khớp con số nào.
 - **Vấn đề:** seed data giữa các module có đang đồng bộ không, hay mỗi module trỏ vào một nguồn dữ
   liệu thôn khác nhau (bug tiềm ẩn)? Không tự suy diễn (`K-01`).
+- **Cập nhật 2026-08-27 (quét bổ sung, `results/digo/20260827-131509/BATCH-REPORT.md` phát hiện #12):**
+  màn **"Quản lý đơn vị"** (`/admin/org-units`, Hệ thống) cho danh sách đơn vị **chính thức** của xã:
+  10 đơn vị = UBND xã + **9 thôn** (Pò Háng/Lũng Cải/Bản Lải/Nà Tông có cán bộ; Bản Chặng/Bản Số/Nà
+  Lùng/Bản Rượi/Hữu Nhất chưa có cán bộ). 4 thôn có cán bộ **khớp chính xác** với danh sách trong
+  wizard tạo nhiệm vụ/chỉ đạo — phần này **đã giải thích được** (wizard lọc theo thôn có cán bộ, không
+  phải bug). Phần **chưa giải thích được**: không thôn nào trong 9 thôn trên trùng tên với ~12 thôn ở
+  mini-map dashboard (Nà Lầu, Bản Cáy, Pắc Nà, Khuổi Ma…) — nghi vấn dashboard dùng dữ liệu demo tách
+  biệt khỏi "Quản lý đơn vị" thật, xem thêm phát hiện #5/#12 cùng file trên.
 - **Ảnh hưởng:** case nào cần nêu tên thôn cụ thể phải lấy đúng tên từ combobox của chính màn đang
-  test tại thời điểm chạy, không cố định theo danh sách nào trong 3 danh sách trên.
-- **Cần ai trả lời:** Dev — QA quyết định chưa đưa vào `analyze-failure`/`log-bug` cho tới khi có câu
-  trả lời (2026-08-27).
+  test tại thời điểm chạy, không cố định theo danh sách nào trong 3 danh sách trên. Coi "Quản lý đơn
+  vị" là nguồn thật (source of truth) cho tên thôn, không phải dashboard.
+- **Cần ai trả lời:** Dev — xác nhận dashboard có đang dùng dữ liệu mock/demo hay không. QA quyết định
+  chưa đưa vào `analyze-failure`/`log-bug` cho tới khi có câu trả lời.
 
 ---
 
