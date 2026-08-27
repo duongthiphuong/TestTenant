@@ -73,7 +73,7 @@ runnable nhưng không đủ điều kiện tiên quyết nên BLOCKED thay vì 
 | DIGO_W1_58 | Dò đường vào Gửi thông báo/Cảnh báo khẩn | Cả 2 đều có trên sidebar: "Phát hành chỉ đạo" và "Cảnh báo khẩn cấp" |
 | DIGO_W1_59 | Toggle ngôn ngữ EN | Sidebar/header dịch, nội dung trang/bảng vẫn VI — không trắng/lỗi, xem "Phát hiện" |
 
-### FAIL (2) — Potential Failure, chưa phân loại (E-05, chờ `analyze-failure`)
+## FAIL (2) — Potential Failure, chưa phân loại (E-05, chờ `analyze-failure`)
 
 | ID | Tóm tắt | Bằng chứng |
 |---|---|---|
