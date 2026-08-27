@@ -275,7 +275,8 @@ curl -sk -o /dev/null -m 15 -w "%{http_code}\n" https://digital-gov.ddns.net/
 (**76 TC** Web+App, tên file giữ nguyên ngày gốc — xem ghi chú trong `gen_testcase_digo_wave1.js`) ·
 charter/questions cùng thư mục · `UI-PROBE_20260827.md` (nhãn UI thật, xã Hữu Lễ) ·
 `review_manual_digo-wave1-delta_20260827.md` (Jordan review 6 case mới/sửa 27/8, đã áp dụng hết).
-**Chạy** Blocked đến Q-DIGO-02; thiếu vai trò → Blocked Q-DIGO-04.
+**Chạy 2026-08-27** (`results/digo/20260827-131509/BATCH-REPORT.md`): **31/76 TC** — 25 PASS · 2 FAIL
+(chưa phân loại, chờ QA) · 49 BLOCKED (đa số Q-DIGO-04 phần App — di động tạm hoãn theo QA).
 
 Chưa có automation. Bổ sung doc/UI sau → cập nhật gia tăng (`K-06`), không regenerate toàn bộ.
 
