@@ -40,12 +40,15 @@ Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau kh
   - Account `admin` trên App **xác nhận vai trò "Cán bộ thôn"** qua automation (không phải bấm tay
     đoán) — nhãn "Quản trị hệ thống (Host)" thấy trước đó không rõ ý nghĩa, chưa chắc là tenant.
     **Vẫn chưa xác nhận** account này thuộc xã nào (nghi Hữu Lễ).
-  - App **vẫn gọi API thành công** (đọc được badge số thật = 4) dù trình duyệt mobile mở thẳng URL
-    API bị `ERR_CONNECTION_REFUSED` — nghi WAF chặn theo kiểu client (trình duyệt bị chặn, App thật
-    thì không), chưa hỏi Dev để chắc chắn.
-  - Tức là: **kỹ thuật đã sẵn sàng chạy case `[App]`** (công cụ hoạt động, có dữ liệu thật) — vẫn còn
-    treo câu hỏi "account admin trên App là account nào/xã nào", chưa phải account thôn_A/thôn_B đã
-    xác nhận trên Web.
+  - **Đính chính cùng ngày:** kết luận ban đầu "App vẫn gọi API thành công" là **SAI** — kiểm sâu
+    hơn (bấm "Danh sách đã báo cáo" thật) thấy rõ: **"Chưa có dữ liệu offline. Cần mở khi có mạng
+    một lần."** App **chưa từng đồng bộ được với server** trên máy ảo này. Badge số "4" thấy trước
+    đó là giá trị tĩnh/mặc định trên UI, không phải dữ liệu thật — không dùng làm căn cứ.
+  - **Kết luận đúng:** `ERR_CONNECTION_REFUSED` (trình duyệt) và "Ngoại tuyến"/"chưa có dữ liệu
+    offline" (trong App) là **cùng một vấn đề kết nối server**, không phải hai hiện tượng tách biệt.
+  - Tức là: **công cụ automation đã sẵn sàng** (setup xong, chạy được, đo đúng những gì nó thấy) —
+    nhưng **chưa chạy được case `[App]` nghiệp vụ nào** vì server chưa kết nối được từ máy ảo này.
+    Cần Dev/DevOps xử lý phần kết nối trước.
 - **Vẫn cần khi chạy:** mỗi nhóm người dùng / chức danh thôn một tài khoản; 2 chủ sở hữu cùng vai
   để kiểm chéo; `admin` thuộc nhóm nào.
 - **Cần ai trả lời:** Dev / PO — xác nhận account `admin` trên App thuộc xã nào; giải thích vì sao
