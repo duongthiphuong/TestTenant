@@ -35,9 +35,19 @@ Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau kh
 - **Điền vào:** `README.md` §2 — bảng vai trò, cột "Tài khoản test"
 - **Cập nhật 2026-08-22 · QA:** chưa bổ sung account. Dev đang triển khai. Phase hiện tại = phân
   tích + gen dần TC (`D-05`) — **không chặn gen**.
+- **Cập nhật 2026-08-28 — phần App (MuMu emulator, local):** phát hiện 2 vấn đề mới, cả hai **chưa
+  giải quyết được**, chưa chạy case `[App]` nào:
+  1. Account `admin` đã đăng nhập sẵn trên App nhưng nhãn vai trò/tenant hiển thị **mâu thuẫn**
+     ("Cán bộ thôn" + "Quản trị hệ thống (Host)" cùng lúc) — chưa xác nhận đây có phải tenant
+     "Xã Hữu Lễ" hay không.
+  2. App báo "Ngoại tuyến", điều tra sâu (xem `account.md` — không commit) cho thấy: **không phải**
+     lỗi mạng chung, DNS, hay IP nguồn (tất cả khớp với máy host đang vào bình thường) — riêng kết
+     nối tới `digital-gov.ddns.net` từ máy ảo bị `ERR_CONNECTION_REFUSED`, tái hiện ổn định. Nghi vấn
+     thuộc hạ tầng phía server, cần Dev/DevOps xem log — QA không tự đoán nguyên nhân.
 - **Vẫn cần khi chạy:** mỗi nhóm người dùng / chức danh thôn một tài khoản; 2 chủ sở hữu cùng vai
   để kiểm chéo; `admin` thuộc nhóm nào.
-- **Cần ai trả lời:** Dev / PO — trước hoặc ngay khi join ~24/8 (`D-07`)
+- **Cần ai trả lời:** Dev / PO — trước hoặc ngay khi join ~24/8 (`D-07`); phần App cần Dev/DevOps
+  xem tại sao server từ chối kết nối từ máy ảo Android.
 
 ---
 
