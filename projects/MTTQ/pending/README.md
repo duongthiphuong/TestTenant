@@ -32,6 +32,10 @@ Chốt được rồi thì chuyển sang `../decisions.md` và **xoá khỏi đ�
   báo cáo hợp lý và sai.
 - **Ảnh hưởng:** không chặn gì hiện tại, nhưng là rủi ro âm thầm nếu về sau có người chạy nhầm
 - **Cần ai trả lời:** Dev / QA
+- **Cập nhật 2026-09-03 (probe app di động):** app `caobang.langnghedannoi` bundle `.env` **và**
+  `.env.development` — **cả hai** trỏ `https://ubmattran-caobang.ddns.net`. Chưa thấy host thứ hai
+  từ phía app. Vẫn cần Dev xác nhận có hệ dev/staging tách biệt không. Xem
+  `testcases/lang-nghe/UI-PROBE_20260903.md`.
 
 ---
 
@@ -127,6 +131,12 @@ thành có kỳ vọng cứng.
   Kiến nghị đã gửi); `UPDATE.md` §3 M-02 xếp cả khối là MỚI
 - **Ảnh hưởng:** `LN_83` — không có bản mobile nào thì `BLOCKED`
 - **Cần ai trả lời:** BA / Dev
+- **Trả lời một phần 2026-09-03 (probe):** **CÓ ứng dụng riêng** — `caobang.langnghedannoi` v1.0.2
+  (Flutter), trỏ cùng UAT. → `LN_83` **hết BLOCKED** về mặt "có bản mobile hay không". **NHƯNG**
+  4 màn app (Trang chủ · Gửi KN · Tra cứu · Tin tức + Đăng nhập nội bộ) **không khớp** 4 màn Figma
+  316-1011 (Dashboard/Thông tin cá nhân/Kiến nghị đã gửi cần tài khoản dân — app không có). Chưa
+  đóng hẳn: cần BA xác nhận app này có phải "cổng người dân" theo design không, hay là kênh khác.
+  Xem `testcases/lang-nghe/UI-PROBE_20260903.md` + **Q-MTTQ-82**.
 
 ### Q-MTTQ-75 · Tiêu chí nhãn báo cáo tiến độ: đạt tiến độ với chậm tiến độ tính theo gì
 - **Điền vào:** `LUONG-HE-THONG.md` §3.5
@@ -149,6 +159,10 @@ thành có kỳ vọng cứng.
   trả lời trước lượt chạy đầu tiên
 - **Ảnh hưởng:** phạm vi phủ của cả hai bộ `PUB` và `lang-nghe`
 - **Cần ai trả lời:** Dev (probe UAT là đủ)
+- **Cập nhật 2026-09-03 (probe app di động):** app `caobang.langnghedannoi` v1.0.2 có **nguyên
+  luồng gửi ẩn danh + CAPTCHA + mã tra cứu** (không cần đăng nhập) — bằng chứng mạnh rằng luồng cũ
+  **còn sống**, ít nhất trên kênh app. Bài "Hướng dẫn" trong tab Tin tức của app cũng ghi rõ
+  "không cần đăng nhập". Xem `testcases/lang-nghe/UI-PROBE_20260903.md` §2.2 + §3.
 
 ---
 
@@ -199,6 +213,37 @@ vọng cứng.
 - **Bất biến đã chốt được (không chờ trả lời):** bản gốc người dân gửi phải được **lưu bất biến**,
   truy được để đối chứng dù công khai hiển thị bản nào (`LN_164`) — mất bản gốc là lỗi truy vết
 - **Cần ai trả lời:** BA
+
+---
+
+## Phát sinh từ probe app di động «Lắng nghe dân nói» — 2026-09-03
+
+### Q-MTTQ-82 · App di động v1.0.2 đi ngược D-06 (login / CAPTCHA / ẩn danh) — theo spec nào?
+- **Điền vào:** `decisions.md` D-06 (làm rõ phạm vi áp dụng: web / mobile / cả hai) và `README.md` §6
+- **Phát sinh:** probe `testcases/lang-nghe/UI-PROBE_20260903.md` §3. App `caobang.langnghedannoi`
+  v1.0.2 (cùng UAT) hiển thị **ngược cả ba** điểm D-06 đã chốt cho «Lắng nghe dân nói»:
+  | D-06 / blueprint | App di động | Bằng chứng |
+  |---|---|---|
+  | bắt buộc đăng nhập mới gửi KN | "Không cần đăng nhập… nhận mã để theo dõi" | `evidence/02_guiKN` |
+  | không còn CAPTCHA | có mục "Xác minh" + CAPTCHA ảnh | `evidence/04_guiKN_captcha_submit` |
+  | không còn gửi ẩn danh | checkbox "Tôi muốn gửi ẩn danh" | `evidence/02_guiKN` |
+  Ngoài ra app **không có đăng ký tài khoản người dân** (login ghi "Dành cho nhân sự được cấp tài
+  khoản", app tự mô tả là "Ứng dụng hỗ trợ xử lý hồ sơ nội bộ").
+- **Vấn đề:** app build theo spec cũ chưa cập nhật? D-06 chỉ áp cho web, mobile giữ ẩn danh có chủ
+  đích? Hay `caobang.langnghedannoi` ≠ "cổng người dân" trong design 316-1011? **Không tự suy** (`K-01`).
+- **Ảnh hưởng:** **chặn** đụng bộ 170 TC `LN_*` cho kênh app — giả định cốt lõi (dân có tài khoản)
+  của UC-01…UC-06 chưa đứng trên app. Chưa sửa/xoá TC nào chờ câu trả lời (`K-06` · `H-01`).
+- **Cần ai trả lời:** BA (chính sách) + Dev (app đang build theo nhánh spec nào)
+
+### Q-MTTQ-83 · Che PII cho ảnh chụp màn hình app di động (mirror `Q-DIGO-18`)
+- **Điền vào:** `results/mobile/README.md` (chưa có — tạo khi chốt) + `decisions.md`
+- **Phát sinh:** probe 2026-09-03 mới dừng ở màn công khai. Bước tiếp theo (đăng nhập nội bộ bằng
+  `QA-AT-*`, hoặc submit thử 1 KN) sẽ hiện hồ sơ / thông tin công dân thật lên ảnh — kho **có**
+  commit thư mục `results/` (chỉ `.md`, ảnh bị gitignore) nhưng ảnh vẫn nằm trên đĩa máy QA.
+- **Ba lựa chọn (như `Q-DIGO-18`):** (a) chỉ giữ `.xml` bỏ `.png` cho màn có PII · (b) che vùng
+  nhạy cảm trước khi ghi đĩa · (c) gitignore toàn bộ `results/mobile/**/evidence/*.png`
+- **Ảnh hưởng:** **chặn** lượt đăng nhập / submit đầu tiên trên app — probe công khai không chặn
+- **Cần ai trả lời:** QA (quyết định vận hành nội bộ, không cần PO/Dev)
 
 ---
 
