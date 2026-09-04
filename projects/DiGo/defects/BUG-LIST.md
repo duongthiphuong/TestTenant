@@ -12,9 +12,13 @@ Kiểm lần cuối: **2026-08-27** · Nguồn: `results/digo/20260827-131509/BA
 
 ### L-01 · Màn "Lịch trực" crash trắng hoàn toàn khi mở — **CAO**
 
-**Tái hiện:** Đăng nhập `admin_A` (vai xã, tenant Xã Hữu Lễ) → menu **Báo cáo hiện trường → Lịch
-trực** (hoặc dán thẳng URL `/admin/commune/incidents/duty`). Tái hiện **3/3 lần** thử lại (qua
-click menu và qua điều hướng URL trực tiếp), lỗi y hệt cả ba lần — không phải Flaky.
+**Tái hiện:** Đăng nhập `admin_A` (vai xã) → menu **Sự cố → Lịch trực** (hoặc dán thẳng URL
+`/admin/commune/incidents/duty`). Tái hiện **3/3 lần** ngày 2026-08-27 (tenant Hữu Lễ).
+
+> **Recheck 2026-09-03** (`results/digo/20260903-wave1-thatkhe/`): **VẪN LỖI** — tái hiện 2/2 trên
+> tenant **Thất Khê** (tenant khác, mới seed), **cùng signature** `object is not iterable` tại
+> `DocumentWorkspace.module-mg6X2s9T.js` `useMemo`. Bundle đổi tên (`index-DPnL2lmY.js`) nhưng lỗi y
+> nguyên. Sau ~1 tuần **chưa fix**. Bằng chứng: `evidence/W1_L01__lichtruc_crash_still.png`.
 
 **Mong đợi:** Màn mở được, hiển thị nội dung (tiêu chuẩn tối thiểu áp dụng cho mọi màn trong hệ
 thống: không trắng, không lỗi hệ thống).

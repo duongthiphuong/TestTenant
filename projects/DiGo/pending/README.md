@@ -10,22 +10,19 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 
 **Đóng 2026-08-27:** Q-DIGO-15 → D-19/D-20/D-21/D-22 (BA confirm 4 luồng §4.1–§4.4).
 
-**Đang treo:** Q-DIGO-02 (server) · Q-DIGO-04 (account/phân quyền) · Q-DIGO-05 (MTTQ) ·
-Q-DIGO-14 · Q-DIGO-16 (whitelist upload) · Q-DIGO-17 (phiên 2 máy) ·
-Q-DIGO-18 (ảnh chụp results/mobile chứa PII) · Q-DIGO-19 (danh sách thôn lệch giữa 3 module) ·
-Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau khi thôn từ chối) ·
+**Đóng 2026-09-03 (user):** Q-DIGO-02 → **D-23** (server bật theo yêu cầu — báo Dev trước mỗi đợt test).
+Q-DIGO-22 → **hạ cấp**: lỗi tạo tenant thì báo user, KHÔNG điều tra thêm (user 2026-09-03).
+
+**Đang treo:** Q-DIGO-04 (account/phân quyền) · Q-DIGO-05 (MTTQ) ·
+Q-DIGO-14 (cách ly 2 xã) · Q-DIGO-16 (whitelist upload) · Q-DIGO-17 (phiên 2 máy) ·
+Q-DIGO-18 (ảnh chụp results/mobile chứa PII — QA tự chốt) · Q-DIGO-19 (~đã rõ, chờ Dev xác nhận dashboard mock) ·
+Q-DIGO-20 (toggle "Xã xác nhận" — user nghĩ thôn tự đóng được, chờ Dev/BA chốt) ·
+Q-DIGO-21 (nhiệm vụ đi đâu sau khi thôn từ chối) ·
+**Q-DIGO-23** (dashboard demo — Dev **chưa hẹn ngày** nối API thật) ·
+**Q-DIGO-24** (ai reset Hữu Lễ — user nghĩ là Dev) · **Q-DIGO-25** (acc seed login app — **Dev đang fix**) ·
+**Q-DIGO-26** (API access-denied HTML 200 — Dev-only hygiene) · **Q-DIGO-27** (3 phát hiện W1 nhỏ) ·
+**Q-DIGO-28** (`admin` login: ô Đơn vị không được tôn trọng) ·
 **offline/sync** → `offline-sync-chua-chot.md` (chờ confirm, tạm không dùng D-12 làm spec kỹ thuật).
-
----
-
-## 🔴 NHÓM CHẶN
-
-### Q-DIGO-02 · Bao giờ server / môi trường sẵn sàng chạy?
-- **Điền vào:** `README.md` §6 — dòng `BASE_URL`
-- **Cập nhật 2026-08-22 · QA:** **chưa** — không coi là sẵn sàng join chạy dù từng thấy HTTP 200.
-- **Vấn đề:** bao giờ bật ổn định? URL `digital-gov.ddns.net` còn đúng không (ddns có thể đổi IP)?
-- **Ảnh hưởng:** chặn chạy trên hệ; **không** chặn gen TC (`D-04` · `D-05` · `D-07`).
-- **Cần ai trả lời:** Dev / DevOps
 
 ---
 
@@ -120,20 +117,33 @@ Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau kh
   mini-map dashboard (Nà Lầu, Bản Cáy, Pắc Nà, Khuổi Ma…) — nghi vấn dashboard dùng dữ liệu demo tách
   biệt khỏi "Quản lý đơn vị" thật, xem thêm phát hiện #5/#12 cùng file trên.
 - **Ảnh hưởng:** case nào cần nêu tên thôn cụ thể phải lấy đúng tên từ combobox của chính màn đang
-  test tại thời điểm chạy, không cố định theo danh sách nào trong 3 danh sách trên. Coi "Quản lý đơn
-  vị" là nguồn thật (source of truth) cho tên thôn, không phải dashboard.
-- **Cần ai trả lời:** Dev — xác nhận dashboard có đang dùng dữ liệu mock/demo hay không. QA quyết định
-  chưa đưa vào `analyze-failure`/`log-bug` cho tới khi có câu trả lời.
+  test tại thời điểm chạy. Coi "Quản lý đơn vị" / wizard là nguồn thật, không phải dashboard.
+- **Gần như đã rõ (2026-09-03):** trên tenant Thất Khê rỗng, dashboard vẫn hiện 12 thôn mock trùng
+  y hệt Hữu Lễ → **dashboard 100% mock hardcode** = câu trả lời cho phần "3 danh sách lệch". Chỉ còn
+  chờ Dev xác nhận chính thức (gộp vào `Q-DIGO-23`). Sau khi Dev xác nhận → đóng cả hai.
+- **Cần ai trả lời:** Dev (gộp `Q-DIGO-23`).
 
 ---
 
 ### Q-DIGO-20 · Toggle "Xã xác nhận" khi tắt thì khác gì so với bật?
 - **Điền vào:** `decisions.md` D-19 (bổ sung) + `gen_testcase_digo_wave1.js` DIGO_W1_08 bước 2
-- **Phát sinh:** Jordan review delta 2026-08-27 (`review_manual_digo-wave1-delta_20260827.md` #24).
-  Wizard tạo nhiệm vụ có toggle "Xã xác nhận" ở bước 2/4 — chưa rõ tắt thì luồng hoàn thành khác gì
-  (có bỏ qua bước xã xác nhận, thôn tự đóng được nhiệm vụ không?).
-- **Ảnh hưởng:** W1_08 hiện chỉ ghi lại trạng thái mặc định của toggle, không assert hành vi khi đổi.
-- **Cần ai trả lời:** BA/Dev.
+- **Phát sinh:** Jordan review delta 2026-08-27 (#24). Wizard tạo nhiệm vụ có toggle "Xã xác nhận" ở
+  bước 2/4.
+- **User 2026-09-03 (nghĩ, chưa chốt cứng):** khi **TẮT** → **thôn tự đóng được nhiệm vụ**, không cần
+  xã bấm "Xác nhận hoàn thành". Khi **BẬT** (mặc định) → phải xã xác nhận mới đóng.
+- **Ảnh hưởng — các case dính:**
+  - `W1_08` (tạo nhiệm vụ) — ghi rõ trạng thái toggle lúc tạo (mặc định bật).
+  - `W1_11` (Xã xác nhận hoàn thành) — chỉ đúng khi toggle **BẬT**. Toggle tắt → bước này không tồn
+    tại phía xã, thôn tự làm.
+  - `W1_74` — **ĐÃ CHỐT 2026-09-03:** xã đóng khi thôn "Chưa nhận" = **đúng thiết kế** (`not-a-bug.md`
+    NB-01, `decisions.md` D-19). `W1_48` (xã đóng khi thôn đã nhận nhưng chưa cập nhật kết quả) — vẫn
+    theo toggle.
+  - `W1_09/10` (thôn nhận + cập nhật kết quả trên app) — toggle tắt thì thôn có thêm nút "hoàn thành".
+  - **Cần thêm case:** luồng toggle BẬT vs TẮT (2 đường đóng nhiệm vụ khác nhau); xã có mở lại được
+    nhiệm vụ thôn đã tự đóng không.
+  - Ảnh hưởng cách hiểu **toàn bộ UC-03 giao nhiệm vụ** + số liệu "Nhiệm vụ đúng hạn" (ai/lúc nào
+    đánh dấu xong).
+- **Cần ai trả lời:** BA/Dev — xác nhận hành vi user nghĩ; xã có quyền override không.
 
 ---
 
@@ -145,3 +155,94 @@ Q-DIGO-20 (toggle "Xã xác nhận") · Q-DIGO-21 (nhiệm vụ đi đâu sau kh
 - **Ảnh hưởng:** W1_70 hiện chỉ assert "khác Chưa nhận", chưa assert được trạng thái đích cụ thể —
   cần câu trả lời này để viết assertion chặt hơn.
 - **Cần ai trả lời:** BA/Dev — cùng lúc với Q-DIGO-04 khi có account vai thôn để chạy thử thật.
+
+---
+
+## 🔴 Phát sinh từ lượt kiểm multi-tenancy — 2026-09-03
+
+Nguồn: `results/digo/20260903-multitenancy/BATCH-REPORT.md`. Lượt này user yêu cầu: kiểm tenant
+root/xã/thôn hiển thị dữ liệu chính xác + phân quyền, và **tạo tenant mới gói Pro** (kiểm AI).
+
+### Q-DIGO-22 · `POST /api/saas/tenants` thỉnh thoảng HTTP 500 khi tạo tenant — HẠ CẤP
+- **Quyết định 2026-09-03 (user):** *"phần này lỗi thì báo tôi thôi, không cần tìm hiểu"*. →
+  **KHÔNG điều tra thêm.** Nếu gặp lại 500 khi tạo tenant → báo user, không tự dò nguyên nhân.
+- **Bối cảnh:** lượt QA thử tạo `QA-AUTOTEST-Pro` → 3/3 cách đều 500 (không `validationErrors`).
+  Ngay sau đó user tạo `Thất Khê` (Pro) OK. → không phải chặn cứng, phụ thuộc input/thời điểm.
+- **Giữ mã Q để lịch sử không dùng lại; không cần câu trả lời.**
+
+### Q-DIGO-23 · Bảng điều hành + Cổng công khai hardcode dữ liệu demo, không nối dữ liệu tenant
+- **Điền vào:** `decisions.md` (cấp số D mới khi chốt) — mở rộng phát hiện #5/#10/#12 batch 2026-08-27
+- **Phát sinh:** tenant `Hữu Lễ` có dữ liệu THẬT rỗng (`/admin/org-units` = 0 đơn vị, `/admin/users`
+  = 1 user) **nhưng** `/admin` (Bảng điều hành) vẫn hiện KPI "87%", "22/24 thôn", mini-map 12 thôn
+  có tên, bảng tiến độ 6 thôn + tên trưởng thôn; Cổng công khai `/` hiện "24 thôn · 12.847 nhân
+  khẩu" + tên hộ dân + "đóng góp 78.500.000₫". Kiểm mạng: `/admin` **không gọi API nào** cấp các số
+  liệu đó → hardcode frontend.
+- **XÁC NHẬN 2026-09-03:** tenant `Thất Khê` **vừa tạo, 0 đơn vị / 0 thôn / 0 dữ liệu** → mở `/admin`
+  ra dashboard **giống hệt `Hữu Lễ` tới từng byte**. → chắc chắn 100% mock hardcode, không phụ thuộc
+  tenant. Tên hộ dân trên dashboard = dữ liệu demo (không phải PII thật).
+- **Ảnh hưởng:** không dùng được dashboard/cổng công khai để đánh giá tình hình thật; rủi ro nghiệm
+  thu nhà nước.
+- **Cập nhật 2026-09-03 (user):** xác nhận là demo/chưa nối, nhưng **chưa rõ thời gian** Dev nối API
+  thật. → giữ treo, mọi case đọc số dashboard vẫn "đo, không chấm".
+- **Cần ai trả lời:** Dev — mốc thời gian nối API thật.
+
+### Q-DIGO-24 · Dữ liệu tenant `Hữu Lễ` bị làm rỗng so với 2026-08-27; account thôn mất
+- **Điền vào:** `account.md` (cập nhật sau khi seed lại) + `README.md` §2 bảng vai trò
+- **Phát sinh:** 2026-08-27 batch thấy 10 đơn vị + 15 user + login được `dangthinhung.pohang`. Nay:
+  0 đơn vị, 1 user (`admin`), `dangthinhung.pohang` → "Invalid username or password". `admin` vẫn
+  vào được (Host + tenant Hữu Lễ, cùng username khác Organization).
+- **Ảnh hưởng:** mọi case cần vai thôn/xã `BLOCKED` (cause ACCOUNT) — mở rộng `Q-DIGO-04`. Cần Dev
+  seed lại (`/admin/dev-tools/seeding`) + cấp lại bộ account + cập nhật `account.md`.
+- **Cập nhật 2026-09-03:** `/admin/dev-tools/seeding` **chạy được** — QA đã seed tenant test `Thất Khê`
+  (5 đơn vị + 11 user, 4 vai). `Hữu Lễ` **chưa** seed lại.
+- **User 2026-09-03:** *"nghĩ là dev"* reset — chưa xác nhận cứng, chưa rõ quy trình chuẩn.
+- **Cần ai trả lời:** Dev — xác nhận ai reset + quy trình reset→seed; `admin` là 1 user hay 2.
+
+### Q-DIGO-25 · App v1.0.1: tài khoản seed KHÔNG đăng nhập được trên app, `admin` thì được
+- **Điền vào:** `account.md` (mục App) + `mobile-automation/README.md` §7.2 khi có câu trả lời
+- **Phát sinh:** Dev cập nhật app `com.digitalgov.mobile` lên **v1.0.1 (vc2)** ngày 2026-08-28 —
+  màn đăng nhập mới, bản đồ OSM, FCM push.
+- **Xác nhận từ user 2026-09-03:** trên thiết bị thật app **kết nối server bình thường**, `admin`
+  đăng nhập + thao tác OK. **Lỗi:** tài khoản **seed** (`dangthinhung.pohang`…) **không đăng nhập
+  được trên app** — dù chính account đó **đăng nhập WEB được** (QA đã test 2026-09-03).
+  ("Không kết nối được máy chủ" mà QA thấy trên máy ảo MuMu là lỗi cục bộ máy ảo, KHÔNG phải lỗi app.)
+- **Nghi (CHƯA xác nhận, `K-01`):** user seed thiếu điều kiện luồng login mobile bắt buộc — email
+  chưa xác nhận · cờ `ShouldChangePasswordOnNextLogin` · thiếu số điện thoại (field login là
+  "Tài khoản / Email / Số điện thoại") · client `DigitalGov_Mobile` giới hạn theo vai. `admin` không
+  dính vì được tạo khác luồng.
+- **Thêm:** app login **không có ô chọn Organization/tenant** (web bắt buộc) — chưa rõ cơ chế chọn xã.
+- **Ảnh hưởng:** chặn mọi case `[App]` chạy bằng vai thôn/xã (`Q-DIGO-04` phần App). `admin` chạy được
+  nhưng `admin` không đại diện vai nghiệp vụ.
+- **User 2026-09-03:** **Dev đang fix.** → chờ bản mới, chưa cần điều tra thêm; recheck khi Dev báo xong.
+- **Cần ai trả lời:** Dev (đang xử lý).
+
+### Q-DIGO-27 · Phát sinh từ chạy Wave 1 trên Thất Khê (2026-09-03)
+- **Nguồn:** `results/digo/20260903-wave1-thatkhe/BATCH-REPORT.md` §Phát hiện
+- Ba việc nhỏ cần Dev/BA xác nhận (không chặn):
+  1. **W1_07** — phát hành chỉ đạo **0 đơn vị nhận** giờ **không còn dialog cảnh báo** (27/8 có). Regression?
+  2. **W1_08** — chọn 2 thôn → hệ **tự thêm "UBND Xã"** thành 3 đơn vị thực hiện. Chủ đích?
+  3. **"Đã xem 0/0 người"** trên mọi chỉ đạo/nhiệm vụ vừa tạo — số người nhận (mẫu số) không đếm cán
+     bộ thôn. Liên quan Q-DIGO-25?
+  4. `DELETE /api/directive/directives/{id}` → **403** cho bản ghi đã phát hành; UI "Xóa" cũng disabled.
+     → không hard-delete được dữ liệu test nhóm `directive` (chỉ Thu hồi). Cần API cleanup thật.
+- **Cần ai trả lời:** Dev / BA
+- **BUG L-01** (crash Lịch trực): recheck 2026-09-03 **vẫn lỗi** sau ~1 tuần — xem `defects/BUG-LIST.md`.
+
+### Q-DIGO-26 · API bị từ chối quyền trả HTML "Access denied!" + HTTP 200 (sai contract) — Dev-only
+- **Không cần user quyết** — đây là lỗi kỹ thuật cho Dev, QA chỉ ghi nhận.
+- **Giải thích ngắn:** khi tài khoản không đủ quyền gọi một API, server **đúng ra** phải trả mã lỗi
+  `403` + JSON. Thực tế nó trả **trang HTML "Access denied"** với mã `200` (=thành công). Quyền vẫn
+  bị chặn (an toàn), nhưng phần mềm nào gọi API sẽ hiểu nhầm là "OK, thành công".
+- **Thêm:** trang báo lỗi quyền (`/auth/unauthorized`) còn để chữ mẫu **"React · Ant Design"** chưa thay.
+- **Cập nhật 2026-09-04 (monkey r2):** CAN_BO_XA / TRUC_XA vào URL không đủ quyền vẫn thấy branding
+  «React · Ant Design» trên `/auth/unauthorized` (bằng chứng `*-L01-lichtruc.png`).
+- **Cần ai:** Dev (backlog hygiene, không gấp). QA không theo dõi tiếp trừ khi Dev hỏi.
+
+### Q-DIGO-28 · Username `admin` — ô "Đơn vị / Organization" lúc login KHÔNG được tôn trọng
+- **Điền vào:** `README.md` §2 / `account.md` (cấm dùng `admin` cho lượt đa tenant) + gộp với Q-DIGO-04
+- **Phát sinh:** monkey 2026-09-04 lượt 1 — chọn «Hữu Lễ» vẫn có thể ra token `admin` của **Thất Khê**;
+  không chọn được Đơn vị → phiên rơi **Hữu Lễ** (dữ liệu thật). Account seed tên riêng: chọn sai xã →
+  reject sạch. Chi tiết + bảng bằng chứng: `results/digo/20260904-monkey/BATCH-REPORT.md` §F-01.
+- **Ảnh hưởng:** E-02 + D-03 mọi lượt dùng `admin`. Gate cứng: seed tên riêng + verify `token.tenantid`.
+- **Cần ai trả lời:** Dev / BA — `admin` có hỗ trợ login đa tenant không? Bug hay by design?
+- **QA tạm:** không dùng `admin` cho mọi lượt DiGo sau (đã ghi charter monkey).
