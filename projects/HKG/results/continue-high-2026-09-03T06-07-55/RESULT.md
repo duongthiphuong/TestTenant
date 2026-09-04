@@ -1,0 +1,49 @@
+# Continue High — 2026-09-03T06-07-55
+
+PASS 8 · FAIL 1 · BLOCKED 36
+
+- **HKG_SM_08** FAIL — Toast Bắt đầu phiên họp thất bại (L-02) — vẫn tái hiện
+- **HKG_SM_12** PASS — Không có nút Kết thúc khi chưa bắt đầu
+- **HKG_SM_06** PASS — ngày/Tuần/tháng/Năm/Chương trình nghị sự OK
+- **HKG_SM_04** PASS — thanh_vien thấy QA_QC2 trên trang chủ
+- **HKG_SM_40** PASS — Mở được Chi tiết/màn chờ phiên Công bố
+- **HKG_SM_41** PASS — Đã báo vắng / thấy trạng thái vắng
+- **HKG_SM_03** PASS — Đăng xuất OK
+- **HKG_SM_07** PASS — quan_ly không thấy QA_QC2 trên trang chủ
+- **HKG_SM_54** PASS — List:  QA_QC2 Sync daily 18:23 03/09/2026 22:23 03/10/2026 Phòng họp Ban Thường vụ (Phòng 101) Công bố  | hasTime=true
+- **HKG_SM_42** BLOCKED — Q-HKG-01 thiếu account ủy quyền
+- **HKG_SM_28** BLOCKED — Q-HKG-01 thiếu account ủy quyền
+- **HKG_SM_32** BLOCKED — Q-HKG-01 thiếu account ủy quyền
+- **HKG_SM_27** BLOCKED — D-04 phiếu trong phiên
+- **HKG_SM_30** BLOCKED — Mobile/APK
+- **HKG_SM_09** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_10** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_52** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_11** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_13** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_14** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_15** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_16** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_17** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_18** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_19** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_20** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_21** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_22** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_23** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_24** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_25** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_26** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_29** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_31** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_33** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_34** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_35** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_36** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_37** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_38** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_50** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_51** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_43** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_44** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)
+- **HKG_SM_45** BLOCKED — Phụ thuộc Đang diễn ra — SM_08 FAIL (L-02 / ADO #7982)

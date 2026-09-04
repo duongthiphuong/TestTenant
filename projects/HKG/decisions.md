@@ -142,5 +142,27 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Chốt:** 2026-08-21 · QA (Phuong)
 - **Kết luận:** các UC ghi «chưa ưu tiên» trong sheet `Tham gia phiên họp` của `Module Họp Không Giấy.xlsx` (**không** nằm sheet Danh mục) — **không test** trong phase hiện tại.
 - **Đã biết trong sheet** (ExcelJS): điểm danh theo tọa độ · Kết luận tạo công việc/VB đến/đi · Kết luận giao việc · Chat gửi biểu tượng cảm xúc (và mục tương tự nếu còn).
-- **Hệ quả:** không gen TC mới cho các UC này; không Fail vì thiếu; mở lại khi PO ưu tiên.
+- **Hệ quả (smoke phase):** không gen TC smoke cho các UC này; không Fail vì thiếu.
+- **Cập nhật full suite 2026-08-28:** **`D-19`** — nếu UI có control thì vẫn test (MOD-F14 probe).
+
+### D-19 · D-17 «chưa ưu tiên» — có UI thì phải test (2026-08-28)
+- **Chốt:** 2026-08-28 · QA (Phuong) — trả lời cổng blueprint #2
+- **Kết luận:** mục «chưa ưu tiên» trên **spec** ≠ «không test». **Nếu build có control trên UI → phải test**; không có → **Not test** (không Fail vì thiếu).
+- **Hệ quả:** thêm MOD-F14 probe (`HKG_REG_287`…`290`): tọa độ · kết luận CV/VB · giao việc · chat emoji.
+
+### D-20 · Sao chép phiên — không copy tiêu đề; trùng tiêu đề được phép
+- **Chốt:** 2026-09-03 · QA (Phuong)
+- **Nguồn UC:** `UseCaseUyQuyen` — «Sao chép tất cả trừ: **Tiêu đề** và **phiếu biểu quyết**»
+- **Kết luận:**
+  1. Form sau Sao chép: **tiêu đề trống** là đúng spec (không phải bug).
+  2. Thiếu tiêu đề → **không lưu** được.
+  3. **Trùng tiêu đề** với phiên nguồn (hoặc phiên khác) khi lưu bản sao — **cho phép**, không Fail.
+- **Hệ quả TC:** `HKG_SM_85` · `HKG_REG_010` — expected đã sửa khớp UC (bỏ giả định hậu tố «Copy»/«Bản sao»).
+
+### D-18 · Một file Excel smoke + full (2026-08-28)
+- **Chốt:** 2026-08-28 · QA (Phuong) — trả lời cổng blueprint full
+- **Kết luận:** **một file Excel duy nhất** — không tách `testcase_HKG_full_*.xlsx` riêng.
+- **Tên file xuất:** `testcase_HKG_shared_20260828.xlsx` (thay tên cũ `…smoke_shared…` khi đã gộp REG).
+- **Thứ tự sheet:** `HKG_SM_01…105` (smoke) → `HKG_REG_001…290` (full) · cùng worksheet «Test Cases».
+- **Script:** `gen_testcase_HKG_smoke_shared.js` nạp thêm `tc-data/full-*.js` theo wave; không duplicate ID.
 

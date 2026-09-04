@@ -8,8 +8,57 @@ const fs = require('fs');
 const ExcelJS = require(path.join(process.env.TEMP || '/tmp', 'hkg-exceljs', 'node_modules', 'exceljs'));
 
 const OUT_DIR = __dirname;
-const DATE = '20260820';
-const OUTPUT_PATH = path.join(OUT_DIR, `testcase_HKG_smoke_shared_${DATE}.xlsx`);
+const DATE = '20260828';
+const OUTPUT_PATH = path.join(OUT_DIR, `testcase_HKG_shared_${DATE}.xlsx`);
+const BO_SUNG = require('./tc-data/bo-sung-ui-gap.js');
+const BO_SUNG_SHELL = require('./tc-data/bo-sung-shell-ui.js');
+const BO_SUNG_MISSING = require('./tc-data/bo-sung-missing-jordan.js');
+const BO_SUNG_ADMIN = require('./tc-data/bo-sung-admin-smoke.js');
+const FULL_REG = require('./tc-data/full/index.js');
+const { PRE_ACC } = require('./tc-data/_chung.js');
+
+function validateTestCases(cases, { prefix = 'HKG_REG' } = {}) {
+  const regCases = cases.filter((c) => c.id.startsWith(prefix + '_'));
+  const nums = regCases.map((c) => {
+    const m = c.id.match(/^HKG_REG_(\d{3})(?:_(.+))?$/);
+    if (!m) throw new Error('ID format invalid: ' + c.id);
+    return { id: c.id, num: parseInt(m[1], 10), suffix: m[2] || '' };
+  });
+  nums.sort((a, b) => a.num - b.num || a.suffix.localeCompare(b.suffix));
+
+  const names = new Set();
+  let lastGroup = null;
+  const closedGroups = new Set();
+
+  for (const tc of cases) {
+    if (names.has(tc.caseName)) {
+      throw new Error('Duplicate caseName: ' + tc.caseName);
+    }
+    names.add(tc.caseName);
+  }
+
+  for (const tc of regCases.filter((c) => /^HKG_REG_\d{3}$/.test(c.id))) {
+    if (tc.group !== lastGroup) {
+      if (closedGroups.has(tc.group)) {
+        throw new Error('Group reopened: ' + tc.group + ' at ' + tc.id);
+      }
+      if (lastGroup) closedGroups.add(lastGroup);
+      lastGroup = tc.group;
+    }
+  }
+
+  const baseNums = nums.filter((n) => !n.suffix).map((n) => n.num);
+  for (let i = 1; i < baseNums.length; i++) {
+    if (baseNums[i] !== baseNums[i - 1] + 1) {
+      throw new Error(
+        'REG ids not continuous at ' +
+          baseNums[i - 1] +
+          ' -> ' +
+          baseNums[i]
+      );
+    }
+  }
+}
 
 const COLS = [
   { header: 'ID', key: 'id', width: 14 },
@@ -50,18 +99,13 @@ const G04c = 'UC-04 Diễn biến và phát biểu › [EG] Lý do từ chối';
 const G04d = 'UC-04 Diễn biến và phát biểu › [EP] Sự kiện biểu quyết trên feed';
 const G05 = 'UC-05 Tài liệu trong phiên (smoke) › [EP] Xem tài liệu';
 const G05b = 'UC-05 Tài liệu trong phiên (smoke) › [EG] Tab tài liệu mobile';
-const G06 = 'UC-06 Danh sách phiếu biểu quyết › [EP]/ST] List và trạng thái';
-const G07 = 'UC-07 Khởi chạy phiếu › [ST]/EG]/DT] Khởi chạy';
-const G08 = 'UC-08 Thực hiện biểu quyết › [EP]/DT] Vote';
-const G09 = 'UC-09 Kết thúc và công bố kết quả › [ST]/EP]/EG]';
-const G10 = 'UC-10 Xem kết quả › [EP]/DT]';
+const G06 = 'UC-06 Danh sách phiếu biểu quyết › [EP/ST] List và trạng thái';
+const G07 = 'UC-07 Khởi chạy phiếu › [ST/EG/DT] Khởi chạy';
+const G08 = 'UC-08 Thực hiện biểu quyết › [EP/DT] Vote';
+const G09 = 'UC-09 Kết thúc và công bố kết quả › [ST/EP/EG]';
+const G10 = 'UC-10 Xem kết quả › [EP/DT]';
 const G11 = 'UC-11 Trước họp — xác nhận / báo vắng › [EP]';
 const G12 = 'UC-12 Ủy quyền chặn biểu quyết › [DT]';
-
-const PRE_ACC =
-  '- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n' +
-  '- Môi trường https://qctech.ddns.net:44383/ (hoặc app mobile trỏ cùng hệ)\n' +
-  '- Thiếu tài khoản → ghi Blocked, không ghi Passed';
 
 const TEST_CASES = [
   tc(
@@ -618,7 +662,15 @@ const TEST_CASES = [
   ),
 ];
 
+const ALL_TEST_CASES = TEST_CASES.concat(BO_SUNG)
+  .concat(BO_SUNG_SHELL)
+  .concat(BO_SUNG_MISSING)
+  .concat(BO_SUNG_ADMIN)
+  .concat(FULL_REG);
+
 async function main() {
+  validateTestCases(ALL_TEST_CASES);
+
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet('Test Cases');
   ws.columns = COLS;
@@ -635,7 +687,7 @@ async function main() {
   let lastDataRow = 1;
   let currentGroup = null;
 
-  for (const rowTc of TEST_CASES) {
+  for (const rowTc of ALL_TEST_CASES) {
     if (rowTc.group !== currentGroup) {
       currentGroup = rowTc.group;
       const groupRow = ws.addRow([rowTc.group]);
@@ -683,14 +735,18 @@ async function main() {
   await wb.xlsx.writeFile(OUTPUT_PATH);
 
   const draft = {
-    feature: 'HKG_smoke_shared',
-    prefix: 'HKG_SM',
-    count: TEST_CASES.length,
-    cases: TEST_CASES,
+    feature: 'HKG_shared',
+    prefix: 'HKG_SM + HKG_REG',
+    count: ALL_TEST_CASES.length,
+    smoke: TEST_CASES.length + BO_SUNG.length + BO_SUNG_SHELL.length + BO_SUNG_MISSING.length + BO_SUNG_ADMIN.length,
+    fullReg: FULL_REG.length,
+    cases: ALL_TEST_CASES,
   };
-  fs.writeFileSync(path.join(OUT_DIR, `.draft_HKG_smoke_shared.json`), JSON.stringify(draft, null, 2), 'utf8');
+  fs.writeFileSync(path.join(OUT_DIR, `.draft_HKG_shared.json`), JSON.stringify(draft, null, 2), 'utf8');
 
-  console.log(`OK ${OUTPUT_PATH} (${TEST_CASES.length} TC)`);
+  console.log(
+    `OK ${OUTPUT_PATH} (${ALL_TEST_CASES.length} TC = ${TEST_CASES.length} smoke gốc + ${BO_SUNG.length} gap + ${BO_SUNG_SHELL.length} shell + ${BO_SUNG_MISSING.length} missing + ${BO_SUNG_ADMIN.length} admin + ${FULL_REG.length} full REG)`
+  );
 }
 
 main().catch((e) => {

@@ -14,7 +14,7 @@ targets:
   - https://hopkhonggiay.ddns.net
 
 source:
-  testcases: testcases/testcase_HKG_smoke_shared_20260820.xlsx
+  testcases: testcases/testcase_HKG_shared_20260828.xlsx
 
 accounts_file: account.md
 #   Đủ cho smoke chủ trì/thành viên/thư ký; ủy quyền vẫn BLOCKED.

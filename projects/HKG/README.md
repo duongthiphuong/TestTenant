@@ -366,12 +366,19 @@ Dự án có sẵn `Tài liệu hướng dẫn đánh giá Severity.docx` — đ
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
 ```
 
-**Bộ smoke dùng chung Web+Mobile (2026-08-20, cập nhật 2026-08-21):** `testcases/testcase_HKG_smoke_shared_20260820.xlsx`
-(58 TC: auth, lên lịch ngày/giờ Web, diễn biến, tài liệu, biểu quyết + số liệu, ghi chú + E2E) · blueprint/charter/questions cùng thư mục ·
-trạng thái chạy: `testcases/RUN-STATUS_20260820.md` (**Blocked** đến khi có Q-HKG-01).
+**Bộ TC dùng chung Web+App (cập nhật 2026-08-28 · `D-18` một file):** `testcases/testcase_HKG_shared_20260828.xlsx`
+— **408 TC** = `HKG_SM_01…105` smoke (58 gốc + 47 bổ sung: gap · shell · Missing Jordan · admin) +
+`HKG_REG_001…` full regression (303, sau Jordan review QA `tất cả`).
+Blueprint: `blueprint_HKG_full_20260828.md` (full + Phụ lục A/B = blueprint smoke gốc SM_01–105) ·
+charter: `charters_HKG_full_20260828.md` (8 ET-F + Phụ lục 4 ET smoke) ·
+review: `JORDAN-REVIEW_HKG_shared_20260828.md` ·
+trạng thái chạy: `RUN-STATUS_20260820.md` (SM_59…105 + REG **chưa chạy**).
 
 **Mốc APK Android 2026-08-25** (đủ tính năng / chạy được, chưa săn lỗi):  
 `testcases/CHECKLIST-APK-20260825.md` · phạm vi `D-07` · phase `D-06`.
+
+**Phân công 2 QA (Web + App):** `testcases/PHAN-CONG-2QA-20260828.md` — chia 13 nhóm MOD + APK
+checklist theo miền nghiệp vụ (QA-1 vòng đời phiên & chuẩn bị · QA-2 trong phiên & phiếu).
 
 Chưa có automation. 9 test report của khách (baseline web) nằm ở
 `docs/HKG_doc/14. Họp không giấy/1. Tài liệu dự án/Tài liệu Test/`.
