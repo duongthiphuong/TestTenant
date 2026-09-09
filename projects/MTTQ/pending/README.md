@@ -259,3 +259,12 @@ vọng cứng.
   BA trả lời xong thì đây là **wave gen tiếp theo**, không phải bổ sung lặt vặt
 
 > **Đã đóng 2026-08-26:** Q-MTTQ-63 (dân xem bản biên soạn — QA suy luận) · Q-MTTQ-64 (audit vĩnh viễn — QA suy luận) → `decisions.md` D-06.
+
+---
+
+## Tạm dừng — Dev chưa làm wave chỉnh sửa (2026-09-09)
+
+- **Dev báo:** tạm thời **chưa làm** các chức năng mới (Excel `docs/Yêu cầu chỉnh sửa Lắng nghe dân nói.xlsx` / Figma D-06 trên UAT).
+- **QA:** **để lại** — không gen TC bổ sung, không ép recheck Dev cho đến khi Dev báo đã có bản.
+- **Probe cùng ngày (web + app):** hầu hết mục Excel **chưa** hiện; vẫn luồng cũ (ẩn danh · CAPTCHA · không bắt login). App login nội bộ `admin` → «Login failed» (web cùng TK OK). Chi tiết: `results/20260909-feature-matrix/MATRIX.md` · `results/mobile/2026-09-09/UI-PROBE.md`.
+- **Q-MTTQ-82** vẫn mở (app vs D-06).
