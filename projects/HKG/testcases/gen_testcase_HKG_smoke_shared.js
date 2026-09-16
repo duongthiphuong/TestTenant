@@ -15,6 +15,8 @@ const BO_SUNG_SHELL = require('./tc-data/bo-sung-shell-ui.js');
 const BO_SUNG_MISSING = require('./tc-data/bo-sung-missing-jordan.js');
 const BO_SUNG_ADMIN = require('./tc-data/bo-sung-admin-smoke.js');
 const FULL_REG = require('./tc-data/full/index.js');
+const { buildEtCharterCases } = require('./tc-data/full/et-charters-excel.js');
+const ET_CHARTERS = buildEtCharterCases();
 const { PRE_ACC } = require('./tc-data/_chung.js');
 
 function validateTestCases(cases, { prefix = 'HKG_REG' } = {}) {
@@ -666,7 +668,8 @@ const ALL_TEST_CASES = TEST_CASES.concat(BO_SUNG)
   .concat(BO_SUNG_SHELL)
   .concat(BO_SUNG_MISSING)
   .concat(BO_SUNG_ADMIN)
-  .concat(FULL_REG);
+  .concat(FULL_REG)
+  .concat(ET_CHARTERS);
 
 async function main() {
   validateTestCases(ALL_TEST_CASES);
@@ -736,16 +739,17 @@ async function main() {
 
   const draft = {
     feature: 'HKG_shared',
-    prefix: 'HKG_SM + HKG_REG',
+    prefix: 'HKG_SM + HKG_REG + HKG_ET',
     count: ALL_TEST_CASES.length,
     smoke: TEST_CASES.length + BO_SUNG.length + BO_SUNG_SHELL.length + BO_SUNG_MISSING.length + BO_SUNG_ADMIN.length,
     fullReg: FULL_REG.length,
+    etCharters: ET_CHARTERS.length,
     cases: ALL_TEST_CASES,
   };
   fs.writeFileSync(path.join(OUT_DIR, `.draft_HKG_shared.json`), JSON.stringify(draft, null, 2), 'utf8');
 
   console.log(
-    `OK ${OUTPUT_PATH} (${ALL_TEST_CASES.length} TC = ${TEST_CASES.length} smoke gốc + ${BO_SUNG.length} gap + ${BO_SUNG_SHELL.length} shell + ${BO_SUNG_MISSING.length} missing + ${BO_SUNG_ADMIN.length} admin + ${FULL_REG.length} full REG)`
+    `OK ${OUTPUT_PATH} (${ALL_TEST_CASES.length} TC = ${TEST_CASES.length} smoke gốc + ${BO_SUNG.length} gap + ${BO_SUNG_SHELL.length} shell + ${BO_SUNG_MISSING.length} missing + ${BO_SUNG_ADMIN.length} admin + ${FULL_REG.length} full REG + ${ET_CHARTERS.length} ET charter)`
   );
 }
 

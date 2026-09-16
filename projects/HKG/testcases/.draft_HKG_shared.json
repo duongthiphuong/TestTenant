@@ -1,9 +1,10 @@
 {
   "feature": "HKG_shared",
-  "prefix": "HKG_SM + HKG_REG",
-  "count": 408,
+  "prefix": "HKG_SM + HKG_REG + HKG_ET",
+  "count": 427,
   "smoke": 105,
-  "fullReg": 303,
+  "fullReg": 314,
+  "etCharters": 8,
   "cases": [
     {
       "group": "UC-01 Đăng nhập / vào hệ › [EP] Đăng nhập",
@@ -764,11 +765,11 @@
     {
       "group": "UC-23 Shell & header (Web) › [EP] Grid phiên họp",
       "id": "HKG_SM_85",
-      "caseName": "[Web] Sao chép phiên từ grid Quản lý phiên họp — bản sao xuất hiện trên list",
+      "caseName": "[Web] Sao chép phiên từ grid — tiêu đề trống (UC) · nhập tiêu đề → Bản nháp trên list",
       "priority": "Medium",
-      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- `admin_A` · truy cập `/meetings`\n- Có ≥1 phiên để sao chép (fixture read-only `QA_Qc` hoặc phiên production mẫu)\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
-      "steps": "1. Mở `/meetings` · tìm phiên nguồn\n2. Nhấn **Sao chép** trên dòng grid\n3. Xác nhận popup nếu có\n4. Tìm bản sao trên list (tiêu đề thường có hậu tố «Copy»/«Bản sao» — ghi đúng UI)\n5. Mở modal sửa bản sao — xác nhận trạng thái **Bản nháp**",
-      "expectedResult": "4. Bản sao hiển thị trên list.\n5. Trạng thái **Bản nháp** (D-08).\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi (xoá bản sao QA-AUTOTEST/Copy vừa tạo)"
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- `admin_A` · truy cập `/meetings`\n- Có ≥1 phiên nguồn để sao chép (vd fixture `QA-AUTOTEST-REG-F01-life-20260828`)\n- UC Sao chép: **copy tất cả trừ Tiêu đề và phiếu biểu quyết** (`UseCaseUyQuyen` · D-20)\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Mở `/meetings` · tìm phiên nguồn\n2. Nhấn **Sao chép** trên dòng grid\n3. Quan sát form: **Tiêu đề trống** (không mang tiêu đề nguồn); các field khác đã copy\n4. Để trống tiêu đề → nhấn **Lưu** — ghi nhận hệ chặn\n5. Nhập tiêu đề (tiền tố `QA-AUTOTEST-…`; **được phép trùng** tiêu đề nguồn — D-20) → **Lưu**\n6. Tìm bản mới trên list → mở sửa → đọc badge trạng thái",
+      "expectedResult": "3. Tiêu đề **trống** — đúng UC (không phải bug).\n4. **Không** lưu được khi thiếu tiêu đề.\n5. Lưu thành công; bản mới hiện trên list (kể cả khi tiêu đề trùng nguồn).\n6. Trạng thái **Bản nháp** (D-08) — không mang trạng thái nguồn (Công bố/…).\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi (xoá bản sao QA-AUTOTEST vừa tạo; **không** xoá fixture nguồn)"
     },
     {
       "group": "UC-23 Shell & header (Web) › [EG] Trang lỗi",
@@ -1034,11 +1035,11 @@
     {
       "group": "MOD-F01 Cấu hình phiên họp › [ST] Vòng đời phiên",
       "id": "HKG_REG_010",
-      "caseName": "[Web] Sao chép phiên → bản mới ở Nháp",
+      "caseName": "[Web] Sao chép phiên → tiêu đề trống (UC) · nhập tiêu đề → Bản nháp",
       "priority": "Medium",
       "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
-      "steps": "1. Đăng nhập `chu_tri / quan_ly / thanh_vien`\n2. Mở phiên `QA-AUTOTEST-REG-PHIEN`\n3. Thực hiện chuyển trạng thái theo: Sao chép phiên → bản mới ở Nháp\n4. Quan sát badge/trạng thái trên list + chi tiết — ghi tên trạng thái đích cụ thể\n5. Chụp evidence",
-      "expectedResult": "3. Trạng thái sau chuyển khớp nghiệp vụ — **nêu tên trạng thái đích** đọc được trên UI (badge D-08 nếu phiên).\n4. List và chi tiết **cùng** trạng thái — lệch = Failed.\n5. Evidence có tên phiên + trạng thái.\n★ Sau case: xoá/thu hồi `QA-AUTOTEST-REG-PHIEN` (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Không xoá được → `CLEANUP_FAILED` + cảnh báo môi trường"
+      "steps": "1. Đăng nhập `admin_A` → `/meetings`\n2. Chọn phiên nguồn đã có (vd `QA-AUTOTEST-REG-F01-life-20260828`) → **Sao chép**\n3. Quan sát form: **Tiêu đề trống**; không mang phiếu biểu quyết (UC Sao chép · D-20)\n4. Để trống tiêu đề → **Lưu** — hệ chặn\n5. Nhập tiêu đề `QA-AUTOTEST-REG-copy-YYYYMMDD-HHmm` (được phép trùng tiêu đề nguồn) → **Lưu**\n6. Tìm bản mới trên list · đọc badge · mở chi tiết\n7. Chụp evidence",
+      "expectedResult": "3. Tiêu đề trống — đúng UC «Sao chép tất cả trừ: Tiêu đề và phiếu biểu quyết» (không Failed oan).\n4. Không lưu khi thiếu tiêu đề.\n5–6. Bản mới trên list, badge **Bản nháp** (D-08) — không mang trạng thái nguồn.\n7. Evidence có tiêu đề bản mới.\n★ Sau case: xoá bản sao `QA-AUTOTEST-REG-copy-*` — **không** xoá phiên nguồn"
     },
     {
       "group": "MOD-F01 Cấu hình phiên họp › [ST] Vòng đời phiên",
@@ -1378,7 +1379,7 @@
       "id": "HKG_REG_048",
       "caseName": "[Mobile] Tab Tài liệu Phiên họp / Cá nhân trên mobile",
       "priority": "Medium",
-      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- APK Android đã có (MuMu 2026-09-04 · `results/apk-mumu-2026-09-04/`) — **không** Blocked vì «chưa có APK»\n- Thiếu emulator/thiết bị → **Blocked** Environment\n- Delta smoke tài liệu mobile (`HKG_SM_21` nếu có)\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
       "steps": "1. Đăng nhập `chu_tri / quan_ly / thanh_vien`\n2. Mở tài liệu `QA-AUTOTEST-REG-F02-TL`\n3. Thực hiện chuyển trạng thái theo: Tab Tài liệu Phiên họp / Cá nhân trên mobile\n4. Quan sát badge/trạng thái trên list + chi tiết — ghi tên trạng thái đích cụ thể\n5. Chụp evidence",
       "expectedResult": "3. Trạng thái sau chuyển khớp nghiệp vụ — **nêu tên trạng thái đích** đọc được trên UI (badge D-08 nếu phiên).\n4. List và chi tiết **cùng** trạng thái — lệch = Failed.\n5. Evidence có tên tài liệu + trạng thái.\n★ Sau case: xoá/thu hồi `QA-AUTOTEST-REG-F02-TL` (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Không xoá được → `CLEANUP_FAILED` + cảnh báo môi trường"
     },
@@ -1628,10 +1629,10 @@
     {
       "group": "MOD-F03 Màn hình chờ › [EP] Thông tin & thao tác",
       "id": "HKG_REG_076",
-      "caseName": "[Mobile] Mobile màn chờ (D-07 ngoài APK — Not test nếu thiếu)",
+      "caseName": "[Mobile] Mobile màn chờ — thao tác trên APK (đã có build; D-07 không còn «thiếu APK»)",
       "priority": "Medium",
-      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
-      "steps": "1. Đăng nhập `admin_A / chu_tri`\n2. Điều hướng tới module Màn hình chờ — phiên `QA-AUTOTEST-REG-F03`\n3. Thực hiện: Mobile màn chờ (D-07 ngoài APK — Not test nếu thiếu)\n4. Xác minh kết quả trên UI (toast/modal/danh sách)\n5. Chụp evidence",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- APK đã cài — màn chờ / chi tiết phiên trên mobile **được test** (quan sát MuMu 2026-09-04: xác nhận tham dự, ủy quyền, báo vắng)\n- Không Fail chỉ vì D-07 từng ghi ngoài phạm vi checklist presence; case này đo thao tác màn chờ trên APK thật\n- Thiếu máy → Blocked Environment\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Đăng nhập `admin_A / chu_tri`\n2. Điều hướng tới module Màn hình chờ — phiên `QA-AUTOTEST-REG-F03`\n3. Thực hiện: Mobile màn chờ — thao tác trên APK (đã có build; D-07 không còn «thiếu APK»)\n4. Xác minh kết quả trên UI (toast/modal/danh sách)\n5. Chụp evidence",
       "expectedResult": "3. Thao tác hoàn tất; UI phản hồi thành công (toast/modal đóng) — ghi **đúng text thật** trên build.\n4. Phiên `QA-AUTOTEST-REG-F03` / dữ liệu case hiển thị đúng như bước thực hiện; không 404/5xx/AccessDenied.\n5. Evidence có tên đối tượng + trạng thái đọc được.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
     },
     {
@@ -2098,7 +2099,7 @@
       "id": "HKG_REG_128",
       "caseName": "[Mobile] Mobile wizard phát biểu (nếu khác web)",
       "priority": "Medium",
-      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- User vào phiên qua `/meetings` hoặc deep link thông báo nếu `/scheduler` bị chặn (Q-HKG-18)\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- User vào phiên qua `/meetings` hoặc deep link thông báo nếu `/scheduler` bị chặn (Q-HKG-18)\n- APK đã có (2026-09-04) — không Blocked «chưa có APK»\n- Cần phiên **Đang diễn ra** để wizard phát biểu; L-02 chặn bắt đầu phiên → Blocked theo L-02, không Failed wizard\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
       "steps": "1. Đăng nhập `admin_A / chu_tri`\n2. Điều hướng tới module Tham gia phiên — điều hành & phát biểu — phiên `QA-AUTOTEST-REG-F05`\n3. Thực hiện: Mobile wizard phát biểu (nếu khác web)\n4. Xác minh kết quả trên UI (toast/modal/danh sách)\n5. Chụp evidence",
       "expectedResult": "3. Thao tác hoàn tất; UI phản hồi thành công (toast/modal đóng) — ghi **đúng text thật** trên build.\n4. Phiên `QA-AUTOTEST-REG-F05` / dữ liệu case hiển thị đúng như bước thực hiện; không 404/5xx/AccessDenied.\n5. Evidence có tên đối tượng + trạng thái đọc được.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
     },
@@ -2566,7 +2567,7 @@
       "id": "HKG_REG_180",
       "caseName": "[Mobile] Phiếu nhiều câu — mobile wizard",
       "priority": "High",
-      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- APK đã có (2026-09-04) — không Blocked «chưa có APK»\n- Phiếu nhiều câu trên mobile wizard; thiếu phiếu fixture → Blocked Data\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
       "steps": "1. Đăng nhập `admin_A / chu_tri`\n2. Điều hướng tới module Phiếu biểu quyết — admin & vòng đời — phiếu `QA-AUTOTEST-REG-F07`\n3. Thực hiện: Phiếu nhiều câu — mobile wizard\n4. Xác minh kết quả trên UI (toast/modal/danh sách)\n5. Chụp evidence",
       "expectedResult": "3. Thao tác hoàn tất; UI phản hồi thành công (toast/modal đóng) — ghi **đúng text thật** trên build.\n4. Phiếu `QA-AUTOTEST-REG-F07` / dữ liệu case hiển thị đúng như bước thực hiện; không 404/5xx/AccessDenied.\n5. Evidence có tên đối tượng + trạng thái đọc được.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
     },
@@ -3676,6 +3677,177 @@
       "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
       "steps": "1. Sức chứa = `0`\n2. Lưu\n3. Evidence",
       "expectedResult": "2. Không lưu 0. Lưu 0 = **Failed**."
+    },
+    {
+      "group": "MOD-F05 Tham gia phiên — điều hành & phát biểu › [EP] Kết luận phiên (cơ bản)",
+      "id": "HKG_REG_291_1",
+      "caseName": "[Web] Chủ trì / thư ký ghi kết luận dạng văn bản trên phiên Đang diễn ra",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- User vào phiên qua `/meetings` hoặc deep link thông báo nếu `/scheduler` bị chặn (Q-HKG-18)\n- Cần alias vai trò Q-HKG-01: chu_tri hoặc thu_ky — thiếu → **Blocked**\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Chuẩn bị phiên `QA-AUTOTEST-REG-F05-ketluan` ở trạng thái **Đang diễn ra** (badge D-08)\n2. Đăng nhập `chu_tri` (hoặc `thu_ky`) → vào phiên\n3. Mở khu vực / tab **Kết luận** (không phải tạo công văn/văn bản đến-đi — D-17)\n4. Nhập nội dung kết luận = `QA-AUTOTEST kết luận phiên 20260907` → **Lưu**\n5. Reload trang phiên → mở lại Kết luận\n6. Đăng nhập `thanh_vien` (được mời) → vào phiên → mở Kết luận (chỉ xem nếu UI cho)\n7. Chụp evidence",
+      "expectedResult": "3. Có control ghi kết luận text trên build — **không** bắt buộc màn tạo CV/VB.\n   Không thấy control kết luận text → **Blocked** + ảnh (chưa build / khác label), không Failed.\n4. Lưu thành công; toast/text thật ghi vào evidence.\n5. Nội dung `QA-AUTOTEST kết luận phiên 20260907` còn đúng sau reload.\n6. `thanh_vien` thấy được nội dung đã lưu **hoặc** UI chỉ cho chủ trì/thư ký xem — ghi đúng nhánh; lộ sửa cho thành viên thường = Failed.\n★ Sau case: xoá/gỡ nội dung kết luận QA-AUTOTEST hoặc xoá phiên nếu được — D-01/D-02"
+    },
+    {
+      "group": "MOD-F05 Tham gia phiên — điều hành & phát biểu › [EG] Kết luận phiên (cơ bản)",
+      "id": "HKG_REG_291_2",
+      "caseName": "[Web] ✗ Thành viên thường không sửa được kết luận phiên",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- User vào phiên qua `/meetings` hoặc deep link thông báo nếu `/scheduler` bị chặn (Q-HKG-18)\n- Phụ thuộc: `HKG_REG_291_1` — đã có kết luận text trên phiên\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Phiên `QA-AUTOTEST-REG-F05-ketluan` đang diễn ra, đã có kết luận từ `HKG_REG_291_1`\n2. Đăng nhập `thanh_vien` → vào phiên → mở Kết luận\n3. Thử sửa / xoá / ghi đè nội dung kết luận\n4. Chụp evidence",
+      "expectedResult": "3. Không có nút sửa/xoá **hoặc** thao tác bị chặn + thông báo.\n   Sửa được như chủ trì = **Failed**.\n4. Evidence có alias `thanh_vien` + UI kết luận."
+    },
+    {
+      "group": "MOD-F09 Sơ đồ chỗ ngồi › [ST/EP] Cấu hình sơ đồ trên phiên",
+      "id": "HKG_REG_220_1",
+      "caseName": "[Web] Chọn sơ đồ phòng họp → Xác nhận — sơ đồ được gắn và persist sau reload",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Fixture: phòng họp đã có **ít nhất 1 sơ đồ** upload sẵn (probe 2026-09-03: chưa chọn sơ đồ thì «Chọn tất cả» disabled — đúng tiên quyết)\n- Phiên `QA-AUTOTEST-REG-F09-sodo` trạng thái cho phép cấu hình chỗ ngồi (Nháp hoặc Công bố — ghi trạng thái thật)\n- Tham chiếu probe: `results/recheck-sodo-import-*` · `probe-sodo-confirm-*`\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Đăng nhập `admin_A` → mở phiên `QA-AUTOTEST-REG-F09-sodo` → **Sắp xếp chỗ ngồi** / sơ đồ nhóm\n2. Đọc trạng thái: nếu hiện «Chưa có sơ đồ nào được chọn» → ghi nhận; kiểm nút **Chọn tất cả** (expect disabled)\n3. Nhấn **Chọn sơ đồ phòng họp** → tick một sơ đồ có preview/tên rõ → **Xác nhận**\n4. Đọc lại màn chỗ ngồi (không còn «Chưa có sơ đồ…» nếu gắn thành công)\n5. F5 reload → mở lại Sắp xếp chỗ ngồi\n6. Chụp evidence trước/sau Xác nhận + sau reload",
+      "expectedResult": "2. Chưa chọn sơ đồ → «Chọn tất cả» / «Bỏ chọn tất cả» **disabled** (không Failed — tiên quyết dữ liệu).\n3–4. Sau Xác nhận: sơ đồ **được gắn** (tên/preview hiện; hết câu «Chưa có sơ đồ nào được chọn»).\n   Vẫn «Chưa có sơ đồ…» sau Xác nhận = **Failed** (tái hiện probe 2026-09-03).\n5. Sau reload vẫn còn sơ đồ đã chọn — mất = Failed.\n6. Evidence đủ 3 mốc.\n★ Không xoá sơ đồ phòng dùng chung trừ khi tạo QA-AUTOTEST riêng trong case"
+    },
+    {
+      "group": "MOD-F09 Sơ đồ chỗ ngồi › [EP] Cấu hình sơ đồ trên phiên",
+      "id": "HKG_REG_220_2",
+      "caseName": "[Web] Sau khi gắn sơ đồ — Chọn tất cả enable và gán ghế cho thành phần",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Phụ thuộc: `HKG_REG_220_1` — phiên đã gắn sơ đồ persist\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Mở phiên đã PASS `HKG_REG_220_1` (có sơ đồ gắn)\n2. Kiểm **Chọn tất cả** / **Bỏ chọn tất cả** — không còn disabled vì thiếu sơ đồ\n3. Gán ít nhất 1 ghế cho 1 thành phần (kéo/thả hoặc chọn theo UI)\n4. **Lưu** (nếu có) → mở màn chờ / chi tiết chỗ ngồi với `thanh_vien`\n5. Chụp evidence",
+      "expectedResult": "2. Nút chọn hàng loạt **enable** (hoặc không cần nếu UI không có — ghi Not test phần nút).\n3–4. Ghế gắn đúng người; thành viên thấy vị trí của mình trên màn chờ/phiên nếu UI có.\n5. Evidence.\n★ Gỡ gán ghế QA-AUTOTEST sau case nếu UI cho"
+    },
+    {
+      "group": "MOD-F01 Cấu hình phiên họp › [ST] Vòng đời phiên",
+      "id": "HKG_REG_009_1",
+      "caseName": "[Web] Công bố → sửa cấu hình → phải Chờ duyệt → duyệt lại → Công bố",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Delta `HKG_REG_009` / `HKG_SM_87`: đo **chuỗi đầy đủ** quay lại Công bố sau sửa, không chỉ «phải duyệt lại»\n- Cần `quan_ly` có quyền QL lịch đơn vị (Q-HKG-17)\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Chuẩn bị phiên `QA-AUTOTEST-REG-F01-repub` badge **Công bố**\n2. Đăng nhập người được phép sửa → đổi một field cấu hình (vd giờ kết thúc +5 phút hoặc mô tả `QA-AUTOTEST-sua-sau-congbo`) → **Lưu**\n3. Đọc badge trên list + chi tiết\n4. Đăng nhập `quan_ly` → **Duyệt** lại phiên\n5. Đọc badge list + chi tiết\n6. Chụp evidence từng mốc",
+      "expectedResult": "3. Sau sửa: badge = **Chờ duyệt** (hoặc trạng thái «cần duyệt lại» đúng UI) trên **cả** list và chi tiết — lệch = Failed.\n   Vẫn **Công bố** sau sửa material = Failed (trừ field spec nói không cần duyệt — ghi Blocked + Q-HKG-23 nếu chỉ đổi giờ và chưa chốt).\n5. Sau duyệt: badge = **Công bố** (D-08) lại.\n6. Evidence 3 mốc.\n★ Xoá phiên QA-AUTOTEST nếu được — D-01"
+    },
+    {
+      "group": "MOD-F07 Phiếu biểu quyết — admin & vòng đời › [ST] Phiếu — tạo → chạy → kết thúc",
+      "id": "HKG_REG_171_1",
+      "caseName": "[Web] Phiếu Đang biểu quyết → dừng/kết thúc → khởi chạy lại (lòng vòng)",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Tạo phiếu `QA-AUTOTEST-REG-F07-phieu-loop` từ mẫu → **Khởi chạy** → trạng thái **Đang biểu quyết** (D-10)\n2. **Kết thúc** / dừng phiếu (không công bố nếu UI tách bước)\n3. Đọc trạng thái phiếu\n4. Thử **Khởi chạy** lại cùng phiếu (hoặc tạo lần chạy mới nếu UI bắt buộc — ghi nhánh)\n5. Đọc trạng thái sau bước 4\n6. Chụp evidence",
+      "expectedResult": "3. Trạng thái = **Kết thúc** / **Đã kết thúc** (D-10) — ghi đúng chữ UI.\n4–5. Chạy lại được → trạng thái **Đang biểu quyết** lại; **hoặc** UI chặn có thông báo rõ (ghi nhánh).\n   Lỗi 5xx / phiếu kẹt trạng thái lẫn = Failed.\n6. Evidence.\n★ Xoá phiếu QA-AUTOTEST — D-01"
+    },
+    {
+      "group": "MOD-F03 Màn hình chờ › [ST/EP] Ủy quyền từ màn chờ",
+      "id": "HKG_REG_086_1",
+      "caseName": "[Web] Ủy quyền gửi → hủy → gửi lại cho người khác",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Delta `HKG_SM_90` / `HKG_REG_086`: thêm nhánh **gửi lại cho người khác** sau khi đã hủy\n- Cần alias vai trò Q-HKG-01: thanh_vien A + người nhận B + người nhận C (cùng được mời hoặc C chưa mời theo UI) — thiếu → **Blocked**\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. `thanh_vien` A trên phiên Công bố `QA-AUTOTEST-REG-F03-uy-loop` → ủy quyền cho B → gửi\n2. A **Hủy** ủy quyền đang chờ / đã gửi (trước khi B đồng ý nếu UI cho)\n3. Xác nhận B không còn yêu cầu / mất phiên ủy quyền trên lịch B\n4. A ủy quyền lại cho **C** (khác B) → gửi\n5. Kiểm lịch/thông báo của C có yêu cầu mới\n6. Chụp evidence A/B/C",
+      "expectedResult": "2–3. Hủy thành công; B không còn ủy quyền pending.\n4–5. C nhận yêu cầu mới; không còn sót yêu cầu tới B.\n   Không gửi lại được sau hủy mà không lý do = Failed.\n6. Evidence.\n★ Hủy hết ủy quyền QA-AUTOTEST — D-01"
+    },
+    {
+      "group": "MOD-F01 Cấu hình phiên họp › [EG] Lên lịch / thời gian",
+      "id": "HKG_REG_293_1",
+      "caseName": "[Web] ✗ Tạo phiên mới với tiêu đề trùng phiên đang có trên hệ",
+      "priority": "Medium",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Đã có phiên nguồn tiêu đề cố định `QA-AUTOTEST-REG-F01-trung-tieu-de` (tạo trước hoặc dùng fixture batch)\n- Sao chép (`HKG_REG_010` / D-20) **cho phép** trùng tiêu đề nguồn — case này đo **Tạo mới**, không phải Sao chép\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Đăng nhập `admin_A` → **Thêm phiên họp** (không phải Sao chép)\n2. Nhập tiêu đề **trùng nguyên văn** phiên đã có: `QA-AUTOTEST-REG-F01-trung-tieu-de`\n3. Điền đủ field bắt buộc khác → **Lưu** / **Gửi duyệt**\n4. Quan sát: chặn hay cho lưu\n5. Chụp evidence + ghi nhánh",
+      "expectedResult": "4. Ghi nhận nhánh thật trên build:\n   (a) Chặn + thông báo trùng → Pass nhánh chặn.\n   (b) Cho lưu hai phiên cùng tiêu đề → **không Failed oan** nếu spec chưa cấm — ghi quan sát + đề xuất hỏi BA (không tự bịa luật).\n   (c) Lỗi 5xx / dữ liệu hỏng = Failed.\n5. Evidence.\n★ Xoá bản tạo thêm nếu có — giữ tối đa một fixture nguồn có chủ đích"
+    },
+    {
+      "group": "MOD-F02 Vòng đời tài liệu phiên họp › [EG] Biên & lỗi upload",
+      "id": "HKG_REG_063_1",
+      "caseName": "[Web] ✗ Tiêu đề / tên hiển thị tài liệu trùng trong cùng chủ đề trên một phiên",
+      "priority": "Medium",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- User vào phiên qua `/meetings` hoặc deep link thông báo nếu `/scheduler` bị chặn (Q-HKG-18)\n- Delta `HKG_REG_063` (tên **file** trùng): case này đo trùng **tiêu đề hiển thị / metadata** cùng chủ đề duyệt\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Phiên `QA-AUTOTEST-REG-F02-tl-trung` — thêm tài liệu 1 với tiêu đề hiển thị `QA-AUTOTEST-TL-TRUNG` + chủ đề X\n2. Thêm tài liệu 2 cùng tiêu đề `QA-AUTOTEST-TL-TRUNG` + **cùng chủ đề X** (file khác hash nếu cần)\n3. Lưu / gửi duyệt\n4. Ghi nhận UI\n5. Chụp evidence",
+      "expectedResult": "3–4. Ghi nhánh: chặn trùng · cho phép · hoặc đổi tên tự động — không tự Failed nếu spec chưa cấm.\n   5xx / mất tài liệu 1 = Failed.\n5. Evidence.\n★ Thu hồi/xoá TL QA-AUTOTEST — D-01"
+    },
+    {
+      "group": "MOD-F05 Tham gia phiên — điều hành & phát biểu › [EG/CL] Biên tham dự",
+      "id": "HKG_REG_135_1",
+      "caseName": "[Mobile] Tham gia phiên họp trên APK khi badge phiên = Công bố (chưa Đang diễn ra)",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- APK đã cài (MuMu / thiết bị) — package `com.qc.vpso.ecabinet` hoặc bản QA cấp\n- Phiên badge **Công bố** (D-08), chưa **Đang diễn ra**\n- Tham chiếu: `results/apk-mumu-2026-09-04/RESULT.md` — nút Tham gia không vào room\n- L-02 / ADO #7982 nếu web cũng không bắt đầu được → ghi liên hệ, không đổ hết cho mobile\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Đăng nhập APK alias được mời → Trang chủ thấy phiên badge **Công bố**\n2. Mở chi tiết phiên → nhấn **Tham gia phiên họp**\n3. Quan sát: vào được phòng họp / màn trong phiên hay ở lại chi tiết / lỗi\n4. Đối chiếu counter home «Đang diễn ra» với badge card (nếu lệch — ghi)\n5. Chụp evidence (XML/ảnh)",
+      "expectedResult": "3. Ghi nhánh thật:\n   (a) Vào được màn chờ/trong phiên phù hợp trạng thái Công bố → Pass.\n   (b) Không vào được + thông báo rõ «chưa bắt đầu» → Pass nhánh chặn.\n   (c) Nút không phản hồi / crash / trắng = Failed.\n4. Counter «Đang diễn ra: N» trong khi mọi card vẫn Công bố = lệch hiển thị — ghi Failed UI **hoặc** Blocked nếu cùng gốc L-02 chưa phân loại.\n5. Evidence."
+    },
+    {
+      "group": "MOD-F01 Cấu hình phiên họp › [CL] Trạng thái badge",
+      "id": "HKG_REG_014_1",
+      "caseName": "[Mobile] Counter «Đang diễn ra» trên home khớp badge phiên trên card",
+      "priority": "Medium",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Mobile\n- APK đã login\n- Tham chiếu lệch quan sát 2026-09-04: counter Đang diễn ra: 1 trong khi card QA_QC2 = Công bố\n- Chưa build / chưa deploy tính năng → ghi Blocked + ảnh, không ghi Passed",
+      "steps": "1. Mở Trang chủ APK\n2. Đọc số **Đang diễn ra** (hoặc tương đương) trên header/counter\n3. Đếm số card phiên có badge **Đang diễn ra** (D-08) trên list hiện tại\n4. Mở 1 card badge **Công bố** — xác nhận không bị đếm nhầm vào Đang diễn ra\n5. Chụp evidence",
+      "expectedResult": "2–3. Số counter = số card badge **Đang diễn ra** (cùng bộ lọc đang chọn).\n   Lệch = Failed.\n4. Card Công bố không làm tăng counter Đang diễn ra.\n5. Evidence."
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F01",
+      "id": "HKG_ET_F01",
+      "caseName": "[Both] Session exploratory HKG_ET_F01 — Phiên 3 nội dung + toggle công bố + 2 phiếu",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Both\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F01**\n- Thời lượng phiên: **60 phút**\n- Dữ liệu: Phiên `QA-AUTOTEST-ET-F01-*` · 2 phiếu `QA-AUTOTEST-phieu-ET1/ET2` · TL tiền tố QA-AUTOTEST\n- Phạm vi: Web + Mobile · Chủ trì/Thư ký + ≥2 người dự · MOD-F01 + MOD-F07\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F01\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: Điều hành ≥3 nội dung; bật/tắt toggle công bố × TL; gắn và khởi chạy 2 phiếu (D-04 Blocked nếu chưa tích hợp trong phiên)\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F02",
+      "id": "HKG_ET_F02",
+      "caseName": "[Web] Session exploratory HKG_ET_F02 — Ma trận 4 vai × 3 trạng thái tài liệu",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Web\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F02**\n- Thời lượng phiên: **45 phút**\n- Dữ liệu: Phiên `QA-AUTOTEST-ET-F02-TL` · file TL QA-AUTOTEST · ≥4 alias (dự, đại diện ĐV, duyệt viên, chủ trì)\n- Phạm vi: Web · MOD-F02 DT · không upload hàng loạt\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F02\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: Cùng một phiên: quyền xem TL theo README §4.2 với ≥3 trạng thái TL (đã duyệt / chờ / từ chối)\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F03",
+      "id": "HKG_ET_F03",
+      "caseName": "[Web] Session exploratory HKG_ET_F03 — Màn chờ → ủy quyền → đồng ý → vào phiên vote",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Web\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F03**\n- Thời lượng phiên: **40 phút**\n- Dữ liệu: Phiên Công bố · phiếu đang BQ hoặc khởi chạy trong session · alias A, B, C\n- Phạm vi: Web · MOD-F03 + MOD-F07\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F03\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: A ủy quyền B → B đồng ý → vào phiên vote; A không vote nếu đã ủy quyền\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F04",
+      "id": "HKG_ET_F04",
+      "caseName": "[Web] Session exploratory HKG_ET_F04 — Combo ủy quyền 5+6+7 trên 1 phiên",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Web\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F04**\n- Thời lượng phiên: **50 phút**\n- Dữ liệu: Phiên `QA-AUTOTEST-ET-F04-UY` · ≥2 đơn vị + QL lịch · tham chiếu SM_89\n- Phạm vi: Web · MOD-F04 · cần Q-HKG-01 đủ đơn vị\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F04\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: Combo 5 (QL ĐV), 6 (hai đơn vị), 7 (đa nguồn — đồng ý một hủy còn lại)\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F05",
+      "id": "HKG_ET_F05",
+      "caseName": "[Both] Session exploratory HKG_ET_F05 — Chủ trì duyệt phát biểu liên tục + 2 phiếu",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Both\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F05**\n- Thời lượng phiên: **45 phút**\n- Dữ liệu: Phiên đang diễn ra · ≥3 user đăng ký PB · 2 phiếu QA-AUTOTEST\n- Phạm vi: Web + Mobile feed · MOD-F05 + phiếu\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F05\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: Duyệt/từ chối PB liên tiếp; song song 2 phiếu không lẫn trạng thái\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F06",
+      "id": "HKG_ET_F06",
+      "caseName": "[Web] Session exploratory HKG_ET_F06 — Tab Quản trị sửa TP+TL+phiếu trong phiên live",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Web\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F06**\n- Thời lượng phiên: **40 phút**\n- Dữ liệu: Phiên live · TP/TL/phiếu tiền tố QA-AUTOTEST\n- Phạm vi: Web · MOD-F06 · D-04 cho khởi chạy phiếu từ tab\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F06\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: Trong phiên Đang diễn ra: thêm/xóa TP, thêm TL, gắn/khởi chạy phiếu từ tab Quản trị\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F07",
+      "id": "HKG_ET_F07",
+      "caseName": "[Web] Session exploratory HKG_ET_F07 — Admin tạo mẫu→phiếu→gắn phiên→vote→công bố",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Web\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F07**\n- Thời lượng phiên: **50 phút**\n- Dữ liệu: Mẫu + phiếu + phiên QA-AUTOTEST · ≥2 voter\n- Phạm vi: Web admin + vote Web/Mobile · MOD-F07\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F07\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: E2E mẫu→phiếu→gắn→khởi chạy→vote→kết thúc→công bố (D-10/D-12)\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
+    },
+    {
+      "group": "ET Charter Full › [ET] HKG_ET_F08",
+      "id": "HKG_ET_F08",
+      "caseName": "[Web] Session exploratory HKG_ET_F08 — Tạo loại+phòng → gán phiên QA-AUTOTEST",
+      "priority": "High",
+      "prerequisites": "- Có tài khoản test theo Q-HKG-01 (alias trong account.md gitignore — QA tự tạo; không ghi mật khẩu vào kết quả)\n- Môi trường https://hopkhonggiay.ddns.net/ (hoặc app mobile trỏ cùng hệ)\n- Thiếu tài khoản → ghi Blocked, không ghi Passed\n- Nền tảng: Web\n- Nền tảng: Web\n- Đọc charter đầy đủ: `testcases/charters_HKG_full_20260828.md` mục **ET_F08**\n- Thời lượng phiên: **35 phút**\n- Dữ liệu: Loại `QA-AUTOTEST-loai-*` · phòng `QA-AUTOTEST-phong-*` · phiên `QA-AUTOTEST-ET-F08`\n- Phạm vi: Web admin · MOD-F08\n- Thiếu account/vai trò chặn session → **Blocked**, không Passed\n- D-04: phiếu trong phiên chưa tích hợp → nhánh đó **Blocked**, session vẫn ghi phần còn lại",
+      "steps": "1. Mở file charter `charters_HKG_full_20260828.md` — section ET_F08\n2. Ghi URL môi trường · alias dùng · thời điểm bắt đầu vào session sheet\n3. Thực hiện thăm dò theo mục tiêu: Tạo loại + phòng mới → tạo phiên nháp gán loại/phòng → gửi duyệt hoặc dừng nháp\n4. Mỗi phát hiện: ghi bước tái hiện · ảnh/URL · phân loại sơ bộ (Potential Failure — chưa log bug)\n5. Kết thúc đúng thời lượng hoặc khi hết phạm vi charter\n6. Cleanup toàn bộ đối tượng QA-AUTOTEST tạo trong session (tick đã xoá + Lọc)\n7. Điền session sheet (Tester · Findings · Cleanup xác nhận)",
+      "expectedResult": "3–4. Có ghi chép session đủ URL/ảnh; phát hiện gắn được bằng chứng (E-03).\n5. Không Passed khi chưa chạy session.\n6. Cleanup verified — còn sót QA-AUTOTEST = CLEANUP_FAILED.\n7. Cột Dev/Stg: Passed (session đủ) / Failed (có lỗi sản phẩm đã xác nhận sau cổng QA) / Blocked / Not test.\n★ Sau case: xoá/thu hồi mọi bản ghi QA-AUTOTEST vừa tạo (tick «hiển thị đã xoá» + Lọc nếu UI có) — D-01/D-02\n- Nếu trạng thái phiên không cho xoá (Đã công bố, Đang diễn ra, Đã hủy…) → ghi BLOCKED cleanup + cảnh báo môi trường; không nuốt lỗi"
     }
   ]
 }

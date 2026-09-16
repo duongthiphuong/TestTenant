@@ -5,8 +5,27 @@ Ngày ghi: 2026-08-20 · cập nhật TC: 2026-08-28 · **lượt chạy: 2026-0
 ## Bộ TC hiện tại
 
 - **105 TC** (`HKG_SM_01`…`105`) = 58 gốc + 47 bổ sung (gap · shell · missing · admin)
-- Excel: `testcase_HKG_shared_20260828.xlsx` (gộp SM + REG · `D-18`)
+- Excel: `testcase_HKG_shared_20260828.xlsx` (gộp SM + REG + ET · `D-18`)
 - Blueprint: `blueprint_HKG_full_20260828.md` — Phụ lục A (SM_01–58) · Phụ lục B (SM_59–105)
+- **2026-09-07 · gap ưu tiên:** +11 REG (`291_1/2` kết luận · `220_1/2` sơ đồ · `009_1`/`171_1`/`086_1` ST ngược · `293_1`/`063_1` trùng · `135_1`/`014_1` APK) + **8** dòng `HKG_ET_F01…F08` · tổng **427 TC** · nguồn `tc-data/full/reg-priority-gaps.js` · `et-charters-excel.js`
+
+### Chạy gap ưu tiên — 2026-09-07
+
+Script: `run-priority-gaps.js` · Evidence: `results/priority-gaps-2026-09-07T03-52-06/`  
+Target: `https://hopkhonggiay.ddns.net` · **PASS 3 · FAIL 1 · BLOCKED 17**
+
+| ID | Kết quả | Ghi chú |
+|---|---|---|
+| ENV_GATE | PASS | Login → `/meetings` |
+| `HKG_REG_293_1` | PASS | Quan sát trùng tiêu đề (copy) — có chuỗi «trùng» |
+| `HKG_REG_220_1` | **FAIL** | Sau Xác nhận vẫn «Chưa có sơ đồ…» — tái hiện probe 03/9 · Potential Failure |
+| `HKG_REG_220_2` | BLOCKED | Phụ thuộc 220_1 |
+| `HKG_REG_009_1` | BLOCKED | Không đẩy được Chờ duyệt → Công bố (`quan_ly`/nút Duyệt) |
+| `HKG_REG_291_1/2` | BLOCKED | L-02 |
+| `HKG_REG_135_1` · `014_1` | BLOCKED | Mobile/APK — batch Web |
+| `HKG_ET_F01…F08` | BLOCKED | `lanes.et: false` — cần session tay |
+| `HKG_REG_171_1` · `063_1` · `086_1` | BLOCKED | Thiếu phiếu Đang BQ / upload TL / ủy quyền 3 user |
+| CLEANUP | PASS | Prefix `QA-AUTOTEST-GAP-*` |
 
 ## Recheck F01 fixture user — 2026-09-03
 

@@ -3,6 +3,9 @@
 Ngày: 2026-08-28 · Gắn blueprint `blueprint_HKG_full_20260828.md`  
 8 charter ET-F01…F08 (ET-F09/F10 là mục tiêu con trong wave tương ứng).
 
+> **Excel (2026-09-07):** mỗi charter có 1 dòng chạy trong `testcase_HKG_shared_20260828.xlsx`  
+> ID `HKG_ET_F01`…`HKG_ET_F08` — ghi Passed/Failed/Blocked sau session; chi tiết vẫn theo file này.
+
 ---
 
 ## ET-F01 · Phiên 3 nội dung + toggle công bố + 2 phiếu

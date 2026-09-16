@@ -350,4 +350,29 @@ module.exports = {
       '2. Hiển thị trang 404 rõ ràng; không 5xx trắng.\n' +
       '3. Chuyển về trang chủ/dashboard thành công.',
   },
+
+  /** #12 — APK đã có MuMu 2026-09-04; không Blocked «chưa có APK» */
+  48: {
+    extraPre:
+      '- APK Android đã có (MuMu 2026-09-04 · `results/apk-mumu-2026-09-04/`) — **không** Blocked vì «chưa có APK»\n' +
+      '- Thiếu emulator/thiết bị → **Blocked** Environment\n' +
+      '- Delta smoke tài liệu mobile (`HKG_SM_21` nếu có)',
+  },
+  76: {
+    name: 'Mobile màn chờ — thao tác trên APK (đã có build; D-07 không còn «thiếu APK»)',
+    extraPre:
+      '- APK đã cài — màn chờ / chi tiết phiên trên mobile **được test** (quan sát MuMu 2026-09-04: xác nhận tham dự, ủy quyền, báo vắng)\n' +
+      '- Không Fail chỉ vì D-07 từng ghi ngoài phạm vi checklist presence; case này đo thao tác màn chờ trên APK thật\n' +
+      '- Thiếu máy → Blocked Environment',
+  },
+  128: {
+    extraPre:
+      '- APK đã có (2026-09-04) — không Blocked «chưa có APK»\n' +
+      '- Cần phiên **Đang diễn ra** để wizard phát biểu; L-02 chặn bắt đầu phiên → Blocked theo L-02, không Failed wizard',
+  },
+  180: {
+    extraPre:
+      '- APK đã có (2026-09-04) — không Blocked «chưa có APK»\n' +
+      '- Phiếu nhiều câu trên mobile wizard; thiếu phiếu fixture → Blocked Data',
+  },
 };
