@@ -139,10 +139,12 @@ thành có kỳ vọng cứng.
   Xem `testcases/lang-nghe/UI-PROBE_20260903.md` + **Q-MTTQ-82**.
 
 ### Q-MTTQ-75 · Tiêu chí nhãn báo cáo tiến độ: đạt tiến độ với chậm tiến độ tính theo gì
-- **Điền vào:** `LUONG-HE-THONG.md` §3.5
+- **Điền vào:** `LUONG-HE-THONG.md` §3.5 · `decisions.md` D-RFT-91
 - **Vấn đề:** ghi chú 316-992 có 4 nhãn nhưng không nói nhãn dựa vào SLA hay dựa vào bước
-- **Ảnh hưởng:** `LN_82`
-- **Cần ai trả lời:** BA
+- **BA trả lời một phần (2026-09-15):** báo cáo **tự lập**; hoàn thành = kiến nghị đã xử lý; chưa hoàn thành; **chậm tiến độ = vượt SLA đã cài**. Chưa nói rõ «đạt tiến độ» tính thế nào (còn trong hạn? đang xử lý?)
+- **Ảnh hưởng:** `LN_82` · `LN_187`…`LN_191` (presence đã PASS; công thức «đạt» còn treo)
+- **Cần ai trả lời:** BA — chỉ còn phần **đạt tiến độ**
+- **Trạng thái:** bán mở (chậm/hoàn thành đã có; đạt chưa)
 
 ### Q-MTTQ-76 · Nhánh Trung ương (`QT_TINH` B5 · `CENTRAL_FOLLOWING`) còn dùng không
 - **Điền vào:** `docs/update/lang-nghe-dan-noi/UPDATE.md` Đ-04
@@ -264,7 +266,32 @@ vọng cứng.
 
 ## Tạm dừng — Dev chưa làm wave chỉnh sửa (2026-09-09)
 
-- **Dev báo:** tạm thời **chưa làm** các chức năng mới (Excel `docs/Yêu cầu chỉnh sửa Lắng nghe dân nói.xlsx` / Figma D-06 trên UAT).
-- **QA:** **để lại** — không gen TC bổ sung, không ép recheck Dev cho đến khi Dev báo đã có bản.
-- **Probe cùng ngày (web + app):** hầu hết mục Excel **chưa** hiện; vẫn luồng cũ (ẩn danh · CAPTCHA · không bắt login). App login nội bộ `admin` → «Login failed» (web cùng TK OK). Chi tiết: `results/20260909-feature-matrix/MATRIX.md` · `results/mobile/2026-09-09/UI-PROBE.md`.
-- **Q-MTTQ-82** vẫn mở (app vs D-06).
+- **Cập nhật 2026-09-15 (chiều):** Excel mới — RFT = **STT 4,5,6,7,8,9,10,11,12,14,15,16**. Thêm so với sáng: **4,5,8,12,14,15**. Chi tiết `docs/RFT-EXCEL-2026-09-15.md`. QA đã chạy Web STT 5–7,9–11,16; **chưa phủ 4·8·12·14·15**.
+- **Probe 2026-09-09:** tham chiếu build cũ — chạy RFT có thể vẫn BLOCKED từng phần tới khi xác nhận build mới.
+- **Q-MTTQ-82** vẫn mở (app vs D-06); đợt RFT **không** phủ App (D-RFT-84).
+
+### Q-MTTQ-91 · Bản Excel/Sheet RFT chuẩn + ánh xạ STT
+- **Điền vào:** `docs/RFT-EXCEL-2026-09-15.md`
+- **Vấn đề:** Sheet Google Dev có thể lệch số STT so với file repo; mọi «Failed theo Excel STT N» cần một bản chuẩn
+- **Ảnh hưởng:** toàn bộ `LN_171`…`LN_204`
+- **Cần ai trả lời:** Dev/QA đối chiếu trước lượt chạy 1
+
+### Q-MTTQ-92 · Chín nhãn đối tượng có chuẩn hoá viết hoa/dấu không
+- **Điền vào:** `decisions.md` D-RFT-87 hoặc danh mục
+- **Ảnh hưởng:** `LN_174` · `LN_180`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-93 · Tra cứu công khai không cần đăng nhập còn bật không (M-03)
+- **Điền vào:** `REVIEW-BA-CONFIRM.md` M-03
+- **Ảnh hưởng:** `LN_195` · `LN_198` (bước tra cứu)
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-94 · Màn nội bộ/cán bộ CÓ được hiện đối tượng không
+- **Điền vào:** Excel STT 6 (chỉ nói dashboard dân)
+- **Ảnh hưởng:** TC phát sinh LN_214 (chưa sinh)
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-95 · Số đối tượng tối đa chọn được trên form
+- **Điền vào:** Excel STT 5
+- **Ảnh hưởng:** TC phát sinh LN_205 (chưa sinh)
+- **Cần ai trả lời:** BA/Dev

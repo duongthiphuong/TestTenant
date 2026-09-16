@@ -6,6 +6,11 @@ const CHUA_BUILD =
   '- Design «Lắng nghe dân nói» sửa 25/08 — UAT có thể chưa build màn này.\n' +
   '  Màn/chức năng không tồn tại → ghi BLOCKED (chưa build), TUYỆT ĐỐI không ghi Failed (E-04)';
 
+// Phân biệt BLOCKED chưa build vs Failed thiếu control trên màn đã có (Jordan #5 · QA 2026-09-15).
+const PHAN_BIET_BLOCKED =
+  '- Phân biệt chấm: (a) màn/menu chứa chức năng KHÔNG tồn tại (404/không có menu) → BLOCKED «chưa build»;\n' +
+  '  (b) màn TỒN TẠI nhưng thiếu control/nội dung theo RFT → Failed kèm ảnh chứng minh màn đã build;\n' +
+  '  (c) AccessDenied → BLOCKED quyền, ghi alias đã dùng';
 // D-02: hệ MTTQ có xoá mềm — không tick cờ hiển thị đã xoá thì tưởng sạch mà chưa sạch.
 const don = (gi) =>
   `★ Sau case: dọn ${gi} → mở lại danh sách, tick cờ «hiển thị đã xoá/thu hồi» + bấm Lọc, ` +
@@ -35,4 +40,4 @@ const donChuoi = (ten) =>
   'danh sách, tick cờ «hiển thị đã xoá/thu hồi» + bấm Lọc, xác nhận đã mất (D-01/D-02). ' +
   'Dọn thất bại → ghi CLEANUP_FAILED + cảnh báo môi trường';
 
-module.exports = { CHUA_BUILD, don, donChuoi, fixture, TK_DAN, TK_BAN, TK_MTTQ, R01 };
+module.exports = { CHUA_BUILD, PHAN_BIET_BLOCKED, don, donChuoi, fixture, TK_DAN, TK_BAN, TK_MTTQ, R01 };

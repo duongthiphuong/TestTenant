@@ -15,9 +15,11 @@ const TEST_CASES = [
   ...require('./tc-data/cong-dan'),
   ...require('./tc-data/noi-bo'),
   ...require('./tc-data/bo-sung'),
+  ...require('./tc-data/bo-sung-rft'),
+  ...require('./tc-data/bo-sung-rft-w2'),
 ];
 
-const OUTPUT_PATH = path.join(__dirname, 'testcase_lang-nghe_20260826.xlsx');
+const OUTPUT_PATH = path.join(__dirname, 'testcase_lang-nghe_20260915_w2.xlsx');
 
 const COLS = [
   { header: 'ID', key: 'id', width: 12 },
@@ -142,13 +144,15 @@ async function main() {
   const info = wb.addWorksheet('Thông tin lượt chạy');
   info.columns = [{ key: 'label', width: 24 }, { key: 'value', width: 110 }];
   [
-    ['Tính năng', 'Lắng nghe dân nói — cổng người dân có tài khoản + cổng tiếp nhận hai lớp Ban → MTTQ'],
-    ['Nguồn spec', 'Figma cập nhật 25/08 (docs/update/lang-nghe-dan-noi/LUONG-HE-THONG.md) + decisions.md D-06 (BA chốt 26/08)'],
+    ['Tính năng', 'Lắng nghe dân nói — cổng người dân có tài khoản + cổng tiếp nhận hai lớp Ban → MTTQ + đợt RFT Excel 2026-09-15'],
+    ['Nguồn spec', 'Figma 25/08 + decisions.md D-06 + docs/RFT-EXCEL-2026-09-15.md (wave 1: STT 5,6,7,9,10,11,16 · wave 2: STT 4,8,12,14,15 · Web only · D-RFT-84…91)'],
+    ['Blueprint RFT', 'blueprint_lang-nghe-rft_20260915.md (w1) + blueprint_lang-nghe-rft-w2_20260915.md (w2) — QA duyệt 2026-09-15 (tự đo hết)'],
+    ['Trạng thái build đã biết', 'Probe 2026-09-09 + lượt RFT 15/09 sáng: form guest/ẩn danh còn; LN_197/209 FAIL; wave 2 đo STT 4/8/12/14/15'],
     ['Môi trường', 'UAT — <điền URL đã bắn vào khi chạy>'],
     ['Phiên bản / commit', '<điền khi chạy>'],
     ['Thời điểm chạy', '<điền khi chạy>'],
-    ['Tài khoản', 'dan_A · dan_B · dan_khoa · ban_xa · mttq_xa · hdnd_xa · ubnd_xa · ban_tinh · mttq_tinh · ubnd_tinh · so_nganh — alias, giá trị ở account.md (D-04)'],
-    ['Cảnh báo chưa build', 'Design sửa 25/08. Màn nào UAT chưa build → ghi BLOCKED (chưa build), KHÔNG ghi Failed (E-04)'],
+    ['Tài khoản', 'dan_A · dan_B · dan_khoa · ban_xa · mttq_xa · hdnd_xa · ubnd_xa · ban_tinh · mttq_tinh · ubnd_tinh · so_nganh · admin_A — alias, giá trị ở account.md (D-04)'],
+    ['Cảnh báo chưa build', 'Design sửa 25/08. Màn nào UAT chưa build → ghi BLOCKED (chưa build), KHÔNG ghi Failed (E-04). Phân biệt Failed khi màn đã có nhưng thiếu control (PHAN_BIET_BLOCKED)'],
     ['Ngưỡng còn thiếu', 'Mọi ngưỡng chưa có trong spec đều để dạng «đo rồi ghi nhận, không chấm» — xem pending/README.md (K-01)'],
     ['SLA', 'Số ngày lấy từ docs/update/lang-nghe-dan-noi/SLA-TEST.md. Bảng còn rỗng → UC-13 ghi BLOCKED'],
     ['Quy ước cột', '«Kết quả UAT» = lượt chạy trên UAT. «Kết quả Prod» = Not test cho tới khi được duyệt chạy trên prod'],

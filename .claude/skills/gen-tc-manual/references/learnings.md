@@ -12,7 +12,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | Feature / nguồn | Quy tắc |
 |------|-----------------|---------|
-| 2026-09-07 | DiGo Wave 2 field · QA «sửa luôn» | **Upload âm tính/BVA đủ bộ chỉ trên 1 module đại diện** (chỉ đạo); module wizard cùng control upload chỉ happy + 1 TC tham chiếu — tránh nhân bản 4×. **Field nhắc việc** phải có TC riêng khi inventory thấy. **Mẫu báo cáo builder** tách presence / thêm trường / lưu+cleanup / Huỷ. Sổ PII: list + 1 form data giả GATE-PII. |
+| 2026-09-15 | MTTQ RFT wave 2 · QA «tự đo hết» | Blueprint STT 4/8/12/14/15 duyệt đo thực tế. Jordan Critical: cleanup guest D-01 · không PASS khi chưa chứng minh control · không Failed oan ngành dọc/khác loại (đối chứng LN_198). Xuất file `testcase_lang-nghe_20260915_w2.xlsx` riêng, không ghi đè sha lượt sáng. |
 | 2026-08-20 | HKG Smoke Shared | Bộ smoke dùng chung Web+Mobile: ghi nền tảng `[Both]`/`[Web]`/`[Mobile]` đầu tên case; không gen lại module admin đã PASS trên test report khách; chỗ lệch chữ Công bố/Công khai ghi biến thể, không Fail oan (`D-12`). |
 | 2026-08-20 | HKG Smoke Shared | Case khởi chạy phiếu từ phiên khi chưa tích hợp Meeting = `Blocked` theo D-04, không ghi Failed. |
 | 2026-08-20 | HKG Smoke Shared · Jordan | QA chọn sửa tất cả #1–#8: bỏ deep link SM_07; ghim bước Biểu quyết/Khởi chạy SM_11; Blocked từng phần SM_24; bắt buộc verify A sau ủy quyền SM_42. Thêm UC ghi chú SM_43–45. |
@@ -88,6 +88,9 @@ không flag lại mục QA đã từ chối sửa.
 | 2026-08-28 | HKG Full REG · Jordan · QA `tất cả` | **Nhãn nhóm smoke gộp tag:** `[EP/ST]` · `[ST/EG/DT]` · `[EP/DT]` — không `[EP]/ST]`. F07 Vote blueprint = 7 TC (REG_179–185); REG_186–188 = phiếu trống / vote trống / D-04 in-phiên. |
 | 2026-08-28 | HKG · re-check sau UI probe | **Sau mỗi UI probe phải chạy bước đối chiếu shell → TC, không chỉ map luồng nghiệp vụ:** (1) lấy `nav[]` từ `scan.json`; (2) grep bộ TC hiện có theo từng nhãn control; (3) control probe thấy mà TC = 0 → sinh UC shell (EN/VI · theme · đăng xuất · tài khoản · tải app · chuông · 404…) hoặc ghi `pending/`. Lượt bổ sung UC-15…22 sót toàn bộ case shell vì chỉ map luồng phiên họp. |
 | 2026-08-27 | MTTQ Lắng nghe · review đợt 2 | **Trước khi thêm case theo feedback, RÀ case cũ để mở rộng thay vì trùng.** Ghi rõ quan hệ «mở rộng LN_xx» (double-click UI→API, chặn UI→chặn API, hiển thị an toàn→stored XSS thực thi). Feedback «thiếu X» đôi khi X đã có một phần — nêu phần đã có để người đọc không tưởng trùng |
+| 2026-09-15 | MTTQ LN Excel RFT · Jordan · QA `tất cả` | **Đợt RFT Excel: nối `bo-sung-rft.js` vào xuất, file Excel mới theo ngày (`testcase_…_20260915.xlsx`), giữ LN_01…170.** Fixture chuỗi (`DASH`/`XL`/`MED`/`DT1`) — không `don()` giữa chuỗi. **Failed vs BLOCKED chưa build** thành hằng `PHAN_BIET_BLOCKED` trong `_chung.js`. Trích STT vào `docs/RFT-EXCEL-2026-09-15.md`; cổng Q-84…90 → `decisions.md` D-RFT-84…90 (không để chỉ trong chat). |
+| 2026-09-15 | MTTQ LN Excel RFT · QA `tất cả` | **TC phát sinh Jordan đánh «ngoài blueprint» (LN_205+) và sửa TC bộ cũ ngoài RFT (vd LN_82) KHÔNG gộp vào `tất cả`** — báo lại riêng. GATE-CLEANUP (LN_183) được đổi nhãn nhóm nhưng vẫn giữ trong file xuất. |
+| 2026-09-15 | MTTQ LN Excel RFT · QA duyệt phát sinh | QA trả lời «có» → sinh `LN_205`…`LN_214` (LN_211 = mốc Not test dẫn chiếu LN_68/165). Xuất lại Excel 214 TC tổng. |
 
 ---
 
