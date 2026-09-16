@@ -223,11 +223,13 @@ chặn** — xác nhận tiếp thì vẫn tạo được.
 
 | | |
 |---|---|
-| **BASE_URL** | `https://digital-gov.ddns.net/` — **chưa sẵn sàng chạy** (QA 2026-08-22: Q-DIGO-02 **chưa**) |
-| **Cấp môi trường** | Có **dữ liệu thật** — `D-03` |
-| **Ứng dụng di động** | **Trong phạm vi gen/test** (`D-04`) — APK/TestFlight khi nào có: điền khi nhận bản |
+| **BASE_URL** | `https://digital-gov.ddns.net/` — **bật theo yêu cầu**, không thường trực (`D-23`). **Báo Dev bật trước mỗi đợt test.** |
+| **Cấp môi trường** | Có **dữ liệu thật** trên tenant `Hữu Lễ`/`Chi Lăng` — `D-03`. Tenant test sạch: **`Thất Khê`** (README §7). |
+| **Multi-tenant** | ABP SaaS. Login chọn Organization: `System administration (Host)` / `Chi Lăng` / `Hữu Lễ` / `Thất Khê`. **Thôn KHÔNG phải tenant** — là đơn vị con trong tenant xã. Gói: 3 edition (Basic/Pro/Ultra); Pro+Ultra bật feature "Allow AI LLM", Basic tắt. |
+| **Ứng dụng di động** | `com.digitalgov.mobile` **v1.0.1** (vc2, 2026-08-28) — login-first, bản đồ OSM, FCM. `admin` login OK; **tài khoản seed chưa login được app** — Dev đang fix (`Q-DIGO-25`). |
 | **Hệ khác cùng tồn tại** | ⚠ có thể chung MTTQ (cùng ddns) — **chưa rõ**, không mượn — Q-DIGO-05 |
-| **Mô hình dữ liệu** | Mỗi xã một không gian riêng (tờ trình) — cách ly chưa kiểm được thiếu 2 xã — Q-DIGO-14 |
+| **Mô hình dữ liệu** | Mỗi xã = 1 tenant tách biệt (xác nhận 2026-09-03). Cách ly chéo 2 xã chưa kiểm (thiếu account xã thứ 2) — Q-DIGO-14 |
+| **Dashboard / cổng công khai** | ⚠ **dữ liệu demo hardcode frontend**, KHÔNG phản ánh dữ liệu tenant (`Q-DIGO-23` — Dev chưa hẹn ngày nối API thật). Nguồn tên thôn thật = màn "Quản lý đơn vị" / wizard, KHÔNG phải dashboard. |
 | Tài khoản | `account.md` (gitignore) — alias `admin_A`; thiếu bộ theo vai trò — Q-DIGO-04 |
 | **Được mutate dữ liệu** | Chỉ dữ liệu test tự tạo; **sau case phải xoá bằng API** (`D-03`) |
 | **Có dữ liệu thật của người dùng** | **CÓ** — cấm lane `security`, cấm tải nặng, không đụng PII nhạy cảm (`D-03`) |
@@ -241,7 +243,13 @@ selector/case đến khi chốt.
 
 ## 7. Fixture giữ lâu (`D-01`)
 
-Hiện **không có**. Mọi dữ liệu tạo trong lúc test phải dọn ngay sau case.
+- **Tenant `Thất Khê`** (gói Pro) — tạo 2026-09-03 bởi user để test multi-tenancy; QA đã seed
+  (`/admin/dev-tools/seeding`): 5 đơn vị (UBND xã + thôn Nà Cài/Pò Háng/Bản Chắt/Bản Díu) + 11 user
+  (admin + QUAN_TRI/CAN_BO_XA/TRUC_XA + 8×CAN_BO_THON, mật khẩu convention). **Người chịu trách nhiệm:
+  QA.** Giữ để: có tenant sạch tách khỏi `Hữu Lễ`/`Chi Lăng` (dữ liệu thật) mà chạy case `[Web]` an
+  toàn. ⚠ Chưa có cờ dọn riêng / lịch quét (thiếu điều kiện `D-01` #3, #4) — nếu Dev không giữ thì
+  đây là tenant dùng-rồi-xoá, không phải fixture chuẩn. Chi tiết: `results/digo/20260903-multitenancy/BATCH-REPORT.md` §S-01.
+- Dữ liệu tạo trong lúc chạy case (nhiệm vụ, chỉ đạo, báo cáo…) vẫn phải dọn ngay sau case, tiền tố `QA-AUTOTEST`.
 
 ## 8. Bộ tài liệu
 

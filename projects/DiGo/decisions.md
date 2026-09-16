@@ -30,6 +30,14 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Cập nhật:** server từng trả HTTP 200 (2026-08-21) nhưng QA 2026-08-22 xác nhận **Q-DIGO-02 vẫn
   chưa** — chưa coi môi trường sẵn sàng chạy. Xem `pending/` Q-DIGO-02.
 
+### D-23 · Môi trường bật theo yêu cầu — báo Dev trước mỗi đợt test (đóng Q-DIGO-02)
+- **Chốt:** 2026-09-03 · user
+- **Kết luận:** `digital-gov.ddns.net` **không đảm bảo bật thường trực**. Hiện tại **không bật ổn định**.
+  Trước mỗi đợt test cần **báo Dev bật server** rồi mới chạy.
+- **Hệ quả:** Phase 0.5 canary của `run-tc` vẫn tự chặn nếu môi trường chưa lên; QA chủ động ping Dev
+  trước lượt chạy, không tự coi "thấy HTTP 200 một lần" = sẵn sàng.
+- **Ghi chú:** lượt 2026-09-03 server đang sống (đã chạy multi-tenancy + Wave 1 trên tenant Thất Khê).
+
 ### D-03 · Có dữ liệu thật — cấm security / tải nặng; dọn bằng API (đóng Q-DIGO-03)
 - **Chốt:** 2026-08-22 · QA (Phuong)
 - **Kết luận:** môi trường **có dữ liệu thật**.
@@ -171,6 +179,9 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   - **"Quá hạn" KHÔNG phải một trạng thái riêng** — nó là **note/cảnh báo** gắn trên nhiệm vụ đang ở
     trạng thái *chưa tiếp nhận* / *đã nhận* / *đang thực hiện*, không đổi trạng thái nhiệm vụ.
   - **Ai đóng luồng:** công chức xã xác nhận hoàn thành → hết luồng.
+- **Bổ sung 2026-09-03 (user xác nhận):** **xã ĐƯỢC đóng nhiệm vụ ("Xác nhận hoàn thành") kể cả khi
+  thôn còn "Chưa nhận"** — thẩm quyền của xã, không phải lỗ hổng. → W1_74 = `not-a-bug.md` NB-01.
+  (Toggle "Xã xác nhận" TẮT → thôn tự đóng: vẫn chờ Dev/BA — `Q-DIGO-20`.)
 - **Còn thiếu — KHÔNG bịa:** đây là mô tả **chức năng** theo lời BA, không phải **nhãn chữ chính xác**
   hiển thị trên UI (nút "Từ chối" tên gì, tên 3-4 trạng thái hiển thị đúng ra sao). Nhãn chữ thật vẫn
   phải lấy từ UI probe khi có build — `K-01` cấm bịa chuỗi UI.

@@ -8,7 +8,18 @@ import { fileURLToPath } from 'url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(dir, '..', '..', '..', '..');
-const fakeMp3 = path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'sinh-ra', 'fake.mp3');
+const fakeMp3Candidates = [
+  path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'Audios', 'sinh-ra', 'fake.mp3'),
+  path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'sinh-ra', 'fake.mp3'),
+];
+const fakeMp3 = fakeMp3Candidates.find((p) => existsSync(p)) || fakeMp3Candidates[0];
+/** File audio ngắn hợp lệ — dùng khi cần upload thật để đo chiều khác (vd cách ly tenant). */
+const shortAudioCandidates = [
+  path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'Audios', 'sinh-ra', 'ngan.mp3'),
+  path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'Audios', 'sinh-ra', 'mau-60s.wav'),
+  path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'sinh-ra', 'qa-autotest-tone.m4a'),
+];
+const shortAudio = shortAudioCandidates.find((p) => existsSync(p)) || null;
 const audiosDir = path.join(repoRoot, 'projects', 'MyMeeting', 'Audio_data_test', 'Audios');
 const reportsDir = path.join(repoRoot, 'projects', 'MyMeeting', 'reports', 'api');
 
@@ -27,7 +38,11 @@ function loadEnv() {
   const token = map.ACCESS_TOKEN?.trim();
   if (!token) throw new Error('BLOCKED: ACCESS_TOKEN rỗng trong .env.local');
   const baseUrl = (map.BASE_URL || 'https://mymeeting.vn:8443').replace(/\/$/, '');
-  return { token, baseUrl };
+  return {
+    token,
+    tokenDev: map.ACCESS_TOKEN_DEV?.trim() || '',
+    baseUrl,
+  };
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -130,7 +145,7 @@ function record(id, name, status, detail) {
 }
 
 async function main() {
-  const { token, baseUrl } = loadEnv();
+  const { token, tokenDev, baseUrl } = loadEnv();
   const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15).replace('T', '-');
   const taskIds = [];
 
@@ -143,6 +158,16 @@ async function main() {
       {
         reason:
           'Thiếu thư mục Audio_data_test/Audios/ (~2,7 GB, gitignore) và không có ffmpeg để sinh .m4a hợp lệ (K-02 không thay .m4a thật).',
+      },
+    );
+  } else {
+    record(
+      'MM_API_47',
+      'Tải lên file .m4a — dựng lại lỗi Format not recognised',
+      'BLOCKED',
+      {
+        reason:
+          'Audios/ có .mp3 nhưng thiếu file .m4a thật để dựng lại lỗi Format not recognised; không đổi đuôi giả (K-02 / D-25).',
       },
     );
   }
@@ -169,11 +194,62 @@ async function main() {
     });
   }
 
-  // ── MM_API_62 ──
-  record('MM_API_62', 'Truyền templateId thuộc tenant khác', 'BLOCKED', {
-    reason:
-      'Cần token user_DEV + template_id tenant khác (Q-MYM-06, bước 0 TC). Chưa có ACCESS_TOKEN_DEV trong .env.local.',
-  });
+  // ── MM_API_62 — templateId tenant khác (BUG-MYM-009 nếu 200) ──
+  if (!tokenDev) {
+    record('MM_API_62', 'Truyền templateId thuộc tenant khác', 'BLOCKED', {
+      reason:
+        'Cần token user_DEV + template_id tenant khác. Chưa có ACCESS_TOKEN_DEV trong .env.local.',
+    });
+  } else {
+    const tplDev = await req(baseUrl, tokenDev, 'GET', '/api/v2/templates?MaxResultCount=5');
+    const templates = tplDev.json?.templates || tplDev.json?.items || [];
+    const foreignId = Array.isArray(templates)
+      ? templates[0]?.template_id || templates[0]?.id || templates[0]?.templateId
+      : null;
+    if (!foreignId) {
+      record('MM_API_62', 'Truyền templateId thuộc tenant khác', 'BLOCKED', {
+        reason: `user_DEV không lấy được templateId (GET templates → ${tplDev.status})`,
+      });
+    } else {
+      const form = new FormData();
+      form.append('meetingTitle', 'QA-AUTOTEST cross-tenant template');
+      form.append('templateId', String(foreignId));
+      // cần file audio hợp lệ — fake.mp3 bị từ chối trước khi tới bước kiểm tra tenant
+      const audioPath = shortAudio;
+      let up;
+      if (audioPath) {
+        up = await uploadFile(baseUrl, token, {
+          filePath: audioPath,
+          fileName: path.basename(audioPath),
+          fields: { meetingTitle: 'QA-AUTOTEST cross-tenant template', templateId: String(foreignId) },
+        });
+      } else {
+        record('MM_API_62', 'Truyền templateId thuộc tenant khác', 'BLOCKED', {
+          reason: 'Có ACCESS_TOKEN_DEV + templateId nhưng thiếu file audio ngắn hợp lệ (ngan.mp3/mau-60s.wav)',
+        });
+        up = null;
+      }
+      if (up) {
+        if (up.taskId) taskIds.push(up.taskId);
+        let status = 'FAIL';
+        let note = `templateId(DEV)=${foreignId} | file=${audioPath ? path.basename(audioPath) : '?'} | POST QC → ${up.status}, taskId=${up.taskId ?? 'null'}, ${up.ms}ms`;
+        // Kỳ vọng: từ chối 403/404. 200 = lỗ hổng tenant (BUG-MYM-009).
+        if (up.status === 403 || up.status === 404) status = 'PASS';
+        else if (up.status === 200) {
+          status = 'FAIL';
+          note += ' | ⚠ hệ CHẤP NHẬN templateId tenant khác (BUG-MYM-009)';
+        } else if (up.status >= 400 && floorOk(up)) {
+          status = 'BLOCKED';
+          note += ' | bị từ chối vì lý do khác (chưa khẳng định được cách ly tenant)';
+        }
+        if (!floorOk(up) && status !== 'BLOCKED') status = 'FAIL';
+        record('MM_API_62', 'Truyền templateId thuộc tenant khác', status, {
+          evidence: note,
+          bodySnippet: (up.text || '').slice(0, 400),
+        });
+      }
+    }
+  }
 
   // ── MM_API_82 — tệp hỏng fake.mp3 ──
   if (existsSync(fakeMp3)) {
