@@ -22,6 +22,8 @@ Một đợt RFT theo Excel chỉnh sửa (không tách wave). Đo lần lượt
 
 **PASS 43 · FAIL 10 · BLOCKED 17 · Not test 2**
 
+> **Cập nhật 2026-09-16 FULL (UAT tự do):** sau tự tạo media/HS + monkey → merge **PASS 59 · FAIL 13 · BLOCKED 4 · Not test 2** (LN_171…248). Chi tiết: `../2026-09-16-full/REPORT.md`.
+
 HS: `KN-20260915-715497AD` · XX2=`KN-20260915-0863DFC5` · BAN2=`KN-20260915-415986A0` · DG2=`KN-20260915-94E5409E`
 
 STT 10 = nhãn tiến độ trong **Báo cáo tự lập** (BA). LN_187…192 PASS sau tạo dự thảo.
@@ -112,3 +114,62 @@ STT 10 = nhãn tiến độ trong **Báo cáo tự lập** (BA). LN_187…192 PA
 ## Cleanup
 
 Xem `evidence/cleanup.json`. Nếu HS còn → CLEANUP_FAILED cần dọn tay Filter=`QA-AUTOTEST`.
+
+## E2E Ban (STT 15) — chạy bổ sung 2026-09-16
+
+Mục tiêu: Dân gửi → Ban nhận/duyệt → MTTQ phân loại.
+
+| Bước | Kết quả |
+|---|---|
+| TK Ban | `QA-AUTOTEST-ban-xa` · role `BAN_DAN_CHU_XA_PHUONG` · OU **Ban dân chủ MTTQ Xã Đình Phong** — OK |
+| Dân gửi `/gui-phan-anh` | **Chưa gửi được** trong lượt automation (ward Syncfusion + CAPTCHA) — screenshot `evidence-ban-e2e/01-dan-form.png` |
+| HS fallback CreateManual cấp xã Đình Phong | `KN-20260916-56C295C6` (đã dọn sau đo) |
+| Ban mở HS | **404** · API tổng = **0** · không có nút duyệt/chuyển |
+| MTTQ xã mở cùng HS | Vào được · bước **Tiếp nhận và phân loại tại MTTQ xã/phường** · có nút **Phân loại hồ sơ** (Playwright) |
+
+**Kết luận E2E:** Luồng STT 15 **không chạy được đầu–cuối** trên UAT. HS mới cấp xã **bỏ qua Ban**, vào thẳng MTTQ; Ban không thấy / không mở được HS. Củng cố bug **L-22** + **L-24**. Evidence: `evidence-ban-e2e/e2e-report.json`, `compare-api.json`, ảnh 03/05.
+
+### HS dân gửi cấp tỉnh — `TC-20260916-AE9D9F616F` (16/09, bạn gửi tay)
+
+| | |
+|---|---|
+| Mã HS | `KN-20260916-0678320D` |
+| Cấp | **Tỉnh** |
+| Nội dung (preview) | Kiến nghị gửi đến ban |
+| Đơn vị đang giữ | **Ủy ban MTTQ Việt Nam tỉnh Cao Bằng** |
+| Bước hiện tại | **Tiếp nhận và phân loại tại MTTQ tỉnh** |
+| Ban tỉnh (`QA-AUTOTEST-ban-tinh`) | API 0 · Detail **404** |
+| MTTQ tỉnh (`QA-AT-mttq-tinh`) | Mở được · nút **Phân loại hồ sơ** |
+| Evidence | `evidence-ban-e2e/10-tracuu-tinh.png`, `11-ban-tinh-detail.png`, `12-mttq-tinh-detail.png`, `tinh-tc-AE9D9F616F.json` |
+
+→ Cấp tỉnh cũng **bỏ qua Ban** — cùng L-22/L-24.
+
+## Monkey LN_243…248 — gom vào bộ TC (2026-09-16)
+
+| | |
+|---|---|
+| Checklist | `testcase_lang-nghe_20260916_monkey.xlsx` (248 TC) · `tc-data/bo-sung-monkey.js` |
+| Charter | `ET-MONKEY-01` trong `charters_lang-nghe-rft-w2_20260915.md` |
+| Báo cáo chạy | `results/lang-nghe-rft/2026-09-16-monkey-cases/REPORT.md` |
+| Replay | `testcases/_run-monkey-cases.mjs` |
+
+| ID | Alias | Kết quả | Ghi chú ngắn |
+|---|---|---|---|
+| LN_243 | MK-01 | **PASS** | Tra cứu fuzz 5 payload — không 500 |
+| LN_244 | MK-02 | **PASS** | Tin tức `?Search=` rỗng OK |
+| LN_245 | MK-03 | **FAIL** | Ban 404 Detail HS xã — L-24 |
+| LN_246 | MK-04 | **FAIL** | Ban API 0 vs MTTQ 200 — L-22/L-24 |
+| LN_247 | MK-05 | **PASS** | Form dân: ward + CAPTCHA (không gửi) |
+| LN_248 | MK-06 | **PASS** | Deep read-only MTTQ — không crash |
+
+**PASS 4 · FAIL 2** — không bug mới; FAIL củng cố L-22/L-24.
+
+## Batch FULL 2026-09-16 — tự tạo data, chạy nốt BLOCKED
+
+Xem `results/lang-nghe-rft/2026-09-16-full/REPORT.md`.
+
+Tóm tắt merge **LN_171…248:** **PASS 59 · FAIL 13 · BLOCKED 4 · Not test 2**
+
+Đã mở khóa: multi (172/175/205), media (199–204), MOI (196), guest gửi (218), đánh giá chặn trên DXL (230), HĐND/UBND chuyển ngang → **FAIL L-23** (234/235).
+
+Còn BLOCKED: **LN_216** (CAPTCHA), **LN_227–229** (không tạo được HS Đã giải quyết qua automation).

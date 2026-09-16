@@ -81,6 +81,10 @@ Chạy lẻ trả lời được "lỗi này hết chưa" nhưng không trả l�
 | L-12 | Quyền "Công khai hồ sơ" không chi phối gì | Trung bình | Màn Vai trò | `PQ-06.10` |
 | L-03 | Hai vai trò VIEWER khác phạm vi | Trung bình | Chốt nghiệp vụ | `PQ-03.4` |
 | L-04 | Bộ lọc "Đơn vị xử lý" lộ toàn bộ 186 đơn vị | Thấp | Backend | `PQ-03.2` |
+| L-18 | Sau Hoàn thành vẫn nhãn «đang xử lý» (Lắng nghe) | Cao | Backend | `LN_197` — chi tiết `BUG-LIST-lang-nghe.md` |
+| L-19 | Sau chuyển đơn vị: Hạn xử lý trống | Cao | Backend | `LN_209` `LN_237` — `BUG-LIST-lang-nghe.md` |
+| L-21 | Đổi đối tượng profile không autofill form gửi | Cao | Web dân | `LN_223` — `BUG-LIST-lang-nghe.md` |
+| L-23 | Chuyển xã↔xã — HĐND/UBND picker sai loại (MTTQ OK; STT 14) | Cao | Backend/UI | `LN_234` `LN_235` — `BUG-LIST-lang-nghe.md` · L-22/L-24 VERIFIED 16/09 |
 | ⏸ L-09 | Giao đơn vị phối hợp quá hạn bị từ chối im lặng | Trung bình | Backend | — |
 | ⏸ L-05 | API từ chối bằng `200` thay vì `403` | Trung bình | Backend | — |
 | ⏸ L-06 | Một API trả mảng thuần thay vì `{items, totalCount}` | Thấp | Backend | — |

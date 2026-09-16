@@ -98,3 +98,19 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 | **D-RFT-89** | Đơn vị đang xử lý hiện ở đâu? | **List + chi tiết nội bộ + tra cứu dân** (+ LN_81 chi tiết dân) |
 | **D-RFT-90** | Rule định dạng/dung lượng media? | **Chưa có** — spam/probe, không bịa ngưỡng Fail |
 | **D-RFT-91** | STT 10 «Báo cáo» 4 nhãn tiến độ ở đâu? | **Báo cáo tự lập** (sinh dự thảo từ HS), **không** phải tab Báo cáo đến/đi. BA 2026-09-15: hoàn thành = đã xử lý; chưa hoàn thành; chậm tiến độ = vượt SLA. «Đạt tiến độ» còn Q-75 |
+
+### D-RFT-92 · Gửi kiến nghị: bắt ĐK/ĐN + ẩn danh chỉ phía công khai (2026-09-16)
+
+- **Chốt:** 2026-09-16 · QA Phuong
+- **Đo đối chứng:** `results/lang-nghe-rft/2026-09-16-an-danh/REPORT.md`
+
+| Luật | Kỳ vọng |
+|---|---|
+| Gửi kiến nghị | **Bắt buộc đăng ký / đăng nhập** — không có đường gửi guest thật |
+| Sau khi đã login | Vẫn được chọn **«Tôi muốn gửi ẩn danh»** |
+| Tra cứu / trang công khai | Ẩn danh **chỉ che phía ngoài**: Người gửi = «Ẩn danh» — không lộ họ tên/SĐT |
+| Admin / nội bộ | **Vẫn thấy đủ** thông tin người gửi + nhãn Ẩn danh |
+
+→ Form guest còn hiện control khi chưa ĐN = lệch UI / cosmetic nếu đã chặn gửi → **không bug** (`not-a-bug.md`).  
+→ Checkbox ẩn danh **sau login** = **đúng thiết kế**, không Failed.  
+→ App mobile (Q-MTTQ-82) nếu vẫn gửi không login = **lệch** so với luật Web này — câu app **chưa đóng**.

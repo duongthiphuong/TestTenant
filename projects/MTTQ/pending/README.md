@@ -165,6 +165,9 @@ thành có kỳ vọng cứng.
   luồng gửi ẩn danh + CAPTCHA + mã tra cứu** (không cần đăng nhập) — bằng chứng mạnh rằng luồng cũ
   **còn sống**, ít nhất trên kênh app. Bài "Hướng dẫn" trong tab Tin tức của app cũng ghi rõ
   "không cần đăng nhập". Xem `testcases/lang-nghe/UI-PROBE_20260903.md` §2.2 + §3.
+- **Cập nhật 2026-09-16 (Web — Phuong chốt D-RFT-92):** Web bắt ĐK/ĐN để gửi; ẩn danh chỉ che công khai,
+  admin vẫn thấy. `/gui-phan-anh` là form đang dùng trên Web UAT. **Chưa đóng hết** — còn App (Q-82)
+  và câu «có cổng mới tách khỏi `/gui-phan-anh` không».
 
 ---
 

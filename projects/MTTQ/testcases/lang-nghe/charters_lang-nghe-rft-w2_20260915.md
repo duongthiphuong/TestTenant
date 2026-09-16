@@ -20,3 +20,10 @@
 - **Để phát hiện:** chuyển khác loại, hạn trống, thiếu log tên xã
 - **Timebox:** 45 phút
 - **Không đụng:** chuyển nhầm đơn vị thật không hoàn tác được
+
+## ET-MONKEY-01 · Monkey + data tự tạo (LN_243…248)
+- **Khám phá:** tra cứu fuzz · tin tức Search rỗng · Ban vs MTTQ cùng HS xã · form dân CAPTCHA/ward · deep click read-only
+- **Bằng:** Web UAT headless; fixture `QA-AUTOTEST-MONKEY-` cấp XA Đình Phong; alias Ban/MTTQ/dân test
+- **Để phát hiện:** 500/stack trên tra cứu; Ban 404 trong khi MTTQ mở được (L-24); crash sau «Xem thêm/Lịch sử»
+- **Timebox:** 30 phút (hoặc `node testcases/_run-monkey-cases.mjs`)
+- **Không đụng:** Gửi/Lưu/Phân loại/Chuyển; HS dân thật; lane security payload độc hại

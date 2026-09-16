@@ -17,9 +17,10 @@ const TEST_CASES = [
   ...require('./tc-data/bo-sung'),
   ...require('./tc-data/bo-sung-rft'),
   ...require('./tc-data/bo-sung-rft-w2'),
+  ...require('./tc-data/bo-sung-monkey'),
 ];
 
-const OUTPUT_PATH = path.join(__dirname, 'testcase_lang-nghe_20260915_w2.xlsx');
+const OUTPUT_PATH = path.join(__dirname, 'testcase_lang-nghe_20260916_monkey.xlsx');
 
 const COLS = [
   { header: 'ID', key: 'id', width: 12 },

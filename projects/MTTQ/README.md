@@ -230,7 +230,7 @@ Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bả
 |---|---|
 | **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MTTQ-61 · chưa ai xác nhận có hệ dev/staging riêng không. App di động `.env` chỉ thấy 1 host = UAT này (probe 2026-09-03) |
-| **Form gửi kiến nghị nào đang sống** | ⚠ CHƯA CÓ — Q-MTTQ-77 · form công khai cũ `/gui-phan-anh` còn chạy song song với cổng «Lắng nghe dân nói» không. App di động v1.0.2 vẫn có luồng gửi ẩn danh + CAPTCHA + mã tra cứu (probe 2026-09-03) |
+| **Form gửi kiến nghị nào đang sống** | **Web UAT:** `/gui-phan-anh` đang sống · **D-RFT-92** (Phuong 16/09): bắt ĐK/ĐN để gửi; ẩn danh chỉ che phía công khai, admin vẫn thấy. ⚠ App v1.0.2 còn luồng gửi không login → **Q-MTTQ-82** chưa đóng; Q-MTTQ-77 còn phần «cổng mới vs form cũ» nếu BA tách màn |
 | **Cổng người dân trên di động** | **App riêng** `caobang.langnghedannoi` v1.0.2 (Flutter), trỏ cùng UAT — probe `testcases/lang-nghe/UI-PROBE_20260903.md`. ⚠ Luồng app đi ngược D-06 → Q-MTTQ-82; chưa đóng hẳn Q-MTTQ-74 |
 | Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` (đã `.gitignore`) |
 | **Được mutate dữ liệu** | CÓ — nhưng xem cảnh báo dưới |
@@ -287,7 +287,7 @@ rồi gọi nó là fixture.
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/` | câu hỏi chưa ai chốt |
-| `defects/BUG-LIST-phanquyen.md` · `defects/BUG-LIST-tongquan.md` | **sổ lỗi gốc** (`H-04`) |
+| `defects/BUG-LIST-phanquyen.md` · `defects/BUG-LIST-tongquan.md` · `defects/BUG-LIST-lang-nghe.md` | **sổ lỗi gốc** (`H-04`) |
 | `docs/` | tài liệu khách gửi — **CHỈ ĐỌC, không sửa** (trừ thư mục `docs/update/` do QA ghi) |
 | `docs/update/lang-nghe-dan-noi/` | **UPDATE design Figma** (2026-08-25) + **BA chốt 2026-08-26** (`decisions.md` D-06) — `UPDATE.md` · `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · `SLA-TEST.md` · `DEV-HANDOFF.md` |
 | `testcases/lang-nghe/` | bộ TC «Lắng nghe dân nói» (150 TC) — `testcase_lang-nghe_20260826.xlsx` · `blueprint_…md` (phạm vi đã duyệt + lý do xoá case cũ) · `charters_…md` (6 phiên ET) · `questions_…md` (bản trích để hỏi BA/Dev) · `tc-data/` + `xuat-testcase-excel.js` để sinh lại · **`UI-PROBE_20260903.md`** (probe app di động `caobang.langnghedannoi` v1.0.2 — app đi ngược D-06, xem Q-MTTQ-82) |

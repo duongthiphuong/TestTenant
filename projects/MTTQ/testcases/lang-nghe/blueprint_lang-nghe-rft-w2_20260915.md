@@ -9,7 +9,7 @@
 ---
 
 ```
-FEATURE: Lắng nghe — RFT wave 2     prefix LN_215…     dự kiến 28 TC + 3 charter
+FEATURE: Lắng nghe — RFT wave 2     prefix LN_215…248     dự kiến 28+6 monkey TC + 4 charter
 │
 ├─ UC-01  Chỉ gửi khi đã ĐK + autofill (STT 4) ..................... 6 TC
 │  ├─ [DT]  Guest vs đã đăng nhập ................................. 2
@@ -69,6 +69,15 @@ FEATURE: Lắng nghe — RFT wave 2     prefix LN_215…     dự kiến 28 TC +
 │  ├─ [DT]  Ban DC và MTTQ = 2 vai trò/2 queue (C-08)         LN_242  High
 │  ├─ [EG]  Từ chối đầu luồng / dân sửa gửi lại → Q-62 BLOCKED  (không sinh TC cứng)
 │  └─ [BVA] — ...................................................... –
+│
+├─ UC-06  Monkey exploratory (bổ sung 16/09 · QA gom) ............. 6 TC
+│  ├─ [EG]  Tra cứu fuzz không 500/stack                      LN_243  Medium
+│  ├─ [EG]  Tin tức ?Search= rỗng không crash                 LN_244  Low
+│  ├─ [EG]  Ban mở Detail HS CreateManual cùng xã (STT 15)    LN_245  High
+│  ├─ [DT]  Ban vs MTTQ API/detail cùng HS (STT 15)           LN_246  High
+│  ├─ [EG]  Form dân login: quan sát ward+CAPTCHA (không gửi) LN_247  Medium
+│  ├─ [CL]  MTTQ deep read-only (Xem thêm/Lịch sử)            LN_248  Medium
+│  └─ [ET]  Charter ET-MONKEY-01 · 30p / `_run-monkey-cases.mjs`
 │
 └─ ⚠ CHỖ HỞ — cần quyết trước / trong lúc gen
    ├─ Q1  STT4 vs form `/gui-phan-anh` còn ẩn danh+CAPTCHA (Q-77): chấm Failed theo STT4
