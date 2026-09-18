@@ -364,7 +364,19 @@ Dự án có sẵn `Tài liệu hướng dẫn đánh giá Severity.docx` — đ
 
 ```bash
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
+node projects/HKG/seed-batch-data.js             # seed thư viện TL + phiên (hoặc tự chạy trong run-all-real)
+node projects/HKG/run-all-real.js                # batch full — seed trước, cleanup sau
 ```
+
+**Seed bắt buộc trước assert thư viện / lifecycle** (`D-01` · `K-02`): không PASS khi
+`DocumentLibrary` còn «No records» hoặc lưới phiên không có nguồn Sao chép. Script
+`seed-batch-data.js` tạo PDF `QA-AUTOTEST-SEED-*` vào Thư viện cá nhân → Tài liệu của tôi,
+và phiên Bản nháp / Chờ duyệt / Công bố (cố gắng).
+
+**Fixture giữ lâu (đủ 4 mục `D-01`):**
+| Tên | Giữ để làm gì | Chịu trách nhiệm | Dọn |
+|---|---|---|---|
+| `QA-AUTOTEST-SEED-KEEP-SOURCE` | nguồn Sao chép ổn định cho batch | QA (Phuong) | chỉ khi gọi cleanup có cờ `--purge-keep` (chưa mặc định) |
 
 **Bộ TC dùng chung Web+App (cập nhật 2026-08-28 · `D-18` một file):** `testcases/testcase_HKG_shared_20260828.xlsx`
 — **408 TC** = `HKG_SM_01…105` smoke (58 gốc + 47 bổ sung: gap · shell · Missing Jordan · admin) +

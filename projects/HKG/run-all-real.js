@@ -1,5 +1,6 @@
 /**
  * HKG — chạy HẾT case còn lại (thật).
+ * Seed data TRƯỚC batch (thư viện TL + phiên nguồn + draft/pending/published).
  * Chỉ BLOCKED + note khi phụ thuộc bug L-01 hoặc L-02.
  * Không log ADO.
  */
@@ -11,6 +12,8 @@ try {
 } catch (_) {
   ({ chromium } = require('playwright'));
 }
+
+const seed = require('./seed-batch-data.js');
 
 const BASE = 'https://hopkhonggiay.ddns.net';
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
@@ -133,6 +136,9 @@ async function gotoMeetings(page) {
 async function searchMeeting(page, title) {
   await gotoMeetings(page);
   const search = page.locator('#txt-search').first();
+  await search.fill('');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(400);
   await search.fill(title);
   await page.keyboard.press('Enter');
   await page.waitForTimeout(1500);
@@ -147,20 +153,14 @@ async function readBadge(page, title) {
   return { text: t, badge: m ? m[0] : null, row };
 }
 
-/** Sao chép phiên đầu tiên → đổi tiêu đề → Lưu nháp */
+/** Sao chép từ nguồn ưu tiên (KEEP / QA_QC2 / F01) — không lấy dòng rác đầu lưới */
 async function createDraftByCopy(page, title) {
-  await gotoMeetings(page);
-  const row = page.locator('.e-gridcontent .e-row').first();
-  if ((await row.count()) === 0) throw new Error('Grid trống — không sao chép được');
-  await row.locator('button[title="Sao chép"]').click({ force: true });
-  await page.waitForTimeout(2000);
-  const inp = page.locator('.modal-dialog input[name="title"], .modal-dialog input[placeholder="Tiêu đề"]').first();
-  await inp.waitFor({ state: 'visible', timeout: 15000 });
-  await inp.fill(title);
-  await page.waitForTimeout(300);
-  await clickText(page, /^\s*Lưu\s*$/i, { modal: true });
-  await page.waitForTimeout(2500);
-  return readBadge(page, title);
+  return seed.createDraftByCopy(page, title, [
+    seed.KEEP_SOURCE,
+    'QA-AUTOTEST-REG-F01-life-20260828',
+    'QA_QC2',
+    'QA_Qc',
+  ]);
 }
 
 async function openEdit(page, title) {
@@ -248,6 +248,40 @@ async function cleanupPrefix(page, prefix) {
   const browser = await chromium.launch({ headless: true });
   const page = await (await browser.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } })).newPage();
 
+  // ---- SEED data (thư viện + phiên) — bắt buộc trước wave ----
+  let seedReport = null;
+  try {
+    seedReport = await seed.seedBatchData({
+      rootDir: __dirname,
+      page,
+      outDir: path.join(OUT, 'seed'),
+      prefix: `QA-AUTOTEST-SEED-${STAMP.slice(0, 13).replace(/[-:T]/g, '')}`,
+      accounts,
+    });
+    record({
+      id: 'SEED',
+      status: seedReport.ok ? 'PASS' : 'FAIL',
+      note: seedReport.ok
+        ? `Seed OK prefix=${seedReport.fingerprint.prefix} · personal=${(seedReport.doclib.personal || []).filter((x) => x.ok).length} · draft=${seedReport.meetings && seedReport.meetings.draftTitle}`
+        : `Seed thiếu: ${(seedReport.blockers || []).join(' · ')}`,
+      evidence: [],
+    });
+    if (!seedReport.ok) {
+      // Không dừng hết batch — case phụ thuộc DATA sẽ FAIL/BLOCKED có căn cứ; vẫn chạy smoke không cần data
+      record({
+        id: 'SEED_WARN',
+        status: 'BLOCKED',
+        reason: 'DATA — seed không đủ; các case thư viện/lifecycle có thể FAIL oan nếu bỏ qua cảnh báo này',
+      });
+    }
+  } catch (e) {
+    record({
+      id: 'SEED',
+      status: 'FAIL',
+      note: 'Seed crash: ' + String(e.message || e).slice(0, 140),
+    });
+  }
+
   // ---- Note L-01 / L-02 ----
   const allCases = [
     ...gap, ...shell, ...missing, ...adminSmoke, ...fullReg,
@@ -301,6 +335,8 @@ async function cleanupPrefix(page, prefix) {
   }
   for (const tc of [...adminSmoke, ...fullReg]) {
     if (noted.has(tc.id)) continue;
+    // SM_100 / REG thư viện — assert có file seed, không PASS trang trống ở vòng menu generic
+    if (tc.id === 'HKG_SM_100' || /thư viện tài liệu/i.test(tc.caseName || '')) continue;
     const name = tc.caseName || '';
     for (const [menu, re] of menus) {
       if (re.test(name) && /danh sách|list|load|mở|CRUD|xem|quản lý/i.test(name)) {
@@ -330,6 +366,45 @@ async function cleanupPrefix(page, prefix) {
   };
   for (const [id, menu] of Object.entries(smAdminMap)) {
     if (noted.has(id)) continue;
+    if (id === 'HKG_SM_100') {
+      // Không PASS chỉ vì mở được trang trống — phải có file seed trong thư viện cá nhân
+      try {
+        await page.goto(BASE + '/DocumentLibrary', { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForTimeout(2000);
+        const personal = page.locator('text=Thư viện cá nhân').first();
+        if ((await personal.count()) > 0) {
+          await personal.dblclick({ force: true }).catch(async () => personal.click({ force: true }));
+          await page.waitForTimeout(2000);
+        }
+        const myDocs = page.locator('text=Tài liệu của tôi').first();
+        if ((await myDocs.count()) > 0) {
+          await myDocs.dblclick({ force: true }).catch(async () => myDocs.click({ force: true }));
+          await page.waitForTimeout(1500);
+        }
+        const body = await page.locator('body').innerText();
+        const hasSeed =
+          /QA-AUTOTEST-SEED/i.test(body) ||
+          ((seedReport && seedReport.doclib && (seedReport.doclib.personal || []).some((x) => x.ok)));
+        const empty = /No records to display/i.test(body) && !hasSeed;
+        record({
+          id,
+          status: menuOk[menu] && hasSeed && !empty ? 'PASS' : empty || !hasSeed ? 'FAIL' : menuOk[menu] ? 'PASS' : 'FAIL',
+          note: empty || !hasSeed
+            ? 'Thư viện mở được nhưng không có file seed (DATA) — không PASS trang trống'
+            : 'Admin smoke «Thư viện tài liệu» + có file QA-AUTOTEST-SEED',
+          evidence: [await shot(page, 'SM100-doclib')],
+        });
+      } catch (e) {
+        record({
+          id,
+          status: 'FAIL',
+          note: 'Thư viện: ' + String(e.message || e).slice(0, 100),
+          evidence: [await shot(page, 'SM100-err')],
+        });
+      }
+      noted.add(id);
+      continue;
+    }
     record({ id, status: menuOk[menu] ? 'PASS' : 'FAIL', note: `Admin smoke «${menu}»` });
     noted.add(id);
   }
@@ -707,12 +782,19 @@ async function cleanupPrefix(page, prefix) {
     }
   }
 
-  // Cleanup
+  // Cleanup — chỉ dọn prefix batch ALL + SEED lần này; KHÔNG xoá KEEP_SOURCE (fixture đăng ký D-01)
   try {
     await logout(page);
     await login(page, accounts.admin_A);
     await cleanupPrefix(page, 'QA-AUTOTEST-ALL-');
-    record({ id: 'CLEANUP', status: 'PASS', note: 'Sweeper prefix QA-AUTOTEST-ALL-' });
+    if (seedReport && seedReport.fingerprint && seedReport.fingerprint.prefix) {
+      await cleanupPrefix(page, seedReport.fingerprint.prefix);
+    }
+    record({
+      id: 'CLEANUP',
+      status: 'PASS',
+      note: `Sweeper QA-AUTOTEST-ALL- + seed prefix; giữ ${seed.KEEP_SOURCE}`,
+    });
   } catch (e) {
     record({ id: 'CLEANUP', status: 'FAIL', note: 'CLEANUP_FAILED: ' + String(e.message || e).slice(0, 100) });
   }
