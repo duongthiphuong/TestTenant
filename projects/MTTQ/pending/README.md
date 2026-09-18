@@ -139,10 +139,15 @@ thành có kỳ vọng cứng.
   Xem `testcases/lang-nghe/UI-PROBE_20260903.md` + **Q-MTTQ-82**.
 
 ### Q-MTTQ-75 · Tiêu chí nhãn báo cáo tiến độ: đạt tiến độ với chậm tiến độ tính theo gì
-- **Điền vào:** `LUONG-HE-THONG.md` §3.5
+- **Điền vào:** `LUONG-HE-THONG.md` §3.5 · `decisions.md` D-RFT-91
 - **Vấn đề:** ghi chú 316-992 có 4 nhãn nhưng không nói nhãn dựa vào SLA hay dựa vào bước
-- **Ảnh hưởng:** `LN_82`
-- **Cần ai trả lời:** BA
+- **BA trả lời một phần (2026-09-15):** báo cáo **tự lập**; hoàn thành = kiến nghị đã xử lý; chưa hoàn thành; **chậm tiến độ = vượt SLA đã cài**. Chưa nói rõ «đạt tiến độ» tính thế nào (còn trong hạn? đang xử lý?)
+- **BA bổ sung (2026-09-17 · Phuong chuyển):** chưa hoàn thành + **còn trong hạn** → chỉ **«Chưa hoàn thành»**; quá tiến độ + chưa hoàn thành → **«Chưa hoàn thành, Chậm tiến độ»**. (Không gắn «đạt tiến độ» cho case chưa xong trong hạn.)
+- **Đo UAT 15/09 + 17/09:** hệ vẫn ghi «Chưa hoàn thành, đạt tiến độ» cho case trong hạn → **lệch** rule mới
+- **QA 17/09:** đã log **L-25** · ADO Portal **#8081**
+- **Ảnh hưởng:** `LN_82` · `LN_187`…`LN_191`
+- **Còn treo:** nhãn khi **đã hoàn thành** có giữ «đạt tiến độ» không (BA chưa nói)
+- **Trạng thái:** rule chưa-xong **đã chốt + đã vào sổ + đã có Issue ADO**; phần «Hoàn thành, …» còn mở
 
 ### Q-MTTQ-76 · Nhánh Trung ương (`QT_TINH` B5 · `CENTRAL_FOLLOWING`) còn dùng không
 - **Điền vào:** `docs/update/lang-nghe-dan-noi/UPDATE.md` Đ-04
@@ -163,6 +168,9 @@ thành có kỳ vọng cứng.
   luồng gửi ẩn danh + CAPTCHA + mã tra cứu** (không cần đăng nhập) — bằng chứng mạnh rằng luồng cũ
   **còn sống**, ít nhất trên kênh app. Bài "Hướng dẫn" trong tab Tin tức của app cũng ghi rõ
   "không cần đăng nhập". Xem `testcases/lang-nghe/UI-PROBE_20260903.md` §2.2 + §3.
+- **Cập nhật 2026-09-16 (Web — Phuong chốt D-RFT-92):** Web bắt ĐK/ĐN để gửi; ẩn danh chỉ che công khai,
+  admin vẫn thấy. `/gui-phan-anh` là form đang dùng trên Web UAT. **Chưa đóng hết** — còn App (Q-82)
+  và câu «có cổng mới tách khỏi `/gui-phan-anh` không».
 
 ---
 
@@ -264,7 +272,40 @@ vọng cứng.
 
 ## Tạm dừng — Dev chưa làm wave chỉnh sửa (2026-09-09)
 
-- **Dev báo:** tạm thời **chưa làm** các chức năng mới (Excel `docs/Yêu cầu chỉnh sửa Lắng nghe dân nói.xlsx` / Figma D-06 trên UAT).
-- **QA:** **để lại** — không gen TC bổ sung, không ép recheck Dev cho đến khi Dev báo đã có bản.
-- **Probe cùng ngày (web + app):** hầu hết mục Excel **chưa** hiện; vẫn luồng cũ (ẩn danh · CAPTCHA · không bắt login). App login nội bộ `admin` → «Login failed» (web cùng TK OK). Chi tiết: `results/20260909-feature-matrix/MATRIX.md` · `results/mobile/2026-09-09/UI-PROBE.md`.
-- **Q-MTTQ-82** vẫn mở (app vs D-06).
+- **Cập nhật 2026-09-15 (chiều):** Excel mới — RFT = **STT 4,5,6,7,8,9,10,11,12,14,15,16**. Thêm so với sáng: **4,5,8,12,14,15**. Chi tiết `docs/RFT-EXCEL-2026-09-15.md`. QA đã chạy Web STT 5–7,9–11,16; **chưa phủ 4·8·12·14·15**.
+- **Probe 2026-09-09:** tham chiếu build cũ — chạy RFT có thể vẫn BLOCKED từng phần tới khi xác nhận build mới.
+- **Q-MTTQ-82** vẫn mở (app vs D-06); đợt RFT **không** phủ App (D-RFT-84).
+
+### Q-MTTQ-91 · Bản Excel/Sheet RFT chuẩn + ánh xạ STT
+- **Điền vào:** `docs/RFT-EXCEL-2026-09-15.md`
+- **Vấn đề:** Sheet Google Dev có thể lệch số STT so với file repo; mọi «Failed theo Excel STT N» cần một bản chuẩn
+- **Ảnh hưởng:** toàn bộ `LN_171`…`LN_204`
+- **Cần ai trả lời:** Dev/QA đối chiếu trước lượt chạy 1
+
+### Q-MTTQ-92 · Chín nhãn đối tượng có chuẩn hoá viết hoa/dấu không
+- **Điền vào:** `decisions.md` D-RFT-87 hoặc danh mục
+- **Ảnh hưởng:** `LN_174` · `LN_180`
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-93 · Tra cứu công khai không cần đăng nhập còn bật không (M-03)
+- **Điền vào:** `REVIEW-BA-CONFIRM.md` M-03
+- **Ảnh hưởng:** `LN_195` · `LN_198` (bước tra cứu)
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-94 · Màn nội bộ/cán bộ CÓ được hiện đối tượng không
+- **Điền vào:** Excel STT 6 (chỉ nói dashboard dân)
+- **Ảnh hưởng:** TC phát sinh LN_214 (chưa sinh)
+- **Cần ai trả lời:** BA
+
+### Q-MTTQ-95 · Số đối tượng tối đa chọn được trên form
+- **Điền vào:** Excel STT 5
+- **Ảnh hưởng:** TC phát sinh LN_205 (chưa sinh)
+- **Cần ai trả lời:** BA/Dev
+
+### Q-MTTQ-96 · Ban DC có được «Thêm thủ công» / CreateManual không? (R-11)
+- **Điền vào:** `docs/phanquyen/nghiep-vu.md` R-11; `testcases/phanquyen/testcase.md` (nhánh Create Ban + có thể sửa `PQ-01.6`)
+- **Phát sinh:** blueprint Ban PQ 2026-09-18 — chỗ hở Q1. Probe UAT: `BAN_DAN_CHU_*` được tick `CitizenVoice.Petitions.Create` + `CreateManual` **giống hệt** `MTTQ_*` cùng cấp.
+- **Vấn đề:** R-11 đang ghi «CHỈ MTTQ» tạo hồ sơ. Ban là vai trò riêng (C-08) nhưng cùng quyền Create → chưa chốt Ban **được** hay **không được** tạo thủ công.
+- **Ảnh hưởng:** 1 TC Create Ban **cố ý chưa gen**; không đổi `PQ-01.6` cho đến khi chốt
+- **Cần ai trả lời:** BA / khách
+- **Liên kết README:** chưa — điền R-11 khi chốt

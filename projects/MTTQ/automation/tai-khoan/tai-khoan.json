@@ -105,6 +105,16 @@
       "user": "QA-AT-ubnd-phuong-thuc-phan",
       "role": "UBND_XA_PHUONG",
       "unit": "UBND Phường Thục Phán"
+    },
+    {
+      "user": "QA-AUTOTEST-ban-xa",
+      "role": "BAN_DAN_CHU_XA_PHUONG",
+      "unit": "Ban dân chủ MTTQ Xã Đình Phong"
+    },
+    {
+      "user": "QA-AUTOTEST-ban-tinh",
+      "role": "BAN_DAN_CHU_TINH",
+      "unit": "Ban dân chủ MTTQ tỉnh Cao Bằng"
     }
   ]
 }

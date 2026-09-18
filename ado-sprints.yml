@@ -11,6 +11,9 @@ timezone: Asia/Ho_Chi_Minh
 projects:
   Portal:
     iterations:
+      - path: Portal\Sprint 34-2026 form 17-8 to 21-8
+        start: 2026-08-17
+        end: 2026-09-17
       - path: Portal\Sprint 33-2026 form 10-8 to 14-8
         start: 2026-08-10
         end: 2026-08-14
