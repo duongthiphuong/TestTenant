@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, '../../..');
-const RUN = '2026-09-16-regression-stt14-15';
+const RUN = '2026-09-18-regression-stt14-all';
 const OUT = path.join(REPO, `projects/MTTQ/results/lang-nghe-rft/${RUN}`);
 const EV = path.join(OUT, 'evidence');
 fs.mkdirSync(EV, { recursive: true });
@@ -218,37 +218,63 @@ function analyzeSameType(modals, kindRe) {
   return { hasSameType, hasUnitPicker, hasWrongTypeOnly, notes };
 }
 
+async function findHsWithChuyenChinh(page) {
+  await page.goto(`${BASE}/admin/Petitions?AccessMode=Processing`, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(1000);
+  const hrefs = await page.locator('a[href*="/Petitions/Detail/"]').evaluateAll((as) =>
+    [...new Set(as.map((a) => a.getAttribute('href')).filter(Boolean))].slice(0, 15),
+  );
+  for (const href of hrefs) {
+    await page.goto(new URL(href, BASE).toString(), { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(1000);
+    const d = await openDetail(page, href.match(/[a-f0-9-]{36}/i)?.[0]);
+    if (!d.is404 && d.buttons.some((b) => b === 'Chuyển xử lý chính')) return d;
+  }
+  return null;
+}
+
 async function probeChuyen(page, user, kindRe, tag) {
+  // STT 14: chỉ đo nút «Chuyển xử lý chính» — không click dòng lịch sử chứa chữ «chuyển»
   await page.context().clearCookies();
   await loginPage(page, user, QA_PASS);
-  await page.goto(`${BASE}/admin/Petitions/Detail/${hsXaAfterBan.id}`, { waitUntil: 'domcontentloaded' }).catch(() => {});
-  await page.waitForTimeout(1200);
   let d = await openDetail(page, hsXaAfterBan.id);
-  if (d.is404) {
-    await page.goto(`${BASE}/admin/Petitions?AccessMode=Processing`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(1000);
-    const href = await page.locator('a[href*="/Petitions/Detail/"]').first().getAttribute('href').catch(() => null);
-    if (!href) return { status: 'BLOCKED', note: `${tag}: không mở HS / list trống`, modals: [] };
-    await page.goto(new URL(href, BASE).toString(), { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(1200);
-    d = await openDetail(page, href.match(/[a-f0-9-]{36}/i)?.[0]);
+  if (d.is404 || !d.buttons.some((b) => b === 'Chuyển xử lý chính')) {
+    d = (await findHsWithChuyenChinh(page)) || d;
   }
-  const chuyen = d.buttons.filter((b) => /chuyển/i.test(b) && !/xác nhận|hủy/i.test(b));
-  const modals = [];
-  for (const t of chuyen.slice(0, 5)) {
-    await closeModal(page);
-    await clickText(page, t.slice(0, 60));
-    await page.waitForTimeout(900);
-    const m = await readModal(page);
-    modals.push({ action: t, ...m });
-    await shot(page, `${tag}-${t.slice(0, 24).replace(/\W/g, '_')}`);
-    await closeModal(page);
+  if (!d || d.is404) {
+    return { status: 'BLOCKED', note: `${tag}: không mở được HS có «Chuyển xử lý chính»`, modals: [] };
   }
+  const hasBtn = d.buttons.some((b) => b === 'Chuyển xử lý chính');
+  if (!hasBtn) {
+    return {
+      status: 'FAIL',
+      note: `Không nút «Chuyển xử lý chính». btns=${d.buttons.filter((b) => /chuyển|tiếp nhận/i.test(b)).slice(0, 12).join(';')}`,
+      modals: [],
+    };
+  }
+  await closeModal(page);
+  await clickText(page, 'Chuyển xử lý chính');
+  await page.waitForTimeout(1100);
+  // mở dropdown Syncfusion nếu có
+  await page.locator('.modal.show .e-input-group, .modal.show .e-ddl, .modal.show select').first().click({ timeout: 2000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const m = await readModal(page);
+  // bổ sung option từ popup Syncfusion
+  const eopts = await page
+    .evaluate(() =>
+      [...document.querySelectorAll('.e-popup-open .e-list-item, [role=listbox] [role=option]')]
+        .map((e) => e.innerText.trim())
+        .filter(Boolean),
+    )
+    .catch(() => []);
+  if (eopts.length) m.opts = [...new Set([...(m.opts || []), ...eopts])];
+  const modals = [{ action: 'Chuyển xử lý chính', ...m }];
+  await shot(page, `${tag}-Chuyen_xu_ly_chinh`);
+  await closeModal(page);
   const a = analyzeSameType(modals, kindRe);
   if (a.hasSameType) return { status: 'PASS', note: a.notes.join(' · '), modals, a };
-  if (chuyen.length && a.hasUnitPicker) return { status: 'FAIL', note: `Có chọn ĐV nhưng chưa cùng loại. ${a.notes.join(' · ')}`, modals, a };
-  if (chuyen.length) return { status: 'FAIL', note: `Có nút chuyển nhưng không picker xã. ${a.notes.join(' · ')}`, modals, a };
-  return { status: 'FAIL', note: `Không nút chuyển. btns=${d.buttons.slice(0, 12).join(';')}`, modals, a };
+  if (a.hasUnitPicker) return { status: 'FAIL', note: `Có chọn ĐV nhưng chưa cùng loại. ${a.notes.join(' · ')}`, modals, a };
+  return { status: 'FAIL', note: `Có «Chuyển xử lý chính» nhưng không picker xã. ${a.notes.join(' · ')}`, modals, a };
 }
 
 // ── ENV gate ──
@@ -264,7 +290,7 @@ const fingerprint = {
   base: BASE,
   expectHost: 'ubmattran-caobang.ddns.net',
   mark: MARK,
-  scope: 'regression STT14/15 all',
+  scope: 'regression STT14/15 all — sau VERIFIED L-23 (QA chọn tất cả)',
 };
 fs.writeFileSync(path.join(OUT, 'fingerprint.json'), JSON.stringify(fingerprint, null, 2));
 
@@ -531,7 +557,7 @@ const summary = { PASS: 0, FAIL: 0, BLOCKED: 0 };
 for (const r of Object.values(results)) summary[r.status] = (summary[r.status] || 0) + 1;
 
 const lines = [
-  '# Regression STT 14/15 — 2026-09-16',
+  '# Regression STT 14/15 — 2026-09-18 (sau VERIFIED L-23 · scope tất cả)',
   '',
   `| | |`,
   `|---|---|`,

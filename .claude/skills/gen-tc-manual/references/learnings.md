@@ -12,6 +12,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | Feature / nguồn | Quy tắc |
 |------|-----------------|---------|
+| 2026-09-18 | MTTQ PQ-09 Ban DC · QA `sửa đi` (= tất cả #1–#7) | **Role Ban = 2 queue (C-08):** case queue phải khóa tín hiệu 404 (`httpStatusCode=404` / «không tồn tại»), có đối chứng Ban mở được cùng id; chuỗi 09.3→09.5 chỉ dọn cuối 09.5. **CreateManual Ban** cố ý chưa gen (`Q-MTTQ-96`) — R-11 vs perm Create trùng MTTQ. **Gửi MTTQ:** bắt buộc bấm `Xác nhận` / `Xác nhận chuyển` trên modal (thiếu = HS đứng yên, FAIL oan). **PQ-09.6:** CreateManual địa bàn khác, đọc holding bằng UI admin — không phụ thuộc TK Ban xã thứ hai. **Đếm role:** Identity ≥16, không hardcode 13 (`PQ-05.1`/`PQ-08.5`). |
 | 2026-09-15 | MTTQ RFT wave 2 · QA «tự đo hết» | Blueprint STT 4/8/12/14/15 duyệt đo thực tế. Jordan Critical: cleanup guest D-01 · không PASS khi chưa chứng minh control · không Failed oan ngành dọc/khác loại (đối chứng LN_198). Xuất file `testcase_lang-nghe_20260915_w2.xlsx` riêng, không ghi đè sha lượt sáng. |
 | 2026-08-20 | HKG Smoke Shared | Bộ smoke dùng chung Web+Mobile: ghi nền tảng `[Both]`/`[Web]`/`[Mobile]` đầu tên case; không gen lại module admin đã PASS trên test report khách; chỗ lệch chữ Công bố/Công khai ghi biến thể, không Fail oan (`D-12`). |
 | 2026-08-20 | HKG Smoke Shared | Case khởi chạy phiếu từ phiên khi chưa tích hợp Meeting = `Blocked` theo D-04, không ghi Failed. |

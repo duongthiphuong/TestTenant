@@ -67,6 +67,8 @@ Nguồn: **Luồng gửi kiến nghị** (`312-17`) · **Luồng yêu cầu đă
 
 Sau đăng nhập thành công: tiếp tục gửi (autofill / không OTP khi gửi).
 
+**Autofill form gửi** (`decisions.md` **D-RFT-93**, chốt Phuong 2026-09-18): họ tên · SĐT · địa chỉ · email điền sẵn từ hồ sơ cá nhân. **SĐT chỉ đọc** trên form gửi — muốn đổi phải vào Thông tin cá nhân và xác minh lại (OTP · C-10). Các field autofill khác không bị khóa chỉ đọc bởi rule này.
+
 ### 3.3 Trường đăng ký (`316-1138`)
 
 | Trường | Bắt buộc (dấu `*` trên design) |

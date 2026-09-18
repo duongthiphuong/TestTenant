@@ -16,6 +16,7 @@ const { plain } = require('./lib/dom');
 const { val, co, bienBatBuoc } = require('../lib/cli');
 
 const CONFIRM = co('confirm');
+const INCLUDE_KEEP = co('include-keep'); // mặc định bỏ qua hồ sơ keep:true (fixture KEEP)
 const WHAT = val('what', 'all');
 
 const USER = process.env.MTTQ_ADMIN_USER || 'admin';
@@ -54,6 +55,12 @@ const MARK = 'QA-AUTOTEST';
     const remain = [];
     for (const p of list) {
       if (!p.id) { console.log(`  ? ${p.code || '(không mã)'} — thiếu id, phải xoá tay`); remain.push(p); continue; }
+      // Fixture KEEP (QA-AUTOTEST-*-KEEP / keep:true) — chỉ xoá khi --include-keep
+      if ((p.keep || /FLOW-KEEP|KEEP/i.test(p.prefix || p.code || '')) && !INCLUDE_KEEP) {
+        console.log(`  ⏭ ${p.code || p.id} — KEEP (bỏ qua; thêm --include-keep để xoá)`);
+        remain.push(p);
+        continue;
+      }
       if (!CONFIRM) { console.log(`  · ${p.code || p.id}`); remain.push(p); continue; }
 
       // Kiểm nội dung thật trước khi xoá, không chỉ tin file json cục bộ. File đó có thể đã cũ,

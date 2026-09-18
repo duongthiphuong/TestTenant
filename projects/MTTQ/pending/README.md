@@ -142,9 +142,12 @@ thành có kỳ vọng cứng.
 - **Điền vào:** `LUONG-HE-THONG.md` §3.5 · `decisions.md` D-RFT-91
 - **Vấn đề:** ghi chú 316-992 có 4 nhãn nhưng không nói nhãn dựa vào SLA hay dựa vào bước
 - **BA trả lời một phần (2026-09-15):** báo cáo **tự lập**; hoàn thành = kiến nghị đã xử lý; chưa hoàn thành; **chậm tiến độ = vượt SLA đã cài**. Chưa nói rõ «đạt tiến độ» tính thế nào (còn trong hạn? đang xử lý?)
-- **Ảnh hưởng:** `LN_82` · `LN_187`…`LN_191` (presence đã PASS; công thức «đạt» còn treo)
-- **Cần ai trả lời:** BA — chỉ còn phần **đạt tiến độ**
-- **Trạng thái:** bán mở (chậm/hoàn thành đã có; đạt chưa)
+- **BA bổ sung (2026-09-17 · Phuong chuyển):** chưa hoàn thành + **còn trong hạn** → chỉ **«Chưa hoàn thành»**; quá tiến độ + chưa hoàn thành → **«Chưa hoàn thành, Chậm tiến độ»**. (Không gắn «đạt tiến độ» cho case chưa xong trong hạn.)
+- **Đo UAT 15/09 + 17/09:** hệ vẫn ghi «Chưa hoàn thành, đạt tiến độ» cho case trong hạn → **lệch** rule mới
+- **QA 17/09:** đã log **L-25** · ADO Portal **#8081**
+- **Ảnh hưởng:** `LN_82` · `LN_187`…`LN_191`
+- **Còn treo:** nhãn khi **đã hoàn thành** có giữ «đạt tiến độ» không (BA chưa nói)
+- **Trạng thái:** rule chưa-xong **đã chốt + đã vào sổ + đã có Issue ADO**; phần «Hoàn thành, …» còn mở
 
 ### Q-MTTQ-76 · Nhánh Trung ương (`QT_TINH` B5 · `CENTRAL_FOLLOWING`) còn dùng không
 - **Điền vào:** `docs/update/lang-nghe-dan-noi/UPDATE.md` Đ-04
@@ -298,3 +301,11 @@ vọng cứng.
 - **Điền vào:** Excel STT 5
 - **Ảnh hưởng:** TC phát sinh LN_205 (chưa sinh)
 - **Cần ai trả lời:** BA/Dev
+
+### Q-MTTQ-96 · Ban DC có được «Thêm thủ công» / CreateManual không? (R-11)
+- **Điền vào:** `docs/phanquyen/nghiep-vu.md` R-11; `testcases/phanquyen/testcase.md` (nhánh Create Ban + có thể sửa `PQ-01.6`)
+- **Phát sinh:** blueprint Ban PQ 2026-09-18 — chỗ hở Q1. Probe UAT: `BAN_DAN_CHU_*` được tick `CitizenVoice.Petitions.Create` + `CreateManual` **giống hệt** `MTTQ_*` cùng cấp.
+- **Vấn đề:** R-11 đang ghi «CHỈ MTTQ» tạo hồ sơ. Ban là vai trò riêng (C-08) nhưng cùng quyền Create → chưa chốt Ban **được** hay **không được** tạo thủ công.
+- **Ảnh hưởng:** 1 TC Create Ban **cố ý chưa gen**; không đổi `PQ-01.6` cho đến khi chốt
+- **Cần ai trả lời:** BA / khách
+- **Liên kết README:** chưa — điền R-11 khi chốt

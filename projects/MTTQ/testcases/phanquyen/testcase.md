@@ -1,4 +1,4 @@
-﻿# Testcase — Phân quyền (PQ-01 … PQ-06, PQ-08)
+﻿# Testcase — Phân quyền (PQ-01 … PQ-06, PQ-08, PQ-09)
 
 > Tách ra từ CASE-LIST cũ để gom mọi thứ về phân quyền vào một chỗ.
 > File đó vẫn là nguồn chuẩn cho các nhóm khác (`PUB`, `INT`, `RPT`); file này chỉ chứa nhóm `PQ`.
@@ -203,11 +203,11 @@ Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai
 
 **PQ-05.1** [P1 · Positive · Functional] Danh sách vai trò khớp tài liệu — hoặc chênh lệch được ghi nhận
 - TĐK: `admin`.
-- Bước: 1) Liệt kê toàn bộ vai trò (2 trang) / 2) VERIFY: đếm được 13 / 3) Đối chiếu `ROLE_PERMISSION_MATRIX_V4.md` (10) và `danh-sach-chuc-nang-CHINH-THUC.xlsx` ("12 vai trò") / 4) Lập bảng chênh lệch: vai trò nào mới, nào mất, nào đổi tên / 5) VERIFY: cột `User count` khớp số tài khoản thật ở `/admin/Identity/Users` khi lọc theo vai trò đó
-- Dữ liệu: 13 vai trò §0.5
-- Kỳ vọng: Ghi nhận đầy đủ chênh lệch 3 nguồn. Vai trò `admin` (khác `ADMIN_SUPER`) cần xác định danh tính — nghi là vai trò kỹ thuật còn sót.
-- FLAG: `A7`
-- Hỏi: `Q-MTTQ-49`
+- Bước: 1) Liệt kê toàn bộ vai trò (phân trang nếu có) / 2) VERIFY: đếm được **16** (đo UAT 2026-09-18; trước đây §0.5 ghi 13) / 3) VERIFY: có đủ `BAN_DAN_CHU_XA_PHUONG` và `BAN_DAN_CHU_TINH` / 4) Đối chiếu `ROLE_PERMISSION_MATRIX_V4.md` (10) và tài liệu cũ ("12"/"13") / 5) Lập bảng chênh lệch: vai trò nào mới (ít nhất 2 Ban), nào mất, nào đổi tên / 6) VERIFY: cột `User count` khớp số tài khoản thật ở `/admin/Identity/Users` khi lọc theo vai trò đó
+- Dữ liệu: 16 vai trò trên Identity (probe `results/phanquyen/2026-09-18-ban-probe/`)
+- Kỳ vọng: Ghi nhận đầy đủ chênh lệch các nguồn. Thiếu một trong hai role Ban ⇒ FAIL. Số đếm ≠ 16 ⇒ ghi nhận chênh lệch (không tự sửa tài liệu trong case).
+- FLAG: `A7` · cập nhật 2026-09-18 (thêm Ban DC theo C-08)
+- Hỏi: `Q-MTTQ-49` · `Q-MTTQ-60`
 - Vai trò: `admin`
 
 **PQ-05.2** [P0 · Negative · Security] Không xóa được vai trò đang có người dùng
@@ -441,12 +441,12 @@ Script `automation/phanquyen/cases/pq-06.js` **giữ nguyên** — bản automat
 
 ### PQ-08.5 – 08.7 · Gán vai trò khi tạo tài khoản
 
-**PQ-08.5** [P1 · Positive · Functional] Danh sách vai trò gán được là **đủ 13**, không bị lọc theo khối
+**PQ-08.5** [P1 · Positive · Functional] Danh sách vai trò gán được là **đủ Identity hiện tại**, không bị lọc theo khối
 - TĐK: Đăng nhập `QA-AT-admin-hdnd`.
 - Bước: 1) Mở form tạo người dùng / 2) Ghi lại **toàn bộ** vai trò trong danh sách chọn / 3) Đối chiếu với `GET /api/identity/roles?MaxResultCount=1000` chạy bằng `admin` gốc / 4) Lặp lại với `QA-AT-admin-ubnd`
 - Dữ liệu: `GET /api/identity/users/assignable-roles`
-- Kỳ vọng (bất biến, `R-07`): Cả hai tài khoản thấy **đủ 13/13 vai trò**, gồm `ADMIN_SUPER` và vai trò static `admin`. Danh sách hai bên **giống hệt nhau**.
-- FLAG: `TOOL-DEVTOOLS`. Case chốt đường cơ sở của nhóm — chạy trước `PQ-08.6`.
+- Kỳ vọng (bất biến, `R-07`): Cả hai tài khoản thấy **đủ mọi vai trò trên Identity** (đo UAT 2026-09-18: **≥16**, gồm `BAN_DAN_CHU_XA_PHUONG` · `BAN_DAN_CHU_TINH` · `ADMIN_SUPER` và vai trò static `admin`). Danh sách hai bên **giống hệt nhau**. Không hardcode «13».
+- FLAG: `TOOL-DEVTOOLS`. Case chốt đường cơ sở của nhóm — chạy trước `PQ-08.6`. Cập nhật 2026-09-18 (Jordan #5).
 - Vai trò: `ADMIN_HDND`, `ADMIN_UBND`
 - **[api-friendly]**
 
@@ -522,6 +522,87 @@ Script `automation/phanquyen/cases/pq-06.js` **giữ nguyên** — bản automat
 - FLAG: `CLEANUP-REQUIRED`. Case này là cách duy nhất tách bạch hai biến (vai trò vs đơn vị) — bộ fixture chuẩn gán mỗi vai trò một đơn vị khác nhau nên **không** tách được.
 - Ghi chú: Cùng dạng với `PQ-03.4` (hai vai trò `VIEWER` — `R-10`) và `PQ-01.5` (`SO_NGANH` trùng quyền `UBND_XA`). Ba case này nên chạy cùng lượt và đọc kết quả cạnh nhau.
 - Vai trò: `ADMIN_HDND`, `ADMIN_UBND`
+
+## PQ-09 Ban DC GS&PBXH (C-08) — vai trò mới trong phân quyền
+
+> Blueprint duyệt 2026-09-18: `blueprint_ban_pq_20260918.md`. Nhánh CreateManual **cố ý chưa gen**
+> (chỗ hở Q1 → `Q-MTTQ-96`). Không đổi kỳ vọng `PQ-01.6` cho đến khi Q1 chốt.
+>
+> Tài khoản: `QA-AUTOTEST-ban-xa` · `QA-AUTOTEST-ban-tinh` (đã có trên UAT; thêm vào
+> `automation/tai-khoan/tai-khoan.json` trước khi chạy automation). Đối chứng MTTQ:
+> `QA-AT-mttq-xa-a` · `QA-AT-mttq-tinh`.
+
+### PQ-09.1 – 09.2 · Vai trò tồn tại + ma trận
+
+**PQ-09.1** [P0 · Positive · Security] Hệ có đủ 2 vai trò Ban DC trên Identity
+- TĐK: `admin`. Mở `/admin/Identity/Roles` (hoặc `GET /api/identity/roles?MaxResultCount=200`).
+- Bước: 1) Liệt kê mọi vai trò / 2) VERIFY: có `BAN_DAN_CHU_XA_PHUONG` / 3) VERIFY: có `BAN_DAN_CHU_TINH` / 4) Ghi tổng số vai trò làm bằng chứng
+- Dữ liệu: —
+- Kỳ vọng (C-08): Hai role Ban tồn tại như **vai trò riêng**, không gộp vào `MTTQ_*`. Thiếu một ⇒ FAIL.
+- FLAG: Chạy **đầu** nhóm PQ-09. Nếu cùng batch `PQ-05.1` đã PASS cùng ngày có thể SKIP có ghi chú (Jordan #7) — mặc định vẫn chạy.
+- Trace: probe 2026-09-18 — hệ 16 role, cả hai Ban có mặt.
+- Vai trò: `admin`
+- **[api-friendly]**
+
+**PQ-09.2** [P0 · Positive · Security] Ma trận quyền Ban ≡ MTTQ cùng cấp (baseline)
+- TĐK: `admin`. API quyền: `GET /api/permission-management/permissions?providerName=R&providerKey=<role>`.
+- Bước: 1) Đọc toàn bộ quyền **được cấp** của `BAN_DAN_CHU_XA_PHUONG` và `MTTQ_XA_PHUONG` / 2) So từng quyền — lập `onlyBan` / `onlyMttq` / 3) Lặp cặp `BAN_DAN_CHU_TINH` ↔ `MTTQ_TINH` / 4) VERIFY: cả hai cặp `only*` rỗng
+- Dữ liệu: —
+- Kỳ vọng (bất biến đo được): Hai cặp trùng **toàn bộ** quyền được tick. Lệch ≥1 quyền ⇒ FAIL + ghi danh sách lệch (đường cơ sở đổi — cập nhật tài liệu trước khi chạy lại queue case).
+- FLAG: Cùng dạng `R-10` (hai VIEWER cùng quyền). **Không** suy ra Ban = MTTQ về nghiệp vụ queue — queue do `PQ-09.3`…`09.5` kiểm.
+- Trace: probe 2026-09-18 — xa 20≡20 · tỉnh 21≡21.
+- Vai trò: `admin`
+- **[api-friendly]**
+
+### PQ-09.3 – 09.5 · Queue 2 vai trò (C-08) — [ST]
+
+> **Chuỗi fixture trong-batch:** HS cấp xã dùng chung `PQ-09.3` → `PQ-09.5`. **Chỉ dọn ở cuối
+> `PQ-09.5`** (hoặc sweeper cuối batch). Chạy lẻ `PQ-09.3` thì vẫn ★ dọn trong case đó.
+> (Jordan #6)
+
+**PQ-09.3** [P0 · Positive · Security] HS cấp xã mới: Ban xã mở được · MTTQ xã bị 404 khi còn Ban
+- TĐK: `QA-AUTOTEST-ban-xa` (OU *Ban dân chủ MTTQ Xã Đình Phong*) · `QA-AT-mttq-xa-a` (OU *Ủy ban MTTQ Việt Nam Xã Đình Phong*). Có quyền tạo HS thủ công bằng `admin`.
+- Bước: 1) Tạo 1 hồ sơ `QA-AUTOTEST` cấp **xã/phường**, địa bàn **Xã Đình Phong** (CreateManual) — **chưa dọn** nếu chạy liền `PQ-09.5` / 2) Đăng nhập Ban xã, mở `Detail` / 3) VERIFY: Ban mở được — URL/thân **không** khớp tín hiệu 404; bước chứa «Ban dân chủ…»; holding chứa «Ban dân chủ…Đình Phong» / 4) Đăng nhập MTTQ xã, mở **cùng** `Detail` / 5) VERIFY MTTQ bị chặn: URL hoặc thân khớp **một trong** `httpStatusCode=404` · «không tồn tại» · HTTP 404; **và** bước 3 Ban đã mở được cùng id / 6) Ghi `bangChung`: `banOk · mttqSignal · code · id`
+- Dữ liệu: 1 HS mới, prefix `QA-AUTOTEST` (dùng chung tới hết `PQ-09.5`)
+- Kỳ vọng (C-08, L-22/L-24): Khi HS còn ở hàng đợi Ban, **chỉ** Ban (đúng OU) mở được; MTTQ cùng địa bàn **không** mở được.
+- FLAG: `CLEANUP-REQUIRED` (dọn ở `PQ-09.5` hoặc khi chạy lẻ). Bước 1 thất bại → `BLOCKED`. Nếu `PQ-09.1` Failed/Blocked → Blocked.
+- Vai trò: `BAN_DAN_CHU_XA_PHUONG` + `MTTQ_XA_PHUONG`
+
+**PQ-09.4** [P0 · Positive · Security] HS cấp tỉnh mới: Ban tỉnh mở được · MTTQ tỉnh bị 404 khi còn Ban
+- TĐK: `QA-AUTOTEST-ban-tinh` · `QA-AT-mttq-tinh`.
+- Bước: 1) Tạo 1 hồ sơ `QA-AUTOTEST` cấp **tỉnh** / 2) Ban tỉnh mở `Detail` — VERIFY không khớp tín hiệu 404; bước/holding chứa «Ban dân chủ…tỉnh» / 3) MTTQ tỉnh mở cùng `Detail` — VERIFY tín hiệu 404 như `PQ-09.3` + đối chứng Ban đã mở được / 4) ★ Dọn HS tỉnh (độc lập chuỗi xã)
+- Dữ liệu: 1 HS mới cấp tỉnh, prefix `QA-AUTOTEST`
+- Kỳ vọng (C-08): Đối xứng `PQ-09.3` ở cấp tỉnh. Ghi `bangChung`: `banOk · mttqSignal · code`.
+- FLAG: `CLEANUP-REQUIRED`. Nếu `PQ-09.1` Failed/Blocked → Blocked.
+- Vai trò: `BAN_DAN_CHU_TINH` + `MTTQ_TINH`
+
+**PQ-09.5** [P0 · Positive · Functional] Sau Ban «Gửi MTTQ phân loại»: Ban mất xử lý chính · MTTQ mở được (+ chuyển ✗)
+- TĐK: HS `QA-AUTOTEST` đang ở bước Ban từ `PQ-09.3` (hoặc tạo mới Đình Phong). Ban xã + MTTQ xã.
+- Bước: 1) Ban mở HS, ghi tập nút (hướng «Gửi MTTQ phân loại») / 2) Ban **Tiếp nhận** (nếu có) → **Gửi MTTQ phân loại** / xác nhận / 3) Ban tải lại `Detail` / 4) VERIFY: **không** còn nút Tiếp nhận / Gửi MTTQ / biên soạn / 5) MTTQ xã mở cùng `Detail` / 6) VERIFY: không khớp tín hiệu 404; bước chứa «MTTQ…tiếp nhận» hoặc «phân loại» / 6b) Ban thử lại gửi MTTQ — VERIFY không còn nút / bị chặn (chuyển ✗) / 7) ★ Dọn HS chuỗi xã → đọc lại (+ tick «đã xoá» nếu có) xác nhận mất
+- Dữ liệu: 1 HS qua cổng Ban → MTTQ
+- Kỳ vọng (C-08 · A-02): Queue sang MTTQ; Ban mất xử lý chính; gửi lần hai không hợp lệ.
+- FLAG: `CLEANUP-REQUIRED` · `DESTRUCTIVE` nhẹ. Không có nút gửi ở bước 2 → `BLOCKED`. Jordan #1: bước 6b.
+- Vai trò: `BAN_DAN_CHU_XA_PHUONG` + `MTTQ_XA_PHUONG`
+
+### PQ-09.6 · Phạm vi đơn vị Ban
+
+**PQ-09.6** [P1 · Negative · Security] Ban xã Đình Phong không thấy HS đang giữ ở Ban xã khác
+- TĐK: `QA-AUTOTEST-ban-xa` (Đình Phong). **Tạo data:** `admin` CreateManual HS cấp xã địa bàn **≠ Đình Phong** (vd *Phường Thục Phán*) — holding phải là Ban của xã đó; không bắt buộc tài khoản Ban xã kia. Không tạo được trong ≤5 phút → `BLOCKED`.
+- Bước: 1) Tạo HS `QA-AUTOTEST` cấp xã địa bàn ≠ Đình Phong / 2) (Tuỳ chọn) admin xác nhận holding «Ban dân chủ» và không «Đình Phong» / 3) Đăng nhập Ban Đình Phong / 4) Tìm theo mã trên `/admin/Petitions` / 5) VERIFY: không thấy trong đang xử lý / 6) Mở thẳng `Detail/{id}` / 7) VERIFY: tín hiệu 404 như `PQ-09.3` / 8) ★ Dọn HS
+- Dữ liệu: HS Ban xã khác ≠ Đình Phong
+- Kỳ vọng (R-09): Phạm vi theo OU được gán, không theo tên vai trò Ban toàn tỉnh.
+- FLAG: `CLEANUP-REQUIRED`. Jordan #2.
+- Vai trò: `BAN_DAN_CHU_XA_PHUONG`
+
+### PQ-09.7 · Menu / màn (R-12)
+
+**PQ-09.7** [P1 · Positive · Functional] Ban xã cùng bộ màn nghiệp vụ với MTTQ xã (trừ CreateManual)
+- TĐK: `QA-AUTOTEST-ban-xa` · `QA-AT-mttq-xa-a`.
+- Bước: 1) Với từng tài khoản, thử mở: `/admin/Home` · `/admin/Petitions` · `/admin/Reports` · `/admin/Notifications` · `/admin/WorkflowConfig` · `/admin/Identity/Users` · `/admin/Catalog/PetitionCategories` / 2) Ghi bộ URL **vào được** / 3) VERIFY: hai bộ **giống hệt** / 4) **Cố ý không** so CreateManual — chờ `Q-MTTQ-96`
+- Dữ liệu: 7 URL × 2 tài khoản (khớp danh sách `PQ-05.11`)
+- Kỳ vọng (R-12): Ban = nghiệp vụ, cùng bộ màn MTTQ cùng cấp. Khác một màn ⇒ FAIL.
+- FLAG: Danh sách 7 URL **phải** khớp `PQ-05.11`; đổi một bên thì đổi cả hai (Jordan #4).
+- Vai trò: `BAN_DAN_CHU_XA_PHUONG` + `MTTQ_XA_PHUONG`
 
 ---
 
