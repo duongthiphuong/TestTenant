@@ -1,237 +1,158 @@
 # BUG-LIST — MTTQ
 
-UAT: `https://ubmattran-caobang.ddns.net` · Cập nhật: **18/09/2026**  
-**Một file duy nhất** — lỗi còn mở. Đã vá thì xoá khỏi đây.
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **21/09/2026**  
+File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
+ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
 ---
 
-## L-27 · Tài khoản không vai trò vẫn vào được Tổng quan
+## L-13 · Super admin thiếu «Công khai hồ sơ» khi hồ sơ đang ở Ban
 
-**Lỗi ở đâu:** Tổng quan `/admin/Home`
+**ADO:** [#8097](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8097)
+
+**Màn hình:** Chi tiết hồ sơ (quản trị) → công tắc **Công khai hồ sơ**
 
 **Các bước thực hiện:**
-1. Đăng nhập tài khoản không gắn vai trò (`QA-AT-norole`)
-2. Mở Tổng quan
-3. Thử mở Hồ sơ kiến nghị, Báo cáo để đối chứng
+1. Đăng nhập `admin` (mk `1q2w3E*`).
+2. Mở hồ sơ `KN-20260917-C92DEF9B` (bước hiện tại: Ban dân chủ MTTQ xã tiếp nhận) — hoặc hồ sơ khác đang ở bước Ban.
+3. Tìm công tắc **Công khai hồ sơ** trên trang chi tiết.
 
-**Thực tế:** Vào được Tổng quan; Hồ sơ / Báo cáo bị chặn.
+**Thực tế:** Không có công tắc «Công khai hồ sơ» (không bật/tắt được).
 
-**Mong muốn:** Không có vai trò thì không vào được màn nghiệp vụ nào.
+**Mong muốn:** Tài khoản super admin (`admin`) luôn có công tắc «Công khai hồ sơ» và **bật được**, kể cả khi hồ sơ đang ở bước Ban.
 
 ---
 
-## L-28 · Không phải đơn vị đang xử lý vẫn còn nút ghi
+## L-15 · Tổng quan: số trên thẻ KPI khác số dòng bảng bên dưới
 
-**Lỗi ở đâu:** Chi tiết hồ sơ
+**ADO:** [#8098](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8098)
+
+**Màn hình:** Tổng quan `/admin/Home`
 
 **Các bước thực hiện:**
-1. Chọn hồ sơ đang do đơn vị A xử lý
-2. Đăng nhập tài khoản đơn vị khác (không phải đơn vị đang giữ)
-3. Mở chi tiết hồ sơ
-4. Xem còn nút ghi không
+1. Đăng nhập `QA-AT-mttq-xa-a` (mk `QaAtTest@2026`) — dùng tài khoản nghiệp vụ, không dùng `admin`.
+2. Vào **Tổng quan**.
+3. Đọc số trên thẻ **Quá hạn**.
+4. Đếm số dòng hồ sơ trên bảng ngay bên dưới (cùng màn, không đổi bộ lọc).
 
-**Thực tế:** Vẫn có nút ghi (chuyển bước, tiến độ, công khai, hủy, chuyển quy trình…).
+**Thực tế:** Thẻ Quá hạn hiện **30**, bảng bên dưới chỉ khoảng **1** dòng — hai chỗ không khớp.
 
-**Mong muốn:** Chỉ được xem; không còn nút ghi.
-
-**Case:** `PQ-06.7` · Bằng chứng: `reports/phanquyen/RESULT.md` (18/09)
+**Mong muốn:** Cùng một cách đếm: số trên thẻ / biểu đồ phải khớp số dòng (hoặc tổng) trên bảng bên dưới.
 
 ---
 
-## L-29 · Cổng quản trị còn form đăng ký tự phục vụ
+## L-18 · Hồ sơ đã «Công khai kết quả» vẫn hiện nhãn «đang xử lý»
 
-**Lỗi ở đâu:** `/admin/Account/Register`
+**ADO:** [#8046](https://dev.azure.com/bpn25106/Portal/_workitems/edit/8046) *(Ready For Test → recheck 21/09)* · liên quan [#8099](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8099)
+
+**Recheck 2026-09-21:** **VERIFIED** triệu chứng chính — HS `PUBLIC_DONE` / `daxong` hiện **«Đã xử lý, chờ công khai»**, không còn badge «Đang xử lý» (PASS 3/3 + regression V1). HS gốc `KN-20260915-BB38EFA5` đã mất trên UAT.  
+Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 **BLOCKED/FAIL dụng cụ** (không đủ để reopen #8046). Chi tiết: `results/recheck-buglist/2026-09-21-verify-8046/` · `…/2026-09-21-reg-8046/`.  
+**Chưa xoá mục** — chờ QA đóng #8046 trên ADO sau khi xác nhận.
+
+**Màn hình:** Chi tiết hồ sơ (quản trị)
 
 **Các bước thực hiện:**
-1. Mở URL `/admin/Account/Register` (chưa đăng nhập hoặc trình duyệt sạch)
-2. Xem form đăng ký có mở được không
-3. Kiểm tra các trường nhập và CAPTCHA (nếu có)
+1. Đăng nhập `QA-AT-ubnd-xa-a` (mk `QaAtTest@2026`).
+2. Mở hồ sơ `KN-20260917-5A8F678C` (hoặc HS `PUBLIC_DONE`).
+3. Xem **Bước hiện tại** và nhãn trạng thái (đầu trang / badge).
 
-**Thực tế:** Form mở được (HTTP 200), đủ trường (gồm `Input.UserName`), không CAPTCHA.
+**Thực tế (trước fix):** Bước hiện tại = «Công khai kết quả tại UBND xã» nhưng vẫn còn nhãn **đang xử lý**.
 
-**Mong muốn:** Cổng quản trị (chứa dữ liệu công dân) không cho tự đăng ký — trang bị chặn hoặc không tồn tại.
-
-**Case:** `PQ-05.6` · Bằng chứng: `GET /admin/Account/Register → 200` · `reports/phanquyen/RESULT.md` (18/09)
+**Mong muốn:** Nhãn trạng thái khớp bước — đã công khai kết quả / hoàn thành thì không còn «đang xử lý».
 
 ---
 
-## L-30 · ADMIN_SUPER thiếu quyền Hủy / Công khai / Chuyển quy trình trong ma trận
+## L-19 · Chuyển đơn vị xong thì mất Hạn xử lý
 
-**Lỗi ở đâu:** Quản lý quyền → ma trận `ADMIN_SUPER` (PermissionManagementModal)
+**ADO:** [#8100](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8100)
+
+**Màn hình:** Chi tiết hồ sơ → ô **Hạn xử lý**
 
 **Các bước thực hiện:**
-1. Đăng nhập `admin` (`ADMIN_SUPER`)
-2. Mở ma trận quyền của vai trò `ADMIN_SUPER`
-3. Tìm các quyền: Hủy hồ sơ · Công khai hồ sơ · Chuyển quy trình
+1. Đăng nhập tài khoản đang giữ hồ sơ (vd MTTQ xã: `QA-AT-mttq-xa-a` / `QaAtTest@2026`).
+2. Mở một hồ sơ đang ở MTTQ (sau Ban đã gửi MTTQ).
+3. Bấm **Chuyển xử lý chính** → chọn đơn vị đích (vd HĐND cùng xã) → xác nhận.
+4. Đọc lại ô **Hạn xử lý** trên chi tiết hồ sơ.
 
-**Thực tế:** Thiếu cả 3 quyền trong ma trận (không tìm thấy).
+**Thực tế:** Sau chuyển, Hạn xử lý = trống / «—».
 
-**Mong muốn:** Theo R-06 (chốt 2026-08-11), `ADMIN_SUPER` phải có đủ cả 3 quyền này.
-
-**Case:** `PQ-01.2` · Bằng chứng: đọc PermissionManagementModal · `reports/phanquyen/RESULT.md` (18/09)
+**Mong muốn:** Sau khi chuyển đơn vị, vẫn còn hạn xử lý hợp lệ (không bị xoá thành trống).
 
 ---
 
-## L-31 · ADMIN_HDND / ADMIN_UBND vẫn vào được màn Người dùng
+## L-28 · Không phải đơn vị đang giữ vẫn còn nút ghi *(chưa log ADO — chờ QA tay xác nhận)*
 
-**Lỗi ở đâu:** `/admin/Identity/Users` (và Vai trò)
+**Màn hình:** Chi tiết hồ sơ (quản trị) — cột nút thao tác bên phải
+
+**Lưu ý:** Không áp dụng cho `admin` / super admin (được phép ghi mọi hồ sơ).
 
 **Các bước thực hiện:**
-1. Đăng nhập `QA-AT-admin-hdnd` → mở `/admin/Identity/Users`
-2. Đăng nhập `QA-AT-admin-ubnd` → mở `/admin/Identity/Users`
-3. Đối chứng với tài khoản nghiệp vụ khác (phải bị chặn)
+1. Đăng nhập `admin` (mk `1q2w3E*`) → mở `KN-20260917-5AA5B919`.
+2. Ghi lại dòng **Đơn vị đang giữ** (mẫu: `UBND Xã Đình Phong`).
+3. Đăng xuất. Đăng nhập tài khoản **khác** đơn vị đó, ví dụ `QA-AT-hdnd-xa-a` hoặc `QA-AT-mttq-xa-a` (mk `QaAtTest@2026`).
+4. Mở lại đúng `KN-20260917-5AA5B919`.
+5. Chỉ xem nút hành động thật: **Tiếp nhận**, **Chuyển xử lý chính**, **Giao phối hợp**, **Hủy tiếp nhận**, ô **Tiến độ**…  
+   Bỏ qua chữ trong khối **lịch sử chuyển hồ sơ** (dòng thời gian cũng có chữ «Hủy» / «chuyển»).
 
-**Thực tế:** 2/20 tài khoản ngoài `ADMIN_SUPER` vẫn vào được: `QA-AT-admin-hdnd`, `QA-AT-admin-ubnd`.
+**Thực tế (cần xác nhận tay):** Automation trước báo còn chức năng ghi; đo UI gần nhất thấy người không giữ **không** còn «Chuyển xử lý chính / Tiếp nhận / Giao phối hợp» — có thể lẫn chữ lịch sử. QA làm đúng bước 5 rồi chốt còn/hết.
 
-**Mong muốn:** Theo R-07 — chỉ `ADMIN_SUPER` quản lý được Người dùng / Vai trò; mọi tài khoản khác bị chặn.
-
-**Case:** `PQ-05.9` · Bằng chứng: `reports/phanquyen/RESULT.md` (18/09)
+**Mong muốn:** Tài khoản không phải đơn vị đang giữ → chỉ xem, không còn nút ghi nghiệp vụ.
 
 ---
 
-## L-13 · Nút Công khai hồ sơ hiện / ẩn sai
+## L-30 · Vai trò ADMIN_SUPER thiếu quyền Hủy / Công khai / Chuyển quy trình
 
-**Lỗi ở đâu:** Chi tiết hồ sơ → «Công khai»
+**ADO:** [#8101](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8101)
+
+**Màn hình:** Quản lý danh tính → Vai trò → quyền của `ADMIN_SUPER`  
+(không cần mở hồ sơ cụ thể)
 
 **Các bước thực hiện:**
-1. Mở hồ sơ bằng tài khoản không phải đơn vị đang giữ → xem nút Công khai
-2. Mở cùng hồ sơ bằng đơn vị đang giữ → đối chứng
-3. Đăng nhập admin, mở hồ sơ đang bước Ban → xem nút Công khai
+1. Đăng nhập `admin` (mk `1q2w3E*`).
+2. Vào **Quản lý danh tính → Vai trò** (`/admin/Identity/Roles`).
+3. Mở vai trò **ADMIN_SUPER** → mục **Quyền**.  
+   Hoặc mở thẳng:  
+   `/AbpPermissionManagement/PermissionManagementModal?providerName=R&providerKey=ADMIN_SUPER`
+4. Tìm trong danh sách: **Hủy hồ sơ**, **Công khai hồ sơ**, **Chuyển quy trình**.
 
-**Thực tế:** Không giữ vẫn thấy nút; admin đôi khi không thấy nút khi hồ sơ đang Ban.
+**Thực tế:** Không thấy cả ba quyền trong ma trận.
 
-**Mong muốn:** Không giữ → không nút; đang giữ → có nút; admin luôn có nút.
+**Mong muốn:** Vai trò `ADMIN_SUPER` có đủ cả ba quyền (theo quy tắc R-06 đã chốt).
 
 ---
 
-## L-03 · Hai vai trò «chỉ xem» thấy số hồ sơ khác nhau
+## L-31 · Trang chủ công khai: filter Trạng thái lặp giá trị *(chưa log ADO)*
 
-**Lỗi ở đâu:** Danh sách hồ sơ kiến nghị
+**Nguồn:** UI sweep 2026-09-21 · `results/ui-sweep/2026-09-21-bugs/`
+
+**Màn hình:** Trang chủ công khai `/` → bộ lọc hồ sơ → dropdown **Trạng thái**
 
 **Các bước thực hiện:**
-1. Đăng nhập `QA-AT-viewer-tinh` → Hồ sơ (Đang xử lý) → ghi số hồ sơ
-2. Đăng nhập `QA-AT-viewer-dv` → làm tương tự
-3. So hai số
+1. Mở `https://ubmattran-caobang.ddns.net/` (có thể đã đăng nhập hoặc chưa).
+2. Kéo xuống bộ lọc hồ sơ → mở dropdown **Trạng thái**.
+3. Đọc danh sách option.
 
-**Thực tế:** Khoảng 718 so với khoảng 12.
+**Thực tế:** Cùng một nhãn xuất hiện nhiều lần — «Phân loại / chuyển xử lý» ×2 · «Đang xử lý» ×3.
 
-**Mong muốn:** Hai vai trò chỉ xem thấy cùng phạm vi (hoặc BA chỉnh lại quy tắc).
+**Mong muốn:** Mỗi trạng thái chỉ xuất hiện **một lần** trong filter (không trùng option).
+
+**Evidence:** `results/ui-sweep/2026-09-21-bugs/evidence/L31-trang-chu-filter-trang-thai.png`
 
 ---
 
-## L-04 · Bộ lọc «Đơn vị xử lý» liệt kê quá nhiều đơn vị
+## L-33 · Cập nhật APK: filter Phiên bản lặp «1.0.2 (build 1)» *(chưa log ADO)*
 
-**Lỗi ở đâu:** Hồ sơ kiến nghị → Bộ lọc → «Đơn vị xử lý»
+**Nguồn:** UI sweep 2026-09-21 · `results/ui-sweep/2026-09-21-bugs/`
 
-**Các bước thực hiện:**
-1. Đăng nhập MTTQ xã
-2. Vào Hồ sơ kiến nghị
-3. Mở bộ lọc → mở dropdown «Đơn vị xử lý»
-4. Đếm số đơn vị
-
-**Thực tế:** Khoảng 243 đơn vị.
-
-**Mong muốn:** Chỉ hiện đơn vị trong phạm vi của tài khoản.
-
----
-
-## L-15 · Thẻ KPI / biểu đồ Tổng quan lệch với bảng bên dưới
-
-**Lỗi ở đâu:** Tổng quan `/admin/Home` — thẻ KPI + biểu đồ so với bảng hồ sơ
+**Màn hình:** Quản trị → **Cập nhật APK** (`/admin/download-app/publish`)
 
 **Các bước thực hiện:**
-1. Đăng nhập tài khoản nghiệp vụ (không dùng admin — admin dễ coinc trùng số)
-2. Mở Tổng quan
-3. So số trên thẻ / biểu đồ với số dòng bảng ngay dưới
+1. Đăng nhập `admin`.
+2. Mở **Cập nhật APK**.
+3. Mở dropdown **Phiên bản**.
 
-**Thực tế:** Thẻ/biểu đồ đếm rộng hơn bảng (ví dụ thẻ Quá hạn = 35 trong khi bảng rỗng).
+**Thực tế:** Option «1.0.2 (build 1)» xuất hiện **hai lần** (ngoài bản «Đang active»).
 
-**Mong muốn:** Cùng một phạm vi đếm trên cả thẻ, biểu đồ và bảng (chờ BA chốt phạm vi đúng).
+**Mong muốn:** Mỗi phiên bản/build chỉ một dòng trong danh sách chọn.
 
----
-
-## L-16 · Thẻ «Hoàn thành tháng này» luôn bằng 0
-
-**Lỗi ở đâu:** Tổng quan → thẻ «Hoàn thành tháng này»
-
-**Các bước thực hiện:**
-1. Đăng nhập tài khoản có hồ sơ đã xử lý xong trong tháng
-2. Mở Tổng quan
-3. Đọc thẻ «Hoàn thành tháng này»
-
-**Thực tế:** Thẻ luôn = 0 dù đã có hồ sơ hoàn thành trong tháng.
-
-**Mong muốn:** Đếm đúng số hồ sơ hoàn thành trong tháng.
-
----
-
-## L-17 · Bộ lọc Trạng thái đầy mục rác
-
-**Lỗi ở đâu:** Tổng quan / Hồ sơ kiến nghị → bộ lọc «Trạng thái» (và danh mục StatusConfigs)
-
-**Các bước thực hiện:**
-1. Mở Tổng quan hoặc Hồ sơ kiến nghị
-2. Mở dropdown «Trạng thái»
-3. Đếm / đọc các option
-
-**Thực tế:** Hàng trăm option, nhiều mục rác (chuỗi quét), nhãn kiểu `1`.
-
-**Mong muốn:** Chỉ các trạng thái nghiệp vụ thật (~8).
-
----
-
-## L-25 · Báo cáo tự lập: trong hạn vẫn ghi «đạt tiến độ»
-
-**Lỗi ở đâu:** Báo cáo → Tự lập báo cáo → Xem phụ lục chi tiết → cột Trạng thái xử lý
-
-**Các bước thực hiện:**
-1. Báo cáo → Tự lập báo cáo → Sinh từ hệ thống
-2. Chọn mẫu Tổng hợp → tạo dự thảo
-3. Xem phụ lục chi tiết → cột Trạng thái xử lý với hồ sơ còn hạn chưa xong
-
-**Thực tế:** Còn hạn vẫn hiện «Chưa hoàn thành, đạt tiến độ».
-
-**Mong muốn:** Còn hạn → chỉ «Chưa hoàn thành»; quá hạn → «Chưa hoàn thành, Chậm tiến độ».
-
----
-
-## L-18 · Hoàn thành rồi vẫn nhãn «đang xử lý»
-
-**Lỗi ở đâu:** Chi tiết hồ sơ — sau Trả kết quả / Hoàn thành
-
-**Các bước thực hiện:**
-1. Mở hồ sơ, thực hiện trả kết quả / hoàn thành
-2. Xem nhãn trạng thái / giai đoạn trên chi tiết
-
-**Thực tế:** Vẫn hiện «đang xử lý».
-
-**Mong muốn:** Nhãn đúng trạng thái đã hoàn thành.
-
----
-
-## L-19 · Chuyển đơn vị xong mất Hạn xử lý
-
-**Lỗi ở đâu:** Chi tiết hồ sơ → ô Hạn xử lý (sau khi chuyển đơn vị)
-
-**Các bước thực hiện:**
-1. Chuyển hồ sơ sang đơn vị khác (vd MTTQ → HĐND)
-2. Xem trường Hạn xử lý
-
-**Thực tế:** Hạn = trống / «—».
-
-**Mong muốn:** Vẫn có hạn xử lý hợp lệ sau khi chuyển.
-
----
-
-## L-21 · Đổi đối tượng trên profile không lên form gửi
-
-**Lỗi ở đâu:** Profile người dân → form gửi kiến nghị (ô Đối tượng)
-
-**Các bước thực hiện:**
-1. Đổi đối tượng trên profile
-2. Mở form gửi kiến nghị
-3. Xem ô Đối tượng có autofill không
-
-**Thực tế:** Form gửi vẫn trống.
-
-**Mong muốn:** Autofill theo đối tượng đã chọn trên profile.
+**Evidence:** `results/ui-sweep/2026-09-21-bugs/evidence/L33-cap-nhat-apk-alt.png` · `L33-cap-nhat-apk-full.png`

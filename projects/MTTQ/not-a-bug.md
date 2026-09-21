@@ -26,3 +26,58 @@ Mục không ghi **lý do** là mục vô dụng cho lần sau.
 - Guest **không gửi được** (`guestSent=false`) → nghiệp vụ «bắt ĐK» đã đúng.
 - Form/control còn hiện khi chưa login = lệch UI cosmetic so với “chỉ hiện sau ĐN”, **không mở đường gửi thật**.
 - Ẩn danh sau login = **đúng D-RFT-92**, không Failed.
+
+---
+
+## L-27 · `QA-AT-norole` «vào Tổng quan» — không phải bug
+
+**Chốt QA:** Phuong, 2026-09-18.
+
+Mở `/admin/Home` khi không vai trò → **điều hướng về trang công khai** `https://ubmattran-caobang.ddns.net/` (Trang chủ dân: Gửi kiến nghị / Tra cứu…), **không** vào màn Tổng quan quản trị (`/admin/Home` KPI nội bộ).
+
+FAIL automation trước = đo nhầm trang công khai (có số liệu/KPI dân) thành «vào được admin Home».
+
+Bằng chứng: `results/recheck-buglist/2026-09-18-chuan/evidence/L27-norole-home.png`
+
+---
+
+## L-29 · Đăng ký tài khoản dân — không phải bug
+
+**Chốt QA:** Phuong, 2026-09-18.
+
+Người dân **được phép đăng ký**; nhập đúng mã OTP gửi về là hợp lệ. Không log việc «còn form đăng ký» như lỗ hổng cổng quản trị.
+
+(Case PQ-05.6 từng nhắm `/admin/Account/Register` — không dùng làm bug khi nghiệp vụ ĐK dân + OTP đã chốt.)
+
+---
+
+## L-31 · ADMIN_HDND / ADMIN_UBND vào màn Người dùng — không phải bug
+
+**Chốt:** **R-07** (khách 17/08/2026) trong `docs/phanquyen/nghiep-vu.md`.
+
+`ADMIN_HDND` và `ADMIN_UBND` **được** tạo/sửa/xoá tài khoản **không giới hạn phạm vi** (mọi đơn vị, mọi vai trò kể cả `ADMIN_SUPER`). Vào `/admin/Identity/Users` là **đúng thiết kế**.
+
+PQ-05.9 («chỉ ADMIN_SUPER») **xung đột R-07** — đã chấm FAIL oan. Không log.
+
+---
+
+## L-03 · Viewer tỉnh vs đơn vị lệch số hồ sơ — không phải bug
+
+**Chốt:** **R-10** — hai vai trò cùng bộ quyền; phạm vi theo **đơn vị được gán**.  
+`VIEWER_TINH` gán OU tỉnh (~734 HS) và `VIEWER_DON_VI` gán OU xã (~12 HS) → **lệch số là đúng**, không bắt «thấy giống nhau».
+
+---
+
+## L-04 · Dropdown «Đơn vị xử lý» nhiều option — không phải bug
+
+**Chốt QA:** Phuong, 2026-09-18.
+
+Hiện **đủ đơn vị trong phạm vi / cây dưới** + có tìm kiếm là chấp nhận được. Không log chỉ vì «số option lớn» (~240).
+
+---
+
+## L-32 · HS đã xóa → 404 — hết (recheck PASS)
+
+**Chốt:** Phuong / recheck 2026-09-21 tối.
+
+Sáng probe có `/Error?httpStatusCode=404`; tối mở lại từ «Xem hồ sơ đã xóa» → chi tiết `KN-20260921-3211DF67` **hiện bình thường**. Đã gỡ khỏi `BUG-LIST`.
