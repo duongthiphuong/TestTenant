@@ -10,14 +10,19 @@ ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
 **ADO:** [#8097](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8097)
 
+**Recheck 2026-09-24 (seed mới):** **VERIFIED** — HS gốc `C92DEF9B` không tìm/không dùng được → mỗi lần verify **CreateManual** HS mới vào Ban (`QA-AUTOTEST-L13-*`).  
+HS đo: `KN-20260924-210CED81` (Ban DC MTTQ tỉnh · OU Ban tỉnh) — `admin` + `QA-AT-admin-super` có toggle + bật/tắt PASS **3/3**. Cleanup DELETE 204 · stillOpen=0.  
+Script: `testcases/_verify-L13-seed-ban.mjs` · báo cáo: `results/recheck-buglist/2026-09-24-verify-L13/LATEST-SEEDED.md`.  
+**Chưa xoá mục** — chờ QA xác nhận đóng #8097 / regression còn lại (PQ-06.10 fixture cũ · L-30 tách riêng).
+
 **Màn hình:** Chi tiết hồ sơ (quản trị) → công tắc **Công khai hồ sơ**
 
 **Các bước thực hiện:**
 1. Đăng nhập `admin` (mk `1q2w3E*`).
-2. Mở hồ sơ `KN-20260917-C92DEF9B` (bước hiện tại: Ban dân chủ MTTQ xã tiếp nhận) — hoặc hồ sơ khác đang ở bước Ban.
-3. Tìm công tắc **Công khai hồ sơ** trên trang chi tiết.
+2. Tạo HS mới vào bước Ban (CreateManual cấp xã → Ban tỉnh) — **không** phụ thuộc mã HS cũ.
+3. Tìm công tắc **Công khai hồ sơ** trên trang chi tiết; thử bật/tắt.
 
-**Thực tế:** Không có công tắc «Công khai hồ sơ» (không bật/tắt được).
+**Thực tế (lúc log):** Không có công tắc trên một số HS Ban (vd mất ĐV đang xử lý).
 
 **Mong muốn:** Tài khoản super admin (`admin`) luôn có công tắc «Công khai hồ sơ» và **bật được**, kể cả khi hồ sơ đang ở bước Ban.
 
@@ -59,24 +64,6 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Thực tế (trước fix):** Bước hiện tại = «Công khai kết quả tại UBND xã» nhưng vẫn còn nhãn **đang xử lý**.
 
 **Mong muốn:** Nhãn trạng thái khớp bước — đã công khai kết quả / hoàn thành thì không còn «đang xử lý».
-
----
-
-## L-19 · Chuyển đơn vị xong thì mất Hạn xử lý
-
-**ADO:** [#8100](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8100)
-
-**Màn hình:** Chi tiết hồ sơ → ô **Hạn xử lý**
-
-**Các bước thực hiện:**
-1. Đăng nhập tài khoản đang giữ hồ sơ (vd MTTQ xã: `QA-AT-mttq-xa-a` / `QaAtTest@2026`).
-2. Mở một hồ sơ đang ở MTTQ (sau Ban đã gửi MTTQ).
-3. Bấm **Chuyển xử lý chính** → chọn đơn vị đích (vd HĐND cùng xã) → xác nhận.
-4. Đọc lại ô **Hạn xử lý** trên chi tiết hồ sơ.
-
-**Thực tế:** Sau chuyển, Hạn xử lý = trống / «—».
-
-**Mong muốn:** Sau khi chuyển đơn vị, vẫn còn hạn xử lý hợp lệ (không bị xoá thành trống).
 
 ---
 

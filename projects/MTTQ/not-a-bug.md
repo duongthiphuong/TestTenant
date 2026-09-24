@@ -89,3 +89,29 @@ Sáng probe có `/Error?httpStatusCode=404`; tối mở lại từ «Xem hồ s�
 **Chốt QA:** Phuong, 2026-09-22 — `D-07` · `Q-MTTQ-36`.
 
 Đo UAT: hạn `CoordinatorDueAt` đã qua → ĐVPH vẫn thấy HS, vẫn Tiếp nhận, vẫn cập nhật tiến độ / Hoàn thành / file. **Không bắt** khóa theo hết hạn ngày; hết quyền khi **chuyển bước** (`INT-04.6`). Không log bug.
+
+---
+
+## L-19 / #8100 · «Chuyển đơn vị mất Hạn xử lý» — **oan** (không phải bug)
+
+**Chốt QA:** Phuong, 2026-09-24 — **gỡ sổ** · **oan cho dev**.
+
+### Vì sao từng tưởng là bug
+
+- LN_209 / regression: sau chuyển thấy Hạn=`«—»` → log L-19 / ADO #8100.
+- Nhiều lượt đo (kể cả seed QA) **trước chuyển đã «—»** rồi → chấm «mất hạn» là **sai điều kiện** (không có gì để mất).
+
+### Đối chứng đúng nghĩa (2026-09-24)
+
+Lọc «Chỉ hồ sơ quá hạn» → `KN-20260822-DEAD5437`:
+
+| | Trước | Sau chuyển UBND tỉnh → HĐND tỉnh |
+|---|---|---|
+| Hạn xử lý | `31/08/2026 (Quá hạn 24 ngày)` | **Còn nguyên** cùng ngày |
+
+Evidence: `results/recheck-buglist/2026-09-24-verify-L19-overdue-1790246658476/`
+
+### Bài học
+
+- Chỉ assert «mất hạn» khi **trước chuyển đã có ngày hạn**.
+- HS CreateManual / bước chưa sinh SLA (ô «—» sẵn) **không** dùng để chứng minh L-19.
