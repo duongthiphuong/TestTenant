@@ -309,3 +309,23 @@ vọng cứng.
 - **Ảnh hưởng:** 1 TC Create Ban **cố ý chưa gen**; không đổi `PQ-01.6` cho đến khi chốt
 - **Cần ai trả lời:** BA / khách
 - **Liên kết README:** chưa — điền R-11 khi chốt
+
+---
+
+### Q-MTTQ-97 · STT 18: Ban DC xã còn là bước tiếp nhận đầu không?
+- **Điền vào:** `docs/RFT-EXCEL-2026-09-23.md` · `decisions.md` (khi chốt)
+- **Vấn đề:** STT 18 yêu cầu mọi KN (kể cả cấp xã) bước 1 = Ban DC **TỈNH**. STT 15 + sheet hồ sơ mẫu vẫn mô tả Ban DC **xã**. Chưa chốt: xã bị hủy hoàn toàn hay chỉ KN dân Web?
+- **Ảnh hưởng:** `LN_249`…`LN_252` · `LN_259`/`LN_260` · TC cũ `LN_239`…`LN_242`
+- **Cần ai trả lời:** BA / Hoàng
+
+### Q-MTTQ-98 · STT 19: Import bỏ Ban DC → vào bước nào?
+- **Điền vào:** `docs/RFT-EXCEL-2026-09-23.md`
+- **Vấn đề:** Excel chỉ ghi «không đi qua Ban DC», không nói bước đích (MTTQ tỉnh? MTTQ xã? theo cột địa bàn file?)
+- **Ảnh hưởng:** `LN_255`…`LN_257` — thiếu đích → chỉ chấm «không ở Ban» + ghi nhận bước thực tế; không Failed oan đích sai
+- **Cần ai trả lời:** BA / Hoàng
+
+### Q-MTTQ-99 · Sheet «Các case hồ sơ mẫu» cập nhật theo STT 18 chưa?
+- **Điền vào:** Excel sheet hồ sơ mẫu / STT 13
+- **Vấn đề:** 22 case mẫu vẫn mở đầu Ban DC xã trong khi STT 18 = Ban DC tỉnh
+- **Ảnh hưởng:** STT 13 (doing) + fixture mẫu khi gen sau
+- **Cần ai trả lời:** BA / Hoài

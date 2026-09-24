@@ -81,3 +81,11 @@ Hiện **đủ đơn vị trong phạm vi / cây dưới** + có tìm kiếm là
 **Chốt:** Phuong / recheck 2026-09-21 tối.
 
 Sáng probe có `/Error?httpStatusCode=404`; tối mở lại từ «Xem hồ sơ đã xóa» → chi tiết `KN-20260921-3211DF67` **hiện bình thường**. Đã gỡ khỏi `BUG-LIST`.
+
+---
+
+## Hết hạn ngày phối hợp vẫn xem / Tiếp nhận / ghi — không phải bug
+
+**Chốt QA:** Phuong, 2026-09-22 — `D-07` · `Q-MTTQ-36`.
+
+Đo UAT: hạn `CoordinatorDueAt` đã qua → ĐVPH vẫn thấy HS, vẫn Tiếp nhận, vẫn cập nhật tiến độ / Hoàn thành / file. **Không bắt** khóa theo hết hạn ngày; hết quyền khi **chuyển bước** (`INT-04.6`). Không log bug.

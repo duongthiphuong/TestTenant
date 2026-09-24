@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, '../../..');
-const RUN = '2026-09-16-monkey-cases';
+const RUN = '2026-09-23-monkey-cases';
 const OUT = path.join(REPO, 'projects/MTTQ/results/lang-nghe-rft', RUN);
 const EV = path.join(OUT, 'evidence');
 fs.mkdirSync(EV, { recursive: true });
@@ -144,11 +144,40 @@ async function apiPetitionTotal(client, filter = '') {
   return { status: r.status, total, items };
 }
 
-async function cleanupHs(c, id, code) {
+async function cleanupHs(c, id, code, mark) {
   if (!id) return { ok: false, reason: 'no id' };
   const del = await c.json('DELETE', `/api/app/petition/${id}`);
-  const ok = del.status === 204 || del.status === 200;
-  return { ok, status: del.status, code };
+  const delOk = del.status === 204 || del.status === 200;
+
+  // D-02: đọc lại — list thường không còn; nếu có cờ đã xóa thì kiểm includeDeleted
+  const again = await apiPetitionTotal(c, code || mark || '');
+  const stillInActive = (again.items || []).some(
+    (it) => it.id === id || it.code === code || (it.content || '').includes(mark || '___'),
+  );
+  let inDeleted = null;
+  try {
+    const q = new URLSearchParams({
+      accessMode: 'Processing',
+      includeDeleted: 'true',
+      filter: code || mark || '',
+      skipCount: '0',
+      maxResultCount: '20',
+    });
+    const r = await c.json('GET', `/api/app/petition?${q}`);
+    inDeleted = (r.data?.items || []).some((it) => it.id === id || it.code === code);
+  } catch {
+    inDeleted = null;
+  }
+
+  const ok = delOk && !stillInActive;
+  return {
+    ok,
+    status: del.status,
+    code,
+    stillInActive,
+    inDeletedList: inDeleted,
+    verified: !stillInActive,
+  };
 }
 
 // ── MK-01 Tra cứu fuzz ──
@@ -373,13 +402,32 @@ try {
 }
 
 console.log('=== cleanup ===');
-const clean = await cleanupHs(hs.c, hs.id, hs.code);
+const clean = await cleanupHs(hs.c, hs.id, hs.code, MARK);
 console.log('cleanup', clean);
+
+// Quét thêm mọi HS còn MARK (phòng seed trùng / fail giữa chừng)
+const sweep = await apiPetitionTotal(hs.c, MARK);
+const leftovers = (sweep.items || []).filter(
+  (it) => (it.content || '').includes(MARK) || (it.code || '') === hs.code || it.id === hs.id,
+);
+const swept = [];
+for (const it of leftovers) {
+  const r = await cleanupHs(hs.c, it.id, it.code || hs.code, MARK);
+  swept.push({ id: it.id, code: it.code, ...r });
+}
+if (swept.length) console.log('sweep cleanup', swept);
 
 const summary = { PASS: 0, FAIL: 0, BLOCKED: 0 };
 for (const r of Object.values(cases)) summary[r.status] = (summary[r.status] || 0) + 1;
 
-const report = { fingerprint, hs: { id: hs.id, code: hs.code, ward: hs.ward }, cases, summary, cleanup: clean };
+const report = {
+  fingerprint,
+  hs: { id: hs.id, code: hs.code, ward: hs.ward },
+  cases,
+  summary,
+  cleanup: clean,
+  sweep: swept,
+};
 fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(report, null, 2));
 
 const md = [
@@ -404,12 +452,15 @@ const md = [
   `| LN_247 | MK-05 | **${cases.LN_247?.status}** | ${(cases.LN_247?.note || '').replace(/\|/g, '/')} |`,
   `| LN_248 | MK-06 | **${cases.LN_248?.status}** | ${(cases.LN_248?.note || '').replace(/\|/g, '/')} |`,
   '',
-  clean.ok ? `- Cleanup: đã xóa \`${hs.code}\`` : `- Cleanup: **CLEANUP_FAILED** status=${clean.status}`,
+  clean.ok
+    ? `- Cleanup: đã xóa \`${hs.code}\` · verified list thường không còn (stillInActive=${clean.stillInActive})`
+    : `- Cleanup: **CLEANUP_FAILED** status=${clean.status} stillInActive=${clean.stillInActive}`,
+  swept.length ? `- Sweep thêm: ${swept.length} bản ghi MARK` : '- Sweep: không còn leftover MARK',
 ].join('\n');
 fs.writeFileSync(path.join(OUT, 'REPORT.md'), md, 'utf8');
 
 console.log('\n=== SUMMARY ===', summary);
-if (!clean.ok) {
+if (!clean.ok || swept.some((s) => !s.ok && s.stillInActive)) {
   console.warn('CLEANUP_FAILED — chạy cleanup tay với filter QA-AUTOTEST-MONKEY');
   process.exitCode = 1;
 }

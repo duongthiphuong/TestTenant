@@ -145,10 +145,10 @@ Cấu trúc xác nhận 2026-08-10 — khối: thông tin hồ sơ · `Nội dun
 - TĐK: Hồ sơ ở bước bất kỳ; `FIX-14` (tài khoản thuộc đơn vị khác luồng chính).
 - Bước: 1) Bấm "Giao đơn vị phối hợp", chọn đơn vị của tài khoản `FIX-14` / 2) VERIFY: đơn vị hiện trong khối `Đơn vị phối hợp trong bước này` / 3) Đăng nhập tài khoản `FIX-14` / 4) VERIFY: **thấy** hồ sơ và mở được chi tiết / 5) VERIFY: **không** thao tác được nút chuyển bước (phối hợp ≠ xử lý chính) / 6) Chuyển hồ sơ sang bước kế / 7) VERIFY: quyền phối hợp **hết hiệu lực**, tài khoản `FIX-14` không còn thấy hồ sơ
 - Dữ liệu: —
-- Kỳ vọng (bất biến): Phối hợp cấp quyền **đọc + cập nhật trong bước**, không cấp quyền chuyển bước, và **chỉ trong phạm vi bước được giao**.
+- Kỳ vọng (bất biến): Phối hợp cấp quyền **đọc + cập nhật trong bước** (`R-02c`), không cấp quyền chuyển bước, và **chỉ trong phạm vi bước được giao**. Hết khi **chuyển bước**. **Không** kỳ vọng khóa thao tác chỉ vì hết hạn ngày (`D-07`).
 - Dọn: Gỡ đơn vị phối hợp.
-- FLAG: `SUSPECTED-GAP` — ranh giới quyền của "phối hợp" chưa có trong tài liệu nào.
-- Hỏi: `Q-MTTQ-36`
+- FLAG: —
+- Chốt: `D-07` · `Q-MTTQ-36` (2026-09-22)
 - Vai trò: `FIX-14`
 
 **INT-04.7** [P0 · Positive · Data] Lịch sử chuyển hồ sơ ghi đủ, đúng thứ tự, đúng đơn vị nguồn–đích

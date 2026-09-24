@@ -55,7 +55,7 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 |---|---|
 | `R-02a` | Người được giao xử lý làm được **mọi** thao tác — nhưng **chỉ từ bước mình được giao trở đi** |
 | `R-02b` | **Không** sửa được phần kết quả xử lý **của người khác** trên cùng hồ sơ |
-| `R-02c` | Đơn vị **đồng xử lý** (phối hợp) chỉ **cập nhật tiến độ** và **thêm file** — không hơn |
+| `R-02c` | Đơn vị **đồng xử lý** (phối hợp) chỉ **cập nhật tiến độ** và **thêm file** — không hơn. Hết hiệu lực khi **chuyển bước** (`INT-04.6`). **Không** bắt khóa thao tác khi hết hạn ngày (`D-07` · `Q-MTTQ-36`, chốt Phuong 2026-09-22) |
 
 **Tài khoản test:** 19 tài khoản `QA-AT-*` đã tồn tại (`QA-AT-mttq-tinh`, `QA-AT-hdnd-xa`,
 `QA-AT-ubnd-tinh`, `QA-AT-ubnd-xa`, `QA-AT-mttq-xa`…). Mật khẩu ở `automation/tai-khoan/` và

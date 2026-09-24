@@ -15,7 +15,7 @@
 | `Q-MTTQ-33` | Mật khẩu của các tài khoản vai trò **có sẵn** (56 `MTTQ_XA_PHUONG`…)? Không có thì chỉ kiểm được cơ chế, không kiểm được cấu hình thật đang vận hành | toàn bộ `PQ-02`, `PQ-03` |
 | ~~`Q-MTTQ-34`~~ | ~~"Chế độ xem" nghĩa là gì?~~ → **ĐÃ TRẢ LỜI 2026-08-10.** `Processing` = đang giữ · `Following` = đã chuyển đi. Xem §0.4b | `INT-03.2` · `PQ-06.4` |
 | `Q-MTTQ-35` | Bước gán "— Không gán —" trạng thái thì trạng thái hồ sơ xử lý ra sao? | `INT-04.3` |
-| `Q-MTTQ-36` | "Đơn vị phối hợp" được làm gì và hết hiệu lực khi nào? | `INT-04.6` |
+| ~~`Q-MTTQ-36`~~ | ~~"Đơn vị phối hợp" được làm gì và hết hiệu lực khi nào?~~ → **ĐÃ TRẢ LỜI 2026-09-22** (`D-07`): `R-02c`; hết khi **chuyển bước**; **không** bắt khóa theo hết hạn ngày | `INT-04.6` |
 | `Q-MTTQ-37` | SLA mỗi bước tính theo công thức nào? "Quá hạn" đếm theo hạn bước hay hạn tổng? | `INT-04.10` |
 | `Q-MTTQ-38` | Ngưỡng nghi trùng cụ thể là bao nhiêu? | `INT-05.3` |
 | `Q-MTTQ-39` | Báo cáo đã sinh là ảnh chụp hay truy vấn sống? | `RPT-01.2` |
