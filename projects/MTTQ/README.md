@@ -203,6 +203,7 @@ Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bả
 | **Hành động đặc biệt theo bước** | 4 cờ bật/tắt: Hủy tiếp nhận · Công khai · Phân loại · Kết quả/hoàn thành |
 | **Xóa mềm hồ sơ** | hồ sơ xóa vẫn còn — phải kiểm **không lọt ra trang công khai** |
 | **Đăng ký tài khoản tự phục vụ** | `/admin/Account/Register` có link ngay trang đăng nhập admin |
+| **Đổi mật khẩu** | Web dân (modal) · Web cán bộ (`/admin/Account/Manage`) · App MuMu — bộ TC `testcases/doi-mat-khau/` (`DMK_*`). ⚠ CHƯA CÓ — Q-MTTQ-100 (fixture MustChangePassword / INT-01) · Q-MTTQ-66 (policy MK) |
 
 **Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · §0.4b
 

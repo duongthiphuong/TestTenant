@@ -1,6 +1,6 @@
 # BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **21/09/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **28/09/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -143,3 +143,17 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Mong muốn:** Mỗi phiên bản/build chỉ một dòng trong danh sách chọn.
 
 **Evidence:** `results/ui-sweep/2026-09-21-bugs/evidence/L33-cap-nhat-apk-alt.png` · `L33-cap-nhat-apk-full.png`
+
+---
+
+## L-34 · Form gửi kiến nghị không ghi sẵn giới hạn 200MB
+
+**ADO:** [#8153](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8153) · Priority 4 · Issue
+
+**Nguồn:** HD_07 / APP_05 · UAT 28/09/2026
+
+**Thực tế:** Web chọn PDF 201MB thì báo «vượt quá 200 MB», nhưng form không ghi giới hạn trước đó. App chỉ thấy «Chọn tệp minh chứng (0/5)», không thấy chữ 200MB. Chưa chọn được file 201MB trên app.
+
+**Mong muốn:** Form ghi sẵn tối đa 5 tệp, mỗi tệp không quá 200MB, như trang Hướng dẫn sử dụng.
+
+**Evidence:** `results/huong-dan-su-dung/2026-09-28-file200-1790568539302/web-after-201mb.png` · `results/huong-dan-su-dung/2026-09-28-file200-mumu/11-step2.png`

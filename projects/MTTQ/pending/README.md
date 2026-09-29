@@ -329,3 +329,11 @@ vọng cứng.
 - **Vấn đề:** 22 case mẫu vẫn mở đầu Ban DC xã trong khi STT 18 = Ban DC tỉnh
 - **Ảnh hưởng:** STT 13 (doing) + fixture mẫu khi gen sau
 - **Cần ai trả lời:** BA / Hoài
+
+### Q-MTTQ-100 · Fixture MustChangePassword / INT-01 buộc đổi MK lần đầu
+- **Điền vào:** `README.md` §3 (INT) · `testcases/doi-mat-khau/` · INT-01 trong danh sách chức năng chính thức
+- **Phát sinh:** gen TC Đổi mật khẩu 2026-09-25 (Jordan #15 · blueprint Q2)
+- **Vấn đề:** INT-01 «Đăng nhập, đổi mật khẩu lần đầu» đang To do. Chưa chốt: trên UAT tạo được user với `extraProperties.MustChangePassword=true` (hoặc ShouldChangePasswordOnNextLogin) bằng API/UI Identity không; sau đổi cờ có về false không; màn buộc đổi nằm ở đâu.
+- **Ảnh hưởng:** `DMK_20` `DMK_21` — không tạo được cờ → BLOCKED, không bịa
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-100
