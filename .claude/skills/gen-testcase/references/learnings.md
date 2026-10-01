@@ -43,6 +43,19 @@ Từ khung "QA Test Design Engine" QA gửi 2026-10-01 (áp lần đầu cho Rep
 | R-14 | Checklist vùng hay sót | 2026-10-01 | Mỗi module phải tự hỏi: chưa đăng nhập / truy cập URL thẳng (P0), module chỉ đọc có thật chỉ đọc không, tổng tính trên mọi trang hay chỉ trang hiện tại, kết quả rỗng + export rỗng, double-click action chính, đổi dữ liệu ở module nguồn rồi xem lại (cross-module), hết phiên / F5 (nếu spec im lặng → Q&A) |
 | R-15 | Khung đã bake vào method | 2026-10-01 | R-07..R-14 + toàn bộ khung giờ nằm ở `test-design-engine.md` (bắt buộc mọi mode); `tc-format.md` đổi sang 11 cột + P0–P3; `techniques.md` thêm PW, BVA 7 điểm, lớp data nghiệp vụ |
 
+Từ batch Đăng nhập MTTQ (2026-10-01, QA chọn «tất cả» 57 mục Jordan):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-16 | Case sai mật khẩu dùng tài khoản test riêng | 2026-10-01 | Không dùng tài khoản admin cho case sai mật khẩu; chỉ chạy khi ngưỡng khóa tài khoản đã có đáp án; thêm dòng «hiện thông báo khóa → dừng batch, Blocked, không chấm Failed». Lỗi đã gặp: 8 lần sai trên admin có thể khóa tài khoản giữa batch |
+| R-17 | Bật công cụ đo trước hành động | 2026-10-01 | Case dùng DevTools: mở Network (tick Preserve log) trước khi bấm, không mở sau — mở sau thì «không có yêu cầu ra ngoài» luôn đạt (PASS giả, E-01) |
+| R-18 | Gửi bằng API phải giữ cookie và token | 2026-10-01 | Dùng «Copy as cURL» từ Network, chỉ sửa giá trị cần thử; phản hồi lỗi token (400) thì case chưa đo được → Blocked. Không dùng Postman trần |
+| R-19 | XSS dùng payload có dấu vết | 2026-10-01 | `document.title='XSS'` và kiểm tiêu đề tab/Console, không chỉ dựa vào `alert()` (CSP có thể chặn) |
+| R-20 | Kỳ vọng chữ thông báo chỉ khẳng định khi đã quan sát | 2026-10-01 | Chữ lấy từ localization chưa quan sát với đúng tổ hợp dữ liệu → ghi «lấy từ localization, khác thì chép nguyên văn, Blocked, báo QA», hoặc PENDING Q. Ký tự lạ/định dạng sai: chép nguyên văn + ASSUMPTION, không chấm Failed phần chữ |
+| R-21 | Hành vi quan sát trùng thì gộp; giả lập mạng chỉ ghi nhận | 2026-10-01 | Slow 3G/Offline là giả lập (R-03): chỉ ghi nhận (ASSUMPTION). «Bấm thêm lúc chờ» đã có ở case double-click → gộp vào case đó (R-13) |
+| R-22 | Case phụ thuộc kết quả case khác thì ghi rõ | 2026-10-01 | Case so sánh (DT) dùng lại kết quả case đã chạy, ghi «Đã chạy DN_xx» ở tiên quyết, không gửi thêm yêu cầu (tránh tăng số lần sai) |
+| R-23 | Phủ mặc định và hợp lệ theo từng control | 2026-10-02 | Batch Đăng nhập MTTQ: 100 TC nhưng chỉ 3 case thành công, 0 case «trạng thái mặc định», 66 case lỗi/validation. Nguyên nhân: gộp «mặc định» + «hợp lệ» của từng ô vào vài case end-to-end; né case hợp lệ vì chưa có tài khoản (lẽ ra viết case + `[PENDING]`); Jordan chỉ tìm thiếu về lỗi/bảo mật. Sửa: `test-design-engine.md` §6b (ma trận control bắt buộc), §6c (bảng happy path: UC × dạng đầu vào × vai trò × lớp dữ liệu × vòng đời; thiếu tài khoản vẫn viết case `[PENDING]`/BLOCKED), chiều review thứ 11, Phase 3/5 và Constraints của gen-tc-manual |
+
 ---
 
 ## Mẫu đã chấp nhận (không flag lại)

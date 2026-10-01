@@ -16,7 +16,7 @@ phải bỏ hoặc viết lại.
 | `ST` | State Transition | có trạng thái / workflow / vòng đời | phủ hết chuyển hợp lệ + ≥3 chuyển **không** hợp lệ |
 | `PW` | Pairwise | ≥3 tham số độc lập, tổ hợp đầy đủ quá lớn | mỗi **cặp** giá trị xuất hiện ≥1 lần |
 | `EG` | Error Guessing | luôn luôn | theo taxonomy lỗi bên dưới |
-| `CL` | Checklist-based | có UI control (input/dropdown/checkbox/toggle) | theo skill `ui-checklist` |
+| `CL` | Checklist-based | có UI control (input/dropdown/checkbox/toggle) | theo `checklist_case_theo_loai_control.md` và skill `ui-checklist` |
 | `ET` | Exploratory | luôn luôn | charter SBTM, **không phải TC** |
 
 Thứ tự áp dụng: `EP` → `BVA` (bắt buộc chạy sau EP, dựa trên biên của lớp EP) → `DT` → `ST` → `PW` → `EG` → `CL` → `ET`.
@@ -217,9 +217,11 @@ click được — **không sinh**, kể cả khi ý tưởng kiểm tra đúng 
 
 ## CL — Checklist-based
 
-Khi spec có UI control, gọi skill `ui-checklist` để duyệt behavior. Kết quả checklist tách làm 2:
-- Mục spec **đã định nghĩa rõ** → sinh TC.
-- Mục **thiếu / mơ hồ** → đẩy vào Chỗ hở của blueprint, không sinh TC đoán.
+Khi spec có UI control:
+- Sinh case theo `references/checklist_case_theo_loai_control.md`: lấy đúng mục của control, giữ nguyên toàn bộ case (xem mục «Checklist case theo loại control» ở `SKILL.md`).
+- Gọi skill `ui-checklist` để duyệt behavior spec còn thiếu. Kết quả tách làm 2:
+  - Mục spec **đã định nghĩa rõ** → sinh TC.
+  - Mục **thiếu / mơ hồ** → đẩy vào Chỗ hở của blueprint, không sinh TC đoán.
 
 ---
 

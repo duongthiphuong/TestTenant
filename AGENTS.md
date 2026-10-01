@@ -249,7 +249,9 @@ Bốn file tham chiếu mà `gen-testcase` bắt buộc đọc trước:
 - `.claude/skills/gen-testcase/references/test-design-engine.md` — pipeline 11 bước
 - `.claude/skills/gen-testcase/references/techniques.md` — kỹ thuật thiết kế ISTQB
 - `.claude/skills/gen-testcase/references/tc-format.md` — format test case
-- `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md` — độ dài và định dạng mặc định của từng loại trường. File BA gốc nằm cạnh skill.
+- `.claude/skills/gen-testcase/references/checklist_case_theo_loai_control.md` — case cần kiểm cho từng loại control, giữ nguyên toàn bộ
+
+Tham chiếu theo yêu cầu, **không tự nạp**: `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md` (độ dài và định dạng mặc định của từng loại trường). Chỉ đọc khi user yêu cầu rõ trong lượt đó.
 
 ---
 

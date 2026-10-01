@@ -70,10 +70,12 @@ Cờ tuỳ chọn:
 4. `references/api-test-design.md` — **bắt buộc đọc khi spec là Swagger/OpenAPI, một endpoint,
    hoặc tài liệu nghiệp vụ có API.** Quy định luồng 5 bước, 9 góc rủi ro, cột `Test Data`, và
    cách báo coverage. Spec không có API thì bỏ qua file này.
-5. `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md` — mặc định từng loại
-   trường (độ dài, định dạng, câu lỗi). File BA gốc: `.claude/skills/gen-testcase/Bộ quy chuẩn riêng cho các trường thông tin QC.docx`.
-   Spec màn hình ghi khác thì theo màn hình. Trường khớp mã mà spec không ghi số thì lấy số
-   trong quy chuẩn.
+5. `.claude/skills/gen-testcase/references/checklist_case_theo_loai_control.md` — **bắt buộc.** Case
+   cần kiểm cho từng loại control. Lấy đúng mục của control có trong spec và **giữ nguyên toàn bộ
+   case trong mục đó**; cách áp dụng ở mục «Checklist case theo loại control» của
+   `.claude/skills/gen-testcase/SKILL.md`. Muốn bỏ hay gộp case nào thì đưa vào blueprint cho QA duyệt.
+
+> Tạm thời **không** nạp `quy-chuan-truong-thong-tin.md`. Chỉ đọc khi user yêu cầu rõ trong lượt đó.
 
 > **[Morgan] Đã nạp format + technique + {n} quy tắc tích lũy.**
 
@@ -203,6 +205,20 @@ MA TRẬN PHỦ                EP   BVA   DT   ST   EG   CL   ET
 Mỗi `⚠0` **bắt buộc** có một dòng `Qn` tương ứng trong Chỗ hở, kèm số TC bị ảnh hưởng.
 `⚠0` không có câu hỏi = blueprint sai, làm lại.
 
+### Bảng happy path — bắt buộc in kèm cây (`test-design-engine.md` §6c, R-23)
+
+Trước ma trận control, in **BẢNG HAPPY PATH**: UC × dạng đầu vào hợp lệ × vai trò × lớp dữ liệu
+nghiệp vụ × vòng đời, mỗi ô là mã case hoặc `–` kèm lý do. UC nào chưa có case thành công thì
+**không in blueprint**. Happy path đứng đầu nhóm.
+
+### Ma trận control — bắt buộc in kèm cây (`test-design-engine.md` §6b, R-23)
+
+Dưới MA TRẬN PHỦ theo kỹ thuật, in thêm **MA TRẬN CONTROL**: mỗi control một dòng, năm cột
+`Mặc định · Hợp lệ điển hình · Biến thể hợp lệ · Không hợp lệ · Biên`, kèm tổng
+`mặc định / hợp lệ / không hợp lệ` của cả blueprint. Ô trống = chưa được in blueprint. Case
+end-to-end không thay được case theo control. Thiếu dữ liệu nghiệp vụ để chạy case hợp lệ thì vẫn
+viết case (`[PENDING Qn]` → `BLOCKED`), không bỏ.
+
 ### Cổng
 
 Sau khi in cây, **DỪNG LẠI**. Hỏi user:
@@ -211,7 +227,8 @@ Sau khi in cây, **DỪNG LẠI**. Hỏi user:
 >
 > Trước khi tôi gen, bạn xem giúp:
 > 1. Có nhánh nào **thừa** không cần test?
-> 2. Có nhánh nào **thiếu** mà tôi chưa nghĩ tới?
+> 2. Có nhánh nào **thiếu** mà tôi chưa nghĩ tới? (xem MA TRẬN CONTROL: control nào còn thiếu
+>    mặc định hoặc hợp lệ)
 > 3. Các `⚠0` — bạn cho ngưỡng luôn, hay để tôi ghi câu hỏi và bỏ trống nhánh đó?
 > 4. Priority đã hợp lý chưa?
 >
@@ -256,6 +273,15 @@ truyền: đường dẫn spec, blueprint đã duyệt, bộ TC vừa sinh (ghi 
 
 Jordan trả về danh sách issue phân mức Critical / Major / Minor — **bỏ qua** mục đã nằm trong
 `learnings.md` (mẫu đã chấp nhận / QA đã từ chối sửa).
+
+Jordan **bắt buộc** kiểm happy path trước tiên: UC nào thiếu case thành công, dạng đầu vào/vai trò/
+lớp dữ liệu nào chưa có case thành công (đối chiếu BẢNG HAPPY PATH), case bị bỏ vì «thiếu tài khoản»
+= **Critical**.
+
+Jordan **bắt buộc** chấm chiều «Phủ mặc định và hợp lệ theo từng control»: đối chiếu MA TRẬN CONTROL
+của blueprint với bộ TC thật, đếm số TC mặc định / hợp lệ / không hợp lệ của từng control, báo
+Major cho control nào thiếu cột Mặc định hoặc Hợp lệ mà không có `–`/`⚠0` giải thích. Không chỉ
+tìm thiếu sót về lỗi và bảo mật.
 
 **Morgan KHÔNG sửa gì ở pha này.** Mọi thay đổi chờ QA duyệt ở Phase 6.
 
@@ -517,6 +543,9 @@ Xoá `<OUT>/.draft_<feature>.json` sau khi xuất xong.
 - Chỉ sửa đúng các mục user gọi tên. Không sửa kèm mục khác.
 - Không xuất Excel trước khi user chốt ở Phase 6.
 - Không bịa ngưỡng, không bịa business rule, không bịa dữ liệu nghiệp vụ.
+- **Không bỏ happy path, không bỏ case vì thiếu tài khoản/dữ liệu nghiệp vụ** (`test-design-engine.md`
+  §6c, R-23): thiếu thì viết case với alias, `[PENDING Qn]`, chạy là `BLOCKED`. Chỉ thiếu **ngưỡng số**
+  mới được `⚠0`. UC chưa có happy path = chưa được in blueprint.
 - Không sinh TC không gắn được kỹ thuật nào.
 - Spec là API mà không đi theo `references/api-test-design.md` — thiếu bước coverage hoặc thiếu
   câu hỏi là **giao thiếu hàng**, không phải rút gọn.

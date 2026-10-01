@@ -62,6 +62,26 @@ Từ `K-01`, `K-02`, `K-05`, `H-01`:
 
 ---
 
+## Shared: Checklist case theo loại control (bắt buộc, giữ nguyên toàn bộ)
+
+📄 `references/checklist_case_theo_loai_control.md` — **đọc trước khi vào mode**, áp cho mọi mode sinh case từ spec có UI.
+
+Checklist liệt kê đủ case cần kiểm cho từng loại control: textbox (mã/unique, email, SĐT, URL, tìm kiếm, số/tiền, chỉ đọc, slug, textarea, mật khẩu), droplist, combobox (4 kiểu), date picker, checkbox, radio, toggle, numeric, upload (1 file, nhiều file, ảnh), rich text, link, button (gồm Làm mới, Xóa hàng loạt, Xuất file, Nhập file), popup, lưới, workflow, màn xem, CRUD, an toàn thông tin.
+
+Cách áp dụng:
+
+1. Spec có control nào → lấy **đúng mục** của loại control đó trong checklist. Control không có trong spec (hoặc chức năng không có workflow) thì bỏ cả mục, ghi rõ lý do vào blueprint.
+2. **Giữ nguyên toàn bộ case trong mục đã chọn.** Không tự lược, không gộp, không bỏ case vì "ít giá trị". Muốn bỏ hay gộp case nào thì đưa vào blueprint để QA duyệt (cổng cứng).
+3. Chỗ có `[MIN]`, `[MAX]`, `[MAX_SIZE]`… → lấy số từ spec. Spec không ghi → `⚠ HỎI QA` + ghi `pending/`, `BLOCKED`, không tự điền số (`K-01`).
+4. Nhãn `⚠ HỎI QA` và `⚠ THEO DỰ ÁN` trong checklist là câu hỏi cho QA/BA, không phải kỳ vọng. Chưa có đáp án thì case chưa chạy được, đưa vào Chỗ hở của blueprint.
+5. Nhãn `✅ ĐÃ CHỐT` (mục 20 của checklist) là kết luận QA đã xác nhận, dùng làm kỳ vọng. Spec của màn hình ghi khác thì theo spec và ghi rõ chỗ lệch.
+6. Ở phần control, checklist thắng quy tắc "tối ưu, ít trùng lặp" của `test-design-engine.md`: số lượng case theo checklist là bắt buộc.
+7. Mode auto lấy từ bộ manual đã sinh theo checklist, chỉ lọc smoke như `modes/auto.md`, không tự thêm hay bớt theo checklist.
+
+Skill `ui-checklist` vẫn dùng để soi spec thiếu behavior (Phần A/B), checklist này dùng để **sinh case**.
+
+---
+
 ## Workbook theo màn hình (bắt buộc từ 2026-10-01)
 
 Sinh case **theo từng màn hình / module chức năng**. Cả dự án dùng **một file**:
@@ -187,7 +207,11 @@ Tất cả 4 mode dùng chung:
 - **techniques.md** — kỹ thuật thiết kế ISTQB (EP, BVA, DT, ST, PW, EG, CL, ET, GRID, CROSS)
 - **learnings.md** — sổ bài học từ cả 4 mode (không lặp lại, áp dụng proactive)
 - **authz-depth.md** — phân quyền test 3 lớp (UI/Route/API, IDOR, scope, session, race, bulk, import/export)
-- **quy-chuan-truong-thong-tin.md** — mặc định độ dài, định dạng, câu lỗi của từng loại trường. File BA gốc nằm cạnh skill: `Bộ quy chuẩn riêng cho các trường thông tin QC.docx`. Spec màn hình ghi khác thì theo màn hình. Trường khớp một mã mà spec không ghi số thì lấy số trong quy chuẩn, không hỏi lại và không tự bịa số khác.
+- **checklist_case_theo_loai_control.md** — case cần kiểm cho từng loại control, bắt buộc giữ nguyên toàn bộ (xem mục «Checklist case theo loại control» ở trên)
+
+**Tham chiếu theo yêu cầu (không tự nạp):**
+
+- **quy-chuan-truong-thong-tin.md** — mặc định độ dài, định dạng, câu lỗi của từng loại trường (mã `QC-NGAN`, `QC-DAI`, `QC-CHUNG`). **Tạm thời chưa dùng.** Chỉ đọc và áp dụng khi user yêu cầu rõ trong lượt đó. Khi chưa được yêu cầu: không lấy số từ file này, ngưỡng thiếu thì vẫn `⚠ HỎI QA` như checklist. File BA gốc nằm cạnh skill: `Bộ quy chuẩn riêng cho các trường thông tin QC.docx`.
 
 ---
 

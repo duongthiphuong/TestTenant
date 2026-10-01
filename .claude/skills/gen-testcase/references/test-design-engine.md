@@ -3,7 +3,9 @@
 > Chốt 2026-10-01 từ khung "QA Test Design Engine" QA Lead gửi. Áp lần đầu cho Report Academy
 > (learnings R-07..R-14). File này là **khung tư duy**, các file khác giữ chi tiết:
 > kỹ thuật → `techniques.md` · format cột → `tc-format.md` · phân quyền → `authz-depth.md` ·
-> trường thông tin → `quy-chuan-truong-thong-tin.md` · bài học → `learnings.md`.
+> case theo từng loại control → `checklist_case_theo_loai_control.md` (bắt buộc, giữ nguyên toàn bộ) ·
+> bài học → `learnings.md`. Quy chuẩn trường thông tin `quy-chuan-truong-thong-tin.md` tạm không dùng,
+> chỉ đọc khi user yêu cầu.
 
 Mục tiêu **không phải** sinh nhiều case. Mục tiêu là bộ case **phủ requirement cao, test data mạnh,
 edge case tốt, ít trùng lặp**. Nhiều case hơn ≠ phủ tốt hơn.
@@ -100,6 +102,50 @@ nếu là lớp hay bị hỏi):
 Không sinh mọi tổ hợp mù quáng — tổ hợp lớn thì dùng rủi ro + pairwise. Dữ liệu nghiệp vụ thiếu →
 pending; dữ liệu thăm dò (chuỗi dài, emoji, `<script>`) → bắt buộc sinh (luật tối cao số 2).
 
+### 6b. Cổng phủ control — bắt buộc trước khi in blueprint (R-23)
+
+Mỗi UI control / input / tham số lập **một dòng** trong ma trận sau. Ô nào cũng phải có nội dung:
+số TC, `–` kèm lý do, hoặc `⚠0` kèm câu hỏi `Qn`. **Ô trống = blueprint chưa được in.**
+
+| Control | Mặc định | Hợp lệ điển hình | Biến thể hợp lệ | Không hợp lệ | Biên |
+|---|---|---|---|---|---|
+| (tên control) | trạng thái ban đầu: giá trị/placeholder, focus, enable/disable, hiển thị | một giá trị thật đại diện, đi hết luồng tới kết quả thành công | mỗi lớp hợp lệ khác nhau: định dạng/ký tự hợp lệ ít gặp, hoa-thường, trim khoảng trắng đầu cuối, dán, mỗi dạng định danh, mỗi vai trò | sai định dạng, trống, sai giá trị | chỉ khi spec có số |
+
+- Cột **Mặc định** và **Hợp lệ** không được gộp vào một case chạy từ đầu đến cuối. Case end-to-end
+  chứng minh luồng; case theo control chứng minh **từng control** đúng. Hai loại không thay nhau.
+- Dữ liệu nghiệp vụ để chạy case hợp lệ chưa có (tài khoản, bản ghi…) → **vẫn viết case**, expected
+  ghi `[PENDING Qn]`, lúc chạy là `BLOCKED`. Không được bỏ case vì "chưa có tài khoản" (`K-02`).
+- Cột **Biến thể hợp lệ** chỉ dùng giá trị mà spec/tài liệu đã nói là hợp lệ. Chưa chắc giá trị
+  đó hợp lệ → `⚠0` + `Qn` (không tự quyết hợp lệ).
+- Khi in blueprint, kèm cột đếm theo loại: số TC **mặc định · hợp lệ · không hợp lệ**. Nhánh nghiêng
+  hẳn về không hợp lệ thì phải nói rõ lý do, không để QA tự phát hiện.
+
+### 6c. Cổng happy path — không có thì không được in blueprint (R-23)
+
+Happy path là nền: hệ thống chưa chứng minh chạy đúng với dữ liệu đúng thì mọi case lỗi phía sau
+không có giá trị. Trước khi in blueprint, lập **bảng happy path** và điền đủ:
+
+| Chiều | Phải có ít nhất 1 case thành công cho mỗi… |
+|---|---|
+| Use case / chức năng | UC (đường đi chính tới kết quả thành công, kiểm tra kết quả quan sát được) |
+| Dạng đầu vào hợp lệ | mỗi dạng định danh / mỗi kiểu nhập khác nhau (vd username, email, số điện thoại) |
+| Vai trò / quyền | mỗi nhóm vai trò dùng chức năng này |
+| Lớp dữ liệu nghiệp vụ | mỗi lớp trạng thái dữ liệu mà spec/UI cho thấy có: đã tồn tại · không tồn tại · trùng · đã xóa · vô hiệu · bị khóa · hết hạn (lớp nào chưa có hiện tượng thì ghi `–` + lý do) |
+| Vòng đời / phiên | chuỗi thành công đầy đủ: vào → dùng → thoát → vào lại; đổi người dùng |
+
+Luật cứng:
+
+1. UC nào chưa có case happy path = **Critical**, blueprint không được in.
+2. Happy path phải đứng **đầu** nhóm trong blueprint và trong file xuất, trước các case lỗi.
+3. Thiếu dữ liệu nghiệp vụ để chạy (tài khoản theo vai trò, tài khoản khóa/vô hiệu/đã xóa, bản ghi
+   trùng) → **vẫn viết case**, dùng alias, expected `[PENDING Qn]` nếu chưa biết kết quả, lúc chạy
+   là `BLOCKED`. **Cấm** ghi «chưa sinh vì thiếu tài khoản» (`K-02`). Chỉ được bỏ khi thiếu
+   **ngưỡng số** (BVA → `⚠0` + `Qn`).
+4. Kết quả mong đợi của happy path phải là hiện tượng quan sát được (URL, tên hiển thị, dữ liệu
+   xuất hiện), không phải «hệ thống chạy đúng».
+5. Số case happy path ghi riêng trong tổng kết blueprint: `happy / mặc định / hợp lệ khác /
+   không hợp lệ`. Chỉ phủ lỗi mà happy path mỏng là blueprint chưa đạt.
+
 ## 7. Điều kiện chéo & module chéo
 
 **Chéo field/điều kiện** — không chỉ test field riêng lẻ. Tìm tổ hợp **làm đổi hành vi nghiệp vụ**:
@@ -155,9 +201,11 @@ Sau ma trận, liệt kê rõ ràng (mục trống ghi "Không có", không bỏ
 
 ## 11. Review vòng 2 (QA Lead khó tính) + tối ưu
 
-Tự review lại bộ case theo 10 chiều, mỗi chiều kết luận + danh sách case cần sửa:
+Tự review lại bộ case theo 11 chiều, mỗi chiều kết luận + danh sách case cần sửa:
 Requirement coverage · Business rule (positive+negative) · Data coverage · Logic (tổ hợp, nhánh) ·
-State (hợp lệ + không hợp lệ) · Role · Error/recovery · Cross-module · Redundancy · Testability.
+State (hợp lệ + không hợp lệ) · Role · Error/recovery · Cross-module · Redundancy · Testability ·
+**Phủ mặc định và hợp lệ theo từng control** (đối chiếu ma trận §6b: ô nào của control còn 0 TC mà
+không có `–`/`⚠0` giải thích thì là lỗi Major).
 
 Tối ưu: tối đa hoá coverage + phát hiện rủi ro + đa dạng data + phủ BR + edge case; tối thiểu hoá
 case trùng, tổ hợp vô ích, case giá trị thấp. Mọi case phải có **mục đích test rõ ràng**.
@@ -185,7 +233,8 @@ State transition, Cross-module…) · số requirement Covered / Partial / Not c
 1. Không bịa business rule.
 2. Không giả định hành vi chưa được đặc tả.
 3. Không sinh case trước khi phân tích requirement.
-4. Không chỉ phủ happy path.
+4. Không chỉ phủ happy path — **và cũng không bỏ happy path**: đủ bảng §6c (UC × dạng đầu vào ×
+   vai trò × lớp dữ liệu × vòng đời) và ma trận control §6b trước khi in blueprint.
 5. Luôn chủ động tìm biên.
 6. Luôn xét data không hợp lệ và data thiếu.
 7. Luôn xét tổ hợp liên quan.
