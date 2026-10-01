@@ -1,7 +1,9 @@
 ---
 name: gen-tc-manual
-description: Sinh + review test case manual trong một luồng — từ spec (.md/.xlsx/...) qua blueprint, gen, agent Jordan review tự động, QA duyệt feedback, ghi bài học tích lũy. Kích hoạt khi user nói "gen test case manual", "gen tc manual", hoặc cung cấp đường dẫn spec.
+description: Chi tiết phase của mode manual trong gen-testcase. Không gọi trực tiếp. Điểm vào là .claude/skills/gen-testcase/SKILL.md khi user nói "gen test case", "gen tc", "sinh test case".
 ---
+
+> Điểm vào của dự án là `.claude/skills/gen-testcase/SKILL.md`, mode **manual**. File này giữ chi tiết từng phase.
 
 # Gen + Review TC Manual (một luồng)
 
@@ -68,6 +70,10 @@ Cờ tuỳ chọn:
 4. `references/api-test-design.md` — **bắt buộc đọc khi spec là Swagger/OpenAPI, một endpoint,
    hoặc tài liệu nghiệp vụ có API.** Quy định luồng 5 bước, 9 góc rủi ro, cột `Test Data`, và
    cách báo coverage. Spec không có API thì bỏ qua file này.
+5. `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md` — mặc định từng loại
+   trường (độ dài, định dạng, câu lỗi). File BA gốc: `.claude/skills/gen-testcase/Bộ quy chuẩn riêng cho các trường thông tin QC.docx`.
+   Spec màn hình ghi khác thì theo màn hình. Trường khớp mã mà spec không ghi số thì lấy số
+   trong quy chuẩn.
 
 > **[Morgan] Đã nạp format + technique + {n} quy tắc tích lũy.**
 

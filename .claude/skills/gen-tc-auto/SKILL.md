@@ -1,7 +1,9 @@
 ---
 name: gen-tc-auto
-description: Orchestrator sinh + review automation TC trong một luồng — load manual Excel, filter smoke, expand, Riley review tự động, QA duyệt, ghi learnings. Dùng khi nhận /gen-tc-auto.
+description: Chi tiết phase của mode auto trong gen-testcase. Không gọi trực tiếp. Điểm vào là .claude/skills/gen-testcase/SKILL.md khi user muốn sinh automation từ test case manual.
 ---
+
+> Điểm vào của dự án là `.claude/skills/gen-testcase/SKILL.md`, mode **auto**. File này giữ chi tiết từng phase.
 
 # Gen + Review Automation TC (một luồng)
 

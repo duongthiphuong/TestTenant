@@ -163,8 +163,9 @@ const CASES = [
       '2. Sau khi lưu, đọc trạng thái hồ sơ\n' +
       '3. Ghi mã và tên trạng thái thực tế',
     expectedResult:
-      '2. Trạng thái là đã giải quyết / đã có kết quả, không phải hồ sơ mới đang chờ xử lý\n' +
-      '   - Vẫn ở trạng thái tiếp nhận mới / đang xử lý bước đầu: Failed\n' +
+      '2. Trạng thái hồ sơ: «Đã xử lý, chờ công khai» (mã PUBLIC_DONE)\n' +
+      '   Bước: «Công khai kết quả tại UBND xã». Quy trình: cấp xã / phường\n' +
+      '   - Khác nhãn hoặc khác bước trên: Failed\n' +
       '   - Không đọc được trạng thái: BLOCKED',
   },
   {
@@ -313,6 +314,90 @@ const CASES = [
       '   - Đang nằm ở Ban, hoặc lịch sử có bước Ban: Failed\n' +
       '   - Không tạo được hồ sơ: BLOCKED\n' +
       '   - Không đăng nhập được Ban nhưng chi tiết admin đã đủ đơn vị và lịch sử: vẫn chấm theo bước 3',
+  },
+  {
+    group: 'UC-07 Đích theo từng tình trạng import › [ST] Đang xử lý tại xã/phường',
+    id: 'IMP_18',
+    caseName: 'Tình trạng «Đang xử lý tại xã/phường» — hồ sơ vào bước UBND xã tiếp nhận',
+    priority: 'High',
+    prerequisites:
+      `${WEB}\n${PREFIX}\n` +
+      '- Xã/Phường: «HĐND Phường Thục Phán». Không điền đơn vị phối hợp\n' +
+      '- Mong muốn lấy từ nhãn «Sẽ lưu» trên màn xem trước ngày 01/10/2026. Chưa có văn bản BA riêng cho bảng ánh xạ',
+    steps:
+      '1. Seed 1 dòng QA-AUTOTEST-IMP-TT-DANG, tình trạng «Đang xử lý tại xã/phường»\n' +
+      '2. Kiểm tra xem trước: đọc trạng thái, bước, quy trình ở cột Sẽ lưu\n' +
+      '3. Lưu + Đồng ý. Mở chi tiết hồ sơ, đọc lại trạng thái và bước\n' +
+      '4. ★ Dọn hồ sơ',
+    expectedResult:
+      '2–3. Trạng thái: «UBND tiếp nhận/giao xử lý» (ASSIGNED_UBND)\n' +
+      '   Bước: «UBND xã tiếp nhận xử lý». Quy trình: cấp xã / phường\n' +
+      '   Xem trước và chi tiết sau lưu phải cùng nhãn\n' +
+      '   - Khác nhãn hoặc khác bước: Failed\n' +
+      '   - Dòng không hợp lệ: BLOCKED, ghi nguyên văn lỗi',
+  },
+  {
+    group: 'UC-07 Đích theo từng tình trạng import › [ST] Đã nộp lên HĐND tỉnh',
+    id: 'IMP_19',
+    caseName: 'Tình trạng «Đã nộp lên HĐND tỉnh» — hồ sơ vào bước phân loại HĐND tỉnh',
+    priority: 'High',
+    prerequisites:
+      `${WEB}\n${PREFIX}\n` +
+      '- Xã/Phường: «Ủy ban MTTQ Việt Nam Phường Thục Phán»\n' +
+      '- Mong muốn lấy từ nhãn «Sẽ lưu» ngày 01/10/2026',
+    steps:
+      '1. Seed 1 dòng QA-AUTOTEST-IMP-TT-HDND, tình trạng «Đã nộp lên HĐND tỉnh»\n' +
+      '2. Kiểm tra xem trước, đọc cột Sẽ lưu\n' +
+      '3. Lưu + Đồng ý, mở chi tiết\n' +
+      '4. ★ Dọn hồ sơ',
+    expectedResult:
+      '2–3. Trạng thái: «MTTQ đã phân loại» (CLASSIFIED_MTTQ)\n' +
+      '   Bước: «Phân loại tại HĐND tỉnh». Quy trình: cấp tỉnh\n' +
+      '   Xem trước và chi tiết sau lưu phải cùng nhãn\n' +
+      '   - Khác nhãn hoặc khác bước: Failed\n' +
+      '   - Dòng không hợp lệ: BLOCKED, ghi nguyên văn lỗi',
+  },
+  {
+    group: 'UC-07 Đích theo từng tình trạng import › [ST] Đã trình UBND tỉnh',
+    id: 'IMP_20',
+    caseName: 'Tình trạng «Đã trình UBND tỉnh» — hồ sơ vào bước UBND tỉnh tiếp nhận',
+    priority: 'High',
+    prerequisites:
+      `${WEB}\n${PREFIX}\n` +
+      '- Xã/Phường: «Ủy ban MTTQ Việt Nam Phường Thục Phán»\n' +
+      '- Mong muốn lấy từ nhãn «Sẽ lưu» ngày 01/10/2026',
+    steps:
+      '1. Seed 1 dòng QA-AUTOTEST-IMP-TT-UBND, tình trạng «Đã trình UBND tỉnh»\n' +
+      '2. Kiểm tra xem trước, đọc cột Sẽ lưu\n' +
+      '3. Lưu + Đồng ý, mở chi tiết\n' +
+      '4. ★ Dọn hồ sơ',
+    expectedResult:
+      '2–3. Trạng thái: «HĐND đã phân loại» (CLASSIFIED_HDND)\n' +
+      '   Bước: «Tiếp nhận và giao xử lý tại UBND tỉnh». Quy trình: cấp tỉnh\n' +
+      '   Xem trước và chi tiết sau lưu phải cùng nhãn\n' +
+      '   - Khác nhãn hoặc khác bước: Failed\n' +
+      '   - Dòng không hợp lệ: BLOCKED, ghi nguyên văn lỗi',
+  },
+  {
+    group: 'UC-07 Đích theo từng tình trạng import › [ST] Đã giao sở/ngành',
+    id: 'IMP_21',
+    caseName: 'Tình trạng «Đã giao sở/ngành» — hồ sơ vào bước sở ngành xử lý',
+    priority: 'High',
+    prerequisites:
+      `${WEB}\n${PREFIX}\n` +
+      '- Xã/Phường: «Ủy ban MTTQ Việt Nam Phường Thục Phán». Đơn vị xử lý chính: «Sở Nội vụ» (có trong DanhMuc)\n' +
+      '- Mong muốn lấy từ nhãn «Sẽ lưu» ngày 01/10/2026',
+    steps:
+      '1. Seed 1 dòng QA-AUTOTEST-IMP-TT-SO, tình trạng «Đã giao sở/ngành», đơn vị xử lý chính «Sở Nội vụ»\n' +
+      '2. Kiểm tra xem trước, đọc cột Sẽ lưu\n' +
+      '3. Lưu + Đồng ý, mở chi tiết\n' +
+      '4. ★ Dọn hồ sơ',
+    expectedResult:
+      '2–3. Trạng thái: «Đang xử lý» (IN_PROGRESS)\n' +
+      '   Bước: «Sở ban ngành thẩm định, xử lý, gửi kết quả». Quy trình: cấp tỉnh\n' +
+      '   Xem trước và chi tiết sau lưu phải cùng nhãn\n' +
+      '   - Khác nhãn hoặc khác bước: Failed\n' +
+      '   - Dòng không hợp lệ: BLOCKED, ghi nguyên văn lỗi',
   },
 ];
 

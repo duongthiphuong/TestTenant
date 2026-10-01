@@ -174,9 +174,8 @@ Sau khi dev sửa: chạy lại đúng nhóm case liên quan (`/run-tc <project>
 
 | Skill | Khi nào | Đầu ra |
 |---|---|---|
-| `gen-tc-manual` | có spec, chưa có test case (gồm agent Jordan review) | blueprint ASCII → `.xlsx` TC tiếng Việt + charter exploratory + sổ câu hỏi |
+| `gen-testcase` | có spec hoặc TC manual, muốn sinh test case. Mode: `manual` · `auto` · `otd` · `tcgen` | blueprint + Excel (manual), JSON automation (auto), sheet OTD, hoặc atom+gate (tcgen) |
 | `ui-checklist` | spec có UI control (input/dropdown/checkbox…) | danh sách behavior spec chưa định nghĩa |
-| `gen-tc-auto` | có manual TC, muốn sinh automation (gồm agent Riley review) | `auto-testcase.json` |
 | `run-tc` | **chạy test trên hệ thống thật** | result JSON + `BATCH-REPORT.md` + `QUESTIONS.md` + bằng chứng |
 | `log-bug` | sau batch test, log Bug lên Azure DevOps (cổng QA) | work item ADO + cập nhật `BUG-LIST.md` |
 
@@ -191,7 +190,7 @@ của Portal, áp được cho mọi dự án.
 ### Luồng đầy đủ
 
 ```
-spec ──► /gen-tc-manual ──► blueprint ASCII ──🚪 bạn duyệt "đủ loại chưa"
+spec ──► /gen-testcase manual ──► blueprint ASCII ──🚪 bạn duyệt "đủ loại chưa"
                                 │
                                 ▼ gen TC theo kỹ thuật EP · BVA · DT · ST · EG · CL
                           agent Jordan review ──► CHỈ tìm lỗi, không sửa
@@ -201,7 +200,7 @@ spec ──► /gen-tc-manual ──► blueprint ASCII ──🚪 bạn duyệt
                                 │
                 ┌───────────────┴───────────────┐
                 ▼                               ▼
-        /gen-tc-auto                        /run-tc
+        /gen-testcase auto                  /run-tc
       lọc smoke → auto TC              lane ui · api · security · perf · et
                 │                               │
         agent Riley review                      ▼
@@ -234,9 +233,9 @@ trình chỉ nằm ở một chỗ duy nhất** — `.claude/skills/`. Bên `.cu
 Gõ trong khung chat của Cursor (Agent mode), kèm tham số sau tên lệnh:
 
 ```
-/gen-tc-manual     OTD/04-disclosure-v2.md
+/gen-testcase      manual OTD/04-disclosure-v2.md
 /ui-checklist      docs/payment-flow.md
-/gen-tc-auto       one-time-tournament
+/gen-testcase      auto one-time-tournament
 /run-tc            Portal --lane api,security
 /log-bug           MTTQ --source=engine --path=projects/MTTQ/automation/qa/engine/results/RESULT-latest.json --testId=PQ-01.2
                    ↑ gợi ý: <Portal|Lumina|MTTQ> [--source=...] [--path=...] [--testId=...]
@@ -355,8 +354,8 @@ Postman truy ra đúng người, không phải một tài khoản dùng chung v�
 Gốc kho chỉ chứa thứ **dùng chung**. Mọi thứ còn lại nằm trong thư mục của dự án sở hữu nó.
 
 ```
-.claude/skills/        quy trình — gen-tc-manual (+ references/), ui-checklist,
-                       gen-tc-auto, run-tc, log-bug
+.claude/skills/        quy trình — gen-testcase (+ modes/, references/),
+                       ui-checklist, run-tc, log-bug
                        ← NGUỒN SỰ THẬT DUY NHẤT, sửa quy trình là sửa ở đây
 .claude/agents/        agent phụ (debugger, generator, refactorer, reviewer)
 .cursor/commands/      file mỏng trỏ về .claude/skills/ — để gõ /lệnh trong Cursor

@@ -1,0 +1,106 @@
+# Bài học tích lũy — gen-testcase (manual + auto + otd + tcgen)
+
+Tích hợp learnings từ `claude_QC/gen-tc-manual`, `claude_QC/gen-tc-auto`, `tcgen/references`.
+
+Mỗi lần QA duyệt case (mode manual, auto, otd, tcgen), sau khi chốt:
+- **Quy tắc team đã chốt:** rút quy tắc ngắn từ sửa của QA
+- **Mẫu đã chấp nhận:** format/pattern QA chấp nhận (không flag lại)
+- **Phát hiện đã báo nhưng QA giữ nguyên:** AI báo cái này sai nhưng QA không sửa + lý do
+
+Nguyên tắc: **không lặp lại lỗi đã chốt.**
+
+---
+
+## Quy tắc team đã chốt
+
+Từ các batch test manual (mode manual + auto):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-01 | Không bịa ngưỡng số | 2026-08-20 (Module 07) | Spec không có số → ghi pending, không BVA giả |
+| R-02 | Hai loại dữ liệu | 2026-08-20 | Dữ liệu nghiệp vụ ≠ thăm dò (emoji, script, file lớn) |
+| R-03 | Case QA tự chạy được | 2026-08-20 | Cấm: gọi hàm nội bộ, giả lập, performance, mất mạng, lỗi chung chung |
+
+Từ các batch test tcgen (atom + gate):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-04 | Atom buộc tới bước | 2026-09-27 | Mỗi bước phải có ≥1 atom, độ phủ sau chạy tính được |
+| R-05 | Writer cách ly | 2026-09-27 | Writer ≤8 atom/lô, không thấy cả spec |
+| R-06 | UNCOVERED lộ | 2026-09-27 | Critic bị cấm nói "đủ", mọi gap phải nằm trong output |
+
+Từ khung "QA Test Design Engine" QA gửi 2026-10-01 (áp lần đầu cho Report Academy — `output/patch_report_review_v2_20261001.py`):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-07 | Không đổi giả định thành expected | 2026-10-01 | Spec không nói → expected ghi `[PENDING Q&A #n] …` (ghi nhận, chưa chấm) hoặc `[ASSUMPTION — error guessing] …`; mỗi PENDING phải có dòng Q&A tương ứng. Lỗi đã gặp: tự đặt màu đỏ cho Expired, search trim/không phân biệt hoa-thường, export sau Search ra K dòng |
+| R-08 | Priority P0–P3 theo rủi ro | 2026-10-01 | P0 luồng chính / bảo mật / output gửi client · P1 business rule chính · P2 chức năng thường · P3 nhỏ/cosmetic. Thay cho High/Medium/Low |
+| R-09 | Cột bắt buộc thêm | 2026-10-01 | Test Data (lớp dữ liệu + giá trị, ghi rõ min−1/min/max… nếu BVA), Kỹ thuật, Coverage Category (Happy path/Positive/Negative/Validation/Boundary/Business rule/Combination/Permission/State transition/Error handling/Cross-module/Output conformance) |
+| R-10 | Test data phải có thật trong màn đang test | 2026-10-01 | Không dùng ID ảo kiểu "P-1001", "W-2201"; không search theo cột mà report không có (r0104 không có Weld No). Dùng định dạng dữ liệu thật của hệ thống / template |
+| R-11 | BVA đúng biên | 2026-10-01 | Case vi phạm phải nằm ngay sau biên (Date From = To + 1 ngày, không cách 10 ngày) và có case ĐÚNG biên hợp lệ (From = To). Rule "tối đa N" phải có case N+1 (vd r016 5 kết quả/quý) |
+| R-12 | Ma trận phủ + gap là output bắt buộc | 2026-10-01 | Sheet Coverage: mục spec → TC IDs → Covered/Partial/Not covered/Pending + gap; dashboard đếm theo Priority, Coverage Category, trạng thái phủ, số case PENDING |
+| R-13 | Gộp case trùng hành vi | 2026-10-01 | Case "parity" chỉ đổi report mà cùng hành vi → gộp 1 case nhiều bước; case con nằm trọn trong case khác (vd khổ giấy r0104 ⊂ case so template) → xoá, ghi lý do. Kiểm lại ID tham chiếu chéo giữa các case |
+| R-14 | Checklist vùng hay sót | 2026-10-01 | Mỗi module phải tự hỏi: chưa đăng nhập / truy cập URL thẳng (P0), module chỉ đọc có thật chỉ đọc không, tổng tính trên mọi trang hay chỉ trang hiện tại, kết quả rỗng + export rỗng, double-click action chính, đổi dữ liệu ở module nguồn rồi xem lại (cross-module), hết phiên / F5 (nếu spec im lặng → Q&A) |
+| R-15 | Khung đã bake vào method | 2026-10-01 | R-07..R-14 + toàn bộ khung giờ nằm ở `test-design-engine.md` (bắt buộc mọi mode); `tc-format.md` đổi sang 11 cột + P0–P3; `techniques.md` thêm PW, BVA 7 điểm, lớp data nghiệp vụ |
+
+---
+
+## Mẫu đã chấp nhận (không flag lại)
+
+Từ claude_QC learnings.md:
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Format | Dòng nhóm `UC-XX › [TAG] tên nhánh` | Technique tag mang trong Excel |
+| Format | ~~Priority 3 mức: High/Medium/Low~~ → thay bằng P0–P3 theo R-08 (2026-10-01) | Không emoji |
+| Format | Expected gạch đầu dòng khi >1 điều | Excel cell wrap text |
+| Positive | Happy path 1 case, mỗi Ax 1 case | Không gộp option dropdown vào happy |
+| Negative | Mỗi case 1 giá trị sai (EP)/1 cặp giá trị (DT) | Không gộp nhiều sai vào 1 case |
+| Edge case | Boundary min−1/min/max/max+1 | Chỉ khi spec có số cụ thể |
+
+Từ tcgen references:
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Atom | EARS format: main flow, alt A, exception E | ID chuỗi, không số |
+| Case | Markdown frontmatter + steps | Atom buộc ở từng bước |
+| Technique | EP/BVA/DT/ST/EG/CL/ET + GRID + CROSS | 11 nhóm taxonomy, 15 loại field |
+| GRID | GRID-A..G mỗi màn list bắt buộc | 7 hạng mục: columns, search, filter, sort, page, print, dedupe |
+| CROSS | CROSS-A..E dữ liệu module khác | Auto-create, auto-fill, auto-sync, auto-hold, cascade |
+
+---
+
+## Phát hiện đã báo nhưng QA giữ nguyên
+
+Từ claude_QC learnings.md:
+
+| Phát hiện | QA nói gì | Lý do |
+|---|---|---|
+| Case dùng data seed (không dựng qua UI) | Giữ nguyên | Data cụ thể chỉ test được với fixture cô lập |
+| Case ≥2 giá trị sai trong 1 expected | Giữ nguyên | Tester chạy tay thấy lỗi đầu dừng, không thấy lỗi sau |
+| Expected dùng "như mong đợi", "hoạt động bình thường" | Giữ nguyên | Có bối cảnh, không thể viết lại cụ thể |
+
+---
+
+## Cách ghi thêm (bắt đầu Phase 7.5 khi QA chốt)
+
+Khi mode manual/auto/otd/tcgen chốt (user gõ `ok`), append vào section tương ứng:
+
+```markdown
+| R-0X | [Quy tắc nếu có] | YYYY-MM-DD | [Ghi chú từ QA] |
+```
+
+Hoặc:
+
+```markdown
+| [Mẫu nếu chấp nhận] | [Chi tiết format/technique] | [Lưu ý ngữ cảnh] |
+```
+
+Hoặc:
+
+```markdown
+| [Cái gì] | [QA nói gì] | [Vì sao giữ] |
+```
+
+**Không tự thêm** — chỉ thêm khi QA nói rõ "ghi bài học này" hoặc tại Phase 7.5 rút quy tắc từ sửa của QA.
+

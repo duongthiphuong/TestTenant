@@ -237,18 +237,19 @@ Mỗi quy trình là một file `SKILL.md`. **Đọc nguyên file rồi làm the
 | Quy trình | Gọi khi | Lớp chính | File |
 |---|---|---|---|
 | **init-project** | nhận dự án mới, chưa có thư mục nào | K | `.claude/skills/init-project/SKILL.md` |
-| **gen-tc-manual** | có spec, chưa có test case (gồm agent review) | K | `.claude/skills/gen-tc-manual/SKILL.md` |
+| **gen-testcase** | có spec hoặc TC manual, muốn sinh test case (mode manual / auto / otd / tcgen) | K | `.claude/skills/gen-testcase/SKILL.md` |
 | **ui-checklist** | spec có UI control, muốn biết behavior nào chưa định nghĩa | K | `.claude/skills/ui-checklist/SKILL.md` |
-| **gen-tc-auto** | có manual TC, muốn sinh automation (gồm agent review) | K | `.claude/skills/gen-tc-auto/SKILL.md` |
 | **run-tc** | chạy test trên hệ thống thật | E · D | `.claude/skills/run-tc/SKILL.md` |
 | **analyze-failure** | có FAIL, cần phân loại trước khi bàn tới bug | E | `.claude/skills/analyze-failure/SKILL.md` |
 | **log-bug** | log Bug sau khi QA xác nhận (cổng QA) | H | `.claude/skills/log-bug/SKILL.md` |
 | **verify-bug** | dev báo đã fix, cần recheck + regression | H | `.claude/skills/verify-bug/SKILL.md` |
 | **update-knowledge** | kết thúc chu kỳ, chốt lại tri thức | K | `.claude/skills/update-knowledge/SKILL.md` |
 
-Hai file tham chiếu mà `gen-tc-manual` bắt buộc đọc trước:
-- `.claude/skills/gen-tc-manual/references/techniques.md` — kỹ thuật thiết kế ISTQB
-- `.claude/skills/gen-tc-manual/references/tc-format.md` — format test case
+Bốn file tham chiếu mà `gen-testcase` bắt buộc đọc trước:
+- `.claude/skills/gen-testcase/references/test-design-engine.md` — pipeline 11 bước
+- `.claude/skills/gen-testcase/references/techniques.md` — kỹ thuật thiết kế ISTQB
+- `.claude/skills/gen-testcase/references/tc-format.md` — format test case
+- `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md` — độ dài và định dạng mặc định của từng loại trường. File BA gốc nằm cạnh skill.
 
 ---
 
@@ -258,7 +259,7 @@ Hai file tham chiếu mà `gen-tc-manual` bắt buộc đọc trước:
 dự án mới ──► init-project (dựng 5 tầng + 4 file tri thức + README)   K-03 · K-04
                   │
                   ▼
-spec ──► gen-tc-manual (gen + Jordan review trong 1 lượt)
+spec ──► gen-testcase mode manual (gen + Jordan review trong 1 lượt)
               │
               ├─ blueprint ASCII 🚪 CỔNG 2 — QA duyệt phạm vi        K-05
               ├─ gen TC → Jordan review tự động → 🚪 QA chọn sửa      H-01
@@ -267,9 +268,9 @@ spec ──► gen-tc-manual (gen + Jordan review trong 1 lượt)
               │
       ┌───────┴───────┐
       ▼               ▼
- gen-tc-auto       run-tc
- (gen + Riley        │
-  review 1 lượt)     ├─ E-01 self-test dụng cụ đo ─── fail → không chạy
+ gen-testcase      run-tc
+ mode auto           │
+ (Riley review)      ├─ E-01 self-test dụng cụ đo ─── fail → không chạy
       │              ├─ E-02 cổng môi trường + xác nhận đúng hệ
       ▼              ├─ chạy → E-01b assertion vệ sinh
  learnings.md        │        └─ không sạch → E-04 INVALIDATED, chạy lại
@@ -289,7 +290,7 @@ spec ──► gen-tc-manual (gen + Jordan review trong 1 lượt)
                                    update-knowledge
 ```
 
-**gen-tc-manual / gen-tc-auto** gộp sinh + agent review — không cần gọi review skill riêng.
+**gen-testcase** gộp sinh + agent review — không cần gọi review skill riêng. Mode manual đọc thêm `.claude/skills/gen-tc-manual/SKILL.md`. Mode auto đọc thêm `.claude/skills/gen-tc-auto/SKILL.md`.
 
 ---
 

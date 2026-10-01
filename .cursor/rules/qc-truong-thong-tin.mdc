@@ -1,0 +1,13 @@
+---
+description: Quy chuẩn trường thông tin dùng chung khi viết hoặc chấm test case. Bản đủ nằm trong skill gen-testcase.
+alwaysApply: false
+globs: ["projects/**/testcases/**", "projects/**/docs/**", "docs/**", "**/*.docx"]
+---
+
+# Quy chuẩn trường thông tin
+
+Đọc và làm theo `.claude/skills/gen-testcase/references/quy-chuan-truong-thong-tin.md`.
+
+File BA gốc: `.claude/skills/gen-testcase/Bộ quy chuẩn riêng cho các trường thông tin QC.docx`.
+
+Màn hình ghi khác trong đặc tả thì theo màn hình. Chỗ file gốc nói hai ý thì theo chữ **Tạm** trong file quy chuẩn của skill.

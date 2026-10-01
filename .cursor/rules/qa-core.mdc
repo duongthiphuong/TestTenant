@@ -47,9 +47,8 @@ Test case, báo cáo, câu hỏi: **tiếng Việt UTF-8 có dấu**, không ngo
 
 | Việc | Đọc file này rồi làm theo |
 |---|---|
-| sinh test case manual từ spec | `.claude/skills/gen-tc-manual/SKILL.md` |
+| sinh test case (manual, auto, otd, tcgen) | `.claude/skills/gen-testcase/SKILL.md` |
 | soi spec xem UI control thiếu behavior gì | `.claude/skills/ui-checklist/SKILL.md` |
-| sinh automation TC từ manual TC | `.claude/skills/gen-tc-auto/SKILL.md` |
 | chạy test trên hệ thống thật | `.claude/skills/run-tc/SKILL.md` |
 
 Đọc **nguyên file** rồi làm theo **từng phase**, không làm tắt, không bỏ cổng chờ người.

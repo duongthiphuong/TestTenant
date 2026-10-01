@@ -1,0 +1,223 @@
+---
+name: gen-testcase
+description: >-
+  Unified orchestrator sinh test case — 4 mode: manual (tiếng Việt, blueprint gate, Jordan review),
+  auto (Playwright smoke, Riley review, trigger Pasing), otd (JSON sheet-sync, full positive coverage),
+  tcgen (atom+gate, critic context sạch). Chắt lọc điểm mạnh từ claude_QC/gen-tc-manual, claude_QC/gen-tc-auto,
+  ai-sdlc/otd-test-case-design, tcgen/gen. Dùng khi user nói "gen test case", "gen tc", "sinh test case",
+  hoặc cung cấp spec/file kèm yêu cầu.
+---
+
+# /gen-testcase — Unified Test Case Generation
+
+**Một skill, bốn mode.**
+
+---
+
+## Dispatch: Chọn mode
+
+| Mode | Input | Output | Dùng khi | Luồng | 
+|---|---|---|---|---|
+| **manual** | Spec file (`.md`, `.xlsx`) | Excel 11 cột + Blueprint + Charters + Report 12 mục | User muốn gen manual TC tiếng Việt, chạy tay | Phase 1-7.5 (`.claude/skills/gen-tc-manual/SKILL.md`) |
+| **auto** | Manual Excel file | JSON + trigger Pasing + learnings | User muốn expand manual → automation TC | Phase 1-6 (`.claude/skills/gen-tc-auto/SKILL.md`) |
+| **otd** | OTD module (01-13) + UC scope | JSON sheet-sync | User test OTD Legal, UC/BR driven | Full flow (ai-sdlc/otd-test-case-design) |
+| **tcgen** | BA spec file + SRS | Markdown atoms + matrix + gate | User muốn atom extraction, 13 gate, critic | Phase 0-8 (tcgen/gen) |
+
+### Cách gọi
+
+```bash
+/gen-testcase manual <path/to/spec.md>
+/gen-testcase auto <feature-name>
+/gen-testcase otd <module-number>
+/gen-testcase tcgen <path/to/spec.md>
+```
+
+Nếu user không nói mode → hỏi lại, không đoán.
+
+---
+
+## Shared: 4 Luật tối cao (áp cho mọi mode)
+
+Từ `K-01`, `K-02`, `K-05`, `H-01`:
+
+1. **Không bịa.** Không suy diễn điều không có trong spec. Đặc biệt: không tự chọn ngưỡng số khi spec không ghi.
+2. **Hai loại dữ liệu.** Dữ liệu nghiệp vụ thiếu → ghi pending, không bịa. Dữ liệu thăm dò (chuỗi 65 ký tự, emoji, `<script>`, file 11MB) → bắt buộc sinh.
+3. **Cổng trước sinh.** Mode manual: blueprint gate. Mode tcgen: ma trận gate. Chưa duyệt → không sinh hàng loạt.
+4. **Review tìm lỗi, không sửa.** Đánh số, QA chọn, Morgan/Riley/Critic chỉ sửa những mục được chọn.
+
+---
+
+## Shared: QA Test Design Engine (bắt buộc mọi mode, từ 2026-10-01)
+
+📄 `references/test-design-engine.md` — **đọc trước khi vào mode**.
+
+- Pipeline 11 bước, không nhảy thẳng Requirement → Test Case: phân tích requirement → business rule →
+  scope & rủi ro → chọn kỹ thuật → scenario (12 nhóm) → test data → điều kiện/module chéo → sinh case →
+  ma trận phủ → gap → review vòng 2 + tối ưu.
+- Rule chưa rõ → `UNKNOWN` / `PENDING Q&A #n` / `ASSUMPTION`, không đổi thành expected.
+- Mỗi case có: Ref · Test Data · Priority **P0–P3** · Kỹ thuật · Coverage Category.
+- Output đi kèm bộ case: báo cáo 12 mục (Requirement Analysis … Final Test Suite Summary), gồm
+  Coverage Matrix + Gap Analysis + Pending Clarifications.
+- Tối ưu chất lượng phủ, không phải số lượng case.
+
+---
+
+## Workbook theo màn hình (bắt buộc từ 2026-10-01)
+
+Sinh case **theo từng màn hình / module chức năng**. Cả dự án dùng **một file**:
+
+`projects/<DuAn>/testcases/testcase_<DuAn>.xlsx`
+
+Không tạo file Excel mới cho mỗi lần gen. Chức năng mới thì **thêm sheet** vào file này. Chức năng đã có thì chỉ thêm hoặc sửa đúng case được duyệt, giữ kết quả đã chạy.
+
+| Sheet | Việc |
+|---|---|
+| `Tổng quan` | Một dòng một chức năng: tên sheet, số case, Passed, Failed, Blocked, Not test, lần chạy cuối, môi trường. Số liệu là công thức đếm từ sheet chức năng. |
+| `Report` | Nhật ký mỗi lần chạy: thời điểm, môi trường (URL), tài khoản (alias), chức năng, ID case, trạng thái, ghi chú. Mỗi lần chạy **thêm dòng**, không xoá lịch sử. |
+| Một sheet / chức năng | Tên sheet = tên chức năng, tối đa 31 ký tự. 11 cột theo `tc-format.md`. Cột Kết quả để trống lúc sinh. |
+
+Mỗi lần chạy test trên chức năng đó: ghi trạng thái vào cột Kết quả của đúng ID, rồi thêm dòng vào `Report`. `Tổng quan` tự đổi theo công thức.
+
+Ngoài ba loại sheet trên, workbook có thêm `Case bổ sung` (case nảy ra lúc free test), `Bug tự phát hiện` (bug từ monkey / free test, có cột `QA xác nhận`, `Mã ADO`, `Link Azure`) và `Hướng dẫn`. Bug chỉ log lên Azure sau khi QA xác nhận (`H-02`).
+
+File mẫu: `shared/workbook-mau/testcase_MAU.xlsx`, sinh lại bằng `node shared/workbook-mau/tao-workbook-mau.mjs`. Copy ra thành `testcase_<DuAn>.xlsx` cho từng dự án.
+
+Google Sheet dùng chung realtime: người trong nhóm tải file lên Google Drive (Mở bằng Google Trang tính), chia sẻ, rồi gửi link. Chưa có link thì file Excel trong repo là bản đang dùng. Không tự tạo sheet Google khi chưa có quyền tài khoản. Không ghi link Google Sheet có quyền sửa công khai vào file nào trong repo.
+
+## Shared: Bảng học tích lũy (learnings.md)
+
+Mỗi mode sau gen → ghi vào `references/learnings.md` (chung cho 4 mode):
+- Quy tắc team đã chốt
+- Mẫu đã chấp nhận
+- Mục QA giữ nguyên (kèm lý do)
+
+Khi gen lần sau: nạp learnings, áp dụng proactive → không lặp lại lỗi.
+
+---
+
+## Mode: manual
+
+📄 Tham khảo: `modes/manual.md`
+
+**Luồng:**
+- Phase 1-3: Nạp quy tắc + phân tích spec → Blueprint ASCII (cổng cứng, QA duyệt)
+- Phase 4: Sinh TC theo blueprint
+- Phase 5: Jordan review tự động (chấm /10)
+- Phase 6: QA duyệt, chọn sửa mục #1..#N
+- Phase 7: Xuất Excel + Charters + Blueprint + Questions
+- Phase 7.5: Ghi learnings
+
+**Output:** một workbook chung của dự án, xem mục «Workbook theo màn hình» bên dưới.
+- `projects/<DuAn>/testcases/testcase_<DuAn>.xlsx` — mỗi chức năng một sheet, cộng sheet Tổng quan và Report
+- `projects/<DuAn>/testcases/<phan-he>/blueprint_*.md` · `charters_*.md` · `questions_*.md` · `report_*.md`
+
+**Tiếng Việt, format 11 cột (`tc-format.md`), technique tag (`[EP]`, `[BVA]`, ...), priority P0–P3**
+
+---
+
+## Mode: auto
+
+📄 Tham khảo: `modes/auto.md`
+
+**Luồng:**
+- Phase 1: Nạp quy tắc (tc-format.md, techniques.md, learnings.md)
+- Phase 2: Load manual Excel → filter smoke test (chỉ happy path)
+- Phase 3: Riley review tự động (coverage + Playwright best practices)
+- Phase 4: Expand steps/expected dài, tách format
+- Phase 5: QA duyệt, chọn sửa
+- Phase 6: Ghi learnings + trigger Pasing
+
+**Output:**
+- JSON automation TC (đẩy sang Pasing để gen `.spec.ts`)
+- Learnings update
+
+---
+
+## Mode: otd
+
+📄 Tham khảo: `modes/otd.md`
+
+**Luồng:**
+- Phase 1: Nạp quy tắc OTD (MSG_, OtherPass, 5 tài khoản, specs/srs final/)
+- Phase 2: Đọc SRS module (UC/BR/CBR/EC/field/permission)
+- Phase 3: Sinh TC: bắt buộc liệt kê mọi positive path (mỗi Ax, mỗi option dropdown, mỗi role có quyền)
+- Phase 4: Permission test bắt buộc (positive + negative 403)
+- Phase 5: Tiếng Anh, steps/expected dài bằng nhau, bước nào cũng có assert
+- Phase 6: Dry-run sync-to-sheet để catch lỗi map, cập nhật Google Sheet
+
+**Output:**
+- `testcases/NN-<module>.json` — 14 field schema
+- Sync vào Google Sheet `testcases` tab
+
+**Đặc điểm:** Bắt buộc full positive coverage, precondition mô tả dạng dữ liệu (không trỏ record cố định), URL + credential = biến.
+
+---
+
+## Mode: tcgen
+
+📄 Tham khảo: `modes/tcgen.md`
+
+**Luồng:**
+- Phase 0: Preflight (module + path)
+- Phase 1: Atom extraction (3 dạng spec)
+- Phase 2: Risk chấm (probability × impact, 1-9)
+- Phase 3: Ma trận độ phủ (trước viết case nào)
+- Phase 4: Writer cách ly (≤8 atom/lô, không thấy cả spec)
+- Phase 5: **13 gate tất định** (exit 0 mới qua)
+- Phase 6: Critic context sạch (ngữ nghĩa + coverage)
+- Phase 7: Cửa duyệt (QA duyệt, DỪNG THẬT)
+- Phase 8: Render (cây + xlsx)
+
+**Output:**
+- Markdown atoms.md + risk.md + coverage-matrix.md
+- Markdown TC files (1 case/file)
+- Cây ASCII phủ atom → case → bước
+- Excel render (một chiều, xoá sau xong)
+
+**Đặc điểm:** Writer cách ly + 13 gate + critic context sạch = chống bịa mạnh nhất. Atom gắn bước = độ phủ sau chạy tính được thật.
+
+---
+
+## Shared References
+
+Tất cả 4 mode dùng chung:
+
+- **test-design-engine.md** — quy trình 11 bước, test data, scenario 12 nhóm, priority P0–P3, output 12 mục
+- **tc-format.md** — format case manual (11 cột, ID, dòng nhóm, ký hiệu)
+- **techniques.md** — kỹ thuật thiết kế ISTQB (EP, BVA, DT, ST, PW, EG, CL, ET, GRID, CROSS)
+- **learnings.md** — sổ bài học từ cả 4 mode (không lặp lại, áp dụng proactive)
+- **authz-depth.md** — phân quyền test 3 lớp (UI/Route/API, IDOR, scope, session, race, bulk, import/export)
+- **quy-chuan-truong-thong-tin.md** — mặc định độ dài, định dạng, câu lỗi của từng loại trường. File BA gốc nằm cạnh skill: `Bộ quy chuẩn riêng cho các trường thông tin QC.docx`. Spec màn hình ghi khác thì theo màn hình. Trường khớp một mã mà spec không ghi số thì lấy số trong quy chuẩn, không hỏi lại và không tự bịa số khác.
+
+---
+
+## Shared Agents
+
+- **jordan-review.md** — manual TC reviewer (chấm /10, Critical/Major/Minor)
+- **riley-review.md** — auto TC reviewer (coverage + Playwright best practices)
+- **critic.md** — tcgen critic (ngữ nghĩa + coverage, bị cấm nói "đủ")
+
+---
+
+## Constraint chung
+
+- Mọi mode: **4 luật tối cao** + **16 luật tuyệt đối** của Test Design Engine phải giữ
+- Mọi mode: **learnings.md** tự ghi khi QA chốt
+- Mode manual + tcgen: **cổng duyệt cứng** (DỪNG THẬT chờ user)
+- Mode auto: **trigger Pasing** để gen .spec.ts
+- Mode otd: **dry-run sync-to-sheet** trước update Sheet
+
+---
+
+## Workflow bắt đầu
+
+1. **User nói:** "gen test case", "gen tc", "sinh test case" + cung cấp input (spec file / feature / module)
+2. **Tôi hỏi:** Mode nào? (nếu chưa rõ)
+3. **Dispatch** sang mode tương ứng + bắt đầu workflow
+
+---
+
+## Deprecated (gạt đi)
+
+Điểm vào là `/gen-testcase`. Không gọi thẳng `gen-tc-manual` hay `gen-tc-auto`.
+Hai file đó chỉ còn chi tiết phase cho mode manual và auto.

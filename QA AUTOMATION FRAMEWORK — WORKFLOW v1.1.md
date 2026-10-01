@@ -615,7 +615,7 @@ QC/
 │   └── upload-fixtures/      ← bộ file test upload (data/ đã .gitignore)
 │
 ├── .claude/skills/           ← 9 quy trình, NƠI DUY NHẤT chứa nội dung
-│   ├── init-project/  gen-tc-manual/  gen-tc-auto/  ui-checklist/   lớp K
+│   ├── init-project/  gen-testcase/  ui-checklist/                   lớp K
 │   ├── run-tc/                                          lớp E · D
 │   ├── analyze-failure/                                 lớp E
 │   ├── log-bug/  verify-bug/                            lớp H
@@ -756,9 +756,9 @@ nào **đã có răng**, luật nào mới nằm trên giấy.
 
 | Luật | Nơi thi hành | Trạng thái |
 |---|---|---|
-| `K-01` `K-02` | `gen-tc-manual` · `ui-checklist` · `run-tc` Phase 0 | tài liệu |
+| `K-01` `K-02` | `gen-testcase` · `ui-checklist` · `run-tc` Phase 0 | tài liệu |
 | `K-03` | `decisions.md` · `not-a-bug.md` · `pending/` của 3 dự án · `update-knowledge` | **file đã tạo** |
-| `K-04` `K-05` `K-06` | `gen-tc-manual` · `gen-tc-auto` | tài liệu |
+| `K-04` `K-05` `K-06` | `gen-testcase` | tài liệu |
 | `E-01a` self-test | `shared/measurement-integrity/selftest.js` (29 assertion) · `ab-selftest.js` (56) · `run-tc` Phase 0.4 | **code chạy được** |
 | `E-01b` vệ sinh | `shared/measurement-integrity/ve-sinh.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
 | `E-02` vân tay + đúng hệ | `shared/measurement-integrity/dau-van-tay.js` · nối vào `run-ab-consistency.js` | **code chạy được** |
