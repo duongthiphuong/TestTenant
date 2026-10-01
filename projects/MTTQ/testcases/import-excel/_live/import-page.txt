@@ -1,0 +1,25 @@
+Lắng nghe dân nói
+Bảng quản trị nội bộ
+Quản trị
+Hồ sơ kiến nghị
+Báo cáo
+Thông báo
+Danh mục
+Cấu hình quy trình
+Hướng dẫn sử dụng
+Quản trị
+Tin bài
+Nhập hồ sơ từ Excel
+
+Tải file mẫu V4, kiểm tra xem trước, sửa/xóa dòng rồi mới lưu vào hệ thống.
+
+Tải mẫu Excel
+Danh sách
+1. Tải file Excel
+Chọn file .xlsx
+Chọn tệp
+Chưa chọn tệp
+Kiểm tra xem trước
+Chỉ nhận .xlsx, tối đa 200 MB.
+admin
+Trang công khai
