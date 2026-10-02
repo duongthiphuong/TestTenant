@@ -337,3 +337,11 @@ vọng cứng.
 - **Ảnh hưởng:** `DMK_20` `DMK_21` — không tạo được cờ → BLOCKED, không bịa
 - **Cần ai trả lời:** Dev
 - **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-100
+
+### Q-MTTQ-101 · Hồ sơ trống «Địa bàn» có nên lọt vào bộ lọc «Phường Thục Phán» không?
+- **Điền vào:** `README.md` §3 (Công khai) · `testcases/congkhai/`
+- **Phát sinh:** kiểm bộ lọc «Địa bàn» trang công khai 2026-10-02 (`results/cong-khai-dia-ban/2026-10-02/REPORT.md`)
+- **Vấn đề:** Lọc «Phường Thục Phán» trả 65 hồ sơ, trong đó 5 hồ sơ có cột «Địa bàn» trống («—»). Chưa rõ đây là thiết kế (mặc định về Thục Phán) hay lỗi lọc.
+- **Ảnh hưởng:** TC đề xuất «hồ sơ trống địa bàn khi lọc» không chấm được; không log bug khi chưa chốt
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-101
