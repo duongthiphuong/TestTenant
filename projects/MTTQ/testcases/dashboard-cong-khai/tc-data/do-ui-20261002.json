@@ -1,0 +1,370 @@
+{
+  "thoiDiem": "2026-10-02T05:11:17.964Z",
+  "url": "https://ubmattran-caobang.ddns.net/",
+  "http": 200,
+  "tieuDe": "Lắng nghe dân nói",
+  "manHinh": {
+    "selects": [
+      {
+        "id": "cvStatsYear",
+        "name": "",
+        "aria": "Năm thống kê",
+        "max": 5,
+        "chon": "Năm 2026",
+        "muc": [
+          "Năm 2026",
+          "Năm 2025",
+          "Năm 2024",
+          "Năm 2023",
+          "Năm 2022"
+        ]
+      },
+      {
+        "id": "cvStatsMonth",
+        "name": "",
+        "aria": "Tháng thống kê",
+        "max": 11,
+        "chon": "Cả năm",
+        "muc": [
+          "Cả năm",
+          "Tháng 1",
+          "Tháng 2",
+          "Tháng 3",
+          "Tháng 4",
+          "Tháng 5",
+          "Tháng 6",
+          "Tháng 7",
+          "Tháng 8",
+          "Tháng 9",
+          "Tháng 10"
+        ]
+      },
+      {
+        "id": "cvFilterCategory",
+        "name": "categoryId",
+        "aria": "Lĩnh vực",
+        "max": 1,
+        "chon": "Lĩnh vực",
+        "muc": [
+          "Lĩnh vực"
+        ]
+      },
+      {
+        "id": "cvFilterWard",
+        "name": "areaWardId",
+        "aria": "Địa bàn",
+        "max": 1,
+        "chon": "Địa bàn",
+        "muc": [
+          "Địa bàn"
+        ]
+      },
+      {
+        "id": "cvFilterStatus",
+        "name": "status",
+        "aria": "Trạng thái",
+        "max": 1,
+        "chon": "Tất cả",
+        "muc": [
+          "Tất cả"
+        ]
+      },
+      {
+        "id": "cvFilterOu",
+        "name": "assignedOrganizationUnitId",
+        "aria": "Đơn vị xử lý",
+        "max": 1,
+        "chon": "Đơn vị xử lý",
+        "muc": [
+          "Đơn vị xử lý"
+        ]
+      },
+      {
+        "id": "cvFilterLevel",
+        "name": "handlingLevel",
+        "aria": "Cấp giải quyết",
+        "max": 1,
+        "chon": "Cấp giải quyết",
+        "muc": [
+          "Cấp giải quyết"
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "id": "cvQuickCode",
+        "name": "code",
+        "type": "text",
+        "ph": "Nhập mã hồ sơ (VD: 1234)",
+        "aria": "",
+        "maxLength": null,
+        "valueLen": 0,
+        "value": ""
+      },
+      {
+        "id": "cvFilterQ",
+        "name": "q",
+        "type": "text",
+        "ph": "Tìm theo mã hồ sơ, nội dung, người gửi...",
+        "aria": "Tìm kiếm",
+        "maxLength": null,
+        "valueLen": 0,
+        "value": ""
+      },
+      {
+        "id": "cvFilterFrom",
+        "name": "fromDate",
+        "type": "text",
+        "ph": "Từ ngày",
+        "aria": "Từ ngày",
+        "maxLength": null,
+        "valueLen": 0,
+        "value": ""
+      },
+      {
+        "id": "cvFilterTo",
+        "name": "toDate",
+        "type": "text",
+        "ph": "Đến ngày",
+        "aria": "Đến ngày",
+        "maxLength": null,
+        "valueLen": 0,
+        "value": ""
+      }
+    ],
+    "buttons": [
+      "Menu",
+      "×",
+      "TRANG CHỦ",
+      "GỬI KIẾN NGHỊ",
+      "TRA CỨU HỒ SƠ",
+      "TIN TỨC",
+      "HƯỚNG DẪN SỬ DỤNG",
+      "Đăng nhập",
+      "Tra cứu",
+      "Xem tất cả",
+      "Lọc",
+      "Xoá bộ lọc",
+      "Ngày tiếp nhận",
+      "Tải xuống",
+      "Gửi kiến nghị",
+      "Tra cứu hồ sơ",
+      "Tin tức",
+      "Hướng dẫn sử dụng",
+      "Tải ứng dụng",
+      "Chính sách bảo mật",
+      "Điều khoản dịch vụ",
+      "Xóa tài khoản"
+    ],
+    "headers": [
+      "THÔNG TIN HỒ SƠ",
+      "THÔNG TIN NGƯỜI GỬI",
+      "LĨNH VỰC",
+      "ĐỊA BÀN",
+      "ĐƠN VỊ XỬ LÝ",
+      "TRẠNG THÁI"
+    ],
+    "soDongBang": 1,
+    "pagerText": "TRANG CHỦ GỬI KIẾN NGHỊ TRA CỨU HỒ SƠ TIN TỨC HƯỚNG DẪN SỬ DỤNG Đăng nhập"
+  },
+  "doDaiOTim": {
+    "nhan": "Tìm theo mã hồ sơ, nội dung, người gửi...",
+    "maxLength": null,
+    "nhanDuoc": 400
+  },
+  "doDaiOMa": {
+    "nhan": "Nhập mã hồ sơ (VD: 1234)",
+    "maxLength": null,
+    "nhanDuoc": 80
+  },
+  "khongCoKetQua": {
+    "soDong": 1,
+    "cau": "Chưa có hồ sơ công khai phù hợp bộ lọc Ủy ban Mặt trận Tổ quốc Việt Nam tỉnh Cao Bằng L",
+    "url": ""
+  },
+  "sauLoc": {
+    "url": "/"
+  },
+  "sauF5": {
+    "url": "/",
+    "giaTriOTim": ""
+  },
+  "oNgay": {
+    "tu": {
+      "id": "cvFilterFrom",
+      "name": "fromDate",
+      "ph": "Từ ngày",
+      "value": ""
+    },
+    "den": {
+      "id": "cvFilterTo",
+      "name": "toDate",
+      "ph": "Đến ngày",
+      "value": ""
+    }
+  },
+  "cauNgay": "",
+  "chiTiet": {
+    "url": "/",
+    "tieuDe": "Lắng nghe dân nói",
+    "coMa": true,
+    "coEmail": true,
+    "coSdt": false,
+    "coFile": true,
+    "nhan": [
+      "TỔNG KIẾN NGHỊ",
+      "TỶ LỆ GIẢI QUYẾT ĐÚNG HẠN",
+      "ĐANG XỬ LÝ",
+      "QUÁ HẠN XỬ LÝ",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "THÔNG TIN HỒ SƠ",
+      "THÔNG TIN NGƯỜI GỬI",
+      "LĨNH VỰC",
+      "ĐỊA BÀN",
+      "ĐƠN VỊ XỬ LÝ",
+      "TRẠNG THÁI",
+      "Ngày tiếp nhận:",
+      "Tên người gửi:",
+      "Địa chỉ:",
+      "Người gửi",
+      "Địa chỉ",
+      "Lĩnh vực",
+      "Đơn vị xử lý",
+      "Địa bàn",
+      "Tải xuống"
+    ]
+  },
+  "anDanhTrenTrang1": true,
+  "chiTietAnDanh": {
+    "url": "/",
+    "coChuAnDanh": true,
+    "coEmail": true,
+    "coSdt": false,
+    "coFile": true
+  },
+  "lan2": {
+    "list": {
+      "soThe": 10,
+      "rong": 0,
+      "cao": 0,
+      "href": "#",
+      "target": "",
+      "ngay": [
+        "19/08/2026",
+        "24/09/2026",
+        "23/09/2026",
+        "22/09/2026",
+        "20/09/2026",
+        "18/09/2026"
+      ],
+      "nutTrang": [
+        "TRANG CHỦ",
+        "Ngày tiếp nhận"
+      ],
+      "thang": [
+        "Cả năm",
+        "Tháng 1",
+        "Tháng 2",
+        "Tháng 3",
+        "Tháng 4",
+        "Tháng 5",
+        "Tháng 6",
+        "Tháng 7",
+        "Tháng 8",
+        "Tháng 9",
+        "Tháng 10"
+      ],
+      "nam": [
+        "Năm 2026",
+        "Năm 2025",
+        "Năm 2024",
+        "Năm 2023",
+        "Năm 2022"
+      ],
+      "namChon": "Năm 2026",
+      "thangChon": "Cả năm"
+    },
+    "combos": {
+      "cvFilterCategory": {
+        "soMuc": 0,
+        "dau": [],
+        "coOTim": false
+      },
+      "cvFilterStatus": {
+        "soMuc": 0,
+        "dau": [],
+        "coOTim": false
+      },
+      "cvFilterLevel": {
+        "soMuc": 0,
+        "dau": [],
+        "coOTim": false
+      },
+      "cvFilterWard": {
+        "soMuc": 0,
+        "dau": [],
+        "coOTim": false
+      }
+    },
+    "rong": {
+      "soThe": 0,
+      "cau": "Chưa có hồ sơ công khai phù hợp bộ lọc Ủy ban Mặt tr"
+    },
+    "ngay": {
+      "tu": "",
+      "den": "",
+      "soThe": 10,
+      "cau": ""
+    },
+    "chiTiet": {
+      "http": 200,
+      "path": "/ho-so/KN-20260924-FECB7016",
+      "coAnDanh": false,
+      "coEmail": true,
+      "coSdt": false,
+      "coTai": false,
+      "nhan": [
+        "Chi tiết kiến nghị",
+        "Chi tiết hồ sơ — KN-20260924-FECB7016",
+        "Mã hồ sơ",
+        "Ngày tiếp nhận",
+        "Người gửi",
+        "Lĩnh vực",
+        "Cấp giải quyết",
+        "Đơn vị xử lý",
+        "Trạng thái",
+        "NỘI DUNG Ý KIẾN",
+        "Xem tệp",
+        "Tải xuống"
+      ]
+    },
+    "anDanh": {
+      "http": 200,
+      "path": "/ho-so/KN-20260917-09FD954C",
+      "coAnDanh": true,
+      "coEmail": true,
+      "coSdt": false,
+      "coTai": false,
+      "nhan": [
+        "Chi tiết kiến nghị",
+        "Chi tiết hồ sơ — KN-20260917-09FD954C",
+        "Mã hồ sơ",
+        "Ngày tiếp nhận",
+        "Người gửi",
+        "Địa bàn phát sinh",
+        "Lĩnh vực",
+        "Cấp giải quyết",
+        "Đơn vị xử lý",
+        "Trạng thái",
+        "NỘI DUNG Ý KIẾN",
+        "Xem tệp",
+        "Tải xuống"
+      ]
+    }
+  }
+}
