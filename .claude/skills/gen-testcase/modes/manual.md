@@ -9,9 +9,10 @@
 - ✅ Phase 6: QA chọn sửa mục nào, Morgan chỉ sửa đúng những mục được chọn
 - ✅ Phase 7.5: Tự ghi bài học vào learnings.md
 - ✅ Nạp learnings.md từ lần trước, áp dụng proactive
-- ✅ Tiếng Việt, format 11 cột (tc-format.md), P0–P3, dòng nhóm với technique tag
+- ✅ Tiếng Việt, format 12 cột (tc-format.md), có cột Kết quả thực tế để trống lúc sinh, P0–P3, dòng nhóm với technique tag
 - ✅ Kỹ thuật: EP, BVA, DT, ST, EG, CL, ET
 - ✅ Cấm: case QA không tự chạy được, giả lập, performance, mất mạng
+- ✅ Case luồng và logic phải tạo dữ liệu mới trong case, không lấy bản ghi có sẵn (R-25)
 - ✅ Exploratory charter SBTM
 
 **Bắt buộc trước khi vào workflow:** nạp `references/test-design-engine.md` — pipeline 11 bước, nhãn PENDING/ASSUMPTION, P0–P3, ma trận phủ + gap, báo cáo 12 mục.

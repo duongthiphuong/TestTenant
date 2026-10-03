@@ -1,0 +1,26 @@
+# Câu chưa chốt — INT-03 Hồ sơ kiến nghị
+
+Đã chốt và chạy trên UAT ngày 2026-10-03. Enter trong ô từ khóa thì tìm kiếm. Các câu dưới đây cũng đã chốt theo màn danh sách: mặc định Tất cả và cỡ trang 10, F5 đưa bộ lọc về mặc định, tên dài không được tràn ô, năm không hợp lệ không được nhận, không có cột số thứ tự và không có ô nhập số trang. Kết quả nằm trên sheet.
+
+- Q-ALIGN: 6 case (INT03_044, INT03_061, INT03_078, INT03_095, INT03_112, INT03_129)
+- Q-DATE-DEF: 2 case (INT03_136, INT03_147)
+- Q-DEFAULT: 4 case (INT03_051, INT03_068, INT03_085, INT03_102)
+- Q-DV-OFF: 1 case (INT03_116)
+- Q-ELLIPSIS: 7 case (INT03_043, INT03_060, INT03_077, INT03_094, INT03_111, INT03_128, INT03_171)
+- Q-F5: 6 case (INT03_047, INT03_064, INT03_081, INT03_098, INT03_115, INT03_132)
+- Q-KEY: 6 case (INT03_046, INT03_063, INT03_080, INT03_097, INT03_114, INT03_131)
+- Q-LV: 1 case (INT03_069)
+- Q-LV-OFF: 1 case (INT03_082)
+- Q-MAX: 1 case (INT03_032)
+- Q-ONE-SIDE: 1 case (INT03_159)
+- Q-ORDER-CAP: 1 case (INT03_087)
+- Q-ORDER-DV: 1 case (INT03_104)
+- Q-ORDER-LV: 1 case (INT03_070)
+- Q-ORDER-PAGE: 1 case (INT03_121)
+- Q-ORDER-ST: 1 case (INT03_053)
+- Q-ORDER-VIEW: 1 case (INT03_036)
+- Q-PAGE: 1 case (INT03_119)
+- Q-PAGENO: 1 case (INT03_170)
+- Q-RESP: 1 case (INT03_023)
+- Q-STT: 1 case (INT03_163)
+- Q-YEAR: 2 case (INT03_145, INT03_156)

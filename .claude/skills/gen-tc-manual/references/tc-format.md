@@ -1,5 +1,7 @@
 # Format test case manual
 
+> Workbook chung dùng 12 cột trong `../../gen-testcase/references/tc-format.md`, có cột «Kết quả thực tế». Phần 8 cột bên dưới chỉ cho bộ case cũ trước 2026-10-01.
+
 ## Ngôn ngữ
 
 Tiếng Việt UTF-8 **có dấu** — toàn bộ nội dung, không ngoại lệ. TC viết tiếng Việt không dấu

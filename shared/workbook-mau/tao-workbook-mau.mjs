@@ -11,9 +11,9 @@ const MAX_ROW = 2000;
 const TC_HEADERS = [
   'ID', 'Requirement / Rule Ref', 'Tên Test Case (scenario)', 'Độ ưu tiên',
   'Điều kiện tiên quyết', 'Test Data', 'Các bước thực hiện', 'Kết quả mong đợi',
-  'Kỹ thuật', 'Coverage Category', 'Kết quả Dev',
+  'Kỹ thuật', 'Coverage Category', 'Kết quả Dev', 'Kết quả thực tế',
 ];
-const TC_WIDTHS = [20, 18, 48, 10, 40, 35, 55, 55, 10, 18, 14];
+const TC_WIDTHS = [20, 18, 48, 10, 40, 35, 55, 55, 10, 18, 14, 55];
 
 const FUNCTION_SHEET = 'Mẫu chức năng';
 const BUG_SHEET = 'Bug tự phát hiện';
@@ -86,8 +86,8 @@ const guideAoa = [
   ['Hướng dẫn dùng workbook'],
   [],
   ['Việc', 'Làm thế nào'],
-  ['Chạy một case', 'Ghi Passed / Failed / Blocked / Not test vào cột «Kết quả Dev» đúng dòng ID. Thêm một dòng vào sheet Report. Passed phải có bằng chứng (ảnh, DOM hoặc mã HTTP); không có thì ghi Blocked.'],
-  ['Thêm chức năng mới', 'Tạo sheet mới cùng 11 cột, tên sheet là tên chức năng. Thêm một dòng ở Tổng quan.'],
+  ['Chạy một case', 'Ghi Passed / Failed / Blocked / Not test vào cột «Kết quả Dev». Cột «Kết quả thực tế» chỉ điền khi Failed hoặc Blocked, một câu dễ hiểu. Passed và Not test để trống cột đó. Thêm một dòng vào sheet Report. Passed phải có bằng chứng; không có thì ghi Blocked.'],
+  ['Thêm chức năng mới', 'Tạo sheet mới cùng 12 cột, tên sheet là tên chức năng. Thêm một dòng ở Tổng quan. Công thức đếm trạng thái vẫn đọc cột K.'],
   ['Thêm case khi free test', 'Ghi vào sheet «Case bổ sung». Case nào được duyệt giữ lại thì chuyển sang sheet chức năng tương ứng.'],
   ['Ghi bug tự phát hiện', 'Ghi vào sheet «Bug tự phát hiện» ngay khi thấy. Cột «QA xác nhận» để Chờ. QA xác nhận xong mới log lên Azure.'],
   ['Gắn link Azure', 'Sau khi log, điền Mã ADO và dán link taskboard dạng /_sprints/taskboard/<team>/<sprint>?workitem=<mã> vào cột Link Azure.'],

@@ -1,14 +1,14 @@
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { chromium } = require("C:/Users/qctec/Downloads/QC/node_modules/playwright");
-const ExcelJS = require("C:/Users/qctec/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
+const { chromium } = require("C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/playwright-core");
+const ExcelJS = require("C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
 const fs = require("fs");
 const path = require("path");
 
 const BASE = "https://ubmattran-caobang.ddns.net";
-const XLSX = "C:/Users/qctec/Downloads/QC/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
+const XLSX = "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
 const SHEET = "PUB-01 Dashboard công khai";
-const OUT = "C:/Users/qctec/Downloads/QC/projects/MTTQ/results/dashboard-cong-khai/2026-10-02-run";
+const OUT = "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/results/dashboard-cong-khai/2026-10-03-run";
 const CODE = "KN-20260924-FECB7016";
 const SKIP_PAYLOAD = new Set(["PUB01_305", "PUB01_313", "PUB01_314"]);
 
@@ -56,7 +56,7 @@ async function main() {
   const homeRes = await fetch(BASE + "/");
   if (homeRes.status !== 200) throw new Error("Sai hệ: " + homeRes.status);
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ channel: "chrome", headless: true });
   const context = await browser.newContext({
     locale: "vi-VN",
     viewport: { width: 1400, height: 1000 },

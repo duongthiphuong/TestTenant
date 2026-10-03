@@ -9,7 +9,7 @@ Tone: chuyên nghiệp, súc tích.
 
 ---
 
-## Cột (11 cột — chốt 2026-10-01, R-09)
+## Cột (12 cột — chốt 2026-10-03, R-24)
 
 | # | Header | Key | Width |
 |---|---|---|---|
@@ -24,12 +24,13 @@ Tone: chuyên nghiệp, súc tích.
 | I | Kỹ thuật | `technique` | 10 |
 | J | Coverage Category | `coverage` | 18 |
 | K | Kết quả Dev | `resultDev` | 14 |
+| L | Kết quả thực tế | `actualResult` | 55 |
 
-Cột K để trống lúc sinh. Dropdown: `Passed / Failed / Blocked / Not test`. Mỗi lần chạy test ghi trạng thái vào đúng dòng ID của sheet chức năng, và thêm một dòng vào sheet `Report` của workbook chung (`SKILL.md` mục Workbook theo màn hình).
+Cột K và L để trống lúc sinh. Cột K là dropdown `Passed / Failed / Blocked / Not test`. Cột L chỉ điền khi Failed hoặc Blocked: một câu tiếng Việt dễ hiểu, nói rõ lệch chỗ nào hoặc vì sao chưa chấm. Passed và Not test để trống cột L. Không ghi mã kỹ thuật, tên biến hay JSON vào cột này.
 
 - **Requirement / Rule Ref**: ID mục spec / BR / UC / EC mà case kiểm (vd `BR-03`, `UC-02 A1`).
   Case không trỏ được về đâu → `ASSUMPTION` hoặc bỏ.
-- **Test Data**: lớp dữ liệu + giá trị thật, ghi rõ điểm BVA (`max+1 = 65 ký tự`).
+- **Test Data**: lớp dữ liệu + giá trị thật, ghi rõ điểm BVA (`max+1 = 65 ký tự`). Case luồng và logic (R-25): ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn».
 - **Kỹ thuật**: một tag trong `techniques.md` (`EP` `BVA` `DT` `ST` `PW` `EG` `CL` `GRID-x` `CROSS-x` `AUTHZ`).
 - **Coverage Category**: một trong 12 nhóm scenario (`test-design-engine.md` §5) hoặc `Output conformance`.
 
@@ -118,6 +119,8 @@ Nhiều điều kiện → gạch đầu dòng, mỗi dòng một điều kiện
 ```
 
 Một điều kiện → viết thẳng, không cần gạch đầu dòng.
+
+Case luồng và logic (R-25) không được ghi tiên quyết «đã có hồ sơ / bản ghi sẵn». Tiên quyết chỉ là tài khoản và quyền đủ để **tạo mới** ngay trong các bước.
 
 ---
 
