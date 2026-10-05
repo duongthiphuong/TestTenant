@@ -77,7 +77,7 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 | **Hồ sơ nội bộ** | `INT-xx` | danh sách + chi tiết hồ sơ trong admin | 3 case có code · INT-06 đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng (chốt 2026-10-02 · Phuong). ⚠ còn Q-MTTQ-102 phần «Vẫn tạo hồ sơ này», Q-MTTQ-103…107 và Q-MTTQ-38 · INT-07 Hủy hồ sơ nhập sai: 64 case kịch bản (`testcases/huy-ho-so/`), ⚠ còn Q-MTTQ-108…117 |
 | **Báo cáo** | `RPT-xx` | tạo, gửi, thu hồi báo cáo tổng hợp | có kết quả |
 | **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả — ⚠ **đã xoá 19 case 26/08**, xem dưới |
-| **Quy trình (`WF`)** | `WF-xx` | cấu hình quy trình động | ⚠ **41 case phải viết lại từ đầu** — xem dưới |
+| **Quy trình (`WF`)** | `WF-xx` · `QT01–QT170` | cấu hình quy trình động | ⚠ **41 case luồng WF phải viết lại từ đầu** — xem dưới · Màn cấu hình `/admin/WorkflowConfig`: 170 case sheet «Quy trình» trong `Testcase_MTTQ.xlsx` (`testcases/quy-trinh/`, 2026-10-05), chưa chạy. ⚠ CHƯA CÓ — Q-MTTQ-120…141 · Q-121 (sửa nháp) và Q-122 (xuất bản) chặn 104 case |
 | **Lắng nghe dân nói** | `LN_xx` | cổng người dân **có tài khoản** + cổng tiếp nhận hai lớp Ban → MTTQ | 170 case kịch bản (150 gốc + 20 bổ sung review 27/08), chưa có code |
 
 > **Toàn bộ phân hệ `WF` (41 case) đã chết** cùng mô hình quy trình cũ. Chúng được viết theo **dãy

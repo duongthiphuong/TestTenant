@@ -18,7 +18,7 @@ description: >-
 
 | Mode | Input | Output | Dùng khi | Luồng | 
 |---|---|---|---|---|
-| **manual** | Spec file (`.md`, `.xlsx`) | Excel 11 cột + Blueprint + Charters + Report 12 mục | User muốn gen manual TC tiếng Việt, chạy tay | Phase 1-7.5 (`.claude/skills/gen-tc-manual/SKILL.md`) |
+| **manual** | Spec file (`.md`, `.xlsx`) | Excel 12 cột + Blueprint + Charters + Report 12 mục | User muốn gen manual TC tiếng Việt, chạy tay | Phase 1-7.5 (`.claude/skills/gen-tc-manual/SKILL.md`) |
 | **auto** | Manual Excel file | JSON + trigger Pasing + learnings | User muốn expand manual → automation TC | Phase 1-6 (`.claude/skills/gen-tc-auto/SKILL.md`) |
 | **otd** | OTD module (01-13) + UC scope | JSON sheet-sync | User test OTD Legal, UC/BR driven | Full flow (ai-sdlc/otd-test-case-design) |
 | **tcgen** | BA spec file + SRS | Markdown atoms + matrix + gate | User muốn atom extraction, 13 gate, critic | Phase 0-8 (tcgen/gen) |
@@ -44,6 +44,7 @@ Từ `K-01`, `K-02`, `K-05`, `H-01`:
 2. **Hai loại dữ liệu.** Dữ liệu nghiệp vụ thiếu → ghi pending, không bịa. Dữ liệu thăm dò (chuỗi 65 ký tự, emoji, `<script>`, file 11MB) → bắt buộc sinh.
 3. **Cổng trước sinh.** Mode manual: blueprint gate. Mode tcgen: ma trận gate. Chưa duyệt → không sinh hàng loạt.
 4. **Review tìm lỗi, không sửa.** Đánh số, QA chọn, Morgan/Riley/Critic chỉ sửa những mục được chọn.
+5. **Case luồng và logic tạo dữ liệu mới (R-38).** Không lấy hồ sơ hoặc bản ghi có sẵn để kết luận. Dữ liệu có sẵn có thể là rác từ logic cũ, hoặc tester khác đang kiểm. Mỗi case tạo một bản ghi mới, tiền tố `QA-AUTOTEST`. Case chỉ soi giao diện, bộ lọc, định dạng ô không thuộc luật này.
 
 ---
 
@@ -94,7 +95,7 @@ Không tạo file Excel mới cho mỗi lần gen. Chức năng mới thì **th�
 |---|---|
 | `Tổng quan` | Một dòng một chức năng: tên sheet, số case, Passed, Failed, Blocked, Not test, lần chạy cuối, môi trường. Số liệu là công thức đếm từ sheet chức năng. |
 | `Report` | Nhật ký mỗi lần chạy: thời điểm, môi trường (URL), tài khoản (alias), chức năng, ID case, trạng thái, ghi chú. Mỗi lần chạy **thêm dòng**, không xoá lịch sử. |
-| Một sheet / chức năng | Tên sheet = tên chức năng, tối đa 31 ký tự. 11 cột theo `tc-format.md`. Cột Kết quả để trống lúc sinh. |
+| Một sheet / chức năng | Tên sheet = tên chức năng, tối đa 31 ký tự. 12 cột theo `tc-format.md`. Cột Kết quả Dev và Kết quả thực tế để trống lúc sinh. |
 
 Mỗi lần chạy test trên chức năng đó: ghi trạng thái vào cột Kết quả của đúng ID, rồi thêm dòng vào `Report`. `Tổng quan` tự đổi theo công thức.
 
@@ -131,7 +132,7 @@ Khi gen lần sau: nạp learnings, áp dụng proactive → không lặp lại 
 - `projects/<DuAn>/testcases/testcase_<DuAn>.xlsx` — mỗi chức năng một sheet, cộng sheet Tổng quan và Report
 - `projects/<DuAn>/testcases/<phan-he>/blueprint_*.md` · `charters_*.md` · `questions_*.md` · `report_*.md`
 
-**Tiếng Việt, format 11 cột (`tc-format.md`), technique tag (`[EP]`, `[BVA]`, ...), priority P0–P3**
+**Tiếng Việt, format 12 cột (`tc-format.md`), technique tag (`[EP]`, `[BVA]`, ...), priority P0–P3. Cột L «Kết quả thực tế» có sẵn lúc sinh và để trống cho đến khi chạy.**
 
 ---
 
@@ -203,7 +204,7 @@ Khi gen lần sau: nạp learnings, áp dụng proactive → không lặp lại 
 Tất cả 4 mode dùng chung:
 
 - **test-design-engine.md** — quy trình 11 bước, test data, scenario 12 nhóm, priority P0–P3, output 12 mục
-- **tc-format.md** — format case manual (11 cột, ID, dòng nhóm, ký hiệu)
+- **tc-format.md** — format case manual (12 cột, gồm Kết quả thực tế, ID, dòng nhóm, ký hiệu)
 - **techniques.md** — kỹ thuật thiết kế ISTQB (EP, BVA, DT, ST, PW, EG, CL, ET, GRID, CROSS)
 - **learnings.md** — sổ bài học từ cả 4 mode (không lặp lại, áp dụng proactive)
 - **authz-depth.md** — phân quyền test 3 lớp (UI/Route/API, IDOR, scope, session, race, bulk, import/export)

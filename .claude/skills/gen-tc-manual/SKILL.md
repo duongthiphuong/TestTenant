@@ -63,7 +63,7 @@ Cờ tuỳ chọn:
 
 Đọc ba file reference (cùng thư mục skill này):
 
-1. `references/tc-format.md` — cột, ID, cách viết case name / steps / expected, dòng nhóm.
+1. `../gen-testcase/references/tc-format.md` — 12 cột của workbook chung, gồm cột «Kết quả thực tế» để trống lúc sinh. File `references/tc-format.md` cạnh skill này chỉ còn format 8 cột của bộ case cũ.
 2. `references/techniques.md` — kỹ thuật thiết kế, luật sinh TC cho từng kỹ thuật.
 3. `references/learnings.md` — **bài học từ các lần QA duyệt trước**. Áp dụng proactive khi gen;
    không lặp lại lỗi đã chốt; không sinh pattern mà QA đã từ chối sửa.
@@ -256,6 +256,7 @@ Ràng buộc từ `techniques.md` phải giữ:
 - TC `EP`/`BVA` phải có **giá trị cụ thể** trong tên và trong steps — không "nhập giá trị hợp lệ".
 - TC `BVA` không được chứa số mà spec không có.
 - TC chạy được qua API → thêm hậu tố `[api-friendly]` cuối `caseName` để `run-tc` đẩy xuống lane API.
+- Case luồng và logic (R-38): bước đầu tạo bản ghi mới, Test Data ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn». Cấm tiên quyết lấy hồ sơ đang có trên môi trường.
 
 > **[Morgan] Đã sinh {N} TC / {g} nhóm. Chuyển sang review.**
 
@@ -414,13 +415,17 @@ const OUTPUT_PATH = path.join(__dirname, 'testcase_<feature-abbr>_<YYYYMMDD>.xls
 
 const COLS = [
   { header: 'ID',                    key: 'id',             width: 20 },
+  { header: 'Requirement / Rule Ref', key: 'ref',           width: 18 },
   { header: 'Tên Test Case',         key: 'caseName',       width: 48 },
   { header: 'Độ ưu tiên',            key: 'priority',       width: 12 },
   { header: 'Điều kiện tiên quyết',  key: 'prerequisites',  width: 45 },
+  { header: 'Test Data',             key: 'testData',       width: 35 },
   { header: 'Các bước thực hiện',    key: 'steps',          width: 55 },
   { header: 'Kết quả mong đợi',      key: 'expectedResult', width: 55 },
+  { header: 'Kỹ thuật',              key: 'technique',      width: 10 },
+  { header: 'Coverage Category',     key: 'coverage',       width: 18 },
   { header: 'Kết quả Dev',           key: 'resultDev',      width: 14 },
-  { header: 'Kết quả Stg',           key: 'resultStg',      width: 14 },
+  { header: 'Kết quả thực tế',       key: 'actualResult',   width: 55 },
 ];
 
 const HEADER_FILL = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E79' } };
@@ -454,7 +459,7 @@ async function main() {
     if (tc.group !== currentGroup) {
       currentGroup = tc.group;
       const groupRow = ws.addRow([tc.group]);
-      ws.mergeCells(`A${groupRow.number}:H${groupRow.number}`);
+      ws.mergeCells(`A${groupRow.number}:L${groupRow.number}`);
       const cell = groupRow.getCell(1);
       cell.fill = MODULE_FILL;
       cell.font = { ...WHITE_FONT, size: 11 };
@@ -464,13 +469,17 @@ async function main() {
 
     const row = ws.addRow({
       id:             tc.id,
+      ref:            tc.ref || '',
       caseName:       tc.caseName,
       priority:       tc.priority,
       prerequisites:  tc.prerequisites,
+      testData:       tc.testData || '',
       steps:          tc.steps,
       expectedResult: tc.expectedResult,
+      technique:      tc.technique || '',
+      coverage:       tc.coverage || '',
       resultDev:      '',
-      resultStg:      '',
+      actualResult:   '',
     });
 
     const lineCount = Math.max(
@@ -485,7 +494,7 @@ async function main() {
   }
 
   for (let r = 2; r <= lastDataRow; r++) {
-    ['G', 'H'].forEach(col => {
+    ['K'].forEach(col => {
       ws.getCell(`${col}${r}`).dataValidation = {
         type: 'list',
         allowBlank: true,
@@ -543,6 +552,7 @@ Xoá `<OUT>/.draft_<feature>.json` sau khi xuất xong.
 - Chỉ sửa đúng các mục user gọi tên. Không sửa kèm mục khác.
 - Không xuất Excel trước khi user chốt ở Phase 6.
 - Không bịa ngưỡng, không bịa business rule, không bịa dữ liệu nghiệp vụ.
+- Case luồng và logic không được viết theo bản ghi có sẵn (R-38). Mỗi case tự tạo dữ liệu mới.
 - **Không bỏ happy path, không bỏ case vì thiếu tài khoản/dữ liệu nghiệp vụ** (`test-design-engine.md`
   §6c, R-23): thiếu thì viết case với alias, `[PENDING Qn]`, chạy là `BLOCKED`. Chỉ thiếu **ngưỡng số**
   mới được `⚠0`. UC chưa có happy path = chưa được in blueprint.

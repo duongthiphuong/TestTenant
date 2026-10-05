@@ -497,3 +497,179 @@ vọng cứng.
 - **Ảnh hưởng:** chưa có case; nếu là lỗi thì ảnh hưởng mọi luồng nhập thủ công
 - **Cần ai trả lời:** BA / khách hàng
 - **Liên kết README:** ⚠ còn Q-MTTQ-119 (README §4.3)
+
+### Q-MTTQ-120 · Cấu hình quy trình: Danh sách control hiện tại của màn Cấu hình quy trình
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Danh sách control dựng từ khảo sát 10/08 và 12/08; lượt dò 05/10 không chạy được. Có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Có cờ «Giao đơn vị phối hợp» không? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết
+- **Ảnh hưởng:** 3 case sheet «Quy trình» (QT07, QT12, QT103)
+- **Cần ai trả lời:** QA cho phép dò chỉ đọc bằng admin, hoặc Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-120 (README §3)
+
+### Q-MTTQ-121 · Cấu hình quy trình: Được sửa bản nháp quy trình trên UAT không
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Bản nháp `v1.1` trên UAT có thể là việc dở của người khác. Lưu nháp lần đầu trên quy trình chưa có nháp sinh nháp mới không xoá được (không vai trò nào có quyền 57). Cần người quyết: được sửa rồi hoàn nguyên không, được tạo nháp mới không
+- **Ảnh hưởng:** 90 case sheet «Quy trình» (xem questions_WFCFG_20261005.md)
+- **Cần ai trả lời:** QA Lead / Admin dự án
+- **Liên kết README:** ⚠ còn Q-MTTQ-121 (README §3)
+
+### Q-MTTQ-122 · Cấu hình quy trình: Được xuất bản quy trình trên UAT không
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Xuất bản đổi luồng của mọi hồ sơ mới trên UAT dùng chung có dữ liệu công dân thật. Ai chịu trách nhiệm hoàn nguyên, khung giờ nào được chạy, hay có hệ riêng để thử
+- **Ảnh hưởng:** 14 case sheet «Quy trình» (xem questions_WFCFG_20261005.md)
+- **Cần ai trả lời:** QA Lead / PO
+- **Liên kết README:** ⚠ còn Q-MTTQ-122 (README §3)
+
+### Q-MTTQ-123 · Cấu hình quy trình: Phiên bản quy trình áp cho hồ sơ thế nào
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Khách yêu cầu mỗi phiên bản có thời điểm hiệu lực, lịch sử thay đổi và xác định được hồ sơ áp dụng phiên bản nào (KH-05). Hồ sơ đang chạy bám bản cũ hay sang bản mới? Hiệu lực đặt thế nào? Xem lịch sử ở đâu? Màn Edit đang sửa bản nào? Sau xuất bản nháp còn không?
+- **Ảnh hưởng:** 7 case sheet «Quy trình» (QT13, QT140, QT141, QT144, QT146, QT157, QT158)
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-123 (README §3)
+
+### Q-MTTQ-124 · Cấu hình quy trình: Ô nào trên màn cấu hình là bắt buộc
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Tên bước, Loại xử lý chính, Nhãn nút, Bước đích, Số ngày SLA, Cảnh báo trước, đích chuyển quy trình — ô nào bắt buộc, câu thông báo lỗi là gì
+- **Ảnh hưởng:** 7 case sheet «Quy trình» (QT16, QT42, QT74, QT81, QT101, QT116, QT127)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-124 (README §3)
+
+### Q-MTTQ-125 · Cấu hình quy trình: Tên bước và nhãn nút: xử lý khoảng trắng
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Có cắt khoảng trắng đầu/cuối không? Chuỗi toàn khoảng trắng, NBSP, zero-width có coi là rỗng không? (áp cho cả nhãn nút)
+- **Ảnh hưởng:** 4 case sheet «Quy trình» (QT17, QT18, QT25, QT75)
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-125 (README §3)
+
+### Q-MTTQ-126 · Cấu hình quy trình: Độ dài tối đa của tên bước và nhãn nút
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Tài liệu không ghi max; tính theo ký tự hay byte. Thiếu số nên các nhánh BVA để ⚠0
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT27)
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-126 (README §3)
+
+### Q-MTTQ-127 · Cấu hình quy trình: Thứ tự chuẩn của danh sách «Loại xử lý chính»
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Năm giá trị MTTQ · HĐND · UBND · Sở/ngành · Xử lý chính của bước trước — thứ tự hiển thị đúng là gì
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT35)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-127 (README §3)
+
+### Q-MTTQ-128 · Cấu hình quy trình: Bước đầu chọn «Xử lý chính của bước trước»
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** B1 không có bước trước. Hệ thống chặn hay cho lưu, và hồ sơ vào bước đó do ai giữ
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT43)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-128 (README §3)
+
+### Q-MTTQ-129 · Cấu hình quy trình: Trạng thái đang được bước dùng bị ngưng/xoá ở Danh mục Trạng thái
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Danh mục chặn hay cho ngưng/xoá; nếu cho thì màn cấu hình bước hiện gì
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT49)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-129 (README §3)
+
+### Q-MTTQ-130 · Cấu hình quy trình: Danh sách nút chuyển bước: giới hạn và hành vi
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Tối đa bao nhiêu nút mỗi bước? Xoá dòng nút có hỏi xác nhận? Mặc định ô «Yêu cầu nhập lý do» của dòng mới? Dòng cũ đang lỗi có chặn thêm dòng mới?
+- **Ảnh hưởng:** 3 case sheet «Quy trình» (QT62, QT70, QT84)
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-130 (README §3)
+
+### Q-MTTQ-131 · Cấu hình quy trình: Nút và đích trùng lặp
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Cho hai nút trùng nhãn/đích không? Danh sách «Bước đích» có gồm chính bước đang sửa? Đích chuyển quy trình có được trỏ về chính quy trình đang sửa?
+- **Ảnh hưởng:** 3 case sheet «Quy trình» (QT71, QT80, QT102)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-131 (README §3)
+
+### Q-MTTQ-132 · Cấu hình quy trình: Ràng buộc «mỗi quy trình chỉ một bước Kết quả/hoàn thành»
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Màn ghi chú thích này. Chặn lúc bật cờ, lúc Lưu nháp hay lúc Xuất bản; câu thông báo là gì
+- **Ảnh hưởng:** 2 case sheet «Quy trình» (QT98, QT145)
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-132 (README §3)
+
+### Q-MTTQ-133 · Cấu hình quy trình: Bỏ tích «Áp dụng SLA»
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Hai ô Số ngày SLA và Cảnh báo trước bị khoá hay ẩn; giá trị cũ giữ hay xoá khi bỏ tích rồi tích lại / sau khi lưu
+- **Ảnh hưởng:** 3 case sheet «Quy trình» (QT106, QT107, QT130)
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-133 (README §3)
+
+### Q-MTTQ-134 · Cấu hình quy trình: Số ngày SLA và Cảnh báo trước: miền giá trị
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Min/max, có cho 0, có cho số thập phân (làm tròn/cắt/chặn), định dạng hiển thị, xử lý «1e5», «+5», «007». Thiếu số nên nhánh BVA để ⚠0
+- **Ảnh hưởng:** 6 case sheet «Quy trình» (QT110, QT114, QT117, QT119, QT123, QT126)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-134 (README §3)
+
+### Q-MTTQ-135 · Cấu hình quy trình: Cảnh báo trước so với Số ngày SLA
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Cảnh báo trước được bằng hoặc lớn hơn số ngày SLA không
+- **Ảnh hưởng:** 2 case sheet «Quy trình» (QT128, QT129)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-135 (README §3)
+
+### Q-MTTQ-136 · Cấu hình quy trình: Rời màn cấu hình khi chưa Lưu nháp
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Có hỏi xác nhận mất dữ liệu không
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT137)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-136 (README §3)
+
+### Q-MTTQ-137 · Cấu hình quy trình: Hai quản trị cùng sửa bản nháp
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Người lưu sau ghi đè cả bản hay báo xung đột
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT138)
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-137 (README §3)
+
+### Q-MTTQ-138 · Cấu hình quy trình: SLA tính ngày lịch hay ngày làm việc
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** D-06 chốt mốc là lúc đơn vị nhận; chưa biết đếm ngày lịch hay ngày làm việc, có trừ ngày nghỉ lễ không
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT155)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-138 (README §3)
+
+### Q-MTTQ-139 · Cấu hình quy trình: Cờ «Công khai hồ sơ» tắt có ẩn nút công khai của đơn vị đang giữ không
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Luật đã chốt (luong-tiep-nhan-ho-so §7): đơn vị đang giữ luôn có nút bật/tắt công khai. Cấu hình bước có cờ «Công khai hồ sơ». Khi hai bên mâu thuẫn thì bên nào thắng
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT154)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-139 (README §3)
+
+### Q-MTTQ-140 · Cấu hình quy trình: Nhật ký thay đổi SLA
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Khách trả lời STT 2: mọi thay đổi SLA phải ghi nhật ký gồm người thay đổi, nội dung trước/sau, thời gian áp dụng, lý do. Nhật ký nằm ở đâu, ghi lúc Lưu nháp hay Xuất bản, có ô nhập lý do không
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT131)
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-140 (README §3)
+
+### Q-MTTQ-141 · Cấu hình quy trình: Ai là «quản trị nghiệp vụ cấp tỉnh được giao thẩm quyền» cấu hình SLA
+- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
+- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
+- **Vấn đề:** Khách trả lời STT 2 cho nhóm này cấu hình SLA; ma trận quyền hiện chỉ cho ADMIN_SUPER quyền 39/40. Đó là vai trò nào, giao thẩm quyền bằng cách nào
+- **Ảnh hưởng:** 1 case sheet «Quy trình» (QT164)
+- **Cần ai trả lời:** PO / BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-141 (README §3)

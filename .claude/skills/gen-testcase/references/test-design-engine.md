@@ -146,6 +146,19 @@ Luật cứng:
 5. Số case happy path ghi riêng trong tổng kết blueprint: `happy / mặc định / hợp lệ khác /
    không hợp lệ`. Chỉ phủ lỗi mà happy path mỏng là blueprint chưa đạt.
 
+### 6d. Dữ liệu của case luồng và logic — phải tạo mới (R-38)
+
+Case kiểm **luồng trạng thái** hoặc **logic nghiệp vụ** (ai được thấy bản ghi, chuyển bước, hủy,
+theo dõi, trả về, phân quyền theo trạng thái bản ghi) phải **tạo bản ghi mới ngay trong case**.
+
+- Cấm viết tiên quyết kiểu «dùng hồ sơ có sẵn», «lấy một hồ sơ đang Đang xử lý», «dùng bản ghi tester khác đã tạo».
+- Mỗi case một bản ghi mới. Không dùng chung một bản ghi cho nhiều case làm đổi trạng thái.
+- Bước đầu của case là tạo bản ghi qua đúng lối sản phẩm đang test (màn tạo hoặc API tạo). Giá trị nhận diện mang tiền tố dọn được (mặc định `QA-AUTOTEST`).
+- Cột Test Data ghi rõ: tạo mới trong case, không lấy bản ghi có sẵn.
+- Lý do: bản ghi đang nằm trên môi trường có thể là rác từ logic cũ, hoặc tester khác đang kiểm cùng lúc. Lấy sẵn rồi kết luận sẽ loạn.
+
+Không áp cho case chỉ soi giao diện, bộ lọc, thứ tự cột, định dạng ô, thông báo validation. Những case đó được dùng dữ liệu đang hiển thị.
+
 ## 7. Điều kiện chéo & module chéo
 
 **Chéo field/điều kiện** — không chỉ test field riêng lẻ. Tìm tổ hợp **làm đổi hành vi nghiệp vụ**:

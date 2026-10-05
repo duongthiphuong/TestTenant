@@ -541,8 +541,8 @@ results/<project>/<runId>/evidence/<checkId>/
 Mọi ảnh/DOM **che dữ liệu cá nhân trước khi ghi ra đĩa** (`evidence.mask_pii`) — che rồi mới lưu,
 không lưu bản gốc rồi che sau. Ảnh đã ghi là ảnh có thể bị gửi ra ngoài.
 
-Đường dẫn bằng chứng ghi vào field `evidence` của result JSON và vào cột "Kết quả hiện tại" khi
-xuất ngược ra Excel — để người đọc báo cáo mở được ngay, không phải đi tìm.
+Đường dẫn bằng chứng ghi vào field `evidence` của result JSON và vào cột «Kết quả thực tế» (cột L)
+khi xuất ngược ra Excel — để người đọc báo cáo mở được ngay, không phải đi tìm.
 
 Case BLOCKED vẫn **thao tác UI nếu làm được** và ghi hành vi quan sát thực tế vào `actual`. Không để trống.
 

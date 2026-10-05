@@ -6,7 +6,7 @@
 // và Set-Cookie nằm rải ở các hop giữa; `fetch` với redirect:'follow' nuốt mất chúng.
 // Phải đi từng hop bằng redirect:'manual' mới giữ đủ cookie phiên.
 
-const BASE = process.env.MTTQ_BASE_URL || 'https://ubmattran-caobang.ddns.net';
+const BASE = (process.env.MTTQ_BASE_URL || 'https://ubmattran-caobang.ddns.net').replace(/\/+$/, '');
 
 class Client {
   constructor(label = '') {

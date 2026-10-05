@@ -1,0 +1,13 @@
+﻿Role,Module,View,Create,Edit,Delete,Transfer,Process,Approve,Reject,Close,API,Data Scope
+ADMIN_SUPER,Hồ sơ và các màn trong case của vai,✓ TBD,TBD,✓,TBD,✓,✓,✓,TBD,✓,✓,✓
+ADMIN_HDND,Hồ sơ và các màn trong case của vai,✓✗ TBD,TBD,✓✗ TBD,TBD,✓,TBD,TBD,TBD,TBD,✓✗,✓✗
+ADMIN_UBND,Hồ sơ và các màn trong case của vai,✓✗ TBD,TBD,✓✗,TBD,✗,TBD,TBD,TBD,TBD,✓✗,✓✗
+MTTQ_TINH,Hồ sơ và các màn trong case của vai,✓✗,✓,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗,✓✗
+MTTQ_XA_PHUONG,Hồ sơ và các màn trong case của vai,✓✗,✓,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗ TBD,✓✗
+HDND_TINH,Hồ sơ và các màn trong case của vai,✓✗,✗,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗,✓✗
+HDND_XA_PHUONG,Hồ sơ và các màn trong case của vai,✓✗,✗,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗,✓✗
+UBND_TINH,Hồ sơ và các màn trong case của vai,✓✗,✗,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗,✓✗
+UBND_XA_PHUONG,Hồ sơ và các màn trong case của vai,✓✗,✗,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗,✓✗
+SO_NGANH_UBND_TINH,Hồ sơ và các màn trong case của vai,✓✗,✗,✓✗,TBD,✓✗,✓✗,✓✗,TBD,✓✗,✓✗,✓✗
+VIEWER_TINH,Hồ sơ và các màn trong case của vai,✓✗ TBD,✗,✗,TBD,✗,✗,✗,TBD,✗,✗,✓✗
+VIEWER_DON_VI,Hồ sơ và các màn trong case của vai,✓✗ TBD,✗,✗,TBD,✗,✗,✗,TBD,✗,✗ TBD,✓✗

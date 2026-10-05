@@ -9,14 +9,15 @@ const SHEET_EXTRA = 'Case bổ sung';
 const STATUS_OK = ['Passed', 'Failed', 'Blocked', 'Not test'];
 const QA_OK = ['Chờ', 'Đã xác nhận', 'Không phải bug'];
 const RESULT_COL = 11;
+const ACTUAL_COL = 12;
 const SHEET_OVERVIEW = 'Tổng quan';
 const MAX_ROW = 2000;
 const TC_HEADERS = [
   'ID', 'Requirement / Rule Ref', 'Tên Test Case (scenario)', 'Độ ưu tiên',
   'Điều kiện tiên quyết', 'Test Data', 'Các bước thực hiện', 'Kết quả mong đợi',
-  'Kỹ thuật', 'Coverage Category', 'Kết quả Dev',
+  'Kỹ thuật', 'Coverage Category', 'Kết quả Dev', 'Kết quả thực tế',
 ];
-const TC_WIDTHS = [90, 120, 300, 70, 260, 240, 360, 360, 80, 130, 100];
+const TC_WIDTHS = [90, 120, 300, 70, 260, 240, 360, 360, 80, 130, 100, 360];
 
 function doPost(e) {
   let body;
@@ -34,6 +35,8 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const handlers = {
       ghiKetQua: () => ghiKetQua(ss, body),
+      suaNoiDung: () => suaNoiDung(ss, body),
+      dienThucTe: () => dienThucTe(ss, body),
       themBug: () => themBug(ss, body),
       capNhatBug: () => capNhatBug(ss, body),
       themCase: () => themCase(ss, body),
@@ -72,11 +75,68 @@ function ghiKetQua(ss, b) {
   if (row < 0) throw new Error('Không thấy ID ' + b.id + ' trong ' + b.chucNang);
 
   sheet.getRange(row, RESULT_COL).setValue(b.trangThai);
+  damBaoCotThucTe(sheet);
+  if (b.trangThai === 'Failed' || b.trangThai === 'Blocked') {
+    const thucTe = b.thucTe || [b.bangChung, b.ghiChu].filter(Boolean).join(' | ');
+    if (thucTe) sheet.getRange(row, ACTUAL_COL).setValue(thucTe).setWrap(true);
+  } else {
+    sheet.getRange(row, ACTUAL_COL).setValue('');
+  }
   const note = [b.ghiChu, b.bangChung ? 'Bằng chứng: ' + b.bangChung : ''].filter(Boolean).join(' | ');
   ss.getSheetByName(SHEET_REPORT).appendRow([
     new Date(), b.moiTruong || '', b.taiKhoan || '', b.chucNang, b.id, b.trangThai, b.bug || '', note,
   ]);
   return { ok: true, row: row };
+}
+
+function damBaoCotThucTe(sheet) {
+  const header = String(sheet.getRange(1, ACTUAL_COL).getValue() || '');
+  if (header) return;
+  sheet.getRange(1, ACTUAL_COL).setValue('Kết quả thực tế')
+    .setFontWeight('bold').setFontColor('#ffffff').setBackground('#1F4E79').setWrap(true);
+  sheet.setColumnWidth(ACTUAL_COL, 360);
+}
+
+function suaNoiDung(ss, b) {
+  need(b, ['chucNang', 'rows']);
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  const ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
+  const map = {};
+  for (let i = 1; i < ids.length; i++) map[String(ids[i][0]).trim()] = i + 1;
+  const cot = {
+    ref: 2, ten: 3, uuTien: 4, tienQuyet: 5, testData: 6,
+    buoc: 7, mongDoi: 8, kyThuat: 9, coverage: 10,
+  };
+  let n = 0;
+  b.rows.forEach((r) => {
+    const row = map[String(r.id || '').trim()];
+    if (!row) return;
+    Object.keys(cot).forEach((k) => {
+      if (r[k] === undefined) return;
+      sheet.getRange(row, cot[k]).setValue(r[k]).setWrap(true);
+    });
+    n++;
+  });
+  return { ok: true, daGhi: n };
+}
+
+function dienThucTe(ss, b) {
+  need(b, ['chucNang', 'rows']);
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  damBaoCotThucTe(sheet);
+  const ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
+  const map = {};
+  for (let i = 1; i < ids.length; i++) map[String(ids[i][0]).trim()] = i + 1;
+  let n = 0;
+  b.rows.forEach((r) => {
+    const row = map[String(r.id || '').trim()];
+    if (!row) return;
+    sheet.getRange(row, ACTUAL_COL).setValue(r.thucTe || '').setWrap(true);
+    n++;
+  });
+  return { ok: true, daGhi: n };
 }
 
 function themBug(ss, b) {
@@ -123,7 +183,7 @@ function themCase(ss, b) {
   ss.getSheetByName(SHEET_EXTRA).appendRow([
     new Date(), b.nguoiThem, b.nguon,
     b.id, b.ref || '', b.ten, b.uuTien || '', b.tienQuyet || '', b.testData || '',
-    b.buoc, b.mongDoi, b.kyThuat || '', b.coverage || '', '',
+    b.buoc, b.mongDoi, b.kyThuat || '', b.coverage || '', '', '',
   ]);
   return { ok: true };
 }
@@ -166,7 +226,7 @@ function taoSheetChucNang(ss, b) {
     if (existing[r.id]) { skipped++; return; }
     sheet.getRange(row, 1, 1, TC_HEADERS.length).setValues([[
       r.id, r.ref || '', r.ten, r.uuTien || '', r.tienQuyet || '', r.testData || '',
-      r.buoc, r.mongDoi, r.kyThuat || '', r.coverage || '', '',
+      r.buoc, r.mongDoi, r.kyThuat || '', r.coverage || '', '', '',
     ]]).setWrap(true).setVerticalAlignment('top');
     existing[r.id] = true;
     added++;
