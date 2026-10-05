@@ -77,7 +77,7 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 | **Hồ sơ nội bộ** | `INT-xx` | danh sách + chi tiết hồ sơ trong admin | 3 case có code · INT-06 đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng (chốt 2026-10-02 · Phuong). ⚠ còn Q-MTTQ-102 phần «Vẫn tạo hồ sơ này», Q-MTTQ-103…107 và Q-MTTQ-38 · INT-07 Hủy hồ sơ nhập sai: 64 case kịch bản (`testcases/huy-ho-so/`), ⚠ còn Q-MTTQ-108…117 |
 | **Báo cáo** | `RPT-xx` | tạo, gửi, thu hồi báo cáo tổng hợp | có kết quả |
 | **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả — ⚠ **đã xoá 19 case 26/08**, xem dưới |
-| **Quy trình (`WF`)** | `WF-xx` · `QT01–QT170` | cấu hình quy trình động | ⚠ **41 case luồng WF phải viết lại từ đầu** — xem dưới · Màn cấu hình `/admin/WorkflowConfig`: 170 case sheet «Quy trình» trong `Testcase_MTTQ.xlsx` (`testcases/quy-trinh/`, 2026-10-05), chưa chạy. ⚠ CHƯA CÓ — Q-MTTQ-120…141 · Q-121 (sửa nháp) và Q-122 (xuất bản) chặn 104 case |
+| **Quy trình (`WF`)** | `WF-xx` · `QT01–QT170` | cấu hình quy trình động | ⚠ **41 case luồng WF phải viết lại từ đầu** — xem dưới · Màn cấu hình `/admin/WorkflowConfig`: 170 case sheet «Quy trình» trong `Testcase_MTTQ.xlsx` (`testcases/quy-trinh/`, 2026-10-05), lượt chỉ xem 05/10: `results/quy-trinh/202610051604/`. Sửa bản nháp: **được**, khôi phục sau từng case (D-11, chạy `chay-wfcfg.mjs --sua`). ⚠ CHƯA CÓ — Q-MTTQ-120, Q-MTTQ-122…141 · Q-122 (xuất bản) chặn 14 case |
 | **Lắng nghe dân nói** | `LN_xx` | cổng người dân **có tài khoản** + cổng tiếp nhận hai lớp Ban → MTTQ | 170 case kịch bản (150 gốc + 20 bổ sung review 27/08), chưa có code |
 
 > **Toàn bộ phân hệ `WF` (41 case) đã chết** cùng mô hình quy trình cũ. Chúng được viết theo **dãy
@@ -96,6 +96,9 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 > - Chờ: **Q-MTTQ-77** — phải trả lời **trước lượt chạy đầu tiên**
 > - Điền vào: README §3 (khối này) và §6 danh sách hệ
 
+> **Dashboard công khai `PUB-01`** (`https://ubmattran-caobang.ddns.net/`, khách không đăng nhập), QA chốt 2026-10-02 (`decisions.md` D-08, D-09):
+> F5 **không** giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả năm» rồi đủ 12 tháng · 10 dòng mỗi trang · ô «Từ ngày»/«Đến ngày» không chặn theo khoảng năm.
+> - Điền vào: README §3 (khối này)
 **Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · `testcases/<phân hệ>/` ·
 `testcases/lang-nghe/blueprint_lang-nghe_20260826.md`
 
@@ -208,6 +211,10 @@ Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bả
 | **Đăng ký tài khoản tự phục vụ** | `/admin/Account/Register` có link ngay trang đăng nhập admin |
 | **Đổi mật khẩu** | Web dân (modal) · Web cán bộ (`/admin/Account/Manage`) · App MuMu — bộ TC `testcases/doi-mat-khau/` (`DMK_*`). ⚠ CHƯA CÓ — Q-MTTQ-100 (fixture MustChangePassword / INT-01) · Q-MTTQ-66 (policy MK) |
 
+> **Dashboard công khai `PUB-01`** (`https://ubmattran-caobang.ddns.net/`, khách không đăng nhập), QA chốt 2026-10-02 (`decisions.md` D-08, D-09):
+> F5 **không** giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả năm» rồi đủ 12 tháng · 10 dòng mỗi trang · ô «Từ ngày»/«Đến ngày» không chặn theo khoảng năm.
+> - Còn mở: **Q-MTTQ-103** — ô «Từ ngày»/«Đến ngày» có chặn ngày ngoài 2022–2026 không
+> - Điền vào: README §3 (khối này)
 **Nguồn:** `docs/chung/luong-nghiep-vu.md` §0.4 · §0.4b
 
 ---

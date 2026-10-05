@@ -115,3 +115,17 @@ Evidence: `results/recheck-buglist/2026-09-24-verify-L19-overdue-1790246658476/`
 
 - Chỉ assert «mất hạn» khi **trước chuyển đã có ngày hạn**.
 - HS CreateManual / bước chưa sinh SLA (ô «—» sẵn) **không** dùng để chứng minh L-19.
+
+---
+
+## PUB-01 · «Mã hồ sơ» trên bảng danh sách công khai (desktop) là `href="#"` — không phải bug
+
+**Chốt QA:** Phuong, 2026-10-02 — **không log bug** (`PUB01_289`, `PUB01_290`).
+
+Đo UAT: cột «Mã hồ sơ» là `<a href="#" data-lookup="<mã>">`. Ctrl+click không mở thẻ mới, bấm thường không đổi trang. Nút «Xem chi tiết» cuối dòng (`/ho-so/{mã}`) mở đúng hồ sơ ở cùng thẻ.
+
+**Lý do:** QA chốt đây không phải lỗi, chưa ghi lý do chi tiết — QA bổ sung dòng này khi có (mục không có lý do thì lần sau không dùng được).
+
+**Hệ quả cho bộ TC:** kỳ vọng `Q-NEWTAB` của D-08 («Mã hồ sơ là liên kết thật, chuột phải mở thẻ mới») mâu thuẫn với kết luận này, nên `PUB01_289` và `PUB01_290` chấm FAIL do **kỳ vọng sai** (nhãn `Testcase Issue`), không phải lỗi sản phẩm. Chưa sửa TC, chờ QA duyệt (`H-01`).
+
+Bằng chứng: `results/dashboard-cong-khai/2026-10-02-run2-qdqa/BATCH-REPORT.md`.

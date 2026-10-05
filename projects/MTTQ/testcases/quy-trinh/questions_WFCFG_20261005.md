@@ -8,7 +8,7 @@
 | Mã | Câu hỏi | Case bị ảnh hưởng | Số case | Hỏi ai |
 |---|---|---|---|---|
 | Q-MTTQ-120 | Danh sách control hiện tại của màn Cấu hình quy trình | QT07, QT12, QT103 | 3 | QA cho phép dò chỉ đọc bằng admin, hoặc Dev |
-| Q-MTTQ-121 | Được sửa bản nháp quy trình trên UAT không | QT14, QT16, QT17, QT18, QT19, QT20 … (xem cột Điều kiện tiên quyết) | 90 | QA Lead / Admin dự án |
+| ~~Q-MTTQ-121~~ | Đã chốt 05/10 → `decisions.md` D-11: được sửa bản nháp, khôi phục sau từng case | QT14, QT16, QT17, QT18, QT19, QT20 … (xem cột Điều kiện tiên quyết) | 90 | QA Lead / Admin dự án |
 | Q-MTTQ-122 | Được xuất bản quy trình trên UAT không | QT140, QT142, QT143, QT144, QT145, QT149 … (xem cột Điều kiện tiên quyết) | 14 | QA Lead / PO |
 | Q-MTTQ-123 | Phiên bản quy trình áp cho hồ sơ thế nào | QT13, QT140, QT141, QT144, QT146, QT157, QT158 | 7 | BA / Dev |
 | Q-MTTQ-124 | Ô nào trên màn cấu hình là bắt buộc | QT16, QT42, QT74, QT81, QT101, QT116, QT127 | 7 | BA |

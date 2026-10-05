@@ -28,7 +28,7 @@ Màn này đổi **luồng xử lý thật của toàn hệ thống** trên UAT 
 | Loại case | Rủi ro | Cách chạy |
 |---|---|---|
 | Chỉ xem | Không | Chạy bình thường |
-| Sửa rồi **Lưu nháp** | Đè lên bản nháp `v1.1` có thể là việc dở của người khác | Tiên quyết: chụp/ghi lại cấu hình nháp hiện tại. «Sau case»: trả lại đúng giá trị cũ rồi Lưu nháp, chạy bất kể kết quả (R-35). Q-MTTQ-121 |
+| Sửa rồi **Lưu nháp** | Đè lên bản nháp `v1.1` có thể là việc dở của người khác | Tiên quyết: chụp/ghi lại cấu hình nháp hiện tại. «Sau case»: trả lại đúng giá trị cũ rồi Lưu nháp, chạy bất kể kết quả (R-35). Được phép — D-11 (Q-MTTQ-121 đã chốt 05/10): khôi phục bằng API, đọc lại so nội dung |
 | **Xuất bản** | Đổi luồng của mọi hồ sơ mới trên UAT | **BLOCKED** đến khi QA trả lời Q-MTTQ-122 (được xuất bản trên UAT không, ai hoàn nguyên, khung giờ nào) |
 | Hiệu lực lên hồ sơ | Cần xuất bản trước | Như trên. Mỗi case tạo hồ sơ mới tiền tố `QA-AUTOTEST` (R-38), dọn bằng `admin`, kiểm cả «Xem hồ sơ đã xóa» (R-31) |
 
@@ -298,7 +298,7 @@ Số câu hỏi tiếp nối sổ gốc (cuối là Q-MTTQ-119). Sẽ ghi vào `
 | Mã | Câu hỏi | Ảnh hưởng | Hỏi ai |
 |---|---|---|---|
 | Q-MTTQ-120 | Danh sách control hiện tại của màn (chưa dò lại từ 12/08). Có nút thêm/xoá **bước** không? Ô «Màu» là loại gì? Có cờ «Giao đơn vị phối hợp»? | UC-04 chưa phủ (≈18 case), QT07, QT103, ô Màu | QA cho phép dò chỉ đọc, hoặc Dev |
-| Q-MTTQ-121 | Bản nháp `v1.1` trên UAT có phải việc dở của ai không? Được sửa rồi hoàn nguyên không? | Mọi case Lưu nháp (≈90) | QA / Admin dự án |
+| ~~Q-MTTQ-121~~ | Đã chốt 05/10 → D-11: được sửa bản nháp, khôi phục sau từng case | Mọi case Lưu nháp (≈90) | QA |
 | Q-MTTQ-122 | Được **xuất bản** trên UAT không? Ai hoàn nguyên, khung giờ nào? Hay có hệ riêng? | UC-09, UC-10 trừ QT147 (17 case BLOCKED) | QA Lead / PO |
 | Q-MTTQ-123 | Phiên bản: hồ sơ đang chạy bám bản cũ hay sang bản mới? Thời điểm hiệu lực đặt thế nào? Xem lịch sử ở đâu? Sau xuất bản nháp còn không? | QT13, QT140, QT143, QT145, QT155, QT156 | BA / Dev |
 | Q-MTTQ-124 | Ô nào bắt buộc: tên bước, loại xử lý chính, nhãn nút, bước đích, số ngày SLA, đích chuyển quy trình? Câu thông báo? | QT16, QT29, QT42, QT74, QT81, QT101, QT116 | BA |

@@ -232,3 +232,25 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Evidence:** `results/huy-ho-so/202610020943/evidence/INT07_04/INT07_04__chi-tiet-admin.png`
 
 **ADO:** chưa log — PAT Azure DevOps hết hạn (401). Iteration đề xuất (sprint gần nhất, lịch `ado-sprints.yml` không có sprint chứa 2026-10-02): `Portal\Sprint 34-2026 form 17-8 to 21-8`.
+
+---
+
+## L-38 · Trang chủ công khai: lọc Địa bàn «Phường Thục Phán» lẫn hồ sơ không có địa bàn
+
+**ADO:** QA đã log ngày 02/10/2026, **chưa có số work item trong kho — QA bổ sung link** (`/_sprints/taskboard/…?workitem=<id>`).
+
+**Nguồn:** PUB-01 · đo 2026-10-02 · `results/dashboard-cong-khai/2026-10-02-run2-qdqa/` (mục «Bổ sung 17:00» của `BATCH-REPORT.md`, bảng số đo `kiem-tra-bo-loc-ket-hop.json`).
+
+**Màn hình:** Trang chủ công khai `/` → bộ lọc hồ sơ → **Địa bàn**
+
+**Các bước thực hiện:**
+1. Mở `https://ubmattran-caobang.ddns.net/` (không cần đăng nhập).
+2. Chọn **Địa bàn = Phường Thục Phán**, bấm **Lọc**.
+3. Đọc tổng số hồ sơ và cột **Địa bàn** của các dòng.
+
+**Thực tế:** Tổng **67** hồ sơ. Đối chiếu với dữ liệu gốc (688 hồ sơ, ghép từ truy vấn nhỏ không phân trang): chỉ **61** hồ sơ có địa bàn «Phường Thục Phán». **6** hồ sơ còn lại có địa bàn **trống** (cột hiện «—»): `KN-20260923-8F38996A`, `KN-20260922-0ED0B030`, `KN-20260918-2E7DFE9A`, `KN-20260817-46BDD466`, `KN-20261002-9514F4FF`, `KN-20260924-FECB7016`.  
+Các tổ hợp có Phường Thục Phán cũng lệch theo 2 trong 6 hồ sơ này (VD Phường Thục Phán + Đang xử lý: 51 so với 49).
+
+**Mong muốn:** Kết quả lọc Địa bàn chỉ gồm hồ sơ có đúng địa bàn đã chọn.
+
+**Chưa rõ:** hồ sơ mang mã địa bàn Thục Phán nhưng tên không hiển thị (dữ liệu), hay bộ lọc cho hồ sơ chưa có địa bàn lọt vào kết quả. Hai khả năng này chưa được tách. 55 địa bàn còn lại khớp dữ liệu gốc.

@@ -506,14 +506,6 @@ vọng cứng.
 - **Cần ai trả lời:** QA cho phép dò chỉ đọc bằng admin, hoặc Dev
 - **Liên kết README:** ⚠ còn Q-MTTQ-120 (README §3)
 
-### Q-MTTQ-121 · Cấu hình quy trình: Được sửa bản nháp quy trình trên UAT không
-- **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
-- **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
-- **Vấn đề:** Bản nháp `v1.1` trên UAT có thể là việc dở của người khác. Lưu nháp lần đầu trên quy trình chưa có nháp sinh nháp mới không xoá được (không vai trò nào có quyền 57). Cần người quyết: được sửa rồi hoàn nguyên không, được tạo nháp mới không
-- **Ảnh hưởng:** 90 case sheet «Quy trình» (xem questions_WFCFG_20261005.md)
-- **Cần ai trả lời:** QA Lead / Admin dự án
-- **Liên kết README:** ⚠ còn Q-MTTQ-121 (README §3)
-
 ### Q-MTTQ-122 · Cấu hình quy trình: Được xuất bản quy trình trên UAT không
 - **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
 - **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
