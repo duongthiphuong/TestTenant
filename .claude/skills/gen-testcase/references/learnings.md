@@ -55,6 +55,24 @@ Từ batch Đăng nhập MTTQ (2026-10-01, QA chọn «tất cả» 57 mục Jor
 | R-21 | Hành vi quan sát trùng thì gộp; giả lập mạng chỉ ghi nhận | 2026-10-01 | Slow 3G/Offline là giả lập (R-03): chỉ ghi nhận (ASSUMPTION). «Bấm thêm lúc chờ» đã có ở case double-click → gộp vào case đó (R-13) |
 | R-22 | Case phụ thuộc kết quả case khác thì ghi rõ | 2026-10-01 | Case so sánh (DT) dùng lại kết quả case đã chạy, ghi «Đã chạy DN_xx» ở tiên quyết, không gửi thêm yêu cầu (tránh tăng số lần sai) |
 | R-23 | Phủ mặc định và hợp lệ theo từng control | 2026-10-02 | Batch Đăng nhập MTTQ: 100 TC nhưng chỉ 3 case thành công, 0 case «trạng thái mặc định», 66 case lỗi/validation. Nguyên nhân: gộp «mặc định» + «hợp lệ» của từng ô vào vài case end-to-end; né case hợp lệ vì chưa có tài khoản (lẽ ra viết case + `[PENDING]`); Jordan chỉ tìm thiếu về lỗi/bảo mật. Sửa: `test-design-engine.md` §6b (ma trận control bắt buộc), §6c (bảng happy path: UC × dạng đầu vào × vai trò × lớp dữ liệu × vòng đời; thiếu tài khoản vẫn viết case `[PENDING]`/BLOCKED), chiều review thứ 11, Phase 3/5 và Constraints của gen-tc-manual |
+| R-24 | Route đã có trong kho thì không để PENDING đường dẫn | 2026-10-02 | INT-06: màn nhập là `/admin/Petitions/CreateManual` (`env.ts`). QA chọn sửa hết review Jordan |
+| R-25 | Case tạo hồ sơ phải có «Sau case» và xác nhận hai chế độ xem | 2026-10-02 | Hủy/xóa rồi tick đã xóa hoặc «Xem hồ sơ đã xóa» + Lọc. Còn ở danh sách thường thì CLEANUP_FAILED |
+| R-26 | Dữ liệu người gửi tiếng Việt có dấu, kèm mã lần chạy | 2026-10-02 | Không dùng chuỗi không dấu. `<RUN_ID>` = yyyyMMddHHmm để lần chạy sau không đụng dữ liệu cũ |
+| R-27 | Không điền ngày sau ngày chạy khi spec không cho ngày tương lai | 2026-10-02 | INT06_03–05 đổi sang 28–30/09/2026 |
+| R-28 | Case ghi nhận vẫn có sàn chấm được | 2026-10-02 | Sàn: không 5xx, không stack trace, hồ sơ gốc không bị sửa. Phần chữ cảnh báo vẫn PENDING cho đến khi câu hỏi chốt |
+| R-29 | Câu hỏi gắn mã sổ gốc, không tạo mã trùng | 2026-10-02 | Q1–Q7 của INT-06 = Q-MTTQ-102…107; ngưỡng thời gian giữ Q-MTTQ-38 |
+
+Từ batch Hủy hồ sơ nhập sai MTTQ INT-07 (2026-10-02, QA chọn «tất cả» 42 mục Jordan):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-30 | Hồ sơ dựng cho case phải đủ trường bắt buộc và nội dung riêng từng case | 2026-10-02 | Ghi đủ trường bắt buộc của form tạo (MTTQ: theo `fillRequired` của `run-int06.mjs`), nội dung/người gửi mang `<TC_ID>` để hồ sơ của các case không bật nghi trùng lẫn nhau. Popup nghi trùng chặn tạo → Blocked, không chấm case |
+| R-31 | Dọn dữ liệu bằng tài khoản đã chứng minh có quyền xóa, kiểm mọi chế độ xem | 2026-10-02 | MTTQ dọn bằng `admin` (không dùng super admin khi L-30 mở). Sau xóa: phải thấy trong «Xem hồ sơ đã xóa» và không thấy ở cả «Đang xử lý» lẫn «Theo dõi». Bổ sung R-25 |
+| R-32 | Kỳ vọng chưa chốt không được chấm cứng ở hàng loạt case | 2026-10-02 | Trạng thái sau hành động, nơi hiện log, có lưu sau popup hay không… còn Q mở → một case gốc định nghĩa «lệch thì chép nguyên văn, Blocked, gắn Q», các case khác trỏ về case gốc. Không để 20 case Failed oan vì một câu chưa chốt |
+| R-33 | Request sửa tay trên môi trường có dữ liệu thật phải có chốt an toàn | 2026-10-02 | Trước khi gửi cURL đã sửa id: mở bản ghi, xác nhận tiền tố QA-AUTOTEST. Case «chưa đăng nhập» chỉ xoá cookie đăng nhập, giữ cookie antiforgery — xoá hết thì 400 trước lớp xác thực (E-01) |
+| R-34 | Case dùng lại dữ liệu của case khác: case nguồn hoãn dọn, case cuối dọn | 2026-10-02 | Ghi rõ ở cả hai phía. Bổ sung R-22 |
+| R-35 | Thay đổi dùng chung phải hoàn nguyên trong «Sau case», chạy bất kể kết quả | 2026-10-02 | Cờ cấu hình quy trình, toggle công khai trên site dân đang dùng. Không dùng hồ sơ fixture chung cho case có bước xóa — dựng mới theo khuôn fixture |
+| R-36 | Không gộp ký tự 4 byte (emoji) với biến thể khác trong một case | 2026-10-02 | Emoji lỗi lưu (utf8mb4) che kết quả phần còn lại → case riêng |
 
 ---
 
@@ -80,6 +98,13 @@ Từ tcgen references:
 | Technique | EP/BVA/DT/ST/EG/CL/ET + GRID + CROSS | 11 nhóm taxonomy, 15 loại field |
 | GRID | GRID-A..G mỗi màn list bắt buộc | 7 hạng mục: columns, search, filter, sort, page, print, dedupe |
 | CROSS | CROSS-A..E dữ liệu module khác | Auto-create, auto-fill, auto-sync, auto-hold, cascade |
+
+Từ batch INT-07 MTTQ (2026-10-02):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| ID | Thêm case sau review → đánh lại ID liên tục theo thứ tự nhóm, kèm bảng đổi ID ở blueprint | File review giữ ID cũ; bảng đổi ID nối hai bên |
+| Data | Nội dung case dạng `QA-AUTOTEST <TC_ID> <RUN_ID>` | Vừa chống nghi trùng chéo, vừa làm chốt an toàn R-33 |
 
 ---
 

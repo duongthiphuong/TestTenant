@@ -74,7 +74,7 @@ code tĩnh**; hệ thống thật (khảo sát 2026-08-10) dùng **63 quyền ch
 |---|---|---|---|
 | **Phân quyền** | `PQ-xx` | ranh giới quyền theo vai trò × bước × cấp | 30 case kịch bản, 21 có code |
 | **Tổng quan** | `TQ-xx` | màn `/admin/Home` — thẻ thống kê, bộ lọc | có kết quả |
-| **Hồ sơ nội bộ** | `INT-xx` | danh sách + chi tiết hồ sơ trong admin | 3 case có code |
+| **Hồ sơ nội bộ** | `INT-xx` | danh sách + chi tiết hồ sơ trong admin | 3 case có code · INT-06 đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng (chốt 2026-10-02 · Phuong). ⚠ còn Q-MTTQ-102 phần «Vẫn tạo hồ sơ này», Q-MTTQ-103…107 và Q-MTTQ-38 · INT-07 Hủy hồ sơ nhập sai: 64 case kịch bản (`testcases/huy-ho-so/`), ⚠ còn Q-MTTQ-108…117 |
 | **Báo cáo** | `RPT-xx` | tạo, gửi, thu hồi báo cáo tổng hợp | có kết quả |
 | **Công khai** | `PUB-xx` | trang tra cứu cho người dân | có kết quả — ⚠ **đã xoá 19 case 26/08**, xem dưới |
 | **Quy trình (`WF`)** | `WF-xx` | cấu hình quy trình động | ⚠ **41 case phải viết lại từ đầu** — xem dưới |
@@ -171,6 +171,9 @@ Quy tắc đã được người trả lời chốt 2026-08-10:
 Đơn vị đã từng tham gia hồ sơ **xem được suốt vòng đời**, kể cả sau khi đã chuyển đi. Chỉ **quyền
 thao tác** mới mất theo bước.
 
+> ⚠ CHƯA CÓ — Q-MTTQ-119 · người nhập hồ sơ (Ủy ban MTTQ tỉnh) không xem được hồ sơ mình vừa nhập khi hồ sơ
+> ở B1 Ban dân chủ (quan sát 2026-10-02).
+
 Thực hiện bằng bộ lọc **«Chế độ xem»** trên màn Hồ sơ kiến nghị:
 
 | Giá trị | Tham số | Hiện gì |
@@ -231,7 +234,7 @@ Step trong TC là **danh sách kiểm tối thiểu**, không phải kịch bả
 |---|---|
 | **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-MTTQ-61 · chưa ai xác nhận có hệ dev/staging riêng không. App di động `.env` chỉ thấy 1 host = UAT này (probe 2026-09-03) |
-| **Form gửi kiến nghị nào đang sống** | **Web UAT:** `/gui-phan-anh` đang sống · **D-RFT-92** (Phuong 16/09): bắt ĐK/ĐN để gửi; ẩn danh chỉ che phía công khai, admin vẫn thấy · **D-RFT-93** (Phuong 18/09): sau ĐN autofill họ tên/SĐT/địa chỉ/email; **SĐT chỉ đọc** trên form — đổi qua Thông tin cá nhân + xác minh. ⚠ App v1.0.2 còn luồng gửi không login → **Q-MTTQ-82** chưa đóng; Q-MTTQ-77 còn phần «cổng mới vs form cũ» nếu BA tách màn |
+| **Form gửi kiến nghị nào đang sống** | **Web UAT:** `/gui-phan-anh` đang sống · **D-RFT-92** (Phuong 16/09): bắt ĐK/ĐN để gửi; ẩn danh chỉ che phía công khai, admin vẫn thấy · **D-RFT-93** (Phuong 18/09): sau ĐN autofill họ tên/SĐT/địa chỉ/email; **SĐT chỉ đọc** trên form — đổi qua Thông tin cá nhân + xác minh. ⚠ App v1.0.2 còn luồng gửi không login → **Q-MTTQ-82** chưa đóng; Q-MTTQ-77 còn phần «cổng mới vs form cũ» nếu BA tách màn. ⚠ CHƯA CÓ — Q-MTTQ-118: form `/gui-phan-anh` vẫn còn «Mã xác minh» (lệch D-06) |
 | **Cổng người dân trên di động** | **App riêng** `caobang.langnghedannoi` v1.0.2 (Flutter), trỏ cùng UAT — probe `testcases/lang-nghe/UI-PROBE_20260903.md`. ⚠ Luồng app đi ngược D-06 → Q-MTTQ-82; chưa đóng hẳn Q-MTTQ-74 |
 | Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` (đã `.gitignore`) |
 | **Được mutate dữ liệu** | CÓ — nhưng xem cảnh báo dưới |
