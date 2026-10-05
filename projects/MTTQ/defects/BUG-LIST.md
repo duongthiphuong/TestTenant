@@ -1,6 +1,6 @@
 # BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **28/09/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/10/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -157,3 +157,100 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Mong muốn:** Form ghi sẵn tối đa 5 tệp, mỗi tệp không quá 200MB, như trang Hướng dẫn sử dụng.
 
 **Evidence:** `results/huong-dan-su-dung/2026-09-28-file200-1790568539302/web-after-201mb.png` · `results/huong-dan-su-dung/2026-09-28-file200-mumu/11-step2.png`
+
+---
+
+## L-35 · Tạo hồ sơ trùng nội dung, người gửi, thời gian không hiện cảnh báo nghi trùng
+
+**Nguồn:** run-tc INT-06 2026-10-02 · lượt `results/canh-bao-nghi-trung/202610020726/` (4 FAIL) và `202610020729/` · QA Phuong xác nhận bug 2026-10-02
+
+**Luật:** `decisions.md` D-08 (popup đạt khi có câu cảnh báo và hồ sơ trùng)
+
+**Màn hình:** `/admin/Petitions/CreateManual` (tài khoản `QA-AT-mttq-xa-a`)
+
+**Các bước thực hiện:**
+1. Tạo hồ sơ A với nội dung «QA-AUTOTEST nghi trùng …», người gửi, thời gian tiếp nhận cố định → Lưu.
+2. Mở lại «Thêm thủ công», nhập **đúng** nội dung, người gửi, thời gian như hồ sơ A → Lưu.
+
+**Thực tế:** Hồ sơ thứ hai lưu thẳng, không có popup. API `POST /api/app/petition-duplicate/check` gọi ngay trước lúc Lưu trả **0** ứng viên dù hồ sơ A tồn tại.
+
+**Mong muốn:** Hiện popup «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ A.
+
+**Ghi chú điều tra:** chưa rõ nguyên nhân. Hồ sơ A sau khi lưu chuyển sang Ban dân chủ, người tạo không còn xem được (Q-MTTQ-119) — nghi phép kiểm trùng chỉ quét trong phạm vi người tạo xem được. Chưa so được bằng tài khoản admin vì UAT mất kết nối lúc điều tra.
+
+**Case:** `INT06_01`, `INT06_03`, `INT06_04`, `INT06_05` · **Chạy lại:** `node projects/MTTQ/testcases/canh-bao-nghi-trung/run-int06.mjs` (sửa selector đăng nhập sang `input[name="LoginInput.Password"]` trước khi chạy)
+
+**Evidence:** `results/canh-bao-nghi-trung/202610020726/evidence/INT06_01__dialog.png` · `results/canh-bao-nghi-trung/202610020729/evidence/INT06_01__dialog.png`
+
+**ADO:** #8198 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8198
+
+---
+
+## L-36 · Hủy tiếp nhận: để trống «Chi tiết lý do» không có thông báo lỗi của hệ thống
+
+**Nguồn:** run-tc INT-07 2026-10-02 · lượt `results/huy-ho-so/202610020943/` · QA Phuong xác nhận bug 2026-10-02
+
+**Luật:** checklist case theo loại control 2.1 (thông báo lỗi tiếng Việt, không dùng thông báo mặc định của trình duyệt) · spec INT-07 «có lý do»
+
+**Màn hình:** Chi tiết hồ sơ ở B1 → nút «Hủy tiếp nhận» → popup (tài khoản `QA-AUTOTEST-ban-tinh`)
+
+**Các bước thực hiện:**
+1. Mở chi tiết hồ sơ đang ở B1 «Ban dân chủ MTTQ tỉnh tiếp nhận, duyệt, biên soạn».
+2. Bấm «Hủy tiếp nhận», để trống «Chi tiết lý do».
+3. Bấm «Xác nhận hủy».
+
+**Thực tế:** Hồ sơ không bị hủy (đúng), nhưng hệ thống không có thông báo lỗi riêng — chỉ hiện bong bóng kiểm tra mặc định của trình duyệt từ thuộc tính `required`; chữ hiện theo ngôn ngữ trình duyệt (Chromium tiếng Anh: «Please fill out this field.»).
+
+**Mong muốn:** Thông báo lỗi của hệ thống bằng tiếng Việt, highlight và focus vào ô «Chi tiết lý do». Câu thông báo cụ thể chờ BA chốt (Q-MTTQ-111).
+
+**Case:** `INT07_18` · **Chạy lại:** `node projects/MTTQ/testcases/huy-ho-so/run-int07.mjs --tc INT07_18`
+
+**Evidence:** `results/huy-ho-so/202610020943/evidence/INT07_18/INT07_18__sau-bam-xac-nhan.png`
+
+**ADO:** #8199 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8199
+
+---
+
+## L-37 · Import «Công khai Dashboard = Không» nhưng chi tiết hồ sơ đang «Công khai»
+
+**Nguồn:** sheet «Bug tự phát hiện» `BTPH-INT07-01` trong `testcases/testcase_MTTQ.xlsx` · quan sát khi chạy INT07_04, lượt `results/huy-ho-so/202610020943/` · QA Phuong xác nhận log 2026-10-02
+
+**Màn hình:** `/admin/Petitions/Import` → chi tiết hồ sơ (công tắc **Công khai hồ sơ**)
+
+**Các bước thực hiện:**
+1. Vào `/admin/Petitions/Import`, tải mẫu Excel.
+2. Điền 1 dòng (dòng mẫu tình trạng «Đang xử lý tại xã/phường»), cột **Công khai Dashboard** = `Không`, để trống «Đơn vị phối hợp».
+3. Kiểm tra xem trước → Lưu vào hệ thống → Đồng ý.
+4. Mở chi tiết hồ sơ vừa import.
+
+**Thực tế:** Công tắc **Công khai hồ sơ** bật, nhãn **Công khai**. Hồ sơ đo: `KN-20261002-11454F29` (đã xóa sau case).
+
+**Mong muốn:** Cột **Công khai Dashboard** = `Không` thì công tắc **Công khai hồ sơ** trên chi tiết phải tắt.
+
+**Case:** `BTPH-INT07-01` (quan sát lúc chạy `INT07_04`) · **Chạy lại:** import lại 1 dòng với «Công khai Dashboard = Không» rồi mở chi tiết — hồ sơ lượt 202610020943 đã bị xóa.
+
+**Evidence:** `results/huy-ho-so/202610020943/evidence/INT07_04/INT07_04__chi-tiet-admin.png`
+
+**ADO:** chưa log — PAT Azure DevOps hết hạn (401). Iteration đề xuất (sprint gần nhất, lịch `ado-sprints.yml` không có sprint chứa 2026-10-02): `Portal\Sprint 34-2026 form 17-8 to 21-8`.
+
+---
+
+## L-38 · Trang chủ công khai: lọc Địa bàn «Phường Thục Phán» lẫn hồ sơ không có địa bàn
+
+**ADO:** QA đã log ngày 02/10/2026, **chưa có số work item trong kho — QA bổ sung link** (`/_sprints/taskboard/…?workitem=<id>`).
+
+**Nguồn:** PUB-01 · đo 2026-10-02 · `results/dashboard-cong-khai/2026-10-02-run2-qdqa/` (mục «Bổ sung 17:00» của `BATCH-REPORT.md`, bảng số đo `kiem-tra-bo-loc-ket-hop.json`).
+
+**Màn hình:** Trang chủ công khai `/` → bộ lọc hồ sơ → **Địa bàn**
+
+**Các bước thực hiện:**
+1. Mở `https://ubmattran-caobang.ddns.net/` (không cần đăng nhập).
+2. Chọn **Địa bàn = Phường Thục Phán**, bấm **Lọc**.
+3. Đọc tổng số hồ sơ và cột **Địa bàn** của các dòng.
+
+**Thực tế:** Tổng **67** hồ sơ. Đối chiếu với dữ liệu gốc (688 hồ sơ, ghép từ truy vấn nhỏ không phân trang): chỉ **61** hồ sơ có địa bàn «Phường Thục Phán». **6** hồ sơ còn lại có địa bàn **trống** (cột hiện «—»): `KN-20260923-8F38996A`, `KN-20260922-0ED0B030`, `KN-20260918-2E7DFE9A`, `KN-20260817-46BDD466`, `KN-20261002-9514F4FF`, `KN-20260924-FECB7016`.  
+Các tổ hợp có Phường Thục Phán cũng lệch theo 2 trong 6 hồ sơ này (VD Phường Thục Phán + Đang xử lý: 51 so với 49).
+
+**Mong muốn:** Kết quả lọc Địa bàn chỉ gồm hồ sơ có đúng địa bàn đã chọn.
+
+**Chưa rõ:** hồ sơ mang mã địa bàn Thục Phán nhưng tên không hiển thị (dữ liệu), hay bộ lọc cho hồ sơ chưa có địa bàn lọt vào kết quả. Hai khả năng này chưa được tách. 55 địa bàn còn lại khớp dữ liệu gốc.

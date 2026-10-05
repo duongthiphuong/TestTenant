@@ -1,0 +1,39 @@
+# Manifest cho run-tc. Đường dẫn tương đối từ projects/MTTQ/.
+project: MTTQ
+env: stag
+
+targets:
+  - https://ubmattran-caobang.ddns.net/
+
+source:
+  testcases: testcases/testcase_MTTQ.xlsx
+
+accounts_file: account.md
+
+env_gate:
+  enabled: true
+  canary_timeout_ms: 120000
+  canary: open_admin_page
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.mttq.json
+  api_map: cache/api.mttq.json
+  replay_dir: replay/mttq
+
+mutations_allowed: true
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST"
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false

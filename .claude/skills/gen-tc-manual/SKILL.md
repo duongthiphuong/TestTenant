@@ -256,7 +256,7 @@ Ràng buộc từ `techniques.md` phải giữ:
 - TC `EP`/`BVA` phải có **giá trị cụ thể** trong tên và trong steps — không "nhập giá trị hợp lệ".
 - TC `BVA` không được chứa số mà spec không có.
 - TC chạy được qua API → thêm hậu tố `[api-friendly]` cuối `caseName` để `run-tc` đẩy xuống lane API.
-- Case luồng và logic (R-25): bước đầu tạo bản ghi mới, Test Data ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn». Cấm tiên quyết lấy hồ sơ đang có trên môi trường.
+- Case luồng và logic (R-38): bước đầu tạo bản ghi mới, Test Data ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn». Cấm tiên quyết lấy hồ sơ đang có trên môi trường.
 
 > **[Morgan] Đã sinh {N} TC / {g} nhóm. Chuyển sang review.**
 
@@ -552,7 +552,7 @@ Xoá `<OUT>/.draft_<feature>.json` sau khi xuất xong.
 - Chỉ sửa đúng các mục user gọi tên. Không sửa kèm mục khác.
 - Không xuất Excel trước khi user chốt ở Phase 6.
 - Không bịa ngưỡng, không bịa business rule, không bịa dữ liệu nghiệp vụ.
-- Case luồng và logic không được viết theo bản ghi có sẵn (R-25). Mỗi case tự tạo dữ liệu mới.
+- Case luồng và logic không được viết theo bản ghi có sẵn (R-38). Mỗi case tự tạo dữ liệu mới.
 - **Không bỏ happy path, không bỏ case vì thiếu tài khoản/dữ liệu nghiệp vụ** (`test-design-engine.md`
   §6c, R-23): thiếu thì viết case với alias, `[PENDING Qn]`, chạy là `BLOCKED`. Chỉ thiếu **ngưỡng số**
   mới được `⚠0`. UC chưa có happy path = chưa được in blueprint.

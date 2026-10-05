@@ -44,7 +44,7 @@ Từ `K-01`, `K-02`, `K-05`, `H-01`:
 2. **Hai loại dữ liệu.** Dữ liệu nghiệp vụ thiếu → ghi pending, không bịa. Dữ liệu thăm dò (chuỗi 65 ký tự, emoji, `<script>`, file 11MB) → bắt buộc sinh.
 3. **Cổng trước sinh.** Mode manual: blueprint gate. Mode tcgen: ma trận gate. Chưa duyệt → không sinh hàng loạt.
 4. **Review tìm lỗi, không sửa.** Đánh số, QA chọn, Morgan/Riley/Critic chỉ sửa những mục được chọn.
-5. **Case luồng và logic tạo dữ liệu mới (R-25).** Không lấy hồ sơ hoặc bản ghi có sẵn để kết luận. Dữ liệu có sẵn có thể là rác từ logic cũ, hoặc tester khác đang kiểm. Mỗi case tạo một bản ghi mới, tiền tố `QA-AUTOTEST`. Case chỉ soi giao diện, bộ lọc, định dạng ô không thuộc luật này.
+5. **Case luồng và logic tạo dữ liệu mới (R-38).** Không lấy hồ sơ hoặc bản ghi có sẵn để kết luận. Dữ liệu có sẵn có thể là rác từ logic cũ, hoặc tester khác đang kiểm. Mỗi case tạo một bản ghi mới, tiền tố `QA-AUTOTEST`. Case chỉ soi giao diện, bộ lọc, định dạng ô không thuộc luật này.
 
 ---
 

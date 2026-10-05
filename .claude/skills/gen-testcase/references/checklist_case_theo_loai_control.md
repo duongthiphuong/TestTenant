@@ -954,7 +954,7 @@ Với `[N]` là số bản ghi mỗi trang (nhiều cỡ trang nếu có chọn:
 
 Chỉ áp dụng khi chức năng có luồng trạng thái (ví dụ tạo → lưu nháp → biên tập → duyệt → xuất bản → gỡ → hết hạn). Mẫu bảng cần kiểm, lấy từ doc của dự án.
 
-**Dữ liệu (R-25):** mỗi case trong mục này tạo bản ghi mới ngay trong các bước, tiền tố `QA-AUTOTEST`. Không lấy hồ sơ hoặc bản ghi đang có trên môi trường. Dữ liệu có sẵn có thể là rác từ logic cũ hoặc do tester khác đang kiểm.
+**Dữ liệu (R-38):** mỗi case trong mục này tạo bản ghi mới ngay trong các bước, tiền tố `QA-AUTOTEST`. Không lấy hồ sơ hoặc bản ghi đang có trên môi trường. Dữ liệu có sẵn có thể là rác từ logic cũ hoặc do tester khác đang kiểm.
 
 - Với **mỗi trạng thái hiện tại** × **mỗi vai trò**:
   - Nút nào hiển thị (mỗi nút một case dương).

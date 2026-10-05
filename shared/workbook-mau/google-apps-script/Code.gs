@@ -45,6 +45,7 @@ function doPost(e) {
       sapXepSheet: () => sapXepSheet(ss, body),
       taoTongQuan: () => xayTongQuan(ss),
       xemSheet: () => xemSheet(ss, body),
+      taoSheetViettel: () => taoSheetViettel(ss, body),
     };
     if (!handlers[body.action]) return reply({ ok: false, error: 'Action không có: ' + body.action });
     return reply(handlers[body.action]());
@@ -1150,4 +1151,173 @@ function colLetter(n) {
     x = Math.floor((x - 1) / 26);
   }
   return s;
+}
+
+// ---------------------------------------------------------------------------
+// Sheet chức năng theo format Viettel (viettel_testcases.xlsx). Không đụng sheet
+// Tổng quan / Report cũ: các sheet đó vẫn theo format 11 cột.
+// Payload: { chucNang, tenManHinh, prefix, items:[...], sheetFail?, ghiDe? }
+//   item: { type:'info', text, url } | { type:'yellow'|'white'|'sec'|'l1'|'l2'|'plain', text }
+//       | { type:'tc', n, b, c, d, j, k, l, m, n2 }   (b=mục đích, c=bước, d=kết quả mong muốn,
+//         j=Requirement, k=ưu tiên, l=kỹ thuật, m=coverage, n2=mã cũ)
+// ---------------------------------------------------------------------------
+const VT_FONT = 'Times New Roman';
+const VT_COLS = 14;
+const VT_WIDTHS = [105, 355, 395, 375, 110, 120, 110, 195, 155, 210, 80, 80, 150, 110];
+const VT_FILL = { head: '#00CCFF', green: '#CCFFCC', yellow: '#FFFF00', l1: '#F8CBAD', l2: '#E2EFDA', white: '#FFFFFF', fail: '#FF5555' };
+const VT_FIRST = 12;
+const VT_LAST_ROW = 3000;
+
+function taoSheetViettel(ss, b) {
+  need(b, ['chucNang', 'tenManHinh', 'prefix', 'items']);
+  if (b.chucNang.length > 31) throw new Error('Tên sheet tối đa 31 ký tự');
+
+  let sheet = ss.getSheetByName(b.chucNang);
+  if (sheet && !b.ghiDe) throw new Error('Đã có sheet ' + b.chucNang + '. Gửi ghiDe:true để dựng lại.');
+  if (sheet) {
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).breakApart().clearDataValidations();
+    sheet.clear();
+  } else {
+    const extra = ss.getSheetByName(SHEET_EXTRA);
+    sheet = extra ? ss.insertSheet(b.chucNang, extra.getIndex() - 1) : ss.insertSheet(b.chucNang);
+  }
+  if (sheet.getMaxColumns() < VT_COLS) sheet.insertColumnsAfter(sheet.getMaxColumns(), VT_COLS - sheet.getMaxColumns());
+  const bodyRows = b.items.length;
+  const lastBody = VT_FIRST + bodyRows - 1;
+  if (sheet.getMaxRows() < lastBody + 5) sheet.insertRowsAfter(sheet.getMaxRows(), lastBody + 5 - sheet.getMaxRows());
+
+  sheet.setTabColor('#4A86E8');
+  VT_WIDTHS.forEach((w, i) => sheet.setColumnWidth(i + 1, w));
+  sheet.getRange(1, 1, lastBody + 5, VT_COLS)
+    .setFontFamily(VT_FONT).setFontSize(13).setVerticalAlignment('middle').setWrap(true).setBackground('#FFFFFF');
+
+  // Khối thông tin dòng 1-8
+  sheet.getRange('C1:D1').merge().setValue('KỊCH BẢN KIỂM THỬ *').setFontWeight('bold').setHorizontalAlignment('center');
+  const last = VT_LAST_ROW;
+  sheet.getRange(2, 3, 7, 2).setValues([
+    ['Tên màn hình/Tên chức năng', b.tenManHinh],
+    ['Mã trường hợp kiểm thử', b.prefix],
+    ['Số trường hợp kiểm thử đạt (P)', '=COUNTIF(E' + VT_FIRST + ':E' + last + ',"P")'],
+    ['Số trường hợp kiểm thử không đạt (F)', '=COUNTIF(E' + VT_FIRST + ':E' + last + ',"F")'],
+    ['Số trường hợp kiểm thử đang xem xét (PE)', '=COUNTIF(E' + VT_FIRST + ':E' + last + ',"PE")'],
+    ['Số trường hợp kiểm thử chưa thực hiện ', '=D8-D4-D5-D6'],
+    ['Tổng số trường hợp kiểm thử', '=COUNTIF(A' + VT_FIRST + ':A' + last + ',"' + b.prefix + '_*")'],
+  ]);
+  sheet.getRange('C2:C8').setFontWeight('bold');
+  sheet.getRange('D2:D3').setFontWeight('bold').setHorizontalAlignment('center');
+  sheet.getRange('D4:D8').setBackground(VT_FILL.green).setHorizontalAlignment('center');
+  sheet.getRange('C2:D8').setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+
+  // Hai dòng tiêu đề 10-11
+  sheet.getRange(10, 1, 2, VT_COLS).setValues([
+    ['Mã trường hợp kiểm thử', 'Mục đích kiểm thử', 'Các bước thực hiện', 'Kết quả mong muốn', 'Chrome 114.0', '', '',
+      'Kết quả hiện tại', 'Mã lỗi', 'Requirement / Rule Ref', 'Độ ưu tiên', 'Kỹ thuật', 'Coverage Category', 'Mã cũ (blueprint)'],
+    ['', '', '', '', 'Lần 1', 'Lần 2', 'Lần 3', '', '', '', '', '', '', ''],
+  ]);
+  [1, 2, 3, 4, 8, 9, 10, 11, 12, 13, 14].forEach((c) => sheet.getRange(10, c, 2, 1).merge());
+  sheet.getRange('E10:G10').merge();
+  sheet.getRange(10, 1, 2, VT_COLS).setBackground(VT_FILL.head).setFontWeight('bold').setHorizontalAlignment('center')
+    .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+
+  // Thân bảng: dựng mảng giá trị một lần
+  const body = [];
+  const rowsOf = { sec: [], yellow: [], white: [], l1: [], l2: [], plain: [], tc: [], info: [] };
+  b.items.forEach((it, idx) => {
+    const r = VT_FIRST + idx;
+    rowsOf[it.type].push(r);
+    if (it.type === 'tc') {
+      body.push(['="' + b.prefix + '_"&TEXT(ROW()-' + (r - it.n) + ',"00")', it.b, it.c, it.d, '', '', '', '', '',
+        it.j || '', it.k || '', it.l || '', it.m || '', it.n2 || '']);
+    } else {
+      const row = new Array(VT_COLS).fill('');
+      row[1] = it.text;
+      body.push(row);
+    }
+  });
+  const bodyRange = sheet.getRange(VT_FIRST, 1, bodyRows, VT_COLS);
+  bodyRange.setValues(body);
+  bodyRange.setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange(VT_FIRST, 1, bodyRows, 1).setBackground(VT_FILL.green).setHorizontalAlignment('center');
+  sheet.getRange(VT_FIRST, 5, bodyRows, 3).setHorizontalAlignment('center').setFontSize(12);
+  [9, 11, 12, 14].forEach((c) => sheet.getRange(VT_FIRST, c, bodyRows, 1).setHorizontalAlignment('center'));
+
+  // Dòng gộp B:I theo cấp
+  const style = {
+    info: { fill: VT_FILL.white, bold: true, italic: true, left: false },
+    yellow: { fill: VT_FILL.yellow, bold: true, italic: true, left: true },
+    white: { fill: VT_FILL.white, bold: true, italic: true, left: false },
+    sec: { fill: VT_FILL.green, bold: true, italic: true, left: false },
+    l1: { fill: VT_FILL.l1, bold: true, italic: false, left: true },
+    l2: { fill: VT_FILL.l2, bold: true, italic: false, left: true },
+    plain: { fill: VT_FILL.white, bold: false, italic: false, left: true },
+  };
+  Object.keys(style).forEach((t) => {
+    rowsOf[t].forEach((r) => {
+      const rg = sheet.getRange(r, 2, 1, 8);
+      rg.merge().setBackground(style[t].fill).setFontWeight(style[t].bold ? 'bold' : 'normal')
+        .setFontStyle(style[t].italic ? 'italic' : 'normal').setHorizontalAlignment(style[t].left ? 'left' : 'center');
+    });
+  });
+  // Dòng thông tin truy cập: căn trái, có liên kết
+  b.items.forEach((it, idx) => {
+    if (it.type !== 'info') return;
+    const r = VT_FIRST + idx;
+    sheet.getRange(r, 2).setHorizontalAlignment('left');
+    if (it.url && it.text.indexOf(it.url) >= 0) {
+      const i0 = it.text.indexOf(it.url);
+      sheet.getRange(r, 2).setRichTextValue(
+        SpreadsheetApp.newRichTextValue().setText(it.text).setLinkUrl(i0, i0 + it.url.length, it.url).build(),
+      );
+    }
+    sheet.setRowHeight(r, 80);
+  });
+
+  // Chữ P / F / PE ở Lần 1-3
+  if (rowsOf.tc.length) {
+    const rule = SpreadsheetApp.newDataValidation().requireValueInList(['P', 'F', 'PE'], true).setAllowInvalid(true).build();
+    const rules = b.items.map((it) => (it.type === 'tc' ? [rule, rule, rule] : [null, null, null]));
+    sheet.getRange(VT_FIRST, 5, bodyRows, 3).setDataValidations(rules);
+  }
+
+  sheet.setFrozenRows(11);
+  SpreadsheetApp.flush();
+  sheet.autoResizeRows(VT_FIRST + 1, bodyRows - 1);
+
+  let failInfo = null;
+  if (b.sheetFail) failInfo = taoSheetFailViettel(ss, b.sheetFail, b.chucNang);
+  return { ok: true, sheet: b.chucNang, soTC: rowsOf.tc.length, soDongNhom: bodyRows - rowsOf.tc.length, fail: failInfo };
+}
+
+function taoSheetFailViettel(ss, name, source) {
+  let sheet = ss.getSheetByName(name);
+  if (sheet) {
+    sheet.getRange(1, 1, sheet.getMaxRows(), sheet.getMaxColumns()).breakApart().clearDataValidations();
+    sheet.clear();
+  } else {
+    sheet = ss.insertSheet(name, ss.getSheetByName(source).getIndex());
+  }
+  if (sheet.getMaxColumns() < 10) sheet.insertColumnsAfter(sheet.getMaxColumns(), 10 - sheet.getMaxColumns());
+  sheet.setTabColor('#FF0000');
+  [90, 355, 415, 280, 90, 90, 90, 465, 140, 175].forEach((w, i) => sheet.setColumnWidth(i + 1, w));
+  sheet.getRange(1, 1, 22, 10).setFontFamily(VT_FONT).setFontSize(13).setVerticalAlignment('middle').setWrap(true);
+  sheet.getRange(1, 1, 2, 10).setValues([
+    ['Mã trường hợp kiểm thử', 'Mục đích kiểm thử', 'Các bước thực hiện', 'Kết quả mong muốn', 'Chrome 114.0', '', '',
+      'Kết quả hiện tại', 'Trạng thái thực tế', 'Comment'],
+    ['', '', '', '', 'Lần 1', 'Lần 2', 'Lần 3', '', '', ''],
+  ]);
+  [1, 2, 3, 4, 8, 9, 10].forEach((c) => sheet.getRange(1, c, 2, 1).merge());
+  sheet.getRange('E1:G1').merge();
+  sheet.getRange(1, 1, 2, 10).setBackground(VT_FILL.fail).setFontWeight('bold').setHorizontalAlignment('center')
+    .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange('A3').setFormula(
+    "=IFERROR(FILTER('" + source + "'!A" + VT_FIRST + ':H' + VT_LAST_ROW + ",'" + source + "'!E" + VT_FIRST + ':E' + VT_LAST_ROW + '="F"),"")',
+  );
+  sheet.getRange('A3:J22').setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
+  sheet.getRange('I3:I22').setFontWeight('bold').setHorizontalAlignment('center').setDataValidation(
+    SpreadsheetApp.newDataValidation()
+      .requireValueInList(['Testing', 'Pending', 'Fail', 'Reject', 'Doing', 'Dev OK', 'Notpass', 'Pass'], true)
+      .setAllowInvalid(false).build(),
+  );
+  sheet.setFrozenRows(2);
+  return name;
 }

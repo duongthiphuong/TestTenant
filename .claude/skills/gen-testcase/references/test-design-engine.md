@@ -146,7 +146,7 @@ Luật cứng:
 5. Số case happy path ghi riêng trong tổng kết blueprint: `happy / mặc định / hợp lệ khác /
    không hợp lệ`. Chỉ phủ lỗi mà happy path mỏng là blueprint chưa đạt.
 
-### 6d. Dữ liệu của case luồng và logic — phải tạo mới (R-25)
+### 6d. Dữ liệu của case luồng và logic — phải tạo mới (R-38)
 
 Case kiểm **luồng trạng thái** hoặc **logic nghiệp vụ** (ai được thấy bản ghi, chuyển bước, hủy,
 theo dõi, trả về, phân quyền theo trạng thái bản ghi) phải **tạo bản ghi mới ngay trong case**.

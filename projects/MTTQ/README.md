@@ -98,6 +98,11 @@ Form gửi trên Web là **`/gui-phan-anh`**. Luật đang chấm: phải đăng
 ẩn danh chỉ che phía công khai (`D-RFT-92`). Sau đăng nhập, form tự điền họ tên, SĐT, địa chỉ, email;
 **SĐT chỉ đọc** (`D-RFT-93`). Lượt 2026-10-04 đã đi đúng các luật này.
 
+Dashboard công khai `PUB-01` (khách không đăng nhập), QA chốt 2026-10-02 (`D-08`, `D-09`): F5 **không**
+giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả năm» rồi đủ 12 tháng · 10 dòng mỗi trang ·
+ô «Từ ngày»/«Đến ngày» không chặn theo khoảng năm. Còn mở `Q-MTTQ-103` (ô ngày có chặn ngày ngoài
+2022–2026 không).
+
 ### Hồ sơ, tổng quan, phân quyền, quy trình
 
 | Sheet / bộ | Lượt gần nhất | Kết quả |
@@ -105,8 +110,11 @@ Form gửi trên Web là **`/gui-phan-anh`**. Luật đang chấm: phải đăng
 | Dashboard tổng quan | 2026-10-03, 166 case `TQ01_*` | Passed 122 · Failed 16 · Blocked 28 |
 | Hồ sơ kiến nghị (INT-03) | 2026-10-03, sau khi gán đơn vị cho `QA-AT-mttq-tinh` và `QA-AT-mttq-xa-a` | Trên sheet: Passed 100 · Failed 25 · Blocked 50 · Not test 8. Admin đọc API `totalCount=1400` |
 | Chi tiết hồ sơ (INT-04) | 2026-10-03, 25 case | Passed 23 · Failed 2 |
+| Hồ sơ trùng (INT-06) | Chốt 2026-10-02 | Đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng. Còn mở `Q-MTTQ-102` (phần «Vẫn tạo hồ sơ này»), `Q-MTTQ-103…107`, `Q-MTTQ-38` |
+| Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy. Còn mở `Q-MTTQ-108…117` |
 | phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03 | Passed 72 · Failed 5 · Blocked 233 |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
+| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Còn mở `Q-MTTQ-120`, `Q-MTTQ-122…141`; `Q-MTTQ-122` (xuất bản) chặn 14 case |
 
 Bộ `WF` cũ viết theo dãy bước cố định B1→B8 **không còn là bộ đang chạy**. Case quy trình hiện tại
 bám nhãn cấu hình trên `/admin/WorkflowConfig`.
@@ -200,6 +208,9 @@ Quy tắc đã được người trả lời chốt 2026-08-10:
 Đơn vị đã từng tham gia hồ sơ **xem được suốt vòng đời**, kể cả sau khi đã chuyển đi. Chỉ **quyền
 thao tác** mới mất theo bước.
 
+> ⚠ CHƯA CÓ — Q-MTTQ-119 · người nhập hồ sơ (Ủy ban MTTQ tỉnh) không xem được hồ sơ mình vừa nhập khi hồ sơ
+> ở B1 Ban dân chủ (quan sát 2026-10-02).
+
 Thực hiện bằng bộ lọc **«Chế độ xem»** trên màn Hồ sơ kiến nghị:
 
 | Giá trị | Tham số | Hiện gì |
@@ -262,7 +273,7 @@ BA ký thành luật riêng — dùng câu thông báo trên form, đừng bịa
 |---|---|
 | **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
 | **Hệ khác** | Chưa thấy host thứ hai. App và `.env.development` đều trỏ UAT này. `Q-MTTQ-61` còn mở |
-| **Form gửi trên Web** | `/gui-phan-anh` đang sống và là form các case `GK_*` đang chạy. `D-RFT-92`, `D-RFT-93` |
+| **Form gửi trên Web** | `/gui-phan-anh` đang sống và là form các case `GK_*` đang chạy. `D-RFT-92`, `D-RFT-93`. Form vẫn còn «Mã xác minh», lệch `D-06` (`Q-MTTQ-118` còn mở) |
 | **Cổng mới tách khỏi form này** | `Q-MTTQ-77` chưa đóng hết |
 | **App di động** | `caobang.langnghedannoi` v1.0.2, cùng host UAT. Phạm vi app theo `D-RFT-84` chỉ là phía dân. Luồng app còn lệch luật Web (`Q-MTTQ-82` chưa đóng) |
 | Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` |

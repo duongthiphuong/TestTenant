@@ -15,8 +15,8 @@ tiền tố `QA-AUTOTEST`, tạo qua `/admin/Petitions/CreateManual` rồi đẩ
 
 | Fixture | Trạng thái cần đạt | Phục vụ |
 |---|---|---|
-| `FIX-01` | B1 Tiếp nhận (chưa bấm gì) | PUB-01.1, INT-07.1, INT-07.4 |
-| `FIX-02` | B2 Phân loại (đã "Vào hàng xử lý") | WF-01.2/1.3/1.4, INT-07.2 |
+| `FIX-01` | B1 Tiếp nhận (chưa bấm gì) | PUB-01.1 · ~~INT-07.1, INT-07.4~~ (thay bằng `INT07_xx`, tự dựng hồ sơ) |
+| `FIX-02` | B2 Phân loại (đã "Vào hàng xử lý") | WF-01.2/1.3/1.4 · ~~INT-07.2~~ (thay bằng `INT07_34`, tự dựng hồ sơ) |
 | `FIX-03` | B3 Phân loại/chuyển UBND | WF-02.x, WF-07.1, WF-08.2 |
 | `FIX-04` | B4 Tiếp nhận theo thẩm quyền | WF-03.x, WF-07.2 |
 | `FIX-05` | B5 Đang xử lý, **chưa** bấm "Bắt đầu" | WF-05.6, WF-04.1 |
@@ -24,7 +24,7 @@ tiền tố `QA-AUTOTEST`, tạo qua `/admin/Petitions/CreateManual` rồi đẩ
 | `FIX-07` | B6/B7 chờ duyệt, đã nộp KQ | PUB-06.4, WF-06.x, WF-07.3 |
 | `FIX-08` | B8 đã công khai kết quả | PUB-06.5, WF-09.x, SYS-03.1 |
 | `FIX-09` | Hồ sơ ẩn danh, đã qua B1 — ⚠ **mất nguồn tạo** (xem ghi chú dưới bảng) | PUB-06.3, SEC-03, SEC-04 |
-| `FIX-10` | Hồ sơ đã Hủy tiếp nhận | PUB-01.3, INT-07.5 |
+| `FIX-10` | Hồ sơ đã Hủy tiếp nhận | PUB-01.3 · ~~INT-07.5~~ (bộ `INT07_xx` tự hủy hồ sơ của mình) |
 | `FIX-11` | 3 tài khoản: `QA-AT-mttq-xa`, `QA-AT-hdnd-xa`, `QA-AT-ubnd-xa` | toàn bộ case phân quyền |
 | `FIX-12` | 2 tài khoản khác đơn vị cùng cấp + 1 VIEWER | INT-02.x, SEC-05 |
 

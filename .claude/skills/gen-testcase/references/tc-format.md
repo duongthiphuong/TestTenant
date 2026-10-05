@@ -9,7 +9,7 @@ Tone: chuyên nghiệp, súc tích.
 
 ---
 
-## Cột (12 cột — chốt 2026-10-03, R-24)
+## Cột (12 cột — chốt 2026-10-03, R-37)
 
 | # | Header | Key | Width |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Cột K và L để trống lúc sinh. Cột K là dropdown `Passed / Failed / B
 
 - **Requirement / Rule Ref**: ID mục spec / BR / UC / EC mà case kiểm (vd `BR-03`, `UC-02 A1`).
   Case không trỏ được về đâu → `ASSUMPTION` hoặc bỏ.
-- **Test Data**: lớp dữ liệu + giá trị thật, ghi rõ điểm BVA (`max+1 = 65 ký tự`). Case luồng và logic (R-25): ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn».
+- **Test Data**: lớp dữ liệu + giá trị thật, ghi rõ điểm BVA (`max+1 = 65 ký tự`). Case luồng và logic (R-38): ghi «Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn».
 - **Kỹ thuật**: một tag trong `techniques.md` (`EP` `BVA` `DT` `ST` `PW` `EG` `CL` `GRID-x` `CROSS-x` `AUTHZ`).
 - **Coverage Category**: một trong 12 nhóm scenario (`test-design-engine.md` §5) hoặc `Output conformance`.
 
@@ -120,7 +120,7 @@ Nhiều điều kiện → gạch đầu dòng, mỗi dòng một điều kiện
 
 Một điều kiện → viết thẳng, không cần gạch đầu dòng.
 
-Case luồng và logic (R-25) không được ghi tiên quyết «đã có hồ sơ / bản ghi sẵn». Tiên quyết chỉ là tài khoản và quyền đủ để **tạo mới** ngay trong các bước.
+Case luồng và logic (R-38) không được ghi tiên quyết «đã có hồ sơ / bản ghi sẵn». Tiên quyết chỉ là tài khoản và quyền đủ để **tạo mới** ngay trong các bước.
 
 ---
 

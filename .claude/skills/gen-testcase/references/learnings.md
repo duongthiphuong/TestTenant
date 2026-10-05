@@ -55,8 +55,46 @@ Từ batch Đăng nhập MTTQ (2026-10-01, QA chọn «tất cả» 57 mục Jor
 | R-21 | Hành vi quan sát trùng thì gộp; giả lập mạng chỉ ghi nhận | 2026-10-01 | Slow 3G/Offline là giả lập (R-03): chỉ ghi nhận (ASSUMPTION). «Bấm thêm lúc chờ» đã có ở case double-click → gộp vào case đó (R-13) |
 | R-22 | Case phụ thuộc kết quả case khác thì ghi rõ | 2026-10-01 | Case so sánh (DT) dùng lại kết quả case đã chạy, ghi «Đã chạy DN_xx» ở tiên quyết, không gửi thêm yêu cầu (tránh tăng số lần sai) |
 | R-23 | Phủ mặc định và hợp lệ theo từng control | 2026-10-02 | Batch Đăng nhập MTTQ: 100 TC nhưng chỉ 3 case thành công, 0 case «trạng thái mặc định», 66 case lỗi/validation. Nguyên nhân: gộp «mặc định» + «hợp lệ» của từng ô vào vài case end-to-end; né case hợp lệ vì chưa có tài khoản (lẽ ra viết case + `[PENDING]`); Jordan chỉ tìm thiếu về lỗi/bảo mật. Sửa: `test-design-engine.md` §6b (ma trận control bắt buộc), §6c (bảng happy path: UC × dạng đầu vào × vai trò × lớp dữ liệu × vòng đời; thiếu tài khoản vẫn viết case `[PENDING]`/BLOCKED), chiều review thứ 11, Phase 3/5 và Constraints của gen-tc-manual |
-| R-24 | Có cột Kết quả thực tế | 2026-10-03 | Workbook 12 cột. Cột K là Passed/Failed/Blocked/Not test. Cột L chỉ ghi khi Failed hoặc Blocked, một câu tiếng Việt dễ hiểu. Passed và Not test để trống. Không ghi mã kỹ thuật vào cột L. |
-| R-25 | Case luồng và logic phải tạo dữ liệu mới | 2026-10-03 | Case kiểm luồng trạng thái hoặc logic nghiệp vụ (ai được thấy bản ghi, chuyển bước, hủy, theo dõi, phân quyền theo trạng thái bản ghi) phải tạo bản ghi mới ngay trong case. Cấm lấy hồ sơ hoặc bản ghi đang có trên môi trường để kết luận. Dữ liệu có sẵn có thể là rác từ logic cũ, hoặc do tester khác đang kiểm, kết quả sẽ loạn. Mỗi case một bản ghi mới, tiền tố nhận diện để dọn. Case giao diện, bộ lọc, định dạng ô không thuộc nhóm này. |
+| R-24 | Route đã có trong kho thì không để PENDING đường dẫn | 2026-10-02 | INT-06: màn nhập là `/admin/Petitions/CreateManual` (`env.ts`). QA chọn sửa hết review Jordan |
+| R-25 | Case tạo hồ sơ phải có «Sau case» và xác nhận hai chế độ xem | 2026-10-02 | Hủy/xóa rồi tick đã xóa hoặc «Xem hồ sơ đã xóa» + Lọc. Còn ở danh sách thường thì CLEANUP_FAILED |
+| R-26 | Dữ liệu người gửi tiếng Việt có dấu, kèm mã lần chạy | 2026-10-02 | Không dùng chuỗi không dấu. `<RUN_ID>` = yyyyMMddHHmm để lần chạy sau không đụng dữ liệu cũ |
+| R-27 | Không điền ngày sau ngày chạy khi spec không cho ngày tương lai | 2026-10-02 | INT06_03–05 đổi sang 28–30/09/2026 |
+| R-28 | Case ghi nhận vẫn có sàn chấm được | 2026-10-02 | Sàn: không 5xx, không stack trace, hồ sơ gốc không bị sửa. Phần chữ cảnh báo vẫn PENDING cho đến khi câu hỏi chốt |
+| R-29 | Câu hỏi gắn mã sổ gốc, không tạo mã trùng | 2026-10-02 | Q1–Q7 của INT-06 = Q-MTTQ-102…107; ngưỡng thời gian giữ Q-MTTQ-38 |
+
+Từ batch Hủy hồ sơ nhập sai MTTQ INT-07 (2026-10-02, QA chọn «tất cả» 42 mục Jordan):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-30 | Hồ sơ dựng cho case phải đủ trường bắt buộc và nội dung riêng từng case | 2026-10-02 | Ghi đủ trường bắt buộc của form tạo (MTTQ: theo `fillRequired` của `run-int06.mjs`), nội dung/người gửi mang `<TC_ID>` để hồ sơ của các case không bật nghi trùng lẫn nhau. Popup nghi trùng chặn tạo → Blocked, không chấm case |
+| R-31 | Dọn dữ liệu bằng tài khoản đã chứng minh có quyền xóa, kiểm mọi chế độ xem | 2026-10-02 | MTTQ dọn bằng `admin` (không dùng super admin khi L-30 mở). Sau xóa: phải thấy trong «Xem hồ sơ đã xóa» và không thấy ở cả «Đang xử lý» lẫn «Theo dõi». Bổ sung R-25 |
+| R-32 | Kỳ vọng chưa chốt không được chấm cứng ở hàng loạt case | 2026-10-02 | Trạng thái sau hành động, nơi hiện log, có lưu sau popup hay không… còn Q mở → một case gốc định nghĩa «lệch thì chép nguyên văn, Blocked, gắn Q», các case khác trỏ về case gốc. Không để 20 case Failed oan vì một câu chưa chốt |
+| R-33 | Request sửa tay trên môi trường có dữ liệu thật phải có chốt an toàn | 2026-10-02 | Trước khi gửi cURL đã sửa id: mở bản ghi, xác nhận tiền tố QA-AUTOTEST. Case «chưa đăng nhập» chỉ xoá cookie đăng nhập, giữ cookie antiforgery — xoá hết thì 400 trước lớp xác thực (E-01) |
+| R-34 | Case dùng lại dữ liệu của case khác: case nguồn hoãn dọn, case cuối dọn | 2026-10-02 | Ghi rõ ở cả hai phía. Bổ sung R-22 |
+| R-35 | Thay đổi dùng chung phải hoàn nguyên trong «Sau case», chạy bất kể kết quả | 2026-10-02 | Cờ cấu hình quy trình, toggle công khai trên site dân đang dùng. Không dùng hồ sơ fixture chung cho case có bước xóa — dựng mới theo khuôn fixture |
+| R-36 | Không gộp ký tự 4 byte (emoji) với biến thể khác trong một case | 2026-10-02 | Emoji lỗi lưu (utf8mb4) che kết quả phần còn lại → case riêng |
+
+Từ nhánh c8c95ff (2026-10-03). Gốc đánh số R-24, R-25, trùng mã với nhánh trên; đổi số khi gộp ngày 2026-10-05 (QA đồng ý). Các file skill đã đổi trích dẫn theo số mới:
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-37 | Có cột Kết quả thực tế | 2026-10-03 | Workbook 12 cột. Cột K là Passed/Failed/Blocked/Not test. Cột L chỉ ghi khi Failed hoặc Blocked, một câu tiếng Việt dễ hiểu. Passed và Not test để trống. Không ghi mã kỹ thuật vào cột L. |
+| R-38 | Case luồng và logic phải tạo dữ liệu mới | 2026-10-03 | Case kiểm luồng trạng thái hoặc logic nghiệp vụ (ai được thấy bản ghi, chuyển bước, hủy, theo dõi, phân quyền theo trạng thái bản ghi) phải tạo bản ghi mới ngay trong case. Cấm lấy hồ sơ hoặc bản ghi đang có trên môi trường để kết luận. Dữ liệu có sẵn có thể là rác từ logic cũ, hoặc do tester khác đang kiểm, kết quả sẽ loạn. Mỗi case một bản ghi mới, tiền tố nhận diện để dọn. Case giao diện, bộ lọc, định dạng ô không thuộc nhóm này. |
+
+Từ batch Cấu hình quy trình MTTQ `/admin/WorkflowConfig` (2026-10-05, Jordan 6/10, QA chọn «tất cả» 36 mục):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-39 | Baseline của hệ cấu hình động phải đối chiếu decisions mới nhất; gọi bước theo vai trò, không theo số | 2026-10-05 | Khảo sát tháng 8 cũ hơn D-09 (B1 thành Ban dân chủ, các bước lùi một số). Case chạy trước để chép bảng ánh xạ (QT09/QT10), các case sau dùng bảng đó. Giá trị gốc đã bằng giá trị đích thì Blocked, không chấm (tránh PASS giả, E-01) |
+| R-40 | Sửa cấu hình dùng chung: ghi trạng thái phiên bản trước, so lại sau | 2026-10-05 | Lưu nháp có thể sinh bản nháp mới không xoá được (không vai trò nào có quyền khôi phục). Tiên quyết ghi số nháp N0, «Sau case» so lại; chưa có nháp thì Blocked đến khi có người cho tạo |
+| R-41 | «Sau case» luôn là bước cuối, sau mọi bước có thể đổi dữ liệu | 2026-10-05 | Kể cả bước tấn công (cURL trái quyền, thiếu token): nếu hệ thống có lỗ hổng thì dữ liệu đã đổi, vẫn phải còn bước trả lại. Bổ sung R-35 |
+| R-42 | Lấy mẫu request để kiểm phía server chỉ từ bản ghi QA-AUTOTEST | 2026-10-05 | Muốn có cURL lệnh Hủy phải hủy thật một hồ sơ: dựng hồ sơ QA-AUTOTEST thứ hai để lấy mẫu, không dùng hồ sơ có sẵn. Tách thành case riêng, không nhét vào expected của case UI. Bổ sung R-33 |
+| R-43 | Case bảo mật có tiên quyết lane security | 2026-10-05 | XSS, SQLi, cURL trái quyền, CSRF, bỏ ràng buộc bằng DevTools: «chỉ chạy khi người dùng gọi tên lane security trong chính lượt chạy, chưa gọi → Not test» (AGENTS.md, README §6 MTTQ) |
+| R-44 | «Tài khoản đang giữ» phải chỉ cách chọn cụ thể | 2026-10-05 | Đăng nhập admin đọc «Đơn vị đang giữ», tra bảng đơn vị → tài khoản test, thiếu tài khoản thì Blocked. Không viết «bằng tài khoản đang giữ» trống không (R-03) |
+| R-45 | Mọi kỳ vọng phải khớp một bước; không chấm việc không có bước nào làm | 2026-10-05 | QT150: expected chấm «nhập lý do thì chuyển bước» mà không có bước nhập. Thêm bước 4c/4d |
+| R-46 | Case «mặc định» dạng chung phải thật sự đọc từng control | 2026-10-05 | Ma trận control ghi «QT89 dạng chung» cho 4 cờ nhưng case chỉ đọc 1 cờ. Happy path của control bật/tắt đi từ trạng thái ngược (tắt → bật), không chỉ đổi nhãn khi đã bật |
+| R-47 | Dữ liệu gõ bộ gõ tiếng Việt: dán phần ASCII khi tắt bộ gõ | 2026-10-05 | Bật Telex rồi gõ «QA-AUTOTEST» ra «QA-AUTOTÉT» → Failed oan |
+| R-48 | Rà hết câu trả lời của khách cho màn đang gen, không chỉ dòng đã biết | 2026-10-05 | Blueprint chỉ dùng STT 5 (quy trình động), sót STT 2 (nhật ký SLA, ai được cấu hình SLA) → thêm QT131, QT164 |
 
 ---
 
@@ -82,6 +120,21 @@ Từ tcgen references:
 | Technique | EP/BVA/DT/ST/EG/CL/ET + GRID + CROSS | 11 nhóm taxonomy, 15 loại field |
 | GRID | GRID-A..G mỗi màn list bắt buộc | 7 hạng mục: columns, search, filter, sort, page, print, dedupe |
 | CROSS | CROSS-A..E dữ liệu module khác | Auto-create, auto-fill, auto-sync, auto-hold, cascade |
+
+Từ batch INT-07 MTTQ (2026-10-02):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| ID | Thêm case sau review → đánh lại ID liên tục theo thứ tự nhóm, kèm bảng đổi ID ở blueprint | File review giữ ID cũ; bảng đổi ID nối hai bên |
+| Data | Nội dung case dạng `QA-AUTOTEST <TC_ID> <RUN_ID>` | Vừa chống nghi trùng chéo, vừa làm chốt an toàn R-33 |
+
+Từ batch Cấu hình quy trình MTTQ (2026-10-05):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Thứ tự | Happy path dời lên đầu nhóm bằng danh sách dời + đánh lại ID, kèm bảng đổi ID ở blueprint | Jordan #26 phương án (b). Dữ liệu `tc-data/*.mjs` giữ ID bản review, `index.mjs` sinh ID cuối và đổi tham chiếu «QTxx» trong nội dung |
+| Nhóm | Happy path đứng trước case mặc định thì đặt nhóm riêng «[TAG] Happy path — <control>» | Tránh một nhóm bị tách làm hai (tc-format: không quay lại nhóm cũ) |
+| Xuất | Workbook xuất từ Google Sheets (có biểu đồ, ARRAYFORMULA): chỉ thay XML của đúng sheet, dùng lại style có sẵn | ExcelJS ghi lại cả file làm mất biểu đồ. Mẫu: `projects/MTTQ/testcases/quy-trinh/xuat-testcase-excel.mjs` |
 
 ---
 
