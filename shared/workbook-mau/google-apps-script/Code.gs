@@ -46,6 +46,9 @@ function doPost(e) {
       taoTongQuan: () => xayTongQuan(ss),
       xemSheet: () => xemSheet(ss, body),
       taoSheetViettel: () => taoSheetViettel(ss, body),
+      ghiTheoKhoa: () => ghiTheoKhoa(ss, body),
+      docVung: () => docVung(ss, body),
+      thayKhungBang11Cot: () => thayKhungBang11Cot(ss, body),
     };
     if (!handlers[body.action]) return reply({ ok: false, error: 'Action không có: ' + body.action });
     return reply(handlers[body.action]());
@@ -89,13 +92,12 @@ function ghiKetQua(ss, b) {
 
   const cotStatus = meta.statusCol || RESULT_COL;
   sheet.getRange(row, cotStatus).setValue(b.trangThai);
-  if (cotStatus !== RESULT_COL) sheet.getRange(row, RESULT_COL).setValue(b.trangThai);
-  damBaoCotThucTe(sheet);
+  const cotThucTe = damBaoCotThucTe(sheet);
   if (b.trangThai === 'Failed' || b.trangThai === 'Blocked') {
     const thucTe = b.thucTe || [b.bangChung, b.ghiChu].filter(Boolean).join(' | ');
-    if (thucTe) sheet.getRange(row, ACTUAL_COL).setValue(thucTe).setWrap(true);
+    if (thucTe) sheet.getRange(row, cotThucTe).setValue(thucTe).setWrap(true);
   } else {
-    sheet.getRange(row, ACTUAL_COL).setValue('');
+    sheet.getRange(row, cotThucTe).setValue('');
   }
   const note = [b.ghiChu, b.bangChung ? 'Bằng chứng: ' + b.bangChung : ''].filter(Boolean).join(' | ');
   const report = ss.getSheetByName(SHEET_REPORT);
@@ -107,17 +109,25 @@ function ghiKetQua(ss, b) {
   return { ok: true, row: row, cotStatus: cotStatus, idCol: idCol };
 }
 
+// Sheet format Viettel dùng cột 11–12 cho Độ ưu tiên / Kỹ thuật, nên không ghi cứng ACTUAL_COL.
 function damBaoCotThucTe(sheet) {
-  const header = String(sheet.getRange(1, ACTUAL_COL).getValue() || '');
-  if (header) return;
-  sheet.getRange(1, ACTUAL_COL).setValue('Kết quả thực tế')
+  const headerRow = cotCuaSheet(sheet).headerRow || 1;
+  const lastCol = Math.max(sheet.getLastColumn(), 1);
+  const headers = sheet.getRange(headerRow, 1, 1, lastCol).getValues()[0]
+    .map((h) => String(h || '').trim().toLowerCase());
+  const coSan = headers.indexOf('kết quả thực tế');
+  if (coSan >= 0) return coSan + 1;
+  const col = headers[ACTUAL_COL - 1] ? lastCol + 1 : ACTUAL_COL;
+  if (sheet.getMaxColumns() < col) sheet.insertColumnsAfter(sheet.getMaxColumns(), col - sheet.getMaxColumns());
+  sheet.getRange(headerRow, col).setValue('Kết quả thực tế')
     .setFontWeight('bold').setFontColor('#ffffff').setBackground('#1F4E79').setWrap(true);
-  sheet.setColumnWidth(ACTUAL_COL, 360);
+  sheet.setColumnWidth(col, 360);
+  return col;
 }
 
 function cotCuaSheet(sheet) {
   const lastCol = Math.min(Math.max(sheet.getLastColumn(), 1), 40);
-  const scanRows = Math.min(Math.max(sheet.getLastRow(), 1), 20);
+  const scanRows = Math.min(Math.max(sheet.getLastRow(), 1), 30);
   const grid = sheet.getRange(1, 1, scanRows, lastCol).getValues();
   let headerRow = 0;
   let headers = null;
@@ -151,9 +161,10 @@ function xemSheet(ss, b) {
   const dau = sheet.getRange(1, 1, soDongDau, cols).getValues().map((r) => r.map((c) => String(c == null ? '' : c).slice(0, 80)));
   const idCol = meta.idCol || 1;
   const stCol = meta.statusCol || RESULT_COL;
-  const n = last < 2 ? 0 : last - 1;
-  const ids = n ? sheet.getRange(2, idCol, n, 1).getValues() : [];
-  const sts = n ? sheet.getRange(2, stCol, n, 1).getValues() : [];
+  const start = (meta.headerRow || 1) + 1;
+  const n = last < start ? 0 : last - start + 1;
+  const ids = n ? sheet.getRange(start, idCol, n, 1).getValues() : [];
+  const sts = n ? sheet.getRange(start, stCol, n, 1).getValues() : [];
   const dem = { Pass: 0, Fail: 0, Blocked: 0, 'Not Run': 0, Khac: 0, tong: 0 };
   const mau = [];
   for (let i = 0; i < n; i++) {
@@ -164,36 +175,87 @@ function xemSheet(ss, b) {
     dem.tong++;
     if (dem[norm] !== undefined) dem[norm]++;
     else dem.Khac++;
-    if (mau.length < 8) mau.push({ dong: i + 2, id: id.slice(0, 40), st: raw.slice(0, 40) });
+    if (mau.length < 8) mau.push({ dong: i + start, id: id.slice(0, 40), st: raw.slice(0, 40) });
   }
   let dongDn = 0;
   const cotA = last ? sheet.getRange(1, 1, last, 1).getValues() : [];
   for (let i = 1; i < cotA.length; i++) {
     if (String(cotA[i][0]).trim() === 'DN_01') { dongDn = i + 1; break; }
   }
-  const tomTat = capNhatTomTat(sheet, dem);
-  return { ok: true, last: last, cols: sheet.getLastColumn(), meta: meta, dau: dau, dem: dem, mau: mau, dongDn: dongDn, tomTat: tomTat };
+  return { ok: true, last: last, cols: sheet.getLastColumn(), meta: meta, dau: dau, dem: dem, mau: mau, dongDn: dongDn };
 }
 
-function capNhatTomTat(sheet, dem) {
-  const last = Math.min(sheet.getLastRow(), 12);
-  const cols = Math.min(sheet.getLastColumn(), 6);
-  const grid = sheet.getRange(1, 1, last, cols).getValues();
-  const viec = [];
-  for (let r = 0; r < grid.length; r++) {
-    for (let c = 0; c < grid[r].length; c++) {
-      const nhan = String(grid[r][c] || '').trim().toLowerCase();
-      let so = null;
-      if (nhan.indexOf('đạt (p)') >= 0 || nhan.indexOf('dat (p)') >= 0) so = dem.Pass;
-      else if (nhan.indexOf('không đạt') >= 0 || nhan.indexOf('khong dat') >= 0) so = dem.Fail;
-      else if (nhan.indexOf('blocked') >= 0 || nhan.indexOf('bị chặn') >= 0 || nhan.indexOf('chưa chạy') >= 0) so = dem.Blocked;
-      else if (nhan.indexOf('tổng số') >= 0 || nhan.indexOf('tong so') >= 0) so = dem.tong;
-      if (so == null) continue;
-      sheet.getRange(r + 1, c + 2).setValue(so);
-      viec.push({ dong: r + 1, cot: c + 2, so: so });
-    }
+// rows: [{ khoa, giaTri: { <số cột>: giá trị } }]. Khớp dòng theo nội dung cột cotKhoa (bỏ khoảng trắng thừa).
+// thu: true chỉ báo kết quả khớp, không ghi.
+function ghiTheoKhoa(ss, b) {
+  need(b, ['chucNang', 'cotKhoa', 'rows']);
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  const meta = cotCuaSheet(sheet);
+  const start = (meta.headerRow || 1) + 1;
+  const last = sheet.getLastRow();
+  if (last < start) return { ok: true, khop: 0 };
+  const n = last - start + 1;
+  const chuan = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  const khoa = sheet.getRange(start, b.cotKhoa, n, 1).getValues().map((r) => chuan(r[0]));
+  const ids = sheet.getRange(start, meta.idCol || 1, n, 1).getValues().map((r) => String(r[0] || '').trim());
+  const theoKhoa = {};
+  b.rows.forEach((r) => { theoKhoa[chuan(r.khoa)] = r.giaTri; });
+
+  const cots = {};
+  b.rows.forEach((r) => Object.keys(r.giaTri).forEach((c) => { cots[c] = true; }));
+  const cuaCot = {};
+  Object.keys(cots).forEach((c) => { cuaCot[c] = sheet.getRange(start, Number(c), n, 1).getValues(); });
+
+  const khongKhop = [];
+  let khop = 0;
+  for (let i = 0; i < n; i++) {
+    const id = ids[i];
+    if (!(/^\S+$/.test(id) && /\d/.test(id) && id.charAt(0) !== '#')) continue;
+    const gt = theoKhoa[khoa[i]];
+    if (!gt) { khongKhop.push(id); continue; }
+    khop++;
+    Object.keys(gt).forEach((c) => { cuaCot[c][i][0] = gt[c]; });
   }
-  return viec;
+  if (!b.thu) {
+    Object.keys(cuaCot).forEach((c) => sheet.getRange(start, Number(c), n, 1).setValues(cuaCot[c]));
+    Object.keys(b.tieuDe || {}).forEach((c) => sheet.getRange(meta.headerRow, Number(c)).setValue(b.tieuDe[c]));
+  }
+  return { ok: true, thu: !!b.thu, khop: khop, khongKhop: khongKhop };
+}
+
+function docVung(ss, b) {
+  need(b, ['chucNang', 'tuDong', 'denDong']);
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  const last = sheet.getLastRow();
+  const den = Math.min(b.denDong, last);
+  const soCot = Math.min(b.soCot || 12, Math.max(sheet.getLastColumn(), 1));
+  if (den < b.tuDong) return { ok: true, last: last, dong: [] };
+  const v = sheet.getRange(b.tuDong, 1, den - b.tuDong + 1, soCot).getDisplayValues();
+  return { ok: true, last: last, dong: v.map((r, i) => ({ dong: b.tuDong + i, o: r.map((c) => c.slice(0, 50)) })) };
+}
+
+// Xoá dòng tuDong..denDong (khung cũ) rồi đặt dòng tiêu đề 11 cột chuẩn tại tuDong.
+function thayKhungBang11Cot(ss, b) {
+  need(b, ['chucNang', 'tuDong', 'denDong']);
+  if (b.tuDong <= TT_ROWS) throw new Error('Không xoá vào bảng tổng hợp (dòng 1–' + TT_ROWS + ')');
+  if (b.denDong < b.tuDong) throw new Error('denDong phải >= tuDong');
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  const n = b.denDong - b.tuDong + 1;
+  sheet.setFrozenRows(0);
+  sheet.getRange(b.tuDong, 1, n, sheet.getMaxColumns()).breakApart();
+  sheet.deleteRows(b.tuDong, n);
+  sheet.insertRowsBefore(b.tuDong, 1);
+  const head = sheet.getRange(b.tuDong, 1, 1, sheet.getMaxColumns());
+  head.clear();
+  head.clearDataValidations();
+  sheet.getRange(b.tuDong, 1, 1, TC_HEADERS.length).setValues([TC_HEADERS])
+    .setFontWeight('bold').setFontColor('#ffffff').setBackground(NAVY).setWrap(true);
+  TC_WIDTHS.forEach((w, i) => sheet.setColumnWidth(i + 1, w));
+  sheet.setFrozenRows(b.tuDong);
+  return { ok: true, daXoa: n, dongTieuDe: b.tuDong };
 }
 
 function suaNoiDung(ss, b) {
@@ -224,7 +286,7 @@ function dienThucTe(ss, b) {
   need(b, ['chucNang', 'rows']);
   const sheet = ss.getSheetByName(b.chucNang);
   if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
-  damBaoCotThucTe(sheet);
+  const cotThucTe = damBaoCotThucTe(sheet);
   const ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
   const map = {};
   for (let i = 1; i < ids.length; i++) map[String(ids[i][0]).trim()] = i + 1;
@@ -232,7 +294,7 @@ function dienThucTe(ss, b) {
   b.rows.forEach((r) => {
     const row = map[String(r.id || '').trim()];
     if (!row) return;
-    sheet.getRange(row, ACTUAL_COL).setValue(r.thucTe || '').setWrap(true);
+    sheet.getRange(row, cotThucTe).setValue(r.thucTe || '').setWrap(true);
     n++;
   });
   return { ok: true, daGhi: n };
@@ -483,7 +545,15 @@ function taoTongQuanKiemTra() {
 }
 
 function xayTongQuan(ss) {
+  ARG = chonDau(damBaoSheet(ss, SHEET_NGUON));
+  timNguon(ss).forEach((src) => damBaoTomTat(ss.getSheetByName(src.name)));
   const sources = timNguon(ss);
+  sources.forEach((src) => {
+    const sheet = ss.getSheetByName(src.name);
+    veTomTat(sheet, src);
+    noiKhoiViettel(sheet);
+  });
+
   const report = timReport(ss);
   const nguon = damBaoSheet(ss, SHEET_NGUON);
   nguon.clear();
@@ -499,13 +569,9 @@ function xayTongQuan(ss) {
   const layout = veDashboard(ss, ov, sources, report);
 
   SpreadsheetApp.flush();
-  Utilities.sleep(8000);
-  const doiSoat = doiSoatTay(ss, ov, sources);
-  ov.getRange(layout.doiSoatRow, 1).setValue(doiSoat.text);
-  ov.getRange(layout.doiSoatRow, 1).setFontColor(doiSoat.ok ? PASS_FG : FAIL_FG).setFontWeight('bold');
-
-  if (doiSoat.ok) nguon.hideSheet();
-  else nguon.showSheet();
+  const text = String(ov.getRange(layout.doiSoatRow, 1).getDisplayValue());
+  const doiSoat = { ok: text.indexOf(': OK') >= 0, text: text };
+  nguon.hideSheet();
   ov.setTabColor(NAVY);
   ss.setActiveSheet(ov);
   ss.moveActiveSheet(1);
@@ -520,13 +586,107 @@ function xayTongQuan(ss) {
   };
 }
 
+const TT_TITLE = 'TỔNG HỢP KẾT QUẢ';
+const TT_ROWS = 9;
+const TT_LABELS = ['Nhóm', 'Tổng', 'Pass', 'Fail', 'Blocked', 'Not Run', 'In Progress', 'Skipped', 'Khác', 'Pass Rate'];
+const TT_STATUS = ['Pass', 'Fail', 'Blocked', 'Not Run', 'In Progress', 'Skipped', 'Khác'];
+const TT_GROUPS = ['Tất cả', 'P0', 'P1', 'P2', 'P3', 'Chưa gán'];
+const TT_PRIO = ['P0', 'P1', 'P2', 'P3', 'Chưa gán'];
+const TT_FROZEN_MAX = 12;
+
+// Bảng tổng hợp nằm cố định ở A1:J8 của mọi sheet test case. Dòng 3 là Tất cả, dòng 4–8 là
+// P0 · P1 · P2 · P3 · Chưa gán. Cột: B Tổng · C Pass · D Fail · E Blocked · F Not Run ·
+// G In Progress · H Skipped · I Khác · J Pass Rate. Tổng quan đọc thẳng các ô này.
+function damBaoTomTat(sheet) {
+  let them = 0;
+  let tu = 1;
+  if (String(sheet.getRange(1, 1).getValue()).trim() !== TT_TITLE) {
+    them = TT_ROWS;
+  } else if (String(sheet.getRange(2, 1).getValue()).trim() !== TT_LABELS[0]) {
+    them = TT_ROWS - 4;
+    tu = 4;
+  }
+  if (!them) return false;
+  sheet.insertRowsBefore(tu, them);
+  const top = sheet.getRange(1, 1, TT_ROWS, sheet.getMaxColumns());
+  top.breakApart();
+  top.clear();
+  top.clearDataValidations();
+  return true;
+}
+
+function veTomTat(sheet, src) {
+  const n = TT_LABELS.length;
+  const g = TT_GROUPS.length;
+  if (sheet.getMaxColumns() < n) sheet.insertColumnsAfter(sheet.getMaxColumns(), n - sheet.getMaxColumns());
+  sheet.getRange(1, 1, 1, n).breakApart();
+  sheet.getRange(1, 1, 1, n).merge().setValue(TT_TITLE)
+    .setBackground(NAVY).setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('left');
+  sheet.getRange(2, 1, 1, n).setValues([TT_LABELS])
+    .setBackground('#F4F7FA').setFontColor('#5F6B7A').setFontWeight('bold').setHorizontalAlignment('center');
+  const body = sheet.getRange(3, 1, g, n);
+  body.clearContent();
+  sheet.getRange(3, 1, g, 1).setValues(TT_GROUPS.map((x) => [x]));
+  sheet.getRange(3, 2).setFormula(congThucTomTat(src));
+  for (let i = 0; i < g; i++) {
+    const r = 3 + i;
+    sheet.getRange(r, n).setFormula(locFormula('=IF(B' + r + '-F' + r + '<=0,"N/A",C' + r + '/(B' + r + '-F' + r + '))'));
+  }
+  body.setFontWeight('normal').setFontSize(10).setHorizontalAlignment('center').setBackground('#FFFFFF').setFontColor('#37474F');
+  sheet.getRange(3, 1, g, 1).setFontWeight('bold').setHorizontalAlignment('left');
+  sheet.getRange(3, 1, 1, n).setFontWeight('bold').setFontSize(12).setFontColor(NAVY);
+  sheet.getRange(3, 2, g, n - 2).setNumberFormat('#,##0');
+  sheet.getRange(3, n, g, 1).setNumberFormat('0.0%');
+  sheet.getRange('C3').setBackground(PASS_BG).setFontColor(PASS_FG);
+  sheet.getRange('D3').setBackground(FAIL_BG).setFontColor(FAIL_FG);
+  sheet.getRange('E3').setBackground(BLOCK_BG).setFontColor(BLOCK_FG);
+  sheet.getRange('F3').setBackground(NR_BG).setFontColor(NR_FG);
+  sheet.getRange(2, 1, g + 1, n).setBorder(true, true, true, true, true, true, '#D0D7DE', SpreadsheetApp.BorderStyle.SOLID);
+  sheet.setFrozenRows(src.dataStart - 1 <= TT_FROZEN_MAX ? src.dataStart - 1 : 0);
+}
+
+function congThucTomTat(src) {
+  const r = (col) => colLetter(col) + src.dataStart + ':' + colLetter(col);
+  const stR = src.statusCol ? r(src.statusCol) : '""';
+  const raw0 = src.statusFallbackCol
+    ? 'IF(TRIM(' + stR + '&"")="",' + r(src.statusFallbackCol) + ',' + stR + ')'
+    : stR;
+  const prR = src.priorityCol ? r(src.priorityCol) : '""';
+  const ok = src.mode === 'priority'
+    ? 'REGEXMATCH(TRIM(' + prR + '&""),"^P[0-3]$")*1'
+    : 'REGEXMATCH(id,"^\\S+$")*REGEXMATCH(id,"\\d")*(LEFT(id,1)<>"#")';
+  const dong = (m) => 'HSTACK(SUM(' + m + '),' + TT_STATUS.map((s) => 'SUM(' + m + '*(st="' + s + '"))').join(',') + ')';
+  const nhom = ['ok'].concat(TT_PRIO.map((p) => 'ok*(pr="' + p + '")')).map(dong).join(',');
+  return locFormula('=ARRAYFORMULA(LET(id,IFERROR(TRIM(' + r(src.idCol) + '&""),""),raw,IFERROR(' + raw0 + ',""),ok,' + ok +
+    ',st,' + statusExpr('raw') +
+    ',pu,UPPER(TRIM(IFERROR(' + prR + ',"")&"")),pr,IF(REGEXMATCH(pu,"^P[0-3]$"),pu,"Chưa gán")' +
+    ',VSTACK(' + nhom + ')))');
+}
+
+// Khối thông tin của sheet format Viettel (Số trường hợp kiểm thử đạt (P)...) trỏ về bảng tổng hợp.
+function noiKhoiViettel(sheet) {
+  const rows = Math.min(sheet.getLastRow(), 30);
+  const cols = Math.min(sheet.getLastColumn(), 6);
+  if (rows < 1 || cols < 2) return;
+  const grid = sheet.getRange(1, 1, rows, cols).getValues();
+  const map = [['không đạt', 'D3'], ['đạt (p)', 'C3'], ['đang xem xét', 'G3'], ['chưa thực hiện', 'F3'], ['tổng số trường hợp', 'B3']];
+  for (let r = 0; r < grid.length; r++) {
+    for (let c = 0; c < grid[r].length - 1; c++) {
+      const nhan = String(grid[r][c] || '').trim().toLowerCase();
+      if (nhan.indexOf('số trường hợp kiểm thử') < 0) continue;
+      const hit = map.find((m) => nhan.indexOf(m[0]) >= 0);
+      if (hit) sheet.getRange(r + 1, c + 2).setFormula('=' + hit[1]);
+    }
+  }
+}
+
 function timNguon(ss) {
   const out = [];
   ss.getSheets().forEach((sheet) => {
     const name = sheet.getName();
     if (SKIP_SHEETS[name] || name.charAt(0) === '_') return;
     const lastCol = Math.min(Math.max(sheet.getLastColumn(), 1), 20);
-    const scanRows = Math.min(Math.max(sheet.getLastRow(), 1), 15);
+    const scanRows = Math.min(Math.max(sheet.getLastRow(), 1), 30);
     const grid = sheet.getRange(1, 1, scanRows, lastCol).getValues();
     let headerRow = 0;
     let headers = null;
@@ -776,7 +936,7 @@ function veDashboard(ss, ov, sources, report) {
   ov.getRange('A1:I1').merge().setValue('QA Dashboard — Testcase MTTQ')
     .setBackground(NAVY).setFontColor('#ffffff').setFontSize(20).setFontWeight('bold').setHorizontalAlignment('left');
   ov.setRowHeight(1, 40);
-  ov.getRange('A2:I2').merge().setValue('KPI, Status, Module và Priority đếm mỗi test case một lần theo kết quả hiện tại. Tester và xu hướng lấy từ sheet Report: mỗi dòng là một lần chạy. Thêm dòng hoặc đổi Status/Priority/Module thì số tự cập nhật. Thêm sheet chức năng mới: menu QA Dashboard > Cập nhật Tổng quan.')
+  ov.getRange('A2:I2').merge().setValue('KPI, Status, Module và Priority là công thức trỏ vào bảng «' + TT_TITLE + '» ở dòng 1–8 của từng sheet test case. Đổi trạng thái hoặc Priority trên sheet thì số tự cập nhật, không cần điền tay. Tester và xu hướng là công thức đọc sheet Report. Thêm sheet chức năng mới: menu QA Dashboard > Cập nhật Tổng quan.')
     .setFontColor('#5F6B7A').setFontSize(9).setWrap(true).setBackground('#F7F9FB');
   ov.setRowHeight(2, 36);
 
@@ -810,13 +970,19 @@ function veDashboard(ss, ov, sources, report) {
   datTen(ss, 'KPI_Blocked', ov.getRange('E5'));
   datTen(ss, 'KPI_NotRun', ov.getRange('F5'));
 
+  const theoThuTu = thuTuModule(ss, sources);
   const soModule = Math.max(sources.length, 1);
   const modStart = 21;
   const modEnd = modStart + soModule - 1;
   const cotStatus = { Pass: 'C', Fail: 'D', Blocked: 'E', 'Not Run': 'F' };
+  const cotTomTat = { 'In Progress': 'G', Skipped: 'H', 'Khác': 'I' };
+  const oTomTat = (src, cot, dong) => qName(src.name) + '!' + cot + (dong || 3);
+  const congCacSheet = (cot, dong) => (theoThuTu.length
+    ? '=SUM(' + theoThuTu.map((s) => oTomTat(s, cot, dong)).join(',') + ')'
+    : '=0');
 
   tieuDe(ov, 8, 'Test Status');
-  const statuses = ['Pass', 'Fail', 'Blocked', 'Not Run', 'In Progress', 'Skipped', 'Khác'];
+  const statuses = TT_STATUS;
   ov.getRange('A9:B9').setValues([['Status', 'Số lượng']]);
   ov.getRange('A9:B9').setBackground(NAVY).setFontColor('#ffffff').setFontWeight('bold');
   statuses.forEach((name, i) => {
@@ -824,7 +990,7 @@ function veDashboard(ss, ov, sources, report) {
     const cot = cotStatus[name];
     ov.getRange(10 + i, 2).setFormula(cot
       ? '=SUM(' + cot + modStart + ':' + cot + modEnd + ')'
-      : '=COUNTIF(\'_Nguon\'!C2:C,"' + name + '")');
+      : congCacSheet(cotTomTat[name]));
   });
   ov.getRange('B10:B16').setNumberFormat('#,##0').setHorizontalAlignment('center');
   ov.getRange('A10:B16').setBorder(true, true, true, true, true, true, '#E6EAEF', SpreadsheetApp.BorderStyle.SOLID);
@@ -860,7 +1026,15 @@ function veDashboard(ss, ov, sources, report) {
   tieuDe(ov, 19, 'Tổng quan theo Module');
   ov.getRange(modHead, 1, 1, 8).setValues([['Module', 'Total', 'Pass', 'Fail', 'Blocked', 'Not Run', 'Pass Rate', 'Fail Rate']])
     .setBackground(NAVY).setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
-  ov.getRange(modStart, 1).setFormula(congThucNhom('\'_Nguon\'!J2:J', '\'_Nguon\'!A:A', '\'_Nguon\'!C:C', true, false));
+  theoThuTu.forEach((src, i) => {
+    const r = modStart + i;
+    const sheet = ss.getSheetByName(src.name);
+    ov.getRange(r, 1).setRichTextValue(SpreadsheetApp.newRichTextValue()
+      .setText(src.name).setLinkUrl('#gid=' + sheet.getSheetId()).build());
+    ov.getRange(r, 2, 1, 5).setFormulas([['B', 'C', 'D', 'E', 'F'].map((c) => '=' + oTomTat(src, c))]);
+    ov.getRange(r, 7).setFormula('=IF(B' + r + '-F' + r + '<=0,"N/A",C' + r + '/(B' + r + '-F' + r + '))');
+    ov.getRange(r, 8).setFormula('=IF(B' + r + '-F' + r + '<=0,"N/A",D' + r + '/(B' + r + '-F' + r + '))');
+  });
   ov.getRange(modStart, 2, soModule, 5).setNumberFormat('#,##0');
   ov.getRange(modStart, 7, soModule, 2).setNumberFormat('0.0%');
   rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setBackground(FAIL_BG).setFontColor(FAIL_FG).setRanges([ov.getRange(modStart, 4, soModule, 1)]).build());
@@ -874,11 +1048,17 @@ function veDashboard(ss, ov, sources, report) {
     const prioTitle = cursor;
     const prioHead = cursor + 1;
     const prioStart = cursor + 2;
-    const prioN = 12;
+    const prioN = TT_PRIO.length;
     tieuDe(ov, prioTitle, 'Tổng quan theo Priority');
     ov.getRange(prioHead, 1, 1, 7).setValues([['Priority', 'Total', 'Pass', 'Fail', 'Blocked', 'Not Run', 'Pass Rate']])
       .setBackground(NAVY).setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center');
-    ov.getRange(prioStart, 1).setFormula(congThucNhom('\'_Nguon\'!D2:D', '\'_Nguon\'!D:D', '\'_Nguon\'!C:C', false));
+    TT_PRIO.forEach((p, i) => {
+      const r = prioStart + i;
+      const dongTomTat = 4 + i;
+      ov.getRange(r, 1).setValue(p);
+      ov.getRange(r, 2, 1, 5).setFormulas([['B', 'C', 'D', 'E', 'F'].map((c) => congCacSheet(c, dongTomTat))]);
+      ov.getRange(r, 7).setFormula('=IF(B' + r + '-F' + r + '<=0,"N/A",C' + r + '/(B' + r + '-F' + r + '))');
+    });
     ov.getRange(prioStart, 2, prioN, 5).setNumberFormat('#,##0');
     ov.getRange(prioStart, 7, prioN, 1).setNumberFormat('0.0%');
     rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(0).setBackground(FAIL_BG).setFontColor(FAIL_FG).setRanges([ov.getRange(prioStart, 4, prioN, 1)]).build());
@@ -949,8 +1129,15 @@ function veDashboard(ss, ov, sources, report) {
   ov.getRange(hi + 1, 1).setBackground(FAIL_BG);
   ov.getRange(hi + 2, 1).setBackground(BLOCK_BG);
   ov.getRange(hi + 3, 1).setBackground(NR_BG);
-  ov.setConditionalFormatRules(rules);
   const doiSoatRow = hi + lines.length + 2;
+  const nC = (s) => 'COUNTIF(\'_Nguon\'!C2:C,"' + s + '")';
+  ov.getRange(doiSoatRow, 1).setFormula(
+    '="Đối soát với từng dòng case: "&IF(AND(A5=COUNTIF(\'_Nguon\'!A2:A,"?*"),C5=' + nC('Pass') + ',D5=' + nC('Fail') +
+    ',E5=' + nC('Blocked') + ',F5=' + nC('Not Run') + '),"OK","LỆCH")&" — Total "&A5&", Pass "&C5&", Fail "&D5&", Blocked "&E5&", Not Run "&F5',
+  ).setFontWeight('bold').setFontColor(PASS_FG);
+  rules.push(SpreadsheetApp.newConditionalFormatRule().whenTextContains('LỆCH').setFontColor(FAIL_FG).setBackground(FAIL_BG)
+    .setRanges([ov.getRange(doiSoatRow, 1)]).build());
+  ov.setConditionalFormatRules(rules);
   ov.getRange(doiSoatRow + 2, 1).setValue('Dấu phân cách công thức: ' + ARG);
   suaDau(ov);
   return { doiSoatRow: doiSoatRow };
@@ -981,22 +1168,6 @@ function suaDau(sheet) {
       if (next !== f) range.getCell(r + 1, c + 1).setFormula(next);
     }
   }
-}
-
-function congThucNhom(listRange, keyRange, statusRange, coFailRate, sapXep) {
-  const rateFail = coFailRate ? ',IF(executed<=0,"N/A",fail/executed)' : '';
-  const nhom = sapXep === false
-    ? 'UNIQUE(FILTER(' + listRange + ',' + listRange + '<>""))'
-    : 'SORT(UNIQUE(FILTER(' + listRange + ',' + listRange + '<>"")))';
-  return '=IFERROR(LET(nhom,' + nhom + ',' +
-    'BYROW(nhom,LAMBDA(m,LET(' +
-    'total,COUNTIF(' + keyRange + ',m),' +
-    'pass,COUNTIFS(' + keyRange + ',m,' + statusRange + ',"Pass"),' +
-    'fail,COUNTIFS(' + keyRange + ',m,' + statusRange + ',"Fail"),' +
-    'blocked,COUNTIFS(' + keyRange + ',m,' + statusRange + ',"Blocked"),' +
-    'notrun,COUNTIFS(' + keyRange + ',m,' + statusRange + ',"Not Run"),' +
-    'executed,total-notrun,' +
-    'HSTACK(m,total,pass,fail,blocked,notrun,IF(executed<=0,"N/A",pass/executed)' + rateFail + '))))),"")';
 }
 
 function tieuDe(ov, row, text) {
@@ -1036,69 +1207,23 @@ function themBieuDoHai(ov, labelRange, seriesRange, row, col, title, type, color
   ov.insertChart(chart.build());
 }
 
-function doiSoatTay(ss, ov, sources) {
-  const tay = { total: 0, pass: 0, fail: 0, blocked: 0, notRun: 0 };
-  sources.forEach((src) => {
-    const sheet = ss.getSheetByName(src.name);
-    const last = sheet.getLastRow();
-    if (last < src.dataStart) return;
-    const n = last - src.dataStart + 1;
-    const ids = sheet.getRange(src.dataStart, src.idCol, n, 1).getValues();
-    const sts = src.statusCol ? sheet.getRange(src.dataStart, src.statusCol, n, 1).getValues() : [];
-    const fbs = src.statusFallbackCol ? sheet.getRange(src.dataStart, src.statusFallbackCol, n, 1).getValues() : [];
-    const prs = src.priorityCol ? sheet.getRange(src.dataStart, src.priorityCol, n, 1).getValues() : [];
-    for (let i = 0; i < n; i++) {
-      const id = String(ids[i][0] || '').trim();
-      const pr = prs[i] ? String(prs[i][0] || '').trim() : '';
-      const take = src.mode === 'priority'
-        ? /^P[0-3]$/.test(pr)
-        : (/^\S+$/.test(id) && /\d/.test(id) && id.charAt(0) !== '#');
-      if (!take) continue;
-      let raw = sts[i] ? String(sts[i][0] || '').trim() : '';
-      if (!raw && fbs[i]) raw = String(fbs[i][0] || '').trim();
-      const norm = chuanStatus(raw);
-      tay.total++;
-      if (norm === 'Pass') tay.pass++;
-      else if (norm === 'Fail') tay.fail++;
-      else if (norm === 'Blocked') tay.blocked++;
-      else if (norm === 'Not Run') tay.notRun++;
-    }
-  });
-  const kpi = {
-    total: Number(ov.getRange('A5').getValue()) || 0,
-    pass: Number(ov.getRange('C5').getValue()) || 0,
-    fail: Number(ov.getRange('D5').getValue()) || 0,
-    blocked: Number(ov.getRange('E5').getValue()) || 0,
-    notRun: Number(ov.getRange('F5').getValue()) || 0,
-  };
-  const ok = kpi.total === tay.total && kpi.pass === tay.pass && kpi.fail === tay.fail && kpi.blocked === tay.blocked && kpi.notRun === tay.notRun;
-  const text = ok
-    ? 'Đối soát: OK — Total ' + tay.total + ', Pass ' + tay.pass + ', Fail ' + tay.fail + ', Blocked ' + tay.blocked + ', Not Run ' + tay.notRun
-    : 'Đối soát: LỆCH — tay ' + JSON.stringify(tay) + ' / KPI ' + JSON.stringify(kpi);
-  return { ok: ok, text: text, tay: tay, kpi: kpi };
-}
-
 function thuDoiStatus(ss) {
   const sheet = ss.getSheetByName('Dashboard công khai');
   if (!sheet) return { ok: false, error: 'Không có sheet Dashboard công khai', before: '', mid: '', after: '' };
-  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-  let idCol = 1;
-  let stCol = 0;
-  headers.forEach((h, i) => {
-    const t = String(h).trim().toLowerCase();
-    if (t === 'id') idCol = i + 1;
-    if (t === 'kết quả dev') stCol = i + 1;
-  });
+  const meta = cotCuaSheet(sheet);
+  const idCol = meta.idCol || 1;
+  const stCol = meta.statusCol;
   if (!stCol) return { ok: false, error: 'Không có cột Kết quả Dev', before: '', mid: '', after: '' };
-  const last = Math.min(sheet.getLastRow(), 800);
-  const ids = sheet.getRange(2, idCol, last - 1, 1).getValues();
-  const sts = sheet.getRange(2, stCol, last - 1, 1).getValues();
+  const start = (meta.headerRow || 1) + 1;
+  const last = Math.min(sheet.getLastRow(), start + 800);
+  const ids = sheet.getRange(start, idCol, last - start + 1, 1).getValues();
+  const sts = sheet.getRange(start, stCol, last - start + 1, 1).getValues();
   let row = -1;
   for (let i = 0; i < ids.length; i++) {
     const id = String(ids[i][0] || '').trim();
     const st = String(sts[i][0] || '').trim();
     if (/^\S+$/.test(id) && /\d/.test(id) && st === '') {
-      row = i + 2;
+      row = i + start;
       break;
     }
   }
