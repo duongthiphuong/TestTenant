@@ -159,17 +159,17 @@ export default [
   {
     group: `${UC7} › [CL] Áp dụng SLA`, id: 'QT105', ref: 'UC-07 · Checklist §8.3', priority: 'P2',
     caseName: 'Bỏ tích «Áp dụng SLA» làm hai ô số bị khoá hoặc ẩn',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (từ QT104)',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (từ QT104). Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích Áp dụng SLA, bỏ tích\n3. Thử gõ vào Số ngày SLA\n4. Rời trang không lưu',
-    expectedResult: '2. ' + pending('Q-MTTQ-133', 'Khoá hay ẩn hai ô số'),
+    expectedResult: '2. Hai ô số bị khoá hoặc ẩn, giá trị bị xoá (D-12 mục 7)\n3. Không gõ được vào Số ngày SLA',
     technique: 'CL', coverage: 'Validation',
   },
   {
     group: `${UC7} › [CL] Áp dụng SLA`, id: 'QT106', ref: 'UC-07 · Checklist §8.3', priority: 'P3',
     caseName: 'Tích lại «Áp dụng SLA» sau khi bỏ tích: giá trị cũ của hai ô số',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA, ghi giá trị 2 ô số',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA, ghi giá trị 2 ô số. Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích, ghi Số ngày SLA và Cảnh báo trước\n3. Bỏ tích, rồi tích lại\n4. Rời trang không lưu',
-    expectedResult: '3. ' + pending('Q-MTTQ-133', 'Giá trị cũ còn hay bị xoá'),
+    expectedResult: '3. Giá trị cũ của hai ô bị xoá, không tự hiện lại khi tích lại (D-12 mục 7). Chép nguyên văn giá trị sau khi tích lại',
     technique: 'CL', coverage: 'Validation',
   },
   {
@@ -185,7 +185,7 @@ export default [
   {
     group: `${UC7} › [CL] Số ngày SLA`, id: 'QT108', ref: 'UC-07 · Checklist §2.7', priority: 'P2',
     caseName: 'Ô Số ngày SLA hiển thị số đang cấu hình',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104)',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104). Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích Áp dụng SLA, đọc ô Số ngày SLA',
     expectedResult: '2. Ô hiện số nguyên, khớp bảng ghi ở QT104',
     technique: 'CL', coverage: 'Validation',
@@ -235,7 +235,7 @@ export default [
   {
     group: `${UC7} › [CL] Cảnh báo trước (ngày)`, id: 'QT121', ref: 'UC-07 · Checklist §2.7', priority: 'P2',
     caseName: 'Ô Cảnh báo trước hiển thị số đang cấu hình',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104)',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104). Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích Áp dụng SLA, đọc ô Cảnh báo trước (ngày)',
     expectedResult: '2. Ô hiện số nguyên, khớp bảng ghi ở QT104',
     technique: 'CL', coverage: 'Validation',

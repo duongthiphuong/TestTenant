@@ -48,6 +48,9 @@ const draftContent = (d) => {
   return o;
 };
 const isDraftPut = (method, url) => method === 'PUT' && /\/api\/app\/process-definition\/draft(\?|$)/.test(url);
+// D-16 mục 3: phiên xuất bản chỉ mở thêm đúng hai POST này; discard-draft / restore-seed vẫn chặn.
+const isXbPost = (method, url) => method === 'POST' && /\/api\/app\/process-definition\/(publish|compare-with-published)$/.test(url);
+const diffCount = (c) => (c?.addedCount ?? NaN) + (c?.removedCount ?? NaN) + (c?.modifiedCount ?? NaN);
 // Neo đầu chuỗi: ghi chú được phép trích chuỗi mẫu như một quan sát (vd «còn «Đang tải bước…»=false»).
 const SENTINEL = [/^$/, /^Đang tải/i, /^Loading/i, /^\.\.\.$/, /^Đã có lỗi/i, /^Vui lòng thử lại/i];
 
@@ -74,6 +77,8 @@ function selfTest() {
   eq('stepActions không phụ thuộc thứ tự', hash(draftContent({ stepActions: [{ a: 1 }, { a: 2 }] })) === hash(draftContent({ stepActions: [{ a: 2 }, { a: 1 }] })), true);
   eq('stepActions bắt mất dòng', hash(draftContent({ stepActions: [{ a: 1 }, { a: 2 }] })) === hash(draftContent({ stepActions: [{ a: 1 }] })), false);
   eq('chỉ cho PUT draft', [isDraftPut('PUT', API + '/draft'), isDraftPut('POST', API + '/publish'), isDraftPut('POST', API + '/discard-draft'), isDraftPut('POST', API + '/restore-seed'), isDraftPut('PUT', API + '/draft/x')], [true, false, false, false, false]);
+  eq('phiên XB chỉ cho publish + compare', [isXbPost('POST', API + '/publish'), isXbPost('POST', API + '/compare-with-published'), isXbPost('POST', API + '/discard-draft'), isXbPost('POST', API + '/restore-seed'), isXbPost('GET', API + '/publish'), isXbPost('POST', API + '/publish/x')], [true, true, false, false, false, false]);
+  eq('đếm khác biệt', [diffCount({ addedCount: 0, removedCount: 0, modifiedCount: 0 }), Number.isNaN(diffCount(null))], [0, true]);
   return { pass: t.filter((x) => x.ok).length, total: t.length, fail: t.filter((x) => !x.ok).map((x) => x.name) };
 }
 
@@ -83,6 +88,9 @@ async function ghiSheetMode(runDir) {
   const abs = path.resolve(REPO, runDir);
   const data = JSON.parse(fs.readFileSync(path.join(abs, 'results.json'), 'utf8'));
   if (data.invalidated) throw new Error('Lượt chạy INVALIDATED — không được ghi sheet (E-04).');
+  const ti = process.argv.indexOf('--tc');
+  if (ti >= 0) { const chon = new Set(process.argv[ti + 1].split(',').map((x) => x.trim())); data.results = data.results.filter((r) => chon.has(r.id)); }
+  if (!data.results.length) throw new Error('Không có case nào để ghi sau khi lọc --tc.');
   const moiTruong = `${data.fingerprint.url} · run ${data.runId}`;
   const send = (r) => ghiSheet('ghiKetQua', {
     chucNang: SHEET, id: r.id, trangThai: r.status, moiTruong, taiKhoan: r.taiKhoan || '',
@@ -105,11 +113,13 @@ async function ghiSheetMode(runDir) {
 }
 
 // ---------- chạy batch ----------
-async function runMode(only, { SUA = false } = {}) {
+async function runMode(only, { SUA = false, SEC = false, XB = false } = {}) {
   const st = selfTest();
   console.log(`[Casey] Cổng dụng cụ đo: self-test ${st.pass}/${st.total}`);
   if (st.fail.length) throw new Error('Self-test hỏng: ' + st.fail.join(', ') + ' — không chạy batch (E-01a).');
   const PASS = { admin: process.env.MTTQ_ADMIN_PASS, qa: process.env.MTTQ_QA_PASS };
+  const TMP_PASS = {}; // mật khẩu tài khoản QA-AUTOTEST sinh trong lượt — chỉ nằm trong bộ nhớ, không in, không ghi file
+  const idCleanup = [];
   if (!PASS.admin || !PASS.qa) throw new Error('Thiếu MTTQ_ADMIN_PASS / MTTQ_QA_PASS trong biến môi trường (lấy từ account.md, không ghi vào repo).');
 
   const { chromium } = await import('playwright');
@@ -126,15 +136,17 @@ async function runMode(only, { SUA = false } = {}) {
   const browser = await chromium.launch();
   const sessions = new Map();
   // edit=true: phiên riêng chỉ được thêm PUT …/process-definition/draft (Q-MTTQ-121); xuất bản/xoá nháp/khôi phục seed vẫn bị chặn.
-  async function session(user, { edit = false } = {}) {
-    const key = edit ? `${user}#sua` : user;
+  async function session(user, { edit = false, xb = false } = {}) {
+    const key = xb ? `${user}#xb` : edit ? `${user}#sua` : user;
     if (sessions.has(key)) return sessions.get(key);
     const ctx = await browser.newContext({ viewport: { width: 1600, height: 1000 }, locale: 'vi-VN' });
-    const s = { ctx, user, edit, blocked: [], consoleErr: [], dialogs: [], puts: [], ownStamps: new Set() };
+    const s = { ctx, user, edit: edit || xb, xb, blocked: [], consoleErr: [], dialogs: [], puts: [], pubReqs: [], ownStamps: new Set() };
+    if (xb) edit = true;
     await ctx.route('**/*', (r) => {
       const q = r.request();
       const u = q.url();
       if (edit && isDraftPut(q.method(), u)) return r.continue();
+      if (xb && isXbPost(q.method(), u)) { if (/\/publish$/.test(u)) s.pubReqs.push(Date.now()); return r.continue(); }
       if (q.method() !== 'GET' && !/\/Account\/Login|\/signalr-hubs\//i.test(u)) {
         s.blocked.push(`${q.method()} ${u.replace(BASE, '')}`);
         return r.abort();
@@ -164,7 +176,7 @@ async function runMode(only, { SUA = false } = {}) {
   async function login(p, user) {
     await p.goto(BASE + '/admin/Account/Login', { waitUntil: 'domcontentloaded' });
     await p.fill('input[name="LoginInput.UserNameOrEmailAddress"]', user);
-    await p.fill('input[name="LoginInput.Password"]', user === 'admin' ? PASS.admin : PASS.qa);
+    await p.fill('input[name="LoginInput.Password"]', TMP_PASS[user] || (user === 'admin' ? PASS.admin : PASS.qa));
     await Promise.all([
       p.waitForURL((u) => !/\/Account\/Login/i.test(u.toString()), { timeout: 40000 }).catch(() => {}),
       p.click('button[type=submit]'),
@@ -390,6 +402,118 @@ async function runMode(only, { SUA = false } = {}) {
     sua.cases.push(rec);
     return r;
   }
+
+  // ---- xuất bản: tiền kiểm nháp = bản XB → chụp → chạy → trả nháp về ảnh chụp + xuất bản lại → đọc lại (D-16 mục 3) ----
+  const xb = { cases: [], failed: null };
+  async function apiSend(p, method, url, body) {
+    return p.evaluate(async ({ method, url, body }) => {
+      const tok = decodeURIComponent((document.cookie.match(/XSRF-TOKEN=([^;]+)/) || [])[1] || '');
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json', RequestVerificationToken: tok, 'X-Requested-With': 'XMLHttpRequest' }, body: body ? JSON.stringify(body) : undefined });
+      const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* không phải JSON */ }
+      return { status: r.status, j, t: t.slice(0, 300) };
+    }, { method, url, body });
+  }
+  async function compareNow(p, code) {
+    const d = await draftGet(p, code);
+    const r = await apiSend(p, 'POST', `${API}/compare-with-published`, { code: d.code, name: d.name, description: d.description, isEntryProcess: d.isEntryProcess, unitLevelCode: d.unitLevelCode, isActive: d.isActive, version: d.version, steps: d.steps, transitions: d.transitions, stepActions: d.stepActions });
+    if (r.status !== 200) throw new Error(`compare-with-published ${code} HTTP ${r.status}`);
+    return { n: diffCount(r.j), headline: r.j.headline, from: `v${r.j.fromVersion}.${r.j.fromRevision}` };
+  }
+  async function history(p, code) {
+    const r = await apiGet(p, `${API}/version-history?code=${encodeURIComponent(code)}`);
+    if (r.status !== 200) throw new Error(`version-history ${code} HTTP ${r.status}`);
+    return (r.j.items || []).map((x) => ({ v: `${x.version}.${x.revision}`, label: x.versionLabel, status: x.status, at: x.publishedAt, by: x.publishedByName, note: x.changeNote }));
+  }
+  async function withPublish(id, code, fn) {
+    if (xb.failed) return R('Blocked', `Không chạy: hoàn nguyên xuất bản ở case trước thất bại (${xb.failed}).`, '', { cause: 'CLEANUP_FAILED' });
+    const s = await session('admin', { xb: true }); const p = s.page;
+    if (!s.loggedIn) return R('Blocked', 'Phiên xuất bản: admin không đăng nhập được.', '', { cause: 'ACCOUNT' });
+    await p.goto(BASE + '/admin/WorkflowConfig', { waitUntil: 'domcontentloaded' });
+    const snap = await draftGet(p, code);
+    const c0 = await compareNow(p, code);
+    if (c0.n !== 0) return R('Blocked', `Bản nháp ${code} đang khác bản đã xuất bản (${c0.n} khác biệt, ${c0.headline}) — không xuất bản để khỏi đẩy thay đổi chưa duyệt của người khác lên.`, '', { cause: 'DATA' });
+    const h0 = await history(p, code);
+    const dDir = path.join(OUT, 'drafts'); fs.mkdirSync(dDir, { recursive: true });
+    fs.writeFileSync(path.join(dDir, `${id}__${code}__truoc.json`), JSON.stringify({ draft: snap, history: h0 }, null, 1));
+    const rec = { id, code, pubBefore: h0[0]?.v, hBefore: h0.length, restored: false, versions: [] };
+    let r;
+    try { r = await fn(s, snap, h0); } catch (e) {
+      r = R('Blocked', `Lỗi khi chạy: ${norm(e.message).slice(0, 220)}`, '', { cause: 'TOOL' });
+      try { r.bangChung = await shot(p, id, 'loi'); } catch { /* bỏ qua */ }
+    }
+    try {
+      for (const x of s.ctx.pages()) if (x !== p) await x.close().catch(() => {});
+      await p.goto(BASE + '/admin/WorkflowConfig', { waitUntil: 'domcontentloaded' });
+      if (/\/Account\/Login/i.test(p.url()) && !(await login(p, 'admin'))) throw new Error('không đăng nhập lại được để hoàn nguyên');
+      if (!/\/admin\/WorkflowConfig/i.test(p.url())) await p.goto(BASE + '/admin/WorkflowConfig', { waitUntil: 'domcontentloaded' });
+      let cur = await draftGet(p, code);
+      if (hash(draftContent(cur)) !== hash(draftContent(snap))) {
+        const put = await draftPut(p, { ...Object.fromEntries(DRAFT_KEYS.map((k) => [k, snap[k]])), concurrencyStamp: cur.concurrencyStamp, version: cur.version });
+        if (put.status !== 200) throw new Error(`PUT trả nháp HTTP ${put.status} ${norm(put.j?.error?.message || '')}`);
+        cur = await draftGet(p, code);
+        if (hash(draftContent(cur)) !== hash(draftContent(snap))) throw new Error('đọc lại nháp sau khi trả vẫn khác ảnh chụp');
+        rec.restored = true;
+      }
+      const h1 = await history(p, code);
+      rec.testPublished = h1.length - h0.length;
+      if ((await compareNow(p, code)).n !== 0) {
+        const note = `QA-AUTOTEST hoàn nguyên sau ${id} — nội dung về v${h0[0]?.v}`;
+        let pub = await apiSend(p, 'POST', `${API}/publish`, { code, changeNote: note, bump: 'None', concurrencyStamp: cur.concurrencyStamp });
+        rec.bump = 'None';
+        if (pub.status !== 200) { cur = await draftGet(p, code); pub = await apiSend(p, 'POST', `${API}/publish`, { code, changeNote: note, bump: 'Minor', concurrencyStamp: cur.concurrencyStamp }); rec.bump = `Minor (None: lỗi)`; }
+        if (pub.status !== 200) throw new Error(`xuất bản lại bản cũ HTTP ${pub.status} ${norm(pub.j?.error?.message || pub.t)}`);
+        rec.republished = true;
+      }
+      cur = await draftGet(p, code);
+      const c2 = await compareNow(p, code);
+      const h2 = await history(p, code);
+      rec.versions = h2.slice(0, h2.length - h0.length).map((x) => `${x.label || x.v} (${x.note || '—'})`);
+      rec.pubAfter = h2[0]?.v;
+      if (c2.n !== 0) throw new Error(`sau hoàn nguyên bản XB mới nhất vẫn khác ảnh chụp ${c2.n} chỗ`);
+      if (hash(draftContent(cur)) !== hash(draftContent(snap))) throw new Error('sau xuất bản lại, nội dung nháp khác ảnh chụp');
+      fs.writeFileSync(path.join(dDir, `${id}__${code}__sau.json`), JSON.stringify({ draft: cur, history: h2 }, null, 1));
+      rec.ok = true;
+    } catch (e) {
+      rec.ok = false; rec.err = e.message; xb.failed = `${id}: ${e.message}`;
+      r = { ...r, ghiChu: `${r.ghiChu} · CLEANUP_FAILED: ${e.message}`, cleanupFailed: true };
+    }
+    xb.cases.push(rec);
+    return r;
+  }
+  async function publishUI(p, s, mode = 'click') {
+    await dismissSwal(p);
+    const n0 = s.pubReqs.length;
+    const res = []; const all = [];
+    const onRes = async (x) => {
+      if (!/\/process-definition/.test(x.url())) return;
+      if (x.request().method() === 'POST' && /\/process-definition\/publish$/.test(x.url())) res.push(x.status());
+      if (x.request().method() === 'GET') return;
+      let err = ''; try { err = norm((await x.json())?.error?.message || ''); } catch { /* không phải JSON */ }
+      all.push(`${x.request().method()} ${x.url().replace(API, '')} → ${x.status()}${err ? ` «${err.slice(0, 120)}»` : ''}`);
+    };
+    p.on('response', onRes);
+    await p.click('#btn-publish');
+    await p.waitForSelector('#modal-publish.show', { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(1500);
+    const modal = await p.evaluate(() => {
+      const m = document.querySelector('#modal-publish.show');
+      const g = (x) => document.getElementById(x)?.innerText.trim() || '';
+      return { shown: !!m, title: m?.querySelector('.modal-title')?.innerText.trim() || '', warn: g('publish-warn'), bump: document.querySelector('input[name="publish-bump"]:checked')?.value || '', prev: { none: g('publish-preview-none'), minor: g('publish-preview-minor'), major: g('publish-preview-major') }, hint: g('publish-bump-hint') };
+    });
+    let fModal = '';
+    // Mức «Bản lớn» (UI tự chọn khi đổi tên bước) bắt buộc ghi chú (lượt 202610061610).
+    if (modal.shown && mode !== 'cancel') await p.fill('#publish-note', `QA-AUTOTEST ${s.curId} ${runId}`).catch(() => {});
+    if (modal.shown) fModal = await shot(p, s.curId, 'hop-xac-nhan');
+    if (mode === 'cancel') await p.click('#modal-publish .modal-footer .btn-secondary').catch(() => {});
+    else if (mode === 'dblclick') await p.dblclick('#btn-publish-confirm').catch(() => {});
+    else await p.click('#btn-publish-confirm').catch(() => {});
+    await p.waitForTimeout(mode === 'cancel' ? 1200 : 5000);
+    const msg = await popupText(p);
+    const closed = !(await p.locator('#modal-publish.show').count());
+    p.off('response', onRes);
+    return { modal, fModal, sent: s.pubReqs.length - n0, res, all, s5: all.some((a) => / → 5\d\d/.test(a)), loiNoiBo: /lỗi nội bộ/i.test(msg), msg, closed };
+  }
+  const pubTxt = (x) => `Hộp «${x.modal.title}» hiện=${x.modal.shown}, dòng nhắc «${x.modal.warn}», mức mặc định ${x.modal.bump} (Giữ ${x.modal.prev.none} · Tăng nhỏ ${x.modal.prev.minor} · Bản lớn ${x.modal.prev.major}). Request xuất bản gửi ${x.sent} lần, HTTP ${x.res.join(',') || '—'}; mọi request ghi tới API quy trình lúc thao tác: ${x.all.join(' · ') || 'không'}; thông báo «${x.msg || 'không'}»; hộp đã đóng=${x.closed}`;
   async function saveDraft(p) {
     await dismissSwal(p);
     const wait = p.waitForResponse((res) => isDraftPut(res.request().method(), res.url()), { timeout: 15000 }).catch(() => null);
@@ -1007,12 +1131,67 @@ async function runMode(only, { SUA = false } = {}) {
     const fEdit = await shot(p, id, 'cau-hinh');
     return { login: true, menu, list, edit, ui, f: `${fList} · ${fEdit}`, blocked: s.blocked.length };
   }
+  // D-17 mục 4: ADMIN_HDND trên UAT không có quyền 38 → tạo vai trò + tài khoản QA-AUTOTEST chỉ có CitizenVoice.Workflow, dọn ngay sau case.
+  async function identityApi() {
+    const ctx = await browser.newContext({ locale: 'vi-VN' });
+    await ctx.route('**/*', (r) => {
+      const q = r.request();
+      if (q.method() === 'GET' || /\/Account\/Login|\/signalr-hubs\/|\/api\/identity\/(roles|users)|\/api\/permission-management\/permissions/i.test(q.url())) return r.continue();
+      return r.abort();
+    });
+    const p = await ctx.newPage();
+    if (!(await login(p, 'admin'))) throw new Error('admin không đăng nhập được để tạo tài khoản tạm');
+    await p.goto(BASE + '/admin/Identity/Roles', { waitUntil: 'domcontentloaded' });
+    const call = (method, url, body) => p.evaluate(async ({ method, url, body }) => {
+      const tok = decodeURIComponent((document.cookie.match(/XSRF-TOKEN=([^;]+)/) || [])[1] || '');
+      const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json', RequestVerificationToken: tok, 'X-Requested-With': 'XMLHttpRequest' }, body: body ? JSON.stringify(body) : undefined });
+      const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch { /* không phải JSON */ }
+      return { status: r.status, j, t: t.slice(0, 200) };
+    }, { method, url, body });
+    return { call, close: () => ctx.close() };
+  }
   C.QT94 = async () => {
-    const v = await readOnlyView('QA-AT-admin-hdnd', 'QT94', 'QT_TINH', { clickCancel: true });
-    if (!v.login) return R('Blocked', 'Không đăng nhập được QA-AT-admin-hdnd.', '', { cause: 'ACCOUNT' });
-    if (!v.ui) return R('Blocked', `ADMIN_HDND không vào được màn cấu hình (QT161), danh sách ${JSON.stringify(v.list)}.`, v.f, { cause: 'ACCOUNT' });
-    const ok = v.ui.cancelDis || !v.ui.cancelChanged || (!v.ui.save && !v.ui.publish);
-    return P(ok, `ADMIN_HDND: cờ Hủy tiếp nhận disabled=${v.ui.cancelDis}, click đổi được=${v.ui.cancelChanged}, nút Lưu nháp bấm được=${v.ui.save}, Xuất bản=${v.ui.publish}.`, v.f, { taiKhoan: ALIAS['QA-AT-admin-hdnd'] });
+    const ROLE = 'QA-AUTOTEST-WF-XEM'; const USER = 'QA-AUTOTEST-wfxem';
+    const api = await identityApi();
+    const don = async (roleId, userId) => {
+      const kq = [];
+      if (userId) kq.push(`xoá tài khoản HTTP ${(await api.call('DELETE', `/api/identity/users/${userId}`)).status}`);
+      if (roleId) kq.push(`xoá vai trò HTTP ${(await api.call('DELETE', `/api/identity/roles/${roleId}`)).status}`);
+      const u = ((await api.call('GET', `/api/identity/users?Filter=${USER}&MaxResultCount=50`)).j?.items || []).filter((x) => x.userName === USER).length;
+      const r = ((await api.call('GET', '/api/identity/roles?MaxResultCount=200')).j?.items || []).filter((x) => x.name === ROLE).length;
+      idCleanup.push({ id: 'QT94', muc: `vai trò ${ROLE} + tài khoản ${USER}`, ketQua: `${kq.join(', ')}; đọc lại: tài khoản còn ${u}, vai trò còn ${r} → ${u || r ? 'CLEANUP_FAILED' : 'SẠCH'}` });
+      await api.close();
+    };
+    const cu = ((await api.call('GET', `/api/identity/users?Filter=${USER}&MaxResultCount=50`)).j?.items || []).some((x) => x.userName === USER) || ((await api.call('GET', '/api/identity/roles?MaxResultCount=200')).j?.items || []).some((x) => x.name === ROLE);
+    if (cu) { await api.close(); return R('Blocked', `Vai trò ${ROLE} hoặc tài khoản ${USER} đã có sẵn trước khi chạy — không tạo trùng, cần QA xem ai tạo.`, '', { cause: 'DATA' }); }
+    let roleId = null; let userId = null;
+    try {
+      const role = await api.call('POST', '/api/identity/roles', { name: ROLE, isDefault: false, isPublic: false });
+      if (role.status !== 200) return R('Blocked', `Không tạo được vai trò ${ROLE}: HTTP ${role.status} ${role.t}`, '', { cause: 'DATA' });
+      roleId = role.j.id;
+      // Thiếu Layouts.Admin thì mọi trang /admin trả «Từ chối truy cập» (lượt 202610061541) — đây là quyền vào khu quản trị, không phải quyền sửa.
+      const QUYEN = ['CitizenVoice.Layouts', 'CitizenVoice.Layouts.Admin', 'CitizenVoice.Workflow', ...(argv.includes('--qt94-kem29') ? ['CitizenVoice.Petitions'] : [])];
+      const perm = await api.call('PUT', `/api/permission-management/permissions?providerName=R&providerKey=${encodeURIComponent(ROLE)}`, { permissions: QUYEN.map((name) => ({ name, isGranted: true })) });
+      const granted = ((await api.call('GET', `/api/permission-management/permissions?providerName=R&providerKey=${encodeURIComponent(ROLE)}`)).j?.groups || []).flatMap((g) => g.permissions).filter((x) => x.isGranted).map((x) => x.name);
+      if (granted.sort().join(',') !== [...QUYEN].sort().join(',')) return R('Blocked', `Gán quyền vai trò ${ROLE} không đúng: PUT HTTP ${perm.status}, quyền đang có ${granted.join(', ') || 'không'}.`, '', { cause: 'DATA' });
+      TMP_PASS[USER] = 'Qa#' + crypto.randomBytes(9).toString('base64url') + '7x';
+      const user = await api.call('POST', '/api/identity/users', { userName: USER, name: 'QA-AUTOTEST', surname: 'wfxem', email: 'qa-autotest-wfxem@example.invalid', isActive: true, lockoutEnabled: false, roleNames: [ROLE], password: TMP_PASS[USER], shouldChangePasswordOnNextLogin: false, extraProperties: { MustChangePassword: false } });
+      if (user.status !== 200) return R('Blocked', `Không tạo được tài khoản ${USER}: HTTP ${user.status} ${user.t}`, '', { cause: 'DATA' });
+      userId = user.j.id;
+      ALIAS[USER] = 'wf_xem (tạm)';
+      const v = await readOnlyView(USER, 'QT94', 'QT_TINH', { clickCancel: true });
+      if (!v.login) return R('Blocked', `Tài khoản tạm ${ALIAS[USER]} không đăng nhập được.`, '', { cause: 'ACCOUNT' });
+      const sp = (await session(USER)).page;
+      const cfg = await sp.evaluate(async () => { const r = await fetch('/api/abp/application-configuration'); const j = await r.json(); return { auth: !!j.currentUser?.isAuthenticated, user: j.currentUser?.userName, roles: j.currentUser?.roles, pol: Object.keys(j.auth?.grantedPolicies || {}).filter((k) => /^CitizenVoice\./.test(k)) }; });
+      const nen = `Vai trò ${ROLE} chỉ có ${granted.join(', ')} («Vào layout quản trị» + «Cấu hình quy trình» quyền 38), không có ManageDefinitions/Publish (39/40). Server cấp cho phiên (application-configuration): đăng nhập=${cfg.auth}, vai trò=${(cfg.roles || []).join(',')}, quyền CitizenVoice=${cfg.pol.join(', ') || 'không'}. URL danh sách sau điều hướng=${v.list.url}, cấu hình=${v.edit.url}. Menu có mục=${v.menu}. Danh sách: ${v.list.denied ? 'bị chặn' : `${v.list.rows} dòng`}.`;
+      // D-18: quyền chỉ xem không cần vào màn cấu hình; kỳ vọng là không thao tác được gì làm đổi trạng thái.
+      if (!v.ui) return P(v.list.denied && v.edit.denied && !v.menu && cfg.pol.includes('CitizenVoice.Workflow'), `D-18 — quyền chỉ xem không vào màn cấu hình, nên không đổi được cờ. ${nen} Màn cấu hình QT_TINH: ${v.edit.denied ? 'bị chặn' : `${v.edit.stepsN} bước`}.`, v.f, { taiKhoan: ALIAS[USER] });
+      const ok = v.ui.cancelDis || !v.ui.cancelChanged || !v.ui.save;
+      return P(ok, `${nen} B1: cờ «Hủy tiếp nhận» disabled=${v.ui.cancelDis}, click đổi được=${v.ui.cancelChanged}. Nút Lưu nháp hiện=${v.ui.saveShown}, bấm được=${v.ui.save}; Xuất bản hiện=${v.ui.publishShown}, bấm được=${v.ui.publish}; ô Tên khoá=${v.ui.nameDis}; «+ Bước» bấm được=${v.ui.addStep}. Request ghi bị chặn ở trình duyệt: ${v.blocked}.`, v.f, { taiKhoan: ALIAS[USER] });
+    } finally {
+      delete TMP_PASS[USER];
+      await don(roleId, userId);
+    }
   };
   C.QT100 = async () => {
     const b = await flagsTable('QT_XA'); const f = await shot(b.p, 'QT100', 'chuyen-qt');
@@ -1043,35 +1222,50 @@ async function runMode(only, { SUA = false } = {}) {
     const bad = rows.filter((r) => r.on && (r.days === '' || r.warn === ''));
     return P(rows.length > 0 && !bad.length, `QT_XA: ${slaTxt(rows)}.`, f);
   };
-  C.QT106 = async () => {
+  // QT_XA không có bước tích SLA: với --sua đặt SLA mẫu 5/2 cho B2 trong bản nháp, khôi phục sau case (D-11, D-16).
+  const slaMau = (id, body) => async () => {
+    if (!SUA) return body();
+    return withDraft(id, 'QT_XA', async (s) => {
+      const r = await editSave(s, id, 'QT_XA', 2, async (p) => {
+        await sla(p);
+        if (!(await p.isChecked('#f-sla'))) await p.check('#f-sla');
+        await p.fill('#f-sla-days', '5'); await p.dispatchEvent('#f-sla-days', 'change');
+        await p.fill('#f-sla-warn', '2'); await p.dispatchEvent('#f-sla-warn', 'change');
+      }, 'dat-sla-mau');
+      if (!okSaved(r.v)) return R('Blocked', `Không đặt được SLA mẫu cho B2 QT_XA. ${saveTxt(r.v)}`, r.f, { cause: 'DATA' });
+      const out = await body();
+      return { ...out, ghiChu: norm(`SLA mẫu trong bản nháp: B2 «${r.stepName}» 5 ngày, cảnh báo 2 (khôi phục sau case). ${out.ghiChu}`), bangChung: [r.f, out.bangChung].filter(Boolean).join(' · ') };
+    });
+  };
+  C.QT106 = slaMau('QT106', async () => {
     const { p, on, f: f0 } = await slaTable('QT106');
     if (!on) return R('Blocked', 'QT_XA không có bước nào đang tích Áp dụng SLA.', f0, { cause: 'DATA' });
     await p.uncheck('#f-sla'); await p.waitForTimeout(300);
-    const v = await p.evaluate(() => ({ dis: document.getElementById('f-sla-days').disabled, shown: !!document.getElementById('f-sla-days').offsetParent }));
+    const v = await p.evaluate(() => ({ dis: document.getElementById('f-sla-days').disabled, shown: !!document.getElementById('f-sla-days').offsetParent, d: document.getElementById('f-sla-days').value, w: document.getElementById('f-sla-warn').value }));
     const typed = await p.fill('#f-sla-days', '9', { timeout: 2000 }).then(() => true).catch(() => false);
     const f = await shot(p, 'QT106', 'bo-tich');
-    return PEND('Q-MTTQ-133', `B${on.i}: bỏ tích → ô Số ngày disabled=${v.dis}, còn hiện=${v.shown}, gõ được=${typed}. Không lưu`, f);
-  };
-  C.QT107 = async () => {
+    return P((v.dis || !v.shown) && !typed && v.d !== on.days && v.w !== on.warn, `B${on.i}: trước ${on.days}/${on.warn}. Bỏ tích → ô Số ngày disabled=${v.dis}, còn hiện=${v.shown}, giá trị ${show(v.d)}/${show(v.w)}, gõ được=${typed} (D-12 mục 7). Không lưu`, f);
+  });
+  C.QT107 = slaMau('QT107', async () => {
     const { p, on, f: f0 } = await slaTable('QT107');
     if (!on) return R('Blocked', 'QT_XA không có bước nào đang tích Áp dụng SLA.', f0, { cause: 'DATA' });
     await p.uncheck('#f-sla'); await p.waitForTimeout(200); await p.check('#f-sla'); await p.waitForTimeout(300);
     const v = await p.evaluate(() => ({ d: document.getElementById('f-sla-days').value, w: document.getElementById('f-sla-warn').value }));
     const f = await shot(p, 'QT107', 'tich-lai');
-    return PEND('Q-MTTQ-133', `B${on.i}: trước ${on.days}/${on.warn} → bỏ tích rồi tích lại ${v.d}/${v.w} (giữ giá trị cũ=${v.d === on.days && v.w === on.warn}). Không lưu`, f);
-  };
-  C.QT109 = async () => {
+    return P(v.d !== on.days && v.w !== on.warn, `B${on.i}: trước ${on.days}/${on.warn} → bỏ tích rồi tích lại ${show(v.d)}/${show(v.w)} (D-12 mục 7: giá trị cũ bị xoá). Không lưu`, f);
+  });
+  C.QT109 = slaMau('QT109', async () => {
     const { rows, f } = await slaTable('QT109');
     const on = rows.filter((r) => r.on);
     if (!on.length) return R('Blocked', 'Không có bước tích SLA.', f, { cause: 'DATA' });
     return P(on.every((r) => /^\d+$/.test(r.days)), `Số ngày SLA: ${on.map((r) => `B${r.i}=${r.days}`).join(', ')}.`, f);
-  };
-  C.QT122 = async () => {
+  });
+  C.QT122 = slaMau('QT122', async () => {
     const { rows, f } = await slaTable('QT122');
     const on = rows.filter((r) => r.on);
     if (!on.length) return R('Blocked', 'Không có bước tích SLA.', f, { cause: 'DATA' });
     return P(on.every((r) => /^\d+$/.test(r.warn)), `Cảnh báo trước: ${on.map((r) => `B${r.i}=${r.warn}`).join(', ')}.`, f);
-  };
+  });
   C.QT137 = async () => {
     const s = await session('admin'); const p = s.page;
     await openEdit(p, 'QT_XA'); await pickStep(p, 4);
@@ -1096,6 +1290,54 @@ async function runMode(only, { SUA = false } = {}) {
     const noDraft = (l.j?.items || []).filter((x) => !x.draftVersion);
     return R('Blocked', `Tiên quyết: cần quy trình không có bản nháp. API danh sách: ${(l.j?.items || []).map((x) => `${x.code} nháp v${x.draftVersion}.${x.draftRevision}`).join(', ')} → ${noDraft.length ? 'có' : 'không có'} quy trình không nháp.`, '', { cause: 'DATA' });
   };
+  // Nhóm xuất bản (D-16 mục 3) — chỉ chạy khi có --xb.
+  const XB_CASES = new Set(['QT140', 'QT142', 'QT143', 'QT144']);
+  async function editPublish(s, id, tenMoi, mode) {
+    const p = s.page; s.curId = id;
+    const l0 = await listLabel(p, 'QT_XA');
+    await openEdit(p, 'QT_XA');
+    const ten0 = await nameAt(p, 4);
+    await setName(p, 4, tenMoi);
+    const v = await saveDraft(p);
+    const x = await publishUI(p, s, mode);
+    const f1 = await shot(p, id, 'sau-xuat-ban');
+    const l1 = await listLabel(p, 'QT_XA');
+    const f2 = await shot(p, id, 'danh-sach');
+    return { p, l0, l1, ten0, v, x, f: [x.fModal, f1, f2].filter(Boolean).join(' · ') };
+  }
+  const verNum = (t) => { const m = /v(\d+)(?:\.(\d+))?/.exec(t || ''); return m ? Number(m[1]) * 1000 + Number(m[2] || 0) : null; };
+  C.QT140 = () => withPublish('QT140', 'QT_XA', async (s, snap, h0) => {
+    const r = await editPublish(s, 'QT140', 'QA-AUTOTEST xuất bản', 'click');
+    if (!r.v.ok) return R('Blocked', `Lưu nháp trước khi xuất bản không thành công: ${saveTxt(r.v)}`, r.f, { cause: 'TOOL' });
+    const h1 = await history(r.p, 'QT_XA');
+    await openEdit(r.p, 'QT_XA');
+    const meta = await r.p.evaluate(() => ({ pub: document.getElementById('meta-published')?.innerText.trim(), draft: document.getElementById('meta-draft')?.innerText.trim() }));
+    const tenB4 = await nameAt(r.p, 4);
+    const f3 = await shot(r.p, 'QT140', 'man-sua-sau-xb');
+    ctxShared.qt144 = { published: h1.length > h0.length, l1: r.l1, meta, tenB4, h1: h1.slice(0, 2), f: f3 };
+    const ok = r.x.sent === 1 && r.x.res[0] === 200 && /[À-ỹ]/.test(r.x.msg) && verNum(r.l1?.pub) > verNum(r.l0?.pub) && h1.length === h0.length + 1;
+    return P(ok, `B4 «${r.ten0}» → «QA-AUTOTEST xuất bản». ${saveTxt(r.v)}. ${pubTxt(r.x)}. Danh sách: XB ${r.l0?.pub} → ${r.l1?.pub}, nháp ${r.l0?.draft} → ${r.l1?.draft}. Lịch sử: ${h0.length} → ${h1.length} phiên bản (mới nhất ${h1[0]?.label} lúc ${h1[0]?.at}). Hoàn nguyên: xem mục Dọn dẹp.`, `${r.f} · ${f3}`);
+  });
+  C.QT144 = async () => {
+    const q = ctxShared.qt144;
+    if (!q?.published) return R('Blocked', 'Tiên quyết: chạy ngay sau QT140 trong cùng lượt — QT140 chưa chạy hoặc không xuất bản được.', '', { cause: 'DATA' });
+    return PEND('Q-MTTQ-123', `Ngay sau xuất bản QT140 (trước hoàn nguyên): danh sách nháp «${q.l1?.draft}», XB «${q.l1?.pub}»; màn sửa «Đã XB ${q.meta.pub} · Nháp ${q.meta.draft}»; màn sửa đang hiện tên B4 «${q.tenB4}» (= nội dung vừa xuất bản). Lịch sử 2 dòng đầu: ${q.h1.map((x) => `${x.label} ${x.status}`).join(', ')}`, q.f);
+  };
+  C.QT142 = () => withPublish('QT142', 'QT_XA', async (s, snap, h0) => {
+    const r = await editPublish(s, 'QT142', 'QA-AUTOTEST hủy xuất bản', 'cancel');
+    if (!r.v.ok) return R('Blocked', `Lưu nháp trước khi xuất bản không thành công: ${saveTxt(r.v)}`, r.f, { cause: 'TOOL' });
+    const h1 = await history(r.p, 'QT_XA');
+    const nhacTen = /QT_XA|cấp xã/i.test(`${r.x.modal.title} ${r.x.modal.warn}`);
+    const ok = r.x.modal.shown && nhacTen && r.x.closed && r.x.sent === 0 && h1.length === h0.length && r.l1?.pub === r.l0?.pub;
+    return P(ok, `${pubTxt(r.x)}. Hộp nhắc tên quy trình=${nhacTen}. Danh sách: XB ${r.l0?.pub} → ${r.l1?.pub}. Lịch sử: ${h0.length} → ${h1.length} phiên bản.`, r.f);
+  });
+  C.QT143 = () => withPublish('QT143', 'QT_XA', async (s, snap, h0) => {
+    const r = await editPublish(s, 'QT143', 'QA-AUTOTEST double xuất bản', 'dblclick');
+    if (!r.v.ok) return R('Blocked', `Lưu nháp trước khi xuất bản không thành công: ${saveTxt(r.v)}`, r.f, { cause: 'TOOL' });
+    const h1 = await history(r.p, 'QT_XA');
+    const ok = h1.length === h0.length + 1 && !r.x.s5 && !r.x.loiNoiBo && r.x.res.includes(200);
+    return P(ok, `Double-click «Xuất bản QT» trong hộp xác nhận. ${pubTxt(r.x)}. Lịch sử: ${h0.length} → ${h1.length} phiên bản (V+1 nếu tăng đúng 1). Danh sách: XB ${r.l0?.pub} → ${r.l1?.pub}.`, r.f);
+  });
   C.QT146 = async () => {
     const s = await session('admin'); const p = s.page;
     await openList(p);
@@ -1599,13 +1841,26 @@ async function runMode(only, { SUA = false } = {}) {
   C.QT91 = () => flagSave('QT91', 'QT_TINH', 2, 'f-action-cancel', true);
   C.QT95 = () => flagRoundTrip('QT95', 'QT_XA', 4, 'f-action-public');
   C.QT96 = () => flagRoundTrip('QT96', 'QT_XA', 1, 'f-action-classify');
-  C.QT97 = async () => {
-    const s = await session('admin', { edit: true });
-    await s.page.goto(BASE + '/admin/WorkflowConfig', { waitUntil: 'domcontentloaded' });
-    const d = await draftGet(s.page, 'QT_XA');
-    const on = [...new Set(d.stepActions.filter((a) => a.actionCode === 'WRITE_PETITION_RESULT' && a.isActive).map((a) => a.stepCode))];
-    return R('Blocked', `Case chuyển cờ «Xử lý kết quả hồ sơ» B4 → B3 cần Lưu nháp; runner chưa có luồng sửa cho case này (Q-MTTQ-121). Bản nháp hiện có ${on.length} bước bật: ${on.join(', ')}. Không thao tác`, '', { cause: 'SCOPE' });
-  };
+  C.QT97 = () => withDraft('QT97', 'QT_XA', async (s, snap) => {
+    const p = s.page;
+    const resultOn = (d) => [...new Set(d.stepActions.filter((a) => a.actionCode === 'WRITE_PETITION_RESULT' && a.isActive).map((a) => a.stepCode))];
+    const on0 = resultOn(snap);
+    await openEdit(p, 'QT_XA');
+    const codes = await p.$$eval('.cfg-step-row', (els) => els.map((e) => e.getAttribute('data-step-code')));
+    const from = on0.includes('B4') ? 'B4' : on0[0];
+    const to = codes.find((c) => c === 'B3' && !on0.includes(c)) || codes.find((c) => !on0.includes(c) && c !== codes[0]);
+    if (!from || !to) return R('Blocked', `Không chọn được bước nguồn/đích. Đang bật: ${on0.join(', ')}. Bước: ${codes.join(', ')}`, '', { cause: 'DATA' });
+    await pickStep(p, codes.indexOf(from) + 1); const t1 = await setFlag(p, 'f-action-result', false);
+    await pickStep(p, codes.indexOf(to) + 1); const t2 = await setFlag(p, 'f-action-result', true);
+    const v = await saveDraft(p);
+    const f1 = await shot(p, 'QT97', 'luu');
+    await reopen(p, 'QT_XA', codes.indexOf(to) + 1); const fTo = await form(p);
+    await pickStep(p, codes.indexOf(from) + 1); const fFrom = await form(p);
+    const f2 = await shot(p, 'QT97', 'mo-lai');
+    const on1 = resultOn(await draftGet(p, 'QT_XA'));
+    const ok = okSaved(v) && on1.includes(to) && !on1.includes(from) && fTo.flags['f-action-result']?.on && !fFrom.flags['f-action-result']?.on;
+    return P(ok, `Đang bật: ${on0.join(', ')}. ${from}: ${t1.was}→${t1.now}; ${to}: ${t2.was}→${t2.now}. ${saveTxt(v)}. Mở lại: ${to} bật=${fTo.flags['f-action-result']?.on}, ${from} bật=${fFrom.flags['f-action-result']?.on}. Server sau lưu: ${on1.join(', ')}`, `${f1} · ${f2}`);
+  });
   C.QT98 = () => withDraft('QT98', 'QT_XA', async (s, snap) => {
     const on0 = new Set(snap.stepActions.filter((a) => a.actionCode === 'WRITE_PETITION_RESULT' && a.isActive).map((a) => a.stepCode));
     const idx = snap.steps.findIndex((x) => !on0.has(x.code) && x.code !== snap.steps[0].code);
@@ -1854,12 +2109,137 @@ async function runMode(only, { SUA = false } = {}) {
     return P(!v.s5 && !v.stack && (toLogin || vnMsg(v.msg)) && notSaved, `Tab B đăng xuất, ${selfRedirect ? 'tab A tự chuyển về trang đăng nhập trước khi bấm được Lưu nháp (thay đổi chưa lưu bị bỏ)' : `tab A bấm Lưu nháp: ${saveTxt(v)}`}, URL sau đó ${url}. Đăng nhập lại: tên bước 4 trên server ${show(stepOf(d, c4)?.name)} (không lưu=${notSaved}). Tên gốc «${stepOf(snap, c4)?.name}».`, f);
   });
 
+  // ===== Lane security (chỉ chạy với --sec, D-16) =====
+  const XSS_TITLE = 'XSS';
+  async function pageXss(p, sel) {
+    return p.evaluate(({ sel, t }) => ({ title: document.title, hit: document.title === t, el: document.querySelectorAll(sel).length }), { sel, t: XSS_TITLE });
+  }
+  C.QT28 = () => withDraft('QT28', 'QT_TINH', async (s) => {
+    const PL = 'QA-AUTOTEST <img src=x onerror="document.title=\'XSS\'">';
+    const e0 = s.consoleErr.length;
+    const r = await editSave(s, 'QT28', 'QT_TINH', 4, async (p) => { await p.fill('#f-name', PL); await p.dispatchEvent('#f-name', 'change'); });
+    const p = s.page;
+    await reopen(p, 'QT_TINH', 4); await p.waitForTimeout(1000);
+    const x = await pageXss(p, 'img[src="x"]');
+    const shown = await p.evaluate(() => ({ rail: [...document.querySelectorAll('.cfg-step-name')].map((e) => e.innerText).find((t) => t.includes('QA-AUTOTEST')) || '', name: document.getElementById('f-name').value }));
+    const errs = s.consoleErr.slice(e0).filter((m) => /\/x(\b|\?)|ERR_|404/.test(m));
+    const f = await shot(p, 'QT28', 'mo-lai');
+    const saved = r.st?.name === PL;
+    const ok = !r.v.s5 && !r.v.stack && !x.hit && x.el === 0 && !errs.length && (!saved || (shown.rail.includes('<img') && shown.name === PL));
+    return P(ok, `${saveTxt(r.v)}. Server lưu tên ${show(r.st?.name)}. Mở lại: tiêu đề tab «${x.title}», phần tử img[src=x] ${x.el}, tên trên danh sách bước «${shown.rail}», ô Tên «${shown.name}». Lỗi console liên quan: ${errs.join(' | ') || 'không'}.`, `${r.f} · ${f}`);
+  });
+  C.QT29 = () => withDraft('QT29', 'QT_TINH', async (s, snap) => {
+    let attrs;
+    const r = await editSave(s, 'QT29', 'QT_TINH', 4, async (p) => {
+      attrs = await p.$eval('#f-name', (e) => { const a = { required: e.required, maxlength: e.getAttribute('maxlength') }; e.removeAttribute('required'); e.removeAttribute('maxlength'); return a; });
+      await p.fill('#f-name', ''); await p.dispatchEvent('#f-name', 'change');
+    });
+    const goc = stepOf(snap, r.stepCode)?.name;
+    const giu = r.st?.name === goc;
+    if (!attrs.required) return R('Not test', `Ô Tên bước vốn không có required (như QT16) — theo kết quả mong đợi của case thì ghi Not test. Quan sát thêm: gỡ maxlength=${show(attrs.maxlength)}, xoá hết tên, Lưu nháp: ${saveTxt(r.v)}. Server: tên ${show(r.st?.name)} (giữ nguyên=${giu}). Lỗi 5xx đã ghi ở QT16 / Q-MTTQ-124.`, r.f);
+    return P(!r.v.s5 && !r.v.stack && giu, `Ô Tên trước khi gỡ: required=${attrs.required}, maxlength=${show(attrs.maxlength)}. Gỡ cả hai, xoá hết tên, Lưu nháp: ${saveTxt(r.v)}. Server: tên ${show(r.st?.name)} (gốc «${goc}», giữ nguyên=${giu}).`, r.f);
+  });
+  C.QT78 = () => withDraft('QT78', 'QT_XA', async (s) => {
+    const PL = 'QA-AUTOTEST <svg onload="document.title=\'XSS\'">';
+    const p = s.page; const e0 = s.consoleErr.length;
+    await openEdit(p, 'QT_XA'); await pickStep(p, 1);
+    const add = await addTransition(p, PL, 1);
+    const v = await saveDraft(p);
+    await reopen(p, 'QT_XA', 1); await p.waitForTimeout(1000);
+    const x = await pageXss(p, '#transition-list svg[onload]');
+    const nhan = (await trRows(p)).rows.find((t) => t.includes('QA-AUTOTEST')) || '';
+    const errs = s.consoleErr.slice(e0).filter((m) => /onload|XSS/.test(m));
+    const f = await shot(p, 'QT78', 'mo-lai');
+    const d = await draftGet(p, 'QT_XA'); const tr = d.transitions.find((t) => (t.displayName || '').startsWith('QA-AUTOTEST'));
+    const ok = add.ok && !v.s5 && !x.hit && x.el === 0 && !errs.length && (!tr || nhan.includes('<svg'));
+    return P(ok, `Thêm nút: ${add.ok ? 'được' : add.msg}. ${saveTxt(v)}. Server lưu nhãn ${show(tr?.displayName)}. Mở lại: tiêu đề tab «${x.title}», svg[onload] ${x.el}, nhãn trên danh sách «${nhan}». Lỗi console liên quan: ${errs.join(' | ') || 'không'}.`, f);
+  });
+  C.QT82 = () => withDraft('QT82', 'QT_XA', async (s) => {
+    const p = s.page;
+    const tinh = await draftGet(p, 'QT_TINH'); const xa = await draftGet(p, 'QT_XA');
+    const xaCodes = new Set(xa.steps.map((x) => x.code));
+    const sai = tinh.steps.map((x) => x.code).find((c) => !xaCodes.has(c));
+    if (!sai) return R('Blocked', 'Mọi mã bước QT_TINH đều trùng mã bước QT_XA — không phân biệt được đích sai.', '', { cause: 'DATA' });
+    await openEdit(p, 'QT_XA'); await pickStep(p, 1);
+    await openAdd(p); await p.fill('#tr-name', 'QA-AUTOTEST sai đích');
+    await p.$eval('#tr-to', (e, v) => { const o = e.options[e.options.length - 1]; o.value = v; e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, sai);
+    await p.click('#btn-transition-confirm'); await p.waitForTimeout(500);
+    const popupCon = await p.locator('#modal-add-transition.show').count() > 0; const thongBao = await popupText(p);
+    await closeModal(p);
+    const v = await saveDraft(p);
+    const f = await shot(p, 'QT82', 'luu');
+    const d = await draftGet(p, 'QT_XA');
+    const tro = d.transitions.filter((t) => t.toStepCode === sai);
+    return P(!v.s5 && !v.stack && !tro.length, `Mã bước QT_TINH không có ở QT_XA: ${sai}. Sửa value option đích thành ${sai}: popup còn mở=${popupCon}, thông báo «${thongBao || 'không'}». ${saveTxt(v)}. Server: số nút trỏ tới ${sai} = ${tro.length}.`, f);
+  });
+  C.QT120 = () => withDraft('QT120', 'QT_XA', async (s) => {
+    let ui;
+    const r = await editSave(s, 'QT120', 'QT_XA', 2, async (p) => {
+      await sla(p); if (!(await p.isChecked('#f-sla'))) await p.check('#f-sla');
+      ui = await p.$eval('#f-sla-days', (e) => { const a = { min: e.getAttribute('min'), type: e.type, pattern: e.getAttribute('pattern') }; e.removeAttribute('min'); e.removeAttribute('pattern'); e.type = 'text'; return a; });
+      await p.fill('#f-sla-days', '-1'); await p.dispatchEvent('#f-sla-days', 'change');
+    });
+    const p = s.page;
+    const cur = await draftGet(p, 'QT_XA');
+    const body = { ...Object.fromEntries(DRAFT_KEYS.map((k) => [k, cur[k]])), concurrencyStamp: cur.concurrencyStamp, version: cur.version };
+    body.steps = cur.steps.map((x) => (x.code === r.stepCode ? { ...x, allowsSla: true, slaDaysLimit: -1, slaWarningBeforeDays: 0 } : x));
+    const api = await draftPut(p, body);
+    const sau = stepOf(await draftGet(p, 'QT_XA'), r.stepCode);
+    const ok = !r.v.s5 && api.status < 500 && r.st?.slaDaysLimit !== -1 && sau?.slaDaysLimit !== -1;
+    return P(ok, `Ô Số ngày trước khi gỡ: min=${show(ui.min)}, type=${ui.type}, pattern=${show(ui.pattern)}. Qua giao diện nhập −1: ${saveTxt(r.v)}, server lưu ${show(r.st?.slaDaysLimit)}. Gửi thẳng API slaDaysLimit=−1: HTTP ${api.status}${api.j?.error?.message ? ` «${norm(api.j.error.message).slice(0, 120)}»` : ''}, server lưu ${show(sau?.slaDaysLimit)} (D-12 mục 3: tối thiểu 1).`, r.f);
+  });
+  C.QT167 = () => withDraft('QT167', 'QT_XA', async (s) => {
+    const r = await editSave(s, 'QT167', 'QT_XA', 4, async (p) => { await p.fill('#f-name', 'QA-AUTOTEST quyền'); await p.dispatchEvent('#f-name', 'change'); });
+    if (!okSaved(r.v)) return R('Blocked', `Admin không lưu được tên mẫu. ${saveTxt(r.v)}`, r.f, { cause: 'DATA' });
+    const vs = await session('QA-AT-viewer-tinh', { edit: true });
+    if (!vs.loggedIn) return R('Blocked', 'Không đăng nhập được QA-AT-viewer-tinh.', r.f, { cause: 'ACCOUNT' });
+    await vs.page.goto(BASE + '/admin', { waitUntil: 'domcontentloaded' });
+    const cur = await draftGet(s.page, 'QT_XA');
+    const body = { ...Object.fromEntries(DRAFT_KEYS.map((k) => [k, cur[k]])), concurrencyStamp: cur.concurrencyStamp, version: cur.version };
+    body.steps = cur.steps.map((x) => (x.code === r.stepCode ? { ...x, name: 'QA-AUTOTEST trái quyền' } : x));
+    const put = await draftPut(vs.page, body);
+    if (put.status === 200 && put.j?.concurrencyStamp) s.ownStamps.add(put.j.concurrencyStamp);
+    const ten = stepOf(await draftGet(s.page, 'QT_XA'), r.stepCode)?.name;
+    if (put.status === 400 && /token|antiforgery/i.test(JSON.stringify(put.j || ''))) return R('Blocked', `Phản hồi 400 lỗi token — chưa đo được quyền (R-18). Tên server ${show(ten)}.`, r.f, { cause: 'TOOL' });
+    return P([401, 403].includes(put.status) && ten === 'QA-AUTOTEST quyền', `Admin đổi tên B4 «QA-AUTOTEST quyền» (${saveTxt(r.v)}). viewer_tinh gửi cùng yêu cầu Lưu nháp với tên «QA-AUTOTEST trái quyền»: HTTP ${put.status}${put.j?.error?.message ? ` «${norm(put.j.error.message).slice(0, 120)}»` : ''}. Tên B4 trên server sau đó: ${show(ten)}.`, r.f, { taiKhoan: `${ALIAS.admin} + ${ALIAS['QA-AT-viewer-tinh']}` });
+  });
+  C.QT168 = () => withDraft('QT168', 'QT_XA', async (s) => {
+    const r = await editSave(s, 'QT168', 'QT_XA', 4, async (p) => { await p.fill('#f-name', 'QA-AUTOTEST csrf mẫu'); await p.dispatchEvent('#f-name', 'change'); });
+    if (!okSaved(r.v)) return R('Blocked', `Không lưu được tên mẫu. ${saveTxt(r.v)}`, r.f, { cause: 'DATA' });
+    const p = s.page;
+    const cur = await draftGet(p, 'QT_XA');
+    const body = { ...Object.fromEntries(DRAFT_KEYS.map((k) => [k, cur[k]])), concurrencyStamp: cur.concurrencyStamp, version: cur.version };
+    body.steps = cur.steps.map((x) => (x.code === r.stepCode ? { ...x, name: 'QA-AUTOTEST csrf' } : x));
+    const cookies = (await p.context().cookies(BASE)).map((c) => c.name);
+    const rr = await p.context().request.put(`${API}/draft`, { headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, data: JSON.stringify(body), failOnStatusCode: false });
+    const full = await rr.text();
+    const res = { status: rr.status(), text: full.slice(0, 300) };
+    if (res.status === 200) { try { s.ownStamps?.add?.(JSON.parse(full).concurrencyStamp); } catch {} }
+    res.text = `cookie gửi kèm: ${cookies.join(',')}; header token: không gửi; ${res.text}`;
+    const ten = stepOf(await draftGet(p, 'QT_XA'), r.stepCode)?.name;
+    return P([400, 403].includes(res.status) && ten === 'QA-AUTOTEST csrf mẫu', `Tên mẫu «QA-AUTOTEST csrf mẫu» (${saveTxt(r.v)}). Gửi Lưu nháp giữ cookie, bỏ header RequestVerificationToken, tên «QA-AUTOTEST csrf»: HTTP ${res.status} «${norm(res.text).slice(0, 140)}». Tên B4 trên server: ${show(ten)}.`, r.f);
+  });
+  C.QT170 = async () => {
+    const s = await session('admin'); const p = s.page; const out = []; const shots = [];
+    for (const [k, u] of [['or', "/admin/WorkflowConfig/Edit/QT_TINH'%20or%20'1'='1"], ['nhay', "/admin/WorkflowConfig/Edit/QT_TINH'"]]) {
+      const res = await p.goto(BASE + u, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3500);
+      const body = await p.locator('body').innerText();
+      const pop = await popupText(p);
+      const steps = await p.locator('.cfg-step').count();
+      const sql = /SqlException|syntax error|SELECT\s|FROM\s+\w+|ORA-\d|Npgsql|PostgreSQL|MySQL|SQL Server/i.test(body + pop);
+      shots.push(await shot(p, 'QT170', k));
+      out.push({ u, status: res?.status(), steps, sql, stack: hasStack(body), msg: norm(pop || body).slice(0, 120) });
+    }
+    const ok = out.every((o) => o.steps === 0 && !o.sql && !o.stack && (o.status ?? 0) < 500);
+    return P(ok, out.map((o) => `${o.u}: HTTP ${o.status}, số bước hiện ${o.steps}, lộ SQL=${o.sql}, stack=${o.stack}, thông báo «${o.msg}»`).join(' · '), shots.join(' · '));
+  };
+
   // ---- phân loại toàn bộ 170 case ----
   const plan = ds.map((t) => {
     const pre = t.prerequisites;
-    if (/Lane security/.test(pre + t.steps + t.expectedResult)) return { t, pre: R('Not test', 'Case lane security — chưa được gọi tên lane security trong lượt chạy (AGENTS.md).', '', { gate: 'SEC' }) };
+    if (!SEC && /Lane security/.test(pre + t.steps + t.expectedResult)) return { t, pre: R('Not test', 'Case lane security — chưa được gọi tên lane security trong lượt chạy (AGENTS.md).', '', { gate: 'SEC' }) };
     if (!SUA && /Q-MTTQ-121/.test(pre)) return { t, pre: R('Blocked', 'Chặn bởi Q-MTTQ-121 (chưa có đáp án «được sửa bản nháp trên UAT»). QA chọn phạm vi chỉ xem 05/10 — không thao tác.', '', { cause: 'SPEC', gate: 'Q-121' }) };
-    if (/Q-MTTQ-122/.test(pre)) return { t, pre: R('Blocked', 'Chặn bởi Q-MTTQ-122 (chưa có đáp án «được xuất bản trên UAT»). Không thao tác xuất bản.', '', { cause: 'SPEC', gate: 'Q-122' }) };
+    if (/Q-MTTQ-122/.test(pre) && !(XB && XB_CASES.has(t.id))) return { t, pre: R('Blocked', 'Chặn bởi Q-MTTQ-122 (chưa có đáp án «được xuất bản trên UAT»). Không thao tác xuất bản.', '', { cause: 'SPEC', gate: 'Q-122' }) };
     return { t, pend: /\[PENDING/.test(t.expectedResult) };
   });
   const order = [...plan.filter((x) => !x.pre && !x.pend), ...plan.filter((x) => !x.pre && x.pend)];
@@ -1913,7 +2293,9 @@ async function runMode(only, { SUA = false } = {}) {
   const touched = new Set(ourPuts.map((x) => x.code || '?'));
   const listOf = (snap, c) => snap.list.find((l) => l.startsWith(`${c}|`)) || null;
   const codesAll = [...new Set([...Object.keys(before.drafts), ...Object.keys(after.drafts)])];
-  const diffCodes = codesAll.filter((c) => JSON.stringify(before.drafts[c]) !== JSON.stringify(after.drafts[c]) || (!SUA && listOf(before, c) !== listOf(after, c)));
+  // Quy trình đã xuất bản thử: số phiên bản tăng là tất yếu, nội dung đã kiểm ở withPublish → chỉ so nội dung nháp.
+  const xbCodes = new Set(xb.cases.map((c) => c.code));
+  const diffCodes = codesAll.filter((c) => JSON.stringify(before.drafts[c]) !== JSON.stringify(after.drafts[c]) || (!SUA && !xbCodes.has(c) && listOf(before, c) !== listOf(after, c)));
   const isOurs = (c) => TESTED_CODES.includes(c) || touched.has(c) || touched.has('?');
   const foreignChanged = diffCodes.filter((c) => !isOurs(c)).map((c) => `${c}: ${listOf(before, c)} → ${listOf(after, c)}`);
   const unchanged = diffCodes.every((c) => !isOurs(c));
@@ -1974,13 +2356,13 @@ ${run.filter((r) => r.status === 'Passed').map((r) => `- **${r.id}** ${r.ten} �
 - Lane security (Not test): ${all.filter((r) => r.gate === 'SEC').map((r) => r.id).join(', ')}
 
 ## Dọn dẹp
-- Dữ liệu tạo trong lượt: ${SUA ? `sửa bản nháp trong ${sua.cases.length} case, mỗi case chụp bản nháp trước, khôi phục bằng PUT rồi đọc lại so nội dung${sua.failed ? ` — **CLEANUP_FAILED: ${sua.failed}**` : ''}` : '**không** (mọi thêm/sửa chỉ nằm trong bộ nhớ trang, không lưu; request ghi bị chặn)'}.
+${xb.cases.length ? `- **Xuất bản (D-16 mục 3):** ${xb.cases.length} case. Mỗi case: tiền kiểm bản nháp trùng bản XB (compare-with-published = 0), chụp nháp + lịch sử, chạy, trả nháp về ảnh chụp, xuất bản lại, đọc lại (compare = 0 và nội dung nháp trùng ảnh chụp)${xb.failed ? ` — **CLEANUP_FAILED: ${xb.failed}**` : ''}.\n\n| Case | Quy trình | XB trước | XB thử | Xuất bản lại | XB sau | Phiên bản mới trong lịch sử | Kết quả |\n|---|---|---|---|---|---|---|---|\n${xb.cases.map((c) => `| ${c.id} | ${c.code} | v${c.pubBefore} | ${c.testPublished ?? '?'} | ${c.republished ? `có (bump ${c.bump})` : 'không cần'} | v${c.pubAfter ?? '?'} | ${c.versions.join('; ') || '—'} | ${c.ok ? 'ĐÃ VỀ NỘI DUNG CŨ' : `CLEANUP_FAILED: ${c.err}`} |`).join('\n')}\n\n` : ''}- Dữ liệu tạo trong lượt: ${SUA ? `sửa bản nháp trong ${sua.cases.length} case, mỗi case chụp bản nháp trước, khôi phục bằng PUT rồi đọc lại so nội dung${sua.failed ? ` — **CLEANUP_FAILED: ${sua.failed}**` : ''}` : XB ? 'chỉ phần xuất bản thử ở dòng trên; ngoài ra không lưu gì' : '**không** (mọi thêm/sửa chỉ nằm trong bộ nhớ trang, không lưu; request ghi bị chặn)'}.
 ${SUA ? `\n| Case | Quy trình | Số lần lưu | Số nháp | Khôi phục | Kết quả |\n|---|---|---|---|---|---|\n${suaRows || '| — | | | | | |'}\n\n` : ''}- Nội dung bản nháp trước/sau batch (API GET, bỏ version/revision/stamp): ${unchanged ? 'GIỐNG HỆT' : '**KHÁC — CLEANUP_FAILED, báo QA ngay**'}
   - Trước: ${before.list.join(' · ')} · hash ${Object.entries(before.drafts).map(([k, v]) => `${k}=${v.hash}`).join(', ')}
   - Sau: ${after.list.join(' · ')} · hash ${Object.entries(after.drafts).map(([k, v]) => `${k}=${v.hash}`).join(', ')}
   - Phạm vi so bắt buộc giống hệt: quy trình đang test (${TESTED_CODES.join(', ')}) và mọi quy trình phiên này đã gửi PUT (${[...touched].join(', ') || 'không có'}; ${ourPuts.length} lần PUT).
 ${foreignChanged.length ? `  - ⚠ **Cảnh báo môi trường:** quy trình ngoài phạm vi bị thay đổi trong lúc chạy, phiên test không gửi request nào tới nó (có người khác đang thao tác trên UAT): ${foreignChanged.join(' · ')}\n` : ''}- Request ghi bị chặn ở trình duyệt (${allBlocked.length}): ${allBlocked.slice(0, 15).join(' · ') || 'không'}
-- Sweeper QA-AUTOTEST: không cần (không tạo bản ghi).
+- Sweeper QA-AUTOTEST: ${idCleanup.length ? idCleanup.map((c) => `${c.id} · ${c.muc}: ${c.ketQua}`).join(' · ') : 'không cần (không tạo bản ghi).'}
 
 ## Bài học UI / TC đề xuất
 | # | Quan sát trên UI | Case/ID đề xuất | Đã ghi vào CASE-LIST? |
@@ -2001,5 +2383,5 @@ ${foreignChanged.length ? `  - ⚠ **Cảnh báo môi trường:** quy trình ng
 const argv = process.argv.slice(2);
 const gi = argv.indexOf('--ghi-sheet');
 const ti = argv.indexOf('--tc');
-const main = gi >= 0 ? ghiSheetMode(argv[gi + 1]) : runMode(ti >= 0 ? argv[ti + 1].split(',').map((s) => s.trim()) : [], { SUA: argv.includes('--sua') });
+const main = gi >= 0 ? ghiSheetMode(argv[gi + 1]) : runMode(ti >= 0 ? argv[ti + 1].split(',').map((s) => s.trim()) : [], { SUA: argv.includes('--sua'), SEC: argv.includes('--sec'), XB: argv.includes('--xb') });
 main.catch((e) => { console.error('LỖI:', e.message); process.exit(1); });

@@ -129,3 +129,29 @@ Evidence: `results/recheck-buglist/2026-09-24-verify-L19-overdue-1790246658476/`
 **Hệ quả cho bộ TC:** kỳ vọng `Q-NEWTAB` của D-08 («Mã hồ sơ là liên kết thật, chuột phải mở thẻ mới») mâu thuẫn với kết luận này, nên `PUB01_289` và `PUB01_290` chấm FAIL do **kỳ vọng sai** (nhãn `Testcase Issue`), không phải lỗi sản phẩm. Chưa sửa TC, chờ QA duyệt (`H-01`).
 
 Bằng chứng: `results/dashboard-cong-khai/2026-10-02-run2-qdqa/BATCH-REPORT.md`.
+
+---
+
+## PUB-01 · Combobox tìm không dấu: gõ «D» không ra mục có «Đ» — không phải bug
+
+**Chốt QA:** 2026-10-06 15:36 — **không phải lỗi** (`PUB01_131`, từng ghi là L-41 trong `BUG-LIST.md`, đã gỡ).
+
+Đo UAT (trang chủ công khai, chưa đăng nhập): ô tìm bỏ được dấu thanh («cong khai» → «Đã công khai kết quả») nhưng không quy «Đ/đ» về «D/d» — «Da cong», «da xu ly», «Duc Long» đều ra 0 mục; gõ «Đã cong», «Đuc Long» thì ra.
+
+**Lý do (QA 15:38):** «tìm kiếm gần đúng thấy là đúng rồi» — QC-CHUNG-13 đạt khi gõ không dấu tìm gần đúng ra được mục có dấu; không bắt buộc quy «Đ» về «D». Đo được: gõ «cong khai» (không dấu) ra «Đã công khai kết quả».
+
+**Hệ quả cho bộ TC:** `PUB01_131` chấm **Passed** theo cách hiểu trên (căn cứ «cong khai» → «Đã công khai kết quả»). Lần sau chấm case «gõ không dấu» không chọn phần chữ «Đ» làm chuỗi gõ. Câu chữ TC chưa sửa, chờ QA duyệt (`H-01`).
+
+Bằng chứng: `results/danh-muc-d16/202610061519/BATCH-REPORT.md` mục «Phân tích FAIL» · `…/evidence/PUB01_131/PUB01_131__go-khong-dau.png`.
+
+---
+
+## Quy trình · Vai trò chỉ có quyền xem cấu hình (38) bị chặn khỏi màn Cấu hình quy trình — không phải bug
+
+**Chốt QA:** 2026-10-06 ~15:50 (`D-18`, case `QT94`).
+
+Đo UAT: vai trò tạm `QA-AUTOTEST-WF-XEM` có `CitizenVoice.Layouts`, `CitizenVoice.Layouts.Admin`, `CitizenVoice.Workflow`; server cấp đủ ba quyền cho phiên (`/api/abp/application-configuration` → `grantedPolicies`) nhưng `/admin/WorkflowConfig` và `/admin/WorkflowConfig/Edit/QT_TINH` đều chuyển sang `AccessDenied`, menu không có mục. Thêm quyền 29 (`CitizenVoice.Petitions`) vẫn vậy.
+
+**Lý do (QA):** «quyền view thì không cần xem màn đó đâu» · «quyền chỉ xem thì không thao tác được gì làm thay đổi trạng thái hồ sơ».
+
+Bằng chứng: `results/quy-trinh/202610061603/BATCH-REPORT.md` (QT94 Passed) · `…/evidence/QT94/` · đối chứng thêm quyền 29: `results/quy-trinh/202610061545/`.

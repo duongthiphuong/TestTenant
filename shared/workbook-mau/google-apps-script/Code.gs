@@ -49,6 +49,7 @@ function doPost(e) {
       ghiTheoKhoa: () => ghiTheoKhoa(ss, body),
       docVung: () => docVung(ss, body),
       thayKhungBang11Cot: () => thayKhungBang11Cot(ss, body),
+      themGiaTriTrangThai: () => themGiaTriTrangThai(ss, body),
     };
     if (!handlers[body.action]) return reply({ ok: false, error: 'Action không có: ' + body.action });
     return reply(handlers[body.action]());
@@ -218,6 +219,26 @@ function ghiTheoKhoa(ss, b) {
     Object.keys(b.tieuDe || {}).forEach((c) => sheet.getRange(meta.headerRow, Number(c)).setValue(b.tieuDe[c]));
   }
   return { ok: true, thu: !!b.thu, khop: khop, khongKhop: khongKhop };
+}
+
+// Nối thêm giá trị vào dropdown cột Kết quả Dev, giữ nguyên các giá trị cũ. Chỉ đụng cột statusCol.
+function themGiaTriTrangThai(ss, b) {
+  need(b, ['chucNang', 'giaTri']);
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  const meta = cotCuaSheet(sheet);
+  const col = meta.statusCol || RESULT_COL;
+  const start = (meta.headerRow || 1) + 1;
+  const range = sheet.getRange(start, col, sheet.getMaxRows() - start + 1, 1);
+  const cu = range.getCell(1, 1).getDataValidation();
+  let ds = STATUS_OK.slice();
+  if (cu && cu.getCriteriaType() === SpreadsheetApp.DataValidationCriteria.VALUE_IN_LIST) ds = cu.getCriteriaValues()[0].slice();
+  const truoc = ds.slice();
+  [].concat(b.giaTri).forEach((v) => { if (ds.indexOf(v) < 0) ds.push(v); });
+  if (!b.thu) {
+    range.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ds, true).setAllowInvalid(false).build());
+  }
+  return { ok: true, thu: !!b.thu, cot: col, tuDong: start, truoc: truoc, sau: ds };
 }
 
 function docVung(ss, b) {

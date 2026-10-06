@@ -1,6 +1,6 @@
 # BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/10/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **06/10/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -254,3 +254,70 @@ Các tổ hợp có Phường Thục Phán cũng lệch theo 2 trong 6 hồ sơ 
 **Mong muốn:** Kết quả lọc Địa bàn chỉ gồm hồ sơ có đúng địa bàn đã chọn.
 
 **Chưa rõ:** hồ sơ mang mã địa bàn Thục Phán nhưng tên không hiển thị (dữ liệu), hay bộ lọc cho hồ sơ chưa có địa bàn lọt vào kết quả. Hai khả năng này chưa được tách. 55 địa bàn còn lại khớp dữ liệu gốc.
+
+---
+
+## L-39 · Cấu hình quy trình: Lưu nháp không kiểm antiforgery token *(chưa log ADO)*
+
+**Nguồn:** run-tc Quy trình lane security (D-16) 2026-10-06 · lượt `results/quy-trinh/202610061448/` và đo lại `202610061452/` · QA xác nhận Application Bug 2026-10-06
+
+**Màn hình:** `/admin/WorkflowConfig/Edit/QT_XA` → Lưu nháp (API `PUT /admin/api/app/process-definition/draft`)
+
+**Các bước thực hiện:**
+1. Đăng nhập `admin` (mk `xem account.md`), mở cấu hình QT_XA, bước B4 đổi tên «QA-AUTOTEST csrf mẫu», Lưu nháp. F12 → Network → Copy as cURL request Lưu nháp.
+2. Sửa cURL: tên «QA-AUTOTEST csrf», xoá header `RequestVerificationToken`, giữ cookie đăng nhập.
+3. Gửi cURL, mở lại cấu hình QT_XA bước B4.
+4. Trả tên B4 về giá trị gốc, Lưu nháp.
+
+**Thực tế:** Phản hồi **HTTP 200**, tên B4 trên server đổi thành «QA-AUTOTEST csrf». Đo bằng hai cách (fetch trong trang, và request đi thẳng từ Playwright không qua JavaScript của trang) — cùng kết quả. Cookie gửi kèm: `.AspNetCore.Identity.Application`, `.AspNetCore.Antiforgery.*`, `XSRF-TOKEN`; không có header token.
+
+**Mong muốn:** Thiếu token antiforgery → server từ chối (400 hoặc 403), không ghi dữ liệu.
+
+**Ghi chú mức độ:** cookie antiforgery đặt `SameSite=Lax`, request JSON từ site khác còn bị CORS preflight — khai thác CSRF thực tế khó. Lỗi là thiếu một lớp bảo vệ mà case yêu cầu.
+
+**Case:** `QT168` · **Chạy lại:** `node projects/MTTQ/testcases/quy-trinh/chay-wfcfg.mjs --sua --sec --tc QT168` (tự khôi phục bản nháp)
+
+**Evidence:** `results/quy-trinh/202610061452/evidence/QT168/QT168__luu.png` · ghi chú đo trong `results/quy-trinh/202610061452/BATCH-REPORT.md` mục FAIL
+
+---
+
+## L-40 · Tổng quan: droplist «Địa bàn» hiện cả xã/phường đã ngưng hoạt động *(chưa log ADO)*
+
+**Nguồn:** run-tc Danh mục (D-16) 2026-10-06 · lượt `results/danh-muc-d16/202610061519/` · QA xác nhận bug 2026-10-06
+
+**Luật:** QC-CHUNG-06 (droplist lấy từ danh mục dùng chung; mục không còn trong danh mục thì không hiện)
+
+**Màn hình:** Danh mục › Xã - Phường (`/admin/Catalog/Wards`) → Tổng quan (`/admin/Home`) droplist **Địa bàn**
+
+**Các bước thực hiện:**
+1. Đăng nhập `admin` (mk `xem account.md`), vào Danh mục › Xã - Phường. Xã «QA-AUTOTEST QATKQ419» đang «Không hoạt động».
+2. Vào Tổng quan, mở droplist **Địa bàn**.
+
+**Thực tế:** Droplist có «QA-AUTOTEST QATKQ419». Droplist 57 mục = toàn bộ 57 mục của danh mục, gồm cả mục không hoạt động. Bốn droplist khác cùng màn (Lĩnh vực, Trạng thái, Cấp giải quyết, Đơn vị xử lý) đều ẩn mục ngưng/đã xoá.
+
+**Mong muốn:** Xã/phường «Không hoạt động» không hiện trong droplist Địa bàn, như các droplist khác.
+
+**Case:** `TQ01_058` · **Chạy lại:** `node projects/MTTQ/testcases/danh-muc/chay-dm-d16.mjs --tc TQ01_058` (chỉ đọc)
+
+**Evidence:** `results/danh-muc-d16/202610061519/evidence/TQ01_058/TQ01_058__dropdown-hien-thi.png` (popup đang mở, mục thứ 5 sau «Phường Tân Giang», chụp 15:40 bằng `admin`) · `…/TQ01_058__danh-muc.png` · `…/TQ01_058__doi-chieu.json`
+
+---
+
+## L-42 · Cấu hình quy trình: double-click «Xuất bản QT» trả lỗi nội bộ (HTTP 500 ở lần lưu nháp ngầm thứ hai) *(chưa log ADO)*
+
+**Nguồn:** run-tc Quy trình nhóm Xuất bản (D-16 mục 3) 2026-10-06 · lượt `results/quy-trinh/202610061615/` (thấy lần đầu ở ảnh lượt `202610061613/`) · QA xác nhận bug 2026-10-06
+
+**Màn hình:** `/admin/WorkflowConfig/Edit/QT_XA` → «Xuất bản QT» → hộp «Xuất bản QT» → nút xác nhận «Xuất bản QT» (`#btn-publish-confirm`)
+
+**Các bước thực hiện:**
+1. Đăng nhập `admin` (mk `xem account.md`), mở cấu hình QT_XA, bước B4 đổi tên «QA-AUTOTEST double xuất bản», Lưu nháp.
+2. Bấm «Xuất bản QT», nhập ghi chú, **double-click** nút «Xuất bản QT» trong hộp. Mở F12 → Network.
+3. Sau case: đưa bản nháp về nội dung cũ và xuất bản lại (đã làm, đọc lại khớp).
+
+**Thực tế:** UI gửi `PUT /admin/api/app/process-definition/draft` **hai lần** (lưu ngầm trước khi xuất bản): lần 1 → 200, lần 2 → **500** «Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!». `POST …/publish` chỉ gửi 1 lần → 200; lịch sử tăng đúng 1 phiên bản. Màn hình hiện cùng lúc toast «Đã xuất bản.» và popup lỗi «Có một lỗi nội bộ…». Tái hiện 2/2 lượt. Bấm một lần (QT140) không có lỗi: `PUT /draft → 200 · POST /publish → 200`.
+
+**Mong muốn:** Không có lỗi 5xx khi double-click: nút xác nhận khoá sau lần bấm đầu, hoặc lần lưu trùng bị bỏ qua / trả lỗi nghiệp vụ (như QT138: «Dữ liệu đã thay đổi. Tải lại trang rồi thử lại.»), không hiện «lỗi nội bộ».
+
+**Case:** `QT143` · **Chạy lại:** `node projects/MTTQ/testcases/quy-trinh/chay-wfcfg.mjs --xb --tc QT143` (xuất bản thật trên UAT, tự xuất bản lại nội dung cũ và đọc lại — chỉ chạy khi QA cho phép theo D-16 mục 3)
+
+**Evidence:** `results/quy-trinh/202610061615/evidence/QT143/QT143__sau-xuat-ban.png` (toast «Đã xuất bản.» + popup lỗi) · `…/QT143__hop-xac-nhan.png` · danh sách request trong `results/quy-trinh/202610061615/BATCH-REPORT.md` mục QT143
