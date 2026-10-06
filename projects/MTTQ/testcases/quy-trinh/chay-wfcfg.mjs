@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execSync, spawnSync } from 'node:child_process';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ds from './tc-data/index.mjs';
 
@@ -92,10 +92,7 @@ async function ghiSheetMode(runDir) {
     await send(data.results[0]);
   } catch (e) {
     if (!/Không có sheet|Không thấy ID/.test(e.message)) throw e;
-    console.log(`Tab «${SHEET}» chưa có case (${e.message}) → chạy day-sheet.mjs`);
-    const r = spawnSync(process.execPath, [path.join(DIR, 'day-sheet.mjs')], { stdio: 'inherit' });
-    if (r.status !== 0) throw new Error('day-sheet.mjs lỗi');
-    await send(data.results[0]);
+    throw new Error(`Tab «${SHEET}» chưa có case (${e.message}). Không tự chạy day-sheet.mjs vì định dạng sheet do QA chỉnh tay — hỏi QA trước.`);
   }
   let n = 1;
   const loi = [];

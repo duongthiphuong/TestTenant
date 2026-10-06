@@ -95,7 +95,7 @@ function ghiKetQua(ss, b) {
   const cotThucTe = damBaoCotThucTe(sheet);
   if (b.trangThai === 'Failed' || b.trangThai === 'Blocked') {
     const thucTe = b.thucTe || [b.bangChung, b.ghiChu].filter(Boolean).join(' | ');
-    if (thucTe) sheet.getRange(row, cotThucTe).setValue(thucTe).setWrap(true);
+    if (thucTe) sheet.getRange(row, cotThucTe).setValue(thucTe);
   } else {
     sheet.getRange(row, cotThucTe).setValue('');
   }
@@ -110,6 +110,7 @@ function ghiKetQua(ss, b) {
 }
 
 // Sheet format Viettel dùng cột 11–12 cho Độ ưu tiên / Kỹ thuật, nên không ghi cứng ACTUAL_COL.
+// Định dạng sheet do QA chỉnh tay: không tự thêm cột, thiếu thì báo lỗi.
 function damBaoCotThucTe(sheet) {
   const headerRow = cotCuaSheet(sheet).headerRow || 1;
   const lastCol = Math.max(sheet.getLastColumn(), 1);
@@ -117,12 +118,7 @@ function damBaoCotThucTe(sheet) {
     .map((h) => String(h || '').trim().toLowerCase());
   const coSan = headers.indexOf('kết quả thực tế');
   if (coSan >= 0) return coSan + 1;
-  const col = headers[ACTUAL_COL - 1] ? lastCol + 1 : ACTUAL_COL;
-  if (sheet.getMaxColumns() < col) sheet.insertColumnsAfter(sheet.getMaxColumns(), col - sheet.getMaxColumns());
-  sheet.getRange(headerRow, col).setValue('Kết quả thực tế')
-    .setFontWeight('bold').setFontColor('#ffffff').setBackground('#1F4E79').setWrap(true);
-  sheet.setColumnWidth(col, 360);
-  return col;
+  throw new Error('Sheet ' + sheet.getName() + ' không có cột «Kết quả thực tế» ở dòng tiêu đề ' + headerRow + ' — không tự thêm cột, hỏi QA');
 }
 
 function cotCuaSheet(sheet) {
@@ -275,7 +271,7 @@ function suaNoiDung(ss, b) {
     if (!row) return;
     Object.keys(cot).forEach((k) => {
       if (r[k] === undefined) return;
-      sheet.getRange(row, cot[k]).setValue(r[k]).setWrap(true);
+      sheet.getRange(row, cot[k]).setValue(r[k]);
     });
     n++;
   });
@@ -294,7 +290,7 @@ function dienThucTe(ss, b) {
   b.rows.forEach((r) => {
     const row = map[String(r.id || '').trim()];
     if (!row) return;
-    sheet.getRange(row, cotThucTe).setValue(r.thucTe || '').setWrap(true);
+    sheet.getRange(row, cotThucTe).setValue(r.thucTe || '');
     n++;
   });
   return { ok: true, daGhi: n };
