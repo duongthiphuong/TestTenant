@@ -3,8 +3,8 @@
 const path = require("path");
 const ExcelJS = require("C:/Users/qctec/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
 
-const WB = path.join(__dirname, "..", "testcase_MTTQ.xlsx");
-const SHEET = "PUB-01 Dashboard công khai";
+const WB = process.env.PUB_XLSX || path.join(__dirname, "..", "testcase_MTTQ.xlsx");
+const SHEET = process.env.PUB_SHEET || "PUB-01 Dashboard công khai";
 const DRY = process.argv.includes("--dry");
 
 // Còn chờ người trả lời — giữ nguyên PENDING.

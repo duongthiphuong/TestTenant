@@ -89,7 +89,7 @@ Blocked 173 · Not Run 115 (`results/man-trong/2026-10-04/BATCH-NEGATIVE.md`).
 
 | Sheet | Lượt gần nhất | Kết quả |
 |---|---|---|
-| Dashboard công khai | 2026-10-02, bộ PUB-01 | 315 case · Passed 156 · Failed 28 · Blocked 131 |
+| Dashboard công khai | 2026-10-06, bộ PUB-01 chạy lại đủ (`results/dashboard-cong-khai/2026-10-06-chay-lai-full/`) | 315 case · Passed 261 · Failed 39 · Blocked 15. Payload an toàn thông tin và ô ngày lịch gốc theo `D-13`. ⚠ còn Q-MTTQ-142 |
 | Gửi kiến nghị, Tra cứu hồ sơ, Tin tức, Hướng dẫn sử dụng | 2026-10-04 | Menu 16/16 Passed. Happy control 36/36 Passed. Gửi khi đã đăng nhập 9/9 Passed (tạo `KN-20261004-39DA0649`, tiền tố `QA-AUTOTEST`). Negative gửi 8/8 Passed |
 | Đăng ký tài khoản | 2026-10-03 | Passed 26 · Failed 7 · Blocked 1 |
 | Đăng nhập | 2026-10-04 | Passed 22 · Failed 1 · Blocked 77. Failed duy nhất là `DN_21`: case chờ không có nút hiện mật khẩu, form đang có `cv-login-password-toggle` |
@@ -281,7 +281,7 @@ BA ký thành luật riêng — dùng câu thông báo trên form, đừng bịa
 | **Có dữ liệu thật của người dùng** | **Có** |
 
 > ⛔ **UAT chứa dữ liệu thật của công dân.**
-> - **Không** chạy lane `security`
+> - **Không** chạy lane `security` — ngoại lệ duy nhất: payload ô tìm/ô mã/URL công khai của PUB-01 (`D-13`)
 > - **Không** chạy case tải nặng
 > - Che dữ liệu cá nhân **trước khi** ghi ra đĩa; dùng alias trong mọi file kết quả (`D-04`)
 > - Hồ sơ thật `KN-20260806-28235FF0` — **chỉ đọc, không mutate**

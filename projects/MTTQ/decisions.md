@@ -239,3 +239,11 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Không chấm, sửa case:** cờ «Kết quả/hoàn thành» không còn ràng buộc «mỗi quy trình một bước» (seed bật 3 bước, chú thích trên màn đã bỏ) → QT98, QT145 là Testcase Issue, gộp vào đợt sửa case theo `Q-MTTQ-120`
 - **Còn mở:** `Q-MTTQ-131` chỉ còn câu «Bước đích có gồm chính bước đang sửa» (QT80); `Q-MTTQ-123` chỉ còn câu «hồ sơ áp phiên bản nào» (QT158 + case cần xuất bản)
 - **Chấm lại:** `results/quy-trinh/202610061030-cham-lai/` — không chạy lại hệ thống, dùng bằng chứng lượt `202610051757` và `202610051849`
+### D-13 · PUB-01: payload an toàn thông tin, ô ngày lịch gốc, kỳ vọng D-08 trong Excel (2026-10-06)
+- **Chốt:** 2026-10-06 11:50 · QA (trả lời trực tiếp sau lượt chạy lại đủ 315 case `2026-10-06-chay-lai-full`)
+- **Kết luận:**
+  1. **Được chạy payload an toàn thông tin của PUB-01 trên UAT** (XSS, `' OR '1'='1`, UNION, nháy đơn, mã hóa percent, thoát thuộc tính). Phạm vi: chỉ gõ vào ô tìm, ô tra cứu mã và tham số URL của trang công khai, không đăng nhập, không lưu dữ liệu. Ngoài phạm vi này, cấm lane `security` ở README §6 vẫn giữ nguyên
+  2. **Ô Từ ngày / Đến ngày dùng lịch gốc của trình duyệt (`input type=date`): case kiểm hành vi lịch cho Passed.** Bằng chứng là DOM `type=date` đo trong lượt. Áp cho `PUB01_192, 193, 197, 198, 199, 200, 209, 210, 214, 215, 216, 217`
+  3. **Không áp lại thẻ kỳ vọng D-08 vào `testcase_MTTQ.xlsx`.** Runner chạy trên bản sao tạm có áp D-08 bằng `ap-quyet-dinh-pending.js` (biến `PUB_XLSX`)
+  4. **Thiếu dữ liệu mẫu thì tự seed `QA-AUTOTEST` rồi test**, dọn sau case theo `D-01`. Không bao gồm sửa Danh mục (`PUB01_083/107/131` cần mục chứa «Nguyễn» trong danh mục — vẫn chờ QA cho phép riêng)
+- **Ảnh hưởng:** lượt `buoc4-bosung` (20 case payload + 3 case link hồ sơ) · 12 case lịch gốc · `run-pub01-*.mjs` nhận đường dẫn qua biến môi trường

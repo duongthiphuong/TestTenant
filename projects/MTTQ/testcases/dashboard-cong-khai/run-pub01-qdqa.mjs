@@ -8,11 +8,11 @@ const fs = require("fs");
 const path = require("path");
 
 const BASE = "https://ubmattran-caobang.ddns.net";
-const XLSX = "C:/Users/qctec/Downloads/QC/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
-const SHEET = "PUB-01 Dashboard công khai";
-const RUN_ID = "2026-10-02-run2-qdqa";
-const ROOT = "C:/Users/qctec/Downloads/QC/projects/MTTQ/results/dashboard-cong-khai";
-const PREV = path.join(ROOT, "2026-10-02-run", "ket-qua.json");
+const XLSX = process.env.PUB_XLSX || "C:/Users/qctec/Downloads/QC/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
+const SHEET = process.env.PUB_SHEET || "PUB-01 Dashboard công khai";
+const RUN_ID = process.env.PUB_RUN_ID || "2026-10-02-run2-qdqa";
+const ROOT = process.env.PUB_ROOT || "C:/Users/qctec/Downloads/QC/projects/MTTQ/results/dashboard-cong-khai";
+const PREV = process.env.PUB_PREV || path.join(ROOT, "2026-10-02-run", "ket-qua.json");
 const OUT = path.join(ROOT, RUN_ID);
 const EV = path.join(OUT, "evidence");
 const ONLY = (process.argv.find((a) => a.startsWith("--only=")) || "").replace("--only=", "").split(",").filter(Boolean);

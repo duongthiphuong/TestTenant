@@ -569,3 +569,11 @@ vọng cứng.
 - **Ảnh hưởng:** 1 case sheet «Quy trình» (QT164)
 - **Cần ai trả lời:** PO / BA
 - **Liên kết README:** ⚠ còn Q-MTTQ-141 (README §3)
+
+### Q-MTTQ-142 · Dashboard công khai: hồ sơ «chưa gán đơn vị» có tồn tại không
+- **Điền vào:** `README.md` §3 dòng «Dashboard công khai»
+- **Phát sinh:** run-tc PUB-01 chạy lại đủ 315 case, 2026-10-06
+- **Vấn đề:** `PUB01_263` kỳ vọng cột Đơn vị xử lý hiện ký hiệu trống khi hồ sơ chưa gán đơn vị. Đo 06/10: hệ thống tự gán đơn vị ngay khi tiếp nhận (bước B1 — Ban dân chủ), quét API công khai 702/702 hồ sơ đều có đơn vị. Nhánh «chưa gán» có xảy ra trong nghiệp vụ không (vd hồ sơ nhập từ nguồn ngoài, đơn vị bị xóa)? Nếu không thì case bỏ, nếu có thì cách tạo dữ liệu là gì
+- **Ảnh hưởng:** 1 case sheet «Dashboard công khai» (PUB01_263)
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ còn Q-MTTQ-142 (README §3)
