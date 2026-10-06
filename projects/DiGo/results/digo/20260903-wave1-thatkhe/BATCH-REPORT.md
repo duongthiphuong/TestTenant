@@ -6,7 +6,7 @@
 |---|---|
 | URL đã bắn vào | `https://digital-gov.ddns.net` — title "DigitalGov · Thôn bản số", OIDC `DigitalGov_Client` |
 | **Tenant** | **Thất Khê** (Organization lúc login) — tenant test **sạch**, QA tạo+seed 2026-09-03. KHÔNG chạy trên Hữu Lễ/Chi Lăng (dữ liệu thật `D-03`). |
-| Tài khoản | `admin_A` = admin/`1q2w3E*` · `thon_A` = dangthinhung.pohang (Pò Háng); vai xã seed: nguyenvanhung (Quản trị xã), phamthimai (Cán bộ xã), tranquocviet (Trực xã) |
+| Tài khoản | `admin_A` = admin/`xem account.md` · `thon_A` = dangthinhung.pohang (Pò Háng); vai xã seed: nguyenvanhung (Quản trị xã), phamthimai (Cán bộ xã), tranquocviet (Trực xã) |
 | Nguồn | `testcases/wave1-core/testcase_digo-wave1_20260822.xlsx` — 76 TC (34 Web · 27 App · 15 Both) |
 | checklistVersion (sha256) | `abb31a540810151cb9477a77139ba5b30e42bcaffe704a1a3e879bc7e2ac6377` |
 | Thời điểm | 2026-09-03 ~15:45–16:00 (giờ VN) · Run ID `20260903-wave1-thatkhe` · env `prod` |
@@ -28,7 +28,7 @@
 
 | ID | Tóm tắt | Ghi chú |
 |---|---|---|
-| W1_01 | admin/`1q2w3E*` · Org=Thất Khê → vào `/admin` đúng vai | `evidence/W1_01__login_ok_admin_thatkhe.png` |
+| W1_01 | admin/`xem account.md` · Org=Thất Khê → vào `/admin` đúng vai | `evidence/W1_01__login_ok_admin_thatkhe.png` |
 | W1_02 | Mật khẩu sai → alert **"Invalid username or password!"**, không vào hệ | `evidence/W1_02__wrong_password.png` |
 | W1_03 | Tài khoản không tồn tại → **cùng chuỗi y hệt** W1_02 (không lộ tài khoản nào tồn tại) | — |
 | W1_04 | Username thiếu `@` → cùng chuỗi. Field `type=text` "User name or email" — không validation định dạng riêng (đúng thiết kế) | — |

@@ -19,7 +19,7 @@ const { BASE } = requireCjs(path.join(REPO, 'projects/MTTQ/automation/lib/client
 
 const accountMd = fs.readFileSync(path.join(REPO, 'projects/MTTQ/automation/qa/account.md'), 'utf8');
 const ADMIN_PASS = (accountMd.match(/\|\s*`admin`\s*\|\s*`([^`]+)`/) || [])[1];
-const QA_PASS = (accountMd.match(/`QaAtTest@[^`]+`/) || [])[0]?.replace(/`/g, '') || 'QaAtTest@2026';
+const QA_PASS = process.env.MTTQ_QA_PASS || '';
 const COORD = 'QA-AT-so-congthuong';
 const OU_RE = /Sở Công Thương|công thương/i;
 const YESTERDAY = new Date(Date.now() - 864e5).toISOString().slice(0, 10);

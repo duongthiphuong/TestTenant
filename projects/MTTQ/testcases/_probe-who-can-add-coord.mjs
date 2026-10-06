@@ -14,7 +14,7 @@ const { Client, BASE } = requireCjs(path.join(REPO, 'projects/MTTQ/automation/li
 
 const accountMd = fs.readFileSync(path.join(REPO, 'projects/MTTQ/automation/qa/account.md'), 'utf8');
 const ADMIN_PASS = (accountMd.match(/\|\s*`admin`\s*\|\s*`([^`]+)`/) || [])[1];
-const QA_PASS = (accountMd.match(/`QaAtTest@[^`]+`/) || [])[0]?.replace(/`/g, '') || 'QaAtTest@2026';
+const QA_PASS = process.env.MTTQ_QA_PASS || '';
 
 const ds = JSON.parse(
   fs.readFileSync(path.join(REPO, 'projects/MTTQ/automation/phanquyen/results/created-petitions.json'), 'utf8'),

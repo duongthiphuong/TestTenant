@@ -18,7 +18,7 @@ Script: `testcases/_verify-L13-seed-ban.mjs` · báo cáo: `results/recheck-bugl
 **Màn hình:** Chi tiết hồ sơ (quản trị) → công tắc **Công khai hồ sơ**
 
 **Các bước thực hiện:**
-1. Đăng nhập `admin` (mk `1q2w3E*`).
+1. Đăng nhập `admin` (mk `xem account.md`).
 2. Tạo HS mới vào bước Ban (CreateManual cấp xã → Ban tỉnh) — **không** phụ thuộc mã HS cũ.
 3. Tìm công tắc **Công khai hồ sơ** trên trang chi tiết; thử bật/tắt.
 
@@ -35,7 +35,7 @@ Script: `testcases/_verify-L13-seed-ban.mjs` · báo cáo: `results/recheck-bugl
 **Màn hình:** Tổng quan `/admin/Home`
 
 **Các bước thực hiện:**
-1. Đăng nhập `QA-AT-mttq-xa-a` (mk `QaAtTest@2026`) — dùng tài khoản nghiệp vụ, không dùng `admin`.
+1. Đăng nhập `QA-AT-mttq-xa-a` (mk `xem account.md`) — dùng tài khoản nghiệp vụ, không dùng `admin`.
 2. Vào **Tổng quan**.
 3. Đọc số trên thẻ **Quá hạn**.
 4. Đếm số dòng hồ sơ trên bảng ngay bên dưới (cùng màn, không đổi bộ lọc).
@@ -57,7 +57,7 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Màn hình:** Chi tiết hồ sơ (quản trị)
 
 **Các bước thực hiện:**
-1. Đăng nhập `QA-AT-ubnd-xa-a` (mk `QaAtTest@2026`).
+1. Đăng nhập `QA-AT-ubnd-xa-a` (mk `xem account.md`).
 2. Mở hồ sơ `KN-20260917-5A8F678C` (hoặc HS `PUBLIC_DONE`).
 3. Xem **Bước hiện tại** và nhãn trạng thái (đầu trang / badge).
 
@@ -74,9 +74,9 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Lưu ý:** Không áp dụng cho `admin` / super admin (được phép ghi mọi hồ sơ).
 
 **Các bước thực hiện:**
-1. Đăng nhập `admin` (mk `1q2w3E*`) → mở `KN-20260917-5AA5B919`.
+1. Đăng nhập `admin` (mk `xem account.md`) → mở `KN-20260917-5AA5B919`.
 2. Ghi lại dòng **Đơn vị đang giữ** (mẫu: `UBND Xã Đình Phong`).
-3. Đăng xuất. Đăng nhập tài khoản **khác** đơn vị đó, ví dụ `QA-AT-hdnd-xa-a` hoặc `QA-AT-mttq-xa-a` (mk `QaAtTest@2026`).
+3. Đăng xuất. Đăng nhập tài khoản **khác** đơn vị đó, ví dụ `QA-AT-hdnd-xa-a` hoặc `QA-AT-mttq-xa-a` (mk `xem account.md`).
 4. Mở lại đúng `KN-20260917-5AA5B919`.
 5. Chỉ xem nút hành động thật: **Tiếp nhận**, **Chuyển xử lý chính**, **Giao phối hợp**, **Hủy tiếp nhận**, ô **Tiến độ**…  
    Bỏ qua chữ trong khối **lịch sử chuyển hồ sơ** (dòng thời gian cũng có chữ «Hủy» / «chuyển»).
@@ -95,7 +95,7 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 (không cần mở hồ sơ cụ thể)
 
 **Các bước thực hiện:**
-1. Đăng nhập `admin` (mk `1q2w3E*`).
+1. Đăng nhập `admin` (mk `xem account.md`).
 2. Vào **Quản lý danh tính → Vai trò** (`/admin/Identity/Roles`).
 3. Mở vai trò **ADMIN_SUPER** → mục **Quyền**.  
    Hoặc mở thẳng:  
