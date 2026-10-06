@@ -114,7 +114,7 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 | Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy. Còn mở `Q-MTTQ-108…117` |
 | phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03 | Passed 72 · Failed 5 · Blocked 233 |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
-| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Còn mở `Q-MTTQ-120`, `Q-MTTQ-122…141`; `Q-MTTQ-122` (xuất bản) chặn 14 case |
+| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Còn mở `Q-MTTQ-120`, `122`, `123`, `126`, `129`, `131`, `138`, `139`, `141`; `Q-MTTQ-122` (xuất bản) chặn 13 case |
 
 Bộ `WF` cũ viết theo dãy bước cố định B1→B8 **không còn là bộ đang chạy**. Case quy trình hiện tại
 bám nhãn cấu hình trên `/admin/WorkflowConfig`.

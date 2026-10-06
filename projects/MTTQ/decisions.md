@@ -212,3 +212,30 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   3. **Không** nằm trong quyết định này: xuất bản (`Q-MTTQ-122`), «Xóa bản nháp», «Khôi phục QT tỉnh·xã», thêm/xoá mục ở Danh mục Trạng thái (QT48, QT49), tạo nháp cho quy trình chưa có nháp
 - **Đo UAT 2026-10-05** (`results/quy-trinh/202610051747/`): Lưu nháp **không** tăng số nháp (v1.1 giữ nguyên); server trả `stepActions` theo thứ tự ngẫu nhiên nên so nội dung theo tập hợp
 - **Ảnh hưởng:** 90 case sheet «Quy trình» trước đây Blocked vì Q-121 chạy được bằng `chay-wfcfg.mjs --sua`. Case lane security vẫn Not test; case PENDING khác vẫn chỉ ghi quan sát
+
+### D-12 · Cấu hình quy trình: QA chốt kỳ vọng theo chuẩn kiểm thử chung cho các case PENDING (`Q-MTTQ-124, 125, 127, 128, 130, 132, 133, 134, 135, 136, 137, 140`; một phần `Q-MTTQ-123, 131`)
+- **Chốt:** 2026-10-06 · QA (yêu cầu agent tự đánh giá như tester senior, rồi duyệt «tất cả #1–#24»). Khách chưa trả lời các câu này; khách trả lời khác thì sửa theo khách và ghi quyết định mới
+- **Nguyên tắc đã duyệt:** không lặng lẽ đổi giá trị người dùng nhập (trừ ép về biên hợp lệ như tối thiểu 1); không cho lưu cấu hình vô nghĩa; không mất dữ liệu không cảnh báo; yêu cầu khách đã trả lời thì là căn cứ
+- **Kỳ vọng chốt — hành vi hiện tại ĐÚNG (Passed):**
+  1. Nhãn nút rỗng / toàn khoảng trắng: popup chặn, «Nhập tên hiển thị.» (QT62, QT74, QT75). Bước đích không có lựa chọn trống (QT81)
+  2. Tên bước cắt khoảng trắng đầu/cuối (QT18)
+  3. Số ngày SLA tối thiểu 1 (nhập 0 → 1) (QT110). Cảnh báo trước 0 hoặc trống → 0 = không cảnh báo (QT123, QT127). Cảnh báo ≤ Số ngày SLA; lớn hơn thì hạ về bằng (QT128, QT129)
+  4. Đích chuyển quy trình không được là chính quy trình đang sửa (QT102)
+  5. Thứ tự «Loại xử lý chính»: Bước trước → Ban dân chủ → MTTQ → HĐND → UBND → Sở/ngành (QT35)
+  6. Xoá nút chuyển bước không cần hỏi xác nhận; «Yêu cầu nhập lý do» mặc định chưa tích (QT70, QT84)
+  7. Bỏ tích «Áp dụng SLA» xoá cả hai số (QT130)
+  8. Hai người sửa cùng bản nháp: người lưu sau bị chặn, «Dữ liệu đã thay đổi. Tải lại trang rồi thử lại.» (QT138; ghi chú: HTTP 403 thay vì 409)
+  9. Màn sửa hiện «Đã XB vN · Nháp vN.M»; Lịch sử có phiên bản, thời điểm, người xuất bản (QT13, QT146)
+- **Kỳ vọng chốt — hành vi hiện tại SAI (Failed, chờ QA xác nhận bug theo `H-02`):**
+  10. Số thập phân ở Số ngày SLA / Cảnh báo trước phải bị chặn hoặc báo, không lặng lẽ cắt (QT114, QT126)
+  11. «1e5» không được lưu thành 1 (QT117)
+  12. Đang tích SLA mà để trống Số ngày phải báo bắt buộc, không tự lưu 1 (QT116)
+  13. Bật «Cho phép chuyển quy trình» phải có ít nhất một đích (QT101)
+  14. Bước đầu không được chọn «Xử lý chính của bước trước» (QT43)
+  15. Không cho hai nút cùng nhãn và cùng đích trong một bước (QT71)
+  16. Tên bước chỉ gồm ký tự vô hình (zero-width, NBSP) coi như rỗng (QT25)
+  17. Rời màn khi có thay đổi chưa Lưu nháp phải cảnh báo (QT137)
+  18. Đổi SLA phải ghi nhật ký có người, trước/sau, thời gian, lý do — theo khách trả lời STT 2 (QT131)
+- **Không chấm, sửa case:** cờ «Kết quả/hoàn thành» không còn ràng buộc «mỗi quy trình một bước» (seed bật 3 bước, chú thích trên màn đã bỏ) → QT98, QT145 là Testcase Issue, gộp vào đợt sửa case theo `Q-MTTQ-120`
+- **Còn mở:** `Q-MTTQ-131` chỉ còn câu «Bước đích có gồm chính bước đang sửa» (QT80); `Q-MTTQ-123` chỉ còn câu «hồ sơ áp phiên bản nào» (QT158 + case cần xuất bản)
+- **Chấm lại:** `results/quy-trinh/202610061030-cham-lai/` — không chạy lại hệ thống, dùng bằng chứng lượt `202610051757` và `202610051849`

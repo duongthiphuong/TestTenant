@@ -10,24 +10,24 @@
 | Q-MTTQ-120 | Danh sách control hiện tại của màn Cấu hình quy trình | QT07, QT12, QT103 | 3 | QA cho phép dò chỉ đọc bằng admin, hoặc Dev |
 | ~~Q-MTTQ-121~~ | Đã chốt 05/10 → `decisions.md` D-11: được sửa bản nháp, khôi phục sau từng case | QT14, QT16, QT17, QT18, QT19, QT20 … (xem cột Điều kiện tiên quyết) | 90 | QA Lead / Admin dự án |
 | Q-MTTQ-122 | Được xuất bản quy trình trên UAT không | QT140, QT142, QT143, QT144, QT145, QT149 … (xem cột Điều kiện tiên quyết) | 14 | QA Lead / PO |
-| Q-MTTQ-123 | Phiên bản quy trình áp cho hồ sơ thế nào | QT13, QT140, QT141, QT144, QT146, QT157, QT158 | 7 | BA / Dev |
-| Q-MTTQ-124 | Ô nào trên màn cấu hình là bắt buộc | QT16, QT42, QT74, QT81, QT101, QT116, QT127 | 7 | BA |
-| Q-MTTQ-125 | Tên bước và nhãn nút: xử lý khoảng trắng | QT17, QT18, QT25, QT75 | 4 | Dev |
+| Q-MTTQ-123 | (một phần đã chốt 06/10 → D-12) Phiên bản quy trình áp cho hồ sơ thế nào | QT13, QT140, QT141, QT144, QT146, QT157, QT158 | 7 | BA / Dev |
+| ~~Q-MTTQ-124~~ | Đã chốt 06/10 → D-12: Ô nào trên màn cấu hình là bắt buộc | QT16, QT42, QT74, QT81, QT101, QT116, QT127 | 7 | BA |
+| ~~Q-MTTQ-125~~ | Đã chốt 06/10 → D-12: Tên bước và nhãn nút: xử lý khoảng trắng | QT17, QT18, QT25, QT75 | 4 | Dev |
 | Q-MTTQ-126 | Độ dài tối đa của tên bước và nhãn nút | QT27 | 1 | BA / Dev |
-| Q-MTTQ-127 | Thứ tự chuẩn của danh sách «Loại xử lý chính» | QT35 | 1 | BA |
-| Q-MTTQ-128 | Bước đầu chọn «Xử lý chính của bước trước» | QT43 | 1 | BA |
+| ~~Q-MTTQ-127~~ | Đã chốt 06/10 → D-12: Thứ tự chuẩn của danh sách «Loại xử lý chính» | QT35 | 1 | BA |
+| ~~Q-MTTQ-128~~ | Đã chốt 06/10 → D-12: Bước đầu chọn «Xử lý chính của bước trước» | QT43 | 1 | BA |
 | Q-MTTQ-129 | Trạng thái đang được bước dùng bị ngưng/xoá ở Danh mục Trạng thái | QT49 | 1 | BA |
-| Q-MTTQ-130 | Danh sách nút chuyển bước: giới hạn và hành vi | QT62, QT70, QT84 | 3 | Dev |
-| Q-MTTQ-131 | Nút và đích trùng lặp | QT71, QT80, QT102 | 3 | BA |
-| Q-MTTQ-132 | Ràng buộc «mỗi quy trình chỉ một bước Kết quả/hoàn thành» | QT98, QT145 | 2 | Dev |
-| Q-MTTQ-133 | Bỏ tích «Áp dụng SLA» | QT106, QT107, QT130 | 3 | Dev |
-| Q-MTTQ-134 | Số ngày SLA và Cảnh báo trước: miền giá trị | QT110, QT114, QT117, QT119, QT123, QT126 | 6 | BA |
-| Q-MTTQ-135 | Cảnh báo trước so với Số ngày SLA | QT128, QT129 | 2 | BA |
-| Q-MTTQ-136 | Rời màn cấu hình khi chưa Lưu nháp | QT137 | 1 | BA |
-| Q-MTTQ-137 | Hai quản trị cùng sửa bản nháp | QT138 | 1 | Dev |
+| ~~Q-MTTQ-130~~ | Đã chốt 06/10 → D-12: Danh sách nút chuyển bước: giới hạn và hành vi | QT62, QT70, QT84 | 3 | Dev |
+| Q-MTTQ-131 | (một phần đã chốt 06/10 → D-12) Nút và đích trùng lặp | QT71, QT80, QT102 | 3 | BA |
+| ~~Q-MTTQ-132~~ | Đã chốt 06/10 → D-12: Ràng buộc «mỗi quy trình chỉ một bước Kết quả/hoàn thành» | QT98, QT145 | 2 | Dev |
+| ~~Q-MTTQ-133~~ | Đã chốt 06/10 → D-12: Bỏ tích «Áp dụng SLA» | QT106, QT107, QT130 | 3 | Dev |
+| ~~Q-MTTQ-134~~ | Đã chốt 06/10 → D-12: Số ngày SLA và Cảnh báo trước: miền giá trị | QT110, QT114, QT117, QT119, QT123, QT126 | 6 | BA |
+| ~~Q-MTTQ-135~~ | Đã chốt 06/10 → D-12: Cảnh báo trước so với Số ngày SLA | QT128, QT129 | 2 | BA |
+| ~~Q-MTTQ-136~~ | Đã chốt 06/10 → D-12: Rời màn cấu hình khi chưa Lưu nháp | QT137 | 1 | BA |
+| ~~Q-MTTQ-137~~ | Đã chốt 06/10 → D-12: Hai quản trị cùng sửa bản nháp | QT138 | 1 | Dev |
 | Q-MTTQ-138 | SLA tính ngày lịch hay ngày làm việc | QT155 | 1 | BA |
 | Q-MTTQ-139 | Cờ «Công khai hồ sơ» tắt có ẩn nút công khai của đơn vị đang giữ không | QT154 | 1 | BA |
-| Q-MTTQ-140 | Nhật ký thay đổi SLA | QT131 | 1 | BA / Dev |
+| ~~Q-MTTQ-140~~ | Đã chốt 06/10 → D-12: Nhật ký thay đổi SLA | QT131 | 1 | BA / Dev |
 | Q-MTTQ-141 | Ai là «quản trị nghiệp vụ cấp tỉnh được giao thẩm quyền» cấu hình SLA | QT164 | 1 | PO / BA |
 
 ---
