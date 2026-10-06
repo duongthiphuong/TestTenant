@@ -92,7 +92,7 @@ Blocked 173 · Not Run 115 (`results/man-trong/2026-10-04/BATCH-NEGATIVE.md`).
 | Dashboard công khai | 2026-10-06, bộ PUB-01 chạy lại đủ (`results/dashboard-cong-khai/2026-10-06-chay-lai-full/`) | 315 case · Passed 261 · Failed 39 · Blocked 15. Payload an toàn thông tin và ô ngày lịch gốc theo `D-13`. ⚠ còn Q-MTTQ-142 |
 | Gửi kiến nghị, Tra cứu hồ sơ, Tin tức, Hướng dẫn sử dụng | 2026-10-04 | Menu 16/16 Passed. Happy control 36/36 Passed. Gửi khi đã đăng nhập 9/9 Passed (tạo `KN-20261004-39DA0649`, tiền tố `QA-AUTOTEST`). Negative gửi 8/8 Passed |
 | Đăng ký tài khoản | 2026-10-03 | Passed 26 · Failed 7 · Blocked 1 |
-| Đăng nhập | 2026-10-04 | Passed 22 · Failed 1 · Blocked 77. Failed duy nhất là `DN_21`: case chờ không có nút hiện mật khẩu, form đang có `cv-login-password-toggle` |
+| Đăng nhập | 2026-10-06 (bổ sung 21 case tự động) | Passed 53 · Failed 4 · Blocked 43. `DN_21`, `DN_23`, `DN_25` Failed cùng gốc: case chưa tính nút hiện mật khẩu, ô Ghi nhớ, link Quên mật khẩu (đề xuất Testcase Issue, chờ QA) |
 
 Form gửi trên Web là **`/gui-phan-anh`**. Luật đang chấm: phải đăng ký/đăng nhập mới gửi được;
 ẩn danh chỉ che phía công khai (`D-RFT-92`). Sau đăng nhập, form tự điền họ tên, SĐT, địa chỉ, email;
@@ -107,7 +107,7 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 
 | Sheet / bộ | Lượt gần nhất | Kết quả |
 |---|---|---|
-| Dashboard tổng quan | 2026-10-03, 166 case `TQ01_*` | Passed 122 · Failed 16 · Blocked 28 |
+| Dashboard tổng quan | 2026-10-06 (bổ sung 20 case chuột/bàn phím), 166 case `TQ01_*` | Passed 147 · Failed 12 · Blocked 7. `TQ01_008` (Enter ở vùng trống không tìm) đề xuất Testcase Issue, chờ QA |
 | Hồ sơ kiến nghị (INT-03) | 2026-10-03, sau khi gán đơn vị cho `QA-AT-mttq-tinh` và `QA-AT-mttq-xa-a` | Trên sheet: Passed 100 · Failed 25 · Blocked 50 · Not test 8. Admin đọc API `totalCount=1400` |
 | Chi tiết hồ sơ (INT-04) | 2026-10-03, 25 case | Passed 23 · Failed 2 |
 | Hồ sơ trùng (INT-06) | Chốt 2026-10-02 | Đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng. Còn mở `Q-MTTQ-102` (phần «Vẫn tạo hồ sơ này»), `Q-MTTQ-103…107`, `Q-MTTQ-38` |
