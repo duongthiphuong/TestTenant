@@ -35,7 +35,6 @@ const ID_RIENG = {
   PUB01_269: "Nếu danh sách có cột STT: STT trang 2 nối tiếp STT dòng cuối trang 1, tăng liên tục, không đặt lại về 1, không trùng.",
   PUB01_270: "Chữ dài bị cắt bằng «...» trong ô, hàng không vỡ, không cuộn ngang; rê chuột vào hiện đủ nội dung. Số ký tự bị cắt không chấm.",
   PUB01_289: "Mã hồ sơ là liên kết thật (có href /ho-so/{mã}); chuột phải có «Mở liên kết trong thẻ mới» và thẻ mới mở đúng trang chi tiết của mã đó.",
-  PUB01_290: "Bấm thường mở trang chi tiết ngay trong cùng thẻ, không bật cửa sổ mới; nút Back của trình duyệt về lại dashboard.",
   PUB01_295: "Mã không tồn tại và mã hồ sơ đã hủy cho cùng một kiểu phản hồi «không tìm thấy» (HTTP 404 hoặc thông báo trống). Không lộ stack trace, câu SQL, đường dẫn máy chủ, người gửi, số điện thoại, email, lý do hủy hay ghi chú nội bộ.",
   PUB01_296: "Hồ sơ có tệp công khai: hiện liên kết tải, bấm tải được (HTTP 200), tên và loại tệp đúng, mở được. Tệp không công khai thì không hiện. Chưa có hồ sơ có tệp công khai thì ghi BLOCKED, không bịa dữ liệu.",
 };

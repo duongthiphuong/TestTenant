@@ -36,9 +36,11 @@ Ngoài luồng hồ sơ còn có phân hệ **báo cáo**, **trang công khai** 
 Trên `/admin/Identity/Roles`, đo 2026-09-18 và đối chiếu lại 2026-10-03, hệ đang có **16 vai**:
 12 vai của ma trận 2026-08-10, cộng `BAN_DAN_CHU_TINH`, `BAN_DAN_CHU_XA_PHUONG`, `QA`, `admin`.
 `INT02_309` Passed với đúng danh sách này. Câu «13 vai chưa chép» (`Q-MTTQ-60`) không còn là hiện trạng.
+Quyền thực tế từng vai trò (đọc lại 2026-10-06, 155 quyền): `docs/phanquyen/quyen-thuc-te-UAT-20261006.md`
+(+ `.xlsx`). Ảnh chụp 2026-08-10 trong `docs/phanquyen/ma-tran-quyen.md` đã cũ — không dùng làm tiền đề.
 
 Ban và MTTQ là **hai vai, hai hàng đợi** (`D-06` C-08). Quyền CitizenVoice của Ban **trùng** MTTQ cùng
-cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21). Khác nhau ở bước đang giữ: hồ sơ mới cấp tỉnh mở được bằng
+cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21; đo lại 06/10 vẫn trùng toàn bộ). Khác nhau ở bước đang giữ: hồ sơ mới cấp tỉnh mở được bằng
 `BAN_DAN_CHU_TINH`, tài khoản `MTTQ_TINH` nhận 404 trên bước đó (PQ-09.4, 2026-09-18).
 
 | Role | Cấp | Việc vai này làm trên hồ sơ |
@@ -50,7 +52,7 @@ cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21). Khác nhau ở bước đang giữ
 | `HDND_TINH` / `HDND_XA_PHUONG` | tỉnh / xã | xử lý khi đang giữ; không tạo hồ sơ |
 | `UBND_TINH` / `UBND_XA_PHUONG` | tỉnh / xã | xử lý khi đang giữ; không tạo hồ sơ |
 | `SO_NGANH_UBND_TINH` | tỉnh | xử lý khi được giao hoặc khi là phối hợp; lập báo cáo |
-| `VIEWER_TINH` / `VIEWER_DON_VI` | theo đơn vị được gán | xem, không ghi |
+| `VIEWER_TINH` / `VIEWER_DON_VI` | theo đơn vị được gán | xem, không ghi. ⚠ CHƯA CÓ — Q-MTTQ-146: đo 06/10 chỉ `VIEWER_TINH` có «Xem mọi hồ sơ» và «Báo cáo phạm vi tỉnh», lệch `R-10` |
 | `admin` / `QA` | hệ thống | hai vai có sẵn trên Identity, ngoài bộ 12 của ma trận |
 
 **Luật quan trọng nhất về quyền:**
@@ -89,7 +91,7 @@ Blocked 173 · Not Run 115 (`results/man-trong/2026-10-04/BATCH-NEGATIVE.md`).
 
 | Sheet | Lượt gần nhất | Kết quả |
 |---|---|---|
-| Dashboard công khai | 2026-10-06, bộ PUB-01 chạy lại đủ (`results/dashboard-cong-khai/2026-10-06-chay-lai-full/`) | Sheet 06/10 16:30 (sau Danh mục `D-16`, Skipped, PUB01_276): 316 case · Passed 266 · Failed 39 · Blocked 2 · Skipped 9. Payload an toàn thông tin và ô ngày lịch gốc theo `D-13`. ⚠ còn Q-MTTQ-142 |
+| Dashboard công khai | 2026-10-06, bộ PUB-01 chạy lại đủ (`results/dashboard-cong-khai/2026-10-06-chay-lai-full/`) | Sheet 06/10 18:42 (sau khi xoá 11 case trùng, log `testcases/dashboard-cong-khai/xoa-case-trung-202610061142Z.json`): 304 case · Passed 282 · Failed 5 · Blocked 3 · Skipped/Not test 14. Payload an toàn thông tin và ô ngày lịch gốc theo `D-13`. ⚠ còn Q-MTTQ-142 |
 | Gửi kiến nghị, Tra cứu hồ sơ, Tin tức, Hướng dẫn sử dụng | 2026-10-04 | Menu 16/16 Passed. Happy control 36/36 Passed. Gửi khi đã đăng nhập 9/9 Passed (tạo `KN-20261004-39DA0649`, tiền tố `QA-AUTOTEST`). Negative gửi 8/8 Passed |
 | Đăng ký tài khoản | 2026-10-03 | Passed 26 · Failed 7 · Blocked 1 |
 | Đăng nhập | 2026-10-06 (bổ sung 21 case tự động + đợt 2: 5 case tự động, 9 case bảo mật theo `D-14`) | Passed 65 · Failed 4 · Blocked 29 · Skipped 2 (`D-16`). `DN_21`, `DN_23`, `DN_25` Failed cùng gốc: case chưa tính nút hiện mật khẩu, ô Ghi nhớ, link Quên mật khẩu (đề xuất Testcase Issue, chờ QA). Blocked còn lại chủ yếu chờ Q11/Q13/Q14 (email, SĐT đăng nhập) |
@@ -112,7 +114,7 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 | Chi tiết hồ sơ (INT-04) | 2026-10-03, 25 case | Passed 23 · Failed 2 |
 | Hồ sơ trùng (INT-06) | Chốt 2026-10-02 | Đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng. Còn mở `Q-MTTQ-102` (phần «Vẫn tạo hồ sơ này»), `Q-MTTQ-103…107`, `Q-MTTQ-38` |
 | Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy. Còn mở `Q-MTTQ-108…117` |
-| phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03 | Passed 72 · Failed 5 · Blocked 233 |
+| phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03; đối chiếu quyền thực tế 2026-10-06 (`results/phanquyen/2026-10-06-doi-chieu-quyen/`) | Sheet 06/10 (sau lượt chạy 74 case chưa đo, `results/phanquyen/2026-10-06-chay-chua-do/`): Passed 221 · Failed 15 · Blocked 74. Blocked: 72 case chờ BA — kỳ vọng lệch cấu hình quyền hoặc còn TBD (`testcases/int-02/cau-hoi-BA-phan-quyen-20261006.xlsx`), 2 TBD. Failed chờ phân loại: `INT02_107, 109, 138, 154, 259` (cũ) và `135, 169, 185, 201, 217, 227, 233, 243, 252, 253` (mới). Trước khi chạy batch phân quyền phải kiểm đơn vị của tài khoản QA (06/10 ba tài khoản xã mất đơn vị, Ban tỉnh không đăng nhập được). ⚠ CHƯA CÓ — Q-MTTQ-143…163, Q-MTTQ-96 |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
 | Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Cột lưới, bộ 7 cờ hành động (không có «Giao đơn vị phối hợp»), popup nút chuyển bước: `D-15`. Sheet 06/10 16:30: Passed 121 · Failed 24 · Blocked 18 · Skipped 6 · Not test 1. Lane bảo mật, Skipped, QT94 (`D-17`, `D-18`), xuất bản QT140–144 (`D-16` mục 3, tự xuất bản lại nội dung cũ và đọc lại: `chay-wfcfg.mjs --xb`). Bug: L-39, L-42. Còn mở `Q-MTTQ-120` (thêm/xoá bước, ô Màu, dòng QT_HUY), `123`, `126`, `129`, `131`, `138`, `139`, `141`; QT148–158 (xuất bản kèm tạo hồ sơ) chờ QA chọn khung giờ |
 
@@ -314,6 +316,7 @@ Cờ dọn: `node automation/qa/engine/cleanup-rpt.js --confirm` (nhóm báo cá
 | **Lịch quét** | 14 ngày kể từ 2026-09-17, tức khoảng 2026-10-01. **Tới 2026-10-04 chưa có biên bản dọn.** Coi là còn sống cho đến khi QA xác nhận đã kiểm xong |
 | **Inventory** | `results/lang-nghe-rft/2026-09-17-flow-keep/INVENTORY.md` |
 | **Script tạo** | `testcases/_seed-flow-keep-all-audiences.mjs` |
+| **Ghi chú 06/10** | Lượt đối chiếu quyền 06/10 thấy 27 hồ sơ KEEP trong sổ đã bị xoá trên UAT (không do lượt nào của QA ghi biên bản). Chờ QA xác nhận rồi gỡ mục fixture này |
 
 ### `dan_moi` chưa phải fixture giữ lâu
 

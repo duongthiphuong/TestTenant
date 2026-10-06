@@ -16,6 +16,21 @@
 > nằm trong `ket-qua/RESULT.md` làm bằng chứng đợt đã chạy, còn
 > hai case kia chưa từng chạy nên đổi số không mất truy vết gì.
 
+> **⚠ Tiền đề ma trận đã đổi — đo lại 2026-10-06** (`../../docs/phanquyen/quyen-thuc-te-UAT-20261006.md`,
+> 16 vai trò × 155 quyền). Các số quyền 0–63 trong file này theo ảnh chụp 2026-08-10, **không còn khớp**.
+> Case nào dựa vào tiền đề dưới đây thì **không chạy theo kỳ vọng cũ** — chờ sửa lại theo ảnh chụp mới:
+>
+> | Tiền đề cũ | Đo 06/10 | Case |
+> |---|---|---|
+> | Quyền 41 Hủy · 42 Công khai · 43 Move là quyền riêng | **Không còn** trong 155 quyền — thao tác này đi theo đơn vị đang giữ + cấu hình bước (`R-02`, `R-03`) | `PQ-01.2`, `PQ-01.9`, `PQ-02.2`, `PQ-04.1`, `PQ-06.6` — lỗi thời |
+> | Không vai trò nào có 53–59 | `admin` có toàn bộ «Seed dữ liệu mẫu» (gồm khôi phục nháp quy trình, xóa toàn bộ hồ sơ); `admin` và `ADMIN_SUPER` có «Cấu hình mẫu email» | `PQ-01.3` — đổi tiền đề |
+> | `SO_NGANH_UBND_TINH` trùng quyền `UBND_XA_PHUONG` | Sở có thêm Lập · Gửi · Thu hồi báo cáo (13 vs 10) | `PQ-01.5` — tiền đề sai |
+> | `MTTQ_XA_PHUONG` có 38 Cấu hình quy trình | Chỉ `ADMIN_SUPER` có nhóm Cấu hình quy trình (kể cả `admin` không có) | `PQ-01.8` — tiền đề sai |
+> | Chỉ `ADMIN_SUPER` có 37 Xử lý mọi hồ sơ | `admin` và `ADMIN_SUPER` | `PQ-01.4` — bổ sung `admin` |
+> | `VIEWER_TINH` ≡ `VIEWER_DON_VI` (`A3`, `R-10`) | Chỉ `VIEWER_TINH` có «Xem mọi hồ sơ», «Báo cáo phạm vi tỉnh» | `PQ-03.4` — chờ `Q-MTTQ-146` |
+> | `ADMIN_HDND` 44 vs `ADMIN_UBND` 43 trên 137 quyền | 43 vs 42 trên 155 quyền, vẫn lệch đúng `TransferToCentral` — `R-16` còn đúng | `PQ-08.11` — đổi số đếm |
+> | 13 vai trò | 16 vai trò | `PQ-01.1` — đối chiếu với ảnh chụp mới |
+
 Thay thế `INT-02` của v1 (vốn dựa trên 10 role code tĩnh, nay đã sai). Mô hình thật:
 **Vai trò** (làm được gì — 63 quyền CitizenVoice) **×** **Đơn vị tổ chức** (thấy dữ liệu nào), cả hai
 đều gán **nhiều** cho một tài khoản.

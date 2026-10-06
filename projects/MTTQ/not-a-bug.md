@@ -120,7 +120,7 @@ Evidence: `results/recheck-buglist/2026-09-24-verify-L19-overdue-1790246658476/`
 
 ## PUB-01 · «Mã hồ sơ» trên bảng danh sách công khai (desktop) là `href="#"` — không phải bug
 
-**Chốt QA:** Phuong, 2026-10-02 — **không log bug** (`PUB01_289`, `PUB01_290`).
+**Chốt QA:** Phuong, 2026-10-02 — **không log bug** (`PUB01_289`, `PUB01_290`; `PUB01_290` trùng y hệt 289, đã xoá khỏi sheet 06/10).
 
 Đo UAT: cột «Mã hồ sơ» là `<a href="#" data-lookup="<mã>">`. Ctrl+click không mở thẻ mới, bấm thường không đổi trang. Nút «Xem chi tiết» cuối dòng (`/ho-so/{mã}`) mở đúng hồ sơ ở cùng thẻ.
 
@@ -143,6 +143,50 @@ Bằng chứng: `results/dashboard-cong-khai/2026-10-02-run2-qdqa/BATCH-REPORT.m
 **Hệ quả cho bộ TC:** `PUB01_131` chấm **Passed** theo cách hiểu trên (căn cứ «cong khai» → «Đã công khai kết quả»). Lần sau chấm case «gõ không dấu» không chọn phần chữ «Đ» làm chuỗi gõ. Câu chữ TC chưa sửa, chờ QA duyệt (`H-01`).
 
 Bằng chứng: `results/danh-muc-d16/202610061519/BATCH-REPORT.md` mục «Phân tích FAIL» · `…/evidence/PUB01_131/PUB01_131__go-khong-dau.png`.
+
+---
+
+## PUB-01 · Combobox bộ lọc mặc định hiện tên trường thay vì «-- Chọn --» — không phải bug
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_068, 092, 116, 140, 164`).
+
+Đo UAT (trang chủ công khai): khi chưa chọn, combobox hiện tên trường («Cấp giải quyết», «Lĩnh vực», «Đơn vị xử lý», «Địa bàn») hoặc «Tất cả» (Trạng thái). Kỳ vọng TC lấy theo QC-CHUNG-06 là «-- Chọn --».
+
+**Lý do:** QA chốt không phải lỗi, chưa ghi lý do chi tiết — QA bổ sung khi có.
+
+Bằng chứng: `results/dashboard-cong-khai/2026-10-06-chay-lai-full/BATCH-REPORT.md` mục Failed.
+
+---
+
+## PUB-01 · Ô «Nhập mã hồ sơ» nhận chuỗi 31 ký tự không báo lỗi — không phải bug
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_020, 256`).
+
+Đo UAT: gõ 31 ký tự vào ô mã hồ sơ, ô nhận đủ 31 ký tự, không có câu «không được vượt quá 30 ký tự».
+
+**Lý do (QA):** đây là ô tìm kiếm, không giới hạn độ dài tìm kiếm.
+
+Bằng chứng: `results/dashboard-cong-khai/2026-10-06-chay-lai-full/BATCH-REPORT.md` (`nhan=31 coCau=false`).
+
+---
+
+## PUB-01 · Combobox bộ lọc «bấm ra ngoài» / «Enter» không đóng — không phải bug (runner đo sai)
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_078, 102, 126, 150, 174, 184`).
+
+Runner ghi `mo=true` sau khi bấm ra ngoài (và `dongSauEnter=false` ở PUB01_184). QA thao tác tay thấy combobox đóng được → lỗi nằm ở cách runner bấm/đọc trạng thái, nhãn `Automation Issue`. Không dùng các số đo cũ này làm căn cứ.
+
+---
+
+## PUB-01 · Droplist Tháng năm hiện tại chỉ đến tháng hiện tại — không phải bug
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_056`).
+
+Đo UAT: Năm 2026 có «Cả năm, Tháng 1 … Tháng 10» (thiếu 11, 12). Năm 2025 có đủ Tháng 1–12.
+
+**Lý do (QA):** năm nay mới đến tháng 10; lọc năm khác vẫn đủ 12 tháng.
+
+Bằng chứng: `results/dashboard-cong-khai/202610061747-nhom-c/evidence/PUB01_056__nam-2025.png`.
 
 ---
 

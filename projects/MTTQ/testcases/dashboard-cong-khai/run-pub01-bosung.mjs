@@ -27,13 +27,11 @@ const CASES = [
   { id: 'PUB01_302', o: 'tim', v: S, k: 'xss' },
   { id: 'PUB01_303', o: 'url', v: '/?q=' + encodeURIComponent(S), k: 'xss' },
   { id: 'PUB01_304', o: 'tim', v: '<img src=x onerror=alert(1)> <iframe src="javascript:alert(1)">', k: 'xss' },
-  { id: 'PUB01_305', o: 'tim', v: S, k: 'xss' },
   { id: 'PUB01_306', o: 'tim', v: "' OR '1'='1", k: 'or' },
   { id: 'PUB01_307', o: 'tim', v: "' UNION SELECT 1,2,3--", k: 'or' },
   { id: 'PUB01_308', o: 'tim', v: "O'Brien", k: 'thuong' },
   { id: 'PUB01_310', o: 'tim', v: '%3Cscript%3Ealert(1)%3C/script%3E', k: 'xss' },
   { id: 'PUB01_311', o: 'url', v: '/?q=%3Cscript%3Ealert(1)%3C/script%3E', k: 'xss' },
-  { id: 'PUB01_312', o: 'tim', v: '<scr<script>ipt>alert(1)</scr</script>ipt>', k: 'xss' },
   { id: 'PUB01_313', o: 'tim', v: '" onmouseover="alert(1)', k: 'xss' },
   { id: 'PUB01_314', o: 'cap', v: ["Giáo dục' AND '1'='1", "Giáo dục' AND '1'='2"], k: 'cap' },
 ];

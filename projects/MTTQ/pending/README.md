@@ -12,18 +12,6 @@ Chốt được rồi thì chuyển sang `../decisions.md` và **xoá khỏi đ�
 
 ---
 
-### Q-MTTQ-60 · Danh sách 13 vai trò thật trên `/admin/Identity/Roles`
-- **Điền vào:** `README.md` §2 — thay khối `⚠` bằng bảng 13 vai trò thật
-- **Phát sinh:** `docs/chung/luong-nghiep-vu.md` §0.4 ghi hệ thống dùng **63 quyền CitizenVoice gán
-  cho 13 vai trò**, nhưng chưa tài liệu nào chép danh sách 13 vai trò đó ra
-- **Vấn đề:** `ROLE_PERMISSION_MATRIX_V4.md` liệt kê 10 role code — **đã lỗi thời**. Không có danh
-  sách vai trò thật thì không viết được case phân quyền đúng, và không biết 19 tài khoản `QA-AT-*`
-  đang phủ mấy trong 13 vai trò.
-- **Ảnh hưởng:** toàn bộ phân hệ `PQ` (30 case)
-- **Cần ai trả lời:** không cần ai — chỉ cần dò lại `/admin/Identity/Roles` bằng tài khoản `admin`
-
----
-
 ### Q-MTTQ-61 · Có hệ dev/staging riêng ngoài UAT không?
 - **Điền vào:** `README.md` §6 — dòng "Hệ khác cùng tồn tại"
 - **Phát sinh:** rà README theo mẫu chuẩn 2026-08-19
@@ -577,3 +565,34 @@ vọng cứng.
 - **Ảnh hưởng:** 1 case sheet «Dashboard công khai» (PUB01_263)
 - **Cần ai trả lời:** BA / Dev
 - **Liên kết README:** ⚠ còn Q-MTTQ-142 (README §3)
+
+### Q-MTTQ-143…163 · Phân quyền: kỳ vọng INT-02 lệch cấu hình quyền thực tế hoặc còn TBD
+- **Điền vào:** `README.md` §3 dòng «phân quyền (INT-02)» · Q-MTTQ-146 thêm `README.md` §2 dòng Viewer · `docs/phanquyen/nghiep-vu.md` (R-10, R-13, R-02a/c nếu đổi)
+- **Phát sinh:** đối chiếu 114 case Failed sheet «phân quyền» với `docs/phanquyen/quyen-thuc-te-UAT-20261006.md`, 2026-10-06
+- **File gửi BA:** `testcases/int-02/cau-hoi-BA-phan-quyen-20261006.xlsx` (sheet «Cau hoi»: luật hiện có, quyền thực tế, phương án; sheet «Case anh huong»: kỳ vọng từng case)
+- **Vấn đề:**
+  - `Q-MTTQ-143` ADMIN_HDND/ADMIN_UBND có vào màn Vai trò không (có quyền người dùng, không có quyền vai trò) — INT02_050, 051
+  - `Q-MTTQ-144` «Nhóm quản trị» của Danh mục (R-13) gồm vai nào (quyền Danh mục chỉ admin, ADMIN_SUPER) — INT02_074, 075
+  - `Q-MTTQ-145` Vai trò nào vào Tin tức/CMS (R-13 nói vai nghiệp vụ, Viewer có; CmsKit chỉ admin, ADMIN_SUPER; 3 vai quản trị cũng chưa chốt) — INT02_085…096
+  - `Q-MTTQ-146` VIEWER_TINH xem toàn tỉnh hay theo đơn vị (R-10 lệch: chỉ VIEWER_TINH có ViewAll) — INT02_118, 125, 131
+  - `Q-MTTQ-147` ADMIN_HDND/ADMIN_UBND xem mọi hồ sơ và xử lý hồ sơ không (có ViewAll) — INT02_100, 102, 261, 262
+  - `Q-MTTQ-148` HĐND/UBND/Sở thêm file đính kèm được không (không có ManageAttachments; R-02a/R-02c nói được) — INT02_170, 186, 202, 218, 234, 264
+  - `Q-MTTQ-149` Ai tự lập báo cáo, gồm cả cấp xã (RPT-02 chỉ MTTQ+HĐND; R-11 cho Sở; cấu hình cho cả quản trị, UBND tỉnh, Sở) — INT02_037, 038, 039, 041, 043, 044, 045, 046
+  - `Q-MTTQ-150` Ai công khai hồ sơ (WF-06 chỉ HĐND; R-03 đơn vị đang giữ) — INT02_142, 158
+  - `Q-MTTQ-151` 3 vai quản trị tạo hồ sơ thủ công và import Excel được không (INT-05 actor MTTQ; cấu hình cho 3 vai quản trị) — INT02_013, 014, 015, 283, 285, 287
+  - `Q-MTTQ-152` Ai được xóa hồ sơ (chưa có luật; DELETE trả 200 mà hồ sơ còn — ⚠ 06/10 phát hiện route `DELETE /api/app/petition/{id}` trả 404, xoá thật là `POST …/soft-delete` rồi hồ sơ vẫn đọc được với `isDeleted=true`; phần «hồ sơ còn» cần đo lại theo route mới trước khi BA trả lời) — INT02_284, 286, 288, 290, 292, 294, 296, 298, 300, 302, 304, 306
+  - `Q-MTTQ-153` Viewer có mở module Báo cáo không — INT02_035, 036
+  - `Q-MTTQ-154` Chấp nhận đường vòng ADMIN_HDND/ADMIN_UBND tự tạo tài khoản ADMIN_SUPER không (R-07b) — INT02_275
+  - `Q-MTTQ-155` Tài khoản nhiều vai trò: quyền là hợp, giao hay theo vai ưu tiên — INT02_278
+  - `Q-MTTQ-156` Gỡ vai trò / khóa tài khoản khi đang đăng nhập có hiệu lực ngay không — INT02_279, 280
+  - `Q-MTTQ-157` Trả lại / từ chối / mở lại hồ sơ: ai làm, ở bước nào (WF-07) — INT02_307, 308
+  - `Q-MTTQ-158` Danh sách vai trò chính thức (UAT có 16 vai, bộ test giả định 12) — INT02_309
+  - `Q-MTTQ-159` Đơn vị phối hợp có nhập kết quả của mình không, có là kết quả chính thức không — INT02_268
+  - `Q-MTTQ-160` Sau khi hủy tiếp nhận hồ sơ đứng ở trạng thái / bước nào — tham khảo cho INT02_148, 164, 180, 196, 212, 228, 244, 259 (các case này không chấm phần trạng thái, không đổi status vì câu này)
+  - `Q-MTTQ-161` Sở/ngành đang giữ hồ sơ có được chuyển quy trình không (B5 không có mã chuyển quy trình, «chưa bật Move») — INT02_240
+  - `Q-MTTQ-162` Ai nhập kết quả giải quyết, ở bước nào (chỉ UBND xã B4 và Sở B5 nhập được; các vai khác đang giữ bị 403 «không ở bước phù hợp») — INT02_146, 162, 178, 194, 210
+  - `Q-MTTQ-163` «Sửa kết quả của đơn vị khác» nghĩa là gì khi hồ sơ chỉ có một ô kết quả — tham khảo cho INT02_211, 227, 243 (227 và 243 đang Failed, chờ phân loại; không đổi status vì câu này)
+  - Kèm câu cũ `Q-MTTQ-96` (Ban tạo hồ sơ thủ công) — INT02_310, đã đưa vào cùng file BA
+- **Ảnh hưởng:** 72 case sheet «phân quyền» Blocked chờ BA (33 lệch cấu hình + 33 kỳ vọng TBD trước đây chấm Passed, đổi ngày 06/10; thêm 6 case từ lượt chạy `results/phanquyen/2026-10-06-chay-chua-do/` cho Q-161, Q-162)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ còn Q-MTTQ-143…163 (README §3), Q-MTTQ-146 (README §2)

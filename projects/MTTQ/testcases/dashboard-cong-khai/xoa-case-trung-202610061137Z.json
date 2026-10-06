@@ -1,0 +1,220 @@
+{
+ "tab": "Dashboard công khai",
+ "at": "2026-10-06T11:38:18.652Z",
+ "xoa": true,
+ "nhom": [
+  {
+   "giu": "PUB01_015",
+   "xoa": [
+    "PUB01_249"
+   ],
+   "ten": "ô «Nhập mã hồ sơ (VD: 1234)» — gõ «  KN-20260924-FECB7016  » có khoảng trắng đầu cuối",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Gõ vào ô «Nhập mã hồ sơ (VD: 1234)» đúng chuỗi: hai dấu cách, KN-20260924-FECB7016, hai dấu cách\n3. Bấm Tra cứu",
+   "kv": "3. Khoảng trắng đầu và cuối bị cắt trước khi tìm. Kết quả trùng với khi gõ KN-20260924-FECB7016 không có khoảng trắng đầu cuối.",
+   "data": "hai khoảng trắng + KN-20260924-FECB7016 + hai khoảng trắng",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_015:Passed",
+    "PUB01_249:Passed"
+   ]
+  },
+  {
+   "giu": "PUB01_020",
+   "xoa": [
+    "PUB01_256"
+   ],
+   "ten": "ô «Nhập mã hồ sơ (VD: 1234)» — chuỗi 31 ký tự không bị chặn",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Gõ vào ô «Nhập mã hồ sơ (VD: 1234)» đúng 31 ký tự: K111111111111111111111111111111\n3. Bấm Tra cứu",
+   "kv": "3. Ô nhận đủ 31 ký tự, không báo lỗi độ dài (ô tìm kiếm không giới hạn); tra cứu trả kết quả như mã thường, không lỗi hệ thống. (D-19)",
+   "data": "K111111111111111111111111111111 (31 ký tự)",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_020:Passed",
+    "PUB01_256:Passed"
+   ]
+  },
+  {
+   "giu": "PUB01_027",
+   "xoa": [
+    "PUB01_230"
+   ],
+   "ten": "ô «Tìm theo mã hồ sơ, nội dung, người gửi...» — gõ «  Giáo dục  » có khoảng trắng đầu cuối",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Gõ vào ô «Tìm theo mã hồ sơ, nội dung, người gửi...» đúng chuỗi: hai dấu cách, Giáo dục, hai dấu cách\n3. Bấm Lọc",
+   "kv": "3. Khoảng trắng đầu và cuối bị cắt trước khi tìm. Kết quả trùng với khi gõ Giáo dục không có khoảng trắng đầu cuối.",
+   "data": "hai khoảng trắng + Giáo dục + hai khoảng trắng",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_027:Passed",
+    "PUB01_230:Passed"
+   ]
+  },
+  {
+   "giu": "PUB01_032",
+   "xoa": [
+    "PUB01_033",
+    "PUB01_034"
+   ],
+   "ten": "Ô tìm danh sách — Độ dài [MAX]+1",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Đứng tại ô «Tìm theo mã hồ sơ, nội dung, người gửi...»",
+   "kv": "Đo UI 2026-10-02: ô tìm không có maxlength. Gõ 400 ký tự «a» thì ô vẫn nhận đủ 400 ký tự, không báo vượt quá.",
+   "data": "Chưa có số tối đa",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_032:Passed",
+    "PUB01_033:Passed",
+    "PUB01_034:Passed"
+   ]
+  },
+  {
+   "giu": "PUB01_195",
+   "xoa": [
+    "PUB01_212"
+   ],
+   "ten": "Từ ngày 31/01/2026, Đến ngày 01/01/2026",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Gõ 31/01/2026 vào Từ ngày\n3. Gõ 01/01/2026 vào Đến ngày\n4. Bấm Lọc",
+   "kv": "4. Báo «Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu». QC-CHUNG-01.",
+   "data": "31/01/2026 và 01/01/2026",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_195:Failed",
+    "PUB01_212:Failed"
+   ]
+  },
+  {
+   "giu": "PUB01_202",
+   "xoa": [
+    "PUB01_219"
+   ],
+   "ten": "Từ ngày và Đến ngày cùng 15/01/2026",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Gõ 15/01/2026 vào Từ ngày\n3. Gõ 15/01/2026 vào Đến ngày\n4. Bấm Lọc",
+   "kv": "4. Không báo «Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu», vì hai ngày bằng nhau vẫn hợp lệ. QC-CHUNG-01. [PENDING Q-INCLUSIVE] Quy chuẩn không nói hồ sơ trong ngày 15/01/2026 được tính đến hết ngày hay không.",
+   "data": "15/01/2026 ở cả hai ô",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_202:Passed",
+    "PUB01_219:Passed"
+   ]
+  },
+  {
+   "giu": "PUB01_204",
+   "xoa": [
+    "PUB01_221"
+   ],
+   "ten": "Từ ngày — Ngày hiện trên danh sách đúng dạng",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Đọc các ngày trên danh sách hồ sơ",
+   "kv": "2. Mọi ngày có giá trị đúng dạng dd/MM/yyyy, ví dụ 02/10/2026. QC-CHUNG-01.",
+   "data": "Cột ngày trên danh sách",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_204:Passed",
+    "PUB01_221:Passed"
+   ]
+  },
+  {
+   "giu": "PUB01_289",
+   "xoa": [
+    "PUB01_290"
+   ],
+   "ten": "Link hồ sơ — Chuột phải mở tab mới",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Chuột phải vào KN-20260924-FECB7016",
+   "kv": "2. Mã hồ sơ là liên kết tra cứu nhanh (href=\"#\"), không mở thẻ mới; mở chi tiết bằng nút «Xem chi tiết» (/ho-so/{mã}) ở cùng thẻ. (D-10 mục 3)",
+   "data": "KN-20260924-FECB7016",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_289:Failed",
+    "PUB01_290:Failed"
+   ]
+  },
+  {
+   "giu": "PUB01_302",
+   "xoa": [
+    "PUB01_305",
+    "PUB01_312"
+   ],
+   "ten": "An toàn — Ô tìm: script không thực thi, hiện dạng text",
+   "buoc": "1. Mở https://ubmattran-caobang.ddns.net/\n2. Gõ vào ô tìm: <script>alert(1)</script>\n3. Bấm Lọc",
+   "kv": "3. Không hiện alert. Không lộ bảng khác. Nếu chuỗi hiện trên trang thì là chữ, không phải mã chạy.",
+   "data": "<script>alert(1)</script>",
+   "pre": "Chưa đăng nhập.",
+   "trangThai": [
+    "PUB01_302:Passed",
+    "PUB01_305:Passed",
+    "PUB01_312:Passed"
+   ]
+  }
+ ],
+ "daXoa": [
+  {
+   "dong": 46,
+   "id": "PUB01_033"
+  },
+  {
+   "dong": 47,
+   "id": "PUB01_034"
+  },
+  {
+   "dong": 234,
+   "id": "PUB01_212"
+  },
+  {
+   "dong": 241,
+   "id": "PUB01_219"
+  },
+  {
+   "dong": 243,
+   "id": "PUB01_221"
+  },
+  {
+   "dong": 253,
+   "id": "PUB01_230"
+  },
+  {
+   "dong": 274,
+   "id": "PUB01_249"
+  },
+  {
+   "dong": 281,
+   "id": "PUB01_256"
+  },
+  {
+   "dong": 319,
+   "id": "PUB01_290"
+  },
+  {
+   "dong": 336,
+   "id": "PUB01_305"
+  },
+  {
+   "dong": 343,
+   "id": "PUB01_312"
+  }
+ ],
+ "truoc": {
+  "Pass": 291,
+  "Fail": 7,
+  "Blocked": 3,
+  "Not Run": 0,
+  "Khac": 14,
+  "tong": 315
+ },
+ "sau": {
+  "Pass": 291,
+  "Fail": 5,
+  "Blocked": 3,
+  "Not Run": 0,
+  "Khac": 14,
+  "tong": 313
+ },
+ "conSot": [
+  "PUB01_033",
+  "PUB01_034",
+  "PUB01_219",
+  "PUB01_221",
+  "PUB01_230",
+  "PUB01_249",
+  "PUB01_256",
+  "PUB01_305",
+  "PUB01_312"
+ ],
+ "mat": []
+}

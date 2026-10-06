@@ -50,6 +50,7 @@ function doPost(e) {
       docVung: () => docVung(ss, body),
       thayKhungBang11Cot: () => thayKhungBang11Cot(ss, body),
       themGiaTriTrangThai: () => themGiaTriTrangThai(ss, body),
+      xoaCaseTheoId: () => xoaCaseTheoId(ss, body),
     };
     if (!handlers[body.action]) return reply({ ok: false, error: 'Action không có: ' + body.action });
     return reply(handlers[body.action]());
@@ -241,6 +242,57 @@ function themGiaTriTrangThai(ss, b) {
   return { ok: true, thu: !!b.thu, cot: col, tuDong: start, truoc: truoc, sau: ds };
 }
 
+// Xoá hẳn dòng case theo ID (case trùng/bỏ). thu: true chỉ báo dòng sẽ xoá.
+// Thiếu ID nào hoặc một ID nằm ở nhiều dòng thì không xoá gì.
+function xoaCaseTheoId(ss, b) {
+  need(b, ['chucNang', 'ids']);
+  if (!Array.isArray(b.ids) || !b.ids.length) throw new Error('ids phải là mảng khác rỗng');
+  if (b.ids.length > 50) throw new Error('Tối đa 50 ID mỗi lần');
+  const sheet = ss.getSheetByName(b.chucNang);
+  if (!sheet) throw new Error('Không có sheet: ' + b.chucNang);
+  const meta = cotCuaSheet(sheet);
+  const start = (meta.headerRow || 1) + 1;
+  const last = sheet.getLastRow();
+  if (last < start) throw new Error('Sheet không có dòng case');
+  const can = {};
+  b.ids.forEach((id) => { can[String(id).trim()] = true; });
+  const ids = sheet.getRange(start, meta.idCol || 1, last - start + 1, 1).getValues();
+  const dong = [];
+  for (let i = 0; i < ids.length; i++) {
+    const id = String(ids[i][0] || '').trim();
+    if (can[id]) dong.push({ dong: i + start, id: id });
+  }
+  const thay = dong.map((d) => d.id);
+  const thieu = Object.keys(can).filter((id) => thay.indexOf(id) < 0);
+  const lap = thay.filter((id, i) => thay.indexOf(id) !== i);
+  if (thieu.length) throw new Error('Không thấy ID: ' + thieu.join(', '));
+  if (lap.length) throw new Error('ID nằm ở nhiều dòng: ' + lap.join(', '));
+  dong.forEach((d) => { d.anBoiLoc = sheet.isRowHiddenByFilter(d.dong); });
+  if (b.thu) return { ok: true, thu: true, dong: dong, coLoc: !!sheet.getFilter() };
+
+  // Dòng bị bộ lọc ẩn thì deleteRow bỏ qua: gỡ tạm điều kiện lọc, xoá, đặt lại như cũ.
+  const loc = sheet.getFilter();
+  const dieuKien = {};
+  if (loc) {
+    const r = loc.getRange();
+    for (let c = r.getColumn(); c <= r.getLastColumn(); c++) {
+      const k = loc.getColumnFilterCriteria(c);
+      if (k) { dieuKien[c] = k.copy().build(); loc.removeColumnFilterCriteria(c); }
+    }
+  }
+  try {
+    dong.slice().sort((x, y) => y.dong - x.dong).forEach((d) => sheet.deleteRow(d.dong));
+  } finally {
+    const locSau = sheet.getFilter();
+    if (locSau) Object.keys(dieuKien).forEach((c) => locSau.setColumnFilterCriteria(Number(c), dieuKien[c]));
+  }
+  SpreadsheetApp.flush();
+  const conLai = sheet.getRange(start, meta.idCol || 1, Math.max(sheet.getLastRow() - start + 1, 1), 1).getValues()
+    .map((r) => String(r[0] || '').trim()).filter((id) => can[id]);
+  if (conLai.length) throw new Error('Đã gọi xoá nhưng còn: ' + conLai.join(', '));
+  return { ok: true, thu: false, dong: dong, daGoTamLoc: Object.keys(dieuKien).map(Number) };
+}
+
 function docVung(ss, b) {
   need(b, ['chucNang', 'tuDong', 'denDong']);
   const sheet = ss.getSheetByName(b.chucNang);
@@ -250,7 +302,8 @@ function docVung(ss, b) {
   const soCot = Math.min(b.soCot || 12, Math.max(sheet.getLastColumn(), 1));
   if (den < b.tuDong) return { ok: true, last: last, dong: [] };
   const v = sheet.getRange(b.tuDong, 1, den - b.tuDong + 1, soCot).getDisplayValues();
-  return { ok: true, last: last, dong: v.map((r, i) => ({ dong: b.tuDong + i, o: r.map((c) => c.slice(0, 50)) })) };
+  const gioiHan = b.dayDu ? 50000 : 50;
+  return { ok: true, last: last, dong: v.map((r, i) => ({ dong: b.tuDong + i, o: r.map((c) => c.slice(0, gioiHan)) })) };
 }
 
 // Xoá dòng tuDong..denDong (khung cũ) rồi đặt dòng tiêu đề 11 cột chuẩn tại tuDong.

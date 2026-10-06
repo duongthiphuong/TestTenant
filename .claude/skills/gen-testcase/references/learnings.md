@@ -96,6 +96,7 @@ Từ batch Cấu hình quy trình MTTQ `/admin/WorkflowConfig` (2026-10-05, Jord
 | R-47 | Dữ liệu gõ bộ gõ tiếng Việt: dán phần ASCII khi tắt bộ gõ | 2026-10-05 | Bật Telex rồi gõ «QA-AUTOTEST» ra «QA-AUTOTÉT» → Failed oan |
 | R-48 | Rà hết câu trả lời của khách cho màn đang gen, không chỉ dòng đã biết | 2026-10-05 | Blueprint chỉ dùng STT 5 (quy trình động), sót STT 2 (nhật ký SLA, ai được cấu hình SLA) → thêm QT131, QT164 |
 | R-49 | Kỳ vọng dựng từ khảo sát cũ: không ghi số dòng cố định, không ghi «thêm dòng trực tiếp» khi chưa dò lại UI. Đề xuất sửa case phải ghi cả ID sheet lẫn ID trong `tc-data` khi bộ case có đánh số lại | 2026-10-06 | 12 case Quy trình Blocked vì UI đổi sang popup và có thêm `QT_HUY`; đề xuất ghi QT34/QT90 theo ID sheet trong khi `tc-data` là QT33/QT89 |
+| R-50 | Luật giữa hai trường chỉ sinh một case; trước khi xuất, máy phải dò trùng | 2026-10-06 | PUB-01: ma trận control sinh case theo từng ô nên luật «Từ ngày ≤ Đến ngày», «cùng ngày», «định dạng ngày trên danh sách» lọt vào cả nhóm Từ ngày lẫn Đến ngày; ô tìm trùng giữa UC-02 và UC-06; biến thể MAX/MAX±1 khi ô không có giới hạn ra ba case giống nhau; ba case XSS cùng một payload. QA xoá 11 case (`testcases/dashboard-cong-khai/xoa-case-trung-pub01.mjs`). Sửa: luật liên trường đặt ở nhóm của trường thứ hai, nhóm kia trỏ về; trước khi xuất so 4 cột Tiên quyết + Test Data + Bước + Kỳ vọng, trùng hẳn thì gộp; case biến thể phải khác ít nhất Test Data |
 
 ---
 

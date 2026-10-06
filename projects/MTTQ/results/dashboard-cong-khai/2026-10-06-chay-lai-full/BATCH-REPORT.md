@@ -97,3 +97,13 @@
 - L3: case «gõ toàn khoảng trắng» vào combobox: phải bấm mở combobox trước khi gõ, ô nhập ẩn đến khi mở. Đã sửa trong `run-pub01-bosung.mjs --chi-combo` (PUB01_085/109/133/157/181 đo lại 06/10 12:15).
 - L4: bản Excel tái cấu trúc mất thẻ [QĐ-QA] của D-08, 92 case quay về PENDING. Cần QA quyết định có áp lại D-08 vào file testcase thật không.
 - L5: sheet «Report» không còn trong Excel mới; runner đã bỏ qua khi thiếu.
+
+## Bổ sung 06/10 17:39 — QA duyệt 37 Failed trên sheet, đo lại nhóm nghi lỗi dụng cụ đo
+- Sheet lúc duyệt có 37 Failed (PUB01_007, 008 đã được chuyển Passed trên sheet trước đó). Kết luận ghi ở `decisions.md` D-19.
+- Không phải lỗi → Passed: 068, 092, 116, 140, 164, 020, 256, 078, 102, 126, 150, 174, 184, 056 (`not-a-bug.md`). Skipped: 191, 208.
+- Bug: 195 + 212 → L-43 #8222 · 121 + 259 → L-44 #8223 · 270 → L-45 #8224 (Priority 4).
+- PUB01_038, 054 sau đo lại: QA chốt Năm/Tháng chỉ lọc biểu đồ → Testcase Issue, Skipped (D-19 mục 5).
+- Đo lại 12 case ở `../202610061747-nhom-c/` (runner `run-pub01-nhom-c.mjs`): Passed 071, 095, 119, 167, 228, 260, 298, 299 · Blocked 143 (Data Issue: 0/655 hồ sơ của Ban Quản lý Khu kinh tế) và 247 (Testcase Issue: nút «Tra cứu» là của ô Tra cứu nhanh) · Failed 038, 054 (nghi Testcase Issue: Năm/Tháng chỉ lọc khối thống kê, chờ QA). Nguyên nhân FAIL cũ: runner đọc dòng theo thẻ trong khi danh sách là bảng → nội dung dòng rỗng (RT-23).
+- Sheet sau cập nhật: Pass 289 · Fail 9 · Blocked 4 · Skipped 13.
+- 18:25 (D-19 mục 7): sửa câu chữ 21 case, `PUB01_247` → Skipped. Đọc sheet 18:28: **Pass 291 · Fail 7 · Blocked 3 · Skipped 14** (315). Chênh +2 Pass / −2 Fail là `PUB01_112, 160` (Flaky) được đổi sang Passed trực tiếp trên sheet, không qua script — cột «Kết quả thực tế» vẫn giữ ghi chú cũ. Fail còn lại: 195, 212 (L-43) · 121, 259 (L-44) · 270 (L-45) · 289, 290.
+- 18:50: chạy lại `PUB01_289, 290` theo kỳ vọng mới → cả hai Passed (`202610061850-pub01-289-290/`); ghi sheet được 289. Đọc sheet 18:52: tab còn **304** dòng (Pass 283 · Fail 4 · Blocked 3 · Skipped 14) — 11 dòng bị xoá trực tiếp trên sheet, không qua script: `PUB01_033, 034, 212, 219, 221, 230, 249, 256, 290, 305, 312`. Excel `testcase_MTTQ.xlsx` vẫn đủ 315 case.
