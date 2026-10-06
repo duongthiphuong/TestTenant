@@ -7,7 +7,7 @@
 
 | Mã | Câu hỏi | Case bị ảnh hưởng | Số case | Hỏi ai |
 |---|---|---|---|---|
-| Q-MTTQ-120 | Danh sách control hiện tại của màn Cấu hình quy trình | QT07, QT12, QT103 | 3 | QA cho phép dò chỉ đọc bằng admin, hoặc Dev |
+| Q-MTTQ-120 | Danh sách control hiện tại của màn Cấu hình quy trình (cột lưới, bộ cờ đã chốt → D-15) | QT01, QT12 | 2 | QA cho phép dò chỉ đọc bằng admin, hoặc Dev |
 | ~~Q-MTTQ-121~~ | Đã chốt 05/10 → `decisions.md` D-11: được sửa bản nháp, khôi phục sau từng case | QT14, QT16, QT17, QT18, QT19, QT20 … (xem cột Điều kiện tiên quyết) | 90 | QA Lead / Admin dự án |
 | Q-MTTQ-122 | Được xuất bản quy trình trên UAT không | QT140, QT142, QT143, QT144, QT145, QT149 … (xem cột Điều kiện tiên quyết) | 14 | QA Lead / PO |
 | Q-MTTQ-123 | (một phần đã chốt 06/10 → D-12) Phiên bản quy trình áp cho hồ sơ thế nào | QT13, QT140, QT141, QT144, QT146, QT157, QT158 | 7 | BA / Dev |
@@ -33,8 +33,8 @@
 ---
 
 ### Q-MTTQ-120 · Danh sách control hiện tại của màn Cấu hình quy trình
-- **Vấn đề:** Danh sách control dựng từ khảo sát 10/08 và 12/08; lượt dò 05/10 không chạy được. Có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Có cờ «Giao đơn vị phối hợp» không? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết
-- **Case bị ảnh hưởng (3):** QT07, QT12, QT103
+- **Vấn đề:** Bộ cột lưới, bộ cờ (không có «Giao đơn vị phối hợp») và popup nút chuyển bước đã chốt 06/10 → D-15. Còn mở: có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Dòng `QT_HUY` là quy trình hợp lệ hay dữ liệu thừa? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết
+- **Case bị ảnh hưởng (2):** QT01 (phần QT_HUY), QT12
 - **Cần ai trả lời:** QA cho phép dò chỉ đọc bằng admin, hoặc Dev
 
 ### Q-MTTQ-121 · Được sửa bản nháp quy trình trên UAT không

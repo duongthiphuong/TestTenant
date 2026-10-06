@@ -247,3 +247,19 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   3. **Không áp lại thẻ kỳ vọng D-08 vào `testcase_MTTQ.xlsx`.** Runner chạy trên bản sao tạm có áp D-08 bằng `ap-quyet-dinh-pending.js` (biến `PUB_XLSX`)
   4. **Thiếu dữ liệu mẫu thì tự seed `QA-AUTOTEST` rồi test**, dọn sau case theo `D-01`. Không bao gồm sửa Danh mục (`PUB01_083/107/131` cần mục chứa «Nguyễn» trong danh mục — vẫn chờ QA cho phép riêng)
 - **Ảnh hưởng:** lượt `buoc4-bosung` (20 case payload + 3 case link hồ sơ) · 12 case lịch gốc · `run-pub01-*.mjs` nhận đường dẫn qua biến môi trường
+
+### D-14 · Đăng nhập: được chạy lane bảo mật trên UAT; đặt lại mật khẩu bộ QA-AT (2026-10-06)
+- **Chốt:** 2026-10-06 ~13:45 · QA (chọn «sec_dn» và «tao_qaat» khi hỏi gỡ Blocked)
+- **Kết luận:**
+  1. **Được chạy 9 case bảo mật của Đăng nhập trên UAT** (`DN_35, 69, 81, 83, 88, 89, 90, 95, 96`): gửi API bỏ kiểm tra giao diện, SQL injection theo thời gian, thiếu/sai token, header và tệp nhạy cảm, GET thay POST, XSS qua `ReturnUrl`/fragment, thêm trường ẩn, http→https. Giữ ràng buộc: không tải nặng, không gửi mật khẩu sai vào tài khoản thật (dùng tên không tồn tại, Q1 chưa chốt), không nhập mật khẩu qua http. Lane `security` của các phân hệ khác (vd 10 case Not test của Quy trình) vẫn cấm
+  2. **Được đặt lại mật khẩu bộ fixture `QA-AT-*`** về giá trị ghi trong `automation/qa/account.md` (mật khẩu bị đổi ngày 03/10, không rõ ai). Dùng `PUT /api/identity/users/{id}/change-password` — `PUT /api/identity/users/{id}` trả 200 nhưng bỏ qua trường mật khẩu. Vai trò và đơn vị đọc lại sau khi đổi: giữ nguyên cả 21 tài khoản. Bộ QA-AT có `lockoutEnabled=false` nên đăng nhập sai không khoá
+- **Ảnh hưởng:** `testcases/dang-nhap/chay-dang-nhap-bosung2.mjs` · `automation/phanquyen/dat-lai-mk-qaat.js` · lượt chạy lại `QT94, 148, 161–166`
+
+### D-15 · Cấu hình quy trình: lấy UI 05/10 làm kỳ vọng cho 13 case; chốt bộ cột lưới và bộ cờ (2026-10-06)
+- **Chốt:** 2026-10-06 · QA chọn «tất cả» trong `testcases/quy-trinh/de-xuat-sua_Q-MTTQ-120_20261006.md` (#1–#13). Chốt một phần `Q-MTTQ-120`
+- **Kết luận:**
+  1. **Lưới danh sách quy trình có 9 cột theo thứ tự:** MÃ QUY TRÌNH · TÊN QUY TRÌNH · CẤP ĐƠN VỊ · BẢN NHÁP · ĐÃ XB · ĐẦU VÀO · ĐANG HOẠT ĐỘNG · HỆ THỐNG · THAO TÁC
+  2. **Màn cấu hình không có cờ «Giao đơn vị phối hợp».** Bộ cờ hành động đặc biệt của mỗi bước gồm 7 cờ: Hủy tiếp nhận · Công khai hồ sơ · Công khai kết quả trả lời · Phân loại hồ sơ · Chỉnh sửa hồ sơ · Chuyển xử lý chính · Xử lý kết quả hồ sơ (tên mới của «Kết quả/hoàn thành»)
+  3. **Nút chuyển bước thêm qua popup** «+ Thêm chuyển bước» (Tên hiển thị, Đến bước, Màu, «Yêu cầu nhập lý do»), xoá bằng menu của từng dòng. Hủy popup không thêm dòng
+  4. Số dòng lưới không cố định; dòng khác QT_TINH, QT_XA (05/10: `QT_HUY`) chỉ ghi nhận — còn mở trong `Q-MTTQ-120`
+- **Ảnh hưởng:** `QT01, 06, 07, 34, 56, 61, 64, 65, 69, 90, 97, 98, 103` (ID sheet) trong `testcases/quy-trinh/tc-data/`. QT97, QT98 vẫn Blocked vì `Q-MTTQ-121`

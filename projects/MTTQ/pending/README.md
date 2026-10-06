@@ -501,8 +501,8 @@ vọng cứng.
 ### Q-MTTQ-120 · Cấu hình quy trình: Danh sách control hiện tại của màn Cấu hình quy trình
 - **Điền vào:** `README.md` §3 dòng «Quy trình (WF)» · `testcases/quy-trinh/blueprint_WFCFG_20261005.md` §3
 - **Phát sinh:** gen-testcase Cấu hình quy trình 2026-10-05
-- **Vấn đề:** Danh sách control dựng từ khảo sát 10/08 và 12/08; lượt dò 05/10 không chạy được. Có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Có cờ «Giao đơn vị phối hợp» không? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết
-- **Ảnh hưởng:** 3 case sheet «Quy trình» (QT07, QT12, QT103)
+- **Vấn đề:** Bộ cột lưới, bộ cờ (không có «Giao đơn vị phối hợp») và popup nút chuyển bước đã chốt ở `D-15`. Còn mở: có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Dòng `QT_HUY` trong lưới là quy trình hợp lệ hay dữ liệu thừa? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết
+- **Ảnh hưởng:** 2 case sheet «Quy trình» (QT01 phần QT_HUY chỉ ghi nhận, QT12)
 - **Cần ai trả lời:** QA cho phép dò chỉ đọc bằng admin, hoặc Dev
 - **Liên kết README:** ⚠ còn Q-MTTQ-120 (README §3)
 

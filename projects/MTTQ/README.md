@@ -92,7 +92,7 @@ Blocked 173 · Not Run 115 (`results/man-trong/2026-10-04/BATCH-NEGATIVE.md`).
 | Dashboard công khai | 2026-10-06, bộ PUB-01 chạy lại đủ (`results/dashboard-cong-khai/2026-10-06-chay-lai-full/`) | 315 case · Passed 261 · Failed 39 · Blocked 15. Payload an toàn thông tin và ô ngày lịch gốc theo `D-13`. ⚠ còn Q-MTTQ-142 |
 | Gửi kiến nghị, Tra cứu hồ sơ, Tin tức, Hướng dẫn sử dụng | 2026-10-04 | Menu 16/16 Passed. Happy control 36/36 Passed. Gửi khi đã đăng nhập 9/9 Passed (tạo `KN-20261004-39DA0649`, tiền tố `QA-AUTOTEST`). Negative gửi 8/8 Passed |
 | Đăng ký tài khoản | 2026-10-03 | Passed 26 · Failed 7 · Blocked 1 |
-| Đăng nhập | 2026-10-06 (bổ sung 21 case tự động) | Passed 53 · Failed 4 · Blocked 43. `DN_21`, `DN_23`, `DN_25` Failed cùng gốc: case chưa tính nút hiện mật khẩu, ô Ghi nhớ, link Quên mật khẩu (đề xuất Testcase Issue, chờ QA) |
+| Đăng nhập | 2026-10-06 (bổ sung 21 case tự động + đợt 2: 5 case tự động, 9 case bảo mật theo `D-14`) | Passed 65 · Failed 4 · Blocked 31. `DN_21`, `DN_23`, `DN_25` Failed cùng gốc: case chưa tính nút hiện mật khẩu, ô Ghi nhớ, link Quên mật khẩu (đề xuất Testcase Issue, chờ QA). Blocked còn lại chủ yếu chờ Q11/Q13/Q14 (email, SĐT đăng nhập) |
 
 Form gửi trên Web là **`/gui-phan-anh`**. Luật đang chấm: phải đăng ký/đăng nhập mới gửi được;
 ẩn danh chỉ che phía công khai (`D-RFT-92`). Sau đăng nhập, form tự điền họ tên, SĐT, địa chỉ, email;
@@ -114,7 +114,7 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 | Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy. Còn mở `Q-MTTQ-108…117` |
 | phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03 | Passed 72 · Failed 5 · Blocked 233 |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
-| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Còn mở `Q-MTTQ-120`, `122`, `123`, `126`, `129`, `131`, `138`, `139`, `141`; `Q-MTTQ-122` (xuất bản) chặn 13 case |
+| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Cột lưới, bộ 7 cờ hành động (không có «Giao đơn vị phối hợp»), popup nút chuyển bước: `D-15`. Sheet 06/10 sau lượt `202610061425`: Pass 105 · Fail 22 · Blocked 33 · Not Run 10. Còn mở `Q-MTTQ-120` (thêm/xoá bước, ô Màu, dòng QT_HUY), `122`, `123`, `126`, `129`, `131`, `138`, `139`, `141`; `Q-MTTQ-122` (xuất bản) chặn 13 case |
 
 Bộ `WF` cũ viết theo dãy bước cố định B1→B8 **không còn là bộ đang chạy**. Case quy trình hiện tại
 bám nhãn cấu hình trên `/admin/WorkflowConfig`.
@@ -281,7 +281,7 @@ BA ký thành luật riêng — dùng câu thông báo trên form, đừng bịa
 | **Có dữ liệu thật của người dùng** | **Có** |
 
 > ⛔ **UAT chứa dữ liệu thật của công dân.**
-> - **Không** chạy lane `security` — ngoại lệ duy nhất: payload ô tìm/ô mã/URL công khai của PUB-01 (`D-13`)
+> - **Không** chạy lane `security` — ngoại lệ: payload ô tìm/ô mã/URL công khai của PUB-01 (`D-13`) và 9 case bảo mật của Đăng nhập (`D-14`)
 > - **Không** chạy case tải nặng
 > - Che dữ liệu cá nhân **trước khi** ghi ra đĩa; dùng alias trong mọi file kết quả (`D-04`)
 > - Hồ sơ thật `KN-20260806-28235FF0` — **chỉ đọc, không mutate**

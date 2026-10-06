@@ -285,7 +285,9 @@ async function runMode(only, { SUA = false } = {}) {
     return { ok: true };
   }
   async function rowAction(p, text, action) {
-    const row = p.locator('#transition-list .cfg-action-row', { hasText: text }).first();
+    const row = typeof text === 'number'
+      ? p.locator('#transition-list .cfg-action-row').nth(text)
+      : p.locator('#transition-list .cfg-action-row', { hasText: text }).first();
     const toggle = row.locator('.cfg-row-menu-toggle');
     if (await toggle.count()) { await toggle.click(); await p.waitForTimeout(250); }
     const inMenu = p.locator('.dropdown-menu.show').getByText(action, { exact: false }).first();
@@ -433,8 +435,9 @@ async function runMode(only, { SUA = false } = {}) {
     const core = res?.status() === 200 && !isDeniedUrl(p.url()) && t && x && t[2] === 'TINH' && x[2] === 'XA' && t[1] === 'Quy trình cấp tỉnh' && x[1] === 'Quy trình cấp xã / phường';
     const nhan = rows.map((r) => `${r[0]} nháp ${r[3]} / XB ${r[4]}`).join('; ');
     if (!core) return R('Failed', `Lưới: ${rows.map((r) => r.slice(0, 5).join(' | ')).join(' ; ')}`, f);
-    if (codes.length !== 2) return DRIFT(`Lưới có ${codes.length} dòng (${codes.join(', ')}), case chờ đúng 2 dòng. Màn đã có nút «Thêm quy trình». QT_TINH, QT_XA đúng tên và cấp. Nhãn: ${nhan}`, f);
-    return R('Passed', `2 dòng đúng tên, cấp. Nhãn: ${nhan}`, f);
+    const coNhan = [t, x].every((r) => r[3] && r[4]);
+    const khac = codes.filter((c) => c !== 'QT_TINH' && c !== 'QT_XA');
+    return P(coNhan, `QT_TINH, QT_XA đúng tên, cấp. ${rows.length} dòng. Nhãn: ${nhan}. Dòng khác QT_TINH/QT_XA: ${khac.join(', ') || 'không'} (ghi nhận, Q-MTTQ-120)`, f);
   };
   C.QT02 = async () => {
     const s = await session('admin'); const p = s.page;
@@ -531,7 +534,6 @@ async function runMode(only, { SUA = false } = {}) {
     const pop = await popupText(p);
     const f = await shot(p, 'QT06', 'sau-f5');
     const same = JSON.stringify(a) === JSON.stringify(b);
-    if (same && !pop && a.length !== 2) return DRIFT(`F5 giữ nguyên ${a.length} dòng, nhãn giống trước, không báo lỗi. Case chờ 2 dòng (QT_HUY mới).`, f);
     return P(same && !pop, `Trước: ${a.map((r) => r.slice(0, 5).join('|')).join(' ; ')}. Sau F5 giống=${same}. Thông báo: «${pop || 'không'}».`, f);
   };
   C.QT07 = async () => {
@@ -539,7 +541,9 @@ async function runMode(only, { SUA = false } = {}) {
     await openList(p);
     const head = await p.evaluate(() => [...document.querySelectorAll('table thead th')].map((th) => th.innerText.trim()));
     const f = await shot(p, 'QT07', 'cot');
-    return PEND('Q-MTTQ-120', `Cột: ${head.join(' | ')}`, f);
+    const chuan = ['MÃ QUY TRÌNH', 'TÊN QUY TRÌNH', 'CẤP ĐƠN VỊ', 'BẢN NHÁP', 'ĐÃ XB', 'ĐẦU VÀO', 'ĐANG HOẠT ĐỘNG', 'HỆ THỐNG', 'THAO TÁC'];
+    const thuc = head.map((h) => h.toUpperCase());
+    return P(JSON.stringify(thuc) === JSON.stringify(chuan), `Cột: ${head.join(' | ')} (chuẩn D-15: ${chuan.join(' | ')})`, f);
   };
   C.QT08 = async () => {
     const s = await session('admin'); const p = s.page;
@@ -647,14 +651,12 @@ async function runMode(only, { SUA = false } = {}) {
   }
   C.QT34 = async () => {
     const { opts, f } = await handlerOptions('QT34');
-    const want = { MTTQ: /^MTTQ\b/, HĐND: /^HĐND\b/, UBND: /^UBND\b/, 'Sở/ngành': /^Sở\s*\/\s*ngành/i, 'Xử lý chính của bước trước': /^Xử lý chính của bước trước/ };
+    const want = { MTTQ: /^MTTQ\b/, HĐND: /^HĐND\b/, UBND: /^UBND\b/, 'Sở/ngành': /^Sở\s*\/\s*ngành/i, 'Xử lý chính của bước trước': /^Xử lý chính của bước trước/, 'Ban dân chủ giám sát và phản biện xã hội MTTQ': /^Ban dân chủ giám sát và phản biện xã hội MTTQ/ };
     const miss = Object.entries(want).filter(([, r]) => !opts.some((o) => r.test(o))).map(([k]) => k);
     const extra = opts.filter((o) => !Object.values(want).some((r) => r.test(o)));
     const d = dupes(opts);
     const msg = `${opts.length} giá trị: ${opts.join(' | ')}`;
-    if (miss.length || d.length) return R('Failed', `${msg}. Thiếu: ${miss.join(', ') || 'không'}. Trùng: ${d.join(', ') || 'không'}.`, f);
-    if (extra.length && extra.every((e) => /BAN_DAN_CHU/.test(e))) return DRIFT(`${msg}. Thừa «${extra.join(', ')}» — khớp D-09 (Ban dân chủ giữ B1), Test Data chưa cập nhật.`, f);
-    return P(!extra.length, `${msg}. Thừa: ${extra.join(', ') || 'không'}.`, f);
+    return P(!miss.length && !d.length && !extra.length, `${msg}. Thiếu: ${miss.join(', ') || 'không'}. Trùng: ${d.join(', ') || 'không'}. Thừa: ${extra.join(', ') || 'không'}.`, f);
   };
   C.QT35 = async () => {
     const { opts, f } = await handlerOptions('QT35');
@@ -756,7 +758,8 @@ async function runMode(only, { SUA = false } = {}) {
     await closeModal(p);
     const after = await trRows(p);
     ctxShared.modalDefault = m;
-    return DRIFT(`Bấm «+ Thêm chuyển bước» mở popup, không thêm dòng (số dòng ${before.rows.length} → ${after.rows.length}). Popup có: Tên hiển thị «${m.name}» (placeholder «${m.ph}»), Đến bước «${m.to}», Màu «${m.color}», Yêu cầu nhập lý do=${m.note}. Không có nút xoá trong popup (xoá ở menu dòng). Hủy popup không thêm dòng.`, f);
+    const ok = m.name === '' && m.ph === 'Nhãn nút trên hồ sơ' && !!m.to && !!m.color && m.note === false && after.rows.length === before.rows.length;
+    return P(ok, `Popup có: Tên hiển thị «${m.name}» (placeholder «${m.ph}»), Đến bước «${m.to}», Màu «${m.color}», Yêu cầu nhập lý do=${m.note}. Hủy: số dòng ${before.rows.length} → ${after.rows.length}.`, f);
   };
   C.QT57 = async () => {
     const p = await openXaB(1);
@@ -793,11 +796,16 @@ async function runMode(only, { SUA = false } = {}) {
   };
   C.QT61 = async () => {
     const p = await openXaB(1);
+    const n0 = (await trRows(p)).rows.length;
     await openAdd(p); await p.fill('#tr-name', 'QA-AUTOTEST đang gõ');
     const clickable = await p.locator('#btn-add-transition').click({ timeout: 2000, trial: true }).then(() => true).catch(() => false);
-    const f = await shot(p, 'QT61', 'popup-dang-go');
+    const f1 = await shot(p, 'QT61', 'popup-dang-go');
     await closeModal(p);
-    return DRIFT(`Đang gõ trong popup thì nút «+ Thêm chuyển bước» phía sau ${clickable ? 'vẫn bấm được' : 'bị popup che, không bấm được'} — kịch bản «thêm dòng khi dòng khác đang nhập dở» không còn áp dụng.`, f);
+    const n1 = (await trRows(p)).rows.length;
+    await openAdd(p); const m = await modal(p);
+    const f2 = await shot(p, 'QT61', 'mo-lai');
+    await closeModal(p);
+    return P(!clickable && n1 === n0 && m.name === '', `Nút «+ Thêm chuyển bước» phía sau bấm được khi popup mở=${clickable}. Hủy: số dòng ${n0} → ${n1}. Mở lại: Tên hiển thị «${m.name}».`, `${f1} · ${f2}`);
   };
   C.QT62 = async () => {
     const p = await openXaB(1);
@@ -831,7 +839,7 @@ async function runMode(only, { SUA = false } = {}) {
     const f = await shot(p, 'QT64', 'click-nhanh');
     await closeModal(p);
     const n1 = (await trRows(p)).rows.length;
-    return DRIFT(`Click nhanh 5 lần: ${modals} popup đang mở, số dòng ${n0} → ${n1}. Không còn cơ chế mỗi click một dòng.`, f);
+    return P(modals === 1 && n1 === n0, `Click nhanh 5 lần: ${modals} popup đang mở, số dòng ${n0} → ${n1} (sau Hủy).`, f);
   };
   C.QT65 = async () => {
     const p = await openXaB(1);
@@ -843,7 +851,7 @@ async function runMode(only, { SUA = false } = {}) {
     const e2 = await p.locator('#modal-add-transition.show').count() > 0;
     const f2 = await shot(p, 'QT65', 'space');
     await closeModal(p);
-    return DRIFT(`Enter trên nút mở popup=${e1}; Space mở popup=${e2}. Case chờ thêm dòng trực tiếp.`, `${f1} · ${f2}`);
+    return P(e1 && e2, `Enter trên nút mở popup=${e1}; Space mở popup=${e2}.`, `${f1} · ${f2}`);
   };
   C.QT69 = async () => {
     const s = await session('admin'); const p = s.page;
@@ -852,7 +860,7 @@ async function runMode(only, { SUA = false } = {}) {
     const orig = (await trRows(p)).rows;
     const r = await addTransition(p, 'QA-AUTOTEST a', 0);
     let guard = 0;
-    while ((await trRows(p)).rows.length && guard++ < 10) await rowAction(p, (await trRows(p)).rows[0].slice(0, 25), 'Xóa');
+    while ((await trRows(p)).rows.length && guard++ < 10) await rowAction(p, 0, 'Xóa');
     const mid = await trRows(p);
     const pop = await popupText(p);
     const f1 = await shot(p, 'QT69', 'rong');
@@ -944,13 +952,14 @@ async function runMode(only, { SUA = false } = {}) {
     const b = await flagsTable('QT_XA'); const fb = await shot(b.p, 'QT90', 'qt-xa');
     const short = { 'f-action-cancel': 'Hủy', 'f-action-public': 'CK hồ sơ', 'f-action-result-public': 'CK kết quả', 'f-action-classify': 'Phân loại', 'f-action-edit-petition': 'Sửa HS', 'f-action-transfer-primary': 'Chuyển XL chính', 'f-action-result': 'XL kết quả' };
     const tbl = (t) => t.rows.map((r) => `B${r.i}[${Object.entries(r.on).filter(([, v]) => v).map(([k]) => short[k] || k).join(',') || '—'}]`).join(' ');
-    const resLabel = a.labels['f-action-result'] || '';
-    const oneRule = /một bước|chỉ một|duy nhất/i.test(resLabel);
     const cntA = a.rows.filter((r) => r.on['f-action-result']).length; const cntB = b.rows.filter((r) => r.on['f-action-result']).length;
     const hints = Object.entries(a.labels).map(([k, v]) => `${short[k] || k}: «${v}»`).join(' · ');
-    const msg = `Mỗi cờ là checkbox (bật/tắt rõ). ${Object.keys(a.labels).length} cờ (case chờ 4). Chú thích: ${hints}. QT_TINH ${tbl(a)}. QT_XA ${tbl(b)}. Bước bật «Xử lý kết quả hồ sơ»: QT_TINH ${cntA}, QT_XA ${cntB}.`;
-    if (oneRule && (cntA !== 1 || cntB !== 1)) return R('Failed', msg + ' Chú thích vẫn ghi luật «một bước» nhưng số bước bật khác 1.', `${fa} · ${fb}`);
-    return DRIFT(msg + ' Chú thích không còn câu «Mỗi QT chỉ một bước»; tên cờ đổi «Kết quả/hoàn thành» → «Xử lý kết quả hồ sơ»; luật một bước chờ Q-MTTQ-132.', `${fa} · ${fb}`);
+    const chuan = ['Hủy tiếp nhận', 'Công khai hồ sơ', 'Công khai kết quả trả lời', 'Phân loại hồ sơ', 'Chỉnh sửa hồ sơ', 'Chuyển xử lý chính', 'Xử lý kết quả hồ sơ'];
+    const nhan = (t) => Object.values(t.labels);
+    const du = (t) => nhan(t).length === 7 && chuan.every((c) => nhan(t).some((l) => l.startsWith(c)));
+    const thieu = chuan.filter((c) => !nhan(a).some((l) => l.startsWith(c)) || !nhan(b).some((l) => l.startsWith(c)));
+    const msg = `Mỗi cờ là checkbox. QT_TINH ${nhan(a).length} cờ, QT_XA ${nhan(b).length} cờ. Thiếu so với D-15: ${thieu.join(', ') || 'không'}. Chú thích: ${hints}. QT_TINH ${tbl(a)}. QT_XA ${tbl(b)}. Bước bật «Xử lý kết quả hồ sơ»: QT_TINH ${cntA}, QT_XA ${cntB} (D-12: được nhiều bước).`;
+    return P(du(a) && du(b), msg, `${fa} · ${fb}`);
   };
   C.QT92 = async () => {
     const s = await session('admin'); const p = s.page;
@@ -1015,7 +1024,8 @@ async function runMode(only, { SUA = false } = {}) {
     const fm = await form(p); const st = await steps(p);
     const f = await shot(p, 'QT103', 'b4');
     const all = Object.values(fm.flags).map((x) => x.label.split(' ').slice(0, 6).join(' '));
-    return PEND('Q-MTTQ-120', `B4 «${st[3].name}» có ${all.length} cờ: ${all.join(' | ')}. Cờ «Giao đơn vị phối hợp»: ${all.some((t) => /phối hợp/i.test(t)) ? 'có' : 'không có'}`, f);
+    const phoiHop = all.some((t) => /phối hợp/i.test(t));
+    return P(all.length === 7 && !phoiHop, `B4 «${st[3].name}» có ${all.length} cờ: ${all.join(' | ')}. Cờ «Giao đơn vị phối hợp»: ${phoiHop ? 'có' : 'không có'} (D-15: 7 cờ, không có cờ phối hợp)`, f);
   };
   async function slaTable(id) {
     const s = await session('admin'); const p = s.page;
@@ -1594,7 +1604,7 @@ async function runMode(only, { SUA = false } = {}) {
     await s.page.goto(BASE + '/admin/WorkflowConfig', { waitUntil: 'domcontentloaded' });
     const d = await draftGet(s.page, 'QT_XA');
     const on = [...new Set(d.stepActions.filter((a) => a.actionCode === 'WRITE_PETITION_RESULT' && a.isActive).map((a) => a.stepCode))];
-    return DRIFT(`Case giả định QT_XA chỉ một bước bật «Kết quả/hoàn thành» (baseline B4). Bản nháp hiện có ${on.length} bước bật «Xử lý kết quả hồ sơ»: ${on.join(', ')}; chú thích trên màn không còn câu «Mỗi QT chỉ một bước» (QT90). Kỳ vọng «chỉ một bước bật» không áp dụng được — chờ Q-MTTQ-132. Không thao tác`, '');
+    return R('Blocked', `Case chuyển cờ «Xử lý kết quả hồ sơ» B4 → B3 cần Lưu nháp; runner chưa có luồng sửa cho case này (Q-MTTQ-121). Bản nháp hiện có ${on.length} bước bật: ${on.join(', ')}. Không thao tác`, '', { cause: 'SCOPE' });
   };
   C.QT98 = () => withDraft('QT98', 'QT_XA', async (s, snap) => {
     const on0 = new Set(snap.stepActions.filter((a) => a.actionCode === 'WRITE_PETITION_RESULT' && a.isActive).map((a) => a.stepCode));
@@ -1602,7 +1612,8 @@ async function runMode(only, { SUA = false } = {}) {
     let t;
     const r = await editSave(s, 'QT98', 'QT_XA', idx + 1, async (p) => { t = await setFlag(p, 'f-action-result', true); });
     const on1 = [...new Set(r.d.stepActions.filter((a) => a.actionCode === 'WRITE_PETITION_RESULT' && a.isActive).map((a) => a.stepCode))];
-    return PEND('Q-MTTQ-132', `Đang bật: ${[...on0].join(', ')}. Bật thêm ở ${r.stepCode} «${r.stepName}» (${t.was}→${t.now}). ${saveTxt(r.v)}. Sau lưu ${on1.length} bước bật: ${on1.join(', ')}`, r.f, !r.v.s5 && !r.v.stack);
+    const ok = r.v.ok && /Đã lưu bản nháp/.test(r.v.msg || '') && [...on0, r.stepCode].every((c) => on1.includes(c));
+    return P(ok, `Đang bật: ${[...on0].join(', ')}. Bật thêm ở ${r.stepCode} «${r.stepName}» (${t.was}→${t.now}). ${saveTxt(r.v)}. Sau lưu ${on1.length} bước bật: ${on1.join(', ')} (D-12: được nhiều bước)`, r.f);
   });
   async function crossModal(p) {
     await p.click('#btn-add-cross', { force: true });

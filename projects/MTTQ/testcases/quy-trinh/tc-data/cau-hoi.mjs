@@ -4,7 +4,7 @@
 import ds from './index.mjs';
 
 export const CAU_HOI = [
-  ['Q-MTTQ-120', 'Danh sách control hiện tại của màn Cấu hình quy trình', 'Danh sách control dựng từ khảo sát 10/08 và 12/08; lượt dò 05/10 không chạy được. Có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Có cờ «Giao đơn vị phối hợp» không? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết', 'QA cho phép dò chỉ đọc bằng admin, hoặc Dev'],
+  ['Q-MTTQ-120', 'Danh sách control hiện tại của màn Cấu hình quy trình', 'Bộ cột lưới, bộ cờ (không có «Giao đơn vị phối hợp») và popup nút chuyển bước đã chốt 06/10 → D-15. Còn mở: có nút thêm/xoá BƯỚC không? Ô «Màu» của nút chuyển bước là loại control gì? Dòng QT_HUY là quy trình hợp lệ hay dữ liệu thừa? UC-04 (thêm/xoá/sắp xếp bước, ≈18 case) chưa phủ vì chưa biết', 'QA cho phép dò chỉ đọc bằng admin, hoặc Dev'],
   ['Q-MTTQ-121', 'Được sửa bản nháp quy trình trên UAT không', 'Bản nháp `v1.1` trên UAT có thể là việc dở của người khác. Lưu nháp lần đầu trên quy trình chưa có nháp sinh nháp mới không xoá được (không vai trò nào có quyền 57). Cần người quyết: được sửa rồi hoàn nguyên không, được tạo nháp mới không', 'QA Lead / Admin dự án'],
   ['Q-MTTQ-122', 'Được xuất bản quy trình trên UAT không', 'Xuất bản đổi luồng của mọi hồ sơ mới trên UAT dùng chung có dữ liệu công dân thật. Ai chịu trách nhiệm hoàn nguyên, khung giờ nào được chạy, hay có hệ riêng để thử', 'QA Lead / PO'],
   ['Q-MTTQ-123', 'Phiên bản quy trình áp cho hồ sơ thế nào', 'Khách yêu cầu mỗi phiên bản có thời điểm hiệu lực, lịch sử thay đổi và xác định được hồ sơ áp dụng phiên bản nào (KH-05). Hồ sơ đang chạy bám bản cũ hay sang bản mới? Hiệu lực đặt thế nào? Xem lịch sử ở đâu? Màn Edit đang sửa bản nào? Sau xuất bản nháp còn không?', 'BA / Dev'],
