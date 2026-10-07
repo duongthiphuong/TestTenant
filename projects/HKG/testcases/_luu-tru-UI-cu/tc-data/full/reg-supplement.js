@@ -44,14 +44,14 @@ const SUPPLEMENT_META = [
     tag: 'EG',
     branch: 'Trạng thái tham dự',
     groupTag: 'ST/EG',
-    name: '✗ Xác nhận tham dự trên phiên đã hủy',
+    name: '✗ Xác nhận tham gia trên phiên đã hủy',
     pri: 'Medium',
     plat: 'Web',
     invalid: true,
     actor: 'thanh_vien',
     phi: 'QA-AUTOTEST-REG-F03-cancelled',
     steps:
-      '1. Chuẩn bị phiên **Đã hủy**\n2. User mở màn chờ\n3. Thử **Xác nhận tham dự**\n4. Chụp evidence',
+      '1. Chuẩn bị phiên **Đã hủy**\n2. User mở màn chờ\n3. Thử **Xác nhận tham gia**\n4. Chụp evidence',
     expectedResult: '3. Không xác nhận được. Thành công = **Failed**.',
   },
   {

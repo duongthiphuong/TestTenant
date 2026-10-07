@@ -21,11 +21,11 @@ const OUT = path.join(__dirname, 'results', `run-all-real-${STAMP}`);
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
 const PREFIX = `QA-AUTOTEST-ALL-${STAMP.slice(0, 16).replace(/:/g, '')}`;
 
-const fullReg = require('./testcases/tc-data/full/index.js');
-const gap = require('./testcases/tc-data/bo-sung-ui-gap.js');
-const shell = require('./testcases/tc-data/bo-sung-shell-ui.js');
-const missing = require('./testcases/tc-data/bo-sung-missing-jordan.js');
-const adminSmoke = require('./testcases/tc-data/bo-sung-admin-smoke.js');
+const fullReg = require('./testcases/_luu-tru-UI-cu/tc-data/full/index.js');
+const gap = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-ui-gap.js');
+const shell = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-shell-ui.js');
+const missing = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-missing-jordan.js');
+const adminSmoke = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-admin-smoke.js');
 
 /** Case phụ thuộc L-02 (Bắt đầu phiên thất bại) — chỉ note, không cố chạy nghiệp vụ trong phiên */
 const L02 = new Set([

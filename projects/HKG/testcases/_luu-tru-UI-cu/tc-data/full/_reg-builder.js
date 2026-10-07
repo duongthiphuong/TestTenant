@@ -78,7 +78,7 @@ function basePre(meta) {
   if (meta.blocked === 'd17') parts.push(D17_PROBE);
   if (meta.blocked === 'q18') {
     parts.push(
-      '\n- Q-HKG-18: nếu AccessDenied /scheduler → thử /meetings hoặc deep link — vẫn không vào → **Blocked** (Environment), không Failed'
+      '\n- Q-HKG-18: nếu AccessDenied /admin/scheduler → thử /admin/meetings hoặc deep link — vẫn không vào → **Blocked** (Environment), không Failed'
     );
   }
   if (meta.extraPre) parts.push(meta.extraPre);

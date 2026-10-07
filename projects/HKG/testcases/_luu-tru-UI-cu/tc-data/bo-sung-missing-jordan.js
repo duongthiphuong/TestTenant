@@ -60,7 +60,7 @@ module.exports = [
       '- Cùng phiên QA-AUTOTEST-uq-da-… · A và B đều ủy quyền cho C (chưa đồng ý)\n' +
       `${CHUA_BUILD}`,
     steps:
-      '1. A ủy quyền cho C (menu Ủy quyền)\n' +
+      '1. A ủy quyền cho C (màn chờ phiên → **Ủy quyền thay mặt**)\n' +
       '2. B ủy quyền cho C trên **cùng phiên**\n' +
       '3. Đăng nhập C — mở danh sách ủy quyền chờ\n' +
       '4. **Đồng ý** ủy quyền từ A\n' +
@@ -86,7 +86,7 @@ module.exports = [
     steps:
       '1. Đăng nhập người nhận — ghi phiên có/không trên lịch trước huỷ (nếu UI hiện khi chờ)\n' +
       '2. Đăng nhập `thanh_vien` (người ủy quyền)\n' +
-      '3. Mở menu **Ủy quyền** → **Huỷ** ủy quyền đã gửi\n' +
+      '3. Mở màn chờ phiên (nơi đã tạo ủy quyền qua **Ủy quyền thay mặt**) → **Huỷ** ủy quyền đã gửi\n' +
       '4. Đăng nhập lại người nhận\n' +
       '5. Kiểm thông báo + lịch/danh sách ủy quyền',
     expectedResult:
@@ -103,16 +103,16 @@ module.exports = [
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
       '- `thanh_vien` được mời phiên QA-AUTOTEST-uq-da-… hoặc fixture read-only (không vai quản trị)\n' +
-      '- Thử lối vào `/meetings` nếu bị AccessDenied → dùng màn chờ/deep link (Q-HKG-18)',
+      '- Thử lối vào `/admin/meetings` nếu bị AccessDenied → dùng màn chờ/deep link (Q-HKG-18)',
     steps:
       '1. Đăng nhập `thanh_vien`\n' +
-      '2. Thử mở `/meetings` — nếu AccessDenied, ghi BLOCKED bước grid và thử từ màn phiên user được phép\n' +
+      '2. Thử mở `/admin/meetings` — nếu AccessDenied, ghi BLOCKED bước grid và thử từ màn phiên user được phép\n' +
       '3. Tìm nút **Quản trị** trên dòng phiên hoặc trong phiên\n' +
       '4. Nếu thấy — thử mở tab **Tài liệu** quản trị và thao tác sửa',
     expectedResult:
       '3. **Không** có nút Quản trị, HOẶC mở bị **AccessDenied** / 403.\n' +
       '4. Không sửa được tài liệu/thành phần ở mức quản trị phiên.\n' +
-      'AccessDenied `/meetings` toàn trang → BLOCKED Environment (Q-HKG-18), không Failed nghiệp vụ nếu không quan sát được grid.',
+      'AccessDenied `/admin/meetings` toàn trang → BLOCKED Environment (Q-HKG-18), không Failed nghiệp vụ nếu không quan sát được grid.',
   },
   {
     group: 'UC-24 Missing Jordan › [EP] Hủy phiên + thông báo',
@@ -170,7 +170,7 @@ module.exports = [
       `${PRE_MEETINGS}`,
     steps:
       '1. Đăng nhập `chu_tri` (hoặc `thu_ky`)\n' +
-      '2. Mở **Điểm danh** / danh sách thành phần\n' +
+      '2. Mở **Điểm danh** / danh sách thành phần (Web: icon **Thành phần tham dự** trên thanh công cụ đáy phòng họp)\n' +
       '3. Chọn `thanh_vien` → thao tác **Báo vắng** / **Vắng mặt** / điểm danh hộ vắng (đúng nút UI)\n' +
       '4. Đăng nhập `thanh_vien` — xem trạng thái điểm danh/tham dự\n' +
       '5. Khác SM_41: case này do **điều hành chỉ định**, không phải user tự báo vắng',

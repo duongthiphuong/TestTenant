@@ -18,7 +18,7 @@ module.exports = {
     phi: 'QA-AUTOTEST-REG-copy-*',
     actor: 'admin_A',
     steps:
-      '1. Đăng nhập `admin_A` → `/meetings`\n' +
+      '1. Đăng nhập `admin_A` → `/admin/meetings`\n' +
       '2. Chọn phiên nguồn đã có (vd `QA-AUTOTEST-REG-F01-life-20260828`) → **Sao chép**\n' +
       '3. Quan sát form: **Tiêu đề trống**; không mang phiếu biểu quyết (UC Sao chép · D-20)\n' +
       '4. Để trống tiêu đề → **Lưu** — hệ chặn\n' +
@@ -88,7 +88,7 @@ module.exports = {
     qCode: 'Q-HKG-29',
     steps:
       '1. Đăng nhập user được mời phiên `QA-AUTOTEST-REG-F03`\n' +
-      '2. Mở màn chờ → nhấn **Xác nhận tham dự**\n' +
+      '2. Mở màn chờ → nhấn **Xác nhận tham gia**\n' +
       '3. Ghi trạng thái trên màn chờ và danh sách TP (nếu có)\n' +
       '4. Thử nhấn **Báo vắng** (hoặc đổi sang vắng)\n' +
       '5. Ghi nhận nhánh UI + chụp evidence',
@@ -169,7 +169,7 @@ module.exports = {
     steps:
       '0. Đối chiếu README §2 — `thanh_vien` không có quyền quản trị phiên\n' +
       '1. Đăng nhập `thanh_vien` (KHÔNG có quyền quản trị phiên)\n' +
-      '2. Mở `/meetings` — nếu AccessDenied toàn trang → **Blocked** Environment (Q-HKG-18), không Failed\n' +
+      '2. Mở `/admin/meetings` — nếu AccessDenied toàn trang → **Blocked** Environment (Q-HKG-18), không Failed\n' +
       '3. Tìm nút **Quản trị** trên dòng phiên `QA-AUTOTEST-REG-F06`\n' +
       '4. Nếu thấy nút — bấm và thử sửa một thành phần\n' +
       '5. Chụp evidence',

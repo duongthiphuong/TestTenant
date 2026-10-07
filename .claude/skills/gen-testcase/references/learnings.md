@@ -95,6 +95,24 @@ Từ batch Cấu hình quy trình MTTQ `/admin/WorkflowConfig` (2026-10-05, Jord
 | R-46 | Case «mặc định» dạng chung phải thật sự đọc từng control | 2026-10-05 | Ma trận control ghi «QT89 dạng chung» cho 4 cờ nhưng case chỉ đọc 1 cờ. Happy path của control bật/tắt đi từ trạng thái ngược (tắt → bật), không chỉ đổi nhãn khi đã bật |
 | R-47 | Dữ liệu gõ bộ gõ tiếng Việt: dán phần ASCII khi tắt bộ gõ | 2026-10-05 | Bật Telex rồi gõ «QA-AUTOTEST» ra «QA-AUTOTÉT» → Failed oan |
 | R-48 | Rà hết câu trả lời của khách cho màn đang gen, không chỉ dòng đã biết | 2026-10-05 | Blueprint chỉ dùng STT 5 (quy trình động), sót STT 2 (nhật ký SLA, ai được cấu hình SLA) → thêm QT131, QT164 |
+| R-49 | Bước dọn tìm theo chuỗi `QA-AUTOTEST <MÃ> <RUN_ID>`, không tìm theo TC-ID | 2026-10-06 | HKG wave 1 (Jordan #1–#42, QA chọn tất cả): tìm theo TC-ID không ra bản ghi vì tên bản ghi không chứa TC-ID đầy đủ; thiếu RUN_ID thì dọn nhầm bản ghi lượt khác. «Sau case» ghi rõ chuỗi tìm và kỳ vọng lưới 0 dòng (D-01/D-02) |
+| R-50 | Case phân trang và lưới tự tạo đủ bản ghi rồi lọc theo tiền tố | 2026-10-06 | Không dựa vào số bản ghi đang có trên môi trường (R-38). Tạo N+1 bản ghi QA-AUTOTEST, lọc theo tiền tố để có trang cuối kiểm soát được |
+| R-51 | Mỗi giá trị sai một case; không gộp hai giá trị sai vào một case | 2026-10-06 | Gộp thì không biết lỗi nào chặn lưu. Email sai định dạng tách thành KM_80…88, 149 |
+| R-52 | QA không duyệt gộp (G1/G2) thì sinh đủ từng nhánh | 2026-10-06 | Blueprint đề xuất gộp mà QA chỉ «ok» chung, không nêu tên G1/G2 → coi như không duyệt gộp |
+| R-53 | Đếm lại số case trong blueprint sau mỗi vòng review/bổ sung | 2026-10-06 | Blueprint ghi 398, thực sinh 409 → 443 → 461. Bảng tổng trong blueprint phải khớp workbook trước khi xuất |
+
+Từ HKG wave 2 Phiên họp (2026-10-07, Jordan 6/10, QA chọn «tất cả» #1–#30 + thêm #31–#39 + vá wave 1):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-54 | Hậu tố tên bản ghi luôn đứng **sau** `<RUN_ID>` | 2026-10-07 | `QA-AUTOTEST DSP_16 00 <RUN_ID>`, `… KM <RUN_ID>`, `… PH-A <RUN_ID>` không chứa chuỗi con `QA-AUTOTEST <MÃ> <RUN_ID>` → câu dọn ra 0 dòng = «sạch» giả. Viết `QA-AUTOTEST <MÃ> <RUN_ID> <hậu tố>`, cho cả phòng/khách/loại phụ trợ. Bổ sung R-49. Wave 1 dính 20 case qua `PHONG()` |
+| R-55 | Trạng thái do vai khác dựng thì khai case gốc làm tiên quyết | 2026-10-07 | 51 case cần phiên Công bố do `quan_ly` công bố — chưa ai chứng minh làm được. Tiên quyết «Đã chạy HKG_VDP_08 và PASS; Failed/Blocked → case này Blocked (E-05)», tránh Failed oan hàng loạt |
+| R-56 | Case cần thời điểm thật (Bắt đầu, quá giờ) chừa biên an toàn | 2026-10-07 | Bắt đầu trước giờ dự kiến khi Q-HKG-95 chưa chốt → Failed oan. Đặt giờ bắt đầu = hiện tại + 10 phút và ghi «chờ tới khi qua Giờ bắt đầu» |
+| R-57 | Mỗi trạng thái case tạo ra phải có đường dọn đã viết | 2026-10-07 | Phiên Đang diễn ra / Hoàn thành không có nút Hủy/Xóa. Viết đường dọn bằng API kèm đọc lại; chưa chứng minh được thì mở câu hỏi (Q-HKG-106) và ghi CLEANUP_FAILED, không bỏ trống |
+| R-58 | PENDING chỉ khóa phần đang hỏi, các vế khác vẫn chấm | 2026-10-07 | Câu «không chấm Pass/Fail» chung cả case mâu thuẫn vế chấm cứng phía sau. Viết «Riêng phần «X»: chép nguyên văn… Các vế còn lại vẫn chấm». Bổ sung R-28, R-32 |
+| R-59 | Case «không X» phải dựng nguồn có X | 2026-10-07 | «Bản sao không chép phiếu» khi nguồn không có phiếu, «lọc trạng thái» trên lưới 0 dòng → luôn đạt (E-01). Dựng dữ liệu có X; không dựng được → riêng vế đó Blocked |
+| R-60 | Case API trái quyền: «4xx (kỳ vọng 403), KHÔNG 2xx» + nhánh dọn khi server lỡ nhận | 2026-10-07 | Chốt cứng 403 làm Failed oan khi hệ trả 401/404. Server trả 2xx thì lấy id từ phản hồi, xóa bằng API, ghi Failed. Bản ghi tạo qua API cũng mang mã của chính case. Bổ sung R-33, R-42 |
+| R-61 | Ngày trong case viết tương đối | 2026-10-07 | Ngày cứng `15-10-2026` sẽ thành quá khứ. Dùng «ngày mai», «ngày mai + n», gõ tay dạng DD-MM-YYYY. Nội dung phiên cũng phải ghi ngày, không chỉ giờ |
 
 ---
 

@@ -65,7 +65,7 @@ module.exports = [
       '1. Đăng nhập · xác nhận vào Trang chủ\n' +
       '2. Mở menu user → **Đăng xuất**\n' +
       '3. Quan sát URL/màn hình\n' +
-      '4. Thử mở trực tiếp `/meetings` hoặc `/` (F5)\n' +
+      '4. Thử mở trực tiếp `/admin/meetings` hoặc `/admin` (F5)\n' +
       '5. Chụp màn hình',
     expectedResult:
       '2–3. Về màn **Đăng nhập** (hoặc trang public tương đương); không còn menu user đã đăng nhập.\n' +
@@ -136,7 +136,7 @@ module.exports = [
       `${PRE_WEB}\n` +
       '- Đã đăng nhập user có widget trang chủ (probe: «Lịch cá nhân», «Phiên họp hôm nay», «Xem tất cả»)',
     steps:
-      '1. Mở `/` (Trang chủ)\n' +
+      '1. Mở `/admin` (Trang chủ)\n' +
       '2. Tìm khối **Lịch cá nhân** — ghi số liệu Hôm nay / Tuần này / Đang diễn ra nếu có\n' +
       '3. Tìm khối **Phiên họp hôm nay** hoặc tương đương\n' +
       '4. Bấm **Xem tất cả** nếu có — ghi URL đích',
@@ -152,12 +152,12 @@ module.exports = [
     prerequisites:
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
-      '- `admin_A` · truy cập `/meetings`\n' +
+      '- `admin_A` · truy cập `/admin/meetings`\n' +
       '- Có ≥1 phiên nguồn để sao chép (vd fixture `QA-AUTOTEST-REG-F01-life-20260828`)\n' +
       '- UC Sao chép: **copy tất cả trừ Tiêu đề và phiếu biểu quyết** (`UseCaseUyQuyen` · D-20)\n' +
       `${CHUA_BUILD}`,
     steps:
-      '1. Mở `/meetings` · tìm phiên nguồn\n' +
+      '1. Mở `/admin/meetings` · tìm phiên nguồn\n' +
       '2. Nhấn **Sao chép** trên dòng grid\n' +
       '3. Quan sát form: **Tiêu đề trống** (không mang tiêu đề nguồn); các field khác đã copy\n' +
       '4. Để trống tiêu đề → nhấn **Lưu** — ghi nhận hệ chặn\n' +
@@ -187,6 +187,6 @@ module.exports = [
       '5. Ghi URL sau click',
     expectedResult:
       '3. Hiện trang lỗi 404 (hoặc trang lỗi hệ thống tương đương).\n' +
-      '4–5. Về **Trang chủ** `/` — không kẹt trang lỗi.',
+      '4–5. Về **Trang chủ** `/admin` — không kẹt trang lỗi.',
   },
 ];

@@ -165,4 +165,54 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Tên file xuất:** `testcase_HKG_shared_20260828.xlsx` (thay tên cũ `…smoke_shared…` khi đã gộp REG).
 - **Thứ tự sheet:** `HKG_SM_01…105` (smoke) → `HKG_REG_001…290` (full) · cùng worksheet «Test Cases».
 - **Script:** `gen_testcase_HKG_smoke_shared.js` nạp thêm `tc-data/full-*.js` theo wave; không duplicate ID.
+- **Thay bởi D-23 (2026-10-06):** file và script này đã chuyển vào `testcases/_luu-tru-UI-cu/`.
 
+
+### D-21 · Fixture phiên họp sau reset DB — QA tự seed lại (đóng Q-HKG-43)
+- **Chốt:** 2026-10-06 · QA (Phuong) — «Vác cái data cũ đã mất thì tự lên hệ thống seed lại data»
+- **Bối cảnh:** deploy FE iMeeting kèm reset DB — mất `QA_Qc`, `QA_QC2`, mọi phiên `QA-AUTOTEST-*`.
+- **Kết luận:** không dùng phiên demo `[DEMO-5] …` làm fixture. QA tự tạo, tên có tiền tố:
+  `QA-AUTOTEST-FIX-QC` (thay `QA_Qc`, chỉ đọc) · `QA-AUTOTEST-FIX-QC2` (thay `QA_QC2`, tiêu hao) ·
+  `QA-AUTOTEST-SEED-KEEP-SOURCE` (nguồn Sao chép). Đăng ký đủ 4 mục `D-01` ở README §7.
+- **Script:** `seed-fixtures-imeeting.js` (tạo qua API `meeting-config`, loại phiên + phòng lấy theo phiên demo Công bố).
+- **Hệ quả TC:** `HKG_SM_73` · `HKG_SM_74` · `bo-sung-ui-gap.js` · `reg-priority-gaps.js` đổi tên fixture (`K-06`, QA duyệt `tất cả` 2026-10-06).
+
+### D-22 · Tạo lại 7 user test trên hệ mới (đóng Q-HKG-41)
+- **Chốt:** 2026-10-06 · QA (Phuong) — chọn «Tạo lại 7 user»
+- **Bối cảnh:** 7 alias ngoài `admin_A` không còn tồn tại (hệ còn 12 user demo).
+- **Kết luận:** tạo lại bằng `admin_A`, **đúng username/mật khẩu trong `account.md`** (không sinh secret mới);
+  email giả `<username>@qa-autotest.local`; tên hiển thị `QA-AUTOTEST <vai trò>`; đơn vị «Phòng Công nghệ thông tin».
+- **Ánh xạ role hệ thống** (theo cách user demo đang gán): `chu_tri` → Lãnh đạo · `quan_ly` → Quản lý lịch của đơn vị ·
+  `thu_ky` · `ho_tro` · `thanh_vien` · `nguoi_duyet_tl` · `nguoi_uy_quyen` → Cán bộ. Vai **trong phiên**
+  (chủ trì, thư ký, hỗ trợ, người duyệt TL) gán theo từng phiên, không theo role hệ thống.
+- **Chưa làm:** gán `quan_ly` vào màn **QL lịch đơn vị** (`/admin/organization-unit-calendar-managers`) — **không cần để Công bố** (`D-24`), còn cần cho lịch đơn vị / ủy quyền đơn vị; chưa có
+  user thứ 2 khác đơn vị cho case ủy quyền cấp đơn vị (vẫn thuộc Q-HKG-01).
+- **Script:** `seed-users-imeeting.js` · bằng chứng `results/seed-users-imeeting-*`.
+
+### D-23 · Bộ TC iMeeting thay bộ cũ; bộ cũ chuyển vào lưu trữ (2026-10-06)
+- **Chốt:** 2026-10-06 · QA (Phuong) — chọn «Bộ mới, giữ bộ cũ», sau đó yêu cầu «dọn bản test case cũ đi».
+- **Kết luận:** bộ đang dùng là `testcases/testcase_HKG.xlsx` (workbook theo màn, sinh bằng `gen-testcase` manual,
+  tài liệu ở `testcases/imeeting/`). `testproject.yml` trỏ sang file này. Bộ cũ `testcase_HKG_shared_20260828.xlsx`
+  cùng script sinh, `tc-data/`, blueprint, charter, review, câu hỏi, RUN-STATUS, phân công, inventory **chuyển (không xóa)**
+  vào `testcases/_luu-tru-UI-cu/`: BUG-LIST (L-01/L-02/L-03) và pending (Q-HKG-22…40) còn trỏ ID cũ, các màn
+  wave 2–7 chưa có TC mới. Bộ cũ không sửa thêm, không chạy.
+- **Map:** `testcases/imeeting/MAP-cu-moi.md` (wave 1). Wave sau bổ sung map của màn mình.
+- **Thay đổi:** D-18 (một file smoke+full) chỉ còn giá trị lịch sử.
+
+### D-24 · Có quyền «Duyệt phiên họp» thì được Công bố phiên (đóng Q-HKG-105)
+- **Chốt:** 2026-10-07 · QA (Phuong) — «Nếu có quyền Duyệt phiên họp thì sẽ được công bố phiên họp»
+- **Kết luận:** thao tác «Công bố» gắn với **quyền Duyệt phiên họp** của tài khoản, không gắn với việc được gán ở màn
+  QL lịch đơn vị (`/admin/organization-unit-calendar-managers`).
+- **Hệ quả TC:** HKG_VDP_08 bỏ tiên quyết «gán `quan_ly` vào QL lịch đơn vị»; tiên quyết mới: `quan_ly` có quyền Duyệt
+  (dấu hiệu quan sát được: form phiên Chờ duyệt có «Công bố» · «Từ chối» — khảo sát 2026-10-06). 56 case dựng phiên
+  Công bố vẫn phụ thuộc HKG_VDP_08 PASS — phải chạy thật mới có bằng chứng (E-03).
+- **Còn mở:** các quyền khác của QLLDV theo spec CHNND_4 (hủy phiên — Q-HKG-99, xem tất cả — Q-HKG-94). Gán ở màn QL lịch
+  đơn vị còn cần cho lịch đơn vị / ủy quyền thay đơn vị (wave 3), không chặn Công bố.
+
+### D-25 · Nút «Công bố» của admin công bố thẳng, không qua duyệt (đóng Q-HKG-100)
+- **Chốt:** 2026-10-07 · QA (Phuong) — đồng ý hệ quả của D-24 cho admin
+- **Kết luận:** admin có quyền Duyệt nên nút «Công bố» (ở form Thêm mới và ở phiên Chờ duyệt) đưa phiên thẳng sang
+  «Công bố», không qua Chờ duyệt. «Gửi Duyệt» là đường của người **không** có quyền Duyệt: phiên sang Chờ duyệt, chờ
+  người có quyền Duyệt công bố.
+- **Hệ quả TC:** HKG_VDP_10, HKG_VDP_11 chuyển từ «ghi nhận» sang chấm Pass/Fail; HKG_VDP_68 sửa ghi chú. Tiên quyết
+  dựng phiên Công bố của wave 2 **giữ** đường `quan_ly` (K-06 — không đổi 56 case đã duyệt).

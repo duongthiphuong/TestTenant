@@ -237,7 +237,7 @@ module.exports = function regCatalog() {
   const F03T = 'Màn hình chờ';
   const f03ep = [
     ['Xem chi tiết phiên (thời gian, địa điểm, TP)', 'High'],
-    ['Xác nhận tham dự trên màn chờ', 'High'],
+    ['Xác nhận tham gia trên màn chờ', 'High'],
     ['Báo vắng trên màn chờ', 'Medium'],
     ['Xem giấy mời trên màn chờ', 'Medium'],
     ['Tài liệu cá nhân trên màn chờ', 'High'],
@@ -879,7 +879,7 @@ module.exports = function regCatalog() {
     ['Lọc lịch theo trạng thái phiên', 'Medium', 'Both'],
     ['Phân biệt phiên được mời vs phiên mình tạo', 'Medium'],
     ['Phiên nhận ủy quyền hiển thị đúng trên lịch', 'High'],
-    ['AccessDenied /scheduler — ghi Blocked (Q-HKG-18)', 'High', 'Web', 'q18'],
+    ['AccessDenied /admin/scheduler — ghi Blocked (Q-HKG-18)', 'High', 'Web', 'q18'],
     ['Export lịch (nếu có nút)', 'Low'],
     ['QL lịch xem lịch đơn vị', 'High', 'quan_ly'],
     ['Duyệt phiên từ lịch đơn vị', 'High', 'quan_ly'],

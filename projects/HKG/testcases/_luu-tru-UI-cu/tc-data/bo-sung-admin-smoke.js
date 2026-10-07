@@ -37,8 +37,8 @@ module.exports = [
     'HKG_SM_95',
     '[Web] Quản lý loại phiên họp — danh sách load',
     'Low',
-    'Quản lý loại phiên họp',
-    'từ submenu Phiên họp',
+    'Quản lý phiên họp › Loại phiên họp',
+    '`/admin/meeting-types`',
     'Grid/list loại phiên hiển thị hoặc empty state rõ.'
   ),
   adminSmoke(
@@ -46,8 +46,8 @@ module.exports = [
     'HKG_SM_96',
     '[Web] Quản lý phòng họp — danh sách load',
     'Low',
-    'Quản lý phòng họp',
-    '',
+    'Quản lý phiên họp › Phòng họp',
+    '`/admin/meeting-rooms`',
     'Grid phòng họp hiển thị hoặc empty state rõ.'
   ),
   adminSmoke(
@@ -55,8 +55,8 @@ module.exports = [
     'HKG_SM_97',
     '[Web] Quản lý khách mời — danh sách load',
     'Medium',
-    'Quản lý khách mời',
-    '',
+    'Quản lý phiên họp › Khách mời',
+    '`/admin/meeting-guests`',
     'Grid khách mời hiển thị hoặc empty state rõ.'
   ),
   adminSmoke(
@@ -64,8 +64,8 @@ module.exports = [
     'HKG_SM_98',
     '[Web] Quản lý mẫu phiếu — danh sách load',
     'Low',
-    'Quản lý mẫu phiếu',
-    'menu Phiếu biểu quyết',
+    'Quản lý phiếu › Mẫu phiếu',
+    '`/admin/votings`',
     'Grid mẫu phiếu hiển thị hoặc empty state rõ.'
   ),
   adminSmoke(
@@ -73,8 +73,8 @@ module.exports = [
     'HKG_SM_99',
     '[Web] Quản lý phiếu biểu quyết — danh sách load',
     'Medium',
-    'Quản lý phiếu biểu quyết',
-    '',
+    'Quản lý phiếu › Phiếu lấy ý kiến',
+    '`/admin/surveys` — tiêu đề «Danh sách phiếu lấy ý kiến»',
     'Grid phiếu hiển thị; ghi nhận cột trạng thái (D-10) nếu có.'
   ),
   adminSmoke(
@@ -83,7 +83,7 @@ module.exports = [
     '[Web] Thư viện tài liệu — màn danh sách load',
     'Medium',
     'Thư viện tài liệu',
-    '',
+    '`/admin/document-library`',
     'Danh sách thư mục/file hoặc empty state rõ.'
   ),
   adminSmoke(

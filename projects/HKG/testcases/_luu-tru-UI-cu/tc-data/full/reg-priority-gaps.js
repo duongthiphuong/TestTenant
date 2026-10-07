@@ -291,7 +291,7 @@ const PRIORITY_META = [
     pri: 'High',
     plat: 'Mobile',
     actor: 'thanh_vien',
-    phi: 'QA_QC2 hoặc QA-AUTOTEST Công bố',
+    phi: 'QA-AUTOTEST-FIX-QC2 hoặc QA-AUTOTEST Công bố',
     extraPre:
       '- APK đã cài (MuMu / thiết bị) — package `com.qc.vpso.ecabinet` hoặc bản QA cấp\n' +
       '- Phiên badge **Công bố** (D-08), chưa **Đang diễn ra**\n' +

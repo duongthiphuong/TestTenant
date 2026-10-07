@@ -19,7 +19,7 @@ const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `recheck-f01-life-${STAMP}`);
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
 
-const fullReg = require('./testcases/tc-data/full/index.js');
+const fullReg = require('./testcases/_luu-tru-UI-cu/tc-data/full/index.js');
 
 /** Case FAIL lần trước do grid trống / draft — recheck trên fixture */
 const RELATED_FAIL = [

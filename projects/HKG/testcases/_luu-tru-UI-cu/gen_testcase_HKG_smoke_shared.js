@@ -193,7 +193,7 @@ const TEST_CASES = [
     '[Both] Mở chi tiết phiên họp từ lịch',
     'High',
     PRE_ACC + '\n- Đã đăng nhập\n- Có phiên được mời trên lịch',
-    '1. Tại danh sách/lịch, chọn một phiên được mời\n2. Mở chi tiết / vào phiên',
+    '1. Tại danh sách/lịch, chọn một phiên được mời (Web: thẻ phiên trên Trang chủ hoặc sự kiện trên Lịch họp cá nhân)\n2. Mở chi tiết / vào phiên (Web: panel chi tiết — nút **Xác nhận tham gia** · **Ủy quyền thay mặt** · **Báo vắng**; sau khi xác nhận có **Tham gia phiên họp**)',
     '2. Hiển thị thông tin phiên (tiêu đề, thời gian); có lối vào tham dự hoặc màn chờ/tham dự tùy trạng thái phiên'
   ),
   tc(
@@ -222,7 +222,7 @@ const TEST_CASES = [
     'High',
     PRE_ACC +
       '\n- Đăng nhập Chủ trì (hoặc Thư ký)\n- Phiên ở trạng thái Đã công bố / chưa bắt đầu\n- Assert badge: «Đang diễn ra» (D-08)',
-    '1. Vào phiên với vai trò Chủ trì/Thư ký\n2. Nhấn Bắt đầu phiên họp\n3. Quan sát badge/trạng thái phiên',
+    '1. Vào phiên với vai trò Chủ trì/Thư ký (Web: mở phiên từ Trang chủ (thẻ phiên) hoặc Lịch họp cá nhân → **Xác nhận tham gia** (nếu chưa) → **Tham gia phiên họp**)\n2. Nhấn Bắt đầu phiên họp\n3. Quan sát badge/trạng thái phiên',
     '2–3. Phiên chuyển sang đang họp; badge hiển thị đúng «Đang diễn ra» (D-08)'
   ),
   tc(
@@ -231,7 +231,7 @@ const TEST_CASES = [
     '[Both] Điểm danh thủ công — xác nhận có mặt',
     'High',
     PRE_ACC + '\n- Phiên đang diễn ra\n- User là thành phần tham dự đã xác nhận tham gia (hoặc được phép điểm danh)',
-    '1. Mở phần Điểm danh\n2. Thực hiện xác nhận có mặt (tự điểm danh hoặc chủ trì điểm danh hộ theo đúng vai)\n3. Quan sát trạng thái điểm danh của user',
+    '1. Mở phần Điểm danh (Web: khung **Điểm danh/Chưa điểm danh** đầu cột phải phòng họp, hoặc panel **Thành phần tham dự**; Mobile: theo UI app)\n2. Thực hiện xác nhận có mặt (tự điểm danh hoặc chủ trì điểm danh hộ theo đúng vai)\n3. Quan sát trạng thái điểm danh của user\n(Web có 2 nút bàn tay chưa có tooltip — evidence ghi đúng nút đã bấm và kết quả UI, không tự gán nghĩa)',
     '3. Trạng thái điểm danh hiển thị đã xác nhận / có mặt (ký hiệu hoặc chữ theo UI — ví dụ tích xanh nếu web dùng icon đó)'
   ),
   tc(
@@ -240,7 +240,7 @@ const TEST_CASES = [
     '[Both] Điểm danh — báo vắng trong phiên đang họp',
     'Medium',
     PRE_ACC + '\n- Phiên đang diễn ra\n- User còn ở trạng thái chưa báo vắng',
-    '1. Mở Điểm danh\n2. Chọn Báo vắng\n3. Xác nhận nếu có popup',
+    '1. Mở Điểm danh (Web: khung **Điểm danh/Chưa điểm danh** / panel **Thành phần tham dự**; Mobile: theo UI app)\n2. Chọn Báo vắng (Web: ghi đúng nút bấm — chưa có tooltip)\n3. Xác nhận nếu có popup',
     '3. Trạng thái chuyển sang Báo vắng (ký hiệu/chữ theo UI)'
   ),
   tc(
@@ -250,7 +250,7 @@ const TEST_CASES = [
     'High',
     PRE_ACC +
       '\n- Phiên đang diễn ra\n- Đăng nhập Chủ trì / Thư ký / Quản trị (vai nhìn được danh sách thành phần + điểm danh)\n- Đã biết trước (ghi vào evidence trước khi assert): số người được mời; số đã xác nhận có mặt; số báo vắng / chưa điểm danh — từ chính thao tác test, không bịa',
-    '1. Mở Điểm danh / danh sách thành phần tham dự\n2. Đếm hoặc đọc số liệu UI: đã tham gia (có mặt) · chưa tham gia / chưa điểm danh · vắng (nếu UI tách)\n3. Đối chiếu với số liệu đã ghi ở điều kiện tiên quyết / nhật ký chạy\n4. Chụp màn hình thống kê hoặc danh sách có số đếm',
+    '1. Mở Điểm danh / danh sách thành phần tham dự (Web: icon **Thành phần tham dự** trên thanh công cụ đáy phòng họp)\n2. Đếm hoặc đọc số liệu UI (Web: counter **Tổng / Đã điểm danh / Vắng mặt / Chưa điểm danh**): đã tham gia (có mặt) · chưa tham gia / chưa điểm danh · vắng (nếu UI tách)\n3. Đối chiếu với số liệu đã ghi ở điều kiện tiên quyết / nhật ký chạy\n4. Chụp màn hình thống kê hoặc danh sách có số đếm',
     '2–3. Số trên UI khớp số đã biết từ dữ liệu chạy (sai lệch 1 người = Failed).\nKhông tự đặt ngưỡng «bao nhiêu là đủ» — chỉ đối chiếu đúng/sai với bộ đếm của lượt chạy.\nThiếu control thống kê trên UI → Blocked + ảnh, ghi rõ control tìm thấy.'
   ),
   tc(
@@ -259,7 +259,7 @@ const TEST_CASES = [
     '[Both] Cảnh báo khi thử Biểu quyết (hoặc Khởi chạy) mà chưa xác nhận tham dự',
     'Medium',
     PRE_ACC +
-      '\n- User được mời nhưng chưa Xác nhận tham dự và chưa đồng ý ủy quyền\n- Ưu tiên có phiếu Đang biểu quyết; nếu không có phiếu và user là điều hành thì thử Khởi chạy',
+      '\n- User được mời nhưng chưa Xác nhận tham gia và chưa đồng ý ủy quyền\n- Ưu tiên có phiếu Đang biểu quyết; nếu không có phiếu và user là điều hành thì thử Khởi chạy',
     '1. Vào phiên với user chưa xác nhận tham dự\n2. Ưu tiên: mở / thử Gửi Biểu quyết trên phiếu đang chạy\n3. Nếu không có phiếu để vote: với vai điều hành, thử Khởi chạy phiếu gắn phiên',
     '2 hoặc 3. Hệ thống chặn hoặc hiện cảnh báo; không hoàn tất biểu quyết/khởi chạy thành công (luật D-04).\nGhi rõ đã thử bước 2 hay 3.'
   ),
@@ -279,8 +279,8 @@ const TEST_CASES = [
     '[Both] Người tham gia đăng ký phát biểu',
     'High',
     PRE_ACC + '\n- Phiên đang diễn ra\n- Đăng nhập người tham dự đã xác nhận tham gia',
-    '1. Mở Diễn biến\n2. Nhập nội dung đăng ký phát biểu\n3. Nhấn Đăng ký',
-    '3. Feed/diễn biến hiện đăng ký của user; trạng thái chờ duyệt (hoặc tương đương UI)'
+    '1. Mở Diễn biến\n2. Nhập nội dung đăng ký phát biểu (Web: ô **«Nhập nội dung phát biểu…»** cuối khung Diễn biến)\n3. Nhấn Đăng ký (Web: nút gửi — mũi tên)',
+    '3. Feed/diễn biến hiện đăng ký của user; trạng thái chờ duyệt (hoặc tương đương UI). Web: xuất hiện trong **Danh sách đăng ký phát biểu** (panel Thành phần tham dự)'
   ),
   tc(
     G04a,
@@ -288,7 +288,7 @@ const TEST_CASES = [
     '[Both] Huỷ đăng ký phát biểu trước khi được duyệt',
     'Medium',
     PRE_ACC + '\n- User vừa đăng ký phát biểu và chưa bị duyệt/từ chối',
-    '1. Tại Diễn biến, chọn đăng ký đang chờ của mình\n2. Nhấn Huỷ đăng ký\n3. Xác nhận nếu có',
+    '1. Tại Diễn biến (Web: **Danh sách đăng ký phát biểu** trong panel Thành phần tham dự), chọn đăng ký đang chờ của mình\n2. Nhấn Huỷ đăng ký\n3. Xác nhận nếu có',
     '3. Đăng ký biến mất khỏi danh sách chờ hoặc chuyển trạng thái đã huỷ theo UI'
   ),
   tc(
@@ -335,7 +335,7 @@ const TEST_CASES = [
     '[Both] Xem danh sách tài liệu phiên đã duyệt',
     'High',
     PRE_ACC + '\n- Phiên có ≥1 tài liệu phiên ở trạng thái đã duyệt\n- User là thành phần được xem tài liệu đã duyệt',
-    '1. Mở mục Tài liệu trong phiên\n2. Chọn tab/phạm vi tài liệu phiên họp\n3. Quan sát danh sách',
+    '1. Mở mục Tài liệu trong phiên (Web: icon **Tài liệu** trên thanh công cụ đáy phòng họp; ngoài phòng: menu trái màn chờ **Tài liệu phiên họp**)\n2. Chọn tab/phạm vi tài liệu phiên họp\n3. Quan sát danh sách',
     '3. Thấy tên file tài liệu đã duyệt; không thấy tài liệu chờ duyệt của người khác (trừ khi đúng quyền)'
   ),
   tc(
@@ -363,7 +363,7 @@ const TEST_CASES = [
     'High',
     PRE_ACC +
       '\n- Phiên có ≥1 phiếu gắn phiên hoặc nội dung\n- Đăng nhập Chủ trì/Thư ký/điều hành phiếu',
-    '1. Mở mục Phiếu biểu quyết trong phiên\n2. Quan sát danh sách',
+    '1. Mở mục Phiếu biểu quyết trong phiên (Web: icon **Biểu quyết** trên thanh công cụ đáy phòng họp; ngoài phòng: menu trái **Phiếu lấy ý kiến**)\n2. Quan sát danh sách',
     '2. Hiển thị phiếu gắn phiên/nội dung; thấy tiêu đề phiếu và trạng thái'
   ),
   tc(
@@ -372,7 +372,7 @@ const TEST_CASES = [
     '[Both] Người tham gia thấy phiếu đang biểu quyết',
     'High',
     PRE_ACC + '\n- Có phiếu trạng thái Đang biểu quyết\n- User thuộc thành phần được biểu quyết và đã xác nhận tham dự',
-    '1. Mở Phiếu biểu quyết / phiếu của tôi trong phiên\n2. Tìm phiếu đang biểu quyết',
+    '1. Mở Phiếu biểu quyết / phiếu của tôi trong phiên (Web: icon **Biểu quyết** trên thanh công cụ đáy phòng họp)\n2. Tìm phiếu đang biểu quyết',
     '2. Phiếu xuất hiện với trạng thái Đang biểu quyết; có lối vào thực hiện biểu quyết'
   ),
   tc(
@@ -549,10 +549,10 @@ const TEST_CASES = [
   tc(
     G11,
     'HKG_SM_40',
-    '[Web] Xác nhận tham dự trên màn hình chờ',
+    '[Web] Xác nhận tham gia trên màn hình chờ',
     'High',
     PRE_ACC + '\n- Web · phiên Đã công bố · user chưa xác nhận',
-    '1. Mở màn hình chờ / chi tiết phiên trước giờ họp\n2. Nhấn Xác nhận tham dự\n3. Xác nhận nếu có popup',
+    '1. Mở màn hình chờ / chi tiết phiên trước giờ họp\n2. Nhấn **Xác nhận tham gia**\n3. Xác nhận nếu có popup',
     '3. Trạng thái tham dự = đã xác nhận / tham gia (đúng chuỗi UI)'
   ),
   tc(
@@ -580,7 +580,7 @@ const TEST_CASES = [
     '[Both] Thêm ghi chú cá nhân trong phiên đang họp',
     'High',
     PRE_ACC + '\n- Phiên đang diễn ra\n- User đã xác nhận tham dự',
-    '1. Mở mục Ghi chú cá nhân\n2. Thêm ghi chú với nội dung cụ thể: QA-AUTOTEST ghi chú smoke 20260820\n3. Lưu',
+    '1. Mở mục Ghi chú cá nhân (Web: icon **Ghi chú** trên thanh công cụ đáy phòng họp)\n2. Thêm ghi chú với nội dung cụ thể: QA-AUTOTEST ghi chú smoke 20260820\n3. Lưu',
     '3. Ghi chú xuất hiện trong danh sách ghi chú của user; đúng nội dung vừa nhập'
   ),
   tc(
@@ -590,7 +590,7 @@ const TEST_CASES = [
     'High',
     PRE_ACC +
       '\n- User A đã tạo ghi chú QA-AUTOTEST… trong phiên\n- User B cũng tham dự cùng phiên',
-    '1. Đăng nhập B\n2. Mở Ghi chú cá nhân trong cùng phiên\n3. Tìm nội dung ghi chú của A',
+    '1. Đăng nhập B\n2. Mở Ghi chú cá nhân trong cùng phiên (Web: icon **Ghi chú**)\n3. Tìm nội dung ghi chú của A',
     '3. B không thấy nội dung ghi chú của A trong danh sách ghi chú của B'
   ),
   tc(
@@ -599,7 +599,7 @@ const TEST_CASES = [
     '[Both] Sửa rồi xoá ghi chú cá nhân (cleanup QA-AUTOTEST)',
     'Medium',
     PRE_ACC + '\n- Có ghi chú tiền tố QA-AUTOTEST của chính user\n- D-01: dọn sau case',
-    '1. Mở ghi chú QA-AUTOTEST\n2. Sửa nội dung thành QA-AUTOTEST đã sửa\n3. Lưu\n4. Xoá ghi chú đó\n5. Xác nhận danh sách không còn ghi chú vừa xoá',
+    '1. Mở ghi chú QA-AUTOTEST (Web: icon **Ghi chú** trên thanh công cụ đáy phòng họp)\n2. Sửa nội dung thành QA-AUTOTEST đã sửa\n3. Lưu\n4. Xoá ghi chú đó\n5. Xác nhận danh sách không còn ghi chú vừa xoá',
     '3. Nội dung cập nhật đúng\n5. Ghi chú đã biến mất khỏi danh sách (cleanup xong)'
   ),
   tc(

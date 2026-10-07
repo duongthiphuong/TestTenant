@@ -17,7 +17,7 @@ module.exports = [
   {
     group: 'UC-15 Ủy quyền tham dự phiên › [EP] Tạo ủy quyền',
     id: 'HKG_SM_59',
-    caseName: '[Web] Người tham dự tạo ủy quyền cho phiên họp từ menu Ủy quyền',
+    caseName: '[Web] Người tham dự tạo ủy quyền cho phiên họp từ màn chờ (Ủy quyền thay mặt)',
     priority: 'High',
     prerequisites:
       `${PRE_ACC}\n` +
@@ -27,7 +27,7 @@ module.exports = [
       `${CHUA_BUILD}`,
     steps:
       '1. Đăng nhập `thanh_vien`\n' +
-      '2. Mở menu **Ủy quyền** (header/sidebar)\n' +
+      '2. Mở màn chờ phiên (Trang chủ/Lịch → panel chi tiết) → nút **Ủy quyền thay mặt** (hệ iMeeting không còn menu Ủy quyền ở header/sidebar)\n' +
       '3. Chọn phiên QA-AUTOTEST-uyquyen…\n' +
       '4. Chọn người nhận ủy quyền (alias đã chuẩn bị)\n' +
       '5. Gửi / Lưu ủy quyền\n' +
@@ -96,13 +96,13 @@ module.exports = [
     prerequisites:
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
-      '- Phiên QA-AUTOTEST-thuky-YYYYMMDD · **Chỉ** `thu_ky` được gán vai **Thư ký** (không dùng fixture `QA_Qc`)\n' +
+      '- Phiên QA-AUTOTEST-thuky-YYYYMMDD · **Chỉ** `thu_ky` được gán vai **Thư ký** (không dùng fixture `QA-AUTOTEST-FIX-QC`)\n' +
       '- Phiên **Công bố** · chưa bắt đầu\n' +
       `${PRE_MEETINGS}\n` +
       `${CHUA_BUILD}`,
     steps:
       '1. Đăng nhập `thu_ky` (không dùng `chu_tri`)\n' +
-      '2. Vào phiên QA-AUTOTEST-thuky… qua lối vào Q-HKG-18\n' +
+      '2. Vào phiên QA-AUTOTEST-thuky… qua lối vào Q-HKG-18 (Web: mở phiên từ Trang chủ (thẻ phiên) hoặc Lịch họp cá nhân → **Xác nhận tham gia** (nếu chưa) → **Tham gia phiên họp**)\n' +
       '3. Nhấn **Bắt đầu phiên họp**\n' +
       '4. Quan sát badge/trạng thái phiên',
     expectedResult:
@@ -124,7 +124,7 @@ module.exports = [
       `${PRE_MEETINGS}`,
     steps:
       '1. Đăng nhập `thu_ky`\n' +
-      '2. Mở **Điểm danh** / danh sách thành phần trên phiên QA-AUTOTEST-thuky…\n' +
+      '2. Mở **Điểm danh** / danh sách thành phần trên phiên QA-AUTOTEST-thuky… (Web: icon **Thành phần tham dự** trên thanh công cụ đáy phòng họp)\n' +
       '3. Chọn một thành phần chưa có mặt → **Xác nhận có mặt** (điểm danh hộ)\n' +
       '4. Đăng nhập user vừa được điểm danh hộ — mở cùng phiên (Q-HKG-18)\n' +
       '5. Nếu bước 4 AccessDenied / không vào được phiên → ghi **BLOCKED** (Environment Issue), không chấm Failed nghiệp vụ cho bước 3',
@@ -148,9 +148,9 @@ module.exports = [
       `${PRE_MEETINGS}`,
     steps:
       '1. Đăng nhập `ho_tro`\n' +
-      '2. Vào phiên QA-AUTOTEST-hotro… (ưu tiên `/meetings` — không bắt buộc `/scheduler`)\n' +
-      '3. Mở **Điểm danh** — quan sát danh sách (read-only cũng Passed)\n' +
-      '4. Mở **Tài liệu** — tab tài liệu phiên họp',
+      '2. Vào phiên QA-AUTOTEST-hotro… (ưu tiên `/admin/meetings` — không bắt buộc `/admin/scheduler`)\n' +
+      '3. Mở **Điểm danh** — quan sát danh sách (read-only cũng Passed) (Web: panel **Thành phần tham dự** — counter Tổng / Đã điểm danh / Vắng mặt / Chưa điểm danh)\n' +
+      '4. Mở **Tài liệu** — tab tài liệu phiên họp (Web: icon **Tài liệu** trên thanh công cụ đáy phòng họp)',
     expectedResult:
       '3. Thấy danh sách thành phần / trạng thái điểm danh; **không** bắt buộc có nút sửa điểm danh hộ.\n' +
       '4. Thấy ≥1 tài liệu trạng thái đã duyệt; mở preview được hoặc thấy tên file.\n' +
@@ -275,16 +275,16 @@ module.exports = [
   {
     group: 'UC-19 Lịch cá nhân & thông báo › [CL] Chế độ xem lịch Web',
     id: 'HKG_SM_70',
-    caseName: '[Web] Đổi chế độ xem lịch cá nhân trên /scheduler (5 chế độ probe)',
+    caseName: '[Web] Đổi chế độ xem lịch cá nhân trên /admin/scheduler (5 chế độ probe)',
     priority: 'Medium',
     prerequisites:
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
       '- User có quyền **Quản lý lịch họp cá nhân** (`MeetingManage.MANAGER_PERSONAL_SCHEDULE`)\n' +
-      '- Nếu AccessDenied `/scheduler` → Blocked\n' +
+      '- Nếu AccessDenied `/admin/scheduler` → Blocked\n' +
       `${CHUA_BUILD}`,
     steps:
-      '1. Mở `/scheduler`\n' +
+      '1. Mở `/admin/scheduler`\n' +
       '2. Chọn xem **Tuần** — chụp khung thời gian\n' +
       '3. Chọn xem **Ngày** — chụp khung\n' +
       '4. Chọn xem **Tháng** — chụp khung\n' +
@@ -299,17 +299,17 @@ module.exports = [
   {
     group: 'UC-19 Lịch cá nhân & thông báo › [EP] Phản hồi tham dự trên lịch',
     id: 'HKG_SM_71',
-    caseName: '[Web] Xác nhận tham dự trên lịch cá nhân — legend đổi sang «Tham gia»',
+    caseName: '[Web] Xác nhận tham gia trên lịch cá nhân — legend đổi sang «Tham gia»',
     priority: 'High',
     prerequisites:
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
       '- `thanh_vien` được mời phiên QA-AUTOTEST-lich-… (tương lai) · **chưa** phản hồi\n' +
-      '- Khác `HKG_SM_40`: SM_40 = màn **chờ phiên**; case này = **lịch** `/scheduler` (hoặc widget lịch trang chủ cùng legend)\n' +
+      '- Khác `HKG_SM_40`: SM_40 = màn **chờ phiên**; case này = **lịch** `/admin/scheduler` (hoặc widget lịch trang chủ cùng legend)\n' +
       `${PRE_SCHEDULER}`,
     steps:
       '1. Mở lịch — ghi legend trước (Chưa phản hồi / Vắng mặt / Tham gia)\n' +
-      '2. Mở phiên QA-AUTOTEST-lich… từ lịch → **Xác nhận tham dự**\n' +
+      '2. Mở phiên QA-AUTOTEST-lich… từ lịch → **Xác nhận tham gia**\n' +
       '3. Quay lại lịch cùng phiên\n' +
       '4. Chụp màu/chú thích sự kiện',
     expectedResult:
@@ -326,7 +326,7 @@ module.exports = [
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
       `${depends('HKG_SM_67', 'phiên DUYET1 vừa Công bố — user được mời trong fixture')}\n` +
-      '- Hoặc: `admin_A` công bố phiên QA-AUTOTEST-tb-… có `thanh_vien`/`chu_tri` — không dùng fixture `QA_Qc`\n' +
+      '- Hoặc: `admin_A` công bố phiên QA-AUTOTEST-tb-… có `thanh_vien`/`chu_tri` — không dùng fixture `QA-AUTOTEST-FIX-QC`\n' +
       `${PRE_MEETINGS}`,
     steps:
       '1. Đăng nhập user được mời (vd `thanh_vien`)\n' +
@@ -344,23 +344,23 @@ module.exports = [
   {
     group: 'UC-20 Quản trị phiên (Web) › [EP] Tab quản trị',
     id: 'HKG_SM_73',
-    caseName: '[Web] Mở Quản trị phiên — tab Thành phần khớp tên hiển thị fixture QA_Qc',
+    caseName: '[Web] Mở Quản trị phiên — tab Thành phần khớp tên hiển thị fixture QA-AUTOTEST-FIX-QC',
     priority: 'High',
     prerequisites:
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
       '- `admin_A`\n' +
-      '- Fixture read-only **`QA_Qc`** trên `/meetings` (case này không đổi trạng thái phiên)\n' +
+      '- Fixture read-only **`QA-AUTOTEST-FIX-QC`** trên `/admin/meetings` (case này không đổi trạng thái phiên — README mục fixture)\n' +
       '- Chuẩn bị bảng đối chiếu alias → **tên hiển thị** trên UI (vd `chu_tri` → «QA chủ trì») trước khi assert',
     steps:
-      '1. Mở `/meetings` · tìm QA_Qc\n' +
-      '2. Nhấn **Quản trị** trên dòng phiên\n' +
-      '3. Ghi URL — xác minh có tham số quản trị phiên (vd `administrationMeetingId=` nếu build dùng)\n' +
+      '1. Mở `/admin/meetings` · tìm QA-AUTOTEST-FIX-QC\n' +
+      '2. Nhấn nút **Quản trị** (biểu tượng bánh răng) ở cột Hành động trên dòng phiên\n' +
+      '3. Ghi URL — xác minh có tham số `administrationMeetingId=` của đúng phiên\n' +
       '4. Chọn tab **Thành phần tham dự**\n' +
       '5. Đối chiếu chip/tên hiển thị với bảng alias → tên (bước tiên quyết)',
     expectedResult:
-      '2–3. Màn Quản trị mở được; URL/tham số phản ánh đúng phiên QA_Qc.\n' +
-      '4–5. Tab hiển thị đủ thành phần fixture theo **tên hiển thị** đã chuẩn bị.\n' +
+      '2–3. Panel Quản trị mở được (tiêu đề = tên phiên + badge trạng thái); URL/tham số phản ánh đúng phiên QA-AUTOTEST-FIX-QC.\n' +
+      '4–5. Tab hiển thị đủ thành phần fixture theo **tên hiển thị** đã chuẩn bị; ghi counter **Tổng / Tham gia / Vắng mặt / Chưa phản hồi** đo được.\n' +
       'Thiếu thành phần so với fixture → **BLOCKED** (thiếu dữ liệu fixture / Q-HKG-01), không ghi Failed nghiệp vụ.',
   },
   {
@@ -371,15 +371,15 @@ module.exports = [
     prerequisites:
       `${PRE_ACC}\n` +
       `${PRE_WEB}\n` +
-      '- `admin_A` · mở **Quản trị** fixture read-only **`QA_Qc`** (không sửa phiên)\n' +
+      '- `admin_A` · mở **Quản trị** fixture read-only **`QA-AUTOTEST-FIX-QC`** (không sửa phiên)\n' +
       '- Ghi nhận số dòng tài liệu/phiếu **đo được** — không assert ngưỡng số nếu spec chưa chốt',
     steps:
-      '1. Mở **Quản trị** phiên QA_Qc\n' +
+      '1. `/admin/meetings` · nút **Quản trị** (bánh răng) trên dòng phiên QA-AUTOTEST-FIX-QC\n' +
       '2. Chọn tab **Tài liệu** — đợi load xong\n' +
       '3. Chọn tab **Phiếu biểu quyết** — đợi load xong\n' +
       '4. Ghi số dòng hoặc empty state + ảnh mỗi tab',
     expectedResult:
-      '2. Tab Tài liệu: HTTP/UI load thành công — có danh sách file **hoặc** empty state có nhãn rõ; **không** 5xx/ spinner vô hạn.\n' +
+      '2. Tab Tài liệu: HTTP/UI load thành công — có danh sách file **hoặc** empty state có nhãn rõ; **không** 5xx/ spinner vô hạn. Ghi counter **Tổng / Đã duyệt / Từ chối / Chờ duyệt** đo được.\n' +
       '3. Tab Phiếu biểu quyết: tương tự.\n' +
       '4. Evidence ghi số dòng đo được (có thể = 0).',
   },
