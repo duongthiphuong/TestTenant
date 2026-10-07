@@ -130,8 +130,8 @@ async function probeUser(alias, user) {
     session.passwordFieldCount = n;
     if (n >= 3) {
       await current.fill('SaiCu@1').catch(() => {});
-      await neu.fill('QaAtTest@2026-NEW').catch(() => {});
-      await confirm.fill('QaAtTest@2026-DIFF').catch(() => {});
+      await neu.fill('QA-AUTOTEST-Moi#2026').catch(() => {});
+      await confirm.fill('QA-AUTOTEST-Khac#2026').catch(() => {});
       const submit = page.locator('button[type=submit], input[type=submit]').first();
       await submit.click().catch(() => {});
       await page.waitForTimeout(1200);

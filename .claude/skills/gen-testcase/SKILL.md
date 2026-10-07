@@ -105,6 +105,8 @@ File mẫu: `shared/workbook-mau/testcase_MAU.xlsx`, sinh lại bằng `node sha
 
 Google Sheet dùng chung realtime: người trong nhóm tải file lên Google Drive (Mở bằng Google Trang tính), chia sẻ, rồi gửi link. Chưa có link thì file Excel trong repo là bản đang dùng. Không tự tạo sheet Google khi chưa có quyền tài khoản. Không ghi link Google Sheet có quyền sửa công khai vào file nào trong repo.
 
+**Giữ nguyên định dạng Google Sheet (QA chốt 06/10/2026).** Giao diện trên Google Sheet do QA chỉnh tay là bản chuẩn. Agent chỉ được **ghi giá trị vào ô** (`ghiKetQua`, `dienThucTe`, `suaNoiDung`, `ghiTheoKhoa`, `themCase`, `themBug`, `capNhatBug`). Không đổi màu, font, độ rộng cột, wrap, merge, dòng cố định, validation, không thêm/xoá/đổi tên cột hay sheet. Các action dựng lại khung — `taoSheetChucNang`, `datDanhSachModule`, `thayKhungBang11Cot`, `sapXepSheet`, `taoTongQuan`, `taoSheetViettel`, script `day-sheet.mjs` — chỉ chạy khi QA yêu cầu đích danh trong lượt đó. Trước khi ghi, đọc cấu trúc bằng `xemSheet`; không thấy đúng cột ID / Kết quả Dev / Kết quả thực tế thì dừng và hỏi QA, không tự thêm cột.
+
 ## Shared: Bảng học tích lũy (learnings.md)
 
 Mỗi mode sau gen → ghi vào `references/learnings.md` (chung cho 4 mode):

@@ -1,15 +1,15 @@
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { chromium } = require("C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/playwright-core");
-const ExcelJS = require("C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
+const { chromium } = require(process.env.PUB_PLAYWRIGHT || "C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/playwright-core");
+const ExcelJS = require(process.env.PUB_EXCELJS || "C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
 const BASE = "https://ubmattran-caobang.ddns.net";
-const XLSX = "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
-const SHEET = "PUB-01 Dashboard công khai";
-const OUT = "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/results/dashboard-cong-khai/2026-10-03-run";
+const XLSX = process.env.PUB_XLSX || "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
+const SHEET = process.env.PUB_SHEET || "PUB-01 Dashboard công khai";
+const OUT = process.env.PUB_OUT || "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/results/dashboard-cong-khai/2026-10-03-run";
 const CODE = "KN-20260924-FECB7016";
 const ANON = "KN-20260917-09FD954C";
 
@@ -189,6 +189,8 @@ async function main() {
   };
 
   await page.goto(BASE + "/ho-so/" + ANON, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.getByText(ANON).first().waitFor({ timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1500);
   const anon = await page.evaluate(() => {
     const main = document.querySelector("main") || document.body;
     const text = main.innerText.replace(/\s+/g, " ");
@@ -307,7 +309,7 @@ async function main() {
   }
   const report = wb.getWorksheet("Report");
   const when = started.toISOString();
-  report.addRow([when, BASE + "/", "khong-dang-nhap", SHEET, "PUB01_*", "xem BATCH-REPORT", "", "Lượt chạy giao diện PUB-01"]);
+  if (report) report.addRow([when, BASE + "/", "khong-dang-nhap", SHEET, "PUB01_*", "xem BATCH-REPORT", "", "Lượt chạy giao diện PUB-01"]);
   await wb.xlsx.writeFile(XLSX);
   fs.writeFileSync(path.join(OUT, "ket-qua.json"), JSON.stringify(results.map(({ id, status, evidence }) => ({ id, status, evidence })), null, 2));
 

@@ -39,6 +39,35 @@ const TIEN_TO_TK = 'QA-AT-';
 /** Dấu hiệu nội dung của hồ sơ test — phải thấy trên chính trang chi tiết mới cho xoá. */
 const MARK = 'QA-AUTOTEST';
 
+/** Xoá mềm rồi đọc lại — chỉ coi là xong khi server báo isDeleted. */
+async function xoaMem(c, id) {
+  const truoc = await c.json('GET', `/api/app/petition/${id}`);
+  if (truoc.data?.isDeleted === true) return { ok: true, status: 'đã xoá từ trước', isDeleted: true };
+  const res = await c.json('POST', `/api/app/petition/${id}/soft-delete`, { reason: `${MARK} dọn dữ liệu kiểm thử` });
+  const lai = await c.json('GET', `/api/app/petition/${id}`);
+  const isDeleted = lai.status === 404 || lai.data?.isDeleted === true;
+  return { ok: (res.status === 204 || res.status === 200) && isDeleted, status: res.status, isDeleted };
+}
+
+/**
+ * Hồ sơ còn sống mà tiêu đề hoặc người gửi BẮT ĐẦU bằng MARK. Filter của server khớp chuỗi con
+ * trong cả nội dung, nên một hồ sơ thật có trích dẫn "QA-AUTOTEST" trong nội dung cũng lọt vào —
+ * chỉ tin tiền tố đầu chuỗi. Server giới hạn 100 dòng mỗi trang.
+ */
+async function quetSot(c) {
+  const all = new Map();
+  for (let skip = 0; skip < 5000; skip += 100) {
+    const r = await c.json('GET', '/api/app/petition?' + new URLSearchParams({
+      AccessMode: 'Processing', Filter: MARK, IncludeDeleted: 'false',
+      Sorting: 'CreationTime DESC', SkipCount: String(skip), MaxResultCount: '100',
+    }));
+    const items = r.data?.items || [];
+    for (const p of items) all.set(p.id, p);
+    if (!items.length || skip + 100 >= (r.data?.totalCount || 0)) break;
+  }
+  return [...all.values()].filter((p) => String(p.title || '').startsWith(MARK) || String(p.senderDisplayName || '').startsWith(MARK));
+}
+
 (async () => {
   const c = new Client('admin');
   const login = await c.login(USER, PASS);
@@ -81,8 +110,9 @@ const MARK = 'QA-AUTOTEST';
       // mọi hồ sơ, nên cả lượt dọn báo "✗ … xoá tay" mà không ai đọc kỹ ⇒ dữ liệu test tồn đọng
       // qua nhiều đợt (13 hồ sơ QA-AUTOTEST còn sống tính tới 2026-08-13). Bắt bằng Playwright
       // network log 2026-08-13, xác nhận trả 204.
-      const res = await c.json('DELETE', `/api/app/petition/${p.id}`);
-      const ok = res.status === 204 || res.status === 200;
+      // 2026-10-06: `DELETE /api/app/petition/{id}` đã bị gỡ (trả 404). Route mới lấy từ swagger.
+      const res = await xoaMem(c, p.id);
+      const ok = res.ok;
       console.log(`  ${ok ? '✓' : '✗'} ${p.code || p.id}${ok ? '' : ` — status ${res.status}, xoá tay tại /admin/Petitions`}`);
       if (!ok) remain.push(p);
     }
@@ -91,19 +121,21 @@ const MARK = 'QA-AUTOTEST';
     // `created-petitions.json` nằm trong .gitignore nên chỉ tồn tại trên máy đã chạy fixture;
     // chạy dọn từ máy khác, hoặc sau khi script gãy giữa chừng, thì sổ luôn thiếu. Quét thẳng
     // theo tiền tố mới biết thực sự còn sót gì.
-    const quet = await c.json('GET', '/api/app/petition?' + new URLSearchParams({
-      accessMode: 'Processing', filter: MARK, includeDeleted: 'false',
-      sorting: 'CreationTime DESC', skipCount: '0', maxResultCount: '100',
-    }));
-    const sot = (quet.data?.items || []).filter((p) => `${p.title || ''} ${p.contentPreview || ''} ${p.senderDisplayName || ''}`.includes(MARK));
+    const sot = await quetSot(c);
     if (sot.length) {
       console.log(`\n  Sweeper: còn ${sot.length} hồ sơ mang "${MARK}" trên hệ thống ngoài sổ cục bộ`);
       // Dùng `p.id` (GUID) chứ KHÔNG phải `p.petitionId` — field đó chứa MÃ hồ sơ dạng
       // `KN-2026…`, gửi lên thì server trả 400 "The value 'KN-…' is not valid".
+      let loi = 0;
       for (const p of sot) {
         if (!CONFIRM) { console.log(`    · ${p.petitionId || p.trackingCode} — ${(p.title || '').slice(0, 50)}`); continue; }
-        const d = await c.json('DELETE', `/api/app/petition/${p.id}`);
-        console.log(`    ${d.status === 204 || d.status === 200 ? '✓' : '✗'} ${p.petitionId || p.trackingCode} (status ${d.status})`);
+        const d = await xoaMem(c, p.id);
+        if (!d.ok) loi += 1;
+        console.log(`    ${d.ok ? '✓' : '✗'} ${p.petitionId || p.trackingCode} (status ${d.status}${d.ok ? '' : `, đọc lại isDeleted=${d.isDeleted}`})`);
+      }
+      if (CONFIRM) {
+        const conLai = await quetSot(c);
+        console.log(`  Đọc lại sau dọn: còn ${conLai.length} hồ sơ "${MARK}" chưa xoá${conLai.length || loi ? ' — CLEANUP_FAILED' : ''}`);
       }
     } else {
       console.log(`\n  Sweeper: không còn hồ sơ "${MARK}" nào ngoài sổ.`);

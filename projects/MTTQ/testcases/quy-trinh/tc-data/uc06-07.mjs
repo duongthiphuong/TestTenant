@@ -41,11 +41,11 @@ function oCanhBao(id, caseName, giaTri, kq, priority, coverage = 'Negative', tec
 export default [
   // ───────────── Cờ Hủy tiếp nhận — §6.1 đầy đủ ─────────────
   {
-    group: `${UC6} › [CL] Bốn cờ hành động — mặc định`, id: 'QT89', ref: 'UC-06 · Checklist §6.1 · KS-0812 §5', priority: 'P2',
-    caseName: 'Bốn cờ hành động đặc biệt của từng bước QT_TINH và QT_XA hiển thị trạng thái đang cấu hình',
+    group: `${UC6} › [CL] Bảy cờ hành động — mặc định`, id: 'QT89', ref: 'UC-06 · Checklist §6.1 · KS-0812 §5', priority: 'P2',
+    caseName: 'Bảy cờ hành động đặc biệt của từng bước QT_TINH và QT_XA hiển thị trạng thái đang cấu hình',
     prerequisites: TIEN_QUYET_XEM, testData: 'QT_TINH B1–B6 · QT_XA B1–B4',
-    steps: moCauHinh(1, 'QT_TINH') + '\n2. Mở lần lượt B1–B6 QT_TINH và B1–B4 QT_XA, đọc 4 cờ Hủy tiếp nhận · Công khai hồ sơ · Phân loại hồ sơ · Kết quả/hoàn thành và chú thích',
-    expectedResult: `2. Mỗi cờ ở mỗi bước hiện rõ bật hoặc tắt\n    - Chú thích (baseline 12/08, luong-tiep-nhan §5): Hủy «Cho phép hủy hồ sơ tại bước này» · Công khai «Bật/tắt công khai trên trang tra cứu» · Phân loại «Chỉ áp dụng khi hồ sơ đang Mới tiếp nhận» · Kết quả «Mỗi QT chỉ một bước»\n    - Mỗi quy trình có đúng 1 bước bật Kết quả/hoàn thành\n    - Chép bảng bước × 4 cờ ${GHI_BAO_CAO}`,
+    steps: moCauHinh(1, 'QT_TINH') + '\n2. Mở lần lượt B1–B6 QT_TINH và B1–B4 QT_XA, đọc các cờ hành động đặc biệt và chú thích',
+    expectedResult: `2. Mỗi cờ là checkbox, hiện rõ bật hoặc tắt ở mỗi bước\n    - Đủ 7 cờ: Hủy tiếp nhận · Công khai hồ sơ · Công khai kết quả trả lời · Phân loại hồ sơ · Chỉnh sửa hồ sơ · Chuyển xử lý chính · Xử lý kết quả hồ sơ\n    - Một quy trình được bật «Xử lý kết quả hồ sơ» ở nhiều bước (D-12)\n    - Chép bảng bước × 7 cờ và chú thích ${GHI_BAO_CAO}`,
     technique: 'CL', coverage: 'Validation',
   },
   {
@@ -92,18 +92,18 @@ export default [
   coBatTat('QT96', 'Phân loại hồ sơ', 'B1', 'QT_XA'),
   {
     group: `${UC6} › [EP] Cờ hành động đặc biệt`, id: 'QT97', ref: 'UC-06 · KS-0812 §5', priority: 'P1',
-    caseName: 'Chuyển cờ «Kết quả/hoàn thành» từ B4 sang B3 QT_XA rồi Lưu nháp',
-    prerequisites: TIEN_QUYET_SUA + '\n- Đọc trước bước nào đang bật «Kết quả/hoàn thành» (baseline: B4)', testData: `${DATA_SUA_KHONG_CHU} Kết quả/hoàn thành: B4 → B3`,
-    steps: [moCauHinh(1, 'QT_XA'), '2. Bước B4: tắt «Kết quả/hoàn thành»', '3. Bước B3: bật «Kết quả/hoàn thành»', '4. Bấm Lưu nháp, mở lại B3 và B4', sauCase(5, 'cờ «Kết quả/hoàn thành» (B4 bật, B3 tắt)')].join('\n'),
-    expectedResult: '4. Lưu thành công; B3 bật, B4 tắt; chỉ một bước của QT_XA đang bật cờ này',
+    caseName: 'Chuyển cờ «Xử lý kết quả hồ sơ» từ B4 sang B3 QT_XA rồi Lưu nháp',
+    prerequisites: TIEN_QUYET_SUA + '\n- Đọc trước bước nào đang bật «Xử lý kết quả hồ sơ» (baseline: B4)', testData: `${DATA_SUA_KHONG_CHU} Xử lý kết quả hồ sơ: B4 → B3`,
+    steps: [moCauHinh(1, 'QT_XA'), '2. Bước B4: tắt «Xử lý kết quả hồ sơ»', '3. Bước B3: bật «Xử lý kết quả hồ sơ»', '4. Bấm Lưu nháp, mở lại B3 và B4', sauCase(5, 'cờ «Xử lý kết quả hồ sơ» (B4 bật, B3 tắt)')].join('\n'),
+    expectedResult: '4. Lưu nháp thành công; B3 bật, B4 tắt',
     technique: 'EP', coverage: 'Happy path',
   },
   {
-    group: `${UC6} › [DT] Ràng buộc «mỗi QT chỉ một bước»`, id: 'QT98', ref: 'UC-06 · KS-0812 §5', priority: 'P1',
-    caseName: 'Bật «Kết quả/hoàn thành» ở bước thứ hai trong cùng quy trình',
+    group: `${UC6} › [DT] Nhiều bước bật «Xử lý kết quả hồ sơ»`, id: 'QT98', ref: 'UC-06 · KS-0812 §5 · D-12', priority: 'P1',
+    caseName: 'Bật «Xử lý kết quả hồ sơ» ở thêm một bước trong cùng quy trình',
     prerequisites: TIEN_QUYET_SUA, testData: 'QT_XA: B4 đang bật, bật thêm B3',
-    steps: [moCauHinh(1, 'QT_XA'), '2. Bước B3: bật «Kết quả/hoàn thành», giữ B4 bật', '3. Bấm Lưu nháp', '4. Mở lại B3 và B4', sauCase(5, 'cờ «Kết quả/hoàn thành» (chỉ B4 bật)')].join('\n'),
-    expectedResult: '3. ' + pending('Q-MTTQ-132', 'Chú thích trên màn ghi «Mỗi QT chỉ một bước»; chưa biết chặn khi bật, khi Lưu nháp hay khi Xuất bản') + '\n4. Ghi nhận số bước đang bật',
+    steps: [moCauHinh(1, 'QT_XA'), '2. Bước B3: bật «Xử lý kết quả hồ sơ», giữ B4 bật', '3. Bấm Lưu nháp', '4. Mở lại B3 và B4', sauCase(5, 'cờ «Xử lý kết quả hồ sơ» (trả về các bước bật như trước case)')].join('\n'),
+    expectedResult: '3. Lưu nháp thành công, thông báo «Đã lưu bản nháp…»\n4. Mọi bước đã bật vẫn bật (D-12). Chép danh sách bước đang bật (05/10 QT_XA: B2P, B3P, B4)',
     technique: 'DT', coverage: 'Business rule',
   },
   {
@@ -143,7 +143,7 @@ export default [
     caseName: 'Nhóm hành động đặc biệt có cờ «Giao đơn vị phối hợp» hay không',
     prerequisites: TIEN_QUYET_XEM, testData: 'QT_TINH B4',
     steps: moBuoc(1, 'QT_TINH', 'B4') + '\n3. Đọc toàn bộ nhóm hành động đặc biệt',
-    expectedResult: pending('Q-MTTQ-120', '3. Khảo sát 12/08 thấy handler AddCoordinator ở chi tiết hồ sơ nhưng chưa ghi cờ cấu hình tương ứng'),
+    expectedResult: '3. Nhóm hành động đặc biệt có đúng 7 cờ như QT89, không có cờ «Giao đơn vị phối hợp» (D-15). Chép nguyên văn danh sách cờ',
     technique: 'CL', coverage: 'Validation',
   },
 
@@ -159,17 +159,17 @@ export default [
   {
     group: `${UC7} › [CL] Áp dụng SLA`, id: 'QT105', ref: 'UC-07 · Checklist §8.3', priority: 'P2',
     caseName: 'Bỏ tích «Áp dụng SLA» làm hai ô số bị khoá hoặc ẩn',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (từ QT104)',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (từ QT104). Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích Áp dụng SLA, bỏ tích\n3. Thử gõ vào Số ngày SLA\n4. Rời trang không lưu',
-    expectedResult: '2. ' + pending('Q-MTTQ-133', 'Khoá hay ẩn hai ô số'),
+    expectedResult: '2. Hai ô số bị khoá hoặc ẩn, giá trị bị xoá (D-12 mục 7)\n3. Không gõ được vào Số ngày SLA',
     technique: 'CL', coverage: 'Validation',
   },
   {
     group: `${UC7} › [CL] Áp dụng SLA`, id: 'QT106', ref: 'UC-07 · Checklist §8.3', priority: 'P3',
     caseName: 'Tích lại «Áp dụng SLA» sau khi bỏ tích: giá trị cũ của hai ô số',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA, ghi giá trị 2 ô số',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA, ghi giá trị 2 ô số. Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích, ghi Số ngày SLA và Cảnh báo trước\n3. Bỏ tích, rồi tích lại\n4. Rời trang không lưu',
-    expectedResult: '3. ' + pending('Q-MTTQ-133', 'Giá trị cũ còn hay bị xoá'),
+    expectedResult: '3. Giá trị cũ của hai ô bị xoá, không tự hiện lại khi tích lại (D-12 mục 7). Chép nguyên văn giá trị sau khi tích lại',
     technique: 'CL', coverage: 'Validation',
   },
   {
@@ -185,7 +185,7 @@ export default [
   {
     group: `${UC7} › [CL] Số ngày SLA`, id: 'QT108', ref: 'UC-07 · Checklist §2.7', priority: 'P2',
     caseName: 'Ô Số ngày SLA hiển thị số đang cấu hình',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104)',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104). Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích Áp dụng SLA, đọc ô Số ngày SLA',
     expectedResult: '2. Ô hiện số nguyên, khớp bảng ghi ở QT104',
     technique: 'CL', coverage: 'Validation',
@@ -235,7 +235,7 @@ export default [
   {
     group: `${UC7} › [CL] Cảnh báo trước (ngày)`, id: 'QT121', ref: 'UC-07 · Checklist §2.7', priority: 'P2',
     caseName: 'Ô Cảnh báo trước hiển thị số đang cấu hình',
-    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104)',
+    prerequisites: TIEN_QUYET_XEM, testData: 'Bước đang tích Áp dụng SLA (QT104). Không có bước nào tích thì đặt SLA mẫu 5 ngày, cảnh báo 2 cho B2 QT_XA trong bản nháp, khôi phục sau case (D-11, D-16)',
     steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang tích Áp dụng SLA, đọc ô Cảnh báo trước (ngày)',
     expectedResult: '2. Ô hiện số nguyên, khớp bảng ghi ở QT104',
     technique: 'CL', coverage: 'Validation',

@@ -1,14 +1,14 @@
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { chromium } = require("C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/playwright-core");
-const ExcelJS = require("C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
+const { chromium } = require(process.env.PUB_PLAYWRIGHT || "C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/playwright-core");
+const ExcelJS = require(process.env.PUB_EXCELJS || "C:/Users/Windows/AppData/Local/Temp/qc-xlsx/node_modules/exceljs");
 const fs = require("fs");
 const path = require("path");
 
 const BASE = "https://ubmattran-caobang.ddns.net";
-const XLSX = "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
-const SHEET = "PUB-01 Dashboard công khai";
-const OUT = "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/results/dashboard-cong-khai/2026-10-03-run";
+const XLSX = process.env.PUB_XLSX || "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/testcases/testcase_MTTQ.xlsx";
+const SHEET = process.env.PUB_SHEET || "PUB-01 Dashboard công khai";
+const OUT = process.env.PUB_OUT || "C:/Users/Windows/Downloads/TestTenant/TestTenant_clone/projects/MTTQ/results/dashboard-cong-khai/2026-10-03-run";
 const CODE = "KN-20260924-FECB7016";
 const SKIP_PAYLOAD = new Set(["PUB01_305", "PUB01_313", "PUB01_314"]);
 
@@ -828,7 +828,7 @@ async function main() {
   fs.writeFileSync(path.join(OUT, "ket-qua.json"), JSON.stringify(merged, null, 2));
   fs.writeFileSync(path.join(OUT, "ket-qua-tiep.json"), JSON.stringify(scored, null, 2));
   const report = wb.getWorksheet("Report");
-  report.addRow([new Date().toISOString(), BASE + "/", "khong-dang-nhap", SHEET, "PUB01 tiep", "xem BATCH-REPORT", "", "Lượt chạy nốt case còn Blocked vì chưa có bước"]);
+  if (report) report.addRow([new Date().toISOString(), BASE + "/", "khong-dang-nhap", SHEET, "PUB01 tiep", "xem BATCH-REPORT", "", "Lượt chạy nốt case còn Blocked vì chưa có bước"]);
   await wb.xlsx.writeFile(XLSX);
   const tiep = { Passed: 0, Failed: 0, Blocked: 0 };
   for (const s of scored) tiep[s.status] += 1;

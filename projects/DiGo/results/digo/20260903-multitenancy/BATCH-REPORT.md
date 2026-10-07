@@ -121,7 +121,7 @@ Bằng chứng: `evidence/digo-tenant-02-pro-edition-AI-feature.png`, `evidence/
 **5 đơn vị:** `COMMUNE-ROOT` UBND Xã Thất Khê (Commune) · `NACAI` Thôn Nà Cài · `POHANG` Thôn Pò Háng
 · `BANCHAT` Thôn Bản Chắt · `BANDIU` Thôn Bản Díu (đều Village).
 
-**11 user** (mật khẩu = config `DigitalGov:Seed:DefaultPassword` — thực nghiệm `1q2w3E*` đăng nhập được):
+**11 user** (mật khẩu = config `DigitalGov:Seed:DefaultPassword` — thực nghiệm `xem account.md` đăng nhập được):
 
 | Vai | User |
 |---|---|
@@ -175,7 +175,7 @@ admin > Quản trị xã > Cán bộ xã > Trực xã, Cán bộ thôn bị khoa
 
 ### S-02 · (chi tiết lần đầu) Phân quyền 3 tầng cho vai `CAN_BO_THON`, ĐẠT
 
-Đăng nhập `dangthinhung.pohang` / `1q2w3E*` · Organization `Thất Khê`. Header hiện đúng
+Đăng nhập `dangthinhung.pohang` / `xem account.md` · Organization `Thất Khê`. Header hiện đúng
 "UBND xã Thất Khê / **Thôn Pò Háng**", badge user "dangthinhung.pohang / CAN_BO_THON".
 
 | Tầng | Kết quả |

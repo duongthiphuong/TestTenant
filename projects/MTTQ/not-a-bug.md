@@ -115,3 +115,87 @@ Evidence: `results/recheck-buglist/2026-09-24-verify-L19-overdue-1790246658476/`
 
 - Chỉ assert «mất hạn» khi **trước chuyển đã có ngày hạn**.
 - HS CreateManual / bước chưa sinh SLA (ô «—» sẵn) **không** dùng để chứng minh L-19.
+
+---
+
+## PUB-01 · «Mã hồ sơ» trên bảng danh sách công khai (desktop) là `href="#"` — không phải bug
+
+**Chốt QA:** Phuong, 2026-10-02 — **không log bug** (`PUB01_289`, `PUB01_290`; `PUB01_290` trùng y hệt 289, đã xoá khỏi sheet 06/10).
+
+Đo UAT: cột «Mã hồ sơ» là `<a href="#" data-lookup="<mã>">`. Ctrl+click không mở thẻ mới, bấm thường không đổi trang. Nút «Xem chi tiết» cuối dòng (`/ho-so/{mã}`) mở đúng hồ sơ ở cùng thẻ.
+
+**Lý do:** QA chốt đây không phải lỗi, chưa ghi lý do chi tiết — QA bổ sung dòng này khi có (mục không có lý do thì lần sau không dùng được).
+
+**Hệ quả cho bộ TC:** kỳ vọng `Q-NEWTAB` của D-08 («Mã hồ sơ là liên kết thật, chuột phải mở thẻ mới») mâu thuẫn với kết luận này, nên `PUB01_289` và `PUB01_290` chấm FAIL do **kỳ vọng sai** (nhãn `Testcase Issue`), không phải lỗi sản phẩm. Chưa sửa TC, chờ QA duyệt (`H-01`).
+
+Bằng chứng: `results/dashboard-cong-khai/2026-10-02-run2-qdqa/BATCH-REPORT.md`.
+
+---
+
+## PUB-01 · Combobox tìm không dấu: gõ «D» không ra mục có «Đ» — không phải bug
+
+**Chốt QA:** 2026-10-06 15:36 — **không phải lỗi** (`PUB01_131`, từng ghi là L-41 trong `BUG-LIST.md`, đã gỡ).
+
+Đo UAT (trang chủ công khai, chưa đăng nhập): ô tìm bỏ được dấu thanh («cong khai» → «Đã công khai kết quả») nhưng không quy «Đ/đ» về «D/d» — «Da cong», «da xu ly», «Duc Long» đều ra 0 mục; gõ «Đã cong», «Đuc Long» thì ra.
+
+**Lý do (QA 15:38):** «tìm kiếm gần đúng thấy là đúng rồi» — QC-CHUNG-13 đạt khi gõ không dấu tìm gần đúng ra được mục có dấu; không bắt buộc quy «Đ» về «D». Đo được: gõ «cong khai» (không dấu) ra «Đã công khai kết quả».
+
+**Hệ quả cho bộ TC:** `PUB01_131` chấm **Passed** theo cách hiểu trên (căn cứ «cong khai» → «Đã công khai kết quả»). Lần sau chấm case «gõ không dấu» không chọn phần chữ «Đ» làm chuỗi gõ. Câu chữ TC chưa sửa, chờ QA duyệt (`H-01`).
+
+Bằng chứng: `results/danh-muc-d16/202610061519/BATCH-REPORT.md` mục «Phân tích FAIL» · `…/evidence/PUB01_131/PUB01_131__go-khong-dau.png`.
+
+---
+
+## PUB-01 · Combobox bộ lọc mặc định hiện tên trường thay vì «-- Chọn --» — không phải bug
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_068, 092, 116, 140, 164`).
+
+Đo UAT (trang chủ công khai): khi chưa chọn, combobox hiện tên trường («Cấp giải quyết», «Lĩnh vực», «Đơn vị xử lý», «Địa bàn») hoặc «Tất cả» (Trạng thái). Kỳ vọng TC lấy theo QC-CHUNG-06 là «-- Chọn --».
+
+**Lý do:** QA chốt không phải lỗi, chưa ghi lý do chi tiết — QA bổ sung khi có.
+
+Bằng chứng: `results/dashboard-cong-khai/2026-10-06-chay-lai-full/BATCH-REPORT.md` mục Failed.
+
+---
+
+## PUB-01 · Ô «Nhập mã hồ sơ» nhận chuỗi 31 ký tự không báo lỗi — không phải bug
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_020, 256`).
+
+Đo UAT: gõ 31 ký tự vào ô mã hồ sơ, ô nhận đủ 31 ký tự, không có câu «không được vượt quá 30 ký tự».
+
+**Lý do (QA):** đây là ô tìm kiếm, không giới hạn độ dài tìm kiếm.
+
+Bằng chứng: `results/dashboard-cong-khai/2026-10-06-chay-lai-full/BATCH-REPORT.md` (`nhan=31 coCau=false`).
+
+---
+
+## PUB-01 · Combobox bộ lọc «bấm ra ngoài» / «Enter» không đóng — không phải bug (runner đo sai)
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_078, 102, 126, 150, 174, 184`).
+
+Runner ghi `mo=true` sau khi bấm ra ngoài (và `dongSauEnter=false` ở PUB01_184). QA thao tác tay thấy combobox đóng được → lỗi nằm ở cách runner bấm/đọc trạng thái, nhãn `Automation Issue`. Không dùng các số đo cũ này làm căn cứ.
+
+---
+
+## PUB-01 · Droplist Tháng năm hiện tại chỉ đến tháng hiện tại — không phải bug
+
+**Chốt QA:** 2026-10-06 17:39 (`D-19`, case `PUB01_056`).
+
+Đo UAT: Năm 2026 có «Cả năm, Tháng 1 … Tháng 10» (thiếu 11, 12). Năm 2025 có đủ Tháng 1–12.
+
+**Lý do (QA):** năm nay mới đến tháng 10; lọc năm khác vẫn đủ 12 tháng.
+
+Bằng chứng: `results/dashboard-cong-khai/202610061747-nhom-c/evidence/PUB01_056__nam-2025.png`.
+
+---
+
+## Quy trình · Vai trò chỉ có quyền xem cấu hình (38) bị chặn khỏi màn Cấu hình quy trình — không phải bug
+
+**Chốt QA:** 2026-10-06 ~15:50 (`D-18`, case `QT94`).
+
+Đo UAT: vai trò tạm `QA-AUTOTEST-WF-XEM` có `CitizenVoice.Layouts`, `CitizenVoice.Layouts.Admin`, `CitizenVoice.Workflow`; server cấp đủ ba quyền cho phiên (`/api/abp/application-configuration` → `grantedPolicies`) nhưng `/admin/WorkflowConfig` và `/admin/WorkflowConfig/Edit/QT_TINH` đều chuyển sang `AccessDenied`, menu không có mục. Thêm quyền 29 (`CitizenVoice.Petitions`) vẫn vậy.
+
+**Lý do (QA):** «quyền view thì không cần xem màn đó đâu» · «quyền chỉ xem thì không thao tác được gì làm thay đổi trạng thái hồ sơ».
+
+Bằng chứng: `results/quy-trinh/202610061603/BATCH-REPORT.md` (QT94 Passed) · `…/evidence/QT94/` · đối chứng thêm quyền 29: `results/quy-trinh/202610061545/`.

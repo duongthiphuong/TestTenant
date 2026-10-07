@@ -1,5 +1,8 @@
 ﻿# Ma trận quyền thật — 13 vai trò × 63 quyền
 
+> **⚠ ĐÃ CŨ.** Ảnh chụp mới nhất: `quyen-thuc-te-UAT-20261006.md` (+ `.xlsx`) — 16 vai trò × 155 quyền,
+> đọc lại 2026-10-06. File này giữ để truy vết các case PQ viết theo số quyền 0–63.
+
 > Tách từ §0.5 của CASE-LIST cũ (2026-08-11) để gom mọi thứ về phân
 > quyền vào một chỗ. Các nhóm `PUB`/`INT`/`RPT` nay ở `../../congkhai/`, `../../hoso/`, `../../baocao/`
 > và trỏ ngược về đây.

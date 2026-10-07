@@ -11,7 +11,7 @@ export default [
     caseName: 'Mở danh sách cấu hình quy trình bằng super admin thấy QT_TINH và QT_XA kèm nhãn phiên bản',
     prerequisites: TIEN_QUYET_XEM, testData: URL_DS,
     steps: `1. Mở ${URL_DS}\n2. Đọc các dòng trong lưới`,
-    expectedResult: `1. Trang mở, không chuyển về đăng nhập, không báo thiếu quyền\n2. Lưới có 2 dòng:\n    - «Quy trình cấp tỉnh» (QT_TINH, cấp TINH)\n    - «Quy trình cấp xã / phường» (QT_XA, cấp XA)\n    - Mỗi dòng có nhãn phiên bản. Chép nguyên văn nhãn ${GHI_BAO_CAO}. Baseline 10/08: QT_TINH «ĐÃ XUẤT BẢN v1» / «BẢN NHÁP v1.1»`,
+    expectedResult: `1. Trang mở, không chuyển về đăng nhập, không báo thiếu quyền\n2. Lưới có:\n    - «Quy trình cấp tỉnh» (QT_TINH, cấp TINH)\n    - «Quy trình cấp xã / phường» (QT_XA, cấp XA)\n    - Mỗi dòng có nhãn bản nháp và bản đã xuất bản. Chép nguyên văn mọi dòng và nhãn ${GHI_BAO_CAO}. Quan sát 05/10: QT_HUY nháp v1 / XB —, QT_TINH nháp v1.1 / XB v1, QT_XA nháp v1.1 / XB v1\n    - [PENDING Q-MTTQ-120] Dòng khác QT_TINH, QT_XA (05/10: QT_HUY) là quy trình hợp lệ hay dữ liệu thừa: ghi nhận, không chấm`,
     technique: 'CL', coverage: 'Happy path',
   },
   {
@@ -50,8 +50,8 @@ export default [
     group: `${UC1} › [CL] Giao diện chung`, id: 'QT06', ref: 'UC-01 · Checklist §1', priority: 'P3',
     caseName: 'Bấm F5 trên danh sách quy trình giữ nguyên dữ liệu',
     prerequisites: TIEN_QUYET_XEM, testData: URL_DS,
-    steps: `1. Mở ${URL_DS}, ghi lại 2 dòng và nhãn phiên bản\n2. Bấm F5`,
-    expectedResult: '2. Vẫn 2 dòng, nhãn phiên bản giống bước 1, không thông báo lỗi',
+    steps: `1. Mở ${URL_DS}, ghi lại số dòng và nhãn phiên bản\n2. Bấm F5`,
+    expectedResult: '2. Số dòng và nhãn phiên bản giống hệt bước 1, không thông báo lỗi',
     technique: 'CL', coverage: 'Positive',
   },
   {
@@ -59,7 +59,7 @@ export default [
     caseName: 'Lưới danh sách quy trình hiển thị đủ cột',
     prerequisites: TIEN_QUYET_XEM, testData: URL_DS,
     steps: `1. Mở ${URL_DS}\n2. Đọc tên từng cột từ trái sang phải`,
-    expectedResult: pending('Q-MTTQ-120', '2. Bộ cột chính thức chưa có tài liệu; khảo sát 10/08 thấy tên, mã, cấp đơn vị, mô tả, nhãn phiên bản, số «CHUYỂN QT». Chép nguyên văn tên cột'),
+    expectedResult: '2. Đủ 9 cột theo thứ tự: MÃ QUY TRÌNH · TÊN QUY TRÌNH · CẤP ĐƠN VỊ · BẢN NHÁP · ĐÃ XB · ĐẦU VÀO · ĐANG HOẠT ĐỘNG · HỆ THỐNG · THAO TÁC (D-15). Thiếu, thừa hoặc sai thứ tự thì chép nguyên văn',
     technique: 'CL', coverage: 'Validation',
   },
   {
@@ -270,10 +270,10 @@ export default [
   },
   {
     group: `${UC3} › [CL] Loại xử lý chính`, id: 'QT33', ref: 'UC-03 · KS-0810', priority: 'P1',
-    caseName: 'Danh sách Loại xử lý chính có đủ 5 giá trị, không trùng, không thừa',
-    prerequisites: TIEN_QUYET_XEM_BUOC, testData: 'MTTQ · HĐND · UBND · Sở/ngành · Xử lý chính của bước trước',
+    caseName: 'Danh sách Loại xử lý chính có đủ 6 giá trị, không trùng, không thừa',
+    prerequisites: TIEN_QUYET_XEM_BUOC, testData: 'Xử lý chính của bước trước · Ban dân chủ giám sát và phản biện xã hội MTTQ · MTTQ · HĐND · UBND · Sở/ngành (D-09)',
     steps: moCauHinh(1, 'QT_TINH') + '\n2. Mở bước B1, mở danh sách Loại xử lý chính\n3. Đọc toàn bộ giá trị',
-    expectedResult: '3. Đủ 5 giá trị ở Test Data, mỗi giá trị xuất hiện một lần, không có giá trị lạ. Thiếu hoặc thừa thì chép nguyên văn',
+    expectedResult: '3. Đủ 6 giá trị ở Test Data, mỗi giá trị xuất hiện một lần, không có giá trị lạ. Thiếu hoặc thừa thì chép nguyên văn',
     technique: 'CL', coverage: 'Validation',
   },
   {

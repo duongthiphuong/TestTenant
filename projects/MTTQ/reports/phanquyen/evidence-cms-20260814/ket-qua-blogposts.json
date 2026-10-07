@@ -4,7 +4,7 @@
   "ketQua": [
     {
       "user": "admin",
-      "pass": "1q2w3E*",
+      "pass": "***",
       "vaiTro": "ADMIN_SUPER",
       "ghi": "tài khoản gốc của khách",
       "dangNhap": true,
@@ -20,7 +20,7 @@
     },
     {
       "user": "QA-AT-mttq-xa-a",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "MTTQ_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -36,7 +36,7 @@
     },
     {
       "user": "QA-AT-mttq-xa-b",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "MTTQ_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -52,7 +52,7 @@
     },
     {
       "user": "QA-AT-mttq-tinh",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "MTTQ_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -68,7 +68,7 @@
     },
     {
       "user": "QA-AT-hdnd-xa-a",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "HDND_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -84,7 +84,7 @@
     },
     {
       "user": "QA-AT-hdnd-tinh",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "HDND_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -100,7 +100,7 @@
     },
     {
       "user": "QA-AT-ubnd-xa-a",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "UBND_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -116,7 +116,7 @@
     },
     {
       "user": "QA-AT-ubnd-tinh",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "UBND_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -132,7 +132,7 @@
     },
     {
       "user": "QA-AT-songanh",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "SO_NGANH_UBND_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -148,7 +148,7 @@
     },
     {
       "user": "QA-AT-so-congthuong",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "SO_NGANH_UBND_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -164,7 +164,7 @@
     },
     {
       "user": "QA-AT-so-giaoduc",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "SO_NGANH_UBND_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -180,7 +180,7 @@
     },
     {
       "user": "QA-AT-admin-super",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "ADMIN_SUPER",
       "ghi": "",
       "dangNhap": true,
@@ -196,7 +196,7 @@
     },
     {
       "user": "QA-AT-viewer-tinh",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "VIEWER_TINH",
       "ghi": "",
       "dangNhap": true,
@@ -212,7 +212,7 @@
     },
     {
       "user": "QA-AT-viewer-dv",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "VIEWER_DON_VI",
       "ghi": "",
       "dangNhap": true,
@@ -228,7 +228,7 @@
     },
     {
       "user": "QA-AT-multirole",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "MTTQ_XA_PHUONG+HDND_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -244,7 +244,7 @@
     },
     {
       "user": "QA-AT-norole",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "(không vai trò)",
       "ghi": "",
       "dangNhap": true,
@@ -260,7 +260,7 @@
     },
     {
       "user": "QA-AT-selfreg",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "(không vai trò)",
       "ghi": "",
       "dangNhap": true,
@@ -276,7 +276,7 @@
     },
     {
       "user": "QA-AT-mttq-phuong-thuc-phan",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "MTTQ_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -292,7 +292,7 @@
     },
     {
       "user": "QA-AT-hdnd-phuong-thuc-phan",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "HDND_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,
@@ -308,7 +308,7 @@
     },
     {
       "user": "QA-AT-ubnd-phuong-thuc-phan",
-      "pass": "QaAtTest@2026",
+      "pass": "***",
       "vaiTro": "UBND_XA_PHUONG",
       "ghi": "",
       "dangNhap": true,

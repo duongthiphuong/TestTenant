@@ -12,6 +12,8 @@
 //
 //   MTTQ_ADMIN_PASS=... MTTQ_QA_PASS=... node --use-system-ca fixture-accounts-all.js --dry
 //   MTTQ_ADMIN_PASS=... MTTQ_QA_PASS=... MTTQ_ALLOW_CREATE=1 node --use-system-ca fixture-accounts-all.js
+//   --chi=QA-AT-a,QA-AT-b   chỉ dựng các tài khoản này (bỏ qua tài khoản có đơn vị đã mất trên hệ thống)
+//   --dat-mk                đặt lại mật khẩu về MTTQ_QA_PASS rồi thử đăng nhập
 
 const fs = require('fs');
 const path = require('path');
@@ -26,7 +28,9 @@ const PW = bienBatBuoc('MTTQ_QA_PASS', 'Xem ../tai-khoan/mat-khau.md.');
 const PASS = bienBatBuoc('MTTQ_ADMIN_PASS', 'Xem ../tai-khoan/mat-khau.md.');
 const GHI = congChanGhi('MTTQ_ALLOW_CREATE', 'tạo tài khoản thật trên hệ thống', 'dry');
 
-const accounts = JSON.parse(fs.readFileSync(DS, 'utf8')).accounts;
+const CHI = (process.argv.find((a) => a.startsWith('--chi=')) || '').slice(6).split(',').filter(Boolean);
+const DAT_MK = co('dat-mk');
+const accounts = JSON.parse(fs.readFileSync(DS, 'utf8')).accounts.filter((a) => !CHI.length || CHI.includes(a.user));
 if (!accounts?.length) dung(`Không đọc được tài khoản nào từ ${DS}`);
 
 /** Tách "A+B" thành ['A','B']; "(không vai trò)" thành []. */
@@ -113,9 +117,17 @@ const tachVaiTro = (s) => (KHONG_VAI_TRO.test(s || '') ? [] : String(s).split('+
     const tenRole = ganRole.map((r) => r.name).sort();
     const okRole = tenRole.join('+') === [...k.vaiTro].sort().join('+');
 
-    const ok = okOu && okRole;
+    // PUT /users/{id} bỏ qua password mà vẫn trả 200 — phải đi đường change-password
+    let okLogin = true;
+    if (DAT_MK) {
+      await c.json('PUT', `/api/identity/users/${id}/change-password`, { newPassword: PW });
+      okLogin = (await new Client('thu').login(k.user, PW)).ok;
+    }
+
+    const ok = okOu && okRole && okLogin;
     const chuThich = [okRole ? null : `vai trò thực tế: ${tenRole.join(', ') || '(trống)'}`,
-                      okOu ? null : 'GÁN ĐƠN VỊ THẤT BẠI'].filter(Boolean).join(' · ');
+                      okOu ? null : 'GÁN ĐƠN VỊ THẤT BẠI',
+                      okLogin ? null : 'ĐĂNG NHẬP THẤT BẠI'].filter(Boolean).join(' · ');
     console.log(`  ${ok ? '✓' : '⚠'} ${k.user.padEnd(30)} ${nhanVaiTro.padEnd(32)} ${nhanDonVi}${daCo ? ' [đã có sẵn, cập nhật]' : ''}${chuThich ? ' — ' + chuThich : ''}`);
     kq.push({ user: k.user, ok, daCo, vaiTro: tenRole, donVi: k.donVi?.displayName ?? null });
   }

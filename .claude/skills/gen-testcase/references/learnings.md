@@ -114,6 +114,13 @@ Từ HKG wave 2 Phiên họp (2026-10-07, Jordan 6/10, QA chọn «tất cả» 
 | R-60 | Case API trái quyền: «4xx (kỳ vọng 403), KHÔNG 2xx» + nhánh dọn khi server lỡ nhận | 2026-10-07 | Chốt cứng 403 làm Failed oan khi hệ trả 401/404. Server trả 2xx thì lấy id từ phản hồi, xóa bằng API, ghi Failed. Bản ghi tạo qua API cũng mang mã của chính case. Bổ sung R-33, R-42 |
 | R-61 | Ngày trong case viết tương đối | 2026-10-07 | Ngày cứng `15-10-2026` sẽ thành quá khứ. Dùng «ngày mai», «ngày mai + n», gõ tay dạng DD-MM-YYYY. Nội dung phiên cũng phải ghi ngày, không chỉ giờ |
 
+Từ MTTQ Quy trình + PUB-01 (2026-10-06; bản origin đánh số R-49/R-50, đổi thành R-62/R-63 khi gộp vì trùng số với HKG):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-62 | Kỳ vọng dựng từ khảo sát cũ: không ghi số dòng cố định, không ghi «thêm dòng trực tiếp» khi chưa dò lại UI. Đề xuất sửa case phải ghi cả ID sheet lẫn ID trong `tc-data` khi bộ case có đánh số lại | 2026-10-06 | 12 case Quy trình Blocked vì UI đổi sang popup và có thêm `QT_HUY`; đề xuất ghi QT34/QT90 theo ID sheet trong khi `tc-data` là QT33/QT89 |
+| R-63 | Luật giữa hai trường chỉ sinh một case; trước khi xuất, máy phải dò trùng | 2026-10-06 | PUB-01: ma trận control sinh case theo từng ô nên luật «Từ ngày ≤ Đến ngày», «cùng ngày», «định dạng ngày trên danh sách» lọt vào cả nhóm Từ ngày lẫn Đến ngày; ô tìm trùng giữa UC-02 và UC-06; biến thể MAX/MAX±1 khi ô không có giới hạn ra ba case giống nhau; ba case XSS cùng một payload. QA xoá 11 case (`testcases/dashboard-cong-khai/xoa-case-trung-pub01.mjs`). Sửa: luật liên trường đặt ở nhóm của trường thứ hai, nhóm kia trỏ về; trước khi xuất so 4 cột Tiên quyết + Test Data + Bước + Kỳ vọng, trùng hẳn thì gộp; case biến thể phải khác ít nhất Test Data |
+
 ---
 
 ## Mẫu đã chấp nhận (không flag lại)

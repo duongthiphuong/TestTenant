@@ -154,3 +154,153 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Đo UAT:** `results/account-deletion/2026-09-24-cancel-hide/MEASURE.md` → **FAIL**: hủy thành công (`Cancelled` / «Đã hủy») nhưng **vẫn hiện** trong list «Tất cả».
 - **Ảnh hưởng:** ADR_18 — kỳ vọng cũ «đổi status» chưa đủ; assert thêm **ẩn khỏi list**. Chờ QA xác nhận trước khi log bug (`H-02`).
 - **Ghi chú môi trường:** user `trang` đã không còn trong identity (404) lúc đo lại — dùng fixture QA tạm rồi dọn.
+
+### D-08 · PUB-01: QA tự quyết kỳ vọng cho case PENDING theo kinh nghiệm (2026-10-02)
+- **Chốt:** 2026-10-02 · QA Phuong ủy quyền «tự quyết theo kinh nghiệm tester, phân vân mới hỏi»
+- **Phạm vi:** 92 case PENDING của `testcases/dashboard-cong-khai/` (sheet «PUB-01 Dashboard công khai»). 92 case đã có kỳ vọng, không còn PENDING
+- **Nguyên tắc:** kỳ vọng ghi theo hành vi chuẩn của droplist, combobox, lịch ngày, phân trang. **Không chọn con số** khi spec không ghi (số ký tự tối đa, số dòng mỗi trang, năm nhỏ nhất) — để PENDING hoặc ghi «ghi lại số đo, không chấm»
+- **Truy vết:** mỗi kỳ vọng kết thúc bằng thẻ `[QĐ-QA Q-xxx]`. Đây là kỳ vọng của QA, chưa phải đặc tả khách. Lượt chạy nào Fail vì kỳ vọng này phải ghi rõ căn cứ là D-08 khi phân loại (`E-05`), không tính là «vi phạm quy chuẩn»
+- **Công cụ:** `testcases/dashboard-cong-khai/ap-quyet-dinh-pending.js`
+
+| Nhóm | Kỳ vọng đã chốt |
+|---|---|
+| Q-KEY | Tab vào có viền focus; Enter/mũi tên xuống mở; mũi tên lên-xuống di chuyển; Enter chọn và đóng; Esc đóng, giữ giá trị cũ |
+| Q-CONTAINS | Gõ lọc theo mục CHỨA chuỗi, không phân biệt hoa thường |
+| Q-EMPTYLIST | Hiện dòng «không có kết quả», không mục để chọn, không lỗi |
+| Q-CLEAR | Cho đưa về mặc định «Tất cả» hoặc nút xóa; bộ lọc không bắt buộc |
+| Q-BLUR / Q-PARTIAL | Bấm ra ngoài: đóng, bỏ chữ gõ dở, hiện lại giá trị cũ; chữ gõ dở không dùng làm giá trị lọc |
+| Q-MAX (combobox) | Không chấm theo số; không lỗi, không treo, không vỡ giao diện; ghi lại số ký tự nhận được |
+| Q-CATALOG (combobox) | Không trùng, không rỗng, không hiện mã nội bộ/null; đối chiếu được với dữ liệu thật |
+| Q-TOOLTIP / Q-ELLIPSIS | Chữ dài cắt «...» và rê chuột hiện đủ chữ |
+| Q-ALIGN | Căn trái, cùng kiểu các droplist khác |
+| Q-INACTIVE | Năm/Tháng không có trạng thái ngừng → không áp dụng, đề nghị loại case (PUB01_048, PUB01_064) |
+| Q-TODAY | Lịch mở ở ngày hiện tại theo đồng hồ máy người dùng (GMT+7) |
+| Q-INCLUSIVE | Lọc theo ngày tính trọn ngày (đến hết 23:59:59) |
+| Chỉ một đầu ngày | Chỉ «Từ ngày» → từ ngày đó trở đi; chỉ «Đến ngày» → đến hết ngày đó; không báo lỗi |
+| Q-SORT | Mặc định mới nhất trước; bấm nút đổi chiều; về trang 1 |
+| Q-STATUS / Q-EMPTYCELL / Q-STT | Nhãn tiếng Việt cùng tập với droplist Trạng thái; đơn vị trống hiện «—» (như cột Địa bàn); STT nối tiếp qua trang |
+| Q-PAGE (không cần N) | Sang trang giữ lọc và thứ tự; nút trước/sau tắt ở đầu/cuối; trang bất thường tự về trang hợp lệ |
+| Q-TOTAL | Nếu có hiện tổng thì đúng bằng số hồ sơ khớp lọc |
+| Q-NEWTAB | Link thật có href; chuột phải mở thẻ mới được; bấm thường mở cùng thẻ |
+| Q-HIDDEN / Q-FILE | Mã không tồn tại và mã đã hủy cùng một kiểu «không tìm thấy», không lộ dữ liệu nội bộ; tệp công khai tải được |
+
+### D-09 · PUB-01: F5, phạm vi Năm/Tháng, số dòng mỗi trang (`Q-MTTQ-102`, `Q-MTTQ-103`, `Q-MTTQ-104`)
+- **Chốt:** 2026-10-02 · QA Phuong (trả lời trực tiếp)
+- **Kết luận:**
+  1. **F5 không giữ bộ lọc:** sau F5 mọi bộ lọc về mặc định, danh sách về trang 1. Hành vi đo được trên UAT đúng thiết kế.
+  2. **Năm:** 2022 đến 2026, mặc định 2026.
+  3. **Tháng:** «Cả năm» rồi đủ 12 tháng, **không** ẩn tháng chưa tới.
+  4. **Số dòng mỗi trang:** 10, đây là thiết kế.
+  5. **Ô «Từ ngày» và «Đến ngày»:** không chặn gì theo khoảng năm. Ngày ngoài 2022–2026 vẫn nhập và lọc được.
+- **Ảnh hưởng:** `PUB01_047/063/089/113/137/161/185` (F5) · `PUB01_040/056` (Năm, Tháng) · `PUB01_278/279/280/284` (phân trang) · `PUB01_201/218` (ngày ngoài khoảng năm)
+- **Chờ chạy:** UAT đo 2026-10-02 chỉ có Tháng 1 đến Tháng 10 (thiếu Tháng 11, 12). Lệch với kết luận 3, `PUB01_056` nhiều khả năng Fail, phân loại bằng `analyze-failure` rồi QA xác nhận mới log bug (`H-02`)
+
+### D-10 · PUB-01: kết luận của QA sau lượt chạy run2-qdqa (2026-10-02)
+- **Chốt:** 2026-10-02 · QA Phuong (trả lời trực tiếp)
+- **Kết luận:**
+  1. **Gõ chuỗi dài vào combobox lọc làm đơ trang: tạm thời bypass.** Không chấm, không log bug trong lượt này. 5 case `PUB01_086`, `PUB01_110`, `PUB01_134`, `PUB01_158`, `PUB01_182` bị loại khỏi lượt chạy mặc định của `run-pub01-qdqa.mjs` (danh sách `BYPASS`). Đây là **bypass tạm, không phải kết luận «không phải bug»**: số đo vẫn ở `BATCH-REPORT.md` của lượt `2026-10-02-run2-qdqa`. Gỡ khỏi `BYPASS` khi QA cho đo lại
+  2. **Lọc «Phường Thục Phán» lẫn 6 hồ sơ có địa bàn trống: QA đã log bug.** Ghi ở `defects/BUG-LIST.md` mục L-38. Số work item ADO chưa có trong kho, QA bổ sung
+  3. **«Mã hồ sơ» trên bảng desktop là `href="#"`: không phải lỗi.** Ghi ở `not-a-bug.md`. Kỳ vọng `Q-NEWTAB` trong D-08 («link thật có href») mâu thuẫn với kết luận này, nên `PUB01_289` và `PUB01_290` cần QA duyệt sửa kỳ vọng trước lượt chạy sau
+  4. **Phân trang bỏ sót và lặp hồ sơ (125/688 hồ sơ không bao giờ hiện): QA đang tự xem lại.** → đã chốt là bug 06/10, xem `D-19` mục 9 / L-46
+- **Ảnh hưởng:** `PUB01_086/110/134/158/182` (bypass) · `PUB01_289/290` (kỳ vọng cần sửa)
+
+### D-11 · Cấu hình quy trình: được sửa bản nháp trên UAT, khôi phục sau từng case (`Q-MTTQ-121`)
+- **Chốt:** 2026-10-05 · QA (chọn «cho phép sửa bản nháp trên UAT, có snapshot và khôi phục sau mỗi case» khi xem số case Blocked của sheet «Quy trình»)
+- **Kết luận:**
+  1. **Được** sửa và Lưu nháp các bản nháp đang có trên UAT (QT_TINH, QT_XA) để chạy case. Mỗi case chụp bản nháp trước khi chạy, sau case khôi phục đúng nội dung bằng API rồi đọc lại xác nhận; lệch thì `CLEANUP_FAILED`, dừng các case sửa còn lại
+  2. Có thay đổi không phải của lượt chạy (concurrencyStamp lạ) thì **không ghi đè**, dừng và báo QA
+  3. **Không** nằm trong quyết định này: xuất bản (`Q-MTTQ-122`), «Xóa bản nháp», «Khôi phục QT tỉnh·xã», thêm/xoá mục ở Danh mục Trạng thái (QT48, QT49), tạo nháp cho quy trình chưa có nháp
+- **Đo UAT 2026-10-05** (`results/quy-trinh/202610051747/`): Lưu nháp **không** tăng số nháp (v1.1 giữ nguyên); server trả `stepActions` theo thứ tự ngẫu nhiên nên so nội dung theo tập hợp
+- **Ảnh hưởng:** 90 case sheet «Quy trình» trước đây Blocked vì Q-121 chạy được bằng `chay-wfcfg.mjs --sua`. Case lane security vẫn Not test; case PENDING khác vẫn chỉ ghi quan sát
+
+### D-12 · Cấu hình quy trình: QA chốt kỳ vọng theo chuẩn kiểm thử chung cho các case PENDING (`Q-MTTQ-124, 125, 127, 128, 130, 132, 133, 134, 135, 136, 137, 140`; một phần `Q-MTTQ-123, 131`)
+- **Chốt:** 2026-10-06 · QA (yêu cầu agent tự đánh giá như tester senior, rồi duyệt «tất cả #1–#24»). Khách chưa trả lời các câu này; khách trả lời khác thì sửa theo khách và ghi quyết định mới
+- **Nguyên tắc đã duyệt:** không lặng lẽ đổi giá trị người dùng nhập (trừ ép về biên hợp lệ như tối thiểu 1); không cho lưu cấu hình vô nghĩa; không mất dữ liệu không cảnh báo; yêu cầu khách đã trả lời thì là căn cứ
+- **Kỳ vọng chốt — hành vi hiện tại ĐÚNG (Passed):**
+  1. Nhãn nút rỗng / toàn khoảng trắng: popup chặn, «Nhập tên hiển thị.» (QT62, QT74, QT75). Bước đích không có lựa chọn trống (QT81)
+  2. Tên bước cắt khoảng trắng đầu/cuối (QT18)
+  3. Số ngày SLA tối thiểu 1 (nhập 0 → 1) (QT110). Cảnh báo trước 0 hoặc trống → 0 = không cảnh báo (QT123, QT127). Cảnh báo ≤ Số ngày SLA; lớn hơn thì hạ về bằng (QT128, QT129)
+  4. Đích chuyển quy trình không được là chính quy trình đang sửa (QT102)
+  5. Thứ tự «Loại xử lý chính»: Bước trước → Ban dân chủ → MTTQ → HĐND → UBND → Sở/ngành (QT35)
+  6. Xoá nút chuyển bước không cần hỏi xác nhận; «Yêu cầu nhập lý do» mặc định chưa tích (QT70, QT84)
+  7. Bỏ tích «Áp dụng SLA» xoá cả hai số (QT130)
+  8. Hai người sửa cùng bản nháp: người lưu sau bị chặn, «Dữ liệu đã thay đổi. Tải lại trang rồi thử lại.» (QT138; ghi chú: HTTP 403 thay vì 409)
+  9. Màn sửa hiện «Đã XB vN · Nháp vN.M»; Lịch sử có phiên bản, thời điểm, người xuất bản (QT13, QT146)
+- **Kỳ vọng chốt — hành vi hiện tại SAI (Failed, chờ QA xác nhận bug theo `H-02`):**
+  10. Số thập phân ở Số ngày SLA / Cảnh báo trước phải bị chặn hoặc báo, không lặng lẽ cắt (QT114, QT126)
+  11. «1e5» không được lưu thành 1 (QT117)
+  12. Đang tích SLA mà để trống Số ngày phải báo bắt buộc, không tự lưu 1 (QT116)
+  13. Bật «Cho phép chuyển quy trình» phải có ít nhất một đích (QT101)
+  14. Bước đầu không được chọn «Xử lý chính của bước trước» (QT43)
+  15. Không cho hai nút cùng nhãn và cùng đích trong một bước (QT71)
+  16. Tên bước chỉ gồm ký tự vô hình (zero-width, NBSP) coi như rỗng (QT25)
+  17. Rời màn khi có thay đổi chưa Lưu nháp phải cảnh báo (QT137)
+  18. Đổi SLA phải ghi nhật ký có người, trước/sau, thời gian, lý do — theo khách trả lời STT 2 (QT131)
+- **Không chấm, sửa case:** cờ «Kết quả/hoàn thành» không còn ràng buộc «mỗi quy trình một bước» (seed bật 3 bước, chú thích trên màn đã bỏ) → QT98, QT145 là Testcase Issue, gộp vào đợt sửa case theo `Q-MTTQ-120`
+- **Còn mở:** `Q-MTTQ-131` chỉ còn câu «Bước đích có gồm chính bước đang sửa» (QT80); `Q-MTTQ-123` chỉ còn câu «hồ sơ áp phiên bản nào» (QT158 + case cần xuất bản)
+- **Chấm lại:** `results/quy-trinh/202610061030-cham-lai/` — không chạy lại hệ thống, dùng bằng chứng lượt `202610051757` và `202610051849`
+### D-13 · PUB-01: payload an toàn thông tin, ô ngày lịch gốc, kỳ vọng D-08 trong Excel (2026-10-06)
+- **Chốt:** 2026-10-06 11:50 · QA (trả lời trực tiếp sau lượt chạy lại đủ 315 case `2026-10-06-chay-lai-full`)
+- **Kết luận:**
+  1. **Được chạy payload an toàn thông tin của PUB-01 trên UAT** (XSS, `' OR '1'='1`, UNION, nháy đơn, mã hóa percent, thoát thuộc tính). Phạm vi: chỉ gõ vào ô tìm, ô tra cứu mã và tham số URL của trang công khai, không đăng nhập, không lưu dữ liệu. Ngoài phạm vi này, cấm lane `security` ở README §6 vẫn giữ nguyên
+  2. **Ô Từ ngày / Đến ngày dùng lịch gốc của trình duyệt (`input type=date`): case kiểm hành vi lịch cho Passed.** Bằng chứng là DOM `type=date` đo trong lượt. Áp cho `PUB01_192, 193, 197, 198, 199, 200, 209, 210, 214, 215, 216, 217`
+  3. **Không áp lại thẻ kỳ vọng D-08 vào `testcase_MTTQ.xlsx`.** Runner chạy trên bản sao tạm có áp D-08 bằng `ap-quyet-dinh-pending.js` (biến `PUB_XLSX`)
+  4. **Thiếu dữ liệu mẫu thì tự seed `QA-AUTOTEST` rồi test**, dọn sau case theo `D-01`. Không bao gồm sửa Danh mục (`PUB01_083/107/131` cần mục chứa «Nguyễn» trong danh mục — vẫn chờ QA cho phép riêng)
+- **Ảnh hưởng:** lượt `buoc4-bosung` (20 case payload + 3 case link hồ sơ) · 12 case lịch gốc · `run-pub01-*.mjs` nhận đường dẫn qua biến môi trường
+
+### D-14 · Đăng nhập: được chạy lane bảo mật trên UAT; đặt lại mật khẩu bộ QA-AT (2026-10-06)
+- **Chốt:** 2026-10-06 ~13:45 · QA (chọn «sec_dn» và «tao_qaat» khi hỏi gỡ Blocked)
+- **Kết luận:**
+  1. **Được chạy 9 case bảo mật của Đăng nhập trên UAT** (`DN_35, 69, 81, 83, 88, 89, 90, 95, 96`): gửi API bỏ kiểm tra giao diện, SQL injection theo thời gian, thiếu/sai token, header và tệp nhạy cảm, GET thay POST, XSS qua `ReturnUrl`/fragment, thêm trường ẩn, http→https. Giữ ràng buộc: không tải nặng, không gửi mật khẩu sai vào tài khoản thật (dùng tên không tồn tại, Q1 chưa chốt), không nhập mật khẩu qua http. Lane `security` của các phân hệ khác (vd 10 case Not test của Quy trình) vẫn cấm
+  2. **Được đặt lại mật khẩu bộ fixture `QA-AT-*`** về giá trị ghi trong `automation/qa/account.md` (mật khẩu bị đổi ngày 03/10, không rõ ai). Dùng `PUT /api/identity/users/{id}/change-password` — `PUT /api/identity/users/{id}` trả 200 nhưng bỏ qua trường mật khẩu. Vai trò và đơn vị đọc lại sau khi đổi: giữ nguyên cả 21 tài khoản. Bộ QA-AT có `lockoutEnabled=false` nên đăng nhập sai không khoá
+- **Ảnh hưởng:** `testcases/dang-nhap/chay-dang-nhap-bosung2.mjs` · `automation/phanquyen/dat-lai-mk-qaat.js` · lượt chạy lại `QT94, 148, 161–166`
+
+### D-15 · Cấu hình quy trình: lấy UI 05/10 làm kỳ vọng cho 13 case; chốt bộ cột lưới và bộ cờ (2026-10-06)
+- **Chốt:** 2026-10-06 · QA chọn «tất cả» trong `testcases/quy-trinh/de-xuat-sua_Q-MTTQ-120_20261006.md` (#1–#13). Chốt một phần `Q-MTTQ-120`
+- **Kết luận:**
+  1. **Lưới danh sách quy trình có 9 cột theo thứ tự:** MÃ QUY TRÌNH · TÊN QUY TRÌNH · CẤP ĐƠN VỊ · BẢN NHÁP · ĐÃ XB · ĐẦU VÀO · ĐANG HOẠT ĐỘNG · HỆ THỐNG · THAO TÁC
+  2. **Màn cấu hình không có cờ «Giao đơn vị phối hợp».** Bộ cờ hành động đặc biệt của mỗi bước gồm 7 cờ: Hủy tiếp nhận · Công khai hồ sơ · Công khai kết quả trả lời · Phân loại hồ sơ · Chỉnh sửa hồ sơ · Chuyển xử lý chính · Xử lý kết quả hồ sơ (tên mới của «Kết quả/hoàn thành»)
+  3. **Nút chuyển bước thêm qua popup** «+ Thêm chuyển bước» (Tên hiển thị, Đến bước, Màu, «Yêu cầu nhập lý do»), xoá bằng menu của từng dòng. Hủy popup không thêm dòng
+  4. Số dòng lưới không cố định; dòng khác QT_TINH, QT_XA (05/10: `QT_HUY`) chỉ ghi nhận — còn mở trong `Q-MTTQ-120`
+- **Ảnh hưởng:** `QT01, 06, 07, 34, 56, 61, 64, 65, 69, 90, 97, 98, 103` (ID sheet) trong `testcases/quy-trinh/tc-data/`. QT97, QT98 vẫn Blocked vì `Q-MTTQ-121`
+
+### D-16 · Gỡ Blocked: Danh mục, Xuất bản, lane bảo mật Quy trình, Skipped (2026-10-06)
+- **Chốt:** 2026-10-06 ~14:40 · QA trả lời bảng «Quyết định để gỡ Blocked»
+- **Kết luận:**
+  1. **Được chạy 7 case Quy trình theo `D-11`** (sửa bản nháp, khôi phục sau từng case): QT97, 98, 148, 106, 107, 109, 122
+  2. **Được thêm/ngưng mục `QA-AUTOTEST` ở Danh mục** (Trạng thái, Lĩnh vực, Địa bàn, Đơn vị, Cấp giải quyết) để chạy QT48, 49, TQ01_042/058/074/090/106, PUB01_083/107/131. Dọn và xác minh ngay sau từng case (`D-01`, `D-02`). Thay cho ràng buộc «không sửa Danh mục» ở `D-13` mục 4
+  3. **Được Xuất bản quy trình trên UAT** (chốt một phần `Q-MTTQ-122`) với điều kiện: sau mỗi case xuất bản lại nội dung bản đã xuất bản trước đó, đọc lại xác nhận nội dung trùng; lệch thì `CLEANUP_FAILED`, dừng và báo QA. Vẫn không bấm «Xóa bản nháp», «Khôi phục QT tỉnh·xã»
+  4. **Được chạy lane `security` cho 10 case Not test của Quy trình** (QT28, 29, 42, 78, 82, 120, 156, 167, 168, 170), không tải nặng
+  5. **Đổi sang Skipped:** 9 case Dashboard công khai đã chốt không áp dụng/bỏ qua (PUB01_048, 064, 086, 110, 134, 158, 182, 269, 287 — theo `D-08`, `D-10`) và 5 case cần thao tác hệ điều hành hoặc mắt người (QT20, 30, 36, DN_27, DN_30)
+- **Ảnh hưởng:** sheet «Quy trình», «Đăng nhập», «Dashboard công khai», «Dashboard tổng quan»; README §6 ngoại lệ lane `security`
+
+### D-17 · Super admin có toàn quyền; thêm Skipped; tài khoản chỉ xem cấu hình cho QT94 (2026-10-06)
+- **Chốt:** 2026-10-06 ~15:10 · QA trả lời bảng «Gỡ Blocked — các quyết định chốt được ngay»
+- **Kết luận:**
+  1. **Super admin phải có toàn bộ quyền**, kể cả quyền 57 (khôi phục quy trình mặc định). Nút «Khôi phục QT tỉnh·xã» hiện và bấm được với super admin là **đúng thiết kế**. QT147 (kỳ vọng «không vai trò nào có quyền 57») lệch thiết kế → Testcase Issue, ghi Skipped. Vẫn không bấm nút này trên UAT (`D-16` mục 3)
+  2. **Đổi sang Skipped:** QT29 (ô Tên bước vốn không bắt buộc, case tự ghi «thì Not test») và QT42 (Loại xử lý chính không có dòng rỗng). PUB01_285, TQ01_137 giữ Blocked
+  3. **TQ01_157 giữ Blocked** chờ BA — không dùng quy chuẩn trường thông tin
+  4. **QT94: được tạo vai trò + tài khoản `QA-AUTOTEST` chỉ có quyền xem cấu hình quy trình**, dọn (xoá tài khoản, xoá vai trò) và xác minh ngay sau case
+  5. **Danh mục dùng chung chỉ ngưng được, không xoá cứng** (QA xác nhận 15:35). «Xóa» trên giao diện danh mục = chuyển «Ngưng dùng/Không hoạt động». Dọn mục `QA-AUTOTEST` ở danh mục = ngưng + xác minh không còn hiện ở droplist liên quan; dòng ngưng còn lại trong danh mục không tính là `CLEANUP_FAILED`. Đơn vị tổ chức thì xoá được (`DeleteModal`) — phải xoá
+  6. **TQ01_058 là bug** (QA xác nhận 15:35) → `BUG-LIST.md` L-40, chưa log ADO. **PUB01_131 không phải lỗi** (QA sửa lại 15:36–15:38: «tìm kiếm gần đúng thấy là đúng rồi» — QC-CHUNG-13 đạt khi gõ không dấu tìm gần đúng ra mục có dấu, không bắt buộc quy «Đ» về «D») → chấm Passed, `not-a-bug.md`; L-41 đã gỡ khỏi `BUG-LIST.md`, số L-41 không dùng lại. Đã xoá đơn vị tồn dư «QA-AUTOTEST-FULL-836151» (tạo 21/09, không người dùng/vai trò/đơn vị con/hồ sơ)
+- **Ảnh hưởng:** sheet «Quy trình»; runner `chay-wfcfg.mjs` (QT94); `danh-muc/chay-dm-d16.mjs`; `BUG-LIST.md`
+
+### D-18 · Quyền chỉ xem không cần vào màn Cấu hình quy trình (2026-10-06)
+- **Chốt:** 2026-10-06 ~15:50 · QA trả lời sau lượt QT94 `results/quy-trinh/202610061547`; chấm lại ở `202610061603`
+- **Kết luận:** «quyền view thì không cần xem màn đó đâu» · «quyền chỉ xem thì không thao tác được gì làm thay đổi trạng thái hồ sơ». Vai trò có `CitizenVoice.Workflow` (quyền 38) mà không có 39/40 bị `AccessDenied` ở `/admin/WorkflowConfig` và trang Edit là **đúng** → `not-a-bug.md`. QT94 chấm Passed: kỳ vọng «không đổi được cờ» đạt vì bị chặn từ cửa vào màn
+- **Ảnh hưởng:** QT94 (runner `chay-wfcfg.mjs`); kỳ vọng «ADMIN_HDND (quyền 38) xem được» ở blueprint QT161 không còn đúng — câu chữ TC chưa sửa, chờ QA duyệt (`H-01`)
+
+### D-19 · PUB-01: QA duyệt 37 Fail của lượt chạy lại 06/10 (2026-10-06)
+- **Chốt:** 2026-10-06 17:39 · QA trả lời danh sách 37 Fail tab «Dashboard công khai» (lượt `results/dashboard-cong-khai/2026-10-06-chay-lai-full/`)
+- **Kết luận:**
+  1. **Không phải lỗi → Passed:** `PUB01_068, 092, 116, 140, 164` (combobox mặc định hiện tên trường / «Tất cả» thay vì «-- Chọn --» là chấp nhận) · `PUB01_020, 256` (ô mã hồ sơ là ô tìm kiếm, không giới hạn độ dài) · `PUB01_078, 102, 126, 150, 174, 184` (QA thao tác tay thấy combobox đóng được — runner đo sai) · `PUB01_056` (năm hiện tại chỉ có đến tháng hiện tại; năm khác đủ 12 tháng — đo 06/10: Năm 2025 có Tháng 1–12). Mục 3 của `D-09` về đủ 12 tháng chỉ áp cho năm đã qua
+  2. **Đổi sang Skipped:** `PUB01_191, 208` (gõ sai định dạng vào ô ngày)
+  3. **Log bug:** `PUB01_195, 212` (Từ ngày lớn hơn Đến ngày không báo lỗi) → L-43 · `PUB01_121, 259` gộp một bug (droplist Trạng thái thiếu «Tiếp nhận») → L-44 · `PUB01_270` (nội dung bị cắt không xem được đủ) → L-45, Priority 4
+  4. **Nhóm nghi lỗi dụng cụ đo: đo lại** → lượt `results/dashboard-cong-khai/202610061747-nhom-c/`
+  5. **`PUB01_038, 054`: Năm/Tháng chỉ lọc biểu đồ, danh sách hồ sơ là phần khác** (QA ~17:55, sau lượt đo lại) → kỳ vọng «danh sách đổi theo Năm/Tháng» sai, nhãn `Testcase Issue`, đổi sang Skipped (cùng cách xử lý PUB01_287 ở `D-16`)
+  6. Log ADO iteration `Portal\Sprint 34-2026 form 17-8 to 21-8` (QA xác nhận): L-43 #8222 · L-44 #8223 · L-45 #8224
+  7. **Sửa câu chữ TC — QA chọn «tất cả» đề xuất #1–#11 (18:25):** 21 case sửa trên Excel + Sheet (script `testcases/dashboard-cong-khai/sua-tc-d19.mjs`). `PUB01_247` (đề xuất #7, trùng ô Tra cứu nhanh, không thuộc Bộ lọc) → Skipped. testData của `PUB01_038, 054` vẫn ghi «Mục thứ hai, rồi nút Lọc» — không nằm trong đề xuất được duyệt nên chưa sửa
+  8. **L-31 #8116 · L-38 #8189 — VERIFIED + regression sạch** (QA duyệt scope vòng 1+2): recheck `results/dashboard-cong-khai/202610061817-verify-l31-l38/` PASS 3/3 mỗi bug; regression `202610061836-regression-l31-l38/` khớp 130/130 → gỡ khỏi `BUG-LIST.md`, comment kết quả lên ADO (giữ Done)
+  9. **Phân trang lặp/sót hồ sơ là bug** (đóng `D-10` mục 4) → `BUG-LIST.md` L-46, chỉ ghi sổ, **chưa log ADO** (QA chọn 06/10 ~18:55)
+  10. **11 case bị xoá trên sheet là chủ ý** (QA dọn case trùng): `PUB01_033, 034, 212, 219, 221, 230, 249, 256, 290, 305, 312` → xoá theo trên `testcase_MTTQ.xlsx`. `PUB01_289, 290` chạy lại theo kỳ vọng mới đều Passed (`202610061850-pub01-289-290/`)
+- **Ảnh hưởng:** tab «Dashboard công khai» trên Google Sheet + `testcase_MTTQ.xlsx`; `not-a-bug.md`; `BUG-LIST.md` L-43..46 (thêm), L-31/L-38 (gỡ)

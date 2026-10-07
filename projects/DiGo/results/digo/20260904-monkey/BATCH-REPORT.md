@@ -64,7 +64,7 @@ Hữu Lễ = tenant **có dữ liệu thật** (`D-03`).
 
 **Nghi nguyên nhân (CHƯA xác nhận — cần Dev/log server, `K-01`):** username `admin` tồn tại thành
 **user riêng ở Host + mỗi tenant** (`huule@gov.local`, `thatkhe@gmail.com`, + Host), nhiều khả năng
-**dùng chung mật khẩu seed** `1q2w3E*`. Password grant của OpenIddict/ABP phân giải `admin` **không
+**dùng chung mật khẩu seed** `xem account.md`. Password grant của OpenIddict/ABP phân giải `admin` **không
 chặt theo `__tenant`** mà ô Đơn vị đặt. Không tự kết luận cơ chế.
 
 **Ảnh hưởng:**

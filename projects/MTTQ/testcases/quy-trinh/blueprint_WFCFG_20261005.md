@@ -28,7 +28,7 @@ Màn này đổi **luồng xử lý thật của toàn hệ thống** trên UAT 
 | Loại case | Rủi ro | Cách chạy |
 |---|---|---|
 | Chỉ xem | Không | Chạy bình thường |
-| Sửa rồi **Lưu nháp** | Đè lên bản nháp `v1.1` có thể là việc dở của người khác | Tiên quyết: chụp/ghi lại cấu hình nháp hiện tại. «Sau case»: trả lại đúng giá trị cũ rồi Lưu nháp, chạy bất kể kết quả (R-35). Q-MTTQ-121 |
+| Sửa rồi **Lưu nháp** | Đè lên bản nháp `v1.1` có thể là việc dở của người khác | Tiên quyết: chụp/ghi lại cấu hình nháp hiện tại. «Sau case»: trả lại đúng giá trị cũ rồi Lưu nháp, chạy bất kể kết quả (R-35). Được phép — D-11 (Q-MTTQ-121 đã chốt 05/10): khôi phục bằng API, đọc lại so nội dung |
 | **Xuất bản** | Đổi luồng của mọi hồ sơ mới trên UAT | **BLOCKED** đến khi QA trả lời Q-MTTQ-122 (được xuất bản trên UAT không, ai hoàn nguyên, khung giờ nào) |
 | Hiệu lực lên hồ sơ | Cần xuất bản trước | Như trên. Mỗi case tạo hồ sơ mới tiền tố `QA-AUTOTEST` (R-38), dọn bằng `admin`, kiểm cả «Xem hồ sơ đã xóa» (R-31) |
 
@@ -298,26 +298,26 @@ Số câu hỏi tiếp nối sổ gốc (cuối là Q-MTTQ-119). Sẽ ghi vào `
 | Mã | Câu hỏi | Ảnh hưởng | Hỏi ai |
 |---|---|---|---|
 | Q-MTTQ-120 | Danh sách control hiện tại của màn (chưa dò lại từ 12/08). Có nút thêm/xoá **bước** không? Ô «Màu» là loại gì? Có cờ «Giao đơn vị phối hợp»? | UC-04 chưa phủ (≈18 case), QT07, QT103, ô Màu | QA cho phép dò chỉ đọc, hoặc Dev |
-| Q-MTTQ-121 | Bản nháp `v1.1` trên UAT có phải việc dở của ai không? Được sửa rồi hoàn nguyên không? | Mọi case Lưu nháp (≈90) | QA / Admin dự án |
+| ~~Q-MTTQ-121~~ | Đã chốt 05/10 → D-11: được sửa bản nháp, khôi phục sau từng case | Mọi case Lưu nháp (≈90) | QA |
 | Q-MTTQ-122 | Được **xuất bản** trên UAT không? Ai hoàn nguyên, khung giờ nào? Hay có hệ riêng? | UC-09, UC-10 trừ QT147 (17 case BLOCKED) | QA Lead / PO |
-| Q-MTTQ-123 | Phiên bản: hồ sơ đang chạy bám bản cũ hay sang bản mới? Thời điểm hiệu lực đặt thế nào? Xem lịch sử ở đâu? Sau xuất bản nháp còn không? | QT13, QT140, QT143, QT145, QT155, QT156 | BA / Dev |
-| Q-MTTQ-124 | Ô nào bắt buộc: tên bước, loại xử lý chính, nhãn nút, bước đích, số ngày SLA, đích chuyển quy trình? Câu thông báo? | QT16, QT29, QT42, QT74, QT81, QT101, QT116 | BA |
-| Q-MTTQ-125 | Tên bước: cắt khoảng trắng đầu cuối? NBSP/zero-width coi là trắng? | QT18, QT25 | Dev |
+| Q-MTTQ-123 | (một phần đã chốt 06/10 → D-12) Phiên bản: hồ sơ đang chạy bám bản cũ hay sang bản mới? Thời điểm hiệu lực đặt thế nào? Xem lịch sử ở đâu? Sau xuất bản nháp còn không? | QT13, QT140, QT143, QT145, QT155, QT156 | BA / Dev |
+| ~~Q-MTTQ-124~~ | Đã chốt 06/10 → D-12: Ô nào bắt buộc: tên bước, loại xử lý chính, nhãn nút, bước đích, số ngày SLA, đích chuyển quy trình? Câu thông báo? | QT16, QT29, QT42, QT74, QT81, QT101, QT116 | BA |
+| ~~Q-MTTQ-125~~ | Đã chốt 06/10 → D-12: Tên bước: cắt khoảng trắng đầu cuối? NBSP/zero-width coi là trắng? | QT18, QT25 | Dev |
 | Q-MTTQ-126 | Độ dài tối đa tên bước, nhãn nút; tính theo ký tự hay byte | ⚠0: ≈8 case BVA chưa sinh | BA / Dev |
-| Q-MTTQ-127 | Thứ tự chuẩn của danh sách «Loại xử lý chính» | QT34 | BA |
-| Q-MTTQ-128 | B1 chọn «Xử lý chính của bước trước» thì sao? | QT43 | BA |
+| ~~Q-MTTQ-127~~ | Đã chốt 06/10 → D-12: Thứ tự chuẩn của danh sách «Loại xử lý chính» | QT34 | BA |
+| ~~Q-MTTQ-128~~ | Đã chốt 06/10 → D-12: B1 chọn «Xử lý chính của bước trước» thì sao? | QT43 | BA |
 | Q-MTTQ-129 | Trạng thái bị ngưng/xoá ở danh mục mà bước đang dùng | QT49 | BA |
-| Q-MTTQ-130 | Nút chuyển bước: tối đa bao nhiêu nút/bước, xoá có hỏi xác nhận, mặc định «Yêu cầu nhập lý do» | ⚠0 1 case + QT62, QT70, QT83 | Dev |
-| Q-MTTQ-131 | Cho hai nút trùng nhãn/đích? Đích có gồm chính bước đó? Chuyển quy trình về chính nó? | QT71, QT79, QT102 | BA |
-| Q-MTTQ-132 | «Mỗi QT chỉ một bước Kết quả/hoàn thành»: chặn lúc nào, câu gì | QT98, QT144 | Dev |
-| Q-MTTQ-133 | Bỏ tích SLA: 2 ô số khoá hay ẩn, giá trị cũ giữ hay xoá | QT105, QT106, QT130 | Dev |
-| Q-MTTQ-134 | Số ngày SLA: min/max, cho 0, thập phân, định dạng | ⚠0 2 nhánh + QT110, QT114, QT117 | BA |
-| Q-MTTQ-135 | Cảnh báo trước được bằng / lớn hơn số ngày SLA không | QT128, QT129 | BA |
-| Q-MTTQ-136 | Rời trang khi chưa lưu nháp có cảnh báo không | QT136 | BA |
-| Q-MTTQ-137 | Hai admin cùng sửa nháp: ghi đè hay báo xung đột | QT137 | Dev |
+| ~~Q-MTTQ-130~~ | Đã chốt 06/10 → D-12: Nút chuyển bước: tối đa bao nhiêu nút/bước, xoá có hỏi xác nhận, mặc định «Yêu cầu nhập lý do» | ⚠0 1 case + QT62, QT70, QT83 | Dev |
+| Q-MTTQ-131 | (một phần đã chốt 06/10 → D-12) Cho hai nút trùng nhãn/đích? Đích có gồm chính bước đó? Chuyển quy trình về chính nó? | QT71, QT79, QT102 | BA |
+| ~~Q-MTTQ-132~~ | Đã chốt 06/10 → D-12: «Mỗi QT chỉ một bước Kết quả/hoàn thành»: chặn lúc nào, câu gì | QT98, QT144 | Dev |
+| ~~Q-MTTQ-133~~ | Đã chốt 06/10 → D-12: Bỏ tích SLA: 2 ô số khoá hay ẩn, giá trị cũ giữ hay xoá | QT105, QT106, QT130 | Dev |
+| ~~Q-MTTQ-134~~ | Đã chốt 06/10 → D-12: Số ngày SLA: min/max, cho 0, thập phân, định dạng | ⚠0 2 nhánh + QT110, QT114, QT117 | BA |
+| ~~Q-MTTQ-135~~ | Đã chốt 06/10 → D-12: Cảnh báo trước được bằng / lớn hơn số ngày SLA không | QT128, QT129 | BA |
+| ~~Q-MTTQ-136~~ | Đã chốt 06/10 → D-12: Rời trang khi chưa lưu nháp có cảnh báo không | QT136 | BA |
+| ~~Q-MTTQ-137~~ | Đã chốt 06/10 → D-12: Hai admin cùng sửa nháp: ghi đè hay báo xung đột | QT137 | Dev |
 | Q-MTTQ-138 | SLA tính ngày lịch hay ngày làm việc | QT154 | BA |
 | Q-MTTQ-139 | Cờ «Công khai hồ sơ» tắt ở một bước có ẩn nút công khai của đơn vị đang giữ không? (luật §7: đơn vị đang giữ luôn có nút) — thêm sau review #18 | QT153 cũ (QT154 mới) | BA |
-| Q-MTTQ-140 | Nhật ký thay đổi SLA nằm ở đâu, ghi lúc Lưu nháp hay Xuất bản, có ô lý do không (khách STT 2 yêu cầu 5 thông tin) — thêm sau review #33 | QT131 mới | BA / Dev |
+| ~~Q-MTTQ-140~~ | Đã chốt 06/10 → D-12: Nhật ký thay đổi SLA nằm ở đâu, ghi lúc Lưu nháp hay Xuất bản, có ô lý do không (khách STT 2 yêu cầu 5 thông tin) — thêm sau review #33 | QT131 mới | BA / Dev |
 | Q-MTTQ-141 | «Quản trị nghiệp vụ cấp tỉnh được giao thẩm quyền» cấu hình SLA là vai trò nào? Ma trận chỉ cho ADMIN_SUPER quyền 39/40 — thêm sau review #34 | QT164 mới | PO / BA |
 | Q-MTTQ-45 | (đang mở) Vai trò cấp xã xem được cấu hình quy trình — cố ý? | QT160 cũ (QT162, QT163 mới) | PO |
 

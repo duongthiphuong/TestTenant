@@ -25,6 +25,10 @@ Kết quả: `RESULT-20260813.md` (bản trích chốt) · lượt chạy mới 
 | L4 | `/admin/Catalog/StatusConfigs`: ô `Màu` đổ thẳng vào `style="background:1"` — giá trị không được kiểm | `TQ-01.10` | rồi |
 | L5 | Bộ lọc `Đơn vị xử lý` trên màn Tổng quan **đúng phạm vi**: `admin`=186 · `mttq-tinh`=57 · xã/sở=1. Trong khi `PQ-03.2` đo được **186 đơn vị** trên `/admin/Petitions` cho tài khoản chỉ thấy 3 hồ sơ → hai màn dùng **hai cách dựng dropdown khác nhau**; màn Tổng quan làm đúng, `/admin/Petitions` làm sai | bằng chứng đối chứng cho `PQ-03.2` | chưa — nên gắn vào `PQ-03.2` làm gợi ý sửa |
 | L6 | Bộ lọc `Trạng thái` thì ngược lại: **115 option ở mọi tài khoản** (8 hợp lệ + 107 rác), không phụ thuộc vai trò | `TQ-01.3` | rồi |
+| L7 | (2026-10-06) Ô `Khoảng thời gian` là **DateRangePicker có nút «Áp dụng/Hủy»**: bấm một ngày không đóng lịch, phải chọn mốc đầu + mốc cuối rồi «Áp dụng». Bước `TQ01_114` («chọn một ngày → lịch đóng») viết theo date picker đơn | sửa bước `TQ01_114`: chọn mốc đầu, mốc cuối, bấm «Áp dụng» | chưa — chờ QA duyệt sửa TC |
+| L8 | (2026-10-06) Bấm vào **phần chữ** của ô khoảng ngày (readonly) **không mở lịch**, chỉ biểu tượng lịch mở được. Quy chuẩn chưa nói ô phải mở lịch khi bấm vào chữ | TC mới: «Bấm vào chữ trong ô khoảng ngày thì mở lịch» — cần QA chốt kỳ vọng trước | chưa |
+| L9 | (2026-10-06) Popup droplist `Lĩnh vực` cắt chữ 10/18 mục, `Đơn vị xử lý` cắt 44/189 mục (popup rộng bằng ô 204–252px, có `…`). Quy chuẩn không bắt — chỉ ghi nhận | nếu QA muốn chấm: TC «tên dài trong droplist hiện đủ khi rê chuột (tooltip)» | chưa |
+| L10 | (2026-10-06) Enter khi focus ở vùng trống (`body`) không gửi form Lọc — `TQ01_008` Failed theo câu chữ TC, đề xuất Testcase Issue/Requirement Unclear (QC-CHUNG-13 không nói vùng trống) | chờ QA phân loại | — |
 
 ## Nguyên nhân gốc gom nhóm
 

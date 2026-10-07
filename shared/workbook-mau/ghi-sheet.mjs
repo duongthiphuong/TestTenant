@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-function loadEnv() {
+export function loadEnv() {
   const file = path.join(ROOT, '.env');
   if (!existsSync(file)) return;
   for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
@@ -44,7 +44,7 @@ export async function ghiSheet(action, payload) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [action, raw] = process.argv.slice(2);
   if (!action || !raw) {
-    console.error('Dùng: node ghi-sheet.mjs <ghiKetQua|suaNoiDung|dienThucTe|themBug|capNhatBug|themCase> <json | @duong-dan-file.json>');
+    console.error('Dùng: node ghi-sheet.mjs <ghiKetQua|suaNoiDung|dienThucTe|themBug|capNhatBug|themCase|xoaCaseTheoId> <json | @duong-dan-file.json>');
     process.exit(2);
   }
   const json = raw.startsWith('@') ? readFileSync(raw.slice(1), 'utf8') : raw;
