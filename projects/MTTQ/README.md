@@ -94,7 +94,7 @@ Blocked 173 · Not Run 115 (`results/man-trong/2026-10-04/BATCH-NEGATIVE.md`).
 | Dashboard công khai | 2026-10-06, bộ PUB-01 chạy lại đủ (`results/dashboard-cong-khai/2026-10-06-chay-lai-full/`) | Sheet 06/10 18:42 (sau khi xoá 11 case trùng, log `testcases/dashboard-cong-khai/xoa-case-trung-202610061142Z.json`): 304 case · Passed 282 · Failed 5 · Blocked 3 · Skipped/Not test 14. Payload an toàn thông tin và ô ngày lịch gốc theo `D-13`. ⚠ còn Q-MTTQ-142 |
 | Gửi kiến nghị, Tra cứu hồ sơ, Tin tức, Hướng dẫn sử dụng | 2026-10-04 | Menu 16/16 Passed. Happy control 36/36 Passed. Gửi khi đã đăng nhập 9/9 Passed (tạo `KN-20261004-39DA0649`, tiền tố `QA-AUTOTEST`). Negative gửi 8/8 Passed |
 | Đăng ký tài khoản | 2026-10-03 | Passed 26 · Failed 7 · Blocked 1 |
-| Đăng nhập | 2026-10-06 (bổ sung 21 case tự động + đợt 2: 5 case tự động, 9 case bảo mật theo `D-14`) | Passed 65 · Failed 4 · Blocked 29 · Skipped 2 (`D-16`). `DN_21`, `DN_23`, `DN_25` Failed cùng gốc: case chưa tính nút hiện mật khẩu, ô Ghi nhớ, link Quên mật khẩu (đề xuất Testcase Issue, chờ QA). Blocked còn lại chủ yếu chờ Q11/Q13/Q14 (email, SĐT đăng nhập) |
+| Đăng nhập | 2026-10-07 (chấm lại 15 case theo `D-20`) | Sheet: Passed 92 · Failed 6 · Blocked 0 · Skipped 2 (`D-16`). Màn đăng nhập không phân biệt hoa/thường, không kiểm định dạng email/SĐT, sai thì báo câu chung (`D-20`). Failed còn: `DN_75` (đã đăng nhập mở lại trang Login vẫn hiện form) và `DN_54, 56, 59, 62, 63` (SĐT sai định dạng hoặc dạng +84 vẫn đăng nhập được — bug L-47, ADO #8233) |
 
 Form gửi trên Web là **`/gui-phan-anh`**. Luật đang chấm: phải đăng ký/đăng nhập mới gửi được;
 ẩn danh chỉ che phía công khai (`D-RFT-92`). Sau đăng nhập, form tự điền họ tên, SĐT, địa chỉ, email;
@@ -109,14 +109,14 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 
 | Sheet / bộ | Lượt gần nhất | Kết quả |
 |---|---|---|
-| Dashboard tổng quan | 2026-10-06 (bổ sung 20 case chuột/bàn phím), 166 case `TQ01_*` | Sheet 06/10 16:30: Passed 151 · Failed 13 · Blocked 2 (Danh mục `D-16`; `TQ01_058` là L-40). `TQ01_008` (Enter ở vùng trống không tìm) đề xuất Testcase Issue, chờ QA |
-| Hồ sơ kiến nghị (INT-03) | 2026-10-03, sau khi gán đơn vị cho `QA-AT-mttq-tinh` và `QA-AT-mttq-xa-a` | Trên sheet: Passed 100 · Failed 25 · Blocked 50 · Not test 8. Admin đọc API `totalCount=1400` |
-| Chi tiết hồ sơ (INT-04) | 2026-10-03, 25 case | Passed 23 · Failed 2 |
+| Dashboard tổng quan | 2026-10-07 (QA duyệt Fail `D-21`, đo lại `results/tongquan/202610071455-d21/`), 166 case `TQ01_*` | Sheet 07/10 15:14: Passed 159 · Failed 3 · Blocked 0 · Skipped 4. Failed đều là bug đã log: `TQ01_058` (L-40, ADO #8219), `TQ01_120` (L-48, #8236), `TQ01_020` (L-49, #8237). Biểu đồ «tiếp nhận theo tháng» tính theo ngày tiếp nhận hay ngày tạo đều được (`D-22`) |
+| Hồ sơ kiến nghị (INT-03) | 2026-10-07 (QA duyệt Fail `D-23`, đo lại `results/hoso/202610071544-d23/`), 183 case | Sheet 07/10: Passed 168 · Failed 2 · Blocked 0 · Skipped 13. Failed đều là bug đã log: `INT03_077`, `111` (L-50, ADO #8238) |
+| Chi tiết hồ sơ (INT-04) | 2026-10-07 (`D-23`), 25 case | Passed 24 · Failed 1: `INT04_016` (L-51, trùng ADO #8196) |
 | Hồ sơ trùng (INT-06) | Chốt 2026-10-02 | Đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng. Còn mở `Q-MTTQ-102` (phần «Vẫn tạo hồ sơ này»), `Q-MTTQ-103…107`, `Q-MTTQ-38` |
 | Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy. Còn mở `Q-MTTQ-108…117` |
 | phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03; đối chiếu quyền thực tế 2026-10-06 (`results/phanquyen/2026-10-06-doi-chieu-quyen/`) | Sheet 06/10 (sau lượt chạy 74 case chưa đo, `results/phanquyen/2026-10-06-chay-chua-do/`): Passed 221 · Failed 15 · Blocked 74. Blocked: 72 case chờ BA — kỳ vọng lệch cấu hình quyền hoặc còn TBD (`testcases/int-02/cau-hoi-BA-phan-quyen-20261006.xlsx`), 2 TBD. Failed chờ phân loại: `INT02_107, 109, 138, 154, 259` (cũ) và `135, 169, 185, 201, 217, 227, 233, 243, 252, 253` (mới). Trước khi chạy batch phân quyền phải kiểm đơn vị của tài khoản QA (06/10 ba tài khoản xã mất đơn vị, Ban tỉnh không đăng nhập được). ⚠ CHƯA CÓ — Q-MTTQ-143…163, Q-MTTQ-96 |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
-| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Cột lưới, bộ 7 cờ hành động (không có «Giao đơn vị phối hợp»), popup nút chuyển bước: `D-15`. Sheet 06/10 16:30: Passed 121 · Failed 24 · Blocked 18 · Skipped 6 · Not test 1. Lane bảo mật, Skipped, QT94 (`D-17`, `D-18`), xuất bản QT140–144 (`D-16` mục 3, tự xuất bản lại nội dung cũ và đọc lại: `chay-wfcfg.mjs --xb`). Bug: L-39, L-42. Còn mở `Q-MTTQ-120` (thêm/xoá bước, ô Màu, dòng QT_HUY), `123`, `126`, `129`, `131`, `138`, `139`, `141`; QT148–158 (xuất bản kèm tạo hồ sơ) chờ QA chọn khung giờ |
+| Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Cột lưới, bộ 7 cờ hành động (không có «Giao đơn vị phối hợp»), popup nút chuyển bước: `D-15`. Sheet 06/10 16:30: Passed 121 · Failed 24 · Blocked 18 · Skipped 6 · Not test 1. Lane bảo mật, Skipped, QT94 (`D-17`, `D-18`), xuất bản QT140–144 (`D-16` mục 3, tự xuất bản lại nội dung cũ và đọc lại: `chay-wfcfg.mjs --xb`). QA duyệt Fail/Blocked 07/10 (`D-24`): bug L-39, L-42, L-52…L-59 (ADO #8239–#8247, #8249); QT03, QT63, QT141 Skipped; QT51, 145, 161–163 sửa case Passed. Xuất bản + hồ sơ QT148–157: `chay-xb-d24.mjs`, lượt `results/quy-trinh/202610071649-xb/` (QT148–153 Passed, QT154/155/157 PENDING). Còn mở `Q-MTTQ-120` (thêm/xoá bước, ô Màu, dòng QT_HUY), `123`, `126`, `129`, `131`, `138`, `139`, `141` |
 
 Bộ `WF` cũ viết theo dãy bước cố định B1→B8 **không còn là bộ đang chạy**. Case quy trình hiện tại
 bám nhãn cấu hình trên `/admin/WorkflowConfig`.
@@ -196,10 +196,10 @@ Mỗi bước có thể gán một trạng thái, hoặc không gán.
 
 > **Mọi case khẳng định trạng thái phải ĐỌC trạng thái, không suy từ tên bước.**
 
-⚠ Ngày 2026-10-03 dropdown Trạng thái trên danh sách hồ sơ và trên Tổng quan **có thêm** các nhãn
-ngoài 8 mã này, ví dụ «Đã xử lý, chờ gửi đánh giá», «Đang đánh giá kết quả», «Đã xử lý, chờ công khai»,
-«Đã công khai kết quả». `TQ01_003` và `INT03_052` Failed vì lệch này. Đừng viết case mới như thể
-dropdown chỉ có đúng 8 dòng.
+⚠ Bộ trạng thái hiện hành có **11** mã (QA chốt 07/10, `D-21`): thêm `AWAITING_EVALUATION` «Đã xử lý,
+chờ gửi đánh giá», `WAITING_EVALUATION` «Đang đánh giá kết quả», `PUBLISHED` «Đã công khai kết quả»;
+`PUBLIC_DONE` hiện mang nhãn «Đã xử lý, chờ công khai». Danh sách đủ: `testcases/tongquan/tc-data-d21-trang-thai.json`.
+Case mới viết theo 11 mã. `INT03_052`, `055`, `056`, `067` đã sửa theo 11 mã (`D-23`).
 
 ### 4.3 Phạm vi xem ≠ phạm vi xử lý (`R-01`)
 

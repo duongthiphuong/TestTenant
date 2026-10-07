@@ -10,6 +10,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import ds from './tc-data/index.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -122,7 +123,7 @@ async function runMode(only, { SUA = false, SEC = false, XB = false } = {}) {
   const idCleanup = [];
   if (!PASS.admin || !PASS.qa) throw new Error('Thiếu MTTQ_ADMIN_PASS / MTTQ_QA_PASS trong biến môi trường (lấy từ account.md, không ghi vào repo).');
 
-  const { chromium } = await import('playwright');
+  const { chromium } = process.env.PLAYWRIGHT_DIR ? createRequire(import.meta.url)(process.env.PLAYWRIGHT_DIR) : await import('playwright');
   const now = new Date();
   const pad = (x) => String(x).padStart(2, '0');
   const runId = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}${pad(now.getHours())}${pad(now.getMinutes())}`;
@@ -1049,7 +1050,8 @@ async function runMode(only, { SUA = false, SEC = false, XB = false } = {}) {
     if (how === 'label') { await p.locator('#modal-add-transition').getByText('Yêu cầu nhập lý do', { exact: true }).first().click(); c1 = await p.isChecked('#tr-requires-note'); }
     if (how === 'space') {
       await p.focus('#tr-name'); let k = 0;
-      while (k++ < 12 && (await p.evaluate(() => document.activeElement.id)) !== 'tr-requires-note') await p.keyboard.press('Tab');
+      // giữa ô Tên và ô lý do có ô Đến bước + 12 nút màu + ô mã màu
+      while (k++ < 40 && (await p.evaluate(() => document.activeElement.id)) !== 'tr-requires-note') await p.keyboard.press('Tab');
       extra = `Tab ${k - 1} lần tới ô (${await p.evaluate(() => document.activeElement.id)}). `;
       await p.keyboard.press('Space'); c1 = await p.isChecked('#tr-requires-note');
     }

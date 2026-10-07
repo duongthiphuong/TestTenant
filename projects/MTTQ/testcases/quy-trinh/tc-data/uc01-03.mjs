@@ -379,17 +379,17 @@ export default [
     caseName: 'Trạng thái đang được bước dùng bị xoá ở Danh mục Trạng thái',
     prerequisites: TIEN_QUYET_SUA + '\n- Chạy cùng lượt QT48, trước bước Sau case của QT48', testData: 'QA_AUTOTEST_TT gán cho B3 QT_XA trong nháp',
     steps: [moCauHinh(1, 'QT_XA'), '2. Bước B3: chọn «QA-AUTOTEST trạng thái thử», Lưu nháp', '3. Sang /admin/Catalog/StatusConfigs: danh mục có cờ Ngưng thì Ngưng QA_AUTOTEST_TT trước, mở lại cấu hình QT_XA bước B3 ghi nhận; sau đó xoá QA_AUTOTEST_TT', '4. Mở lại cấu hình QT_XA bước B3', sauCase(5, 'Trạng thái hồ sơ B3'), '6. Sau case cuối của cặp QT48/QT49 (chạy bất kể kết quả): nếu QA_AUTOTEST_TT còn thì xoá ở danh mục; xác nhận mất khỏi danh mục (tick hiển thị đã xoá nếu có) và khỏi dropdown Trạng thái hồ sơ. Còn thì CLEANUP_FAILED'].join('\n'),
-    expectedResult: '3. ' + pending('Q-MTTQ-129', 'Danh mục chặn Ngưng/xoá vì đang được dùng, hoặc cho làm') + '\n4. Ghi nhận ô Trạng thái hồ sơ hiện gì; không lỗi 5xx khi mở',
+    expectedResult: '3. Danh mục cho «Xóa»: trạng thái chuyển sang «Ngưng dùng», không xoá hẳn, không lỗi 5xx (D-24, Q-MTTQ-129)\n4. Bước B3 QT_XA đang dùng trạng thái đó vẫn giữ trạng thái đã gán; ô Trạng thái hồ sơ không lỗi. Chép nguyên văn ô hiện gì',
     technique: 'CROSS-C', coverage: 'Cross-module',
   },
 
   // ───────────── UC-03 · Hai trạng thái phụ ─────────────
   {
     group: `${UC3} › [CL] Trạng thái sau hoàn thành — mặc định`, id: 'QT50', ref: 'UC-03 · KS-0812 §2', priority: 'P2',
-    caseName: 'Ô Trạng thái sau khi hoàn thành mặc định «PUBLIC_DONE — Đã xử lý»',
-    prerequisites: TIEN_QUYET_XEM_BUOC, testData: 'QT_XA bước có cờ Kết quả/hoàn thành',
-    steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang bật Kết quả/hoàn thành, đọc ô Trạng thái sau khi hoàn thành',
-    expectedResult: '2. Hiện «PUBLIC_DONE — Đã xử lý» (giá trị seed). Khác thì chép nguyên văn',
+    caseName: 'Ô Trạng thái sau khi hoàn thành mặc định «AWAITING_EVALUATION — Đã xử lý, chờ gửi đánh giá»',
+    prerequisites: TIEN_QUYET_XEM_BUOC, testData: 'QT_XA bước bật «Xử lý kết quả hồ sơ» (07/10: B2P, B3P, B4)',
+    steps: moCauHinh(1, 'QT_XA') + '\n2. Mở bước đang bật «Xử lý kết quả hồ sơ», đọc ô Trạng thái khi hoàn thành xử lý kết quả',
+    expectedResult: '2. Hiện «AWAITING_EVALUATION — Đã xử lý, chờ gửi đánh giá» (bộ 11 trạng thái, D-21). Khác thì chép nguyên văn',
     technique: 'CL', coverage: 'Validation',
   },
   {
