@@ -20,8 +20,8 @@ const PREFIX = `QA-AUTOTEST-GAP-${STAMP.slice(0, 13).replace(/[-:T]/g, '')}`;
 const CHROME =
   'C:\\Users\\PCTEST\\AppData\\Local\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe';
 
-const { priorityGapCatalog } = require('./testcases/tc-data/full/reg-priority-gaps');
-const { buildEtCharterCases } = require('./testcases/tc-data/full/et-charters-excel');
+const { priorityGapCatalog } = require('./testcases/_luu-tru-UI-cu/tc-data/full/reg-priority-gaps');
+const { buildEtCharterCases } = require('./testcases/_luu-tru-UI-cu/tc-data/full/et-charters-excel');
 
 function loadAccounts() {
   const map = {};
@@ -327,7 +327,7 @@ async function openMenu(page, label) {
       id: et.id,
       status: 'BLOCKED',
       reason:
-        'Lane `et: false` trong testproject.yml — charter exploratory cần session người (file charters_HKG_full_20260828.md). Không chấm Passed tự động.',
+        'Lane `et: false` trong testproject.yml — charter exploratory cần session người (file testcases/_luu-tru-UI-cu/charters_HKG_full_20260828.md). Không chấm Passed tự động.',
     });
   }
 

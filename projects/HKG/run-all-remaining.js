@@ -17,11 +17,11 @@ const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `all-remaining-${STAMP}`);
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
 
-const gap = require('./testcases/tc-data/bo-sung-ui-gap.js');
-const shell = require('./testcases/tc-data/bo-sung-shell-ui.js');
-const missing = require('./testcases/tc-data/bo-sung-missing-jordan.js');
-const adminSmoke = require('./testcases/tc-data/bo-sung-admin-smoke.js');
-const fullReg = require('./testcases/tc-data/full/index.js');
+const gap = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-ui-gap.js');
+const shell = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-shell-ui.js');
+const missing = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-missing-jordan.js');
+const adminSmoke = require('./testcases/_luu-tru-UI-cu/tc-data/bo-sung-admin-smoke.js');
+const fullReg = require('./testcases/_luu-tru-UI-cu/tc-data/full/index.js');
 
 /** Đã có kết quả lượt trước (không chạy lại trừ khi ghi đè nhẹ) */
 const ALREADY = new Set([

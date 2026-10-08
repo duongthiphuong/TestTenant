@@ -104,7 +104,7 @@ trong thư mục tài liệu.
 |---|---|---|
 | `Bản nháp` | người tạo | mặc định khi thêm mới |
 | `Chờ duyệt` | người tạo (nút **Gửi duyệt**) | người duyệt nhận thông báo |
-| `Đã công bố` | người có **quyền quản lý lịch đơn vị** | công bố → gửi thông báo tới **mọi** thành phần: cá nhân, nhóm người dùng, khách mời, người hỗ trợ, người đại diện đơn vị |
+| `Đã công bố` | người có **quyền Duyệt phiên họp** (`D-24`) | công bố → gửi thông báo tới **mọi** thành phần: cá nhân, nhóm người dùng, khách mời, người hỗ trợ, người đại diện đơn vị |
 | `Đang diễn ra` | chủ trì / thư ký (**Bắt đầu phiên họp**) | **Chuỗi UI đã chốt:** `Đang diễn ra` (`D-08`). Bộ badge Figma: `Bản nháp` · `Công bố` · `Chờ duyệt` · `Đã hủy` · `Bị từ chối` · `Đã diễn ra` · `Đang diễn ra` |
 | `Đã kết thúc` | chủ trì / thư ký (**Kết thúc phiên họp**) | **Không sửa · không khôi phục** (`D-09`) |
 | `Đã hủy` | người tạo hoặc QL lịch đơn vị | **Không sửa · không khôi phục** (`D-09`) |
@@ -268,10 +268,11 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 | | |
 |---|---|
 | **BASE_URL** | `https://hopkhonggiay.ddns.net/` — **test/dev** (cũng ghi trong `account.md`) |
-| Đăng nhập | `/Account/Login?ReturnUrl=%2Fmeetings` |
+| Đăng nhập | **Từ 2026-10 (FE «iMeeting»):** landing `/` → `/auth/login` (OIDC) → app dưới `/admin/…` (`/admin/meetings`, `/admin/scheduler`…). Route cũ `/meetings`, `/scheduler`… → 404. Đối chiếu đầy đủ: `testcases/IMPACT-iMeeting-20261006.md` |
+| **Reset DB 2026-10** | Hệ đã reset dữ liệu cùng đợt deploy FE mới: mất toàn bộ user test, `QA_Qc`, `QA_QC2`, phiên `QA-AUTOTEST-*`. Đã seed lại 2026-10-06 — xem §7 · `D-21` · `D-22` |
 | **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
 | **Hệ khác cùng tồn tại** | Không có — chỉ một hệ (QA xác nhận 2026-08-19) |
-| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `ho_tro` · `thu_ky` · `thanh_vien` · `quan_ly` · ⚠ Q-HKG-01 còn thiếu vài vai trò |
+| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `ho_tro` · `thu_ky` · `thanh_vien` · `quan_ly` · `nguoi_duyet_tl` · `nguoi_uy_quyen` · ⚠ Q-HKG-01 còn thiếu vài vai trò. 7 user (trừ `admin_A`) **tạo lại** 2026-10-06 bằng `seed-users-imeeting.js` (`D-22`) |
 | **Được mutate dữ liệu** | **CÓ — tự do** |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** — dữ liệu giả |
 
@@ -282,10 +283,21 @@ liệu sau mỗi case (`D-01`) và đặt tiền tố `QA-AUTOTEST` cho mọi đ
 
 ## 7. Fixture giữ lâu (`D-01`)
 
-Hiện **không có**. Mọi dữ liệu tạo trong lúc test phải dọn ngay sau case.
+Ngoài các mục dưới đây, mọi dữ liệu tạo trong lúc test phải dọn ngay sau case.
+Mỗi fixture phải đủ 4 thứ: tên có tiền tố · giữ để làm gì · ai chịu trách nhiệm · cờ dọn riêng — và
+có lịch quét.
 
-Nếu về sau cần giữ (ví dụ một phiên họp mẫu đã cấu hình đủ 10 vai trò, dựng lại tốn công), phải đăng
-ký đủ 4 thứ vào bảng này: tên có tiền tố · giữ để làm gì · ai chịu trách nhiệm · cờ dọn riêng.
+| Tên | Giữ để làm gì | Chịu trách nhiệm | Cờ dọn |
+|---|---|---|---|
+| `QA-AUTOTEST-FIX-QC` — phiên **Công bố**, 6 thành phần (chủ trì · thư ký · 2 thành viên · hỗ trợ · người duyệt TL) | thay `QA_Qc` — **chỉ đọc**: Quản trị phiên / thành phần (SM_73/74, REG_139–160). **Không** Bắt đầu / sửa | QA (Phuong) | `node projects/HKG/seed-fixtures-imeeting.js --purge` |
+| `QA-AUTOTEST-FIX-QC2` — phiên **Công bố**, cùng 6 thành phần | thay `QA_QC2` — **tiêu hao**: Bắt đầu phiên, tài liệu (SM_08, recheck L-01/L-02). Dùng xong → `--reset-qc2` để tạo lại | QA (Phuong) | `--purge` · `--reset-qc2` |
+| `QA-AUTOTEST-SEED-KEEP-SOURCE` — phiên **Bản nháp** | nguồn Sao chép ổn định (SM_85, REG_010) | QA (Phuong) | `--purge` |
+| 7 user `QA-AUTOTEST <vai trò>` (alias trong `account.md`) | tài khoản test các vai trò — DB reset làm mất (`D-22`) | QA (Phuong) | `node projects/HKG/seed-users-imeeting.js --purge` |
+
+**Lịch quét:** đầu mỗi đợt test chạy `seed-users-imeeting.js` rồi `seed-fixtures-imeeting.js` (idempotent —
+chỉ tạo cái còn thiếu, in trạng thái hiện tại). Fixture lệch trạng thái (vd FIX-QC không còn Công bố) →
+báo môi trường trước khi chạy batch, không chạy trên fixture bẩn.
+Thời gian 2 phiên FIX: 08:00 06/10/2026 → 17:00 05/12/2026 — **hết hạn sau 05/12/2026**, phải tạo lại.
 
 ---
 
@@ -373,23 +385,28 @@ node projects/HKG/run-all-real.js                # batch full — seed trước,
 `seed-batch-data.js` tạo PDF `QA-AUTOTEST-SEED-*` vào Thư viện cá nhân → Tài liệu của tôi,
 và phiên Bản nháp / Chờ duyệt / Công bố (cố gắng).
 
-**Fixture giữ lâu (đủ 4 mục `D-01`):**
-| Tên | Giữ để làm gì | Chịu trách nhiệm | Dọn |
-|---|---|---|---|
-| `QA-AUTOTEST-SEED-KEEP-SOURCE` | nguồn Sao chép ổn định cho batch | QA (Phuong) | chỉ khi gọi cleanup có cờ `--purge-keep` (chưa mặc định) |
+**Fixture giữ lâu:** xem §7 (đăng ký lại 2026-10-06 sau reset DB). `seed-batch-data.js` / `run-*.js`
+còn dùng route + selector hệ cũ — **chưa chạy được** trên iMeeting.
 
-**Bộ TC dùng chung Web+App (cập nhật 2026-08-28 · `D-18` một file):** `testcases/testcase_HKG_shared_20260828.xlsx`
-— **408 TC** = `HKG_SM_01…105` smoke (58 gốc + 47 bổ sung: gap · shell · Missing Jordan · admin) +
-`HKG_REG_001…` full regression (303, sau Jordan review QA `tất cả`).
-Blueprint: `blueprint_HKG_full_20260828.md` (full + Phụ lục A/B = blueprint smoke gốc SM_01–105) ·
-charter: `charters_HKG_full_20260828.md` (8 ET-F + Phụ lục 4 ET smoke) ·
-review: `JORDAN-REVIEW_HKG_shared_20260828.md` ·
-trạng thái chạy: `RUN-STATUS_20260820.md` (SM_59…105 + REG **chưa chạy**).
+**Bộ TC đang dùng (iMeeting, từ 2026-10-06):** `testcases/testcase_HKG.xlsx` — một sheet một chức năng,
+sinh bằng `gen-testcase` mode manual, tài liệu ở `testcases/imeeting/` (kế hoạch phạm vi · blueprint · Jordan review ·
+charter · câu hỏi · `MAP-cu-moi.md`). Xuất lại: `node testcases/imeeting/xuat-testcase-excel.js` (giữ kết quả đã chạy theo ID).
+- **Wave 1 (đã có):** Loại phiên họp 157 · Phòng họp 152 · Khách mời 152 = **461 TC** (`HKG_LPH_` · `HKG_PH_` · `HKG_KM_`).
+- **Wave 2 (đã có):** Phiên họp - Danh sách 90 · Tạo sửa 163 · Vòng đời 84 = **337 TC** (`HKG_DSP_` · `HKG_TSP_` · `HKG_VDP_`).
+- **Wave 3 (đã có, 2026-10-07):** Màn chờ 104 · Ủy quyền 86 · Trong phiên - Điều hành 112 · Trong phiên - Diễn biến 100 = **402 TC**
+  (`HKG_MC_` · `HKG_UQ_` · `HKG_DHP_` · `HKG_DBP_`). Trước lượt chạy đầu: gán `quan_ly` làm QL lịch Phòng Công nghệ thông tin (D-26).
+- **Wave 4–7 (chưa sinh):** các màn còn lại theo `testcases/imeeting/KE-HOACH-PHAM-VI_20261006.md`. Trong lúc chờ,
+  **chưa có TC iMeeting** cho các màn đó — tra ý case cũ trong bộ lưu trữ bên dưới.
+
+**Bộ TC cũ (UI trước iMeeting) — đã chuyển vào lưu trữ 2026-10-06:** `testcases/_luu-tru-UI-cu/` —
+`testcase_HKG_shared_20260828.xlsx` (427 TC `HKG_SM_*` · `HKG_REG_*`, đã áp #1–#10 của `IMPACT-iMeeting-20261006.md`)
+kèm script sinh, `tc-data/`, blueprint, charter, Jordan review, câu hỏi Q-22…40, RUN-STATUS, phân công 2 QA.
+Chỉ để đối chiếu và truy vết (BUG-LIST còn trỏ `HKG_SM_08`, `HKG_REG_220`), **không sửa thêm, không chạy**.
 
 **Mốc APK Android 2026-08-25** (đủ tính năng / chạy được, chưa săn lỗi):  
 `testcases/CHECKLIST-APK-20260825.md` · phạm vi `D-07` · phase `D-06`.
 
-**Phân công 2 QA (Web + App):** `testcases/PHAN-CONG-2QA-20260828.md` — chia 13 nhóm MOD + APK
+**Phân công 2 QA (Web + App, bộ cũ):** `testcases/_luu-tru-UI-cu/PHAN-CONG-2QA-20260828.md` — chia 13 nhóm MOD + APK
 checklist theo miền nghiệp vụ (QA-1 vòng đời phiên & chuẩn bị · QA-2 trong phiên & phiếu).
 
 Chưa có automation. 9 test report của khách (baseline web) nằm ở

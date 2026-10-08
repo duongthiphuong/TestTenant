@@ -95,8 +95,50 @@ Từ batch Cấu hình quy trình MTTQ `/admin/WorkflowConfig` (2026-10-05, Jord
 | R-46 | Case «mặc định» dạng chung phải thật sự đọc từng control | 2026-10-05 | Ma trận control ghi «QT89 dạng chung» cho 4 cờ nhưng case chỉ đọc 1 cờ. Happy path của control bật/tắt đi từ trạng thái ngược (tắt → bật), không chỉ đổi nhãn khi đã bật |
 | R-47 | Dữ liệu gõ bộ gõ tiếng Việt: dán phần ASCII khi tắt bộ gõ | 2026-10-05 | Bật Telex rồi gõ «QA-AUTOTEST» ra «QA-AUTOTÉT» → Failed oan |
 | R-48 | Rà hết câu trả lời của khách cho màn đang gen, không chỉ dòng đã biết | 2026-10-05 | Blueprint chỉ dùng STT 5 (quy trình động), sót STT 2 (nhật ký SLA, ai được cấu hình SLA) → thêm QT131, QT164 |
-| R-49 | Kỳ vọng dựng từ khảo sát cũ: không ghi số dòng cố định, không ghi «thêm dòng trực tiếp» khi chưa dò lại UI. Đề xuất sửa case phải ghi cả ID sheet lẫn ID trong `tc-data` khi bộ case có đánh số lại | 2026-10-06 | 12 case Quy trình Blocked vì UI đổi sang popup và có thêm `QT_HUY`; đề xuất ghi QT34/QT90 theo ID sheet trong khi `tc-data` là QT33/QT89 |
-| R-50 | Luật giữa hai trường chỉ sinh một case; trước khi xuất, máy phải dò trùng | 2026-10-06 | PUB-01: ma trận control sinh case theo từng ô nên luật «Từ ngày ≤ Đến ngày», «cùng ngày», «định dạng ngày trên danh sách» lọt vào cả nhóm Từ ngày lẫn Đến ngày; ô tìm trùng giữa UC-02 và UC-06; biến thể MAX/MAX±1 khi ô không có giới hạn ra ba case giống nhau; ba case XSS cùng một payload. QA xoá 11 case (`testcases/dashboard-cong-khai/xoa-case-trung-pub01.mjs`). Sửa: luật liên trường đặt ở nhóm của trường thứ hai, nhóm kia trỏ về; trước khi xuất so 4 cột Tiên quyết + Test Data + Bước + Kỳ vọng, trùng hẳn thì gộp; case biến thể phải khác ít nhất Test Data |
+| R-49 | Bước dọn tìm theo chuỗi `QA-AUTOTEST <MÃ> <RUN_ID>`, không tìm theo TC-ID | 2026-10-06 | HKG wave 1 (Jordan #1–#42, QA chọn tất cả): tìm theo TC-ID không ra bản ghi vì tên bản ghi không chứa TC-ID đầy đủ; thiếu RUN_ID thì dọn nhầm bản ghi lượt khác. «Sau case» ghi rõ chuỗi tìm và kỳ vọng lưới 0 dòng (D-01/D-02) |
+| R-50 | Case phân trang và lưới tự tạo đủ bản ghi rồi lọc theo tiền tố | 2026-10-06 | Không dựa vào số bản ghi đang có trên môi trường (R-38). Tạo N+1 bản ghi QA-AUTOTEST, lọc theo tiền tố để có trang cuối kiểm soát được |
+| R-51 | Mỗi giá trị sai một case; không gộp hai giá trị sai vào một case | 2026-10-06 | Gộp thì không biết lỗi nào chặn lưu. Email sai định dạng tách thành KM_80…88, 149 |
+| R-52 | QA không duyệt gộp (G1/G2) thì sinh đủ từng nhánh | 2026-10-06 | Blueprint đề xuất gộp mà QA chỉ «ok» chung, không nêu tên G1/G2 → coi như không duyệt gộp |
+| R-53 | Đếm lại số case trong blueprint sau mỗi vòng review/bổ sung | 2026-10-06 | Blueprint ghi 398, thực sinh 409 → 443 → 461. Bảng tổng trong blueprint phải khớp workbook trước khi xuất |
+
+Từ HKG wave 2 Phiên họp (2026-10-07, Jordan 6/10, QA chọn «tất cả» #1–#30 + thêm #31–#39 + vá wave 1):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-54 | Hậu tố tên bản ghi luôn đứng **sau** `<RUN_ID>` | 2026-10-07 | `QA-AUTOTEST DSP_16 00 <RUN_ID>`, `… KM <RUN_ID>`, `… PH-A <RUN_ID>` không chứa chuỗi con `QA-AUTOTEST <MÃ> <RUN_ID>` → câu dọn ra 0 dòng = «sạch» giả. Viết `QA-AUTOTEST <MÃ> <RUN_ID> <hậu tố>`, cho cả phòng/khách/loại phụ trợ. Bổ sung R-49. Wave 1 dính 20 case qua `PHONG()` |
+| R-55 | Trạng thái do vai khác dựng thì khai case gốc làm tiên quyết | 2026-10-07 | 51 case cần phiên Công bố do `quan_ly` công bố — chưa ai chứng minh làm được. Tiên quyết «Đã chạy HKG_VDP_08 và PASS; Failed/Blocked → case này Blocked (E-05)», tránh Failed oan hàng loạt |
+| R-56 | Case cần thời điểm thật (Bắt đầu, quá giờ) chừa biên an toàn | 2026-10-07 | Bắt đầu trước giờ dự kiến khi Q-HKG-95 chưa chốt → Failed oan. Đặt giờ bắt đầu = hiện tại + 10 phút và ghi «chờ tới khi qua Giờ bắt đầu» |
+| R-57 | Mỗi trạng thái case tạo ra phải có đường dọn đã viết | 2026-10-07 | Phiên Đang diễn ra / Hoàn thành không có nút Hủy/Xóa. Viết đường dọn bằng API kèm đọc lại; chưa chứng minh được thì mở câu hỏi (Q-HKG-106) và ghi CLEANUP_FAILED, không bỏ trống |
+| R-58 | PENDING chỉ khóa phần đang hỏi, các vế khác vẫn chấm | 2026-10-07 | Câu «không chấm Pass/Fail» chung cả case mâu thuẫn vế chấm cứng phía sau. Viết «Riêng phần «X»: chép nguyên văn… Các vế còn lại vẫn chấm». Bổ sung R-28, R-32 |
+| R-59 | Case «không X» phải dựng nguồn có X | 2026-10-07 | «Bản sao không chép phiếu» khi nguồn không có phiếu, «lọc trạng thái» trên lưới 0 dòng → luôn đạt (E-01). Dựng dữ liệu có X; không dựng được → riêng vế đó Blocked |
+| R-60 | Case API trái quyền: «4xx (kỳ vọng 403), KHÔNG 2xx» + nhánh dọn khi server lỡ nhận | 2026-10-07 | Chốt cứng 403 làm Failed oan khi hệ trả 401/404. Server trả 2xx thì lấy id từ phản hồi, xóa bằng API, ghi Failed. Bản ghi tạo qua API cũng mang mã của chính case. Bổ sung R-33, R-42 |
+| R-61 | Ngày trong case viết tương đối | 2026-10-07 | Ngày cứng `15-10-2026` sẽ thành quá khứ. Dùng «ngày mai», «ngày mai + n», gõ tay dạng DD-MM-YYYY. Nội dung phiên cũng phải ghi ngày, không chỉ giờ |
+
+Từ MTTQ Quy trình + PUB-01 (2026-10-06; bản origin đánh số R-49/R-50, đổi thành R-62/R-63 khi gộp vì trùng số với HKG):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-62 | Kỳ vọng dựng từ khảo sát cũ: không ghi số dòng cố định, không ghi «thêm dòng trực tiếp» khi chưa dò lại UI. Đề xuất sửa case phải ghi cả ID sheet lẫn ID trong `tc-data` khi bộ case có đánh số lại | 2026-10-06 | 12 case Quy trình Blocked vì UI đổi sang popup và có thêm `QT_HUY`; đề xuất ghi QT34/QT90 theo ID sheet trong khi `tc-data` là QT33/QT89 |
+| R-63 | Luật giữa hai trường chỉ sinh một case; trước khi xuất, máy phải dò trùng | 2026-10-06 | PUB-01: ma trận control sinh case theo từng ô nên luật «Từ ngày ≤ Đến ngày», «cùng ngày», «định dạng ngày trên danh sách» lọt vào cả nhóm Từ ngày lẫn Đến ngày; ô tìm trùng giữa UC-02 và UC-06; biến thể MAX/MAX±1 khi ô không có giới hạn ra ba case giống nhau; ba case XSS cùng một payload. QA xoá 11 case (`testcases/dashboard-cong-khai/xoa-case-trung-pub01.mjs`). Sửa: luật liên trường đặt ở nhóm của trường thứ hai, nhóm kia trỏ về; trước khi xuất so 4 cột Tiên quyết + Test Data + Bước + Kỳ vọng, trùng hẳn thì gộp; case biến thể phải khác ít nhất Test Data |
+
+Từ HKG wave 3 — Người tham dự (2026-10-07; Jordan W3 127 phát hiện, QA chọn «tất cả»):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-64 | Bộ case có tiên quyết trỏ chéo theo ID thì case thêm sau review **nối cuối** (UC «Bổ sung sau review …»), không đánh lại ID | 2026-10-07 | HKG wave 3: hàng chục case ghi «Đã chạy HKG_DHP_48», «bước 1–5 của HKG_DHP_09». Đánh lại ID làm gãy các trỏ chéo này mà không ai thấy. Mẫu «đánh lại ID + bảng đổi ID» (MTTQ INT-07) chỉ dùng khi không có trỏ chéo |
+| R-65 | Một trường chỉ một giá trị — hằng số dựng dữ liệu không được để hai ngày / hai địa điểm cùng sống trong một bước | 2026-10-07 | `BB` dùng chung có Địa điểm và ngày «ngày mai», ghép vào phiên «hôm nay» thành bước có hai ngày. Tách biến thể (`BB_NAY`) thay vì vá chuỗi; validator thêm luật «không bước nào có hai ngày» |
+| R-66 | Phiên cần người dự đã Xác nhận thì Xác nhận **trước** khi Bắt đầu | 2026-10-07 | Xác nhận sau khi phiên Đang diễn ra rơi đúng vùng Q-HKG-115 chưa chốt → Blocked hàng loạt. Dựng bằng `CHAY_XN` (Công bố → mọi vai Xác nhận → chủ trì Bắt đầu) |
+| R-67 | Dọn phiên đã chạy: chủ trì «Kết thúc phiên họp» trước, rồi mới xóa bằng tài khoản quản trị; đóng mọi cửa sổ ẩn danh trước | 2026-10-07 | Bổ sung R-57. Quản trị không kết thúc được phiên của chủ trì; cửa sổ ẩn danh còn mở giữ phiên trong phòng. Mẫu `SC3_CHAY` trong `tc-data/_w3.js` |
+| R-68 | Case gõ tiếng Việt khai bộ gõ ở tiên quyết (`GO`) | 2026-10-07 | Bổ sung R-47. Gõ dấu qua Telex/Unikey trên ô tìm realtime có thể bắn từng ký tự trung gian; tester không ghi bộ gõ thì không tái hiện được |
+| R-69 | Nhóm case chỉ đọc giao diện dùng chung một phiên: case đầu dựng, case cuối dọn, case giữa ghi đường tự dựng khi chạy lẻ | 2026-10-07 | Bổ sung R-34. Mỗi case tự dựng + chờ giờ bắt đầu ≈ 20 giờ chạy cho sheet DHP. Nhóm `DHP_UI` (09 → 100), `DBP_UI` (04, 06 → 32); thứ tự chạy ghi ở blueprint §9 |
+
+Mẫu quy trình (HKG wave 3):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Review | Bộ ≥ 4 sheet: chạy Jordan song song từng sheet (`.jordan_w3_<sheet>.md`), rồi gộp và đánh số toàn cục `#1..#N` kèm bảng ánh xạ số sheet ↔ số toàn cục và bảng trùng chéo sheet | Câu hỏi mới Jordan đánh số tạm trùng nhau giữa sheet — cấp số thật nối tiếp lúc sửa (K-03) |
+| Công cụ | Windows PowerShell: không dùng `node -e` có backtick hoặc `$` — ghi file `.js` tạm rồi chạy; file CRLF thì chuẩn hóa `\n` trước regex, ghi lại CRLF | PowerShell nuốt ký tự im lặng → script chạy trơn mà không sửa gì (E-01) |
+| Công cụ | Không gọi sửa file và lệnh shell phụ thuộc file đó trong cùng một lượt song song | Lệnh chạy trước khi file ghi xong → «Cannot find module» hoặc render bản cũ |
 
 ---
 

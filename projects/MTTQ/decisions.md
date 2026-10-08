@@ -310,6 +310,65 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   10. **11 case bị xoá trên sheet là chủ ý** (QA dọn case trùng): `PUB01_033, 034, 212, 219, 221, 230, 249, 256, 290, 305, 312` → xoá theo trên `testcase_MTTQ.xlsx`. `PUB01_289, 290` chạy lại theo kỳ vọng mới đều Passed (`202610061850-pub01-289-290/`)
 - **Ảnh hưởng:** tab «Dashboard công khai» trên Google Sheet + `testcase_MTTQ.xlsx`; `not-a-bug.md`; `BUG-LIST.md` L-43..46 (thêm), L-31/L-38 (gỡ)
 
+### D-20 · Đăng nhập: không phân biệt hoa/thường, không kiểm định dạng (đóng Q12, Q14 của `testcases/dang-nhap/questions_dang-nhap_20261001.md`) (2026-10-07)
+- **Chốt:** 2026-10-07 ~13:44 · QA trả lời trực tiếp: «tại màn đăng nhập thì cho viết hoa viết thường như nhau, sai định dạng thì chỉ cần báo không đúng, validation chỉ cần ở màn đăng ký thôi»
+- **Kết luận:**
+  1. **Màn đăng nhập không phân biệt chữ hoa, chữ thường** của định danh (email viết hoa toàn bộ vẫn vào đúng tài khoản)
+  2. **Màn đăng nhập không kiểm định dạng email, số điện thoại.** Nhập sai định dạng chỉ cần báo câu chung «Tên đăng nhập hoặc mật khẩu không đúng!», không cần câu riêng «sai định dạng». Kiểm định dạng chỉ áp ở màn đăng ký
+  3. Ràng buộc «SĐT hợp lệ chỉ gồm đúng 10 chữ số, bắt đầu bằng 0; không chấp nhận +84» trong kỳ vọng các case DN_54–63 là luật của màn đăng ký, gỡ khỏi kỳ vọng màn đăng nhập
+- **Chấm lại → Passed** (không chạy lại hệ thống, dùng bằng chứng lượt `results/dang-nhap/2026-10-04/`; script `testcases/dang-nhap/chot-d20.mjs`): `DN_40–49, 57, 58, 60, 61` (không vào, báo câu chung) · `DN_50` (email viết hoa vào được)
+- **SĐT sai định dạng hoặc dạng +84 mà vẫn đăng nhập được là bug** (QA chọn ~13:50): `DN_54` (+84) và `DN_56, 59, 62, 63` (thêm `-`, dấu cách, `++84`, `#` vào SĐT vẫn vào tài khoản tương ứng) giữ Failed, kỳ vọng sửa thành «không vào, báo câu chung» → `BUG-LIST.md` L-47 (`chot-d20.mjs --loi`). Log ADO 07/10 ~14:12, iteration Sprint 34 (QA xác nhận): L-47 #8233
+- **Ảnh hưởng:** tab «Đăng nhập» trên Google Sheet + `testcase_MTTQ.xlsx` (cột Kết quả mong đợi của 20 case, trạng thái của 15 case); sheet sau chấm: Passed 92 · Failed 6 · Blocked 0 · Skipped 2; `BUG-LIST.md` L-47
+
+### D-21 · Dashboard tổng quan: QA duyệt 13 Fail (2026-10-07)
+- **Chốt:** 2026-10-07 ~14:48 · QA trả lời danh sách Fail/Blocked tab «Dashboard tổng quan»
+- **Kết luận:**
+  1. **Bộ trạng thái hiện hành có 11 trạng thái** (thêm `AWAITING_EVALUATION` «Đã xử lý, chờ gửi đánh giá», `WAITING_EVALUATION` «Đang đánh giá kết quả», `PUBLISHED` «Đã công khai kết quả»; `PUBLIC_DONE` đổi nhãn thành «Đã xử lý, chờ công khai»). Case viết theo 8 trạng thái cũ là case cũ → sửa `TQ01_003`, `TQ01_066` theo bộ mới (`testcases/tongquan/tc-data-d21-trang-thai.json`), đo lại Passed. Thay cảnh báo «8 mã» ở README §trạng thái
+  2. **Ô khoảng ngày không gõ được** (Syncfusion DateRangePicker `allowEdit:false`) → case gõ ngày `TQ01_116–119` đổi sang Skipped
+  3. **Từ ngày lớn hơn Đến ngày không báo lỗi là bug** (`TQ01_120`) → `BUG-LIST.md` L-48, ADO #8236 (Sprint 34)
+  4. **Placeholder ô khoảng ngày «Khoảng thời gian» thay vì dd/MM/yyyy: không ảnh hưởng** → `TQ01_111` Passed, `not-a-bug.md`
+  5. **Ô tìm Filter chỉ tìm theo mã hồ sơ và nội dung.** Lượt cũ của `TQ01_020` lấy «Chưa phân» ở cột Lĩnh vực → sửa case lấy từ ở cột «Nội dung kiến nghị». Đo lại 07/10: «kiến nghị» ra 10 dòng, «kien nghi» ra 0 dòng → giữ Failed, **QA xác nhận là bug** (~15:00) → `BUG-LIST.md` L-49, ADO #8237
+  6. **`TQ01_007` đủ control** (QA thấy đủ) → đo lại Passed. **`TQ01_011`** mục Quản trị đang chọn có màu khác các mục menu khác, **`TQ01_008`** nhấn Enter có tìm → Passed theo QA thao tác tay, lượt cũ là `Automation Issue`
+  7. **`TQ01_137`: QA cho tạo hồ sơ `QA-AUTOTEST` quá hạn nếu cần** (~15:00). Đo 07/10 widget đã có 4 hồ sơ quá hạn thật (vd `KN-20260814-42E33821` quá hạn 140 ngày) nên không cần tạo; bấm «Xử lý ngay» mở đúng hồ sơ → Passed (`results/tongquan/202610071501-d21/`)
+  8. **L-40 (`TQ01_058`) chính là ADO #8219** (log tay, QA xác nhận ~15:00) → ghi link vào `BUG-LIST.md`
+- **Không đổi:** `TQ01_157` giữ Blocked chờ `Q-MTTQ-58` (`D-17`)
+- **Ảnh hưởng:** tab «Dashboard tổng quan» + `testcase_MTTQ.xlsx`; script `testcases/tongquan/chot-d21.mjs`, `chay-tq-d21.mjs` (lượt `results/tongquan/202610071455-d21/`, `202610071501-d21/`), `log-bug-l48.mjs`, `log-bug-l49.mjs`; sheet sau chấm: Passed 158 · Failed 3 · Blocked 1 · Skipped 4
+
+### D-22 · Tổng quan: biểu đồ «tiếp nhận theo tháng» tính theo ngày tiếp nhận hay ngày tạo đều được (`Q-MTTQ-58`) (2026-10-07)
+- **Chốt:** 2026-10-07 ~15:12 · BA (QA chuyển lời: «BA bảo cả 2»)
+- **Kết luận:** Biểu đồ «Số hồ sơ tiếp nhận theo tháng» và bộ lọc khoảng ngày của màn Tổng quan tính hồ sơ theo **ngày tiếp nhận hoặc ngày tạo đều chấp nhận**. Lệch giữa nhãn «tiếp nhận» và cách lọc không phải lỗi; chỉ sai nếu hồ sơ rơi vào tháng không phải tháng tiếp nhận cũng không phải tháng tạo
+- **Đo 07/10:** hồ sơ có sẵn `KN-20261006-8C910EAA` (tiếp nhận 20/05/2026, tạo 06/10/2026) chỉ ra khi lọc tháng 05/2026 → màn hiện tính theo **ngày tiếp nhận** (khác lượt đo trong `reports/tongquan/LESSONS.md` L3, khi đó lọc theo ngày tạo). Không tạo hồ sơ `QA-AUTOTEST` (case gốc định tạo mới; có sẵn 77 hồ sơ lệch tháng)
+- **Ảnh hưởng:** `TQ01_157` sửa câu chữ + Passed (`results/tongquan/202610071514-d21/`); đóng `Q-MTTQ-58` (gỡ khỏi nhóm `Q-MTTQ-55…58` ở `pending/`); sheet sau chấm: Passed 159 · Failed 3 · Blocked 0 · Skipped 4
+
+### D-23 · Hồ sơ kiến nghị + Chi tiết hồ sơ: QA duyệt 27 Fail (2026-10-07)
+- **Chốt:** 2026-10-07 · QA trả lời danh sách Fail tab «Hồ sơ kiến nghị» (25) và «Chi tiết hồ sơ» (2)
+- **Kết luận:**
+  1. **Bộ 11 trạng thái (`D-21`) áp dụng cho ô Trạng thái của màn danh sách.** `INT03_052` sửa theo 11 nhãn; `INT03_055`, `056`, `067` đổi dữ liệu «Đã xử lý» (không còn) thành «Đã công khai kết quả» → đo lại Passed
+  2. **Ô Khoảng thời gian không gõ được** → 12 case gõ ngày `INT03_139–144`, `150–155` Skipped
+  3. **UI hiện tại của màn danh sách là đúng:** tiêu đề «Danh sách hồ sơ», 9 nhãn lọc (Chế độ xem · Từ khóa · Đối tượng · Trạng thái · Lĩnh vực · Cấp thụ lý · Đơn vị xử lý · Khoảng thời gian · Chỉ hồ sơ quá hạn), 8 cột (Mã hồ sơ · Người gửi · Địa bàn / Cấp thụ lý · Lĩnh vực · Nội dung phản ánh/kiến nghị · Trạng thái / Giai đoạn · Đơn vị đang xử lý · Thao tác). Sửa `INT03_001`, `016`, `162` → đo lại Passed. Không có cột ngày riêng → `INT03_173` Skipped
+  4. **Tên dài cắt «…» phải có tooltip** (đã chốt ở bảng Q-TOOLTIP / Q-ELLIPSIS, case còn sót nhãn PENDING). `INT03_077`, `111` đo lại vẫn không có tooltip → **QA xác nhận bug** → `BUG-LIST.md` L-50, ADO #8238
+  5. **Thứ tự mục ô Đơn vị xử lý hiện tại chấp nhận** (`INT03_104`) và **F5 giữ cỡ trang «25» cũng được** (`INT03_132`, ghi đè Q-F5 riêng cho ô Hiển thị) → Passed, `not-a-bug.md`
+  6. **Nút «Hủy tiếp nhận» ở bước tắt cờ hủy là bug** (`INT04_016`). Đo lại chỉ đọc: QT_TINH chỉ B1 bật cờ (bản nháp = bản đã xuất bản v1), hồ sơ có sẵn ở B2 Phân loại tại MTTQ tỉnh và B3 Phân loại tại HĐND tỉnh vẫn có nút → `BUG-LIST.md` L-51. QA chốt **trùng ADO #8196** (To Do, «nút Hủy tiếp nhận, Xóa hồ sơ chỉ hiện khi hồ sơ ở Bước 2») → không log bug mới, ghi #8196 vào L-51
+  7. **Cho đính kèm nhiều file, file cũ vẫn còn** → `INT04_020` sửa case, Passed theo bằng chứng lượt 03/10
+  8. **Thẻ thống kê `INT03_014`: cách gộp hiện tại là đúng.** Đo 07/10: thẻ khớp API summary; «Mới tiếp nhận» = NEW; «Đang xử lý» 1228 = CLASSIFIED_MTTQ + CLASSIFIED_HDND + ASSIGNED_UBND + IN_PROGRESS + WAITING_EVALUATION + CENTRAL_FOLLOWING; «Đã phản hồi/giải quyết» 87 = PUBLIC_DONE + PUBLISHED; CANCELLED chỉ tính vào Tổng. Sửa case theo nhóm này → Passed. AWAITING_EVALUATION lúc đo có 0 hồ sơ nên chưa biết thuộc thẻ nào
+- **Ghi chú đo:** bấm mục Syncfusion ngay khi popup đang mở thì không chọn được (lượt đầu 07/10 ra Failed giả cho `055/056/067`); runner chờ hiệu ứng mở xong rồi mới bấm. Người dùng bấm tay chọn được bình thường
+- **Ảnh hưởng:** tab «Hồ sơ kiến nghị», «Chi tiết hồ sơ» + `testcase_MTTQ.xlsx`; script `testcases/hoso/chot-d23.mjs`, `chay-hs-d23.mjs` (lượt `results/hoso/202610071544-d23/`), `log-bug-d23.mjs`; sheet sau chấm: Hồ sơ kiến nghị Passed 168 · Failed 2 · Skipped 13; Chi tiết hồ sơ Passed 24 · Failed 1
+
+### D-24 · Cấu hình quy trình: QA duyệt Fail/Blocked; chạy nhóm xuất bản + hồ sơ (2026-10-07)
+- **Chốt:** 2026-10-07 · QA trả lời danh sách Fail/Blocked tab «Quy trình» (6 nhóm) và câu hỏi tiếp theo
+- **Kết luận:**
+  1. **Log bug đã đo lại:** QT168 (Lưu nháp thiếu antiforgery token vẫn 200) → L-39 #8239; QT143 (double-click Xuất bản, lưu nháp ngầm lần 2 trả 500) → L-42 #8240
+  2. **HTTP 500 là bug:** QT16 + QT17 (Tên bước trống / khoảng trắng) → L-52 #8241; QT27 (tên 10.000 ký tự, ô không maxlength) → L-53 #8242; QT134 (double-click Lưu nháp) → L-54 #8243
+  3. **12 case kỳ vọng `D-12` là bug**, log gộp: SLA tự sửa giá trị (QT114, 126, 117, 116, 115, 139) → L-55 #8244; ràng buộc cấu hình (QT43, 71, 101, 25) → L-56 #8245; rời màn không cảnh báo (QT137) → L-57 #8246; không có nhật ký đổi SLA (QT131) → L-58 #8247. Runner `chay-wfcfg.mjs` còn logic trước `D-12` nên ra Blocked — lượt `202610071623` chỉ dùng làm ảnh/quan sát, **không đẩy sheet**
+  4. **Đo lại:** QT87 Passed (Failed cũ do runner giới hạn 12 lần Tab — Automation Issue); QT03 (menu trái không viền focus), QT63 (mở popup focus không vào ô Tên) → **Skipped**; QT05 (mã không tồn tại tự về danh sách, không báo) → **bug** L-59 #8249
+  5. **Sửa case theo hệ thống hiện tại → Passed:** QT51 (mặc định AWAITING_EVALUATION), QT145 (nhiều bước bật Xử lý kết quả), QT161–163 (quyền chỉ xem / tài khoản đơn vị bị chặn khỏi màn, `D-18`) → `not-a-bug.md`. QT141 Skipped (UAT không có quy trình không nháp)
+  6. **Chạy ngay nhóm xuất bản + hồ sơ QT148–157** (xuất bản thật, khôi phục sau từng case theo `D-16` mục 3) bằng `chay-xb-d24.mjs`. Lượt `results/quy-trinh/202610071649-xb/`: QT148–153 Passed; QT154 (Q-139), QT155 (Q-138), QT157 (Q-123) Blocked PENDING kèm quan sát; QT156 cần đo lại (lượt đầu chỉ biết hồ sơ A không bị hủy, chưa đọc được thông báo từ chối). 10/10 case trả nháp + xuất bản lại nội dung cũ + đọc lại SẠCH, 11 hồ sơ QA-AUTOTEST xoá mềm
+  8. **QA chốt thay khách các kỳ vọng PENDING** (17:00): Q-129 xoá trạng thái ở Danh mục = Ngưng dùng, bước đang dùng giữ trạng thái (QT49) · Q-131 «Đến bước» có cả chính bước đang sửa (QT80) · Q-123 sau xuất bản còn bản nháp riêng là **bug** (QT144), hồ sơ cũ đi theo bản mới nhất (QT157) · Q-139 cờ «Công khai hồ sơ» quyết định nút của đơn vị giữ (QT154) · Q-138 SLA tính ngày lịch (QT155) · Q-141 MTTQ tỉnh bị chặn khỏi màn như `D-18` (QT164). QT154, QT155 Passed theo lượt `202610071649-xb` (`chot-d24b.mjs`); QT49, QT80, QT144, QT157, QT164 sửa kỳ vọng, chờ đo lại có ảnh (ảnh lượt 05–06/10 không có trên máy chạy). QT158 (chi tiết hồ sơ có hiện phiên bản không) chưa chốt
+  9. **QA cấm đụng quy trình hệ thống đang dùng** (17:17): không sửa nháp / xuất bản QT_XA, QT_TINH (và quy trình của người khác như QT_HUY). Case cấu hình đo trên quy trình QA tự tạo `QT_QAAT` (cấp XA, `isEntryProcess=false`, không kích hoạt), xoá sau lượt bằng `DELETE …/process-definition/QT_QAAT` (theo mã, không theo id). Runner `chay-qtqa-d24.mjs` chặn mọi ghi ngoài QT_QAAT/QA_AUTOTEST_TT. Lượt `202610071725-qtqa` (sạch): QT80, QT164 Passed; QT144 Failed → L-60 #8250. Lượt `202610071724-qtqa`: QT49 — xoá trạng thái thành «Ngưng dùng» đúng, server giữ B3=QA_AUTOTEST_TT nhưng ô trên màn hiện «— Không gán —»: QA chốt bug → L-61 #8251, Failed. Hồ sơ chỉ vào quy trình chính nên QT156, QT157, QT158 không đo được trên quy trình tự tạo: QA chốt Skipped. QT164: API `GET …/process-definition/draft?code=QT_TINH` trả 200 với mttq_tinh dù giao diện chặn — QA chọn chỉ ghi chú trong kết quả, không log. Sheet sau đó: Pass 137 · Fail 21 · Blocked 0 · Not Run 0 · Khác 12
+  7. **Đặt lại mật khẩu 23 tài khoản `QA-AT-*` + `QA-AUTOTEST-ban-tinh/ban-xa` về giá trị `MTTQ_QA_PASS` trong `.env`** (QA đồng ý 07/10; `account.md` không có trên máy chạy). Vai trò, đơn vị đọc lại giữ nguyên; kết quả `automation/phanquyen/results/dat-lai-mk-qaat-2026-10-07-env.json`
+- **Ghi chú đo:** QT_XA giữ hồ sơ theo bước: B1 Ban dân chủ MTTQ tỉnh (ban_tinh) · B2 Ủy ban MTTQ xã Đình Phong (mttq_xa_a) · B3 HĐND xã (hdnd_xa_a) · B4 UBND xã (ubnd_xa_a). Xuất bản thử dùng mức «Giữ phiên bản» nên số phiên bản QT_XA đứng ở v6 suốt lượt
+- **Ảnh hưởng:** tab «Quy trình»; `testcases/quy-trinh/chot-d24.mjs`, `log-bug-d24.mjs`, `chay-xb-d24.mjs`, `chay-wfcfg.mjs` (nạp Playwright qua `PLAYWRIGHT_DIR`, giới hạn Tab 40); `tc-data/uc01-03.mjs`, `uc08-12.mjs`; `BUG-LIST.md` L-52…L-59
+
 ### D-25 · PUB-01: gỡ 3 case Blocked cuối (2026-10-07)
 - **Chốt:** 2026-10-07 09:59 · QA trả lời danh sách Blocked tab «Dashboard công khai»
 - **Kết luận:**

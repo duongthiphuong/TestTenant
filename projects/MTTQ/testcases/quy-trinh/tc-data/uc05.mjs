@@ -212,7 +212,7 @@ export default [
     caseName: 'Danh sách Bước đích gồm các bước của cùng quy trình',
     prerequisites: TIEN_QUYET_XEM, testData: 'QT_XA B2',
     steps: themNut(1, 'B2') + '\n3. Bấm «+ Thêm», mở danh sách Bước đích, đọc hết\n4. Rời trang không lưu',
-    expectedResult: '3. Có các bước B1–B4 của QT_XA, không có bước của QT_TINH. ' + pending('Q-MTTQ-131', 'Có chính B2 trong danh sách hay không'),
+    expectedResult: '3. Danh sách «Đến bước» gồm đủ các bước của QT_XA (kể cả chính B2), không có bước của QT_TINH (D-24, Q-MTTQ-131)',
     technique: 'CL', coverage: 'Validation',
   },
   {

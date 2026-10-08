@@ -4,6 +4,9 @@ UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **07/10/2026**
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
+> **Đổi mã 08/10:** `L-62…L-68` trước đây là `L-47…L-53` (ghi song song ở máy khác, trùng số với `L-47…L-53` đã đẩy lên origin).
+> Nội dung ADO gửi trước 08/10 của 7 bug này (#8227, #8231, …) còn ghi số cũ — đối chiếu theo số ADO, xem `decisions.md` đầu file.
+
 ---
 
 ## L-13 · Super admin thiếu «Công khai hồ sơ» khi hồ sơ đang ở Ban
@@ -216,7 +219,9 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 
 ---
 
-## L-39 · Cấu hình quy trình: Lưu nháp không kiểm antiforgery token *(chưa log ADO)*
+## L-39 · Cấu hình quy trình: Lưu nháp không kiểm antiforgery token
+
+**ADO:** #8239 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8239
 
 **Nguồn:** run-tc Quy trình lane security (D-16) 2026-10-06 · lượt `results/quy-trinh/202610061448/` và đo lại `202610061452/` · QA xác nhận Application Bug 2026-10-06
 
@@ -240,9 +245,11 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 
 ---
 
-## L-40 · Tổng quan: droplist «Địa bàn» hiện cả xã/phường đã ngưng hoạt động *(chưa log ADO)*
+## L-40 · Tổng quan: droplist «Địa bàn» hiện cả xã/phường đã ngưng hoạt động
 
-**Nguồn:** run-tc Danh mục (D-16) 2026-10-06 · lượt `results/danh-muc-d16/202610061519/` · QA xác nhận bug 2026-10-06
+**ADO:** #8219 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8219
+
+**Nguồn:** run-tc Danh mục (D-16) 2026-10-06 · lượt `results/danh-muc-d16/202610061519/` · QA xác nhận bug 2026-10-06 · bug ADO #8219 (log tay, QA xác nhận đúng bug này 07/10 ~15:00)
 
 **Luật:** QC-CHUNG-06 (droplist lấy từ danh mục dùng chung; mục không còn trong danh mục thì không hiện)
 
@@ -262,7 +269,9 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 
 ---
 
-## L-42 · Cấu hình quy trình: double-click «Xuất bản QT» trả lỗi nội bộ (HTTP 500 ở lần lưu nháp ngầm thứ hai) *(chưa log ADO)*
+## L-42 · Cấu hình quy trình: double-click «Xuất bản QT» trả lỗi nội bộ (HTTP 500 ở lần lưu nháp ngầm thứ hai)
+
+**ADO:** #8240 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8240
 
 **Nguồn:** run-tc Quy trình nhóm Xuất bản (D-16 mục 3) 2026-10-06 · lượt `results/quy-trinh/202610061615/` (thấy lần đầu ở ảnh lượt `202610061613/`) · QA xác nhận bug 2026-10-06
 
@@ -375,6 +384,309 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Case:** chưa có TC — các case phân trang `PUB01_278–286` chỉ kiểm nút và số đếm. TC đề xuất: «Phân trang — đi hết các trang, mỗi hồ sơ xuất hiện đúng một lần, số mã khác nhau = tổng» (chờ QA duyệt thêm vào bộ TC).
 
 **Evidence:** `results/dashboard-cong-khai/202610061836-regression-l31-l38/evidence/phan-trang-trang-2.png`, `phan-trang-trang-3.png` (cột 2 đã che) · số đo cách dựng dữ liệu gốc trong `…/202610061836-regression-l31-l38/BATCH-REPORT.md` mục «Cách đo» và lượt INVALIDATED `202610061828-regression-l31-l38/`
+
+---
+
+## L-47 · Đăng nhập: số điện thoại sai định dạng vẫn đăng nhập được
+
+**ADO:** #8233 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8233
+
+**Nguồn:** lượt `results/dang-nhap/2026-10-04/` · QA xác nhận là bug 07/10 ~13:50 (`D-20`), log ADO 07/10 ~14:12 (`testcases/dang-nhap/log-bug-l47.mjs`)
+
+**Màn hình:** Quản trị `/admin/Account/Login` → ô «Tên đăng nhập, email hoặc số điện thoại»
+
+**Các bước thực hiện:**
+1. Mở `https://ubmattran-caobang.ddns.net/admin/Account/Login`, chưa đăng nhập.
+2. Ở ô tên đăng nhập, nhập SĐT của một tài khoản nhưng thêm ký tự thừa hoặc viết dạng +84 (ví dụ thêm dấu `-` ở đầu, chèn dấu cách hoặc `#` ở giữa, thêm `++84` ở đầu).
+3. Nhập đúng mật khẩu của tài khoản đó, bấm Đăng nhập.
+
+**Thực tế:** Đăng nhập thành công vào tài khoản có SĐT tương ứng, không thông báo gì. Hệ thống có vẻ bỏ ký tự không phải số rồi so khớp.
+- `DN_56` dấu `-` ở đầu · `DN_59` dấu cách ở giữa · `DN_62` `++84` ở đầu · `DN_63` dấu `#` ở giữa → vào `/admin/Home` (tài khoản alias `admin`)
+- `DN_54` dạng `+84…` → vào được (tài khoản alias `trang`)
+
+**Mong muốn:** Định danh không khớp đúng SĐT đã lưu thì không đăng nhập được, báo «Tên đăng nhập hoặc mật khẩu không đúng!» (`D-20`: màn đăng nhập không cần câu báo riêng «sai định dạng»).
+
+**Case:** `DN_54, 56, 59, 62, 63` (Failed)
+
+**Evidence:** cột Kết quả thực tế của 5 case trên tab «Đăng nhập» · ảnh `evidence/DN_54.png`, `DN_56.png`, `DN_59.png`, `DN_62.png`, `DN_63.png` của lượt `results/dang-nhap/2026-10-04/` (ảnh không có trong repo, bug ADO chưa đính kèm ảnh)
+
+---
+
+## L-48 · Tổng quan: Từ ngày lớn hơn Đến ngày không báo lỗi, danh sách rỗng
+
+**ADO:** #8236 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8236
+
+**Nguồn:** lượt `results/tongquan/202610071455-d21/` · QA xác nhận là bug 07/10 ~14:48 (`D-21`), log ADO 07/10 ~14:58 (`testcases/tongquan/log-bug-l48.mjs`). Cùng dạng L-43 (#8222) nhưng ở màn Tổng quan quản trị
+
+**Màn hình:** Quản trị › Tổng quan `/admin/Home` → ô **Khoảng thời gian**
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị, mở `https://ubmattran-caobang.ddns.net/admin/Home`.
+2. Ở ô Khoảng thời gian, chọn ngày bắt đầu 05/10/2026 và ngày kết thúc 01/10/2026 (tương đương mở `/admin/Home?FromDate=2026-10-05&ToDate=2026-10-01`), bấm Lọc.
+
+**Thực tế:** Không có thông báo lỗi. Danh sách hồ sơ rỗng (0 dòng), người dùng không biết vì sao.
+
+**Mong muốn:** Chặn lọc và báo «Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu» (QC-CHUNG-01), không tải danh sách sai.
+
+**Case:** `TQ01_120` (P0, Failed)
+
+**Evidence:** `results/tongquan/202610071455-d21/evidence/TQ01_120_tu-lon-hon-den.png` · `…/BATCH-REPORT.md`
+
+---
+
+## L-49 · Tổng quan: ô tìm gõ không dấu không ra hồ sơ có nội dung có dấu
+
+**ADO:** #8237 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8237
+
+**Nguồn:** lượt `results/tongquan/202610071455-d21/` · QA xác nhận là bug 07/10 ~15:00 (`D-21`), log ADO 07/10 ~15:05 (`testcases/tongquan/log-bug-l49.mjs`)
+
+**Luật:** QC-CHUNG-13 — gõ không dấu tìm gần đúng ra mục có dấu (`D-17` mục 6)
+
+**Màn hình:** Quản trị › Tổng quan `/admin/Home` → ô tìm «Tìm theo mã hồ sơ, nội dung...»
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị, mở `https://ubmattran-caobang.ddns.net/admin/Home`.
+2. Gõ `kiến nghị` (lấy từ cột «Nội dung kiến nghị» của dòng đầu), bấm Lọc → 10 dòng.
+3. Xóa, gõ `kien nghi`, bấm Lọc.
+
+**Thực tế:** 0 dòng. Gõ không dấu không ra hồ sơ nào dù nội dung có «kiến nghị».
+
+**Mong muốn:** Gõ không dấu vẫn ra các hồ sơ có nội dung tương ứng có dấu.
+
+**Case:** `TQ01_020` (P0, Failed)
+
+**Evidence:** `results/tongquan/202610071455-d21/evidence/TQ01_020_co-dau.png`, `TQ01_020_khong-dau.png` · `…/BATCH-REPORT.md`
+
+---
+
+## L-50 · Hồ sơ kiến nghị: tên dài trong ô lọc Lĩnh vực, Đơn vị xử lý bị cắt «…», không có tooltip
+
+**ADO:** #8238 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8238
+
+**Nguồn:** lượt `results/hoso/202610071544-d23/` · QA xác nhận là bug 07/10 (`D-23`), log ADO 07/10 (`testcases/hoso/log-bug-d23.mjs L-50`)
+
+**Màn hình:** Quản trị › Hồ sơ kiến nghị `/admin/Petitions` → Bộ lọc hồ sơ → ô **Lĩnh vực**, ô **Đơn vị xử lý**
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị, mở `https://ubmattran-caobang.ddns.net/admin/Petitions`.
+2. Mở ô Lĩnh vực, rê chuột lên mục «Cải cách hành chính; cải thiện, nâng cao năng lực cạnh tranh và khuyến khích phát triển kinh tế tư nhân, kinh tế tập thể».
+3. Mở ô Đơn vị xử lý, rê chuột lên mục «Ủy ban MTTQ Việt Nam Phường Nùng Trí Cao».
+
+**Thực tế:** Tên bị cắt bằng dấu ba chấm (Lĩnh vực: 8/18 mục bị cắt; Đơn vị xử lý: 55/188 mục bị cắt). Mục không có thuộc tính title, rê chuột 1,5 giây không hiện tooltip. Người dùng không đọc được tên đầy đủ, khó phân biệt các đơn vị cùng tiền tố «Ủy ban MTTQ Việt Nam Phường…».
+
+**Mong muốn:** Tên dài bị cắt thì rê chuột hiện tooltip đủ tên.
+
+**Case:** `INT03_077`, `INT03_111` (Failed)
+
+**Evidence:** `results/hoso/202610071544-d23/evidence/INT03_077_ten-dai.png`, `INT03_111_ten-dai.png` · `…/BATCH-REPORT.md`
+
+---
+
+## L-51 · Chi tiết hồ sơ: nút «Hủy tiếp nhận» hiện ở bước Phân loại tỉnh dù cấu hình tắt cờ hủy
+
+**ADO:** #8196 (có sẵn, To Do) — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8196 · «Sửa btn Hủy tiếp nhận, Xóa hồ sơ chỉ hiển thị khi hồ sơ đang ở Bước 2». QA chốt 07/10 là trùng, không log bug mới (`D-23`)
+
+**Nguồn:** lượt `results/hoso/202610071544-d23/` (đo lại chỉ đọc, hồ sơ có sẵn) · lượt đầu 03/10 trên hồ sơ QA-AUTOTEST (`KN-20261003-FE6F0F6F`, `KN-20261003-AC96A1C4`, đã dọn) · QA xác nhận là bug 07/10 (`D-23`)
+
+**Màn hình:** Quản trị › Hồ sơ kiến nghị › Chi tiết hồ sơ `/admin/Petitions/Detail/{id}` → thanh nút cuối trang
+
+**Cấu hình:** Cấu hình quy trình `QT_TINH` → «Hành động đặc biệt» → **Hủy tiếp nhận — Cho phép hủy hồ sơ tại bước này**: chỉ bước B1 «Ban dân chủ MTTQ tỉnh tiếp nhận, duyệt, biên soạn» bật. B2 «Phân loại tại MTTQ tỉnh», B3 «Phân loại tại HĐND tỉnh» tắt. Bản nháp v1.1 so với bản đã xuất bản v1: 0 khác biệt.
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị.
+2. Mở hồ sơ đang ở bước Phân loại tại MTTQ tỉnh, ví dụ `KN-20260924-133C208E`.
+3. Mở hồ sơ đang ở bước Phân loại tại HĐND tỉnh, ví dụ `KN-20260921-962F0BA8`.
+
+**Thực tế:** Cả hai hồ sơ đều có nút «Hủy tiếp nhận» ở thanh nút cuối trang.
+
+**Mong muốn:** Nút «Hủy tiếp nhận» chỉ hiện ở bước bật cờ «Cho phép hủy hồ sơ tại bước này». Bước tắt cờ không có nút và không hủy được.
+
+**Case:** `INT04_016` (Failed)
+
+**Evidence:** `results/hoso/202610071544-d23/evidence/INT04_016_B2.png`, `INT04_016_B3.png` · `…/BATCH-REPORT.md`
+
+---
+
+## L-52 · Cấu hình quy trình: Lưu nháp khi Tên bước trống / toàn khoảng trắng trả HTTP 500
+
+**ADO:** #8241 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8241
+
+**Nguồn:** lượt `results/quy-trinh/202610071616/` (đo lại, lần đầu `202610051757/`) · QA xác nhận bug 07/10 (`D-24`)
+
+**Màn hình:** `/admin/WorkflowConfig/Edit/QT_TINH` → bước B1 → ô Tên bước → Lưu nháp
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị, mở cấu hình QT_TINH, chọn bước B1.
+2. Xoá hết Tên bước (QT16) hoặc nhập 5 khoảng trắng (QT17), bấm Lưu nháp.
+3. Sau case: runner khôi phục bản nháp (`D-11`).
+
+**Thực tế:** HTTP 500, popup «Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!». Ô Tên không viền lỗi, không focus. Server giữ tên cũ.
+
+**Mong muốn:** Không lỗi 5xx; không lưu và báo lỗi nghiệp vụ tiếng Việt ở ô Tên bước (hoặc giữ tên cũ).
+
+**Case:** `QT16`, `QT17` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071616/evidence/QT16/QT16__luu.png`, `QT17/QT17__luu.png`
+
+---
+
+## L-53 · Cấu hình quy trình: Tên bước 10.000 ký tự trả HTTP 500, ô không giới hạn độ dài
+
+**ADO:** #8242 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8242
+
+**Nguồn:** lượt `results/quy-trinh/202610071616/` · QA xác nhận bug 07/10 (`D-24`)
+
+**Các bước thực hiện:** QT_TINH bước B4 → dán 10.000 ký tự vào Tên bước → Lưu nháp.
+
+**Thực tế:** Ô nhận đủ 10.000 ký tự (không có maxlength). HTTP 500 «Có một lỗi nội bộ…». Server giữ tên cũ (37 ký tự).
+
+**Mong muốn:** Không lỗi 5xx; ô giới hạn độ dài hoặc báo vượt độ dài bằng tiếng Việt. Độ dài tối đa vẫn chờ `Q-MTTQ-126`.
+
+**Case:** `QT27` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071616/evidence/QT27/QT27__luu.png`, `QT27__mo-lai.png`
+
+---
+
+## L-54 · Cấu hình quy trình: double-click «Lưu nháp» — request thứ hai trả HTTP 500
+
+**ADO:** #8243 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8243
+
+**Nguồn:** lượt `results/quy-trinh/202610071616/` · QA xác nhận bug 07/10 (`D-24`). Cùng gốc với L-42 (lưu nháp trùng trả 500) nhưng ở nút Lưu nháp
+
+**Các bước thực hiện:** QT_XA, đổi một giá trị → double-click «Lưu nháp».
+
+**Thực tế:** 2 request `PUT /draft`: 200 rồi 500. Màn hiện cùng lúc «Đã lưu bản nháp…» và «Có một lỗi nội bộ…».
+
+**Mong muốn:** Chỉ lưu một lần, không lỗi 5xx.
+
+**Case:** `QT134` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071616/evidence/QT134/QT134__double.png`
+
+---
+
+## L-55 · Cấu hình quy trình: ô Số ngày SLA / Cảnh báo trước tự sửa giá trị sai rồi lưu, không báo
+
+**ADO:** #8244 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8244
+
+**Nguồn:** chấm theo `D-12` (06/10), đo lại `results/quy-trinh/202610071623/` (runner còn ghi Blocked theo logic cũ, lượt này không đẩy sheet) · QA xác nhận bug 07/10 (`D-24`)
+
+**Màn hình:** `/admin/WorkflowConfig/Edit/QT_XA` → bước B2 → tab SLA
+
+**Thực tế (đều HTTP 200 «Đã lưu bản nháp…», không báo, không viền đỏ):**
+- Số ngày «2.5» → lưu 2 (`QT114`) · Cảnh báo trước «1.5» → lưu 1 (`QT126`)
+- «1e5» → lưu 1 (`QT117`)
+- Đang tích Áp dụng SLA, để trống → lưu 1 (`QT116`) · toàn khoảng trắng → lưu 1 (`QT115`)
+- Dữ liệu SLA sai kèm thay đổi khác: form vẫn lưu, ô SLA không thông báo (`QT139`)
+
+**Mong muốn:** Giá trị không hợp lệ bị chặn hoặc báo tại ô, không lặng lẽ sửa rồi lưu; để trống khi đang tích SLA phải báo bắt buộc.
+
+**Case:** `QT114`, `QT126`, `QT117`, `QT116`, `QT115`, `QT139` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071623/evidence/QT114/`, `QT126/`, `QT117/`, `QT116/`, `QT115/`, `QT139/`
+
+---
+
+## L-56 · Cấu hình quy trình: Lưu nháp không kiểm ràng buộc cấu hình
+
+**ADO:** #8245 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8245
+
+**Nguồn:** chấm theo `D-12` (06/10), đo lại `results/quy-trinh/202610071623/` · QA xác nhận bug 07/10 (`D-24`)
+
+**Thực tế (đều HTTP 200 «Đã lưu bản nháp…»):**
+1. B1 (bước đầu) chọn «Xử lý chính của bước trước» → server lưu `PREVIOUS_PRIMARY` (`QT43`)
+2. B1 thêm hai nút «QA-AUTOTEST trùng» cùng đích B2 → server có 2 nút `B1_B2_2`, `B1_B2_3` (`QT71`)
+3. B2P bật «Cho phép chuyển quy trình», không thêm đích → `allowsCrossHandoff=true`, 0 đích (`QT101`)
+4. QT_TINH B4 tên chỉ gồm ký tự zero-width → lưu tên vô hình (`QT25`)
+
+**Mong muốn:** Chặn lưu và báo rõ từng ràng buộc trên.
+
+**Case:** `QT43`, `QT71`, `QT101`, `QT25` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071623/evidence/QT43/`, `QT71/`, `QT101/`, `QT25/`
+
+---
+
+## L-57 · Cấu hình quy trình: rời màn khi chưa Lưu nháp không cảnh báo, mất thay đổi
+
+**ADO:** #8246 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8246
+
+**Nguồn:** chấm theo `D-12`, đo lại `results/quy-trinh/202610071623/` · QA xác nhận bug 07/10 (`D-24`)
+
+**Thực tế:** QT_XA đổi tên B4 «HĐND xã phân loại» → «QA-AUTOTEST chưa lưu», bấm menu «Hồ sơ kiến nghị»: rời màn ngay, không hộp thoại. Quay lại: tên cũ, thay đổi mất.
+
+**Mong muốn:** Cảnh báo, cho chọn ở lại hoặc bỏ thay đổi.
+
+**Case:** `QT137` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071623/evidence/QT137/QT137__roi-man.png`, `QT137__quay-lai.png`
+
+---
+
+## L-58 · Cấu hình quy trình: đổi Số ngày SLA không có nhật ký thay đổi
+
+**ADO:** #8247 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8247
+
+**Nguồn:** chấm theo `D-12` (khách trả lời STT 2), đo lại `results/quy-trinh/202610071623/` · QA xác nhận bug 07/10 (`D-24`)
+
+**Thực tế:** QT_XA B2 đổi Số ngày SLA 5 → 6, Lưu nháp. Màn không có ô lý do; popup «Lịch sử thay đổi» chỉ liệt kê phiên bản xuất bản; `/admin/AuditLogs` bị chặn với admin. Không có dòng nào ghi lần đổi SLA.
+
+**Mong muốn:** Nhật ký có người sửa, trước/sau, thời gian, lý do.
+
+**Case:** `QT131` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071623/evidence/QT131/QT131__lich-su.png`, `QT131__audit-logs.png`
+
+---
+
+## L-59 · Cấu hình quy trình: mã quy trình không tồn tại tự về danh sách, không báo
+
+**ADO:** #8249 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8249
+
+**Nguồn:** lượt `results/quy-trinh/202610071616/` · QA xác nhận bug 07/10 (`D-24`)
+
+**Các bước thực hiện:** Đăng nhập quản trị → mở thẳng `/admin/WorkflowConfig/Edit/KHONG_TON_TAI`.
+
+**Thực tế:** Tự chuyển về danh sách `/admin/WorkflowConfig`, không có thông báo nào. Không lộ stack trace.
+
+**Mong muốn:** Báo rõ bằng tiếng Việt quy trình không tồn tại / không tìm thấy.
+
+**Case:** `QT05` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071616/evidence/QT05/QT05__khong-ton-tai.png`
+
+## L-60 · Cấu hình quy trình: xuất bản xong tự sinh bản nháp mới vX.1
+
+**ADO:** #8250 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8250
+
+**Nguồn:** lượt `results/quy-trinh/202610071725-qtqa/` (quy trình QA tự tạo QT_QAAT) · QA xác nhận bug 07/10 (`D-24`, Q-MTTQ-123)
+
+**Các bước thực hiện:** Tạo quy trình QT_QAAT, xuất bản lần đầu → Sửa, đổi tên bước 4, Lưu nháp → «Xuất bản QT», ghi chú, xác nhận.
+
+**Thực tế:** POST publish 200. Danh sách và màn sửa ngay sau đó hiện «Đã xuất bản v2 · Bản nháp v2.1», nội dung trùng bản vừa xuất bản; API draftStatus=DRAFT. QT_XA hệ thống cũng đang nháp 6.1 / XB 6.0.
+
+**Mong muốn:** Xuất bản xong không còn bản nháp riêng.
+
+**Case:** `QT144` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071725-qtqa/evidence/QT144/QT144__man-sua-sau-xuat-ban.png` · `…/QT144__danh-sach.png`
+
+## L-61 · Cấu hình quy trình: trạng thái «Ngưng dùng» đang gán cho bước hiện «— Không gán —»
+
+**ADO:** #8251 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8251
+
+**Nguồn:** lượt `results/quy-trinh/202610071724-qtqa/` (quy trình QA tự tạo QT_QAAT) · QA xác nhận bug 07/10 (`D-24`, Q-MTTQ-129)
+
+**Các bước thực hiện:** QT_QAAT bước 3 chọn QA_AUTOTEST_TT, Lưu nháp → Danh mục › Trạng thái «Xóa» QA_AUTOTEST_TT (thành Ngưng dùng) → mở lại cấu hình bước 3.
+
+**Thực tế:** Ô Trạng thái hồ sơ hiện «— Không gán —»; API bản nháp vẫn trả bước 3 statusCode=QA_AUTOTEST_TT. Lưu nháp lúc này có thể làm mất trạng thái của bước.
+
+**Mong muốn:** Ô vẫn hiện trạng thái đã gán (có thể kèm nhãn ngưng dùng), không đổi dữ liệu ngầm.
+
+**Case:** `QT49` (Failed)
+
+**Evidence:** `results/quy-trinh/202610071724-qtqa/evidence/QT49/QT49__gan-b3.png` · `…/QT49__danh-muc-sau-xoa.png` · `…/QT49__mo-lai-b3.png`
 
 ---
 

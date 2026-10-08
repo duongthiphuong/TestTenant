@@ -199,3 +199,89 @@ Bằng chứng: `results/dashboard-cong-khai/202610061747-nhom-c/evidence/PUB01_
 **Lý do (QA):** «quyền view thì không cần xem màn đó đâu» · «quyền chỉ xem thì không thao tác được gì làm thay đổi trạng thái hồ sơ».
 
 Bằng chứng: `results/quy-trinh/202610061603/BATCH-REPORT.md` (QT94 Passed) · `…/evidence/QT94/` · đối chứng thêm quyền 29: `results/quy-trinh/202610061545/`.
+
+---
+
+## Đăng nhập · Email/SĐT sai định dạng chỉ báo câu chung, không báo «sai định dạng» — không phải bug
+
+**Chốt QA:** 2026-10-07 ~13:44 (`D-20`, case `DN_40–49, 57, 58, 60, 61`).
+
+Đo UAT: nhập email hoặc SĐT sai định dạng (`trang.gmail.com`, `a@@b.com`, `09123abc78`, `2,5`…) thì không vào được và hiện «Tên đăng nhập hoặc mật khẩu không đúng!». Kỳ vọng cũ đòi câu riêng «sai định dạng» → Failed.
+
+**Lý do (QA):** «sai định dạng thì chỉ cần báo không đúng, validation chỉ cần ở màn đăng ký thôi». Email không phân biệt chữ hoa, chữ thường (`DN_50`) cũng đúng thiết kế.
+
+Bằng chứng: cột Kết quả thực tế lượt `results/dang-nhap/2026-10-04/` (ảnh `evidence/DN_xx.png`) · script chấm lại `testcases/dang-nhap/chot-d20.mjs`.
+
+---
+
+## Tổng quan · Placeholder ô khoảng ngày là «Khoảng thời gian», không phải dd/MM/yyyy — không phải bug
+
+**Chốt QA:** 2026-10-07 ~14:48 (`D-21`, case `TQ01_111`).
+
+Đo UAT: ô khoảng ngày (Syncfusion DateRangePicker, không cho gõ) có placeholder «Khoảng thời gian». Kỳ vọng QC-CHUNG-01 đòi dạng dd/MM/yyyy → Failed.
+
+**Lý do (QA):** «không ảnh hưởng» — ô chỉ chọn qua lịch, người dùng không gõ ngày nên không cần gợi ý định dạng.
+
+---
+
+## Tổng quan · Dropdown Trạng thái có 11 nhãn thay vì 8 — không phải bug
+
+**Chốt QA:** 2026-10-07 ~14:48 (`D-21`, case `TQ01_003`, `TQ01_066`).
+
+Bộ trạng thái hệ thống đã thêm nhóm đánh giá/công khai (`AWAITING_EVALUATION`, `WAITING_EVALUATION`, `PUBLISHED`). Case viết theo 8 mã cũ → `Testcase Issue`, đã sửa case theo bộ 11 trạng thái và đo lại Passed (`results/tongquan/202610071455-d21/`). Màn Hồ sơ kiến nghị cũng vậy (`D-23`, `INT03_052`, `055`, `056`, `067`, lượt `results/hoso/202610071544-d23/`).
+
+---
+
+## Hồ sơ kiến nghị · Ô Đơn vị xử lý không xếp theo tên tiếng Việt — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-23`, case `INT03_104`).
+
+Đo UAT 03/10: thứ tự mục trong ô lọc Đơn vị xử lý không theo bảng chữ cái tiếng Việt. QA chấp nhận thứ tự hiện tại.
+
+---
+
+## Hồ sơ kiến nghị · F5 giữ cỡ trang «25» thay vì về «10» — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-23`, case `INT03_132`).
+
+Đo UAT 03/10: chọn Hiển thị «25» rồi tải lại trang, ô vẫn «25». Kỳ vọng cũ (Q-F5) đòi về mặc định «10». QA: giữ «25» sau F5 cũng được.
+
+---
+
+## Hồ sơ kiến nghị · Giao diện danh sách khác tài liệu khảo sát 10/08 — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-23`, case `INT03_001`, `016`, `162`, `173`).
+
+Tiêu đề màn là «Danh sách hồ sơ» (không phải «Hồ sơ kiến nghị»); cột đầu là «Mã hồ sơ» (ngày nằm dòng nhỏ bên dưới, không có cột «Ngày tiếp nhận» riêng); cột «Đơn vị đang xử lý» thay «Đơn vị đang giữ»; bộ lọc có thêm «Đối tượng», «Chỉ hồ sơ quá hạn». QA: UI hiện tại là đúng → sửa case theo UI, đo lại Passed; `INT03_173` (định dạng cột ngày) Skipped.
+
+---
+
+## Chi tiết hồ sơ · Đính kèm file thứ hai không thay file cũ — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-23`, case `INT04_020`).
+
+Đo UAT 03/10 (hồ sơ `KN-20261003-514774E6`, QA-AUTOTEST): sau khi đính kèm file thứ hai, chi tiết còn cả hai file. Kỳ vọng cũ đòi file thứ hai thay file thứ nhất. QA: cho đính kèm nhiều file, file cũ vẫn còn → sửa case, Passed.
+
+---
+
+## Cấu hình quy trình · Trạng thái khi hoàn thành mặc định «AWAITING_EVALUATION» — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-24`, case `QT51`).
+
+Đo UAT 05/10: ô «Trạng thái khi hoàn thành xử lý kết quả» của bước bật «Xử lý kết quả hồ sơ» mặc định «AWAITING_EVALUATION — Đã xử lý, chờ gửi đánh giá». Case viết theo bộ 8 trạng thái cũ (mặc định «Đã xử lý») → `Testcase Issue`, sửa theo bộ 11 trạng thái (`D-21`) → Passed.
+
+---
+
+## Cấu hình quy trình · Nhiều bước cùng bật «Xử lý kết quả hồ sơ» vẫn xuất bản được — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-24`, case `QT145`).
+
+Đo UAT 07/10 (API chỉ đọc): QT_XA bản đã xuất bản bật cờ ở B2P, B3P, B4; QT_TINH ở B5, B7M, B7H, B7U. `D-12` đã bỏ ràng buộc «chỉ một bước» → sửa case, Passed.
+
+---
+
+## Cấu hình quy trình · Tài khoản đơn vị / ADMIN_HDND không vào được màn Cấu hình quy trình — không phải bug
+
+**Chốt QA:** 2026-10-07 (`D-24`, case `QT161`, `QT162`, `QT163`; cùng lý do `D-18`).
+
+Đo UAT 06/10 (`results/quy-trinh/202610061351/`): menu không có mục, danh sách 0 dòng, cấu hình 0 bước, không có Lưu nháp/Xuất bản với admin_hdnd, mttq_xa_a, ubnd_xa_a. Case cũ đòi «vào được, chỉ xem» → sửa thành «bị chặn», Passed.

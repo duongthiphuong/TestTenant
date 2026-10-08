@@ -1,9 +1,9 @@
 # Checklist nghiệm thu APK Android — HKG · mốc 2026-08-25
 
 > **Mục đích:** xác nhận APK **đủ tính năng đã chốt và chạy được** (`decisions.md` **D-06** · **D-07`).
-> **Không** săn lỗi UI / không bắt buộc PASS theo assert chuỗi như `testcase_HKG_shared_20260828.xlsx`.
+> **Không** săn lỗi UI / không bắt buộc PASS theo assert chuỗi như `_luu-tru-UI-cu/testcase_HKG_shared_20260828.xlsx`.
 >
-> Liên kết smoke đầy đủ (khi có account + sau khi săn lỗi): bộ `HKG_SM_*` · `RUN-STATUS_20260820.md`.
+> Liên kết smoke đầy đủ (khi có account + sau khi săn lỗi): bộ `HKG_SM_*` · `_luu-tru-UI-cu/RUN-STATUS_20260820.md`.
 
 ---
 

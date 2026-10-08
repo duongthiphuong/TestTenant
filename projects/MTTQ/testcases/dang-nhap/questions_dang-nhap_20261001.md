@@ -20,7 +20,8 @@ Bộ case mới: `tc-data/dang-nhap.json` (100 TC). Mã Q6 đã đóng (QA xác 
 | Q8 | Mật khẩu: cho dán không? Có cắt khoảng trắng đầu / cuối không? Autocomplete? | 3 TC `⚠0` | BA / Dev |
 | Q9 | Thời gian hết phiên? | 1 TC `⚠0` | BA / Dev |
 | Q10 | Cùng tài khoản đăng nhập hai nơi: cho phép hay đá phiên cũ? | 1 TC `⚠0` | BA |
-| Q12 | Email: phân biệt hoa / thường không? Chấp nhận `+tag`, dấu `.` ở đầu và liên tiếp không? | DN_47, 48, 50 chỉ ghi nhận; 1 TC `+tag` `⚠0` | BA / Dev |
+| Q12 | ~~Email: phân biệt hoa / thường không? Chấp nhận `+tag`, dấu `.` ở đầu và liên tiếp không?~~ **Đã chốt `D-20`:** không phân biệt hoa/thường, màn đăng nhập không kiểm định dạng | DN_47, 48, 50 đã chấm | BA / Dev |
+| Q14 | ~~Định danh sai định dạng (email, SĐT) thì báo gì: cùng thông báo sai tài khoản / mật khẩu, hay báo sai định dạng?~~ **Đã chốt `D-20`** (thay mục 4 của `D-27`): báo câu chung «Tên đăng nhập hoặc mật khẩu không đúng!», kiểm định dạng chỉ ở màn đăng ký | DN_40–49, 57, 58, 60, 61 đã chấm; DN_54, 56, 59, 62, 63 (sai định dạng mà vẫn vào được) là bug L-47 | BA / Dev |
 | Q15 | Hai tài khoản trùng định danh (username của A là email hay SĐT của B) thì vào tài khoản nào? | 1 TC `⚠0` | BA / Dev |
 | Q16b | (tách từ Q16, phần chưa chốt) Chính sách header bảo mật? Giá trị SameSite chuẩn? | DN_85, 88 chỉ ghi nhận | BA / Dev |
 | Q17 | Tiêu đề tab và tiêu đề màn đăng nhập đúng là gì? | DN_28 chỉ ghi nhận | BA |
@@ -29,7 +30,7 @@ Bộ case mới: `tc-data/dang-nhap.json` (100 TC). Mã Q6 đã đóng (QA xác 
 
 ## Đã chốt 2026-10-07 (`decisions.md` D-27)
 
-Q11 (tài khoản `trang`), Q13 (SĐT đúng 10 số bắt đầu bằng 0, không nhận +84), Q14 (sai định dạng phải báo «không đúng định dạng»), Q16 phần token (không bắt buộc). Phần header/SameSite của Q16 còn mở ở Q16b. Còn lại: tài khoản riêng cho case sai mật khẩu (trước nằm trong Q11) chưa có — case DN_66, 68–70, 93 vẫn không gửi mật khẩu sai vào tài khoản thật.
+Q11 (tài khoản `trang`), Q13 (SĐT đúng 10 số bắt đầu bằng 0, không nhận +84 — theo `D-20` là luật của màn đăng ký, không áp cho màn đăng nhập), Q14 (sai định dạng phải báo «không đúng định dạng» — đã bị `D-20` thay, xem bảng trên), Q16 phần token (không bắt buộc). Phần header/SameSite của Q16 còn mở ở Q16b. Còn lại: tài khoản riêng cho case sai mật khẩu (trước nằm trong Q11) chưa có — case DN_66, 68–70, 93 vẫn không gửi mật khẩu sai vào tài khoản thật.
 
 ## Câu hỏi bổ sung (R-23, 2026-10-02)
 
