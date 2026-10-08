@@ -25,6 +25,11 @@ const SHEETS = [
   { name: 'Phiên họp - Danh sách', data: require('./tc-data/dsp') },
   { name: 'Phiên họp - Tạo sửa', data: require('./tc-data/tsp') },
   { name: 'Phiên họp - Vòng đời', data: require('./tc-data/vdp') },
+  // Wave 3 Người tham dự — blueprint wave 3 + sửa Jordan W3 #1–#127 (QA chọn «tất cả» 2026-10-07)
+  { name: 'Màn chờ', data: require('./tc-data/mc') },
+  { name: 'Ủy quyền', data: require('./tc-data/uq') },
+  { name: 'Trong phiên - Điều hành', data: require('./tc-data/dhp') },
+  { name: 'Trong phiên - Diễn biến', data: require('./tc-data/dbp') },
 ];
 
 const COLS = [

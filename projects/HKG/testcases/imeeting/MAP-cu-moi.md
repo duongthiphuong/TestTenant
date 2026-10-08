@@ -95,3 +95,92 @@
 | HKG_REG_081 | [Web] Phiên đã hủy — màn chờ không thao tác | HKG_VDP_33, HKG_VDP_34 | Một phần — màn chờ ở wave sau |
 | HKG_REG_082 | [Web] Phiên đã kết thúc — chỉ xem | HKG_VDP_47, HKG_VDP_48 | Một phần — màn chờ ở wave sau |
 | HKG_REG_213 | [Web] Liên kết nhiều phiên cùng phòng — quan sát | HKG_TSP_51, HKG_VDP_80 | PENDING Q-HKG-101 |
+
+---
+
+# Map test case cũ → mới — phạm vi wave 3 (Người tham dự)
+
+> Case cũ về màn chờ, ủy quyền, điều hành trong phiên (bắt đầu/kết thúc, nội dung, điểm danh, thành phần) và diễn biến/phát biểu → sheet «Màn chờ · Ủy quyền · Trong phiên - Điều hành · Trong phiên - Diễn biến» (2026-10-07, 402 TC sau review Jordan W3). Case cũ chỉ về tài liệu, phiếu/biểu quyết, sơ đồ chỗ ngồi, ghi chú cá nhân và case `[Mobile]` **không nằm trong bảng này** — chưa có case thay thế cho tới wave của màn đó. Dòng ghi «Chưa có case thay thế» là khoảng trống thật của wave 3, không phải bỏ có chủ đích.
+
+| ID cũ | Tên cũ | ID mới | Ghi chú |
+|---|---|---|---|
+| HKG_SM_05 | [Both] Mở chi tiết phiên họp từ lịch | HKG_MC_02 | Phần web |
+| HKG_SM_09 | [Both] Điểm danh thủ công — xác nhận có mặt | HKG_DHP_50, HKG_DHP_51 | Tự điểm danh và chủ trì điểm danh hộ |
+| HKG_SM_10 | [Both] Điểm danh — báo vắng trong phiên đang họp | HKG_DHP_52, HKG_DHP_59 |  |
+| HKG_SM_52 | [Both] Thống kê thành phần — số đã tham gia / chưa tham gia (hoặc vắng) khớp dữ liệu điểm danh | HKG_DHP_49, HKG_DHP_62…HKG_DHP_65, HKG_DHP_109, HKG_DHP_110 |  |
+| HKG_SM_13 | [Both] Người tham gia đăng ký phát biểu | HKG_DBP_42 |  |
+| HKG_SM_14 | [Both] Huỷ đăng ký phát biểu trước khi được duyệt | HKG_DBP_50 |  |
+| HKG_SM_15 | [Both] Chủ trì duyệt đăng ký phát biểu | HKG_DBP_53 |  |
+| HKG_SM_16 | [Both] Chủ trì từ chối đăng ký phát biểu kèm lý do | HKG_DBP_56 |  |
+| HKG_SM_17 | [Mobile] Từ chối phát biểu khi để trống lý do (nếu UI bắt buộc) | HKG_DBP_58 | Chỉ phần web; PENDING Q-HKG-114 |
+| HKG_SM_40 | [Web] Xác nhận tham gia trên màn hình chờ | HKG_MC_26 |  |
+| HKG_SM_41 | [Web] Báo vắng trên màn hình chờ | HKG_MC_51 |  |
+| HKG_SM_42 | [Web] Ủy quyền chưa được người nhận đồng ý — không biểu quyết được | HKG_UQ_75 | Một phần — biểu quyết đầy đủ ở wave Biểu quyết |
+| HKG_SM_59 | [Web] Người tham dự tạo ủy quyền cho phiên họp từ màn chờ (Ủy quyền thay mặt) | HKG_UQ_24 |  |
+| HKG_SM_60 | [Web] Người nhận ủy quyền đồng ý — được xác nhận tham dự thay người ủy quyền | HKG_UQ_30, HKG_UQ_31 |  |
+| HKG_SM_61 | [Web] Người nhận ủy quyền từ chối — người ủy quyền giữ quyền tham dự | HKG_UQ_32, HKG_UQ_39 |  |
+| HKG_SM_63 | [Web] Thư ký điểm danh hộ thành phần — trạng thái có mặt cập nhật trên danh sách | HKG_DHP_111 |  |
+| HKG_SM_64 | [Web] Hỗ trợ xem được điểm danh và tài liệu phiên đã duyệt | HKG_DHP_07 | Chỉ phần điểm danh; tài liệu ở wave 4 |
+| HKG_SM_71 | [Web] Xác nhận tham gia trên lịch cá nhân — legend đổi sang «Tham gia» | HKG_MC_34 |  |
+| HKG_SM_75 | [Web] Chủ trì chỉ định phát biểu trực tiếp cho thành phần (không qua đăng ký) | HKG_DBP_65, HKG_DBP_67 | Tiền đề Q-HKG-16 |
+| HKG_SM_89 | [Web] Nhận ủy quyền từ hai nguồn — đồng ý một nguồn hủy nguồn còn lại (README §4.3) | HKG_UQ_41, HKG_UQ_81 |  |
+| HKG_SM_90 | [Web] Người ủy quyền huỷ ủy quyền đã gửi — người nhận mất phiên trên lịch | HKG_UQ_47 |  |
+| HKG_SM_93 | [Web] Thành phần xem giấy mời trên màn chờ phiên đã công bố | HKG_MC_19 | Một phần — chỉ nhánh phiên không có giấy mời |
+| HKG_SM_94 | [Web] Chủ trì/Thư ký chỉ định vắng mặt cho thành phần — điểm danh hiện ✗ | HKG_DHP_59 |  |
+| HKG_REG_026 | [Both] Bắt đầu và kết thúc từng nội dung trong phiên | HKG_DHP_23, HKG_DHP_25 |  |
+| HKG_REG_070 | [Web] Xác nhận tham gia trên màn chờ | HKG_MC_26, HKG_MC_27 |  |
+| HKG_REG_071 | [Web] Báo vắng trên màn chờ | HKG_MC_51, HKG_MC_54 |  |
+| HKG_REG_072 | [Web] Xem giấy mời trên màn chờ | HKG_MC_19 | Một phần — như HKG_SM_93 |
+| HKG_REG_075 | [Web] Deep link thông báo [Mời] → màn chờ | HKG_MC_03 | Một phần — mở bằng URL; mở từ chuông ở HKG_VDP_09 (wave 2) |
+| HKG_REG_078 | [Web] Chưa xác nhận → Báo vắng | HKG_MC_51 |  |
+| HKG_REG_079 | [Web] ✗ Báo vắng sau khi đã xác nhận (quan sát) | HKG_MC_52 | Spec mới cho phép: Tham gia → Báo vắng |
+| HKG_REG_080 | [Web] ✗ Xác nhận sau khi đã báo vắng | HKG_MC_28 | Spec mới cho phép: Vắng → Xác nhận |
+| HKG_REG_082_1 | [Web] ✗ Xác nhận tham gia trên phiên đã hủy | HKG_MC_16 | PENDING Q-HKG-115 |
+| HKG_REG_082_2 | [Web] ✗ Đổi trạng thái tham dự sau khi phiên đã kết thúc | HKG_MC_17 | PENDING Q-HKG-115 |
+| HKG_REG_083 | [Web] Người tham dự tạo ủy quyền từ màn chờ | HKG_UQ_17, HKG_UQ_24 |  |
+| HKG_REG_086 | [Web] Huỷ ủy quyền đã gửi | HKG_UQ_47 |  |
+| HKG_REG_086_1 | [Web] Ủy quyền gửi → hủy → gửi lại cho người khác | HKG_UQ_46, HKG_UQ_47 | Đổi người nhận A → B và xóa ủy quyền |
+| HKG_REG_087 | [Web] ✗ Biểu quyết khi ủy quyền chưa đồng ý | HKG_UQ_75 | Một phần — như HKG_SM_42 |
+| HKG_REG_090 | [Web] Menu ủy quyền global vs trong phiên (quan sát) |  | Chưa có case thay thế — chưa quan sát menu ủy quyền chung trên iMeeting |
+| HKG_REG_091 | [Web] ✗ Ủy quyền cho chính mình | HKG_UQ_06 |  |
+| HKG_REG_092 | [Web] ✗ Ủy quyền cho người ngoài phạm vi (nếu chặn) |  | Chưa có case thay thế — phạm vi danh sách chờ Q-HKG-108 |
+| HKG_REG_093 | [Web] Phiên không được mời — không vào màn chờ | HKG_MC_14 |  |
+| HKG_REG_095 | [Web] Combo 1: cá nhân → cá nhân đã mời | HKG_UQ_26 |  |
+| HKG_REG_096 | [Web] Combo 2: cá nhân → cá nhân chưa mời | HKG_UQ_24 |  |
+| HKG_REG_097 | [Web] Combo 3: cá nhân → đơn vị đã mời | HKG_UQ_79 | PENDING Q-HKG-123 |
+| HKG_REG_098 | [Web] Combo 4: cá nhân → đơn vị chưa mời | HKG_UQ_49 |  |
+| HKG_REG_099 | [Web] Combo 5: đơn vị → thành viên (QL lịch) | HKG_UQ_55, HKG_UQ_80 |  |
+| HKG_REG_100 | [Web] Combo 6: hai đơn vị cùng mời — QL đơn vị A ủy quyền | HKG_UQ_69, HKG_UQ_82 | HKG_UQ_82 chờ đơn vị thứ hai (Q-HKG-01) |
+| HKG_REG_101 | [Web] Combo 7: nhận nhiều ủy quyền — đồng ý một → hủy còn lại | HKG_UQ_41 |  |
+| HKG_REG_102 | [Web] Combo 8: đa nguồn + từ chối một nhánh | HKG_UQ_81 | Một phần — HKG_UQ_81 kiểm nhánh Đồng ý; nhánh từ chối một nguồn chưa có case riêng |
+| HKG_REG_103 | [Web] QL lịch đơn vị ủy quyền thành viên trong đơn vị | HKG_UQ_55 |  |
+| HKG_REG_106 | [Web] Huỷ ủy quyền kiểu 2 + thông báo | HKG_UQ_64, HKG_UQ_65 | Hủy qua Báo vắng đơn vị |
+| HKG_REG_106_1 | [Web] ✗ QL đơn vị ủy quyền cho chính mình |  | Chưa có case thay thế |
+| HKG_REG_106_2 | [Web] ✗ Ủy quyền kiểu 2 trên phiên đã bắt đầu |  | Chưa có case thay thế |
+| HKG_REG_106_3 | [Web] ✗ Hủy ủy quyền kiểu 2 sau khi người nhận đã điểm danh |  | Chưa có case thay thế |
+| HKG_REG_107 | [Web] ✗ Ủy quyền khi đã báo vắng |  | Chưa có case thay thế |
+| HKG_REG_108 | [Web] ✗ Ủy quyền vòng A→B→C (quan sát) | HKG_UQ_45 | PENDING Q-HKG-121; thăm dò thêm ở charter ET-W3-UQ |
+| HKG_REG_109 | [Web] ✗ Đồng ý ủy quyền sau khi phiên đã bắt đầu | HKG_UQ_44 | PENDING Q-HKG-115 |
+| HKG_REG_111 | [Both] Bắt đầu phiên → bắt đầu nội dung 1 → kết thúc nội dung | HKG_DHP_15, HKG_DHP_23, HKG_DHP_25 |  |
+| HKG_REG_112 | [Both] Chuyển sang nội dung 2 trong cùng phiên | HKG_DHP_27 | PENDING Q-HKG-102 |
+| HKG_REG_113 | [Web] Kết thúc điểm danh (nếu tách bước trên UI) | HKG_DHP_60 | Vị trí nút chờ Q-HKG-113 |
+| HKG_REG_114 | [Web] ✗ Bắt đầu nội dung khi phiên chưa bắt đầu | HKG_DHP_24 |  |
+| HKG_REG_115 | [Web] ✗ Kết thúc phiên khi còn nội dung đang mở | HKG_DHP_18 | Spec mới cho phép kết thúc, nội dung lấy giờ kết thúc phiên |
+| HKG_REG_116 | [Web] Thư ký điểm danh hộ | HKG_DHP_111 |  |
+| HKG_REG_117 | [Web] Quản trị phiên điểm danh hộ |  | Chưa có case thay thế — vai «quản trị phiên» chưa thấy trên iMeeting (xem HKG_REG_021) |
+| HKG_REG_118 | [Web] Điểm danh tự động (toggle) — quan sát |  | Chưa có case thay thế |
+| HKG_REG_118_2 | [Web] ✗ Điểm danh sau khi phiên đã kết thúc |  | Chưa có case thay thế — HKG_DHP_61 chỉ phủ «sau kết thúc điểm danh» |
+| HKG_REG_119 | [Both] Đăng ký → duyệt → thực hiện → kết thúc phát biểu | HKG_DBP_42, HKG_DBP_53, HKG_DBP_62 |  |
+| HKG_REG_120 | [Web] Chỉ định phát biểu từ danh sách TP | HKG_DBP_67 | Tiền đề Q-HKG-16 |
+| HKG_REG_122 | [Web] Chỉ định vắng mặt (điều hành) | HKG_DHP_59 |  |
+| HKG_REG_123 | [Both] Huỷ đăng ký phát biểu trước khi duyệt | HKG_DBP_50 |  |
+| HKG_REG_124 | [Both] ✗ Phát biểu khi chưa được duyệt |  | Chưa có case thay thế |
+| HKG_REG_125 | [Both] Thứ tự phát biểu / hàng đợi | HKG_DBP_49, HKG_DBP_55 | Một phần — thứ tự hàng đợi không có case riêng |
+| HKG_REG_129 | [Web] Thống kê theo đơn vị (nếu UI có) | HKG_MC_59 | Đơn vị tính 1 trong bộ đếm |
+| HKG_REG_130 | [Web] Khách mời điểm danh cá nhân |  | Chưa có case thay thế — chờ tài khoản khách mời (Q-HKG-01) |
+| HKG_REG_132 | [Web] ✗ Điểm danh hộ khi không có quyền | HKG_DHP_96 |  |
+| HKG_REG_133 | [Web] Export danh sách TP (nếu có) |  | Chưa có case thay thế — chưa quan sát nút xuất ở panel Thành phần |
+| HKG_REG_135 | [Both] Vào phiên qua nút Tham gia từ màn chờ | HKG_DHP_01 |  |
+| HKG_REG_141 | [Web] Chỉ định vắng mặt hàng loạt |  | Chưa có case thay thế |
+| HKG_REG_249 | [Web] Phiên nhận ủy quyền hiển thị đúng trên lịch | HKG_UQ_24, HKG_UQ_30 |  |
+| HKG_REG_290 | [Web] Chat / biểu tượng cảm xúc trong phiên |  | Chưa có case thay thế |

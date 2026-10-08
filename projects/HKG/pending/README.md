@@ -15,7 +15,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 ---
 
 ### Q-HKG-01 · Tài khoản test cho 10 vai trò
-- **Điền vào:** `README.md` §2 bảng vai trò, cột "Tài khoản test"; và §6 dòng "Tài khoản"
+- **Điền vào:** `README.md` §2 bảng vai trò, cột "Tài khoản test"; và §6 dòng "Tài khoản" · wave 3: HKG_MC_13, HKG_UQ_54, HKG_UQ_69, HKG_UQ_76, HKG_UQ_82, HKG_DBP_100
 - **Phát sinh:** `Thao tác cho từng thành phần tham gia.xlsx` liệt kê 10 vai trò, chưa có tài khoản nào
 - **Vấn đề:** cần tối thiểu 10 tài khoản, mỗi vai trò một cái. Riêng case ủy quyền và case xem
   tài liệu chéo cần **ít nhất 2 tài khoản khác chủ sở hữu trong cùng một đơn vị**, và **2 đơn vị
@@ -45,7 +45,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 ---
 
 ### Q-HKG-16 · UI «Chỉ định phát biểu» trên build web
-- **Điền vào:** `testcases/_luu-tru-UI-cu/tc-data/bo-sung-ui-gap.js` · `HKG_SM_75`
+- **Điền vào:** `testcases/_luu-tru-UI-cu/tc-data/bo-sung-ui-gap.js` · `HKG_SM_75` · wave 3: HKG_DBP_65…HKG_DBP_75, HKG_DBP_91, HKG_DBP_92 (tiền đề: không thấy control → Blocked; thấy control thì chấm cứng theo TPTD_63–68 — Jordan W3 #100)
 - **Phát sinh:** quét UI 2026-08-28 — README mô tả chủ trì chỉ định phát biểu, smoke gốc chỉ có đăng ký/duyệt
 - **Ảnh hưởng:** 1 TC (SM_75) — không thấy control → Blocked
 - **Cần ai:** BA / Dev
@@ -125,7 +125,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA / PO
 
 ### Q-HKG-49 · Người duyệt tài liệu có thấy phiên trên trang chủ/lịch không?
-- **Điền vào:** README §2 dòng «Người duyệt tài liệu» · `HKG_REG_051`…`062` (Ai thấy gì)
+- **Điền vào:** README §2 dòng «Người duyệt tài liệu» · `HKG_REG_051`…`062` (Ai thấy gì) · wave 3: HKG_MC_12
 - **Phát sinh:** `nguoi_duyet_tl` gán DOCUMENT_APPROVER trên `QA-AUTOTEST-FIX-QC` — không thấy phiên trên trang chủ/lịch; Thành phần tham dự đếm 5/6
 - **Cần ai:** BA
 
@@ -237,7 +237,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-68 · Esc / click ngoài modal / X khi nhập dở
-- **Điền vào:** HKG_LPH_114, HKG_LPH_132, HKG_PH_132, HKG_PH_134, HKG_KM_42, HKG_KM_120, HKG_KM_134 · wave 2: HKG_VDP_62
+- **Điền vào:** HKG_LPH_114, HKG_LPH_132, HKG_PH_132, HKG_PH_134, HKG_KM_42, HKG_KM_120, HKG_KM_134 · wave 2: HKG_VDP_62 · wave 3: HKG_MC_49, HKG_UQ_20
 - **Vấn đề:** Hỏi xác nhận hay đóng mất dữ liệu? Mở rộng (Jordan #23): panel Tìm kiếm nâng cao đóng/mở có giữ giá trị
 - **Ảnh hưởng:** 7 TC — PENDING/Blocked tới khi chốt
 - **Cần ai:** BA
@@ -249,7 +249,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-70 · Responsive, trình duyệt, accessibility
-- **Điền vào:** HKG_LPH_151, HKG_LPH_152, HKG_LPH_153, HKG_PH_139, HKG_PH_140, HKG_PH_141, HKG_KM_145, HKG_KM_146, HKG_KM_147 · wave 2: HKG_DSP_88, HKG_DSP_89, HKG_DSP_90, HKG_TSP_157, HKG_TSP_158, HKG_TSP_159
+- **Điền vào:** HKG_LPH_151, HKG_LPH_152, HKG_LPH_153, HKG_PH_139, HKG_PH_140, HKG_PH_141, HKG_KM_145, HKG_KM_146, HKG_KM_147 · wave 2: HKG_DSP_88, HKG_DSP_89, HKG_DSP_90, HKG_TSP_157, HKG_TSP_158, HKG_TSP_159 · wave 3: HKG_MC_95, HKG_MC_96, HKG_MC_97, HKG_DHP_98, HKG_DHP_99, HKG_DHP_100
 - **Vấn đề:** Có yêu cầu không? Danh sách trình duyệt/phiên bản? Chuẩn accessibility nào?
 - **Ảnh hưởng:** 9 TC — PENDING/Blocked tới khi chốt
 - **Cần ai:** PO
@@ -285,7 +285,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-76 · Tìm / so trùng HOA-thường và dấu
-- **Điền vào:** HKG_LPH_33, HKG_LPH_74, HKG_LPH_77, HKG_LPH_96, HKG_PH_38, HKG_PH_65, HKG_KM_24, HKG_KM_34 · wave 2: HKG_DSP_40, HKG_DSP_41, HKG_TSP_22
+- **Điền vào:** HKG_LPH_33, HKG_LPH_74, HKG_LPH_77, HKG_LPH_96, HKG_PH_38, HKG_PH_65, HKG_KM_24, HKG_KM_34 · wave 2: HKG_DSP_40, HKG_DSP_41, HKG_TSP_22 · wave 3: HKG_MC_80
 - **Vấn đề:** Có phân biệt HOA-thường và dấu (`Hop` vs `Họp`) không
 - **Ảnh hưởng:** 8 TC — PENDING/Blocked tới khi chốt
 - **Cần ai:** BA
@@ -339,7 +339,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-85 · Tên có emoji (4 byte) hoặc xuống dòng/tab
-- **Điền vào:** HKG_LPH_65, HKG_LPH_72, HKG_PH_58, HKG_KM_56 · wave 2: HKG_TSP_38, HKG_TSP_39
+- **Điền vào:** HKG_LPH_65, HKG_LPH_72, HKG_PH_58, HKG_KM_56 · wave 2: HKG_TSP_38, HKG_TSP_39 · wave 3: HKG_MC_44
 - **Vấn đề:** Lưu được hay báo lỗi (Jordan #24 — mã mới, không dùng lại 66)
 - **Ảnh hưởng:** 4 TC — PENDING/Blocked tới khi chốt
 - **Cần ai:** BA / Dev
@@ -399,8 +399,9 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-95 · Bắt đầu sớm / quá giờ kết thúc
-- **Điền vào:** HKG_VDP_41, HKG_VDP_46
+- **Điền vào:** HKG_VDP_41, HKG_VDP_46 · wave 3: HKG_DHP_20, HKG_DHP_28, HKG_DHP_102
 - **Vấn đề:** Bắt đầu phiên trước giờ dự kiến có được không? Quá giờ kết thúc mà chưa Kết thúc thì trạng thái tự đổi không?
+- **Spec (UI cũ) đã nói:** DHPH_23 — chủ trì bắt đầu trước giờ cấu hình thì có thông báo, không bắt đầu; DHPH_27 mục 2 · DHPH_38 · DHPH_26 — tới giờ kết thúc thì phiên / nội dung tự kết thúc. Wave 3 chấm theo spec này, lệch UI iMeeting ghi «Spec mismatch» gắn câu hỏi này (Jordan W3 #59, #60).
 - **Ảnh hưởng:** 2 TC — PENDING/Blocked tới khi chốt (blueprint wave 2)
 - **Cần ai:** BA
 
@@ -417,7 +418,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-98 · Nhãn Từ chối / Hoàn thành và gửi duyệt lại sau từ chối
-- **Điền vào:** HKG_DSP_11, HKG_DSP_59, HKG_VDP_14, HKG_VDP_18, HKG_VDP_20, HKG_VDP_43
+- **Điền vào:** HKG_DSP_11, HKG_DSP_59, HKG_VDP_14, HKG_VDP_18, HKG_VDP_20, HKG_VDP_43 · wave 3: HKG_DHP_16
 - **Vấn đề:** Nhãn trạng thái: D-08 «Bị từ chối», «Đã diễn ra» — bộ lọc UI «Từ chối», «Hoàn thành». Chấm theo chữ nào? Sau Từ chối người tạo sửa và Gửi Duyệt lại được không? Lý do từ chối tối đa bao nhiêu ký tự?
 - **Ảnh hưởng:** 6 TC — PENDING/Blocked tới khi chốt (blueprint wave 2)
 - **Cần ai:** BA
@@ -429,13 +430,13 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-101 · Trùng phòng cùng giờ và timeline phòng
-- **Điền vào:** HKG_TSP_51, HKG_TSP_52
+- **Điền vào:** HKG_TSP_51, HKG_TSP_52 · wave 3: HKG_DHP_32
 - **Vấn đề:** Đặt trùng phòng cùng giờ với phiên khác: chặn, cảnh báo hay cho phép? Timeline phòng họp (CHNND_21–23) còn trong phạm vi không — UI không thấy.
 - **Ảnh hưởng:** 2 TC — PENDING/Blocked tới khi chốt (blueprint wave 2)
 - **Cần ai:** BA
 
 ### Q-HKG-102 · Quy tắc thời gian của Nội dung phiên họp
-- **Điền vào:** HKG_TSP_113, HKG_TSP_119, HKG_TSP_120, HKG_TSP_121, HKG_TSP_131, HKG_TSP_137, HKG_TSP_139
+- **Điền vào:** HKG_TSP_113, HKG_TSP_119, HKG_TSP_120, HKG_TSP_121, HKG_TSP_131, HKG_TSP_137, HKG_TSP_139 · wave 3: HKG_MC_88, HKG_MC_89 (chỉ phần «ND1 gồm ai»), HKG_DHP_26, HKG_DHP_27
 - **Vấn đề:** Nội dung phiên: giờ mặc định khi Thêm nội dung · phải nằm trong thời gian phiên? được chồng giờ? kết thúc ≤ bắt đầu báo gì · đổi giờ bắt đầu phiên có dời nội dung (CHNND_169, 183) · «Đồng bộ thành phần / tài liệu» (CHNND_124–127) còn không.
 - **Ảnh hưởng:** 7 TC — PENDING/Blocked tới khi chốt (blueprint wave 2)
 - **Cần ai:** BA
@@ -447,16 +448,160 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cần ai:** BA
 
 ### Q-HKG-104 · Giới hạn độ dài Tiêu đề phiên
-- **Điền vào:** HKG_TSP_34, HKG_TSP_35
+- **Điền vào:** HKG_TSP_34, HKG_TSP_35 · wave 3: HKG_MC_20
 - **Vấn đề:** Tiêu đề phiên «không giới hạn» (CHNND_31) — giới hạn thật của DB/API là bao nhiêu?
 - **Ảnh hưởng:** 2 TC — PENDING/Blocked tới khi chốt (blueprint wave 2)
 - **Cần ai:** Dev
 
 ### Q-HKG-106 · Cách dọn phiên Đang diễn ra / Hoàn thành
-- **Điền vào:** `SC_CHAY` trong `testcases/imeeting/tc-data/_w2.js` · README dự án §dọn dữ liệu (D-01)
+- **Điền vào:** `SC_CHAY` trong `testcases/imeeting/tc-data/_w2.js` (wave 3: `SC3_CHAY` trong `_w3.js` — chu_tri Kết thúc trong phòng trước, admin dọn API sau) · README dự án §dọn dữ liệu (D-01) · wave 3 màn chờ: HKG_MC_17, HKG_MC_35
 - **Vấn đề:** Form phiên Đang diễn ra chỉ có Lưu · Đóng (không có Hủy); phiên Hoàn thành chưa thấy đường xóa trên UI. Đường dọn đang ghi trong case (Kết thúc → POST `/api/meeting-config/deletes`; 4xx → PUT `/api/meeting-config/<id>/cancel-request-publish` → `deletes` lại) **chưa được chứng minh**. API có cho xóa phiên đã chạy không? Nếu không thì dọn bằng cách nào?
-- **Ảnh hưởng:** 25 TC cho phiên chạy thật — HKG_DSP_12, HKG_VDP_36–41, 43–53, 59, 60, 70, 78, 79–81. Dọn không được → `CLEANUP_FAILED`, rác tích lũy trên môi trường (Jordan W2 #5)
+- **Ảnh hưởng:** 25 TC cho phiên chạy thật — HKG_DSP_12, HKG_VDP_36–41, 43–53, 59, 60, 70, 78, 79–81. Dọn không được → `CLEANUP_FAILED`, rác tích lũy trên môi trường (Jordan W2 #5). Wave 3: mọi case sheet «Trong phiên - Điều hành» / «Trong phiên - Diễn biến» dọn theo cùng đường này
 - **Cần ai:** Dev
+
+### Q-HKG-107 · Chữ thông báo màn chờ và phòng họp
+- **Điền vào:** HKG_MC_37, HKG_MC_63, HKG_UQ_33, HKG_DHP_36, HKG_DHP_54, HKG_DBP_23
+- **Vấn đề:** Spec (UI cũ) «Lý do vắng mặt không được để trống» (MTT_21, 37, 51), «Không có giá trị hợp lệ» (TPTDc_28), «Nội dung không được để trống» (DBPH_77), lỗi giờ kết thúc để trống (DHPH_13), lý do vắng trong phòng để trống (TPTD_32–33). UI iMeeting chưa quan sát được chữ nào trong số này. Chấm theo chữ spec hay chữ UI mới?
+- **Ảnh hưởng:** 6 TC — phần chữ PENDING tới khi chốt (blueprint wave 3)
+- **Cần ai:** BA
+
+### Q-HKG-108 · Danh sách «có thể ủy quyền» rỗng
+- **Điền vào:** HKG_UQ_02, HKG_UQ_03, HKG_UQ_04, HKG_UQ_05, HKG_UQ_24 · HKG_MC_29, HKG_MC_53
+- **Vấn đề:** Panel Ủy quyền thay mặt: mục «Danh sách cá nhân/đơn vị có thể ủy quyền» Observed 2026-10-07 hiện «Không có dữ liệu». Theo «Phân tích ủy quyền» R4–R7 danh sách phải có người chưa được mời, người cũng được mời và đơn vị. Danh sách lấy từ nguồn nào (cả hệ thống, cùng đơn vị, danh bạ)? Rỗng là do cấu hình/dữ liệu hay lỗi?
+- **Ảnh hưởng:** 5 TC gắn trực tiếp; chặn dây chuyền UQ_24–48 (không chọn được người nhận) — blueprint wave 3
+- **Cần ai:** BA / Dev
+
+### Q-HKG-109 · Người nhận ủy quyền chưa được mời nhận thông báo và lịch ở đâu
+- **Điền vào:** HKG_UQ_24, HKG_UQ_46, HKG_UQ_47, HKG_UQ_55 · HKG_MC_29
+- **Vấn đề:** Sau khi người ủy quyền Lưu, `nguoi_uy_quyen` (không có trong thành phần phiên) nhận thông báo qua kênh nào (chuông, email) và phiên có hiện ở Trang chủ không? Chưa quan sát được vì Q-HKG-108 chặn bước chọn người nhận. (Thu hẹp — Jordan W3 #28: vế «phiên hiện ở Lịch họp cá nhân» đã có ở MTT_59, case chấm cứng.)
+- **Ảnh hưởng:** 5 TC — chỉ phần kênh thông báo / Trang chủ chép nguyên văn; blueprint wave 3
+- **Cần ai:** BA
+
+### Q-HKG-110 · Đại diện đơn vị và Lịch họp đơn vị
+- **Điền vào:** HKG_UQ_49, HKG_UQ_52, HKG_UQ_53, HKG_DBP_51, HKG_DBP_64 · README §2 (vai trò đại diện đơn vị)
+- **Vấn đề:** Màn chờ của đại diện đơn vị có những nút nào (tên nút MTT_9 #8 «Ủy quyền đại diện đơn vị» vs MTT_63 «Ủy quyền thay mặt đơn vị», Báo vắng)? Đăng ký phát biểu thay đơn vị do ai thực hiện?
+- **Thu hẹp 2026-10-07 (Jordan W3 #27, D-26):** Observed «`quan_ly` không thấy phiên đơn vị ở Lịch họp đơn vị» là lúc `quan_ly` **chưa được gán** QL lịch đơn vị (D-22 «Chưa làm») — khảo sát lại sau khi gán theo D-26. Vế «đại diện đơn vị là ai» đã có câu trả lời ở MTT_63, README §2 (QL lịch của đơn vị).
+- **Ảnh hưởng:** 5 TC gắn trực tiếp; chặn dây chuyền UC-06 Ủy quyền (UQ_52–71) — blueprint wave 3
+- **Cần ai:** BA / QA
+
+### Q-HKG-111 · Nhãn trạng thái người tham dự ở màn chờ
+- **Điền vào:** HKG_MC_51, HKG_UQ_25, HKG_UQ_39, HKG_DHP_03
+- **Vấn đề:** Chú thích lịch Observed «Tham gia · Chưa phản hồi · Vắng mặt · Được ủy quyền». Sau Báo vắng hiện chữ gì? Người ủy quyền khi đang chờ người nhận hiện gì, sau khi người nhận Đồng ý / Từ chối hiện gì? Người đã Báo vắng có vào phòng họp được không?
+- **Ảnh hưởng:** 4 TC — blueprint wave 3
+- **Cần ai:** BA
+
+### Q-HKG-112 · Quy tắc ủy quyền: hủy, chặn, nhiều người nhận
+- **Điền vào:** HKG_MC_29, HKG_MC_53, HKG_UQ_18, HKG_UQ_21, HKG_UQ_22, HKG_UQ_48, HKG_UQ_50, HKG_UQ_84
+- **Vấn đề:** (a) Đã ủy quyền mà Xác nhận tham gia / Báo vắng → spec MTT_33, MTT_36 «hủy ủy quyền», UseCase Màn hình chờ «chặn» — theo bên nào? (b) Lưu khi chưa chọn ai báo gì? (c) Được chọn nhiều người nhận cùng lúc không (Note Ủy quyền 18.09.2024)? (d) Đổi / xóa ủy quyền sau khi người nhận đã Đồng ý có được không? (e) Đã «Tham gia» còn ủy quyền được không (Note demo 20.11.2024 «ủy quyền trước khi xác nhận»); nếu được thì Tham gia bị hủy hay giữ?
+- **Ảnh hưởng:** 5 TC — blueprint wave 3
+- **Cần ai:** BA
+
+### Q-HKG-113 · Control điều hành trong phòng iMeeting
+- **Điền vào:** HKG_DHP_29, HKG_DHP_50, HKG_DHP_60, HKG_DHP_61, HKG_DHP_79, HKG_DHP_105
+- **Vấn đề:** (a) «Chỉnh sửa thời gian» nằm ở đâu — Observed chỉ thấy biểu tượng bánh răng; (b) nghĩa 2 nút bàn tay ở panel Thành phần (điểm danh / báo vắng?); (c) nút Kết thúc điểm danh ở đâu, sau khi kết thúc chủ trì còn điểm danh hộ được không; (d) nút Thêm thành phần trong phòng — Observed chưa thấy.
+- **Ảnh hưởng:** 5 TC — blueprint wave 3
+- **Cần ai:** BA / Dev
+
+### Q-HKG-114 · Lý do từ chối phát biểu có bắt buộc
+- **Điền vào:** HKG_DBP_58
+- **Vấn đề:** Spec mâu thuẫn: DBPH_96 bắt buộc, DBPH_47 không bắt buộc.
+- **Ảnh hưởng:** 1 TC — blueprint wave 3
+- **Cần ai:** BA
+
+### Q-HKG-115 · Thao tác màn chờ theo trạng thái phiên
+- **Điền vào:** HKG_MC_16, HKG_MC_17, HKG_MC_35, HKG_UQ_44
+- **Vấn đề:** Phiên Đã hủy / Hoàn thành còn nút Xác nhận tham gia · Ủy quyền thay mặt · Báo vắng không? Phiên Đang diễn ra có cho Xác nhận tham gia, Đồng ý ủy quyền không?
+- **Ảnh hưởng:** 4 TC — blueprint wave 3
+- **Cần ai:** BA
+
+### Q-HKG-116 · Duyệt gia hạn phiên trùng phòng
+- **Điền vào:** HKG_DHP_30, HKG_DHP_32, HKG_DHP_33, HKG_DHP_34, HKG_DHP_35
+- **Vấn đề:** Gia hạn trùng phòng phải duyệt (DHPH_30–33): ai duyệt (QL lịch đơn vị, người có quyền «Duyệt phiên họp» — D-24), duyệt ở màn nào trên iMeeting? Tới giờ kết thúc cũ mà yêu cầu chưa được duyệt thì phiên kết thúc hay chạy tiếp (DHPH_31)?
+- **Ảnh hưởng:** 4 TC — blueprint wave 3
+- **Cần ai:** BA
+
+### Q-HKG-117 · Giới hạn độ dài lý do / diễn biến / nội dung phát biểu
+- **Điền vào:** HKG_MC_42, HKG_UQ_38, HKG_DHP_58, HKG_DBP_15, HKG_DBP_61, HKG_DBP_75
+- **Vấn đề:** Spec ghi «không giới hạn» (MTT_26, DBPH_19, DBPH_51, TPTD_14, TPTD_37) cho lý do vắng (màn chờ, trong phòng), lý do từ chối ủy quyền, nội dung diễn biến, lý do từ chối phát biểu, nội dung chỉ định. DB/API giới hạn bao nhiêu?
+- **Ảnh hưởng:** 6 TC ghi nhận (`⚠0`, không tự chọn ngưỡng) — blueprint wave 3
+- **Cần ai:** Dev
+
+### Q-HKG-118 · Bộ đếm thành phần khi đơn vị được mời chứa chính cá nhân được mời
+- **Điền vào:** HKG_MC_59, HKG_MC_78
+- **Phát sinh:** Jordan W3 #4 — «Phòng Công nghệ thông tin» chứa cả 4 người được mời cá nhân (D-22)
+- **Vấn đề:** Khi mời cả đơn vị lẫn cá nhân thuộc đơn vị đó, bộ đếm «Tổng · Tham gia · Vắng mặt · Chưa phản hồi» đếm đơn vị là 1 dòng hay đếm từng thành viên? Cá nhân có bị gộp vào dòng đơn vị không? Trạng thái dòng đơn vị đổi theo thành viên không?
+- **Ảnh hưởng:** 2 TC — phần bộ đếm Blocked tới khi chốt
+- **Cần ai:** BA
+
+### Q-HKG-119 · Báo vắng lại khi đã Vắng mặt
+- **Điền vào:** HKG_MC_101
+- **Phát sinh:** Jordan W3 #23
+- **Vấn đề:** Người đã «Vắng mặt» còn nút Báo vắng không? Báo vắng lại thì lý do mới thay lý do cũ, ghép, hay bị chặn? Người tạo phiên / QL lịch nhận thông báo lần hai không?
+- **Ảnh hưởng:** 1 TC ghi nhận
+- **Cần ai:** BA
+
+### Q-HKG-120 · Thành phần mở màn chờ của phiên Chờ duyệt
+- **Điền vào:** HKG_MC_103
+- **Phát sinh:** Jordan W3 #24
+- **Vấn đề:** Phiên chưa Công bố (Chờ duyệt) — thành phần đã được gán mở URL `/admin/scheduler?meetingId=…` thì thấy gì: bị chặn, xem được, hay thao tác được (Xác nhận / Báo vắng)?
+- **Ảnh hưởng:** 1 TC ghi nhận (sàn R-28)
+- **Cần ai:** BA
+
+### Q-HKG-121 · Người được ủy quyền ủy quyền tiếp cho người thứ 3
+- **Điền vào:** HKG_UQ_45, HKG_UQ_76
+- **Phát sinh:** Jordan W3 #30 — CONFLICT: «Thao tác cho màn hình chờ» dòng 6 không cho «Người được ủy quyền» nút Ủy quyền cá nhân; MTT_6 và Note Ủy quyền 18.09.2024 cho
+- **Vấn đề:** Người được ủy quyền có được ủy quyền tiếp không? Nếu được: trước hay sau khi Đồng ý; người trung gian còn trạng thái gì; người thứ 3 hiển thị là đại diện của ai?
+- **Ảnh hưởng:** 2 TC — phần nút / trạng thái chép nguyên văn
+- **Cần ai:** BA
+
+### Q-HKG-122 · Trạng thái đơn vị theo người đại diện
+- **Điền vào:** HKG_UQ_57, HKG_UQ_58, HKG_UQ_59, HKG_UQ_81
+- **Phát sinh:** Jordan W3 #33 — CONFLICT: MTT_54 «đại diện từ chối → đơn vị Chưa phản hồi» vs Note demo Màn hình chờ 20.11.2024 «trạng thái đơn vị giống trạng thái người đại diện»
+- **Vấn đề:** Trạng thái đơn vị đi theo người đại diện hay giữ «Chưa phản hồi» khi người đại diện từ chối? Thành viên thường (không phải đại diện) Đồng ý thì đơn vị có chuyển «Tham gia» không (MTT_48 không nói)?
+- **Ảnh hưởng:** 4 TC — phần trạng thái đơn vị chép nguyên văn
+- **Cần ai:** BA
+
+### Q-HKG-123 · Đơn vị cũng được mời nhận ủy quyền của cá nhân
+- **Điền vào:** HKG_UQ_79
+- **Phát sinh:** Jordan W3 #50 — Phân tích ủy quyền R7 vs Note Ủy quyền «một thành phần chỉ nhận một vai trò»
+- **Vấn đề:** Cá nhân ủy quyền cho đơn vị đang được mời trong cùng phiên — được không? Nếu được, Lịch họp đơn vị và màn chờ đơn vị hiển thị một hay hai sự kiện, phân biệt «được mời» và «nhận ủy quyền» thế nào?
+- **Ảnh hưởng:** 1 TC ghi nhận
+- **Cần ai:** BA
+
+### Q-HKG-124 · Cận dưới giờ kết thúc khi chỉnh thời gian phiên Đang diễn ra
+- **Điền vào:** HKG_DHP_40, HKG_DHP_41, HKG_DHP_42, HKG_DHP_48
+- **Phát sinh:** Jordan W3 #57 — phiên Đang diễn ra có giờ bắt đầu ở quá khứ, nên biên «= giờ bắt đầu ± 1 phút» (DHPH_16–17) cũng vi phạm «không nhỏ hơn hiện tại»
+- **Vấn đề:** Khi chỉnh thời gian phiên đang chạy, cận dưới của giờ kết thúc là giờ bắt đầu (DHPH_16) hay thời điểm hiện tại? Thông báo lỗi cho từng trường hợp là gì?
+- **Ảnh hưởng:** 4 TC — lỗi nói về «hiện tại» thì vế biên Blocked
+- **Cần ai:** BA
+
+### Q-HKG-125 · Phiên qua ngày / giờ kết thúc 00:00
+- **Điền vào:** HKG_DHP_44
+- **Phát sinh:** Jordan W3 #65 — DHPH_20–21
+- **Vấn đề:** Giờ kết thúc 00:00 hôm nay (trước giờ bắt đầu) bị chặn hay hệ tự hiểu là 00:00 ngày mai? Có cờ «cho phép qua ngày» không?
+- **Ảnh hưởng:** 1 TC — vế qua ngày ghi nhận; lưu im lặng thành 00:00 hôm nay vẫn Failed
+- **Cần ai:** BA
+
+### Q-HKG-126 · Thêm thành phần khi phiên Đã kết thúc
+- **Điền vào:** HKG_DHP_88
+- **Phát sinh:** Jordan W3 #67 — TPTD_92 (report khách ghi thêm được) mâu thuẫn D-09 (phiên Đã kết thúc không quay lui / không sửa)
+- **Vấn đề:** Phiên Đã kết thúc còn cho thêm thành phần trong phòng không? Nếu có, người được thêm có nhận thông báo / lịch không?
+- **Ảnh hưởng:** 1 TC — vế «thêm được» chép nguyên văn
+- **Cần ai:** BA
+
+### Q-HKG-127 · Thư ký sửa / xóa diễn biến của chủ trì
+- **Điền vào:** HKG_DBP_81, HKG_DBP_89
+- **Phát sinh:** Jordan W3 #104, #105 — DBPH_2 cho thư ký «thêm/sửa/xóa» nhưng không nói phạm vi
+- **Vấn đề:** Thư ký chỉ sửa/xóa diễn biến của mình, hay sửa/xóa cả diễn biến của chủ trì và người khác?
+- **Ảnh hưởng:** 2 TC — phần diễn biến của người khác chép nguyên văn
+- **Cần ai:** BA
+
+### Q-HKG-128 · Diễn biến của phiên Hoàn thành
+- **Điền vào:** HKG_DBP_85
+- **Phát sinh:** Jordan W3 #125 — spec im lặng
+- **Vấn đề:** Phiên đã kết thúc: panel Diễn biến còn xem được không, còn thêm / sửa / xóa / đăng ký phát biểu được không?
+- **Ảnh hưởng:** 1 TC ghi nhận
+- **Cần ai:** BA
 
 ---
 

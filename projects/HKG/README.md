@@ -392,7 +392,10 @@ còn dùng route + selector hệ cũ — **chưa chạy được** trên iMeetin
 sinh bằng `gen-testcase` mode manual, tài liệu ở `testcases/imeeting/` (kế hoạch phạm vi · blueprint · Jordan review ·
 charter · câu hỏi · `MAP-cu-moi.md`). Xuất lại: `node testcases/imeeting/xuat-testcase-excel.js` (giữ kết quả đã chạy theo ID).
 - **Wave 1 (đã có):** Loại phiên họp 157 · Phòng họp 152 · Khách mời 152 = **461 TC** (`HKG_LPH_` · `HKG_PH_` · `HKG_KM_`).
-- **Wave 2–7 (chưa sinh):** các màn còn lại theo `testcases/imeeting/KE-HOACH-PHAM-VI_20261006.md`. Trong lúc chờ,
+- **Wave 2 (đã có):** Phiên họp - Danh sách 90 · Tạo sửa 163 · Vòng đời 84 = **337 TC** (`HKG_DSP_` · `HKG_TSP_` · `HKG_VDP_`).
+- **Wave 3 (đã có, 2026-10-07):** Màn chờ 104 · Ủy quyền 86 · Trong phiên - Điều hành 112 · Trong phiên - Diễn biến 100 = **402 TC**
+  (`HKG_MC_` · `HKG_UQ_` · `HKG_DHP_` · `HKG_DBP_`). Trước lượt chạy đầu: gán `quan_ly` làm QL lịch Phòng Công nghệ thông tin (D-26).
+- **Wave 4–7 (chưa sinh):** các màn còn lại theo `testcases/imeeting/KE-HOACH-PHAM-VI_20261006.md`. Trong lúc chờ,
   **chưa có TC iMeeting** cho các màn đó — tra ý case cũ trong bộ lưu trữ bên dưới.
 
 **Bộ TC cũ (UI trước iMeeting) — đã chuyển vào lưu trữ 2026-10-06:** `testcases/_luu-tru-UI-cu/` —

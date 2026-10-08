@@ -216,3 +216,15 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
   người có quyền Duyệt công bố.
 - **Hệ quả TC:** HKG_VDP_10, HKG_VDP_11 chuyển từ «ghi nhận» sang chấm Pass/Fail; HKG_VDP_68 sửa ghi chú. Tiên quyết
   dựng phiên Công bố của wave 2 **giữ** đường `quan_ly` (K-06 — không đổi 56 case đã duyệt).
+
+### D-26 · Gán `quan_ly` làm QL lịch «Phòng Công nghệ thông tin» — cấu hình môi trường dùng chung
+- **Chốt:** 2026-10-07 · QA (Trang) — đồng ý Jordan W3 #27
+- **Bối cảnh:** D-22 ghi «Chưa làm» việc gán `quan_ly` ở màn QL lịch đơn vị. Observed 2026-10-07 «`quan_ly` không thấy phiên đơn vị
+  ở Lịch họp đơn vị» (Q-HKG-110) nhiều khả năng do môi trường chưa dựng, không phải câu hỏi nghiệp vụ.
+- **Kết luận:** gán `quan_ly` («QA-AUTOTEST Quản lý lịch») làm QL lịch đơn vị «Phòng Công nghệ thông tin» ở
+  `/admin/organization-unit-calendar-managers` — **bước dựng môi trường một lần**, giữ lâu (không dọn sau case). Kiểm trước
+  mỗi lượt chạy wave 3: `admin_A` mở màn trên thấy dòng «Phòng Công nghệ thông tin» — «QA-AUTOTEST Quản lý lịch»; chưa có →
+  case đơn vị Blocked (môi trường chưa dựng), không gắn Q-HKG-110.
+- **Hệ quả TC:** tiên quyết đại diện đơn vị (PRE_QLDV, PRE_DV) wave 3 trỏ D-26; Q-HKG-110 thu hẹp còn bộ nút màn chờ đơn vị và
+  đăng ký phát biểu thay đơn vị. «Đại diện đơn vị là QL lịch đơn vị» đã có ở MTT_63, README §2.
+- **Chưa làm:** gán thật trên hệ (chạy ở lượt run-tc đầu tiên của wave 3, ghi bằng chứng vào `results/`).
