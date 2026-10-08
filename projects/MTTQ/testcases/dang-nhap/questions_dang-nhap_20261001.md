@@ -21,9 +21,9 @@ Bộ case mới: `tc-data/dang-nhap.json` (100 TC). Mã Q6 đã đóng (QA xác 
 | Q9 | Thời gian hết phiên? | 1 TC `⚠0` | BA / Dev |
 | Q10 | Cùng tài khoản đăng nhập hai nơi: cho phép hay đá phiên cũ? | 1 TC `⚠0` | BA |
 | Q11 | Có tài khoản test đủ username, email, SĐT (alias trong `account.md`, không ghi giá trị thật vào repo)? Có tài khoản test riêng `<TK_test_sai_mk>` cho các case sai mật khẩu? | DN_39, 50, 52–54, 64–66, 68–70, 93 → Blocked nếu thiếu | QA lead |
-| Q12 | Email: phân biệt hoa / thường không? Chấp nhận `+tag`, dấu `.` ở đầu và liên tiếp không? | DN_47, 48, 50 chỉ ghi nhận; 1 TC `+tag` `⚠0` | BA / Dev |
+| Q12 | ~~Email: phân biệt hoa / thường không? Chấp nhận `+tag`, dấu `.` ở đầu và liên tiếp không?~~ **Đã chốt `D-20`:** không phân biệt hoa/thường, màn đăng nhập không kiểm định dạng | DN_47, 48, 50 đã chấm | BA / Dev |
 | Q13 | SĐT: đầu số nào hợp lệ? Chấp nhận cả `0…` và `+84…` không? | DN_54 chỉ ghi nhận; 1 TC đầu số `⚠0` | BA / Dev |
-| Q14 | Định danh sai định dạng (email, SĐT) thì báo gì: cùng thông báo sai tài khoản / mật khẩu, hay báo sai định dạng? | DN_40–52, 56–64, 66 chỉ ghi nhận nội dung | BA / Dev |
+| Q14 | ~~Định danh sai định dạng (email, SĐT) thì báo gì: cùng thông báo sai tài khoản / mật khẩu, hay báo sai định dạng?~~ **Đã chốt `D-20`:** báo câu chung «Tên đăng nhập hoặc mật khẩu không đúng!», kiểm định dạng chỉ ở màn đăng ký | DN_40–49, 57, 58, 60, 61 đã chấm; DN_54, 56, 59, 62, 63 (sai định dạng mà vẫn vào được) là bug L-47 | BA / Dev |
 | Q15 | Hai tài khoản trùng định danh (username của A là email hay SĐT của B) thì vào tài khoản nào? | 1 TC `⚠0` | BA / Dev |
 | Q16 | Form đăng nhập có chống CSRF (token) không? Chính sách header bảo mật? Giá trị SameSite chuẩn? | DN_83, 85, 88 chỉ ghi nhận | BA / Dev |
 | Q17 | Tiêu đề tab và tiêu đề màn đăng nhập đúng là gì? | DN_28 chỉ ghi nhận | BA |
