@@ -290,14 +290,6 @@ vọng cứng.
 - **Ảnh hưởng:** TC phát sinh LN_205 (chưa sinh)
 - **Cần ai trả lời:** BA/Dev
 
-### Q-MTTQ-96 · Ban DC có được «Thêm thủ công» / CreateManual không? (R-11)
-- **Điền vào:** `docs/phanquyen/nghiep-vu.md` R-11; `testcases/phanquyen/testcase.md` (nhánh Create Ban + có thể sửa `PQ-01.6`)
-- **Phát sinh:** blueprint Ban PQ 2026-09-18 — chỗ hở Q1. Probe UAT: `BAN_DAN_CHU_*` được tick `CitizenVoice.Petitions.Create` + `CreateManual` **giống hệt** `MTTQ_*` cùng cấp.
-- **Vấn đề:** R-11 đang ghi «CHỈ MTTQ» tạo hồ sơ. Ban là vai trò riêng (C-08) nhưng cùng quyền Create → chưa chốt Ban **được** hay **không được** tạo thủ công.
-- **Ảnh hưởng:** 1 TC Create Ban **cố ý chưa gen**; không đổi `PQ-01.6` cho đến khi chốt
-- **Cần ai trả lời:** BA / khách
-- **Liên kết README:** chưa — điền R-11 khi chốt
-
 ---
 
 ### Q-MTTQ-97 · STT 18: Ban DC xã còn là bước tiếp nhận đầu không?
@@ -382,22 +374,13 @@ vọng cứng.
 - **Cần ai trả lời:** BA
 - **Liên kết README:** ⚠ còn Q-MTTQ-103…107 và Q-MTTQ-38 (INT-06)
 
-### Q-MTTQ-108 · «Hủy mềm» là đổi trạng thái hay chuyển vào «Xem hồ sơ đã xóa»? Hủy xong hồ sơ đi đâu?
-- **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
-- **Phát sinh:** gen TC Hủy hồ sơ nhập sai 2026-10-02 (`testcases/huy-ho-so/questions_huy-ho-so_20261002.md`)
-- **Vấn đề:** Hồ sơ `CANCELLED` còn ở danh sách thường hay chỉ ở «Xem hồ sơ đã xóa»; «Đơn vị đang giữ», «Giai đoạn» sau hủy; chế độ xem nào; Tổng quan có đếm không. Gộp câu mở ở `docs/phanquyen/nghiep-vu.md` §2.1
-- **Ảnh hưởng:** 26 TC — `INT07_01–03, 06, 07, 09–17, 24–29, 32, 33, 56, 60, 62, 63`
-- **Cần ai trả lời:** BA / khách hàng
-- **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Hồ sơ đã hủy vẫn ở chế độ xem «Đang xử lý» và «Tất cả» của admin; không vào «Xem hồ sơ đã xóa». Popup hủy ghi «Hủy mềm — giữ dữ liệu & nhật ký, không công khai». Tổng quan Ban DC: «Chờ xử lý» giảm 1, không có thẻ «Đã hủy» (INT07_01, 62, 63)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
-
 ### Q-MTTQ-109 · INT-07 «Chỉ ở B1» là luật cứng hay chỉ là cấu hình mặc định?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
 - **Phát sinh:** gen TC Hủy hồ sơ nhập sai 2026-10-02 (`testcases/huy-ho-so/questions_huy-ho-so_20261002.md`)
 - **Vấn đề:** Hệ thống cho bật cờ «Hủy tiếp nhận» ở bất kỳ bước. Bật ở B2 thì có được hủy không
 - **Ảnh hưởng:** `INT07_39`
 - **Cần ai trả lời:** BA / Dev
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-110 · INT-07: hồ sơ B1 chưa bấm «Tiếp nhận» có được hủy không?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -406,7 +389,7 @@ vọng cứng.
 - **Ảnh hưởng:** `INT07_38`; mọi case khác dựng hồ sơ đã bấm «Tiếp nhận»
 - **Cần ai trả lời:** BA
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Ban DC tỉnh có nút Hủy và hủy được khi CHƯA bấm «Tiếp nhận» (INT07_38)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-111 · INT-07: ô «Lý do hủy» — kiểu ô, MIN/MAX, trim, NFC, câu thông báo lỗi?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -415,7 +398,7 @@ vọng cứng.
 - **Ảnh hưởng:** `INT07_08, 11, 13, 16, 20, 23` + nhánh BVA chưa sinh
 - **Cần ai trả lời:** BA / Dev
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Ô «Chi tiết lý do» là textarea `required`, không maxlength; giữ nguyên khoảng trắng đầu/cuối; NBSP + zero-width được chấp nhận và hủy được; ~10.000 ký tự không lỗi 5xx (INT07_16, 20, 23)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-112 · INT-07: log hủy ghi ở đâu, gồm trường gì?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -424,16 +407,131 @@ vọng cứng.
 - **Ảnh hưởng:** 21 TC — `INT07_01–03, 09–17, 24–31, 59`
 - **Cần ai trả lời:** BA / Dev
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Lý do hiện ở khối «Lịch sử chuyển hồ sơ» (dòng «Hủy tiếp nhận» + lý do + giờ + tài khoản) và «Ghi chú bước trước gửi đến»; lịch sử cũ giữ nguyên (INT07_01, 59)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
-### Q-MTTQ-113 · INT-07: hồ sơ đã hủy có khôi phục được không, còn nút nào?
-- **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
-- **Phát sinh:** gen TC Hủy hồ sơ nhập sai 2026-10-02 (`testcases/huy-ho-so/questions_huy-ho-so_20261002.md`)
-- **Vấn đề:** Ai khôi phục; đơn vị phối hợp còn quyền gì sau hủy
-- **Ảnh hưởng:** `INT07_06, 37`
+### Q-MTTQ-164 · INT-07: phần chưa trả lời của Q-108/Q-113 — hồ sơ đã hủy hiện ở đâu, ai tiếp nhận lại, phối hợp còn quyền gì
+- **Điền vào:** `README.md` §3 dòng Hủy hồ sơ nhập sai (INT-07) · `testcases/huy-ho-so/`
+- **Phát sinh:** 2026-10-07 — BA trả lời Q-MTTQ-160 đóng phần chính của Q-108/Q-113 (`decisions.md` D-29); các ý dưới đây BA chưa nói
+- **Vấn đề:** (1) Hồ sơ «Hủy tiếp nhận» hiện ở chế độ xem nào («Đang xử lý» / «Theo dõi» / «Tất cả»), «Đơn vị đang giữ» và «Giai đoạn» sau hủy là gì, Tổng quan có đếm không. (2) Ai được bấm tiếp nhận lại, bằng nút nào, hồ sơ quay về bước nào. (3) Đơn vị phối hợp còn quyền gì sau hủy
+- **Ảnh hưởng:** INT07 các case chấm vị trí sau hủy (`INT07_01–03, 06, 07, 09–17, 24–29, 32, 33, 56, 60, 62, 63`), `INT07_06, 37`; INT-02 bổ sung «hủy → tiếp nhận lại» `INT02_326` (vai/nút/bước chỉ ghi nhận), `INT02_327–332` phụ thuộc 326, charter ET-01 (`testcases/int-02/charters_INT02-bo-sung_20261008.md`)
 - **Cần ai trả lời:** BA
-- **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Sau hủy chỉ còn nút «Danh sách» và «Lịch sử xử lý chi tiết»; gửi lại request hủy bị từ chối (INT07_37)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Quan sát UAT 2026-10-02 (chưa BA xác nhận):** hồ sơ đã hủy ở «Đang xử lý» và «Tất cả» của admin, «Theo dõi» của Ban; Tổng quan Ban «Chờ xử lý» giảm 1; sau hủy chỉ còn nút «Danh sách» và «Lịch sử xử lý chi tiết» — **không thấy đường tiếp nhận lại**, lệch câu BA «vẫn cho phép tiếp nhận lại» (cần đo lại)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
+
+### Q-MTTQ-165 · INT-02: phạm vi dữ liệu của Ban dân chủ — Ban tỉnh / Ban xã xem và xử lý được hồ sơ nào
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `docs/phanquyen/nghiep-vu.md` R-09 · `INT02_310`
+- **Phát sinh:** 2026-10-07 — BA trả lời Q-MTTQ-96 chỉ chọn «A. CÓ» (Ban được tạo hồ sơ thủ công), không nói phạm vi dữ liệu. QA chốt 07/10: `INT02_310` chỉ kiểm phần tạo hồ sơ
+- **Vấn đề:** (1) Ban tỉnh thấy hồ sơ nào: chỉ hồ sơ đã gửi tới Ban, toàn tỉnh, hay như MTTQ tỉnh. (2) Ban xã tương tự trong phạm vi xã. (3) Hồ sơ do Ban tự tạo vào bước nào, đơn vị nào giữ
+- **Ảnh hưởng:** `INT02_310` (phần phạm vi chưa có case); case đề xuất «Ban xem hồ sơ chưa gửi tới Ban»
+- **Cần ai trả lời:** BA
+- **Quan sát UAT 2026-10-06 (chưa BA xác nhận):** quyền của Ban trùng MTTQ cùng cấp (file câu hỏi `cau-hoi-BA-phan-quyen-20261006.xlsx`, cột QA đo)
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-165 (README §3 phân quyền)
+
+### Q-MTTQ-166 · INT-02: «xử lý» của admin khối (Q-147) có gồm xóa hồ sơ không
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `docs/phanquyen/nghiep-vu.md` R-18 · `INT02_286, 288`
+- **Phát sinh:** 2026-10-07 — lượt `results/phanquyen/202610071258-d23/`: ADMIN_HDND / ADMIN_UBND xóa mềm được hồ sơ do MTTQ tỉnh tạo đang ở HĐND tỉnh / UBND tỉnh. Q-152 BA trả lời «Người tạo hồ sơ có quyền xóa hồ sơ + ADMIN_SUPER có quyền xóa»; Q-147 nói admin khối «xem và xử lý các hồ sơ liên quan…». QA chưa chốt là bug
+- **Vấn đề:** Admin khối có được xóa hồ sơ thuộc khối mình không, hay quyền xóa chỉ dành cho người tạo + ADMIN_SUPER
+- **Ảnh hưởng:** `INT02_286, 288` (đang Failed theo cách đọc Q-152)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-166 (README §3 phân quyền)
+
+### Q-MTTQ-167 · INT-02: người tạo còn được xóa hồ sơ khi hồ sơ đã chuyển sang đơn vị khác không
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `docs/phanquyen/nghiep-vu.md` R-18 · `INT02_290, 292`
+- **Phát sinh:** 2026-10-07 — lượt `results/phanquyen/202610071258-d23/`: MTTQ tỉnh / MTTQ xã tạo hồ sơ, hồ sơ sang ngay Ban dân chủ (B1); người tạo xóa thì bị trang Từ chối truy cập, DTO `canDelete=false`. Q-152 không đặt điều kiện bước. QA chưa chốt là bug
+- **Vấn đề:** Người tạo được xóa (1) mọi lúc, (2) chỉ khi hồ sơ còn ở đơn vị mình / chưa được tiếp nhận, hay (3) điều kiện khác
+- **Ảnh hưởng:** `INT02_290, 292` (đang Failed theo cách đọc Q-152)
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-167 (README §3 phân quyền)
+
+### Q-MTTQ-168 · INT-02: ADMIN_HDND / ADMIN_UBND có đính kèm file câu trả lời được không
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `docs/phanquyen/nghiep-vu.md` R-02d · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md`
+- **Phát sinh:** 2026-10-08 — dựng blueprint case «file câu trả lời». Q-148 BA trả lời: file đính kèm câu trả lời do «đơn vị trả lời + ADMIN_SUPER»; Q-147 (R-17) cho admin khối «xem và xử lý» hồ sơ thuộc khối mình
+- **Vấn đề:** Admin khối có được đính file vào kết quả giải quyết của hồ sơ đang ở đơn vị khối mình (vd ADMIN_UBND với hồ sơ ở Sở B5) không
+- **Ảnh hưởng:** 2 TC chưa sinh (ADMIN_HDND, ADMIN_UBND) trong nhóm UC-01 của blueprint trên
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-168 (README §3 phân quyền)
+
+### Q-MTTQ-169 · Form «Nhập kết quả»: định dạng file câu trả lời được phép
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-03
+- **Phát sinh:** 2026-10-08 — QA thêm nhóm checklist ô upload cho form kết quả (checklist §10.1)
+- **Vấn đề:** Danh sách định dạng chính thức; đuôi viết hoa (.PDF) có nhận như đuôi thường; hệ thống kiểm nội dung file hay chỉ kiểm đuôi (đổi .exe thành .pdf)
+- **Ảnh hưởng:** 4 nhánh ⚠0 của UC-03 (định dạng được phép, định dạng cấm, đuôi hoa, đổi đuôi giả); `INT02_334` chỉ ghi nhận
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-169 (README §3 phân quyền)
+
+### Q-MTTQ-170 · Form «Nhập kết quả»: dung lượng tối đa của file câu trả lời
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-03
+- **Phát sinh:** 2026-10-08 — như Q-MTTQ-169
+- **Vấn đề:** Giới hạn dung lượng một file (tính 1000 hay 1024); file 0 KB có được nhận không
+- **Quan sát UAT 2026-10-08 13:08 (chưa BA xác nhận):** DOM khối file kết quả có `data-max-bytes="52428800"` (50 MB). Chỉ là thuộc tính giao diện, chưa phải spec — không dùng làm ngưỡng chấm
+- **Ảnh hưởng:** 2 nhánh ⚠0 (đúng MAX, MAX + 1 byte); `INT02_346`, `INT02_347` (nhánh lưu được) chỉ ghi nhận; `INT02_350`–`352` Blocked nếu file 20 MB bị từ chối
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-170 (README §3 phân quyền)
+
+### Q-MTTQ-171 · Form «Nhập kết quả»: file có bắt buộc không, một hay nhiều file
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-03
+- **Phát sinh:** 2026-10-08 — như Q-MTTQ-169. Dò form chỉ đọc (`do-form-ket-qua-20261008.mjs`) chưa chạy được vì tài khoản QA đăng nhập lỗi; dò được thì trả lời được phần «một hay nhiều file»
+- **Vấn đề:** Lưu kết quả không kèm file có được không; ô file nhận một hay nhiều file; nếu nhiều thì giới hạn số file, tổng dung lượng, xử lý file trùng tên
+- **Quan sát UAT 2026-10-08 13:08 (chưa BA xác nhận):** form kết quả không có ô file; file thêm qua nút «Thêm file đính kèm» ở khối «Văn bản / File đính kèm», DOM ghi `data-max-files="10"` → có vẻ nhiều file, tối đa 10. Nội dung kết quả bắt buộc, file chưa thấy dấu bắt buộc
+- **Ảnh hưởng:** `INT02_348` chỉ ghi nhận; `INT02_338`, `INT02_349` một phần; nhóm §10.2 nhiều file (≈17 TC) chưa sinh
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-171 (README §3 phân quyền)
+
+### Q-MTTQ-172 · Sửa kết quả giải quyết kèm file mới: file cũ giữ hay bị thay
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-01
+- **Phát sinh:** 2026-10-08 — blueprint case vòng đời kết quả
+- **Vấn đề:** Khi «Sửa kết quả giải quyết» và đính file mới, file đính lần trước còn trên kết quả không, còn tải được bằng đường dẫn cũ không
+- **Ảnh hưởng:** `INT02_318` chỉ ghi nhận
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-172 (README §3 phân quyền)
+
+### Q-MTTQ-173 · Upload file có yêu cầu quét mã độc không
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-03 nhóm bảo mật upload
+- **Phát sinh:** 2026-10-08 — Jordan review #10 bộ bổ sung INT-02 (QA chọn mở)
+- **Vấn đề:** Spec không nói file đính vào kết quả giải quyết (và hồ sơ) có phải quét mã độc / cách ly không. Checklist §10.1 mục «Bảo mật upload» ghi «⚠ HỎI QA»
+- **Ảnh hưởng:** `INT02_356` chỉ ghi nhận (file thử EICAR lưu được thì không chấm Failed)
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-173 (README §3 phân quyền)
+
+### Q-MTTQ-174 · Sở còn sửa được kết quả giải quyết sau khi đã chuyển hồ sơ khỏi B5 không
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-01 nhóm chuyển không hợp lệ
+- **Phát sinh:** 2026-10-08 — Jordan review #31 bộ bổ sung INT-02 (QA duyệt thêm case)
+- **Vấn đề:** R-02e nói ai nhập kết quả, không nói sau khi đơn vị nhập đã bấm chuyển bước thì còn sửa kết quả (kể cả file câu trả lời) được không
+- **Ảnh hưởng:** `INT02_321` chỉ ghi nhận
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-174 (README §3 phân quyền)
+
+### Q-MTTQ-175 · File đã «Tải lên» nhưng không lưu kết quả thì còn hay mất
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` UC-03
+- **Phát sinh:** 2026-10-08 — dò UI upload (`results/phanquyen/202610081333-do-ui-file-ket-qua/`), QA duyệt #16
+- **Vấn đề:** «Tải lên» trong hộp thoại «Thêm file đính kèm» lưu file ngay qua `POST /api/app/petition-assignment/petition-result-files/{id}`, trước khi bấm «Lưu nháp». Người dùng «Hủy» form / F5 sau khi tải lên thì file còn gắn vào kết quả, bị xóa, hay nằm lại máy chủ không ai thấy
+- **Ảnh hưởng:** `INT02_360` chỉ ghi nhận
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-175 (README §3 phân quyền)
+
+### Q-MTTQ-176 · Xóa mềm hồ sơ có xóa file kết quả đã tải lên không
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/tc-data/bo-sung-20261008.mjs` hằng `SAU`
+- **Phát sinh:** 2026-10-08 — dò UI upload, QA duyệt #19
+- **Vấn đề:** Dọn dữ liệu test bằng xóa mềm hồ sơ (R-31). DTO `GET /api/app/petition/{id}` không có danh sách file kết quả nên không đọc lại được file còn hay không. Có API / màn nào xem hoặc xóa file theo documentId không
+- **Ảnh hưởng:** D-02 (dọn phải verify) cho mọi case INT-02 bổ sung có «Tải lên»: hiện ghi «file chưa xác minh đã dọn» kèm documentId
+- **Cần ai trả lời:** Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-176 (README §3 phân quyền)
+
+### Q-MTTQ-177 · Ràng buộc «Số văn bản», «Ngày văn bản» của file kết quả
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` §8
+- **Phát sinh:** 2026-10-08 — dò UI upload 13:33, QA duyệt §8 lượt 7
+- **Vấn đề:** Hộp thoại «Thêm file đính kèm» có ô tick «Đây là văn bản hồ sơ (có số/ngày)» → «Số văn bản *» (DOM `maxlength=128`), «Ngày văn bản». Spec không ghi: độ dài tối đa số văn bản (128 có phải yêu cầu không), ngày có bắt buộc không, có cho ngày tương lai không, định dạng ngày
+- **Ảnh hưởng:** `INT02_365–370`, `372` chỉ ghi nhận
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-177 (README §3 phân quyền)
+
+### Q-MTTQ-178 · Nhiều file kết quả: trùng tên, lô lẫn file lỗi, thứ tự, tổng dung lượng
+- **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` §8
+- **Phát sinh:** 2026-10-08 — QA duyệt §8 lượt 7 (checklist §10.2 các mục «⚠ HỎI QA»)
+- **Vấn đề:** Hai file cùng tên: cho phép, đổi tên hay chặn? Chọn cùng lúc file hợp lệ và không hợp lệ: từ chối cả lô hay chỉ file lỗi? Thứ tự file hiển thị theo gì? Có giới hạn tổng dung lượng các file không?
+- **Ảnh hưởng:** `INT02_373`, `386–388` chỉ ghi nhận; nhánh tổng dung lượng `⚠0` chưa sinh
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-178 (README §3 phân quyền)
 
 ### Q-MTTQ-114 · INT-07: hủy áp cho mọi nguồn hay chỉ hồ sơ cán bộ nhập?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -441,7 +539,7 @@ vọng cứng.
 - **Vấn đề:** Thủ công / import / người dân gửi. Liên quan `Q-MTTQ-97`, `Q-MTTQ-98`
 - **Ảnh hưởng:** `INT07_04, 05`
 - **Cần ai trả lời:** BA / khách hàng
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-115 · INT-07: tra cứu bằng mã sau khi hủy hiện gì?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -450,7 +548,7 @@ vọng cứng.
 - **Ảnh hưởng:** `INT07_29, 61`
 - **Cần ai trả lời:** BA
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Tra cứu công khai hồ sơ đã hủy vẫn trả HTTP 200 nhưng không còn tên người gửi, lĩnh vực, đơn vị (INT07_61)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-116 · INT-07: hồ sơ đã hủy có tham gia so nghi trùng (INT-06) không?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -459,7 +557,7 @@ vọng cứng.
 - **Ảnh hưởng:** `INT07_64`
 - **Cần ai trả lời:** BA / Dev
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Nhập lại cùng nội dung sau khi hủy: không bật cảnh báo nghi trùng, tạo được hồ sơ mới (INT07_64)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-117 · INT-07: popup hủy — [X] / Esc / click ngoài, focus mặc định, Esc khi nhập dở?
 - **Điền vào:** `README.md` §3 dòng Hồ sơ nội bộ · `testcases/huy-ho-so/`
@@ -468,7 +566,7 @@ vọng cứng.
 - **Ảnh hưởng:** `INT07_08, 54, 55`
 - **Cần ai trả lời:** BA
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** [X], Esc, click ra ngoài đều đóng popup; Esc khi đang gõ đóng luôn, không hỏi, mở lại ô trống; focus mặc định ở thân popup (INT07_08, 54, 55)
-- **Liên kết README:** ⚠ còn Q-MTTQ-108…117 (INT-07)
+- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
 ### Q-MTTQ-118 · Form gửi kiến nghị `/gui-phan-anh` còn CAPTCHA — D-06 nói đã bỏ
 - **Điền vào:** `decisions.md` D-06 · README §6 dòng «Form gửi kiến nghị nào đang sống»
@@ -557,42 +655,3 @@ vọng cứng.
 - **Ảnh hưởng:** 1 case sheet «Quy trình» (QT164)
 - **Cần ai trả lời:** PO / BA
 - **Liên kết README:** ⚠ còn Q-MTTQ-141 (README §3)
-
-### Q-MTTQ-142 · Dashboard công khai: hồ sơ «chưa gán đơn vị» có tồn tại không
-- **Điền vào:** `README.md` §3 dòng «Dashboard công khai»
-- **Phát sinh:** run-tc PUB-01 chạy lại đủ 315 case, 2026-10-06
-- **Vấn đề:** `PUB01_263` kỳ vọng cột Đơn vị xử lý hiện ký hiệu trống khi hồ sơ chưa gán đơn vị. Đo 06/10: hệ thống tự gán đơn vị ngay khi tiếp nhận (bước B1 — Ban dân chủ), quét API công khai 702/702 hồ sơ đều có đơn vị. Nhánh «chưa gán» có xảy ra trong nghiệp vụ không (vd hồ sơ nhập từ nguồn ngoài, đơn vị bị xóa)? Nếu không thì case bỏ, nếu có thì cách tạo dữ liệu là gì
-- **Ảnh hưởng:** 1 case sheet «Dashboard công khai» (PUB01_263)
-- **Cần ai trả lời:** BA / Dev
-- **Liên kết README:** ⚠ còn Q-MTTQ-142 (README §3)
-
-### Q-MTTQ-143…163 · Phân quyền: kỳ vọng INT-02 lệch cấu hình quyền thực tế hoặc còn TBD
-- **Điền vào:** `README.md` §3 dòng «phân quyền (INT-02)» · Q-MTTQ-146 thêm `README.md` §2 dòng Viewer · `docs/phanquyen/nghiep-vu.md` (R-10, R-13, R-02a/c nếu đổi)
-- **Phát sinh:** đối chiếu 114 case Failed sheet «phân quyền» với `docs/phanquyen/quyen-thuc-te-UAT-20261006.md`, 2026-10-06
-- **File gửi BA:** `testcases/int-02/cau-hoi-BA-phan-quyen-20261006.xlsx` (sheet «Cau hoi»: luật hiện có, quyền thực tế, phương án; sheet «Case anh huong»: kỳ vọng từng case)
-- **Vấn đề:**
-  - `Q-MTTQ-143` ADMIN_HDND/ADMIN_UBND có vào màn Vai trò không (có quyền người dùng, không có quyền vai trò) — INT02_050, 051
-  - `Q-MTTQ-144` «Nhóm quản trị» của Danh mục (R-13) gồm vai nào (quyền Danh mục chỉ admin, ADMIN_SUPER) — INT02_074, 075
-  - `Q-MTTQ-145` Vai trò nào vào Tin tức/CMS (R-13 nói vai nghiệp vụ, Viewer có; CmsKit chỉ admin, ADMIN_SUPER; 3 vai quản trị cũng chưa chốt) — INT02_085…096
-  - `Q-MTTQ-146` VIEWER_TINH xem toàn tỉnh hay theo đơn vị (R-10 lệch: chỉ VIEWER_TINH có ViewAll) — INT02_118, 125, 131
-  - `Q-MTTQ-147` ADMIN_HDND/ADMIN_UBND xem mọi hồ sơ và xử lý hồ sơ không (có ViewAll) — INT02_100, 102, 261, 262
-  - `Q-MTTQ-148` HĐND/UBND/Sở thêm file đính kèm được không (không có ManageAttachments; R-02a/R-02c nói được) — INT02_170, 186, 202, 218, 234, 264
-  - `Q-MTTQ-149` Ai tự lập báo cáo, gồm cả cấp xã (RPT-02 chỉ MTTQ+HĐND; R-11 cho Sở; cấu hình cho cả quản trị, UBND tỉnh, Sở) — INT02_037, 038, 039, 041, 043, 044, 045, 046
-  - `Q-MTTQ-150` Ai công khai hồ sơ (WF-06 chỉ HĐND; R-03 đơn vị đang giữ) — INT02_142, 158
-  - `Q-MTTQ-151` 3 vai quản trị tạo hồ sơ thủ công và import Excel được không (INT-05 actor MTTQ; cấu hình cho 3 vai quản trị) — INT02_013, 014, 015, 283, 285, 287
-  - `Q-MTTQ-152` Ai được xóa hồ sơ (chưa có luật; DELETE trả 200 mà hồ sơ còn — ⚠ 06/10 phát hiện route `DELETE /api/app/petition/{id}` trả 404, xoá thật là `POST …/soft-delete` rồi hồ sơ vẫn đọc được với `isDeleted=true`; phần «hồ sơ còn» cần đo lại theo route mới trước khi BA trả lời) — INT02_284, 286, 288, 290, 292, 294, 296, 298, 300, 302, 304, 306
-  - `Q-MTTQ-153` Viewer có mở module Báo cáo không — INT02_035, 036
-  - `Q-MTTQ-154` Chấp nhận đường vòng ADMIN_HDND/ADMIN_UBND tự tạo tài khoản ADMIN_SUPER không (R-07b) — INT02_275
-  - `Q-MTTQ-155` Tài khoản nhiều vai trò: quyền là hợp, giao hay theo vai ưu tiên — INT02_278
-  - `Q-MTTQ-156` Gỡ vai trò / khóa tài khoản khi đang đăng nhập có hiệu lực ngay không — INT02_279, 280
-  - `Q-MTTQ-157` Trả lại / từ chối / mở lại hồ sơ: ai làm, ở bước nào (WF-07) — INT02_307, 308
-  - `Q-MTTQ-158` Danh sách vai trò chính thức (UAT có 16 vai, bộ test giả định 12) — INT02_309
-  - `Q-MTTQ-159` Đơn vị phối hợp có nhập kết quả của mình không, có là kết quả chính thức không — INT02_268
-  - `Q-MTTQ-160` Sau khi hủy tiếp nhận hồ sơ đứng ở trạng thái / bước nào — tham khảo cho INT02_148, 164, 180, 196, 212, 228, 244, 259 (các case này không chấm phần trạng thái, không đổi status vì câu này)
-  - `Q-MTTQ-161` Sở/ngành đang giữ hồ sơ có được chuyển quy trình không (B5 không có mã chuyển quy trình, «chưa bật Move») — INT02_240
-  - `Q-MTTQ-162` Ai nhập kết quả giải quyết, ở bước nào (chỉ UBND xã B4 và Sở B5 nhập được; các vai khác đang giữ bị 403 «không ở bước phù hợp») — INT02_146, 162, 178, 194, 210
-  - `Q-MTTQ-163` «Sửa kết quả của đơn vị khác» nghĩa là gì khi hồ sơ chỉ có một ô kết quả — tham khảo cho INT02_211, 227, 243 (227 và 243 đang Failed, chờ phân loại; không đổi status vì câu này)
-  - Kèm câu cũ `Q-MTTQ-96` (Ban tạo hồ sơ thủ công) — INT02_310, đã đưa vào cùng file BA
-- **Ảnh hưởng:** 72 case sheet «phân quyền» Blocked chờ BA (33 lệch cấu hình + 33 kỳ vọng TBD trước đây chấm Passed, đổi ngày 06/10; thêm 6 case từ lượt chạy `results/phanquyen/2026-10-06-chay-chua-do/` cho Q-161, Q-162)
-- **Cần ai trả lời:** BA
-- **Liên kết README:** ⚠ còn Q-MTTQ-143…163 (README §3), Q-MTTQ-146 (README §2)

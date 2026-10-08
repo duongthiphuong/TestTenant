@@ -2,6 +2,11 @@
 
 Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thuộc `pending/`.
 
+> **Đổi mã 08/10 khi gộp hai máy:** máy kia đẩy lên `D-20…D-24` và bug `L-47…L-61` trước (commit `73483a9`, 07/10).
+> Các mục ghi song song ở máy này được đổi số: `D-20…D-25` → `D-25…D-30`, `L-47…L-53` → `L-62…L-68`
+> (script `testcases/doi-ma-trung-20261008.mjs`). Tên file/thư mục cũ (`*-d20`, `*-d21`, `*-d23`, `doi-skipped-d25`),
+> ghi chú trên sheet Report và nội dung ADO đã gửi trước 08/10 vẫn mang số cũ — đối chiếu bằng bảng trên.
+
 ---
 
 ### D-01 · Luồng thật khác tài liệu `WORKFLOW_V4.md`
@@ -304,3 +309,75 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   9. **Phân trang lặp/sót hồ sơ là bug** (đóng `D-10` mục 4) → `BUG-LIST.md` L-46, chỉ ghi sổ, **chưa log ADO** (QA chọn 06/10 ~18:55)
   10. **11 case bị xoá trên sheet là chủ ý** (QA dọn case trùng): `PUB01_033, 034, 212, 219, 221, 230, 249, 256, 290, 305, 312` → xoá theo trên `testcase_MTTQ.xlsx`. `PUB01_289, 290` chạy lại theo kỳ vọng mới đều Passed (`202610061850-pub01-289-290/`)
 - **Ảnh hưởng:** tab «Dashboard công khai» trên Google Sheet + `testcase_MTTQ.xlsx`; `not-a-bug.md`; `BUG-LIST.md` L-43..46 (thêm), L-31/L-38 (gỡ)
+
+### D-25 · PUB-01: gỡ 3 case Blocked cuối (2026-10-07)
+- **Chốt:** 2026-10-07 09:59 · QA trả lời danh sách Blocked tab «Dashboard công khai»
+- **Kết luận:**
+  1. **`PUB01_143`: tự tạo hồ sơ** cho đơn vị không có dữ liệu. Cách tạo: import Excel 1 dòng tình trạng «Đã giao sở/ngành», «Đơn vị xử lý chính» = đơn vị cần lọc, «Công khai Dashboard» = Có, tiền tố `QA-AUTOTEST-PUB143-*`; dọn bằng `POST /api/app/petition/{id}/soft-delete` rồi đọc lại danh sách admin và API công khai. Lượt `results/dashboard-cong-khai/202610071006-d20/` → Passed, đã dọn
+  2. **`PUB01_263`: không có «ký hiệu trống» nào** — case hiểu là lọc Tất cả, cột Đơn vị xử lý hiện đúng đơn vị của từng hồ sơ. Đóng `Q-MTTQ-142`. Đã sửa câu chữ TC (Excel + Sheet, `sua-tc-d20.mjs`). Lượt `202610071003-d20/` → Passed (10/10 dòng khớp trang chi tiết)
+  3. **`PUB01_285`: danh sách phải hiện tổng số hồ sơ** → bug `BUG-LIST.md` L-62, ADO #8227 (iteration `Portal\Sprint 34-2026 form 17-8 to 21-8`, QA chọn). Kỳ vọng TC sửa thành «hiện tổng số hồ sơ đúng theo bộ lọc đang áp»
+- **Ảnh hưởng:** tab «Dashboard công khai» + `testcase_MTTQ.xlsx` (PUB01_263, 285); `BUG-LIST.md` L-62; `pending/` (xoá Q-MTTQ-142); README §3
+
+### D-26 · Kết quả giải quyết: đơn vị đang giữ ở bước giải quyết được nhập và ghi đè kết quả (`Q-MTTQ-163`)
+- **Chốt:** 2026-10-07 · QA (sau khi xem quan sát UI, chọn «đóng theo A, Sở sau ghi đè kết quả Sở trước là đúng thiết kế»)
+- **Kết luận:**
+  1. «Kết quả» trong INT02_211/227/243 là **kết quả giải quyết** (`petitionResultContent`, ghi qua `POST /api/app/petition/{id}/upsert-petition-result`), không phải ô kết quả của «Cập nhật tiến độ». Hồ sơ chỉ có **một** kết quả
+  2. Chỉ đơn vị **đang giữ hồ sơ ở bước giải quyết** (UBND xã B4, Sở/ngành B5) thấy nút «Nhập kết quả»; khi đã có kết quả nút đổi thành «Sửa kết quả giải quyết». Đơn vị ở bước khác, đơn vị không giữ, đơn vị đã trả hồ sơ đi: không có nút. Admin có nút ở mọi bước
+  3. **Đúng thiết kế:** đơn vị giải quyết sau (vd UBND tỉnh giao lại cho Sở khác) ghi đè kết quả của đơn vị trước; nội dung cũ bị thay, không lưu lịch sử trên khối kết quả
+  4. «Trả kết quả» ở UBND tỉnh/MTTQ/HĐND là nút chuyển bước, không phải nhập kết quả
+- **Đo UAT 2026-10-07** (`results/phanquyen/202610071103-quan-sat-ket-qua/`, ảnh `tinh-17-SO_CT-dang-giu-lan-2__khoi-ket-qua.png`): Sở Công Thương nhận hồ sơ đã có kết quả của Sở Nông nghiệp, thấy «Sửa kết quả giải quyết», ghi đè HTTP 200. Kèm lượt 06/10 `2026-10-06-chay-chua-do/ket-qua-1034Z.json` (admin ghi trước, UBND xã B4 / Sở B5 ghi đè HTTP 200)
+- **Ảnh hưởng:** `INT02_227, 243` đổi kỳ vọng Deny → Allow (Excel + Sheet, `testcases/int-02/sua-tc-d21.mjs`), chấm Passed. `INT02_211` (UBND tỉnh B4, Deny) giữ nguyên — vẫn đúng vì B4 tỉnh không phải bước giải quyết. `pending/` và file BA bỏ Q-MTTQ-163; README §3
+
+### D-27 · Đăng nhập: nút con mắt, tài khoản email/SĐT, định dạng SĐT, CSRF, DN_75 là bug (2026-10-07)
+- **Chốt:** 2026-10-07 11:17 · QA trả lời danh sách Failed/Blocked tab «Đăng nhập»
+- **Kết luận:**
+  1. **`DN_21, 23, 25` là Testcase Issue** — form có nút con mắt hiện/ẩn mật khẩu. Đã sửa TC: DN_21 kiểm con mắt bấm hiện/che; DN_23, DN_25 theo thứ tự hiển thị tên → mật khẩu → con mắt → «Ghi nhớ đăng nhập» → «Quên mật khẩu?» → Đăng nhập. Hai control Ghi nhớ và Quên mật khẩu được đưa vào theo màn thật (QA chỉ nêu con mắt)
+  2. **`DN_75` là bug** → `BUG-LIST.md` L-64, ADO #8231 (iteration `Portal\Sprint 34-2026 form 17-8 to 21-8`, cùng sprint QA chọn ở `D-25`)
+  3. **Q11: tài khoản test `trang`** cho case đăng nhập bằng email/SĐT. Email, SĐT đọc từ API người dùng, ghi trong `automation/qa/account.md`. `lockoutEnabled = true` — không gửi mật khẩu sai vào tài khoản này
+  4. **Q14: định danh sai định dạng phải báo «không đúng định dạng»**, không dùng câu chung «Tên đăng nhập hoặc mật khẩu không đúng!». Đúng định dạng mà chưa có tài khoản thì báo câu chung như DN_02. QA chưa chốt câu chữ chính xác — chấm theo nghĩa
+  5. **Q13: SĐT hợp lệ chỉ gồm đúng 10 chữ số, bắt đầu bằng 0; không chấp nhận +84**
+  6. **Q16: form đăng nhập không bắt buộc token chống CSRF** → DN_83 chỉ chấm không lỗi 500, không lộ kỹ thuật
+  7. **Q5 không cần cho DN_95** — DN_95 kiểm thêm trường ẩn có nâng quyền không; so với lần đăng nhập thường của cùng tài khoản là đủ, không cần danh sách menu chuẩn. Đã sửa bước và kỳ vọng DN_95. Q5 còn mở cho DN_24 (chỉ ghi nhận)
+- **Lượt chạy:** `results/dang-nhap/2026-10-07-d21/` — 33 case: Passed 12 · Failed 18 · Blocked 3 (DN_47, 48, 50 chờ Q12)
+- **Ảnh hưởng:** tab «Đăng nhập» + `testcase_MTTQ.xlsx` + `tc-data/dang-nhap.json` (30 case sửa câu chữ, script `sua-tc-d21.mjs`); runner `chay-dang-nhap-d21.mjs`; `BUG-LIST.md` L-64; `questions_dang-nhap_20261001.md` (đóng Q11, Q13, Q14, Q16)
+- **Lưu ý mã:** quyết định này lúc đầu đánh nhầm `D-21`, sau đó thành `D-22`, rồi đổi sang `D-27` khi gộp với origin 08/10 (xem ghi chú đầu file). Tên file, thư mục kết quả (`*-d21`), ghi chú trên sheet Report («Chạy lại theo D-21» / «D-22») và ADO #8231 giữ nguyên — đọc là `D-27`
+- **Bị thay một phần:** mục 4 (Q14) và mục 5 (Q13) bị `D-20` (07/10 ~13:44, sau quyết định này) thay: màn đăng nhập không kiểm định dạng, sai định dạng chỉ báo câu chung; luật SĐT 10 chữ số chỉ áp ở màn đăng ký
+
+### D-28 · Phân quyền INT-02: BA trả lời file câu hỏi 06/10 (`Q-MTTQ-143…162`, `Q-MTTQ-96`)
+- **Chốt:** 2026-10-07 · BA trả lời `cau-hoi-BA-phan-quyen-20261006.xlsx` (cột «BA chốt», 21/22 câu; Q-MTTQ-163 đã đóng ở D-26) + QA chốt cách hiểu các câu còn mơ hồ (07/10 ~11:40)
+- **Kết luận BA:**
+  1. `Q-143`, `Q-154`: ADMIN_HDND chỉ quản trị tài khoản khối HĐND, ADMIN_UBND chỉ khối UBND; **không** tạo/gán được ADMIN_SUPER (UAT 03/10 gán được → nếu đo lại vẫn gán được là lỗi)
+  2. `Q-144`: Danh mục chỉ ADMIN_SUPER. `Q-145`: Tin tức/CMS cho cả 3 vai quản trị (chức năng dev tự thêm); vai nghiệp vụ và Viewer không vào
+  3. `Q-146`: VIEWER_TINH xem toàn tỉnh. `Q-153`: Viewer xem được Báo cáo, không tự lập
+  4. `Q-147`: ADMIN_HDND/ADMIN_UBND xem và xử lý hồ sơ «liên quan đến các role thuộc khối» mình
+  5. `Q-148`: file đính kèm **vào hồ sơ**: chỉ người gửi, người tạo, ADMIN_SUPER, ADMIN_HDND, ADMIN_UBND, vai Ban dân chủ. File đính kèm **câu trả lời**: đơn vị trả lời + ADMIN_SUPER
+  6. `Q-149`: tự lập báo cáo: MTTQ_TINH, MTTQ_XA_PHUONG, HDND_TINH, HDND_XA_PHUONG, UBND_TINH, UBND_XA_PHUONG, SO_NGANH_UBND_TINH, ADMIN_SUPER, ADMIN_HDND, ADMIN_UBND
+  7. `Q-150`: đơn vị đang giữ bật/tắt công khai hồ sơ + ADMIN_SUPER; công khai kết quả trả lời do đơn vị xử lý chính + ADMIN_SUPER
+  8. `Q-151`: 3 vai quản trị được tạo hồ sơ. `Q-96`: Ban dân chủ được tạo hồ sơ thủ công
+  9. `Q-152`: người tạo hồ sơ + ADMIN_SUPER được xóa
+  10. `Q-155`: nhiều vai = hợp quyền. `Q-156`: gỡ vai / khóa tài khoản có hiệu lực ngay
+  11. `Q-157`: trả lại / mở lại theo cấu hình quy trình. `Q-158`: vai chính thức theo HS-04
+  12. `Q-159`: phối hợp nhập kết quả của mình vào phần riêng qua «Cập nhật tiến độ» (nội dung + file)
+  13. `Q-160`: hủy tiếp nhận «chỉ ở bước 2 – sau MTTQ tiếp nhận», hủy xong trạng thái «Hủy tiếp nhận», vẫn cho tiếp nhận lại. `Q-161`: Sở không chuyển quy trình
+  14. `Q-162`: ai nhấn giải quyết ngay thì người đó nhập kết quả; đã chuyển UBND xã thì UBND xã nhập; tới UBND tỉnh thì Sở được giao xử lý chính nhập
+- **QA chốt cách hiểu (07/10):** «bước 2» của Q-160 = **B1 Ban dân chủ** (hiện trạng UAT đúng: nút Hủy chỉ ở B1) · «Trả kết quả» ở luồng tỉnh = **giải quyết ngay** (Q-162) · «liên quan khối» = hồ sơ **đang ở hoặc đã từng qua** đơn vị khối đó (Q-147) · «người tạo» = **đúng tài khoản** đã tạo (Q-152) · ADMIN_HDND/UBND **không** vào màn Vai trò (Q-143) · INT02_309 Passed nếu đủ 12 vai HS-04, 2 vai Ban hợp lệ, vai admin/QA ghi chú (Q-158) · luật cũ bị lật thì **quét case đã Passed, liệt kê cho QA duyệt** rồi mới sửa
+- **Dò UI trước khi viết kỳ vọng:** `results/phanquyen/202610071209-do-giai-quyet-ngay/` — bấm «Trả kết quả» (MTTQ tỉnh B2) / «Xử lý ngay» (MTTQ xã B2) thì hồ sơ sang bước con (B7M / B2P) vẫn do đơn vị đó giữ, có nút «Nhập kết quả», ghi kết quả HTTP 200. Đã xóa mềm 2 hồ sơ QA-AUTOTEST và đọc lại
+- **Luật sửa:** `docs/phanquyen/nghiep-vu.md` R-03, R-07, R-07b (hết hiệu lực), R-10, R-11, R-13, R-02c; thêm R-02d, R-02e, R-17…R-22; bảng §2.2, §2.3
+- **Ảnh hưởng:** 73 case sheet «phân quyền» đổi kỳ vọng (Excel + Sheet, `testcases/int-02/sua-tc-d23.mjs`); `INT02_310` giữ Blocked (kỳ vọng trong file TC vẫn «TBD — cấp Ban đứng trên tỉnh»; BA trả lời Q-96 chỉ chọn «A. CÓ» = Ban được tạo hồ sơ, **chưa** nói phạm vi dữ liệu của Ban — câu «Ban quyền trùng MTTQ cùng cấp» trong file câu hỏi là QA đo UAT 06/10, không phải BA chốt; tài khoản Ban tỉnh đã đăng nhập được 07/10). `pending/` xoá Q-MTTQ-143…162 và Q-MTTQ-96; README §3
+- **Đề xuất chờ QA duyệt (chưa sinh):** case «hủy tiếp nhận → trạng thái Hủy tiếp nhận → tiếp nhận lại» (Q-160); case «Ban dân chủ tạo hồ sơ thủ công» (Q-96); case «đơn vị trả lời đính kèm file câu trả lời» (Q-148)
+- **Đợt 2 (QA duyệt 07/10 ~13:00):** 9 case đã Passed nhưng kỳ vọng theo luật cũ — `INT02_148, 164, 180, 196, 212, 228, 244` (Sheet ghi Allow hủy tiếp nhận ngoài B1, trái R-19; Excel đã ghi Deny), `INT02_049` (câu R-07 cũ), `INT02_117` (Viewer tỉnh theo R-10 mới). Sửa bằng `testcases/int-02/sua-tc-d23-dot2.mjs`, chạy lại `results/phanquyen/202610071258-d23/` — cả 9 Passed
+- **Cổng bug (QA 07/10):** xác nhận bug `INT02_275` (L-65), `086/087` (L-66), `045` (L-67), `100/102` (L-68) — ghi `defects/BUG-LIST.md`, **chưa log ADO** theo QA. `286/288` và `290/292` chưa phải bug: hỏi lại BA (`Q-MTTQ-166`, `Q-MTTQ-167`)
+- **INT02_310 (QA 07/10):** chỉ kiểm «Ban dân chủ tạo được hồ sơ thủ công» (Q-96); phạm vi dữ liệu của Ban mở `Q-MTTQ-165`. Lượt `202610071314-d23`: form tạo của Ban tỉnh báo «Không có đơn vị nào có địa bàn trong phạm vi» → QA chốt `Blocked` (DATA), QA kiểm cấu hình địa bàn đơn vị Ban
+### D-29 · INT-07 hủy tiếp nhận: đóng phần chính `Q-MTTQ-108`, `Q-MTTQ-113` bằng câu BA trả lời `Q-MTTQ-160`
+- **Chốt:** 2026-10-07 · BA trả lời `Q-MTTQ-160` trong `cau-hoi-BA-phan-quyen-20261006.xlsx`, nguyên văn: «Chỉ để ở bước 2 - Sau MTTQ tiếp nhận. Hủy xong thì ở trạng thái Hủy tiếp nhận. Nhưng vẫn cho phép tiếp nhận lại» · QA duyệt dùng câu này đóng Q-108/Q-113 (07/10 ~13:00)
+- **Kết luận:**
+  1. `Q-108`: «hủy mềm» = **đổi trạng thái** sang «Hủy tiếp nhận» (`CANCELLED`), không chuyển vào «Xem hồ sơ đã xóa» — khớp quan sát UAT 02/10 (`results/huy-ho-so/202610020943/`)
+  2. `Q-113`: hồ sơ đã hủy **được tiếp nhận lại**
+- **Chưa trả lời — tách sang `Q-MTTQ-164`:** hồ sơ đã hủy hiện ở chế độ xem nào, đơn vị giữ / giai đoạn sau hủy, Tổng quan có đếm không; ai tiếp nhận lại, bằng nút nào, về bước nào; đơn vị phối hợp còn quyền gì
+- **Cần đo lại:** UAT 02/10 sau hủy chỉ còn nút «Danh sách» và «Lịch sử xử lý chi tiết», không thấy đường tiếp nhận lại — nếu đo lại vẫn vậy là lệch câu BA (đưa `analyze-failure`, không tự log bug)
+- **Ảnh hưởng:** `pending/` xoá Q-108, Q-113, thêm Q-164; README §3 dòng «Hủy hồ sơ nhập sai (INT-07)»
+
+### D-30 · INT-02 bổ sung: 5 case lane bảo mật upload đổi sang Skipped (2026-10-08)
+- **Chốt:** 2026-10-08 18:37 · QA (trả lời trực tiếp sau lượt `202610081718-bo-sung`: «những case bảo mật cho skipped đi»)
+- **Kết luận:** `INT02_356` (EICAR), `357` (zip lồng nhiều lớp), `358` (tên file `../`, `<script>`, byte rỗng), `359` (SVG/HTML có script, polyglot), `374` («Số văn bản» chứa script) ghi **Skipped**, không chạy trên UAT. Cấm lane `security` ở README §6 giữ nguyên cho INT-02 — không mở ngoại lệ như `D-13`, `D-14`, `D-16`
+- **Ảnh hưởng:** sheet «phân quyền» 5 dòng trên; `results/phanquyen/202610081718-bo-sung/BATCH-REPORT.md` mục Blocked

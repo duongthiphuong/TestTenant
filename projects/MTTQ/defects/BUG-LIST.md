@@ -1,6 +1,6 @@
 # BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **06/10/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **07/10/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -375,3 +375,162 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Case:** chưa có TC — các case phân trang `PUB01_278–286` chỉ kiểm nút và số đếm. TC đề xuất: «Phân trang — đi hết các trang, mỗi hồ sơ xuất hiện đúng một lần, số mã khác nhau = tổng» (chờ QA duyệt thêm vào bộ TC).
 
 **Evidence:** `results/dashboard-cong-khai/202610061836-regression-l31-l38/evidence/phan-trang-trang-2.png`, `phan-trang-trang-3.png` (cột 2 đã che) · số đo cách dựng dữ liệu gốc trong `…/202610061836-regression-l31-l38/BATCH-REPORT.md` mục «Cách đo» và lượt INVALIDATED `202610061828-regression-l31-l38/`
+
+---
+
+## L-62 · Trang chủ công khai: danh sách hồ sơ không hiện tổng số hồ sơ
+
+**ADO:** #8227 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8227
+
+**Nguồn:** run-tc PUB-01 lượt `results/dashboard-cong-khai/2026-10-06-chay-lai-full/` (Blocked chờ Q-TOTAL) · chụp lại bằng chứng lượt `202610071003-d20/` · QA xác nhận «có cần, log bug» 2026-10-07 09:59 (`D-25`)
+
+**Màn hình:** Trang chủ công khai `/` → **Danh sách hồ sơ kiến nghị** → vùng tiêu đề và thanh phân trang
+
+**Các bước thực hiện:**
+1. Mở `https://ubmattran-caobang.ddns.net/` (không đăng nhập), kéo xuống danh sách, không chọn bộ lọc.
+2. Tìm dòng tổng số hồ sơ ở tiêu đề danh sách và ở thanh phân trang.
+
+**Thực tế:** Vùng danh sách chỉ có tiêu đề «Danh sách hồ sơ kiến nghị», nút sắp xếp «Ngày tiếp nhận» và nút trang `1 2 3 4 5`. Không có tổng số hồ sơ ở đâu, trong khi API `GET /api/public/dashboard/petitions?SkipCount=0&MaxResultCount=10&Sorting=ReceivedAt%20DESC` trả `totalCount=655` (đo 07/10).
+
+**Mong muốn:** Danh sách hiện tổng số hồ sơ đúng theo bộ lọc đang áp (khớp `totalCount`).
+
+**Case:** `PUB01_285` · **Chạy lại:** `node projects/MTTQ/testcases/dashboard-cong-khai/run-pub01-d20.mjs --tc=PUB01_285` (chỉ đọc)
+
+**Evidence:** `results/dashboard-cong-khai/202610071003-d20/evidence/PUB01_285/PUB01_285__phan-trang-khong-tong.png` · số đo trong `…/202610071003-d20/BATCH-REPORT.md`
+
+---
+
+## L-63 · Đăng ký: bỏ trống số điện thoại lại báo «Số điện thoại chỉ được nhập số»
+
+**ADO:** #8213 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8213
+
+**Nguồn:** run-tc màn đăng ký lượt `results/dang-ky/20261003/` · QA tự log ADO 2026-10-06, ghi vào sổ 2026-10-07
+
+**Màn hình:** `/admin/Account/Register` → ô Số điện thoại
+
+**Các bước thực hiện:**
+1. Mở trang đăng ký (không đăng nhập).
+2. Điền tên đăng nhập, mật khẩu, chọn đối tượng Nông dân; để trống Số điện thoại.
+3. Bấm **Đăng ký**.
+
+**Thực tế:** Không tạo tài khoản, nhưng thông báo dưới ô là «Số điện thoại chỉ được nhập số.», tức báo lỗi định dạng trong khi ô đang trống.
+
+**Mong muốn:** Hiển thị «Vui lòng nhập số điện thoại».
+
+**Case:** `DK_17` · **Chạy lại:** `node projects/MTTQ/testcases/dang-ky/chay-dang-ky.mjs` (cả bộ, có tạo và dọn `QA-AUTOTEST-DK`)
+
+**Evidence:** thông báo đọc được ghi trong `results/dang-ky/20261003/BATCH-REPORT.md` dòng DK_17; ảnh `evidence/DK_17.png` của lượt này không có trong repo. Ảnh đính kèm xem trên #8213.
+
+---
+
+## L-64 · Đăng nhập: đang còn phiên mà mở lại trang đăng nhập vẫn hiện form, không chuyển vào trang quản trị
+
+**ADO:** #8231 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8231
+
+**Nguồn:** run-tc Đăng nhập lượt `results/dang-nhap/2026-10-07-d21/` · QA xác nhận «log bug» 2026-10-07 11:17 (`D-27`)
+
+**Màn hình:** `/admin/Account/Login` khi đã đăng nhập
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị bằng `admin` (mk `xem account.md`), vào được trang quản trị.
+2. Dán `https://ubmattran-caobang.ddns.net/admin/Account/Login` vào thanh địa chỉ, Enter.
+
+**Thực tế:** Vẫn ở `/admin/Account/Login`, form đăng nhập hiện đủ ô tên, mật khẩu, nút Đăng nhập. Phiên vẫn còn: mở `/admin/Home` ngay sau đó vẫn vào được trang quản trị.
+
+**Mong muốn:** Đang còn phiên thì mở trang đăng nhập phải vào thẳng `/admin/Home`, không hiện lại form đăng nhập, không lỗi 500.
+
+**Case:** `DN_75` · **Chạy lại:** `node --use-system-ca projects/MTTQ/testcases/dang-nhap/chay-dang-nhap-d21.mjs` (chỉ đọc, không tạo dữ liệu)
+
+**Evidence:** `results/dang-nhap/2026-10-07-d21/evidence/DN_75.png` (ô tên, mật khẩu đã che)
+
+---
+
+## L-65 · ADMIN_HDND tạo được tài khoản mang vai ADMIN_SUPER
+
+**ADO:** chưa log — QA chốt 07/10 chỉ giữ trong BUG-LIST
+
+**Nguồn:** run-tc phân quyền lượt `results/phanquyen/202610071258-d23/` · QA xác nhận bug 2026-10-07 (`D-28`)
+
+**Màn hình:** Quản trị → Người dùng → Thêm mới
+
+**Các bước thực hiện:**
+1. Đăng nhập `QA-AT-admin-hdnd` (vai ADMIN_HDND, mk `xem account.md`).
+2. Vào Người dùng, bấm Thêm mới, điền tài khoản thử, chọn vai **ADMIN_SUPER**, Lưu.
+3. Đăng nhập `admin`, mở tài khoản vừa tạo, xem vai trò.
+
+**Thực tế:** Lưu thành công (HTTP 200). Tài khoản mới tồn tại với vai `ADMIN_SUPER` — quản trị khối HĐND tạo ra được tài khoản quản trị cao nhất.
+
+**Mong muốn:** ADMIN_HDND chỉ tạo được tài khoản mang vai thuộc khối HĐND; chọn ADMIN_SUPER phải bị từ chối, không tạo tài khoản. Căn cứ: BA trả lời Q-MTTQ-154 «B. ko được tạo. ADMIN_HDND chỉ tạo được các tkhoan liên quan đến role HDND, tưởng tự ADMIN_UBND cũng chỉ tạo được các role liên quan đến UBND».
+
+**Case:** `INT02_275` · **Chạy lại:** `node projects/MTTQ/testcases/int-02/chay-d23-20261007.mjs` (tạo và dọn `QA-AUTOTEST`)
+
+**Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_275` — đối chứng cùng lượt: ADMIN_HDND gán `HDND_XA_PHUONG` thành công. Tài khoản thử đã xóa và đọc lại.
+
+---
+
+## L-66 · ADMIN_HDND, ADMIN_UBND bị chặn vào Quản lý tin bài (CMS)
+
+**ADO:** chưa log — QA chốt 07/10 chỉ giữ trong BUG-LIST
+
+**Nguồn:** run-tc phân quyền lượt `results/phanquyen/202610071258-d23/` · QA xác nhận bug 2026-10-07 (`D-28`)
+
+**Màn hình:** `/admin/Cms/BlogPosts`
+
+**Các bước thực hiện:**
+1. Đăng nhập `QA-AT-admin-hdnd` (mk `xem account.md`).
+2. Mở `/admin/Cms/BlogPosts`.
+3. Lặp lại với `QA-AT-admin-ubnd`.
+
+**Thực tế:** Cả hai tài khoản bị chuyển sang `/admin/Account/AccessDenied` (trang Từ chối truy cập).
+
+**Mong muốn:** ADMIN_HDND và ADMIN_UBND vào được quản lý tin bài. Căn cứ: BA trả lời Q-MTTQ-145 «CẢ 3 ADMIN SUPER, ADMIN HNDN,ADMIN UBND» và «Chức năng này mình tự thêm nên cứ để cả 3 admin vào được».
+
+**Case:** `INT02_086`, `INT02_087` · **Chạy lại:** như L-65
+
+**Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_086`, `INT02_087` (URL đích AccessDenied, phiên đúng tài khoản)
+
+---
+
+## L-67 · UBND xã/phường không tự lập được báo cáo
+
+**ADO:** chưa log — QA chốt 07/10 chỉ giữ trong BUG-LIST
+
+**Nguồn:** run-tc phân quyền lượt `results/phanquyen/202610071258-d23/` · QA xác nhận bug 2026-10-07 (`D-28`)
+
+**Màn hình:** Báo cáo → tab «Tự lập» · `/admin/Reports/Create`
+
+**Các bước thực hiện:**
+1. Đăng nhập `QA-AT-ubnd-xa-a` (vai UBND_XA_PHUONG, mk `xem account.md`).
+2. Vào màn Báo cáo, tìm tab «Tự lập».
+3. Mở trực tiếp `/admin/Reports/Create`.
+
+**Thực tế:** Không có tab «Tự lập»; mở URL tạo báo cáo bị chuyển sang trang Từ chối truy cập.
+
+**Mong muốn:** UBND_XA_PHUONG tự lập được báo cáo. Căn cứ: BA trả lời Q-MTTQ-149 — danh sách vai được tự lập báo cáo có `UBND_XA_PHUONG`.
+
+**Case:** `INT02_045` · **Chạy lại:** như L-65
+
+**Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_045`
+
+---
+
+## L-68 · ADMIN_HDND, ADMIN_UBND xem được hồ sơ chưa từng qua khối mình
+
+**ADO:** chưa log — QA chốt 07/10 chỉ giữ trong BUG-LIST
+
+**Nguồn:** run-tc phân quyền lượt `results/phanquyen/202610071258-d23/` · QA xác nhận bug 2026-10-07 (`D-28`)
+
+**Màn hình:** Danh sách hồ sơ · chi tiết hồ sơ (quản trị)
+
+**Các bước thực hiện:**
+1. Tạo hồ sơ cấp tỉnh bằng `QA-AT-mttq-tinh` (mk `xem account.md`); hồ sơ đang ở Ban dân chủ, chưa chuyển tới HĐND/UBND.
+2. Đăng nhập `QA-AT-admin-hdnd`, tìm hồ sơ theo mã ở danh sách và mở chi tiết.
+3. Lặp lại với `QA-AT-admin-ubnd`.
+
+**Thực tế:** Cả hai tài khoản tìm thấy hồ sơ trong danh sách và mở được chi tiết (chỉ xem, không có nút thao tác).
+
+**Mong muốn:** Admin khối chỉ thấy hồ sơ liên quan tới khối mình. Căn cứ: BA trả lời Q-MTTQ-147 «ADMIN HDND thì xem và xử lý các hồ sơ liên quan đến các role thuộc khối HĐND, còn admin UBND thì xem và xử lý các hồ sơ liên quan đến các role thuộc khối UBND»; QA chốt «liên quan» = hồ sơ đang ở hoặc đã từng qua khối (`D-28`).
+
+**Case:** `INT02_100`, `INT02_102` · **Chạy lại:** như L-65
+
+**Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_100`, `INT02_102` — đối chứng cùng lượt: hồ sơ đã qua khối thì admin khối có nút thao tác
