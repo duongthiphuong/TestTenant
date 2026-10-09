@@ -1,0 +1,330 @@
+[
+ {
+  "code": "Q-HKG-230",
+  "q": "Chữ thông báo của trang đăng nhập: (a) sai thông tin đăng nhập — IMPACT 2026-10-06 thấy tiếng Anh «Invalid username or password!»; (b) bỏ trống ô bắt buộc; (c) tên không tồn tại và sai mật khẩu có bắt buộc dùng cùng một thông báo (không lộ tài khoản có tồn tại); (d) tên toàn khoảng trắng coi như trống hay như tên sai. PA1: Việt hóa, một thông báo chung «Tên đăng nhập hoặc mật khẩu không đúng». PA2: giữ thông báo mặc định của thư viện (ABP / OpenIddict).",
+  "owner": "BA / Dev",
+  "dien": "Kết quả mong đợi HKG_DN_13, 14, 15, 16, 25, 54",
+  "tam": "Q-NEW-DN-1",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-231",
+  "q": "Quên mật khẩu trên web: có chức năng không; ô nhập nhận email hay tên đăng nhập; gửi mã OTP hay liên kết đặt lại; chữ báo bắt buộc / sai định dạng; khi email không tồn tại hệ báo gì (PA1: câu chung «nếu email tồn tại sẽ nhận được thư» — không lộ tài khoản; PA2: báo «email không tồn tại»). Đề nghị cấp một tài khoản test riêng được phép đổi mật khẩu kèm hộp thư test đọc được.",
+  "owner": "Dev / QA",
+  "dien": "HKG_DN_47–51; tiên quyết HKG_DN_51",
+  "tam": "Q-NEW-DN-2",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-232",
+  "q": "Sau khi đăng nhập từ một URL được bảo vệ (vd `/admin/scheduler`), hệ quay về đúng trang đã yêu cầu (returnUrl) hay luôn về Trang chủ? Tham số chuyển hướng trỏ miền ngoài hoặc `javascript:` xử lý thế nào (PA1: bỏ qua, về Trang chủ; PA2: báo lỗi tham số)? Mở trang đăng nhập khi đã đăng nhập thì sao?",
+  "owner": "BA / Dev",
+  "dien": "Kết quả mong đợi HKG_DN_05, 06, 60",
+  "tam": "Q-NEW-DN-3",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-233",
+  "q": "Hành vi phiên đăng nhập: (a) có ô «Ghi nhớ» không, tick thì phiên giữ bao lâu sau khi đóng trình duyệt; (b) cùng tài khoản đăng nhập ở nơi thứ hai thì phiên cũ còn hay bị đăng xuất (PA1: cho nhiều phiên; PA2: chỉ một phiên); (c) đăng xuất có hộp xác nhận không; (d) đăng xuất ở một tab thì tab khác bị đẩy ra ngay hay chỉ khi gọi API.",
+  "owner": "BA / Dev",
+  "dien": "Kết quả mong đợi HKG_DN_12, 39, 40, 43",
+  "tam": "Q-NEW-DN-4",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-234",
+  "q": "Web có cho tự đăng ký tài khoản không? Figma mobile có «Chưa có tài khoản? Đăng ký ngay» (REVIEW-mobile-vs-desktop §4.1). PA1: web không có, tài khoản do quản trị tạo; PA2: web có đăng ký — cần spec form đăng ký riêng.",
+  "owner": "PO",
+  "dien": "Kết quả mong đợi HKG_DN_11; phạm vi sheet Đăng nhập",
+  "tam": "Q-NEW-DN-5",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-235",
+  "q": "Quy tắc ô tên đăng nhập và mật khẩu: độ dài tối đa của ô tên; có cắt khoảng trắng đầu / cuối không; tên có phân biệt HOA / thường không; có đăng nhập bằng email được không (ô mang tên `UserNameOrEmailAddress`); ô mật khẩu có cho dán không; `autocomplete` có cho trình duyệt gợi ý lưu mật khẩu không.",
+  "owner": "Dev / BA",
+  "dien": "Kết quả mong đợi HKG_DN_17, 18, 19, 20, 26",
+  "tam": "Q-NEW-DN-6",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-236",
+  "q": "Token sau đăng xuất: bị thu hồi ngay phía server (request cũ trả 401) hay vẫn dùng được tới khi hết hạn; đăng xuất có xóa token khỏi Local / Session Storage không; thời hạn sống của access token (liên quan Q-HKG-39).",
+  "owner": "Dev",
+  "dien": "Kết quả mong đợi HKG_DN_45, 46",
+  "tam": "Q-NEW-DN-7",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-237",
+  "q": "[Đã thu hẹp theo khảo sát 2026-10-09: (a) đã thấy lời chào, ô thống kê «Lịch cá nhân» (Hôm nay / Tuần này / Đang diễn ra), «Phiên họp hôm nay», «Phiên họp sắp tới», «Lối tắt»; (b) thẻ có giờ bắt đầu, giờ kết thúc, badge, tiêu đề, phòng; (e) chữ rỗng «Không có phiên họp hôm nay» / «Không có phiên họp sắp tới».] Nội dung trang chủ `/admin` còn hỏi: (a') định nghĩa các ô thống kê — ô «Đang diễn ra 2» trong khi hai thẻ phiên hôm nay đều badge «Công bố» (cùng định nghĩa hay khác, tính theo giờ hay theo trạng thái); (c) phạm vi phiên theo vai trò — thanh_vien chỉ thấy phiên mình được mời hay thấy cả phiên không liên quan, admin_A thấy phiên mình chỉ tạo (không là thành phần) không (Observed Q-HKG-94: chu_tri / quan_ly thấy cả 12 phiên ở lưới); (d) phiên đã hủy: thẻ mất hay còn kèm «Đã hủy»; (e) chữ rỗng của ô thống kê / khối khi số khác 0 mà không có thẻ (chưa gặp); (f) link «Xem tất cả» và thẻ «Lối tắt» dẫn đi đâu (nhãn đã thấy, URL đích chưa). PA1: Trang chủ chỉ liệt kê phiên người đó là thành phần, phiên hủy ẩn, có chữ rỗng riêng. PA2: Trang chủ liệt kê theo phạm vi lưới Phiên họp (Q-HKG-94).",
+  "owner": "BA / PO",
+  "dien": "Kết quả mong đợi HKG_TCH_01, 03, 04, 05, 06, 07, 08, 29",
+  "tam": "Q-NEW-TCH-1",
+  "sheet": "tch"
+ },
+ {
+  "code": "Q-HKG-238",
+  "q": "Chuông thông báo: (a) [đã trả lời: có chuông «Thông báo» + huy hiệu số nguyên ở header mọi alias, KS 2026-10-09; chu_tri 63, thanh_vien 63, ho_tro 50, admin_A «99+»] huy hiệu đếm chưa đọc hay tổng; (b) mỗi sự kiện nào sinh thông báo (Công bố, sửa phiên, Hủy, nhắc giờ họp) và đếm theo thông báo chưa đọc hay tổng; (c) chữ thông báo mời (mẫu câu); (d) cơ chế đã đọc: bấm vào thông báo hay mở danh sách; có «Đánh dấu tất cả đã đọc» không; (e) thứ tự danh sách (mới nhất ở đầu?); (f) huy hiệu khi không còn chưa đọc: ẩn hay hiện 0, chữ danh sách rỗng; (g) cập nhật tức thời (SignalR) hay phải F5; (h) hủy phiên có gửi thông báo hủy không, thông báo mời cũ còn hay bị gỡ. PA1: có chuông, đếm chưa đọc, bấm là đã đọc, mới nhất ở đầu, cập nhật tức thời. PA2 (chỉ app mobile, web không có chuông) không còn — chuông đã thấy.",
+  "owner": "BA / Dev",
+  "dien": "Kết quả mong đợi HKG_TCH_17, 18, 20, 21, 23, 24, 25, 26",
+  "tam": "Q-NEW-TCH-2",
+  "sheet": "tch"
+ },
+ {
+  "code": "Q-HKG-239",
+  "q": "Mục menu «Tải ứng dụng»: bấm vào thì làm gì — tải thẳng tệp cài đặt (APK / IPA), mở trang chọn hệ điều hành, hiện mã QR hay chuyển sang cửa hàng ứng dụng; đường dẫn đích; tên và dung lượng tệp; vai trò nào thấy (khảo sát wave 6: mục có ở menu mọi vai trò).",
+  "owner": "BA / Dev",
+  "dien": "Kết quả mong đợi HKG_TCH_28",
+  "tam": "Q-NEW-TCH-3",
+  "sheet": "tch"
+ },
+ {
+  "code": "Q-HKG-240",
+  "q": "Menu người dùng ở góc phải header (khảo sát chưa thấy): có những mục nào (Thông tin tài khoản, Đổi mật khẩu, Ngôn ngữ, Đăng xuất), màn «Thông tin tài khoản» hiện trường nào và có sửa được không, vì sao `/Account/Manage` trả 500 (IMPACT §3, SM_81) — lỗi hay route bỏ. PA1: có màn thông tin tài khoản nội bộ trong `/admin`, `/Account/Manage` bỏ. PA2: giữ `/Account/Manage` và phải sửa lỗi 500.",
+  "owner": "BA / Dev",
+  "dien": "Kết quả mong đợi HKG_TCH_15, 16",
+  "tam": "Q-NEW-TCH-4",
+  "sheet": "tch"
+ },
+ {
+  "code": "Q-HKG-241",
+  "q": "Lịch họp cá nhân (`/admin/scheduler`) hiện những phiên nào cho một người? (a) Phiên ở trạng thái Bản nháp / Chờ duyệt / Từ chối duyệt có người trong thành phần có hiện trên lịch người đó không (CHNND_148 chỉ nói lời mời gửi khi Công bố)? (b) Phiên Công bố rồi bị «Hủy phiên họp» (chưa xóa): còn trên lịch không; còn thì hiện trạng thái «Đã hủy» hay giữ màu cũ? (c) Người chỉ là người tạo phiên (admin) mà không có trong thành phần: có hiện trên lịch của họ không? (d) Một người được mời vừa cá nhân vừa qua đơn vị (mọi tài khoản đều thuộc Phòng CNTT — D-22): lịch hiện 1 hay 2 sự kiện? Phương án 1: chỉ phiên Công bố / Đang diễn ra / Hoàn thành mà người đó có tên (cá nhân hoặc qua đơn vị), mỗi phiên đúng 1 sự kiện; phiên Đã hủy hiện với nhãn «Đã hủy». Phương án 2: như 1 nhưng phiên Đã hủy ẩn khỏi lịch.",
+  "owner": "BA / PO",
+  "dien": "sheet Lịch họp (HKG_LH_), lá HKG_LH_08–11; bảng quyết định «Phiên nào hiện trên lịch» ở blueprint wave 7",
+  "tam": "Q-NEW-LH-1",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-242",
+  "q": "Định dạng hiển thị của lịch (spec UC lịch họp không ghi): (a) Nhãn thanh công cụ và tên thứ / tháng phải là tiếng Việt (Hôm nay · Ngày · Tuần · Tháng · Năm · Lịch trình …) hay chấp nhận tiếng Anh như UI mới (Today · Day · Week · Month · Year · Agenda — khảo sát 2026-10-08)? (b) Chế độ mặc định khi mở lịch, ngày đầu tuần (Thứ Hai hay Chủ nhật), định dạng ngày và giờ (24h hay 12h), chữ khi khoảng không có phiên? (c) Chế độ Year đánh dấu ngày có phiên thế nào và bấm ngày thì chuyển chế độ nào? (d) Khi chuyển Month → Day thì mở ngày nào? (e) Múi giờ: lịch hiển thị theo giờ máy chủ cố định (UTC+7) hay theo múi giờ của máy người dùng? Phương án 1: tiếng Việt toàn bộ, tuần bắt đầu Thứ Hai, 24h, múi giờ cố định UTC+7. Phương án 2: giữ nhãn tiếng Anh của thư viện lịch, còn lại như 1.",
+  "owner": "BA / Dev",
+  "dien": "sheet Lịch họp, lá HKG_LH_04, 17, 19, 20, 23, 29; README §Giao diện lịch",
+  "tam": "Q-NEW-LH-2",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-243",
+  "q": "Màu sự kiện trên lịch theo trạng thái tham dự (CHÚ THÍCH có 4 mục: Tham gia · Chưa phản hồi · Vắng mặt · Được ủy quyền): (a) Người nhận ủy quyền (cá nhân) CHƯA bấm «Đồng ý ủy quyền»: phiên có hiện trên lịch của họ không, màu nào? (b) Người ủy quyền sau khi người nhận Đồng ý: phiên còn trên lịch không, màu «Vắng mặt», «Được ủy quyền» hay giữ nguyên? (c) Ủy quyền từ đơn vị cho một cá nhân: lịch cá nhân của người đó dùng màu nào? (d) Lịch đơn vị sau khi đơn vị xác nhận tham gia: có CHÚ THÍCH và màu theo trạng thái của đơn vị không (liên quan Q-HKG-111, Q-HKG-122)? Phương án 1: (a) hiện màu «Được ủy quyền» ngay khi được chọn; (b) phiên còn, màu «Vắng mặt»; (c) «Được ủy quyền». Phương án 2: (a) chỉ hiện sau khi Đồng ý; (b) phiên mất khỏi lịch người ủy quyền.",
+  "owner": "BA",
+  "dien": "sheet Lịch họp, lá HKG_LH_39–41, 56; README bảng màu lịch",
+  "tam": "Q-NEW-LH-3",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-244",
+  "q": "Phạm vi Lịch họp đơn vị (`/admin/scheduler-organization`): (a) Phiên chỉ mời cá nhân (không thêm đơn vị) mà cá nhân đó thuộc đơn vị của người QL lịch có hiện trên lịch đơn vị không (sheet «Quản lý lịch đơn vị» dòng 9 chỉ ghi “Xem danh sách lịch họp của đơn vị”)? (b) admin_A (không là QL lịch của đơn vị nào) có menu «Lịch họp đơn vị» không; mở URL thì thấy gì? (c) Người QL nhiều đơn vị: màn lịch có ô chọn / chuyển đơn vị không, hay gộp mọi đơn vị (UC ghi chú “Chuyển đổi giữa các đơn vị?”)? Phương án 1: lịch đơn vị chỉ gồm phiên có MỜI ĐƠN VỊ đó; admin_A không có menu; người QL nhiều đơn vị có ô chọn đơn vị. Phương án 2: lịch đơn vị gồm cả phiên có cá nhân thuộc đơn vị; admin_A xem được mọi đơn vị.",
+  "owner": "BA / PO",
+  "dien": "sheet Lịch họp, lá HKG_LH_54, 55, 58, 71; README §Lịch họp đơn vị",
+  "tam": "Q-NEW-LH-4",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-245",
+  "q": "Màn «QL lịch đơn vị» (`/admin/organization-unit-calendar-managers`, admin_A): (a) Một đơn vị có được nhiều người QL lịch cùng lúc không; một người QL nhiều đơn vị được không? (b) Thêm cùng một người lần 2: chặn trùng hay nhân đôi dòng; chữ báo lỗi? (c) Bấm Lưu khi chưa chọn người: chặn (chữ lỗi) hay lưu dòng rỗng? (d) Có chức năng sửa dòng (đổi người) hay chỉ thêm / gỡ? (e) Form có ô chữ tự do nào không, giới hạn độ dài? (f) Chữ hộp xác nhận gỡ, toast thêm / gỡ thành công? Phương án 1: nhiều người / nhiều đơn vị đều được; chặn trùng bằng thông báo «đã tồn tại»; bắt buộc chọn người; chỉ thêm / gỡ, không sửa. Phương án 2: mỗi đơn vị đúng 1 người QL (thêm người mới thay người cũ).",
+  "owner": "BA / Dev",
+  "dien": "sheet Lịch họp, lá HKG_LH_65, 68–71, 73–75; README §QL lịch đơn vị",
+  "tam": "Q-NEW-LH-5",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-246",
+  "q": "Lịch họp cá nhân chỉ để xem hay có thao tác sửa trực tiếp? UC lịch cá nhân chỉ có «Xem». Thư viện lịch cho phép (a) double-click ô trống để mở hộp tạo sự kiện, (b) kéo thả sự kiện sang giờ khác, (c) kéo giãn mép dưới sự kiện, (d) phím Delete xoá sự kiện. Các thao tác này phải bị tắt hẳn (lịch chỉ đọc) hay được phép nhưng chỉ người có quyền sửa phiên mới lưu được? Phương án 1: lịch chỉ đọc — mọi thao tác trên bị tắt, không gọi API ghi. Phương án 2: cho thao tác với Chủ trì / Thư ký, và sửa giờ phiên Công bố vẫn phải qua duyệt lại (CHNND_165).",
+  "owner": "BA / Dev",
+  "dien": "sheet Lịch họp, lá HKG_LH_48–51; README §Lịch họp cá nhân",
+  "tam": "Q-NEW-LH-6",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-247",
+  "q": "Ma trận quyền «Thao tác cho màn hình tham gia» không có dòng Nhắn tin / Hỗ trợ. Vai trò nào thấy icon và dùng được panel Nhắn tin (thu_ky, thanh_vien, ho_tro, khách mời)? Vai trò nào thấy icon và dùng được panel Hỗ trợ? Riêng Hỗ trợ: thanh_vien có thấy yêu cầu của người khác không, và ai được đổi trạng thái / thêm ghi chú (chỉ ho_tro, hay cả chu_tri, thu_ky)? PA1: mọi người trong phòng dùng Nhắn tin; Hỗ trợ — mọi người gửi và chỉ thấy yêu cầu của mình, chỉ ho_tro xử lý. PA2: chỉ chu_tri, thu_ky, ho_tro dùng Hỗ trợ.",
+  "owner": "BA / PO",
+  "dien": "HKG_NTH_04, HKG_NTH_05, HKG_NTH_06, HKG_NTH_53, HKG_NTH_58 — cột «Vai trò × Nhắn tin / Hỗ trợ» trong blueprint wave 7 §Ma trận control",
+  "tam": "Q-NEW-NTH-1",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-248",
+  "q": "Phạm vi hội thoại Nhắn tin: (a) hội thoại chung theo từng phiên, hay một hội thoại cho cả hệ thống; (b) nhắn riêng giữa hai người — ai thấy được ngoài hai người đó (quản trị viên hệ thống?); (c) xóa hội thoại chỉ ẩn ở người xóa hay xóa hẳn với mọi người; (d) khi phiên kết thúc: còn xem và còn gửi tin không; (e) tin nhắn có mất theo phiên khi xóa phiên không (để biết dọn dữ liệu test). PA1: hội thoại gắn với phiên, riêng tư tuyệt đối, xóa là ẩn ở người xóa, phiên kết thúc thì chỉ xem. PA2: hội thoại toàn hệ thống, không gắn phiên.",
+  "owner": "BA / Dev",
+  "dien": "HKG_NTH_20, HKG_NTH_24, HKG_NTH_25, HKG_NTH_30, HKG_NTH_42, HKG_NTH_56 — blueprint wave 7 §Business rule BR-04, BR-05",
+  "tam": "Q-NEW-NTH-2",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-249",
+  "q": "Quy tắc nhập Nhắn tin / Hỗ trợ (spec chỉ có tên UC, không có ngưỡng): (a) tin nhắn / yêu cầu rỗng hoặc chỉ khoảng trắng: chặn hay cho gửi; (b) độ dài tối đa tin nhắn và nội dung yêu cầu (số ký tự); (c) Enter gửi hay xuống dòng, Shift+Enter làm gì; (d) cắt khoảng trắng đầu / cuối không; (e) tệp đính kèm: định dạng và dung lượng cho phép; (f) có giới hạn tần suất gửi (chống spam) không, nếu có là bao nhiêu tin trong bao lâu. PA1: chặn rỗng / trắng, giữ nguyên xuống dòng, cắt khoảng trắng đầu cuối, tối đa 2.000 ký tự, Enter gửi, Shift+Enter xuống dòng. PA2: số khác do BA chốt.",
+  "owner": "BA",
+  "dien": "HKG_NTH_08, 09, 10, 13, 14, 16, 17, 19, 36, 46, 47 — blueprint wave 7 §Business rule BR-06",
+  "tam": "Q-NEW-NTH-3",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-250",
+  "q": "Vòng đời yêu cầu hỗ trợ: (a) tên và tập trạng thái (vd Mới → Đang xử lý → Đã xử lý) và trạng thái ban đầu; (b) có cho đổi ngược trạng thái, hoặc sửa / thêm ghi chú sau khi đã xử lý xong; (c) ghi chú hỗ trợ — người gửi yêu cầu (chu_tri) có xem được không; (d) ai được xóa yêu cầu và ở trạng thái nào được xóa. PA1: Mới → Đang xử lý → Đã xử lý, không đổi ngược, ghi chú người gửi xem được, người gửi chỉ xóa yêu cầu còn «Mới». PA2: ghi chú nội bộ chỉ ho_tro xem.",
+  "owner": "BA / PO",
+  "dien": "HKG_NTH_44, 49, 50, 51, 52 — blueprint wave 7 §Bảng quyết định trạng thái yêu cầu",
+  "tam": "Q-NEW-NTH-4",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-251",
+  "q": "Thu hồi / sửa tin và thông báo: (a) ai được thu hồi và sửa tin (chỉ người gửi, hay cả chu_tri / quản trị hội thoại), có thời hạn sau khi gửi không; (b) sau thu hồi hiển thị biến mất hay «Tin nhắn đã thu hồi»; (c) sau sửa có nhãn «đã chỉnh sửa» không; (d) khi panel Nhắn tin đóng mà có tin mới: dấu báo nào (badge số, chấm, toast, âm thanh); (e) tắt thông báo hội thoại tắt những dấu báo nào. PA1: chỉ người gửi thu hồi / sửa, không thời hạn, thu hồi hiện «Tin nhắn đã thu hồi», sửa hiện «đã chỉnh sửa», dấu báo là badge số trên icon. PA2: chu_tri thu hồi được tin của người khác.",
+  "owner": "BA / PO",
+  "dien": "HKG_NTH_27, 28, 31, 32, 35 — blueprint wave 7 §Business rule BR-07, BR-08",
+  "tam": "Q-NEW-NTH-5",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-252",
+  "q": "Vai trò «Người quản trị cuộc họp» (Quản trị — Thao tác quản trị phiên họp: «Xem tất cả», «Sửa tất cả (UpdateSuper)», «Quản trị tài liệu: Xem / Sửa tất cả tài liệu»): trong file «Thao tác cho từng thành phần tham gia.xlsx», sheet màn quản trị, các dòng 15–28 KHÔNG có dấu x ở cột nào (cột «Người quản trị cuộc họp» rỗng) dù mô tả nói vai trò này làm được tất cả. (a) Cột bị bỏ trống do sót — vai trò có đủ mọi quyền ở các dòng 15–28; (b) vai trò này không có trong hệ iMeeting web (admin_A thay thế). Đề nghị chỉ rõ tài khoản/nhóm quyền nào là «Người quản trị cuộc họp» trên môi trường test để dựng tài khoản (Q-HKG-01).",
+  "owner": "BA",
+  "dien": "HKG_PQ_22 · README §2 dòng «Người quản trị cuộc họp»",
+  "tam": "Q-NEW-PQ-1",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-253",
+  "q": "Quyền thật của vai trò «Hỗ trợ» (ho_tro) trong phòng họp: các sheet ma trận mâu thuẫn nhau. (1) Sheet màn chờ: Hỗ trợ có Đồng ý, Báo vắng, Ủy quyền cá nhân, Tham gia phiên họp. (2) Sheet màn tham gia: Hỗ trợ chỉ có Xem màn chờ, Xem chi tiết cuộc họp, Điểm danh cá nhân, Ủy quyền cuộc họp; KHÔNG có Xác nhận tham gia, đăng ký phát biểu, biểu quyết, ghi chú cá nhân, xem tài liệu, xem kết luận. (3) README §2 nói «xem mọi thứ + thực hiện hỗ trợ; không thêm/sửa tài liệu». (4) Giao diện hiện tại (IMPACT 2026-10-06 §5.1): ho_tro có ô «Nhập nội dung phát biểu…», panel Thành phần, Ghi chú. Câu hỏi: Hỗ trợ trong phòng được làm gì? PA1: theo sheet màn tham gia (chặt) — giao diện đang hiện thừa nút; PA2: theo README/giao diện (rộng) — sheet màn tham gia thiếu cột. Lưu ý khảo sát UI 2026-10-09: `ho_tro` không vào được phòng khi phiên «Công bố» (chỉ thấy màn chờ, thanh công cụ đáy chỉ có «logout»), nên ý «giao diện đang hiện thừa nút» ở trên chưa kiểm chứng được; xem thêm Q-NEW-PQ-9.",
+  "owner": "BA",
+  "dien": "Kết quả mong đợi HKG_PQ_18, 19, 20, 21, 38",
+  "tam": "Q-NEW-PQ-2",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-254",
+  "q": "Hiệu lực khi đổi quyền giữa chừng: khi quản trị gỡ một người khỏi thành phần phiên, đổi Chủ trì / Thư ký sang người khác, đổi vai trò hoặc vô hiệu hóa tài khoản trong lúc người đó đang đăng nhập và đang mở màn hình. (a) Hiệu lực ngay ở request kế tiếp (server kiểm quyền mỗi request, không tin token / cache cũ); (b) chỉ có hiệu lực sau khi đăng nhập lại hoặc token hết hạn (cần nêu thời hạn token). Cũng cần: thêm người vào phiên Công bố, người đó đang đăng nhập thì F5 có thấy phiên ngay không. Hiện web không có màn quản lý người dùng / nhóm quyền (Q-HKG-45) — nếu có đường khác để đổi vai trò (API, công cụ quản trị) đề nghị cho biết.",
+  "owner": "BA / Dev",
+  "dien": "HKG_PQ_26, 27, 28, 29, 58, 59",
+  "tam": "Q-NEW-PQ-3",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-255",
+  "q": "Một người mang nhiều vai trò trong cùng phiên (ví dụ Người tham gia + Người chuẩn bị tài liệu + Người duyệt tài liệu của một chủ đề; hoặc Chủ trì + Người tham gia): quyền cuối cùng là hợp của các quyền (union), quyền cao nhất, hay có ưu tiên theo thứ tự nào. Đồng thời, khi hai vai trò xung đột (ví dụ vừa tải tài liệu vừa là người duyệt chính tài liệu đó) có được tự duyệt tài liệu của mình không. Chưa có quy tắc gộp thì các case chỉ ghi nhận hành vi thực tế.",
+  "owner": "BA",
+  "dien": "Kết quả mong đợi HKG_PQ_61",
+  "tam": "Q-NEW-PQ-4",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-256",
+  "q": "Mã HTTP khi truy cập tài nguyên không được phép qua API: (a) 403 cho cả «có tồn tại nhưng không có quyền» và 401 cho chưa đăng nhập; (b) 404 cho tài nguyên người gọi không có quyền thấy (ẩn sự tồn tại, chống dò id); (c) thân phản hồi lỗi không chứa tên bảng / đường dẫn máy chủ / số bản ghi. Hiện chưa có quy ước nên các case chỉ chấm sàn «4xx, không 2xx, không 5xx» và ghi nhận mã thực tế.",
+  "owner": "Dev / BA",
+  "dien": "Kết quả mong đợi HKG_PQ_31, 47, 48",
+  "tam": "Q-NEW-PQ-5",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-257",
+  "q": "Danh bạ người dùng ở ô chọn thành phần phiên, ô chọn người ủy quyền, ô chọn điều hành phiếu: vai trò nào được tra cứu toàn bộ người dùng hệ thống; mỗi dòng được trả những trường nào (tên, đơn vị, email, số điện thoại); có giới hạn theo đơn vị của người gọi không. PA1: mọi người dùng đăng nhập đều tra được tên + đơn vị, không trả email; PA2: chỉ người có quyền tạo phiên / điều hành mới tra cứu được.",
+  "owner": "BA / PO",
+  "dien": "Kết quả mong đợi HKG_PQ_33",
+  "tam": "Q-NEW-PQ-6",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-258",
+  "q": "Tài khoản bị vô hiệu hóa hoặc hết hạn đăng nhập: hệ báo thông báo gì, có phân biệt với «sai thông tin đăng nhập» không (PA1: cùng một thông báo chung — không lộ trạng thái tài khoản; PA2: thông báo riêng)? Đề nghị cấp một tài khoản test ở trạng thái vô hiệu hóa kèm thông báo mong đợi.",
+  "owner": "BA / Dev",
+  "dien": "Bổ sung case đăng nhập tài khoản vô hiệu hóa / hết hạn (Jordan W7 DN #24) — hiện chưa có case vì thiếu dữ liệu nghiệp vụ (K-02)",
+  "tam": "Q-NEW-DN-9",
+  "sheet": "dn"
+ },
+ {
+  "code": "Q-HKG-259",
+  "q": "Menu trái của `quan_ly` đã quan sát (KS 2026-10-09): Phiên họp, Loại phiên họp, Phòng họp, Lịch họp cá nhân, Lịch họp đơn vị, Phiếu lấy ý kiến, Phiếu của tôi, Thư viện tài liệu, Tải ứng dụng; không có Khách mời, Mẫu phiếu, QL lịch đơn vị (route QL lịch đơn vị bị chặn). Còn hỏi: bộ mục này có đúng thiết kế không, riêng việc `quan_ly` có «Lịch họp đơn vị» nhưng không có «QL lịch đơn vị» (D-26 gán quản lý lịch đơn vị cho quan_ly?). PA1: đúng thiết kế như đã thấy. PA2: quan_ly phải có thêm «QL lịch đơn vị» theo D-26.",
+  "owner": "BA / PO",
+  "dien": "Kết quả mong đợi HKG_TCH_12 (README §4 menu theo vai trò)",
+  "tam": "Q-NEW-TCH-5",
+  "sheet": "tch"
+ },
+ {
+  "code": "Q-HKG-260",
+  "q": "Một người có hai phiên «Công bố» chồng giờ nhau: hệ thống chặn, cảnh báo hay cho phép? Khi Công bố có cảnh báo trùng lịch cho người dự không? PA1: cho phép, không cảnh báo. PA2: cảnh báo khi Công bố.",
+  "owner": "BA",
+  "dien": "Kết quả mong đợi HKG_LH_32, HKG_LH_33 (hiện mặc định coi là cho phép)",
+  "tam": "Q-NEW-LH-7",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-261",
+  "q": "Tham số `meetingId` trên URL `/admin/scheduler?meetingId=…` có bằng `id` phiên trong API `meeting-config` không?",
+  "owner": "Dev",
+  "dien": "Các case mở lịch theo meetingId của sheet Lịch họp",
+  "tam": "Q-NEW-LH-8",
+  "sheet": "lh"
+ },
+ {
+  "code": "Q-HKG-262",
+  "q": "Thời gian thực của Nhắn tin / Hỗ trợ: tin nhắn, yêu cầu hỗ trợ và trạng thái mới có bắt buộc tự hiện ở người khác mà không cần F5 không, và trong bao lâu (độ trễ tối đa BA ghi số)? PA1: tự hiện, độ trễ do BA ghi số; PA2: chỉ cần F5 / mở lại panel. Spec TGPH dòng 121 chỉ có tên UC.",
+  "owner": "BA / Dev",
+  "dien": "HKG_NTH_26, 35, 45, 49, 27 — vế «tự hiện không cần F5»; hiện chỉ ghi nhận, chưa chấm Failed",
+  "tam": "Q-NEW-NTH-6",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-263",
+  "q": "Nhóm trò chuyện: (a) người tạo nhóm có tự là thành viên và quản trị viên mặc định không; (b) số thành viên tối thiểu; (c) có cho tên nhóm trùng không; (d) ai ghim / bỏ ghim tin (mọi thành viên hay chỉ quản trị viên); (e) thành viên tự rời nhóm thì quản trị viên cuối cùng xử lý thế nào.",
+  "owner": "BA / PO",
+  "dien": "HKG_NTH_33, 39, 40, 41, 43 — cột «Nhóm trò chuyện» trong blueprint wave 7",
+  "tam": "Q-NEW-NTH-7",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-264",
+  "q": "Người dùng không có quyền quản trị (thanh_vien, chu_tri…) có được đọc danh sách tra cứu Loại phiên họp và Phòng họp (phục vụ bộ lọc / ô chọn ở các màn mình được phép, ví dụ Tìm kiếm nâng cao ở «Phiên họp») qua API hay không? Riêng danh sách Khách mời (họ tên, số điện thoại, email): vai trò nào được trả, bộ trường nào? Hiện chưa có tài liệu nên các case chỉ ghi nhận mã HTTP và chỉ chấm Failed khi thân chứa dữ liệu nhạy cảm (Khách mời, email, SĐT, CCCD).",
+  "owner": "Dev / BA",
+  "dien": "Kết quả mong đợi HKG_PQ_16, 47, 50, 52",
+  "tam": "Q-NEW-PQ-7",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-265",
+  "q": "Nhãn «Ủy quyền cá nhân» (ma trận «Thao tác cho từng thành phần tham gia») và nút «Ủy quyền thay mặt» (giao diện) có cùng một chức năng không?",
+  "owner": "BA",
+  "dien": "Ma trận phân quyền — các case Ủy quyền của sheet Phân quyền tổng (Jordan W7 PQ #29)",
+  "tam": "Q-NEW-PQ-8",
+  "sheet": "pq"
+ },
+ {
+  "code": "Q-HKG-266",
+  "q": "Huy hiệu chuông đang lớn (KS 2026-10-09: chu_tri 63, thanh_vien 63, ho_tro 50, thu_ky 53; admin_A hiện «99+»). Cho phép dọn thông báo của các tài khoản QA (đánh dấu tất cả đã đọc / xóa) trước mỗi batch để đo «tăng đúng 1 / 2» từ N0 gần 0, hay chấm theo hiệu N1 − N0 trên số hiện có? Tài khoản N0 nhỏ (nguoi_duyet_tl 6, nguoi_uy_quyen 5) có dùng làm người nhận đối chứng được không (cần thêm vào thành phần phiên)? PA1: dọn trước batch. PA2: chỉ đo hiệu N1 − N0, không dọn. Nếu thông báo có trần hiển thị «99+», case đo số chỉ chạy khi N0 ≤ 96.",
+  "owner": "QA / Dev",
+  "dien": "Kết quả mong đợi HKG_TCH_17, 20, 21, 22, 24, 25, 26",
+  "tam": "Q-NEW-TCH-6",
+  "sheet": "tch"
+ },
+ {
+  "code": "Q-HKG-267",
+  "q": "Khảo sát UI 2026-10-09: bấm icon «Trò chuyện» (message) trên thanh công cụ phòng họp chỉ hiện toast «Tính năng đang phát triển», không mở panel (lượt 1); lượt 2 thanh công cụ của chu_tri, thu_ky không còn icon này. Nhắn tin (UC Chat, TGPH dòng 116–140) còn nằm trong phạm vi nghiệm thu đợt này không, hay bị ẩn / bật theo cờ tính năng (cờ ở đâu, mặc định bật hay tắt)? Khi nào có bản có panel Nhắn tin để chạy lại các lá Nhắn tin đang Blocked? PA1: ngoài phạm vi đợt này, giữ Blocked tới khi có bản phát triển xong. PA2: trong phạm vi, icon ẩn / hiện theo cờ; BA nêu cờ và điều kiện hiện.",
+  "owner": "BA / Dev",
+  "dien": "HKG_NTH_01, 03, 04, 05, 06, 07–43, 54, 56, 57, 59, 60, 62, 63 (vế Nhắn tin) — blueprint wave 7 §Business rule BR-01, BR-15",
+  "tam": "Q-NEW-NTH-8",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-268",
+  "q": "Khảo sát UI 2026-10-09: panel Hỗ trợ (tiêu đề «Hỗ trợ», 4 tab «Tất cả / Chưa xử lý / Đang xử lý / Đã hoàn thành», rỗng «Chưa có yêu cầu hỗ trợ») của chu_tri không có nút tạo yêu cầu. Ai tạo yêu cầu hỗ trợ và từ đâu: (a) thanh_vien / khách mời bấm nút ở màn hình khác (vd icon trong phòng, trang chủ, menu)? (b) chỉ tạo qua API / hệ thống khác? (c) chu_tri không được tạo, chỉ xử lý? (d) bốn tab có phải chính là tập trạng thái yêu cầu (Chưa xử lý → Đang xử lý → Đã hoàn thành) không? PA1: mọi người tham gia phiên tạo từ nút trong phòng, chu_tri / ho_tro chỉ xử lý; bốn tab = bốn trạng thái. PA2: yêu cầu do hệ thống khác sinh, không có nút tạo trên web.",
+  "owner": "BA / PO",
+  "dien": "HKG_NTH_06, 44–53, 55, 58, 59, 61, 62 — blueprint wave 7 §Bảng quyết định trạng thái yêu cầu, BR-11, BR-12",
+  "tam": "Q-NEW-NTH-9",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-269",
+  "q": "Khảo sát UI 2026-10-09: ho_tro mở phiên «Công bố» chỉ thấy màn chờ (Thông tin, Nội dung, Tài liệu phiên họp, … «Tham gia phiên họp»), vào phòng thì thanh công cụ đáy chỉ có «logout» — không có panel Hỗ trợ; chu_tri, thu_ky vào được. ho_tro vào phòng và dùng panel Hỗ trợ bằng cách nào: (a) chỉ khi phiên «Đang diễn ra» (cần sửa L-02 trước)? (b) vào từ màn / menu khác? (c) có phải ho_tro cần được thêm vào phiên với vai trò «Người hỗ trợ» (đã dùng khi dựng) hay vai trò khác? PA1: ho_tro chỉ thấy panel khi phiên Đang diễn ra. PA2: ho_tro có màn xử lý yêu cầu riêng ngoài phòng họp.",
+  "owner": "BA / Dev",
+  "dien": "HKG_NTH_06, 45, 49, 50, 51, 58, 59, 61 — blueprint wave 7 §Bảng quyết định vai trò",
+  "tam": "Q-NEW-NTH-10",
+  "sheet": "nth"
+ },
+ {
+  "code": "Q-HKG-270",
+  "q": "Vai trò «Hỗ trợ» (ho_tro) có được vào phòng họp khi phiên đang ở trạng thái «Công bố» không? Khảo sát 2026-10-09 (hai lượt): ho_tro chỉ thấy màn chờ (Thông tin, Nội dung, Tài liệu phiên họp, Phiếu lấy ý kiến, Thành phần tham dự, Tài liệu cá nhân, «Ủy quyền thay mặt», «Báo vắng», «Tham gia phiên họp»), thanh công cụ đáy chỉ có «logout»; chu_tri, thu_ky vào được cùng phiên. (a) Đúng thiết kế — Hỗ trợ không dự họp như người tham gia, quyền của Hỗ trợ trong phòng không áp dụng (các case ho_tro trong phòng bỏ khỏi phạm vi); (b) lỗi / chờ phiên chuyển «Đang diễn ra» (L-02: «Bắt đầu» không đổi trạng thái) hoặc cần gán thêm quyền; nếu (b), nêu điều kiện để ho_tro vào được phòng để chạy các case.",
+  "owner": "BA / Dev",
+  "dien": "HKG_PQ_18, 19, 20, 21 (phần trong phòng đang Blocked)",
+  "tam": "Q-NEW-PQ-9",
+  "sheet": "pq"
+ }
+]

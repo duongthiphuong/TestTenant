@@ -31,6 +31,7 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   họp)**. Chưa làm xong tại thời điểm ghi.
 - **Bối cảnh:** tài liệu test hiện ghi hạn chế *«Chưa tích hợp với Tham gia phiên họp nên chưa khởi
   chạy được phiếu từ nơi sử dụng (Phiên họp)»*. Đây chính là thứ sắp được gỡ.
+- **Cập nhật 2026-10-08:** đã tích hợp — mục 1 không còn áp dụng, xem **D-27**. Mục 3 giữ nguyên.
 
 **Hệ quả cho việc test — ba điều:**
 
@@ -228,3 +229,43 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Hệ quả TC:** tiên quyết đại diện đơn vị (PRE_QLDV, PRE_DV) wave 3 trỏ D-26; Q-HKG-110 thu hẹp còn bộ nút màn chờ đơn vị và
   đăng ký phát biểu thay đơn vị. «Đại diện đơn vị là QL lịch đơn vị» đã có ở MTT_63, README §2.
 - **Chưa làm:** gán thật trên hệ (chạy ở lượt run-tc đầu tiên của wave 3, ghi bằng chứng vào `results/`).
+
+### D-27 · Phiếu trong phiên đã tích hợp — bỏ `BLOCKED` mặc định của D-04 mục 1
+- **Chốt:** 2026-10-08 · QA (Trang) — duyệt blueprint wave 5, §13 câu 2
+- **Bối cảnh:** khảo sát wave 5 (`results/survey-wave5-2026-10-08T08-13-49/`, bundle `app-ByPqDl1K.js`) thấy chạy phiếu
+  trong phiên hoạt động: tab Phiếu ở form phiên, panel Quản trị → «Chạy phiếu» (`PUT /api/survey/run/:id` 200 sau
+  `attend-meeting`), màn chờ có mục «Phiếu lấy ý kiến».
+- **Kết luận:** case chạy phiếu trong phiên **không còn `BLOCKED` mặc định**; chấm Pass/Fail theo ba luật chặn ở D-04 mục 3
+  (xác nhận tham gia hoặc đồng ý ủy quyền mới được khởi chạy / biểu quyết / Xem kết quả).
+- **Còn mở:** cách chặn (ẩn nút hay cảnh báo) — Q-HKG-184; case trong phòng họp Đang diễn ra vẫn phụ thuộc L-02.
+- **Hệ quả TC:** sheet «Phiếu trong phiên» (`HKG_PLP_`) wave 5.
+
+### D-28 · Nhãn trạng thái phiếu trên iMeeting: «Hoạt động» = «Hoàn thành», «Đã công bố» = «Công bố»
+- **Chốt:** 2026-10-08 · QA (Trang) — duyệt blueprint wave 5, §13 câu 3 (đóng Q-HKG-174 ngay khi mở)
+- **Kết luận:** phiếu sau «Hoàn thành» hiện nhãn **Hoạt động** (spec QLPLYK_98 gọi «Hoàn thành»); sau Công bố hiện
+  **Đã công bố** (D-10 ghi «Công bố»). Coi là cùng trạng thái — không Fail vì lệch chữ, evidence ghi đúng chữ thật.
+  Bộ assert D-10 giữ nguyên, thêm «Đã công bố» là biến thể của «Công bố» (cùng tinh thần D-12).
+- **Hệ quả TC:** wave 5 (`HKG_PLQ_`, `HKG_PLB_`, `HKG_PLP_`) chấm theo nhãn của build.
+
+### D-29 · Chính tả thông báo chấm theo QLPLYK_4 / MPLYK_3
+- **Chốt:** 2026-10-08 · QA (Trang) — duyệt blueprint wave 5, §13 câu 6
+- **Kết luận:** spec «Tổng thể giao diện» (QLPLYK_4, MPLYK_3) yêu cầu đúng chính tả → toast sai chính tả chấm **FAIL**
+  (vd «Vui điền đầy đủ…», «Công bố kết của của phiếu biểu quyết thành công» — khảo sát wave 5). Khác với lệch **chữ**
+  thông báo so với spec (vẫn ghi nhận, chờ Q-HKG-173).
+- **Hệ quả TC:** HKG_PLQ_42, HKG_PLB_58.
+
+### D-30 · Wave 6 và wave 7 sinh trọn không chờ cổng 2 / cổng chọn review — QA ủy quyền
+- **Chốt:** 2026-10-08 19:10 (UTC+7) · QA (Trang) — «gen full wave 6 và wave 7 đi cho tôi, k cần tôi confirm tạm ở 2 wave này»
+- **Phạm vi ủy quyền:** cổng 2 (duyệt blueprint) và cổng H-01 (chọn mục Jordan review) của **riêng wave 6, wave 7**.
+  Không gồm cổng 1 (nghiệp vụ — chỗ mơ hồ vẫn `PENDING` / `BLOCKED`, K-01) và cổng 3 (bug — vẫn không log, H-02).
+- **Lựa chọn mặc định Morgan áp thay QA** (giống các lựa chọn QA đã chọn ở wave 4–5; QA đổi được bất kỳ lúc nào, đổi thì
+  sửa gia tăng theo K-06):
+  1. Blueprint tách sheet theo màn của KẾ-HOẠCH; sheet > 180 lá thì tách theo ranh giới UC.
+  2. Nhãn khảo sát được dùng làm chữ kỳ vọng kèm `[Observed KS <ngày>]` (R-75); lệch spec UI cũ → «Spec mismatch».
+  3. Chính tả sai chấm FAIL (D-29). Ngưỡng spec không ghi → ghi nhận số đo (⊘0), không chấm.
+  4. Bảng định dạng rich text (Email, Kết luận — ~100 dòng spec mỗi bảng) gộp theo nhóm công cụ, không 1 dòng spec = 1 case.
+  5. Trường phòng họp trùng sheet «Phòng họp» (`HKG_PH_`, wave 1): sơ đồ chỉ kiểm lối vào + một lượt Lưu; chi tiết trường trỏ `HKG_PH_`.
+  6. Case cần sơ đồ phòng: tự tạo phòng `QA-AUTOTEST <MA> <RUN_ID> Phòng` có ảnh sơ đồ rồi xóa sau case (R-38, D-01) — không sửa phòng dùng chung.
+  7. XSS / API trái quyền gắn lane `[security]` (R-43), chỉ chạy khi gọi tên lane.
+  8. Jordan review: áp **tất cả** phát hiện có nội dung thay thế cụ thể; phát hiện đòi quyết định nghiệp vụ → `pending/`.
+- **Hệ quả:** blueprint wave 6 / 7 ghi «Cổng 2 — QA ủy quyền (D-30)»; Jordan review vẫn chạy và lưu file, kèm cột «Đã áp».

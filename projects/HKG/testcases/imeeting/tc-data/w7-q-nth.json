@@ -1,0 +1,62 @@
+[
+  {
+    "code": "Q-NEW-NTH-1",
+    "q": "Ma trận quyền «Thao tác cho màn hình tham gia» không có dòng Nhắn tin / Hỗ trợ. Vai trò nào thấy icon và dùng được panel Nhắn tin (thu_ky, thanh_vien, ho_tro, khách mời)? Vai trò nào thấy icon và dùng được panel Hỗ trợ? Riêng Hỗ trợ: thanh_vien có thấy yêu cầu của người khác không, và ai được đổi trạng thái / thêm ghi chú (chỉ ho_tro, hay cả chu_tri, thu_ky)? PA1: mọi người trong phòng dùng Nhắn tin; Hỗ trợ — mọi người gửi và chỉ thấy yêu cầu của mình, chỉ ho_tro xử lý. PA2: chỉ chu_tri, thu_ky, ho_tro dùng Hỗ trợ.",
+    "owner": "BA / PO",
+    "dien": "HKG_NTH_04, HKG_NTH_05, HKG_NTH_06, HKG_NTH_53, HKG_NTH_58 — cột «Vai trò × Nhắn tin / Hỗ trợ» trong blueprint wave 7 §Ma trận control"
+  },
+  {
+    "code": "Q-NEW-NTH-2",
+    "q": "Phạm vi hội thoại Nhắn tin: (a) hội thoại chung theo từng phiên, hay một hội thoại cho cả hệ thống; (b) nhắn riêng giữa hai người — ai thấy được ngoài hai người đó (quản trị viên hệ thống?); (c) xóa hội thoại chỉ ẩn ở người xóa hay xóa hẳn với mọi người; (d) khi phiên kết thúc: còn xem và còn gửi tin không; (e) tin nhắn có mất theo phiên khi xóa phiên không (để biết dọn dữ liệu test). PA1: hội thoại gắn với phiên, riêng tư tuyệt đối, xóa là ẩn ở người xóa, phiên kết thúc thì chỉ xem. PA2: hội thoại toàn hệ thống, không gắn phiên.",
+    "owner": "BA / Dev",
+    "dien": "HKG_NTH_20, HKG_NTH_24, HKG_NTH_25, HKG_NTH_30, HKG_NTH_42, HKG_NTH_56 — blueprint wave 7 §Business rule BR-04, BR-05"
+  },
+  {
+    "code": "Q-NEW-NTH-3",
+    "q": "Quy tắc nhập Nhắn tin / Hỗ trợ (spec chỉ có tên UC, không có ngưỡng): (a) tin nhắn / yêu cầu rỗng hoặc chỉ khoảng trắng: chặn hay cho gửi; (b) độ dài tối đa tin nhắn và nội dung yêu cầu (số ký tự); (c) Enter gửi hay xuống dòng, Shift+Enter làm gì; (d) cắt khoảng trắng đầu / cuối không; (e) tệp đính kèm: định dạng và dung lượng cho phép; (f) có giới hạn tần suất gửi (chống spam) không, nếu có là bao nhiêu tin trong bao lâu. PA1: chặn rỗng / trắng, giữ nguyên xuống dòng, cắt khoảng trắng đầu cuối, tối đa 2.000 ký tự, Enter gửi, Shift+Enter xuống dòng. PA2: số khác do BA chốt.",
+    "owner": "BA",
+    "dien": "HKG_NTH_08, 09, 10, 13, 14, 16, 17, 19, 36, 46, 47 — blueprint wave 7 §Business rule BR-06"
+  },
+  {
+    "code": "Q-NEW-NTH-4",
+    "q": "Vòng đời yêu cầu hỗ trợ: (a) tên và tập trạng thái (vd Mới → Đang xử lý → Đã xử lý) và trạng thái ban đầu; (b) có cho đổi ngược trạng thái, hoặc sửa / thêm ghi chú sau khi đã xử lý xong; (c) ghi chú hỗ trợ — người gửi yêu cầu (chu_tri) có xem được không; (d) ai được xóa yêu cầu và ở trạng thái nào được xóa. PA1: Mới → Đang xử lý → Đã xử lý, không đổi ngược, ghi chú người gửi xem được, người gửi chỉ xóa yêu cầu còn «Mới». PA2: ghi chú nội bộ chỉ ho_tro xem.",
+    "owner": "BA / PO",
+    "dien": "HKG_NTH_44, 49, 50, 51, 52 — blueprint wave 7 §Bảng quyết định trạng thái yêu cầu"
+  },
+  {
+    "code": "Q-NEW-NTH-5",
+    "q": "Thu hồi / sửa tin và thông báo: (a) ai được thu hồi và sửa tin (chỉ người gửi, hay cả chu_tri / quản trị hội thoại), có thời hạn sau khi gửi không; (b) sau thu hồi hiển thị biến mất hay «Tin nhắn đã thu hồi»; (c) sau sửa có nhãn «đã chỉnh sửa» không; (d) khi panel Nhắn tin đóng mà có tin mới: dấu báo nào (badge số, chấm, toast, âm thanh); (e) tắt thông báo hội thoại tắt những dấu báo nào. PA1: chỉ người gửi thu hồi / sửa, không thời hạn, thu hồi hiện «Tin nhắn đã thu hồi», sửa hiện «đã chỉnh sửa», dấu báo là badge số trên icon. PA2: chu_tri thu hồi được tin của người khác.",
+    "owner": "BA / PO",
+    "dien": "HKG_NTH_27, 28, 31, 32, 35 — blueprint wave 7 §Business rule BR-07, BR-08"
+  },
+  {
+    "code": "Q-NEW-NTH-6",
+    "q": "Thời gian thực của Nhắn tin / Hỗ trợ: tin nhắn, yêu cầu hỗ trợ và trạng thái mới có bắt buộc tự hiện ở người khác mà không cần F5 không, và trong bao lâu (độ trễ tối đa BA ghi số)? PA1: tự hiện, độ trễ do BA ghi số; PA2: chỉ cần F5 / mở lại panel. Spec TGPH dòng 121 chỉ có tên UC.",
+    "owner": "BA / Dev",
+    "dien": "HKG_NTH_26, 35, 45, 49, 27 — vế «tự hiện không cần F5»; hiện chỉ ghi nhận, chưa chấm Failed"
+  },
+  {
+    "code": "Q-NEW-NTH-7",
+    "q": "Nhóm trò chuyện: (a) người tạo nhóm có tự là thành viên và quản trị viên mặc định không; (b) số thành viên tối thiểu; (c) có cho tên nhóm trùng không; (d) ai ghim / bỏ ghim tin (mọi thành viên hay chỉ quản trị viên); (e) thành viên tự rời nhóm thì quản trị viên cuối cùng xử lý thế nào.",
+    "owner": "BA / PO",
+    "dien": "HKG_NTH_33, 39, 40, 41, 43 — cột «Nhóm trò chuyện» trong blueprint wave 7"
+  },
+  {
+    "code": "Q-NEW-NTH-8",
+    "q": "Khảo sát UI 2026-10-09: bấm icon «Trò chuyện» (message) trên thanh công cụ phòng họp chỉ hiện toast «Tính năng đang phát triển», không mở panel (lượt 1); lượt 2 thanh công cụ của chu_tri, thu_ky không còn icon này. Nhắn tin (UC Chat, TGPH dòng 116–140) còn nằm trong phạm vi nghiệm thu đợt này không, hay bị ẩn / bật theo cờ tính năng (cờ ở đâu, mặc định bật hay tắt)? Khi nào có bản có panel Nhắn tin để chạy lại các lá Nhắn tin đang Blocked? PA1: ngoài phạm vi đợt này, giữ Blocked tới khi có bản phát triển xong. PA2: trong phạm vi, icon ẩn / hiện theo cờ; BA nêu cờ và điều kiện hiện.",
+    "owner": "BA / Dev",
+    "dien": "HKG_NTH_01, 03, 04, 05, 06, 07–43, 54, 56, 57, 59, 60, 62, 63 (vế Nhắn tin) — blueprint wave 7 §Business rule BR-01, BR-15"
+  },
+  {
+    "code": "Q-NEW-NTH-9",
+    "q": "Khảo sát UI 2026-10-09: panel Hỗ trợ (tiêu đề «Hỗ trợ», 4 tab «Tất cả / Chưa xử lý / Đang xử lý / Đã hoàn thành», rỗng «Chưa có yêu cầu hỗ trợ») của chu_tri không có nút tạo yêu cầu. Ai tạo yêu cầu hỗ trợ và từ đâu: (a) thanh_vien / khách mời bấm nút ở màn hình khác (vd icon trong phòng, trang chủ, menu)? (b) chỉ tạo qua API / hệ thống khác? (c) chu_tri không được tạo, chỉ xử lý? (d) bốn tab có phải chính là tập trạng thái yêu cầu (Chưa xử lý → Đang xử lý → Đã hoàn thành) không? PA1: mọi người tham gia phiên tạo từ nút trong phòng, chu_tri / ho_tro chỉ xử lý; bốn tab = bốn trạng thái. PA2: yêu cầu do hệ thống khác sinh, không có nút tạo trên web.",
+    "owner": "BA / PO",
+    "dien": "HKG_NTH_06, 44–53, 55, 58, 59, 61, 62 — blueprint wave 7 §Bảng quyết định trạng thái yêu cầu, BR-11, BR-12"
+  },
+  {
+    "code": "Q-NEW-NTH-10",
+    "q": "Khảo sát UI 2026-10-09: ho_tro mở phiên «Công bố» chỉ thấy màn chờ (Thông tin, Nội dung, Tài liệu phiên họp, … «Tham gia phiên họp»), vào phòng thì thanh công cụ đáy chỉ có «logout» — không có panel Hỗ trợ; chu_tri, thu_ky vào được. ho_tro vào phòng và dùng panel Hỗ trợ bằng cách nào: (a) chỉ khi phiên «Đang diễn ra» (cần sửa L-02 trước)? (b) vào từ màn / menu khác? (c) có phải ho_tro cần được thêm vào phiên với vai trò «Người hỗ trợ» (đã dùng khi dựng) hay vai trò khác? PA1: ho_tro chỉ thấy panel khi phiên Đang diễn ra. PA2: ho_tro có màn xử lý yêu cầu riêng ngoài phòng họp.",
+    "owner": "BA / Dev",
+    "dien": "HKG_NTH_06, 45, 49, 50, 51, 58, 59, 61 — blueprint wave 7 §Bảng quyết định vai trò"
+  }
+]

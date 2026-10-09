@@ -1,0 +1,50 @@
+[
+  {
+    "code": "Q-NEW-DN-1",
+    "q": "Chữ thông báo của trang đăng nhập: (a) sai thông tin đăng nhập — IMPACT 2026-10-06 thấy tiếng Anh «Invalid username or password!»; (b) bỏ trống ô bắt buộc; (c) tên không tồn tại và sai mật khẩu có bắt buộc dùng cùng một thông báo (không lộ tài khoản có tồn tại); (d) tên toàn khoảng trắng coi như trống hay như tên sai. PA1: Việt hóa, một thông báo chung «Tên đăng nhập hoặc mật khẩu không đúng». PA2: giữ thông báo mặc định của thư viện (ABP / OpenIddict).",
+    "owner": "BA / Dev",
+    "dien": "Kết quả mong đợi HKG_DN_13, 14, 15, 16, 25, 54"
+  },
+  {
+    "code": "Q-NEW-DN-2",
+    "q": "Quên mật khẩu trên web: có chức năng không; ô nhập nhận email hay tên đăng nhập; gửi mã OTP hay liên kết đặt lại; chữ báo bắt buộc / sai định dạng; khi email không tồn tại hệ báo gì (PA1: câu chung «nếu email tồn tại sẽ nhận được thư» — không lộ tài khoản; PA2: báo «email không tồn tại»). Đề nghị cấp một tài khoản test riêng được phép đổi mật khẩu kèm hộp thư test đọc được.",
+    "owner": "Dev / QA",
+    "dien": "HKG_DN_47–51; tiên quyết HKG_DN_51"
+  },
+  {
+    "code": "Q-NEW-DN-3",
+    "q": "Sau khi đăng nhập từ một URL được bảo vệ (vd `/admin/scheduler`), hệ quay về đúng trang đã yêu cầu (returnUrl) hay luôn về Trang chủ? Tham số chuyển hướng trỏ miền ngoài hoặc `javascript:` xử lý thế nào (PA1: bỏ qua, về Trang chủ; PA2: báo lỗi tham số)? Mở trang đăng nhập khi đã đăng nhập thì sao?",
+    "owner": "BA / Dev",
+    "dien": "Kết quả mong đợi HKG_DN_05, 06, 60"
+  },
+  {
+    "code": "Q-NEW-DN-4",
+    "q": "Hành vi phiên đăng nhập: (a) có ô «Ghi nhớ» không, tick thì phiên giữ bao lâu sau khi đóng trình duyệt; (b) cùng tài khoản đăng nhập ở nơi thứ hai thì phiên cũ còn hay bị đăng xuất (PA1: cho nhiều phiên; PA2: chỉ một phiên); (c) đăng xuất có hộp xác nhận không; (d) đăng xuất ở một tab thì tab khác bị đẩy ra ngay hay chỉ khi gọi API.",
+    "owner": "BA / Dev",
+    "dien": "Kết quả mong đợi HKG_DN_12, 39, 40, 43"
+  },
+  {
+    "code": "Q-NEW-DN-5",
+    "q": "Web có cho tự đăng ký tài khoản không? Figma mobile có «Chưa có tài khoản? Đăng ký ngay» (REVIEW-mobile-vs-desktop §4.1). PA1: web không có, tài khoản do quản trị tạo; PA2: web có đăng ký — cần spec form đăng ký riêng.",
+    "owner": "PO",
+    "dien": "Kết quả mong đợi HKG_DN_11; phạm vi sheet Đăng nhập"
+  },
+  {
+    "code": "Q-NEW-DN-6",
+    "q": "Quy tắc ô tên đăng nhập và mật khẩu: độ dài tối đa của ô tên; có cắt khoảng trắng đầu / cuối không; tên có phân biệt HOA / thường không; có đăng nhập bằng email được không (ô mang tên `UserNameOrEmailAddress`); ô mật khẩu có cho dán không; `autocomplete` có cho trình duyệt gợi ý lưu mật khẩu không.",
+    "owner": "Dev / BA",
+    "dien": "Kết quả mong đợi HKG_DN_17, 18, 19, 20, 26"
+  },
+  {
+    "code": "Q-NEW-DN-7",
+    "q": "Token sau đăng xuất: bị thu hồi ngay phía server (request cũ trả 401) hay vẫn dùng được tới khi hết hạn; đăng xuất có xóa token khỏi Local / Session Storage không; thời hạn sống của access token (liên quan Q-HKG-39).",
+    "owner": "Dev",
+    "dien": "Kết quả mong đợi HKG_DN_45, 46"
+  },
+  {
+    "code": "Q-NEW-DN-9",
+    "q": "Tài khoản bị vô hiệu hóa hoặc hết hạn đăng nhập: hệ báo thông báo gì, có phân biệt với «sai thông tin đăng nhập» không (PA1: cùng một thông báo chung — không lộ trạng thái tài khoản; PA2: thông báo riêng)? Đề nghị cấp một tài khoản test ở trạng thái vô hiệu hóa kèm thông báo mong đợi.",
+    "owner": "BA / Dev",
+    "dien": "Bổ sung case đăng nhập tài khoản vô hiệu hóa / hết hạn (Jordan W7 DN #24) — hiện chưa có case vì thiếu dữ liệu nghiệp vụ (K-02)"
+  }
+]

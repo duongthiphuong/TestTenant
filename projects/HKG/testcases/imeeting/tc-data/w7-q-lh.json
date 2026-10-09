@@ -1,0 +1,50 @@
+[
+  {
+    "code": "Q-NEW-LH-1",
+    "q": "Lịch họp cá nhân (`/admin/scheduler`) hiện những phiên nào cho một người? (a) Phiên ở trạng thái Bản nháp / Chờ duyệt / Từ chối duyệt có người trong thành phần có hiện trên lịch người đó không (CHNND_148 chỉ nói lời mời gửi khi Công bố)? (b) Phiên Công bố rồi bị «Hủy phiên họp» (chưa xóa): còn trên lịch không; còn thì hiện trạng thái «Đã hủy» hay giữ màu cũ? (c) Người chỉ là người tạo phiên (admin) mà không có trong thành phần: có hiện trên lịch của họ không? (d) Một người được mời vừa cá nhân vừa qua đơn vị (mọi tài khoản đều thuộc Phòng CNTT — D-22): lịch hiện 1 hay 2 sự kiện? Phương án 1: chỉ phiên Công bố / Đang diễn ra / Hoàn thành mà người đó có tên (cá nhân hoặc qua đơn vị), mỗi phiên đúng 1 sự kiện; phiên Đã hủy hiện với nhãn «Đã hủy». Phương án 2: như 1 nhưng phiên Đã hủy ẩn khỏi lịch.",
+    "owner": "BA / PO",
+    "dien": "sheet Lịch họp (HKG_LH_), lá HKG_LH_08–11; bảng quyết định «Phiên nào hiện trên lịch» ở blueprint wave 7"
+  },
+  {
+    "code": "Q-NEW-LH-2",
+    "q": "Định dạng hiển thị của lịch (spec UC lịch họp không ghi): (a) Nhãn thanh công cụ và tên thứ / tháng phải là tiếng Việt (Hôm nay · Ngày · Tuần · Tháng · Năm · Lịch trình …) hay chấp nhận tiếng Anh như UI mới (Today · Day · Week · Month · Year · Agenda — khảo sát 2026-10-08)? (b) Chế độ mặc định khi mở lịch, ngày đầu tuần (Thứ Hai hay Chủ nhật), định dạng ngày và giờ (24h hay 12h), chữ khi khoảng không có phiên? (c) Chế độ Year đánh dấu ngày có phiên thế nào và bấm ngày thì chuyển chế độ nào? (d) Khi chuyển Month → Day thì mở ngày nào? (e) Múi giờ: lịch hiển thị theo giờ máy chủ cố định (UTC+7) hay theo múi giờ của máy người dùng? Phương án 1: tiếng Việt toàn bộ, tuần bắt đầu Thứ Hai, 24h, múi giờ cố định UTC+7. Phương án 2: giữ nhãn tiếng Anh của thư viện lịch, còn lại như 1.",
+    "owner": "BA / Dev",
+    "dien": "sheet Lịch họp, lá HKG_LH_04, 17, 19, 20, 23, 29; README §Giao diện lịch"
+  },
+  {
+    "code": "Q-NEW-LH-3",
+    "q": "Màu sự kiện trên lịch theo trạng thái tham dự (CHÚ THÍCH có 4 mục: Tham gia · Chưa phản hồi · Vắng mặt · Được ủy quyền): (a) Người nhận ủy quyền (cá nhân) CHƯA bấm «Đồng ý ủy quyền»: phiên có hiện trên lịch của họ không, màu nào? (b) Người ủy quyền sau khi người nhận Đồng ý: phiên còn trên lịch không, màu «Vắng mặt», «Được ủy quyền» hay giữ nguyên? (c) Ủy quyền từ đơn vị cho một cá nhân: lịch cá nhân của người đó dùng màu nào? (d) Lịch đơn vị sau khi đơn vị xác nhận tham gia: có CHÚ THÍCH và màu theo trạng thái của đơn vị không (liên quan Q-HKG-111, Q-HKG-122)? Phương án 1: (a) hiện màu «Được ủy quyền» ngay khi được chọn; (b) phiên còn, màu «Vắng mặt»; (c) «Được ủy quyền». Phương án 2: (a) chỉ hiện sau khi Đồng ý; (b) phiên mất khỏi lịch người ủy quyền.",
+    "owner": "BA",
+    "dien": "sheet Lịch họp, lá HKG_LH_39–41, 56; README bảng màu lịch"
+  },
+  {
+    "code": "Q-NEW-LH-4",
+    "q": "Phạm vi Lịch họp đơn vị (`/admin/scheduler-organization`): (a) Phiên chỉ mời cá nhân (không thêm đơn vị) mà cá nhân đó thuộc đơn vị của người QL lịch có hiện trên lịch đơn vị không (sheet «Quản lý lịch đơn vị» dòng 9 chỉ ghi “Xem danh sách lịch họp của đơn vị”)? (b) admin_A (không là QL lịch của đơn vị nào) có menu «Lịch họp đơn vị» không; mở URL thì thấy gì? (c) Người QL nhiều đơn vị: màn lịch có ô chọn / chuyển đơn vị không, hay gộp mọi đơn vị (UC ghi chú “Chuyển đổi giữa các đơn vị?”)? Phương án 1: lịch đơn vị chỉ gồm phiên có MỜI ĐƠN VỊ đó; admin_A không có menu; người QL nhiều đơn vị có ô chọn đơn vị. Phương án 2: lịch đơn vị gồm cả phiên có cá nhân thuộc đơn vị; admin_A xem được mọi đơn vị.",
+    "owner": "BA / PO",
+    "dien": "sheet Lịch họp, lá HKG_LH_54, 55, 58, 71; README §Lịch họp đơn vị"
+  },
+  {
+    "code": "Q-NEW-LH-5",
+    "q": "Màn «QL lịch đơn vị» (`/admin/organization-unit-calendar-managers`, admin_A): (a) Một đơn vị có được nhiều người QL lịch cùng lúc không; một người QL nhiều đơn vị được không? (b) Thêm cùng một người lần 2: chặn trùng hay nhân đôi dòng; chữ báo lỗi? (c) Bấm Lưu khi chưa chọn người: chặn (chữ lỗi) hay lưu dòng rỗng? (d) Có chức năng sửa dòng (đổi người) hay chỉ thêm / gỡ? (e) Form có ô chữ tự do nào không, giới hạn độ dài? (f) Chữ hộp xác nhận gỡ, toast thêm / gỡ thành công? Phương án 1: nhiều người / nhiều đơn vị đều được; chặn trùng bằng thông báo «đã tồn tại»; bắt buộc chọn người; chỉ thêm / gỡ, không sửa. Phương án 2: mỗi đơn vị đúng 1 người QL (thêm người mới thay người cũ).",
+    "owner": "BA / Dev",
+    "dien": "sheet Lịch họp, lá HKG_LH_65, 68–71, 73–75; README §QL lịch đơn vị"
+  },
+  {
+    "code": "Q-NEW-LH-6",
+    "q": "Lịch họp cá nhân chỉ để xem hay có thao tác sửa trực tiếp? UC lịch cá nhân chỉ có «Xem». Thư viện lịch cho phép (a) double-click ô trống để mở hộp tạo sự kiện, (b) kéo thả sự kiện sang giờ khác, (c) kéo giãn mép dưới sự kiện, (d) phím Delete xoá sự kiện. Các thao tác này phải bị tắt hẳn (lịch chỉ đọc) hay được phép nhưng chỉ người có quyền sửa phiên mới lưu được? Phương án 1: lịch chỉ đọc — mọi thao tác trên bị tắt, không gọi API ghi. Phương án 2: cho thao tác với Chủ trì / Thư ký, và sửa giờ phiên Công bố vẫn phải qua duyệt lại (CHNND_165).",
+    "owner": "BA / Dev",
+    "dien": "sheet Lịch họp, lá HKG_LH_48–51; README §Lịch họp cá nhân"
+  },
+  {
+    "code": "Q-NEW-LH-7",
+    "q": "Một người có hai phiên «Công bố» chồng giờ nhau: hệ thống chặn, cảnh báo hay cho phép? Khi Công bố có cảnh báo trùng lịch cho người dự không? PA1: cho phép, không cảnh báo. PA2: cảnh báo khi Công bố.",
+    "owner": "BA",
+    "dien": "Kết quả mong đợi HKG_LH_32, HKG_LH_33 (hiện mặc định coi là cho phép)"
+  },
+  {
+    "code": "Q-NEW-LH-8",
+    "q": "Tham số `meetingId` trên URL `/admin/scheduler?meetingId=…` có bằng `id` phiên trong API `meeting-config` không?",
+    "owner": "Dev",
+    "dien": "Các case mở lịch theo meetingId của sheet Lịch họp"
+  }
+]

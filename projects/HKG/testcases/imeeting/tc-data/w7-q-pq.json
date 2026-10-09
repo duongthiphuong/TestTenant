@@ -1,0 +1,56 @@
+[
+  {
+    "code": "Q-NEW-PQ-1",
+    "q": "Vai trò «Người quản trị cuộc họp» (Quản trị — Thao tác quản trị phiên họp: «Xem tất cả», «Sửa tất cả (UpdateSuper)», «Quản trị tài liệu: Xem / Sửa tất cả tài liệu»): trong file «Thao tác cho từng thành phần tham gia.xlsx», sheet màn quản trị, các dòng 15–28 KHÔNG có dấu x ở cột nào (cột «Người quản trị cuộc họp» rỗng) dù mô tả nói vai trò này làm được tất cả. (a) Cột bị bỏ trống do sót — vai trò có đủ mọi quyền ở các dòng 15–28; (b) vai trò này không có trong hệ iMeeting web (admin_A thay thế). Đề nghị chỉ rõ tài khoản/nhóm quyền nào là «Người quản trị cuộc họp» trên môi trường test để dựng tài khoản (Q-HKG-01).",
+    "owner": "BA",
+    "dien": "HKG_PQ_22 · README §2 dòng «Người quản trị cuộc họp»"
+  },
+  {
+    "code": "Q-NEW-PQ-2",
+    "q": "Quyền thật của vai trò «Hỗ trợ» (ho_tro) trong phòng họp: các sheet ma trận mâu thuẫn nhau. (1) Sheet màn chờ: Hỗ trợ có Đồng ý, Báo vắng, Ủy quyền cá nhân, Tham gia phiên họp. (2) Sheet màn tham gia: Hỗ trợ chỉ có Xem màn chờ, Xem chi tiết cuộc họp, Điểm danh cá nhân, Ủy quyền cuộc họp; KHÔNG có Xác nhận tham gia, đăng ký phát biểu, biểu quyết, ghi chú cá nhân, xem tài liệu, xem kết luận. (3) README §2 nói «xem mọi thứ + thực hiện hỗ trợ; không thêm/sửa tài liệu». (4) Giao diện hiện tại (IMPACT 2026-10-06 §5.1): ho_tro có ô «Nhập nội dung phát biểu…», panel Thành phần, Ghi chú. Câu hỏi: Hỗ trợ trong phòng được làm gì? PA1: theo sheet màn tham gia (chặt) — giao diện đang hiện thừa nút; PA2: theo README/giao diện (rộng) — sheet màn tham gia thiếu cột. Lưu ý khảo sát UI 2026-10-09: `ho_tro` không vào được phòng khi phiên «Công bố» (chỉ thấy màn chờ, thanh công cụ đáy chỉ có «logout»), nên ý «giao diện đang hiện thừa nút» ở trên chưa kiểm chứng được; xem thêm Q-NEW-PQ-9.",
+    "owner": "BA",
+    "dien": "Kết quả mong đợi HKG_PQ_18, 19, 20, 21, 38"
+  },
+  {
+    "code": "Q-NEW-PQ-3",
+    "q": "Hiệu lực khi đổi quyền giữa chừng: khi quản trị gỡ một người khỏi thành phần phiên, đổi Chủ trì / Thư ký sang người khác, đổi vai trò hoặc vô hiệu hóa tài khoản trong lúc người đó đang đăng nhập và đang mở màn hình. (a) Hiệu lực ngay ở request kế tiếp (server kiểm quyền mỗi request, không tin token / cache cũ); (b) chỉ có hiệu lực sau khi đăng nhập lại hoặc token hết hạn (cần nêu thời hạn token). Cũng cần: thêm người vào phiên Công bố, người đó đang đăng nhập thì F5 có thấy phiên ngay không. Hiện web không có màn quản lý người dùng / nhóm quyền (Q-HKG-45) — nếu có đường khác để đổi vai trò (API, công cụ quản trị) đề nghị cho biết.",
+    "owner": "BA / Dev",
+    "dien": "HKG_PQ_26, 27, 28, 29, 58, 59"
+  },
+  {
+    "code": "Q-NEW-PQ-4",
+    "q": "Một người mang nhiều vai trò trong cùng phiên (ví dụ Người tham gia + Người chuẩn bị tài liệu + Người duyệt tài liệu của một chủ đề; hoặc Chủ trì + Người tham gia): quyền cuối cùng là hợp của các quyền (union), quyền cao nhất, hay có ưu tiên theo thứ tự nào. Đồng thời, khi hai vai trò xung đột (ví dụ vừa tải tài liệu vừa là người duyệt chính tài liệu đó) có được tự duyệt tài liệu của mình không. Chưa có quy tắc gộp thì các case chỉ ghi nhận hành vi thực tế.",
+    "owner": "BA",
+    "dien": "Kết quả mong đợi HKG_PQ_61"
+  },
+  {
+    "code": "Q-NEW-PQ-5",
+    "q": "Mã HTTP khi truy cập tài nguyên không được phép qua API: (a) 403 cho cả «có tồn tại nhưng không có quyền» và 401 cho chưa đăng nhập; (b) 404 cho tài nguyên người gọi không có quyền thấy (ẩn sự tồn tại, chống dò id); (c) thân phản hồi lỗi không chứa tên bảng / đường dẫn máy chủ / số bản ghi. Hiện chưa có quy ước nên các case chỉ chấm sàn «4xx, không 2xx, không 5xx» và ghi nhận mã thực tế.",
+    "owner": "Dev / BA",
+    "dien": "Kết quả mong đợi HKG_PQ_31, 47, 48"
+  },
+  {
+    "code": "Q-NEW-PQ-6",
+    "q": "Danh bạ người dùng ở ô chọn thành phần phiên, ô chọn người ủy quyền, ô chọn điều hành phiếu: vai trò nào được tra cứu toàn bộ người dùng hệ thống; mỗi dòng được trả những trường nào (tên, đơn vị, email, số điện thoại); có giới hạn theo đơn vị của người gọi không. PA1: mọi người dùng đăng nhập đều tra được tên + đơn vị, không trả email; PA2: chỉ người có quyền tạo phiên / điều hành mới tra cứu được.",
+    "owner": "BA / PO",
+    "dien": "Kết quả mong đợi HKG_PQ_33"
+  },
+  {
+    "code": "Q-NEW-PQ-7",
+    "q": "Người dùng không có quyền quản trị (thanh_vien, chu_tri…) có được đọc danh sách tra cứu Loại phiên họp và Phòng họp (phục vụ bộ lọc / ô chọn ở các màn mình được phép, ví dụ Tìm kiếm nâng cao ở «Phiên họp») qua API hay không? Riêng danh sách Khách mời (họ tên, số điện thoại, email): vai trò nào được trả, bộ trường nào? Hiện chưa có tài liệu nên các case chỉ ghi nhận mã HTTP và chỉ chấm Failed khi thân chứa dữ liệu nhạy cảm (Khách mời, email, SĐT, CCCD).",
+    "owner": "Dev / BA",
+    "dien": "Kết quả mong đợi HKG_PQ_16, 47, 50, 52"
+  },
+  {
+    "code": "Q-NEW-PQ-8",
+    "q": "Nhãn «Ủy quyền cá nhân» (ma trận «Thao tác cho từng thành phần tham gia») và nút «Ủy quyền thay mặt» (giao diện) có cùng một chức năng không?",
+    "owner": "BA",
+    "dien": "Ma trận phân quyền — các case Ủy quyền của sheet Phân quyền tổng (Jordan W7 PQ #29)"
+  },
+  {
+    "code": "Q-NEW-PQ-9",
+    "q": "Vai trò «Hỗ trợ» (ho_tro) có được vào phòng họp khi phiên đang ở trạng thái «Công bố» không? Khảo sát 2026-10-09 (hai lượt): ho_tro chỉ thấy màn chờ (Thông tin, Nội dung, Tài liệu phiên họp, Phiếu lấy ý kiến, Thành phần tham dự, Tài liệu cá nhân, «Ủy quyền thay mặt», «Báo vắng», «Tham gia phiên họp»), thanh công cụ đáy chỉ có «logout»; chu_tri, thu_ky vào được cùng phiên. (a) Đúng thiết kế — Hỗ trợ không dự họp như người tham gia, quyền của Hỗ trợ trong phòng không áp dụng (các case ho_tro trong phòng bỏ khỏi phạm vi); (b) lỗi / chờ phiên chuyển «Đang diễn ra» (L-02: «Bắt đầu» không đổi trạng thái) hoặc cần gán thêm quyền; nếu (b), nêu điều kiện để ho_tro vào được phòng để chạy các case.",
+    "owner": "BA / Dev",
+    "dien": "HKG_PQ_18, 19, 20, 21 (phần trong phòng đang Blocked)"
+  }
+]

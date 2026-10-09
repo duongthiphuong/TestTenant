@@ -5,9 +5,10 @@
  *  F — admin_A: form Thêm mới → tab Tài liệu (chỉ đọc) · form Sửa phiên W4KS → tab Tài liệu: nhãn, công tắc, `accept` của
  *      ô chọn file, Thêm chủ đề, tải 1 PDF nhỏ + 1 file 0 byte, popup nhóm / popup sửa tài liệu (mở rồi đóng), Lưu.
  *      Ghi method + đường dẫn + status của request ghi (không ghi body) để biết API tài liệu.
+ *  W1 — thanh_vien: màn chờ → mục Tài liệu phiên họp · Tài liệu cá nhân (đọc `accept`, nút) → Xác nhận khi phiên còn Công bố.
  *  P — chu_tri: panel Quản trị (?administrationMeetingId=) tab Tài liệu / Thành phần tham dự.
- *  W — thanh_vien: màn chờ → mục Tài liệu phiên họp · Tài liệu cá nhân (đọc `accept`, nút) → Xác nhận → vào phòng →
- *      từng icon thanh công cụ (trừ Rời phòng). Không thêm ghi chú / tài liệu cá nhân.
+ *  R — chu_tri Xác nhận → Tham gia → chờ qua Giờ bắt đầu (phiên đặt +5 phút) → Bắt đầu phiên họp (CHAY_XN wave 3);
+ *      thanh_vien rồi chu_tri vào phòng, mở từng icon thanh công cụ đáy (trừ Rời phòng). Không thêm ghi chú / tài liệu cá nhân.
  *  Cuối: hủy + xóa phiên qua API, đọc lại; dò «W4KS» ở Thư viện tài liệu của admin_A và thanh_vien (D-01/D-02).
  * Dữ liệu tải lên là dữ liệu thăm dò tự sinh (K-02). Log chỉ alias (D-04).
  *
@@ -57,7 +58,7 @@ function snap(page) {
     const vis = (e) => e.offsetParent !== null || e.getClientRects().length > 0;
     const txt = (e) => (e.innerText || e.getAttribute('aria-label') || e.title || '').replace(/\s+/g, ' ').trim();
     const u = (a) => [...new Set(a.filter(Boolean))];
-    const modal = [...document.querySelectorAll('.ant-modal-content,.ant-drawer-content,.ant-popover-inner,.ant-popconfirm')].filter(vis).pop();
+    const modal = [...document.querySelectorAll('.ant-modal-container,.ant-modal-content,.ant-drawer-content,.ant-popover-inner,.ant-popconfirm')].filter(vis).pop();
     return {
       url: location.pathname + location.search,
       headings: u([...document.querySelectorAll('h1,h2,h3,h4,h5,.ant-drawer-title,.ant-modal-title,.ant-card-head-title')].filter(vis).map(txt)).slice(0, 15),
@@ -94,8 +95,9 @@ async function login(browser, alias) {
   return { ctx, page };
 }
 
+// So theo chữ hiển thị: tên truy cập của nút có icon kèm aria-label icon («user Xác nhận tham gia») nên `^…$` theo role bị trượt.
 const btn = async (page, re, scope = page) => {
-  const loc = scope.getByRole('button', { name: re });
+  const loc = scope.locator('button').filter({ hasText: re });
   for (let i = (await loc.count()) - 1; i >= 0; i--) {
     if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click().catch(() => null); return true; }
   }
@@ -113,6 +115,33 @@ const closeOverlay = async (page) => {
   await page.keyboard.press('Escape').catch(() => null);
   await page.waitForTimeout(1200);
 };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Modal lồng nhau (form phiên chứa popup) — chọn đúng modal theo chữ bên trong, không lấy «modal cuối».
+// Ant Design bản trên site dùng `.ant-modal-container`, không có `.ant-modal-content`.
+const modalBtn = async (page, hasText, re, hasNotText) => {
+  const m = page.locator('[role=dialog].ant-modal').filter(hasNotText ? { hasText, hasNotText } : { hasText }).last();
+  if (!(await m.count()) || !(await m.isVisible().catch(() => false))) return false;
+  const b = m.locator('.ant-modal-footer button, button').filter({ hasText: re }).last();
+  if (!(await b.count())) return false;
+  await b.click().catch(() => null);
+  return true;
+};
+const dlgBtn = async (page, re) => {
+  for (const sc of ['.ant-modal-confirm', '[role=dialog]', '.ant-drawer-content', '.ant-popover', '.ant-popconfirm']) {
+    const loc = page.locator(sc).filter({ has: page.locator('button').filter({ hasText: re }) }).last();
+    if (await loc.count() && await loc.isVisible().catch(() => false)) {
+      await loc.locator('button').filter({ hasText: re }).last().click().catch(() => null);
+      return sc;
+    }
+  }
+  return null;
+};
+// Thanh công cụ đáy phòng họp: nút chỉ có icon, nằm sát mép dưới viewport (survey-room-toolbar.js).
+const tagToolbar = (page) => page.evaluate(() => {
+  const bs = [...document.querySelectorAll('button')].filter((b) => { const r = b.getBoundingClientRect(); return r.top > 820 && r.width > 0 && !(b.innerText || '').trim(); });
+  bs.forEach((b, i) => b.setAttribute('data-qa-tool', String(i)));
+  return bs.length;
+});
 
 let MEETING_ID = null;
 async function openMeeting(page) {
@@ -164,7 +193,7 @@ async function openMeeting(page) {
   const dc = await api('GET', '/api/meeting-config/' + (demo.json.value[0].Id || demo.json.value[0].id));
   if (!dc.json) throw new Error('meeting-config mẫu ' + dc.status);
   const demoCfg = dc.json.meetingInformation;
-  const from = new Date(Date.now() + 2 * 3600e3);
+  const from = new Date(Date.now() + 5 * 60e3);
   const to = new Date(from.getTime() + 60 * 60e3);
   const attendees = [['chu_tri', 4], ['thu_ky', 5], ['thanh_vien', 1], ['ho_tro', 9]].map(([a, t]) => ({ ParticipantType: t, ParticipantId: ids[a] }));
   const body = {
@@ -228,65 +257,136 @@ async function openMeeting(page) {
         await page.locator('input[type=file]').last().setInputFiles(FILES.pdf).catch((e) => (report.uploadPdfErr = String(e).slice(0, 200)));
         await page.waitForTimeout(4000);
         await log('admin_A', 'sua-tai-pdf', page);
-        await btn(page, /^(Lưu|Đồng ý|Xác nhận|Tải lên)$/, page.locator('.ant-modal-content').last()).catch(() => null);
-        await page.waitForTimeout(2500);
-        await log('admin_A', 'sua-sau-xac-nhan-tai', page);
+        report.confirmUpload = await modalBtn(page, 'File chờ xác nhận', /^Xác nhận$/);
+        await page.waitForTimeout(3000);
+        await log('admin_A', 'sua-sau-xac-nhan-tai', page, { clicked: report.confirmUpload });
       }
-      if (await clickText(page, /Thêm nhóm/)) { await page.waitForTimeout(2000); await log('admin_A', 'popup-them-nhom', page); await closeOverlay(page); }
-      const editDoc = page.locator('.ant-table-tbody tr').filter({ hasText: 'TL1' }).locator('button').first();
-      if (await editDoc.count()) { await editDoc.click().catch(() => null); await page.waitForTimeout(2000); await log('admin_A', 'popup-hanh-dong-tai-lieu-1', page); await closeOverlay(page); }
-      await btn(page, /^(Lưu|Cập nhật|Lưu thay đổi)$/);
-      await page.waitForTimeout(4000);
+      const addGroup = page.locator('button').filter({ hasText: /Thêm nhóm tài liệu/ }).last();
+      if (await addGroup.count()) {
+        await addGroup.click().catch(() => null);
+        await page.waitForTimeout(2000);
+        await log('admin_A', 'popup-them-nhom', page);
+        report.closeGroup = (await modalBtn(page, /nhóm/i, /^(Hủy|Huỷ|Đóng)$/, 'Cập nhật phiên họp')) || (await page.keyboard.press('Escape').then(() => 'esc').catch(() => null));
+        await page.waitForTimeout(1500);
+        if (await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy thay đổi/i }).count()) {
+          await log('admin_A', 'popup-them-nhom-xac-nhan-huy', page);
+          await dlgBtn(page, /^Xác nhận$/);
+          await page.waitForTimeout(1500);
+        }
+      }
+      const docRow = page.locator('.ant-table-tbody tr').filter({ hasText: 'TL1' }).first();
+      report.docRowButtons = (await docRow.count()) ? await docRow.locator('button').evaluateAll((els) => els.map((b) => b.getAttribute('aria-label') || b.title || b.innerText.trim() || (b.querySelector('[class*=anticon]') || {}).className || '')) : null;
+      report.docRowText = (await docRow.count()) ? (await docRow.innerText()).replace(/\s+/g, ' ').trim() : null;
+      report.saveClicked = await modalBtn(page, 'Cập nhật phiên họp', /^Lưu$/);
+      await page.waitForTimeout(1200);
+      await log('admin_A', 'sua-ngay-sau-luu', page, { clicked: report.saveClicked });
+      await page.waitForTimeout(3000);
       await log('admin_A', 'sua-sau-luu-phien', page);
       report.cfgShape1 = cfgKeys((await api('GET', '/api/meeting-config/' + MEETING_ID)).json);
     }
 
-    // ───── P chu_tri: panel Quản trị ─────
-    {
-      const { ctx, page } = await login(browser, 'chu_tri');
-      watchWrites(page, 'chu_tri');
-      await page.goto(BASE + '/admin/meetings?administrationMeetingId=' + MEETING_ID, { waitUntil: 'networkidle' }).catch(() => null);
-      await page.waitForTimeout(5000);
-      await log('chu_tri', 'panel-quan-tri-tai-lieu', page);
-      const icons = page.locator('.ant-table-tbody tr').filter({ hasText: 'TL1' }).locator('button');
-      report.panelRowButtons = await icons.evaluateAll((els) => els.map((b) => b.getAttribute('aria-label') || b.title || b.innerText.trim()));
-      if (await clickText(page, /Thành phần tham dự/, '.ant-tabs-tab, [role=tab]')) { await page.waitForTimeout(2500); await log('chu_tri', 'panel-quan-tri-thanh-phan', page); }
-      await ctx.close();
-    }
+    const fileInputs = (page) => page.locator('input[type=file]').evaluateAll((els) => els.map((e) => ({ accept: e.getAttribute('accept'), multiple: e.multiple })));
+    const status = async () => ((await api('GET', '/api/meeting-config/' + MEETING_ID)).json || {}).meetingInformation?.status;
 
-    // ───── W thanh_vien: màn chờ → phòng ─────
+    // ───── W1 thanh_vien: màn chờ khi phiên còn Công bố → Xác nhận tham gia (CHAY_XN, tránh Q-HKG-115) ─────
+    const tv = await login(browser, 'thanh_vien');
+    watchWrites(tv.page, 'thanh_vien');
     {
-      const { ctx, page } = await login(browser, 'thanh_vien');
-      watchWrites(page, 'thanh_vien');
+      const page = tv.page;
       const where = await openMeeting(page);
       await log('thanh_vien', 'man-cho', page, { openedFrom: where });
       for (const [k, re] of [['tai-lieu-phien', /Tài liệu phiên họp/], ['tai-lieu-ca-nhan', /Tài liệu cá nhân/]]) {
         if (await clickText(page, re, '.ant-menu-item, li, a, [role=menuitem], span')) {
           await page.waitForTimeout(3000);
-          await log('thanh_vien', 'man-cho-' + k, page, { fileInputs: await page.locator('input[type=file]').evaluateAll((els) => els.map((e) => ({ accept: e.getAttribute('accept'), multiple: e.multiple }))) });
+          await log('thanh_vien', 'man-cho-' + k, page, { fileInputs: await fileInputs(page) });
         }
       }
+      await clickText(page, /^\s*Thông tin\s*$/, '.ant-menu-item, li, a, [role=menuitem], span');
+      await page.waitForTimeout(1500);
       await btn(page, /^Xác nhận tham gia$/);
       await page.waitForTimeout(1500);
-      await btn(page, /^(Đồng ý|Xác nhận|OK)$/, page.locator('.ant-modal-content, [role=dialog]').last()).catch(() => null);
+      await dlgBtn(page, /^(Đồng ý|Xác nhận|OK)$/);
+      await page.waitForTimeout(2500);
+      await log('thanh_vien', 'sau-xac-nhan', page);
+    }
+
+    // ───── P chu_tri: panel Quản trị (phiên đã có tài liệu nếu bước F lưu được) ─────
+    const ct = await login(browser, 'chu_tri');
+    watchWrites(ct.page, 'chu_tri');
+    {
+      const page = ct.page;
+      await page.goto(BASE + '/admin/meetings?administrationMeetingId=' + MEETING_ID, { waitUntil: 'networkidle' }).catch(() => null);
+      await page.waitForTimeout(5000);
+      await log('chu_tri', 'panel-quan-tri-tai-lieu', page);
+      const row = page.locator('.ant-table-tbody tr').filter({ hasText: 'TL1' });
+      report.panelRowButtons = await row.locator('button').evaluateAll((els) => els.map((b) => b.getAttribute('aria-label') || b.title || b.innerText.trim() || (b.querySelector('[class*=anticon]') || {}).className || ''));
+      report.panelRowText = (await row.count()) ? (await row.first().innerText()).replace(/\s+/g, ' ').trim() : null;
+      if (await clickText(page, /Thành phần tham dự/, '.ant-tabs-tab, [role=tab]')) { await page.waitForTimeout(2500); await log('chu_tri', 'panel-quan-tri-thanh-phan', page); }
+    }
+
+    // ───── R chu_tri: Xác nhận → Tham gia → chờ qua giờ bắt đầu → Bắt đầu phiên họp ─────
+    {
+      const page = ct.page;
+      await openMeeting(page);
+      await btn(page, /^Xác nhận tham gia$/);
+      await page.waitForTimeout(1500);
+      await dlgBtn(page, /^(Đồng ý|Xác nhận|OK)$/);
       await page.waitForTimeout(2500);
       await btn(page, /Tham gia phiên họp/);
       await page.waitForTimeout(6000);
-      await log('thanh_vien', 'phong-hop', page);
-      const icons = page.locator('footer button, [class*=footer] button, [class*=toolbar] button');
-      const n = await icons.count();
-      report.toolbarCount = n;
-      for (let i = 0; i < Math.min(n, 9); i++) {
-        const b = icons.nth(i);
-        const label = ((await b.innerText().catch(() => '')) || (await b.getAttribute('aria-label')) || '').trim();
-        if (/Rời|thoát/i.test(label) || i === n - 1) continue;
+      const wait = from.getTime() - Date.now() + 40e3;
+      if (wait > 0) { console.log('… chờ', Math.round(wait / 1000), 's tới giờ bắt đầu'); await sleep(wait); }
+      await page.reload({ waitUntil: 'networkidle' }).catch(() => null);
+      await page.waitForTimeout(8000);
+      const startBtn = page.locator('button').filter({ hasText: /Bắt đầu phiên họp/ });
+      report.startBtn = await startBtn.evaluateAll((els) => els.map((b) => ({ text: b.innerText.trim(), disabled: b.disabled, cls: b.className, visible: b.getClientRects().length > 0 })));
+      await startBtn.last().scrollIntoViewIfNeeded().catch(() => null);
+      await startBtn.last().click({ timeout: 5000 }).catch((e) => (report.startClickErr = String(e).slice(0, 200)));
+      await page.waitForTimeout(1200);
+      await log('chu_tri', 'ngay-sau-bam-bat-dau', page);
+      report.startDialog = await dlgBtn(page, /^(Đồng ý|Xác nhận|OK|Bắt đầu)$/);
+      await page.waitForTimeout(4000);
+      report.statusAfterStart = await status();
+      await log('chu_tri', 'phong-sau-bat-dau', page, { status: report.statusAfterStart });
+    }
+
+    // ───── R thanh_vien + chu_tri: vào phòng, mở từng icon thanh công cụ (không bấm Rời phòng, không gửi gì) ─────
+    report.toolbar = {};
+    for (const [alias, s] of [['thanh_vien', tv], ['chu_tri', ct]]) {
+      const page = s.page;
+      if (alias === 'thanh_vien') {
+        await openMeeting(page);
+        await btn(page, /Tham gia phiên họp/);
+        await page.waitForTimeout(6000);
+        report.tvJoinedByClick = page.url().includes('join=1');
+        if (!report.tvJoinedByClick) {
+          await page.goto(BASE + '/admin/scheduler?meetingId=' + MEETING_ID + '&join=1', { waitUntil: 'networkidle', timeout: 45000 }).catch(() => null);
+          await page.waitForTimeout(6000);
+        }
+        await log(alias, 'phong-hop', page);
+      } else {
+        await page.reload({ waitUntil: 'networkidle' }).catch(() => null);
+        await page.waitForTimeout(6000);
+      }
+      const n = await tagToolbar(page);
+      report.toolbar[alias] = [];
+      for (let i = 0; i < n; i++) {
+        const b = page.locator(`[data-qa-tool="${i}"]`);
+        const meta = await b.evaluate((x) => ({ aria: x.getAttribute('aria-label'), title: x.title, icon: (x.querySelector('[aria-label]') || { getAttribute: () => null }).getAttribute('aria-label') })).catch(() => ({}));
+        await b.hover().catch(() => null);
+        await page.waitForTimeout(700);
+        const tip = await page.evaluate(() => [...document.querySelectorAll('.ant-tooltip:not(.ant-tooltip-hidden) .ant-tooltip-inner')].map((t) => t.innerText.trim()).join(' | '));
+        if (/logout|export|poweroff/i.test(meta.icon || '') || /Rời|Thoát/i.test(tip)) { report.toolbar[alias].push({ i, ...meta, tooltip: tip, skipped: 'rời phòng' }); continue; }
         await b.click().catch(() => null);
         await page.waitForTimeout(2500);
-        await log('thanh_vien', 'icon-' + i + '-' + (label || 'khong-nhan'), page, { fileInputs: await page.locator('input[type=file]').evaluateAll((els) => els.map((e) => ({ accept: e.getAttribute('accept'), multiple: e.multiple }))) });
+        const s2 = await log(alias, `icon-${i}-${meta.icon || 'x'}`, page, { tooltip: tip, fileInputs: await fileInputs(page) });
+        report.toolbar[alias].push({ i, ...meta, tooltip: tip, headings: s2.headings });
         await page.keyboard.press('Escape').catch(() => null);
+        await page.waitForTimeout(600);
       }
-      await ctx.close();
     }
+    await tv.ctx.close();
+    await ct.ctx.close();
   } finally {
     // ───── Dọn (D-01/D-02) ─────
     const steps = [];

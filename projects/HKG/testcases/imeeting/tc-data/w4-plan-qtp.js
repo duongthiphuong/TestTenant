@@ -32,9 +32,9 @@ module.exports = S('HKG_QTP_', 'Quản trị phiên', [
   U('Tab Tài liệu — giao diện & lưới', [
     B('CL', 'Giao diện chung, bộ đếm, lưới (mục 1, 15)', [
       ['Phiên có 3 tài liệu (TL1 Đã duyệt · TL2 Bị từ chối · TL3 Chờ duyệt): bộ đếm «Tổng 3 | Đã duyệt 1 | Từ chối 1 | Chờ duyệt 1», số dòng khớp, nhãn trạng thái đúng từng dòng', 'P1', '★happy · QTPH R28 · R126–129'],
-      ['Mặc định tab Tài liệu: tên phiên, «dd/mm/yy _ hh:mm - hh:mm _ trạng thái», ô tìm, bộ đếm, cột Tiêu đề · Hạn truy cập · Trạng thái · Hành động, có cột Thành phần chuẩn bị', 'P2', 'QTPH R28 · [Observed IMPACT 2026-10-06: có cột Thành phần chuẩn bị] · [Spec UI cũ]'],
+      ['Mặc định tab Tài liệu: header tên phiên + «dd/mm/yyyy hh:mm - hh:mm» + badge trạng thái + nút Bắt đầu phiên họp, «Lọc theo thành phần chuẩn bị», bộ đếm Tổng · Đã duyệt · Từ chối · Chờ duyệt, nút Duyệt · Từ chối, cột Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Trạng thái · Hành động, cây Phiên › Chủ đề / Nội dung', 'P2', 'QTPH R28 · [Observed KS 2026-10-08] · [Spec UI cũ]'],
       ['Phiên chưa có tài liệu nào → Tổng 0, không có dòng ma, không lỗi', 'P1', 'QTPH R131 (Fail ở report) · L-01 ADO #7981 «Tổng 0 dòng ma»'],
-      ['Tài liệu nằm đúng nhánh Nội dung › Chủ đề › Nhóm tài liệu (phiên 2 nội dung ND1 QA · ND2 QA)', 'P2', 'QTPH R115 · R131 · [Spec UI cũ] · [PENDING Q-HKG-148]'],
+      ['Tài liệu nằm đúng nhánh Nội dung › Chủ đề › Nhóm tài liệu (phiên 2 nội dung ND1 QA · ND2 QA)', 'P2', 'QTPH R115 · R131 · [Spec UI cũ] · [PENDING Q-HKG-148 — phần Nhóm] · [Observed KS 2026-10-08]: cây có cấp Chủ đề'],
       ['Hover dòng đổi màu nền; tooltip đúng tên cho từng icon Duyệt · Từ chối · Xem · Xem lý do từ chối · Tải xuống · Xóa · Chỉnh sửa', 'P3', 'QTPH R29 · checklist 15.1'],
       ['Tổng thể giao diện tab Tài liệu (bố cục, font, chính tả); zoom 80% / 200% không vỡ', 'P3', 'QTPH R27 · mục 1'],
       ['Phiên 30 tài liệu → cuộn trong lưới, không phân trang, thao tác Duyệt vẫn được — ghi nhận thời gian tải (30 là mẫu, không phải ngưỡng)', 'P3', 'QTPH R257 (Fail, lỗi khách #4679) · Note Tài liệu 09-08-2024 «bỏ phân trang»', 'EG'],
@@ -47,12 +47,12 @@ module.exports = S('HKG_QTP_', 'Quản trị phiên', [
       ['Tìm tên nội dung «ND1 QA» → hiện nội dung kèm toàn bộ tài liệu của nội dung (có nhóm tài liệu thì kèm tài liệu trong nhóm)', 'P2', 'QTPH R113 · R115 · [Spec UI cũ] · [PENDING Q-HKG-148]'],
       ['Tìm «không-tồn-tại-QA» → «Không có giá trị hợp lệ», không lỗi', 'P2', 'QTPH R112 · [chữ: PENDING Q-HKG-107]'],
       ['Tìm «tl1 qa» (chữ thường) → ra TL1 QA; «TL1 QA» không dấu với tên có dấu — ghi nhận', 'P3', 'QTPH R34 · [PENDING Q-HKG-76]', 'EP'],
-      ['Từ khóa «%», «_», «</table>», emoji → không lỗi, không trả về toàn bộ danh sách, chữ hiện dạng text', 'P2', 'QTPH R33 · R35 · [PENDING Q-HKG-85]', 'EG'],
+      ['Từ khóa «%», «T_1» («_» không thành ký tự đại diện), «</table>» → không lỗi, không trả về toàn bộ danh sách, chữ hiện dạng text (emoji → QTP_101)', 'P2', 'QTPH R33 · R35 · [PENDING Q-HKG-85] · [Jordan W4 #51, #118]', 'EG'],
       ['Từ khóa 500 ký tự → không lỗi — ghi nhận cắt / báo lỗi (⚠0, 500 không phải ngưỡng)', 'P3', '[PENDING Q-HKG-77]', 'BVA'],
       ['F5 sau khi tìm → giữ từ khóa và kết quả', 'P3', 'QTPH R116 · [PENDING Q-HKG-55]'],
     ]),
     B('CL', 'Ô lọc Thành phần chuẩn bị (mục 4.2 chọn nhiều)', [
-      ['Mặc định «Chọn tất cả»; danh sách = người chuẩn bị tài liệu + người đã thêm tài liệu (chủ trì, thư ký, người quản trị, người tạo)', 'P2', 'QTPH R39–40'],
+      ['Mặc định «Chọn tất cả»; danh sách = người chuẩn bị tài liệu + người đã thêm tài liệu (chủ trì, thư ký, người quản trị, người tạo)', 'P2', 'QTPH R39–40 · [PENDING Q-HKG-166]'],
       ['Chọn thanh_vien → chỉ tài liệu thanh_vien tải; chọn thêm chu_tri → hợp tài liệu của hai người', 'P1', 'QTPH R120–121'],
       ['Danh sách > 10 người → hiện tối đa 10, cuộn trong danh sách (cần ≥ 11 người chuẩn bị — chỉ có 8 alias → BLOCKED nếu thiếu, không bịa)', 'P3', 'QTPH R40 · K-02 · [PENDING Q-HKG-01]', 'BVA'],
     ]),
@@ -183,7 +183,24 @@ module.exports = S('HKG_QTP_', 'Quản trị phiên', [
       ['Lý do từ chối `<img src=x onerror=alert(1)>` → không thực thi ở popup «?», ở màn của người tải', 'P0', '[security] · QTPH R105'],
       ['Lý do vắng `<script>alert(1)</script>` ở tab Thành phần → không thực thi, hiện dạng text', 'P1', '[security] · MHQT_54'],
       ['ho_tro gọi API danh sách tài liệu của panel → không nhận tài liệu Chờ duyệt / Bị từ chối', 'P1', '[security] · README §4.2'],
-      ['Chưa đăng nhập mở URL ?administrationMeetingId=<phiên thật> → về đăng nhập, không lộ dữ liệu', 'P0', '[security] · khác HKG_DSP_76 (id ngẫu nhiên, đã đăng nhập)'],
+      ['Chưa đăng nhập mở URL ?administrationMeetingId=<phiên thật> → về đăng nhập, không lộ dữ liệu', 'P0', 'khác HKG_DSP_76 (id ngẫu nhiên, đã đăng nhập) · QA bỏ lane security [Jordan W4 #53]'],
+    ]),
+  ]),
+
+  U('Bổ sung sau review Jordan W4', [
+    B('EG', 'Tìm kiếm tài liệu — dữ liệu thăm dò tách riêng (R-51)', [
+      ['Từ khóa emoji «📁» ở ô tìm theo tiêu đề → không lỗi, không trả toàn bộ danh sách, emoji hiện nguyên', 'P3', 'QTPH R33 · R35 · [PENDING Q-HKG-85] · [Jordan W4 #51]', 'EG'],
+    ]),
+    B('CL', 'Tab Thành phần tham dự — dialog chi tiết, tìm / lọc kết hợp, lý do vắng', [
+      ['Bấm dòng thành phần → dialog chi tiết đúng người, vai trò, trạng thái, lý do vắng', 'P2', 'QTP-BR18 · Note demo quản trị thành phần 10-09-2024 · [Jordan W4 — TC phát sinh]'],
+      ['Tìm tên không tồn tại → 0 dòng; tìm + lọc vai trò + bộ đếm «Chưa phản hồi» → giao các điều kiện', 'P2', 'MHQT_15–42 · QTP-BR15 · [Jordan W4 #43]'],
+    ]),
+    B('ST', 'Duyệt / từ chối theo nội dung và người duyệt chung', [
+      ['[Spec UI cũ] Từ chối cả nội dung ND1 QA có lý do → chỉ tài liệu ND1 Bị từ chối, ND2 giữ Chờ duyệt', 'P2', 'QTPH R216–223 · QTTL_4 · [Spec UI cũ] · [PENDING Q-HKG-149] · [Jordan W4 — TC phát sinh]', 'ST'],
+      ['Người duyệt tài liệu chung bấm Duyệt tài liệu của chủ đề không có người duyệt riêng → Đã duyệt', 'P1', 'QTTL_2 · QTP-BR03 · case gốc HKG_TLC_80 · [PENDING Q-HKG-146] · [PENDING Q-HKG-49] · [Jordan W4 #5]'],
+    ]),
+    B('EG', 'Lý do vắng — ký tự đặc biệt, khoảng trắng', [
+      ['Lý do vắng có khoảng trắng đầu / cuối và «$%#^&*()» → lưu đã cắt khoảng trắng, ký tự đặc biệt giữ nguyên', 'P2', 'MHQT_49 · mục 2.10 · [Jordan W4 — TC phát sinh]', 'EG'],
     ]),
   ]),
 ]);

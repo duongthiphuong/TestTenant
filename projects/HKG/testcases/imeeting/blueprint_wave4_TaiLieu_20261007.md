@@ -1,6 +1,6 @@
 # Blueprint wave 4 — Tài liệu: cấu hình trong form phiên · panel Quản trị phiên · tài liệu & ghi chú trong phiên (hệ iMeeting)
 
-> `gen-testcase` mode manual · Morgan · 2026-10-07 · 🚪 **CỔNG 2 — QA duyệt cấu trúc (§13), chờ khảo sát UI rồi chỉnh lá. Chưa sinh test case nào.**
+> `gen-testcase` mode manual · Morgan · 2026-10-07 · ✅ **CỔNG 2 đã qua** — khảo sát UI 2026-10-08, lá đã chỉnh theo UI thật; QA (Trang) duyệt sinh test case 2026-10-08.
 > Kế hoạch: `KE-HOACH-PHAM-VI_20261006.md` §4 wave 4 = sheet 10 Tài liệu phiên - Cấu hình · 12 Quản trị phiên · 16 Trong phiên - Tài liệu, ghi chú.
 > Sheet 10 (199 lá) và sheet 16 (250 lá) vượt khung 180 → **đề xuất tách mỗi sheet làm đôi** theo ranh giới UC (QA quyết ở §13). Blueprint đang render theo phương án tách: **5 sheet**.
 > Cây sinh từ `tc-data/w4-plan.js` (cắt sheet) + `w4-plan-tlc.js` · `w4-plan-qtp.js` · `w4-plan-tlp.js` (nội dung lá) — ID và số đếm lấy từ đó (R-53). Render lại: `node tc-data/w4-render-blueprint.js`.
@@ -20,17 +20,22 @@
 | `checklist_case_theo_loai_control.md` · `learnings.md` (R-01…R-69) | case bắt buộc theo control (giữ nguyên toàn bộ) | Checklist |
 | `shared/upload-fixtures/` | file mẫu valid / invalid / empty / corrupted / mime-mismatch / filename-edge / security | Dữ liệu thăm dò dùng chung (D-03) |
 
-**Dấu vân tay quan sát (E-02):** chỉ dùng Observed có sẵn trong `IMPACT-iMeeting-20261006.md` (`https://hopkhonggiay.ddns.net` · 2026-10-06 · alias). **Lượt blueprint này không mở browser.**
+**Dấu vân tay quan sát (E-02):** `IMPACT-iMeeting-20261006.md` (`https://hopkhonggiay.ddns.net` · 2026-10-06 · alias) và **khảo sát UI wave 4** `results/survey-wave4-2026-10-08T04-29-23/BAO-CAO-KHAO-SAT.md` (`https://hopkhonggiay.ddns.net` · bundle `app-ByPqDl1K.js` · 2026-10-08 04:09–04:38 UTC · `admin_A`, `chu_tri`, `thanh_vien`). Lá chỉnh theo khảo sát gắn `[Observed KS 2026-10-08]`.
 
-⚠ **Chưa khảo sát UI iMeeting cho tab Tài liệu ở form phiên** (sheet «Tài liệu phiên - Chủ đề, duyệt» và «Tài liệu phiên - Tệp, nhóm» không có dòng `[Observed]` nào), cũng chưa khảo sát panel Tài liệu / Ghi chú trong phòng. Toàn bộ nhãn, chữ thông báo, cấu trúc Chủ đề / Nhóm lấy từ spec UI cũ. Đề xuất khảo sát trước khi sinh — §13 câu 2.
+⚠ **Khảo sát 2026-10-08 — FAIL tiềm năng (chưa log bug, QA hoãn log):** tài liệu tải lên ở form «Cập nhật phiên họp» (phiên Công bố) **mất sau khi Lưu**, 3/3 lượt (`uploadAttachmentBlob` 200, `PUT meeting-config` 200, đọc lại `files = []`). Case gốc: lá happy path upload ở sheet «Tài liệu phiên - Tệp, nhóm». Mọi case cần «phiên có tài liệu» dựng qua form sẽ ghi Blocked theo case gốc khi file mất, không Failed lặp.
 
-**Observed đã có:**
+⚠ **Chưa quan sát được:** phiên Đang diễn ra (bấm «Bắt đầu phiên họp» không sinh request — L-02 / ADO #7982), `thanh_vien` trong phòng (nút «Tham gia phiên họp» mờ khi phiên Công bố).
+
+**Observed đã có** (IMPACT 2026-10-06 + khảo sát 2026-10-08):
 
 | Màn | Quan sát (IMPACT 2026-10-06) |
 |---|---|
 | Panel Quản trị phiên | 3 tab Tài liệu · Phiếu biểu quyết · Thành phần tham dự · bộ đếm tài liệu · cột Thành phần chuẩn bị, Hạn truy cập · nút **Duyệt · Từ chối trên thanh công cụ** · Duyệt / Từ chối **không có tác dụng**, «Tổng 0» có dòng ma (**L-01, ADO #7981**) · chưa thấy cấp Chủ đề / Nhóm |
 | `nguoi_duyet_tl` | **không thấy phiên** ở Trang chủ / Lịch; Tổng thành phần 5 không tính người duyệt tài liệu (Q-HKG-49) |
-| Phòng họp | thanh công cụ đáy: Điều hành · Tài liệu · Ghi chú · Biểu quyết · Thành phần · Nhắn tin · Hỗ trợ · Rời phòng; icon không tooltip; **không có icon Tài liệu cá nhân riêng** (Q-HKG-165) |
+| Phòng họp | thanh công cụ đáy: Điều hành · Tài liệu · Ghi chú · Biểu quyết · Thành phần · Nhắn tin · Hỗ trợ · Rời phòng; icon không tooltip; **không có icon Tài liệu cá nhân riêng** (Q-HKG-165) · KS 08/10: panel Tài liệu có **tab Phiên họp / Cá nhân**, bộ đếm, Thêm chủ đề, Thêm hành động · panel Ghi chú có «Gửi ghi chú» · panel Thành phần có «Thêm thành phần tham dự», «Kết thúc điểm danh» · `chu_tri` vào phòng được khi phiên Công bố, `thanh_vien` thì không |
+| Form phiên — tab Tài liệu (KS 08/10) | có **cấp Chủ đề** (Q-HKG-148): Người duyệt tài liệu chung · Danh sách chủ đề (Từ khóa, Thêm chủ đề, Sắp xếp chủ đề) · chủ đề mới «Chủ đề chưa đặt tên» · công tắc Đồng bộ từ phiên họp (Bật) · Cho phép đồng bộ (Tắt) · Tự động duyệt (Bật) · Người duyệt tài liệu của chủ đề (khóa khi Tự động duyệt Bật) · lưới Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Hành động · nút hàng Đổi tên · Xem file · Thêm hành động · Đóng khi có thay đổi → hộp hỏi hủy thay đổi |
+| Popup Thêm tài liệu / Nhóm tài liệu (KS 08/10) | kéo thả, 16 đuôi «txt, doc, docx, xls, xlsx, pdf, jpg, jpeg, png, webp, svg, mov, mp3, mp4, pptx, ppt», «Tối đa 50MB», «Chọn từ thư viện tài liệu», «File chờ xác nhận (n)» + Xem · Tải xuống, Hủy · Xác nhận · 0 byte → toast «File rỗng, không thể tải lên» · popup «Nhóm tài liệu»: Tên nhóm tài liệu *, Danh sách tài liệu, Hạn truy cập, «Nhóm tài liệu không công khai», Cá nhân/ Đơn vị/ Nhóm truy cập, «Đồng bộ từ chủ đề» |
+| Màn chờ (KS 08/10) | menu Thông tin · Nội dung · Tài liệu phiên họp · Phiếu lấy ý kiến · Thành phần tham dự · Tài liệu cá nhân · «Tài liệu cá nhân» có bộ đếm Tổng · Đã duyệt · Từ chối · Chờ duyệt, nút «…» ở hàng chủ đề · «Xác nhận tham gia» nằm ở mục Thông tin |
 
 ## 1. Quy ước chung cho cả wave
 
@@ -49,7 +54,7 @@
 
 ---
 
-## 2. Sheet «Tài liệu phiên - Chủ đề, duyệt» — prefix `HKG_TLC_` — **97 TC**
+## 2. Sheet «Tài liệu phiên - Chủ đề, duyệt» — prefix `HKG_TLC_` — **102 TC**
 
 Tab Tài liệu trong form Tạo mới / Chỉnh sửa phiên — phần **cấu hình**: giao diện tab, chủ đề, người duyệt, người chuẩn bị / truy cập, công tắc và luồng duyệt (UC-01…05 của plan sheet 10).
 
@@ -85,13 +90,13 @@ Tab Tài liệu trong form Tạo mới / Chỉnh sửa phiên — phần **cấu
 ### 2.2 Cây
 
 ```
-SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC          97 TC + 1 charter
+SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC          102 TC + 1 charter
 │
 ├─ UC-01  Giao diện tab Tài liệu ......................................... 7
 │  └─ [CL]  Mặc định & bố cục (mục 1, 8.1, 13.1) .......................... 7
-│      ├─ admin_A mở «Tạo mới phiên họp» → tab Tài liệu: tiêu đề «Tài liệu phiên họp», Người duyệt tài liệu chung, ô tìm theo tên chủ đề, Sắp xếp chủ đề, Xóa chủ đề, Thêm chủ đề, công tắc Đồng bộ từ cuộc họp · Cho phép đồng bộ · Tự động duyệt (ghi trạng thái mặc định từng công tắc), Tên chủ đề trống, Người duyệt chủ đề, Cá nhân/đơn vị chuẩn bị, Cá nhân/đơn vị/nhóm truy cập, lưới tài liệu (Tiêu đề · Hạn truy cập · Hành động), Thêm tài liệu, Thêm nhóm tài liệu — chép nguyên văn nhãn ... TLC_01 P1  ★happy · TLPH_8 · TLPH_9 · TLPH_47 · [Spec UI cũ]
-│      ├─ Form Chỉnh sửa phiên đã lưu → tab Tài liệu: tiêu đề (spec «Tài liệu họp»), có thêm Xóa nhóm, Thay đổi thứ tự nhóm, Sắp xếp chủ đề, Đồng bộ chủ đề — ghi nhận nhãn thật ... TLC_02 P2  TLPH_171–172 · [PENDING Q-HKG-139] · [Spec UI cũ]
-│      ├─ Nhãn theo biên bản: «Tự động duyệt tài liệu», «Người duyệt tài liệu của chủ đề này», ô tìm «tìm kiếm theo tên chủ đề», dấu * ở Tên tài liệu / Tên nhóm — ghi nhận ... TLC_03 P3  Note TL 09-08-2024 · Note meeting 02/08/2024 · [PENDING Q-HKG-139]
+│      ├─ admin_A mở «Tạo mới phiên họp» → tab Tài liệu → Thêm chủ đề: «Người duyệt tài liệu chung», khối «Danh sách chủ đề» (ô «Từ khóa» placeholder «Tìm kiếm theo tên chủ đề», Thêm chủ đề, Sắp xếp chủ đề), chủ đề mới tên «Chủ đề chưa đặt tên» + nút xóa, công tắc «Đồng bộ từ phiên họp» Bật · «Cho phép đồng bộ» Tắt · «Tự động duyệt» Bật, «Tên chủ đề *», «Người duyệt tài liệu của chủ đề» (khóa), «Cá nhân/ Đơn vị chuẩn bị», «Cá nhân/ Đơn vị/ Nhóm truy cập tài liệu», «Danh sách tài liệu» (Thêm tài liệu · Thêm nhóm tài liệu), lưới Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Hành động ... TLC_01 P1  ★happy · TLPH_8 · TLPH_9 · TLPH_47 · [Observed KS 2026-10-08]
+│      ├─ Form «Cập nhật phiên họp» → tab «Tài liệu»: cùng khối như Tạo mới; spec UI cũ có thêm Xóa nhóm, Thay đổi thứ tự nhóm, Đồng bộ chủ đề — ghi nhận có / không ... TLC_02 P2  TLPH_171–172 · [PENDING Q-HKG-139] · [Observed KS 2026-10-08]: tab «Tài liệu», chưa thấy Xóa nhóm / Đồng bộ chủ đề
+│      ├─ Nhãn theo biên bản («Tự động duyệt tài liệu», «Người duyệt tài liệu của chủ đề này», «tìm kiếm theo tên chủ đề», dấu * ở Tên tài liệu / Tên nhóm) so với UI thật («Tự động duyệt», «Người duyệt tài liệu của chủ đề», «Tìm kiếm theo tên chủ đề», «Tên nhóm tài liệu *») — ghi nhận ... TLC_03 P3  Note TL 09-08-2024 · Note meeting 02/08/2024 · [PENDING Q-HKG-139] · [Observed KS 2026-10-08]
 │      ├─ Tab / Shift+Tab qua các control theo thứ tự hợp lý; Zoom 80% / 200% không vỡ khung chủ đề và lưới tài liệu ... TLC_04 P3  mục 1 · [PENDING Q-HKG-70]
 │      ├─ Bấm Xóa / Tải xuống / Xem chi tiết ở lưới tài liệu → trang không tự nhảy xuống tab «Sơ đồ chỗ ngồi» ... TLC_05 P2  [EG]  Note demo QTTL 11.10.2024 (lỗi cũ)
 │      ├─ Thêm chủ đề + 1 tài liệu → chuyển sang tab Thông tin rồi quay lại → chủ đề và tài liệu vẫn còn ... TLC_06 P2  [EG]  mục 16
@@ -109,10 +114,10 @@ SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC        
 │  │   ├─ Xóa chủ đề → popup xác nhận → Hủy → chủ đề còn nguyên ........... TLC_15 P2  TLPH_276
 │  │   ├─ Xóa chủ đề đang có 2 tài liệu → Lưu → mở lại: tài liệu đi theo chủ đề — ghi nhận xóa hẳn hay xóa mềm ... TLC_16 P1  [PENDING Q-HKG-138] · [PENDING Q-HKG-73]
 │  │   ├─ Phiên đã Công bố, chủ đề có tài liệu Đã duyệt → Xóa chủ đề — ghi nhận được hay bị chặn ... TLC_17 P2  [PENDING Q-HKG-138]
-│  │   ├─ Thêm chủ đề → Đóng form (hoặc F5) không lưu → mở lại phiên không có chủ đề ... TLC_18 P2  TLPH_16–18 · [PENDING Q-HKG-92]
+│  │   ├─ Thêm chủ đề → Đóng form → hộp hỏi hủy thay đổi → Xác nhận → mở lại phiên không có chủ đề; F5 không lưu → không có chủ đề ... TLC_18 P2  TLPH_16–18 · [PENDING Q-HKG-92] · [Observed KS 2026-10-08]: Đóng khi có thay đổi hiện hộp hỏi hủy thay đổi
 │  │   └─ Phiên đã lưu: thêm chủ đề rồi Đóng → có cảnh báo «Bạn đã có thay đổi» / tự lưu nháp không — ghi nhận ... TLC_19 P3  Note meeting 02/08/2024 · TLPH_178–180 · [PENDING Q-HKG-92]
 │  ├─ [CL]  Tên chủ đề (2.1) .............................................. 13
-│  │   ├─ Để trống Tên chủ đề → Lưu phiên → báo «Tên chủ đề tài liệu là bắt buộc!», phiên không lưu ... TLC_20 P1  TLPH_11 · TLPH_49
+│  │   ├─ Xóa hết tên mặc định «Chủ đề chưa đặt tên» để trống Tên chủ đề → Lưu phiên → báo «Tên chủ đề tài liệu là bắt buộc!», phiên không lưu ... TLC_20 P1  TLPH_11 · TLPH_49 · [Observed KS 2026-10-08]: chủ đề mới có tên mặc định
 │  │   ├─ Tên toàn khoảng trắng → như để trống ............................ TLC_21 P2  mục 2.1
 │  │   ├─ Tên «  CĐ trim  » → lưu đã cắt khoảng trắng đầu/cuối ............ TLC_22 P3  mục 2.1
 │  │   ├─ Tên đúng 256 ký tự → lưu đủ 256 ................................. TLC_23 P1  [BVA]  TLPH_54 «Không được dài quá 256 ký tự!»
@@ -172,14 +177,14 @@ SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC        
 │      ├─ Truy cập CĐ1 = thanh_vien → thanh_vien thấy tài liệu Đã duyệt của CĐ1, ho_tro (thành phần phiên) không thấy ... TLC_66 P1  ★happy · TLPH_67–68
 │      ├─ Để trống truy cập → mọi thành phần phiên thấy tài liệu Đã duyệt ... TLC_67 P1  TLPH_12 · TLPH_67
 │      ├─ Chọn nhiều, không chọn trùng .................................... TLC_68 P3  TLPH_70–73
-│      ├─ Bật «Đồng bộ từ cuộc họp» → chủ trì, thư ký, người tham gia, khách mời, hỗ trợ tự vào ô truy cập, không xóa được ... TLC_69 P1  TLPH_44
-│      ├─ Thêm tay nguoi_uy_quyen (ngoài thành phần) vào truy cập → Tắt «Đồng bộ từ cuộc họp» → thành phần bị gỡ, nguoi_uy_quyen còn ... TLC_70 P1  TLPH_45–46
+│      ├─ Bật «Đồng bộ từ phiên họp» (mặc định Bật) → chủ trì, thư ký, người tham gia, khách mời, hỗ trợ tự vào ô truy cập, không xóa được ... TLC_69 P1  TLPH_44
+│      ├─ Thêm tay nguoi_uy_quyen (ngoài thành phần) vào truy cập → Tắt «Đồng bộ từ phiên họp» → thành phần bị gỡ, nguoi_uy_quyen còn ... TLC_70 P1  TLPH_45–46
 │      ├─ Đồng bộ đang Bật, thêm ho_tro ở tab Thông tin → ô truy cập tự có ho_tro ... TLC_71 P2  TLPH_44 · Note TL 09-08-2024 · [PENDING Q-HKG-102]
 │      └─ Truy cập chủ đề đồng bộ xuống truy cập của tài liệu / nhóm thêm sau ... TLC_72 P2  TLPH_87 · Note meeting 02/08/2024
 │
-├─ UC-05  Công tắc chủ đề & luồng duyệt .................................. 25
+├─ UC-05  Công tắc chủ đề & luồng duyệt .................................. 30
 │  ├─ [CL]  Toggle «Tự động duyệt» điều khiển Người duyệt chủ đề (8.3) .... 5
-│  │   ├─ Mặc định Bật → ô Người duyệt chủ đề bị vô hiệu .................. TLC_73 P1  ★happy · TLPH_47 · Note TL 09-08-2024
+│  │   ├─ Mặc định Bật → ô «Người duyệt tài liệu của chủ đề» bị vô hiệu ... TLC_73 P1  ★happy · TLPH_47 · Note TL 09-08-2024 · [Observed KS 2026-10-08]
 │  │   ├─ Tắt → ô Người duyệt chủ đề mở ................................... TLC_74 P1  TLPH_48
 │  │   ├─ Đã chọn người duyệt chủ đề → Bật lại → ghi nhận người đã chọn bị xóa hay giữ (mờ), lưu ra sao ... TLC_75 P2  [EG]  [PENDING Q-HKG-136]
 │  │   ├─ Tắt → Lưu → mở lại vẫn Tắt ...................................... TLC_76 P2  mục 8.1
@@ -203,11 +208,17 @@ SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC        
 │  │   ├─ Đang Bật, thêm tài liệu mới vào chủ đề → nội dung tự cập nhật ... TLC_91 P2  TLPH_43
 │  │   ├─ Form Chỉnh sửa: nút «Đồng bộ chủ đề» → «Đồng bộ chủ đề thành công» ... TLC_92 P2  TLPH_190 · [Spec UI cũ]
 │  │   └─ Hai hàng không mã, kỳ vọng trống trong report — ghi nhận hành vi ... TLC_93 P3  TLPH R65 · TLPH R66 · [PENDING Q-HKG-140]
-│  └─ [DT]  Công tắc «Chuẩn bị tài liệu sau khi công bố» — hiệu lực lên người chuẩn bị ... 4
-│      ├─ Tắt → thanh_vien (người chuẩn bị) tải tài liệu khi phiên Chờ duyệt (chưa công bố) → được ... TLC_94 P1  TSP-BR11 · README §4.1 · HKG_REG_015 · công tắc kiểm ở HKG_TSP_105–109
-│      ├─ Tắt → sau Công bố vẫn tải được .................................. TLC_95 P1  TSP-BR11
-│      ├─ Bật → trước Công bố bị chặn — ghi nhận cách chặn (ẩn nút / báo lỗi / API 4xx) ... TLC_96 P1  TSP-BR11 · HKG_REG_016 · [PENDING Q-HKG-141]
-│      └─ Bật → sau Công bố tải được ...................................... TLC_97 P1  TSP-BR11
+│  ├─ [DT]  Công tắc «Chuẩn bị tài liệu sau khi công bố» — hiệu lực lên người chuẩn bị ... 4
+│  │   ├─ Tắt → thanh_vien (người chuẩn bị) tải tài liệu khi phiên Chờ duyệt (chưa công bố) → được ... TLC_94 P1  TSP-BR11 · README §4.1 · HKG_REG_015 · công tắc kiểm ở HKG_TSP_105–109
+│  │   ├─ Tắt → sau Công bố vẫn tải được .................................. TLC_95 P1  TSP-BR11
+│  │   ├─ Bật → trước Công bố bị chặn — ghi nhận cách chặn (ẩn nút / báo lỗi / API 4xx) ... TLC_96 P1  TSP-BR11 · HKG_REG_016 · [PENDING Q-HKG-141]
+│  │   └─ Bật → sau Công bố tải được ...................................... TLC_97 P1  TSP-BR11
+│  └─ [EG]  Bổ sung sau Jordan review 2026-10-08 .......................... 5
+│      ├─ «Đồng bộ từ phiên họp» Tắt → gỡ thẻ «Hỗ trợ» → Lưu → Bật lại → ô truy cập đủ 4 thành phần → Lưu → mở lại ... TLC_98 P2  [CL]  TLPH_44–46 · R-46 · [Jordan W4 #7]
+│      ├─ Form «Tạo mới phiên họp»: thêm chủ đề (tên, Tự động duyệt Tắt, người chuẩn bị) rồi Lưu một lần → mở lại đủ ... TLC_99 P1  [CL]  TLPH_8 · TLPH_10 · [PENDING Q-HKG-148] · [Jordan W4 #8]
+│      ├─ Hai chủ đề cùng tên mặc định «Chủ đề chưa đặt tên» → Lưu → báo trùng tên ... TLC_100 P2  TLPH_50 (BR01 trùng tên) · [Observed KS 2026-10-08]: chủ đề mới có tên mặc định · [Jordan W4 TC phát sinh]
+│      ├─ Giữ tên mặc định «Chủ đề chưa đặt tên» → Lưu → mở lại — ghi nhận ... TLC_101 P3  TLPH_11 · TLPH_49 · [Observed KS 2026-10-08] · [Jordan W4 TC phát sinh]
+│      └─ Tự động duyệt Tắt, có cả hai người duyệt → người duyệt chung duyệt trước tầng chủ đề → chưa «Đã duyệt» ... TLC_102 P1  [DT]  TLPH_15 · L-01 · [Jordan W4 #2]
 │
 └─ [ET]  Charter ET-W4-TLC · bật / tắt Tự động duyệt, Đồng bộ theo nhiều thứ tự, đổi người duyệt khi đã có tài liệu Chờ duyệt · 30 phút
 ```
@@ -221,7 +232,7 @@ SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC        
 | UC-02 Chủ đề tài liệu | – | 2 | – | – | 1 | 33 | – | – |
 | UC-03 Người duyệt tài liệu | – | – | – | – | – | 16 | – | – |
 | UC-04 Người chuẩn bị & người truy cập | – | – | – | – | – | 13 | – | – |
-| UC-05 Công tắc chủ đề & luồng duyệt | – | – | 11 | 4 | 1 | 9 | – | – |
+| UC-05 Công tắc chủ đề & luồng duyệt | – | – | 12 | 4 | 3 | 11 | – | – |
 <!-- /TECH -->
 
 ### 2.4 Bảng happy path
@@ -253,7 +264,7 @@ SHEET: Tài liệu phiên - Chủ đề, duyệt          prefix HKG_TLC        
 
 ---
 
-## 3. Sheet «Tài liệu phiên - Tệp, nhóm» — prefix `HKG_TLT_` — **102 TC**
+## 3. Sheet «Tài liệu phiên - Tệp, nhóm» — prefix `HKG_TLT_` — **107 TC**
 
 Tab Tài liệu trong form phiên — phần **tệp**: tải lên, popup Sửa tài liệu, nhóm tài liệu, xem / tải / đổi tên / xóa, quyền & ATTT (UC-06…10 của plan sheet 10). Nếu Q-HKG-155 trả lời «popup dùng chung» thì đây là nơi **duy nhất** kiểm trường upload; panel Quản trị chỉ smoke.
 
@@ -283,18 +294,18 @@ Tab Tài liệu trong form phiên — phần **tệp**: tải lên, popup Sửa 
 | ho_tro / khách mời | ✗ | ○ chưa nêu | ○ | ✗ | ✗ | Q-HKG-01, Q-HKG-158 |
 | nguoi_uy_quyen (ngoài phiên) | ✗ | ✗ | ✗ | ✗ | ✗ | mục 19 |
 
-**Ngưỡng:** spec sheet 10 **không ghi** dung lượng tối đa, số file, tổng dung lượng, độ dài tên tài liệu → TLT_17–TLT_19 [MAX_SIZE], TLT_21–TLT_23 [MAX_FILES] / [MAX_TOTAL_SIZE], TLT_41 [MAX_LEN] đang `⚠0`. **Mâu thuẫn chéo sheet:** report Quản trị (QTPH R142–144) và Tài liệu cá nhân (TLCN_58) ghi **50MB** — sheet «Trong phiên - Tài liệu» đang dùng 50MB (TLP_81–TLP_84). Xem §13 câu 3.
+**Ngưỡng:** spec sheet 10 **không ghi** dung lượng tối đa, số file, tổng dung lượng, độ dài tên tài liệu → TLT_12–TLT_14 [MAX_SIZE], TLT_16–TLT_18 [MAX_FILES] / [MAX_TOTAL_SIZE], TLT_36 [MAX_LEN] đang `⚠0`. **Mâu thuẫn chéo sheet:** report Quản trị (QTPH R142–144) và Tài liệu cá nhân (TLCN_58) ghi **50MB** — sheet «Trong phiên - Tài liệu» đang dùng 50MB (TLP_81–TLP_84). Xem §13 câu 3.
 
 ### 3.2 Cây
 
 ```
-SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          102 TC + 1 charter
+SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          107 TC + 1 charter
 │
 ├─ UC-01  Thêm tài liệu (upload) ......................................... 35
 │  ├─ [CL]  Popup Thêm tài liệu (14) ...................................... 3
-│  │   ├─ Thêm tài liệu → «Tải lên từ thiết bị» → chọn `valid/` PDF 1MB (shared/upload-fixtures) → hiện ở lưới → Lưu phiên → mở lại còn, tải về đúng nội dung (so hash) ... TLT_01 P0  ★happy · TLPH_75–76 · D-03
-│  │   ├─ Popup có đủ 2 lựa chọn «Tải lên từ thiết bị» / «Chọn từ thư viện tài liệu cá nhân» ... TLT_02 P2  TLPH_75
-│  │   └─ Hộp chọn file lọc theo định dạng — ghi nhận danh sách `accept` thật ... TLT_03 P1  TLPH_77 · [PENDING Q-HKG-129]
+│  │   ├─ Thêm tài liệu → chọn `valid/` PDF 1MB (shared/upload-fixtures) → «File chờ xác nhận (1)» → Xác nhận → hiện ở lưới → Lưu phiên → mở lại còn, tải về đúng nội dung (so hash) ... TLT_01 P0  ★happy · TLPH_75–76 · D-03 · [Observed KS 2026-10-08]: 3/3 lượt file mất sau Lưu (files = []) — FAIL tiềm năng, chưa log bug
+│  │   ├─ Popup «Thêm tài liệu»: chữ «Kéo file từ máy vào để xem trước. Bấm Xác nhận mới gắn tài liệu vào phiên họp.», vùng kéo thả / bấm chọn, danh sách đuôi, «Tối đa 50MB», nút «Chọn từ thư viện tài liệu», khối «File chờ xác nhận (n)» mỗi file có Xem · Tải xuống, Hủy · Xác nhận — chép nguyên văn; Hủy → không gắn file nào ... TLT_02 P2  TLPH_75 · [Observed KS 2026-10-08] · [Spec UI cũ: 2 lựa chọn Tải lên từ thiết bị / Chọn từ thư viện]
+│  │   └─ Hộp chọn file lọc theo định dạng — ghi nhận `accept` thật và so với danh sách popup hiện «txt, doc, docx, xls, xlsx, pdf, jpg, jpeg, png, webp, svg, mov, mp3, mp4, pptx, ppt» ... TLT_03 P1  TLPH_77 · [PENDING Q-HKG-129] · [Observed KS 2026-10-08]
 │  ├─ [EP]  Định dạng file (10.1) — mỗi đuôi một case ..................... 12
 │  │   ├─ Tải `.docx` → nhận .............................................. TLT_04 P1  TLPH_77 · TLPH_139
 │  │   ├─ Tải `.xlsx` và `.xls`, `.doc` → nhận ............................ TLT_05 P2  TLPH_77
@@ -303,14 +314,14 @@ SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          102 TC
 │  │   ├─ Tải `.pptx` / `.ppt` — TLPH_77 không có, TLPH_139 có — ghi nhận ... TLT_08 P1  [PENDING Q-HKG-129]
 │  │   ├─ Tải `.txt`, `.mp3`, `.mov`, `.webp`, `.svg` (chỉ TLPH_139 có) — ghi nhận từng đuôi ... TLT_09 P2  [PENDING Q-HKG-129]
 │  │   ├─ Tải `.html` → bị chặn ........................................... TLT_10 P1  Note demo QTTL 04.10.2024 «không dùng file html» · [security]
-│  │   ├─ Tải `.exe` → bị chặn, báo lỗi rõ ................................ TLT_11 P0  mục 10.1 · [security]
+│  │   ├─ Tải `.exe` → bị chặn, báo lỗi rõ ................................ TLT_11 P0  mục 10.1 · [Jordan W4 #33] QA bỏ lane security — kiểm chức năng, chạy lượt thường
 │  │   ├─ File `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → bị chặn .... TLT_12 P0  mục 10.1 · [PENDING Q-HKG-132] · [security]
 │  │   ├─ File không có đuôi → bị chặn hoặc báo lỗi ....................... TLT_13 P2  mục 10.1
 │  │   ├─ File hai đuôi `bao-cao.pdf.exe` → bị chặn ....................... TLT_14 P1  mục 10.1 · [security]
 │  │   └─ Đuôi viết HOA `.PDF` → xử lý như `.pdf` ......................... TLT_15 P3  mục 10.1
 │  ├─ [BVA]  Dung lượng (10.1) ............................................ 4
-│  │   ├─ File 0 byte (empty/) → không tạo bản ghi rỗng — ghi nhận chặn hay nhận ... TLT_16 P1  mục 10.1 · K-02 · [PENDING Q-HKG-132]
-│  │   ├─ File đúng [MAX_SIZE] → nhận ..................................... TLT_17 P1  ⚠0 · [PENDING Q-HKG-26]
+│  │   ├─ File 0 byte (empty/) → bị chặn, toast «File rỗng, không thể tải lên», không thêm vào «File chờ xác nhận» ... TLT_16 P1  mục 10.1 · K-02 · [Observed KS 2026-10-08]
+│  │   ├─ File đúng [MAX_SIZE] → nhận ..................................... TLT_17 P1  ⚠0 · [PENDING Q-HKG-26] · [Observed KS 2026-10-08]: popup ghi «Tối đa 50MB» — chưa dùng làm ngưỡng (§13 câu 3)
 │  │   ├─ File [MAX_SIZE]+1 byte → chặn, báo lỗi rõ, không 5xx / 413 trang trắng ... TLT_18 P1  ⚠0 · [PENDING Q-HKG-26] · R-28
 │  │   └─ File [MAX_SIZE]−1 byte → nhận ................................... TLT_19 P2  ⚠0 · [PENDING Q-HKG-26]
 │  ├─ [EP]  Nhiều file (10.2) ............................................. 8
@@ -328,14 +339,14 @@ SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          102 TC
 │  │   ├─ Tên file «Báo cáo quý 3 #&%;.pdf» → giữ nguyên tên có dấu và ký tự đặc biệt khi hiển thị và tải về ... TLT_30 P2  TLPH_155 · filename-edge/
 │  │   └─ Tên file có emoji «📄 tai-lieu.pdf» — ghi nhận ................... TLT_31 P3  R-36 · [PENDING Q-HKG-85]
 │  └─ [CL]  Chọn từ thư viện tài liệu cá nhân ............................. 4
-│      ├─ Tải trước `QA-AUTOTEST <MÃ> <RUN_ID> TV.pdf` vào Thư viện tài liệu → popup «Chọn từ thư viện tài liệu cá nhân» → chọn → hiện ở lưới ... TLT_32 P1  ★happy · TLPH_78 · D-15 · R-38
+│      ├─ Tải trước `QA-AUTOTEST <MÃ> <RUN_ID> TV.pdf` vào Thư viện tài liệu → popup Thêm tài liệu → «Chọn từ thư viện tài liệu» → chọn → hiện ở lưới ... TLT_32 P1  ★happy · TLPH_78 · D-15 · R-38 · [Observed KS 2026-10-08]
 │      ├─ Chọn nhiều file từ thư viện ..................................... TLT_33 P2  TLPH_79
 │      ├─ Tìm theo tên file trong popup thư viện; không có → «Không tìm thấy kết quả» ... TLT_34 P2  TLPH_80
 │      └─ Xóa file gốc trong thư viện sau khi đã gắn vào phiên → tài liệu phiên còn hay mất — ghi nhận ... TLT_35 P2  [PENDING Q-HKG-145]
 │
 ├─ UC-02  Sửa tài liệu (popup «Sửa tài liệu») ............................ 17
 │  ├─ [CL]  Popup Sửa tài liệu (14) ....................................... 6
-│  │   ├─ Xem chi tiết tài liệu → popup «Sửa tài liệu»: Tên, xóa / tải / sửa file, toggle «Tài liệu không công khai», Hạn truy cập dd/mm/yyyy, Truy cập, Lưu, Hủy → thêm thanh_vien vào Truy cập → Lưu → «Lưu tài liệu thành công» ... TLT_36 P1  ★happy · TLPH_85–87
+│  │   ├─ Nút hàng tài liệu (Observed: Đổi tên · Xem file · Thêm hành động) → mở popup «Sửa tài liệu» (ghi đường mở thật): Tên, xóa / tải / sửa file, toggle «Tài liệu không công khai», Hạn truy cập dd/mm/yyyy, Truy cập, Lưu, Hủy → thêm thanh_vien vào Truy cập → Lưu → «Lưu tài liệu thành công» ... TLT_36 P1  ★happy · TLPH_85–87
 │  │   ├─ Truy cập mặc định kế thừa từ chủ đề ............................. TLT_37 P2  TLPH_87
 │  │   ├─ Sửa rồi Hủy → không đổi gì ...................................... TLT_38 P2  TLPH_89
 │  │   ├─ Bấm ra ngoài popup / Esc — ghi nhận ............................. TLT_39 P3  TLPH_90 · [PENDING Q-HKG-68]
@@ -357,7 +368,7 @@ SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          102 TC
 │
 ├─ UC-03  Nhóm tài liệu .................................................. 14
 │  ├─ [CL]  Popup «Nhóm tài liệu» (14) .................................... 5
-│  │   ├─ Thêm nhóm tài liệu → tên `QA-AUTOTEST <MÃ> <RUN_ID> Nhóm1` + 2 file (pdf, docx) → Lưu → «Lưu nhóm tài liệu thành công», lưới có cột Nhóm ... TLT_53 P1  ★happy · TLPH_103–107
+│  │   ├─ Thêm nhóm tài liệu → popup «Nhóm tài liệu» (Tên nhóm tài liệu *, Danh sách tài liệu + Thêm tài liệu, Hạn truy cập, công tắc «Nhóm tài liệu không công khai», Cá nhân/ Đơn vị/ Nhóm truy cập, «Đồng bộ từ chủ đề», Lưu · Hủy) → tên `QA-AUTOTEST <MÃ> <RUN_ID> Nhóm1` + 2 file (pdf, docx) → Lưu → «Lưu nhóm tài liệu thành công», nhóm hiện trong chủ đề ... TLT_53 P1  ★happy · TLPH_103–107 · [Observed KS 2026-10-08]
 │  │   ├─ Hủy → không tạo nhóm; spec toast «Lưu nhóm tài liệu không thành công» — ghi nhận chữ ... TLT_54 P3  TLPH_108 · [PENDING Q-HKG-144]
 │  │   ├─ Hộp chọn file của nhóm chỉ hiện doc, docx, xls, xlsx, pdf (ảnh bị ẩn) — khác tài liệu đơn — ghi nhận ... TLT_55 P1  TLPH_105 · [PENDING Q-HKG-129]
 │  │   ├─ Nhóm không có file nào → Lưu — ghi nhận ......................... TLT_56 P2  [PENDING Q-HKG-144]
@@ -421,6 +432,14 @@ SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          102 TC
 │      ├─ Bấm Lưu 2 lần nhanh → không nhân đôi chủ đề / tài liệu .......... TLT_101 P2  mục 13.1
 │      └─ Hai admin cùng sửa tab Tài liệu của một phiên — ghi nhận ghi đè ... TLT_102 P3  [PENDING Q-HKG-81]
 │
+├─ UC-06  Bổ sung sau review Jordan W4 ................................... 5
+│  └─ [CL]  TC phát sinh sau review (R-64 — nối cuối) ..................... 5
+│      ├─ Tải PDF vào phiên Công bố → Lưu → mở lại còn file, GET cấu hình có file, SHA-256 khớp (case gốc «file mất sau Lưu» ở phiên Công bố) ... TLT_103 P0  TLPH_75–76 · R-55 · [Observed KS 2026-10-08]: file mất sau Lưu ở phiên Công bố · [Jordan W4 #20]
+│      ├─ Hạn truy cập gõ tay «abc» → không nhận .......................... TLT_104 P2  [EP]  mục 5 · R-51 · tách từ HKG_TLT_51 · [Jordan W4 #22]
+│      ├─ Đổi tên tại lưới thành 3 dấu cách → không cho lưu ............... TLT_105 P2  TLPH_161 · tách từ HKG_TLT_79 · [Jordan W4 #23]
+│      ├─ Đổi tên tại lưới → Lưu phiên → mở lại vẫn tên mới ............... TLT_106 P1  TLPH_158 · [Jordan W4 #37]
+│      └─ Popup «Sửa tài liệu»: tên toàn khoảng trắng → không lưu được (như để trống) ... TLT_107 P2  mục 2.1 · Note TL 09-08-2024 · [Jordan W4 TC phát sinh]
+│
 └─ [ET]  Charter ET-W4-TLT · kéo thả file từ hệ điều hành, upload khi đang đổi chủ đề, đổi Hạn truy cập sau Công bố, DevTools Network xem request upload · 30 phút
 ```
 
@@ -434,35 +453,36 @@ SHEET: Tài liệu phiên - Tệp, nhóm          prefix HKG_TLT          102 TC
 | UC-03 Nhóm tài liệu | – | 2 | 2 | – | 2 | 8 | – | – |
 | UC-04 Xem · tải · đổi tên · xóa tài liệu | – | – | – | – | – | 18 | – | – |
 | UC-05 Quyền theo vai trò & an toàn thông tin | – | – | – | – | 9 | – | 9 | – |
+| UC-06 Bổ sung sau review Jordan W4 | 1 | – | – | – | – | 4 | – | – |
 <!-- /TECH -->
 
 ### 3.4 Bảng happy path
 
 | UC | Đầu vào hợp lệ điển hình | Biến thể hợp lệ | Vai trò | Vòng đời phiên |
 |---|---|---|---|---|
-| UC-01 Upload | 1 PDF 1MB từ thiết bị TLT_01 | docx TLT_04 · xlsx / xls / doc TLT_05 · ảnh TLT_06 · mp4 TLT_07 · 3 file một lần TLT_20 · từ thư viện TLT_32 · tên có dấu TLT_30 | admin_A TLT_01 | Bản nháp TLT_01 |
-| UC-02 Sửa tài liệu | thêm truy cập → Lưu TLT_36 | kế thừa TLT_37 · không công khai TLT_42 · hạn ngày mai TLT_47 · không hạn TLT_46 | admin_A | Bản nháp |
-| UC-03 Nhóm | Nhóm1 + 2 file TLT_53 | 256 ký tự TLT_61 · không công khai / hạn TLT_65–TLT_66 | admin_A | Bản nháp |
-| UC-04 Xem / tải / đổi tên / xóa | xem PDF TLT_67 · tải TLT_74 · đổi tên TLT_77 · xóa TLT_84 | docx / xlsx TLT_68 · ảnh / video TLT_69 · zip nhóm TLT_76 · trùng tên → `(1)` TLT_80 | admin_A · chu_tri TLT_85 · thanh_vien TLT_91 | Bản nháp · Công bố |
-| UC-05 Quyền | chu_tri xem / tải TLT_85 | thu_ky TLT_86 · người duyệt TLT_87–TLT_88 · người chuẩn bị TLT_89 · thành viên TLT_91 | 7 alias (khách mời — chưa có tài khoản, Q-HKG-01) | Công bố |
+| UC-01 Upload | 1 PDF 1MB từ thiết bị TLC_98 | docx TLC_101 · xlsx / xls / doc TLC_102 · ảnh TLT_01 · mp4 TLT_02 · 3 file một lần TLT_15 · từ thư viện TLT_27 · tên có dấu TLT_25 | admin_A TLC_98 | Bản nháp TLC_98 |
+| UC-02 Sửa tài liệu | thêm truy cập → Lưu TLT_31 | kế thừa TLT_32 · không công khai TLT_37 · hạn ngày mai TLT_42 · không hạn TLT_41 | admin_A | Bản nháp |
+| UC-03 Nhóm | Nhóm1 + 2 file TLT_48 | 256 ký tự TLT_56 · không công khai / hạn TLT_60–TLT_61 | admin_A | Bản nháp |
+| UC-04 Xem / tải / đổi tên / xóa | xem PDF TLT_62 · tải TLT_69 · đổi tên TLT_72 · xóa TLT_79 | docx / xlsx TLT_63 · ảnh / video TLT_64 · zip nhóm TLT_71 · trùng tên → `(1)` TLT_75 | admin_A · chu_tri TLT_80 · thanh_vien TLT_86 | Bản nháp · Công bố |
+| UC-05 Quyền | chu_tri xem / tải TLT_80 | thu_ky TLT_81 · người duyệt TLT_82–TLT_83 · người chuẩn bị TLT_84 · thành viên TLT_86 | 7 alias (khách mời — chưa có tài khoản, Q-HKG-01) | Công bố |
 
 ### 3.5 Ma trận control
 
 | Control | Mặc định | Hợp lệ điển hình | Biến thể hợp lệ | Không hợp lệ | Biên |
 |---|---|---|---|---|---|
-| Upload từ thiết bị (nhiều file) | lọc `accept` TLT_03 | 1 PDF TLT_01 | docx TLT_04 · xlsx / xls / doc TLT_05 · ảnh TLT_06 · mp4 TLT_07 · `.PDF` TLT_15 · 3 file TLT_20 · tên có dấu TLT_30 | html TLT_10 · exe TLT_11 · đổi đuôi TLT_12 · không đuôi TLT_13 · 2 đuôi TLT_14 · lô lẫn TLT_24 · 0 byte TLT_16 · PDF hỏng TLT_28 | ⚠0 [MAX_SIZE] ±1 TLT_17–TLT_19 · ⚠0 [MAX_FILES] ±1 TLT_21–TLT_22 · ⚠0 [MAX_TOTAL_SIZE] TLT_23 · tên 255 ký tự TLT_29 |
-| Chọn từ thư viện cá nhân | – | 1 file TLT_32 | nhiều TLT_33 · tìm TLT_34 | không có TLT_34 | – |
-| Tên tài liệu (popup Sửa / đổi tên) | tên file gốc | đổi tên TLT_77 | trùng khác đuôi TLT_82 · trùng cùng đuôi → `(1)` TLT_80 | trống TLT_40, TLT_79 · `<script>` TLT_83 | ⚠0 [MAX_LEN] TLT_41 |
-| Toggle Tài liệu không công khai | ghi nhận TLT_36 | Bật + truy cập TLT_42 | Tắt TLT_43 · người ngoài quyền chủ đề TLT_44 | – | – |
-| Hạn truy cập (date picker) | trống = vĩnh viễn TLT_46 | ngày mai TLT_47 | – | hôm qua TLT_48 · gõ sai TLT_51 · trước ngày họp TLT_50 | hôm nay TLT_49 · hết hạn TLT_52 |
-| Tên nhóm | trống | `… Nhóm1` TLT_53 | trim TLT_60 | trống TLT_58 · khoảng trắng TLT_59 · HTML TLT_63 · trùng TLT_64 | 256 TLT_61 · 257 TLT_62 |
-| Dialog xem tài liệu | – | PDF TLT_67 | docx / xlsx TLT_68 · ảnh / video TLT_69 | ppt TLT_70 · SVG có script TLT_73 | 1 tài liệu không có < > TLT_71 · 45–50MB TLT_72 |
-| Nút Tải xuống | – | 1 tài liệu TLT_74 | zip nhóm TLT_76 | tên dạng JS TLT_75 | – |
-| Nút Lưu (phiên) | – | Gửi Duyệt TLT_100 | – | bấm 2 lần TLT_101 | đồng thời TLT_102 |
+| Upload từ thiết bị (nhiều file) | lọc `accept` TLC_100 | 1 PDF TLC_98 | docx TLC_101 · xlsx / xls / doc TLC_102 · ảnh TLT_01 · mp4 TLT_02 · `.PDF` TLT_10 · 3 file TLT_15 · tên có dấu TLT_25 | html TLT_05 · exe TLT_06 · đổi đuôi TLT_07 · không đuôi TLT_08 · 2 đuôi TLT_09 · lô lẫn TLT_19 · 0 byte TLT_11 · PDF hỏng TLT_23 | ⚠0 [MAX_SIZE] ±1 TLT_12–TLT_14 · ⚠0 [MAX_FILES] ±1 TLT_16–TLT_17 · ⚠0 [MAX_TOTAL_SIZE] TLT_18 · tên 255 ký tự TLT_24 |
+| Chọn từ thư viện cá nhân | – | 1 file TLT_27 | nhiều TLT_28 · tìm TLT_29 | không có TLT_29 | – |
+| Tên tài liệu (popup Sửa / đổi tên) | tên file gốc | đổi tên TLT_72 | trùng khác đuôi TLT_77 · trùng cùng đuôi → `(1)` TLT_75 | trống TLT_35, TLT_74 · `<script>` TLT_78 | ⚠0 [MAX_LEN] TLT_36 |
+| Toggle Tài liệu không công khai | ghi nhận TLT_31 | Bật + truy cập TLT_37 | Tắt TLT_38 · người ngoài quyền chủ đề TLT_39 | – | – |
+| Hạn truy cập (date picker) | trống = vĩnh viễn TLT_41 | ngày mai TLT_42 | – | hôm qua TLT_43 · gõ sai TLT_46 · trước ngày họp TLT_45 | hôm nay TLT_44 · hết hạn TLT_47 |
+| Tên nhóm | trống | `… Nhóm1` TLT_48 | trim TLT_55 | trống TLT_53 · khoảng trắng TLT_54 · HTML TLT_58 · trùng TLT_59 | 256 TLT_56 · 257 TLT_57 |
+| Dialog xem tài liệu | – | PDF TLT_62 | docx / xlsx TLT_63 · ảnh / video TLT_64 | ppt TLT_65 · SVG có script TLT_68 | 1 tài liệu không có < > TLT_66 · 45–50MB TLT_67 |
+| Nút Tải xuống | – | 1 tài liệu TLT_69 | zip nhóm TLT_71 | tên dạng JS TLT_70 | – |
+| Nút Lưu (phiên) | – | Gửi Duyệt TLT_95 | – | bấm 2 lần TLT_96 | đồng thời TLT_97 |
 
 ---
 
-## 4. Sheet «Quản trị phiên» — prefix `HKG_QTP_` — **100 TC**
+## 4. Sheet «Quản trị phiên» — prefix `HKG_QTP_` — **106 TC**
 
 Panel Quản trị phiên (3 tab). **Chủ của vòng đời duyệt end-to-end** (Chờ duyệt → Duyệt / Từ chối + lý do → hiển thị theo vai trò): sheet tài liệu khác trỏ về HKG_QTP_32, 44, 55, không sinh lại.
 
@@ -494,7 +514,7 @@ Panel Quản trị phiên (3 tab). **Chủ của vòng đời duyệt end-to-end
 ### 4.2 Cây
 
 ```
-SHEET: Quản trị phiên          prefix HKG_QTP          100 TC + 1 charter
+SHEET: Quản trị phiên          prefix HKG_QTP          106 TC + 1 charter
 │
 ├─ UC-01  Mở panel Quản trị & quyền truy cập ............................. 10
 │  ├─ [AUTHZ]  Vai trò mở được panel (MHQT_1–3, QTTL_1–7) ................. 8
@@ -513,9 +533,9 @@ SHEET: Quản trị phiên          prefix HKG_QTP          100 TC + 1 charter
 ├─ UC-02  Tab Tài liệu — giao diện & lưới ................................ 7
 │  └─ [CL]  Giao diện chung, bộ đếm, lưới (mục 1, 15) ..................... 7
 │      ├─ Phiên có 3 tài liệu (TL1 Đã duyệt · TL2 Bị từ chối · TL3 Chờ duyệt): bộ đếm «Tổng 3 | Đã duyệt 1 | Từ chối 1 | Chờ duyệt 1», số dòng khớp, nhãn trạng thái đúng từng dòng ... QTP_11 P1  ★happy · QTPH R28 · R126–129
-│      ├─ Mặc định tab Tài liệu: tên phiên, «dd/mm/yy _ hh:mm - hh:mm _ trạng thái», ô tìm, bộ đếm, cột Tiêu đề · Hạn truy cập · Trạng thái · Hành động, có cột Thành phần chuẩn bị ... QTP_12 P2  QTPH R28 · [Observed IMPACT 2026-10-06: có cột Thành phần chuẩn bị] · [Spec UI cũ]
+│      ├─ Mặc định tab Tài liệu: header tên phiên + «dd/mm/yyyy hh:mm - hh:mm» + badge trạng thái + nút Bắt đầu phiên họp, «Lọc theo thành phần chuẩn bị», bộ đếm Tổng · Đã duyệt · Từ chối · Chờ duyệt, nút Duyệt · Từ chối, cột Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Trạng thái · Hành động, cây Phiên › Chủ đề / Nội dung ... QTP_12 P2  QTPH R28 · [Observed KS 2026-10-08] · [Spec UI cũ]
 │      ├─ Phiên chưa có tài liệu nào → Tổng 0, không có dòng ma, không lỗi ... QTP_13 P1  QTPH R131 (Fail ở report) · L-01 ADO #7981 «Tổng 0 dòng ma»
-│      ├─ Tài liệu nằm đúng nhánh Nội dung › Chủ đề › Nhóm tài liệu (phiên 2 nội dung ND1 QA · ND2 QA) ... QTP_14 P2  QTPH R115 · R131 · [Spec UI cũ] · [PENDING Q-HKG-148]
+│      ├─ Tài liệu nằm đúng nhánh Nội dung › Chủ đề › Nhóm tài liệu (phiên 2 nội dung ND1 QA · ND2 QA) ... QTP_14 P2  QTPH R115 · R131 · [Spec UI cũ] · [PENDING Q-HKG-148 — phần Nhóm] · [Observed KS 2026-10-08]: cây có cấp Chủ đề
 │      ├─ Hover dòng đổi màu nền; tooltip đúng tên cho từng icon Duyệt · Từ chối · Xem · Xem lý do từ chối · Tải xuống · Xóa · Chỉnh sửa ... QTP_15 P3  QTPH R29 · checklist 15.1
 │      ├─ Tổng thể giao diện tab Tài liệu (bố cục, font, chính tả); zoom 80% / 200% không vỡ ... QTP_16 P3  QTPH R27 · mục 1
 │      └─ Phiên 30 tài liệu → cuộn trong lưới, không phân trang, thao tác Duyệt vẫn được — ghi nhận thời gian tải (30 là mẫu, không phải ngưỡng) ... QTP_17 P3  [EG]  QTPH R257 (Fail, lỗi khách #4679) · Note Tài liệu 09-08-2024 «bỏ phân trang»
@@ -526,11 +546,11 @@ SHEET: Quản trị phiên          prefix HKG_QTP          100 TC + 1 charter
 │  │   ├─ Tìm tên nội dung «ND1 QA» → hiện nội dung kèm toàn bộ tài liệu của nội dung (có nhóm tài liệu thì kèm tài liệu trong nhóm) ... QTP_19 P2  QTPH R113 · R115 · [Spec UI cũ] · [PENDING Q-HKG-148]
 │  │   ├─ Tìm «không-tồn-tại-QA» → «Không có giá trị hợp lệ», không lỗi ... QTP_20 P2  QTPH R112 · [chữ: PENDING Q-HKG-107]
 │  │   ├─ Tìm «tl1 qa» (chữ thường) → ra TL1 QA; «TL1 QA» không dấu với tên có dấu — ghi nhận ... QTP_21 P3  [EP]  QTPH R34 · [PENDING Q-HKG-76]
-│  │   ├─ Từ khóa «%», «_», «</table>», emoji → không lỗi, không trả về toàn bộ danh sách, chữ hiện dạng text ... QTP_22 P2  [EG]  QTPH R33 · R35 · [PENDING Q-HKG-85]
+│  │   ├─ Từ khóa «%», «T_1» («_» không thành ký tự đại diện), «</table>» → không lỗi, không trả về toàn bộ danh sách, chữ hiện dạng text (emoji → QTP_101) ... QTP_22 P2  [EG]  QTPH R33 · R35 · [PENDING Q-HKG-85] · [Jordan W4 #51, #118]
 │  │   ├─ Từ khóa 500 ký tự → không lỗi — ghi nhận cắt / báo lỗi (⚠0, 500 không phải ngưỡng) ... QTP_23 P3  [BVA]  [PENDING Q-HKG-77]
 │  │   └─ F5 sau khi tìm → giữ từ khóa và kết quả ......................... QTP_24 P3  QTPH R116 · [PENDING Q-HKG-55]
 │  ├─ [CL]  Ô lọc Thành phần chuẩn bị (mục 4.2 chọn nhiều) ................ 3
-│  │   ├─ Mặc định «Chọn tất cả»; danh sách = người chuẩn bị tài liệu + người đã thêm tài liệu (chủ trì, thư ký, người quản trị, người tạo) ... QTP_25 P2  QTPH R39–40
+│  │   ├─ Mặc định «Chọn tất cả»; danh sách = người chuẩn bị tài liệu + người đã thêm tài liệu (chủ trì, thư ký, người quản trị, người tạo) ... QTP_25 P2  QTPH R39–40 · [PENDING Q-HKG-166]
 │  │   ├─ Chọn thanh_vien → chỉ tài liệu thanh_vien tải; chọn thêm chu_tri → hợp tài liệu của hai người ... QTP_26 P1  QTPH R120–121
 │  │   └─ Danh sách > 10 người → hiện tối đa 10, cuộn trong danh sách (cần ≥ 11 người chuẩn bị — chỉ có 8 alias → BLOCKED nếu thiếu, không bịa) ... QTP_27 P3  [BVA]  QTPH R40 · K-02 · [PENDING Q-HKG-01]
 │  └─ [DT]  Bộ đếm làm bộ lọc trạng thái × tìm × người chuẩn bị ........... 4
@@ -637,7 +657,19 @@ SHEET: Quản trị phiên          prefix HKG_QTP          100 TC + 1 charter
 │      ├─ Lý do từ chối `<img src=x onerror=alert(1)>` → không thực thi ở popup «?», ở màn của người tải ... QTP_97 P0  [security] · QTPH R105
 │      ├─ Lý do vắng `<script>alert(1)</script>` ở tab Thành phần → không thực thi, hiện dạng text ... QTP_98 P1  [security] · MHQT_54
 │      ├─ ho_tro gọi API danh sách tài liệu của panel → không nhận tài liệu Chờ duyệt / Bị từ chối ... QTP_99 P1  [security] · README §4.2
-│      └─ Chưa đăng nhập mở URL ?administrationMeetingId=<phiên thật> → về đăng nhập, không lộ dữ liệu ... QTP_100 P0  [security] · khác HKG_DSP_76 (id ngẫu nhiên, đã đăng nhập)
+│      └─ Chưa đăng nhập mở URL ?administrationMeetingId=<phiên thật> → về đăng nhập, không lộ dữ liệu ... QTP_100 P0  khác HKG_DSP_76 (id ngẫu nhiên, đã đăng nhập) · QA bỏ lane security [Jordan W4 #53]
+│
+├─ UC-12  Bổ sung sau review Jordan W4 ................................... 6
+│  ├─ [EG]  Tìm kiếm tài liệu — dữ liệu thăm dò tách riêng (R-51) ......... 1
+│  │   └─ Từ khóa emoji «📁» ở ô tìm theo tiêu đề → không lỗi, không trả toàn bộ danh sách, emoji hiện nguyên ... QTP_101 P3  QTPH R33 · R35 · [PENDING Q-HKG-85] · [Jordan W4 #51]
+│  ├─ [CL]  Tab Thành phần tham dự — dialog chi tiết, tìm / lọc kết hợp, lý do vắng ... 2
+│  │   ├─ Bấm dòng thành phần → dialog chi tiết đúng người, vai trò, trạng thái, lý do vắng ... QTP_102 P2  QTP-BR18 · Note demo quản trị thành phần 10-09-2024 · [Jordan W4 — TC phát sinh]
+│  │   └─ Tìm tên không tồn tại → 0 dòng; tìm + lọc vai trò + bộ đếm «Chưa phản hồi» → giao các điều kiện ... QTP_103 P2  MHQT_15–42 · QTP-BR15 · [Jordan W4 #43]
+│  ├─ [ST]  Duyệt / từ chối theo nội dung và người duyệt chung ............ 2
+│  │   ├─ [Spec UI cũ] Từ chối cả nội dung ND1 QA có lý do → chỉ tài liệu ND1 Bị từ chối, ND2 giữ Chờ duyệt ... QTP_104 P2  QTPH R216–223 · QTTL_4 · [Spec UI cũ] · [PENDING Q-HKG-149] · [Jordan W4 — TC phát sinh]
+│  │   └─ Người duyệt tài liệu chung bấm Duyệt tài liệu của chủ đề không có người duyệt riêng → Đã duyệt ... QTP_105 P1  QTTL_2 · QTP-BR03 · case gốc HKG_TLC_80 · [PENDING Q-HKG-146] · [PENDING Q-HKG-49] · [Jordan W4 #5]
+│  └─ [EG]  Lý do vắng — ký tự đặc biệt, khoảng trắng ..................... 1
+│      └─ Lý do vắng có khoảng trắng đầu / cuối và «$%#^&*()» → lưu đã cắt khoảng trắng, ký tự đặc biệt giữ nguyên ... QTP_106 P2  MHQT_49 · mục 2.10 · [Jordan W4 — TC phát sinh]
 │
 └─ [ET]  Charter ET-W4-QTP · đổi vai trò liên tục khi tài liệu đi qua Chờ duyệt → Đã duyệt / Bị từ chối, soi panel song song màn chờ / phòng họp · 60 phút
 ```
@@ -658,6 +690,7 @@ SHEET: Quản trị phiên          prefix HKG_QTP          100 TC + 1 charter
 | UC-09 Tab Thành phần tham dự | 2 | 1 | – | 5 | – | 8 | – | – |
 | UC-10 Tab Phiếu biểu quyết (giữ chỗ — nghiệp vụ phiếu ở wave 5) | – | – | – | – | – | 1 | – | – |
 | UC-11 An toàn thông tin | – | – | – | – | 8 | – | – | – |
+| UC-12 Bổ sung sau review Jordan W4 | – | – | – | 2 | 2 | 2 | – | – |
 <!-- /TECH -->
 
 ### 4.4 Bảng happy path
@@ -697,7 +730,7 @@ SHEET: Quản trị phiên          prefix HKG_QTP          100 TC + 1 charter
 
 ---
 
-## 5. Sheet «Trong phiên - Tài liệu» — prefix `HKG_TLP_` — **137 TC**
+## 5. Sheet «Trong phiên - Tài liệu» — prefix `HKG_TLP_` — **144 TC**
 
 Tài liệu phiên phía **người dự**: mục Tài liệu ở màn chờ (chỉ xem), icon Tài liệu trong phòng, tìm / lọc, thêm tài liệu phiên trong phòng, nhóm / sửa / xóa, chủ đề (smoke), trình xem dùng chung, thư viện cá nhân & tải xuống, ATTT (UC-01…09 của plan sheet 16).
 
@@ -721,7 +754,7 @@ Tài liệu phiên phía **người dự**: mục Tài liệu ở màn chờ (ch
 ### 5.2 Cây
 
 ```
-SHEET: Trong phiên - Tài liệu          prefix HKG_TLP          137 TC + 1 charter
+SHEET: Trong phiên - Tài liệu          prefix HKG_TLP          144 TC + 1 charter
 │
 ├─ UC-01  Màn chờ — Tài liệu phiên họp (chỉ xem) ......................... 15
 │  ├─ [CL]  Happy path & giao diện (mục 1, 15) ............................ 4
@@ -746,10 +779,10 @@ SHEET: Trong phiên - Tài liệu          prefix HKG_TLP          137 TC + 1 ch
 │
 ├─ UC-02  Phòng họp — icon Tài liệu: mở, giao diện, ai thấy gì ........... 22
 │  ├─ [CL]  Happy path & giao diện (mục 1) ................................ 5
-│  │   ├─ thanh_vien trong phòng (phiên Đang diễn ra, dựng bằng CHAY_XN) bấm icon Tài liệu ở thanh công cụ đáy → panel tài liệu phiên: ô tìm, cây Phiên họp › Nội dung › Chủ đề, nút Thêm tài liệu · Thêm nhóm tài liệu · Xem · Thêm vào thư viện · Chỉnh sửa · Tải xuống — chép nguyên văn nhãn; ghi có tooltip ở icon không ... TLP_16 P0  ★happy · TPTDt_1 · TPTDt_8–10 · R-66 · [Observed IMPACT 2026-10-06: icon thanh công cụ không tooltip] · [Spec UI cũ]
+│  │   ├─ thanh_vien trong phòng (phiên Đang diễn ra, dựng bằng CHAY_XN) bấm icon Tài liệu (icon thư mục, thứ 2 từ trái) ở thanh công cụ đáy → panel «Tài liệu»: tab Phiên họp / Cá nhân, bộ đếm Tổng · Đã duyệt · Từ chối · Chờ duyệt, cây Phiên › Nội dung / Chủ đề, nút Thêm tài liệu · Thêm nhóm tài liệu · Xem · Thêm vào thư viện · Chỉnh sửa · Tải xuống — chép nguyên văn nhãn; ghi có tooltip ở icon không ... TLP_16 P0  ★happy · TPTDt_1 · TPTDt_8–10 · R-66 · [Observed KS 2026-10-08 (chu_tri, phiên Công bố): tab Phiên họp / Cá nhân, bộ đếm, Thêm chủ đề, Thêm hành động; icon không tooltip] · [Spec UI cũ]
 │  │   ├─ Tiêu đề panel: spec TPTDt_9 ghi «Tài liệu cá nhân» (chép nhầm từ sheet cá nhân) — chấm theo «Tài liệu phiên họp», lệch ghi Spec mismatch ... TLP_17 P3  TPTDt_9 · [Spec UI cũ]
 │  │   ├─ Tab / Shift+Tab trong panel; Zoom 80% / 200% không vỡ cây ....... TLP_18 P3  mục 1 · [PENDING Q-HKG-70]
-│  │   ├─ Phiên Công bố chưa Bắt đầu, thanh_vien đã Xác nhận → vào phòng → icon Tài liệu mở được, thấy TL1 Đã duyệt ... TLP_19 P1  TPTDt_1 · tiền đề sheet Ghi chú «phiên Công bố»
+│  │   ├─ Phiên Công bố chưa Bắt đầu, thanh_vien đã Xác nhận → «Tham gia phiên họp» có bấm được không; vào được thì icon Tài liệu mở được, thấy TL1 Đã duyệt ... TLP_19 P1  TPTDt_1 · tiền đề sheet Ghi chú «phiên Công bố» · [Observed KS 2026-10-08]: nút «Tham gia phiên họp» của thanh_vien bị mờ, URL &join=1 quay về màn chờ; chu_tri vào được
 │  │   └─ Phiên Đã kết thúc → mở lại màn chờ / phòng: tài liệu còn xem / tải được không, nút Thêm còn không — ghi nhận ... TLP_20 P1  D-09 · [PENDING Q-HKG-163]
 │  ├─ [DT]  Vai trò × trạng thái tài liệu → thấy gì (README §4.2) ......... 12
 │  │   ├─ Dựng CĐ1: TL-DD (chu_tri thêm, Đã duyệt), TL-CD (thanh_vien thêm, Chờ duyệt), TL-CD2 (nguoi_duyet_tl mời làm Người tham gia thứ hai, thêm, Chờ duyệt) → thanh_vien thấy TL-DD + TL-CD (nhãn «Chờ duyệt»), KHÔNG thấy TL-CD2 ... TLP_21 P0  TPTDt_1 · README §4.2 · R-38
@@ -816,8 +849,8 @@ SHEET: Trong phiên - Tài liệu          prefix HKG_TLP          137 TC + 1 ch
 │  │   ├─ `.svg` sạch (không script) → nhận ............................... TLP_71 P2  TLCN_57
 │  │   ├─ Đuôi «img» trong danh sách spec không phải định dạng thật — ghi nhận hộp chọn file lọc gì (`accept`) ... TLP_72 P2  TLCN_57 · [PENDING Q-HKG-129]
 │  │   ├─ Đuôi viết HOA `.PDF` → nhận như `.pdf` .......................... TLP_73 P3  mục 10.1
-│  │   ├─ `.exe` (invalid/) → bị chặn, báo lỗi rõ ......................... TLP_74 P0  TLCN_57 · mục 10.1 · [security]
-│  │   ├─ `.html` (invalid/) → bị chặn .................................... TLP_75 P1  TLCN_57 · Note demo QTTL 04.10.2024 «không dùng file html» · [security]
+│  │   ├─ `.exe` (invalid/) → bị chặn, báo lỗi rõ ......................... TLP_74 P0  TLCN_57 · mục 10.1
+│  │   ├─ `.html` (invalid/) → bị chặn .................................... TLP_75 P1  TLCN_57 · Note demo QTTL 04.10.2024 «không dùng file html»
 │  │   ├─ `.csv` (không có trong danh sách) → ghi nhận chặn hay nhận ...... TLP_76 P2  TLCN_57 · [PENDING Q-HKG-129]
 │  │   ├─ `.zip` (archive/ zip sạch) → ghi nhận chặn hay nhận ............. TLP_77 P2  TLCN_57 · [PENDING Q-HKG-129]
 │  │   ├─ File không có đuôi → bị chặn / báo lỗi .......................... TLP_78 P2  mục 10.1
@@ -889,18 +922,26 @@ SHEET: Trong phiên - Tài liệu          prefix HKG_TLP          137 TC + 1 ch
 │      ├─ Tải nhóm 1 file → .zip đúng nội dung — ghi nhận lỗi #5486 ....... TLP_126 P2  TPTDt_168 · [lỗi khách #5486]
 │      └─ ho_tro tải được TL-DD (Đã duyệt) ................................ TLP_127 P1  [AUTHZ]  Phân tích nghiệp vụ (Hỗ trợ: tải tài liệu) · HKG_SM_64
 │
-├─ UC-09  An toàn thông tin — tài liệu phiên ............................. 10
-│  └─ [EG]  Truy cập trái quyền, XSS, injection (19) — chỉ chạy khi gọi tên lane security ... 10
-│      ├─ nguoi_uy_quyen (không thuộc phiên) mở URL màn chờ và gọi API danh sách tài liệu phiên (cURL lấy từ thanh_vien) → 4xx (kỳ vọng 403), KHÔNG 2xx, không lộ tên tài liệu ... TLP_128 P0  mục 19 · MC-BR01 · R-60 · [security]
-│      ├─ ho_tro gọi API tải TL-DD có truy cập = thanh_vien (id lấy bằng chu_tri) → 4xx, KHÔNG 2xx ... TLP_129 P0  R-60 · Màn tài liệu phiên họp R41 · [security]
-│      ├─ Chưa đăng nhập mở URL file TL1 trực tiếp (chép từ Network) → không tải được ... TLP_130 P0  mục 10.1 · [security]
-│      ├─ thanh_vien gọi API thêm tài liệu vào phiên khác (không là thành phần) → 4xx; lỡ 2xx thì lấy id, xóa bằng API, ghi Failed ... TLP_131 P1  R-60 · R-33 · [security]
-│      ├─ ho_tro gọi API thêm tài liệu khi UI không có nút (áp khi Q-HKG-158 chốt «không được thêm») → 4xx ... TLP_132 P1  R-60 · [PENDING Q-HKG-158] · [security]
-│      ├─ Tên file `<img src=x onerror="document.title='XSS'">.pdf` → cây hiện dạng text, title không đổi ... TLP_133 P1  mục 19 · R-19 · [security]
-│      ├─ SVG có `<script>` (security/) → xem trong trình xem không chạy script (title không đổi) ... TLP_134 P1  mục 10.1 · R-19 · [security]
-│      ├─ PDF có OpenAction JS (security/) → mở trong trình xem không chạy JS ... TLP_135 P2  mục 10.1 · [security]
-│      ├─ Tên file `../../a.pdf` (filename-edge/TEN-PATH-TRAVERSAL.json, đặt tên lúc dựng multipart) → tên được làm sạch, không thoát thư mục ... TLP_136 P2  mục 10.1 · [security]
-│      └─ Ô tìm cây gõ `' OR '1'='1` → không lỗi SQL, không lộ tài liệu Chờ duyệt của người khác ... TLP_137 P1  mục 19 · [security]
+├─ UC-09  An toàn thông tin — tài liệu phiên ............................. 17
+│  ├─ [EG]  Truy cập trái quyền, XSS, injection (19) — chỉ chạy khi gọi tên lane security ... 10
+│  │   ├─ nguoi_uy_quyen (không thuộc phiên) mở URL màn chờ và gọi API danh sách tài liệu phiên (cURL lấy từ thanh_vien) → 4xx (kỳ vọng 403), KHÔNG 2xx, không lộ tên tài liệu ... TLP_128 P0  mục 19 · MC-BR01 · R-60 · [security]
+│  │   ├─ ho_tro gọi API tải TL-DD có truy cập = thanh_vien (id lấy bằng chu_tri) → 4xx, KHÔNG 2xx ... TLP_129 P0  R-60 · Màn tài liệu phiên họp R41 · [security]
+│  │   ├─ Chưa đăng nhập mở URL file TL1 trực tiếp (chép từ Network) → không tải được ... TLP_130 P0  mục 10.1 · [security]
+│  │   ├─ thanh_vien gọi API thêm tài liệu vào phiên khác (không là thành phần) → 4xx; lỡ 2xx thì lấy id, xóa bằng API, ghi Failed ... TLP_131 P1  R-60 · R-33 · [security]
+│  │   ├─ ho_tro gọi API thêm tài liệu khi UI không có nút (áp khi Q-HKG-158 chốt «không được thêm») → 4xx ... TLP_132 P1  R-60 · [PENDING Q-HKG-158] · [security]
+│  │   ├─ Tên file `<img src=x onerror="document.title='XSS'">.pdf` → cây hiện dạng text, title không đổi ... TLP_133 P1  mục 19 · R-19 · [security]
+│  │   ├─ SVG có `<script>` (security/) → xem trong trình xem không chạy script (title không đổi) ... TLP_134 P1  mục 10.1 · R-19 · [security]
+│  │   ├─ PDF có OpenAction JS (security/) → mở trong trình xem không chạy JS ... TLP_135 P2  mục 10.1 · [security]
+│  │   ├─ Tên file `../../a.pdf` (filename-edge/TEN-PATH-TRAVERSAL.json, đặt tên lúc dựng multipart) → tên được làm sạch, không thoát thư mục ... TLP_136 P2  mục 10.1 · [security]
+│  │   └─ Ô tìm cây gõ `' OR '1'='1` → không lỗi SQL, không lộ tài liệu Chờ duyệt của người khác ... TLP_137 P1  mục 19 · [security]
+│  └─ [CL]  Bổ sung sau review Jordan W4 — TC phát sinh A1…A7 (nối cuối, R-64) ... 7
+│      ├─ thanh_vien ở màn chờ phiên Đang diễn ra xem tài liệu phiên — thấy TL1 Đã duyệt, mở xem được ... TLP_138 P1  bảng happy path «Màn chờ × Đang diễn ra» · [Jordan W4 #70]
+│      ├─ chu_tri trong phòng phiên Công bố chọn tài liệu từ thư viện → tài liệu vào CĐ1 nhãn «Đã duyệt» ... TLP_139 P2  TPTDt_8–10 · [Jordan W4 TC phát sinh A2]
+│      ├─ thanh_vien thấy tài liệu Chờ duyệt của chính mình ở màn chờ — ghi nhận ... TLP_140 P2  [DT]  README §4.2 · [Jordan W4 TC phát sinh A3]
+│      ├─ thanh_vien trong phòng gõ «TL1» ở ô tìm cây → ra TL1, không ra tài liệu khác ... TLP_141 P1  bảng happy path TLP_38–46 · [Jordan W4 #90]
+│      ├─ Tài liệu không công khai, Đơn vị truy cập = Phòng Công nghệ thông tin → người thuộc đơn vị thấy, người ngoài đơn vị không thấy ... TLP_142 P2  [AUTHZ]  TPTDt_1 · [PENDING Q-HKG-01] · [Jordan W4 TC phát sinh A5]
+│      ├─ thu_ky trong phòng dùng bộ lọc trạng thái Tổng · Đã duyệt · Từ chối · Chờ duyệt → số đếm và danh sách khớp ... TLP_143 P2  [DT]  TPTDt_82 · [Jordan W4 TC phát sinh A6]
+│      └─ Sửa tên tài liệu thành chuỗi đúng 256 ký tự → ghi nhận (chấm khi Q-HKG-131 chốt) ... TLP_144 P2  [BVA]  spec 256 · [PENDING Q-HKG-131] · [Jordan W4 TC phát sinh A7]
 │
 └─ [ET]  Charter ET-W4-TLP · thanh_vien + chu_tri song song 2 trình duyệt, đổi trạng thái tài liệu khi bên kia đang mở panel, trình xem X / Esc / < > · 45 phút
 ```
@@ -918,7 +959,7 @@ SHEET: Trong phiên - Tài liệu          prefix HKG_TLP          137 TC + 1 ch
 | UC-06 Phòng họp — chủ đề (chủ trì / thư ký, smoke) | – | – | – | – | – | 4 | 1 | – |
 | UC-07 Xem tài liệu (trình xem — dùng chung mọi lối vào) | – | – | – | – | 4 | 7 | – | – |
 | UC-08 Thư viện cá nhân & tải xuống | – | – | – | – | 1 | 6 | 1 | – |
-| UC-09 An toàn thông tin — tài liệu phiên | – | – | – | – | 10 | – | – | – |
+| UC-09 An toàn thông tin — tài liệu phiên | – | 1 | 2 | – | 10 | 3 | 1 | – |
 <!-- /TECH -->
 
 ### 5.4 Bảng happy path
@@ -950,7 +991,7 @@ Vòng đời: **CB** = Công bố chưa bắt đầu · **ĐD** = Đang diễn r
 
 ---
 
-## 6. Sheet «Ghi chú & Tài liệu cá nhân» — prefix `HKG_GCN_` — **113 TC**
+## 6. Sheet «Ghi chú & Tài liệu cá nhân» — prefix `HKG_GCN_` — **118 TC**
 
 Tài liệu cá nhân (màn chờ + phòng: danh sách, thêm, sửa / đổi tên, gửi duyệt / thu hồi, xóa) và ghi chú cá nhân (thêm / sửa / xóa, tìm, đồng bộ chú thích PDF), ATTT (UC-10…18 của plan sheet 16).
 
@@ -969,12 +1010,12 @@ Tài liệu cá nhân (màn chờ + phòng: danh sách, thêm, sửa / đổi t�
 ### 6.2 Cây
 
 ```
-SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          113 TC + 1 charter
+SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          118 TC + 1 charter
 │
 ├─ UC-01  Tài liệu cá nhân — danh sách, tìm, lọc (màn chờ + phòng) ....... 10
 │  ├─ [CL]  Happy path & giao diện (mục 1, 15) ............................ 5
 │  │   ├─ thanh_vien mở màn chờ → mục «Tài liệu cá nhân»: ô tìm, lọc Tổng | Đã duyệt | Từ chối | Chờ duyệt, Thêm tài liệu, Thêm nhóm tài liệu, icon Xem · Sửa · Xóa · Gửi Duyệt · Hủy Duyệt · Xem chú thích · Xem lý do từ chối · Thêm vào thư viện · Tải xuống — chép nguyên văn ... GCN_01 P0  ★happy · TLCNc_2 · [Spec UI cũ]
-│  │   ├─ Trong phòng: tìm lối vào Tài liệu cá nhân (thanh công cụ đáy không có icon riêng) → ghi đường mở thật; mở được thì có đủ control như TLCN_2 ... GCN_02 P0  ★happy · TLCN_2 · [Observed IMPACT 2026-10-06: Điều hành · Tài liệu · Ghi chú · Biểu quyết · Thành phần · Nhắn tin · Hỗ trợ · Rời phòng] · [PENDING Q-HKG-165]
+│  │   ├─ Trong phòng: icon Tài liệu → tab «Cá nhân» (lối vào Tài liệu cá nhân thấy ở chu_tri) → với thanh_vien có đủ control như TLCN_2; không có tab Cá nhân thì ghi đường mở thật ... GCN_02 P0  ★happy · TLCN_2 · [Observed KS 2026-10-08]: panel Tài liệu có tab Phiên họp / Cá nhân · [PENDING Q-HKG-165]
 │  │   ├─ Danh sách gồm tài liệu đã đưa lên phiên (kèm trạng thái) + tài liệu chưa gửi của chính thanh_vien ... GCN_03 P1  TLCN_140
 │  │   ├─ Tài liệu thêm ở màn chờ hiện trong phòng và ngược lại (cùng một kho) ... GCN_04 P1  [DT]  TLCN_140 · TLCNc_2
 │  │   └─ Bố cục lưới / cây — ghi nhận lỗi UI #5209 còn hay hết ........... GCN_05 P3  TLCN_3 · [lỗi khách #5209]
@@ -991,7 +1032,7 @@ SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          113 TC 
 │  │   ├─ Màn chờ: thanh_vien chọn CĐ1 → Thêm tài liệu → thiết bị → `QA-AUTOTEST <MÃ> <RUN_ID> CN1.pdf` (1MB) → có trong Tài liệu cá nhân, chưa gửi; chu_tri KHÔNG thấy CN1 ở panel phiên ... GCN_11 P0  ★happy · TLCNc_50–63 · R-38
 │  │   ├─ Trong phòng: thêm `… CN2.docx` → có trong Tài liệu cá nhân, chưa gửi ... GCN_12 P1  ★happy · TLCN_51–64
 │  │   ├─ Từ thư viện (có quyền): chọn `… TV.pdf` → có trong Tài liệu cá nhân ... GCN_13 P1  TLCN_65–76 · D-15
-│  │   ├─ Màn chờ: `.exe` bị chặn ......................................... GCN_14 P1  [EP]  TLCNc_56 · mục 10.1 · [security]
+│  │   ├─ Màn chờ: `.exe` bị chặn ......................................... GCN_14 P1  [EP]  TLCNc_56 · mục 10.1
 │  │   ├─ Màn chờ: file 0 byte → «<tên file> không hợp lệ! Không thể tải lên», file khác cùng lô vẫn lên ... GCN_15 P1  [EG]  TLCNc_63
 │  │   └─ Màn chờ: file 50MB + 1 byte bị chặn ............................. GCN_16 P1  [BVA]  TLCNc_57 · [PENDING Q-HKG-26]
 │  └─ [CL]  Nhóm tài liệu (14) ............................................ 5
@@ -1125,6 +1166,14 @@ SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          113 TC 
 │      ├─ Tên tài liệu cá nhân chứa payload XSS → không thực thi ở cây màn chờ, phòng và panel phiên của chu_tri sau khi gửi duyệt ... GCN_112 P1  mục 19 · R-19 · [security]
 │      └─ Chưa đăng nhập gọi API danh sách ghi chú → 401 / chuyển đăng nhập, không lộ dữ liệu ... GCN_113 P1  mục 19 · [security]
 │
+├─ UC-10  Bổ sung sau review Jordan W4 (R-64 — nối cuối, không đánh lại ID) ... 5
+│  └─ [CL]  TC phát sinh do QA chọn 2026-10-08 ............................ 5
+│      ├─ chu_tri trong phòng phiên Công bố: thêm, sửa, xóa ghi chú cá nhân — happy path không vướng L-02 ... GCN_114 P0  ★happy · GC_25 · [Jordan W4 #92]
+│      ├─ chu_tri trong phòng phiên Công bố: tab «Cá nhân» thêm tài liệu → chưa gửi; lọc «Đã duyệt» → «Không có tài liệu»; tab «Phiên họp» không có ... GCN_115 P1  TLCN_47 · TLCN_51–64 · [Jordan W4 #92] · [Jordan W4 #111]
+│      ├─ Màn chờ: tài liệu cá nhân đúng 52.428.800 B — chỉ ghi nhận nhận / chặn, chữ thông báo, mã HTTP ... GCN_116 P2  [BVA]  TLCNc_57 · [PENDING Q-HKG-26] · [Jordan W4 #99]
+│      ├─ thanh_vien gọi API đổi tên tài liệu cá nhân của ho_tro → 4xx (kỳ vọng 403), KHÔNG 2xx; tên của ho_tro giữ nguyên ... GCN_117 P0  [EG]  mục 19 · R-60 · R-33 · [security] · [Jordan W4 TC phát sinh]
+│      └─ Hai tab cùng phòng cùng sửa một ghi chú → còn đúng 1 ghi chú, không ghép, không nhân bản — ghi nhận bản nào thắng ... GCN_118 P2  [EG]  [Jordan W4 TC phát sinh]
+│
 └─ [ET]  Charter ET-W4-GCN · tìm lối vào Tài liệu cá nhân thật trong phòng, sửa ghi chú ở 2 tab cùng phòng, chú thích PDF rồi xóa tài liệu gốc · 45 phút
 ```
 
@@ -1142,34 +1191,35 @@ SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          113 TC 
 | UC-07 Ghi chú cá nhân — tìm kiếm | – | – | – | – | – | 7 | – | – |
 | UC-08 Ghi chú cá nhân — đồng bộ chú thích PDF | – | – | – | 10 | – | – | 1 | – |
 | UC-09 An toàn thông tin — tài liệu cá nhân, ghi chú | – | – | – | – | 7 | – | – | – |
+| UC-10 Bổ sung sau review Jordan W4 (R-64 — nối cuối, không đánh lại ID) | – | 1 | – | – | 2 | 2 | – | – |
 <!-- /TECH -->
 
 ### 6.4 Bảng happy path
 
 | UC | Hình thức nhập | Vai trò | CB | ĐD | HT | Lá ★ |
 |---|---|---|---|---|---|---|
-| Tài liệu cá nhân — danh sách | mở mục | thanh_vien | ✓ (GCN_01) | ✓ (GCN_02) | — | GCN_01, GCN_02 |
-| Tài liệu cá nhân — thêm | chọn file; popup tên nhóm | thanh_vien | ✓ (GCN_11, GCN_17) | ✓ (GCN_12) | — | GCN_11, GCN_12, GCN_17 |
-| Tài liệu cá nhân — sửa | popup sửa; đổi tên inline | thanh_vien | ✓ (GCN_34) | ✓ (GCN_26) | — | GCN_26 |
-| Tài liệu cá nhân — gửi duyệt | nút Gửi Duyệt | thanh_vien | ✓ (GCN_41) | ✓ (GCN_42) | ⚠ (GCN_57) | GCN_41, GCN_42 |
-| Tài liệu cá nhân — xóa | nút Xóa + popup | thanh_vien | ✓ | ✓ | — | GCN_58 |
-| Ghi chú — thêm / sửa / xóa | gõ + Gửi / Enter; V; popup | thanh_vien | ✓ | ✓ | ⚠ | GCN_67, GCN_68, GCN_84, GCN_87 |
-| Ghi chú — tìm | gõ từ khóa | thanh_vien | — | ✓ | — | GCN_89 |
-| Ghi chú — đồng bộ PDF | chú thích + «Lưu và Đồng bộ» | thanh_vien | — | ✓ | — | GCN_96 |
+| Tài liệu cá nhân — danh sách | mở mục | thanh_vien | ✓ (TLP_138) | ✓ (TLP_139) | — | TLP_138, TLP_139 |
+| Tài liệu cá nhân — thêm | chọn file; popup tên nhóm | thanh_vien | ✓ (GCN_04, GCN_10) | ✓ (GCN_05) | — | GCN_04, GCN_05, GCN_10 |
+| Tài liệu cá nhân — sửa | popup sửa; đổi tên inline | thanh_vien | ✓ (GCN_27) | ✓ (GCN_19) | — | GCN_19 |
+| Tài liệu cá nhân — gửi duyệt | nút Gửi Duyệt | thanh_vien | ✓ (GCN_34) | ✓ (GCN_35) | ⚠ (GCN_50) | GCN_34, GCN_35 |
+| Tài liệu cá nhân — xóa | nút Xóa + popup | thanh_vien | ✓ | ✓ | — | GCN_51 |
+| Ghi chú — thêm / sửa / xóa | gõ + Gửi / Enter; V; popup | thanh_vien | ✓ | ✓ | ⚠ | GCN_60, GCN_61, GCN_77, GCN_80 |
+| Ghi chú — tìm | gõ từ khóa | thanh_vien | — | ✓ | — | GCN_82 |
+| Ghi chú — đồng bộ PDF | chú thích + «Lưu và Đồng bộ» | thanh_vien | — | ✓ | — | GCN_89 |
 
 ### 6.5 Ma trận control
 
 | Control | Mặc định | Hợp lệ điển hình | Biến thể hợp lệ | Không hợp lệ | Biên |
 |---|---|---|---|---|---|
-| Tên tài liệu / tên nhóm (popup sửa) | tên cũ | `QA-AUTOTEST …` GCN_26 | khoảng trắng đầu / cuối GCN_30 · `</table>` GCN_31 | trống GCN_27 · toàn khoảng trắng GCN_28, GCN_29 · trùng nhóm GCN_32 | 255 / 256 / 257 GCN_22–GCN_24 · dán 300 GCN_25 — Q-HKG-131 |
-| Đổi tên inline (màn chờ) | tên cũ | tên mới + V GCN_34 | trùng khác đuôi GCN_36 | trùng cùng đuôi → popup GCN_37 | xóa đuôi GCN_39 |
-| Hạn truy cập (tài liệu cá nhân) | trống | ngày mai GCN_40 | — | hôm qua bị vô hiệu GCN_40 | – |
-| Nút Gửi duyệt / Hủy Duyệt | ẩn khi chưa chọn GCN_42 | gửi 1 file GCN_41, GCN_42 | gửi nhóm GCN_44 · file trong nhóm GCN_43 | Đã duyệt không có Gửi GCN_54 | bấm 2 lần nhanh GCN_46 |
-| Popup xác nhận xóa | đóng | Xóa GCN_58, GCN_87 | — | Hủy GCN_63, GCN_88 · X GCN_64 | Esc / ngoài GCN_65 (Q-HKG-68) |
-| Ô Nội dung ghi chú | rỗng | `QA-AUTOTEST … ghi chú 1` + Gửi GCN_68 | Enter GCN_69 · ký tự đặc biệt GCN_76 · trùng GCN_80 · khoảng trắng đầu / cuối GCN_75 | trống GCN_73 · toàn khoảng trắng GCN_74 · `</table>` GCN_77 · XSS GCN_111 | 1.000 ký tự «Xem thêm» GCN_71 · 5.000 GCN_79 ⚠0 Q-HKG-117 · Shift+Enter GCN_78 · emoji GCN_81 |
-| Ô Tiêu đề ghi chú | có hay không — Q-HKG-157 | GCN_82 | — | trống GCN_83 | 300 ký tự GCN_83 ⚠0 |
-| Ô «Tìm kiếm ghi chú» | rỗng | «Beta» GCN_89 | HOA GCN_91 · có dấu GCN_92 · khoảng trắng GCN_94 | `%^&*()` + `</table>` GCN_93 | không kết quả GCN_90 |
-| Chú thích PDF (Lưu / Lưu và Đồng bộ) | — | Lưu và Đồng bộ GCN_96 | sửa GCN_98 · xóa GCN_99 | chỉ Lưu GCN_97, GCN_100 | tài liệu gốc bị xóa GCN_105 |
+| Tên tài liệu / tên nhóm (popup sửa) | tên cũ | `QA-AUTOTEST …` GCN_19 | khoảng trắng đầu / cuối GCN_23 · `</table>` GCN_24 | trống GCN_20 · toàn khoảng trắng GCN_21, GCN_22 · trùng nhóm GCN_25 | 255 / 256 / 257 GCN_15–GCN_17 · dán 300 GCN_18 — Q-HKG-131 |
+| Đổi tên inline (màn chờ) | tên cũ | tên mới + V GCN_27 | trùng khác đuôi GCN_29 | trùng cùng đuôi → popup GCN_30 | xóa đuôi GCN_32 |
+| Hạn truy cập (tài liệu cá nhân) | trống | ngày mai GCN_33 | — | hôm qua bị vô hiệu GCN_33 | – |
+| Nút Gửi duyệt / Hủy Duyệt | ẩn khi chưa chọn GCN_35 | gửi 1 file GCN_34, GCN_35 | gửi nhóm GCN_37 · file trong nhóm GCN_36 | Đã duyệt không có Gửi GCN_47 | bấm 2 lần nhanh GCN_39 |
+| Popup xác nhận xóa | đóng | Xóa GCN_51, GCN_80 | — | Hủy GCN_56, GCN_81 · X GCN_57 | Esc / ngoài GCN_58 (Q-HKG-68) |
+| Ô Nội dung ghi chú | rỗng | `QA-AUTOTEST … ghi chú 1` + Gửi GCN_61 | Enter GCN_62 · ký tự đặc biệt GCN_69 · trùng GCN_73 · khoảng trắng đầu / cuối GCN_68 | trống GCN_66 · toàn khoảng trắng GCN_67 · `</table>` GCN_70 · XSS GCN_104 | 1.000 ký tự «Xem thêm» GCN_64 · 5.000 GCN_72 ⚠0 Q-HKG-117 · Shift+Enter GCN_71 · emoji GCN_74 |
+| Ô Tiêu đề ghi chú | có hay không — Q-HKG-157 | GCN_75 | — | trống GCN_76 | 300 ký tự GCN_76 ⚠0 |
+| Ô «Tìm kiếm ghi chú» | rỗng | «Beta» GCN_82 | HOA GCN_84 · có dấu GCN_85 · khoảng trắng GCN_87 | `%^&*()` + `</table>` GCN_86 | không kết quả GCN_83 |
+| Chú thích PDF (Lưu / Lưu và Đồng bộ) | — | Lưu và Đồng bộ GCN_89 | sửa GCN_91 · xóa GCN_92 | chỉ Lưu GCN_90, GCN_93 | tài liệu gốc bị xóa GCN_98 |
 
 ---
 
@@ -1210,9 +1260,9 @@ SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          113 TC 
 | TLC-2 | Không sinh lá 255 ký tự cho Tên chủ đề / Tên nhóm (chỉ 256 / 257) | 256 là mốc spec |
 | TLC-3 | Không sinh lá độ dài từ khóa ở ô tìm chủ đề / tìm người duyệt | Q-HKG-77 đã hỏi chung |
 | TLC-4 | Gộp «Không trùng» + «Không tìm thấy» ở Người duyệt chủ đề TLC_58 / Người chuẩn bị TLC_64; gộp bấm nhanh + Space ở toggle TLC_77 | cùng kiểu control đã kiểm đủ ở người duyệt chung / TSP_108–109 |
-| TLC-5 | Gộp Esc / bấm ra ngoài của mọi popup trong tab vào TLT_39 | Q-HKG-68 chung |
+| TLC-5 | Gộp Esc / bấm ra ngoài của mọi popup trong tab vào TLT_34 | Q-HKG-68 chung |
 | TLC-6 | Bỏ mất mạng giữa lúc upload, hủy hộp chọn file của hệ điều hành, Hủy popup xóa tài liệu | khó tái lập trên UI; popup xác nhận đã kiểm ở TLC_15 |
-| TLC-7 | **Giữ riêng** từng đuôi file sai (TLT_10–TLT_14) | R-51 — mỗi giá trị sai một case |
+| TLC-7 | **Giữ riêng** từng đuôi file sai (TLT_05–TLT_09) | R-51 — mỗi giá trị sai một case |
 
 **Sheet 12 (QTP):**
 
@@ -1233,34 +1283,34 @@ SHEET: Ghi chú & Tài liệu cá nhân          prefix HKG_GCN          113 TC 
 |---|---|---|
 | TLP-1 | Bỏ tìm ở màn chờ: không kết quả, ký tự đặc biệt, HOA / thường; bỏ không kết quả / khoảng trắng / HOA ở tìm Tài liệu cá nhân | đã phủ ở ô tìm trong phòng (cùng thành phần cây — R-13) |
 | TLP-2 | Gộp Xem + Tải xuống màn chờ vào TLP_13; tải xuống trùng giữa màn chờ và phòng giữ bản phòng TLP_124 | cùng màn, cùng tiền đề |
-| TLP-3 | Gộp icon không tooltip vào TLP_16; F5 giữ lọc vào TLP_42; «bộ lọc nổi bật» vào GCN_08; «chưa chọn → nút mờ» vào GCN_42 | quan sát / cùng thao tác |
+| TLP-3 | Gộp icon không tooltip vào TLP_16; F5 giữ lọc vào TLP_42; «bộ lọc nổi bật» vào GCN_01; «chưa chọn → nút mờ» vào GCN_35 | quan sát / cùng thao tác |
 | TLP-4 | Bỏ «Tài liệu không công khai» ở phòng | không có nguồn spec cho UI mới; truy cập phủ ở TLP_05, TLP_31 |
 | TLP-5 | Bỏ khoảng trắng đầu / cuối ở tìm (UC-03), Telex (đưa vào tiền đề GO — R-68) | phủ ở TLP_12 |
 | TLP-6 | Bỏ `.gif` | cùng Q-HKG-129 với csv; khôi phục khi có trả lời |
-| TLP-7 | Bỏ đổi tên trùng → popup, Sửa → Đóng / X ở UC-05 | phủ ở GCN_37, GCN_33 (cùng trình sửa) |
+| TLP-7 | Bỏ đổi tên trùng → popup, Sửa → Đóng / X ở UC-05 | phủ ở GCN_30, GCN_26 (cùng trình sửa) |
 | TLP-8 | Kéo thả sắp xếp chủ đề (R117), đóng X / Esc trình xem, «1 file không có < >» → chuyển vào charter | report không có kỳ vọng / P3 |
 | TLP-9 | Bỏ trùng tên `_(1)` và 50 file ở màn chờ | phủ ở TLP_67, TLP_65 (cùng thành phần upload) |
-| TLP-10 | Gộp dán 300 ký tự vào GCN_25; bỏ emoji, `javascript:` ở tên tài liệu cá nhân | cùng quy tắc cắt 256; emoji phủ TLP_92, GCN_81; XSS phủ GCN_112 |
+| TLP-10 | Gộp dán 300 ký tự vào GCN_18; bỏ emoji, `javascript:` ở tên tài liệu cá nhân | cùng quy tắc cắt 256; emoji phủ TLP_92, GCN_74; XSS phủ GCN_105 |
 | TLP-11 | Bỏ «truy cập thêm ho_tro» khi sửa; bỏ toggle «chuẩn bị sau công bố» ở UC-13 | cấu hình truy cập thuộc sheet 10; toggle phủ ở TLP_58 |
-| TLP-12 | Ghi chú: bỏ 6 ghi chú cuộn, dán 300, Telex, «Chỉnh sửa → Enter», Esc popup (giữ 1 chỗ GCN_65); bỏ dán, `%` / `_` ở tìm ghi chú (phủ TLP_44) | P3 trùng lặp |
+| TLP-12 | Ghi chú: bỏ 6 ghi chú cuộn, dán 300, Telex, «Chỉnh sửa → Enter», Esc popup (giữ 1 chỗ GCN_58); bỏ dán, `%` / `_` ở tìm ghi chú (phủ TLP_44) | P3 trùng lặp |
 | TLP-13 | Bỏ đăng xuất ở tab khác; bỏ GC_28 lỗi hệ thống khi thêm ghi chú | phiên đăng nhập kiểm ở wave 1; không kích hoạt được từ UI (R-03) |
 
 ---
 
 ## 9. Tổng
 
-Tài liệu phiên - Chủ đề, duyệt 97 · Tài liệu phiên - Tệp, nhóm 102 · Quản trị phiên 100 · Trong phiên - Tài liệu 137 · Ghi chú & Tài liệu cá nhân 113 · **tổng 549 TC + 5 charter**. Priority: P0 44 · P1 194 · P2 224 · P3 87. Ghi nhận/PENDING 180 · ⚠0 15 · lane security 49 · có Observed 8.
+Tài liệu phiên - Chủ đề, duyệt 102 · Tài liệu phiên - Tệp, nhóm 107 · Quản trị phiên 106 · Trong phiên - Tài liệu 144 · Ghi chú & Tài liệu cá nhân 118 · **tổng 577 TC + 5 charter**. Priority: P0 47 · P1 201 · P2 240 · P3 89. Ghi nhận/PENDING 190 · ⚠0 15 · lane security 47 · có Observed 26.
 
 ## 10. ⚠ CHỖ HỞ — câu hỏi mới (nối tiếp Q-HKG-128)
 
-Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet còn **37 câu Q-HKG-129…165**. Gộp: định dạng (TLC-1 ≡ TLP-14) · số file / tổng dung lượng / tên file (TLC-2 ≡ TLP-8) · độ dài tên tài liệu (TLC-5 ≡ TLP-7) · kiểm nội dung / 0 byte (TLC-3 ≡ TLP-9) · hạn truy cập (TLC-4 ≡ QTP-8 ≡ TLP-13) · thông báo (TLC-14 ≡ QTP-5 ≡ TLP-15) · luồng duyệt chồng (TLC-7 ≡ TLP-4) · chuyển trạng thái ngoài luồng chính (TLC-15 ≡ QTP-4). Chưa ghi vào `pending/` — ghi sau khi QA duyệt blueprint (như wave 3).
+Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet còn **37 câu Q-HKG-129…165**. Gộp: định dạng (TLC-1 ≡ TLP-14) · số file / tổng dung lượng / tên file (TLC-2 ≡ TLP-8) · độ dài tên tài liệu (TLC-5 ≡ TLP-7) · kiểm nội dung / 0 byte (TLC-3 ≡ TLP-9) · hạn truy cập (TLC-4 ≡ QTP-8 ≡ TLP-13) · thông báo (TLC-14 ≡ QTP-5 ≡ TLP-15) · luồng duyệt chồng (TLC-7 ≡ TLP-4) · chuyển trạng thái ngoài luồng chính (TLC-15 ≡ QTP-4). **Đã ghi vào `pending/README.md` 2026-10-08** (sau khi QA chốt Jordan W4), kèm **Q-HKG-166** mở mới từ Jordan W4 #55 (HKG_QTP_25).
 
 | Q | Câu hỏi | Ảnh hưởng | Hỏi ai |
 |---|---|---|---|
 | Q-HKG-129 | Danh sách định dạng tải lên chính thức cho tài liệu phiên (form phiên, màn chờ, trong phòng), tài liệu cá nhân và nhóm tài liệu? Spec mâu thuẫn: TLPH_77 «doc, docx, xls, xlsx, pdf, img, video» ≠ TLPH_105 (nhóm) «doc, docx, xls, xlsx, pdf» ≠ TLPH_139 / TLCN_57 17 đuôi (có txt, ppt, pptx, svg, webp, mov, mp3). «img» không phải đuôi thật — gồm những đuôi nào? csv, gif, zip có được không? | TLT_03, TLT_08, TLT_09, TLT_55, TLP_72, TLP_76, TLP_77 · 7 TC | BA |
 | Q-HKG-130 | Số file tối đa mỗi lần chọn / mỗi chủ đề, tổng dung lượng một lô và độ dài tối đa tên file khi tải lên? TLCN_53 ghi «không giới hạn» (spec thử 50 file), TLCN_62 «theo cấu hình thiết bị» — không nguồn nào ra số. | TLT_21, TLT_22, TLT_23, TLP_65, TLP_90 · 5 TC | PO / Dev |
-| Q-HKG-131 | Độ dài tối đa tên tài liệu (popup Sửa, đổi tên inline) và tên nhóm tài liệu cá nhân: «giới hạn dưới 256 kí tự» (TLCN_14–35) là tối đa 255 hay 256? Vượt thì tự cắt (TLCN_20) hay báo «Không được dài quá 256 ký tự!» như tên chủ đề / tên nhóm ở form phiên (TLPH_54)? Tên tài liệu ở form phiên có giới hạn không? | TLT_29, TLT_41, TLP_99, GCN_22, GCN_23 · 5 TC | BA / Dev |
-| Q-HKG-132 | Server kiểm định dạng theo nội dung (magic bytes) hay chỉ theo đuôi (exe đổi thành .pdf)? Có quét virus không? File 0 byte ở form phiên có bị chặn như trong phòng (TLCN_64 «Ten_file không hợp lệ! Không thể tải lên») không? PDF hỏng xử lý thế nào? | TLT_12, TLT_16, TLT_99, TLP_80, TLP_88 · 5 TC | Dev |
+| Q-HKG-131 | Độ dài tối đa tên tài liệu (popup Sửa, đổi tên inline) và tên nhóm tài liệu cá nhân: «giới hạn dưới 256 kí tự» (TLCN_14–35) là tối đa 255 hay 256? Vượt thì tự cắt (TLCN_20) hay báo «Không được dài quá 256 ký tự!» như tên chủ đề / tên nhóm ở form phiên (TLPH_54)? Tên tài liệu ở form phiên có giới hạn không? | TLT_29, TLT_41, TLP_99, TLP_144, GCN_22, GCN_23 · 6 TC | BA / Dev |
+| Q-HKG-132 | Server kiểm định dạng theo nội dung (magic bytes) hay chỉ theo đuôi (exe đổi thành .pdf)? Có quét virus không? File 0 byte ở form phiên có bị chặn như trong phòng (TLCN_64 «Ten_file không hợp lệ! Không thể tải lên») không? PDF hỏng xử lý thế nào? | TLT_12, TLT_99, TLP_80, TLP_88 · 4 TC | Dev |
 | Q-HKG-133 | Hạn truy cập tài liệu: (a) ngày sớm nhất chọn được là hôm nay (TLPH_93 «từ ngày hiện tại») hay sau ngày phiên họp (TLPH_95)? (b) hết hạn tính từ đầu hay cuối ngày? (c) hết hạn thì người dự còn thấy / mở / tải không; ai còn thấy và ở màn nào (Note demo 11.10.2024 chỉ nói người sửa hạn thấy ở màn quản trị)? | TLT_49, TLT_50, TLT_52, QTP_67, TLP_32 · 5 TC | BA |
 | Q-HKG-134 | Thông báo về tài liệu: khi gán người chuẩn bị, khi có tài liệu mới cần duyệt («Bạn có tài liệu mới cần duyệt!» — Note demo 04.10.2024), khi gửi duyệt / duyệt / từ chối / thu hồi — kênh nào (chuông, email, app), chữ chính xác, gửi lúc Lưu hay lúc Công bố? Người chuẩn bị có nhận kết quả duyệt không? | TLC_65, TLC_88, QTP_42, GCN_47 · 4 TC | BA |
 | Q-HKG-135 | Nhập thẻ HTML ở Tên chủ đề / Tên nhóm / ô tìm người duyệt: spec TLPH_23, TLPH_51 ghi «báo lỗi»; checklist mục 20 #1 (đã dùng ở wave 3) là lưu và hiển thị dạng text. Chấm theo bên nào? | TLC_29, TLC_50, TLT_63 · 3 TC | BA |
@@ -1274,10 +1324,10 @@ Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet cò
 | Q-HKG-143 | Chuyển trạng thái tài liệu ngoài luồng Chờ duyệt → Đã duyệt / Bị từ chối: (a) Bị từ chối → Đã duyệt; (b) Đã duyệt → Từ chối / Hủy duyệt («Phân tích nghiệp vụ» có «Hủy duyệt»); (c) duyệt hàng loạt khi lẫn trạng thái; (d) người chuẩn bị xóa tài liệu Đã duyệt (README §4.2: chỉ xóa khi chưa gửi / thu hồi / bị từ chối); (e) sửa tên / tải lại tài liệu Đã duyệt hoặc Bị từ chối có về Chờ duyệt không; (f) người duyệt còn xem tài liệu không công khai sau khi đã duyệt không? | TLC_86, TLT_45, QTP_40, QTP_41, QTP_59, QTP_71, QTP_73 · 7 TC | BA |
 | Q-HKG-144 | Nhóm tài liệu ở form phiên: Hủy popup có hiện toast «Lưu nhóm tài liệu không thành công» (TLPH_108 — bất thường cho thao tác Hủy)? Nhóm rỗng lưu được không? Trùng tên nhóm trong cùng chủ đề có bị chặn không? | TLT_54, TLT_56, TLT_64 · 3 TC | BA |
 | Q-HKG-145 | Chọn tài liệu từ thư viện cá nhân là sao chép hay liên kết? Xóa file gốc trong thư viện thì tài liệu phiên còn không? | TLT_35 · 1 TC | Dev |
-| Q-HKG-146 | Người duyệt tài liệu, người chuẩn bị tài liệu, QL lịch của đơn vị được gán chuẩn bị / duyệt vào tab Tài liệu của panel Quản trị bằng đường nào (nút Quản trị, thông báo, danh sách phiên)? Có thấy tab Thành phần / Phiếu không? «Người quản trị», «Cấu hình phiên họp» ở MHQT_1 ứng với vai trò / quyền nào trên iMeeting? (MHQT_1 không liệt kê họ; QTTL_1–4 «vào màn hình quản trị > Tài liệu»; Note demo 04.10.2024 «vào từ thông báo / danh sách phiên»; Observed 2026-10-06 nguoi_duyet_tl không thấy phiên.) | QTP_06, QTP_07, QTP_08, QTP_36, QTP_63 · 5 TC | BA |
+| Q-HKG-146 | Người duyệt tài liệu, người chuẩn bị tài liệu, QL lịch của đơn vị được gán chuẩn bị / duyệt vào tab Tài liệu của panel Quản trị bằng đường nào (nút Quản trị, thông báo, danh sách phiên)? Có thấy tab Thành phần / Phiếu không? «Người quản trị», «Cấu hình phiên họp» ở MHQT_1 ứng với vai trò / quyền nào trên iMeeting? (MHQT_1 không liệt kê họ; QTTL_1–4 «vào màn hình quản trị > Tài liệu»; Note demo 04.10.2024 «vào từ thông báo / danh sách phiên»; Observed 2026-10-06 nguoi_duyet_tl không thấy phiên.) | QTP_06, QTP_07, QTP_08, QTP_36, QTP_63, QTP_105 · 6 TC | BA |
 | Q-HKG-147 | Panel Quản trị theo trạng thái phiên: phiên Bản nháp / Chờ duyệt có mở được không (MHQT_1 tiền điều kiện «đã công bố»)? Phiên Đã hủy / Hoàn thành còn Duyệt / Từ chối tài liệu và đổi trạng thái thành phần không? | QTP_09, QTP_10 · 2 TC | BA |
-| Q-HKG-148 | iMeeting có cấp Chủ đề và Nhóm tài liệu không? Spec UI cũ có (TLPH, QTPH R73–96, R113, R161–208); Observed panel Quản trị 2026-10-06 chưa thấy. Nếu không có thì UC Chủ đề, Nhóm tài liệu và các lá tìm / duyệt theo chủ đề, nhóm đều BLOCKED. | QTP_14, QTP_19 · 2 TC | BA |
-| Q-HKG-149 | Duyệt / Từ chối hàng loạt: tick dòng + nút thanh công cụ (Observed)? Có «Duyệt / Từ chối tất cả» không (Note 04.10.2024 «thêm» ↔ Note 11.10.2024 «chưa có»)? Duyệt theo nhóm / chủ đề / nội dung / cả phiên (QTPH R211–214) còn không? Không tick dòng nào thì nút khóa hay báo? | QTP_57, QTP_62 · 2 TC | BA / Dev |
+| Q-HKG-148 | iMeeting có cấp Chủ đề và Nhóm tài liệu không? Spec UI cũ có (TLPH, QTPH R73–96, R113, R161–208); Observed panel Quản trị 2026-10-06 chưa thấy. Nếu không có thì UC Chủ đề, Nhóm tài liệu và các lá tìm / duyệt theo chủ đề, nhóm đều BLOCKED. | TLC_99, QTP_14, QTP_19 · 3 TC | BA |
+| Q-HKG-149 | Duyệt / Từ chối hàng loạt: tick dòng + nút thanh công cụ (Observed)? Có «Duyệt / Từ chối tất cả» không (Note 04.10.2024 «thêm» ↔ Note 11.10.2024 «chưa có»)? Duyệt theo nhóm / chủ đề / nội dung / cả phiên (QTPH R211–214) còn không? Không tick dòng nào thì nút khóa hay báo? | QTP_57, QTP_62, QTP_104 · 3 TC | BA / Dev |
 | Q-HKG-150 | Tài liệu Bị từ chối: ngoài người tải, người duyệt, chủ trì còn ai thấy (màn chờ, trong phòng)? README §4.2 chỉ nói «Đã duyệt mới hiện với thành viên». | QTP_65 · 1 TC | BA |
 | Q-HKG-151 | README §4.2 có trạng thái «Bản nháp», «Thu hồi»; panel Quản trị chỉ có bộ đếm Đã duyệt · Từ chối · Chờ duyệt. Hai trạng thái đó còn trên iMeeting không, hiện ở đâu, đếm vào đâu? | QTP_68 · 1 TC | BA |
 | Q-HKG-152 | MHQT_41 ghi chuyển Tham gia → Vắng mặt thì «Tham gia +1, Vắng −1» — ngược logic, mâu thuẫn MHQT_60. Xác nhận đúng là Tham gia −1, Vắng mặt +1? | QTP_84 · 1 TC | BA |
@@ -1299,10 +1349,10 @@ Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet cò
 
 | Q | Case wave 4 |
 |---|---|
-| Q-HKG-01 | TLT_90, TLT_92, QTP_05, QTP_27, TLP_07, TLP_29, TLP_30, TLP_60 · 8 TC |
-| Q-HKG-26 | TLT_17, TLT_18, TLT_19, TLP_81, TLP_82, TLP_83, GCN_16 · 7 TC |
+| Q-HKG-01 | TLT_90, TLT_92, QTP_05, QTP_27, TLP_07, TLP_29, TLP_30, TLP_60, TLP_142 · 9 TC |
+| Q-HKG-26 | TLT_17, TLT_18, TLT_19, TLP_81, TLP_82, TLP_83, GCN_16, GCN_116 · 8 TC |
 | Q-HKG-42 | — · điều kiện chạy: build đã gồm fix L-01 chưa — ghi vào dấu vân tay trước QTP_32, QTP_55 |
-| Q-HKG-49 | TLC_51, TLT_87, QTP_06, QTP_36, QTP_63, TLP_25, TLP_26, TLP_27 · 8 TC |
+| Q-HKG-49 | TLC_51, TLT_87, QTP_06, QTP_36, QTP_63, QTP_105, TLP_25, TLP_26, TLP_27 · 9 TC |
 | Q-HKG-55 | QTP_24, QTP_31, TLP_42 · 3 TC |
 | Q-HKG-68 | TLT_39, QTP_54, GCN_65 · 3 TC |
 | Q-HKG-70 | TLC_04, TLP_18 · 2 TC |
@@ -1310,7 +1360,7 @@ Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet cò
 | Q-HKG-76 | TLC_26, TLC_38, QTP_21, TLP_45 · 4 TC |
 | Q-HKG-77 | QTP_23, TLP_46 · 2 TC |
 | Q-HKG-81 | TLT_102 · 1 TC |
-| Q-HKG-85 | TLC_30, TLT_31, QTP_22, TLP_92, GCN_81 · 5 TC |
+| Q-HKG-85 | TLC_30, TLT_31, QTP_22, QTP_101, TLP_92, GCN_81 · 6 TC |
 | Q-HKG-90 | QTP_69 · 1 TC |
 | Q-HKG-92 | TLC_18, TLC_19 · 2 TC |
 | Q-HKG-102 | TLC_71, TLC_89 · 2 TC |
@@ -1323,7 +1373,7 @@ Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet cò
 **Chặn diện rộng cần biết trước khi chạy:**
 - **Q-HKG-148** (Chủ đề / Nhóm có trên iMeeting không) — nếu không có: gần hết UC-02…05 sheet «Tài liệu phiên - Chủ đề, duyệt», UC-03 sheet «Tài liệu phiên - Tệp, nhóm», UC-06 sheet «Trong phiên - Tài liệu» và các lá tìm / duyệt theo chủ đề, nhóm → `BLOCKED`.
 - **L-01 (#7981)** — Duyệt / Từ chối không có tác dụng: QTP UC-04…06 sẽ Failed gắn L-01; cần Q-HKG-42 (build đã gồm fix chưa) trước khi chạy.
-- **Q-HKG-49 / Q-HKG-146** — `nguoi_duyet_tl` không thấy phiên: mọi lá người duyệt thao tác (QTP_06, 36, 63; TLT_87–TLT_88) có thể `BLOCKED`.
+- **Q-HKG-49 / Q-HKG-146** — `nguoi_duyet_tl` không thấy phiên: mọi lá người duyệt thao tác (QTP_06, 36, 63; TLT_82–TLT_83) có thể `BLOCKED`.
 - **Q-HKG-165** — lối vào Tài liệu cá nhân trong phòng: các lá «trong phòng» của UC-01…05 sheet «Ghi chú & Tài liệu cá nhân» `BLOCKED` nếu không tìm được lối vào.
 
 ## 11. Thứ tự sinh & dữ liệu
@@ -1347,13 +1397,13 @@ Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet cò
 
 Mỗi charter: dọn phiên và file thư viện ngay sau session (D-01, D-02); phát hiện mới ghi thành TC đề xuất vào CASE-LIST + LESSONS.
 
-## 13. Cần bạn trả lời trước khi sinh — **QA (Trang) đã trả lời 2026-10-07**
+## 13. Cần bạn trả lời trước khi sinh — **QA (Trang) đã trả lời 2026-10-07 · duyệt sinh 2026-10-08**
 
-> **Quyết định:** (1) tách **5 sheet** như đề xuất · (2) **khảo sát UI trước**, chỉnh lá theo UI thật rồi mới sinh — **cổng 2 chưa qua hẳn: chờ kết quả khảo sát** · (3) giữ `⚠0` cho TLT_17–19, chờ Q-HKG-26 / Q-HKG-155 · (4) đồng ý `chu_tri` dựng tài liệu Đã duyệt làm tiền đề + đồng ý toàn bộ §8.
+> **Quyết định:** (1) tách **5 sheet** như đề xuất · (2) **khảo sát UI trước**, chỉnh lá theo UI thật rồi mới sinh — **đã khảo sát 2026-10-08, lá chỉnh theo UI (giữ nguyên 549 lá), Trang duyệt sinh test case 2026-10-08 («hoàn thiện test case wave 4», log bug để sau)** · **Jordan W4 (2026-10-08): QA chọn sửa tất cả #1–#117 + 28 case phát sinh (nối cuối, R-64) → 577 TC; bỏ `LANE_SEC` ở TLT_11, QTP_100, TLP_74, TLP_75, GCN_14; GCN_16 giữ Blocked** · (3) giữ `⚠0` cho TLT_17–19, chờ Q-HKG-26 / Q-HKG-155 · (4) đồng ý `chu_tri` dựng tài liệu Đã duyệt làm tiền đề + đồng ý toàn bộ §8.
 
 1. **Tách sheet và tên:** 5 sheet — `HKG_TLC_` «Tài liệu phiên - Chủ đề, duyệt» · `HKG_TLT_` «Tài liệu phiên - Tệp, nhóm» · `HKG_QTP_` «Quản trị phiên» · `HKG_TLP_` «Trong phiên - Tài liệu» · `HKG_GCN_` «Ghi chú & Tài liệu cá nhân» — được không? Không tách thì giữ 3 sheet (TLC 199 · QTP 100 · TLP 250).
 2. **Khảo sát UI trước khi sinh?** Tab Tài liệu form phiên và panel Tài liệu / Ghi chú trong phòng chưa có Observed nào — toàn bộ lá dựa spec UI cũ. Đề xuất chạy một lượt khảo sát (tạo phiên `QA-AUTOTEST W4KS <RUN_ID>`, chụp control / nhãn, dọn ngay) rồi chỉnh lá theo UI thật trước khi sinh — hay sinh luôn theo spec?
-3. **Ngưỡng upload ở form phiên:** dùng **50MB** (QTPH R142–144, TLCN_58 — cùng hệ, màn khác) cho TLT_17–TLT_19 như sheet trong phòng, hay giữ `⚠0` chờ Q-HKG-26 / Q-HKG-155?
+3. **Ngưỡng upload ở form phiên:** dùng **50MB** (QTPH R142–144, TLCN_58 — cùng hệ, màn khác) cho TLT_12–TLT_14 như sheet trong phòng, hay giữ `⚠0` chờ Q-HKG-26 / Q-HKG-155?
 4. **Tài liệu Đã duyệt làm tiền đề** dựng bằng `chu_tri` tải lên (né L-01) — đồng ý?
 5. Các đề xuất bỏ / gộp ở §8 — đồng ý hết, hay khôi phục mục nào?
 6. Có nhánh nào **thừa** / **thiếu**? Priority đã hợp lý chưa?
