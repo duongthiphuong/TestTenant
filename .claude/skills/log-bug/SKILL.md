@@ -201,6 +201,7 @@ Sau khi tạo: mở URL Bug trên ADO → assign · Severity · Priority (nếu 
 | Trường ADO | Lúc tạo Bug | Sau tạo (QA trên app) |
 |---|---|---|
 | `System.IterationPath` | Quinn đề xuất theo ngày → QA xác nhận | Sửa trên ADO nếu sai sprint |
+| `System.AreaPath` | Tự set theo `areaPath` trong `bug-routing.yml` (HKG → `eCabinet\Features\MeetingsManagement`); không khai báo thì không set | Sửa trên ADO nếu sai |
 | `Microsoft.VSTS.Common.Severity` | **Không set** | QA đánh trên app |
 | `Microsoft.VSTS.Common.Priority` | **Không set** | QA đánh trên app |
 | `System.AssignedTo` | **Không set** | QA assign trên app |

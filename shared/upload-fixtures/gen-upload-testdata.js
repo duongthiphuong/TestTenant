@@ -152,6 +152,30 @@ function buildPdf(target, ghiChu = '') {
   ]);
 }
 
+/** PDF nhiều trang có chữ thật «Trang n» (font Helvetica, có bảng xref) — trình xem hiển thị và chú thích được. ghiChu chỉ ASCII, không có ngoặc. */
+function buildPdfNhieuTrang(soTrang, ghiChu = '') {
+  const obj = ['<</Type/Catalog/Pages 2 0 R>>'];
+  const kids = Array.from({ length: soTrang }, (_, i) => `${3 + i * 2} 0 R`);
+  obj.push(`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${soTrang}>>`);
+  const font = 3 + soTrang * 2;
+  for (let i = 0; i < soTrang; i++) {
+    const noiDung = `BT /F1 36 Tf 72 720 Td (Trang ${i + 1}) Tj ET\nBT /F1 10 Tf 72 60 Td (${MARK} ${ghiChu}) Tj ET\n`;
+    obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 ${font} 0 R>>>>/Contents ${4 + i * 2} 0 R>>`);
+    obj.push(`<</Length ${doDai(noiDung)}>>\nstream\n${noiDung}endstream`);
+  }
+  obj.push('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');
+  let out = '%PDF-1.4\n';
+  const viTri = obj.map((o, i) => {
+    const v = doDai(out);
+    out += `${i + 1} 0 obj\n${o}\nendobj\n`;
+    return v;
+  });
+  const xref = doDai(out);
+  out += `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n` + viTri.map((v) => `${String(v).padStart(10, '0')} 00000 n \n`).join('');
+  out += `trailer\n<</Size ${obj.length + 1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(out, 'latin1');
+}
+
 // ---------- JPEG ----------
 // JPEG baseline THẬT: có DQT + SOF0 + DHT + SOS + dữ liệu scan nên trình xem ảnh giải mã được
 // (đã xác minh bằng System.Drawing: đọc ra ảnh 8x8 grayscale). Đệm dung lượng bằng COM segment
@@ -567,6 +591,12 @@ for (const [ten, mime, nhan] of [
     muc: `Đuôi nhị phân cũ (${nhan}) — CHỈ có magic bytes OLE2 D0CF11E0, đủ để test whitelist đuôi/MIME, không mở được bằng Office`,
   });
 }
+ghi({
+  cat: 'valid', ma: 'VAL', ten: 'valid_pdf_2trang.pdf', data: buildPdfNhieuTrang(2, 'valid pdf 2 trang'),
+  mime: M.pdf, hopLe: 'mo-duoc', ky: 'ACCEPT',
+  nguon: 'HKG iMeeting TLCN_57 — .pdf nằm trong danh sách định dạng tài liệu; dung lượng dưới 1KB, dưới mọi ngưỡng đã biết',
+  muc: 'PDF 2 trang có chữ thật «Trang 1» / «Trang 2» (font Helvetica, có bảng xref) — dùng cho case chú thích PDF và mở đúng trang (HKG_GCN_96–106)',
+});
 
 // ==========================================================================
 // 2. invalid/ — đuôi không được phép

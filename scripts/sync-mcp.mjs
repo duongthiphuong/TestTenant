@@ -5,7 +5,8 @@
 //
 //   .mcp.json          ← NGUỒN GỐC, sửa ở đây (Claude Code đọc trực tiếp)
 //     ├─► .cursor/mcp.json    (Cursor)
-//     └─► .vscode/mcp.json    (VS Code / GitHub Copilot — khoá "servers", không phải "mcpServers")
+//     ├─► .vscode/mcp.json    (VS Code / GitHub Copilot — khoá "servers", không phải "mcpServers")
+//     └─► .codex/config.toml  (OpenAI Codex CLI — TOML, bảng [mcp_servers.<tên>])
 //
 // Dùng:
 //   node scripts/sync-mcp.mjs           ghi lại các file dẫn xuất
@@ -40,14 +41,35 @@ const toVscode = (s) =>
     ? { type: s.type === 'sse' ? 'sse' : 'http', url: s.url, ...(s.headers ? { headers: s.headers } : {}) }
     : { type: 'stdio', command: s.command, args: s.args, ...(Object.keys(s.env ?? {}).length ? { env: s.env } : {}) };
 
+// Codex: TOML, mỗi server một bảng [mcp_servers.<tên>]. Server từ xa chỉ cần `url`.
+const tomlStr = (v) => JSON.stringify(v);
+const toCodexToml = () =>
+  Object.entries(servers).map(([name, s]) => {
+    const key = /^[A-Za-z0-9_-]+$/.test(name) ? name : tomlStr(name);
+    const lines = [`[mcp_servers.${key}]`];
+    if (isRemote(s)) {
+      lines.push(`url = ${tomlStr(s.url)}`);
+    } else {
+      lines.push(`command = ${tomlStr(s.command)}`);
+      lines.push(`args = [${(s.args ?? []).map(tomlStr).join(', ')}]`);
+      const env = Object.entries(s.env ?? {});
+      if (env.length) lines.push(`env = { ${env.map(([k, v]) => `${k} = ${tomlStr(v)}`).join(', ')} }`);
+    }
+    return lines.join('\n');
+  }).join('\n\n') + '\n';
+
 const mapAll = (fn) => Object.fromEntries(Object.entries(servers).map(([name, s]) => [name, fn(s)]));
 
 const banner = '// File này được SINH RA từ .mcp.json — đừng sửa tay.\n' +
                '// Sửa .mcp.json rồi chạy: node scripts/sync-mcp.mjs\n';
 
+const tomlBanner = '# File này được SINH RA từ .mcp.json — đừng sửa tay.\n' +
+                   '# Sửa .mcp.json rồi chạy: node scripts/sync-mcp.mjs\n\n';
+
 const targets = [
   { path: '.cursor/mcp.json', body: { mcpServers: mapAll(toCursor) }, comment: false },
   { path: '.vscode/mcp.json', body: { servers: mapAll(toVscode) }, comment: true },
+  { path: '.codex/config.toml', raw: tomlBanner + toCodexToml() },
 ];
 
 // So khớp bỏ qua CRLF: trên Windows `core.autocrlf=true` khiến git ghi CRLF vào
@@ -56,10 +78,10 @@ const targets = [
 const norm = (t) => (t === null ? null : t.replace(/\r\n/g, '\n'));
 
 let drift = false;
-for (const { path, body, comment } of targets) {
+for (const { path, body, comment, raw } of targets) {
   const full = resolve(root, path);
   // JSON thuần không có chú thích; .vscode/mcp.json là JSONC nên chèn được banner.
-  const text = (comment ? banner : '') + JSON.stringify(body, null, 2) + '\n';
+  const text = raw ?? ((comment ? banner : '') + JSON.stringify(body, null, 2) + '\n');
   let current = null;
   try { current = readFileSync(full, 'utf8'); } catch { /* chưa có file */ }
 

@@ -13,6 +13,8 @@
 # PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
 #
 # Lịch sprint ADO: ado-sprints.yml (log-bug chọn Iteration theo ngày log)
+#
+# areaPath (tuỳ chọn): set System.AreaPath khi tạo work item. Không khai báo → ADO dùng area mặc định.
 
 org: bpn25106
 
@@ -51,6 +53,7 @@ routes:
     adoProject: eCabinet
     adoTeam: eCabinet Team
     workItemType: Issue
+    areaPath: eCabinet\Features\MeetingsManagement
     bugListFile: projects/HKG/defects/BUG-LIST.md
     aliases:
       - hkg

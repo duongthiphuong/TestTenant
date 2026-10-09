@@ -216,6 +216,10 @@ async function createBug({
     { op: 'add', path: '/fields/System.Description', value: description },
   ];
 
+  const areaPath = route.areaPath || null;
+  if (areaPath) {
+    patch.push({ op: 'add', path: '/fields/System.AreaPath', value: areaPath });
+  }
   if (iterationPath) {
     patch.push({ op: 'add', path: '/fields/System.IterationPath', value: iterationPath });
   }
@@ -280,6 +284,7 @@ async function createBug({
     project: route.project,
     bugSignature: signature,
     iterationPath: iterationPath || null,
+    areaPath,
     attachWarnings: created._attachWarnings || [],
   };
 }

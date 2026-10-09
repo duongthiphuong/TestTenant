@@ -69,7 +69,7 @@ shared/upload-fixtures/
 
 | Thư mục | File | Dung lượng | Nội dung |
 |---|---:|---:|---|
-| `valid/` | 16 | 17.858 MB | PDF thang 1KB→10MB · JPG/JPEG/PNG · DOCX/XLSX/PPTX · DOC/XLS/PPT · TXT · CSV |
+| `valid/` | 17 | 17.859 MB | PDF thang 1KB→10MB · PDF 2 trang có chữ (UP-VAL-17) · JPG/JPEG/PNG · DOCX/XLSX/PPTX · DOC/XLS/PPT · TXT · CSV |
 | `invalid/` | 8 | 0.025 MB | EXE · DLL · BAT · CMD · PS1 · HTML · JS · PHP |
 | `boundary/` | 9 | 230.000 MB | **MAX−1B / MAX / MAX+1B** cho cả hai ngưỡng thật, + 50MB/100MB vượt mọi ngưỡng |
 | `empty/` | 6 | 0 B | 0 byte với 6 đuôi khác nhau |
@@ -80,7 +80,7 @@ shared/upload-fixtures/
 | `multiple-upload/` | 26 | 24.172 MB | lô trộn hợp lệ/không · 3×8MB vượt tổng 20MB · 20 file dò giới hạn số lượng |
 | `security/` | 8 | 0.028 MB | đuôi kép 2 chiều · SVG/HTML có script · polyglot JPEG · CSV formula injection · XXE DOCX · PDF OpenAction JS |
 | `archive/` | 8 | 0.006 MB | zip sạch · zip chứa exe · zip chứa đuôi kép · zip-slip · zip lồng 2 cấp · zip rỗng · RAR/7z giả |
-| **Tổng** | **117** | **273.0 MB** | 27 đuôi phân biệt hoa/thường (24 nếu gộp `.PDF`≡`.pdf`) |
+| **Tổng** | **118** | **273.0 MB** | 27 đuôi phân biệt hoa/thường (24 nếu gộp `.PDF`≡`.pdf`) |
 
 Thang dung lượng phủ đủ 10 mức yêu cầu: `0B · 1B · 1KB · 100KB · 1MB · 5MB · 10MB · 20MB · 50MB · 100MB`
 (1B nằm ở `corrupted/corrupt_pdf_1B.pdf` — 1 byte không thể là file hợp lệ của bất kỳ định dạng nào;
