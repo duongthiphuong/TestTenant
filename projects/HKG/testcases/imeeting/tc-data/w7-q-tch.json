@@ -1,0 +1,38 @@
+[
+  {
+    "code": "Q-NEW-TCH-1",
+    "q": "[Đã thu hẹp theo khảo sát 2026-10-09: (a) đã thấy lời chào, ô thống kê «Lịch cá nhân» (Hôm nay / Tuần này / Đang diễn ra), «Phiên họp hôm nay», «Phiên họp sắp tới», «Lối tắt»; (b) thẻ có giờ bắt đầu, giờ kết thúc, badge, tiêu đề, phòng; (e) chữ rỗng «Không có phiên họp hôm nay» / «Không có phiên họp sắp tới».] Nội dung trang chủ `/admin` còn hỏi: (a') định nghĩa các ô thống kê — ô «Đang diễn ra 2» trong khi hai thẻ phiên hôm nay đều badge «Công bố» (cùng định nghĩa hay khác, tính theo giờ hay theo trạng thái); (c) phạm vi phiên theo vai trò — thanh_vien chỉ thấy phiên mình được mời hay thấy cả phiên không liên quan, admin_A thấy phiên mình chỉ tạo (không là thành phần) không (Observed Q-HKG-94: chu_tri / quan_ly thấy cả 12 phiên ở lưới); (d) phiên đã hủy: thẻ mất hay còn kèm «Đã hủy»; (e) chữ rỗng của ô thống kê / khối khi số khác 0 mà không có thẻ (chưa gặp); (f) link «Xem tất cả» và thẻ «Lối tắt» dẫn đi đâu (nhãn đã thấy, URL đích chưa). PA1: Trang chủ chỉ liệt kê phiên người đó là thành phần, phiên hủy ẩn, có chữ rỗng riêng. PA2: Trang chủ liệt kê theo phạm vi lưới Phiên họp (Q-HKG-94).",
+    "owner": "BA / PO",
+    "dien": "Kết quả mong đợi HKG_TCH_01, 03, 04, 05, 06, 07, 08, 29"
+  },
+  {
+    "code": "Q-NEW-TCH-2",
+    "q": "Chuông thông báo: (a) [đã trả lời: có chuông «Thông báo» + huy hiệu số nguyên ở header mọi alias, KS 2026-10-09; chu_tri 63, thanh_vien 63, ho_tro 50, admin_A «99+»] huy hiệu đếm chưa đọc hay tổng; (b) mỗi sự kiện nào sinh thông báo (Công bố, sửa phiên, Hủy, nhắc giờ họp) và đếm theo thông báo chưa đọc hay tổng; (c) chữ thông báo mời (mẫu câu); (d) cơ chế đã đọc: bấm vào thông báo hay mở danh sách; có «Đánh dấu tất cả đã đọc» không; (e) thứ tự danh sách (mới nhất ở đầu?); (f) huy hiệu khi không còn chưa đọc: ẩn hay hiện 0, chữ danh sách rỗng; (g) cập nhật tức thời (SignalR) hay phải F5; (h) hủy phiên có gửi thông báo hủy không, thông báo mời cũ còn hay bị gỡ. PA1: có chuông, đếm chưa đọc, bấm là đã đọc, mới nhất ở đầu, cập nhật tức thời. PA2 (chỉ app mobile, web không có chuông) không còn — chuông đã thấy.",
+    "owner": "BA / Dev",
+    "dien": "Kết quả mong đợi HKG_TCH_17, 18, 20, 21, 23, 24, 25, 26"
+  },
+  {
+    "code": "Q-NEW-TCH-3",
+    "q": "Mục menu «Tải ứng dụng»: bấm vào thì làm gì — tải thẳng tệp cài đặt (APK / IPA), mở trang chọn hệ điều hành, hiện mã QR hay chuyển sang cửa hàng ứng dụng; đường dẫn đích; tên và dung lượng tệp; vai trò nào thấy (khảo sát wave 6: mục có ở menu mọi vai trò).",
+    "owner": "BA / Dev",
+    "dien": "Kết quả mong đợi HKG_TCH_28"
+  },
+  {
+    "code": "Q-NEW-TCH-4",
+    "q": "Menu người dùng ở góc phải header (khảo sát chưa thấy): có những mục nào (Thông tin tài khoản, Đổi mật khẩu, Ngôn ngữ, Đăng xuất), màn «Thông tin tài khoản» hiện trường nào và có sửa được không, vì sao `/Account/Manage` trả 500 (IMPACT §3, SM_81) — lỗi hay route bỏ. PA1: có màn thông tin tài khoản nội bộ trong `/admin`, `/Account/Manage` bỏ. PA2: giữ `/Account/Manage` và phải sửa lỗi 500.",
+    "owner": "BA / Dev",
+    "dien": "Kết quả mong đợi HKG_TCH_15, 16"
+  },
+  {
+    "code": "Q-NEW-TCH-5",
+    "q": "Menu trái của `quan_ly` đã quan sát (KS 2026-10-09): Phiên họp, Loại phiên họp, Phòng họp, Lịch họp cá nhân, Lịch họp đơn vị, Phiếu lấy ý kiến, Phiếu của tôi, Thư viện tài liệu, Tải ứng dụng; không có Khách mời, Mẫu phiếu, QL lịch đơn vị (route QL lịch đơn vị bị chặn). Còn hỏi: bộ mục này có đúng thiết kế không, riêng việc `quan_ly` có «Lịch họp đơn vị» nhưng không có «QL lịch đơn vị» (D-26 gán quản lý lịch đơn vị cho quan_ly?). PA1: đúng thiết kế như đã thấy. PA2: quan_ly phải có thêm «QL lịch đơn vị» theo D-26.",
+    "owner": "BA / PO",
+    "dien": "Kết quả mong đợi HKG_TCH_12 (README §4 menu theo vai trò)"
+  },
+  {
+    "code": "Q-NEW-TCH-6",
+    "q": "Huy hiệu chuông đang lớn (KS 2026-10-09: chu_tri 63, thanh_vien 63, ho_tro 50, thu_ky 53; admin_A hiện «99+»). Cho phép dọn thông báo của các tài khoản QA (đánh dấu tất cả đã đọc / xóa) trước mỗi batch để đo «tăng đúng 1 / 2» từ N0 gần 0, hay chấm theo hiệu N1 − N0 trên số hiện có? Tài khoản N0 nhỏ (nguoi_duyet_tl 6, nguoi_uy_quyen 5) có dùng làm người nhận đối chứng được không (cần thêm vào thành phần phiên)? PA1: dọn trước batch. PA2: chỉ đo hiệu N1 − N0, không dọn. Nếu thông báo có trần hiển thị «99+», case đo số chỉ chạy khi N0 ≤ 96.",
+    "owner": "QA / Dev",
+    "dien": "Kết quả mong đợi HKG_TCH_17, 20, 21, 22, 24, 25, 26"
+  }
+]

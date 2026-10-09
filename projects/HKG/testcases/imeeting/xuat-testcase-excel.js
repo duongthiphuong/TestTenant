@@ -30,6 +30,28 @@ const SHEETS = [
   { name: 'Ủy quyền', data: require('./tc-data/uq') },
   { name: 'Trong phiên - Điều hành', data: require('./tc-data/dhp') },
   { name: 'Trong phiên - Diễn biến', data: require('./tc-data/dbp') },
+  // Wave 4 Tài liệu — blueprint wave 4 + khảo sát UI 2026-10-08 + sửa Jordan W4 #1–#117 + phát sinh 28 case (QA chọn «tất cả» 2026-10-08)
+  { name: 'Tài liệu phiên - Chủ đề, duyệt', data: require('./tc-data/tlc') },
+  { name: 'Tài liệu phiên - Tệp, nhóm', data: require('./tc-data/tlt') },
+  { name: 'Quản trị phiên', data: require('./tc-data/qtp') },
+  { name: 'Trong phiên - Tài liệu', data: require('./tc-data/tlp') },
+  { name: 'Ghi chú & Tài liệu cá nhân', data: require('./tc-data/gcn') },
+  // Wave 5 Phiếu — blueprint wave 5 + khảo sát UI 2026-10-08 + sửa Jordan W5 #1–#92 + phát sinh 13 case (QA chọn «tất cả» 2026-10-08)
+  { name: 'Mẫu phiếu', data: require('./tc-data/mp') },
+  { name: 'Phiếu - Danh sách & form', data: require('./tc-data/plq') },
+  { name: 'Phiếu - Biểu quyết & kết quả', data: require('./tc-data/plb') },
+  { name: 'Phiếu trong phiên', data: require('./tc-data/plp') },
+  // Wave 6 Giấy mời · Sơ đồ · Kết luận · Thư viện — blueprint wave 6 + khảo sát UI 2026-10-08 + sửa Jordan W6 (QA ủy quyền bỏ cổng — D-30)
+  { name: 'Giấy mời & Email', data: require('./tc-data/gme') },
+  { name: 'Sơ đồ chỗ ngồi', data: require('./tc-data/sdc') },
+  { name: 'Kết luận', data: require('./tc-data/kl') },
+  { name: 'Thư viện tài liệu', data: require('./tc-data/tvt') },
+  // Wave 7 Đăng nhập · Trang chủ · Lịch họp · Nhắn tin & Hỗ trợ · Phân quyền tổng — blueprint wave 7 + sửa Jordan W7 (QA ủy quyền bỏ cổng — D-30)
+  { name: 'Đăng nhập', data: require('./tc-data/dn') },
+  { name: 'Trang chủ', data: require('./tc-data/tch') },
+  { name: 'Lịch họp', data: require('./tc-data/lh') },
+  { name: 'Nhắn tin & Hỗ trợ', data: require('./tc-data/nth') },
+  { name: 'Phân quyền tổng', data: require('./tc-data/pq') },
 ];
 
 const COLS = [

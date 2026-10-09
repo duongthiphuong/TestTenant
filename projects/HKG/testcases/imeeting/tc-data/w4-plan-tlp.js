@@ -49,10 +49,10 @@ module.exports = S('HKG_TLP_', 'Trong phiên - Tài liệu, ghi chú', [
 
   U('Phòng họp — icon Tài liệu: mở, giao diện, ai thấy gì', [
     B('CL', 'Happy path & giao diện (mục 1)', [
-      ['thanh_vien trong phòng (phiên Đang diễn ra, dựng bằng CHAY_XN) bấm icon Tài liệu ở thanh công cụ đáy → panel tài liệu phiên: ô tìm, cây Phiên họp › Nội dung › Chủ đề, nút Thêm tài liệu · Thêm nhóm tài liệu · Xem · Thêm vào thư viện · Chỉnh sửa · Tải xuống — chép nguyên văn nhãn; ghi có tooltip ở icon không', 'P0', '★happy · TPTDt_1 · TPTDt_8–10 · R-66 · [Observed IMPACT 2026-10-06: icon thanh công cụ không tooltip] · [Spec UI cũ]'],
+      ['thanh_vien trong phòng (phiên Đang diễn ra, dựng bằng CHAY_XN) bấm icon Tài liệu (icon thư mục, thứ 2 từ trái) ở thanh công cụ đáy → panel «Tài liệu»: tab Phiên họp / Cá nhân, bộ đếm Tổng · Đã duyệt · Từ chối · Chờ duyệt, cây Phiên › Nội dung / Chủ đề, nút Thêm tài liệu · Thêm nhóm tài liệu · Xem · Thêm vào thư viện · Chỉnh sửa · Tải xuống — chép nguyên văn nhãn; ghi có tooltip ở icon không', 'P0', '★happy · TPTDt_1 · TPTDt_8–10 · R-66 · [Observed KS 2026-10-08 (chu_tri, phiên Công bố): tab Phiên họp / Cá nhân, bộ đếm, Thêm chủ đề, Thêm hành động; icon không tooltip] · [Spec UI cũ]'],
       ['Tiêu đề panel: spec TPTDt_9 ghi «Tài liệu cá nhân» (chép nhầm từ sheet cá nhân) — chấm theo «Tài liệu phiên họp», lệch ghi Spec mismatch', 'P3', 'TPTDt_9 · [Spec UI cũ]'],
       ['Tab / Shift+Tab trong panel; Zoom 80% / 200% không vỡ cây', 'P3', 'mục 1 · [PENDING Q-HKG-70]'],
-      ['Phiên Công bố chưa Bắt đầu, thanh_vien đã Xác nhận → vào phòng → icon Tài liệu mở được, thấy TL1 Đã duyệt', 'P1', 'TPTDt_1 · tiền đề sheet Ghi chú «phiên Công bố»'],
+      ['Phiên Công bố chưa Bắt đầu, thanh_vien đã Xác nhận → «Tham gia phiên họp» có bấm được không; vào được thì icon Tài liệu mở được, thấy TL1 Đã duyệt', 'P1', 'TPTDt_1 · tiền đề sheet Ghi chú «phiên Công bố» · [Observed KS 2026-10-08]: nút «Tham gia phiên họp» của thanh_vien bị mờ, URL &join=1 quay về màn chờ; chu_tri vào được'],
       ['Phiên Đã kết thúc → mở lại màn chờ / phòng: tài liệu còn xem / tải được không, nút Thêm còn không — ghi nhận', 'P1', 'D-09 · [PENDING Q-HKG-163]'],
     ]),
     B('DT', 'Vai trò × trạng thái tài liệu → thấy gì (README §4.2)', [
@@ -129,8 +129,8 @@ module.exports = S('HKG_TLP_', 'Trong phiên - Tài liệu, ghi chú', [
       ['`.svg` sạch (không script) → nhận', 'P2', 'TLCN_57'],
       ['Đuôi «img» trong danh sách spec không phải định dạng thật — ghi nhận hộp chọn file lọc gì (`accept`)', 'P2', 'TLCN_57 · [PENDING Q-HKG-129]'],
       ['Đuôi viết HOA `.PDF` → nhận như `.pdf`', 'P3', 'mục 10.1'],
-      ['`.exe` (invalid/) → bị chặn, báo lỗi rõ', 'P0', 'TLCN_57 · mục 10.1 · [security]'],
-      ['`.html` (invalid/) → bị chặn', 'P1', 'TLCN_57 · Note demo QTTL 04.10.2024 «không dùng file html» · [security]'],
+      ['`.exe` (invalid/) → bị chặn, báo lỗi rõ', 'P0', 'TLCN_57 · mục 10.1'],
+      ['`.html` (invalid/) → bị chặn', 'P1', 'TLCN_57 · Note demo QTTL 04.10.2024 «không dùng file html»'],
       ['`.csv` (không có trong danh sách) → ghi nhận chặn hay nhận', 'P2', 'TLCN_57 · [PENDING Q-HKG-129]'],
       ['`.zip` (archive/ zip sạch) → ghi nhận chặn hay nhận', 'P2', 'TLCN_57 · [PENDING Q-HKG-129]'],
       ['File không có đuôi → bị chặn / báo lỗi', 'P2', 'mục 10.1'],
@@ -231,13 +231,23 @@ module.exports = S('HKG_TLP_', 'Trong phiên - Tài liệu, ghi chú', [
       ['Tên file `../../a.pdf` (filename-edge/TEN-PATH-TRAVERSAL.json, đặt tên lúc dựng multipart) → tên được làm sạch, không thoát thư mục', 'P2', 'mục 10.1 · [security]'],
       ['Ô tìm cây gõ `\' OR \'1\'=\'1` → không lỗi SQL, không lộ tài liệu Chờ duyệt của người khác', 'P1', 'mục 19 · [security]'],
     ]),
+    // Nối cuối UC-09 thay vì U mới: w4-plan.js cắt sheet TLP bằng slice(0, 9) — U thứ 10 sẽ rơi sang HKG_GCN_
+    B('CL', 'Bổ sung sau review Jordan W4 — TC phát sinh A1…A7 (nối cuối, R-64)', [
+      ['thanh_vien ở màn chờ phiên Đang diễn ra xem tài liệu phiên — thấy TL1 Đã duyệt, mở xem được', 'P1', 'bảng happy path «Màn chờ × Đang diễn ra» · [Jordan W4 #70]'],
+      ['chu_tri trong phòng phiên Công bố chọn tài liệu từ thư viện → tài liệu vào CĐ1 nhãn «Đã duyệt»', 'P2', 'TPTDt_8–10 · [Jordan W4 TC phát sinh A2]'],
+      ['thanh_vien thấy tài liệu Chờ duyệt của chính mình ở màn chờ — ghi nhận', 'P2', 'README §4.2 · [Jordan W4 TC phát sinh A3]', 'DT'],
+      ['thanh_vien trong phòng gõ «TL1» ở ô tìm cây → ra TL1, không ra tài liệu khác', 'P1', 'bảng happy path TLP_38–46 · [Jordan W4 #90]'],
+      ['Tài liệu không công khai, Đơn vị truy cập = Phòng Công nghệ thông tin → người thuộc đơn vị thấy, người ngoài đơn vị không thấy', 'P2', 'TPTDt_1 · [PENDING Q-HKG-01] · [Jordan W4 TC phát sinh A5]', 'AUTHZ'],
+      ['thu_ky trong phòng dùng bộ lọc trạng thái Tổng · Đã duyệt · Từ chối · Chờ duyệt → số đếm và danh sách khớp', 'P2', 'TPTDt_82 · [Jordan W4 TC phát sinh A6]', 'DT'],
+      ['Sửa tên tài liệu thành chuỗi đúng 256 ký tự → ghi nhận (chấm khi Q-HKG-131 chốt)', 'P2', 'spec 256 · [PENDING Q-HKG-131] · [Jordan W4 TC phát sinh A7]', 'BVA'],
+    ]),
   ]),
 
   // ═══════════ ĐỀ XUẤT SHEET B «Trong phiên - Ghi chú, TL cá nhân» (UC-10 … UC-18) ═══════════
   U('Tài liệu cá nhân — danh sách, tìm, lọc (màn chờ + phòng)', [
     B('CL', 'Happy path & giao diện (mục 1, 15)', [
       ['thanh_vien mở màn chờ → mục «Tài liệu cá nhân»: ô tìm, lọc Tổng | Đã duyệt | Từ chối | Chờ duyệt, Thêm tài liệu, Thêm nhóm tài liệu, icon Xem · Sửa · Xóa · Gửi Duyệt · Hủy Duyệt · Xem chú thích · Xem lý do từ chối · Thêm vào thư viện · Tải xuống — chép nguyên văn', 'P0', '★happy · TLCNc_2 · [Spec UI cũ]'],
-      ['Trong phòng: tìm lối vào Tài liệu cá nhân (thanh công cụ đáy không có icon riêng) → ghi đường mở thật; mở được thì có đủ control như TLCN_2', 'P0', '★happy · TLCN_2 · [Observed IMPACT 2026-10-06: Điều hành · Tài liệu · Ghi chú · Biểu quyết · Thành phần · Nhắn tin · Hỗ trợ · Rời phòng] · [PENDING Q-HKG-165]'],
+      ['Trong phòng: icon Tài liệu → tab «Cá nhân» (lối vào Tài liệu cá nhân thấy ở chu_tri) → với thanh_vien có đủ control như TLCN_2; không có tab Cá nhân thì ghi đường mở thật', 'P0', '★happy · TLCN_2 · [Observed KS 2026-10-08]: panel Tài liệu có tab Phiên họp / Cá nhân · [PENDING Q-HKG-165]'],
       ['Danh sách gồm tài liệu đã đưa lên phiên (kèm trạng thái) + tài liệu chưa gửi của chính thanh_vien', 'P1', 'TLCN_140'],
       ['Tài liệu thêm ở màn chờ hiện trong phòng và ngược lại (cùng một kho)', 'P1', 'TLCN_140 · TLCNc_2', 'DT'],
       ['Bố cục lưới / cây — ghi nhận lỗi UI #5209 còn hay hết', 'P3', 'TLCN_3 · [lỗi khách #5209]'],
@@ -258,7 +268,7 @@ module.exports = S('HKG_TLP_', 'Trong phiên - Tài liệu, ghi chú', [
       ['Màn chờ: thanh_vien chọn CĐ1 → Thêm tài liệu → thiết bị → `QA-AUTOTEST <MÃ> <RUN_ID> CN1.pdf` (1MB) → có trong Tài liệu cá nhân, chưa gửi; chu_tri KHÔNG thấy CN1 ở panel phiên', 'P0', '★happy · TLCNc_50–63 · R-38'],
       ['Trong phòng: thêm `… CN2.docx` → có trong Tài liệu cá nhân, chưa gửi', 'P1', '★happy · TLCN_51–64'],
       ['Từ thư viện (có quyền): chọn `… TV.pdf` → có trong Tài liệu cá nhân', 'P1', 'TLCN_65–76 · D-15'],
-      ['Màn chờ: `.exe` bị chặn', 'P1', 'TLCNc_56 · mục 10.1 · [security]', 'EP'],
+      ['Màn chờ: `.exe` bị chặn', 'P1', 'TLCNc_56 · mục 10.1', 'EP'],
       ['Màn chờ: file 0 byte → «<tên file> không hợp lệ! Không thể tải lên», file khác cùng lô vẫn lên', 'P1', 'TLCNc_63', 'EG'],
       ['Màn chờ: file 50MB + 1 byte bị chặn', 'P1', 'TLCNc_57 · [PENDING Q-HKG-26]', 'BVA'],
     ]),
@@ -417,6 +427,15 @@ module.exports = S('HKG_TLP_', 'Trong phiên - Tài liệu, ghi chú', [
       ['Nội dung ghi chú `<img src=x onerror="document.title=\'XSS\'">` → title không đổi khi hiện ở danh sách và khi «Xem thêm»', 'P1', 'mục 19 · R-19 · [security]'],
       ['Tên tài liệu cá nhân chứa payload XSS → không thực thi ở cây màn chờ, phòng và panel phiên của chu_tri sau khi gửi duyệt', 'P1', 'mục 19 · R-19 · [security]'],
       ['Chưa đăng nhập gọi API danh sách ghi chú → 401 / chuyển đăng nhập, không lộ dữ liệu', 'P1', 'mục 19 · [security]'],
+    ]),
+  ]),
+  U('Bổ sung sau review Jordan W4 (R-64 — nối cuối, không đánh lại ID)', [
+    B('CL', 'TC phát sinh do QA chọn 2026-10-08', [
+      ['chu_tri trong phòng phiên Công bố: thêm, sửa, xóa ghi chú cá nhân — happy path không vướng L-02', 'P0', '★happy · GC_25 · [Jordan W4 #92]'],
+      ['chu_tri trong phòng phiên Công bố: tab «Cá nhân» thêm tài liệu → chưa gửi; lọc «Đã duyệt» → «Không có tài liệu»; tab «Phiên họp» không có', 'P1', 'TLCN_47 · TLCN_51–64 · [Jordan W4 #92] · [Jordan W4 #111]'],
+      ['Màn chờ: tài liệu cá nhân đúng 52.428.800 B — chỉ ghi nhận nhận / chặn, chữ thông báo, mã HTTP', 'P2', 'TLCNc_57 · [PENDING Q-HKG-26] · [Jordan W4 #99]', 'BVA'],
+      ['thanh_vien gọi API đổi tên tài liệu cá nhân của ho_tro → 4xx (kỳ vọng 403), KHÔNG 2xx; tên của ho_tro giữ nguyên', 'P0', 'mục 19 · R-60 · R-33 · [security] · [Jordan W4 TC phát sinh]', 'EG'],
+      ['Hai tab cùng phòng cùng sửa một ghi chú → còn đúng 1 ghi chú, không ghép, không nhân bản — ghi nhận bản nào thắng', 'P2', '[Jordan W4 TC phát sinh]', 'EG'],
     ]),
   ]),
 ]);

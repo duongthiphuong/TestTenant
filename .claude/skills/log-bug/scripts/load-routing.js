@@ -24,6 +24,7 @@ function loadRouting(configPath) {
     const adoProject = (block.match(/adoProject:\s*(\S+)/) || [])[1];
     const adoTeam = (block.match(/adoTeam:\s*(.+)/) || [])[1]?.trim().replace(/^["']|["']$/g, '');
     const workItemType = (block.match(/workItemType:\s*(\S+)/) || [])[1] || 'Bug';
+    const areaPath = (block.match(/areaPath:\s*(.+)/) || [])[1]?.trim().replace(/^["']|["']$/g, '');
     const bugListFile = (block.match(/bugListFile:\s*(.+)/) || [])[1]?.trim();
     const repoRoot = (block.match(/repoRoot:\s*(\S+)/) || [])[1];
     const aliases = [...block.matchAll(/-\s+(\S+)/g)].map((m) => m[1]);
@@ -31,6 +32,7 @@ function loadRouting(configPath) {
       adoProject: adoProject === 'FILL_ME' ? 'FILL_ME' : adoProject,
       adoTeam: adoTeam || null,
       workItemType,
+      areaPath: areaPath || null,
       bugListFile: bugListFile || null,
       repoRoot: repoRoot || name,
       aliases,

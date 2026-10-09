@@ -131,6 +131,51 @@ Từ HKG wave 3 — Người tham dự (2026-10-07; Jordan W3 127 phát hiện, 
 | R-67 | Dọn phiên đã chạy: chủ trì «Kết thúc phiên họp» trước, rồi mới xóa bằng tài khoản quản trị; đóng mọi cửa sổ ẩn danh trước | 2026-10-07 | Bổ sung R-57. Quản trị không kết thúc được phiên của chủ trì; cửa sổ ẩn danh còn mở giữ phiên trong phòng. Mẫu `SC3_CHAY` trong `tc-data/_w3.js` |
 | R-68 | Case gõ tiếng Việt khai bộ gõ ở tiên quyết (`GO`) | 2026-10-07 | Bổ sung R-47. Gõ dấu qua Telex/Unikey trên ô tìm realtime có thể bắn từng ký tự trung gian; tester không ghi bộ gõ thì không tái hiện được |
 | R-69 | Nhóm case chỉ đọc giao diện dùng chung một phiên: case đầu dựng, case cuối dọn, case giữa ghi đường tự dựng khi chạy lẻ | 2026-10-07 | Bổ sung R-34. Mỗi case tự dựng + chờ giờ bắt đầu ≈ 20 giờ chạy cho sheet DHP. Nhóm `DHP_UI` (09 → 100), `DBP_UI` (04, 06 → 32); thứ tự chạy ghi ở blueprint §9 |
+| R-70 | FAIL tiềm năng chỉ tái hiện ở một trạng thái thì case gốc phải chạy **đúng trạng thái đó**; case phụ thuộc trỏ về case gốc cùng trạng thái | 2026-10-08 | HKG wave 4 (Jordan W4 #20): khảo sát thấy file mất sau Lưu ở phiên Công bố, case gốc TLT_01 lại dựng Bản nháp → lỗi không case nào đứng tên, mọi case phụ thuộc Failed cùng một nguyên nhân. Thêm TLT_103 (Công bố) + `PRE_TL_CB` |
+| R-71 | Bug đã biết làm hỏng một thao tác: chỉ case **kiểm chính thao tác đó** Failed gắn bug; case dùng nó làm bước dựng → Blocked; vế «trạng thái giữ nguyên» chỉ chấm khi case thao tác PASS cùng build | 2026-10-08 | Bổ sung R-32, R-59. L-01 (Duyệt không tác dụng) khiến «vẫn Chờ duyệt» luôn đạt (PASS rỗng) và hàng chục case Failed trùng một lỗi. Mẫu `PRE_L01_DUNG` trong `tc-data/_w4.js` |
+| R-72 | Bước phát lại API để đổi danh tính phải theo **cơ chế xác thực thật** (đọc từ script khảo sát / DevTools), và phát lại đúng request **gắn** dữ liệu vào bản ghi, không chỉ request tải blob | 2026-10-08 | Bổ sung R-18. iMeeting dùng `Authorization: Bearer` (`survey-wave4.js:178`) — bước «thay cookie» cho 2xx giả, P0 Failed oan. `uploadAttachmentBlob` 2xx không chứng minh file đã vào phiên (gắn qua `PUT meeting-config`) |
+| R-73 | Không gắn `LANE_SEC` cho case chức năng: chọn file sai định dạng qua UI, chưa đăng nhập mở URL | 2026-10-08 | QA chốt Jordan W4 #33/#53/#88/#109: gắn lane làm P0 mặc định thành Not test. Lane security chỉ cho thao tác tấn công (cURL đổi danh tính, IDOR, payload) |
+| R-74 | Dữ liệu không mất theo phiên (Tài liệu cá nhân, Thư viện, nhóm tên mặc định không tiền tố) dọn **trước** khi xóa phiên; không dọn được → `CLEANUP_FAILED`, không xóa phiên, không ghi «để mất theo phiên» | 2026-10-08 | Bổ sung D-02, R-49. Sau khi xóa phiên không còn chỗ đọc lại. Nhóm sinh tên mặc định: ghi tên thật lúc tạo, chỉ xóa đúng tên đó. Mẫu `DON_CN` trong `tc-data/_w4.js` |
+| R-75 | Chỉ gắn «Observed KS <ngày>» cho nhãn **có trong báo cáo khảo sát**; nhãn / control chưa thấy thì kèm câu dự phòng «nhãn khác → làm theo nhãn thật; không có → Blocked, Spec mismatch» | 2026-10-08 | Bổ sung R-20. Wave 4 gắn Observed cho «Kéo file vào đây…», icon Duyệt trên dòng, ô tìm tab Thành phần — khảo sát không ghi → Failed / Blocked lẫn lộn. Khảo sát chỉ thấy «Duyệt · Từ chối» trên thanh công cụ |
+
+Từ HKG wave 5 — Phiếu (2026-10-08; Jordan W5 92 phát hiện, QA chọn «tất cả» + 13 case phát sinh):
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-76 | Nhãn có trong dữ liệu khảo sát thô (`RESULT.json`) nhưng báo cáo chưa ghi: **bổ sung báo cáo trước** (mục riêng, kèm chỉ số bước), rồi mới giữ «Observed». Nhãn không có ở cả hai → bỏ «Observed», nối câu dự phòng | 2026-10-08 | Bổ sung R-75. QA chọn `observed = report` (Jordan W5 #2, #64, #80, #81): báo cáo wave 5 thêm §1.6. Không xóa Observed hàng loạt khi căn cứ chỉ nằm ở file thô |
+| R-77 | Case chấm request ở Network khai `NET` ở **tiên quyết** (mở F12, tick «Preserve log» trước bước 1). Case đổi tài khoản giữa chừng càng phải Preserve log trước khi đổi; quên → vế Network Blocked, không Passed | 2026-10-08 | Bổ sung R-17. Jordan W5 #84 và hàng chục case «F12 › Network →» đặt giữa bước sau khi đã đổi tài khoản → log bị xóa |
+| R-78 | Case chờ đồng hồ thật: trường thời điểm chọn **sau cùng** khi điền form, đặt dư (+5 phút, chờ 6). Thời lượng ngắn nhất chưa chốt → dùng **một** giá trị dựng, UI chặn → Blocked; không dò lần lượt 1, 2, 3… phút | 2026-10-08 | Jordan W5 #54, #55: chọn +3 phút ở đầu form, điền xong đã gần hết giờ. Dò lần lượt là tự chọn ngưỡng (K-01) |
+| R-79 | Helper dựng dùng chung **không chấm cứng** điều đang PENDING hoặc đang là ứng viên bug ở case khác: chép lại, chấm ở case gốc; tiên quyết khai «build chặn → Blocked, chạy case gốc trước» | 2026-10-08 | Bổ sung R-71. `DANG_OK` chấm nút «Công bố» (ứng viên bug PLP_42) → dev sửa thì ~20 case Failed oan; `DANG` chạy phiếu khi phiên Công bố trong khi PLP_37 còn chờ Q-HKG-182 (Jordan W5 #75, #76) |
+| R-80 | Helper dựng bắt đầu bằng **điều hướng tới đúng màn** của nó; không giả định đang đứng ở màn của tiên quyết. Đổi tài khoản trong chuỗi bước: helper có tham số «đang ở `<ai>` thì bỏ đăng xuất / đăng nhập» | 2026-10-08 | Jordan W5 #73 (P0 PLP_08 không chạy được: tiên quyết ở `/admin/meetings`, bước tạo phiếu bấm «Thêm mới» mở form phiên), #83. Mẫu `TAO_DL`, `DUNG_PH`, `DN_AS` trong `tc-data/plp-chung.js` |
+| R-81 | Kỳ vọng phát lại API có **hai nhánh 2xx**: 2xx mà thân có dữ liệu không được lộ → Failed; 2xx không có → chép thân, Blocked chờ QA. Kiểm trùng lặp / đồng thời: lấy mẫu request trên **chính** bản ghi bị kiểm, phát lại nguyên lệnh bằng `Promise.all` | 2026-10-08 | Bổ sung R-60, R-72. Jordan W5 #52, #62: thay ID phiếu B sang A làm sai thân request; «4xx, KHÔNG 2xx» chấm Failed cả khi server trả 200 rỗng |
+| R-82 | Case đổi cấu hình dùng chung (trưởng đơn vị, quyền) chỉ dùng đối tượng `QA-AUTOTEST` riêng — chưa có → Blocked; trả cấu hình nằm trong «Sau case (chạy bất kể kết quả)», đọc lại khớp ghi chép, lệch → `CLEANUP_FAILED` | 2026-10-08 | Bổ sung D-01, D-02. Jordan W5 #61: PLB_70 đổi trưởng «Phòng Công nghệ thông tin» thật, bước trả lại nằm sau kỳ vọng nên case Failed giữa chừng là bỏ dở |
+| R-83 | Một placeholder duy nhất cho mã case trong mọi câu dọn: `<MÃ>` = TC-ID bỏ «HKG_». Helper mới chép từ helper cũ phải grep `<MA>` / `<MÃ>` trước khi dùng | 2026-10-08 | Jordan W6 SDC-#3, KL-#2: `DON_PHIEN` / `DON_THU_VIEN` ở `_w6.js` ghi `<MA>` trong khi `_w5` ghi `<MÃ>` → tester điền một cái, sót cái kia, đọc lại 0 dòng = «sạch» giả (D-02) |
+| R-84 | Đọc lại sau dọn không chỉ dựa vào ô tìm kiếm khi phạm vi tìm chưa chốt (thư mục con, đã xóa…): trước khi xóa phải thấy ô tìm **ra** dữ liệu của case (đối chứng), sau khi xóa duyệt lưới nơi đã tạo | 2026-10-08 | Bổ sung R-59, D-02. Jordan W6 TVT-#3: Thư viện tài liệu tìm theo `<RUN_ID>` trong khi phạm vi tìm còn là Q-HKG-217 |
+| R-85 | Từ khóa thăm dò ký tự đặc biệt (`_`, `%`, `*`) không được có sẵn trong tiền tố dữ liệu của chính case (`QA-AUTOTEST KL_41 …` đã chứa `_`) | 2026-10-08 | Jordan W6 KL-#1: tìm `_` kỳ vọng «không ra» → Failed oan |
+
+Mẫu quy trình (HKG wave 6 — QA ủy quyền bỏ cổng, D-30):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Công cụ | Agent con dùng mã câu hỏi tạm `Q-NEW-<MÃ>-n`; file kiểm phải có cờ cho phép mã tạm (`w7-check.js --cho-tam`), bản chốt chạy không cờ | Brief wave 6 bắt dùng mã tạm nhưng `w6-check.js` cấm → 2 agent tự chèn lớp «che» chữ trong file gom, phải gỡ tay |
+| Công cụ | `finalize-questions.js renumber` quét cả `<mã>-chung.js` và chạy lại được trong cùng wave (câu mới sau review nối tiếp số); câu spec đã trả lời giữ trong json với trường `rut`, không ghi pending, không dùng lại số | Lần đầu sót mã tạm trong `kl-chung.js`. Câu dưới tiêu đề gộp «Q-HKG-a … Q-HKG-b» được nối ID bằng dòng con |
+| Sửa | Sau review: brief sửa dùng chung (`_w6-fix-brief.md`) + một agent mỗi sheet; lỗi nằm ở helper chung thì Morgan sửa gốc trước, agent chỉ chạm file sheet | Agent sửa không được ghi `_w6.js` → lỗi gốc phải bắt ở bước gộp review |
+
+Mẫu quy trình (HKG wave 5):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Công cụ | Blueprint sinh từ plan + template: thêm lá sau review → render ra file tạm, `git diff --no-index` với bản đang có, chỉ ghi đè khi diff đúng bằng phần review | K-06: render thẳng có thể xóa chỉnh tay trong bản `.md`. Câu hỏi mới phải khai trong script render, không thì render dừng |
+| Công cụ | Chèn khối đọc từ file khác vào file CRLF: chuẩn hóa `\r+\n` → `\r\n` sau khi ghi | Khối chèn mang sẵn CRLF thành `\r\r\n`, `git diff --stat` báo đổi cả file |
+| Sửa | Đổi kỹ thuật / coverage của một lá (vd BVA → CL, Boundary → Positive) thì ghi lý do vào ref của lá trong plan (`[Jordan W5 #56: …]`) | Ma trận phủ tự đếm lại khi render; không có ghi chú thì lần review sau không biết vì sao số đổi |
+
+Mẫu quy trình (HKG wave 4):
+
+| Loại | Mẫu | Ghi chú |
+|---|---|---|
+| Khảo sát | Blueprint dựa spec UI cũ → chạy một lượt khảo sát UI (`survey-wave4.js`) **trước khi sinh**, sửa lá tại chỗ gắn `[Observed KS <ngày>]`, giữ nguyên số lá | QA chọn ở §13 blueprint. Khảo sát lòi ra FAIL tiềm năng → đưa vào tiên quyết (case gốc), không chặn việc sinh |
+| Công cụ | Plan nhiều sheet cắt theo `slice` (vd TLT nằm trong `w4-plan-tlc.js`, GCN trong `w4-plan-tlp.js`): lá bổ sung đặt ở **cuối UC cuối của sheet đó**, không cuối file | Đặt cuối file thì lá rơi sang sheet kế, ID cả sheet sau bị dịch. Kiểm bằng `MAP` sau khi thêm |
+| Sửa | Helper dùng chung (`_w4.js`) sửa trước, rồi mới chia subagent sửa song song từng sheet (mỗi agent chỉ chạm file sheet mình) | Tránh hai agent cùng ghi một file |
 
 Mẫu quy trình (HKG wave 3):
 
@@ -191,6 +236,8 @@ Từ claude_QC learnings.md:
 | Case dùng data seed (không dựng qua UI) | Giữ nguyên | Data cụ thể chỉ test được với fixture cô lập |
 | Case ≥2 giá trị sai trong 1 expected | Giữ nguyên | Tester chạy tay thấy lỗi đầu dừng, không thấy lỗi sau |
 | Expected dùng "như mong đợi", "hoạt động bình thường" | Giữ nguyên | Có bối cảnh, không thể viết lại cụ thể |
+| Chấm cứng biên dung lượng khi spec có số và file vượt ở cả hai cách tính MB (HKG Jordan W4 #99, GCN_16 52.428.801 B theo TLCNc_57) | Giữ Blocked (2026-10-08) | Nhất quán với TLT_17–19: ngưỡng và đơn vị chờ Q-HKG-26; «Tối đa 50MB» trên popup không phải spec. Đừng flag lại tới khi Q-HKG-26 chốt |
+| Tách case hai giá trị mà blueprint đã gộp chờ câu hỏi (HKG Jordan W4 #115, GCN_83, GCN_93) | Chưa tách, ghi tiên quyết (2026-10-08) | Tách khi Q-HKG-157 chốt |
 
 ---
 

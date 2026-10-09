@@ -1,6 +1,6 @@
 # Blueprint wave 4 — Tài liệu: cấu hình trong form phiên · panel Quản trị phiên · tài liệu & ghi chú trong phiên (hệ iMeeting)
 
-> `gen-testcase` mode manual · Morgan · 2026-10-07 · 🚪 **CỔNG 2 — QA duyệt cấu trúc (§13), chờ khảo sát UI rồi chỉnh lá. Chưa sinh test case nào.**
+> `gen-testcase` mode manual · Morgan · 2026-10-07 · ✅ **CỔNG 2 đã qua** — khảo sát UI 2026-10-08, lá đã chỉnh theo UI thật; QA (Trang) duyệt sinh test case 2026-10-08.
 > Kế hoạch: `KE-HOACH-PHAM-VI_20261006.md` §4 wave 4 = sheet 10 Tài liệu phiên - Cấu hình · 12 Quản trị phiên · 16 Trong phiên - Tài liệu, ghi chú.
 > Sheet 10 (199 lá) và sheet 16 (250 lá) vượt khung 180 → **đề xuất tách mỗi sheet làm đôi** theo ranh giới UC (QA quyết ở §13). Blueprint đang render theo phương án tách: **5 sheet**.
 > Cây sinh từ `tc-data/w4-plan.js` (cắt sheet) + `w4-plan-tlc.js` · `w4-plan-qtp.js` · `w4-plan-tlp.js` (nội dung lá) — ID và số đếm lấy từ đó (R-53). Render lại: `node tc-data/w4-render-blueprint.js`.
@@ -20,17 +20,22 @@
 | `checklist_case_theo_loai_control.md` · `learnings.md` (R-01…R-69) | case bắt buộc theo control (giữ nguyên toàn bộ) | Checklist |
 | `shared/upload-fixtures/` | file mẫu valid / invalid / empty / corrupted / mime-mismatch / filename-edge / security | Dữ liệu thăm dò dùng chung (D-03) |
 
-**Dấu vân tay quan sát (E-02):** chỉ dùng Observed có sẵn trong `IMPACT-iMeeting-20261006.md` (`https://hopkhonggiay.ddns.net` · 2026-10-06 · alias). **Lượt blueprint này không mở browser.**
+**Dấu vân tay quan sát (E-02):** `IMPACT-iMeeting-20261006.md` (`https://hopkhonggiay.ddns.net` · 2026-10-06 · alias) và **khảo sát UI wave 4** `results/survey-wave4-2026-10-08T04-29-23/BAO-CAO-KHAO-SAT.md` (`https://hopkhonggiay.ddns.net` · bundle `app-ByPqDl1K.js` · 2026-10-08 04:09–04:38 UTC · `admin_A`, `chu_tri`, `thanh_vien`). Lá chỉnh theo khảo sát gắn `[Observed KS 2026-10-08]`.
 
-⚠ **Chưa khảo sát UI iMeeting cho tab Tài liệu ở form phiên** (sheet «Tài liệu phiên - Chủ đề, duyệt» và «Tài liệu phiên - Tệp, nhóm» không có dòng `[Observed]` nào), cũng chưa khảo sát panel Tài liệu / Ghi chú trong phòng. Toàn bộ nhãn, chữ thông báo, cấu trúc Chủ đề / Nhóm lấy từ spec UI cũ. Đề xuất khảo sát trước khi sinh — §13 câu 2.
+⚠ **Khảo sát 2026-10-08 — FAIL tiềm năng (chưa log bug, QA hoãn log):** tài liệu tải lên ở form «Cập nhật phiên họp» (phiên Công bố) **mất sau khi Lưu**, 3/3 lượt (`uploadAttachmentBlob` 200, `PUT meeting-config` 200, đọc lại `files = []`). Case gốc: lá happy path upload ở sheet «Tài liệu phiên - Tệp, nhóm». Mọi case cần «phiên có tài liệu» dựng qua form sẽ ghi Blocked theo case gốc khi file mất, không Failed lặp.
 
-**Observed đã có:**
+⚠ **Chưa quan sát được:** phiên Đang diễn ra (bấm «Bắt đầu phiên họp» không sinh request — L-02 / ADO #7982), `thanh_vien` trong phòng (nút «Tham gia phiên họp» mờ khi phiên Công bố).
+
+**Observed đã có** (IMPACT 2026-10-06 + khảo sát 2026-10-08):
 
 | Màn | Quan sát (IMPACT 2026-10-06) |
 |---|---|
 | Panel Quản trị phiên | 3 tab Tài liệu · Phiếu biểu quyết · Thành phần tham dự · bộ đếm tài liệu · cột Thành phần chuẩn bị, Hạn truy cập · nút **Duyệt · Từ chối trên thanh công cụ** · Duyệt / Từ chối **không có tác dụng**, «Tổng 0» có dòng ma (**L-01, ADO #7981**) · chưa thấy cấp Chủ đề / Nhóm |
 | `nguoi_duyet_tl` | **không thấy phiên** ở Trang chủ / Lịch; Tổng thành phần 5 không tính người duyệt tài liệu (Q-HKG-49) |
-| Phòng họp | thanh công cụ đáy: Điều hành · Tài liệu · Ghi chú · Biểu quyết · Thành phần · Nhắn tin · Hỗ trợ · Rời phòng; icon không tooltip; **không có icon Tài liệu cá nhân riêng** (Q-HKG-165) |
+| Phòng họp | thanh công cụ đáy: Điều hành · Tài liệu · Ghi chú · Biểu quyết · Thành phần · Nhắn tin · Hỗ trợ · Rời phòng; icon không tooltip; **không có icon Tài liệu cá nhân riêng** (Q-HKG-165) · KS 08/10: panel Tài liệu có **tab Phiên họp / Cá nhân**, bộ đếm, Thêm chủ đề, Thêm hành động · panel Ghi chú có «Gửi ghi chú» · panel Thành phần có «Thêm thành phần tham dự», «Kết thúc điểm danh» · `chu_tri` vào phòng được khi phiên Công bố, `thanh_vien` thì không |
+| Form phiên — tab Tài liệu (KS 08/10) | có **cấp Chủ đề** (Q-HKG-148): Người duyệt tài liệu chung · Danh sách chủ đề (Từ khóa, Thêm chủ đề, Sắp xếp chủ đề) · chủ đề mới «Chủ đề chưa đặt tên» · công tắc Đồng bộ từ phiên họp (Bật) · Cho phép đồng bộ (Tắt) · Tự động duyệt (Bật) · Người duyệt tài liệu của chủ đề (khóa khi Tự động duyệt Bật) · lưới Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Hành động · nút hàng Đổi tên · Xem file · Thêm hành động · Đóng khi có thay đổi → hộp hỏi hủy thay đổi |
+| Popup Thêm tài liệu / Nhóm tài liệu (KS 08/10) | kéo thả, 16 đuôi «txt, doc, docx, xls, xlsx, pdf, jpg, jpeg, png, webp, svg, mov, mp3, mp4, pptx, ppt», «Tối đa 50MB», «Chọn từ thư viện tài liệu», «File chờ xác nhận (n)» + Xem · Tải xuống, Hủy · Xác nhận · 0 byte → toast «File rỗng, không thể tải lên» · popup «Nhóm tài liệu»: Tên nhóm tài liệu *, Danh sách tài liệu, Hạn truy cập, «Nhóm tài liệu không công khai», Cá nhân/ Đơn vị/ Nhóm truy cập, «Đồng bộ từ chủ đề» |
+| Màn chờ (KS 08/10) | menu Thông tin · Nội dung · Tài liệu phiên họp · Phiếu lấy ý kiến · Thành phần tham dự · Tài liệu cá nhân · «Tài liệu cá nhân» có bộ đếm Tổng · Đã duyệt · Từ chối · Chờ duyệt, nút «…» ở hàng chủ đề · «Xác nhận tham gia» nằm ở mục Thông tin |
 
 ## 1. Quy ước chung cho cả wave
 
@@ -475,7 +480,7 @@ Tài liệu cá nhân (màn chờ + phòng: danh sách, thêm, sửa / đổi t�
 
 ## 10. ⚠ CHỖ HỞ — câu hỏi mới (nối tiếp Q-HKG-128)
 
-Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet còn **37 câu Q-HKG-129…165**. Gộp: định dạng (TLC-1 ≡ TLP-14) · số file / tổng dung lượng / tên file (TLC-2 ≡ TLP-8) · độ dài tên tài liệu (TLC-5 ≡ TLP-7) · kiểm nội dung / 0 byte (TLC-3 ≡ TLP-9) · hạn truy cập (TLC-4 ≡ QTP-8 ≡ TLP-13) · thông báo (TLC-14 ≡ QTP-5 ≡ TLP-15) · luồng duyệt chồng (TLC-7 ≡ TLP-4) · chuyển trạng thái ngoài luồng chính (TLC-15 ≡ QTP-4). Chưa ghi vào `pending/` — ghi sau khi QA duyệt blueprint (như wave 3).
+Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet còn **37 câu Q-HKG-129…165**. Gộp: định dạng (TLC-1 ≡ TLP-14) · số file / tổng dung lượng / tên file (TLC-2 ≡ TLP-8) · độ dài tên tài liệu (TLC-5 ≡ TLP-7) · kiểm nội dung / 0 byte (TLC-3 ≡ TLP-9) · hạn truy cập (TLC-4 ≡ QTP-8 ≡ TLP-13) · thông báo (TLC-14 ≡ QTP-5 ≡ TLP-15) · luồng duyệt chồng (TLC-7 ≡ TLP-4) · chuyển trạng thái ngoài luồng chính (TLC-15 ≡ QTP-4). **Đã ghi vào `pending/README.md` 2026-10-08** (sau khi QA chốt Jordan W4), kèm **Q-HKG-166** mở mới từ Jordan W4 #55 (HKG_QTP_25).
 
 | Q | Câu hỏi | Ảnh hưởng | Hỏi ai |
 |---|---|---|---|
@@ -514,9 +519,9 @@ Ba bản phân tích sinh 47 câu tạm; gộp các câu trùng giữa sheet cò
 
 Mỗi charter: dọn phiên và file thư viện ngay sau session (D-01, D-02); phát hiện mới ghi thành TC đề xuất vào CASE-LIST + LESSONS.
 
-## 13. Cần bạn trả lời trước khi sinh — **QA (Trang) đã trả lời 2026-10-07**
+## 13. Cần bạn trả lời trước khi sinh — **QA (Trang) đã trả lời 2026-10-07 · duyệt sinh 2026-10-08**
 
-> **Quyết định:** (1) tách **5 sheet** như đề xuất · (2) **khảo sát UI trước**, chỉnh lá theo UI thật rồi mới sinh — **cổng 2 chưa qua hẳn: chờ kết quả khảo sát** · (3) giữ `⚠0` cho TLT_17–19, chờ Q-HKG-26 / Q-HKG-155 · (4) đồng ý `chu_tri` dựng tài liệu Đã duyệt làm tiền đề + đồng ý toàn bộ §8.
+> **Quyết định:** (1) tách **5 sheet** như đề xuất · (2) **khảo sát UI trước**, chỉnh lá theo UI thật rồi mới sinh — **đã khảo sát 2026-10-08, lá chỉnh theo UI (giữ nguyên 549 lá), Trang duyệt sinh test case 2026-10-08 («hoàn thiện test case wave 4», log bug để sau)** · **Jordan W4 (2026-10-08): QA chọn sửa tất cả #1–#117 + 28 case phát sinh (nối cuối, R-64) → 577 TC; bỏ `LANE_SEC` ở TLT_11, QTP_100, TLP_74, TLP_75, GCN_14; GCN_16 giữ Blocked** · (3) giữ `⚠0` cho TLT_17–19, chờ Q-HKG-26 / Q-HKG-155 · (4) đồng ý `chu_tri` dựng tài liệu Đã duyệt làm tiền đề + đồng ý toàn bộ §8.
 
 1. **Tách sheet và tên:** 5 sheet — `HKG_TLC_` «Tài liệu phiên - Chủ đề, duyệt» · `HKG_TLT_` «Tài liệu phiên - Tệp, nhóm» · `HKG_QTP_` «Quản trị phiên» · `HKG_TLP_` «Trong phiên - Tài liệu» · `HKG_GCN_` «Ghi chú & Tài liệu cá nhân» — được không? Không tách thì giữ 3 sheet (TLC 199 · QTP 100 · TLP 250).
 2. **Khảo sát UI trước khi sinh?** Tab Tài liệu form phiên và panel Tài liệu / Ghi chú trong phòng chưa có Observed nào — toàn bộ lá dựa spec UI cũ. Đề xuất chạy một lượt khảo sát (tạo phiên `QA-AUTOTEST W4KS <RUN_ID>`, chụp control / nhãn, dọn ngay) rồi chỉnh lá theo UI thật trước khi sinh — hay sinh luôn theo spec?

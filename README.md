@@ -294,6 +294,23 @@ Chỉ đụng vào `.cursor/commands/` khi **thêm skill mới** (tạo file m�
 
 ---
 
+## Dùng trong Codex (OpenAI Codex CLI)
+
+Codex đọc `AGENTS.md` trực tiếp (luật chung), nạp skill từ `.agents/skills/` và MCP từ
+`.codex/config.toml`. Cả hai thư mục đều **sinh ra**, không sửa tay:
+
+```
+.claude/skills/*/SKILL.md ──► node scripts/sync-codex-skills.mjs ──► .agents/skills/*/SKILL.md (con trỏ)
+.mcp.json                 ──► node scripts/sync-mcp.mjs          ──► .codex/config.toml
+```
+
+Cài một lần: `npm i -g @openai/codex` → `codex login` → mở `codex` trong thư mục kho, chọn **Trust**
+(hoặc thêm `[projects.'<đường dẫn kho>'] trust_level = "trusted"` vào `~/.codex/config.toml`;
+chưa trust thì Codex bỏ qua `.codex/config.toml` của kho). Gọi skill bằng `$run-tc`, `$gen-testcase`…
+Thêm skill mới ở `.claude/skills/` thì chạy lại `node scripts/sync-codex-skills.mjs`.
+
+---
+
 ## MCP server — cấu hình dùng chung
 
 Bốn server dùng chung cho cả kho. **Nguồn gốc là `.mcp.json`** — file duy nhất được sửa tay.
@@ -316,7 +333,8 @@ Kho này giải quyết bằng một nguồn gốc rồi sinh ra phần còn l�
    │  node scripts/sync-mcp.mjs
    │
    ├─► .cursor/mcp.json    Cursor           (khoá `mcpServers`)
-   └─► .vscode/mcp.json    VS Code/Copilot  (khoá `servers`, bắt buộc có `type`)
+   ├─► .vscode/mcp.json    VS Code/Copilot  (khoá `servers`, bắt buộc có `type`)
+   └─► .codex/config.toml  OpenAI Codex CLI (TOML, bảng `[mcp_servers.<tên>]`)
 ```
 
 Thêm hoặc sửa server: sửa `.mcp.json` → chạy `node scripts/sync-mcp.mjs` → commit cả ba file.

@@ -15,9 +15,9 @@ const B = (tag, name, items) => ({ tag, name, items });
 module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
   U('Giao diện tab Tài liệu', [
     B('CL', 'Mặc định & bố cục (mục 1, 8.1, 13.1)', [
-      ['admin_A mở «Tạo mới phiên họp» → tab Tài liệu: tiêu đề «Tài liệu phiên họp», Người duyệt tài liệu chung, ô tìm theo tên chủ đề, Sắp xếp chủ đề, Xóa chủ đề, Thêm chủ đề, công tắc Đồng bộ từ cuộc họp · Cho phép đồng bộ · Tự động duyệt (ghi trạng thái mặc định từng công tắc), Tên chủ đề trống, Người duyệt chủ đề, Cá nhân/đơn vị chuẩn bị, Cá nhân/đơn vị/nhóm truy cập, lưới tài liệu (Tiêu đề · Hạn truy cập · Hành động), Thêm tài liệu, Thêm nhóm tài liệu — chép nguyên văn nhãn', 'P1', '★happy · TLPH_8 · TLPH_9 · TLPH_47 · [Spec UI cũ]'],
-      ['Form Chỉnh sửa phiên đã lưu → tab Tài liệu: tiêu đề (spec «Tài liệu họp»), có thêm Xóa nhóm, Thay đổi thứ tự nhóm, Sắp xếp chủ đề, Đồng bộ chủ đề — ghi nhận nhãn thật', 'P2', 'TLPH_171–172 · [PENDING Q-HKG-139] · [Spec UI cũ]'],
-      ['Nhãn theo biên bản: «Tự động duyệt tài liệu», «Người duyệt tài liệu của chủ đề này», ô tìm «tìm kiếm theo tên chủ đề», dấu * ở Tên tài liệu / Tên nhóm — ghi nhận', 'P3', 'Note TL 09-08-2024 · Note meeting 02/08/2024 · [PENDING Q-HKG-139]'],
+      ['admin_A mở «Tạo mới phiên họp» → tab Tài liệu → Thêm chủ đề: «Người duyệt tài liệu chung», khối «Danh sách chủ đề» (ô «Từ khóa» placeholder «Tìm kiếm theo tên chủ đề», Thêm chủ đề, Sắp xếp chủ đề), chủ đề mới tên «Chủ đề chưa đặt tên» + nút xóa, công tắc «Đồng bộ từ phiên họp» Bật · «Cho phép đồng bộ» Tắt · «Tự động duyệt» Bật, «Tên chủ đề *», «Người duyệt tài liệu của chủ đề» (khóa), «Cá nhân/ Đơn vị chuẩn bị», «Cá nhân/ Đơn vị/ Nhóm truy cập tài liệu», «Danh sách tài liệu» (Thêm tài liệu · Thêm nhóm tài liệu), lưới Tiêu đề · Thành phần chuẩn bị · Hạn truy cập · Hành động', 'P1', '★happy · TLPH_8 · TLPH_9 · TLPH_47 · [Observed KS 2026-10-08]'],
+      ['Form «Cập nhật phiên họp» → tab «Tài liệu»: cùng khối như Tạo mới; spec UI cũ có thêm Xóa nhóm, Thay đổi thứ tự nhóm, Đồng bộ chủ đề — ghi nhận có / không', 'P2', 'TLPH_171–172 · [PENDING Q-HKG-139] · [Observed KS 2026-10-08]: tab «Tài liệu», chưa thấy Xóa nhóm / Đồng bộ chủ đề'],
+      ['Nhãn theo biên bản («Tự động duyệt tài liệu», «Người duyệt tài liệu của chủ đề này», «tìm kiếm theo tên chủ đề», dấu * ở Tên tài liệu / Tên nhóm) so với UI thật («Tự động duyệt», «Người duyệt tài liệu của chủ đề», «Tìm kiếm theo tên chủ đề», «Tên nhóm tài liệu *») — ghi nhận', 'P3', 'Note TL 09-08-2024 · Note meeting 02/08/2024 · [PENDING Q-HKG-139] · [Observed KS 2026-10-08]'],
       ['Tab / Shift+Tab qua các control theo thứ tự hợp lý; Zoom 80% / 200% không vỡ khung chủ đề và lưới tài liệu', 'P3', 'mục 1 · [PENDING Q-HKG-70]'],
       ['Bấm Xóa / Tải xuống / Xem chi tiết ở lưới tài liệu → trang không tự nhảy xuống tab «Sơ đồ chỗ ngồi»', 'P2', 'Note demo QTTL 11.10.2024 (lỗi cũ)', 'EG'],
       ['Thêm chủ đề + 1 tài liệu → chuyển sang tab Thông tin rồi quay lại → chủ đề và tài liệu vẫn còn', 'P2', 'mục 16', 'EG'],
@@ -37,11 +37,11 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Xóa chủ đề → popup xác nhận → Hủy → chủ đề còn nguyên', 'P2', 'TLPH_276'],
       ['Xóa chủ đề đang có 2 tài liệu → Lưu → mở lại: tài liệu đi theo chủ đề — ghi nhận xóa hẳn hay xóa mềm', 'P1', '[PENDING Q-HKG-138] · [PENDING Q-HKG-73]'],
       ['Phiên đã Công bố, chủ đề có tài liệu Đã duyệt → Xóa chủ đề — ghi nhận được hay bị chặn', 'P2', '[PENDING Q-HKG-138]'],
-      ['Thêm chủ đề → Đóng form (hoặc F5) không lưu → mở lại phiên không có chủ đề', 'P2', 'TLPH_16–18 · [PENDING Q-HKG-92]'],
+      ['Thêm chủ đề → Đóng form → hộp hỏi hủy thay đổi → Xác nhận → mở lại phiên không có chủ đề; F5 không lưu → không có chủ đề', 'P2', 'TLPH_16–18 · [PENDING Q-HKG-92] · [Observed KS 2026-10-08]: Đóng khi có thay đổi hiện hộp hỏi hủy thay đổi'],
       ['Phiên đã lưu: thêm chủ đề rồi Đóng → có cảnh báo «Bạn đã có thay đổi» / tự lưu nháp không — ghi nhận', 'P3', 'Note meeting 02/08/2024 · TLPH_178–180 · [PENDING Q-HKG-92]'],
     ]),
     B('CL', 'Tên chủ đề (2.1)', [
-      ['Để trống Tên chủ đề → Lưu phiên → báo «Tên chủ đề tài liệu là bắt buộc!», phiên không lưu', 'P1', 'TLPH_11 · TLPH_49'],
+      ['Xóa hết tên mặc định «Chủ đề chưa đặt tên» để trống Tên chủ đề → Lưu phiên → báo «Tên chủ đề tài liệu là bắt buộc!», phiên không lưu', 'P1', 'TLPH_11 · TLPH_49 · [Observed KS 2026-10-08]: chủ đề mới có tên mặc định'],
       ['Tên toàn khoảng trắng → như để trống', 'P2', 'mục 2.1'],
       ['Tên «  CĐ trim  » → lưu đã cắt khoảng trắng đầu/cuối', 'P3', 'mục 2.1'],
       ['Tên đúng 256 ký tự → lưu đủ 256', 'P1', 'TLPH_54 «Không được dài quá 256 ký tự!»', 'BVA'],
@@ -110,8 +110,8 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Truy cập CĐ1 = thanh_vien → thanh_vien thấy tài liệu Đã duyệt của CĐ1, ho_tro (thành phần phiên) không thấy', 'P1', '★happy · TLPH_67–68'],
       ['Để trống truy cập → mọi thành phần phiên thấy tài liệu Đã duyệt', 'P1', 'TLPH_12 · TLPH_67'],
       ['Chọn nhiều, không chọn trùng', 'P3', 'TLPH_70–73'],
-      ['Bật «Đồng bộ từ cuộc họp» → chủ trì, thư ký, người tham gia, khách mời, hỗ trợ tự vào ô truy cập, không xóa được', 'P1', 'TLPH_44'],
-      ['Thêm tay nguoi_uy_quyen (ngoài thành phần) vào truy cập → Tắt «Đồng bộ từ cuộc họp» → thành phần bị gỡ, nguoi_uy_quyen còn', 'P1', 'TLPH_45–46'],
+      ['Bật «Đồng bộ từ phiên họp» (mặc định Bật) → chủ trì, thư ký, người tham gia, khách mời, hỗ trợ tự vào ô truy cập, không xóa được', 'P1', 'TLPH_44'],
+      ['Thêm tay nguoi_uy_quyen (ngoài thành phần) vào truy cập → Tắt «Đồng bộ từ phiên họp» → thành phần bị gỡ, nguoi_uy_quyen còn', 'P1', 'TLPH_45–46'],
       ['Đồng bộ đang Bật, thêm ho_tro ở tab Thông tin → ô truy cập tự có ho_tro', 'P2', 'TLPH_44 · Note TL 09-08-2024 · [PENDING Q-HKG-102]'],
       ['Truy cập chủ đề đồng bộ xuống truy cập của tài liệu / nhóm thêm sau', 'P2', 'TLPH_87 · Note meeting 02/08/2024'],
     ]),
@@ -119,7 +119,7 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
 
   U('Công tắc chủ đề & luồng duyệt', [
     B('CL', 'Toggle «Tự động duyệt» điều khiển Người duyệt chủ đề (8.3)', [
-      ['Mặc định Bật → ô Người duyệt chủ đề bị vô hiệu', 'P1', '★happy · TLPH_47 · Note TL 09-08-2024'],
+      ['Mặc định Bật → ô «Người duyệt tài liệu của chủ đề» bị vô hiệu', 'P1', '★happy · TLPH_47 · Note TL 09-08-2024 · [Observed KS 2026-10-08]'],
       ['Tắt → ô Người duyệt chủ đề mở', 'P1', 'TLPH_48'],
       ['Đã chọn người duyệt chủ đề → Bật lại → ghi nhận người đã chọn bị xóa hay giữ (mờ), lưu ra sao', 'P2', '[PENDING Q-HKG-136]', 'EG'],
       ['Tắt → Lưu → mở lại vẫn Tắt', 'P2', 'mục 8.1'],
@@ -153,13 +153,21 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Bật → trước Công bố bị chặn — ghi nhận cách chặn (ẩn nút / báo lỗi / API 4xx)', 'P1', 'TSP-BR11 · HKG_REG_016 · [PENDING Q-HKG-141]'],
       ['Bật → sau Công bố tải được', 'P1', 'TSP-BR11'],
     ]),
+    // Nối cuối UC-05 (UC cuối của sheet TLC — w4-plan.js cắt ucs.slice(0, 5)) để ID cũ giữ nguyên (R-64)
+    B('EG', 'Bổ sung sau Jordan review 2026-10-08', [
+      ['«Đồng bộ từ phiên họp» Tắt → gỡ thẻ «Hỗ trợ» → Lưu → Bật lại → ô truy cập đủ 4 thành phần → Lưu → mở lại', 'P2', 'TLPH_44–46 · R-46 · [Jordan W4 #7]', 'CL'],
+      ['Form «Tạo mới phiên họp»: thêm chủ đề (tên, Tự động duyệt Tắt, người chuẩn bị) rồi Lưu một lần → mở lại đủ', 'P1', 'TLPH_8 · TLPH_10 · [PENDING Q-HKG-148] · [Jordan W4 #8]', 'CL'],
+      ['Hai chủ đề cùng tên mặc định «Chủ đề chưa đặt tên» → Lưu → báo trùng tên', 'P2', 'TLPH_50 (BR01 trùng tên) · [Observed KS 2026-10-08]: chủ đề mới có tên mặc định · [Jordan W4 TC phát sinh]'],
+      ['Giữ tên mặc định «Chủ đề chưa đặt tên» → Lưu → mở lại — ghi nhận', 'P3', 'TLPH_11 · TLPH_49 · [Observed KS 2026-10-08] · [Jordan W4 TC phát sinh]'],
+      ['Tự động duyệt Tắt, có cả hai người duyệt → người duyệt chung duyệt trước tầng chủ đề → chưa «Đã duyệt»', 'P1', 'TLPH_15 · L-01 · [Jordan W4 #2]', 'DT'],
+    ]),
   ]),
 
   U('Thêm tài liệu (upload)', [
     B('CL', 'Popup Thêm tài liệu (14)', [
-      ['Thêm tài liệu → «Tải lên từ thiết bị» → chọn `valid/` PDF 1MB (shared/upload-fixtures) → hiện ở lưới → Lưu phiên → mở lại còn, tải về đúng nội dung (so hash)', 'P0', '★happy · TLPH_75–76 · D-03'],
-      ['Popup có đủ 2 lựa chọn «Tải lên từ thiết bị» / «Chọn từ thư viện tài liệu cá nhân»', 'P2', 'TLPH_75'],
-      ['Hộp chọn file lọc theo định dạng — ghi nhận danh sách `accept` thật', 'P1', 'TLPH_77 · [PENDING Q-HKG-129]'],
+      ['Thêm tài liệu → chọn `valid/` PDF 1MB (shared/upload-fixtures) → «File chờ xác nhận (1)» → Xác nhận → hiện ở lưới → Lưu phiên → mở lại còn, tải về đúng nội dung (so hash)', 'P0', '★happy · TLPH_75–76 · D-03 · [Observed KS 2026-10-08]: 3/3 lượt file mất sau Lưu (files = []) — FAIL tiềm năng, chưa log bug'],
+      ['Popup «Thêm tài liệu»: chữ «Kéo file từ máy vào để xem trước. Bấm Xác nhận mới gắn tài liệu vào phiên họp.», vùng kéo thả / bấm chọn, danh sách đuôi, «Tối đa 50MB», nút «Chọn từ thư viện tài liệu», khối «File chờ xác nhận (n)» mỗi file có Xem · Tải xuống, Hủy · Xác nhận — chép nguyên văn; Hủy → không gắn file nào', 'P2', 'TLPH_75 · [Observed KS 2026-10-08] · [Spec UI cũ: 2 lựa chọn Tải lên từ thiết bị / Chọn từ thư viện]'],
+      ['Hộp chọn file lọc theo định dạng — ghi nhận `accept` thật và so với danh sách popup hiện «txt, doc, docx, xls, xlsx, pdf, jpg, jpeg, png, webp, svg, mov, mp3, mp4, pptx, ppt»', 'P1', 'TLPH_77 · [PENDING Q-HKG-129] · [Observed KS 2026-10-08]'],
     ]),
     B('EP', 'Định dạng file (10.1) — mỗi đuôi một case', [
       ['Tải `.docx` → nhận', 'P1', 'TLPH_77 · TLPH_139'],
@@ -169,15 +177,15 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Tải `.pptx` / `.ppt` — TLPH_77 không có, TLPH_139 có — ghi nhận', 'P1', '[PENDING Q-HKG-129]'],
       ['Tải `.txt`, `.mp3`, `.mov`, `.webp`, `.svg` (chỉ TLPH_139 có) — ghi nhận từng đuôi', 'P2', '[PENDING Q-HKG-129]'],
       ['Tải `.html` → bị chặn', 'P1', 'Note demo QTTL 04.10.2024 «không dùng file html» · [security]'],
-      ['Tải `.exe` → bị chặn, báo lỗi rõ', 'P0', 'mục 10.1 · [security]'],
+      ['Tải `.exe` → bị chặn, báo lỗi rõ', 'P0', 'mục 10.1 · [Jordan W4 #33] QA bỏ lane security — kiểm chức năng, chạy lượt thường'],
       ['File `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → bị chặn', 'P0', 'mục 10.1 · [PENDING Q-HKG-132] · [security]'],
       ['File không có đuôi → bị chặn hoặc báo lỗi', 'P2', 'mục 10.1'],
       ['File hai đuôi `bao-cao.pdf.exe` → bị chặn', 'P1', 'mục 10.1 · [security]'],
       ['Đuôi viết HOA `.PDF` → xử lý như `.pdf`', 'P3', 'mục 10.1'],
     ]),
     B('BVA', 'Dung lượng (10.1)', [
-      ['File 0 byte (empty/) → không tạo bản ghi rỗng — ghi nhận chặn hay nhận', 'P1', 'mục 10.1 · K-02 · [PENDING Q-HKG-132]'],
-      ['File đúng [MAX_SIZE] → nhận', 'P1', '⚠0 · [PENDING Q-HKG-26]'],
+      ['File 0 byte (empty/) → bị chặn, toast «File rỗng, không thể tải lên», không thêm vào «File chờ xác nhận»', 'P1', 'mục 10.1 · K-02 · [Observed KS 2026-10-08]'],
+      ['File đúng [MAX_SIZE] → nhận', 'P1', '⚠0 · [PENDING Q-HKG-26] · [Observed KS 2026-10-08]: popup ghi «Tối đa 50MB» — chưa dùng làm ngưỡng (§13 câu 3)'],
       ['File [MAX_SIZE]+1 byte → chặn, báo lỗi rõ, không 5xx / 413 trang trắng', 'P1', '⚠0 · [PENDING Q-HKG-26] · R-28'],
       ['File [MAX_SIZE]−1 byte → nhận', 'P2', '⚠0 · [PENDING Q-HKG-26]'],
     ]),
@@ -198,7 +206,7 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Tên file có emoji «📄 tai-lieu.pdf» — ghi nhận', 'P3', 'R-36 · [PENDING Q-HKG-85]'],
     ]),
     B('CL', 'Chọn từ thư viện tài liệu cá nhân', [
-      ['Tải trước `QA-AUTOTEST <MÃ> <RUN_ID> TV.pdf` vào Thư viện tài liệu → popup «Chọn từ thư viện tài liệu cá nhân» → chọn → hiện ở lưới', 'P1', '★happy · TLPH_78 · D-15 · R-38'],
+      ['Tải trước `QA-AUTOTEST <MÃ> <RUN_ID> TV.pdf` vào Thư viện tài liệu → popup Thêm tài liệu → «Chọn từ thư viện tài liệu» → chọn → hiện ở lưới', 'P1', '★happy · TLPH_78 · D-15 · R-38 · [Observed KS 2026-10-08]'],
       ['Chọn nhiều file từ thư viện', 'P2', 'TLPH_79'],
       ['Tìm theo tên file trong popup thư viện; không có → «Không tìm thấy kết quả»', 'P2', 'TLPH_80'],
       ['Xóa file gốc trong thư viện sau khi đã gắn vào phiên → tài liệu phiên còn hay mất — ghi nhận', 'P2', '[PENDING Q-HKG-145]'],
@@ -207,7 +215,7 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
 
   U('Sửa tài liệu (popup «Sửa tài liệu»)', [
     B('CL', 'Popup Sửa tài liệu (14)', [
-      ['Xem chi tiết tài liệu → popup «Sửa tài liệu»: Tên, xóa / tải / sửa file, toggle «Tài liệu không công khai», Hạn truy cập dd/mm/yyyy, Truy cập, Lưu, Hủy → thêm thanh_vien vào Truy cập → Lưu → «Lưu tài liệu thành công»', 'P1', '★happy · TLPH_85–87'],
+      ['Nút hàng tài liệu (Observed: Đổi tên · Xem file · Thêm hành động) → mở popup «Sửa tài liệu» (ghi đường mở thật): Tên, xóa / tải / sửa file, toggle «Tài liệu không công khai», Hạn truy cập dd/mm/yyyy, Truy cập, Lưu, Hủy → thêm thanh_vien vào Truy cập → Lưu → «Lưu tài liệu thành công»', 'P1', '★happy · TLPH_85–87'],
       ['Truy cập mặc định kế thừa từ chủ đề', 'P2', 'TLPH_87'],
       ['Sửa rồi Hủy → không đổi gì', 'P2', 'TLPH_89'],
       ['Bấm ra ngoài popup / Esc — ghi nhận', 'P3', 'TLPH_90 · [PENDING Q-HKG-68]'],
@@ -233,7 +241,7 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
 
   U('Nhóm tài liệu', [
     B('CL', 'Popup «Nhóm tài liệu» (14)', [
-      ['Thêm nhóm tài liệu → tên `QA-AUTOTEST <MÃ> <RUN_ID> Nhóm1` + 2 file (pdf, docx) → Lưu → «Lưu nhóm tài liệu thành công», lưới có cột Nhóm', 'P1', '★happy · TLPH_103–107'],
+      ['Thêm nhóm tài liệu → popup «Nhóm tài liệu» (Tên nhóm tài liệu *, Danh sách tài liệu + Thêm tài liệu, Hạn truy cập, công tắc «Nhóm tài liệu không công khai», Cá nhân/ Đơn vị/ Nhóm truy cập, «Đồng bộ từ chủ đề», Lưu · Hủy) → tên `QA-AUTOTEST <MÃ> <RUN_ID> Nhóm1` + 2 file (pdf, docx) → Lưu → «Lưu nhóm tài liệu thành công», nhóm hiện trong chủ đề', 'P1', '★happy · TLPH_103–107 · [Observed KS 2026-10-08]'],
       ['Hủy → không tạo nhóm; spec toast «Lưu nhóm tài liệu không thành công» — ghi nhận chữ', 'P3', 'TLPH_108 · [PENDING Q-HKG-144]'],
       ['Hộp chọn file của nhóm chỉ hiện doc, docx, xls, xlsx, pdf (ảnh bị ẩn) — khác tài liệu đơn — ghi nhận', 'P1', 'TLPH_105 · [PENDING Q-HKG-129]'],
       ['Nhóm không có file nào → Lưu — ghi nhận', 'P2', '[PENDING Q-HKG-144]'],
@@ -307,6 +315,16 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Gửi Duyệt phiên có 2 chủ đề, 3 tài liệu → mở lại đủ', 'P2', 'TLPH_271–275 (Lưu nháp / Gửi duyệt)'],
       ['Bấm Lưu 2 lần nhanh → không nhân đôi chủ đề / tài liệu', 'P2', 'mục 13.1'],
       ['Hai admin cùng sửa tab Tài liệu của một phiên — ghi nhận ghi đè', 'P3', '[PENDING Q-HKG-81]'],
+    ]),
+  ]),
+
+  U('Bổ sung sau review Jordan W4', [
+    B('CL', 'TC phát sinh sau review (R-64 — nối cuối)', [
+      ['Tải PDF vào phiên Công bố → Lưu → mở lại còn file, GET cấu hình có file, SHA-256 khớp (case gốc «file mất sau Lưu» ở phiên Công bố)', 'P0', 'TLPH_75–76 · R-55 · [Observed KS 2026-10-08]: file mất sau Lưu ở phiên Công bố · [Jordan W4 #20]'],
+      ['Hạn truy cập gõ tay «abc» → không nhận', 'P2', 'mục 5 · R-51 · tách từ HKG_TLT_51 · [Jordan W4 #22]', 'EP'],
+      ['Đổi tên tại lưới thành 3 dấu cách → không cho lưu', 'P2', 'TLPH_161 · tách từ HKG_TLT_79 · [Jordan W4 #23]'],
+      ['Đổi tên tại lưới → Lưu phiên → mở lại vẫn tên mới', 'P1', 'TLPH_158 · [Jordan W4 #37]'],
+      ['Popup «Sửa tài liệu»: tên toàn khoảng trắng → không lưu được (như để trống)', 'P2', 'mục 2.1 · Note TL 09-08-2024 · [Jordan W4 TC phát sinh]'],
     ]),
   ]),
 ]);

@@ -1,0 +1,339 @@
+[
+ {
+  "code": "Q-HKG-188",
+  "q": "Trình soạn giấy mời hiện nhãn tiếng Anh (Open, Undo, Redo, Image, Table, Link, Bookmark, Table of Contents, Find) và «Xuất» / «Xuất PDF», trong khi BMTPH_39 dùng nhãn tiếng Việt (Mở, Hoàn tác, Làm lại, Hình ảnh, Bảng, Liên kết, Đánh dấu trang, Mục lục, Tìm kiếm, Tải xuống, Tải xuống PDF). Phải Việt hóa theo BMTPH_39, hay chấp nhận nhãn thư viện và sửa spec?",
+  "owner": "PO / BA",
+  "dien": "Cột Kỳ vọng HKG_GME_15, HKG_GME_22; README §giấy mời",
+  "tam": "Q-NEW-GME-1",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-189",
+  "q": "Danh sách đuôi được phép của giấy mời: spec BMTPH_78–79 liệt kê 9 đuôi (doc, docx, xlsx, pdf, pptx, txt, png, jpg, jpeg — không có ppt), UI modal «Thêm giấy mời» liệt kê thêm ppt. Phương án 1: ppt được phép (sửa spec). Phương án 2: ppt không được phép (sửa UI). Kèm: .xls có cần cho phép không?",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_GME_54, HKG_GME_57",
+  "tam": "Q-NEW-GME-2",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-190",
+  "q": "Khi chọn biểu mẫu giấy mời rồi bấm «Cập nhật thông tin», những trường nào của phiên được điền vào giấy mời (tiêu đề, ngày giờ, địa điểm, chủ trì, thành phần…) và lấy giá trị từ đâu (BMTPH_72–73 không liệt kê)?",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_GME_25, HKG_GME_27",
+  "tam": "Q-NEW-GME-3",
+  "sheet": "gme",
+  "rut": "Spec BMTPH_53/54 đã trả lời — biểu mẫu có các trường dữ liệu tự động Thời gian bắt đầu, Thời gian kết thúc, Chủ trì, Thư ký, Tất cả nội dung họp (BMTPH_72 dẫn lại); HKG_GME_25, HKG_GME_27, HKG_GME_43 chấm theo 5 trường này. Phần còn mở (trường khác, định dạng ngày giờ) chuyển sang câu mới Q-NEW-GME-12"
+ },
+ {
+  "code": "Q-HKG-191",
+  "q": "Tên giấy mời (popup «Thông tin giấy mời» và «Sửa tên giấy mời»): độ dài tối đa bao nhiêu ký tự? Có cắt khoảng trắng đầu / cuối không? Trùng tên giấy mời trong cùng phiên thì chặn, cho trùng, hay tự đổi tên?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_GME_37, HKG_GME_38, HKG_GME_39",
+  "tam": "Q-NEW-GME-4",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-192",
+  "q": "Sửa nội dung giấy mời («Lưu» ở trình soạn) hoặc sửa tên giấy mời rồi «Đóng» form phiên không Lưu: thay đổi có hiệu lực ngay (đã ghi xuống server) hay chỉ có hiệu lực khi Lưu phiên? Phương án 1: chỉ khi Lưu phiên (giống thêm / xóa giấy mời — BMTPH_55–56, BMTPH_34–37). Phương án 2: có hiệu lực ngay.",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_GME_45, HKG_GME_49",
+  "tam": "Q-NEW-GME-5",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-193",
+  "q": "BMTPH_97–99 (lưu comment / chỉnh sửa ở chế độ xem toàn màn hình) đang ghi [Pending]: có thuộc phạm vi đợt test này không? Nếu có, comment / chỉnh sửa lưu vào bản giấy mời của phiên hay chỉ tạm thời?",
+  "owner": "PO / BA",
+  "dien": "Cột Kỳ vọng HKG_GME_82",
+  "tam": "Q-NEW-GME-6",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-194",
+  "q": "BMTPH_105 (#4310) yêu cầu mở / xem tệp 45–50MB không giật lag nhưng không ghi ngưỡng. Ngưỡng thời gian hiện trang đầu cho tệp 45–50MB (và điều kiện mạng đo) là bao nhiêu giây?",
+  "owner": "PO",
+  "dien": "Cột Kỳ vọng HKG_GME_83",
+  "tam": "Q-NEW-GME-7",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-195",
+  "q": "CHGES_3–4 ghi thứ tự Tab trong khối email «phải qua trái, dưới lên trên» — ngược thói quen thông thường. Phương án 1: đúng như spec. Phương án 2: trái qua phải, trên xuống dưới (Tiêu đề email → Chọn mẫu email → nội dung).",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_GME_100",
+  "tam": "Q-NEW-GME-8",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-196",
+  "q": "Tiêu đề email: CHGES_20 ghi «không giới hạn» — giới hạn thật ở server là bao nhiêu ký tự? CHGES_22 đưa nhiều phương án về khoảng trắng đầu / cuối (cắt hay giữ) và CHGES_21 nhiều phương án về thẻ HTML (giữ nguyên văn / lọc / chặn) — chốt phương án nào? Nội dung email có bắt buộc khi bật «Gửi Email» không?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_GME_103, HKG_GME_104, HKG_GME_108, HKG_GME_111",
+  "tam": "Q-NEW-GME-9",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-197",
+  "q": "Trình soạn nội dung email: CHGES_50 ghi mặc định cỡ 13, CHGES_131–132 ghi xóa định dạng về cỡ 12 — cỡ nào đúng? Giới hạn độ dài nội dung email là bao nhiêu? Dán từ Word phải giữ định dạng nào (đậm, bảng, ảnh)?",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_GME_137, HKG_GME_138, HKG_GME_141",
+  "tam": "Q-NEW-GME-10",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-198",
+  "q": "Tài liệu nêu «Cấu hình gửi Email/SMS» nhưng form phiên chỉ có công tắc «Gửi Email». Phương án 1: SMS đã bỏ khỏi phạm vi (sửa tài liệu). Phương án 2: SMS chưa làm, sẽ có ở bản sau (giữ case chờ).",
+  "owner": "PO",
+  "dien": "Cột Kỳ vọng HKG_GME_151; README §Ngoài phạm vi",
+  "tam": "Q-NEW-GME-11",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-199",
+  "q": "Nút «Quản lý phòng họp» trong popup «Chọn sơ đồ phòng họp» mở form «Thêm mới phòng họp» trống (Observed KS 2026-10-08), trong khi spec SĐCN-CH_23 / SĐCN-TD_19 ghi mở popup chỉnh sửa phòng của phiên. Hành vi đúng là (a) sửa phòng đang gán cho phiên, có sẵn dữ liệu, thêm ảnh xong quay về chọn được ngay, hay (b) thêm phòng mới? Nếu là (b): phòng mới có tự gán cho phiên không, và ảnh của nó có hiện trong popup chọn sơ đồ của phiên không?",
+  "owner": "BA / Dev",
+  "dien": "cột Kỳ vọng HKG_SDC_26, HKG_SDC_27",
+  "tam": "Q-NEW-SDC-1",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-200",
+  "q": "Phạm vi ô «Tìm kiếm theo tên» của hai danh sách trong popup sơ đồ: SĐCN-CH_82 / SĐCN-CH_98 ghi không tìm theo đơn vị, SĐT, email, vai trò; SĐCN-TD_85 / SĐCN-TD_98 ghi có tìm theo đơn vị. Bên nào đúng? Đơn vị tham gia hiện trong sơ đồ là (a) một dòng / một avatar đơn vị hay (b) từng cá nhân của đơn vị?",
+  "owner": "BA",
+  "dien": "cột Kỳ vọng HKG_SDC_42, HKG_SDC_53, HKG_SDC_70",
+  "tam": "Q-NEW-SDC-2",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-201",
+  "q": "Khi phòng chưa có ảnh sơ đồ, hoặc có ảnh nhưng chưa bấm chọn: bấm «Xác nhận» ở popup «Chọn sơ đồ phòng họp», bấm «Thêm vào sơ đồ phòng họp», và bấm «Lưu» popup «Sắp xếp chỗ ngồi» thì hệ thống (a) chặn và báo (thông báo gì) hay (b) cho qua và lưu danh sách không có ảnh? SĐCN-CH_105 (Lưu khi chưa xếp ai) và SĐCN-CH_107 (phòng chưa có sơ đồ) chưa nói rõ.",
+  "owner": "BA / Dev",
+  "dien": "cột Kỳ vọng HKG_SDC_24, HKG_SDC_25, HKG_SDC_48, HKG_SDC_83",
+  "tam": "Q-NEW-SDC-3",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-202",
+  "q": "Sau khi đã lưu sơ đồ: (1) gỡ một thành phần đã xếp khỏi phiên, (2) đổi Địa điểm phiên sang phòng khác, (3) xóa ảnh sơ đồ khỏi phòng đang được phiên dùng — sơ đồ của phiên (a) tự bỏ người / ảnh tương ứng, (b) giữ nguyên dữ liệu cũ, hay (c) chặn thao tác hoặc cảnh báo? Spec không ghi.",
+  "owner": "BA / Dev",
+  "dien": "cột Kỳ vọng HKG_SDC_97, HKG_SDC_120, HKG_SDC_121",
+  "tam": "Q-NEW-SDC-4",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-203",
+  "q": "Thành phần đã ủy quyền hiển thị thế nào trong sơ đồ? Spec SĐCN-TD_97 / SĐCN-TD_100 bị cắt ở «Nếu ủy quyền thì sẽ hiện…». Hiện (a) người ủy quyền, (b) người được ủy quyền, hay (c) cả hai kèm nhãn ủy quyền?",
+  "owner": "BA",
+  "dien": "cột Kỳ vọng HKG_SDC_62",
+  "tam": "Q-NEW-SDC-5",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-204",
+  "q": "«Đồng bộ từ phiên họp» ở sơ đồ của nội dung (SĐCN-CH_9) là (a) chép một lần tại thời điểm bấm, hay (b) liên kết — sửa sơ đồ phiên thì sơ đồ nội dung đổi theo?",
+  "owner": "BA / Dev",
+  "dien": "cột Kỳ vọng HKG_SDC_99",
+  "tam": "Q-NEW-SDC-6",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-205",
+  "q": "Sơ đồ có hỗ trợ kéo-thả không (kéo người từ danh sách lên ảnh, kéo avatar đổi vị trí — KẾ-HOẠCH sheet 11 ghi «kéo-thả gán ghế»)? Khi «Thêm vào sơ đồ phòng họp» bằng nút thì avatar đặt ở đâu? «2 chế độ thay đổi bố cục» ở SĐCN-CH_11 mục 3 là gì, nhãn trên UI là gì?",
+  "owner": "BA / Dev",
+  "dien": "cột Kỳ vọng HKG_SDC_16, HKG_SDC_47, HKG_SDC_90",
+  "tam": "Q-NEW-SDC-7",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-206",
+  "q": "Kết luận theo trạng thái phiên: (a) Chủ trì / Thư ký có được tạo, sửa, xóa kết luận và văn bản kết luận khi phiên còn «Công bố» (chưa bắt đầu) không? Khảo sát 2026-10-08 vào được tab «Kết luận» khi phiên còn Công bố, có ô «Nhập kết luận...» nhưng chưa thử lưu. (b) Sau khi phiên kết thúc: còn thêm / sửa / xóa kết luận không; người tham gia còn xem kết luận ở đâu? (c) Phiên bị «Hủy phiên họp» khi Chủ trì đang mở tab «Kết luận»: còn tạo / sửa kết luận được không, hay phải chặn và báo phiên đã hủy? Phương án 1: chỉ thao tác khi phiên «Đang diễn ra», kết thúc thì khóa (chỉ xem). Phương án 2: thao tác từ lúc Công bố đến khi kết thúc, sau kết thúc vẫn cho Chủ trì / Thư ký sửa.",
+  "owner": "BA / PO",
+  "dien": "Cột Kỳ vọng HKG_KL_11, HKG_KL_89, HKG_KL_101; tiền quyết case gốc (mọi case dùng HKG_KL_11 làm bước tạo); README §3 dòng «Kết luận»",
+  "tam": "Q-NEW-KL-1",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-207",
+  "q": "Biểu mẫu văn bản kết luận: mở tab «Kết luận» hiện toast «Không thể tải danh sách biểu mẫu» (khảo sát 2026-10-08). (a) Biểu mẫu văn bản kết luận lấy từ đâu — màn cấu hình biểu mẫu đã không còn trên menu (liên quan Q-HKG-45)? (b) Toast này là lỗi hệ thống hay do chưa có biểu mẫu nào — nếu chưa có thì nên hiện gì thay toast lỗi? (c) Không chọn biểu mẫu thì «Tạo văn bản kết luận» dùng mẫu nào? Phương án 1: có mẫu mặc định hệ thống, select chỉ là tùy chọn. Phương án 2: bắt buộc chọn biểu mẫu trước khi tạo văn bản.",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_KL_09, HKG_KL_58; README §3 dòng «Kết luận»",
+  "tam": "Q-NEW-KL-2",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-208",
+  "q": "Quyền trên kết luận: (a) Người hỗ trợ có xem được kết luận không? Report KL_2 nói «Người tham dự (chủ trì, thư ký, người tham gia, người hỗ trợ)» xem được, nhưng ma trận «Thao tác cho màn hình tham gia» dòng 75 chỉ liệt kê Chủ trì, Thư kí, Cá nhân / Đơn vị / Nhóm tham gia, Khách mời. (b) Thư ký có được sửa / xóa kết luận do Chủ trì tạo không? Phương án 1: Chủ trì và Thư ký sửa / xóa mọi kết luận của phiên. Phương án 2: mỗi người chỉ sửa / xóa kết luận của chính mình.",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_KL_04, HKG_KL_31, HKG_KL_36; README §2 bảng vai trò",
+  "tam": "Q-NEW-KL-3",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-209",
+  "q": "Định dạng mặc định của trình soạn văn bản kết luận: report ghi phông mặc định Times New Roman (KL_51), cỡ 13 (KL_54), nhưng «Xóa tất cả định dạng» lại đưa về cỡ 12 (KL_136); trình soạn giấy mời trên iMeeting quan sát được Calibri 11. Định dạng mặc định đúng của văn bản kết luận là gì, và «Xóa định dạng» đưa về đúng định dạng đó hay cỡ 12? Phương án 1: Times New Roman 13 cho cả hai (KL_136 là lỗi viết spec). Phương án 2: theo mặc định của thư viện soạn thảo (Calibri 11).",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_KL_73, HKG_KL_74, HKG_KL_83",
+  "tam": "Q-NEW-KL-4",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-210",
+  "q": "Màn Thư viện tài liệu — «Đưa vào thư viện chung», «Duyệt», «Hủy duyệt»: (a) Đưa vào thư viện chung là sao chép (tệp gốc còn ở Thư viện cá nhân) hay di chuyển? (b) Có cần duyệt không; nếu có, ai được duyệt (vai trò / quyền nào)? Khảo sát thấy `thanh_vien` (Cán bộ) cũng có nút «Duyệt» · «Hủy duyệt» — phương án 1: đúng thiết kế (ai cũng duyệt được); phương án 2: lỗi phân quyền, chỉ vai trò quản lý thư viện mới thấy nút. (c) Tệp chờ duyệt ai thấy, hiển thị trạng thái thế nào? (d) «Duyệt» / «Hủy duyệt» áp dụng cho tệp ở đâu (chỉ ở Thư viện dùng chung?) và sau «Hủy duyệt» tệp về đâu (về cá nhân / ẩn khỏi dùng chung / xóa)?",
+  "owner": "BA / PO",
+  "dien": "README §3 dòng «Thư viện tài liệu»; cột Kỳ vọng HKG_TVT_03, HKG_TVT_83–88, HKG_TVT_107",
+  "tam": "Q-NEW-TVT-1",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-211",
+  "q": "Quyền trên «Thư viện dùng chung»: ai xem được (mọi tài khoản / cùng đơn vị / theo quyền)? Ai được tạo thư mục, tải lên trực tiếp, đổi tên, xóa ở dùng chung? Một người có được đổi tên / xóa tệp người khác đưa vào không? Phương án 1: chỉ người đưa vào và quản trị. Phương án 2: mọi người có quyền Thư viện tài liệu.",
+  "owner": "BA / PO",
+  "dien": "README §3 dòng «Thư viện tài liệu»; cột Kỳ vọng HKG_TVT_07, HKG_TVT_84, HKG_TVT_89–91",
+  "tam": "Q-NEW-TVT-2",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-212",
+  "q": "Giới hạn tải lên ở màn Thư viện tài liệu (ngưỡng dung lượng một tệp đã hỏi ở Q-HKG-26): (a) danh sách đuôi chính thức — ô chọn tệp nhận doc, docx, xls, xlsx, txt, ppt, pptx, pdf, jpg, png, jpeg, mp4, mp3, zip (rộng hơn tài liệu phiên / giấy mời); có đúng không? (b) Hệ thống kiểm theo nội dung tệp hay chỉ theo đuôi? Đuôi viết hoa (.PDF) có được nhận? (c) Tệp 0 byte chặn hay nhận? (d) Số tệp tối đa một lần chọn, tổng dung lượng / hạn mức mỗi người? (e) Một lần chọn lẫn tệp hợp lệ và không hợp lệ: nhận tệp hợp lệ và báo riêng tệp lỗi, hay từ chối cả lô?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_TVT_42–51",
+  "tam": "Q-NEW-TVT-3",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-213",
+  "q": "Tên thư mục / tệp trong thư viện: (a) độ dài tối đa bao nhiêu ký tự; (b) ký tự bị cấm (/ \\ : * ? \" < > | và tên «..»); (c) có cắt khoảng trắng đầu / cuối không, tên chỉ gồm khoảng trắng có chặn như tên trống không; (d) trùng tên cùng cấp khi tạo thư mục, tải lên, đổi tên — phương án: chặn / tự đổi tên thêm «(1)» / ghi đè / hỏi người dùng; trùng có phân biệt HOA-thường không; (e) đổi tên có được đổi hoặc bỏ đuôi tệp (vd .pdf → .exe) không?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_TVT_26–35, HKG_TVT_53–54, HKG_TVT_65–66",
+  "tam": "Q-NEW-TVT-4",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-214",
+  "q": "Xóa trong thư viện: (a) xóa thư mục còn tệp — chặn, cảnh báo rồi xóa cả nội dung, hay xóa luôn không hỏi? (b) Có thùng rác / khôi phục không, hay xóa vĩnh viễn? (c) Xóa tệp gốc đã chia sẻ hoặc đã đưa vào thư viện chung thì bản người nhận / bản ở dùng chung mất theo hay còn? (Tệp đã gắn vào phiên họp đã hỏi ở Q-HKG-145.)",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_TVT_69, HKG_TVT_73, HKG_TVT_96",
+  "tam": "Q-NEW-TVT-5",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-215",
+  "q": "Tải xuống, xem và «Chi tiết»: (a) chọn nhiều tệp hoặc một thư mục rồi «Tải xuống» — tải một tệp nén (tên gì) hay từng tệp? (b) Nhấp đúp một tệp — xem trước, tải về hay không làm gì? (c) Popup «Chi tiết» hiển thị những trường nào; bấm «Chi tiết» khi không chọn dòng thì hiện gì? (d) Cột «Mô tả» được nhập ở đâu? (e) Khi chọn một thư mục, thanh công cụ có những nút nào?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_TVT_19, HKG_TVT_58–61",
+  "tam": "Q-NEW-TVT-6",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-216",
+  "q": "Thư mục gốc và điều hướng: (a) tải lên tại gốc «Thư viện văn bản» báo «Đã hủy tải lên tệp» — có phải chữ đúng không, hay nên báo như tạo thư mục («Không thể tạo thư mục mới tại đây…»)? (b) Hai thư mục «Thư viện cá nhân», «Thư viện dùng chung» có bị chặn đổi tên / xóa không? (c) Bấm mục ở cây trái có phải điều hướng vào thư mục không (khảo sát: không đổi đường dẫn, phải nhấp đúp ở lưới)? (d) F5 / Back trình duyệt có giữ thư mục đang đứng không?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_TVT_10, HKG_TVT_14, HKG_TVT_39, HKG_TVT_68",
+  "tam": "Q-NEW-TVT-7",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-217",
+  "q": "Ô «Tìm kiếm Thư viện văn bản»: (a) phạm vi — chỉ thư mục đang đứng, cả thư mục con, hay cả hai thư viện? (b) Tìm theo tên hay cả mô tả? (c) «*» và «?» là ký tự đại diện hay chữ thường? (d) Có cắt khoảng trắng từ khóa không? (e) Nhấp đúp dòng kết quả thì đi tới thư mục chứa hay mở tệp?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_TVT_76, HKG_TVT_80–81",
+  "tam": "Q-NEW-TVT-8",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-218",
+  "q": "«Chia sẻ tài liệu»: (a) chia sẻ được cho ai (người dùng / đơn vị / nhóm)? (b) Người nhận thấy tệp ở đâu (Thư viện cá nhân, mục riêng «Được chia sẻ»…)? (c) Người nhận có quyền gì (chỉ xem / tải; đổi tên; xóa)? (d) Có thu hồi chia sẻ không, ở đâu? (e) Có chia sẻ được thư mục không? (f) Bấm «Chia sẻ tài liệu» khi chưa chọn tệp hoặc chưa chọn người nhận thì báo gì?",
+  "owner": "BA / PO",
+  "dien": "Cột Kỳ vọng HKG_TVT_92–97",
+  "tam": "Q-NEW-TVT-9",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-219",
+  "q": "Thư viện có hỗ trợ di chuyển / sao chép tệp giữa các thư mục (kéo thả, Cắt / Sao chép / Dán ở menu chuột phải) không? Phương án 1: có — cần quy tắc trùng tên ở thư mục đích. Phương án 2: không — ẩn mọi thao tác liên quan.",
+  "owner": "PO / Dev",
+  "dien": "Cột Kỳ vọng HKG_TVT_16; README §3 dòng «Thư viện tài liệu»",
+  "tam": "Q-NEW-TVT-10",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-220",
+  "q": "Ngoài 5 trường BMTPH_53 liệt kê (Thời gian bắt đầu, Thời gian kết thúc, Chủ trì, Thư ký, Tất cả nội dung họp), tiêu đề / địa điểm / thành phần có được điền vào giấy mời khi «Cập nhật thông tin» không? Định dạng ngày giờ khi điền là gì?",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_GME_25, HKG_GME_27, HKG_GME_43",
+  "tam": "Q-NEW-GME-12",
+  "sheet": "gme"
+ },
+ {
+  "code": "Q-HKG-221",
+  "q": "Một phòng họp được cấu hình bao nhiêu ảnh sơ đồ? Report SĐCN mô tả popup «Chọn sơ đồ phòng họp» có nhiều ảnh để chọn một (SĐCN-TD_15) và vùng sơ đồ «không giới hạn số lượng» (SĐCN-TD_52), nhưng form phòng khảo sát 2026-10-08 chỉ thấy một vùng «Kéo ảnh vào đây hoặc bấm để chọn». (a) Nhiều ảnh: thêm ảnh thứ hai bằng cách nào, có giới hạn số ảnh không? (b) Một ảnh: chọn ảnh mới thì thay ảnh cũ hay báo lỗi?",
+  "owner": "BA / Dev",
+  "dien": "cột Kỳ vọng HKG_SDC_23, HKG_SDC_40, HKG_SDC_93, HKG_SDC_108",
+  "tam": "Q-NEW-SDC-8",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-222",
+  "q": "Nút «Quản lý phòng họp» trong popup «Chọn sơ đồ phòng họp» hiện theo quyền nào: (a) quyền Phòng họp, (b) quản trị, hay (c) mọi người sắp xếp được sơ đồ? Chủ trì trong phòng có thấy nút này không (SĐCN-TD_17 / SĐCN-TD_18)? Đề nghị cấp một tài khoản chỉ có quyền Phòng họp để test lối vào sơ đồ của phiên (SĐCN-CH_4).",
+  "owner": "BA (quy tắc) + quản trị tenant (cấp tài khoản)",
+  "dien": "cột Kỳ vọng HKG_SDC_08, HKG_SDC_09, HKG_SDC_10",
+  "tam": "Q-NEW-SDC-9",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-223",
+  "q": "Bộ nhãn vai trò chuẩn cho toàn hệ là gì? Popup sơ đồ hiện «Thư kí» (khảo sát 2026-10-08) và ma trận quyền của khách cũng viết «Thư kí», trong khi report SĐCN, form phiên và tên tài khoản dùng «Thư ký». (a) «Thư kí» ở ma trận quyền là chủ ý — nhãn chuẩn là «Thư kí», hay (b) lỗi gõ — nhãn chuẩn là «Thư ký»? Theo D-29 HKG_SDC_15 hiện chấm Failed với «Thư kí». Ngoài ra «Cá nhân tham gia» / «Người hỗ trợ» trên UI có phải tên chính thức thay «Người tham gia» / «Hỗ trợ» trong report không?",
+  "owner": "BA phía khách",
+  "dien": "cột Kỳ vọng HKG_SDC_15, HKG_SDC_41, HKG_SDC_57, HKG_SDC_72",
+  "tam": "Q-NEW-SDC-10",
+  "sheet": "sdc"
+ },
+ {
+  "code": "Q-HKG-224",
+  "q": "Văn bản kết luận sau khi Lưu: (a) hiện ở đâu (tab «Kết luận», «Thư viện tài liệu», cả hai)? (b) Có bắt buộc đặt tên không; để trống thì chặn hay dùng tên mặc định? (c) «Tải xuống» ra định dạng gì (.docx / .sfdt / .pdf)? (d) Mục Biểu quyết hiển thị tên phiếu hay cả kết quả; khi nào lấy kết quả (phiếu chưa chạy / đã công bố)?",
+  "owner": "BA / Dev",
+  "dien": "Cột Kỳ vọng HKG_KL_57 (nơi hiện văn bản — đang ghi nhận), HKG_KL_59, HKG_KL_60, HKG_KL_63, HKG_KL_68",
+  "tam": "Q-NEW-KL-5",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-225",
+  "q": "Mẫu văn bản kết luận lấy những gì từ phiên: nội dung phiên (ND1, ND2), danh sách kết luận đã tạo ở tab «Kết luận», hay cả hai? Kết luận tạo / sửa sau khi đã lưu văn bản có cập nhật vào văn bản không? (Report KL_40 chỉ liệt kê Tiêu đề, Thành phần tham dự, Nội dung, Biểu quyết.)",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_KL_56 bước 4, HKG_KL_103",
+  "tam": "Q-NEW-KL-6",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-226",
+  "q": "Trong phiên Đang diễn ra, Cá nhân tham gia / Khách mời xem kết luận ở đâu: panel Điều hành › tab «Kết luận» (giống Chủ trì, ẩn nút), hay màn khác? Có thấy kết luận theo thời gian thực không? (Ma trận «Thao tác cho màn hình tham gia» dòng 75 cho quyền «Xem» nhưng chưa chỉ màn; Q-HKG-206 (b) chỉ hỏi phần sau khi phiên kết thúc.)",
+  "owner": "BA",
+  "dien": "Cột Kỳ vọng HKG_KL_03, HKG_KL_05, HKG_KL_35, HKG_KL_70, HKG_KL_88",
+  "tam": "Q-NEW-KL-7",
+  "sheet": "kl"
+ },
+ {
+  "code": "Q-HKG-227",
+  "q": "Được phép dùng Thư viện cá nhân của 3 tài khoản test (`admin_A`, `chu_tri`, `thanh_vien`) để tạo / xóa thư mục và tệp QA không, hay cần tài khoản riêng chỉ dùng cho thư viện? Thư viện cá nhân của 3 tài khoản này trên hệ test hiện có dữ liệu thật (không phải `QA-AUTOTEST`) không? Các case xóa nhiều dòng (HKG_TVT_71–74) và bước «Sau case» xóa theo kết quả tìm kiếm — nếu tìm kiếm khớp lỏng (Q-HKG-217) thì có rủi ro xóa nhầm. Tạm thời: chỉ xóa dòng có đúng tiền tố `QA-AUTOTEST <MÃ> <RUN_ID>`, chụp lưới Thư viện cá nhân trước lô làm mốc.",
+  "owner": "QA lead / chủ môi trường",
+  "dien": "README dự án mục môi trường / tài khoản test; tiên quyết helper PRE_DUNG và bước DON sheet Thư viện tài liệu",
+  "tam": "Q-NEW-TVT-11",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-228",
+  "q": "Hai case dò đường dẫn tương đối ở tên thư mục (`..` — HKG_TVT_31, `A/B` — HKG_TVT_29) có được chạy trên môi trường test dùng chung không, kể cả khi đặt trong thư mục QA lồng hai cấp? Nếu server không chuẩn hoá tên, lỗi có thể chạm tới dữ liệu ngoài phạm vi QA. Phương án 1: chạy ở môi trường test chung sau khi Dev xác nhận server chuẩn hoá tên. Phương án 2: chỉ chạy khi có môi trường riêng. Chưa có câu trả lời → hai case Blocked.",
+  "owner": "QA lead / Dev",
+  "dien": "Tiên quyết HKG_TVT_29, HKG_TVT_31",
+  "tam": "Q-NEW-TVT-12",
+  "sheet": "tvt"
+ },
+ {
+  "code": "Q-HKG-229",
+  "q": "`admin_A` (quản trị) có được xem Thư viện cá nhân của người dùng khác (lưới hoặc ô tìm kiếm) không? HDSD người dùng v2.4 III.3.12.3 ghi tài liệu cá nhân «chỉ hiển thị với cá nhân đó», nhưng quyền quản trị rộng hơn chưa ai chốt. Phương án 1: không — admin thấy là lộ dữ liệu cá nhân (Failed). Phương án 2: có — quản trị được xem để hỗ trợ / kiểm soát.",
+  "owner": "BA / PO",
+  "dien": "Cột Kỳ vọng HKG_TVT_109; README §3 dòng «Thư viện tài liệu»",
+  "tam": "Q-NEW-TVT-13",
+  "sheet": "tvt"
+ }
+]

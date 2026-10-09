@@ -59,6 +59,7 @@ Evidence (local paths — attach riêng):
 | System.Title | proposedTitle |
 | System.Description | template trên |
 | System.IterationPath | **tự đề xuất theo ngày log** (`ado-sprints.yml`) — QA xác nhận |
+| System.AreaPath | `areaPath` của route trong `bug-routing.yml` (bỏ trống → ADO dùng area mặc định) |
 | Microsoft.VSTS.TCM.ReproSteps | Steps to Reproduce |
 | Microsoft.VSTS.Common.Severity | **Không set lúc tạo** — QA chỉnh trên ADO app |
 | Microsoft.VSTS.Common.Priority | **Không set lúc tạo** — QA chỉnh trên ADO app |
