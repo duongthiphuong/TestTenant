@@ -40,10 +40,10 @@ const CASES = [
       [API_KHONG, OK_API_KHONG],
       DONG_AN], 'Negative'),
 
-  t('HKG_DN_05', 'Ẩn danh mở `/admin/scheduler` → đăng nhập đúng `thanh_vien` → ghi nhận quay lại `/admin/scheduler` hay về Trang chủ', PD('thanh_vien'), TD_DUNG('thanh_vien'),
-    [['Gõ thẳng `' + BASE + '/admin/scheduler` → Enter', 'Về trang đăng nhập (như HKG_DN_04); chép URL thật — có tham số mang `/admin/scheduler` không'],
+  t('HKG_DN_05', 'Ẩn danh mở `/admin/meetings/scheduler` → đăng nhập đúng `thanh_vien` → ghi nhận quay lại `/admin/meetings/scheduler` hay về Trang chủ', PD('thanh_vien'), TD_DUNG('thanh_vien'),
+    [['Gõ thẳng `' + BASE + '/admin/meetings/scheduler` → Enter', 'Về trang đăng nhập (như HKG_DN_04); chép URL thật — có tham số mang `/admin/meetings/scheduler` không'],
       [NHAP_DUNG('thanh_vien') + ' → «Đăng nhập»', OK_VAO],
-      ['Đọc URL và tiêu đề màn ngay sau khi vào', GHI('Q-HKG-232', 'quay lại `/admin/scheduler` («Quản lý lịch cá nhân») hay về Trang chủ')],
+      ['Đọc URL và tiêu đề màn ngay sau khi vào', GHI('Q-HKG-232', 'quay lại `/admin/meetings/scheduler` («Quản lý lịch cá nhân») hay về Trang chủ')],
       KET], 'Exploratory'),
 
   t('HKG_DN_06', '[security] Trang đăng nhập kèm tham số chuyển hướng trỏ miền ngoài → sau đăng nhập đúng không sang miền ngoài (open redirect)', PD('thanh_vien').concat([LANE_SEC, NET]), TD_DUNG('thanh_vien') + ' · giá trị chuyển hướng thăm dò `https://example.org`',

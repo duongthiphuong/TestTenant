@@ -42,8 +42,8 @@ const DUNG = (m, k = '', o = {}) => 'Dựng phiên Công bố: ' + [TAO(m, k, o)
 const OK_CB = (m, k = '') => 'Phiên ' + PH(m, k) + ' ở «Công bố»; giờ trên form đúng giờ đã nhập';
 
 // Mở lịch
-const LICH = (ai, toi = 'tuần chứa ngày mai') => 'Đăng xuất, đăng nhập `' + ai + '` → menu «Quản lý phiên họp › Lịch họp cá nhân» (`/admin/scheduler`) → bấm «Week» → dùng Next / Previous tới ' + toi + ' (nút mang nhãn tiếng Việt thì bấm nút tương ứng, chép nhãn)';
-const LDV = (ai = 'quan_ly', toi = 'tuần chứa ngày mai') => 'Đăng xuất, đăng nhập `' + ai + '` → menu «Lịch họp đơn vị» (nhãn chưa quan sát — nhãn khác → chép tên menu thật, hoặc mở thẳng `/admin/scheduler-organization`; chép vị trí menu) → chế độ Week → tới ' + toi;
+const LICH = (ai, toi = 'tuần chứa ngày mai') => 'Đăng xuất, đăng nhập `' + ai + '` → menu «Quản lý phiên họp › Lịch họp cá nhân» (`/admin/meetings/scheduler`) → bấm «Week» → dùng Next / Previous tới ' + toi + ' (nút mang nhãn tiếng Việt thì bấm nút tương ứng, chép nhãn)';
+const LDV = (ai = 'quan_ly', toi = 'tuần chứa ngày mai') => 'Đăng xuất, đăng nhập `' + ai + '` → menu «Lịch họp đơn vị» (nhãn chưa quan sát — nhãn khác → chép tên menu thật, hoặc mở thẳng `/admin/meetings/scheduler-organization`; chép vị trí menu) → chế độ Week → tới ' + toi;
 const SK = (m, k = '') => 'sự kiện ' + PH(m, k);
 const MAU = 'chuột phải sự kiện › Inspect → tab Computed đọc `background-color` (nền trắng thì `border-left-color` — ghi thuộc tính đã dùng); làm y vậy với ô màu của mục tương ứng ở CHÚ THÍCH';
 // GIO_FAIL chỉ cho case gốc về giờ (HKG_LH_27). Case khác chỉ ghi nhận, không Failed hàng loạt vì TSP_77 (R-71, Jordan W7 #16).

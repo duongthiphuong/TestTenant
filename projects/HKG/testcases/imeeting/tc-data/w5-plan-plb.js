@@ -26,7 +26,7 @@ module.exports = S('HKG_PLB_', 'Phiếu - Biểu quyết & kết quả', [
 
   U('Phiếu của tôi — danh sách', [
     B('CL', 'Lưới, tìm, lọc (PLYKCT_1–46)', [
-      ['thanh_vien mở «Phiếu của tôi» `/admin/my-surveys` → cột Tiêu đề · Người tạo · Thời gian tạo · Nơi sử dụng · Vai trò · Trạng thái · Hành động; chỉ phiếu mình được gán', 'P1', 'PLYKCT_1 · PLYKCT_4 · [Observed KS 2026-10-08]'],
+      ['thanh_vien mở «Phiếu của tôi» `/admin/votings/my` → cột Tiêu đề · Người tạo · Thời gian tạo · Nơi sử dụng · Vai trò · Trạng thái · Hành động; chỉ phiếu mình được gán', 'P1', 'PLYKCT_1 · PLYKCT_4 · [Observed KS 2026-10-08]'],
       ['Cùng một phiếu: Vai trò «Tham dự biểu quyết» ở thanh_vien, «Điều hành» ở chu_tri', 'P1', '[Observed KS 2026-10-08]'],
       ['Phiếu không gán cho mình không hiện ở «Phiếu của tôi»', 'P0', 'PLYKCT_1', 'AUTHZ'],
       ['Tìm theo tiêu đề đầy đủ / chuỗi con / không tồn tại → đúng phiếu / trống', 'P2', 'PLYKCT_7–9'],

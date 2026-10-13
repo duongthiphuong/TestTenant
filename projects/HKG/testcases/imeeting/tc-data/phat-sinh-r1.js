@@ -1,9 +1,9 @@
 // Case phát sinh từ review Jordan vòng 1 (#43–#52) — QA chọn «thêm» 2026-10-06. Nối cuối từng sheet (K-06).
 const { DN_ADMIN, TD_MOI, TEN, PENDING, SAN, sauCase, c, FX_PRE } = require('./_chung');
 
-const MO_LPH = '- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meeting-types`)';
-const MO_PH = '- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meeting-rooms`)';
-const MO_KM = '- Mở menu «Quản lý phiên họp › Khách mời» (`/admin/meeting-guests`)';
+const MO_LPH = '- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meetings/types`)';
+const MO_PH = '- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)';
+const MO_KM = '- Mở menu «Quản lý phiên họp › Khách mời» (`/admin/meetings/guests`)';
 const SC = (loai) => sauCase('xóa các ' + loai + ' «QA-AUTOTEST <MÃ>…» vừa tạo');
 const SC_CROSS = sauCase('xóa theo thứ tự: phiên «QA-AUTOTEST <MÃ> <RUN_ID> PHIEN» → loại «QA-AUTOTEST <MÃ> <RUN_ID>…» → phòng «QA-AUTOTEST <MÃ> <RUN_ID> PH-…»');
 const G = (x) => x + ' (bổ sung phát sinh)';

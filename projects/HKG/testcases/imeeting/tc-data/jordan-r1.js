@@ -37,9 +37,9 @@ function setExp(tc, n, text) {
 const appendExp = (tc, text) => { tc.expectedResult = tc.expectedResult + text; };
 const addPre = (tc, line) => { tc.prerequisites = tc.prerequisites + '\n' + line; };
 
-const MO_LPH = '- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meeting-types`)';
-const MO_PH = '- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meeting-rooms`)';
-const MO_KM = '- Mở menu «Quản lý phiên họp › Khách mời» (`/admin/meeting-guests`)';
+const MO_LPH = '- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meetings/types`)';
+const MO_PH = '- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)';
+const MO_KM = '- Mở menu «Quản lý phiên họp › Khách mời» (`/admin/meetings/guests`)';
 const SC_LPH = sauCase('xóa các loại phiên họp «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo');
 const SC_PH = sauCase('xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo');
 const SC_KM = sauCase('xóa các khách mời «QA-AUTOTEST <MÃ>…» vừa tạo');
@@ -347,7 +347,7 @@ module.exports = function apply(sheets) {
     const base = ['HKG_LPH_151', 'HKG_LPH_152', 'HKG_LPH_153'].map((id) => L.get(id));
     base.forEach((b, i) => arr.push({ ...b, group: g6(sheet), id: pfx + (from + i), prerequisites: pre.join('\n'), steps: b.steps.replace(/HKG_LPH_01, HKG_LPH_55/, pfx + '01, ' + pfx + (pfx.includes('PH') ? '45' : '46')), caseName: b.caseName + ' — ' + sheet, ref: b.ref + ' · ' + route }));
   };
-  g1(ph, 'HKG_PH_', 139, '/admin/meeting-rooms', PP, 'Phòng họp');
+  g1(ph, 'HKG_PH_', 139, '/admin/meetings/rooms', PP, 'Phòng họp');
 
   // #3, #5, #6, #7, #8 — Khách mời KM_131…149
   const g3 = GPH('UC-05 Xóa › [ST] Xóa hàng loạt khách mời');
@@ -384,7 +384,7 @@ module.exports = function apply(sheets) {
     c(g5, 'HKG_KM_144', 'Sửa SĐT thành `abc123` → «Chỉ được nhập số», SĐT cũ giữ nguyên', 'P1', PK, TD_MOI + ' · khách ' + TEN('KM_144') + ' · SĐT `0900001440`',
       [tKM('KM_144', ', SĐT `0900001440`'), 'Sửa, SĐT = `abc123` → Lưu', 'Hủy, mở Sửa'], { 2: 'Chữ đỏ «Chỉ được nhập số»; không lưu', 3: 'SĐT vẫn `0900001440`; ' + SC_KM }, 'CL', 'Validation', 'Observed'),
   );
-  g1(km, 'HKG_KM_', 145, '/admin/meeting-guests', PK, 'Khách mời');
+  g1(km, 'HKG_KM_', 145, '/admin/meetings/guests', PK, 'Khách mời');
   km.push(
     c(GPH('UC-05 Xóa › [DT] Khách đang có trong phiên'), 'HKG_KM_148', 'Xóa khách đang có trong phiên họp — ghi nhận chặn hay cho xóa', 'P1', PK, TD_MOI + ' · khách ' + TEN('KM_148') + ' · phòng ' + PHONG('KM_148') + ' · loại `QA-AUTOTEST KM_148 <RUN_ID> LPH` · phiên Bản nháp có khách đó',
       [tKM('KM_148'), TAO_PHONG('KM_148') + '; ở «Loại phiên họp» thêm loại `QA-AUTOTEST KM_148 <RUN_ID> LPH`', '«Phiên họp» → «Thêm mới», Loại = loại trên, Địa điểm = phòng trên, Tiêu đề `QA-AUTOTEST KM_148 <RUN_ID> PHIEN`, ô Khách mời = khách KM_148, ngày giờ trong tuần chạy → Lưu (Bản nháp)', 'Quay lại Khách mời, Xóa khách KM_148 → Xác nhận', 'Mở Sửa phiên'],

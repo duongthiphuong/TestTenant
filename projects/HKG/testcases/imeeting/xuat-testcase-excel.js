@@ -17,6 +17,8 @@ const MAX_ROW = 2000;
 
 // Dữ liệu gốc + sửa review Jordan vòng 1 (tc-data/index.js)
 const TC = require('./tc-data/index.js');
+// D-31/D-32/D-33 (2026-10-12): câu đã chốt thôi là PENDING — chữ ra Excel đi qua đây (K-06, không sửa tc-data gốc)
+const QC = require('./tc-data/quy-chuan.js');
 const SHEETS = [
   { name: 'Loại phiên họp', data: TC.lph },
   { name: 'Phòng họp', data: TC.ph },
@@ -126,7 +128,8 @@ function writeFunctionSheet(wb, name, data, results) {
   const ws = wb.addWorksheet(name);
   headerRow(ws, COLS.map((c) => c.header), COLS.map((c) => c.width));
   let group = null;
-  for (const tc of data) {
+  for (const tc0 of data) {
+    const tc = { ...tc0, caseName: QC.apply(tc0.caseName), prerequisites: QC.apply(tc0.prerequisites), testData: QC.apply(tc0.testData), steps: QC.apply(tc0.steps), expectedResult: QC.apply(tc0.expectedResult) };
     if (tc.group !== group) {
       group = tc.group;
       const g = ws.addRow([tc.group]);
@@ -183,6 +186,7 @@ function writeGuide(wb) {
     ['Hướng dẫn dùng workbook'], [], ['Việc', 'Làm thế nào'],
     ['Chạy một case', 'Ghi Passed / Failed / Blocked / Not test vào cột «Kết quả Dev». Cột «Kết quả thực tế» chỉ điền khi Failed hoặc Blocked, một câu dễ hiểu. Thêm một dòng vào sheet Report. Passed phải có bằng chứng; không có thì ghi Blocked.'],
     ['Case [PENDING Q&A]', 'Chưa chấm Pass/Fail: chạy để ghi nhận hành vi (Blocked + ghi nguyên văn), tới khi câu hỏi trong pending/ được trả lời.'],
+    ['Case [Đã chốt D-xx R-yy]', 'Câu hỏi đã được chốt ở decisions.md (D-31 quy chuẩn chung, D-32 QA trả lời, D-33 thực hành phổ biến). Chấm theo kỳ vọng ghi trong ô; nếu ô ghi «ghi nhận, không chấm» thì chép hành vi thật vào evidence; «NGOÀI PHẠM VI» thì ghi Not test.'],
     ['Case lane security', 'Chỉ chạy khi người dùng gọi tên lane security trong chính lượt chạy; chưa gọi → Not test.'],
     ['Dữ liệu', 'Mọi bản ghi tạo trong case mang tiền tố QA-AUTOTEST <TC_ID> <RUN_ID>; bước «Sau case» xóa và xác nhận đã mất.'],
     ['Thêm chức năng mới', 'Tạo sheet mới cùng 12 cột, thêm một dòng ở Tổng quan.'],

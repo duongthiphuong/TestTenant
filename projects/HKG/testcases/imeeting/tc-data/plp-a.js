@@ -57,7 +57,7 @@ const CASES = [
       [MO_TAB('PLP_07') + ' → ' + NGAN_KEO + ' → ô Tìm kiếm gõ `PLP_07 <RUN_ID>`', 'Có HD (Observed); KHÔNG có DB, KT, G2 (PBQCHPH_11); ' + GHI('Q-HKG-183', 'NH (Bản nháp) có trong danh sách không')],
       ['Bấm «Hủy»', ''], DONG_FORM, DON_PL_PHIEN + ' Dọn cả phiên ' + TIEU('PLP_07', ' Phien2') + ' cùng cách'], 'Negative'),
 
-  t('HKG_PLP_08', 'Tick phiếu độc lập → Xác nhận → Lưu phiên → `/admin/surveys` Nơi sử dụng «Phiên họp: <tên>»', P, TD('PLP_08', ' · phiếu độc lập ' + TEN('PLP_08', 'DL')),
+  t('HKG_PLP_08', 'Tick phiếu độc lập → Xác nhận → Lưu phiên → `/admin/votings/surveys` Nơi sử dụng «Phiên họp: <tên>»', P, TD('PLP_08', ' · phiếu độc lập ' + TEN('PLP_08', 'DL')),
     [[S.TAO_DL('PLP_08', 'DL'), 'Phiếu độc lập, Nơi sử dụng «Độc lập»'],
       [S.DUNG_PH('PLP_08'), 'Phiên «Công bố»'],
       [MO_TAB('PLP_08') + ' → ' + NGAN_KEO + ' → tick thẻ ' + TEN('PLP_08', 'DL') + ' → «Xác nhận»', 'Ngăn kéo đóng; DL hiện ở lưới tab (PBQCHPH_11)'],
@@ -201,7 +201,7 @@ const CASES = [
       [DONG_FORM + ' → ' + VE_PL + ' → ' + TIM_PL(TEN('PLP_29', 'P1 Sao')), 'Nơi sử dụng «Phiên họp: …» cùng phiên'],
       DON_PL_PHIEN], 'Positive'),
 
-  t('HKG_PLP_30', 'Xóa phiếu khỏi phiên → mất khỏi tab; ở `/admin/surveys` phiếu còn, Nơi sử dụng «Độc lập»', P, TD('PLP_30'),
+  t('HKG_PLP_30', 'Xóa phiếu khỏi phiên → mất khỏi tab; ở `/admin/votings/surveys` phiếu còn, Nơi sử dụng «Độc lập»', P, TD('PLP_30'),
     [[S.DUNG_PH('PLP_30'), 'Phiên «Công bố»'], [PL_P('PLP_30'), 'P1 Hoạt động'],
       [MO_TAB('PLP_30') + ' → dòng P1 «Xóa»', 'Có hộp xác nhận (PBQCHPH_107) — chép chữ'],
       ['Xác nhận → ' + LUU_PHIEN, 'P1 mất khỏi lưới tab'],

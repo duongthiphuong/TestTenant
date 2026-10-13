@@ -22,7 +22,7 @@ module.exports = S('HKG_SDC_', 'Sơ đồ chỗ ngồi', [
       ['thanh_vien không có lối vào popup «Sắp xếp chỗ ngồi» của form phiên: «Phiên họp» không có icon Sửa với phiên được mời, hoặc «Không đủ quyền truy cập»', 'P1', 'SĐCN-CH_1 · SĐCN-CH_6'],
       ['admin_A (có quyền quản lý phòng họp): popup «Chọn sơ đồ phòng họp» có nút «Quản lý phòng họp»', 'P1', 'SĐCN-CH_5 · SĐCN-TD_17 · [Observed KS 2026-10-08]'],
       ['chu_tri (không quản lý phòng họp) trong phòng: popup chọn sơ đồ không có «Quản lý phòng họp»', 'P1', 'SĐCN-TD_18 · SĐCN-TD_13 · [PENDING Q-HKG-167] quyền Phòng họp của Lãnh đạo chưa rõ · [PENDING Q-HKG-222]'],
-      ['Tài khoản chỉ có quyền Quản lý phòng họp (không tạo phiên): vào `/admin/meeting-rooms` được, không có lối vào sơ đồ của phiên', 'P2', 'SĐCN-CH_4 · [PENDING Q-HKG-167] chưa có tài khoản chia quyền lẻ · [PENDING Q-HKG-222]'],
+      ['Tài khoản chỉ có quyền Quản lý phòng họp (không tạo phiên): vào `/admin/meetings/rooms` được, không có lối vào sơ đồ của phiên', 'P2', 'SĐCN-CH_4 · [PENDING Q-HKG-167] chưa có tài khoản chia quyền lẻ · [PENDING Q-HKG-222]'],
       ['thanh_vien phát lại request lưu sơ đồ của phiên (mẫu lấy từ admin_A) bằng token của mình → 4xx, sơ đồ không đổi', 'P0', '[security] · SĐCN-CH_6 · R-60 · R-72'],
       ['nguoi_duyet_tl (không được mời) phát lại request đọc phiên kèm sơ đồ → 4xx, không trả danh sách thành phần / vị trí', 'P1', '[security] · SĐCN-TD_2 · R-81'],
     ]),
@@ -58,7 +58,7 @@ module.exports = S('HKG_SDC_', 'Sơ đồ chỗ ngồi', [
       ['«Quản lý phòng họp» mở form «Thêm mới phòng họp» (Mã PH… tự sinh, Tên phòng *, Trạng thái «Hoạt động» mờ, Kinh độ / Vĩ độ ±, Sơ đồ) — spec: popup chỉnh sửa phòng của phiên', 'P1', 'SĐCN-CH_23 · SĐCN-TD_19 · [Observed KS 2026-10-08] · Spec mismatch · [PENDING Q-HKG-199] · FAIL tiềm năng (KS §7.3)'],
       ['Lưu một phòng mới đủ trường từ popup → toast thêm mới, quay về popup chọn sơ đồ; ghi nhận ảnh phòng mới có hiện trong danh sách không', 'P1', 'SĐCN-CH_106 · SĐCN-TD_113 · [PENDING Q-HKG-199] · chi tiết trường HKG_PH_42–HKG_PH_102'],
       ['Hủy / X ở form phòng mở từ popup → không tạo phòng, quay lại popup chọn sơ đồ', 'P2', 'SĐCN-TD_114 · SĐCN-TD_115 · SĐCN-TD_116 · SĐCN-CH_118 · HKG_PH_103 · HKG_PH_104'],
-      ['Thêm ảnh JPG cho phòng của phiên ở `/admin/meeting-rooms` → mở lại popup chọn sơ đồ thấy ảnh mới', 'P1', 'SĐCN-CH_117 · SĐCN-TD_113 (khách: «Không hiện ảnh có dung lượng lớn khi xem lại») · HKG_PH_109'],
+      ['Thêm ảnh JPG cho phòng của phiên ở `/admin/meetings/rooms` → mở lại popup chọn sơ đồ thấy ảnh mới', 'P1', 'SĐCN-CH_117 · SĐCN-TD_113 (khách: «Không hiện ảnh có dung lượng lớn khi xem lại») · HKG_PH_109'],
     ]),
     B('EP', 'Thông báo riêng của form phòng (SĐCN-TD_20–62 · SĐCN-CH_24–55)', [
       ['Tên phòng để trống → «Tên phòng họp không được để trống» báo ngay, không lưu', 'P2', 'SĐCN-CH_25 · SĐCN-TD_20 · [Observed KS 2026-10-08] · HKG_PH_52'],

@@ -39,7 +39,7 @@ ví dụ vừa là thành phần tham dự vừa là người nhận ủy quyề
 | **Hỗ trợ** | kỹ thuật viên trực phiên họp | xem mọi thứ + **thực hiện hỗ trợ**; **không** thêm/sửa tài liệu cuộc họp | `ho_tro` |
 | **Cá nhân / Đơn vị / Nhóm tham gia** | người được mời | xác nhận tham dự · báo vắng · ủy quyền · biểu quyết · ghi chú cá nhân | `thanh_vien` |
 | **Khách mời** | người ngoài đơn vị | như người tham gia nhưng **điểm danh cá nhân**, không có quyền đơn vị | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Người đại diện đơn vị** | người quản lý lịch của đơn vị | thay mặt đơn vị: xác nhận tham dự · báo vắng · **ủy quyền thành viên trong đơn vị đi thay** | ⚠ một phần: `quan_ly` (cần xác nhận đúng đại diện đơn vị) |
+| **Người đại diện đơn vị** | người quản lý lịch của đơn vị | thay mặt đơn vị: xác nhận tham dự · báo vắng · **ủy quyền thành viên trong đơn vị đi thay** | `quan_ly` — được duyệt/từ chối/công bố khi có quyền Duyệt phiên họp (`D-24`, `D-31` R-16); xác minh thực tế qua HKG_VDP_08 |
 | **Người được ủy quyền** | người đi họp thay | **đồng ý** hoặc **từ chối** ủy quyền; đồng ý rồi mới có quyền như người tham dự | ⚠ CHƯA CÓ — Q-HKG-01 |
 
 > Ngoài vai trò *trong phiên họp*, còn quyền ở cấp hệ thống: **Quyền quản lý lịch của đơn vị** —
@@ -292,6 +292,7 @@ có lịch quét.
 | `QA-AUTOTEST-FIX-QC` — phiên **Công bố**, 6 thành phần (chủ trì · thư ký · 2 thành viên · hỗ trợ · người duyệt TL) | thay `QA_Qc` — **chỉ đọc**: Quản trị phiên / thành phần (SM_73/74, REG_139–160). **Không** Bắt đầu / sửa | QA (Phuong) | `node projects/HKG/seed-fixtures-imeeting.js --purge` |
 | `QA-AUTOTEST-FIX-QC2` — phiên **Công bố**, cùng 6 thành phần | thay `QA_QC2` — **tiêu hao**: Bắt đầu phiên, tài liệu (SM_08, recheck L-01/L-02). Dùng xong → `--reset-qc2` để tạo lại | QA (Phuong) | `--purge` · `--reset-qc2` |
 | `QA-AUTOTEST-SEED-KEEP-SOURCE` — phiên **Bản nháp** | nguồn Sao chép ổn định (SM_85, REG_010) | QA (Phuong) | `--purge` |
+| `QA-AUTOTEST-FIX-LOAI-W2` — Loại phiên họp **Hoạt động** (seed 2026-10-12) | thay «Phiên họp Thường kỳ UBND» (đang **Không hoạt động**, không đảo được từ phía QA) làm Loại cho mọi phiên QA-AUTOTEST wave 2+ | QA (Phuong) | ⚠ **chưa có cờ dọn trong script** — dọn tay ở `/admin/meetings/types`; chưa có lịch quét |
 | 7 user `QA-AUTOTEST <vai trò>` (alias trong `account.md`) | tài khoản test các vai trò — DB reset làm mất (`D-22`) | QA (Phuong) | `node projects/HKG/seed-users-imeeting.js --purge` |
 
 **Lịch quét:** đầu mỗi đợt test chạy `seed-users-imeeting.js` rồi `seed-fixtures-imeeting.js` (idempotent —

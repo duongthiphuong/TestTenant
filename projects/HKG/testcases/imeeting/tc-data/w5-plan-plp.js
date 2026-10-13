@@ -4,7 +4,7 @@
  * Ref: PBQCHPH_x (sheet «(Cấu hình phiên họp) PBQ»), TDHPBQ_x (sheet «(Tham dự họp) PBQ»), QLPLYK_x, D-04 (luật xác nhận tham gia).
  * D-04 hiện ghi case chạy phiếu trong phiên = BLOCKED tới khi build có chức năng; KS 2026-10-08 thấy build đã có → QA quyết ở §13.
  * Dữ liệu (R-38): phiên `QA-AUTOTEST <MÃ> <RUN_ID>` dựng Công bố (`DUNG_CB` wave 2), phiếu `… P1`, `… P2`; dọn: Kết thúc phiếu đang chạy →
- * xóa phiên (deletes 403 → cancel-request-publish → deletes 204) → xóa phiếu còn lại ở `/admin/surveys` → tìm lại 0 dòng.
+ * xóa phiên (deletes 403 → cancel-request-publish → deletes 204) → xóa phiếu còn lại ở `/admin/votings/surveys` → tìm lại 0 dòng.
  */
 const S = (prefix, sheet, ucs) => ({ prefix, sheet, ucs });
 const U = (name, branches) => ({ name, branches });
@@ -17,7 +17,7 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
       ['Tổng thể tab: bố cục, chính tả', 'P3', 'PBQCHPH_1'],
       ['Tìm tiêu đề đầy đủ / chuỗi con / không tồn tại → đúng phiếu / trống, không lỗi', 'P2', 'PBQCHPH_3–5'],
       ['Form Tạo mới phiên (chưa lưu lần nào) → ghi nhận có tab Phiếu không, thêm phiếu trước khi lưu phiên được không', 'P2', 'PBQCHPH_2', 'EG'],
-      ['Nội dung ND1 có khối phiếu riêng (tạo, chọn, tìm) tách với phiếu của phiên', 'P2', 'PBQCHPH_108–112 · [Observed KS 2026-10-08: lưới /admin/surveys «Phiên họp / Nội dung»]'],
+      ['Nội dung ND1 có khối phiếu riêng (tạo, chọn, tìm) tách với phiếu của phiên', 'P2', 'PBQCHPH_108–112 · [Observed KS 2026-10-08: lưới /admin/votings/surveys «Phiên họp / Nội dung»]'],
     ]),
   ]),
 
@@ -25,7 +25,7 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
     B('CL', 'Ngăn kéo «Chọn từ danh sách phiếu» (PBQCHPH_6–13, 113–120)', [
       ['Mở → ngăn kéo «Chọn từ danh sách phiếu»: ô Tìm kiếm, thẻ có ô tick (Tiêu đề, «Thời gian chỉnh sửa – Người tạo»), nút Xác nhận · Hủy', 'P2', 'PBQCHPH_7 · [Observed KS 2026-10-08] · Spec mismatch: spec nút «Đóng»'],
       ['Danh sách chỉ gồm phiếu Hoạt động / Bản nháp chưa có nơi sử dụng; không có phiếu Đang biểu quyết, Kết thúc, đã gắn phiên khác', 'P1', 'PBQCHPH_11 · [Observed KS 2026-10-08: phiếu độc lập Hoạt động có trong danh sách] · [PENDING Q-HKG-183]'],
-      ['Tick phiếu độc lập → Xác nhận → phiếu hiện ở lưới tab; Lưu phiên → `/admin/surveys` cột Nơi sử dụng «Phiên họp: <tên>»', 'P0', '★happy · PBQCHPH_11'],
+      ['Tick phiếu độc lập → Xác nhận → phiếu hiện ở lưới tab; Lưu phiên → `/admin/votings/surveys` cột Nơi sử dụng «Phiên họp: <tên>»', 'P0', '★happy · PBQCHPH_11'],
       ['Bấm vào tiêu đề thẻ → ô tick được chọn', 'P3', 'PBQCHPH_7'],
       ['Tick 2 phiếu → Xác nhận → cả 2 vào lưới', 'P2', 'PBQCHPH_11 · [PENDING Q-HKG-183]'],
       ['Tìm trong ngăn kéo theo tiêu đề / chuỗi con / không có', 'P2', 'PBQCHPH_8–10'],
@@ -57,7 +57,7 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
       ['Phiếu Đang biểu quyết → Chỉnh sửa → modal giới hạn như phiếu độc lập (chỉ Lưu / Hủy)', 'P2', 'PBQCHPH_101 · QLPLYK_215'],
       ['Phiếu Kết thúc / Đã công bố → không có Chỉnh sửa', 'P2', 'PBQCHPH_102 · PBQCHPH_103'],
       ['Sao chép phiếu trong tab → phiếu mới thuộc cùng phiên', 'P2', 'PBQCHPH_2 · [Observed KS 2026-10-08: có nút Sao chép]'],
-      ['Xóa phiếu khỏi phiên → xác nhận → mất khỏi tab; ở `/admin/surveys` phiếu còn, Nơi sử dụng «Độc lập»', 'P1', '★happy · PBQCHPH_107'],
+      ['Xóa phiếu khỏi phiên → xác nhận → mất khỏi tab; ở `/admin/votings/surveys` phiếu còn, Nơi sử dụng «Độc lập»', 'P1', '★happy · PBQCHPH_107'],
       ['Xóa phiếu Đang biểu quyết khỏi phiên → ghi nhận chặn hay cho gỡ', 'P2', 'QLPLYK_228', 'EG'],
       ['Xóa phiếu khỏi ND1 → «Độc lập»', 'P2', 'PBQCHPH_214'],
       ['Người không có quyền sửa phiếu và không phải người tạo → không có Chỉnh sửa trong tab', 'P2', 'PBQCHPH_106 · [PENDING Q-HKG-167]', 'AUTHZ'],
@@ -77,10 +77,10 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
       ['thanh_vien không có Chạy phiếu / Đóng phiếu / Công bố', 'P1', 'TDHPBQ_9', 'AUTHZ'],
     ]),
     B('ST', 'Đóng / Công bố trong panel (TDHPBQ_1–24)', [
-      ['«Đóng phiếu» → Kết thúc; «Công bố» → Đã công bố; «Xem kết quả» mở modal kết quả như ở `/admin/surveys`', 'P1', 'TDHPBQ_15 · TDHPBQ_24 · TDHPBQ_1'],
+      ['«Đóng phiếu» → Kết thúc; «Công bố» → Đã công bố; «Xem kết quả» mở modal kết quả như ở `/admin/votings/surveys`', 'P1', 'TDHPBQ_15 · TDHPBQ_24 · TDHPBQ_1'],
       ['Nút «Công bố» hiện ngay khi Đang biểu quyết (Observed, cùng «Đóng phiếu») → ghi nhận; spec chỉ cho Công bố sau Kết thúc', 'P1', 'TDHPBQ_19 · QLPLYK_250 · [Observed KS 2026-10-08] · Spec mismatch'],
       ['Chạy phiếu của ND1 khi ND1 chưa bắt đầu → ghi nhận', 'P2', '[PENDING Q-HKG-182]'],
-      ['Phiếu gắn phiên không có Chạy phiếu ở `/admin/surveys` (chỉ chạy qua panel)', 'P1', 'QLPLYK_230'],
+      ['Phiếu gắn phiên không có Chạy phiếu ở `/admin/votings/surveys` (chỉ chạy qua panel)', 'P1', 'QLPLYK_230'],
     ]),
   ]),
 
@@ -101,7 +101,7 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
 
   U('Vòng đời phiên × phiếu', [
     B('ST', 'Xóa / hủy / kết thúc phiên (PBQCHPH_215)', [
-      ['Xóa phiên có phiếu Hoạt động → phiếu còn ở `/admin/surveys`, Nơi sử dụng «Độc lập»', 'P1', 'PBQCHPH_215 · [Observed KS 2026-10-08, lượt dọn: sau khi xóa phiên, dòng phiếu vẫn bắt đầu «Ph…» ở cột Nơi sử dụng — chưa xác nhận]'],
+      ['Xóa phiên có phiếu Hoạt động → phiếu còn ở `/admin/votings/surveys`, Nơi sử dụng «Độc lập»', 'P1', 'PBQCHPH_215 · [Observed KS 2026-10-08, lượt dọn: sau khi xóa phiên, dòng phiếu vẫn bắt đầu «Ph…» ở cột Nơi sử dụng — chưa xác nhận]'],
       ['Xóa phiên có phiếu Đang biểu quyết → ghi nhận trạng thái và Nơi sử dụng của phiếu', 'P2', 'PBQCHPH_215 · [PENDING Q-HKG-182]'],
       ['Hủy phiên (không xóa) → ghi nhận phiếu còn gắn phiên hay về «Độc lập», còn biểu quyết được không', 'P2', '[PENDING Q-HKG-182]'],
       ['Kết thúc phiên khi phiếu Đang biểu quyết → ghi nhận phiếu tự Kết thúc không (BLOCKED nếu L-02 còn)', 'P2', 'L-02 · [PENDING Q-HKG-182]'],

@@ -76,9 +76,9 @@ const CASES = [
       [MC_PL('thanh_vien', 'PLP_40') + ' → ' + NUT_DONG(P1('PLP_40')), 'Không có «Đóng phiếu», «Công bố»'],
       DON], 'Negative'),
 
-  t('HKG_PLP_41', 'Panel: «Đóng phiếu» → Kết thúc; «Công bố» → Đã công bố; «Xem kết quả» mở modal như ở `/admin/surveys`', PD, TD('PLP_41'),
+  t('HKG_PLP_41', 'Panel: «Đóng phiếu» → Kết thúc; «Công bố» → Đã công bố; «Xem kết quả» mở modal như ở `/admin/votings/surveys`', PD, TD('PLP_41'),
     [...DANG('PLP_41'),
-      [KQ_P(P1('PLP_41')), 'Modal «Kết quả phiếu biểu quyết» cùng trường như ở `/admin/surveys` (TDHPBQ_1)'],
+      [KQ_P(P1('PLP_41')), 'Modal «Kết quả phiếu biểu quyết» cùng trường như ở `/admin/votings/surveys` (TDHPBQ_1)'],
       [DONG_KQ + ' → ' + DONG_P(P1('PLP_41')), '«Kết thúc» (TDHPBQ_15); chép nguyên văn toast (toast ở panel chưa khảo sát)'],
       [CONG_BO_P(P1('PLP_41')), '«Đã công bố» (TDHPBQ_24); chép nguyên văn toast. ' + W.CT_GOC('HKG_PLB_58') + '; sai chính tả cùng chuỗi → ghi «trùng HKG_PLB_58»'],
       DON], 'Positive'),
@@ -94,7 +94,7 @@ const CASES = [
       [XN_('chu_tri', 'PLP_43') + ' → ' + QTP_('chu_tri', 'PLP_43', true) + ' → ở bảng ND1, dòng ' + TEN('PLP_43', 'ND1') + ' bấm «Chạy phiếu» (nếu có)', GHI('Q-HKG-182', 'chạy được không khi ND1 chưa bắt đầu')],
       DON], 'Positive'),
 
-  t('HKG_PLP_44', 'Phiếu gắn phiên không có «Chạy phiếu» ở `/admin/surveys` (chỉ chạy qua panel)', PU, TD_UI + ' · đối chứng: phiếu độc lập ' + TEN('PLP_44', 'DL'),
+  t('HKG_PLP_44', 'Phiếu gắn phiên không có «Chạy phiếu» ở `/admin/votings/surveys` (chỉ chạy qua panel)', PU, TD_UI + ' · đối chứng: phiếu độc lập ' + TEN('PLP_44', 'DL'),
     [[TAO_DL('PLP_44') + ' → ' + TIM_PL(TEN('PLP_44', 'DL')) + ' → ' + NUT_DONG(TEN('PLP_44', 'DL')), 'Phiếu độc lập Hoạt động có «Chạy phiếu» (đối chứng; không có → Blocked)'],
       [TIM_PL(P1(UI_GOC)) + ' → ' + NUT_DONG(P1(UI_GOC)), 'Không có «Chạy phiếu» (QLPLYK_230); có → Failed. HKG_PLQ_13 trỏ phép đo này sang đây'],
       W.DON_PL + ' (chỉ phiếu `PLP_44`; phiên chung dọn ở HKG_PLP_45)'], 'Negative'),
@@ -169,7 +169,7 @@ const CASES = [
       'Đóng modal', DON], 'Positive'),
 
   // ───────── UC-07 Vòng đời phiên × phiếu ─────────
-  t('HKG_PLP_55', 'Xóa phiên có phiếu Hoạt động → phiếu còn ở `/admin/surveys`, Nơi sử dụng «Độc lập»', P, TD('PLP_55'),
+  t('HKG_PLP_55', 'Xóa phiên có phiếu Hoạt động → phiếu còn ở `/admin/votings/surveys`, Nơi sử dụng «Độc lập»', P, TD('PLP_55'),
     [[S.DUNG_PH('PLP_55'), 'Phiên «Công bố»'], [PL_P('PLP_55'), 'P1 Hoạt động'],
       ['Mở «Phiên họp» → tìm ' + PH('PLP_55') + ' → Sửa → «Hủy phiên họp» → xác nhận → Xóa phiên (UI không xóa được → API như SC_CHAY, ghi đường đã dùng)', 'Phiên mất khỏi danh sách'],
       [VE_PL + ' → ' + TIM_PL(P1('PLP_55')), 'P1 còn; cột Nơi sử dụng đọc đầy đủ (rê chuột / mở rộng cột) = «Độc lập» (PBQCHPH_215). Khảo sát mới thấy «Ph…» bị cắt — chưa xác nhận'],

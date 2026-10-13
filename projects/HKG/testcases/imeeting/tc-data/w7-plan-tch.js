@@ -15,7 +15,7 @@ module.exports = S('HKG_TCH_', 'Trang chủ', [
   U('Nội dung Trang chủ theo vai trò', [
     B('CL', 'Trang chủ sau đăng nhập — happy path', [
       ['chu_tri đăng nhập → về `/admin` «Trang chủ»; phiên QA Công bố (chu_tri là Chủ trì) hiện thẻ có tiêu đề; giờ / địa điểm / badge nếu hiện phải khớp phiên; chép mọi khối (widget, số liệu, danh sách) khác', 'P0', '★happy · IMPACT §5.1 thẻ phiên · HKG_VDP_09 · README §1 · [Observed KS 2026-10-09] bố cục: lời chào, ô thống kê «Lịch cá nhân», «Phiên họp hôm nay / sắp tới», «Lối tắt», thẻ có giờ bắt đầu / kết thúc, badge, tiêu đề, phòng · nghi vấn ô «Đang diễn ra» ≠ badge thẻ (chuyển QA) · [PENDING Q-HKG-237] định nghĩa ô thống kê · giờ lệch → HKG_TSP_77'],
-      ['chu_tri bấm thẻ phiên ở Trang chủ → màn chờ `/admin/scheduler?meetingId=…` đúng phiên; Back trình duyệt về lại Trang chủ', 'P1', 'IMPACT §5.1 · HKG_MC_01 (cùng lối vào với thanh_vien) · checklist 12'],
+      ['chu_tri bấm thẻ phiên ở Trang chủ → màn chờ `/admin/meetings/scheduler?meetingId=…` đúng phiên; Back trình duyệt về lại Trang chủ', 'P1', 'IMPACT §5.1 · HKG_MC_01 (cùng lối vào với thanh_vien) · checklist 12'],
       ['Link / nút khác trên Trang chủ (xem tất cả, chuyển lịch, ô số liệu…) → mở đúng màn đích; chép từng link và URL đích', 'P2', 'checklist 12 · 15.4 · [Observed KS 2026-10-09] nhãn «Xem tất cả», «Lối tắt» · đích link chưa quan sát · [PENDING Q-HKG-237]', 'EG'],
     ]),
     B('AUTHZ', 'Phạm vi phiên trên Trang chủ theo vai trò', [

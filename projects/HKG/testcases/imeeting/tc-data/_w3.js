@@ -51,7 +51,7 @@ const CB_NAY = (id, extra = '', hau = '') => [PHONG_TRONG, TAOP_NAY(id, TP + ext
 
 const THE = (id, hau = '') => 'bấm thẻ phiên ' + TIEU(id, hau) + ' ở Trang chủ';
 // Mở màn chờ bằng tài khoản alias
-const MC = (alias, id, hau = '') => 'Đăng xuất, đăng nhập `' + alias + '` → ' + THE(id, hau) + ' (màn chờ mở, URL `/admin/scheduler?meetingId=…`)';
+const MC = (alias, id, hau = '') => 'Đăng xuất, đăng nhập `' + alias + '` → ' + THE(id, hau) + ' (màn chờ mở, URL `/admin/meetings/scheduler?meetingId=…`)';
 const XN = (alias, id, hau = '') => MC(alias, id, hau) + ' → «Xác nhận tham gia»';
 const BV = (alias, id, lydo, hau = '') => MC(alias, id, hau) + ' → «Báo vắng» → Lý do vắng mặt = `' + lydo + '` → Gửi';
 // Vào phòng (đã Xác nhận ở bước trước)

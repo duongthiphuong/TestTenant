@@ -21,7 +21,7 @@ module.exports = S('HKG_DN_', 'Đăng nhập', [
     ]),
     B('AUTHZ', 'URL trong app khi chưa đăng nhập (R-14)', [
       ['Ẩn danh mở thẳng `/admin` → về trang đăng nhập, không thấy menu trái / Trang chủ, không có API trả dữ liệu', 'P0', 'R-14 · checklist 19 · route khác đã phủ: HKG_DSP_07 (`/admin/meetings`), HKG_MC_15, HKG_DHP_101, HKG_QTP_100, HKG_MP_86, HKG_TVT_04 — không lặp'],
-      ['Ẩn danh mở `/admin/scheduler` → đăng nhập đúng `thanh_vien` → ghi nhận quay lại `/admin/scheduler` hay về Trang chủ', 'P2', '[PENDING Q-HKG-232] · checklist 19'],
+      ['Ẩn danh mở `/admin/meetings/scheduler` → đăng nhập đúng `thanh_vien` → ghi nhận quay lại `/admin/meetings/scheduler` hay về Trang chủ', 'P2', '[PENDING Q-HKG-232] · checklist 19'],
       ['Trang đăng nhập kèm tham số chuyển hướng trỏ miền ngoài → sau đăng nhập đúng không sang miền ngoài (open redirect)', 'P1', '[security] · checklist 19 · [PENDING Q-HKG-232]', 'EG'],
     ]),
   ]),

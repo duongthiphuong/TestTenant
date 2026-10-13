@@ -3,7 +3,7 @@
 const { DN_ADMIN, DN, TD_MOI, TD_HIENCO, TEN, LANE_SEC, PENDING, SAN, sauCase, c } = require('./_chung');
 
 const FX = '`shared/upload-fixtures/data/';
-const MO = '- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meeting-rooms`)';
+const MO = '- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)';
 const P = [DN_ADMIN, MO];
 const SC = sauCase('xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo');
 const MOFORM = 'Bấm «Thêm mới»';
@@ -84,7 +84,7 @@ module.exports = [
   // ───────── UC-01 Danh sách ─────────
   c(G.u1a, 'HKG_PH_01', 'Mở màn danh sách phòng họp — đúng URL, tiêu đề, 7 cột, nút, ô tìm, bộ lọc, phân trang', 'P1', [DN_ADMIN], TD_HIENCO,
     ['Ở sidebar bấm «Quản lý phiên họp» → «Phòng họp»', 'Ghi URL', 'Đọc tiêu đề trang, tiêu đề cột', 'Đọc nút và placeholder ô tìm', 'Đọc nhãn phân trang'],
-    { 2: 'URL = `/admin/meeting-rooms`', 3: 'Tiêu đề «Danh sách phòng họp»; cột: ô chọn · Mã phòng họp · Tên phòng họp · Kinh độ · Vĩ độ · Trạng thái · Hành động (Sửa, Xóa)', 4: '«Làm mới», «Thêm mới», «Xóa đã chọn», «Xóa bộ lọc»; ô tìm «Tìm theo tên, mã phòng»; droplist «Trạng thái»', 5: 'Dạng «1-N / M», «10 / trang»' },
+    { 2: 'URL = `/admin/meetings/rooms`', 3: 'Tiêu đề «Danh sách phòng họp»; cột: ô chọn · Mã phòng họp · Tên phòng họp · Kinh độ · Vĩ độ · Trạng thái · Hành động (Sửa, Xóa)', 4: '«Làm mới», «Thêm mới», «Xóa đã chọn», «Xóa bộ lọc»; ô tìm «Tìm theo tên, mã phòng»; droplist «Trạng thái»', 5: 'Dạng «1-N / M», «10 / trang»' },
     'CL', 'Happy path', 'CHPH_6 · Observed'),
   c(G.u1a, 'HKG_PH_02', 'Tổng thể giao diện màn danh sách phòng họp — bố cục, font, chính tả', 'P3', P, TD_HIENCO,
     ['Quan sát toàn màn danh sách', 'Đọc nhãn cột, nút'],
@@ -359,12 +359,12 @@ module.exports = [
     PENDING('Q-HKG-56', 'xóa phần được phép hay hủy cả lô') + '; phòng A **không bao giờ** bị xóa; ' + SC_PHIEN, 'DT', 'Business rule', 'CHPH_164 · Q-HKG-56'),
 
   // ───────── UC-06 Phân quyền & an toàn ─────────
-  c(G.u6, 'HKG_PH_122', 'Chưa đăng nhập mở thẳng `/admin/meeting-rooms` → chuyển về đăng nhập', 'P0', ['- Trình duyệt ẩn danh'], '—',
-    ['Mở https://hopkhonggiay.ddns.net/admin/meeting-rooms'], { 1: 'Về trang đăng nhập; không thấy lưới phòng họp' }, 'AUTHZ', 'Permission', 'checklist 19'),
+  c(G.u6, 'HKG_PH_122', 'Chưa đăng nhập mở thẳng `/admin/meetings/rooms` → chuyển về đăng nhập', 'P0', ['- Trình duyệt ẩn danh'], '—',
+    ['Mở https://hopkhonggiay.ddns.net/admin/meetings/rooms'], { 1: 'Về trang đăng nhập; không thấy lưới phòng họp' }, 'AUTHZ', 'Permission', 'checklist 19'),
   c(G.u6, 'HKG_PH_123', '`thanh_vien` mở thẳng URL Phòng họp → không xem, không thêm được', 'P1', [DN('thanh_vien')], '—',
-    ['Kiểm sidebar', 'Mở thẳng `/admin/meeting-rooms`'], { 1: 'Không có mục Phòng họp', 2: 'Không thấy lưới/nút Thêm mới. Observed trang trắng. ' + PENDING('Q-HKG-67', 'thông báo từ chối') }, 'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
+    ['Kiểm sidebar', 'Mở thẳng `/admin/meetings/rooms`'], { 1: 'Không có mục Phòng họp', 2: 'Không thấy lưới/nút Thêm mới. Observed trang trắng. ' + PENDING('Q-HKG-67', 'thông báo từ chối') }, 'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
   c(G.u6, 'HKG_PH_124', '`quan_ly` thấy nút Thêm mới phòng họp — ghi nhận quyền', 'P1', [DN('quan_ly')], '—',
-    ['Mở thẳng `/admin/meeting-rooms`', 'Ghi các nút'], PENDING('Q-HKG-67', 'quan_ly có quyền quản lý phòng không (Observed thấy «Thêm mới»)') + '; không bấm Lưu', 'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
+    ['Mở thẳng `/admin/meetings/rooms`', 'Ghi các nút'], PENDING('Q-HKG-67', 'quan_ly có quyền quản lý phòng không (Observed thấy «Thêm mới»)') + '; không bấm Lưu', 'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
   c(G.u6, 'HKG_PH_125', 'Phát lại API tạo phòng bằng phiên `thanh_vien` → bị từ chối', 'P0', [DN_ADMIN, LANE_SEC], TD_MOI + ' · Tên ' + TEN('PH_125'),
     ['Phiên admin: tạo `QA-AUTOTEST PH_125 <RUN_ID> ADMIN`, Copy as cURL', 'Thay token bằng của `thanh_vien`, tên `… TV`, gửi', 'Phiên admin tìm `QA-AUTOTEST PH_125 <RUN_ID>`'],
     { 2: 'HTTP 401/403', 3: 'Chỉ có `… ADMIN`; ' + SC }, 'AUTHZ', 'Permission', 'authz-depth §1'),

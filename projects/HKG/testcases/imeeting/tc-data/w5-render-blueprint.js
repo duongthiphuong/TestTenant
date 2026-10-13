@@ -11,7 +11,7 @@ const TPL = path.join(__dirname, 'blueprint_wave5_Phieu_20261008.tpl.md');
 const OUT = path.join(DIR, 'blueprint_wave5_Phieu_20261008.md');
 
 const QUESTIONS = [
-  ['Q-HKG-167', 'Bộ quyền phiếu trên iMeeting: spec tách Quản lý mẫu phiếu / Tạo / Sửa / Xóa mẫu, Quản lý phiếu / Xem tất cả / Điều hành tất cả / Tạo / Sửa / Xóa / Sao chép phiếu (#4048). Các quyền này gán cho vai trò nào (Quản trị, Lãnh đạo, Cán bộ)? Lãnh đạo xem `/admin/surveys` chỉ đọc theo quyền gì? Không có màn phân quyền (Q-HKG-45) thì dựng tài khoản chia quyền lẻ thế nào?', 'BA / Dev'],
+  ['Q-HKG-167', 'Bộ quyền phiếu trên iMeeting: spec tách Quản lý mẫu phiếu / Tạo / Sửa / Xóa mẫu, Quản lý phiếu / Xem tất cả / Điều hành tất cả / Tạo / Sửa / Xóa / Sao chép phiếu (#4048). Các quyền này gán cho vai trò nào (Quản trị, Lãnh đạo, Cán bộ)? Lãnh đạo xem `/admin/votings/surveys` chỉ đọc theo quyền gì? Không có màn phân quyền (Q-HKG-45) thì dựng tài khoản chia quyền lẻ thế nào?', 'BA / Dev'],
   ['Q-HKG-168', 'Tiêu đề mẫu phiếu / phiếu vượt 256 ký tự: MPLYK_16 «cắt từ khoảng trắng gần ký tự 256 nhất» ≠ MPLYK_37/58 «bỏ các ký tự sau 256». UI đang chặn gõ ở 256 (maxlength). Dán chuỗi dài thì kỳ vọng là gì?', 'BA'],
   ['Q-HKG-169', 'Trùng tiêu đề mẫu phiếu: có so không phân biệt HOA/thường, sau khi cắt khoảng trắng, có dấu/không dấu? Phiếu (không phải mẫu) có kiểm trùng tiêu đề không?', 'BA'],
   ['Q-HKG-170', 'Giới hạn nội dung phiếu: số vấn đề tối đa; số phương án tối thiểu / tối đa của Chọn 1 và Chọn nhiều; độ dài Mô tả, Nội dung biểu quyết, phương án; hai phương án trùng chữ; khi biểu quyết — Chọn nhiều không chọn gì, bỏ trống một vấn đề thì có gửi được không?', 'BA'],
@@ -23,7 +23,7 @@ const QUESTIONS = [
   ['Q-HKG-177', 'Tệp đính kèm phiếu: danh sách định dạng (QLPLYK_77 ≠ PBQCHPH_42; popup hiện cho cả video), dung lượng 50MB tính 1024² hay 10⁶ (Q-HKG-26), chữ thông báo; có dùng chung popup với tài liệu phiên không?', 'BA / Dev'],
   ['Q-HKG-178', 'Thành phần phiếu: build có «Người điều hành», spec QLPLYK_74 có «Người theo dõi» — là một? Đồng bộ từ phiên đưa vai trò nào vào đâu (Hỗ trợ, khách mời, đơn vị)? Tự cập nhật khi thành phần phiên đổi? Một người hai vai? Lưu nháp khi thiếu thành phần?', 'BA'],
   ['Q-HKG-179', 'Sửa phiếu Đang biểu quyết: những trường nào được sửa (thành phần, thời gian, nội dung)? Bỏ người đã gửi thì phiếu của họ tính sao? Rút thời gian xuống dưới thời gian đã chạy thì sao?', 'BA'],
-  ['Q-HKG-180', 'Nút trên dòng phiếu theo vai trò × trạng thái: người điều hành (không phải người tạo) ở `/admin/surveys` chỉ thấy Xem (Observed) — spec QLPLYK_6 cho Chạy / Sao chép; Bản nháp hiện nút gì; ai được Xóa phiếu Đã công bố?', 'BA'],
+  ['Q-HKG-180', 'Nút trên dòng phiếu theo vai trò × trạng thái: người điều hành (không phải người tạo) ở `/admin/votings/surveys` chỉ thấy Xem (Observed) — spec QLPLYK_6 cho Chạy / Sao chép; Bản nháp hiện nút gì; ai được Xóa phiếu Đã công bố?', 'BA'],
   ['Q-HKG-181', 'Biểu quyết theo đơn vị / nhóm: chọn đơn vị thì trưởng hay đại diện đơn vị biểu quyết; trên iMeeting ai là trưởng đơn vị; có Nhóm không; tài khoản test nào dùng được?', 'BA / Dev'],
   ['Q-HKG-182', 'Phiếu trong phiên × trạng thái phiên: chạy phiếu khi phiên mới Công bố / nội dung chưa bắt đầu có được không (Observed: được)? Hủy / xóa / kết thúc phiên khi phiếu đang chạy thì phiếu ra sao? Phiếu còn gắn phiên hay về «Độc lập»?', 'BA'],
   ['Q-HKG-183', 'Ngăn kéo «Chọn từ danh sách phiếu» liệt kê phiếu nào (Bản nháp, Hoạt động, phiếu của người khác, phiếu đã gắn phiên khác)? Chọn nhiều phiếu một lần được không?', 'BA'],

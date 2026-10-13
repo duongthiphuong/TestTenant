@@ -24,7 +24,7 @@ const LUU_PHIEN = '«Lưu» ở form phiên → toast «Cập nhật phiên họ
 const PL_P = (m, hau = 'P1', hp = H) => MO_TAB(m, hp) + ' → ' + TAO_TAB(m, hau) + ' → ' + LUU_PHIEN;
 const DONG_FORM = 'Đóng form phiên (X / «Hủy»), không Lưu thêm';
 const VE_PL = 'Đăng xuất, đăng nhập `admin_A` (đang ở `admin_A` thì bỏ qua) → ' + MO_PL;
-// Phiếu độc lập tạo ở /admin/surveys — tiên quyết P đứng ở /admin/meetings (Jordan W5 #73)
+// Phiếu độc lập tạo ở /admin/votings/surveys — tiên quyết P đứng ở /admin/meetings (Jordan W5 #73)
 const TAO_DL = (m, hau = 'DL') => MO_PL + ' → ' + W.TAO_PL(m, hau);
 // Dựng phiên Công bố bắt đầu từ màn Phiên họp (Jordan W5 #73)
 const DUNG_PH = (m, extra = '', hp = H) => MO_PHIEN + ' → ' + CB(m, extra, hp).join(' → ');

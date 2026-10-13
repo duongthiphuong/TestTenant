@@ -20,7 +20,7 @@ const MAU_CHON = (m, hau = '') => 'mẫu ' + TEN(m, hau);
 const DD_MAU = 'ô «Mẫu phiếu» ở đầu form';
 const TICK = (ten) => 'tick ô đầu dòng ' + ten;
 const XOA_CHON = 'Bấm «Xóa mẫu phiếu đã chọn»';
-const PRE_PL = (goc) => '- Bước dựng phiếu ở `/admin/surveys` dùng form «Tạo mới phiếu biểu quyết» (Observed KS 2026-10-08). Đã chạy ' + goc + ' PASS; case gốc Failed / Blocked → case này Blocked, không Failed (R-55)';
+const PRE_PL = (goc) => '- Bước dựng phiếu ở `/admin/votings/surveys` dùng form «Tạo mới phiếu biểu quyết» (Observed KS 2026-10-08). Đã chạy ' + goc + ' PASS; case gốc Failed / Blocked → case này Blocked, không Failed (R-55)';
 
 const CASES = [
   // ───────── UC-05 Lưu / Hủy thêm mới ─────────

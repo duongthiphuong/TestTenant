@@ -1,5 +1,5 @@
 /**
- * Cây blueprint wave 7 — sheet 21 «Lịch họp» (lịch cá nhân `/admin/scheduler`, lịch đơn vị `/admin/scheduler-organization`,
+ * Cây blueprint wave 7 — sheet 21 «Lịch họp» (lịch cá nhân `/admin/meetings/scheduler`, lịch đơn vị `/admin/meetings/scheduler-organization`,
  * QL lịch đơn vị `/admin/organization-unit-calendar-managers`). Nguồn sự thật cho ID (R-53). Cổng 2 — QA ủy quyền (D-30).
  * Mỗi lá: [mô tả, priority, ghi chú, kỹ thuật riêng?] — ghi chú gồm nguồn, ★happy, [PENDING Q-…],
  * [Observed KS 2026-10-08] (chỉ nhãn có trong báo cáo khảo sát wave 6 §6: tiêu đề, mô tả, CHÚ THÍCH, Today…Agenda, menu), [security].
@@ -19,14 +19,14 @@ const B = (tag, name, items) => ({ tag, name, items });
 module.exports = S('HKG_LH_', 'Lịch họp', [
   U('Lịch họp cá nhân — lối vào và phiên được hiển thị', [
     B('CL', 'Lối vào, giao diện tổng (checklist 1)', [
-      ['thanh_vien mở «Quản lý phiên họp › Lịch họp cá nhân» → `/admin/scheduler`: tiêu đề «Quản lý lịch cá nhân», mô tả, CHÚ THÍCH 4 mục, thanh công cụ Today · Day · Week · Month · Year · Agenda', 'P1', '★happy · [Observed KS 2026-10-08] §6 (chu_tri) · IMPACT §5.1 (menu, route) · UC Lịch họp cá nhân — Thành phần tham dự'],
+      ['thanh_vien mở «Quản lý phiên họp › Lịch họp cá nhân» → `/admin/meetings/scheduler`: tiêu đề «Quản lý lịch cá nhân», mô tả, CHÚ THÍCH 4 mục, thanh công cụ Today · Day · Week · Month · Year · Agenda', 'P1', '★happy · [Observed KS 2026-10-08] §6 (chu_tri) · IMPACT §5.1 (menu, route) · UC Lịch họp cá nhân — Thành phần tham dự'],
       ['Các vai trò chu_tri, thu_ky, ho_tro, quan_ly, nguoi_duyet_tl, nguoi_uy_quyen, admin_A đều có menu «Lịch họp cá nhân» và mở được cùng bố cục', 'P2', 'IMPACT §5.1 · 3 UC lịch cá nhân (thành phần, người duyệt / chuẩn bị TL, người nhận ủy quyền)', 'DT'],
       ['Chính tả tiêu đề / mô tả / chú thích; zoom 80% / 200% không vỡ bố cục, chú thích không đè lịch', 'P3', 'checklist 1 · D-29'],
       ['Nhãn thanh công cụ là tiếng Anh (Today / Day / Week / Month / Year / Agenda, nút Previous / Next) trên giao diện tiếng Việt', 'P2', 'FAIL tiềm năng IMPACT §3 · [Observed KS 2026-10-08] [Observed KS 2026-10-09] nhãn tiếng Anh: Previous/Next/Today/Day/Week/Month/Year/Agenda · chữ tiếng Việt chuẩn [PENDING Q-HKG-242]'],
       ['Tab / Shift+Tab qua thanh công cụ lịch: thứ tự focus, Enter trên «Today» / «Week» chuyển đúng', 'P3', 'checklist 1 · Q-HKG-70'],
     ]),
     B('AUTHZ', 'Chưa đăng nhập (R-14)', [
-      ['Ẩn danh mở `/admin/scheduler` → về đăng nhập; không có response API nào trả danh sách sự kiện / phiên', 'P1', 'R-14 · checklist 19 · quay lại đâu sau đăng nhập: sheet Đăng nhập (HKG_DN_) — không lặp'],
+      ['Ẩn danh mở `/admin/meetings/scheduler` → về đăng nhập; không có response API nào trả danh sách sự kiện / phiên', 'P1', 'R-14 · checklist 19 · quay lại đâu sau đăng nhập: sheet Đăng nhập (HKG_DN_) — không lặp'],
     ]),
     B('DT', 'Phiên nào hiện trên lịch cá nhân (R-59)', [
       ['Phiên Công bố mời thanh_vien hiện; phiên Công bố cùng ngày KHÔNG mời thanh_vien (đối chứng: hiện ở lịch chu_tri) không hiện trên lịch thanh_vien', 'P0', 'R-59 · UC Lịch họp cá nhân · mô tả màn «cuộc họp … được mời tham dự hoặc nhận ủy quyền» [Observed KS 2026-10-08]'],
@@ -103,8 +103,8 @@ module.exports = S('HKG_LH_', 'Lịch họp', [
   ]),
 
   U('Lịch họp đơn vị', [
-    B('CL', 'Xem lịch đơn vị `/admin/scheduler-organization`', [
-      ['quan_ly mở «Lịch họp đơn vị» → URL `/admin/scheduler-organization`, chép tiêu đề / chú thích / thanh công cụ; phiên mời đơn vị «Phòng Công nghệ thông tin» có sự kiện ngày mai 09:00–11:00', 'P1', '★happy · UC Lịch họp đơn vị — Người quản lý lịch của đơn vị · IMPACT §5.1 · D-26 · nhãn chưa quan sát · có phiên: HKG_UQ_52'],
+    B('CL', 'Xem lịch đơn vị `/admin/meetings/scheduler-organization`', [
+      ['quan_ly mở «Lịch họp đơn vị» → URL `/admin/meetings/scheduler-organization`, chép tiêu đề / chú thích / thanh công cụ; phiên mời đơn vị «Phòng Công nghệ thông tin» có sự kiện ngày mai 09:00–11:00', 'P1', '★happy · UC Lịch họp đơn vị — Người quản lý lịch của đơn vị · IMPACT §5.1 · D-26 · nhãn chưa quan sát · có phiên: HKG_UQ_52'],
       ['Lịch đơn vị ở Day / Month / Agenda: sự kiện phiên đơn vị đúng ngày giờ; Today / Previous / Next chạy như lịch cá nhân', 'P2', 'UC Lịch họp đơn vị · gộp chế độ xem (D-30)'],
       ['Phiên chỉ mời cá nhân thanh_vien (không mời đơn vị): ghi nhận có hiện trên lịch đơn vị không', 'P2', '[PENDING Q-HKG-244] · sheet «Quản lý lịch đơn vị» dòng 9 «Xem danh sách lịch họp của đơn vị»', 'DT'],
       ['Phiên mời một đơn vị khác (không phải Phòng CNTT): ghi nhận có hiện trên lịch đơn vị của quan_ly không; phiên mời Phòng CNTT cùng ngày (đối chứng) hiện', 'P1', 'R-59 · UC Lịch họp đơn vị · cha / con: HKG_UQ_85 · [PENDING Q-HKG-244]', 'DT'],

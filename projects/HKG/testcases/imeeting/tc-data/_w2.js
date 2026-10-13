@@ -33,9 +33,9 @@ const TIEU = (id, hau = '') => '`QA-AUTOTEST ' + id + ' <RUN_ID>' + hau + '`';
 const TD_PHIEN = (id) => C.TD_MOI + ' · Tiêu đề ' + TIEU(id) + ' · Loại «Phiên họp Thường kỳ UBND» · Địa điểm «Phòng họp Hội đồng Nhân dân (Phòng 202)» · Chủ trì `chu_tri` (QA-AUTOTEST Chủ trì)';
 
 // Bước tạo phiên Bản nháp chuẩn (tắt Gửi Email — TSP_110 là case gốc của việc chặn Lưu)
-const BB = 'Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = «Phòng họp Hội đồng Nhân dân (Phòng 202)», Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», tắt công tắc «Gửi Email»';
+const BB = 'Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = «Phòng họp Hội đồng Nhân dân (Phòng 202)», Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88), Giấy mời: bấm «Tải lên giấy mời» → chọn 1 file .docx mẫu → «Xác nhận» (quan sát 2026-10-12: Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89; case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email»';
 const TAOP = (id, extra = '', hau = '') => 'Bấm «Thêm mới» → Tiêu đề = ' + TIEU(id, hau) + ', ' + BB + extra + ' → Lưu (phiên ở Bản nháp)';
-const TAOP_TP = (id, extra = '', hau = '') => TAOP(id, ', Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ»' + extra, hau);
+const TAOP_TP = (id, extra = '', hau = '') => TAOP(id, ', Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ»' + extra, hau);
 const GUIDUYET = (id, hau = '') => 'Tìm ' + TIEU(id, hau) + ' → Sửa → «Gửi Duyệt» (phiên sang Chờ duyệt)';
 const CONGBO = (id, hau = '') => 'Đăng xuất, đăng nhập `quan_ly` → mở Phiên họp → tìm ' + TIEU(id, hau) + ' → Sửa → «Công bố» (phiên sang Công bố) → đăng xuất, đăng nhập lại `admin_A`';
 const DUNG_CB = (id, extra = '', hau = '') => [TAOP_TP(id, extra, hau), GUIDUYET(id, hau), CONGBO(id, hau)];
@@ -50,7 +50,7 @@ const PRE_CB = '- Đã chạy HKG_VDP_08 và PASS (quan_ly Công bố được).
 // Jordan W2 #6: nhiều phiên cùng phòng/khung giờ — phụ thuộc kết luận trùng phòng
 const PRE_PHONG = '- Đã chạy HKG_TSP_51. Nếu hệ chặn/cảnh báo trùng phòng cùng giờ → mỗi phiên thứ n trong case dùng ngày mai + n ngày (giữ giờ)';
 
-const SC = C.sauCase('xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo (Bản nháp/Chờ duyệt/Từ chối/Đã hủy: Xóa; Công bố: Sửa → «Hủy phiên họp» → Xóa; Đang diễn ra/Hoàn thành: theo SC_CHAY; UI không xóa được thì dọn bằng API như SC_CHAY)');
+const SC = C.sauCase('xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo (Bản nháp/Chờ duyệt/Từ chối/Đã hủy: Xóa; Công bố: Sửa → «Hủy phiên họp» → nhập lý do → xác nhận → Xóa (quan sát 2026-10-12: Xóa/API `deletes` trực tiếp phiên Công bố bị chặn 403, phải Hủy phiên họp bằng UI trước); Đang diễn ra/Hoàn thành: theo SC_CHAY; UI không xóa được thì dọn bằng API như SC_CHAY)');
 // Jordan W2 #5: đường dọn phiên Đang diễn ra / Hoàn thành (chưa chứng minh — Q-HKG-106)
 const SC_CHAY = 'Sau case (phiên đã chạy): Đang diễn ra → panel Quản trị «Kết thúc phiên họp»; rồi bằng phiên đăng nhập admin gọi POST `/api/meeting-config/deletes` [id]; 4xx → PUT `/api/meeting-config/<id>/cancel-request-publish` → `deletes` lại; GET `/odata/Meetings?$filter=startswith(Title,\'QA-AUTOTEST <MÃ> <RUN_ID>\')` → 0 dòng. Còn → CLEANUP_FAILED, ghi id, báo QA (Q-HKG-106)';
 // Jordan W2 #17: PENDING chỉ khóa phần đang hỏi, các vế còn lại vẫn chấm

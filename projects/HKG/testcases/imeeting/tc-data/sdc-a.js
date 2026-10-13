@@ -93,7 +93,7 @@ const CASES = [
       ['Bấm X đóng popup chọn sơ đồ → «Hủy» popup Sắp xếp', 'Về tab Sơ đồ, không lỗi'],
       DON], 'Positive'),
 
-  t('HKG_SDC_09', 'chu_tri (không quản lý phòng họp) trong phòng: popup chọn sơ đồ không có «Quản lý phòng họp»', PC.concat(['- ' + GHI('Q-HKG-167', 'chu_tri có quyền Phòng họp hay không — mở được `/admin/meeting-rooms` thì vế «không có nút» ghi nhận, không chấm'), '- ' + GHI('Q-HKG-222', 'tài khoản nào thấy «Quản lý phòng họp» trong popup chọn sơ đồ')]), TDX('SDC_09', KHONG_ANH + ' · phiên Công bố'),
+  t('HKG_SDC_09', 'chu_tri (không quản lý phòng họp) trong phòng: popup chọn sơ đồ không có «Quản lý phòng họp»', PC.concat(['- ' + GHI('Q-HKG-167', 'chu_tri có quyền Phòng họp hay không — mở được `/admin/meetings/rooms` thì vế «không có nút» ghi nhận, không chấm'), '- ' + GHI('Q-HKG-222', 'tài khoản nào thấy «Quản lý phòng họp» trong popup chọn sơ đồ')]), TDX('SDC_09', KHONG_ANH + ' · phiên Công bố'),
     [...DUNG('SDC_09', { anh: false, cb: true }),
       [VAO('chu_tri', 'SDC_09'), KV_VAO_CT],
       [MO_SD_PHONG, KV_SD_PHONG],
@@ -508,7 +508,7 @@ const CASES = [
       KET_UI], 'Positive'),
 
   t('HKG_SDC_60', 'Phiên có khách mời → lọc «Khách mời» → chỉ khách', P0, TDX('SDC_60', KHONG_ANH + ' · khách mời `QA-AUTOTEST SDC_60 <RUN_ID> Khách`'),
-    [['Menu «Quản lý phiên họp» → «Khách mời» (`/admin/meeting-guests`) → «Thêm mới» → Họ và tên = `QA-AUTOTEST SDC_60 <RUN_ID> Khách` → Lưu', 'Khách hiện trên lưới (HKG_KM_46)'],
+    [['Menu «Quản lý phiên họp» → «Khách mời» (`/admin/meetings/guests`) → «Thêm mới» → Họ và tên = `QA-AUTOTEST SDC_60 <RUN_ID> Khách` → Lưu', 'Khách hiện trên lưới (HKG_KM_46)'],
       ...DUNG('SDC_60', { anh: false, extra: ', Khách mời = «QA-AUTOTEST SDC_60 <RUN_ID> Khách»' }),
       [MO_SD('SDC_60'), C.KV_MO(5).replace(' (Observed KS 2026-10-08)', '')],
       [LOC('Khách mời'), 'Chỉ còn «QA-AUTOTEST SDC_60 <RUN_ID> Khách» (SĐCN-TD_105/106)'],

@@ -38,7 +38,7 @@ const PRE_CHUONG = '- Chuông (có, [Observed KS 2026-10-09]) và danh sách th�
 const PRE_BAM = '- Bấm thông báo dùng thao tác của HKG_TCH_19. HKG_TCH_19 Blocked (không có thông báo / bấm không phản hồi) → case này Blocked, không Failed (R-55)';
 
 // Màn chờ (lối vào đã có ở HKG_MC_01)
-const OK_MC = (m, hau = H) => 'Màn chờ mở, URL dạng `/admin/scheduler?meetingId=<id>`, tiêu đề = ' + PH(m, hau) + ', badge «Công bố» (lối vào như HKG_MC_01)';
+const OK_MC = (m, hau = H) => 'Màn chờ mở, URL dạng `/admin/meetings/scheduler?meetingId=<id>`, tiêu đề = ' + PH(m, hau) + ', badge «Công bố» (lối vào như HKG_MC_01)';
 const LAY_ID = (m, hau = H) => 'Ở cửa sổ chính (`admin_A`): ' + MO_PHIEN + ' → tìm ' + PH(m, hau) + ' → mở Sửa → chép `id` / `meetingId` trên URL (nếu URL không có id: F12 › Network chép `id` trong phản hồi `meeting-config`) = ID_PHIEN';
 
 // Khối PENDING gọn (W7 Jordan #19)

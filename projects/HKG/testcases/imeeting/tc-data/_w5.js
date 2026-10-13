@@ -63,8 +63,8 @@ const XOA_MAU_OK = 'Toast xóa thành công (Observed «Xóa thành công»), d�
 // Dọn mẫu: màn không có cờ «đã xóa» (KS 2026-10-08) — tìm lại theo chuỗi dọn (R-49)
 const DON_MP = 'Sau case: ở «Mẫu phiếu» (tài khoản `admin_A`; đang ở tài khoản khác thì đăng xuất, đăng nhập `admin_A`) xóa mọi mẫu «QA-AUTOTEST <MÃ> <RUN_ID>…» bằng icon «Xóa» → popconfirm «Xóa» → ' + TIM_MP('`QA-AUTOTEST <MÃ> <RUN_ID>`') + ' → lưới «Trống» (D-01, D-02). Còn dòng → xóa lại; vẫn còn → CLEANUP_FAILED + cảnh báo môi trường';
 
-// ───── Màn Phiếu `/admin/surveys` (Observed KS 2026-10-08) ─────
-const MO_PL = 'Menu trái «Quản lý phiếu» → «Phiếu lấy ý kiến» (URL `/admin/surveys`, tiêu đề «Danh sách phiếu lấy ý kiến»)';
+// ───── Màn Phiếu `/admin/votings/surveys` (Observed KS 2026-10-08) ─────
+const MO_PL = 'Menu trái «Quản lý phiếu» → «Phiếu lấy ý kiến» (URL `/admin/votings/surveys`, tiêu đề «Danh sách phiếu lấy ý kiến»)';
 const P_PL = [DN_ADMIN, '- ' + MO_PL];
 const TIM_PL = (kw) => 'Ô «Tìm theo tiêu đề phiếu» xóa hết, gõ ' + kw + ' → Enter';
 const CHON = (o, ten) => 'ô «' + o + '» gõ «' + ten + '» → chọn đúng dòng «' + ten + '»';
@@ -100,8 +100,8 @@ const DON_PL_MP = DON_PL + '. Sau đó ' + DON_MP.replace('Sau case: ', '');
 // Tệp đã «Thêm tài liệu» có thể đã lên Thư viện cá nhân (R-74) — nối sau câu dọn phiếu
 const DON_TEP = 'Sau đó `admin_A` mở «Thư viện tài liệu» → Thư viện cá nhân › Thư mục gốc → tìm `QA-AUTOTEST <MÃ> <RUN_ID>` → 0 tệp; còn → xóa, đọc lại; không xóa được → CLEANUP_FAILED';
 
-// ───── «Phiếu của tôi» `/admin/my-surveys` và biểu quyết (Observed KS 2026-10-08) ─────
-const PCT = (alias) => 'Đăng xuất, đăng nhập `' + alias + '` → menu «Quản lý phiếu» → «Phiếu của tôi» (`/admin/my-surveys`)';
+// ───── «Phiếu của tôi» `/admin/votings/my` và biểu quyết (Observed KS 2026-10-08) ─────
+const PCT = (alias) => 'Đăng xuất, đăng nhập `' + alias + '` → menu «Quản lý phiếu» → «Phiếu của tôi» (`/admin/votings/my`)';
 const MO_BQ = (ten) => TIM_PL(ten) + ' → «Tham gia biểu quyết» → modal «Tham gia biểu quyết» (URL có `command=Take`)';
 // chon: mô tả lựa chọn, vd «Vấn đề 1 chọn «Đồng ý»»
 const GUI_BQ = (ten, chon) => MO_BQ(ten) + ' → ' + chon + ' → «Gửi phiếu» (không có hộp xác nhận — Observed) → nút dòng đổi «Xem / sửa phiếu đã gửi»';

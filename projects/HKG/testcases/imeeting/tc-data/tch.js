@@ -41,7 +41,7 @@ const CASES = [
       ['Đối chiếu các khối ngoài thẻ với bố cục đã quan sát: ' + BO_CUC_OBS + '. Ghi nhận khối nào thiếu / thừa; ' + KHOI, 'Có đủ các khối đã quan sát (thiếu khối nào → ghi nhận, chuyển QA, xem khảo sát 2026-10-09). ' + NGHI_DANG_DIEN_RA + '. ' + GHI('Q-HKG-237', 'ý nghĩa nghiệp vụ và định nghĩa của ô thống kê «Lịch cá nhân» (Hôm nay / Tuần này / Đang diễn ra); khối nào ngoài các khối đã quan sát')],
       DON('TCH_01')], 'Happy path'),
 
-  t('HKG_TCH_02', 'chu_tri bấm thẻ phiên ở Trang chủ → màn chờ `/admin/scheduler?meetingId=…` đúng phiên; Back về lại Trang chủ', P.concat([QUY_UOC]), TD('TCH_02'),
+  t('HKG_TCH_02', 'chu_tri bấm thẻ phiên ở Trang chủ → màn chờ `/admin/meetings/scheduler?meetingId=…` đúng phiên; Back về lại Trang chủ', P.concat([QUY_UOC]), TD('TCH_02'),
     [[DUNG('TCH_02'), OK_CB('TCH_02')],
       [VAO_TC('chu_tri'), 'Trang chủ mở, có ' + THE('TCH_02')],
       ['Bấm vào ' + THE('TCH_02') + ' (vùng tiêu đề, nếu thẻ có nút riêng như «Xem chi tiết» thì bấm vùng tiêu đề trước)', OK_MC('TCH_02') + '. Bấm tiêu đề không phản hồi mà có nút riêng → ghi nhận, bấm nút đó'],
@@ -123,7 +123,7 @@ const CASES = [
 
   t('HKG_TCH_14', 'admin_A bấm lần lượt từng mục menu → đúng route `/admin/…` và tiêu đề màn; mục đang chọn được làm nổi bật; ghi nhận mở / đóng nhóm menu con', [DN_ADMIN, NET], KHONG_TAO,
     [[MO_TC, 'URL `/admin`, mục «Trang chủ» được làm nổi bật'],
-      ['Bấm lần lượt: Phiên họp · Loại phiên họp · Phòng họp · Khách mời · Lịch họp cá nhân · Lịch họp đơn vị · Mẫu phiếu · Phiếu lấy ý kiến · Phiếu của tôi · Thư viện tài liệu · QL lịch đơn vị; sau mỗi cú bấm chép URL và tiêu đề màn', 'URL theo IMPACT §1: `/admin/meetings`, `/admin/meeting-types`, `/admin/meeting-rooms`, `/admin/meeting-guests`, `/admin/scheduler`, `/admin/scheduler-organization`, `/admin/votings`, `/admin/surveys` (tiêu đề «Danh sách phiếu lấy ý kiến»), `/admin/document-library`, `/admin/organization-unit-calendar-managers`; `/admin/my-surveys` («Phiếu của tôi», Observed KS 2026-10-08, wave 5 §1.1; `admin_A` chưa quan sát — chép URL). Mục khác URL dự kiến → ' + SPEC_MM + '; màn trắng hoặc 5xx → Failed'],
+      ['Bấm lần lượt: Phiên họp · Loại phiên họp · Phòng họp · Khách mời · Lịch họp cá nhân · Lịch họp đơn vị · Mẫu phiếu · Phiếu lấy ý kiến · Phiếu của tôi · Thư viện tài liệu · QL lịch đơn vị; sau mỗi cú bấm chép URL và tiêu đề màn', 'URL theo IMPACT §1: `/admin/meetings`, `/admin/meetings/types`, `/admin/meetings/rooms`, `/admin/meetings/guests`, `/admin/meetings/scheduler`, `/admin/meetings/scheduler-organization`, `/admin/votings`, `/admin/votings/surveys` (tiêu đề «Danh sách phiếu lấy ý kiến»), `/admin/document-library`, `/admin/organization-unit-calendar-managers`; `/admin/votings/my` («Phiếu của tôi», Observed KS 2026-10-08, wave 5 §1.1; `admin_A` chưa quan sát — chép URL). Mục khác URL dự kiến → ' + SPEC_MM + '; màn trắng hoặc 5xx → Failed'],
       ['Sau mỗi cú bấm đọc mục menu đang được làm nổi bật', 'Mục vừa bấm được làm nổi bật (đổi nền hoặc chữ), các mục khác không; nhóm chứa mục đó đang mở'],
       ['Bấm tiêu đề nhóm «Quản lý phiên họp» rồi «Quản lý phiếu» khi đang mở', 'Ghi nhận nhóm đóng lại hay giữ nguyên, mục đang chọn còn nổi bật hay không (không có đặc tả — chỉ chấm sàn: ' + 'không 5xx, không trắng trang)']], 'Positive'),
 
@@ -161,7 +161,7 @@ const CASES = [
       [LAY_ID('TCH_19'), 'Có ID_PHIEN'],
       [CS2('chu_tri'), 'Cửa sổ 2 ở Trang chủ chu_tri'],
       [MO_CHUONG('chu_tri'), 'Có ' + C.TB('TCH_19') + ' trong danh sách. Không có → Blocked (R-55)'],
-      ['Bấm vào ' + C.TB('TCH_19'), 'Mở màn chờ: URL `/admin/scheduler?meetingId=<ID_PHIEN>` khớp ID_PHIEN, tiêu đề = ' + PH('TCH_19') + ' (vế «đúng phiên» chấm). Đích khác màn chờ → ' + GHI('Q-HKG-20', 'đích deep link của thông báo mời') + ', vế «đúng phiên» chấm theo `meetingId` nếu có'],
+      ['Bấm vào ' + C.TB('TCH_19'), 'Mở màn chờ: URL `/admin/meetings/scheduler?meetingId=<ID_PHIEN>` khớp ID_PHIEN, tiêu đề = ' + PH('TCH_19') + ' (vế «đúng phiên» chấm). Đích khác màn chờ → ' + GHI('Q-HKG-20', 'đích deep link của thông báo mời') + ', vế «đúng phiên» chấm theo `meetingId` nếu có'],
       DON('TCH_19')], 'Happy path'),
 
   t('HKG_TCH_20', 'Sau khi bấm thông báo: thông báo đổi sang kiểu đã đọc, số chuông giảm 1; F5 vẫn giữ trạng thái đã đọc', P.concat([PRE_CS2, QUY_UOC, PRE_CHUONG, PRE_BAM, PRE_N0]), TD('TCH_20'),

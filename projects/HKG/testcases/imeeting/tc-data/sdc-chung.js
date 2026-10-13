@@ -5,7 +5,7 @@ const W = require('./_w6');
 const { DN_ADMIN, GO, FX, FX_PRE, MO_PHIEN, TIEU, BB, TP, GUIDUYET, CONGBO, THE, SUA_PHIEN, DON_PHIEN, NHAN_KHAC, PRE_PHIEN, NGAY_NAY, BATDAU } = W;
 
 const PHG = (m, hau = 'Phòng') => '`QA-AUTOTEST ' + m + ' <RUN_ID> ' + hau + '`';
-const MO_PH = 'Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meeting-rooms`)';
+const MO_PH = 'Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`)';
 const ANH = 'valid/valid_png_500KB.png';
 const ANH2 = 'valid/valid_jpg_500KB.jpg';
 
@@ -51,7 +51,7 @@ const KV_LUU_SD = 'Toast «Lưu sơ đồ phòng họp thành công!», popup đ
 const KEO = (ai) => 'Trên ảnh sơ đồ: đưa chuột vào avatar «' + ai + '», giữ chuột trái, kéo tới góc trên-trái của ảnh rồi thả';
 
 const DON_PHG = 'Sau đó (vẫn `admin_A`) ' + MO_PH + ' → ô «Tìm theo tên, mã phòng» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → từng dòng: icon «Xóa» → xác nhận → tìm lại → 0 dòng (D-01, D-02). Báo phòng đang được sử dụng (HKG_PH_118) → còn phiên chưa xóa, quay lại xóa phiên rồi xóa phòng lại; vẫn còn → CLEANUP_FAILED + cảnh báo môi trường. Không xóa / sửa phòng không mang tiền tố của case';
-const DON_KM = 'Sau đó mở «Quản lý phiên họp › Khách mời» (`/admin/meeting-guests`) → ô «Tìm theo tên, số điện thoại, email» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → Xóa từng dòng → xác nhận → tìm lại → 0 dòng (D-01, D-02); còn → CLEANUP_FAILED';
+const DON_KM = 'Sau đó mở «Quản lý phiên họp › Khách mời» (`/admin/meetings/guests`) → ô «Tìm theo tên, số điện thoại, email» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → Xóa từng dòng → xác nhận → tìm lại → 0 dòng (D-01, D-02); còn → CLEANUP_FAILED';
 const DON_GOC = DON_PHIEN + '. ' + DON_PHG;
 const DON = DON_GOC + '. <MÃ> ở câu dọn = TC-ID bỏ «HKG_» (vd HKG_SDC_66 → SDC_66)';
 const DON_K = DON + '. ' + DON_KM;

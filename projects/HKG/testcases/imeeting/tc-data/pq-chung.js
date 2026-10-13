@@ -1,6 +1,6 @@
 // Helper riêng sheet «Phân quyền tổng» (PQ). Không phải file case — pq.js chỉ gom pq-a, pq-b.
 // Nhãn menu / route theo khảo sát wave 4–6 (Observed KS 2026-10-08): menu chu_tri (wave 6 §6), `/auth/unauthorized` + «Không đủ quyền truy cập» (wave 5 §1.1, §1.6).
-// Kiểu chặn route quản trị (Loại phiên, Phòng, Khách mời, QL lịch đơn vị, Mẫu phiếu): Observed KS 2026-10-09 (khảo sát wave 7 §6) = chuyển `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập» cho 7 alias ngoài admin_A; IMPACT §5.1 ghi «trang trắng» → lệch, chờ QA xác nhận (xem khảo sát 2026-10-09). Route chưa quét (Lịch họp đơn vị `/admin/scheduler-organization`, route không có trong menu) giữ nhánh trang trắng / chưa quan sát (R-75).
+// Kiểu chặn route quản trị (Loại phiên, Phòng, Khách mời, QL lịch đơn vị, Mẫu phiếu): Observed KS 2026-10-09 (khảo sát wave 7 §6) = chuyển `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập» cho 7 alias ngoài admin_A; IMPACT §5.1 ghi «trang trắng» → lệch, chờ QA xác nhận (xem khảo sát 2026-10-09). Route chưa quét (Lịch họp đơn vị `/admin/meetings/scheduler-organization`, route không có trong menu) giữ nhánh trang trắng / chưa quan sát (R-75).
 // Ma trận quyền: `Thao tác cho từng thành phần tham gia.xlsx` — MT-chờ / MT-QT / MT-TG (dòng n = số dòng trong sheet; cột đọc từ chính file xlsx).
 const W = require('./_w7');
 const D = require('./dn-chung');
@@ -23,9 +23,9 @@ const PH = (m, hau = H) => TIEU(m, hau);
 
 // ───── Route (đường dẫn thật đã gặp trong khảo sát / kịch bản wave 1–6) ─────
 const R = {
-  PHIEN: '/admin/meetings', LICH: '/admin/scheduler', LDV: '/admin/scheduler-organization',
-  LPH: '/admin/meeting-types', PH: '/admin/meeting-rooms', KM: '/admin/meeting-guests', QL: '/admin/organization-unit-calendar-managers',
-  MP: '/admin/votings', PL: '/admin/surveys', MY: '/admin/my-surveys', TV: '/admin/document-library', ADMIN: '/admin',
+  PHIEN: '/admin/meetings', LICH: '/admin/meetings/scheduler', LDV: '/admin/meetings/scheduler-organization',
+  LPH: '/admin/meetings/types', PH: '/admin/meetings/rooms', KM: '/admin/meetings/guests', QL: '/admin/organization-unit-calendar-managers',
+  MP: '/admin/votings', PL: '/admin/votings/surveys', MY: '/admin/votings/my', TV: '/admin/document-library', ADMIN: '/admin',
 };
 const TEN_R = {
   PHIEN: 'Phiên họp', LICH: 'Lịch họp cá nhân', LDV: 'Lịch họp đơn vị', LPH: 'Loại phiên họp', PH: 'Phòng họp', KM: 'Khách mời',

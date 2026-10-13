@@ -13,7 +13,7 @@ module.exports = [
   S('HKG_MC_', 'Màn chờ', [
     U('Mở màn chờ & quyền xem', [
       B('CL', 'Happy path & giao diện chung (mục 1, 17)', [
-        ['thanh_vien mở màn chờ từ thẻ phiên ở Trang chủ: URL /admin/scheduler?meetingId=…, tiêu đề, ngày-giờ, badge «Công bố», menu trái 6 mục, nút Xác nhận tham gia · Ủy quyền thay mặt · Báo vắng', 'P0', '★happy · MTT_3 · [Observed 2026-10-07]'],
+        ['thanh_vien mở màn chờ từ thẻ phiên ở Trang chủ: URL /admin/meetings/scheduler?meetingId=…, tiêu đề, ngày-giờ, badge «Công bố», menu trái 6 mục, nút Xác nhận tham gia · Ủy quyền thay mặt · Báo vắng', 'P0', '★happy · MTT_3 · [Observed 2026-10-07]'],
         ['Mở màn chờ từ Lịch họp cá nhân (bấm sự kiện) → đúng phiên', 'P1', '★happy · Note demo 20.11.2024'],
         ['Mở màn chờ bằng URL trực tiếp ?meetingId= → đúng phiên', 'P2', 'mục 17'],
         ['Tổng thể giao diện màn chờ (bố cục, font, chính tả)', 'P3', 'MTT_7'],

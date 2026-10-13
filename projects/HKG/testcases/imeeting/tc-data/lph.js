@@ -1,7 +1,7 @@
 // Sheet «Loại phiên họp» — HKG_LPH_01…153 · blueprint wave 1 §2 (QA duyệt «ok» 2026-10-06)
 const { DN_ADMIN, DN, TD_MOI, TD_HIENCO, TEN, LANE_SEC, PENDING, SAN, sauCase, c } = require('./_chung');
 
-const MO = '- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meeting-types`)';
+const MO = '- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meetings/types`)';
 const P = [DN_ADMIN, MO];
 const SC = sauCase('xóa các loại phiên họp «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo');
 const TAO = (id, extra = '') => 'Bấm «Thêm mới» → Tên loại phiên họp = `QA-AUTOTEST ' + id + ' <RUN_ID>`' + extra + ' → Lưu';
@@ -44,7 +44,7 @@ module.exports = [
   // ───────── UC-01 Danh sách ─────────
   c(G.u1a, 'HKG_LPH_01', 'Mở màn danh sách loại phiên họp — đúng URL, tiêu đề, cột, nút, ô tìm, bộ lọc, phân trang', 'P1', [DN_ADMIN], TD_HIENCO,
     ['Ở sidebar bấm «Quản lý phiên họp» → «Loại phiên họp»', 'Ghi URL trên thanh địa chỉ', 'Đọc tiêu đề trang', 'Đọc tiêu đề các cột lưới', 'Đọc các nút trên thanh công cụ và placeholder ô tìm kiếm', 'Đọc nhãn phân trang ở cuối lưới'],
-    { 2: 'URL = `/admin/meeting-types`', 3: 'Tiêu đề «Danh sách loại phiên họp»', 4: 'Cột theo thứ tự: ô chọn · Tên loại phiên họp · Mô tả · Trạng thái · Hành động; mỗi dòng có nút Sửa, Xóa', 5: 'Có «Làm mới», «Thêm mới», «Xóa đã chọn», «Xóa bộ lọc»; ô tìm placeholder «Tìm theo tên, mô tả»; droplist placeholder «Trạng thái»', 6: 'Nhãn dạng «1-N / M», M = tổng số loại phiên họp; ô cỡ trang «10 / trang»' },
+    { 2: 'URL = `/admin/meetings/types`', 3: 'Tiêu đề «Danh sách loại phiên họp»', 4: 'Cột theo thứ tự: ô chọn · Tên loại phiên họp · Mô tả · Trạng thái · Hành động; mỗi dòng có nút Sửa, Xóa', 5: 'Có «Làm mới», «Thêm mới», «Xóa đã chọn», «Xóa bộ lọc»; ô tìm placeholder «Tìm theo tên, mô tả»; droplist placeholder «Trạng thái»', 6: 'Nhãn dạng «1-N / M», M = tổng số loại phiên họp; ô cỡ trang «10 / trang»' },
     'CL', 'Happy path', 'LPH_6 · Observed 2026-10-06'),
   c(G.u1a, 'HKG_LPH_02', 'Tổng thể giao diện màn danh sách loại phiên họp — bố cục, font, chính tả, màu', 'P3', P, TD_HIENCO,
     ['Quan sát toàn màn danh sách ở cửa sổ 1440×900', 'Đọc mọi nhãn, tiêu đề cột, chữ trên nút'],
@@ -629,16 +629,16 @@ module.exports = [
     'CROSS-B', 'Cross-module', 'LPH_104'),
 
   // ───────── UC-07 Phân quyền & an toàn ─────────
-  c(G.u7, 'HKG_LPH_142', 'Chưa đăng nhập mở thẳng `/admin/meeting-types` → chuyển về đăng nhập, không lộ dữ liệu', 'P0', ['- Trình duyệt ẩn danh, chưa đăng nhập'], '—',
-    ['Mở https://hopkhonggiay.ddns.net/admin/meeting-types', 'Ghi URL sau khi tải xong'],
+  c(G.u7, 'HKG_LPH_142', 'Chưa đăng nhập mở thẳng `/admin/meetings/types` → chuyển về đăng nhập, không lộ dữ liệu', 'P0', ['- Trình duyệt ẩn danh, chưa đăng nhập'], '—',
+    ['Mở https://hopkhonggiay.ddns.net/admin/meetings/types', 'Ghi URL sau khi tải xong'],
     { 2: 'Về trang đăng nhập (`/auth/login` hoặc `/Account/Login…`); không thấy lưới loại phiên họp' },
     'AUTHZ', 'Permission', 'checklist 19 · authz-depth §1'),
   c(G.u7, 'HKG_LPH_143', '`thanh_vien` mở thẳng URL Loại phiên họp → không xem, không thêm được', 'P1', [DN('thanh_vien')], '—',
-    ['Kiểm sidebar có mục «Loại phiên họp» không', 'Mở thẳng `/admin/meeting-types`'],
+    ['Kiểm sidebar có mục «Loại phiên họp» không', 'Mở thẳng `/admin/meetings/types`'],
     { 1: 'Không có mục (Observed 2026-10-06: không có)', 2: 'Không thấy lưới/nút Thêm mới. Observed: trang trắng. ' + PENDING('Q-HKG-67', 'thông báo từ chối mong đợi') },
     'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
   c(G.u7, 'HKG_LPH_144', '`quan_ly` (Quản lý lịch của đơn vị) thấy nút Thêm mới loại phiên họp — ghi nhận quyền', 'P1', [DN('quan_ly')], '—',
-    ['Mở thẳng `/admin/meeting-types`', 'Ghi các nút thấy được'],
+    ['Mở thẳng `/admin/meetings/types`', 'Ghi các nút thấy được'],
     PENDING('Q-HKG-67', 'quan_ly có quyền thêm/sửa/xóa loại phiên họp không (Observed thấy «Thêm mới»)') + '; không bấm Lưu',
     'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
   c(G.u7, 'HKG_LPH_145', 'Phát lại API tạo loại phiên họp bằng phiên của `thanh_vien` → bị từ chối, không tạo', 'P0', [DN_ADMIN, LANE_SEC, '- Có phiên `thanh_vien` ở trình duyệt thứ hai'], TD_MOI + ' · Tên ' + TEN('LPH_145'),

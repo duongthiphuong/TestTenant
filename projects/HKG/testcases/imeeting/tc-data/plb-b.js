@@ -166,7 +166,7 @@ const CASES = [
 
   t('HKG_PLB_61', 'Phiếu Đang biểu quyết không có nút Công bố trong modal kết quả', P, TD('PLB_61'),
     [[PL_DANG('PLB_61').join(' → '), CHAY_OK],
-      [KQ_PL(TEN('PLB_61')), 'Không có «Công bố» (QLPLYK_250; Observed ở `/admin/surveys`: Xem chi tiết · Kết thúc · Đóng)'],
+      [KQ_PL(TEN('PLB_61')), 'Không có «Công bố» (QLPLYK_250; Observed ở `/admin/votings/surveys`: Xem chi tiết · Kết thúc · Đóng)'],
       [DONG_KQ + ' → ' + PCT('chu_tri') + ' → ' + KQ_PL(TEN('PLB_61')), 'Không có «Công bố»'],
       DONG_KQ, DON_PL], 'Negative'),
 

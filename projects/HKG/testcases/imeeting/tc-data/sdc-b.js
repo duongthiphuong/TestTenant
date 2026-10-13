@@ -459,7 +459,7 @@ const CASES = [
       HUY, DON], 'Security'),
 
   t('HKG_SDC_118', '[security] Khách mời tên có `<img onerror>` → hiện dạng text ở hai danh sách và nhãn avatar', PA.concat([LANE_SEC]), TDX('SDC_118', ANH_1 + ' · khách mời Họ và tên = `QA-AUTOTEST SDC_118 <RUN_ID> ' + XSS + '`'),
-    [['Menu «Quản lý phiên họp» → «Khách mời» (`/admin/meeting-guests`) → «Thêm mới» → Họ và tên = `QA-AUTOTEST SDC_118 <RUN_ID> ' + XSS + '` → Lưu', 'Lưu được hoặc bị chặn; bị chặn → ghi thông báo, dừng case Passed phần chặn'],
+    [['Menu «Quản lý phiên họp» → «Khách mời» (`/admin/meetings/guests`) → «Thêm mới» → Họ và tên = `QA-AUTOTEST SDC_118 <RUN_ID> ' + XSS + '` → Lưu', 'Lưu được hoặc bị chặn; bị chặn → ghi thông báo, dừng case Passed phần chặn'],
       ...DUNG('SDC_118', { extra: ', Khách mời = khách `QA-AUTOTEST SDC_118 <RUN_ID>…`' }),
       [MO_SD('SDC_118'), 'Popup mở; tên khách hiện nguyên văn có `<img`, tiêu đề tab không đổi thành «XSS»'],
       [CHON_SD, KV_SD],

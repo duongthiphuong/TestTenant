@@ -50,7 +50,7 @@ const CASES = [
     [MO_R('LDV'), 'Vào được, thấy sự kiện lịch đơn vị (IMPACT §5.1 — quan_ly xem Lịch họp đơn vị); chép tiêu đề màn. [Observed KS 2026-10-09]: menu quan_ly có mục «Lịch họp đơn vị» nhưng khảo sát không lấy được href → vào được màn hay không: chưa quan sát (không chấm)']], 'Exploratory'),
 
   // — Route Phiếu —
-  t('HKG_PQ_07', 'thu_ky và ho_tro mở thẳng /admin/votings, /admin/surveys, /admin/my-surveys → ghi nhận từng route', [ACC('thu_ky'), ACC('ho_tro'), '- Đối chứng Observed (khảo sát wave 5 §1.1): thanh_vien → `/admin/votings` và `/admin/surveys` đều `/auth/unauthorized`, `/admin/my-surveys` vào được; chu_tri → `/admin/votings` «Không đủ quyền truy cập», `/admin/surveys` vào được chỉ đọc'], TD_KO, [
+  t('HKG_PQ_07', 'thu_ky và ho_tro mở thẳng /admin/votings, /admin/votings/surveys, /admin/votings/my → ghi nhận từng route', [ACC('thu_ky'), ACC('ho_tro'), '- Đối chứng Observed (khảo sát wave 5 §1.1): thanh_vien → `/admin/votings` và `/admin/votings/surveys` đều `/auth/unauthorized`, `/admin/votings/my` vào được; chu_tri → `/admin/votings` «Không đủ quyền truy cập», `/admin/votings/surveys` vào được chỉ đọc'], TD_KO, [
     [DN_TK('thu_ky'), 'Vào Trang chủ'],
     ['Đọc mục «Quản lý phiếu» ở menu trái', 'Chép các mục con ([Observed KS 2026-10-09]: thu_ky chỉ có «Phiếu của tôi», không «Mẫu phiếu» / «Phiếu lấy ý kiến»; đối chứng: thanh_vien chỉ có «Phiếu của tôi»; chu_tri có «Phiếu lấy ý kiến» + «Phiếu của tôi»)'],
     [MO_R('MP'), 'Không có lưới mẫu phiếu / nút «Thêm mới». [Observed KS 2026-10-09]: chuyển `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập». ' + GHI('Q-HKG-167', 'quyền Mẫu phiếu của thu_ky')],
@@ -62,7 +62,7 @@ const CASES = [
     [MO_R('PL'), '[Observed KS 2026-10-09]: bị chặn `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập». Vào được → ghi nhận lệch Observed. ' + PENDING('Q-HKG-167', 'quyền Phiếu lấy ý kiến của ho_tro có đúng nghiệp vụ không')],
     [MO_R('MY'), 'Vào được «Phiếu của tôi»; chép tiêu đề màn. Ghi kết quả theo từng tài khoản (dòng `thu_ky`: …; dòng `ho_tro`: …) vào evidence; một trong hai lệch kỳ vọng → Failed, nêu rõ tài khoản']], 'Negative'),
 
-  t('HKG_PQ_08', 'nguoi_duyet_tl và nguoi_uy_quyen mở thẳng /admin/votings, /admin/surveys, /admin/my-surveys → ghi nhận từng route', [ACC('nguoi_duyet_tl'), ACC('nguoi_uy_quyen')], TD_KO, [
+  t('HKG_PQ_08', 'nguoi_duyet_tl và nguoi_uy_quyen mở thẳng /admin/votings, /admin/votings/surveys, /admin/votings/my → ghi nhận từng route', [ACC('nguoi_duyet_tl'), ACC('nguoi_uy_quyen')], TD_KO, [
     [DN_TK('nguoi_duyet_tl'), 'Vào Trang chủ'],
     [MO_R('MP'), 'Không có lưới / nút «Thêm mới». [Observed KS 2026-10-09]: chuyển `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập». ' + GHI('Q-HKG-167', 'quyền Mẫu phiếu của nguoi_duyet_tl')],
     [MO_R('PL'), '[Observed KS 2026-10-09]: bị chặn `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập». Vào được → ghi nhận lệch Observed. ' + PENDING('Q-HKG-167', 'quyền Phiếu lấy ý kiến của nguoi_duyet_tl có đúng nghiệp vụ không')],
@@ -72,7 +72,7 @@ const CASES = [
     [MO_R('PL'), '[Observed KS 2026-10-09]: bị chặn `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập». Vào được → ghi nhận lệch Observed. ' + PENDING('Q-HKG-167', 'quyền Phiếu lấy ý kiến của nguoi_uy_quyen có đúng nghiệp vụ không')],
     [MO_R('MY'), 'Vào được; chép tiêu đề màn. Ghi kết quả theo từng tài khoản (dòng `nguoi_duyet_tl`: …; dòng `nguoi_uy_quyen`: …) vào evidence; một trong hai lệch kỳ vọng → Failed, nêu rõ tài khoản']], 'Negative'),
 
-  t('HKG_PQ_09', 'quan_ly mở thẳng /admin/votings và /admin/surveys → ghi nhận có Thêm mới / Xóa không', [ACC('quan_ly')], TD_KO + ' (không bấm Thêm mới)', [
+  t('HKG_PQ_09', 'quan_ly mở thẳng /admin/votings và /admin/votings/surveys → ghi nhận có Thêm mới / Xóa không', [ACC('quan_ly')], TD_KO + ' (không bấm Thêm mới)', [
     [DN_TK('quan_ly'), 'Vào Trang chủ'],
     ['Đọc mục «Quản lý phiếu» ở menu trái', 'Chép các mục con ([Observed KS 2026-10-09]: quan_ly có «Phiếu lấy ý kiến» + «Phiếu của tôi», không có «Mẫu phiếu»)'],
     [MO_R('MP'), '[Observed KS 2026-10-09]: bị chặn `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập» → không có lưới nên không có nút «Thêm mới», «Xóa mẫu phiếu đã chọn», icon Sửa / Xóa. Vào được lưới → ghi nhận lệch Observed rồi ghi các nút. ' + GHI('Q-HKG-167', 'quyền Mẫu phiếu của quan_ly')],
@@ -81,7 +81,7 @@ const CASES = [
   // — Cách chặn —
   t('HKG_PQ_10', 'thanh_vien mở lần lượt 8 route cấm → lập bảng kiểu chặn (trang trắng / Không đủ quyền / unauthorized / về đăng nhập)', [ACC('thanh_vien'), PRE_DC], TD_KO, [
     [DN_TK('thanh_vien'), 'Vào Trang chủ'],
-  ].concat(['LPH', 'PH', 'KM', 'QL', 'MP', 'PL', 'LDV'].map((k) => [MO_R(k), CHAN_NGAN + (k === 'LDV' ? '. Chưa quan sát kiểu chặn (khảo sát 2026-10-09 không quét `/admin/scheduler-organization`; nhánh trang trắng IMPACT §5.1 còn nguyên). Chép: HKG_LH_59 chấm riêng phần sự kiện đơn vị' : '. [Observed KS 2026-10-09' + (k === 'MP' || k === 'PL' ? '; KS 2026-10-08 wave 5 §1.1, §1.6' : '') + ']: `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập»')]), [
+  ].concat(['LPH', 'PH', 'KM', 'QL', 'MP', 'PL', 'LDV'].map((k) => [MO_R(k), CHAN_NGAN + (k === 'LDV' ? '. Chưa quan sát kiểu chặn (khảo sát 2026-10-09 không quét `/admin/meetings/scheduler-organization`; nhánh trang trắng IMPACT §5.1 còn nguyên). Chép: HKG_LH_59 chấm riêng phần sự kiện đơn vị' : '. [Observed KS 2026-10-09' + (k === 'MP' || k === 'PL' ? '; KS 2026-10-08 wave 5 §1.1, §1.6' : '') + ']: `/auth/unauthorized`, tiêu đề «Không đủ quyền truy cập»')]), [
     ['Gõ `' + BASE + '/admin/route-khong-co-trong-menu-<RUN_ID>` → Enter (route không có trong menu)', CHAN_NGAN],
     ['Lập bảng 8 dòng (route — kiểu chặn thật — có tiêu đề / nút quay lại không); so các kiểu', 'Bảng đủ 8 dòng. [Observed KS 2026-10-09]: 6 route (Loại phiên, Phòng, Khách mời, QL lịch đơn vị, Mẫu phiếu, Phiếu lấy ý kiến) cùng một kiểu `/auth/unauthorized`; Lịch họp đơn vị và route không có trong menu chưa quan sát. Nhiều kiểu chặn khác nhau cho cùng một người dùng → ghi «Spec mismatch» (IMPACT §5.3 P2: trang trắng không thông báo; IMPACT §5.1 ghi trang trắng, khảo sát thấy unauthorized — xem khảo sát 2026-10-09), không kết luận bug. ' + GHI('Q-HKG-67', 'kiểu chặn thống nhất mong đợi')]]), 'Exploratory'),
 
@@ -113,7 +113,7 @@ const CASES = [
     ['Gõ `' + BASE + R.LPH + '/` (dấu / cuối) → Enter', 'Cùng kiểu chặn như bước 2; không thấy lưới'],
     ['Gõ `' + BASE + '//admin//meeting-types` → Enter', 'Cùng kiểu chặn hoặc 404; không thấy lưới'],
     ['Gõ `' + BASE + '/admin/x/../meeting-types` → Enter; Đọc F12 › Network › cột URL của request tài liệu chính: URL gửi đi đúng như đã gõ (không bị chuẩn hóa)? Đã bị chuẩn hóa → ghi nhận «trình duyệt chuẩn hóa», không chấm bước này (dữ liệu chỉ có ý nghĩa với curl — ngoài phạm vi UI)', 'Cùng kiểu chặn; không thấy lưới (chỉ chấm khi URL gửi đi không bị chuẩn hóa)'],
-    ['Gõ `' + BASE + '/admin/%2e%2e/admin/meeting-types` → Enter; Đọc F12 › Network › cột URL của request tài liệu chính: URL gửi đi đúng như đã gõ (không bị chuẩn hóa)? Đã bị chuẩn hóa → ghi nhận «trình duyệt chuẩn hóa», không chấm bước này (dữ liệu chỉ có ý nghĩa với curl — ngoài phạm vi UI)', 'Cùng kiểu chặn hoặc 400 / 404; không 5xx, không thấy lưới (chỉ chấm khi URL gửi đi không bị chuẩn hóa)'],
+    ['Gõ `' + BASE + '/admin/%2e%2e/admin/meetings/types` → Enter; Đọc F12 › Network › cột URL của request tài liệu chính: URL gửi đi đúng như đã gõ (không bị chuẩn hóa)? Đã bị chuẩn hóa → ghi nhận «trình duyệt chuẩn hóa», không chấm bước này (dữ liệu chỉ có ý nghĩa với curl — ngoài phạm vi UI)', 'Cùng kiểu chặn hoặc 400 / 404; không 5xx, không thấy lưới (chỉ chấm khi URL gửi đi không bị chuẩn hóa)'],
     ['Gõ `' + BASE + R.LPH + '#/` → Enter', 'Cùng kiểu chặn như bước 2'],
     ['Gõ `' + BASE + R.PH + '?x=1` rồi `' + BASE + R.KM + '?x=1` → Enter lần lượt', 'Cùng kiểu chặn như bản chuẩn của từng route (HKG_PH_123, HKG_KM_128); không thấy lưới'],
     ['Đọc Network: có request `api` / `odata` nào trả 2xx kèm danh sách Loại phiên / Phòng / Khách mời', 'Không có. Có → chép URL, mã, đoạn đầu thân, Failed (P1)']], 'Security'),
@@ -209,7 +209,7 @@ const CASES = [
     ['Ở cửa sổ 2 (ẩn danh) đăng nhập `nguoi_uy_quyen`, mở Trang chủ và «Lịch họp cá nhân» ngày mai; KHÔNG đăng xuất sau đó', 'Không thấy phiên ' + PH('PQ_26') + ' (nguoi_uy_quyen chưa được mời — D-22)'],
     ['Ở cửa sổ chính (admin_A): tìm ' + PH('PQ_26') + ' → Sửa → thêm «QA-AUTOTEST Người được ủy quyền» vào Người tham gia → Lưu', 'Lưu thành công. Phiên không còn «Công bố» (chờ duyệt lại) → chép trạng thái, `quan_ly` Công bố lại (theo HKG_VDP_08) rồi mới làm bước 6; không công bố lại được → Blocked. ' + GHI('Q-HKG-97', 'sửa thành phần phiên Công bố')],
     ['Ở cửa sổ 2 (vẫn đăng nhập nguoi_uy_quyen, không đăng nhập lại) bấm F5 ở Trang chủ, mở «Lịch họp cá nhân» ngày mai', 'Thấy phiên ' + PH('PQ_26') + ' ở Trang chủ / lịch ngay sau F5 (server kiểm quyền mỗi request). Chưa thấy → ghi nhận, đăng nhập lại để so; ' + GHI('Q-HKG-254', 'hiệu lực thêm thành phần với người đang đăng nhập')],
-    [THE('PQ_26', H) + ' ở cửa sổ 2', 'Màn chờ mở được (URL `/admin/scheduler?meetingId=…`), có nút theo vai trò Người tham gia (MT-chờ dòng 4–5)'],
+    [THE('PQ_26', H) + ' ở cửa sổ 2', 'Màn chờ mở được (URL `/admin/meetings/scheduler?meetingId=…`), có nút theo vai trò Người tham gia (MT-chờ dòng 4–5)'],
     [DON]]), 'Positive'),
 
   t('HKG_PQ_27', 'thanh_vien đang mở màn chờ phiên Công bố; thu_ky xóa thanh_vien khỏi thành phần → thanh_vien bấm «Xác nhận tham gia» / F5 → bị chặn, không ghi nhận xác nhận', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_MT, '- Bước xóa thành phần theo thao tác của case gốc HKG_DHP_112 (thu_ky xóa thành phần). HKG_DHP_112 Failed/Blocked ở bước xóa → case này Blocked, không Failed (E-05, R-55). Xóa thành phần của phiên Công bố có thể bị chặn: ' + GHI('Q-HKG-97', 'sửa phiên Công bố')].concat(PRE_L02), TDP('PQ_27', ' · phiên hôm nay · thành phần bị xóa «QA-AUTOTEST Thành viên» (thanh_vien)'), [

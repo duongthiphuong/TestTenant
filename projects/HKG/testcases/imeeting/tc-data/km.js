@@ -3,7 +3,7 @@
 const { DN_ADMIN, DN, TD_MOI, TD_HIENCO, TEN, LANE_SEC, PENDING, SAN, sauCase, c } = require('./_chung');
 
 const FX = '`shared/upload-fixtures/data/';
-const MO = '- Mở menu «Quản lý phiên họp › Khách mời» (`/admin/meeting-guests`)';
+const MO = '- Mở menu «Quản lý phiên họp › Khách mời» (`/admin/meetings/guests`)';
 const P = [DN_ADMIN, MO];
 const SC = sauCase('xóa các khách mời «QA-AUTOTEST <MÃ>…» vừa tạo');
 const MOFORM = 'Bấm «Thêm mới»';
@@ -56,7 +56,7 @@ module.exports = [
   // ───────── UC-01 ─────────
   c(G.u1a, 'HKG_KM_01', 'Mở màn danh sách khách mời — đúng URL, tiêu đề, 8 cột, nút, ô tìm, phân trang', 'P1', [DN_ADMIN], TD_HIENCO,
     ['Ở sidebar bấm «Quản lý phiên họp» → «Khách mời»', 'Ghi URL', 'Đọc tiêu đề, cột', 'Đọc nút và placeholder ô tìm', 'Đọc nhãn phân trang'],
-    { 2: 'URL = `/admin/meeting-guests`', 3: 'Tiêu đề «Danh sách khách mời»; cột: ô chọn · Họ và tên · Số điện thoại · Email · Đơn vị · Chức vụ · Trạng thái · Hành động (Sửa, Xóa)', 4: '«Làm mới», «Thêm mới», «Xóa đã chọn», «Tìm kiếm nâng cao»; ô tìm «Tìm theo tên, số điện thoại, email» (Note demo: tìm theo SĐT, email)', 5: 'Dạng «1-N / M», «10 / trang»' },
+    { 2: 'URL = `/admin/meetings/guests`', 3: 'Tiêu đề «Danh sách khách mời»; cột: ô chọn · Họ và tên · Số điện thoại · Email · Đơn vị · Chức vụ · Trạng thái · Hành động (Sửa, Xóa)', 4: '«Làm mới», «Thêm mới», «Xóa đã chọn», «Tìm kiếm nâng cao»; ô tìm «Tìm theo tên, số điện thoại, email» (Note demo: tìm theo SĐT, email)', 5: 'Dạng «1-N / M», «10 / trang»' },
     'CL', 'Happy path', 'Note demo · Observed'),
   c(G.u1a, 'HKG_KM_02', 'Tổng thể giao diện màn danh sách khách mời', 'P3', P, TD_HIENCO,
     ['Quan sát toàn màn', 'Đọc nhãn cột, nút'], { 1: 'Control thẳng hàng', 2: 'Không lỗi chính tả' }, 'CL', 'Positive', 'checklist 1'),
@@ -319,10 +319,10 @@ module.exports = [
     [TAO('KM_125', ', Không hoạt động'), 'Loại phiên họp → «Thêm mới» → mở ô Khách mời, gõ `KM_125`'], PENDING('Q-HKG-64', 'khách Không hoạt động có được chọn') + '; đóng form bằng Hủy; ' + SC, 'CROSS-A', 'Cross-module', 'Q-HKG-64'),
   c(G.u6a, 'HKG_KM_126', 'Khách vừa thêm xuất hiện ngay trong ô Khách mời của Loại phiên họp', 'P1', P, TD_MOI + ' · khách ' + TEN('KM_126'),
     [TAO('KM_126'), 'Loại phiên họp → «Thêm mới» → mở ô Khách mời, gõ `KM_126`'], { 2: 'Có khách KM_126, chọn được; đóng form bằng Hủy; ' + SC }, 'CROSS-A', 'Cross-module', 'LPH_68 · Observed'),
-  c(G.u6b, 'HKG_KM_127', 'Chưa đăng nhập mở thẳng `/admin/meeting-guests` → chuyển về đăng nhập', 'P0', ['- Trình duyệt ẩn danh'], '—',
-    ['Mở https://hopkhonggiay.ddns.net/admin/meeting-guests'], { 1: 'Về trang đăng nhập; không thấy dữ liệu khách mời (SĐT/email)' }, 'AUTHZ', 'Permission', 'checklist 19'),
+  c(G.u6b, 'HKG_KM_127', 'Chưa đăng nhập mở thẳng `/admin/meetings/guests` → chuyển về đăng nhập', 'P0', ['- Trình duyệt ẩn danh'], '—',
+    ['Mở https://hopkhonggiay.ddns.net/admin/meetings/guests'], { 1: 'Về trang đăng nhập; không thấy dữ liệu khách mời (SĐT/email)' }, 'AUTHZ', 'Permission', 'checklist 19'),
   c(G.u6b, 'HKG_KM_128', '`thanh_vien` và `quan_ly` mở thẳng URL Khách mời → không xem dữ liệu khách', 'P1', [DN('thanh_vien'), '- Có thêm phiên `quan_ly`'], '—',
-    ['`thanh_vien` mở `/admin/meeting-guests`', '`quan_ly` mở cùng URL'], { 1: 'Không thấy lưới khách mời. Observed trang trắng. ' + PENDING('Q-HKG-67', 'thông báo từ chối'), 2: 'Như bước 1 (Observed quan_ly cũng trang trắng)' }, 'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
+    ['`thanh_vien` mở `/admin/meetings/guests`', '`quan_ly` mở cùng URL'], { 1: 'Không thấy lưới khách mời. Observed trang trắng. ' + PENDING('Q-HKG-67', 'thông báo từ chối'), 2: 'Như bước 1 (Observed quan_ly cũng trang trắng)' }, 'AUTHZ', 'Permission', 'Observed · Q-HKG-67'),
   c(G.u6b, 'HKG_KM_129', 'Phát lại API danh sách và tạo khách bằng phiên `thanh_vien` → bị từ chối', 'P0', [DN_ADMIN, LANE_SEC], TD_MOI + ' · khách ' + TEN('KM_129'),
     ['Phiên admin: mở danh sách khách, Copy as cURL yêu cầu tải danh sách; tạo khách `QA-AUTOTEST KM_129 <RUN_ID> ADMIN`, Copy as cURL yêu cầu tạo', 'Thay token bằng của `thanh_vien`, gửi yêu cầu tải danh sách', 'Gửi yêu cầu tạo với tên `… TV`', 'Phiên admin tìm `QA-AUTOTEST KM_129 <RUN_ID>`'],
     { 2: 'HTTP 401/403, không trả dữ liệu SĐT/email', 3: 'HTTP 401/403', 4: 'Chỉ có `… ADMIN`; ' + SC }, 'AUTHZ', 'Permission', 'authz-depth §1, §3'),

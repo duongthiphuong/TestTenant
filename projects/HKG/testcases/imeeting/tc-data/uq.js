@@ -234,7 +234,7 @@ module.exports = [
     [DONG + ', đọc khối «Thông tin người tham dự»', 'Có dòng «Người được ủy quyền» = «' + NUQ + '» (MTT_9 #6, MTT_68 «hiển thị ra ngoài thông tin màn hình chờ»)'],
     ['Đăng xuất, đăng nhập `nguoi_uy_quyen` → mở chuông thông báo', 'Có thông báo ủy quyền nhắc ' + TIEU('UQ_24') + ' (MTT_59). ' + PENDING('Q-HKG-109', 'kênh thông báo (chuông / email) — không thấy ở chuông thì ghi lại, chưa chấm')],
     ['Mở «Lịch họp cá nhân», chuyển tới ngày mai; mở Trang chủ', 'Lịch họp cá nhân có sự kiện ' + TIEU('UQ_24') + ' 09:00–11:00 (MTT_59 «hiển thị lịch của phiên họp trên lịch cá nhân»); không có → Failed; giờ lệch → Failed, cùng nguyên nhân HKG_TSP_77, không log bug riêng. ' + PENDING('Q-HKG-109', 'phiên có hiện ở Trang chủ không')],
-    ['Bấm sự kiện ' + TIEU('UQ_24') + ' trên Lịch họp cá nhân', 'Màn chờ mở đúng phiên ' + TIEU('UQ_24') + ' (URL `/admin/scheduler?meetingId=…`), không chuyển `/auth/unauthorized` (MTT_59); không mở được → Failed; ' + SC3_UQ],
+    ['Bấm sự kiện ' + TIEU('UQ_24') + ' trên Lịch họp cá nhân', 'Màn chờ mở đúng phiên ' + TIEU('UQ_24') + ' (URL `/admin/meetings/scheduler?meetingId=…`), không chuyển `/auth/unauthorized` (MTT_59); không mở được → Failed; ' + SC3_UQ],
   ], 'Happy path'),
   t('HKG_UQ_25', 'Trạng thái của người ủy quyền sau khi Lưu, đang chờ người nhận — ghi nhận nhãn', P_UQ, TD('UQ_25'), CB('UQ_25'), [
     UQ('thanh_vien', 'UQ_25', NUQ),
@@ -566,7 +566,7 @@ module.exports = [
     ['«Ủy quyền thay mặt» → ' + MODS + ' → ' + CHON(NUQ) + ' → Lưu', 'Network có request lưu ủy quyền, mã 2xx (ghi method, URL)'],
     'Chuột phải request lưu ủy quyền → Copy → Copy as cURL (bash), lưu vào evidence (R-18)',
     ['«Ủy quyền thay mặt» → ' + BO(NUQ) + ' → Lưu (hoàn nguyên) → ' + DOCTT, 'Không còn dòng «Người được ủy quyền»'],
-    'Chốt an toàn R-33: đọc meetingId trong cURL, mở `/admin/scheduler?meetingId=<id>` → tiêu đề phải bắt đầu `QA-AUTOTEST UQ_72 <RUN_ID>`; không phải → dừng case',
+    'Chốt an toàn R-33: đọc meetingId trong cURL, mở `/admin/meetings/scheduler?meetingId=<id>` → tiêu đề phải bắt đầu `QA-AUTOTEST UQ_72 <RUN_ID>`; không phải → dừng case',
     'Mở cửa sổ ẩn danh, đăng nhập `nguoi_duyet_tl` → DevTools Network → F5 → copy giá trị header Authorization / cookie đăng nhập từ một request bất kỳ',
     ['Trong cURL ở bước 6 thay Authorization / cookie bằng của `nguoi_duyet_tl`, giữ nguyên meetingId và participant của thanh_vien → gửi bằng terminal', 'Mã 4xx (kỳ vọng 403), ghi mã thực tế; KHÔNG được 2xx (R-60). Phản hồi lỗi token/antiforgery → chưa đo được, Blocked (R-18). 2xx → Failed, làm bước 11 để đọc lại và hoàn nguyên'],
     [MC('thanh_vien', 'UQ_72') + ', F5, đọc khối «Thông tin người tham dự»; còn «Người được ủy quyền» thì «Ủy quyền thay mặt» → X đỏ → Lưu', 'Không có dòng «Người được ủy quyền» (server không nhận request trái quyền); phải hoàn nguyên → ghi rõ trong evidence; ' + SC3_UQ],

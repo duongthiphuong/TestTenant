@@ -35,7 +35,7 @@ const HT = 'Bấm «Hoàn thành»';
 const CASES = [
   // ───────── UC-01 Quyền truy cập & menu ─────────
   t('HKG_PLQ_01', 'admin_A mở «Phiếu lấy ý kiến»: đúng URL, tiêu đề, có Thêm mới · Xóa; thấy phiếu do người khác tạo', P.concat(['- Vế «thấy phiếu người khác» cần tài khoản khác admin_A có quyền tạo phiếu, tạo trước `QA-AUTOTEST PLQ_01 <RUN_ID> Khác` (R-38). Chưa có tài khoản (Q-HKG-167) → vế này Blocked, các vế còn lại vẫn chấm']), TD('PLQ_01') + ' · phiếu ' + TEN('PLQ_01', 'Khác') + ' do tài khoản khác tạo (khi Q-HKG-167 có tài khoản)',
-    [['Menu trái «Quản lý phiếu» → «Phiếu lấy ý kiến»', 'URL `/admin/surveys`, tiêu đề «Danh sách phiếu lấy ý kiến»; nút «Làm mới», «Thêm mới», «Xóa», «Tìm kiếm nâng cao» (Observed)'],
+    [['Menu trái «Quản lý phiếu» → «Phiếu lấy ý kiến»', 'URL `/admin/votings/surveys`, tiêu đề «Danh sách phiếu lấy ý kiến»; nút «Làm mới», «Thêm mới», «Xóa», «Tìm kiếm nâng cao» (Observed)'],
       [TAO_PL('PLQ_01'), HT_OK],
       [TIM_PL(TEN('PLQ_01')), 'Có dòng, Người tạo = admin_A'],
       [TIM_PL(TEN('PLQ_01', 'Khác')), 'Có dòng «Khác», Người tạo ≠ admin_A (QLPLYK_2) — chép alias người tạo, không chép email. Chưa có phiếu «Khác» (Q-HKG-167) → vế này Blocked'],
@@ -44,16 +44,16 @@ const CASES = [
   t('HKG_PLQ_02', 'chu_tri xem «Phiếu lấy ý kiến» chỉ đọc: không Thêm mới / Xóa, nút dòng chỉ «Xem»; ghi nhận phạm vi phiếu', P, TD('PLQ_02', ' (chu_tri điều hành) và ' + TEN('PLQ_02', 'Khác') + ' (người điều hành khác)'),
     [[TAO_PL('PLQ_02'), HT_OK],
       [TAO_PL('PLQ_02', 'Khác', { dh: TK }), HT_OK],
-      [DANG_KHAC('chu_tri'), 'Menu «Quản lý phiếu» có «Phiếu lấy ý kiến», «Phiếu của tôi» (Observed); vào được `/admin/surveys`'],
+      [DANG_KHAC('chu_tri'), 'Menu «Quản lý phiếu» có «Phiếu lấy ý kiến», «Phiếu của tôi» (Observed); vào được `/admin/votings/surveys`'],
       ['Đọc thanh nút', 'Không có «Thêm mới», không có «Xóa» (QLPLYK_46; Observed)'],
       [NUT(TEN('PLQ_02')), 'Chép các nút trên dòng; phần nút của người điều hành chấm ở HKG_PLQ_17 (Q-HKG-180), không chấm ở case này'],
       [TIM_PL('`PLQ_02 <RUN_ID>`'), GHI('Q-HKG-167', 'chu_tri thấy cả phiếu «Khác» không (phạm vi: của mình điều hành hay tất cả)')],
       DON_PL], 'Negative'),
 
-  t('HKG_PLQ_03', 'thanh_vien: menu chỉ có «Phiếu của tôi»; mở thẳng `/admin/surveys` bị chặn, không thấy dòng phiếu', [DN_ADMIN, '- ' + MO_PL, GO, NET], TD('PLQ_03', ' (thanh_vien là người biểu quyết)'),
+  t('HKG_PLQ_03', 'thanh_vien: menu chỉ có «Phiếu của tôi»; mở thẳng `/admin/votings/surveys` bị chặn, không thấy dòng phiếu', [DN_ADMIN, '- ' + MO_PL, GO, NET], TD('PLQ_03', ' (thanh_vien là người biểu quyết)'),
     [[TAO_PL('PLQ_03'), HT_OK],
       [DANG_KHAC('thanh_vien').replace(' → ' + MO_PL, '') + ' → menu trái «Quản lý phiếu»', 'Chỉ có «Phiếu của tôi» (Observed)'],
-      ['Mở F12 › Network (tick «Preserve log») → gõ thẳng URL `https://hopkhonggiay.ddns.net/admin/surveys` → Enter', 'Chuyển `/auth/unauthorized` «Không đủ quyền truy cập» (Observed); không có dòng ' + TEN('PLQ_03')],
+      ['Mở F12 › Network (tick «Preserve log») → gõ thẳng URL `https://hopkhonggiay.ddns.net/admin/votings/surveys` → Enter', 'Chuyển `/auth/unauthorized` «Không đủ quyền truy cập» (Observed); không có dòng ' + TEN('PLQ_03')],
       ['Ở Network đọc các request vừa ghi: tìm request đọc danh sách phiếu', 'Không có request 200 trả danh sách phiếu; có → chép URL + mã, Failed'],
       DON_PL], 'Negative'),
 
@@ -114,7 +114,7 @@ const CASES = [
       [NUT(TEN('PLQ_12')), NUT_CHI('Chạy phiếu · Sao chép · Sửa · Xóa', 'Xem kết quả') + ' (QLPLYK_8)'],
       DON_PL], 'Positive'),
 
-  t('HKG_PLQ_13', 'Phiếu Hoạt động gắn phiên: không có Chạy phiếu ở lưới `/admin/surveys`', P.concat([PRE_PHIEN]), TD('PLQ_13') + ' · phiên ' + W.TEN('PLQ_13', 'Phiên') + ' có phiếu ' + TEN('PLQ_13', 'Phiếu'),
+  t('HKG_PLQ_13', 'Phiếu Hoạt động gắn phiên: không có Chạy phiếu ở lưới `/admin/votings/surveys`', P.concat([PRE_PHIEN]), TD('PLQ_13') + ' · phiên ' + W.TEN('PLQ_13', 'Phiên') + ' có phiếu ' + TEN('PLQ_13', 'Phiếu'),
     [[TAO_PHIEN('PLQ_13'), 'Phiên Công bố được tạo'],
       [PL_PHIEN('PLQ_13'), 'Phiếu tạo ở trạng thái Hoạt động'],
       [MO_PL + ' → ' + NUT(TEN('PLQ_13', 'Phiếu')), 'Chép các nút đang có. Phép đo «không có Chạy phiếu» (QLPLYK_230) kiểm ở HKG_PLP_44 (có đối chứng phiếu độc lập) — không chấm lại ở đây'],

@@ -234,7 +234,7 @@ module.exports = [
     MO_FORM('HKG_GME_96'),
     TAI_LEN(DOCX('HKG_GME_96')),
     [LUU, LUU_OK],
-    [MC('thanh_vien', 'HKG_GME_96', ' Phiên') + ' → bấm «Xem giấy mời» rồi đóng trình xem → chép URL thanh địa chỉ (= URL_MC)', 'thanh_vien thấy mục giấy mời của phiên và bấm «Xem» mở được nội dung (đối chứng); không có nút Sửa / Xóa; URL dạng `/admin/scheduler?meetingId=…`. Màn rỗng, không có mục giấy mời → Blocked (kèm ảnh), không Passed'],
+    [MC('thanh_vien', 'HKG_GME_96', ' Phiên') + ' → bấm «Xem giấy mời» rồi đóng trình xem → chép URL thanh địa chỉ (= URL_MC)', 'thanh_vien thấy mục giấy mời của phiên và bấm «Xem» mở được nội dung (đối chứng); không có nút Sửa / Xóa; URL dạng `/admin/meetings/scheduler?meetingId=…`. Màn rỗng, không có mục giấy mời → Blocked (kèm ảnh), không Passed'],
     ['Đăng xuất, ' + DN('nguoi_duyet_tl').slice(2) + ' → dán URL_MC → Enter', 'Không hiện mục giấy mời và không «Xem / Tải giấy mời» được: báo không có quyền / chuyển trang. Thấy và tải được giấy mời → Failed'],
     DON,
   ], 'Negative'),

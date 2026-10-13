@@ -54,7 +54,7 @@ module.exports = [
   // ───────── UC-04 Bấm sự kiện và giới hạn thao tác trên lịch ─────────
   t('HKG_LH_44', 'Week: bấm sự kiện → popup (hoặc màn chờ) — chép nội dung, có đường tới màn chờ đúng `meetingId` của phiên', P, TD('LH_44'),
     [M('LH_44'),
-      [MC('thanh_vien', 'LH_44'), 'Màn chờ mở; chép `meetingId` trong URL `/admin/scheduler?meetingId=…` (giá trị chuẩn của phiên; mở màn chờ từ lịch: HKG_MC_02)'],
+      [MC('thanh_vien', 'LH_44'), 'Màn chờ mở; chép `meetingId` trong URL `/admin/meetings/scheduler?meetingId=…` (giá trị chuẩn của phiên; mở màn chờ từ lịch: HKG_MC_02)'],
       [LICH('thanh_vien') + ' → ' + MOI_SK('LH_44') + ' (' + POPUP + ')', 'Hiện popup hoặc chuyển thẳng màn chờ; chép nguyên văn nội dung popup (tiêu đề, giờ, nút) vào evidence; popup có tiêu đề ' + PH('LH_44') + ' — [Observed KS 2026-10-09]: popup gồm tiêu đề, trạng thái cá nhân («Tham gia» / «Chưa phản hồi»), THỜI GIAN, ĐỊA ĐIỂM / PHÒNG HỌP, LOẠI CUỘC HỌP, nút «Quản trị», «Chi tiết» (chép lại nếu lệch)'],
       ['Từ popup bấm nút / liên kết dẫn tới phiên (chép nhãn thật) — nếu bấm sự kiện đã chuyển thẳng màn chờ thì bỏ bước này', 'Mở màn chờ có `meetingId` trùng giá trị chép ở bước 2; tiêu đề phiên trên màn chờ đúng; không 5xx. Không có đường nào tới màn chờ → Failed'],
       DON(TD_TV)], 'Positive'),
@@ -82,7 +82,7 @@ module.exports = [
       DON(TD_TV)], 'Exploratory'),
 
   t('HKG_LH_48', 'Double-click ô trống ở Week: ghi nhận có mở hộp tạo sự kiện không; có thì đóng không lưu', PRE_TK, KHONG_TAO + ' (không bấm Lưu nếu hộp tạo mở)',
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → «Week» → tuần chứa ngày mai; double-click vào một ô trống lúc 14:00 ngày mai', GHI('Q-HKG-246', 'double-click ô trống có mở hộp tạo sự kiện / không có gì xảy ra (UC lịch cá nhân chỉ có «Xem»); chép nguyên văn hộp nếu mở')],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → «Week» → tuần chứa ngày mai; double-click vào một ô trống lúc 14:00 ngày mai', GHI('Q-HKG-246', 'double-click ô trống có mở hộp tạo sự kiện / không có gì xảy ra (UC lịch cá nhân chỉ có «Xem»); chép nguyên văn hộp nếu mở')],
       ['Hộp mở thì đóng bằng X / Hủy / Esc, KHÔNG bấm Lưu; nhấn F5; kiểm lưới ngày mai lúc 14:00', 'Không có sự kiện mới nào được tạo ở 14:00 ngày mai; F5 vẫn không có (D-01: không để lại dữ liệu); ' + SAN],
       'Nếu vô tình đã Lưu ở bước 2 (chạy bất kể kết quả): xóa sự kiện / phiên vừa tạo ở 14:00 ngày mai, tìm lại 0 dòng (D-01, D-02). Không Lưu → không có việc dọn'], 'Exploratory'),
 
@@ -107,9 +107,9 @@ module.exports = [
       DON(TD_TV)], 'Security'),
 
   // ───────── UC-05 Lịch họp đơn vị ─────────
-  t('HKG_LH_52', 'quan_ly mở «Lịch họp đơn vị» → URL `/admin/scheduler-organization`; phiên mời đơn vị «Phòng Công nghệ thông tin» có sự kiện ngày mai 09:00–11:00', P_DV, TD('LH_52', ' · mời đơn vị «' + PCNTT + '»'),
+  t('HKG_LH_52', 'quan_ly mở «Lịch họp đơn vị» → URL `/admin/meetings/scheduler-organization`; phiên mời đơn vị «Phòng Công nghệ thông tin» có sự kiện ngày mai 09:00–11:00', P_DV, TD('LH_52', ' · mời đơn vị «' + PCNTT + '»'),
     [MD('LH_52'),
-      [LDV('quan_ly'), 'Menu có «Lịch họp đơn vị» (chép vị trí); URL `/admin/scheduler-organization`; chép tiêu đề, chú thích, nút thanh công cụ (chưa quan sát — ' + NHAN_KHAC + ')'],
+      [LDV('quan_ly'), 'Menu có «Lịch họp đơn vị» (chép vị trí); URL `/admin/meetings/scheduler-organization`; chép tiêu đề, chú thích, nút thanh công cụ (chưa quan sát — ' + NHAN_KHAC + ')'],
       ['Tìm ' + SK('LH_52') + ' trong cột ngày mai', 'Có đúng 1 sự kiện ' + PH('LH_52') + ' từ 09:00 tới 11:00. ' + GIO + '. Phiên đơn vị hiện trên lịch đơn vị đã có ở HKG_UQ_52 — case này chấm bố cục và giờ'],
       DON(['quan_ly'])], 'Happy path'),
 
@@ -145,19 +145,19 @@ module.exports = [
 
   t('HKG_LH_58', 'admin_A: ghi nhận có menu «Lịch họp đơn vị» không; mở URL thấy đơn vị nào', PRE_TK, KHONG_TAO,
     [['Đăng xuất, đăng nhập `admin_A` → đọc toàn bộ menu trái; chép danh sách mục', GHI('Q-HKG-244', 'admin_A (không là QL lịch của đơn vị nào) có menu «Lịch họp đơn vị» hay không (Observed KS 2026-10-08: admin_A có «QL lịch đơn vị»)')],
-      ['Mở thẳng `/admin/scheduler-organization`', GHI('Q-HKG-244', 'admin_A mở URL: trang trống / báo lỗi / lịch của đơn vị nào (chép tên đơn vị, số sự kiện)') + '. Chưa chọn được đơn vị nào hoặc trang trắng → chép nguyên văn'],
+      ['Mở thẳng `/admin/meetings/scheduler-organization`', GHI('Q-HKG-244', 'admin_A mở URL: trang trống / báo lỗi / lịch của đơn vị nào (chép tên đơn vị, số sự kiện)') + '. Chưa chọn được đơn vị nào hoặc trang trắng → chép nguyên văn'],
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Exploratory'),
 
   t('HKG_LH_59', 'thanh_vien (không là QL lịch đơn vị): menu không có «Lịch họp đơn vị»; mở thẳng URL → không thấy sự kiện của đơn vị', P_DV, TD('LH_59', ' · mời đơn vị «' + PCNTT + '» (để có sự kiện đơn vị mà thanh_vien không được thấy)'),
     [MD('LH_59'),
       [LDV('quan_ly'), 'Đối chứng: lịch đơn vị của quan_ly có ' + SK('LH_59')],
       ['Đăng xuất, đăng nhập `thanh_vien` → đọc toàn bộ menu trái; chép danh sách mục', 'KHÔNG có mục «Lịch họp đơn vị» (tác nhân UC: Người quản lý lịch của đơn vị; IMPACT §5.1); đối chiếu tên menu thật chép ở bước quan_ly'],
-      ['Mở thẳng `https://hopkhonggiay.ddns.net/admin/scheduler-organization`', 'KHÔNG thấy ' + SK('LH_59') + ' hay bất kỳ sự kiện nào của đơn vị. Chép nguyên văn cách hệ thống đáp. Route `/scheduler-organization` CHƯA quét ở KS 2026-10-09; các route cấm khác đã quét đều chuyển `/auth/unauthorized` «Không đủ quyền truy cập» ([Observed KS 2026-10-09], không trang trắng) — route này vẫn giữ nhánh: trang trắng không thông báo = FAIL tiềm năng IMPACT §5.3 — chuyển QA phân loại (H-02), vế chấm Passed/Failed ở đây chỉ là «không lộ dữ liệu»'],
+      ['Mở thẳng `https://hopkhonggiay.ddns.net/admin/meetings/scheduler-organization`', 'KHÔNG thấy ' + SK('LH_59') + ' hay bất kỳ sự kiện nào của đơn vị. Chép nguyên văn cách hệ thống đáp. Route `/scheduler-organization` CHƯA quét ở KS 2026-10-09; các route cấm khác đã quét đều chuyển `/auth/unauthorized` «Không đủ quyền truy cập» ([Observed KS 2026-10-09], không trang trắng) — route này vẫn giữ nhánh: trang trắng không thông báo = FAIL tiềm năng IMPACT §5.3 — chuyển QA phân loại (H-02), vế chấm Passed/Failed ở đây chỉ là «không lộ dữ liệu»'],
       DON(['quan_ly', 'thanh_vien'])], 'Security'),
 
   t('HKG_LH_60', 'chu_tri, ho_tro, nguoi_duyet_tl mở thẳng URL lịch đơn vị → không thấy sự kiện của đơn vị', P_DV, TD('LH_60', ' · mời đơn vị «' + PCNTT + '»'),
     [MD('LH_60'),
-      ...['chu_tri', 'ho_tro', 'nguoi_duyet_tl'].map((a) => ['Đăng xuất, đăng nhập `' + a + '` → mở thẳng `/admin/scheduler-organization`', '`' + a + '` KHÔNG thấy ' + SK('LH_60') + ' hay sự kiện đơn vị nào; chép cách hệ thống đáp (ma trận đủ vai trò: HKG_PQ_)']),
+      ...['chu_tri', 'ho_tro', 'nguoi_duyet_tl'].map((a) => ['Đăng xuất, đăng nhập `' + a + '` → mở thẳng `/admin/meetings/scheduler-organization`', '`' + a + '` KHÔNG thấy ' + SK('LH_60') + ' hay sự kiện đơn vị nào; chép cách hệ thống đáp (ma trận đủ vai trò: HKG_PQ_)']),
       DON(['quan_ly'])], 'Negative'),
 
   t('HKG_LH_61', 'thanh_vien phát lại request tải sự kiện lịch đơn vị (mẫu của quan_ly) bằng token của mình → 4xx, không trả phiên đơn vị', SEC.concat([P_DV[P_DV.length - 1], PRE_2CS]), TD('LH_61', ' · mời đơn vị «' + PCNTT + '»'),
@@ -203,7 +203,7 @@ module.exports = [
       [GO_QL(NUQ), 'Hiện hộp xác nhận gỡ — chép nguyên văn câu hỏi và nhãn nút (checklist 14)'],
       ['Bấm nút xác nhận trong hộp', 'Toast gỡ thành công (chép); dòng «' + NUQ + '» biến mất; dòng «' + QLL + '» còn nguyên'],
       ['Nhấn F5 → ' + CHON_DV(), 'Không có dòng «' + NUQ + '»; dòng «' + QLL + '» còn (đọc lại máy chủ, checklist 18)'],
-      ['Đăng xuất, đăng nhập `nguoi_uy_quyen` → đọc menu; mở thẳng `/admin/scheduler-organization`', 'Không còn mục «Lịch họp đơn vị» (đối chiếu tên menu thật chép ở HKG_LH_52, bước quan_ly); mở URL không thấy sự kiện đơn vị'],
+      ['Đăng xuất, đăng nhập `nguoi_uy_quyen` → đọc menu; mở thẳng `/admin/meetings/scheduler-organization`', 'Không còn mục «Lịch họp đơn vị» (đối chiếu tên menu thật chép ở HKG_LH_52, bước quan_ly); mở URL không thấy sự kiện đơn vị'],
       DON_QL], 'Positive'),
 
   t('HKG_LH_67', 'Gỡ → hộp xác nhận → Hủy → dòng còn', P_QL.concat([PRE_LH64, PRE_BUOC_DUNG]), 'Tạo mới trong case, tiền tố QA-AUTOTEST (R-38)' + TD_QL,
@@ -327,11 +327,11 @@ module.exports = [
       [LDV('nguoi_uy_quyen') + ' (cửa sổ 1: GIỮ nguyên, không F5)', 'Menu có «Lịch họp đơn vị»; lịch đơn vị có ' + SK('LH_83') + ' (đối chứng trước khi gỡ quyền)'],
       ['Mở cửa sổ 2 (ẩn danh): ' + MO_QL + ' → ' + CHON_DV() + ' → ' + GO_QL(NUQ) + ' → xác nhận gỡ (không đụng dòng «' + QLL + '», D-26)', 'Dòng «' + NUQ + '» mất; dòng «' + QLL + '» còn nguyên'],
       ['Về cửa sổ 1 (nguoi_uy_quyen, chưa F5): bấm Next; bấm một sự kiện', GHI('Q-HKG-254', 'sau khi quyền bị gỡ giữa chừng, Next / bấm sự kiện vẫn trả dữ liệu hay bị từ chối (chép nguyên văn hành vi)')],
-      ['Cửa sổ 1 nhấn F5; mở thẳng `/admin/scheduler-organization`', 'Không còn mục «Lịch họp đơn vị»; mở URL không thấy sự kiện đơn vị; không 5xx'],
+      ['Cửa sổ 1 nhấn F5; mở thẳng `/admin/meetings/scheduler-organization`', 'Không còn mục «Lịch họp đơn vị»; mở URL không thấy sự kiện đơn vị; không 5xx'],
       DON_QL_PHIEN(['nguoi_uy_quyen'])], 'Exploratory'),
 
   t('HKG_LH_84', 'Today-highlight ở Month và Day: ô hôm nay nổi bật duy nhất, Today về hôm nay từ mọi khoảng', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → bấm «Month» → bấm Today; chép cách nổi bật ô hôm nay', 'Month hiện tháng chứa hôm nay (Observed KS 2026-10-08: nút Today); ô hôm nay nổi bật DUY NHẤT (chép cách nổi bật); ngày khác không nổi bật'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → bấm «Month» → bấm Today; chép cách nổi bật ô hôm nay', 'Month hiện tháng chứa hôm nay (Observed KS 2026-10-08: nút Today); ô hôm nay nổi bật DUY NHẤT (chép cách nổi bật); ngày khác không nổi bật'],
       ['Bấm «Day» → bấm Today; chép tiêu đề', 'Day hiện đúng hôm nay (tiêu đề khoảng = hôm nay)'],
       ['Bấm Next một lần; chép tiêu đề; bấm Today; chép tiêu đề', 'Sau Next là ngày mai; Today quay về hôm nay từ khoảng khác; ngày khác không nổi bật'],
       ['Bấm «Month» → Next một lần → Today; chép tiêu đề', 'Today quay về tháng chứa hôm nay; ô hôm nay nổi bật duy nhất']], 'Positive'),

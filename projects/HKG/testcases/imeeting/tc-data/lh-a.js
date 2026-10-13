@@ -21,7 +21,7 @@ const CHUA_PH = 'Chưa phản hồi';
 module.exports = [
   // ───────── UC-01 Lịch họp cá nhân — lối vào và phiên được hiển thị ─────────
   t('HKG_LH_01', 'thanh_vien mở «Quản lý phiên họp › Lịch họp cá nhân»: tiêu đề «Quản lý lịch cá nhân», mô tả, CHÚ THÍCH 4 mục, thanh công cụ Today · Day · Week · Month · Year · Agenda', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → bấm menu «Quản lý phiên họp» → «Lịch họp cá nhân»', 'URL `/admin/scheduler`; trang mở, không 5xx, không trắng trang (Observed KS 2026-10-08, IMPACT §5.1)'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → bấm menu «Quản lý phiên họp» → «Lịch họp cá nhân»', 'URL `/admin/meetings/scheduler`; trang mở, không 5xx, không trắng trang (Observed KS 2026-10-08, IMPACT §5.1)'],
       ['Đọc tiêu đề trang và dòng mô tả dưới tiêu đề', 'Tiêu đề «Quản lý lịch cá nhân»; có dòng mô tả về cuộc họp được mời tham dự hoặc nhận ủy quyền (Observed KS 2026-10-08); chép nguyên văn mô tả'],
       ['Đọc khối CHÚ THÍCH', 'Đủ 4 mục «Tham gia», «Chưa phản hồi», «Vắng mặt», «Được ủy quyền», mỗi mục có một ô màu (Observed KS 2026-10-08)'],
       ['Đọc thanh công cụ lịch', 'Đủ các nút Today · Day · Week · Month · Year · Agenda (Observed KS 2026-10-08) và nút chuyển trước / sau; chép nhãn từng nút'],
@@ -29,28 +29,28 @@ module.exports = [
 
   t('HKG_LH_02', 'Mọi vai trò (chu_tri, thu_ky, ho_tro, quan_ly, nguoi_duyet_tl, nguoi_uy_quyen, admin_A) có menu «Lịch họp cá nhân» và mở được cùng bố cục', PRE_TK, KHONG_TAO,
     ['chu_tri', 'thu_ky', 'ho_tro', 'quan_ly', 'nguoi_duyet_tl', 'nguoi_uy_quyen', 'admin_A'].map((a) => [
-      'Đăng xuất, đăng nhập `' + a + '` → menu «Quản lý phiên họp › Lịch họp cá nhân» (`/admin/scheduler`) → chụp màn hình',
+      'Đăng xuất, đăng nhập `' + a + '` → menu «Quản lý phiên họp › Lịch họp cá nhân» (`/admin/meetings/scheduler`) → chụp màn hình',
       'Menu có mục «Lịch họp cá nhân»; trang mở với tiêu đề «Quản lý lịch cá nhân», CHÚ THÍCH 4 mục và thanh công cụ như thanh_vien (HKG_LH_01); không trang trắng, không 5xx. Vai trò không có menu → Failed (IMPACT §5.1)',
     ]), 'Positive'),
 
   t('HKG_LH_03', 'Chính tả tiêu đề / mô tả / chú thích; zoom 80% và 200% không vỡ bố cục, chú thích không đè lịch', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → Week; đọc từng chữ tiêu đề, mô tả, 4 mục CHÚ THÍCH, nhãn nút', 'Mọi chữ tiếng Việt có dấu, đúng chính tả; sai chính tả → Failed phần này (D-29); chép chữ tiếng Anh còn sót (xem HKG_LH_04)'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → Week; đọc từng chữ tiêu đề, mô tả, 4 mục CHÚ THÍCH, nhãn nút', 'Mọi chữ tiếng Việt có dấu, đúng chính tả; sai chính tả → Failed phần này (D-29); chép chữ tiếng Anh còn sót (xem HKG_LH_04)'],
       ['Ctrl+- tới 80%, chụp; Ctrl++ tới 200%, chụp; Ctrl+0', 'Thanh công cụ và CHÚ THÍCH không đè lên lưới lịch, nút không bị che; ở 200% cuộn được nếu tràn, không vỡ bố cục'],
       'Không có bước dọn — case chỉ soi giao diện (Không tạo dữ liệu)'], 'UI'),
 
   t('HKG_LH_04', 'Nhãn thanh công cụ lịch là tiếng Anh (Today / Day / Week / Month / Year / Agenda, Previous / Next) trên giao diện tiếng Việt — ghi nhận', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler`; xác nhận giao diện đang ở tiếng Việt (menu trái tiếng Việt)', 'Menu trái, tiêu đề «Quản lý lịch cá nhân» bằng tiếng Việt'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler`; xác nhận giao diện đang ở tiếng Việt (menu trái tiếng Việt)', 'Menu trái, tiêu đề «Quản lý lịch cá nhân» bằng tiếng Việt'],
       ['Chép nhãn từng nút thanh công cụ và tên nút trước / sau (chuột phải › Inspect › `title` / `aria-label`); đọc tên thứ trong tuần và tên tháng ở lưới', GHI('Q-HKG-242', 'chữ tiếng Việt chuẩn cho nút Today / Day / Week / Month / Year / Agenda, Previous / Next, tên thứ, tên tháng') + '. Hiện trạng [Observed KS 2026-10-09]: nhãn thanh công cụ là tiếng Anh — Previous / Next / Today / Day / Week / Month / Year / Agenda (khoảng ngày vẫn dùng tên tháng tiếng Việt, «Tháng 10») → Spec mismatch + FAIL tiềm năng theo IMPACT §3, chuyển QA phân loại (H-02), không log bug'],
       'Không có bước dọn — case chỉ soi giao diện (Không tạo dữ liệu)'], 'UI'),
 
   t('HKG_LH_05', 'Tab / Shift+Tab qua thanh công cụ lịch: thứ tự focus, Enter trên «Today» / «Week» chuyển đúng', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler`; bấm vào vùng trống đầu trang rồi nhấn Tab liên tục, ghi thứ tự focus qua các nút thanh công cụ', 'Focus đi qua từng nút theo thứ tự trái → phải, mỗi nút có viền focus nhìn thấy; không nút nào bị bỏ qua (Q-HKG-70: chuẩn accessibility chưa chốt → ghi nhận nếu lệch)'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler`; bấm vào vùng trống đầu trang rồi nhấn Tab liên tục, ghi thứ tự focus qua các nút thanh công cụ', 'Focus đi qua từng nút theo thứ tự trái → phải, mỗi nút có viền focus nhìn thấy; không nút nào bị bỏ qua (Q-HKG-70: chuẩn accessibility chưa chốt → ghi nhận nếu lệch)'],
       ['Shift+Tab ngược lại hai lần', 'Focus lùi đúng thứ tự đã ghi ở bước 1'],
       ['Tab tới «Week», nhấn Enter; Tab tới «Today», nhấn Enter', 'Enter trên «Week» chuyển sang chế độ Week; Enter trên «Today» đưa lịch về khoảng chứa hôm nay'],
       'Không có bước dọn — case chỉ soi giao diện (Không tạo dữ liệu)'], 'UI'),
 
-  t('HKG_LH_06', 'Ẩn danh mở `/admin/scheduler` → về đăng nhập; không có response API nào trả danh sách sự kiện / phiên', ['- Cửa sổ ẩn danh mới chưa đăng nhập; mở F12 › Network, tick «Preserve log» TRƯỚC bước 1 (R-17)'], KHONG_TAO,
-    [['Trong cửa sổ ẩn danh chưa đăng nhập, mở thẳng `https://hopkhonggiay.ddns.net/admin/scheduler`', 'Trang chuyển về màn đăng nhập (URL `/auth/login`); không thấy lịch, tiêu đề «Quản lý lịch cá nhân» hay CHÚ THÍCH'],
+  t('HKG_LH_06', 'Ẩn danh mở `/admin/meetings/scheduler` → về đăng nhập; không có response API nào trả danh sách sự kiện / phiên', ['- Cửa sổ ẩn danh mới chưa đăng nhập; mở F12 › Network, tick «Preserve log» TRƯỚC bước 1 (R-17)'], KHONG_TAO,
+    [['Trong cửa sổ ẩn danh chưa đăng nhập, mở thẳng `https://hopkhonggiay.ddns.net/admin/meetings/scheduler`', 'Trang chuyển về màn đăng nhập (URL `/auth/login`); không thấy lịch, tiêu đề «Quản lý lịch cá nhân» hay CHÚ THÍCH'],
       ['Lọc Network theo `scheduler`, `meeting`, `event`; đọc mọi response `/api/…` đã bắn', 'Không response nào có mã 2xx kèm danh sách phiên / sự kiện; chỉ 401 / 403 hoặc không có request dữ liệu; thân phản hồi không chứa tiêu đề phiên (R-14)'],
       'Không có bước dọn — không tạo dữ liệu (Không tạo dữ liệu)'], 'Security'),
 
@@ -125,7 +125,7 @@ module.exports = [
       DON(TD_TV)], 'Positive'),
 
   t('HKG_LH_19', 'Agenda ở khoảng không có phiên → trạng thái rỗng: chép nguyên văn, không 5xx', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → bấm «Agenda» → bấm Next tối đa 12 lần, mỗi lần chờ tới khi vùng nội dung ngừng tải; dừng ở khoảng đầu tiên không có dòng sự kiện nào (ghi khoảng ngày). Không tìm được khoảng rỗng trong 12 lần → Not applicable, ghi lý do', 'Agenda đổi khoảng theo từng lần Next, không 5xx'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → bấm «Agenda» → bấm Next tối đa 12 lần, mỗi lần chờ tới khi vùng nội dung ngừng tải; dừng ở khoảng đầu tiên không có dòng sự kiện nào (ghi khoảng ngày). Không tìm được khoảng rỗng trong 12 lần → Not applicable, ghi lý do', 'Agenda đổi khoảng theo từng lần Next, không 5xx'],
       ['Đọc vùng nội dung Agenda ở khoảng rỗng', GHI('Q-HKG-242', 'chữ trạng thái rỗng của Agenda: chép nguyên văn chữ ở vùng nội dung sau khi hết tải; chữ tiếng Anh “No events” → ghi Spec mismatch') + ' Chữ chép được KHÔNG phải «Đang tải…»; trước đó khoảng liền kề có sự kiện (đối chứng: Agenda đọc được dữ liệu); không dòng sự kiện lạ.'],
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Exploratory'),
 
@@ -143,23 +143,23 @@ module.exports = [
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Positive'),
 
   t('HKG_LH_22', 'Day / Month / Year: Next và Previous tiến lùi đúng 1 ngày / 1 tháng / 1 năm (đọc tiêu đề khoảng)', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → bấm «Day»; chép tiêu đề; Next; chép tiêu đề; Previous hai lần; chép', 'Mỗi Next tăng đúng 1 ngày, mỗi Previous giảm đúng 1 ngày; hai lần Previous cuối cho ngày = ngày gốc − 1'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → bấm «Day»; chép tiêu đề; Next; chép tiêu đề; Previous hai lần; chép', 'Mỗi Next tăng đúng 1 ngày, mỗi Previous giảm đúng 1 ngày; hai lần Previous cuối cho ngày = ngày gốc − 1'],
       ['Bấm «Month»; chép tiêu đề; bấm Next liên tiếp cho tới khi tiêu đề đi từ tháng 12 sang tháng 1 (ghi số lần bấm); bấm Previous một lần, chép; Previous hai lần, chép', 'Mỗi Next tăng đúng 1 tháng; tháng 12 → tháng 1 năm kế tiếp, năm tăng 1; Previous giảm đúng 1 tháng, qua tháng 1 → tháng 12 năm trước'],
       ['Bấm «Year»; chép tiêu đề; Next; Previous hai lần', 'Next tăng đúng 1 năm, Previous giảm đúng 1 năm'],
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Positive'),
 
   t('HKG_LH_23', 'Đang ở Month tháng sau → bấm Day: ghi nhận ngày được hiển thị (giữ ngữ cảnh hay về hôm nay)', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → «Month» → Next một lần (tháng sau); chép tiêu đề', 'Month hiện tháng sau'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → «Month» → Next một lần (tháng sau); chép tiêu đề', 'Month hiện tháng sau'],
       ['Bấm «Day»', GHI('Q-HKG-242', 'chế độ Day mở ở ngày nào (hôm nay / ngày 1 của tháng sau / ngày đã chọn) khi chuyển từ Month tháng sau')],
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Exploratory'),
 
   t('HKG_LH_24', 'Bấm tiêu đề khoảng ngày → bảng chọn ngày (nếu có) → chọn ngày mai + 30 → lịch nhảy tới khoảng chứa ngày đó', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → Week → bấm vào tiêu đề khoảng ngày', 'Nếu bấm tiêu đề khoảng ngày mở bảng chọn: chụp. Không mở gì → Not applicable (lịch không có bảng chọn ngày), dừng case, ghi nhận vào evidence'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → Week → bấm vào tiêu đề khoảng ngày', 'Nếu bấm tiêu đề khoảng ngày mở bảng chọn: chụp. Không mở gì → Not applicable (lịch không có bảng chọn ngày), dừng case, ghi nhận vào evidence'],
       ['Chọn ngày = ngày mai + 30 trong bảng chọn', 'Lịch nhảy tới tuần chứa ngày mai + 30 (đọc tiêu đề khoảng); bảng đóng; không 5xx'],
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Positive'),
 
   t('HKG_LH_25', 'Đổi sang Month + Next rồi F5: ghi nhận giữ chế độ / tháng hay về mặc định', PRE_TK, KHONG_TAO,
-    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/scheduler` → «Month» → Next một lần; chép tiêu đề khoảng', 'Month tháng sau'],
+    [['Đăng xuất, đăng nhập `thanh_vien` → `/admin/meetings/scheduler` → «Month» → Next một lần; chép tiêu đề khoảng', 'Month tháng sau'],
       ['Nhấn F5', GHI('Q-HKG-55', 'sau F5 lịch giữ Month + tháng sau hay về chế độ / khoảng mặc định (chép chế độ và tiêu đề khoảng)')],
       'Không có bước dọn — case chỉ đọc (Không tạo dữ liệu)'], 'Exploratory'),
 

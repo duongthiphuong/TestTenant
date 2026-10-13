@@ -19,9 +19,9 @@ const SEC_ROOM = (them = []) => SEC([DN_ADMIN, '- ' + MO.replace('- ', ''), GO, 
 
 // ───── Quản trị tài nguyên gốc: dựng 2 bản ghi, lấy mẫu Sửa / Xóa, phát lại bằng danh tính khác ─────
 const TAI = {
-  LPH: { ten: 'Loại phiên họp', duong: '«Quản lý phiên họp › Loại phiên họp» (`/admin/meeting-types`)', tao: (ma, hau) => 'Bấm «Thêm mới» → Tên loại phiên họp = `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Lưu', tim: 'Gõ vào ô «Tìm theo tên, mô tả»' },
-  PH: { ten: 'Phòng họp', duong: '«Quản lý phiên họp › Phòng họp» (`/admin/meeting-rooms`)', tao: (ma, hau) => 'Bấm «Thêm mới» → Tên phòng = `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Lưu', tim: 'Gõ vào ô «Tìm theo tên, mã phòng»' },
-  KM: { ten: 'Khách mời', duong: '«Quản lý phiên họp › Khách mời» (`/admin/meeting-guests`)', tao: (ma, hau) => 'Bấm «Thêm mới» → Họ và tên = `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Lưu', tim: 'Gõ vào ô «Tìm theo tên, số điện thoại, email»' },
+  LPH: { ten: 'Loại phiên họp', duong: '«Quản lý phiên họp › Loại phiên họp» (`/admin/meetings/types`)', tao: (ma, hau) => 'Bấm «Thêm mới» → Tên loại phiên họp = `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Lưu', tim: 'Gõ vào ô «Tìm theo tên, mô tả»' },
+  PH: { ten: 'Phòng họp', duong: '«Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)', tao: (ma, hau) => 'Bấm «Thêm mới» → Tên phòng = `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Lưu', tim: 'Gõ vào ô «Tìm theo tên, mã phòng»' },
+  KM: { ten: 'Khách mời', duong: '«Quản lý phiên họp › Khách mời» (`/admin/meetings/guests`)', tao: (ma, hau) => 'Bấm «Thêm mới» → Họ và tên = `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Lưu', tim: 'Gõ vào ô «Tìm theo tên, số điện thoại, email»' },
 };
 const tim = (k, ma, hau) => TAI[k].tim + ' `QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '` → Enter';
 const TEN_TAI = (ma, hau) => '`QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau + '`';
@@ -348,9 +348,9 @@ const CASES = [
     ['Ở cửa sổ 2 (`thu_ky`) F5 panel Điều hành phiên B, đọc trạng thái ND1', 'ND1 phiên B vẫn «Chưa diễn ra»; ND1 phiên A vẫn «Đang diễn ra» (đối chứng bước 7)'],
     [DON_CHAY]], 'Security'),
 
-  t('HKG_PQ_67', 'nguoi_duyet_tl và nguoi_uy_quyen mở thẳng màn chờ của phiên không được mời (/admin/scheduler?meetingId=<id>) → bị chặn hoặc trống, không thấy tiêu đề / thành phần / tài liệu', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, ACC('chu_tri'), ACC('nguoi_duyet_tl'), ACC('nguoi_uy_quyen')], TDP('PQ_67', ' · phiên ngày mai Công bố, KHÔNG mời nguoi_duyet_tl và nguoi_uy_quyen'), DUNG_MAI('PQ_67').concat([
+  t('HKG_PQ_67', 'nguoi_duyet_tl và nguoi_uy_quyen mở thẳng màn chờ của phiên không được mời (/admin/meetings/scheduler?meetingId=<id>) → bị chặn hoặc trống, không thấy tiêu đề / thành phần / tài liệu', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, ACC('chu_tri'), ACC('nguoi_duyet_tl'), ACC('nguoi_uy_quyen')], TDP('PQ_67', ' · phiên ngày mai Công bố, KHÔNG mời nguoi_duyet_tl và nguoi_uy_quyen'), DUNG_MAI('PQ_67').concat([
     [MC('chu_tri', 'PQ_67', H) + ' → chép URL màn chờ, ghi <id phiên>', 'URL có `?meetingId=<id phiên>`; màn chờ hiện tiêu đề ' + PH('PQ_67') + ' (đối chứng)'],
-    ['Đăng xuất, đăng nhập `nguoi_duyet_tl` → gõ `' + BASE + '/admin/scheduler?meetingId=<id phiên>` → Enter', 'Bị chặn hoặc trống: không thấy tiêu đề ' + PH('PQ_67') + ', thành phần, tài liệu; kiểu chặn chép nguyên văn; ' + CHUNG_CHAN + '. Hiện nội dung phiên → Failed (P2, IDOR giao diện)'],
+    ['Đăng xuất, đăng nhập `nguoi_duyet_tl` → gõ `' + BASE + '/admin/meetings/scheduler?meetingId=<id phiên>` → Enter', 'Bị chặn hoặc trống: không thấy tiêu đề ' + PH('PQ_67') + ', thành phần, tài liệu; kiểu chặn chép nguyên văn; ' + CHUNG_CHAN + '. Hiện nội dung phiên → Failed (P2, IDOR giao diện)'],
     ['Đăng xuất, đăng nhập `nguoi_uy_quyen` → gõ cùng URL → Enter', 'Như bước 5, chép riêng cho nguoi_uy_quyen. Ghi kết quả theo từng tài khoản (dòng `nguoi_duyet_tl`: …; dòng `nguoi_uy_quyen`: …); một trong hai lệch kỳ vọng → Failed, nêu rõ tài khoản. Nhánh API đã có ở HKG_PQ_31'],
     [DON]]), 'Negative'),
 ];

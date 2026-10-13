@@ -402,7 +402,7 @@ module.exports = [
     [TAOP('TSP_134'), MOSUA('TSP_134'), 'Đọc tiêu đề modal, các ô, footer'],
     { 3: 'Tiêu đề «Cập nhật phiên họp»; ô đúng dữ liệu đã lưu; footer «Lưu», «Gửi Duyệt», «Đóng»; ' + SC }, 'Positive'),
   k('HKG_TSP_135', 'Sửa tiêu đề + địa điểm + thời gian → Lưu → thông báo thành công, vẫn Bản nháp', P, TD_PHIEN('TSP_135') + ' · sửa thành ' + TIEU('TSP_135', ' SUA') + ', phòng 101, 14:00–16:00',
-    [TAOP('TSP_135'), MOSUA('TSP_135'), 'Tiêu đề = ' + TIEU('TSP_135', ' SUA') + ', Địa điểm = «Phòng họp Ban Thường vụ (Phòng 101)», giờ 14:00–16:00', 'Bấm «Lưu»', TIM('QA-AUTOTEST TSP_135 <RUN_ID> SUA')],
+    [TAOP('TSP_135'), MOSUA('TSP_135'), 'Tiêu đề = ' + TIEU('TSP_135', ' SUA') + ', Địa điểm = «Phòng họp Ban Thường vụ (Phòng 101)», đặt Giờ bắt đầu = 14:00 TRƯỚC (hệ tự dời Giờ kết thúc theo cùng độ lệch — quan sát 2026-10-12), rồi Giờ kết thúc = 16:00', 'Bấm «Lưu»', TIM('QA-AUTOTEST TSP_135 <RUN_ID> SUA')],
     { 4: PENDING('Q-HKG-87', 'spec «Cập nhật phiên họp thành công»') + '; có toast thành công', 5: '1 dòng với tiêu đề, phòng, giờ mới; Trạng thái «Bản nháp» (CHNND_181); ' + SC }, 'Happy path'),
   k('HKG_TSP_136', 'Sửa xóa trống Tiêu đề → báo bắt buộc, dữ liệu cũ giữ nguyên', P, TD_PHIEN('TSP_136'),
     [TAOP('TSP_136'), MOSUA('TSP_136'), 'Xóa hết Tiêu đề → ' + LUU, 'Bấm «Đóng»', TIM('QA-AUTOTEST TSP_136 <RUN_ID>')],

@@ -1,5 +1,5 @@
 /**
- * Cây blueprint wave 5 — sheet 19a «Phiếu - Danh sách & form» (`/admin/surveys`: quyền, lưới, tìm/lọc, form tạo/sửa/sao chép/xóa).
+ * Cây blueprint wave 5 — sheet 19a «Phiếu - Danh sách & form» (`/admin/votings/surveys`: quyền, lưới, tìm/lọc, form tạo/sửa/sao chép/xóa).
  * Nguồn sự thật cho ID (R-53). CHƯA DUYỆT (cổng 2).
  * Ref: QLPLYK_x («Test report Quản lý phiếu biểu quyết» sheet Quản lý), PBQCHPH_x (sheet Cấu hình phiên họp — form trong phiên lặp lại),
  * «#n» = số lỗi khách ghi trong report. Spec UI cũ: lệch iMeeting ghi «Spec mismatch», không tự kết luận bug.
@@ -12,9 +12,9 @@ const B = (tag, name, items) => ({ tag, name, items });
 module.exports = S('HKG_PLQ_', 'Phiếu - Danh sách & form', [
   U('Quyền truy cập & menu', [
     B('AUTHZ', 'Vai trò × màn Phiếu lấy ý kiến (QLPLYK_1–3, 45–46, 103–104, 158–159, 220–221)', [
-      ['admin_A: menu Quản lý phiếu → «Phiếu lấy ý kiến» → `/admin/surveys` «Danh sách phiếu lấy ý kiến», có Thêm mới · Xóa; thấy phiếu do người khác tạo', 'P1', '★happy · QLPLYK_1 · QLPLYK_2 · [Observed KS 2026-10-08]'],
+      ['admin_A: menu Quản lý phiếu → «Phiếu lấy ý kiến» → `/admin/votings/surveys` «Danh sách phiếu lấy ý kiến», có Thêm mới · Xóa; thấy phiếu do người khác tạo', 'P1', '★happy · QLPLYK_1 · QLPLYK_2 · [Observed KS 2026-10-08]'],
       ['chu_tri (Lãnh đạo): thấy «Phiếu lấy ý kiến» dạng chỉ đọc — không Thêm mới / Xóa, nút dòng chỉ «Xem»; ghi nhận phạm vi phiếu hiện (của mình điều hành hay tất cả)', 'P1', 'QLPLYK_1 · QLPLYK_9 · QLPLYK_46 · [Observed KS 2026-10-08] · [PENDING Q-HKG-167]'],
-      ['thanh_vien (Cán bộ): menu Quản lý phiếu chỉ có «Phiếu của tôi»; mở thẳng `/admin/surveys` → bị chặn, không thấy dòng phiếu', 'P0', 'QLPLYK_3 · [Observed KS 2026-10-08: menu]'],
+      ['thanh_vien (Cán bộ): menu Quản lý phiếu chỉ có «Phiếu của tôi»; mở thẳng `/admin/votings/surveys` → bị chặn, không thấy dòng phiếu', 'P0', 'QLPLYK_3 · [Observed KS 2026-10-08: menu]'],
       ['Người tạo phiếu không có quyền Xem tất cả → chỉ thấy phiếu mình tạo hoặc được gán điều hành', 'P1', 'QLPLYK_1 (#5283, #3325) · [PENDING Q-HKG-167]'],
       ['Không có quyền Tạo phiếu → không có Thêm mới / Sao chép', 'P2', 'QLPLYK_46 · QLPLYK_104 · [PENDING Q-HKG-167]'],
       ['Không có quyền Sửa và không phải người tạo → không có icon Sửa ở mọi trạng thái', 'P1', 'QLPLYK_159 · PBQCHPH_106 (#5347) · [PENDING Q-HKG-167]'],
@@ -37,7 +37,7 @@ module.exports = S('HKG_PLQ_', 'Phiếu - Danh sách & form', [
       ['Đã công bố: Xem kết quả · Xem · Sao chép · Xóa; không có Sửa', 'P1', 'QLPLYK_217 · [Observed KS 2026-10-08] · D-10 · D-28'],
     ]),
     B('AUTHZ', 'Người điều hành không phải người tạo (QLPLYK_6, 44)', [
-      ['chu_tri là người điều hành phiếu Hoạt động độc lập do admin_A tạo → ở lưới `/admin/surveys` của chu_tri: ghi nhận nút (spec: Xem chi tiết · Chạy · Sao chép; Observed: chỉ «Xem»)', 'P1', 'QLPLYK_6 · [Observed KS 2026-10-08] · Spec mismatch · [PENDING Q-HKG-180]'],
+      ['chu_tri là người điều hành phiếu Hoạt động độc lập do admin_A tạo → ở lưới `/admin/votings/surveys` của chu_tri: ghi nhận nút (spec: Xem chi tiết · Chạy · Sao chép; Observed: chỉ «Xem»)', 'P1', 'QLPLYK_6 · [Observed KS 2026-10-08] · Spec mismatch · [PENDING Q-HKG-180]'],
       ['Icon Xem → màn chi tiết chỉ đọc, đủ thông tin, không ô nào sửa được; mở được ngay không cần tải lại trang', 'P1', 'QLPLYK_44 (#5485, #4550)'],
     ]),
   ]),

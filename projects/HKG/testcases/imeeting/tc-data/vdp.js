@@ -140,10 +140,10 @@ module.exports = [
 
   // ───────── UC-06 Bắt đầu & kết thúc ─────────
   k('HKG_VDP_37', 'admin — panel Quản trị phiên Công bố → «Bắt đầu phiên họp» → Đang diễn ra', P.concat([PRE_CB]), TD_PHIEN('VDP_37') + ' · bắt đầu = hiện tại + 5 phút',
-    DUNG_CB_NOW('VDP_37').concat([QT('VDP_37') + ', đọc đầu panel', 'Bấm «Bắt đầu phiên họp»', TT('VDP_37')]),
+    DUNG_CB_NOW('VDP_37').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt (quan sát 2026-10-12: bấm sớm báo «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình»); ' + QT('VDP_37') + ', đọc đầu panel', 'Bấm «Bắt đầu phiên họp»', TT('VDP_37')]),
     { 5: 'Đầu panel có «Bắt đầu phiên họp»', 6: 'Có thông báo; nút đổi thành «Kết thúc phiên họp»', 7: '«Đang diễn ra» (D-08); ' + SC_CHAY }, 'State transition'),
   k('HKG_VDP_38', 'chu_tri — Xác nhận tham gia → Tham gia phiên họp → Bắt đầu phiên họp → Đang diễn ra', P.concat([PRE_CB]), TD_PHIEN('VDP_38') + ' · Chủ trì chu_tri · bắt đầu = hiện tại + 5 phút',
-    DUNG_CB_NOW('VDP_38').concat(['Đăng nhập `chu_tri` → Trang chủ → bấm thẻ phiên ' + TIEU('VDP_38') + ' → «Xác nhận tham gia»', 'Bấm «Tham gia phiên họp»', 'Bấm «Bắt đầu phiên họp»', 'admin ' + TT('VDP_38')]),
+    DUNG_CB_NOW('VDP_38').concat(['Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt; đăng nhập `chu_tri` → Trang chủ (`/admin`) → bấm thẻ phiên ' + TIEU('VDP_38') + ' → «Xác nhận tham gia»', 'Bấm «Tham gia phiên họp»', 'Bấm «Bắt đầu phiên họp»', 'admin ' + TT('VDP_38')]),
     { 5: 'Hiện nút «Tham gia phiên họp»', 6: 'Vào phòng, URL có `&join=1`', 7: 'Phiên bắt đầu, không báo lỗi (bug L-02 #7982: lỗi «bắt đầu thất bại» → Failed, gắn L-02)', 8: '«Đang diễn ra»; ' + SC_CHAY }, 'State transition'),
   k('HKG_VDP_39', 'thu_ky bắt đầu phiên — ghi nhận quyền', P.concat([PRE_CB]), TD_PHIEN('VDP_39') + ' · Thư ký thu_ky',
     DUNG_CB_NOW('VDP_39').concat(['Đăng nhập `thu_ky` → Trang chủ → thẻ phiên → «Xác nhận tham gia» → «Tham gia phiên họp»', 'Tìm nút «Bắt đầu phiên họp», bấm nếu có', 'admin ' + TT('VDP_39')]),
