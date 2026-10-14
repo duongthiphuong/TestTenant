@@ -48,8 +48,7 @@ Mật khẩu và tên đăng nhập nằm trong `account.md` (gitignore). Ngoài
 >
 > Ngoài vai trò *trong phiên họp*, còn quyền ở cấp hệ thống: **Quyền quản lý lịch của đơn vị** —
 > đây là người **duyệt / từ chối / hủy phiên họp**, khác với Chủ trì. Trên bộ test, đó là `quan_ly`. Đừng nhầm hai thứ.
->
-> ⚠ Q-HKG-01 còn lại: chưa có **đơn vị thứ hai** (và user thuộc đơn vị đó) cho case ủy quyền cấp đơn vị. Mười vai trò ở bảng trên đã có tài khoản.
+> ✅ Đã đủ 10 vai trò + Đơn vị thứ hai (`Phòng Hành chính - Tổ chức`, user `dv2_user`) — **Q-HKG-01 ĐÃ ĐÓNG** (`D-38`).
 
 **Nguồn:** `Thao tác cho từng thành phần tham gia.xlsx` (4 sheet: màn hình chờ · màn quản trị ·
 màn tham gia · phân tích ủy quyền) · `Phân tích nghiệp vụ tham gia cuộc họp.docx`
@@ -288,7 +287,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 | **Reset DB 2026-10** | Hệ đã reset dữ liệu cùng đợt deploy FE mới: mất toàn bộ user test, `QA_Qc`, `QA_QC2`, phiên `QA-AUTOTEST-*`. Đã seed lại 2026-10-06 — xem §7 · `D-21` · `D-22` |
 | **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
 | **Hệ khác cùng tồn tại** | Không có — chỉ một hệ (QA xác nhận 2026-08-19) |
-| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `thu_ky` · `quan_tri` · `nguoi_duyet_tl` · `nguoi_chuan_bi_tl` · `ho_tro` · `thanh_vien` · `khach_moi` · `quan_ly` · `nguoi_uy_quyen`. Đủ 10 vai trò tài liệu. ⚠ Q-HKG-01 còn **đơn vị thứ hai**. Tạo lại: `node projects/HKG/seed-users-imeeting.js` (`D-22`, bổ sung 2026-10-14) |
+| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `thu_ky` · `quan_tri` · `nguoi_duyet_tl` · `nguoi_chuan_bi_tl` · `ho_tro` · `thanh_vien` · `khach_moi` · `quan_ly` · `nguoi_uy_quyen` · `dv2_user`. Đủ 10 vai trò tài liệu + Đơn vị thứ hai (`Phòng Hành chính - Tổ chức`). **Q-HKG-01 ĐÃ ĐÓNG** (`D-38`). Tạo lại: `node projects/HKG/seed-users-imeeting.js` và `node projects/HKG/seed-don-vi-thu-hai.js` |
 | **Được mutate dữ liệu** | **CÓ — tự do** |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** — dữ liệu giả |
 
@@ -324,7 +323,7 @@ Thời gian 2 phiên FIX: 08:00 06/10/2026 → 17:00 05/12/2026 — **hết hạ
 |---|---|
 | `decisions.md` | nghiệp vụ/kỹ thuật đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/` | câu hỏi còn treo — **Q-HKG-01** (đủ 10 vai trò; còn thiếu đơn vị thứ hai) · **Q-HKG-108** (danh sách ủy quyền) · **Q-HKG-182** (phiếu khi phiên đổi trạng thái) · **Q-HKG-10** (link Figma xlsx khi có UI) |
+| `pending/` | câu hỏi còn treo — **Q-HKG-182** (phiếu khi phiên đổi trạng thái) · **Q-HKG-10** (link Figma xlsx khi có UI) |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/HKG_doc/` | tài liệu nguồn khách gửi, giữ nguyên cấu trúc |
 | `docs/figma/` | snapshot Figma (`.md`) + `REVIEW-mobile-vs-desktop.md` — đọc trước khi gen TC UI |

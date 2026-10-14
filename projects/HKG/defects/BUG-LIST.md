@@ -75,3 +75,43 @@ Kiểm lần cuối: **2026-09-03** · ADO: eCabinet (`bpn25106/eCabinet`, team 
 **ADO:** #7985 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7985
 
 ---
+
+### L-04 · API meeting-config trả toàn bộ dữ liệu phiên cho người không được mời (IDOR) — **NGHIÊM TRỌNG**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-10-14
+
+**Tái hiện:**
+1. Đăng nhập tài khoản không có tên trong phiên họp (vd: `nguoi_uy_quyen`, `nguoi_duyet_tl` chưa được mời).
+2. Gửi request `GET /api/meeting-config/{id}` với `id` của phiên họp đang Công bố hoặc Đang diễn ra.
+3. Quan sát mã phản hồi HTTP và dữ liệu trả về.
+
+**Mong đợi:** HTTP 403 Forbidden hoặc 404 Not Found (chặn người ngoài xem dữ liệu phiên).
+
+**Thực tế:** Endpoint trả về **HTTP 200 OK** kèm đầy đủ: tiêu đề phiên, thời gian, danh sách thành viên tham gia, danh mục tài liệu và nội dung phiên họp (trong khi giao diện UI chặn đúng).
+
+**Case:** `HKG_MC_14`, `HKG_DHP_08` · **Evidence:** `results/wave3-ALL-BATCH-REPORT.md`, `projects/HKG/probe-w3-idor.js`
+
+**ADO:** Chờ QA log ADO
+
+---
+
+### L-05 · Màn hình chờ — Danh sách «Cá nhân có thể ủy quyền» chứa chính người đang ủy quyền — **TRUNG BÌNH**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-10-14
+
+**Tái hiện:**
+1. Đăng nhập tài khoản thành viên tham gia phiên (vd: `thanh_vien`).
+2. Mở màn hình chờ phiên họp Công bố (`/admin/meetings/scheduler` hoặc trang chủ).
+3. Bấm **Ủy quyền thay mặt**.
+4. Quan sát danh sách người dùng hiển thị trong bảng «Danh sách cá nhân/đơn vị có thể ủy quyền».
+
+**Mong đợi:** Danh sách chỉ hiển thị các cá nhân/đơn vị hợp lệ khác trong đơn vị; không hiển thị chính người đang thực hiện ủy quyền.
+
+**Thực tế:** Bảng hiển thị chính người đang ủy quyền (tài khoản `thanh_vien` thấy dòng «QA-AUTOTEST Thành viên») và cho phép tick chọn.
+
+**Case:** `HKG_UQ_06` · **Evidence:** `results/wave3-ALL-BATCH-REPORT.md`, `results/wave3-uq-*/evidence/HKG_UQ_02`
+
+**ADO:** Chờ QA log ADO
+
+---
+
