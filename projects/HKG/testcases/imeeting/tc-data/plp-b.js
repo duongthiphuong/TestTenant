@@ -181,18 +181,20 @@ const CASES = [
       [MO_PL + ' → ' + TIM_PL(P1('PLP_56')), GHI('Q-HKG-182', 'trạng thái và Nơi sử dụng của P1; còn biểu quyết được không')],
       DON], 'Negative'),
 
-  t('HKG_PLP_57', 'Hủy phiên (không xóa) → ghi nhận phiếu còn gắn phiên hay về «Độc lập», còn biểu quyết được không', PD, TD('PLP_57'),
+  t('HKG_PLP_57', 'Hủy phiên khi phiếu đang chạy → hiện cảnh báo, chọn «Bỏ qua» thì phiên hủy và phiếu vẫn tiếp tục chạy', PD, TD('PLP_57'),
     [...DANG('PLP_57'),
-      ['Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → tìm ' + PH('PLP_57') + ' → Sửa → «Hủy phiên họp» → xác nhận (không Xóa)', 'Phiên «Đã hủy»'],
-      [MO_PL + ' → ' + TIM_PL(P1('PLP_57')), GHI('Q-HKG-182', 'trạng thái và Nơi sử dụng của P1')],
-      [PCT('thanh_vien') + ' → ' + TIM_PL(P1('PLP_57')), GHI('Q-HKG-182', 'còn hiện / còn «Tham gia biểu quyết» không')],
+      ['Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → tìm ' + PH('PLP_57') + ' → Sửa → «Hủy phiên họp»', 'Hệ thống hiển thị cảnh báo «Phiếu biểu quyết vẫn đang chạy» kèm 2 hướng: (1) Bỏ qua / Chỉ hủy phiên; (2) Đi đến màn phiếu (D-39)'],
+      ['Chọn hướng 1 («Bỏ qua / Chỉ hủy phiên») → xác nhận', 'Phiên «Đã hủy»'],
+      [MO_PL + ' → ' + TIM_PL(P1('PLP_57')), 'Phiếu P1 vẫn ở trạng thái «Đang biểu quyết» (chạy độc lập, không bị hủy theo phiên — D-39)'],
+      [PCT('thanh_vien') + ' → ' + TIM_PL(P1('PLP_57')), 'Vẫn hiện phiếu và «Tham gia biểu quyết» được; user muốn kết thúc thì vào chính phiếu để bấm Kết thúc thủ công (D-39)'],
+      ['(Kiểm tra Hướng 2): Ở popup cảnh báo bấm «Đi đến màn phiếu»', 'Hệ thống chuyển hướng tới màn danh sách phiếu biểu quyết (`/admin/votings/surveys`) để người dùng chủ động chọn dừng phiếu nào muốn dừng (D-39)'],
       DON], 'Negative'),
 
-  t('HKG_PLP_58', 'Kết thúc phiên khi phiếu Đang biểu quyết → ghi nhận phiếu tự Kết thúc không', P.concat([PRE_BD, PRE_L02]), TD('PLP_58', ' · phiên hôm nay'),
+  t('HKG_PLP_58', 'Kết thúc phiên khi phiếu Đang biểu quyết → phiên Hoàn thành, phiếu vẫn tiếp tục chạy độc lập', P.concat([PRE_BD, PRE_L02]), TD('PLP_58', ' · phiên hôm nay'),
     [...DANG_PHONG('PLP_58', ['thanh_vien']),
       [CHAY_P('chu_tri', 'PLP_58'), DANG_OK],
       [VAO('chu_tri', 'PLP_58', H) + ' → «Kết thúc phiên họp» → xác nhận', 'Phiên «Hoàn thành»'],
-      [QTP_('chu_tri', 'PLP_58'), GHI('Q-HKG-182', 'P1 tự sang «Kết thúc» hay vẫn «Đang biểu quyết»')],
+      [MO_PL + ' → ' + TIM_PL(P1('PLP_58')), 'Phiếu P1 vẫn giữ trạng thái «Đang biểu quyết» (không tự kết thúc theo phiên — D-39); user muốn kết thúc thì vào chính phiếu bấm Kết thúc thủ công'],
       DON_CHAY], 'Negative'),
 
   // ───────── UC-08 An toàn thông tin ─────────

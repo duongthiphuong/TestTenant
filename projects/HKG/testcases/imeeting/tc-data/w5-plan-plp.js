@@ -103,8 +103,8 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
     B('ST', 'Xóa / hủy / kết thúc phiên (PBQCHPH_215)', [
       ['Xóa phiên có phiếu Hoạt động → phiếu còn ở `/admin/votings/surveys`, Nơi sử dụng «Độc lập»', 'P1', 'PBQCHPH_215 · [Observed KS 2026-10-08, lượt dọn: sau khi xóa phiên, dòng phiếu vẫn bắt đầu «Ph…» ở cột Nơi sử dụng — chưa xác nhận]'],
       ['Xóa phiên có phiếu Đang biểu quyết → ghi nhận trạng thái và Nơi sử dụng của phiếu', 'P2', 'PBQCHPH_215 · [PENDING Q-HKG-182]'],
-      ['Hủy phiên (không xóa) → ghi nhận phiếu còn gắn phiên hay về «Độc lập», còn biểu quyết được không', 'P2', '[PENDING Q-HKG-182]'],
-      ['Kết thúc phiên khi phiếu Đang biểu quyết → ghi nhận phiếu tự Kết thúc không (BLOCKED nếu L-02 còn)', 'P2', 'L-02 · [PENDING Q-HKG-182]'],
+      ['Hủy phiên khi phiếu đang chạy → hiện cảnh báo, chọn «Bỏ qua» thì phiên hủy và phiếu vẫn tiếp tục chạy', 'P2', 'D-39 · đóng Q-HKG-182'],
+      ['Kết thúc phiên khi phiếu Đang biểu quyết → phiên Hoàn thành, phiếu vẫn tiếp tục chạy độc lập', 'P2', 'D-39 · L-02 · đóng Q-HKG-182'],
     ]),
   ]),
 

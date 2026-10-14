@@ -825,9 +825,9 @@ SHEET: Phiếu trong phiên          prefix HKG_PLP          65 TC + 1 charter
 ├─ UC-07  Vòng đời phiên × phiếu ......................................... 4
 │  └─ [ST]  Xóa / hủy / kết thúc phiên (PBQCHPH_215) ...................... 4
 │      ├─ Xóa phiên có phiếu Hoạt động → phiếu còn ở `/admin/surveys`, Nơi sử dụng «Độc lập» ... PLP_55 P1  PBQCHPH_215 · [Observed KS 2026-10-08, lượt dọn: sau khi xóa phiên, dòng phiếu vẫn bắt đầu «Ph…» ở cột Nơi sử dụng — chưa xác nhận]
-│      ├─ Xóa phiên có phiếu Đang biểu quyết → ghi nhận trạng thái và Nơi sử dụng của phiếu ... PLP_56 P2  PBQCHPH_215 · [PENDING Q-HKG-182]
-│      ├─ Hủy phiên (không xóa) → ghi nhận phiếu còn gắn phiên hay về «Độc lập», còn biểu quyết được không ... PLP_57 P2  [PENDING Q-HKG-182]
-│      └─ Kết thúc phiên khi phiếu Đang biểu quyết → ghi nhận phiếu tự Kết thúc không (BLOCKED nếu L-02 còn) ... PLP_58 P2  L-02 · [PENDING Q-HKG-182]
+│      ├─ Xóa phiên có phiếu Đang biểu quyết → ghi nhận trạng thái và Nơi sử dụng của phiếu ... PLP_56 P2  PBQCHPH_215 · [Đã chốt D-39]
+│      ├─ Hủy phiên khi phiếu đang chạy → hiện cảnh báo «Phiếu đang chạy» (hướng 1: bỏ qua chỉ hủy phiên; hướng 2: đi đến màn phiếu để dừng) ... PLP_57 P2  [Đã chốt D-39]
+│      └─ Kết thúc phiên khi phiếu Đang biểu quyết → phiên Hoàn thành, phiếu vẫn tiếp tục chạy độc lập ... PLP_58 P2  L-02 · [Đã chốt D-39]
 │
 ├─ UC-08  An toàn thông tin .............................................. 3
 │  └─ [EG]  API trái quyền ................................................ 3
