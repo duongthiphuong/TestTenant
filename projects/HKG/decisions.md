@@ -394,7 +394,17 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Chốt:** 2026-10-14 · QA (Phuong).
 - **Q-HKG-182 (ĐÃ ĐÓNG):**
   1. **Phiên đã Công bố:** Cho phép khởi chạy phiếu biểu quyết trước (kể cả khi phiên chưa bắt đầu / nội dung chưa diễn ra).
-  2. **Phiên kết thúc:** Phiếu biểu quyết **vẫn tiếp tục chạy** (không bị tự động kết thúc hay đóng theo phiên họp). Khi người dùng muốn kết thúc phiếu thì phải truy cập vào chính phiếu biểu quyết đó để bấm Kết thúc.
-- **Hệ quả 28 TC Wave 5:** Các case dựng bằng cách chạy phiếu lúc phiên còn Công bố (`HKG_PLP_37`, `PLP_43`, v.v.) được xác nhận là hành vi chuẩn nghiệp vụ (PASS), không còn bị vướng cờ PENDING; case `HKG_PLP_58` kiểm tra khi kết thúc phiên thì phiếu vẫn tiếp tục chạy độc lập đến khi user vào kết thúc phiếu.
+  2. **Phiên kết thúc:** Phiếu biểu quyết **vẫn tiếp tục chạy** (không bị tự động kết thúc hay đóng theo phiên họp). Khi người dùng muốn kết thúc phiếu thì phải truy cập vào chính phiếu biểu quyết đó để bấm Kết thúc thủ công.
+  3. **Hủy phiên họp khi phiếu vẫn đang chạy:**
+     - Khi bấm Hủy phiên họp, nếu có phiếu biểu quyết vẫn đang chạy, hệ thống **bắt buộc hiển thị cảnh báo** là «Phiếu biểu quyết vẫn đang chạy».
+     - Hệ thống cung cấp **2 hướng xử lý** cho người dùng:
+       - **Hướng 1 (Bỏ qua / Chỉ hủy phiên):** Bỏ qua cảnh báo, chỉ hủy phiên họp (phiên chuyển sang trạng thái «Đã hủy»). Phiếu biểu quyết vẫn tiếp tục chạy độc lập, người dùng có thể vào màn quản lý phiếu để kết thúc sau.
+       - **Hướng 2 (Đi đến màn phiếu):** Hệ thống chuyển hướng người dùng đến màn hình/danh sách phiếu biểu quyết (`/admin/votings/surveys`) để người dùng có thể chủ động chọn dừng/kết thúc phiếu nào muốn dừng.
+- **Hệ quả Test case (áp dụng vào `HKG_PLP_57`, `HKG_PLP_57b`, `HKG_PLP_58`):**
+  - `HKG_PLP_37`, `PLP_43`: Phiên Công bố chạy phiếu trước là PASS.
+  - `HKG_PLP_57`: Kiểm tra Hủy phiên khi phiếu đang chạy → hiện cảnh báo, chọn Hướng 1 (Bỏ qua) → phiên «Đã hủy», phiếu vẫn chạy độc lập.
+  - `HKG_PLP_57b`: Kiểm tra Hủy phiên khi phiếu đang chạy → hiện cảnh báo, chọn Hướng 2 (Đi đến màn phiếu) → điều hướng đến danh sách phiếu để chọn dừng phiếu.
+  - `HKG_PLP_58`: Kết thúc phiên khi phiếu đang chạy → phiên «Hoàn thành», phiếu vẫn chạy độc lập đến khi người dùng vào kết thúc thủ công.
+
 
 

@@ -254,7 +254,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 **Hạn chế đã ghi trong tài liệu test:** *«Chưa tích hợp với Tham gia phiên họp nên chưa khởi chạy
 được phiếu từ nơi sử dụng (Phiên họp)»*.
 
-Đã tích hợp phiếu vào phiên từ 2026-10-08 (`D-27`). Case chạy phiếu trong phiên **chấm Pass/Fail**, không còn Blocked mặc định. Vẫn phải xác nhận tham gia hoặc đồng ý ủy quyền rồi mới được khởi chạy phiếu, biểu quyết, xem kết quả (`D-04` mục 3). Phiên đã Công bố cho phép chạy phiếu trước; khi phiên kết thúc thì phiếu vẫn tiếp tục chạy, người dùng vào chính phiếu đó để kết thúc (**`D-39`**, đóng `Q-HKG-182`).
+Đã tích hợp phiếu vào phiên từ 2026-10-08 (`D-27`). Case chạy phiếu trong phiên **chấm Pass/Fail**, không còn Blocked mặc định. Vẫn phải xác nhận tham gia hoặc đồng ý ủy quyền rồi mới được khởi chạy phiếu, biểu quyết, xem kết quả (`D-04` mục 3). Phiên đã Công bố cho phép chạy phiếu trước; khi phiên kết thúc thì phiếu vẫn tiếp tục chạy, người dùng vào chính phiếu đó để kết thúc thủ công. Khi **hủy phiên họp** mà phiếu vẫn đang chạy, hệ thống phải **hiển thị cảnh báo** với 2 hướng xử lý: (1) Bỏ qua để chỉ hủy phiên họp, phiếu vẫn chạy độc lập; (2) Đi đến màn phiếu để người dùng chọn dừng phiếu (**`D-39`**, đóng `Q-HKG-182`).
 
 **Nguồn:** `Test report Quản lý phiếu biểu quyết.xlsx` · `Test Report Quản lý mẫu phiếu biểu quyết.xlsx` · `D-10` · `D-12` · `D-14`
 
