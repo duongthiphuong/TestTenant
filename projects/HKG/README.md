@@ -33,17 +33,23 @@ ví dụ vừa là thành phần tham dự vừa là người nhận ủy quyề
 |---|---|---|---|
 | **Chủ trì** | người chủ tọa phiên họp | điều hành: bắt đầu/kết thúc họp, bắt đầu/kết thúc nội dung, duyệt & chỉ định phát biểu, chạy phiếu, ghi kết luận | `chu_tri` |
 | **Thư ký** | thư ký cuộc họp | gần như bằng Chủ trì: điểm danh hộ, thêm/duyệt tài liệu, thêm diễn biến, ghi kết luận | `thu_ky` |
-| **Người quản trị cuộc họp** | admin của phiên họp | **làm được tất cả thao tác** — `UpdateSuper`, sửa mọi tài liệu, chỉnh trạng thái người tham gia | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Người duyệt tài liệu** | người có quyền duyệt theo chủ đề | duyệt / từ chối duyệt tài liệu gửi lên phiên họp | ⚠ CHƯA CÓ — Q-HKG-01 |
-| **Người chuẩn bị tài liệu** | cán bộ soạn tài liệu | thêm tài liệu, gửi duyệt, thu hồi | ⚠ CHƯA CÓ — Q-HKG-01 |
+| **Người quản trị cuộc họp** | admin của phiên họp | **làm được tất cả thao tác** — `UpdateSuper`, sửa mọi tài liệu, chỉnh trạng thái người tham gia. Trên hệ = role «Quản trị phiên họp» (`D-36` R-33) | `quan_tri` |
+| **Người duyệt tài liệu** | người có quyền duyệt theo chủ đề | duyệt / từ chối duyệt tài liệu gửi lên phiên họp | `nguoi_duyet_tl` |
+| **Người chuẩn bị tài liệu** | cán bộ soạn tài liệu | thêm tài liệu, gửi duyệt, thu hồi | `nguoi_chuan_bi_tl` |
 | **Hỗ trợ** | kỹ thuật viên trực phiên họp | xem mọi thứ + **thực hiện hỗ trợ**; **không** thêm/sửa tài liệu cuộc họp | `ho_tro` |
 | **Cá nhân / Đơn vị / Nhóm tham gia** | người được mời | xác nhận tham dự · báo vắng · ủy quyền · biểu quyết · ghi chú cá nhân | `thanh_vien` |
-| **Khách mời** | người ngoài đơn vị | như người tham gia nhưng **điểm danh cá nhân**, không có quyền đơn vị | ⚠ CHƯA CÓ — Q-HKG-01 |
+| **Khách mời** | người ngoài đơn vị | như người tham gia nhưng **điểm danh cá nhân**, không có quyền đơn vị | `khach_moi` — user đăng nhập được, **không** gắn đơn vị (2026-10-14) |
 | **Người đại diện đơn vị** | người quản lý lịch của đơn vị | thay mặt đơn vị: xác nhận tham dự · báo vắng · **ủy quyền thành viên trong đơn vị đi thay** | `quan_ly` — được duyệt/từ chối/công bố khi có quyền Duyệt phiên họp (`D-24`, `D-31` R-16); xác minh thực tế qua HKG_VDP_08 |
-| **Người được ủy quyền** | người đi họp thay | **đồng ý** hoặc **từ chối** ủy quyền; đồng ý rồi mới có quyền như người tham dự | ⚠ CHƯA CÓ — Q-HKG-01 |
+| **Người được ủy quyền** | người đi họp thay | **đồng ý** hoặc **từ chối** ủy quyền; đồng ý rồi mới có quyền như người tham dự | `nguoi_uy_quyen` |
 
+Mật khẩu và tên đăng nhập nằm trong `account.md` (gitignore). Ngoài 10 vai trò còn `admin_A` — admin hệ thống, dùng để dựng dữ liệu test.
+
+> Vai **trong một phiên** (ai là chủ trì, thư ký, người duyệt, người chuẩn bị…) được **gán lúc tạo phiên**, không phải role hệ thống (`D-22`). Role hệ thống chỉ quyết định user đăng nhập được và thấy menu nào.
+>
 > Ngoài vai trò *trong phiên họp*, còn quyền ở cấp hệ thống: **Quyền quản lý lịch của đơn vị** —
-> đây là người **duyệt / từ chối / hủy phiên họp**, khác với Chủ trì. Đừng nhầm hai thứ.
+> đây là người **duyệt / từ chối / hủy phiên họp**, khác với Chủ trì. Trên bộ test, đó là `quan_ly`. Đừng nhầm hai thứ.
+>
+> ⚠ Q-HKG-01 còn lại: chưa có **đơn vị thứ hai** (và user thuộc đơn vị đó) cho case ủy quyền cấp đơn vị. Mười vai trò ở bảng trên đã có tài khoản.
 
 **Nguồn:** `Thao tác cho từng thành phần tham gia.xlsx` (4 sheet: màn hình chờ · màn quản trị ·
 màn tham gia · phân tích ủy quyền) · `Phân tích nghiệp vụ tham gia cuộc họp.docx`
@@ -85,6 +91,18 @@ trong thư mục tài liệu.
 ---
 
 ## 4. Luồng nghiệp vụ chính
+
+Đi một vòng, theo đúng một phiên họp. Mỗi bước ghi alias đang dùng trên bộ test.
+
+1. **Tạo phiên (Bản nháp).** Người tạo nhập tiêu đề, giờ, phòng, loại phiên, giấy mời, rồi gán thành phần: `chu_tri`, `thu_ky`, `thanh_vien`, `ho_tro`, có thể thêm `khach_moi`, `nguoi_duyet_tl`, `nguoi_chuan_bi_tl`, `quan_tri`. Trên bộ test, `admin_A` thường dựng phiên hộ.
+2. **Gửi duyệt → Chờ duyệt.** Người tạo bấm Gửi duyệt. Người có quyền duyệt phiên nhận thông báo.
+3. **Duyệt → Công bố.** `quan_ly` (quyền Duyệt phiên họp) duyệt. Hệ thống gửi lời mời tới mọi thành phần. `admin_A` có nút Công bố thẳng, không qua duyệt (`D-25`).
+4. **Người được mời phản hồi** trên màn hình chờ, trước giờ họp: `thanh_vien` xác nhận tham dự, hoặc báo vắng, hoặc ủy quyền cho `nguoi_uy_quyen`. `nguoi_uy_quyen` phải **Đồng ý** thì mới được vào họp như người dự; Từ chối thì phiên biến mất khỏi lịch của họ. Nếu mời cả đơn vị, `quan_ly` ủy quyền cho một thành viên trong đơn vị.
+5. **Chuẩn bị tài liệu**, có thể song song với bước 2–4. `chu_tri` / `thu_ky` thêm tài liệu thì tài liệu **đã duyệt** ngay. `nguoi_chuan_bi_tl` hoặc thành viên khác thêm thì tài liệu **chờ duyệt**. `nguoi_duyet_tl` duyệt hoặc từ chối **theo chủ đề** được gán, không phải duyệt chung mọi tài liệu.
+6. **Tới giờ, vào phòng.** `chu_tri` hoặc `thu_ky` bấm Bắt đầu → phiên **Đang diễn ra**. Điểm danh (tự bấm, hoặc chủ trì/thư ký/quản trị điểm danh hộ). Rồi Bắt đầu từng nội dung: phát biểu, biểu quyết, ghi diễn biến, ghi kết luận. `ho_tro` xử lý yêu cầu hỗ trợ, không thêm tài liệu cuộc họp. `khach_moi` điểm danh cá nhân, không mang quyền đơn vị.
+7. **Kết thúc hoặc hủy.** `chu_tri` / `thu_ky` bấm Kết thúc → **Đã kết thúc**, không sửa, không khôi phục. Người tạo hoặc `quan_ly` hủy phiên **Công bố** → **Đã hủy**, cũng không sửa.
+
+Từ chối ở bước 3 đưa phiên về Bản nháp để sửa rồi gửi duyệt lại. Sửa phiên đã Công bố mà đụng thời gian hoặc địa điểm thì phải duyệt lại (`D-36` R-28).
 
 ### 4.1 Vòng đời phiên họp
 
@@ -237,9 +255,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 **Hạn chế đã ghi trong tài liệu test:** *«Chưa tích hợp với Tham gia phiên họp nên chưa khởi chạy
 được phiếu từ nơi sử dụng (Phiên họp)»*.
 
-> 🔨 **Đang được gỡ.** QA thông báo 2026-08-19: **sắp tích hợp Phiếu biểu quyết vào module Meeting**
-> (xem `decisions.md` D-04). Case chạy phiếu **từ trong phiên họp** hiện là **`BLOCKED`, không phải
-> `FAIL`** cho tới khi build có chức năng.
+Đã tích hợp phiếu vào phiên từ 2026-10-08 (`D-27`). Case chạy phiếu trong phiên **chấm Pass/Fail**, không còn Blocked mặc định. Vẫn phải xác nhận tham gia hoặc đồng ý ủy quyền rồi mới được khởi chạy phiếu, biểu quyết, xem kết quả (`D-04` mục 3). Phiếu đang chạy khi phiên bị hủy / xóa / kết thúc vẫn treo `Q-HKG-182`.
 
 **Nguồn:** `Test report Quản lý phiếu biểu quyết.xlsx` · `Test Report Quản lý mẫu phiếu biểu quyết.xlsx` · `D-10` · `D-12` · `D-14`
 
@@ -272,7 +288,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 | **Reset DB 2026-10** | Hệ đã reset dữ liệu cùng đợt deploy FE mới: mất toàn bộ user test, `QA_Qc`, `QA_QC2`, phiên `QA-AUTOTEST-*`. Đã seed lại 2026-10-06 — xem §7 · `D-21` · `D-22` |
 | **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
 | **Hệ khác cùng tồn tại** | Không có — chỉ một hệ (QA xác nhận 2026-08-19) |
-| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `ho_tro` · `thu_ky` · `thanh_vien` · `quan_ly` · `nguoi_duyet_tl` · `nguoi_uy_quyen` · ⚠ Q-HKG-01 còn thiếu vài vai trò. 7 user (trừ `admin_A`) **tạo lại** 2026-10-06 bằng `seed-users-imeeting.js` (`D-22`) |
+| Tài khoản | `account.md` (gitignore) — `admin_A` · `chu_tri` · `thu_ky` · `quan_tri` · `nguoi_duyet_tl` · `nguoi_chuan_bi_tl` · `ho_tro` · `thanh_vien` · `khach_moi` · `quan_ly` · `nguoi_uy_quyen`. Đủ 10 vai trò tài liệu. ⚠ Q-HKG-01 còn **đơn vị thứ hai**. Tạo lại: `node projects/HKG/seed-users-imeeting.js` (`D-22`, bổ sung 2026-10-14) |
 | **Được mutate dữ liệu** | **CÓ — tự do** |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** — dữ liệu giả |
 
@@ -293,7 +309,7 @@ có lịch quét.
 | `QA-AUTOTEST-FIX-QC2` — phiên **Công bố**, cùng 6 thành phần | thay `QA_QC2` — **tiêu hao**: Bắt đầu phiên, tài liệu (SM_08, recheck L-01/L-02). Dùng xong → `--reset-qc2` để tạo lại | QA (Phuong) | `--purge` · `--reset-qc2` |
 | `QA-AUTOTEST-SEED-KEEP-SOURCE` — phiên **Bản nháp** | nguồn Sao chép ổn định (SM_85, REG_010) | QA (Phuong) | `--purge` |
 | `QA-AUTOTEST-FIX-LOAI-W2` — Loại phiên họp **Hoạt động** (seed 2026-10-12) | thay «Phiên họp Thường kỳ UBND» (đang **Không hoạt động**, không đảo được từ phía QA) làm Loại cho mọi phiên QA-AUTOTEST wave 2+ | QA (Phuong) | ⚠ **chưa có cờ dọn trong script** — dọn tay ở `/admin/meetings/types`; chưa có lịch quét |
-| 7 user `QA-AUTOTEST <vai trò>` (alias trong `account.md`) | tài khoản test các vai trò — DB reset làm mất (`D-22`) | QA (Phuong) | `node projects/HKG/seed-users-imeeting.js --purge` |
+| 10 user `QA-AUTOTEST <vai trò>` (alias trong `account.md`, trừ `admin_A`) | tài khoản test các vai trò — DB reset làm mất (`D-22`) | QA (Phuong) | `node projects/HKG/seed-users-imeeting.js --purge` |
 
 **Lịch quét:** đầu mỗi đợt test chạy `seed-users-imeeting.js` rồi `seed-fixtures-imeeting.js` (idempotent —
 chỉ tạo cái còn thiếu, in trạng thái hiện tại). Fixture lệch trạng thái (vd FIX-QC không còn Công bố) →
@@ -308,7 +324,7 @@ Thời gian 2 phiên FIX: 08:00 06/10/2026 → 17:00 05/12/2026 — **hết hạ
 |---|---|
 | `decisions.md` | nghiệp vụ/kỹ thuật đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/` | câu hỏi còn treo — **Q-HKG-01** (đủ bộ 10 vai trò — đã có `admin_A` trong `account.md`) · **Q-HKG-10** (link Figma xlsx khi có UI) |
+| `pending/` | câu hỏi còn treo — **Q-HKG-01** (đủ 10 vai trò; còn thiếu đơn vị thứ hai) · **Q-HKG-108** (danh sách ủy quyền) · **Q-HKG-182** (phiếu khi phiên đổi trạng thái) · **Q-HKG-10** (link Figma xlsx khi có UI) |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/HKG_doc/` | tài liệu nguồn khách gửi, giữ nguyên cấu trúc |
 | `docs/figma/` | snapshot Figma (`.md`) + `REVIEW-mobile-vs-desktop.md` — đọc trước khi gen TC UI |

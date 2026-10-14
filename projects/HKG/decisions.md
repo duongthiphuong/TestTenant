@@ -378,3 +378,9 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Còn mở (4 câu — cần người thật):** Q-HKG-01 (bộ tài khoản còn thiếu — QA cấp) · Q-HKG-10 (link Figma xlsx — QA giữ treo) · Q-HKG-108 (danh sách «có thể ủy quyền» rỗng: nguồn dữ liệu — Dev) · Q-HKG-182 (phiếu đang chạy khi phiên hủy / xóa / kết thúc — BA; 28 TC).
 - **Hệ quả TC:** các lá treo vì những câu trên chuyển sang **chấm theo R-26…R-40** ở lượt run-tc kế tiếp. **Đã áp lên xlsx 2026-10-13** (K-06) qua `testcases/imeeting/tc-data/quy-chuan.js` (+83 dòng D-36, marker gộp nhiều mã): lá còn marker PENDING giảm **265 → 13** (chỉ còn Q-HKG-01 ×5, 108 ×4, 182 ×6 — đúng 3 câu còn mở có TC); 2939 TC không đổi, 324 kết quả chạy (cột K/L) giữ nguyên.
 - **Chưa kiểm được:** PDF `ecabinet_hdsd_*_v2.4.pdf`, `.vsdx`, `.mdj` (không có công cụ đọc); câu nào cần các file này đã chọn nguồn khác ở trên.
+
+### D-37 · Đủ 10 vai trò có tài khoản đăng nhập (Q-HKG-01 còn đơn vị thứ hai)
+- **Chốt:** 2026-10-14 · QA (Phuong) — «tự tạo tài khoản theo role».
+- **Đã tạo trên stag** (`seed-users-imeeting.js`, login về `/admin`): `quan_tri` (role hệ «Quản trị phiên họp», đơn vị Phòng Công nghệ thông tin) · `nguoi_chuan_bi_tl` (Cán bộ, cùng đơn vị) · `khach_moi` (Cán bộ, **không** gắn đơn vị). Bảy alias cũ vẫn đăng nhập được.
+- **Chưa đóng Q-HKG-01:** chưa có đơn vị thứ hai và user thuộc đơn vị đó.
+- **Mật khẩu:** chỉ trong `account.md`. Báo cáo chỉ ghi alias.

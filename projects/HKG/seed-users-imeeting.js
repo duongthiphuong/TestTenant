@@ -1,10 +1,9 @@
 /**
- * Seed lại 7 user test trên hệ iMeeting (DB reset 2026-10) — QA chọn «Tạo lại 7 user» 2026-10-06.
- * Username/mật khẩu lấy NGUYÊN từ account.md (không sinh secret mới). Email giả `<username>@qa-autotest.local`.
- * Idempotent: user đã tồn tại → bỏ qua. Log chỉ in alias (D-04).
+ * Seed user test trên hệ iMeeting. Username/mật khẩu lấy NGUYÊN từ account.md (không sinh secret mới).
+ * Email giả `<username>@qa-autotest.local`. Idempotent: user đã tồn tại → bỏ qua. Log chỉ in alias (D-04).
  *
  *   node projects/HKG/seed-users-imeeting.js           # tạo + verify đăng nhập
- *   node projects/HKG/seed-users-imeeting.js --purge   # xoá 7 user này (cờ dọn fixture — D-01)
+ *   node projects/HKG/seed-users-imeeting.js --purge   # xoá các user trong USERS (cờ dọn fixture — D-01). Không đụng admin_A.
  */
 const path = require('path');
 const fs = require('fs');
@@ -26,10 +25,13 @@ fs.mkdirSync(OUT, { recursive: true });
 const USERS = [
   { alias: 'chu_tri', name: 'QA-AUTOTEST Chủ trì', roles: ['Lãnh đạo'] },
   { alias: 'thu_ky', name: 'QA-AUTOTEST Thư ký', roles: ['Cán bộ'] },
+  { alias: 'quan_tri', name: 'QA-AUTOTEST Quản trị phiên', roles: ['Quản trị phiên họp'] },
+  { alias: 'nguoi_duyet_tl', name: 'QA-AUTOTEST Người duyệt TL', roles: ['Cán bộ'] },
+  { alias: 'nguoi_chuan_bi_tl', name: 'QA-AUTOTEST Chuẩn bị TL', roles: ['Cán bộ'] },
   { alias: 'ho_tro', name: 'QA-AUTOTEST Hỗ trợ', roles: ['Cán bộ'] },
   { alias: 'thanh_vien', name: 'QA-AUTOTEST Thành viên', roles: ['Cán bộ'] },
+  { alias: 'khach_moi', name: 'QA-AUTOTEST Khách mời', roles: ['Cán bộ'], noOu: true },
   { alias: 'quan_ly', name: 'QA-AUTOTEST Quản lý lịch', roles: ['Quản lý lịch của đơn vị'] },
-  { alias: 'nguoi_duyet_tl', name: 'QA-AUTOTEST Người duyệt TL', roles: ['Cán bộ'] },
   { alias: 'nguoi_uy_quyen', name: 'QA-AUTOTEST Người được ủy quyền', roles: ['Cán bộ'] },
 ];
 
@@ -112,7 +114,7 @@ async function login(page, acc) {
         isActive: true,
         lockoutEnabled: false,
         roleNames: u.roles,
-        organizationUnitIds: [ou.id],
+        organizationUnitIds: u.noOu ? [] : [ou.id],
       });
       row.createStatus = c.status;
       if (c.status >= 300) row.createError = (c.json && c.json.error && c.json.error.message) || c.text;

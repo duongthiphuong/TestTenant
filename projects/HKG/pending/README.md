@@ -49,7 +49,8 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Cập nhật 2026-10-06:** reset DB khi lên FE iMeeting làm mất mọi user test → **tạo lại 7 user** (`D-22`);
   fixture `QA_Qc` → `QA-AUTOTEST-FIX-QC` (`D-21`). Vai trò còn thiếu như cũ.
 - **Cập nhật 2026-08-28:** bổ sung **47 TC** (`HKG_SM_59`…`105`) — gap · shell · Missing Jordan · admin smoke. Tổng **105 TC**. Xem `blueprint_HKG_full_20260828.md` Phụ lục B.
-- **Cần ai trả lời:** QA (bổ sung phần còn thiếu rồi đóng Q-HKG-01)
+- **Cập nhật 2026-10-14 · QA (Phuong):** đủ 10 vai trò đăng nhập được (`quan_tri`, `nguoi_chuan_bi_tl`, `khach_moi` tạo mới; các alias còn lại đã có). `khach_moi` không gắn đơn vị. **Vẫn treo** phần đơn vị thứ hai + user thuộc đơn vị đó (ủy quyền cấp đơn vị). Chưa đóng.
+- **Cần ai trả lời:** QA (còn đơn vị thứ hai)
 - **Gửi kèm khi hỏi:** danh sách 10 vai trò ở `README.md` §2, và ghi rõ cần cả tài khoản có
   **quyền quản lý lịch đơn vị** (người duyệt phiên họp) — quyền này ở cấp hệ thống, không phải vai
   trò trong phiên họp, rất dễ bị bỏ sót khi cấp tài khoản.
