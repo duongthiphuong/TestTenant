@@ -254,7 +254,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 **Hạn chế đã ghi trong tài liệu test:** *«Chưa tích hợp với Tham gia phiên họp nên chưa khởi chạy
 được phiếu từ nơi sử dụng (Phiên họp)»*.
 
-Đã tích hợp phiếu vào phiên từ 2026-10-08 (`D-27`). Case chạy phiếu trong phiên **chấm Pass/Fail**, không còn Blocked mặc định. Vẫn phải xác nhận tham gia hoặc đồng ý ủy quyền rồi mới được khởi chạy phiếu, biểu quyết, xem kết quả (`D-04` mục 3). Phiếu đang chạy khi phiên bị hủy / xóa / kết thúc vẫn treo `Q-HKG-182`.
+Đã tích hợp phiếu vào phiên từ 2026-10-08 (`D-27`). Case chạy phiếu trong phiên **chấm Pass/Fail**, không còn Blocked mặc định. Vẫn phải xác nhận tham gia hoặc đồng ý ủy quyền rồi mới được khởi chạy phiếu, biểu quyết, xem kết quả (`D-04` mục 3). Phiên đã Công bố cho phép chạy phiếu trước; khi phiên kết thúc thì phiếu vẫn tiếp tục chạy, người dùng vào chính phiếu đó để kết thúc (**`D-39`**, đóng `Q-HKG-182`).
 
 **Nguồn:** `Test report Quản lý phiếu biểu quyết.xlsx` · `Test Report Quản lý mẫu phiếu biểu quyết.xlsx` · `D-10` · `D-12` · `D-14`
 
@@ -323,7 +323,7 @@ Thời gian 2 phiên FIX: 08:00 06/10/2026 → 17:00 05/12/2026 — **hết hạ
 |---|---|
 | `decisions.md` | nghiệp vụ/kỹ thuật đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/` | câu hỏi còn treo — **Q-HKG-182** (phiếu khi phiên đổi trạng thái) · **Q-HKG-10** (link Figma xlsx khi có UI) |
+| `pending/` | câu hỏi còn treo — duy nhất **Q-HKG-10** (link Figma xlsx khi có UI) |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/HKG_doc/` | tài liệu nguồn khách gửi, giữ nguyên cấu trúc |
 | `docs/figma/` | snapshot Figma (`.md`) + `REVIEW-mobile-vs-desktop.md` — đọc trước khi gen TC UI |

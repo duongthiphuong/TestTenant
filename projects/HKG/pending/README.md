@@ -27,18 +27,12 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - Q-HKG-108 (danh sách ủy quyền chỉ hiện người cùng đơn vị chưa được mời).
 - Q-HKG-01 (đã có đủ 10 vai trò + Đơn vị thứ hai `Phòng Hành chính - Tổ chức` kèm user `dv2_user` / `QA_dv2` đăng nhập thành công).
 
----
-### Câu còn mở (2) — cần người thật
-
-
-### Q-HKG-182 · Phiếu trong phiên × trạng thái phiên
-- **Điền vào:** wave 5: HKG_PLP_27, HKG_PLP_28, HKG_PLP_31, HKG_PLP_36, HKG_PLP_37, HKG_PLP_38, HKG_PLP_40, HKG_PLP_41, HKG_PLP_42, HKG_PLP_43, HKG_PLP_46, HKG_PLP_47, HKG_PLP_48, HKG_PLP_49, HKG_PLP_50, HKG_PLP_52, HKG_PLP_53, HKG_PLP_54, HKG_PLP_56, HKG_PLP_57, HKG_PLP_58, HKG_PLP_59, HKG_PLP_60, HKG_PLP_61, HKG_PLP_62, HKG_PLP_63, HKG_PLP_64, HKG_PLP_65
-- **Phát sinh:** blueprint wave 5 §10 · QA duyệt 2026-10-08 · mở rộng theo Jordan W5 #76 (mọi case dựng bằng chạy phiếu khi phiên còn Công bố)
-- **Vấn đề:** Chạy phiếu khi phiên mới Công bố / nội dung chưa bắt đầu có được không (Observed: được)? Hủy / xóa / kết thúc phiên khi phiếu đang chạy thì phiếu ra sao? Phiếu còn gắn phiên hay về «Độc lập»?
-- **Ảnh hưởng:** 28 TC wave 5 — 5 TC ghi nhận (PLP_37, 43, 56, 57, 58); 23 TC còn lại dựng bằng chạy phiếu lúc phiên Công bố, build chặn → Blocked
-- **Cần ai:** QA hẹn confirm sau (2026-10-14) / BA
+**Đã đóng 2026-10-14 → D-39 (QA confirm vòng đời phiếu biểu quyết):**
+- Q-HKG-182 (phiên đã Công bố cho phép chạy phiếu trước; khi phiên kết thúc thì phiếu vẫn tiếp tục chạy, user vào chính phiếu đó để kết thúc).
 
 ---
+### Câu còn mở (1) — cần người thật
+
 
 ### Q-HKG-10 · Link Figma trên xlsx
 - **Điền vào:** `README.md` §8 bảng Figma — điền link cho các dòng đang thiếu link trong xlsx

@@ -375,19 +375,26 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 | R-39 | **Danh bạ:** theo R-18 (id, tên; không lộ SĐT / email). | 257 |
 | R-40 | **Màn quản trị cũ / hạ tầng:** menu không có → **ngoài phạm vi** như R-15 / R-25; Cấu hình biểu mẫu nay là «Biểu mẫu» (`/admin/dynamic-forms`), Cập nhật APK nay là «Tải ứng dụng» (`/admin/download-app`), Người dùng ở trang MVC `/Identity/Users` (D-34) · ngưỡng tải lên = **50 × 1024² byte** (R-10) · thông báo (mail / in-app) theo R-12; SMS «chưa có» (R-19) · hết phiên đăng nhập / khóa tài khoản: **ghi số đo**; tra ABP chỉ thấy tên cài đặt `Abp.Identity.Lockout.*`, không thấy giá trị mặc định → không tự đặt ngưỡng (K-01); thông báo khóa dùng chung như sai mật khẩu (R-8); **không chạy dò mật khẩu** trên môi trường dùng chung. | 22 · 25 · 26 · 37 · 39 · 40 · 45 |
 
-- **Còn mở (3 câu — cần người thật):** Q-HKG-01 (chờ chạy script tạo đơn vị thứ hai) · Q-HKG-10 (link Figma xlsx — QA giữ treo) · Q-HKG-182 (phiếu đang chạy khi phiên hủy / xóa / kết thúc — QA hẹn confirm sau; 28 TC).
+- **Còn mở (1 câu — cần người thật):** Q-HKG-10 (link Figma xlsx — QA giữ treo đến khi có UI).
 
-### D-37 · Đủ 10 vai trò có tài khoản đăng nhập (Q-HKG-01 còn đơn vị thứ hai)
+### D-37 · Đủ 10 vai trò có tài khoản đăng nhập (Q-HKG-01 đóng ở D-38)
 - **Chốt:** 2026-10-14 · QA (Phuong) — «tự tạo tài khoản theo role».
 - **Đã tạo trên stag** (`seed-users-imeeting.js`, login về `/admin`): `quan_tri` (role hệ «Quản trị phiên họp», đơn vị Phòng Công nghệ thông tin) · `nguoi_chuan_bi_tl` (Cán bộ, cùng đơn vị) · `khach_moi` (Cán bộ, **không** gắn đơn vị). Bảy alias cũ vẫn đăng nhập được.
-- **Chưa đóng Q-HKG-01:** chưa có đơn vị thứ hai và user thuộc đơn vị đó.
 - **Mật khẩu:** chỉ trong `account.md`. Báo cáo chỉ ghi alias.
 
-### D-38 · Chốt danh sách ủy quyền (đóng Q-HKG-108), duyệt tạo Đơn vị 2, scope NTH & TLP (2026-10-14)
+### D-38 · Chốt danh sách ủy quyền (đóng Q-HKG-108), tạo Đơn vị 2 (đóng Q-HKG-01), scope NTH & TLP (2026-10-14)
 - **Chốt:** 2026-10-14 · QA (Phuong) xác nhận qua đợt rà soát câu hỏi.
 - **Q-HKG-108 (ĐÃ ĐÓNG):** Danh sách «Cá nhân/đơn vị có thể ủy quyền» chỉ hiển thị tài khoản **CÙNG ĐƠN VỊ nhưng CHƯA ĐƯỢC MỜI** vào phiên họp. Trước đó danh sách rỗng là do toàn bộ tài khoản test trong đơn vị đều đã được gán vào phiên. Tiền điều kiện cho case ủy quyền: giữ `nguoi_uy_quyen` ngoài danh sách mời để người này xuất hiện trong danh sách nhận ủy quyền.
-- **Q-HKG-01 (Đơn vị thứ hai):** QA duyệt cho phép Agent dùng tài khoản `admin_A` tự tạo Đơn vị thứ hai (`QA-AUTOTEST Đơn vị 2`) và tài khoản trực thuộc qua API để kiểm thử ủy quyền cấp đơn vị và xem tài liệu chéo.
+- **Q-HKG-01 (ĐÃ ĐÓNG):** QA duyệt cho phép Agent tự tạo Đơn vị thứ hai qua API admin_A. Đã chạy `seed-don-vi-thu-hai.js` gán thành công tài khoản `dv2_user` (`QA_dv2`) vào `Phòng Hành chính - Tổ chức` (đăng nhập OK vào `/admin`).
 - **TLP (Trong phiên - Tài liệu):** Dựng sẵn tài liệu từ form cập nhật ngoài Admin để kiểm thử các case Xem/Tải/Duyệt; 54 case Thêm trong phòng (`HKG_TLP_53`–`108`) bị HTTP 415 / toast «Chức năng đang phát triển» đánh dấu `BLOCKED (Chức năng đang phát triển)` gửi Dev/BA.
 - **NTH (Nhắn tin & Hỗ trợ):** Web hiện tại chưa có tính năng này (chức năng đang phát triển / chỉ có trên Mobile). Đánh nhãn `PENDING_BUILD` cho 18 case `HKG_NTH_*`.
 - **Kế hoạch Automation:** Tạm hoãn viết script run test theo yêu cầu của QA (2026-10-14), tập trung rà soát và ổn định dữ liệu/kết quả hiện có.
+
+### D-39 · Vòng đời phiếu biểu quyết khi phiên đổi trạng thái — Đóng Q-HKG-182 (2026-10-14)
+- **Chốt:** 2026-10-14 · QA (Phuong).
+- **Q-HKG-182 (ĐÃ ĐÓNG):**
+  1. **Phiên đã Công bố:** Cho phép khởi chạy phiếu biểu quyết trước (kể cả khi phiên chưa bắt đầu / nội dung chưa diễn ra).
+  2. **Phiên kết thúc:** Phiếu biểu quyết **vẫn tiếp tục chạy** (không bị tự động kết thúc hay đóng theo phiên họp). Khi người dùng muốn kết thúc phiếu thì phải truy cập vào chính phiếu biểu quyết đó để bấm Kết thúc.
+- **Hệ quả 28 TC Wave 5:** Các case dựng bằng cách chạy phiếu lúc phiên còn Công bố (`HKG_PLP_37`, `PLP_43`, v.v.) được xác nhận là hành vi chuẩn nghiệp vụ (PASS), không còn bị vướng cờ PENDING; case `HKG_PLP_58` kiểm tra khi kết thúc phiên thì phiếu vẫn tiếp tục chạy độc lập đến khi user vào kết thúc phiếu.
+
 
