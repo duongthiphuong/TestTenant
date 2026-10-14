@@ -3,10 +3,10 @@
 ## Dấu vân tay môi trường
 - URL đã bắn vào: https://hopkhonggiay.ddns.net
 - Commit / phiên bản: c933c09 · bundle app-DGInWKRp.js   | Tài khoản: admin_A, chu_tri, thu_ky, thanh_vien
-- Thời điểm: 2026-10-13T15:46:57.022Z → 2026-10-13T17:01:28.717Z
+- Thời điểm: 2026-10-13T15:46:57.022Z → 2026-10-13T17:06:00.575Z
 
 - Run ID: 202610132246 | Môi trường: stag
-- Tiến độ: 38 case · PASS 10 · FAIL 11 · BLOCKED 17 · INVALIDATED 0 · NOT-RUN 0
+- Tiến độ: 41 case · PASS 10 · FAIL 11 · BLOCKED 20 · INVALIDATED 0 · NOT-RUN 0
 - Cổng dụng cụ đo: ĐẠT — 4 alias, phiên mẫu  ·  Vệ sinh dữ liệu: —
 
 ## FAIL
@@ -160,6 +160,21 @@
 - Priority: P2 · blockedCause: FEATURE
 - Thực tế: thu_ky (cửa sổ 2) có KL1/KL2 = false/false nhưng KHÔNG có nút edit trên kết luận của chu_tri (Q-HKG-208) → vế thao tác trên dòng đã xóa Blocked theo TC, ghi nhận. chu_tri xóa KL1: mất = true.
 - Dọn: QA-AUTOTEST KL_99 202610132246…: không có; còn 0 dòng (đọc lại sau dọn)
+
+### HKG_KL_100 — Cửa sổ 2 xóa lại kết luận đã bị chu_tri xóa
+- Priority: P2 · blockedCause: FEATURE
+- Thực tế: thu_ky (cửa sổ 2) có KL1/KL2 = false/false nhưng KHÔNG có nút delete trên kết luận của chu_tri (Q-HKG-208) → vế thao tác trên dòng đã xóa Blocked theo TC, ghi nhận. chu_tri xóa KL1: mất = true.
+- Dọn: QA-AUTOTEST KL_100 202610132246…: không có; còn 0 dòng (đọc lại sau dọn)
+
+### HKG_KL_101 — «Hủy phiên họp» khi chu_tri đang mở tab Kết luận, rồi tạo kết luận
+- Priority: P2 · blockedCause: FEATURE
+- Thực tế: chu_tri không vào được phòng của phiên B.
+- Dọn: QA-AUTOTEST KL_101 202610132246…: không có; còn 0 dòng (đọc lại sau dọn)
+
+### HKG_KL_89 — Phiên đã kết thúc: chu_tri / thanh_vien còn thấy, còn thêm-sửa-xóa?
+- Priority: P2 · blockedCause: TOOL
+- Thực tế: Ngoại lệ khi chạy: page.evaluate: Target crashed 
+- Dọn: CLEANUP_FAILED page.evaluate: Target crashed 
 
 ## PASS
 ### HKG_KL_10 — Phiên chưa có kết luận: trạng thái rỗng
