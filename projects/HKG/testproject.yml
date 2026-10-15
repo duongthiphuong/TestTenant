@@ -3,9 +3,8 @@
 # Target lấy từ account.md (2026-08-26). URL trong TC cũ `qctech.ddns.net:44383`
 # đã không resolve (env-gate 2026-08-27) — không dùng.
 #
-# Tài khoản: admin_A + chu_tri · ho_tro · thu_ky · thanh_vien · quan_ly (2026-08-27).
-# Q-HKG-01 còn thiếu: quản trị cuộc họp · duyệt/chuẩn bị TL · khách mời · ủy quyền.
-# Case ủy quyền / thiếu vai trò → BLOCKED (ACCOUNT), không bịa (K-01).
+# D-37/D-38 đã ghi nhận đủ alias test; account.md chứa credential cục bộ, không theo Git.
+# Sau khi pull ở máy mới phải khôi phục account.md từ nguồn bí mật trước khi chạy case đăng nhập.
 
 project: hkg
 env: stag
@@ -17,7 +16,7 @@ source:
   testcases: testcases/testcase_HKG.xlsx
 
 accounts_file: account.md
-#   Đủ cho smoke chủ trì/thành viên/thư ký; ủy quyền vẫn BLOCKED.
+#   File credential cục bộ, không commit account.md.
 
 env_gate:
   enabled: true

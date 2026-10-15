@@ -21,6 +21,12 @@ for (const s of PLAN) {
     };
   })));
 }
+// Case bổ sung theo D-39 sau review H-01: tách hướng 2 khỏi PLP_57, giữ ID đã nêu trong decisions.md.
+MAP.HKG_PLP_57b = {
+  ...MAP.HKG_PLP_57,
+  leaf: 'Hủy phiên khi phiếu đang chạy → chọn «Đi đến màn phiếu»',
+  ref: 'D-39 · Q-HKG-182 · bổ sung sau review H-01',
+};
 
 // k(id, tên, tiên quyết, test data, bước[], kỳ vọng{}, coverage)
 function k(id, caseName, pre, testData, steps, expected, coverage) {

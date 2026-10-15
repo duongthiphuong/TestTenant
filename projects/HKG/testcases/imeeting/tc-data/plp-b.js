@@ -50,9 +50,9 @@ const CASES = [
       [QTP_('chu_tri', 'PLP_36', true) + ' → ở dòng ' + P1('PLP_36') + ' bấm «Chạy phiếu»', '`PUT /api/survey/run/<id>` 200; ' + DANG_OK + ' (D-04, TDHPBQ_4)'],
       DON], 'Happy path'),
 
-  t('HKG_PLP_37', 'Chạy phiếu khi phiên còn Công bố (chưa Bắt đầu) → ghi nhận được phép', P, TD('PLP_37'),
+  t('HKG_PLP_37', 'Chạy phiếu khi phiên còn Công bố (chưa Bắt đầu) → phiếu Đang biểu quyết', P, TD('PLP_37'),
     [...DANG('PLP_37').slice(0, 3),
-      [CHAY_P('chu_tri', 'PLP_37') + '; ghi trạng thái phiên lúc bấm', GHI('Q-HKG-182', 'phiên chưa Bắt đầu có được chạy phiếu không (Observed: được)')],
+      [CHAY_P('chu_tri', 'PLP_37') + '; ghi trạng thái phiên lúc bấm', 'Phiên vẫn «Công bố»; phiếu chuyển «Đang biểu quyết» và có thể tham gia biểu quyết (D-39)'],
       DON], 'Positive'),
 
   t('HKG_PLP_38', 'thu_ky (người điều hành qua đồng bộ) xác nhận tham gia → Chạy phiếu được', PD, TD('PLP_38'),
@@ -88,10 +88,10 @@ const CASES = [
       [NUT_DONG(P1('PLP_42')) + '; chụp (không bấm Công bố)', 'Spec TDHPBQ_19, QLPLYK_250: «Công bố» chỉ có sau Kết thúc. Thấy «Công bố» cùng «Đóng phiếu» (Observed) → ' + SPEC_MM + ' (ứng viên bug, QA quyết — H-02)'],
       DON], 'UI'),
 
-  t('HKG_PLP_43', 'Chạy phiếu của ND1 khi ND1 chưa bắt đầu → ghi nhận', P, TD_ND('PLP_43'),
+  t('HKG_PLP_43', 'Chạy phiếu của ND1 khi ND1 chưa bắt đầu → phiếu Đang biểu quyết', P, TD_ND('PLP_43'),
     [[S.DUNG_PH('PLP_43', ND2()), 'Phiên «Công bố» có ND1, ND2'],
       [PL_ND1('PLP_43'), 'Phiếu ND1 tạo'],
-      [XN_('chu_tri', 'PLP_43') + ' → ' + QTP_('chu_tri', 'PLP_43', true) + ' → ở bảng ND1, dòng ' + TEN('PLP_43', 'ND1') + ' bấm «Chạy phiếu» (nếu có)', GHI('Q-HKG-182', 'chạy được không khi ND1 chưa bắt đầu')],
+      [XN_('chu_tri', 'PLP_43') + ' → ' + QTP_('chu_tri', 'PLP_43', true) + ' → ở bảng ND1, dòng ' + TEN('PLP_43', 'ND1') + ' bấm «Chạy phiếu»', 'Có nút «Chạy phiếu»; phiếu ND1 chuyển «Đang biểu quyết» dù phiên còn «Công bố» và ND1 chưa diễn ra (D-39)'],
       DON], 'Positive'),
 
   t('HKG_PLP_44', 'Phiếu gắn phiên không có «Chạy phiếu» ở `/admin/votings/surveys` (chỉ chạy qua panel)', PU, TD_UI + ' · đối chứng: phiếu độc lập ' + TEN('PLP_44', 'DL'),
@@ -175,10 +175,12 @@ const CASES = [
       [VE_PL + ' → ' + TIM_PL(P1('PLP_55')), 'P1 còn; cột Nơi sử dụng đọc đầy đủ (rê chuột / mở rộng cột) = «Độc lập» (PBQCHPH_215). Khảo sát mới thấy «Ph…» bị cắt — chưa xác nhận'],
       DON], 'Positive'),
 
-  t('HKG_PLP_56', 'Xóa phiên có phiếu Đang biểu quyết → ghi nhận trạng thái và Nơi sử dụng của phiếu', PD, TD('PLP_56'),
+  t('HKG_PLP_56', 'Hủy rồi xóa phiên có phiếu Đang biểu quyết → kiểm tra sau Hủy, ghi nhận sau Xóa', PD, TD('PLP_56'),
     [...DANG('PLP_56'),
-      ['Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → tìm ' + PH('PLP_56') + ' → Sửa → «Hủy phiên họp» → xác nhận → Xóa phiên', GN('cho xóa không; chữ báo')],
-      [MO_PL + ' → ' + TIM_PL(P1('PLP_56')), GHI('Q-HKG-182', 'trạng thái và Nơi sử dụng của P1; còn biểu quyết được không')],
+      ['Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → tìm ' + PH('PLP_56') + ' → Sửa → «Hủy phiên họp» → xác nhận cảnh báo theo HKG_PLP_57 (Hướng 1)', 'Phiên «Đã hủy»; cảnh báo có 2 hướng xử lý (D-39)'],
+      [MO_PL + ' → ' + TIM_PL(P1('PLP_56')), 'Sau Hủy, phiếu P1 vẫn «Đang biểu quyết» (D-39); bước này chỉ đọc trạng thái, chưa đo khả năng gửi biểu quyết'],
+      ['Trở lại «Phiên họp» → tìm ' + PH('PLP_56') + ' → Xóa phiên; ghi nhận thông báo và kết quả', 'Ghi nguyên văn có xóa được không và thông báo hệ thống; D-39 không chốt hệ quả của thao tác Xóa'],
+      [MO_PL + ' → ' + TIM_PL(P1('PLP_56')), 'Ghi nguyên văn trạng thái phiếu P1 (hoặc việc không còn thấy phiếu) và cột «Nơi sử dụng»; không chấm theo D-39 cho trạng thái sau Xóa'],
       DON], 'Negative'),
 
   t('HKG_PLP_57', 'Hủy phiên khi phiếu đang chạy → hiện cảnh báo, chọn «Bỏ qua» thì phiên hủy và phiếu vẫn tiếp tục chạy', PD, TD('PLP_57'),
@@ -187,7 +189,13 @@ const CASES = [
       ['Chọn hướng 1 («Bỏ qua / Chỉ hủy phiên») → xác nhận', 'Phiên «Đã hủy»'],
       [MO_PL + ' → ' + TIM_PL(P1('PLP_57')), 'Phiếu P1 vẫn ở trạng thái «Đang biểu quyết» (chạy độc lập, không bị hủy theo phiên — D-39)'],
       [PCT('thanh_vien') + ' → ' + TIM_PL(P1('PLP_57')), 'Vẫn hiện phiếu và «Tham gia biểu quyết» được; user muốn kết thúc thì vào chính phiếu để bấm Kết thúc thủ công (D-39)'],
-      ['(Kiểm tra Hướng 2): Ở popup cảnh báo bấm «Đi đến màn phiếu»', 'Hệ thống chuyển hướng tới màn danh sách phiếu biểu quyết (`/admin/votings/surveys`) để người dùng chủ động chọn dừng phiếu nào muốn dừng (D-39)'],
+      DON], 'Negative'),
+
+  t('HKG_PLP_57b', 'Hủy phiên khi phiếu đang chạy → chọn «Đi đến màn phiếu» → mở danh sách phiếu', PD, TD('PLP_57b'),
+    [...DANG('PLP_57b'),
+      ['Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → tìm ' + PH('PLP_57b') + ' → Sửa → «Hủy phiên họp»', 'Hệ thống hiển thị cảnh báo «Phiếu biểu quyết vẫn đang chạy» kèm 2 hướng xử lý (D-39)'],
+      ['Chọn hướng 2 «Đi đến màn phiếu»', 'Điều hướng đến danh sách phiếu biểu quyết `/admin/votings/surveys` để người dùng chọn phiếu cần dừng thủ công (D-39)'],
+      ['Tìm ' + P1('PLP_57b') + ' trong danh sách phiếu; ghi trạng thái phiếu và phiên', 'Ghi nguyên văn trạng thái phiếu và phiên sau điều hướng; D-39 chốt hướng điều hướng, chưa chốt trạng thái sau khi chọn hướng này'],
       DON], 'Negative'),
 
   t('HKG_PLP_58', 'Kết thúc phiên khi phiếu Đang biểu quyết → phiên Hoàn thành, phiếu vẫn tiếp tục chạy độc lập', P.concat([PRE_BD, PRE_L02]), TD('PLP_58', ' · phiên hôm nay'),
@@ -244,7 +252,7 @@ const CASES = [
   t('HKG_PLP_64', 'Luồng chính phiếu của nội dung ND1: chạy ở bảng ND1 → thanh_vien gửi → Đã biểu quyết 1, Đồng ý 1', P.concat([PRE_37]), TD_ND('PLP_64', ' · phiếu ND1 của nội dung ND1'),
     [[S.DUNG_PH('PLP_64', ND2()), 'Phiên «Công bố» có ND1, ND2'],
       [PL_ND1('PLP_64'), 'Phiếu ND1 tạo'],
-      [XN_('chu_tri', 'PLP_64') + ' → ' + QTP_('chu_tri', 'PLP_64', true) + ' → ở bảng ND1, dòng ' + TEN('PLP_64', 'ND1') + ' bấm «Chạy phiếu»', 'Phiếu ND1 «Đang biểu quyết»; bị chặn → Blocked theo Q-HKG-182'],
+      [XN_('chu_tri', 'PLP_64') + ' → ' + QTP_('chu_tri', 'PLP_64', true) + ' → ở bảng ND1, dòng ' + TEN('PLP_64', 'ND1') + ' bấm «Chạy phiếu»', 'Phiếu ND1 chuyển «Đang biểu quyết» dù ND1 chưa bắt đầu (D-39); nếu bị chặn sau khi đã xác minh tiền điều kiện → Failed'],
       [XN_('thanh_vien', 'PLP_64') + ' → ' + BQ_MC('thanh_vien', 'PLP_64', DONG_Y, 'ND1', true), 'Gửi thành công (PBQCHPH_118, TDHPBQ_7)'],
       [QTP_('chu_tri', 'PLP_64') + ' → ở bảng ND1 ' + KQ_P(TEN('PLP_64', 'ND1')), 'Đã biểu quyết 1; Đồng ý 1 — chép nguyên văn mẫu số và %'],
       DONG_KQ, DON], 'Positive'),

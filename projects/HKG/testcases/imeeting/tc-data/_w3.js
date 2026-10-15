@@ -67,7 +67,7 @@ const CHAY_XN = (id, extra = '', hau = '', ds) => CB_NAY(id, extra, hau).concat(
 
 // Ủy quyền
 const UQ = (alias, id, nguoi, hau = '') => MC(alias, id, hau) + ' → «Ủy quyền thay mặt» → mở «Danh sách cá nhân/đơn vị có thể ủy quyền» → chọn «' + nguoi + '» → Lưu';
-const PRE_UQ = '- Danh sách «có thể ủy quyền» có người nhận cần dùng (Q-HKG-108). Danh sách «Không có dữ liệu» → case này Blocked, không Failed';
+const PRE_UQ = '- Theo D-38 (Q-HKG-108), người nhận ủy quyền là tài khoản khác chính người ủy quyền, cùng đơn vị và chưa được mời vào phiên (kể cả lời mời chưa xác nhận); giữ `nguoi_uy_quyen` ngoài danh sách mời. Không có tài khoản hợp lệ trong dữ liệu test → case này Blocked (thiếu dữ liệu), không Failed';
 const PRE_DV = '- `quan_ly` đã được gán QL lịch «Phòng Công nghệ thông tin» (D-26 — `admin_A` mở `/admin/organization-unit-calendar-managers` thấy dòng «Phòng Công nghệ thông tin» — «QA-AUTOTEST Quản lý lịch»; chưa có → case này Blocked, môi trường chưa dựng) và thấy phiên đơn vị ở Lịch họp đơn vị (HKG_UQ_52 PASS; Failed/Blocked → case này Blocked, không Failed)';
 
 // Dọn: case wave 3 kết thúc ở tài khoản người dự → đăng nhập lại admin trước khi dọn

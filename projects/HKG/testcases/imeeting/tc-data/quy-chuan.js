@@ -243,7 +243,8 @@ const TABLE = `
 39|D-36|R-40|ghi|hết phiên đăng nhập: ghi số đo, không tự đặt ngưỡng
 40|D-36|R-40|ghi|khóa tài khoản sau N lần sai: ghi số đo, không chạy dò mật khẩu trên môi trường dùng chung
 45|D-36|R-40|ngoai|màn quản trị cũ không còn trên menu: ngoài phạm vi (R-15); Biểu mẫu nay ở /admin/dynamic-forms, Tải ứng dụng ở /admin/download-app
-182|D-39|—|cham|phiên Công bố cho phép chạy phiếu trước; phiên kết thúc thì phiếu vẫn tiếp tục chạy; khi hủy phiên nếu phiếu đang chạy thì hiển thị cảnh báo với 2 hướng (bỏ qua chỉ hủy phiên họp, hoặc đi đến màn phiếu để chọn dừng phiếu)
+108|D-38|—|cham|danh sách nhận ủy quyền chỉ hiển thị tài khoản cùng đơn vị với người ủy quyền và chưa được mời vào phiên; không suy rộng sang đơn vị nhận ủy quyền
+182|D-39|—|cham|phiên Công bố cho phép chạy phiếu trước kể cả khi nội dung chưa diễn ra; phiên kết thúc thì phiếu vẫn tiếp tục chạy; khi hủy phiên nếu phiếu đang chạy thì hiển thị cảnh báo với 2 hướng (bỏ qua chỉ hủy phiên họp, hoặc đi đến màn phiếu để chọn dừng phiếu)
 `;
 
 const MAP = new Map();

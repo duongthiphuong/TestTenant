@@ -77,35 +77,36 @@ module.exports = [
     [MOUQ('thanh_vien', 'UQ_01'), 'Ngăn kéo mở, có đủ: tiêu đề «Ủy quyền thay mặt cá nhân», nút X, nút «Lưu», ô «Tìm kiếm theo tên» + nút tìm, mục gập «Đã ủy quyền (0)», mục gập «Danh sách cá nhân/đơn vị có thể ủy quyền (n)» — ghi n (MTT_59, Observed 2026-10-07); thiếu thành phần nào → Failed'],
     [DONG, 'Ngăn kéo đóng; khối «Thông tin người tham dự» không có dòng «Người được ủy quyền»; ' + SC3],
   ], 'Positive'),
-  t('HKG_UQ_02', 'Mở mục «Danh sách cá nhân/đơn vị có thể ủy quyền» → liệt kê cá nhân và đơn vị chọn được', P_CB, TD('UQ_02'), CB('UQ_02'), [
+  t('HKG_UQ_02', 'Mở mục «Danh sách cá nhân/đơn vị có thể ủy quyền» → liệt kê tài khoản cùng đơn vị chưa được mời', P_CB.concat([PRE_UQ]), TD('UQ_02'), CB('UQ_02'), [
     MOUQ('thanh_vien', 'UQ_02'),
-    [MODS, 'Mục mở ra, liệt kê các dòng cá nhân và đơn vị, mỗi dòng có tên và chọn được (MTT_59, MTT_63). ' + PENDING('Q-HKG-108', 'danh sách hiện «Không có dữ liệu» (Observed 2026-10-07) là lỗi hay do cấu hình nguồn danh sách')],
-    ['Đếm số dòng trong mục, so với n ở tiêu đề mục', 'Số dòng = n và n ≥ 1. n = 0 (danh sách «Không có dữ liệu») → vế này Blocked theo Q-HKG-108, không chấm (R-59)'],
+    [MODS, 'Mục mở ra; tài khoản cùng đơn vị, chưa được mời có tên và chọn được (D-38, MTT_59). Không khẳng định dòng đơn vị được chọn vì D-38 chưa chốt điều kiện của đơn vị'],
+    ['Đếm số dòng trong mục, so với n ở tiêu đề mục; đối chiếu thành phần phiên', 'Số dòng hiển thị = n; tài khoản đã được mời không có trong danh sách (D-38). Nếu thiếu tài khoản hợp lệ trong dữ liệu test → Blocked do dữ liệu, không Failed'],
     [DONG, 'Ngăn kéo đóng, không tạo ủy quyền; ' + SC3],
   ], 'Positive'),
-  t('HKG_UQ_03', 'Danh sách có thể ủy quyền có người CHƯA được mời «QA-AUTOTEST Người được ủy quyền»', P_CB, TD('UQ_03', ' · `nguoi_uy_quyen` không có trong thành phần phiên'), CB('UQ_03'), [
+  t('HKG_UQ_03', 'Danh sách có thể ủy quyền có tài khoản CÙNG ĐƠN VỊ, CHƯA được mời «QA-AUTOTEST Người được ủy quyền»', P_CB.concat([PRE_UQ]), TD('UQ_03', ' · `nguoi_uy_quyen` cùng đơn vị với `thanh_vien`, không có trong thành phần phiên'), CB('UQ_03'), [
     MOUQ('thanh_vien', 'UQ_03'),
     MODS,
-    ['Cuộn hết danh sách, tìm dòng «' + NUQ + '»', 'Có đúng 1 dòng «' + NUQ + '» (Phân tích ủy quyền R4 — người chưa được mời). ' + PENDING('Q-HKG-108', 'không có dòng vì danh sách «Không có dữ liệu»')],
+    ['Cuộn hết danh sách, tìm dòng «' + NUQ + '»', 'Có đúng 1 dòng tài khoản «' + NUQ + '» cùng đơn vị, chưa được mời (D-38). Nếu không có tài khoản hợp lệ để dựng tiền điều kiện → Blocked do dữ liệu'],
     [DONG, SC3],
   ], 'Business rule'),
-  t('HKG_UQ_04', 'Danh sách có thể ủy quyền có người CŨNG được mời, chưa xác nhận «QA-AUTOTEST Người duyệt TL»', P_CB, TD('UQ_04', ' · Người tham gia thứ hai «' + NDTL + '» (`nguoi_duyet_tl`) — được mời với vai Người tham gia, chưa phản hồi'), CB('UQ_04', ', Người tham gia thêm «' + NDTL + '»'), [
+  t('HKG_UQ_04', 'Danh sách có thể ủy quyền KHÔNG có người đã được mời, dù cùng đơn vị và chưa xác nhận', P_CB.concat([PRE_UQ]), TD('UQ_04', ' · Người tham gia thứ hai «' + NDTL + '» (`nguoi_duyet_tl`) cùng đơn vị — được mời với vai Người tham gia, chưa phản hồi; `nguoi_uy_quyen` cùng đơn vị, chưa được mời làm đối chứng dương'), CB('UQ_04', ', Người tham gia thêm «' + NDTL + '»'), [
     MOUQ('thanh_vien', 'UQ_04'),
     MODS,
-    ['Cuộn hết danh sách, tìm dòng «' + NDTL + '»', 'Có đúng 1 dòng «' + NDTL + '» (Phân tích ủy quyền R5). ' + PENDING('Q-HKG-108', 'không có dòng vì danh sách «Không có dữ liệu»')],
+    ['Cuộn hết danh sách, tìm dòng «' + NUQ + '»', 'Có dòng tài khoản đối chứng «' + NUQ + '» cùng đơn vị, chưa được mời; không có → Blocked do dữ liệu hoặc tiền điều kiện danh sách chưa đạt'],
+    ['Cuộn hết danh sách, tìm dòng «' + NDTL + '»; đối chiếu danh sách mời', 'Không có dòng tài khoản «' + NDTL + '» vì đã được mời vào phiên, dù chưa xác nhận (D-38). Nếu tài khoản không cùng đơn vị thì Blocked do dữ liệu đối chứng chưa hợp lệ'],
     [DONG, SC3],
   ], 'Business rule'),
-  t('HKG_UQ_05', 'Danh sách có thể ủy quyền có đơn vị «Phòng Công nghệ thông tin» (đơn vị chưa được mời)', P_CB, TD('UQ_05', ' · đơn vị «Phòng Công nghệ thông tin» KHÔNG có trong thành phần'), CB('UQ_05'), [
+  t('HKG_UQ_05', 'Ghi nhận danh sách có thể ủy quyền với đơn vị «Phòng Công nghệ thông tin» (rule đơn vị chưa chốt)', P_CB, TD('UQ_05', ' · đơn vị «Phòng Công nghệ thông tin» KHÔNG có trong thành phần'), CB('UQ_05'), [
     MOUQ('thanh_vien', 'UQ_05'),
     MODS,
-    ['Cuộn hết danh sách, tìm dòng đơn vị «' + PCNTT + '»', 'Có dòng đơn vị «' + PCNTT + '», phân biệt được với dòng cá nhân (Phân tích ủy quyền R6). ' + PENDING('Q-HKG-108', 'không có dòng vì danh sách «Không có dữ liệu»')],
+    ['Cuộn hết danh sách, tìm dòng đơn vị «' + PCNTT + '»; nếu có thì thử chọn và ghi lại trạng thái nút Lưu', 'Ghi nguyên văn đơn vị có hiện và chọn được không; giữ Blocked do rule đơn vị chưa được xác nhận. D-38 chỉ chốt điều kiện đối với tài khoản cá nhân; không dùng tiêu chí này để chấm dòng đơn vị'],
     [DONG, SC3],
   ], 'Business rule'),
   t('HKG_UQ_06', 'Danh sách có thể ủy quyền không có chính người đang ủy quyền «QA-AUTOTEST Thành viên»', P_UQ, TD('UQ_06'), CB('UQ_06'), [
     MOUQ('thanh_vien', 'UQ_06'),
     MODS,
     [TIMK('QA-AUTOTEST Người được'), 'Có dòng «' + NUQ + '» — chứng minh danh sách và ô tìm đang hoạt động (R-59); không có → case Blocked'],
-    [TIMK('QA-AUTOTEST Thành viên'), 'Không có dòng «QA-AUTOTEST Thành viên» (người đang đăng nhập không tự ủy quyền cho mình — mục 4.2); có → Failed'],
+    [TIMK('QA-AUTOTEST Thành viên'), 'Không có dòng «QA-AUTOTEST Thành viên»: không được tự ủy quyền cho chính mình (QA xác nhận 2026-10-14); có → Failed'],
     [DONG, SC3],
   ], 'Business rule'),
   t('HKG_UQ_07', 'Ô «Tìm kiếm theo tên» của ngăn kéo — mặc định trống, có placeholder', P_CB, TD('UQ_07'), CB('UQ_07'), [
@@ -241,38 +242,41 @@ module.exports = [
     [DOCTT, GHI('Q-HKG-111', 'nhãn «Trạng thái» của người ủy quyền khi đang chờ người nhận') + '; có dòng «Người được ủy quyền» = «' + NUQ + '»'],
     [TPCT('UQ_25') + ', đọc dòng «QA-AUTOTEST Thành viên» và bộ đếm', GHI('Q-HKG-111', 'nhãn trạng thái của thanh_vien ở góc nhìn chủ trì và nhóm bộ đếm nào chứa thanh_vien') + '; Tổng = 4 (Chủ trì, Thư ký, Thành viên, Hỗ trợ mời ở bước 1). Tổng = 5 (có tính «' + NUQ + '» đang chờ) → chép lại, ghi nhận (spec chưa nói), không Failed; ' + SC3_UQ],
   ], 'State transition'),
-  t('HKG_UQ_26', 'Ủy quyền cho người cũng được mời, chưa xác nhận (nguoi_duyet_tl) → được; biến thể ho_tro (đang giữ vai Hỗ trợ) ghi nhận', P_UQ.concat([PRE_2P.replace('` TC`', '` HT`')]),
-    TD('UQ_26', ' · Người tham gia thứ hai «' + NDTL + '» (`nguoi_duyet_tl`) — được mời với vai Người tham gia, chưa phản hồi · biến thể ghi nhận: phiên ' + TIEU('UQ_26', ' HT') + ' ủy quyền cho ho_tro'),
+  t('HKG_UQ_26', 'Người đã được mời nhưng chưa xác nhận không thể nhận ủy quyền: nguoi_duyet_tl và ho_tro', P_UQ.concat([PRE_2P.replace('` TC`', '` HT`')]),
+    TD('UQ_26', ' · Người tham gia thứ hai «' + NDTL + '» (`nguoi_duyet_tl`) được mời, chưa phản hồi · phiên đối chứng ' + TIEU('UQ_26', ' HT') + ' có `ho_tro` được mời, chưa phản hồi'),
     CB('UQ_26', ', Người tham gia thêm «' + NDTL + '»').concat(CB('UQ_26', '', ' HT')), [
-      [UQ('thanh_vien', 'UQ_26', NDTL), 'Lưu không báo lỗi'],
-      [LAI, '«Đã ủy quyền (1)» có «' + NDTL + '» (Phân tích ủy quyền R5)'],
-      [DONG + ', đọc khối «Thông tin người tham dự»', 'Dòng «Người được ủy quyền» = «' + NDTL + '»'],
-      [MC('nguoi_duyet_tl', 'UQ_26'), 'Màn chờ của nguoi_duyet_tl có «Đồng ý ủy quyền» · «Từ chối ủy quyền» (MTT_59)'],
-      [UQ('thanh_vien', 'UQ_26', 'QA-AUTOTEST Hỗ trợ', ' HT'), 'Ghi có Lưu được không; thông báo (nếu có) chép nguyên văn'],
-      [MC('ho_tro', 'UQ_26', ' HT'), 'Ghi nhận (Note Ủy quyền «một thành phần chỉ được nhận một vai trò»): chép ho_tro có «Đồng ý ủy quyền» không; không chấm Pass/Fail; ' + SAN + '; ' + SC3_UQ],
+      [MOUQ('thanh_vien', 'UQ_26') + ' → ' + MODS, 'Danh sách có tài khoản đối chứng `nguoi_uy_quyen` cùng đơn vị, chưa được mời; không có → Blocked do dữ liệu'],
+      [TIMK(NDTL), 'Không có dòng «' + NDTL + '» vì đã được mời dù chưa xác nhận (D-38); có → Failed'],
+      [DONG, 'Không tạo ủy quyền cho `nguoi_duyet_tl`'],
+      [MOUQ('thanh_vien', 'UQ_26', ' HT') + ' → ' + MODS, 'Danh sách mở ở phiên đối chứng'],
+      [TIMK(NUQ), 'Có đúng dòng «' + NUQ + '» cùng đơn vị, chưa được mời ở phiên HT; không có → Blocked do đối chứng danh sách chưa đạt, chưa chấm vế `ho_tro`'],
+      [TIMK('QA-AUTOTEST Hỗ trợ'), 'Không có dòng `ho_tro` vì đã được mời dù chưa xác nhận (D-38); có → Failed'],
+      [DONG, 'Không tạo ủy quyền cho `ho_tro`; ' + SAN + '; ' + SC3_UQ],
     ], 'Business rule'),
-  t('HKG_UQ_27', 'Ủy quyền cho người đã Xác nhận tham gia (thu_ky) → bị chặn', P_UQ, TD('UQ_27', ' · `thu_ky` Xác nhận tham gia trong case'), CB('UQ_27'), [
+  t('HKG_UQ_27', 'Người đã được mời không xuất hiện cả trước và sau khi Xác nhận tham gia', P_UQ, TD('UQ_27', ' · `thu_ky` đã được mời, Xác nhận tham gia trong case'), CB('UQ_27'), [
     MOUQ('thanh_vien', 'UQ_27'),
     MODS,
-    [TIMK('QA-AUTOTEST Thư ký'), 'Có dòng «QA-AUTOTEST Thư ký» khi thu_ky CHƯA xác nhận (nguồn có X — R-59); không có → vế chặn Blocked (không chứng minh được)'],
+    [TIMK(NUQ), 'Có đúng dòng «' + NUQ + '» cùng đơn vị, chưa được mời; không có → Blocked do đối chứng danh sách chưa đạt, chưa chấm vế `thu_ky`'],
+    [TIMK('QA-AUTOTEST Thư ký'), 'Không có dòng «QA-AUTOTEST Thư ký» khi chưa xác nhận vì đã được mời (D-38); có → Failed'],
     DONG,
     [XN('thu_ky', 'UQ_27'), 'thu_ky «Tham gia»'],
     MOUQ('thanh_vien', 'UQ_27'),
     MODS,
-    [TIMK('QA-AUTOTEST Thư ký'), 'Không còn dòng «QA-AUTOTEST Thư ký»; hoặc còn nhưng ở bước 12 bị chặn kèm thông báo (Note Ủy quyền «đã xác nhận tham gia thì không thể nhận ủy quyền»)'],
-    ['Nếu còn dòng: ' + CHON('QA-AUTOTEST Thư ký') + ' → ' + LUU + '; không còn dòng: ' + DONG, 'Không lưu được ủy quyền cho thu_ky; có thông báo thì chép nguyên văn'],
+    [TIMK(NUQ), 'Vẫn có dòng «' + NUQ + '» sau khi `thu_ky` xác nhận; không có → Blocked do đối chứng danh sách chưa đạt, chưa chấm vế `thu_ky`'],
+    [TIMK('QA-AUTOTEST Thư ký'), 'Vẫn không có dòng «QA-AUTOTEST Thư ký» sau xác nhận vì đã được mời (D-38); có → Failed'],
+    [DONG, 'Không tạo ủy quyền cho `thu_ky`'],
     [MC('thu_ky', 'UQ_27'), 'Màn chờ thu_ky không có «Đồng ý ủy quyền» / «Từ chối ủy quyền», trạng thái vẫn «Tham gia»; có → Failed; ' + SC3_UQ],
   ], 'Business rule'),
   t('HKG_UQ_28', 'Người nhận nguoi_uy_quyen mở màn chờ → có Đồng ý ủy quyền / Từ chối ủy quyền', P_NHAN, TD('UQ_28'), CB('UQ_28'), [
     UQ('thanh_vien', 'UQ_28', NUQ),
     [MCN('nguoi_uy_quyen', 'UQ_28'), 'Màn chờ đúng phiên ' + TIEU('UQ_28') + ', có nút «Đồng ý ủy quyền» và «Từ chối ủy quyền» (MTT_6, MTT_59); thiếu → Failed; ' + SC3_UQ],
   ], 'Permission'),
-  t('HKG_UQ_29', 'Ủy quyền cho chu_tri (đang là Chủ trì phiên) — ghi nhận', P_UQ, TD('UQ_29'), CB('UQ_29'), [
+  t('HKG_UQ_29', 'Không thể ủy quyền cho chu_tri đã được mời với vai Chủ trì', P_UQ, TD('UQ_29'), CB('UQ_29'), [
     MOUQ('thanh_vien', 'UQ_29'),
     MODS,
-    [TIMK('QA-AUTOTEST Chủ trì'), 'Ghi có dòng «QA-AUTOTEST Chủ trì» không'],
-    ['Nếu có: ' + CHON('QA-AUTOTEST Chủ trì') + ' → ' + LUU + '; không có: ' + DONG, 'Ghi thông báo (nếu có), chép nguyên văn'],
-    [MC('chu_tri', 'UQ_29'), 'Ghi nhận (Note Ủy quyền «trong một cuộc họp, một thành phần tham gia chỉ được nhận một vai trò» — chưa nói chặn ở bước nào): chép chu_tri có «Đồng ý ủy quyền» không, vai trò hiển thị; không chấm Pass/Fail; ' + SAN + '; ' + SC3_UQ],
+    [TIMK(NUQ), 'Có đúng dòng «' + NUQ + '» cùng đơn vị, chưa được mời; không có → Blocked do đối chứng danh sách chưa đạt, chưa chấm vế `chu_tri`'],
+    [TIMK('QA-AUTOTEST Chủ trì'), 'Không có dòng «QA-AUTOTEST Chủ trì» vì đã được mời (D-38); có → Failed'],
+    [DONG, 'Không tạo ủy quyền cho `chu_tri`; ' + SC3_UQ],
   ], 'Business rule'),
 
   // ───────── UC-03 Người nhận Đồng ý / Từ chối ─────────
@@ -599,11 +603,12 @@ module.exports = [
       ['Đăng xuất, đăng nhập `thanh_vien` → mở màn chờ phiên → mục ND1 → khối «Phiếu biểu quyết thuộc nội dung» → mở phiếu → bấm biểu quyết', 'Không biểu quyết được, hiện cảnh báo (D-04 — chưa xác nhận tham gia, đã ủy quyền đi); chữ cảnh báo chép nguyên văn'],
       ['thanh_vien tìm nút «Khởi chạy» và icon «Xem kết quả» của phiếu', 'Không có hoặc bấm bị chặn (D-04); ' + SC3_CHAY_UQ],
     ], 'Cross-module'),
-  t('HKG_UQ_76', 'Người nhận ủy quyền của đơn vị ủy quyền tiếp cho người khác đơn vị — cần tài khoản đơn vị khác', P_DV.concat([PRE_DSDV, PRE_NHAN, '- [PENDING Q-HKG-01] Chưa có tài khoản thuộc đơn vị khác «Phòng Công nghệ thông tin» → case này Blocked']), TDV('UQ_76', ' · người nhận từ đơn vị `nguoi_uy_quyen`; người thứ 3 «<người dùng đơn vị khác — Q-HKG-01>»'), CB('UQ_76', DV), [
+  t('HKG_UQ_76', 'Người nhận ủy quyền của đơn vị KHÔNG thể ủy quyền tiếp cho tài khoản khác đơn vị', P_DV.concat([PRE_DSDV, PRE_NHAN, '- Theo D-38, `dv2_user` thuộc «Phòng Hành chính - Tổ chức», khác đơn vị với `nguoi_uy_quyen` thuộc «Phòng Công nghệ thông tin»; `dv2_user` chưa được mời vào phiên. Kiểm tra lại đơn vị thực tế trước case; khác cấu hình → Blocked do dữ liệu', '- Cần ít nhất một tài khoản khác `nguoi_uy_quyen`, cùng đơn vị và chưa được mời để làm đối chứng danh sách hoạt động; không có → Blocked do dữ liệu']), TDV('UQ_76', ' · người nhận từ đơn vị `nguoi_uy_quyen`; tài khoản đối chứng khác đơn vị `dv2_user` (QA_dv2), không được mời'), CB('UQ_76', DV), [
     UQDV('UQ_76', NUQ),
     [DONGY('nguoi_uy_quyen', 'UQ_76'), '«Tham gia»'],
-    ['Tại màn chờ (nguoi_uy_quyen): «Ủy quyền thay mặt» → mở «Danh sách cá nhân/đơn vị có thể ủy quyền» → chọn «<người dùng đơn vị khác — Q-HKG-01>» → Lưu', 'Lưu không báo lỗi (Note Ủy quyền «khác đơn vị đều được»). ' + PENDING('Q-HKG-121', 'người nhận ủy quyền có nút «Ủy quyền thay mặt» sau khi đã Đồng ý không — không có nút thì bước 7 Blocked')],
-    [MCN('<tài khoản đơn vị khác — Q-HKG-01>', 'UQ_76'), 'Có «Đồng ý ủy quyền» · «Từ chối ủy quyền»; ' + SC3_UQ],
+    ['Tại màn chờ (`nguoi_uy_quyen`): bấm «Ủy quyền thay mặt» → mở «Danh sách cá nhân/đơn vị có thể ủy quyền»', 'Ngăn kéo mở và có tài khoản đối chứng hợp lệ cùng đơn vị, chưa được mời. Nếu không có nút ủy quyền tiếp → Blocked theo Q-HKG-121, không chấm vế danh sách'],
+    ['Đối chiếu tên hiển thị của `dv2_user` trong quản lý tài khoản → tìm tên đó trong ngăn kéo; xóa ô tìm và cuộn hết danh sách', 'Không có bất kỳ dòng tương ứng `dv2_user` / QA_dv2 vì khác đơn vị (D-38), kể cả dòng bị vô hiệu hóa. Có dòng → Failed; không xác định được tên hiển thị hoặc không có tài khoản đối chứng hợp lệ → Blocked do dữ liệu'],
+    [DONG, 'Ngăn kéo đóng, không tạo ủy quyền tiếp; ' + SC3_UQ],
   ], 'Business rule'),
   t('HKG_UQ_77', 'Ủy quyền ở tab 1, Xác nhận tham gia ở tab 2 → trạng thái cuối nhất quán', P_UQ, TD('UQ_77', ' · 2 tab cùng phiên đăng nhập `thanh_vien`'), CB('UQ_77'), [
     MOUQ('thanh_vien', 'UQ_77') + ' (tab 1)',

@@ -6,8 +6,8 @@ const { DN_ADMIN, GO, PRE_CB, TD_MOI, TIEU, TEN, VD, TV, CT, TK, HT, MO_PHIEN, M
 const H = ' Phiên';
 const PH = (m, hp = H) => TIEU(m, hp);
 const P = [DN_ADMIN, '- ' + MO_PHIEN, GO, PRE_CB];
-// Case dựng bằng DANG chạy phiếu khi phiên còn Công bố — điều này còn treo ở Q-HKG-182 (Jordan W5 #76)
-const PRE_37 = '- Chạy phiếu khi phiên còn Công bố (chưa Bắt đầu) còn chờ Q-HKG-182; case gốc HKG_PLP_37 chạy trước. Build chặn chạy phiếu lúc này → case này Blocked, không Failed (E-05)';
+// D-39 đã chốt: phiên Công bố cho phép chạy phiếu trước khi Bắt đầu.
+const PRE_37 = '- Theo D-39 (Q-HKG-182), phiên còn Công bố được chạy phiếu. Chạy case gốc HKG_PLP_37 trước; nếu tiền điều kiện chạy phiếu của case gốc Failed/Blocked, case phụ thuộc này Blocked do tiền điều kiện (E-05), không tự suy ra rule chưa rõ';
 const PD = P.concat([PRE_37]);
 const TD = (m, them = '') => TD_MOI + ' · phiên ' + PH(m) + ' Công bố (Chủ trì chu_tri, Thư ký thu_ky, Người tham gia thanh_vien, Người hỗ trợ ho_tro) · phiếu gắn phiên tên `QA-AUTOTEST <MÃ> <RUN_ID> <hậu tố>`' + them;
 const TD_ND = (m, them = '') => TD(m, ' · tab Nội dung ND1 `ND1 QA`, ND2 `ND2 QA` (ngày mai)' + them);

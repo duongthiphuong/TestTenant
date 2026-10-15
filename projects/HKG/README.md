@@ -401,8 +401,8 @@ node projects/HKG/run-all-real.js                # batch full — seed trước,
 `seed-batch-data.js` tạo PDF `QA-AUTOTEST-SEED-*` vào Thư viện cá nhân → Tài liệu của tôi,
 và phiên Bản nháp / Chờ duyệt / Công bố (cố gắng).
 
-**Fixture giữ lâu:** xem §7 (đăng ký lại 2026-10-06 sau reset DB). `seed-batch-data.js` / `run-*.js`
-còn dùng route + selector hệ cũ — **chưa chạy được** trên iMeeting.
+**Fixture giữ lâu:** xem §7 (đăng ký lại 2026-10-06 sau reset DB). `seed-batch-data.js` và một số
+script cũ còn dùng route + selector hệ cũ; dùng các runner iMeeting `run-w*` / `run-wave*` sau khi qua cổng môi trường.
 
 **Bộ TC đang dùng (iMeeting, từ 2026-10-06):** `testcases/testcase_HKG.xlsx` — một sheet một chức năng,
 sinh bằng `gen-testcase` mode manual, tài liệu ở `testcases/imeeting/` (kế hoạch phạm vi · blueprint · Jordan review ·
@@ -411,8 +411,15 @@ charter · câu hỏi · `MAP-cu-moi.md`). Xuất lại: `node testcases/imeetin
 - **Wave 2 (đã có):** Phiên họp - Danh sách 90 · Tạo sửa 163 · Vòng đời 84 = **337 TC** (`HKG_DSP_` · `HKG_TSP_` · `HKG_VDP_`).
 - **Wave 3 (đã có, 2026-10-07):** Màn chờ 104 · Ủy quyền 86 · Trong phiên - Điều hành 112 · Trong phiên - Diễn biến 100 = **402 TC**
   (`HKG_MC_` · `HKG_UQ_` · `HKG_DHP_` · `HKG_DBP_`). Trước lượt chạy đầu: gán `quan_ly` làm QL lịch Phòng Công nghệ thông tin (D-26).
-- **Wave 4–7 (chưa sinh):** các màn còn lại theo `testcases/imeeting/KE-HOACH-PHAM-VI_20261006.md`. Trong lúc chờ,
-  **chưa có TC iMeeting** cho các màn đó — tra ý case cũ trong bộ lưu trữ bên dưới.
+- **Wave 4–7 (đã sinh):** các màn tài liệu, quản trị phiên, phiếu, thư viện, đăng nhập, trang chủ, lịch,
+  nhắn tin/hỗ trợ và phân quyền tổng đã có trong cùng workbook. Tổng hiện tại: **2.940 TC** trên 28 sheet chức năng.
+
+**Bàn giao lượt chạy 15/10/2026:** mở sheet `Lịch sử batch` trong `testcases/testcase_HKG.xlsx` để xem
+verdict đọc được theo từng ID và báo cáo nguồn; mở sheet `Phân lô 15-10` để giao lô cho hai tester.
+`results/PHAN-LO-20261015.md` tóm tắt lô ưu tiên. Nhiều JSON/ảnh cũ bị Git bỏ qua nên các verdict
+chỉ còn trong Markdown được ghi là **lịch sử**, chưa tự nhập PASS/FAIL vào cột K. Hai batch
+`INVALIDATED` không được trích kết quả. Các case còn `PENDING/⚠` và lane security không nằm trong lô chạy.
+Mỗi tester dùng RUN_ID riêng, dọn và đọc lại sau từng case; ghi kết quả có bằng chứng vào K/L và sheet Report.
 
 **Bộ TC cũ (UI trước iMeeting) — đã chuyển vào lưu trữ 2026-10-06:** `testcases/_luu-tru-UI-cu/` —
 `testcase_HKG_shared_20260828.xlsx` (427 TC `HKG_SM_*` · `HKG_REG_*`, đã áp #1–#10 của `IMPACT-iMeeting-20261006.md`)
@@ -425,7 +432,8 @@ Chỉ để đối chiếu và truy vết (BUG-LIST còn trỏ `HKG_SM_08`, `HKG
 **Phân công 2 QA (Web + App, bộ cũ):** `testcases/_luu-tru-UI-cu/PHAN-CONG-2QA-20260828.md` — chia 13 nhóm MOD + APK
 checklist theo miền nghiệp vụ (QA-1 vòng đời phiên & chuẩn bị · QA-2 trong phiên & phiếu).
 
-Chưa có automation. 9 test report của khách (baseline web) nằm ở
+Đã có các runner iMeeting `run-w*.js` / `run-wave*.js` cho một phần case; trước khi dùng cần qua cổng
+`run-tc` và so rule mới D-38/D-39. 9 test report của khách (baseline web) nằm ở
 `docs/HKG_doc/14. Họp không giấy/1. Tài liệu dự án/Tài liệu Test/`.
 
 ---

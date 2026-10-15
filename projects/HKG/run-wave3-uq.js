@@ -43,10 +43,22 @@ async function main() {
       const list = await drawerText(p); const ev2 = await k.shot(p, 'HKG_UQ_02', 'danh-sach');
       const count = (list.match(/Danh sách cá nhân\/đơn vị có thể ủy quyền\s*(\d+)/) || [])[1];
       if (k.want('HKG_UQ_02')) k.rec('HKG_UQ_02', /QA-AUTOTEST/.test(list) ? 'PASS' : 'FAIL', { summary: `Danh sách liệt kê ${count} mục (cá nhân + đơn vị)`, actual: list.slice(0, 600), evidence: [ev2] });
-      if (k.want('HKG_UQ_03')) k.grade('HKG_UQ_03', { coNguoiChuaMoi: NAME_RECV.test(list) }, 'Danh sách có người CHƯA được mời «QA-AUTOTEST Người được ủy quyền»', { evidence: [ev2], notes: '[PENDING Q-HKG-108] quy tắc ai được chọn chưa chốt.' });
-      if (k.want('HKG_UQ_04')) k.grade('HKG_UQ_04', { coNguoiDuocMoi: /QA-AUTOTEST Người duyệt TL/.test(list) }, 'Danh sách có người cũng được mời, chưa xác nhận', { evidence: [ev2], notes: '[PENDING Q-HKG-108]' });
-      if (k.want('HKG_UQ_05')) k.grade('HKG_UQ_05', { coDonVi: /Phòng Công nghệ thông tin/.test(list) }, 'Danh sách có đơn vị «Phòng Công nghệ thông tin»', { evidence: [ev2], notes: '[PENDING Q-HKG-108]' });
-      if (k.want('HKG_UQ_06')) k.grade('HKG_UQ_06', { khongCoChinhMinh: !/QA-AUTOTEST Thành viên/.test(list) }, 'Danh sách không có chính người đang ủy quyền', { evidence: [ev2] });
+      if (k.want('HKG_UQ_03')) k.grade('HKG_UQ_03', { coNguoiCungDonViChuaMoi: NAME_RECV.test(list) }, 'Danh sách có người cùng đơn vị, chưa được mời «QA-AUTOTEST Người được ủy quyền» (D-38)', { evidence: [ev2] });
+      if (k.want('HKG_UQ_04')) {
+        if (!NAME_RECV.test(list)) k.blocked('HKG_UQ_04', 'DATA', 'Thiếu người cùng đơn vị chưa được mời làm đối chứng dương', { evidence: [ev2] });
+        else k.grade('HKG_UQ_04', { khongCoNguoiDaMoi: !/QA-AUTOTEST Người duyệt TL/.test(list) }, 'Người đã được mời, dù chưa xác nhận, không có trong danh sách chọn (D-38)', { evidence: [ev2] });
+      }
+      if (k.want('HKG_UQ_05')) k.blocked('HKG_UQ_05', 'SPEC', `Dòng đơn vị «Phòng Công nghệ thông tin» ${/Phòng Công nghệ thông tin/.test(list) ? 'có' : 'không có'} trong danh sách; rule chọn đơn vị chưa chốt`, { evidence: [ev2] });
+      if (k.want('HKG_UQ_06')) {
+        await k.searchDelegate(p, 'QA-AUTOTEST Người được');
+        const positive = NAME_RECV.test(await drawerText(p));
+        await k.searchDelegate(p, 'QA-AUTOTEST Thành viên');
+        const own = /QA-AUTOTEST Thành viên/.test((await drawerText(p)).split('Danh sách cá nhân/đơn vị có thể ủy quyền').pop());
+        const ev6 = await k.shot(p, 'HKG_UQ_06', 'khong-tu-uy-quyen');
+        if (!positive) k.blocked('HKG_UQ_06', 'DATA', 'Thiếu đối chứng dương cùng đơn vị chưa được mời', { evidence: [ev6] });
+        else k.grade('HKG_UQ_06', { khongCoChinhMinh: !own }, 'Không được tự ủy quyền cho chính mình (D-38)', { evidence: [ev6] });
+        await k.searchDelegate(p, '');
+      }
       // tìm kiếm
       const search = async (kw) => { await k.searchDelegate(p, kw); await k.expandCandidates(p); return drawerText(p); };
       if (k.want('HKG_UQ_08')) { const t = await search('QA-AUTOTEST Người được'); k.grade('HKG_UQ_08', { coNguoiKhop: NAME_RECV.test(t), khongConNguoiKhac: !/QA-AUTOTEST Hỗ trợ|QA-AUTOTEST Thư ký/.test(t) }, 'Tìm theo tên → chỉ còn người có tên chứa chuỗi', { actual: t.slice(0, 300), evidence: [await k.shot(p, 'HKG_UQ_08', 'tim')] }); }
@@ -127,32 +139,56 @@ async function main() {
     await k.drop(S);
   });
   await k.run(['HKG_UQ_26'], async () => {
-    const S = await k.seed('UQ_26', { attendees: [...k.team, 'nguoi_duyet_tl'] });
-    await k.as('thanh_vien', async (p) => {
-      await k.openWait(p, S.id); const ok = await k.delegateTo(p, /QA-AUTOTEST Người duyệt TL/, 'QA-AUTOTEST Người duyệt'); await k.openWait(p, S.id); const b = await k.block(p);
-      const ev = [await k.shot(p, 'HKG_UQ_26', 'nguoi-duyet-tl')];
-      let hoTro = '(chưa đo)';
-      await k.openDelegate(p); await k.searchDelegate(p, 'QA-AUTOTEST Hỗ trợ'); await k.expandCandidates(p); const t = await drawerText(p); hoTro = /QA-AUTOTEST Hỗ trợ/.test(t.split('Danh sách')[1] || t) ? 'ho_tro xuất hiện trong danh sách có thể ủy quyền' : 'ho_tro KHÔNG có trong danh sách';
-      k.grade('HKG_UQ_26', { chonDuoc: ok, daUyQuyen: /Người thay mặt\s*QA-AUTOTEST Người duyệt TL/.test(b) }, 'Ủy quyền cho người cũng được mời, chưa xác nhận (nguoi_duyet_tl) → được', { actual: `khối: ${b.slice(0, 200)} | biến thể ho_tro (ghi nhận): ${hoTro}`, evidence: ev });
-    }); await k.drop(S);
+    const inspect = async (tag, attendees, keyword, expectedName, shotName) => {
+      const S = await k.seed(tag, { attendees });
+      try {
+        return await k.as('thanh_vien', async (p) => {
+          await k.openWait(p, S.id); await k.openDelegate(p); await k.expandCandidates(p);
+          await k.searchDelegate(p, 'QA-AUTOTEST Người được');
+          const positive = NAME_RECV.test(await drawerText(p));
+          await k.searchDelegate(p, keyword);
+          const invited = expectedName.test((await drawerText(p)).split('Danh sách cá nhân/đơn vị có thể ủy quyền').pop());
+          const evidence = await k.shot(p, 'HKG_UQ_26', shotName);
+          const noDelegate = (await delegatesOf(S.id)).length === 0;
+          return { positive, invited, noDelegate, evidence };
+        });
+      } finally { await k.drop(S); }
+    };
+    const a = await inspect('UQ_26', ['chu_tri', 'thu_ky', 'thanh_vien', 'nguoi_duyet_tl'], 'QA-AUTOTEST Người duyệt', /QA-AUTOTEST Người duyệt TL/, 'nguoi-duyet-chua-xac-nhan');
+    const b = await inspect('UQ_26_HT', k.team, 'QA-AUTOTEST Hỗ trợ', /QA-AUTOTEST Hỗ trợ/, 'ho-tro-chua-xac-nhan');
+    const evidence = [a.evidence, b.evidence];
+    if (!a.positive || !b.positive) k.blocked('HKG_UQ_26', 'DATA', 'Thiếu đối chứng dương cùng đơn vị chưa được mời ở một trong hai phiên', { evidence });
+    else k.grade('HKG_UQ_26', { nguoiDuyetKhongXuatHien: !a.invited, hoTroKhongXuatHien: !b.invited, khongTaoUyQuyen: a.noDelegate && b.noDelegate }, 'Người đã được mời nhưng chưa xác nhận không được nhận ủy quyền (D-38)', { evidence });
   });
   await k.run(['HKG_UQ_27'], async () => {
     const S = await k.seed('UQ_27');
-    await k.as('thu_ky', async (p) => { await k.openWait(p, S.id); await L.waitClick(p, /Xác nhận tham gia/); await p.waitForTimeout(2500); });
-    await k.as('thanh_vien', async (p) => {
-      await k.openWait(p, S.id); await k.openDelegate(p); await k.searchDelegate(p, 'QA-AUTOTEST Thư ký'); await k.expandCandidates(p);
-      const t = await drawerText(p); const inList = /QA-AUTOTEST Thư ký/.test(t.split('Danh sách')[1] || ''); let blocked = !inList, how = inList ? '' : 'thu_ky KHÔNG có trong danh sách chọn';
-      if (inList) { const ok = await k.pickCandidate(p, /QA-AUTOTEST Thư ký/); await L.waitClick(p, /^Lưu$/); await p.waitForTimeout(2500); const tt = await k.toast(p); const dl = await delegatesOf(S.id); blocked = dl.length === 0; how = `chọn được=${ok}, Lưu → toast «${tt || 'không'}», server ${dl.length} ủy quyền`; }
-      k.grade('HKG_UQ_27', { biChan: blocked }, 'Ủy quyền cho người đã Xác nhận tham gia (thu_ky) → bị chặn', { actual: how, evidence: [await k.shot(p, 'HKG_UQ_27', 'thu-ky')] });
-    }); await k.drop(S);
+    const inspect = async (label) => k.as('thanh_vien', async (p) => {
+      await k.openWait(p, S.id); await k.openDelegate(p); await k.searchDelegate(p, 'QA-AUTOTEST Người được'); await k.expandCandidates(p);
+      const positive = NAME_RECV.test(await drawerText(p));
+      await k.searchDelegate(p, 'QA-AUTOTEST Thư ký');
+      const invited = /QA-AUTOTEST Thư ký/.test((await drawerText(p)).split('Danh sách cá nhân/đơn vị có thể ủy quyền').pop());
+      const evidence = await k.shot(p, 'HKG_UQ_27', label);
+      return { positive, invited, evidence };
+    });
+    try {
+      const before = await inspect('thu-ky-chua-xac-nhan');
+      await k.as('thu_ky', async (p) => { await k.openWait(p, S.id); await L.waitClick(p, /Xác nhận tham gia/); await p.waitForTimeout(2500); });
+      const after = await inspect('thu-ky-da-xac-nhan');
+      const evidence = [before.evidence, after.evidence];
+      if (!before.positive || !after.positive) k.blocked('HKG_UQ_27', 'DATA', 'Thiếu đối chứng dương cùng đơn vị chưa được mời', { evidence });
+      else k.grade('HKG_UQ_27', { truocKhongXuatHien: !before.invited, sauKhongXuatHien: !after.invited, khongTaoUyQuyen: (await delegatesOf(S.id)).length === 0 }, 'Người đã được mời không xuất hiện cả trước và sau xác nhận tham gia (D-38)', { evidence });
+    } finally { await k.drop(S); }
   });
   await k.run(['HKG_UQ_29', 'HKG_UQ_84'], async () => {
     const S = await k.seed('UQ_29');
     if (k.want('HKG_UQ_29')) await k.as('thanh_vien', async (p) => {
-      await k.openWait(p, S.id); await k.openDelegate(p); await k.searchDelegate(p, 'QA-AUTOTEST Chủ trì'); await k.expandCandidates(p); const t = await drawerText(p);
-      const inList = /QA-AUTOTEST Chủ trì/.test(t.split('Danh sách')[1] || '');
-      let r = ''; if (inList) { await k.pickCandidate(p, /QA-AUTOTEST Chủ trì/); await L.waitClick(p, /^Lưu$/); await p.waitForTimeout(2500); const tt = await k.toast(p); const dl = await delegatesOf(S.id); r = `chọn được, Lưu → toast «${tt || 'không'}», server ${dl.length} ủy quyền`; }
-      k.note('HKG_UQ_29', `Ủy quyền cho chu_tri: ${inList ? 'có trong danh sách; ' + r : 'KHÔNG có trong danh sách chọn'}`, { evidence: [await k.shot(p, 'HKG_UQ_29', 'chu-tri')], notes: 'Ghi chú demo: một thành phần chỉ nhận một vai trò.' });
+      await k.openWait(p, S.id); await k.openDelegate(p); await k.searchDelegate(p, 'QA-AUTOTEST Người được'); await k.expandCandidates(p);
+      const positive = NAME_RECV.test(await drawerText(p));
+      await k.searchDelegate(p, 'QA-AUTOTEST Chủ trì');
+      const invited = /QA-AUTOTEST Chủ trì/.test((await drawerText(p)).split('Danh sách cá nhân/đơn vị có thể ủy quyền').pop());
+      const ev = await k.shot(p, 'HKG_UQ_29', 'chu-tri-da-moi');
+      if (!positive) k.blocked('HKG_UQ_29', 'DATA', 'Thiếu đối chứng dương cùng đơn vị chưa được mời', { evidence: [ev] });
+      else k.grade('HKG_UQ_29', { khongCoChuTriDaMoi: !invited }, 'Không thể ủy quyền cho Chủ trì đã được mời (D-38)', { evidence: [ev] });
     });
     if (k.want('HKG_UQ_84')) await k.as('ho_tro', async (p) => {
       await k.openWait(p, S.id); await L.waitClick(p, /Xác nhận tham gia/); await p.waitForTimeout(2500); const b = await k.btnsOf(p); const bl = await k.block(p);
@@ -317,7 +353,7 @@ async function main() {
   const hasMgr = JSON.stringify(d26).includes('Quản lý lịch');
   const unitEnv = ['HKG_UQ_49', 'HKG_UQ_53', 'HKG_UQ_54', 'HKG_UQ_55', 'HKG_UQ_56', 'HKG_UQ_57', 'HKG_UQ_58', 'HKG_UQ_59', 'HKG_UQ_60', 'HKG_UQ_61', 'HKG_UQ_62', 'HKG_UQ_63', 'HKG_UQ_64', 'HKG_UQ_65', 'HKG_UQ_66', 'HKG_UQ_67', 'HKG_UQ_68', 'HKG_UQ_69', 'HKG_UQ_70', 'HKG_UQ_71', 'HKG_UQ_79', 'HKG_UQ_80', 'HKG_UQ_81', 'HKG_UQ_83', 'HKG_UQ_85'];
   if (!hasMgr) for (const id of unitEnv) if (k.want(id)) k.blocked(id, 'ENV', 'Cần quan_ly là QL lịch «Phòng Công nghệ thông tin» (D-26) để đại diện đơn vị thao tác — chưa dựng được: GET …/calendarManagers/availableUsers trả HTTP 500 (xem báo cáo P0, N6). Cần dev.');
-  for (const id of ['HKG_UQ_76', 'HKG_UQ_82']) if (k.want(id)) k.blocked(id, 'ACCOUNT', 'Cần tài khoản/đơn vị thứ hai (đơn vị khác Phòng CNTT) — Q-HKG-01 chưa có.');
+  for (const id of ['HKG_UQ_76', 'HKG_UQ_82']) if (k.want(id)) k.blocked(id, 'TOOL', 'Đơn vị thứ hai đã tạo theo D-38 nhưng runner chưa dựng luồng đối chứng; cần hoàn thiện kịch bản riêng trước khi chấm.');
   if (k.want('HKG_UQ_75')) k.blocked('HKG_UQ_75', 'DATA', 'Cần phiếu biểu quyết trong phiên (mẫu phiếu + phiên có phiếu) — thuộc wave 5; chưa dựng được ở lượt này.');
   for (const [id, why] of [['HKG_UQ_73', 'replay request «Đồng ý» của người khác'], ['HKG_UQ_74', 'Stored XSS ở lý do từ chối ủy quyền']]) if (k.want(id)) k.notRun(id, `Gắn [security] (${why}) — lane security chưa được gọi tên trong lượt yêu cầu (AGENTS.md).`);
   if (k.want('HKG_UQ_78')) k.blocked('HKG_UQ_78', 'TOOL', 'Chạy cùng nhóm Điều hành (xóa thành phần trong phòng) — xem run-wave3-dh.js; chưa có kết quả ở lượt này.');

@@ -194,10 +194,10 @@ module.exports = [
       B('ST', 'Được mời → chờ người nhận phản hồi (kiểu 1)', [
         ['thanh_vien ủy quyền nguoi_uy_quyen (chưa được mời) → Lưu → tên ở «Đã ủy quyền», màn chờ hiện người được ủy quyền; người nhận có thông báo và phiên trên lịch', 'P0', '★happy · MTT_59 · [PENDING Q-HKG-108 · Q-HKG-109]'],
         ['Trạng thái người ủy quyền sau Lưu (chờ người nhận) — ghi nhận nhãn', 'P2', '[PENDING Q-HKG-111]'],
-        ['Ủy quyền cho người cũng được mời, chưa xác nhận (nguoi_duyet_tl) → được; biến thể ho_tro (đang giữ vai Hỗ trợ) ghi nhận', 'P1', 'Phân tích ủy quyền R5 · Note Ủy quyền «một vai trò»'],
-        ['Ủy quyền cho người đã Xác nhận tham gia (thu_ky) → bị chặn', 'P1', 'Note Ủy quyền «đã xác nhận tham gia thì không thể nhận ủy quyền»'],
+        ['Người đã được mời nhưng chưa xác nhận không thể nhận ủy quyền: nguoi_duyet_tl và ho_tro', 'P1', 'D-38 · Q-HKG-108'],
+        ['Người đã được mời không xuất hiện cả trước và sau khi Xác nhận tham gia', 'P1', 'D-38 · Q-HKG-108'],
         ['Người nhận mở màn chờ: có Đồng ý ủy quyền / Từ chối ủy quyền', 'P1', 'MTT_6'],
-        ['Ủy quyền cho chu_tri (đang là Chủ trì phiên) — ghi nhận', 'P2', 'Note Ủy quyền «một thành phần chỉ nhận một vai trò»'],
+        ['Không thể ủy quyền cho chu_tri đã được mời với vai Chủ trì', 'P2', 'D-38 · Q-HKG-108'],
       ]),
     ]),
     U('Người nhận Đồng ý / Từ chối', [
@@ -264,7 +264,7 @@ module.exports = [
         ['Người nhận gọi API đồng ý ủy quyền của người khác → bị từ chối', 'P1', '[security]'],
         ['Stored XSS ở lý do từ chối ủy quyền → không thực thi', 'P2', '[security]'],
         ['Người được ủy quyền mới được biểu quyết / khởi chạy phiếu (D-04 — tích hợp phiếu chưa xong)', 'P2', 'D-04 · README §4.3'],
-        ['Người nhận ủy quyền của đơn vị ủy quyền tiếp cho người khác đơn vị — cần tài khoản đơn vị khác', 'P3', 'Note Ủy quyền 18.09.2024 (người nhận từ đơn vị, khác đơn vị đều được) · [PENDING Q-HKG-01] · [PENDING Q-HKG-121]'],
+        ['Người nhận ủy quyền của đơn vị không thể ủy quyền tiếp cho tài khoản khác đơn vị', 'P3', 'D-38 · Q-HKG-108 · [PENDING Q-HKG-121]'],
         ['Ủy quyền ở tab 1, Xác nhận tham gia ở tab 2 → trạng thái cuối nhất quán', 'P3', 'mục 18'],
         ['Xóa thành phần đã ủy quyền (ở phòng họp) → ủy quyền cũng bị xóa, người nhận mất lịch', 'P1', 'TPTD_105 · [lỗi khách #5494]'],
       ]),
