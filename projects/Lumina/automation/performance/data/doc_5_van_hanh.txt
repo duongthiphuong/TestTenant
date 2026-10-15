@@ -1,0 +1,17 @@
+HƯỚNG DẪN VẬN HÀNH HỆ THỐNG VÀ GIÁM SÁT HẠ TẦNG
+Mã tài liệu: OPS-DOC-05
+Hệ thống: Lumina AI Cluster
+
+1. Tiêu chí giám sát hạ tầng máy chủ:
+- Ngưỡng cảnh báo CPU: Sử dụng trên 80% liên tục trong 5 phút gửi cảnh báo Warning (Slack), trên 90% gửi cảnh báo Critical (SMS/PagerDuty).
+- Bộ nhớ RAM: Tối thiểu 20% dung lượng trống phải được duy trì cho các tiến trình vector search và caching.
+- GPU VRAM: Mức chiếm dụng GPU VRAM không được vượt quá 92% để tránh lỗi CUDA Out of Memory (OOM).
+
+2. Quy trình bảo trì định kỳ:
+- Cửa sổ bảo trì định kỳ (Maintenance Window): Từ 01h00 đến 03h00 sáng Chủ Nhật tuần đầu tiên của tháng.
+- Khởi động lại các container Worker Celery và dọn dẹp bộ nhớ đệm Redis định kỳ hàng tuần.
+- Kiểm tra tính toàn vẹn của chỉ mục Vector Index trong Milvus/Qdrant mỗi 15 ngày.
+
+3. Xử lý sự cố treo mô hình AI (LLM Hang):
+- Timeout mặc định cho một yêu cầu suy luận mô hình là 45 giây.
+- Nếu mô hình không phản hồi quá 3 lần liên tiếp, hệ thống tự động chuyển tiếp (failover) sang cụm GPU dự phòng.

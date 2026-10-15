@@ -1,0 +1,18 @@
+BÁO CÁO TÀI CHÍNH VÀ ĐỊNH MỨC CHI PHÍ DỰ ÁN
+Mã tài liệu: FIN-DOC-03
+Kỳ báo cáo: Năm tài chính 2026
+
+1. Tổng quan ngân sách:
+- Tổng ngân sách phân bổ cho bộ phận R&D: 15.000.000.000 VNĐ (Mười lăm tỷ đồng).
+- Chi phí bản quyền phần mềm và hạ tầng điện toán đám mây (Cloud/GPU): 4.500.000.000 VNĐ.
+- Chi phí nhân sự và chuyên gia AI: 8.200.000.000 VNĐ.
+- Dự phòng rủi ro và phát sinh: 2.300.000.000 VNĐ.
+
+2. Hạn mức chi tiêu và phê duyệt:
+- Chi tiêu dưới 5.000.000 VNĐ do Trưởng nhóm (Team Leader) phê duyệt.
+- Chi tiêu từ 5.000.000 VNĐ đến 50.000.000 VNĐ do Giám đốc Khối kỹ thuật phê duyệt.
+- Chi tiêu trên 50.000.000 VNĐ bắt buộc phải có chữ ký của Tổng Giám đốc và Kế toán trưởng.
+
+3. Quy định thanh toán và hoàn ứng:
+- Thời gian tạm ứng tối đa 14 ngày làm việc kể từ ngày nhận tiền.
+- Hồ sơ thanh quyết toán bắt buộc phải có hóa đơn giá trị gia tăng điện tử hợp lệ (e-invoice).

@@ -1,0 +1,116 @@
+[
+  {
+    "vu_index": 1,
+    "doc_file": "doc_1_nhan_su.txt",
+    "doc_title": "Quy chế nhân sự",
+    "questions": [
+      {
+        "question": "Nhân viên chính thức có bao nhiêu ngày nghỉ phép năm theo quy chế?",
+        "expected_keywords": ["12", "phép"]
+      },
+      {
+        "question": "Mức lương thử việc của nhân viên bằng bao nhiêu phần trăm lương chính thức?",
+        "expected_keywords": ["85%", "85"]
+      },
+      {
+        "question": "Mức phụ cấp ăn trưa hàng tháng cho nhân viên là bao nhiêu?",
+        "expected_keywords": ["730.000", "730"]
+      }
+    ]
+  },
+  {
+    "vu_index": 2,
+    "doc_file": "doc_2_cong_nghe.txt",
+    "doc_title": "Quy trình kỹ thuật",
+    "questions": [
+      {
+        "question": "Quy định độ bao phủ unit test coverage tối thiểu là bao nhiêu phần trăm?",
+        "expected_keywords": ["80%", "80"]
+      },
+      {
+        "question": "Lịch triển khai Production diễn ra vào những ngày nào trong tuần?",
+        "expected_keywords": ["thứ Ba", "thứ Năm"]
+      },
+      {
+        "question": "Thời gian phục hồi mục tiêu RTO của hệ thống là bao nhiêu phút?",
+        "expected_keywords": ["30", "phút"]
+      }
+    ]
+  },
+  {
+    "vu_index": 3,
+    "doc_file": "doc_3_tai_chinh.txt",
+    "doc_title": "Báo cáo tài chính",
+    "questions": [
+      {
+        "question": "Tổng ngân sách phân bổ cho bộ phận R&D trong năm 2026 là bao nhiêu?",
+        "expected_keywords": ["15.000.000.000", "15 tỷ"]
+      },
+      {
+        "question": "Hạn mức chi tiêu trên bao nhiêu tiền thì bắt buộc có chữ ký của Tổng Giám đốc?",
+        "expected_keywords": ["50.000.000", "50 triệu"]
+      },
+      {
+        "question": "Thời gian tạm ứng tối đa được quy định là bao nhiêu ngày?",
+        "expected_keywords": ["14", "ngày"]
+      }
+    ]
+  },
+  {
+    "vu_index": 4,
+    "doc_file": "doc_4_an_toan.txt",
+    "doc_title": "Quy định an toàn thông tin",
+    "questions": [
+      {
+        "question": "Độ dài tối thiểu của mật khẩu tài khoản nội bộ là bao nhiêu ký tự?",
+        "expected_keywords": ["12", "ký tự"]
+      },
+      {
+        "question": "Mật khẩu nội bộ phải được thay đổi định kỳ sau bao nhiêu ngày?",
+        "expected_keywords": ["90", "ngày"]
+      },
+      {
+        "question": "Khi phát hiện sự cố an ninh mạng thì thời gian cô lập hệ thống tối đa là bao lâu?",
+        "expected_keywords": ["15", "phút"]
+      }
+    ]
+  },
+  {
+    "vu_index": 5,
+    "doc_file": "doc_5_van_hanh.txt",
+    "doc_title": "Hướng dẫn vận hành hệ thống",
+    "questions": [
+      {
+        "question": "Ngưỡng cảnh báo Critical đối với CPU được thiết lập khi đạt bao nhiêu phần trăm?",
+        "expected_keywords": ["90%", "90"]
+      },
+      {
+        "question": "Thời gian cửa sổ bảo trì định kỳ của hệ thống diễn ra vào lúc nào?",
+        "expected_keywords": ["01h00", "03h00", "Chủ Nhật"]
+      },
+      {
+        "question": "Mức chiếm dụng GPU VRAM tối đa được cho phép là bao nhiêu?",
+        "expected_keywords": ["92%", "92"]
+      }
+    ]
+  },
+  {
+    "vu_index": 6,
+    "doc_file": "doc_6_du_an.txt",
+    "doc_title": "Kế hoạch quản trị dự án",
+    "questions": [
+      {
+        "question": "Mốc bàn giao M1 của dự án được ấn định vào ngày nào?",
+        "expected_keywords": ["30/03/2026", "30/3/2026"]
+      },
+      {
+        "question": "Cam kết thời gian hoạt động liên tục Service Uptime của hệ thống là bao nhiêu?",
+        "expected_keywords": ["99.9%", "99,9%"]
+      },
+      {
+        "question": "Thời gian phản hồi cam kết đối với sự cố P1 là bao nhiêu phút?",
+        "expected_keywords": ["15", "phút"]
+      }
+    ]
+  }
+]

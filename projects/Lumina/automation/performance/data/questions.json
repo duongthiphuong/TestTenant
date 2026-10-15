@@ -1,0 +1,52 @@
+[
+  {
+    "id": "Q01",
+    "category": "tra_cuu_chinh_sach",
+    "question": "Quy trình xử lý hồ sơ và bóc tách tài liệu của hệ thống diễn ra như thế nào?"
+  },
+  {
+    "id": "Q02",
+    "category": "tra_cuu_thong_tin",
+    "question": "Hệ thống hỗ trợ các định dạng tài liệu nào khi tải lên bộ dữ liệu?"
+  },
+  {
+    "id": "Q03",
+    "category": "tong_hop",
+    "question": "Tóm tắt các điểm chính trong tài liệu hướng dẫn sử dụng trợ lý AI."
+  },
+  {
+    "id": "Q04",
+    "category": "nghiep_vu",
+    "question": "Thời gian xử lý tài liệu và điều kiện để tài liệu chuyển sang trạng thái Sẵn sàng là gì?"
+  },
+  {
+    "id": "Q05",
+    "category": "tra_cuu_nguon",
+    "question": "Cách kiểm chứng nguồn trích dẫn và đối chiếu vị trí thông tin trong văn bản gốc?"
+  },
+  {
+    "id": "Q06",
+    "category": "phan_quyen",
+    "question": "Chức năng chia sẻ bộ dữ liệu cho nhóm và phân quyền người dùng hoạt động ra sao?"
+  },
+  {
+    "id": "Q07",
+    "category": "tim_kiem_doan",
+    "question": "Điểm tương đồng giữa các đoạn trích (chunks) được tính toán dựa trên thuật toán nào?"
+  },
+  {
+    "id": "Q08",
+    "category": "tong_hop_nang_cao",
+    "question": "Hãy liệt kê các bước cần thực hiện khi tạo mới một trợ lý AI và liên kết kho dữ liệu."
+  },
+  {
+    "id": "Q09",
+    "category": "tra_cuu_nhanh",
+    "question": "Nếu tài liệu ở trạng thái Đang xử lý thì trợ lý có thể trả lời câu hỏi được không?"
+  },
+  {
+    "id": "Q10",
+    "category": "tra_cuu_loi",
+    "question": "Nguyên nhân và cách khắc phục khi gặp lỗi không bóc tách được bảng biểu trong file PDF?"
+  }
+]

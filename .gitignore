@@ -15,6 +15,9 @@ api-map.*.json
 # email tai khoan that tren thanh tai khoan. Sinh lai duoc bat cu luc nao — khong commit.
 PROBE-*.html
 PROBE-*.json
+.token
+**/.token
+*.token
 
 # --- Rac cong cu ---
 node_modules/

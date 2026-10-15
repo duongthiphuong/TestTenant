@@ -1,0 +1,38 @@
+[
+  {
+    "file": "doc_1_nhan_su.txt",
+    "mime": "text/plain",
+    "question": "Nhân viên chính thức có bao nhiêu ngày nghỉ phép năm theo quy chế?",
+    "expected": "12"
+  },
+  {
+    "file": "doc_2_cong_nghe.txt",
+    "mime": "text/plain",
+    "question": "Quy định độ bao phủ unit test coverage tối thiểu là bao nhiêu phần trăm?",
+    "expected": "80%"
+  },
+  {
+    "file": "doc_3_tai_chinh.txt",
+    "mime": "text/plain",
+    "question": "Tổng ngân sách phân bổ cho bộ phận R&D trong năm 2026 là bao nhiêu?",
+    "expected": "15"
+  },
+  {
+    "file": "doc_4_an_toan.txt",
+    "mime": "text/plain",
+    "question": "Độ dài tối thiểu của mật khẩu tài khoản nội bộ là bao nhiêu ký tự?",
+    "expected": "12"
+  },
+  {
+    "file": "doc_5_van_hanh.txt",
+    "mime": "text/plain",
+    "question": "Ngưỡng cảnh báo Critical đối với CPU được thiết lập khi đạt bao nhiêu phần trăm?",
+    "expected": "90%"
+  },
+  {
+    "file": "doc_6_du_an.txt",
+    "mime": "text/plain",
+    "question": "Mốc bàn giao M1 của dự án được ấn định vào ngày nào?",
+    "expected": "30/03/2026"
+  }
+]

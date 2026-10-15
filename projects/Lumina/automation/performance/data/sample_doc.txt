@@ -1,0 +1,20 @@
+TÀI LIỆU KIỂM THỬ HIỆU NĂNG HỆ THỐNG LUMINA
+Dự án: Lumina - Trợ lý AI trên kho tri thức nội bộ
+Mục đích: File dữ liệu chuẩn cho kịch bản Load Testing k6 (Upload & Bóc tách tài liệu)
+
+1. Giới thiệu tổng quan
+Hệ thống Lumina cung cấp khả năng tìm kiếm ngữ nghĩa, bóc tách cấu trúc tài liệu nội bộ và hỏi đáp thông minh có trích dẫn nguồn.
+Mỗi tài liệu tải lên được chia thành các đoạn văn bản (chunks), trích xuất thực thể, tính toán vector embedding và lưu trữ vào cơ sở dữ liệu vector.
+
+2. Quy trình xử lý tài liệu
+Bước 1: Tiếp nhận tài liệu qua giao thức HTTP Multipart.
+Bước 2: Hàng đợi tác vụ (Task Queue) tiếp nhận yêu cầu bóc tách (Ingest).
+Bước 3: Bộ phân tích trích xuất văn bản thô, nhận dạng bảng biểu, hình ảnh, tiêu đề.
+Bước 4: Cắt đoạn (Chunking) theo độ dài phù hợp với cửa sổ ngữ cảnh của mô hình ngôn ngữ.
+Bước 5: Đánh chỉ mục và chuyển trạng thái sang "Sẵn sàng" (DONE).
+
+3. Tiêu chí hiệu năng
+- Tải đồng thời 30 CCU không gây nghẽn kết nối hoặc tràn bộ nhớ.
+- Tỷ lệ lỗi 5xx dưới 1%.
+- Thời gian bóc tách tài liệu văn bản tiêu chuẩn dưới 60 giây.
+- Thời gian phản hồi câu hỏi trung bình dưới 8 giây.

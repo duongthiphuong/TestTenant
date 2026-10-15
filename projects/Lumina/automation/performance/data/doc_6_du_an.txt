@@ -1,0 +1,14 @@
+KẾ HOẠCH QUẢN TRỊ DỰ ÁN VÀ CÁC MỐC TIẾN ĐỘ CHÍNH
+Mã tài liệu: PM-DOC-06
+Dự án: Lumina Knowledge Assistant
+
+1. Các mốc bàn giao then chốt (Milestones):
+- Mốc M1 (30/03/2026): Hoàn thành Module bóc tách tài liệu đa định dạng (PDF, DOCX, XLSX, OCR hình ảnh).
+- Mốc M2 (15/06/2026): Hoàn thành Tầng tìm kiếm ngữ nghĩa (Semantic Search) và trích xuất nguồn đối chiếu.
+- Mốc M3 (30/09/2026): Tích hợp Trợ lý hỏi đáp đa tác tử và kiểm thử tải hiệu năng quy mô lớn.
+- Mốc M4 (15/12/2026): Đóng gói sản phẩm, nghiệm thu bảo mật và triển khai thử nghiệm diện rộng.
+
+2. Quản lý rủi ro và cam kết chất lượng (SLA):
+- Cam kết thời gian hoạt động liên tục của dịch vụ (Service Uptime): 99.9% trong giờ hành chính.
+- Thời gian phản hồi sự cố cấp độ P1 (Cháy nổ/Ngừng toàn bộ dịch vụ): Dưới 15 phút, khắc phục tạm thời dưới 02 giờ.
+- Kiểm thử hồi quy tự động (Regression Test) bắt buộc thực hiện trước mỗi đợt phát hành phiên bản mới.
