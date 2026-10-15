@@ -30,6 +30,21 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 **Đã đóng 2026-10-14 → D-39 (QA confirm vòng đời phiếu biểu quyết):**
 - Q-HKG-182 (phiên đã Công bố cho phép chạy phiếu trước; khi phiên kết thúc thì phiếu vẫn tiếp tục chạy, user vào chính phiếu đó để kết thúc).
 
+**Đã đóng 2026-10-15 → D-40 (QA confirm N5.1, N5.2, N8, N3, Q-HKG-SPEC):**
+- N5.1: Ẩn nút «Từ chối ủy quyền» sau khi đã «Đồng ý».
+- N5.2: A và C cùng ủy quyền cho B được phép; chỉ hiện cảnh báo bận khi B đã xác nhận tham gia cuộc họp khác.
+- N8: Đăng xuất ở tab khác thì tab hiện tại click thao tác phải redirect về `/auth/login`.
+- N3: Backend tự động cấp quyền điều hành trong phiên cho Chủ trì / Thư ký của phiên đó.
+- Q-HKG-SPEC: Khóa tài khoản sau 5 lần sai (mở sau 30 phút); Session timeout 1 tiếng.
+- *Ghi chú:* N1 (IDOR L-04) và N6 (availableUsers 500) QA sẽ confirm sau, tạm hoãn chưa hỏi.
+
+**Đã đóng 2026-10-15 → D-41 (QA confirm 4 quy tắc BA spec):**
+- TLC_78 / TLC_80 / GCN_11: Tài liệu ở màn chờ là nháp cá nhân, bắt buộc bấm «Gửi duyệt» Chủ trì mới thấy để duyệt.
+- GCN_59 / GCN_60: Cho phép xóa ở cá nhân, tài liệu đã nộp vào phiên giữ nguyên độc lập.
+- Q-HKG-75: Checkbox «Chọn tất cả» trên lưới chọn toàn bộ trên mọi trang.
+- Q-HKG-76: Ô tìm kiếm không phân biệt HOA/thường và không phân biệt dấu Tiếng Việt.
+- *Ghi chú câu giữ lại confirm sau:* Cách người duyệt tài liệu ngoài thành phần vào phiên (Q-HKG-49/146) và tịnh tiến giờ kết thúc khi đổi giờ bắt đầu (TSP_135).
+
 ---
 ### Câu còn mở (1) — cần người thật
 
