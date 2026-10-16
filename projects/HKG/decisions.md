@@ -1,4 +1,4 @@
-# Quyết định đã chốt — HKG (Họp không giấy)
+﻿# Quyết định đã chốt — HKG (Họp không giấy)
 
 Nghiệp vụ / kỹ thuật **đã được người xác nhận** nhưng chưa (hoặc chưa đủ) trong tài liệu nguồn.
 Agent bắt buộc đọc file này trước khi làm (`K-04`). Chưa ai chốt thì thuộc `pending/`, không phải ở đây.
@@ -431,10 +431,32 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **3. Phạm vi checkbox «Chọn tất cả» trên lưới phân trang (Q-HKG-75):** Checkbox «Chọn tất cả» ở thanh tiêu đề có phạm vi **chọn toàn bộ bản ghi trên tất cả các trang** của hệ thống (global select all), không giới hạn ở trang hiện tại.
 - **4. Cơ chế tìm kiếm từ khóa (Q-HKG-76):** Ô tìm kiếm trên toàn hệ thống áp dụng cơ chế tìm kiếm **không phân biệt HOA/thường và không phân biệt dấu Tiếng Việt** (gõ `"hop"` vẫn tìm ra `"Họp"`).
 - **5. Các câu giữ lại để confirm sau với BA/Dev:**
-  - Cách Người duyệt tài liệu không thuộc thành phần phiên tiếp cận phiên họp (Q-HKG-49, Q-HKG-146, TLC_82).
-  - Hành vi tịnh tiến giờ kết thúc khi đổi giờ bắt đầu ở form Phiên họp (TSP_135).
+  - Q-HKG-49 / Q-HKG-146 đã được QA chốt ngày 16/10/2026 tại D-42.
+  - TSP_135 đã được QA chốt ngày 16/10/2026 tại D-43.
 
+### D-42 · Người duyệt tài liệu phải thuộc thành phần phiên (2026-10-16)
+- **Chốt:** 2026-10-16 · QA xác nhận trong hội thoại.
+- **Câu hỏi:** Q-HKG-49 / Q-HKG-146 — người được giao duyệt tài liệu nhưng không thuộc thành phần phiên có được duyệt không?
+- **Kết luận:** Bắt buộc thêm người đó vào thành phần phiên thì mới được duyệt. Chỉ chọn vào trường Người duyệt tài liệu chưa đủ điều kiện.
+- **Ảnh hưởng:** HKG_TLC_82 và các case cần alias nguoi_duyet_tl thao tác phải dựng đủ hai điều kiện: thuộc thành phần phiên và được giao duyệt. Không coi việc người ngoài thành phần không vào duyệt được là bug.
+- **Giới hạn:** Câu trả lời này chưa chốt đường vào màn duyệt, thông báo, lịch hoặc thứ tự duyệt. Không đổi verdict lịch sử; cập nhật testcase/runner theo quy trình gia tăng.
 
+### D-43 · Đổi giờ bắt đầu không tự dời giờ kết thúc (2026-10-16)
+- **Chốt:** 2026-10-16 · QA chọn phương án B trong hội thoại.
+- **Kết luận:** Khi chỉ đổi giờ bắt đầu, giữ nguyên giờ kết thúc đã nhập. Nếu giờ kết thúc không sau giờ bắt đầu thì chặn Lưu và yêu cầu người dùng sửa.
+- **Ví dụ:** Phiên 09:00–11:00, đổi giờ bắt đầu thành 14:00 → giờ kết thúc vẫn 11:00; không cho Lưu tới khi người dùng đặt giờ kết thúc sau 14:00.
+- **Ảnh hưởng:** HKG_TSP_135 và các case đổi thời gian liên quan. Ghi chú quan sát cũ «hệ tự dời Giờ kết thúc theo cùng độ lệch» không được dùng làm kỳ vọng chuẩn sau quyết định này.
+- **Giới hạn:** Không chốt nguyên văn thông báo lỗi hay cách hiển thị validation. Chưa sửa testcase/runner, chưa chạy lại hoặc đổi verdict lịch sử.
 
+### D-44 · Chưa có hộp thư test — GME_109 giữ BLOCKED phần thực nhận (2026-10-16)
+- **Chốt:** 2026-10-16 · QA chọn phương án B trong hội thoại, đóng câu xác nhận Q-HKG-271.
+- **Hiện trạng:** Chưa có hộp thư test hoặc mail sink được phép đọc để xác minh email thực nhận.
+- **Kỳ vọng thực thi:** Phần kiểm email thực nhận của HKG_GME_109 là BLOCKED do thiếu dữ liệu/quyền truy cập hộp thư. Toast gửi thành công không đủ để ghi PASS cho phần này. Các bước còn đủ điều kiện được kiểm và ghi nhận riêng.
+- **Điều kiện gỡ chặn:** QA/người quản trị cung cấp hộp thư test hoặc mail sink có quyền đọc, cấu hình/credential lưu cục bộ theo D-04. Đây là đầu việc cấp tài nguyên, không còn là câu hỏi nghiệp vụ chưa chốt.
+- **Giới hạn:** Không kết luận chức năng gửi email lỗi; chưa chạy test, chưa đổi verdict lịch sử.
 
-
+### D-45 · Dùng snapshot Figma hiện có, bổ sung link sau (2026-10-16)
+- **Chốt:** 2026-10-16 · QA chọn phương án A trong hội thoại, đóng câu xác nhận Q-HKG-10.
+- **Kết luận:** Tiếp tục dùng snapshot Figma hiện có trong docs/figma/ cùng decisions.md làm cơ sở đối chiếu theo phạm vi đã chốt. Việc thiếu một số link thiết kế đã duyệt trong xlsx không chặn kiểm thử chức năng.
+- **Đầu việc tài liệu:** Bổ sung các link còn thiếu vào Danh sách liên kết thiết kế.xlsx và README §8 khi có nguồn; không tự điền link hoặc coi dòng chưa có link là đã xác minh thiết kế.
+- **Giới hạn:** Không thay đổi trạng thái phê duyệt thiết kế, không kết luận toàn bộ giao diện đã khớp thiết kế. Không sửa testcase hoặc verdict lịch sử trong lượt xác nhận này.

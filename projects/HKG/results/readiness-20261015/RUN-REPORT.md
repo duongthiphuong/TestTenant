@@ -1,6 +1,6 @@
 # Tiến độ chạy các lô đã đủ điều kiện HKG
 
-URL thực tế: https://hopkhonggiay.ddns.net · repo f3dd38e · FE app-DGInWKRp.js · 2026-10-16T07:07:51.673Z · alias admin_A và các alias QA trong từng kết quả.
+URL thực tế: https://hopkhonggiay.ddns.net · repo f3dd38e · FE app-DGInWKRp.js · 2026-10-16T08:06:38.106Z · alias admin_A và các alias QA trong từng kết quả.
 
 Đã dừng ngày 16/10/2026 theo yêu cầu QA; không còn runner sống. Số dưới đây chỉ gồm kết quả đủ bằng chứng và cleanup, không phải toàn bộ HKG. Xem ../resume-20261016/BATCH-REPORT.md.
 

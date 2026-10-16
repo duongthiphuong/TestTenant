@@ -1,3 +1,5 @@
+> Mốc lịch sử — xem sổ trạng thái hiện tại: [RUN-STATUS](RUN-STATUS.md). Không dùng tổng tại mốc này làm số case chưa chạy hiện tại.
+
 ﻿# HKG — Đối chiếu case chưa chạy ngày 15/10/2026
 
 Nguồn: 2.940 ID trong 28 sheet chức năng của testcase_HKG.xlsx; trạng thái cột K; JSON kết quả và các mục trạng thái trong báo cáo BATCH-REPORT. Loại nguồn INVALIDATED. Đây là đối chiếu hồ sơ cục bộ, không phải lượt chạy test mới. Không dùng ô K trống để khẳng định chưa chạy.

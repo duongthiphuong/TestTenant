@@ -1,3 +1,5 @@
+> Mốc lịch sử — xem sổ trạng thái hiện tại: [RUN-STATUS](../RUN-STATUS.md). Không dùng tổng tại mốc này làm số case chưa chạy hiện tại.
+
 # HKG — Kết quả chạy tiếp và dừng ngày 16/10/2026
 
 - URL thực tế: https://hopkhonggiay.ddns.net · stag · commit runner f3dd38e, có sửa cục bộ.

@@ -1,7 +1,7 @@
 # Lỗi còn tồn tại — HKG (Họp không giấy)
 
 Môi trường: `https://hopkhonggiay.ddns.net` (stag)
-Kiểm lần cuối: **2026-09-03** · ADO: eCabinet (`bpn25106/eCabinet`, team `eCabinet Team`)
+Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05) · ADO: eCabinet (`bpn25106/eCabinet`, team `eCabinet Team`)
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
 > ADO là nơi dev nhận việc. Trạng thái hai bên lệch nhau thì file này đúng.
@@ -115,3 +115,46 @@ Kiểm lần cuối: **2026-09-03** · ADO: eCabinet (`bpn25106/eCabinet`, team 
 
 ---
 
+### L-06 · [Quản trị phiên] Lý do từ chối tài liệu không cắt khoảng trắng đầu/cuối
+
+**Luật:** E-05 Application Bug · QA cho phép log nếu còn FAIL ngày 16/10/2026.
+
+**Tái hiện:**
+1. Đăng nhập admin_A, dựng phiên Công bố có tài liệu Chờ duyệt (fixture QA-AUTOTEST, dọn sau case).
+2. Đăng nhập chu_tri, mở Quản trị phiên → Tài liệu, chọn tài liệu → Từ chối.
+3. Nhập 2 dấu cách + lý do QA có dấu + 2 dấu cách, bấm Từ chối.
+4. Đọc trạng thái và lý do trong phản hồi API; đối chiếu chuỗi đã trim.
+
+**Mong đợi:** Cắt khoảng trắng đầu/cuối lý do trước khi lưu; nội dung lưu bằng chuỗi đã trim. Nguồn: Test report Quản trị phiên họp.xlsx, sheet Tài liệu, dòng 106 (QTPH R106).
+
+**Thực tế:** Sau Từ chối, tài liệu chuyển Bị từ chối; API đọc lại lý do "  QA-AUTOTEST QTP_51 202610161453 thiếu chữ ký  ", vẫn còn hai dấu cách mỗi đầu.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · c60b21a · 2026-10-16T07:53:16.309Z · alias chu_tri.
+
+**Case / kiểm tra:** HKG_QTP_51 · **Bằng chứng:** results/w4-qtp-a-2026-10-16T07-53-16/BATCH-REPORT.md.
+
+**Giới hạn:** Vế lưu lý do tái hiện; chưa khẳng định vế hiển thị lý do ở mọi vai. Bằng chứng hiện có ảnh và giá trị API; chưa có video/Playwright trace.
+
+**ADO:** BLOCKED — PAT hết hạn, HTTP 401; chưa kiểm tra trùng, chưa tạo work item. Chờ cập nhật credential cục bộ; không có ID/link ADO để điền.
+
+### L-07 · [QL lịch đơn vị] Lấy danh sách người quản lý có thể thêm trả HTTP 500
+
+**Luật:** E-05 Application Bug · QA cho phép log nếu còn FAIL ngày 16/10/2026.
+
+**Tái hiện:**
+1. Đăng nhập admin_A → QL lịch đơn vị (/admin/organization-unit-calendar-managers).
+2. Chọn đơn vị Phòng Công nghệ thông tin → Thêm người quản lý.
+3. Quan sát request GET /api/identity/organization-units/calendarManagers/availableUsers với id đơn vị hợp lệ, filter rỗng, maxResultCount=1000.
+4. Nhập từ khóa QA-AUTOTEST trong popup Chọn người quản lý lịch rồi Enter; quan sát HTTP 500. Không bấm Đồng ý, không thay đổi danh sách quản lý.
+
+**Mong đợi:** Mở Thêm người quản lý cho đơn vị hợp lệ: danh sách ứng viên tải thành công, không có HTTP 500.
+
+**Thực tế:** API đơn vị và danh sách quản lý đối chứng HTTP 200; request lấy ứng viên từ popup thật trả 500, 500, 500, 500. Lỗi phản hồi: Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!
+
+**Phép đo:** https://hopkhonggiay.ddns.net · c60b21a · 2026-10-16T07:58:41.682Z · alias admin_A.
+
+**Case / kiểm tra:** HKG_N6 · **Bằng chứng:** results/recheck-n6-2026-10-16T07-58-41/BATCH-REPORT.md.
+
+**Giới hạn:** Kiểm lỗi lấy ứng viên, không phải thực thi toàn bộ LH_64 thêm quản lý. 4 response 500 là request phát từ UI trong một lượt, không phải 4 lần retry testcase.
+
+**ADO:** BLOCKED — PAT hết hạn, HTTP 401; chưa kiểm tra trùng, chưa tạo work item. Chờ cập nhật credential cục bộ; không có ID/link ADO để điền.

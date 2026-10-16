@@ -1,4 +1,4 @@
-# Câu hỏi chưa ai chốt — HKG (Họp không giấy)
+﻿# Câu hỏi chưa ai chốt — HKG (Họp không giấy)
 
 Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`, chuyển sang `../decisions.md`, và
 **xoá khỏi đây** — không để một vấn đề nằm ở cả hai chỗ (`K-03`).
@@ -36,27 +36,21 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - N8: Đăng xuất ở tab khác thì tab hiện tại click thao tác phải redirect về `/auth/login`.
 - N3: Backend tự động cấp quyền điều hành trong phiên cho Chủ trì / Thư ký của phiên đó.
 - Q-HKG-SPEC: Khóa tài khoản sau 5 lần sai (mở sau 30 phút); Session timeout 1 tiếng.
-- *Ghi chú:* N1 (IDOR L-04) và N6 (availableUsers 500) QA sẽ confirm sau, tạm hoãn chưa hỏi.
+- *Ghi chú cập nhật 16/10:* N1 đã có xác nhận bug tại L-04; không hỏi lại nghiệp vụ. N6 được QA yêu cầu chạy lại và cho phép log nếu còn FAIL; đã tái hiện và ghi L-07, ADO đang chặn do PAT hết hạn.
 
 **Đã đóng 2026-10-15 → D-41 (QA confirm 4 quy tắc BA spec):**
 - TLC_78 / TLC_80 / GCN_11: Tài liệu ở màn chờ là nháp cá nhân, bắt buộc bấm «Gửi duyệt» Chủ trì mới thấy để duyệt.
 - GCN_59 / GCN_60: Cho phép xóa ở cá nhân, tài liệu đã nộp vào phiên giữ nguyên độc lập.
 - Q-HKG-75: Checkbox «Chọn tất cả» trên lưới chọn toàn bộ trên mọi trang.
 - Q-HKG-76: Ô tìm kiếm không phân biệt HOA/thường và không phân biệt dấu Tiếng Việt.
-- *Ghi chú câu giữ lại confirm sau:* Cách người duyệt tài liệu ngoài thành phần vào phiên (Q-HKG-49/146) và tịnh tiến giờ kết thúc khi đổi giờ bắt đầu (TSP_135).
+- Q-HKG-49/146 đã chốt tại D-42 ngày 16/10/2026: phải thêm người duyệt vào thành phần phiên.
+- TSP_135 đã chốt tại D-43 ngày 16/10/2026: giữ giờ kết thúc khi đổi giờ bắt đầu; chặn Lưu nếu thời gian không hợp lệ.
 
 ---
-### Câu còn mở (1) — cần người thật
+### Câu còn mở trong đợt xác nhận hiện tại (0)
+
+Đã chốt bốn nội dung đợt 16/10/2026 tại D-42–D-45. Việc cấp hộp thư test và bổ sung link Figma được theo dõi trong README, không còn là câu hỏi nghiệp vụ chưa chốt.
+
+N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ còn mở. N6 đã chạy lại theo yêu cầu QA ngày 16/10, ghi bug L-07; cần cập nhật PAT để kiểm trùng và tạo ADO.
 
 
-### Q-HKG-10 · Link Figma trên xlsx
-- **Điền vào:** `README.md` §8 bảng Figma — điền link cho các dòng đang thiếu link trong xlsx
-- **Tiến triển:** đã có snapshot B/C + mobile (`D-05` · `D-16`). QA 2026-08-21: **để khi có UI lên sẽ xem** — giữ treo, không chặn chạy smoke/checklist.
-- **Ảnh hưởng:** nguồn «đã duyệt» chính thức trên xlsx vẫn thiếu link; assert bám snapshot + `decisions.md`
-- **Cần ai:** QA khi UI sẵn · BA/designer nếu cần bổ sung xlsx
-
-### Q-HKG-271 · Hộp thư test cho GME_109
-- **Điền vào:** README §Rà soát điều kiện 334/493 — kênh nhận email test.
-- **Thiếu:** vị trí cấu hình/tệp tài khoản cục bộ hoặc mail sink có quyền đọc để chứng minh email thực nhận; không gửi credential vào chat.
-- **Ảnh hưởng:** chặn phần kiểm nhận email GME_109; seed phiên hoặc lưu cấu hình không thay được bằng chứng thực nhận.
-- **Cần ai:** QA/người quản trị môi trường xác nhận kênh được phép dùng.

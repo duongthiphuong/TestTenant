@@ -1,4 +1,4 @@
-# HKG — Họp không giấy (eCabinet)
+﻿# HKG — Họp không giấy (eCabinet)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **tài liệu**, chưa đối chiếu hệ thống thật — hai thứ này **đã từng lệch
@@ -34,7 +34,7 @@ ví dụ vừa là thành phần tham dự vừa là người nhận ủy quyề
 | **Chủ trì** | người chủ tọa phiên họp | điều hành: bắt đầu/kết thúc họp, bắt đầu/kết thúc nội dung, duyệt & chỉ định phát biểu, chạy phiếu, ghi kết luận | `chu_tri` |
 | **Thư ký** | thư ký cuộc họp | gần như bằng Chủ trì: điểm danh hộ, thêm/duyệt tài liệu, thêm diễn biến, ghi kết luận | `thu_ky` |
 | **Người quản trị cuộc họp** | admin của phiên họp | **làm được tất cả thao tác** — `UpdateSuper`, sửa mọi tài liệu, chỉnh trạng thái người tham gia. Trên hệ = role «Quản trị phiên họp» (`D-36` R-33) | `quan_tri` |
-| **Người duyệt tài liệu** | người có quyền duyệt theo chủ đề | duyệt / từ chối duyệt tài liệu gửi lên phiên họp | `nguoi_duyet_tl` |
+| **Người duyệt tài liệu** | người thuộc thành phần phiên và được giao duyệt tài liệu (D-42) | duyệt / từ chối duyệt tài liệu gửi lên phiên họp | `nguoi_duyet_tl` |
 | **Người chuẩn bị tài liệu** | cán bộ soạn tài liệu | thêm tài liệu, gửi duyệt, thu hồi | `nguoi_chuan_bi_tl` |
 | **Hỗ trợ** | kỹ thuật viên trực phiên họp | xem mọi thứ + **thực hiện hỗ trợ**; **không** thêm/sửa tài liệu cuộc họp | `ho_tro` |
 | **Cá nhân / Đơn vị / Nhóm tham gia** | người được mời | xác nhận tham dự · báo vắng · ủy quyền · biểu quyết · ghi chú cá nhân | `thanh_vien` |
@@ -323,7 +323,7 @@ Thời gian 2 phiên FIX: 08:00 06/10/2026 → 17:00 05/12/2026 — **hết hạ
 |---|---|
 | `decisions.md` | nghiệp vụ/kỹ thuật đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
-| `pending/` | câu hỏi còn treo — duy nhất **Q-HKG-10** (link Figma xlsx khi có UI) |
+| `pending/` | danh sách câu cần xác nhận; các câu đợt này đã chốt tại D-42–D-45 |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/HKG_doc/` | tài liệu nguồn khách gửi, giữ nguyên cấu trúc |
 | `docs/figma/` | snapshot Figma (`.md`) + `REVIEW-mobile-vs-desktop.md` — đọc trước khi gen TC UI |
@@ -342,7 +342,7 @@ mp4 thuộc VBĐH (sản phẩm khác). Không bắt buộc đọc khi gen/chạ
 ### Thiết kế Figma
 
 `Danh sách liên kết thiết kế.xlsx` §Meeting — **13 tính năng**; một số dòng thiếu link trong xlsx —
-⚠ còn treo **Q-HKG-10** (xem khi UI lên). Snapshot đã kéo vẫn dùng được.
+QA chọn phương án A ngày 16/10/2026 (D-45): tiếp tục dùng snapshot hiện có cùng decisions.md; bổ sung link còn thiếu sau, không chặn kiểm thử chức năng.
 
 | # | Tính năng | Trạng thái TK | Figma |
 |---|---|---|---|
@@ -353,7 +353,7 @@ mp4 thuộc VBĐH (sản phẩm khác). Không bắt buộc đọc khi gen/chạ
 | 12 | Quản lý lịch họp | Đã Duyệt | [`Nllv3L13…`](https://www.figma.com/design/Nllv3L13UHK2mq9udoI1X7/) |
 | 13 | **Tham gia họp** | **Chờ Duyệt** | *(không có link trong xlsx)* |
 | — | **App mobile (Họp không giấy)** | Nguồn UI mobile hiện tại (`D-16`) | [`WtuE9…`](https://www.figma.com/design/WtuE9ORJoVtuDoteTgj8pW/Hop-khong-giay?node-id=4-931) · snapshot `docs/figma/hop-khong-giay-mobile.md` |
-| 2·3·5·6·8·10·11 | Cấu hình quản lý đơn vị · Loại phiên họp · Phiếu biểu quyết · Quản lý khách mời · Quản trị phiên họp · Quản lý nhóm tổng hợp · Cấu hình trưởng đơn vị | Đã Duyệt | *(thiếu link xlsx — Q-HKG-10; phiếu/khách mời có trong snapshot `sj0hC3og…`)* |
+| 2·3·5·6·8·10·11 | Cấu hình quản lý đơn vị · Loại phiên họp · Phiếu biểu quyết · Quản lý khách mời · Quản trị phiên họp · Quản lý nhóm tổng hợp · Cấu hình trưởng đơn vị | Đã Duyệt | *(thiếu link xlsx — bổ sung sau theo D-45; phiếu/khách mời có trong snapshot `sj0hC3og…`)* |
 
 **File đã kéo về repo** (`docs/figma/`, 2026-08-20 · `decisions.md` D-05):
 
@@ -477,7 +477,7 @@ Fixture hết hạn TLT_52 (ngoại lệ giữ lâu đã đăng ký): tên `QA-A
 ### Rà soát điều kiện 334/493 — 15/10/2026
 Báo cáo [điều kiện, seed và nguyên nhân thiếu trạng thái](results/readiness-20261015/READINESS-REPORT.md); danh sách từng ID trong hai CSV và hai sheet hỗ trợ workbook. 451 NOT_RUN trừ 117 security còn 334; có thêm 4 case security thiếu nhãn cần giữ ngoài lô chức năng. Seed không phải verdict testcase.
 
-⚠ CHƯA CÓ — Q-HKG-271: kênh nhận email test cho GME_109; xem [pending](pending/README.md#q-hkg-271--hộp-thư-test-cho-gme_109).
+GME_109 — QA xác nhận ngày 16/10/2026 chưa có hộp thư test/mail sink có quyền đọc (D-44). Giữ BLOCKED phần kiểm email thực nhận; các bước còn đủ điều kiện được kiểm riêng. Đầu việc gỡ chặn: QA/người quản trị cấp kênh nhận email và cấu hình cục bộ; toast gửi thành công chưa đủ PASS.
 
 TLT_52 chưa seed thành công: đọc lại hạn tài liệu vẫn null; phiên thử đã dọn, left=0. Đăng ký fixture ở trên chỉ áp dụng khi seed/readback thành công, hiện không có phiên hết hạn được giữ lại. Thư mục READY-KEEP nằm trong Thư viện cá nhân → Tài liệu của tôi.
 
@@ -500,3 +500,17 @@ TLT_52 chưa seed thành công: đọc lại hạn tài liệu vẫn null; phiê
 
 ### Dừng đợt chạy 16/10/2026 theo yêu cầu QA
 Đã hoàn tất case đang dở, ghi kết quả và dọn dữ liệu; các case còn lại giữ để chạy sau. Xem [báo cáo chốt lượt](results/resume-20261016/BATCH-REPORT.md). Không có bug ticket mới.
+
+### Điều kiện người duyệt tài liệu — chốt 16/10/2026
+Người được giao duyệt tài liệu phải được thêm vào thành phần phiên thì mới được duyệt; chỉ gán trường Người duyệt tài liệu chưa đủ. QA xác nhận tại [D-42](decisions.md). Áp dụng khi dựng tiền đề TLC_82 và các case tương ứng.
+
+### Đổi thời gian phiên — chốt 16/10/2026
+Đổi giờ bắt đầu không tự dời giờ kết thúc. Nếu kết thúc không sau bắt đầu thì chặn Lưu, yêu cầu sửa. Ví dụ 09:00–11:00 → đổi bắt đầu 14:00: kết thúc vẫn 11:00, chưa được Lưu. QA chọn phương án B tại [D-43](decisions.md); ảnh hưởng TSP_135 và các case đổi thời gian liên quan.
+
+
+
+### Nguồn tra cứu trạng thái chạy thống nhất
+Khi hỏi còn case nào chưa run, đọc [sổ trạng thái hiện tại](results/RUN-STATUS.md), [danh sách từng ID](results/RUN-STATUS.csv) hoặc sheet **Sổ trạng thái run** trong testcase_HKG.xlsx. Đây là nơi đối chiếu đủ 2.940 ID; phân biệt có kết quả, chỉ có lịch sử, chưa có kết quả, chưa xác minh và INVALIDATED. Các note ngày 14–16/10 giữ làm lịch sử, không dùng tổng cũ để trả lời hiện trạng. Sau khi ghi kết quả mới, đồng bộ bằng `node projects/HKG/sync-run-status.js`.
+
+### Chạy lại QTP_51 và N6 — 16/10/2026
+QA cho phép log nếu còn FAIL. Cả hai còn tái hiện: QTP_51 không trim lý do từ chối (L-06), N6 lấy ứng viên quản lý lịch trả HTTP 500 (L-07). Đã ghi sổ bug, QTP_51 cleanup còn 0; N6 chỉ đọc. ADO chưa log được vì PAT hết hạn (HTTP 401), chờ cập nhật credential cục bộ. Xem [báo cáo và bằng chứng](results/recheck-two-20261016/BATCH-REPORT.md).
