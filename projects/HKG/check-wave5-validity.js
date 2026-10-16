@@ -1,0 +1,1 @@
+﻿const fs=require('fs'),p=require('path');for(const n of ['ready-wave5-2026-10-15T10-50-13','ready-wave5-2026-10-15T11-15-09']){const j=JSON.parse(fs.readFileSync(p.join(__dirname,'results',n,'results.json')));console.log(JSON.stringify({dir:n,meta:j.meta,counts:j.results.reduce((a,r)=>(a[r.verdict]=(a[r.verdict]||0)+1,a),{})}));}

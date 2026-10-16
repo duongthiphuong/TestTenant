@@ -1,4 +1,4 @@
-/**
+﻿/**
  * HKG wave 6 · Sơ đồ chỗ ngồi — phần còn lại (chưa có PASS/FAIL/BLOCKED/RECORDED/OBSERVED mới nhất).
  * Khuôn run-wave6-sdc-p2.js. Bỏ [security]/XSS/phát lại (SDC_11, 12, 117, 118, 119).
  * Case cần phiên «Đang diễn ra» hoặc «Chỉ định phát biểu»: BLOCKED Q-HKG-106, không bấm «Bắt đầu phiên».
@@ -7,6 +7,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const W = require('./w6-lib');
 const TCS = require('./testcases/imeeting/tc-data/sdc.js');
 
@@ -21,7 +22,7 @@ function measuredIds() {
   return new Set(Object.keys(latest).filter((id) => MEAS.has(latest[id].status)));
 }
 const HAVE = measuredIds();
-const want = (id) => !SKIP_SEC.has(id) && !HAVE.has(id) && (!ONLY.length || ONLY.includes(id));
+const want = (id) => !SKIP_SEC.has(id) && (ONLY.length ? ONLY.includes(id) : !HAVE.has(id));
 const RUN = W.RUN_ID;
 const PRI = Object.fromEntries(TCS.map((t) => [t.id, t.priority]));
 const PNG = path.join(W.FIX, 'valid_png_500KB.png');
@@ -31,9 +32,13 @@ const NAMES = { ct: 'QA-AUTOTEST Chủ trì', tk: 'QA-AUTOTEST Thư ký', tv: 'Q
 const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
 
 (async () => {
+  const meter = spawnSync(process.execPath, [path.join(__dirname, '..', '..', 'shared', 'measurement-integrity', 'selftest.js')], { encoding: 'utf8' });
+  if (meter.status !== 0 || !/29 đạt/.test(meter.stdout || '')) throw new Error('Cổng dụng cụ đo không đạt');
   const R = W.createRun('w6-sdc-rest', { accounts: ['admin_A', 'chu_tri', 'thu_ky', 'ho_tro', 'nguoi_duyet_tl'] });
   const browser = await W.chromium.launch({ headless: true });
   const adm = await W.login(browser, 'admin_A'); const page = adm.page;
+  R.FP.urlHit = page.url();
+  if (!R.FP.urlHit.startsWith(W.BASE + '/admin')) throw new Error('Sai target thực tế: ' + R.FP.urlHit);
   page.setDefaultNavigationTimeout(60000); page.setDefaultTimeout(20000);
   R.FP.bundle = await page.evaluate(() => [...document.scripts].map((s) => s.src).filter((s) => /assets\/app-/.test(s)).map((s) => s.split('/').pop())[0] || null).catch(() => null);
   await page.waitForLoadState('networkidle').catch(() => null); await page.waitForTimeout(2500);
@@ -140,13 +145,13 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     if (enter) await inp.press('Enter'); else { const ib = i === 1 ? sm.locator('button:has([aria-label="search"])').last() : sm.locator('button:has([aria-label="search"])').first(); await ib.click(); } await page.waitForTimeout(1800); return inp; };
   const roleSelect = async (i) => { const sm = await seatModal(); const all = sm.locator('input.e-dropdownbase[placeholder="Lọc theo vai trò"]'); const s = i === 1 ? all.last() : all.first(); const val = await s.inputValue().catch(() => ''); const cur = (await s.getAttribute('placeholder').catch(() => '')) || ''; await s.click({ timeout: 5000 }); await page.waitForTimeout(900); const opts = await page.locator('.e-popup-open .e-list-item').evaluateAll((e) => e.filter((x) => x.getClientRects().length).map((x) => x.innerText.replace(/\s+/g, ' ').trim())); return { cur: norm(val || cur), opts }; };
   const pickRole = async (re) => { const o = page.locator('.e-popup-open .e-list-item').filter({ hasText: re }).first(); if (await o.count()) { await o.click({ timeout: 5000 }); await page.waitForTimeout(800); await closeDd(); await page.waitForTimeout(700); return true; } return false; };
-  const hhOf = (id) => 8 + (parseInt(id.replace(/D/g, ''), 10) % 11); // giờ bắt đầu khác nhau để phiên cùng phòng không đụng lịch
+  const hhOf = (id) => 8 + (parseInt(id.match(/\d+$/)[0], 10) % 11); // giờ bắt đầu khác nhau để phiên cùng phòng không đụng lịch
   const sess = {}; // phiên nền dùng chung
   const base = async (key, room, hh, o) => sess[key] || (sess[key] = (room.id ? await seed('SDC_' + key, room, hh, o) : null));
   const shared = (id, title, key, fn) => run(id, title, async (c) => { const s = sess[key]; if (!s) return B('FEATURE', 'Không dựng được phòng/phiên nền ' + key + '.'); let out; const b0 = bad5.length;
     try { if (!(await openEdit(s))) return B('FEATURE', 'Không mở được form Sửa.'); out = await fn(c, s); } finally { await closeSeat(false).catch(() => null); await page.setViewportSize({ width: 1440, height: 900 }).catch(() => null); const a = await closeForm().catch(() => ''); c.cleanup = (c.cleanupExtra ? c.cleanupExtra + ' · ' : '') + `(nhóm dùng chung — dọn cuối lượt) Đóng form không lưu: «${a}»`; }
     if (bad5.length > b0 && out) out.actual += ` [CẢNH BÁO: ${bad5.length - b0} phản hồi 5xx trong case: ${bad5.slice(b0).join(', ')}]`; return out; });
-  const own = (id, title, roomKey, fn, o = {}) => run(id, title, async (c) => { const room = await mkRoom(roomKey, o.images); if (!room.id) return B('FEATURE', 'Không dựng được phòng nền: ' + room.toast); const m = await seed(id.replace('HKG_', ''), room, o.hh || hhOf(id), o.seed); let out; try { if (!o.noOpen && !(await openEdit(m))) return B('FEATURE', 'Không mở được form Sửa.'); out = await fn(c, m, room); } finally { await closeSeat(false).catch(() => null); await closeForm().catch(() => null); c.cleanup = await kill(m).catch((e) => 'CLEANUP_FAILED ' + e.message); } return out; });
+  const own = (id, title, roomKey, fn, o = {}) => run(id, title, async (c) => { const room = await mkRoom(roomKey, o.images); if (!room.id) return B('FEATURE', 'Không dựng được phòng nền: ' + room.toast); const m = await seed(id.replace('HKG_', ''), room, o.hh || hhOf(id), o.seed); let out; try { if (!o.noOpen && !(await openEdit(m))) return B('FEATURE', 'Không mở được form Sửa.'); out = await fn(c, m, room); } finally { await closeSeat(false).catch(() => null); await closeForm().catch(() => null); c.cleanup = (c.cleanupExtra ? c.cleanupExtra + ' · ' : '') + await kill(m).catch((e) => 'CLEANUP_FAILED ' + e.message); } return out; });
 
   // ═════════ dựng nền nhóm A (chỉ khi cần) ═════════
   const A_IDS = ['13', '15', '16', '17', '18', '21', '22', '24', '25', '44', '47', '48', '50', '51', '53', '54', '55', '56', '59', '61', '63', '64', '68', '70', '71', '74', '124'].map((k) => 'HKG_SDC_' + k);
@@ -563,7 +568,7 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
       await buildSaved(m, 4); if (!(await reopenSeat(m))) return B('FEATURE', 'Không mở lại.');
       const s = await stats(); await c.ev(page, 'mo-lai'); const seen = /Người duyệt TL/.test(s.t);
       const tot = (s.tot.match(/Tổng:\s*(\d+)/) || [])[1];
-      return V(seen && tot === '5', `Phiên có thêm nguoi_duyet_tl. Mở lại sơ đồ: «${s.tot}»; thấy «Người duyệt TL» = ${seen}.`);
+      return B('TOOL', `Chưa đo đúng luồng 4 người đã lưu rồi thêm người thứ 5: runner dựng sẵn 5 người; BLOCKED Automation Issue. Quan sát nền — mở lại sơ đồ: «${s.tot}»; thấy «Người duyệt TL» = ${seen}.`);
     }, { seed: { attendees: ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_duyet_tl'] } });
   }
 
@@ -577,6 +582,49 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     return V(!s1.none && /Đã xếp chỗ:\s*[1-4]\/4/.test(s2.tot), `Trước đổi «${s0.tot}»; sau chọn ảnh 2 «${s1.tot}» (none=${s1.none}); mở lại «${s2.tot}». R-35: ghi hành vi thật; FAIL chỉ khi 500 hoặc mất hết người đã xếp mà không còn thống kê.`);
   }, { images: [PNG, JPG] });
 
+  if (want('HKG_SDC_98')) await own('HKG_SDC_98', 'Đồng bộ sơ đồ phiên sang nội dung ND1', 'P2sync98', async (c, m) => {
+    const saved = await buildSaved(m, 4);
+    if (!(await openEdit(m))) return B('FEATURE', 'Không mở lại được phiên sau khi lưu sơ đồ.');
+    await W.clickText(page, /^\s*Nội dung phiên họp\s*$/, '.ant-tabs-tab'); await page.waitForTimeout(1800);
+    const d = await editDlg(); const nd = d && d.locator('tr, .ant-collapse-item, .ant-card').filter({ hasText: 'ND1' }).first();
+    if (nd && await nd.count()) await nd.locator('button').first().click().catch(() => null);
+    await page.waitForTimeout(1200);
+    const sync = await W.visibleLast(page.locator('button').filter({ hasText: /Đồng bộ từ phiên họp/ }));
+    await c.ev(page, 'noi-dung-truoc-dong-bo');
+    if (!sync) return B('FEATURE', `Đã lưu sơ đồ phiên («${saved}») nhưng tab ND1 không có nút «Đồng bộ từ phiên họp» trên UI quan sát.`);
+    await sync.click(); await page.waitForTimeout(1500); await c.ev(page, 'noi-dung-sau-dong-bo');
+    const t = norm(await d.innerText());
+    return { status: 'OBSERVED', actual: `Đã bấm Đồng bộ từ phiên họp; nội dung sau bấm: «${t.slice(-260)}». Chưa có bộ so khớp vị trí 4 avatar giữa ND1 và sơ đồ phiên nên chưa chấm PASS.`, label: 'Cần đối chiếu ảnh và vị trí bằng công cụ đo riêng' };
+  }, { seed: { contents: 2 } });
+
+  if (want('HKG_SDC_104')) await own('HKG_SDC_104', 'Sao chép phiên đã lưu sơ đồ', 'P2copy104', async (c, m) => {
+    const copyTitle = m.title + ' COPY';
+    const saved = await buildSaved(m, 4);
+    let copied = false, toast = '';
+    try {
+      await page.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(2500);
+      const search = page.locator('input[type=search], input[placeholder*="Tìm" i]').first(); await search.fill(m.title); await search.press('Enter'); await page.waitForTimeout(2500);
+      const row = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first();
+      const cp = row.locator('button[aria-label="Sao chép"]');
+      if (!(await cp.count())) { await c.ev(page, 'khong-co-sao-chep'); return B('FEATURE', 'Không thấy nút Sao chép của phiên nguồn.'); }
+      await cp.click(); await page.waitForTimeout(2500);
+      const title = page.locator('[role=dialog] input[id^="title"]').last();
+      if (!(await title.count())) { await c.ev(page, 'form-sao-chep'); return B('TOOL', 'Form sao chép mở nhưng không bắt được ô Tiêu đề.'); }
+      await title.fill(copyTitle); await require('./run-w2-lib').addGiayMoi(page); await c.ev(page, 'form-sao-chep');
+      const dlg = page.locator('[role=dialog]').last(); await dlg.getByRole('button', { name: /^Lưu$/ }).last().click(); toast = await W.toastPoll(page, 12);
+      const q = await adm.api('GET', `/odata/Meetings?$filter=contains(Title,'${RUN}')&$select=Id,Title&$top=100`);
+      copied = ((q.json && q.json.value) || []).some((x) => (x.Title || x.title) === copyTitle);
+      await c.ev(page, 'sau-luu-ban-sao');
+      return { status: 'OBSERVED', actual: `Sơ đồ nguồn lưu: «${saved}»; bấm Sao chép, Lưu: «${toast}»; tìm thấy bản sao=${copied}. Cần mở sơ đồ bản sao và so khớp ảnh/vị trí để chấm PASS.`, label: 'Chưa đủ phép đo ảnh và vị trí bản sao' };
+    } finally {
+      const q = await adm.api('GET', `/odata/Meetings?$filter=contains(Title,'${RUN}')&$select=Id,Title&$top=100`).catch(() => ({}));
+      const copies = ((q.json && q.json.value) || []).filter((x) => (x.Title || x.title) === copyTitle);
+      const logs = [];
+      for (const x of copies) { const z = await W.cleanupMeeting(adm, x.Id || x.id, copyTitle); logs.push(`bản sao còn ${z.left}`); }
+      c.cleanupExtra = logs.join(', ') || 'bản sao không tạo';
+    }
+  });
+
   // ═════════ BLOCKED có lý do (không bấm Bắt đầu phiên) ═════════
   nr(['06'], 'BLOCKED', 'ACCOUNT', 'Chưa có tài khoản khách mời đăng nhập được (Q-HKG-01) — Blocked ngay, không tạo dữ liệu. Không bịa tài khoản.');
   nr(['10'], 'BLOCKED', 'ACCOUNT', 'Chưa có tài khoản chỉ có quyền Quản lý phòng họp (Q-HKG-167 đã đóng theo R-34 nhưng tài khoản chia quyền lẻ vẫn chưa có trong account.md). Blocked ACCOUNT, không tạo dữ liệu.');
@@ -584,7 +632,7 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   nr(['62'], 'BLOCKED', 'ACCOUNT', 'Cần luồng ủy quyền và tài khoản người nhận. Q-HKG-203 đã đóng (R-35: ghi hành vi thật) nhưng Q-HKG-01 vẫn thiếu tài khoản khách/ủy quyền đủ để dựng. Không bịa tài khoản.');
   nr(['82'], 'BLOCKED', 'DATA', 'Cần phiên Bản nháp. API dựng hiện có chỉ Công bố hoặc Chờ duyệt. Không bịa trạng thái nháp.');
   nr(['96'], 'BLOCKED', 'ENV', 'Cần phiên «Đang diễn ra» để sửa sơ đồ (R-35: ghi hành vi thật). Q-HKG-106: phiên Đang diễn ra / Hoàn thành không dọn sạch được. Không bấm «Bắt đầu phiên».');
-  nr(['97', '99', '104', '105', '120'], 'BLOCKED', 'FEATURE', 'R-35: gỡ thành phần / đồng bộ ND / sao chép / đổi địa điểm — spec không ghi, phải ghi hành vi thật. Control trên form (ô Người hỗ trợ, «Đồng bộ từ phiên họp», nút Sao chép, select Địa điểm đã lưu) chưa gắn được selector đã chứng minh trong lượt này mà không bấm «Bắt đầu phiên». Không chấm Pass.');
+  nr(['97', '99', '105', '120'], 'BLOCKED', 'FEATURE', 'R-35: gỡ thành phần / đồng bộ ND / đổi địa điểm — spec không ghi, phải ghi hành vi thật. Control trên form chưa gắn được selector đã chứng minh trong lượt này mà không bấm «Bắt đầu phiên». Không chấm Pass.');
   nr(['111', '112', '113', '114', '115', '116'], 'BLOCKED', 'ENV', 'Nhóm «Chỉ định phát biểu» cần phiên Đang diễn ra và người đã điểm danh. Q-HKG-106: không bấm «Bắt đầu phiên» (phiên sau đó không dọn được). R-24: không thấy control thì Blocked.');
 
   // ═════════ dọn cuối lượt ═════════

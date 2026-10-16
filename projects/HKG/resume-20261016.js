@@ -1,0 +1,15 @@
+require('./readiness-safe-evidence');
+const fs=require('fs'),p=require('path'),cp=require('child_process');
+const root=__dirname,out=p.join(root,'results/resume-20261016');fs.mkdirSync(out,{recursive:true});
+const read=f=>JSON.parse(fs.readFileSync(p.join(root,f),'utf8'));
+const jobs=[];
+const old=read('results/ready-wave5-2026-10-15T12-09-46/results.json');
+const plq=read('results/readiness-20261015/REMEASURE-JOBS.json');
+for(const j of plq){const seen=new Set(old.results.map(r=>r.id));jobs.push({...j,ids:j.ids.filter(id=>!seen.has(id))});}
+const q=read('results/readiness-20261015/UNKNOWN-RUN-JOBS.json');const qa=read('results/w4-qtp-a-2026-10-15T12-29-47/RESULT.json');
+for(const j of q.filter(j=>j.name.startsWith('QTP'))){const seen=new Set(j.runner.includes('qtp-a')?qa.results.filter(r=>['PASS','FAIL','BLOCKED','OBSERVED','RECORDED'].includes(r.status)).map(r=>r.id):[]);jobs.push({...j,ids:j.ids.filter(id=>!seen.has(id))});}
+const sj=read('results/readiness-20261015/SDC-READY-JOBS.json')[1];const heldSdc=sj.ids.filter(id=>{const n=+id.split('_')[2];return n>=28&&n<=42;});jobs.push({...sj,ids:sj.ids.filter(id=>!heldSdc.includes(id))});fs.writeFileSync(p.join(out,'BLOCKED-AUTOMATION.json'),JSON.stringify({url:'https://hopkhonggiay.ddns.net',account:'admin_A',time:new Date().toISOString(),ids:heldSdc,reason:'Runner mở Chỉnh sửa phòng họp trong khi testcase yêu cầu Thêm mới phòng họp; không dùng verdict cũ, cần sửa phép đo trước khi chạy.'},null,2));
+const state={url:'https://hopkhonggiay.ddns.net',commit:'f3dd38e',account:'admin_A',started:new Date().toISOString(),jobs:jobs.filter(j=>j.ids.length).map(j=>({...j,state:'PENDING'}))};
+function save(){fs.writeFileSync(p.join(out,'STATE.json'),JSON.stringify(state,null,2));fs.writeFileSync(p.join(out,'BATCH-REPORT.md'),'# Tiếp tục HKG ngày 16/10/2026\n\nURL: '+state.url+' · commit '+state.commit+' · alias admin_A · '+state.started+'\n\n'+state.jobs.map(j=>'- '+j.name+': '+j.state+'; '+j.ids.length+' ID; '+j.ids.join(', ')).join('\n')+'\n\nKết quả nằm tại thư mục runner ghi trong log. Chỉ tổng hợp sau khi xác minh bằng chứng, vệ sinh và cleanup.\n');}
+function run(file,args=[]){return new Promise(resolve=>{const log=fs.openSync(p.join(out,'RUN.log'),'a');const ch=cp.spawn(process.execPath,['--use-system-ca',p.join(root,file),...args],{stdio:['ignore',log,log],windowsHide:true});ch.on('error',e=>{fs.closeSync(log);resolve({exit:null,error:e.message});});ch.on('exit',code=>{fs.closeSync(log);resolve({exit:code});});});}
+(async()=>{save();for(const j of state.jobs){const st=await run('../../shared/measurement-integrity/selftest.js');if(st.exit!==0){j.state='SELFTEST_FAILED';save();break;}j.state='RUNNING';j.start=new Date().toISOString();save();console.log('Bắt đầu',j.name,j.ids.length);Object.assign(j,await run(j.runner,[j.ids.join(',')]));j.state=j.exit===0?'FINISHED':'NEEDS_REVIEW';j.end=new Date().toISOString();save();console.log('Kết thúc',j.name,j.exit);}state.finished=new Date().toISOString();save();})().catch(e=>{state.error=e.message;save();process.exitCode=1;});

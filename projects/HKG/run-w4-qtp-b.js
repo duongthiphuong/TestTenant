@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Quản trị phiên — nửa sau (HKG_QTP_56 … HKG_QTP_106) trên iMeeting stag.
  * Khuôn: run-wave4-p0.js (dựng phiên API, panel Quản trị, dọn theo id + đọc lại).
  * Bỏ 93–99 và mọi case [security]/XSS/IDOR. Bỏ ID đã có kết quả đo mới nhất.
@@ -308,11 +308,12 @@ function latestMeasured() {
       if (ent.isDirectory()) { if (!p.startsWith(OUT)) walk(p); continue; }
       if (!/^(RESULT|results)\.json$/i.test(ent.name)) continue;
       let j; try { j = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { continue; }
+      if (require('./valid-execution-source').invalidBatch(j, p)) continue;
       const mt = fs.statSync(p).mtimeMs;
       for (const r of j.results || []) {
         const n = numOf(r.id);
         if (!(n >= 56 && n <= 106)) continue;
-        if (!['PASS', 'FAIL', 'BLOCKED', 'INVALIDATED'].includes(r.status)) continue;
+        if (!['PASS', 'FAIL', 'BLOCKED', 'RECORDED', 'OBSERVED'].includes(r.status)) continue;
         const t = Date.parse(r.time || '') || mt;
         if (!found[r.id] || t >= found[r.id].t) found[r.id] = { status: r.status, t, file: path.relative(root, p) };
       }

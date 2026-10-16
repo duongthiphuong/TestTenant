@@ -1,0 +1,1 @@
+﻿const fs=require('fs'),p=require('path'),f=p.join(__dirname,'sync-ready-batches-20261015.js');let s=fs.readFileSync(f,'utf8');s=s.replace("console.log(JSON.stringify({counts,updated:by.size", "require('child_process').spawnSync(process.execPath,[p.join(ROOT,'update-ready-dashboard.js')],{stdio:'ignore'});console.log(JSON.stringify({counts,updated:by.size");fs.writeFileSync(f,s);

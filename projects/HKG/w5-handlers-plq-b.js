@@ -1313,7 +1313,7 @@ module.exports = (H0) => {
       await sleep(700);
       const pop = p.locator('.ant-popconfirm, .ant-popover').filter({ hasText: /Bạn có chắc chắn muốn xóa/ }).last();
       await ctx.shot(p, 'popconfirm');
-      await pop.getByRole('button', { name: /^(Hủy|Huỷ)$/ }).click();
+      const cancel = p.locator('button:visible').filter({ hasText: /^(Hủy|Huỷ)$/ }).last(); if (!(await cancel.count())) ctx.blocked('TOOL', 'Popup xác nhận không có nút Hủy hiển thị'); await p.mouse.move(300,100); await sleep(800); try { await cancel.click({timeout:8000}); } catch(e) { ctx.blocked('TOOL', 'Nút Hủy chưa click được: '+String(e.message).slice(0,1800)); }
       await sleep(500);
       const info = await rowInfo(p, s.title);
       ctx.part('Hủy popconfirm: dòng còn, không DELETE', t.dels.length === 0 && !!info, `DELETE ${t.dels.length}`);

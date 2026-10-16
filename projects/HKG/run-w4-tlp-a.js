@@ -463,7 +463,8 @@ async function main() {
   const all = [];
   for (let i = 1; i <= 70; i++) all.push('HKG_TLP_' + String(i).padStart(2, '0'));
   const skipped = all.filter((id) => measured[id]);
-  const todo = all.filter((id) => !measured[id]);
+  const only = new Set((process.argv[2] || '').split(',').filter(Boolean));
+  const todo = all.filter((id) => !measured[id] && (!only.size || only.has(id)));
 
   browser = await L.chromium.launch({ headless: true });
   ADM = await L.login(browser, 'admin_A');

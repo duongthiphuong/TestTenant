@@ -19,3 +19,5 @@ fs.writeFileSync(path.join(B, 'boundary_png_ROOM50MB_MAX.png'), pngSized(MB50));
 fs.writeFileSync(path.join(B, 'boundary_png_ROOM50MB_MAX_plus_1B.png'), pngSized(MB50 + 1));
 const pad = Buffer.alloc(45 * 1024 * 1024 - 200, 0x20); fs.writeFileSync(path.join(B, 'valid_svg_45MB.svg'), Buffer.concat([Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><!--'), Buffer.from(pad.toString('latin1').replace(/ /g, 'A')), Buffer.from('--><rect width="20" height="20" fill="#2a6"/></svg>')]));
 for (const f of ['valid/valid_webp_1x1.webp', 'valid/valid_svg_1KB.svg', 'boundary/boundary_png_ROOM50MB_MAX.png', 'boundary/boundary_png_ROOM50MB_MAX_plus_1B.png', 'boundary/valid_svg_45MB.svg']) console.log(f, fs.statSync(path.join(D, f)).size);
+
+require('./register-w1-manifest');

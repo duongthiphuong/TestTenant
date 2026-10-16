@@ -1,0 +1,1 @@
+﻿const fs=require('fs'),p=require('path'),f=p.join(__dirname,'sync-ready-batches-20261015.js');let s=fs.readFileSync(f,'utf8').replace('ready-tsp-special|w2-tsp-rest','ready-mp-split|ready-tsp-special|w2-tsp-rest');fs.writeFileSync(f,s);

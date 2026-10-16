@@ -10,6 +10,11 @@
 const path = require('path');
 const fs = require('fs');
 const L = require('./w3-lib');
+const { spawnSync } = require('child_process');
+const ONLY = new Set((process.argv[2] || '').split(',').filter(Boolean));
+const want = (id) => !ONLY.size || ONLY.has(id);
+const self = spawnSync(process.execPath, [path.join(__dirname, '..', '..', 'shared', 'measurement-integrity', 'selftest.js')], { encoding: 'utf8' });
+if (self.status !== 0 || !/29 đạt/.test(self.stdout || '')) throw new Error('Cổng dụng cụ đo không đạt');
 
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `w4-p0b-${STAMP}`);
@@ -130,11 +135,18 @@ const dev = (s) => `${s} · Tiên quyết lệch: ${'dựng'} theo đường đ�
 async function main() {
   const browser = await L.chromium.launch({ headless: true });
   ADM = await L.login(browser, 'admin_A');
+  FP.urlHit = ADM.page.url();
+  if (!FP.urlHit.startsWith(L.BASE + '/admin')) throw new Error('Cổng môi trường không đạt: sai target ' + FP.urlHit);
+  const canary = await ADM.api('GET', '/odata/Meetings?$top=1&$select=Id');
+  if (canary.status < 200 || canary.status >= 300) throw new Error('Cổng môi trường không đạt: canary ' + canary.status);
+  FP.selftest = 'ĐẠT — measurement-integrity 29/29';
+  FP.canary = 'ĐẠT — admin_A mở trang quản trị, API Meetings trả ' + canary.status;
   FP.bundle = await ADM.page.evaluate(() => [...document.scripts].map((s) => s.src).filter((s) => /assets\/app-/.test(s))[0] || null).catch(() => null);
   for (const a of ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro']) IDS[a] = ((await ADM.api('GET', '/api/identity/users/by-username/' + encodeURIComponent(L.loadAlias(a).user))).json || {}).id;
   TPL = await L.findTemplate(ADM);
   // Lỗi dụng cụ (không phải DATA): thử lại đúng 1 lần với phiên mới (site chập chờn); vẫn lỗi → BLOCKED(TOOL) kèm ảnh. Phiên của lần thử đầu vẫn nằm trong `created` và được dọn.
   const guard = async (id, fn) => {
+    if (!want(id)) return;
     for (let attempt = 1; attempt <= 2; attempt++) {
       try { await fn(); return; } catch (e) {
         const msg = String(e.message).split('\n')[0];
@@ -228,7 +240,7 @@ async function main() {
   await ruleCase('HKG_TLC_78', 'TLC_78', { autoApprove: true, general: null }, { first: 'APPROVED' });
   await ruleCase('HKG_TLC_80', 'TLC_80', { autoApprove: false, general: 'QA-AUTOTEST Thư ký' }, { first: 'WAIT_APPROVE', approveBy: 'thu_ky', final: 'APPROVED' });
   // TLC_82: hai cấp — chủ đề có người duyệt riêng (thu_ky) rồi người duyệt chung. Cấu hình người duyệt riêng của chủ đề chưa dò → ghi chú dưới.
-  rec('HKG_TLC_82', 'BLOCKED', { blockedCause: 'DATA', summary: 'Cần ô «Người duyệt tài liệu của chủ đề» (bị khóa khi Tự động duyệt Bật, mở khi Tắt) và tài khoản nguoi_duyet_tl vào được panel (Q-HKG-49 / Q-HKG-146 chưa chốt: nguoi_duyet_tl không thấy phiên). Chưa dựng được vế hai cấp.', need: 'BA: Q-HKG-49, Q-HKG-146' });
+  if (want('HKG_TLC_82')) rec('HKG_TLC_82', 'BLOCKED', { blockedCause: 'DATA', summary: 'Cần ô «Người duyệt tài liệu của chủ đề» (bị khóa khi Tự động duyệt Bật, mở khi Tắt) và tài khoản nguoi_duyet_tl vào được panel (Q-HKG-49 / Q-HKG-146 chưa chốt: nguoi_duyet_tl không thấy phiên). Chưa dựng được vế hai cấp.', need: 'BA: Q-HKG-49, Q-HKG-146' });
 
   // ───── QTP_84: Tham gia → Vắng mặt (popup lý do) ─────
   await guard('HKG_QTP_84', async () => {

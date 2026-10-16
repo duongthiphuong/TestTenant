@@ -1,14 +1,14 @@
 # Cổng môi trường HKG
 
-- Trạng thái: **KHÔNG ĐẠT**
+- Trạng thái: **ĐẠT**
 - URL dự kiến: https://hopkhonggiay.ddns.net
-- URL thực tế: chưa đo được
+- URL thực tế: https://hopkhonggiay.ddns.net
 - HTTP trang đăng nhập: 200 · https://hopkhonggiay.ddns.net/auth/login
-- Repo commit: 330be47 · bundle: không đọc được
-- Thời điểm: 2026-10-14T16:51:35.459Z → 2026-10-14T16:51:35.766Z
+- Repo commit: f3dd38e · bundle: https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js
+- Thời điểm: 2026-10-16T06:26:45.046Z → 2026-10-16T06:29:09.950Z
 - Self-test dụng cụ: 29/29 đạt
-- Trình duyệt đã thử: Chromium headless: browserType.launch: spawn EPERM · Edge headless: browserType.launch: spawn EPERM
-- Đăng nhập: chưa chạy
-- Canary: chưa chạy
-- Dọn và đọc lại: chưa tạo dữ liệu
-- Lý do dừng: Không mở được Chromium hoặc Edge headless
+- Trình duyệt đã thử: Edge headless: mở được
+- Đăng nhập: admin_A=OK, chu_tri=OK, thu_ky=OK, thanh_vien=OK, ho_tro=OK, quan_ly=OK, nguoi_uy_quyen=OK, nguoi_duyet_tl=OK, quan_tri=OK, nguoi_chuan_bi_tl=OK, khach_moi=OK
+- Canary: Tạo phiên QA-AUTOTEST ENV_CANARY <RUN_ID> · trạng thái ANNOUNCED
+- Dọn và đọc lại: còn 0 · deletes:403, cancel:200, deletes:204
+- Lý do dừng: không có

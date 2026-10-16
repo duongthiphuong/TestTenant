@@ -43,7 +43,7 @@ function writeReport() {
   const md = `# Báo cáo kiểm thử — HKG Phiên họp Tạo/Sửa còn thiếu\n\n## Dấu vân tay môi trường\n- URL đã bắn vào: ${FP.urlHit || W.BASE}\n- Commit / phiên bản: ${commit} | Tài khoản: admin_A\n- Thời điểm: ${FP.start} → ${new Date().toISOString()}\n- Run ID: ${W.RUN_ID} | Môi trường: stag\n- Tiến độ: ${R.length}/${ORDER.length} · PASS ${c.PASS || 0} · FAIL ${c.FAIL || 0} · BLOCKED ${c.BLOCKED || 0} · RECORDED ${c.RECORDED || 0} · INVALIDATED ${c.INVALIDATED || 0} · NOT-RUN ${c['NOT-RUN'] || 0}\n- Cổng dụng cụ đo: ${FP.selfTest || '—'} · Vệ sinh dữ liệu: ${R.some((r) => r.status === 'INVALIDATED') ? 'INVALIDATED' : 'SẠCH'}\n- Phân tầng: T2 ${R.length} · Lane: ui\n\n## Giới hạn của phép đo này\nKhông chạy HKG_TSP_150, TSP_151, TSP_152, TSP_153, TSP_154 (security / XSS / phát lại API). Không bấm «Bắt đầu phiên». Không đổi vai trò. Không sửa phiên không chứa RUN_ID ${W.RUN_ID}. Tab Giấy mời / Email chỉ đụng khi case bắt buộc hoặc khi Lưu cần giấy mời (quan sát 2026-10-12).\n\n## FAIL\n${line('FAIL') || '—'}\n\n## BLOCKED\n${line('BLOCKED') || '—'}\n\n## RECORDED\n${line('RECORDED') || '—'}\n\n## INVALIDATED\n${line('INVALIDATED') || '—'}\n\n## NOT-RUN\n${line('NOT-RUN') || '—'}\n\nHKG_TSP_150, HKG_TSP_151, HKG_TSP_152, HKG_TSP_153, HKG_TSP_154: NOT-RUN — lane security / XSS / phát lại API, lượt này không gọi tên.\n\n## PASS\n${R.filter((r) => r.status === 'PASS').map((r) => r.id).join(', ') || '—'}\n\n## Dọn dẹp\n${cleanup.map((x) => `- ${x.id}: còn ${x.left} · ${JSON.stringify(x.log || []).slice(0, 180)}`).join('\n') || '—'}\n- Còn sót RUN_ID này: ${FP.sotSauDon === undefined ? '(chưa quét cuối)' : FP.sotSauDon}\n\n## Bài học UI / TC đề xuất\n${lessons.map((l, i) => `| L${i + 1} | ${l} | chưa ghi CASE-LIST (lượt này chỉ được sửa runner) |`).join('\n') || '| — | — | — |'}\n\n## Câu hỏi\n${questions.map((q, i) => `### Q${i + 1} — ${q}`).join('\n') || '—'}\n`;
   fs.writeFileSync(path.join(OUT, 'BATCH-REPORT.md'), md);
 }
-const inlineErr = (p) => p.evaluate(() => [...document.querySelectorAll('.ant-modal-container .ant-form-item-explain-error')].map((x) => x.innerText.trim()).filter(Boolean).join(' | ')).catch(() => '');
+const inlineErr = (p) => p.evaluate(() => [...document.querySelectorAll('.ant-modal-container [class*="error"]')].filter((x) => x.getClientRects().length).map((x) => x.innerText.trim()).filter(Boolean).join(' | ')).catch(() => '');
 async function dismiss(p) {
   for (let i = 0; i < 4; i++) {
     const n = await p.locator('.ant-modal-container:visible').count().catch(() => 0);
@@ -992,7 +992,7 @@ group('noi-dung-luu', ['HKG_TSP_114', 'HKG_TSP_115', 'HKG_TSP_116', 'HKG_TSP_117
   const out = []; const p = admin.page; const d = tomorrowD();
   async function base(id) { await W.openAndFill(p, { title: T(id) }); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click(); await p.waitForTimeout(400); }
   async function addOne(title, t0, t1) { await scope(p).locator('button').filter({ hasText: /^\s*Thêm nội dung\s*$/ }).first().click(); await p.waitForTimeout(600); const ok = await fillContentTitle(p, title); await setContentTimes(p, d, t0, t1); return ok; }
-  async function reopenNd(id) { await dismiss(p); await W.openEdit(p, T(id)); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click(); await p.waitForTimeout(800); return squ(await scope(p).innerText()); }
+  async function reopenNd(id) { await dismiss(p); await W.openEdit(p, T(id)); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click(); await p.waitForTimeout(800); const s = scope(p); return squ(await s.innerText()) + ' ' + (await s.locator('textarea, input').evaluateAll((xs) => xs.filter((x) => x.getClientRects().length).map((x) => x.value).join(' | '))); }
   if (want('HKG_TSP_116')) {
     const c = await W.createDraft(p, { title: T('HKG_TSP_116') });
     const n = (await made(T('HKG_TSP_116'))).length;
@@ -1274,12 +1274,13 @@ group('sua-sao', ['HKG_TSP_93', 'HKG_TSP_136', 'HKG_TSP_137', 'HKG_TSP_138', 'HK
       await W.addGiayMoi(p);
       const tCopy = await W.clickSave(p, 'Lưu');
       let tx = '';
-      if (/thành công/i.test(tCopy)) { await W.openEdit(p, copy); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).click().catch(() => null); tx = squ(await scope(p).innerText()); await p.locator('.ant-tabs-tab').filter({ hasText: 'Phiếu' }).click().catch(() => null); tx += ' || ' + squ(await scope(p).innerText()); }
-      const src = await W.rowStatus(p, pre);
+      if (/thành công/i.test(tCopy)) { await W.openEdit(p, copy); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).click().catch(() => null); tx = squ(await scope(p).innerText()) + ' ' + (await scope(p).locator('textarea').evaluateAll((xs) => xs.map((x) => x.value).join(' | '))); await p.locator('.ant-tabs-tab').filter({ hasText: 'Phiếu' }).click().catch(() => null); tx += ' || ' + squ(await scope(p).innerText()); }
+      const src = (await made(pre)).find((x) => x.title === pre) || {};
       const ev = await shot(p, 'HKG_TSP_149', 'ket-qua'); await dismiss(p);
       if (quanly) await quanly.ctx.close().catch(() => null);
-      const ok = /Bản nháp/.test(await (async () => { await W.searchTitle(p, copy); return (await W.rowStatus(p, copy)).text; })()) && /ND1 QA/.test(tx) && /Công bố/.test(src.text);
-      out.push(P('HKG_TSP_149', ok, `Gửi duyệt=${g} · Công bố=${toast} · Lưu bản sao=${tCopy} · ND1=${/ND1 QA/.test(tx)} · nguồn=${src.text.slice(-30)} · vế phiếu: ${phieuBlocked ? 'BLOCKED không tạo được phiếu trên tab (wave 5)' : phieuTx.slice(0, 80)}`, ev));
+      const cp = (await made(copy)).find((x) => x.title === copy) || {};
+      const ok = cp.status === 0 && /ND1 QA/.test(tx) && src.status === 4;
+      out.push(P('HKG_TSP_149', ok, `Gửi duyệt=${g} · Công bố=${toast} · Lưu bản sao=${tCopy} · ND1=${/ND1 QA/.test(tx)} · nguồn=${W.ST[src.status] || src.status} · bản sao=${W.ST[cp.status] || cp.status} · vế phiếu: ${phieuBlocked ? 'BLOCKED không tạo được phiếu trên tab (wave 5)' : phieuTx.slice(0, 80)}`, ev));
     }
   }
   if (want('HKG_TSP_157')) {

@@ -39,3 +39,9 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - **Tiến triển:** đã có snapshot B/C + mobile (`D-05` · `D-16`). QA 2026-08-21: **để khi có UI lên sẽ xem** — giữ treo, không chặn chạy smoke/checklist.
 - **Ảnh hưởng:** nguồn «đã duyệt» chính thức trên xlsx vẫn thiếu link; assert bám snapshot + `decisions.md`
 - **Cần ai:** QA khi UI sẵn · BA/designer nếu cần bổ sung xlsx
+
+### Q-HKG-271 · Hộp thư test cho GME_109
+- **Điền vào:** README §Rà soát điều kiện 334/493 — kênh nhận email test.
+- **Thiếu:** vị trí cấu hình/tệp tài khoản cục bộ hoặc mail sink có quyền đọc để chứng minh email thực nhận; không gửi credential vào chat.
+- **Ảnh hưởng:** chặn phần kiểm nhận email GME_109; seed phiên hoặc lưu cấu hình không thay được bằng chứng thực nhận.
+- **Cần ai:** QA/người quản trị môi trường xác nhận kênh được phép dùng.

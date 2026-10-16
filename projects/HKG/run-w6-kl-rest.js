@@ -21,7 +21,7 @@ function measuredIds() {
   return new Set(Object.keys(latest).filter((id) => MEAS.has(latest[id].status)));
 }
 const HAVE = measuredIds();
-const want = (id) => !SKIP.has(id) && !HAVE.has(id) && (!ONLY.length || ONLY.includes(id));
+const want = (id) => !SKIP.has(id) && (!ONLY.length ? !HAVE.has(id) : ONLY.includes(id));
 const RUN = W.RUN_ID;
 const DOC = ['58', '59', '60', '61', '62', '63', '64', '66', '67', '68', '69', '71', '72', '73', '74', '75', '76', '77', '78', '79', '80', '81', '82', '83', '84', '85', '86', '87', '103'].map((n) => 'HKG_KL_' + n).filter(want);
 
@@ -43,7 +43,7 @@ const DOC = ['58', '59', '60', '61', '62', '63', '64', '66', '67', '68', '69', '
   const sched = (id) => `${W.BASE}/admin/meetings/scheduler?meetingId=${id}`;
   const body = (p) => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
   const five = [];
-  const mA = await W.seedMeeting(adm, ids, tpl, { tag: 'KLREST', startInMin: 2, durMin: 90, contents: 2 });
+  const mA = await W.seedMeeting(adm, ids, tpl, { tag: 'KLREST', startInMin: -5, durMin: 90, contents: 2 });
   console.log('đã dựng', mA.title);
   const actors = {};
   const cleanup = async () => {

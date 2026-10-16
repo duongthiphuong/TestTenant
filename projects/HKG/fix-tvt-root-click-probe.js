@@ -1,0 +1,1 @@
+﻿const fs=require('fs'),p=require('path'),f=p.join(__dirname,'probe-tvt-navigation-live.js');let s=fs.readFileSync(f,'utf8');s=s.replace("if(n)await exact.first().click();", "if(n){const row=exact.first().locator('xpath=ancestor::li[1]').locator(':scope > .e-fullrow');if(await row.count())await row.click();else await exact.first().click({force:true});}");fs.writeFileSync(f,s);

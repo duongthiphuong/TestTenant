@@ -236,7 +236,7 @@ sơ đồ chỗ ngồi).
 
 ### 4.5 Phiếu biểu quyết
 
-**Trạng thái phiếu — bộ assert chung Web + Mobile (`D-10`):**  
+**Trạng thái phiếu — bộ assert chung Web + Mobile (`D-10`):**
 `Bản nháp` · `Đang biểu quyết` · `Kết thúc` / `Đã kết thúc` · `Công bố` · `Hoạt động`
 
 Tài liệu test cũ từng dùng bộ khác (`Lưu nháp` · `Kết thúc biểu quyết`…) — **không** dùng để assert
@@ -426,7 +426,7 @@ Mỗi tester dùng RUN_ID riêng, dọn và đọc lại sau từng case; ghi k�
 kèm script sinh, `tc-data/`, blueprint, charter, Jordan review, câu hỏi Q-22…40, RUN-STATUS, phân công 2 QA.
 Chỉ để đối chiếu và truy vết (BUG-LIST còn trỏ `HKG_SM_08`, `HKG_REG_220`), **không sửa thêm, không chạy**.
 
-**Mốc APK Android 2026-08-25** (đủ tính năng / chạy được, chưa săn lỗi):  
+**Mốc APK Android 2026-08-25** (đủ tính năng / chạy được, chưa săn lỗi):
 `testcases/CHECKLIST-APK-20260825.md` · phạm vi `D-07` · phase `D-06`.
 
 **Phân công 2 QA (Web + App, bộ cũ):** `testcases/_luu-tru-UI-cu/PHAN-CONG-2QA-20260828.md` — chia 13 nhóm MOD + APK
@@ -450,3 +450,53 @@ checklist theo miền nghiệp vụ (QA-1 vòng đời phiên & chuẩn bị · 
 - **Mục «chưa ưu tiên»** trong sheet `Tham gia phiên họp`: **không test** phase này (`D-17`).
 - Tài liệu test cũ ghi *«chưa tích hợp Tham gia phiên họp»* cho phiếu biểu quyết — **kiểm lại trước
   khi viết case**; nếu còn đúng thì đó là `BLOCKED`, không phải `FAIL`.
+
+### Mốc chạy tiếp 15/10/2026
+Lô gần nhất bị ngắt: Wave 6 Sơ đồ chỗ ngồi. Đã chạy tiếp SDC_91 và SDC_93, cả hai BLOCKED do dụng cụ; đã dọn dữ liệu của lượt mới và phần tồn đã xác định. Chi tiết và việc tiếp theo: [mốc tiếp tục](results/RESUME-20261015.md).
+
+
+Chạy tiếp chiều 15/10: TSP_11/13/40 đạt; SDC_98/104 BLOCKED do luồng automation chưa đủ. Đã dọn dữ liệu và cập nhật workbook. Xem [báo cáo chạy tiếp](results/CONTINUE-20261015.md).
+
+
+### Fixture chuẩn bị lô 334 case — 15/10/2026
+
+- Tiền tố: `QA-AUTOTEST-READY-KEEP`; pool tối đa 15 user cùng đơn vị CNTT và 3 user/role chỉ quyền mẫu phiếu (thiếu Create/Edit/Delete tương ứng). Mục đích: TSP_104, MP_04/05/06 và kiểm quyền bằng tài khoản cô lập; không đổi quyền user dùng chung.
+- Chịu trách nhiệm: người vận hành QA HKG của lô chạy hiện tại. Credential chỉ lưu cục bộ tại `.env.readiness.local` (gitignore); báo cáo dùng alias.
+- Dựng/kiểm lại: `node --use-system-ca projects/HKG/prepare-readiness-20261015.js --prepare`.
+- Cờ dọn riêng: `node --use-system-ca projects/HKG/prepare-readiness-20261015.js --purge`; xóa theo ledger ID và tiền tố, đọc lại 404 mới xác nhận sạch. Không đụng alias chuẩn của dự án.
+- Lịch quét: đầu mỗi batch chạy cùng script với `--purge-expired`; hạn fixture 22/10/2026 00:00 UTC+7; kết thúc đợt chạy dùng `--purge` ngay, không chờ hết hạn. Seeder không tự làm mới ngày hết hạn.
+
+Fixture READY-KEEP mở rộng: 1 user riêng ở đơn vị thứ hai (alias ready_unit2) và 1 nhóm QA có 2 thành viên, phục vụ TSP_162/PLQ_69/PLB_71. Dựng bằng readiness-extra-fixtures.js; dùng cùng ledger, chủ quản, hạn và cờ dọn --purge ở trên (nhóm được xóa trước user).
+
+
+Fixture READY-KEEP thư viện: 1 thư mục cá nhân admin_A tên cùng tiền tố, 2 PDF nhỏ tổng hợp QA-TL1/QA-TL2 để chuẩn bị các case trùng tên/chia sẻ. Seed: readiness-library-fixtures.js. Cùng trách nhiệm, hạn 22/10, lịch quét đầu batch và --purge ở trên; thư mục được dọn trước user. Không lưu file nghiệp vụ thật.
+
+
+Fixture hết hạn TLT_52 (ngoại lệ giữ lâu đã đăng ký): tên `QA-AUTOTEST READY_KEEP_TLT52 <RUN_ID>`, dùng 2 file tổng hợp TL1 có hạn và TL2 không hạn làm đối chứng. Dựng ngày 15/10/2026, hạn 16/10, kiểm từ 17/10 (D+2), phiên ngày 18/10 (D+3). Người vận hành QA HKG chịu trách nhiệm. Ledger `.env.readiness.local` ghi ID và ngày kiểm sau khi xác minh seed. Cờ dọn: prepare-readiness-20261015.js --purge; dọn ngay sau kiểm ngày 17/10, quét quá hạn đầu mỗi batch và mốc cứng 22/10. Không xóa fixture này bằng sweeper trong thời gian chờ; nếu seed thất bại thì script dọn ngay và không đăng ký ID giữ lại. Không thay đổi bước/expected testcase.
+
+### Rà soát điều kiện 334/493 — 15/10/2026
+Báo cáo [điều kiện, seed và nguyên nhân thiếu trạng thái](results/readiness-20261015/READINESS-REPORT.md); danh sách từng ID trong hai CSV và hai sheet hỗ trợ workbook. 451 NOT_RUN trừ 117 security còn 334; có thêm 4 case security thiếu nhãn cần giữ ngoài lô chức năng. Seed không phải verdict testcase.
+
+⚠ CHƯA CÓ — Q-HKG-271: kênh nhận email test cho GME_109; xem [pending](pending/README.md#q-hkg-271--hộp-thư-test-cho-gme_109).
+
+TLT_52 chưa seed thành công: đọc lại hạn tài liệu vẫn null; phiên thử đã dọn, left=0. Đăng ký fixture ở trên chỉ áp dụng khi seed/readback thành công, hiện không có phiên hết hạn được giữ lại. Thư mục READY-KEEP nằm trong Thư viện cá nhân → Tài liệu của tôi.
+
+### Fixture tạm trong lô DSP 493 — 15/10/2026
+- Tiền tố nhận diện: `QA-AUTOTEST <RUN_ID>-P<PID>`; lượt hiện tại `202610151810-P26184`. Phiên phân trang/tìm kiếm và danh mục QA được dùng chung giữa các check để đối chiếu cùng bộ dữ liệu; không phải dữ liệu nghiệp vụ thật.
+- Chủ quản: người vận hành QA HKG của lô hiện tại. Chỉ giữ trong khi tiến trình lô DSP còn chạy.
+- Dọn riêng: finally của `run-ready-dsp-20261015.js`; khôi phục khi runner đã dừng: `node --use-system-ca projects/HKG/cleanup-ready-dsp-token.js --purge-token <RUN_ID>-P<PID>`. Guard từ chối dọn khi PID còn sống; dọn đúng tiền tố và đọc lại phiên/phòng/loại.
+- Lịch quét: ngay khi DSP đóng lô và đầu mỗi lô kế tiếp; nếu runner chết thì dọn bằng cờ trên trước khi tiếp tục. Không dọn các fixture READY-KEEP bằng sweeper này.
+
+### Fixture tạm lô SDC bổ sung — 15/10/2026
+- Tiền tố `QA-AUTOTEST SDC_<tag> <RUN_ID>`: phòng có ảnh/phòng không ảnh và phiên nền dùng chung để kiểm popup, lọc, xếp chỗ. `SDC_P2run` dành cho SDC_96 với giờ bắt đầu trước hiện tại 5 phút; phải xác nhận trạng thái thật rồi kết thúc trước dọn.
+- Chủ quản: người vận hành QA HKG của lô hiện tại; chỉ giữ khi runner còn chạy.
+- Dọn: cuối `run-ready-sdc-20261015.js` (phiên trước, phòng sau); khôi phục có cờ `node --use-system-ca projects/HKG/cleanup-ready-sdc-run.js --purge-run <RUN_ID>`. Guard PID không dọn lượt đang chạy; chỉ xóa đúng tiền tố/run ID và đọc lại.
+- Lịch quét: ngay khi lô SDC đóng, đầu lô kế tiếp; nếu runner chết phải gọi cờ dọn trước khi tiếp tục. File ảnh tạm chỉ xóa khi realpath xác nhận đúng thư mục `qa-sdcp2-*` con trực tiếp của thư mục tạm hệ thống.
+
+### Fixture tạm các nhóm QTP đo lại — 15/10/2026
+- Tiền tố `QA-AUTOTEST QTP… <RUN_ID>`: phiên/tài liệu dùng chung trong nhóm kiểm lưới và quyền; chủ quản người vận hành QA HKG lô hiện tại. Chỉ giữ trong lượt QTP đang chạy; ID và bằng chứng cleanup nằm trong RESULT.json.
+- Dọn riêng: `cleanupAll()`/sweeper của run-ready-qtp-a/b-20261015.js. Khôi phục sau khi hàng đợi QTP dừng: `node --use-system-ca projects/HKG/cleanup-ready-qtp-run.js --purge-run <RUN_ID>`; từ chối khi lô QTP còn RUNNING; chỉ xóa đúng tiền tố/run và đọc lại.
+- Lịch quét: ngay khi từng lô QTP kết thúc, đầu lô kế tiếp; sau crash phải dọn trước khi đóng đợt test. Không chạm fixture READY-KEEP.
+
+### Dừng đợt chạy 16/10/2026 theo yêu cầu QA
+Đã hoàn tất case đang dở, ghi kết quả và dọn dữ liệu; các case còn lại giữ để chạy sau. Xem [báo cáo chốt lượt](results/resume-20261016/BATCH-REPORT.md). Không có bug ticket mới.

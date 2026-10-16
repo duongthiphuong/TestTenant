@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Quản trị phiên — nửa đầu HKG_QTP_01…55 (trừ ID đã có kết quả đo mới nhất).
  * Không chạy [security] / XSS / IDOR / phát lại API. Không đụng QTP_56 trở đi.
  * Không bấm «Bắt đầu phiên». Không đổi vai trò. Dọn phiên QA-AUTOTEST của đúng RUN_ID.
@@ -49,6 +49,7 @@ function priorMeasured() {
       if (ent.isDirectory()) walk(p);
       else if (ent.name.endsWith('.json')) {
         let j; try { j = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { continue; }
+        if (require('./valid-execution-source').invalidBatch(j, p)) continue;
         const arr = Array.isArray(j) ? j : (j.results || []);
         const st = stampOf(p) || fs.statSync(p).mtime.toISOString();
         for (const r of arr) {

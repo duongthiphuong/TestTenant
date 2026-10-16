@@ -47,10 +47,11 @@ function latestMeasured() {
       if (n.isDirectory()) walk(p);
       else if (n.name === 'results.json' || n.name === 'RESULT.json') {
         let j; try { j = JSON.parse(fs.readFileSync(p, 'utf8')); } catch (_) { continue; }
+        if (require('./valid-execution-source').invalidBatch(j,p)) continue;
         const mt = fs.statSync(p).mtimeMs;
         for (const r of j.results || []) {
           if (!r.id || !String(r.id).startsWith('HKG_PLP_')) continue;
-          if (r.verdict === 'NOT-RUN') continue;
+          if (!require('./valid-execution-source').measuredStatus(r)) continue;
           if (!latest[r.id] || mt > latest[r.id].mt) latest[r.id] = { mt, verdict: r.verdict };
         }
       }
@@ -65,7 +66,8 @@ function isSec(c) {
 
 const measured = latestMeasured();
 const ORDER = ['PLP_04', 'PLP_06', 'PLP_09', 'PLP_11', 'PLP_12', 'PLP_13', 'PLP_15', 'PLP_17', 'PLP_18', 'PLP_21', 'PLP_24', 'PLP_25', 'PLP_07', 'PLP_33', 'PLP_03', 'PLP_05', 'PLP_10', 'PLP_14', 'PLP_26', 'PLP_29', 'PLP_30', 'PLP_32', 'PLP_55', 'PLP_51', 'PLP_58', 'PLP_01', 'PLP_02', 'PLP_19', 'PLP_20', 'PLP_22', 'PLP_23', 'PLP_27', 'PLP_28', 'PLP_31', 'PLP_34', 'PLP_37', 'PLP_38', 'PLP_39', 'PLP_40', 'PLP_41', 'PLP_42', 'PLP_43', 'PLP_44', 'PLP_45', 'PLP_49', 'PLP_50', 'PLP_52', 'PLP_53', 'PLP_54', 'PLP_56', 'PLP_57', 'PLP_61', 'PLP_64', 'PLP_65'];
-const scope = CASES.filter((c) => c.id.startsWith('HKG_PLP_') && !SKIP.has(c.id) && !isSec(c) && !measured[c.id]);
+const ONLY = (process.argv[2] || '').split(',').filter(Boolean);
+const scope = CASES.filter((c) => c.id.startsWith('HKG_PLP_') && !SKIP.has(c.id) && !isSec(c) && (!ONLY.length ? !measured[c.id] : ONLY.includes(c.id)));
 const byId = Object.fromEntries(scope.map((c) => [c.id.replace('HKG_', ''), c]));
 const list = [...ORDER.filter((id) => byId[id]).map((id) => byId[id]), ...scope.filter((c) => !ORDER.includes(c.id.replace('HKG_', '')))];
 

@@ -74,7 +74,7 @@ async function openPhieuTab(page, meetingTitle) {
   return true;
 }
 function drawerOf(page) {
-  return page.locator('.ant-drawer-content, [role=dialog]').filter({ hasText: /Chọn từ danh sách phiếu/ }).last();
+  return page.locator('.ant-drawer-section:visible, .ant-drawer-content:visible').filter({ hasText: /Chọn từ danh sách phiếu/ }).last();
 }
 async function openDrawer(page, meetingTitle) {
   if (!(await openPhieuTab(page, meetingTitle))) return null;
@@ -227,7 +227,7 @@ H.PLP_06 = async (ctx) => {
   ctx.part('Tiêu đề ngăn kéo «Chọn từ danh sách phiếu»', /Chọn từ danh sách phiếu/.test(txt), txt.slice(0, 180));
   ctx.part('Có ô tìm, nút «Xác nhận» và «Hủy»', /Xác nhận/.test(txt) && /Hủy|Huỷ/.test(txt));
   await drawerFind(p, dr, s.title);
-  const card = dr.locator('div').filter({ hasText: s.title }).last();
+  const card = dr.locator('div').filter({ hasText: s.title }).filter({ has: p.locator('.ant-checkbox, input[type=checkbox]') }).last();
   ctx.part('Thẻ phiếu có ô tick', (await card.locator('.ant-checkbox, input[type=checkbox]').count()) > 0, s.title);
   await clickBtn(dr, /^(Hủy|Huỷ)$/); await sleep(800);
   ctx.part('«Hủy» đóng ngăn kéo', !(await drawerOf(p).isVisible().catch(() => false)));
@@ -241,7 +241,7 @@ H.PLP_09 = async (ctx) => {
   const dr = await openDrawer(p, m.title);
   if (!dr) ctx.blocked('TOOL', 'Không mở được ngăn kéo');
   await drawerFind(p, dr, s.title);
-  const card = dr.locator('div').filter({ hasText: s.title }).last();
+  const card = dr.locator('div').filter({ hasText: s.title }).filter({ has: p.locator('.ant-checkbox, input[type=checkbox]') }).last();
   const box = () => card.locator('.ant-checkbox').first();
   await card.getByText(s.title, { exact: false }).first().click(); await sleep(500);
   const on = (await box().count()) ? /ant-checkbox-checked/.test(await box().getAttribute('class') || '') : false;
@@ -304,7 +304,7 @@ H.PLP_13 = async (ctx) => {
   const dr = await openDrawer(p, m.title);
   if (!dr) ctx.blocked('TOOL', 'Không mở được ngăn kéo');
   await drawerFind(p, dr, s.title);
-  await dr.locator('div').filter({ hasText: s.title }).last().locator('.ant-checkbox').first().click().catch(() => null);
+  await dr.locator('div').filter({ hasText: s.title }).filter({ has: p.locator('.ant-checkbox, input[type=checkbox]') }).last().locator('.ant-checkbox').first().click().catch(() => null);
   await clickBtn(dr, /Xác nhận/); await sleep(1200);
   const g = await gridText(p);
   await ctx.shot(p, 'sau-xac-nhan');
@@ -592,7 +592,7 @@ H.PLP_14 = async (ctx) => {
   await sleep(1500);
   const dr = drawerOf(p);
   await drawerFind(p, dr, s.title);
-  await dr.locator('div').filter({ hasText: s.title }).last().locator('.ant-checkbox').first().click().catch(() => null);
+  await dr.locator('div').filter({ hasText: s.title }).filter({ has: p.locator('.ant-checkbox, input[type=checkbox]') }).last().locator('.ant-checkbox').first().click().catch(() => null);
   await clickBtn(dr, /Xác nhận/); await sleep(800);
   const tt = await saveMeeting(p);
   const lk = await linkOf(ctx, s.sid);

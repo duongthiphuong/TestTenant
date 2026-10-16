@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Chạy nốt HKG Phiếu - Biểu quyết và kết quả (HKG_PLB_*) chưa có kết quả đo.
  * Bỏ PLB_34, PLB_72, PLB_73, PLB_74 và mọi case [security]. Không sửa w5-handlers.js.
  *   node --use-system-ca projects/HKG/run-w5-plb.js
@@ -12,7 +12,7 @@ const { kiemVeSinh } = require(path.join(__dirname, '..', '..', 'shared', 'measu
 const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright'));
 
 const DU_KIEN = 'https://hopkhonggiay.ddns.net';
-const SEC = new Set(['HKG_PLB_34', 'HKG_PLB_72', 'HKG_PLB_73', 'HKG_PLB_74']);
+const SEC = new Set(['HKG_PLB_34', 'HKG_PLB_72', 'HKG_PLB_73', 'HKG_PLB_74', 'HKG_PLB_75']);
 const TCD = path.join(__dirname, 'testcases', 'imeeting', 'tc-data');
 const CASES = require(path.join(TCD, 'plb'));
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
@@ -47,10 +47,12 @@ function daDo() {
       if (st.isDirectory()) { if (p !== OUT) walk(p); continue; }
       if (name !== 'results.json') continue;
       let j; try { j = JSON.parse(fs.readFileSync(p, 'utf8')); } catch { continue; }
+      if (require('./valid-execution-source').invalidBatch(j, p)) continue;
       const t0 = (j.meta && j.meta.t0) || st.mtime.toISOString();
       for (const r of j.results || []) {
-        if (!/^HKG_PLB_/.test(r.id) || r.verdict === 'NOT-RUN') continue;
-        if (!hits[r.id] || hits[r.id].t < t0) hits[r.id] = { t: t0, verdict: r.verdict, file: p };
+        const validVerdict = require('./valid-execution-source').measuredStatus(r);
+        if (!/^HKG_PLB_/.test(r.id) || !validVerdict) continue;
+        if (!hits[r.id] || hits[r.id].t < t0) hits[r.id] = { t: t0, verdict: validVerdict, file: p };
       }
     }
   };
@@ -140,7 +142,8 @@ function writeReport(final = false) {
   const extra = require('./w5-handlers-plb')(base);
   const list = CASES.filter((c) => c.id.startsWith('HKG_PLB_')).filter((c) => {
     if (SEC.has(c.id) || /\[security\]/i.test(c.caseName || '') || /lane `security`/.test(c.prerequisites || '')) return false;
-    if (measured[c.id]) return false;
+    const only=(process.argv[2]||'').split(',').filter(Boolean);
+    if (only.length ? !only.includes(c.id) : measured[c.id]) return false;
     return true;
   }).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
   meta.skipMeasured = Object.keys(measured).map((id) => id.replace('HKG_', '') + '=' + measured[id].verdict);

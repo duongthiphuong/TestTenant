@@ -90,18 +90,12 @@ const sfRowNames = (page) => page.evaluate(() => [...document.querySelectorAll('
 const sfAddress = (page) => page.evaluate(() => [...document.querySelectorAll('.e-filemanager .e-address-list-item')].filter((e) => e.getClientRects().length).map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
 const sfTreeNames = (page) => page.evaluate(() => [...document.querySelectorAll('.e-filemanager .e-treeview .e-list-text')].filter((e) => e.getClientRects().length).map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
 const sfDlg = (page) => visibleLast(page.locator('.e-dialog.e-popup-open'));
-const sfTool = (page, re) => clickText(page, re, '.e-filemanager .e-toolbar-item:not(.e-hidden)');
+const sfTool=async(page,re)=>{const item=await visibleLast(page.locator('.e-filemanager .e-toolbar-item:not(.e-hidden)').filter({hasText:re}));if(!item)return false;const cl=await item.getAttribute('class')||'';if(/e-overlay|e-disabled/.test(cl)||(await item.getAttribute('aria-disabled'))==='true')return false;const b=await visibleLast(item.locator('button,[role=button]'));await(b||item).click({timeout:10000});return true;};
 // FileManager nhớ thư mục lần trước (quan sát 13/10) → luôn bấm nút gốc «Thư viện văn bản» ở cây để về gốc thật.
-async function sfOpen(page) {
-  await page.goto(L.BASE + '/admin/document-library', { waitUntil: 'networkidle', timeout: 60000 }); await page.waitForSelector('.e-filemanager .e-row', { timeout: 30000 }).catch(() => null); await page.waitForTimeout(2500);
-  const atRoot = async () => (await sfRowNames(page)).some((r) => /^Thư viện dùng chung/.test(r)) && (await sfRowNames(page)).some((r) => /^Thư viện cá nhân/.test(r));
-  if (!(await atRoot())) { const n = page.locator('.e-filemanager .e-treeview .e-list-text').filter({ hasText: /^s*Thư viện văn bảns*$/ }).first(); await n.click().catch(() => null); await page.waitForTimeout(2500); }
-}
+async function sfState(page){return page.evaluate(()=>{const fm=[...document.querySelectorAll('.e-filemanager')].flatMap(e=>e.ej2_instances||[]).find(x=>typeof x.path==='string');const records=[...document.querySelectorAll('.e-filemanager .e-grid')].filter(e=>e.getClientRects().length).flatMap(e=>(e.ej2_instances||[]).flatMap(x=>typeof x.getCurrentViewRecords==='function'?x.getCurrentViewRecords():[]));return {path:fm?.path,names:fm?.pathNames||[],records:records.map(x=>({name:x.name,id:x.id,path:x.path,isFile:x.isFile,size:x.size}))};});}
+async function sfOpen(page){await page.goto(L.BASE+'/admin/document-library',{waitUntil:'networkidle',timeout:60000});await page.waitForSelector('.e-filemanager',{timeout:30000});const isRoot=x=>x.path==='/'&&['Thư viện cá nhân','Thư viện dùng chung'].every(n=>x.records.some(r=>r.name===n));let state=await sfState(page);if(!isRoot(state)){const label=page.getByText('Thư viện văn bản',{exact:true}).first();const full=label.locator('xpath=ancestor::li[1]').locator(':scope > .e-fullrow');if(await full.count())await full.click({timeout:10000});else await label.click({force:true,timeout:10000});}for(let i=0;i<30;i++){state=await sfState(page);if(isRoot(state))return state;await page.waitForTimeout(300);}throw Error('TOOL: không xác minh được thư mục gốc FileManager, path='+state.path);}
 /** Nhấp đúp dòng ở lưới theo tên (đúng chữ đầu dòng hoặc chứa). */
-async function sfEnter(page, name) {
-  const r = await visibleLast(sfRows(page).filter({ hasText: name })); if (!r) return false;
-  await r.dblclick().catch(() => null); await page.waitForTimeout(2500); return true;
-}
+async function sfEnter(page,name){const before=await sfState(page),records=before.records.filter(x=>x.name===name&&!x.isFile);if(!records.length)return false;if(records.length!==1)throw Error('TOOL: tên thư mục không duy nhất, cần chọn ID: '+name);let row=sfRows(page).filter({has:page.getByText(name,{exact:true})});if(await row.count()!==1)row=sfRows(page).filter({hasText:name});const visible=await visibleLast(row);if(!visible)return false;const pending=page.waitForResponse(r=>{if(r.request().method()!=='POST'||!r.url().includes('/api/DocumentLibrary/FileOperations'))return false;try{const b=JSON.parse(r.request().postData()||'{}');return b.action==='read'&&(String(b.path||'').includes(records[0].id)||(b.data||[]).some(x=>x.id===records[0].id));}catch{return false;}},{timeout:20000});await visible.dblclick({timeout:15000});const response=await pending,data=await response.json();if(response.status()!==200||data.error)throw Error('TOOL: đọc thư mục không thành công');const wanted=(data.files||[]).map(x=>x.id||x.name).sort().join('|');for(let i=0;i<40;i++){const after=await sfState(page),last=after.names.at(-1)||'',shown=after.records.map(x=>x.id||x.name).sort().join('|');if(after.path!==before.path&&(String(last).trim()===name.trim()||after.path.endsWith('/'+records[0].id+'/'))&&shown===wanted)return true;await page.waitForTimeout(200);}throw Error('TOOL: path đổi nhưng lưới chưa khớp response đúng thư mục: '+name);}
 async function sfClose(page) {
   await page.keyboard.press('Escape').catch(() => null); await page.waitForTimeout(400);
   for (const sel of ['.e-dialog.e-popup-open .e-dlg-closeicon-btn']) { const b = await visibleLast(page.locator(sel)); if (b) { await b.click().catch(() => null); await page.waitForTimeout(500); } }
@@ -120,7 +114,7 @@ async function sfMkdir(page, name) {
 async function sfDeleteRow(page, needle) {
   if (!needle || !/QA-AUTOTEST/.test(needle) || !L.RUN_ID || !needle.includes(L.RUN_ID)) throw new Error('guard: needle xóa phải chứa QA-AUTOTEST và RUN_ID — từ chối: ' + needle);
   const r = await visibleLast(sfRows(page).filter({ hasText: needle })); if (!r) return 'không thấy dòng';
-  await r.click().catch(() => null); await page.waitForTimeout(800);
+  await r.click({timeout:10000}); await page.waitForTimeout(400);
   if (!(await sfTool(page, /^\s*Xóa\s*$/))) return 'không có nút Xóa';
   await page.waitForTimeout(1200);
   const d = await sfDlg(page); if (d) { const ok = d.locator('.e-footer-content button').first(); await ok.click().catch(() => null); }
@@ -128,4 +122,4 @@ async function sfDeleteRow(page, needle) {
   return 'đã bấm Xóa';
 }
 
-module.exports = { ...L, JSZip, createRun, hygiene, makeDocx, san, FIX, visibleLast, clickText, toasts, toastPoll, sfRows, sfRowNames, sfAddress, sfTreeNames, sfDlg, sfTool, sfOpen, sfEnter, sfClose, sfMkdir, sfDeleteRow, sha };
+module.exports = { ...L, JSZip, createRun, hygiene, makeDocx, san, FIX, visibleLast, clickText, toasts, toastPoll, sfRows, sfRowNames, sfAddress, sfTreeNames, sfDlg, sfTool, sfState, sfOpen, sfEnter, sfClose, sfMkdir, sfDeleteRow, sha };
