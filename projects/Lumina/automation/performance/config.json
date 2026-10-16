@@ -1,0 +1,29 @@
+{
+  "vus": 6,
+  "mode": "full",
+  "baseUrl": "https://lumina.qctechnology.vn",
+  "frontendEntry": "<title>Lumina</title>",
+  "rampUp": "30s",
+  "hold": "5m",
+  "rampDown": "30s",
+  "gracefulStop": "30s",
+  "requestTimeoutSeconds": 45,
+  "aiTimeoutSeconds": 45,
+  "processingTimeoutSeconds": 15,
+  "pollSeconds": 2,
+  "thinkSeconds": 3,
+  "loadAllowed": true,
+  "mutationsAllowed": true,
+  "environment": "test",
+  "approvedWindowStart": "2026-01-01T00:00:00Z",
+  "approvedWindowEnd": "2030-01-01T00:00:00Z",
+  "enforceThresholds": false,
+  "logHttp": false,
+  "sweepEachIteration": false,
+  "reference": {
+    "uploadP95Ms": 5000,
+    "processingP95Ms": 120000,
+    "aiP95Ms": 20000,
+    "errorRate": 0.05
+  }
+}

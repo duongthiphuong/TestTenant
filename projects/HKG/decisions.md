@@ -407,5 +407,34 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
   - `HKG_PLP_57b`: Kiểm tra Hủy phiên khi phiếu đang chạy → hiện cảnh báo, chọn Hướng 2 (Đi đến màn phiếu) → điều hướng đến danh sách phiếu để chọn dừng phiếu.
   - `HKG_PLP_58`: Kết thúc phiên khi phiếu đang chạy → phiên «Hoàn thành», phiếu vẫn chạy độc lập đến khi người dùng vào kết thúc thủ công.
 
+### D-40 · Chốt quy tắc Ủy quyền (N5.1, N5.2), Thu hồi phiên đa tab (N8), Quyền điều hành phiên (N3), Ngưỡng khóa tài khoản & Timeout phiên (2026-10-15)
+- **Chốt:** 2026-10-15 · QA confirm qua đợt rà soát câu hỏi.
+- **N5.1 — Nút sau khi Đồng ý ủy quyền:** Bắt buộc **phải ẩn nút «Từ chối ủy quyền»**. Việc nút từ chối vẫn hiển thị sau khi đã đồng ý là lỗi giao diện (UI Bug).
+- **N5.2 — Luồng nhiều người ủy quyền cho một người:**
+  - Nếu A ủy quyền cho B, cùng lúc C cũng ủy quyền cho B: Tại thời điểm đó C **vẫn được phép ủy quyền bình thường, không cần cảnh báo hay chặn**, vì B chưa xác nhận tham gia ở đâu và B có quyền chọn đi họp hộ bên nào.
+  - Nếu A ủy quyền cho B, sau đó B đã xác nhận thay A rồi (hoặc B đã có lịch họp khác): Khi C ủy quyền cho B, hệ thống **bắt buộc hiển thị cảnh báo: B đang bận ở một cuộc họp khác**.
+- **N8 — Đăng xuất ở tab khác (Multi-tab session revocation):** Khi đã đăng xuất ở tab A, các thao tác ở tab B (như bấm Xác nhận tham gia, Gửi duyệt...) **phải bị chặn và tự động chuyển hướng về trang đăng nhập (`/auth/login`)** kèm thông báo hết phiên, không được đứng im hoặc không phản hồi.
+- **N3 — Phân quyền điều hành phiên:** Hệ thống backend phải **tự động cấp quyền điều hành trong phạm vi phiên đó** (bắt đầu/kết thúc nội dung, điểm danh/báo vắng hộ, lưu giờ kết thúc) cho user được gán vai trò `chu_tri` và `thu_ky` trong phiên, không được trả HTTP 302/Rejected hoặc bắt buộc tài khoản phải có quyền super-admin hệ thống.
+- **Q-HKG-SPEC (Khóa tài khoản & Timeout phiên):**
+  - **Khóa tài khoản:** Nhập sai mật khẩu liên tiếp **5 lần** thì khóa tài khoản. Tự động mở khóa sau **30 phút**.
+  - **Session Timeout:** Để yên không thao tác sau **1 tiếng (60 phút)** thì tự động hết phiên đăng nhập.
+- **Hệ quả Test case:**
+  - `HKG_UQ_30`: Nút Từ chối phải ẩn sau khi Đồng ý (đánh Fail/Bug UI nếu còn hiện).
+  - `HKG_UQ_41` & nhóm UQ nhiều người: Kiểm tra đúng logic cảnh báo bận khi đã xác nhận, và cho phép gửi nếu chưa xác nhận.
+  - `HKG_MC_94`: Thao tác sau khi tab khác logout phải chuyển hướng login.
+  - `HKG_DN_53`, `HKG_DN_55`, `HKG_DN_63`: Chấm theo ngưỡng khóa 5 lần/30 phút và timeout 60 phút.
+
+### D-41 · Chốt 4 quy tắc nghiệp vụ spec BA: Luồng duyệt tài liệu màn chờ, Xóa tài liệu cá nhân đã nộp, Checkbox Chọn tất cả, So khớp tìm kiếm (2026-10-15)
+- **Chốt:** 2026-10-15 · QA xác nhận qua đợt rà soát câu hỏi BA.
+- **1. Luồng tải tài liệu ở màn hình chờ (TLC_78, TLC_80, GCN_11):** Khi người tham gia tải tài liệu ở màn hình chờ, tài liệu được lưu dưới dạng **nháp riêng cho cá nhân**. Bắt buộc người dùng phải bấm nút **«Gửi duyệt»** thì Chủ trì mới nhìn thấy trên Panel để duyệt (chuyển sang «Chờ duyệt»). Sửa kỳ vọng của `HKG_TLC_78` và `HKG_TLC_80` khớp với `HKG_GCN_11` (không tự động nộp).
+- **2. Xóa tài liệu cá nhân đã nộp vào phiên họp (GCN_59, GCN_60):** Người dùng **được phép xóa** tài liệu ở phía danh sách cá nhân của mình. Tài liệu đã nộp vào phiên họp (đang Chờ duyệt hoặc Đã duyệt) **vẫn được giữ nguyên độc lập** trong phiên họp, không bị xóa theo.
+- **3. Phạm vi checkbox «Chọn tất cả» trên lưới phân trang (Q-HKG-75):** Checkbox «Chọn tất cả» ở thanh tiêu đề có phạm vi **chọn toàn bộ bản ghi trên tất cả các trang** của hệ thống (global select all), không giới hạn ở trang hiện tại.
+- **4. Cơ chế tìm kiếm từ khóa (Q-HKG-76):** Ô tìm kiếm trên toàn hệ thống áp dụng cơ chế tìm kiếm **không phân biệt HOA/thường và không phân biệt dấu Tiếng Việt** (gõ `"hop"` vẫn tìm ra `"Họp"`).
+- **5. Các câu giữ lại để confirm sau với BA/Dev:**
+  - Cách Người duyệt tài liệu không thuộc thành phần phiên tiếp cận phiên họp (Q-HKG-49, Q-HKG-146, TLC_82).
+  - Hành vi tịnh tiến giờ kết thúc khi đổi giờ bắt đầu ở form Phiên họp (TSP_135).
+
+
+
 
 

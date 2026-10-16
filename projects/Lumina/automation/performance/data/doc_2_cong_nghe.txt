@@ -1,0 +1,17 @@
+QUY TRÌNH KỸ THUẬT VÀ TRIỂN KHAI PHẦN MỀM
+Mã tài liệu: TECH-DOC-02
+Phiên bản: 3.2
+
+1. Tiêu chuẩn viết mã và kiểm thử:
+- Toàn bộ mã nguồn phải được viết bằng TypeScript/Go và có độ bao phủ kiểm thử (unit test coverage) tối thiểu 80%.
+- Bắt buộc phải có ít nhất 02 Senior Engineers review và approve Pull Request trước khi merge vào nhánh main.
+- Mọi commit phải tuân thủ chuẩn Conventional Commits (feat, fix, docs, refactor, test).
+
+2. Quy trình CI/CD và triển khai:
+- Pipeline CI chạy tự động: Lint -> Unit Test -> Integration Test -> Build Docker Image -> Scan lỗ hổng bảo mật Trivy.
+- Triển khai môi trường Staging tự động khi merge vào nhánh develop.
+- Triển khai môi trường Production diễn ra vào 20h00 các ngày thứ Ba và thứ Năm hàng tuần bằng chiến lược Canary Release (10% -> 50% -> 100%).
+
+3. Sao lưu và khôi phục thảm họa (DR):
+- Cơ sở dữ liệu PostgreSQL được backup snapshot tự động mỗi 6 giờ và lưu trữ phân tán trên S3 Glacier.
+- Thời gian phục hồi mục tiêu (RTO) là dưới 30 phút và điểm phục hồi mục tiêu (RPO) là dưới 15 phút.
