@@ -114,3 +114,6 @@ projects/MyMeeting/Audio_data_test/Audios/
 projects/MyMeeting/Audio_data_test/sinh-ra/
 projects/MyMeeting/docs/MM_docs/**/Video quay man hinh meeting/
 projects/MyMeeting/docs/MM_docs/**/Video quay màn hình meeting/
+
+# Excel chứa credential CCU, chỉ dùng cục bộ.
+/projects/Lumina/automation/k6/mau-import-nguoi-dung (7).xlsx

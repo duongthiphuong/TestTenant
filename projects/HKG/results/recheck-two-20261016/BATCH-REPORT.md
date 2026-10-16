@@ -19,7 +19,7 @@
 ## Sổ bug và ADO
 
 - Đã ghi L-06, L-07 vào defects/BUG-LIST.md trước khi tạo ADO theo ủy quyền của QA trong lượt này.
-- Kiểm tra trùng qua MCP và client cục bộ đều bị HTTP 401. ADO xác nhận PAT đã hết hạn. Chưa tạo ticket, chưa có work item ID.
+- Lần đầu bị HTTP 401 do PAT hết hạn; sau cập nhật credential đã kiểm trùng và tạo [ADO #8312](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8312), [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313). Cả hai có ảnh đính kèm, đã đọc lại xác nhận trên ADO.
 - Bundle chuẩn bị cục bộ: L-06-bundle.json, L-07-bundle.json; không có secret.
 
 ## Bằng chứng và giới hạn
@@ -36,4 +36,4 @@
 ## Bài học
 
 - Popup N6 tên Chọn người quản lý lịch, là bảng có ô tìm kiếm; không phải dropdown ant-select. Chỉ chọn đơn vị thật và ghi request UI, không thay việc đo bằng lỗi selector.
-- Không gửi token vào chat, bundle hoặc bug. Cần cập nhật PAT cục bộ trước khi log ADO.
+- Credential chỉ lưu trong .env cục bộ được gitignore; không có trong bundle, báo cáo hoặc bug. Sprint current của ADO đã hết hạn tháng 8; hai ticket dùng iteration mặc định.

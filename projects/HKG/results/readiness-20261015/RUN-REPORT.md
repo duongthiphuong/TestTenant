@@ -1,3 +1,5 @@
+> Mốc lịch sử — xem sổ trạng thái hiện tại: [RUN-STATUS](../RUN-STATUS.md). Không dùng tổng tại mốc này làm số case chưa chạy hiện tại.
+
 # Tiến độ chạy các lô đã đủ điều kiện HKG
 
 URL thực tế: https://hopkhonggiay.ddns.net · repo f3dd38e · FE app-DGInWKRp.js · 2026-10-16T08:06:38.106Z · alias admin_A và các alias QA trong từng kết quả.

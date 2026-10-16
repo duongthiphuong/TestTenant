@@ -460,3 +460,8 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Kết luận:** Tiếp tục dùng snapshot Figma hiện có trong docs/figma/ cùng decisions.md làm cơ sở đối chiếu theo phạm vi đã chốt. Việc thiếu một số link thiết kế đã duyệt trong xlsx không chặn kiểm thử chức năng.
 - **Đầu việc tài liệu:** Bổ sung các link còn thiếu vào Danh sách liên kết thiết kế.xlsx và README §8 khi có nguồn; không tự điền link hoặc coi dòng chưa có link là đã xác minh thiết kế.
 - **Giới hạn:** Không thay đổi trạng thái phê duyệt thiết kế, không kết luận toàn bộ giao diện đã khớp thiết kế. Không sửa testcase hoặc verdict lịch sử trong lượt xác nhận này.
+
+### D-46 · Ủy quyền: hiển thị chính mình nhưng không cho chọn (2026-10-16)
+- **Chốt:** QA xác nhận trong hội thoại.
+- **Kết luận:** Vẫn hiển thị chính người đang thực hiện ủy quyền trong danh sách, nhưng không cho tick chọn người đó (checkbox disabled hoặc không có checkbox). Không được chọn chính mình làm người nhận ủy quyền.
+- **Ảnh hưởng:** HKG_UQ_06, bug L-05. Việc chỉ hiển thị chính mình không phải lỗi; lỗi là cho phép tick chọn. Chưa sửa testcase hoặc chạy lại trong lượt log.

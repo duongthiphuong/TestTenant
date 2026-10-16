@@ -1,6 +1,6 @@
 # HKG — Sổ trạng thái chạy hiện tại
 
-Đối chiếu: 2026-10-16T07:59:33.642Z. Không chạy test mới. URL của kết quả nguồn: https://hopkhonggiay.ddns.net; phiên bản, thời điểm thực thi và alias theo fingerprint từng nguồn.
+Đối chiếu: 2026-10-16T09:01:56.997Z. Không chạy test mới. URL của kết quả nguồn: https://hopkhonggiay.ddns.net; phiên bản, thời điểm thực thi và alias theo fingerprint từng nguồn.
 Phạm vi: 2940 ID iMeeting trong testcase_HKG.xlsx; bộ UI cũ lưu trữ không cộng vào đây.
 
 ## Tra cứu thống nhất
@@ -9,21 +9,21 @@ Khi hỏi “còn case nào chưa run”, đọc file này và RUN-STATUS.csv/JS
 
 | Phân loại | Số ID |
 |---|---:|
-| Đã có kết quả trong workbook/nguồn chốt | 1017 |
-| Đã có ghi nhận lịch sử, chưa xác minh đủ artifact | 1218 |
+| Đã có kết quả trong workbook/nguồn chốt | 2149 |
 | Chưa có kết quả thực thi | 242 |
 | Chưa xác minh được kết quả cá nhân | 421 |
 | Kết quả bị hủy, cần đo lại | 42 |
+| Đã có ghi nhận lịch sử, chưa xác minh đủ artifact | 86 |
 
 HAS_RESULT gồm cả FAIL/BLOCKED/OBSERVED/RECORDED, không đồng nghĩa hoàn tất mọi bước. HISTORICAL chứng minh có ghi nhận, chưa chứng minh artifact còn đủ; không tự chuyển thành PASS. INVALIDATED không dùng verdict cũ. UNCONFIRMED không khẳng định chưa từng chạy.
 
 ## Kết quả đã ghi trong workbook/nguồn chốt
 
-- PASS: 570
-- FAIL: 108
-- BLOCKED: 317
-- RECORDED: 15
-- OBSERVED: 7
+- PASS: 1099
+- OBSERVED: 49
+- FAIL: 274
+- BLOCKED: 595
+- RECORDED: 132
 
 ## Hàng đợi dừng 16/10
 

@@ -1,7 +1,7 @@
 {
   "baseUrl": "https://lumina.qctechnology.vn",
   "frontendEntry": "/entry/js/index-DCHjkzIq.js",
-  "mode": "full",
+  "mode": "crud",
   "vus": 6,
   "rampUp": "30s",
   "hold": "5m",

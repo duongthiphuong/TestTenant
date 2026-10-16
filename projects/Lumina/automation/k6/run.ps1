@@ -1,13 +1,14 @@
 param(
-  [ValidateSet(5,6)][int]$Vus = 6,
-  [ValidateSet('full','upload-processing')][string]$Mode = 'full',
+  [ValidateRange(1,2147483647)][int]$Vus,
+  [ValidateSet('crud')][string]$Mode = 'crud',
   [switch]$UseAccountFile,
   [switch]$SharedToken,
   [switch]$Inspect,
   [switch]$Run
 )
 $ErrorActionPreference = 'Stop'
-$taskArguments = @((Join-Path $PSScriptRoot 'run.cjs'), '--vus', [string]$Vus, '--mode', $Mode)
+$taskArguments = @((Join-Path $PSScriptRoot 'run.cjs'), '--mode', $Mode)
+if ($PSBoundParameters.ContainsKey('Vus')) { $taskArguments += @('--vus', [string]$Vus) }
 if ($UseAccountFile) { $taskArguments += @('--accounts', '../../account.md') }
 if ($SharedToken) { $taskArguments += '--shared-token' }
 if ($Inspect) { $taskArguments += '--inspect' }

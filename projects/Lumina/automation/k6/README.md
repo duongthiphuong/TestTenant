@@ -1,3 +1,17 @@
+## Phạm vi hiện tại: CRUD bộ dữ liệu trống
+
+`load-test.js` chỉ tạo → đọc → đổi tên → đọc lại → xoá → xác minh đã mất. Không upload tài liệu, không ingest, không chat. Canary cũng chạy CRUD. Mỗi vòng đều quét/xác minh cleanup, kể cả khi lỗi. Chế độ mặc định là `crud`; giữ cách nạp 30 tài khoản Excel.
+
+Lệnh chuẩn bị: `node run.cjs`. Chọn số CCU: `node run.cjs --vus 10`. Chỉ thêm `--run` sau khi cấu hình cổng môi trường/quyền tải. Các phần nói về upload/chat bên dưới là tài liệu lịch sử, không áp dụng cho `load-test.js` hiện tại.
+
+## CCU từ Excel
+
+Chạy `node run.cjs` trong thư mục này để chuẩn bị cục bộ, không gửi request. Mặc định đọc Email/Mật khẩu từ `mau-import-nguoi-dung (7).xlsx`, dùng toàn bộ 30 tài khoản, mỗi VU một tài khoản. Mật khẩu mã hoá RSA trong bộ nhớ; Excel được gitignore. Cần dependency `xlsx` có sẵn trong node_modules gốc.
+
+Dùng `node run.cjs --accounts "mau-import-nguoi-dung (7).xlsx" --vus 10` để chọn CCU. Chặn số VU không nguyên dương, thiếu credential, email trùng hoặc thiếu tài khoản. Thêm `--run` sau khi QA cấu hình quyền tải/mutate, cửa sổ chạy và target dự kiến. Biến môi trường credential vẫn được hỗ trợ; `--accounts` ưu tiên file.
+
+Giữ lịch tải và workflow hiện có: upload → ingest → chat → cleanup. VUs có polling/thời gian nghỉ, không đồng nghĩa cùng gửi request tại mọi thời điểm. Các giới hạn 5–6 VUs bên dưới là hướng dẫn lịch sử, đã được thay bằng số tài khoản Excel.
+
 ## Chế độ một token dùng chung
 
 Có thể dùng một tài khoản trong `account.md` cho 6 VUs:

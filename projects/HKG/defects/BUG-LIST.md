@@ -91,11 +91,11 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Case:** `HKG_MC_14`, `HKG_DHP_08` · **Evidence:** `results/wave3-ALL-BATCH-REPORT.md`, `projects/HKG/probe-w3-idor.js`
 
-**ADO:** Chờ QA log ADO
+**ADO:** [#8314](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8314) — QA xác nhận log 16/10/2026. Kết quả lịch sử, chưa recheck trong lượt log; thiếu payload API/trace đầy đủ, đã ghi giới hạn trong ticket.
 
 ---
 
-### L-05 · Màn hình chờ — Danh sách «Cá nhân có thể ủy quyền» chứa chính người đang ủy quyền — **TRUNG BÌNH**
+### L-05 · Màn hình chờ — Cho phép tick chọn chính người đang ủy quyền — **TRUNG BÌNH**
 
 **Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-10-14
 
@@ -105,13 +105,13 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 3. Bấm **Ủy quyền thay mặt**.
 4. Quan sát danh sách người dùng hiển thị trong bảng «Danh sách cá nhân/đơn vị có thể ủy quyền».
 
-**Mong đợi:** Danh sách chỉ hiển thị các cá nhân/đơn vị hợp lệ khác trong đơn vị; không hiển thị chính người đang thực hiện ủy quyền.
+**Mong đợi:** Vẫn hiển thị chính người đang thực hiện ủy quyền trong danh sách, nhưng không cho tick chọn người đó (checkbox disabled hoặc không có checkbox). Không được chọn chính mình làm người nhận ủy quyền.
 
 **Thực tế:** Bảng hiển thị chính người đang ủy quyền (tài khoản `thanh_vien` thấy dòng «QA-AUTOTEST Thành viên») và cho phép tick chọn.
 
 **Case:** `HKG_UQ_06` · **Evidence:** `results/wave3-ALL-BATCH-REPORT.md`, `results/wave3-uq-*/evidence/HKG_UQ_02`
 
-**ADO:** Chờ QA log ADO
+**ADO:** [#8315](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8315) — QA xác nhận log 16/10/2026; expect theo D-46. Chưa recheck trong lượt log.
 
 ---
 
@@ -135,7 +135,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Vế lưu lý do tái hiện; chưa khẳng định vế hiển thị lý do ở mọi vai. Bằng chứng hiện có ảnh và giá trị API; chưa có video/Playwright trace.
 
-**ADO:** BLOCKED — PAT hết hạn, HTTP 401; chưa kiểm tra trùng, chưa tạo work item. Chờ cập nhật credential cục bộ; không có ID/link ADO để điền.
+**ADO:** [ADO #8312](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8312) — đã kiểm tra trùng và đính kèm ảnh bằng chứng.
 
 ### L-07 · [QL lịch đơn vị] Lấy danh sách người quản lý có thể thêm trả HTTP 500
 
@@ -157,4 +157,49 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Kiểm lỗi lấy ứng viên, không phải thực thi toàn bộ LH_64 thêm quản lý. 4 response 500 là request phát từ UI trong một lượt, không phải 4 lần retry testcase.
 
-**ADO:** BLOCKED — PAT hết hạn, HTTP 401; chưa kiểm tra trùng, chưa tạo work item. Chờ cập nhật credential cục bộ; không có ID/link ADO để điền.
+**ADO:** [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313) — đã kiểm tra trùng và đính kèm ảnh bằng chứng.
+
+
+### L-08 · [Loại phiên họp] Xóa dòng cuối trang 2 khiến lưới trống dù còn 10 bản ghi
+
+**Luật:** Application Bug · QA xác nhận là bug và yêu cầu log ngày 16/10/2026.
+
+**Tái hiện:**
+1. Đăng nhập admin_A, mở Quản lý phiên họp → Loại phiên họp.
+2. Tạo 11 loại tổng hợp có cùng tiền tố QA-AUTOTEST, tìm đúng tiền tố, chọn 10 dòng/trang.
+3. Sang trang 2, xóa dòng duy nhất → xác nhận Xóa.
+4. Quan sát lưới sau thông báo Xóa thành công.
+
+**Mong đợi:** Lưới chuyển về trang 1 và hiển thị 10 dòng còn lại, phân trang 1–10 / 10. Nguồn: testcase_HKG.xlsx, HKG_LPH_16, expected bước 3; QA xác nhận.
+
+**Thực tế:** Đã về trang 1 nhưng lưới hiển thị Trống; phân trang vẫn ghi 1–10 / 10. Ảnh thể hiện toast Xóa thành công.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit bddf120 · 2026-10-14T10:31:00.794Z → 2026-10-14T10:47:42.946Z · alias admin_A · RUN_ID 202610141731. Self-test 4/4, vệ sinh SẠCH; cleanup đọc lại còn 0.
+
+**Case:** HKG_LPH_16 · **Nguồn:** results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json · **Ảnh:** results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_16/HKG_LPH_16__ket-qua.png.
+
+**Giới hạn:** Bằng chứng lượt 14/10, chưa chạy lại trên bản hiện tại; không khẳng định còn trống sau refresh. Trace giữ cục bộ, cần kiểm dữ liệu nhạy cảm trước khi gửi.
+
+**ADO:** BLOCKED — kiểm trùng qua MCP và client cục bộ đều trả HTTP 401; ADO báo PAT đã hết hạn. Chưa tạo ticket, chưa có work item ID. Chờ cập nhật AZURE_DEVOPS_PAT cục bộ, không gửi token qua chat. Iteration hiện chưa được QA xác nhận; cấu hình lịch cũ chỉ có sprint tháng 8, cần lấy path hiện hành trước khi tạo.
+
+### L-09 · [Ủy quyền] Nút Từ chối ủy quyền vẫn hiện sau khi đã Đồng ý
+
+**Luật:** E-05 Application Bug · QA xác nhận log 16/10/2026.
+
+**Tái hiện:**
+1. Thành viên ủy quyền cho một người nhận hợp lệ.
+2. Đăng nhập người nhận, mở màn hình chờ phiên.
+3. Bấm Đồng ý ủy quyền.
+4. Quan sát trạng thái Tham gia và các nút còn hiển thị.
+
+**Mong đợi:** Sau khi người nhận bấm Đồng ý ủy quyền thành công, phải ẩn nút Từ chối ủy quyền (D-40 N5.1; QA xác nhận lại 16/10/2026).
+
+**Thực tế:** Trước: Đồng ý ủy quyền / Từ chối ủy quyền. Sau: Từ chối ủy quyền / Tham gia phiên họp; trạng thái đã chuyển Tham gia, thành phần ghi nhận 1/4 tham gia.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T10:11:33.734Z · alias nguoi_uy_quyen · runId 202610121708 · commit nguồn không ghi; báo cáo tổng ghi c933c09 + thay đổi chưa commit; phiên bản sản phẩm chưa đọc được.
+
+**Case / bằng chứng:** HKG_UQ_30 · projects/HKG/results/wave3-p0-rerun-2026-10-12T10-08-46/RESULT.json · evidence/HKG_UQ_30/HKG_UQ_30__sau-dong-y.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trong lượt log. Chỉ kết luận nút còn hiển thị; không kết luận thao tác từ chối sau đó có hiệu lực. Batch báo cleanup còn 0 phiên.
+
+**ADO:** [#8316](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8316) — đã kiểm tra trùng; dùng iteration mặc định vì sprint cấu hình đã hết hạn.

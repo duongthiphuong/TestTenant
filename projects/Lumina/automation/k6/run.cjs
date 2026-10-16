@@ -13,6 +13,19 @@ function parseAccounts(text){
   if(rows.some(r=>!r.password))throw new Error('Thiếu password trong account.md.');
   return rows;
 }
+function readAccounts(file){
+  if(!/\.xlsx$/i.test(file))return parseAccounts(fs.readFileSync(file,'utf8'));
+  const x=require('xlsx'),w=x.readFile(file);
+  const rows=x.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{defval:'',raw:false});
+  if(!rows.length)throw new Error('Excel không có tài khoản.');
+  const users=rows.map((a,i)=>{
+    const email=String(a.Email||'').trim(),password=String(a['Mật khẩu']||'');
+    if(!email||!password.trim())throw new Error('Thiếu Email/Mật khẩu ở dòng '+(i+2));
+    return {email,password};
+  });
+  if(new Set(users.map(u=>u.email.toLowerCase())).size!==users.length)throw new Error('Excel có email trùng.');
+  return users;
+}
 function encryptPassword(password,key){
   return crypto.publicEncrypt({key,padding:crypto.constants.RSA_PKCS1_PADDING},
     Buffer.from(Buffer.from(password,'utf8').toString('base64'),'utf8')).toString('base64');
@@ -56,27 +69,29 @@ async function main(args){
   const k6=findK6(env);
   if(args.includes('--inspect')){
     const inspectVus=Number(argument(args,'--vus',env.VUS||6));
-    if(![5,6].includes(inspectVus))throw new Error('VUs chỉ nhận 5 hoặc 6.');
+    if(!Number.isSafeInteger(inspectVus)||inspectVus<1)throw new Error('VUs phải là số nguyên dương.');
     env.VUS=String(inspectVus);
     const r=spawnSync(k6,['inspect','--env','VUS='+inspectVus,...(env.LUMINA_CONFIG?['--env','LUMINA_CONFIG='+env.LUMINA_CONFIG]:[]),'load-test.js'],{cwd:root,env,stdio:'inherit'});
     if(r.error||r.status!==0)throw new Error('k6 inspect không thành công.');
     return;
   }
   const config=JSON.parse(fs.readFileSync(path.resolve(root,env.LUMINA_CONFIG||'config.json'),'utf8'));
-  const vus=Number(argument(args,'--vus',env.VUS||config.vus));
-  if(![5,6].includes(vus))throw new Error('VUs chỉ nhận 5 hoặc 6.');
+  const useExcelDefault=!args.includes('--shared-token')&&!env.LUMINA_USER_1_EMAIL&&!env.LUMINA_USER_1_AUTHORIZATION;
+  const accountPath=args.includes('--accounts')?path.resolve(root,argument(args,'--accounts')):useExcelDefault?path.join(root,'mau-import-nguoi-dung (7).xlsx'):null;
+  const accounts=accountPath?readAccounts(accountPath):null;
+  const vus=Number(argument(args,'--vus',env.VUS||(accounts?accounts.length:config.vus)));
+  if(!Number.isSafeInteger(vus)||vus<1)throw new Error('VUs phải là số nguyên dương.');
   const mode=argument(args,'--mode',env.MODE||config.mode);
-  if(!['full','upload-processing'].includes(mode))throw new Error('MODE không hợp lệ.');
+  if(mode!=='crud')throw new Error('MODE không hợp lệ.');
   const shared=args.includes('--shared-token');
   env.AUTH_MODE=shared?'shared-token':'per-vu';
   const key=fs.readFileSync(path.join(root,'login-public-key.pem'),'utf8');
-  if(args.includes('--accounts')){
-    const accountPath=path.resolve(root,argument(args,'--accounts','../../account.md'));
-    const accounts=parseAccounts(fs.readFileSync(accountPath,'utf8'));
-    if(accounts.length<(shared?1:vus))throw new Error('account.md có '+accounts.length+' tài khoản; cần '+vus+' tài khoản riêng.');
+  if(accounts){
+    if(accounts.length<(shared?1:vus))throw new Error('Không đủ tài khoản cho '+vus+' VUs.');
     (shared?accounts.slice(0,1):accounts.slice(0,vus)).forEach((u,i)=>{
-      env['LUMINA_USER_'+(i+1)+'_EMAIL']=u.email;
-      env['LUMINA_USER_'+(i+1)+'_PASSWORD']=u.password;
+      const prefix='LUMINA_USER_'+(i+1)+'_';
+      delete env[prefix+'AUTHORIZATION'];delete env[prefix+'LOGIN_PASSWORD'];
+      env[prefix+'EMAIL']=u.email;env[prefix+'PASSWORD']=u.password;
     });
   }
   if(shared)sharedEnvironment(env,vus);
@@ -134,7 +149,7 @@ async function main(args){
   child.on('error',()=>{console.error('Không khởi động được k6.');closeLog();process.exitCode=1;});
   child.on('exit',code=>{closeLog();process.exitCode=code===0?0:1;});
 }
-module.exports={parseAccounts,encryptPassword,acquireSharedAuthorization,sharedEnvironment};
+module.exports={readAccounts,parseAccounts,encryptPassword,acquireSharedAuthorization,sharedEnvironment};
 if(require.main===module){
   main(process.argv.slice(2)).catch(error=>{console.error(error.message);process.exitCode=1;});
 }

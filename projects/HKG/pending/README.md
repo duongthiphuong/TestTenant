@@ -36,7 +36,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - N8: Đăng xuất ở tab khác thì tab hiện tại click thao tác phải redirect về `/auth/login`.
 - N3: Backend tự động cấp quyền điều hành trong phiên cho Chủ trì / Thư ký của phiên đó.
 - Q-HKG-SPEC: Khóa tài khoản sau 5 lần sai (mở sau 30 phút); Session timeout 1 tiếng.
-- *Ghi chú cập nhật 16/10:* N1 đã có xác nhận bug tại L-04; không hỏi lại nghiệp vụ. N6 được QA yêu cầu chạy lại và cho phép log nếu còn FAIL; đã tái hiện và ghi L-07, ADO đang chặn do PAT hết hạn.
+- *Ghi chú cập nhật 16/10:* N1 đã có xác nhận bug tại L-04; không hỏi lại nghiệp vụ. N6 được QA yêu cầu chạy lại và cho phép log nếu còn FAIL; đã tái hiện và ghi L-07, đã log [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313).
 
 **Đã đóng 2026-10-15 → D-41 (QA confirm 4 quy tắc BA spec):**
 - TLC_78 / TLC_80 / GCN_11: Tài liệu ở màn chờ là nháp cá nhân, bắt buộc bấm «Gửi duyệt» Chủ trì mới thấy để duyệt.
@@ -51,6 +51,6 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 
 Đã chốt bốn nội dung đợt 16/10/2026 tại D-42–D-45. Việc cấp hộp thư test và bổ sung link Figma được theo dõi trong README, không còn là câu hỏi nghiệp vụ chưa chốt.
 
-N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ còn mở. N6 đã chạy lại theo yêu cầu QA ngày 16/10, ghi bug L-07; cần cập nhật PAT để kiểm trùng và tạo ADO.
+N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ còn mở. N6 đã chạy lại theo yêu cầu QA ngày 16/10, ghi bug L-07; đã kiểm trùng và tạo [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313).
 
 

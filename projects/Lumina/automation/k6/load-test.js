@@ -1,36 +1,24 @@
 // Lumina k6 load test — bản hợp nhất.
 // Nền: load-test.js (an toàn, cleanup, xác thực đáp án). Bổ sung: ngưỡng tham chiếu + báo cáo dễ đọc.
-// Phụ thuộc không đổi: ./chat-adapter.js, ./protocol.mjs, config.json, manifest fixtures.
+// CRUD bộ dữ liệu trống; không upload, ingest hoặc chat.
 import http from 'k6/http';
 import { sleep } from 'k6';
 import exec from 'k6/execution';
 import { Counter, Rate, Trend } from 'k6/metrics';
-import { sha256 } from 'k6/crypto';
-import { chatWorkflow, validateChatContract } from './chat-adapter.js';
-import { parseJSON, objectId, listData, documentState } from './protocol.mjs';
+import { parseJSON, objectId, listData } from './protocol.mjs';
 
 // ---------------------------------------------------------------------------
 // Cấu hình
 // ---------------------------------------------------------------------------
 const c = JSON.parse(open(__ENV.LUMINA_CONFIG || './config.json'));
 const vus = Number(__ENV.VUS || c.vus);
-const mode = __ENV.MODE || c.mode;
+const mode = 'crud';
 const base = (__ENV.LUMINA_BASE_URL || c.baseUrl).replace(/\/$/, '');
 const runId = __ENV.RUN_ID || '';
 const authMode = __ENV.AUTH_MODE || 'per-vu';
 const expectedEntry = c.frontendEntry;
 
-// Tuỳ chọn mới (mặc định giữ hành vi nhẹ):
-//  LOG_HTTP=1               log JSON cho MỌI request (mặc định chỉ log request lỗi)
-//  SWEEP_EACH_ITERATION=1   quét + xác minh cleanup sau MỖI iteration (mặc định chỉ khi lỗi; teardown luôn quét)
-const logHttp = (__ENV.LOG_HTTP || (c.logHttp ? '1' : '0')) === '1';
-const sweepEachIteration = (__ENV.SWEEP_EACH_ITERATION || (c.sweepEachIteration ? '1' : '0')) === '1';
-
-// Ngưỡng THAM CHIẾU (không phải SLA). Chỉ làm fail run nếu c.enforceThresholds === true.
-const ref = Object.assign(
-  { uploadP95Ms: 5000, processingP95Ms: 120000, aiP95Ms: 20000, errorRate: 0.05 },
-  c.reference || {}
-);
+const logHttp = __ENV.LOG_HTTP === '1';
 
 const users = Array.from({ length: vus }, (_, i) => ({
   alias: 'user_' + (i + 1),
@@ -39,20 +27,14 @@ const users = Array.from({ length: vus }, (_, i) => ({
   authorization: __ENV['LUMINA_USER_' + (i + 1) + '_AUTHORIZATION'],
 }));
 
-const fixtures = JSON.parse(open('../../../../shared/lumina-performance/manifest.json')).map((f) => ({
-  ...f,
-  bytes: open('../../../../shared/lumina-performance/' + f.file, 'b'),
-}));
 
 // ---------------------------------------------------------------------------
 // Metrics
 // ---------------------------------------------------------------------------
-const NON_TIME_TRENDS = ['ai_answer_chars', 'load_request_start_epoch_ms', 'load_request_end_epoch_ms'];
+const NON_TIME_TRENDS = ['load_request_start_epoch_ms', 'load_request_end_epoch_ms'];
 const trends = {};
 for (const name of [
-  'upload_response_ms', 'processing_complete_ms', 'processing_after_ingest_ms', 'processing_attempt_ms',
-  'workflow_ms', 'ai_attempt_ms', 'ai_response_ms', 'ai_answer_chars',
-  'load_request_start_epoch_ms', 'load_request_end_epoch_ms',
+  'workflow_ms', 'load_request_start_epoch_ms', 'load_request_end_epoch_ms',
 ]) {
   trends[name] = new Trend(name, !NON_TIME_TRENDS.includes(name));
 }
@@ -67,7 +49,6 @@ for (const name of COUNTER_NAMES) counters[name] = new Counter(name);
 
 const requestErrors = new Rate('observed_error_rate');
 const workflowErrors = new Rate('workflow_error_rate');
-const referenceMatch = new Rate('answer_reference_match');
 
 // ---------------------------------------------------------------------------
 // Trạng thái theo VU (mỗi VU có runtime JS riêng)
@@ -76,8 +57,6 @@ let phase = 'gate';
 let inCleanup = false; // request dọn dẹp KHÔNG được tính vào metric tải
 let authorization = null;
 let currentAlias = null;
-let previousAnswer = null;
-let previousQuestion = null;
 const started = new Date().toISOString();
 
 const effectivePhase = () => (inCleanup ? 'cleanup' : phase);
@@ -105,15 +84,7 @@ export const options = {
       gracefulStop: c.gracefulStop, // nên >= processingTimeout + aiTimeout + cleanup
     },
   },
-  thresholds:
-    c.enforceThresholds === true
-      ? {
-          upload_response_ms: ['p(95)<' + ref.uploadP95Ms],
-          processing_after_ingest_ms: ['p(95)<' + ref.processingP95Ms],
-          ai_response_ms: ['p(95)<' + ref.aiP95Ms],
-          observed_error_rate: ['rate<' + ref.errorRate],
-        }
-      : {},
+  thresholds: {}, // Chưa có SLA CRUD được QA duyệt.
   setupTimeout: '15m',
   teardownTimeout: '15m',
   summaryTrendStats: ['avg', 'min', 'med', 'max', 'p(90)', 'p(95)', 'p(99)'],
@@ -125,8 +96,7 @@ export const options = {
 // Kiểm tra điều kiện chạy
 // ---------------------------------------------------------------------------
 function validate() {
-  if (![5, 6].includes(vus)) throw new Error('VUS chỉ nhận 5 hoặc 6.');
-  if (!['full', 'upload-processing'].includes(mode)) throw new Error('MODE không hợp lệ.');
+  if (!Number.isSafeInteger(vus) || vus < 1) throw new Error('VUS phải là số nguyên dương.');
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(runId)) throw new Error('Cần RUN_ID duy nhất, tối đa 64 ký tự ASCII.');
   if (__ENV.LUMINA_TARGET_DU_KIEN !== base || !/^https:\/\//.test(base)) throw new Error('Thiếu/sai target dự kiến.');
   if (!c.loadAllowed || !c.mutationsAllowed || c.environment === 'prod') {
@@ -138,7 +108,7 @@ function validate() {
   if (!Number.isFinite(from) || !Number.isFinite(to) || now < from || now >= to) {
     throw new Error('Chưa có cửa sổ chạy được QA duyệt hoặc đã hết hạn.');
   }
-  for (const key of ['requestTimeoutSeconds', 'aiTimeoutSeconds', 'processingTimeoutSeconds', 'pollSeconds']) {
+  for (const key of ['requestTimeoutSeconds']) {
     if (!(Number(c[key]) > 0)) throw new Error('Thời gian cấu hình không hợp lệ: ' + key);
   }
   if (users.some((u) => !u.authorization && !(u.email && u.loginPassword))) {
@@ -151,7 +121,7 @@ function validate() {
   if (authMode !== 'shared-token' && new Set(users.map((u) => u.authorization || u.email)).size !== vus) {
     throw new Error('Cần credential riêng cho từng VU.');
   }
-  validateChatContract();
+
 }
 
 function event(data) {
@@ -257,12 +227,6 @@ function cleanupFailure() {
 }
 
 function sweep(prefix) {
-  // Xoá chat cha trước (loại session còn sót), rồi dataset. Đây là "lưới an toàn" theo RUN_ID.
-  for (const chat of paged('/api/v1/chats', 'chats').filter((v) => typeof v.name === 'string' && v.name.startsWith(prefix))) {
-    must(request('DELETE', '/api/v1/chats/' + chat.id, null, 'sweep_chat'));
-    verifyGone('/api/v1/chats', 'chats', chat.id);
-    add('swept_resources', 1);
-  }
   for (const d of paged('/api/v1/datasets', 'datasets').filter((v) => typeof v.name === 'string' && v.name.startsWith(prefix))) {
     removeDataset(d.id, true);
     add('swept_resources', 1);
@@ -270,118 +234,47 @@ function sweep(prefix) {
 }
 
 // ---------------------------------------------------------------------------
-// Quan sát đáp án AI
-// ---------------------------------------------------------------------------
-function observe(result, fixture) {
-  const answer = result.answer;
-  if (previousQuestion !== fixture.question && previousAnswer === answer) {
-    counters.invalidated_answers.add(1);
-    throw new Error('INVALIDATED_IDENTICAL_ANSWERS');
-  }
-  previousAnswer = answer;
-  previousQuestion = fixture.question;
-  add('ai_answer_chars', answer.length);
-  const matched = answer.includes(fixture.expected);
-  if (scope()) referenceMatch.add(matched);
-  if (!matched) add('reference_mismatches', 1);
-  event({
-    event: 'ai_observation', events: result.events, final: result.final, terminal: result.terminal,
-    answerHash: sha256(answer, 'hex'), answerChars: answer.length, referenceMatch: matched, fixture: fixture.file,
-  });
-}
-
-// ---------------------------------------------------------------------------
-// Workflow của một VU: dataset → upload → ingest → polling → (chat) → cleanup
+// Workflow mỗi VU: tạo → đọc → cập nhật → đọc lại → xoá → xác minh đã mất.
 // ---------------------------------------------------------------------------
 function workflow(u, slot, iteration) {
   const t0 = Date.now();
   const prefix = 'QA-AUTOTEST-K6-' + runId + '-' + slot + '-';
   const name = prefix + iteration;
-  const fixture = fixtures[(Math.max(0, Number(slot) || 0) + iteration) % fixtures.length];
   let datasetId = null;
   let success = false;
-
+  let deleted = false;
   try {
     login(u);
-
-    // Ghi tên trước khi POST: nếu timeout chưa trả ID vẫn tìm lại để dọn.
     event({ event: 'resource_intent', kind: 'dataset', name });
     datasetId = objectId(must(request('POST', '/api/v1/datasets', { name, scope: 'personal' }, 'create_dataset')));
     if (!datasetId) throw new Error('MISSING_DATASET_ID');
     event({ event: 'created', kind: 'dataset', id: datasetId, name });
-
-    const beginUpload = Date.now();
-    const x = request(
-      'POST', '/api/v1/datasets/' + datasetId + '/documents',
-      { file: http.file(fixture.bytes, name + '-' + fixture.file, fixture.mime) },
-      'upload', true
-    );
-    add('upload_response_ms', x.r.timings.duration);
-    const uploaded = must(x);
-    const doc = Array.isArray(uploaded.data) ? uploaded.data[0] : uploaded.data;
-    const documentId = doc && doc.id;
-    if (!documentId) throw new Error('MISSING_DOCUMENT_ID');
-
-    const beginIngest = Date.now();
-    must(request('POST', '/api/v1/documents/ingest', { doc_ids: [documentId], run: 1 }, 'ingest'));
-
-    const deadline = beginIngest + c.processingTimeoutSeconds * 1000;
-    let ready = false;
-    try {
-      while (Date.now() < deadline) {
-        const remaining = Math.max(0.001, (deadline - Date.now()) / 1000);
-        const status = must(request(
-          'GET', '/api/v1/datasets/' + datasetId + '/documents/status?ids=' + encodeURIComponent(documentId),
-          null, 'document_status', false, Math.min(c.requestTimeoutSeconds, remaining)
-        ));
-        const d = listData(status, 'documents').find((v) => String(v.id) === String(documentId));
-        if (d) {
-          const state = documentState(d);
-          if (logHttp) {
-            event({ event: 'processing', documentId, run: String(d.run), progress: typeof d.progress === 'number' ? d.progress : null });
-          }
-          if (state === 'error') throw new Error('DOCUMENT_PROCESSING_ERROR');
-          if (state === 'ready') { ready = true; break; }
-        }
-        sleep(Math.max(0, Math.min(c.pollSeconds, (deadline - Date.now()) / 1000)));
-      }
-      if (!ready) { add('processing_timeouts', 1); throw new Error('PROCESSING_TIMEOUT'); }
-      add('processing_complete_ms', Date.now() - beginUpload);
-      add('processing_after_ingest_ms', Date.now() - beginIngest);
-    } finally {
-      add('processing_attempt_ms', Date.now() - beginIngest);
-    }
-
-    if (mode === 'full') {
-      chatWorkflow({
-        request, must, paged, verifyGone, datasetId, documentId, fixture, name, config: c,
-        metrics: metricContext, observe,
-        messageId: sha256(name + '-question', 'hex').slice(0, 32),
-        register: (r) => event({ event: 'created', ...r, name }),
-      });
-    }
+    const url = '/api/v1/datasets/' + encodeURIComponent(datasetId);
+    const created = must(request('GET', url, null, 'read_dataset')).data;
+    if (!created || String(created.id) !== String(datasetId) || created.name !== name) throw new Error('CREATE_READ_MISMATCH');
+    const updatedName = name + '-updated';
+    must(request('PUT', url, { name: updatedName }, 'update_dataset'));
+    const updated = must(request('GET', url, null, 'verify_update_dataset')).data;
+    if (!updated || String(updated.id) !== String(datasetId) || updated.name !== updatedName) throw new Error('UPDATE_READ_MISMATCH');
+    // DELETE và đọc lại là một phần CRUD, được tính vào metric tải.
+    removeDataset(datasetId, true);
+    deleted = true;
     success = true;
     add('completed_workflows', 1);
   } finally {
-    // Thời gian workflow đo TRƯỚC cleanup để không bị cộng thời gian dọn dẹp.
-    const workMs = Date.now() - t0;
-    const strict = phase !== 'load' || sweepEachIteration; // canary / chế độ nghiêm ngặt: xác minh ngay
+    inCleanup = true;
     let failed = false;
-
-    inCleanup = true; // request dọn dẹp không vào observed_* / RPS / error rate
     try {
-      try { if (datasetId) removeDataset(datasetId, strict); } catch (_) { failed = true; }
-      // Quét theo prefix khi: chế độ nghiêm ngặt, hoặc workflow lỗi (có thể còn tài nguyên mồ côi).
-      // Nếu không, teardown sẽ quét + xác minh toàn bộ theo RUN_ID.
-      if (strict || !success) {
-        try { sweep(prefix); } catch (_) { failed = true; }
+      if (datasetId && !deleted) {
+        try { removeDataset(datasetId, true); } catch (_) { failed = true; }
       }
+      // Kể cả POST timeout chưa có ID: tìm bằng prefix rồi xoá và xác minh.
+      try { sweep(prefix); } catch (_) { failed = true; }
     } finally {
       inCleanup = false;
     }
-
     if (scope()) {
-      add('workflow_ms', workMs);
+      add('workflow_ms', Date.now() - t0);
       workflowErrors.add(!success);
     }
     if (failed) {
@@ -474,87 +367,25 @@ function refCell(value, limit, mul = 1) {
 }
 
 export function handleSummary(data) {
-  const m = data.metrics;
-  const status = cnt(data, 'invalidated_answers') ? 'INVALIDATED'
-    : cnt(data, 'cleanup_failed') ? 'CLEANUP_FAILED'
-    : cnt(data, 'observed_requests') ? 'MEASURED_NO_VERDICT'
-    : 'NOT_RUN_OR_GATE_FAILED';
-
-  const clockStart = m.load_request_start_epoch_ms && m.load_request_start_epoch_ms.values.min;
-  const clockEnd = m.load_request_end_epoch_ms && m.load_request_end_epoch_ms.values.max;
-  const observedSeconds = clockEnd > clockStart ? (clockEnd - clockStart) / 1000 : null;
-  const workload = {
-    requestCount: cnt(data, 'observed_requests'), successful: cnt(data, 'successful_requests'),
-    failed: cnt(data, 'failed_requests'), observedSeconds,
-    rps: observedSeconds ? cnt(data, 'observed_requests') / observedSeconds : null,
-  };
-  const fingerprint = {
-    target: base, authMode, uniqueIdentities: authMode === 'shared-token' ? 1 : vus, frontendEntry: expectedEntry,
-    serverVersion: __ENV.LUMINA_SERVER_VERSION || c.serverVersion || null, started, ended: new Date().toISOString(),
-    accounts: users.map((u) => u.alias),
-  };
-  const caveats = [
-    'Chưa có SLA/rubric QA; không kết luận PASS/FAIL. Cột "tham chiếu" chỉ để định hướng, không phải SLA.',
-    'Metric custom chỉ tính pha load và KHÔNG gồm request cleanup/sweep/canary (trừ cleanup_failed, invalidated_answers ghi toàn phiên).',
-    'http_* mặc định của k6 vẫn gồm setup/canary/cleanup; lọc scenario=users và phase=load trong raw JSON.',
-    'TTFT không đo được: k6/http buffer toàn bộ SSE; không dùng TTFB thay TTFT.',
-    'Polling làm thời gian "xử lý xong" có sai số tối đa ~pollSeconds; timeout đếm riêng, không giả làm sample hoàn tất.',
-    'Graceful stop có thể kéo dài hơn lịch tải.',
-    'Nếu INVALIDATED, cấm dùng số đo làm kết quả hiệu năng.',
-  ];
-
-  const p95 = (n) => num(m[n], 'p(95)');
-  const errRate = num(m.observed_error_rate, 'rate');
-  const wfErr = num(m.workflow_error_rate, 'rate');
-  const refMatch = num(m.answer_reference_match, 'rate');
-
-  const lines = [];
-  lines.push('# Báo cáo tải Lumina');
-  lines.push('');
-  lines.push('- **Trạng thái:** ' + status + ' · **Chế độ:** ' + mode + ' · **VUs:** ' + vus + ' · Chưa chấm SLA');
-  lines.push('- **Target:** `' + base + '` · **Run ID:** `' + runId + '` · **Server:** ' + (fingerprint.serverVersion || 'n/a'));
-  lines.push('- **Bắt đầu:** ' + fingerprint.started + ' · **Kết thúc:** ' + fingerprint.ended);
-  if (status === 'INVALIDATED') lines.push('', '**SỐ LIỆU BỊ HUỶ — KHÔNG TRÍCH DẪN.**');
-  lines.push('', '## 1. Tổng quan', '');
-  lines.push('| Chỉ số | Giá trị |', '|---|---|');
-  lines.push('| Request quan sát (pha load) | ' + workload.requestCount + ' |');
-  lines.push('| Thành công / Thất bại | ' + workload.successful + ' / ' + workload.failed + ' |');
-  lines.push('| Thông lượng (req/s, cửa sổ quan sát) | ' + fmt(workload.rps) + ' |');
-  lines.push('| Tỷ lệ request lỗi | ' + fmt(errRate, 100) + '% |');
-  lines.push('| Workflow hoàn tất / lỗi | ' + cnt(data, 'completed_workflows') + ' / ' + cnt(data, 'workflow_errors') + ' (' + fmt(wfErr, 100, 1) + '% lỗi) |');
-  lines.push('| Đáp án khớp tham chiếu | ' + fmt(refMatch, 100, 1) + '% |');
-  lines.push('| Đáp án bị huỷ (INVALIDATED) | ' + cnt(data, 'invalidated_answers') + ' |');
-  lines.push('| Cleanup thất bại / tài nguyên đã quét | ' + cnt(data, 'cleanup_failed') + ' / ' + cnt(data, 'swept_resources') + ' |');
-
-  lines.push('', '## 2. Độ trễ', '');
-  lines.push('| Giai đoạn | Min | Med | P90 | P95 | P99 | Max | Avg | Đơn vị |', '|---|---:|---:|---:|---:|---:|---:|---:|:---:|');
-  lines.push(latencyRow('Upload', m.upload_response_ms, 1, 0, 'ms'));
-  lines.push(latencyRow('Xử lý sau ingest', m.processing_after_ingest_ms, 0.001, 1, 's'));
-  lines.push(latencyRow('Upload → xử lý xong', m.processing_complete_ms, 0.001, 1, 's'));
-  lines.push(latencyRow('AI chat (tổng, không phải TTFT)', m.ai_response_ms, 0.001, 2, 's'));
-  lines.push(latencyRow('Toàn bộ workflow (không gồm cleanup)', m.workflow_ms, 0.001, 1, 's'));
-
-  lines.push('', '## 3. So với ngưỡng tham chiếu (không phải SLA)', '');
-  lines.push('| Chỉ số | Giá trị | Tham chiếu | Nhận xét |', '|---|---:|---:|---|');
-  lines.push('| Upload P95 | ' + fmt(p95('upload_response_ms'), 1, 0) + ' ms | ' + ref.uploadP95Ms + ' ms | ' + refCell(p95('upload_response_ms'), ref.uploadP95Ms) + ' |');
-  lines.push('| Xử lý P95 | ' + fmt(p95('processing_after_ingest_ms'), 0.001, 1) + ' s | ' + ref.processingP95Ms / 1000 + ' s | ' + refCell(p95('processing_after_ingest_ms'), ref.processingP95Ms) + ' |');
-  lines.push('| AI chat P95 | ' + fmt(p95('ai_response_ms'), 0.001, 1) + ' s | ' + ref.aiP95Ms / 1000 + ' s | ' + refCell(p95('ai_response_ms'), ref.aiP95Ms) + ' |');
-  lines.push('| Tỷ lệ request lỗi | ' + fmt(errRate, 100) + '% | ' + ref.errorRate * 100 + '% | ' + refCell(errRate, ref.errorRate) + ' |');
-
-  lines.push('', '## 4. Mã trạng thái & lỗi', '');
-  lines.push('| Mã / loại | Số lượng | Gợi ý |', '|---|---:|---|');
-  lines.push('| HTTP 429 | ' + cnt(data, 'http_status_429') + ' | Chạm Rate limit / quota LLM |');
-  lines.push('| HTTP 500 | ' + cnt(data, 'http_status_500') + ' | Lỗi backend, xem log server |');
-  lines.push('| HTTP 502 / 503 | ' + (cnt(data, 'http_status_502') + cnt(data, 'http_status_503')) + ' | Gateway/worker quá tải |');
-  lines.push('| HTTP 0 / transport timeout | ' + cnt(data, 'http_status_0') + ' / ' + cnt(data, 'transport_timeouts') + ' | Mất kết nối hoặc quá hạn chờ |');
-  lines.push('| Processing timeout | ' + cnt(data, 'processing_timeouts') + ' | Hàng đợi bóc tách nghẽn |');
-
-  lines.push('', '## 5. Lưu ý', '');
-  for (const v of caveats) lines.push('- ' + v);
-  const md = lines.join('\n') + '\n';
-
-  const result = { workload, fingerprint, status, verdict: null, mode, ttft: { value: null, reason: 'k6/http buffered SSE; không dùng TTFB thay TTFT.' }, caveats, metrics: data.metrics };
+  const status = cnt(data, 'cleanup_failed') ? 'CLEANUP_FAILED'
+    : cnt(data, 'observed_requests') ? 'MEASURED_NO_VERDICT' : 'NOT_RUN_OR_GATE_FAILED';
+  const fingerprint = { target: base, authMode, uniqueIdentities: authMode === 'shared-token' ? 1 : vus,
+    frontendEntry: expectedEntry, serverVersion: __ENV.LUMINA_SERVER_VERSION || c.serverVersion || null,
+    started, ended: new Date().toISOString(), accounts: users.map(u => u.alias) };
+  const md = ['# Báo cáo tải CRUD bộ dữ liệu Lumina', '',
+    '- Target: ' + base + ' · Run ID: ' + runId + ' · Phiên bản: ' + (fingerprint.serverVersion || 'n/a'),
+    '- Thời điểm: ' + started + ' → ' + fingerprint.ended,
+    '- Tài khoản (alias): ' + fingerprint.accounts.join(', '),
+    '- Trạng thái: ' + status + ' · VUs: ' + vus + ' · Danh tính: ' + fingerprint.uniqueIdentities,
+    '- Request tải: ' + cnt(data, 'observed_requests') + ' · Lỗi: ' + cnt(data, 'failed_requests'),
+    '- Workflow hoàn tất/lỗi: ' + cnt(data, 'completed_workflows') + '/' + cnt(data, 'workflow_errors'),
+    '- Cleanup thất bại: ' + cnt(data, 'cleanup_failed'),
+    '- Workflow P95 (ms, gồm xác minh cleanup): ' + fmt(num(data.metrics.workflow_ms, 'p(95)')),
+    '', 'Phạm vi: tạo, đọc, đổi tên, đọc lại, xoá và xác minh đã mất bộ dữ liệu.',
+    'Metric custom chỉ tính pha tải; cleanup dự phòng, canary và setup được tách riêng.',
+    'Chưa có SLA được duyệt; không kết luận PASS/FAIL. Không upload, ingest hoặc gọi chat.', ''].join('\n');
   const dir = __ENV.REPORT_DIR || './reports';
   const id = runId || 'gate-failed';
-  return { [dir + '/' + id + '.json']: JSON.stringify(result, null, 2), [dir + '/' + id + '.md']: md, stdout: md };
+  return { [dir + '/' + id + '.json']: JSON.stringify({ status, verdict: null, mode, fingerprint, metrics: data.metrics }, null, 2),
+    [dir + '/' + id + '.md']: md, stdout: md };
 }
