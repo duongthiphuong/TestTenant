@@ -135,8 +135,8 @@ function validate() {
   if (authMode === 'shared-token' && users.some((u) => !u.authorization || u.authorization !== users[0].authorization)) {
     throw new Error('Cần một token chung hợp lệ từ launcher.');
   }
-  if (authMode !== 'shared-token' && new Set(users.map((u) => u.authorization || u.email)).size !== vus) {
-    throw new Error('Cần credential riêng cho từng VU.');
+  if (authMode !== 'shared-token' && users.some((u) => !u.authorization && !(u.email && u.loginPassword))) {
+    throw new Error('Thiếu credential cho từng VU.');
   }
   if (mode === 'full') validateChatContract();
 }
@@ -402,13 +402,23 @@ export function setup() {
     throw new Error('FRONTEND_BUILD_CHANGED: cần khảo sát lại contract.');
   }
 
+  const uniqueUsers = [];
+  const seenIdentities = new Set();
+  for (const u of authMode === 'shared-token' ? users.slice(0, 1) : users) {
+    const id = u.authorization || u.email;
+    if (!seenIdentities.has(id)) {
+      seenIdentities.add(id);
+      uniqueUsers.push(u);
+    }
+  }
+
   const fingerprint = {
-    target: base, authMode, uniqueIdentities: authMode === 'shared-token' ? 1 : vus, frontendEntry: expectedEntry,
-    serverVersion: __ENV.LUMINA_SERVER_VERSION || c.serverVersion || null, started, accounts: users.map((u) => u.alias),
+    target: base, authMode, uniqueIdentities: uniqueUsers.length, frontendEntry: expectedEntry,
+    serverVersion: __ENV.LUMINA_SERVER_VERSION || c.serverVersion || null, started, accounts: uniqueUsers.map((u) => u.alias),
   };
   event({ event: 'fingerprint', ...fingerprint });
 
-  for (const u of authMode === 'shared-token' ? users.slice(0, 1) : users) {
+  for (const u of uniqueUsers) {
     authorization = null;
     login(u);
     must(request('GET', '/api/v1/users/me', null, 'gate_me'));
@@ -440,7 +450,16 @@ export default function (data) {
 export function teardown() {
   phase = 'cleanup';
   authorization = null;
+  const uniqueUsers = [];
+  const seenIdentities = new Set();
   for (const u of authMode === 'shared-token' ? users.slice(0, 1) : users) {
+    const id = u.authorization || u.email;
+    if (!seenIdentities.has(id)) {
+      seenIdentities.add(id);
+      uniqueUsers.push(u);
+    }
+  }
+  for (const u of uniqueUsers) {
     try {
       authorization = null;
       login(u);

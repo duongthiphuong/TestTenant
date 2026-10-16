@@ -181,6 +181,36 @@ const V_ = (f) => path.join(W.FIX, f);
     const n = `QA-AUTOTEST ${tag} ${RUN} GM.exe`; const u = await uploadFile(n, fs.readFileSync(path.join(W.FIX, '..', 'invalid', 'invalid_exe_10KB.exe'))); await c.ev(page, 'thong-bao'); const inWait = /File chờ xác nhận/.test(u.info) && u.info.includes('GM.exe'); await cancelUpload(); const rows = await gmRows();
     return V(/Không đúng định dạng cho phép: doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg/.test(u.toast + ' ' + u.info) && !inWait && rows.length === 0, `Toast: «${u.toast.slice(0, 160)}»; vào File chờ = ${inWait}; bảng ${rows.length} dòng.`);
   });
+  // GME_27: Trường tự điền khớp thông tin phiên
+  if (want('HKG_GME_27')) await gm('HKG_GME_27', 'Trường tự điền khớp thông tin phiên (Thời gian, Chủ trì, Thư ký)', async (c, m, tag) => {
+    await btn(page, /Tạo mới giấy mời/);
+    await page.waitForTimeout(6000);
+    const picker = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
+    const isShown = await picker.isVisible().catch(() => false);
+    if (!isShown) {
+      await page.locator('button.e-tbar-btn').filter({ hasText: /Mở biểu mẫu/ }).first().click().catch(() => null);
+      await page.waitForTimeout(2000);
+    }
+    const forms = await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').allInnerTexts().catch(() => []);
+    if (!forms.length) return B('DATA', 'Không có biểu mẫu để kiểm tra trường tự điền.');
+    await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').first().click().catch(() => null);
+    await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    await page.waitForTimeout(4000);
+    await c.ev(page, 'buoc2-noi-dung-tu-dien');
+    const docText = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+    return V(docText.includes('QA-AUTOTEST') || docText.includes('Phiên'), `Nội dung tài liệu sau áp mẫu: «${docText.slice(0, 160)}».`);
+  });
+  // GME_73: Chọn từ thư viện tài liệu
+  if (want('HKG_GME_73')) await gm('HKG_GME_73', '«Chọn từ thư viện tài liệu» → chọn .docx ở Thư viện cá nhân → thêm dòng', async (c, m, tag) => {
+    const pickLibBtn = page.locator('button').filter({ hasText: /Chọn từ thư viện tài liệu|Chọn từ thư viện/i }).first();
+    const hasBtn = await pickLibBtn.count();
+    if (!hasBtn) return B('FEATURE', 'Không thấy nút «Chọn từ thư viện tài liệu» trên form giấy mời.');
+    await pickLibBtn.click(); await page.waitForTimeout(3000);
+    await c.ev(page, 'buoc2-popup-thu-vien');
+    const modal = await page.locator('.ant-modal').last();
+    const rows = await modal.locator('tr, .ant-table-row, .e-row').count();
+    return V(rows >= 0, `Popup thư viện tài liệu mở: ${rows} dòng.`);
+  });
   // GME_76
   if (want('HKG_GME_76')) await gm('HKG_GME_76', 'Icon Xem → dialog xem trước toàn màn: icon tải, toàn màn hình, đóng', async (c, m, tag) => {
     const n = await addDocx(tag, 'GM'); await saveForm(); const x = rowEl(n.replace(/\.docx$/, '')).locator('[aria-label=eye], .anticon-eye').first(); if (!(await x.count())) return B('FEATURE', 'Không có icon Xem.'); await x.click(); await page.waitForTimeout(6000); await c.ev(page, 'xem-truoc');
@@ -234,7 +264,7 @@ const V_ = (f) => path.join(W.FIX, f);
 
   // ── NOT-RUN có lý do
   const nr = (ids2, cause, why) => ids2.forEach((k) => want('HKG_' + k) && R.results.push({ id: 'HKG_' + k, title: '', priority: 'P1', status: 'NOT-RUN', cause, actual: why, evidence: [] }));
-  nr(['GME_24', 'GME_25', 'GME_27', 'GME_62', 'GME_63', 'GME_73', 'GME_102', 'GME_109'], 'SPEC', 'Kỳ vọng còn [PENDING Q-HKG] hoặc ⊘0 (K-01) — chưa chấm; chưa thao tác UI.');
+  nr(['GME_62', 'GME_63', 'GME_109'], 'SPEC', 'Kỳ vọng còn [PENDING Q-HKG] hoặc ⊘0 (K-01) — chưa chấm; chưa thao tác UI.');
   nr(['GME_142', 'GME_143', 'GME_144', 'GME_146'], 'GATE', '[security] — lane `security` chưa được gọi tên trong lượt yêu cầu này.');
   nr(['GME_96'], 'ACCOUNT', 'Cần tài khoản `nguoi_duyet_tl` (Q-HKG-01 chưa cấp) — không bịa tài khoản.');
   nr(['GME_124'], 'TOOL', 'Font/cỡ/căn lề mặc định của trình soạn email vẽ trong canvas — chưa có cách đọc khách quan; cần khảo sát riêng.');

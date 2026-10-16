@@ -79,7 +79,7 @@ async function main(args){
   const useExcelDefault=!args.includes('--shared-token')&&!env.LUMINA_USER_1_EMAIL&&!env.LUMINA_USER_1_AUTHORIZATION;
   const accountPath=args.includes('--accounts')?path.resolve(root,argument(args,'--accounts')):useExcelDefault?path.join(root,'mau-import-nguoi-dung (7).xlsx'):null;
   const accounts=accountPath?readAccounts(accountPath):null;
-  const vus=Number(argument(args,'--vus',env.VUS||(accounts?accounts.length:config.vus)));
+  const vus=Number(argument(args,'--vus',env.VUS||config.vus||(accounts?accounts.length:50)));
   if(!Number.isSafeInteger(vus)||vus<1)throw new Error('VUs phải là số nguyên dương.');
   const mode=argument(args,'--mode',env.MODE||config.mode||'full');
   if(!['full','upload-processing','crud'].includes(mode))throw new Error('MODE không hợp lệ.');
@@ -87,12 +87,21 @@ async function main(args){
   env.AUTH_MODE=shared?'shared-token':'per-vu';
   const key=fs.readFileSync(path.join(root,'login-public-key.pem'),'utf8');
   if(accounts){
-    if(accounts.length<(shared?1:vus))throw new Error('Không đủ tài khoản cho '+vus+' VUs.');
-    (shared?accounts.slice(0,1):accounts.slice(0,vus)).forEach((u,i)=>{
-      const prefix='LUMINA_USER_'+(i+1)+'_';
-      delete env[prefix+'AUTHORIZATION'];delete env[prefix+'LOGIN_PASSWORD'];
-      env[prefix+'EMAIL']=u.email;env[prefix+'PASSWORD']=u.password;
-    });
+    if(shared){
+      (accounts.slice(0,1)).forEach((u,i)=>{
+        const prefix='LUMINA_USER_1_';
+        delete env[prefix+'AUTHORIZATION'];delete env[prefix+'LOGIN_PASSWORD'];
+        env[prefix+'EMAIL']=u.email;env[prefix+'PASSWORD']=u.password;
+      });
+      sharedEnvironment(env,vus);
+    } else {
+      for(let i=0;i<vus;i++){
+        const u=accounts[i % accounts.length];
+        const prefix='LUMINA_USER_'+(i+1)+'_';
+        delete env[prefix+'AUTHORIZATION'];delete env[prefix+'LOGIN_PASSWORD'];
+        env[prefix+'EMAIL']=u.email;env[prefix+'PASSWORD']=u.password;
+      }
+    }
   }
   if(shared)sharedEnvironment(env,vus);
   const identities=[];
@@ -107,7 +116,7 @@ async function main(args){
     }
     delete env[prefix+'PASSWORD'];
   }
-  if(!shared&&new Set(identities).size!==vus)throw new Error('Cần danh tính riêng cho mỗi VU.');
+  if(!shared&&!accounts&&new Set(identities).size!==vus)throw new Error('Cần danh tính riêng cho mỗi VU.');
   env.VUS=String(vus);env.MODE=mode;
   env.RUN_ID=env.RUN_ID||'lumina-'+new Date().toISOString().replace(/[^0-9]/g,'')+'-'+crypto.randomBytes(3).toString('hex');
   const reportDir=path.resolve(root,env.REPORT_DIR||'reports');
@@ -135,6 +144,19 @@ async function main(args){
     }
     delete env.LUMINA_SHARED_AUTHORIZATION;
     console.log('Đã chuẩn bị một token dùng chung cho '+vus+' VUs; session và dữ liệu riêng từng VU.');
+  } else if(accounts && vus > accounts.length){
+    console.log('Đang chuẩn bị token cho ' + accounts.length + ' tài khoản phân bổ cho ' + vus + ' VUs...');
+    const tokenCache = new Map();
+    for (let i = 1; i <= vus; i++) {
+      const email = env['LUMINA_USER_' + i + '_EMAIL'];
+      if (!tokenCache.has(email)) {
+        const token = await acquireSharedAuthorization(target, email, env['LUMINA_USER_' + i + '_LOGIN_PASSWORD'], config.requestTimeoutSeconds);
+        tokenCache.set(email, token);
+      }
+      env['LUMINA_USER_' + i + '_AUTHORIZATION'] = tokenCache.get(email);
+      delete env['LUMINA_USER_' + i + '_LOGIN_PASSWORD'];
+    }
+    console.log('Đã nạp an toàn ' + tokenCache.size + ' token độc lập phân bổ cho ' + vus + ' VUs.');
   }
   fs.mkdirSync(reportDir,{recursive:true});
   const logPath=path.join(reportDir,env.RUN_ID+'-events.log'),rawPath=path.join(reportDir,env.RUN_ID+'-raw.json');
