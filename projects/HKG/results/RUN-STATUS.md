@@ -9,8 +9,8 @@ Khi hỏi “còn case nào chưa run”, đọc file này và RUN-STATUS.csv/JS
 
 | Phân loại | Số ID |
 |---|---:|
-| Đã có kết quả trong workbook/nguồn chốt | 2173 |
-| Chưa có kết quả thực thi | 218 |
+| Đã có kết quả trong workbook/nguồn chốt | 2193 |
+| Chưa có kết quả thực thi | 198 |
 | Chưa xác minh được kết quả cá nhân | 421 |
 | Kết quả bị hủy, cần đo lại | 42 |
 | Đã có ghi nhận lịch sử, chưa xác minh đủ artifact | 86 |
@@ -19,10 +19,10 @@ HAS_RESULT gồm cả FAIL/BLOCKED/OBSERVED/RECORDED, không đồng nghĩa hoà
 
 ## Kết quả đã ghi trong workbook/nguồn chốt
 
-- PASS: 1101
+- PASS: 1103
 - OBSERVED: 55
 - FAIL: 284
-- BLOCKED: 600
+- BLOCKED: 618
 - RECORDED: 133
 
 ## Hàng đợi dừng 16/10

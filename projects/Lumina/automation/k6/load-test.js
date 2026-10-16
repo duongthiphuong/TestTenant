@@ -83,6 +83,10 @@ const add = (name, value, tags = {}) => {
 const metricContext = {};
 for (const name of Object.keys(trends)) metricContext[name] = { add: (v) => add(name, v) };
 
+const rampUp = __ENV.RAMP_UP || c.rampUp || '30s';
+const hold = __ENV.HOLD_DURATION || __ENV.DURATION || c.hold || '5m';
+const rampDown = __ENV.RAMP_DOWN || c.rampDown || '30s';
+
 // ---------------------------------------------------------------------------
 // Options
 // ---------------------------------------------------------------------------
@@ -92,9 +96,9 @@ export const options = {
       executor: 'ramping-vus',
       startVUs: 0,
       stages: [
-        { duration: c.rampUp || '30s', target: vus },
-        { duration: c.hold || '5m', target: vus },
-        { duration: c.rampDown || '30s', target: 0 },
+        { duration: rampUp, target: vus },
+        { duration: hold, target: vus },
+        { duration: rampDown, target: 0 },
       ],
       gracefulRampDown: c.gracefulStop || '15m',
       gracefulStop: c.gracefulStop || '15m',

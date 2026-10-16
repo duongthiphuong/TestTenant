@@ -31,6 +31,13 @@ function encryptPassword(password,key){
     Buffer.from(Buffer.from(password,'utf8').toString('base64'),'utf8')).toString('base64');
 }
 function argument(args,name,fallback){const i=args.indexOf(name);if(i<0)return fallback;if(!args[i+1]||args[i+1].startsWith('--'))throw new Error('Thiếu giá trị '+name);return args[i+1];}
+function formatDuration(val,fallback){
+  if(!val)return fallback;
+  val=String(val).trim();
+  if(/^\d+$/.test(val))return val+'m';
+  if(/^\d+(s|m|h)$/i.test(val))return val.toLowerCase();
+  throw new Error('Định dạng thời gian không hợp lệ (ví dụ: 5m, 300s, 6): '+val);
+}
 function findK6(env){
   if(env.K6_BIN)return env.K6_BIN;
   const win='C:\\Program Files\\k6\\k6.exe';
@@ -66,16 +73,29 @@ async function main(args){
   const self=spawnSync(process.execPath,[path.join(root,'selftest.cjs')],{cwd:root,stdio:'inherit'});
   if(self.status!==0)throw new Error('Self-test chưa đạt; không chạy k6.');
   const env={...process.env};
+  const config=JSON.parse(fs.readFileSync(path.resolve(root,env.LUMINA_CONFIG||'config.json'),'utf8'));
   const k6=findK6(env);
+
+  const rawDuration = argument(args, '--duration', argument(args, '--hold', env.HOLD_DURATION || env.DURATION || config.hold || '5m'));
+  const holdDuration = formatDuration(rawDuration, '5m');
+  env.HOLD_DURATION = holdDuration;
+
+  const rawRampUp = argument(args, '--ramp-up', env.RAMP_UP || config.rampUp || '30s');
+  const rampUp = formatDuration(rawRampUp, '30s');
+  env.RAMP_UP = rampUp;
+
+  const rawRampDown = argument(args, '--ramp-down', env.RAMP_DOWN || config.rampDown || '30s');
+  const rampDown = formatDuration(rawRampDown, '30s');
+  env.RAMP_DOWN = rampDown;
+
   if(args.includes('--inspect')){
-    const inspectVus=Number(argument(args,'--vus',env.VUS||6));
+    const inspectVus=Number(argument(args,'--vus',env.VUS||config.vus||6));
     if(!Number.isSafeInteger(inspectVus)||inspectVus<1)throw new Error('VUs phải là số nguyên dương.');
     env.VUS=String(inspectVus);
-    const r=spawnSync(k6,['inspect','--env','VUS='+inspectVus,...(env.LUMINA_CONFIG?['--env','LUMINA_CONFIG='+env.LUMINA_CONFIG]:[]),'load-test.js'],{cwd:root,env,stdio:'inherit'});
+    const r=spawnSync(k6,['inspect','--env','VUS='+inspectVus,'--env','HOLD_DURATION='+holdDuration,'--env','RAMP_UP='+rampUp,'--env','RAMP_DOWN='+rampDown,...(env.LUMINA_CONFIG?['--env','LUMINA_CONFIG='+env.LUMINA_CONFIG]:[]),'load-test.js'],{cwd:root,env,stdio:'inherit'});
     if(r.error||r.status!==0)throw new Error('k6 inspect không thành công.');
     return;
   }
-  const config=JSON.parse(fs.readFileSync(path.resolve(root,env.LUMINA_CONFIG||'config.json'),'utf8'));
   const useExcelDefault=!args.includes('--shared-token')&&!env.LUMINA_USER_1_EMAIL&&!env.LUMINA_USER_1_AUTHORIZATION;
   const accountPath=args.includes('--accounts')?path.resolve(root,argument(args,'--accounts')):useExcelDefault?path.join(root,'mau-import-nguoi-dung (7).xlsx'):null;
   const accounts=accountPath?readAccounts(accountPath):null;
@@ -122,7 +142,7 @@ async function main(args){
   const reportDir=path.resolve(root,env.REPORT_DIR||'reports');
   if(!/^[A-Za-z0-9_-]{1,64}$/.test(env.RUN_ID))throw new Error('RUN_ID không hợp lệ.');
   if(!args.includes('--run')){
-    console.log('Đã chuẩn bị '+vus+' VUs và credential trong bộ nhớ; chưa gửi request. Thêm --run khi QA quyết định chạy.');
+    console.log('Đã chuẩn bị '+vus+' VUs (giữ tải: '+holdDuration+', ramp: '+rampUp+'/'+rampDown+') trong bộ nhớ; chưa gửi request. Thêm --run khi QA quyết định chạy.');
     return;
   }
   const now=Date.now();
@@ -162,7 +182,7 @@ async function main(args){
   const logPath=path.join(reportDir,env.RUN_ID+'-events.log'),rawPath=path.join(reportDir,env.RUN_ID+'-raw.json');
   if(fs.existsSync(logPath)||fs.existsSync(rawPath)||fs.existsSync(path.join(reportDir,env.RUN_ID+'.json')))throw new Error('RUN_ID đã tồn tại.');
   const out=fs.openSync(logPath,'wx');
-  console.log('Bắt đầu theo lệnh QA. Run ID: '+env.RUN_ID+'; target: '+target);
+  console.log('Bắt đầu theo lệnh QA. Run ID: '+env.RUN_ID+'; target: '+target+'; VUs: '+vus+'; Giữ tải: '+holdDuration);
   const child=spawn(k6,['run','--out','json='+rawPath,'load-test.js'],{cwd:root,env,stdio:['inherit','pipe','pipe']});
   child.stdout.on('data',b=>{process.stdout.write(b);fs.writeSync(out,b);});
   child.stderr.on('data',b=>{process.stderr.write(b);fs.writeSync(out,b);});
