@@ -1,0 +1,90 @@
+{
+  "fingerprint": {
+    "target": "https://lumina.qctechnology.vn",
+    "frontendEntry": "/entry/js/index-DCHjkzIq.js",
+    "serverVersion": null,
+    "started": "2026-10-15T06:52:54.985Z",
+    "ended": "2026-10-15T06:58:16.150Z",
+    "account": "user_1",
+    "authMode": "shared-token",
+    "uniqueIdentities": 1
+  },
+  "runId": "lumina-full-20261015-135248",
+  "status": "BLOCKED",
+  "loadStarted": false,
+  "loadMetrics": null,
+  "verdict": null,
+  "selftests": {
+    "k6": 24,
+    "measurementIntegrity": 29
+  },
+  "canary": {
+    "uploadMs": 889.2708,
+    "processingAfterIngestObservedMs": 10257,
+    "lastState": {
+      "time": "2026-10-15T06:53:07.884Z",
+      "runId": "lumina-full-20261015-135248",
+      "account": "user_1",
+      "phase": "canary",
+      "event": "processing",
+      "documentId": "0d63c0b2c86511f19ab7e746a9a475e7",
+      "run": "DONE",
+      "progress": 1
+    },
+    "ai": {
+      "time": "2026-10-15T06:58:15.407Z",
+      "runId": "lumina-full-20261015-135248",
+      "account": "user_1",
+      "phase": "canary",
+      "event": "http",
+      "operation": "ai_chat",
+      "status": 0,
+      "code": -1,
+      "reason": "EXPECTED_SSE",
+      "durationMs": 300000.1288,
+      "errorCode": 1050
+    },
+    "unauthorized": 4
+  },
+  "cleanup": {
+    "target": "https://lumina.qctechnology.vn",
+    "runId": "lumina-full-20261015-135248",
+    "time": "2026-10-15T06:59:54.201Z",
+    "account": "user_1",
+    "clean": true,
+    "datasets": [],
+    "chats": [],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/v1/datasets?page=1&page_size=100",
+        "status": 200,
+        "code": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/datasets?page=1&page_size=100",
+        "status": 200,
+        "code": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/chats?page=1&page_size=100",
+        "status": 200,
+        "code": 0
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/chats?page=2&page_size=100",
+        "status": 200,
+        "code": 0
+      }
+    ]
+  },
+  "triage": {
+    "label": "Unknown",
+    "retries": 0,
+    "productBugConfirmed": false,
+    "reason": "AI timeout 300 giây và 401 sau request dài; chưa có log backend hoặc chính sách TTL để xác định nguyên nhân."
+  }
+}

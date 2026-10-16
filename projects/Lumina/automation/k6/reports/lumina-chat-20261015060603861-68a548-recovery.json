@@ -1,0 +1,199 @@
+{
+  "target": "https://lumina.qctechnology.vn",
+  "runId": "lumina-chat-20261015060603861-68a548",
+  "time": "2026-10-15T06:15:47.163Z",
+  "account": "user_1",
+  "recoveredWithFreshToken": true,
+  "foundChats": 6,
+  "leftChats": [],
+  "leftDatasets": [],
+  "failures": [],
+  "events": [
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_datasets",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "verify_borrowed_fixture",
+      "status": 200,
+      "code": 0
+    }
+  ],
+  "borrowedFixture": {
+    "exists": true,
+    "documents": 60,
+    "ready": 60
+  },
+  "clean": true
+}

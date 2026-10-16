@@ -1,0 +1,20 @@
+[
+  {
+    "file": "tai-lieu-1.txt",
+    "mime": "text/plain",
+    "question": "Mã xác nhận của tài liệu số 1 là gì? Chỉ trả lại mã và trích nguồn.",
+    "expected": "HẠC-XANH-17"
+  },
+  {
+    "file": "tai-lieu-2.txt",
+    "mime": "text/plain",
+    "question": "Mã xác nhận của tài liệu số 2 là gì? Chỉ trả lại mã và trích nguồn.",
+    "expected": "SEN-TÍM-28"
+  },
+  {
+    "file": "tai-lieu-3.txt",
+    "mime": "text/plain",
+    "question": "Mã xác nhận của tài liệu số 3 là gì? Chỉ trả lại mã và trích nguồn.",
+    "expected": "TRÚC-VÀNG-39"
+  }
+]

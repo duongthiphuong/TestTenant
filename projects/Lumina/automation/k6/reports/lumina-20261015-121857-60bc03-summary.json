@@ -1,0 +1,96 @@
+{
+  "fingerprint": {
+    "target": "https://lumina.qctechnology.vn",
+    "frontendEntry": "/entry/js/index-DCHjkzIq.js",
+    "serverVersion": null,
+    "started": "2026-10-15T05:19:16.477Z",
+    "ended": "2026-10-15T05:24:55.177Z",
+    "account": "user_1",
+    "authMode": "shared-token",
+    "uniqueIdentities": 1
+  },
+  "runId": "lumina-20261015-121857-60bc03",
+  "status": "BLOCKED",
+  "reason": "CANARY_PROCESSING_DEADLINE",
+  "loadStarted": false,
+  "loadMetrics": null,
+  "verdict": null,
+  "requestedProfile": {
+    "vus": 6,
+    "rampUp": "30s",
+    "hold": "5m",
+    "rampDown": "30s"
+  },
+  "gates": {
+    "measurementIntegrity": {
+      "passed": 29,
+      "failed": 0
+    },
+    "k6Selftest": {
+      "passed": 24,
+      "failed": 0
+    },
+    "correctTarget": true,
+    "login": true,
+    "upload": true,
+    "ingestAccepted": true,
+    "documentReady": false,
+    "chatTested": false
+  },
+  "canary": {
+    "datasetId": "fad8209ec85711f19ab7e746a9a475e7",
+    "documentId": "fdaa1f16c85711f19ab7e746a9a475e7",
+    "processingTimeoutSeconds": 300,
+    "observedStatusSamples": 52,
+    "lastStatus": "RUNNING",
+    "lastProgress": 0,
+    "uploadResponseMs": 5136.985,
+    "uploadResponseHTTP": 200,
+    "ingestHTTP": 200,
+    "finalPoll": {
+      "time": "2026-10-15T05:24:29.091Z",
+      "runId": "lumina-20261015-121857-60bc03",
+      "account": "user_1",
+      "phase": "canary",
+      "event": "http",
+      "operation": "document_status",
+      "status": 0,
+      "code": null,
+      "reason": null,
+      "durationMs": 1737.7998,
+      "errorCode": 1050
+    },
+    "httpStatuses": {
+      "0": 1,
+      "200": 62
+    },
+    "k6HttpRequestCount": 64
+  },
+  "cleanup": {
+    "verified": true,
+    "verificationTime": "2026-10-15T05:28:02.047Z",
+    "leftDatasets": 0,
+    "leftChats": 0,
+    "evidence": "lumina-20261015-121857-60bc03-cleanup.json"
+  },
+  "triage": {
+    "label": "Unknown",
+    "basis": "Đúng document ID; các phản hồi status trước deadline vẫn RUNNING, progress 0. Chưa có log worker/queue hoặc SLA để tách lỗi pipeline, dữ liệu/cấu hình và giới hạn chờ vận hành.",
+    "productBugConfirmed": false,
+    "retries": 0,
+    "issueCreated": false
+  },
+  "limitations": [
+    "Đây là canary một workflow; tải 6 VUs chưa khởi chạy.",
+    "Không dùng p95/error rate/http_reqs của setup làm số liệu load test.",
+    "Timeout 300 giây là giới hạn vận hành, không phải SLA sản phẩm.",
+    "Raw summary started được tạo ở context handleSummary; thời điểm bắt đầu tại đây lấy từ event fingerprint thực tế.",
+    "Không ghi PASS/FAIL hiệu năng, không tự quy lỗi cho sản phẩm."
+  ],
+  "artifacts": {
+    "events": "lumina-20261015-121857-60bc03-events.log",
+    "raw": "lumina-20261015-121857-60bc03-raw.json",
+    "k6Summary": "lumina-20261015-121857-60bc03.json",
+    "config": "lumina-20261015-121857-60bc03-config.json"
+  }
+}

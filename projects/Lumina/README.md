@@ -241,3 +241,35 @@ Chặn chạy nhầm hệ: `LUMINA_TARGET_DU_KIEN=https://lumina.qctechnology.vn
 - **Bằng chứng không chứng minh đã đọc đúng chỗ.** Dự án này đã có một báo cáo sai hoàn toàn vì bộ
   đọc bắt trúng lời chào của trợ lý — xem `not-a-bug.md` N-01. Luôn chạy `E-01` trước khi tin số.
 - **Phạm vi test hiện rất hẹp** — 2/14 nhóm chức năng đã chạy. Đừng đọc "PASS" thành "sản phẩm ổn".
+
+
+## 12. Hiệu năng — cập nhật 2026-10-15
+
+Đã đo truy cập HTTP với 6 VUs, một token dùng chung, lịch 30 giây → giữ 5 phút → giảm 30 giây. Run `access-20261015-124708-c19510`: 1.968 request HTTP 200, 0 lỗi/timeout; P95 1.963,10 ms. Đây là phản hồi HTML SPA và API đọc, chưa chứng minh render trình duyệt hoặc nghiệp vụ AI dưới tải.
+
+[Báo cáo](automation/k6/reports/access-20261015-124708-c19510-REPORT.md) · [Hướng dẫn truy cập](automation/k6/ACCESS.md).
+
+Canary workflow AI trước đó bị chặn ở xử lý tài liệu: RUNNING/progress 0 trong giới hạn chờ 300 giây; chưa chạy trọn tải từ upload mới; phần AI trên fixture DONE ghi ở §12.1. Đã xoá và xác minh 0 dataset/trợ lý còn sót theo RUN_ID.
+
+⚠ CHƯA CÓ — Q-LUM-19 · Nguyên nhân canary ingest chưa hoàn tất; cần Dev/QA kiểm tra pipeline, chưa xác nhận bug.
+
+⚠ CHƯA CÓ — Q-LUM-20 · SLA P95/error rate và thời gian xử lý tài liệu theo cỡ file; hiện chỉ báo số đo, không chấm PASS/FAIL hiệu năng.
+
+
+### 12.1. Chạy phần AI còn lại — 2026-10-15
+
+Đã thực thi trên fixture tổng hợp đăng ký `QA-AUTOTEST-AB-A` có 60 tài liệu DONE: canary tạo trợ lý, gắn đúng dataset, tạo session, nhận SSE đầy đủ/khớp dữ kiện và xác minh session lưu. AI canary mất 41,75 giây; đã dọn canary.
+
+Run `lumina-chat-20261015060603861-68a548` đạt 6 VUs, tạo 6 trợ lý/session riêng, ghi nhận một stream hoàn tất trong pha tải sau 261,46 giây. API xác minh/cleanup sau đó trả HTTP 401 nên lịch tải bị ngắt; chưa có kết quả tải AI đầy đủ. Đã dùng token mới dừng/xoá cả 6 trợ lý/session, xác minh 0 tài nguyên của RUN_ID còn sót; fixture A/B vẫn 60 tài liệu DONE.
+
+Đối chứng một workflow PDF mới `lumina-pdf-20261015061750964-2357b9`: upload 200, ingest 200, tiến độ lên 80% nhưng vẫn RUNNING/chunkCount 0 khi hết 300 giây. Dataset mới đã được xoá và đọc lại xác minh sạch. Q-LUM-19 vẫn mở; không suy từ fixture cũ DONE sang khả năng xử lý upload mới.
+
+[Báo cáo tổng hợp phần còn lại](automation/k6/reports/remaining-20261015-REPORT.md).
+
+⚠ CHƯA CÓ — Q-LUM-21 · Nguyên nhân token bị 401 sau request AI dài và chính sách TTL/refresh/thu hồi token. Chưa xác nhận hết hạn hay bug auth.
+
+### 12.2. Full workflow ngày 15/10/2026, 13:52–13:58 (UTC+7)
+
+Run `lumina-full-20261015-135248`: self-test 24/24 và 29/29; upload TXT 889,27 ms, đúng document ID mới đạt DONE/progress 1 khoảng 10,26 giây sau response ingest. Đã tạo trợ lý/session và xác minh binding, nhưng AI timeout 300 giây; bốn request cleanup tiếp theo trả 401. Canary chưa hoàn tất nên tải 6 VUs chưa bắt đầu; trạng thái cuối BLOCKED, không có số liệu P95/RPS pha tải. Đã dùng token mới dừng AI, dọn tài nguyên, xác minh độc lập còn 0 dataset/0 trợ lý đúng RUN_ID; fixture A/B vẫn 60 tài liệu DONE.
+
+[Báo cáo đầy đủ](automation/k6/reports/lumina-full-20261015-135248-REPORT.md). Q-LUM-19 chưa đóng chỉ từ một mẫu DONE; Q-LUM-20 và Q-LUM-21 vẫn mở. Nguyên nhân timeout AI và 401 chưa xác định, chưa xác nhận bug.

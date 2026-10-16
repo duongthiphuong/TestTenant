@@ -1,0 +1,317 @@
+{
+  "target": "https://lumina.qctechnology.vn",
+  "runId": "lumina-chat-20261015060603861-68a548",
+  "mode": "CHAT_EXISTING_READY_SYNTHETIC",
+  "account": "user_1",
+  "authMode": "shared-token",
+  "uniqueIdentities": 1,
+  "datasetId": "e550116296ea11f1a6063fee691a0d03",
+  "fixtureName": "QA-AUTOTEST-AB-A",
+  "status": "CLEANUP_FAILED",
+  "verdict": null,
+  "completed": 0,
+  "workflowErrors": 0,
+  "requests": 34,
+  "requestErrors": 3,
+  "ttft": null,
+  "metrics": {
+    "chat_workflow_errors": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 264126.9149,
+        "min": 264126.9149,
+        "med": 264126.9149,
+        "max": 264126.9149,
+        "p(90)": 264126.9149,
+        "p(95)": 264126.9149,
+        "p(99)": 264126.9149
+      }
+    },
+    "chat_completed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "p(95)": 105.60999999999997,
+        "p(99)": 183.09022700000008,
+        "avg": 18.38648653846154,
+        "min": 0,
+        "med": 0,
+        "max": 203.2211,
+        "p(90)": 96.13394
+      },
+      "type": "trend"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 74717,
+        "rate": 230.3905046251761
+      }
+    },
+    "chat_start_epoch_ms": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "avg": 1792044455633.6177,
+        "min": 1792044418856,
+        "med": 1792044434050.5,
+        "max": 1792044687762,
+        "p(90)": 1792044455759.5,
+        "p(95)": 1792044687388.75,
+        "p(99)": 1792044687687.09
+      }
+    },
+    "chat_end_epoch_ms": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "p(95)": 1792044687614.45,
+        "p(99)": 1792044687838.38,
+        "avg": 1792044464291.1177,
+        "min": 1792044419413,
+        "med": 1792044434852.5,
+        "max": 1792044687876,
+        "p(90)": 1792044618575.4
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 6,
+        "min": 6,
+        "max": 6
+      }
+    },
+    "existing_ai_response_ms": {
+      "values": {
+        "avg": 261471,
+        "min": 261471,
+        "med": 261471,
+        "max": 261471,
+        "p(90)": 261471,
+        "p(95)": 261471,
+        "p(99)": 261471
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 52,
+        "rate": 0.1603424420213493
+      }
+    },
+    "chat_cleanup_failed": {
+      "values": {
+        "count": 2,
+        "rate": 0.006167017000821128
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_duration": {
+      "contains": "time",
+      "values": {
+        "min": 77.746,
+        "med": 419.20975,
+        "max": 261463.3625,
+        "p(90)": 3869.104369999999,
+        "p(95)": 4549.88218,
+        "p(99)": 149407.96433000045,
+        "avg": 6607.691305769229
+      },
+      "type": "trend"
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.09615384615384616,
+        "passes": 5,
+        "fails": 47
+      }
+    },
+    "chat_requests": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 34,
+        "rate": 0.10483928901395917
+      }
+    },
+    "data_received": {
+      "values": {
+        "rate": 1643.2448489877952,
+        "count": 532914
+      },
+      "type": "counter",
+      "contains": "data"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 6,
+        "min": 0,
+        "max": 6
+      }
+    },
+    "chat_errors": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3,
+        "rate": 0.009250525501231692
+      }
+    },
+    "chat_request_error_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.08823529411764706,
+        "passes": 3,
+        "fails": 31
+      }
+    },
+    "existing_ai_attempt_ms": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 261471,
+        "max": 261471,
+        "p(90)": 261471,
+        "p(95)": 261471,
+        "p(99)": 261471,
+        "avg": 261471,
+        "min": 261471
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 160393.78767999983,
+        "avg": 7292.362270212766,
+        "min": 77.746,
+        "med": 460.7777,
+        "max": 261463.3625,
+        "p(90)": 3931.2545800000003,
+        "p(95)": 4559.67178
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 5.484303846153846,
+        "min": 0,
+        "med": 0,
+        "max": 62.4911,
+        "p(90)": 31.0646,
+        "p(95)": 33.46964499999999,
+        "p(99)": 48.60002600000006
+      }
+    },
+    "chat_invalidated": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 101.2577,
+        "p(90)": 59.42737999999999,
+        "p(95)": 66.82607999999999,
+        "p(99)": 96.91127600000002,
+        "avg": 10.662840384615382
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 260638.3891,
+        "p(90)": 8.564489999999997,
+        "p(95)": 71.48376499999996,
+        "p(99)": 148734.51499000043,
+        "avg": 5809.355628846154,
+        "min": 0,
+        "med": 0.9945999999999999
+      }
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "count": 1,
+        "rate": 0.003083508500410564
+      },
+      "type": "counter"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.15653461538461538,
+        "min": 0,
+        "med": 0,
+        "max": 0.9111,
+        "p(90)": 0.55979,
+        "p(95)": 0.6165749999999997,
+        "p(99)": 0.8193000000000004
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 3930.011465,
+        "p(99)": 4545.071218,
+        "avg": 798.1791423076922,
+        "min": 74.7624,
+        "med": 419.13035,
+        "max": 4562.7112,
+        "p(90)": 1262.7726699999998
+      }
+    },
+    "chat_timeouts": {
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter"
+    }
+  },
+  "caveats": [
+    "Dùng fixture tổng hợp đã DONE, không chứng minh upload mới/ingest mới hoạt động.",
+    "Một token, session/trợ lý riêng từng lượt; không đổi hoặc xoá dataset fixture.",
+    "Chưa có SLA/rubric, không chấm PASS/FAIL; không đo TTFT bằng buffered SSE."
+  ]
+}

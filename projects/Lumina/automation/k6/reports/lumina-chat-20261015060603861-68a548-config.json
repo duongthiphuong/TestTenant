@@ -1,0 +1,55 @@
+{
+  "baseUrl": "https://lumina.qctechnology.vn",
+  "frontendEntry": "/entry/js/index-DCHjkzIq.js",
+  "environment": "test",
+  "loadAllowed": true,
+  "approvedWindowStart": "2026-10-15T06:05:03.862Z",
+  "approvedWindowEnd": "2026-10-15T06:41:03.862Z",
+  "datasetId": "e550116296ea11f1a6063fee691a0d03",
+  "fixtureName": "QA-AUTOTEST-AB-A",
+  "questions": [
+    {
+      "id": "PRT-01-Q1",
+      "fileName": "PRT-01.pdf",
+      "question": "Trong tài liệu PRT-01.pdf, số hiệu văn bản là gì?",
+      "expected": "203/QĐ-NT",
+      "documentId": "cde2bcb696ed11f1a6063fee691a0d03"
+    },
+    {
+      "id": "PRT-02-Q1",
+      "fileName": "PRT-02.pdf",
+      "question": "Trong tài liệu PRT-02.pdf, số hiệu văn bản là gì?",
+      "expected": "57/BB-HĐ",
+      "documentId": "ce14657c96ed11f1a6063fee691a0d03"
+    },
+    {
+      "id": "PRT-04-Q1",
+      "fileName": "PRT-04.pdf",
+      "question": "Trong tài liệu PRT-04.pdf, số hiệu văn bản là gì?",
+      "expected": "Quyển số: 3 — Số: 0110",
+      "documentId": "29863462970211f1a6063fee691a0d03"
+    },
+    {
+      "id": "PRT-05-Q1",
+      "fileName": "PRT-05.pdf",
+      "question": "Trong tài liệu PRT-05.pdf, số hiệu văn bản là gì?",
+      "expected": "3949/SGDĐT-VP",
+      "documentId": "29bfad28970211f1a6063fee691a0d03"
+    },
+    {
+      "id": "PRT-06-Q1",
+      "fileName": "PRT-06.pdf",
+      "question": "Trong tài liệu PRT-06.pdf, số hiệu văn bản là gì?",
+      "expected": "31/BC-NT",
+      "documentId": "29f5ae14970211f1a6063fee691a0d03"
+    },
+    {
+      "id": "PRT-10-Q1",
+      "fileName": "PRT-10.pdf",
+      "question": "Trong tài liệu PRT-10.pdf, số hiệu văn bản là gì?",
+      "expected": "17/TB-NT",
+      "documentId": "2abe7dda970211f1a6063fee691a0d03"
+    }
+  ],
+  "aiTimeoutSeconds": 300
+}

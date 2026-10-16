@@ -1,0 +1,21 @@
+{
+    "baseUrl":  "https://lumina.qctechnology.vn",
+    "frontendEntry":  "/entry/js/index-DCHjkzIq.js",
+    "mode":  "full",
+    "vus":  6,
+    "rampUp":  "30s",
+    "hold":  "5m",
+    "rampDown":  "30s",
+    "requestTimeoutSeconds":  60,
+    "aiTimeoutSeconds":  300,
+    "processingTimeoutSeconds":  300,
+    "pollSeconds":  3,
+    "gracefulStop":  "15m",
+    "thinkSeconds":  2,
+    "serverVersion":  null,
+    "environment":  "test",
+    "loadAllowed":  true,
+    "mutationsAllowed":  true,
+    "approvedWindowStart":  "2026-10-15T06:52:48.7234205Z",
+    "approvedWindowEnd":  "2026-10-15T07:52:48.7284074Z"
+}

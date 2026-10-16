@@ -1,0 +1,44 @@
+[
+  {
+    "file": "PRT-01.pdf",
+    "source": "../ocr-testdata/out/03-in/PRT-01.pdf",
+    "mime": "application/pdf",
+    "question": "Trong tài liệu PRT-01.pdf, số hiệu văn bản là gì?",
+    "expected": "203/QĐ-NT"
+  },
+  {
+    "file": "PRT-02.pdf",
+    "source": "../ocr-testdata/out/03-in/PRT-02.pdf",
+    "mime": "application/pdf",
+    "question": "Trong tài liệu PRT-02.pdf, số hiệu văn bản là gì?",
+    "expected": "57/BB-HĐ"
+  },
+  {
+    "file": "PRT-04.pdf",
+    "source": "../ocr-testdata/out/03-in/PRT-04.pdf",
+    "mime": "application/pdf",
+    "question": "Trong tài liệu PRT-04.pdf, số hiệu văn bản là gì?",
+    "expected": "Quyển số: 3 — Số: 0110"
+  },
+  {
+    "file": "PRT-05.pdf",
+    "source": "../ocr-testdata/out/03-in/PRT-05.pdf",
+    "mime": "application/pdf",
+    "question": "Trong tài liệu PRT-05.pdf, số hiệu văn bản là gì?",
+    "expected": "3949/SGDĐT-VP"
+  },
+  {
+    "file": "PRT-06.pdf",
+    "source": "../ocr-testdata/out/03-in/PRT-06.pdf",
+    "mime": "application/pdf",
+    "question": "Trong tài liệu PRT-06.pdf, số hiệu văn bản là gì?",
+    "expected": "31/BC-NT"
+  },
+  {
+    "file": "PRT-10.pdf",
+    "source": "../ocr-testdata/out/03-in/PRT-10.pdf",
+    "mime": "application/pdf",
+    "question": "Trong tài liệu PRT-10.pdf, số hiệu văn bản là gì?",
+    "expected": "17/TB-NT"
+  }
+]

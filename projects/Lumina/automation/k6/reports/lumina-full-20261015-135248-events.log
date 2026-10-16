@@ -1,0 +1,1070 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-test.js
+        output: json (C:\Users\PCTEST\Downloads\TestTenant\projects\Lumina\automation\k6\reports\lumina-full-20261015-135248-raw.json)
+
+     scenarios: (100.00%) 1 scenario, 6 max VUs, 21m0s max duration (incl. graceful stop):
+              * users: Up to 6 looping VUs for 6m0s over 3 stages (gracefulRampDown: 15m0s, gracefulStop: 15m0s)
+
+time="2026-10-15T13:52:54+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:54.985Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":null,\"phase\":\"gate\",\"event\":\"fingerprint\",\"target\":\"https://lumina.qctechnology.vn\",\"authMode\":\"shared-token\",\"uniqueIdentities\":1,\"frontendEntry\":\"/entry/js/index-DCHjkzIq.js\",\"serverVersion\":null,\"started\":\"2026-10-15T06:52:54.046Z\",\"accounts\":[\"user_1\",\"user_2\",\"user_3\",\"user_4\",\"user_5\",\"user_6\"]}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:52:55+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:55.650Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"gate\",\"event\":\"http\",\"operation\":\"gate_me\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":664.6286,\"errorCode\":null}" source=console
+time="2026-10-15T13:52:55+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:55.651Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"resource_intent\",\"kind\":\"dataset\",\"name\":\"QA-AUTOTEST-K6-lumina-full-20261015-135248-canary-0\"}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:52:56+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:56.156Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"create_dataset\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":505.3963,\"errorCode\":null}" source=console
+time="2026-10-15T13:52:56+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:56.156Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"created\",\"kind\":\"dataset\",\"id\":\"0cf490fcc86511f19ab7e746a9a475e7\",\"name\":\"QA-AUTOTEST-K6-lumina-full-20261015-135248-canary-0\"}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:52:57+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:57.049Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"upload\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":889.2708,\"errorCode\":null}" source=console
+time="2026-10-15T13:52:57+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:57.627Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"ingest\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":578.1525,\"errorCode\":null}" source=console
+time="2026-10-15T13:52:57+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:57.837Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"document_status\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":210.7019,\"errorCode\":null}" source=console
+time="2026-10-15T13:52:57+07:00" level=info msg="{\"time\":\"2026-10-15T06:52:57.837Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"processing\",\"documentId\":\"0d63c0b2c86511f19ab7e746a9a475e7\",\"run\":\"RUNNING\",\"progress\":0.00695417}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:01+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:01.260Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"document_status\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":419.8379,\"errorCode\":null}" source=console
+time="2026-10-15T13:53:01+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:01.260Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"processing\",\"documentId\":\"0d63c0b2c86511f19ab7e746a9a475e7\",\"run\":\"RUNNING\",\"progress\":0.00695417}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:04+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:04.531Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"document_status\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":270.573,\"errorCode\":null}" source=console
+time="2026-10-15T13:53:04+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:04.531Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"processing\",\"documentId\":\"0d63c0b2c86511f19ab7e746a9a475e7\",\"run\":\"RUNNING\",\"progress\":0}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:07+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:07.884Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"document_status\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":351.8405,\"errorCode\":null}" source=console
+time="2026-10-15T13:53:07+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:07.884Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"processing\",\"documentId\":\"0d63c0b2c86511f19ab7e746a9a475e7\",\"run\":\"DONE\",\"progress\":1}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:08+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:08.183Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"chat_defaults\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":298.1701,\"errorCode\":null}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:10+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:10.151Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"create_chat\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":1967.0062,\"errorCode\":null}" source=console
+time="2026-10-15T13:53:10+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:10.151Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"created\",\"kind\":\"chat\",\"id\":\"155ea1f6c86511f19ab7e746a9a475e7\",\"name\":\"QA-AUTOTEST-K6-lumina-full-20261015-135248-canary-0\"}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:14+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:14.070Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"verify_chat_binding\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":3917.6009,\"errorCode\":null}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:53:15+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:15.406Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"create_session\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":1336.6378,\"errorCode\":null}" source=console
+time="2026-10-15T13:53:15+07:00" level=info msg="{\"time\":\"2026-10-15T06:53:15.406Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"created\",\"kind\":\"session\",\"id\":\"18711108c86511f19ab7e746a9a475e7\",\"chatId\":\"155ea1f6c86511f19ab7e746a9a475e7\",\"name\":\"QA-AUTOTEST-K6-lumina-full-20261015-135248-canary-0\"}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:58:15+07:00" level=warning msg="Request Failed" error="request timeout"
+time="2026-10-15T13:58:15+07:00" level=info msg="{\"time\":\"2026-10-15T06:58:15.407Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"ai_chat\",\"status\":0,\"code\":-1,\"reason\":\"EXPECTED_SSE\",\"durationMs\":300000.1288,\"errorCode\":1050}" source=console
+time="2026-10-15T13:58:15+07:00" level=info msg="{\"time\":\"2026-10-15T06:58:15.762Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"list_sessions\",\"status\":401,\"code\":401,\"reason\":null,\"durationMs\":354.9673,\"errorCode\":1401}" source=console
+time="2026-10-15T13:58:15+07:00" level=info msg="{\"time\":\"2026-10-15T06:58:15.898Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"delete_chat\",\"status\":401,\"code\":401,\"reason\":null,\"durationMs\":136.2048,\"errorCode\":1401}" source=console
+time="2026-10-15T13:58:16+07:00" level=info msg="{\"time\":\"2026-10-15T06:58:16.019Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"cleanup\",\"event\":\"http\",\"operation\":\"delete_dataset\",\"status\":401,\"code\":401,\"reason\":null,\"durationMs\":120.6509,\"errorCode\":1401}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:58:16+07:00" level=info msg="{\"time\":\"2026-10-15T06:58:16.150Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"cleanup\",\"event\":\"http\",\"operation\":\"list_chats\",\"status\":401,\"code\":401,\"reason\":null,\"durationMs\":131.6913,\"errorCode\":1401}" source=console
+time="2026-10-15T13:58:16+07:00" level=info msg="{\"time\":\"2026-10-15T06:58:16.150Z\",\"runId\":\"lumina-full-20261015-135248\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"CLEANUP_FAILED\"}" source=console
+# Báo cáo tải Lumina
+
+- **Trạng thái:** CLEANUP_FAILED · **Chế độ:** full · **VUs:** 6 · Chưa chấm SLA
+- **Target:** `https://lumina.qctechnology.vn` · **Run ID:** `lumina-full-20261015-135248` · **Server:** n/a
+- **Bắt đầu:** 2026-10-15T06:58:16.156Z · **Kết thúc:** 2026-10-15T06:58:16.157Z
+
+## 1. Tổng quan
+
+| Chỉ số | Giá trị |
+|---|---|
+| Request quan sát (pha load) | 0 |
+| Thành công / Thất bại | 0 / 0 |
+| Thông lượng (req/s, cửa sổ quan sát) | — |
+| Tỷ lệ request lỗi | —% |
+| Workflow hoàn tất / lỗi | 0 / 0 (—% lỗi) |
+| Đáp án khớp tham chiếu | —% |
+| Đáp án bị huỷ (INVALIDATED) | 0 |
+| Cleanup thất bại / tài nguyên đã quét | 1 / 0 |
+
+## 2. Độ trễ
+
+| Giai đoạn | Min | Med | P90 | P95 | P99 | Max | Avg | Đơn vị |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Upload | — | — | — | **—** | — | — | — | ms |
+| Xử lý sau ingest | — | — | — | **—** | — | — | — | s |
+| Upload → xử lý xong | — | — | — | **—** | — | — | — | s |
+| AI chat (tổng, không phải TTFT) | — | — | — | **—** | — | — | — | s |
+| Toàn bộ workflow (không gồm cleanup) | — | — | — | **—** | — | — | — | s |
+
+## 3. So với ngưỡng tham chiếu (không phải SLA)
+
+| Chỉ số | Giá trị | Tham chiếu | Nhận xét |
+|---|---:|---:|---|
+| Upload P95 | — ms | 5000 ms | n/a |
+| Xử lý P95 | — s | 120 s | n/a |
+| AI chat P95 | — s | 20 s | n/a |
+| Tỷ lệ request lỗi | —% | 5% | n/a |
+
+## 4. Mã trạng thái & lỗi
+
+| Mã / loại | Số lượng | Gợi ý |
+|---|---:|---|
+| HTTP 429 | 0 | Chạm Rate limit / quota LLM |
+| HTTP 500 | 0 | Lỗi backend, xem log server |
+| HTTP 502 / 503 | 0 | Gateway/worker quá tải |
+| HTTP 0 / transport timeout | 0 / 0 | Mất kết nối hoặc quá hạn chờ |
+| Processing timeout | 0 | Hàng đợi bóc tách nghẽn |
+
+## 5. Lưu ý
+
+- Chưa có SLA/rubric QA; không kết luận PASS/FAIL. Cột "tham chiếu" chỉ để định hướng, không phải SLA.
+- Metric custom chỉ tính pha load và KHÔNG gồm request cleanup/sweep/canary (trừ cleanup_failed, invalidated_answers ghi toàn phiên).
+- http_* mặc định của k6 vẫn gồm setup/canary/cleanup; lọc scenario=users và phase=load trong raw JSON.
+- TTFT không đo được: k6/http buffer toàn bộ SSE; không dùng TTFB thay TTFT.
+- Polling làm thời gian "xử lý xong" có sai số tối đa ~pollSeconds; timeout đếm riêng, không giả làm sample hoàn tất.
+- Graceful stop có thể kéo dài hơn lịch tải.
+- Nếu INVALIDATED, cấm dùng số đo làm kết quả hiệu năng.
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-15T13:58:16+07:00" level=error msg="test aborted: CLEANUP_FAILED: cần QA dọn theo RUN_ID."

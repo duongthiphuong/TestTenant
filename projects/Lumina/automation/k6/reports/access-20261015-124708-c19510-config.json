@@ -1,0 +1,47 @@
+{
+    "baseUrl":  "https://lumina.qctechnology.vn",
+    "frontendEntry":  "/entry/js/index-DCHjkzIq.js",
+    "environment":  "test",
+    "loadAllowed":  true,
+    "approvedWindowStart":  "2026-10-15T12:46:08.6928769+07:00",
+    "approvedWindowEnd":  "2026-10-15T13:07:08.7038482+07:00",
+    "vus":  6,
+    "rampUp":  "30s",
+    "hold":  "5m",
+    "rampDown":  "30s",
+    "gracefulStop":  "60s",
+    "requestTimeoutSeconds":  60,
+    "thinkSeconds":  2,
+    "routes":  [
+                   {
+                       "name":  "home",
+                       "path":  "/",
+                       "kind":  "html"
+                   },
+                   {
+                       "name":  "guide",
+                       "path":  "/huong-dan-su-dung",
+                       "kind":  "html"
+                   },
+                   {
+                       "name":  "chat_page",
+                       "path":  "/tro-chuyen",
+                       "kind":  "html"
+                   },
+                   {
+                       "name":  "current_user",
+                       "path":  "/api/v1/users/me",
+                       "kind":  "me"
+                   },
+                   {
+                       "name":  "datasets",
+                       "path":  "/api/v1/datasets?page=1\u0026page_size=10",
+                       "kind":  "datasets"
+                   },
+                   {
+                       "name":  "chats",
+                       "path":  "/api/v1/chats?page=1\u0026page_size=10",
+                       "kind":  "chats"
+                   }
+               ]
+}

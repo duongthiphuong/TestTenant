@@ -1,0 +1,140 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {spawnSync,spawn}=require('node:child_process');
+const root=__dirname;
+function parseAccounts(text){
+  const rows=[];let pending=null;
+  for(const line of text.split(/\r?\n/)){
+    let m=line.match(/^\s*email\s*[:=]\s*<?([^>\r\n]+)>?\s*$/i);
+    if(m){if(pending&&!pending.password)throw new Error('Thiếu password trong một mục account.md.');pending={email:m[1].trim()};rows.push(pending);continue;}
+    m=line.match(/^\s*passw+ord\s*[:=]\s*<?([^>\r\n]+)>?\s*$/i);
+    if(m){if(!pending||pending.password)throw new Error('Không ghép được email/password theo từng mục account.md.');pending.password=m[1].trim();}
+  }
+  if(rows.some(r=>!r.password))throw new Error('Thiếu password trong account.md.');
+  return rows;
+}
+function encryptPassword(password,key){
+  return crypto.publicEncrypt({key,padding:crypto.constants.RSA_PKCS1_PADDING},
+    Buffer.from(Buffer.from(password,'utf8').toString('base64'),'utf8')).toString('base64');
+}
+function argument(args,name,fallback){const i=args.indexOf(name);if(i<0)return fallback;if(!args[i+1]||args[i+1].startsWith('--'))throw new Error('Thiếu giá trị '+name);return args[i+1];}
+function findK6(env){
+  if(env.K6_BIN)return env.K6_BIN;
+  const win='C:\\Program Files\\k6\\k6.exe';
+  return fs.existsSync(win)?win:'k6';
+}
+async function acquireSharedAuthorization(target,email,loginPassword,timeoutSeconds,fetchFn=fetch){
+  try{
+    const r=await fetchFn(target+'/api/v1/auth/login',{
+      method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,password:loginPassword}),signal:AbortSignal.timeout(timeoutSeconds*1000)
+    });
+    if(r.status<200||r.status>=300)throw new Error('LOGIN_HTTP_ERROR');
+    const b=await r.json();
+    if(!b||b.code!==0)throw new Error('LOGIN_APPLICATION_ERROR');
+    const token=r.headers.get('authorization')||(b.data&&b.data.authorization);
+    if(typeof token!=='string'||!token.trim())throw new Error('MISSING_AUTHORIZATION');
+    return token;
+  }catch(_){throw new Error('Không lấy được token đăng nhập; chưa bắt đầu tải. Kiểm tra tài khoản/môi trường.');}
+}
+function sharedEnvironment(env,vus){
+  const token=env.LUMINA_SHARED_AUTHORIZATION||env.LUMINA_USER_1_AUTHORIZATION;
+  for(let i=1;i<=vus;i++){
+    if(token)env['LUMINA_USER_'+i+'_AUTHORIZATION']=token;
+    else{
+      for(const field of ['EMAIL','PASSWORD','LOGIN_PASSWORD']){
+        if(env['LUMINA_USER_1_'+field])env['LUMINA_USER_'+i+'_'+field]=env['LUMINA_USER_1_'+field];
+      }
+      delete env['LUMINA_USER_'+i+'_AUTHORIZATION'];
+    }
+  }
+}
+async function main(args){
+  const self=spawnSync(process.execPath,[path.join(root,'selftest.cjs')],{cwd:root,stdio:'inherit'});
+  if(self.status!==0)throw new Error('Self-test chưa đạt; không chạy k6.');
+  const env={...process.env};
+  const k6=findK6(env);
+  if(args.includes('--inspect')){
+    const inspectVus=Number(argument(args,'--vus',env.VUS||6));
+    if(![5,6].includes(inspectVus))throw new Error('VUs chỉ nhận 5 hoặc 6.');
+    env.VUS=String(inspectVus);
+    const r=spawnSync(k6,['inspect','--env','VUS='+inspectVus,...(env.LUMINA_CONFIG?['--env','LUMINA_CONFIG='+env.LUMINA_CONFIG]:[]),'load-test.js'],{cwd:root,env,stdio:'inherit'});
+    if(r.error||r.status!==0)throw new Error('k6 inspect không thành công.');
+    return;
+  }
+  const config=JSON.parse(fs.readFileSync(path.resolve(root,env.LUMINA_CONFIG||'config.json'),'utf8'));
+  const vus=Number(argument(args,'--vus',env.VUS||config.vus));
+  if(![5,6].includes(vus))throw new Error('VUs chỉ nhận 5 hoặc 6.');
+  const mode=argument(args,'--mode',env.MODE||config.mode);
+  if(!['full','upload-processing'].includes(mode))throw new Error('MODE không hợp lệ.');
+  const shared=args.includes('--shared-token');
+  env.AUTH_MODE=shared?'shared-token':'per-vu';
+  const key=fs.readFileSync(path.join(root,'login-public-key.pem'),'utf8');
+  if(args.includes('--accounts')){
+    const accountPath=path.resolve(root,argument(args,'--accounts','../../account.md'));
+    const accounts=parseAccounts(fs.readFileSync(accountPath,'utf8'));
+    if(accounts.length<(shared?1:vus))throw new Error('account.md có '+accounts.length+' tài khoản; cần '+vus+' tài khoản riêng.');
+    (shared?accounts.slice(0,1):accounts.slice(0,vus)).forEach((u,i)=>{
+      env['LUMINA_USER_'+(i+1)+'_EMAIL']=u.email;
+      env['LUMINA_USER_'+(i+1)+'_PASSWORD']=u.password;
+    });
+  }
+  if(shared)sharedEnvironment(env,vus);
+  const identities=[];
+  for(let i=1;i<=vus;i++){
+    const prefix='LUMINA_USER_'+i+'_';
+    if(env[prefix+'AUTHORIZATION'])identities.push(env[prefix+'AUTHORIZATION']);
+    else{
+      if(!env[prefix+'EMAIL'])throw new Error('Thiếu email cho user_'+i);
+      if(env[prefix+'PASSWORD'])env[prefix+'LOGIN_PASSWORD']=encryptPassword(env[prefix+'PASSWORD'],key);
+      if(!env[prefix+'LOGIN_PASSWORD'])throw new Error('Thiếu credential cho user_'+i);
+      identities.push(env[prefix+'EMAIL']);
+    }
+    delete env[prefix+'PASSWORD'];
+  }
+  if(!shared&&new Set(identities).size!==vus)throw new Error('Cần danh tính riêng cho mỗi VU.');
+  env.VUS=String(vus);env.MODE=mode;
+  env.RUN_ID=env.RUN_ID||'lumina-'+new Date().toISOString().replace(/[^0-9]/g,'')+'-'+crypto.randomBytes(3).toString('hex');
+  const reportDir=path.resolve(root,env.REPORT_DIR||'reports');
+  if(!/^[A-Za-z0-9_-]{1,64}$/.test(env.RUN_ID))throw new Error('RUN_ID không hợp lệ.');
+  if(!args.includes('--run')){
+    console.log('Đã chuẩn bị '+vus+' VUs và credential trong bộ nhớ; chưa gửi request. Thêm --run khi QA quyết định chạy.');
+    return;
+  }
+  const now=Date.now();
+  if(!config.loadAllowed||!config.mutationsAllowed||config.environment==='prod'||
+    !Number.isFinite(Date.parse(config.approvedWindowStart))||!Number.isFinite(Date.parse(config.approvedWindowEnd))||
+    now<Date.parse(config.approvedWindowStart)||now>=Date.parse(config.approvedWindowEnd)){
+    throw new Error('QA cần duyệt quyền mutate/load và cửa sổ chạy trong cấu hình.');
+  }
+  const target=(env.LUMINA_BASE_URL||config.baseUrl).replace(/\/$/,'');
+  if(env.LUMINA_TARGET_DU_KIEN!==target)throw new Error('Thiếu/sai LUMINA_TARGET_DU_KIEN.');
+  if(shared){
+    const token=env.LUMINA_SHARED_AUTHORIZATION||env.LUMINA_USER_1_AUTHORIZATION||
+      await acquireSharedAuthorization(target,env.LUMINA_USER_1_EMAIL,env.LUMINA_USER_1_LOGIN_PASSWORD,config.requestTimeoutSeconds);
+    // Chỉ giữ Authorization cho k6; không ghi token ra file, log hoặc CLI.
+    for(let i=1;i<=vus;i++){
+      env['LUMINA_USER_'+i+'_AUTHORIZATION']=token;
+      delete env['LUMINA_USER_'+i+'_LOGIN_PASSWORD'];
+      delete env['LUMINA_USER_'+i+'_EMAIL'];
+    }
+    delete env.LUMINA_SHARED_AUTHORIZATION;
+    console.log('Đã chuẩn bị một token dùng chung cho '+vus+' VUs; session và dữ liệu riêng từng VU.');
+  }
+  fs.mkdirSync(reportDir,{recursive:true});
+  const logPath=path.join(reportDir,env.RUN_ID+'-events.log'),rawPath=path.join(reportDir,env.RUN_ID+'-raw.json');
+  if(fs.existsSync(logPath)||fs.existsSync(rawPath)||fs.existsSync(path.join(reportDir,env.RUN_ID+'.json')))throw new Error('RUN_ID đã tồn tại.');
+  const out=fs.openSync(logPath,'wx');
+  console.log('Bắt đầu theo lệnh QA. Run ID: '+env.RUN_ID+'; target: '+target);
+  const child=spawn(k6,['run','--out','json='+rawPath,'load-test.js'],{cwd:root,env,stdio:['inherit','pipe','pipe']});
+  child.stdout.on('data',b=>{process.stdout.write(b);fs.writeSync(out,b);});
+  child.stderr.on('data',b=>{process.stderr.write(b);fs.writeSync(out,b);});
+  let closed=false;
+  function closeLog(){if(!closed){fs.closeSync(out);closed=true;}}
+  child.on('error',()=>{console.error('Không khởi động được k6.');closeLog();process.exitCode=1;});
+  child.on('exit',code=>{closeLog();process.exitCode=code===0?0:1;});
+}
+module.exports={parseAccounts,encryptPassword,acquireSharedAuthorization,sharedEnvironment};
+if(require.main===module){
+  main(process.argv.slice(2)).catch(error=>{console.error(error.message);process.exitCode=1;});
+}

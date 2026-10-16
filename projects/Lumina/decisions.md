@@ -33,3 +33,10 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
   lượt sau tái sử dụng (0 upload).
 - **Chịu trách nhiệm:** QA Lumina
 - **Cờ dọn:** `node cleanup-qa-testdata.js --ab` · bộ OCR dùng `--ocr`
+
+
+### D-04 · Phạm vi k6 truy cập với một token chung
+- **Chốt:** 2026-10-15 · QA qua yêu cầu dùng token, không cần account riêng, rồi thu hẹp sang kiểm tra truy cập trước.
+- **Kết luận:** bài truy cập HTTP được chạy với 6 VUs dùng một token; đó là sáu luồng của cùng danh tính. Login lấy token trước tải; không đo sáu danh tính hoặc sáu lần login đồng thời.
+- **Phạm vi:** GET trang chủ/hướng dẫn/danh sách trợ lý và API thông tin tài khoản/dataset/trợ lý. Không upload, ingest hoặc gọi AI trong bài truy cập này.
+- **Truy vết:** `automation/k6/access-test.js`, run `access-20261015-124708-c19510`, báo cáo trong README §12. Không dùng kết quả truy cập để xác nhận pipeline AI.

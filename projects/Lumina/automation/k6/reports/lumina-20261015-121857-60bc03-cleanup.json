@@ -1,0 +1,29 @@
+{
+  "target": "https://lumina.qctechnology.vn",
+  "runId": "lumina-20261015-121857-60bc03",
+  "account": "user_1",
+  "time": "2026-10-15T05:28:02.047Z",
+  "datasets": [],
+  "chats": [],
+  "requests": [
+    {
+      "kind": "datasets",
+      "page": 1,
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "kind": "chats",
+      "page": 1,
+      "httpStatus": 200,
+      "code": 0
+    },
+    {
+      "kind": "chats",
+      "page": 2,
+      "httpStatus": 200,
+      "code": 0
+    }
+  ],
+  "clean": true
+}

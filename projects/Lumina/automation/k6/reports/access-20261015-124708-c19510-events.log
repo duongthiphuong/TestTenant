@@ -1,0 +1,42 @@
+time="2026-10-15T12:47:14+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:14.261Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"fingerprint\",\"target\":\"https://lumina.qctechnology.vn\",\"frontendEntry\":\"/entry/js/index-DCHjkzIq.js\",\"serverVersion\":null,\"authMode\":\"shared-token\",\"uniqueIdentities\":1,\"aliases\":[\"vu_1\",\"vu_2\",\"vu_3\",\"vu_4\",\"vu_5\",\"vu_6\"]}" source=console
+time="2026-10-15T12:47:14+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:14.514Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"response\",\"route\":\"home\",\"status\":200,\"ok\":true,\"durationMs\":67.8273,\"errorCode\":null,\"reason\":null}" source=console
+time="2026-10-15T12:47:14+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:14.566Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"response\",\"route\":\"guide\",\"status\":200,\"ok\":true,\"durationMs\":51.6966,\"errorCode\":null,\"reason\":null}" source=console
+time="2026-10-15T12:47:14+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:14.615Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"response\",\"route\":\"chat_page\",\"status\":200,\"ok\":true,\"durationMs\":48.4138,\"errorCode\":null,\"reason\":null}" source=console
+time="2026-10-15T12:47:14+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:14.797Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"response\",\"route\":\"current_user\",\"status\":200,\"ok\":true,\"durationMs\":181.2069,\"errorCode\":null,\"reason\":null}" source=console
+time="2026-10-15T12:47:15+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:15.414Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"response\",\"route\":\"datasets\",\"status\":200,\"ok\":true,\"durationMs\":615.2892,\"errorCode\":null,\"reason\":null}" source=console
+time="2026-10-15T12:47:15+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:15.779Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"response\",\"route\":\"chats\",\"status\":200,\"ok\":true,\"durationMs\":363.3164,\"errorCode\":null,\"reason\":null}" source=console
+time="2026-10-15T12:47:15+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:15.779Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"gate\",\"event\":\"read_canary_complete\"}" source=console
+time="2026-10-15T12:47:20+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:20.781Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"load\",\"event\":\"vu_started\",\"vu\":3}" source=console
+time="2026-10-15T12:47:25+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:25.782Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"load\",\"event\":\"vu_started\",\"vu\":2}" source=console
+time="2026-10-15T12:47:30+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:30.781Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"load\",\"event\":\"vu_started\",\"vu\":4}" source=console
+time="2026-10-15T12:47:35+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:35.780Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"load\",\"event\":\"vu_started\",\"vu\":5}" source=console
+time="2026-10-15T12:47:40+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:40.780Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"load\",\"event\":\"vu_started\",\"vu\":1}" source=console
+time="2026-10-15T12:47:45+07:00" level=info msg="{\"time\":\"2026-10-15T05:47:45.780Z\",\"runId\":\"access-20261015-124708-c19510\",\"phase\":\"load\",\"event\":\"vu_started\",\"vu\":6}" source=console
+# Báo cáo truy cập Lumina — MEASURED_NO_VERDICT
+
+{"target":"https://lumina.qctechnology.vn","frontendEntry":"/entry/js/index-DCHjkzIq.js","serverVersion":null,"started":"2026-10-15T05:47:20.781Z","ended":"2026-10-15T05:53:16.360Z","authMode":"shared-token","uniqueIdentities":1}
+
+Run ID: access-20261015-124708-c19510
+
+6 VUs, ramp 30 giây → giữ 5 phút → giảm 30 giây. Chưa chấm SLA.
+
+- Requests: 1968; thành công: 1968; lỗi: 0.
+- Error rate: 0.00%; RPS: 5.53.
+- P95: 1963.10 ms; timeout: 0.
+
+| Route | Request | Lỗi | P95 (ms) |
+|---|---:|---:|---:|
+| home | 328 | 0 | 83.62 |
+| guide | 328 | 0 | 70.45 |
+| chat_page | 328 | 0 | 61.21 |
+| current_user | 328 | 0 | 2209.13 |
+| datasets | 328 | 0 | 3179.62 |
+| chats | 328 | 0 | 2807.95 |
+
+- Một token chung: sáu luồng cùng danh tính, không phải sáu tài khoản độc lập.
+- GET HTML chỉ xác minh SPA shell; không chạy JavaScript/render/trải nghiệm browser.
+- Không gọi upload, ingest, polling tài liệu hoặc AI chat; không thể kết luận về các chức năng này.
+- Không có SLA: chỉ ghi con số, không chấm PASS/FAIL.
+- Metric custom chỉ pha load; http_* mặc định còn bao gồm canary chỉ đọc.
+
+Không tạo dữ liệu nghiệp vụ; không cần cleanup dữ liệu.

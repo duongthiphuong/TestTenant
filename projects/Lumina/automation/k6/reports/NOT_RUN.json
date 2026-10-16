@@ -1,0 +1,14 @@
+{
+  "fingerprint": {
+    "target": null,
+    "frontendEntry": "/entry/js/index-DCHjkzIq.js",
+    "serverVersion": null,
+    "time": null,
+    "accounts": []
+  },
+  "status": "NOT_RUN",
+  "metrics": null,
+  "verdict": null,
+  "note": "Đã viết workflow đủ theo frontend; chưa chạy canary/load. QA bổ sung tài khoản và cấu hình cửa sổ chạy.",
+  "ttft": null
+}

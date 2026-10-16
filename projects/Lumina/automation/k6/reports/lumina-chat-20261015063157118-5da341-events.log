@@ -1,0 +1,257 @@
+time="2026-10-15T13:31:57+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:57.248Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"gate\",\"event\":\"fingerprint\",\"target\":\"https://lumina.qctechnology.vn\",\"account\":\"user_1\",\"authMode\":\"shared-token\",\"borrowedDatasetId\":\"e550116296ea11f1a6063fee691a0d03\",\"fixtureName\":\"QA-AUTOTEST-AB-A\",\"scope\":\"CHAT_EXISTING_READY_SYNTHETIC\",\"frontendEntry\":\"/entry/js/index-DCHjkzIq.js\"}" source=console
+time="2026-10-15T13:31:57+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:57.778Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"fixture_status\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":286.1244}" source=console
+time="2026-10-15T13:31:58+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:58.031Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"chat_defaults\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":251.6152}" source=console
+time="2026-10-15T13:31:58+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:58.824Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"create_chat\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":793.1152}" source=console
+time="2026-10-15T13:31:58+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:58.825Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"created\",\"kind\":\"chat\",\"id\":\"1f7d5928c86211f19ab7e746a9a475e7\",\"name\":\"QA-AUTOTEST-K6-lumina-chat-20261015063157118-5da341-canary-0\"}" source=console
+time="2026-10-15T13:31:59+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:59.139Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"verify_chat_binding\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":312.5871}" source=console
+time="2026-10-15T13:31:59+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:59.399Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"create_session\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":260.2525}" source=console
+time="2026-10-15T13:31:59+07:00" level=info msg="{\"time\":\"2026-10-15T06:31:59.399Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"created\",\"kind\":\"session\",\"id\":\"20041e36c86211f19ab7e746a9a475e7\",\"chatId\":\"1f7d5928c86211f19ab7e746a9a475e7\",\"name\":\"QA-AUTOTEST-K6-lumina-chat-20261015063157118-5da341-canary-0\"}" source=console
+time="2026-10-15T13:36:59+07:00" level=warning msg="Request Failed" error="request timeout"
+time="2026-10-15T13:36:59+07:00" level=info msg="{\"time\":\"2026-10-15T06:36:59.404Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"ai_chat\",\"status\":0,\"code\":-1,\"reason\":\"EXPECTED_SSE\",\"durationMs\":300002.5482}" source=console
+time="2026-10-15T13:36:59+07:00" level=info msg="{\"time\":\"2026-10-15T06:36:59.406Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"stream_schema\",\"contentType\":null,\"frames\":1,\"firstFrames\":[{\"code\":0,\"dataType\":\"object\",\"keys\":[\"answer\",\"reference\",\"audio_binary\",\"final\",\"busy_phase\",\"id\",\"session_id\",\"chat_id\"],\"final\":false,\"answerChars\":0}],\"lastFrames\":[{\"code\":0,\"dataType\":\"object\",\"keys\":[\"answer\",\"reference\",\"audio_binary\",\"final\",\"busy_phase\",\"id\",\"session_id\",\"chat_id\"],\"final\":false,\"answerChars\":0}]}" source=console
+time="2026-10-15T13:36:59+07:00" level=info msg="{\"time\":\"2026-10-15T06:36:59.895Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"list_sessions\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":488.9473}" source=console
+time="2026-10-15T13:37:00+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:00.349Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"delete_session\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":453.309}" source=console
+time="2026-10-15T13:37:00+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:00.730Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"list_sessions\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":380.4871}" source=console
+time="2026-10-15T13:37:01+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:01.324Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"delete_chat\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":593.7106}" source=console
+time="2026-10-15T13:37:02+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:02.311Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"list_chats\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":965.0675}" source=console
+time="2026-10-15T13:37:02+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:02.661Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"canary\",\"event\":\"http\",\"operation\":\"list_chats\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":347.2127}" source=console
+time="2026-10-15T13:37:03+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:03.288Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"cleanup\",\"event\":\"http\",\"operation\":\"list_chats\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":609.8815}" source=console
+time="2026-10-15T13:37:03+07:00" level=info msg="{\"time\":\"2026-10-15T06:37:03.695Z\",\"runId\":\"lumina-chat-20261015063157118-5da341\",\"phase\":\"cleanup\",\"event\":\"http\",\"operation\":\"list_chats\",\"status\":200,\"code\":0,\"reason\":null,\"durationMs\":398.3977}" source=console
+# Báo cáo phần AI còn lại
+
+{
+  "target": "https://lumina.qctechnology.vn",
+  "runId": "lumina-chat-20261015063157118-5da341",
+  "mode": "CHAT_EXISTING_READY_SYNTHETIC",
+  "account": "user_1",
+  "authMode": "shared-token",
+  "uniqueIdentities": 1,
+  "datasetId": "e550116296ea11f1a6063fee691a0d03",
+  "fixtureName": "QA-AUTOTEST-AB-A",
+  "status": "BLOCKED",
+  "verdict": null,
+  "completed": 0,
+  "workflowErrors": 0,
+  "requests": 0,
+  "requestErrors": 0,
+  "ttft": null,
+  "metrics": {
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 32.88932399999998,
+        "avg": 2.54956,
+        "min": 0,
+        "med": 0,
+        "max": 38.2434,
+        "p(90)": 0,
+        "p(95)": 11.47301999999996
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "avg": 444.26214285714286,
+        "min": 78.9622,
+        "med": 389.4424,
+        "max": 965.0675,
+        "p(90)": 738.1450900000002,
+        "p(95)": 853.2985049999999,
+        "p(99)": 942.7137009999999
+      },
+      "type": "trend"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 0.5636,
+        "p(90)": 0.5419799999999999,
+        "p(95)": 0.55821,
+        "p(99)": 0.562522,
+        "avg": 0.17888,
+        "min": 0
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 1,
+        "fails": 14,
+        "rate": 0.06666666666666667
+      }
+    },
+    "chat_workflow_errors": {
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 164.1159,
+        "p(90)": 0,
+        "p(95)": 49.23476999999983,
+        "p(99)": 141.13967399999993,
+        "avg": 10.94106,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 11558,
+        "rate": 37.71582316089647
+      }
+    },
+    "chat_requests": {
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter"
+    },
+    "chat_completed": {
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter"
+    },
+    "vus_max": {
+      "contains": "default",
+      "values": {
+        "min": 6,
+        "max": 6,
+        "value": 6
+      },
+      "type": "gauge"
+    },
+    "chat_errors": {
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "chat_timeouts": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "chat_invalidated": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 248626,
+        "rate": 811.3111480533869
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 896.28658,
+        "p(95)": 90676.31170999969,
+        "p(99)": 258137.30090199984,
+        "avg": 20414.81454666667,
+        "min": 78.9622,
+        "med": 398.3977,
+        "max": 300002.5482
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 0,
+        "value": 0,
+        "min": 0
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 15,
+        "rate": 0.0489476853619525
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 5.543373333333333,
+        "min": 0,
+        "med": 0,
+        "max": 83.1506,
+        "p(90)": 0,
+        "p(95)": 24.94517999999991,
+        "p(99)": 71.50951599999995
+      }
+    },
+    "chat_cleanup_failed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "count": 0
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 425.71133333333336,
+        "min": 76.0148,
+        "med": 379.966,
+        "max": 884.9906,
+        "p(90)": 712.1558799999999,
+        "p(95)": 819.2807599999999,
+        "p(99)": 871.848632
+      }
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "avg": 19988.924333333336,
+        "min": 0,
+        "med": 0.9142,
+        "max": 299660.2751,
+        "p(90)": 80.03114,
+        "p(95)": 89954.1363599997,
+        "p(99)": 257719.04735199985
+      },
+      "type": "trend"
+    }
+  },
+  "caveats": [
+    "Dùng fixture tổng hợp đã DONE, không chứng minh upload mới/ingest mới hoạt động.",
+    "Một token, session/trợ lý riêng từng lượt; không đổi hoặc xoá dataset fixture.",
+    "Chưa có SLA/rubric, không chấm PASS/FAIL; không đo TTFT bằng buffered SSE."
+  ]
+}
+time="2026-10-15T13:37:04+07:00" level=error msg="Error: EXPECTED_SSE\n\tat must (file:///C:/Users/PCTEST/Downloads/TestTenant/projects/Lumina/automation/k6/chat-existing-test.js:42:33(12))\n\tat chatWorkflow (file:///C:/Users/PCTEST/Downloads/TestTenant/projects/Lumina/automation/k6/chat-adapter.js:37:28(235))\n\tat workflow (file:///C:/Users/PCTEST/Downloads/TestTenant/projects/Lumina/automation/k6/chat-existing-test.js:65:15(126))\n\tat setup (file:///C:/Users/PCTEST/Downloads/TestTenant/projects/Lumina/automation/k6/chat-existing-test.js:97:25(153))\n" hint="script exception" source=stacktrace

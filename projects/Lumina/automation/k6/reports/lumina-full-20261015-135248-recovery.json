@@ -1,0 +1,74 @@
+{
+  "target": "https://lumina.qctechnology.vn",
+  "runId": "lumina-full-20261015-135248",
+  "time": "2026-10-15T06:58:51.451Z",
+  "account": "user_1",
+  "recoveredWithFreshToken": true,
+  "foundChats": 1,
+  "leftChats": [],
+  "leftDatasets": [],
+  "failures": [],
+  "events": [
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "stop_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_session",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_sessions",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "delete_chat",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "list_datasets",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "operation": "verify_borrowed_fixture",
+      "status": 200,
+      "code": 0
+    }
+  ],
+  "borrowedFixture": {
+    "exists": true,
+    "documents": 60,
+    "ready": 60
+  },
+  "clean": true
+}

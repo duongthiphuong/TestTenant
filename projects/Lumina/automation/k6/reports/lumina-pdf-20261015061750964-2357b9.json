@@ -1,0 +1,1505 @@
+{
+  "fingerprint": {
+    "target": "https://lumina.qctechnology.vn",
+    "frontendEntry": "/entry/js/index-DCHjkzIq.js",
+    "serverVersion": null,
+    "started": "2026-10-15T06:17:55.649Z",
+    "account": "user_1",
+    "ended": "2026-10-15T06:23:12.020Z"
+  },
+  "runId": "lumina-pdf-20261015061750964-2357b9",
+  "scope": "ONE_FRESH_PDF_WORKFLOW",
+  "fixture": {
+    "file": "PRT-01.pdf",
+    "sourceFile": "03-in/PRT-01.pdf",
+    "questionId": "PRT-01-Q1"
+  },
+  "events": [
+    {
+      "time": "2026-10-15T06:17:55.729Z",
+      "event": "resource_intent",
+      "kind": "dataset",
+      "name": "QA-AUTOTEST-K6-lumina-pdf-20261015061750964-2357b9-canary"
+    },
+    {
+      "time": "2026-10-15T06:17:56.579Z",
+      "event": "http",
+      "operation": "create_dataset",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 849
+    },
+    {
+      "time": "2026-10-15T06:17:56.579Z",
+      "event": "created",
+      "kind": "dataset",
+      "id": "295b98eec86011f19ab7e746a9a475e7",
+      "name": "QA-AUTOTEST-K6-lumina-pdf-20261015061750964-2357b9-canary"
+    },
+    {
+      "time": "2026-10-15T06:17:57.995Z",
+      "event": "http",
+      "operation": "dataset_config",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 1416
+    },
+    {
+      "time": "2026-10-15T06:17:57.995Z",
+      "event": "dataset_config",
+      "hasEmbeddingModel": false,
+      "parserId": null,
+      "parserKeys": [
+        "auto_keywords",
+        "auto_questions",
+        "children_delimiter",
+        "chunk_token_num",
+        "delimiter",
+        "graphrag",
+        "html4excel",
+        "image_context_size",
+        "layout_recognize",
+        "llm_id",
+        "mineru_formula_enable",
+        "mineru_lang",
+        "mineru_parse_method",
+        "mineru_table_enable",
+        "ocr_correct",
+        "parent_child",
+        "raptor",
+        "table_context_size",
+        "topn_tags"
+      ]
+    },
+    {
+      "time": "2026-10-15T06:18:08.172Z",
+      "event": "http",
+      "operation": "upload",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 10176
+    },
+    {
+      "time": "2026-10-15T06:18:08.172Z",
+      "event": "created",
+      "kind": "document",
+      "id": "2b722ddcc86011f19ab7e746a9a475e7"
+    },
+    {
+      "time": "2026-10-15T06:18:10.006Z",
+      "event": "http",
+      "operation": "ingest",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 1834
+    },
+    {
+      "time": "2026-10-15T06:18:10.393Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 387
+    },
+    {
+      "time": "2026-10-15T06:18:10.394Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.00517891,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:13.605Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 200
+    },
+    {
+      "time": "2026-10-15T06:18:13.605Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.00517891,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:16.806Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 201
+    },
+    {
+      "time": "2026-10-15T06:18:16.806Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:20.170Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 349
+    },
+    {
+      "time": "2026-10-15T06:18:20.170Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:23.475Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 301
+    },
+    {
+      "time": "2026-10-15T06:18:23.475Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:26.843Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 353
+    },
+    {
+      "time": "2026-10-15T06:18:26.843Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:30.441Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 592
+    },
+    {
+      "time": "2026-10-15T06:18:30.441Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:33.836Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 393
+    },
+    {
+      "time": "2026-10-15T06:18:33.836Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:37.066Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 229
+    },
+    {
+      "time": "2026-10-15T06:18:37.066Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:40.278Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 210
+    },
+    {
+      "time": "2026-10-15T06:18:40.278Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:43.651Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 369
+    },
+    {
+      "time": "2026-10-15T06:18:43.651Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:47.194Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 535
+    },
+    {
+      "time": "2026-10-15T06:18:47.194Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:50.604Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 385
+    },
+    {
+      "time": "2026-10-15T06:18:50.604Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:54.013Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 402
+    },
+    {
+      "time": "2026-10-15T06:18:54.013Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:18:57.314Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 239
+    },
+    {
+      "time": "2026-10-15T06:18:57.314Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:22.837Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 22507
+    },
+    {
+      "time": "2026-10-15T06:19:22.837Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:27.984Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 2144
+    },
+    {
+      "time": "2026-10-15T06:19:27.984Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:31.267Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 271
+    },
+    {
+      "time": "2026-10-15T06:19:31.267Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:35.855Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 1579
+    },
+    {
+      "time": "2026-10-15T06:19:35.855Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:39.461Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 599
+    },
+    {
+      "time": "2026-10-15T06:19:39.461Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:42.730Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 261
+    },
+    {
+      "time": "2026-10-15T06:19:42.730Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:45.931Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 201
+    },
+    {
+      "time": "2026-10-15T06:19:45.931Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:49.180Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 245
+    },
+    {
+      "time": "2026-10-15T06:19:49.180Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:52.451Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 267
+    },
+    {
+      "time": "2026-10-15T06:19:52.451Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:55.964Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 508
+    },
+    {
+      "time": "2026-10-15T06:19:55.964Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:19:59.336Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 357
+    },
+    {
+      "time": "2026-10-15T06:19:59.336Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:02.842Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 505
+    },
+    {
+      "time": "2026-10-15T06:20:02.842Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:06.277Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 430
+    },
+    {
+      "time": "2026-10-15T06:20:06.277Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:09.567Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 285
+    },
+    {
+      "time": "2026-10-15T06:20:09.567Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:12.990Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 414
+    },
+    {
+      "time": "2026-10-15T06:20:12.990Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:16.242Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 249
+    },
+    {
+      "time": "2026-10-15T06:20:16.243Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:19.496Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 244
+    },
+    {
+      "time": "2026-10-15T06:20:19.496Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:24.492Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 1983
+    },
+    {
+      "time": "2026-10-15T06:20:24.492Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:27.952Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 447
+    },
+    {
+      "time": "2026-10-15T06:20:27.952Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:31.217Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 254
+    },
+    {
+      "time": "2026-10-15T06:20:31.217Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:34.599Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 379
+    },
+    {
+      "time": "2026-10-15T06:20:34.599Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:38.107Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 495
+    },
+    {
+      "time": "2026-10-15T06:20:38.107Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:41.390Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 280
+    },
+    {
+      "time": "2026-10-15T06:20:41.390Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:44.657Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 263
+    },
+    {
+      "time": "2026-10-15T06:20:44.657Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:48.278Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 585
+    },
+    {
+      "time": "2026-10-15T06:20:48.278Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:51.564Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 273
+    },
+    {
+      "time": "2026-10-15T06:20:51.564Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:20:56.725Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 2155
+    },
+    {
+      "time": "2026-10-15T06:20:56.725Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:00.381Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 646
+    },
+    {
+      "time": "2026-10-15T06:21:00.381Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:03.758Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 367
+    },
+    {
+      "time": "2026-10-15T06:21:03.758Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:07.022Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 259
+    },
+    {
+      "time": "2026-10-15T06:21:07.023Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:10.231Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 202
+    },
+    {
+      "time": "2026-10-15T06:21:10.231Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:13.493Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 253
+    },
+    {
+      "time": "2026-10-15T06:21:13.493Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:17.176Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 680
+    },
+    {
+      "time": "2026-10-15T06:21:17.177Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:20.480Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 296
+    },
+    {
+      "time": "2026-10-15T06:21:20.481Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:23.807Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 317
+    },
+    {
+      "time": "2026-10-15T06:21:23.807Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:27.061Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 240
+    },
+    {
+      "time": "2026-10-15T06:21:27.061Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:30.344Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 273
+    },
+    {
+      "time": "2026-10-15T06:21:30.344Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:33.591Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 243
+    },
+    {
+      "time": "2026-10-15T06:21:33.591Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:37.211Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 611
+    },
+    {
+      "time": "2026-10-15T06:21:37.212Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.2,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:40.354Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 131
+    },
+    {
+      "time": "2026-10-15T06:21:40.354Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:43.493Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 125
+    },
+    {
+      "time": "2026-10-15T06:21:43.493Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:46.676Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 174
+    },
+    {
+      "time": "2026-10-15T06:21:46.676Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:49.873Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 183
+    },
+    {
+      "time": "2026-10-15T06:21:49.874Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:53.306Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 423
+    },
+    {
+      "time": "2026-10-15T06:21:53.306Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:56.536Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 217
+    },
+    {
+      "time": "2026-10-15T06:21:56.536Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:21:59.909Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 367
+    },
+    {
+      "time": "2026-10-15T06:21:59.909Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:03.178Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 263
+    },
+    {
+      "time": "2026-10-15T06:22:03.178Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:06.425Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 246
+    },
+    {
+      "time": "2026-10-15T06:22:06.425Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:09.712Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 273
+    },
+    {
+      "time": "2026-10-15T06:22:09.713Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:12.885Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 167
+    },
+    {
+      "time": "2026-10-15T06:22:12.885Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:16.069Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 177
+    },
+    {
+      "time": "2026-10-15T06:22:16.069Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:19.443Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 351
+    },
+    {
+      "time": "2026-10-15T06:22:19.443Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:22.761Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 309
+    },
+    {
+      "time": "2026-10-15T06:22:22.761Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:25.937Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 167
+    },
+    {
+      "time": "2026-10-15T06:22:25.937Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:29.654Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 708
+    },
+    {
+      "time": "2026-10-15T06:22:29.655Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:32.894Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 228
+    },
+    {
+      "time": "2026-10-15T06:22:32.894Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:36.094Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 188
+    },
+    {
+      "time": "2026-10-15T06:22:36.094Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:39.307Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 199
+    },
+    {
+      "time": "2026-10-15T06:22:39.307Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:42.516Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 206
+    },
+    {
+      "time": "2026-10-15T06:22:42.516Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:45.790Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 259
+    },
+    {
+      "time": "2026-10-15T06:22:45.791Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:49.072Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 267
+    },
+    {
+      "time": "2026-10-15T06:22:49.072Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:53.395Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 1320
+    },
+    {
+      "time": "2026-10-15T06:22:53.395Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:56.689Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 290
+    },
+    {
+      "time": "2026-10-15T06:22:56.689Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:22:59.890Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 201
+    },
+    {
+      "time": "2026-10-15T06:22:59.890Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:23:03.017Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 118
+    },
+    {
+      "time": "2026-10-15T06:23:03.017Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:23:06.249Z",
+      "event": "http",
+      "operation": "document_status",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 218
+    },
+    {
+      "time": "2026-10-15T06:23:06.249Z",
+      "event": "processing",
+      "run": "RUNNING",
+      "progress": 0.8,
+      "chunkCount": 0
+    },
+    {
+      "time": "2026-10-15T06:23:08.174Z",
+      "event": "workflow_error",
+      "reason": "PROCESSING_TIMEOUT",
+      "type": "Error"
+    },
+    {
+      "time": "2026-10-15T06:23:09.630Z",
+      "event": "http",
+      "operation": "delete_dataset",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 1456
+    },
+    {
+      "time": "2026-10-15T06:23:10.301Z",
+      "event": "http",
+      "operation": "list_datasets",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 671
+    },
+    {
+      "time": "2026-10-15T06:23:10.732Z",
+      "event": "http",
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 431
+    },
+    {
+      "time": "2026-10-15T06:23:10.950Z",
+      "event": "http",
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 218
+    },
+    {
+      "time": "2026-10-15T06:23:11.220Z",
+      "event": "http",
+      "operation": "list_datasets",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 270
+    },
+    {
+      "time": "2026-10-15T06:23:11.531Z",
+      "event": "http",
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 311
+    },
+    {
+      "time": "2026-10-15T06:23:11.766Z",
+      "event": "http",
+      "operation": "list_chats",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 235
+    },
+    {
+      "time": "2026-10-15T06:23:12.020Z",
+      "event": "http",
+      "operation": "list_datasets",
+      "status": 200,
+      "code": 0,
+      "reason": null,
+      "durationMs": 254
+    }
+  ],
+  "steps": {
+    "upload": {
+      "http": 200,
+      "responseMs": 10176,
+      "documentId": "2b722ddcc86011f19ab7e746a9a475e7"
+    },
+    "processing": {
+      "ready": false,
+      "lastState": {
+        "run": "RUNNING",
+        "progress": 0.8,
+        "chunkCount": 0
+      },
+      "waitedMs": 300002,
+      "fromUploadMs": 310178
+    }
+  },
+  "authRenewals": 0,
+  "verdict": null,
+  "error": {
+    "reason": "PROCESSING_TIMEOUT",
+    "type": "Error"
+  },
+  "cleanup": {
+    "verified": true,
+    "leftChats": 0,
+    "leftDatasets": 0,
+    "errors": []
+  },
+  "status": "BLOCKED"
+}

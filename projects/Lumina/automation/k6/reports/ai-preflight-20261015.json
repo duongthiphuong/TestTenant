@@ -1,0 +1,127 @@
+{
+  "target": "https://lumina.qctechnology.vn",
+  "time": "2026-10-15T06:02:12.750Z",
+  "account": "user_1",
+  "observations": [
+    {
+      "operation": "models",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "operation": "chat_defaults",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "operation": "datasets",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "operation": "fixture_documents",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "operation": "fixture_documents",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "operation": "fixture_documents",
+      "http": 200,
+      "code": 0
+    },
+    {
+      "operation": "fixture_documents",
+      "http": 200,
+      "code": 0
+    }
+  ],
+  "models": {
+    "embeddingConfigured": true,
+    "chatConfigured": true
+  },
+  "defaults": {
+    "hasPayload": true,
+    "payloadKeys": [
+      "llm_id",
+      "llm_id_2",
+      "llm_id_3",
+      "llm_setting",
+      "meta_data_filter",
+      "prompt_config",
+      "rerank_id",
+      "similarity_threshold",
+      "tenant_llm_id",
+      "tenant_llm_id_2",
+      "top_k",
+      "top_n",
+      "vector_similarity_weight"
+    ],
+    "hasPrompt": true
+  },
+  "registeredFixtures": [
+    {
+      "datasetId": "756960fa96eb11f1a6063fee691a0d03",
+      "name": "QA-AUTOTEST-AB-B",
+      "parser": null,
+      "states": {
+        "DONE": 60
+      },
+      "ready": 60,
+      "total": 60,
+      "documentIds": [
+        "4f2c939e970411f1a6063fee691a0d03",
+        "4f0f1f1c970411f1a6063fee691a0d03",
+        "4ef0d304970411f1a6063fee691a0d03"
+      ]
+    },
+    {
+      "datasetId": "e550116296ea11f1a6063fee691a0d03",
+      "name": "QA-AUTOTEST-AB-A",
+      "parser": null,
+      "states": {
+        "DONE": 60
+      },
+      "ready": 60,
+      "total": 60,
+      "documentIds": [
+        "2afad302970211f1a6063fee691a0d03",
+        "2adbaca2970211f1a6063fee691a0d03",
+        "2abe7dda970211f1a6063fee691a0d03"
+      ]
+    },
+    {
+      "datasetId": "57ab755e96c211f1a7b305d5fb5da042",
+      "name": "QA-AUTOTEST-OCR-KEEP-dangongu",
+      "parser": null,
+      "states": {
+        "DONE": 33
+      },
+      "ready": 33,
+      "total": 33,
+      "documentIds": [
+        "79ac9342c6bd11f18fbd710d32c08ad6",
+        "3e7b0ed4c6bd11f18fbd710d32c08ad6",
+        "3933a602c6bd11f18fbd710d32c08ad6"
+      ]
+    },
+    {
+      "datasetId": "4330405a96c211f1a7b305d5fb5da042",
+      "name": "QA-AUTOTEST-OCR-KEEP-acroform",
+      "parser": null,
+      "states": {
+        "DONE": 20
+      },
+      "ready": 20,
+      "total": 20,
+      "documentIds": [
+        "afae60b49a3111f184e62561dcbd61b7",
+        "7d3b35a89a3111f184e62561dcbd61b7",
+        "3715e8de9a3111f184e62561dcbd61b7"
+      ]
+    }
+  ]
+}

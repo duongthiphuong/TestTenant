@@ -1,0 +1,35 @@
+{
+  "target": "https://lumina.qctechnology.vn",
+  "runId": "lumina-full-20261015-135248",
+  "time": "2026-10-15T06:59:54.201Z",
+  "account": "user_1",
+  "clean": true,
+  "datasets": [],
+  "chats": [],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/datasets?page=1&page_size=100",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/datasets?page=1&page_size=100",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chats?page=1&page_size=100",
+      "status": 200,
+      "code": 0
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/chats?page=2&page_size=100",
+      "status": 200,
+      "code": 0
+    }
+  ]
+}

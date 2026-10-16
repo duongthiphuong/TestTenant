@@ -81,3 +81,33 @@ hai chỗ (`K-03`).
   liệu cá nhân trước khi ghi ra đĩa (`D-04`).
 - **Ảnh hưởng:** quyết định được phép chạy lane nào — hiện đang mặc định coi là an toàn, **rủi ro**
 - **Cần ai trả lời:** PO / Dev
+
+
+### Q-LUM-19 · Canary ingest chưa hoàn tất trước khi tải k6
+- **Điền vào:** `README.md` §12 — đoạn tình trạng canary xử lý tài liệu.
+- **Phát sinh:** run `lumina-20261015-121857-60bc03`, 2026-10-15.
+- **Vấn đề:** upload và ingest trả HTTP 200/code 0 nhưng 52 quan sát đúng document ID vẫn RUNNING; cuối cùng progress 0, hết thời hạn vận hành 300 giây. Chưa có log worker/queue hoặc cấu hình parser/embedding để xác định nguyên nhân; nhãn sơ bộ Unknown, không xác nhận bug.
+- **Ảnh hưởng:** chưa chạy trọn bài tải từ upload mới. Bài GET và bài chat trên fixture DONE là phạm vi độc lập, không đóng câu hỏi này. Đối chứng PDF `lumina-pdf-20261015061750964-2357b9` tới 80% nhưng vẫn RUNNING/chunkCount 0 sau 300 giây; đã xoá và xác minh sạch dataset.
+- **Dọn dẹp:** dataset đã xoá, kiểm tra độc lập không còn tài nguyên đúng RUN_ID.
+- **Bằng chứng:** `automation/k6/reports/lumina-20261015-121857-60bc03-REPORT.md`.
+- **Cần ai trả lời:** Dev pipeline / QA; kiểm worker, queue và parser trên tài liệu TXT nhỏ rồi xác minh tới DONE.
+
+### Q-LUM-20 · SLA và mô hình danh tính cho đánh giá hiệu năng
+- **Điền vào:** `README.md` §12 — SLA hiệu năng; không tự suy từ ngưỡng tham chiếu trong script.
+- **Phát sinh:** bài truy cập `access-20261015-124708-c19510` và canary ingest.
+- **Vấn đề:** cần chốt P95, tỷ lệ lỗi, thời gian xử lý theo cỡ/loại file và kết quả dùng một token có đại diện cho mục tiêu đánh giá hay không. QA đã cho phép dùng chung token để đo hiện tại; chưa có SLA sản phẩm.
+- **Ảnh hưởng:** kết luận PASS/FAIL hiệu năng của các bài truy cập và AI; hiện chỉ ghi số đo.
+- **Cần ai trả lời:** PO / QA / Dev vận hành.
+
+
+### Q-LUM-21 · Token dùng chung bị từ chối khi xác minh/cleanup sau AI dài
+- **Điền vào:** `README.md` §12.1 — đoạn token HTTP 401 và trạng thái bài tải AI.
+- **Phát sinh:** `lumina-chat-20261015060603861-68a548`, 2026-10-15.
+- **Vấn đề:** cùng token đã được chấp nhận ở canary và lúc tạo 6 trợ lý/session; một AI stream hoàn tất, sau đó GET xác minh session, list session, DELETE chat và sweeper trả 401. Token mới dừng/xoá được tất cả tài nguyên. Chưa biết TTL, cơ chế refresh, thu hồi khi login khác hay log server; không tự gọi là token hết hạn hoặc bug sản phẩm.
+- **Ảnh hưởng:** bài tải AI dừng sớm bởi cổng cleanup; không đủ lịch tải, không suy P95 đại diện từ một câu trả lời hoàn tất.
+- **Bằng chứng:** `automation/k6/reports/lumina-chat-20261015060603861-68a548-REPORT.md` và `-recovery.json`.
+- **Cần ai trả lời:** Dev auth / QA; xác nhận vòng đời token và request nền bắt buộc của client trước lượt tải AI dài tiếp theo.
+
+#### Bằng chứng bổ sung cho Q-LUM-19 / Q-LUM-21 — 15/10/2026
+
+Run `lumina-full-20261015-135248` trên đúng domain/build: TXT mới đã DONE/progress 1 sau khoảng 10,26 giây kể từ response ingest; không đóng Q-LUM-19 vì chưa xác định nguyên nhân khác biệt với lượt cũ. Điểm chặn lần này chuyển sang AI timeout 300 giây, rồi bốn API cleanup trả 401. Đã phục hồi bằng token mới và xác minh sạch. Toàn bộ tải 6 VUs bị chặn tại canary. Dev cần log inference/auth lúc 13:53–13:58 UTC+7 và chính sách TTL/thu hồi token; nhãn nguyên nhân Unknown, không xác nhận bug. Bằng chứng: `../automation/k6/reports/lumina-full-20261015-135248-REPORT.md`. Điền vào README §12.2 và các mục Q-LUM-19/Q-LUM-21 khi Dev/QA chốt.
