@@ -493,6 +493,21 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
     const txt = (await dumpDlg(page)) + ' ' + (await W.toasts(page)); await c.ev(page, 'buoc3-bao-loi'); await W.sfClose(page); await refresh(page); const rows = mine(await names(page), tag).filter((r) => r.includes('.pdf'));
     return verdict(rows.length === 1 && rows[0].includes('Giữ tên.pdf') && txt.trim().length > 0, `Thông báo = «${txt.trim().slice(0, 200)}» (chép nguyên văn; chữ khác «Tên tệp hoặc thư mục không được để trống.» không Failed); tệp sau: [${rows.join(' | ')}].`);
   });
+  await tc('HKG_TVT_66', {}, async (c, tag) => {
+    const w = await withFile(c, tag, 'DoiDuoi.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    await sel1(page, 'DoiDuoi.pdf'); if (!(await W.sfTool(page, /^\s*Đổi tên\s*$/))) return BLK('Không có nút «Đổi tên».');
+    await page.waitForTimeout(1500); const d = await W.sfDlg(page); if (!d) return BLK('Không mở dialog đổi tên.');
+    // Thử đổi sang .exe
+    await d.locator('input').first().fill(nm(tag, 'DoiDuoi.exe'));
+    await d.locator('.e-footer-content button').first().click(); await page.waitForTimeout(2000);
+    const txtExe = (await dumpDlg(page)) + ' ' + (await W.toasts(page)); await c.ev(page, 'buoc2-doi-sang-exe');
+    // Thử bỏ đuôi file
+    await d.locator('input').first().fill(nm(tag, 'DoiDuoiKhongDuoi'));
+    await d.locator('.e-footer-content button').first().click(); await page.waitForTimeout(2000);
+    const txtNoExt = (await dumpDlg(page)) + ' ' + (await W.toasts(page)); await c.ev(page, 'buoc3-bo-duoi');
+    await W.sfClose(page); await refresh(page); const rows = mine(await names(page), tag);
+    return verdict(!/Exception|stack|50\d/i.test(await W.bodyText(page)), `Đổi tên .pdf -> .exe: thông báo «${txtExe.trim().slice(0, 160)}»; bỏ đuôi: thông báo «${txtNoExt.trim().slice(0, 160)}»; tệp sau đó: [${rows.join(' | ')}].`);
+  });
   await tc('HKG_TVT_67', {}, async (c, tag) => {
     const w = await withFile(c, tag, 'Nguyên.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
     await sel1(page, 'Nguyên.pdf'); if (!(await W.sfTool(page, /^\s*Đổi tên\s*$/))) return BLK('Không có nút «Đổi tên».'); await page.waitForTimeout(1500); const d = await W.sfDlg(page); if (!d) return BLK('Không mở dialog đổi tên.');
@@ -598,6 +613,39 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
   const sharedRow = async (p, needle) => { await toShared(p); await refresh(p); return (await names(p)).find((r) => r.includes(needle)); };
   const rowState = (r) => (r || '').replace(/QA-AUTOTEST \S+ \d+ /, '').slice(0, 120);
 
+  await tc('HKG_TVT_83', { shared: true }, async (c, tag) => {
+    const w = await withFile(c, tag, 'Chung.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    await sel1(page, 'Chung.pdf');
+    await W.sfTool(page, /Đưa vào thư viện chung/); await page.waitForTimeout(2500);
+    const m0 = page.locator('.ant-modal').last();
+    const modalOpened = (await m0.count()) > 0;
+    const popupTxt = modalOpened ? (await modalTxt(page)) : 'không mở popup';
+    await c.ev(page, 'buoc2-popup-dua-vao');
+
+    let toast = '';
+    let apiStatus = 0;
+    if (modalOpened) {
+      await m0.locator('.ant-select').first().click().catch(() => null); await page.waitForTimeout(1500);
+      await page.locator('.ant-select-dropdown [title], .ant-select-dropdown .ant-select-tree-node-content-wrapper, .ant-select-dropdown .ant-select-item').filter({ hasText: 'Thư mục gốc' }).first().click().catch(() => null); await page.waitForTimeout(800);
+      apiW.length = 0;
+      await m0.locator('button').filter({ hasText: 'Lưu thông tin' }).click().catch(() => null);
+      toast = await W.toastPoll(page, 16); await page.waitForTimeout(1500);
+      apiStatus = (apiW.find((x) => x.p.includes('FileOperations')) || {}).s || 0;
+    }
+    await c.ev(page, 'buoc3-sau-luu');
+
+    // Kiểm tra tệp xuất hiện ở Thư viện dùng chung
+    const inShared = await sharedRow(page, 'Chung.pdf');
+    await c.ev(page, 'buoc4-dung-chung');
+
+    // Kiểm tra tệp gốc còn ở Thư viện cá nhân hay không
+    await toPersonal(page); await W.sfEnter(page, w.f); await refresh(page);
+    const stillInPersonal = (await names(page)).some((r) => r.includes('Chung.pdf'));
+    await c.ev(page, 'buoc5-ca-nhan-kiem-lai');
+
+    return verdict(modalOpened && !!inShared, `Popup: «${popupTxt}»; Lưu thông tin: toast «${toast}», API status ${apiStatus || 'chưa ghi nhận'}; tệp ở Thư viện dùng chung: «${rowState(inShared) || 'KHÔNG THẤY'}»; tệp gốc ở Thư viện cá nhân còn = ${stillInPersonal} (kỳ vọng là bản sao theo D-36 R-36).`);
+  });
+
   await tc('HKG_TVT_84', { shared: true }, async (c, tag) => {
     const w = await withFile(c, tag, 'Chờ duyệt.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
     const put = await putShared(page, 'Chờ duyệt.pdf'); await c.ev(page, 'buoc2-sau-dua-vao');
@@ -642,6 +690,48 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
     return verdict(true, `«Đã duyệt»: sau Duyệt lần 1 «${rowState(st1)}»; Duyệt lần 2: popup «${modal2}», thông báo «${t2}», trạng thái «${rowState(st2)}». «Chưa duyệt»: trước «${rowState(st3a)}»; Hủy duyệt: popup «${modal4}», thông báo «${t4}»; sau «${rowState(st3b)}». Không 5xx. [PENDING Q-HKG-210: chỉ chép].`);
   });
 
+  await tc('HKG_TVT_88', { shared: true }, async (c, tag) => {
+    const w = await withFile(c, tag, 'TV Duyet.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    const put = await putShared(page, 'TV Duyet.pdf'); if (!put.ok) return BLK(`Không đưa được vào dùng chung (${put.toast}).`);
+    const tv = await loginR('thanh_vien'); hook(tv.page);
+    try {
+      await toShared(tv.page); await refresh(tv.page);
+      const seen = (await names(tv.page)).find((r) => r.includes('TV Duyet.pdf'));
+      await c.ev(tv.page, 'buoc2-thanh_vien-thay');
+      if (!seen) return verdict(true, 'thanh_vien không thấy tệp chưa duyệt ở dùng chung (đúng phân quyền)');
+      await sel1(tv.page, 'TV Duyet.pdf'); const tb = await tbNames(tv.page);
+      const duyetBtn = (await tbar(tv.page)).find((x) => x.t === 'Duyệt');
+      let act = 'nút Duyệt không có / ẩn';
+      if (duyetBtn) {
+        if (duyetBtn.dis) act = 'nút Duyệt bị làm mờ (không bấm được)';
+        else { await W.sfTool(tv.page, /^\s*Duyệt\s*$/); await tv.page.waitForTimeout(2000); act = `bấm được Duyệt: popup «${await modalTxt(tv.page)}», toast «${await W.toastPoll(tv.page, 8)}»`; await W.sfClose(tv.page); }
+      }
+      await c.ev(tv.page, 'buoc3-thanh_vien-bam-duyet');
+      return verdict(!duyetBtn || duyetBtn.dis, `thanh_vien ở Thư viện dùng chung: thanh công cụ [${tb}]; nút Duyệt: ${act} (kỳ vọng: không có quyền duyệt theo D-36 R-36).`);
+    } finally { await tv.ctx.close().catch(() => null); }
+  });
+
+  await tc('HKG_TVT_91', { shared: true }, async (c, tag) => {
+    const w = await withFile(c, tag, 'Cua admin.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    const put = await putShared(page, 'Cua admin.pdf'); if (!put.ok) return BLK(`Không đưa được vào dùng chung (${put.toast}).`);
+    const tv = await loginR('thanh_vien'); hook(tv.page);
+    try {
+      await toShared(tv.page); await refresh(tv.page);
+      const seen = (await names(tv.page)).find((r) => r.includes('Cua admin.pdf'));
+      await c.ev(tv.page, 'buoc2-thanh_vien-thay');
+      if (!seen) return verdict(true, 'thanh_vien không thấy tệp của admin ở dùng chung');
+      await sel1(tv.page, 'Cua admin.pdf'); const tb = await tbNames(tv.page);
+      const renBtn = (await tbar(tv.page)).find((x) => x.t === 'Đổi tên');
+      const delBtn = (await tbar(tv.page)).find((x) => x.t === 'Xóa');
+      let renAct = 'không có nút Đổi tên';
+      if (renBtn) renAct = renBtn.dis ? 'nút Đổi tên bị mờ' : 'bấm được Đổi tên';
+      let delAct = 'không có nút Xóa';
+      if (delBtn) delAct = delBtn.dis ? 'nút Xóa bị mờ' : 'bấm được Xóa';
+      await c.ev(tv.page, 'buoc3-quyen-doi-ten-xoa');
+      return verdict((!renBtn || renBtn.dis) && (!delBtn || delBtn.dis), `thanh_vien chọn tệp admin ở dùng chung: thanh công cụ [${tb}]; Đổi tên: ${renAct}; Xóa: ${delAct} (kỳ vọng: không sửa/xóa được tệp người khác theo D-36 R-36).`);
+    } finally { await tv.ctx.close().catch(() => null); }
+  });
+
   await tc('HKG_TVT_89', { shared: true }, async (c, tag) => {
     await toShared(page); const f = nm(tag, 'Chung'); const tb0 = await tbNames(page); const mk = await W.sfMkdir(page, f); const d = await dumpDlg(page); await W.sfClose(page); await refresh(page); const made = (await names(page)).some((r) => r.includes(f)); await c.ev(page, 'buoc1-tao-thu-muc');
     let up = 'không thử (không tạo được thư mục)'; if (made) { await W.sfEnter(page, f); const t = await upload(page, nm(tag, 'Trực tiếp.pdf'), V('valid_pdf_100KB.pdf'), 'application/pdf'); await refresh(page); const rows = (await names(page)).filter((r) => r.includes('Trực tiếp.pdf')); up = `dialog «${t}», dòng ở lưới: [${rows.map(rowState).join(' | ') || 'không có'}]`; await c.ev(page, 'buoc2-tai-len'); }
@@ -676,6 +766,69 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
   };
   const chuTriSees = async (needle) => { const ch = await loginR('chu_tri'); try { await ch.page.goto(W.BASE + '/admin/document-library', { waitUntil: 'networkidle' }); await ch.page.waitForTimeout(3500); await W.sfEnter(ch.page, 'Thư viện cá nhân'); await W.sfEnter(ch.page, 'Tài liệu được chia sẻ'); await refresh(ch.page); const rows = await names(ch.page); const hit = rows.find((r) => r.includes(needle)); return { hit: !!hit, rows, page: ch.page, ctx: ch.ctx }; } catch (e) { await ch.ctx.close().catch(() => null); throw e; } };
   const cleanShareChuTri = async (tag) => { try { const r = await chuTriSees(`${tag} ${RUN}`); try { let n = 0; for (let i = 0; i < 3 && (await names(r.page)).some((x) => x.includes(`QA-AUTOTEST ${tag} ${RUN}`)); i++) { await W.sfDeleteRow(r.page, `QA-AUTOTEST ${tag} ${RUN}`); await refresh(r.page); n++; } return `chu_tri · Tài liệu được chia sẻ: còn ${(await names(r.page)).filter((x) => x.includes(`QA-AUTOTEST ${tag} ${RUN}`)).length} dòng sau dọn (${n} lần xóa)`; } finally { await r.ctx.close().catch(() => null); } } catch (e) { return 'CLEANUP_FAILED(chu_tri): ' + String(e.message).slice(0, 100); } };
+
+  await tc('HKG_TVT_92', {}, async (c, tag) => {
+    const w = await withFile(c, tag, 'Chia sẻ.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    if (!chuTriName) chuTriName = await meName('chu_tri');
+    if (!chuTriName) return blocked('TOOL', 'Không đọc được họ tên của chu_tri để chọn người nhận trong popup chia sẻ.');
+
+    await sel1(page, 'Chia sẻ.pdf');
+    await W.sfTool(page, /Chia sẻ tài liệu/); await page.waitForTimeout(3500);
+    const m = page.locator('.ant-modal').last();
+    if (!(await m.count())) return BLK('Không mở popup chia sẻ tài liệu.');
+
+    const popupContent = await modalTxt(page);
+    await c.ev(page, 'buoc2-popup-chia-se');
+
+    // Bước 3: Không chọn người nhận -> bấm nút xác nhận
+    const confirmBtn = m.locator('button').filter({ hasText: /^\s*Chia sẻ\s*$/ }).last();
+    await confirmBtn.click().catch(() => null);
+    await page.waitForTimeout(1500);
+    const toastNoSelect = await W.toastPoll(page, 10);
+    await c.ev(page, 'buoc3-xac-nhan-chua-chon');
+
+    // Bước 4: Chọn người nhận chu_tri -> bấm nút xác nhận
+    const si = m.locator('input[placeholder*="Tìm"]').first();
+    await si.fill(chuTriName); await si.press('Enter'); await page.waitForTimeout(3000);
+    const row = m.locator('tr, .ant-table-row').filter({ hasText: chuTriName }).first();
+    let shareResult = 'không tìm thấy người dùng ' + chuTriName;
+    let toastSuccess = '';
+    if (await row.count()) {
+      await row.locator('input[type=checkbox], .ant-checkbox').first().click().catch(() => null);
+      await page.waitForTimeout(500);
+      apiW.length = 0;
+      await confirmBtn.click().catch(() => null);
+      toastSuccess = await W.toastPoll(page, 16);
+      await page.waitForTimeout(1500);
+      shareResult = toastSuccess;
+    }
+    await c.ev(page, 'buoc4-sau-chia-se-chu-tri');
+    await W.sfClose(page).catch(() => null);
+
+    const apiShare = apiW.find((x) => x.p.includes('Share') || x.p.includes('DocumentLibrary'));
+
+    return verdict(/thành công/i.test(toastSuccess), `Popup chia sẻ: «${popupContent.slice(0, 160)}»; chưa chọn người nhận: toast «${toastNoSelect || 'không thấy toast'}»; chia sẻ chu_tri: toast «${shareResult}», API status ${apiShare ? apiShare.s : 'chưa ghi nhận'}. [PENDING Q-HKG-218: ghi nhận hành vi chưa chọn người nhận].`);
+  });
+  const r92 = R.results.find((x) => x.id === 'HKG_TVT_92'); if (r92) { r92.cleanup = (r92.cleanup || '') + ' · ' + await cleanShareChuTri('TVT_92'); }
+
+  await tc('HKG_TVT_93', {}, async (c, tag) => {
+    const w = await withFile(c, tag, 'Nhan.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    if (!chuTriName) chuTriName = await meName('chu_tri');
+    if (!chuTriName) return blocked('TOOL', 'Không đọc được họ tên của chu_tri.');
+    const sh = await shareTo(page, 'Nhan.pdf', chuTriName); await c.ev(page, 'buoc1-admin-chia-se'); await W.sfClose(page).catch(() => null);
+    if (!sh.ok) return blocked('TOOL', `Chia sẻ cho chu_tri không thành công: ${sh.msg}`);
+    const r = await chuTriSees('Nhan.pdf');
+    try {
+      await c.ev(r.page, 'buoc2-chu_tri-thay');
+      if (!r.hit) return verdict(false, `chu_tri không thấy tệp «Nhan.pdf» ở «Tài liệu được chia sẻ» (lưới: [${r.rows.map(rowState).join(' | ')}])`);
+      await sel1(r.page, 'Nhan.pdf');
+      const got = await download(r.page, () => W.sfTool(r.page, /^\s*Tải xuống\s*$/), 12000);
+      await c.ev(r.page, 'buoc3-chu_tri-tai-xuong');
+      const dlOk = got && got.buf.length > 50000;
+      return verdict(dlOk, `chu_tri thấy tệp được chia sẻ = true; Tải xuống: ${got ? `tải được ${got.buf.length} B` : 'không tải được'}.`);
+    } finally { await r.ctx.close().catch(() => null); }
+  });
+  const r93 = R.results.find((x) => x.id === 'HKG_TVT_93'); if (r93) { r93.cleanup = (r93.cleanup || '') + ' · ' + await cleanShareChuTri('TVT_93'); }
 
   for (const [id, suffix, kind] of [['HKG_TVT_95', 'Quyền nhận.pdf', 'perm'], ['HKG_TVT_96', 'Thu hồi.pdf', 'revoke']]) {
     await tc(id, {}, async (c, tag) => {

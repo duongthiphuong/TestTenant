@@ -61,7 +61,34 @@ const ERR = /\b50[0-4]\b|Internal Server Error|Exception|stack ?trace|Cannot rea
     });
   }
 
+  // ═════ HKG_GME_102 ═════
+  if (want('HKG_GME_102')) await em('HKG_GME_102', 'Tiêu đề email toàn khoảng trắng → Lưu bị chặn như trống', async (c, m, tag) => {
+    await S.subj().fill('   ');
+    await evShot(c, 'buoc5-khoang-trang');
+    const toast = await S.saveForm();
+    await evShot(c, 'buoc5-sau-luu');
+    const err = await P().evaluate(() => [...document.querySelectorAll('.ant-form-item-explain-error')].map(e => e.innerText.trim()).join(' | '));
+    const blocked = /Vui lòng không bỏ trống trường tiêu đề/i.test(err) || /Vui lòng không bỏ trống/i.test(toast);
+    return V(blocked, `Tiêu đề 3 khoảng trắng: lỗi inline «${err}», toast «${toast}» — ${blocked ? 'BỊ CHẶN (đúng)' : 'LƯU THÀNH CÔNG (sai/lỗi)'}`);
+  });
+
   // ═════ Trình soạn nội dung email ═════
+  if (want('HKG_GME_124')) await em('HKG_GME_124', 'Trình soạn email: gõ / sửa chữ; mặc định Times New Roman, cỡ 13, căn trái', async (c, m, tag) => {
+    await typeRte(`Nội dung QA ${tag} ${RUN}`);
+    await evShot(c, 'buoc5-go-chu');
+    const info = await P().evaluate(() => {
+      const rte = document.querySelector('.e-rte-content');
+      const style = window.getComputedStyle(rte || document.body);
+      return {
+        fontFamily: style.fontFamily,
+        fontSize: style.fontSize,
+        textAlign: style.textAlign
+      };
+    });
+    await evShot(c, 'buoc6-doc-style');
+    const ok = /Times New Roman/i.test(info.fontFamily) && (/13px/i.test(info.fontSize) || /13pt/i.test(info.fontSize) || /17px/i.test(info.fontSize));
+    return V(ok, `Font: ${info.fontFamily}, Size: ${info.fontSize}, Align: ${info.textAlign}. [Kỳ vọng: Times New Roman, cỡ 13, căn trái]`);
+  });
   if (want('HKG_GME_125')) await em('HKG_GME_125', 'Kiểu văn bản (Văn bản thường, Tiêu đề, Phụ đề, Tiêu đề 1–4)', async (c) => {
     await focusRte(); const titles = await tbTitles(); if (!(await tbClick(/format|kiểu|định dạng văn bản|heading/))) return B('FEATURE', `Không thấy hộp kiểu văn bản trên thanh công cụ (title: ${titles.join(' | ')}).`);
     const items = await popItems(); await evShot(c, 'buoc5-hop-kieu'); await P().keyboard.press('Escape'); const need = ['Văn bản thường', 'Tiêu đề', 'Phụ đề', 'Tiêu đề 1', 'Tiêu đề 2', 'Tiêu đề 3', 'Tiêu đề 4'];

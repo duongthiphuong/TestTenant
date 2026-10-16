@@ -91,6 +91,49 @@ const V_ = (f) => path.join(W.FIX, f);
     await btn(page, /Tạo mới giấy mời/); await page.waitForTimeout(6000); await closePicker(); await page.locator('button.e-tbar-btn').filter({ hasText: /Cập nhật thông tin/ }).first().click({ timeout: 6000 }).catch(() => null); const t = await W.toastPoll(page, 12); const any = await W.toasts(page); await c.ev(page, 'thong-bao');
     return V(/Vui lòng chọn biểu mẫu giấy mời!/.test(t + any), `Thông báo: «${(t + ' ' + any).trim().slice(0, 160)}».`, 'Potential Failure — chưa phân loại (nếu chữ khác: Spec mismatch, chép nguyên văn)');
   });
+  // GME_24
+  if (want('HKG_GME_24')) await gm('HKG_GME_24', '«Mở biểu mẫu» → chọn biểu mẫu → nội dung biểu mẫu hiện ở vùng soạn', async (c) => {
+    await btn(page, /Tạo mới giấy mời/);
+    await page.waitForTimeout(6000);
+    const picker = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
+    const isShown = await picker.isVisible().catch(() => false);
+    if (!isShown) {
+      await page.locator('button.e-tbar-btn').filter({ hasText: /Mở biểu mẫu/ }).first().click().catch(() => null);
+      await page.waitForTimeout(2000);
+    }
+    const forms = await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row, .ant-modal-content li').allInnerTexts().catch(() => []);
+    await c.ev(page, 'buoc4-danh-sach-bieu-mau');
+    if (!forms.length) return B('DATA', 'Không có biểu mẫu giấy mời nào để chọn (dữ liệu nghiệp vụ thiếu).');
+    const firstRow = page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').first();
+    await firstRow.click().catch(() => null);
+    await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    await page.waitForTimeout(4000);
+    await c.ev(page, 'buoc5-noi-dung-bieu-mau');
+    const body = await W.bodyText(page);
+    return V(!/50\d|Internal Server|Exception/.test(body), `Chọn biểu mẫu thành công: «${forms[0].slice(0, 80)}». Trình soạn không lỗi 5xx.`);
+  });
+  // GME_25
+  if (want('HKG_GME_25')) await gm('HKG_GME_25', 'Đã chọn biểu mẫu → «Cập nhật thông tin» → popup xác nhận → nội dung điền theo phiên', async (c) => {
+    await btn(page, /Tạo mới giấy mời/);
+    await page.waitForTimeout(6000);
+    const picker = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
+    const isShown = await picker.isVisible().catch(() => false);
+    if (!isShown) {
+      await page.locator('button.e-tbar-btn').filter({ hasText: /Mở biểu mẫu/ }).first().click().catch(() => null);
+      await page.waitForTimeout(2000);
+    }
+    const forms = await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').allInnerTexts().catch(() => []);
+    if (!forms.length) return B('DATA', 'Không có biểu mẫu để chọn cập nhật thông tin.');
+    await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').first().click().catch(() => null);
+    await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    await page.waitForTimeout(4000);
+    await page.locator('button.e-tbar-btn').filter({ hasText: /Cập nhật thông tin/ }).first().click().catch(() => null);
+    await page.waitForTimeout(2000);
+    const confirmDlg = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /thay đổi thông tin|chắc chắn/i }).first().innerText().catch(() => '');
+    await c.ev(page, 'buoc5-popup-xac-nhan');
+    const ok = /thay đổi thông tin|chắc chắn/i.test(confirmDlg);
+    return V(ok, `Popup xác nhận: «${confirmDlg.replace(/\s+/g, ' ').slice(0, 160)}».`);
+  });
   // GME_29 / GME_34
   const editorSave = async (tag) => { await btn(page, /Tạo mới giấy mời/); await page.waitForTimeout(6000); await closePicker(); const ed = await W.visibleLast(page.locator('.ant-modal-content,.ant-modal-container').filter({ hasText: /giấy mời họp/i })); await page.mouse.click(900, 260); await page.keyboard.type(`Giấy mời QA ${tag} ${RUN} GM`, { delay: 20 }); await ed.locator('button.e-tbar-btn').filter({ hasText: /^\s*Lưu\s*$/ }).first().click({ timeout: 8000 }).catch(() => null); await page.waitForTimeout(3500); };
   if (want('HKG_GME_29')) await gm('HKG_GME_29', 'Tạo giấy mời rồi Đóng form không Lưu → mở lại không có giấy mời', async (c, m, tag) => {

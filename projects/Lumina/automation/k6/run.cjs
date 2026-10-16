@@ -81,8 +81,8 @@ async function main(args){
   const accounts=accountPath?readAccounts(accountPath):null;
   const vus=Number(argument(args,'--vus',env.VUS||(accounts?accounts.length:config.vus)));
   if(!Number.isSafeInteger(vus)||vus<1)throw new Error('VUs phải là số nguyên dương.');
-  const mode=argument(args,'--mode',env.MODE||config.mode);
-  if(mode!=='crud')throw new Error('MODE không hợp lệ.');
+  const mode=argument(args,'--mode',env.MODE||config.mode||'full');
+  if(!['full','upload-processing','crud'].includes(mode))throw new Error('MODE không hợp lệ.');
   const shared=args.includes('--shared-token');
   env.AUTH_MODE=shared?'shared-token':'per-vu';
   const key=fs.readFileSync(path.join(root,'login-public-key.pem'),'utf8');

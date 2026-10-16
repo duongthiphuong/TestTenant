@@ -1,6 +1,6 @@
 param(
   [ValidateRange(1,2147483647)][int]$Vus,
-  [ValidateSet('crud')][string]$Mode = 'crud',
+  [ValidateSet('full', 'upload-processing', 'crud')][string]$Mode = 'full',
   [switch]$UseAccountFile,
   [switch]$SharedToken,
   [switch]$Inspect,
