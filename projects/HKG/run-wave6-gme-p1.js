@@ -95,18 +95,23 @@ const V_ = (f) => path.join(W.FIX, f);
   if (want('HKG_GME_24')) await gm('HKG_GME_24', '«Mở biểu mẫu» → chọn biểu mẫu → nội dung biểu mẫu hiện ở vùng soạn', async (c) => {
     await btn(page, /Tạo mới giấy mời/);
     await page.waitForTimeout(6000);
-    const picker = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
+    const picker = page.locator('.ant-modal').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
     const isShown = await picker.isVisible().catch(() => false);
     if (!isShown) {
       await page.locator('button.e-tbar-btn').filter({ hasText: /Mở biểu mẫu/ }).first().click().catch(() => null);
       await page.waitForTimeout(2000);
     }
-    const forms = await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row, .ant-modal-content li').allInnerTexts().catch(() => []);
+    const row = picker.locator('tbody tr, tr').filter({ hasText: /Giấy mời|giay_moi/ }).first();
+    const forms = (await row.count()) ? [await row.innerText()] : [];
     await c.ev(page, 'buoc4-danh-sach-bieu-mau');
     if (!forms.length) return B('DATA', 'Không có biểu mẫu giấy mời nào để chọn (dữ liệu nghiệp vụ thiếu).');
-    const firstRow = page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').first();
-    await firstRow.click().catch(() => null);
-    await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    const selectBtn = row.locator('button').filter({ hasText: /Chọn/ }).first();
+    if (await selectBtn.count()) {
+      await selectBtn.click();
+    } else {
+      await row.click().catch(() => null);
+      await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    }
     await page.waitForTimeout(4000);
     await c.ev(page, 'buoc5-noi-dung-bieu-mau');
     const body = await W.bodyText(page);
@@ -116,16 +121,22 @@ const V_ = (f) => path.join(W.FIX, f);
   if (want('HKG_GME_25')) await gm('HKG_GME_25', 'Đã chọn biểu mẫu → «Cập nhật thông tin» → popup xác nhận → nội dung điền theo phiên', async (c) => {
     await btn(page, /Tạo mới giấy mời/);
     await page.waitForTimeout(6000);
-    const picker = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
+    const picker = page.locator('.ant-modal').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last();
     const isShown = await picker.isVisible().catch(() => false);
     if (!isShown) {
       await page.locator('button.e-tbar-btn').filter({ hasText: /Mở biểu mẫu/ }).first().click().catch(() => null);
       await page.waitForTimeout(2000);
     }
-    const forms = await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').allInnerTexts().catch(() => []);
+    const row = picker.locator('tbody tr, tr').filter({ hasText: /Giấy mời|giay_moi/ }).first();
+    const forms = (await row.count()) ? [await row.innerText()] : [];
     if (!forms.length) return B('DATA', 'Không có biểu mẫu để chọn cập nhật thông tin.');
-    await page.locator('.ant-modal-content .ant-table-tbody tr.ant-table-row').first().click().catch(() => null);
-    await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    const selectBtn = row.locator('button').filter({ hasText: /Chọn/ }).first();
+    if (await selectBtn.count()) {
+      await selectBtn.click();
+    } else {
+      await row.click().catch(() => null);
+      await btn(page, /Xác nhận|Chọn|Đồng ý/i, picker);
+    }
     await page.waitForTimeout(4000);
     await page.locator('button.e-tbar-btn').filter({ hasText: /Cập nhật thông tin/ }).first().click().catch(() => null);
     await page.waitForTimeout(2000);
