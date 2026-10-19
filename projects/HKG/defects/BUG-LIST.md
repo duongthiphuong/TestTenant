@@ -203,3 +203,95 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 **Giới hạn:** Kết quả lịch sử, chưa chạy lại trong lượt log. Chỉ kết luận nút còn hiển thị; không kết luận thao tác từ chối sau đó có hiệu lực. Batch báo cleanup còn 0 phiên.
 
 **ADO:** [#8316](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8316) — đã kiểm tra trùng; dùng iteration mặc định vì sprint cấu hình đã hết hạn.
+
+---
+
+### L-10 · [Thư viện tài liệu] Bấm nút «Tạo» 2 lần nhanh tạo 2 thư mục trùng tên
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Đăng nhập `admin_A` trên `https://hopkhonggiay.ddns.net/admin/document-library`.
+2. Vào «Thư viện cá nhân» ➔ «Tài liệu của tôi».
+3. Bấm «Thư mục mới» ➔ nhập tên thư mục.
+4. Bấm liên tiếp nhanh 2 lần nút **Tạo** (double click).
+5. Quan sát lưới và request mạng gửi đi.
+
+**Mong đợi:** Nút Tạo bị disable ngay sau click đầu tiên; hệ thống chặn click đúp, chỉ tạo 1 thư mục duy nhất.
+
+**Thực tế:** Hệ thống gửi liên tiếp nhiều request POST tạo thư mục, sinh ra **2 thư mục trùng tên** trong cùng một thư mục cha.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
+**Case:** `HKG_TVT_36` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_36/HKG_TVT_36__buoc2-sau-dbl-click.png`.
+
+---
+
+### L-11 · [Thư viện tài liệu] Tải tệp lên thư mục cấp 2 bị hiển thị sai ở cả thư mục cha
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Tạo thư mục cấp 1 (`TM-A`), trong `TM-A` tạo tiếp thư mục cấp 2 (`TM-B`).
+2. Mở vào trong `TM-B`, bấm «Tải lên» một tệp PDF.
+3. Quay lại thư mục cha `TM-A` kiểm tra.
+
+**Mong đợi:** Tệp PDF chỉ nằm trong thư mục con `TM-B`. Thư mục cha `TM-A` chỉ chứa thư mục `TM-B`, không chứa tệp vừa tải.
+
+**Thực tế:** Tệp PDF xuất hiện ở cả thư mục cấp 2 (`TM-B`) và hiển thị lộn xộn ở cả thư mục cha cấp 1 (`TM-A`).
+
+**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
+**Case:** `HKG_TVT_41` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_41/HKG_TVT_41__buoc4-TM-A.png`.
+
+---
+
+### L-12 · [Thư viện tài liệu] Thao tác «Hủy duyệt» tài liệu trong Thư viện dùng chung không hiển thị đúng trạng thái
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Chọn một tài liệu đã được duyệt trong «Thư viện dùng chung».
+2. Bấm nút **«Hủy duyệt»** trên thanh công cụ.
+3. Quan sát thông báo popup và sự thay đổi trạng thái của tệp trên lưới dùng chung.
+
+**Mong đợi:** Có popup/thông báo kết quả hủy duyệt thành công; tệp chuyển trạng thái rõ ràng hoặc được thu hồi về Thư viện cá nhân theo đúng nghiệp vụ.
+
+**Thực tế:** Thao tác Hủy duyệt không có thông báo toast/popup phản hồi rõ ràng; hệ thống xóa mất tệp ở phía hiển thị dùng chung nhưng trạng thái kiểm soát luồng duyệt chưa được cập nhật tường minh.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:19:37.119Z · RUN_ID `202610191319`.
+**Case:** `HKG_TVT_86` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-19-37/evidence/HKG_TVT_86/HKG_TVT_86__buoc3-sau-huy-duyet.png`.
+
+---
+
+### L-13 · [Danh sách phiên họp] Request OData API trả về mã lỗi HTTP 400 khi thao tác lưới
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Đăng nhập quyền quản trị mở màn hình Danh sách phiên họp `/admin/meetings`.
+2. Bấm thao tác chuyển trang / lọc lưới dữ liệu phiên họp.
+3. Bắt request mạng gửi về `odata/Meetings`.
+
+**Mong đợi:** API trả về HTTP 200 kèm danh sách dữ liệu phiên họp hợp lệ.
+
+**Thực tế:** Endpoint `odata/Meetings` trả về liên tiếp 5 mã lỗi **HTTP 400 (Bad Request)**, khiến lưới hiển thị 0 dòng.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
+**Case:** `HKG_DSP_37` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_37/HKG_DSP_37__ket-qua.png`.
+
+---
+
+### L-14 · [Danh sách phiên họp] Checkbox «Chọn tất cả» đếm sai số lượng dòng (11/10 dòng)
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Mở danh sách phiên họp ở trang có 10 dòng dữ liệu.
+2. Tick chọn vào ô checkbox **«Chọn tất cả»** ở đầu bảng.
+3. Đếm số dòng được đánh dấu chọn trong DOM.
+
+**Mong đợi:** Chỉ đánh dấu đúng 10 dòng đang hiển thị trên trang hiện tại.
+
+**Thực tế:** Hệ thống tick chọn thành **11 dòng** (bị đếm dư 1 phần tử ẩn hoặc header/ghost row).
+
+**Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
+**Case:** `HKG_DSP_23` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_23/HKG_DSP_23__ket-qua.png`.

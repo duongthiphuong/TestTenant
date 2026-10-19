@@ -76,6 +76,12 @@ async function main(args){
   const config=JSON.parse(fs.readFileSync(path.resolve(root,env.LUMINA_CONFIG||'config.json'),'utf8'));
   const k6=findK6(env);
 
+  const rawTarget = argument(args, '--target', argument(args, '--base-url', env.LUMINA_BASE_URL || config.baseUrl));
+  if(rawTarget){
+    env.LUMINA_BASE_URL = rawTarget;
+    env.LUMINA_TARGET_DU_KIEN = rawTarget.replace(/\/$/, '');
+  }
+
   const rawDuration = argument(args, '--duration', argument(args, '--hold', env.HOLD_DURATION || env.DURATION || config.hold || '5m'));
   const holdDuration = formatDuration(rawDuration, '5m');
   env.HOLD_DURATION = holdDuration;

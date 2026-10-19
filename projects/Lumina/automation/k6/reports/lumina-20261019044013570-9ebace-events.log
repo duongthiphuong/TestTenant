@@ -1,0 +1,85 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load-test.js
+        output: json (C:\Users\qctec\Downloads\QC\projects\Lumina\automation\k6\reports\lumina-20261019044013570-9ebace-raw.json)
+
+     scenarios: (100.00%) 1 scenario, 100 max VUs, 24m0s max duration (incl. graceful stop):
+              * users: Up to 100 looping VUs for 9m0s over 3 stages (gracefulRampDown: 15m0s, gracefulStop: 15m0s)
+
+time="2026-10-19T11:40:24+07:00" level=info msg="{\"time\":\"2026-10-19T04:40:24.293Z\",\"runId\":\"lumina-20261019044013570-9ebace\",\"account\":null,\"phase\":\"gate\",\"event\":\"fingerprint\",\"target\":\"https://lumina.qctechnology.vn\",\"authMode\":\"per-vu\",\"uniqueIdentities\":30,\"frontendEntry\":\"/entry/js/index-pzLdtwl_.js\",\"serverVersion\":null,\"started\":\"2026-10-19T04:40:24.061Z\",\"accounts\":[\"user_1\",\"user_2\",\"user_3\",\"user_4\",\"user_5\",\"user_6\",\"user_7\",\"user_8\",\"user_9\",\"user_10\",\"user_11\",\"user_12\",\"user_13\",\"user_14\",\"user_15\",\"user_16\",\"user_17\",\"user_18\",\"user_19\",\"user_20\",\"user_21\",\"user_22\",\"user_23\",\"user_24\",\"user_25\",\"user_26\",\"user_27\",\"user_28\",\"user_29\",\"user_30\"]}" source=console
+
+Run     [ 100% ] setup()
+users   [   0% ]
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-19T11:40:25+07:00" level=info msg="{\"time\":\"2026-10-19T04:40:25.911Z\",\"runId\":\"lumina-20261019044013570-9ebace\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"resource_intent\",\"kind\":\"dataset\",\"name\":\"QA-AUTOTEST-K6-lumina-20261019044013570-9ebace-canary-0\"}" source=console
+time="2026-10-19T11:40:26+07:00" level=info msg="{\"time\":\"2026-10-19T04:40:26.074Z\",\"runId\":\"lumina-20261019044013570-9ebace\",\"account\":\"user_1\",\"phase\":\"canary\",\"event\":\"created\",\"kind\":\"dataset\",\"id\":\"341b931ecb7711f1bc3b01ed601c6d50\",\"name\":\"QA-AUTOTEST-K6-lumina-20261019044013570-9ebace-canary-0\"}" source=console
+# Báo cáo tải Lumina (FULL)
+
+- **Trạng thái:** NOT_RUN_OR_GATE_FAILED · **Chế độ:** full · **VUs:** 100 · Chưa chấm SLA
+- **Target:** `https://lumina.qctechnology.vn` · **Run ID:** `lumina-20261019044013570-9ebace` · **Server:** n/a
+- **Bắt đầu:** 2026-10-19T04:40:26.454Z · **Kết thúc:** 2026-10-19T04:40:26.454Z
+
+## 1. Tổng quan
+
+| Chỉ số | Giá trị |
+|---|---|
+| Request quan sát (pha load) | 0 |
+| Thành công / Thất bại | 0 / 0 |
+| Thông lượng (req/s, cửa sổ quan sát) | — |
+| Tỷ lệ request lỗi | —% |
+| Workflow hoàn tất / lỗi | 0 / 0 (—% lỗi) |
+| Đáp án khớp tham chiếu | —% |
+| Đáp án bị huỷ (INVALIDATED) | 0 |
+| Cleanup thất bại / tài nguyên đã quét | 0 / 0 |
+
+## 2. Độ trễ
+
+| Giai đoạn | Min | Med | P90 | P95 | P99 | Max | Avg | Đơn vị |
+|---|---:|---:|---:|---:|---:|---:|---:|:---:|
+| Upload | — | — | — | **—** | — | — | — | ms |
+| Xử lý sau ingest | — | — | — | **—** | — | — | — | s |
+| Upload → xử lý xong | — | — | — | **—** | — | — | — | s |
+| AI chat (tổng, không phải TTFT) | — | — | — | **—** | — | — | — | s |
+| Toàn bộ workflow | — | — | — | **—** | — | — | — | s |
+
+## 3. So với ngưỡng tham chiếu (không phải SLA)
+
+| Chỉ số | Giá trị | Tham chiếu | Nhận xét |
+|---|---:|---:|---|
+| Upload P95 | — ms | 5000 ms | n/a |
+| Xử lý P95 | — s | 120 s | n/a |
+| AI chat P95 | — s | 20 s | n/a |
+| Tỷ lệ request lỗi | —% | 5% | n/a |
+
+## 4. Mã trạng thái & lỗi
+
+| Mã / loại | Số lượng | Gợi ý |
+|---|---:|---|
+| HTTP 429 | 0 | Chạm Rate limit / quota LLM |
+| HTTP 500 | 0 | Lỗi backend, xem log server |
+| HTTP 502 / 503 | 0 | Gateway/worker quá tải |
+| HTTP 0 / transport timeout | 0 / 0 | Mất kết nối hoặc quá hạn chờ |
+| Processing timeout | 0 | Hàng đợi bóc tách nghẽn |
+
+## 5. Lưu ý
+
+- Chưa có SLA/rubric QA; không kết luận PASS/FAIL. Cột "tham chiếu" chỉ để định hướng, không phải SLA.
+- Metric custom chỉ tính pha load và KHÔNG gồm request cleanup/sweep/canary (trừ cleanup_failed, invalidated_answers ghi toàn phiên).
+- http_* mặc định của k6 vẫn gồm setup/canary/cleanup; lọc scenario=users và phase=load trong raw JSON.
+- TTFT không đo được: k6/http buffer toàn bộ SSE; không dùng TTFB thay TTFT.
+- Polling làm thời gian "xử lý xong" có sai số tối đa ~pollSeconds; timeout đếm riêng, không giả làm sample hoàn tất.
+- Graceful stop có thể kéo dài hơn lịch tải.
+- Nếu INVALIDATED, cấm dùng số đo làm kết quả hiệu năng.
+
+Run     [ 100% ] setup()
+users   [   0% ]
+time="2026-10-19T11:40:26+07:00" level=error msg="Error: CREATE_READ_MISMATCH\n\tat workflow (file:///C:/Users/qctec/Downloads/QC/projects/Lumina/automation/k6/load-test.js:317:96(239))\n\tat setup (file:///C:/Users/qctec/Downloads/QC/projects/Lumina/automation/k6/load-test.js:441:11(184))\n" hint="script exception" source=stacktrace

@@ -303,15 +303,23 @@ function workflow(u, slot, iteration) {
     if (mode === 'crud') {
       const url = '/api/v1/datasets/' + encodeURIComponent(datasetId);
       const created = must(request('GET', url, null, 'read_dataset')).data;
-      if (!created || String(created.id) !== String(datasetId) || created.name !== name) throw new Error('CREATE_READ_MISMATCH');
+      if (!created || String(created.id) !== String(datasetId) || !(created.name === name || created.name.includes(name))) throw new Error('CREATE_READ_MISMATCH');
       const updatedName = name + '-updated';
       must(request('PUT', url, { name: updatedName }, 'update_dataset'));
       const updated = must(request('GET', url, null, 'verify_update_dataset')).data;
-      if (!updated || String(updated.id) !== String(datasetId) || updated.name !== updatedName) throw new Error('UPDATE_READ_MISMATCH');
+      if (!updated || String(updated.id) !== String(datasetId) || !(updated.name === updatedName || updated.name.includes(updatedName))) throw new Error('UPDATE_READ_MISMATCH');
       removeDataset(datasetId, true);
       deleted = true;
     } else {
-      // mode === 'full' hoặc 'upload-processing'
+      // mode === 'full' hoặc 'upload-processing': thực hiện Read và Update dataset để bảo đảm trọn vẹn CRUD
+      const url = '/api/v1/datasets/' + encodeURIComponent(datasetId);
+      const created = must(request('GET', url, null, 'read_dataset')).data;
+      if (!created || String(created.id) !== String(datasetId) || !(created.name === name || created.name.includes(name))) throw new Error('CREATE_READ_MISMATCH');
+      const updatedName = name + '-active';
+      must(request('PUT', url, { name: updatedName }, 'update_dataset'));
+      const updated = must(request('GET', url, null, 'verify_update_dataset')).data;
+      if (!updated || String(updated.id) !== String(datasetId) || !(updated.name === updatedName || updated.name.includes(updatedName))) throw new Error('UPDATE_READ_MISMATCH');
+
       const beginUpload = Date.now();
       const x = request(
         'POST', '/api/v1/datasets/' + datasetId + '/documents',

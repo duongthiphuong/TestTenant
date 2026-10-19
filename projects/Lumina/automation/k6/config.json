@@ -1,6 +1,6 @@
 {
-  "baseUrl": "https://lumina-qctechnology.qchub.vn",
-  "frontendEntry": "/entry/js/index-Cmy7v6nl.js",
+  "baseUrl": "https://lumina.qctechnology.vn",
+  "frontendEntry": "/entry/js/index-pzLdtwl_.js",
   "mode": "full",
   "vus": 50,
   "rampUp": "30s",
@@ -16,6 +16,6 @@
   "environment": "test",
   "loadAllowed": true,
   "mutationsAllowed": true,
-  "approvedWindowStart": "2026-10-16T16:00:00+07:00",
-  "approvedWindowEnd": "2026-10-16T20:00:00+07:00"
+  "approvedWindowStart": "2026-10-19T00:00:00+07:00",
+  "approvedWindowEnd": "2026-10-19T23:59:59+07:00"
 }
