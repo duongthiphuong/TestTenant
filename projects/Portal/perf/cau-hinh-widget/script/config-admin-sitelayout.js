@@ -15,38 +15,43 @@ const BASE_URL = __ENV.TARGET_URL || 'https://qc-test.qchub.vn';
 const USERNAME = __ENV.QC_USER || 'quantriqc';
 const PASSWORD = __ENV.QC_PASS || '';
 
+const TEST_MODE = __ENV.TEST_MODE || 'smoke';
+const TARGET_CCU = Number(__ENV.TARGET_CCU || 300);
+const HOLD_DURATION = __ENV.HOLD_DURATION || '5m';
+
 // --- Các profile kịch bản kiểm thử tải ---
-export const options = {
-  scenarios: {
-    // 1. Smoke test: 1 VU chạy 1 vòng để kiểm tra tính đúng đắn của kịch bản
-    smoke: {
-      executor: 'per-vu-iterations',
-      vus: 1,
-      iterations: 1,
-      maxDuration: '1m',
-      startTime: '0s',
-    },
-    // 2. Load test (mặc định tắt, kích hoạt qua cờ k6 khi test tải đồng thời)
-    /*
-    load_test: {
-      executor: 'ramping-vus',
-      startVUs: 1,
+export const options = TEST_MODE === 'load'
+  ? {
       stages: [
-        { duration: '30s', target: 5 },   // Ramp-up 5 VUs
-        { duration: '1m',   target: 10 },  // Duy trì 10 VUs
-        { duration: '30s', target: 0 },   // Ramp-down
+        { duration: '1m', target: Math.floor(TARGET_CCU * 0.3) }, // Ramp 30% (90 VUs)
+        { duration: '2m', target: TARGET_CCU },                   // Ramp 100% CCU (300 VUs)
+        { duration: HOLD_DURATION, target: TARGET_CCU },           // Giữ tải đỉnh 300 CCU
+        { duration: '1m', target: 0 },                            // Hạ tải về 0
       ],
-      gracefulRampDown: '10s',
-    },
-    */
-  },
-  thresholds: {
-    http_req_failed: ['rate<0.05'], // Tỷ lệ lỗi HTTP dưới 5%
-    'admin_view_sitelayout_duration': ['p(95)<2500'], // Xem trang cấu hình dưới 2.5s
-    'admin_save_sitelayout_duration': ['p(95)<3000'], // Lưu cấu hình dưới 3s
-    'admin_sitelayout_error_rate': ['rate<0.05'],
-  },
-};
+      thresholds: {
+        http_req_failed: ['rate<0.05'], // Tỷ lệ lỗi HTTP dưới 5%
+        'admin_view_sitelayout_duration': ['p(95)<3000'], // Xem trang cấu hình dưới 3s
+        'admin_save_sitelayout_duration': ['p(95)<4000'], // Lưu cấu hình dưới 4s
+        'admin_sitelayout_error_rate': ['rate<0.05'],
+      },
+    }
+  : {
+      scenarios: {
+        smoke: {
+          executor: 'per-vu-iterations',
+          vus: 1,
+          iterations: 1,
+          maxDuration: '2m',
+          startTime: '0s',
+        },
+      },
+      thresholds: {
+        http_req_failed: ['rate<0.05'],
+        'admin_view_sitelayout_duration': ['p(95)<2500'],
+        'admin_save_sitelayout_duration': ['p(95)<3000'],
+        'admin_sitelayout_error_rate': ['rate<0.05'],
+      },
+    };
 
 /**
  * Hàm hỗ trợ parse toàn bộ form fields từ HTML form của SiteLayout

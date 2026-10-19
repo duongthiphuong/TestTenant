@@ -45,7 +45,7 @@ projects/Portal/perf/cau-hinh-widget/
 | `TARGET_URL` / `BASE_URL` | Không | `https://qc-test.qchub.vn` | Domain mục tiêu kiểm thử |
 | `SAVE_ACTION` | Không | `draft` | Cho `config-widget.js`: `draft` (Lưu nháp) hoặc `publish` (Lưu hẳn) |
 | `TEST_MODE` | Không | `smoke` | `smoke` (1 VU, 1 iter) hoặc `load` (ramp-up CCU) |
-| `TARGET_CCU` | Không | `30` | Mức tải CCU tối đa khi chạy ở chế độ `load` |
+| `TARGET_CCU` | Không | `300` | Mức tải CCU tối đa khi chạy ở chế độ `load` |
 | `HOLD_DURATION` | Không | `5m` | Thời gian duy trì mức tải đỉnh |
 
 ---
@@ -59,6 +59,18 @@ projects/Portal/perf/cau-hinh-widget/
 & "C:\Program Files\k6\k6.exe" run `
   -e QC_USER=quantriqc `
   -e QC_PASS="Qc@06#286" `
+  projects/Portal/perf/cau-hinh-widget/script/config-admin-sitelayout.js
+```
+
+#### 2. Chạy Đo Tải 300 CCU Đồng Thời (Load Test Mode)
+Mô phỏng ramp-up lên 300 CCU cùng truy cập và lưu cấu hình giao diện trong 5 phút:
+```powershell
+& "C:\Program Files\k6\k6.exe" run `
+  -e QC_USER=quantriqc `
+  -e QC_PASS="Qc@06#286" `
+  -e TEST_MODE=load `
+  -e TARGET_CCU=300 `
+  -e HOLD_DURATION=5m `
   projects/Portal/perf/cau-hinh-widget/script/config-admin-sitelayout.js
 ```
 *(Kịch bản tự động sao lưu giá trị cũ trước khi sửa và revert lại ngay sau khi hoàn thành, tuân thủ nghiêm ngặt Data Integrity D-01/D-02).*
@@ -75,14 +87,14 @@ projects/Portal/perf/cau-hinh-widget/
   projects/Portal/perf/cau-hinh-widget/script/config-widget.js
 ```
 
-#### 2. Chạy Đo Tải Nâng Dần CCU (Load Test Mode)
-Mô phỏng 30 CCU cùng thao tác sửa widget và bấm Save đồng thời trong 5 phút:
+#### 2. Chạy Đo Tải 300 CCU Đồng Thời (Load Test Mode)
+Mô phỏng 300 CCU cùng thao tác sửa widget và bấm Save đồng thời trong 5 phút:
 ```powershell
 & "C:\Program Files\k6\k6.exe" run `
   -e QC_USER=quantriqc `
   -e QC_PASS="Qc@06#286" `
   -e TEST_MODE=load `
-  -e TARGET_CCU=30 `
+  -e TARGET_CCU=300 `
   -e HOLD_DURATION=5m `
   projects/Portal/perf/cau-hinh-widget/script/config-widget.js
 ```

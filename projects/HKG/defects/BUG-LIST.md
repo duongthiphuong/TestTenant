@@ -295,3 +295,22 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
 **Case:** `HKG_DSP_23` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_23/HKG_DSP_23__ket-qua.png`.
+
+---
+
+### L-15 · [Trang chủ / Quản lý tài khoản] Truy cập trang thông tin tài khoản /Account/Manage trả về lỗi HTTP 500
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Đăng nhập tài khoản người dùng (vd: `chu_tri`, `admin_A`).
+2. Mở đường dẫn trang quản lý thông tin tài khoản: `https://hopkhonggiay.ddns.net/Account/Manage`.
+3. Quan sát phản hồi mạng và giao diện hiển thị.
+
+**Mong đợi:** Trang Quản lý tài khoản cá nhân (My profile / My account) hiển thị thông tin hợp lệ, phản hồi HTTP 200 OK.
+
+**Thực tế:** Endpoint `/Account/Manage` trả về mã lỗi **HTTP 500 (Internal Server Error)**, giao diện không tải được thông tin tài khoản.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net/Account/Manage` · commit `5823431` · 2026-10-19T10:53:05.109Z.
+**Case:** `HKG_TCH_16` · **Bằng chứng:** `projects/HKG/results/w7-tch-rest-2026-10-19T10-53-05/`.
+

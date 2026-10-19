@@ -35,7 +35,7 @@ const SHOULD_PUBLISH = SAVE_ACTION.toLowerCase() === 'publish';
 
 // Chế độ đo tải: 'smoke' (1 VU) hoặc 'load' (ramp-up CCU)
 const TEST_MODE = __ENV.TEST_MODE || 'smoke';
-const TARGET_CCU = Number(__ENV.TARGET_CCU || 30);
+const TARGET_CCU = Number(__ENV.TARGET_CCU || 300);
 const HOLD_DURATION = __ENV.HOLD_DURATION || '5m';
 
 const PAGE_ID = __ENV.PAGE_ID || '4etp00001homepage0000001';
