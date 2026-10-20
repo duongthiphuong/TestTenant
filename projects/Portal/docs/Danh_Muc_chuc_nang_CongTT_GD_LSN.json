@@ -1,0 +1,2114 @@
+{
+  "title": "Cổng thông tin giáo dục tỉnh Lạng Sơn - Danh mục chức năng",
+  "source": "Danh_Muc_chuc_nang_CongTT_GD_LSN.docx",
+  "summary": {
+    "totalSubsystems": 11,
+    "totalFeatureGroups": 67,
+    "totalDetailedFeatures": 395
+  },
+  "overview": [
+    {
+      "stt": "I",
+      "name": "Quản lý thông tin tổng quan, chuyên ngành và đa phương tiện",
+      "detail": "Hệ thống cho phép quản trị toàn diện các loại hình thông tin, bài viết và đa phương tiện:\n+ Quản lý tin tức, Văn bản pháp quy, FAQ: Xem, thêm mới, sửa, xóa, chuyển đổi trạng thái, ẩn/hiện, tìm kiếm, sắp xếp và xuất excel.\n+ Quản lý Đề tài khoa học: Thêm/sửa/xóa đề tài; Phê duyệt và chuyển trạng thái (Đang thực hiện, Đã nghiệm thu); Lọc theo năm, cấp quản lý, chủ nhiệm đề tài.\n+ Quản lý Nhân sự: Thêm/cập nhật hồ sơ/quá trình công tác; Phân bổ và chuyển công tác nhân sự theo phòng ban; Xuất excel báo cáo.\n+ Quản lý Multimedia (Video clip, Thư viện ảnh, Slide ảnh): Thêm mới (upload), sửa, xóa, ẩn/hiện, đồng bộ dữ liệu và sắp xếp thứ tự chạy của slide.\n+ Quản lý tài liệu & Infographic: Thêm mới, sửa/thay thế file, gắn tags/danh mục cho infographic, chuyển trạng thái ẩn/hiện\n+ Hỗ trợ xem trực tiếp tài liệu Word (doc, docx), Excel (xls, xlsx) và PDF ngay trên giao diện web của hệ thống, không phụ thuộc vào công cụ bên thứ ba như Google Docs, OneDrive…\n+ GraphQL API: Hệ thống cung cấp GraphQL API làm cổng dữ liệu mở, cho phép các hệ thống, ứng dụng di động, cổng dịch vụ và đơn vị thứ ba truy xuất dữ liệu tin tức, văn bản, thông báo của Sở để hiển thị trên hệ thống của mình mà không cần phát triển tích hợp riêng cho từng bên.\n+ Quản lý lịch cán bộ: Xem, thêm mới, sửa, xóa, ẩn/hiện và chuyển đổi trạng thái lịch công tác cán bộ; Tìm kiếm, sắp xếp và xuất excel danh sách.\n+ Full-text Search nâng cao: Tìm kiếm toàn văn trong nội dung bài viết và file đính kèm (PDF, Word); hỗ trợ gợi ý từ khóa, tìm gần đúng, lọc kết quả theo nhiều tiêu chí (chuyên mục, thời gian, loại nội dung)."
+    },
+    {
+      "stt": "II",
+      "name": "Quản trị danh mục và cấu trúc hiển thị",
+      "detail": "Cung cấp khả năng khai báo và điều chỉnh cấu trúc cổng thông tin:\n+ Quản lý cây chuyên mục: Xem, thêm mới (danh mục cha/con), sửa, xóa, tìm kiếm cây chuyên mục.\n+ Quản lý khai báo: Thêm/sửa/xóa các tham số, hạng mục khai báo hệ thống/tin tức.\n+ Quản lý banner, liên kết: Thêm mới, sửa (hình ảnh, đường dẫn), cấu hình vị trí hiển thị banner trên giao diện, bật/tắt trạng thái hiển thị.\n+ Content Types tùy biến: Quản trị viên có thể tự khai báo loại thông tin mới (ví dụ: Cuộc thi, Học bổng, Lịch tuyển sinh, Thông báo nội bộ...) với bộ trường dữ liệu riêng theo đặc thù từng loại, không phải phụ thuộc vào nhà cung cấp khi phát sinh nhu cầu mới."
+    },
+    {
+      "stt": "III",
+      "name": "Kênh tương tác, dịch vụ và tiện ích trực tuyến",
+      "detail": "Cung cấp các công cụ tương tác đa chiều với người dùng và quản lý nhuận bút:\n+ Quản lý Hỏi đáp & Góp ý: Xem, sửa, trả lời hỏi đáp trực tuyến, xóa, chuyển đổi trạng thái.\n+ Quản lý ý kiến người đọc: Xem chi tiết, duyệt/bỏ duyệt hiển thị lên trang, trả lời, xóa, đánh dấu spam/chặn tài khoản bình luận.\n+ Thăm dò ý kiến: Thêm câu hỏi/phương án trả lời, đóng/mở đợt thăm dò, xem biểu đồ thống kê kết quả.\n+ Quản lý tin thư: Soạn mẫu tin thư, quản lý danh sách email đăng ký, cấu hình gửi tự động/thủ công, xem tỷ lệ gửi thành công.\n+ Quản lý nhuận bút: Thiết lập định mức/hệ số theo loại bài, chấm nhuận bút cho từng bài viết, lọc/duyệt thanh toán nhuận bút theo tháng/quý và xuất bảng kê."
+    },
+    {
+      "stt": "IV",
+      "name": "Quản trị người sử dụng và phân quyền",
+      "detail": "Quản lý chi tiết hồ sơ tài khoản và phân quyền bảo mật hệ thống:\n+ Tài khoản người dùng: Thêm mới, cập nhật, xóa, khóa/mở khóa, đổi mật khẩu và cập nhật phân quyền.\n+ Phân quyền đặc thù: Tạo tài khoản và phân quyền thao tác theo các vai trò khác nhau như: Phóng viên, Biên tập viên, Tổng biên tập....\n+ Nhật ký hệ thống (Log): Xem lịch sử đăng nhập, thống kê tương tác, tìm kiếm log bằng từ khóa/mật mã, xem chi tiết và xuất excel danh sách log để giám sát."
+    },
+    {
+      "stt": "V",
+      "name": "Quản trị hệ thống (Cài đặt & Cấu hình lõi)",
+      "detail": "Cung cấp công cụ thiết lập các thông số hoạt động của Cổng thông tin:\n+ Cài đặt nâng cao: Bật/tắt yêu cầu kiểm duyệt, bật/tắt khóa không cho copy nội dung, Admin timeout, bật/tắt kiểm duyệt bình luận, tự động duyệt bài đẩy lên, cố định khung website.\n+ Cấu hình hệ thống: Cấu hình tiêu đề website/tiêu đề rút gọn, nội dung chân trang, thông tin đơn vị chủ quản, điều khoản sử dụng, logo, favicon, ảnh đại diện bài viết.\n+ Liên hệ & Thông báo: Duyệt, trả lời, quản lý danh sách các thông tin liên hệ và thông báo."
+    },
+    {
+      "stt": "VI",
+      "name": "Quản trị giao diện & Cá nhân hóa hiển thị",
+      "detail": "Cho phép can thiệp vào giao diện và hỗ trợ tiện ích cho người đọc:\n+ Sao lưu giao diện: Thêm mới bản sao lưu, khôi phục lại giao diện từ bản sao lưu và quản lý danh sách sao lưu.\n+ Hỗ trợ người đọc (Cá nhân hóa): Tăng/giảm kích thước font chữ nội dung bài; Tăng/giảm độ tương phản (đổi màu nền và màu chữ) trong bài viết; Khôi phục thiết lập hiển thị về mặc định.\n+ Quản lý bảng dữ liệu: Thêm mới bảng vào trang/bài viết, chỉnh sửa cấu trúc (thêm/sửa/xóa dòng, cột), tùy chỉnh định dạng (màu sắc, viền bảng).\n+ Thông tin liên hệ: Cấu hình địa chỉ, SĐT, Email, Fax, và cấu hình hiển thị bản đồ Google Maps ở chân trang."
+    },
+    {
+      "stt": "VII",
+      "name": "Quản trị nội dung và quy trình tòa soạn (Xuất bản)",
+      "detail": "Kiểm soát chặt chẽ quy trình viết bài và xuất bản thông tin:\n+ Hỗ trợ soạn thảo: In bài viết, lưu Bản nháp (chỉ tác khoản tác giả nhìn thấy bài), đính kèm tệp đa phương tiện (Ảnh, Video, Tệp văn bản) vào bài.\n+ Gán chuyên mục: Phân loại và quản trị bài viết theo một hoặc\n+ Workflow Engine: Cho phép thiết kế quy trình phê duyệt nhiều cấp tùy nghiệp vụ, thay vì cố định một quy trình duy nhất.\n+ Version History: Lưu vết toàn bộ phiên bản chỉnh sửa của bài viết và văn bản, cho phép xem lịch sử thay đổi, so sánh giữa các phiên bản và phục hồi về bất kỳ phiên bản nào trước đó, đáp ứng yêu cầu kiểm tra. nhiều chuyên mục, lọc thống kê bài viết theo chuyên mục.\n+ Kiểm duyệt bài viết: Xem danh sách bài chờ duyệt/bị trả lại; Trả lại bài viết không đạt yêu cầu cho tác giả; Xuất bản (Duyệt) hoặc gỡ bài viết khỏi hệ thống."
+    },
+    {
+      "stt": "VIII",
+      "name": "Hệ thống Nhật ký, Báo cáo - Thống kê",
+      "detail": "Hệ thống đo lường hiệu quả hoạt động của Portal thông qua các chỉ số:\n+ Thống kê tổng quan: Theo dõi số lượng truy cập, tổng quan số bài viết, số thành viên theo các khoảng thời gian (từ ngày... đến ngày...).\n+ Báo cáo hiệu suất bài viết: Quản lý báo cáo bài viết tổng hợp, bài viết đẩy lên, báo cáo đăng bài theo tác giả, báo cáo theo loại bài viết.\n+ Thống kê chi tiết: Thống kê lượt xem chi tiết theo từng bài viết hoặc theo danh mục, cho phép tìm kiếm và xuất excel báo cáo."
+    },
+    {
+      "stt": "IX",
+      "name": "Lưu trữ dữ liệu hệ thống",
+      "detail": "Các thông số về lưu trữ dữ liệu trên hệ thống:\n+ Dung lượng đã sử dụng\n+ Dung lượng còn lại"
+    },
+    {
+      "stt": "X",
+      "name": "Hệ thống đề thi/kiểm tra/ôn luyện trên máy",
+      "detail": "Hệ thống hỗ trợ giáo viên và học sinh trong công tác kiểm tra, đánh giá và ôn luyện qua môi trường máy tính:\nNền tảng số kết nối giáo viên, học sinh và nội dung học tập trên một hệ thống thống nhất, tối ưu toàn bộ quy trình từ tạo đề, tổ chức thi, chấm điểm đến tự học, tự ôn luyện.\nChức năng cốt lõi của hệ thống\nSoạn thảo và quản lý đề thi trực tuyến, hỗ trợ nhập đề từ file Word, PDF có sẵn\nHỗ trợ nội dung đề đa dạng: văn bản, công thức toán học, bảng biểu, hình ảnh, âm thanh, video\nĐa dạng loại câu hỏi: trắc nghiệm một/nhiều đáp án, đúng – sai, điền khuyết, ghép nối, kéo thả, sắp xếp thứ tự, tự luận\nNgân hàng câu hỏi và đề thi tập trung, phân loại theo môn học, khối lớp, chương bài, mức độ khó\nSinh nhiều mã đề từ một đề gốc, tự động đảo câu hỏi và đáp án\nHỗ trợ làm bài trực tuyến và ngoại tuyến, đồng hồ đếm ngược, tự động lưu và khôi phục trạng thái làm bài\nChức năng hỗ trợ giáo viên trong công tác kiểm tra, đánh giá\nSoạn thảo câu hỏi với đầy đủ định dạng, khai báo đáp án, điểm số và lời giải\nXem trước đề thi theo đúng giao diện học sinh trước khi phát hành\nQuản lý, tìm kiếm, tái sử dụng và chia sẻ ngân hàng câu hỏi theo phân quyền\nCấu hình bài kiểm tra: thời gian mở/đóng bài, số lượt làmgiới hạn nộp, quy định xem đáp án\nChấm điểm tự động với trắc nghiệm; chấm thủ công, nhận xét và phản hồi với tự luận\nChức năng hỗ trợ học sinh trong quá trình làm bài và ôn luyện\nTheo dõi danh sách bài được giao kèm thời hạn, số lượt thực hiện và hướng dẫn\nLàm bài trên giao diện thân thiện, tối ưu cho nhiều thiết bị (máy tính, máy tính bảng, điện thoại)\nLàm bài ngoại tuyến và nộp kết quả khi có kết nối trở lại\nRà soát bài trước khi nộp; xem kết quả, đáp án và lời giải theo cấu hình của giáo viên"
+    },
+    {
+      "stt": "XI",
+      "name": "Tạo và sắp xếp thời khóa biểu",
+      "detail": "Hệ thống hỗ trợ khởi tạo, sắp xếp và quản lý thời khóa biểu một cách linh hoạt, trực quan:\n+ Khởi tạo thời khóa biểu: Thiết lập TKB cho từng lớp theo năm học; Khai báo số tiết, danh sách môn học và phân công giáo viên phụ trách; Hỗ trợ nhập dữ liệu hàng loạt từ file Excel.\n+ Sắp xếp thời khóa biểu linh hoạt: Bố trí tiết học và phân công giáo viên trực tiếp trên lưới TKB; Hoán đổi tiết giữa các ngày hoặc các lớp một cách nhanh chóng.\n+ Phát hiện xung đột: Cảnh báo khi xảy ra xung đột về tiết học (trùng giờ), giáo viên (dạy nhiều lớp cùng lúc) hoặc lớp học (xếp trùng tiết).\n+ Xuất thời khóa biểu: Xuất TKB ra nhiều định dạng file (Excel, PDF);"
+    }
+  ],
+  "subsystems": [
+    {
+      "stt": "I",
+      "name": "Quản lý thông tin tổng quan, chuyên ngành và đa phương tiện",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Quản lý tin tức",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Quản lý tin tức"
+            },
+            {
+              "stt": "1.2",
+              "name": "Xem danh sách tin tức"
+            },
+            {
+              "stt": "1.3",
+              "name": "Thêm mới tin tức"
+            },
+            {
+              "stt": "1.4",
+              "name": "Sửa tin tức"
+            },
+            {
+              "stt": "1.5",
+              "name": "Xóa 1 tin tức"
+            },
+            {
+              "stt": "1.6",
+              "name": "Xóa nhiều tin tức"
+            },
+            {
+              "stt": "1.7",
+              "name": "Chuyển đổi trạng thái tin tức"
+            },
+            {
+              "stt": "1.8",
+              "name": "Ẩn/hiện tin tức"
+            },
+            {
+              "stt": "1.9",
+              "name": "Ẩn/ hiện tin nổi bật và tiêu điểm"
+            },
+            {
+              "stt": "1.10",
+              "name": "Xem chi tiết bài viết"
+            },
+            {
+              "stt": "1.11",
+              "name": "Đồng bộ tin tức"
+            },
+            {
+              "stt": "1.12",
+              "name": "Xuất excel danh sách tin tức"
+            },
+            {
+              "stt": "1.13",
+              "name": "Sắp xếp danh sách tin tức"
+            },
+            {
+              "stt": "1.14",
+              "name": "Tìm kiếm tin tức"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý văn bản pháp quy",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Quản lý văn bản pháp quy"
+            },
+            {
+              "stt": "2.2",
+              "name": "Xem danh sách văn bản pháp quy"
+            },
+            {
+              "stt": "2.3",
+              "name": "Thêm mới văn bản pháp quy"
+            },
+            {
+              "stt": "2.4",
+              "name": "Sửa văn bản pháp quy"
+            },
+            {
+              "stt": "2.5",
+              "name": "Xóa 1 văn bản pháp quy"
+            },
+            {
+              "stt": "2.6",
+              "name": "Xóa nhiều văn bản pháp quy"
+            },
+            {
+              "stt": "2.7",
+              "name": "Chuyển đổi trạng thái văn bản pháp quy"
+            },
+            {
+              "stt": "2.8",
+              "name": "Ẩn/hiện văn bản pháp quy"
+            },
+            {
+              "stt": "2.9",
+              "name": "Xem chi tiết bài viết"
+            },
+            {
+              "stt": "2.10",
+              "name": "Xuất excel danh sách văn bản pháp quy"
+            },
+            {
+              "stt": "2.11",
+              "name": "Đồng bộ văn bản pháp quy"
+            },
+            {
+              "stt": "2.12",
+              "name": "Tìm kiếm văn bản pháp quy"
+            },
+            {
+              "stt": "2.13",
+              "name": "Sắp xếp danh sách văn bản pháp quy"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Quản lý video clip",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Quản lý video clip"
+            },
+            {
+              "stt": "3.2",
+              "name": "Xem danh sách video clip"
+            },
+            {
+              "stt": "3.3",
+              "name": "Thêm mới video clip"
+            },
+            {
+              "stt": "3.4",
+              "name": "Sửa video clip"
+            },
+            {
+              "stt": "3.5",
+              "name": "Xóa 1 video clip"
+            },
+            {
+              "stt": "3.6",
+              "name": "Xóa nhiều video clip"
+            },
+            {
+              "stt": "3.7",
+              "name": "Chuyển đổi trạng thái video clip"
+            },
+            {
+              "stt": "3.8",
+              "name": "Ẩn/hiện video clip"
+            },
+            {
+              "stt": "3.9",
+              "name": "Xem chi tiết bài viết"
+            },
+            {
+              "stt": "3.10",
+              "name": "Xuất excel danh sách video clip"
+            },
+            {
+              "stt": "3.11",
+              "name": "Đồng bộ dữ liệu"
+            },
+            {
+              "stt": "3.12",
+              "name": "Tìm kiếm video clip"
+            },
+            {
+              "stt": "3.13",
+              "name": "Sắp xếp danh sách video clip"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Quản lý thư viện ảnh",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Quản lý thư viện ảnh"
+            },
+            {
+              "stt": "4.2",
+              "name": "Xem danh sách thư viện ảnh"
+            },
+            {
+              "stt": "4.3",
+              "name": "Thêm mới thư viện ảnh"
+            },
+            {
+              "stt": "4.4",
+              "name": "Sửa thư viện ảnh"
+            },
+            {
+              "stt": "4.5",
+              "name": "Xóa 1 thư viện ảnh"
+            },
+            {
+              "stt": "4.6",
+              "name": "Xóa nhiều thư viện ảnh"
+            },
+            {
+              "stt": "4.7",
+              "name": "Chuyển đổi trạng thái thư viện ảnh"
+            },
+            {
+              "stt": "4.8",
+              "name": "Ẩn/hiện thư viện ảnh"
+            },
+            {
+              "stt": "4.9",
+              "name": "Xem chi tiết bài viết"
+            },
+            {
+              "stt": "4.10",
+              "name": "Xuất excel danh sách thư viện ảnh"
+            },
+            {
+              "stt": "4.11",
+              "name": "Đồng bộ dữ liệu"
+            },
+            {
+              "stt": "4.12",
+              "name": "Tìm kiếm thư viện ảnh"
+            },
+            {
+              "stt": "4.13",
+              "name": "Sắp xếp danh sách thư viện ảnh"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Quản lý đề tài khoa học",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Xem danh sách đề tài khoa học"
+            },
+            {
+              "stt": "5.2",
+              "name": "Thêm mới đề tài khoa học"
+            },
+            {
+              "stt": "5.3",
+              "name": "Chỉnh sửa/Cập nhật thông tin đề tài"
+            },
+            {
+              "stt": "5.4",
+              "name": "Xóa 1/Xóa nhiều đề tài khoa học"
+            },
+            {
+              "stt": "5.5",
+              "name": "Phê duyệt/Chuyển trạng thái đề tài (Đang thực hiện, Đã nghiệm thu...)"
+            },
+            {
+              "stt": "5.6",
+              "name": "Tìm kiếm/Lọc đề tài (theo năm, cấp quản lý, chủ nhiệm đề tài)"
+            },
+            {
+              "stt": "5.7",
+              "name": "Xuất excel danh sách đề tài"
+            }
+          ]
+        },
+        {
+          "stt": "6",
+          "name": "Quản lý nhân sự",
+          "features": [
+            {
+              "stt": "6.1",
+              "name": "Xem danh sách hồ sơ nhân sự"
+            },
+            {
+              "stt": "6.2",
+              "name": "Thêm mới hồ sơ nhân sự"
+            },
+            {
+              "stt": "6.3",
+              "name": "Cập nhật thông tin/quá trình công tác của nhân sự"
+            },
+            {
+              "stt": "6.4",
+              "name": "Xóa 1/Xóa nhiều hồ sơ nhân sự"
+            },
+            {
+              "stt": "6.5",
+              "name": "Phân bổ/Chuyển công tác nhân sự theo phòng ban"
+            },
+            {
+              "stt": "6.6",
+              "name": "Tìm kiếm hồ sơ nhân sự"
+            },
+            {
+              "stt": "6.7",
+              "name": "Xuất excel báo cáo/danh sách nhân sự"
+            }
+          ]
+        },
+        {
+          "stt": "13",
+          "name": "Quản lý lịch cán bộ",
+          "features": [
+            {
+              "stt": "13.1",
+              "name": "Xem danh sách lịch cán bộ"
+            },
+            {
+              "stt": "13.2",
+              "name": "Thêm mới lịch cán bộ"
+            },
+            {
+              "stt": "13.3",
+              "name": "Sửa thông tin lịch cán bộ"
+            },
+            {
+              "stt": "13.4",
+              "name": "Xóa 1 lịch cán bộ"
+            },
+            {
+              "stt": "13.5",
+              "name": "Xóa nhiều lịch cán bộ"
+            },
+            {
+              "stt": "13.6",
+              "name": "Chuyển đổi trạng thái lịch cán bộ"
+            },
+            {
+              "stt": "13.7",
+              "name": "Ẩn/hiện lịch cán bộ"
+            },
+            {
+              "stt": "13.8",
+              "name": "Xem chi tiết lịch cán bộ"
+            },
+            {
+              "stt": "13.9",
+              "name": "Tìm kiếm lịch cán bộ"
+            },
+            {
+              "stt": "13.10",
+              "name": "Sắp xếp danh sách lịch cán bộ"
+            },
+            {
+              "stt": "13.11",
+              "name": "Xuất excel danh sách lịch cán bộ"
+            }
+          ]
+        },
+        {
+          "stt": "7",
+          "name": "Quản lý slide ảnh",
+          "features": [
+            {
+              "stt": "7.1",
+              "name": "Xem danh sách các slide ảnh"
+            },
+            {
+              "stt": "7.2",
+              "name": "Thêm mới (Upload) hình ảnh vào slide"
+            },
+            {
+              "stt": "7.3",
+              "name": "Cập nhật hình ảnh/đường dẫn của slide"
+            },
+            {
+              "stt": "7.4",
+              "name": "Xóa 1/Xóa nhiều ảnh trong slide"
+            },
+            {
+              "stt": "7.5",
+              "name": "Sắp xếp thứ tự chạy của slide ảnh"
+            },
+            {
+              "stt": "7.6",
+              "name": "Ẩn/Hiện slide ảnh"
+            }
+          ]
+        },
+        {
+          "stt": "8",
+          "name": "Quản lý infographic",
+          "features": [
+            {
+              "stt": "8.1",
+              "name": "Xem danh sách infographic"
+            },
+            {
+              "stt": "8.2",
+              "name": "Thêm mới (Upload) infographic"
+            },
+            {
+              "stt": "8.3",
+              "name": "Sửa thông tin/thay thế file infographic"
+            },
+            {
+              "stt": "8.4",
+              "name": "Xóa 1/Xóa nhiều infographic"
+            },
+            {
+              "stt": "8.5",
+              "name": "Chuyển đổi trạng thái xuất bản (Ẩn/Hiện) infographic"
+            },
+            {
+              "stt": "8.6",
+              "name": "Gắn tags/Danh mục cho infographic"
+            },
+            {
+              "stt": "8.7",
+              "name": "Tìm kiếm/Sắp xếp danh sách infographic"
+            }
+          ]
+        },
+        {
+          "stt": "9",
+          "name": "Quản lý tài liệu",
+          "features": [
+            {
+              "stt": "9.1",
+              "name": "Xem danh sách tài liệu (doc, docx, xls, xlsx, pdf)"
+            },
+            {
+              "stt": "9.2",
+              "name": "Thêm mới tài liệu"
+            },
+            {
+              "stt": "9.3",
+              "name": "Sửa tài liệu"
+            },
+            {
+              "stt": "9.4",
+              "name": "Xóa tài liệu"
+            },
+            {
+              "stt": "9.5",
+              "name": "Chuyển đổi trạng thái tài liệu"
+            },
+            {
+              "stt": "9.6",
+              "name": "Ẩn/hiện tài liệu"
+            },
+            {
+              "stt": "9.7",
+              "name": "Xem chi tiết tài liệu"
+            }
+          ]
+        },
+        {
+          "stt": "10",
+          "name": "Quản lý FAQ",
+          "features": [
+            {
+              "stt": "10.1",
+              "name": "Quản lý bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.2",
+              "name": "Xem danh sách bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.3",
+              "name": "Thêm mới bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.4",
+              "name": "Sửa bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.5",
+              "name": "Xóa 1 bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.6",
+              "name": "Xóa nhiều bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.7",
+              "name": "Chuyển đổi trạng thái bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.8",
+              "name": "Ẩn/hiện bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.9",
+              "name": "Xem chi tiết bài viết"
+            },
+            {
+              "stt": "10.10",
+              "name": "Xuất excel danh sách FAQ"
+            },
+            {
+              "stt": "10.11",
+              "name": "Tìm kiếm bài viết dạng FAQ"
+            },
+            {
+              "stt": "10.12",
+              "name": "Sắp xếp danh sách bài viết dạng FAQ"
+            }
+          ]
+        },
+        {
+          "stt": "11",
+          "name": "Cổng dữ liệu mở (GraphQL API)",
+          "features": [
+            {
+              "stt": "11.1",
+              "name": "Khai báo lược đồ dữ liệu (schema GraphQL) cho các loại nội dung"
+            },
+            {
+              "stt": "11.2",
+              "name": "Cấp khóa truy cập (API key) cho ứng dụng/đơn vị thứ ba"
+            },
+            {
+              "stt": "11.3",
+              "name": "Cấu hình giới hạn truy cập, hạn mức truy vấn theo từng khóa"
+            },
+            {
+              "stt": "11.4",
+              "name": "Nhật ký truy vấn dữ liệu (ai truy vấn, truy vấn gì, khi nào)"
+            }
+          ]
+        },
+        {
+          "stt": "12",
+          "name": "Tìm kiếm toàn văn nâng cao (Full-text Search)",
+          "features": [
+            {
+              "stt": "12.1",
+              "name": "Tìm kiếm toàn văn trong nội dung bài viết"
+            },
+            {
+              "stt": "12.2",
+              "name": "Tìm kiếm trong file đính kèm PDF, Word"
+            },
+            {
+              "stt": "12.3",
+              "name": "Gợi ý từ khóa khi gõ"
+            },
+            {
+              "stt": "12.4",
+              "name": "Tìm gần đúng (fuzzy search), bỏ dấu tiếng Việt"
+            },
+            {
+              "stt": "12.5",
+              "name": "Lọc kết quả theo chuyên mục, thời gian, loại nội dung, tác giả"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "II",
+      "name": "Quản trị danh mục và cấu trúc hiển thị",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Quản lý khai báo",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Xem danh sách các tham số/hạng mục khai báo"
+            },
+            {
+              "stt": "1.2",
+              "name": "Thêm mới khai báo hệ thống/tin tức"
+            },
+            {
+              "stt": "1.3",
+              "name": "Cập nhật/Sửa thông tin khai báo"
+            },
+            {
+              "stt": "1.4",
+              "name": "Xóa các khai báo không còn sử dụng"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý cây chuyên mục",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Xem cây chuyên mục"
+            },
+            {
+              "stt": "2.2",
+              "name": "Thêm mới chuyên mục"
+            },
+            {
+              "stt": "2.3",
+              "name": "Sửa chuyên mục"
+            },
+            {
+              "stt": "2.4",
+              "name": "Xóa cây chuyên mục"
+            },
+            {
+              "stt": "2.5",
+              "name": "Thêm danh mục con"
+            },
+            {
+              "stt": "2.6",
+              "name": "Tìm kiếm cây chuyên mục"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Quản lý banner, liên kết",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Xem danh sách banner, liên kết website"
+            },
+            {
+              "stt": "3.2",
+              "name": "Thêm mới banner/liên kết"
+            },
+            {
+              "stt": "3.3",
+              "name": "Sửa thông tin (hình ảnh, đường dẫn) banner/liên kết"
+            },
+            {
+              "stt": "3.4",
+              "name": "Xóa 1/Xóa nhiều banner, liên kết"
+            },
+            {
+              "stt": "3.5",
+              "name": "Bật/Tắt trạng thái hiển thị của banner/liên kết"
+            },
+            {
+              "stt": "3.6",
+              "name": "Cấu hình vị trí hiển thị banner trên giao diện"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Loại nội dung tùy biến (Content Types)",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Khai báo loại nội dung mới (Content Type)"
+            },
+            {
+              "stt": "4.2",
+              "name": "Định nghĩa các trường dữ liệu cho từng loại nội dung (văn bản, số, ngày, ảnh, file đính kèm, lựa chọn...)"
+            },
+            {
+              "stt": "4.3",
+              "name": "Cấu hình hiển thị, tìm kiếm, lọc theo từng trường tùy biến"
+            },
+            {
+              "stt": "4.4",
+              "name": "Cập nhật, xóa Loại nội dung khi không còn sử dụng"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "III",
+      "name": "Kênh tương tác, dịch vụ và tiện ích trực tuyến",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Quản lý ý kiến người đọc",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Xem danh sách ý kiến/bình luận của người đọc"
+            },
+            {
+              "stt": "1.2",
+              "name": "Xem chi tiết ý kiến"
+            },
+            {
+              "stt": "1.3",
+              "name": "Duyệt/Bỏ duyệt ý kiến hiển thị lên trang"
+            },
+            {
+              "stt": "1.4",
+              "name": "Trả lời ý kiến người đọc"
+            },
+            {
+              "stt": "1.5",
+              "name": "Xóa 1/Xóa nhiều ý kiến"
+            },
+            {
+              "stt": "1.6",
+              "name": "Đánh dấu spam/Chặn tài khoản bình luận"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý hỏi đáp",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Xem danh sách hỏi đáp"
+            },
+            {
+              "stt": "2.2",
+              "name": "Sửa hỏi đáp"
+            },
+            {
+              "stt": "2.3",
+              "name": "Xóa 1 hỏi đáp"
+            },
+            {
+              "stt": "2.4",
+              "name": "Xóa nhiều hỏi đáp"
+            },
+            {
+              "stt": "2.5",
+              "name": "Chuyển đổi trạng thái hỏi đáp"
+            },
+            {
+              "stt": "2.6",
+              "name": "Trả lời hỏi đáp"
+            },
+            {
+              "stt": "2.7",
+              "name": "Sắp xếp danh sách hỏi đáp"
+            },
+            {
+              "stt": "2.8",
+              "name": "Tìm kiếm hỏi đáp"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Quản lý thăm dò ý kiến",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Xem danh sách các đợt thăm dò/trưng cầu ý kiến"
+            },
+            {
+              "stt": "3.2",
+              "name": "Thêm mới câu hỏi thăm dò và các phương án trả lời"
+            },
+            {
+              "stt": "3.3",
+              "name": "Cập nhật nội dung câu hỏi/phương án"
+            },
+            {
+              "stt": "3.4",
+              "name": "Xóa đợt thăm dò ý kiến"
+            },
+            {
+              "stt": "3.5",
+              "name": "Đóng/Mở đợt thăm dò ý kiến"
+            },
+            {
+              "stt": "3.6",
+              "name": "Xem báo cáo kết quả/biểu đồ thống kê thăm dò ý kiến"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Chức năng quản lý nhuận bút",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Xem bảng kê nhuận bút theo tác giả/bài viết"
+            },
+            {
+              "stt": "4.2",
+              "name": "Thiết lập định mức/hệ số nhuận bút theo loại bài viết"
+            },
+            {
+              "stt": "4.3",
+              "name": "Chấm nhuận bút/Đánh giá hệ số cho từng bài viết"
+            },
+            {
+              "stt": "4.4",
+              "name": "Lọc/Tìm kiếm bài viết để tính nhuận bút theo tháng/quý"
+            },
+            {
+              "stt": "4.5",
+              "name": "Duyệt/Xác nhận thanh toán nhuận bút"
+            },
+            {
+              "stt": "4.6",
+              "name": "Xuất excel báo cáo/bảng thanh toán nhuận bút"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Quản lý tin thư",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Xem danh sách email người dùng đăng ký nhận tin thư"
+            },
+            {
+              "stt": "5.2",
+              "name": "Thêm mới/Xóa email khỏi danh sách nhận tin"
+            },
+            {
+              "stt": "5.3",
+              "name": "Soạn thảo nội dung/Tạo mẫu tin thư mới"
+            },
+            {
+              "stt": "5.4",
+              "name": "Cấu hình gửi tin thư tự động/thủ công đến danh sách đăng ký"
+            },
+            {
+              "stt": "5.5",
+              "name": "Xem thống kê tỷ lệ gửi thành công của chiến dịch tin thư"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "IV",
+      "name": "Quản trị người sử dụng và phân quyền",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Lịch sử đăng nhập",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Xem danh sách đăng nhập"
+            },
+            {
+              "stt": "1.2",
+              "name": "Thống kê tương tác"
+            },
+            {
+              "stt": "1.3",
+              "name": "Tìm kiếm lịch sử đăng nhập"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý danh mục phân quyền",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Cập nhật phân quyền"
+            },
+            {
+              "stt": "2.2",
+              "name": "Tìm kiếm tài khoản"
+            },
+            {
+              "stt": "2.3",
+              "name": "Sắp xếp danh sách tài khoản"
+            },
+            {
+              "stt": "2.4",
+              "name": "Quản lý phân quyền"
+            },
+            {
+              "stt": "2.5",
+              "name": "Xem danh sách phân quyền"
+            },
+            {
+              "stt": "2.6",
+              "name": "Thêm mới phân quyền"
+            },
+            {
+              "stt": "2.7",
+              "name": "Sửa phân quyền"
+            },
+            {
+              "stt": "2.8",
+              "name": "Xóa 1 phân quyền"
+            },
+            {
+              "stt": "2.9",
+              "name": "Xóa nhiều phân quyền"
+            },
+            {
+              "stt": "2.10",
+              "name": "Tìm kiếm phân quyền"
+            },
+            {
+              "stt": "2.11",
+              "name": "Sắp xếp danh sách phân quyền"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Thêm mới, sửa, xóa người dùng",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Xem danh sách tài khoản"
+            },
+            {
+              "stt": "3.2",
+              "name": "Thêm mới tài khoản"
+            },
+            {
+              "stt": "3.3",
+              "name": "Cập nhật tài khoản"
+            },
+            {
+              "stt": "3.4",
+              "name": "Xóa 1 tài khoản"
+            },
+            {
+              "stt": "3.5",
+              "name": "Xóa nhiều tài khoản"
+            },
+            {
+              "stt": "3.6",
+              "name": "Khóa/mở khóa 1 tài khoản"
+            },
+            {
+              "stt": "3.7",
+              "name": "Khóa/mở khóa nhiều tài khoản"
+            },
+            {
+              "stt": "3.8",
+              "name": "Đổi mật khẩu tài khoản"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Quản lý log",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Xem danh sách log"
+            },
+            {
+              "stt": "4.2",
+              "name": "Xem chi tiết log"
+            },
+            {
+              "stt": "4.3",
+              "name": "Lựa chọn số lượng bản ghi trên trang"
+            },
+            {
+              "stt": "4.4",
+              "name": "Xuất excel danh sách log"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Tìm kiếm log",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Nhập từ khóa, mật mã log"
+            },
+            {
+              "stt": "5.2",
+              "name": "Refresh danh sách log"
+            }
+          ]
+        },
+        {
+          "stt": "6",
+          "name": "Tạo các tài khoản người dùng và phân quyền cho các tài khoản này với vai trò khác nhau: Phóng viên, Biên tập viên, Tổng biên tập…",
+          "features": [
+            {
+              "stt": "6.1",
+              "name": "Thêm mới tài khoản"
+            },
+            {
+              "stt": "6.2",
+              "name": "Cập nhật tài khoản"
+            },
+            {
+              "stt": "6.3",
+              "name": "Phân quyền tài khoản cho các vai trò"
+            },
+            {
+              "stt": "6.4",
+              "name": "Xem danh sách tài khoản"
+            },
+            {
+              "stt": "6.5",
+              "name": "Sắp xếp danh sách tài khoản"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "V",
+      "name": "Quản trị hệ thống (Cài đặt & Cấu hình lõi)",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Quản lý cài đặt nâng cao",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Bật/ tắt yêu cầu kiểm duyệt"
+            },
+            {
+              "stt": "1.2",
+              "name": "Bật/ tắt ẩn tính năng quản trị ngay trên webiste"
+            },
+            {
+              "stt": "1.3",
+              "name": "Bật/ tắt không hỏi khi rời trang chỉnh sửa"
+            },
+            {
+              "stt": "1.4",
+              "name": "Bật/ tắt khóa không cho copy nội dung"
+            },
+            {
+              "stt": "1.5",
+              "name": "Bật/ tắt Admin time out"
+            },
+            {
+              "stt": "1.6",
+              "name": "Bật/ tắt không hỏi khi rời trang chỉnh sửa"
+            },
+            {
+              "stt": "1.7",
+              "name": "Tự động duyệt bài đẩy lên"
+            },
+            {
+              "stt": "1.8",
+              "name": "Bật/ tắt kiểm duyệt bình luận"
+            },
+            {
+              "stt": "1.9",
+              "name": "Bật/ tắt cố định khung webiste"
+            },
+            {
+              "stt": "1.10",
+              "name": "Bật/ tắt có nút lên đầu trang"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý cấu hình hệ thống",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Xem cấu hình hệ thống"
+            },
+            {
+              "stt": "2.2",
+              "name": "Cấu hình tiêu đề website"
+            },
+            {
+              "stt": "2.3",
+              "name": "Cấu hình nội dung chân trang"
+            },
+            {
+              "stt": "2.4",
+              "name": "Cấu hình đơn vị chủ quản"
+            },
+            {
+              "stt": "2.5",
+              "name": "Cấu hình điều khoản sử dụng"
+            },
+            {
+              "stt": "2.6",
+              "name": "Cấu hình logo"
+            },
+            {
+              "stt": "2.7",
+              "name": "Cấu hình logo khác"
+            },
+            {
+              "stt": "2.8",
+              "name": "Cấu hình favicon"
+            },
+            {
+              "stt": "2.9",
+              "name": "Cấu hình banner"
+            },
+            {
+              "stt": "2.10",
+              "name": "Cấu hình ảnh đại diện bài viết"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Quản trị Liên hệ",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Xem danh sách liên hệ"
+            },
+            {
+              "stt": "3.2",
+              "name": "Xóa liên hệ"
+            },
+            {
+              "stt": "3.3",
+              "name": "Phản hồi liên hệ"
+            },
+            {
+              "stt": "3.4",
+              "name": "Tìm kiếm liên hệ"
+            },
+            {
+              "stt": "3.5",
+              "name": "Xuất excel danh sách liên hệ"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Quản trị Thông báo",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Xem danh sách thông báo"
+            },
+            {
+              "stt": "4.2",
+              "name": "Xóa 1 thông báo"
+            },
+            {
+              "stt": "4.3",
+              "name": "Xóa nhiều thông báo"
+            },
+            {
+              "stt": "4.4",
+              "name": "Tìm kiếm thông báo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "VI",
+      "name": "Quản trị giao diện & Cá nhân hóa hiển thị",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Quản lý sao lưu giao diện",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Xem danh sách sao lưu giao diện"
+            },
+            {
+              "stt": "1.2",
+              "name": "Thêm mới sao lưu giao diện"
+            },
+            {
+              "stt": "1.3",
+              "name": "Khôi phục giao diện sao lưu"
+            },
+            {
+              "stt": "1.4",
+              "name": "Xóa 1 sao lưu giao diện"
+            },
+            {
+              "stt": "1.5",
+              "name": "Xóa nhiều sao lưu giao diện"
+            },
+            {
+              "stt": "1.6",
+              "name": "Tìm kiếm giao diện sao lưu"
+            },
+            {
+              "stt": "1.7",
+              "name": "Lựa chọn số lượng bản ghi trên trang"
+            },
+            {
+              "stt": "1.8",
+              "name": "Sắp xếp danh sách sao lưu giao diện"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Tăng giảm font chữ",
+          "features": [
+            {
+              "stt": "",
+              "name": "Tăng kích thước font chữ nội dung bài viết"
+            },
+            {
+              "stt": "",
+              "name": "Giảm kích thước font chữ nội dung bài viết"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Tăng giảm độ tương phản chữ trong bài viết",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Tăng/giảm độ tương phản (đổi màu nền và màu chữ) trong bài viết"
+            },
+            {
+              "stt": "3.2",
+              "name": "Khôi phục thiết lập hiển thị giao diện về mặc định"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Quản lý bảng dữ liệu",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Xem danh sách các bảng dữ liệu trên hệ thống"
+            },
+            {
+              "stt": "4.2",
+              "name": "Thêm mới bảng dữ liệu vào giao diện trang/bài viết"
+            },
+            {
+              "stt": "4.3",
+              "name": "Chỉnh sửa cấu trúc (thêm/sửa/xóa dòng, cột) của bảng"
+            },
+            {
+              "stt": "4.4",
+              "name": "Tùy chỉnh định dạng hiển thị bảng (màu sắc, viền bảng)"
+            },
+            {
+              "stt": "4.5",
+              "name": "Xóa bảng dữ liệu"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Cấu hình tiêu đề website",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Xem thông tin cấu hình tiêu đề hiện tại"
+            },
+            {
+              "stt": "5.2",
+              "name": "Cấu hình/Cập nhật tiêu đề chính của website"
+            },
+            {
+              "stt": "5.3",
+              "name": "Cấu hình tiêu đề rút gọn website"
+            }
+          ]
+        },
+        {
+          "stt": "6",
+          "name": "Cấu hình thông tin liên hệ",
+          "features": [
+            {
+              "stt": "6.1",
+              "name": "Cấu hình/Cập nhật thông tin cơ quan (Địa chỉ, SĐT, Email, Fax...) hiển thị ở chân trang"
+            },
+            {
+              "stt": "6.2",
+              "name": "Cấu hình hiển thị bản đồ (Google Maps) liên hệ"
+            },
+            {
+              "stt": "6.3",
+              "name": "Xem danh sách các tin liên hệ do người dùng gửi đến"
+            },
+            {
+              "stt": "6.4",
+              "name": "Duyệt/Trả lời các thông tin liên hệ của người dùng"
+            },
+            {
+              "stt": "6.5",
+              "name": "Xóa thông tin liên hệ không hợp lệ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "VII",
+      "name": "Quản trị nội dung và quy trình tòa soạn (Xuất bản)",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "In bài viết",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Xem trước nội dung cần in"
+            },
+            {
+              "stt": "1.2",
+              "name": "In bài viết hiển thị trên trang chủ/chi tiết bài"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Bản nháp khi tài khoản người dùng viết bài thì chỉ\ntài khoản đó nhìn thấy bài viết",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Thêm mới bài viết (Lưu bản nháp - chỉ tác giả xem được)"
+            },
+            {
+              "stt": "2.2",
+              "name": "Chỉnh sửa thông tin bài viết đang lưu nháp"
+            },
+            {
+              "stt": "2.3",
+              "name": "Gửi bài viết nháp lên cấp quản lý để chờ duyệt"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Quản trị bài viết theo chuyên mục",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Phân loại/Gán chuyên mục (một hoặc nhiều) cho bài viết"
+            },
+            {
+              "stt": "3.2",
+              "name": "Sửa đổi, cập nhật chuyên mục của bài viết"
+            },
+            {
+              "stt": "3.3",
+              "name": "Tìm kiếm/Lọc danh sách bài viết theo chuyên mục"
+            },
+            {
+              "stt": "3.4",
+              "name": "Lọc báo cáo thống kê bài viết theo chuyên mục"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Đính kèm tệp vào bài viết",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Upload và đính kèm Thư viện ảnh vào bài"
+            },
+            {
+              "stt": "4.2",
+              "name": "Upload và đính kèm Video clip vào bài"
+            },
+            {
+              "stt": "4.3",
+              "name": "Đính kèm các tệp văn bản, tài liệu liên quan"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Kiểm duyệt bài viết",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Cấu hình bật/tắt yêu cầu kiểm duyệt hệ thống"
+            },
+            {
+              "stt": "5.2",
+              "name": "Xem danh sách bài viết đang chờ duyệt"
+            },
+            {
+              "stt": "5.3",
+              "name": "Trả lại bài viết không đạt yêu cầu cho tác giả/người gửi"
+            },
+            {
+              "stt": "5.4",
+              "name": "Xem danh sách bài viết bị trả lại"
+            },
+            {
+              "stt": "5.5",
+              "name": "Xuất bản (Duyệt) hoặc gỡ bài viết khỏi hệ thống"
+            }
+          ]
+        },
+        {
+          "stt": "6",
+          "name": "Bộ xử lý quy trình nghiệp vụ (Workflow Engine)",
+          "features": [
+            {
+              "stt": "6.1",
+              "name": "Khai báo quy trình phê duyệt mới (số cấp, vai trò từng cấp)"
+            },
+            {
+              "stt": "6.2",
+              "name": "Gán quy trình phê duyệt cho từng loại nội dung/chuyên mục"
+            },
+            {
+              "stt": "6.3",
+              "name": "Cấu hình điều kiện rẽ nhánh trong quy trình (theo loại bài, độ ưu tiên)"
+            },
+            {
+              "stt": "6.4",
+              "name": "Theo dõi tiến độ phê duyệt từng bài viết theo quy trình"
+            },
+            {
+              "stt": "6.5",
+              "name": "Lịch sử thao tác phê duyệt (ai duyệt, lúc nào, ý kiến gì)"
+            }
+          ]
+        },
+        {
+          "stt": "7",
+          "name": "Lịch sử phiên bản (Version History)",
+          "features": [
+            {
+              "stt": "7.1",
+              "name": "Tự động lưu phiên bản khi bài viết/văn bản được chỉnh sửa"
+            },
+            {
+              "stt": "7.2",
+              "name": "Xem danh sách phiên bản theo thời gian của một bài viết"
+            },
+            {
+              "stt": "7.3",
+              "name": "So sánh nội dung giữa hai phiên bản"
+            },
+            {
+              "stt": "7.4",
+              "name": "Phục hồi bài viết về một phiên bản trước đó"
+            },
+            {
+              "stt": "7.5",
+              "name": "Ghi chú lý do thay đổi cho từng phiên bản"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "VIII",
+      "name": "Hệ thống Nhật ký, Báo cáo - Thống kê",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Quản lý chỉ số thống kê",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Xem thống kê tổng quan (số lượng truy cập, bài viết, thành viên)"
+            },
+            {
+              "stt": "1.2",
+              "name": "Lọc báo cáo thống kê theo thời gian (từ ngày... đến ngày...)"
+            },
+            {
+              "stt": "1.3",
+              "name": "Xem thống kê lượt xem theo bài viết/danh mục"
+            },
+            {
+              "stt": "1.4",
+              "name": "Xem thống kê số lượng tin bài đăng tải theo tác giả"
+            },
+            {
+              "stt": "1.5",
+              "name": "Xuất excel/pdf các báo cáo thống kê"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý thống kê bài viết",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Xem báo cáo thống kê bài viết"
+            },
+            {
+              "stt": "2.2",
+              "name": "Xuất excel báo cáo thống kê bài viết"
+            },
+            {
+              "stt": "2.3",
+              "name": "Tìm kiếm báo cáo thống kê bài viết"
+            },
+            {
+              "stt": "2.4",
+              "name": "Lọc xem các loại bài viết theo: Người tạo, ngày viết, ngày xuất bản, chuyên mục, tác giả, loại)"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Quản lý báo cáo bài viết tổng hợp",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Xem báo cáo bài viết tổng hợp"
+            },
+            {
+              "stt": "3.2",
+              "name": "Xuất excel báo cáo bài viết tổng hợp"
+            },
+            {
+              "stt": "3.3",
+              "name": "Tìm kiếm báo cáo bài viết tổng hợp"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Quản lý báo cáo bài viết đẩy lên",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Xem báo cáo bài viết đẩy lên"
+            },
+            {
+              "stt": "4.2",
+              "name": "Xuất excel báo cáo bài viết đẩy lên"
+            },
+            {
+              "stt": "4.3",
+              "name": "Tìm kiếm báo cáo bài viết đẩy lên"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Quản lý báo cáo bài viết theo tác giả",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Xem báo cáo bài viết theo tác giả"
+            },
+            {
+              "stt": "5.2",
+              "name": "Xuất excel báo cáo bài viết theo tác giả"
+            },
+            {
+              "stt": "5.3",
+              "name": "Tìm kiếm báo cáo bài viết theo tác giả"
+            }
+          ]
+        },
+        {
+          "stt": "6",
+          "name": "Quản lý báo cáo lượt xem chi tiết",
+          "features": [
+            {
+              "stt": "6.1",
+              "name": "Xem báo cáo thống kê lượt xem theo bài viết"
+            },
+            {
+              "stt": "6.2",
+              "name": "Xuất excel báo cáo thống kê lượt xem theo bài viết"
+            },
+            {
+              "stt": "6.3",
+              "name": "Tìm kiếm báo cáo thống kê lượt xem theo bài viết"
+            },
+            {
+              "stt": "6.4",
+              "name": "Xem báo cáo thống kê lượt xem theo danh mục"
+            },
+            {
+              "stt": "6.5",
+              "name": "Xuất excel báo cáo thống kê lượt xem theo danh mục"
+            },
+            {
+              "stt": "6.6",
+              "name": "Tìm kiếm báo cáo thống kê lượt xem theo danh mục"
+            }
+          ]
+        },
+        {
+          "stt": "7",
+          "name": "Quản lý báo cáo thống kê theo loại bài viết",
+          "features": [
+            {
+              "stt": "7.1",
+              "name": "Xem báo cáo thống kê theo loại bài viết"
+            },
+            {
+              "stt": "7.2",
+              "name": "Xuất excel báo cáo thống kê theo loại bài viết"
+            },
+            {
+              "stt": "7.3",
+              "name": "Tìm kiếm báo cáo thống kê theo loại bài viết"
+            }
+          ]
+        },
+        {
+          "stt": "8",
+          "name": "Quản lý thống kê số lượng đăng bài theo tác giả",
+          "features": [
+            {
+              "stt": "8.1",
+              "name": "Xem báo cáo thống kê số lượng đăng theo tác giả"
+            },
+            {
+              "stt": "8.2",
+              "name": "Xuất excel báo cáo thống kê số lượng đăng theo tác giả"
+            },
+            {
+              "stt": "8.3",
+              "name": "Tìm kiếm báo cáo thống kê số lượng đăng theo tác giả"
+            }
+          ]
+        },
+        {
+          "stt": "9",
+          "name": "Thống kê truy cập",
+          "features": [
+            {
+              "stt": "9.1",
+              "name": "Xem báo cáo thống kê truy cập"
+            },
+            {
+              "stt": "9.2",
+              "name": "Xuất excel báo cáo thống kê truy cập"
+            },
+            {
+              "stt": "9.3",
+              "name": "Tìm kiếm báo cáo thống kê truy cập"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "IX",
+      "name": "Lưu trữ dữ liệu hệ thống",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Thời gian lưu trữ dữ liệu: Theo thời gian sử dụng của gói dịch vụ",
+          "features": []
+        },
+        {
+          "stt": "2",
+          "name": "Dung lượng lưu trữ: 5GB",
+          "features": []
+        }
+      ]
+    },
+    {
+      "stt": "X",
+      "name": "Hệ thống đề thi/kiểm tra/ôn luyện trên máy",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Soạn thảo đề trên web",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Tạo mới đề thi/kiểm tra/ôn luyện"
+            },
+            {
+              "stt": "1.2",
+              "name": "Soạn câu hỏi với công thức Toán, hình vẽ, bảng biểu"
+            },
+            {
+              "stt": "1.3",
+              "name": "Đính kèm audio, video, hình ảnh vào câu hỏi"
+            },
+            {
+              "stt": "1.4",
+              "name": "Soạn câu hỏi trắc nghiệm một đáp án"
+            },
+            {
+              "stt": "1.5",
+              "name": "Soạn câu hỏi trắc nghiệm nhiều đáp án"
+            },
+            {
+              "stt": "1.6",
+              "name": "Soạn câu hỏi đúng/sai"
+            },
+            {
+              "stt": "1.7",
+              "name": "Soạn câu hỏi điền khuyết"
+            },
+            {
+              "stt": "1.8",
+              "name": "Soạn câu hỏi ghép cặp"
+            },
+            {
+              "stt": "1.9",
+              "name": "Soạn câu hỏi kéo thả"
+            },
+            {
+              "stt": "1.10",
+              "name": "Soạn câu hỏi sắp xếp"
+            },
+            {
+              "stt": "1.11",
+              "name": "Soạn câu hỏi tự luận"
+            },
+            {
+              "stt": "1.12",
+              "name": "Khai báo đáp án đúng, điểm số, lời giải cho từng câu"
+            },
+            {
+              "stt": "1.13",
+              "name": "Xem trước (preview) đề trước khi xuất bản"
+            },
+            {
+              "stt": "1.14",
+              "name": "Lưu nháp đề"
+            },
+            {
+              "stt": "1.15",
+              "name": "Xuất bản đề vào ngân hàng đề"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Nhập đề từ file",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Tải file đề lên hệ thống"
+            },
+            {
+              "stt": "2.2",
+              "name": "Hệ thống tự động phân tích nội dung và tạo đề"
+            },
+            {
+              "stt": "2.3",
+              "name": "Hiển thị kết quả nhận diện để giáo viên rà soát"
+            },
+            {
+              "stt": "2.4",
+              "name": "Chỉnh sửa câu hỏi, đáp án sau khi nhập"
+            },
+            {
+              "stt": "2.5",
+              "name": "Lưu đề vào ngân hàng đề"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Ngân hàng câu hỏi và đề thi",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Ngân hàng câu hỏi/đề cấp cá nhân giáo viên"
+            },
+            {
+              "stt": "3.2",
+              "name": "Ngân hàng câu hỏi/đề cấp tổ–bộ môn–trường"
+            },
+            {
+              "stt": "3.3",
+              "name": "Phân loại câu hỏi theo môn học, khối lớp"
+            },
+            {
+              "stt": "3.4",
+              "name": "Phân loại câu hỏi theo chương, bài, chủ đề"
+            },
+            {
+              "stt": "3.5",
+              "name": "Phân loại câu hỏi theo mức độ"
+            },
+            {
+              "stt": "3.6",
+              "name": "Gắn tags tùy chọn cho câu hỏi/đề"
+            },
+            {
+              "stt": "3.7",
+              "name": "Tìm kiếm câu hỏi/đề trong ngân hàng"
+            },
+            {
+              "stt": "3.8",
+              "name": "Lọc nâng cao theo nhiều tiêu chí"
+            },
+            {
+              "stt": "3.9",
+              "name": "Sao chép câu hỏi/đề giữa các ngân hàng"
+            },
+            {
+              "stt": "3.10",
+              "name": "Di chuyển câu hỏi/đề giữa các ngân hàng"
+            },
+            {
+              "stt": "3.11",
+              "name": "Sinh nhiều mã đề từ một đề gốc"
+            },
+            {
+              "stt": "3.12",
+              "name": "Cấu hình đảo thứ tự câu, đảo thứ tự đáp án"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Làm bài trên máy",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Học sinh truy cập vào bài thi/bài luyện tập được giao"
+            },
+            {
+              "stt": "4.2",
+              "name": "Hiển thị đếm ngược thời gian làm bài"
+            },
+            {
+              "stt": "4.3",
+              "name": "Tự lưu bài làm định kỳ chống mất bài khi rớt mạng"
+            },
+            {
+              "stt": "4.4",
+              "name": "Hiển thị thứ tự câu, đáp án theo cấu hình"
+            },
+            {
+              "stt": "4.5",
+              "name": "Đánh dấu câu cần xem lại"
+            },
+            {
+              "stt": "4.6",
+              "name": "Nộp bài và xem kết quả tức thì"
+            },
+            {
+              "stt": "4.7",
+              "name": "Giao diện responsive trên PC, laptop, máy tính bảng, điện thoại"
+            },
+            {
+              "stt": "4.8",
+              "name": "Xuất đề ra file để học sinh tải về làm khi không có kết nối"
+            },
+            {
+              "stt": "4.9",
+              "name": "Xuất kết quả làm bài để nộp lại cho giáo viên"
+            },
+            {
+              "stt": "4.10",
+              "name": "Xuất kết quả kèm đáp án để học sinh đối chiếu (đối với đề luyện tập)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stt": "XI",
+      "name": "Tạo và sắp xếp thời khóa biểu",
+      "groups": [
+        {
+          "stt": "1",
+          "name": "Thiết lập cấu hình thời khóa biểu",
+          "features": [
+            {
+              "stt": "1.1",
+              "name": "Khai báo năm học, học kỳ áp dụng thời khóa biểu"
+            },
+            {
+              "stt": "1.2",
+              "name": "Cấu hình số tiết/buổi học trong ngày"
+            },
+            {
+              "stt": "1.3",
+              "name": "Cấu hình các ngày học trong tuần"
+            },
+            {
+              "stt": "1.4",
+              "name": "Khai báo danh mục phòng học, cơ sở vật chất"
+            },
+            {
+              "stt": "1.5",
+              "name": "Khai báo tổ/nhóm chuyên môn và phân công giáo viên"
+            }
+          ]
+        },
+        {
+          "stt": "2",
+          "name": "Quản lý dữ liệu đầu vào",
+          "features": [
+            {
+              "stt": "2.1",
+              "name": "Nhập danh sách lớp học theo khối và năm học"
+            },
+            {
+              "stt": "2.2",
+              "name": "Nhập danh sách môn học theo khối, số tiết/tuần"
+            },
+            {
+              "stt": "2.3",
+              "name": "Nhập danh sách giáo viên và phân công môn dạy"
+            },
+            {
+              "stt": "2.4",
+              "name": "Khai báo ràng buộc giáo viên (tiết rảnh, không dạy buổi/ngày)"
+            },
+            {
+              "stt": "2.5",
+              "name": "Khai báo ràng buộc phòng học (phòng chuyên dụng, công suất)"
+            },
+            {
+              "stt": "2.6",
+              "name": "Nhập/cập nhật dữ liệu hàng loạt từ file Excel"
+            }
+          ]
+        },
+        {
+          "stt": "3",
+          "name": "Tạo và xếp thời khóa biểu tự động",
+          "features": [
+            {
+              "stt": "3.1",
+              "name": "Chạy thuật toán xếp TKB tự động dựa trên dữ liệu và ràng buộc đã khai báo"
+            },
+            {
+              "stt": "3.2",
+              "name": "Xem kết quả xếp TKB sau khi hệ thống sinh tự động"
+            },
+            {
+              "stt": "3.3",
+              "name": "Phát hiện và hiển thị xung đột (giáo viên/phòng trùng tiết)"
+            },
+            {
+              "stt": "3.4",
+              "name": "Gợi ý phương án giải quyết xung đột"
+            },
+            {
+              "stt": "3.5",
+              "name": "Lưu và đặt tên phiên bản thời khóa biểu"
+            }
+          ]
+        },
+        {
+          "stt": "4",
+          "name": "Chỉnh sửa thời khóa biểu thủ công",
+          "features": [
+            {
+              "stt": "4.1",
+              "name": "Kéo thả tiết học giữa các ô trong lưới TKB"
+            },
+            {
+              "stt": "4.2",
+              "name": "Hoán đổi tiết học giữa hai ô trong cùng hoặc khác lớp"
+            },
+            {
+              "stt": "4.3",
+              "name": "Thêm/xóa tiết học thủ công"
+            },
+            {
+              "stt": "4.4",
+              "name": "Cảnh báo xung đột tức thời khi chỉnh sửa thủ công"
+            },
+            {
+              "stt": "4.5",
+              "name": "Lưu lịch sử chỉnh sửa và hoàn tác (undo)"
+            }
+          ]
+        },
+        {
+          "stt": "5",
+          "name": "Quản lý phiên bản thời khóa biểu",
+          "features": [
+            {
+              "stt": "5.1",
+              "name": "Xem danh sách các phiên bản TKB đã lưu"
+            },
+            {
+              "stt": "5.2",
+              "name": "So sánh nội dung giữa hai phiên bản TKB"
+            },
+            {
+              "stt": "5.3",
+              "name": "Phục hồi về phiên bản TKB trước đó"
+            },
+            {
+              "stt": "5.4",
+              "name": "Kích hoạt/áp dụng phiên bản TKB chính thức"
+            },
+            {
+              "stt": "5.5",
+              "name": "Xóa phiên bản TKB không còn sử dụng"
+            }
+          ]
+        },
+        {
+          "stt": "6",
+          "name": "Hiển thị và tra cứu thời khóa biểu",
+          "features": [
+            {
+              "stt": "6.1",
+              "name": "Xem TKB theo lớp học"
+            },
+            {
+              "stt": "6.2",
+              "name": "Xem TKB theo giáo viên"
+            },
+            {
+              "stt": "6.3",
+              "name": "Xem TKB theo phòng học"
+            },
+            {
+              "stt": "6.4",
+              "name": "Lọc và tìm kiếm TKB theo nhiều tiêu chí (tuần, lớp, môn, giáo viên)"
+            },
+            {
+              "stt": "6.5",
+              "name": "Giao diện lưới trực quan, hỗ trợ cuộn và phóng to"
+            }
+          ]
+        },
+        {
+          "stt": "7",
+          "name": "Xuất và phân phối thời khóa biểu",
+          "features": [
+            {
+              "stt": "7.1",
+              "name": "Xuất TKB toàn trường ra file Excel"
+            },
+            {
+              "stt": "7.2",
+              "name": "Xuất TKB theo từng lớp/giáo viên/phòng ra file PDF"
+            },
+            {
+              "stt": "7.3",
+              "name": "In TKB trực tiếp từ hệ thống"
+            },
+            {
+              "stt": "7.4",
+              "name": "Công bố TKB lên cổng thông tin để giáo viên, học sinh tra cứu"
+            },
+            {
+              "stt": "7.5",
+              "name": "Gửi thông báo TKB đến giáo viên qua hệ thống"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

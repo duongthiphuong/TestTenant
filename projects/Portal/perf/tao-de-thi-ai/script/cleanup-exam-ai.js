@@ -1,59 +1,37 @@
 import http from 'k6/http';
-import { check } from 'k6';
-import { SharedArray } from 'k6/data';
+import { check, sleep } from 'k6';
 import crypto from 'k6/crypto';
 import encoding from 'k6/encoding';
 
 // ============================================================
-// Don dep yeu cau "Tao de thi bang AI" con sot lai sau khi chay
-// create-exam-ai.js. Chay RIENG, SAU KHI create-exam-ai.js da chay xong het
-// — xem comment dau file create-exam-ai.js de biet ly do (backend
-// eserver.qchub.vn dung CHUNG cho tat ca tenant, khong nen xen traffic xoa
-// vao luc dang do tai submit dong thoi).
-//
-// Nhan dien yeu cau cua load test qua truong "title" (suy tu ten file, LUON
-// bat dau bang "LoadTest" — xem create-exam-ai.js) tren danh sach tra ve tu
-// GET /api/app/exam-bank-analysis/in-progress (endpoint nay tra ve CA cac
-// yeu cau da THAT BAI/THANH CONG, khong chi dang xu ly — da xac nhan qua
-// capture thuc te 2026-08-05). Xoa tung yeu cau bang:
-//   DELETE /api/app/exam-bank-analysis/{requestId}
-//
-// CHUA XAC MINH: endpoint in-progress co phan trang (pagination) hay tra ve
-// TOAN BO trong 1 lan goi khong. Neu so luong yeu cau con sot rat lon (chay
-// full tenant nhieu lan khong dep don), can kiem tra lai — hien tai script
-// gia dinh tra ve day du.
-//
-// Vi du chay:
-//   k6 run -e QC_USER=... -e QC_PASS=... tao-de-thi-ai/script/cleanup-exam-ai.js
-//   k6 run -e QC_USER=... -e QC_PASS=... -e TENANT_LIMIT=1 tao-de-thi-ai/script/cleanup-exam-ai.js
+// Dọn dẹp yêu cầu "Tạo đề thi bằng AI" còn sót lại sau khi chạy
+// kịch bản create-exam-ai.js trên EdTech (eserver.qchub.vn).
+// Tuân thủ quy tắc D-01 (dọn dẹp dữ liệu test) & D-02 (verify sau cleanup).
+// Môi trường: Sở GD&ĐT Lạng Sơn (EdTech eserver.qchub.vn)
+// Tenant mục tiêu: sgddt-langson (qc-sgddt-langson.qchub.vn)
 // ============================================================
 
-const USERNAME = __ENV.QC_USER;
-const PASSWORD = __ENV.QC_PASS;
+const USERNAME = __ENV.QC_USER || 'quantri';
+const PASSWORD = __ENV.QC_PASS || '';
 
 if (!USERNAME || !PASSWORD) {
-  throw new Error('Thieu QC_USER / QC_PASS — chay: k6 run -e QC_USER=... -e QC_PASS=... tao-de-thi-ai/script/cleanup-exam-ai.js');
+  throw new Error('Thiếu biến môi trường QC_USER / QC_PASS. Chạy: k6 run -e QC_USER=... -e QC_PASS=... cleanup-exam-ai.js');
 }
 
-const TITLE_FILTER = __ENV.TITLE_FILTER || 'LoadTest';
-const TENANT_LIMIT = __ENV.TENANT_LIMIT ? Number(__ENV.TENANT_LIMIT) : null;
+const TENANT_SLUG = __ENV.TENANT_SLUG || 'sgddt-langson';
+const CLIENT_ID = `edtech-client-${TENANT_SLUG}`;
+const REDIRECT_URI = `https://${TENANT_SLUG}-etest.qchub.vn/auth/callback`;
+const ESERVER_HOST = 'https://eserver.qchub.vn';
 
-// MAC DINH dung tenants-khongmn.json — xem giai thich trong create-exam-ai.js.
-// Dat -e TENANTS_FILE=full neu can quet dep tren toan bo 633 tenant.
-const TENANTS = new SharedArray('tenants', function () {
-  const raw = __ENV.TENANTS_FILE === 'full' ? open('../../shared-data/tenants.json') : open('../../shared-data/tenants-khongmn.json');
-  const data = JSON.parse(raw);
-  return TENANT_LIMIT ? data.slice(0, TENANT_LIMIT) : data;
-});
+const TITLE_FILTER = __ENV.TITLE_FILTER || 'LoadTest';
 
 export const options = {
   scenarios: {
-    all_tenants_at_once: {
+    cleanup: {
       executor: 'per-vu-iterations',
-      exec: 'cleanupFlow',
-      vus: TENANTS.length,
+      vus: 1,
       iterations: 1,
-      maxDuration: __ENV.MAX_DURATION || '15m',
+      maxDuration: '3m',
     },
   },
   thresholds: {
@@ -62,239 +40,239 @@ export const options = {
 };
 
 function extractToken(html) {
+  if (!html) return null;
   const m = html.match(/name="__RequestVerificationToken"[^>]*value="([^"]+)"/);
   return m ? m[1] : null;
 }
 
 function extractInputValue(html, name) {
+  if (!html) return null;
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(`name="${escaped}"[^>]*?value="([^"]*)"`);
   const m = html.match(re);
   return m ? m[1].replace(/&amp;/g, '&') : null;
 }
 
-function extractFormAction(html) {
-  const m = html.match(/<form[^>]*action="([^"]+)"/);
-  return m ? m[1] : null;
-}
-
-// ---- Login SSO vao Portal — giong het create-exam-ai.js ----
-function doLogin(tenant) {
-  const signInUrl = `${tenant.baseUrl}/Portal/Sso/SignIn`;
-  const idpLoginPage = http.get(signInUrl, { tags: { name: 'Login', tenant: tenant.key }, timeout: '15s' });
-
-  const onIdpLoginPage = check(idpLoginPage, {
-    'Redirect toi trang login cua identity server': (r) => r.url.includes('auth.qchub.vn/'),
-  });
-  if (!onIdpLoginPage) {
-    console.error(`[${tenant.key}] Khong redirect toi identity server nhu ky vong — status: ${idpLoginPage.status}, url: ${idpLoginPage.url}`);
-    return { ok: false, oidcTenantSlug: null };
-  }
-
-  const token = extractToken(idpLoginPage.body);
-  const returnUrl = extractInputValue(idpLoginPage.body, 'ReturnUrl');
-  const returnUrlHash = extractInputValue(idpLoginPage.body, 'ReturnUrlHash') || '';
-  const selectedTenant = extractInputValue(idpLoginPage.body, 'SelectedTenant');
-  const prefix = extractInputValue(idpLoginPage.body, 'prefix') || '';
-  if (!token || !returnUrl || !selectedTenant) {
-    console.error(`[${tenant.key}] Khong parse duoc form login cua identity server`);
-    return { ok: false, oidcTenantSlug: null };
-  }
-
-  const oidcFormPage = http.post(
-    idpLoginPage.url,
-    {
-      ReturnUrl: returnUrl,
-      ReturnUrlHash: returnUrlHash,
-      SelectedTenant: selectedTenant,
-      prefix: prefix,
-      'LoginInput.UserNameOrEmailAddress': USERNAME,
-      'LoginInput.Password': PASSWORD,
-      'LoginInput.RememberMe': 'false',
-      Action: 'Login',
-      __RequestVerificationToken: token,
-    },
-    { tags: { name: 'IdpLogin', tenant: tenant.key }, timeout: '15s' }
-  );
-
-  const formAction = extractFormAction(oidcFormPage.body);
-  const code = extractInputValue(oidcFormPage.body, 'code');
-  const idToken = extractInputValue(oidcFormPage.body, 'id_token');
-  const state = extractInputValue(oidcFormPage.body, 'state');
-  const iss = extractInputValue(oidcFormPage.body, 'iss');
-  if (!formAction || !code || !idToken) {
-    console.error(`[${tenant.key}] Dang nhap identity server that bai — status: ${oidcFormPage.status}, url: ${oidcFormPage.url}`);
-    return { ok: false, oidcTenantSlug: null };
-  }
-
-  const finalPage = http.post(
-    formAction,
-    { code, id_token: idToken, state, iss, culture: 'en', 'ui-culture': 'en' },
-    { tags: { name: 'SigninOidcCallback', tenant: tenant.key }, timeout: '15s' }
-  );
-
-  const loginOk = check(finalPage, {
-    'Dang nhap SSO thanh cong (khong con o trang Login)': (r) => !r.url.includes('/Account/Login'),
-  });
-  if (!loginOk) {
-    console.error(`[${tenant.key}] SSO callback that bai — status: ${finalPage.status}, url: ${finalPage.url}`);
-    return { ok: false, oidcTenantSlug: null };
-  }
-  return { ok: true, oidcTenantSlug: selectedTenant };
-}
-
 function base64UrlRandom(byteLen) {
   return encoding.b64encode(crypto.randomBytes(byteLen), 'rawurl');
 }
 
-// ---- OAuth2 Authorization Code + PKCE cua app EdTech — giong het create-exam-ai.js ----
-function getExamAppToken(tenant, oidcTenantSlug) {
-  const clientId = `edtech-client-${oidcTenantSlug}`;
-  const examBaseUrl = tenant.baseUrl.replace('.langson.edu.vn', '-etest.langson.edu.vn');
-  const examHost = examBaseUrl.replace('https://', '');
-  const redirectUri = `${examBaseUrl}/auth/callback`;
-
+// 1. Thực hiện OAuth2 PKCE lấy Bearer token của EdTech eserver.qchub.vn
+function getEdTechBearerToken() {
   const codeVerifier = base64UrlRandom(32);
   const codeChallenge = crypto.sha256(codeVerifier, 'base64rawurl');
   const state = base64UrlRandom(16);
 
-  const authorizeUrl =
-    `https://auth.qchub.vn/${oidcTenantSlug}/connect/authorize` +
-    `?client_id=${encodeURIComponent(clientId)}` +
-    `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+  const authUrl =
+    `https://auth.qchub.vn/${TENANT_SLUG}/connect/authorize` +
+    `?client_id=${encodeURIComponent(CLIENT_ID)}` +
+    `&redirect_uri=${encodeURIComponent(REDIRECT_URI)}` +
     `&response_type=code` +
     `&scope=${encodeURIComponent('openid profile email roles')}` +
     `&state=${encodeURIComponent(state)}` +
     `&code_challenge=${encodeURIComponent(codeChallenge)}` +
     `&code_challenge_method=S256`;
 
-  const authorizeRes = http.get(authorizeUrl, {
-    tags: { name: 'OidcAuthorize', tenant: tenant.key },
-    timeout: '15s',
-    redirects: 0,
-  });
+  const authPage = http.get(authUrl, { tags: { name: 'GetAuthorizePage' } });
+  const token = extractToken(authPage.body);
+  const returnUrl = extractInputValue(authPage.body, 'ReturnUrl');
 
-  const location = authorizeRes.headers['Location'] || '';
-  const codeMatch = location.match(/[?&]code=([^&]+)/);
-  const authorizeOk = check(authorizeRes, {
-    'connect/authorize -> 302 co code (SSO ngam dinh thanh cong)': () => authorizeRes.status === 302 && !!codeMatch,
-  });
-  if (!authorizeOk) {
-    console.error(`[${tenant.key}] connect/authorize khong tra ve code — status: ${authorizeRes.status}, location: ${location}`);
+  const loginRes = http.post(
+    authPage.url,
+    {
+      ReturnUrl: returnUrl,
+      ReturnUrlHash: '',
+      SelectedTenant: TENANT_SLUG,
+      prefix: '',
+      'LoginInput.UserNameOrEmailAddress': USERNAME,
+      'LoginInput.Password': PASSWORD,
+      'LoginInput.RememberMe': 'false',
+      Action: 'Login',
+      __RequestVerificationToken: token,
+    },
+    { redirects: 0, tags: { name: 'IdpLogin' } }
+  );
+
+  let redirectUrl = loginRes.headers['Location'];
+  if (!redirectUrl) {
+    console.error(`[Cleanup] Đăng nhập IDP thất bại`);
     return null;
   }
-  const code = decodeURIComponent(codeMatch[1]);
+  if (!redirectUrl.startsWith('http')) {
+    redirectUrl = `https://auth.qchub.vn${redirectUrl}`;
+  }
 
+  const codeRes = http.get(redirectUrl, { redirects: 0, tags: { name: 'GetAuthCode' } });
+  const callbackLoc = codeRes.headers['Location'] || '';
+  const m = callbackLoc.match(/[?&]code=([^&]+)/);
+  if (!m) {
+    console.error(`[Cleanup] Không lấy được code từ callback`);
+    return null;
+  }
+  const code = decodeURIComponent(m[1]);
+
+  // Đổi code lấy token từ auth.qchub.vn
   const tokenRes = http.post(
-    `https://auth.qchub.vn/${oidcTenantSlug}/connect/token`,
+    `https://auth.qchub.vn/${TENANT_SLUG}/connect/token`,
     {
       grant_type: 'authorization_code',
-      redirect_uri: redirectUri,
-      code,
+      redirect_uri: REDIRECT_URI,
+      code: code,
       code_verifier: codeVerifier,
-      client_id: clientId,
+      client_id: CLIENT_ID,
     },
-    { tags: { name: 'OidcToken', tenant: tenant.key }, timeout: '15s' }
+    { tags: { name: 'OidcToken' } }
   );
-  const tokenOk = check(tokenRes, { 'connect/token -> 200': (r) => r.status === 200 });
-  if (!tokenOk) {
-    console.error(`[${tenant.key}] connect/token that bai — status: ${tokenRes.status}, body: ${tokenRes.body}`);
+
+  const tokenData = tokenRes.json();
+  if (!tokenData || !tokenData.access_token) {
+    console.error(`[Cleanup] Không lấy được access_token từ IDP`);
     return null;
   }
 
-  let tokenData;
-  try {
-    tokenData = tokenRes.json();
-  } catch (e) {
-    console.error(`[${tenant.key}] connect/token response khong phai JSON`);
-    return null;
-  }
-  if (!tokenData.access_token || !tokenData.id_token) {
-    console.error(`[${tenant.key}] connect/token thieu access_token/id_token`);
-    return null;
-  }
-
+  // Đổi token sang Bearer token nội bộ của EdTech eserver.qchub.vn
   const exchangeRes = http.post(
-    'https://eserver.qchub.vn/api/app/fe-auth/sso-token-exchange',
-    JSON.stringify({ accessToken: tokenData.access_token, idToken: tokenData.id_token, clientId, host: examHost }),
-    { headers: { 'Content-Type': 'application/json' }, tags: { name: 'SsoTokenExchange', tenant: tenant.key }, timeout: '15s' }
+    `${ESERVER_HOST}/api/app/fe-auth/sso-token-exchange`,
+    JSON.stringify({
+      accessToken: tokenData.access_token,
+      idToken: tokenData.id_token,
+      clientId: CLIENT_ID,
+      host: `${TENANT_SLUG}-etest.qchub.vn`,
+    }),
+    {
+      headers: { 'Content-Type': 'application/json' },
+      tags: { name: 'SsoTokenExchange' },
+    }
   );
-  const exchangeOk = check(exchangeRes, { 'sso-token-exchange -> 200': (r) => r.status === 200 });
-  if (!exchangeOk) {
-    console.error(`[${tenant.key}] sso-token-exchange that bai — status: ${exchangeRes.status}, body: ${exchangeRes.body}`);
-    return null;
-  }
 
-  let exchangeData;
-  try {
-    exchangeData = exchangeRes.json();
-  } catch (e) {
-    console.error(`[${tenant.key}] sso-token-exchange response khong phai JSON`);
-    return null;
-  }
-  if (!exchangeData.accessToken) {
-    console.error(`[${tenant.key}] sso-token-exchange thieu accessToken`);
-    return null;
-  }
-  return exchangeData.accessToken;
+  const exchangeData = exchangeRes.json();
+  return exchangeData ? exchangeData.accessToken : null;
 }
 
-export function cleanupFlow() {
-  const tenant = TENANTS[(__VU - 1) % TENANTS.length];
-
-  const login = doLogin(tenant);
-  if (!login.ok) {
-    return;
-  }
-
-  const token = getExamAppToken(tenant, login.oidcTenantSlug);
-  if (!token) {
-    return;
-  }
-
-  const listRes = http.get('https://eserver.qchub.vn/api/app/exam-bank-analysis/in-progress', {
-    headers: { Authorization: `Bearer ${token}` },
-    tags: { name: 'GetInProgressList', tenant: tenant.key },
-    timeout: '15s',
+export default function () {
+  console.log(`[Cleanup] Bắt đầu dọn dẹp các yêu cầu tạo đề AI (Filter: "${TITLE_FILTER}")...`);
+  const bearerToken = getEdTechBearerToken();
+  const authOk = check(bearerToken, {
+    'Xác thực OAuth2 EdTech thành công': (t) => !!t,
   });
-  if (listRes.status !== 200) {
-    console.error(`[${tenant.key}] GET in-progress that bai — status: ${listRes.status}`);
+
+  if (!authOk || !bearerToken) {
+    console.error(`[Cleanup] Không lấy được Bearer Token`);
     return;
   }
 
-  let list;
+  // 1. Lấy danh sách in-progress
+  const listRes = http.get(`${ESERVER_HOST}/api/app/exam-bank-analysis/in-progress`, {
+    headers: { Authorization: `Bearer ${bearerToken}` },
+    tags: { name: 'GetInProgressList' },
+  });
+
+  if (listRes.status !== 200) {
+    console.error(`[Cleanup] GET in-progress thất bại, status: ${listRes.status}`);
+    return;
+  }
+
+  let list = [];
   try {
     list = listRes.json();
   } catch (e) {
-    console.error(`[${tenant.key}] in-progress response khong phai JSON`);
+    console.error(`[Cleanup] Lỗi parse JSON list in-progress`);
     return;
   }
+
   if (!Array.isArray(list)) {
-    console.error(`[${tenant.key}] in-progress response khong phai mang`);
+    console.error(`[Cleanup] Danh sách in-progress không phải array: ${JSON.stringify(list)}`);
     return;
   }
 
-  const matches = list.filter((item) => item.title && item.title.startsWith(TITLE_FILTER));
+  console.log(`[Cleanup] Tổng số yêu cầu đang có trên hệ thống: ${list.length}`);
+  const matches = list.filter((item) => {
+    const titleMatch = item.title && item.title.includes(TITLE_FILTER);
+    const examTitleMatch = item.examTitle && item.examTitle.includes(TITLE_FILTER);
+    return titleMatch || examTitleMatch;
+  });
+
   if (matches.length === 0) {
-    console.log(`[${tenant.key}] Khong co yeu cau nao khop "${TITLE_FILTER}" — khong co gi de xoa`);
+    console.log(`[Cleanup] Không có yêu cầu nào chứa "${TITLE_FILTER}". Hệ thống sạch!`);
     return;
   }
 
+  console.log(`[Cleanup] Tìm thấy ${matches.length} yêu cầu khớp "${TITLE_FILTER}". Đang tiến hành xóa...`);
   let deletedCount = 0;
-  for (const item of matches) {
-    const deleteRes = http.del(`https://eserver.qchub.vn/api/app/exam-bank-analysis/${item.id}`, null, {
-      headers: { Authorization: `Bearer ${token}` },
-      tags: { name: 'DeleteExamAiRequest', tenant: tenant.key },
-      timeout: '15s',
+
+  for (let item of matches) {
+    // Nếu yêu cầu đang ở trạng thái status = 1 (Submitted), backend chặn xóa (Study:ExamBankAnalysisDeleteNotAllowed)
+    // Cần chờ background AI worker xử lý xong (chuyển sang status != 1)
+    let retries = 0;
+    while (item.status === 1 && retries < 6) {
+      console.log(`[Cleanup] Yêu cầu ${item.id} đang ở trạng thái Submitted (status=1). Đang đợi AI xử lý xong (lần thử ${retries + 1}/6)...`);
+      sleep(5);
+      retries++;
+      const pollRes = http.get(`${ESERVER_HOST}/api/app/exam-bank-analysis/in-progress`, {
+        headers: { Authorization: `Bearer ${bearerToken}` },
+      });
+      if (pollRes.status === 200) {
+        const freshList = pollRes.json() || [];
+        const freshItem = freshList.find((x) => x.id === item.id);
+        if (!freshItem) {
+          item = null;
+          break;
+        }
+        item = freshItem;
+      }
+    }
+
+    if (!item) {
+      console.log(`[Cleanup] Yêu cầu đã tự hoàn thành hoặc không còn trong danh sách in-progress.`);
+      continue;
+    }
+
+    if (item.status === 1) {
+      console.warn(`[Cleanup] Yêu cầu ${item.id} vẫn đang ở trạng thái Submitted (trong hàng đợi AI). Backend EdTech không cho phép xóa khi đang xử lý (Study:ExamBankAnalysisDeleteNotAllowed). Hãy chạy lại cleanup sau vài phút.`);
+      continue;
+    }
+
+    const delRes = http.del(`${ESERVER_HOST}/api/app/exam-bank-analysis/${item.id}`, null, {
+      headers: { Authorization: `Bearer ${bearerToken}` },
+      tags: { name: 'DeleteExamAiRequest' },
     });
-    const ok = check(deleteRes, { 'Delete -> 204': (r) => r.status === 204 });
-    if (ok) {
-      deletedCount += 1;
-      console.log(`[${tenant.key}] Da xoa yeu cau ${item.id} (title="${item.title}")`);
+
+    const isDeleted = check(delRes, {
+      'Delete yêu cầu AI -> 200 hoặc 204': (r) => r.status === 200 || r.status === 204,
+    });
+
+    if (isDeleted) {
+      deletedCount++;
+      console.log(`[Cleanup] ✓ Đã xóa yêu cầu: id=${item.id}, title="${item.title || item.examTitle}"`);
     } else {
-      console.error(`[${tenant.key}] Xoa that bai requestId=${item.id} — status: ${deleteRes.status}`);
+      console.error(`[Cleanup] ✗ Xóa thất bại id=${item.id}, status=${delRes.status}, body=${delRes.body}`);
     }
   }
 
-  console.log(`[${tenant.key}] Hoan tat cleanup — da xoa ${deletedCount}/${matches.length} yeu cau khop "${TITLE_FILTER}"`);
+  console.log(`[Cleanup] Đã xóa ${deletedCount}/${matches.length} yêu cầu.`);
+
+  // D-02: VERIFY CLEANUP (delete() -> đọc lại -> xác nhận đã mất)
+  const verifyRes = http.get(`${ESERVER_HOST}/api/app/exam-bank-analysis/in-progress`, {
+    headers: { Authorization: `Bearer ${bearerToken}` },
+    tags: { name: 'VerifyCleanup' },
+  });
+
+  if (verifyRes.status === 200) {
+    const remainingList = verifyRes.json() || [];
+    const remainingMatches = remainingList.filter((item) => {
+      const titleMatch = item.title && item.title.includes(TITLE_FILTER);
+      const examTitleMatch = item.examTitle && item.examTitle.includes(TITLE_FILTER);
+      return titleMatch || examTitleMatch;
+    });
+
+    const verifyOk = check(remainingMatches, {
+      'D-02 Verify Cleanup: Toàn bộ dữ liệu test LoadTest đã được dọn sạch': (rem) => rem.length === 0,
+    });
+
+    if (verifyOk) {
+      console.log(`[Cleanup] D-02 Verified: Đã xác nhận hệ thống hoàn toàn sạch các bản ghi test!`);
+    } else {
+      console.error(`[Cleanup] D-02 Cảnh báo: Vẫn còn ${remainingMatches.length} bản ghi chưa được dọn!`);
+    }
+  }
 }
