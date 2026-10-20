@@ -137,3 +137,30 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 ### N-20 · DHP_20: đã có thời gian còn lại, không log
 - Automation Issue: bộ đọc bỏ sót dòng Phiên họp kết thúc sau m:ss bên cạnh trạng thái; ảnh ba mốc có 9:46, 4:46, 0:45. Đã xem trực tiếp từng ảnh ngày 20/10/2026.
 - Hủy phép chấm FAIL cũ (INVALIDATED), giữ file/bằng chứng; nguồn đối chiếu mới results/qa-confirm-20261020/TIMER-VISUAL-REVIEW.json. QA đã duyệt log dựa trên phần trình bày sai; bằng chứng bác bỏ nên không tạo ticket.
+
+
+### QA50-D69-20261020 · Kỳ vọng cũ được QA bác bỏ
+- HKG_PH_98 — Testcase Issue: QA xác nhận chỉ cần hộp chọn file, không yêu cầu drop JPG; không log lỗi thiếu kéo thả.
+- HKG_GME_66 — Testcase Issue: không yêu cầu đổi tên ở hộp File chờ xác nhận; phải kiểm icon bút ở tiêu đề giấy mời sau upload và trước Lưu phiên. Chưa kết luận luồng icon bút PASS.
+- HKG_LH_46 — QA kiểm tay không thấy mất sự kiện; không log dựa trên FAIL cũ. Chưa xác định lỗi dụng cụ nào, không gán PASS/Automation Issue khi chưa đo lại.
+- Nguồn: D-69, hội thoại QA ngày 20/10/2026. Không đổi verdict lịch sử.
+
+
+### QA50-D69-LPH91 · LPH_91 là lỗi kỳ vọng automation
+- Code run-w1-p3-lph.js:566–572 chọn Không hoạt động → Hoạt động → mở dropdown và Ctrl+click Không hoạt động, rồi đòi Hoạt động. Giá trị cuối Không hoạt động khớp thao tác cuối, không chứng minh bug sản phẩm. Control thực tế là ant-select chọn đơn. Phân loại Automation Issue; không log, không đổi FAIL lịch sử thành PASS.
+
+### QA50-D69-TCH13 · Đối chiếu quyền cấp thực tế
+- Đọc cấu hình ngày 20/10/2026 dưới alias thu_ky, HTTP 200. Quyền System_MeetingGuest, MeetingManage.MANAGER_ORGANIZATION_SCHEDULE, System_Voting/Voting và DynamicFormBE.Forms đang được cấp; đọc permission-management xác nhận quyền Khách mời/Lịch đơn vị từ role. Có các role Cán bộ, QA-AUTOTEST Điều hành phiên, Quản trị phiên họp. Không log việc xuất hiện menu theo kỳ vọng cũ cấm mặc định.
+- Đây là snapshot hiện tại, không suy ngược quyền ngày 14/10. Bằng chứng: results/qa-followup-confirm-20261020/PERMISSIONS.json. Chỉ đọc cấu hình, không sửa quyền. Chưa khẳng định ánh xạ chi tiết mọi mục con của Mẫu phiếu ngoài các policy đã quan sát.
+
+
+### QA-LH45-D71 · Popup xác nhận rời phiên sau bấm X
+- HKG_LH_45: QA xác nhận có popup xác nhận rời phiên sau X ở chi tiết phiên (D-71). Không log sự xuất hiện popup là lỗi.
+- Phân loại: Automation Issue cho phép đo X đóng ngay; runner run-w7-lh2.js:195–197 bỏ bước xử lý xác nhận. Chưa chứng minh các nhánh Esc/click ngoài, không chuyển toàn case sang PASS.
+
+
+### QA578-20261020 · Đối chứng lỗi phép đo #5/#7/#8
+- HKG_KL_50/HKG_KL_53 — Automation Issue: runner cũ thao tác selector cạnh ô nhập thay vì nút Lọc kết luận. Chạy đúng checkbox ND1 → Áp dụng: KL_50 chỉ ND1, KL_53 chỉ ND1 Alpha, đều PASS. Không log.
+- HKG_LH_34 — Automation Issue: chọn chỉ báo +n đầu tiên trên lịch nên mở sai ngày. Khóa data-start-date của ngày 21/10/2026: +4 more liệt kê đủ bốn phiên QA, PASS. Không log.
+- HKG_LH_45 — Automation Issue: runner cũ nuốt lỗi click X không tồn tại ở popup nhanh, chưa phân biệt popup nhanh, màn chờ và phòng họp. Esc/click ngoài đóng popup nhanh; X đóng màn chờ giữ lịch; trong phòng X mở xác nhận, Hủy giữ phòng, Xác nhận rời phòng. PASS theo D-71, không log.
+- Nguồn: results/recheck-qa578-2026-10-20T08-57-20/BATCH-REPORT.md. Lượt có đổi bundle; không tuyên bố dev fix và không biến kết quả lịch sử thành PASS. Workbook chỉ cập nhật kết quả mới nhất.

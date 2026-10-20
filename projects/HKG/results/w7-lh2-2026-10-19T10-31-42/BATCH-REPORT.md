@@ -1,3 +1,5 @@
+> Cảnh báo E-04 · QA578-INVALIDATED: HKG_LH_34, HKG_LH_45 bị hủy kết luận FAIL do lỗi dụng cụ; không trích FAIL hoặc tổng cũ chứa hai case này. Các case khác giữ nguyên. Đối chứng mới: results/recheck-qa578-2026-10-20T08-57-20/BATCH-REPORT.md.
+
 # Báo cáo wave 7 · Lịch họp (lượt bổ sung)
 
 ## Dấu vân tay môi trường

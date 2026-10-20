@@ -1,6 +1,6 @@
 # HKG — Sổ trạng thái chạy hiện tại
 
-Đối chiếu: 2026-10-16T09:01:56.997Z. Không chạy test mới. URL của kết quả nguồn: https://hopkhonggiay.ddns.net; phiên bản, thời điểm thực thi và alias theo fingerprint từng nguồn.
+Đối chiếu: 2026-10-20T10:13:25.200Z. Không chạy test mới. URL của kết quả nguồn: https://hopkhonggiay.ddns.net; phiên bản, thời điểm thực thi và alias theo fingerprint từng nguồn.
 Phạm vi: 2940 ID iMeeting trong testcase_HKG.xlsx; bộ UI cũ lưu trữ không cộng vào đây.
 
 ## Tra cứu thống nhất
@@ -9,21 +9,21 @@ Khi hỏi “còn case nào chưa run”, đọc file này và RUN-STATUS.csv/JS
 
 | Phân loại | Số ID |
 |---|---:|
-| Đã có kết quả trong workbook/nguồn chốt | 2193 |
+| Đã có kết quả trong workbook/nguồn chốt | 2186 |
+| Kết quả bị hủy, cần đo lại | 50 |
 | Chưa có kết quả thực thi | 198 |
 | Chưa xác minh được kết quả cá nhân | 421 |
-| Kết quả bị hủy, cần đo lại | 42 |
-| Đã có ghi nhận lịch sử, chưa xác minh đủ artifact | 86 |
+| Đã có ghi nhận lịch sử, chưa xác minh đủ artifact | 85 |
 
 HAS_RESULT gồm cả FAIL/BLOCKED/OBSERVED/RECORDED, không đồng nghĩa hoàn tất mọi bước. HISTORICAL chứng minh có ghi nhận, chưa chứng minh artifact còn đủ; không tự chuyển thành PASS. INVALIDATED không dùng verdict cũ. UNCONFIRMED không khẳng định chưa từng chạy.
 
 ## Kết quả đã ghi trong workbook/nguồn chốt
 
-- PASS: 1103
+- PASS: 1129
 - OBSERVED: 55
-- FAIL: 284
-- BLOCKED: 618
-- RECORDED: 133
+- FAIL: 232
+- BLOCKED: 623
+- RECORDED: 147
 
 ## Hàng đợi dừng 16/10
 
@@ -44,3 +44,8 @@ Chạy `node projects/HKG/sync-run-status.js` sau khi kết quả mới đã đ�
 - Hiện trạng: đã lưu sổ tra cứu chung và sheet Excel; không đổi môi trường/fixture.
 
 [Từng ID CSV](RUN-STATUS.csv) · [Dữ liệu JSON](RUN-STATUS.json) · [Báo cáo dừng](resume-20261016/BATCH-REPORT.md)
+
+
+## Đối soát QA mới nhất
+
+[Quyết định D-72 và kết quả hiện tại](closeout-current-20261020/REPORT.md) · [Việc còn lại](../pending/qa50-tiep-tuc-20261020.md). Snapshot 15–16/10 chỉ là nguồn lịch sử; workbook có liên kết sổ hiện tại được ưu tiên dù nhãn verdict trùng snapshot.

@@ -1,3 +1,5 @@
+> Đối soát hồ sơ D-72 ngày 20/10/2026: liên kết testcase, trạng thái QA và Excel tại [sổ hiện tại](../results/closeout-current-20261020/REPORT.md). Lượt này không tạo ticket, không recheck dev fix và không tự đóng/xóa defect. Các mã REMOTE-7f4849b giữ để phân biệt hồ sơ từ remote.
+
 # Lỗi còn tồn tại — HKG (Họp không giấy)
 
 Môi trường: `https://hopkhonggiay.ddns.net` (stag)
@@ -1706,3 +1708,140 @@ Các mục dưới đây mang mã L-10 đến L-15 trên remote, trùng mã vớ
 **Phép đo:** `https://hopkhonggiay.ddns.net/Account/Manage` · commit `5823431` · 2026-10-19T10:53:05.109Z.
 **Case:** `HKG_TCH_16` · **Bằng chứng:** `projects/HKG/results/w7-tch-rest-2026-10-19T10-53-05/`.
 
+
+
+### L-69 · [Phòng họp] Popup chọn ảnh sơ đồ vẫn hiển thị tệp PDF và DOCX
+
+**Hồ sơ:** QA-D69-20261020-HKG_PH_101 · QA chốt yêu cầu trong hội thoại để log bug ngày 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_PH_101
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Chuẩn bị ảnh PNG, PDF và DOCX tổng hợp trong Thư viện cá nhân. 3. Mở Phòng họp → Thêm mới → Chọn từ thư viện tài liệu. 4. Trong popup, mở Thư viện cá nhân → Tài liệu của tôi. 5. Kiểm tra các định dạng hiển thị.
+
+**Mong đợi:** Popup chọn sơ đồ chỉ hiển thị tệp ảnh; không hiển thị PDF/DOCX, theo QA chốt D-69 ngày 20/10/2026.
+
+**Thực tế:** thư viện có ảnh+pdf+docx; popup chọn sơ đồ hiện: ảnh=true pdf=true docx=true (danh sách popup: ["QA-AUTOTEST TVT_31 202610131331 TM-A 13/10/2026 13:33","QA-AUTOTEST TVT_38 202610122141 TM 12/10/2026 21:43","QA-AUTOTEST DBG 202610131320.png 13/10/2026 13:20 500 KB","QA-AUTOTEST PH_101 202610131336 anh.png 13/10/2026 13:37 500 KB","QA-AUTOTEST PH_101 202610131336 tailieu.pdf 13/10/2026 13:37 100 KB","QA-AUTOTEST PH_101 202610131336 vanban.docx 13/10/2026 13:37 50 KB"])
+
+**Dấu vân tay nguồn:** {"url":"https://hopkhonggiay.ddns.net","runId":"202610131336","time":"2026-10-13T06:38:54.009Z","selfTest":"4/4"} · alias admin_A (runner và testcase). Commit nếu có là commit kho test.
+
+**Nguồn / bằng chứng:** results/w1-library-2026-10-13T06-36-33/RESULT.json · C:\Users\PCTEST\Downloads\TestTenant\projects\HKG\results\w1-library-2026-10-13T06-36-33\evidence\HKG_PH_101\HKG_PH_101__ket-qua.png
+
+**Giới hạn:** Review bằng chứng lịch sử 13–14/10, chưa chạy lại trên build hiện tại. Ảnh đối chiếu bằng mắt; không có video/trace đầy đủ. LPH_72 giữ ảnh cục bộ do có thông tin tài khoản ở nền, không upload ảnh đó. Không tạo dữ liệu mới trong lượt review.
+
+**ADO:** [#8419](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8419) · dùng iteration HKG đã được QA xác nhận ngày 20/10/2026.
+
+
+### L-70 · [Loại phiên họp] Cho lưu tên chứa ký tự Tab thay vì chặn
+
+**Hồ sơ:** QA-D69-20261020-HKG_LPH_72 · QA chốt yêu cầu trong hội thoại để log bug ngày 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_LPH_72
+
+**Tái hiện:** 1. Đăng nhập admin_A, mở Loại phiên họp → Thêm mới. 2. Dán tên tổng hợp có xuống dòng và Tab vào ô Tên. 3. Bấm Lưu. 4. Kiểm tra thông báo và dòng đã tạo. Giới hạn: xuống dòng đã được chuẩn hóa, triệu chứng chứng minh được là Tab vẫn trong chuỗi và bản ghi được tạo.
+
+**Mong đợi:** Chặn ký tự Tab/xuống dòng trong tên loại phiên họp theo QA chốt D-69; không lưu nguyên ký tự điều khiển.
+
+**Thực tế:** ô nhận="QA-AUTOTEST LPH_72 202610141731 dòng2\ttab" · toast="Thêm mới loại phiên họp thành công" · 1 dòng · cao dòng=65px
+
+**Dấu vân tay nguồn:** {"url":"https://hopkhonggiay.ddns.net","hostThucTe":"hopkhonggiay.ddns.net","runId":"202610141731","commit":"bddf120","account":"admin_A","t0":"2026-10-14T10:31:00.794Z","t1":"2026-10-14T10:47:42.946Z","selfTest":"4/4","hygiene":"SẠCH","tier":"T2","lane":"ui"} · alias admin_A (runner và testcase). Commit nếu có là commit kho test.
+
+**Nguồn / bằng chứng:** results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json · C:\Users\PCTEST\Downloads\TestTenant\projects\HKG\results\w1-p3-lph-2026-10-14T10-31-00\evidence\HKG_LPH_72\HKG_LPH_72__ket-qua.png
+
+**Giới hạn:** Review bằng chứng lịch sử 13–14/10, chưa chạy lại trên build hiện tại. Ảnh đối chiếu bằng mắt; không có video/trace đầy đủ. LPH_72 giữ ảnh cục bộ do có thông tin tài khoản ở nền, không upload ảnh đó. Không tạo dữ liệu mới trong lượt review.
+
+**ADO:** [#8420](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8420) · dùng iteration HKG đã được QA xác nhận ngày 20/10/2026.
+
+
+### L-71 · [Phiên họp] Cho tạo phiên có giờ bắt đầu đã qua trong hôm nay
+
+**Hồ sơ:** QA-D70-20261020-HKG_TSP_70 · QA xác nhận chặn và yêu cầu log ngày 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_TSP_70
+
+**Tái hiện:** Tạo phiên với ngày hôm nay và giờ bắt đầu đã qua (nguồn: 19/10/2026 00:01, lúc thao tác 19:25 UTC+7); điền trường bắt buộc, đặt kết thúc 20/10/2026 11:00; Lưu; đọc lại danh sách.
+
+**Mong đợi:** Chặn Lưu và không tạo phiên khi ngày bắt đầu là hôm nay nhưng giờ bắt đầu đã qua (D-70, QA xác nhận ngày 20/10/2026).
+
+**Thực tế:** Hôm nay bắt đầu 00:01; số phiên đọc lại=1; toast=Thêm mới phiên họp thành công
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","expectedUrl":"https://hopkhonggiay.ddns.net","started":"2026-10-19T12:25:02.158Z","testCommit":"96341f8","accounts":["admin_A"],"selftest":"✓ measurement-integrity selftest: 29 đạt, 0 hỏng","bundle":"https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js","canary":{"http":200,"status":4},"cleanup":{"steps":["deletes:403","cancel:200","deletes:204"],"left":0},"finished":"2026-10-19T12:27:04.172Z","status":"PASS","runId":"202610191924","retries":0}
+
+**Nguồn / bằng chứng:** results/qa-disposition-50-20261019/SIMPLE-RESULT.json · results\qa-disposition-50-20261019\HKG_TSP_70__ket-qua.png
+
+**Giới hạn:** phân loại lại bằng chứng lịch sử sau QA chốt D-70, không chạy test mới. Ảnh chụp sau Lưu không hiển thị trường thời gian; JSON lưu ngày giờ thực nhập và số bản ghi đọc lại. Không đổi verdict BLOCKED lịch sử. Cleanup case nguồn còn 0; không tạo fixture mới. Commit 96341f8 là kho test, không phải commit sản phẩm.
+
+**Liên quan:** #8337/L-21 chỉ ghi nhánh ngày trước hôm nay; mục này là giờ đã qua trong hôm nay.
+
+**ADO:** [#8421](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8421) · iteration HKG đã được QA xác nhận trong phiên.
+
+
+### L-72 · [Phiếu lấy ý kiến] Chọn chế độ thời gian làm báo lỗi các trường trống trước khi Lưu/Hoàn thành
+
+**Hồ sơ:** EARLY-VALIDATION-PHIEU-20261020
+
+**Phân loại:** Application Bug. QA báo lỗi, chốt kỳ vọng và yêu cầu log ngày 20/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở Phiên họp → Thêm mới → tab Phiếu lấy ý kiến → Tạo phiếu mới (đã đo trên form phiên chưa lưu). 3. Không nhập tiêu đề, người điều hành, người biểu quyết và nội dung. 4. Chọn Chọn thời gian biểu quyết. 5. Chuyển sang Chọn thời điểm kết thúc biểu quyết. 6. Quan sát thông báo khi chưa bấm Lưu nháp/Hoàn thành. Nhánh độc lập: Phiếu lấy ý kiến → Thêm mới → thực hiện bước 3–6.
+
+**Mong đợi:** Chỉ hiển thị lỗi thiếu trường khi người dùng thực sự Lưu hoặc Hoàn thành; mở form, đổi radio/checkbox/toggle không kích hoạt lỗi bắt buộc trên các trường chưa nhập.
+
+**Thực tế:** phieu-chon-0: Tiêu đề không được bỏ trống; Thời gian biểu quyết không hợp lệ, vui lòng nhập số từ 1 đến 99999; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+phieu-chon-1: Tiêu đề không được bỏ trống; Thời điểm kết thúc biểu quyết không được để trống; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+phien-phieu-thoi-gian: Tiêu đề không được bỏ trống; Thời gian biểu quyết không hợp lệ, vui lòng nhập số từ 1 đến 99999; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm kết thúc biểu quyết không được để trống; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:47:49.526Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]}
+
+**Bằng chứng:** results/early-validation-1792489669397/RESULT.json · phien-phieu-thoi-gian.png · phien-phieu-ket-thuc.png · phieu-chon-0.png · phieu-chon-1.png (cùng thư mục).
+
+**Giới hạn:** mới đo trên form phiên chưa lưu và phiếu độc lập; chưa tái hiện trên phiên đã lưu. Không tạo dữ liệu, không có fixture cần dọn. Chưa có video/trace. Không coi đây là cùng nguyên nhân mã nguồn với #8367.
+
+**ADO:** [#8422](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8422) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · có ảnh bằng chứng.
+
+
+### L-73 · [Mẫu phiếu] Đổi loại biểu quyết làm báo lỗi các trường trống trước khi Lưu
+
+**Hồ sơ:** EARLY-VALIDATION-MAU-20261020
+
+**Phân loại:** Application Bug · QA yêu cầu log nốt trong hội thoại 20/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Vào Mẫu phiếu (/admin/votings) → Thêm mới. 3. Để trống tiêu đề, nội dung và phương án. 4. Ở Loại biểu quyết, chọn Chọn 1 phương án. 5. Quan sát các thông báo khi chưa bấm Lưu.
+
+**Mong đợi:** Chỉ hiển thị lỗi trường bắt buộc còn trống khi người dùng thực sự Lưu/Hoàn thành. Đổi lựa chọn trên form chưa submit không báo lỗi bắt buộc cho các trường chưa nhập.
+
+**Thực tế:** Tiêu đề của mẫu không được để trống; Nội dung biểu quyết không được để trống; Nội dung phương án không được bỏ trống; Nội dung phương án không được bỏ trống
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:52:28.837Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]} · thời điểm case 2026-10-20T09:53:01.838Z
+
+**Bằng chứng:** results/early-validation-1792489948743/RESULT.json (ID mau-doi-lua-chon-1) · mau-doi-lua-chon-1.png cùng thư mục.
+
+**Giới hạn:** Ảnh và DOM cùng ghi nhận lỗi Tiêu đề, Nội dung, Phương án. Lượt đo trước đó đã bấm lựa chọn mặc định Biểu quyết rồi chuyển sang Chọn 1 phương án; không khẳng định mọi radio đều là nguyên nhân độc lập. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
+
+**ADO:** [#8423](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8423) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
+
+
+### L-74 · [Tạo phiên họp - Gửi Email] Báo lỗi Tiêu đề email trống ngay khi bật Gửi Email, trước khi Lưu
+
+**Hồ sơ:** EARLY-VALIDATION-EMAIL-20261020
+
+**Phân loại:** Application Bug · QA yêu cầu log nốt trong hội thoại 20/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Vào Phiên họp → Thêm mới. 3. Mở Cấu hình gửi Email. 4. Bật Gửi Email, không nhập tiêu đề email. 5. Quan sát thông báo trước khi bấm Lưu/Gửi Duyệt/Công bố.
+
+**Mong đợi:** Chỉ hiển thị lỗi trường bắt buộc còn trống khi người dùng thực sự Lưu/Hoàn thành. Đổi lựa chọn trên form chưa submit không báo lỗi bắt buộc cho các trường chưa nhập.
+
+**Thực tế:** Tiêu đề email không được để trống xuất hiện sau khi bật Gửi Email, chưa bấm Lưu.
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:52:28.837Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]} · thời điểm case 2026-10-20T09:53:08.783Z
+
+**Bằng chứng:** results/early-validation-1792489948743/RESULT.json (ID phien-doi-lua-chon-1) · phien-doi-lua-chon-1.png cùng thư mục.
+
+**Giới hạn:** DOM ghi nhận Tiêu đề email không được để trống ngay sau bật. Ảnh đính kèm cho thấy Gửi Email đã bật nhưng chưa cuộn tới trường Tiêu đề email; bằng chứng thông báo nằm trong DOM của RESULT.json, không khẳng định ảnh hiển thị thông báo đó. Lượt đo đã đổi Chuẩn bị tài liệu trước thao tác Gửi Email. Lỗi Tiêu đề phiên ngay khi mở là #8367/#8005, khác trường Tiêu đề email, không log lại lỗi cũ. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
+
+**ADO:** [#8424](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8424) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.

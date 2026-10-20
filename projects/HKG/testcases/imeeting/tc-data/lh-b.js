@@ -336,3 +336,6 @@ module.exports = [
       ['Bấm Next một lần; chép tiêu đề; bấm Today; chép tiêu đề', 'Sau Next là ngày mai; Today quay về hôm nay từ khoảng khác; ngày khác không nổi bật'],
       ['Bấm «Month» → Next một lần → Today; chép tiêu đề', 'Today quay về tháng chứa hôm nay; ô hôm nay nổi bật duy nhất']], 'Positive'),
 ];
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);

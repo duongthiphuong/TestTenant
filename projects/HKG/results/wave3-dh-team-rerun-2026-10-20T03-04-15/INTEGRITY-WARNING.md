@@ -1,0 +1,1 @@
+> CẢNH BÁO TOÀN VẸN — DHP_110 và DHP_109 có actual giống hệt từng byte; DHP_109 vẫn chạy/chấm dù chưa đạt tiền điều kiện Vắng mặt. Đã dừng PID runner, dọn qua sweeper riêng. Không trích số từ lượt này.

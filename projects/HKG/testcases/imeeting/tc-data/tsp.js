@@ -493,3 +493,6 @@ module.exports = [
 
 // QA_CONFIRM_20261020: cập nhật gia tăng theo QA, giữ kết quả lịch sử.
 for(const t of module.exports){if(t.id==='HKG_TSP_86'){t.caseName='Không cho một người đồng thời làm Chủ trì và Thư ký';t.expectedResult='3. Người đã chọn làm Chủ trì không được chọn đồng thời làm Thư ký (ẩn, vô hiệu hoặc chặn lưu); không tạo được phiên có hai vai trò này cùng người. QA chốt D-64.';t.ref=t.ref.replace(' · [PENDING Q-HKG-88]','')+' · D-64';}if(t.id==='HKG_TSP_87'){t.caseName='Để trống Thư ký — chờ triển khai yêu cầu D-64';t.steps=t.steps.replace(/Thư ký = «QA-AUTOTEST Thư ký»[^,]*, /g,'').replace(/(quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88)/g,'');t.prerequisites += '\n- D-64 đã xác nhận nhưng chức năng chưa được triển khai; tạm BLOCKED, không chấm kết quả hiện tại theo kỳ vọng cuối. Chỉ mở chạy lại sau khi có bản triển khai.';t.expectedResult='BLOCKED cho đến khi chức năng theo D-64 được triển khai. Sau đó kỳ vọng: Lưu thành công khi Thư ký trống; mở lại thấy Chủ trì đã chọn, Thư ký trống; cleanup đọc lại 0.';t.ref=t.ref.replace(' · [PENDING Q-HKG-88]','')+' · D-64';}}
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);

@@ -784,3 +784,6 @@ module.exports = [
 ];
 
 function FTEN_(m, ten) { return W.FTEN(m, ten); }
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);

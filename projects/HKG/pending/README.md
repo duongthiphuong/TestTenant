@@ -56,6 +56,6 @@ N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ 
 
 
 ### QA50 tiếp tục ngày 20/10/2026
-- Các mục hội thoại còn chờ QA (đã đóng thêm #11/#17/#24/#37 ngày 20/10): [danh sách gốc](qa50-cho-xac-nhan-20261019.md); mục #43 đã chốt tại D-59, không hỏi lại.
-- Câu mới Q-HKG-272 và các đầu việc thực thi/QA xét FAIL: [theo dõi](qa50-tiep-tuc-20261020.md).
+- Danh sách QA50 đã chốt; không còn mục chờ QA confirm. Kết quả mới nhất và việc còn lại theo [sổ hiện tại](../results/closeout-current-20261020/REPORT.md).
+- Các đầu việc thực thi/QA xét FAIL (Q-HKG-272 đã đóng tại D-70): [theo dõi](qa50-tiep-tuc-20261020.md).
 - **Điền vào:** README mục QA50 tiếp tục; decisions.md chỉ khi QA chốt nghiệp vụ; RERUN-RESULT.json sau thực thi bù.

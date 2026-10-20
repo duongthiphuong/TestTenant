@@ -352,3 +352,6 @@ module.exports = CASES;
 
 // QA_CONFIRM_20261020: cập nhật gia tăng theo QA, giữ kết quả lịch sử.
 for(const t of module.exports.filter(x=>['HKG_KL_31','HKG_KL_36'].includes(x.id))){t.prerequisites+='\n- D-67: Thư ký phải nhìn thấy kết luận do Chủ trì tạo; không thấy là FAIL phần xem. Quyền sửa/xóa vẫn chờ Q-HKG-208.';t.expectedResult+='\n- Bắt buộc thu_ky thấy kết luận của chu_tri. Chỉ ghi nhận việc sửa/xóa; không chấm quyền này khi chưa chốt. (D-67)';t.ref+=' · D-67';}
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);

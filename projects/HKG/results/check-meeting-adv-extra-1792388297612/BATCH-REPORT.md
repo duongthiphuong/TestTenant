@@ -1,0 +1,1 @@
+> INVALIDATED — lỗi điều kiện lọc còn giữ giữa case và định dạng ngày của dụng cụ. Không trích verdict. Cleanup đã xác minh 0. Lượt thay thế: projects/HKG/results/check-meeting-adv-extra-1792388383576/FINAL-REVIEW.json

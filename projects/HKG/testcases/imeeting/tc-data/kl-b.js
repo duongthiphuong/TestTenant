@@ -449,3 +449,6 @@ const CASES = [
 ];
 
 module.exports = CASES;
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);
