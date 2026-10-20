@@ -54,3 +54,8 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ còn mở. N6 đã chạy lại theo yêu cầu QA ngày 16/10, ghi bug L-07; đã kiểm trùng và tạo [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313).
 
 
+
+### QA50 tiếp tục ngày 20/10/2026
+- Danh sách QA50 đã chốt; không còn mục chờ QA confirm. Kết quả mới nhất và việc còn lại theo [sổ hiện tại](../results/closeout-current-20261020/REPORT.md).
+- Các đầu việc thực thi/QA xét FAIL (Q-HKG-272 đã đóng tại D-70): [theo dõi](qa50-tiep-tuc-20261020.md).
+- **Điền vào:** README mục QA50 tiếp tục; decisions.md chỉ khi QA chốt nghiệp vụ; RERUN-RESULT.json sau thực thi bù.

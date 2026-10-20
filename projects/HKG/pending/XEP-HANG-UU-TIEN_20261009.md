@@ -1,3 +1,5 @@
+> TÀI LIỆU LỊCH SỬ: các số còn mở bên dưới thuộc mốc 09–13/10, không phải hiện trạng. Các câu QA50 và vế số lượng đã chốt đến D-72. Tra [sổ hiện tại](../results/closeout-current-20261020/REPORT.md); không hỏi lại các câu đã đóng dựa trên bảng cũ.
+
 # Xếp hạng câu hỏi chờ confirm — HKG · 2026-10-09
 
 > Nguồn sổ gốc: `pending/README.md` (232 câu). **Bản xếp hạng ban đầu (2026-10-09); 155 câu đã đóng ngày 2026-10-12, xem §1** — đóng câu làm đủ 3 việc K-03 (lấp ⚠ README, ghi `decisions.md`, xóa khỏi `pending/`).

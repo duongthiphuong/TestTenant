@@ -1,0 +1,32 @@
+[
+  {
+    "key": "HKG-QA-20261020-01",
+    "title": "[Phiên họp] Bị chặn tạo phiên khi để trống giấy mời",
+    "workItemId": 8405,
+    "workItemUrl": "https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8405",
+    "taskboardUrl": "https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8405",
+    "editUrl": "https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8405",
+    "adoProject": "eCabinet",
+    "project": "HKG",
+    "bugSignature": "HKG:HKG_TSP_160:4gzeli",
+    "iterationPath": "eCabinet\\Features\\Sprint 34-2026 form 17-8 to 21-8",
+    "areaPath": "eCabinet\\Features\\MeetingsManagement",
+    "attachWarnings": [],
+    "verified": true
+  },
+  {
+    "key": "HKG-QA-20261020-02",
+    "title": "[Tài khoản] /Account/Manage trả HTTP 500 và thiếu mục Thông tin tài khoản",
+    "workItemId": 8406,
+    "workItemUrl": "https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8406",
+    "taskboardUrl": "https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8406",
+    "editUrl": "https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8406",
+    "adoProject": "eCabinet",
+    "project": "HKG",
+    "bugSignature": "HKG:HKG_TCH_16:4aff29",
+    "iterationPath": "eCabinet\\Features\\Sprint 34-2026 form 17-8 to 21-8",
+    "areaPath": "eCabinet\\Features\\MeetingsManagement",
+    "attachWarnings": [],
+    "verified": true
+  }
+]

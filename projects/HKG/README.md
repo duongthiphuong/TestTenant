@@ -519,3 +519,64 @@ QA cho phép log nếu còn FAIL. Cả hai còn tái hiện: QTP_51 không trim 
 Theo yêu cầu QA: các case UI lấy giao diện hệ thống hiện tại làm căn cứ đối chiếu (bố cục, font, màu, nhãn, vị trí control); không tự đặt ngưỡng pixel hoặc kết luận lỗi chỉ vì khác ảnh/thiết kế cũ. Khi hệ thống đổi, ghi rõ quan sát và bằng chứng tại thời điểm chạy. Chỉ dẫn này không đổi kỳ vọng logic: validation bắt buộc, trùng dữ liệu, quyền, trạng thái, lưu/xóa và vòng đời vẫn theo spec cùng decisions.md. Không tự đổi verdict lịch sử thành PASS; case hỗn hợp ghi kết quả riêng từng phần đã kiểm.
 
 Ủy quyền (QA chốt 16/10/2026, D-46): vẫn hiển thị chính người thao tác trong danh sách, nhưng không cho tick chọn chính mình. Xem [quyết định D-46](decisions.md#d-46--ủy-quyền-hiển-thị-chính-mình-nhưng-không-cho-chọn-2026-10-16).
+
+**Đầu việc kiểm tra còn treo (19/10/2026):** [UQ_41 — kiểm hai nhánh cảnh báo bận](pending/uq41-kiem-tra-them.md), đang BLOCKED ở bước lưu ủy quyền tiền đề HTTP 500; nghiệp vụ đã chốt D-40. Lỗi chặn đã log [ADO #8384](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8384), QA yêu cầu Priority 1.
+
+**QA chốt danh sách 10 FAIL ngày 19/10/2026:** duyệt log LPH_51, LPH_54, TLC_18, DHP_38, TCH_35, LH_12, PLQ_94 (D-53); TCH_21 và MP_38 kiểm tay đúng kỳ vọng, không log; PLB_58 chấp nhận toast hiện tại (D-54). Xem [hồ sơ đối chiếu](results/qa-log-next10-20261019/TRIAGE-REPORT.md) và [các mục không log](not-a-bug.md). Không đổi verdict lịch sử.
+
+**QA chốt danh sách tiếp theo ngày 19/10/2026:** chín lỗi lịch sử theo D-55; KM_116 đo lại hash ảnh PASS và loại khỏi log do bộ chấm cũ sai (D-56). Xem [hồ sơ xử lý](results/qa-log-third10-20261019/TRIAGE-REPORT.md). Không sửa testcase hoặc verdict lịch sử.
+
+**Ngày sinh khách mời (D-57, QA chốt 19/10/2026):** HKG_KM_94 nhập ngày không tồn tại 32/04/2009 rồi chuyển focus được xóa trống ô, không bắt buộc báo lỗi. Đã cập nhật kỳ vọng; giữ kết quả chạy lịch sử.
+
+**PLB_26 kiểm lại 19/10/2026:** seed mới đọc lại đủ hai phương án; UI chọn 1 rồi 2 chỉ còn 2 được chọn, PASS; dọn còn 0. [Bằng chứng](results/plb26-fresh-1792404740772/RESULT.json).
+
+**Xử lý danh sách 50 mục ngày 19/10/2026:** [kế hoạch và kết quả](results/qa-disposition-50-20261019/REPORT.md). ⚠ CHƯA CHỐT: [nhóm chờ xác nhận QA50](pending/qa50-cho-xac-nhan-20261019.md). Các số thứ tự là tham chiếu hội thoại, không tái sử dụng mã Q-HKG.
+
+**Fixture tạm QA50 tiếp tục 20/10/2026:** các phiên `QA-AUTOTEST DH_T1 <RUN_ID>`, `DH_T2P`, `DH_A`, `UNIT_U8`, `KLP2` chỉ dùng chung trong chuỗi case điểm danh/ủy quyền/kết luận cần cùng trạng thái tiền đề; không giữ qua đợt chạy. Người vận hành QA HKG chịu trách nhiệm. Cờ dọn riêng: `node --use-system-ca projects/HKG/qa50-cleanup-run-20261020.cjs <RUN_ID>` (không chạm KEEP/FIX/SEED, đọc lại theo Id). Lịch quét: ngay sau từng nhóm trong `resume-qa50-20261020.cjs`, quét cuối trước bàn giao; nếu bị ngắt thì dọn các Run ID trong `results/qa50-resume-20261020/RUN-JOBS.json` trước lượt tiếp theo. Các bản ghi nghiệp vụ riêng của case vẫn phải dọn ngay sau case.
+
+
+### QA chốt hai lỗi ngày 20/10/2026
+- Khi tạo phiên, **giấy mời không bắt buộc**; chặn Lưu chỉ vì thiếu giấy mời là lỗi (D-58, thay phần cũ D-36 R-27).
+- Phải có lối vào **Thông tin tài khoản** và trang truy cập được; /Account/Manage trả HTTP 500 cùng việc thiếu mục UI là lỗi cần sửa (D-59; đóng QA50 #43 về phạm vi). Chưa chốt trường dữ liệu hay quyền chỉnh sửa.
+- Sổ gốc: [L-64 và L-65](defects/BUG-LIST.md). Chưa chạy lại trong lượt log; chưa sửa testcase hoặc verdict lịch sử.
+
+Fixture tạm bổ sung: `QA-AUTOTEST QA50_ABSENCE_DIRECT <RUN_ID>` dùng chung trong chuỗi DHP_110 → DHP_109 → DHP_59 để đối chiếu chuyển trạng thái và bộ đếm. QA HKG vận hành chịu trách nhiệm; không giữ ngoài lượt chạy. Dọn riêng theo Run ID bằng `qa50-cleanup-run-20261020.cjs <RUN_ID>`; `qa50-absence-direct-20261020.cjs` dọn trong finally, quét xác minh lại ở cuối đợt và trước lượt tiếp theo nếu bị ngắt.
+
+**QA50 tiếp tục ngày 20/10/2026:** đã khép lịch tám nhóm còn dở, đối soát bằng chứng và đồng bộ kết quả workbook; [báo cáo](results/qa50-resume-20261020/BATCH-REPORT.md). Năm kỳ vọng QA đã chấp nhận được cập nhật gia tăng; kết quả lịch sử của năm case giữ nguyên. ⚠ Còn chờ QA: [các mục còn cần đối chứng](pending/qa50-cho-xac-nhan-20261019.md) và [các vế thực thi chưa đủ điều kiện](pending/qa50-tiep-tuc-20261020.md).
+
+Giờ bắt đầu đã qua trong hôm nay: phải chặn Lưu, không tạo phiên (D-70, QA chốt 20/10/2026; đóng Q-HKG-272).
+
+**QA50 đã chốt hồ sơ thực thi 20/10/2026:** BLOCKED 5 · PASS 16 · RECORDED 2 · FAIL 4 / 27 case. Cleanup đã kiểm độc lập: meeting và thư mục/canary của đợt còn 0; [báo cáo](results/qa50-resume-20261020/BATCH-REPORT.md). Danh sách QA50 đã cập nhật sau D-69; Q-HKG-272 đã chốt D-70; các đầu việc đối chứng còn lại ghi trong pending. Các FAIL chưa tự log ADO.
+
+### QA xác nhận bổ sung 20/10/2026
+- D-64: Chủ trì và Thư ký phải khác người; được để trống Thư ký.
+- D-65: quản lý mở Chờ duyệt có Lưu.
+- D-66: xóa thành viên phải đưa khỏi phòng và thu hồi quyền vào phiên.
+- D-67: Chủ trì/Thư ký thấy mọi kết luận; người tham gia thấy theo phạm vi phiên/nội dung. Quyền sửa/xóa mọi kết luận của Chủ trì/Thư ký theo D-36 R-35, không còn chờ Q-HKG-208.
+- D-68: tắt Tự động duyệt mở ô Người duyệt; không nhầm với ô Truy cập tài liệu.
+- D-59: Thông tin tài khoản thuộc phạm vi, thiếu UI/HTTP 500 là lỗi đã log #8406.
+- QA50 #31 đã chốt D-69: đổi tiêu đề bằng icon bút sau upload trước Lưu phiên, không bắt buộc ở File chờ xác nhận.
+
+**Chạy tiếp theo xác nhận QA 20/10/2026:** [báo cáo kết quả và bằng chứng](results/qa-confirm-20261020/BATCH-REPORT.md). Đã cập nhật testcase theo D-64–D-68 và chạy lại các case bị ảnh hưởng. HKG_TSP_87 đang BLOCKED chờ triển khai D-64; HKG_DHP_89 tái hiện sau ticket #5502 (Done), đã log lại #8418; HKG_DHP_20 được INVALIDATED do bộ đọc bỏ sót đếm ngược m:ss; TLC_68 chưa kết luận. Ticket cũ HKG_TCH_16 #8406 đã tái hiện, không tạo trùng.
+
+
+### QA50 — chốt D-69 ngày 20/10/2026
+Popup sơ đồ chỉ hiện ảnh; chọn ảnh qua hộp file là đủ; tên loại phiên chặn Tab/xuống dòng. Bộ lọc Kết luận lọc theo nội dung phiên, khác dropdown cạnh ô tạo. Menu Thư ký theo quyền cấp thực tế. Đổi tên giấy mời bằng icon bút sau upload, trước Lưu phiên; không yêu cầu tại hộp chờ. LH_46 QA không thấy mất sự kiện.
+Đã chốt nghiệp vụ tại [D-69](decisions.md); [đầu việc đối chứng](pending/qa50-tiep-tuc-20261020.md). Q-HKG-272 đã đóng: chặn giờ đã qua trong hôm nay theo D-70.
+
+Đối chiếu D-69: PH_101 đã log #8419 (L-69), LPH_72 đã log #8420 (L-70). LPH_91 là Automation Issue; Thư ký có quyền cấp thực tế, không log TCH_13 theo giả định cấm menu. [Hồ sơ](results/qa-followup-confirm-20261020/REPORT.md).
+
+Bổ sung D-71: khi xem chi tiết phiên, bấm X mở popup xác nhận rời phiên. Không chấm lỗi chỉ vì màn chưa đóng khi chưa xử lý xác nhận.
+
+D-70: TSP_70 đã log [#8421](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8421); Q-HKG-272 đã đóng. D-71: X mở xác nhận rời phiên, không log LH_45 theo phép đo đóng ngay.
+
+
+### Chạy lại QA #5/#7/#8 ngày 20/10/2026
+KL_50, KL_53, LH_34, LH_45 đều PASS trong phạm vi đã đo; không log bug. Đã xác minh đúng bộ lọc checkbox ND1/Áp dụng, đúng +4 more ngày 21/10 và luồng X → Hủy/Xác nhận rời phòng. [Báo cáo và bằng chứng](results/recheck-qa578-2026-10-20T08-57-20/BATCH-REPORT.md). Tất cả dữ liệu của lượt đã dọn, sweeper HTTP200 còn 0.
+Lượt có đổi bundle app-DGInWKRp.js → app-CpUiujqk.js; ba case đầu đo bản trước, nhánh trong phòng LH_45 đo bản sau. Không gọi đây là nghiệm thu cùng một build hay dev đã fix. Các kết quả FAIL cũ thuộc lỗi dụng cụ đã đối chứng, không dùng log bug. Không còn câu hỏi QA50 #5/#7/#8 cần QA trả lời.
+
+
+### Sổ kết quả hiện tại — chốt D-72
+Một Chủ trì, tối đa một Thư ký, hai người khác nhau; Thư ký vẫn được để trống (D-64/D-72). Không còn câu nghiệp vụ cần confirm trong phần đã rà. [Kết quả tổng hợp và backlog](results/closeout-current-20261020/REPORT.md) · [JSON](results/closeout-current-20261020/CURRENT-RESULTS.json). Excel đã đồng bộ các quyết định QA, nguồn chạy mới nhất và link ticket. Các batch cũ là lịch sử, không dùng số cũ thay hiện trạng.
+
+Validation sớm 20/10/2026: quy tắc QA tại D-73; [báo cáo kiểm mở rộng](results/early-validation-1792489948743/BATCH-REPORT.md). Chờ duyệt blueprint bổ sung testcase và iteration log bug phiếu.

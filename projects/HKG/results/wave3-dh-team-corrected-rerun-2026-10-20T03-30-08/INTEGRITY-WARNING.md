@@ -1,0 +1,1 @@
+> CẢNH BÁO TOÀN VẸN — Quét cleanup của coordinator ban đầu chạy khi replay được khởi động lại riêng chưa kết thúc; fixture UQ78 bị xóa chéo. Không dùng số liệu lượt này. Nguồn thay thế: wave3-dh-team-absence-corrected-rerun-2026-10-20T03-41-07.

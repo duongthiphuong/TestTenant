@@ -680,3 +680,6 @@ module.exports = [
     PENDING('Q-HKG-70', 'có yêu cầu accessibility và theo chuẩn nào') + '; ghi điểm Lighthouse vào evidence',
     'EG', 'Positive', 'checklist 1 · Q-HKG-70'),
 ];
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);

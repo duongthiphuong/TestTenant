@@ -1,3 +1,5 @@
+> Cảnh báo E-04 · QA578-INVALIDATED: HKG_KL_50, HKG_KL_53 bị hủy kết luận FAIL do lỗi dụng cụ. Không trích FAIL hoặc tổng cũ có chứa các case này. Giữ nội dung dưới làm lịch sử; kết quả đo mới tại results/recheck-qa578-2026-10-20T08-57-20/BATCH-REPORT.md. Các case khác không bị hủy bởi cảnh báo này.
+
 # Báo cáo kiểm thử — HKG wave 6 (w6-kl-p1)
 
 ## Dấu vân tay môi trường

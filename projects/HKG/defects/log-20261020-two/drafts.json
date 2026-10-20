@@ -1,0 +1,24 @@
+[
+  {
+    "key": "HKG-QA-20261020-01",
+    "testId": "HKG_TSP_160",
+    "title": "[Phiên họp] Bị chặn tạo phiên khi để trống giấy mời",
+    "steps": "1. Đăng nhập bằng tài khoản có quyền tạo phiên. 2. Mở Thêm phiên họp, điền đầy đủ các trường bắt buộc hợp lệ. 3. Để trống giấy mời. 4. Bấm Lưu.",
+    "expected": "Tạo phiên thành công khi không có giấy mời, nếu các trường bắt buộc khác hợp lệ. QA xác nhận giấy mời không bắt buộc ngày 20/10/2026; thay phần giấy mời tại D-36 R-27.",
+    "actual": "QA báo hiện tại để trống giấy mời bị báo lỗi và chặn tạo phiên. Quan sát lịch sử ghi thông báo «Vui lòng thêm giấy mời cho phiên họp»; chưa xác minh nguyên văn trên bản hiện tại.",
+    "sourcePath": "projects/HKG/results/w2-p0-TONG-HOP-20261012/BATCH-REPORT.md",
+    "url": "https://hopkhonggiay.ddns.net/admin/meetings",
+    "fingerprint": "QA báo ngày 20/10/2026; phiên bản sản phẩm, giờ quan sát và alias hiện tại chưa được cung cấp. Báo cáo lịch sử 12/10: admin_A và các alias QA; commit c933c09 là commit kho test; bundle không đọc lại."
+  },
+  {
+    "key": "HKG-QA-20261020-02",
+    "testId": "HKG_TCH_16",
+    "title": "[Tài khoản] /Account/Manage trả HTTP 500 và thiếu mục Thông tin tài khoản",
+    "steps": "1. Đăng nhập hệ thống. 2. Kiểm tra khu vực người dùng, tìm mục Thông tin tài khoản. 3. Truy cập trực tiếp /Account/Manage.",
+    "expected": "Có lối truy cập Thông tin tài khoản trên UI và mở được trang thông tin tài khoản; /Account/Manage không trả HTTP 500. QA xác nhận log lỗi ngày 20/10/2026; chưa chốt thêm trường dữ liệu hoặc quyền chỉnh sửa.",
+    "actual": "UI không có mục Thông tin tài khoản; truy cập /Account/Manage trả HTTP 500, hiển thị Lỗi máy chủ nội bộ. QA báo hiện tại; báo cáo 14/10 cũng ghi nhận cùng hiện tượng.",
+    "sourcePath": "projects/HKG/results/w7-tch-rest-2026-10-14T11-27-37/BATCH-REPORT.md",
+    "url": "https://hopkhonggiay.ddns.net/Account/Manage",
+    "fingerprint": "Lịch sử: 2026-10-14T11:27:37.788Z–11:35:07.845Z; alias chu_tri theo mô tả bước HKG_TCH_15; báo cáo dùng nhiều alias; commit bddf120 là commit kho test, phiên bản sản phẩm chưa xác minh. QA báo hiện tại ngày 20/10/2026."
+  }
+]

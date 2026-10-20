@@ -372,3 +372,6 @@ module.exports = [
     [MOFORM, 'Nhập Tên theo Test Data → Lưu', 'Quan sát lưới, tiêu đề tab', 'Mở Sửa', 'Mở «Phiên họp» → «Thêm mới», mở ô Địa điểm'],
     { 3: 'Tiêu đề tab không thành «XSS»', 4: 'Như bước 3', 5: 'Như bước 3; ' + SC }, 'EG', 'Validation', 'checklist 19 · R-19'),
 ];
+
+// QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
+require('./qa-decisions-20261020').apply(module.exports);
