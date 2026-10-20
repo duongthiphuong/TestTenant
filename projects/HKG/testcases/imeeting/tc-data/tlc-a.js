@@ -535,3 +535,9 @@ const CASES = [
 
 module.exports = CASES;
 module.exports.H = H;
+
+// QA50_ACCEPT_TLC08: QA bỏ yêu cầu tên chủ đề mặc định; thay đổi không bắt buộc là kế hoạch sắp tới.
+const qa50Tlc08 = module.exports.find(x => x.id === "HKG_TLC_08");
+qa50Tlc08.steps = qa50Tlc08.steps.replaceAll("chủ đề mới hiện tên mặc định «Chủ đề chưa đặt tên» → ", "").replaceAll("Tên chủ đề *", "Tên chủ đề");
+qa50Tlc08.expectedResult = qa50Tlc08.expectedResult.replaceAll("Tên chủ đề *", "Tên chủ đề");
+qa50Tlc08.ref += " · QA50 #25: không assert tên mặc định";

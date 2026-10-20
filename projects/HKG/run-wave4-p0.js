@@ -275,7 +275,7 @@ async function main() {
     rec('HKG_TLC_08', ok ? 'PASS' : 'FAIL', {
       summary: `vế Cập nhật: tên mặc định «${defName}»; toast «${toast}»; sau mở lại ${names.length} chủ đề [${names.join(' / ')}]. Vế Tạo mới (bước 5–6) BLOCKED theo Q-HKG-148 (D-31 R-16): form Tạo mới không có «Thêm chủ đề» — không chấm.`,
       parts: { capNhat: ok ? 'PASS' : 'FAIL', taoMoi: 'BLOCKED(SPEC,Q-HKG-148)' }, evidence: [ev1, evSave, ev2],
-      actual: `giá trị ô tên khi vừa thêm chủ đề: «${defName}» (spec: mặc định «Chủ đề chưa đặt tên») · ô tên sau Lưu: ${JSON.stringify(nameInputVal)} · toast/lỗi: ${toast}`,
+      actual: `giá trị ô tên khi vừa thêm chủ đề: «${defName}» (QA50 #25: không yêu cầu tên mặc định) · ô tên sau Lưu: ${JSON.stringify(nameInputVal)} · toast/lỗi: ${toast}`,
       label: ok ? undefined : 'Potential Failure — nhãn tạm Unknown: tên đã gõ (ảnh nhap-ten) nhưng Lưu báo «Tên chủ đề không được để trống» và chủ đề không được lưu; ở TLT_01 cùng cách nhập thì lưu được khi chủ đề có tài liệu → cần QA tái hiện tay (headed) trước khi phân loại, KHÔNG log bug (H-02)',
     });
   } catch (e) { rec('HKG_TLC_08', 'BLOCKED', { blockedCause: 'TOOL', summary: 'lỗi dụng cụ: ' + e.message.split('\n')[0] }); }

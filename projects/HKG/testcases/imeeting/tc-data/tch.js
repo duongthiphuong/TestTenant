@@ -300,3 +300,6 @@ const CASES = [
 ];
 
 module.exports = CASES;
+
+// QA_CONFIRM_20261020: cập nhật gia tăng theo QA, giữ kết quả lịch sử.
+const qaAccount=module.exports.find(x=>x.id==='HKG_TCH_16');qaAccount.prerequisites=qaAccount.prerequisites.replace('không có control → Blocked, Spec mismatch (R-75)','riêng Thông tin tài khoản bắt buộc có lối vào theo D-59; thiếu là FAIL');qaAccount.expectedResult=qaAccount.expectedResult.replace('Menu mở (nếu không có menu → Blocked, Spec mismatch — R-75)','Có lối vào Thông tin tài khoản; không có là FAIL theo D-59').replace('Không có mục này → Blocked, Spec mismatch','Không có lối vào Thông tin tài khoản → FAIL theo D-59; liên kết L-65 / ADO #8406');qaAccount.ref+=' · D-59 · L-65 / #8406';

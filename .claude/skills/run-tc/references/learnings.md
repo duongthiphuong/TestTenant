@@ -40,3 +40,20 @@ Ghi sau mỗi lượt chạy (`K-03`). Lần chạy sau đọc trước Phase 0.
 
 | RT-32 | HKG Ant Design: ngăn kéo thật dùng `.ant-drawer-section`; selector `[role=dialog]` lọc theo chữ có thể bắt dialog cha sau khi drawer đóng. Chọn container đang hiển thị và phần tử chứa cả tiêu đề lẫn checkbox; ảnh trái kết luận thì hủy phép đo. Tooltip icon Xóa có thể che nút Hủy: đưa chuột ra ngoài rồi click, kiểm không có DELETE và dòng còn. Dừng process cha trên Windows có thể đóng runner con; chốt checkpoint, dọn đúng run ID và hoàn tất riêng case dở. | 2026-10-16 · HKG PLP_06/09, PLQ_116 | PLP đo sai INVALIDATED; PLP_06 và PLQ_116 đo lại PASS, cleanup còn 0 |
 | RT-33 | Popup N6 là bảng chọn người có ô tìm kiếm, tiêu đề «Chọn người quản lý lịch»; không tìm ant-select theo nhãn nút mở popup. Thu request availableUsers từ UI trước khi phân loại 500. Một case phát nhiều request giống nhau không phải nhiều lần retry; log số request riêng với số testcase. | 2026-10-16 · HKG N6 | Lượt đầu BLOCKED TOOL; lượt đúng control tái hiện 500, API đối chứng 200 |
+
+| RT-34 | Với kiểm vệ sinh độ dài theo batch, mỗi phép đo ngắn phải kèm ngữ cảnh quan sát thật: dòng/nút đầy đủ, DOM hiển thị và locator, hoặc trạng thái từng lựa chọn. Không bù độ dài bằng chuỗi đệm; nếu giá trị thiếu thì lưu nguyên nội dung quan sát để phân biệt lỗi UI với lỗi selector. | 2026-10-19 · HKG PLB_21/23/26 | Lượt `202610191504` bị INVALIDATED vì bộ thu chỉ ghi tên nút, `null` và JSON lựa chọn (16–23 ký tự), không đủ ngữ cảnh để đối chiếu vệ sinh. |
+
+| RT-35 | Case kiểm tra thời lượng/countdown phải seed đúng các trường API (isDateType, hour, minute hoặc toDate) theo expected; đọc lại response để xác minh seed đã được lưu trước khi chấm UI. Nếu backend không giữ seed thì BLOCKED DATA, không kết luận lỗi hiển thị. | 2026-10-19 · HKG PLB_22/23 | Seed 1 giờ 0 phút được giữ; PLB_22 hiển thị thời lượng/countdown và PLB_23 giảm 61 giây sau 60 giây chờ; cả hai PASS. |
+
+| RT-36 | QA50 enum và DOM cũ: luôn đọc lại sau mutation; dòng còn trong DOM có thể là trạng thái trước khi lưu. OData có enum tên, API chi tiết có enum số: chuẩn hóa kiểu trước assertion. Container đếm thẻ trả 0 thì đối chiếu ảnh trước khi kết luận. Khi source title là prefix của bản sao, cleanup phải xác minh theo Id, không đếm cả prefix để kết luận từng object. | 2026-10-20 · HKG QA50 | VDP_27/31 đổi kết quả sau tải lại; TSP_149 WAITING/ANNOUNCED đối chứng 0/4; ảnh TSP_99 có đủ hai thẻ. |
+
+### HKG QA50 — cleanup và control thực tế (20/10/2026)
+- Chờ tất cả process replay thực tế kết thúc trước sweeper; job đã khởi động lại riêng phải được đưa vào ledger, không chỉ chờ Promise của lần chạy lỗi ban đầu. Cleanup chéo → INVALIDATED và chạy lại tuần tự.
+- Button ẩn có thể nằm trước nút thao tác; dùng :visible và xác nhận request thật. Input báo vắng hỗ trợ Enter; đọc lại trạng thái và đủ bộ đếm, không chỉ thấy input đóng.
+- FileManager: state/response đúng chưa chứng minh DOM lưới đã render; chờ dòng khớp tên/Id. Cleanup phải đọc lại đúng path từ browser sạch nếu điều hướng bị lỗi.
+- Cờ UI «không công khai» không được suy ngược chỉ từ tên field isPublic; lưu ảnh cờ và kiểm actor đối chứng.
+
+### HKG — đọc control và đối chứng ảnh trước log (20/10/2026)
+- Đồng hồ HH:mm:ss có thể là thời gian đã họp, trong khi thời gian còn lại nằm ở nhãn khác Phiên họp kết thúc sau m:ss. Self-test regex không chứng minh đã đọc đủ UI; đối chiếu ảnh trước khi log.
+- Trong một chủ đề, cả ba select cùng id-documentApprover; không dùng ID làm định danh. Dò nhãn và vùng chủ đề, xác minh control đọc lại; click option chưa giữ thẻ thì chưa được kết luận lỗi lưu.
+- OData trạng thái Chờ duyệt là WAITING_APPROVAL; kiểm mapping từ API config số 1 làm đối chứng, không chỉ so WAITING.

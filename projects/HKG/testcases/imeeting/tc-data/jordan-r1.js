@@ -250,7 +250,7 @@ module.exports = function apply(sheets) {
   k98.coverage = 'Positive';
   const k95 = K.get('HKG_KM_95');
   const n95 = addStep(k95, 'Xóa ô, gõ `2009/04/12`, bấm ra ngoài ô');
-  setExp(k95, n95, 'Có thông báo lỗi, không xóa im lặng (✅ #6)');
+  setExp(k95, n95, 'Ô Ngày sinh xóa trống sau khi rời ô; không bắt buộc thông báo lỗi. QA duyệt mục #49 ngày 19/10/2026.');
   const l66 = L.get('HKG_LPH_66');
   l66.caseName = 'Tên là chuỗi dễ hiểu nhầm `null` / `undefined` / `O\'Brien` / `Anh-Tuấn` → lưu đúng như nhập';
   l66.testData = l66.testData.replace('3 loại:', '4 loại:').replace('`QA-AUTOTEST LPH_66 O\'Brien`', '`QA-AUTOTEST LPH_66 undefined`, `QA-AUTOTEST LPH_66 O\'Brien`');

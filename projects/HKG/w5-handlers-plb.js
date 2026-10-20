@@ -362,11 +362,15 @@ module.exports = (H0) => {
     const s = await dang(ctx); await guiOk(ctx, 'thanh_vien', s, [/Đồng ý/]);
     await ctx.S.adm.api('PUT', '/api/survey/close/' + s.sid, {});
     const { p, info } = await nut(ctx, 'thanh_vien', s.title, 'my'); await ctx.shot(p, 'ket-thuc');
-    ctx.part('Không có «Xem kết quả»', !!info && !info.btns.includes('Xem kết quả'), info && info.btns.join(','));
+    const row = (await rows(p)).find((x) => x.includes(s.title)) || '(không tìm thấy dòng có đúng tiêu đề)';
+    const buttons = info ? info.btns.join(', ') : '(không đọc được nút)';
+    ctx.part('Không có «Xem kết quả»', !!info && !info.btns.includes('Xem kết quả'), 'nút=' + buttons + ' · dòng=' + cat(row, 380));
   };
 
   H.PLB_22 = async (ctx) => {
-    const s = await dang(ctx); const o = await moBQ(ctx, 'thanh_vien', s.title, false);
+    const s = await dang(ctx, { extra: { isDateType: false, hour: 1, minute: 0 } });
+    ctx.part('Seed giữ thời lượng 1 giờ 0 phút', s.json.isDateType === false && s.json.hour === 1 && s.json.minute === 0, 'isDateType=' + s.json.isDateType + ' hour=' + s.json.hour + ' minute=' + s.json.minute);
+    if (!(s.json.isDateType === false && s.json.hour === 1 && s.json.minute === 0)) ctx.blocked('DATA', 'API không giữ được thời lượng seed 1 giờ 0 phút'); const o = await moBQ(ctx, 'thanh_vien', s.title, false);
     need(o.ok, 'Không mở được «Tham gia biểu quyết»');
     const t = cat(await modalText(o.p), 700); await ctx.shot(o.p, 'modal');
     const nuts = await modalNut(o.p);
@@ -377,15 +381,23 @@ module.exports = (H0) => {
   };
 
   H.PLB_23 = async (ctx) => {
-    const s = await dang(ctx); const o = await moBQ(ctx, 'thanh_vien', s.title, false);
+    const s = await dang(ctx, { extra: { isDateType: false, hour: 1, minute: 0 } });
+    ctx.part('Seed giữ thời lượng 1 giờ 0 phút', s.json.isDateType === false && s.json.hour === 1 && s.json.minute === 0, 'isDateType=' + s.json.isDateType + ' hour=' + s.json.hour + ' minute=' + s.json.minute);
+    if (!(s.json.isDateType === false && s.json.hour === 1 && s.json.minute === 0)) ctx.blocked('DATA', 'API không giữ được thời lượng seed 1 giờ 0 phút'); const o = await moBQ(ctx, 'thanh_vien', s.title, false);
     need(o.ok, 'Không mở được modal để đọc thời gian còn lại');
-    const r1s = cat(await modalText(o.p)); const r1 = /(\d{2}:\d{2}:\d{2})/.exec(r1s);
+    const r1s = cat(await modalText(o.p), 700); const r1 = /(\d{2}:\d{2}:\d{2})/.exec(r1s);
+    const timerLabel1 = await o.p.getByText(/Thời gian còn lại/).count();
     await ctx.shot(o.p, 'r1');
-    ctx.part('R1 trong (0, 01:00:00)', !!r1 && r1[1] > '00:00:00' && r1[1] < '01:00:00', r1 && r1[1]);
+    const value1 = r1 ? r1[1] : '(không thấy HH:MM:SS)';
+    ctx.part('R1 trong (0, 01:00:00)', !!r1 && r1[1] > '00:00:00' && r1[1] < '01:00:00', 'giá trị=' + value1 + ' · nhãn đồng hồ=' + timerLabel1 + ' · modal=' + (r1s || '(rỗng)'));
     await doi(60000);
-    const r2s = cat(await modalText(o.p)); const r2 = /(\d{2}:\d{2}:\d{2})/.exec(r2s); await ctx.shot(o.p, 'r2');
-    ctx.part('R2 < R1 và không âm', !!r1 && !!r2 && r2[1] < r1[1] && r2[1] >= '00:00:00', `${r1 && r1[1]} → ${r2 && r2[1]}`);
-    ctx.part('Độ lệch R1−R2 (không chấm độ chính xác)', null, `${r1 && r1[1]} → ${r2 && r2[1]}`);
+    const r2s = cat(await modalText(o.p), 700); const r2 = /(\d{2}:\d{2}:\d{2})/.exec(r2s);
+    const timerLabel2 = await o.p.getByText(/Thời gian còn lại/).count();
+    await ctx.shot(o.p, 'r2');
+    const value2 = r2 ? r2[1] : '(không thấy HH:MM:SS)';
+    const readings = value1 + ' → ' + value2;
+    ctx.part('R2 < R1 và không âm', !!r1 && !!r2 && r2[1] < r1[1] && r2[1] >= '00:00:00', readings + ' · nhãn đồng hồ=' + timerLabel2 + ' · modal=' + (r2s || '(rỗng)'));
+    ctx.part('Độ lệch R1−R2 (không chấm độ chính xác)', null, readings + ' · nhãn R1=' + timerLabel1 + ' · nhãn R2=' + timerLabel2);
     await dong(o.p);
   };
 
@@ -402,8 +414,12 @@ module.exports = (H0) => {
     const s = await dang(ctx, { qs: [{ content: 'QA vấn đề 1', type: 'SingleChoice', answers: ['QA phương án 1', 'QA phương án 2'] }] });
     const o = await moBQ(ctx, 'thanh_vien', s.title, false); need(o.ok, 'Không mở modal');
     await chon(o.p, /QA phương án 1/); await chon(o.p, /QA phương án 2/);
-    const c = await daChon(o.p); await ctx.shot(o.p, 'chon-1');
-    ctx.part('Chỉ phương án 2 được chọn', c.length === 1 && /QA phương án 2/.test(c[0]) && !/QA phương án 1/.test(c[0]), JSON.stringify(c));
+    const c = await daChon(o.p);
+    const controls = o.p.locator('.ant-modal-container:visible .ant-radio-wrapper, .ant-modal-container:visible .ant-checkbox-wrapper, .ant-modal-content:visible .ant-radio-wrapper, .ant-modal-content:visible .ant-checkbox-wrapper');
+    const states = await controls.evaluateAll((es) => es.map((e) => ({ label: (e.innerText || "").replace(/\s+/g, " ").trim(), checked: e.classList.contains("ant-radio-wrapper-checked") || e.classList.contains("ant-checkbox-wrapper-checked") || !!e.querySelector("input:checked") })));
+    await ctx.shot(o.p, 'chon-1');
+    const stateText = states.map((x) => x.label + '=' + (x.checked ? 'đã chọn' : 'chưa chọn')).join(' · ');
+    ctx.part('Chỉ phương án 2 được chọn', c.length === 1 && /QA phương án 2/.test(c[0]) && !/QA phương án 1/.test(c[0]), 'trạng thái=' + (stateText || '(không đọc được control)') + ' · lựa chọn=' + JSON.stringify(c));
     await dong(o.p);
   };
 

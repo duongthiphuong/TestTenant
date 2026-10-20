@@ -1,4 +1,4 @@
-﻿# Quyết định đã chốt — HKG (Họp không giấy)
+# Quyết định đã chốt — HKG (Họp không giấy)
 
 Nghiệp vụ / kỹ thuật **đã được người xác nhận** nhưng chưa (hoặc chưa đủ) trong tài liệu nguồn.
 Agent bắt buộc đọc file này trước khi làm (`K-04`). Chưa ai chốt thì thuộc `pending/`, không phải ở đây.
@@ -97,7 +97,7 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 ### D-09 · Điểm không quay lui phiên họp (đóng Q-HKG-04 — một phần)
 - **Chốt:** 2026-08-21 · QA (Phuong)
 - **`Đã kết thúc`:** không sửa · không khôi phục / mở lại
-- **`Đã hủy`:** không sửa · không khôi phục
+- **`Đã hủy`:** Được sửa, Lưu và Gửi duyệt theo D-51 (QA chốt 19/10/2026); thay quy tắc cũ cấm sửa.
 - **Chưa nêu:** `Đang diễn ra` còn sửa/hủy được không — **không tự suy**; cần case thì hỏi thêm trước khi gen negative
 
 ### D-10 · Trạng thái phiếu biểu quyết — bộ 5 Desktop dùng chung Web+Mobile (đóng Q-HKG-05)
@@ -360,7 +360,7 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 | # | Quy chuẩn | Đóng các câu |
 |---|---|---|
 | R-26 | **Loại phiên / phòng / khách mời:** Chủ trì mặc định **chỉ 1** (LPH_59 Pass; UI cho nhiều → Spec mismatch) · vai trò chỉ-xem: chấm theo LPH_91 (popup Xem, mọi trường disable) khi có tài khoản, chưa có → ghi nhận · «Người tham gia» mặc định gồm đơn vị: ghi hành vi thật · quyền 3 màn: không đủ quyền → chuyển `/auth/unauthorized` hoặc 403 (đã quan sát 2026-10-09), **trang trắng / 500 = FAIL**; nút Thêm mới theo quyền được cấp. | 52 · 53 · 54 · 67 |
-| R-27 | **Thành phần phiên:** Thư ký **bắt buộc**, **chỉ 1**, **loại trừ Chủ trì** (CHNND_60–63 Pass) · một người không giữ hai vai trong thành phần (Note Ủy quyền: «một thành phần chỉ nhận một vai trò»); vai chuẩn bị / duyệt tài liệu cộng thêm → quyền = **hợp** các vai; tự duyệt tài liệu của mình: ghi nhận · **Giấy mời bắt buộc**, lỗi «Vui lòng chọn giấy mời cho phiên họp» (CHNND_158 Pass); UI thiếu dấu `*` → Spec mismatch · tạo phiên theo quyền được cấp (Update 17/07: người không có quyền QL lịch chỉ được Gửi duyệt). | 80 · 88 · 89 · 93 · 255 |
+| R-27 | **Thành phần phiên:** Thư ký **bắt buộc**, **chỉ 1**, **loại trừ Chủ trì** (CHNND_60–63 Pass) · một người không giữ hai vai trong thành phần (Note Ủy quyền: «một thành phần chỉ nhận một vai trò»); vai chuẩn bị / duyệt tài liệu cộng thêm → quyền = **hợp** các vai; tự duyệt tài liệu của mình: ghi nhận · **Giấy mời không bắt buộc khi tạo phiên** theo QA chốt 20/10/2026 tại D-58 (thay kết luận cũ dựa CHNND_158) · tạo phiên theo quyền được cấp (Update 17/07: người không có quyền QL lịch chỉ được Gửi duyệt). | 80 · 88 · 89 · 93 · 255 |
 | R-28 | **Vòng đời phiên:** bắt đầu trước giờ → chặn, «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình…» (DHPH_23 Pass) · quá giờ chưa Kết thúc: ghi nhận · phiên Đang diễn ra: **không đổi Địa điểm và trạng thái**; còn thời gian trống → kéo dài, không duyệt lại; trùng phòng → cảnh báo «Thời gian của phiên họp trùng…», Gửi duyệt cho QL lịch đơn vị (người có quyền Duyệt, D-24), phiên **vẫn Đang diễn ra**; tới giờ kết thúc cũ mà chưa duyệt → kết thúc theo giờ cũ (DHPH_30–31 Pass) · phiên Công bố: đổi **thời gian / địa điểm → duyệt lại**, đổi thứ khác mà giữ hai thứ đó → không (CHNND_164); thông báo lại thành phần khi đổi địa điểm / thời gian / nội dung / giấy mời (Update 17/07) · Hủy: chỉ phiên Công bố, có nhập lý do, thông báo mọi thành phần; Bản nháp / Chờ duyệt / Từ chối / Đã hủy thì **xóa thẳng** · trùng phòng cùng giờ: cảnh báo; timeline phòng không thấy trên UI → ghi nhận. | 95 · 96 · 97 · 99 · 101 · 116 |
 | R-29 | **Nội dung phiên:** giờ mặc định = ngày giờ phiên · mỗi nội dung có giờ riêng, **tổng ≤ phiên**, vượt → báo đỏ · đổi giờ phiên → giờ nội dung **dời theo** · bỏ nút Đồng bộ từng nội dung, «Bật đồng bộ thành phần / tài liệu / phiếu» ở chi tiết nội dung mặc định Bật (Update 17/07; chép một lần — R-23). | 102 |
 | R-30 | **Ủy quyền & màn chờ:** đã ủy quyền thì **không Báo vắng** (chỉ hủy / đổi người — UseCase); Xác nhận tham gia hoặc Báo vắng của người đã ủy quyền **hủy ủy quyền** (MTT_33, MTT_36 Pass) · Lưu khi chưa chọn người nhận: **chặn** (UseCase: bắt buộc chọn) · đơn vị ủy quyền nhiều người trong đơn vị: được; cá nhân nhiều người nhận: ghi nhận · người đã xác nhận Tham gia **không nhận được** ủy quyền (Note 18.09) · **người được ủy quyền được ủy quyền tiếp** (Note 18.09, MTT_6; ma trận dòng 6 thiếu cột → Spec mismatch) · cá nhân ủy quyền cho đơn vị cũng được mời: hợp lệ (Phân tích ủy quyền R7), cách hiển thị ghi nhận · trạng thái đơn vị **theo người đại diện** (Note 20.11 mới hơn MTT_54 → MTT_54 Spec mismatch); đơn vị «Chưa phản hồi» thì không xóa ủy quyền · «Ủy quyền cá nhân» (ma trận) = nút «Ủy quyền thay mặt» (MTT_63) · «Ủy quyền đơn vị» chỉ người đại diện; đại diện = QL lịch đơn vị (D-26); tên nút theo UI · đăng ký phát biểu thay đơn vị do **thành viên được chọn tham dự** thực hiện · nhãn trạng thái theo 4 nhãn chú thích lịch; nhãn sau Báo vắng / ủy quyền: ghi nhận · phiên Đã hủy / Hoàn thành: khóa mọi nút (R-21); phiên Đang diễn ra còn «Tham gia phiên họp» (ma trận dòng 7), còn lại ghi nhận · bộ đếm khi mời cả đơn vị lẫn cá nhân, phiên Chờ duyệt mở màn chờ, kênh thông báo cho người nhận ủy quyền chưa được mời: ghi nhận (chuông theo R-12). | 109 · 110 · 111 · 112 · 115 · 118 · 120 · 121 · 122 · 123 · 265 |
@@ -413,6 +413,7 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **N5.2 — Luồng nhiều người ủy quyền cho một người:**
   - Nếu A ủy quyền cho B, cùng lúc C cũng ủy quyền cho B: Tại thời điểm đó C **vẫn được phép ủy quyền bình thường, không cần cảnh báo hay chặn**, vì B chưa xác nhận tham gia ở đâu và B có quyền chọn đi họp hộ bên nào.
   - Nếu A ủy quyền cho B, sau đó B đã xác nhận thay A rồi (hoặc B đã có lịch họp khác): Khi C ủy quyền cho B, hệ thống **bắt buộc hiển thị cảnh báo: B đang bận ở một cuộc họp khác**.
+- **Tái xác nhận N5.2 ngày 19/10/2026:** Khi A và C cùng ủy quyền cho B mà B chưa xác nhận tham gia ở đâu, C được phép ủy quyền không cần cảnh báo; B chọn đi hộ bên nào. Khi B đã xác nhận thay A, C mới ủy quyền cho B thì phải cảnh báo B đang bận ở cuộc họp khác. HKG_UQ_41 cũ kiểm tự hủy các ủy quyền còn lại trong cùng phiên, chưa đo hai nhánh cảnh báo này; không dùng FAIL đó để log bug theo N5.2. Không sửa testcase hay verdict lịch sử trong lượt log.
 - **N8 — Đăng xuất ở tab khác (Multi-tab session revocation):** Khi đã đăng xuất ở tab A, các thao tác ở tab B (như bấm Xác nhận tham gia, Gửi duyệt...) **phải bị chặn và tự động chuyển hướng về trang đăng nhập (`/auth/login`)** kèm thông báo hết phiên, không được đứng im hoặc không phản hồi.
 - **N3 — Phân quyền điều hành phiên:** Hệ thống backend phải **tự động cấp quyền điều hành trong phạm vi phiên đó** (bắt đầu/kết thúc nội dung, điểm danh/báo vắng hộ, lưu giờ kết thúc) cho user được gán vai trò `chu_tri` và `thu_ky` trong phiên, không được trả HTTP 302/Rejected hoặc bắt buộc tài khoản phải có quyền super-admin hệ thống.
 - **Q-HKG-SPEC (Khóa tài khoản & Timeout phiên):**
@@ -465,3 +466,129 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Chốt:** QA xác nhận trong hội thoại.
 - **Kết luận:** Vẫn hiển thị chính người đang thực hiện ủy quyền trong danh sách, nhưng không cho tick chọn người đó (checkbox disabled hoặc không có checkbox). Không được chọn chính mình làm người nhận ủy quyền.
 - **Ảnh hưởng:** HKG_UQ_06, bug L-05. Việc chỉ hiển thị chính mình không phải lỗi; lỗi là cho phép tick chọn. Chưa sửa testcase hoặc chạy lại trong lượt log.
+
+### D-47 · Từ chối ủy quyền chuyển trạng thái thành Vắng mặt (2026-10-16)
+- **Chốt:** 2026-10-16 · QA xác nhận trong hội thoại.
+- **Kết luận:** Khi người nhận từ chối ủy quyền và gửi lý do, trạng thái tham dự của người đã ủy quyền phải là **Vắng mặt**.
+- **Ảnh hưởng:** HKG_UQ_32 và L-10. Kết quả cũ là trạng thái Chưa phản hồi; ghi nhận lý do đang hiển thị dạng text.
+- **Giới hạn:** Kết luận dựa trên QA xác nhận; số đo hiện có từ 12/10, chưa chạy lại trong lượt log.
+
+### D-48 · Một đăng ký phát biểu hiển thị thành một dòng (2026-10-16)
+- **Chốt:** 2026-10-16 · QA xác nhận trong hội thoại.
+- **Kết luận:** Sau khi duyệt, một đăng ký phát biểu chỉ được hiển thị một dòng trong danh sách.
+- **Ảnh hưởng:** HKG_DBP_53, L-11. Báo cáo wave 3 ghi nhận hai dòng giống hệt cho một đăng ký.
+- **Giới hạn:** Số đo cũ; ảnh và RESULT.json hiện có không lưu trực tiếp danh sách trùng sau duyệt.
+
+### D-49 · Popup lọc nội dung có mục Chọn tất cả (2026-10-16)
+- **Chốt:** 2026-10-16 · QA xác nhận trong hội thoại.
+- **Kết luận:** Popup «Lọc danh sách» theo nội dung phải có mục «Chọn tất cả» cùng danh sách nội dung.
+- **Ảnh hưởng:** HKG_DHP_74, L-13.
+- **Giới hạn:** Chốt sự hiện diện của mục; không chốt trạng thái mặc định hoặc phạm vi chọn. Kết quả quan sát hiện có từ 12/10.
+
+### D-50 · Lý do báo vắng trong phòng là bắt buộc (2026-10-16)
+- **Chốt:** 2026-10-16 · QA xác nhận trong hội thoại (lựa chọn A).
+- **Kết luận:** Khi báo vắng trong phòng, lý do không được để trống; hệ thống phải hiển thị thông báo bắt buộc và không lưu thao tác thiếu lý do.
+- **Ảnh hưởng:** HKG_DHP_54 và HKG_DHP_55, L-14 (QA xác nhận gộp chung ngày 16/10/2026).
+- **Giới hạn:** Chỉ chốt hành vi cần thông báo; không chốt nguyên văn. Áp dụng R-1 của D-31: ghi nhận chữ quan sát được (lượt này thông báo rỗng). Bằng chứng số đo hiện có từ 12/10/2026; case chưa chạy lại.
+
+
+
+### D-51 · Phiên đã hủy được sửa, Lưu và Gửi duyệt (2026-10-19)
+- **Chốt:** QA xác nhận trong hội thoại.
+- **Kết luận:** Phiên đã hủy vẫn cho phép sửa, Lưu và Gửi duyệt; đây là luồng hợp lệ, không phải bug.
+- **Thay thế:** Phần cấm sửa phiên Đã hủy trong D-09 và README §4.1. Không mở rộng sang quyền biểu quyết, điểm danh, panel quản trị hoặc mở lại phiên đã kết thúc.
+- **Ảnh hưởng:** Không log FAIL chỉ dựa vào việc sửa/Lưu/Gửi duyệt phiên Đã hủy. Chưa sửa testcase hoặc verdict lịch sử.
+
+### D-52 · Validation tên chủ đề tài liệu (2026-10-19)
+- **Chốt:** QA xác nhận log các mục #1–#3 trong hội thoại.
+- **Kết luận:** Tên chủ đề toàn khoảng trắng phải bị chặn; tên có khoảng trắng đầu/cuối phải được trim; tên đúng 256 ký tự phải lưu được.
+- **Ảnh hưởng:** HKG_TLC_21, HKG_TLC_22, HKG_TLC_23. Không dùng lỗi bắt toast riêng làm căn cứ nếu dữ liệu thực tế không sai.
+
+### D-53 · QA xác nhận bảy lỗi trong danh sách 10 mục (2026-10-19)
+- **Chốt:** QA yêu cầu log tất cả trừ #5, #9, #10.
+- **#1 — HKG_LPH_51:** Tự focus ô Tên loại phiên họp khi mở form Thêm mới, để người dùng gõ ngay.
+- **#2 — HKG_LPH_54:** Nhấn Enter trong ô Tên khi dữ liệu hợp lệ phải thực hiện Lưu.
+- **#3 — HKG_TLC_18:** Đóng form khi có chủ đề thay đổi chưa lưu phải hỏi xác nhận bỏ thay đổi.
+- **#4 — HKG_DHP_38:** Giờ kết thúc 10:60 phải báo phút không hợp lệ và không được tự đổi thành 11:00 rồi lưu.
+- **#6 — HKG_TCH_35:** Bấm logo/tên hệ thống phải đưa về Trang chủ /admin.
+- **#7 — HKG_LH_12:** Một người có hai vai trò trong cùng phiên chỉ thấy một sự kiện của phiên đó trên lịch.
+- **#8 — HKG_PLQ_94:** Bấm Hoàn thành hai lần nhanh chỉ tạo một phiếu và không gây lỗi nội bộ/HTTP 500.
+- **Giới hạn:** Xác nhận yêu cầu và cho phép log theo bằng chứng lịch sử, không phải tuyên bố AI đã chạy lại bản hiện tại. Không sửa testcase hoặc verdict lịch sử.
+
+### D-54 · Chấp nhận toast Công bố kết quả hiện tại (2026-10-19)
+- **Chốt:** QA xác nhận mục #9 không cần sửa.
+- **Case:** HKG_PLB_58.
+- **Kết luận:** Chấp nhận giữ toast «Công bố kết của của phiếu biểu quyết thành công». Không log riêng lỗi diễn đạt này. Đây là ngoại lệ QA chấp nhận cho case này; không mở rộng sang thông báo khác.
+- **Thay thế:** Phần yêu cầu sửa chính tả toast này theo D-29 khi xem xét log bug. Giữ verdict lịch sử để truy vết.
+
+### D-55 · QA xác nhận danh sách 10 FAIL tiếp theo (2026-10-19)
+- **Chốt:** QA yêu cầu «log hết» danh sách PH_43, KM_44, LPH_48, KM_78, KM_116, PH_95, DSP_37, DSP_52, VDP_16, TSP_60.
+- **#1 — HKG_PH_43:** Tự focus ô Tên phòng họp khi mở form thêm mới.
+- **#2 — HKG_KM_44:** Tự focus ô Họ và tên khi mở form thêm khách mời.
+- **#3 — HKG_LPH_48:** Xóa bộ lọc phải xóa cả từ khóa và trạng thái, đưa danh sách về phạm vi mặc định.
+- **#4 — HKG_KM_78:** Email hợp lệ có khoảng trắng đầu/cuối phải được trim trước khi kiểm tra và lưu.
+- **#6 — HKG_PH_95:** Tệp ảnh sơ đồ 0 byte phải bị từ chối kèm thông báo rõ; không yêu cầu nguyên văn.
+- **#7 — HKG_DSP_37:** Bấm Làm mới liên tiếp phải tải lại danh sách thành công, không trả HTTP 400.
+- **#8 — HKG_DSP_52:** F5 ở Danh sách phiên họp đưa bộ lọc về mặc định, mất từ khóa theo D-31 R-3; QA xác nhận lại 19/10/2026.
+- **#9 — HKG_VDP_16:** Lý do từ chối toàn khoảng trắng phải bị chặn như để trống; phiên vẫn Chờ duyệt.
+- **#10 — HKG_TSP_60:** Nhập ngày không tồn tại 31-04-2027 phải báo lỗi ngày không hợp lệ; không âm thầm khôi phục ngày cũ.
+- **Giới hạn:** Log theo bằng chứng lịch sử 12–15/10; không tự tuyên bố đã recheck chín case trên bản hiện tại. KM_116 loại khỏi log sau đối chứng nội dung ảnh hôm nay tại D-56; không sửa testcase/verdict lịch sử.
+
+### D-56 · KM_116: không dùng DocumentId để kết luận ảnh không được thay (2026-10-19)
+- **Căn cứ đo lại:** results/recheck-km116-content-20261019-2026-10-19T05-39-22/CONTENT-COMPARISON.json; alias admin_A; 2026-10-19T05:39:59.118Z; bundle https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js.
+- **Kết quả:** JPG trước lưu và PNG preview có hash khác; PNG đọc lại sau lưu khớp hash preview (HTTP 200, image/png). DocumentId không đổi nhưng nội dung đã đổi đúng.
+- **Phân loại:** Automation Issue của bộ chấm cũ chỉ so DocumentId; không phải Application Bug. Không log KM_116 dù QA đã cho phép log danh sách, vì phép đo mới bác bỏ giả thuyết lỗi sản phẩm.
+- **Dọn:** helper dọn từng case, tìm lại không còn dòng; cleanupLeft rỗng. Self-test chung 29/29, bộ lọc 4/4, retries=0. Giữ các file lịch sử và thêm cảnh báo riêng cho phép đo KM_116.
+
+### D-57 · Ngày sinh không tồn tại ở Khách mời được xóa trống (2026-10-19)
+- QA chấp nhận hành vi hiện tại của HKG_KM_94: nhập 32/04/2009 rồi chuyển focus, ô Ngày sinh xóa trống và không báo lỗi.
+- Sửa đúng case KM_94 trong nguồn TC, workbook và assertion replay. Không mở rộng ngoại lệ sang ngày sinh sai định dạng hay trường ngày khác; không đổi verdict lịch sử thành PASS khi chưa chạy lại.
+
+
+### D-58 · Giấy mời không bắt buộc khi tạo phiên (2026-10-20)
+- **Chốt:** QA trực tiếp xác nhận và yêu cầu log bug trong hội thoại.
+- **Kết luận:** Tạo phiên họp được để trống giấy mời; khi các trường bắt buộc khác hợp lệ, không được chặn tạo phiên vì thiếu giấy mời.
+- **Thay thế:** Phần giấy mời bắt buộc của D-36 R-27 (Q-HKG-89). Không tự mở rộng sang các điều kiện riêng của Gửi duyệt hoặc Công bố.
+- **Truy vết:** L-64, HKG_TSP_160 liên quan; chưa sửa testcase/verdict lịch sử hoặc chạy lại.
+
+### D-59 · Thông tin tài khoản và /Account/Manage thuộc phạm vi sửa lỗi (2026-10-20)
+- **Chốt:** QA yêu cầu log việc thiếu mục Thông tin tài khoản và /Account/Manage trả HTTP 500.
+- **Kết luận:** Có lối vào Thông tin tài khoản trên UI và truy cập được trang; /Account/Manage không trả HTTP 500. Chưa xác nhận các trường cụ thể hoặc quyền chỉnh sửa.
+- **Đóng:** QA50 #43 / HKG_TCH_16; làm rõ phần phạm vi tại Q-HKG-240.
+- **Truy vết:** L-65; bằng chứng lịch sử 14/10 và phản ánh QA ngày 20/10; không đổi verdict lịch sử.
+
+### D-60 · Ngày sai được xử lý im lặng ở ba case đã chọn (2026-10-19)
+- **Chốt:** QA trong hội thoại xử lý danh sách 50 mục.
+- HKG_TSP_59: cho phép khôi phục ngày hợp lệ trước đó khi nhập sai định dạng, không bắt buộc thông báo lỗi. HKG_KM_93 và HKG_KM_95: cho phép xóa trống ngày sinh sai mà không báo lỗi, như KM_94. Chỉ áp dụng các ID này, không mở rộng sang TSP_60.
+
+### D-61 · Chủ đề tài liệu không cần tên mặc định (2026-10-19)
+- **Chốt:** QA trong hội thoại xử lý danh sách 50 mục.
+- QA chấp nhận TLC_08 không có tên mặc định Chủ đề chưa đặt tên; bỏ assert này. QA cho biết sắp tới chủ đề không còn bắt buộc; đây là thay đổi sắp tới, không tuyên bố đã deploy. Giữ case lưu/đọc lại chủ đề khi người dùng nhập tên; không tự sửa toàn bộ case validation tên chủ đề.
+
+### D-62 · Điều hướng tài liệu không đi vòng (2026-10-19)
+- **Chốt:** QA trong hội thoại xử lý danh sách 50 mục.
+- HKG_TLT_71: ở tài liệu đầu nút < disabled hoặc ẩn, không vòng về cuối; ở cuối không vòng về đầu. Giữ kiểm điều hướng tuần tự và không nhảy sang chủ đề khác.
+
+### D-63 · QA duyệt các lỗi trong danh sách 50 và popup đã có ticket (2026-10-19)
+- **Chốt:** QA trong hội thoại xử lý danh sách 50 mục.
+- QA duyệt log các mục còn lại ngoài nhóm chờ/chạy lại/được chấp nhận; #41 yêu cầu trim tên thư mục. #50 chặn riêng email có $ và email có dấu tiếng Việt theo quy tắc HKG đã chốt, không coi đây là chuẩn email chung. #30 bổ sung #8350; popup Công bố kết quả đã có #8383. #13/#29 không tạo ticket vì đối chứng ảnh/code bác bỏ phép đo cũ. Xem results/qa-disposition-50-20261019/REPORT.md.
+
+### D-64 · Chủ trì và thư ký khác người; thư ký không bắt buộc (2026-10-20)
+- **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
+- Một người không được đồng thời là Chủ trì và Thư ký của cùng phiên. Có thể chỉ có Chủ trì, không bắt buộc Thư ký. Đóng hai vế này của Q-HKG-88; số lượng tối đa mỗi vai trò vẫn chưa chốt. Ảnh hưởng TSP_86/TSP_87; không coi quan sát cũ bắt buộc thư ký là yêu cầu.
+
+### D-65 · Người quản lý mở phiên Chờ duyệt có nút Lưu (2026-10-20)
+- **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
+- QA xác nhận hiện tại quan_ly mở phiên Chờ duyệt có nút Lưu; bỏ assert không có Lưu tại VDP_07 và VDP_71. Không suy diễn việc Lưu có đổi trạng thái hoặc phạm vi sửa ngoài câu đã chốt.
+
+### D-66 · Xóa thành viên phải thu hồi quyền vào phiên (2026-10-20)
+- **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
+- Khi xóa thành viên khỏi phiên, người đó không được truy cập vào phiên nữa và phải bị đưa khỏi phòng đang mở; chỉ mất lịch nhưng vẫn ở phòng là sai. Áp dụng DHP_89; phải chấm cả việc bị đẩy ra, không chỉ mất dòng/lịch.
+
+### D-67 · Phạm vi nhìn thấy kết luận (2026-10-20)
+- **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
+- Chủ trì và Thư ký nhìn thấy tất cả kết luận của phiên họp. Thành phần tham gia của phiên họp nhìn thấy kết luận của phiên họp. Thành phần tham gia của nội dung nhìn thấy kết luận của nội dung mà họ tham gia. Đóng QA50 #37 về khả năng xem; không chốt quyền sửa/xóa kết luận của người khác (Q-HKG-208 còn vế này).
+
+### D-68 · Tự động duyệt điều khiển ô người duyệt tài liệu (2026-10-20)
+- **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
+- Tắt Tự động duyệt thì ô Người duyệt tài liệu được enable. Truy vết TLC_73/TLC_74; phải phân biệt với ô Cá nhân/Đơn vị/Nhóm truy cập tài liệu ở TLC_68. Không tự coi hai control là một.

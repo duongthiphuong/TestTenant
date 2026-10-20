@@ -171,7 +171,6 @@ Các bảng xếp hạng §3–§5 đã gỡ (D-36); §6 giữ danh sách câu �
 | Q-HKG-237 | Nội dung trang chủ /admin: định nghĩa ô thống kê, phạm vi phiên theo vai trò, đích link «Xem tất cả»/«Lối tắt», phiên đã hủy. | D-33 | Tầng A | 1/2/8 |
 | Q-HKG-238 | Chuông thông báo: đếm chưa đọc hay tổng, sự kiện sinh thông báo, đã đọc, thứ tự, rỗng, realtime, hủy phiên | D-31 | Tầng B | 0/5/11 |
 | Q-HKG-239 | Mục menu «Tải ứng dụng»: bấm vào làm gì, đích nào, vai trò nào thấy? | D-33 | Tầng B | 0/0/1 |
-| Q-HKG-240 | Menu người dùng ở header có những mục nào; /Account/Manage trả 500 là lỗi hay route đã bỏ? | D-33 | Tầng B | 0/0/2 |
 | Q-HKG-242 | Định dạng hiển thị lịch: chế độ mặc định, giờ trên ô sự kiện, nhãn thanh công cụ tiếng Việt | D-31 | Tầng B | 0/0/6 |
 | Q-HKG-243 | Màu sự kiện lịch theo trạng thái tham dự (ủy quyền chưa/đã Đồng ý, ủy quyền đơn vị, lịch đơn vị) | D-31 | Tầng B | 0/0/4 |
 | Q-HKG-246 | Lịch họp cá nhân chỉ đọc hay cho tạo/kéo thả/kéo giãn/Delete sự kiện? | D-31 | Tầng B | 0/1/3 |

@@ -1,4 +1,4 @@
-﻿# Câu hỏi chưa ai chốt — HKG (Họp không giấy)
+# Câu hỏi chưa ai chốt — HKG (Họp không giấy)
 
 Chốt được rồi thì lấp `⚠` trong file đích ghi ở `Điền vào:`, chuyển sang `../decisions.md`, và
 **xoá khỏi đây** — không để một vấn đề nằm ở cả hai chỗ (`K-03`).
@@ -47,10 +47,15 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 - TSP_135 đã chốt tại D-43 ngày 16/10/2026: giữ giờ kết thúc khi đổi giờ bắt đầu; chặn Lưu nếu thời gian không hợp lệ.
 
 ---
-### Câu còn mở trong đợt xác nhận hiện tại (0)
+### Câu nghiệp vụ đợt 16/10 đã chốt (0)
 
 Đã chốt bốn nội dung đợt 16/10/2026 tại D-42–D-45. Việc cấp hộp thư test và bổ sung link Figma được theo dõi trong README, không còn là câu hỏi nghiệp vụ chưa chốt.
 
 N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ còn mở. N6 đã chạy lại theo yêu cầu QA ngày 16/10, ghi bug L-07; đã kiểm trùng và tạo [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313).
 
 
+
+### QA50 tiếp tục ngày 20/10/2026
+- Các mục hội thoại còn chờ QA (đã đóng thêm #11/#17/#24/#37 ngày 20/10): [danh sách gốc](qa50-cho-xac-nhan-20261019.md); mục #43 đã chốt tại D-59, không hỏi lại.
+- Câu mới Q-HKG-272 và các đầu việc thực thi/QA xét FAIL: [theo dõi](qa50-tiep-tuc-20261020.md).
+- **Điền vào:** README mục QA50 tiếp tục; decisions.md chỉ khi QA chốt nghiệp vụ; RERUN-RESULT.json sau thực thi bù.

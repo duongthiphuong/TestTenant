@@ -2,7 +2,7 @@
 
 /**
  * Azure DevOps client — search duplicate, create Bug, attach evidence.
- * PAT từ env AZURE_DEVOPS_PAT — KHÔNG in ra log.
+ * PAT chỉ đọc từ .env gốc repo — KHÔNG in ra log.
  *
  * Cổng an toàn: createBug() từ chối nếu thiếu CONFIRMED_BY_QA / CREATE_NEW_BUG / eligibleForAdo.
  */
@@ -20,7 +20,7 @@ const API_VERSION = '7.1';
  *
  * `.env` và `.env.*` đã nằm trong `.gitignore`, nên đây là chỗ duy nhất trong repo được phép giữ
  * token. KHÔNG ghi đè biến đã có sẵn trong môi trường: biến user-level hoặc biến truyền kèm lệnh
- * luôn thắng, vì đó là cách người dùng ghi đè có chủ đích (ví dụ chạy bằng PAT khác cho org khác).
+ * luôn thắng đối với cấu hình khác. Riêng PAT chỉ đọc từ .env theo yêu cầu QA 20/10/2026.
  *
  * Tự đọc file chứ không dùng `dotenv`: thêm một phụ thuộc chỉ để tách `KEY=VALUE` là không đáng,
  * và skill này phải chạy được trên máy chưa `npm install` gì cả.
@@ -38,7 +38,8 @@ function napDotEnv() {
     const m = s.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
     if (!m) continue;
     const khoa = m[1];
-    if (process.env[khoa] !== undefined) continue; // biến có sẵn thắng
+    if (khoa === "AZURE_DEVOPS_PAT") continue; // PAT chỉ đọc trực tiếp từ .env trong getAuth().
+    if (process.env[khoa] !== undefined) continue; // biến khác giữ ưu tiên môi trường
     let giaTri = m[2].trim();
     // Bỏ một lớp nháy bao ngoài nếu có: PAT dán từ ADO vốn không có nháy, nhưng người dùng hay thêm.
     if ((giaTri.startsWith('"') && giaTri.endsWith('"')) || (giaTri.startsWith("'") && giaTri.endsWith("'"))) {
@@ -51,10 +52,19 @@ function napDotEnv() {
 napDotEnv();
 
 function getAuth() {
-  const pat = process.env.AZURE_DEVOPS_PAT;
+  // Đọc lại mỗi request để MCP đang chạy cũng nhận PAT mới; không fallback sang OS.
+  let noiDung = '';
+  try { noiDung = fs.readFileSync(path.join(REPO_ROOT, '.env'), 'utf8'); } catch {}
+  let pat = '';
+  for (const dong of noiDung.split(/\r?\n/)) {
+    const m = dong.trim().match(/^(?:export\s+)?AZURE_DEVOPS_PAT\s*=\s*(.*)$/);
+    if (!m) continue;
+    pat = m[1].trim();
+    if ((pat.startsWith('"') && pat.endsWith('"')) || (pat.startsWith("'") && pat.endsWith("'"))) pat = pat.slice(1, -1);
+  }
   const routing = loadRouting();
   const org = process.env.AZURE_DEVOPS_ORG || routing.org;
-  if (!pat) throw new Error('Thiếu AZURE_DEVOPS_PAT trong môi trường.');
+  if (!pat) throw new Error('Thiếu AZURE_DEVOPS_PAT trong .env gốc repo; không sử dụng PAT từ biến môi trường.');
   if (!org) throw new Error('Thiếu AZURE_DEVOPS_ORG — set env hoặc org trong bug-routing.yml.');
   return {
     org,

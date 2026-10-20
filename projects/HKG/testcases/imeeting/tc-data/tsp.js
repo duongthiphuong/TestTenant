@@ -193,9 +193,9 @@ module.exports = [
   k('HKG_TSP_58', 'Gõ tay ngày hợp lệ (ngày mai, DD-MM-YYYY) → nhận', P, TD_MOI + ' · Tiêu đề ' + TIEU('TSP_58') + ' · ngày mai gõ tay dạng DD-MM-YYYY, 09:00 → 11:00',
     [MOFORM, DU('TSP_58') + ' nhưng xóa ô ngày rồi gõ tay Ngày bắt đầu = Ngày kết thúc = ngày mai dạng `DD-MM-YYYY`', 'Bấm «Lưu»', TIMR('TSP_58')],
     { 3: 'Lưu thành công', 4: 'Cột thời gian «09:00 <ngày mai DD/MM/YYYY>» và «11:00 <ngày mai DD/MM/YYYY>»; ' + SC }, 'Positive'),
-  k('HKG_TSP_59', 'Gõ tay sai định dạng `2026/10/15` → báo lỗi, không xóa im lặng', P, 'Giá trị `2026/10/15`',
+  k('HKG_TSP_59', 'Gõ tay sai định dạng `2026/10/15` → không nhận ngày sai; chấp nhận khôi phục ngày trước đó', P, 'Giá trị `2026/10/15`',
     [MOFORM, 'Xóa ô Ngày bắt đầu, gõ `2026/10/15` → Tab', 'Quan sát ô'],
-    { 3: 'Có báo lỗi định dạng; giá trị không bị xóa im lặng / không đổi thành ngày khác (✅ #6)' }, 'Negative'),
+    { 3: 'Không nhận chuỗi sai định dạng thành ngày đã chọn. Chấp nhận ô trở về ngày hợp lệ trước khi nhập; không bắt buộc thông báo lỗi. QA duyệt mục #9 ngày 19/10/2026.' }, 'Negative'),
   k('HKG_TSP_60', 'Gõ tay ngày không tồn tại `31-04-2027` → báo lỗi', P, 'Giá trị `31-04-2027`',
     [MOFORM, 'Gõ `31-04-2027` vào Ngày bắt đầu → Tab'], { 2: 'Báo lỗi; không xóa im lặng, không tự đổi sang 01-05-2027 (✅ #6)' }, 'Negative'),
   k('HKG_TSP_61', 'Năm nhuận `29-02-2028` → nhận', P, 'Giá trị `29-02-2028`',
@@ -490,3 +490,6 @@ module.exports = [
     [TAOP('TSP_163', ', tab Nội dung: ' + THEM_ND(1, '09:00–10:00')), MOSUA('TSP_163') + ' → ' + TAB_ND, 'Bấm «Sửa» ở ND1 → Tiêu đề = `ND1 QA SUA`, Giờ kết thúc = 09:30 → xác nhận', 'Bấm «Lưu»', MOSUA('TSP_163') + ' → ' + TAB_ND],
     { 4: 'Lưu thành công', 5: 'Đúng 1 nội dung: «ND1 QA SUA», ngày mai 09:00–09:30, nhãn thời lượng «30 phút» (CHNND_189); ' + SC }, 'Positive'),
 ];
+
+// QA_CONFIRM_20261020: cập nhật gia tăng theo QA, giữ kết quả lịch sử.
+for(const t of module.exports){if(t.id==='HKG_TSP_86'){t.caseName='Không cho một người đồng thời làm Chủ trì và Thư ký';t.expectedResult='3. Người đã chọn làm Chủ trì không được chọn đồng thời làm Thư ký (ẩn, vô hiệu hoặc chặn lưu); không tạo được phiên có hai vai trò này cùng người. QA chốt D-64.';t.ref=t.ref.replace(' · [PENDING Q-HKG-88]','')+' · D-64';}if(t.id==='HKG_TSP_87'){t.caseName='Để trống Thư ký — chờ triển khai yêu cầu D-64';t.steps=t.steps.replace(/Thư ký = «QA-AUTOTEST Thư ký»[^,]*, /g,'').replace(/(quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88)/g,'');t.prerequisites += '\n- D-64 đã xác nhận nhưng chức năng chưa được triển khai; tạm BLOCKED, không chấm kết quả hiện tại theo kỳ vọng cuối. Chỉ mở chạy lại sau khi có bản triển khai.';t.expectedResult='BLOCKED cho đến khi chức năng theo D-64 được triển khai. Sau đó kỳ vọng: Lưu thành công khi Thư ký trống; mở lại thấy Chủ trì đã chọn, Thư ký trống; cleanup đọc lại 0.';t.ref=t.ref.replace(' · [PENDING Q-HKG-88]','')+' · D-64';}}

@@ -442,8 +442,8 @@ async function cases() {
     await x.shot(v.host, 'xem-A');
     const prev = v.host.locator('button').filter({ hasText: /^<$|^‹$|Trước/ }).last();
     let moved = false;
-    if (await prev.count()) { await prev.click().catch(() => null); await v.host.waitForTimeout(1500); const t2 = await v.host.locator('[role=dialog], .ant-modal').last().innerText().catch(() => ''); moved = /C\.docx/.test(t2); await x.shot(v.host, 'sau-prev'); }
-    x.chk('Từ tài liệu đầu bấm < về tài liệu cuối (C)', moved, 'nút prev ' + (await prev.count()));
+    if (await prev.count() && await prev.isEnabled()) { await prev.click().catch(() => null); await v.host.waitForTimeout(1500); const t2 = await v.host.locator('[role=dialog], .ant-modal').last().innerText().catch(() => ''); moved = /C\.docx/.test(t2); await x.shot(v.host, 'sau-prev'); }
+    x.chk('Ở tài liệu đầu không vòng về cuối (QA50 #28)', !moved && (!(await prev.count()) || !(await prev.isEnabled())), 'nút prev ' + (await prev.count()));
     if (v.pop) await v.pop.close().catch(() => null); else await D.page.keyboard.press('Escape');
     await D.addTopic(nm('TLT_71', 'CĐ2')); await D.expand(1);
     await pick(D, [fxf('valid/valid_xlsx_50KB.xlsx', nm('TLT_71', 'D.xlsx'))]);

@@ -288,3 +288,6 @@ module.exports = [
     [TAOP('VDP_84'), GUIDUYET('VDP_84'), 'Cửa sổ 2: đăng nhập `quan_ly` → ' + SUA('VDP_84') + ', chưa bấm gì', 'Cửa sổ 1 (`admin_A`): ' + XOA('VDP_84'), 'Cửa sổ 2: bấm «Công bố», đọc thông báo', 'Cửa sổ 2: «Làm mới» → ' + TIMR('VDP_84')],
     { 4: 'Xóa thành công', 5: PENDING('Q-HKG-81', 'chữ thông báo') + '; phải báo phiên không còn tồn tại / không Công bố được; không 5xx, không trắng trang', 6: '0 dòng — phiên không «sống lại»; còn dòng → Failed + xóa lại; ' + SC }, 'Negative'),
 ];
+
+// QA_CONFIRM_20261020: cập nhật gia tăng theo QA, giữ kết quả lịch sử.
+for(const t of module.exports.filter(x=>['HKG_VDP_07','HKG_VDP_71'].includes(x.id))){t.caseName=t.caseName.replace('không có Lưu','có Lưu');t.expectedResult=t.expectedResult.replace('không có «Lưu» (Observed)','có «Lưu»').replace('Đúng 3 nút; không có «Lưu»','Có «Công bố», «Từ chối», «Đóng» và «Lưu»');t.ref+=' · D-65';}

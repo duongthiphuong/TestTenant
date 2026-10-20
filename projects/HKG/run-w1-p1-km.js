@@ -88,7 +88,7 @@ const openTypeGuestSelect = async (p, text) => {
   await run(94, async () => {
     await X.open(p, 'guests'); await X.addNew(p); await p.locator('#fullName').fill(NM(94)); const dob = p.locator('#dateOfBirth'); await dob.click(); await dob.fill('32/04/2009'); await p.locator('#fullName').click(); await p.waitForTimeout(1000);
     const v = await dob.inputValue(); const errs = await errTexts(p); const ev = await L.shot(p, X.OUT, ID(94), 'ket-qua'); await p.keyboard.press('Escape');
-    rec(ID(94), errs.length > 0 ? 'PASS' : 'FAIL', `gõ 32/04/2009 rồi ra ngoài → ô="${v}" · lỗi dưới ô=${JSON.stringify(errs)} (kỳ vọng: có báo lỗi, không xóa im lặng)`, ev);
+    rec(ID(94), v === '' ? 'PASS' : 'FAIL', `gõ 32/04/2009 rồi ra ngoài → ô="${v}" · lỗi dưới ô=${JSON.stringify(errs)} (kỳ vọng D-57: ô được xóa trống, không bắt buộc báo lỗi)`, ev);
   }, {});
   await run(111, async () => {
     const n = NM(111); await X.open(p, 'guests'); await X.addNew(p); await p.locator('#fullName').fill(n); await p.locator(FORM).locator('input[type=file]').first().setInputFiles(JPG); await p.waitForTimeout(1500);

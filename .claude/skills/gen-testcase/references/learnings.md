@@ -267,3 +267,12 @@ Hoặc:
 
 **Không tự thêm** — chỉ thêm khi QA nói rõ "ghi bài học này" hoặc tại Phase 7.5 rút quy tắc từ sửa của QA.
 
+
+### HKG · QA50 ngày 19/10/2026
+- Khi QA chấp nhận xử lý ngày sai im lặng, chỉ đổi đúng ID đã duyệt; không mở rộng sang mọi date picker.
+- Không giữ yêu cầu tên chủ đề mặc định nếu QA đã bỏ; phân biệt kế hoạch không bắt buộc với trạng thái bản đã deploy.
+- Điều hướng file không bắt buộc đi vòng; trường hợp biên chấp nhận disabled/ẩn theo QA.
+- Sửa nguồn và workbook theo ID, giữ K/L lịch sử; không regenerate workbook.
+
+### HKG — cập nhật workbook gia tăng (20/10/2026)
+- Chỉ sửa sheet có A1=ID và schema 12 cột: B ref, C tên, D ưu tiên, E tiền đề, F dữ liệu, G bước, H kỳ vọng, I kỹ thuật, J coverage, K/L kết quả. Các sheet lịch sử cũng có ID case ở cột A nhưng schema khác; phải loại trước khi ghi. Chụp đầy đủ giá trị ô trước sửa.
