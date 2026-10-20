@@ -57,3 +57,11 @@ Ghi sau mỗi lượt chạy (`K-03`). Lần chạy sau đọc trước Phase 0.
 - Đồng hồ HH:mm:ss có thể là thời gian đã họp, trong khi thời gian còn lại nằm ở nhãn khác Phiên họp kết thúc sau m:ss. Self-test regex không chứng minh đã đọc đủ UI; đối chiếu ảnh trước khi log.
 - Trong một chủ đề, cả ba select cùng id-documentApprover; không dùng ID làm định danh. Dò nhãn và vùng chủ đề, xác minh control đọc lại; click option chưa giữ thẻ thì chưa được kết luận lỗi lưu.
 - OData trạng thái Chờ duyệt là WAITING_APPROVAL; kiểm mapping từ API config số 1 làm đối chứng, không chỉ so WAITING.
+
+
+### QA50-D69-control-identity · 20/10/2026
+Dropdown cạnh ô nhập có thể là nơi gán nội dung khi tạo, không phải bộ lọc danh sách. Trước assert lọc phải chụp vị trí control, mở nút lọc và chứng minh phạm vi tác động. Menu theo quyền cấp thực tế, không suy cấm từ alias vai trò.
+
+
+### QA578-cleanup-http0 · 20/10/2026
+Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đếm. (json?.value || []).length biến lỗi mạng HTTP0 thành sạch giả. Một lượt đã phát hiện còn bản ghi sau kết luận sạch sai; đã dọn lại và sweeper HTTP200 về 0. Khóa +n more theo data-start-date, không lấy chỉ báo đầu tiên toàn trang. Khi mất kết nối rồi đăng nhập mới phải đọc lại bundle; lượt này bundle đổi giữa chừng, báo cáo tách phạm vi từng bản.
