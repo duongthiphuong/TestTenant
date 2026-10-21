@@ -24,7 +24,7 @@ async function toasts(page, ms = 3000) {
   }
   return [...seen];
 }
-async function clickBtn(scope, re) {
+async function clickBtn(scope, re, timeout = 5000) {
   if (re && re.source && /Bắt đầu phiên/.test(re.source)) throw new Error('Cấm bấm Bắt đầu phiên');
   for (const loc of [scope.getByRole('button', { name: re }), scope.locator('button, a, [role=button]').filter({ hasText: re })]) {
     for (let i = (await loc.count()) - 1; i >= 0; i--) {
@@ -32,7 +32,8 @@ async function clickBtn(scope, re) {
       if (!(await el.isVisible().catch(() => false))) continue;
       const name = norm(await el.innerText().catch(() => ''));
       if (/Bắt đầu phiên/.test(name)) continue;
-      await el.click(); return true;
+      const ok = await el.click({ timeout }).then(() => true).catch(() => false);
+      if (ok) return true;
     }
   }
   return false;

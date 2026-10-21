@@ -223,7 +223,7 @@ async function cleanupCase(code) {
     const ctx = {
       S, code, BASE, parts: rec.parts,
       title: (suf) => titleOf(code, suf),
-      part: (label, ok, detail) => rec.parts.push({ label, ok, detail: detail === undefined ? '' : String(detail).slice(0, 400) }),
+      part: (label, ok, detail) => rec.parts.push({ label, ok, detail: (detail === undefined || detail === '') ? (ok ? 'Đạt' : 'Không đạt') : String(detail).slice(0, 400) }),
       watch: (label, detail) => rec.parts.push({ label, ok: null, detail: String(detail).slice(0, 400) }),
       onlyWatch: () => { rec.scoreMode = 'observe'; },
       noteQ182: () => { rec.q182 = true; },
