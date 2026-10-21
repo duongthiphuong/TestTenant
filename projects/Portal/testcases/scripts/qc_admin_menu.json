@@ -1,0 +1,314 @@
+[
+  {
+    "text": "Thống kê",
+    "href": "#m31800321"
+  },
+  {
+    "text": "Tổng quan",
+    "href": "/Admin/EducationTrainingPortal.ThongKe/Overview?admin=674423036"
+  },
+  {
+    "text": "Theo loại bài",
+    "href": "/Admin/EducationTrainingPortal.ThongKe/ByContentType?admin=1320965497"
+  },
+  {
+    "text": "Theo tác giả",
+    "href": "/Admin/EducationTrainingPortal.ThongKe/ByAuthor?admin=-1788282932"
+  },
+  {
+    "text": "Theo lượt xem chi tiết",
+    "href": "/Admin/EducationTrainingPortal.ThongKe/ViewDetail?admin=-765203436"
+  },
+  {
+    "text": "Thống kê đăng nhập",
+    "href": "/Admin/EducationTrainingPortal.ThongKe/LoginStats?admin=1120850952"
+  },
+  {
+    "text": "Quản lý tài khoản",
+    "href": "#m45493533"
+  },
+  {
+    "text": "Người dùng",
+    "href": "/Admin/Users/Index?admin=1476539233"
+  },
+  {
+    "text": "Vai trò",
+    "href": "/Admin/Roles/Index?admin=842737439"
+  },
+  {
+    "text": "Quản lí bài viết",
+    "href": "#m62652175"
+  },
+  {
+    "text": "Hỏi đáp",
+    "href": "/Admin/EducationTrainingPortal/HoiDap?admin=1763477569"
+  },
+  {
+    "text": "Nhân sự",
+    "href": "/Admin/EducationTrainingPortal/NhanSu?admin=1237964582"
+  },
+  {
+    "text": "Tin tức",
+    "href": "/Admin/EducationTrainingPortal/TinTuc?admin=1719647725"
+  },
+  {
+    "text": "Văn bản pháp quy",
+    "href": "/Admin/EducationTrainingPortal/Document?admin=-1856307589"
+  },
+  {
+    "text": "Tài liệu",
+    "href": "/Admin/EducationTrainingPortal/Download?admin=-186635545"
+  },
+  {
+    "text": "Video clip",
+    "href": "/Admin/EducationTrainingPortal/VideoClip?admin=1539123511"
+  },
+  {
+    "text": "Thư viện ảnh",
+    "href": "/Admin/EducationTrainingPortal/Gallery?admin=1521740714"
+  },
+  {
+    "text": "Đề tài khoa học",
+    "href": "/Admin/EducationTrainingPortal/SangKien?admin=-1679720650"
+  },
+  {
+    "text": "Lịch làm việc",
+    "href": "/Admin/EducationTrainingPortal/LichLamViec?admin=-2079668573"
+  },
+  {
+    "text": "Infographic",
+    "href": "/Admin/EducationTrainingPortal/Infographic?admin=-1388194535"
+  },
+  {
+    "text": "Câu hỏi thường gặp",
+    "href": "/Admin/EducationTrainingPortal/FAQ?admin=-738854578"
+  },
+  {
+    "text": "Quản lý Khai báo",
+    "href": "#m44763837"
+  },
+  {
+    "text": "Khai báo",
+    "href": "/Admin/EducationTrainingPortal/KhaiBao?admin=1170084028"
+  },
+  {
+    "text": "Thăm dò ý kiến",
+    "href": "/Admin/EducationTrainingPortal/ThamDoYKien?admin=-2066507204"
+  },
+  {
+    "text": "Slide ảnh",
+    "href": "/Admin/EducationTrainingPortal/SlideShow?admin=549867879"
+  },
+  {
+    "text": "Cộng đồng",
+    "href": "#m6419174"
+  },
+  {
+    "text": "Quản lý bình luận",
+    "href": "#m64791686"
+  },
+  {
+    "text": "Danh sách bình luận (0)",
+    "href": "/Admin/EducationTrainingPortal/BinhLuan?admin=-41368336"
+  },
+  {
+    "text": "Hạn chế / chặn email (0)",
+    "href": "/Admin/EducationTrainingPortal/BinhLuan/ChanEmail?admin=-511354704"
+  },
+  {
+    "text": "Tin thư",
+    "href": "#m66305226"
+  },
+  {
+    "text": "Người nhận",
+    "href": "/Admin/Portal.TinThu/Subscribers?admin=-1368749984"
+  },
+  {
+    "text": "Mẫu tin",
+    "href": "/Admin/Portal.TinThu/Templates?admin=-1631197555"
+  },
+  {
+    "text": "Chiến dịch",
+    "href": "/Admin/Portal.TinThu/Campaigns?admin=-1368130225"
+  },
+  {
+    "text": "Địa chỉ Mail",
+    "href": "/Admin/Settings/email?admin=1263850339"
+  },
+  {
+    "text": "Cấu hình hệ thống",
+    "href": "#m58686166"
+  },
+  {
+    "text": "Cấu hình nâng cao",
+    "href": "#m16268435"
+  },
+  {
+    "text": "Thông tin cơ quan",
+    "href": "/Admin/EducationTrainingPortal/Pages/SiteContact?admin=-398681432"
+  },
+  {
+    "text": "Cấu hình giao diện",
+    "href": "/Admin/EducationTrainingPortal/Pages/SiteLayout?admin=-1912831844"
+  },
+  {
+    "text": "Thư viện tài nguyên",
+    "href": "/Admin/Media?admin=-148990856"
+  },
+  {
+    "text": "Danh sách trang (7)",
+    "href": "/Admin/EducationTrainingPortal/Pages?admin=1763793587"
+  },
+  {
+    "text": "Cấu hình menu",
+    "href": "/Admin/Portal/Menus/Configure/4etp00001menu00000000001?admin=1672144771"
+  },
+  {
+    "text": "Danh mục",
+    "href": "#m18203355"
+  },
+  {
+    "text": "Chuyên mục",
+    "href": "/Admin/Contents/ContentItems/Taxonomy?admin=-1712514465"
+  },
+  {
+    "text": "Từ khóa",
+    "href": "/Admin/Contents/ContentItems/4etp00036taxonomyblogtags1/Edit?admin=1252904713"
+  },
+  {
+    "text": "Tác giả - Nguồn",
+    "href": "/Admin/Contents/ContentItems/4etp00037taxonomytacgia1/Edit?admin=-611991947"
+  },
+  {
+    "text": "Người ký",
+    "href": "/Admin/Contents/ContentItems/4etp00035taxonomysign001/Edit?admin=-2062944768"
+  },
+  {
+    "text": "Lĩnh vực",
+    "href": "/Admin/Contents/ContentItems/4etp00035taxonomyfield01/Edit?admin=-448275301"
+  },
+  {
+    "text": "Cơ quan ban hành",
+    "href": "/Admin/Contents/ContentItems/4etp00035taxonomyagency1/Edit?admin=-476281976"
+  },
+  {
+    "text": "Loại văn bản",
+    "href": "/Admin/Contents/ContentItems/4etp00035taxonomydoctype/Edit?admin=-1553601785"
+  },
+  {
+    "text": "Loại đề tài",
+    "href": "/Admin/Contents/ContentItems/4etp00047taxonomylodt01/Edit?admin=1123020034"
+  },
+  {
+    "text": "Lĩnh vực nghiên cứu",
+    "href": "/Admin/Contents/ContentItems/4etp00047taxonomylvnc01/Edit?admin=-1069944272"
+  },
+  {
+    "text": "Log",
+    "href": "/Admin/AuditTrail?admin=1295718059"
+  },
+  {
+    "text": "Nhuận bút",
+    "href": "#m53455399"
+  },
+  {
+    "text": "Vai trò",
+    "href": "/Admin/Portal.NhuanBut/Roles?admin=-1904033107"
+  },
+  {
+    "text": "Hệ số & Đơn giá",
+    "href": "/Admin/Portal.NhuanBut/Pricing?admin=500551375"
+  },
+  {
+    "text": "Cộng tác viên",
+    "href": "/Admin/Portal.NhuanBut/Collaborators?admin=484110101"
+  },
+  {
+    "text": "Bài trả nhuận bút",
+    "href": "/Admin/Portal.NhuanBut/Articles?admin=1781428456"
+  },
+  {
+    "text": "Thống kê",
+    "href": "/Admin/Portal.NhuanBut/Statistics?admin=1890622945"
+  },
+  {
+    "text": "Gói thuê dịch vụ",
+    "href": "#m60324372"
+  },
+  {
+    "text": "Tổng quan",
+    "href": "/Admin/Portal.TenantPlans.Tenant/Overview?admin=1722924098"
+  },
+  {
+    "text": "Quản lý dung lượng tệp tin",
+    "href": "/Admin/Portal.TenantPlans.Tenant/Storage?admin=-569610545"
+  },
+  {
+    "text": "Quy trình biên tập",
+    "href": "/Admin/Portal/EditorialWorkflows?admin=1357020540"
+  },
+  {
+    "text": "Quản lý đồng bộ",
+    "href": "/Admin/ContentSync/History?admin=1568533954"
+  },
+  {
+    "text": "Thời khóa biểu",
+    "href": "#m41187066"
+  },
+  {
+    "text": "Thời khóa biểu",
+    "href": "/Admin/EducationTrainingPortal/Schedule?admin=1224010900"
+  },
+  {
+    "text": "Năm học",
+    "href": "/Admin/EducationTrainingPortal/Schedule/AcademicYears?admin=2001223260"
+  },
+  {
+    "text": "Học kỳ",
+    "href": "/Admin/EducationTrainingPortal/Schedule/Semesters?admin=377163180"
+  },
+  {
+    "text": "Lớp học",
+    "href": "/Admin/EducationTrainingPortal/Schedule/ClassInstances?admin=-1366580631"
+  },
+  {
+    "text": "Chương trình học",
+    "href": "/Admin/EducationTrainingPortal/Schedule/CurriculumSubjects?admin=-1700900568"
+  },
+  {
+    "text": "Phân công giảng dạy",
+    "href": "/Admin/EducationTrainingPortal/Schedule/TeachingAssignments?admin=-37234581"
+  },
+  {
+    "text": "Ràng buộc",
+    "href": "/Admin/EducationTrainingPortal/Schedule/ConstraintCenter?admin=1618532023"
+  },
+  {
+    "text": "Tổ hợp (HS nhiều lớp)",
+    "href": "/Admin/EducationTrainingPortal/Schedule/Cohorts?admin=1941700866"
+  },
+  {
+    "text": "Cấu hình dữ liệu",
+    "href": "/Admin/EducationTrainingPortal/Schedule/SchoolDataConfig?admin=519410610"
+  },
+  {
+    "text": "Đơn vị",
+    "href": "/Admin/EducationTrainingPortal/DonVi?admin=1640458899"
+  },
+  {
+    "text": "Ngân hàng đề thi & câu hỏi",
+    "href": "#m12406222"
+  },
+  {
+    "text": "Ngân hàng đề thi",
+    "href": "/Admin/ThirdParty/Launch/ngan-hang-de-thi?admin=750753815"
+  },
+  {
+    "text": "Ngân hàng câu hỏi",
+    "href": "/Admin/ThirdParty/Launch/ngan-hang-cau-hoi?admin=1285863195"
+  },
+  {
+    "text": "Hướng dẫn sử dụng",
+    "href": "/huong-dan-link?admin=404940431"
+  }
+]

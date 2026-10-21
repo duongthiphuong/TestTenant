@@ -117,3 +117,9 @@ projects/MyMeeting/docs/MM_docs/**/Video quay màn hình meeting/
 
 # Excel chứa credential CCU, chỉ dùng cục bộ.
 /projects/Lumina/automation/k6/mau-import-nguoi-dung (7).xlsx
+
+# k6 perf raw dump & events log
+projects/*/automation/k6/reports/*-raw.json
+projects/*/automation/k6/reports/*-events.log
+
+projects/*/evidence/**/*.png

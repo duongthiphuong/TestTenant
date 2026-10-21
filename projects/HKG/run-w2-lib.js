@@ -45,7 +45,7 @@ async function pick(p, idPrefix, text) {
   const inp = p.locator(`${MODAL} input[id^="${idPrefix}"]`).first();
   await inp.click({ force: true }).catch(() => null); await p.waitForTimeout(900);
   if (text) { await inp.type(text, { delay: 25 }).catch(() => null); await p.waitForTimeout(1100); }
-  const dd = p.locator('.ant-select-dropdown:visible');
+  const dd = p.locator('.ant-select-dropdown:visible, .ant-tree-select-dropdown:visible');
   const opt = dd.locator('.ant-select-item-option, .ant-select-tree-node-content-wrapper').filter({ hasText: text || '' }).first();
   const ok = await opt.count();
   if (ok) await opt.click().catch(() => null);
@@ -85,7 +85,7 @@ async function openAndFill(p, o) {
   if (!skip('phong')) got.phong = await pick(p, 'locationId', o.phong || FIX.phong);
   const st = o.start || tomorrow(9), en = o.end || tomorrow(11);
   got.d = [await setPicker(p, 'from0', skip('startDate') ? '' : fmtD(st)), await setPicker(p, 'from-time0', fmtT(st)), await setPicker(p, 'to0', fmtD(en)), await setPicker(p, 'to-time0', fmtT(en))];
-  if (!skip('chair')) got.chair = await pick(p, 'id-meeting-chair', FIX.chuTri);
+  if (!skip('chair')) got.chair = await pick(p, 'id-meeting-chair', o.chair || FIX.chuTri);
   if (!skip('tk')) got.tk = await pick(p, 'id-meeting-secretary', FIX.thuKy);
   if (o.full) { got.tv = await pick(p, 'id-meeting-participant', FIX.thanhVien); got.ht = await pick(p, 'id-meeting-supporter', FIX.hoTro); }
   if (o.guest) got.guest = await pick(p, 'id-meeting-guest', '');
