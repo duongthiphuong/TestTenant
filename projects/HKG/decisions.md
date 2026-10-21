@@ -634,3 +634,9 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - QA xác nhận trong yêu cầu kiểm lỗi phiếu: chỉ báo lỗi thiếu trường khi user thực sự Lưu/Hoàn thành; không báo trống ngay khi đang đổi lựa chọn trên form chưa submit.
 - Áp dụng kiểm tra gia tăng nhóm validation sớm; không chốt nguyên văn thông báo, ngưỡng số hoặc thay đổi điều kiện bắt buộc.
 - Bằng chứng: results/early-validation-1792489669397 và results/early-validation-1792489948743. Chưa bổ sung testcase do chờ duyệt phạm vi K-05; chưa tạo ADO do chờ xác nhận iteration.
+
+
+### D-74 · QA chốt hai hành vi chủ đề — 21/10/2026
+- QA xác nhận #7/HKG_TLC_16: được xóa chủ đề đang có tài liệu, không log việc xóa được là bug. Thay riêng vế chặn xóa chủ đề có tài liệu của D-33 R-23; không mở rộng sang đối tượng tham chiếu khác của R-7.
+- QA xác nhận #1/HKG_TLC_06: chuyển tab vẫn giữ chủ đề/tài liệu chưa lưu là đúng; đóng form và xác nhận bỏ thay đổi rồi mở lại mà dữ liệu chưa lưu vẫn còn mới là lỗi. Chưa chạy nhánh đóng/bỏ thay đổi trong lượt ba case này.
+- Không sửa testcase hoặc đổi verdict lịch sử TLC_16/TLC_06; dùng quyết định này khi đối chiếu các lượt sau.

@@ -94,6 +94,11 @@ async function createSurveyInMeetingUI(page, meeting, title, { content = 'QA v�
   await page.getByRole('button', { name: /Tạo phiếu mới/ }).first().click(); await page.waitForTimeout(3000);
   const d = page.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /Tạo mới phiếu/ }).last();
   await d.locator('input[maxlength="256"]').first().fill(title);
+  const duration = d.getByText('Chọn thời gian biểu quyết', { exact: true });
+  if (await duration.count()) await duration.click();
+  const minutes = d.locator('.ant-input-number-input:visible');
+  if (await minutes.count() < 2) throw new Error('Không thấy đủ ô giờ/phút khi tạo phiếu trong phiên');
+  await minutes.nth(0).fill('1'); await minutes.nth(1).fill('0');
   await d.locator('textarea[id^="q-content"]').first().fill(content);
   await d.locator('.ant-switch').nth(1).click().catch(() => null); await page.waitForTimeout(2500);
   await d.getByRole('button', { name: /Hoàn thành/ }).last().click(); await page.waitForTimeout(2500);

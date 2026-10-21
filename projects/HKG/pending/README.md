@@ -59,3 +59,15 @@ N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ 
 - Danh sách QA50 đã chốt; không còn mục chờ QA confirm. Kết quả mới nhất và việc còn lại theo [sổ hiện tại](../results/closeout-current-20261020/REPORT.md).
 - Các đầu việc thực thi/QA xét FAIL (Q-HKG-272 đã đóng tại D-70): [theo dõi](qa50-tiep-tuc-20261020.md).
 - **Điền vào:** README mục QA50 tiếp tục; decisions.md chỉ khi QA chốt nghiệp vụ; RERUN-RESULT.json sau thực thi bù.
+
+
+### PLP50 — việc thực thi ngày 21/10/2026
+- [Backlog thực thi/automation](plp50-chay-tiep-20261021.md). Không phải câu hỏi nghiệp vụ mới.
+- Điền vào: README mục PLP50 và kết quả thực thi mới.
+
+### Q-HKG-273 · Giá trị «Nơi sử dụng» sau khi gắn phiếu vào ND1
+- Khi gắn phiếu lấy ý kiến vào ND1 trong một phiên họp và lưu thành công, `Nơi sử dụng` phải đổi thành `Phiên họp: <tên phiên>` hay vẫn là `Độc lập`?
+- Căn cứ cần chốt: nguồn yêu cầu/spec chính thức hoặc xác nhận của PO/BA. Lượt hợp lệ PLP_05/14 ghi nhận PUT phiên HTTP 200 nhưng đọc lại vẫn `Độc lập`; hiện chưa đủ căn cứ kết luận bug.
+- Ảnh hưởng: PLP_05, PLP_14 và các case phụ thuộc kiểm tra phiếu đã gắn vào phiên. Không dùng kết quả từ các lượt INVALIDATED.
+- Trả lời mong muốn: chọn một expected behavior và chỉ rõ nguồn/quyết định nghiệp vụ.
+- **Điền vào:** `projects/HKG/README.md` mục «PLP50 — kiểm handler và chạy lại»; sau khi chốt ghi `decisions.md` và xóa câu hỏi này khỏi `pending/` cùng một lượt.

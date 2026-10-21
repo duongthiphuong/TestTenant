@@ -65,3 +65,27 @@ Dropdown cạnh ô nhập có thể là nơi gán nội dung khi tạo, không p
 
 ### QA578-cleanup-http0 · 20/10/2026
 Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đếm. (json?.value || []).length biến lỗi mạng HTTP0 thành sạch giả. Một lượt đã phát hiện còn bản ghi sau kết luận sạch sai; đã dọn lại và sweeper HTTP200 về 0. Khóa +n more theo data-start-date, không lấy chỉ báo đầu tiên toàn trang. Khi mất kết nối rồi đăng nhập mới phải đọc lại bundle; lượt này bundle đổi giữa chừng, báo cáo tách phạm vi từng bản.
+
+
+### HKG — maxlength, inline validation và zoom thật (21/10/2026)
+- Phải đo value.length/maxlength ngay trước submit; dán257 mà ô chỉ nhận256 là chặn nhập hợp lệ, không phải lỗi lưu/cắt im lặng.
+- Không chỉ đọc toast hoặc ant-form-item-explain-error: đọc vùng trường và nội dung popup; inline error có thể dùng class khác.
+- Native browser zoom có thể dùng chrome.tabs.setZoom và đối chứng chrome.tabs.getZoom + DPR, giữ outerWidth. CSS zoom/đổi viewport không thay thế phép đo này. Raw CDP screenshot giữ đúng ảnh viewport khi Playwright screenshot bị cắt ở native zoom.
+- Menu tràn/cuộn được có thể hợp lệ; đối chiếu tiêu chí từng vế. Đo chiều cao vùng thân lưới so với dòng và chụp đường viền, không log chỉ vì có scrollbar.
+
+
+### 2026-10-21 · Scope modal và setup PLP
+- Bảng/nút ở nền vẫn có thể khớp :visible khi modal phủ lên. Scope đúng modal và xác minh header của bảng cần đọc; fixture self-test phải có cả bảng nền để chứng minh selector không bắt nhầm.
+- Giá trị textarea không phải text node cho getByText. Nội dung ND1 phải mở nút bút trong modal cha, rồi chọn tab trong modal con; không coi không tìm được chữ là thiếu chức năng.
+- Helper setup thất bại thì dừng trước assertion chính của testcase. Các handler dùng chung bộ quan sát setup không được coi là đã phủ hành vi riêng. Giữ cảnh báo INVALIDATED và đo lại; không thêm ID vào chuỗi quan sát chỉ để lách vệ sinh.
+- Lỗi validation có thể render ngoài ant-form-item-explain. Đọc DOM đang hiển thị và đối chứng ảnh; không chỉ chấm từ toast chung.
+- Che email trực tiếp trên chuỗi JSON có thể để lại escape không hợp lệ; che trên giá trị string trước khi JSON.stringify và parse lại artifact sau ghi.
+- Nguồn: projects/HKG/results/plp50-check-20261021/BATCH-REPORT.md.
+
+### 2026-10-21 · Modal ND1 và form phiếu PLP
+- Phiếu trong ND1 mở qua nút bút của nội dung → tab Phiếu lấy ý kiến trong modal con. Khi lưu cần lưu footer `Lưu/Đóng` của modal con, đóng nó, rồi lưu footer phiên cha `Lưu/Hủy phiên họp/Đóng`.
+- Không dùng `\b` để nhận diện ranh giới quanh nhãn tiếng Việt; `Đ` không thuộc lớp ký tự từ ASCII của JavaScript. Dùng selector theo nút exact hoặc kiểm tra chuỗi trực tiếp.
+- Form phiếu cần chọn thời gian biểu quyết và điền đủ giờ/phút trước khi Hoàn thành; nếu tắt đồng bộ phải thêm tay cả Chủ trì và người biểu quyết.
+- Request PUT HTTP 200 chưa chứng minh quan hệ phiếu đã lưu: đọc lại `Nơi sử dụng` sau thao tác. Ghi riêng lỗi 502/transport và không gộp vào lỗi sản phẩm khi chưa xác định.
+- Kiểm vệ sinh không nên dùng mảng tóm tắt `parts` làm đại diện duy nhất cho dữ liệu quan sát: nhiều case cùng dừng tại một lỗi setup có thể sinh `parts` giống byte dù artifact DOM/ảnh khác nhau. Trước khi chạy lại, so sánh payload quan sát thực tế (DOM/status/ảnh hoặc trace) và sửa cơ chế đo; không thêm ID/chuỗi đệm vào kết quả để né trùng. Nếu không có quan sát độc lập đủ tin cậy, giữ INVALIDATED.
+- Nguồn: projects/HKG/results/plp50-check-20261021/BATCH-REPORT.md và các source `w5-plp-2026-10-21T*`.

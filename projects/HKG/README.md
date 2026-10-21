@@ -1,5 +1,8 @@
 # HKG — Họp không giấy (eCabinet)
 
+> **Tra cứu kết quả hiện tại (21/10/2026):** dùng `results/RUN-STATUS.json` hoặc `RUN-STATUS.csv` và sheet **Sổ trạng thái run**. `results/EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng/thời điểm từng lần nhập. `CURRENT-RESULTS.json` là bản xuất từ sổ này. Báo cáo batch và closeout cũ chỉ là lịch sử, không dùng tổng ở đó để trả lời hiện trạng. Sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js` (tự đồng bộ Excel/sổ; `--dry-run` để xem trước). Nếu Excel đang mở, đồng bộ qua COM; không đóng ứng dụng. Bộ đồng bộ loại nguồn INVALIDATED, JSON rỗng, thiếu fingerprint/bằng chứng và giữ chốt QA khi chưa có phép đo mới hơn.
+
+
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **tài liệu**, chưa đối chiếu hệ thống thật — hai thứ này **đã từng lệch
 > nhau ở dự án khác trong kho**. Thấy hệ thống chạy khác mô tả thì **hệ thống là căn cứ để viết
@@ -284,7 +287,7 @@ Luồng chạy phiếu: `Tạo phiếu / chọn từ danh sách mẫu` → `Kh�
 
 | | |
 |---|---|
-| **BASE_URL** | `https://hopkhonggiay.ddns.net/` — **test/dev** (cũng ghi trong `account.md`) |
+| **BASE_URL** | `https://imeeting.ddns.net/` — **test/dev** (cũng ghi trong `account.md`) |
 | Đăng nhập | **Từ 2026-10 (FE «iMeeting»):** landing `/` → `/auth/login` (OIDC) → app dưới `/admin/…` (`/admin/meetings`, `/admin/scheduler`…). Route cũ `/meetings`, `/scheduler`… → 404. Đối chiếu đầy đủ: `testcases/IMPACT-iMeeting-20261006.md` |
 | **Reset DB 2026-10** | Hệ đã reset dữ liệu cùng đợt deploy FE mới: mất toàn bộ user test, `QA_Qc`, `QA_QC2`, phiên `QA-AUTOTEST-*`. Đã seed lại 2026-10-06 — xem §7 · `D-21` · `D-22` |
 | **APK Android** | ⚠ CHƯA CÓ đường nhận / version — điền vào `testcases/CHECKLIST-APK-20260825.md` khi có file (mốc 2026-08-25 · `D-06`) |
@@ -582,3 +585,22 @@ Lượt có đổi bundle app-DGInWKRp.js → app-CpUiujqk.js; ba case đầu đ
 Một Chủ trì, tối đa một Thư ký, hai người khác nhau; Thư ký vẫn được để trống (D-64/D-72). Không còn câu nghiệp vụ cần confirm trong phần đã rà. [Kết quả tổng hợp và backlog](results/closeout-current-20261020/REPORT.md) · [JSON](results/closeout-current-20261020/CURRENT-RESULTS.json). Excel đã đồng bộ các quyết định QA, nguồn chạy mới nhất và link ticket. Các batch cũ là lịch sử, không dùng số cũ thay hiện trạng.
 
 Validation sớm 20/10/2026: quy tắc QA tại D-73; [báo cáo kiểm mở rộng](results/early-validation-1792489948743/BATCH-REPORT.md). Chờ duyệt blueprint bổ sung testcase và iteration log bug phiếu.
+
+### Fixture TLT_52 — chuẩn bị ngày 21/10/2026
+- Prefix: `QA-AUTOTEST READY_KEEP_TLT52 <RUN_ID>`; giữ để kiểm hạn thật ngày D+2, không đổi đồng hồ. Chỉ giữ khi readback hạn thành công.
+- Chủ quản: QA HKG vận hành đợt gỡ chặn 21/10; ID, hạn và checkAfter trong `.env.expiry-20261021.local` (gitignore).
+- Dọn riêng: `node --use-system-ca projects/HKG/cleanup-expiry-20261021.cjs --purge`; chỉ dọn đúng ID/prefix đăng ký và đọc lại còn 0.
+- Lịch quét: đầu mỗi lượt HKG, sau lần kiểm D+2 (dự kiến 23/10), và hạn dọn cuối 24/10/2026. Kết quả chuẩn bị: `results/unblock-20261021/expiry-fixture.json`; seed không phải PASS testcase.
+
+
+### Chạy lại QA #56/#66/#85 — 21/10/2026
+TLT_41 PASS (maxlength256), TLT_62 PASS (có lỗi inline), TVT_20 FAIL riêng bố cục lưới; menu tràn/zoom/dialog vẫn hoạt động. [Kết quả và bằng chứng](results/qa3-closeout-20261021/REPORT.md). TLC_16 được xóa chủ đề có tài liệu theo D-74; không log theo kỳ vọng chặn cũ. L-75 đã soạn, chờ QA chọn Iteration ADO.
+
+Đầu việc log L-75: [chờ chọn Iteration](pending/qa3-iteration-20261021.md). Excel gốc đang mở; bản cập nhật riêng: results/qa3-closeout-20261021/testcase_HKG-qa3-20261021.xlsx.
+
+
+### PLP50 — kiểm handler và chạy lại
+- Ngày 21/10/2026: [báo cáo đủ 50 ID](results/plp50-check-20261021/BATCH-REPORT.md) và [việc cần chạy tiếp](pending/plp50-chay-tiep-20261021.md). Báo cáo phân biệt kết quả hợp lệ, handler thiếu bước và lượt INVALIDATED; không dùng note readiness cũ để khẳng định đã chạy đủ.
+- Target chạy hiện tại chuyển sang https://imeeting.ddns.net theo cập nhật ngày 21/10/2026; các lượt lịch sử giữ fingerprint `https://hopkhonggiay.ddns.net`. Phiên bản/thời điểm/alias và cleanup nằm trong nguồn từng lượt. Không có nghiệp vụ mới được chốt, không tạo ticket từ lượt này.
+- ⚠ **Q-HKG-273:** sau khi gắn phiếu vào ND1 trong phiên, `Nơi sử dụng` phải là `Phiên họp: <tên phiên>` hay vẫn `Độc lập`? [Câu hỏi và căn cứ trong pending](pending/README.md#q-hkg-273).
+- Các lượt bù `10-11-35` và `10-34-19` bị INVALIDATED do phép kiểm vệ sinh; không nhập verdict. [Báo cáo gộp và lịch sử lượt chạy](results/plp50-check-20261021/BATCH-REPORT.md). Lượt `09-39-18` dừng ở cổng đăng nhập, không có verdict.

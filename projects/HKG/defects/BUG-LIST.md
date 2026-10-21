@@ -1845,3 +1845,24 @@ phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm k
 **Giới hạn:** DOM ghi nhận Tiêu đề email không được để trống ngay sau bật. Ảnh đính kèm cho thấy Gửi Email đã bật nhưng chưa cuộn tới trường Tiêu đề email; bằng chứng thông báo nằm trong DOM của RESULT.json, không khẳng định ảnh hiển thị thông báo đó. Lượt đo đã đổi Chuẩn bị tài liệu trước thao tác Gửi Email. Lỗi Tiêu đề phiên ngay khi mở là #8367/#8005, khác trường Tiêu đề email, không log lại lỗi cũ. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
 
 **ADO:** [#8424](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8424) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
+
+
+### L-75 · [Thư viện tài liệu] Lưới chỉ hiển thị một phần dòng và dữ liệu tràn khỏi khung
+
+**Case:** HKG_TVT_20 · **Phân loại:** Application Bug · QA đã cho phép log các lỗi còn lại sau đối chiếu actual/expected ngày 21/10/2026.
+
+**Mong đợi:** Theo HKG_TVT_20: thanh công cụ, cây và lưới không vỡ/chồng chữ khi zoom 80%/200%; cho phép menu … hoặc cuộn. Dữ liệu phải hiển thị trong khung lưới, không bị cắt một phần dòng/tràn ra ngoài đường viền.
+
+**Thực tế:** Bố cục lưới bị cắt ở cả 100%, 80% và 200%. Vùng thân lưới .e-content lần lượt cao 21/25/28 CSS px, nhỏ hơn chiều cao dòng 52/53.44/65 CSS px; nội dung dòng tràn ra ngoài đường viền lưới, không hiển thị trọn dòng. Ở 200% menu … mở được, hộp Thư mục mở/đóng được và có thể cuộn/focus ô tìm/truy cập dòng; không kết luận mất chức năng hoặc không cuộn được. Browser độc lập ở 100% tái hiện cùng bố cục; stylesheet tải đủ, không có requestfailed. Không quy lỗi chỉ cho zoom 200%.
+
+**Tái hiện:** Đăng nhập admin_A, mở Thư viện tài liệu. → Mở Thư viện cá nhân → Tài liệu của tôi. → Quan sát khung lưới ở 100%; đặt browser zoom 80% rồi 200%. → Mở menu …, mở/đóng hộp Thư mục; cuộn xuống lưới và quan sát nội dung dòng so với đường viền.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · app-CpUiujqk.js · 2026-10-21T04:18:09.749Z · native zoom chrome.tabs.getZoom và devicePixelRatio.
+
+**Bằng chứng:** results/qa3-closeout-20261021/failure-bundle.json; results/recheck-qa3-2026-10-21T04-18-09-749Z/RESULT.json; ảnh zoom-200-doi-chung-dong.png, zoom-200-menu.png, normal-browser-100.png và TVT_20-ZOOM.json cùng thư mục nguồn.
+
+**Kiểm trùng:** ADO theo HKG_TVT_20 không có; các ticket chứa lưới/cắt đã đọc, không cùng triệu chứng (21/10/2026). MCP sai org trả401; gọi client với org bpn25106 theo bug-routing.yml thành công, không đổi credential.
+
+**ADO:** Chưa tạo — chờ QA chọn Iteration; lịch repo chỉ có sprint tháng 8/2026. Không tự đặt sprint ngày 21/10/2026.
+
+**Giới hạn:** Có ảnh/DOM/native zoom và browser đối chứng; chưa có video/trace. Không suy nguyên nhân CSS; chỉ xác nhận triệu chứng bố cục. Không tạo dữ liệu ở TVT_20.

@@ -117,13 +117,73 @@ async function setSync(d, on) {
   await sleep(1500);
   return true;
 }
+async function setSurveyDuration(d) {
+  const radio = d.getByText('Chọn thời gian biểu quyết', { exact: true });
+  if (await radio.count()) await radio.click();
+  const nums = d.locator('.ant-input-number-input:visible');
+  if (await nums.count() < 2) throw new Error('Không thấy đủ ô giờ/phút của thời gian biểu quyết');
+  await nums.nth(0).fill('1'); await nums.nth(1).fill('0');
+}
 async function chipsOf(d) {
   return d.locator('.ant-select-selection-item').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
 }
 async function saveMeeting(page) {
-  await clickBtn(page, /^\s*Lưu\s*$/);
+  await sleep(1600);
+  const footers = page.locator('.ant-modal-footer:visible, .ant-drawer-footer:visible');
+  const network = [];
+  const onResponse = (response) => {
+    const url = new URL(response.url());
+    if (['POST', 'PUT', 'PATCH'].includes(response.request().method())) network.push(`${response.request().method()} ${url.pathname} HTTP ${response.status()}`);
+  };
+  page.on('response', onResponse);
+  try {
+  const currentFooter = async () => {
+    const count = await footers.count();
+    if (!count) return { footer: null, text: '' };
+    const footer = footers.nth(count - 1);
+    return { footer, text: (await footer.innerText({ timeout: 5000 })).replace(/\s+/g, ' ').trim() };
+  };
+  let current = await currentFooter();
+  let footer = current.footer;
+  let footerText = current.text;
+  if (!footer) throw new Error('Không thấy footer đang hiển thị để lưu');
+  // Modal sửa nội dung ND1 có footer riêng: Lưu + Đóng. Lưu nó trước,
+  // đóng modal con, rồi mới lưu footer phiên họp cha.
+  if (/Lưu/.test(footerText) && /Đóng/.test(footerText) && !/Hủy phiên họp/.test(footerText)) {
+    const childSave = footer.getByRole('button', { name: /^\s*Lưu\s*$/ });
+    if (!(await childSave.count())) throw new Error('Không thấy nút Lưu ở modal nội dung ND1');
+    await childSave.click(); await sleep(1000);
+    current = await currentFooter(); footer = current.footer; footerText = current.text;
+    if (footer && /Đóng/.test(footerText) && !/Hủy phiên họp/.test(footerText)) {
+      const closeChild = footer.getByRole('button', { name: /^\s*Đóng\s*$/ });
+      if (await closeChild.count()) { await closeChild.click(); await sleep(800); }
+    }
+    current = await currentFooter(); footer = current.footer; footerText = current.text;
+  }
+  if (!footer) throw new Error('Sau khi lưu nội dung, không thấy footer phiên họp cha');
+  const save = footer.getByRole('button', { name: /^\s*Lưu\s*$/ });
+  if (!(await save.count())) throw new Error(`Không thấy nút Lưu ở form phiên họp; footer=${footerText}`);
+  const debug = `footer=${footerText} · count=${await save.count()} · enabled=${await save.last().isEnabled()}`;
+  await save.click();
   const tt = await toasts(page, 4000);
+  tt.unshift(debug);
+  if (network.length) tt.push(...network);
   return tt;
+  } finally {
+    page.off('response', onResponse);
+  }
+}
+
+async function openND1SurveyTab(page) {
+  const parent = page.locator('.ant-modal-container:visible').last();
+  const pencil = parent.locator('button[aria-label="Sửa"]');
+  if (!(await pencil.count())) return null;
+  await pencil.first().click(); await sleep(1200);
+  const detail = page.locator('.ant-modal-container:visible').last();
+  const tab = detail.locator('.ant-tabs-tab').filter({ hasText: /^\s*Phiếu lấy ý kiến\s*$/ }).first();
+  if (!(await tab.count())) return null;
+  await tab.click(); await sleep(800);
+  return detail;
 }
 async function panelOf(ctx, who, meetingId, title) {
   const p = ctx.S.sess[who].page;
@@ -364,12 +424,25 @@ H.PLP_17 = async (ctx) => {
   const nRemove = await d.locator('.ant-select-selection-item-remove').count();
   const chips = await chipsOf(d);
   ctx.part('Thẻ đồng bộ không có nút gỡ (X)', nRemove === 0, `X=${nRemove} · thẻ ${chips.join(', ')}`);
-  const sel = d.locator('.ant-select').first();
-  await sel.click().catch(() => null);
-  await p.keyboard.press('Backspace'); await sleep(500);
-  const after = await chipsOf(d);
-  await ctx.shot(p, 'sau-backspace');
-  ctx.part('Backspace không gỡ thành phần đồng bộ', JSON.stringify(after) === JSON.stringify(chips), after.join(', '));
+  const groups = [
+    { re: /QA-AUTOTEST Thư ký|QA-AUTOTEST Chủ trì/, label: 'Người điều hành' },
+    { re: /QA-AUTOTEST Thành viên|QA-AUTOTEST Hỗ trợ/, label: 'Người biểu quyết' },
+  ];
+  for (const item of groups) {
+    const group = d.locator('.ant-select').filter({ hasText: item.re });
+    if (await group.count() !== 1) ctx.blocked('TOOL', `Không định vị duy nhất control ${item.label}`);
+    const before = await group.locator('.ant-select-selection-item').allInnerTexts();
+    if (!before.length) ctx.blocked('TOOL', `Control ${item.label} không có thẻ đồng bộ`);
+    ctx.part(`${item.label}: có thẻ đồng bộ`, true, before.join(', '));
+    const remove = await group.locator('.ant-select-selection-item-remove').count();
+    ctx.part(`${item.label}: thẻ không có X`, remove === 0, `X=${remove}`);
+    const input = group.locator('input').first();
+    if (!(await input.count())) ctx.blocked('TOOL', `Control ${item.label} không có input`);
+    await input.focus(); await input.press('Backspace'); await sleep(300);
+    const after = await group.locator('.ant-select-selection-item').allInnerTexts();
+    ctx.part(`${item.label}: Backspace không gỡ thẻ`, JSON.stringify(before) === JSON.stringify(after), after.join(', '));
+  }
+  await ctx.shot(p, 'hai-nhom-dong-bo');
   await clickBtn(d, /^(Hủy|Huỷ)$/).catch(() => null);
   await closeDiscard(p);
 };
@@ -380,6 +453,7 @@ H.PLP_18 = async (ctx) => {
   const d = await openTao(p);
   if (!d) ctx.blocked('TOOL', 'Không mở được form tạo phiếu');
   await setSync(d, true);
+  await setSurveyDuration(d);
   await ctx.shot(p, 'thanh-phan-dong-bo');
   const chips = await chipsOf(d);
   const txt = norm(await d.innerText());
@@ -393,12 +467,31 @@ H.PLP_21 = async (ctx) => {
   const d = await openTao(p);
   if (!d) ctx.blocked('TOOL', 'Không mở được form tạo phiếu');
   await setSync(d, true);
+  await setSurveyDuration(d);
   const before = await chipsOf(d);
   ctx.part('Bật đồng bộ thì có thành phần', before.length > 0, before.join(', '));
   await setSync(d, false); await sleep(800);
   const after = await chipsOf(d);
   await ctx.shot(p, 'tat-dong-bo');
   ctx.part('Tắt đồng bộ thì gỡ thành phần đã đồng bộ', after.length === 0, `còn: ${after.join(', ') || '—'}`);
+  const selects = d.locator('.ant-select');
+  if (await selects.count() < 3) ctx.blocked('TOOL', 'Không định vị ô Cá nhân/Đơn vị/Nhóm biểu quyết sau khi tắt đồng bộ');
+  const addManual = async (field, name, snapshot) => {
+    const input = field.locator('input').first();
+    await input.fill(name); await sleep(500);
+    const options = p.locator('.ant-select-dropdown:visible .ant-select-item-option');
+    const optionTexts = await options.allInnerTexts();
+    await ctx.shot(p, snapshot);
+    const option = options.filter({ hasText: new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) }).last();
+    if (!(await option.count())) ctx.blocked('DATA', `Không thấy fixture ${name} trong danh sách thêm tay; option: ${optionTexts.join(' | ') || '(trống)'}`);
+    await option.click(); await sleep(400);
+    const values = await field.locator('.ant-select-selection-item').allInnerTexts();
+    const removes = await field.locator('.ant-select-selection-item-remove').count();
+    ctx.part(`Thêm tay ${name}`, values.some((x) => x.includes(name)), values.join(', '));
+    ctx.part(`Thẻ ${name} có nút X`, removes > 0, `X=${removes}`);
+  };
+  await addManual(selects.nth(1), 'QA-AUTOTEST Chủ trì', 'danh-sach-chu-tri-them-tay');
+  await addManual(selects.nth(2), 'QA-AUTOTEST Thành viên', 'danh-sach-thanh-vien-them-tay');
   await d.locator('input[maxlength="256"]').first().fill(ctx.title('P1'));
   await d.locator('textarea[id^="q-content"]').first().fill('QA vấn đề 1 PLP_21').catch(() => null);
   await clickBtn(d, /Hoàn thành/);
@@ -459,11 +552,12 @@ H.PLP_07 = async (ctx) => {
   const st = async (sid) => (await linkOf(ctx, sid) || {}).status;
   ctx.watch('Trạng thái OData HD/NH/DB/KT', `HD ${await st(hd.sid)} · NH ${await st(nh.sid)} · DB ${await st(db.sid)} · KT ${await st(kt.sid)}`);
   const m2 = await L.seedMeeting(ctx.S.adm, ctx.S.ids, ctx.S.tpl, { tag: ctx.code + 'B', tomorrow: { hh: 14 }, durMin: 60 });
-  const g2 = await mkInd(ctx, 'G2');
-  const g2ui = await L.createSurveyInMeetingUI(ctx.S.adm.page, m2, g2.title).catch(() => ({ toasts: [] }));
-  void g2ui;
-  const g2row = await linkOf(ctx, g2.sid);
+  const g2 = { title: ctx.title('G2') };
+  const g2ui = await L.createSurveyInMeetingUI(ctx.S.adm.page, m2, g2.title).catch((e) => ({ error: String(e.message).slice(0, 180) }));
+  const g2row = await findExact(ctx, g2.title);
+  g2.sid = g2row && g2row.id;
   const g2ok = g2row && /^Phiên họp/.test(g2row.linkItemName || '');
+  ctx.part('G2 tạo và gắn vào phiên khác', !!g2ok, `${g2row ? g2row.linkItemName : 'không thấy phiếu'} · ${g2ui?.put ? JSON.stringify(g2ui.put) : g2ui?.error || (g2ui?.toasts || []).join(' | ')}`);
   const m = await seedPhien(ctx, { hh: 15 });
   const p = ctx.S.adm.page;
   const dr = await openDrawer(p, m.title);
@@ -476,7 +570,6 @@ H.PLP_07 = async (ctx) => {
   ctx.part('Không có phiếu Kết thúc KT', !txt.includes(kt.title));
   ctx.watch('Bản nháp NH có trong danh sách không', txt.includes(nh.title) ? 'có NH' : 'không thấy NH');
   if (!g2ok) {
-    ctx.part('G2 đã gắn phiên khác (setup)', false, g2row ? g2row.linkItemName : 'không đọc được');
     ctx.blocked('ENV', 'Không gắn được phiếu G2 vào phiên thứ hai nên không chấm vế «đã gắn phiên khác». Các vế HD/DB/KT nằm ở phần trên. Không bấm Bắt đầu phiên.');
   }
   ctx.part('Không có G2 đã gắn phiên khác', !txt.includes(g2.title));
@@ -514,6 +607,7 @@ H.PLP_03 = async (ctx) => {
     if (!d) ctx.blocked('TOOL', 'Không mở form ' + suf);
     await d.locator('input[maxlength="256"]').first().fill(ctx.title(suf));
     await setSync(d, true);
+    await setSurveyDuration(d);
     await d.locator('textarea[id^="q-content"]').first().fill('QA vấn đề 1').catch(() => null);
     await clickBtn(d, /Hoàn thành/); await toasts(p, 2000);
     await clickBtn(phieuForm(p), /^(Hủy|Huỷ)$/).catch(() => null); await sleep(500);
@@ -541,14 +635,14 @@ H.PLP_05 = async (ctx) => {
   await p.locator('.ant-tabs-tab').filter({ hasText: /Nội dung phiên họp/ }).first().click().catch(() => null);
   await sleep(1500);
   await ctx.shot(p, 'tab-noi-dung');
-  const nd = p.getByText(/ND1/, { exact: false }).first();
-  if (!(await nd.count())) ctx.blocked('FEATURE', 'Không thấy nội dung ND1 trên tab Nội dung phiên họp');
-  await nd.click().catch(() => null); await sleep(1500);
+  const detail = await openND1SurveyTab(p);
+  if (!detail) ctx.blocked('TOOL', 'Không mở được tab Phiếu lấy ý kiến trong nội dung ND1');
   const d = await openTao(p);
   await ctx.shot(p, 'khoi-phieu-nd1');
   if (!d) ctx.blocked('FEATURE', 'ND1 không có khối «Tạo phiếu mới» / «Thêm phiếu lấy ý kiến»');
   await d.locator('input[maxlength="256"]').first().fill(ctx.title('ND1'));
   await setSync(d, true);
+  await setSurveyDuration(d);
   await d.locator('textarea[id^="q-content"]').first().fill('QA vấn đề 1 PLP_05').catch(() => null);
   await clickBtn(d, /Hoàn thành/); await toasts(p, 2500);
   await clickBtn(phieuForm(p), /^(Hủy|Huỷ)$/).catch(() => null);
@@ -588,8 +682,9 @@ H.PLP_14 = async (ctx) => {
   await clickRow(p, m.title, 'Sửa'); await sleep(3000);
   await p.locator('.ant-tabs-tab').filter({ hasText: /Nội dung phiên họp/ }).first().click().catch(() => null);
   await sleep(1000);
-  await p.getByText(/ND1/).first().click().catch(() => null); await sleep(1200);
-  if (!(await clickBtn(p, /Chọn từ danh sách/))) ctx.blocked('FEATURE', 'Khối ND1 không có «Chọn từ danh sách phiếu»');
+  const detail = await openND1SurveyTab(p);
+  if (!detail) ctx.blocked('TOOL', 'Không mở được tab Phiếu lấy ý kiến trong nội dung ND1');
+  if (!(await clickBtn(detail, /Chọn từ danh sách/))) ctx.blocked('FEATURE', 'Khối ND1 không có «Chọn từ danh sách phiếu»');
   await sleep(1500);
   const dr = drawerOf(p);
   await drawerFind(p, dr, s.title);
@@ -605,7 +700,46 @@ H.PLP_14 = async (ctx) => {
 H.PLP_26 = async (ctx) => { const m = await seedPhien(ctx); await taoVaLuu(ctx, m, 'P1'); };
 H.PLP_29 = async (ctx) => { const m = await seedPhien(ctx); await taoVaLuu(ctx, m, 'P1'); };
 H.PLP_30 = async (ctx) => { const m = await seedPhien(ctx); await taoVaLuu(ctx, m, 'P1'); };
-H.PLP_32 = async (ctx) => { await H.PLP_05(ctx); };
+H.PLP_32 = async (ctx) => {
+  const m = await seedPhien(ctx, { contents: 2 });
+  const p = ctx.S.adm.page;
+  await go(p, '/admin/meetings'); await search(p, m.title);
+  if (!(await clickRow(p, m.title, 'Sửa'))) ctx.blocked('TOOL', 'Không mở Sửa phiên');
+  await sleep(2500);
+  await p.locator('.ant-tabs-tab').filter({ hasText: /Nội dung phiên họp/ }).first().click(); await sleep(700);
+  const detail = await openND1SurveyTab(p);
+  if (!detail) ctx.blocked('TOOL', 'Không mở được tab phiếu của nội dung ND1');
+  const form = await openTao(p);
+  if (!form) ctx.blocked('FEATURE', 'ND1 không có khối tạo phiếu');
+  const title = ctx.title('ND1');
+  await form.locator('input[maxlength="256"]').first().fill(title);
+  await setSync(form, true);
+  await setSurveyDuration(form);
+  await form.locator('textarea[id^="q-content"]').first().fill('QA vấn đề 1 PLP_32');
+  await clickBtn(form, /Hoàn thành/);
+  const createToasts = await toasts(p, 2500);
+  ctx.part('Tạo phiếu ND1 thành công', createToasts.some((x) => /Tạo phiếu biểu quyết thành công/.test(x)), createToasts.join(' | '));
+  await clickBtn(phieuForm(p), /^(Hủy|Huỷ)$/);
+  const saved = await saveMeeting(p);
+  ctx.part('Lưu phiên sau khi tạo phiếu ND1', saved.some((x) => /Cập nhật phiên họp thành công/.test(x)), saved.join(' | '));
+  const found = await byPrefix(ctx, title);
+  const created = found.find((x) => String(x.content || '').includes(title)) || null;
+  if (!created) ctx.blocked('DATA', `Không tìm thấy phiếu ND1 để xóa; OData tìm thấy ${found.length}: ${found.map((x) => `${x.content} · ${x.linkItemName}`).join(' ; ') || '0 dòng'}`);
+  await go(p, '/admin/meetings'); await search(p, m.title);
+  if (!(await clickRow(p, m.title, 'Sửa'))) ctx.blocked('TOOL', 'Không mở lại Sửa phiên');
+  await sleep(2200); await p.locator('.ant-tabs-tab').filter({ hasText: /Nội dung phiên họp/ }).first().click(); await sleep(600);
+  const delDetail = await openND1SurveyTab(p);
+  if (!delDetail) ctx.blocked('TOOL', 'Không mở lại tab phiếu của ND1');
+  const row = delDetail.locator('.ant-table-tbody tr').filter({ hasText: title }).last();
+  if (!(await row.count())) ctx.blocked('DATA', 'Không thấy phiếu ND1 trong danh sách để xóa');
+  if (!(await clickBtn(row, /Xóa|Gỡ/))) ctx.blocked('TOOL', 'Không thấy thao tác Xóa/Gỡ trên dòng phiếu ND1');
+  await sleep(300); await clickBtn(p, /^\s*Xóa\s*$/); await sleep(500);
+  const savedDelete = await saveMeeting(p);
+  const readback = await linkOf(ctx, created.id);
+  await ctx.shot(p, 'sau-xoa-phieu-nd1');
+  ctx.part('Lưu phiên sau khi xóa phiếu ND1', savedDelete.some((x) => /Cập nhật phiên họp thành công/.test(x)), savedDelete.join(' | '));
+  ctx.part('Phiếu còn và Nơi sử dụng Độc lập', !!readback && readback.linkItemName === 'Độc lập', readback ? `${readback.status} · ${readback.linkItemName}` : 'không đọc được');
+};
 H.PLP_55 = async (ctx) => { const m = await seedPhien(ctx); await taoVaLuu(ctx, m, 'P1'); };
 
 // Các case 26/29/30/32/55 ở trên mới chứng minh gắn phiếu. Bổ sung vế riêng khi gắn được.

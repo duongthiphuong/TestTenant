@@ -1,6 +1,6 @@
 # testproject.yml — HKG (Họp không giấy)
 #
-# Target lấy từ account.md (2026-08-26). URL trong TC cũ `qctech.ddns.net:44383`
+# Target lấy từ account.md (cập nhật 2026-10-21). URL trong TC cũ `qctech.ddns.net:44383`
 # đã không resolve (env-gate 2026-08-27) — không dùng.
 #
 # D-37/D-38 đã ghi nhận đủ alias test; account.md chứa credential cục bộ, không theo Git.
@@ -10,7 +10,7 @@ project: hkg
 env: stag
 
 targets:
-  - https://hopkhonggiay.ddns.net
+  - https://imeeting.ddns.net
 
 source:
   testcases: testcases/testcase_HKG.xlsx

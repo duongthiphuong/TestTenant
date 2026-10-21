@@ -164,3 +164,22 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 - HKG_LH_34 — Automation Issue: chọn chỉ báo +n đầu tiên trên lịch nên mở sai ngày. Khóa data-start-date của ngày 21/10/2026: +4 more liệt kê đủ bốn phiên QA, PASS. Không log.
 - HKG_LH_45 — Automation Issue: runner cũ nuốt lỗi click X không tồn tại ở popup nhanh, chưa phân biệt popup nhanh, màn chờ và phòng họp. Esc/click ngoài đóng popup nhanh; X đóng màn chờ giữ lịch; trong phòng X mở xác nhận, Hủy giữ phòng, Xác nhận rời phòng. PASS theo D-71, không log.
 - Nguồn: results/recheck-qa578-2026-10-20T08-57-20/BATCH-REPORT.md. Lượt có đổi bundle; không tuyên bố dev fix và không biến kết quả lịch sử thành PASS. Workbook chỉ cập nhật kết quả mới nhất.
+
+
+### QA85-20261021 · Chủ đề và validation đã đối chứng
+- HKG_TLC_16: QA chấp nhận xóa chủ đề có tài liệu theo D-74; không log theo quy tắc chặn cũ.
+- HKG_TLT_41: đối chứng mới PASS, ô maxlength=256; dán257 chỉ nhận256. FAIL tạm của runner bỏ sót độ dài trước submit là Automation Issue, đã INVALIDATED; không phải bug cắt tên sau lưu.
+- HKG_TLT_62: PASS, lỗi “Tên của nhóm tài liệu không được quá 256 ký tự” hiển thị dưới ô, popup không đóng. Bộ đọc toast cũ bỏ sót inline error, không log thiếu thông báo.
+- Nguồn: results/qa3-closeout-20261021/REPORT.md; không mở rộng kết luận sang field khác.
+
+
+### PLP50 — kiểm handler và chạy lại ngày 21/10/2026
+- Lỗi dụng cụ: gridText gốc có thể đọc bảng phiên phía sau modal; PLP_21 thiếu bước thêm người thủ công sau khi tắt đồng bộ; reader PLP_25 chỉ tìm ant-form-item-explain nên bỏ sót các lỗi đỏ thực tế. Không dùng các FAIL này để quy lỗi sản phẩm.
+- PLP_25 đã chạy lại với reader DOM đang hiển thị, thấy đủ lỗi bắt buộc và không tạo phiếu. Các lô INVALIDATED giữ làm bằng chứng lỗi dụng cụ, không trích verdict.
+- ND1 có nút bút mở modal Cập nhật nội dung phiên họp, rồi tab Phiếu lấy ý kiến. Nhãn FEATURE từ đường mở cũ không đủ chứng minh thiếu chức năng. Probe đã dọn và đọc lại left=0.
+- Căn cứ: [results/plp50-check-20261021/BATCH-REPORT.md](results/plp50-check-20261021/BATCH-REPORT.md), results/plp50-check-20261021/HANDLER-AUDIT.json và ND1-PROBE.json. Không kết luận mọi chức năng phiếu đều không có bug.
+
+#### PLP50 — cập nhật sau khi sửa handler 21/10/2026
+- Kết quả mới supersedes blocker cũ của PLP_17/PLP_21: cả hai PASS sau khi định vị đúng hai select đồng bộ và thêm thủ công Chủ trì/Thành viên.
+- PLP_05/14 đọc lại vẫn `Độc lập` sau PUT phiên HTTP 200; hiện là Potential Failure chờ QA xác nhận mapping nghiệp vụ. Không tạo ticket.
+- PLP_07 readback G2 cũng `Độc lập`; PLP_32 không tạo được phiếu (PUT 502), nên chưa đo thao tác xóa. Xem báo cáo và từng source trước khi phân loại tiếp.

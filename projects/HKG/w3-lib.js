@@ -6,7 +6,7 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright'));
 
-const BASE = 'https://hopkhonggiay.ddns.net';
+const BASE = 'https://imeeting.ddns.net';
 const OU_CODE = '00003.00001.00003'; // Phòng Công nghệ thông tin
 const ACC = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n');
 const loadAlias = (a) => { const c = ACC.find((l) => l.includes('`' + a + '`')).split('|').map((s) => s.trim()).filter(Boolean); return { user: c[1].replace(/`/g, ''), pass: c[2].replace(/`/g, '') }; };

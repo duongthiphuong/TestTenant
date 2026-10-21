@@ -1,14 +1,14 @@
 # Cổng môi trường HKG
 
-- Trạng thái: **ĐẠT**
+- Trạng thái: **KHÔNG ĐẠT**
 - URL dự kiến: https://hopkhonggiay.ddns.net
-- URL thực tế: https://hopkhonggiay.ddns.net
+- URL thực tế: chưa đo được
 - HTTP trang đăng nhập: 200 · https://hopkhonggiay.ddns.net/auth/login
-- Repo commit: 96341f8 · bundle: https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js
-- Thời điểm: 2026-10-19T04:17:56.086Z → 2026-10-19T04:20:21.175Z
+- Repo commit: 2382e76 · bundle: không đọc được
+- Thời điểm: 2026-10-21T11:23:40.138Z → 2026-10-21T11:24:12.632Z
 - Self-test dụng cụ: 29/29 đạt
 - Trình duyệt đã thử: Edge headless: mở được
-- Đăng nhập: admin_A=OK, chu_tri=OK, thu_ky=OK, thanh_vien=OK, ho_tro=OK, quan_ly=OK, nguoi_uy_quyen=OK, nguoi_duyet_tl=OK, quan_tri=OK, nguoi_chuan_bi_tl=OK, khach_moi=OK
-- Canary: Tạo phiên QA-AUTOTEST ENV_CANARY <RUN_ID> · trạng thái ANNOUNCED
-- Dọn và đọc lại: còn 0 · deletes:403, cancel:200, deletes:204
-- Lý do dừng: không có
+- Đăng nhập: chưa chạy
+- Canary: chưa chạy
+- Dọn và đọc lại: chưa tạo dữ liệu
+- Lý do dừng: page.fill: Timeout 30000ms exceeded.

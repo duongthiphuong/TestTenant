@@ -123,3 +123,14 @@ projects/*/automation/k6/reports/*-raw.json
 projects/*/automation/k6/reports/*-events.log
 
 projects/*/evidence/**/*.png
+
+# Bản sao và khóa đồng bộ HKG; không phải nguồn kết quả
+projects/HKG/results/status-sync-backups/
+projects/HKG/testcases/*.sync.tmp.xlsx
+projects/HKG/results/STATUS-SYNC.lock
+
+# Sổ trạng thái và registry là nguồn sự thật để đồng bộ giữa máy
+!projects/HKG/results/RUN-STATUS.json
+!projects/HKG/results/RUN-STATUS.csv
+!projects/HKG/results/EXECUTION-REGISTRY.json
+!projects/HKG/results/STATUS-SYNC-AUDIT.json
