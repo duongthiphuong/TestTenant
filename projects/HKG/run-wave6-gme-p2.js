@@ -20,7 +20,7 @@ const EXTS = 'doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg';
   const NAME = (tag, s) => `QA-AUTOTEST ${tag} ${RUN} ${s}`;
   const body = () => W.bodyText(P());
   const search = async (v) => { const s = P().locator('input[placeholder="Tìm kiếm theo tên giấy mời"]'); await s.fill(v); await s.press('Enter'); await P().waitForTimeout(2200); };
-  const emptyText = () => P().evaluate(() => { const d = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); const e = (d || document).querySelector('.ant-table-placeholder, .ant-empty-description'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; });
+  const emptyText = () => P().evaluate(() => { const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); const e = (d || document).querySelector('.ant-table-placeholder, .ant-empty-description'); return e ? e.innerText.replace(/\s+/g, ' ').trim() : ''; });
   const modalIcons = async () => { const m = await S.addModal(); if (!m) return []; return m.locator('button').filter({ hasNotText: /./ }); };
   const fx = (f) => fs.readFileSync(H.V_(f));
 
@@ -43,7 +43,7 @@ const EXTS = 'doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg';
 
   if (want('HKG_GME_08')) await gm('HKG_GME_08', 'Phiên có 2 giấy mời (1 tải lên, 1 tạo mới): bảng 2 dòng, cột Tiêu đề đúng', async (c, m, tag) => {
     const tl = await S.addDocx(tag, 'TL'); const cr = await S.editorCreate(`Giấy mời QA ${tag} ${RUN} TM`); if (!cr.ok) return B('TOOL', 'Không bấm được «Lưu» của trình soạn.');
-    const tm = NAME(tag, 'TM'); const rr = await S.renameRow(P().locator('[role=dialog].ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: 'Giấy mời' }).first(), tm);
+    const tm = NAME(tag, 'TM'); const rr = await S.renameRow(P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: 'Giấy mời' }).first(), tm);
     const rows = await S.gmRows(); await c.ev(P(), 'buoc5-bang'); const toast = await S.saveForm(); await S.closeForm(); if (!(await S.openEdit(m))) return B('TOOL', 'Không mở lại.'); const rows2 = await S.gmRows(); await c.ev(P(), 'buoc7-mo-lai');
     const has = (rs) => rs.some((r) => r.includes(tl.replace(/\.docx$/, ''))) && rs.some((r) => r.includes(tm));
     return V(rr.ok && rows.length === 2 && has(rows) && /thành công/i.test(toast) && rows2.length === 2 && has(rows2), `Đổi tên TM = ${rr.ok}${rr.why}; bảng ${rows.length} dòng [${rows.map((r) => r.slice(0, 60)).join(' | ')}]; Lưu «${toast}»; mở lại ${rows2.length} dòng. [PENDING Q-HKG-72: thứ tự dòng / phân trang — chép, không chấm]`);
@@ -70,7 +70,7 @@ const EXTS = 'doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg';
   if (want('HKG_GME_13')) await gm('HKG_GME_13', 'Từ khóa %, _, </td> → không lỗi, ô tìm hiện nguyên văn (PENDING Q-HKG-135 cho % và _)', async (c, m, tag) => {
     await S.addDocx(tag, 'GM'); const out = [];
     for (const k of ['%', '_', '</td>']) { await search(k); const v = await P().locator('input[placeholder="Tìm kiếm theo tên giấy mời"]').inputValue(); out.push({ k, v, n: (await S.gmRows()).length, err: ERR.test(await body()) }); await c.ev(P(), 'tim-' + (k === '%' ? 'phantram' : k === '_' ? 'gachduoi' : 'the')); }
-    const cols = await P().evaluate(() => { const d = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-thead th')].filter((e) => e.getClientRects().length).map((e) => e.innerText.trim()); });
+    const cols = await P().evaluate(() => { const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-thead th')].filter((e) => e.getClientRects().length).map((e) => e.innerText.trim()); });
     return V(out.every((o) => o.v === o.k && !o.err) && cols.includes('Tiêu đề') && cols.includes('Hành động'), `Ghi nhận số dòng (không chấm % và _ — Q-HKG-135): ${out.map((o) => `«${o.k}» → ô hiện «${o.v}», ${o.n} dòng`).join('; ')}; cột bảng: ${cols.join(', ')}.`);
   });
 

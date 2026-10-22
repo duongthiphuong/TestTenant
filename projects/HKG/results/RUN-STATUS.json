@@ -1,6 +1,6 @@
 {
   "summary": {
-    "updated": "2026-10-21T11:43:24.224Z",
+    "updated": "2026-10-22T08:35:48.751Z",
     "kind": "Sổ thống nhất theo ID; đồng bộ kết quả có bằng chứng, không chạy test",
     "environment": {
       "url": "https://hopkhonggiay.ddns.net",
@@ -9,20 +9,20 @@
     },
     "total": 2940,
     "counts": {
-      "HAS_RESULT": 2376,
+      "HAS_RESULT": 2405,
       "INVALIDATED": 30,
       "NOT_RUN": 210,
-      "UNCONFIRMED": 247,
+      "UNCONFIRMED": 218,
       "HISTORICAL": 77
     },
     "resultCounts": {
-      "PASS": 1245,
+      "PASS": 1260,
       "OBSERVED": 61,
       "FAIL": 271,
-      "BLOCKED": 644,
-      "RECORDED": 155
+      "BLOCKED": 649,
+      "RECORDED": 164
     },
-    "updatedK": 0,
+    "updatedK": 29,
     "sourceCutoff": "2026-10-16T08:06:37.964Z",
     "canonicalSource": "results/RUN-STATUS.json",
     "registry": "results/EXECUTION-REGISTRY.json",
@@ -6744,67 +6744,92 @@
     {
       "id": "HKG_PH_128",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_128.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_129",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_129.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_130",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_130.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_131",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_131.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_132",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_132.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_133",
@@ -6827,15 +6852,20 @@
     {
       "id": "HKG_PH_134",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_134.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_135",
@@ -6907,41 +6937,59 @@
     {
       "id": "HKG_PH_139",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_139.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_140",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-msedge.png",
+        "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-chrome.png",
+        "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-firefox.png",
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_140.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_141",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "Gỡ chặn TOOL rồi chạy lại",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_141.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": "TOOL"
     },
     {
       "id": "HKG_PH_142",
@@ -7041,28 +7089,38 @@
     {
       "id": "HKG_PH_147",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_147.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_148",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_148.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_149",
@@ -7085,15 +7143,20 @@
     {
       "id": "HKG_PH_150",
       "module": "Phòng họp",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "Gỡ chặn TOOL rồi chạy lại",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_150.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "blockedCause": "TOOL"
     },
     {
       "id": "HKG_PH_151",
@@ -10151,15 +10214,20 @@
     {
       "id": "HKG_KM_134",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_134.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_135",
@@ -10200,28 +10268,38 @@
     {
       "id": "HKG_KM_137",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_137.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_138",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-20-59/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-20-59/HKG_KM_138.png"
+      ],
+      "measuredAt": "2026-10-22T06:21:22.712Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_139",
@@ -10262,28 +10340,38 @@
     {
       "id": "HKG_KM_141",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_141.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_142",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_142.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_143",
@@ -10324,41 +10412,59 @@
     {
       "id": "HKG_KM_145",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_145.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_146",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/browser-guests-msedge.png",
+        "results/u247-catalog-2026-10-22T06-08-41/browser-guests-chrome.png",
+        "results/u247-catalog-2026-10-22T06-08-41/browser-guests-firefox.png",
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_146.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_147",
       "module": "Khách mời",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "Gỡ chặn TOOL rồi chạy lại",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL"
+      "reasonCode": "NO_EXECUTION_TRAIL",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_147.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "blockedCause": "TOOL"
     },
     {
       "id": "HKG_KM_148",
@@ -10888,13 +10994,13 @@
     {
       "id": "HKG_DSP_21",
       "module": "Phiên họp - Danh sách",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [
         {
           "status": "FAIL",
@@ -10902,7 +11008,12 @@
           "line": 52
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-22T06-27-54/evidence/HKG_DSP_21/HKG_DSP_21__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-22T06:31:27.859Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_DSP_22",
@@ -10950,28 +11061,38 @@
     {
       "id": "HKG_DSP_24",
       "module": "Phiên họp - Danh sách",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-22T06-27-54/evidence/HKG_DSP_24/HKG_DSP_24__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-22T06:31:27.859Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_DSP_25",
       "module": "Phiên họp - Danh sách",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-22T06-27-54/evidence/HKG_DSP_25/HKG_DSP_25__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-22T06:31:27.859Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_DSP_26",
@@ -30891,28 +31012,38 @@
     {
       "id": "HKG_TLC_66",
       "module": "Tài liệu phiên - Chủ đề, duyệt",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "Gỡ chặn FEATURE rồi chạy lại",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/w4-tlc-rest-2026-10-22T06-20-36/evidence/HKG_TLC_66/HKG_TLC_66__khong-vao-phong.png"
+      ],
+      "measuredAt": "2026-10-22T06:20:36.067Z",
+      "blockedCause": "FEATURE"
     },
     {
       "id": "HKG_TLC_67",
       "module": "Tài liệu phiên - Chủ đề, duyệt",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "Gỡ chặn FEATURE rồi chạy lại",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/w4-tlc-rest-2026-10-22T06-20-36/evidence/HKG_TLC_67/HKG_TLC_67__khong-vao-phong.png"
+      ],
+      "measuredAt": "2026-10-22T06:20:36.067Z",
+      "blockedCause": "FEATURE"
     },
     {
       "id": "HKG_TLC_68",
@@ -52779,15 +52910,21 @@
     {
       "id": "HKG_GME_101",
       "module": "Giấy mời & Email",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_101/HKG_GME_101__buoc4-go.png",
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_101/HKG_GME_101__buoc5-dan.png"
+      ],
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_102",
@@ -52849,28 +52986,38 @@
     {
       "id": "HKG_GME_106",
       "module": "Giấy mời & Email",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_106/HKG_GME_106__buoc4-emoji.png"
+      ],
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_107",
       "module": "Giấy mời & Email",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_107/HKG_GME_107__buoc4-1000.png"
+      ],
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_108",
@@ -52900,15 +53047,21 @@
     {
       "id": "HKG_GME_110",
       "module": "Giấy mời & Email",
-      "execution": "UNCONFIRMED",
-      "label": "Chưa xác minh được kết quả cá nhân",
-      "status": "",
-      "source": "results/readiness-20261015/investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Xác minh hồ sơ hoặc chạy có bằng chứng",
+      "followup": "",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT"
+      "reasonCode": "HANDLER_WITHOUT_RESULT",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_110/HKG_GME_110__buoc5-da-nhap.png",
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_110/HKG_GME_110__buoc7-mo-lai.png"
+      ],
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_111",

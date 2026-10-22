@@ -1,6 +1,6 @@
 # HKG — Họp không giấy (eCabinet)
 
-> **Tra cứu kết quả hiện tại (21/10/2026):** dùng `results/RUN-STATUS.json` hoặc `RUN-STATUS.csv` và sheet **Sổ trạng thái run**. `results/EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng/thời điểm từng lần nhập. `CURRENT-RESULTS.json` là bản xuất từ sổ này. Báo cáo batch và closeout cũ chỉ là lịch sử, không dùng tổng ở đó để trả lời hiện trạng. Sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js` (tự đồng bộ Excel/sổ; `--dry-run` để xem trước). Nếu Excel đang mở, đồng bộ qua COM; không đóng ứng dụng. Bộ đồng bộ loại nguồn INVALIDATED, JSON rỗng, thiếu fingerprint/bằng chứng và giữ chốt QA khi chưa có phép đo mới hơn.
+> **Tra cứu kết quả hiện tại (21/10/2026):** dùng `results/RUN-STATUS.json` hoặc `RUN-STATUS.csv`. `results/EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng/thời điểm từng lần nhập. `CURRENT-RESULTS.json` là bản xuất từ sổ này. Báo cáo batch và closeout cũ chỉ là lịch sử, không dùng tổng ở đó để trả lời hiện trạng. Sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js` (tự đồng bộ Excel/sổ; `--dry-run` để xem trước). Nếu Excel đang mở, đồng bộ qua COM; không đóng ứng dụng. Bộ đồng bộ loại nguồn INVALIDATED, JSON rỗng, thiếu fingerprint/bằng chứng và giữ chốt QA khi chưa có phép đo mới hơn.
 
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
@@ -413,18 +413,18 @@ script cũ còn dùng route + selector hệ cũ; dùng các runner iMeeting `run
 sinh bằng `gen-testcase` mode manual, tài liệu ở `testcases/imeeting/` (kế hoạch phạm vi · blueprint · Jordan review ·
 charter · câu hỏi · `MAP-cu-moi.md`). Xuất lại: `node testcases/imeeting/xuat-testcase-excel.js` (giữ kết quả đã chạy theo ID).
 - **Wave 1 (đã có):** Loại phiên họp 157 · Phòng họp 152 · Khách mời 152 = **461 TC** (`HKG_LPH_` · `HKG_PH_` · `HKG_KM_`).
-- **Wave 2 (đã có):** Phiên họp - Danh sách 90 · Tạo sửa 163 · Vòng đời 84 = **337 TC** (`HKG_DSP_` · `HKG_TSP_` · `HKG_VDP_`).
-- **Wave 3 (đã có, 2026-10-07):** Màn chờ 104 · Ủy quyền 86 · Trong phiên - Điều hành 112 · Trong phiên - Diễn biến 100 = **402 TC**
+- **Wave 2 (đã có):** Phiên họp - Danh sách 92 · Tạo sửa 164 · Vòng đời 84 = **340 TC** (`HKG_DSP_` · `HKG_TSP_` · `HKG_VDP_`).
+- **Wave 3 (đã có, 2026-10-07):** Màn chờ 104 · Ủy quyền 87 · Trong phiên - Điều hành 112 · Trong phiên - Diễn biến 100 = **403 TC**
   (`HKG_MC_` · `HKG_UQ_` · `HKG_DHP_` · `HKG_DBP_`). Trước lượt chạy đầu: gán `quan_ly` làm QL lịch Phòng Công nghệ thông tin (D-26).
 - **Wave 4–7 (đã sinh):** các màn tài liệu, quản trị phiên, phiếu, thư viện, đăng nhập, trang chủ, lịch,
-  nhắn tin/hỗ trợ và phân quyền tổng đã có trong cùng workbook. Tổng hiện tại: **2.940 TC** trên 28 sheet chức năng.
+  nhắn tin/hỗ trợ và phân quyền tổng đã có trong cùng workbook. Sổ chạy giữ **2.940 ID**. Bốn case phát sinh khi chạy nằm trên sheet chức năng (Tạo sửa 1, Danh sách 2, Ủy quyền 1), nên đếm trên sheet là **2.944**. Không có sheet Case bổ sung hay Bug tự phát hiện.
 
-**Bàn giao lượt chạy 15/10/2026:** mở sheet `Lịch sử batch` trong `testcases/testcase_HKG.xlsx` để xem
-verdict đọc được theo từng ID và báo cáo nguồn; mở sheet `Phân lô 15-10` để giao lô cho hai tester.
+**Bàn giao lượt chạy 15/10/2026:** hồ sơ sheet đã gỡ khỏi workbook ngày 22/10/2026, lưu tại
+[workbook-archive-20261022](results/workbook-archive-20261022/README.md).
 `results/PHAN-LO-20261015.md` tóm tắt lô ưu tiên. Nhiều JSON/ảnh cũ bị Git bỏ qua nên các verdict
 chỉ còn trong Markdown được ghi là **lịch sử**, chưa tự nhập PASS/FAIL vào cột K. Hai batch
 `INVALIDATED` không được trích kết quả. Các case còn `PENDING/⚠` và lane security không nằm trong lô chạy.
-Mỗi tester dùng RUN_ID riêng, dọn và đọc lại sau từng case; ghi kết quả có bằng chứng vào K/L và sheet Report.
+Mỗi tester dùng RUN_ID riêng, dọn và đọc lại sau từng case; ghi kết quả có bằng chứng vào cột K/L của sheet chức năng.
 
 **Bộ TC cũ (UI trước iMeeting) — đã chuyển vào lưu trữ 2026-10-06:** `testcases/_luu-tru-UI-cu/` —
 `testcase_HKG_shared_20260828.xlsx` (427 TC `HKG_SM_*` · `HKG_REG_*`, đã áp #1–#10 của `IMPACT-iMeeting-20261006.md`)
@@ -515,7 +515,7 @@ Người được giao duyệt tài liệu phải được thêm vào thành ph�
 
 
 ### Nguồn tra cứu trạng thái chạy thống nhất
-Khi hỏi còn case nào chưa run, đọc [sổ trạng thái hiện tại](results/RUN-STATUS.md), [danh sách từng ID](results/RUN-STATUS.csv) hoặc sheet **Sổ trạng thái run** trong testcase_HKG.xlsx. Đây là nơi đối chiếu đủ 2.940 ID; phân biệt có kết quả, chỉ có lịch sử, chưa có kết quả, chưa xác minh và INVALIDATED. Các note ngày 14–16/10 giữ làm lịch sử, không dùng tổng cũ để trả lời hiện trạng. Sau khi ghi kết quả mới, đồng bộ bằng `node projects/HKG/sync-run-status.js`.
+Khi hỏi còn case nào chưa run, đọc [sổ trạng thái hiện tại](results/RUN-STATUS.md) hoặc [danh sách từng ID](results/RUN-STATUS.csv). Đây là nơi đối chiếu đủ 2.940 ID; phân biệt có kết quả, chỉ có lịch sử, chưa có kết quả, chưa xác minh và INVALIDATED. Các note ngày 14–16/10 giữ làm lịch sử, không dùng tổng cũ để trả lời hiện trạng. Sau khi ghi kết quả mới, đồng bộ bằng `node projects/HKG/sync-run-status.js`.
 
 ### Chạy lại QTP_51 và N6 — 16/10/2026
 QA cho phép log nếu còn FAIL. Cả hai còn tái hiện: QTP_51 không trim lý do từ chối (L-06), N6 lấy ứng viên quản lý lịch trả HTTP 500 (L-07). Đã ghi sổ bug, QTP_51 cleanup còn 0; N6 chỉ đọc. Đã log [ADO #8312](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8312) và [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313), có ảnh bằng chứng. Xem [báo cáo và bằng chứng](results/recheck-two-20261016/BATCH-REPORT.md).
@@ -594,13 +594,22 @@ Validation sớm 20/10/2026: quy tắc QA tại D-73; [báo cáo kiểm mở r�
 
 
 ### Chạy lại QA #56/#66/#85 — 21/10/2026
-TLT_41 PASS (maxlength256), TLT_62 PASS (có lỗi inline), TVT_20 FAIL riêng bố cục lưới; menu tràn/zoom/dialog vẫn hoạt động. [Kết quả và bằng chứng](results/qa3-closeout-20261021/REPORT.md). TLC_16 được xóa chủ đề có tài liệu theo D-74; không log theo kỳ vọng chặn cũ. L-75 đã soạn, chờ QA chọn Iteration ADO.
+TLT_41 PASS (maxlength256), TLT_62 PASS (có lỗi inline), TVT_20 FAIL riêng bố cục lưới; menu tràn/zoom/dialog vẫn hoạt động. [Kết quả và bằng chứng](results/qa3-closeout-20261021/REPORT.md). TLC_16 được xóa chủ đề có tài liệu theo D-74; không log theo kỳ vọng chặn cũ. L-75 đã log [#8441](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8441).
 
-Đầu việc log L-75: [chờ chọn Iteration](pending/qa3-iteration-20261021.md). Excel gốc đang mở; bản cập nhật riêng: results/qa3-closeout-20261021/testcase_HKG-qa3-20261021.xlsx.
+L-75 đã có ticket #8441. Excel gốc đang mở; bản cập nhật riêng: results/qa3-closeout-20261021/testcase_HKG-qa3-20261021.xlsx.
 
 
 ### PLP50 — kiểm handler và chạy lại
 - Ngày 21/10/2026: [báo cáo đủ 50 ID](results/plp50-check-20261021/BATCH-REPORT.md) và [việc cần chạy tiếp](pending/plp50-chay-tiep-20261021.md). Báo cáo phân biệt kết quả hợp lệ, handler thiếu bước và lượt INVALIDATED; không dùng note readiness cũ để khẳng định đã chạy đủ.
-- Target chạy hiện tại chuyển sang https://imeeting.ddns.net theo cập nhật ngày 21/10/2026; các lượt lịch sử giữ fingerprint `https://hopkhonggiay.ddns.net`. Phiên bản/thời điểm/alias và cleanup nằm trong nguồn từng lượt. Không có nghiệp vụ mới được chốt, không tạo ticket từ lượt này.
+- Theo chỉ đạo QA ngày 22/10/2026, target tạm quay về `https://hopkhonggiay.ddns.net` và tenant `imeeting`; cổng đăng nhập domain đang BLOCKED vì hiển thị “Địa chỉ chưa được đăng ký”. Không chạy tiếp cho tới khi domain được đăng ký lại hoặc QA chỉ định target khác. Các lượt trước giữ fingerprint theo target thực tế lúc chạy.
 - ⚠ **Q-HKG-273:** sau khi gắn phiếu vào ND1 trong phiên, `Nơi sử dụng` phải là `Phiên họp: <tên phiên>` hay vẫn `Độc lập`? [Câu hỏi và căn cứ trong pending](pending/README.md#q-hkg-273).
 - Các lượt bù `10-11-35` và `10-34-19` bị INVALIDATED do phép kiểm vệ sinh; không nhập verdict. [Báo cáo gộp và lịch sử lượt chạy](results/plp50-check-20261021/BATCH-REPORT.md). Lượt `09-39-18` dừng ở cổng đăng nhập, không có verdict.
+
+
+Fixture khôi phục domain 22/10/2026: đơn vị `QA-AUTOTEST Đơn vị test HKG` và 10 tài khoản vai trò trong `account.md` (trừ admin_A). Giữ phục vụ chạy HKG; QA HKG chịu trách nhiệm. Quét tồn tại/quyền đầu mỗi đợt bằng `seed-users-imeeting.js`; dọn tài khoản bằng `--purge`. Đơn vị được giữ cùng các tài khoản; cờ dọn riêng `--purge-unit` dọn tài khoản trước rồi xóa đơn vị và đọc lại. Quét đầu mỗi đợt và khi kết thúc chu kỳ; không xóa khi còn phiên phụ thuộc.
+
+Trạng thái 22/10/2026: đã khôi phục 10/10 tài khoản trên authserver tenant imeeting, đơn vị Họp thông minh; tất cả đăng nhập iMeeting /admin và đúng quyền hệ thống. Tạo lại theo D-75 bằng auth-restore-users.cjs <alias...>, credential lấy từ account.md. [Bằng chứng](results/AUTH-RESTORE-20261022.md). Chỉ còn [cấu hình dv2_user](pending/account-restore-20261022.md) chưa có trong account.md.
+
+Fixture xác thực D-75: 10 người dùng có tên QA-AUTOTEST trên authserver, giữ phục vụ test HKG; QA HKG chịu trách nhiệm. Lịch quét: trước mỗi đợt và cuối chu kỳ. Cờ dọn riêng: `node --use-system-ca projects/HKG/auth-restore-users.cjs --purge <alias...>`; giới hạn 10 alias, kiểm prefix, xóa rồi đọc lại. Không xóa khi phiên/fixture đang cần tài khoản.
+
+Fixture tạm U247 22/10/2026 (`QA-AUTOTEST U247_KEEP`: phòng/loại/phiên mẫu) đã được dọn sau lượt chạy; đọc lại lúc 06:36 UTC xác nhận còn 0. Bằng chứng cleanup tại `results/u247-20261022/DIRECT-LOGIN-CLEANUP.json`. Nếu cần dựng lại, chỉ giữ trong đợt test và dọn theo thứ tự phiên → loại → phòng.

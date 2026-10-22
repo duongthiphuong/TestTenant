@@ -640,3 +640,18 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - QA xác nhận #7/HKG_TLC_16: được xóa chủ đề đang có tài liệu, không log việc xóa được là bug. Thay riêng vế chặn xóa chủ đề có tài liệu của D-33 R-23; không mở rộng sang đối tượng tham chiếu khác của R-7.
 - QA xác nhận #1/HKG_TLC_06: chuyển tab vẫn giữ chủ đề/tài liệu chưa lưu là đúng; đóng form và xác nhận bỏ thay đổi rồi mở lại mà dữ liệu chưa lưu vẫn còn mới là lỗi. Chưa chạy nhánh đóng/bỏ thay đổi trong lượt ba case này.
 - Không sửa testcase hoặc đổi verdict lịch sử TLC_16/TLC_06; dùng quyết định này khi đối chiếu các lượt sau.
+
+
+### D-75 · Khôi phục tài khoản trên authserver sau đổi domain — 22/10/2026
+- User chỉ dẫn: vào https://authserver-qctech.ddns.net/?tenant=imeeting, chọn đơn vị Họp thông minh, đăng nhập admin để tạo tài khoản. Credential lấy từ account.md, không ghi vào hồ sơ.
+- Đã thực hiện và xác minh 10/10 alias vai trò đăng nhập https://imeeting.ddns.net/admin; currentUser.isAuthenticated=true, đúng role hệ thống. Tạo user chỉ ở API quản trị ứng dụng không thay thế bước tạo người dùng ở authserver. Không chốt đây là lỗi SSO.
+- Bằng chứng: results/AUTH-RESTORE-20261022.md và hai nguồn RESULT.json được dẫn trong báo cáo. Quyền vai trò trong phiên vẫn theo D-22.
+
+
+### D-76 · Phiên test có admin_A trong thành phần — 22/10/2026
+- User yêu cầu khi tạo phiên họp phải add cả admin. Phiên tạo mới phục vụ đợt 247 case phải thêm admin_A ở vai thành phần tham dự, giữ nguyên Chủ trì/Thư ký và các vai testcase cần. Không suy admin là Chủ trì.
+- Áp dụng seed API w3-lib và form UI run-w2-lib; không sửa expected hoặc verdict testcase.
+
+
+### D-77 · Tạm quay về domain cũ, tenant imeeting — 22/10/2026
+- QA chỉ định tiếp tục kiểm thử tại https://hopkhonggiay.ddns.net/, chọn Người thuê → Chuyển đổi → imeeting. Đối chiếu origin và currentTenant.name trước thực thi; D-76 vẫn áp dụng. Không nhập kết quả đã INVALIDATED của lượt trước.

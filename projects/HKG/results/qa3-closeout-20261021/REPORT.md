@@ -27,9 +27,9 @@ URL: https://hopkhonggiay.ddns.net · stag · admin_A · bundle app-CpUiujqk.js 
 ## Thu hoạch tri thức
 - Nghiệp vụ: D-74, được xóa chủ đề có tài liệu; chuyển tab giữ dữ liệu chưa lưu là đúng.
 - Không phải bug: TLT_41/TLT_62.
-- Câu hỏi nghiệp vụ còn treo: không có mới; còn chọn Iteration để log L-75.
+- Câu hỏi nghiệp vụ còn treo: không có mới. L-75 đã log ADO #8441 ngày 22/10/2026.
 - Bài học: maxlength trước submit, đọc inline error, dùng zoom native và ảnh raw CDP.
-- Trạng thái lỗi: L-75 mới soạn trước ADO; không đóng bug cũ.
+- Trạng thái lỗi: L-75 đã log #8441; không đóng bug cũ.
 - Hiện trạng: đúng staging, cùng bundle nêu trên; không giữ fixture.
 
 ## Excel gốc đang mở

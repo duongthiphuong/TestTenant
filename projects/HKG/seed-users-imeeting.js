@@ -14,8 +14,9 @@ try {
   ({ chromium } = require('playwright'));
 }
 
-const BASE = 'https://hopkhonggiay.ddns.net';
-const PURGE = process.argv.includes('--purge');
+const BASE = 'https://imeeting.ddns.net';
+const PURGE_UNIT = process.argv.includes('--purge-unit');
+const PURGE = process.argv.includes('--purge') || PURGE_UNIT;
 const OU_CODE = '00003.00001.00003'; // Phòng Công nghệ thông tin (cây đơn vị demo)
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `seed-users-imeeting-${STAMP}`);
@@ -49,11 +50,11 @@ async function login(page, acc) {
   await page.fill('input[type=password]', acc.pass);
   await page.locator('button[type=submit]').click();
   await page.waitForTimeout(6000);
-  return !/Account\/Login/.test(page.url());
+  return new URL(page.url()).origin === BASE && /\/admin(?:\/|$)/.test(new URL(page.url()).pathname);
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: 'msedge' });
   const report = { fingerprint: { url: BASE, time: new Date().toISOString(), account: 'admin_A', mode: PURGE ? 'purge' : 'seed' }, users: [] };
 
   const ctx = await browser.newContext();
@@ -84,7 +85,15 @@ async function login(page, acc) {
     );
 
   const ous = await api('GET', '/api/identity/organization-units/all');
-  const ou = ((ous.json && ous.json.items) || []).find((o) => o.code === OU_CODE);
+  if (ous.status !== 200) throw new Error('Không đọc được cây đơn vị');
+  let ou = ((ous.json && ous.json.items) || []).find((o) => o.displayName === 'QA-AUTOTEST Đơn vị test HKG') || ((ous.json && ous.json.items) || []).find((o) => o.code === OU_CODE);
+  if (!PURGE && !ou && ((ous.json && ous.json.items) || []).length === 0) {
+    const created = await api('POST', '/api/identity/organization-units', { displayName: 'QA-AUTOTEST Đơn vị test HKG', parentId: null, extraProperties: { DisplayOrder: 1 } });
+    if (created.status >= 300) throw new Error('Tạo đơn vị fixture thất bại: HTTP ' + created.status);
+    const check = await api('GET', '/api/identity/organization-units/all');
+    ou = ((check.json && check.json.items) || []).find(o => o.displayName === 'QA-AUTOTEST Đơn vị test HKG');
+    report.organizationFixture = { name: 'QA-AUTOTEST Đơn vị test HKG', verified: !!ou, createStatus: created.status };
+  }
   if (!PURGE && !ou) throw new Error('Không thấy đơn vị code ' + OU_CODE);
 
   for (const u of USERS) {
@@ -119,7 +128,21 @@ async function login(page, acc) {
       row.createStatus = c.status;
       if (c.status >= 300) row.createError = (c.json && c.json.error && c.json.error.message) || c.text;
     }
+    const checkUser = await api('GET', '/api/identity/users/by-username/' + encodeURIComponent(acc.user));
+    row.verifiedExists = checkUser.status === 200 && !!checkUser.json?.id;
+    if (row.verifiedExists) {
+      const rr = await api('GET', '/api/identity/users/' + checkUser.json.id + '/roles');
+      row.rolesVerified = rr.status === 200 && u.roles.every(n => (rr.json?.items || []).some(r => r.name === n));
+    }
     report.users.push(row);
+    fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify(report, null, 2), 'utf8');
+  }
+  if (PURGE_UNIT && ou?.displayName === 'QA-AUTOTEST Đơn vị test HKG') {
+    if (!report.users.every(x => x.verifiedGone)) throw new Error('Chưa dọn hết tài khoản, không xóa đơn vị');
+    const d = await api('DELETE', '/api/identity/organization-units/' + ou.id);
+    const check = await api('GET', '/api/identity/organization-units/all');
+    report.organizationCleanup = { status: d.status, verifiedGone: check.status === 200 && !(check.json?.items || []).some(x => x.id === ou.id) };
+    if (!report.organizationCleanup.verifiedGone) throw new Error('CLEANUP_FAILED: đơn vị fixture');
   }
   await ctx.close();
 

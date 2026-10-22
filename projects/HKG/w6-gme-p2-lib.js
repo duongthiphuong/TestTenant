@@ -35,7 +35,7 @@ async function init(label, accounts = ['admin_A']) {
   const P = () => S.page;
   S.seed = (tag) => W.seedMeeting(S.adm, S.ids, S.tpl, { tag, tomorrow: { hh: 9 }, durMin: 120 });
   S.kill = async (m) => { const r = await W.cleanupMeeting(S.adm, m.id, m.title); return `phiên ${m.id.slice(0, 8)}: ${r.steps.join('→')}; còn ${r.left} phiên «${m.title}» sau dọn (đọc lại OData)`; };
-  S.editDlg = () => W.visibleLast(P().locator('[role=dialog].ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+  S.editDlg = () => W.visibleLast(P().locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
   S.btn = async (p, re, scope = p) => { const b = await W.visibleLast(scope.locator('button').filter({ hasText: re })); if (!b) return false; await b.click().catch(() => null); return true; };
   S.relogin = async () => { await S.adm.ctx.close().catch(() => null); S.adm = await loginAdmin(); S.page = S.adm.page; };
   S.openEdit = async (m, tries = 2) => {
@@ -51,10 +51,10 @@ async function init(label, accounts = ['admin_A']) {
     }
     return false;
   };
-  S.rowsOf = () => P().evaluate(() => { const d = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim()); });
+  S.rowsOf = () => P().evaluate(() => { const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim()); });
   S.gmRows = async () => (await S.rowsOf()).filter((r) => r.includes('GM') || r.includes('QA-AUTOTEST') || /\.(pdf|png|xlsx|jpg|jpeg|doc|docx|pptx|ppt|txt|html|exe|xls)/i.test(r));
   S.saveForm = async () => { const d = await S.editDlg(); await S.btn(P(), /^\s*Lưu\s*$/, d); return W.toastPoll(P(), 16); };
-  S.closeForm = async () => { const d = await S.editDlg(); if (!d) return ''; await S.btn(P(), /^\s*Đóng\s*$/, d); await P().waitForTimeout(1000); const ask = await P().locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(P(), /^(Xác nhận|Đồng ý|OK|Có)$/); await P().waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
+  S.closeForm = async () => { const d = await S.editDlg(); if (!d) return ''; if (!(await S.btn(P(), /^\s*Đóng\s*$/, d))) await P().getByText('Quay lại', { exact: true }).first().click(); await P().waitForTimeout(1000); const ask = await P().locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(P(), /^(Xác nhận|Đồng ý|OK|Có)$/); await P().waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
   S.addModal = () => W.visibleLast(P().locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' }));
   S.uploadFile = async (name, buf, mime) => {
     await S.btn(P(), /Tải lên giấy mời/); await P().waitForTimeout(2000);
@@ -69,7 +69,7 @@ async function init(label, accounts = ['admin_A']) {
   S.addDocx = async (tag, suffix) => { const name = `QA-AUTOTEST ${tag} ${RUN} ${suffix}.docx`; await S.uploadFile(name, await S.docxBuf(tag, suffix)); await S.confirmUpload(); return name; };
   S.addFile = async (name, buf, mime) => { const u = await S.uploadFile(name, buf, mime); if (/Không đúng định dạng/.test(u.toast + u.info)) return { ...u, added: false }; await S.confirmUpload(); return { ...u, added: true }; };
   S.closePicker = async () => { const shown = await P().getByText('Chọn biểu mẫu giấy mời').first().waitFor({ state: 'visible', timeout: 12000 }).then(() => true).catch(() => false); if (shown) { const pk = P().locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last(); await pk.getByRole('button', { name: 'Đóng', exact: true }).last().click().catch(() => null); await P().waitForTimeout(1000); } return shown; };
-  S.rowEl = (needle) => P().locator('[role=dialog].ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: needle }).first();
+  S.rowEl = (needle) => P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: needle }).first();
   S.rowIcons = (row) => row.evaluate((r) => [...r.querySelectorAll('[aria-label]')].filter((e) => e.getClientRects().length && e.getAttribute('role') === 'img').map((e) => e.getAttribute('aria-label')));
   /** Rê chuột từng icon trong dòng, đọc tooltip → trả {tip: locator} để chọn theo chữ «Xem», «Tải xuống»… */
   S.rowIconByTip = async (row, re) => {
@@ -100,7 +100,10 @@ async function init(label, accounts = ['admin_A']) {
   /** Case có dựng phiên: fn(c, m, tag). noOpen: không mở form Sửa. */
   S.gm = (id, title, prio, fn, { noOpen = false } = {}) => S.R.run(id, title, prio, async (c) => {
     const tag = id.replace('HKG_', ''); let m; try { m = await S.seed(tag); } catch (e) { return S.B('DATA', 'Không dựng được phiên bằng API: ' + String(e.message).slice(0, 200)); }
-    let out; try { if (!noOpen && !(await S.openEdit(m))) return S.B('TOOL', 'Không mở được form Sửa (sau 2 lần thử, gồm đăng nhập lại).'); out = await fn(c, m, tag); } finally { await S.closeForm().catch(() => null); c.cleanup = (c.cleanupExtra ? c.cleanupExtra + ' · ' : '') + (await S.kill(m).catch((e) => 'CLEANUP_FAILED ' + e.message)); } return out;
+    let out; try { if (!noOpen && !(await S.openEdit(m))) return S.B('TOOL', 'Không mở được form Sửa (sau 2 lần thử, gồm đăng nhập lại).'); out = await fn(c, m, tag); } finally { const beforeUnload = dialog => dialog.type()==='beforeunload' ? dialog.accept() : dialog.dismiss();
+      S.page.on('dialog', beforeUnload);
+      try { await S.page.goto(W.BASE+'/admin/meetings', {waitUntil:'domcontentloaded',timeout:20000}); } finally {S.page.off('dialog',beforeUnload);}
+      c.cleanup = (c.cleanupExtra ? c.cleanupExtra + ' · ' : '') + (await S.kill(m).catch((e) => 'CLEANUP_FAILED ' + e.message)); } return out;
   });
   S.nr = (ids, prio, cause, why) => ids.forEach((k) => S.want('HKG_' + k) && S.R.results.push({ id: 'HKG_' + k, title: '', priority: prio(k), status: 'NOT-RUN', cause, actual: why, evidence: [] }));
 
@@ -115,7 +118,7 @@ async function init(label, accounts = ['admin_A']) {
   S.tb = (name) => P().locator(`#email-Content-id_toolbar_${name}`).first();
   S.sideOpen = async () => { await W.clickText(P(), /^\s*Chọn mẫu email\s*$/, 'button, a, span'); await P().waitForTimeout(2500); return W.visibleLast(P().locator('.ant-drawer-content, .ant-modal-container, .ant-modal-content').filter({ hasText: /mẫu email/i }).filter({ hasNotText: 'Cập nhật phiên họp' })); };
 
-  S.finish = async () => { S.R.FP.hygiene = W.hygiene(S.R.results).join('; ') || 'SẠCH'; S.R.write(); await S.browser.close(); console.log('Báo cáo:', S.R.OUT); };
+  S.finish = async () => { S.R.FP.hygiene = W.hygiene(S.R.results).join('; ') || 'SẠCH'; S.R.FP.finished=new Date().toISOString(); S.R.cleanups.push(...S.R.results.map(r=>r.cleanup).filter(Boolean)); S.R.write(); await S.browser.close(); console.log('Báo cáo:', S.R.OUT); };
   return S;
 }
 

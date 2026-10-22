@@ -211,7 +211,7 @@ async function openCreate(page) {
   await page.waitForTimeout(2500);
   await clickVisible(page.locator('button').filter({ hasText: /Thêm mới/ }));
   await page.waitForTimeout(2000);
-  const dlg = page.locator('[role=dialog].ant-modal').filter({ hasText: /Tạo mới phiên họp/ }).last();
+  const dlg = page.locator('.ant-modal').filter({ hasText: /Tạo mới phiên họp/ }).last();
   return dlg;
 }
 async function setPrep(D, on) {
@@ -263,7 +263,7 @@ async function memberUpload(meeting, topicName, file, id) {
     if (!o.addOk) { o.ev2 = await shot(p, id, 'tv-khong-them'); return o; }
     await p.locator('input[type=file]').last().setInputFiles(file);
     await p.waitForTimeout(2500);
-    await p.locator('[role=dialog].ant-modal').filter({ hasText: /File chờ xác nhận|Xác nhận/ }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click().catch(() => null);
+    await p.locator('.ant-modal').filter({ hasText: /File chờ xác nhận|Xác nhận/ }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click().catch(() => null);
     o.toast = await toastPoll(p);
     o.ev2 = await shot(p, id, 'tv-sau-them');
     await p.reload({ waitUntil: 'domcontentloaded' }).catch(() => null);
@@ -352,11 +352,11 @@ async function roomAdd(meeting, topicName, file, id) {
     if (fc) await fc.setFiles(file).catch(() => null);
     else await p.locator('input[type=file]').last().setInputFiles(file).catch(() => null);
     await p.waitForTimeout(2500);
-    const pop = p.locator('[role=dialog].ant-modal').filter({ hasText: /Kéo file|File chờ/ }).last();
+    const pop = p.locator('.ant-modal').filter({ hasText: /Kéo file|File chờ/ }).last();
     const txt = (await pop.count()) ? (await pop.innerText()) : '';
     o.pending = Number((txt.match(/File chờ xác nhận \((\d+)\)/) || [])[1] || 0);
     if (o.pending > 0) { await pop.locator('button').filter({ hasText: /^Xác nhận$/ }).last().click(); await p.waitForTimeout(2500); }
-    const upDlg = p.locator('[role=dialog].ant-modal').filter({ hasText: 'Không thể tải lên tệp' }).last();
+    const upDlg = p.locator('.ant-modal').filter({ hasText: 'Không thể tải lên tệp' }).last();
     o.failed = (await upDlg.count()) > 0 && (await upDlg.isVisible().catch(() => false));
     o.toast = await toastPoll(p, 8);
     o.names = await p.locator('.meeting-tree-title').evaluateAll((e) => e.map((n) => n.innerText.replace(/\s+/g, ' ').trim())).catch(() => []);
@@ -387,7 +387,7 @@ async function openAdv(D) {
     if (await any.count()) { await any.first().click(); opened = true; }
   }
   await D.page.waitForTimeout(1000);
-  const pop = D.page.locator('[role=dialog].ant-modal').filter({ hasText: /Thêm thành phần|Tìm kiếm/ }).last();
+  const pop = D.page.locator('.ant-modal').filter({ hasText: /Thêm thành phần|Tìm kiếm/ }).last();
   const vis = (await pop.count()) > 0 && (await pop.isVisible().catch(() => false)) && !(await pop.innerText()).includes('Cập nhật phiên họp');
   return { opened: vis, pop };
 }
@@ -503,7 +503,7 @@ async function cases() {
     await D.page.waitForTimeout(800);
     await D.page.locator('input[type=file]').last().setInputFiles(files);
     await D.page.waitForTimeout(4000);
-    const pop = D.page.locator('[role=dialog].ant-modal').filter({ hasText: 'File chờ xác nhận' }).last();
+    const pop = D.page.locator('.ant-modal').filter({ hasText: 'File chờ xác nhận' }).last();
     const pend = san(await pop.innerText().catch(() => '')).replace(/\s+/g, ' ');
     x.obs(`khối chờ: ${pend.slice(0, 120)}`);
     x.chk('Hiện File chờ xác nhận (25) hoặc đủ 25 dòng chờ', /File chờ xác nhận \(25\)/.test(pend) || (pend.match(/\.pdf/g) || []).length >= 25, pend.slice(0, 80));
@@ -566,13 +566,13 @@ async function cases() {
     const openG = async (nm, file) => {
       await D.page.locator('button').filter({ hasText: /Thêm nhóm tài liệu/ }).last().click();
       await D.page.waitForTimeout(1000);
-      const pop = D.page.locator('[role=dialog].ant-modal').filter({ hasText: /Tên nhóm tài liệu/ }).last();
+      const pop = D.page.locator('.ant-modal').filter({ hasText: /Tên nhóm tài liệu/ }).last();
       await pop.locator('input[placeholder="Tên nhóm tài liệu"]').fill(nm);
       await pop.locator('button').filter({ hasText: /Thêm tài liệu/ }).first().click();
       await D.page.waitForTimeout(800);
       await D.page.locator('input[type=file]').last().setInputFiles(pdf(file));
       await D.page.waitForTimeout(2000);
-      await D.page.locator('[role=dialog].ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click();
+      await D.page.locator('.ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click();
       await D.page.waitForTimeout(1200);
       await pop.locator('button').filter({ hasText: /^Lưu$/ }).click();
       await D.page.waitForTimeout(1200);
@@ -645,7 +645,7 @@ async function cases() {
     x.chk('Chọn thanh_vien vào truy cập', r.ok, (await D.chips(i, 'truyCap')).join(' / '));
     await D.page.locator('button').filter({ hasText: /Thêm nhóm tài liệu/ }).last().click();
     await D.page.waitForTimeout(1000);
-    const pop = D.page.locator('[role=dialog].ant-modal').filter({ hasText: /Tên nhóm|Nhóm tài liệu/ }).last();
+    const pop = D.page.locator('.ant-modal').filter({ hasText: /Tên nhóm|Nhóm tài liệu/ }).last();
     if (!(await pop.count())) { x.stop('FEATURE', 'không mở popup nhóm tài liệu'); await x.shot('khong-popup'); return; }
     const pt = (await pop.innerText()).replace(/\s+/g, ' ');
     x.obs(`popup nhóm: ${pt.slice(0, 240)}`);

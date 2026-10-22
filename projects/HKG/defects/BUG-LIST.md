@@ -1863,6 +1863,54 @@ phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm k
 
 **Kiểm trùng:** ADO theo HKG_TVT_20 không có; các ticket chứa lưới/cắt đã đọc, không cùng triệu chứng (21/10/2026). MCP sai org trả401; gọi client với org bpn25106 theo bug-routing.yml thành công, không đổi credential.
 
-**ADO:** Chưa tạo — chờ QA chọn Iteration; lịch repo chỉ có sprint tháng 8/2026. Không tự đặt sprint ngày 21/10/2026.
+**ADO:** [#8441](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8441) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Lịch sprint trong repo không có ngày 22/10; dùng sprint HKG đã xác nhận trước đó. Kiểm trùng title HKG_TVT_20: 0 ticket. Ảnh giữ cục bộ.
 
 **Giới hạn:** Có ảnh/DOM/native zoom và browser đối chứng; chưa có video/trace. Không suy nguyên nhân CSS; chỉ xác nhận triệu chứng bố cục. Không tạo dữ liệu ở TVT_20.
+
+---
+
+### L-76 · [Phòng họp / Khách mời] Bấm Làm mới vẫn giữ các dòng đã chọn
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 22/10/2026.
+
+**Case:** HKG_PH_128, HKG_KM_142
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở Phòng họp, tạo hai phòng, tìm theo tên lượt, tick cả hai dòng. 3. Bấm Làm mới. 4. Lặp các bước trên màn Khách mời với hai khách mời.
+
+**Mong đợi:** Làm mới tải lại dữ liệu và bỏ hết check (D-31 R-3).
+
+**Thực tế:** Trước Làm mới có 2 dòng được chọn. Sau Làm mới vẫn còn 2 dòng được chọn, kể cả ô đầu bảng. Cùng triệu chứng trên Phòng họp và Khách mời.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · commit c1db645 · bundle app-CYedtNye.js · Phòng họp 2026-10-22T06:07:50.561Z · Khách mời 2026-10-22T06:08:41.895Z. Self-test 29/29.
+
+**Bằng chứng:** results/u247-catalog-2026-10-22T06-07-50/RESULT.json và HKG_PH_128.png; results/u247-catalog-2026-10-22T06-08-41/RESULT.json và HKG_KM_142.png. Ảnh giữ cục bộ vì góc màn hình có tài khoản. Đã dọn, đọc lại còn 0.
+
+**Kiểm trùng:** Không có ticket cùng triệu chứng. #8363 là Làm mới liên tiếp trả HTTP 400 trên Danh sách phiên, khác màn và khác hiện tượng.
+
+**ADO:** [#8442](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8442) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Ảnh giữ cục bộ.
+
+**Giới hạn:** Ảnh chụp lúc tooltip Làm mới còn hiện và các dòng vẫn được chọn; số dòng chọn trước/sau lấy từ phép đo, không suy từ tooltip.
+
+---
+
+### L-77 · [Phòng họp] Esc và click ngoài form đã nhập không hỏi xác nhận
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 22/10/2026.
+
+**Case:** HKG_PH_132
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở Phòng họp → Thêm mới, nhập tên. 3. Nhấn Esc. 4. Mở lại Thêm mới, nhập tên, click ra ngoài form. 5. Tìm lại tên vừa nhập.
+
+**Mong đợi:** Form đã nhập thì Esc và click ngoài hỏi xác nhận. Đồng ý đóng thì bỏ dữ liệu, không tự lưu (D-31 R-2).
+
+**Thực tế:** Cả Esc và click ngoài đều không có hộp xác nhận (asks=0) và không tạo dòng (rows=0).
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · commit c1db645 · bundle app-CYedtNye.js · 2026-10-22T06:07:50.561Z. Self-test 29/29.
+
+**Bằng chứng:** results/u247-catalog-2026-10-22T06-07-50/RESULT.json và HKG_PH_132.png. Ảnh là danh sách trống sau khi form đã đóng, giữ cục bộ vì góc màn hình có tài khoản. Đã dọn, đọc lại còn 0.
+
+**Kiểm trùng:** Không có ticket cùng triệu chứng trên form Thêm phòng họp.
+
+**ADO:** [#8443](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8443) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Ảnh giữ cục bộ.
+
+**Giới hạn:** Ảnh không bắt được khoảnh khắc hộp xác nhận vì hộp không xuất hiện. Kết luận dựa trên bộ đếm hộp xác nhận và số dòng đọc lại.

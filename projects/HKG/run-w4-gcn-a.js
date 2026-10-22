@@ -117,7 +117,7 @@ function latestMeasured() {
   return map;
 }
 
-const MEASURED = latestMeasured();
+const MEASURED = latestMeasured();const ONLY=(process.argv[2]||'').split(',').filter(Boolean);if(ONLY.length)for(const id of ONLY)delete MEASURED[id];
 const ROOM = new Set([2, 3, 4, 6, 7, 10, 12, 13, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 40, 42, 43, 44, 45, 49, 50, 51, 57, 59, 60]);
 
 function writeReport(extra) {
@@ -315,11 +315,11 @@ async function addFile(page, topic, file) {
   let pop = '';
   for (let i = 0; i < 12; i++) {
     await page.waitForTimeout(250);
-    const d = page.locator('[role=dialog].ant-modal').filter({ hasText: /Kéo file|File chờ|không hợp lệ|tải lên/i }).last();
+    const d = page.locator('.ant-modal').filter({ hasText: /Kéo file|File chờ|không hợp lệ|tải lên/i }).last();
     if (await d.count()) pop = san(await d.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 400);
   }
   const toast = await toastPoll(page, 6);
-  const confirm = page.locator('[role=dialog].ant-modal').filter({ hasText: /File chờ xác nhận|Kéo file/ }).last().locator('button').filter({ hasText: /^Xác nhận$/ });
+  const confirm = page.locator('.ant-modal').filter({ hasText: /File chờ xác nhận|Kéo file/ }).last().locator('button').filter({ hasText: /^Xác nhận$/ });
   let confirmed = false;
   if (await confirm.count() && await confirm.last().isVisible().catch(() => false) && /File chờ xác nhận \([1-9]/.test(pop)) {
     await confirm.last().click({ timeout: 5000 }).catch(() => null);
@@ -596,7 +596,7 @@ async function runWait(tc) {
         const pop = pageDialog(p);
         const popTxt = await pop;
         ev.push(await shot(p, id, 'truoc-xac-nhan'));
-        const dlg = p.locator('[role=dialog].ant-modal').filter({ hasText: /Kéo file|File chờ|không hợp lệ/ }).last();
+        const dlg = p.locator('.ant-modal').filter({ hasText: /Kéo file|File chờ|không hợp lệ/ }).last();
         const txt = (await dlg.count()) ? san(await dlg.innerText()).replace(/\s+/g, ' ') : '';
         const toast = await toastPoll(p, 8);
         const blockedEmpty = /rỗng|không hợp lệ|không thể tải/i.test(txt + toast);
@@ -708,7 +708,7 @@ async function pageDialog(page) { return ''; }
 async function renameTo(page, fileName, newName, how) {
   const mnu = await pickMenu(page, fileName, /Đổi tên|Sửa/);
   await page.waitForTimeout(700);
-  const dlg = page.locator('[role=dialog].ant-modal').filter({ hasText: /Sửa|Tên/ }).last();
+  const dlg = page.locator('.ant-modal').filter({ hasText: /Sửa|Tên/ }).last();
   const inline = page.locator('tr').filter({ hasText: fileName }).last().locator('input').last();
   let path = mnu.items;
   if (await inline.count() && await inline.isVisible().catch(() => false)) {
@@ -938,7 +938,7 @@ async function main() {
 
   const scope = CASES.filter((c) => { const n = numOf(c.id); return n >= 1 && n <= 60; });
   const security = scope.filter(isSecurity);
-  const todo = scope.filter((c) => !isSecurity(c) && !MEASURED[c.id]);
+  const todo = scope.filter((c) => (!ONLY.length||ONLY.includes(c.id)) && !isSecurity(c) && !MEASURED[c.id]);
   const skipped = scope.filter((c) => MEASURED[c.id]);
   console.log(`phạm vi 01–60: ${scope.length}; bỏ security ${security.map((c) => c.id).join(',') || '0'}; đã có đo ${skipped.length}; sẽ chạy ${todo.length}`);
   for (const c of security) rec(c.id, 'NOT-RUN', { title: c.caseName, priority: c.priority, cause: 'GATE', actual: `${c.id}: lane security / XSS — lượt này không gọi tên lane security.` });

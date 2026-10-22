@@ -71,3 +71,6 @@ N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ 
 - Ảnh hưởng: PLP_05, PLP_14 và các case phụ thuộc kiểm tra phiếu đã gắn vào phiên. Không dùng kết quả từ các lượt INVALIDATED.
 - Trả lời mong muốn: chọn một expected behavior và chỉ rõ nguồn/quyết định nghiệp vụ.
 - **Điền vào:** `projects/HKG/README.md` mục «PLP50 — kiểm handler và chạy lại»; sau khi chốt ghi `decisions.md` và xóa câu hỏi này khỏi `pending/` cùng một lượt.
+
+### Khôi phục tài khoản sau đổi domain 22/10/2026
+- [Thiếu cấu hình dv2_user](account-restore-20261022.md). 10 alias vai trò đã khôi phục và xác minh theo D-75; chỉ còn tài khoản đơn vị thứ hai. Điền vào README sau khi có cấu hình.

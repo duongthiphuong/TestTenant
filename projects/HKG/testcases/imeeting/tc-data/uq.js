@@ -688,3 +688,18 @@ module.exports = [
     [MC('thanh_vien', 'UQ_86') + ', đọc các nút', 'Không có «Ủy quyền đại diện đơn vị» / «Ủy quyền thay mặt đơn vị»; có → Failed; ' + SC3],
   ], 'Permission'),
 ];
+
+// 2026-10-22: case phát sinh khi chạy, trước nằm ở sheet «Bug tự phát hiện». Chặn bước lưu của HKG_UQ_41.
+module.exports.push(require('./_chung').c(
+  'Phát sinh khi chạy',
+  'HKG_UQ_41_DELEGATE_HTTP500',
+  'Lưu ủy quyền cá nhân trả HTTP 500',
+  'P1',
+  '- `admin_A` đã tạo và công bố phiên có `thanh_vien`\n- `thanh_vien` mở màn chờ của phiên đó',
+  'Người nhận `nguoi_uy_quyen`',
+  ['`thanh_vien` bấm «Ủy quyền thay mặt»', 'Chọn `nguoi_uy_quyen`', 'Bấm «Lưu»', 'Đọc mã POST `/api/meeting/{id}/delegate`, toast và người thay mặt'],
+  { 4: 'Lưu không trả HTTP 500. Hợp lệ thì lưu được người thay mặt; không hợp lệ thì báo lỗi nghiệp vụ, không lỗi máy chủ' },
+  'ET',
+  'Phát sinh',
+  'L-51 · ADO #8384'
+));

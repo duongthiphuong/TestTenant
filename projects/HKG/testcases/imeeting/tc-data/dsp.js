@@ -277,5 +277,22 @@ module.exports = [
     ['Chạy Lighthouse › Accessibility', 'Kiểm nút chỉ có biểu tượng có aria-label'], GHI('Q-HKG-70', 'chuẩn accessibility'), 'Positive'),
 ];
 
+// 2026-10-22: case phát sinh khi chạy, trước nằm ở sheet «Bug tự phát hiện».
+const Cph = require('./_chung');
+module.exports.push(
+  Cph.c('Phát sinh khi chạy', 'HKG_DSP_ADV_STATUS', 'Cả 7 bộ lọc trạng thái ở Tìm kiếm nâng cao trả HTTP 400 và lưới trống', '',
+    '- Đăng nhập `admin_A`\n- Có phiên đối chứng trạng thái Công bố và Đã hủy',
+    'Tìm kiếm nâng cao theo từng trạng thái; tiền tố đối chứng QA-AUTOTEST',
+    ['Mở danh sách phiên họp', 'Mở «Tìm kiếm nâng cao»', 'Chọn lần lượt từng trạng thái, bỏ lựa chọn cũ trước mỗi lượt', 'Đối chiếu lưới và response OData'],
+    { 4: 'Chọn trạng thái phải tải thành công và chỉ trả phiên thuộc trạng thái đó' },
+    'ET', 'Phát sinh', 'L-44 · ADO #8368'),
+  Cph.c('Phát sinh khi chạy', 'HKG_DSP_ADV_CLEAR', 'Xóa bộ lọc ở Tìm kiếm nâng cao vẫn giữ từ khóa tiêu đề', '',
+    '- Đăng nhập `admin_A`',
+    'Từ khóa tiêu đề QA-AUTOTEST; đã chọn Trạng thái ở Tìm kiếm nâng cao',
+    ['Tìm theo tiêu đề', 'Mở «Tìm kiếm nâng cao» và chọn Trạng thái', 'Bấm «Xóa bộ lọc»', 'Đọc ô từ khóa và các ô nâng cao'],
+    { 4: 'Xóa bộ lọc phải xóa cả từ khóa tiêu đề và các ô nâng cao' },
+    'ET', 'Phát sinh', 'L-45 · ADO #8369')
+);
+
 function C_PEND(q, v) { return PENDING(q, v) + '; ' + SAN; }
 function C_SC(x) { return require('./_chung').sauCase('xóa ' + x); }

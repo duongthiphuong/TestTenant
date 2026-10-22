@@ -20870,6 +20870,895 @@
         "source": "results/recheck-qa3-2026-10-21T04-18-09-749Z/RESULT.json"
       },
       "importedAt": "2026-10-21T11:07:34.600Z"
+    },
+    {
+      "id": "HKG_DSP_21",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-22T06-27-54/evidence/HKG_DSP_21/HKG_DSP_21__ket-qua.png"
+      ],
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
+      "measuredAt": "2026-10-22T06:31:27.859Z",
+      "actual": "trang 2 từ khóa giữ=true · trạng thái=\"Trạng thái Bản nháp + 0 ...\" · dòng=1",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "c1db645",
+        "runId": "202610221327",
+        "token": "202610221327-P7284",
+        "start": "2026-10-22T06:27:54.094Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fixtureSetup": "API để seed, assertion tìm kiếm/phân trang qua UI",
+        "seedCanary": "POST và đọc lại có 1; dọn còn 0",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-22T06:31:27.859Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_DSP_24",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-22T06-27-54/evidence/HKG_DSP_24/HKG_DSP_24__ket-qua.png"
+      ],
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
+      "measuredAt": "2026-10-22T06:31:27.859Z",
+      "actual": "bỏ Tất cả → còn 0 dòng check",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "c1db645",
+        "runId": "202610221327",
+        "token": "202610221327-P7284",
+        "start": "2026-10-22T06:27:54.094Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fixtureSetup": "API để seed, assertion tìm kiếm/phân trang qua UI",
+        "seedCanary": "POST và đọc lại có 1; dọn còn 0",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-22T06:31:27.859Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_DSP_25",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-22T06-27-54/evidence/HKG_DSP_25/HKG_DSP_25__ket-qua.png"
+      ],
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
+      "measuredAt": "2026-10-22T06:31:27.859Z",
+      "actual": "check 1 dòng → indeterminate=true",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "c1db645",
+        "runId": "202610221327",
+        "token": "202610221327-P7284",
+        "start": "2026-10-22T06:27:54.094Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fixtureSetup": "API để seed, assertion tìm kiếm/phân trang qua UI",
+        "seedCanary": "POST và đọc lại có 1; dọn còn 0",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-22T06:31:27.859Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_128",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_128.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Ghi nhận: chọn 2 dòng → Làm mới → còn 2 dòng được chọn. TC yêu cầu ghi nhận và Q-HKG-74 chưa chốt giữ/bỏ chọn; không kết luận đạt/trượt.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_129",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_129.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "5 lần Làm mới: 5 request đọc danh sách; HTTP 200,200,200,200,200",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_130",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_130.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Click ngoài/Esc giữ giá trị=Trạng thái/Trạng thái/Trạng thái; đọc lưới theo từng trạng thái: [{\"status\":\"Hoạt động\",\"count\":1,\"correct\":true},{\"status\":\"Không hoạt động\",\"count\":1,\"correct\":true}]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_131",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_131.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Giá trị trước sửa \"\"; sau F5/mở lại \"\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_132",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_132.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Ghi nhận: Esc/click ngoài không hỏi xác nhận và không tạo dòng. TC yêu cầu ghi nhận, Q-HKG-68 chưa chốt hành vi; không kết luận đạt/trượt.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_134",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_134.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Bản ghi còn sau cả ba cách; X: popup không có nút X; X: còn popup=1; Esc: còn popup=1; ngoài: còn popup=0",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_139",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_139.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Ghi nhận responsive theo D-31 R-15: [{\"size\":{\"width\":768,\"height\":1024},\"listVisible\":true,\"formVisible\":true,\"overflow\":false},{\"size\":{\"width\":375,\"height\":812},\"listVisible\":false,\"formVisible\":true,\"overflow\":false}]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_140",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-msedge.png",
+        "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-chrome.png",
+        "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-firefox.png",
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_140.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Đã thực hiện mở danh sách và tạo bản ghi tối thiểu trên ba trình duyệt. Phiên bản cài thực tế, không suy là bản mới nhất: [{\"browser\":\"msedge\",\"version\":\"155.0.4283.62\",\"headers\":[\"\",\"Mã phòng họp\",\"Tên phòng họp\",\"Kinh độ\",\"Vĩ độ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":\"PH1792649408630\"},{\"browser\":\"chrome\",\"version\":\"155.0.8059.86\",\"headers\":[\"\",\"Mã phòng họp\",\"Tên phòng họp\",\"Kinh độ\",\"Vĩ độ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":\"PH1792649428336\"},{\"browser\":\"firefox\",\"version\":\"153.0\",\"headers\":[\"\",\"Mã phòng họp\",\"Tên phòng họp\",\"Kinh độ\",\"Vĩ độ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":\"PH1792649468640\"}]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_141",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_141.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Đã kiểm label Tên: 1 nhãn, click focus đúng=true. Chưa có Lighthouse trong workspace để đo điểm theo bước 1; không thay điểm bằng suy đoán.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_147",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_147.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Dán \"  105.8  \"; mở Sửa đọc lại \"105.8\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_148",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_148.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Dán \"     \"; mở Sửa đọc lại \"\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_PH_150",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_150.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "actual": "Đã mở vùng sơ đồ trên form Thêm phòng. Case yêu cầu kéo đồng thời 2 ảnh và 1 thư mục từ hệ điều hành; replay headless chưa có cơ chế native drag thư mục, không thay bằng File giả để chấm.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:07:50.561Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:51.263Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_134",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_134.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "Bản ghi còn sau cả ba cách; X: popup không có nút X; X: còn popup=1; Esc: còn popup=1; ngoài: còn popup=0",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_137",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_137.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "Nhập Thêm khách chưa Lưu → F5; tìm lại 0 dòng",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_138",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-20-59/HKG_KM_138.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-20-59/RESULT.json",
+      "measuredAt": "2026-10-22T06:21:22.712Z",
+      "actual": "Giá trị trước sửa \"\"; sau F5/mở lại \"\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:20:59.305Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:21:22.712Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_141",
+      "status": "PASS",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_141.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "5 lần Làm mới: 5 request đọc danh sách; HTTP 200,200,200,200,200",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_142",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_142.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "Ghi nhận: chọn 2 dòng → Làm mới → còn 2 dòng được chọn. TC yêu cầu ghi nhận và Q-HKG-74 chưa chốt giữ/bỏ chọn; không kết luận đạt/trượt.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_145",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_145.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "Ghi nhận responsive theo D-31 R-15: [{\"size\":{\"width\":768,\"height\":1024},\"listVisible\":true,\"formVisible\":true,\"overflow\":false},{\"size\":{\"width\":375,\"height\":812},\"listVisible\":true,\"formVisible\":true,\"overflow\":false}]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_146",
+      "status": "RECORDED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/browser-guests-msedge.png",
+        "results/u247-catalog-2026-10-22T06-08-41/browser-guests-chrome.png",
+        "results/u247-catalog-2026-10-22T06-08-41/browser-guests-firefox.png",
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_146.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "Đã thực hiện mở danh sách và tạo bản ghi tối thiểu trên ba trình duyệt. Phiên bản cài thực tế, không suy là bản mới nhất: [{\"browser\":\"msedge\",\"version\":\"155.0.4283.62\",\"headers\":[\"\",\"Họ và tên\",\"Số điện thoại\",\"Email\",\"Đơn vị\",\"Chức vụ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":null},{\"browser\":\"chrome\",\"version\":\"155.0.8059.86\",\"headers\":[\"\",\"Họ và tên\",\"Số điện thoại\",\"Email\",\"Đơn vị\",\"Chức vụ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":null},{\"browser\":\"firefox\",\"version\":\"153.0\",\"headers\":[\"\",\"Họ và tên\",\"Số điện thoại\",\"Email\",\"Đơn vị\",\"Chức vụ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":null}]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_KM_147",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_147.png"
+      ],
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "actual": "Đã kiểm label Tên: 1 nhãn, click focus đúng=true. Chưa có Lighthouse trong workspace để đo điểm theo bước 1; không thay điểm bằng suy đoán.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "started": "2026-10-22T06:08:41.895Z",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "commit": "c1db645",
+        "checklistVersion": "1cded5d715fb1541aa647fab3dac8a1df9a60766f93b8a941f7c8ec0ee6d5e72",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "finished": "2026-10-22T06:11:50.749Z",
+        "hygiene": "Kiểm tra dữ liệu thu được theo case; không suy PASS từ ảnh"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_TLC_66",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-tlc-rest-2026-10-22T06-20-36/evidence/HKG_TLC_66/HKG_TLC_66__khong-vao-phong.png"
+      ],
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
+      "measuredAt": "2026-10-22T06:20:36.067Z",
+      "actual": "vào phòng=false url=/admin/meetings/7174243a-efe7-f44c-5e47-efef501ed31f/join nút Bắt đầu phiên thấy=0 (không bấm) · thêm=undefined chờ=undefined toast= · 415=false",
+      "blockedCause": "FEATURE",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "expectedUrl": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221320",
+        "started": "2026-10-22T06:20:36.067Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645",
+        "selftest": "ĐẠT — measurement-integrity 29/29 · bộ chấm 4/4",
+        "hygiene": "SẠCH",
+        "profile": 200,
+        "leftAfterSweep": 0
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_TLC_67",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-tlc-rest-2026-10-22T06-20-36/evidence/HKG_TLC_67/HKG_TLC_67__khong-vao-phong.png"
+      ],
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
+      "measuredAt": "2026-10-22T06:20:36.067Z",
+      "actual": "ô truy cập sau tắt đồng bộ: (trống) · vào phòng=false url=/admin/meetings/7274243a-01fd-7d67-3bdc-ccf5186a2b25/join nút Bắt đầu phiên thấy=0 (không bấm) · thêm=undefined chờ=undefined toast= · 415=false",
+      "blockedCause": "FEATURE",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "expectedUrl": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221320",
+        "started": "2026-10-22T06:20:36.067Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645",
+        "selftest": "ĐẠT — measurement-integrity 29/29 · bộ chấm 4/4",
+        "hygiene": "SẠCH",
+        "profile": 200,
+        "leftAfterSweep": 0
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_GME_101",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_101/HKG_GME_101__buoc4-go.png",
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_101/HKG_GME_101__buoc5-dan.png"
+      ],
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "actual": "Gõ: ô hiện đúng nguyên văn = true; sau Ctrl+A/C, xóa, Ctrl+V: đúng nguyên văn = true («QA-AUTOTEST GME_101 202610221320 Thư mời họp số 01/2026 — Kinh gui: Ông/Bà <A&B>»).",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221320",
+        "commit": "c1db645",
+        "started": "2026-10-22T06:20:24.888Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "app-CYedtNye.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T06:22:41.017Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_GME_106",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_106/HKG_GME_106__buoc4-emoji.png"
+      ],
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "actual": "Ghi nhận (không chấm — Q-HKG-85): tiêu đề giữ emoji = true; nội dung giữ emoji = true. Sàn: không lỗi hệ thống, không treo.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221320",
+        "commit": "c1db645",
+        "started": "2026-10-22T06:20:24.888Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "app-CYedtNye.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T06:22:41.017Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_GME_107",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_107/HKG_GME_107__buoc4-1000.png"
+      ],
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "actual": "Độ dài ô sau nhập = 1000 (kỳ vọng 1000); thuộc tính maxlength = không có. (Spec CHGES_20 «không giới hạn».)",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221320",
+        "commit": "c1db645",
+        "started": "2026-10-22T06:20:24.888Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "app-CYedtNye.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T06:22:41.017Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_GME_110",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_110/HKG_GME_110__buoc5-da-nhap.png",
+        "results/w6-gme-p2b-2026-10-22T06-20-24/evidence/HKG_GME_110/HKG_GME_110__buoc7-mo-lai.png"
+      ],
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json",
+      "measuredAt": "2026-10-22T06:22:41.017Z",
+      "actual": "Mở lại: công tắc Tắt; bật lên: tiêu đề «», nội dung «» — không lưu ngầm.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221320",
+        "commit": "c1db645",
+        "started": "2026-10-22T06:20:24.888Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "app-CYedtNye.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T06:22:41.017Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T08:35:48.751Z"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
   "summary": {
-    "time": "2026-10-21T11:43:24.224Z",
+    "time": "2026-10-22T08:35:48.751Z",
     "apply": true,
     "productTestRun": false,
     "total": 2940,
-    "scanned": 710,
+    "scanned": 731,
     "emptyJson": 3,
-    "invalidBatches": 29,
-    "imports": 0,
+    "invalidBatches": 37,
+    "imports": 29,
     "definitionHash": "e3a993bf9cb1f85d676f82346d2074826be108c2b9299befb24487e8f10cb33a"
   },
-  "files": 710,
+  "files": 731,
   "emptyJson": [
     "results/w4-gcn-a-2026-10-14T08-14-38/RESULT.json",
     "results/w4-gcn-b-2026-10-14T08-37-37/RESULT.json",
@@ -31,6 +31,8 @@
     "results/ready-wave5-2026-10-15T10-50-13/results.json",
     "results/ready-wave5-2026-10-15T11-15-09/results.json",
     "results/ready-wave5-2026-10-16T06-46-01/results.json",
+    "results/u247-catalog-2026-10-22T03-59-05/RESULT.json",
+    "results/u247-catalog-2026-10-22T04-00-49/RESULT.json",
     "results/w2-dsp-rest-2026-10-15T11-10-30/RESULT.json",
     "results/w2-tsp-rest-2026-10-15T11-42-42/RESULT.json",
     "results/w2-tsp-rest-2026-10-15T11-49-51/RESULT.json",
@@ -39,6 +41,8 @@
     "results/w4-qtp-b-2026-10-21T06-10-31/RESULT.json",
     "results/w4-tlc-rest-2026-10-15T12-14-14/RESULT.json",
     "results/w4-tlc-rest-2026-10-21T05-10-23/RESULT.json",
+    "results/w4-tlc-rest-2026-10-22T04-03-17/RESULT.json",
+    "results/w4-tlt-rest-2026-10-22T06-28-35/RESULT.json",
     "results/w5-plb-2026-10-19T07-32-24/results.json",
     "results/w5-plb-2026-10-19T08-04-34/results.json",
     "results/w5-plp-2026-10-14T10-49-20/results.json",
@@ -46,6 +50,10 @@
     "results/w5-plp-2026-10-21T08-52-43/results.json",
     "results/w5-plp-2026-10-21T10-11-35/results.json",
     "results/w5-plp-2026-10-21T10-34-19/results.json",
+    "results/w6-gme-p2b-2026-10-22T03-53-14/results.json",
+    "results/w6-gme-p2b-2026-10-22T03-57-01/results.json",
+    "results/w6-gme-p2b-2026-10-22T03-59-36/results.json",
+    "results/w6-gme-p2b-2026-10-22T06-28-23/results.json",
     "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
   ],
   "rejected": [
@@ -321,6 +329,56 @@
     {
       "id": "HKG_DSP_68",
       "source": "results/ready-dsp-ui-2026-10-21T04-27-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_11",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_12",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_21",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_22",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_24",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_25",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_33",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_34",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_35",
+      "source": "results/ready-dsp-ui-2026-10-22T06-23-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_22",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -1653,6 +1711,26 @@
       "reason": "Chưa xác minh fingerprint đúng hệ"
     },
     {
+      "id": "HKG_TLC_90",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_65",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_86",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_96",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLP_17",
       "source": "results/w4-tlp-a-2026-10-14T08-18-01/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -1889,6 +1967,10 @@
     {
       "source": "results/w6-gme-p2-2026-10-14T08-03-51/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/w6-gme-p2b-2026-10-22T04-20-29/results.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
     },
     {
       "source": "results/w6-kl-2026-10-13T02-48-01/results.json",
@@ -2672,7 +2754,153 @@
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     }
   ],
-  "imported": [],
+  "imported": [
+    {
+      "id": "HKG_DSP_21",
+      "status": "PASS",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json"
+    },
+    {
+      "id": "HKG_DSP_24",
+      "status": "PASS",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json"
+    },
+    {
+      "id": "HKG_DSP_25",
+      "status": "PASS",
+      "source": "results/ready-dsp-ui-2026-10-22T06-27-54/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_128",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_129",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_130",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_131",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_132",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_134",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_139",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_140",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_141",
+      "status": "BLOCKED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_147",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_148",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_PH_150",
+      "status": "BLOCKED",
+      "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_134",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_137",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_138",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-20-59/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_141",
+      "status": "PASS",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_142",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_145",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_146",
+      "status": "RECORDED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_KM_147",
+      "status": "BLOCKED",
+      "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+    },
+    {
+      "id": "HKG_TLC_66",
+      "status": "BLOCKED",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json"
+    },
+    {
+      "id": "HKG_TLC_67",
+      "status": "BLOCKED",
+      "source": "results/w4-tlc-rest-2026-10-22T06-20-36/RESULT.json"
+    },
+    {
+      "id": "HKG_GME_101",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json"
+    },
+    {
+      "id": "HKG_GME_106",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json"
+    },
+    {
+      "id": "HKG_GME_107",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json"
+    },
+    {
+      "id": "HKG_GME_110",
+      "status": "PASS",
+      "source": "results/w6-gme-p2b-2026-10-22T06-20-24/results.json"
+    }
+  ],
   "candidates": [],
   "definitionPreserved": true
 }

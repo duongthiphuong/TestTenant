@@ -18,11 +18,11 @@ async function clickVisible(loc) { for (let i = (await loc.count()) - 1; i >= 0;
 
 /** Điều khiển form của một phiên đã có. `page` = trang admin_A. */
 function Form(page, meeting) {
-  const dlg = () => page.locator('[role=dialog].ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last();
+  const dlg = () => page.locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last();
   const cards = () => dlg().locator('[data-qa-topic]');
   // Mỗi chủ đề là .ant-collapse-item nằm trực tiếp trong mục «Tài liệu phiên họp»; panel thu gọn không render ô nhập → phải mở trước khi thao tác.
   const tagTopics = () => page.evaluate(() => {
-    const root = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); if (!root) return 0;
+    const root = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); if (!root) return 0;
     document.querySelectorAll('[data-qa-topic]').forEach((e) => e.removeAttribute('data-qa-topic'));
     const outer = [...root.querySelectorAll('.ant-collapse-item')].find((it) => { const h = it.querySelector(':scope > .ant-collapse-header'); return h && h.innerText.replace(/s+/g, ' ').trim() === 'Tài liệu phiên họp'; });
     if (!outer) return 0;
@@ -109,7 +109,7 @@ function Form(page, meeting) {
     api: (...a) => D.adm.api(...a),
     async topicsApi() { return ((await D.cfg()).documentTopics || []); },
     async shot(dir, name) { const d = path.join(D.out, 'evidence', dir); fs.mkdirSync(d, { recursive: true }); const p = path.join(d, `${dir}__${name}.png`); await page.screenshot({ path: p }).catch(() => null); return path.relative(D.out, p).replace(/\\/g, '/'); },
-    async upload(file) { await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ })); await page.waitForTimeout(1500); await page.locator('input[type=file]').last().setInputFiles(file); await page.waitForTimeout(3000); await page.locator('[role=dialog].ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click(); await page.waitForTimeout(2000); },
+    async upload(file) { await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ })); await page.waitForTimeout(1500); await page.locator('input[type=file]').last().setInputFiles(file); await page.waitForTimeout(3000); await page.locator('.ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click(); await page.waitForTimeout(2000); },
   };
   return D;
 }

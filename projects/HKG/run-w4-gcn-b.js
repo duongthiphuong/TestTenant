@@ -233,7 +233,7 @@ const created = [];
 const sessions = [];
 
 async function ensureTopics(page, meeting) {
-  const dlg = () => page.locator('[role=dialog].ant-modal').filter({ hasText: 'Cập nhật phiên họp' });
+  const dlg = () => page.locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' });
   for (let attempt = 1; attempt <= 3; attempt++) {
     await page.goto(`${L.BASE}/admin/meetings?meetingId=${meeting.id}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
     for (let i = 0; i < 30; i++) {
@@ -245,7 +245,7 @@ async function ensureTopics(page, meeting) {
     if (await tab.count()) await tab.last().click().catch(() => null);
     await page.waitForTimeout(800);
     await page.evaluate(() => {
-      const root = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop();
+      const root = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop();
       if (!root) return;
       const h = [...root.querySelectorAll('.ant-collapse-header')].find((x) => (x.innerText || '').replace(/\s+/g, ' ').includes('Tài liệu phiên họp'));
       const item = h && h.closest('.ant-collapse-item');
@@ -266,7 +266,7 @@ async function addNamed(D, name) {
     catch (e) {
       last = e;
       const info = await D.page.evaluate(() => {
-        const root = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => (m.innerText || '').includes('Cập nhật phiên họp')).pop();
+        const root = [...document.querySelectorAll('.ant-modal')].filter((m) => (m.innerText || '').includes('Cập nhật phiên họp')).pop();
         if (!root) return 'không có dialog Cập nhật phiên họp';
         const heads = [...root.querySelectorAll('.ant-collapse-header')].slice(0, 8).map((h) => h.innerText.replace(/\s+/g, ' ').trim().slice(0, 60));
         const btn = [...root.querySelectorAll('button')].some((b) => /Thêm chủ đề/.test(b.innerText || ''));
@@ -1023,7 +1023,7 @@ async function main() {
             await item.click();
             await P.locator('input[type=file]').last().setInputFiles(file).catch((e) => { up = e.message; });
             await P.waitForTimeout(2000);
-            const pop = P.locator('[role=dialog].ant-modal').filter({ hasText: /File chờ|Không thể tải/ }).last();
+            const pop = P.locator('.ant-modal').filter({ hasText: /File chờ|Không thể tải/ }).last();
             up = san(await pop.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 180);
             if (/File chờ xác nhận \([1-9]/.test(up)) await pop.locator('button').filter({ hasText: /^Xác nhận$/ }).last().click().catch(() => null);
             const fail = P.locator('[role=dialog]').filter({ hasText: 'Không thể tải lên' }).last();
@@ -1114,7 +1114,7 @@ async function main() {
         let pop = '';
         for (let i = 0; i < 40; i++) {
           await TV.page.waitForTimeout(500);
-          const d = TV.page.locator('[role=dialog].ant-modal').last();
+          const d = TV.page.locator('.ant-modal').last();
           if (await d.count()) pop = san(await d.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 240);
           if (/File chờ|không|vượt|tải lên|lỗi/i.test(pop)) break;
         }

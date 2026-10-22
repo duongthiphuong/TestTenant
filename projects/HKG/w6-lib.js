@@ -16,6 +16,7 @@ const sha = () => { try { return execSync('git rev-parse --short HEAD', { cwd: _
 
 /** Khung chạy: `const R = createRun('w6-p0')`; `await R.run(id, title, async (c) => {...; return {status, actual}})`. */
 function createRun(label, { accounts = [] } = {}) {
+  require('../../shared/measurement-integrity/selftest');
   const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const OUT = path.join(__dirname, 'results', `${label}-${STAMP}`);
   fs.mkdirSync(path.join(OUT, 'evidence'), { recursive: true });
@@ -54,7 +55,9 @@ function createRun(label, { accounts = [] } = {}) {
     try { res = await fn(c); } catch (e) { res = { status: 'BLOCKED', cause: 'TOOL', actual: 'Ngoại lệ khi chạy: ' + san(String(e && e.message || e).split('\n')[0]).slice(0, 300) }; }
     if (res.status === 'PASS' && !ev.length) res = { ...res, status: 'BLOCKED', cause: 'TOOL', actual: 'Không có artifact bằng chứng — không được ghi PASS (E-03). ' + (res.actual || '') };
     const r = { id, title, priority, ms: Date.now() - t0, evidence: ev, cleanup: c.cleanup, ...res };
-    results.push(r); R.write();
+    if(res.cause)r.blockedCause=res.cause;results.push(r); R.write();
+    if(/CLEANUP_FAILED/.test(r.cleanup||'')){FP.finished=new Date().toISOString();R.write('Dừng vì cleanup chưa được xác minh.');throw Error('CLEANUP_FAILED');}
+    if(results.length%10===0)for(const cause of ['ENV','TOOL','DATA','ACCOUNT','SPEC','FEATURE'])if(results.filter(x=>x.status==='BLOCKED'&&x.blockedCause===cause).length/results.length>0.30){FP.finished=new Date().toISOString();R.write('Ngắt mạch BLOCKED '+cause);throw Error('Ngắt mạch BLOCKED '+cause);}
     console.log(`[${r.status}] ${id} — ${String(r.actual).slice(0, 160)}`);
     return r;
   };

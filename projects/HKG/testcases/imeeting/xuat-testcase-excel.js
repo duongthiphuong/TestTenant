@@ -1,10 +1,10 @@
 /**
  * Xuất workbook chung `projects/HKG/testcases/testcase_HKG.xlsx` (gen-testcase manual · Phase 7)
- * Cấu trúc theo `shared/workbook-mau/tao-workbook-mau.mjs`: Tổng quan · Report · 1 sheet/chức năng (12 cột) ·
- * Case bổ sung · Bug tự phát hiện · Hướng dẫn.
+ * Cấu trúc: Tổng quan · 1 sheet/chức năng (12 cột).
+ * Case phát sinh và bug khi chạy ghi thẳng vào sheet chức năng. Kết quả chạy ghi ở cột K/L.
  *
- * Workbook đã có → chỉ THAY sheet chức năng của wave này, GIỮ cột K/L (Kết quả Dev / Kết quả thực tế) theo ID
- * và giữ nguyên Report, Case bổ sung, Bug tự phát hiện (K-06: không mất kết quả đã chạy).
+ * Workbook đã có → chỉ THAY sheet chức năng, GIỮ cột K/L (Kết quả Dev / Kết quả thực tế) theo ID
+ * (K-06: không mất kết quả đã chạy).
  *
  *   node projects/HKG/testcases/imeeting/xuat-testcase-excel.js
  */
@@ -70,10 +70,6 @@ const COLS = [
   { header: 'Kết quả Dev', key: 'resultDev', width: 14 },
   { header: 'Kết quả thực tế', key: 'actualResult', width: 55 },
 ];
-const REPORT_HEADERS = ['Thời điểm chạy', 'Môi trường (URL)', 'Tài khoản (alias)', 'Chức năng (tên sheet)', 'ID case', 'Trạng thái', 'Mã bug / Link Azure', 'Ghi chú'];
-const REPORT_WIDTHS = [20, 32, 18, 26, 16, 12, 40, 40];
-const EXTRA_HEADERS = ['Ngày thêm', 'Người thêm', 'Nguồn', ...COLS.map((c) => c.header)];
-const BUG_HEADERS = ['Mã bug', 'Ngày phát hiện', 'Người phát hiện', 'Cách phát hiện', 'Màn hình / chức năng', 'Môi trường (URL)', 'Tóm tắt', 'Bước tái hiện', 'Thực tế', 'Mong đợi', 'Bằng chứng (link ảnh/video)', 'Mức độ (QA chọn)', 'QA xác nhận', 'Mã ADO', 'Link Azure', 'Trạng thái', 'Ghi chú'];
 
 const HEADER_FILL = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E79' } };
 const GROUP_FILL = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF2E75B6' } };
@@ -151,9 +147,9 @@ function writeFunctionSheet(wb, name, data, results) {
 
 function writeOverview(wb, names) {
   const ws = wb.addWorksheet('Tổng quan');
-  ws.addRow(['Tổng quan test — cập nhật tự động từ các sheet chức năng và sheet Report']);
+  ws.addRow(['Tổng quan test — cập nhật từ các sheet chức năng']);
   ws.addRow([]);
-  ws.addRow(['Chức năng (tên sheet)', 'Số case', 'Passed', 'Failed', 'Blocked', 'Chưa chạy', 'Tỉ lệ Passed', 'Lần chạy cuối']);
+  ws.addRow(['Chức năng (tên sheet)', 'Số case', 'Passed', 'Failed', 'Blocked', 'Chưa chạy', 'Tỉ lệ Passed']);
   names.forEach((n) => {
     const r = ws.rowCount + 1;
     const q = `'${n}'`;
@@ -165,47 +161,22 @@ function writeOverview(wb, names) {
       { formula: `COUNTIF(${q}!K2:K${MAX_ROW},"Blocked")` },
       { formula: `B${r}-C${r}-D${r}-E${r}` },
       { formula: `IF(B${r}=0,0,C${r}/B${r})` },
-      { formula: `IF(COUNTIF(Report!D2:D${MAX_ROW},A${r})=0,"",MAXIFS(Report!A2:A${MAX_ROW},Report!D2:D${MAX_ROW},A${r}))` },
     ]);
   });
   ws.addRow([]);
-  ws.addRow(['Bug tự phát hiện (monkey / free test)']);
-  ws.addRow(['Tổng số bug', { formula: `COUNTA('Bug tự phát hiện'!A2:A${MAX_ROW})` }]);
-  ws.addRow(['Chờ QA xác nhận', { formula: `COUNTIF('Bug tự phát hiện'!M2:M${MAX_ROW},"Chờ")` }]);
-  ws.addRow(['Đã có link Azure', { formula: `COUNTA('Bug tự phát hiện'!O2:O${MAX_ROW})` }]);
-  ws.addRow([]);
-  ws.addRow(['Case bổ sung trong lúc free test', { formula: `COUNTA('Case bổ sung'!D2:D${MAX_ROW})` }]);
-  [34, 12, 10, 10, 10, 12, 14, 20].forEach((w, i) => (ws.getColumn(i + 1).width = w));
+  ws.addRow(['Case phát sinh khi chạy nằm trên sheet chức năng, cùng 12 cột, và được tính trong Số case.']);
+  [34, 12, 10, 10, 10, 12, 14].forEach((w, i) => (ws.getColumn(i + 1).width = w));
   ws.getRow(1).font = { bold: true, size: 13 };
   ws.getRow(3).eachCell((c) => { c.fill = HEADER_FILL; c.font = WHITE; });
 }
 
-function writeGuide(wb) {
-  const ws = wb.addWorksheet('Hướng dẫn');
-  [
-    ['Hướng dẫn dùng workbook'], [], ['Việc', 'Làm thế nào'],
-    ['Chạy một case', 'Ghi Passed / Failed / Blocked / Not test vào cột «Kết quả Dev». Cột «Kết quả thực tế» chỉ điền khi Failed hoặc Blocked, một câu dễ hiểu. Thêm một dòng vào sheet Report. Passed phải có bằng chứng; không có thì ghi Blocked.'],
-    ['Case [PENDING Q&A]', 'Chưa chấm Pass/Fail: chạy để ghi nhận hành vi (Blocked + ghi nguyên văn), tới khi câu hỏi trong pending/ được trả lời.'],
-    ['Case [Đã chốt D-xx R-yy]', 'Câu hỏi đã được chốt ở decisions.md (D-31 quy chuẩn chung, D-32 QA trả lời, D-33 thực hành phổ biến). Chấm theo kỳ vọng ghi trong ô; nếu ô ghi «ghi nhận, không chấm» thì chép hành vi thật vào evidence; «NGOÀI PHẠM VI» thì ghi Not test.'],
-    ['Case lane security', 'Chỉ chạy khi người dùng gọi tên lane security trong chính lượt chạy; chưa gọi → Not test.'],
-    ['Dữ liệu', 'Mọi bản ghi tạo trong case mang tiền tố QA-AUTOTEST <TC_ID> <RUN_ID>; bước «Sau case» xóa và xác nhận đã mất.'],
-    ['Thêm chức năng mới', 'Tạo sheet mới cùng 12 cột, thêm một dòng ở Tổng quan.'],
-    ['Ghi bug tự phát hiện', 'Ghi vào sheet «Bug tự phát hiện», cột QA xác nhận để Chờ. QA xác nhận xong mới log Azure.'],
-    [], ['Không ghi mật khẩu, email thật hay dữ liệu cá nhân vào file này. Dùng alias tài khoản.'],
-  ].forEach((r) => ws.addRow(r));
-  ws.getColumn(1).width = 28;
-  ws.getColumn(2).width = 110;
-}
+const DROP = new Set(['Tổng quan', 'Report', 'Hướng dẫn', 'Sổ trạng thái run', 'Case bổ sung', 'Bug tự phát hiện', 'Lịch sử batch', 'Phân lô 15-10', 'Tiến độ bổ sung', 'Điều kiện 334 case', 'Điều tra 493 case', 'Nhập kết quả lịch sử']);
 
 (async () => {
   const old = await loadOld();
   const wb = new ExcelJS.Workbook();
-  writeOverview(wb, SHEETS.map((s) => s.name).concat(old ? old.worksheets.map((w) => w.name).filter((n) => !['Tổng quan', 'Report', 'Case bổ sung', 'Bug tự phát hiện', 'Hướng dẫn'].includes(n) && !SHEETS.some((s) => s.name === n)) : []));
-  // Report: giữ nguyên nếu đã có
-  const rep = wb.addWorksheet('Report');
-  if (old && old.getWorksheet('Report')) copySheet(old.getWorksheet('Report'), rep);
-  else headerRow(rep, REPORT_HEADERS, REPORT_WIDTHS);
-  // Sheet chức năng của wave này (giữ K/L cũ theo ID)
+  writeOverview(wb, SHEETS.map((s) => s.name).concat(old ? old.worksheets.map((w) => w.name).filter((n) => !DROP.has(n) && !SHEETS.some((s) => s.name === n)) : []));
+  // Sheet chức năng (giữ K/L cũ theo ID)
   let total = 0;
   for (const s of SHEETS) {
     writeFunctionSheet(wb, s.name, s.data, oldResults(old, s.name));
@@ -214,17 +185,10 @@ function writeGuide(wb) {
   // Sheet chức năng của wave khác đã có → chép nguyên
   if (old) {
     for (const w of old.worksheets) {
-      if (['Tổng quan', 'Report', 'Case bổ sung', 'Bug tự phát hiện', 'Hướng dẫn'].includes(w.name) || SHEETS.some((s) => s.name === w.name)) continue;
+      if (DROP.has(w.name) || SHEETS.some((s) => s.name === w.name)) continue;
       copySheet(w, wb.addWorksheet(w.name));
     }
   }
-  const extra = wb.addWorksheet('Case bổ sung');
-  if (old && old.getWorksheet('Case bổ sung')) copySheet(old.getWorksheet('Case bổ sung'), extra);
-  else headerRow(extra, EXTRA_HEADERS, [14, 16, 16, ...COLS.map((c) => c.width)]);
-  const bug = wb.addWorksheet('Bug tự phát hiện');
-  if (old && old.getWorksheet('Bug tự phát hiện')) copySheet(old.getWorksheet('Bug tự phát hiện'), bug);
-  else headerRow(bug, BUG_HEADERS, [12, 14, 16, 16, 24, 30, 40, 50, 40, 40, 30, 14, 16, 10, 50, 16, 30]);
-  writeGuide(wb);
   await wb.xlsx.writeFile(OUT);
   console.log(`✓ ${OUT} — ${total} TC / ${SHEETS.length} sheet chức năng`);
 })().catch((e) => { console.error(e); process.exit(1); });

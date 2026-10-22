@@ -3,28 +3,11 @@ const path = require('path'), fs = require('fs');
 const L = require('./run-p0-lib.js');
 const { BASE, RUN_ID } = L;
 const MODAL = '.ant-modal-container:visible';
-const FIX = { loai: 'QA-AUTOTEST-FIX-LOAI-W2', phong: 'Phòng họp Hội đồng Nhân dân', chuTri: 'QA-AUTOTEST Chủ trì', thuKy: 'QA-AUTOTEST Thư ký', thanhVien: 'QA-AUTOTEST Thành viên', hoTro: 'QA-AUTOTEST Hỗ trợ' };
+const FIX = { loai: 'QA-AUTOTEST U247_KEEP Loại', phong: 'QA-AUTOTEST U247_KEEP Phòng', chuTri: 'QA-AUTOTEST Chủ trì', thuKy: 'QA-AUTOTEST Thư ký', thanhVien: 'QA-AUTOTEST Thành viên', hoTro: 'QA-AUTOTEST Hỗ trợ' };
 
 /** Đăng nhập 1 vai trò, gắn bắt bearer để gọi API (đọc lại / dọn). */
-async function session(browser, alias) {
-  // đăng nhập riêng (không chờ networkidle — trang đăng nhập có lúc không bao giờ idle dù hệ vẫn sống)
-  const ctx = await browser.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } }); const page = await ctx.newPage(); const a = L.acc(alias);
-  await page.goto(BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForSelector('input[name="LoginInput.UserNameOrEmailAddress"]', { timeout: 60000 });
-  await page.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.user); await page.fill('input[type=password]', a.pass);
-  await page.locator('button[type=submit]').click(); await page.waitForTimeout(6000);
-  const s = { ctx, page, alias, bearer: null };
-  page.on('request', (r) => { const h = r.headers()['authorization']; if (h && r.url().includes('/api/')) s.bearer = h; });
-  await page.goto(BASE + '/admin/meetings', { waitUntil: 'networkidle' }).catch(() => null);
-  await page.waitForTimeout(2500);
-  if (!s.bearer) { await page.reload({ waitUntil: 'networkidle' }).catch(() => null); await page.waitForTimeout(2500); }
-  s.api = (method, url, body) => page.evaluate(async ({ method, url, body, bearer }) => {
-    const r = await fetch(url, { method, headers: { Authorization: bearer, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
-    const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (_) {}
-    return { status: r.status, json: j, text: j ? null : t.slice(0, 300) };
-  }, { method, url, body, bearer: s.bearer });
-  return s;
-}
+async function session(browser,alias){const s=await require('./w3-lib').login(browser,alias);await s.page.goto(BASE+'/admin/meetings',{waitUntil:'networkidle'});return {ctx:s.ctx,page:s.page,alias,get bearer(){return s.bearer();},api:s.api};}
+
 const ST = { 0: 'Bản nháp', 1: 'Chờ duyệt', 2: 'Đang diễn ra', 3: 'Hoàn thành', 4: 'Công bố', 5: 'Từ chối', 6: 'Đã hủy' };
 async function findLike(s, prefix) {
   const r = await s.api('GET', `/odata/Meetings?$filter=startswith(Title,'${prefix.replace(/'/g, "''")}')&$select=Id,Title,Status`);
@@ -88,6 +71,7 @@ async function openAndFill(p, o) {
   if (!skip('chair')) got.chair = await pick(p, 'id-meeting-chair', o.chair || FIX.chuTri);
   if (!skip('tk')) got.tk = await pick(p, 'id-meeting-secretary', FIX.thuKy);
   if (o.full) { got.tv = await pick(p, 'id-meeting-participant', FIX.thanhVien); got.ht = await pick(p, 'id-meeting-supporter', FIX.hoTro); }
+  got.admin = await pick(p, 'id-meeting-participant', L.acc('admin_A').user);
   if (o.guest) got.guest = await pick(p, 'id-meeting-guest', '');
   if (!skip('giay')) { got.giayMoi = await addGiayMoi(p); if (!got.giayMoi) got.giayMoi = await addGiayMoi(p); }
   // «Gửi Email» mặc định Bật: tắt trừ khi o.emailOn

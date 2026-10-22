@@ -28,7 +28,7 @@ const V_ = (f) => path.join(W.FIX, f);
   const docxBuf = (t, s) => W.makeDocx(`Giấy mời QA ${t} ${RUN} ${s}`);
   const seed = (tag) => W.seedMeeting(adm, ids, tpl, { tag, tomorrow: { hh: 9 }, durMin: 120 });
   const kill = async (m) => { const r = await W.cleanupMeeting(adm, m.id, m.title); return `phiên ${m.id.slice(0, 8)}: ${r.steps.join('→')}; còn ${r.left} phiên «${m.title}» sau dọn (đọc lại OData)`; };
-  const editDlg = () => W.visibleLast(page.locator('[role=dialog].ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+  const editDlg = () => W.visibleLast(page.locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
   const btn = async (p, re, scope = p) => { const b = await W.visibleLast(scope.locator('button').filter({ hasText: re })); if (!b) return false; await b.click().catch(() => null); return true; };
   const openEdit = async (m) => {
     await page.goto(W.BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await page.waitForTimeout(2200);
@@ -36,7 +36,7 @@ const V_ = (f) => path.join(W.FIX, f);
     const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first().locator('button[aria-label="Sửa"]'); if (!(await ed.count())) return false;
     await ed.first().click(); await page.waitForTimeout(4200); await page.getByText(/^\s*Giấy mời\s*$/).first().scrollIntoViewIfNeeded().catch(() => null); await page.waitForTimeout(600); return true;
   };
-  const rowsOf = () => page.evaluate(() => { const d = [...document.querySelectorAll('[role=dialog].ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim()); });
+  const rowsOf = () => page.evaluate(() => { const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim()); });
   const gmRows = async () => (await rowsOf()).filter((r) => r.includes('GM') || /\.(pdf|png|xlsx|jpg|jpeg|doc|docx|pptx|txt)/i.test(r));
   const saveForm = async () => { const d = await editDlg(); await btn(page, /^\s*Lưu\s*$/, d); return W.toastPoll(page, 16); };
   const closeForm = async () => { const d = await editDlg(); if (!d) return ''; await btn(page, /^\s*Đóng\s*$/, d); await page.waitForTimeout(1000); const ask = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(page, /^(Xác nhận|Đồng ý|OK|Có)$/); await page.waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
@@ -51,7 +51,7 @@ const V_ = (f) => path.join(W.FIX, f);
   const cancelUpload = async () => { const m = await W.visibleLast(page.locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' })); if (m) { await btn(page, /^\s*Hủy\s*$/, m); await page.waitForTimeout(900); } };
   const addDocx = async (tag, suffix) => { const name = `QA-AUTOTEST ${tag} ${RUN} ${suffix}.docx`; await uploadFile(name, await docxBuf(tag, suffix)); await confirmUpload(); return name; };
   const closePicker = async () => { const shown = await page.getByText('Chọn biểu mẫu giấy mời').first().waitFor({ state: 'visible', timeout: 12000 }).then(() => true).catch(() => false); if (shown) { const pk = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last(); await pk.getByRole('button', { name: 'Đóng', exact: true }).last().click().catch(() => null); await page.waitForTimeout(1000); } return shown; };
-  const rowEl = (needle) => page.locator('[role=dialog].ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: needle }).first();
+  const rowEl = (needle) => page.locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: needle }).first();
   const V = (ok, actual, label) => ({ status: ok ? 'PASS' : 'FAIL', label: ok ? null : (label || 'Potential Failure — chưa phân loại'), actual });
   const B = (cause, actual) => ({ status: 'BLOCKED', cause, actual });
   const gm = (id, title, fn, { noOpen = false } = {}) => R.run(id, title, 'P1', async (c) => {
@@ -152,7 +152,7 @@ const V_ = (f) => path.join(W.FIX, f);
     return V(r1.length >= 1 && !r2.some((r) => /Giấy mời/.test(r)), `Sau Lưu ở trình soạn: ${r1.length} dòng giấy mời; sau Đóng form không lưu + mở lại: ${r2.length} dòng (${r2.map((r) => r.slice(0, 40)).join(' | ') || 'rỗng'}).`);
   });
   if (want('HKG_GME_34')) await gm('HKG_GME_34', 'Tên giấy mời trống → không lưu, báo lỗi ở ô', async (c, m, tag) => {
-    await editorSave(tag); const row0 = (await (async () => page.locator('[role=dialog].ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').first())());
+    await editorSave(tag); const row0 = (await (async () => page.locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').first())());
     const pencil = row0.locator('[aria-label=edit], .anticon-edit').first(); if (!(await pencil.count())) return B('FEATURE', 'Không thấy bút chì đổi tên (UI đã đổi so với TC: không còn popup «Thông tin giấy mời»).');
     await pencil.click(); await page.waitForTimeout(1000); await row0.locator('input').first().fill(''); const ok = row0.locator('[aria-label*=check], .anticon-check-circle, .anticon-check').first(); if (await ok.count()) await ok.click().catch(() => null); else await page.keyboard.press('Enter'); await page.waitForTimeout(1500);
     const err = await row0.innerText().catch(() => ''); const toast = await W.toasts(page); await c.ev(page, 'ten-trong'); const inpStill = await row0.locator('input').count(); const name = (await rowsOf())[0] || '';

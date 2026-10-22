@@ -496,3 +496,18 @@ for(const t of module.exports){if(t.id==='HKG_TSP_86'){t.caseName='Không cho m�
 
 // QA_CLOSEOUT_20261020: chỉ áp các ID đã được QA chốt, không regenerate.
 require('./qa-decisions-20261020').apply(module.exports);
+
+// 2026-10-22: case phát sinh khi chạy, trước nằm ở sheet «Bug tự phát hiện». Giữ trên sheet chức năng để đếm case và đối chiếu Report.
+module.exports.push(require('./_chung').c(
+  'Phát sinh khi chạy',
+  'HKG_TSP_EARLY_TITLE',
+  'Hiện lỗi «Tiêu đề không được để trống» ngay khi mở form Thêm mới',
+  '',
+  '- Đăng nhập `admin_A`\n- Mở «Quản lý phiên họp › Phiên họp»',
+  'Form Thêm mới, không nhập và không bấm Lưu',
+  ['Bấm «Thêm mới»', 'Không nhập gì và không bấm Lưu', 'Đọc chữ dưới ô Tiêu đề'],
+  { 3: 'Vừa mở form, chưa nhập và chưa Lưu thì không hiện lỗi bắt buộc Tiêu đề' },
+  'ET',
+  'Phát sinh',
+  'L-43 · ADO #8367'
+));
