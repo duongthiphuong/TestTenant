@@ -1,0 +1,1 @@
+﻿const fs=require('fs');const p='projects/HKG/prepare-u247.cjs';let s=fs.readFileSync(p,'utf8').replace("'FIXTURE.json'","'FIXTURE-OLD-TENANT.json'");s=s.replace("a.api('DELETE','/odata/'+entity+'/'+o.id)","a.api('DELETE',o.kind==='room'?'/api/MeetingRooms':'/odata/MeetingTypes',{ids:[o.id]})");fs.writeFileSync(p,s);

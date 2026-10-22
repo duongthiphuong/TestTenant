@@ -1,0 +1,2 @@
+﻿const fs=require('fs');const p='projects/HKG/run-u247-catalog.cjs';let s=fs.readFileSync(p,'utf8').replace("reloadEdit(c,'guests','#fullName')","reloadEdit(c,'guests','#position')");fs.writeFileSync(p,s);
+const file='projects/HKG/results/u247-catalog-2026-10-22T06-08-41/RESULT.json',data=JSON.parse(fs.readFileSync(file));const r=data.results.find(x=>x.id==='HKG_KM_138');r.status='INVALIDATED';r.actual='INVALIDATED theo E-04: replay sửa Họ và tên, trong khi testcase yêu cầu sửa Chức vụ; phải đo lại đúng trường.';fs.writeFileSync(file,JSON.stringify(data,null,2));
