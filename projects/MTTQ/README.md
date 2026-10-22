@@ -42,6 +42,7 @@ Quyền thực tế từng vai trò (đọc lại 2026-10-06, 155 quyền): `doc
 Ban và MTTQ là **hai vai, hai hàng đợi** (`D-06` C-08). Quyền CitizenVoice của Ban **trùng** MTTQ cùng
 cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21; đo lại 06/10 vẫn trùng toàn bộ). Khác nhau ở bước đang giữ: hồ sơ mới cấp tỉnh mở được bằng
 `BAN_DAN_CHU_TINH`, tài khoản `MTTQ_TINH` nhận 404 trên bước đó (PQ-09.4, 2026-09-18).
+Đo 2026-10-22: hồ sơ cấp tỉnh tạo bằng `QA-AT-mttq-tinh` vào bước B1 nhưng đơn vị đang giữ là **Ủy ban MTTQ Việt Nam tỉnh Cao Bằng**, không còn là Ban dân chủ (`results/phanquyen/202610221822-recheck-l68/`). Tên bước B1 trên cấu hình QT_TINH vẫn là «Ban dân chủ MTTQ tỉnh tiếp nhận, duyệt, biên soạn».
 
 | Role | Cấp | Việc vai này làm trên hồ sơ |
 |---|---|---|
