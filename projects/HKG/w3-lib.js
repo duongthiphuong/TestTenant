@@ -6,10 +6,16 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright'));
 
-const BASE = 'https://imeeting.ddns.net';
+const BASE = 'https://hopkhonggiay.ddns.net';
 const OU_CODE = '00003.00001.00003'; // Phòng Công nghệ thông tin
 const ACC = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n');
-const loadAlias = (a) => { const c = ACC.find((l) => l.includes('`' + a + '`')).split('|').map((s) => s.trim()).filter(Boolean); return { user: c[1].replace(/`/g, ''), pass: c[2].replace(/`/g, '') }; };
+const loadAlias = (a) => {
+  const cellsOf = (l) => l.split('|').map((s) => s.trim().replace(/`/g, '')).filter(Boolean);
+  const line = ACC.find((l) => cellsOf(l)[0] === a);
+  if (!line) throw new Error('Thiếu alias ' + a + ' trong account.md');
+  const c = cellsOf(line);
+  return { user: c[1], pass: c[2] };
+};
 const isoNoZ = (d) => d.toISOString().slice(0, 19);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const VN = (d = new Date()) => new Date(d.getTime() + 7 * 3600e3);
@@ -30,7 +36,9 @@ async function login(browser, alias, { incognito = true } = {}) {
   await page.goto(BASE + '/admin', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
   await page.waitForTimeout(2500);
   const api = (method, url, body, withAuth = true) => page.evaluate(async ({ method, url, body, bearer, withAuth }) => {
-    let r; try { r = await fetch(url, { method, headers: { ...(withAuth ? { Authorization: bearer } : {}), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); } catch (e) { return { status: 0, json: null, text: 'FETCH_ERR ' + e.message }; }
+    const headers = { 'Content-Type': 'application/json' };
+    if (withAuth && bearer) headers.Authorization = bearer;
+    let r; try { r = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined }); } catch (e) { return { status: 0, json: null, text: 'FETCH_ERR ' + e.message }; }
     let t; try { t = await r.text(); } catch (e) { return { status: r.status, json: null, text: 'BODY_ERR ' + e.message }; } let j = null; try { j = JSON.parse(t); } catch (_) {}
     return { status: r.status, json: j, text: j ? null : t.slice(0, 300) };
   }, { method, url, body, bearer, withAuth });

@@ -12,7 +12,7 @@ const CASES = require('./testcases/imeeting/tc-data/plp');
 const HANDLERS = require('./w5-handlers-plp');
 
 const SKIP = new Set(['HKG_PLP_59', 'HKG_PLP_60', 'HKG_PLP_62', 'HKG_PLP_63']);
-const EXPECT = 'https://imeeting.ddns.net';
+const EXPECT = 'https://hopkhonggiay.ddns.net';
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `w5-plp-${STAMP}`);
 fs.mkdirSync(OUT, { recursive: true });
@@ -176,6 +176,9 @@ async function cleanupCase(code) {
     process.exit(2);
   }
   S.adm = S.sess.admin_A;
+  if (new URL(S.adm.page.url()).origin !== EXPECT) {
+    await S.adm.page.goto(EXPECT + '/admin', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  }
   const origin = new URL(S.adm.page.url()).origin;
   if (origin !== EXPECT) {
     meta.envGate = `KHÔNG ĐẠT — đang ở ${origin}, dự kiến ${EXPECT}`;
@@ -205,7 +208,18 @@ async function cleanupCase(code) {
   console.log('Phạm vi', list.length, 'case. Đã có đo:', Object.keys(measured).length);
 
   let circuit = null;
+  async function ensureAdmin() {
+    let ping = { status: 0 };
+    try { ping = await S.adm.api('GET', '/odata/Users?$top=1&$select=id'); } catch (_) { ping = { status: 0 }; }
+    if (ping.status >= 200 && ping.status < 300 && ping.json) return;
+    await S.adm.ctx.close().catch(() => null);
+    S.sess.admin_A = await L.login(S.browser, 'admin_A');
+    S.adm = S.sess.admin_A;
+    await S.adm.page.waitForTimeout(1500);
+    console.log('đăng nhập lại admin_A, HTTP ping trước đó', ping.status);
+  }
   for (const c of list) {
+    await ensureAdmin();
     const code = c.id.replace('HKG_', '');
     const rec = { id: c.id, priority: c.priority, caseName: c.caseName, parts: [], evidence: [], q182: false };
     const h = HANDLERS[code];

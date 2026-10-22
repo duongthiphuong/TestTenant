@@ -10,7 +10,7 @@ project: hkg
 env: stag
 
 targets:
-  - https://imeeting.ddns.net
+  - https://hopkhonggiay.ddns.net
 
 source:
   testcases: testcases/testcase_HKG.xlsx

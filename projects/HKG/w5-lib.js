@@ -20,7 +20,9 @@ const USER = { chu_tri: 'QA_chutri', thu_ky: 'QA_TK', thanh_vien: 'QA_TV', ho_tr
 
 /** alias → userId qua OData Users */
 async function userIds(adm) {
-  const us = (await adm.api('GET', '/odata/Users?$top=300&$select=id,userName')).json.value;
+  const res = await adm.api('GET', '/odata/Users?$top=300&$select=id,userName');
+  const us = res.json && res.json.value;
+  if (!Array.isArray(us)) throw new Error('Không đọc được danh sách người dùng, HTTP ' + res.status);
   const ids = {};
   for (const [a, u] of Object.entries(USER)) { const x = us.find((y) => y.userName === u); if (x) ids[a] = x.id; }
   return ids;
