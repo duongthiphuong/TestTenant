@@ -1136,6 +1136,45 @@ module.exports = () => {
     ctx.part('Tìm lại 0 dòng', (await countRows(p, t)) === 0);
   };
 
+  H.PLQ_121 = async (ctx) => {
+    const t = ctx.title();
+    const { p, d } = await fillReady(ctx, { title: t, duration: [1, 0], content: 'QA vấn đề 1 PLQ_121' });
+    const r = await complete(p, d);
+    await ctx.shot(p, 'sau-hoan-thanh');
+    ctx.part('Hoàn thành tạo phiếu', savedOk(r), r.tt.join(' | ') || (r.rr ? 'HTTP ' + r.rr.status() : 'không thấy POST'));
+    const writes = [];
+    const onReq = (req) => {
+      const method = req.method();
+      if (!/PUT|DELETE|POST/.test(method)) return;
+      const pathName = new URL(req.url()).pathname;
+      if (/survey/i.test(pathName)) writes.push(method + ' ' + pathName);
+    };
+    p.on('request', onReq);
+    await clickBtn(d, /^(Hủy|Huỷ)$/);
+    await sleep(800);
+    const confirm = p.locator('.ant-modal-confirm').filter({ hasText: /chắc|thay đổi|chưa lưu|hủy|huỷ/i }).last();
+    if (await confirm.isVisible().catch(() => false)) await clickBtn(confirm, /Đồng ý|Xác nhận|Có/);
+    await sleep(1200);
+    p.off('request', onReq);
+    await ctx.shot(p, 'sau-huy');
+    const formOpen = await modalOf(p).isVisible().catch(() => false);
+    ctx.part('Form đóng và không có request sửa/xóa phiếu sau Hủy', !formOpen && writes.length === 0, writes.join(' | ') || 'không có request survey');
+    const info = await findOnList(ctx, t);
+    await ctx.shot(p, 'danh-sach');
+    const n = await countRows(p, t);
+    ctx.part('Một dòng Độc lập và Hoạt động', n === 1 && !!info && /Độc lập/.test(info.text) && /Hoạt động/.test(info.text), info ? info.text : 'không thấy dòng');
+    const again = await reopen(ctx, t);
+    if (!again) ctx.blocked('TOOL', 'Không mở lại phiếu vừa tạo');
+    const title = await titleIn(again.d).inputValue().catch(() => '');
+    const content = await again.d.locator('textarea[id^="q-content"]').first().inputValue().catch(() => '');
+    const hours = await again.d.locator('.ant-input-number-input').nth(0).inputValue().catch(() => '');
+    const minutes = await again.d.locator('.ant-input-number-input').nth(1).inputValue().catch(() => '');
+    const body = norm(await again.d.innerText().catch(() => ''));
+    await ctx.shot(p, 'mo-lai');
+    ctx.part('Mở lại giữ tiêu đề, 1 giờ 0 phút, vấn đề 1, chủ trì và thành viên', title === t && /QA vấn đề 1 PLQ_121/.test(content) && hours === '1' && minutes === '0' && body.includes(L.NAME.chu_tri) && body.includes(L.NAME.thanh_vien), `tiêu đề «${title}» · ${hours} giờ ${minutes} phút · «${content.slice(0, 60)}»`);
+    await closeForm(p);
+  };
+
   return H;
 };
 

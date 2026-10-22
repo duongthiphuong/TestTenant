@@ -248,7 +248,7 @@ async function needGan(ctx, suffix = 'P1', opt) {
   const g = await ganBangUI(ctx, m, suffix);
   await ctx.shot(ctx.S.adm.page, 'sau-gan-phieu');
   if (!g.ok) {
-    ctx.part('Lưu phiên gắn phiếu', false, `toast ${g.toasts.join(' | ') || '—'} · nơi sử dụng ${g.row ? g.row.linkItemName : 'không thấy phiếu'}`);
+    ctx.part('Lưu phiên gắn phiếu', false, `phiên ${m.id} · toast ${g.toasts.join(' | ') || '—'} · nơi sử dụng ${g.row ? g.row.linkItemName : 'không thấy phiếu'}`);
     ctx.blocked('ENV', 'Không gắn được phiếu vào phiên: toast «Cập nhật phiên họp thất bại», phiếu vẫn «Độc lập» hoặc không thấy. Chưa đo vế sau, chưa tới Q-HKG-182. Không bấm Bắt đầu phiên.');
   }
   ctx.part('Phiếu gắn phiên', true, g.row.linkItemName);

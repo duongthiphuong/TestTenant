@@ -16,7 +16,9 @@ const OUT = path.join(__dirname, 'results', `w5-plq-a-${STAMP}`);
 fs.mkdirSync(OUT, { recursive: true });
 
 const HANDLERS = require('./w5-handlers-plq-a')();
+const ONLY = (process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean);
 const CASES = require('./testcases/imeeting/tc-data/plq').filter((c) => {
+  if (ONLY.length) return ONLY.includes(c.id);
   const n = parseInt(c.id.replace('HKG_PLQ_', ''), 10);
   return n >= 1 && n <= 60;
 });
