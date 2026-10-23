@@ -1,6 +1,7 @@
 /** Sheet «Phiên họp - Danh sách» — các HKG_DSP_* chưa có kết quả đo.
  *  Bỏ DSP_85, DSP_86 và case XSS/SQLi/phát lại API (DSP_51).
- *  Không bấm «Bắt đầu phiên». Không đổi vai trò. Dọn đúng TOKEN (chứa RUN_ID).
+ *  DSP_60 dựng đủ 6 trạng thái, kể cả «Bắt đầu phiên họp» / «Kết thúc phiên họp».
+ *  Không đổi vai trò. Dọn đúng TOKEN (chứa RUN_ID). XSS (DSP_51) ghi NOT-RUN, không chạy.
  *  node --use-system-ca projects/HKG/run-w2-dsp-rest.js
  */
 const fs = require('fs'), path = require('path');
@@ -14,6 +15,9 @@ const PRE = `QA-AUTOTEST ${TOKEN}`;
 let sha = 'unknown';
 try { sha = require('child_process').execSync('git rev-parse --short HEAD', { cwd: path.join(__dirname, '..', '..'), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (_) {}
 const FP = { url: W.BASE, commit: sha, runId: W.RUN_ID, token: TOKEN, start: new Date().toISOString(), accounts: ['admin_A', 'quan_ly', 'ho_tro'], loaiFixture: W.FIX.loai, tier: 'DSP-rest' };
+const ONLY = new Set((process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean));
+const selected = (id) => !ONLY.size || ONLY.has(id);
+const PAGE_KEY = ONLY.size === 1 && ONLY.has('HKG_DSP_22') ? 'DSP_22' : 'DSP_17';
 const SKIP_SEC = new Set(['HKG_DSP_85', 'HKG_DSP_86', 'HKG_DSP_51']);
 const MEASURED = new Set(['PASS', 'FAIL', 'BLOCKED', 'RECORDED', 'OBSERVED']);
 let admin, quanly, browser, stopped = '', daySeq = 20;
@@ -178,9 +182,10 @@ function circuit() {
   return '';
 }
 async function runCase(id, fn) {
+  if (!selected(id)) return;
   if (stopped) { rec(id, 'NOT-RUN', 'ngắt mạch ' + stopped + ' — không chạy tiếp case cùng phụ thuộc', null, { blockedCause: stopped }); return; }
   if (SKIP_SEC.has(id)) return;
-  if (DONE[id]) { rec(id, 'NOT-RUN', `đã có kết quả ${DONE[id].status} tại ${DONE[id].file}`, null); return; }
+  if (!ONLY.size && DONE[id]) { rec(id, 'NOT-RUN', `đã có kết quả ${DONE[id].status} tại ${DONE[id].file}`, null); return; }
   let out;
   try {
     out = await Promise.race([fn(), new Promise((_, rj) => setTimeout(() => rj(new Error('quá 6 phút')), 360000))]);
@@ -400,6 +405,7 @@ async function phaseStatic() {
 }
 
 async function phaseSearch() {
+  if (!['HKG_DSP_39', 'HKG_DSP_40', 'HKG_DSP_41', 'HKG_DSP_42', 'HKG_DSP_45', 'HKG_DSP_46', 'HKG_DSP_49', 'HKG_DSP_52', 'HKG_DSP_53', 'HKG_DSP_54', 'HKG_DSP_10', 'HKG_DSP_48', 'HKG_DSP_13'].some(selected)) return;
   const p = admin.page;
   const t39 = T('DSP_39', ' Giao ban tuần'); const t40 = T('DSP_40', ' Họp rà soát'); const t41 = T('DSP_41');
   const t45 = T('DSP_45'); const t10raw = (T('DSP_10') + ' '); const t10 = (t10raw + 'Họp '.repeat(200)).slice(0, 500);
@@ -494,17 +500,47 @@ async function phaseSearch() {
   });
 }
 
+const SEED_TYPES = ['Phiên họp Thường kỳ UBND', 'Phiên họp Chuyên đề'];
+const SEED_ROOM = 'Phòng họp Ban Thường vụ (Phòng 101)';
+async function ensureNamed(p, key, name) {
+  const set = key === 'types' ? 'MeetingTypes' : 'MeetingRooms';
+  const read = async () => ((((await admin.api('GET', `/odata/${set}?$top=100&$orderby=creationTime desc`)).json || {}).value) || []);
+  const hit = (rows) => rows.some((x) => Object.values(x).some((v) => v === name));
+  if (hit(await read())) return 'có sẵn';
+  const route = key === 'types' ? '/admin/meetings/types' : '/admin/meetings/rooms';
+  const field = key === 'types' ? '#name' : '#meetingRoomName';
+  await p.goto(W.BASE + route, { waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(1500);
+  await p.locator('button').filter({ hasText: /^\s*Thêm mới\s*$/ }).last().click();
+  await p.waitForTimeout(800);
+  await p.locator(field).fill(name);
+  const toastP = p.waitForSelector('.ant-message-notice, .ant-notification-notice', { timeout: 8000 }).then(async (el) => (await el.innerText()).replace(/\s+/g, ' ').trim()).catch(() => '');
+  await p.locator('.ant-modal button, .ant-drawer button').filter({ hasText: /^\s*Lưu\s*$/ }).last().click();
+  const toast = await toastP;
+  await p.waitForTimeout(1200);
+  const ok = hit(await read());
+  console.log('seed', key, name, ok ? 'ok' : toast);
+  if (!ok) throw new Error('không seed được ' + name + ': ' + String(toast).slice(0, 120));
+  return 'đã tạo';
+}
+async function ensureFilterCatalog(p) {
+  for (const name of SEED_TYPES) await ensureNamed(p, 'types', name);
+  await ensureNamed(p, 'rooms', SEED_ROOM);
+  await openList(p);
+}
+
 async function phasePages() {
+  if (!['HKG_DSP_17', 'HKG_DSP_15', 'HKG_DSP_18', 'HKG_DSP_19', 'HKG_DSP_21', 'HKG_DSP_23', 'HKG_DSP_24', 'HKG_DSP_25', 'HKG_DSP_27', 'HKG_DSP_28', 'HKG_DSP_29', 'HKG_DSP_30', 'HKG_DSP_26', 'HKG_DSP_32', 'HKG_DSP_22'].some(selected)) return;
   const p = admin.page; const titles = [];
   for (let i = 0; i < 11; i++) {
-    const title = T('DSP_17', ' ' + String(i).padStart(2, '0'));
+    const title = T(PAGE_KEY, ' ' + String(i).padStart(2, '0'));
     const c = await draft(p, title); titles.push({ title, ok: !c.fail, toast: c.toast });
     if (c.fail) break;
   }
   const ready = titles.filter((t) => t.ok).length === 11;
   const gate = async (id) => { if (ready) return null; const ev = await shot(p, id, 'ket-qua'); return ['BLOCKED', `dựng 11 phiên phân trang được ${titles.filter((t) => t.ok).length}/11 · ${titles.find((t) => !t.ok)?.toast || ''}`, ev, { blockedCause: 'TOOL' }]; };
   const filterPool = async () => {
-  await typeSearch(p, `${TOKEN} DSP_17`);
+  await typeSearch(p, `${TOKEN} ${PAGE_KEY}`);
   const sel = p.locator('.ant-pagination-options .ant-select').first();
   const cur = (await sel.innerText().catch(() => '')).replace(/\s+/g, ' ');
   if (await sel.count() && !/^10\b/.test(cur)) {
@@ -585,11 +621,11 @@ async function phasePages() {
   await runCase('HKG_DSP_28', async () => {
     const g = await gate('HKG_DSP_28'); if (g) return g;
     await filterPool(); await headerCheck(p, false);
-    const before = await countMine(`${TOKEN} DSP_17`);
+    const before = await countMine(`${TOKEN} ${PAGE_KEY}`);
     const del = p.locator('button').filter({ hasText: /^\s*Xóa\s*$/ }).first();
     const vis = await del.isVisible().catch(() => false); const dis = vis ? await del.isDisabled().catch(() => false) : null;
     let toast = ''; if (vis && !dis) { await del.click(); await p.waitForTimeout(800); toast = (await p.locator('.ant-popover:visible, .ant-modal-container:visible, .ant-message-notice').last().innerText().catch(() => '')).replace(/\s+/g, ' '); await p.keyboard.press('Escape').catch(() => null); }
-    const after = await countMine(`${TOKEN} DSP_17`); const ev = await shot(p, 'HKG_DSP_28', 'ket-qua');
+    const after = await countMine(`${TOKEN} ${PAGE_KEY}`); const ev = await shot(p, 'HKG_DSP_28', 'ket-qua');
     return judge(after === before, `nút Xóa hiện=${vis} disabled=${dis} · toast/popup="${toast.slice(0, 120)}" · phiên DSP_17 trước/sau=${before}/${after}`, ev);
   });
   await runCase('HKG_DSP_29', async () => {
@@ -630,13 +666,18 @@ async function phasePages() {
     if (st.n !== 1 || !mineOnly(st, TOKEN)) return ['BLOCKED', `trang 2 có ${st.n} dòng, không xóa khi chưa chắc là dòng của TOKEN`, await shot(p, 'HKG_DSP_22', 'ket-qua'), { blockedCause: 'TOOL' }];
     await p.locator('.ant-table-tbody tr.ant-table-row').first().locator('button[aria-label="Xóa"]').click();
     const toast = (await dialog(p, null)).toast; await p.waitForTimeout(1200);
-    const back = await listState(p); const left = await countMine(`${TOKEN} DSP_17`); const ev = await shot(p, 'HKG_DSP_22', 'ket-qua');
+    const back = await listState(p); const left = await countMine(`${TOKEN} ${PAGE_KEY}`); const ev = await shot(p, 'HKG_DSP_22', 'ket-qua');
     return judge(/1-10 \/ 10/.test(back.pag) && back.n === 10 && left === 10, `toast="${toast}" · sau xóa "${back.pag}" dòng=${back.n} · API còn ${left}`, ev);
   });
 }
 
 async function phaseFilters() {
+  if (!['HKG_DSP_56', 'HKG_DSP_57', 'HKG_DSP_58', 'HKG_DSP_64', 'HKG_DSP_65', 'HKG_DSP_67', 'HKG_DSP_69', 'HKG_DSP_34', 'HKG_DSP_35'].some(selected)) return;
   const p = admin.page;
+  if (['HKG_DSP_56', 'HKG_DSP_57', 'HKG_DSP_69'].some(selected)) {
+    try { await ensureFilterCatalog(p); } catch (e) { console.log('seed fail', e.message); FP.seedFail = String(e.message).slice(0, 200); }
+  }
+  if (!selected('HKG_DSP_56')) { /* bỏ dựng khi không chọn */ } else {
   const a56 = T('DSP_56', ' A'); const b56 = T('DSP_56', ' B');
   const cA = await draft(p, a56, { loai: 'Phiên họp Thường kỳ UBND' });
   const cB = cA.fail ? cA : await draft(p, b56, { loai: 'Phiên họp Chuyên đề' });
@@ -647,16 +688,20 @@ async function phaseFilters() {
     if (!sel.ok) return ['BLOCKED', sel.why, ev, { blockedCause: 'TOOL' }];
     return judge(st.n === 1 && st.rows[0].includes(b56) && /Chuyên đề/.test(st.rows[0]), `còn ${st.n} dòng · "${(st.rows[0] || '').slice(0, 120)}"`, ev);
   });
+  }
+  if (selected('HKG_DSP_57')) {
   const a57 = T('DSP_57', ' A'); const b57 = T('DSP_57', ' B');
   const rA = await draft(p, a57);
-  const rB = rA.fail ? rA : await draft(p, b57, { phong: 'Phòng họp Ban Thường vụ' });
+  const rB = rA.fail ? rA : await draft(p, b57, { phong: SEED_ROOM });
   await runCase('HKG_DSP_57', async () => {
     if (rA.fail || rB.fail || !(rB.got && rB.got.phong2)) return ['BLOCKED', `A="${rA.toast}" · B="${rB.toast}" · chọn được phòng Ban Thường vụ=${!!(rB.got && rB.got.phong2)}`, await shot(p, 'HKG_DSP_57', 'ket-qua'), { blockedCause: 'DATA' }];
-    await typeSearch(p, `${TOKEN} DSP_57`); const sel = await advSelect(p, 'Địa điểm', 'Ban Thường vụ');
+    await typeSearch(p, `${TOKEN} DSP_57`); const sel = await advSelect(p, 'Địa điểm', SEED_ROOM);
     const st = await listState(p); const ev = await shot(p, 'HKG_DSP_57', 'ket-qua');
     if (!sel.ok) return ['BLOCKED', sel.why, ev, { blockedCause: 'TOOL' }];
     return judge(st.n === 1 && st.rows[0].includes(b57), `còn ${st.n} dòng · "${(st.rows[0] || '').slice(0, 140)}"`, ev);
   });
+  }
+  if (selected('HKG_DSP_58')) {
   const n58 = T('DSP_58', ' NHAP'); const c58 = T('DSP_58', ' CD');
   const dN = await draft(p, n58); const dC = dN.fail ? dN : await draft(p, c58);
   let gui58 = '';
@@ -668,6 +713,8 @@ async function phaseFilters() {
     if (!sel.ok) return ['BLOCKED', sel.why, ev, { blockedCause: 'TOOL' }];
     return judge(st.n === 1 && st.rows[0].includes('NHAP') && /Bản nháp/.test(st.rows[0]), `Gửi Duyệt CD="${gui58}" · còn ${st.n} dòng · "${(st.rows[0] || '').slice(0, 120)}"`, ev);
   });
+  }
+  if (selected('HKG_DSP_64')) {
   const a64 = T('DSP_64', ' A'); const b64 = T('DSP_64', ' B');
   const kA = await draft(p, a64, { start: dayOffset(1, 9), end: dayOffset(1, 11) });
   const kB = kA.fail ? kA : await draft(p, b64, { start: dayOffset(2, 9), end: dayOffset(2, 11) });
@@ -676,6 +723,8 @@ async function phaseFilters() {
     await typeSearch(p, `${TOKEN} DSP_64`); const v = await advDate(p, 0, W.fmtD(dayOffset(2, 9))); const st = await listState(p); const ev = await shot(p, 'HKG_DSP_64', 'ket-qua');
     return spec(`ô Thời gian bắt đầu="${v}" · dòng còn=${st.n} · A=${st.rows.some((r) => r.includes(' DSP_64 A') || r.includes('DSP_64 A'))} · B=${st.rows.some((r) => /DSP_64 B/.test(r))} (nghĩa lọc chưa được R-4 chốt — ghi số đo)`, ev);
   });
+  }
+  if (selected('HKG_DSP_65')) {
   const a65 = T('DSP_65', ' A'); const b65 = T('DSP_65', ' B');
   const eA = await draft(p, a65, { start: dayOffset(1, 9), end: dayOffset(1, 11) });
   const eB = eA.fail ? eA : await draft(p, b65, { start: dayOffset(2, 9), end: dayOffset(2, 11) });
@@ -684,6 +733,8 @@ async function phaseFilters() {
     await typeSearch(p, `${TOKEN} DSP_65`); const v = await advDate(p, 1, W.fmtD(dayOffset(1, 9))); const st = await listState(p); const ev = await shot(p, 'HKG_DSP_65', 'ket-qua');
     return spec(`ô Thời gian kết thúc="${v}" · dòng còn=${st.n} · A=${st.rows.some((r) => /DSP_65 A/.test(r))} · B=${st.rows.some((r) => /DSP_65 B/.test(r))}`, ev);
   });
+  }
+  if (selected('HKG_DSP_67')) {
   const t67 = T('DSP_67');
   const d67 = await draft(p, t67, { start: dayOffset(1, 9), end: dayOffset(1, 11) });
   await runCase('HKG_DSP_67', async () => {
@@ -692,6 +743,8 @@ async function phaseFilters() {
     const st = await listState(p); const ev = await shot(p, 'HKG_DSP_67', 'ket-qua');
     return judge(st.rows.some((r) => r.includes(t67)), `lọc đúng ngày mai ${d} → ${st.n} dòng · có phiên=${st.rows.some((r) => r.includes(t67))}`, ev);
   });
+  }
+  if (selected('HKG_DSP_69')) {
   const a69 = T('DSP_69', ' A'); const b69 = T('DSP_69', ' B'); const c69 = T('DSP_69', ' C');
   const xA = await draft(p, a69, { loai: 'Phiên họp Thường kỳ UBND' });
   const xB = xA.fail ? xA : await draft(p, b69, { loai: 'Phiên họp Chuyên đề' });
@@ -706,6 +759,8 @@ async function phaseFilters() {
     if (!s1.ok || !s2.ok) return ['BLOCKED', (s1.why || s2.why || 'không chọn được bộ lọc') + ` · Gửi Duyệt C="${gui69}"`, ev, { blockedCause: 'TOOL' }];
     return judge(st.n === 1 && /DSP_69 A/.test(st.rows[0] || ''), `Gửi Duyệt C="${gui69}" · còn ${st.n} dòng · "${(st.rows[0] || '').slice(0, 120)}"`, ev);
   });
+  }
+  if (selected('HKG_DSP_34')) {
   const t34 = T('DSP_34'); const d34 = await draft(p, t34);
   await runCase('HKG_DSP_34', async () => {
     if (d34.fail) return ['BLOCKED', d34.fail, await shot(p, 'HKG_DSP_34', 'ket-qua'), { blockedCause: 'TOOL' }];
@@ -716,6 +771,8 @@ async function phaseFilters() {
     if (!sel.ok) return ['BLOCKED', sel.why, ev, { blockedCause: 'TOOL' }];
     return judge(kw === t34 && /Bản nháp/.test(lab) && st.n === 1 && st.rows[0].includes(t34), `sau Làm mới từ khóa giữ=${kw === t34} · "${lab}" · dòng=${st.n}`, ev);
   });
+  }
+  if (selected('HKG_DSP_35')) {
   const t35 = T('DSP_35'); const d35 = await draft(p, t35);
   await runCase('HKG_DSP_35', async () => {
     if (d35.fail) return ['BLOCKED', d35.fail, await shot(p, 'HKG_DSP_35', 'ket-qua'), { blockedCause: 'TOOL' }];
@@ -725,52 +782,97 @@ async function phaseFilters() {
     const how = await clickRefresh(p); await p.waitForTimeout(1500); const st = await listState(p); const ev = await shot(p, 'HKG_DSP_35', 'ket-qua');
     return judge(/Chờ duyệt/.test(st.rows.join(' ')), `tab 2 Gửi Duyệt="${gui}" · Làm mới=${how || 'không thấy'} · dòng="${(st.rows[0] || '').slice(0, 140)}"`, ev);
   });
+  }
 }
 
+async function panelAction(title, label) {
+  const p = admin.page;
+  await W.searchTitle(p, title);
+  const row = W.rowOf(p, title).first();
+  if (!(await row.count())) return 'không thấy dòng để bấm ' + label;
+  await row.locator('button[aria-label="Quản trị"]').click();
+  await p.waitForTimeout(2500);
+  const btn = p.locator('button').filter({ hasText: new RegExp('^\\s*' + label + '\\s*$') });
+  if (!(await btn.count())) return 'không thấy «' + label + '»';
+  const w = W.watch(p);
+  await btn.first().click();
+  await p.waitForTimeout(800);
+  const pop = p.locator('.ant-modal-container:visible, .ant-popover:visible');
+  if (await pop.count()) { const d = await dialog(p, null); return d.toast || d.text || ('đã bấm ' + label); }
+  const toast = await w;
+  await p.waitForTimeout(1500);
+  return toast || ('đã bấm ' + label);
+}
 async function phaseLife() {
+  if (!['HKG_DSP_60', 'HKG_DSP_11', 'HKG_DSP_12', 'HKG_DSP_33', 'HKG_DSP_74', 'HKG_DSP_75', 'HKG_DSP_76', 'HKG_DSP_81'].some(selected)) return;
   const p = admin.page; const q = quanly.page;
   const tag = async (code, up) => {
     const title = T('DSP_60', ' ' + code);
-    const c = await draft(p, title, { full: code === 'CB' || code === 'DH' });
-    if (c.fail) return { code, title, fail: c.fail };
-    if (up === 'draft') return { code, title, status: 'Bản nháp' };
-    const g = await W.guiDuyet(p, title); if (up === 'pending') return { code, title, toast: g, status: 'Chờ duyệt' };
-    if (up === 'reject') {
-      await W.openEdit(q, title); await q.locator(W.MODAL + ' button').filter({ hasText: /^\s*Từ chối\s*$/ }).last().click();
-      const d = await dialog(q, 'QA-AUTOTEST từ chối DSP_60'); return { code, title, toast: d.toast, status: 'Từ chối' };
+    try {
+      const timed = up === 'live' || up === 'done';
+      const start = timed ? new Date(Date.now() + 2 * 60000) : null;
+      const c = await draft(p, title, timed ? { full: true, start, end: new Date(start.getTime() + 40 * 60000) } : { full: code === 'CB' || code === 'DH' });
+      if (c.fail) return { code, title, fail: c.fail };
+      if (up === 'draft') return { code, title, status: 'Bản nháp' };
+      const g = await W.guiDuyet(p, title); if (up === 'pending') return { code, title, toast: g, status: 'Chờ duyệt' };
+      if (up === 'reject') {
+        await W.openEdit(q, title); await q.locator('.meeting-config-footer-actions button, ' + W.MODAL + ' button').filter({ hasText: /^\s*Từ chối\s*$/ }).last().click();
+        const d = await dialog(q, 'QA-AUTOTEST từ chối DSP_60'); return { code, title, toast: d.toast, status: 'Từ chối' };
+      }
+      const cb = await W.congBo(quanly, title);
+      if (!/thành công/i.test(cb)) return { code, title, fail: 'công bố: ' + cb };
+      if (up === 'cancel') {
+        await W.openEdit(p, title); await p.locator('.meeting-config-footer-actions button, ' + W.MODAL + ' button').filter({ hasText: 'Hủy phiên họp' }).last().click();
+        const d = await dialog(p, 'QA-AUTOTEST hủy DSP_60'); return { code, title, toast: d.toast, status: 'Đã hủy' };
+      }
+      if (!timed) return { code, title, toast: cb, status: 'Công bố' };
+      const wait = start.getTime() - Date.now() + 20000;
+      if (wait > 0) await p.waitForTimeout(wait);
+      const st = await panelAction(title, 'Bắt đầu phiên họp');
+      const live = (await W.findLike(admin, title)).find((m) => m.title === title);
+      if (!live || Number(live.status) !== 2) return { code, title, fail: 'sau Bắt đầu status=' + (live ? live.status : 'không thấy') + ' · ' + st };
+      if (up === 'live') return { code, title, toast: st, status: 'Đang diễn ra' };
+      const en = await panelAction(title, 'Kết thúc phiên họp');
+      const done = (await W.findLike(admin, title)).find((m) => m.title === title);
+      if (!done || Number(done.status) !== 3) return { code, title, fail: 'sau Kết thúc status=' + (done ? done.status : 'không thấy') + ' · ' + en };
+      return { code, title, toast: en, status: 'Hoàn thành' };
+    } catch (e) {
+      return { code, title, fail: String(e.message).split('\n')[0].slice(0, 180) };
     }
-    const cb = await W.congBo(quanly, title);
-    if (up === 'cancel') {
-      await W.openEdit(p, title); await p.locator(W.MODAL + ' button').filter({ hasText: 'Hủy phiên họp' }).last().click();
-      const d = await dialog(p, 'QA-AUTOTEST hủy DSP_60'); return { code, title, toast: d.toast, status: 'Đã hủy' };
-    }
-    return { code, title, toast: cb, status: 'Công bố' };
   };
   const built = [];
-  for (const [code, up] of [['CD', 'pending'], ['CB', 'published'], ['TC', 'reject'], ['DH', 'cancel']]) built.push(await tag(code, up));
-  const nhap = await draft(p, T('DSP_11'));
+  const lifeOn = ['HKG_DSP_60', 'HKG_DSP_11', 'HKG_DSP_12'].some(selected);
+  if (lifeOn) for (const [code, up] of [['CD', 'pending'], ['CB', 'published'], ['DDR', 'live'], ['HT', 'done'], ['TC', 'reject'], ['DH', 'cancel']]) built.push(await tag(code, up));
+  const nhap = lifeOn && selected('HKG_DSP_11') ? await draft(p, T('DSP_11')) : { fail: 'không dựng', title: T('DSP_11') };
   await runCase('HKG_DSP_60', async () => {
     const lines = [];
     for (const b of built) {
       if (b.fail) { lines.push(b.code + ':KHÔNG DỰNG ' + b.fail); continue; }
-      await typeSearch(p, b.title); const sel = await advSelect(p, 'Trạng thái', b.status === 'Từ chối' ? 'Từ chối' : b.status);
+      const filterName = b.status === 'Từ chối' ? 'Từ chối' : b.status === 'Hoàn thành' ? 'Hoàn thành' : b.status;
+      await typeSearch(p, b.title); const sel = await advSelect(p, 'Trạng thái', filterName);
       const st = await listState(p);
-      const alt = b.status === 'Từ chối' ? /Từ chối|Bị từ chối/ : new RegExp(b.status);
+      const alt = b.status === 'Từ chối' ? /Từ chối|Bị từ chối/ : b.status === 'Hoàn thành' ? /Hoàn thành|Đã diễn ra/ : new RegExp(b.status);
       lines.push(`${b.code}:${sel.ok && st.n === 1 && alt.test(st.rows[0] || '') ? 'đúng' : 'lệch'} dòng=${st.n} "${(st.rows[0] || '').slice(0, 60)}"`);
     }
     const ev = await shot(p, 'HKG_DSP_60', 'ket-qua');
-    return ['BLOCKED', lines.join(' · ') + ' · DDR và HT không dựng: lượt này không bấm «Bắt đầu phiên» / «Kết thúc phiên» nên không Pass toàn case', ev, { blockedCause: 'FEATURE' }];
+    if (built.some((b) => b.fail)) return ['BLOCKED', lines.join(' · '), ev, { blockedCause: 'TOOL' }];
+    return judge(lines.every((l) => /:đúng/.test(l)), lines.join(' · '), ev);
   });
   await runCase('HKG_DSP_11', async () => {
     const labels = [];
     if (!nhap.fail) { await typeSearch(p, nhap.title); const st = await listState(p); labels.push('NHAP:' + ((st.rows[0] || '').match(/Bản nháp|Chờ duyệt|Công bố|Từ chối|Đã hủy|Hoàn thành|Đang diễn ra/) || ['?'])[0]); }
+    else labels.push('NHAP:KHÔNG DỰNG');
     for (const b of built) {
-      if (b.fail) continue; await typeSearch(p, b.title); const st = await listState(p);
+      if (b.fail) { labels.push(b.code + ':KHÔNG DỰNG'); continue; }
+      await typeSearch(p, b.title); const st = await listState(p);
       const m = (st.rows[0] || '').match(/Bản nháp|Chờ duyệt|Đang diễn ra|Hoàn thành|Đã diễn ra|Công bố|Từ chối|Bị từ chối|Đã hủy/);
       labels.push(b.code + ':' + (m ? m[0] : 'không đọc được'));
     }
     const ev = await shot(p, 'HKG_DSP_11', 'ket-qua');
-    return ['BLOCKED', `nhãn lưới=${labels.join(' · ')} · thiếu Đang diễn ra/Hoàn thành vì không bấm Bắt đầu phiên — không Pass toàn bộ 7 nhãn`, ev, { blockedCause: 'FEATURE' }];
+    const text = labels.join(' · ');
+    if (labels.some((l) => /KHÔNG DỰNG|không đọc được/.test(l))) return ['BLOCKED', `nhãn lưới=${text}`, ev, { blockedCause: 'TOOL' }];
+    const ok = /NHAP:Bản nháp/.test(text) && /CD:Chờ duyệt/.test(text) && /CB:Công bố/.test(text) && /DDR:Đang diễn ra/.test(text) && /DH:Đã hủy/.test(text) && /TC:(Từ chối|Bị từ chối)/.test(text) && /HT:(Hoàn thành|Đã diễn ra)/.test(text);
+    return judge(ok, `nhãn lưới=${text} (Q-HKG-98: Từ chối/Bị từ chối và Hoàn thành/Đã diễn ra đều được nhận)`, ev);
   });
   await runCase('HKG_DSP_12', async () => {
     const colors = [];
@@ -781,8 +883,9 @@ async function phaseLife() {
     }
     const ev = await shot(p, 'HKG_DSP_12', 'ket-qua');
     const uniq = new Set(colors.map((x) => x.split(':')[1]));
-    return spec(`màu nhãn đo được=${colors.join(' · ')} · số màu khác nhau=${uniq.size} (thiếu DDR/HT; bảng màu spec không chốt — ghi số đo)`, ev);
+    return spec(`màu nhãn đo được=${colors.join(' · ')} · số màu khác nhau=${uniq.size} (bảng màu spec không chốt — ghi số đo)`, ev);
   });
+  if (selected('HKG_DSP_33')) {
   const nh = T('DSP_33', ' NHAP'); const cb = T('DSP_33', ' CB');
   const dNh = await draft(p, nh); let dCb = dNh.fail ? dNh : await draft(p, cb, { full: true });
   if (!dCb.fail) { const g = await W.guiDuyet(p, cb); const c = await W.congBo(quanly, cb); dCb = { ...dCb, toast: c, gui: g, fail: /thành công/i.test(c) ? '' : ('công bố: ' + c) }; }
@@ -797,7 +900,9 @@ async function phaseLife() {
     const pubKept = apiCb === 1 && !(after.rows.some((r) => r.includes(cb)) && /Bản nháp/.test(after.rows.find((r) => r.includes(cb)) || ''));
     return judge(apiNh === 0 && apiCb === 1, `popup="${pop.slice(0, 140)}" · toast="${d.toast}" · nháp còn API=${apiNh} · công bố còn API=${apiCb} · lưới="${after.rows.map((r) => r.slice(0, 50)).join(' || ')}" (R-7: xóa phần được phép, giữ bản bị chặn)`, ev);
   });
-  const t74 = T('DSP_74'); const d74 = await draft(p, t74);
+  }
+  const need74 = ['HKG_DSP_74', 'HKG_DSP_75'].some(selected);
+  const t74 = T('DSP_74'); const d74 = need74 ? await draft(p, t74) : { fail: '' };
   await runCase('HKG_DSP_74', async () => {
     if (d74.fail) return ['BLOCKED', d74.fail, await shot(p, 'HKG_DSP_74', 'ket-qua'), { blockedCause: 'TOOL' }];
     await typeSearch(p, t74); await W.rowOf(p, t74).first().locator('button[aria-label="Quản trị"]').click(); await p.waitForTimeout(2500);
@@ -824,8 +929,8 @@ async function phaseLife() {
     const ev = await shot(p, 'HKG_DSP_76', 'ket-qua');
     return judge(notes.every((n) => /lộ TOKEN=false/.test(n) && /5xx=false/.test(n)), notes.join(' · '), ev);
   });
-  const t81 = T('DSP_81'); const d81 = await draft(p, t81, { full: true });
-  let cb81 = ''; if (!d81.fail) { await W.guiDuyet(p, t81); cb81 = await W.congBo(quanly, t81); }
+  const t81 = T('DSP_81'); let d81 = { fail: '' }; let cb81 = '';
+  if (selected('HKG_DSP_81')) { d81 = await draft(p, t81, { full: true }); if (!d81.fail) { await W.guiDuyet(p, t81); cb81 = await W.congBo(quanly, t81); } }
   await runCase('HKG_DSP_81', async () => {
     if (d81.fail || !/thành công/i.test(cb81)) return ['BLOCKED', d81.fail || ('công bố: ' + cb81), await shot(p, 'HKG_DSP_81', 'ket-qua'), { blockedCause: 'TOOL' }];
     const u = await W.session(browser, 'ho_tro');
@@ -865,6 +970,7 @@ async function delCatalog(p, route, name) {
 }
 
 async function phaseCatalog() {
+  if (!selected('HKG_DSP_61') && !selected('HKG_DSP_62')) return;
   const p = admin.page;
   const loai = T('DSP_61', ' LOAI');
   const cat = await catalogForm(p, '/admin/meetings/types', loai, true);
@@ -913,7 +1019,7 @@ async function cleanupAll() {
       if (m.status === 4 || m.status === 'ANNOUNCED') {
         try {
           await W.openEdit(admin.page, m.title);
-          const btn = admin.page.locator(W.MODAL + ' button').filter({ hasText: 'Hủy phiên họp' });
+          const btn = admin.page.locator('.meeting-config-footer-actions button, ' + W.MODAL + ' button').filter({ hasText: 'Hủy phiên họp' });
           if (await btn.count()) { await btn.last().click(); const d = await dialog(admin.page, 'QA-AUTOTEST dọn ' + TOKEN); log.push({ step: 'ui-cancel', title: m.title, toast: d.toast }); }
           else log.push({ step: 'no-cancel-btn', title: m.title });
         } catch (e) { log.push({ step: 'ui-cancel-err', title: m.title, e: String(e.message).slice(0, 100) }); }
@@ -938,6 +1044,7 @@ async function cleanupAll() {
 }
 
 async function phaseLogout() {
+  if (!selected('HKG_DSP_87')) return;
   if (R.some((r) => r.id === 'HKG_DSP_87')) return;
   if (!browser || stopped === 'ENV') { rec('HKG_DSP_87', 'NOT-RUN', 'không chạy đăng xuất vì cổng môi trường chưa đạt', null); return; }
   if (DONE.HKG_DSP_87) { rec('HKG_DSP_87', 'NOT-RUN', `đã có kết quả ${DONE.HKG_DSP_87.status} tại ${DONE.HKG_DSP_87.file}`, null); return; }
@@ -964,7 +1071,7 @@ async function phaseLogout() {
 function fillMissing() {
   for (let i = 2; i <= 90; i++) {
     const id = 'HKG_DSP_' + String(i).padStart(2, '0');
-    if (SKIP_SEC.has(id) || R.some((r) => r.id === id)) continue;
+    if (!selected(id) || SKIP_SEC.has(id) || R.some((r) => r.id === id)) continue;
     if (DONE[id]) rec(id, 'NOT-RUN', `đã có kết quả ${DONE[id].status} tại ${DONE[id].file}`, null);
     else rec(id, 'NOT-RUN', stopped ? ('ngắt mạch ' + stopped) : 'không chạy tới case này', null, stopped ? { blockedCause: stopped } : {});
   }
@@ -985,7 +1092,7 @@ function writeReport() {
   lines.push('- Phân tầng: T2 (Playwright) · Lane: ui · Không chạy security/XSS/SQLi/phát lại API');
   lines.push('');
   lines.push('## Giới hạn của phép đo này');
-  lines.push('- Không bấm «Bắt đầu phiên» / «Kết thúc phiên». DSP_60/11 không dựng Đang diễn ra và Hoàn thành.');
+  lines.push('- DSP_60 dựng Đang diễn ra và Hoàn thành bằng «Bắt đầu phiên họp» / «Kết thúc phiên họp» trên panel Quản trị.');
   lines.push('- Không đổi vai trò tài khoản. DSP_81 đăng nhập riêng alias ho_tro.');
   lines.push('- Bỏ HKG_DSP_85, HKG_DSP_86, HKG_DSP_51. Case đã có kết quả trong results/ ghi NOT-RUN.');
   lines.push('- Lưới chỉ nhận dòng có TOKEN của lượt này khi xóa/check hàng loạt.');
@@ -1004,7 +1111,7 @@ function writeReport() {
   for (const r of R.filter((x) => x.status === 'NOT-RUN')) lines.push(`- ${r.id}: ${r.actual}`);
   lines.push(`- HKG_DSP_85: lane security / phát lại API — không chạy`);
   lines.push(`- HKG_DSP_86: SQLi — không chạy`);
-  lines.push(`- HKG_DSP_51: XSS (thẻ HTML) — không chạy`);
+  lines.push(`- HKG_DSP_51: NOT-RUN — XSS (thẻ HTML), không chạy`);
   lines.push('');
   lines.push('## Dọn dẹp');
   lines.push(`- Đã dọn tiền tố \`${PRE}\` (đúng TOKEN, có RUN_ID).`);
@@ -1025,7 +1132,8 @@ function writeReport() {
   let httpStatus = 0;
   try { const r = await fetch(W.BASE, { redirect: 'manual' }); httpStatus = r.status; } catch (e) { FP.envGate = 'KHÔNG ĐẠT — ' + e.message; writeReport(); process.exit(2); }
   if (httpStatus && (httpStatus < 200 || httpStatus >= 400)) { FP.envGate = 'KHÔNG ĐẠT — HTTP ' + httpStatus; writeReport(); process.exit(2); }
-  browser = await W.chromium.launch({ headless: true, args: ['--disable-gpu', '--disable-dev-shm-usage'] });
+  const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+  browser = await W.chromium.launch({ headless: true, executablePath: fs.existsSync(edge) ? edge : undefined, args: ['--disable-gpu', '--disable-dev-shm-usage'] });
   try {
     admin = await W.session(browser, 'admin_A'); quanly = await W.session(browser, 'quan_ly');
     FP.urlHit = admin.page.url();
@@ -1034,7 +1142,7 @@ function writeReport() {
     else FP.envGate = 'ĐẠT — mở /admin/meetings, có bearer';
     console.log('env', FP.envGate, FP.urlHit);
     if (stopped) {
-      for (let i = 2; i <= 90; i++) { const id = 'HKG_DSP_' + String(i).padStart(2, '0'); if (!SKIP_SEC.has(id) && !DONE[id]) rec(id, 'BLOCKED', FP.envGate, null, { blockedCause: 'ENV' }); }
+      for (let i = 2; i <= 90; i++) { const id = 'HKG_DSP_' + String(i).padStart(2, '0'); if (selected(id) && !SKIP_SEC.has(id) && !DONE[id]) rec(id, 'BLOCKED', FP.envGate, null, { blockedCause: 'ENV' }); }
     } else {
       await phaseStatic(); if (!stopped) await phaseSearch(); if (!stopped) await phasePages(); if (!stopped) await phaseFilters(); if (!stopped) await phaseLife(); if (!stopped) await phaseCatalog();
     }
@@ -1044,6 +1152,7 @@ function writeReport() {
   } finally {
     await cleanupAll();
     try { await phaseLogout(); } catch (e) { if (!R.some((r) => r.id === 'HKG_DSP_87')) rec('HKG_DSP_87', 'BLOCKED', String(e.message).slice(0, 160), null, { blockedCause: 'TOOL' }); }
+    if (!R.some((r) => r.id === 'HKG_DSP_51')) rec('HKG_DSP_51', 'NOT-RUN', 'XSS (thẻ HTML) — NOT-RUN, không chạy', null);
     fillMissing();
     FP.end = new Date().toISOString();
     writeReport();

@@ -13,8 +13,8 @@ const DUNG_CB_NOW = (id, hau = '', extra = '') => [PHONG_TRONG].concat(DUNG_CB(i
 const BATDAU_SOM = (id, hau = '') => QT(id, hau) + ' → «Bắt đầu phiên họp» (phiên sang Đang diễn ra)';
 const BATDAU = (id, hau = '') => 'Chờ tới khi đồng hồ qua Giờ bắt đầu đã đặt; ' + BATDAU_SOM(id, hau);
 const KETTHUC = (id, hau = '') => QT(id, hau) + ' → «Kết thúc phiên họp»';
-const HUY = (id, hau = '') => SUA(id, hau) + ' → «Hủy phiên họp» → nhập lý do `QA-AUTOTEST hủy ' + id + '` → xác nhận';
-const TUCHOI = (id, hau = '') => 'Đăng nhập `quan_ly` → ' + SUA(id, hau) + ' → «Từ chối» → lý do `QA-AUTOTEST từ chối ' + id + '` → xác nhận → đăng nhập lại `admin_A`';
+const HUY = (id, hau = '') => SUA(id, hau) + ' → bấm «Hủy phiên họp» ở chân trang → nhập lý do `QA-AUTOTEST hủy ' + id + '` → xác nhận';
+const TUCHOI = (id, hau = '') => 'Đăng nhập `quan_ly` → ' + SUA(id, hau) + ' → bấm «Từ chối» ở chân trang → lý do `QA-AUTOTEST từ chối ' + id + '` → xác nhận → đăng nhập lại `admin_A`';
 const TT = (id, hau = '') => TIMR(id, hau) + ', đọc cột Trạng thái';
 const XOA = (id, hau = '') => TIMR(id, hau) + ' → bấm Xóa → đọc popup → xác nhận';
 const FOOT = 'Đọc các nút cuối form, bấm «Đóng»';

@@ -46,7 +46,7 @@ const CB = (id, extra = '', hau = '') => [W2.TAOP(id, TP + extra, hau), GUIDUYET
 const BB_NAY = BB
   .replace('Địa điểm = «Phòng họp Hội đồng Nhân dân (Phòng 202)»', 'Địa điểm = phòng đã chọn ở bước 1 (Phòng 202 hoặc Phòng 204)')
   .replace('Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00', NGAY_NAY.slice(2));
-const TAOP_NAY = (id, extra = '', hau = '') => 'Bấm «Thêm mới» → Tiêu đề = ' + TIEU(id, hau) + ', ' + BB_NAY + extra + ' → Lưu (phiên ở Bản nháp)';
+const TAOP_NAY = (id, extra = '', hau = '') => 'Bấm «Thêm mới» → Tiêu đề = ' + TIEU(id, hau) + ', ' + BB_NAY + extra + ' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)';
 const CB_NAY = (id, extra = '', hau = '') => [PHONG_TRONG, TAOP_NAY(id, TP + extra, hau), GUIDUYET(id, hau), CONGBO(id, hau)];
 
 const THE = (id, hau = '') => 'bấm thẻ phiên ' + TIEU(id, hau) + ' ở Trang chủ';

@@ -19,11 +19,11 @@ const KO2XX = (ma) => '4xx (kỳ vọng ' + ma + '), ghi mã; KHÔNG 2xx';
 module.exports = [
   // ───────── UC-01 Mặc định & giao diện form ─────────
   k('HKG_TSP_01', 'Mở form Thêm mới — modal «Tạo mới phiên họp», 5 tab, giá trị mặc định từng ô, footer 4 nút', P, TD_HIENCO,
-    [MOFORM, 'Đọc tiêu đề modal và các tab', 'Đọc giá trị/placeholder từng ô ở tab Thông tin phiên họp', 'Đọc vùng Thành phần tham dự và Cấu hình gửi Email', 'Đọc các nút cuối form'],
+    [MOFORM, 'Đọc tiêu đề modal và các tab', 'Đọc giá trị/placeholder từng ô ở tab Thông tin phiên họp', 'Đọc vùng Thành phần tham dự; bấm «Cấu hình nâng cao», đọc vùng giấy mời và Cấu hình gửi Email', 'Đọc các nút ở chân trang'],
     { 2: 'Tiêu đề «Tạo mới phiên họp»; tab Thông tin phiên họp · Nội dung phiên họp · Tài liệu · Phiếu lấy ý kiến · Sơ đồ chỗ ngồi; tab đầu đang chọn',
       3: PENDING('Q-HKG-90', 'Loại/Địa điểm trống (spec: giá trị đầu danh sách) · ngày giờ mặc định') + '; Người tạo = tên tài khoản (mờ) · Trạng thái «Bản nháp» · Tiêu đề trống · công tắc «Chuẩn bị tài liệu sau khi công bố» ghi trạng thái',
-      4: 'Chủ trì · Thư ký · Người tham gia · Khách mời · Người hỗ trợ trống, có placeholder «Chọn …»; ghi trạng thái công tắc «Gửi Email»',
-      5: 'Có «Lưu», «Gửi Duyệt», «Công bố», «Đóng»' },
+      4: 'Chủ trì · Thư ký · Người tham gia · Khách mời · Người hỗ trợ trống, có placeholder «Chọn …»; trong «Cấu hình nâng cao» có vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính»; ghi trạng thái công tắc «Gửi Email»',
+      5: 'Chân trang có «Lưu», «Gửi Duyệt», «Công bố», «Đóng» (không nằm trong hộp thoại)' },
     'Happy path'),
   k('HKG_TSP_02', 'Focus vào ô nhập đầu tiên khi mở form', P, TD_HIENCO, [MOFORM, 'Gõ ngay `abc` không bấm chuột'],
     { 2: 'Chữ vào ô nhập đầu tiên (ghi tên ô); không mất ký tự' }, 'Positive'),
@@ -31,7 +31,7 @@ module.exports = [
     { 2: 'Nhãn, ô thẳng hàng, cùng font; tiếng Việt đủ dấu', 3: 'Có * ở Loại phiên họp, Tiêu đề, Địa điểm, Ngày bắt đầu, Giờ bắt đầu, Ngày kết thúc, Giờ kết thúc, Chủ trì (Thư ký: xem HKG_TSP_87)' }, 'Positive'),
   k('HKG_TSP_04', 'Tab / Shift+Tab trong form theo thứ tự', P, TD_HIENCO, [MOFORM, 'Nhấn Tab liên tục qua tab Thông tin', 'Nhấn Shift+Tab 3 lần'],
     { 2: 'Focus đi trái→phải, trên→dưới qua các ô; viền focus thấy được', 3: 'Đi ngược đúng thứ tự' }, 'Positive'),
-  k('HKG_TSP_05', 'Gập / mở các vùng Thông tin · Thành phần tham dự · Cấu hình gửi Email', P, TD_HIENCO, [MOFORM, 'Bấm tiêu đề từng vùng để gập', 'Bấm lại để mở'],
+  k('HKG_TSP_05', 'Gập / mở các vùng Thông tin · Thành phần tham dự · Cấu hình nâng cao · Cấu hình gửi Email', P, TD_HIENCO, [MOFORM, 'Bấm tiêu đề từng vùng để gập, gồm «Cấu hình nâng cao»', 'Bấm lại để mở'],
     { 2: 'Vùng gập lại, các vùng khác giữ nguyên', 3: 'Mở lại, dữ liệu đã nhập (nếu có) còn nguyên' }, 'Positive'),
   k('HKG_TSP_06', 'Chuyển qua lại 5 tab không mất dữ liệu đã nhập ở tab Thông tin', P, TD_MOI + ' · Tiêu đề ' + TIEU('TSP_06'),
     [MOFORM, 'Nhập Tiêu đề, chọn Loại, Địa điểm, Chủ trì', 'Lần lượt bấm 4 tab còn lại rồi quay về tab Thông tin', KHONG_TAO('TSP_06')],

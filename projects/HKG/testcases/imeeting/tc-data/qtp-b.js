@@ -369,7 +369,7 @@ module.exports = [
   q('HKG_QTP_96', 'chu_tri phiên A gọi API Duyệt tài liệu của phiên B (không là thành phần) → 4xx',
     PR.concat([LANE_SEC, PRE_API, PRE_CHO, PRE_L01_DUNG]), TDq('QTP_96', ' · phiên A: chu_tri chủ trì, TL1, TL2 thanh_vien tải · phiên B ' + TIEU('QTP_96', ' B') + ': Chủ trì thu_ky, Người tham gia thanh_vien (không có chu_tri), tài liệu ' + FTEN('QTP_96', 'B-TL1.pdf') + ' thanh_vien tải'),
     CB('QTP_96').concat([CFG('QTP_96'), CHO('QTP_96', 1), CHO('QTP_96', 2),
-      'Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → bấm «Thêm mới» → Tiêu đề = ' + TIEU('QTP_96', ' B') + ', ' + BB_TK + ', Người tham gia = «' + TV + '» → Lưu (phiên ở Bản nháp)',
+      'Đăng xuất, đăng nhập `admin_A` → mở «Phiên họp» → bấm «Thêm mới» → Tiêu đề = ' + TIEU('QTP_96', ' B') + ', ' + BB_TK + ', Người tham gia = «' + TV + '» → bấm «Lưu» ở chân trang (phiên ở Bản nháp)',
       GUIDUYET('QTP_96', ' B'), CONGBO('QTP_96', ' B'), CFG('QTP_96', { hau: ' B' }), CHO('QTP_96', 1, { hau: ' B', ten: 'B-TL1.pdf' })]),
     [QTA('QTP_96', 'Tài liệu', ' B') + ' → ' + NET + ' → tải lại, từ phản hồi danh sách tài liệu ghi id của ' + FTEN('QTP_96', 'B-TL1.pdf'),
       QT('QTP_96') + ' (phiên A) → ' + NET + ' → ' + BO_PANEL(DUYET('QTP_96', 2)) + ' → Copy as cURL request duyệt',

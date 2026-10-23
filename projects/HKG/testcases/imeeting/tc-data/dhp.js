@@ -39,7 +39,7 @@ const ND_TP = ND2_NAY + '; ở từng nội dung chọn thành phần: ND1 = «'
 // Phiên Công bố với phần ngày / địa điểm thay hẳn trong BB (một ô một giá trị — DHP-#16) — 3 bước
 const PHONG_B1 = 'phòng đã chọn ở bước 1 (Phòng 202 hoặc Phòng 204)';
 const CB_NGAY = (id, ngay, extra = '', hau = '', diaDiem = PHONG_B1) => [
-  'Bấm «Thêm mới» → Tiêu đề = ' + TIEU(id, hau) + ', ' + BB.replace('«Phòng họp Hội đồng Nhân dân (Phòng 202)»', diaDiem).replace('Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00', ngay) + TP + extra + ' → Lưu (phiên ở Bản nháp)',
+  'Bấm «Thêm mới» → Tiêu đề = ' + TIEU(id, hau) + ', ' + BB.replace('«Phòng họp Hội đồng Nhân dân (Phòng 202)»', diaDiem).replace('Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00', ngay) + TP + extra + ' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)',
   GUIDUYET(id, hau), CONGBO(id, hau)];
 const NGAN = 'Ngày bắt đầu = Ngày kết thúc = hôm nay, Giờ bắt đầu = giờ hiện tại + 10 phút, Giờ kết thúc = giờ hiện tại + 25 phút';
 const NAY30 = 'Ngày bắt đầu = Ngày kết thúc = hôm nay, Giờ bắt đầu = giờ hiện tại + 30 phút, Giờ kết thúc = giờ hiện tại + 2 giờ';

@@ -655,3 +655,12 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 
 ### D-77 · Tạm quay về domain cũ, tenant imeeting — 22/10/2026
 - QA chỉ định tiếp tục kiểm thử tại https://hopkhonggiay.ddns.net/, chọn Người thuê → Chuyển đổi → imeeting. Đối chiếu origin và currentTenant.name trước thực thi; D-76 vẫn áp dụng. Không nhập kết quả đã INVALIDATED của lượt trước.
+
+### D-78 · Tài liệu phiên theo nhóm, bỏ case chủ đề — 23/10/2026
+- QA chốt theo `docs/HKG_doc/14. Họp không giấy/nghiep-vu-tai-lieu-phien-hop-update22_10_26.md`: cây tài liệu là Phiên hoặc Nội dung → Nhóm → File. Case đang viết theo chủ đề, hạn truy cập, công khai, chuẩn bị sau công bố hoặc đồng bộ chủ đề thì xóa khỏi catalog, kể cả case đã có kết quả. Case không dính các mục đó giữ nguyên chữ và kết quả.
+- ID đã xóa không dùng lại. Case thay thế đánh số mới.
+- Tên nhóm lấy mốc 256 của tên chủ đề (D-52): toàn khoảng trắng bị chặn, cắt khoảng trắng đầu cuối, đúng 256 thì lưu, 257 thì không lưu. Không đặt mốc khác.
+- D-68 giữ: tắt «Tự động duyệt» thì ô người duyệt sửa được; bật thì ô khóa. Áp trên «Người duyệt tài liệu chung» của phiên, không còn ô người duyệt của chủ đề.
+- D-61 (không có tên chủ đề mặc định) không còn đối tượng. Nhóm gốc mặc định tên «Tài liệu chung», đổi tên được, không xóa được. D-74 là xóa chủ đề có tài liệu; nhóm người tạo thì xóa kèm file sau xác nhận, file không về nhóm gốc.
+- Cùng ngày, QA yêu cầu bổ sung nốt rule của bản 22/10 vào case mới: tự động duyệt theo nội dung, thư ký tải lên, người duyệt và người chuẩn bị của nội dung, người duyệt chung, đồng bộ thành phần nội dung, Từ chối, Hủy gửi, tải khi Chờ duyệt và Đang họp, thông báo sau công bố, tìm nhóm, tải zip, xóa nhóm thì file gốc kho cá nhân về chưa gửi. Không thấy công tắc đồng bộ thành phần thì Blocked theo Q-HKG-154. Không có bản mobile thì case mobile Blocked.
+- Cùng ngày, QA yêu cầu bổ sung tiếp 19 chỗ còn thiếu của ma trận và màn hình: đồng bộ mặc định của nhóm mới, nhóm ở cấp nội dung, trùng tên khác phạm vi, ban điều hành khi tắt đồng bộ, người truy cập, người chuẩn bị không duyệt, đơn vị chuẩn bị, người ngoài phiên, xem trên thông tin và tham dự, cây Quản trị, thư viện cá nhân, đổi tên file, gửi duyệt lúc nháp và đang họp. Người ngoài phiên dùng `nguoi_uy_quyen`, không gán vào phiên. Đơn vị chuẩn bị Blocked khi chưa có gán D-26.

@@ -1,3 +1,4 @@
-// Sheet «Tài liệu phiên - Chủ đề, duyệt» — HKG_TLC_01…102 · blueprint wave 4 §2 (QA duyệt sinh 2026-10-08; 98–102 nối cuối sau Jordan W4)
-// Tách hai phần vì dung lượng: tlc-a (UC-01…03, helper) · tlc-b (UC-04…05)
-module.exports = [...require('./tlc-a'), ...require('./tlc-b')];
+// Sheet «Tài liệu phiên - Chủ đề, duyệt» — D-78 (23/10/2026): bỏ case dính chủ đề / hạn / công khai, nối case nhóm.
+const U = require('./tl-update-221026');
+const cu = [...require('./tlc-a'), ...require('./tlc-b')].filter((tc) => !U.lienQuan(tc));
+module.exports = cu.concat(U.tlc);

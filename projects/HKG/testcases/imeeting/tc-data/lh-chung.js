@@ -35,7 +35,7 @@ function BBX(o = {}) {
   return b;
 }
 const P204 = '«Phòng họp Chuyển đổi số và CCHC (Phòng 204)»';
-const TAO = (m, k = '', o = {}) => 'Bấm «Thêm mới» → Tiêu đề = ' + PH(m, k) + ', ' + BBX(o) + (o.tp === undefined ? TP : o.tp) + (o.them || '') + ' → Lưu (phiên ở Bản nháp)';
+const TAO = (m, k = '', o = {}) => 'Bấm «Thêm mới» → Tiêu đề = ' + PH(m, k) + ', ' + BBX(o) + (o.tp === undefined ? TP : o.tp) + (o.them || '') + ' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)';
 const HAU = (k) => ' Phiên' + (k ? ' ' + k : '');
 // Dựng phiên Công bố (admin tạo → Gửi Duyệt → quan_ly Công bố), tiên quyết PRE_CB (R-55)
 const DUNG = (m, k = '', o = {}) => 'Dựng phiên Công bố: ' + [TAO(m, k, o), GUIDUYET(m, HAU(k)), CONGBO(m, HAU(k))].join(' → ');

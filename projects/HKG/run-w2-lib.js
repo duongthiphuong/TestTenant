@@ -51,11 +51,29 @@ async function ensureDocx() {
   fs.writeFileSync(f, await z.generateAsync({ type: 'nodebuffer' })); return f;
 }
 async function addGiayMoi(p) {
-  await p.locator(MODAL + ' button').filter({ hasText: /^s*Tải lên giấy mờis*$/ }).click(); await p.waitForTimeout(1200);
-  const up = p.locator('.ant-modal-container', { hasText: 'Thêm giấy mời' });
-  await up.locator('input[type=file]').first().setInputFiles(await ensureDocx()); await p.waitForTimeout(1500);
-  await up.locator('button').filter({ hasText: /^s*Xác nhậns*$/ }).click(); await p.waitForTimeout(2500);
-  return (await p.locator(MODAL).first().innerText()).includes('QA-AUTOTEST-giay-moi');
+  const zone = p.locator(MODAL).getByText(/nhấn để chọn tệp|Tải lên giấy mời/);
+  if (!(await zone.count())) {
+    const adv = p.locator(MODAL).getByText(/Cấu hình nâng cao/).first();
+    if (!(await adv.count())) return false;
+    await adv.click();
+    await p.waitForTimeout(800);
+  }
+  const named = p.locator(MODAL + ' button').filter({ hasText: /^\s*Tải lên giấy mời\s*$/ });
+  if (await named.count()) {
+    await named.first().click();
+    await p.waitForTimeout(1200);
+    const up = p.locator('.ant-modal-container', { hasText: 'Thêm giấy mời' });
+    await up.locator('input[type=file]').first().setInputFiles(await ensureDocx());
+    await p.waitForTimeout(1500);
+    await up.locator('button').filter({ hasText: /^\s*Xác nhận\s*$/ }).click();
+    await p.waitForTimeout(2500);
+    return (await p.locator(MODAL).first().innerText()).includes('QA-AUTOTEST-giay-moi');
+  }
+  const file = p.locator(MODAL + ' input[type=file]').first();
+  if (!(await file.count())) return false;
+  await file.setInputFiles(await ensureDocx());
+  await p.waitForTimeout(2000);
+  return /Đã thêm 1 giấy mời|QA-AUTOTEST-giay-moi/.test(await p.locator(MODAL).first().innerText());
 }
 /** Mở form Thêm mới → điền → (chưa bấm nút cuối). Trả về giá trị đọc lại từng ô. */
 async function openAndFill(p, o) {
@@ -82,7 +100,12 @@ async function openAndFill(p, o) {
   got.emailSwitchOn = (await sw.getAttribute('aria-checked')) === 'true';
   return got;
 }
-const footerBtn = (p, name) => p.locator(`${MODAL} button`).filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).last();
+const footerBtn = (p, name) => {
+  const re = new RegExp(`^\\s*${name}\\s*$`);
+  const onPage = p.locator('.meeting-config-footer-actions button').filter({ hasText: re });
+  const inModal = p.locator(`${MODAL} button`).filter({ hasText: re });
+  return onPage.or(inModal).last();
+};
 async function clickSave(p, name = 'Lưu') { const w = watch(p); await footerBtn(p, name).click(); const t = await w; await p.waitForTimeout(2000); return t; }
 async function searchTitle(p, t) {
   for (let k = 0; k < 3; k++) {

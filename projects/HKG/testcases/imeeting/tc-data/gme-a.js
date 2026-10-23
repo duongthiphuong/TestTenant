@@ -9,7 +9,7 @@ module.exports = [
   // ───── UC-01 Lối vào & quyền ─────
   t(id(1), 'admin_A: form «Cập nhật phiên họp» có khối «Giấy mời» và «Cấu hình gửi Email»', P, TD('HKG_GME_01'), [
     DUNG('HKG_GME_01'),
-    [MO_FORM('HKG_GME_01'), 'Tab «Thông tin phiên họp» có khối «Giấy mời» gồm nút «Tạo mới giấy mời» · «Tải lên giấy mời», ô «Tìm kiếm theo tên giấy mời», bảng cột «Tiêu đề» · «Hành động», bảng rỗng (Observed)'],
+    [MO_FORM('HKG_GME_01'), 'Trong «Cấu hình nâng cao» có «Danh sách giấy mời», «Tạo mới giấy mời từ biểu mẫu», «Chọn từ thư viện tài liệu» và vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» (quan sát 2026-10-22)'],
     ['Cuộn tới khối «Cấu hình gửi Email»', 'Có công tắc «Gửi Email» ở trạng thái Tắt; không thấy «Chọn mẫu email» khi Tắt (Observed); ' + CHINH_TA_E('CHGES_1')],
     DONG_KL,
     DON,
@@ -21,7 +21,7 @@ module.exports = [
     'Ở «Phiên họp»: ' + TAO_NHAP('HKG_GME_02'),
     [MO_FORM('HKG_GME_02'), GN('form Sửa phiên Bản nháp có khối «Giấy mời» / «Cấu hình gửi Email» không') + ' (Observed — khảo sát 2026-10-08 chưa mở form này) — chụp toàn form'],
     DONG_KL,
-    ['Ở «Phiên họp»: ' + TAO_NHAP('HKG_GME_02', '', ' Phiên CB').replace(' → Lưu (phiên ở Bản nháp)', CONG_BO), 'Dòng ' + TIEU('HKG_GME_02', ' Phiên CB') + ' ở trạng thái «Công bố». Trạng thái khác → bước sau Blocked (bước dựng, E-05)'],
+    ['Ở «Phiên họp»: ' + TAO_NHAP('HKG_GME_02', '', ' Phiên CB').replace(' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)', CONG_BO), 'Dòng ' + TIEU('HKG_GME_02', ' Phiên CB') + ' ở trạng thái «Công bố». Trạng thái khác → bước sau Blocked (bước dựng, E-05)'],
     [W.MO_PHIEN + ' → tìm ' + TIEU('HKG_GME_02', ' Phiên CB') + ' → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Thông tin phiên họp»', 'Có khối «Giấy mời» và khối «Cấu hình gửi Email» (Observed KS 2026-10-08). Phiên Công bố không có hai khối → Failed và mọi case khác của sheet Giấy mời & Email Blocked (R-55, R-79)'],
     DONG_KL,
     DON,
@@ -49,7 +49,7 @@ module.exports = [
   t(id(5), 'Tài khoản không có quyền Sửa phiên không thêm / xóa được giấy mời', P.concat([PENDING('Q-HKG-01', 'ma trận quyền chưa có — tài khoản nào «không có quyền Sửa phiên» (Q-HKG-167)')]), TD('HKG_GME_05'), [
     DUNG('HKG_GME_05'),
     'Đăng xuất, ' + DN('thanh_vien').slice(2) + ' → mở Menu trái, ghi các mục thấy được',
-    ['Có «Quản lý phiên họp › Phiên họp» → tìm phiên của case → ghi nhận icon «Sửa»', 'Không có mục menu / không có icon «Sửa» / form mở nhưng không có nút «Tạo mới giấy mời», «Tải lên giấy mời», «Xóa». ' + GHI('Q-HKG-01', 'tài khoản nào thuộc nhóm không quyền')],
+    ['Có «Quản lý phiên họp › Phiên họp» → tìm phiên của case → ghi nhận icon «Sửa»', 'Không có mục menu / không có icon «Sửa» / mở «Cấu hình nâng cao» nhưng không có «Tạo mới giấy mời từ biểu mẫu», vùng thả giấy mời, «Xóa». ' + GHI('Q-HKG-01', 'tài khoản nào thuộc nhóm không quyền')],
     'Thấy được khối Giấy mời → không thêm gì, «Đóng» không Lưu',
     DON,
   ], 'Negative'),
@@ -536,10 +536,10 @@ module.exports = [
   ], 'Exploratory'),
 
   // ───── UC-05 Tải lên giấy mời ─────
-  t(id(50), '«Tải lên giấy mời» → modal «Thêm giấy mời» đủ chữ hướng dẫn, đuôi, «Tối đa 50MB»', P, TD('HKG_GME_50'), [
+  t(id(50), '«Cấu hình nâng cao» → vùng thả giấy mời đủ chữ hướng dẫn', P, TD('HKG_GME_50'), [
     DUNG('HKG_GME_50'),
     MO_FORM('HKG_GME_50'),
-    ['Bấm «Tải lên giấy mời»', 'Modal «Thêm giấy mời»: chữ «Kéo file từ máy vào. Xem giấy mời hoặc Xác nhận sẽ tải lên máy chủ một lần…», đuôi doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg, «Tối đa 50MB», «Chọn từ thư viện tài liệu», nút «Hủy» · «Xác nhận» (Observed); ' + CHINH_TA_E('BMTPH_76')],
+    ['Đọc vùng thả giấy mời', 'Có chữ «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính», «Tạo mới giấy mời từ biểu mẫu», «Chọn từ thư viện tài liệu» (quan sát 2026-10-22). Không còn modal «Thêm giấy mời» với nút «Xác nhận»; ' + CHINH_TA_E('BMTPH_76')],
     ['So với spec BMTPH_78–79', 'Spec liệt kê 9 đuôi không có ppt → khác ở ppt ghi ' + SPEC_MM + ' (chấm ở HKG_GME_54)'],
     'Bấm «Hủy» → ' + DONG_KL,
     DON,
@@ -703,7 +703,7 @@ module.exports = [
     MO_FORM('HKG_GME_68'),
     [CHON_TEP(DOCX('HKG_GME_68')), CHO_OK(1)],
     ['Bấm «Hủy» của modal', 'Modal đóng; bảng không thêm dòng'],
-    ['Mở lại «Tải lên giấy mời»', 'Không còn tệp chờ cũ (ghi nếu còn)'],
+    ['Mở lại «Cấu hình nâng cao»', 'Không còn tệp chờ cũ (ghi nếu còn)'],
     'Bấm «Hủy» → ' + DONG_KL,
     DON,
   ], 'Negative'),
@@ -711,7 +711,7 @@ module.exports = [
   t(id(69), 'Xác nhận khi chưa chọn tệp → ghi nhận', P, TD('HKG_GME_69'), [
     DUNG('HKG_GME_69'),
     MO_FORM('HKG_GME_69'),
-    ['«Tải lên giấy mời» → không chọn tệp → bấm «Xác nhận»', GN('nút mờ / báo lỗi / đóng không làm gì') + '; không thêm dòng rỗng. Thêm dòng rỗng → Failed'],
+    ['Mở «Cấu hình nâng cao», không chọn tệp', GN('vùng thả còn trống') + '; không thêm dòng rỗng. Thêm dòng rỗng → Failed'],
     DONG_KL,
     DON,
   ], 'Exploratory'),
@@ -737,7 +737,7 @@ module.exports = [
   t(id(72), 'Kéo-thả tệp vào modal → nhận như chọn', PF, TD('HKG_GME_72', ' · ' + DOCX_TD('HKG_GME_72')), [
     DUNG('HKG_GME_72'),
     MO_FORM('HKG_GME_72'),
-    '«Tải lên giấy mời» → modal mở',
+    'Mở «Cấu hình nâng cao», vùng thả giấy mời hiện',
     ['Kéo ' + DOCX('HKG_GME_72') + ' từ File Explorer thả vào vùng tải', CHO_OK(1) + ' (BMTPH_110)'],
     ['«Xác nhận»', TAI_OK(DOCX('HKG_GME_72'))],
     DONG_KL,
@@ -750,7 +750,7 @@ module.exports = [
     TAI_LEN(DOCX('HKG_GME_73')),
     [THEM_TV(DOCX('HKG_GME_73')), 'Toast thành công (chép chữ)'],
     [XOA(DOCX('HKG_GME_73')) + ' → xác nhận', 'Bảng rỗng'],
-    ['«Tải lên giấy mời» → «Chọn từ thư viện tài liệu»', 'Popup chọn tài liệu mở «Thư viện cá nhân» (BMTPH_111) — chép nhãn popup. Popup có cả «Thư viện dùng chung» → ghi nhận (Observed)'],
+    ['Trong «Cấu hình nâng cao» bấm «Chọn từ thư viện tài liệu»', 'Popup chọn tài liệu mở «Thư viện cá nhân» (BMTPH_111) — chép nhãn popup. Popup có cả «Thư viện dùng chung» → ghi nhận (Observed)'],
     ['Chọn tệp ' + DOCX('HKG_GME_73') + ' → xác nhận', 'Tệp hiện ở «File chờ xác nhận» (BMTPH_111)'],
     ['Bấm «Xác nhận» của modal', 'Bảng thêm dòng tệp đó (BMTPH_111)'],
     [LUU, LUU_OK],
@@ -763,7 +763,7 @@ module.exports = [
     [TV_CN.replace(' → ô «Tìm kiếm Thư viện văn bản» gõ `<RUN_ID>`', '') + ' → tải lên tệp .zip của test data', 'Tệp có trong Thư viện cá nhân. Không tải lên được (KS §5 chưa quan sát tải lên thành công) → case Blocked, ghi lý do'],
     DUNG('HKG_GME_74'),
     MO_FORM('HKG_GME_74'),
-    ['«Tải lên giấy mời» → «Chọn từ thư viện tài liệu» → chọn tệp .zip → xác nhận', 'Thông báo «Không đúng định dạng cho phép…» (BMTPH_78 — chép chữ) hoặc .zip không hiện trong hộp chọn; không thêm dòng. Thêm được dòng .zip → Failed'],
+    ['Trong «Cấu hình nâng cao» bấm «Chọn từ thư viện tài liệu» → chọn tệp .zip → xác nhận', 'Thông báo «Không đúng định dạng cho phép…» (BMTPH_78 — chép chữ) hoặc .zip không hiện trong hộp chọn; không thêm dòng. Thêm được dòng .zip → Failed'],
     'Bấm «Hủy» → ' + DONG_KL,
     DON_TV,
   ], 'Negative'),
@@ -774,7 +774,7 @@ module.exports = [
     TAI_LEN(DOCX('HKG_GME_75')),
     THEM_TV(DOCX('HKG_GME_75')),
     XOA(DOCX('HKG_GME_75')) + ' → xác nhận',
-    '«Tải lên giấy mời» → «Chọn từ thư viện tài liệu» → chọn tệp đó → «Xác nhận»',
+    'Trong «Cấu hình nâng cao» bấm «Chọn từ thư viện tài liệu» → chọn tệp đó → «Xác nhận»',
     [LUU, LUU_OK],
     'Đóng form → ' + TV_CN + ' → xóa tệp ' + DOCX('HKG_GME_75') + ' → xác nhận',
     [MO_LAI('HKG_GME_75') + ' → «Xem» và «Tải xuống»', GHI('Q-HKG-145', 'giấy mời chọn từ thư viện là bản sao hay liên kết') + '. Xem lỗi 5xx / trắng → Failed phần sàn'],

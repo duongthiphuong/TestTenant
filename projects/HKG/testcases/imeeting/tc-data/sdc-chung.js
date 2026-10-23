@@ -23,7 +23,7 @@ const NGAY_MAI = 'Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngà
 const TAO_PHIEN_P = (m, o = {}) => MO_PHIEN + ' → Bấm «Thêm mới» → Tiêu đề = ' + TIEU(m, ' Phiên') + ', '
   + BB.replace(R202, 'phòng ' + PHG(m, o.hau || 'Phòng'))
     .replace(NGAY_MAI, o.nay ? NGAY_NAY.slice(2) + ' (chọn ngày giờ sau cùng khi điền form, R-78)' : NGAY_MAI)
-  + TP + (o.extra || '') + ' → Lưu (phiên ở Bản nháp)'
+  + TP + (o.extra || '') + ' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)'
   + (o.cb ? ' → ' + GUIDUYET(m, ' Phiên') + ' → ' + CONGBO(m, ' Phiên') : '');
 const KV_PHIEN = (cb) => cb ? 'Phiên ở trạng thái «Công bố» trong lưới Phiên họp' : 'Phiên ở trạng thái «Bản nháp» trong lưới Phiên họp';
 

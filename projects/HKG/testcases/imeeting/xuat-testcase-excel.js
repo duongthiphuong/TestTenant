@@ -13,7 +13,6 @@ const fs = require('fs');
 const ExcelJS = require(path.join(__dirname, '..', '..', '..', '..', 'node_modules', 'exceljs'));
 
 const OUT = path.join(__dirname, '..', 'testcase_HKG.xlsx');
-const MAX_ROW = 2000;
 
 // Dữ liệu gốc + sửa review Jordan vòng 1 (tc-data/index.js)
 const TC = require('./tc-data/index.js');
@@ -140,32 +139,14 @@ function writeFunctionSheet(wb, name, data, results) {
     const lines = Math.max(...[tc.steps, tc.expectedResult, tc.prerequisites, tc.testData].map((t) => String(t || '').split('\n').length));
     row.height = Math.min(409, Math.max(20, lines * 16));
     row.eachCell({ includeEmpty: true }, (cell) => { cell.alignment = WRAP; });
-    row.getCell(11).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Passed,Failed,Blocked,Not test"'] };
+    row.getCell(11).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Passed,Failed,Blocked,Observed,Recorded,Invalidated,Not test,Unconfirmed,Historical,Ngoài catalog"'] };
   }
   return ws;
 }
 
 function writeOverview(wb, names) {
-  const ws = wb.addWorksheet('Tổng quan');
-  ws.addRow(['Tổng quan test — cập nhật từ các sheet chức năng']);
-  ws.addRow([]);
-  ws.addRow(['Chức năng (tên sheet)', 'Số case', 'Passed', 'Failed', 'Blocked', 'Chưa chạy', 'Tỉ lệ Passed']);
-  names.forEach((n) => {
-    const r = ws.rowCount + 1;
-    const q = `'${n}'`;
-    ws.addRow([
-      n,
-      { formula: `COUNTIF(${q}!A2:A${MAX_ROW},"*_*")` },
-      { formula: `COUNTIF(${q}!K2:K${MAX_ROW},"Passed")` },
-      { formula: `COUNTIF(${q}!K2:K${MAX_ROW},"Failed")` },
-      { formula: `COUNTIF(${q}!K2:K${MAX_ROW},"Blocked")` },
-      { formula: `B${r}-C${r}-D${r}-E${r}` },
-      { formula: `IF(B${r}=0,0,C${r}/B${r})` },
-    ]);
-  });
-  ws.addRow([]);
-  ws.addRow(['Case phát sinh khi chạy nằm trên sheet chức năng, cùng 12 cột, và được tính trong Số case.']);
-  [34, 12, 10, 10, 10, 12, 14].forEach((w, i) => (ws.getColumn(i + 1).width = w));
+  require(path.join(__dirname, '..', '..', 'sync-overview')).installSheet(wb, names);
+  const ws = wb.getWorksheet('Tổng quan');
   ws.getRow(1).font = { bold: true, size: 13 };
   ws.getRow(3).eachCell((c) => { c.fill = HEADER_FILL; c.font = WHITE; });
 }

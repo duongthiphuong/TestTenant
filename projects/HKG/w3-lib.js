@@ -115,7 +115,7 @@ async function seedMeeting(adm, ids, tpl, { tag, startInMin = 3, durMin = 90, at
   return { id, title, from: f, to, realStart: tomorrow ? null : new Date(Date.now() + startInMin * 60e3), createStatus: c.status, statusAfter: v.Status ?? v.status };
 }
 
-/** Lấy typeId/locationId từ một phiên có sẵn (mẫu) — không sửa phiên đó. */
+/** Lấy typeId/locationId từ một phiên có sẵn, hoặc từ danh mục loại/phòng khi tenant không còn phiên mẫu. */
 async function findTemplate(adm) {
   const list = await adm.api('GET', `/odata/Meetings?$select=Id&$top=40&$orderby=CreationTime desc`);
   for (const m of (list.json && list.json.value) || []) {
@@ -123,6 +123,12 @@ async function findTemplate(adm) {
     const mi = c && c.meetingInformation;
     if (mi && mi.typeId && mi.locationId) return { typeId: mi.typeId, locationId: mi.locationId, from: m.Id || m.id };
   }
+  const types = (((await adm.api('GET', '/odata/MeetingTypes?$top=50&$orderby=creationTime desc')).json || {}).value) || [];
+  const rooms = (((await adm.api('GET', '/odata/MeetingRooms?$top=50&$orderby=creationTime desc')).json || {}).value) || [];
+  const prefer = (rows, field) => rows.find((x) => /QA-AUTOTEST GATE-TPL/.test(String(x[field] || ''))) || rows.find((x) => /QA-AUTOTEST/.test(String(x[field] || ''))) || rows.find((x) => x.id || x.Id);
+  const type = prefer(types, 'name');
+  const room = prefer(rooms, 'meetingRoomName');
+  if ((type && (type.id || type.Id)) && (room && (room.id || room.Id))) return { typeId: type.id || type.Id, locationId: room.id || room.Id, from: 'catalog' };
   throw new Error('Không tìm được phiên mẫu để lấy typeId/locationId');
 }
 

@@ -8,10 +8,10 @@ const DON_THU_VIEN = W.DON_THU_VIEN.replace(/<MA>/g, '<MÃ>');
 
 // ───── Phiên ─────
 // Công bố thẳng (blueprint §1, D-25), thành phần chuẩn D-22, Gửi Email tắt; title `QA-AUTOTEST <MÃ> <RUN_ID> Phiên` khớp SUA_PHIEN
-const CONG_BO = ' → bấm «Công bố» (admin có quyền Duyệt → phiên sang «Công bố» thẳng, D-25; tương đương `POST /api/meeting-config/create-and-approve-publish` như khảo sát 2026-10-08) → dòng phiên ở danh sách có trạng thái «Công bố»';
+const CONG_BO = ' → bấm «Công bố» ở chân trang (admin có quyền Duyệt → phiên sang «Công bố» thẳng, D-25; tương đương `POST /api/meeting-config/create-and-approve-publish` như khảo sát 2026-10-08) → dòng phiên ở danh sách có trạng thái «Công bố»';
 const TAO_NHAP = (m, extra = '', hau = ' Phiên') => TAOP(m, TP + extra, hau);
-const DUNG = (m, extra = '', hau = ' Phiên') => 'Ở «Phiên họp»: ' + TAO_NHAP(m, extra, hau).replace(' → Lưu (phiên ở Bản nháp)', CONG_BO);
-const MO_FORM = (m) => SUA_PHIEN(m) + ' → tab «Thông tin phiên họp» → cuộn tới khối «Giấy mời»';
+const DUNG = (m, extra = '', hau = ' Phiên') => 'Ở «Phiên họp»: ' + TAO_NHAP(m, extra, hau).replace(' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)', CONG_BO);
+const MO_FORM = (m) => SUA_PHIEN(m) + ' → tab «Thông tin phiên họp» → bấm «Cấu hình nâng cao»';
 const MO_LAI = (m) => MO_FORM(m) + ' (mở lại để đọc giá trị đã lưu)';
 const DONG_KL = 'Bấm «Đóng» form phiên, không Lưu (có hộp hỏi bỏ thay đổi → chọn bỏ, chép chữ hộp hỏi)';
 const LUU = LUU_PHIEN;
@@ -28,9 +28,9 @@ const CHINH_TA_E = (ref) => 'chữ phải đúng chính tả tiếng Việt (' +
 const DOCX = (m, hau = 'GM') => FTEN(m, hau + '.docx');
 const DOCX_TD = (m, hau = 'GM') => 'tệp Word ' + DOCX(m, hau) + ' tạo lúc chạy bằng Word / LibreOffice, nội dung một dòng `Giấy mời QA ' + m + ' <RUN_ID> ' + hau + '`';
 const FXT = (m, rel, ten) => FTEN(m, ten) + ' = bản sao ' + FX(rel) + ' đổi tên';
-const CHON_TEP = (file) => 'Ở khối «Giấy mời» bấm «Tải lên giấy mời» → modal «Thêm giấy mời» → bấm vùng chọn tệp → chọn ' + file;
-const CHO_OK = (n = 1) => 'Khối «File chờ xác nhận (' + n + ')» hiện tên tệp, mỗi tệp có «Xem · Tải xuống · Xóa» (Observed)';
-const TAI_LEN = (file) => CHON_TEP(file) + ' → «Xác nhận»';
+const CHON_TEP = (file) => 'Bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn ' + file;
+const CHO_OK = (n = 1) => 'Thấy «Đã thêm ' + n + ' giấy mời» và tên tệp (quan sát 2026-10-22)';
+const TAI_LEN = (file) => CHON_TEP(file) + ' (thấy «Đã thêm 1 giấy mời»)';
 const TAI_OK = (ten) => 'Modal đóng; bảng Giấy mời thêm dòng có Tiêu đề chứa ' + ten + ' (ghi lại có kèm đuôi tệp không); dòng có «Sửa tên giấy mời · Sửa · Thêm vào thư viện cá nhân · Xem · Tải xuống · Xóa» (Observed)';
 const DONG = (ten) => 'dòng ' + ten + ' ở bảng Giấy mời';
 const NGOAI = '`Không đúng định dạng cho phép: doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg`';
@@ -38,7 +38,7 @@ const CHAN = (ten, moc = false) => 'Toast ' + NGOAI + ' (Observed với .exe; ' 
 
 // ───── Trình soạn giấy mời (Syncfusion DocumentEditor — Observed) ─────
 const PRE_EN = '- Nhãn công cụ trình soạn là tiếng Anh (Observed: Open · Mở biểu mẫu · Cập nhật thông tin · Undo · Redo · Image · Table · Link · Bookmark · Table of Contents · Find · Xuất · Xuất PDF). Case gọi theo nhãn thật; lệch nhãn spec chấm ở HKG_GME_15, không chấm lại';
-const MO_TS = 'Ở khối «Giấy mời» bấm «Tạo mới giấy mời» → trình soạn «Tạo mới giấy mời họp»';
+const MO_TS = 'Bấm «Cấu hình nâng cao» → «Tạo mới giấy mời từ biểu mẫu» → trình soạn «Tạo mới giấy mời họp»';
 const GO_TS = (m, hau = 'GM') => 'Bấm vào vùng soạn, gõ `Giấy mời QA ' + m + ' <RUN_ID> ' + hau + '`';
 const LUU_TS = (ten) => '«Lưu» ở chân trình soạn → popup «Thông tin giấy mời» → ô «Tên giấy mời *» = ' + ten + ' → bấm nút lưu của popup (chép nhãn thật)';
 const TAO_GM = (m, hau = 'GM') => MO_TS + ' → ' + GO_TS(m, hau).replace('Bấm', 'bấm') + ' → ' + LUU_TS(TEN(m, hau));

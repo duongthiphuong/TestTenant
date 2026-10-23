@@ -21759,6 +21759,1059 @@
         "source": "results/readiness-20261015/investigation.json"
       },
       "importedAt": "2026-10-22T08:35:48.751Z"
+    },
+    {
+      "id": "HKG_GME_79",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_79/HKG_GME_79__xem-docx.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Ngoại lệ khi chạy: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_GME_80",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_80/HKG_GME_80__buoc4-1-giay-moi.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Ngoại lệ khi chạy: Cannot read properties of null (reading 'locator')",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_GME_81",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_81/HKG_GME_81__buoc3-xem-anh.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Không dò được đủ nút xoay/zoom theo aria-label (thấy: home, calendar, appstore, user, clock-circle, check-square, folder-open, apartment, safety-certificate, form, mobile, Tài khoản, Đóng menu, menu-fold, Thông báo, bell, Quay lại, arrow-left, info-circle, unordered-list, folder, inbox, ellipsis, down, Clear, close-circle, Xóa, search, Tạo mới giấy mời, plus, Tải lên giấy mời, file-add, caret-up, caret-down, Sửa tên giấy mời, edit, Thêm vào thư viện cá nhân, Xem, eye, Tải xuống, download, delete, question-circle, right, Chuyển sang sửa, Đóng, Thu nhỏ, Về 100%, Phóng to). Chưa kết luận sản phẩm — cần khảo sát selector.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_GME_84",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_84/HKG_GME_84__buoc4-tai-lan-1.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Tải lần 1: «QA-AUTOTEST GME_84 202610221815 GM.docx» (kỳ vọng «QA-AUTOTEST GME_84 202610221815 GM.docx»), nội dung đúng = true. Ghi nhận (không chấm): đổi tên xong → tải lần 2 tên «không tải được».",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_GME_87",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_87/HKG_GME_87__buoc3-popup.png",
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_87/HKG_GME_87__buoc5-sau-ngoai.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Popup: «Xác nhận xóa giấy mời Bạn có chắc chắn muốn xóa giấy mời QA-AUTOTEST GME_87 202610221815 GM.docx khô»; Hủy → popup đóng, 1 dòng. Ghi nhận (không chấm — Q-HKG-68): Esc → popup đóng; bấm ra ngoài → popup còn mở. Dòng còn sau mỗi lần = 1/1.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_GME_88",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_88/HKG_GME_88__buoc4-toast.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Ngoại lệ khi chạy: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_GME_95",
+      "status": "FAIL",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_95/HKG_GME_95__buoc5-co-A.png",
+        "results/w6-gme-p2-2026-10-22T11-15-47/evidence/HKG_GME_95/HKG_GME_95__buoc8-chi-B.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-22T11-15-47/results.json",
+      "measuredAt": "2026-10-22T11:25:03.036Z",
+      "actual": "Lưu 1 «Cập nhật phiên họp thành công»; màn chờ có A = false (số «Xem giấy mời» 0); sau xóa A + thêm B + Lưu «Cập nhật phiên họp thành công»: có B = false, còn A = false (số «Xem giấy mời» 0).",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610221815",
+        "commit": "f5b803b",
+        "started": "2026-10-22T11:15:47.211Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-BSwNv51O.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-22T11:25:03.036Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T11:29:10.312Z"
+    },
+    {
+      "id": "HKG_DSP_22",
+      "status": "FAIL",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_22/HKG_DSP_22__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "toast=\"Xóa thành công!\" · sau xóa \"1-10 / 10 1 10 / trang\" dòng=0 · API còn 10",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_56",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_56/HKG_DSP_56__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "A=\"Thêm mới phiên họp thành công\" · B=\"Thêm mới phiên họp thành công\" · chọn được Chuyên đề=false",
+      "blockedCause": "DATA",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_57",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_57/HKG_DSP_57__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "A=\"Thêm mới phiên họp thành công\" · B=\"Thêm mới phiên họp thành công\" · chọn được phòng Ban Thường vụ=false",
+      "blockedCause": "DATA",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_58",
+      "status": "PASS",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_58/HKG_DSP_58__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "Gửi Duyệt CD=\"Gửi duyệt phiên họp thành công\" · còn 1 dòng · \" QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP QA-AUTOTEST U247_KEEP Loại 19:08 22/10/2026 23:08 22/10/2026 QA-AUTOTEST U2\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_64",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_64/HKG_DSP_64__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "ô Thời gian bắt đầu=\"\" · dòng còn=2 · A=true · B=true (nghĩa lọc chưa được R-4 chốt — ghi số đo) · [ghi số đo — quy chuẩn D-31/D-32 không chấm đúng/sai phần này]",
+      "blockedCause": "SPEC",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_65",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_65/HKG_DSP_65__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "ô Thời gian kết thúc=\"\" · dòng còn=2 · A=true · B=true · [ghi số đo — quy chuẩn D-31/D-32 không chấm đúng/sai phần này]",
+      "blockedCause": "SPEC",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_67",
+      "status": "PASS",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_67/HKG_DSP_67__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "lọc đúng ngày mai 23-10-2026 → 1 dòng · có phiên=true",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_69",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_69/HKG_DSP_69__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "không có lựa chọn «Phiên họp Thường kỳ UBND» · Gửi Duyệt C=\"Gửi duyệt phiên họp thành công\"",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_34",
+      "status": "PASS",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_34/HKG_DSP_34__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "sau Làm mới từ khóa giữ=true · \"Trạng thái Bản nháp + 0 ...\" · dòng=1",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_35",
+      "status": "FAIL",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_35/HKG_DSP_35__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json",
+      "measuredAt": "2026-10-22T15:17:12.906Z",
+      "actual": "tab 2 Gửi Duyệt=\"Gửi duyệt phiên họp thành công\" · Làm mới=aria · dòng=\"\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610221907",
+        "token": "202610221907-P20712",
+        "start": "2026-10-22T12:07:56.793Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-modal-container:visible button').filter({ hasText: /^\\s*Từ chối\\s*$/ }).last()\n",
+        "sotSauDon": 31,
+        "sotTieuDe": [
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 05",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 06",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 07",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 01",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 08",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 02",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 03",
+          "QA-AUTOTEST 202610221907-P20712 DSP_26 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 04",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 09",
+          "QA-AUTOTEST 202610221907-P20712 DSP_17 10",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_57 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_56 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_58 NHAP",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_64 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_65 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_67",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 A",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 B",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 TC",
+          "QA-AUTOTEST 202610221907-P20712 DSP_69 C",
+          "QA-AUTOTEST 202610221907-P20712 DSP_34",
+          "QA-AUTOTEST 202610221907-P20712 DSP_35",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CD",
+          "QA-AUTOTEST 202610221907-P20712 DSP_60 CB"
+        ],
+        "end": "2026-10-22T15:17:12.906Z"
+      },
+      "previous": {
+        "execution": "UNCONFIRMED",
+        "status": "",
+        "source": "results/readiness-20261015/investigation.json"
+      },
+      "importedAt": "2026-10-22T15:19:22.698Z"
+    },
+    {
+      "id": "HKG_DSP_22",
+      "status": "FAIL",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-23T04-03-03/evidence/HKG_DSP_22/HKG_DSP_22__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-23T04-03-03/RESULT.json",
+      "measuredAt": "2026-10-23T05:17:38.384Z",
+      "actual": "toast=\"Xóa thành công!\" · sau xóa \"1-10 / 10 1 10 / trang\" dòng=0 · API còn 10",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610231103",
+        "token": "202610231103-P9780",
+        "start": "2026-10-23T04:03:03.137Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-23T05:17:38.384Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json"
+      },
+      "importedAt": "2026-10-23T07:43:45.292Z"
+    },
+    {
+      "id": "HKG_DSP_56",
+      "status": "PASS",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-23T02-21-22/evidence/HKG_DSP_56/HKG_DSP_56__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-23T02-21-22/RESULT.json",
+      "measuredAt": "2026-10-23T03:02:51.998Z",
+      "actual": "còn 1 dòng · \" QA-AUTOTEST 202610230921-P21756 DSP_56 B Phiên họp Chuyên đề 09:22 23/10/2026 13:22 23/10/2026 QA-AUTOTEST U247_KEEP Ph\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610230921",
+        "token": "202610230921-P21756",
+        "start": "2026-10-23T02:21:22.832Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: 'QA-AUTOTEST 202610230921-P21756 DSP_69 C' }).first().locator('button[aria-label=\"Sửa\"]')\n",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-23T03:02:51.998Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json"
+      },
+      "importedAt": "2026-10-23T07:43:45.292Z"
+    },
+    {
+      "id": "HKG_DSP_57",
+      "status": "FAIL",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-23T02-21-22/evidence/HKG_DSP_57/HKG_DSP_57__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-23T02-21-22/RESULT.json",
+      "measuredAt": "2026-10-23T03:02:51.998Z",
+      "actual": "còn 0 dòng · \"\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "f5b803b",
+        "runId": "202610230921",
+        "token": "202610230921-P21756",
+        "start": "2026-10-23T02:21:22.832Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: 'QA-AUTOTEST 202610230921-P21756 DSP_69 C' }).first().locator('button[aria-label=\"Sửa\"]')\n",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-23T03:02:51.998Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json"
+      },
+      "importedAt": "2026-10-23T07:43:45.292Z"
     }
   ]
 }

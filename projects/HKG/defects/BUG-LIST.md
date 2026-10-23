@@ -1914,3 +1914,43 @@ phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm k
 **ADO:** [#8443](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8443) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Ảnh giữ cục bộ.
 
 **Giới hạn:** Ảnh không bắt được khoảnh khắc hộp xác nhận vì hộp không xuất hiện. Kết luận dựa trên bộ đếm hộp xác nhận và số dòng đọc lại.
+
+### L-78 · Lỗi mất phiên sau làm mới DSP 35
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 2026-10-23
+
+**Tái hiện:** 1. Đăng nhập admin_A, tạo phiên DSP_35. 2. Mở cùng danh sách ở tab thứ hai và gửi duyệt phiên. 3. Quay lại tab đầu, bấm Làm mới.
+
+**Mong đợi:** Dòng phiên DSP_35 vẫn hiển thị trạng thái «Chờ duyệt».
+
+**Thực tế:** Tab thứ hai báo «Gửi duyệt phiên họp thành công»; sau Làm mới ở tab đầu, dòng DSP_35 biến mất khỏi danh sách.
+
+**Case:** `HKG_DSP_35` · **Chạy lại:** `node projects/HKG/run-w2-dsp-rest.js HKG_DSP_35`
+
+**ADO:** [#8449](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8449)
+
+---
+
+### L-79 · [Phiên họp] Xóa phiên cuối trang 2 khiến danh sách trang 1 trống dù còn 10 phiên
+
+**Phân loại:** Application Bug · QA yêu cầu tạo ADO ngày 23/10/2026.
+
+**Case:** HKG_DSP_22.
+
+**Tái hiện:** admin_A tại đúng tenant imeeting → Danh sách phiên họp → lọc Chờ duyệt trên 11 phiên QA chuẩn bị → 10 dòng/trang → trang 2 có 1 dòng → Xóa → Đồng ý.
+
+**Mong đợi:** Tự về trang 1 và hiển thị đủ 10 dòng, nhãn 1-10 / 10. Nguồn: testcase_HKG.xlsx, sheet Phiên họp - Danh sách, HKG_DSP_22 bước 5.
+
+**Thực tế:** Xóa HTTP 204; trang active 1, nhãn 1-10 / 10 nhưng bảng Trống, 0 dòng. Hai request sau xóa vẫn $skip=10, trả 200/count=10/value rỗng. F5 chuyển $skip=0, trả và hiển thị 10 dòng. Sau thêm 4 giây trước F5 vẫn trống.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · tenant imeeting · admin_A · bundle app-JXy6TVHG.js · 2026-10-23T06:58:02.351Z · self-test 29/29.
+
+**Bằng chứng:** results/manual-dsp-repro-20261023/BATCH-REPORT.md và ba ảnh hkg-dsp22-before-delete.png, hkg-dsp22-after-delete-empty.png, hkg-dsp22-after-f5-ten-rows.png. Không có video/trace. Ảnh main không chứa thông tin tài khoản.
+
+**Dữ liệu:** Không seed thêm, xóa đúng 1 phiên QA cho phép và đọc lại đã mất; giữ 10 phiên còn lại. Phiên thăm dò riêng đã dọn, quét prefix còn 0.
+
+**Kiểm trùng:** #8317 cùng triệu chứng ở Loại phiên họp, khác màn. #8363 là Làm mới liên tiếp trả HTTP 400, khác trigger và response. Chưa thấy ticket cùng HKG_DSP_22.
+
+**ADO:** [#8456](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8456) · QA xác nhận bug và sprint ngày 23/10/2026. Đã đính kèm 3 ảnh và đọc lại xác minh. Không gồm phản ánh tạo mới chưa tái hiện.
+
+---

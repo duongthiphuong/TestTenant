@@ -313,10 +313,11 @@ có lịch quét.
 | `QA-AUTOTEST-FIX-QC2` — phiên **Công bố**, cùng 6 thành phần | thay `QA_QC2` — **tiêu hao**: Bắt đầu phiên, tài liệu (SM_08, recheck L-01/L-02). Dùng xong → `--reset-qc2` để tạo lại | QA (Phuong) | `--purge` · `--reset-qc2` |
 | `QA-AUTOTEST-SEED-KEEP-SOURCE` — phiên **Bản nháp** | nguồn Sao chép ổn định (SM_85, REG_010) | QA (Phuong) | `--purge` |
 | `QA-AUTOTEST-FIX-LOAI-W2` — Loại phiên họp **Hoạt động** (seed 2026-10-12) | thay «Phiên họp Thường kỳ UBND» (đang **Không hoạt động**, không đảo được từ phía QA) làm Loại cho mọi phiên QA-AUTOTEST wave 2+ | QA (Phuong) | ⚠ **chưa có cờ dọn trong script** — dọn tay ở `/admin/meetings/types`; chưa có lịch quét |
+| `QA-AUTOTEST GATE-TPL TYPE` / `ROOM` và `QA-AUTOTEST U247_KEEP Loại` / `Phòng` | loại + phòng mẫu khi tenant không còn phiên để copy typeId/locationId; tên U247_KEEP là chuỗi runner wave 2 đang chọn | QA (Phuong) | `node --use-system-ca projects/HKG/seed-gate-catalog.cjs --purge` |
 | 10 user `QA-AUTOTEST <vai trò>` (alias trong `account.md`, trừ `admin_A`) | tài khoản test các vai trò — DB reset làm mất (`D-22`) | QA (Phuong) | `node projects/HKG/seed-users-imeeting.js --purge` |
 
 **Lịch quét:** đầu mỗi đợt test chạy `seed-users-imeeting.js` rồi `seed-fixtures-imeeting.js` (idempotent —
-chỉ tạo cái còn thiếu, in trạng thái hiện tại). Fixture lệch trạng thái (vd FIX-QC không còn Công bố) →
+chỉ tạo cái còn thiếu, in trạng thái hiện tại). Danh mục GATE-TPL: đầu mỗi đợt chạy `seed-gate-catalog.cjs` nếu OData loại/phòng trống; dọn bằng `--purge` khi kết thúc đợt. Fixture lệch trạng thái (vd FIX-QC không còn Công bố) →
 báo môi trường trước khi chạy batch, không chạy trên fixture bẩn.
 Thời gian 2 phiên FIX: 08:00 06/10/2026 → 17:00 05/12/2026 — **hết hạn sau 05/12/2026**, phải tạo lại.
 
@@ -612,4 +613,4 @@ Trạng thái 22/10/2026: đã khôi phục 10/10 tài khoản trên authserver 
 
 Fixture xác thực D-75: 10 người dùng có tên QA-AUTOTEST trên authserver, giữ phục vụ test HKG; QA HKG chịu trách nhiệm. Lịch quét: trước mỗi đợt và cuối chu kỳ. Cờ dọn riêng: `node --use-system-ca projects/HKG/auth-restore-users.cjs --purge <alias...>`; giới hạn 10 alias, kiểm prefix, xóa rồi đọc lại. Không xóa khi phiên/fixture đang cần tài khoản.
 
-Fixture tạm U247 22/10/2026 (`QA-AUTOTEST U247_KEEP`: phòng/loại/phiên mẫu) đã được dọn sau lượt chạy; đọc lại lúc 06:36 UTC xác nhận còn 0. Bằng chứng cleanup tại `results/u247-20261022/DIRECT-LOGIN-CLEANUP.json`. Nếu cần dựng lại, chỉ giữ trong đợt test và dọn theo thứ tự phiên → loại → phòng.
+Fixture tạm U247 22/10/2026 (`QA-AUTOTEST U247_KEEP`: phòng/loại/phiên mẫu) đã được dọn sau lượt chạy; đọc lại lúc 06:36 UTC xác nhận còn 0. Bằng chứng cleanup tại `results/u247-20261022/DIRECT-LOGIN-CLEANUP.json`. Chiều 22/10 dựng lại loại và phòng (không giữ phiên mẫu) bằng `seed-gate-catalog.cjs` để runner wave 2 chọn đúng tên; dọn bằng `--purge`, thứ tự phiên → loại → phòng.

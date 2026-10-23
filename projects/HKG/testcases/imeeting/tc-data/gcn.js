@@ -1,3 +1,4 @@
-// Sheet «Ghi chú & Tài liệu cá nhân» — HKG_GCN_01…113 · blueprint wave 4 §6 (QA duyệt sinh 2026-10-08)
-// Gộp gcn-a.js (UC-01…04, 01–57) và gcn-b.js (UC-05…09, 58–113)
-module.exports = [...require('./gcn-a'), ...require('./gcn-b')];
+// Sheet «Ghi chú & Tài liệu cá nhân» — D-78 (23/10/2026): bỏ case gửi duyệt theo chủ đề, giữ ghi chú không dính, nối case nhóm.
+const U = require('./tl-update-221026');
+const cu = [...require('./gcn-a'), ...require('./gcn-b')].filter((tc) => !U.lienQuan(tc));
+module.exports = cu.concat(U.gcn);

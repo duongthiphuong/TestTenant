@@ -16,7 +16,8 @@ async function init(label, accounts = ['admin_A']) {
   const only = (process.argv[2] || '').split(',').filter(Boolean);
   const S = { W, RUN, only, want: (id) => !only.length || only.includes(id) };
   S.R = W.createRun(label, { accounts });
-  S.browser = await W.chromium.launch({ headless: true });
+  const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+  S.browser = await W.chromium.launch({ headless: true, executablePath: fs.existsSync(edge) ? edge : undefined });
   const loginAdmin = async () => {
     let last; for (let i = 0; i < 3; i++) { try { return await W.login(S.browser, 'admin_A'); } catch (e) { last = e; } }
     throw last;
@@ -27,7 +28,21 @@ async function init(label, accounts = ['admin_A']) {
   S.ids = {}; for (const a of ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro']) S.ids[a] = ((await S.adm.api('GET', '/api/identity/users/by-username/' + encodeURIComponent(W.loadAlias(a).user))).json || {}).id;
   S.tpl = await W.findTemplate(S.adm);
   await S.page.goto(W.BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await S.page.waitForTimeout(2500);
-  const selfOk = !!(S.ids.chu_tri && S.ids.thanh_vien && S.tpl.typeId && (await S.page.locator('.ant-table-tbody tr.ant-table-row button[aria-label="Sửa"]').count()) > 0 && fs.existsSync(V_('valid_pdf_10MB.pdf')) && fs.existsSync(V_('valid_ppt_50KB.ppt')));
+  const editBtn = () => S.page.locator('.ant-table-tbody tr.ant-table-row button[aria-label="Sửa"]');
+  let editCount = await editBtn().count();
+  let probe = null;
+  if (!editCount && S.ids.chu_tri && S.tpl.typeId) {
+    probe = await W.seedMeeting(S.adm, S.ids, S.tpl, { tag: 'SELF_PROBE', tomorrow: { hh: 8 }, durMin: 30 });
+    await S.page.goto(W.BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await S.page.waitForTimeout(2000);
+    const box = S.page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
+    if (await box.count()) { await box.fill(probe.title); await box.press('Enter'); await S.page.waitForTimeout(2000); }
+    editCount = await editBtn().count();
+  }
+  const selfOk = !!(S.ids.chu_tri && S.ids.thanh_vien && S.tpl.typeId && editCount > 0 && fs.existsSync(V_('valid_pdf_10MB.pdf')) && fs.existsSync(V_('valid_ppt_50KB.ppt')));
+  if (probe) {
+    const gone = await W.cleanupMeeting(S.adm, probe.id, probe.title);
+    if (gone.left !== 0) { S.R.FP.selftest = 'KHÔNG ĐẠT — probe còn ' + gone.left; console.log('self-test:', S.R.FP.selftest); S.R.write('**Dụng cụ đo không đạt (E-01a).**'); await S.browser.close(); process.exit(1); }
+  }
   // E-01a: bộ chấm — kiểm công cụ đọc công tắc Gửi Email trên dữ liệu thật trước batch
   S.R.FP.selftest = selfOk ? 'ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)' : 'KHÔNG ĐẠT'; console.log('self-test:', S.R.FP.selftest);
   if (!selfOk) { S.R.write('**Dụng cụ đo không đạt (E-01a).**'); await S.browser.close(); process.exit(1); }
@@ -100,7 +115,7 @@ async function init(label, accounts = ['admin_A']) {
   /** Case có dựng phiên: fn(c, m, tag). noOpen: không mở form Sửa. */
   S.gm = (id, title, prio, fn, { noOpen = false } = {}) => S.R.run(id, title, prio, async (c) => {
     const tag = id.replace('HKG_', ''); let m; try { m = await S.seed(tag); } catch (e) { return S.B('DATA', 'Không dựng được phiên bằng API: ' + String(e.message).slice(0, 200)); }
-    let out; try { if (!noOpen && !(await S.openEdit(m))) return S.B('TOOL', 'Không mở được form Sửa (sau 2 lần thử, gồm đăng nhập lại).'); out = await fn(c, m, tag); } finally { const beforeUnload = dialog => dialog.type()==='beforeunload' ? dialog.accept() : dialog.dismiss();
+    let out; try { if (!noOpen && !(await S.openEdit(m))) return S.B('TOOL', 'Không mở được form Sửa (sau 2 lần thử, gồm đăng nhập lại).'); out = await fn(c, m, tag); } catch (e) { await c.ev(S.page, 'loi').catch(() => null); throw e; } finally { const beforeUnload = dialog => dialog.type()==='beforeunload' ? dialog.accept() : dialog.dismiss();
       S.page.on('dialog', beforeUnload);
       try { await S.page.goto(W.BASE+'/admin/meetings', {waitUntil:'domcontentloaded',timeout:20000}); } finally {S.page.off('dialog',beforeUnload);}
       c.cleanup = (c.cleanupExtra ? c.cleanupExtra + ' · ' : '') + (await S.kill(m).catch((e) => 'CLEANUP_FAILED ' + e.message)); } return out;
