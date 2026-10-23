@@ -22920,6 +22920,1829 @@
         "source": "results/w4-s1-2026-10-12T13-45-42/RESULT.json:0 ; results/w4-s1-2026-10-12T14-09-59/RESULT.json:0"
       },
       "importedAt": "2026-10-23T10:02:40.442Z"
+    },
+    {
+      "id": "HKG_GME_23",
+      "status": "FAIL",
+      "evidence": [
+        "results/w6-gme-p1-2026-10-23T10-28-03/evidence/HKG_GME_23/HKG_GME_23__thong-bao.png"
+      ],
+      "source": "results/w6-gme-p1-2026-10-23T10-28-03/results.json",
+      "measuredAt": "2026-10-23T10:28:03.721Z",
+      "actual": "Thông báo: «».",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231728",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:28:03.721Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "nguoi_duyet_tl"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture",
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
+      },
+      "importedAt": "2026-10-23T10:31:01.741Z"
+    },
+    {
+      "id": "HKG_TVT_67",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-32-46/evidence/HKG_TVT_67/HKG_TVT_67__buoc3-sau-luu.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-32-46/results.json",
+      "measuredAt": "2026-10-23T10:32:46.624Z",
+      "actual": "Giữ nguyên tên → lưu: thông báo «»; request ghi: không; lưới sau: 1 dòng [QA-AUTOTEST TVT_67 202610231732 Nguyên.pdf 23/10/2026 17:33 100 KB].",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231732",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:32:46.624Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:35:16.285Z"
+    },
+    {
+      "id": "HKG_TVT_65",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-32-46/evidence/HKG_TVT_65/HKG_TVT_65__doi-trung.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-32-46/results.json",
+      "measuredAt": "2026-10-23T10:32:46.624Z",
+      "actual": "Đổi B thành tên A: dialog «»; sau làm mới=[{\"name\":\"QA-AUTOTEST TVT_65 202610231732 A.pdf\",\"size\":102400,\"isFile\":true},{\"name\":\"QA-AUTOTEST TVT_65 202610231732 A.pdf\",\"size\":1048576,\"isFile\":true}]; hai kích thước gốc=[102400,1048576]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231732",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:32:46.624Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json"
+      },
+      "importedAt": "2026-10-23T10:35:16.285Z"
+    },
+    {
+      "id": "HKG_TVT_55",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_55/HKG_TVT_55__buoc2-sau-huy.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_55/HKG_TVT_55__buoc3-luoi.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "actual": "đã bấm nút hủy trên dòng tệp; dialog «»; dòng ở lưới: [không có]; dòng hỏng (0 byte) = 0.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231736",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:36:25.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:40:30.963Z"
+    },
+    {
+      "id": "HKG_TVT_56",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_56/HKG_TVT_56__buoc3-luoi.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "actual": "Sau drop mô phỏng: [QA-AUTOTEST TVT_56 202610231736 Kéo thả.pdf 23/10/2026 17:37 100 KB]; dialog «».",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231736",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:36:25.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:40:30.963Z"
+    },
+    {
+      "id": "HKG_TVT_61",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_61/HKG_TVT_61__buoc2-chi-tiet-tep.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_61/HKG_TVT_61__buoc3-chi-tiet-khong-chon.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "actual": "Chi tiết tệp: «QA-AUTOTEST TVT_61 202610231736 Chi tiết.pdf Kiểu File Kích thước 100 KB Vị trí Thư viện văn bản\\Thư viện cá nhân\\Tài liệu của tôi\\QA-AUTOTEST TVT_61 202610231736 TM\\ Sửa đổi Tháng 10 23, 2026 17:37:26 Đồng ý» (kích thước ≈ 100 KB = true). Không chọn dòng: nút «Chi tiết» bấm được, popup «QA-AUTOTEST TVT_61 202610231736 Chi tiết.pdf Kiểu File Kích thước 100 KB Vị trí Thư viện văn bản\\Thư viện cá nhân\\Tài liệu của tôi\\QA-AUTOTEST TVT_61 202610231736 TM\\ Sửa đổi Tháng 10 23, 2026 17:37:26 Đồng ý». Cột «Mô tả»: nhập ở đâu — [PENDING Q-HKG-215: chỉ chép]. Chính tả: nguyên văn ở trên cho QA soát.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231736",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:36:25.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:40:30.963Z"
+    },
+    {
+      "id": "HKG_TVT_70",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_70/HKG_TVT_70__buoc2-hop-xac-nhan.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "actual": "Hộp «Xóa tệp Bạn có chắc chắn muốn xóa tệp này không? CóKhông»; bấm «Không» → hộp đóng; tệp còn = true.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231736",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:36:25.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:40:30.963Z"
+    },
+    {
+      "id": "HKG_TVT_68",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_68/HKG_TVT_68__goc-1.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_68/HKG_TVT_68__goc-2.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "actual": "Thanh công cụ cho dòng hệ thống=[{\"root\":\"Thư viện cá nhân\",\"tools\":[{\"t\":\"Xóa\",\"dis\":true},{\"t\":\"Tải xuống\",\"dis\":true},{\"t\":\"Đổi tên\",\"dis\":true},{\"t\":\"Đưa vào thư viện chung\",\"dis\":true},{\"t\":\"Duyệt\",\"dis\":true},{\"t\":\"Hủy duyệt\",\"dis\":true},{\"t\":\"Chia sẻ tài liệu\",\"dis\":true}]},{\"root\":\"Thư viện dùng chung\",\"tools\":[{\"t\":\"Xóa\",\"dis\":true},{\"t\":\"Tải xuống\",\"dis\":true},{\"t\":\"Đổi tên\",\"dis\":true},{\"t\":\"Đưa vào thư viện chung\",\"dis\":true},{\"t\":\"Duyệt\",\"dis\":true},{\"t\":\"Hủy duyệt\",\"dis\":true},{\"t\":\"Chia sẻ tài liệu\",\"dis\":true}]}]; không xác nhận thao tác lên dòng gốc.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231736",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:36:25.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json"
+      },
+      "importedAt": "2026-10-23T10:40:30.963Z"
+    },
+    {
+      "id": "HKG_TVT_69",
+      "status": "FAIL",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_69/HKG_TVT_69__xac-nhan-dung-ten.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_69/HKG_TVT_69__f5-doc-lai.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "actual": "Hộp xác nhận nêu đúng tên=false; sau F5 tệp mục tiêu mất=true; tệp đối chứng còn=true",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231736",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:36:25.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json"
+      },
+      "importedAt": "2026-10-23T10:40:30.963Z"
+    },
+    {
+      "id": "HKG_TVT_71",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_71/HKG_TVT_71__buoc2-hop-xac-nhan.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_71/HKG_TVT_71__buoc3-sau-xoa.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "actual": "Hộp xác nhận «Xóa nhiều tệp Bạn có chắc chắn muốn xóa 2 tệp này không? CóKhông»; sau xóa còn: [QA-AUTOTEST TVT_71 202610231741 C.jpg 23/10/2026 17:41 500 KB] (kỳ vọng chỉ …C.jpg).",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231741",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:41:30.515Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:46:39.452Z"
+    },
+    {
+      "id": "HKG_TVT_74",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc2-tab-B.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc3-tab-A.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc4-tai-xuong.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc5-doi-ten.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "actual": "Tab B thấy tệp = true; tab A xóa → mất = true. Tab B (chưa làm mới) Tải xuống: không có tệp tải về, thông báo «» (chép — Q-HKG-81); Đổi tên: không có, thông báo «». Sau làm mới tab B còn tệp «Hai tab»/«Hồi sinh» = 0 (có → Failed: thao tác trên tệp đã xóa tạo lại tệp).",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231741",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:41:30.515Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:46:39.452Z"
+    },
+    {
+      "id": "HKG_TVT_76",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_76/HKG_TVT_76__buoc2-tim-tu-goc.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_76/HKG_TVT_76__buoc3-tim-tu-ca-nhan.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "actual": "Tìm «202610231741» từ gốc «Thư viện văn bản»: 4 dòng [202610231741 TM 23/10/2026 17:42 | 202610231741 TM-A 23/10/2026 17:43 | 202610231741 TM-B 23/10/2026 17:43 | 202610231741 Sâu.pdf 23/10/2026 17:43] (cột «Đường dẫn» = true); từ «Tài liệu của tôi»: 4 dòng [202610231741 TM 23/10/2026 17:42 | 202610231741 TM-A 23/10/2026 17:43 | 202610231741 TM-B 23/10/2026 17:43 | 202610231741 Sâu.pdf 23/10/2026 17:43]. [PENDING Q-HKG-217: phạm vi tìm sâu — chỉ chép].",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231741",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:41:30.515Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:46:39.452Z"
+    },
+    {
+      "id": "HKG_TVT_78",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_78/HKG_TVT_78__tim-chữ-thường.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_78/HKG_TVT_78__tim-không-dấu.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "actual": "chữ thường «tvt_78 202610231741 biên bản họp» → 1 dòng; không dấu «tvt_78 202610231741 bien ban hop» → 0 dòng. [PENDING Q-HKG-76: chữ thường / không dấu có ra tệp không — chỉ chép].",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231741",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:41:30.515Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:46:39.452Z"
+    },
+    {
+      "id": "HKG_TVT_73",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_73/HKG_TVT_73__xoa-thu-muc-co-tep.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "actual": "Xóa thư mục có tệp: hộp «Xóa thư mục Bạn có chắc chắn muốn xóa thư mục này không? CóKhông»; số thư mục cùng tiền tố còn=0; không có 5xx=true",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231741",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:41:30.515Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json"
+      },
+      "importedAt": "2026-10-23T10:46:39.452Z"
+    },
+    {
+      "id": "HKG_TVT_80",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_80/HKG_TVT_80__tim-sao.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_80/HKG_TVT_80__tim-hoi.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "actual": "«TVT_80 202610231750 Sao*» → 2 dòng; «TVT_80 202610231750 Sao?.pdf» → 0 dòng. [PENDING Q-HKG-217: «*» «?» là ký tự đại diện hay chữ thường — chỉ chép].",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231750",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:50:46.420Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:56:01.034Z"
+    },
+    {
+      "id": "HKG_TVT_81",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_81/HKG_TVT_81__buoc2-ket-qua.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_81/HKG_TVT_81__buoc2-dup-thu-muc.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_81/HKG_TVT_81__buoc3-dup-tep.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "actual": "Kết quả tìm «TVT_81 202610231750»: 3 dòng. Nhấp đúp thư mục: đường dẫn «», lưới [202610231750 TM-B 23/10/2026]. Nhấp đúp tệp: tab 1→1; đường dẫn «»; popup «PDF QA-AUTOTEST TVT_81 202610231750 Kết quả.pdf». [PENDING Q-HKG-217: chỉ chép].",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231750",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:50:46.420Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:56:01.034Z"
+    },
+    {
+      "id": "HKG_TVT_82",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_82/HKG_TVT_82__buoc2-lam-moi-co-tu-khoa.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_82/HKG_TVT_82__buoc4-sau-lam-moi.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "actual": "Làm mới khi có từ khóa: ô tìm = «»; kết quả 1→1 dòng (giữ từ khóa hay về lưới thường — chép, Q-HKG-55). Tab khác tạo «Tab2» (toast «»); sau «Làm mới» ở tab A: dòng «QA-AUTOTEST TVT_82 202610231750 Tab2 23/10/2026 17:52» (không có → Failed: «Làm mới» không tải dữ liệu mới).",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231750",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:50:46.420Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:56:01.034Z"
+    },
+    {
+      "id": "HKG_TVT_84",
+      "status": "PASS",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_84/HKG_TVT_84__buoc2-sau-dua-vao.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_84/HKG_TVT_84__buoc3-dung-chung-admin.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_84/HKG_TVT_84__buoc3-dung-chung-chu_tri.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "actual": "Đưa vào chung: thông báo «Thêm tài liệu vào thư viện chung thành công»; admin_A thấy ở «Thư viện dùng chung»: «không thấy»; chu_tri thấy: «không thấy». [PENDING Q-HKG-210/211: chu_tri thấy tệp chưa duyệt không — chỉ chép].",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231750",
+        "commit": "5ad13c9",
+        "started": "2026-10-23T10:50:46.420Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "INVALIDATED",
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      },
+      "importedAt": "2026-10-23T10:56:01.034Z"
+    },
+    {
+      "id": "HKG_GME_62",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_62/HKG_GME_62__50e6.png",
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_62/HKG_GME_62__50mib.png"
+      ],
+      "source": "results/file-boundary-2026-10-22T08-05-34/results.json",
+      "measuredAt": "2026-10-22T08:05:34.886Z",
+      "actual": "Giấy mời 50.000.000 B và 52.428.800 B — ghi nhận nhận hay chặn",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_GME_63",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_63/HKG_GME_63__vuot-ca-hai.png"
+      ],
+      "source": "results/file-boundary-2026-10-22T08-05-34/results.json",
+      "measuredAt": "2026-10-22T08:05:34.886Z",
+      "actual": "Giấy mời 52.428.801 B — vượt cả hai cách hiểu 50MB",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLQ_78",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_PLQ_78/HKG_PLQ_78__plq-78.png"
+      ],
+      "source": "results/file-boundary-2026-10-22T08-05-34/results.json",
+      "measuredAt": "2026-10-22T08:05:34.886Z",
+      "actual": "Phiếu — file 52.428.801 B, ghi nhận chữ vượt dung lượng",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLQ_79",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-17-24/evidence/HKG_PLQ_79/HKG_PLQ_79__plq-79-mib.png",
+        "results/file-boundary-2026-10-22T08-17-24/evidence/HKG_PLQ_79/HKG_PLQ_79__plq-79-e6.png"
+      ],
+      "source": "results/file-boundary-2026-10-22T08-17-24/results.json",
+      "measuredAt": "2026-10-22T08:17:24.615Z",
+      "actual": "Phiếu — file 52.428.800 B và 50.000.000 B, ghi nhận nhận hay chặn",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_MP_78",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_78/MP_78__dropdown.png"
+      ],
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "actual": "Mẫu vừa tạo có trong dropdown «Mẫu phiếu»; chọn thì nội dung phiếu bằng nội dung mẫu",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_MP_79",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_79/MP_79__dropdown-sau-xoa.png"
+      ],
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "actual": "Mẫu đã xóa không còn trong dropdown «Mẫu phiếu»",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_MP_80",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_80/MP_80__dropdown-tieu-de-moi.png"
+      ],
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "actual": "Đổi tiêu đề mẫu thì dropdown hiện tiêu đề mới",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_MP_62",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_62/MP_62__sau-luu-nhap.png",
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_62/MP_62__loi.png"
+      ],
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "actual": "Sửa mẫu đã dùng để tạo phiếu — ghi nhận phiếu giữ hay đổi nội dung (Q-HKG-172)",
+      "blockedCause": "DATA",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_MP_76",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_76/MP_76__loi.png"
+      ],
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "actual": "Xóa mẫu đã dùng để tạo phiếu — ghi nhận chặn hay xóa được; phiếu giữ nội dung",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_MP_77",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_77/MP_77__loi.png"
+      ],
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "actual": "Tab A xóa mẫu trong khi tab B đang sửa — Lưu báo lỗi, không tạo lại mẫu",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CYedtNye.js",
+        "commit": "c1db645"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLB_75",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plb-2026-10-22T09-13-54/evidence/PLB_75/PLB_75__chi-tiet.png"
+      ],
+      "source": "results/w5-plb-2026-10-22T09-13-54/results.json",
+      "measuredAt": "2026-10-22T09:13:55.039Z",
+      "actual": "Gửi `POST /api/survey-response` 2 lần song song cùng người → chỉ 1 bản ghi, Đã biểu quyết vẫn 1",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_06",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-20T11-18-07/evidence/PLP_06/PLP_06__ngan-keo.png",
+        "results/w5-plp-2026-10-20T11-18-07/evidence/PLP_06/PLP_06__sau-huy.png"
+      ],
+      "source": "results/w5-plp-2026-10-20T11-18-07/results.json",
+      "measuredAt": "2026-10-20T11:18:07.420Z",
+      "actual": "Ngăn kéo «Chọn từ danh sách phiếu»: ô Tìm kiếm, thẻ có ô tick, nút Xác nhận · Hủy",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "955739e",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/ready-wave5-2026-10-16T06-59-35/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_04",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_04/PLP_04__form-tao-moi.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_04/PLP_04__form-phieu-chua-co-id.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Form Tạo mới phiên (chưa lưu lần nào) → ghi nhận có tab Phiếu không, thêm phiếu trước khi lưu phiên được không",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "OBSERVED",
+        "source": "results/plp50-verified-2026-10-21T03-52-29/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_09",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_09/PLP_09__tick-bang-tieu-de.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Bấm vào tiêu đề thẻ → ô tick được chọn",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-16T06-54-11/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_11",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_11/PLP_11__tim-day-du.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_11/PLP_11__tim-chuoi-con.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_11/PLP_11__tim-khong-co.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Tìm trong ngăn kéo: tiêu đề đầy đủ / chuỗi con / không có",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-16T06-54-11/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_12",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_12/PLP_12__sau-dong-x.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Tick → Hủy / X → không thêm phiếu nào",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/plp50-verified-2026-10-21T03-52-29/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_13",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_13/PLP_13__sau-xac-nhan.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_13/PLP_13__mo-lai.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Xác nhận phiếu nhưng đóng form phiên không Lưu → phiếu vẫn «Độc lập»",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-16T06-54-11/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_15",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_15/PLP_15__nut-1.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_15/PLP_15__nut-2.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "«Tạo phiếu mới» và «Thêm phiếu lấy ý kiến» mở cùng form; công tắc đổi tên «Tự động đồng bộ từ Phiên họp»",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/plp50-verified-2026-10-21T03-52-29/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_17",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_17/PLP_17__dong-bo-bat.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_17/PLP_17__hai-nhom-dong-bo.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Thành phần đồng bộ không xóa được (thẻ không có X)",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/w5-plp-2026-10-21T08-19-38/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_18",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_18/PLP_18__thanh-phan-dong-bo.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Người hỗ trợ nằm trong người biểu quyết khi đồng bộ — ghi nhận",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "OBSERVED",
+        "source": "results/plp50-verified-2026-10-21T03-52-29/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_21",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__tat-dong-bo.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__danh-sach-chu-tri-them-tay.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__danh-sach-thanh-vien-them-tay.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__hoan-thanh.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Tắt đồng bộ → thành phần đồng bộ bị gỡ, thêm tay được",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/w5-plp-2026-10-21T08-38-46/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_24",
+      "status": "PASS",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_24/PLP_24__sau-huy.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Hủy form tạo phiếu → không thêm phiếu",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/plp50-verified-2026-10-21T03-52-29/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_25",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_25/PLP_25__trong-hoan-thanh.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Hoàn thành khi trống → báo bắt buộc",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/plp50-verified-2026-10-21T03-52-29/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_07",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_07/PLP_07__ngan-keo-loc.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_07/PLP_07__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Danh sách chọn: có phiếu Hoạt động độc lập; không có phiếu Đang biểu quyết, Kết thúc, đã gắn phiên khác; ghi nhận phiếu Bản nháp",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w5-plp-2026-10-21T09-13-17/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_05",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__tab-noi-dung.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__khoi-phieu-nd1.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__sau-luu-nd1.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Nội dung ND1 có khối phiếu riêng (tạo, chọn, tìm) tách với phiếu của phiên",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/w5-plp-2026-10-21T08-58-51/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_10",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_10/PLP_10__hai-phieu.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Tick 2 phiếu → Xác nhận → cả 2 vào lưới",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/plp50-verified-2026-10-21T04-36-42/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_14",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_14/PLP_14__noi-su-dung-nd1.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Chọn phiếu cho nội dung ND1 → Lưu phiên → Nơi sử dụng ghi ND1",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/w5-plp-2026-10-21T09-07-22/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_32",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_32/PLP_32__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Xóa phiếu khỏi ND1 → «Độc lập»",
+      "blockedCause": "DATA",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w5-plp-2026-10-21T09-22-37/results.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_34",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_34/PLP_34__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_34/PLP_34__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "chu_tri mở panel Quản trị → tab «Phiếu biểu quyết»: bảng cho phiên, bảng cho ND1; phiếu Hoạt động",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_37",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_37/PLP_37__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_37/PLP_37__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Chạy phiếu khi phiên còn Công bố (chưa Bắt đầu) → phiếu Đang biểu quyết",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_38",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_38/PLP_38__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_38/PLP_38__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "thu_ky (người điều hành qua đồng bộ) xác nhận tham gia → Chạy phiếu được",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_39",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_39/PLP_39__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_39/PLP_39__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "chu_tri ủy quyền, người nhận đã đồng ý → ghi nhận ai chạy được phiếu",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_40",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_40/PLP_40__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_40/PLP_40__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "thanh_vien không có Chạy phiếu / Đóng phiếu / Công bố",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_41",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_41/PLP_41__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_41/PLP_41__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Panel: «Đóng phiếu» → Kết thúc; «Công bố» → Đã công bố; «Xem kết quả» mở modal như ở `/admin/votings/surveys`",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_42",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_42/PLP_42__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_42/PLP_42__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Nút «Công bố» hiện ngay khi Đang biểu quyết → ghi nhận lệch spec",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_43",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_43/PLP_43__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_43/PLP_43__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Chạy phiếu của ND1 khi ND1 chưa bắt đầu → phiếu Đang biểu quyết",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_44",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_44/PLP_44__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_44/PLP_44__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Phiếu gắn phiên không có «Chạy phiếu» ở `/admin/votings/surveys` (chỉ chạy qua panel)",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_45",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_45/PLP_45__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_45/PLP_45__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Màn chờ thanh_vien: mục «Phiếu lấy ý kiến» có 2 bảng (phiên, nội dung)",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_49",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_49/PLP_49__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_49/PLP_49__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "thanh_vien báo vắng → không biểu quyết được phiếu của phiên",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_50",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_50/PLP_50__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_50/PLP_50__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Người nhận ủy quyền (đã đồng ý) biểu quyết thay → ghi nhận kết quả ghi cho ai",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_52",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_52/PLP_52__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_52/PLP_52__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "Sửa phiếu đã gửi trong phiên → kết quả tính lần cuối",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_53",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_53/PLP_53__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_53/PLP_53__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "actual": "thanh_vien chưa xác nhận tham gia không mở được Xem kết quả phiếu của phiên (kể cả sau Công bố)",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "0e6f1b3",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_56",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-23T02-42-33/evidence/PLP_56/PLP_56__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-23T02-42-33/evidence/PLP_56/PLP_56__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-23T02-42-33/results.json",
+      "measuredAt": "2026-10-23T02:42:33.318Z",
+      "actual": "Hủy rồi xóa phiên có phiếu Đang biểu quyết → kiểm tra sau Hủy, ghi nhận sau Xóa",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "da10adb",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_01",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_01/PLP_01__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_01/PLP_01__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-23T10-00-14/results.json",
+      "measuredAt": "2026-10-23T10:00:14.743Z",
+      "actual": "Tab «Phiếu lấy ý kiến» ở form «Cập nhật phiên họp»: ô Tìm kiếm, Tạo phiếu mới, Chọn từ danh sách phiếu, lưới đủ cột, Thêm phiếu lấy ý kiến",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "5ad13c9",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLP_02",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_02/PLP_02__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_02/PLP_02__loi.png"
+      ],
+      "source": "results/w5-plp-2026-10-23T10-00-14/results.json",
+      "measuredAt": "2026-10-23T10:00:14.743Z",
+      "actual": "Tổng thể tab Phiếu lấy ý kiến: bố cục, chính tả",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "5ad13c9",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_PLQ_121",
+      "status": "FAIL",
+      "evidence": [
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__sau-hoan-thanh.png",
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__sau-huy.png",
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__danh-sach.png",
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__mo-lai.png"
+      ],
+      "source": "results/w5-plq-a-2026-10-22T09-15-37/results.json",
+      "measuredAt": "2026-10-22T09:15:37.276Z",
+      "actual": "Sau Hoàn thành (form ở `command=Edit`) bấm «Hủy» → form đóng, phiếu vẫn «Hoạt động», dữ liệu giữ nguyên",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net/admin/votings/surveys",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-BSwNv51O.js",
+        "commit": "0e6f1b3"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_GME_96",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p1-2026-10-23T03-03-45/evidence/HKG_GME_96/HKG_GME_96__form-giay-moi.png"
+      ],
+      "source": "results/w6-gme-p1-2026-10-23T03-03-45/results.json",
+      "measuredAt": "2026-10-23T03:03:45.783Z",
+      "actual": "Form «Cập nhật phiên họp» không có khối «Giấy mời» trên các tab Thông tin, Nội dung, Tài liệu, Phiếu lấy ý kiến, Sơ đồ chỗ ngồi.",
+      "blockedCause": "FEATURE",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231003",
+        "commit": "da10adb",
+        "started": "2026-10-23T03:03:45.783Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "nguoi_duyet_tl"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture",
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "NOT_RUN",
+        "status": "NOT_RUN",
+        "source": "Workbook / investigation.json"
+      },
+      "importedAt": "2026-10-23T11:04:27.074Z"
     }
   ]
 }

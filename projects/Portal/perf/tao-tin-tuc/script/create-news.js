@@ -1,14 +1,15 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { LANGSON_USER, tenantForVu } from '../../shared-data/langson-tenants.js';
+import { loginSso } from '../../shared-data/sso-login.js';
 
 // ============================================================
 // Load test: Luồng "Tạo bài viết tin tức"
-// Môi trường kiểm thử: https://qc-test.qchub.vn
-// Đăng nhập: Direct Form Login (/Login)
+// Mỗi VU đăng nhập một tenant trong langson-tenants.js, tài khoản quantri.
+// Đăng nhập: SSO qua auth.qchub.vn (/Portal/Sso/SignIn)
 // ============================================================
 
-const BASE_URL = __ENV.TARGET_URL || __ENV.BASE_URL || 'https://qc-test.qchub.vn';
-const USERNAME = __ENV.QC_USER || 'quantriqc';
+const USERNAME = __ENV.QC_USER || LANGSON_USER;
 const PASSWORD = __ENV.QC_PASS || '';
 
 if (!USERNAME || !PASSWORD) {
@@ -57,29 +58,12 @@ function extractToken(html) {
 }
 
 export default function () {
-  // 1. ĐĂNG NHẬP DIRECT FORM
-  const loginPageRes = http.get(`${BASE_URL}/Login?returnurl=%2FAdmin`, {
-    tags: { name: 'GetLoginPage' },
-  });
-  const loginToken = extractToken(loginPageRes.body);
+  const BASE_URL = tenantForVu();
+  if (__ITER === 0) {
+    console.log(`VU ${__VU} soạn tin trên ${BASE_URL}`);
+  }
 
-  const loginRes = http.post(
-    `${BASE_URL}/Login?returnurl=%2FAdmin`,
-    {
-      'LoginForm.UserName': USERNAME,
-      'LoginForm.Password': PASSWORD,
-      'LoginForm.RememberMe': 'false',
-      __RequestVerificationToken: loginToken,
-    },
-    { redirects: 2, tags: { name: 'Login' } }
-  );
-
-  const loginOk = check(loginRes, {
-    'Login successful': (r) => !r.url.includes('/Login'),
-  });
-
-  if (!loginOk) {
-    console.error(`[VU ${__VU}] Đăng nhập thất bại (URL: ${loginRes.url})`);
+  if (!loginSso(BASE_URL, USERNAME, PASSWORD)) {
     return;
   }
 

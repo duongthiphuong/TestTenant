@@ -1,9 +1,11 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
+import { LANGSON_USER, tenantForVu } from '../../shared-data/langson-tenants.js';
+import { loginSso } from '../../shared-data/sso-login.js';
 
 // ============================================================
 // Load test: Luồng "Chỉnh sửa Widget trên Trang chủ & Bấm Save" (Portal Flow Widget)
-// Tenant mục tiêu: Staging https://qc-test.qchub.vn
+// Mỗi VU sửa widget trên một tenant trong langson-tenants.js, tài khoản quantri.
 // Kiểu luồng: B (Ghi đồng bộ / Mutate cấu hình Layout & Widget Trang chủ)
 // Nguồn bóc tách:
 //   - Screenshot_1.png (URL: ?flowEdit=1, Popup "Lưu nháp" & Nút checkmark "Phát hành")
@@ -21,8 +23,8 @@ import { check, sleep } from 'k6';
 //        POST /api/portal-flow-widget/snapshot { pageId, layout, widgets, publish: true }
 // ============================================================
 
-const BASE_URL = __ENV.BASE_URL || 'https://qc-test.qchub.vn';
-const USERNAME = __ENV.QC_USER;
+let BASE_URL = '';
+const USERNAME = __ENV.QC_USER || LANGSON_USER;
 const PASSWORD = __ENV.QC_PASS;
 
 if (!USERNAME || !PASSWORD) {
@@ -77,52 +79,8 @@ function extractToken(html) {
   return m ? m[1] : null;
 }
 
-// ============================================================
-// BƯỚC 1: ĐĂNG NHẬP DIRECT FORM
-// ============================================================
 function doLoginDirect() {
-  const loginUrl = `${BASE_URL}/Login?returnurl=%2FAdmin`;
-  
-  const getLoginRes = http.get(loginUrl, {
-    tags: { name: 'GetLoginPage' },
-    timeout: '30s',
-  });
-
-  const getLoginOk = check(getLoginRes, {
-    'GET /Login -> 200': (r) => r.status === 200,
-  });
-
-  const token = extractToken(getLoginRes.body);
-  if (!getLoginOk || !token) {
-    console.error(`[VU ${__VU}] Không tải được trang login hoặc thiếu token (status: ${getLoginRes.status})`);
-    return false;
-  }
-
-  const postLoginRes = http.post(
-    loginUrl,
-    {
-      'LoginForm.UserName': USERNAME,
-      'LoginForm.Password': PASSWORD,
-      'LoginForm.RememberMe': 'false',
-      __RequestVerificationToken: token,
-    },
-    {
-      tags: { name: 'Login' },
-      timeout: '30s',
-      redirects: 2,
-    }
-  );
-
-  const loginSuccess = check(postLoginRes, {
-    'Đăng nhập thành công': (r) => r.status === 200 && !r.body.includes('LoginForm.Password'),
-  });
-
-  if (!loginSuccess) {
-    console.error(`[VU ${__VU}] Đăng nhập thất bại (status: ${postLoginRes.status})`);
-    return false;
-  }
-
-  return true;
+  return loginSso(BASE_URL, USERNAME, PASSWORD);
 }
 
 // ============================================================
@@ -215,6 +173,11 @@ function testWidgetSaveFlow(token) {
 // MAIN EXECUTION
 // ============================================================
 export default function () {
+  BASE_URL = tenantForVu();
+  if (__ITER === 0) {
+    console.log(`VU ${__VU} sửa widget trên ${BASE_URL}`);
+  }
+
   // 1. Đăng nhập
   const loggedIn = doLoginDirect();
   if (!loggedIn) {

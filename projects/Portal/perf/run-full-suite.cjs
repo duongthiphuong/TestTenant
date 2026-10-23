@@ -74,7 +74,7 @@ executeK6(
   '1. Đọc tin tức công khai',
   path.join(root, 'xem-tin-tuc/script/read-news.js'),
   ['--vus', '600', '--duration', '5m'],
-  'https://qc-test.qchub.vn',
+  '29 tenant Lạng Sơn, chia đều',
   '600 CCU (5 phút)'
 );
 
@@ -85,13 +85,13 @@ executeK6(
   '2. Soạn tin tức mới',
   path.join(root, 'tao-tin-tuc/script/create-news.js'),
   [
-    '-e', 'QC_USER=quantriqc',
+    '-e', 'QC_USER=quantri',
     '-e', `QC_PASS=${qcPass}`,
     '-e', 'TEST_MODE=load',
     '-e', 'TARGET_CCU=300',
     '-e', 'HOLD_DURATION=5m',
   ],
-  'https://qc-test.qchub.vn',
+  '29 tenant Lạng Sơn, chia đều',
   '300 CCU (5 phút hold)'
 );
 
@@ -99,7 +99,7 @@ executeK6(
 logHeader('CLEANUP LUỒNG 2: DỌN DẸP TIN TỨC TEST');
 spawnSync(k6Bin, [
   'run',
-  '-e', 'QC_USER=quantriqc',
+  '-e', 'QC_USER=quantri',
   '-e', `QC_PASS=${qcPass}`,
   path.join(root, 'tao-tin-tuc/script/cleanup-news.js')
 ], { stdio: 'inherit' });
@@ -145,13 +145,13 @@ executeK6(
   '5. Cấu hình giao diện Admin (SiteLayout)',
   path.join(root, 'cau-hinh-widget/script/config-admin-sitelayout.js'),
   [
-    '-e', 'QC_USER=quantriqc',
+    '-e', 'QC_USER=quantri',
     '-e', `QC_PASS=${qcPass}`,
     '-e', 'TEST_MODE=load',
     '-e', 'TARGET_CCU=300',
     '-e', 'HOLD_DURATION=5m',
   ],
-  'https://qc-test.qchub.vn',
+  '29 tenant Lạng Sơn, chia đều',
   '300 CCU (5 phút hold)'
 );
 
@@ -162,13 +162,13 @@ executeK6(
   '6. Chỉnh sửa Widget trang chủ (FlowWidget)',
   path.join(root, 'cau-hinh-widget/script/config-widget.js'),
   [
-    '-e', 'QC_USER=quantriqc',
+    '-e', 'QC_USER=quantri',
     '-e', `QC_PASS=${qcPass}`,
     '-e', 'TEST_MODE=load',
     '-e', 'TARGET_CCU=300',
     '-e', 'HOLD_DURATION=5m',
   ],
-  'https://qc-test.qchub.vn',
+  '29 tenant Lạng Sơn, chia đều',
   '300 CCU (5 phút hold)'
 );
 
@@ -176,7 +176,7 @@ executeK6(
 logHeader('CLEANUP LUỒNG 6: DỌN DẸP BẢN NHÁP WIDGET');
 spawnSync(k6Bin, [
   'run',
-  '-e', 'QC_USER=quantriqc',
+  '-e', 'QC_USER=quantri',
   '-e', `QC_PASS=${qcPass}`,
   path.join(root, 'cau-hinh-widget/script/cleanup-widget.js')
 ], { stdio: 'inherit' });
@@ -188,7 +188,7 @@ const reportPath = path.join(resultsDir, `PORTAL-PERF-FULL-SUITE-${timestamp}.md
 let reportMd = `# Báo cáo tổng hợp kiểm thử hiệu năng Portal lần lượt 6 luồng\n\n`;
 reportMd += `- **Thời điểm:** ${new Date().toISOString()}\n`;
 reportMd += `- **Self-test:** ĐẠT (29/29)\n`;
-reportMd += `- **Môi trường:** \`https://qc-test.qchub.vn\` & \`https://eserver.qchub.vn\`\n\n`;
+reportMd += `- **Môi trường:** 29 tenant Lạng Sơn, tài khoản \`quantri\`, chia đều 600 CCU đọc tin và 300 CCU soạn tin / giao diện / widget. TKB vẫn \`https://qc-test.qchub.vn\`. Đề thi AI vẫn \`https://eserver.qchub.vn\`.\n\n`;
 reportMd += `## Tổng hợp kết quả đo đạc\n\n`;
 reportMd += `| STT | Luồng kiểm thử | Mục tiêu | Mức tải (CCU) | Thời gian chạy | Tổng Requests | P95 Duration | Tỷ lệ lỗi | Trạng thái |\n`;
 reportMd += `|---|---|---|---|---:|---:|---:|---:|:---:|\n`;

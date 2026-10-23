@@ -1,6 +1,6 @@
 {
   "summary": {
-    "updated": "2026-10-23T10:02:40.442Z",
+    "updated": "2026-10-23T11:04:27.074Z",
     "kind": "Sổ thống nhất theo ID; đồng bộ kết quả có bằng chứng, không chạy test",
     "environment": {
       "url": "https://hopkhonggiay.ddns.net",
@@ -9,19 +9,19 @@
     },
     "total": 2940,
     "counts": {
-      "HAS_RESULT": 2165,
-      "INVALIDATED": 30,
-      "NOT_RUN": 257,
+      "HAS_RESULT": 2213,
+      "INVALIDATED": 12,
+      "NOT_RUN": 227,
       "UNCONFIRMED": 136
     },
     "resultCounts": {
-      "PASS": 1230,
-      "OBSERVED": 35,
-      "FAIL": 245,
-      "BLOCKED": 493,
+      "PASS": 1248,
+      "OBSERVED": 41,
+      "FAIL": 251,
+      "BLOCKED": 511,
       "RECORDED": 162
     },
-    "updatedK": 4,
+    "updatedK": 65,
     "sourceCutoff": "2026-10-16T08:06:37.964Z",
     "canonicalSource": "results/RUN-STATUS.json",
     "registry": "results/EXECUTION-REGISTRY.json",
@@ -3811,9 +3811,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_PH_01",
@@ -6027,10 +6025,7 @@
           "source": "results/w1-p3-ph-2026-10-14T08-13-21/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại",
-      "dispositionClosed": "2026-10-23"
+      ]
     },
     {
       "id": "HKG_PH_99",
@@ -6755,16 +6750,14 @@
       "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_128.png"
       ],
       "measuredAt": "2026-10-22T06:11:51.263Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_129",
@@ -6829,16 +6822,14 @@
       "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_132.png"
       ],
       "measuredAt": "2026-10-22T06:11:51.263Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_133",
@@ -6867,16 +6858,14 @@
       "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_134.png"
       ],
       "measuredAt": "2026-10-22T06:11:51.263Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_135",
@@ -6925,9 +6914,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_PH_138",
@@ -6956,16 +6943,14 @@
       "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_139.png"
       ],
       "measuredAt": "2026-10-22T06:11:51.263Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_140",
@@ -6976,7 +6961,7 @@
       "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
@@ -6986,9 +6971,7 @@
         "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_140.png"
       ],
       "measuredAt": "2026-10-22T06:11:51.263Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_PH_141",
@@ -9313,9 +9296,7 @@
           "source": "results/w1-p2-km-2026-10-12T15-03-30/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại"
+      ]
     },
     {
       "id": "HKG_KM_94",
@@ -9348,9 +9329,7 @@
           "source": "results/w1-p1-km-2026-10-12T12-31-45/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại"
+      ]
     },
     {
       "id": "HKG_KM_95",
@@ -9368,9 +9347,7 @@
           "source": "results/w1-p2-km-2026-10-12T15-03-30/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại"
+      ]
     },
     {
       "id": "HKG_KM_96",
@@ -10243,16 +10220,14 @@
       "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_134.png"
       ],
       "measuredAt": "2026-10-22T06:11:50.749Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_135",
@@ -10389,16 +10364,14 @@
       "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_142.png"
       ],
       "measuredAt": "2026-10-22T06:11:50.749Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_143",
@@ -10445,16 +10418,14 @@
       "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
         "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_145.png"
       ],
       "measuredAt": "2026-10-22T06:11:50.749Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_146",
@@ -10465,7 +10436,7 @@
       "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "NO_EXECUTION_TRAIL",
       "evidence": [
@@ -10475,9 +10446,7 @@
         "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_146.png"
       ],
       "measuredAt": "2026-10-22T06:11:50.749Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_KM_147",
@@ -10833,9 +10802,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_12",
@@ -10848,9 +10815,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_13",
@@ -11277,9 +11242,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_34",
@@ -11794,9 +11757,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_61",
@@ -11809,9 +11770,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_62",
@@ -11824,9 +11783,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_63",
@@ -12073,9 +12030,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_75",
@@ -12088,9 +12043,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_76",
@@ -12103,9 +12056,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_77",
@@ -12190,9 +12141,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DSP_82",
@@ -12780,7 +12729,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T03-31-51/RESULT.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [
         {
           "status": "RECORDED",
@@ -12797,9 +12746,7 @@
         "results/w2-tsp-rest-2026-10-21T03-31-51/evidence/HKG_TSP_14/HKG_TSP_14__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T03:33:16.247Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_15",
@@ -12858,9 +12805,7 @@
           "source": "results/w2-tsp-rest-2026-10-19T08-56-45/BATCH-REPORT.md",
           "line": 51
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_18",
@@ -12973,7 +12918,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T03-31-51/RESULT.json",
       "baseline": "HISTORY",
       "queue": "",
-      "followup": "Đọc điều khoản tương ứng Q-HKG-76 trong decisions; đối chiếu đúng nhánh, đề xuất sửa nếu testcase lệch; kiểm lại khi cần. Không coi việc có mã trong decisions là đủ để chấm PASS.",
+      "followup": "",
       "history": [
         {
           "status": "RECORDED",
@@ -12995,9 +12940,7 @@
         "results/w2-tsp-rest-2026-10-21T03-31-51/evidence/HKG_TSP_22/HKG_TSP_22__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T03:33:16.247Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_23",
@@ -13289,7 +13232,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T03-54-16/RESULT.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [
         {
           "status": "RECORDED",
@@ -13301,9 +13244,7 @@
         "results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_38/HKG_TSP_38__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T04:02:59.937Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_39",
@@ -13314,7 +13255,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T03-54-16/RESULT.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [
         {
           "status": "RECORDED",
@@ -13326,9 +13267,7 @@
         "results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_39/HKG_TSP_39__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T04:02:59.937Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_40",
@@ -13372,7 +13311,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T03-54-16/RESULT.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [
         {
           "status": "RECORDED",
@@ -13384,9 +13323,7 @@
         "results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_41/HKG_TSP_41__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T04:02:59.937Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_42",
@@ -13610,9 +13547,7 @@
           "source": "results/w2-tsp-rest-2026-10-14T08-22-41/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_53",
@@ -13731,9 +13666,7 @@
           "source": "results/w2-p2-2026-10-12T15-16-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại"
+      ]
     },
     {
       "id": "HKG_TSP_60",
@@ -14041,9 +13974,7 @@
           "source": "results/w2-tsp-rest-2026-10-15T10-44-23/BATCH-REPORT.md",
           "line": 161
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_77",
@@ -14355,9 +14286,7 @@
           "source": "results/w2-tsp-rest-2026-10-15T11-40-05/BATCH-REPORT.md",
           "line": 22
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_94",
@@ -14913,9 +14842,7 @@
           "source": "results/w2-tsp-rest-2026-10-15T03-21-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_121",
@@ -15244,7 +15171,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T04-47-30/RESULT.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [
         {
           "status": "BLOCKED",
@@ -15266,9 +15193,7 @@
         "results/w2-tsp-rest-2026-10-21T04-47-30/evidence/HKG_TSP_137/HKG_TSP_137__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T04:57:12.763Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_138",
@@ -15388,9 +15313,7 @@
           "source": "results/w2-tsp-rest-2026-10-15T11-46-44/BATCH-REPORT.md",
           "line": 22
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_143",
@@ -15680,9 +15603,7 @@
           "source": "results/w2-tsp-rest-2026-10-15T11-53-56/BATCH-REPORT.md",
           "line": 22
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TSP_158",
@@ -15712,7 +15633,7 @@
       "source": "results/w2-tsp-rest-2026-10-21T04-47-30/RESULT.json",
       "baseline": "EXCEL",
       "queue": "",
-      "followup": "Đọc giới hạn tại nguồn; bổ sung đúng bước thiếu và artifact. Câu hỏi đã đóng đối chiếu decisions, câu còn mở giữ chờ QA; không suy toàn bộ case đã đạt.",
+      "followup": "",
       "history": [
         {
           "status": "BLOCKED",
@@ -15734,9 +15655,7 @@
         "results/w2-tsp-rest-2026-10-21T04-47-30/evidence/HKG_TSP_159/HKG_TSP_159__ket-qua.png"
       ],
       "measuredAt": "2026-10-21T04:57:12.763Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      "blockedCause": null
     },
     {
       "id": "HKG_TSP_160",
@@ -18022,9 +17941,7 @@
           "source": "results/w2-vdp-rest-2026-10-20T02-44-46/BATCH-REPORT.md",
           "line": 53
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_VDP_75",
@@ -18062,9 +17979,7 @@
           "source": "results/w2-vdp-rest-2026-10-20T02-44-46/BATCH-REPORT.md",
           "line": 57
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_VDP_76",
@@ -18435,9 +18350,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_05",
@@ -18460,9 +18373,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_06",
@@ -18485,9 +18396,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_07",
@@ -18625,9 +18534,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_MC_13",
@@ -19145,9 +19052,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_34",
@@ -19170,9 +19075,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_35",
@@ -19195,9 +19098,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_MC_36",
@@ -19368,9 +19269,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_43",
@@ -19416,9 +19315,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_45",
@@ -19533,9 +19430,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_50",
@@ -19667,9 +19562,7 @@
           "source": "results/wave3-mc-p1-rerun-2026-10-12T11-11-04/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_54",
@@ -19786,9 +19679,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_58",
@@ -20073,9 +19964,7 @@
           "source": "results/wave3-mc-low-rerun-2026-10-12T14-46-04/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_68",
@@ -20141,9 +20030,7 @@
           "source": "results/wave3-mc-low-rerun-2026-10-12T14-50-49/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_70",
@@ -20435,9 +20322,7 @@
           "source": "results/wave3-mc-low-rerun-2026-10-12T14-50-49/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_79",
@@ -20503,9 +20388,7 @@
           "source": "results/wave3-mc-low-rerun-2026-10-12T14-50-49/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_MC_81",
@@ -20739,9 +20622,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_89",
@@ -20764,9 +20645,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_90",
@@ -20836,9 +20715,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_94",
@@ -21062,9 +20939,7 @@
           "source": "results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MC_102",
@@ -21520,9 +21395,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_17",
@@ -21644,9 +21517,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_21",
@@ -21669,9 +21540,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_22",
@@ -21714,9 +21583,7 @@
           "source": "results/wave3-uq-rerun-2026-10-12T14-35-40/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_23",
@@ -21820,9 +21687,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_26",
@@ -21954,9 +21819,7 @@
           "source": "results/wave3-uq-rerun-2026-10-12T14-35-40/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_30",
@@ -22203,9 +22066,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_39",
@@ -22228,9 +22089,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_40",
@@ -22309,9 +22168,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_43",
@@ -22334,10 +22191,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành",
-      "dispositionClosed": "2026-10-23"
+      ]
     },
     {
       "id": "HKG_UQ_44",
@@ -22360,9 +22214,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_UQ_45",
@@ -22405,9 +22257,7 @@
           "source": "results/wave3-uq-rerun-2026-10-12T14-35-40/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_46",
@@ -22536,9 +22386,7 @@
           "source": "results/wave3-uq-rerun-2026-10-12T14-35-40/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_49",
@@ -22706,9 +22554,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_55",
@@ -22764,9 +22610,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_UQ_57",
@@ -23130,9 +22974,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_70",
@@ -23160,9 +23002,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_71",
@@ -23190,9 +23030,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_UQ_72",
@@ -23302,9 +23140,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_78",
@@ -23385,9 +23221,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_80",
@@ -23499,9 +23333,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_84",
@@ -23524,9 +23356,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_UQ_85",
@@ -23554,9 +23384,7 @@
           "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_UQ_86",
@@ -23691,9 +23519,7 @@
           "source": "results/wave3-dh-2026-10-12T12-18-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_04",
@@ -23716,9 +23542,7 @@
           "source": "results/wave3-dh-2026-10-12T12-18-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DHP_05",
@@ -23853,9 +23677,7 @@
           "source": "results/wave3-dh-2026-10-12T12-18-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DHP_10",
@@ -23929,9 +23751,7 @@
           "source": "results/wave3-dh-2026-10-12T12-18-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DHP_13",
@@ -23982,9 +23802,7 @@
           "source": "results/wave3-dh-2026-10-12T12-18-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DHP_15",
@@ -24106,9 +23924,7 @@
           "source": "results/wave3-dh-end-2026-10-13T06-21-39/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_19",
@@ -24365,9 +24181,7 @@
           "source": "results/wave3-dh-end-2026-10-13T06-21-39/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_28",
@@ -24390,9 +24204,7 @@
           "source": "results/wave3-dh-timer-2026-10-12T12-30-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_DHP_29",
@@ -25254,9 +25066,7 @@
           "source": "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_58",
@@ -25284,9 +25094,7 @@
           "source": "results/wave3-dh-team-2026-10-12T14-06-11/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_59",
@@ -25380,9 +25188,7 @@
           "source": "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_62",
@@ -25844,9 +25650,7 @@
           "source": "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_76",
@@ -25879,9 +25683,7 @@
           "source": "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_77",
@@ -26230,9 +26032,7 @@
           "source": "results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_85",
@@ -26280,10 +26080,7 @@
           "source": "results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng",
-      "dispositionClosed": "2026-10-23"
+      ]
     },
     {
       "id": "HKG_DHP_86",
@@ -26427,9 +26224,7 @@
           "source": "results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DHP_89",
@@ -27275,9 +27070,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_05",
@@ -27323,9 +27116,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_07",
@@ -27547,9 +27338,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_16",
@@ -27901,9 +27690,7 @@
           "source": "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_30",
@@ -27931,9 +27718,7 @@
           "source": "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_31",
@@ -28307,9 +28092,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_44",
@@ -28587,9 +28370,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_55",
@@ -28686,9 +28467,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_59",
@@ -28767,9 +28546,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_62",
@@ -28935,9 +28712,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_DBP_69",
@@ -28960,9 +28735,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_70",
@@ -29008,9 +28781,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_72",
@@ -29033,9 +28804,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_73",
@@ -29058,9 +28827,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_74",
@@ -29106,9 +28873,7 @@
           "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_76",
@@ -29212,9 +28977,7 @@
           "source": "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_82",
@@ -29316,9 +29079,7 @@
           "source": "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_86",
@@ -29430,9 +29191,7 @@
           "source": "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_DBP_90",
@@ -30766,16 +30525,14 @@
       "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đọc điều khoản tương ứng Q-HKG-146, Q-HKG-49 trong decisions; đối chiếu đúng nhánh, đề xuất sửa nếu testcase lệch; kiểm lại khi cần. Không coi việc có mã trong decisions là đủ để chấm PASS.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
         "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_06/HKG_QTP_06__panel.png"
       ],
       "measuredAt": "2026-10-21T05:31:52.325Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_07",
@@ -30805,7 +30562,7 @@
       "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đọc điều khoản tương ứng Q-HKG-146 trong decisions; đối chiếu đúng nhánh, đề xuất sửa nếu testcase lệch; kiểm lại khi cần. Không coi việc có mã trong decisions là đủ để chấm PASS.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
@@ -30813,9 +30570,7 @@
         "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_08/HKG_QTP_08__quan-ly.png"
       ],
       "measuredAt": "2026-10-21T05:31:52.325Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_09",
@@ -30826,7 +30581,7 @@
       "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
@@ -30836,9 +30591,7 @@
         "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_09/HKG_QTP_09__cho-panel.png"
       ],
       "measuredAt": "2026-10-21T05:31:52.325Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_10",
@@ -30849,16 +30602,14 @@
       "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
         "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_10/HKG_QTP_10__da-huy.png"
       ],
       "measuredAt": "2026-10-21T05:31:52.325Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_11",
@@ -30979,7 +30730,7 @@
       "source": "results/w4-qtp-a-2026-10-21T05-38-28/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
@@ -30987,9 +30738,7 @@
         "results/w4-qtp-a-2026-10-21T05-38-28/evidence/HKG_QTP_17/HKG_QTP_17__sau-duyet-tl30.png"
       ],
       "measuredAt": "2026-10-21T05:38:28.801Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_18",
@@ -31019,7 +30768,7 @@
       "source": "results/w4-qtp-a-2026-10-21T05-38-28/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
@@ -31027,9 +30776,7 @@
         "results/w4-qtp-a-2026-10-21T05-38-28/evidence/HKG_QTP_19/HKG_QTP_19__tim-nd1.png"
       ],
       "measuredAt": "2026-10-21T05:38:28.801Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_20",
@@ -31131,7 +30878,7 @@
       "source": "results/w4-qtp-a-2026-10-21T05-41-35/RESULT.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đối chiếu kỳ vọng, quyết định và artifact của đúng ID. Case được thiết kế chỉ ghi nhận thì giữ RECORDED và đóng đầu việc hồ sơ sau xác minh; nhánh chấm được phải đo, thiếu nghiệp vụ đưa QA chốt.",
+      "followup": "",
       "history": [],
       "reasonCode": "INVALIDATED_ONLY",
       "evidence": [
@@ -31139,9 +30886,7 @@
         "results/w4-qtp-a-2026-10-21T05-41-35/evidence/HKG_QTP_26/HKG_QTP_26__dropdown.png"
       ],
       "measuredAt": "2026-10-21T05:41:35.181Z",
-      "blockedCause": null,
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      "blockedCause": null
     },
     {
       "id": "HKG_QTP_27",
@@ -31185,9 +30930,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_30",
@@ -31405,9 +31148,7 @@
           "source": "results/w4-qtp-a-2026-10-16T06-52-07/BATCH-REPORT.md",
           "line": 50
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_QTP_41",
@@ -31425,9 +31166,7 @@
           "source": "results/w4-qtp-a-2026-10-16T06-52-07/BATCH-REPORT.md",
           "line": 54
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_QTP_42",
@@ -31445,9 +31184,7 @@
           "source": "results/w4-qtp-a-2026-10-16T06-52-07/BATCH-REPORT.md",
           "line": 58
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_QTP_43",
@@ -31660,9 +31397,7 @@
           "source": "results/w4-qtp-a-2026-10-16T06-52-07/BATCH-REPORT.md",
           "line": 42
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_QTP_53",
@@ -31698,9 +31433,7 @@
           "source": "results/w4-qtp-a-2026-10-16T06-52-07/BATCH-REPORT.md",
           "line": 46
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_QTP_55",
@@ -32194,9 +31927,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_80",
@@ -32245,9 +31976,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_83",
@@ -32419,9 +32148,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_91",
@@ -32434,9 +32161,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_92",
@@ -32449,9 +32174,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_93",
@@ -32620,9 +32343,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_102",
@@ -32635,9 +32356,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_103",
@@ -32650,9 +32369,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_QTP_104",
@@ -32707,9 +32424,7 @@
       "queue": "QTP 56–106 đo lại · STOPPED_BY_USER",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TLP_145",
@@ -35008,9 +34723,7 @@
           "source": "results/w5-P0P1P2P3-2026-10-13T15-42-52/results.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_MP_39",
@@ -35764,14 +35477,20 @@
     {
       "id": "HKG_MP_62",
       "module": "Mẫu phiếu",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn DATA rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_62/MP_62__sau-luu-nhap.png",
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_62/MP_62__loi.png"
+      ],
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "blockedCause": "DATA"
     },
     {
       "id": "HKG_MP_63",
@@ -36140,62 +35859,87 @@
     {
       "id": "HKG_MP_76",
       "module": "Mẫu phiếu",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn TOOL rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_76/MP_76__loi.png"
+      ],
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "blockedCause": "TOOL"
     },
     {
       "id": "HKG_MP_77",
       "module": "Mẫu phiếu",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn TOOL rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_77/MP_77__loi.png"
+      ],
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "blockedCause": "TOOL"
     },
     {
       "id": "HKG_MP_78",
       "module": "Mẫu phiếu",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_78/MP_78__dropdown.png"
+      ],
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_MP_79",
       "module": "Mẫu phiếu",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_79/MP_79__dropdown-sau-xoa.png"
+      ],
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_MP_80",
       "module": "Mẫu phiếu",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-22T06-27-35/evidence/MP_80/MP_80__dropdown-tieu-de-moi.png"
+      ],
+      "measuredAt": "2026-10-22T06:27:35.314Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_MP_81",
@@ -37941,26 +37685,37 @@
     {
       "id": "HKG_PLQ_78",
       "module": "Phiếu - Danh sách & form",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "OBSERVED",
+      "source": "results/file-boundary-2026-10-22T08-05-34/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_PLQ_78/HKG_PLQ_78__plq-78.png"
+      ],
+      "measuredAt": "2026-10-22T08:05:34.886Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLQ_79",
       "module": "Phiếu - Danh sách & form",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "OBSERVED",
+      "source": "results/file-boundary-2026-10-22T08-17-24/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-17-24/evidence/HKG_PLQ_79/HKG_PLQ_79__plq-79-mib.png",
+        "results/file-boundary-2026-10-22T08-17-24/evidence/HKG_PLQ_79/HKG_PLQ_79__plq-79-e6.png"
+      ],
+      "measuredAt": "2026-10-22T08:17:24.615Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLQ_80",
@@ -38695,14 +38450,22 @@
     {
       "id": "HKG_PLQ_121",
       "module": "Phiếu - Danh sách & form",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "FAIL",
+      "source": "results/w5-plq-a-2026-10-22T09-15-37/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Potential Failure; phân loại và QA xác nhận",
+      "history": [],
+      "evidence": [
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__sau-hoan-thanh.png",
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__sau-huy.png",
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__danh-sach.png",
+        "results/w5-plq-a-2026-10-22T09-15-37/evidence/PLQ_121/PLQ_121__mo-lai.png"
+      ],
+      "measuredAt": "2026-10-22T09:15:37.276Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLQ_122",
@@ -40033,9 +39796,7 @@
           "source": "results/w5-P0-2026-10-12T15-26-49/results.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại"
+      ]
     },
     {
       "id": "HKG_PLB_59",
@@ -40323,14 +40084,19 @@
     {
       "id": "HKG_PLB_75",
       "module": "Phiếu - Biểu quyết & kết quả",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "FAIL",
+      "source": "results/w5-plb-2026-10-22T09-13-54/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Potential Failure; phân loại và QA xác nhận",
+      "history": [],
+      "evidence": [
+        "results/w5-plb-2026-10-22T09-13-54/evidence/PLB_75/PLB_75__chi-tiet.png"
+      ],
+      "measuredAt": "2026-10-22T09:13:55.039Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLB_76",
@@ -40426,26 +40192,38 @@
     {
       "id": "HKG_PLP_01",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-23T10-00-14/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_01/PLP_01__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_01/PLP_01__loi.png"
+      ],
+      "measuredAt": "2026-10-23T10:00:14.743Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_02",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-23T10-00-14/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_02/PLP_02__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-23T10-00-14/evidence/PLP_02/PLP_02__loi.png"
+      ],
+      "measuredAt": "2026-10-23T10:00:14.743Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_03",
@@ -40465,16 +40243,16 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "OBSERVED",
-      "source": "results/plp50-verified-2026-10-21T03-52-29/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_04/PLP_04__form-tao-moi.png",
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_04/PLP_04__form-phieu-chua-co-id.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_04/PLP_04__form-tao-moi.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_04/PLP_04__form-phieu-chua-co-id.png"
       ],
-      "measuredAt": "2026-10-21T03:52:30.889Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40483,17 +40261,17 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "FAIL",
-      "source": "results/w5-plp-2026-10-21T08-58-51/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "Potential Failure; phân loại và QA xác nhận",
       "history": [],
       "evidence": [
-        "results/w5-plp-2026-10-21T08-58-51/evidence/PLP_05/PLP_05__tab-noi-dung.png",
-        "results/w5-plp-2026-10-21T08-58-51/evidence/PLP_05/PLP_05__khoi-phieu-nd1.png",
-        "results/w5-plp-2026-10-21T08-58-51/evidence/PLP_05/PLP_05__sau-luu-nd1.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__tab-noi-dung.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__khoi-phieu-nd1.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__sau-luu-nd1.png"
       ],
-      "measuredAt": "2026-10-21T08:58:53.317Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40502,7 +40280,7 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "PASS",
-      "source": "results/ready-wave5-2026-10-16T06-59-35/results.json",
+      "source": "results/w5-plp-2026-10-20T11-18-07/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
       "followup": "",
@@ -40522,7 +40300,13 @@
           "source": "results/ready-wave5-2026-10-16T06-59-35/BATCH-REPORT.md",
           "line": 33
         }
-      ]
+      ],
+      "evidence": [
+        "results/w5-plp-2026-10-20T11-18-07/evidence/PLP_06/PLP_06__ngan-keo.png",
+        "results/w5-plp-2026-10-20T11-18-07/evidence/PLP_06/PLP_06__sau-huy.png"
+      ],
+      "measuredAt": "2026-10-20T11:18:07.420Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLP_07",
@@ -40530,16 +40314,16 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "BLOCKED",
-      "source": "results/w5-plp-2026-10-21T09-13-17/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
       "followup": "Gỡ chặn ENV rồi chạy lại",
       "history": [],
       "evidence": [
-        "results/w5-plp-2026-10-21T09-13-17/evidence/PLP_07/PLP_07__ngan-keo-loc.png",
-        "results/w5-plp-2026-10-21T09-13-17/evidence/PLP_07/PLP_07__loi.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_07/PLP_07__ngan-keo-loc.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_07/PLP_07__loi.png"
       ],
-      "measuredAt": "2026-10-21T09:13:19.498Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": "ENV"
     },
     {
@@ -40575,18 +40359,23 @@
       "module": "Phiếu trong phiên",
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
-      "status": "BLOCKED",
-      "source": "results/ready-wave5-2026-10-16T06-54-11/results.json",
+      "status": "PASS",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
-      "followup": "Gỡ chặn rồi chạy tiếp",
+      "followup": "",
       "history": [
         {
           "status": "BLOCKED",
           "source": "results/ready-wave5-2026-10-16T06-54-11/BATCH-REPORT.md",
           "line": 34
         }
-      ]
+      ],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_09/PLP_09__tick-bang-tieu-de.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLP_10",
@@ -40594,16 +40383,15 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "FAIL",
-      "source": "results/plp50-verified-2026-10-21T04-36-42/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
       "followup": "Potential Failure; phân loại và QA xác nhận",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T04-36-42/evidence/PLP_10/PLP_10__hai-phieu.png",
-        "results/plp50-verified-2026-10-21T04-36-42/evidence/PLP_10/PLP_10__sau-luu-phien.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_10/PLP_10__hai-phieu.png"
       ],
-      "measuredAt": "2026-10-21T04:36:44.273Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40611,18 +40399,25 @@
       "module": "Phiếu trong phiên",
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
-      "status": "BLOCKED",
-      "source": "results/ready-wave5-2026-10-16T06-54-11/results.json",
+      "status": "PASS",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
-      "followup": "Gỡ chặn rồi chạy tiếp",
+      "followup": "",
       "history": [
         {
           "status": "BLOCKED",
           "source": "results/ready-wave5-2026-10-16T06-54-11/BATCH-REPORT.md",
           "line": 41
         }
-      ]
+      ],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_11/PLP_11__tim-day-du.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_11/PLP_11__tim-chuoi-con.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_11/PLP_11__tim-khong-co.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLP_12",
@@ -40630,15 +40425,15 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "PASS",
-      "source": "results/plp50-verified-2026-10-21T03-52-29/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_12/PLP_12__sau-dong-x.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_12/PLP_12__sau-dong-x.png"
       ],
-      "measuredAt": "2026-10-21T03:52:30.889Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40646,18 +40441,24 @@
       "module": "Phiếu trong phiên",
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
-      "status": "BLOCKED",
-      "source": "results/ready-wave5-2026-10-16T06-54-11/results.json",
+      "status": "FAIL",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
-      "followup": "Gỡ chặn rồi chạy tiếp",
+      "followup": "Potential Failure; phân loại và QA xác nhận",
       "history": [
         {
           "status": "BLOCKED",
           "source": "results/ready-wave5-2026-10-16T06-54-11/BATCH-REPORT.md",
           "line": 48
         }
-      ]
+      ],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_13/PLP_13__sau-xac-nhan.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_13/PLP_13__mo-lai.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_PLP_14",
@@ -40665,15 +40466,15 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "FAIL",
-      "source": "results/w5-plp-2026-10-21T09-07-22/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "Potential Failure; phân loại và QA xác nhận",
       "history": [],
       "evidence": [
-        "results/w5-plp-2026-10-21T09-07-22/evidence/PLP_14/PLP_14__noi-su-dung-nd1.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_14/PLP_14__noi-su-dung-nd1.png"
       ],
-      "measuredAt": "2026-10-21T09:07:24.398Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40682,16 +40483,16 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "PASS",
-      "source": "results/plp50-verified-2026-10-21T03-52-29/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_15/PLP_15__nut-1.png",
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_15/PLP_15__nut-2.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_15/PLP_15__nut-1.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_15/PLP_15__nut-2.png"
       ],
-      "measuredAt": "2026-10-21T03:52:30.889Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40743,16 +40544,16 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "PASS",
-      "source": "results/w5-plp-2026-10-21T08-19-38/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/w5-plp-2026-10-21T08-19-38/evidence/PLP_17/PLP_17__dong-bo-bat.png",
-        "results/w5-plp-2026-10-21T08-19-38/evidence/PLP_17/PLP_17__hai-nhom-dong-bo.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_17/PLP_17__dong-bo-bat.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_17/PLP_17__hai-nhom-dong-bo.png"
       ],
-      "measuredAt": "2026-10-21T08:19:40.271Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40761,15 +40562,15 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "OBSERVED",
-      "source": "results/plp50-verified-2026-10-21T03-52-29/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_18/PLP_18__thanh-phan-dong-bo.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_18/PLP_18__thanh-phan-dong-bo.png"
       ],
-      "measuredAt": "2026-10-21T03:52:30.889Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40802,18 +40603,18 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "PASS",
-      "source": "results/w5-plp-2026-10-21T08-38-46/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/w5-plp-2026-10-21T08-38-46/evidence/PLP_21/PLP_21__tat-dong-bo.png",
-        "results/w5-plp-2026-10-21T08-38-46/evidence/PLP_21/PLP_21__danh-sach-chu-tri-them-tay.png",
-        "results/w5-plp-2026-10-21T08-38-46/evidence/PLP_21/PLP_21__danh-sach-thanh-vien-them-tay.png",
-        "results/w5-plp-2026-10-21T08-38-46/evidence/PLP_21/PLP_21__hoan-thanh.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__tat-dong-bo.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__danh-sach-chu-tri-them-tay.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__danh-sach-thanh-vien-them-tay.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_21/PLP_21__hoan-thanh.png"
       ],
-      "measuredAt": "2026-10-21T08:38:49.546Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40846,15 +40647,15 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "PASS",
-      "source": "results/plp50-verified-2026-10-21T03-52-29/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "PLP các nhánh độc lập còn đủ dữ liệu · NEEDS_REVIEW",
       "followup": "",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_24/PLP_24__sau-huy.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_24/PLP_24__sau-huy.png"
       ],
-      "measuredAt": "2026-10-21T03:52:30.889Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40862,16 +40663,16 @@
       "module": "Phiếu trong phiên",
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
-      "status": "PASS",
-      "source": "results/plp50-verified-2026-10-21T03-52-29/results.json",
+      "status": "FAIL",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "",
+      "followup": "Potential Failure; phân loại và QA xác nhận",
       "history": [],
       "evidence": [
-        "results/plp50-verified-2026-10-21T03-52-29/evidence/PLP_25/PLP_25__trong-hoan-thanh.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_25/PLP_25__trong-hoan-thanh.png"
       ],
-      "measuredAt": "2026-10-21T03:52:30.889Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": null
     },
     {
@@ -40952,15 +40753,15 @@
       "execution": "HAS_RESULT",
       "label": "Đã có kết quả trong workbook/nguồn chốt",
       "status": "BLOCKED",
-      "source": "results/w5-plp-2026-10-21T09-22-37/results.json",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
       "followup": "Gỡ chặn DATA rồi chạy lại",
       "history": [],
       "evidence": [
-        "results/w5-plp-2026-10-21T09-22-37/evidence/PLP_32/PLP_32__loi.png"
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_32/PLP_32__loi.png"
       ],
-      "measuredAt": "2026-10-21T09:22:39.539Z",
+      "measuredAt": "2026-10-22T08:44:45.609Z",
       "blockedCause": "DATA"
     },
     {
@@ -40978,14 +40779,20 @@
     {
       "id": "HKG_PLP_34",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_34/PLP_34__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_34/PLP_34__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_35",
@@ -41046,110 +40853,164 @@
     {
       "id": "HKG_PLP_37",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_37/PLP_37__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_37/PLP_37__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_38",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_38/PLP_38__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_38/PLP_38__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_39",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_39/PLP_39__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_39/PLP_39__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_40",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_40/PLP_40__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_40/PLP_40__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_41",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_41/PLP_41__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_41/PLP_41__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_42",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_42/PLP_42__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_42/PLP_42__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_43",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_43/PLP_43__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_43/PLP_43__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_44",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_44/PLP_44__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_44/PLP_44__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_45",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_45/PLP_45__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_45/PLP_45__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_46",
@@ -41238,26 +41099,38 @@
     {
       "id": "HKG_PLP_49",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_49/PLP_49__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_49/PLP_49__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_50",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_50/PLP_50__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_50/PLP_50__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_51",
@@ -41274,26 +41147,38 @@
     {
       "id": "HKG_PLP_52",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_52/PLP_52__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_52/PLP_52__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_53",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-22T08-44-44/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_53/PLP_53__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_53/PLP_53__loi.png"
+      ],
+      "measuredAt": "2026-10-22T08:44:45.609Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_54",
@@ -41322,14 +41207,20 @@
     {
       "id": "HKG_PLP_56",
       "module": "Phiếu trong phiên",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w5-plp-2026-10-23T02-42-33/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn ENV rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w5-plp-2026-10-23T02-42-33/evidence/PLP_56/PLP_56__sau-gan-phieu.png",
+        "results/w5-plp-2026-10-23T02-42-33/evidence/PLP_56/PLP_56__loi.png"
+      ],
+      "measuredAt": "2026-10-23T02:42:33.318Z",
+      "blockedCause": "ENV"
     },
     {
       "id": "HKG_PLP_57",
@@ -41354,9 +41245,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_PLP_58",
@@ -41502,9 +41391,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_03",
@@ -41560,9 +41447,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_05",
@@ -41631,9 +41516,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_08",
@@ -41819,9 +41702,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_15",
@@ -41834,9 +41715,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_16",
@@ -41877,9 +41756,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_18",
@@ -41892,9 +41769,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_19",
@@ -41907,9 +41782,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_20",
@@ -41922,9 +41795,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_21",
@@ -41937,9 +41808,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_22",
@@ -41952,20 +41821,18 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_23",
       "module": "Giấy mời & Email",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/closeout-current-20261020/CURRENT-RESULTS.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "FAIL",
+      "source": "results/w6-gme-p1-2026-10-23T10-28-03/results.json",
       "baseline": "HISTORY",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "Potential Failure; phân loại và QA xác nhận",
       "history": [
         {
           "status": "FAIL",
@@ -41987,7 +41854,12 @@
           "source": "results/w6-gme-p1-2026-10-13T07-56-29/results.json",
           "line": 0
         }
-      ]
+      ],
+      "evidence": [
+        "results/w6-gme-p1-2026-10-23T10-28-03/evidence/HKG_GME_23/HKG_GME_23__thong-bao.png"
+      ],
+      "measuredAt": "2026-10-23T10:28:03.721Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_24",
@@ -42056,9 +41928,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_27",
@@ -42255,9 +42125,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_31",
@@ -42270,9 +42138,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_32",
@@ -42285,9 +42151,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_33",
@@ -42300,9 +42164,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_34",
@@ -42343,9 +42205,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_36",
@@ -42358,9 +42218,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_37",
@@ -42373,9 +42231,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_38",
@@ -42388,9 +42244,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_39",
@@ -42403,9 +42257,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_40",
@@ -42446,9 +42298,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_42",
@@ -42489,9 +42339,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_44",
@@ -42504,9 +42352,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_45",
@@ -42519,9 +42365,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_46",
@@ -42562,9 +42406,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_48",
@@ -42577,9 +42419,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_49",
@@ -42592,9 +42432,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_50",
@@ -43010,26 +42848,37 @@
     {
       "id": "HKG_GME_62",
       "module": "Giấy mời & Email",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "OBSERVED",
+      "source": "results/file-boundary-2026-10-22T08-05-34/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_62/HKG_GME_62__50e6.png",
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_62/HKG_GME_62__50mib.png"
+      ],
+      "measuredAt": "2026-10-22T08:05:34.886Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_63",
       "module": "Giấy mời & Email",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "OBSERVED",
+      "source": "results/file-boundary-2026-10-22T08-05-34/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_63/HKG_GME_63__vuot-ca-hai.png"
+      ],
+      "measuredAt": "2026-10-22T08:05:34.886Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_GME_64",
@@ -43113,9 +42962,7 @@
           "source": "results/w6-gme-p2-2026-10-14T08-03-51/results.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_GME_67",
@@ -43342,9 +43189,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_76",
@@ -43495,9 +43340,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_83",
@@ -43510,9 +43353,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_84",
@@ -43636,9 +43477,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_90",
@@ -43707,9 +43546,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_93",
@@ -43750,9 +43587,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_95",
@@ -43776,14 +43611,19 @@
     {
       "id": "HKG_GME_96",
       "module": "Giấy mời & Email",
-      "execution": "NOT_RUN",
-      "label": "Chưa có kết quả thực thi",
-      "status": "NOT_RUN",
-      "source": "Workbook / investigation.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "BLOCKED",
+      "source": "results/w6-gme-p1-2026-10-23T03-03-45/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Kiểm điều kiện và phạm vi được phép trước khi chạy",
-      "history": []
+      "followup": "Gỡ chặn FEATURE rồi chạy lại",
+      "history": [],
+      "evidence": [
+        "results/w6-gme-p1-2026-10-23T03-03-45/evidence/HKG_GME_96/HKG_GME_96__form-giay-moi.png"
+      ],
+      "measuredAt": "2026-10-23T03:03:45.783Z",
+      "blockedCause": "FEATURE"
     },
     {
       "id": "HKG_GME_97",
@@ -43824,9 +43664,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_99",
@@ -43839,9 +43677,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_100",
@@ -43854,9 +43690,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_101",
@@ -43906,9 +43740,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_104",
@@ -43921,9 +43753,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_105",
@@ -43936,9 +43766,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_106",
@@ -43987,9 +43815,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_109",
@@ -44033,9 +43859,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_112",
@@ -44048,9 +43872,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_113",
@@ -44091,9 +43913,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_115",
@@ -44106,9 +43926,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_116",
@@ -44121,9 +43939,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_117",
@@ -44136,9 +43952,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_118",
@@ -44151,9 +43965,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_119",
@@ -44166,9 +43978,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_120",
@@ -44181,9 +43991,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_121",
@@ -44196,9 +44004,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_122",
@@ -44211,9 +44017,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_123",
@@ -44226,9 +44030,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_124",
@@ -44259,9 +44061,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_126",
@@ -44274,9 +44074,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_127",
@@ -44289,9 +44087,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_128",
@@ -44304,9 +44100,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_129",
@@ -44319,9 +44113,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_130",
@@ -44334,9 +44126,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_131",
@@ -44349,9 +44139,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_132",
@@ -44364,9 +44152,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_133",
@@ -44379,9 +44165,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_134",
@@ -44394,9 +44178,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_135",
@@ -44409,9 +44191,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_136",
@@ -44424,9 +44204,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_137",
@@ -44439,9 +44217,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_138",
@@ -44454,9 +44230,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_139",
@@ -44469,9 +44243,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_140",
@@ -44484,9 +44256,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_141",
@@ -44499,9 +44269,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_142",
@@ -44574,9 +44342,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_148",
@@ -44589,9 +44355,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_149",
@@ -44604,9 +44368,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_150",
@@ -44619,9 +44381,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_151",
@@ -44634,9 +44394,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_152",
@@ -44649,9 +44407,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_153",
@@ -44664,9 +44420,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_154",
@@ -44679,9 +44433,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_GME_155",
@@ -44694,9 +44446,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_01",
@@ -44857,9 +44607,7 @@
           "line": 15
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_06",
@@ -44878,9 +44626,7 @@
           "line": 25
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_07",
@@ -45028,9 +44774,7 @@
           "line": 29
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_11",
@@ -46699,9 +46443,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_61",
@@ -46747,9 +46489,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_63",
@@ -47585,9 +47325,7 @@
           "line": 34
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_83",
@@ -47606,9 +47344,7 @@
           "line": 15
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_84",
@@ -48098,9 +47834,7 @@
           "line": 15
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_98",
@@ -48152,9 +47886,7 @@
           "line": 19
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_100",
@@ -48312,9 +48044,7 @@
           "line": 23
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_106",
@@ -48535,9 +48265,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_112",
@@ -48550,9 +48278,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_113",
@@ -48565,9 +48291,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_114",
@@ -48580,9 +48304,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_115",
@@ -48595,9 +48317,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_116",
@@ -48610,9 +48330,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_117",
@@ -48663,9 +48381,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_121",
@@ -48684,9 +48400,7 @@
           "line": 21
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_SDC_122",
@@ -53731,9 +53445,7 @@
           "line": 13
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_51",
@@ -53826,38 +53538,49 @@
     {
       "id": "HKG_TVT_55",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-06-29/BATCH-REPORT.md",
           "line": 55
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_55/HKG_TVT_55__buoc2-sau-huy.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_55/HKG_TVT_55__buoc3-luoi.png"
+      ],
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_56",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-06-29/BATCH-REPORT.md",
           "line": 61
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_56/HKG_TVT_56__buoc3-luoi.png"
+      ],
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_57",
@@ -53974,20 +53697,26 @@
     {
       "id": "HKG_TVT_61",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-11-53/BATCH-REPORT.md",
           "line": 30
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_61/HKG_TVT_61__buoc2-chi-tiet-tep.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_61/HKG_TVT_61__buoc3-chi-tiet-khong-chon.png"
+      ],
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_62",
@@ -54101,14 +53830,19 @@
     {
       "id": "HKG_TVT_65",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-32-46/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-32-46/evidence/HKG_TVT_65/HKG_TVT_65__doi-trung.png"
+      ],
+      "measuredAt": "2026-10-23T10:32:46.624Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_66",
@@ -54131,80 +53865,108 @@
     {
       "id": "HKG_TVT_67",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-32-46/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-11-53/BATCH-REPORT.md",
           "line": 42
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-32-46/evidence/HKG_TVT_67/HKG_TVT_67__buoc3-sau-luu.png"
+      ],
+      "measuredAt": "2026-10-23T10:32:46.624Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_68",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "OBSERVED",
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_68/HKG_TVT_68__goc-1.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_68/HKG_TVT_68__goc-2.png"
+      ],
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_69",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "FAIL",
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
-      "history": []
+      "followup": "Potential Failure; phân loại và QA xác nhận",
+      "history": [],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_69/HKG_TVT_69__xac-nhan-dung-ten.png",
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_69/HKG_TVT_69__f5-doc-lai.png"
+      ],
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_70",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-36-25/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-11-53/BATCH-REPORT.md",
           "line": 48
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-36-25/evidence/HKG_TVT_70/HKG_TVT_70__buoc2-hop-xac-nhan.png"
+      ],
+      "measuredAt": "2026-10-23T10:36:25.685Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_71",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-11-53/BATCH-REPORT.md",
           "line": 54
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_71/HKG_TVT_71__buoc2-hop-xac-nhan.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_71/HKG_TVT_71__buoc3-sau-xoa.png"
+      ],
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_72",
@@ -54227,32 +53989,45 @@
     {
       "id": "HKG_TVT_73",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/ready-tvt-functional-2026-10-15T11-54-45/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "OBSERVED",
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
       "baseline": "NOT_RUN_BASE",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
-      "history": []
+      "followup": "",
+      "history": [],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_73/HKG_TVT_73__xoa-thu-muc-co-tep.png"
+      ],
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_74",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-11-53/BATCH-REPORT.md",
           "line": 60
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc2-tab-B.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc3-tab-A.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc4-tai-xuong.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_74/HKG_TVT_74__buoc5-doi-ten.png"
+      ],
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_75",
@@ -54300,20 +54075,26 @@
     {
       "id": "HKG_TVT_76",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-11-53/BATCH-REPORT.md",
           "line": 66
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_76/HKG_TVT_76__buoc2-tim-tu-goc.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_76/HKG_TVT_76__buoc3-tim-tu-ca-nhan.png"
+      ],
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_77",
@@ -54332,27 +54113,31 @@
           "line": 26
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_78",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-19-37/BATCH-REPORT.md",
           "line": 31
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_78/HKG_TVT_78__tim-chữ-thường.png",
+        "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_78/HKG_TVT_78__tim-không-dấu.png"
+      ],
+      "measuredAt": "2026-10-23T10:41:30.515Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_79",
@@ -54371,63 +54156,80 @@
           "line": 37
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_80",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-19-37/BATCH-REPORT.md",
           "line": 43
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_80/HKG_TVT_80__tim-sao.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_80/HKG_TVT_80__tim-hoi.png"
+      ],
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_81",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-19-37/BATCH-REPORT.md",
           "line": 49
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_81/HKG_TVT_81__buoc2-ket-qua.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_81/HKG_TVT_81__buoc2-dup-thu-muc.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_81/HKG_TVT_81__buoc3-dup-tep.png"
+      ],
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_82",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-19-37/BATCH-REPORT.md",
           "line": 55
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_82/HKG_TVT_82__buoc2-lam-moi-co-tu-khoa.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_82/HKG_TVT_82__buoc4-sau-lam-moi.png"
+      ],
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_83",
@@ -54450,20 +54252,27 @@
     {
       "id": "HKG_TVT_84",
       "module": "Thư viện tài liệu",
-      "execution": "INVALIDATED",
-      "label": "Kết quả bị hủy, cần đo lại",
-      "status": "INVALIDATED",
-      "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json",
+      "execution": "HAS_RESULT",
+      "label": "Đã có kết quả trong workbook/nguồn chốt",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-23T10-50-46/results.json",
       "baseline": "UNCONFIRMED_493",
       "queue": "",
-      "followup": "Đo lại bằng dụng cụ hợp lệ",
+      "followup": "",
       "history": [
         {
           "status": "PASS",
           "source": "results/w6-tvt-p2-2026-10-19T06-19-37/BATCH-REPORT.md",
           "line": 61
         }
-      ]
+      ],
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_84/HKG_TVT_84__buoc2-sau-dua-vao.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_84/HKG_TVT_84__buoc3-dung-chung-admin.png",
+        "results/ready-tvt-functional-2026-10-23T10-50-46/evidence/HKG_TVT_84/HKG_TVT_84__buoc3-dung-chung-chu_tri.png"
+      ],
+      "measuredAt": "2026-10-23T10:50:46.420Z",
+      "blockedCause": null
     },
     {
       "id": "HKG_TVT_85",
@@ -54500,9 +54309,7 @@
           "line": 13
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_87",
@@ -54521,9 +54328,7 @@
           "line": 67
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_88",
@@ -54560,9 +54365,7 @@
           "line": 46
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_90",
@@ -54581,9 +54384,7 @@
           "line": 52
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_91",
@@ -54699,9 +54500,7 @@
           "line": 13
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_96",
@@ -54720,9 +54519,7 @@
           "line": 19
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_97",
@@ -54741,9 +54538,7 @@
           "line": 58
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_98",
@@ -54762,9 +54557,7 @@
           "line": 25
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_99",
@@ -54783,9 +54576,7 @@
           "line": 29
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_100",
@@ -54904,9 +54695,7 @@
           "line": 40
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_109",
@@ -54968,9 +54757,7 @@
           "line": 63
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_TVT_111",
@@ -54989,9 +54776,7 @@
           "line": 33
         }
       ],
-      "reasonCode": "HANDLER_WITHOUT_RESULT",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Có handler, thiếu kết quả"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DN_01",
@@ -55042,9 +54827,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_DN_03",
@@ -55103,9 +54886,7 @@
       "queue": "",
       "followup": "Kiểm tra nguồn và handler theo ID; chỉ phục hồi khi đủ fingerprint, artifact, kết thúc và cleanup. Nếu không đủ, chạy đúng case hiện hành; chưa chạy giữ Unconfirmed.",
       "history": [],
-      "reasonCode": "NO_EXECUTION_TRAIL",
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Không có dấu vết thực thi"
+      "reasonCode": "NO_EXECUTION_TRAIL"
     },
     {
       "id": "HKG_DN_06",
@@ -55196,9 +54977,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_DN_10",
@@ -55254,9 +55033,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_12",
@@ -55284,9 +55061,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_13",
@@ -55411,9 +55186,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_18",
@@ -55441,9 +55214,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_19",
@@ -55657,9 +55428,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_27",
@@ -56003,9 +55772,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_40",
@@ -56317,9 +56084,7 @@
           "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_DN_51",
@@ -56734,9 +56499,7 @@
           "source": "results/w7-tch2-2026-10-13T16-12-46/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu câu hỏi đã đóng"
+      ]
     },
     {
       "id": "HKG_TCH_06",
@@ -56925,9 +56688,7 @@
           "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TCH_14",
@@ -57156,9 +56917,7 @@
           "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TCH_22",
@@ -57313,9 +57072,7 @@
           "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TCH_27",
@@ -57360,9 +57117,7 @@
           "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TCH_29",
@@ -57395,9 +57150,7 @@
           "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_TCH_30",
@@ -57463,9 +57216,7 @@
           "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_TCH_32",
@@ -57671,9 +57422,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_04",
@@ -57706,9 +57455,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_05",
@@ -57820,9 +57567,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_09",
@@ -57878,9 +57623,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_11",
@@ -57913,9 +57656,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_12",
@@ -58103,9 +57844,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_18",
@@ -58171,9 +57910,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_20",
@@ -58206,9 +57943,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_21",
@@ -58274,9 +58009,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_23",
@@ -58309,9 +58042,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_24",
@@ -58344,9 +58075,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_25",
@@ -58379,9 +58108,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_26",
@@ -58503,9 +58230,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_30",
@@ -58538,9 +58263,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_31",
@@ -58573,9 +58296,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_32",
@@ -58967,9 +58688,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Đối chiếu chốt QA và đo lại"
+      ]
     },
     {
       "id": "HKG_LH_47",
@@ -59035,9 +58754,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_49",
@@ -59220,9 +58937,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_55",
@@ -59338,9 +59053,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_LH_59",
@@ -59469,9 +59182,7 @@
           "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_LH_64",
@@ -60144,9 +59855,7 @@
           "source": "results/w7-nth2-2026-10-14T08-05-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_NTH_04",
@@ -60179,9 +59888,7 @@
           "source": "results/w7-nth2-2026-10-14T08-05-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_NTH_05",
@@ -62002,9 +61709,7 @@
           "source": "results/w7-nth2-2026-10-14T08-05-36/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Rà quan sát theo kỳ vọng hiện hành"
+      ]
     },
     {
       "id": "HKG_PQ_01",
@@ -62441,9 +62146,7 @@
           "source": "results/w7-pq2-2026-10-14T08-04-21/RESULT.json",
           "line": 0
         }
-      ],
-      "dispositionSource": "results/catalog-disposition-20261023/DISPOSITION.json",
-      "dispositionGroup": "Bổ sung bằng chứng hoặc bước chưa đo"
+      ]
     },
     {
       "id": "HKG_PQ_19",

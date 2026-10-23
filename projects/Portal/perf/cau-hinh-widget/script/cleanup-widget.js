@@ -1,13 +1,15 @@
 import http from 'k6/http';
 import { check } from 'k6';
+import { LANGSON_TENANTS, LANGSON_USER } from '../../shared-data/langson-tenants.js';
+import { loginSso } from '../../shared-data/sso-login.js';
 
 // ============================================================
 // Dọn dẹp / Hoàn nguyên Widget Trang chủ sau khi chạy test tải
 // Gọi API discard-draft để xóa toàn bộ bản nháp và đưa trang chủ về nguyên bản.
 // ============================================================
 
-const BASE_URL = __ENV.BASE_URL || 'https://qc-test.qchub.vn';
-const USERNAME = __ENV.QC_USER;
+let BASE_URL = '';
+const USERNAME = __ENV.QC_USER || LANGSON_USER;
 const PASSWORD = __ENV.QC_PASS;
 
 if (!USERNAME || !PASSWORD) {
@@ -22,7 +24,7 @@ export const options = {
       executor: 'per-vu-iterations',
       vus: 1,
       iterations: 1,
-      maxDuration: '2m',
+      maxDuration: '15m',
     },
   },
   thresholds: {
@@ -37,25 +39,19 @@ function extractToken(html) {
 }
 
 function doLoginDirect() {
-  const loginUrl = `${BASE_URL}/Login?returnurl=%2FAdmin`;
-  const getLoginRes = http.get(loginUrl, { timeout: '30s' });
-  const token = extractToken(getLoginRes.body);
-
-  const postLoginRes = http.post(
-    loginUrl,
-    {
-      'LoginForm.UserName': USERNAME,
-      'LoginForm.Password': PASSWORD,
-      'LoginForm.RememberMe': 'false',
-      __RequestVerificationToken: token,
-    },
-    { timeout: '30s', redirects: 2 }
-  );
-
-  return postLoginRes.status === 200 && !postLoginRes.body.includes('LoginForm.Password');
+  http.cookieJar().clear(BASE_URL);
+  http.cookieJar().clear('https://auth.qchub.vn');
+  return loginSso(BASE_URL, USERNAME, PASSWORD);
 }
 
 export default function () {
+  for (const base of LANGSON_TENANTS) {
+    BASE_URL = base;
+    discardDraft();
+  }
+}
+
+function discardDraft() {
   console.log(`[CLEANUP] Bắt đầu hoàn nguyên trang chủ ${BASE_URL}...`);
 
   const loggedIn = doLoginDirect();

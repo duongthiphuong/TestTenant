@@ -1,12 +1,13 @@
 import http from 'k6/http';
 import { check } from 'k6';
+import { LANGSON_TENANTS, LANGSON_USER } from '../../shared-data/langson-tenants.js';
+import { loginSso } from '../../shared-data/sso-login.js';
 
 // ============================================================
-// Dọn dẹp tin bài kiểm thử [QA-AUTOTEST] trên qc-test.qchub.vn
+// Dọn tin [QA-AUTOTEST] trên từng tenant Lạng Sơn
 // ============================================================
 
-const BASE_URL = __ENV.TARGET_URL || __ENV.BASE_URL || 'https://qc-test.qchub.vn';
-const USERNAME = __ENV.QC_USER || 'quantriqc';
+const USERNAME = __ENV.QC_USER || LANGSON_USER;
 const PASSWORD = __ENV.QC_PASS || '';
 
 if (!USERNAME || !PASSWORD) {
@@ -20,7 +21,7 @@ export const options = {
       executor: 'per-vu-iterations',
       vus: 1,
       iterations: 1,
-      maxDuration: '5m',
+      maxDuration: '30m',
     },
   },
 };
@@ -31,33 +32,17 @@ function extractToken(html) {
   return m ? m[1] : null;
 }
 
-export default function () {
+function cleanupTenant(BASE_URL) {
+  http.cookieJar().clear(BASE_URL);
+  http.cookieJar().clear('https://auth.qchub.vn');
   console.log(`[CLEANUP] Đăng nhập ${BASE_URL}...`);
-  const loginPageRes = http.get(`${BASE_URL}/Login?returnurl=%2FAdmin`);
-  const loginToken = extractToken(loginPageRes.body);
-
-  const loginRes = http.post(
-    `${BASE_URL}/Login?returnurl=%2FAdmin`,
-    {
-      'LoginForm.UserName': USERNAME,
-      'LoginForm.Password': PASSWORD,
-      'LoginForm.RememberMe': 'false',
-      __RequestVerificationToken: loginToken,
-    },
-    { redirects: 2 }
-  );
-
-  const loginOk = check(loginRes, {
-    'Login successful': (r) => !r.url.includes('/Login'),
-  });
-
-  if (!loginOk) {
-    console.error('[CLEANUP] Đăng nhập thất bại.');
+  if (!loginSso(BASE_URL, USERNAME, PASSWORD)) {
+    console.error(`[CLEANUP] Đăng nhập thất bại ${BASE_URL}`);
     return;
   }
 
   let deletedCount = 0;
-  const MAX_DELETES = 50;
+  const MAX_DELETES = 300;
 
   while (deletedCount < MAX_DELETES) {
     const listUrl = `${BASE_URL}/Admin/EducationTrainingPortal/TinTuc?ten=${encodeURIComponent(TITLE_FILTER)}&sort=newest&page=1&pageSize=100`;
@@ -108,5 +93,11 @@ export default function () {
     }
   }
 
-  console.log(`[CLEANUP] Hoàn tất dọn dẹp. Tổng số bài đã xóa: ${deletedCount}`);
+  console.log(`[CLEANUP] ${BASE_URL}: đã xóa ${deletedCount} bài.`);
+}
+
+export default function () {
+  for (const base of LANGSON_TENANTS) {
+    cleanupTenant(base);
+  }
 }

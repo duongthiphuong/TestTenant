@@ -1,6 +1,8 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { Trend, Rate, Counter } from 'k6/metrics';
+import { LANGSON_USER, tenantForVu } from '../../shared-data/langson-tenants.js';
+import { loginSso } from '../../shared-data/sso-login.js';
 
 // --- Metrics riêng ---
 const viewDuration = new Trend('admin_view_sitelayout_duration', true);
@@ -11,8 +13,8 @@ const failedOperations = new Counter('admin_sitelayout_failed_ops');
 const errorRate = new Rate('admin_sitelayout_error_rate');
 
 // --- Cấu hình môi trường ---
-const BASE_URL = __ENV.TARGET_URL || 'https://qc-test.qchub.vn';
-const USERNAME = __ENV.QC_USER || 'quantriqc';
+let BASE_URL = '';
+const USERNAME = __ENV.QC_USER || LANGSON_USER;
 const PASSWORD = __ENV.QC_PASS || '';
 
 const TEST_MODE = __ENV.TEST_MODE || 'smoke';
@@ -94,27 +96,12 @@ function parseSiteLayoutForm(html) {
 }
 
 export default function () {
-  // 1. Đăng nhập hệ thống Admin
-  const loginPageRes = http.get(`${BASE_URL}/Login?returnurl=%2FAdmin`);
-  const tokenMatch = loginPageRes.body.match(/name="__RequestVerificationToken"[^>]*value="([^"]+)"/i);
-  const loginToken = tokenMatch ? tokenMatch[1] : '';
+  BASE_URL = tenantForVu();
+  if (__ITER === 0) {
+    console.log(`VU ${__VU} cấu hình giao diện trên ${BASE_URL}`);
+  }
 
-  const loginRes = http.post(
-    `${BASE_URL}/Login?returnurl=%2FAdmin`,
-    {
-      'LoginForm.UserName': USERNAME,
-      'LoginForm.Password': PASSWORD,
-      'LoginForm.RememberMe': 'false',
-      __RequestVerificationToken: loginToken,
-    },
-    { redirects: 2 }
-  );
-
-  const loginOk = check(loginRes, {
-    'Admin Login successful (not redirected to /Login)': (r) => !r.url.includes('/Login'),
-  });
-
-  if (!loginOk) {
+  if (!loginSso(BASE_URL, USERNAME, PASSWORD)) {
     errorRate.add(1);
     failedOperations.add(1);
     console.error('Đăng nhập Admin thất bại');
