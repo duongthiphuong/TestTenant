@@ -846,3 +846,5 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Case:** `INT02_100`, `INT02_102` · **Chạy lại:** như L-65
 
 **Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_100`, `INT02_102` — đối chứng cùng lượt: hồ sơ đã qua khối thì admin khối có nút thao tác
+
+**Recheck 2026-10-22:** vẫn còn, cùng triệu chứng. `INT02_100` và `INT02_102` Failed 3/3. Hồ sơ `KN-20261022-5BCDDE23` đang ở Ủy ban MTTQ tỉnh / B1, chưa qua HĐND và UBND: cả `QA-AT-admin-hdnd` và `QA-AT-admin-ubnd` gọi `GET /api/app/petition/{id}` đều HTTP 200, thân có đúng mã hồ sơ; danh sách lọc theo mã có hồ sơ; trang chi tiết mở được, không có nút thao tác. Đối chứng cùng lượt: hồ sơ đã tới HĐND tỉnh thì admin HĐND xem được và có nút B3; hồ sơ đã tới UBND tỉnh thì admin UBND xem được và có nút B4. Chứng nhân `INT02_118` (Viewer tỉnh xem hồ sơ đang ở MTTQ) vẫn Passed. Bằng chứng: `results/phanquyen/202610221822-recheck-l68/`. ADO vẫn chưa có work item để comment.
