@@ -67,6 +67,17 @@ function executeK6(name, scriptPath, args, target, vusDesc) {
 const qcPass = process.env.QC_PASS || '';
 const ssoPass = process.env.SSO_PASS || process.env.QC_PASS || '';
 
+function readAccountLabel(label) {
+  const accountFile = path.resolve(root, '../account.md');
+  if (!fs.existsSync(accountFile)) return '';
+  const text = fs.readFileSync(accountFile, 'utf8');
+  const match = text.match(new RegExp('^' + label + ':\\s*(.+)$', 'm'));
+  return match ? match[1].trim() : '';
+}
+
+// qc-test dùng tài khoản quantriqc, không dùng mật khẩu tenant trường.
+const tkbPass = process.env.QC_TEST_PASS || readAccountLabel('QcTestPassword');
+
 // -------------------------------------------------------------
 // Luồng 1: Đọc tin tức công khai (600 CCU / 5 phút)
 // -------------------------------------------------------------
@@ -107,19 +118,34 @@ spawnSync(k6Bin, [
 // -------------------------------------------------------------
 // Luồng 3: Tạo Thời khóa biểu (4 CCU)
 // -------------------------------------------------------------
-executeK6(
-  '3. Tạo Thời khóa biểu',
-  path.join(root, 'tao-tkb/script/create-tkb-qc.js'),
-  [
-    '-e', 'QC_USER=quantriqc',
-    '-e', `QC_PASS=${qcPass}`,
-    '-e', 'TEST_MODE=load',
-    '-e', 'TARGET_CCU=4',
-    '-e', 'TKB_CONFIG_ID=76b1cad2-59a9-4e7c-a35e-a56a35e71530',
-  ],
-  'https://qc-test.qchub.vn',
-  '4 CCU'
-);
+if (!tkbPass) {
+  console.error('Thiếu QcTestPassword trong account.md (hoặc QC_TEST_PASS). Bỏ qua thời khóa biểu, không dùng mật khẩu tenant trường.');
+  suiteResults.push({
+    name: '3. Tạo Thời khóa biểu',
+    target: 'https://qc-test.qchub.vn',
+    vusDesc: '4 CCU',
+    durationSec: 0,
+    reqCount: 0,
+    p95: '',
+    failRate: '',
+    status: 'BLOCKED',
+    logFile: '',
+  });
+} else {
+  executeK6(
+    '3. Tạo Thời khóa biểu',
+    path.join(root, 'tao-tkb/script/create-tkb-qc.js'),
+    [
+      '-e', 'QC_USER=quantriqc',
+      '-e', `QC_PASS=${tkbPass}`,
+      '-e', 'TEST_MODE=load',
+      '-e', 'TARGET_CCU=4',
+      '-e', 'TKB_CONFIG_ID=76b1cad2-59a9-4e7c-a35e-a56a35e71530',
+    ],
+    'https://qc-test.qchub.vn',
+    '4 CCU'
+  );
+}
 
 // -------------------------------------------------------------
 // Luồng 4: Tạo đề thi bằng AI (4 CCU)
