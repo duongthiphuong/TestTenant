@@ -692,7 +692,7 @@ module.exports = [
 // 2026-10-22: case phát sinh khi chạy, trước nằm ở sheet «Bug tự phát hiện». Chặn bước lưu của HKG_UQ_41.
 module.exports.push(require('./_chung').c(
   'Phát sinh khi chạy',
-  'HKG_UQ_41_DELEGATE_HTTP500',
+  'HKG_UQ_87',
   'Lưu ủy quyền cá nhân trả HTTP 500',
   'P1',
   '- `admin_A` đã tạo và công bố phiên có `thanh_vien`\n- `thanh_vien` mở màn chờ của phiên đó',

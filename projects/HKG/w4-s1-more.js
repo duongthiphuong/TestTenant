@@ -109,8 +109,8 @@ module.exports = async function more(E) {
 
   // ───────────── Người duyệt tài liệu chung ─────────────
   await T('TLC_45', 'P2', async (D, x) => {
-    const o = await D.options(D.generalSel(), 'Người duyệt'); x.chk('Danh sách lọc: có «QA-AUTOTEST Người duyệt TL»', o.some((s) => s.includes(NGUOI_DUYET)), o.slice(0, 5).join(' / '));
-    x.chk('Không có dòng không chứa «Người duyệt» (vd Thành viên)', !o.some((s) => s.includes(TV)), o.join(' / ')); await D.closeDropdown();
+    const o = await D.options(D.generalSel(), 'Người duyệt');     x.chk('Danh sách lọc: có «QA-AUTOTEST Người duyệt TL»', o.some((s) => s.includes(NGUOI_DUYET)), o.slice(0, 5).join(' / '));
+    x.chk('Không có dòng không chứa «Người duyệt» (vd Thành viên)', !o.some((s) => s.includes(TV)), o.join(' / ')); await x.shot('loc'); await D.closeDropdown();
   });
   await T('TLC_46', 'P2', async (D, x) => {
     let r = await D.pick(D.generalSel(), NGUOI_DUYET); x.chk('Chọn nguoi_duyet_tl', r.ok);
@@ -120,17 +120,17 @@ module.exports = async function more(E) {
     const t = await D.save(); x.chk('Toast thành công', OK.test(t), t); await D.closeConfirm().catch(() => null); await D.open(); x.chk('Mở lại còn đủ 2 thẻ', (await D.generalChips()).length === 2);
   });
   await T('TLC_47', 'P2', async (D, x) => {
-    await D.pick(D.generalSel(), NGUOI_DUYET); const o = await D.options(D.generalSel(), NGUOI_DUYET); x.chk('Không chọn được lần hai (không còn dòng)', !o.some((s) => s.includes(NGUOI_DUYET)), o.join(' / ')); await D.closeDropdown();
-    x.chk('Ô chỉ 1 thẻ', (await D.generalChips()).length === 1);
+    await D.pick(D.generalSel(), NGUOI_DUYET); const o = await D.options(D.generalSel(), NGUOI_DUYET);     x.chk('Không chọn được lần hai (không còn dòng)', !o.some((s) => s.includes(NGUOI_DUYET)), o.join(' / ')); await D.closeDropdown();
+    x.chk('Ô chỉ 1 thẻ', (await D.generalChips()).length === 1); await x.shot('mot-the');
   });
   await T('TLC_48', 'P3', async (D, x) => {
-    const o = await D.options(D.generalSel(), 'khongcotenay'); const e = await emptyText(D); x.chk('Danh sách rỗng', o.length === 0, `${o.length}`); x.obs(`chữ trạng thái rỗng: «${e}» (spec «Không tìm thấy kết quả» — nếu lệch ghi Spec mismatch)`); await D.closeDropdown();
+    const o = await D.options(D.generalSel(), 'khongcotenay'); const e = await emptyText(D); x.chk('Danh sách rỗng', o.length === 0, `${o.length}`); x.obs(`chữ trạng thái rỗng: «${e}» (D-31 R-1: chữ UI quan sát là kỳ vọng; lệch spec «Không tìm thấy kết quả» thì ghi Spec mismatch, không chấm FAIL vì chữ)`); await x.shot('rong'); await D.closeDropdown();
   });
   await T('TLC_49', 'P2', async (D, x) => {
     await D.pick(D.generalSel(), NGUOI_DUYET); let t = await D.save(); x.chk('Lưu có thẻ', OK.test(t), t); await D.closeConfirm().catch(() => null); await D.open();
     x.chk('Mở lại có thẻ', (await D.generalChips()).length === 1);
     await D.generalSel().locator('.ant-tag:not(.cannot-remove) .anticon-close').first().click(); await D.page.waitForTimeout(600); x.chk('Bỏ thẻ → ô trống', (await D.generalChips()).length === 0);
-    t = await D.save(); x.chk('Toast thành công', OK.test(t), t); await D.closeConfirm().catch(() => null); await D.open(); x.chk('Mở lại ô «Người duyệt tài liệu chung» trống', (await D.generalChips()).length === 0);
+    t = await D.save(); x.chk('Toast thành công', OK.test(t), t); await D.closeConfirm().catch(() => null); await D.open(); x.chk('Mở lại ô «Người duyệt tài liệu chung» trống', (await D.generalChips()).length === 0); await x.shot('bo-the');
   });
   await T('TLC_51', 'P3', async (D, x) => {
     await D.pick(D.generalSel(), NGUOI_DUYET); x.obs(`thẻ người duyệt chung: «${(await D.generalChips()).join(' / ')}» (spec «chưa tham gia» — PENDING Q-HKG-49)`); await x.shot('the');

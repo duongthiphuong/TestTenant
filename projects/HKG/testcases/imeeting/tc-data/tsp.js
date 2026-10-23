@@ -500,7 +500,7 @@ require('./qa-decisions-20261020').apply(module.exports);
 // 2026-10-22: case phát sinh khi chạy, trước nằm ở sheet «Bug tự phát hiện». Giữ trên sheet chức năng để đếm case và đối chiếu Report.
 module.exports.push(require('./_chung').c(
   'Phát sinh khi chạy',
-  'HKG_TSP_EARLY_TITLE',
+  'HKG_TSP_164',
   'Hiện lỗi «Tiêu đề không được để trống» ngay khi mở form Thêm mới',
   '',
   '- Đăng nhập `admin_A`\n- Mở «Quản lý phiên họp › Phiên họp»',

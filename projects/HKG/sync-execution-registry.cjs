@@ -57,10 +57,16 @@ async function main(){
  const latest=latestEvents(registry.events);
  const labels={HAS_RESULT:'Đã có kết quả trong workbook/nguồn chốt',HISTORICAL:'Đã có ghi nhận lịch sử, chưa xác minh đủ artifact',INVALIDATED:'Kết quả bị hủy, cần đo lại',NOT_RUN:'Chưa có kết quả thực thi',UNCONFIRMED:'Chưa xác minh được kết quả cá nhân'};
  const investigation=read(p.join(OUT,'readiness-20261015/investigation.json')),unknown=new Map(investigation.unknown.map(c=>[c.id,c]));
+ const dispositionPath='results/catalog-disposition-20261023/DISPOSITION.json';
+ const dispositionFile=p.join(ROOT,dispositionPath),dispositionTasks=new Map((fs.existsSync(dispositionFile)?read(dispositionFile).items:[]).map(t=>[t.id,t]));
+ const aliasFile=p.join(ROOT,'results/catalog-disposition-20261023/ID-MAPPING.json'),aliasTasks=new Map((fs.existsSync(aliasFile)?read(aliasFile):[]).filter(t=>t.ids.length===1).map(t=>[t.ids[0],t]));
  const cases=[];
  for(const [id,loc]of map){const prev=oldMap.get(id),event=latest.get(id),row=loc.r;let x=prev?{...prev,module:loc.sh.name}:{id,module:loc.sh.name,execution:'NOT_RUN',status:'NOT_RUN',source:'',baseline:'',queue:'',followup:'',history:[]};if(event&&prev)x={...x,status:event.status,execution:event.status==='INVALIDATED'?'INVALIDATED':'HAS_RESULT',source:event.source,evidence:event.evidence,measuredAt:event.measuredAt,blockedCause:event.blockedCause,followup:event.status==='BLOCKED'?'Gỡ chặn '+(event.blockedCause||'theo nguồn')+' rồi chạy lại':event.status==='FAIL'?'Potential Failure; phân loại và QA xác nhận':''};
  else {const k=norm(row.getCell(11).text);if(accepted.has(k)){x.status=k;x.execution=k==='INVALIDATED'?'INVALIDATED':'HAS_RESULT';x.source=sourceIn(row.getCell(12).text)||x.source;}else if(!prev){x.execution='NOT_RUN';x.status='NOT_RUN';}}
  if(x.execution==='UNCONFIRMED'){const reason=unknown.get(x.id)?.reasonCode;x.reasonCode=reason||'NO_EXECUTION_TRAIL';if(reason==='INVALIDATED_ONLY'){x.execution='INVALIDATED';x.status='INVALIDATED';x.followup='Chỉ có lượt INVALIDATED; sửa dụng cụ rồi đo lại';}else if(reason==='SECURITY_NOT_EXECUTED'){x.execution='NOT_RUN';x.status='NOT_RUN';x.followup='Security chưa thực thi; giữ ngoài lô chức năng';}}
+ const task=dispositionTasks.get(id);
+ if(task&&task.execution===x.execution&&task.status===x.status&&task.source===x.source){x.dispositionSource=dispositionPath;x.dispositionGroup=task.group;x.followup=task.closed?'':task.action;if(task.closed)x.dispositionClosed=task.closedOn;else delete x.dispositionClosed;}else {delete x.dispositionSource;delete x.dispositionGroup;delete x.dispositionClosed;}
+ const alias=aliasTasks.get(id);if(alias){x.legacyIds=[alias.old];x.relatedBugIds=[alias.bug];if(x.execution==='NOT_RUN')x.followup='Case chuẩn hóa từ '+alias.old+'; hồ sơ bug #'+alias.bug+' tại '+alias.source+'; chờ đo theo ID chuẩn, không tạo verdict mới từ đổi ID.';}
  x.label=labels[x.execution];cases.push(x);}
  const count=arr=>arr.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{});
  const state={summary:{...old.summary,updated:now,kind:'Sổ thống nhất theo ID; đồng bộ kết quả có bằng chứng, không chạy test',counts:count(cases.map(c=>c.execution)),resultCounts:count(cases.filter(c=>c.execution==='HAS_RESULT').map(c=>c.status)),canonicalSource:'results/RUN-STATUS.json',registry:'results/EXECUTION-REGISTRY.json',updatedK:changes.length},cases};

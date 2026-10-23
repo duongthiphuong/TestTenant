@@ -202,6 +202,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Case / bằng chứng:** HKG_UQ_30 · projects/HKG/results/wave3-p0-rerun-2026-10-12T10-08-46/RESULT.json · evidence/HKG_UQ_30/HKG_UQ_30__sau-dong-y.png.
 
+**Bổ sung 23/10/2026:** QA xác nhận lại: sau khi Đồng ý ủy quyền mà vẫn còn nút «Từ chối ủy quyền» thì là bug. HKG_UQ_43 quan sát cùng triệu chứng (sau Đồng ý còn «Từ chối ủy quyền» / «Tham gia phiên họp»). Dùng ticket hiện có, không tạo ticket mới. Nguồn: results/wave3-uq-2026-10-12T11-30-28/RESULT.json · evidence/HKG_UQ_43/HKG_UQ_43__sau.png.
+
 **Giới hạn:** Kết quả lịch sử, chưa chạy lại trong lượt log. Chỉ kết luận nút còn hiển thị; không kết luận thao tác từ chối sau đó có hiệu lực. Batch báo cleanup còn 0 phiên.
 
 **ADO:** [#8316](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8316) — đã kiểm tra trùng; dùng iteration mặc định vì sprint cấu hình đã hết hạn.
@@ -338,7 +340,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
 
-**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+**ADO:** Bản nháp trùng mục sạch L-15 bên dưới. Ticket đã có [#8331](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8331) · Priority 4 từ 23/10/2026. Không tạo ticket mới.
 
 ### L-16 ? [Kh?ch m?i] B?m ??p L?u t?o hai b?n ghi
 
@@ -356,7 +358,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
 
-**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+**ADO:** Bản nháp trùng mục sạch L-16 bên dưới. Ticket đã có [#8332](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8332) · Priority 4 từ 23/10/2026. Không tạo ticket mới.
 
 ### L-17 ? [Ph?ng h?p] API ch?p nh?n m? ph?ng do client t? ??t
 
@@ -374,7 +376,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
 
-**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+**ADO:** Bản nháp trùng mục sạch L-17 bên dưới. Ticket đã có [#8333](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8333) · Priority 4 từ 23/10/2026. Không tạo ticket mới.
 
 ### L-18 ? [Ph?ng h?p] Thay s? ?? JPG b?ng PNG v?n gi? hai ?nh
 
@@ -392,7 +394,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
 
-**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+**ADO:** Bản nháp trùng mục sạch L-18 bên dưới. Ticket đã có [#8334](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8334) · Priority 4 từ 23/10/2026. Không tạo ticket mới.
 
 ### L-19 ? [Kh?ch m?i] H? t?n to?n kho?ng tr?ng kh?ng b?o l?i t?i tr??ng
 
@@ -410,7 +412,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
 
-**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+**ADO:** Bản nháp trùng mục sạch L-19 bên dưới. Ticket đã có [#8335](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8335) · Priority 4 từ 23/10/2026. Không tạo ticket mới.
 
 ### L-20 ? [Kh?ch m?i] X?a ???c kh?ch ?ang ???c tham chi?u trong Lo?i phi?n h?p
 
@@ -428,7 +430,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
 
-**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+**ADO:** Bản nháp trùng mục sạch L-20 bên dưới. Ticket đã có [#8336](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8336) · Priority 4 từ 23/10/2026. Không tạo ticket mới.
 
 ### L-15 · [Loại phiên họp] Bấm đúp Lưu tạo hai bản ghi
 
@@ -446,7 +448,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
 
-**ADO:** [#8331](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8331) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+**ADO:** [#8331](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8331) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận. · Priority 4, QA đặt 23/10/2026.
 
 ### L-16 · [Khách mời] Bấm đúp Lưu tạo hai bản ghi
 
@@ -464,7 +466,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
 
-**ADO:** [#8332](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8332) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+**ADO:** [#8332](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8332) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận. · Priority 4, QA đặt 23/10/2026.
 
 ### L-17 · [Phòng họp] API chấp nhận mã phòng do client tự đặt
 
@@ -482,7 +484,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
 
-**ADO:** [#8333](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8333) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+**ADO:** [#8333](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8333) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận. · Priority 4, QA đặt 23/10/2026.
 
 ### L-18 · [Phòng họp] Thay sơ đồ JPG bằng PNG vẫn giữ hai ảnh
 
@@ -500,7 +502,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
 
-**ADO:** [#8334](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8334) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+**ADO:** [#8334](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8334) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận. · Priority 4, QA đặt 23/10/2026.
 
 ### L-19 · [Khách mời] Họ tên toàn khoảng trắng không báo lỗi tại trường
 
@@ -518,7 +520,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
 
-**ADO:** [#8335](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8335) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+**ADO:** [#8335](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8335) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận. · Priority 4, QA đặt 23/10/2026.
 
 ### L-20 · [Khách mời] Xóa được khách đang được tham chiếu trong Loại phiên họp
 
@@ -536,7 +538,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ. KM_124: ảnh chỉ chụp danh sách Loại phiên; kết luận xóa khách dựa RESULT.json và script đối chiếu.
 
-**ADO:** [#8336](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8336) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+**ADO:** [#8336](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8336) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận. · Priority 4, QA đặt 23/10/2026.
 
 ### L-21 · [Phiên họp] Tạo được phiên có ngày bắt đầu trong quá khứ
 
@@ -1060,6 +1062,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 ### L-43 · [Phiên họp - Tạo mới] Hiện lỗi Tiêu đề không được để trống ngay khi mở form
 
+**Catalog 23/10/2026:** HKG_TSP_164 (ID cũ HKG_TSP_EARLY_TITLE). Ánh xạ: results/catalog-disposition-20261023/ID-MAPPING.json; không có lượt recheck mới.
+
 **Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
 
 **Tái hiện:** Đăng nhập admin_A → Phiên họp → Thêm mới → không nhập và không bấm Lưu → quan sát dưới ô Tiêu đề.
@@ -1078,6 +1082,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 ### L-44 · [Phiên họp - Tìm kiếm nâng cao] Cả 7 bộ lọc trạng thái trả HTTP 400 và lưới trống
 
+**Catalog 23/10/2026:** HKG_DSP_58, HKG_DSP_60 (gộp ID phát sinh HKG_DSP_ADV_STATUS). Ánh xạ: results/catalog-disposition-20261023/ID-MAPPING.json; không có lượt recheck mới.
+
 **Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
 
 **Tái hiện:** Dựng phiên QA-AUTOTEST Công bố và Đã hủy, đọc lại API xác nhận ANNOUNCED/CANCELLED → mở danh sách → tìm tiền tố đối chứng → Tìm kiếm nâng cao → chọn từng trạng thái, bỏ lựa chọn cũ trước mỗi lượt → đối chiếu lưới và response OData.
@@ -1095,6 +1101,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 **ADO:** [#8368](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8368) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh và bằng chứng HTTP.
 
 ### L-45 · [Phiên họp - Tìm kiếm nâng cao] Xóa bộ lọc vẫn giữ từ khóa tiêu đề
+
+**Catalog 23/10/2026:** HKG_DSP_70 (gộp ID phát sinh HKG_DSP_ADV_CLEAR). Ánh xạ: results/catalog-disposition-20261023/ID-MAPPING.json; không có lượt recheck mới.
 
 **Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
 
@@ -1207,6 +1215,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 **ADO:** [#8378](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8378) · iteration mặc định eCabinet. Liên quan HKG_PLB_45; chưa chạy đủ case. QA chỉnh sprint, assign, Severity/Priority trên app.
 
 ### L-51 · [Ủy quyền] Lưu ủy quyền cá nhân trả HTTP 500, chặn kiểm tra HKG_UQ_41
+
+**Catalog 23/10/2026:** HKG_UQ_87 (ID cũ HKG_UQ_41_DELEGATE_HTTP500; HKG_UQ_41 vẫn là case nghiệp vụ riêng). Ánh xạ: results/catalog-disposition-20261023/ID-MAPPING.json; không có lượt recheck mới.
 
 **QA:** Yêu cầu log nếu chưa có ticket, Priority 1 ngày 19/10/2026.
 
@@ -1636,6 +1646,8 @@ Các mục dưới đây mang mã L-10 đến L-15 trên remote, trùng mã vớ
 **Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
 **Case:** `HKG_TVT_41` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_41/HKG_TVT_41__buoc4-TM-A.png`.
 
+**ADO:** [#8458](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8458) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA yêu cầu log 23/10/2026. Sổ gốc L-80.
+
 ---
 
 ### REMOTE-7f4849b-L-12 · [Thư viện tài liệu] Thao tác «Hủy duyệt» tài liệu trong Thư viện dùng chung không hiển thị đúng trạng thái
@@ -1653,6 +1665,8 @@ Các mục dưới đây mang mã L-10 đến L-15 trên remote, trùng mã vớ
 
 **Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:19:37.119Z · RUN_ID `202610191319`.
 **Case:** `HKG_TVT_86` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-19-37/evidence/HKG_TVT_86/HKG_TVT_86__buoc3-sau-huy-duyet.png`.
+
+**ADO:** [#8459](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8459) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA yêu cầu log 23/10/2026. Sổ gốc L-81.
 
 ---
 
@@ -1683,12 +1697,14 @@ Các mục dưới đây mang mã L-10 đến L-15 trên remote, trùng mã vớ
 2. Tick chọn vào ô checkbox **«Chọn tất cả»** ở đầu bảng.
 3. Đếm số dòng được đánh dấu chọn trong DOM.
 
-**Mong đợi:** Chỉ đánh dấu đúng 10 dòng đang hiển thị trên trang hiện tại.
+**Mong đợi:** Chọn tất cả phải chọn toàn bộ bản ghi của bộ lọc trên mọi trang, không chỉ trang đang mở. QA chốt 23/10/2026, cùng D-41 / Q-HKG-75.
 
 **Thực tế:** Hệ thống tick chọn thành **11 dòng** (bị đếm dư 1 phần tử ẩn hoặc header/ghost row).
 
 **Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
 **Case:** `HKG_DSP_23` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_23/HKG_DSP_23__ket-qua.png`.
+
+**ADO:** [#8460](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8460) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA yêu cầu log 23/10/2026. Sổ gốc L-82. Kỳ vọng đã sửa theo QA: chọn full mọi trang.
 
 ---
 
@@ -1952,5 +1968,65 @@ phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm k
 **Kiểm trùng:** #8317 cùng triệu chứng ở Loại phiên họp, khác màn. #8363 là Làm mới liên tiếp trả HTTP 400, khác trigger và response. Chưa thấy ticket cùng HKG_DSP_22.
 
 **ADO:** [#8456](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8456) · QA xác nhận bug và sprint ngày 23/10/2026. Đã đính kèm 3 ảnh và đọc lại xác minh. Không gồm phản ánh tạo mới chưa tái hiện.
+
+---
+
+### L-80 · [Thư viện tài liệu] Tải tệp lên thư mục cấp 2 vẫn hiện ở thư mục cha
+
+**Phân loại:** Application Bug · QA yêu cầu log 23/10/2026, Priority 3.
+
+**Case:** HKG_TVT_41. Nguồn remote REMOTE-7f4849b-L-11.
+
+**Tái hiện:** 1. Tạo thư mục cấp 1 TM-A, trong đó tạo thư mục cấp 2 TM-B. 2. Mở TM-B, tải lên một tệp PDF. 3. Quay lại TM-A.
+
+**Mong đợi:** Tệp chỉ nằm trong TM-B. TM-A chỉ chứa thư mục TM-B.
+
+**Thực tế:** Tệp PDF xuất hiện ở cả TM-B và TM-A.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · commit cf338ca · 2026-10-19T06:00:00.995Z · RUN_ID 202610191300.
+
+**Bằng chứng:** projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_41/HKG_TVT_41__buoc4-TM-A.png. Đã đính kèm trên ADO.
+
+**ADO:** [#8458](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8458) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đọc lại title và priority.
+
+---
+
+### L-81 · [Thư viện tài liệu] Hủy duyệt không cập nhật trạng thái trên thư viện dùng chung
+
+**Phân loại:** Application Bug · QA yêu cầu log 23/10/2026, Priority 3.
+
+**Case:** HKG_TVT_86. Nguồn remote REMOTE-7f4849b-L-12.
+
+**Tái hiện:** 1. Chọn tài liệu đã duyệt trong Thư viện dùng chung. 2. Bấm Hủy duyệt. 3. Quan sát thông báo và trạng thái trên lưới.
+
+**Mong đợi:** Có thông báo kết quả hủy duyệt. Trạng thái tệp đổi rõ, hoặc tệp được thu hồi về thư viện cá nhân.
+
+**Thực tế:** Không có toast/popup. Tệp mất khỏi hiển thị dùng chung nhưng trạng thái duyệt không được cập nhật tường minh.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · commit cf338ca · 2026-10-19T06:19:37.119Z · RUN_ID 202610191319.
+
+**Bằng chứng:** projects/HKG/results/w6-tvt-p2-2026-10-19T06-19-37/evidence/HKG_TVT_86/HKG_TVT_86__buoc3-sau-huy-duyet.png. Đã đính kèm trên ADO.
+
+**ADO:** [#8459](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8459) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đọc lại title và priority.
+
+---
+
+### L-82 · [Phiên họp] Chọn tất cả không chọn toàn bộ bản ghi ngoài trang hiện tại
+
+**Phân loại:** Application Bug · QA yêu cầu log 23/10/2026, Priority 3.
+
+**Case:** HKG_DSP_23. Nguồn remote REMOTE-7f4849b-L-14.
+
+**Tái hiện:** 1. Mở danh sách phiên họp ở trang có 10 dòng. 2. Tick Chọn tất cả ở đầu bảng. 3. Đếm phần tử được đánh dấu.
+
+**Mong đợi:** Chọn tất cả phải chọn toàn bộ bản ghi của bộ lọc trên mọi trang, không chỉ trang đang mở. QA chốt 23/10/2026, cùng D-41 / Q-HKG-75.
+
+**Thực tế:** Trang 10 dòng bị đánh dấu 11 phần tử. Không chứng minh đã chọn hết các trang.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · commit cf338ca · 2026-10-19T06:38:36.920Z.
+
+**Bằng chứng:** projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_23/HKG_DSP_23__ket-qua.png. Đã đính kèm trên ADO.
+
+**ADO:** [#8460](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8460) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đọc lại title và priority.
 
 ---

@@ -1,0 +1,1956 @@
+> Đối soát hồ sơ D-72 ngày 20/10/2026: liên kết testcase, trạng thái QA và Excel tại [sổ hiện tại](../results/closeout-current-20261020/REPORT.md). Lượt này không tạo ticket, không recheck dev fix và không tự đóng/xóa defect. Các mã REMOTE-7f4849b giữ để phân biệt hồ sơ từ remote.
+
+# Lỗi còn tồn tại — HKG (Họp không giấy)
+
+Môi trường: `https://hopkhonggiay.ddns.net` (stag)
+Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05) · ADO: eCabinet (`bpn25106/eCabinet`, team `eCabinet Team`)
+
+> File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
+> ADO là nơi dev nhận việc. Trạng thái hai bên lệch nhau thì file này đúng.
+> Mỗi mục kèm link ngược dạng `/_sprints/taskboard/…?workitem=<id>` khi đã gắn Iteration.
+
+---
+
+### L-01 · Quản trị phiên — Duyệt / Từ chối tài liệu không có hiệu lực — **CAO**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-09-03
+
+**Tái hiện:**
+1. Đăng nhập `admin_A` trên `https://hopkhonggiay.ddns.net`
+2. Mở `/meetings` · tìm phiên `QA_QC2`
+3. Bấm nút **Quản trị** (bánh răng) trên dòng phiên
+4. Tab **Tài liệu**
+5. Tick dòng tiêu đề trên lưới · bấm **Duyệt** — quan sát toast / counters / trạng thái
+6. Tick lại · bấm **Từ chối** · nhập lý do · **Xác nhận** — quan sát
+
+**Mong đợi:** Duyệt/Từ chối cập nhật trạng thái tài liệu; có toast; counters Tổng / Chờ duyệt / Đã duyệt / Từ chối khớp số dòng thật.
+
+**Thực tế:**
+- Counters **Tổng: 0** nhưng lưới còn dòng ghost tiêu đề `QA_QC2` (cột khác trống)
+- **Duyệt** đứng im (không toast, không đổi counters/trạng thái) — probe 2026-09-03
+- **Từ chối** (theo QA): nhập lý do → xác nhận chỉ **đóng popup**, không đổi trạng thái tài liệu
+
+**Case:** `HKG-ADMIN-DOC-APPROVE` · **Evidence:** `results/probe-duyet-tuchoi-2026-09-03T04-54-20/` · **Chạy lại:** `node projects/HKG/_probe_duyet_tuchoi.js`
+
+**ADO:** #7981 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7981
+
+**Recheck 2026-10-06:** `BLOCKED` — hệ đã deploy FE mới (iMeeting, `/auth/login`), phiên `QA_QC2` không còn; chưa kết luận được fix. Evidence: `results/recheck-7981-7982-precheck-2026-10-06T04-55-42/RESULT.md`
+
+---
+
+### L-02 · Chủ trì Bắt đầu phiên họp thất bại — badge vẫn Công bố — **CAO**
+
+**Luật:** E-05 Application Bug · H-02 QA yêu cầu chạy lại sau cấp quyền 2026-09-03
+
+**Tái hiện:** 1) Login chu_tri · 2) Trang chủ mở QA_QC2 · 3) Tham gia phiên họp · 4) Bấm Bắt đầu phiên họp
+
+**Mong đợi:** Đang diễn ra (D-08)
+
+**Thực tế:** Toast «Bắt đầu phiên họp thất bại»; vẫn Công bố
+
+**Case:** `HKG_SM_08` · **Chạy lại:** `node projects/HKG/run-sm08-join.js`
+
+**ADO:** #7982 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7982
+
+**Recheck 2026-10-06:** `BLOCKED` — `chu_tri` báo sai mật khẩu trên hệ mới, `QA_QC2` không còn; chưa kết luận được fix. Lượt «PASS» 2026-09-17 không hợp lệ (đọc nhầm badge có sẵn). Evidence: `results/recheck-7981-7982-precheck-2026-10-06T04-55-42/RESULT.md`
+
+**Quan sát 2026-10-06 (khảo sát UI, KHÔNG phải recheck):** trên `QA-AUTOTEST-FIX-QC2` (Công bố), `chu_tri` Xác nhận tham gia → Tham gia phiên họp → Bắt đầu phiên họp → badge **Đang diễn ra** — 1 lượt, chưa có chứng nhân / lặp 3 lần (`verify-bug`) → **chưa** đổi trạng thái mục này. Evidence: `results/survey-participant-2026-10-06T07-53-59/shots/B-chu_tri-3-start.png`
+
+---
+
+### L-03 · Sơ đồ chỗ ngồi — Chọn sơ đồ + Xác nhận không áp dụng — **CAO**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-09-03
+
+**Tái hiện:**
+1. Đăng nhập `admin_A` · mở phiên (vd `QA-AUTOTEST-REG-F01-life-20260828`) → **Chỉnh sửa**
+2. Mở **Sắp xếp chỗ ngồi** / **Chọn sơ đồ phòng họp**
+3. Trong popup: tick sơ đồ (đã upload/gắn phòng) → **Xác nhận**
+4. Quan sát vùng sắp xếp chỗ ngồi và nút **Chọn tất cả**
+
+**Mong đợi:** Sơ đồ đã chọn hiển thị trên vùng sắp xếp; **Chọn tất cả** enable để xếp chỗ.
+
+**Thực tế:** Sau Xác nhận vẫn «**Chưa có sơ đồ nào được chọn**»; **Chọn tất cả** vẫn disabled.
+
+**Case:** `HKG_REG_220` (+ nhóm seating) · **Evidence:** `results/probe-sodo-confirm-2026-09-03T10-06-09/` · **Chạy lại:** `node projects/HKG/probe-sodo-confirm.js`
+
+**ADO:** #7985 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7985
+
+---
+
+### L-04 · API meeting-config trả toàn bộ dữ liệu phiên cho người không được mời (IDOR) — **NGHIÊM TRỌNG**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-10-14
+
+**Tái hiện:**
+1. Đăng nhập tài khoản không có tên trong phiên họp (vd: `nguoi_uy_quyen`, `nguoi_duyet_tl` chưa được mời).
+2. Gửi request `GET /api/meeting-config/{id}` với `id` của phiên họp đang Công bố hoặc Đang diễn ra.
+3. Quan sát mã phản hồi HTTP và dữ liệu trả về.
+
+**Mong đợi:** HTTP 403 Forbidden hoặc 404 Not Found (chặn người ngoài xem dữ liệu phiên).
+
+**Thực tế:** Endpoint trả về **HTTP 200 OK** kèm đầy đủ: tiêu đề phiên, thời gian, danh sách thành viên tham gia, danh mục tài liệu và nội dung phiên họp (trong khi giao diện UI chặn đúng).
+
+**Case:** `HKG_MC_14`, `HKG_DHP_08` · **Evidence:** `results/wave3-ALL-BATCH-REPORT.md`, `projects/HKG/probe-w3-idor.js`
+
+**ADO:** [#8314](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8314) — QA xác nhận log 16/10/2026. Kết quả lịch sử, chưa recheck trong lượt log; thiếu payload API/trace đầy đủ, đã ghi giới hạn trong ticket.
+
+---
+
+### L-05 · Màn hình chờ — Cho phép tick chọn chính người đang ủy quyền — **TRUNG BÌNH**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-10-14
+
+**Tái hiện:**
+1. Đăng nhập tài khoản thành viên tham gia phiên (vd: `thanh_vien`).
+2. Mở màn hình chờ phiên họp Công bố (`/admin/meetings/scheduler` hoặc trang chủ).
+3. Bấm **Ủy quyền thay mặt**.
+4. Quan sát danh sách người dùng hiển thị trong bảng «Danh sách cá nhân/đơn vị có thể ủy quyền».
+
+**Mong đợi:** Vẫn hiển thị chính người đang thực hiện ủy quyền trong danh sách, nhưng không cho tick chọn người đó (checkbox disabled hoặc không có checkbox). Không được chọn chính mình làm người nhận ủy quyền.
+
+**Thực tế:** Bảng hiển thị chính người đang ủy quyền (tài khoản `thanh_vien` thấy dòng «QA-AUTOTEST Thành viên») và cho phép tick chọn.
+
+**Case:** `HKG_UQ_06` · **Evidence:** `results/wave3-ALL-BATCH-REPORT.md`, `results/wave3-uq-*/evidence/HKG_UQ_02`
+
+**ADO:** [#8315](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8315) — QA xác nhận log 16/10/2026; expect theo D-46. Chưa recheck trong lượt log.
+
+---
+
+### L-06 · [Quản trị phiên] Lý do từ chối tài liệu không cắt khoảng trắng đầu/cuối
+
+**Luật:** E-05 Application Bug · QA cho phép log nếu còn FAIL ngày 16/10/2026.
+
+**Tái hiện:**
+1. Đăng nhập admin_A, dựng phiên Công bố có tài liệu Chờ duyệt (fixture QA-AUTOTEST, dọn sau case).
+2. Đăng nhập chu_tri, mở Quản trị phiên → Tài liệu, chọn tài liệu → Từ chối.
+3. Nhập 2 dấu cách + lý do QA có dấu + 2 dấu cách, bấm Từ chối.
+4. Đọc trạng thái và lý do trong phản hồi API; đối chiếu chuỗi đã trim.
+
+**Mong đợi:** Cắt khoảng trắng đầu/cuối lý do trước khi lưu; nội dung lưu bằng chuỗi đã trim. Nguồn: Test report Quản trị phiên họp.xlsx, sheet Tài liệu, dòng 106 (QTPH R106).
+
+**Thực tế:** Sau Từ chối, tài liệu chuyển Bị từ chối; API đọc lại lý do "  QA-AUTOTEST QTP_51 202610161453 thiếu chữ ký  ", vẫn còn hai dấu cách mỗi đầu.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · c60b21a · 2026-10-16T07:53:16.309Z · alias chu_tri.
+
+**Case / kiểm tra:** HKG_QTP_51 · **Bằng chứng:** results/w4-qtp-a-2026-10-16T07-53-16/BATCH-REPORT.md.
+
+**Giới hạn:** Vế lưu lý do tái hiện; chưa khẳng định vế hiển thị lý do ở mọi vai. Bằng chứng hiện có ảnh và giá trị API; chưa có video/Playwright trace.
+
+**ADO:** [ADO #8312](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8312) — đã kiểm tra trùng và đính kèm ảnh bằng chứng.
+
+### L-07 · [QL lịch đơn vị] Lấy danh sách người quản lý có thể thêm trả HTTP 500
+
+**Luật:** E-05 Application Bug · QA cho phép log nếu còn FAIL ngày 16/10/2026.
+
+**Tái hiện:**
+1. Đăng nhập admin_A → QL lịch đơn vị (/admin/organization-unit-calendar-managers).
+2. Chọn đơn vị Phòng Công nghệ thông tin → Thêm người quản lý.
+3. Quan sát request GET /api/identity/organization-units/calendarManagers/availableUsers với id đơn vị hợp lệ, filter rỗng, maxResultCount=1000.
+4. Nhập từ khóa QA-AUTOTEST trong popup Chọn người quản lý lịch rồi Enter; quan sát HTTP 500. Không bấm Đồng ý, không thay đổi danh sách quản lý.
+
+**Mong đợi:** Mở Thêm người quản lý cho đơn vị hợp lệ: danh sách ứng viên tải thành công, không có HTTP 500.
+
+**Thực tế:** API đơn vị và danh sách quản lý đối chứng HTTP 200; request lấy ứng viên từ popup thật trả 500, 500, 500, 500. Lỗi phản hồi: Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!
+
+**Phép đo:** https://hopkhonggiay.ddns.net · c60b21a · 2026-10-16T07:58:41.682Z · alias admin_A.
+
+**Case / kiểm tra:** HKG_N6 · **Bằng chứng:** results/recheck-n6-2026-10-16T07-58-41/BATCH-REPORT.md.
+
+**Giới hạn:** Kiểm lỗi lấy ứng viên, không phải thực thi toàn bộ LH_64 thêm quản lý. 4 response 500 là request phát từ UI trong một lượt, không phải 4 lần retry testcase.
+
+**ADO:** [ADO #8313](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8313) — đã kiểm tra trùng và đính kèm ảnh bằng chứng.
+
+
+### L-08 · [Loại phiên họp] Xóa dòng cuối trang 2 khiến lưới trống dù còn 10 bản ghi
+
+**Luật:** Application Bug · QA xác nhận là bug và yêu cầu log ngày 16/10/2026.
+
+**Tái hiện:**
+1. Đăng nhập admin_A, mở Quản lý phiên họp → Loại phiên họp.
+2. Tạo 11 loại tổng hợp có cùng tiền tố QA-AUTOTEST, tìm đúng tiền tố, chọn 10 dòng/trang.
+3. Sang trang 2, xóa dòng duy nhất → xác nhận Xóa.
+4. Quan sát lưới sau thông báo Xóa thành công.
+
+**Mong đợi:** Lưới chuyển về trang 1 và hiển thị 10 dòng còn lại, phân trang 1–10 / 10. Nguồn: testcase_HKG.xlsx, HKG_LPH_16, expected bước 3; QA xác nhận.
+
+**Thực tế:** Đã về trang 1 nhưng lưới hiển thị Trống; phân trang vẫn ghi 1–10 / 10. Ảnh thể hiện toast Xóa thành công.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit bddf120 · 2026-10-14T10:31:00.794Z → 2026-10-14T10:47:42.946Z · alias admin_A · RUN_ID 202610141731. Self-test 4/4, vệ sinh SẠCH; cleanup đọc lại còn 0.
+
+**Case:** HKG_LPH_16 · **Nguồn:** results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json · **Ảnh:** results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_16/HKG_LPH_16__ket-qua.png.
+
+**Giới hạn:** Bằng chứng lượt 14/10, chưa chạy lại trên bản hiện tại; không khẳng định còn trống sau refresh. Trace giữ cục bộ, cần kiểm dữ liệu nhạy cảm trước khi gửi.
+
+**ADO:** [ADO #8317](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8317) — ticket gốc theo xác nhận QA; #8318 đã bị QA xóa vì trùng.
+
+### L-09 · [Ủy quyền] Nút Từ chối ủy quyền vẫn hiện sau khi đã Đồng ý
+
+**Luật:** E-05 Application Bug · QA xác nhận log 16/10/2026.
+
+**Tái hiện:**
+1. Thành viên ủy quyền cho một người nhận hợp lệ.
+2. Đăng nhập người nhận, mở màn hình chờ phiên.
+3. Bấm Đồng ý ủy quyền.
+4. Quan sát trạng thái Tham gia và các nút còn hiển thị.
+
+**Mong đợi:** Sau khi người nhận bấm Đồng ý ủy quyền thành công, phải ẩn nút Từ chối ủy quyền (D-40 N5.1; QA xác nhận lại 16/10/2026).
+
+**Thực tế:** Trước: Đồng ý ủy quyền / Từ chối ủy quyền. Sau: Từ chối ủy quyền / Tham gia phiên họp; trạng thái đã chuyển Tham gia, thành phần ghi nhận 1/4 tham gia.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T10:11:33.734Z · alias nguoi_uy_quyen · runId 202610121708 · commit nguồn không ghi; báo cáo tổng ghi c933c09 + thay đổi chưa commit; phiên bản sản phẩm chưa đọc được.
+
+**Case / bằng chứng:** HKG_UQ_30 · projects/HKG/results/wave3-p0-rerun-2026-10-12T10-08-46/RESULT.json · evidence/HKG_UQ_30/HKG_UQ_30__sau-dong-y.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trong lượt log. Chỉ kết luận nút còn hiển thị; không kết luận thao tác từ chối sau đó có hiệu lực. Batch báo cleanup còn 0 phiên.
+
+**ADO:** [#8316](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8316) — đã kiểm tra trùng; dùng iteration mặc định vì sprint cấu hình đã hết hạn.
+
+
+### L-10 · [Ủy quyền] Từ chối ủy quyền nhưng trạng thái người tham dự vẫn Chưa phản hồi
+
+**Luật:** E-05 Application Bug · QA xác nhận kỳ vọng ngày 16/10/2026.
+
+**Tái hiện:**
+1. Người tham dự ủy quyền cho người nhận.
+2. Người nhận mở màn hình chờ phiên và chọn Từ chối ủy quyền.
+3. Nhập lý do, bấm Gửi.
+4. Quan sát trạng thái người tham dự, thông tin người thay mặt và lịch người nhận.
+
+**Mong đợi:** Sau khi từ chối, trạng thái người tham dự chuyển thành **Vắng mặt**.
+
+**Thực tế:** Trạng thái vẫn **Chưa phản hồi**; tên người được ủy quyền và lý do từ chối vẫn hiển thị; sự kiện đã mất khỏi lịch người nhận. Kết quả cũ ghi chuỗi lý do có thẻ HTML được hiển thị dạng text; không kết luận đó là lỗi riêng.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T11:39:16.617Z · alias người nhận nguoi_uy_quyen · runId 202610121830 · phiên bản/commit sản phẩm không được ghi trong fingerprint.
+
+**Case / bằng chứng:** HKG_UQ_32 · projects/HKG/results/wave3-uq-2026-10-12T11-30-28/RESULT.json · ảnh results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_32/HKG_UQ_32__sau-tu-choi.png.
+
+**Giới hạn:** Kết quả lịch sử ngày 12/10, chưa chạy lại trong lượt log. Báo cáo batch wave 3 ghi cleanup cuối còn 0 fixture.
+
+**ADO:** [#8319](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8319) — không thấy ticket trùng; đã đính kèm ảnh bằng chứng.
+
+
+### L-11 · [Diễn biến] Danh sách đăng ký phát biểu lặp hai dòng cho một đăng ký
+
+**Luật:** E-05 Application Bug · QA xác nhận lỗi ngày 16/10/2026.
+
+**Tái hiện:**
+1. Người tham dự gửi một đăng ký phát biểu trong phiên đang diễn ra.
+2. Chủ trì mở Danh sách đăng ký phát biểu và duyệt đúng đăng ký đó.
+3. Quan sát danh sách sau duyệt.
+
+**Mong đợi:** Một đăng ký phát biểu chỉ hiển thị một dòng trong danh sách.
+
+**Thực tế:** Báo cáo tổng wave 3 ghi nhận danh sách đăng ký hiển thị hai dòng giống hệt cho một đăng ký sau khi duyệt.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T09:44:14.479Z–09:53:06.261Z · runId 202610121644 · alias admin_A/chu_tri/thanh_vien/ho_tro · commit sản phẩm không đọc được.
+
+**Case / nguồn:** HKG_DBP_53 · results/wave3-ALL-BATCH-REPORT.md · run nguồn results/wave3-p0-rerun-2026-10-12T09-44-14/RESULT.json.
+
+**Giới hạn bằng chứng:** Báo cáo batch ghi nhận trùng dòng, nhưng ảnh còn lưu không chụp danh sách sau duyệt và RESULT.json không lưu số dòng; ảnh phòng họp chỉ ghi một mục Bắt đầu phát biểu. Chưa chạy lại. Cần đối chiếu trực tiếp danh sách sau duyệt khi sửa.
+
+**ADO:** [#8320](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8320) — không thấy ticket trùng; QA xác nhận log. Chưa có ảnh trực tiếp chứng minh số dòng; đã ghi giới hạn trong ticket.
+
+### L-12 · [Màn chờ] Sau logout ở tab khác, thao tác không chuyển về đăng nhập
+
+**Luật:** E-05 Application Bug · QA xác nhận là bug và yêu cầu log ngày 16/10/2026; kỳ vọng theo D-40 N8.
+
+**Tái hiện:**
+1. Mở phiên Công bố trong hai tab bằng cùng tài khoản thu_ky.
+2. Ở tab B, bấm Đăng xuất.
+3. Quay tab A, bấm Xác nhận tham gia.
+4. Quan sát URL và trạng thái tham dự.
+
+**Mong đợi:** Tab A bị chuyển về /auth/login kèm thông báo hết phiên; thao tác không được tiếp tục.
+
+**Thực tế:** Sau thao tác, tab A vẫn ở /admin/meetings/scheduler?meetingId=…; trạng thái tham dự vẫn Chưa phản hồi (0).
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T14:40:35.980Z · runId 202610122123 · alias thu_ky · phiên bản/commit sản phẩm không ghi trong fingerprint.
+
+**Case / bằng chứng:** HKG_MC_94 · projects/HKG/results/wave3-mc-low-2026-10-12T14-23-53/RESULT.json · ảnh results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_94/HKG_MC_94__sau.png.
+
+**Giới hạn:** Runner không lưu kết quả click/response của nút Đăng xuất ở tab B; không có HTTP/network trace. QA xác nhận log. Không suy ra token cũ còn dùng được. Chưa chạy lại.
+
+**ADO:** [#8321](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8321) — không thấy ticket trùng; đã đính kèm ảnh. Giới hạn bằng chứng logout được ghi trong ticket.
+
+### L-13 · [Điều hành phiên] Popup lọc nội dung thiếu mục Chọn tất cả
+
+**Luật:** E-05 Application Bug · QA xác nhận yêu cầu có «Chọn tất cả» ngày 16/10/2026.
+
+**Tái hiện:**
+1. Mở phiên đang diễn ra và panel Thành phần tham dự.
+2. Bấm «Lọc danh sách» để mở popup Nội dung.
+3. Quan sát lựa chọn trong popup.
+
+**Mong đợi:** Popup có mục «Chọn tất cả» cùng danh sách nội dung.
+
+**Thực tế:** Popup chỉ liệt kê phiên và từng nội dung ND1/ND2; không có mục «Chọn tất cả».
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T15:30:08.549Z–15:40:29.878Z · runId 202610122230 · phiên bản/commit sản phẩm không ghi trong fingerprint.
+
+**Case / bằng chứng:** HKG_DHP_74 · results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json · ảnh evidence/HKG_DHP_74/HKG_DHP_74__popup-loc.png.
+
+**Giới hạn:** Kết quả lịch sử ngày 12/10, chưa chạy lại. Ảnh trực tiếp xác nhận popup không có «Chọn tất cả»; giao diện hiện là checkbox từng mục cùng Đóng/Áp dụng.
+
+**ADO:** [#8322](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8322) — không thấy ticket trùng; đã đính kèm ảnh popup.
+
+### L-14 · [Điều hành phiên] Báo vắng trong phòng không yêu cầu lý do
+
+**Luật:** E-05 Application Bug · QA xác nhận log ngày 16/10/2026.
+
+**Tái hiện:**
+1. Mở phiên đang diễn ra và chọn báo vắng trong phòng.
+2. Lần lượt gửi với lý do để trống và lý do chỉ có khoảng trắng.
+3. Quan sát thông báo và trạng thái lưu.
+
+**Mong đợi:** Không chấp nhận lý do để trống hoặc chỉ có khoảng trắng; hiển thị thông báo bắt buộc nhập lý do và không lưu thay đổi. Nội dung chính xác của thông báo không nằm trong kết luận QA lần này; áp dụng R-1 của D-31: ghi nhận chữ quan sát được. Lượt đo này không có thông báo.
+
+**Thực tế:** Không có thông báo bắt buộc (chuỗi thông báo rỗng); thao tác không lưu dữ liệu.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · 2026-10-12T15:30:08.549Z–15:40:29.878Z · runId 202610122230 · phiên bản/commit sản phẩm không ghi trong fingerprint.
+
+**Case / bằng chứng:** HKG_DHP_54 và HKG_DHP_55 · results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json · ảnh evidence/HKG_DHP_54/HKG_DHP_54__trong.png và evidence/HKG_DHP_55/HKG_DHP_55__khoang-trang.png. Cả hai case đều ghi nhận không có thông báo và không lưu.
+
+**Cleanup:** Đã xác minh sạch: fixture còn lại 0, sweep cuối 0.
+
+**Giới hạn:** Kết quả lịch sử ngày 12/10, chưa chạy lại. QA chốt hành vi bắt buộc có thông báo; không chốt nguyên văn, nên không suy diễn câu chữ. R-1 của D-31 quy định ghi nhận chữ quan sát được. QA xác nhận gộp HKG_DHP_55 vào cùng bug ngày 16/10/2026.
+
+**ADO:** [#8323](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8323) — không thấy ticket trùng; trạng thái To Do; đã đính kèm ảnh của cả HKG_DHP_54 và HKG_DHP_55. Iteration hiện là `eCabinet` (mặc định); chưa gán sprint cụ thể.
+
+
+
+
+
+
+### L-15 ? [Lo?i phi?n h?p] B?m ??p L?u t?o hai b?n ghi
+
+**Ph?n lo?i:** Application Bug ? QA x?c nh?n v? y?u c?u log 19/10/2026.
+
+**T?i hi?n:** M? Lo?i phi?n h?p ? Th?m m?i ? nh?p t?n t?ng h?p ch?a c? ? b?m ??p L?u ? t?m ??ng t?n.
+
+**Mong ??i:** Ch? t?o m?t b?n ghi cho thao t?c b?m ??p L?u.
+
+**Th?c t?:** double-click Lưu → 2 dòng · toast="Thêm mới loại phiên họp thành công" · thông báo=["Thêm mới loại phiên họp thành công","Thêm mới loại phiên họp thành công"]
+
+**Ph?p ?o:** https://hopkhonggiay.ddns.net ? stag ? 2026-10-12T11:32:44.973Z ? alias admin_A ? runId 202610121831 ? self-test 4/4 ? commit/phi?n b?n s?n ph?m kh?ng ghi trong ngu?n.
+
+**Case / b?ng ch?ng:** HKG_LPH_116 ? projects/HKG/results/w1-p1-lph-2026-10-12T11-31-42/RESULT.json ? projects\HKG\results\w1-p1-lph-2026-10-12T11-31-42\evidence\HKG_LPH_116\HKG_LPH_116__ket-qua.png
+
+**Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
+
+**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+
+### L-16 ? [Kh?ch m?i] B?m ??p L?u t?o hai b?n ghi
+
+**Ph?n lo?i:** Application Bug ? QA x?c nh?n v? y?u c?u log 19/10/2026.
+
+**T?i hi?n:** M? Kh?ch m?i ? Th?m m?i ? nh?p h? t?n t?ng h?p ? b?m ??p L?u ? t?m ??ng t?n.
+
+**Mong ??i:** Ch? t?o m?t kh?ch m?i cho thao t?c b?m ??p L?u.
+
+**Th?c t?:** double-click Lưu → 2 dòng · toast="Thêm mới khách mời thành công"
+
+**Ph?p ?o:** https://hopkhonggiay.ddns.net ? stag ? 2026-10-12T12:35:03.044Z ? alias admin_A ? runId 202610121931 ? self-test 4/4 ? commit/phi?n b?n s?n ph?m kh?ng ghi trong ngu?n.
+
+**Case / b?ng ch?ng:** HKG_KM_121 ? projects/HKG/results/w1-p1-km-2026-10-12T12-31-45/RESULT.json ? projects\HKG\results\w1-p1-km-2026-10-12T12-31-45\evidence\HKG_KM_121\HKG_KM_121__ket-qua.png
+
+**Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
+
+**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+
+### L-17 ? [Ph?ng h?p] API ch?p nh?n m? ph?ng do client t? ??t
+
+**Ph?n lo?i:** Application Bug ? QA x?c nh?n v? y?u c?u log 19/10/2026.
+
+**T?i hi?n:** ??ng nh?p admin_A ? l?y request t?o ph?ng th?t t? UI ? ph?t l?i POST /api/meeting-room v?i meetingRoomCode=PH-QA-AUTOTEST-51 v? t?n t?ng h?p ? t?m v? m? l?i ph?ng.
+
+**Mong ??i:** M? ph?ng do h? th?ng sinh; kh?ng l?u m? do client t? ??t. QA x?c nh?n y?u c?u ng?y 19/10/2026.
+
+**Th?c t?:** POST /api/meeting-room với meetingRoomCode="PH-QA-AUTOTEST-51" → HTTP 200 · phòng mã tự đặt tồn tại=1 · phòng SUA: " PH-QA-AUTOTEST-51 QA-AUTOTEST PH_51 202610121904 SUA Hoạt động "
+
+**Ph?p ?o:** https://hopkhonggiay.ddns.net ? stag ? 2026-10-12T12:05:15.829Z ? alias admin_A ? runId 202610121904 ? self-test 4/4 ? commit/phi?n b?n s?n ph?m kh?ng ghi trong ngu?n.
+
+**Case / b?ng ch?ng:** HKG_PH_51 ? projects/HKG/results/w1-p1-ph-2026-10-12T12-04-22/RESULT.json ? projects\HKG\results\w1-p1-ph-2026-10-12T12-04-22\evidence\HKG_PH_51\HKG_PH_51__ket-qua.png
+
+**Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
+
+**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+
+### L-18 ? [Ph?ng h?p] Thay s? ?? JPG b?ng PNG v?n gi? hai ?nh
+
+**Ph?n lo?i:** Application Bug ? QA x?c nh?n v? y?u c?u log 19/10/2026.
+
+**T?i hi?n:** T?o ph?ng t?ng h?p v?i s? ?? JPG ? L?u ? S?a ? ch?n PNG thay s? ?? ? L?u ? m? S?a v? quan s?t ?nh.
+
+**Mong ??i:** Ch? gi? m?t ?nh s? ??; ?nh m?i thay ?nh c? (D-33 R-17).
+
+**Th?c t?:** toast="Cập nhật phòng họp thành công" · số ảnh sau thay=2 · đường dẫn ảnh đổi=false
+
+**Ph?p ?o:** https://hopkhonggiay.ddns.net ? stag ? 2026-10-12T12:03:23.534Z ? alias admin_A ? runId 202610121902 ? self-test 4/4 ? commit/phi?n b?n s?n ph?m kh?ng ghi trong ngu?n.
+
+**Case / b?ng ch?ng:** HKG_PH_109 ? projects/HKG/results/w1-p1-ph-2026-10-12T12-02-39/RESULT.json ? projects\HKG\results\w1-p1-ph-2026-10-12T12-02-39\evidence\HKG_PH_109\HKG_PH_109__ket-qua.png
+
+**Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
+
+**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+
+### L-19 ? [Kh?ch m?i] H? t?n to?n kho?ng tr?ng kh?ng b?o l?i t?i tr??ng
+
+**Ph?n lo?i:** Application Bug ? QA x?c nh?n v? y?u c?u log 19/10/2026.
+
+**T?i hi?n:** M? Kh?ch m?i ? Th?m m?i ? nh?p 5 d?u c?ch v?o H? t?n ? L?u ? quan s?t l?i d??i ? v? toast.
+
+**Mong ??i:** B?o l?i b?t bu?c t?i tr??ng H? t?n khi gi? tr? ch? c? kho?ng tr?ng; QA x?c nh?n ng?y 19/10/2026. Kh?ng y?u c?u nguy?n v?n th?ng b?o.
+
+**Th?c t?:** Họ tên 5 khoảng trắng: lỗi=[] · toast="Yêu cầu của bạn không hợp lệ!" · modal mở=1 · tổng "1-6 / 6 1 10 / trang"/"1-6 / 6 1 10 / trang"
+
+**Ph?p ?o:** https://hopkhonggiay.ddns.net ? stag ? 2026-10-12T12:35:03.044Z ? alias admin_A ? runId 202610121931 ? self-test 4/4 ? commit/phi?n b?n s?n ph?m kh?ng ghi trong ngu?n.
+
+**Case / b?ng ch?ng:** HKG_KM_50 ? projects/HKG/results/w1-p1-km-2026-10-12T12-31-45/RESULT.json ? projects\HKG\results\w1-p1-km-2026-10-12T12-31-45\evidence\HKG_KM_50\HKG_KM_50__ket-qua.png
+
+**Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
+
+**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+
+### L-20 ? [Kh?ch m?i] X?a ???c kh?ch ?ang ???c tham chi?u trong Lo?i phi?n h?p
+
+**Ph?n lo?i:** Application Bug ? QA x?c nh?n v? y?u c?u log 19/10/2026.
+
+**T?i hi?n:** T?o kh?ch m?i t?ng h?p ? t?o Lo?i phi?n h?p v? g?n kh?ch ?? ? quay l?i Kh?ch m?i ? X?a ? ??ng ? ? t?m l?i kh?ch v? m? Lo?i phi?n.
+
+**Mong ??i:** Ch?n x?a kh?ch ?ang ???c tham chi?u, k?m th?ng b?o r? (D-31 R-7).
+
+**Th?c t?:** D-31 R-7 (chặn kèm thông báo rõ): popup="Xóa khách mời: QA-AUTOTEST KM_124 202610121931? Hủy Đồng ý" · thông báo="Xóa thành công!" · khách còn=0 · lộ lỗi hệ thống=false · Loại phiên vẫn hiện khách đó sau khi xóa=false
+
+**Ph?p ?o:** https://hopkhonggiay.ddns.net ? stag ? 2026-10-12T12:35:03.044Z ? alias admin_A ? runId 202610121931 ? self-test 4/4 ? commit/phi?n b?n s?n ph?m kh?ng ghi trong ngu?n.
+
+**Case / b?ng ch?ng:** HKG_KM_124 ? projects/HKG/results/w1-p1-km-2026-10-12T12-31-45/RESULT.json ? projects\HKG\results\w1-p1-km-2026-10-12T12-31-45\evidence\HKG_KM_124\HKG_KM_124__ket-qua.png
+
+**Gi?i h?n:** B?ng ch?ng l?ch s? 12/10/2026, ch?a recheck tr?n b?n hi?n t?i. Fingerprint ngu?n kh?ng ghi commit/phi?n b?n s?n ph?m. Kh?ng ??nh k?m ?nh g?c v? ch?a th?ng tin t?i kho?n ho?c d? li?u n?n; ?nh gi? c?c b?. KM_124: ?nh ch? ch?p danh s?ch Lo?i phi?n; k?t lu?n x?a kh?ch d?a RESULT.json v? script ??i chi?u.
+
+**ADO:** Ch? x?c nh?n Iteration; ch?a t?o ticket.
+
+### L-15 · [Loại phiên họp] Bấm đúp Lưu tạo hai bản ghi
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Mở Loại phiên họp → Thêm mới → nhập tên tổng hợp chưa có → bấm đúp Lưu → tìm đúng tên.
+
+**Mong đợi:** Chỉ tạo một bản ghi cho thao tác bấm đúp Lưu.
+
+**Thực tế:** double-click Lưu → 2 dòng · toast="Thêm mới loại phiên họp thành công" · thông báo=["Thêm mới loại phiên họp thành công","Thêm mới loại phiên họp thành công"]
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T11:32:44.973Z · alias admin_A · runId 202610121831 · self-test 4/4 · commit/phiên bản sản phẩm không ghi trong nguồn.
+
+**Case / bằng chứng:** HKG_LPH_116 · projects/HKG/results/w1-p1-lph-2026-10-12T11-31-42/RESULT.json · projects\HKG\results\w1-p1-lph-2026-10-12T11-31-42\evidence\HKG_LPH_116\HKG_LPH_116__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
+
+**ADO:** [#8331](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8331) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+
+### L-16 · [Khách mời] Bấm đúp Lưu tạo hai bản ghi
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Mở Khách mời → Thêm mới → nhập họ tên tổng hợp → bấm đúp Lưu → tìm đúng tên.
+
+**Mong đợi:** Chỉ tạo một khách mời cho thao tác bấm đúp Lưu.
+
+**Thực tế:** double-click Lưu → 2 dòng · toast="Thêm mới khách mời thành công"
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T12:35:03.044Z · alias admin_A · runId 202610121931 · self-test 4/4 · commit/phiên bản sản phẩm không ghi trong nguồn.
+
+**Case / bằng chứng:** HKG_KM_121 · projects/HKG/results/w1-p1-km-2026-10-12T12-31-45/RESULT.json · projects\HKG\results\w1-p1-km-2026-10-12T12-31-45\evidence\HKG_KM_121\HKG_KM_121__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
+
+**ADO:** [#8332](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8332) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+
+### L-17 · [Phòng họp] API chấp nhận mã phòng do client tự đặt
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A → lấy request tạo phòng thật từ UI → phát lại POST /api/meeting-room với meetingRoomCode=PH-QA-AUTOTEST-51 và tên tổng hợp → tìm và mở lại phòng.
+
+**Mong đợi:** Mã phòng do hệ thống sinh; không lưu mã do client tự đặt. QA xác nhận yêu cầu ngày 19/10/2026.
+
+**Thực tế:** POST /api/meeting-room với meetingRoomCode="PH-QA-AUTOTEST-51" → HTTP 200 · phòng mã tự đặt tồn tại=1 · phòng SUA: " PH-QA-AUTOTEST-51 QA-AUTOTEST PH_51 202610121904 SUA Hoạt động "
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T12:05:15.829Z · alias admin_A · runId 202610121904 · self-test 4/4 · commit/phiên bản sản phẩm không ghi trong nguồn.
+
+**Case / bằng chứng:** HKG_PH_51 · projects/HKG/results/w1-p1-ph-2026-10-12T12-04-22/RESULT.json · projects\HKG\results\w1-p1-ph-2026-10-12T12-04-22\evidence\HKG_PH_51\HKG_PH_51__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
+
+**ADO:** [#8333](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8333) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+
+### L-18 · [Phòng họp] Thay sơ đồ JPG bằng PNG vẫn giữ hai ảnh
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Tạo phòng tổng hợp với sơ đồ JPG → Lưu → Sửa → chọn PNG thay sơ đồ → Lưu → mở Sửa và quan sát ảnh.
+
+**Mong đợi:** Chỉ giữ một ảnh sơ đồ; ảnh mới thay ảnh cũ (D-33 R-17).
+
+**Thực tế:** toast="Cập nhật phòng họp thành công" · số ảnh sau thay=2 · đường dẫn ảnh đổi=false
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T12:03:23.534Z · alias admin_A · runId 202610121902 · self-test 4/4 · commit/phiên bản sản phẩm không ghi trong nguồn.
+
+**Case / bằng chứng:** HKG_PH_109 · projects/HKG/results/w1-p1-ph-2026-10-12T12-02-39/RESULT.json · projects\HKG\results\w1-p1-ph-2026-10-12T12-02-39\evidence\HKG_PH_109\HKG_PH_109__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
+
+**ADO:** [#8334](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8334) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+
+### L-19 · [Khách mời] Họ tên toàn khoảng trắng không báo lỗi tại trường
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Mở Khách mời → Thêm mới → nhập 5 dấu cách vào Họ tên → Lưu → quan sát lỗi dưới ô và toast.
+
+**Mong đợi:** Báo lỗi bắt buộc tại trường Họ tên khi giá trị chỉ có khoảng trắng; QA xác nhận ngày 19/10/2026. Không yêu cầu nguyên văn thông báo.
+
+**Thực tế:** Họ tên 5 khoảng trắng: lỗi=[] · toast="Yêu cầu của bạn không hợp lệ!" · modal mở=1 · tổng "1-6 / 6 1 10 / trang"/"1-6 / 6 1 10 / trang"
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T12:35:03.044Z · alias admin_A · runId 202610121931 · self-test 4/4 · commit/phiên bản sản phẩm không ghi trong nguồn.
+
+**Case / bằng chứng:** HKG_KM_50 · projects/HKG/results/w1-p1-km-2026-10-12T12-31-45/RESULT.json · projects\HKG\results\w1-p1-km-2026-10-12T12-31-45\evidence\HKG_KM_50\HKG_KM_50__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ.
+
+**ADO:** [#8335](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8335) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+
+### L-20 · [Khách mời] Xóa được khách đang được tham chiếu trong Loại phiên họp
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Tạo khách mời tổng hợp → tạo Loại phiên họp và gán khách đó → quay lại Khách mời → Xóa → Đồng ý → tìm lại khách và mở Loại phiên.
+
+**Mong đợi:** Chặn xóa khách đang được tham chiếu, kèm thông báo rõ (D-31 R-7).
+
+**Thực tế:** D-31 R-7 (chặn kèm thông báo rõ): popup="Xóa khách mời: QA-AUTOTEST KM_124 202610121931? Hủy Đồng ý" · thông báo="Xóa thành công!" · khách còn=0 · lộ lỗi hệ thống=false · Loại phiên vẫn hiện khách đó sau khi xóa=false
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T12:35:03.044Z · alias admin_A · runId 202610121931 · self-test 4/4 · commit/phiên bản sản phẩm không ghi trong nguồn.
+
+**Case / bằng chứng:** HKG_KM_124 · projects/HKG/results/w1-p1-km-2026-10-12T12-31-45/RESULT.json · projects\HKG\results\w1-p1-km-2026-10-12T12-31-45\evidence\HKG_KM_124\HKG_KM_124__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12/10/2026, chưa recheck trên bản hiện tại. Fingerprint nguồn không ghi commit/phiên bản sản phẩm. Không đính kèm ảnh gốc vì chứa thông tin tài khoản hoặc dữ liệu nền; ảnh giữ cục bộ. KM_124: ảnh chỉ chụp danh sách Loại phiên; kết luận xóa khách dựa RESULT.json và script đối chiếu.
+
+**ADO:** [#8336](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8336) · Iteration: eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA đã xác nhận.
+
+### L-21 · [Phiên họp] Tạo được phiên có ngày bắt đầu trong quá khứ
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Mở Thêm mới phiên họp, nhập dữ liệu hợp lệ; chọn ngày bắt đầu 11/10/2026 trong lượt chạy ngày 12/10/2026, giờ 09:00; giữ kết thúc 13/10/2026 11:00; Lưu; tìm và mở lại phiên.
+
+**Mong đợi:** Chặn tạo phiên có ngày bắt đầu trong quá khứ (D-33 R-22; QA xác nhận mục #9 ngày 19/10/2026).
+
+**Thực tế:** toast="Thêm mới phiên họp thành công" · inline="" · phiên được tạo=1 (spec: không cho chọn quá khứ; khảo sát 2026-10-06: lịch không chặn ngày quá khứ)
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T11:32:02.920Z · alias admin_A · RUN_ID 202610121832.
+
+**Bằng chứng:** projects/HKG/results/w2-p1-2026-10-12T11-32-02/RESULT.json · projects\HKG\results\w2-p1-2026-10-12T11-32-02\evidence\HKG_TSP_69\HKG_TSP_69__ket-qua.png
+
+**Giới hạn:** Kết quả lịch sử 12/10/2026, chưa chạy lại hôm nay; commit c933c09 của kho test theo báo cáo tổng, không phải phiên bản sản phẩm.  Chưa có video/network trace; ảnh gốc giữ cục bộ.
+
+**ADO:** [#8337](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8337) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-22 · [Phiên họp] Sao chép vẫn điền sẵn tiêu đề phiên nguồn
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Tạo phiên nháp tổng hợp; trên dòng phiên chọn Sao chép; quan sát form Tạo mới phiên họp và giá trị Tiêu đề.
+
+**Mong đợi:** Tiêu đề trên form Sao chép phải trống để nhập mới; các dữ liệu Loại phiên và Địa điểm được giữ (HKG_TSP_144; QA xác nhận mục #10 ngày 19/10/2026).
+
+**Thực tế:** form «Tạo mới phiên họp»=true · Tiêu đề="QA-AUTOTEST TSP_144 202610121832" · Loại/Địa điểm giữ=true/true
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T11:32:02.920Z · alias admin_A · RUN_ID 202610121832.
+
+**Bằng chứng:** projects/HKG/results/w2-p1-2026-10-12T11-32-02/RESULT.json · projects\HKG\results\w2-p1-2026-10-12T11-32-02\evidence\HKG_TSP_144\HKG_TSP_144__ket-qua.png
+
+**Giới hạn:** Kết quả lịch sử 12/10/2026, chưa chạy lại hôm nay; commit c933c09 của kho test theo báo cáo tổng, không phải phiên bản sản phẩm.  Chưa có video/network trace; ảnh gốc giữ cục bộ.
+
+**ADO:** [#8338](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8338) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-23 · [Trong phiên] Giờ bắt đầu hiển thị sai và đồng hồ chạy từ khoảng 7 giờ
+
+**Phân loại:** Application Bug · QA xác nhận và yêu cầu log 19/10/2026.
+
+**Tái hiện:** Dựng phiên có thời gian địa phương 16:48–18:48 ngày 12/10/2026; chủ trì bắt đầu; thanh_vien tham gia; quan sát giờ trên header, diễn biến Bắt đầu phiên họp và đồng hồ; chờ 10 giây để đối chiếu.
+
+**Mong đợi:** Giờ trên header phải nhất quán với thời gian phiên; đồng hồ tính đúng thời gian đã diễn ra, không khởi đầu khoảng 07:00:00. QA xác nhận mục #11 ngày 19/10/2026.
+
+**Thực tế:** url có join=1=true | header thanh_vien: QA-AUTOTEST DHP_R 202610121644 12/10/2026 09:51 - 18:48 | giờ phiên dự kiến (VN)=16:48 - 18:48 | đồng hồ 07:00:25 → 07:00:35 (Δ=10s) | badge Đang diễn ra
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T09:51:44.269Z · alias thanh_vien / chu_tri · RUN_ID 202610121644.
+
+**Bằng chứng:** projects/HKG/results/wave3-p0-rerun-2026-10-12T09-44-14/RESULT.json · projects\HKG\results\wave3-p0-rerun-2026-10-12T09-44-14\evidence\HKG_DHP_01\HKG_DHP_01__phong-lan-1.png · projects\HKG\results\wave3-p0-rerun-2026-10-12T09-44-14\evidence\HKG_DHP_01\HKG_DHP_01__phong-lan-2.png
+
+**Giới hạn:** Kết quả lịch sử 12/10/2026, chưa chạy lại hôm nay; commit c933c09 của kho test theo báo cáo tổng, không phải phiên bản sản phẩm. Header ghi 09:51–18:48 trong khi giờ cấu hình 16:48–18:48 và diễn biến bắt đầu 16:51; lệch xấp xỉ 7 giờ, chưa kết luận chính xác nguyên nhân timezone. TSP_77 chỉ PASS phần form/lưới, chưa kiểm trong phòng; gộp cùng hiện tượng, không log thêm TSP_77. Chưa có video/network trace; ảnh gốc giữ cục bộ.
+
+**ADO:** [#8339](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8339) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-24 · [Tài liệu phiên] Lưu được chủ đề có tên toàn khoảng trắng
+
+**Phân loại:** Application Bug · QA xác nhận log 19/10/2026.
+
+**Tái hiện:** admin_A → dựng phiên Công bố → Chỉnh sửa → Tài liệu → Thêm chủ đề → Nhập 5 dấu cách vào Tên chủ đề. → Lưu → đọc lại API.
+
+**Mong đợi:** Chặn lưu tên chủ đề chỉ có khoảng trắng, báo lỗi bắt buộc. Nguồn: D-52, blueprint wave 4 dòng 121–123.
+
+**Thực tế:** ✗ Không có toast thành công (Cập nhật phiên họp thành công) · ✗ Không lưu chủ đề tên khoảng trắng (API 1)
+
+**Phép đo:** stag · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js · alias admin_A · 2026-10-19T04:51:23.777Z · commit kho test 96341f8 · https://hopkhonggiay.ddns.net · runId 202610191150.
+
+**Case / bằng chứng:** HKG_TLC_21 · projects\HKG\results\w4-s1-2026-10-19T04-50-43\RESULT.json · results\w4-s1-2026-10-19T04-50-43\evidence\HKG_TLC_21\HKG_TLC_21__bo-sung-bang-chung.png.
+
+**Kiểm chứng:** self-test 29/29, retries=0; cleanup mỗi case và quét runId còn 0. Không có video/network trace; ảnh TLC_23 sau toast tắt, lỗi lưu trong RESULT.json.
+
+**ADO:** [#8343](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8343) · đã đính kèm ảnh; dùng iteration mặc định ADO vì lịch sprint cấu hình hết hạn. QA chọn sprint/assign/Severity/Priority trên app.
+
+### L-25 · [Tài liệu phiên] Tên chủ đề không cắt khoảng trắng đầu/cuối
+
+**Phân loại:** Application Bug · QA xác nhận log 19/10/2026.
+
+**Tái hiện:** admin_A → dựng phiên Công bố → Chỉnh sửa → Tài liệu → Thêm chủ đề → Nhập 2 dấu cách + tên QA-AUTOTEST có dấu + 2 dấu cách vào Tên chủ đề. → Lưu → đọc lại API.
+
+**Mong đợi:** Cắt khoảng trắng đầu/cuối tên chủ đề trước khi lưu. Nguồn: D-52, blueprint wave 4 dòng 121–123.
+
+**Thực tế:** ✓ Toast thành công (Cập nhật phiên họp thành công) · ✗ Đã cắt khoảng trắng đầu/cuối (API: «  QA-AUTOTEST TLC_22 202610191150 CĐ1  »)
+
+**Phép đo:** stag · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js · alias admin_A · 2026-10-19T04:51:42.714Z · commit kho test 96341f8 · https://hopkhonggiay.ddns.net · runId 202610191150.
+
+**Case / bằng chứng:** HKG_TLC_22 · projects\HKG\results\w4-s1-2026-10-19T04-50-43\RESULT.json · results\w4-s1-2026-10-19T04-50-43\evidence\HKG_TLC_22\HKG_TLC_22__bo-sung-bang-chung.png.
+
+**Kiểm chứng:** self-test 29/29, retries=0; cleanup mỗi case và quét runId còn 0. Không có video/network trace; ảnh TLC_23 sau toast tắt, lỗi lưu trong RESULT.json.
+
+**ADO:** [#8344](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8344) · đã đính kèm ảnh; dùng iteration mặc định ADO vì lịch sprint cấu hình hết hạn. QA chọn sprint/assign/Severity/Priority trên app.
+
+### L-26 · [Tài liệu phiên] Tên chủ đề đúng 256 ký tự lưu báo lỗi nội bộ
+
+**Phân loại:** Application Bug · QA xác nhận log 19/10/2026.
+
+**Tái hiện:** admin_A → dựng phiên Công bố → Chỉnh sửa → Tài liệu → Thêm chủ đề → Nhập tên chủ đề tổng hợp đúng 256 ký tự. → Lưu → đọc lại API.
+
+**Mong đợi:** Lưu thành công tên chủ đề đúng 256 ký tự, dữ liệu đọc lại khớp chuỗi nhập. Nguồn: D-52, blueprint wave 4 dòng 121–123.
+
+**Thực tế:** ✓ Ô nhận đủ 256 (độ dài 256) · ✗ Toast thành công (Cập nhật phiên họp thất bại: Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!) · ✗ Lưu đủ 256, khớp từng ký tự (không có)
+
+**Phép đo:** stag · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js · alias admin_A · 2026-10-19T04:52:00.951Z · commit kho test 96341f8 · https://hopkhonggiay.ddns.net · runId 202610191150.
+
+**Case / bằng chứng:** HKG_TLC_23 · projects\HKG\results\w4-s1-2026-10-19T04-50-43\RESULT.json · results\w4-s1-2026-10-19T04-50-43\evidence\HKG_TLC_23\HKG_TLC_23__bo-sung-bang-chung.png.
+
+**Kiểm chứng:** self-test 29/29, retries=0; cleanup mỗi case và quét runId còn 0. Không có video/network trace; ảnh TLC_23 sau toast tắt, lỗi lưu trong RESULT.json.
+
+**ADO:** [#8345](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8345) · đã đính kèm ảnh; dùng iteration mặc định ADO vì lịch sprint cấu hình hết hạn. QA chọn sprint/assign/Severity/Priority trên app.
+
+### L-27 · [Phiếu lấy ý kiến] Thiếu nút Xóa trên thanh công cụ danh sách
+
+**Phân loại:** Application Bug · QA duyệt #13 ngày 19/10/2026.
+
+**Tái hiện:** Mở danh sách bằng admin_A; quan sát thanh công cụ mặc định và nút từng dòng.
+
+**Mong đợi:** Có nút Xóa trên thanh công cụ ngoài Xóa từng dòng; QA xác nhận #13.
+
+**Thực tế:** Ghi nhận: Tiêu đề trang «Danh sách phiếu lấy ý kiến» · admin | [email] | Danh sách phiếu lấy ý kiến; Ghi nhận: Cột Tiêu đề · Người tạo · Thời gian tạo · Nơi sử dụng · Trạng thái · Hành động · ["Tiêu đề","Người tạo","Thời gian tạo","Nơi sử dụng","Trạng thái","Hành động"]; Ghi nhận: Nút «Làm mới», «Thêm mới», «Tìm kiếm nâng cao» · Đăng xuất · Đóng menu · Thông báo · Làm mới · Thêm mới · Tìm kiếm nâng cao; Lệch: Nút «Xóa» trên thanh (ngoài nút từng dòng) · Đăng xuất · Đóng menu · Thông báo · Làm mới · Thêm mới · Tìm kiếm nâng cao; Ghi nhận: Ô «Tìm theo tiêu đề phiếu» và ô lọc «Trạng thái» · ; Ghi nhận: Lọc trạng thái chọn nhiều giá trị (chưa chấm — chưa có trong khảo sát) · ô #statuses là select thường, chưa thấy chọn nhiều ở bước này
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-14T08:20:57.832Z · alias admin_A · commit kho test bddf120 · bundle app-DGInWKRp.js; không đọc phiên bản backend.
+
+**Case / bằng chứng:** HKG_PLQ_08 · projects/HKG/results/w5-plq-a-2026-10-14T08-20-57/results.json · projects/HKG/results/w5-plq-a-2026-10-14T08-20-57/evidence/PLQ_08/PLQ_08__luoi.png
+
+**Giới hạn:** Chưa kiểm nhánh nút xuất hiện sau khi tick dòng. Kết quả lịch sử 14–15/10/2026, chưa tái hiện FAIL trên bản hiện tại; chưa có video/trace.
+
+**ADO:** [#8346](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8346) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-28 · [Phiếu lấy ý kiến] Xóa bộ lọc vẫn giữ tiêu đề và trạng thái
+
+**Phân loại:** Application Bug · QA duyệt #18 ngày 19/10/2026.
+
+**Tái hiện:** Nhập tiêu đề, chọn trạng thái, mở lọc nâng cao, bấm Xóa bộ lọc, quan sát.
+
+**Mong đợi:** Xóa cả tiêu đề và trạng thái đã chọn; QA xác nhận #18.
+
+**Thực tế:** Lệch: Xóa bộ lọc: ô tìm trống, trạng thái không còn giá trị đã chọn · ô «QA-AUTOTEST PLQ_32 202610151909» · trạng thái «Bản Nháp + 0 ...»; Lệch: Tổng phân trang về như trước khi lọc · trước «» · sau «»
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-15T12:09:47.731Z · alias admin_A · commit kho test f3dd38e · bundle app-DGInWKRp.js; không đọc phiên bản backend.
+
+**Case / bằng chứng:** HKG_PLQ_32 · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/results.json · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/evidence/PLQ_32/PLQ_32__dang-loc.png · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/evidence/PLQ_32/PLQ_32__da-xoa.png
+
+**Giới hạn:** Lượt 19/10 BLOCKED TOOL ở locator nút lọc; dùng bằng chứng lịch sử 15/10, không kết luận tổng phân trang. Kết quả lịch sử 14–15/10/2026, chưa tái hiện FAIL trên bản hiện tại; chưa có video/trace.
+
+**ADO:** [#8347](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8347) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-29 · [Phiếu lấy ý kiến] Mở Sửa không khôi phục đủ loại biểu quyết
+
+**Phân loại:** Application Bug · QA duyệt #19 ngày 19/10/2026.
+
+**Tái hiện:** Tạo phiếu ba vấn đề thuộc Biểu quyết, Chọn một, Chọn nhiều; Hoàn thành; mở Sửa.
+
+**Mong đợi:** Giữ đúng ba loại và phương án của từng vấn đề; QA xác nhận #19.
+
+**Thực tế:** Ghi nhận: Hoàn thành được · Tạo phiếu biểu quyết thành công; Ghi nhận: Đủ 3 nội dung · ["QA vấn đề 1 PLQ_86","QA vấn đề 2 PLQ_86","QA vấn đề 3 PLQ_86"]; Lệch: Đủ 3 loại · ; Ghi nhận: Còn phương án đã nhập · ["Đồng ý","Không đồng ý","QA phương án 1","QA phương án 2","QA phương án 1","QA phương án 2"]
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-15T12:09:47.731Z · alias admin_A · commit kho test f3dd38e · bundle app-DGInWKRp.js; không đọc phiên bản backend.
+
+**Case / bằng chứng:** HKG_PLQ_86 · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/results.json · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/evidence/PLQ_86/PLQ_86__truoc-luu.png · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/evidence/PLQ_86/PLQ_86__sua.png
+
+**Giới hạn:** Ảnh cho thấy radio vấn đề đầu chưa được chọn; chưa phân biệt mất dữ liệu lưu hay lỗi hiển thị, không khẳng định nguyên nhân. Kết quả lịch sử 14–15/10/2026, chưa tái hiện FAIL trên bản hiện tại; chưa có video/trace.
+
+**ADO:** [#8348](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8348) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-30 · [Phiếu lấy ý kiến] Bấm đúp Hoàn thành gây HTTP 500
+
+**Phân loại:** Application Bug · QA duyệt #20 ngày 19/10/2026.
+
+**Tái hiện:** Nhập phiếu hợp lệ, bấm đúp Hoàn thành, quan sát toast và request POST /api/survey; kiểm số phiếu.
+
+**Mong đợi:** Chỉ tạo một phiếu, không HTTP 500 hay thông báo lỗi nội bộ; QA xác nhận #20.
+
+**Thực tế:** Ghi nhận: Chỉ 1 phiếu sau double-click · lưới 1 · API 1 · POST 2 · Tạo phiếu biểu quyết thành công | Tạo phiếu biểu quyết thất bại. Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!; Lệch: Không 5xx · 500 /api/survey
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-15T12:09:47.731Z · alias admin_A · commit kho test f3dd38e · bundle app-DGInWKRp.js; không đọc phiên bản backend.
+
+**Case / bằng chứng:** HKG_PLQ_94 · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/results.json · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/evidence/PLQ_94/PLQ_94__double.png · projects/HKG/results/ready-wave5-2026-10-15T12-09-46/evidence/PLQ_94/PLQ_94__luoi.png
+
+**Giới hạn:** Chỉ tạo một phiếu; lỗi ở request thứ hai, không phải tạo trùng. Kết quả lịch sử 14–15/10/2026, chưa tái hiện FAIL trên bản hiện tại; chưa có video/trace.
+
+**ADO:** [#8349](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8349) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+### L-31 · [Giấy mời] Tải xuống từ xem trước DOCX không nhận được tệp
+
+**Phân loại:** Application Bug · QA duyệt #21 ngày 19/10/2026.
+
+**Tái hiện:** Phiên Công bố có giấy mời DOCX; Lưu; mở Xem; bấm tải xuống; kiểm file.
+
+**Mong đợi:** Tải đúng DOCX, tên và nội dung; QA xác nhận #21.
+
+**Thực tế:** Tải từ xem trước: «không tải được» (kỳ vọng «QA-AUTOTEST GME_77 202610141503 GM.docx»); document.xml chứa nội dung = false.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-14T08:03:51.060Z · alias admin_A · commit kho test bddf120 · bundle app-DGInWKRp.js; không đọc phiên bản backend.
+
+**Case / bằng chứng:** HKG_GME_77 · projects/HKG/results/w6-gme-p2-2026-10-14T08-03-51/results.json · projects\HKG\results\w6-gme-p2-2026-10-14T08-03-51\evidence\HKG_GME_77\HKG_GME_77__buoc3-xem-truoc.png · projects\HKG\results\w6-gme-p2-2026-10-14T08-03-51\evidence\HKG_GME_77\HKG_GME_77__buoc5-sau-tai.png
+
+**Giới hạn:** Runner chờ download 20 giây không nhận tệp. Chưa có network/video/trace để loại trừ cơ chế tải khác; ghi rõ giới hạn, chưa chạy lại. Kết quả lịch sử 14–15/10/2026, chưa tái hiện FAIL trên bản hiện tại; chưa có video/trace.
+
+**ADO:** [#8350](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8350) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+**Bổ sung QA50-30-GME64:** HKG_GME_64 cùng triệu chứng không nhận tệp ở bước file chờ; đã bổ sung phạm vi và giới hạn vào #8350, GET xác minh. Chưa kết luận cùng nguyên nhân.
+
+### L-27 · [Loại phiên họp] Không tự focus ô Tên khi mở form thêm mới (HKG_LPH_51)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #1 ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A → Quản lý phiên họp → Loại phiên họp. → Bấm Thêm mới. → Không bấm ô nhập, gõ abc; quan sát ô Tên.
+
+**Mong đợi:** Tự focus ô Tên loại phiên họp khi mở form Thêm mới, để người dùng gõ ngay. Nguồn: D-53; testcase_HKG.xlsx HKG_LPH_51.
+
+**Thực tế:** gõ abc không bấm chuột → ô Tên=""
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit kho test bddf120; phiên bản sản phẩm không ghi · 2026-10-14T10:31:00.794Z · alias admin_A · runId 202610141731.
+
+**Bằng chứng:** results\w1-p3-lph-2026-10-14T10-31-00\RESULT.json · results\w1-p3-lph-2026-10-14T10-31-00\evidence\HKG_LPH_51\HKG_LPH_51__ket-qua.png.
+
+**Dọn dữ liệu:** Báo cáo nguồn ghi quét runId 202610141731 còn 0.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Ảnh cho thấy focus ở nút đóng và ô tên trống; chuỗi phím abc nằm trong script/RESULT, không có video. Ảnh gốc chứa email ở thanh bên nên giữ cục bộ.
+
+**ADO:** [#8351](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8351) — đã tạo, đối chiếu hồ sơ qa-log-next10-20261019.
+
+### L-28 · [Loại phiên họp] Nhấn Enter trong ô Tên không lưu dữ liệu hợp lệ (HKG_LPH_54)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #2 ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A → Loại phiên họp → Thêm mới. → Nhập tên tổng hợp QA-AUTOTEST hợp lệ, giữ trạng thái Hoạt động. → Đặt con trỏ tại Tên và nhấn Enter; quan sát form/thông báo; tìm tên vừa nhập trong danh sách.
+
+**Mong đợi:** Nhấn Enter trong ô Tên khi dữ liệu hợp lệ phải thực hiện Lưu. Nguồn: D-53; testcase_HKG.xlsx HKG_LPH_54.
+
+**Thực tế:** Enter trong ô Tên → bản ghi=0 · modal còn=1 · thông báo=""
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit kho test bddf120; phiên bản sản phẩm không ghi · 2026-10-14T10:31:00.794Z · alias admin_A · runId 202610141731.
+
+**Bằng chứng:** results\w1-p3-lph-2026-10-14T10-31-00\RESULT.json · results\w1-p3-lph-2026-10-14T10-31-00\evidence\HKG_LPH_54\HKG_LPH_54__ket-qua.png.
+
+**Dọn dữ liệu:** Báo cáo nguồn ghi quét runId 202610141731 còn 0.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Ảnh chụp danh sách sau khi runner chủ động đóng modal để tìm lại; không dùng ảnh này để chứng minh modal còn mở. Trạng thái modal=1 trước đóng và bản ghi=0 ghi trong RESULT/script. Ảnh có email nên giữ cục bộ.
+
+**ADO:** [#8352](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8352) — đã tạo, đối chiếu hồ sơ qa-log-next10-20261019.
+
+### L-29 · [Tài liệu phiên] Đóng form mất thay đổi chủ đề mà không xác nhận (HKG_TLC_18)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #3 ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A, mở Chỉnh sửa một phiên Công bố tổng hợp. → Tab Tài liệu → Thêm chủ đề → nhập tên tổng hợp, chưa bấm Lưu. → Bấm Đóng và quan sát hộp xác nhận; mở lại để đối chiếu chủ đề chưa được lưu.
+
+**Mong đợi:** Đóng form khi có chủ đề thay đổi chưa lưu phải hỏi xác nhận bỏ thay đổi. Nguồn: D-53; testcase_HKG.xlsx HKG_TLC_18.
+
+**Thực tế:** ✗ Đóng khi có thay đổi → hộp hỏi hủy thay đổi (Observed) · ✓ Mở lại không có chủ đề · ✓ Thêm chủ đề rồi F5 → không có chủ đề · Trình duyệt có hỏi «rời trang?» khi F5 — không có hộp thoại native bắt được trong headless (Q-HKG-92, D-31 R-2).
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js · 2026-10-12T13:50:49.089Z · alias admin_A · runId 202610122045.
+
+**Bằng chứng:** results\w4-s1-2026-10-12T13-45-42\RESULT.json · results\w4-s1-2026-10-12T13-45-42\evidence\HKG_TLC_18\HKG_TLC_18__hop-hoi.png.
+
+**Dọn dữ liệu:** Nguồn ghi cleanup dữ liệu phiên và đọc lại còn 0.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Ảnh chụp sau Đóng, không có video quá trình hoặc trace. Chỉ log thao tác Đóng; không log riêng F5. Ảnh có dữ liệu nền nên giữ cục bộ.
+
+**ADO:** [#8353](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8353) — đã tạo, đối chiếu hồ sơ qa-log-next10-20261019.
+
+### L-30 · [Điều hành phiên] Giờ kết thúc 10:60 tự đổi thành 11:00 và được lưu (HKG_DHP_38)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #4 ngày 19/10/2026.
+
+**Tái hiện:** Chủ trì mở phiên đang diễn ra được dựng cho case. → Mở Chỉnh sửa thời gian, giữ ngày kết thúc, gõ 10:60 tại Giờ kết thúc, chuyển focus. → Bấm Lưu thời gian; quan sát thông báo và đọc lại giờ kết thúc qua API meeting-config.
+
+**Mong đợi:** Giờ kết thúc 10:60 phải báo phút không hợp lệ và không được tự đổi thành 11:00 rồi lưu. Nguồn: D-53; testcase_HKG.xlsx HKG_DHP_38.
+
+**Thực tế:** Giờ kết thúc ĐÃ bị đổi dù giá trị không hợp lệ · giá trị nhập: ngày=(giữ) giờ=10:60 | lỗi trước Lưu: «» | Lưu: đã bấm, thông báo «Phiên họp QA-AUTOTEST DH_T2 202610131333: Thời gian kết thúc mới là 11:00 13/10/2026» | giờ kết thúc server ĐỔI → 11:00
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit/bundle sản phẩm không ghi trong nguồn · 2026-10-13T06:38:27.886Z · alias chu_tri · runId 202610131333.
+
+**Bằng chứng:** results\wave3-dh-time-2026-10-13T06-33-44\RESULT.json · results\wave3-dh-time-2026-10-13T06-33-44\evidence\HKG_DHP_38\HKG_DHP_38__sau-luu.png.
+
+**Dọn dữ liệu:** Nguồn ghi cleanup dữ liệu phiên và đọc lại còn 0.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Chưa chạy lại hiện tại. Fingerprint nguồn không ghi commit/bundle sản phẩm; alias chu_tri đối chiếu runner. Ảnh chứng minh toast giờ mới 11:00, chuỗi nhập 10:60 và kết quả API nằm trong RESULT/script. Sau lưu, phiên đã kết thúc nên các case sau BLOCKED, không dùng chúng làm bằng chứng cho case này.
+
+**ADO:** [#8354](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8354) — đã tạo, đối chiếu hồ sơ qa-log-next10-20261019.
+
+### L-31 · [Trang chủ] Bấm logo không quay về Trang chủ (HKG_TCH_35)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #6 ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập chu_tri. → Mở /admin/meetings. → Bấm logo/tên iMeeting ở góc trái; quan sát URL và màn đích.
+
+**Mong đợi:** Bấm logo/tên hệ thống phải đưa về Trang chủ /admin. Nguồn: D-53; testcase_HKG.xlsx HKG_TCH_35.
+
+**Thực tế:** từ /admin/meetings bấm logo/tên hệ thống → /admin/meetings
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit kho test bddf120; phiên bản sản phẩm không ghi · 2026-10-14T11:35:04.896Z · alias chu_tri · runId 202610141827.
+
+**Bằng chứng:** results\w7-tch-rest-2026-10-14T11-27-37\RESULT.json · results\w7-tch-rest-2026-10-14T11-27-37\evidence\HKG_TCH_35\HKG_TCH_35__sau-bam-logo.png.
+
+**Dọn dữ liệu:** Fingerprint nguồn cleanupLeft=0; case điều hướng không tạo dữ liệu.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Không có network/video chứng minh riêng click thành công; runner đã gọi click rồi quan sát URL và ảnh sau thao tác. Ảnh gốc có email ở thanh bên nên giữ cục bộ.
+
+**ADO:** [#8355](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8355) — đã tạo, đối chiếu hồ sơ qa-log-next10-20261019.
+
+### L-32 · [Lịch họp cá nhân] Cùng một phiên hiển thị hai sự kiện khi người dùng có hai vai trò (HKG_LH_12)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #7 ngày 19/10/2026.
+
+**Tái hiện:** admin_A dựng phiên tổng hợp qua API, gán chu_tri ở cả vai Chủ trì và Người tham gia. → Công bố phiên. → Đăng nhập chu_tri, mở Lịch họp cá nhân; đối chiếu số sự kiện mang cùng tiêu đề phiên.
+
+**Mong đợi:** Một người có hai vai trò trong cùng phiên chỉ thấy một sự kiện của phiên đó trên lịch. Nguồn: D-53; testcase_HKG.xlsx HKG_LH_12.
+
+**Thực tế:** API cho tạo phiên với chu_tri ở cả vai Chủ trì và Người tham gia; số sự kiện trên lịch chu_tri = 2 (kỳ vọng 1)
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · commit/bundle sản phẩm không ghi trong nguồn · 2026-10-14T08:09:55.806Z · alias chu_tri · runId 202610141504.
+
+**Bằng chứng:** results\w7-lh2-2026-10-14T08-04-14\RESULT.json · results\w7-lh2-2026-10-14T08-04-14\evidence\HKG_LH_12\HKG_LH_12__lich-chu-tri.png.
+
+**Dọn dữ liệu:** Nguồn ghi cleanup dữ liệu phiên và đọc lại còn 0.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Tiền đề hai vai trò dựng qua API, chưa kiểm khả năng chọn cùng người ở hai vai trò qua form. Ảnh lịch không đọc trọn tiêu đề hai sự kiện; số đếm 2 theo bộ lọc tiêu đề trong runner. Fingerprint nguồn không ghi commit/bundle sản phẩm.
+
+**ADO:** [#8356](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8356) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Đã đính kèm ảnh đã kiểm tra.
+
+### L-33 · [Phiếu lấy ý kiến] Bấm Hoàn thành hai lần nhanh gây lỗi nội bộ HTTP 500 (HKG_PLQ_94)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #8 ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A → Phiếu lấy ý kiến → Thêm mới. → Điền đủ tiêu đề, người điều hành, người biểu quyết và nội dung hợp lệ. → Bấm đúp nhanh Hoàn thành; quan sát toast, POST /api/survey và số phiếu trên lưới/API.
+
+**Mong đợi:** Bấm Hoàn thành hai lần nhanh chỉ tạo một phiếu và không gây lỗi nội bộ/HTTP 500. Nguồn: D-53; testcase_HKG.xlsx HKG_PLQ_94.
+
+**Thực tế:** Chỉ 1 phiếu sau double-click: lưới 1 · API 1 · POST 2 · Tạo phiếu biểu quyết thành công | Tạo phiếu biểu quyết thất bại. Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn! · Không 5xx: 500 /api/survey
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js · 2026-10-15T12:09:47.731Z · alias admin_A · runId xem nguồn.
+
+**Bằng chứng:** results\ready-wave5-2026-10-15T12-09-46\results.json · results\ready-wave5-2026-10-15T12-09-46\evidence\PLQ_94\PLQ_94__double.png · results\ready-wave5-2026-10-15T12-09-46\evidence\PLQ_94\PLQ_94__luoi.png.
+
+**Dọn dữ liệu:** phiếu/mẫu xóa 1, còn 0; phiên dọn 0, còn 0
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Chỉ có một phiếu được tạo; lỗi là phản hồi HTTP 500 của request thứ hai. Ảnh chụp khi toast đã tắt; HTTP và toast được ghi trong parts của results.json. Chưa có video/network trace đầy đủ.
+
+**ADO:** [#8357](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8357) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Đã đính kèm ảnh đã kiểm tra.
+
+### L-34 · [Phòng họp] Không tự focus ô Tên khi mở Thêm phòng họp (HKG_PH_43)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #1 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Phòng họp → Thêm mới. → Không click ô nhập, gõ abc. → Quan sát ô Tên phòng họp và phần tử đang focus.
+
+**Mong đợi:** Tự focus ô Tên phòng họp khi mở form thêm mới. Nguồn: D-55; testcase_HKG.xlsx HKG_PH_43.
+
+**Thực tế:** gõ ngay «abc» → ô Tên="" · các ô=["PH1791965724387","","","","",""]
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-14T08:32:55.123Z · alias admin_A · runId 202610141513 · commit kho test bddf120; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w1-p3-ph-2026-10-14T08-13-21\RESULT.json · results\w1-p3-ph-2026-10-14T08-13-21\evidence\HKG_PH_43\HKG_PH_43__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Cùng họ triệu chứng với #8351 ở Loại phiên họp, nhưng đây là màn Phòng họp; chưa chứng minh cùng nguyên nhân mã nguồn. Không tạo lại ticket #8351. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Xem cleanup/báo cáo nguồn; lượt log không tạo hay sửa dữ liệu hệ thống.
+
+**ADO:** [#8358](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8358) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-35 · [Khách mời] Không tự focus ô Họ và tên khi mở Thêm khách mời (HKG_KM_44)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #2 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Khách mời → Thêm mới. → Không click ô nhập, gõ abc. → Quan sát ô Họ và tên.
+
+**Mong đợi:** Tự focus ô Họ và tên khi mở form thêm khách mời. Nguồn: D-55; testcase_HKG.xlsx HKG_KM_44.
+
+**Thực tế:** gõ ngay sau khi mở form → Họ và tên=""
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-14T10:13:57.979Z · alias admin_A · runId 202610141705 · commit kho test nguồn không ghi; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w1-p3-km-2026-10-14T10-05-27\RESULT.json · results\w1-p3-km-2026-10-14T10-05-27\evidence\HKG_KM_44\HKG_KM_44__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Cùng họ triệu chứng với #8351 ở Loại phiên họp, nhưng đây là màn Khách mời; chưa chứng minh cùng nguyên nhân mã nguồn. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn cleanupLeft rỗng (helper dọn case và tìm lại không còn dòng).
+
+**ADO:** [#8359](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8359) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-36 · [Loại phiên họp] Xóa bộ lọc vẫn giữ từ khóa tìm kiếm (HKG_LPH_48)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #3 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Loại phiên họp; tìm QA-AUTOTEST và chọn một trạng thái. → Bấm Xóa bộ lọc. → Đọc lại giá trị ô tìm, trạng thái và danh sách.
+
+**Mong đợi:** Xóa bộ lọc phải xóa cả từ khóa và trạng thái, đưa danh sách về phạm vi mặc định. Nguồn: D-55; testcase_HKG.xlsx HKG_LPH_48.
+
+**Thực tế:** sau Xóa bộ lọc: từ khóa="QA-AUTOTEST" · trạng thái="Trạng thái" · tổng trước="1-10 / 19 1 2 10 / trang ĐếnTrang" sau="1-10 / 10 1 10 / trang"
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T13:57:36.579Z · alias admin_A · runId 202610122056 · commit kho test nguồn không ghi; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w1-p2-lph-a-2026-10-12T13-56-54\RESULT.json · results\w1-p2-lph-a-2026-10-12T13-56-54\evidence\HKG_LPH_48\HKG_LPH_48__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Không suy từ tổng danh sách vì môi trường có thể có lượt test khác; căn cứ chính là từ khóa vẫn còn sau Xóa bộ lọc. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn cleanupLeft rỗng (helper dọn case và tìm lại không còn dòng).
+
+**ADO:** [#8360](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8360) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-37 · [Khách mời] Email có khoảng trắng đầu/cuối bị chặn thay vì trim (HKG_KM_78)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #4 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Khách mời → Thêm mới. → Nhập tên tổng hợp và email hợp lệ miền example.com có hai dấu cách đầu/cuối. → Bấm Lưu, quan sát lỗi tại ô và số bản ghi được tạo.
+
+**Mong đợi:** Email hợp lệ có khoảng trắng đầu/cuối phải được trim trước khi kiểm tra và lưu. Nguồn: D-55; testcase_HKG.xlsx HKG_KM_78.
+
+**Thực tế:** Email có khoảng trắng hai đầu → KHÔNG lưu: lỗi=["Email không hợp lệ"] · toast="" · bản ghi=0 (EXP: trim rồi lưu)
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T15:49:34.670Z · alias admin_A · runId 202610122248 · commit kho test nguồn không ghi; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w1-p2-km-2026-10-12T15-48-21\RESULT.json · results\w1-p2-km-2026-10-12T15-48-21\evidence\HKG_KM_78\HKG_KM_78__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Ảnh và thông báo validation chứng minh bị chặn; chưa đo việc trim phía API nếu gửi payload trực tiếp. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn cleanupLeft rỗng (helper dọn case và tìm lại không còn dòng).
+
+**ADO:** [#8361](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8361) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-38 · [Phòng họp] Chọn ảnh sơ đồ 0 byte không có thông báo lỗi (HKG_PH_95)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #6 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Phòng họp → Thêm mới. → Tại sơ đồ phòng họp chọn shared/upload-fixtures/data/empty/empty_png_0B.png. → Quan sát preview và thông báo lỗi.
+
+**Mong đợi:** Tệp ảnh sơ đồ 0 byte phải bị từ chối kèm thông báo rõ; không yêu cầu nguyên văn. Nguồn: D-55; testcase_HKG.xlsx HKG_PH_95.
+
+**Thực tế:** ảnh 0 byte (EXP: báo «<Tên> không hợp lệ! Không thể tải lên»): xem trước=0 · thông báo=[]
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T14:55:41.271Z · alias admin_A · runId 202610122155 · commit kho test nguồn không ghi; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w1-p2-ph-2026-10-12T14-55-13\RESULT.json · results\w1-p2-ph-2026-10-12T14-55-13\evidence\HKG_PH_95\HKG_PH_95__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Chỉ log thiếu phản hồi khi từ chối tệp 0 byte; không log vì không có preview, không khẳng định server đã lưu tệp. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn cleanupLeft rỗng (helper dọn case và tìm lại không còn dòng).
+
+**ADO:** [#8362](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8362) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-39 · [Phiên họp] Bấm Làm mới liên tiếp gây HTTP 400 và lưới trống (HKG_DSP_37)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #7 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Danh sách phiên họp. → Bấm nút Làm mới năm lần liên tiếp. → Theo dõi response odata/Meetings và dữ liệu trên lưới.
+
+**Mong đợi:** Bấm Làm mới liên tiếp phải tải lại danh sách thành công, không trả HTTP 400. Nguồn: D-55; testcase_HKG.xlsx HKG_DSP_37.
+
+**Thực tế:** cách bấm=aria · request odata/Meetings=7 · mã=[400,400,400,400,400,400,400] · dòng=0
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-14T08:12:28.908Z · alias admin_A · runId 202610141512 · commit kho test bddf120; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w2-dsp-rest-2026-10-14T08-12-28\RESULT.json · results\w2-dsp-rest-2026-10-14T08-12-28\evidence\HKG_DSP_37\HKG_DSP_37__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Không kết luận nguyên nhân backend; chưa có response body đầy đủ để xác định lỗi cụ thể. Chỉ log HTTP 400 và lưới trống sau thao tác UI. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Xem cleanup/báo cáo nguồn; lượt log không tạo hay sửa dữ liệu hệ thống.
+
+**ADO:** [#8363](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8363) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-40 · [Phiên họp] F5 vẫn giữ từ khóa thay vì đưa bộ lọc về mặc định (HKG_DSP_52)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #8 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Danh sách phiên họp. → Tìm một tiêu đề QA-AUTOTEST có một kết quả, sau đó nhấn F5. → Đọc lại từ khóa và danh sách sau khi tải lại trang.
+
+**Mong đợi:** F5 ở Danh sách phiên họp đưa bộ lọc về mặc định, mất từ khóa theo D-31 R-3; QA xác nhận lại 19/10/2026. Nguồn: D-55; testcase_HKG.xlsx HKG_DSP_52.
+
+**Thực tế:** sau F5 từ khóa="QA-AUTOTEST 202610151913-P16492 DSP_45" · N=1 (R-3: F5 về mặc định, mất từ khóa)
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-15T12:13:07.575Z · alias admin_A · runId 202610151913 · commit kho test f3dd38e; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\ready-dsp-ui-2026-10-15T12-13-07\RESULT.json · results\ready-dsp-ui-2026-10-15T12-13-07\evidence\HKG_DSP_52\HKG_DSP_52__ket-qua.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Yêu cầu reset từ khóa theo QA xác nhận lượt này; ticket lịch sử về giữ màn hình sau F5 ở chức năng khác không đồng nghĩa trùng case này. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn ghi sotSauDon=0.
+
+**ADO:** [#8364](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8364) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-41 · [Phiên họp] Từ chối được phiên với lý do toàn khoảng trắng (HKG_VDP_16)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #9 ngày 19/10/2026.
+
+**Tái hiện:** admin_A dựng phiên tổng hợp và Gửi duyệt; người có quyền Duyệt mở phiên Chờ duyệt. → Chọn Từ chối; nhập lý do chỉ có khoảng trắng. → Xác nhận và đọc lại trạng thái phiên.
+
+**Mong đợi:** Lý do từ chối toàn khoảng trắng phải bị chặn như để trống; phiên vẫn Chờ duyệt. Nguồn: D-55; testcase_HKG.xlsx HKG_VDP_16.
+
+**Thực tế:** lý do toàn khoảng trắng → toast="Từ chối phiên họp thành công" · trạng thái=" Nhân dân (Phòng 202) Từ chối " (kỳ vọng như để trống: lỗi, vẫn Chờ duyệt)
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-13T06:29:49.625Z · alias quan_ly · runId 202610131329 · commit kho test c933c09; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w2-p2b-2026-10-13T06-29-49\RESULT.json · results\w2-p2b-2026-10-13T06-29-49\evidence\HKG_P2_B2\HKG_P2_B2__vdp16.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Không khẳng định toàn bộ luồng từ chối có lỗi; chỉ nhánh lý do toàn khoảng trắng. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn ghi sotSauDon=0.
+
+**ADO:** [#8365](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8365) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-42 · [Phiên họp] Ngày không tồn tại tự trở về ngày cũ mà không báo lỗi (HKG_TSP_60)
+
+**Phân loại:** Application Bug · QA xác nhận log mục #10 ngày 19/10/2026.
+
+**Tái hiện:** admin_A → Thêm mới phiên họp. → Ở ngày bắt đầu đang có giá trị, nhập 31-04-2027 rồi chuyển focus. → Quan sát giá trị ô, lỗi dưới trường và toast.
+
+**Mong đợi:** Nhập ngày không tồn tại 31-04-2027 phải báo lỗi ngày không hợp lệ; không âm thầm khôi phục ngày cũ. Nguồn: D-55; testcase_HKG.xlsx HKG_TSP_60.
+
+**Thực tế:** gõ «31-04-2027» → ô="13-10-2026" · inline="" · toast="" (kỳ vọng báo lỗi)
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-12T15:16:37.558Z · alias admin_A · runId 202610122216 · commit kho test c933c09; commit/bundle sản phẩm không ghi.
+
+**Bằng chứng:** results\w2-p2-2026-10-12T15-16-37\RESULT.json · results\w2-p2-2026-10-12T15-16-37\evidence\HKG_P2_A3\HKG_P2_A3__60.png.
+
+**Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Không kết luận server lưu ngày sai; quan sát là giá trị về ngày cũ mà không có thông báo. Không có video/network trace đầy đủ; ảnh gốc giữ cục bộ do có thể chứa email hoặc dữ liệu nền.
+
+**Dọn:** Nguồn ghi sotSauDon=0.
+
+**ADO:** [#8366](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8366) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
+
+### L-43 · [Phiên họp - Tạo mới] Hiện lỗi Tiêu đề không được để trống ngay khi mở form
+
+**Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A → Phiên họp → Thêm mới → không nhập và không bấm Lưu → quan sát dưới ô Tiêu đề.
+
+**Mong đợi:** Vừa mở Thêm mới, chưa nhập/chưa Lưu thì không hiển thị lỗi bắt buộc Tiêu đề.
+
+**Thực tế:** Tiêu đề rỗng; ngay khi mở form đã hiện Tiêu đề không được để trống.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T05:43:16.849Z · alias admin_A · commit kho test 96341f8 · bundle app-DGInWKRp.js; phiên bản backend không đọc được.
+
+**Truy vết:** NEW_TITLE_EARLY_VALIDATION · HKG_TSP_01, HKG_TSP_10 · projects/HKG/results/check-new-meeting-title-1792388596849/RESULT.json · projects/HKG/results/check-new-meeting-title-1792388596849/tao-moi-vua-mo.png
+
+**Giới hạn:** Không suy ra thời điểm validation sau blur/Lưu hoặc trường khác; lỗi chỉ là hiển thị sớm khi vừa mở. Chưa có video/Playwright trace; dùng ảnh, DOM và HTTP phù hợp. Dữ liệu test đã xóa và đọc lại 0.
+
+**ADO:** [#8367](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8367) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh.
+
+### L-44 · [Phiên họp - Tìm kiếm nâng cao] Cả 7 bộ lọc trạng thái trả HTTP 400 và lưới trống
+
+**Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
+
+**Tái hiện:** Dựng phiên QA-AUTOTEST Công bố và Đã hủy, đọc lại API xác nhận ANNOUNCED/CANCELLED → mở danh sách → tìm tiền tố đối chứng → Tìm kiếm nâng cao → chọn từng trạng thái, bỏ lựa chọn cũ trước mỗi lượt → đối chiếu lưới và response OData.
+
+**Mong đợi:** Chọn trạng thái phải tải thành công và trả đúng các phiên thuộc trạng thái đó.
+
+**Thực tế:** UI tạo OData status eq 0..6, HTTP 400 vì so sánh enum với Edm.Int32. Hai phiên đối chứng ANNOUNCED/CANCELLED tồn tại nhưng UI trống.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T05:32:49.557Z · alias admin_A · commit kho test 96341f8 · bundle app-DGInWKRp.js; phiên bản backend không đọc được.
+
+**Truy vết:** MEETING_ADV_STATUS_ENUM · HKG_DSP_58, HKG_DSP_60 · projects/HKG/results/check-meeting-adv-1792387969556/RESULT.json · projects/HKG/results/check-meeting-adv-1792387969556/ADV_STATUS_6.png
+
+**Giới hạn:** HTTP 400 được đo ở cả bảy lựa chọn; chỉ có fixture dương Công bố/Đã hủy. Không kết luận dữ liệu dương Đang diễn ra/Hoàn thành. Tất cả gộp một nguyên nhân query kiểu dữ liệu. Chưa có video/Playwright trace; dùng ảnh, DOM và HTTP phù hợp. Dữ liệu test đã xóa và đọc lại 0.
+
+**ADO:** [#8368](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8368) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh và bằng chứng HTTP.
+
+### L-45 · [Phiên họp - Tìm kiếm nâng cao] Xóa bộ lọc vẫn giữ từ khóa tiêu đề
+
+**Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
+
+**Tái hiện:** Đăng nhập admin_A → Phiên họp → tìm bằng tiêu đề QA-AUTOTEST → mở Tìm kiếm nâng cao, chọn Trạng thái → bấm Xóa bộ lọc → đối chiếu ô từ khóa và năm control nâng cao.
+
+**Mong đợi:** Xóa bộ lọc xóa cả từ khóa và năm ô nâng cao theo TC.
+
+**Thực tế:** Năm ô nâng cao đã xóa, từ khóa vẫn giữ nguyên.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T05:32:49.557Z · alias admin_A · commit kho test 96341f8 · bundle app-DGInWKRp.js; phiên bản backend không đọc được.
+
+**Truy vết:** MEETING_ADV_CLEAR_KEYWORD · HKG_DSP_70 · projects/HKG/results/check-meeting-adv-1792387969556/RESULT.json · projects/HKG/results/check-meeting-adv-1792387969556/ADV_CLEAR_ALL.png
+
+**Giới hạn:** Năm ô nâng cao đã trống; không ghi sai thành giữ toàn bộ control. Khác module Loại phiên họp #8360 và Phiếu lấy ý kiến #8347. Chưa có video/Playwright trace; dùng ảnh, DOM và HTTP phù hợp. Dữ liệu test đã xóa và đọc lại 0.
+
+**ADO:** [#8369](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8369) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh.
+
+### L-46 · [Phiếu biểu quyết] Thiếu nút «Xem chi tiết» trong modal kết quả (HKG_PLB_39, HKG_PLB_42, HKG_PLB_43, HKG_PLB_46, HKG_PLB_48, HKG_PLB_77)
+
+**Phân loại:** Application Bug · QA đã xác nhận log 19/10/2026; recheck ngày 19/10/2026 tái hiện trên build hiện tại.
+
+**Tái hiện:** Tạo phiếu QA-AUTOTEST → mở modal Kết quả ở trạng thái Đang biểu quyết (HKG_PLB_39/46/48), Kết thúc (HKG_PLB_42) hoặc Đã công bố (HKG_PLB_43) → quan sát nút «Xem chi tiết». PLB_48 tiếp tục thao tác xem một người đã gửi, nhưng bị chặn vì không có nút mở chi tiết. PLB_77 cũng không thể mở danh sách hai người để tìm kiếm; ảnh cho thấy vẫn ở modal kết quả.
+
+**Mong đợi:** Modal kết quả có nút «Xem chi tiết» theo testcase/blueprint. Trạng thái Đang biểu quyết có «Kết thúc»; Kết thúc có «Công bố»; Đã công bố chỉ có «Xem chi tiết» và «Đóng».
+
+**Thực tế:** Recheck tách từng case trên build app-DGInWKRp.js: Đang biểu quyết và Đã công bố đều thiếu «Xem chi tiết»; PLB_46 không mở được modal chi tiết; PLB_48 không mở được chi tiết một người. Các nút còn lại đúng theo trạng thái. Cùng triệu chứng, gộp một ticket.
+
+**Phép đo ban đầu:** https://hopkhonggiay.ddns.net · stag · 2026-10-15T11:27:55Z · alias admin_A · RUN_ID 202610151827 · commit kho test f3dd38e · bundle app-DGInWKRp.js.
+
+**Recheck:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T07:43Z–08:02Z · alias admin_A · commit kho test 96341f8 · bundle app-DGInWKRp.js · các lượt PLB_43, PLB_46, PLB_48, PLB_77 chạy riêng, self-test 29/29, môi trường đạt, mỗi lượt cleanup 0.
+
+**Truy vết:** HKG_PLB_39, 42, 43, 46, 48, 77 · batch ban đầu `results/ready-wave5-2026-10-15T11-27-53/` · recheck `results/w5-plb-2026-10-19T07-43-18/`, `07-46-23/`, `07-47-45/`, `08-00-32/` · xác nhận lại PLB_77 trong batch hợp lệ projects/HKG/results/w5-plb-2026-10-19T08-46-12/ · yêu cầu trong `testcases/imeeting/blueprint_wave5_Phieu_20261008.md`.
+
+**Giới hạn:** Không kết luận nguyên nhân mã nguồn. Lượt chạy gộp ngày 19/10 bị INVALIDATED do mẫu đầu ra ngắn bất thường; không dùng verdict lượt đó. Các recheck tách riêng nêu trên đều vệ sinh SẠCH.
+
+**ADO:** [#8373](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8373) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · cập nhật cùng ticket, đính kèm bằng chứng mới PLB_43, PLB_46, PLB_48 và PLB_77.
+
+### L-47 · [Thư viện tài liệu] Bấm Tạo hai lần tạo hai thư mục cùng tên (HKG_TVT_36)
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 19/10/2026.
+
+**Tái hiện:** Mở Thư viện văn bản → Tài liệu của tôi → Thư mục mới → nhập tên duy nhất QA-AUTOTEST → bấm Tạo hai lần thật nhanh → làm mới danh sách.
+
+**Mong đợi:** Chỉ tạo một thư mục và một thao tác tạo.
+
+**Thực tế:** Xuất hiện hai thư mục cùng tên; ghi nhận 5 request POST thành công.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19 · alias admin_A · runId 202610191333 · commit kho test 96341f8 · bundle app-DGInWKRp.js.
+
+**Truy vết:** HKG_TVT_36 · results/ready-tvt-functional-2026-10-19T06-33-52/BATCH-REPORT.md · evidence/HKG_TVT_36/HKG_TVT_36__buoc2-sau-dbl-click.png.
+
+**Giới hạn:** Chứng minh thao tác nhanh hai lần tạo hai thư mục; chưa kết luận cơ chế debounce/idempotency cụ thể. Cleanup đã xóa và đọc lại còn 0 mục QA-AUTOTEST.
+
+**ADO:** [#8375](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8375) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app.
+
+### L-48 · [Điều hành phiên] Gia hạn trùng giờ không hiện cảnh báo xung đột (HKG_DHP_32)
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 19/10/2026.
+
+**Tái hiện:** Tạo hai phiên QA trong cùng phòng; đặt giờ bắt đầu phiên B đúng thời điểm kết thúc ban đầu của phiên A. Khi phiên A đang diễn ra, gia hạn giờ kết thúc thêm 30 phút để chồng lên phiên B.
+
+**Mong đợi:** Hệ thống cảnh báo lịch bị trùng trước khi chấp nhận gia hạn.
+
+**Thực tế:** Không hiện cảnh báo; giá trị kết thúc đổi từ 16:07 thành 16:37 và màn hình có trạng thái chờ duyệt.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T07:04:22Z · runId 202610191404 · alias dùng trong runner: tài khoản QA.
+
+**Truy vết:** HKG_DHP_32 · results/wave3-dh-time-rerun-2026-10-19T07-04-22/RESULT.json · evidence/HKG_DHP_32/HKG_DHP_32__trung-phien.png.
+
+**Giới hạn:** Xác nhận thiếu cảnh báo xung đột; chưa đo nơi/người nhận yêu cầu duyệt. Hai phiên kiểm thử đã hủy/xóa và đọc lại còn 0.
+
+**ADO:** [#8376](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8376) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app.
+
+### L-49 · [Phiên họp] Gửi duyệt bản sao làm đổi trạng thái phiên nguồn (HKG_TSP_148)
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 19/10/2026.
+
+**Tái hiện:** Tạo phiên nguồn ở trạng thái Bản nháp → sao chép phiên → sửa bản sao → Gửi duyệt bản sao → kiểm tra trạng thái cả hai phiên.
+
+**Mong đợi:** Bản sao chuyển sang Chờ duyệt; phiên nguồn vẫn ở trạng thái Bản nháp.
+
+**Thực tế:** Bản sao ở WAITING_APPROVAL, đồng thời phiên nguồn đổi sang WAITING.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T07:28:47Z · runId 202610191428 · alias admin_A · commit kho test 96341f8 · bundle app-DGInWKRp.js.
+
+**Truy vết:** HKG_TSP_148 · results/ready-tsp-refined-2026-10-19T07-28-47/RESULT.json · evidence/HKG_TSP_148/HKG_TSP_148__ket-qua.png.
+
+**Giới hạn:** Log chẩn đoán xác nhận phiên nguồn là Bản nháp trước thao tác; kết quả chỉ kết luận trạng thái nguồn bị đổi khi gửi duyệt bản sao. Cleanup đọc lại còn 0.
+
+**ADO:** [#8377](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8377) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app.
+
+### L-50 · [Phiếu trong phiên] Đã biểu quyết 1/2 nhưng cả ba phương án đều 0/2, nội dung câu trả lời không khớp phiếu
+
+**Phân loại:** Application Bug · QA báo lỗi và yêu cầu log 19/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở URL phiên họp được QA chỉ định. 3. Chọn Phiếu lấy ý kiến → phiếu tiêu đề 1 → Xem kết quả. 4. So sánh Đã biểu quyết và các phương án; đọc SurveyResponse và voting của đúng surveyId. Dữ liệu gốc đã có một người gửi, không bỏ phiếu lại hoặc sửa dữ liệu gốc.
+
+**Mong đợi:** Theo QA xác nhận ngày 19/10/2026: phiếu có hai người, ba phương án; câu trả lời đã gửi phải được ghi nhận vào phương án tương ứng. Nội dung khi biểu quyết và nội dung kết quả phải nhất quán.
+
+**Thực tế:** Trên đúng phiếu gốc: Đã biểu quyết 1/2 (50%), nhưng a/b/c đều 0/2 (0%). SurveyResponse có một bản ghi với answerId abe0998d-f653-4241-8c30-614c2f225437. ID này không thuộc ba phương án hiện tại, mà khớp phương án «Đồng ý» của mẫu choosenVotingId. Chưa chứng minh được bước nào gây lệch, không khẳng định nguyên nhân mã nguồn.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings/scheduler?meetingId=8365243a-7771-d2a7-58b6-02c5a961154f&join=1 · stag · 2026-10-19T09:19:47.503Z · alias admin_A · kho test 96341f8 · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js
+
+**Truy vết:** HKG-REPRO-VOTE-20261019-02 · liên quan HKG_PLB_45 (chưa chạy đủ case) · results/repro-voting-20261019/RESULT.json · ảnh ket-qua-phieu-goc.png.
+
+**Giới hạn:** Chỉ xác minh dữ liệu gốc đã tồn tại; chưa tái hiện mới luồng gửi phiếu. Không có video/trace. Đã đối chiếu các ứng viên ADO, không thấy bug cùng triệu chứng; #8373 là thiếu nút Xem chi tiết, khác phạm vi.
+
+**Dọn dẹp:** Phiếu gốc chỉ đọc. Phiếu/phiên QA tạm đã xóa, đọc lại còn 0; final sweeper không còn dữ liệu tiền tố của lượt này.
+
+**ADO:** [#8378](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8378) · iteration mặc định eCabinet. Liên quan HKG_PLB_45; chưa chạy đủ case. QA chỉnh sprint, assign, Severity/Priority trên app.
+
+### L-51 · [Ủy quyền] Lưu ủy quyền cá nhân trả HTTP 500, chặn kiểm tra HKG_UQ_41
+
+**QA:** Yêu cầu log nếu chưa có ticket, Priority 1 ngày 19/10/2026.
+
+**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T04:52:44.322Z · alias thanh_vien · kho test 96341f8 · https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js.
+
+**Tái hiện:** admin_A tạo và công bố phiên có thanh_vien; thanh_vien mở màn chờ → Ủy quyền thay mặt → chọn nguoi_uy_quyen → Lưu.
+
+**Mong đợi:** Lưu ủy quyền từ UI không trả HTTP 500; hợp lệ thì lưu thành công, không hợp lệ phải báo lỗi nghiệp vụ. Nguồn: README §4.3; run-tc Phase 5.5 API: không 5xx.
+
+**Thực tế:** Trong hai nhánh tiền đề A ủy quyền B, UI chọn được B, bấm Lưu → POST /api/meeting/{id}/delegate trả HTTP 500; toast Lưu thông tin ủy quyền thất bại; đọc lại không có người thay mặt. HKG_UQ_41 chưa tới bước cảnh báo bận nên vẫn BLOCKED.
+
+**Bằng chứng:** projects/HKG/results/wave3-uq41-d40-2026-10-19T04-52-44/RECHECK.json và ảnh A-uy-quyen-B-sau-luu.png. Cleanup nguồn đọc lại 0.
+
+**Giới hạn:** Chưa loại trừ fixture dựng API; không khẳng định lỗi cảnh báo bận. Thiếu video/trace. Kết quả lịch sử cùng ngày.
+
+**ADO:** [#8384](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8384) · Priority = 1, đã PATCH và GET đọc lại xác minh theo yêu cầu QA. Đã tra trùng, đính kèm ảnh qua MCP.
+
+### L-52 · [Phòng họp] Xóa bộ lọc vẫn giữ từ khóa tìm kiếm
+
+**Hồ sơ:** QA50-1 · QA xác nhận log mục #1 ngày 19/10/2026.
+
+**Case:** HKG_PH_41
+
+**Tái hiện:** Mở Phòng họp; nhập từ khóa, chọn trạng thái; bấm Xóa bộ lọc; kiểm tra ô từ khóa và danh sách.
+
+**Mong đợi:** Xóa bộ lọc phải xóa từ khóa và trạng thái, trả danh sách về phạm vi mặc định.
+
+**Thực tế:** HKG_PH_41: sau Xóa bộ lọc: từ khóa="QA-AUTOTEST" · trạng thái="Trạng thái" · tổng trước=9 sau=1
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_PH_41: {}
+
+**Bằng chứng:** Workbook cột K/L · 
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8387](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8387) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-53 · [Khách mời] Xóa bộ lọc vẫn giữ từ khóa tìm kiếm
+
+**Hồ sơ:** QA50-2 · QA xác nhận log mục #2 ngày 19/10/2026.
+
+**Case:** HKG_KM_41
+
+**Tái hiện:** Mở Khách mời; nhập từ khóa và bộ lọc nâng cao; bấm Xóa bộ lọc; kiểm tra ô tìm kiếm.
+
+**Mong đợi:** Xóa bộ lọc phải xóa từ khóa và các bộ lọc nâng cao.
+
+**Thực tế:** HKG_KM_41: sau Xóa bộ lọc: từ khóa="QA-AUTOTEST" · đơn vị="" · trạng thái="Trạng thái" · tổng trước=5 sau=null
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_KM_41: {}
+
+**Bằng chứng:** Workbook cột K/L · 
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8388](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8388) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-54 · [Khách mời] Tìm không dấu không ra họ tên có dấu
+
+**Hồ sơ:** QA50-3 · QA xác nhận log mục #3 ngày 19/10/2026.
+
+**Case:** HKG_KM_24
+
+**Tái hiện:** Tạo khách tổng hợp có họ tên tiếng Việt có dấu; tìm cùng tên không dấu; kiểm tra kết quả; dọn khách sau case.
+
+**Mong đợi:** Tìm kiếm không phân biệt dấu tiếng Việt theo D-41.
+
+**Thực tế:** HKG_KM_24: tìm không dấu → 0
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_KM_24: {}
+
+**Bằng chứng:** Workbook cột K/L · 
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8389](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8389) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-55 · [Phòng họp] Chọn ảnh sơ đồ từ Thư viện cá nhân không được lưu
+
+**Hồ sơ:** QA50-5 · QA xác nhận log mục #5 ngày 19/10/2026.
+
+**Case:** HKG_PH_102
+
+**Tái hiện:** Chuẩn bị ảnh PNG tổng hợp trong Thư viện cá nhân; thêm phòng; chọn ảnh đó làm sơ đồ; Lưu; mở Sửa và kiểm tra ảnh.
+
+**Mong đợi:** Ảnh được chọn từ Thư viện cá nhân phải hiện trên sơ đồ và còn sau khi Lưu, mở lại.
+
+**Thực tế:** HKG_PH_102: xem trước sau chọn=0 · toast lưu="Thêm mới phòng họp thành công" · ảnh sau mở Sửa=0
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_PH_102: {}
+
+**Bằng chứng:** Workbook cột K/L · 
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8390](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8390) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-56 · [Phiên họp] Xóa cùng phiên ở tab thứ hai hiện lỗi kỹ thuật HTTP 403
+
+**Hồ sơ:** QA50-16 · QA xác nhận log mục #16 ngày 19/10/2026.
+
+**Case:** HKG_VDP_64
+
+**Tái hiện:** Tạo phiên nháp tổng hợp; mở cùng phiên ở hai tab; xóa và xác nhận ở tab 1; xóa ở tab 2; quan sát phản hồi.
+
+**Mong đợi:** Tab thứ hai thông báo nghiệp vụ rằng phiên không còn tồn tại; không hiện nguyên văn lỗi kỹ thuật tiếng Anh.
+
+**Thực tế:** HKG_VDP_64: HKG_VDP_64 — tab1 toast="Xóa thành công!" · tab2="Request failed with status code 403" · còn 0 · 5xx=không
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_VDP_64: {"url":"https://hopkhonggiay.ddns.net","commit":"f3dd38e","runId":"202610151858","start":"2026-10-15T11:58:44.224Z","accounts":["admin_A","quan_ly","chu_tri","thu_ky","thanh_vien"],"selfTest":"2/2 · lọc mẫu 4/4","tier":"T2","lane":"ui","env":"stag","envGate":"ĐẠT","canary":"tạo nháp rồi xóa · 40697ms · toast=Thêm mới phiên họp thành công","hygiene":"SẠCH","end":"2026-10-15T12:14:10.230Z","sotSauDon":0,"sotChiTiet":"0"}
+
+**Bằng chứng:** results/w2-vdp-rest-2026-10-15T11-58-44/RESULT.json · results\w2-vdp-rest-2026-10-15T11-58-44\evidence\HKG_VDP_64\HKG_VDP_64__ket-qua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8391](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8391) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-57 · [Điều hành phiên] Thêm thành phần thành công nhưng danh sách và bộ đếm không cập nhật
+
+**Hồ sơ:** QA50-23 · QA xác nhận log mục #23 ngày 19/10/2026.
+
+**Case:** HKG_DHP_79, HKG_DHP_87, HKG_DHP_93
+
+**Tái hiện:** Chủ trì mở phiên đang diễn ra, panel Thành phần tham dự; thêm một người, nhiều người hoặc thêm lại người vừa xóa theo từng case; Lưu; kiểm danh sách, bộ đếm và lịch.
+
+**Mong đợi:** Thêm hoặc thêm lại thành phần hợp lệ phải cập nhật danh sách, tổng thành phần và trạng thái chưa điểm danh tương ứng.
+
+**Thực tế:** HKG_DHP_79: toast «Trong thời gian điểm danh
+Kết thúc điểm danh | Thêm thành phần tham dự thành công» | Tổng 5 → 5 | hàng:  | lịch người mới: true
+HKG_DHP_87: toast «Trong thời gian điểm danh
+Kết thúc điểm danh | Thêm thành phần tham dự thành công» | Tổng 5 → 5
+HKG_DHP_93: toast «Trong thời gian điểm danh
+Kết thúc điểm danh | Thêm thành phần tham dự thành công» | hàng:  | lịch: true
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_DHP_79: {"url":"https://hopkhonggiay.ddns.net","runId":"202610122229","started":"2026-10-12T15:29:26.727Z","finished":"2026-10-12T15:51:32.894Z"}
+HKG_DHP_87: {"url":"https://hopkhonggiay.ddns.net","runId":"202610122229","started":"2026-10-12T15:29:26.727Z","finished":"2026-10-12T15:51:32.894Z"}
+HKG_DHP_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610122229","started":"2026-10-12T15:29:26.727Z","finished":"2026-10-12T15:51:32.894Z"}
+
+**Bằng chứng:** results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json; results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json; results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json · results\wave3-dh-team-2026-10-12T15-29-26\evidence\HKG_DHP_79\HKG_DHP_79__sau.png · results\wave3-dh-team-2026-10-12T15-29-26\evidence\HKG_DHP_87\HKG_DHP_87__sau.png · results\wave3-dh-team-2026-10-12T15-29-26\evidence\HKG_DHP_93\HKG_DHP_93__sau.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. Chưa có đối chứng API đủ để kết luận nguyên nhân; mô tả triệu chứng danh sách/bộ đếm, không khẳng định mất dữ liệu. 
+
+**ADO:** [#8392](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8392) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-58 · [Giấy mời] Khung xem trước DOCX thiếu chức năng toàn màn hình
+
+**Hồ sơ:** QA50-32 · QA xác nhận log mục #32 ngày 19/10/2026.
+
+**Case:** HKG_GME_78
+
+**Tái hiện:** Phiên có giấy mời DOCX; mở Xem trước; tìm và thao tác chức năng toàn màn hình.
+
+**Mong đợi:** Có chức năng toàn màn hình cho xem trước DOCX theo phạm vi QA xác nhận.
+
+**Thực tế:** HKG_GME_78: Xem trước không có icon toàn màn hình (aria-label thấy: home, calendar, appstore, user, clock-circle, team, check-square, folder-open, apartment, form, mobile, Đăng xuất, logout, Đóng menu, menu-fold, Thông báo, bell, Làm mới, reload, Thêm, plus, close-circle, search, Lọc, filter, Quản trị, setting, Sao chép, copy, Sửa, edit, Xóa, delete, left, right, down, Đóng, close, info-circle, unordered-list, folder, inbox, ellipsis, Clear, Tạo mới giấy mời, Tải lên giấy mời, file-add, caret-up, caret-down, Sửa tên giấy mời, Thêm vào thư viện cá nhân, Xem, eye, Tải xuống, download, question-circle, Chuyển sang sửa, 100%).
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_GME_78: {"url":"https://hopkhonggiay.ddns.net","runId":"202610141503","commit":"bddf120","started":"2026-10-14T08:03:51.060Z","accounts":["admin_A","thanh_vien","chu_tri","thu_ky","ho_tro"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)"}
+
+**Bằng chứng:** results/w6-gme-p2-2026-10-14T08-03-51/results.json · results\w6-gme-p2-2026-10-14T08-03-51\evidence\HKG_GME_78\HKG_GME_78__buoc3-xem-truoc.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8393](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8393) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-59 · [Giấy mời] Người tham gia không thấy giấy mời đã lưu trên màn chờ
+
+**Hồ sơ:** QA50-33 · QA xác nhận log mục #33 ngày 19/10/2026.
+
+**Case:** HKG_GME_90, HKG_GME_93
+
+**Tái hiện:** Admin lưu giấy mời DOCX vào phiên Công bố có thanh_vien; đăng nhập thanh_vien, mở màn chờ; kiểm giấy mời lần đầu, mở lại và F5.
+
+**Mong đợi:** Người tham gia thấy giấy mời đã lưu, xem/tải được và vẫn thấy sau mở lại hoặc F5.
+
+**Thực tế:** HKG_GME_90: Lưu «Cập nhật phiên họp thành công»; mục A = false; mục B = false; số «Xem giấy mời» = 0; «Tải giấy mời» = 0.
+HKG_GME_93: Lần 1 có = false; lần 2 (từ Trang chủ) có = false; sau F5 có = false. (KS 08/10 ghi lần 2 rỗng — FAIL tiềm năng.)
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_GME_90: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131456","commit":"c933c09","started":"2026-10-13T07:56:29.089Z","accounts":["admin_A","thanh_vien"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — alias, phiên mẫu, nút Sửa, fixture","hygiene":"SẠCH"}
+HKG_GME_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131456","commit":"c933c09","started":"2026-10-13T07:56:29.089Z","accounts":["admin_A","thanh_vien"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — alias, phiên mẫu, nút Sửa, fixture","hygiene":"SẠCH"}
+
+**Bằng chứng:** results/w6-gme-p1-2026-10-13T07-56-29/results.json; results/w6-gme-p1-2026-10-13T07-56-29/results.json · results\w6-gme-p1-2026-10-13T07-56-29\evidence\HKG_GME_90\HKG_GME_90__man-cho.png · results\w6-gme-p1-2026-10-13T07-56-29\evidence\HKG_GME_93\HKG_GME_93__lan-1.png · results\w6-gme-p1-2026-10-13T07-56-29\evidence\HKG_GME_93\HKG_GME_93__lan-2.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8394](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8394) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-60 · [Kết luận] Mở sửa không điền sẵn nội dung kết luận
+
+**Hồ sơ:** QA50-36 · QA xác nhận log mục #36 ngày 19/10/2026.
+
+**Case:** HKG_KL_28
+
+**Tái hiện:** Chủ trì tạo một kết luận; bấm Sửa trên chính dòng đó; kiểm tra nội dung ô sửa trước khi gõ.
+
+**Mong đợi:** Bấm Sửa kết luận phải điền sẵn đúng nội dung cũ để người dùng chỉnh sửa.
+
+**Thực tế:** HKG_KL_28: Ô sửa điền sẵn = «»; request: POST 200; hiện nội dung mới = true; sau F5 còn bản mới = true; còn bản cũ riêng = true.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_KL_28: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131522","commit":"c933c09","started":"2026-10-13T08:22:21.727Z","accounts":["admin_A","chu_tri","thu_ky","thanh_vien"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — 4 alias, phiên mẫu","hygiene":"SẠCH"}
+
+**Bằng chứng:** results/w6-kl-p1-2026-10-13T08-22-21/results.json · results\w6-kl-p1-2026-10-13T08-22-21\evidence\HKG_KL_28\HKG_KL_28__buoc-sua.png · results\w6-kl-p1-2026-10-13T08-22-21\evidence\HKG_KL_28\HKG_KL_28__sau-sua.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. Chỉ log ô sửa trống; không kết luận bản ghi bị nhân đôi từ số đếm DOM cũ. 
+
+**ADO:** [#8395](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8395) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-61 · [Thư viện tài liệu] Bấm Thư mục mới tại gốc không phản hồi và thiếu thông báo chặn
+
+**Hồ sơ:** QA50-39 · QA xác nhận log mục #39 ngày 19/10/2026.
+
+**Case:** HKG_TVT_23
+
+**Tái hiện:** Đăng nhập admin_A; mở Thư viện tài liệu ở gốc; bấm Thư mục mới; quan sát dialog hoặc thông báo chặn.
+
+**Mong đợi:** Không cho tạo thư mục ở gốc thì phải có thông báo chặn rõ ràng, không để nút không phản hồi.
+
+**Thực tế:** HKG_TVT_23: Dialog mở = false; thông báo = «»; lưới gốc 4→4 dòng; có thư mục case = false.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_TVT_23: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131616","commit":"c933c09","started":"2026-10-13T09:16:14.403Z","accounts":["admin_A","thanh_vien","chu_tri"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có","hygiene":"SẠCH"}
+
+**Bằng chứng:** results/w6-tvt-p1-2026-10-13T09-16-14/results.json · results\w6-tvt-p1-2026-10-13T09-16-14\evidence\HKG_TVT_23\HKG_TVT_23__buoc2-thong-bao.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8396](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8396) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-62 · [Thư viện tài liệu] Tên thư mục có khoảng trắng đầu cuối bị từ chối thay vì trim
+
+**Hồ sơ:** QA50-41 · QA xác nhận log mục #41 ngày 19/10/2026.
+
+**Case:** HKG_TVT_27
+
+**Tái hiện:** Vào Thư viện cá nhân; Thư mục mới; nhập hai dấu cách + tên QA-AUTOTEST có dấu + hai dấu cách; bấm Tạo; kiểm tra tên đã trim.
+
+**Mong đợi:** Trim khoảng trắng đầu/cuối tên thư mục trước khi kiểm tra và tạo, D-31 R-10; QA xác nhận mục #41.
+
+**Thực tế:** HKG_TVT_27: Tạo tên có 2 dấu cách đầu/cuối: KHÔNG tạo được. Toast «Tên tệp hoặc thư mục " QA-AUTOTEST TVT_27 202610141850 TM " chứa các ký tự không hợp lệ. Vui lòng sử dụng tên khác. Tên tệp hoặc thư mục hợp lệ không được kết thúc bằng dấu chấm hoặc khoảng trắng và không chứa bất kỳ ký tự sau đây: \ /: *? "<> |»; dialog «Thư mục Tên tệp hoặc thư mục " QA-AUTOTEST TVT_27 202610141850 TM " chứa các ký tự không hợp lệ. Vui lòng sử dụng tên khác. Tên tệp hoặc thư mục hợp lệ không được kết thúc bằng dấu chấm hoặc khoảng trắng và không chứa bấ». Không có dòng ở lưới. [PENDING Q-HKG-213 phần cắt khoảng trắng].
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_TVT_27: {"url":"https://hopkhonggiay.ddns.net","runId":"202610141850","commit":"bddf120","started":"2026-10-14T11:50:14.986Z","accounts":["admin_A","chu_tri","thanh_vien"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có","hygiene":"SẠCH"}
+
+**Bằng chứng:** results/w6-tvt-p2-2026-10-14T11-50-14/results.json · results\w6-tvt-p2-2026-10-14T11-50-14\evidence\HKG_TVT_27\HKG_TVT_27__buoc1-sau-tao.png
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8397](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8397) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+### L-63 · [Khách mời] Chấp nhận email chứa ký tự bị cấm theo quy tắc QA
+
+**Hồ sơ:** QA50-50 · QA xác nhận log mục #50 ngày 19/10/2026.
+
+**Case:** HKG_KM_82, HKG_KM_87
+
+**Tái hiện:** Thêm khách tổng hợp với các trường bắt buộc hợp lệ; lần lượt nhập email $trang@example.com và trâng@example.com ở hai case độc lập; Lưu; kiểm validation và bản ghi.
+
+**Mong đợi:** Theo QA xác nhận riêng cho HKG ngày 19/10/2026: chặn email có ký tự $ ở phần tên và email có dấu tiếng Việt; báo lỗi và không tạo khách. Đây là quy tắc dự án, không khẳng định chuẩn email chung.
+
+**Thực tế:** HKG_KM_82: Email «$trang@example.com» → lỗi=[] · toast="Thêm mới khách mời thành công" · bản ghi tạo ra=1 · không hiện chữ «Email không hợp lệ» như EXP — ghi nhận thông báo thực tế
+HKG_KM_87: Email «trâng@example.com» → lỗi=[] · toast="Thêm mới khách mời thành công" · bản ghi tạo ra=1 · không hiện chữ «Email không hợp lệ» như EXP — ghi nhận thông báo thực tế
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_KM_82: {}
+HKG_KM_87: {}
+
+**Bằng chứng:** Workbook cột K/L; Workbook cột K/L · 
+
+**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
+
+**ADO:** [#8398](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8398) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+
+### L-64 · [Phiên họp] Bị chặn tạo phiên khi để trống giấy mời
+
+**Hồ sơ:** HKG-QA-20261020-01 · QA yêu cầu log ngày 20/10/2026.
+
+**Phân loại:** Application Bug (PRODUCT_BUG); bằng chứng partial, QA xác nhận trực tiếp; chưa chạy lại trong lượt log.
+
+**Tái hiện:** 1. Đăng nhập bằng tài khoản có quyền tạo phiên. 2. Mở Thêm phiên họp, điền đầy đủ các trường bắt buộc hợp lệ. 3. Để trống giấy mời. 4. Bấm Lưu.
+
+**Mong đợi:** Tạo phiên thành công khi không có giấy mời, nếu các trường bắt buộc khác hợp lệ. QA xác nhận giấy mời không bắt buộc ngày 20/10/2026; thay phần giấy mời tại D-36 R-27.
+
+**Thực tế:** QA báo hiện tại để trống giấy mời bị báo lỗi và chặn tạo phiên. Quan sát lịch sử ghi thông báo «Vui lòng thêm giấy mời cho phiên họp»; chưa xác minh nguyên văn trên bản hiện tại.
+
+**Case liên quan:** HKG_TSP_160 (không sửa testcase hoặc verdict lịch sử).
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · QA báo ngày 20/10/2026; phiên bản sản phẩm, giờ quan sát và alias hiện tại chưa được cung cấp. Báo cáo lịch sử 12/10: admin_A và các alias QA; commit c933c09 là commit kho test; bundle không đọc lại.
+
+**Nguồn:** projects/HKG/results/w2-p0-TONG-HOP-20261012/BATCH-REPORT.md; hội thoại QA 20/10/2026.
+
+**Giới hạn:** Chưa có bằng chứng mới từ AI; không upload ảnh gốc có thể chứa dữ liệu cá nhân. Lượt log chỉ đọc hồ sơ, không tạo dữ liệu test.
+
+**ADO:** [#8405](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8405) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 (QA xác nhận 20/10/2026); đã GET đọc lại title và iteration.
+
+
+### L-65 · [Tài khoản] /Account/Manage trả HTTP 500 và thiếu mục Thông tin tài khoản
+
+**Hồ sơ:** HKG-QA-20261020-02 · QA yêu cầu log ngày 20/10/2026.
+
+**Phân loại:** Application Bug (PRODUCT_BUG); bằng chứng partial, QA xác nhận trực tiếp; chưa chạy lại trong lượt log.
+
+**Tái hiện:** 1. Đăng nhập hệ thống. 2. Kiểm tra khu vực người dùng, tìm mục Thông tin tài khoản. 3. Truy cập trực tiếp /Account/Manage.
+
+**Mong đợi:** Có lối truy cập Thông tin tài khoản trên UI và mở được trang thông tin tài khoản; /Account/Manage không trả HTTP 500. QA xác nhận log lỗi ngày 20/10/2026; chưa chốt thêm trường dữ liệu hoặc quyền chỉnh sửa.
+
+**Thực tế:** UI không có mục Thông tin tài khoản; truy cập /Account/Manage trả HTTP 500, hiển thị Lỗi máy chủ nội bộ. QA báo hiện tại; báo cáo 14/10 cũng ghi nhận cùng hiện tượng.
+
+**Case liên quan:** HKG_TCH_16 (không sửa testcase hoặc verdict lịch sử).
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/Account/Manage · Lịch sử: 2026-10-14T11:27:37.788Z–11:35:07.845Z; alias chu_tri theo mô tả bước HKG_TCH_15; báo cáo dùng nhiều alias; commit bddf120 là commit kho test, phiên bản sản phẩm chưa xác minh. QA báo hiện tại ngày 20/10/2026.
+
+**Nguồn:** projects/HKG/results/w7-tch-rest-2026-10-14T11-27-37/BATCH-REPORT.md; hội thoại QA 20/10/2026.
+
+**Giới hạn:** Chưa có bằng chứng mới từ AI; không upload ảnh gốc có thể chứa dữ liệu cá nhân. Lượt log chỉ đọc hồ sơ, không tạo dữ liệu test.
+
+**ADO:** [#8406](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8406) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 (QA xác nhận 20/10/2026); đã GET đọc lại title và iteration.
+
+
+**Kiểm tra lại 20/10/2026:** /Account/Manage tiếp tục HTTP 500; lối vào UI chưa quan sát được. Nguồn results/qa-confirm-run-2026-10-20T04-55-34/RESULT.json, HKG_TCH_16; có ảnh menu/trang. Không có thông báo dev đã fix, không coi đây là verify fix.
+
+### L-66 · [Tài liệu phiên] Người hỗ trợ vẫn thấy tài liệu không công khai ngoài danh sách truy cập
+
+**Hồ sơ:** QA-CONFIRM-20261020-HKG_TLT_42 · QA chọn #3/#4 và yêu cầu log trong hội thoại 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_TLT_42
+
+**Tái hiện:** 1. Tạo phiên có Chủ trì, Thư ký, Thành viên, Hỗ trợ và hai tài liệu TL1/TL2. 2. Sửa TL1: bật Tài liệu không công khai, tắt Đồng bộ từ chủ đề, chỉ chọn Thành viên. 3. Giữ TL2 công khai. 4. Lưu, mở lại xác minh cờ và người được truy cập. 5. Đăng nhập ho_tro, mở màn chờ → Tài liệu phiên họp.
+
+**Mong đợi:** TL1 bật Tài liệu không công khai, tắt Đồng bộ từ chủ đề, chỉ cho Thành viên: Hỗ trợ không thấy TL1; vẫn thấy TL2 công khai.
+
+**Thực tế:** Sau lưu và mở lại: TL1 bật Tài liệu không công khai, tắt Đồng bộ từ chủ đề, chỉ có QA-AUTOTEST Thành viên; TL2 công khai. Thành viên thấy TL1; Hỗ trợ vẫn thấy cả TL1 và TL2. Đã chụp cờ và danh sách dưới cả hai alias, dọn phiên đọc lại 0.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · bundle app-DGInWKRp.js · 20/10/2026 · alias admin_A, thanh_vien, ho_tro. Commit 96341f8 là kho test, không phải commit sản phẩm.
+
+**Nguồn / bằng chứng:** results\w4-corrected-s2-2026-10-20T03-44-49\RESULT.json · results\w4-corrected-s2-2026-10-20T03-44-49\evidence\HKG_TLT_42\HKG_TLT_42__popup-TL1-da-dat-khong-cong-khai.png · results\w4-corrected-s2-2026-10-20T03-44-49\evidence\HKG_TLT_42\HKG_TLT_42__doc-lai-TL1.png · results\w4-corrected-s2-2026-10-20T03-44-49\evidence\HKG_TLT_42\HKG_TLT_42__assert-cuoi.png · results\w4-corrected-s2-2026-10-20T03-44-49\evidence\HKG_TLT_42\HKG_TLT_42__ho_tro-man-cho.png · results\w4-corrected-s2-2026-10-20T03-44-49\evidence\HKG_TLT_42\HKG_TLT_42__thanh_vien-man-cho.png
+
+**Kiểm chứng:** Self-test chung 29/29; cleanup đợt đọc lại còn 0 tại results/qa50-resume-20261020/FINAL-VERIFICATION.json. Không có video/trace đầy đủ; không suy đoán nguyên nhân backend.
+
+**ADO:** [#8409](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8409) · iteration đã được QA xác nhận cho HKG ngày 20/10/2026.
+
+
+### L-67 · [Kết luận] Bấm Lưu hai lần nhanh tạo hai kết luận trùng nội dung
+
+**Hồ sơ:** QA-CONFIRM-20261020-HKG_KL_26 · QA chọn #3/#4 và yêu cầu log trong hội thoại 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_KL_26
+
+**Tái hiện:** 1. Chủ trì vào phiên Đang diễn ra. 2. Mở Kết luận và nhập nội dung tổng hợp mới. 3. Bấm Lưu hai lần nhanh. 4. Kiểm tra request ghi và số dòng. 5. F5, mở lại Kết luận và đếm cùng nội dung.
+
+**Mong đợi:** Bấm Lưu hai lần nhanh chỉ tạo một kết luận, sau F5 vẫn một dòng.
+
+**Thực tế:** Request ghi: POST 200,POST 200; số dòng ngay sau = 2; sau F5 = 2.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · bundle app-DGInWKRp.js · 20/10/2026 · alias admin_A, chu_tri. Commit 96341f8 là kho test, không phải commit sản phẩm.
+
+**Nguồn / bằng chứng:** results\w6-kl-p2-2026-10-20T03-20-16\results.json · results\w6-kl-p2-2026-10-20T03-20-16\evidence\HKG_KL_26\HKG_KL_26__sau-bam.png
+
+**Kiểm chứng:** Self-test chung 29/29; cleanup đợt đọc lại còn 0 tại results/qa50-resume-20261020/FINAL-VERIFICATION.json. Không có video/trace đầy đủ; không suy đoán nguyên nhân backend.
+
+**ADO:** [#8410](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8410) · iteration đã được QA xác nhận cho HKG ngày 20/10/2026.
+
+
+### L-68 · [Điều hành phiên] Xóa thành viên nhưng người đó vẫn ở phòng sau khi bị xóa khỏi phiên — tái hiện #5502
+
+**Hồ sơ:** HKG-QA-20261020-DHP_89-REPRO-01 · QA yêu cầu log lại ngày 20/10/2026 vì #5502 đã Done nhưng lỗi tái hiện trở lại.
+
+**Phân loại:** Application Bug (tái hiện sau ticket đã Done).
+
+**Case:** HKG_DHP_89
+
+**Tái hiện:** 1. Tạo phiên đang diễn ra với Chủ trì, Thành viên và Hỗ trợ. 2. Thành viên và Hỗ trợ cùng vào phòng. 3. Chủ trì mở quản lý thành phần, chọn Xóa ở dòng Thành viên và xác nhận đúng modal. 4. Đọc lại cấu hình thành phần, lịch cá nhân của Thành viên và trạng thái phòng của cả Thành viên lẫn Hỗ trợ.
+
+**Mong đợi:** Sau khi Chủ trì xác nhận xóa thành viên khỏi phiên đang diễn ra, người đó bị đưa khỏi phòng ngay và không thể tiếp tục truy cập phiên; phiên cũng không còn trên lịch của người đó.
+
+**Thực tế:** Modal xác nhận đúng thành viên; POST /api/meeting-attendees trả HTTP 200; GET lại cấu hình xác nhận thành viên đã bị xóa; lịch trước/sau=true/false. Tuy nhiên tài khoản thanh_vien vẫn ở URL phòng có join=1 và không bị đưa ra; tài khoản ho_tro đối chứng vẫn ở phòng. Bằng chứng ghi checks.biDayKhoiPhong=false.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · bundle app-DGInWKRp.js · 2026-10-20T06:17:04Z · alias admin_A, chu_tri, thanh_vien, ho_tro. Commit 96341f8 là commit kho test, không phải phiên bản sản phẩm.
+
+**Nguồn / bằng chứng:** projects/HKG/results/dhp89-direct-2026-10-20T06-17-04/RESULT.json; ảnh HKG_DHP_89__xac-nhan.png, HKG_DHP_89__thanh-vien-sau-xoa.png, HKG_DHP_89__ho-tro-doi-chung.png. Cleanup đọc lại còn 0.
+
+**Ticket liên quan:** [#5502](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Meeting%20Phase%201?workitem=5502) đã Done; QA xác nhận log ticket mới do lỗi tái hiện lại.
+
+**ADO:** [#8418](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8418) · ticket mới do tái hiện sau khi #5502 đã Done; iteration đã được QA xác nhận cho HKG ngày 20/10/2026.
+
+---
+
+## Bổ sung từ remote 7f4849b — giữ nguyên hồ sơ nguồn
+
+Các mục dưới đây mang mã L-10 đến L-15 trên remote, trùng mã với hồ sơ cục bộ nhưng khác nội dung. Dùng tiền tố REMOTE-7f4849b để phân biệt; chưa kết luận gộp lỗi hay thay đổi xác nhận QA. Nội dung và bằng chứng nguồn được giữ để đối soát.
+
+---
+
+### REMOTE-7f4849b-L-10 · [Thư viện tài liệu] Bấm nút «Tạo» 2 lần nhanh tạo 2 thư mục trùng tên
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Đăng nhập `admin_A` trên `https://hopkhonggiay.ddns.net/admin/document-library`.
+2. Vào «Thư viện cá nhân» ➔ «Tài liệu của tôi».
+3. Bấm «Thư mục mới» ➔ nhập tên thư mục.
+4. Bấm liên tiếp nhanh 2 lần nút **Tạo** (double click).
+5. Quan sát lưới và request mạng gửi đi.
+
+**Mong đợi:** Nút Tạo bị disable ngay sau click đầu tiên; hệ thống chặn click đúp, chỉ tạo 1 thư mục duy nhất.
+
+**Thực tế:** Hệ thống gửi liên tiếp nhiều request POST tạo thư mục, sinh ra **2 thư mục trùng tên** trong cùng một thư mục cha.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
+**Case:** `HKG_TVT_36` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_36/HKG_TVT_36__buoc2-sau-dbl-click.png`.
+
+---
+
+### REMOTE-7f4849b-L-11 · [Thư viện tài liệu] Tải tệp lên thư mục cấp 2 bị hiển thị sai ở cả thư mục cha
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Tạo thư mục cấp 1 (`TM-A`), trong `TM-A` tạo tiếp thư mục cấp 2 (`TM-B`).
+2. Mở vào trong `TM-B`, bấm «Tải lên» một tệp PDF.
+3. Quay lại thư mục cha `TM-A` kiểm tra.
+
+**Mong đợi:** Tệp PDF chỉ nằm trong thư mục con `TM-B`. Thư mục cha `TM-A` chỉ chứa thư mục `TM-B`, không chứa tệp vừa tải.
+
+**Thực tế:** Tệp PDF xuất hiện ở cả thư mục cấp 2 (`TM-B`) và hiển thị lộn xộn ở cả thư mục cha cấp 1 (`TM-A`).
+
+**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
+**Case:** `HKG_TVT_41` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_41/HKG_TVT_41__buoc4-TM-A.png`.
+
+---
+
+### REMOTE-7f4849b-L-12 · [Thư viện tài liệu] Thao tác «Hủy duyệt» tài liệu trong Thư viện dùng chung không hiển thị đúng trạng thái
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Chọn một tài liệu đã được duyệt trong «Thư viện dùng chung».
+2. Bấm nút **«Hủy duyệt»** trên thanh công cụ.
+3. Quan sát thông báo popup và sự thay đổi trạng thái của tệp trên lưới dùng chung.
+
+**Mong đợi:** Có popup/thông báo kết quả hủy duyệt thành công; tệp chuyển trạng thái rõ ràng hoặc được thu hồi về Thư viện cá nhân theo đúng nghiệp vụ.
+
+**Thực tế:** Thao tác Hủy duyệt không có thông báo toast/popup phản hồi rõ ràng; hệ thống xóa mất tệp ở phía hiển thị dùng chung nhưng trạng thái kiểm soát luồng duyệt chưa được cập nhật tường minh.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:19:37.119Z · RUN_ID `202610191319`.
+**Case:** `HKG_TVT_86` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-19-37/evidence/HKG_TVT_86/HKG_TVT_86__buoc3-sau-huy-duyet.png`.
+
+---
+
+### REMOTE-7f4849b-L-13 · [Danh sách phiên họp] Request OData API trả về mã lỗi HTTP 400 khi thao tác lưới
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Đăng nhập quyền quản trị mở màn hình Danh sách phiên họp `/admin/meetings`.
+2. Bấm thao tác chuyển trang / lọc lưới dữ liệu phiên họp.
+3. Bắt request mạng gửi về `odata/Meetings`.
+
+**Mong đợi:** API trả về HTTP 200 kèm danh sách dữ liệu phiên họp hợp lệ.
+
+**Thực tế:** Endpoint `odata/Meetings` trả về liên tiếp 5 mã lỗi **HTTP 400 (Bad Request)**, khiến lưới hiển thị 0 dòng.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
+**Case:** `HKG_DSP_37` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_37/HKG_DSP_37__ket-qua.png`.
+
+---
+
+### REMOTE-7f4849b-L-14 · [Danh sách phiên họp] Checkbox «Chọn tất cả» đếm sai số lượng dòng (11/10 dòng)
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Mở danh sách phiên họp ở trang có 10 dòng dữ liệu.
+2. Tick chọn vào ô checkbox **«Chọn tất cả»** ở đầu bảng.
+3. Đếm số dòng được đánh dấu chọn trong DOM.
+
+**Mong đợi:** Chỉ đánh dấu đúng 10 dòng đang hiển thị trên trang hiện tại.
+
+**Thực tế:** Hệ thống tick chọn thành **11 dòng** (bị đếm dư 1 phần tử ẩn hoặc header/ghost row).
+
+**Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
+**Case:** `HKG_DSP_23` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_23/HKG_DSP_23__ket-qua.png`.
+
+---
+
+### REMOTE-7f4849b-L-15 · [Trang chủ / Quản lý tài khoản] Truy cập trang thông tin tài khoản /Account/Manage trả về lỗi HTTP 500
+
+**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
+
+**Tái hiện:**
+1. Đăng nhập tài khoản người dùng (vd: `chu_tri`, `admin_A`).
+2. Mở đường dẫn trang quản lý thông tin tài khoản: `https://hopkhonggiay.ddns.net/Account/Manage`.
+3. Quan sát phản hồi mạng và giao diện hiển thị.
+
+**Mong đợi:** Trang Quản lý tài khoản cá nhân (My profile / My account) hiển thị thông tin hợp lệ, phản hồi HTTP 200 OK.
+
+**Thực tế:** Endpoint `/Account/Manage` trả về mã lỗi **HTTP 500 (Internal Server Error)**, giao diện không tải được thông tin tài khoản.
+
+**Phép đo:** `https://hopkhonggiay.ddns.net/Account/Manage` · commit `5823431` · 2026-10-19T10:53:05.109Z.
+**Case:** `HKG_TCH_16` · **Bằng chứng:** `projects/HKG/results/w7-tch-rest-2026-10-19T10-53-05/`.
+
+
+
+### L-69 · [Phòng họp] Popup chọn ảnh sơ đồ vẫn hiển thị tệp PDF và DOCX
+
+**Hồ sơ:** QA-D69-20261020-HKG_PH_101 · QA chốt yêu cầu trong hội thoại để log bug ngày 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_PH_101
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Chuẩn bị ảnh PNG, PDF và DOCX tổng hợp trong Thư viện cá nhân. 3. Mở Phòng họp → Thêm mới → Chọn từ thư viện tài liệu. 4. Trong popup, mở Thư viện cá nhân → Tài liệu của tôi. 5. Kiểm tra các định dạng hiển thị.
+
+**Mong đợi:** Popup chọn sơ đồ chỉ hiển thị tệp ảnh; không hiển thị PDF/DOCX, theo QA chốt D-69 ngày 20/10/2026.
+
+**Thực tế:** thư viện có ảnh+pdf+docx; popup chọn sơ đồ hiện: ảnh=true pdf=true docx=true (danh sách popup: ["QA-AUTOTEST TVT_31 202610131331 TM-A 13/10/2026 13:33","QA-AUTOTEST TVT_38 202610122141 TM 12/10/2026 21:43","QA-AUTOTEST DBG 202610131320.png 13/10/2026 13:20 500 KB","QA-AUTOTEST PH_101 202610131336 anh.png 13/10/2026 13:37 500 KB","QA-AUTOTEST PH_101 202610131336 tailieu.pdf 13/10/2026 13:37 100 KB","QA-AUTOTEST PH_101 202610131336 vanban.docx 13/10/2026 13:37 50 KB"])
+
+**Dấu vân tay nguồn:** {"url":"https://hopkhonggiay.ddns.net","runId":"202610131336","time":"2026-10-13T06:38:54.009Z","selfTest":"4/4"} · alias admin_A (runner và testcase). Commit nếu có là commit kho test.
+
+**Nguồn / bằng chứng:** results/w1-library-2026-10-13T06-36-33/RESULT.json · C:\Users\PCTEST\Downloads\TestTenant\projects\HKG\results\w1-library-2026-10-13T06-36-33\evidence\HKG_PH_101\HKG_PH_101__ket-qua.png
+
+**Giới hạn:** Review bằng chứng lịch sử 13–14/10, chưa chạy lại trên build hiện tại. Ảnh đối chiếu bằng mắt; không có video/trace đầy đủ. LPH_72 giữ ảnh cục bộ do có thông tin tài khoản ở nền, không upload ảnh đó. Không tạo dữ liệu mới trong lượt review.
+
+**ADO:** [#8419](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8419) · dùng iteration HKG đã được QA xác nhận ngày 20/10/2026.
+
+
+### L-70 · [Loại phiên họp] Cho lưu tên chứa ký tự Tab thay vì chặn
+
+**Hồ sơ:** QA-D69-20261020-HKG_LPH_72 · QA chốt yêu cầu trong hội thoại để log bug ngày 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_LPH_72
+
+**Tái hiện:** 1. Đăng nhập admin_A, mở Loại phiên họp → Thêm mới. 2. Dán tên tổng hợp có xuống dòng và Tab vào ô Tên. 3. Bấm Lưu. 4. Kiểm tra thông báo và dòng đã tạo. Giới hạn: xuống dòng đã được chuẩn hóa, triệu chứng chứng minh được là Tab vẫn trong chuỗi và bản ghi được tạo.
+
+**Mong đợi:** Chặn ký tự Tab/xuống dòng trong tên loại phiên họp theo QA chốt D-69; không lưu nguyên ký tự điều khiển.
+
+**Thực tế:** ô nhận="QA-AUTOTEST LPH_72 202610141731 dòng2\ttab" · toast="Thêm mới loại phiên họp thành công" · 1 dòng · cao dòng=65px
+
+**Dấu vân tay nguồn:** {"url":"https://hopkhonggiay.ddns.net","hostThucTe":"hopkhonggiay.ddns.net","runId":"202610141731","commit":"bddf120","account":"admin_A","t0":"2026-10-14T10:31:00.794Z","t1":"2026-10-14T10:47:42.946Z","selfTest":"4/4","hygiene":"SẠCH","tier":"T2","lane":"ui"} · alias admin_A (runner và testcase). Commit nếu có là commit kho test.
+
+**Nguồn / bằng chứng:** results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json · C:\Users\PCTEST\Downloads\TestTenant\projects\HKG\results\w1-p3-lph-2026-10-14T10-31-00\evidence\HKG_LPH_72\HKG_LPH_72__ket-qua.png
+
+**Giới hạn:** Review bằng chứng lịch sử 13–14/10, chưa chạy lại trên build hiện tại. Ảnh đối chiếu bằng mắt; không có video/trace đầy đủ. LPH_72 giữ ảnh cục bộ do có thông tin tài khoản ở nền, không upload ảnh đó. Không tạo dữ liệu mới trong lượt review.
+
+**ADO:** [#8420](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8420) · dùng iteration HKG đã được QA xác nhận ngày 20/10/2026.
+
+
+### L-71 · [Phiên họp] Cho tạo phiên có giờ bắt đầu đã qua trong hôm nay
+
+**Hồ sơ:** QA-D70-20261020-HKG_TSP_70 · QA xác nhận chặn và yêu cầu log ngày 20/10/2026.
+
+**Phân loại:** Application Bug.
+
+**Case:** HKG_TSP_70
+
+**Tái hiện:** Tạo phiên với ngày hôm nay và giờ bắt đầu đã qua (nguồn: 19/10/2026 00:01, lúc thao tác 19:25 UTC+7); điền trường bắt buộc, đặt kết thúc 20/10/2026 11:00; Lưu; đọc lại danh sách.
+
+**Mong đợi:** Chặn Lưu và không tạo phiên khi ngày bắt đầu là hôm nay nhưng giờ bắt đầu đã qua (D-70, QA xác nhận ngày 20/10/2026).
+
+**Thực tế:** Hôm nay bắt đầu 00:01; số phiên đọc lại=1; toast=Thêm mới phiên họp thành công
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","expectedUrl":"https://hopkhonggiay.ddns.net","started":"2026-10-19T12:25:02.158Z","testCommit":"96341f8","accounts":["admin_A"],"selftest":"✓ measurement-integrity selftest: 29 đạt, 0 hỏng","bundle":"https://hopkhonggiay.ddns.net/assets/app-DGInWKRp.js","canary":{"http":200,"status":4},"cleanup":{"steps":["deletes:403","cancel:200","deletes:204"],"left":0},"finished":"2026-10-19T12:27:04.172Z","status":"PASS","runId":"202610191924","retries":0}
+
+**Nguồn / bằng chứng:** results/qa-disposition-50-20261019/SIMPLE-RESULT.json · results\qa-disposition-50-20261019\HKG_TSP_70__ket-qua.png
+
+**Giới hạn:** phân loại lại bằng chứng lịch sử sau QA chốt D-70, không chạy test mới. Ảnh chụp sau Lưu không hiển thị trường thời gian; JSON lưu ngày giờ thực nhập và số bản ghi đọc lại. Không đổi verdict BLOCKED lịch sử. Cleanup case nguồn còn 0; không tạo fixture mới. Commit 96341f8 là kho test, không phải commit sản phẩm.
+
+**Liên quan:** #8337/L-21 chỉ ghi nhánh ngày trước hôm nay; mục này là giờ đã qua trong hôm nay.
+
+**ADO:** [#8421](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8421) · iteration HKG đã được QA xác nhận trong phiên.
+
+
+### L-72 · [Phiếu lấy ý kiến] Chọn chế độ thời gian làm báo lỗi các trường trống trước khi Lưu/Hoàn thành
+
+**Hồ sơ:** EARLY-VALIDATION-PHIEU-20261020
+
+**Phân loại:** Application Bug. QA báo lỗi, chốt kỳ vọng và yêu cầu log ngày 20/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở Phiên họp → Thêm mới → tab Phiếu lấy ý kiến → Tạo phiếu mới (đã đo trên form phiên chưa lưu). 3. Không nhập tiêu đề, người điều hành, người biểu quyết và nội dung. 4. Chọn Chọn thời gian biểu quyết. 5. Chuyển sang Chọn thời điểm kết thúc biểu quyết. 6. Quan sát thông báo khi chưa bấm Lưu nháp/Hoàn thành. Nhánh độc lập: Phiếu lấy ý kiến → Thêm mới → thực hiện bước 3–6.
+
+**Mong đợi:** Chỉ hiển thị lỗi thiếu trường khi người dùng thực sự Lưu hoặc Hoàn thành; mở form, đổi radio/checkbox/toggle không kích hoạt lỗi bắt buộc trên các trường chưa nhập.
+
+**Thực tế:** phieu-chon-0: Tiêu đề không được bỏ trống; Thời gian biểu quyết không hợp lệ, vui lòng nhập số từ 1 đến 99999; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+phieu-chon-1: Tiêu đề không được bỏ trống; Thời điểm kết thúc biểu quyết không được để trống; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+phien-phieu-thoi-gian: Tiêu đề không được bỏ trống; Thời gian biểu quyết không hợp lệ, vui lòng nhập số từ 1 đến 99999; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm kết thúc biểu quyết không được để trống; Người điều hành không được bỏ trống; Người lấy biểu quyết không được bỏ trống; Nội dung biểu quyết không được để trống
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:47:49.526Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]}
+
+**Bằng chứng:** results/early-validation-1792489669397/RESULT.json · phien-phieu-thoi-gian.png · phien-phieu-ket-thuc.png · phieu-chon-0.png · phieu-chon-1.png (cùng thư mục).
+
+**Giới hạn:** mới đo trên form phiên chưa lưu và phiếu độc lập; chưa tái hiện trên phiên đã lưu. Không tạo dữ liệu, không có fixture cần dọn. Chưa có video/trace. Không coi đây là cùng nguyên nhân mã nguồn với #8367.
+
+**ADO:** [#8422](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8422) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · có ảnh bằng chứng.
+
+
+### L-73 · [Mẫu phiếu] Đổi loại biểu quyết làm báo lỗi các trường trống trước khi Lưu
+
+**Hồ sơ:** EARLY-VALIDATION-MAU-20261020
+
+**Phân loại:** Application Bug · QA yêu cầu log nốt trong hội thoại 20/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Vào Mẫu phiếu (/admin/votings) → Thêm mới. 3. Để trống tiêu đề, nội dung và phương án. 4. Ở Loại biểu quyết, chọn Chọn 1 phương án. 5. Quan sát các thông báo khi chưa bấm Lưu.
+
+**Mong đợi:** Chỉ hiển thị lỗi trường bắt buộc còn trống khi người dùng thực sự Lưu/Hoàn thành. Đổi lựa chọn trên form chưa submit không báo lỗi bắt buộc cho các trường chưa nhập.
+
+**Thực tế:** Tiêu đề của mẫu không được để trống; Nội dung biểu quyết không được để trống; Nội dung phương án không được bỏ trống; Nội dung phương án không được bỏ trống
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:52:28.837Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]} · thời điểm case 2026-10-20T09:53:01.838Z
+
+**Bằng chứng:** results/early-validation-1792489948743/RESULT.json (ID mau-doi-lua-chon-1) · mau-doi-lua-chon-1.png cùng thư mục.
+
+**Giới hạn:** Ảnh và DOM cùng ghi nhận lỗi Tiêu đề, Nội dung, Phương án. Lượt đo trước đó đã bấm lựa chọn mặc định Biểu quyết rồi chuyển sang Chọn 1 phương án; không khẳng định mọi radio đều là nguyên nhân độc lập. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
+
+**ADO:** [#8423](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8423) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
+
+
+### L-74 · [Tạo phiên họp - Gửi Email] Báo lỗi Tiêu đề email trống ngay khi bật Gửi Email, trước khi Lưu
+
+**Hồ sơ:** EARLY-VALIDATION-EMAIL-20261020
+
+**Phân loại:** Application Bug · QA yêu cầu log nốt trong hội thoại 20/10/2026.
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Vào Phiên họp → Thêm mới. 3. Mở Cấu hình gửi Email. 4. Bật Gửi Email, không nhập tiêu đề email. 5. Quan sát thông báo trước khi bấm Lưu/Gửi Duyệt/Công bố.
+
+**Mong đợi:** Chỉ hiển thị lỗi trường bắt buộc còn trống khi người dùng thực sự Lưu/Hoàn thành. Đổi lựa chọn trên form chưa submit không báo lỗi bắt buộc cho các trường chưa nhập.
+
+**Thực tế:** Tiêu đề email không được để trống xuất hiện sau khi bật Gửi Email, chưa bấm Lưu.
+
+**Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:52:28.837Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]} · thời điểm case 2026-10-20T09:53:08.783Z
+
+**Bằng chứng:** results/early-validation-1792489948743/RESULT.json (ID phien-doi-lua-chon-1) · phien-doi-lua-chon-1.png cùng thư mục.
+
+**Giới hạn:** DOM ghi nhận Tiêu đề email không được để trống ngay sau bật. Ảnh đính kèm cho thấy Gửi Email đã bật nhưng chưa cuộn tới trường Tiêu đề email; bằng chứng thông báo nằm trong DOM của RESULT.json, không khẳng định ảnh hiển thị thông báo đó. Lượt đo đã đổi Chuẩn bị tài liệu trước thao tác Gửi Email. Lỗi Tiêu đề phiên ngay khi mở là #8367/#8005, khác trường Tiêu đề email, không log lại lỗi cũ. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
+
+**ADO:** [#8424](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8424) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
+
+
+### L-75 · [Thư viện tài liệu] Lưới chỉ hiển thị một phần dòng và dữ liệu tràn khỏi khung
+
+**Case:** HKG_TVT_20 · **Phân loại:** Application Bug · QA đã cho phép log các lỗi còn lại sau đối chiếu actual/expected ngày 21/10/2026.
+
+**Mong đợi:** Theo HKG_TVT_20: thanh công cụ, cây và lưới không vỡ/chồng chữ khi zoom 80%/200%; cho phép menu … hoặc cuộn. Dữ liệu phải hiển thị trong khung lưới, không bị cắt một phần dòng/tràn ra ngoài đường viền.
+
+**Thực tế:** Bố cục lưới bị cắt ở cả 100%, 80% và 200%. Vùng thân lưới .e-content lần lượt cao 21/25/28 CSS px, nhỏ hơn chiều cao dòng 52/53.44/65 CSS px; nội dung dòng tràn ra ngoài đường viền lưới, không hiển thị trọn dòng. Ở 200% menu … mở được, hộp Thư mục mở/đóng được và có thể cuộn/focus ô tìm/truy cập dòng; không kết luận mất chức năng hoặc không cuộn được. Browser độc lập ở 100% tái hiện cùng bố cục; stylesheet tải đủ, không có requestfailed. Không quy lỗi chỉ cho zoom 200%.
+
+**Tái hiện:** Đăng nhập admin_A, mở Thư viện tài liệu. → Mở Thư viện cá nhân → Tài liệu của tôi. → Quan sát khung lưới ở 100%; đặt browser zoom 80% rồi 200%. → Mở menu …, mở/đóng hộp Thư mục; cuộn xuống lưới và quan sát nội dung dòng so với đường viền.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · app-CpUiujqk.js · 2026-10-21T04:18:09.749Z · native zoom chrome.tabs.getZoom và devicePixelRatio.
+
+**Bằng chứng:** results/qa3-closeout-20261021/failure-bundle.json; results/recheck-qa3-2026-10-21T04-18-09-749Z/RESULT.json; ảnh zoom-200-doi-chung-dong.png, zoom-200-menu.png, normal-browser-100.png và TVT_20-ZOOM.json cùng thư mục nguồn.
+
+**Kiểm trùng:** ADO theo HKG_TVT_20 không có; các ticket chứa lưới/cắt đã đọc, không cùng triệu chứng (21/10/2026). MCP sai org trả401; gọi client với org bpn25106 theo bug-routing.yml thành công, không đổi credential.
+
+**ADO:** [#8441](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8441) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Lịch sprint trong repo không có ngày 22/10; dùng sprint HKG đã xác nhận trước đó. Kiểm trùng title HKG_TVT_20: 0 ticket. Ảnh giữ cục bộ.
+
+**Giới hạn:** Có ảnh/DOM/native zoom và browser đối chứng; chưa có video/trace. Không suy nguyên nhân CSS; chỉ xác nhận triệu chứng bố cục. Không tạo dữ liệu ở TVT_20.
+
+---
+
+### L-76 · [Phòng họp / Khách mời] Bấm Làm mới vẫn giữ các dòng đã chọn
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 22/10/2026.
+
+**Case:** HKG_PH_128, HKG_KM_142
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở Phòng họp, tạo hai phòng, tìm theo tên lượt, tick cả hai dòng. 3. Bấm Làm mới. 4. Lặp các bước trên màn Khách mời với hai khách mời.
+
+**Mong đợi:** Làm mới tải lại dữ liệu và bỏ hết check (D-31 R-3).
+
+**Thực tế:** Trước Làm mới có 2 dòng được chọn. Sau Làm mới vẫn còn 2 dòng được chọn, kể cả ô đầu bảng. Cùng triệu chứng trên Phòng họp và Khách mời.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · commit c1db645 · bundle app-CYedtNye.js · Phòng họp 2026-10-22T06:07:50.561Z · Khách mời 2026-10-22T06:08:41.895Z. Self-test 29/29.
+
+**Bằng chứng:** results/u247-catalog-2026-10-22T06-07-50/RESULT.json và HKG_PH_128.png; results/u247-catalog-2026-10-22T06-08-41/RESULT.json và HKG_KM_142.png. Ảnh giữ cục bộ vì góc màn hình có tài khoản. Đã dọn, đọc lại còn 0.
+
+**Kiểm trùng:** Không có ticket cùng triệu chứng. #8363 là Làm mới liên tiếp trả HTTP 400 trên Danh sách phiên, khác màn và khác hiện tượng.
+
+**ADO:** [#8442](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8442) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Ảnh giữ cục bộ.
+
+**Giới hạn:** Ảnh chụp lúc tooltip Làm mới còn hiện và các dòng vẫn được chọn; số dòng chọn trước/sau lấy từ phép đo, không suy từ tooltip.
+
+---
+
+### L-77 · [Phòng họp] Esc và click ngoài form đã nhập không hỏi xác nhận
+
+**Phân loại:** Application Bug · QA xác nhận log ngày 22/10/2026.
+
+**Case:** HKG_PH_132
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Mở Phòng họp → Thêm mới, nhập tên. 3. Nhấn Esc. 4. Mở lại Thêm mới, nhập tên, click ra ngoài form. 5. Tìm lại tên vừa nhập.
+
+**Mong đợi:** Form đã nhập thì Esc và click ngoài hỏi xác nhận. Đồng ý đóng thì bỏ dữ liệu, không tự lưu (D-31 R-2).
+
+**Thực tế:** Cả Esc và click ngoài đều không có hộp xác nhận (asks=0) và không tạo dòng (rows=0).
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · commit c1db645 · bundle app-CYedtNye.js · 2026-10-22T06:07:50.561Z. Self-test 29/29.
+
+**Bằng chứng:** results/u247-catalog-2026-10-22T06-07-50/RESULT.json và HKG_PH_132.png. Ảnh là danh sách trống sau khi form đã đóng, giữ cục bộ vì góc màn hình có tài khoản. Đã dọn, đọc lại còn 0.
+
+**Kiểm trùng:** Không có ticket cùng triệu chứng trên form Thêm phòng họp.
+
+**ADO:** [#8443](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8443) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Ảnh giữ cục bộ.
+
+**Giới hạn:** Ảnh không bắt được khoảnh khắc hộp xác nhận vì hộp không xuất hiện. Kết luận dựa trên bộ đếm hộp xác nhận và số dòng đọc lại.
+
+### L-78 · Lỗi mất phiên sau làm mới DSP 35
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 2026-10-23
+
+**Tái hiện:** 1. Đăng nhập admin_A, tạo phiên DSP_35. 2. Mở cùng danh sách ở tab thứ hai và gửi duyệt phiên. 3. Quay lại tab đầu, bấm Làm mới.
+
+**Mong đợi:** Dòng phiên DSP_35 vẫn hiển thị trạng thái «Chờ duyệt».
+
+**Thực tế:** Tab thứ hai báo «Gửi duyệt phiên họp thành công»; sau Làm mới ở tab đầu, dòng DSP_35 biến mất khỏi danh sách.
+
+**Case:** `HKG_DSP_35` · **Chạy lại:** `node projects/HKG/run-w2-dsp-rest.js HKG_DSP_35`
+
+**ADO:** [#8449](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8449)
+
+---
+
+### L-79 · [Phiên họp] Xóa phiên cuối trang 2 khiến danh sách trang 1 trống dù còn 10 phiên
+
+**Phân loại:** Application Bug · QA yêu cầu tạo ADO ngày 23/10/2026.
+
+**Case:** HKG_DSP_22.
+
+**Tái hiện:** admin_A tại đúng tenant imeeting → Danh sách phiên họp → lọc Chờ duyệt trên 11 phiên QA chuẩn bị → 10 dòng/trang → trang 2 có 1 dòng → Xóa → Đồng ý.
+
+**Mong đợi:** Tự về trang 1 và hiển thị đủ 10 dòng, nhãn 1-10 / 10. Nguồn: testcase_HKG.xlsx, sheet Phiên họp - Danh sách, HKG_DSP_22 bước 5.
+
+**Thực tế:** Xóa HTTP 204; trang active 1, nhãn 1-10 / 10 nhưng bảng Trống, 0 dòng. Hai request sau xóa vẫn $skip=10, trả 200/count=10/value rỗng. F5 chuyển $skip=0, trả và hiển thị 10 dòng. Sau thêm 4 giây trước F5 vẫn trống.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · tenant imeeting · admin_A · bundle app-JXy6TVHG.js · 2026-10-23T06:58:02.351Z · self-test 29/29.
+
+**Bằng chứng:** results/manual-dsp-repro-20261023/BATCH-REPORT.md và ba ảnh hkg-dsp22-before-delete.png, hkg-dsp22-after-delete-empty.png, hkg-dsp22-after-f5-ten-rows.png. Không có video/trace. Ảnh main không chứa thông tin tài khoản.
+
+**Dữ liệu:** Không seed thêm, xóa đúng 1 phiên QA cho phép và đọc lại đã mất; giữ 10 phiên còn lại. Phiên thăm dò riêng đã dọn, quét prefix còn 0.
+
+**Kiểm trùng:** #8317 cùng triệu chứng ở Loại phiên họp, khác màn. #8363 là Làm mới liên tiếp trả HTTP 400, khác trigger và response. Chưa thấy ticket cùng HKG_DSP_22.
+
+**ADO:** [#8456](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8456) · QA xác nhận bug và sprint ngày 23/10/2026. Đã đính kèm 3 ảnh và đọc lại xác minh. Không gồm phản ánh tạo mới chưa tái hiện.
+
+---

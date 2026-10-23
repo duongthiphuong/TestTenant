@@ -614,3 +614,8 @@ Trạng thái 22/10/2026: đã khôi phục 10/10 tài khoản trên authserver 
 Fixture xác thực D-75: 10 người dùng có tên QA-AUTOTEST trên authserver, giữ phục vụ test HKG; QA HKG chịu trách nhiệm. Lịch quét: trước mỗi đợt và cuối chu kỳ. Cờ dọn riêng: `node --use-system-ca projects/HKG/auth-restore-users.cjs --purge <alias...>`; giới hạn 10 alias, kiểm prefix, xóa rồi đọc lại. Không xóa khi phiên/fixture đang cần tài khoản.
 
 Fixture tạm U247 22/10/2026 (`QA-AUTOTEST U247_KEEP`: phòng/loại/phiên mẫu) đã được dọn sau lượt chạy; đọc lại lúc 06:36 UTC xác nhận còn 0. Bằng chứng cleanup tại `results/u247-20261022/DIRECT-LOGIN-CLEANUP.json`. Chiều 22/10 dựng lại loại và phòng (không giữ phiên mẫu) bằng `seed-gate-catalog.cjs` để runner wave 2 chọn đúng tên; dọn bằng `--purge`, thứ tự phiên → loại → phòng.
+
+
+## Xử lý catalog và tồn đọng — 23/10/2026
+
+QA duyệt dọn hồ sơ: [kết quả xử lý](results/catalog-disposition-20261023/REPORT.md), [ánh xạ ID](results/catalog-disposition-20261023/ID-MAPPING.json), [302 đầu việc](results/catalog-disposition-20261023/DISPOSITION.csv). Hai case phát sinh trùng gộp về DSP_58/DSP_60 và DSP_70; hai case còn lại đổi thành TSP_164 và UQ_87. Bốn TLC lịch sử vẫn thuộc phạm vi người duyệt chung, cần đo lại vì lượt PASS thiếu artifact. RECORDED không mặc định là chưa chạy hoặc PASS. Đầu việc chỉ đóng khi đủ điều kiện ghi trong DISPOSITION.json. Đối chiếu điều kiện đóng cùng ngày: đóng 2 đầu việc hồ sơ (giữ RECORDED), còn mở 300. Chi tiết: [QUEUE-CLOSURE.json](results/catalog-disposition-20261023/QUEUE-CLOSURE.json).

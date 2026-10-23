@@ -22812,6 +22812,114 @@
         "source": "results/w2-dsp-rest-2026-10-22T12-07-56/RESULT.json"
       },
       "importedAt": "2026-10-23T07:43:45.292Z"
+    },
+    {
+      "id": "HKG_TLC_45",
+      "status": "PASS",
+      "evidence": [
+        "results/w4-s1-2026-10-23T09-58-00/evidence/HKG_TLC_45/HKG_TLC_45__loc.png"
+      ],
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json",
+      "measuredAt": "2026-10-23T10:00:35.002Z",
+      "actual": "✓ Danh sách lọc: có «QA-AUTOTEST Người duyệt TL» (QN QA-AUTOTEST Người duyệt TL - QA-AUTOTEST Đơn vị test HKG Email: <email>) · ✓ Không có dòng không chứa «Người duyệt» (vd Thành viên) (QN QA-AUTOTEST Người duyệt TL - QA-AUTOTEST Đơn vị test HKG Email: <email>)",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231658",
+        "started": "2026-10-23T09:58:00.393Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "finished": "2026-10-23T10:00:35.002Z"
+      },
+      "previous": {
+        "execution": "HISTORICAL",
+        "status": "BLOCKED / PASS",
+        "source": "results/w4-s1-2026-10-12T13-45-42/RESULT.json:0 ; results/w4-s1-2026-10-12T14-09-59/RESULT.json:0"
+      },
+      "importedAt": "2026-10-23T10:02:40.442Z"
+    },
+    {
+      "id": "HKG_TLC_47",
+      "status": "PASS",
+      "evidence": [
+        "results/w4-s1-2026-10-23T09-58-00/evidence/HKG_TLC_47/HKG_TLC_47__mot-the.png"
+      ],
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json",
+      "measuredAt": "2026-10-23T10:00:35.002Z",
+      "actual": "✓ Không chọn được lần hai (không còn dòng) · ✓ Ô chỉ 1 thẻ",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231658",
+        "started": "2026-10-23T09:58:00.393Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "finished": "2026-10-23T10:00:35.002Z"
+      },
+      "previous": {
+        "execution": "HISTORICAL",
+        "status": "BLOCKED / PASS",
+        "source": "results/w4-s1-2026-10-12T13-45-42/RESULT.json:0 ; results/w4-s1-2026-10-12T14-09-59/RESULT.json:0"
+      },
+      "importedAt": "2026-10-23T10:02:40.442Z"
+    },
+    {
+      "id": "HKG_TLC_48",
+      "status": "PASS",
+      "evidence": [
+        "results/w4-s1-2026-10-23T09-58-00/evidence/HKG_TLC_48/HKG_TLC_48__rong.png"
+      ],
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json",
+      "measuredAt": "2026-10-23T10:00:35.002Z",
+      "actual": "chữ trạng thái rỗng: «Trống» (D-31 R-1: chữ UI quan sát là kỳ vọng; lệch spec «Không tìm thấy kết quả» thì ghi Spec mismatch, không chấm FAIL vì chữ)",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231658",
+        "started": "2026-10-23T09:58:00.393Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "finished": "2026-10-23T10:00:35.002Z"
+      },
+      "previous": {
+        "execution": "HISTORICAL",
+        "status": "BLOCKED / PASS",
+        "source": "results/w4-s1-2026-10-12T13-45-42/RESULT.json:0 ; results/w4-s1-2026-10-12T14-09-59/RESULT.json:0"
+      },
+      "importedAt": "2026-10-23T10:02:40.442Z"
+    },
+    {
+      "id": "HKG_TLC_49",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-s1-2026-10-23T09-58-00/evidence/HKG_TLC_49/HKG_TLC_49__loi.png"
+      ],
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json",
+      "measuredAt": "2026-10-23T10:00:35.002Z",
+      "actual": "lỗi: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610231658",
+        "started": "2026-10-23T09:58:00.393Z",
+        "accounts": [
+          "admin_A"
+        ],
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "finished": "2026-10-23T10:00:35.002Z"
+      },
+      "previous": {
+        "execution": "HISTORICAL",
+        "status": "BLOCKED / PASS",
+        "source": "results/w4-s1-2026-10-12T13-45-42/RESULT.json:0 ; results/w4-s1-2026-10-12T14-09-59/RESULT.json:0"
+      },
+      "importedAt": "2026-10-23T10:02:40.442Z"
     }
   ]
 }

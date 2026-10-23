@@ -1,16 +1,16 @@
 {
   "summary": {
-    "time": "2026-10-23T09:01:01.080Z",
+    "time": "2026-10-23T10:02:40.442Z",
     "apply": true,
     "productTestRun": false,
-    "total": 2586,
-    "scanned": 742,
+    "total": 2588,
+    "scanned": 743,
     "emptyJson": 3,
     "invalidBatches": 37,
-    "imports": 0,
-    "definitionHash": "f73c81f2f6f37b9b8d6dd1937ab3a31a089a74f436242f0d7392fc6287085316"
+    "imports": 4,
+    "definitionHash": "db1edf255a89e76d7d6f3788ec6d9f4cdd232ca83e39461869a75b6de17538a2"
   },
-  "files": 742,
+  "files": 743,
   "emptyJson": [
     "results/w4-gcn-a-2026-10-14T08-14-38/RESULT.json",
     "results/w4-gcn-b-2026-10-14T08-37-37/RESULT.json",
@@ -2398,7 +2398,28 @@
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     }
   ],
-  "imported": [],
+  "imported": [
+    {
+      "id": "HKG_TLC_45",
+      "status": "PASS",
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json"
+    },
+    {
+      "id": "HKG_TLC_47",
+      "status": "PASS",
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json"
+    },
+    {
+      "id": "HKG_TLC_48",
+      "status": "PASS",
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json"
+    },
+    {
+      "id": "HKG_TLC_49",
+      "status": "BLOCKED",
+      "source": "results/w4-s1-2026-10-23T09-58-00/RESULT.json"
+    }
+  ],
   "candidates": [],
   "definitionPreserved": true
 }

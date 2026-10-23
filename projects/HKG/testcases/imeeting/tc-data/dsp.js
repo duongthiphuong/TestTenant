@@ -296,3 +296,7 @@ module.exports.push(
 
 function C_PEND(q, v) { return PENDING(q, v) + '; ' + SAN; }
 function C_SC(x) { return require('./_chung').sauCase('xóa ' + x); }
+
+// QA duyệt dọn catalog 23/10/2026: hai case phát sinh trùng DSP_58/60 và DSP_70.
+// Ánh xạ và định nghĩa gốc: results/catalog-disposition-20261023/ID-MAPPING.json.
+module.exports = module.exports.filter(c => !['HKG_DSP_ADV_STATUS','HKG_DSP_ADV_CLEAR'].includes(c.id));

@@ -79,7 +79,9 @@ async function T(code, pr, fn, opts = {}) {
   if (m && !opts.use) await cleanupOne(m).catch((e) => notes.push('dọn lỗi: ' + e.message.slice(0, 80)));
   if (x.blocked) return rec(id, 'BLOCKED', { pr, blockedCause: x.blocked.cause, summary: `lỗi: ${x.blocked.msg}`, evidence: ev });
   const bad = checks.filter((c) => !c.ok);
-  const status = checks.length ? (bad.length ? 'FAIL' : 'PASS') : (obs.length ? 'OBSERVED' : 'BLOCKED');
+  let status = checks.length ? (bad.length ? 'FAIL' : 'PASS') : (obs.length ? 'OBSERVED' : 'BLOCKED');
+  const hasArtifact = ev.some((rel) => { try { const f = path.join(OUT, rel); return fs.existsSync(f) && fs.statSync(f).size > 0; } catch { return false; } });
+  if (status === 'PASS' && !hasArtifact) return rec(id, 'BLOCKED', { pr, blockedCause: 'TOOL', summary: 'Có kết quả kiểm tra nhưng không có ảnh. Không ghi PASS.', evidence: ev });
   rec(id, status, {
     pr, summary: checks.length ? checks.map((c) => `${c.ok ? '✓' : '✗'} ${c.label}${c.detail ? ` (${c.detail})` : ''}`).join(' · ') : 'không có vế nào chấm được',
     actual: obs.join(' · '), notes: notes.length ? notes : undefined, evidence: ev,
@@ -277,6 +279,7 @@ async function main() {
   if (MODS.includes('s5')) await require('./w4-s5')(hook);
   if (MODS.includes('s1') && fs.existsSync(path.join(__dirname, 'w4-s1-more.js'))) await require('./w4-s1-more')({ T, OK, long, seedPub, cleanupOne, Form, L, rec, OUT, adm: () => ADM, browser: () => BROWSER, ids: () => IDS });
   for (const m of created) await cleanupOne(m).catch(() => null);
+  FP.finished = new Date().toISOString(); save();
   await browser.close();
   const c = {}; results.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1)); console.log('TỔNG', JSON.stringify(c), OUT);
 }
