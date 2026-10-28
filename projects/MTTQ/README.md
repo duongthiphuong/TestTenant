@@ -1,7 +1,7 @@
 # MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
-> **README này căn theo hiện trạng tới hết 2026-10-04.** Luật nghiệp vụ vẫn lấy từ khảo sát UAT
+> **README này căn theo hiện trạng tới hết 2026-10-28.** Luật nghiệp vụ vẫn lấy từ khảo sát UAT
 > 2026-08-10 và các quyết định sau đó trong `decisions.md`. Số case và kết quả chạy lấy từ
 > `testcases/testcase_MTTQ.xlsx` cùng thư mục `results/`.
 
@@ -43,6 +43,12 @@ Ban và MTTQ là **hai vai, hai hàng đợi** (`D-06` C-08). Quyền CitizenVoi
 cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21; đo lại 06/10 vẫn trùng toàn bộ). Khác nhau ở bước đang giữ: hồ sơ mới cấp tỉnh mở được bằng
 `BAN_DAN_CHU_TINH`, tài khoản `MTTQ_TINH` nhận 404 trên bước đó (PQ-09.4, 2026-09-18).
 Đo 2026-10-22: hồ sơ cấp tỉnh tạo bằng `QA-AT-mttq-tinh` vào bước B1 nhưng đơn vị đang giữ là **Ủy ban MTTQ Việt Nam tỉnh Cao Bằng**, không còn là Ban dân chủ (`results/phanquyen/202610221822-recheck-l68/`). Tên bước B1 trên cấu hình QT_TINH vẫn là «Ban dân chủ MTTQ tỉnh tiếp nhận, duyệt, biên soạn».
+
+**Chốt nghiệp vụ & phân quyền mới nhất (2026-10-26, `D-31`..`D-34`):**
+- `D-31` (RULE-USER-001): `ADMIN_SUPER`, `ADMIN_HDND`, `ADMIN_UBND` đều được tạo tài khoản với **toàn bộ vai trò**, không phân theo khối (Dev Lead xác nhận; runner tại `testcases/phanquyen/chay-user-rule001.mjs`).
+- `D-32` (RULE-PETITION-CANCEL-001): Hồ sơ sau khi «Hủy tiếp nhận» chuyển sang `CANCELLED`, kết thúc luồng, **không có vai trò nào được tiếp nhận lại** (đóng `Q-MTTQ-164`).
+- `D-33` & `D-34`: Nghiệm thu phân quyền theo UI — các thao tác không hiển thị nút/menu trên UI và kiểm tra phím Tab (`INT02_385`) chuyển sang `Skipped` trong đợt này.
+- Ma trận phân quyền chi tiết: xem `phan-quyen-ma-tran-role (1).md`.
 
 | Role | Cấp | Việc vai này làm trên hồ sơ |
 |---|---|---|

@@ -1,5 +1,7 @@
 # Lumina — Kho Tri Thức QC (Trợ lý AI trên tài liệu nội bộ)
 
+> **Hiện trạng cập nhật tới 2026-10-28.** Đã bổ sung 2 nhóm yêu cầu mới: Mẫu văn bản (MAUVB) và Cá nhân hóa hồ sơ (CNH) theo tài liệu ngày 27/10/2026; smoke test đang Blocked chờ API/UI hoàn thiện.
+>
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **`docs/danh-sach-chuc-nang.xlsx`** — tài liệu **duy nhất** mô tả nghiệp
 > vụ của dự án này, và nó chỉ ở mức *danh sách chức năng*, không có luồng trạng thái hay ma trận

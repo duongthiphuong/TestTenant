@@ -396,13 +396,16 @@ Mỗi dự án theo cùng một bố cục, nên `testproject.yml` copy sang d�
   testproject.yml      cấu hình run-tc của dự án (chưa tạo — copy từ template)
 ```
 
-Ba dự án hiện có:
+Các dự án hiện có trong kho:
 
 | Thư mục | Hệ thống | Ghi chú riêng |
 |---|---|---|
-| `projects/Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | nhiều tenant — nguồn targets ở `docs/tenants/*.xlsx`; `perf/` là bộ load test k6, quy trình dùng chung ở `perf/PROMPT-load-test.md` |
-| `projects/Lumina/` | `lumina-qctech.ddns.net` | `qa/ocr-testdata/` là bộ 100 văn bản + ground truth để chấm CER/WER |
-| `projects/MTTQ/` | `ubmattran-caobang.ddns.net` | UAT chứa dữ liệu thật của công dân. Bố cục **khác hai dự án kia** — test case ở `testcase/` chứ không ở `prompts/`. Đọc `projects/MTTQ/README.md` trước |
+| `projects/Portal/` | `*.langson.edu.vn`, `auth.qchub.vn` | Đa tenant (628 trường học GDĐT Lạng Sơn); bộ kiểm thử tải k6 6 luồng tại `perf/` (`run-full-suite.cjs`) |
+| `projects/Lumina/` | `lumina-qctech.ddns.net` | Kho tri thức AI (RAG tài liệu nội bộ, OCR CER/WER, mở rộng Mẫu văn bản & Cá nhân hóa CNH) |
+| `projects/MTTQ/` | `ubmattran-caobang.ddns.net` | Xử lý kiến nghị cử tri Cao Bằng (2 cấp tỉnh - xã, 16 vai trò ma trận phân quyền, dữ liệu UAT công dân) |
+| `projects/HKG/` | `imeeting.ddns.net` | Hệ thống Họp không giấy eCabinet / iMeeting (Web + Mobile APK, điều hành phiên họp, sổ trạng thái `RUN-STATUS.json`) |
+| `projects/MyMeeting/` | `mymeeting.vn:8443` | Bóc băng cuộc họp ASR (thời gian thực WebSocket + hậu kỳ), hồ sơ giải pháp kỹ thuật Gói thầu 08 |
+| `projects/DiGo/` | Nền tảng số Xã – Thôn | Mô hình kết nối 2 cấp chính quyền Xã – Thôn («Thôn bản số», tài liệu đề xuất chủ trương Sở KHCN) |
 
 **Đường dẫn trong file của một dự án tính từ gốc dự án đó**, không phải gốc repo. Trong
 `projects/MTTQ/prompts/…`, `results/caobang/` nghĩa là `projects/MTTQ/results/caobang/`. Khi cần trỏ sang dự án

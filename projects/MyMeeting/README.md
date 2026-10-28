@@ -1,8 +1,9 @@
 # MyMeeting — Bóc băng cuộc họp (Meeting Notes / ASR)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
-> Nghiệp vụ dưới đây rút từ **tài liệu**, chưa đối chiếu hệ thống thật — hai thứ này **đã từng lệch
-> nhau ở dự án khác trong kho**. Thấy hệ thống chạy khác mô tả thì **hệ thống là căn cứ để viết
+> **Hiện trạng cập nhật tới 2026-10-28.** Đã hoàn tất đóng gói hồ sơ kỹ thuật Gói thầu 08 (`Giai phap ky thuat Goi thau 08.docx` và `Danh_sách_chờ_duyệt_ảnh_chụp_màn_hình.docx`) với toàn bộ ảnh chụp giao diện hệ thống thực tế.
+>
+> Nghiệp vụ dưới đây rút từ **tài liệu và hệ thống thật**. Thấy hệ thống chạy khác mô tả thì **hệ thống là căn cứ để viết
 > test**, còn chênh lệch đó phải thành câu hỏi gửi khách; đừng lặng lẽ sửa README theo hệ thống.
 >
 > Riêng dự án này có một nguồn thứ hai đáng tin hơn tài liệu tiếp thị: **dữ liệu chạy thật trên
@@ -250,6 +251,8 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | `API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
 | `automation/postman/` | bộ Postman 42 request — có guard `E-01` và bộ đối chứng hai cổng |
 | `testcases/api-v2/` | **175 test case** cho bề mặt đối tác `/api/v2` + blueprint + charter + coverage + sổ câu hỏi + báo cáo review |
+| `Giai phap ky thuat Goi thau 08.docx` | Hồ sơ giải pháp kỹ thuật Gói thầu 08 (đã nhúng ảnh chụp giao diện hệ thống thực tế) |
+| `Danh_sách_chờ_duyệt_ảnh_chụp_màn_hình.docx` | Danh mục ảnh chụp màn hình chờ duyệt |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/` | tài liệu khách gửi (7 file) + dữ liệu phân tích prod |
 | `Audio_data_test/` | audio đầu vào để chạy test — xem cảnh báo §7 |

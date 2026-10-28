@@ -1,6 +1,6 @@
 # HKG — Họp không giấy (eCabinet)
 
-> **Tra cứu kết quả hiện tại (21/10/2026):** dùng `results/RUN-STATUS.json` hoặc `RUN-STATUS.csv`. `results/EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng/thời điểm từng lần nhập. `CURRENT-RESULTS.json` là bản xuất từ sổ này. Báo cáo batch và closeout cũ chỉ là lịch sử, không dùng tổng ở đó để trả lời hiện trạng. Sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js` (tự đồng bộ Excel/sổ; `--dry-run` để xem trước). Nếu Excel đang mở, đồng bộ qua COM; không đóng ứng dụng. Bộ đồng bộ loại nguồn INVALIDATED, JSON rỗng, thiếu fingerprint/bằng chứng và giữ chốt QA khi chưa có phép đo mới hơn.
+> **Tra cứu kết quả hiện tại (28/10/2026):** dùng `results/RUN-STATUS.json` hoặc `RUN-STATUS.csv`. Đã hoàn tất đợt đối soát chốt QA (`results/qa-status-reconcile-20261027/`, `QA-DECISIONS.json`) và xóa bỏ các testcase đã hủy (`results/retire-cases-20261028/`). `results/EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng/thời điểm từng lần nhập. `CURRENT-RESULTS.md` / `.json` là bản xuất từ sổ này. Sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js` (tự đồng bộ Excel/sổ; `--dry-run` để xem trước). Bộ đồng bộ loại nguồn INVALIDATED, JSON rỗng, thiếu fingerprint/bằng chứng và giữ chốt QA khi chưa có phép đo mới hơn.
 
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
