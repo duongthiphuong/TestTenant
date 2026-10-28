@@ -1,0 +1,1166 @@
+[
+  {
+    "i": 0,
+    "text": "Danh sách chỗ chèn ảnh chụp màn hình — chờ duyệt",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 1,
+    "text": "Ảnh được nhúng trong file này. Chưa gắn vào Giai phap ky thuat Goi thau 08.docx.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 2,
+    "text": "Cập nhật 2026-10-27 — chụp lại UI hiện tại trên https://mymeeting.vn (alias user_QC). Dữ liệu nghiệp vụ đã làm mờ; giữ rõ label menu/nút. Tổng: 23 đã chụp, 4 một phần/thay thế, 1 thiếu trên UI. Dưới mỗi ảnh, ghi Dùng / Chụp lại / Bỏ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 3,
+    "text": "Lưu ý: không chụp màn chọn tổ chức (tự động chọn). Mục 17/18: không có tab cấu hình tương ứng trên SPA — ghi rõ trong từng mục.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 4,
+    "text": "1. 11.1. Đăng nhập — Hình 18 — Đã chụp (một phần theo quyết định)",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 5,
+    "text": "Màn hình đăng nhập và màn hình chọn tổ chức làm việc",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 6,
+    "text": "Đã chụp màn đăng nhập UI mới. Không chụp màn chọn tổ chức — hệ thống tự chọn tổ chức (theo xác nhận QA). Dữ liệu mô tả marketing bên trái đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 8,
+    "text": "01-login.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 9,
+    "text": "Duyệt: ___ok_____",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 11,
+    "text": "2. 11.2. Quản lý tài khoản người dùng — Hình 21 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 12,
+    "text": "Màn hình danh sách và biểu mẫu thêm mới tài khoản người dùng",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 13,
+    "text": "Chụp trên Admin portal (:8443 Identity/Users). Danh sách + form tạo người dùng. Dữ liệu bảng đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 15,
+    "text": "02-users.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 17,
+    "text": "02b-user-form.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 18,
+    "text": "Duyệt: __chưa, hình 02-users.png chỗ search, filters, hành động thì đều là nút mà, đâu liên quan đến data đâu mà che ? check và sửa áp dụng với tất cả phần khác. Ảnh 02b thì sao lại chụp để tiếng anh ? Tất cả ảnh chụp đổi sang tiếng Việt ______",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 20,
+    "text": "3. 11.3. Kiểm soát quyền truy cập theo chức năng — Hình 24 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 21,
+    "text": "Màn hình quản lý vai trò và ma trận phân quyền chức năng",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 22,
+    "text": "Identity/Roles trên Admin portal. Có ảnh Permissions nếu mở được.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 24,
+    "text": "03-roles.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 26,
+    "text": "03b-permissions.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 27,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 29,
+    "text": "4. 11.4. Tổng quan thống kê — Hình 27 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 30,
+    "text": "Trang chủ – bảng điều khiển tổng quan thống kê",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 31,
+    "text": "Dashboard UI mới. Số liệu KPI / danh sách cuộc họp / email đã làm mờ; menu và nhãn giữ rõ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 33,
+    "text": "04-dashboard.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 34,
+    "text": "Duyệt: ____chưa, vì màu hệ thống đang là màu đỏ mà  sao lại chụp thành xanh thế này ? check lại và update lại tất cả các ảnh  và chưa làm mờ data như các danh sách cuộc hợp mới nhất, bóc bang mới nhất, hoạt động hệ thống ____",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 36,
+    "text": "5. 11.5. Thông tin hoạt động hệ thống — Hình 30 — Một phần",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 37,
+    "text": "Màn hình bảng công việc xử lý, bảo trì hệ thống và tra cứu nhật ký",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 38,
+    "text": "Có Bảng công việc + tab Bảo trì trong Cấu hình. Chưa thấy màn «Tra cứu nhật ký» riêng trên SPA (Admin có Audit logs nhưng khác ngữ cảnh).",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 40,
+    "text": "05a-task-board.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 42,
+    "text": "05b-maintenance.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 43,
+    "text": "Duyệt: ____05a chưa che data bên hoàn thành  ____",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 45,
+    "text": "6. 11.6. Quản lý danh sách bóc băng — Hình 33 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 46,
+    "text": "Màn hình danh sách bóc băng với bộ lọc trạng thái",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 47,
+    "text": "Bảng danh sách + thẻ thống kê. Dữ liệu hàng và số liệu đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 49,
+    "text": "06-tasks.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 50,
+    "text": "Duyệt: ____đổi màu => đỏ ____",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 52,
+    "text": "7. 11.7. Tóm tắt cuộc họp có cấu trúc — Hình 36 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 53,
+    "text": "Màn hình bản tóm tắt cuộc họp có cấu trúc theo mẫu",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 54,
+    "text": "Panel tóm tắt trên trang chi tiết task (UI gộp). Nội dung tóm tắt đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 56,
+    "text": "07-summary.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 57,
+    "text": "Duyệt: ___chưa che data bên phải _____",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 59,
+    "text": "8. 11.8. Nhận diện danh sách người nói — Hình 39 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 60,
+    "text": "Màn hình danh sách người nói và độ tin cậy định danh",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 61,
+    "text": "Khối «NGƯỜI PHÁT BIỂU» trên chi tiết task. Tên người nói đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 63,
+    "text": "08-speakers-detail.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 64,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 66,
+    "text": "9. 11.9. Trích xuất bản ghi hội thoại — Hình 42 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 67,
+    "text": "Màn hình bản ghi hội thoại theo người nói, có chỉnh sửa, gộp, tách đoạn",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 68,
+    "text": "Các đoạn hội thoại trên chi tiết task. Nội dung lời nói đã làm mờ; nút thao tác giữ rõ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 70,
+    "text": "09-transcript.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 71,
+    "text": "Duyệt: ___chưa che data bên phải _____",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 73,
+    "text": "10. 11.10. Trình phát âm thanh — Hình 45 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 74,
+    "text": "Màn hình trình phát âm thanh dạng sóng đồng bộ với văn bản",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 75,
+    "text": "Khung trình phát / waveform trên chi tiết task (cùng trang bản ghi).",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 77,
+    "text": "10-player.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 78,
+    "text": "Duyệt: _____chưa che data cột người nói ___",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 80,
+    "text": "11. 11.11. Trích xuất biên bản họp — Hình 48 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 81,
+    "text": "Màn hình tạo, tải biên bản cuộc họp (.docx) và chia sẻ kết quả",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 82,
+    "text": "Nút «Tạo biên bản Word» / luồng xuất biên bản trên chi tiết task.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 84,
+    "text": "11-minutes.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 85,
+    "text": "Duyệt: __chưa che data bên phải ( check tất cả đi)  ______",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 87,
+    "text": "12. 11.12. Trợ lý ảo — Hình 51 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 88,
+    "text": "Màn hình trợ lý ảo hỏi đáp có trích dẫn nguồn",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 89,
+    "text": "Panel «TRỢ LÝ ẢO» mở từ chi tiết task. Nội dung chat đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 91,
+    "text": "12-assistant.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 92,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 94,
+    "text": "13. 11.13. Quản lý người nói — Hình 54 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 95,
+    "text": "Màn hình quản lý hồ sơ người nói và đăng ký mẫu giọng",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 96,
+    "text": "Tab Cấu hình → Quản lý Người nói.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 98,
+    "text": "13-speakers-cfg.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 99,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 101,
+    "text": "14. 11.14. Quản lý mẫu tóm tắt — Hình 57 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 102,
+    "text": "Màn hình quản lý mẫu tóm tắt",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 103,
+    "text": "Tab Cấu hình → Quản lý Mẫu tóm tắt.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 105,
+    "text": "14-templates.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 106,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 108,
+    "text": "15. 11.15. Cấu hình biên bản — Hình 60 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 109,
+    "text": "Màn hình cấu hình biên bản và nhận diện thương hiệu",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 110,
+    "text": "Hai tab: Nhận diện thương hiệu + Cấu hình biên bản cuộc họp.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 112,
+    "text": "15a-branding.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 114,
+    "text": "15b-bienban.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 115,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 117,
+    "text": "16. 11.16. Quản lý loại cuộc họp — Hình 63 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 118,
+    "text": "Màn hình quản lý loại cuộc họp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 119,
+    "text": "Tab Cấu hình → Loại cuộc họp.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 121,
+    "text": "16-meeting-type.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 122,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 124,
+    "text": "17. 11.17. Cấu hình cơ sở tri thức (KB) — Hình 66 — Một phần / thay thế",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 125,
+    "text": "Màn hình cấu hình cơ sở tri thức",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 126,
+    "text": "Không có tab «Cấu hình KB» trong Cấu hình hệ thống. Đã chụp màn «Nội dung KB theo agenda» trên chi tiết task (/meeting/review) làm bằng chứng UI liên quan KB hiện có.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 128,
+    "text": "17-kb.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 129,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 131,
+    "text": "18. 11.18. Cấu hình phân tách người nói — Hình 69 — Thiếu trên UI",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 132,
+    "text": "Màn hình cấu hình tham số phân tách người nói",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 133,
+    "text": "Không có tab này trong Cấu hình (đã rà lại 2026-10-27). Giữ ảnh Bảo trì làm tham chiếu khu vực cấu hình kỹ thuật — không phải đúng màn yêu cầu.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 135,
+    "text": "18-diarization.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 136,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 138,
+    "text": "19. 11.19. Hộp thư thông báo — Hình 72 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 139,
+    "text": "Màn hình hộp thư thông báo",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 140,
+    "text": "Menu Thông báo.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 142,
+    "text": "19-notifications.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 143,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 145,
+    "text": "20. 11.20. Hướng dẫn sử dụng — Hình 75 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 146,
+    "text": "Màn hình hướng dẫn sử dụng",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 147,
+    "text": "Trang /guide — lần này mở được (không còn 403 như ghi chú cũ).",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 149,
+    "text": "20-guide.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 150,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 152,
+    "text": "21. 11.21. Tạo công việc bóc băng từ tệp — Hình 78 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 153,
+    "text": "Màn hình tạo công việc bóc băng từ tệp và theo dõi tiến trình xử lý",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 154,
+    "text": "Màn Bóc băng mới /main.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 156,
+    "text": "21-create-task.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 157,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 159,
+    "text": "22. 11.22. Quản lý phiên họp trực tuyến — Hình 81 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 160,
+    "text": "Màn hình quản lý phiên họp trực tuyến",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 161,
+    "text": "Danh sách phiên /sessions. Dữ liệu hàng đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 163,
+    "text": "22-sessions.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 164,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 166,
+    "text": "23. 11.23. Bóc băng thời gian thực — Hình 84 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 167,
+    "text": "Màn hình bóc băng thời gian thực trong phiên họp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 168,
+    "text": "Chi tiết một phiên /sessions/{id}.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 170,
+    "text": "23-live.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 171,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 173,
+    "text": "24. 11.24. Quản lý hồ sơ cuộc họp chính thức — Hình 87 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 174,
+    "text": "Màn hình khai báo hồ sơ cuộc họp, chương trình và thành phần tham dự",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 175,
+    "text": "Drawer/panel «Thông tin cuộc họp» trên chi tiết task.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 177,
+    "text": "24-meeting.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 178,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 180,
+    "text": "25. 11.25. Rà soát ý kiến, kết luận — Hình 90 — Đã chụp",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 181,
+    "text": "Màn hình rà soát ý kiến, kết luận và đồ thị tri thức",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 182,
+    "text": "Trang /meeting/review — Nội dung KB theo agenda + Build KG. Nội dung agenda đã làm mờ.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 184,
+    "text": "25-review.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 185,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 187,
+    "text": "26. 11.26. Tích hợp, kết nối hệ thống khác — Hình 93 — Đã chụp (một phần)",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 188,
+    "text": "Màn hình quản lý ứng dụng kết nối và tài liệu giao diện lập trình ứng dụng",
+    "highlight": [],
+    "color": [],
+    "bold": true,
+    "drawings": 0
+  },
+  {
+    "i": 189,
+    "text": "Tab Client tích hợp trong Cấu hình. Chưa thấy màn tài liệu API riêng trên SPA.",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 191,
+    "text": "26-clients.png",
+    "highlight": [],
+    "color": [
+      "666666"
+    ],
+    "bold": false,
+    "drawings": 0
+  },
+  {
+    "i": 192,
+    "text": "Duyệt: ________",
+    "highlight": [],
+    "color": [],
+    "bold": false,
+    "drawings": 0
+  }
+]

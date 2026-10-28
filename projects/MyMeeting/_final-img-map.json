@@ -1,0 +1,163 @@
+{
+  "1": {
+    "title": "1. 11.1. Đăng nhập — Hình 18 — Đã chụp (một phần theo quyết định)",
+    "imgs": [
+      "image1.png"
+    ]
+  },
+  "2": {
+    "title": "2. 11.2. Quản lý tài khoản người dùng — Hình 21 — Đã chụp",
+    "imgs": [
+      "image2.png",
+      "image3.png"
+    ]
+  },
+  "3": {
+    "title": "3. 11.3. Kiểm soát quyền truy cập theo chức năng — Hình 24 — Đã chụp",
+    "imgs": [
+      "image4.png",
+      "image5.png"
+    ]
+  },
+  "4": {
+    "title": "4. 11.4. Tổng quan thống kê — Hình 27 — Đã chụp",
+    "imgs": [
+      "image6.png"
+    ]
+  },
+  "5": {
+    "title": "5. 11.5. Thông tin hoạt động hệ thống — Hình 30 — Một phần",
+    "imgs": [
+      "image7.png",
+      "image8.png"
+    ]
+  },
+  "6": {
+    "title": "6. 11.6. Quản lý danh sách bóc băng — Hình 33 — Đã chụp",
+    "imgs": [
+      "image9.png"
+    ]
+  },
+  "7": {
+    "title": "7. 11.7. Tóm tắt cuộc họp có cấu trúc — Hình 36 — Đã chụp",
+    "imgs": [
+      "image10.png"
+    ]
+  },
+  "8": {
+    "title": "8. 11.8. Nhận diện danh sách người nói — Hình 39 — Đã chụp",
+    "imgs": [
+      "image11.png"
+    ]
+  },
+  "9": {
+    "title": "9. 11.9. Trích xuất bản ghi hội thoại — Hình 42 — Đã chụp",
+    "imgs": [
+      "image12.png"
+    ]
+  },
+  "10": {
+    "title": "10. 11.10. Trình phát âm thanh — Hình 45 — Đã chụp ",
+    "imgs": [
+      "image11.png"
+    ]
+  },
+  "11": {
+    "title": "11. 11.11. Trích xuất biên bản họp — Hình 48 — Đã chụp",
+    "imgs": [
+      "image13.png",
+      "image14.png"
+    ]
+  },
+  "12": {
+    "title": "12. 11.12. Trợ lý ảo — Hình 51 — Đã chụp",
+    "imgs": [
+      "image15.png"
+    ]
+  },
+  "13": {
+    "title": "13. 11.13. Quản lý người nói — Hình 54 — Đã chụp",
+    "imgs": [
+      "image16.png"
+    ]
+  },
+  "14": {
+    "title": "14. 11.14. Quản lý mẫu tóm tắt — Hình 57 — Đã chụp",
+    "imgs": [
+      "image17.png"
+    ]
+  },
+  "15": {
+    "title": "15. 11.15. Cấu hình biên bản — Hình 60 — Đã chụp",
+    "imgs": [
+      "image18.png",
+      "image19.png"
+    ]
+  },
+  "16": {
+    "title": "16. 11.16. Quản lý loại cuộc họp — Hình 63 — Đã chụp",
+    "imgs": [
+      "image20.png"
+    ]
+  },
+  "17": {
+    "title": "17. 11.17. Cấu hình cơ sở tri thức (KB) — Hình 66 — Một phần / thay thế",
+    "imgs": [
+      "image21.png"
+    ]
+  },
+  "18": {
+    "title": "18. 11.18. Cấu hình phân tách người nói — Hình 69 — Đã bổ sung UI",
+    "imgs": [
+      "image11.png"
+    ]
+  },
+  "19": {
+    "title": "19. 11.19. Hộp thư thông báo — Hình 72 — Đã chụp",
+    "imgs": [
+      "image22.png"
+    ]
+  },
+  "20": {
+    "title": "20. 11.20. Hướng dẫn sử dụng — Hình 75 — Đã chụp",
+    "imgs": [
+      "image23.png"
+    ]
+  },
+  "21": {
+    "title": "21. 11.21. Tạo công việc bóc băng từ tệp — Hình 78 — Đã chụp",
+    "imgs": [
+      "image24.png"
+    ]
+  },
+  "22": {
+    "title": "22. 11.22. Quản lý phiên họp trực tuyến — Hình 81 — Đã chụp",
+    "imgs": [
+      "image25.png"
+    ]
+  },
+  "23": {
+    "title": "23. 11.23. Bóc băng thời gian thực — Hình 84 — Đã chụp",
+    "imgs": [
+      "image26.png"
+    ]
+  },
+  "24": {
+    "title": "24. 11.24. Quản lý hồ sơ cuộc họp chính thức — Hình 87 — Đã chụp",
+    "imgs": [
+      "image27.png"
+    ]
+  },
+  "25": {
+    "title": "25. 11.25. Rà soát ý kiến, kết luận — Hình 90 — Đã chụp",
+    "imgs": [
+      "image21.png"
+    ]
+  },
+  "26": {
+    "title": "26. 11.26. Tích hợp, kết nối hệ thống khác — Hình 93 — Đã chụp (một phần)",
+    "imgs": [
+      "image28.png"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "text": "Phần mềm bóc băng và trợ lý ảo cuộc họp MyMeeting\nMYMEETING\nBóc băng mới\nTrực tuyến\nKhông có task đang xử lý\nqcdev@mail.com\nqcdev@mail.com\nhome\nTrang chủ\nmic\nBóc băng mới\npodcasts\nTrực tuyến\nchecklist\nDanh sách Bóc băng\nview_kanban\nBảng công việc\nnotifications\nThông báo\nsettings\nCấu hình\nadd_circle\nBắt đầu bóc băng\nhelp\nHướng dẫn\nlogout\nĐăng xuất\nCấu hình hệ thống\n\nQuản lý người nói, nhận diện thương hiệu, mẫu tóm tắt, biên bản cuộc họp, phân tách người nói, phiên Live, và công cụ bảo trì.\n\nQuản lý Người nói\nNhận diện thương hiệu\nQuản lý Mẫu tóm tắt\nCấu hình biên bản cuộc họp\nLoại cuộc họp\nClient tích hợp\nBảo trì\n Quản lý Người nói\nQuản lý hồ sơ người nói để nhận dạng giọng nói\nTổng số Người nói\n8\nTổng số Mẫu âm thanh\n223\nTổng số Embedding\n137\nTrung bình Mẫu/Người nói\n27.8\nMẫu Draft chờ duyệt\n86\nThử nhận dạng giọng\nTải file ngắn (WAV, MP3, …), chỉnh ngưỡng và margin giống khi bóc băng; kết quả chỉ thử nghiệm, không lưu hồ sơ.\nChọn file thử\nNgưỡng (threshold)\nMargin (top1 − top2)\nChạy thử nhận dạng\nThêm người nói\nTải lên mẫu\nNhập gói\nNgười nói\nTất cả\nCủa tôi\nĐược chia sẻ\nHiển thị tất cả người nói, bao gồm Draft\nXuất đã chọn (0)\nXóa đã chọn (0)\nXóa tất cả Draft (164)\nBỏ chọn\nHuy\nCuộc họp chung\nReady\n21 mẫu âm thanh • 9 embedding\nTạo lúc: 7/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nHoài\nCuộc họp chung\nReady\n10 mẫu âm thanh • 6 embedding\nTạo lúc: 7/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nHương\nCuộc họp chung\nReady\n30 mẫu âm thanh • 6 embedding\nTạo lúc: 5/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nMinh\nCuộc họp chung\nReady\n40 mẫu âm thanh • 24 embedding\nTạo lúc: 5/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nĐ/c A\nCuộc họp chung\nReady\n12 mẫu âm thanh • 12 embedding\nTạo lúc: 4/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nHiếu\nCuộc họp chung\nReady\n12 mẫu âm thanh • 9 embedding\nTạo lúc: 4/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nNam\nCuộc họp chung\nReady\n48 mẫu âm thanh • 30 embedding\nTạo lúc: 4/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\nAnh Phùng Bền\nCuộc họp chung\nReady\n50 mẫu âm thanh • 41 embedding\nTạo lúc: 4/8/2026\nĐổi tên\nTải lên mẫu\nChia sẻ\nGán tài khoản\nXóa\n© 2026 Hệ thống bóc băng cuộc họp kỹ thuật số\nLiên hệ hỗ trợ\nĐiều khoản sử dụng",
+  "inputs": [
+    {
+      "type": "file",
+      "name": "file",
+      "id": "",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "",
+      "value": "0.80",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "id": "",
+      "value": "0.00",
+      "placeholder": ""
+    },
+    {
+      "type": "file",
+      "name": "",
+      "id": "",
+      "value": "",
+      "placeholder": ""
+    },
+    {
+      "type": "search",
+      "name": "",
+      "id": "",
+      "value": "",
+      "placeholder": "Lọc theo tên hoặc ID người nói"
+    },
+    {
+      "type": "radio",
+      "name": "«rs»",
+      "id": "",
+      "value": "all",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "«rs»",
+      "id": "",
+      "value": "mine",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "«rs»",
+      "id": "",
+      "value": "shared",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "",
+      "id": "",
+      "value": "on",
+      "placeholder": ""
+    }
+  ],
+  "buttons": [
+    "Không có task đang xử lý",
+    "Chọn file thử",
+    "Chạy thử nhận dạng",
+    "Thêm người nói",
+    "Tải lên mẫu",
+    "Nhập gói",
+    "Xuất đã chọn (0)",
+    "Xóa đã chọn (0)",
+    "Xóa tất cả Draft (164)",
+    "Bỏ chọn",
+    "Đổi tên",
+    "Tải lên mẫu",
+    "Chia sẻ",
+    "Gán tài khoản",
+    "Xóa",
+    "Đổi tên",
+    "Tải lên mẫu",
+    "Chia sẻ",
+    "Gán tài khoản",
+    "Xóa",
+    "Đổi tên",
+    "Tải lên mẫu",
+    "Chia sẻ",
+    "Gán tài khoản",
+    "Xóa",
+    "Đổi tên",
+    "Tải lên mẫu",
+    "Chia sẻ",
+    "Gán tài khoản",
+    "Xóa",
+    "Đổi tên",
+    "Tải lên mẫu",
+    "Chia sẻ",
+    "Gán tài khoản",
+    "Xóa",
+    "Đổi tên",
+    "Tải lên mẫu",
+    "Chia sẻ",
+    "Gán tài khoản",
+    "Xóa"
+  ]
+}

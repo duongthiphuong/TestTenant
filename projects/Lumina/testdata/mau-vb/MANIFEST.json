@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-10-27T08:25:50.338Z",
+  "prefix": "QA-AUTOTEST",
+  "note": "Dữ liệu thăm dò — không phải hồ sơ thật",
+  "files": [
+    {
+      "file": "TPL-01-don-gian.docx",
+      "bytes": 10227
+    },
+    {
+      "file": "TPL-02-bang.docx",
+      "bytes": 10407
+    },
+    {
+      "file": "TPL-03-nhieu-trang.docx",
+      "bytes": 12951
+    },
+    {
+      "file": "TPL-BAD.txt-as-docx.docx",
+      "bytes": 72
+    },
+    {
+      "file": "TPL-BAD-0byte.docx",
+      "bytes": 0
+    },
+    {
+      "file": "TPL-BAD-fake.exe",
+      "bytes": 31
+    },
+    {
+      "file": "cnh-fixture\\DOC-CNH-01.txt",
+      "bytes": 551
+    },
+    {
+      "file": "cnh-fixture\\DOC-CNH-02.docx",
+      "bytes": 10422
+    },
+    {
+      "file": "cnh-fixture\\CAU-HOI.md",
+      "bytes": 680
+    },
+    {
+      "file": "mau-vb\\YEU-CAU-DAI-1500.txt",
+      "bytes": 2209,
+      "chars": 1634
+    }
+  ]
+}

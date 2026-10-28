@@ -70,12 +70,18 @@ admin và user. ⚠ Chưa có bộ tài khoản đủ để kiểm chia sẻ nh�
 | **Hỏi đáp ảnh (Vision)** | đưa ảnh phức tạp vào và đặt câu hỏi | ⚠ chưa test |
 | **Nhóm & chia sẻ** | tạo nhóm, mời bằng email, đồng ý/từ chối, phân quyền | ⚠ chưa test |
 | **Phụ trợ** | trang chủ · theme sáng/tối · đa ngôn ngữ · thông tin cá nhân · thông báo · tin nhắn · sổ ghi chú · quản lý công việc | ⚠ chưa test |
+| **Cá nhân hóa hồ sơ (YC mới)** | bổ sung chức vụ · lĩnh vực công tác · chuyên môn khi tạo TK; dùng để tối ưu diễn đạt câu trả lời | đã có TC · smoke 2026-10-27 **BLOCKED** (API/UI chưa có) · Q-LUM-26..29,31 |
+| **Mẫu văn bản (YC mới)** | tải lên / thiết lập mẫu VB hành chính → chọn mẫu + nội dung → sinh theo bố cục mẫu → tải file | đã có TC + file TPL · smoke 2026-10-27 **BLOCKED** (UI chưa có) · Q-LUM-22..25,30,31 |
 
 > **Phần lớn chức năng chưa được test.** Hai đợt đã chạy tập trung vào **bóc tách tài liệu** và
 > **tính tái lập của hỏi đáp**. Đó là chủ đích (chúng là lõi giá trị), nhưng cần biết là phạm vi
 > hiện tại rất hẹp so với 25 chức năng.
+>
+> **YC bổ sung 2026-10-27:** chưa có trong xlsx 25 chức năng. Khác #13 (xuất từ phân tích) và mở
+> rộng #21 (hồ sơ hiện chỉ tên/ảnh/múi giờ/MK). Plan: `docs/PLAN-CNH-MAUVB.md` · Blueprint (cổng
+> duyệt): `docs/BLUEPRINT-CNH-MAUVB.md` · YC gốc: `docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md`.
 
-**Nguồn:** `docs/danh-sach-chuc-nang.xlsx` · `docs/bo-test-case-v2.xlsx`
+**Nguồn:** `docs/danh-sach-chuc-nang.xlsx` · `docs/bo-test-case-v2.xlsx` · `docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md`
 
 ---
 
@@ -196,12 +202,16 @@ Mọi thứ khác mang tiền tố `QA-AUTOTEST` phải được dọn ngay sau 
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
-| `docs/` | tài liệu khách gửi — **chỉ 2 file** |
+| `docs/` | tài liệu khách gửi + YC/plan bổ sung (xem dưới) |
+| `testcases/testcase_Lumina.xlsx` | workbook TC chung — sheet CNH/MAUVB chờ duyệt blueprint |
 
-> ⚠ **Dự án này gần như không có đặc tả.** Hai file trong `docs/` là toàn bộ tài liệu nghiệp vụ:
-> `danh-sach-chuc-nang.xlsx` (25 dòng mô tả chức năng) và `bo-test-case-v2.xlsx`. **Không có** luồng
-> trạng thái, ma trận quyền, ngưỡng, hay đặc tả màn hình. Phần lớn hiểu biết trong README này đến từ
-> **quan sát hệ thống thật**, và vì thế nó **có thể sai** ở chỗ chưa ai kiểm.
+> ⚠ **Dự án này gần như không có đặc tả.** Tài liệu nghiệp vụ gốc: `danh-sach-chuc-nang.xlsx`
+> (25 chức năng) và `bo-test-case-v2.xlsx`. **Không có** luồng trạng thái, ma trận quyền, ngưỡng,
+> hay đặc tả màn hình. Phần lớn hiểu biết trong README này đến từ **quan sát hệ thống thật**, và
+> vì thế nó **có thể sai** ở chỗ chưa ai kiểm.
+>
+> Bổ sung 2026-10-27: `docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md`, `PLAN-CNH-MAUVB.md`,
+> `BLUEPRINT-CNH-MAUVB.md`, `DATA-INVENTORY-CNH-MAUVB.md`.
 
 ---
 

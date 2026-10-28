@@ -1,0 +1,6 @@
+TÀI LIỆU FIXTURE DOC-CNH-01 — chỉ dùng kiểm thử hỏi đáp Lumina.
+
+SỰ THẬT CỐ ĐỊNH QA-AUTOTEST: Mã quyết toán nội bộ của đơn vị demo là QT-LUMINA-2026-88. Ngày chốt số liệu quyết toán quý trong tài liệu này là ngày 15 tháng 3 năm 2026. Người phụ trách ghi trong tài liệu: Nguyễn Văn Demo.
+
+Các thông tin khác trong file này mang tính mô tả chung, không dùng làm đáp án ngoài chuỗi sự thật trên.
+Không có mã số XYZ-KHONG-TON-TAI-999 trong tài liệu này.

@@ -1,0 +1,161 @@
+{
+  "started": "2026-10-27T03:25:49.022Z",
+  "status": {
+    "10": "missing",
+    "11": "missing",
+    "12": "missing",
+    "13": "captured",
+    "14": "captured",
+    "15": "captured",
+    "16": "captured",
+    "17": "missing",
+    "18": "captured",
+    "19": "captured",
+    "20": "captured",
+    "21": "captured",
+    "22": "captured",
+    "23": "captured",
+    "24": "missing",
+    "25": "missing",
+    "26": "captured",
+    "01": "captured",
+    "04": "captured",
+    "06": "captured",
+    "07": "missing",
+    "08": "missing",
+    "09": "missing",
+    "05": "partial",
+    "02": "captured",
+    "03": "captured"
+  },
+  "files": [
+    {
+      "file": "01-login.png",
+      "url": "https://mymeeting.vn:8443/Account/Login?ReturnUrl=%2Fconnect%2Fauthorize%3Fclient_id%3DSTT_Server_React%26redirect_uri%3Dhttps%253A%252F%252Fmymeeting.vn%252Fauth%252Fcallback%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520email%2520STT_Server%2520roles%2520offline_access%26state%3Dc064407d16154c38b3c2569744680e76%26code_challenge%3DDJkAEoaTXAmcbfZ__ScTIJAI-W0oFP6m9D2M6BXiO4w%26code_challenge_method%3DS256%26returnUrl%3D%252Fdashboard"
+    },
+    {
+      "file": "04-dashboard.png",
+      "url": "https://mymeeting.vn/dashboard"
+    },
+    {
+      "file": "21-create-task.png",
+      "url": "https://mymeeting.vn/main"
+    },
+    {
+      "file": "22-sessions.png",
+      "url": "https://mymeeting.vn/sessions"
+    },
+    {
+      "file": "23-live.png",
+      "url": "https://mymeeting.vn/sessions"
+    },
+    {
+      "file": "06-tasks.png",
+      "url": "https://mymeeting.vn/tasks"
+    },
+    {
+      "file": "05a-task-board.png",
+      "url": "https://mymeeting.vn/task-board"
+    },
+    {
+      "file": "13-speakers-cfg.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "14-templates.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "15a-branding.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "15b-bienban.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "16-meeting-type.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "26-clients.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "05b-maintenance.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "18-diarization.png",
+      "url": "https://mymeeting.vn/settings"
+    },
+    {
+      "file": "02-users.png",
+      "url": "https://mymeeting.vn/dashboard"
+    },
+    {
+      "file": "02b-user-form.png",
+      "url": "https://mymeeting.vn/dashboard"
+    },
+    {
+      "file": "03-roles.png",
+      "url": "https://mymeeting.vn:8443/Identity/Roles"
+    },
+    {
+      "file": "19-notifications.png",
+      "url": "https://mymeeting.vn/notifications"
+    },
+    {
+      "file": "20-guide.png",
+      "url": "https://mymeeting.vn/guide"
+    }
+  ],
+  "errors": [],
+  "notes": [
+    {
+      "id": "01",
+      "note": "Chỉ màn đăng nhập (bỏ màn chọn tổ chức theo yêu cầu)."
+    },
+    {
+      "id": "07",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "08",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "09",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "10",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "11",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "12",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "24",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "25",
+      "note": "Không mở được chi tiết task."
+    },
+    {
+      "id": "05",
+      "note": "Có bảng công việc + bảo trì; chưa thấy nhật ký."
+    },
+    {
+      "id": "17",
+      "note": "Không có tab: Cơ sở tri thức/Knowledge/KB/Tri thức"
+    }
+  ],
+  "finished": "2026-10-27T03:26:58.773Z"
+}

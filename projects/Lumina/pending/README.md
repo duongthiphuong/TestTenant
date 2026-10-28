@@ -111,3 +111,80 @@ hai chỗ (`K-03`).
 #### Bằng chứng bổ sung cho Q-LUM-19 / Q-LUM-21 — 15/10/2026
 
 Run `lumina-full-20261015-135248` trên đúng domain/build: TXT mới đã DONE/progress 1 sau khoảng 10,26 giây kể từ response ingest; không đóng Q-LUM-19 vì chưa xác định nguyên nhân khác biệt với lượt cũ. Điểm chặn lần này chuyển sang AI timeout 300 giây, rồi bốn API cleanup trả 401. Đã phục hồi bằng token mới và xác minh sạch. Toàn bộ tải 6 VUs bị chặn tại canary. Dev cần log inference/auth lúc 13:53–13:58 UTC+7 và chính sách TTL/thu hồi token; nhãn nguyên nhân Unknown, không xác nhận bug. Bằng chứng: `../automation/k6/reports/lumina-full-20261015-135248-REPORT.md`. Điền vào README §12.2 và các mục Q-LUM-19/Q-LUM-21 khi Dev/QA chốt.
+
+---
+
+## Yêu cầu bổ sung 2026-10-27 — Cá nhân hóa + Mẫu văn bản
+
+Nguồn: `../docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md` · Plan: `../docs/PLAN-CNH-MAUVB.md` · Blueprint: `../docs/BLUEPRINT-CNH-MAUVB.md`.
+
+### Q-LUM-22 · Mẫu VB và hồ sơ mở rộng nằm ở module nào?
+- **Điền vào:** `README.md` §3 — hai dòng nhóm mới; §4 luồng nếu có
+- **Phát sinh:** YC bổ sung mẫu văn bản + 3 trường hồ sơ; #13/#21 hiện có chưa đủ
+- **Vấn đề:** Module mới hay mở rộng #13 Xuất báo cáo / #21 Thông tin cá nhân? Route UI?
+- **Ảnh hưởng:** toàn bộ sheet CNH / MAUVB (selector, scope)
+- **Cần ai trả lời:** PO / Dev
+
+### Q-LUM-23 · Định dạng mẫu, placeholder, tiêu chí giữ bố cục
+- **Điền vào:** `decisions.md` khi chốt; README §3 cột ghi chú
+- **Phát sinh:** YC “theo cấu trúc, định dạng và bố cục mẫu” + checklist xuất Word
+- **Vấn đề:** Upload/export `.docx` / `.dotx` / khác? Có placeholder (`{{...}}`) không? Tiêu chí chấp nhận giữ font/header/footer/logo?
+- **Ảnh hưởng:** nhóm B4–B5 blueprint — thiếu thì không chấm PASS “giống mẫu”
+- **Cần ai trả lời:** PO / BA
+
+### Q-LUM-24 · Phạm vi quyền thư viện mẫu
+- **Điền vào:** `README.md` §2 hoặc §4.3
+- **Phát sinh:** checklist “chỉ thấy mẫu của mình”
+- **Vấn đề:** Mẫu riêng tư / chia sẻ nhóm / mẫu hệ thống?
+- **Ảnh hưởng:** nhóm B8 AUTHZ
+- **Cần ai trả lời:** PO
+
+### Q-LUM-25 · Sinh từ mẫu có dùng bộ dữ liệu và trích dẫn không?
+- **Điền vào:** `README.md` §4.2 hoặc luồng mẫu mới
+- **Phát sinh:** YC “cung cấp nội dung hoặc yêu cầu” vs lõi RAG hiện tại
+- **Vấn đề:** Chỉ điền theo prompt user, hay bám kho tài liệu + `[n]`?
+- **Ảnh hưởng:** CROSS C1, regression trích dẫn
+- **Cần ai trả lời:** PO / Dev
+
+### Q-LUM-26 · Ba trường hồ sơ — ràng buộc nhập liệu
+- **Điền vào:** `README.md` §3 nhóm Cá nhân hóa hồ sơ
+- **Phát sinh:** YC “khi tạo tài khoản: chức vụ, lĩnh vực, chuyên môn”
+- **Vấn đề:** Bắt buộc hay tuỳ chọn? Free text hay danh mục? Sửa được sau tạo không? Tài khoản cũ?
+- **Ảnh hưởng:** A1–A2, A4
+- **Cần ai trả lời:** PO / BA
+
+### Q-LUM-27 · Phạm vi “cá nhân hóa” và cách đo
+- **Điền vào:** blueprint / decisions — tách In-scope vs Đề xuất
+- **Phát sinh:** YC gốc chỉ 3 trường; checklist còn giọng văn, độ dài, ngôn ngữ, custom instructions, ghi nhớ sở thích
+- **Vấn đề:** Release này chỉ 3 trường hay đủ checklist? Làm sao chứng minh “phù hợp đối tượng” (A/B artifact hay tiêu chí cứng)?
+- **Ảnh hưởng:** A3, A6–A7 — dễ gen case ảo nếu không chốt
+- **Cần ai trả lời:** PO
+
+### Q-LUM-28 · Hành vi mặc định khi hồ sơ trống / tài khoản cũ
+- **Điền vào:** `decisions.md`
+- **Phát sinh:** YC “khi tạo tài khoản”; chưa nói migration
+- **Vấn đề:** User cũ không có 3 trường → prompt mặc định thế nào? Để trống có bị chặn chat không?
+- **Ảnh hưởng:** A4
+- **Cần ai trả lời:** PO / Dev
+
+### Q-LUM-29 · Bộ tài khoản alias nghề cho A/B cá nhân hóa
+- **Điền vào:** `README.md` §2 tài khoản test; `DATA-INVENTORY-CNH-MAUVB.md`
+- **Phát sinh:** inventory cần user_CNH_A/B (kế toán / pháp chế)
+- **Vấn đề:** Có đủ ≥2 tài khoản test với quyền tạo/sửa hồ sơ không? (liên quan Q-LUM-15).
+- **Cập nhật 2026-10-27:** Smoke **tự tạo user_B** qua admin API nếu thiếu (`cnh-seed-user-b.js` → `account.auto-created.local.md`). Q này còn mở cho **hồ sơ nghề khác nhau** (3 trường) — không phải thiếu login thứ 2.
+- **Ảnh hưởng:** CNH_05 chấm khác biệt nghề vẫn BLOCKED đến Q-LUM-26/31; CNH_10 cách ly chạy được khi seed user_B OK
+- **Cần ai trả lời:** Dev / QA (chỉ còn phần hồ sơ nghề)
+
+### Q-LUM-31 · YC CNH/MAUVB đã deploy lên lumina.qctechnology.vn chưa?
+- **Điền vào:** `README.md` §3 trạng thái test hai nhóm YC mới
+- **Phát sinh:** smoke `cnh-mauvb-smoke-2026-10-27T08-31-09`
+- **Vấn đề:** `GET /api/v1/users/me` không có 3 trường hồ sơ mới; menu không thấy thư viện mẫu VB. TC In-scope hàng loạt BLOCKED.
+- **Ảnh hưởng:** toàn bộ sheet CNH / MAUVB / CROSS (trừ cleanup N/A)
+- **Cần ai trả lời:** PO / Dev — báo khi build có UI/API
+
+### Q-LUM-30 · Cho phép lane security / perf trên xuất mẫu Word?
+- **Điền vào:** `README.md` §6 / §12
+- **Phát sinh:** checklist NFR macro, link tải, xuất đồng thời
+- **Vấn đề:** Môi trường đích có được phép probe macro/mã độc và tải xuất đồng thời không? (liên quan Q-LUM-18)
+- **Ảnh hưởng:** B9–B10 — mặc định **không chạy** đến khi đồng ý rõ
+- **Cần ai trả lời:** PO / QA lead

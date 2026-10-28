@@ -1,0 +1,101 @@
+Phần mềm bóc băng và trợ lý ảo cuộc họp MyMeeting
+
+Điều khiển hệ thống
+
+Trang chủ
+Bảng công việc
+Quản trị
+Quản lý danh tính
+Organization units
+Vai trò
+Người dùng
+Security logs
+Cài đặt
+Nhật ký kiểm tra
+Language management
+Languages
+Language texts
+Tạo báo cáo
+Trung tâm trợ giúp
+Quản lý danh tính
+Người dùng
+Bảng điều khiển Admin
+Người dùng
+Import
+ 
+Export
+ Tạo người dùng mới
+Filters
+HÀNH ĐỘNG
+	
+TÊN ĐĂNG NHẬP
+	
+ĐỊA CHỈ EMAIL
+	
+VAI TRÒ
+	
+SỐ ĐIỆN THOẠI
+	
+NAME
+	
+HỌ
+	
+TÍCH CỰC
+	
+KHÓA TÀI KHOẢN
+	
+EMAIL CONFIRMED
+	
+XÁC THỰC HAI YẾU TỐ
+	
+ACCESS FAILED COUNT
+	
+THỜI GIAN TẠO
+	
+LAST MODIFICATION TIME
+HÀNH ĐỘNG
+	
+TÊN ĐĂNG NHẬP
+	
+ĐỊA CHỈ EMAIL
+	
+VAI TRÒ
+	
+SỐ ĐIỆN THOẠI
+	
+NAME
+	
+HỌ
+	
+TÍCH CỰC
+	
+KHÓA TÀI KHOẢN
+	
+EMAIL CONFIRMED
+	
+XÁC THỰC HAI YẾU TỐ
+	
+ACCESS FAILED COUNT
+	
+THỜI GIAN TẠO
+	
+LAST MODIFICATION TIME
+
+
+Hành động
+	admin	qcdev@mail.com	admin		admin						0	lúc 03:37:46 10 tháng 7, 2026	lúc 04:02:28 25 tháng 8, 2026
+Hiển thị 
+10
+25
+50
+100
+ mục
+Hiển thị từ 1 đến 1 trong 1 mục
+Trang đầu
+Trang trước
+1
+Trang kế
+Trang cuối
+2026 © Phần mềm bóc băng và trợ lý ảo cuộc họp MyMeeting
+admin
+VI
