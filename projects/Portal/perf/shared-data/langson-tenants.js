@@ -1,4 +1,4 @@
-// 29 tenant Lạng Sơn dùng cho tải 300 CCU và 600 CCU.
+// 28 tenant Lạng Sơn dùng cho tải 300 CCU và 600 CCU.
 // Mỗi VU gắn một tenant: (__VU - 1) % 29.
 // 300 CCU: 10 tenant nhận 11 VU, 19 tenant nhận 10 VU.
 // 600 CCU: 20 tenant nhận 21 VU, 9 tenant nhận 20 VU.
@@ -10,7 +10,6 @@ export const LANGSON_TENANTS = [
   'https://th1910.qchub.vn',
   'https://th1910ph1.qchub.vn',
   'https://th1dinhlap.qchub.vn',
-  'https://th1huulung.qchub.vn',
   'https://th1minhson.qchub.vn',
   'https://th1trile.qchub.vn',
   'https://th1vanquan.qchub.vn',

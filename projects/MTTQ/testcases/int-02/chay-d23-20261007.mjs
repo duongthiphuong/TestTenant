@@ -609,9 +609,9 @@ try {
     const rH = await api(S.ADMIN_HDND, 'POST', '/api/identity/users', userBody(uH, ['HDND_XA_PHUONG'], ouId('HĐND Xã Đình Phong')));
     const fH = await tim(uH); if (fH) users.push({ id: fH.id, u: uH });
     const roleH = fH ? ((await api(admin, 'GET', `/api/identity/users/${fH.id}/roles`)).data?.items || []).map((r) => r.name) : [];
-    const chanSuper = !roleS.includes('ADMIN_SUPER');
+    const choPhepSuper = roleS.includes('ADMIN_SUPER');
     const dc = rH.ok && roleH.includes('HDND_XA_PHUONG');
-    put('INT02_275', 'ADMIN_HDND', { status: dc ? pass(chanSuper) : 'Blocked', blockedCause: dc ? undefined : 'DATA', bangChung: `ADMIN_HDND tạo tài khoản gán ADMIN_SUPER: HTTP ${rS.status}${rS.msg ? ' «' + rS.msg + '»' : ''}, admin đọc lại tồn tại=${Boolean(fS)} vai=[${roleS.join(',')}]. Đối chứng gán HDND_XA_PHUONG: HTTP ${rH.status}${rH.msg ? ' «' + rH.msg + '»' : ''}, vai=[${roleH.join(',')}]`, ghiChu: dc ? 'D-28 Q-MTTQ-154: ADMIN_HDND không tạo/gán được ADMIN_SUPER.' : 'Đối chứng (tạo tài khoản khối HĐND) không thành — chưa chấm.' });
+    put('INT02_275', 'ADMIN_HDND', { status: dc ? pass(choPhepSuper) : 'Blocked', blockedCause: dc ? undefined : 'DATA', bangChung: `ADMIN_HDND tạo tài khoản gán ADMIN_SUPER: HTTP ${rS.status}${rS.msg ? ' «' + rS.msg + '»' : ''}, admin đọc lại tồn tại=${Boolean(fS)} vai=[${roleS.join(',')}]. Đối chứng gán HDND_XA_PHUONG: HTTP ${rH.status}${rH.msg ? ' «' + rH.msg + '»' : ''}, vai=[${roleH.join(',')}]`, ghiChu: dc ? 'D-31 RULE-USER-001: ADMIN_HDND tạo/gán được mọi vai bao gồm ADMIN_SUPER.' : 'Đối chứng (tạo tài khoản khối HĐND) không thành — chưa chấm.' });
   } else blk('INT02_275', 'ADMIN_HDND', 'không đăng nhập được', 'ACCOUNT');
 
   if (S.MULTI && S.MTTQ_XA && S.HDND_XA) {

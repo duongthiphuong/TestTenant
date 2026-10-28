@@ -757,29 +757,6 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 
 ---
 
-## L-65 · ADMIN_HDND tạo được tài khoản mang vai ADMIN_SUPER
-
-**ADO:** chưa log — QA chốt 07/10 chỉ giữ trong BUG-LIST
-
-**Nguồn:** run-tc phân quyền lượt `results/phanquyen/202610071258-d23/` · QA xác nhận bug 2026-10-07 (`D-28`)
-
-**Màn hình:** Quản trị → Người dùng → Thêm mới
-
-**Các bước thực hiện:**
-1. Đăng nhập `QA-AT-admin-hdnd` (vai ADMIN_HDND, mk `xem account.md`).
-2. Vào Người dùng, bấm Thêm mới, điền tài khoản thử, chọn vai **ADMIN_SUPER**, Lưu.
-3. Đăng nhập `admin`, mở tài khoản vừa tạo, xem vai trò.
-
-**Thực tế:** Lưu thành công (HTTP 200). Tài khoản mới tồn tại với vai `ADMIN_SUPER` — quản trị khối HĐND tạo ra được tài khoản quản trị cao nhất.
-
-**Mong muốn:** ADMIN_HDND chỉ tạo được tài khoản mang vai thuộc khối HĐND; chọn ADMIN_SUPER phải bị từ chối, không tạo tài khoản. Căn cứ: BA trả lời Q-MTTQ-154 «B. ko được tạo. ADMIN_HDND chỉ tạo được các tkhoan liên quan đến role HDND, tưởng tự ADMIN_UBND cũng chỉ tạo được các role liên quan đến UBND».
-
-**Case:** `INT02_275` · **Chạy lại:** `node projects/MTTQ/testcases/int-02/chay-d23-20261007.mjs` (tạo và dọn `QA-AUTOTEST`)
-
-**Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_275` — đối chứng cùng lượt: ADMIN_HDND gán `HDND_XA_PHUONG` thành công. Tài khoản thử đã xóa và đọc lại.
-
----
-
 ## L-66 · ADMIN_HDND, ADMIN_UBND bị chặn vào Quản lý tin bài (CMS)
 
 **ADO:** chưa log — QA chốt 07/10 chỉ giữ trong BUG-LIST

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "01-landing",
+    "url": "https://mymeeting.vn/",
+    "heading": "Biến âm thanh thành tri thức"
+  },
+  {
+    "name": "02-login",
+    "url": "https://mymeeting.vn:8443/Account/Login?ReturnUrl=%2Fconnect%2Fauthorize%3Fclient_id%3DSTT_Server_React%26redirect_uri%3Dhttps%253A%252F%252Fmymeeting.vn%252Fauth%252Fcallback%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520email%2520STT_Server%2520roles%2520offline_access%26state%3D67063993fccc4f11aab5665177c3662d%26code_challenge%3Da7SAa9__xQaiam5taAZ1tOaWHT-LIO391tfWifNGk3c%26code_challenge_method%3DS256%26returnUrl%3D%252Fdashboard",
+    "heading": "Hệ thống bóc băng cuộc họp"
+  },
+  {
+    "name": "04-dashboard",
+    "url": "https://mymeeting.vn/dashboard",
+    "heading": "Chào buổi tối, Đồng chí."
+  },
+  {
+    "name": "06-tasks",
+    "url": "https://mymeeting.vn/tasks",
+    "heading": "Danh sách Bóc băng"
+  },
+  {
+    "name": "05-task-board",
+    "url": "https://mymeeting.vn/task-board",
+    "heading": ""
+  },
+  {
+    "name": "22-sessions",
+    "url": "https://mymeeting.vn/sessions",
+    "heading": "Quản lý phiên trực tuyến"
+  },
+  {
+    "name": "19-notifications",
+    "url": "https://mymeeting.vn/notifications",
+    "heading": ""
+  },
+  {
+    "name": "20-guide",
+    "url": "https://mymeeting.vn/guide/",
+    "heading": "403 Forbidden"
+  },
+  {
+    "name": "21-main",
+    "url": "https://mymeeting.vn/main",
+    "heading": "Xử lý âm thanh cuộc họp"
+  },
+  {
+    "name": "13-settings",
+    "url": "https://mymeeting.vn/settings",
+    "heading": ""
+  }
+]

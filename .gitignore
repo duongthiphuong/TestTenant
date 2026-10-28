@@ -141,3 +141,5 @@ projects/HKG/results/STATUS-SYNC.lock
 !projects/HKG/results/retire-cases-20261028/REMOVED-ROWS.json
 # Snapshot trước sửa chỉ phục vụ khôi phục cục bộ.
 projects/HKG/results/**/before/
+temp_*.html
+endpoints_unit.json

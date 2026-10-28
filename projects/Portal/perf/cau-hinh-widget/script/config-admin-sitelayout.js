@@ -59,10 +59,11 @@ export const options = TEST_MODE === 'load'
  * Hàm hỗ trợ parse toàn bộ form fields từ HTML form của SiteLayout
  */
 function parseSiteLayoutForm(html) {
-  const formStart = html.indexOf('<form method="post" enctype="multipart/form-data" class="no-multisubmit" action="/Admin/EducationTrainingPortal/Pages/SiteLayout">');
-  if (formStart === -1) return null;
-  const formEnd = html.indexOf('</form>', formStart);
-  const formHtml = html.substring(formStart, formEnd);
+  const formMatch = html.match(/<form[^>]+enctype="multipart\/form-data"[^>]*action="([^"]+)"[^>]*>([\s\S]*?)<\/form>/i) ||
+                    html.match(/<form[^>]+action="([^"]+)"[^>]*enctype="multipart\/form-data"[^>]*>([\s\S]*?)<\/form>/i);
+  if (!formMatch) return null;
+  const action = formMatch[1];
+  const formHtml = formMatch[2];
 
   const fields = {};
 
@@ -92,11 +93,11 @@ function parseSiteLayoutForm(html) {
     fields[m[1]] = m[2];
   });
 
-  return fields;
+  return { action, fields };
 }
 
 export default function () {
-  BASE_URL = tenantForVu();
+  BASE_URL = __ENV.TARGET_URL || __ENV.BASE_URL || tenantForVu();
   if (__ITER === 0) {
     console.log(`VU ${__VU} cấu hình giao diện trên ${BASE_URL}`);
   }
@@ -120,36 +121,39 @@ export default function () {
 
   const viewOk = check(siteLayoutRes, {
     'View SiteLayout status 200': (r) => r.status === 200,
-    'SiteLayout form exists': (r) => r.body.includes('EtpSiteLayoutSettings'),
+    'SiteLayout form exists': (r) => r.body.includes('SiteLayout'),
   });
 
   if (!viewOk) {
     errorRate.add(1);
     failedOperations.add(1);
-    console.error('Truy cập trang Cấu hình giao diện thất bại');
+    console.error(`[VU ${__VU}] [${BASE_URL}] Truy cập trang Cấu hình giao diện thất bại: status ${siteLayoutRes.status}, URL: ${siteLayoutRes.url}`);
     return;
   }
 
   // 3. Parse dữ liệu form hiện tại
-  const originalFields = parseSiteLayoutForm(siteLayoutRes.body);
-  if (!originalFields) {
+  const parsedForm = parseSiteLayoutForm(siteLayoutRes.body);
+  if (!parsedForm || !parsedForm.fields) {
     errorRate.add(1);
     failedOperations.add(1);
     console.error('Không trích xuất được form fields của SiteLayout');
     return;
   }
 
+  const originalFields = parsedForm.fields;
+  const postUrl = parsedForm.action.startsWith('http') ? parsedForm.action : `${BASE_URL}${parsedForm.action}`;
+
   // 4. Chuẩn bị payload thay đổi (chỉnh sửa một trường kiểm thử)
   const modifiedFields = Object.assign({}, originalFields);
-  const originalPlaceholder = originalFields['EtpSiteLayoutChromePart.SearchPlaceholder.Text'] || '';
+  const placeholderKey = Object.keys(originalFields).find(k => k.includes('SearchPlaceholder.Text')) || 'EtpSiteLayoutChromePart.SearchPlaceholder.Text';
   const testTag = `[PERF_TEST_${Date.now()}]`;
-  modifiedFields['EtpSiteLayoutChromePart.SearchPlaceholder.Text'] = `Tìm tài liệu... ${testTag}`;
+  modifiedFields[placeholderKey] = `Tìm tài liệu... ${testTag}`;
 
   sleep(1);
 
   // 5. POST lưu cấu hình giao diện mới
   const tSaveStart = Date.now();
-  const saveRes = http.post(siteLayoutUrl, modifiedFields, {
+  const saveRes = http.post(postUrl, modifiedFields, {
     redirects: 2,
     tags: { name: 'Admin_Save_SiteLayout' },
   });
@@ -179,7 +183,7 @@ export default function () {
   }
 
   const tRevertStart = Date.now();
-  const revertRes = http.post(siteLayoutUrl, originalFields, {
+  const revertRes = http.post(postUrl, originalFields, {
     redirects: 2,
     tags: { name: 'Admin_Revert_SiteLayout' },
   });

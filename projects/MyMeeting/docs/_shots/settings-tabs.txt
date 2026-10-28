@@ -1,0 +1,7 @@
+Quản lý Người nói
+Nhận diện thương hiệu
+Quản lý Mẫu tóm tắt
+Cấu hình biên bản cuộc họp
+Loại cuộc họp
+Client tích hợp
+Bảo trì

@@ -23,3 +23,14 @@
 - **4. Tạo đề thi bằng AI:** [run-create-exam-ai-20261023104209.log](run-create-exam-ai-20261023104209.log)
 - **5. Cấu hình giao diện Admin (SiteLayout):** [run-config-admin-sitelayout-20261023104209.log](run-config-admin-sitelayout-20261023104209.log)
 - **6. Chỉnh sửa Widget trang chủ (FlowWidget):** [run-config-widget-20261023104209.log](run-config-widget-20261023104209.log)
+
+---
+
+## Cập nhật kết quả Recheck (Ngày 26/10/2026)
+
+Các kịch bản chưa đạt yêu cầu (STT 3, 4, 5) đã được phân tích nguyên nhân, sửa mã nguồn và thực thi recheck:
+- **STT 3 (Tạo Thời khóa biểu):** Chạy lại với 1 CCU smoke test đạt **PASS 100%** (5/5 checks đạt, JobId `b5ea9f76-1e44-478e-9e9b-9181f000196f`, thời gian 3m11s, lỗi HTTP 0.00%).
+- **STT 4 (Tạo đề thi bằng AI):** Đã sửa mật khẩu format `<>` trong `account.md`, smoke test 1 CCU đạt **PASS 100%** (3/3 checks đạt, lỗi HTTP 0.00%). Xác định ràng buộc nghiệp vụ quota tối đa 1 đề/24h từ backend AI.
+- **STT 5 (Cấu hình giao diện SiteLayout):** Đã sửa lỗi parser form tĩnh, hỗ trợ động đa cấp học (`SiteLayout`, `TieuHocSiteLayout`), loại bỏ tenant lỗi 403 `th1huulung`. Chạy lại 1 CCU & 4 CCU đạt **PASS 100%** (28/28 checks đạt, lỗi HTTP 0.00%).
+
+Chi tiết xem báo cáo: [PORTAL-PERF-RECHECK-20261026.md](PORTAL-PERF-RECHECK-20261026.md) và [BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md](../../docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md).
