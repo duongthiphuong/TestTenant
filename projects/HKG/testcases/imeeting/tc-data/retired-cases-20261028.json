@@ -1,0 +1,183 @@
+{
+  "decision": "D-95",
+  "retiredOn": "2026-10-28",
+  "reason": "QA yêu cầu xóa case đã bỏ khỏi testcase, không chỉ đánh không chạy.",
+  "ids": [
+    "HKG_LPH_79",
+    "HKG_TSP_43",
+    "HKG_QTP_53",
+    "HKG_KL_43",
+    "HKG_PH_69",
+    "HKG_PH_70",
+    "HKG_PH_71",
+    "HKG_PH_72",
+    "HKG_PH_73",
+    "HKG_PH_74",
+    "HKG_PH_75",
+    "HKG_PH_76",
+    "HKG_PH_77",
+    "HKG_PH_78",
+    "HKG_PH_79",
+    "HKG_PH_80",
+    "HKG_PH_81",
+    "HKG_PH_82",
+    "HKG_PH_83",
+    "HKG_PH_84",
+    "HKG_PH_85",
+    "HKG_PH_143",
+    "HKG_PH_146",
+    "HKG_PH_147",
+    "HKG_PH_148",
+    "HKG_SDC_32",
+    "HKG_SDC_33",
+    "HKG_SDC_34",
+    "HKG_SDC_35"
+  ],
+  "items": [
+    {
+      "id": "HKG_LPH_79",
+      "priorDecision": "decisions.md D-80",
+      "reason": "QA bỏ case gõ Telex; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_TSP_43",
+      "priorDecision": "decisions.md D-80",
+      "reason": "QA bỏ case gõ Telex; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_QTP_53",
+      "priorDecision": "decisions.md D-80",
+      "reason": "QA bỏ case gõ Telex; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_KL_43",
+      "priorDecision": "decisions.md D-80",
+      "reason": "QA bỏ case gõ Telex; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_69",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_70",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_71",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_72",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_73",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_74",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_75",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_76",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_77",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_78",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_79",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_80",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_81",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_82",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_83",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_84",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_85",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_143",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_146",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_147",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_PH_148",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log."
+    },
+    {
+      "id": "HKG_SDC_32",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc."
+    },
+    {
+      "id": "HKG_SDC_33",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc."
+    },
+    {
+      "id": "HKG_SDC_34",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc."
+    },
+    {
+      "id": "HKG_SDC_35",
+      "priorDecision": "decisions.md D-81",
+      "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc."
+    }
+  ]
+}

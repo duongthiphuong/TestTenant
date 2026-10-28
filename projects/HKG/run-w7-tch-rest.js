@@ -49,7 +49,8 @@ function latestMeasured() {
 
 const cases = require('./testcases/imeeting/tc-data/tch.js');
 const latest = latestMeasured();
-const targets = cases.filter((c) => {
+const ONLY = (process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean);
+const targets = ONLY.length ? ONLY : cases.filter((c) => {
   if (SKIP_SECURITY.has(c.id)) return false;
   if (c.priority !== 'P2' && c.priority !== 'P3') return false;
   const Lr = latest[c.id];
@@ -205,8 +206,10 @@ async function main() {
     const r = await s.api('GET', '/Account/Manage');
     if (!/\/Account\/Manage/.test(p.url())) { await p.goto(L.BASE + '/Account/Manage', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null); await p.waitForTimeout(2000); }
     const t = san(await L.bodyText(p)); const ev2 = await shot(p, 'HKG_TCH_16', 'account-manage');
-    const boom = /Internal Server Error|Error 500|HTTP ERROR 500/i.test(t) || r.status >= 500;
-    judge('HKG_TCH_16', boom ? 'FAIL' : 'BLOCKED', { blockedCause: boom ? undefined : 'SPEC', summary: `menu người dùng: ${u.items.length ? u.items.join(' | ') : 'KHÔNG có'}; mục «Thông tin tài khoản»=${hasItem}; /Account/Manage HTTP ${r.status}, URL ${new URL(p.url()).pathname}, chữ: «${t.slice(0, 160)}» (không có mục → Blocked, Spec mismatch — R-75)`, evidence: [ev, ev2] });
+    const boom = /Internal Server Error|Error 500|HTTP ERROR 500|Lỗi máy chủ nội bộ/i.test(t) || r.status >= 500;
+    const pageOk = /Personal info|My account|Thông tin tài khoản|Đổi mật khẩu|Change password/i.test(t);
+    const status = boom || !hasItem ? 'FAIL' : pageOk ? 'PASS' : 'BLOCKED';
+    judge('HKG_TCH_16', status, { blockedCause: status === 'BLOCKED' ? 'SPEC' : undefined, summary: `menu người dùng: ${u.items.length ? u.items.join(' | ') : 'KHÔNG có'}; mục «Thông tin tài khoản»=${hasItem}; /Account/Manage HTTP ${r.status}, URL ${new URL(p.url()).pathname}, chữ: «${t.slice(0, 160)}»`, evidence: [ev, ev2] });
   });
   await run('HKG_TCH_21', async () => {
     const s = await userSess(browser, 'chu_tri'); const A = await pub('TCH_21 Phiên 1'); const B = await pub('TCH_21 Phiên 2', { tomorrow: { hh: 12 } }); await L.sleep(3000);

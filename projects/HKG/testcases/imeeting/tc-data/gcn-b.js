@@ -21,7 +21,8 @@ const GT = (ma, hau) => 'QA-AUTOTEST ' + ma + ' <RUN_ID> ' + hau;
 const GC = (nd, cs = 'cửa sổ 2 (`thanh_vien`)') => 'Ở ' + cs + ', panel Ghi chú: ô nội dung ghi chú nhập `' + nd + '` → bấm «Gửi ghi chú»';
 const GC_SUA = (cu) => 'Ở ghi chú «' + cu + '» bấm «Chỉnh sửa»';
 const TIM_GC = (kw) => 'Gõ `' + kw + '` vào ô «Tìm kiếm ghi chú» (Enter nếu ô không tìm tức thì)';
-const PRE_G = P.concat([PRE_CB, PRE_BD, PRE_THAMGIA, GO]);
+const PRE_CD_GATE = '- D-93: lượt cũ BLOCKED vì envGate «không thêm được chủ đề» (batch còn phụ thuộc dựng chủ đề). Case ghi chú trong phòng không hỏi chủ đề — chạy lại khi bước dựng không còn phụ thuộc chủ đề; không Failed sản phẩm ghi chú';
+const PRE_G = P.concat([PRE_CB, PRE_BD, PRE_THAMGIA, PRE_CD_GATE, GO]);
 const PRE_NETG = '- ' + NET + ' TRƯỚC bước gửi / lưu';
 // Nhóm dùng chung phiên GCN_GC (Jordan W4 #104) — GCS = 8 bước dựng
 const DS_GC = ['GCN_69', 'GCN_71', 'GCN_73', 'GCN_74', 'GCN_75', 'GCN_76', 'GCN_77', 'GCN_78', 'GCN_79', 'GCN_80', 'GCN_81', 'GCN_85', 'GCN_86', 'GCN_88', 'GCN_89', 'GCN_90', 'GCN_91', 'GCN_92', 'GCN_93', 'GCN_94'];

@@ -49,11 +49,11 @@ function TDP0(ma, k) { return TDX(ma, TAI[k].ten + ' ' + TEN_TAI(ma, DICH) + ' (
 
 const CASES = [
   // ───────── UC-04 Điều hành phiên ─────────
-  t('HKG_PQ_34', 'thu_ky Bắt đầu nội dung, Kết thúc nội dung, Kết thúc điểm danh → làm được như chu_tri', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_MT].concat(PRE_L02), TDP('PQ_34', ' · phiên hôm nay có ND1, ND2'), DUNG_CHAY('PQ_34', ['thu_ky']).concat([
+  t('HKG_PQ_34', 'thu_ky Bắt đầu nội dung được; Kết thúc nội dung và Kết thúc điểm danh chỉ chủ trì', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_MT].concat(PRE_L02), TDP('PQ_34', ' · phiên hôm nay có ND1, ND2'), DUNG_CHAY('PQ_34', ['thu_ky']).concat([
     [VAO2('thu_ky', 'PQ_34') + ' → ' + MO_DH, 'thu_ky vào được phòng và thấy panel Điều hành (HKG_DHP_06)'],
     [BD_ND(1) + ' (ở cửa sổ 2)', 'ND1 chuyển «Đang diễn ra»; diễn biến hệ thống ghi bắt đầu nội dung (MT-TG dòng 56). Không có nút → Blocked/Spec mismatch (R-75)'],
-    [KT_ND(1) + ' (ở cửa sổ 2)', 'ND1 chuyển kết thúc (MT-TG dòng 57); diễn biến hệ thống ghi kết thúc nội dung'],
-    [KT_DD + ' (ở cửa sổ 2)', 'Diễn biến «Kết thúc thời gian điểm danh» xuất hiện (HKG_DHP_60; MT-TG dòng 58). Vế ẩn nút điểm danh ở người dự chấm ở HKG_DHP_60 (phiên này không có người dự trong phòng). Chữ thông báo chấm ở HKG_DHP_60, không chấm lại (R-71)'],
+    ['Ở cửa sổ 2 đọc nút «Kết thúc» nội dung ND1 và nút «Kết thúc điểm danh» (D-91: chỉ chủ trì)', 'Không có nút «Kết thúc» nội dung và «Kết thúc điểm danh» cho thu_ky. Có nút và bấm được → Failed. MT-TG dòng 57–58 đã bỏ cột Thư kí theo D-91'],
+    ['Ở cửa sổ chính (`chu_tri`) → ' + MO_DH + ' → ' + KT_ND(1) + ' → ' + KT_DD, 'chu_tri kết thúc được ND1 và điểm danh (đối chứng D-91)'],
     [DON_CHAY]]), 'Positive'),
 
   t('HKG_PQ_35', 'thu_ky Kết thúc phiên họp → phiên sang Hoàn thành', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_MT].concat(PRE_L02), TDP('PQ_35', ' · phiên hôm nay'), DUNG_CHAY('PQ_35', ['thu_ky']).concat([
@@ -325,7 +325,7 @@ const CASES = [
     [DON_UQ]]), 'Exploratory'),
 
   // ───────── UC-08 Bổ sung sau review Jordan W7 (nối cuối, R-64) ─────────
-  t('HKG_PQ_65', '[security] thanh_vien và ho_tro phát lại request «Cập nhật trạng thái tham dự» ở panel Quản trị › Thành phần tham dự (mẫu của chu_tri) → 4xx, trạng thái thành phần giữ nguyên', SEC([DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_MT, ACC('chu_tri'), ACC('thanh_vien'), ACC('ho_tro'), '- Dropdown trạng thái tham dự (Tham gia / Vắng…) chỉ đổi được khi phiên Công bố (HKG_QTP_87); không đổi được → Blocked, không Failed (E-05, R-55)', PRE_TV2]), TDP('PQ_65', ' · phiên hôm nay (không cần Đang diễn ra)'), [
+  t('HKG_PQ_65', '[security] thanh_vien và ho_tro phát lại request «Cập nhật trạng thái tham dự» ở panel Quản trị › Thành phần tham dự (mẫu của chu_tri) → 4xx, trạng thái thành phần giữ nguyên', SEC([DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_MT, ACC('chu_tri'), ACC('thanh_vien'), ACC('ho_tro'), '- Dropdown trạng thái tham dự vẫn đổi được khi phiên Đang diễn ra (D-93 / HKG_QTP_87); lấy mẫu request lúc Công bố hoặc Đang diễn ra đều được', PRE_TV2]), TDP('PQ_65', ' · phiên hôm nay (không cần Đang diễn ra)'), [
     [DUNG_HN('PQ_65'), OK_CB('PQ_65')],
     [QT_AS('chu_tri', 'PQ_65') + ' → tab «Thành phần tham dự»', OK_QT],
     [LAY_CHEP(CS_CT_QT, 'đổi trạng thái dòng `QA-AUTOTEST Hỗ trợ` thành «Tham gia» bằng dropdown trạng thái tham dự', '<request Cập nhật trạng thái tham dự>'), 'Có lệnh fetch mẫu mã 2xx (R-72); dòng ho_tro = «Tham gia». Chép id thành phần của `ho_tro` và của `thanh_vien` từ thân request / phản hồi danh sách thành phần'],

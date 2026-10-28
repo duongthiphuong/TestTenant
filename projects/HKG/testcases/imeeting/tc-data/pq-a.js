@@ -174,10 +174,10 @@ const CASES = [
     ['Lập bảng 4 cột (chu_tri · thu_ky · thanh_vien · ho_tro) × 8 icon: có / không', 'Bảng 32 ô; cột ho_tro Blocked (8 ô «chưa vào được phòng»), cột thanh_vien chưa quan sát nếu không vào được; đính vào evidence để QA đối chiếu ma trận. Ghi kết quả theo từng tài khoản (thu_ky · thanh_vien · ho_tro); một tài khoản lệch kỳ vọng → Failed, nêu rõ tài khoản'],
     [DON_CHAY]]), 'Exploratory'),
 
-  t('HKG_PQ_22', 'Người quản trị cuộc họp (UpdateSuper): dòng 15–28 của sheet màn quản trị không có dấu x; chưa có tài khoản → ghi nhận, Blocked', ['- Chưa có tài khoản vai trò «Người quản trị cuộc họp» trong `account.md` (Q-HKG-01). Có alias → làm bước 3; chưa có → Blocked ở bước 1, các bước còn lại bỏ'], TD_KO, [
-    ['Mở `account.md` (không chép mật khẩu vào evidence), tìm alias của vai trò «Người quản trị cuộc họp»', 'Không có alias → case Blocked (Q-HKG-01), dừng, không tạo dữ liệu. ' + GHI('Q-HKG-252', 'vai trò Người quản trị cuộc họp là tài khoản nào')],
-    ['Mở file ma trận xlsx, sheet «Thao tác cho màn quản trị», đọc cột «Người quản trị cuộc họp» ở dòng 15–28 (Quản trị tài liệu — Xem, Sửa tất cả; Thao tác quản trị phiên họp — Xem tất cả, Sửa tất cả (UpdateSuper))', 'Ghi nhận: không ô nào có x ở dòng 15–28 trong bản file đã đối chiếu. ' + GHI('Q-HKG-252', 'cột bỏ trống do sót hay vai trò không tồn tại trên web')],
-    ['Có alias: đăng nhập → mở «Phiên họp», chép phạm vi danh sách và các nút trên dòng phiên của người khác', GHI('Q-HKG-252', 'quyền thật của Người quản trị cuộc họp')]], 'Exploratory'),
+  t('HKG_PQ_22', 'Người quản trị cuộc họp (UpdateSuper / alias quan_tri): ma trận dòng 15–28 đã có x; đăng nhập chép phạm vi lưới Phiên họp', [ACC('quan_tri'), DN_ADMIN], TD_KO, [
+    ['Mở `account.md` (không chép mật khẩu), xác nhận alias `quan_tri` (role «Quản trị phiên họp», D-36 / D-91)', 'Có alias quan_tri'],
+    ['Mở file ma trận xlsx, sheet «Thao tác cho màn quản trị», cột «Người quản trị cuộc họp» dòng 15–28', 'Mỗi dòng 15–28 có dấu x (D-91: đã điền UpdateSuper). Thiếu x → Failed'],
+    ['Đăng nhập `quan_tri` → mở «Phiên họp», chép số dòng lưới, nút thanh (Thêm mới / …) và nút trên dòng phiên nếu có', 'Chép nguyên văn phạm vi thật; không suy diễn quyền chưa thấy trên màn']], 'Exploratory'),
 
   t('HKG_PQ_23', 'nguoi_uy_quyen sau khi Đồng ý ủy quyền: màn chờ có Đồng ý / Báo vắng / Tham gia phiên họp, không có «Ủy quyền thay mặt» (ủy quyền tiếp)', [DN_ADMIN, '- ' + MO.replace('- ', ''), GO, PRE_CB, PRE_UQ, PRE_MT, '- Bước Đồng ý ủy quyền theo thao tác của case gốc HKG_UQ_30. HKG_UQ_30 Failed/Blocked ở bước Đồng ý → case này Blocked, không Failed (E-05, R-55)'], TDP('PQ_23', ' · thanh_vien ủy quyền cho «' + NUQ + '» (nguoi_uy_quyen)'), DUNG_MAI('PQ_23').concat([
     [UQ('thanh_vien', 'PQ_23', NUQ, H), 'Lưu không báo lỗi'],

@@ -131,7 +131,7 @@ const tlc = [
     ['Đăng nhập `nguoi_duyet_tl` → duyệt ' + FTEN('TLC_132', 'TL1.pdf') + ' → từ chối ' + FTEN('TLC_132', 'TL-ND.pdf') + ', lý do `QA-AUTOTEST tu choi`', 'File phiên thành Đã duyệt. File nội dung thành Từ chối. Không vào được phiên → Blocked theo Q-HKG-49, không Failed. Nút không đổi trạng thái → Failed, gắn L-01'],
   ], 'DT', 'Permission/Role', 'Người duyệt chung'),
 
-  t(G_QUYEN, 'HKG_TLC_133', 'Nội dung bật đồng bộ thành phần và nhóm nội dung bật đồng bộ → thành phần phiên thấy file đã duyệt', 'P1', PF.concat(['- Công tắc «Đồng bộ thành phần» của nội dung chưa thấy trên form (Q-HKG-154). Không có công tắc → Blocked, không Failed, không bịa vị trí']), TD('TLC_133', ' · file ' + FILE('TLC_133')), [
+  t(G_QUYEN, 'HKG_TLC_133', 'Nội dung bật đồng bộ thành phần và nhóm nội dung bật đồng bộ → thành phần phiên thấy file đã duyệt', 'P1', PF.concat(['- Công tắc «Đồng bộ thành phần» nằm trong form sửa từng ND (bấm icon bút), không trên list tab Nội dung (D-93). Mở form sửa mà vẫn không có → Blocked theo Q-HKG-154, không Failed']), TD('TLC_133', ' · file ' + FILE('TLC_133')), [
     TAO('TLC_133'),
     MO('TLC_133') + ' → ' + ND1 + ' → bật «Đồng bộ thành phần» của nội dung `ND1 QA` nếu có → gạt «Tự động duyệt» của nội dung sang Bật → đọc công tắc đồng bộ của nhóm gốc nội dung (đang Bật) → thêm ' + FILE('TLC_133') + ' vào nhóm đó → ' + LUU + ' → ' + GUIDUYET('TLC_133') + ' → ' + CONGBO('TLC_133'),
     [MC('ho_tro', 'TLC_133') + ' → mở tài liệu của nội dung `ND1 QA`', '`ho_tro` không được gán riêng vào nội dung nhưng thấy nhóm và file đã duyệt. Không bật được đồng bộ thành phần → Blocked theo Q-HKG-154'],

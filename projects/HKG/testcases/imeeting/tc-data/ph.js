@@ -262,9 +262,7 @@ module.exports = [
   c(G.u3d, 'HKG_PH_68', 'Không bỏ chọn được Trạng thái — «để trống Trạng thái» không làm được trên UI', 'P2', P, '—',
     [MOFORM, 'Tìm nút xóa (x) trên ô Trạng thái', 'Backspace / Delete khi focus ô'],
     { 2: 'Giá trị không mất. ' + PENDING('Q-HKG-51', 'thông báo «Trạng thái phòng họp không thể để trống» (CHPH_56) còn áp dụng không') }, 'CL', 'Validation', 'CHPH_56 · Q-HKG-51'),
-  ...kinhVi(G.u3e, ['69', '70', '71', '72', '73', '74', '75', '76', '77'], KINH),
   // Vĩ độ theo cây đã duyệt: trống · 21.0275 · -90 · 90 · 90.0000001 · -91 · chữ · thập phân (không có -90.0000001)
-  ...kinhVi(G.u3f, ['78', '79', '80', '81', '82', 'BO', '83', '84', '85'], VI).filter((x) => x.id !== 'HKG_PH_BO'),
   c(G.u3g, 'HKG_PH_86', 'Vùng sơ đồ mặc định — chữ hướng dẫn, chấp nhận định dạng ảnh', 'P2', P, '—',
     [MOFORM, 'Đọc vùng sơ đồ', 'Bấm vào vùng, quan sát hộp chọn file'],
     { 1: '«Kéo ảnh vào đây hoặc bấm để chọn»; chữ ghi chú định dạng/dung lượng (nếu có) ghi vào evidence', 2: 'Hộp chọn file lọc jpg, jpeg, png, webp, svg (CHPH_76); hủy hộp chọn không đổi gì' }, 'CL', 'Positive', 'CHPH_75–76'),

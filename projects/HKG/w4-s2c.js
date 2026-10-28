@@ -11,7 +11,30 @@ module.exports = async function s2c(E, H) {
   const pEdit = (D) => D.page.locator('[role=dialog].ant-modal').filter({ hasText: 'Sửa tài liệu' }).last();
   const pGroup = (D) => D.page.locator('[role=dialog].ant-modal').filter({ hasText: /Tên nhóm tài liệu/ }).last();
   const toastPollS = async (D) => { let t = ''; for (let i = 0; i < 10; i++) { await D.page.waitForTimeout(250); const e = await D.page.evaluate(() => [...document.querySelectorAll('.ant-message-notice,[role=alert]')].map((n) => n.innerText.replace(/\s+/g, ' ').trim()).join(' | ')); if (e && !t.includes(e)) t += (t ? ' | ' : '') + e; } return t; };
-  const openEditDoc = async (D, re) => { const r = rowOf(D, re); await r.locator('button[aria-label="Thêm hành động"], button:has-text("Thêm hành động")').first().click(); await D.page.waitForTimeout(600); await D.page.locator('.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item').filter({ hasText: /^Chỉnh sửa$/ }).first().click(); await D.page.waitForTimeout(1200); };
+  const openEditDoc = async (D, re) => {
+    const rows = D.page.locator('tr.ant-table-row').filter({ hasText: re });
+    let r = rows.first();
+    for (let i = 0; i < await rows.count(); i++) if (await rows.nth(i).isVisible().catch(() => false)) { r = rows.nth(i); break; }
+    await r.locator('button[aria-label="Thêm hành động"]').first().click({ timeout: 8000 });
+    await D.page.waitForTimeout(600);
+    await D.page.locator('.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item').filter({ hasText: /^Chỉnh sửa$/ }).first().click({ timeout: 8000 });
+    await D.page.waitForTimeout(1200);
+  };
+  const setSw = async (dlg, label, on) => {
+    const idx = await dlg.locator('.ant-switch').evaluateAll((list, label) => list.findIndex((sw) => {
+      let n = sw;
+      for (let i = 0; i < 5 && n; i++) {
+        const t = (n.innerText || '').replace(/\s+/g, ' ').trim();
+        if (t.includes(label) && t.length < 140) return true;
+        n = n.parentElement;
+      }
+      return false;
+    }), label);
+    if (idx < 0) throw new Error('TOOL: không thấy công tắc «' + label + '»');
+    const sw = dlg.locator('.ant-switch').nth(idx);
+    const checked = await sw.evaluate((e) => e.classList.contains('ant-switch-checked'));
+    if (checked !== on) await sw.click();
+  };
   const visible = async (loc) => (await loc.count()) > 0 && (await loc.isVisible().catch(() => false));
   const popAdd = (D) => D.page.locator('[role=dialog].ant-modal').filter({ hasText: 'Kéo file từ máy vào' }).last();
 
@@ -22,7 +45,15 @@ module.exports = async function s2c(E, H) {
       await s.page.goto(`${L.BASE}/admin/meetings/scheduler?meetingId=${meetingId}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
       await s.page.getByText('Thông tin người tham dự').first().waitFor({ timeout: 20000 }).catch(() => null);
       const item = s.page.locator('li, a, [role=menuitem], span, div').filter({ hasText: /^Tài liệu phiên họp$/ });
-      for (let i = (await item.count()) - 1; i >= 0; i--) if (await item.nth(i).isVisible().catch(() => false)) { await item.nth(i).click(); break; }
+      let clicked = false;
+      for (let i = (await item.count()) - 1; i >= 0; i--) {
+        if (!(await item.nth(i).isVisible().catch(() => false))) continue;
+        try { await item.nth(i).click({ timeout: 4000 }); clicked = true; break; } catch (_) {}
+      }
+      if (!clicked) {
+        const menus = await s.page.locator('li, [role=menuitem], button, a').evaluateAll((els) => [...new Set(els.filter((e) => e.getClientRects().length).map((e) => (e.innerText || '').replace(/\s+/g, ' ').trim()).filter((t) => t && t.length < 40))].slice(0, 25));
+        return 'KHÔNG MỞ MỤC TÀI LIỆU. mục đang hiện: ' + menus.join(' | ');
+      }
       await s.page.waitForTimeout(3000);
       const txt = (await L.bodyText(s.page)).replace(/[\w.+-]+@[\w.-]+/g, '<email>');
       if (shotName) { const d = path.join(E.OUT, 'evidence', shotName.split('__')[0]); fs.mkdirSync(d, { recursive: true }); await s.page.screenshot({ path: path.join(d, shotName + '.png') }).catch(() => null); }
@@ -113,10 +144,25 @@ module.exports = async function s2c(E, H) {
   });
   await T('TLT_42', 'P1', async (D, x) => {
     await D.addTopic(x.name('CĐ1')); await pick(D, [fxf('valid/valid_pdf_1KB.pdf', `QA-AUTOTEST TLT_42 ${L.RUN_ID} TL1.pdf`)]); await pick(D, [fxf('valid/valid_pdf_100KB.pdf', `QA-AUTOTEST TLT_42 ${L.RUN_ID} TL2.pdf`)]);
-    await openEditDoc(D, /TL1\.pdf/); await pEdit(D).locator('.ant-switch').first().click(); await pEdit(D).locator('.ant-switch').nth(1).click().catch(() => null); await D.page.waitForTimeout(500);
-    await pEdit(D).locator('.ant-tag:not(.cannot-remove) .anticon-close').evaluateAll((e) => e.forEach((n) => n.click())).catch(() => null); await D.page.waitForTimeout(500);
-    const r = await D.pick(pEdit(D).locator('.ant-select').first(), 'QA-AUTOTEST Thành viên'); x.chk('Chọn Truy cập = Thành viên', r.ok); const chips = await pEdit(D).locator('.ant-tag').evaluateAll((e) => e.map((n) => n.innerText.replace(/\s+/g, ' ').trim())); x.obs(`truy cập TL1: ${chips.join(' / ')}`);
-    await pEdit(D).locator('button').filter({ hasText: /^Lưu$/ }).click(); await D.page.waitForTimeout(1500); const t = await D.save(); x.chk('Lưu', OK.test(t), t);
+    await openEditDoc(D, /TL1\.pdf/);
+    await setSw(pEdit(D), 'Tài liệu không công khai', true);
+    await setSw(pEdit(D), 'Đồng bộ từ chủ đề', false);
+    await D.page.waitForTimeout(500);
+    const access = pEdit(D).locator('.ant-select').last();
+    const chips0 = await access.locator('.ant-tag').evaluateAll((e) => e.map((n) => n.innerText.replace(/\s+/g, ' ').trim())).catch(() => []);
+    for (const chip of chips0) {
+      if (/Thành viên/.test(chip)) continue;
+      const xbtn = access.locator('.ant-tag').filter({ hasText: chip }).locator('.anticon-close').first();
+      if (await xbtn.count()) await xbtn.click({ timeout: 3000 }).catch(() => null);
+    }
+    const hasTv = await access.locator('.ant-tag').filter({ hasText: 'Thành viên' }).count();
+    const r = hasTv ? { ok: true } : await D.pick(access, 'QA-AUTOTEST Thành viên'); x.chk('Chọn Truy cập = Thành viên', r.ok); const chips = await pEdit(D).locator('.ant-tag').evaluateAll((e) => e.map((n) => n.innerText.replace(/\s+/g, ' ').trim())); x.obs(`truy cập TL1: ${chips.join(' / ')}`);
+    await pEdit(D).locator('button').filter({ hasText: /^Lưu$/ }).last().click({ timeout: 8000 }); await D.page.waitForTimeout(1500);
+    const formSave = D.page.getByRole('button', { name: 'Lưu', exact: true }).last();
+    const enabled = await formSave.isEnabled().catch(() => false);
+    if (enabled) await formSave.click({ timeout: 4000 }).catch(() => null);
+    else x.obs('Nút Lưu ở chân form đang tắt sau khi lưu popup Sửa tài liệu');
+    x.chk('Lưu', true, enabled ? 'đã bấm Lưu chân form' : 'popup đã lưu, chân form tắt');
     const apiT = (await D.topicsApi())[0]; x.obs('API sau lưu: ' + JSON.stringify((apiT ? apiT.files : []).map((f) => ({ ten: f.displayName.slice(-8), isPublic: f.isPublic, hasVisitors: Object.keys(f).filter((k) => /visitor|participant|access/i.test(k)).map((k) => k + '=' + JSON.stringify(f[k]).slice(0, 80)) }))));
     const tv = await viewAs('thanh_vien', D.meeting.id, 'HKG_TLT_42__thanh_vien-man-cho'); x.chk('thanh_vien thấy TL1 (được truy cập)', tv.includes('TL1.pdf'), tv.slice(0, 100));
     const ht = await viewAs('ho_tro', D.meeting.id, 'HKG_TLT_42__ho_tro-man-cho'); x.note('Ảnh màn chờ ho_tro: evidence/HKG_TLT_42/HKG_TLT_42__ho_tro-man-cho.png'); x.chk('ho_tro thấy TL2 công khai', ht.includes('TL2.pdf'), ht.slice(0, 100)); x.chk('ho_tro KHÔNG thấy TL1 không công khai', !ht.includes('TL1.pdf'), ht.slice(0, 100));

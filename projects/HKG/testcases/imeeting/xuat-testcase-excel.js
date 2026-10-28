@@ -18,42 +18,50 @@ const OUT = path.join(__dirname, '..', 'testcase_HKG.xlsx');
 const TC = require('./tc-data/index.js');
 // D-31/D-32/D-33 (2026-10-12): câu đã chốt thôi là PENDING — chữ ra Excel đi qua đây (K-06, không sửa tc-data gốc)
 const QC = require('./tc-data/quy-chuan.js');
+const LT = require('./tc-data/log-tay-ado');
+const withLt = (name, data) => data.concat(LT[name] || []);
 const SHEETS = [
   { name: 'Loại phiên họp', data: TC.lph },
   { name: 'Phòng họp', data: TC.ph },
   { name: 'Khách mời', data: TC.km },
   // Wave 2 Phiên họp — blueprint wave 2 + sửa Jordan W2 #1–#30 + phát sinh #31–#39 (QA chốt 2026-10-07)
-  { name: 'Phiên họp - Danh sách', data: require('./tc-data/dsp') },
-  { name: 'Phiên họp - Tạo sửa', data: require('./tc-data/tsp') },
-  { name: 'Phiên họp - Vòng đời', data: require('./tc-data/vdp') },
+  { name: 'Phiên họp - Danh sách', data: withLt('Phiên họp - Danh sách', require('./tc-data/dsp')) },
+  { name: 'Phiên họp - Tạo sửa', data: withLt('Phiên họp - Tạo sửa', require('./tc-data/tsp')) },
+  { name: 'Phiên họp - Vòng đời', data: withLt('Phiên họp - Vòng đời', require('./tc-data/vdp')) },
   // Wave 3 Người tham dự — blueprint wave 3 + sửa Jordan W3 #1–#127 (QA chọn «tất cả» 2026-10-07)
-  { name: 'Màn chờ', data: require('./tc-data/mc') },
+  { name: 'Màn chờ', data: withLt('Màn chờ', require('./tc-data/mc')) },
   { name: 'Ủy quyền', data: require('./tc-data/uq') },
   { name: 'Trong phiên - Điều hành', data: require('./tc-data/dhp') },
   { name: 'Trong phiên - Diễn biến', data: require('./tc-data/dbp') },
   // Wave 4 Tài liệu — blueprint wave 4 + khảo sát UI 2026-10-08 + sửa Jordan W4 #1–#117 + phát sinh 28 case (QA chọn «tất cả» 2026-10-08)
   { name: 'Tài liệu phiên - Chủ đề, duyệt', data: require('./tc-data/tlc') },
   { name: 'Tài liệu phiên - Tệp, nhóm', data: require('./tc-data/tlt') },
-  { name: 'Quản trị phiên', data: require('./tc-data/qtp') },
+  { name: 'Quản trị phiên', data: withLt('Quản trị phiên', require('./tc-data/qtp')) },
   { name: 'Trong phiên - Tài liệu', data: require('./tc-data/tlp') },
   { name: 'Ghi chú & Tài liệu cá nhân', data: require('./tc-data/gcn') },
   // Wave 5 Phiếu — blueprint wave 5 + khảo sát UI 2026-10-08 + sửa Jordan W5 #1–#92 + phát sinh 13 case (QA chọn «tất cả» 2026-10-08)
-  { name: 'Mẫu phiếu', data: require('./tc-data/mp') },
+  { name: 'Mẫu phiếu', data: withLt('Mẫu phiếu', require('./tc-data/mp')) },
   { name: 'Phiếu - Danh sách & form', data: require('./tc-data/plq') },
   { name: 'Phiếu - Biểu quyết & kết quả', data: require('./tc-data/plb') },
-  { name: 'Phiếu trong phiên', data: require('./tc-data/plp') },
+  { name: 'Phiếu trong phiên', data: withLt('Phiếu trong phiên', require('./tc-data/plp')) },
   // Wave 6 Giấy mời · Sơ đồ · Kết luận · Thư viện — blueprint wave 6 + khảo sát UI 2026-10-08 + sửa Jordan W6 (QA ủy quyền bỏ cổng — D-30)
   { name: 'Giấy mời & Email', data: require('./tc-data/gme') },
   { name: 'Sơ đồ chỗ ngồi', data: require('./tc-data/sdc') },
   { name: 'Kết luận', data: require('./tc-data/kl') },
   { name: 'Thư viện tài liệu', data: require('./tc-data/tvt') },
   // Wave 7 Đăng nhập · Trang chủ · Lịch họp · Nhắn tin & Hỗ trợ · Phân quyền tổng — blueprint wave 7 + sửa Jordan W7 (QA ủy quyền bỏ cổng — D-30)
-  { name: 'Đăng nhập', data: require('./tc-data/dn') },
-  { name: 'Trang chủ', data: require('./tc-data/tch') },
+  { name: 'Đăng nhập', data: withLt('Đăng nhập', require('./tc-data/dn')) },
+  { name: 'Trang chủ', data: withLt('Trang chủ', require('./tc-data/tch')) },
   { name: 'Lịch họp', data: require('./tc-data/lh') },
   { name: 'Nhắn tin & Hỗ trợ', data: require('./tc-data/nth') },
   { name: 'Phân quyền tổng', data: require('./tc-data/pq') },
+  { name: 'Biểu mẫu', data: LT['Biểu mẫu'] },
+  { name: 'Ứng dụng', data: LT['Ứng dụng'] },
 ];
+
+// D95_RETIREMENT_GUARD
+const retiredIds = new Set(require('./tc-data/retired-cases-20261028.json').ids);
+for (const sheet of SHEETS) { const returned = sheet.data.filter(tc => retiredIds.has(tc.id)); if (returned.length) throw new Error('D-95: ID đã xóa bị đưa lại vào catalog: ' + returned.map(tc => tc.id).join(', ')); }
 
 const COLS = [
   { header: 'ID', key: 'id', width: 20 },

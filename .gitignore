@@ -134,3 +134,10 @@ projects/HKG/results/STATUS-SYNC.lock
 !projects/HKG/results/RUN-STATUS.csv
 !projects/HKG/results/EXECUTION-REGISTRY.json
 !projects/HKG/results/STATUS-SYNC-AUDIT.json
+
+# Chốt QA cần cho bộ đồng bộ; giữ metadata, không đưa evidence nhị phân lên Git.
+!projects/HKG/results/QA-DECISIONS.json
+!projects/HKG/results/qa-status-reconcile-20261027/RESOLUTIONS.json
+!projects/HKG/results/retire-cases-20261028/REMOVED-ROWS.json
+# Snapshot trước sửa chỉ phục vụ khôi phục cục bộ.
+projects/HKG/results/**/before/

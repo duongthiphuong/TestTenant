@@ -102,16 +102,16 @@ function writeTotal(ws, totalRow, first, last) {
   ws.getRow(totalRow).font = { bold: true };
 }
 
-function writeNotes(ws, summary) {
-  for (let i = 33; i <= 41; i++) {
+function writeNotes(ws, summary, noteStart = 34) {
+  for (let i = noteStart; i <= noteStart + 8; i++) {
     for (let c = 1; c <= 14; c++) ws.getRow(i).getCell(c).value = null;
   }
   const when = summary && summary.updated ? summary.updated : '';
   ws.getCell('A1').value = 'Tổng quan HKG — công thức đếm cột K của từng sheet chức năng. Không trừ phần còn lại.';
-  ws.getCell('A34').value = 'Chưa chạy chỉ đếm nhãn «Not test». OBSERVED, RECORDED, INVALIDATED, chưa xác minh và lịch sử có cột riêng, không nằm trong chưa chạy.';
-  ws.getCell('A35').value = 'Số case = PASS + FAIL + BLOCKED + Chưa chạy + OBSERVED + RECORDED + INVALIDATED + Chưa xác minh + Lịch sử. Ngoài catalog là dòng không thuộc catalog ID. Lệch nhãn khác 0 nghĩa là cột K có chữ ngoài danh sách.';
-  ws.getCell('A36').value = 'Sau mỗi nhóm chạy: node projects/HKG/sync-run-status.js — ghi sổ JSON và cột K/L, rồi công thức này tự tính. Mốc đối chiếu ' + when + '.';
-  ws.getCell('A37').value = 'Nhãn cột K: Passed, Failed, Blocked, Observed, Recorded, Invalidated, Not test, Unconfirmed, Historical, Ngoài catalog.';
+  ws.getCell(`A${noteStart}`).value = 'Chưa chạy chỉ đếm nhãn «Not test». OBSERVED, RECORDED, INVALIDATED, chưa xác minh và lịch sử có cột riêng, không nằm trong chưa chạy.';
+  ws.getCell(`A${noteStart + 1}`).value = 'Số case = PASS + FAIL + BLOCKED + Chưa chạy + OBSERVED + RECORDED + INVALIDATED + Chưa xác minh + Lịch sử. Ngoài catalog là dòng không thuộc catalog ID. Lệch nhãn khác 0 nghĩa là cột K có chữ ngoài danh sách.';
+  ws.getCell(`A${noteStart + 2}`).value = 'Sau mỗi nhóm chạy: node projects/HKG/sync-run-status.js — ghi sổ JSON và cột K/L, rồi công thức này tự tính. Mốc đối chiếu ' + when + '.';
+  ws.getCell(`A${noteStart + 3}`).value = 'Nhãn cột K: Passed, Failed, Blocked, Observed, Recorded, Invalidated, Not test, Unconfirmed, Historical, Ngoài catalog.';
 }
 
 function ledgerTotals(rows) {
@@ -180,21 +180,36 @@ function apply(wb, rows, summary) {
   assert(ws, 'Thiếu sheet Tổng quan');
   const names = [...new Set(rows.map((row) => row.module))];
   const placed = [];
+  const missing = [];
   for (const name of names) {
     let found = 0;
-    for (let i = 4; i <= 40; i++) {
+    for (let i = 4; i <= 80; i++) {
       if (ws.getRow(i).getCell(1).text === name) found = i;
     }
-    assert(found, name);
+    if (!found) { missing.push(name); continue; }
     placed.push({ name, row: found });
     writeFormulaRow(ws, found, overviewFormulas(name, found));
   }
   const indexes = placed.map((item) => item.row).sort((a, b) => a - b);
-  assert.deepEqual(indexes, Array.from({ length: placed.length }, (_, i) => 4 + i));
+  const dense = !indexes.length || indexes.every((v, i) => v === 4 + i);
+  assert(dense, 'Tổng quan lệch thứ tự module: ' + indexes.join(','));
+  let next = indexes.length ? Math.max(...indexes) + 1 : 4;
+  for (const name of missing) {
+    ws.getCell(`A${next}`).value = name;
+    writeFormulaRow(ws, next, overviewFormulas(name, next));
+    placed.push({ name, row: next });
+    next += 1;
+  }
+  const indexes2 = placed.map((item) => item.row).sort((a, b) => a - b);
+  assert.deepEqual(indexes2, Array.from({ length: placed.length }, (_, i) => 4 + i), 'Tổng quan thiếu hoặc lệch thứ tự module: ' + names.join(' | '));
   writeHeaders(ws);
   const last = 3 + placed.length;
+  // Xóa dòng TỔNG / ghi chú cũ phía dưới trước khi ghi lại
+  for (let i = last; i <= last + 12; i++) {
+    for (let c = 1; c <= 14; c++) ws.getRow(i).getCell(c).value = null;
+  }
   writeTotal(ws, last + 1, 4, last);
-  writeNotes(ws, summary);
+  writeNotes(ws, summary, last + 2);
   const totals = ledgerTotals(rows);
   return { modules: placed.length, catalog: rows.length, totalRow: last + 1, totals };
 }

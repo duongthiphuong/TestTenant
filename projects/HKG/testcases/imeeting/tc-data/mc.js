@@ -365,3 +365,6 @@ module.exports = [
     CB('MC_104').concat([MC('thanh_vien', 'MC_104') + '; ' + NET, 'Bấm «Xác nhận tham gia»', 'Bấm nút Back của trình duyệt', 'Bấm nút Forward, ' + DOC_TT, 'Đếm request xác nhận trong Network']),
     { 6: 'Chép nguyên văn nơi quay về (Trang chủ / màn trước); không 5xx, không trắng trang', 7: 'Trạng thái «Tham gia», không còn «Xác nhận tham gia»', 8: 'Đúng 1 request xác nhận (Back/Forward không gửi lại); ' + SC3 }, 'Negative'),
 ];
+
+// D-94: cập nhật gia tăng theo QA; cùng hành vi áp cùng quy tắc.
+require('./qa-decisions-20261027').apply(module.exports);

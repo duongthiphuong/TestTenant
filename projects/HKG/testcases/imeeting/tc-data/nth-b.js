@@ -274,13 +274,13 @@ const CASES = [
       ['Ở cửa sổ 3 (ho_tro) mở ' + MO_HT + ' (F5 nếu cần) → tìm dòng yêu cầu ' + TEN('NTH_59', XSS), 'Yêu cầu hiện nguyên chuỗi dạng chữ; tiêu đề tab cửa sổ 3 vẫn là T3, KHÔNG đổi thành `XSS`; Inspect: không có phần tử `<img>` do nội dung sinh ra. Đổi → Failed (P1). Không thấy yêu cầu ở ho_tro → ' + GHI('Q-HKG-247', 'ho_tro thấy yêu cầu của chu_tri không').split(';')[0] + ', vế này Blocked'],
       DON_CA_HAI_CHAY]), 'Security'),
 
-  t('HKG_NTH_60', 'Mất kết nối khi gửi tin (Network Offline) → ghi nhận thông báo gửi lỗi, nội dung ô nhập, gửi lại không trùng / không mất (⊘0)', PTN.concat(['- [⊘0] Spec không ghi hành vi khi mất mạng — chỉ ghi nhận; trùng tin / mất tin sau khi có mạng vẫn chấm (checklist 13)', PRE_NET]), TD('NTH_60', ' · tin ' + TN('NTH_60', 'OFF')),
+  t('HKG_NTH_60', 'Mất mạng lúc tin chưa gửi được → khi có mạng gửi lại được, không được trùng (D-88)', PTN.concat(['- QA 26/10/2026 (D-88): tin chưa đi lúc mất mạng thì khi có mạng được gửi lại, miễn không thành hai tin. Case nhắn tin vẫn Blocked phase sau cho đến khi có panel', PRE_NET]), TD('NTH_60', ' · tin ' + TN('NTH_60', 'OFF')),
     S2('NTH_60').concat([
       ['Mở ' + MO_NT, 'Panel mở'],
-      ['F12 › Network chọn «Offline»; gõ ' + TN('NTH_60', 'OFF') + ' vào ô nhập → bấm gửi', 'Ghi nhận: chép thông báo / dấu «gửi lỗi» nguyên văn (chính tả D-29); nội dung trong ô nhập còn hay mất; không trắng trang'],
-      ['Chuyển Network về «No throttling»; bấm đồng hồ tới khi hệ báo có kết nối hoặc tin tự gửi (dừng chờ ở 30 giây — mốc dừng của tester, không phải ngưỡng của sản phẩm)', 'Ghi nhận: tin tự gửi lại / không; có nút «Gửi lại» không (chép số giây). Tin chưa gửi mà còn nút gửi lại / nội dung còn trong ô nhập → gửi lại đúng 1 lần'],
-      [F5 + MO_NT + '; đếm số dòng chứa ' + TN('NTH_60', 'OFF'), 'Đúng 1 dòng. 2 dòng trở lên → Failed (gửi trùng); 0 dòng dù đã gửi lại sau khi có mạng → Failed (mất tin). Không 5xx, không trắng trang (' + SAN + ')'],
-      'Sau case (chạy bất kể kết quả): (0) Trả F12 › Network về «No throttling» nếu còn «Offline». ' + DON.replace('Sau case (chạy bất kể kết quả): ', '')]), 'Exploratory (⊘0)'),
+      ['F12 › Network chọn «Offline»; gõ ' + TN('NTH_60', 'OFF') + ' vào ô nhập → bấm gửi', 'Tin chưa được gửi. Chép thông báo nguyên văn (chính tả D-29). Không trắng trang'],
+      ['Chuyển Network về «No throttling»; khi có mạng, gửi lại đúng tin đó một lần nếu lần offline chưa đi', 'Gửi lại được. Không tự sinh thêm một bản nữa'],
+      [F5 + MO_NT + '; đếm số dòng chứa ' + TN('NTH_60', 'OFF'), 'Đúng 1 dòng. 2 dòng trở lên → Failed (trùng). Không 5xx, không trắng trang (' + SAN + ')'],
+      'Sau case (chạy bất kể kết quả): (0) Trả F12 › Network về «No throttling» nếu còn «Offline». ' + DON.replace('Sau case (chạy bất kể kết quả): ', '')]), 'Exploratory'),
 
   t('HKG_NTH_61', 'thanh_vien tạo yêu cầu hỗ trợ và thấy yêu cầu của mình → ghi nhận theo PA1 của Q-HKG-247', PTH.concat(PRE_L02), TD('NTH_61', ' · yêu cầu ' + TEN('NTH_61', 'HT1') + ' do thanh_vien gửi'),
     DUNG_CHAY('NTH_61', ['thanh_vien', 'ho_tro']).concat([
@@ -290,16 +290,10 @@ const CASES = [
       [VAO2('ho_tro', 'NTH_61').replace('Ở cửa sổ 2 (ẩn danh) đăng nhập', 'Ở cửa sổ 3 (ẩn danh khác) đăng nhập') + ' → ' + MO_HT, GHI('Q-HKG-247', 'ho_tro có thấy yêu cầu do thanh_vien gửi không').split(';')[0] + ' Chép: thấy / không thấy ' + TEN('NTH_61', 'HT1')],
       DON_HT_CHAY]), 'Positive'),
 
-  t('HKG_NTH_62', 'Chuỗi liên kết trong tin / yêu cầu: javascript:alert(1) và https://example.com → không chạy script; ghi nhận có tự thành liên kết không', PT.concat([PRE_GOC_TN, PRE_GOC_HT, LANE_SEC]), TD('NTH_62', ' · tin ' + TN('NTH_62', 'javascript:alert(1)') + ' và ' + TN('NTH_62', 'https://example.com') + ' · yêu cầu cùng hai chuỗi đó'),
-    S2('NTH_62').concat([
-      ['Mở ' + MO_NT + '; gửi ' + TN('NTH_62', 'javascript:alert(1)') + ' rồi ' + TN('NTH_62', 'https://example.com') + ' (thao tác HKG_NTH_07 bước 4)', 'Hai tin hiện đúng nguyên văn'],
-      ['Chuột phải từng dòng tin › Inspect: ghi chuỗi có nằm trong thẻ `<a>` không (chép `href`); bấm vào chuỗi nếu bấm được', 'Ghi nhận: `https://…` có tự thành liên kết không (mở tab mới / cùng tab; đóng tab). `javascript:alert(1)` KHÔNG thành liên kết bấm được (không có `<a href="javascript:…">`), bấm không bật hộp thoại, không chạy script. Có → Failed (P3, lane security)'],
-      ['Mở ' + MO_HT + '; tạo yêu cầu ' + TEN('NTH_62', 'javascript:alert(1)') + ' rồi ' + TEN('NTH_62', 'https://example.com') + ' (thao tác HKG_NTH_44 bước 4)', 'Hai dòng yêu cầu hiện đúng nguyên văn'],
-      ['Chuột phải từng dòng yêu cầu › Inspect và bấm vào chuỗi như bước đọc tin ở trên', 'Kết quả như bước đọc tin: ghi nhận `https://…`; `javascript:` không thành liên kết bấm được, không chạy script'],
-      DON_CA_HAI]), 'Security'),
+  // HKG_NTH_62 đã bỏ khỏi catalog ngày 26/10/2026 (D-88). Không dùng lại ID.
 
   // ───────── Bổ sung sau khảo sát UI 2026-10-09 (K-06; ID nối tiếp, R-64) ─────────
-  t('HKG_NTH_63', 'Bấm icon «Trò chuyện» (message): ghi nhận toast, URL trước / sau, có panel không, không 5xx; ghi nhận icon có / không trên thanh công cụ chu_tri, thu_ky', PT.concat(PRE_L02.slice(1)).concat([PRE_NET, '- Case ghi nhận (KS 2026-10-09: bấm icon → toast «Tính năng đang phát triển», không panel; lượt 2 icon không còn trên thanh công cụ chu_tri, thu_ky — chưa kết luận). Không chấm Pass/Fail vế có / không icon (Q-HKG-267); chỉ vế «không 5xx, không trắng trang» được chấm']), TD('NTH_63', ' (case không gửi tin, không tạo yêu cầu)'),
+  t('HKG_NTH_63', 'Phase sau (D-88): bấm icon «Trò chuyện» khi chat đã làm — ghi nhận toast, URL, panel, không 5xx; icon trên thanh chu_tri và thu_ky', PT.concat(PRE_L02.slice(1)).concat([PRE_NET, '- Case ghi nhận (KS 2026-10-09: bấm icon → toast «Tính năng đang phát triển», không panel; lượt 2 icon không còn trên thanh công cụ chu_tri, thu_ky — chưa kết luận). Không chấm Pass/Fail vế có / không icon (Q-HKG-267); chỉ vế «không 5xx, không trắng trang» được chấm']), TD('NTH_63', ' (case không gửi tin, không tạo yêu cầu)'),
     S2('NTH_63').concat([
       ['Ở cửa sổ chính (chu_tri) đọc thanh công cụ đáy: chép danh sách aria-label các icon theo thứ tự; chụp', '[Observed KS 2026-10-09] lượt 1 có icon «message» (Trò chuyện); lượt 2 không còn «message», chỉ «customer-service». ' + GHI('Q-HKG-267', 'icon «message» có / không trên thanh công cụ').split(';')[0] + ' Chép: có / không; vị trí so với «customer-service»'],
       ['Chép URL hiện tại (U1); F12 › Network xóa log, Console xóa; bấm icon «message» (nếu có) một lần; chụp ngay màn hình trong 3 giây đầu', '[Observed KS 2026-10-09] toast góc trên «Tính năng đang phát triển», không mở panel. Chép nguyên văn toast (chính tả D-29: ghi nhận, không kết luận bug), thời gian toast tự tắt; có panel hay không. Không có icon → bước này Blocked riêng vế bấm'],

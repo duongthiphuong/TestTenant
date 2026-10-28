@@ -72,14 +72,14 @@ const LAY_MAU = (thaoTac) => 'Ở cửa sổ chính (`chu_tri`, trong phòng, F1
 const KT_2XX = 'Nếu 2xx: tải lại panel ở cửa sổ chính — có dữ liệu mới / bị đổi / bị lộ → Failed (R-81; dòng thừa xóa ngay bằng `chu_tri`); không đổi gì → chép thân phản hồi, Blocked chờ QA';
 
 // ───── Blocked sau KS 2026-10-09 (K-06): Nhắn tin chưa phát triển · Hỗ trợ không có nút tạo · ho_tro không vào phòng ─────
-const CHAT_CHUA_DEV = '- [Blocked — tính năng chưa phát triển (KS 2026-10-09)] Icon «Trò chuyện» (`message`) bấm chỉ hiện toast «Tính năng đang phát triển», không mở panel Nhắn tin (lượt 1; lượt 2 icon không còn trên thanh công cụ chu_tri, thu_ky — chưa kết luận, Q-HKG-267). Bước 1 kiểm lại: toast → case Blocked (không Failed, E-05); panel mở được → chạy tiếp các bước cũ';
+const CHAT_CHUA_DEV = '- [Blocked — phase sau (D-88, QA 26/10/2026)] Nhắn tin chưa làm. Áp mọi case có vế trò chuyện / gửi tin / đọc tin. Icon «Trò chuyện» (`message`) chưa mở panel. Không chạy các bước nhắn tin trong đợt này, không chấm Failed vì thiếu panel. Khi build có panel Nhắn tin thì bỏ chặn và chạy tiếp các bước cũ';
 const HT_KHONG_TAO = '- [Blocked — không thấy nút tạo yêu cầu (KS 2026-10-09)] chu_tri mở panel Hỗ trợ không có nút «Thêm yêu cầu / Gửi yêu cầu / Thêm mới»; người tạo yêu cầu là ai chưa rõ (Q-HKG-268). Bước 1 kiểm lại: không có nút → case Blocked (không Failed, E-05); có nút → chạy tiếp các bước cũ';
 const HT_KHONG_VAO = '- [Blocked — ho_tro chưa vào được phòng (KS 2026-10-09, L-02)] ho_tro đăng nhập, mở phiên «Công bố» chỉ thấy màn chờ, thanh công cụ đáy chỉ có «logout»; chu_tri, thu_ky vào được (Q-HKG-269). Bước 1 kiểm lại: vẫn chỉ màn chờ → case Blocked (không Failed, E-05); vào được phòng → chạy tiếp các bước cũ';
 const CHAN = {
   NT: {
     pre: CHAT_CHUA_DEV,
     buoc: 'chu_tri đã trong phòng (chưa vào thì làm các bước dựng phiên / vào phòng bên dưới trước, rồi quay lại bước này) → bấm icon «Trò chuyện» (`message`) trên thanh công cụ đáy; chụp toast trong 3 giây, chép nguyên văn; chép URL và panel có mở không',
-    ok: 'Toast «Tính năng đang phát triển», không mở panel [Observed KS 2026-10-09] → Blocked «tính năng chưa phát triển (KS 2026-10-09)»: dừng case, vẫn dọn (D-01, D-02), không Failed. Panel mở được → chạy tiếp các bước sau (nhãn theo màn thật, chép lại)',
+    ok: 'Chat chưa làm, phase sau (D-88): không mở được panel Nhắn tin → Blocked, dừng case, vẫn dọn (D-01, D-02), không Failed. Panel Nhắn tin mở được → chạy tiếp các bước sau (nhãn theo màn thật, chép lại)',
   },
   HT_TAO: {
     pre: HT_KHONG_TAO,
@@ -108,12 +108,11 @@ function chan(t, loai, id, ten, pre, td, items, cov) {
 // Lá nào Blocked-có-điều-kiện vì lý do gì (KS 2026-10-09). Lá 02 (Hỗ trợ Observed), 03, 04 (chỉ vế Nhắn tin) sửa tay trong nth-a.js; 63 là lá mới.
 const LOAI = {};
 const dat = (ids, loai) => ids.forEach((n) => { LOAI['HKG_NTH_' + String(n).padStart(2, '0')] = loai; });
-dat([1, 5, ...Array.from({ length: 37 }, (_, i) => i + 7), 54, 56, 57, 60], ['NT']); // 07–43
+dat([1, 5, ...Array.from({ length: 37 }, (_, i) => i + 7), 54, 56, 57, 60, 63], ['NT']); // 07–43, và 63
 dat([44, 46, 47, 48, 52, 53, 55], ['HT_TAO']);
 dat([6, 59], ['NT', 'HT_TAO', 'HT_HOTRO']);
 dat([45, 49, 50, 51, 58], ['HT_TAO', 'HT_HOTRO']);
 dat([61], ['HT_HOTRO']);
-dat([62], ['NT', 'HT_TAO']);
 // t cục bộ: lá có trong LOAI thì chèn bước kiểm chặn, còn lại dựng như cũ
 const tChan = (t) => (id, ...a) => (LOAI[id] ? chan(t, LOAI[id], id, ...a) : t(id, ...a));
 

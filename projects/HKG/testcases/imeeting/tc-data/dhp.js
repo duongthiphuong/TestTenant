@@ -1,4 +1,4 @@
-﻿// Sheet «Trong phiên - Điều hành» — HKG_DHP_01…112 · blueprint wave 3 §4 (QA duyệt «ok» 2026-10-07; 101–112 bổ sung sau review Jordan W3)
+// Sheet «Trong phiên - Điều hành» — HKG_DHP_01…112 · blueprint wave 3 §4 (QA duyệt «ok» 2026-10-07; 101–112 bổ sung sau review Jordan W3)
 // Cửa sổ chính = `chu_tri` (sau BATDAU đang ở trong phòng); người dự khác đăng nhập ở cửa sổ ẩn danh / trình duyệt thứ hai, thao tác cùng lúc
 const { k, P, TIEU, BB, TP, GUIDUYET, CONGBO, CB_NAY, CHAY, BATDAU, PRE_CB, PRE_BD, TD, DV, ND2_NAY, NGAY_NAY, PHONG_TRONG, THE, XN, SC3, SC3_CHAY, PENDING, GHI, SAN, LANE_SEC, DN_ADMIN, MO } = require('./_w3');
 const { TIMR } = require('./_w2');
@@ -441,3 +441,6 @@ module.exports = [
 ];
 
 
+
+// D-94: cập nhật gia tăng theo QA; cùng hành vi áp cùng quy tắc.
+require('./qa-decisions-20261027').apply(module.exports);

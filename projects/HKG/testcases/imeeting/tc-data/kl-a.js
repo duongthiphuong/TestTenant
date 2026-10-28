@@ -308,11 +308,6 @@ const CASES = [
       [TIM('`   Alpha   `'), 'Ra dòng Alpha (KL_11 — đã cắt khoảng trắng)'],
       DON]), 'Positive'),
 
-  t('HKG_KL_43', 'Từ khóa có dấu «biên bản» gõ bằng bộ gõ Telex → ra đúng, không lỗi font', PT, TD('KL_43', ' · ' + KL('KL_43', 'Biên bản họp')),
-    S2('KL_43').concat([
-      T('KL_43', 'Biên bản họp'),
-      ['Bật bộ gõ Telex, gõ «biên bản» vào ô «Tìm kiếm kết luận» → Enter; ghi tên bộ gõ (R-68)', 'Ô tìm hiện đúng «biên bản»; ra dòng «… Biên bản họp» (KL_12); không lỗi font'],
-      DON]), 'Positive'),
 
   t('HKG_KL_44', 'Dán từ khóa «Gamma» (Ctrl+V) vào ô tìm → ra đúng', PT, TD('KL_44', ' · ' + KL('KL_44', 'Gamma')),
     S2('KL_44').concat([

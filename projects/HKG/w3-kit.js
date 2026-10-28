@@ -109,7 +109,11 @@ function init(name) {
       S.adm = await L.login(S.browser, 'admin_A');
       for (const a of ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_uy_quyen', 'nguoi_duyet_tl', 'quan_ly']) S.ids[a] = ((await S.adm.api('GET', '/api/identity/users/by-username/' + encodeURIComponent(L.loadAlias(a).user))).json || {}).id;
       S.tpl = await L.findTemplate(S.adm);
-      S.ou = (await S.adm.api('GET', '/api/identity/organization-units/all')).json.items.find((o) => o.code === L.OU_CODE);
+      const ouRes = await S.adm.api('GET', '/api/identity/organization-units/all');
+      const ouItems = (ouRes.json && (ouRes.json.items || ouRes.json.value)) || [];
+      S.ou = ouItems.find((o) => o.code === L.OU_CODE) || ouItems[0];
+      if (!S.ou) throw new Error('DATA: không có đơn vị tổ chức');
+      if (S.ou.code !== L.OU_CODE) console.log('Đơn vị cấu hình', L.OU_CODE, 'không còn; seed dùng', S.ou.code);
       k.withUnit = { unit: { type: 2, id: S.ou.id } };
       return k;
     },

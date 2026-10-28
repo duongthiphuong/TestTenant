@@ -142,6 +142,30 @@ async function openPanel(alias, meetingId, tabRe) {
 function docRow(page, name) {
   return page.locator('.ant-table-tbody tr').filter({ hasText: name }).first();
 }
+/** Mở «…» / Thêm hành động trên dòng tài liệu; trả về danh sách mục menu (D-93). */
+async function rowMoreItems(page, name) {
+  const row = docRow(page, name);
+  if (!(await row.count())) return { ok: false, items: [], why: 'không thấy dòng ' + name };
+  const more = row.locator('button[aria-label="Thêm hành động"], button[aria-label*="hành động"], button[aria-label*="More"], button:has(.anticon-ellipsis), button:has(.anticon-more)').last();
+  if (!(await more.count())) {
+    const any = row.locator('button').last();
+    if (await any.count()) await any.click({ force: true, timeout: 8000 }).catch(() => null);
+  } else {
+    await more.click({ force: true, timeout: 8000 }).catch(() => null);
+  }
+  await page.waitForTimeout(700);
+  const items = await page.locator('.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .ant-dropdown-menu-item, li[role=menuitem]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
+  return { ok: items.length > 0, items, why: items.length ? '' : 'không mở được menu …' };
+}
+async function rowMoreClick(page, name, labelRe) {
+  const m = await rowMoreItems(page, name);
+  if (!m.ok) return m;
+  const item = page.locator('.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .ant-dropdown-menu-item, li[role=menuitem]').filter({ hasText: labelRe }).first();
+  if (!(await item.count())) return { ok: false, items: m.items, why: 'menu không có mục khớp ' + labelRe };
+  await item.click({ force: true, timeout: 8000 });
+  await page.waitForTimeout(800);
+  return { ok: true, items: m.items };
+}
 async function tickRow(page, name) {
   const row = docRow(page, name);
   if (!(await row.count())) return false;
@@ -151,16 +175,25 @@ async function tickRow(page, name) {
   await page.waitForTimeout(500);
   return true;
 }
-async function panelAction(page, label) {
+async function panelAction(page, label, { allowStart = false } = {}) {
   const b = page.locator('button').filter({ hasText: new RegExp(`^\\s*${label}\\s*$`) });
   for (let i = (await b.count()) - 1; i >= 0; i--) {
     const e = b.nth(i);
     const t = ((await e.innerText().catch(() => '')) || '').replace(/\s+/g, ' ');
-    if (/Bắt đầu phiên/.test(t)) continue;
-    if (await e.isVisible().catch(() => false) && await e.isEnabled().catch(() => false)) { await e.click(); return 'clicked'; }
+    if (!allowStart && /Bắt đầu phiên/.test(t)) continue;
+    if (await e.isVisible().catch(() => false) && await e.isEnabled().catch(() => false)) { await e.click({ timeout: 8000 }).catch(() => null); return 'clicked'; }
     if (await e.isVisible().catch(() => false)) return 'disabled';
   }
   return 'missing';
+}
+async function startMeeting(page) {
+  const btn = page.locator('button').filter({ hasText: /Bắt đầu phiên họp|Bắt đầu phiên/ }).first();
+  if (!(await btn.count()) || !(await btn.isVisible().catch(() => false))) return 'missing';
+  await btn.click({ timeout: 8000 }).catch(() => null);
+  await page.waitForTimeout(1500);
+  await L.dlgBtn(page, /^(Đồng ý|Xác nhận|OK|Bắt đầu)$/).catch(() => null);
+  await page.waitForTimeout(2000);
+  return 'clicked';
 }
 async function rowsOf(page) {
   const loc = page.locator('.ant-table-tbody tr.ant-table-row');
@@ -373,20 +406,22 @@ async function main() {
   }
 
   const measured = latestMeasured();
+  const ONLY = String(process.env.ONLY || '').split(/[,\s]+/).map((s) => s.trim()).filter(Boolean);
   const scope = CASES.filter((c) => { const n = numOf(c.id); return n >= 56 && n <= 106; });
   const todo = [];
   for (const c of scope) {
+    if (ONLY.length && !ONLY.includes(c.id)) continue;
     if (isSecurity(c)) {
-      rec(c.id, 'NOT_RUN', { summary: 'Ngoài phạm vi lượt này: case [security] / XSS / IDOR hoặc QTP_93–99.', actual: `${c.id} không chạy vì thuộc nhóm security/XSS/IDOR hoặc danh sách loại 93–99.` });
+      if (!ONLY.length) rec(c.id, 'NOT_RUN', { summary: 'Ngoài phạm vi lượt này: case [security] / XSS / IDOR hoặc QTP_93–99.', actual: `${c.id} không chạy vì thuộc nhóm security/XSS/IDOR hoặc danh sách loại 93–99.` });
       continue;
     }
-    if (measured[c.id]) {
+    if (!ONLY.length && measured[c.id]) {
       rec(c.id, 'NOT_RUN', { summary: `Đã có kết quả đo mới nhất: ${measured[c.id].status} (${measured[c.id].file}).`, actual: `${c.id} bỏ qua vì đã có ${measured[c.id].status} tại ${measured[c.id].file}.` });
       continue;
     }
     todo.push(c.id);
   }
-  console.log('sẽ chạy:', todo.join(', ') || '(không còn case)');
+  console.log('sẽ chạy:', todo.join(', ') || '(không còn case)', ONLY.length ? '(ONLY=' + ONLY.join(',') + ')' : '');
 
   browser = await L.chromium.launch({ headless: true });
   ADM = await L.login(browser, 'admin_A');
@@ -762,31 +797,76 @@ async function main() {
 
   if (want('HKG_QTP_70')) await guard('HKG_QTP_70', async () => {
     const { m } = await docSetup('QTP_70', ['TL1.pdf'], { auto: true });
-    const p = await openPanel('chu_tri', m.id);
-    const row = docRow(p, 'TL1.pdf');
-    const icons = await row.locator('button').evaluateAll((els) => els.map((e) => (e.getAttribute('aria-label') || e.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
-    const ev = await shot(p, 'HKG_QTP_70', 'chu-tri');
-    const mem = await memberPersonal(m.id, 'HKG_QTP_70');
-    const hasEdit = /Sửa|Xóa|Chỉnh/.test(mem.menu);
-    finish('HKG_QTP_70', 'BLOCKED', {
-      blockedCause: 'FEATURE',
-      summary: `chu_tri trên dòng TL1, nút: ${icons.join(' | ') || '(không đọc được)'}. thanh_vien menu «${mem.menu || 'không'}»; có Sửa/Xóa trong menu=${hasEdit}. Lối panel của thanh_vien chưa đo (Q-HKG-146) nên không PASS cả case.`,
-      actual: `icon chu_tri=${icons.join('|')}; menu tv=${mem.menu}`,
-      evidence: [ev, mem.ev2],
+    const pCt = await openPanel('admin_A', m.id);
+    const ctMenu = await rowMoreItems(pCt, 'TL1.pdf');
+    const evCt = await shot(pCt, 'HKG_QTP_70', 'chu-tri');
+    await pCt.keyboard.press('Escape').catch(() => null);
+    const pTv = await openPanel('thanh_vien', m.id);
+    const tvMenu = await rowMoreItems(pTv, 'TL1.pdf');
+    const evTv = await shot(pTv, 'HKG_QTP_70', 'thanh-vien');
+    const has = (items) => /Chỉnh sửa|Sửa|Xóa/.test(items.join('|')) && /Xóa/.test(items.join('|')) && /Chỉnh sửa|Sửa/.test(items.join('|'));
+    const okTv = has(tvMenu.items);
+    const okCt = has(ctMenu.items) || ctMenu.items.length > 0;
+    if (!tvMenu.ok && !okTv) {
+      finish('HKG_QTP_70', 'BLOCKED', {
+        blockedCause: 'FEATURE',
+        summary: `thanh_vien chưa mở được «…» trên TL1 do chu_tri tải (${tvMenu.why}). chu_tri menu: ${ctMenu.items.join(' | ') || '(trống)'}.`,
+        actual: `ct=${ctMenu.items.join('|')}; tv=${tvMenu.items.join('|') || tvMenu.why}`,
+        evidence: [evCt, evTv],
+      });
+      return;
+    }
+    finish('HKG_QTP_70', okTv ? 'PASS' : 'FAIL', {
+      summary: `D-93: người chuẩn bị có Chỉnh sửa/Xóa trong «…» trên TL chu_tri. chu_tri «${ctMenu.items.join(' | ')}»; thanh_vien «${tvMenu.items.join(' | ')}»; đủ cặp=${okTv}.`,
+      actual: `ct=${ctMenu.items.join('|')}; tv=${tvMenu.items.join('|')}; okCt=${okCt}`,
+      evidence: [evCt, evTv],
     });
   });
 
   if (want('HKG_QTP_71')) await guard('HKG_QTP_71', async () => {
-    const memProbe = await (async () => {
-      const m = await seedPub('QTP_71');
-      await buildTopic(m, { name: `QA-AUTOTEST QTP_71 ${L.RUN_ID} CĐ1`, files: [] });
-      return memberPersonal(m.id, 'HKG_QTP_71');
-    })();
-    finish('HKG_QTP_71', 'BLOCKED', {
-      blockedCause: 'FEATURE',
-      summary: `Cần thanh_vien tự tải TL1/TL2/TL3. Menu hàng chủ đề: «${memProbe.menu || 'không mở được'}». Không có «Thêm tài liệu» thì không chấm xóa.`,
-      actual: `menu=${memProbe.menu || 'trống'}`,
-      evidence: [memProbe.ev, memProbe.ev2],
+    const m = await seedPub('QTP_71');
+    await buildTopic(m, {
+      name: `QA-AUTOTEST QTP_71 ${L.RUN_ID} CĐ1`,
+      files: [
+        fx('valid/valid_pdf_1KB.pdf', `QA-AUTOTEST QTP_71 ${L.RUN_ID} TL1.pdf`),
+        fx('valid/valid_pdf_1KB.pdf', `QA-AUTOTEST QTP_71 ${L.RUN_ID} TL2.pdf`),
+      ],
+    });
+    const fl0 = await filesOf(m.id);
+    const wait = fl0.filter((f) => f.status === 'WAIT_APPROVE');
+    if (wait.length < 2) {
+      finish('HKG_QTP_71', 'BLOCKED', { blockedCause: 'DATA', summary: 'Không dựng đủ 2 TL Chờ duyệt để xóa.', actual: JSON.stringify(fl0), evidence: [await shot(ADM.page, 'HKG_QTP_71', 'du-lieu')] });
+      return;
+    }
+    const p = await openPanel('admin_A', m.id);
+    const c0 = counters(await text(p));
+    const del1 = await rowMoreClick(p, 'TL1.pdf', /Xóa/);
+    if (del1.ok) {
+      await L.dlgBtn(p, /^(Xóa|Đồng ý|Xác nhận)$/);
+      await p.waitForTimeout(1200);
+    }
+    const ev1 = await shot(p, 'HKG_QTP_71', 'sau-tl1');
+    const del2 = await rowMoreClick(p, 'TL2.pdf', /Xóa/);
+    if (del2.ok) {
+      await L.dlgBtn(p, /^(Xóa|Đồng ý|Xác nhận)$/);
+      await p.waitForTimeout(1200);
+    }
+    const ev2 = await shot(p, 'HKG_QTP_71', 'sau-tl2');
+    const after = await filesOf(m.id);
+    const gone = !after.some((f) => /TL1\.pdf/.test(f.name)) && !after.some((f) => /TL2\.pdf/.test(f.name));
+    if (!del1.ok && !del2.ok) {
+      finish('HKG_QTP_71', 'BLOCKED', {
+        blockedCause: 'FEATURE',
+        summary: `Chưa mở được «…» → Xóa. TL1: ${del1.why || del1.items.join('|')}; TL2: ${del2.why || del2.items.join('|')}.`,
+        actual: `menu1=${(del1.items || []).join('|')}; menu2=${(del2.items || []).join('|')}; đếm ${c0}`,
+        evidence: [ev1, ev2],
+      });
+      return;
+    }
+    finish('HKG_QTP_71', gone ? 'PASS' : 'FAIL', {
+      summary: `D-93: xóa được TL Chờ duyệt qua «…». Xóa TL1=${del1.ok}, TL2=${del2.ok}. Cả hai mất=${gone}. Trước ${fl0.length} file, sau ${after.length}.`,
+      actual: `API sau ${JSON.stringify(after.map((f) => f.name.split(' ').pop() + ':' + f.status))}`,
+      evidence: [ev1, ev2],
     });
   });
 
@@ -825,14 +905,12 @@ async function main() {
 
   if (want('HKG_QTP_73')) await guard('HKG_QTP_73', async () => {
     const { m } = await docSetup('QTP_73', ['TL1.pdf'], { auto: true });
-    const p = await openPanel('chu_tri', m.id);
-    const row = docRow(p, 'TL1.pdf');
-    const b = row.locator('button[aria-label="Chỉnh sửa"], button[title="Chỉnh sửa"]').first();
-    if (!(await b.count())) {
-      finish('HKG_QTP_73', 'BLOCKED', { blockedCause: 'FEATURE', summary: 'Dòng TL1 không có nút Chỉnh sửa.', actual: 'không có nút sửa', evidence: [await shot(p, 'HKG_QTP_73', 'khong-nut')] });
+    const p = await openPanel('admin_A', m.id);
+    const opened = await rowMoreClick(p, 'TL1.pdf', /Chỉnh sửa|Sửa|Đổi tên/);
+    if (!opened.ok) {
+      finish('HKG_QTP_73', 'BLOCKED', { blockedCause: 'FEATURE', summary: `D-93: chưa mở được «…» → Chỉnh sửa. ${opened.why}. Mục: ${(opened.items || []).join(' | ') || '(trống)'}.`, actual: 'menu=' + ((opened.items || []).join('|') || opened.why), evidence: [await shot(p, 'HKG_QTP_73', 'khong-nut')] });
       return;
     }
-    await b.click();
     await p.waitForTimeout(1000);
     const inp = p.locator('[role=dialog] input').last();
     const newName = `QA-AUTOTEST QTP_73 ${L.RUN_ID} TL1 sửa`;
@@ -846,7 +924,7 @@ async function main() {
     const renamed = after.some((f) => /TL1 sửa/.test(f.name));
     ask('HKG_QTP_73', 'Trạng thái sau sửa tên', (after[0] && after[0].status) || '?');
     finish('HKG_QTP_73', renamed ? 'PASS' : 'FAIL', {
-      summary: `Sửa tên → «${newName}». toast «${toast || 'không có'}». Còn tên mới=${renamed}. Trạng thái=${after.map((f) => f.status).join(',')} (Q-HKG-143, ghi nhận, không tự FAIL nếu vẫn Đã duyệt).`,
+      summary: `«…» → Chỉnh sửa tên → «${newName}». toast «${toast || 'không có'}». Còn tên mới=${renamed}. Trạng thái=${after.map((f) => f.status).join(',')} (Q-HKG-143 ghi nhận).`,
       actual: `API ${JSON.stringify(after)}`,
       evidence: [ev1, ev2],
     });
@@ -854,15 +932,13 @@ async function main() {
 
   if (want('HKG_QTP_74')) await guard('HKG_QTP_74', async () => {
     const { m, fl } = await docSetup('QTP_74', ['TL1.pdf', 'TL2.pdf'], { auto: true });
-    const p = await openPanel('chu_tri', m.id);
+    const p = await openPanel('admin_A', m.id);
     const c0 = counters(await text(p));
-    const row = docRow(p, 'TL1.pdf');
-    const b = row.locator('button[aria-label="Xóa"], button[title="Xóa"]').first();
-    if (!(await b.count())) {
-      finish('HKG_QTP_74', 'BLOCKED', { blockedCause: 'FEATURE', summary: 'Không thấy nút Xóa trên dòng TL1.', actual: 'không nút Xóa · ' + c0, evidence: [await shot(p, 'HKG_QTP_74', 'khong-nut')] });
+    const opened = await rowMoreClick(p, 'TL1.pdf', /Xóa/);
+    if (!opened.ok) {
+      finish('HKG_QTP_74', 'BLOCKED', { blockedCause: 'FEATURE', summary: `D-93: chưa mở được «…» → Xóa. ${opened.why}. Mục: ${(opened.items || []).join(' | ') || '(trống)'}.`, actual: 'không Xóa trong … · ' + c0, evidence: [await shot(p, 'HKG_QTP_74', 'khong-nut')] });
       return;
     }
-    await b.click();
     await p.waitForTimeout(800);
     const pop = san(await p.locator('[role=dialog], .ant-popconfirm, .ant-modal-confirm').last().innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200);
     const ev1 = await shot(p, 'HKG_QTP_74', 'popup');
@@ -872,7 +948,7 @@ async function main() {
     const after = await filesOf(m.id);
     const gone = !after.some((f) => /TL1\.pdf/.test(f.name)) && after.some((f) => /TL2\.pdf/.test(f.name));
     finish('HKG_QTP_74', gone ? 'PASS' : 'FAIL', {
-      summary: `Popup «${pop}». TL1 mất và TL2 còn=${gone}. Bộ đếm trước [${c0}]. Số file API trước ${fl.length}, sau ${after.length}.`,
+      summary: `«…» → Xóa. Popup «${pop}». TL1 mất và TL2 còn=${gone}. Bộ đếm trước [${c0}]. File API trước ${fl.length}, sau ${after.length}.`,
       actual: `popup=${pop}; API ${JSON.stringify(after.map((f) => f.name.split(' ').pop()))}`,
       evidence: [ev1, ev2],
     });
@@ -916,7 +992,8 @@ async function main() {
     return openPanel('admin_A', meetingId, /Thành phần tham dự/);
   }
   const SHARED_ATT = ['HKG_QTP_76', 'HKG_QTP_77', 'HKG_QTP_80', 'HKG_QTP_86', 'HKG_QTP_82', 'HKG_QTP_92', 'HKG_QTP_79'];
-  const sharedKey = SHARED_ATT.find((id) => want(id));
+  const sharedWanted = SHARED_ATT.filter((id) => want(id));
+  const sharedKey = sharedWanted[0];
   if (sharedKey) {
     await guard(sharedKey, async () => {
       const m = await seedPub('QTP_TP');
@@ -975,30 +1052,45 @@ async function main() {
         });
       }
       if (want('HKG_QTP_80')) {
-        const box = p.locator('.ant-select').filter({ hasText: /vai trò|Vai trò|Lọc/ }).first();
+        const label = p.getByText('Lọc theo vai trò', { exact: true }).first();
+        const box = (await label.count())
+          ? label.locator('xpath=ancestor::*[contains(@class,"ant-select") or contains(@class,"ant-form-item") or contains(@class,"flex")][1]').locator('.ant-select').first()
+          : p.locator('.ant-select').filter({ hasText: /Lọc theo vai trò|Vai trò/ }).first();
         const ev4 = await shot(p, 'HKG_QTP_80', 'loc');
-        if (!(await box.count())) {
-          const ph = await p.locator('input[placeholder], .ant-select-selection-placeholder').evaluateAll((els) => els.map((e) => (e.getAttribute('placeholder') || e.innerText || '').trim())).catch(() => []);
-          finish('HKG_QTP_80', 'BLOCKED', { blockedCause: 'FEATURE', summary: 'Không thấy ô lọc vai trò. Placeholder/select: ' + ph.join(' | '), actual: ph.join('|') || 'không có ô lọc', evidence: [ev4] });
+        if (!(await box.count()) && !(await label.count())) {
+          finish('HKG_QTP_80', 'FAIL', { summary: 'Không thấy ô «Lọc theo vai trò» trên tab Thành phần (D-93: control có trên UI Quản trị).', actual: 'không có ô lọc', evidence: [ev4] });
         } else {
-          await box.click();
-          await p.waitForTimeout(500);
-          for (const role of ['Thư ký', 'Người hỗ trợ']) {
-            const opt = p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: role }).first();
-            if (await opt.count()) await opt.click().catch(() => null);
+          const target = (await box.count()) ? box : label;
+          await target.click({ timeout: 8000, force: true }).catch(() => null);
+          await p.waitForTimeout(600);
+          for (const role of ['Thư ký', 'Người hỗ trợ', 'Hỗ trợ']) {
+            const opt = p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: new RegExp('^\\s*' + role + '\\s*$') }).first();
+            if (await opt.count()) {
+              await opt.click({ force: true }).catch(() => null);
+              await p.waitForTimeout(400);
+            } else if (!(await p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)').count())) {
+              await target.click({ force: true }).catch(() => null);
+              await p.waitForTimeout(400);
+              const opt2 = p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: new RegExp(role) }).first();
+              if (await opt2.count()) await opt2.click({ force: true }).catch(() => null);
+            }
           }
           await p.keyboard.press('Escape');
-          await p.waitForTimeout(800);
+          await p.waitForTimeout(1000);
           const body2 = await text(p);
+          const rows2 = await rowsOf(p);
           const ev5 = await shot(p, 'HKG_QTP_80', 'sau-loc');
-          const ok = body2.includes(TK) && body2.includes(HT) && !body2.includes(TV);
+          const hasTk = body2.includes(TK) || rows2.some((r) => /Thư ký/.test(r));
+          const hasHt = body2.includes(HT) || rows2.some((r) => /Hỗ trợ/.test(r));
+          const hasTv = body2.includes(TV) || rows2.some((r) => /Người tham dự|Thành viên/.test(r) && /QA-AUTOTEST Thành viên/.test(r));
+          const ok = hasTk && hasHt && !hasTv;
           finish('HKG_QTP_80', ok ? 'PASS' : 'FAIL', {
-            summary: `Sau lọc Thư ký + Người hỗ trợ: còn thư ký=${body2.includes(TK)}, hỗ trợ=${body2.includes(HT)}, còn thành viên=${body2.includes(TV)}.`,
-            actual: counters(body2) + ' · tv=' + body2.includes(TV),
+            summary: `Sau lọc Thư ký + Hỗ trợ: thư ký=${hasTk}, hỗ trợ=${hasHt}, thành viên=${hasTv}. Số dòng bảng=${rows2.length}.`,
+            actual: counters(body2) + ' · rows=' + rows2.length + ' · ' + rows2.join(' || ').slice(0, 240),
             evidence: [ev4, ev5],
           });
           const clear = p.locator('.ant-select-clear, [aria-label="close-circle"]').first();
-          if (await clear.count()) await clear.click().catch(() => null);
+          if (await clear.count()) await clear.click({ force: true }).catch(() => null);
         }
       }
       if (want('HKG_QTP_82')) {
@@ -1062,7 +1154,7 @@ async function main() {
           }
         }
       }
-    }, SHARED_ATT);
+    }, sharedWanted);
   }
 
   async function needJoin(id, alias, tag) {
@@ -1258,14 +1350,37 @@ async function main() {
 
   if (want('HKG_QTP_87')) await guard('HKG_QTP_87', async () => {
     const m = await seedPub('QTP_87');
+    await confirmJoin('thanh_vien', m.id);
+    const p0 = await openPanel('chu_tri', m.id);
+    const start = await startMeeting(p0);
+    if (start !== 'clicked') {
+      finish('HKG_QTP_87', 'BLOCKED', { blockedCause: 'ENV', summary: `Không bấm được Bắt đầu phiên (nút=${start}). Không chấm dropdown Đang diễn ra.`, actual: `start=${start}`, evidence: [await shot(p0, 'HKG_QTP_87', 'chua-bat-dau')] });
+      return;
+    }
+    await p0.waitForTimeout(2500);
+    let st = null;
+    try {
+      const live = await ADM.api('GET', '/odata/Meetings?$filter=Id eq ' + m.id + '&$select=Id,Status,status');
+      const row0 = (live.json && live.json.value && live.json.value[0]) || live.json || {};
+      st = row0.Status != null ? row0.Status : row0.status;
+    } catch (_) { st = null; }
     const p = await attPanel(m.id);
-    const ev = await shot(p, 'HKG_QTP_87', 'cong-bo');
     const locked = await attRow(p, TV).locator('.ant-select-disabled').count().catch(() => 0);
-    finish('HKG_QTP_87', 'BLOCKED', {
-      blockedCause: 'ENV',
-      summary: 'Case cần phiên Đang diễn ra. Lượt này không bấm «Bắt đầu phiên». Panel phiên Công bố: dropdown khóa=' + (locked > 0) + ' (không dùng số này để chấm trạng thái Đang diễn ra).',
-      actual: `không bấm Bắt đầu; dropdown khóa lúc Công bố=${locked > 0}`,
-      evidence: [ev],
+    const ev0 = await shot(p, 'HKG_QTP_87', 'dang-dien-ra');
+    const changed = await setStatus(p, TV, 'Vắng mặt');
+    if (changed.ok) {
+      const ta = p.locator('[role=dialog] textarea, [role=dialog] input').last();
+      if (await ta.count()) await ta.fill(`QA-AUTOTEST QTP_87 ${L.RUN_ID} vào muộn`);
+      await L.dlgBtn(p, /^(Lưu|Gửi|Đồng ý|Xác nhận)$/);
+      await p.waitForTimeout(1200);
+    }
+    const ev1 = await shot(p, 'HKG_QTP_87', 'sau-doi');
+    const row = san(await attRow(p, TV).innerText().catch(() => '')).replace(/\s+/g, ' ');
+    const ok = locked === 0 && changed.ok && /Vắng mặt/.test(row);
+    finish('HKG_QTP_87', ok ? 'PASS' : 'FAIL', {
+      summary: `D-93: sau Bắt đầu, dropdown không khóa và đổi được Vắng mặt. status API=${st}; khóa=${locked > 0}; đổi=${changed.ok}; dòng «${row.slice(0, 100)}».`,
+      actual: `status=${st}; locked=${locked > 0}; changed=${changed.ok}; row=${row.slice(0, 140)}; opts=${(changed.opts || []).join('|')}`,
+      evidence: [ev0, ev1],
     });
   });
 
@@ -1275,10 +1390,28 @@ async function main() {
     D.adm = ADM; D.out = OUT;
     await D.open();
     await D.tab(/Nội dung/);
+    const listEv = await shot(ADM.page, 'HKG_QTP_81', 'list');
+    let opened = false;
+    const pencil = ADM.page.locator('.anticon-edit').first();
+    if (await pencil.count()) {
+      await pencil.click({ timeout: 8000, force: true }).catch(async () => {
+        await pencil.locator('xpath=ancestor::button[1]').click({ force: true }).catch(() => null);
+      });
+      await ADM.page.waitForTimeout(1500);
+      opened = /đồng bộ|Thành phần|Nội dung|Lưu/i.test(await text(ADM.page));
+    }
     const body = await text(ADM.page);
-    const ev = await shot(ADM.page, 'HKG_QTP_81', 'noi-dung');
-    const has = /đồng bộ thành phần/i.test(body);
-    finish('HKG_QTP_81', 'BLOCKED', { blockedCause: 'SPEC', summary: has ? 'Có chữ đồng bộ thành phần — chưa đủ để chấm ND1/ND2 (Q-HKG-154).' : 'Không thấy công tắc đồng bộ thành phần của nội dung (Q-HKG-154).', actual: has ? 'có chữ đồng bộ' : 'không thấy công tắc', evidence: [ev] });
+    const ev = await shot(ADM.page, 'HKG_QTP_81', 'form-sua');
+    const has = /đồng bộ/i.test(body);
+    const sw = await ADM.page.locator('[role=dialog] .ant-switch, [role=dialog] button[role=switch]').count().catch(() => 0);
+    const found = has || sw > 0;
+    if (!opened) {
+      finish('HKG_QTP_81', 'BLOCKED', { blockedCause: 'TOOL', summary: 'Không bấm được icon bút / mở form sửa ND trên list nội dung.', actual: `opened=false; snippet=${body.replace(/\s+/g, ' ').slice(0, 280)}`, evidence: [listEv, ev] });
+    } else if (!found) {
+      finish('HKG_QTP_81', 'BLOCKED', { blockedCause: 'SPEC', summary: 'D-93: đã mở form sửa ND nhưng vẫn không thấy công tắc/chữ đồng bộ (Q-HKG-154).', actual: `opened=true; hasText=${has}; switches=${sw}; snippet=${body.replace(/\s+/g, ' ').slice(0, 280)}`, evidence: [listEv, ev] });
+    } else {
+      finish('HKG_QTP_81', 'PASS', { summary: `D-93: form sửa ND có control đồng bộ (chữ=${has}, switch=${sw}).`, actual: `opened=true; hasText=${has}; switches=${sw}`, evidence: [listEv, ev] });
+    }
   });
 
   if (want('HKG_QTP_101')) await guard('HKG_QTP_101', async () => {

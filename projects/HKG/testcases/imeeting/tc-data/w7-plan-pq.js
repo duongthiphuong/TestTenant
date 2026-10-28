@@ -78,7 +78,7 @@ module.exports = S('HKG_PQ_', 'Phân quyền tổng', [
 
   U('Điều hành phiên: thao tác theo ma trận màn tham gia', [
     B('AUTHZ', 'Thư ký làm được như Chủ trì (đối chứng)', [
-      ['thu_ky Bắt đầu nội dung, Kết thúc nội dung, Kết thúc điểm danh → làm được như chu_tri', 'P1', 'MT-TG dòng 56 · 57 · 58 · HKG_DHP_06 · L-02'],
+      ['thu_ky Bắt đầu nội dung được; Kết thúc nội dung và Kết thúc điểm danh chỉ chủ trì', 'P1', 'MT-TG dòng 56 · 57 · 58 · D-91 · HKG_DHP_06 · L-02'],
       ['thu_ky Kết thúc phiên họp → phiên sang Hoàn thành', 'P1', 'MT-TG dòng 59 · HKG_VDP_44 (chu_tri) · L-02'],
     ]),
     B('AUTHZ', 'API điều hành bằng phiên của người không có quyền', [

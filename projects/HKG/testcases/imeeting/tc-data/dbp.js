@@ -445,3 +445,6 @@ module.exports = [
     CB_NAY('DBP_100', ', Khách mời = «QA-AUTOTEST DBP_100 <RUN_ID> KM»').flatMap((b, i) => (i === 0 ? [b, 'Ở «Khách mời» thêm khách `QA-AUTOTEST DBP_100 <RUN_ID> KM` (gắn tài khoản khách mời) → Lưu; quay lại Phiên họp'] : [b])).concat(['Trước Giờ bắt đầu (phiên còn Công bố): đăng xuất, đăng nhập tài khoản khách mời → ' + THE('DBP_100') + ' → «Xác nhận tham gia»', BATDAU('DBP_100'), 'Ở cửa sổ trình duyệt thứ hai (ẩn danh) đăng nhập tài khoản khách mời → ' + THE('DBP_100') + ' → «Tham gia phiên họp» → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_100', 'khach') + '` → gửi', 'Ở trình duyệt chu_tri: «Danh sách đăng ký phát biểu» → Làm mới']),
     { 9: 'chu_tri thấy khách trong Danh sách đăng ký phát biểu với nội dung `' + ND('DBP_100', 'khach') + '` (DBPH_3, DBPH_88); ' + SC3_CHAY + '; rồi ở «Khách mời» xóa khách «QA-AUTOTEST <MÃ> <RUN_ID> KM» → tìm lại 0 dòng' }, 'Permission'),
 ];
+
+// D-94: cập nhật gia tăng theo QA; cùng hành vi áp cùng quy tắc.
+require('./qa-decisions-20261027').apply(module.exports);

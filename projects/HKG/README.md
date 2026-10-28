@@ -454,6 +454,7 @@ checklist theo miền nghiệp vụ (QA-1 vòng đời phiên & chuẩn bị · 
   người khác thêm thì *chờ duyệt*. Viết case mà quên luật này sẽ ra kỳ vọng sai.
 - **Toggle «Công bố»** đổi hẳn luật chuẩn bị tài liệu — kiểm cả hai trạng thái toggle.
 - **Mục «chưa ưu tiên»** trong sheet `Tham gia phiên họp`: **không test** phase này (`D-17`).
+- **Nhắn tin** (icon «Trò chuyện») chưa làm, để phase sau (`D-88`). Không chạy case nhắn tin trong đợt này. Hỗ trợ không nằm trong câu này.
 - Tài liệu test cũ ghi *«chưa tích hợp Tham gia phiên họp»* cho phiếu biểu quyết — **kiểm lại trước
   khi viết case**; nếu còn đúng thì đó là `BLOCKED`, không phải `FAIL`.
 
@@ -619,3 +620,16 @@ Fixture tạm U247 22/10/2026 (`QA-AUTOTEST U247_KEEP`: phòng/loại/phiên m�
 ## Xử lý catalog và tồn đọng — 23/10/2026
 
 QA duyệt dọn hồ sơ: [kết quả xử lý](results/catalog-disposition-20261023/REPORT.md), [ánh xạ ID](results/catalog-disposition-20261023/ID-MAPPING.json), [302 đầu việc](results/catalog-disposition-20261023/DISPOSITION.csv). Hai case phát sinh trùng gộp về DSP_58/DSP_60 và DSP_70; hai case còn lại đổi thành TSP_164 và UQ_87. Bốn TLC lịch sử vẫn thuộc phạm vi người duyệt chung, cần đo lại vì lượt PASS thiếu artifact. RECORDED không mặc định là chưa chạy hoặc PASS. Đầu việc chỉ đóng khi đủ điều kiện ghi trong DISPOSITION.json. Đối chiếu điều kiện đóng cùng ngày: đóng 2 đầu việc hồ sơ (giữ RECORDED), còn mở 300. Chi tiết: [QUEUE-CLOSURE.json](results/catalog-disposition-20261023/QUEUE-CLOSURE.json).
+
+### QA D-94 — 27/10/2026
+- Quy tắc mới áp mọi case cùng hành vi: phát biểu chỉ gửi, không Sửa/Thu hồi; nội dung bắt buộc; sau kết thúc điểm danh không điểm danh hộ; chỉ định chỉ chọn người. Lịch mặc định Tuần, F5 về mặc định, hiển thị theo múi giờ máy; qua đêm đủ hai ngày, nhiều ngày thành dải. Chi tiết [D-94](decisions.md#d-94).
+- DHP_75/76 đã đo PASS; DHP_84 đã đo, mặc định chọn Phiên và có Phiên/ND1/ND2, giữ RECORDED. [Kết quả và bằng chứng](results/qa-confirm-20261027/REPORT.md).
+- Khi lên danh sách confirm phải đối chiếu decisions.md và QA-DECISIONS.json; không lọc riêng BLOCKED/RECORDED. Telex theo D-80 và kinh/vĩ độ theo D-81 không đưa lại danh sách hỏi.
+
+### Đối soát trạng thái QA — 27/10/2026
+- Chốt có đủ quan sát/bằng chứng được chuyển PASS/FAIL ngay, không chỉ gắn askAgain=false. Quyết định và lần đo được lưu riêng; không tự tạo PASS cho case chưa đo. [Kết quả đối soát](results/qa-status-reconcile-20261027/REPORT.md).
+- Đã xác nhận nghiệp vụ nhưng còn thiếu phép đo: [10 việc cần đo](pending/d94-can-do-lai.md). [Ba Potential Failure theo D-94 cần xét](pending/d94-potential-failures.md); không tạo ticket tự động.
+- Telex, kinh/vĩ độ và nhắn tin phase sau được đánh scope EXCLUDED, Not test; không tiếp tục để BLOCKED. Tổng catalog hiện tại tính từ số ID thực tế.
+
+### Xóa case đã bỏ — 28/10/2026
+- D-95: xóa 29 case Telex và kinh/vĩ độ khỏi testcase nguồn và Excel; ID không dùng lại, kết quả cũ giữ trong lịch sử. Nhắn tin phase sau vẫn giữ. [Danh sách và đối soát](results/retire-cases-20261028/REPORT.md).

@@ -92,11 +92,6 @@ module.exports = function apply(sheets) {
     tc.steps = s(['Bấm «Thêm mới»', 'Nhập Tên `QA-AUTOTEST ' + id.replace('HKG_', '') + ' <RUN_ID>`, ' + nhan + ' = `' + v + '`, bấm ra ngoài ô', 'Đọc giá trị trong ô và chữ dưới ô', 'Bấm Lưu', 'Gõ `QA-AUTOTEST ' + id.replace('HKG_', '') + ' <RUN_ID>` vào ô tìm → Enter']);
     tc.expectedResult = '3. Spec ' + ref + ': báo lỗi, không lưu — ' + PENDING('Q-HKG-58', 'Observed ô tự kẹp về ' + kep) + '\n5. Không có dòng nào, hoặc có dòng với ' + nhan + ' = ' + kep + ' (ghi lại); ' + nhan + ' lưu = ' + v + ' → Failed; ' + SC_PH;
   };
-  toaDo('HKG_PH_73', 'Kinh độ', '180.0000001', '180', 'CHPH_64');
-  toaDo('HKG_PH_74', 'Kinh độ', '-180.0000001', '-180', 'CHPH_64');
-  toaDo('HKG_PH_75', 'Kinh độ', '200', '180', 'CHPH_64 «Vui lòng nhập kinh độ từ -180 đến 180 độ!»');
-  toaDo('HKG_PH_82', 'Vĩ độ', '90.0000001', '90', 'CHPH_73');
-  toaDo('HKG_PH_83', 'Vĩ độ', '-91', '-90', 'CHPH_73 «Vui lòng nhập vĩ độ từ -90 đến 90 độ!»');
 
   // ── #14 · người đã chọn không còn trong dropdown (LPH_62/65/71) ──
   const l102 = L.get('HKG_LPH_102');
@@ -261,7 +256,7 @@ module.exports = function apply(sheets) {
   const R12 = {
     HKG_LPH_61: { 2: 3 }, HKG_LPH_69: { 2: 3, 3: 4 }, HKG_LPH_92: { 1: 2, 2: 3 }, HKG_LPH_97: { 1: 2, 2: 3 }, HKG_LPH_99: { 2: 3, 4: 5 },
     HKG_LPH_105: { 2: 3 }, HKG_LPH_106: { 2: 3, 3: 4 },
-    HKG_PH_49: { 2: 3, 4: 5 }, HKG_PH_62: { 2: 3, 3: 4 }, HKG_PH_68: { 2: 3 }, HKG_PH_76: { 1: 2, 2: 3, 3: 4 }, HKG_PH_84: { 1: 2, 2: 3, 3: 4 },
+    HKG_PH_49: { 2: 3, 4: 5 }, HKG_PH_62: { 2: 3, 3: 4 }, HKG_PH_68: { 2: 3 },
     HKG_PH_86: { 1: 2, 2: 3 }, HKG_PH_87: { 1: 2, 3: 4 }, HKG_PH_88: { 2: 3 }, HKG_PH_89: { 2: 3 }, HKG_PH_90: { 2: 3 }, HKG_PH_99: { 2: 3, 3: 4, 4: 5 },
     HKG_KM_74: { 2: 3 }, HKG_KM_90: { 1: 2, 2: 3 }, HKG_KM_97: { 2: 3, 3: 4 }, HKG_KM_101: { 1: 2, 2: 3, 3: 4 }, HKG_KM_102: { 1: 2, 2: 3 },
     HKG_KM_103: { 2: '2–3' }, HKG_KM_107: { 1: 2, 2: 3 }, HKG_KM_109: { 2: 3, 3: 4 }, HKG_KM_111: { 1: 2, 3: 4 }, HKG_KM_112: { 2: 3 }, HKG_KM_119: { 3: 4 },

@@ -183,3 +183,28 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 - Kết quả mới supersedes blocker cũ của PLP_17/PLP_21: cả hai PASS sau khi định vị đúng hai select đồng bộ và thêm thủ công Chủ trì/Thành viên.
 - PLP_05/14 đọc lại vẫn `Độc lập` sau PUT phiên HTTP 200; hiện là Potential Failure chờ QA xác nhận mapping nghiệp vụ. Không tạo ticket.
 - PLP_07 readback G2 cũng `Độc lập`; PLP_32 không tạo được phiếu (PUT 502), nên chưa đo thao tác xóa. Xem báo cáo và từng source trước khi phân loại tiếp.
+
+### N-20 · HKG_LPH_101 — chọn chủ trì thứ hai thì thay người trước
+
+**QA:** 26/10/2026. Đóng [#8465](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8465), state Done. Xóa L-83 khỏi BUG-LIST.
+
+**Vì sao không phải bug:** QA thử tay: tick một chủ trì rồi chọn người khác thì người sau thay người đầu, không hiện hai thẻ. Ảnh mở Sửa ngày 12/10 cũng chỉ còn một thẻ. Runner ghi «chọn 2 người» là đọc nhầm thao tác bấm hai lần. Đúng nguyên tắc chỉ một chủ trì.
+
+### N-21 · HKG_KM_42 — đóng tìm kiếm nâng cao vẫn giữ Đơn vị
+
+**QA:** 26/10/2026, sửa lại sau khi nói nhầm fail. Đóng [#8467](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8467). Xóa L-85.
+
+**Vì sao không phải bug:** Đóng panel rồi mở lại còn «Sở» đúng với D-31 R-2: panel tìm kiếm nâng cao giữ giá trị trong phiên làm việc.
+
+### N-22 · HKG_DHP_09 — icon thanh đáy không có tooltip
+
+**QA:** 27/10/2026. Đóng [#8494](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8494). Xóa L-100.
+
+**Vì sao không phải bug:** QA chốt không cần tooltip cho icon thanh công cụ đáy phòng họp.
+
+
+
+### N-23 · D-94 — kỳ vọng cũ không còn áp dụng, 27/10/2026
+- Nhãn: Testcase Issue. QA chấp nhận MC_67 placeholder Lọc theo vai trò, DHP_85 chọn đơn, DBP_06 chỉ Mở rộng, DBP_69 không có ô nội dung chỉ định, LH_23 giữ ngữ cảnh, LH_25 F5 về mặc định, LH_29 theo múi giờ. Không log thiếu các hành vi mà QA không yêu cầu.
+- Đăng ký phát biểu sau gửi không được Sửa/Thu hồi/Hủy; các case DBP_29/30/50/95/96/99 đã đổi sang kiểm không có thao tác đó. Không áp quy tắc này lên diễn biến thông thường.
+- Đây là căn cứ sửa testcase, không tạo PASS mới cho phép đo chưa thực hiện.

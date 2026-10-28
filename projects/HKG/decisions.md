@@ -664,3 +664,214 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - D-61 (không có tên chủ đề mặc định) không còn đối tượng. Nhóm gốc mặc định tên «Tài liệu chung», đổi tên được, không xóa được. D-74 là xóa chủ đề có tài liệu; nhóm người tạo thì xóa kèm file sau xác nhận, file không về nhóm gốc.
 - Cùng ngày, QA yêu cầu bổ sung nốt rule của bản 22/10 vào case mới: tự động duyệt theo nội dung, thư ký tải lên, người duyệt và người chuẩn bị của nội dung, người duyệt chung, đồng bộ thành phần nội dung, Từ chối, Hủy gửi, tải khi Chờ duyệt và Đang họp, thông báo sau công bố, tìm nhóm, tải zip, xóa nhóm thì file gốc kho cá nhân về chưa gửi. Không thấy công tắc đồng bộ thành phần thì Blocked theo Q-HKG-154. Không có bản mobile thì case mobile Blocked.
 - Cùng ngày, QA yêu cầu bổ sung tiếp 19 chỗ còn thiếu của ma trận và màn hình: đồng bộ mặc định của nhóm mới, nhóm ở cấp nội dung, trùng tên khác phạm vi, ban điều hành khi tắt đồng bộ, người truy cập, người chuẩn bị không duyệt, đơn vị chuẩn bị, người ngoài phiên, xem trên thông tin và tham dự, cây Quản trị, thư viện cá nhân, đổi tên file, gửi duyệt lúc nháp và đang họp. Người ngoài phiên dùng `nguoi_uy_quyen`, không gán vào phiên. Đơn vị chuẩn bị Blocked khi chưa có gán D-26.
+
+### D-79 · Sáu nguyên tắc lưới, tìm kiếm và modal — 26/10/2026
+- **Chốt:** QA, 26/10/2026. Áp mọi màn. Lệch nguyên tắc là bug. Đo được và khớp thì không đưa lại danh sách hỏi.
+- **Bố cục:** số đo hiện có (chiều cao nút, thẳng hàng) được chấp nhận, không đòi ngưỡng pixel. HKG_LPH_02 không phải bug.
+- **Chọn tất cả:** tick mọi dòng trên mọi trang. Trang sau không được tick là bug. Thay câu «Tất cả chỉ áp trang hiện tại» của D-31 R-3. Khớp D-41. Bổ sung HKG_LPH_23, HKG_PH_20, HKG_KM_15 vào L-82.
+- **Chuyển trang:** phải giữ check. Bỏ check khi chuyển trang là bug. Thay câu «chuyển trang không giữ check» của D-31 R-3. HKG_LPH_24, HKG_PH_21, HKG_KM_16 giữ check, không phải bug.
+- **Làm mới:** phải bỏ check. Không bỏ là bug. Giữ vế Làm mới của D-31 R-3. Bổ sung HKG_LPH_27 vào L-76.
+- **Tìm kiếm:** không phân biệt HOA/thường và không phân biệt dấu. Có kết quả đúng là Pass. Gõ không dấu mà không hiện bản ghi có dấu là bug. Khớp D-41. HKG_LPH_33, HKG_PH_38, HKG_KM_34 đúng. HKG_LPH_96 lệch, bổ sung vào L-54.
+- **Ô tìm 500 ký tự:** giữ đủ, không lỗi là Pass. Không đặt ngưỡng mới. HKG_LPH_41, HKG_PH_36, HKG_KM_33, HKG_DSP_50.
+- **Trùng tên khác dấu:** không được coi là trùng. Chặn `Hop` vì đã có `Họp` là bug. Lưu được cả hai là đúng. HKG_LPH_77 đúng.
+- **Bấm ra ngoài modal đang nhập:** chưa nhập thì đóng; đã nhập thì hiện popup xác nhận. Không theo là bug. Bổ sung HKG_LPH_114, HKG_KM_120, HKG_TSP_17 vào L-77. Popup xóa không thuộc nguyên tắc này.
+
+### D-80 · Khoảng trắng, chủ trì một người, thành phần và quyền màn danh mục — 26/10/2026
+- **Chốt:** QA, 26/10/2026.
+- **Toàn khoảng trắng:** trường chỉ gồm khoảng trắng phải báo lỗi và không cho lưu. Không báo lỗi mà vẫn lưu là bug. Khoảng trắng không gãy của HKG_TSP_41 đã bị chặn, đúng. Ký tự rộng bằng 0 vẫn lưu được, ghi L-84 #8466. HKG_LPH_80 nối các ký tự đó sau một tên thật, không phải trường toàn khoảng trắng.
+- **Telex:** bỏ mọi case gõ Telex khỏi danh sách hỏi. Không chấm, không log.
+- **Chủ trì mặc định:** chỉ 1 người. Chọn được người thứ hai là bug. Chọn 1 xong thì đóng danh sách. HKG_LPH_101 chọn được 2 và toast thành công, ghi L-83 #8465. Chưa có phép đo riêng cho việc danh sách không đóng sau khi chọn 1.
+- **Người tham gia:** được nhiều người, gồm cả cá nhân và đơn vị. HKG_LPH_103 đã đo: có «Sở Tài chính», mở lại thấy cả cá nhân và đơn vị. Pass. Lượt trước ghi «chưa có kết quả» vì sổ trạng thái không chép actual; RESULT.json có.
+- **Bỏ hết thẻ một ô:** HKG_LPH_107 QA manual Pass.
+- **Trùng vai:** chọn Chủ trì là A thì dropdown Thư ký không còn A. HKG_LPH_109 đo đúng điều đó, Pass. Không chạy case Chủ trì A và Thư ký A.
+- **Hai tab cùng sửa một loại:** HKG_LPH_129 Pass.
+- **Đóng popup Sửa loại phiên họp** trên màn danh sách: QA manual thấy nút X và đóng được, Pass. HKG_LPH_132 là popup xóa, không lấy làm bug.
+- **Quyền mở Loại phiên họp:** `thanh_vien` bị chuyển `/auth/unauthorized`, chữ «Không đủ quyền truy cập», không có lưới và không có Thêm mới (HKG_LPH_143). `quan_ly` mở được màn, thấy Thêm mới, Sửa, Xóa (HKG_LPH_144; HKG_PQ_06 dòng=10, nút Thêm=1). Không có tài khoản «chỉ xem», nên HKG_LPH_149 chưa chạy được. Cùng kiểu chặn với `chu_tri`, `thu_ky`, `ho_tro`, `nguoi_duyet_tl`, `nguoi_uy_quyen` ở HKG_PQ_01 đến HKG_PQ_05.
+
+### D-81 · Màn nhỏ, trình duyệt, mã phòng, kéo thả và nút X — 26/10/2026
+- **Chốt:** QA, 26/10/2026.
+- **Màn nhỏ:** HKG_LPH_151 giữ R-15, chỉ ghi nhận, không chấm lỗi. QA không phải làm thêm. 768 và 375 vẫn có nút Thêm mới và mở được form; bộ đếm dòng lưới = 0.
+- **Trình duyệt:** QA yêu cầu tự mở và chạy. 26/10/2026, admin_A, https://hopkhonggiay.ddns.net/admin/meetings/types, tenant imeeting. Chrome 155, Edge 156, Firefox 153 đều vào đúng danh sách, 6 dòng, có nút Thêm mới. Mỗi trình duyệt tạo một loại `QA-AUTOTEST`, toast «Thêm mới loại phiên họp thành công», tìm lại còn 1, xóa xong đọc lại còn 0. Self-test dụng cụ đo 29/29. Ảnh trong `results/browser-lph-20261026/`.
+- **Nhãn ô Tên:** bấm nhãn «Tên loại phiên họp» trong form Thêm thì focus vào ô `name`, nhãn gắn `for="name"`. Viền ô nhìn thấy màu xanh. Không chạy Lighthouse, không chấm điểm vì R-15 không chấm WCAG.
+- **Thứ tự phòng mới:** HKG_PH_09 Pass. Phòng mới đứng đầu trang 1.
+- **Nút trang:** HKG_PH_10 Pass. Một trang thì không có trang cuối riêng.
+- **Kinh độ, vĩ độ:** bỏ mọi case này khỏi danh sách hỏi. Không chấm, không log.
+- **Kéo thả sơ đồ:** HKG_PH_98 Pass theo D-69. Thả JPG không hiện xem trước không phải bug, vì chỉ cần chọn file.
+- **Nút X:** chỉ popup sửa (và form thêm cùng loại) có nút X. Popup xóa không có X là đúng, áp Phòng họp, Phiên họp và các màn danh mục. HKG_LPH_132, HKG_PH_134, HKG_KM_134 khớp, Pass. Form Thêm loại phiên họp mở ngày 26/10/2026 có nút X.
+
+### D-82 · Chủ trì thay người, sơ đồ, khách mời — 26/10/2026
+- **Chủ trì:** chọn người thứ hai thì thay người đang chọn, không hiện hai thẻ. HKG_LPH_101 không phải bug. Đóng #8465. Sửa kết luận bug của D-80 cho case này.
+- **HKG_PH_145:** đã tạo SVG 47.185.838 byte và tải vào Thư viện cá nhân ngày 26/10/2026. Hộp tải hiện «45.0 MB» và chữ đỏ «Loại tệp không được phép». File không vào thư mục. QA yêu cầu log, L-87 #8471 Priority 3, file SVG đã đính kèm.
+- **SĐT:** dấu `+` ở đầu hợp lệ, ví dụ Việt Nam `+84`. HKG_KM_64 nhập `+84912345678` thì báo «Chỉ được nhập số», không lưu. L-86 #8470 Priority 3.
+- **HKG_PH_150:** bỏ bước kéo thư mục. Phần kéo ảnh Pass. Đã sửa câu chữ trong `tc-data/phat-sinh-r1.js` và `testcase_HKG.xlsx`.
+- **Tìm kiếm nâng cao:** HKG_KM_42 Pass. Đóng panel rồi mở lại vẫn còn «Sở» là đúng. Giữ câu của D-31 R-2. QA nói nhầm fail lúc 11:41, sửa lại lúc 11:52. Đóng #8467. Xóa L-85.
+- **Pass:** HKG_KM_55 họ tên toàn số vẫn lưu. HKG_KM_89 email biên và email trùng. HKG_KM_106 đơn vị và chức vụ 128 ký tự. HKG_KM_117 và HKG_KM_118 QA manual Pass.
+- **HKG_KM_115 Pass.** JPG khoảng 5,2MB và PNG 1×1 đều hiện xem trước, không báo lỗi.
+
+### D-83 · SĐT mã vùng và sơ đồ SVG lớn — 26/10/2026
+- QA chốt 26/10/2026: số điện thoại được bắt đầu bằng dấu `+` rồi mã vùng. `+84` là hợp lệ. Không báo «Chỉ được nhập số» cho dấu `+` ở đầu. HKG_KM_64 lệch, L-86 #8470.
+
+### D-84 · Khách mời theo quyền, thứ tự danh sách phiên, lọc ngày — 26/10/2026
+- **Pass:** HKG_KM_128. `thanh_vien` và `quan_ly` mở thẳng Khách mời đều vào `/auth/unauthorized`, lưới 0 dòng, không có Thêm mới.
+- **Pass:** HKG_DSP_13 phiên vừa tạo đứng đầu trang 1. HKG_DSP_14 bấm 6 tiêu đề cột không đổi thứ tự dòng. HKG_DSP_15 lọc 11 phiên thì nhãn «1-10 / 11», trang 1 có 10 dòng.
+- **Lọc ngày:** chỉ chọn Thời gian bắt đầu, hoặc chỉ chọn Thời gian kết thúc, thì danh sách chưa lọc theo ngày. Chọn cả hai ô cùng lúc thì ra đúng. QA thử tay 26/10/2026. HKG_DSP_64 và HKG_DSP_65 là bug, L-88 #8472 Priority 3.
+- **Pass:** HKG_DSP_66 ngày lọc lệch nhau không báo lỗi. HKG_DSP_68 ô lọc chặn luôn ngày không tồn tại. HKG_DSP_69 QA manual Pass.
+- **HKG_DSP_80 Pass.** QA xác nhận 26/10/2026: `thanh_vien` là thành phần phiên Công bố thì thấy phiên đó trên Danh sách phiên họp. Vế «thanh_vien 0 dòng ở danh sách» của D-32 không còn áp cho case này. `ho_tro` giữ nguyên D-32.
+- **HKG_TSP_22 Pass.** Gõ «thuong ky» và «THƯỜNG KỲ» đều ra «Thường kỳ». Khớp nguyên tắc tìm không phân biệt dấu và hoa thường.
+- **HKG_TSP_16** đóng form Thêm phiên đã nhập mà không hỏi xác nhận. Gắn thêm vào L-77 #8443, không tạo ticket mới.
+
+### D-85 · Nút Xóa, đăng xuất tab, dấu sao Loại phiên, trùng phòng — 26/10/2026
+- **Pass:** HKG_DSP_83. `quan_ly`, `chu_tri`, `thu_ky`, `thanh_vien` không có nút Xóa trên thanh công cụ danh sách phiên.
+- **Pass:** HKG_DSP_87. Đăng xuất ở tab khác thì tab còn lại cũng hết phiên, nên không còn nút Đăng xuất.
+- **Pass:** HKG_TSP_14. F5 khi đang thêm phiên thì form vẫn còn, không tạo phiên.
+- **Pass:** HKG_TSP_38. Tiêu đề có emoji lưu được và mở lại vẫn còn emoji.
+- **HKG_TSP_23:** dấu X cuối ô Loại phiên họp xóa được lựa chọn. Loại phiên họp là bắt buộc nhưng nhãn không có dấu *. L-89 #8475 Priority 3.
+- **Pass:** HKG_TSP_49. Dấu X cuối ô Địa điểm xóa được lựa chọn. QA manual.
+- **HKG_TSP_51:** hai phiên cùng phòng 202, cùng 09:00–11:00 ngày mai, cả hai lưu thành công, không cảnh báo. Lệch D-33 R-28. L-90 #8476 Priority 3.
+- **Pass:** HKG_TSP_05. QA 26/10/2026 lấy expected theo UI hiện tại. Form Thêm phiên chỉ có «Cấu hình nâng cao» là thanh gập. Phòng, thời gian và thành phần luôn hiện. Đã sửa câu chữ trong `tc-data/tsp.js` và `testcase_HKG.xlsx`.
+- **Pass:** HKG_TSP_09. Lưu đủ vai và hai nội dung, mở lại còn dữ liệu. Không có công tắc «Chuẩn bị tài liệu sau khi công bố» trên form hiện tại. Giờ nội dung nằm trong khung giờ phiên.
+- **Pass:** HKG_TSP_39. Dán tiêu đề hai dòng thì lưu thành một dòng, xuống dòng thành khoảng trắng.
+- **Pass:** HKG_TSP_120. Nội dung nằm ngoài khung giờ phiên thì toast «Vui lòng kiểm tra thông tin của nội dung số 1», không tạo phiên. Khớp cách form chặn ở HKG_TSP_09.
+
+### D-86 · Timeline phòng, giờ mặc định, hai tab và quyền vòng đời — 26/10/2026
+- **Pass:** HKG_TSP_52. Dropdown Địa điểm giữ như hiện tại, không cần timeline.
+- **Pass:** HKG_TSP_53. Ngày giờ mặc định hiển thị thời điểm hiện tại, kết thúc sau 4 giờ.
+- **Đổi thời gian bắt đầu:** ngày và giờ kết thúc giữ nguyên. Nếu ngày hoặc giờ bắt đầu sau ngày hoặc giờ kết thúc thì báo lỗi tại ô kết thúc. HKG_TSP_76 tự đổi ngày kết thúc theo ngày bắt đầu. HKG_TSP_137 đổi bắt đầu 09:00 thành 10:00 thì kết thúc từ 11:00 thành 12:00. L-91 #8479 Priority 3.
+- **Pass:** HKG_TSP_93. Chọn một đơn vị ở Người tham gia, mở lại ô còn placeholder «Chọn Người tham gia».
+- **Một người một vai:** một người không giữ hai vị trí cùng lúc. HKG_TSP_101 lượt đo chọn hai người khác nhau ở Thư ký và Người hỗ trợ.
+- **Hai tab:** tab lưu sau trên cùng một phiên phải báo bản ghi đã có cập nhật và yêu cầu tải lại. HKG_TSP_142 cả hai tab đều toast thành công, tiêu đề cuối là bản tab 2. L-92 #8480 Priority 3.
+- **Hủy phiên:** thiếu lý do phải báo lỗi. HKG_VDP_30 hộp có nhãn «Lý do hủy *», không có câu báo lỗi, toast rỗng, phiên vẫn Công bố. L-93 #8481 Priority 3.
+- **Pass:** HKG_VDP_32. `quan_ly` được hủy phiên Công bố.
+- **Pass:** HKG_VDP_35. Bản nháp và Chờ duyệt không cần nút Hủy phiên họp.
+- **Pass:** HKG_VDP_63. Xóa phiên là xóa hẳn. Lưới 0 dòng, toast «Xóa thành công!», đọc lại không còn tiêu đề.
+- **Xóa của `quan_ly`:** HKG_VDP_66 bấm Xóa, toast rỗng, phiên vẫn còn. L-94 #8482 Priority 3.
+- **Pass:** HKG_VDP_72. `quan_ly` mở Bản nháp có Lưu, Gửi Duyệt, Đóng.
+- **Pass:** HKG_VDP_73. `chu_tri` mở Sửa đúng như đã đo: Bản nháp có Lưu, Gửi Duyệt, Đóng; Chờ duyệt có Lưu, Công bố, Từ chối, Đóng; Công bố có Lưu, Hủy phiên họp, Đóng.
+- **Pass:** HKG_VDP_04. Xóa tiêu đề rồi Gửi Duyệt thì toast «Tiêu đề không được để trống», phiên vẫn Bản nháp. 26/10/2026, `admin_A`, https://hopkhonggiay.ddns.net, commit `32ffb85`.
+- **Pass:** HKG_VDP_22. Đổi thời gian phiên Công bố, form còn «Gửi Duyệt» thay cho «Lưu». Gửi duyệt thành công, trạng thái Chờ duyệt. Khớp R-28.
+- **Pass:** HKG_VDP_23. Đổi địa điểm sang Phòng họp Ban Thường vụ (Phòng 101), Gửi duyệt thành công, trạng thái Chờ duyệt. Khớp R-28.
+- **Khách mời và nội dung trên phiên Công bố.** QA 26/10/2026 thu hẹp R-28: thêm khách mời thì phải duyệt lại. Thêm nội dung, giữ nguyên giờ phiên và địa điểm, thì không duyệt lại.
+- **Pass:** HKG_VDP_24. Thêm khách, form không còn «Lưu». Bấm «Gửi Duyệt» thì «Gửi duyệt phiên họp thành công», trạng thái Chờ duyệt.
+- **HKG_VDP_25 lệch.** Thêm nội dung trong khung giờ phiên. Form không còn «Lưu». Bấm «Gửi Duyệt» thì sang Chờ duyệt. Quy tắc vừa chốt: vẫn Công bố. L-99 #8489 Priority 3.
+- **HKG_VDP_26:** phiên Công bố đã có hai nội dung. Xóa nội dung thứ hai rồi Gửi Duyệt thì báo kiểm tra cả hai nội dung, phiên vẫn Công bố. Chưa đo xong bước xóa.
+
+### D-87 · Màn chờ và ủy quyền — 26/10/2026
+- **Pass:** HKG_MC_12. Người duyệt tài liệu được mời vẫn có Xác nhận tham gia, Ủy quyền thay mặt, Báo vắng.
+- **Pass:** HKG_MC_33. Xác nhận tham gia không cần hộp thoại hỏi lại và không cần toast.
+- **Pass:** HKG_MC_34. Sau xác nhận, lịch cá nhân chuyển sang trạng thái tham gia.
+- **Pass:** HKG_MC_35. Phiên Đang diễn ra vẫn xác nhận được và vào phòng được.
+- **HKG_MC_42 lệch.** Lý do vắng 5.000 ký tự lưu được, không báo giới hạn. Sửa theo D-90: phải toast giới hạn hoặc chặn nhập quá dài. Cùng L-102 #8496.
+- **Pass:** HKG_MC_44. Lý do vắng có emoji lưu được và còn hiện trên màn.
+- **Báo vắng khi đã ủy quyền:** trạng thái thành Vắng mặt và ủy quyền bị hủy. HKG_MC_53 đo đúng điều đó. Pass.
+- **Thông báo vắng:** chuông của người tạo phiên và của quản lý lịch đơn vị phải có lý do vắng. HKG_MC_56 và HKG_MC_100 không có. L-95 #8485 Priority 3.
+- **Pass:** HKG_MC_57. Sau Báo vắng, lịch cá nhân chuyển sang trạng thái vắng mặt.
+- **Pass:** HKG_MC_69. Lọc Thư ký rồi Hỗ trợ thì chỉ giữ Hỗ trợ.
+- **Lọc Khách mời:** phiên không có khách thì danh sách trống. HKG_MC_70 ô lọc không có lựa chọn «Khách mời». L-98 #8488 Priority 3.
+- **Pass:** HKG_MC_78. Tìm «Phòng Công nghệ thông tin» chỉ còn dòng đơn vị. QA chốt đúng vì phiên không có người của đơn vị đó cần hiện.
+- **Pass:** HKG_MC_88. Thành phần nội dung ND1 hiện Chủ trì, Thư ký, Thành viên, Hỗ trợ.
+- **Pass:** HKG_MC_89. Mục Thành phần tham dự có tìm theo tên và lọc theo vai trò. QA thấy trên màn.
+- **Pass:** HKG_MC_101. Đã Báo vắng thì còn Xác nhận tham gia và Ủy quyền. Báo lại không đổi được lý do cũ.
+- **Tìm phòng ban:** gõ tên phòng ban phải ra đơn vị. HKG_UQ_16 gõ «Phòng Công nghệ thông tin» không ra. L-96 #8486 Priority 3.
+- **Lưu ủy quyền chưa chọn người:** phải có toast và ngăn kéo vẫn mở. HKG_UQ_21 không toast và ngăn kéo đóng, server còn 0. L-97 #8487 Priority 3.
+- **Một người nhận một lúc:** ủy quyền cá nhân chỉ chọn được 1 người mỗi lần. HKG_UQ_22 chọn được 1, sau Lưu còn 1 ủy quyền. Pass.
+- **Pass:** HKG_UQ_25. Sau Lưu, người ủy quyền vẫn «Chưa phản hồi», có tên người thay mặt, và có Xác nhận tham gia, Chỉnh sửa người thay mặt, Báo vắng.
+
+### D-88 · Nhắn tin để phase sau; mất mạng được gửi lại — 26/10/2026
+- **Chốt:** QA, 26/10/2026, khi xác nhận các case Blocked/Recorded từ dưới sổ trạng thái lên.
+- **Chat:** icon «Trò chuyện» và mọi case nhắn tin chưa làm, để phase sau. Không chạy trong đợt này. Thiếu panel không phải Failed. Hỗ trợ không nằm trong câu này. Áp các case có vế nhắn tin, gồm HKG_NTH_01, HKG_NTH_03 đến HKG_NTH_43, HKG_NTH_54, HKG_NTH_56, HKG_NTH_57, HKG_NTH_59, HKG_NTH_60, HKG_NTH_63 và vế nhắn tin của case trộn. Câu chặn nằm ở `nth-chung.js`.
+- **HKG_NTH_60:** tin chưa gửi được lúc mất mạng thì khi có mạng gửi lại được, miễn không thành hai tin. Đã sửa câu chữ case. Vẫn không chạy cho đến khi có panel.
+- **HKG_NTH_53:** QA chưa chốt. Giữ case.
+- **HKG_NTH_61:** đúng. Giữ case hỗ trợ.
+- **HKG_NTH_62:** bỏ khỏi catalog. Không dùng lại ID.
+- **Phân quyền, câu giữ nguyên vì đúng (26/10):** HKG_PQ_17, HKG_PQ_18, HKG_PQ_19, HKG_PQ_23, HKG_PQ_24, HKG_PQ_25, HKG_PQ_26, HKG_PQ_27, HKG_PQ_35, HKG_PQ_57, HKG_PQ_61. HKG_PQ_20 / HKG_PQ_34 / HKG_PQ_21 / HKG_PQ_22 chốt lại ở D-91.
+
+### D-89 · Nhãn phiên, hai tab, ủy quyền và phòng họp — 26/10/2026
+- **Pass:** HKG_VDP_74. Các nút đã đọc đều có dấu. Cách viết hoa không thống nhất không phải lỗi.
+- **Hai tab:** tab 1 đã thay đổi thì tab 2, khi bấm một thao tác làm đổi bản ghi, phải hiện yêu cầu tải lại. Áp mọi case hai tab, gồm Công bố và Từ chối. Mở rộng câu «Hai tab» của D-86. Đóng hướng «chỉ ghi nhận» của Q-HKG-81 cho nhóm này.
+- **HKG_VDP_75 lệch.** Tab Công bố toast «Công bố phiên họp thành công», tab Từ chối toast «Từ chối phiên họp thành công», dòng cuối «Từ chối», không thấy câu tải lại. Cùng L-92 #8480. Đã cập nhật ticket và đính ảnh VDP_75 ngày 27/10/2026.
+- **HKG_VDP_82:** để chạy lại sau. Lượt cũ bấm nút quá 30 giây, chưa đo.
+- **Pass:** HKG_UQ_79. Không được ủy quyền cho đơn vị cũng đã được mời. Lượt đo «Đã ủy quyền» vẫn 0, dòng «Phòng Công nghệ thông tin · Đã được mời tham dự». Thu hẹp R-30: câu «cá nhân ủy quyền cho đơn vị cũng được mời: hợp lệ» không còn áp cho case này.
+- **Ủy quyền còn lại tự hủy:** nhận ủy quyền từ cả cá nhân và đơn vị trong cùng phiên, Đồng ý một cái thì cái còn lại tự hủy. HKG_UQ_81 đúng quy tắc này. Lượt đo lịch 0 sự kiện và ủy quyền còn 0, chưa dựng được hai ủy quyền.
+- **Tự kết thúc:** tới giờ kết thúc cấu hình thì phiên và nội dung phải tự kết thúc. HKG_DHP_28 sau giờ kết thúc status phiên = 3 nhưng nội dung còn [2]. L-101 #8495 Priority 3.
+
+### D-90 · Ủy quyền, nút màn chờ và giới hạn ký tự — 27/10/2026
+- **Chốt:** QA, 27/10/2026, lượt confirm 20 case sau HKG_UQ_25.
+- **Giới hạn ký tự:** ô lý do dài phải có toast giới hạn, hoặc chặn không cho nhập quá độ dài. Không cắt im lặng, không lưu dài vô hạn. HKG_UQ_38 chữ trên màn 213 sau khi nhập 5.000. HKG_DHP_58 lưu chuỗi dài trong phòng. HKG_MC_42 cũng lưu 5.000 không báo. L-102 #8496 Priority 3. Thay câu «thấy đúng 5.000» ở D-89 cho các ô lý do này. Áp các case lý do / chuỗi dài cùng kiểu, không hỏi lại từng màn.
+- **HKG_UQ_42 lệch.** Sau Từ chối vẫn còn nút Đồng ý ủy quyền. L-103 #8497 Priority 3.
+- **Sau Đồng ý và đã Tham gia:** không còn «Từ chối ủy quyền» và không còn «Tham gia phiên họp». HKG_UQ_44 còn cả hai. Cùng L-09 #8316, không tạo ticket mới.
+- **Pass:** HKG_UQ_45. Người đã Đồng ý không có nút ủy quyền tiếp.
+- **HKG_UQ_48 lệch.** Sau khi người nhận đã Đồng ý vẫn xóa được ủy quyền, không toast, người ủy quyền vẫn Tham gia. L-104 #8498 Priority 3.
+- **Pass:** HKG_UQ_54. Danh sách ủy quyền đơn vị 0/0 đúng với phép đo của case.
+- **Pass:** HKG_UQ_56. Chưa chọn người thì toast «Vui lòng chọn người tham dự làm đại diện đơn vị», ngăn kéo còn mở.
+- **Pass:** HKG_UQ_69. QL lịch hai đơn vị, phiên chỉ mời một đơn vị thì lịch đơn vị có 1 sự kiện.
+- **Pass:** HKG_UQ_70. Vừa mời cá nhân vừa mời đơn vị thì thấy cả lịch cá nhân và lịch đơn vị.
+- **Thu hồi khi chưa phản hồi:** người ủy quyền được xóa/thu hồi ủy quyền khi phía nhận còn «Chưa phản hồi». HKG_UQ_71 đúng quy tắc này. Lượt đo chưa bấm Xóa. Áp case cùng kiểu, không hỏi lại.
+- **Pass:** HKG_UQ_79. Đúng như đã đo.
+- **Người đã được mời:** không hiện trong danh sách để người khác ủy quyền. HKG_UQ_83 / đối chứng HKG_UQ_22 vẫn hiện kèm nhãn «Đã được mời tham dự». L-105 #8499 Priority 3. Áp list ủy quyền cá nhân cùng kiểu.
+- **Đã Xác nhận tham gia:** chỉ còn «Tham gia phiên họp». Không còn Ủy quyền thay mặt và Báo vắng. HKG_UQ_84 còn cả ba. L-106 #8500 Priority 3. Sửa Pass cũ của D-89. Áp màn chờ cùng kiểu.
+- **Pass:** HKG_DHP_03. Đã Báo vắng thì không vào phòng được, không còn nút Tham gia phiên họp.
+- **HKG_DHP_04 lệch.** Có nút Tham gia phiên họp nhưng bị khóa. Kỳ vọng bấm được và báo phiên chưa bắt đầu. L-107 #8501 Priority 3.
+- **HKG_DHP_09:** không cần tooltip. Đóng L-100 #8494. Không phải bug.
+- **Pass:** HKG_DHP_14. Panel Diễn biến mở rộng, đóng và mở lại được.
+- **Kết thúc phiên:** nội dung lấy kết thúc cùng phiên. HKG_DHP_18 sau Kết thúc phiên, trạng thái hai nội dung `[2, 2]` (cùng mã kết thúc). Pass.
+- **Thứ tự nội dung:** phải kết thúc nội dung 1 rồi mới bắt đầu nội dung 2 được. HKG_DHP_27 bấm Bắt đầu ND2 khi ND1 đang diễn ra: ND2 vẫn `0`, ND1 còn `1`, không toast. Không mở được ND2. Pass.
+
+### D-91 · Phân quyền trong phòng và ma trận UpdateSuper — 27/10/2026
+- **Chốt:** QA, 27/10/2026, sau lượt `w7-pq-room` và confirm case PQ.
+- **HKG_PQ_18:** đúng. Giữ câu case.
+- **HKG_PQ_19:** có ô «Nhập nội dung phát biểu…» là đúng (IMPACT §5.1). Câu «gửi rồi chưa thấy dòng» chỉ là quan sát lúc chạy: sau gửi, «Danh sách đăng ký phát biểu» vẫn trống trên ảnh — không phủ nhận ô. Không log bug chỉ vì câu quan sát đó.
+- **HKG_PQ_20:** Hỗ trợ mở được panel Ghi chú và Tài liệu trong phòng. MT-TG dòng 15 / 70–74 không tick cột Hỗ trợ → log bug (L-108). Áp cùng kiểu icon Ghi chú / Tài liệu của Hỗ trợ trên màn trong phòng.
+- **HKG_PQ_21:** bảng icon đáy đã chép: `chu_tri`/`thu_ky` có `solution` (Điều hành); `thanh_vien`/`ho_tro` có Điểm danh / Báo vắng, không có Điều hành. Đóng `pending/pq21-pq22-chua-chot.md`.
+- **HKG_PQ_22:** alias `quan_tri` = Người quản trị cuộc họp. Sheet «Thao tác cho màn quản trị» dòng 15–28 cột Người quản trị cuộc họp đã điền `x` (UpdateSuper làm được các thao tác quản trị liệt kê). Đóng Q-HKG-252 hướng ma trận trống.
+- **HKG_PQ_34:** chỉ **chủ trì** được Kết thúc nội dung và Kết thúc điểm danh. `thu_ky` Bắt đầu nội dung được; không có / không dùng được hai nút Kết thúc đó. Đã bỏ `x` cột Thư kí ở MT-TG dòng 57–58. `thu_ky` vẫn Kết thúc phiên họp được (HKG_PQ_35, MT-TG dòng 59). Áp case điều hành cùng kiểu, không hỏi lại từng màn.
+
+### D-92 · Quản trị tài liệu phiên — duyệt, trạng thái, công tắc — 27/10/2026
+- **Chốt:** QA, 27/10/2026, confirm case 11–20 sau HKG_DHP_28.
+- **HKG_TLC_51:** để check sau. Thẻ người duyệt chung chưa thấy nhãn «chưa tham gia».
+- **Phiên Đã hủy / Hoàn thành:** không còn Duyệt / Từ chối tài liệu và không đổi trạng thái thành phần. HKG_QTP_10 phiên Đã hủy vẫn còn Duyệt, Từ chối và bộ đếm Chờ duyệt 1/1. L-109 #8503 Priority 3. Áp panel quản trị cùng kiểu.
+- **Duyệt riêng:** duyệt nội dung và duyệt tài liệu là hai thao tác riêng. Duyệt theo nội dung không kéo trạng thái tài liệu thuộc nội dung đó. HKG_QTP_61 lượt đo cả hai file vẫn Chờ duyệt sau thao tác theo nội dung — khớp quy tắc mới. Sửa HKG_QTP_61, HKG_QTP_104.
+- **Người duyệt:** được duyệt tất cả tài liệu của phiên, không bị chặn theo chủ đề / nội dung được gán. HKG_QTP_63 đổi kỳ vọng; lượt cũ chưa dựng đủ dữ liệu. Áp phân quyền duyệt tài liệu cùng kiểu.
+- **Pass:** HKG_QTP_64. Tài liệu Chờ duyệt: chủ trì thấy; hỗ trợ không thấy.
+- **Pass:** HKG_QTP_65. Tài liệu Bị từ chối: hỗ trợ không thấy. Đóng hướng ghi nhận Q-HKG-150.
+- **Pass:** HKG_QTP_66. Tài liệu Đã duyệt giới hạn thành viên: đúng hướng đã đo.
+- **Pass:** HKG_QTP_67. Hạn truy cập đã qua: người được sửa vẫn thấy hướng đúng; thành phần khác không thấy.
+- **Pass:** HKG_QTP_68. Không có trạng thái «Bản nháp» / «Thu hồi» ở panel. Bộ đếm chỉ Đã duyệt · Từ chối · Chờ duyệt. Đóng hướng ghi nhận Q-HKG-151.
+- **Công tắc «Chuẩn bị tài liệu sau khi công bố»:** không còn trên UI hiện tại (đã chốt ở D-85 với HKG_TSP_09). HKG_QTP_69 kỳ vọng: form Sửa phiên và tab Tài liệu quản trị đều không có công tắc; còn → Failed. Cùng kiểu: HKG_TSP_105–109, HKG_TLC_94–97, HKG_TLP_58.
+
+### D-93 · Panel tài liệu, đồng bộ ND, ghi chú phòng — 27/10/2026
+- **Chốt:** QA, 27/10/2026, confirm 20 case sau HKG_QTP_69.
+- **Người chuẩn bị được Sửa / Xóa:** `thanh_vien` (người chuẩn bị) **có** «Chỉnh sửa» và «Xóa» trên tài liệu — kể cả tài liệu do `chu_tri` tải. Đường vào: menu «…» / «Thêm hành động» trên dòng (không bắt buộc nút riêng trên cột). Không có trong «…» → Failed. Thay QTTL_1 «không có Sửa/Xóa trên TL của chu_tri». Áp HKG_QTP_70, HKG_TLT_89 (vế TL của chu_tri), HKG_TLP_98 (vế TL2), và mọi màn tài liệu cùng kiểu — không hỏi lại từng màn.
+- **Xóa tài liệu của mình:** người chuẩn bị xóa được tài liệu mình tải khi Chờ duyệt và khi Bị từ chối. HKG_QTP_71 đúng hướng này. Vế Đã duyệt vẫn theo case riêng (HKG_TLC_87) nếu chưa chốt khác.
+- **UX «…»:** không có nút «Sửa» tách riêng thì vẫn đúng nếu «…» có «Chỉnh sửa»; Xóa cùng kiểu. Lượt đo «không có nút sửa/xóa» mà chưa mở «…» → chưa đủ, không Failed. Áp HKG_QTP_73, HKG_QTP_74 và case sửa/xóa dòng tài liệu cùng kiểu.
+- **Pass:** HKG_QTP_75. Xem và Tải xuống từ panel đúng (QA manual).
+- **HKG_QTP_80:** ô «Lọc theo vai trò» nằm ở panel **Quản trị phiên** › tab **Thành phần tham dự**, bên phải ô «Tìm kiếm theo tên» (không nằm trên form Sửa phiên). Lượt 27/10: Pass — lọc Thư ký + Hỗ trợ còn đúng hai vai, không còn thành viên.
+- **HKG_QTP_81:** Pass (27/10). Công tắc đồng bộ nằm trong form sửa ND (icon bút); mở form thấy chữ đồng bộ và switch.
+- **HKG_QTP_87:** khi phiên đã Bắt đầu / đang họp, vẫn **cho** đổi trạng thái tham dự (dropdown không khóa) — người vào muộn vẫn Tham gia / đổi được. Lượt 27/10: Pass — sau Bắt đầu, đổi được «Vắng mặt». Thay kỳ vọng «khóa khi Đang diễn ra». Áp panel Quản trị › Thành phần. Cập nhật HKG_PQ_65.
+- **Pass:** HKG_QTP_89. Lý do vắng toàn khoảng trắng = như để trống → không lưu. Đóng hướng ghi nhận Q-HKG-153. Cùng kiểu ô lý do bắt buộc (D-31 R-22).
+- **Ghi chú trong phòng HKG_GCN_68–78:** lượt đo BLOCKED vì envGate «không thêm được chủ đề» (batch còn phụ thuộc bước dựng chủ đề). Bản thân case ghi chú không hỏi chủ đề. Đang bỏ chủ đề trên sản phẩm → giữ BLOCKED tới khi sửa bước dựng / chạy lại không phụ thuộc chủ đề; không Failed sản phẩm ghi chú.
+
+
+
+### D-94 · Điểm danh, phát biểu và lịch — 27/10/2026
+- **Chốt:** QA trong hội thoại confirm 20 case, yêu cầu sửa cả case liên quan cùng hành vi, không hỏi trùng chỉ khác màn.
+- **MC_67:** chấp nhận placeholder Lọc theo vai trò và sáu vai trò; không bắt buộc Chọn tất cả mặc định.
+- **Điểm danh:** sau Kết thúc điểm danh không được điểm danh hộ nữa (HKG_DHP_61); áp các màn điểm danh hộ cùng phạm vi. Phân biệt với cho đổi trạng thái khi đang họp theo D-93.
+- **Cần đo lại:** HKG_DHP_75, HKG_DHP_76, HKG_DHP_84; chưa đo thì không chấm. Hai nội dung phải có tập người khác nhau, verify đã lưu trước khi đo; đọc ô Nội dung thực tế, không regex toàn trang.
+- **Popup Thêm thành phần:** Nội dung chọn đơn (HKG_DHP_85).
+- **Panel Diễn biến:** chỉ cần Mở rộng, không bắt buộc nút Trình chiếu riêng (HKG_DBP_06).
+- **Phát biểu:** chỉ gửi, không Thu hồi/Hủy đăng ký hoặc Sửa sau gửi. Áp HKG_DBP_29, HKG_DBP_30, HKG_DBP_50, HKG_DBP_95, HKG_DBP_96, HKG_DBP_99 và màn cùng đối tượng; không áp lên diễn biến thông thường. Case #9 xử lý theo #8, không cần hỏi riêng. Nội dung rỗng không được gửi (HKG_DBP_43); khoảng trắng theo D-80.
+- **Điều hành phát biểu:** được duyệt thêm và được chỉ định người tiếp theo khi đang có người phát biểu (HKG_DBP_54, HKG_DBP_68). Chỉ định chỉ chọn người, không có ô nội dung (HKG_DBP_69, HKG_DBP_73, HKG_DBP_75).
+- **Lịch:** Year bấm ngày chuyển Day (HKG_LH_17); mặc định Week/Tuần (HKG_LH_20); Month sang Day giữ ngữ cảnh được (HKG_LH_23); F5 về Tuần hiện tại mặc định (HKG_LH_25); giờ theo múi giờ máy (HKG_LH_29). Áp lịch cá nhân và đơn vị cùng component.
+- **Qua đêm / nhiều ngày:** phiên qua đêm hiện trên cả hai ngày ở Week/Month/Agenda (HKG_LH_30); phiên nhiều ngày là dải xuyên ngày (HKG_LH_31). Bộ đếm DOM cũ không đủ để kết luận mất sự kiện.
+- **Kết quả và quyết định khác nhau:** xác nhận kỳ vọng không tự tạo PASS; giữ kết quả lịch sử và ghi trạng thái đã chốt riêng. Chỉ lượt đo mới đủ bằng chứng mới thay verdict.
+
+#### D-94 — kết quả đo lại 27/10/2026
+- HKG_DHP_75 PASS: ND1 có Thành viên, không có Hỗ trợ. HKG_DHP_76 PASS: chọn ND1+ND2 có cả hai, readback hai tập người khác nhau.
+- HKG_DHP_84 đã đọc đúng ô Nội dung: mặc định là Phiên họp; danh sách có Phiên họp, ND1, ND2. Giữ RECORDED; QA chỉ yêu cầu đo lại, chưa chốt mặc định phải trống hay chọn Phiên. Không tự log bug.
+- Quy tắc lịch dùng chung được cập nhật thêm HKG_LH_01, HKG_LH_52, HKG_LH_58.
+
+### D-95 · Xóa hẳn case đã bỏ khỏi testcase — 28/10/2026
+- **Chốt:** QA yêu cầu case đã bỏ, ví dụ gõ bàn phím/Telex, phải xóa khỏi testcase thay vì giữ Not test.
+- Xóa 29 case: 4 case Telex theo D-80 và 25 case chỉ kiểm kinh/vĩ độ theo D-81. Không xóa case Tab/Enter, nhập Unicode hay accessibility còn thuộc phạm vi.
+- Xóa dòng Excel và định nghĩa nguồn hoạt động; không regenerate toàn bộ. Danh sách ID nghỉ tại testcases/imeeting/tc-data/retired-cases-20261028.json; không dùng lại ID.
+- Giữ lịch sử thực thi/registry và bản lưu dòng đã xóa để truy vết; loại khỏi catalog và số tổng hiện tại. Case nhắn tin để phase sau theo D-88 vẫn giữ, không đánh đồng với bỏ hẳn.

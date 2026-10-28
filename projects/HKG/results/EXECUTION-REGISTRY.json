@@ -24743,6 +24743,3431 @@
         "source": "Workbook / investigation.json"
       },
       "importedAt": "2026-10-23T11:04:27.074Z"
+    },
+    {
+      "id": "HKG_KL_15",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-kl-p2-2026-10-26T10-15-00/evidence/HKG_KL_15/HKG_KL_15__sau-tao.png"
+      ],
+      "source": "results/w6-kl-p2-2026-10-26T10-15-00/results.json",
+      "measuredAt": "2026-10-26T10:15:00.236Z",
+      "actual": "Request POST 200; hiện = «QA-AUTOTEST KL_15 202610261715 Kết luận phiên họp — ket luan»; sau F5 = «QA-AUTOTEST KL_15 202610261715 Kết luận phiên họp — ket luan».",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610261715",
+        "commit": "32ffb85",
+        "started": "2026-10-26T10:15:00.236Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 4 alias, phiên mẫu",
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_KL_26",
+      "status": "PASS",
+      "evidence": [
+        "results/w6-kl-p2-2026-10-26T10-28-37/evidence/HKG_KL_26/HKG_KL_26__sau-bam.png"
+      ],
+      "source": "results/w6-kl-p2-2026-10-26T10-28-37/results.json",
+      "measuredAt": "2026-10-26T10:28:37.510Z",
+      "actual": "Request ghi: POST 200; số dòng ngay sau = 1; sau F5 = 1.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610261728",
+        "commit": "32ffb85",
+        "started": "2026-10-26T10:28:37.510Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 4 alias, phiên mẫu",
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_DSP_72",
+      "status": "PASS",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-26T08-13-58/evidence/HKG_DSP_72/HKG_DSP_72__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-26T08-13-58/RESULT.json",
+      "measuredAt": "2026-10-26T08:15:19.442Z",
+      "actual": "nút 3 dòng=[[\"Quản trị\",\"Sao chép\",\"Sửa\",\"Xóa\"],[\"Quản trị\",\"Sao chép\",\"Sửa\",\"Xóa\"],[\"Quản trị\",\"Sao chép\",\"Sửa\",\"Xóa\"]]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "32ffb85",
+        "runId": "202610261513",
+        "token": "202610261513-P22252",
+        "start": "2026-10-26T08:13:58.642Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-26T08:15:19.442Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/ready-dsp-ui-2026-10-21T04-27-54/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_TSP_148",
+      "status": "FAIL",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-26T08-23-09/evidence/HKG_TSP_148/HKG_TSP_148__ket-qua.png"
+      ],
+      "source": "results/w2-tsp-rest-2026-10-26T08-23-09/RESULT.json",
+      "measuredAt": "2026-10-26T08:27:43.111Z",
+      "actual": "[HKG_TSP_148] toast=Gửi duyệt phiên họp thành công · nguồn=6 QA-AUTOTEST U247_KEEP Phòng Chờ duyệt  · bản sao=6 QA-AUTOTEST U247_KEEP Phòng Chờ duyệt ",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "32ffb85",
+        "runId": "202610261523",
+        "start": "2026-10-26T08:23:09.709Z",
+        "account": "admin_A",
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "T2",
+        "lane": "ui",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "sotSauDon": 0,
+        "sotIds": [],
+        "end": "2026-10-26T08:27:43.111Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_DSP_37",
+      "status": "PASS",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-26T08-21-54/evidence/HKG_DSP_37/HKG_DSP_37__ket-qua.png"
+      ],
+      "source": "results/w2-dsp-rest-2026-10-26T08-21-54/RESULT.json",
+      "measuredAt": "2026-10-26T08:22:54.537Z",
+      "actual": "cách bấm=aria · request odata/Meetings=5 · mã=[200,200,200,200,200] · dòng=10",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "32ffb85",
+        "runId": "202610261521",
+        "token": "202610261521-P2060",
+        "start": "2026-10-26T08:21:54.481Z",
+        "accounts": [
+          "admin_A",
+          "quan_ly",
+          "ho_tro"
+        ],
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "DSP-rest",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "envGate": "ĐẠT — mở /admin/meetings, có bearer",
+        "sotSauDon": 0,
+        "sotTieuDe": [],
+        "end": "2026-10-26T08:22:54.537Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "FAIL",
+        "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_TSP_39",
+      "status": "RECORDED",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-26T07-28-12/evidence/HKG_TSP_39/HKG_TSP_39__ket-qua.png"
+      ],
+      "source": "results/w2-tsp-rest-2026-10-26T07-28-12/RESULT.json",
+      "measuredAt": "2026-10-26T07:32:26.567Z",
+      "actual": "[HKG_TSP_39] Q-HKG-85: dán 2 dòng · toast=Thêm mới phiên họp thành công · API=\"QA-AUTOTEST TSP_39 202610261428 dòng 2\"",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "32ffb85",
+        "runId": "202610261428",
+        "start": "2026-10-26T07:28:12.481Z",
+        "account": "admin_A",
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "T2",
+        "lane": "ui",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "sotSauDon": 0,
+        "sotIds": [],
+        "end": "2026-10-26T07:32:26.567Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "RECORDED",
+        "source": "results/w2-tsp-rest-2026-10-21T03-54-16/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_TSP_05",
+      "status": "FAIL",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-26T07-28-12/evidence/HKG_TSP_05/HKG_TSP_05__ket-qua.png"
+      ],
+      "source": "results/w2-tsp-rest-2026-10-26T07-28-12/RESULT.json",
+      "measuredAt": "2026-10-26T07:32:26.567Z",
+      "actual": "[HKG_TSP_05] số header gập=1 · «Cấu hình nâng cao» gập=false mở lại=false",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "32ffb85",
+        "runId": "202610261428",
+        "start": "2026-10-26T07:28:12.481Z",
+        "account": "admin_A",
+        "loaiFixture": "QA-AUTOTEST U247_KEEP Loại",
+        "tier": "T2",
+        "lane": "ui",
+        "selfTest": "2/2 · lọc mẫu 4/4",
+        "urlHit": "https://hopkhonggiay.ddns.net/admin/meetings",
+        "sotSauDon": 0,
+        "sotIds": [],
+        "end": "2026-10-26T07:32:26.567Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w2-tsp-rest-2026-10-14T08-22-41/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_70",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-13-30/evidence/HKG_QTP_70/HKG_QTP_70__loi.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-13-30/RESULT.json",
+      "measuredAt": "2026-10-27T10:13:30.685Z",
+      "actual": "HKG_QTP_70 dừng vì lỗi dụng cụ hoặc dữ liệu: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271713",
+        "started": "2026-10-27T10:13:30.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (7 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-02-05/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_71",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-13-30/evidence/HKG_QTP_71/HKG_QTP_71__loi.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-13-30/RESULT.json",
+      "measuredAt": "2026-10-27T10:13:30.685Z",
+      "actual": "HKG_QTP_71 dừng vì lỗi dụng cụ hoặc dữ liệu: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271713",
+        "started": "2026-10-27T10:13:30.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (7 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-02-05/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_73",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-13-30/evidence/HKG_QTP_73/HKG_QTP_73__loi.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-13-30/RESULT.json",
+      "measuredAt": "2026-10-27T10:13:30.685Z",
+      "actual": "HKG_QTP_73 dừng vì lỗi dụng cụ hoặc dữ liệu: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271713",
+        "started": "2026-10-27T10:13:30.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (7 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-02-05/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_74",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-13-30/evidence/HKG_QTP_74/HKG_QTP_74__loi.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-13-30/RESULT.json",
+      "measuredAt": "2026-10-27T10:13:30.685Z",
+      "actual": "HKG_QTP_74 dừng vì lỗi dụng cụ hoặc dữ liệu: locator.click: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271713",
+        "started": "2026-10-27T10:13:30.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (7 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-02-05/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_80",
+      "status": "PASS",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-19-09/evidence/HKG_QTP_80/HKG_QTP_80__loc.png",
+        "results/w4-qtp-b-2026-10-27T10-19-09/evidence/HKG_QTP_80/HKG_QTP_80__sau-loc.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-19-09/RESULT.json",
+      "measuredAt": "2026-10-27T10:19:09.633Z",
+      "actual": "Tổng: 5 · Tham gia: 0/5 · Vắng mặt: 0/5 · Chưa phản hồi: 5/5 · rows=8 · QA-AUTOTEST QTP_TP 202610271719 || QA-AUTOTEST ND1 QTP_TP || QA-AUTOTEST QTP_TP 202610271719 || QT QA-AUTOTEST Thư ký - QA-AUTOTEST Đơn vị test HKG Email: <email> Thư ký Chưa phản hồi || QH QA-AUTOTEST Hỗ trợ - QA-AUTOTEST Đ",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271719",
+        "started": "2026-10-27T10:19:09.633Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (2 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-07-03/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_87",
+      "status": "PASS",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-19-09/evidence/HKG_QTP_87/HKG_QTP_87__dang-dien-ra.png",
+        "results/w4-qtp-b-2026-10-27T10-19-09/evidence/HKG_QTP_87/HKG_QTP_87__sau-doi.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-19-09/RESULT.json",
+      "measuredAt": "2026-10-27T10:19:09.633Z",
+      "actual": "status=ANNOUNCED; locked=false; changed=true; row=QT QA-AUTOTEST Thành viên - QA-AUTOTEST Đơn vị test HKG Email: <email> Người tham dự Vắng mặt Vắng mặt; opts=Chưa phản hồi|Đã điểm danh|Tham gia|Vắng mặt",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271719",
+        "started": "2026-10-27T10:19:09.633Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (2 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-07-03/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_QTP_81",
+      "status": "PASS",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-27T10-13-30/evidence/HKG_QTP_81/HKG_QTP_81__list.png",
+        "results/w4-qtp-b-2026-10-27T10-13-30/evidence/HKG_QTP_81/HKG_QTP_81__form-sua.png"
+      ],
+      "source": "results/w4-qtp-b-2026-10-27T10-13-30/RESULT.json",
+      "measuredAt": "2026-10-27T10:13:30.685Z",
+      "actual": "opened=true; hasText=true; switches=7",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610271713",
+        "started": "2026-10-27T10:13:30.685Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thu_ky",
+          "thanh_vien",
+          "ho_tro",
+          "nguoi_duyet_tl"
+        ],
+        "commit": "32ffb85",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "selftest": "ĐẠT — measurement-integrity (29 đạt), alias + fixture + BASE",
+        "envGate": "ĐẠT — admin_A vào được Trang chủ, API by-username 200",
+        "hygiene": "vệ sinh dữ liệu: SẠCH (7 mẫu)"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w4-qtp-b-2026-10-21T06-07-03/RESULT.json"
+      },
+      "importedAt": "2026-10-27T10:27:29.351Z"
+    },
+    {
+      "id": "HKG_DHP_75",
+      "status": "PASS",
+      "actual": "Readback đã xác nhận ND1 chỉ có thanh_vien, ND2 chỉ có ho_tro (ngoài ban điều hành). Lọc ND1: thanh_vien=true, ho_tro=false; dòng=[\"QC QA-AUTOTEST Chủ trì - QA-AUTOTEST Đơn vị test HKG Email: [email]ủ trì\",\"QT QA-AUTOTEST Thư ký - QA-AUTOTEST Đơn vị test HKG Email: [email]ư ký\",\"QT QA-AUTOTEST Thành viên - QA-AUTOTEST Đơn vị test HKG Email: [email]ười tham dự\",\"NM [người dùng] - Văn phòng UBND tỉnh Email: [email]ười tham dự\"]",
+      "source": "results/d94-remeasure-2026-10-27T11-29-02-514Z/RESULT.json",
+      "evidence": [
+        "results/d94-remeasure-2026-10-27T11-29-02-514Z/evidence/HKG_DHP_75-sau-loc.png",
+        "results/d94-remeasure-2026-10-27T11-29-02-514Z/HKG_DHP_75-assignments.json"
+      ],
+      "measuredAt": "2026-10-27T11:31:02.933Z",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "commit": "32ffb85",
+        "started": "2026-10-27T11:29:02.650Z",
+        "account": "admin_A,chu_tri",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "/assets/app-JXy6TVHG.js",
+        "gate": "Site, login admin_A/chu_tri, identity API, danh mục hợp lệ; canary tạo phiên đọc lại theo từng case",
+        "finished": "2026-10-27T11:31:02.933Z",
+        "hygiene": "Actual từng case có ID/phép đo riêng; không dùng kết quả trùng để chấm; retries=0"
+      },
+      "importedAt": "2026-10-27T11:40:08.817Z",
+      "decision": "D-94"
+    },
+    {
+      "id": "HKG_DHP_76",
+      "status": "PASS",
+      "actual": "Readback đã xác nhận ND1 chỉ có thanh_vien, ND2 chỉ có ho_tro (ngoài ban điều hành). Lọc ND1+ND2: thanh_vien=true, ho_tro=true; dòng=[\"QC QA-AUTOTEST Chủ trì - QA-AUTOTEST Đơn vị test HKG Email: [email]ủ trì\",\"QT QA-AUTOTEST Thư ký - QA-AUTOTEST Đơn vị test HKG Email: [email]ư ký\",\"QT QA-AUTOTEST Thành viên - QA-AUTOTEST Đơn vị test HKG Email: [email]ười tham dự\",\"NM [người dùng] - Văn phòng UBND tỉnh Email: [email]ười tham dự\",\"QH QA-AUTOTEST Hỗ trợ - QA-AUTOTEST Đơn vị test HKG Email: [email]ỗ trợ\"]",
+      "source": "results/d94-remeasure-2026-10-27T11-29-02-514Z/RESULT.json",
+      "evidence": [
+        "results/d94-remeasure-2026-10-27T11-29-02-514Z/evidence/HKG_DHP_76-sau-loc.png",
+        "results/d94-remeasure-2026-10-27T11-29-02-514Z/HKG_DHP_76-assignments.json"
+      ],
+      "measuredAt": "2026-10-27T11:31:02.933Z",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "commit": "32ffb85",
+        "started": "2026-10-27T11:29:02.650Z",
+        "account": "admin_A,chu_tri",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "/assets/app-JXy6TVHG.js",
+        "gate": "Site, login admin_A/chu_tri, identity API, danh mục hợp lệ; canary tạo phiên đọc lại theo từng case",
+        "finished": "2026-10-27T11:31:02.933Z",
+        "hygiene": "Actual từng case có ID/phép đo riêng; không dùng kết quả trùng để chấm; retries=0"
+      },
+      "importedAt": "2026-10-27T11:40:08.817Z",
+      "decision": "D-94"
+    },
+    {
+      "id": "HKG_DHP_84",
+      "status": "RECORDED",
+      "actual": "Ô Nội dung mặc định chọn Phiên họp (tiêu đề phiên QA), không trống. Mở danh sách thấy Phiên họp, ND1 và ND2; tên option=[\"QA-AUTOTEST D94_DHP_84_1793101106024 202610271838\",\"QA-AUTOTEST ND1 D94_DHP_84_1793101106024\",\"QA-AUTOTEST ND2 D94_DHP_84_1793101106024\"]; đây là phép đo thực tế, chưa tự log bug theo mặc định trống của case cũ.",
+      "source": "results/d94-remeasure-2026-10-27T11-38-09-119Z/RESULT.json",
+      "evidence": [
+        "results/d94-remeasure-2026-10-27T11-38-09-119Z/evidence/HKG_DHP_84-noi-dung-options.png",
+        "results/d94-remeasure-2026-10-27T11-38-09-119Z/HKG_DHP_84-content-control.json"
+      ],
+      "measuredAt": "2026-10-27T11:38:46.001Z",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "commit": "32ffb85",
+        "started": "2026-10-27T11:38:09.213Z",
+        "account": "admin_A,chu_tri",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "/assets/app-JXy6TVHG.js",
+        "gate": "Site, login admin_A/chu_tri, identity API, danh mục hợp lệ; canary tạo phiên đọc lại theo từng case",
+        "finished": "2026-10-27T11:38:46.001Z",
+        "hygiene": "Actual từng case có ID/phép đo riêng; không dùng kết quả trùng để chấm; retries=0"
+      },
+      "importedAt": "2026-10-27T11:40:08.817Z",
+      "decision": "D-94"
+    },
+    {
+      "id": "HKG_LPH_103",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Có cả cá nhân và đơn vị trong Người tham gia, mở lại giữ đủ. · Căn cứ xác nhận QA: decisions.md D-80; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p2-lph-b-2026-10-12T14-01-39/evidence/HKG_LPH_103/HKG_LPH_103__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.396Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_107",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Bỏ hết thẻ một ô: HKG_LPH_107 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-80; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_109",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Đã chọn Chủ trì A thì Thư ký không còn A; đúng quy tắc loại trừ. · Căn cứ xác nhận QA: decisions.md D-80; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p2-lph-b-2026-10-12T14-01-39/evidence/HKG_LPH_109/HKG_LPH_109__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_129",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Hai tab cùng sửa một loại: HKG_LPH_129 Pass.\r · Căn cứ xác nhận QA: decisions.md D-80; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_129/HKG_LPH_129__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_09",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Thứ tự phòng mới: HKG_PH_09 Pass. Phòng mới đứng đầu trang 1.\r · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_09/HKG_PH_09__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_10",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nút trang: HKG_PH_10 Pass. Một trang thì không có trang cuối riêng.\r · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_10/HKG_PH_10__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_132",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nút X: chỉ popup sửa (và form thêm cùng loại) có nút X. Popup xóa không có X là đúng, áp Phòng họp, Phiên họp và các màn danh mục. HKG_LPH_132, HKG_PH_134, HKG_KM_134 khớp, Pass. Form Thêm loại phiên họp mở ngày 26/10/2026 có nút X.\r · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_132/HKG_LPH_132__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_134",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nút X: chỉ popup sửa (và form thêm cùng loại) có nút X. Popup xóa không có X là đúng, áp Phòng họp, Phiên họp và các màn danh mục. HKG_LPH_132, HKG_PH_134, HKG_KM_134 khớp, Pass. Form Thêm loại phiên họp mở ngày 26/10/2026 có nút X.\r · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_134.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_134",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nút X: chỉ popup sửa (và form thêm cùng loại) có nút X. Popup xóa không có X là đúng, áp Phòng họp, Phiên họp và các màn danh mục. HKG_LPH_132, HKG_PH_134, HKG_KM_134 khớp, Pass. Form Thêm loại phiên họp mở ngày 26/10/2026 có nút X.\r · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_134.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_150",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_PH_150: bỏ bước kéo thư mục. Phần kéo ảnh Pass. Đã sửa câu chữ trong `tc-data/phat-sinh-r1.js` và `testcase_HKG.xlsx`.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_150.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.398Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_42",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Tìm kiếm nâng cao: HKG_KM_42 Pass. Đóng panel rồi mở lại vẫn còn «Sở» là đúng. Giữ câu của D-31 R-2. QA nói nhầm fail lúc 11:41, sửa lại lúc 11:52. Đóng #8467. Xóa L-85.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_42/HKG_KM_42__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_55",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_KM_55 họ tên toàn số vẫn lưu. HKG_KM_89 email biên và email trùng. HKG_KM_106 đơn vị và chức vụ 128 ký tự. HKG_KM_117 và HKG_KM_118 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_55/HKG_KM_55__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_89",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_KM_55 họ tên toàn số vẫn lưu. HKG_KM_89 email biên và email trùng. HKG_KM_106 đơn vị và chức vụ 128 ký tự. HKG_KM_117 và HKG_KM_118 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_89/HKG_KM_89__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_106",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_KM_55 họ tên toàn số vẫn lưu. HKG_KM_89 email biên và email trùng. HKG_KM_106 đơn vị và chức vụ 128 ký tự. HKG_KM_117 và HKG_KM_118 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_106/HKG_KM_106__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_117",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_KM_55 họ tên toàn số vẫn lưu. HKG_KM_89 email biên và email trùng. HKG_KM_106 đơn vị và chức vụ 128 ký tự. HKG_KM_117 và HKG_KM_118 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_117/HKG_KM_117__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_118",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_KM_55 họ tên toàn số vẫn lưu. HKG_KM_89 email biên và email trùng. HKG_KM_106 đơn vị và chức vụ 128 ký tự. HKG_KM_117 và HKG_KM_118 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_118/HKG_KM_118__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_115",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_KM_115 Pass. JPG khoảng 5,2MB và PNG 1×1 đều hiện xem trước, không báo lỗi.\r · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_128",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_KM_128. `thanh_vien` và `quan_ly` mở thẳng Khách mời đều vào `/auth/unauthorized`, lưới 0 dòng, không có Thêm mới.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_13",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_13 phiên vừa tạo đứng đầu trang 1. HKG_DSP_14 bấm 6 tiêu đề cột không đổi thứ tự dòng. HKG_DSP_15 lọc 11 phiên thì nhãn «1-10 / 11», trang 1 có 10 dòng.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-21T04-05-49/evidence/HKG_DSP_13/HKG_DSP_13__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_14",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_13 phiên vừa tạo đứng đầu trang 1. HKG_DSP_14 bấm 6 tiêu đề cột không đổi thứ tự dòng. HKG_DSP_15 lọc 11 phiên thì nhãn «1-10 / 11», trang 1 có 10 dòng.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-21T04-05-49/evidence/HKG_DSP_14/HKG_DSP_14__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_15",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_13 phiên vừa tạo đứng đầu trang 1. HKG_DSP_14 bấm 6 tiêu đề cột không đổi thứ tự dòng. HKG_DSP_15 lọc 11 phiên thì nhãn «1-10 / 11», trang 1 có 10 dòng.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-21T04-05-49/evidence/HKG_DSP_15/HKG_DSP_15__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_66",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_66 ngày lọc lệch nhau không báo lỗi. HKG_DSP_68 ô lọc chặn luôn ngày không tồn tại. HKG_DSP_69 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-21T04-27-54/evidence/HKG_DSP_66/HKG_DSP_66__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.399Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_68",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_66 ngày lọc lệch nhau không báo lỗi. HKG_DSP_68 ô lọc chặn luôn ngày không tồn tại. HKG_DSP_69 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_69",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_66 ngày lọc lệch nhau không báo lỗi. HKG_DSP_68 ô lọc chặn luôn ngày không tồn tại. HKG_DSP_69 QA manual Pass.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_69/HKG_DSP_69__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_80",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_DSP_80 Pass. QA xác nhận 26/10/2026: `thanh_vien` là thành phần phiên Công bố thì thấy phiên đó trên Danh sách phiên họp. Vế «thanh_vien 0 dòng ở danh sách» của D-32 không còn áp cho case này. `ho_tro` giữ nguyên D-32.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p1-2026-10-12T11-32-02/evidence/HKG_DSP_80/HKG_DSP_80__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_22",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_TSP_22 Pass. Gõ «thuong ky» và «THƯỜNG KỲ» đều ra «Thường kỳ». Khớp nguyên tắc tìm không phân biệt dấu và hoa thường.\r · Căn cứ xác nhận QA: decisions.md D-84; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-21T03-31-51/evidence/HKG_TSP_22/HKG_TSP_22__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_83",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_83. `quan_ly`, `chu_tri`, `thu_ky`, `thanh_vien` không có nút Xóa trên thanh công cụ danh sách phiên.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_87",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DSP_87. Đăng xuất ở tab khác thì tab còn lại cũng hết phiên, nên không còn nút Đăng xuất.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-21T04-31-05/evidence/HKG_DSP_87/HKG_DSP_87__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_14",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_14. F5 khi đang thêm phiên thì form vẫn còn, không tạo phiên.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-21T03-31-51/evidence/HKG_TSP_14/HKG_TSP_14__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_38",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_38. Tiêu đề có emoji lưu được và mở lại vẫn còn emoji.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_38/HKG_TSP_38__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_49",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_49. Dấu X cuối ô Địa điểm xóa được lựa chọn. QA manual.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p1-2026-10-12T14-28-01/evidence/HKG_TSP_49/HKG_TSP_49__tu-dien-san.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_09",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_120. Nội dung nằm ngoài khung giờ phiên thì toast «Vui lòng kiểm tra thông tin của nội dung số 1», không tạo phiên. Khớp cách form chặn ở HKG_TSP_09.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_39",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_39. Dán tiêu đề hai dòng thì lưu thành một dòng, xuống dòng thành khoảng trắng.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-26T07-28-12/evidence/HKG_TSP_39/HKG_TSP_39__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_120",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_120. Nội dung nằm ngoài khung giờ phiên thì toast «Vui lòng kiểm tra thông tin của nội dung số 1», không tạo phiên. Khớp cách form chặn ở HKG_TSP_09.\r · Căn cứ xác nhận QA: decisions.md D-85; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-15T03-21-53/evidence/HKG_TSP_120/HKG_TSP_120__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-85",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_52",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_52. Dropdown Địa điểm giữ như hiện tại, không cần timeline.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-14T08-22-41/evidence/HKG_TSP_52/HKG_TSP_52__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_53",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_53. Ngày giờ mặc định hiển thị thời điểm hiện tại, kết thúc sau 4 giờ.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p2-2026-10-12T15-16-37/evidence/HKG_P2_A1/HKG_P2_A1__form-mac-dinh.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_93",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_TSP_93. Chọn một đơn vị ở Người tham gia, mở lại ô còn placeholder «Chọn Người tham gia».\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-15T11-40-05/evidence/HKG_TSP_93/HKG_TSP_93__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_32",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_32. `quan_ly` được hủy phiên Công bố.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p1-2026-10-12T11-32-02/evidence/HKG_VDP_32/HKG_VDP_32__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_35",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_35. Bản nháp và Chờ duyệt không cần nút Hủy phiên họp.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p2b-2026-10-13T06-29-49/evidence/HKG_P2_B2/HKG_P2_B2__footer.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_63",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_63. Xóa phiên là xóa hẳn. Lưới 0 dòng, toast «Xóa thành công!», đọc lại không còn tiêu đề.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-vdp-rest-2026-10-15T11-58-44/evidence/HKG_VDP_63/HKG_VDP_63__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_72",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_72. `quan_ly` mở Bản nháp có Lưu, Gửi Duyệt, Đóng.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p2b-2026-10-13T06-29-49/evidence/HKG_P2_B2/HKG_P2_B2__footer.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_73",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_73. `chu_tri` mở Sửa đúng như đã đo: Bản nháp có Lưu, Gửi Duyệt, Đóng; Chờ duyệt có Lưu, Công bố, Từ chối, Đóng; Công bố có Lưu, Hủy phiên họp, Đóng.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-vdp-rest-2026-10-20T02-44-46/evidence/HKG_VDP_73/HKG_VDP_73__Công-bố.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_04",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_04. Xóa tiêu đề rồi Gửi Duyệt thì toast «Tiêu đề không được để trống», phiên vẫn Bản nháp. 26/10/2026, `admin_A`, https://hopkhonggiay.ddns.net, commit `32ffb85`.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-p1-2026-10-12T14-28-01/evidence/HKG_VDP_04/HKG_VDP_04__tu-dien-san.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_22",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_22. Đổi thời gian phiên Công bố, form còn «Gửi Duyệt» thay cho «Lưu». Gửi duyệt thành công, trạng thái Chờ duyệt. Khớp R-28.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_23",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_23. Đổi địa điểm sang Phòng họp Ban Thường vụ (Phòng 101), Gửi duyệt thành công, trạng thái Chờ duyệt. Khớp R-28.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_24",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_24. Thêm khách, form không còn «Lưu». Bấm «Gửi Duyệt» thì «Gửi duyệt phiên họp thành công», trạng thái Chờ duyệt.\r · Căn cứ xác nhận QA: decisions.md D-86; không phải lượt automation mới.",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-86",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_12",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_12. Người duyệt tài liệu được mời vẫn có Xác nhận tham gia, Ủy quyền thay mặt, Báo vắng.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_12/HKG_MC_12__nguoi-duyet-tl.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_33",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_33. Xác nhận tham gia không cần hộp thoại hỏi lại và không cần toast.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_33/HKG_MC_33__sau.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_34",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_34. Sau xác nhận, lịch cá nhân chuyển sang trạng thái tham gia.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_34/HKG_MC_34__lich.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_35",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_35. Phiên Đang diễn ra vẫn xác nhận được và vào phòng được.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_35/HKG_MC_35__sau.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_44",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_44. Lý do vắng có emoji lưu được và còn hiện trên màn.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_44/HKG_MC_44__sau-gui.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_53",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Báo vắng khi đã ủy quyền: trạng thái thành Vắng mặt và ủy quyền bị hủy. HKG_MC_53 đo đúng điều đó. Pass.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-p1-rerun-2026-10-12T11-11-04/evidence/HKG_MC_53/HKG_MC_53__sau.png"
+      ],
+      "measuredAt": "2026-10-12T11:12:51.843Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_57",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_57. Sau Báo vắng, lịch cá nhân chuyển sang trạng thái vắng mặt.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_57/HKG_MC_57__lich.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_69",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_69. Lọc Thư ký rồi Hỗ trợ thì chỉ giữ Hỗ trợ.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-rerun-2026-10-12T14-50-49/evidence/HKG_MC_69/HKG_MC_69__hai-vai-tro.png"
+      ],
+      "measuredAt": "2026-10-12T14:53:42.935Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_78",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_78. Tìm «Phòng Công nghệ thông tin» chỉ còn dòng đơn vị. QA chốt đúng vì phiên không có người của đơn vị đó cần hiện.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-rerun-2026-10-12T14-50-49/evidence/HKG_MC_78/HKG_MC_78__don-vi.png"
+      ],
+      "measuredAt": "2026-10-12T14:53:42.935Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_88",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_88. Thành phần nội dung ND1 hiện Chủ trì, Thư ký, Thành viên, Hỗ trợ.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_88/HKG_MC_88__nd1.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_89",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_89. Mục Thành phần tham dự có tìm theo tên và lọc theo vai trò. QA thấy trên màn.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_88/HKG_MC_88__nd1.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_101",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_MC_101. Đã Báo vắng thì còn Xác nhận tham gia và Ủy quyền. Báo lại không đổi được lý do cũ.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_101/HKG_MC_101__lan-2.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_22",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Một người nhận một lúc: ủy quyền cá nhân chỉ chọn được 1 người mỗi lần. HKG_UQ_22 chọn được 1, sau Lưu còn 1 ủy quyền. Pass.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-uq-rerun-2026-10-12T14-35-40/evidence/HKG_UQ_22/HKG_UQ_22__chon-2.png"
+      ],
+      "measuredAt": "2026-10-12T14:46:00.198Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.400Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_25",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_25. Sau Lưu, người ủy quyền vẫn «Chưa phản hồi», có tên người thay mặt, và có Xác nhận tham gia, Chỉnh sửa người thay mặt, Báo vắng.\r · Căn cứ xác nhận QA: decisions.md D-87; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_25/HKG_UQ_25__nhan-trang-thai.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-87",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_74",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_VDP_74. Các nút đã đọc đều có dấu. Cách viết hoa không thống nhất không phải lỗi.\r · Căn cứ xác nhận QA: decisions.md D-89; không phải lượt automation mới.",
+      "evidence": [
+        "results/w2-vdp-rest-2026-10-20T02-44-46/evidence/HKG_VDP_74/HKG_VDP_74__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-89",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_79",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_79. Đúng như đã đo.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_UQ_79/HKG_UQ_79__don-vi-duoc-moi.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_45",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_45. Người đã Đồng ý không có nút ủy quyền tiếp.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-uq-rerun-2026-10-12T14-35-40/evidence/HKG_UQ_45/HKG_UQ_45__uy-quyen-tiep.png"
+      ],
+      "measuredAt": "2026-10-12T14:46:00.198Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_54",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_54. Danh sách ủy quyền đơn vị 0/0 đúng với phép đo của case.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_UQ_54/HKG_UQ_54__ngan-keo.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_56",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_56. Chưa chọn người thì toast «Vui lòng chọn người tham dự làm đại diện đơn vị», ngăn kéo còn mở.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_UQ_56/HKG_UQ_56__luu-trong.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_69",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_69. QL lịch hai đơn vị, phiên chỉ mời một đơn vị thì lịch đơn vị có 1 sự kiện.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_UQ_69/HKG_UQ_69__lich-don-vi.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_70",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_UQ_70. Vừa mời cá nhân vừa mời đơn vị thì thấy cả lịch cá nhân và lịch đơn vị.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_UQ_70/HKG_UQ_70__ca-nhan-va-don-vi.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_03",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DHP_03. Đã Báo vắng thì không vào phòng được, không còn nút Tham gia phiên họp.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_03/HKG_DHP_03__da-bao-vang.png"
+      ],
+      "measuredAt": "2026-10-12T12:31:44.345Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_14",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_DHP_14. Panel Diễn biến mở rộng, đóng và mở lại được.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_14/HKG_DHP_14__mac-dinh.png",
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_14/HKG_DHP_14__mo-rong.png",
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_14/HKG_DHP_14__sau-dong.png",
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_14/HKG_DHP_14__mo-lai.png"
+      ],
+      "measuredAt": "2026-10-12T12:31:44.345Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_18",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Kết thúc phiên: nội dung lấy kết thúc cùng phiên. HKG_DHP_18 sau Kết thúc phiên, trạng thái hai nội dung `[2, 2]` (cùng mã kết thúc). Pass.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-dh-end-2026-10-13T06-21-39/evidence/HKG_DHP_18/HKG_DHP_18__sau.png"
+      ],
+      "measuredAt": "2026-10-13T06:33:43.942Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_27",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Thứ tự nội dung: phải kết thúc nội dung 1 rồi mới bắt đầu nội dung 2 được. HKG_DHP_27 bấm Bắt đầu ND2 khi ND1 đang diễn ra: ND2 vẫn `0`, ND1 còn `1`, không toast. Không mở được ND2. Pass.\r · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-dh-end-2026-10-13T06-21-39/evidence/HKG_DHP_27/HKG_DHP_27__nd2.png"
+      ],
+      "measuredAt": "2026-10-13T06:33:43.942Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_64",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_64. Tài liệu Chờ duyệt: chủ trì thấy; hỗ trợ không thấy.\r · Căn cứ xác nhận QA: decisions.md D-92; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_64/HKG_QTP_64__chu-tri.png",
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_64/HKG_QTP_64__tv-tai-lieu.png",
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_64/HKG_QTP_64__ho-tro.png"
+      ],
+      "measuredAt": "2026-10-21T05:54:30.390Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-92",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_65",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_65. Tài liệu Bị từ chối: hỗ trợ không thấy. Đóng hướng ghi nhận Q-HKG-150.\r · Căn cứ xác nhận QA: decisions.md D-92; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_65/HKG_QTP_65__tv-tai-lieu.png",
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_65/HKG_QTP_65__ho-tro.png"
+      ],
+      "measuredAt": "2026-10-21T05:54:30.390Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-92",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_66",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_66. Tài liệu Đã duyệt giới hạn thành viên: đúng hướng đã đo.\r · Căn cứ xác nhận QA: decisions.md D-92; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_66/HKG_QTP_66__mo-lai.png"
+      ],
+      "measuredAt": "2026-10-21T05:54:30.390Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-92",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_67",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_67. Hạn truy cập đã qua: người được sửa vẫn thấy hướng đúng; thành phần khác không thấy.\r · Căn cứ xác nhận QA: decisions.md D-92; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_67/HKG_QTP_67__sua.png"
+      ],
+      "measuredAt": "2026-10-21T05:54:30.390Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-92",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_68",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_68. Không có trạng thái «Bản nháp» / «Thu hồi» ở panel. Bộ đếm chỉ Đã duyệt · Từ chối · Chờ duyệt. Đóng hướng ghi nhận Q-HKG-151.\r · Căn cứ xác nhận QA: decisions.md D-92; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T06-02-05/evidence/HKG_QTP_68/HKG_QTP_68__tv-man-cho.png",
+        "results/w4-qtp-b-2026-10-21T06-02-05/evidence/HKG_QTP_68/HKG_QTP_68__tv-tai-lieu.png"
+      ],
+      "measuredAt": "2026-10-21T06:02:05.706Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-92",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_75",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_75. Xem và Tải xuống từ panel đúng (QA manual).\r · Căn cứ xác nhận QA: decisions.md D-93; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T06-02-05/evidence/HKG_QTP_75/HKG_QTP_75__xem.png",
+        "results/w4-qtp-b-2026-10-21T06-02-05/evidence/HKG_QTP_75/HKG_QTP_75__tai.png"
+      ],
+      "measuredAt": "2026-10-21T06:02:05.706Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-93",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_89",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Pass: HKG_QTP_89. Lý do vắng toàn khoảng trắng = như để trống → không lưu. Đóng hướng ghi nhận Q-HKG-153. Cùng kiểu ô lý do bắt buộc (D-31 R-22).\r · Căn cứ xác nhận QA: decisions.md D-93; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T06-07-03/evidence/HKG_QTP_89/HKG_QTP_89__popup.png",
+        "results/w4-qtp-b-2026-10-21T06-07-03/evidence/HKG_QTP_89/HKG_QTP_89__sau.png"
+      ],
+      "measuredAt": "2026-10-21T06:07:03.576Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-93",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_101",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "QA kiểm tay: người thứ hai thay người thứ nhất, chỉ một Chủ trì; không phải bug. · Căn cứ xác nhận QA: decisions.md D-82; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p1-lph-2026-10-12T10-38-56/evidence/HKG_LPH_101/HKG_LPH_101__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-82",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_02",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "QA chấp nhận số đo bố cục hiện có, không đòi thêm ngưỡng pixel. · Căn cứ xác nhận QA: decisions.md D-79; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_02/HKG_LPH_02__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_143",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "thanh_vien bị chặn đúng /auth/unauthorized, không lưới và không nút Thêm. · Căn cứ xác nhận QA: decisions.md D-80; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p1-lph-2026-10-12T10-38-56/evidence/HKG_LPH_143/HKG_LPH_143__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_144",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "quan_ly mở được màn Loại phiên họp và thấy Thêm/Sửa/Xóa đúng quyền QA chốt. · Căn cứ xác nhận QA: decisions.md D-80; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p1-lph-2026-10-12T10-38-56/evidence/HKG_LPH_144/HKG_LPH_144__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_152",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "QA đã tự mở Chrome/Edge/Firefox, tạo loại, xóa và verify 0; không còn thiếu trình duyệt. · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_152/HKG_LPH_152__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_98",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Kéo thả không bắt buộc; QA đã chốt Pass, chỉ yêu cầu chọn ảnh. · Căn cứ xác nhận QA: decisions.md D-81; không phải lượt automation mới.",
+      "evidence": [
+        "results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_98/HKG_PH_98__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_09",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "QA không yêu cầu tooltip cho icon; đã đóng lỗi #8494. · Căn cứ xác nhận QA: decisions.md D-90; không phải lượt automation mới.",
+      "evidence": [
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_09/HKG_DHP_09__thanh-day.png"
+      ],
+      "measuredAt": "2026-10-12T12:31:44.345Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_61",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Duyệt nội dung độc lập duyệt file; cả hai file còn Chờ duyệt đúng quy tắc. · Căn cứ xác nhận QA: decisions.md D-92; không phải lượt automation mới.",
+      "evidence": [
+        "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_61/HKG_QTP_61__cay.png"
+      ],
+      "measuredAt": "2026-10-21T05:54:30.390Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-92",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_23",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "trang lọc còn dòng ngoài TOKEN · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-82",
+      "evidence": [
+        "results/ready-dsp-ui-2026-10-21T04-05-49/evidence/HKG_DSP_23/HKG_DSP_23__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_128",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ghi nhận: chọn 2 dòng → Làm mới → còn 2 dòng được chọn. TC yêu cầu ghi nhận và Q-HKG-74 chưa chốt giữ/bỏ chọn; không kết luận đạt/trượt. · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-76",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_128.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_142",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ghi nhận: chọn 2 dòng → Làm mới → còn 2 dòng được chọn. TC yêu cầu ghi nhận và Q-HKG-74 chưa chốt giữ/bỏ chọn; không kết luận đạt/trượt. · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-76",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_142.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:50.749Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_132",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ghi nhận: Esc/click ngoài không hỏi xác nhận và không tạo dòng. TC yêu cầu ghi nhận, Q-HKG-68 chưa chốt hành vi; không kết luận đạt/trượt. · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-77",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_132.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_41",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[HKG_TSP_41] NBSP: toast=Tiêu đề không được chứa toàn bộ là ký tự khoảng trắng · tạo thêm=0 · title=\"\" · ZWSP: toast=Thêm mới phiên họp thành công · tạo thêm=1 · title=\"​​​\" · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-84",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_41/HKG_TSP_41__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_64",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "blockedCause=SPEC (Q-HKG-60: chưa rõ hệ nhận hay từ chối +84 → chép quan sát, không chấm) · lỗi=[\"Chỉ được nhập số\"] · toast=\"\" · modal mở=1 · bản ghi tạo ra=0 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-86",
+      "evidence": [
+        "results/w1-p1-km-2026-10-12T12-12-15/evidence/HKG_KM_64/HKG_KM_64__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_145",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "blockedCause=DATA · DATA: không tải được SVG 45MB lên thư viện cá nhân: {\"toast\":\"\",\"msgs\":[\"Tải lên tệp Duyệt ... QA-AUTOTEST PH_145 202610131340 .svg 45.0 MB Loại tệp không được phép\"]} · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-87",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_64",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "ô Thời gian bắt đầu=\"\" · dòng còn=2 · A=true · B=true (nghĩa lọc chưa được R-4 chốt — ghi số đo) · [ghi số đo — quy chuẩn D-31/D-32 không chấm đúng/sai phần này] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-88",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_64/HKG_DSP_64__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DSP_65",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "ô Thời gian kết thúc=\"\" · dòng còn=2 · A=true · B=true · [ghi số đo — quy chuẩn D-31/D-32 không chấm đúng/sai phần này] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-88",
+      "evidence": [
+        "results/w2-dsp-rest-2026-10-22T12-07-56/evidence/HKG_DSP_65/HKG_DSP_65__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_23",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "ô Loại phiên họp được hệ TỰ ĐIỀN SẴN «QA-AUTOTEST LPH_11 202610122042 01» và không có nút xóa → không bỏ trống được bằng UI (khảo sát 06/10 ghi ô trống). Cần BA/PO xác nhận mặc định này; case chưa đo được · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-89",
+      "evidence": [
+        "results/w2-p1-2026-10-12T14-28-01/evidence/HKG_TSP_23/HKG_TSP_23__tu-dien-san.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_51",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "2 phiên cùng phòng 202, cùng 09:00–11:00 ngày mai: toast=[\"Thêm mới phiên họp thành công\",\"Thêm mới phiên họp thành công\"] · tạo=2 (Q-HKG-101) · [ghi nhận hành vi — expected «ghi nhận»/PENDING, chưa chấm đúng/sai (K-01)] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-90",
+      "evidence": [
+        "results/w2-p1-2026-10-12T11-32-02/evidence/HKG_TSP_51/HKG_TSP_51__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_76",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[HKG_TSP_76] trước=[\"29-02-2028\",\"17:44\",\"29-02-2028\",\"21:44\"] · sau khi đổi ngày bắt đầu +3=[\"18-10-2026\",\"17:44\",\"18-10-2026\",\"21:44\"] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-91",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-15T10-44-23/evidence/HKG_TSP_76/HKG_TSP_76__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.401Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_137",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[HKG_TSP_137] Q-HKG-102: giờ phiên trước=[\"22-10-2026\",\"09:00\",\"22-10-2026\",\"11:00\"] sau đổi bắt đầu 10:00=[\"22-10-2026\",\"10:00\",\"22-10-2026\",\"12:00\"] · picker nội dung=[] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-91",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-21T04-47-30/evidence/HKG_TSP_137/HKG_TSP_137__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_142",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[HKG_TSP_142] Q-HKG-81: tab1 toast=Cập nhật phiên họp thành công · tab2 toast=Cập nhật phiên họp thành công · còn 1 phiên · title=[\"QA-AUTOTEST TSP_142 202610151846 T2\"] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-92",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-15T11-46-44/evidence/HKG_TSP_142/HKG_TSP_142__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_75",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_VDP_75 — hai thao tác đều báo thành công — ghi đè im lặng thì chỉ ghi nhận (R-7, Q-HKG-81). Công bố=\"Công bố phiên họp thành công\" · Từ chối=\"Từ chối phiên họp thành công\" · dòng=\" QA-AUTOTEST VDP_75 202610200944 QA-AUTOTEST-FIX-LOAI-W2 09:00 21/10/2026 11:00 21/10/2026 Phòng họp Hội đồng Nhân dân (Phòng 202) Từ chối \" · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-92",
+      "evidence": [
+        "results/w2-vdp-rest-2026-10-20T02-44-46/evidence/HKG_VDP_75/HKG_VDP_75__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_30",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Hủy không nhập lý do: dialog=\"Hủy phiên họp QA-AUTOTEST VDP_30 202610121832 Lý do hủy * Gửi Hủy\" · toast=\"\" · trạng thái=\" QA-AUTOTEST VDP_30 202610121832 QA-AUTOTEST-FIX-LOAI-W2 09:00 13/10/2026 11:00 13/10/2026 Phòng họp Hội đồng Nhân dân (Phòng 202) Công bố \" (Q-HKG-99) · [ghi nhận hành vi — expected «ghi nhận»/PENDING, chưa chấm đúng/sai (K-01)] · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-93",
+      "evidence": [
+        "results/w2-p1-2026-10-12T11-32-02/evidence/HKG_VDP_30/HKG_VDP_30__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_66",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_VDP_66 — Q-HKG-94 đã đóng về phạm vi danh sách, chưa chốt quyền Xóa của quan_ly trên phiên người khác — ghi hành vi, không chấm. thấy 1 dòng \" QA-AUTOTEST VDP_66 202610151858 QA-AUTOTEST-FIX-LOAI-W2 09:00 16/10/2026 11:00 \" · bấm Xóa=true · toast=\"\" · OData còn 1 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-94",
+      "evidence": [
+        "results/w2-vdp-rest-2026-10-15T11-58-44/evidence/HKG_VDP_66/HKG_VDP_66__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_56",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "chuông: iMeeting Trang chủ Quản lý phiên họp Quản lý phiếu Thư viện tài liệu QL lịch đơn vị Biểu mẫu Tải ứng dụng admin <email> 99+ Thứ Hai, 12/10/2026 Chào buổi tối, admin Hôm nay bạn không có lịch họp nào.  · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-95",
+      "evidence": [
+        "results/wave3-mc-p1-rerun-2026-10-12T11-05-24/evidence/HKG_MC_56/HKG_MC_56__chuong.png"
+      ],
+      "measuredAt": "2026-10-12T11:09:48.402Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_100",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "iMeeting Trang chủ Quản lý phiên họp Quản lý phiếu Thư viện tài liệu Biểu mẫu Tải ứng dụng QA-AUTOTEST Quản lý lịch <email> 99+ Thứ Ba, 13/10/2026 Chào buổi chiều, QA-AUTOTEST Quản lý lịch Hôm nay bạn không có lịch họp n · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-95",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_MC_100/HKG_MC_100__chuong.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_16",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ủy quyền thay mặt cá nhân Lưu Đã ủy quyền 0 Danh sách cá nhân/đơn vị có thể ủy quyền 1 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-96",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_16/HKG_UQ_16__phong-ban.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_21",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Lưu khi chưa chọn ai: toast «không», ngăn kéo đóng, số ủy quyền trên server 0 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-97",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_21/HKG_UQ_21__luu-trong.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_70",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ô lọc vai trò không có lựa chọn «Khách mời»; lựa chọn thực tế:  · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-98",
+      "evidence": [
+        "results/wave3-mc-low-rerun-2026-10-12T14-50-49/evidence/HKG_MC_70/HKG_MC_70__vai-tro.png"
+      ],
+      "measuredAt": "2026-10-12T14:53:42.935Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_VDP_25",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "HKG_VDP_25 — lỗi dụng cụ/UI: quá 5 phút · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-99",
+      "evidence": [
+        "results/w2-vdp-rest-2026-10-14T08-14-20/evidence/HKG_VDP_25/HKG_VDP_25__loi.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_28",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "594s:st2 609s:st2 624s:st2 640s:st2 655s:st2 670s:st2 685s:st2 700s:st2 715s:st2 731s:st2 746s:st2 761s:st3 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-101",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": "2026-10-12T12:46:54.570Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_38",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Lý do 5.000 ký tự: toast «không»; hiển thị: Thông tin người tham dự Người tham dự QA-AUTOTEST Thành viên Trạng thái tham gia Chưa phản hồi Người thay mặt QA-AUTOTES… (độ dài hiển thị 213) · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-102",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_32/HKG_UQ_32__sau-tu-choi.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_58",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Lý do 5.000 ký tự (chu_tri tự báo vắng): toast «Trong thời gian điểm danh\nKết thúc điểm danh», hàng: QC QA-AUTOTEST Chủ trì Email: <email> Chủ trì/ Vắng mặt Lý do: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-102",
+      "evidence": [
+        "results/wave3-dh-team-2026-10-12T14-06-11/evidence/HKG_DHP_58/HKG_DHP_58__sau.png"
+      ],
+      "measuredAt": "2026-10-12T14:28:00.699Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_42",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Lý do 5.000 ký tự: đã lưu; toast «không»; độ dài hiển thị 5142 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-102",
+      "evidence": [
+        "results/wave3-mc-low-2026-10-12T14-23-53/evidence/HKG_MC_42/HKG_MC_42__sau.png"
+      ],
+      "measuredAt": "2026-10-12T14:44:17.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_42",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Sau Từ chối, nút còn: Đồng ý ủy quyền; mở lại: (không); (không còn nút Đồng ý) · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-103",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_42/HKG_UQ_42__sau-tu-choi.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_48",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ủy quyền thay mặt cá nhân Lưu Đã ủy quyền 1 Danh sách cá nhân/đơn vị có thể ủy quyền 27 · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-104",
+      "evidence": [
+        "results/wave3-uq-rerun-2026-10-12T14-35-40/evidence/HKG_UQ_48/HKG_UQ_48__sau-xoa.png"
+      ],
+      "measuredAt": "2026-10-12T14:46:00.198Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_83",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Cá nhân được mời (nguoi_duyet_tl) khi có ủy quyền từ đơn vị trong phiên: nút Xác nhận tham gia/Ủy quyền thay mặt/Báo vắng · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-105",
+      "evidence": [
+        "results/wave3-unit-2026-10-13T06-26-48/evidence/HKG_UQ_83/HKG_UQ_83__ca-nhan-duoc-moi.png"
+      ],
+      "measuredAt": "2026-10-13T06:44:40.139Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_84",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Thông tin người tham dự Người tham dự QA-AUTOTEST Hỗ trợ Trạng thái tham gia Tham gia Ủy quyền thay mặt Báo vắng Tham gia phiên họp  · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-106",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_84/HKG_UQ_84__da-xac-nhan.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_04",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Phiên Công bố chưa Bắt đầu, thanh_vien đã Xác nhận: nút «Tham gia phiên họp» có nhưng bị khóa (disabled) · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-107",
+      "evidence": [
+        "results/wave3-dh-2026-10-12T12-18-36/evidence/HKG_DHP_04/HKG_DHP_04__truoc-gio.png"
+      ],
+      "measuredAt": "2026-10-12T12:31:44.345Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PQ_20",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Cần phiên «Đang diễn ra» (ho_tro / thu_ky / thanh_vien vào phòng) — bắt đầu phiên để lại rác không xóa được (Q-HKG-106: chỉ phiên Công bố xóa được); chờ QA đồng ý để lại phiên QA-AUTOTEST sau khi chạy. Theo TC L-02: phiên còn «Công bố» → Blocked. · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-108",
+      "evidence": [
+        "decisions.md"
+      ],
+      "measuredAt": "2026-10-14T08:04:21.369Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_10",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "QA-AUTOTEST QTP_10_HUY 202610211231 22/10/2026 09:00 - 11:00 Đã hủy Tài liệu Phiếu biểu quyết Thành phần tham dự Lọc theo thành phần chuẩn bị Tổng: 1 Đã duyệt: 0/1 Từ chối: 0/1 Chờ duyệt: 1/1 Duyệt Từ chối Tiêu đề Thành phần chuẩn bị Hạn truy cập Trạng thái Hành động QA-AUTOTEST QTP_10_HUY 202610211231 QA-AUTOTEST QTP_10_HUY 202610211231 CĐ1 QA-AUT · QA H-04: Bug đã có QA xác nhận và còn trong BUG-LIST: L-109",
+      "evidence": [
+        "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_10/HKG_QTP_10__da-huy.png"
+      ],
+      "measuredAt": "2026-10-21T05:31:52.325Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md H-04",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_15",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "blockedCause=SPEC · không chấm phạm vi «Tất cả» · Q-HKG-75 · tổng=11 · trang 1 chọn 10/10 · sang trang «2» còn chọn 0/1 · QA D-79: Chọn tất cả chưa chọn mọi trang; QA gắn L-82.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_15/HKG_KM_15__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_23",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-75 chưa chốt — không chấm. M=24. Chọn hết trang 1 rồi sang trang 2: 0/10 dòng được chọn. Không bấm Xóa. · QA D-79: Chọn tất cả chưa chọn mọi trang; QA gắn L-82.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_23/HKG_LPH_23__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_20",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-75: trang 1 chọn 10 dòng; sang trang 2 còn chọn 0/1. Quan sát: «Tất cả» chỉ trang hiện tại · QA D-79: Chọn tất cả chưa chọn mọi trang; QA gắn L-82.",
+      "evidence": [
+        "results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_20/HKG_PH_20__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_27",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-74 chưa chốt — không chấm. Sau Làm mới còn 2 dòng được chọn. Không 5xx trong thao tác này. · QA D-79: Làm mới vẫn giữ check; QA gắn L-76.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_27/HKG_LPH_27__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_114",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-68 chưa chốt — không chấm. Esc: modal còn=0 chữ=\"\" · click vùng tối: modal còn=1 chữ=\"Thêm loại phiên họp Tên loại phiên họp Mô tả Địa điểm mặc định Trạng thái Hoạt động Thành phần tham gia mặc định Chủ trì Chọn chủ trì Thư ký Chọn thư ký Người tham gia Chọn người t\" · bản ghi tạo ra=0. · QA D-79: Đóng form đã nhập không hỏi; QA gắn L-77.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_114/HKG_LPH_114__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KM_120",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "blockedCause=SPEC · Q-HKG-68 · không tạo bản ghi · Esc đóng hẳn=true hộp hỏi=0 · bấm nền đóng hẳn=false hộp hỏi=0 · QA D-79: Đóng form đã nhập không hỏi; QA gắn L-77.",
+      "evidence": [
+        "results/w1-p3-km-2026-10-14T10-05-27/evidence/HKG_KM_120/HKG_KM_120__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_17",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[HKG_TSP_17] Q-HKG-92: esc:form=0 · out:form=1 · x:form=0 · phiên mới=0 · QA D-79: Đóng form đã nhập không hỏi; QA gắn L-77.",
+      "evidence": [
+        "results/w2-tsp-rest-2026-10-15T10-44-23/evidence/HKG_TSP_17/HKG_TSP_17__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_16",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Đóng khi đã nhập dở: hộp xác nhận=false · form đóng=true · tổng phiên 21→21 · [ghi nhận hành vi — expected «ghi nhận»/PENDING, chưa chấm đúng/sai (K-01)] · QA D-84: Đóng form thêm phiên đã nhập không hỏi; QA gắn L-77.",
+      "evidence": [
+        "results/w2-p2-2026-10-12T15-16-37/evidence/HKG_P2_A1/HKG_P2_A1__dong-do.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-84",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LPH_96",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-76 chưa chốt — không chấm. «phong hop» → 0 mục ([]) · «PHÒNG HỌP» → 4 mục ([\"Phòng họp Ban Thường vụ (Phòng 101)\",\"Phòng họp Chuyển đổi số và CCHC (Phòng 204)\",\"Phòng họp Hội đồng Nhân dân (Phòng 202)\",\"Phòng họp Trực tuyến Trung tâm (Phòng 303)\"]) · trang lỗi=false. · QA D-79: Tìm không dấu không ra bản ghi có dấu; QA gắn L-54.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_96/HKG_LPH_96__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-79",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_UQ_44",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Phiên Đang diễn ra: nút trước Đồng ý ủy quyền/Từ chối ủy quyền; Đồng ý → Thông tin người tham dự Người tham dự QA-AUTOTEST Thành viên Trạng thái tham gia Tham gia Người thay mặt QA-AUTOTEST Ngư; nút sau Từ chối ủy quyền/Tham gia phiên họp; toast «không» · QA D-90: Sau Đồng ý và Tham gia vẫn còn Từ chối/Tham gia, QA gắn L-09.",
+      "evidence": [
+        "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_44/HKG_UQ_44__sau-dong-y.png"
+      ],
+      "measuredAt": "2026-10-12T12:07:39.855Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_MANUAL_CONFIRMATION",
+      "decision": "decisions.md D-90",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_MC_67",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ô lọc vai trò: các lựa chọn «Chủ trì | Thư ký | Hỗ trợ | Khách mời | Người tham dự | Đơn vị tham dự»; mặc định hiển thị placeholder «Lọc theo vai trò» (không có sẵn «Chọn tất cả») · QA D-94: Placeholder Lọc theo vai trò và sáu lựa chọn khớp QA.",
+      "evidence": [
+        "results/wave3-mc-low-rerun-2026-10-12T14-46-04/evidence/HKG_MC_67/HKG_MC_67__vai-tro.png"
+      ],
+      "measuredAt": "2026-10-12T14:50:25.820Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DHP_61",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Sau khi kết thúc điểm danh, chu_tri điểm danh hộ: bấm được; hàng: QH QA-AUTOTEST Hỗ trợ Email: <email> Hỗ trợ/ Vắng mặt Lý do: QA-AUTOTEST DHP_52 202610122230 lý do · QA D-94: Ảnh cũ vẫn ghi Trong thời gian điểm danh; chưa chứng minh đã Kết thúc điểm danh. Không dùng log bấm được để kết luận lỗi sau kết thúc. Cần đo lại đúng tiền đề.",
+      "evidence": [
+        "results/wave3-dh-team-rerun-2026-10-12T15-30-08/evidence/HKG_DHP_61/HKG_DHP_61__sau.png"
+      ],
+      "measuredAt": "2026-10-12T15:40:29.878Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": "DATA"
+    },
+    {
+      "id": "HKG_DHP_85",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ô «Chọn nội dung» là chọn đơn (dropdown một lựa chọn): các lựa chọn  · QA D-94: Ô Nội dung chọn đơn đúng chốt QA.",
+      "evidence": [
+        "results/wave3-dh-team-2026-10-12T15-29-26/evidence/HKG_DHP_85/HKG_DHP_85__chon-noi-dung.png"
+      ],
+      "measuredAt": "2026-10-12T15:51:32.894Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_06",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Trình chiếu / Mở rộng panel Diễn biến: chỉ có nút «Mở rộng» (không có nút «Trình chiếu» riêng) — xem ảnh · QA D-94: Panel có Mở rộng; không bắt buộc Trình chiếu riêng.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_06/HKG_DBP_06__mac-dinh.png",
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_06/HKG_DBP_06__mo-rong.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_29",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Người dự sửa nội dung phát biểu của mình: menu «(không có)»; nút Thu hồi: true · QA D-94: Bằng chứng cũ có nút Thu hồi=true, trái quy tắc phát biểu chỉ gửi.",
+      "evidence": [
+        "results/wave3-db-rerun-2026-10-12T15-25-01/evidence/HKG_DBP_29/HKG_DBP_29__phat-bieu-cua-minh.png"
+      ],
+      "measuredAt": "2026-10-12T15:42:15.790Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_30",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Như DBP_29: chưa xác định được nút sửa/X của phát biểu người dự. · QA D-94: Dùng bằng chứng DBP_29: còn Thu hồi sau gửi, không khớp quy tắc chung.",
+      "evidence": [
+        "results/wave3-db-rerun-2026-10-12T15-25-01/evidence/HKG_DBP_29/HKG_DBP_29__phat-bieu-cua-minh.png"
+      ],
+      "measuredAt": "2026-10-12T15:42:15.790Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_43",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Gửi đăng ký phát biểu để trống: không tạo đăng ký; nút Gửi disabled=true; toast «không» · QA D-94: Nội dung rỗng: Gửi bị khóa và không tạo đăng ký.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_43/HKG_DBP_43__trong.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_50",
+      "status": "FAIL",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "số đăng ký trước/sau ở chu_tri: 9/8 · QA D-94: Lượt cũ hủy đăng ký làm số đăng ký 9 xuống 8, trái quy tắc không Thu hồi/Hủy sau gửi.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_50/HKG_DBP_50__sau.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_69",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Chỉ định phát biểu bỏ trống nội dung: không hiện ô nhập nội dung chỉ định · QA D-94: Không có ô nội dung chỉ định, đúng quy tắc chỉ chọn người.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_69/HKG_DBP_69__trong.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_73",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nội dung chỉ định toàn khoảng trắng: không hiện ô nhập nội dung chỉ định · QA D-94: Không yêu cầu nhập khoảng trắng vào ô nội dung chỉ định không tồn tại.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_73/HKG_DBP_73__khoang-trang.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_75",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nội dung chỉ định 5.000 ký tự: không hiện ô nhập nội dung chỉ định · QA D-94: Không yêu cầu nhập chuỗi dài vào ô nội dung chỉ định không tồn tại.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_75/HKG_DBP_75__dai.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LH_20",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "chế độ mặc định «»; tiêu đề khoảng «11 - 17 Tháng 10 2026»; tiêu đề cột:  | CN 11 | T2 12 | T3 13 | T4 14 | T5 15 | T6 16; mẫu giờ: 15:11 ,00:00 ,01:00  · QA D-94: Bằng chứng là tuần 11-17/10 với cột CN đến T7; khớp mặc định Tuần.",
+      "evidence": [
+        "results/w7-lh2-2026-10-14T08-04-14/evidence/HKG_LH_20/HKG_LH_20__mac-dinh.png"
+      ],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LH_23",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Month tháng sau «Tháng 11 2026» → bấm Day → hiển thị «14 Tháng 11, 2026» (giữ ngữ cảnh=true) · QA D-94: Chuyển Month sang Day giữ ngữ cảnh tháng đang xem, đúng chốt QA.",
+      "evidence": [
+        "results/w7-lh2-2026-10-14T08-04-14/evidence/HKG_LH_23/HKG_LH_23__day.png"
+      ],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LH_25",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Month + Next «Tháng 11 2026» rồi F5 → chế độ «», khoảng «11 - 17 Tháng 10 2026» (về mặc định) · QA D-94: F5 về tuần hiện tại mặc định, đúng chốt QA.",
+      "evidence": [
+        "results/w7-lh2-2026-10-14T08-04-14/evidence/HKG_LH_25/HKG_LH_25__sau-F5.png"
+      ],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_LH_58",
+      "status": "PASS",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "admin_A: menu «Lịch họp đơn vị»=true; mở URL → /admin/meetings/scheduler-organization; chữ: « admin <email> 99+ Lịch họp của đơn vị Theo dõi và quản lý các cuộc họp được phân công cho các phòng ban, đơn vị CHÚ THÍCH: Lịch đơn vị Tham gia Chưa phản hồi Vắng mặt Được ủy quyền 11 - 17 Tháng 10 2» · QA D-94: Admin mở được Lịch họp đơn vị; dùng cùng component lịch đã chốt.",
+      "evidence": [
+        "results/w7-lh2-2026-10-14T08-04-14/evidence/HKG_LH_58/HKG_LH_58__don-vi.png"
+      ],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_DBP_54",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Duyệt thêm khi đang có người phát biểu: toast «Trong thời gian điểm danh\nKết thúc điểm danh»; số đăng ký còn 9 · QA D-94: Đã chốt được duyệt thêm; lượt cũ chỉ đọc số đăng ký 9, chưa chứng minh thao tác duyệt thành công. Cần đo lại.",
+      "evidence": [
+        "results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_54/HKG_DBP_54__sau.png"
+      ],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.402Z",
+      "blockedCause": "TOOL"
+    },
+    {
+      "id": "HKG_DBP_68",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Chỉ định phát biểu khi đang có người phát biểu: chưa có người đang phát biểu ổn định trong phiên này — ghi nhận không đo. · QA D-94: Đã chốt được chỉ định người tiếp theo; lượt cũ chưa dựng được người Đang phát biểu. Cần đo lại.",
+      "evidence": [],
+      "measuredAt": "2026-10-12T14:56:35.286Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "DATA"
+    },
+    {
+      "id": "HKG_DBP_95",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Duyệt dòng đã bị hủy (cần 2 tab) — chưa chạy (hết thời gian dựng ở lượt này; chạy tiếp ở lượt sau). · QA D-94: Kỳ vọng mới không cho Thu hồi/Hủy sau gửi; lượt cũ chưa chạy, cần đo lại theo case đã sửa.",
+      "evidence": [],
+      "measuredAt": "2026-10-12T15:42:15.790Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "DATA"
+    },
+    {
+      "id": "HKG_DBP_96",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Hủy đăng ký khi đang phát biểu — chưa chạy (hết thời gian dựng ở lượt này; chạy tiếp ở lượt sau). · QA D-94: Kỳ vọng mới không cho Thu hồi/Hủy khi đang phát biểu; chưa có bằng chứng theo kỳ vọng mới.",
+      "evidence": [],
+      "measuredAt": "2026-10-12T15:42:15.790Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "DATA"
+    },
+    {
+      "id": "HKG_DBP_99",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "chu_tri sửa nội dung đăng ký của thanh_vien — chưa thấy control sửa (hết thời gian dựng ở lượt này; chạy tiếp ở lượt sau). · QA D-94: Kỳ vọng mới cấm sửa phát biểu đã gửi; lượt cũ chưa xác minh được control của Chủ trì. Cần đo lại.",
+      "evidence": [],
+      "measuredAt": "2026-10-12T15:42:15.790Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "TOOL"
+    },
+    {
+      "id": "HKG_LH_17",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Year: {\"appts\":75,\"cells\":504,\"withEvent\":7}; bấm ô ngày mai → chế độ «(không đổi / không bấm được)» (Q-HKG-242 chưa chấm) · QA D-94: Đã chốt Year bấm ngày chuyển Day; lượt cũ không phân biệt chưa bấm được và không chuyển. Cần đo lại.",
+      "evidence": [
+        "results/w7-lh2-2026-10-14T08-04-14/evidence/HKG_LH_17/HKG_LH_17__year.png"
+      ],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "TOOL"
+    },
+    {
+      "id": "HKG_LH_29",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "giờ phiên 09:00–11:00 (giờ VN) hiển thị theo múi giờ máy: Asia/Ho_Chi_Minh: 09:00-11:00; UTC: 02:00-04:00 · QA D-94: Đã chốt theo múi giờ máy; lượt cũ chỉ có số đo văn bản, thiếu artifact UI của hai múi giờ. Cần bổ sung bằng chứng.",
+      "evidence": [],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "TOOL"
+    },
+    {
+      "id": "HKG_LH_30",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "phiên 22:00→01:00 hôm sau: Week: 2 khối «22:00-01:00»; Month: 0 khối; Agenda: 2 khối «22:00-01:00» · QA D-94: Đã chốt qua đêm hiện cả hai ngày; bộ đếm DOM cũ 0 ở Month chưa đủ để xác nhận mất sự kiện. Cần đo đúng sự kiện.",
+      "evidence": [],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "TOOL"
+    },
+    {
+      "id": "HKG_LH_31",
+      "status": "BLOCKED",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "phiên 09:00 ngày mai → 11:00 ngày mai+2: Week: 1 khối; Month: 0 khối · QA D-94: Đã chốt phiên nhiều ngày thành dải; số khối DOM cũ chưa chứng minh dải theo ngày. Cần đo lại.",
+      "evidence": [],
+      "measuredAt": "2026-10-14T08:04:14.259Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_REEVALUATION",
+      "decision": "decisions.md D-94",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": "TOOL"
+    },
+    {
+      "id": "HKG_LPH_79",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "blockedCause=TOOL · máy chạy không bật được bộ gõ Telex (Unikey/EVKey). Không gõ chuỗi thô để khỏi chấm sai độ dài maxlength. · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_79/HKG_LPH_79__ket-qua.png"
+      ],
+      "measuredAt": "2026-10-14T10:31:00.794Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_TSP_43",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Windows t? ch?i dua c?a s? QA l�n tru?c; kh�ng g?i ph�m At C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\HKG\\send-native-ime.ps1:28 char:47 + ...  -ne $hwnd){throw 'Windows t? ch?i dua c?a s? QA l�n tru?c; kh�ng g?i ... +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : OperationStopped: (Windows t? ch?i... kh�ng g?i ph�m:String) [], RuntimeException     + FullyQualifiedErrorId : Windows t? ch?i dua c?a s? QA l�n tru?c; kh�ng g?i ph�m    · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/ime-2026-10-21T08-38-20-368Z/evidence/tool-error.png"
+      ],
+      "measuredAt": "2026-10-21T08:38:20.369Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_QTP_53",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Case yêu cầu gõ Telex bằng Unikey/EVKey. Trình duyệt headless không gắn bộ gõ Telex — không gõ sẵn chữ «Thiếu chữ ký» để thay cho bước gõ. · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log.",
+      "evidence": [],
+      "measuredAt": "2026-10-14T08:37:11.991Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_KL_43",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Ngoại lệ khi chạy: locator.fill: Timeout 30000ms exceeded. · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log.",
+      "evidence": [],
+      "measuredAt": "2026-10-13T15:46:57.022Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-80",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_69",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Kinh độ trống: toast=\"Thêm mới phòng họp thành công\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_69/HKG_PH_69__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_70",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Kinh độ \"105.8338\" → ô hiện \"105.8338\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805391516 QA-AUTOTEST PH_70 202610121838 105.8338 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_70/HKG_PH_70__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_71",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Kinh độ \"-180\" → ô hiện \"-180\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805414142 QA-AUTOTEST PH_71 202610121838 -180 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_71/HKG_PH_71__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_72",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Kinh độ \"180\" → ô hiện \"180\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805437797 QA-AUTOTEST PH_72 202610121838 180 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_72/HKG_PH_72__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_73",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"180.0000001\" → ô hiện \"180.0000001\" · lỗi=[\"Vui lòng nhập kinh độ từ -180 đến 180 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_73/HKG_PH_73__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_74",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"-180.0000001\" → ô hiện \"-180.0000001\" · lỗi=[\"Vui lòng nhập kinh độ từ -180 đến 180 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_74/HKG_PH_74__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_75",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"200\" → ô hiện \"200\" · lỗi=[\"Vui lòng nhập kinh độ từ -180 đến 180 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_75/HKG_PH_75__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_76",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "gõ «abc@#» → ô=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_76/HKG_PH_76__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_77",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-58: Kinh độ nhập «105.123456789» → ô trước lưu=\"105.123456789\" · toast=\"\" · mở Sửa=\"không mở được\". Không chấm số chữ số vì câu hỏi chưa chốt · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_77/HKG_PH_77__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_78",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Vĩ độ trống: toast=\"Thêm mới phòng họp thành công\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_78/HKG_PH_78__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_79",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Vĩ độ \"21.0275\" → ô hiện \"21.0275\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805629484 QA-AUTOTEST PH_79 202610121838 21.0275 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_79/HKG_PH_79__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_80",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Vĩ độ \"-90\" → ô hiện \"-90\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805652071 QA-AUTOTEST PH_80 202610121838 -90 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_80/HKG_PH_80__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_81",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Vĩ độ \"90\" → ô hiện \"90\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805676174 QA-AUTOTEST PH_81 202610121838 90 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_81/HKG_PH_81__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_82",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"90.0000001\" → ô hiện \"90.0000001\" · lỗi=[\"Vui lòng nhập vĩ độ từ -90 đến 90 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_82/HKG_PH_82__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_83",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"-91\" → ô hiện \"-91\" · lỗi=[\"Vui lòng nhập vĩ độ từ -90 đến 90 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_83/HKG_PH_83__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_84",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "gõ «abc@#» → ô=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_84/HKG_PH_84__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_85",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Q-HKG-58: Vĩ độ nhập «21.123456789» → ô trước lưu=\"21.123456789\" · toast=\"\" · mở Sửa=\"không mở được\". Không chấm số chữ số vì câu hỏi chưa chốt · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_85/HKG_PH_85__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_143",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"-90.0000001\" → ô hiện \"-90.0000001\" · lỗi=[\"Vui lòng nhập vĩ độ từ -90 đến 90 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_143/HKG_PH_143__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_146",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "2 phòng cùng tọa độ → 2 bản ghi · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_146/HKG_PH_146__ket-qua.png"
+      ],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_147",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Dán \"  105.8  \"; mở Sửa đọc lại \"105.8\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_147.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_PH_148",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Dán \"     \"; mở Sửa đọc lại \"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log.",
+      "evidence": [
+        "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_148.png"
+      ],
+      "measuredAt": "2026-10-22T06:11:51.263Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_SDC_32",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «abc» vào Kinh độ: ô giữ «»; chữ lỗi sau blur = false; bấm Lưu: form ĐÃ ĐÓNG, chữ lỗi sau Lưu = false, toast «Cập nhật phòng họp thành công»; đã lưu phòng = true; DB: longitude=null. Tên phòng sau case ĐÃ ĐỔI: «QA-AUTOTEST SDC_32 202610211442 Phòng». · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc.",
+      "evidence": [
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_32/HKG_SDC_32__form-phong.png",
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_32/HKG_SDC_32__sau-luu.png"
+      ],
+      "measuredAt": "2026-10-21T07:42:35.684Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_SDC_33",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «200» vào Kinh độ: ô giữ «200»; chữ lỗi sau blur = true; bấm Lưu: form còn mở, chữ lỗi sau Lưu = true, toast «»; đã lưu phòng = false; DB: longitude=null. Tên phòng sau case không đổi. · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc.",
+      "evidence": [
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_33/HKG_SDC_33__form-phong.png",
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_33/HKG_SDC_33__sau-luu.png"
+      ],
+      "measuredAt": "2026-10-21T07:42:35.684Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_SDC_34",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «-91» vào Vĩ độ: ô giữ «-91»; chữ lỗi sau blur = true; bấm Lưu: form còn mở, chữ lỗi sau Lưu = true, toast «»; đã lưu phòng = false; DB: latitude=null. Tên phòng sau case không đổi. · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc.",
+      "evidence": [
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_34/HKG_SDC_34__form-phong.png",
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_34/HKG_SDC_34__sau-luu.png"
+      ],
+      "measuredAt": "2026-10-21T07:42:35.684Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_SDC_35",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «abc» vào Vĩ độ: ô giữ «»; chữ lỗi sau blur = false; bấm Lưu: form ĐÃ ĐÓNG, chữ lỗi sau Lưu = false, toast «Cập nhật phòng họp thành công»; đã lưu phòng = true; DB: latitude=null. Tên phòng sau case ĐÃ ĐỔI: «QA-AUTOTEST SDC_35 202610211442 Phòng». · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc.",
+      "evidence": [
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_35/HKG_SDC_35__form-phong.png",
+        "results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_35/HKG_SDC_35__sau-luu.png"
+      ],
+      "measuredAt": "2026-10-21T07:42:35.684Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-81",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_01",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Bước 1 kiểm lại: icon «message» không có trên thanh công cụ → Blocked «tính năng chưa phát triển» (không Failed, E-05). quan sát lượt này: vào phòng=true (URL /admin/meetings/scheduler); thanh công cụ chu_tri [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin: icon=KHÔNG, toast «», panel mở=false; Hỗ trợ: icon=có, nút tạo yêu cầu=0; ho_tro: vào phòng=true, icon Hỗ trợ=KHÔNG; trạng thái phiên={\"status\":\"ANNOUNCED\"} · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ct-phong.png",
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ho-tro.png",
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ht-phong.png"
+      ],
+      "measuredAt": "2026-10-13T10:02:20.532Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_05",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Bước 1 kiểm lại: icon «message» không có trên thanh công cụ → Blocked «tính năng chưa phát triển» (không Failed, E-05). quan sát lượt này: vào phòng=true (URL /admin/meetings/scheduler); thanh công cụ chu_tri [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin: icon=KHÔNG, toast «», panel mở=false; Hỗ trợ: icon=có, nút tạo yêu cầu=0; ho_tro: vào phòng=true, icon Hỗ trợ=KHÔNG; trạng thái phiên={\"status\":\"ANNOUNCED\"} · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ct-phong.png",
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ho-tro.png",
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ht-phong.png"
+      ],
+      "measuredAt": "2026-10-13T10:02:20.532Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_22",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Bước 1 kiểm lại trên 4 vai trò: không vai trò nào có panel Nhắn tin dùng được (icon «message» không có / chỉ toast «đang phát triển») → tiên quyết «tính năng chưa phát triển» (cần BA xác nhận) — chu_tri: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thu_ky: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thanh_vien: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG || ho_tro: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__chu_tri-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thu_ky-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thanh_vien-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__ho_tro-phong.png"
+      ],
+      "measuredAt": "2026-10-14T08:05:36.222Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_25",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Bước 1 kiểm lại: icon «message» không có trên thanh công cụ → Blocked «tính năng chưa phát triển» (không Failed, E-05). quan sát lượt này: vào phòng=true (URL /admin/meetings/scheduler); thanh công cụ chu_tri [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin: icon=KHÔNG, toast «», panel mở=false; Hỗ trợ: icon=có, nút tạo yêu cầu=0; ho_tro: vào phòng=true, icon Hỗ trợ=KHÔNG; trạng thái phiên={\"status\":\"ANNOUNCED\"} · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ct-phong.png",
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ho-tro.png",
+        "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ht-phong.png"
+      ],
+      "measuredAt": "2026-10-13T10:02:20.532Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_27",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Bước 1 kiểm lại trên 4 vai trò: không vai trò nào có panel Nhắn tin dùng được (icon «message» không có / chỉ toast «đang phát triển») → tiên quyết «tính năng chưa phát triển» (cần BA xác nhận) — chu_tri: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thu_ky: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thanh_vien: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG || ho_tro: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__chu_tri-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thu_ky-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thanh_vien-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__ho_tro-phong.png"
+      ],
+      "measuredAt": "2026-10-14T08:05:36.222Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_54",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này. · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [],
+      "measuredAt": null,
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.403Z",
+      "blockedCause": null
+    },
+    {
+      "id": "HKG_NTH_63",
+      "status": "NOT_RUN",
+      "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+      "actual": "bấm icon «Trò chuyện» (message): chu_tri: icon KHÔNG có; thu_ky: icon KHÔNG có; thanh_vien: icon KHÔNG có; ho_tro: icon KHÔNG có; URL sau bấm giữ /admin/meetings/scheduler · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+      "evidence": [
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__chu_tri-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thu_ky-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thanh_vien-phong.png",
+        "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__ho_tro-phong.png"
+      ],
+      "measuredAt": "2026-10-14T08:05:36.222Z",
+      "decidedAt": "2026-10-27T11:50:32.574Z",
+      "executionBasis": "QA_SCOPE_DECISION",
+      "decision": "decisions.md D-88",
+      "importedAt": "2026-10-27T11:53:27.404Z",
+      "blockedCause": null
     }
   ]
 }

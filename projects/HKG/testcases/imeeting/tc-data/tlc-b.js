@@ -305,30 +305,30 @@ module.exports = [
       DON], 'UI'),
 
   // ───────── UC-05 › [DT] Công tắc «Chuẩn bị tài liệu sau khi công bố» ─────────
-  t('HKG_TLC_94', 'Công tắc «Chuẩn bị tài liệu sau khi công bố» Tắt → thanh_vien (người chuẩn bị) thêm tài liệu khi phiên Chờ duyệt (chưa Công bố) → được', PF.concat([PRE_TLTV, PRE_CHO]), TD_DT('TLC_94', ' · công tắc «Chuẩn bị tài liệu sau khi công bố» Tắt · phiên ở Chờ duyệt'),
-    [TAO('TLC_94', SW_SAU_TAT),
-      [MO_CD('TLC_94') + ' → ' + TRONG('TLC_94') + CB_TV + ' → ' + LUU + ' → Đóng form', 'Toast «Cập nhật phiên họp thành công»'],
+  t('HKG_TLC_94', 'Không còn công tắc «Chuẩn bị tài liệu sau khi công bố» — thanh_vien (người chuẩn bị) thêm tài liệu khi phiên Chờ duyệt → được', PF.concat([PRE_TLTV, PRE_CHO]), TD_DT('TLC_94', ' · không còn công tắc (D-85 · D-92) · phiên ở Chờ duyệt'),
+    [TAO('TLC_94'),
+      [MO_CD('TLC_94') + ' → tìm công tắc «Chuẩn bị tài liệu sau khi công bố»; ' + TRONG('TLC_94') + CB_TV + ' → ' + LUU + ' → Đóng form', 'Không có công tắc (D-92). Toast «Cập nhật phiên họp thành công»'],
       [GUIDUYET('TLC_94'), 'Phiên sang Chờ duyệt'],
       ['Đăng xuất, đăng nhập `thanh_vien` → tìm phiên ' + TIEU('TLC_94') + ' ở Trang chủ, rồi «Lịch họp cá nhân» ngày mai; chép nơi thấy', 'Thấy phiên ở ít nhất một nơi (không thấy → Blocked theo tiên quyết)'],
-      ['Mở màn chờ phiên → menu trái «Tài liệu cá nhân» → ở hàng chủ đề ' + CD('TLC_94') + ' bấm «…» → «Thêm tài liệu» → chọn ' + F('TLC_94') + ' → «Xác nhận»', 'Thêm được: TL1 hiện ở hàng CĐ1 (TSP-BR11, README §4.1); bị chặn → Failed'],
+      ['Mở màn chờ phiên → menu trái «Tài liệu cá nhân» → ở hàng chủ đề ' + CD('TLC_94') + ' bấm «…» → «Thêm tài liệu» → chọn ' + F('TLC_94') + ' → «Xác nhận»', 'Thêm được: TL1 hiện ở hàng CĐ1; bị chặn → Failed'],
       SC4_TV('thanh_vien')], 'Business rule'),
 
-  t('HKG_TLC_95', 'Công tắc «Chuẩn bị tài liệu sau khi công bố» Tắt → sau Công bố thanh_vien vẫn thêm được tài liệu', PCBF.concat([PRE_TLTV, '- Gần trùng HKG_TLC_78 (R-63): HKG_TLC_78 dựng đúng điều kiện này (phiên Công bố, công tắc «Chuẩn bị tài liệu sau khi công bố» để mặc định Tắt — HKG_TSP_105, `thanh_vien` là người chuẩn bị) và bước 5 của nó là thao tác thêm tài liệu. Cùng lượt chạy, cùng build → lấy kết quả bước 5 của HKG_TLC_78, không dựng lại (bước 1). Chỉ chạy bước 2–6 khi HKG_TLC_78 chưa chạy hoặc dừng trước bước 5']), TD_DT('TLC_95', ' · công tắc «Chuẩn bị tài liệu sau khi công bố» Tắt · phiên Công bố'),
-    [['Mở kết quả HKG_TLC_78 cùng lượt chạy (cùng build) → đọc bước 5 và evidence', 'Bước 5 của HKG_TLC_78 thêm được TL1 → case này PASS, ghi «dùng lại kết quả HKG_TLC_78 bước 5» + đường dẫn evidence, bỏ qua bước 2–6; bị chặn → Failed (TSP-BR11); HKG_TLC_78 chưa chạy / dừng trước bước 5 → làm bước 2–6']].concat(CB_CD('TLC_95', CB_TV, SW_SAU_TAT), [
-      [TL_TV('TLC_95', F('TLC_95')), 'Thêm được: TL1 hiện ở hàng CĐ1 (TSP-BR11); bị chặn → Failed'],
+  t('HKG_TLC_95', 'Không còn công tắc «Chuẩn bị tài liệu sau khi công bố» — sau Công bố thanh_vien vẫn thêm được tài liệu', PCBF.concat([PRE_TLTV, '- Gần trùng HKG_TLC_78 (R-63): cùng lượt chạy, cùng build → lấy kết quả bước 5 của HKG_TLC_78 nếu có. Chỉ chạy bước 2–6 khi HKG_TLC_78 chưa chạy hoặc dừng trước bước 5']), TD_DT('TLC_95', ' · không còn công tắc (D-85 · D-92) · phiên Công bố'),
+    [['Mở kết quả HKG_TLC_78 cùng lượt chạy (cùng build) → đọc bước 5 và evidence', 'Bước 5 của HKG_TLC_78 thêm được TL1 → case này PASS, ghi «dùng lại kết quả HKG_TLC_78 bước 5» + đường dẫn evidence, bỏ qua bước 2–6; bị chặn → Failed; HKG_TLC_78 chưa chạy / dừng trước bước 5 → làm bước 2–6']].concat(CB_CD('TLC_95', CB_TV, ''), [
+      [TL_TV('TLC_95', F('TLC_95')), 'Thêm được: TL1 hiện ở hàng CĐ1; bị chặn → Failed'],
       SC4_TV('thanh_vien') + ' (dùng lại kết quả ở bước 1 thì không tạo gì — vẫn tìm lại, kỳ vọng 0 dòng)']), 'Business rule'),
 
-  t('HKG_TLC_96', 'Công tắc «Chuẩn bị tài liệu sau khi công bố» Bật → trước Công bố thanh_vien bị chặn thêm tài liệu — ghi nhận cách chặn', PF.concat([PRE_TLTV, PRE_CHO, '- Đã chạy HKG_TLC_94 và PASS (đối chứng: khi Tắt, thanh_vien vào được phiên Chờ duyệt và thêm được — R-59). HKG_TLC_94 Failed/Blocked → case này Blocked, không Failed']), TD_DT('TLC_96', ' · công tắc «Chuẩn bị tài liệu sau khi công bố» Bật · phiên ở Chờ duyệt'),
-    [TAO('TLC_96', SW_SAU),
-      [MO_CD('TLC_96') + ' → ' + TRONG('TLC_96') + CB_TV + ' → ' + LUU + ' → Đóng form', 'Toast «Cập nhật phiên họp thành công»'],
+  t('HKG_TLC_96', 'Form phiên không còn công tắc «Chuẩn bị tài liệu sau khi công bố» — trước Công bố thanh_vien vẫn thêm được tài liệu', PF.concat([PRE_TLTV, PRE_CHO]), TD_DT('TLC_96', ' · không còn công tắc (D-85 · D-92) · phiên ở Chờ duyệt'),
+    [TAO('TLC_96'),
+      [MO_CD('TLC_96') + ' → tìm công tắc «Chuẩn bị tài liệu sau khi công bố»; ' + TRONG('TLC_96') + CB_TV + ' → ' + LUU + ' → Đóng form', 'Không có công tắc (D-92). Toast «Cập nhật phiên họp thành công»'],
       [GUIDUYET('TLC_96'), 'Phiên sang Chờ duyệt'],
-      ['Đăng xuất, đăng nhập `thanh_vien` → mở phiên ' + TIEU('TLC_96') + ' theo đúng lối đã dùng ở HKG_TLC_94; mở DevTools → Network, tick «Preserve log» (R-17)', 'Mở được màn chờ (không mở được → chép, đó là cách chặn)'],
-      ['Menu trái «Tài liệu cá nhân» → ở hàng chủ đề ' + CD('TLC_96') + ' bấm «…» → «Thêm tài liệu» → chọn ' + F('TLC_96') + ' → «Xác nhận»', 'Không thêm được tài liệu (TSP-BR11); thêm được → Failed. ' + GHI('Q-HKG-141', 'cách chặn: ẩn nút / báo lỗi / API 4xx (chép mã ở Network)')],
+      ['Đăng xuất, đăng nhập `thanh_vien` → mở phiên ' + TIEU('TLC_96'), 'Mở được màn chờ'],
+      ['Menu trái «Tài liệu cá nhân» → ở hàng chủ đề ' + CD('TLC_96') + ' bấm «…» → «Thêm tài liệu» → chọn ' + F('TLC_96') + ' → «Xác nhận»', 'Thêm được (không còn chặn theo công tắc Bật). Bị chặn → Failed'],
       SC4_TV('thanh_vien')], 'Business rule'),
 
-  t('HKG_TLC_97', 'Công tắc «Chuẩn bị tài liệu sau khi công bố» Bật → sau Công bố thanh_vien thêm được tài liệu', PCBF.concat([PRE_TLTV]), TD_DT('TLC_97', ' · công tắc «Chuẩn bị tài liệu sau khi công bố» Bật · phiên Công bố'),
-    CB_CD('TLC_97', CB_TV, SW_SAU).concat([
-      [TL_TV('TLC_97', F('TLC_97')), 'Thêm được: TL1 hiện ở hàng CĐ1 (TSP-BR11, README §4.1); bị chặn → Failed'],
+  t('HKG_TLC_97', 'Không còn công tắc «Chuẩn bị tài liệu sau khi công bố» — sau Công bố thanh_vien thêm được tài liệu', PCBF.concat([PRE_TLTV]), TD_DT('TLC_97', ' · không còn công tắc (D-85 · D-92) · phiên Công bố'),
+    CB_CD('TLC_97', CB_TV, '').concat([
+      [TL_TV('TLC_97', F('TLC_97')), 'Thêm được: TL1 hiện ở hàng CĐ1; bị chặn → Failed'],
       [DOC_TV(FT('TLC_97')), '«Đã duyệt», bộ đếm Đã duyệt = 1 (Tự động duyệt Bật — như HKG_TLC_78); khác → Failed'],
       SC4_TV('thanh_vien')]), 'Business rule'),
 

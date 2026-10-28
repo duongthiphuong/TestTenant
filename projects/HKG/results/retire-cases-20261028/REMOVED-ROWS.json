@@ -1,0 +1,582 @@
+[
+  {
+    "id": "HKG_LPH_79",
+    "sheet": "Loại phiên họp",
+    "row": 89,
+    "values": [
+      null,
+      "HKG_LPH_79",
+      "checklist 2.1 · R-47",
+      "Gõ tiếng Việt bằng bộ gõ Telex vào Tên → độ dài và maxlength không sai",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Loại phiên họp» (`/admin/meetings/types`)\n- Bật Unikey/EVKey chế độ Telex",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · dán `QA-AUTOTEST LPH_79 <RUN_ID> ` khi tắt bộ gõ, rồi bật Telex gõ `Hooij nghij` lặp tới khi ô đầy",
+      "1. Bấm «Thêm mới»\n2. Tắt bộ gõ, dán phần ASCII; bật Telex, gõ chữ có dấu tới khi ô không nhận thêm\n3. Đếm độ dài → Lưu",
+      "3. Độ dài ≤ 256; chữ «Hội nghị» không bị vỡ dấu ở ký tự cuối; lưu thành công (R-47); Sau case: xóa các loại phiên họp «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "CL",
+      "Positive",
+      "Not test",
+      "blockedCause=TOOL · máy chạy không bật được bộ gõ Telex (Unikey/EVKey). Không gõ chuỗi thô để khỏi chấm sai độ dài maxlength. · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-80 · Bằng chứng: results/w1-p3-lph-2026-10-14T10-31-00/evidence/HKG_LPH_79/HKG_LPH_79__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_69",
+    "sheet": "Phòng họp",
+    "row": 81,
+    "values": [
+      null,
+      "HKG_PH_69",
+      "CHPH_57",
+      "Để trống Kinh độ → lưu được",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_69 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Kinh độ rỗng",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên, để trống Kinh độ → Lưu\n3. Gõ `QA-AUTOTEST PH_69` vào ô «Tìm theo tên, mã phòng» → Enter",
+      "3. Lưu thành công; cột Kinh độ trống (CHPH_57); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "CL",
+      "Positive",
+      "Not test",
+      "Kinh độ trống: toast=\"Thêm mới phòng họp thành công\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_69/HKG_PH_69__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_70",
+    "sheet": "Phòng họp",
+    "row": 82,
+    "values": [
+      null,
+      "HKG_PH_70",
+      "CHPH_61",
+      "Kinh độ hợp lệ `105.8338` → lưu, mở lại đúng giá trị",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Kinh độ = `105.8338`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_70 <RUN_ID>`, Kinh độ = `105.8338` → Lưu\n3. Mở Sửa",
+      "2. Lưu thành công; lưới hiện 105.8338\n3. Ô hiển thị giá trị bằng 105.8338 (ghi định dạng hiển thị, Observed có 7 chữ số thập phân); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Happy path",
+      "Not test",
+      "Kinh độ \"105.8338\" → ô hiện \"105.8338\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805391516 QA-AUTOTEST PH_70 202610121838 105.8338 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_70/HKG_PH_70__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_71",
+    "sheet": "Phòng họp",
+    "row": 83,
+    "values": [
+      null,
+      "HKG_PH_71",
+      "CHPH_64",
+      "Kinh độ = `-180` (biên dưới) → lưu",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Kinh độ = `-180`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_71 <RUN_ID>`, Kinh độ = `-180` → Lưu",
+      "2. Lưu thành công, giá trị lưu = -180; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "Kinh độ \"-180\" → ô hiện \"-180\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805414142 QA-AUTOTEST PH_71 202610121838 -180 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_71/HKG_PH_71__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_72",
+    "sheet": "Phòng họp",
+    "row": 84,
+    "values": [
+      null,
+      "HKG_PH_72",
+      "CHPH_64",
+      "Kinh độ = `180` (biên trên) → lưu",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Kinh độ = `180`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_72 <RUN_ID>`, Kinh độ = `180` → Lưu",
+      "2. Lưu thành công, giá trị lưu = 180; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "Kinh độ \"180\" → ô hiện \"180\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805437797 QA-AUTOTEST PH_72 202610121838 180 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_72/HKG_PH_72__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_73",
+    "sheet": "Phòng họp",
+    "row": 85,
+    "values": [
+      null,
+      "HKG_PH_73",
+      "CHPH_64 · Q-HKG-58",
+      "Kinh độ = `180.0000001` (ngay sau biên trên) — spec báo lỗi, UI kẹp về biên",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_73 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Kinh độ = `180.0000001`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_73 <RUN_ID>`, Kinh độ = `180.0000001`, bấm ra ngoài ô\n3. Đọc giá trị trong ô và chữ dưới ô\n4. Bấm Lưu\n5. Gõ `QA-AUTOTEST PH_73 <RUN_ID>` vào ô tìm → Enter",
+      "3. Spec CHPH_64: báo lỗi, không lưu — [Đã chốt D-31 R-6 · Q-HKG-58] Observed ô tự kẹp về 180 — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo\n5. Không có dòng nào, hoặc có dòng với Kinh độ = 180 (ghi lại); Kinh độ lưu = 180.0000001 → Failed; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"180.0000001\" → ô hiện \"180.0000001\" · lỗi=[\"Vui lòng nhập kinh độ từ -180 đến 180 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_73/HKG_PH_73__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_74",
+    "sheet": "Phòng họp",
+    "row": 86,
+    "values": [
+      null,
+      "HKG_PH_74",
+      "CHPH_64 · Q-HKG-58",
+      "Kinh độ = `-180.0000001` (ngay trước biên dưới) — spec báo lỗi, UI kẹp về biên",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_74 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Kinh độ = `-180.0000001`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_74 <RUN_ID>`, Kinh độ = `-180.0000001`, bấm ra ngoài ô\n3. Đọc giá trị trong ô và chữ dưới ô\n4. Bấm Lưu\n5. Gõ `QA-AUTOTEST PH_74 <RUN_ID>` vào ô tìm → Enter",
+      "3. Spec CHPH_64: báo lỗi, không lưu — [Đã chốt D-31 R-6 · Q-HKG-58] Observed ô tự kẹp về -180 — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo\n5. Không có dòng nào, hoặc có dòng với Kinh độ = -180 (ghi lại); Kinh độ lưu = -180.0000001 → Failed; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"-180.0000001\" → ô hiện \"-180.0000001\" · lỗi=[\"Vui lòng nhập kinh độ từ -180 đến 180 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_74/HKG_PH_74__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_75",
+    "sheet": "Phòng họp",
+    "row": 87,
+    "values": [
+      null,
+      "HKG_PH_75",
+      "CHPH_64 · Q-HKG-58",
+      "Kinh độ = `200` (ngoài khoảng xa) — spec báo lỗi, UI kẹp về biên",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_75 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Kinh độ = `200`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_75 <RUN_ID>`, Kinh độ = `200`, bấm ra ngoài ô\n3. Đọc giá trị trong ô và chữ dưới ô\n4. Bấm Lưu\n5. Gõ `QA-AUTOTEST PH_75 <RUN_ID>` vào ô tìm → Enter",
+      "3. Spec CHPH_64 «Vui lòng nhập kinh độ từ -180 đến 180 độ!»: báo lỗi, không lưu — [Đã chốt D-31 R-6 · Q-HKG-58] Observed ô tự kẹp về 180 — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo\n5. Không có dòng nào, hoặc có dòng với Kinh độ = 180 (ghi lại); Kinh độ lưu = 200 → Failed; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Validation",
+      "Not test",
+      "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"200\" → ô hiện \"200\" · lỗi=[\"Vui lòng nhập kinh độ từ -180 đến 180 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_75/HKG_PH_75__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_76",
+    "sheet": "Phòng họp",
+    "row": 88,
+    "values": [
+      null,
+      "HKG_PH_76",
+      "CHPH_60",
+      "Kinh độ nhập chữ `abc` và ký tự đặc biệt `@#` → không nhận",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Dữ liệu thăm dò `abc`, `@#`, `1,5`",
+      "1. Bấm «Thêm mới»\n2. Gõ `abc` vào Kinh độ\n3. Gõ `@#`\n4. Gõ `1,5`",
+      "2. Ô không nhận chữ (CHPH_60)\n3. Không nhận ký tự đặc biệt\n4. Ghi nhận cách xử lý dấu phẩy thập phân; sàn chấm được: không 5xx, không trắng trang, không stack trace (R-28)",
+      "EP",
+      "Validation",
+      "Not test",
+      "gõ «abc@#» → ô=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_76/HKG_PH_76__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_77",
+    "sheet": "Phòng họp",
+    "row": 89,
+    "values": [
+      null,
+      "HKG_PH_77",
+      "CHPH_61 · Q-HKG-58",
+      "Kinh độ nhiều chữ số thập phân `105.123456789` — ghi nhận làm tròn",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Kinh độ = `105.123456789`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_77 <RUN_ID>`, Kinh độ = `105.123456789` → Lưu\n3. Mở Sửa, đọc giá trị",
+      "[Đã chốt D-31 R-6 · Q-HKG-58] số chữ số thập phân giữ lại — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo; sàn chấm được: không 5xx, không trắng trang, không stack trace (R-28); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "Q-HKG-58: Kinh độ nhập «105.123456789» → ô trước lưu=\"105.123456789\" · toast=\"\" · mở Sửa=\"không mở được\". Không chấm số chữ số vì câu hỏi chưa chốt · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_77/HKG_PH_77__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_78",
+    "sheet": "Phòng họp",
+    "row": 91,
+    "values": [
+      null,
+      "HKG_PH_78",
+      "CHPH_66",
+      "Để trống Vĩ độ → lưu được",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_78 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Vĩ độ rỗng",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên, để trống Vĩ độ → Lưu\n3. Gõ `QA-AUTOTEST PH_78` vào ô «Tìm theo tên, mã phòng» → Enter",
+      "3. Lưu thành công; cột Vĩ độ trống (CHPH_66); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "CL",
+      "Positive",
+      "Not test",
+      "Vĩ độ trống: toast=\"Thêm mới phòng họp thành công\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_78/HKG_PH_78__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_79",
+    "sheet": "Phòng họp",
+    "row": 92,
+    "values": [
+      null,
+      "HKG_PH_79",
+      "CHPH_70",
+      "Vĩ độ hợp lệ `21.0275` → lưu, mở lại đúng giá trị",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Vĩ độ = `21.0275`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_79 <RUN_ID>`, Vĩ độ = `21.0275` → Lưu\n3. Mở Sửa",
+      "2. Lưu thành công; lưới hiện 21.0275\n3. Ô hiển thị giá trị bằng 21.0275 (ghi định dạng hiển thị, Observed có 7 chữ số thập phân); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Happy path",
+      "Not test",
+      "Vĩ độ \"21.0275\" → ô hiện \"21.0275\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805629484 QA-AUTOTEST PH_79 202610121838 21.0275 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_79/HKG_PH_79__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_80",
+    "sheet": "Phòng họp",
+    "row": 93,
+    "values": [
+      null,
+      "HKG_PH_80",
+      "CHPH_73",
+      "Vĩ độ = `-90` (biên dưới) → lưu",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Vĩ độ = `-90`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_80 <RUN_ID>`, Vĩ độ = `-90` → Lưu",
+      "2. Lưu thành công, giá trị lưu = -90; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "Vĩ độ \"-90\" → ô hiện \"-90\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805652071 QA-AUTOTEST PH_80 202610121838 -90 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_80/HKG_PH_80__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_81",
+    "sheet": "Phòng họp",
+    "row": 94,
+    "values": [
+      null,
+      "HKG_PH_81",
+      "CHPH_73",
+      "Vĩ độ = `90` (biên trên) → lưu",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Vĩ độ = `90`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_81 <RUN_ID>`, Vĩ độ = `90` → Lưu",
+      "2. Lưu thành công, giá trị lưu = 90; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "Vĩ độ \"90\" → ô hiện \"90\" · toast=\"Thêm mới phòng họp thành công\" · dòng=\" PH1791805676174 QA-AUTOTEST PH_81 202610121838 90 Hoạt động \" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_81/HKG_PH_81__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_82",
+    "sheet": "Phòng họp",
+    "row": 95,
+    "values": [
+      null,
+      "HKG_PH_82",
+      "CHPH_73 · Q-HKG-58",
+      "Vĩ độ = `90.0000001` (ngay sau biên trên) — spec báo lỗi, UI kẹp về biên",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_82 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Vĩ độ = `90.0000001`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_82 <RUN_ID>`, Vĩ độ = `90.0000001`, bấm ra ngoài ô\n3. Đọc giá trị trong ô và chữ dưới ô\n4. Bấm Lưu\n5. Gõ `QA-AUTOTEST PH_82 <RUN_ID>` vào ô tìm → Enter",
+      "3. Spec CHPH_73: báo lỗi, không lưu — [Đã chốt D-31 R-6 · Q-HKG-58] Observed ô tự kẹp về 90 — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo\n5. Không có dòng nào, hoặc có dòng với Vĩ độ = 90 (ghi lại); Vĩ độ lưu = 90.0000001 → Failed; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"90.0000001\" → ô hiện \"90.0000001\" · lỗi=[\"Vui lòng nhập vĩ độ từ -90 đến 90 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_82/HKG_PH_82__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_83",
+    "sheet": "Phòng họp",
+    "row": 96,
+    "values": [
+      null,
+      "HKG_PH_83",
+      "CHPH_73 · Q-HKG-58",
+      "Vĩ độ = `-91` (ngoài khoảng xa) — spec báo lỗi, UI kẹp về biên",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_83 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Vĩ độ = `-91`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_83 <RUN_ID>`, Vĩ độ = `-91`, bấm ra ngoài ô\n3. Đọc giá trị trong ô và chữ dưới ô\n4. Bấm Lưu\n5. Gõ `QA-AUTOTEST PH_83 <RUN_ID>` vào ô tìm → Enter",
+      "3. Spec CHPH_73 «Vui lòng nhập vĩ độ từ -90 đến 90 độ!»: báo lỗi, không lưu — [Đã chốt D-31 R-6 · Q-HKG-58] Observed ô tự kẹp về -90 — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo\n5. Không có dòng nào, hoặc có dòng với Vĩ độ = -90 (ghi lại); Vĩ độ lưu = -91 → Failed; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Validation",
+      "Not test",
+      "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"-91\" → ô hiện \"-91\" · lỗi=[\"Vui lòng nhập vĩ độ từ -90 đến 90 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_83/HKG_PH_83__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_84",
+    "sheet": "Phòng họp",
+    "row": 97,
+    "values": [
+      null,
+      "HKG_PH_84",
+      "CHPH_69",
+      "Vĩ độ nhập chữ `abc` và ký tự đặc biệt `@#` → không nhận",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Dữ liệu thăm dò `abc`, `@#`, `1,5`",
+      "1. Bấm «Thêm mới»\n2. Gõ `abc` vào Vĩ độ\n3. Gõ `@#`\n4. Gõ `1,5`",
+      "2. Ô không nhận chữ (CHPH_69)\n3. Không nhận ký tự đặc biệt\n4. Ghi nhận cách xử lý dấu phẩy thập phân; sàn chấm được: không 5xx, không trắng trang, không stack trace (R-28)",
+      "EP",
+      "Validation",
+      "Not test",
+      "gõ «abc@#» → ô=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_84/HKG_PH_84__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_85",
+    "sheet": "Phòng họp",
+    "row": 98,
+    "values": [
+      null,
+      "HKG_PH_85",
+      "CHPH_70 · Q-HKG-58",
+      "Vĩ độ nhiều chữ số thập phân `21.123456789` — ghi nhận làm tròn",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Vĩ độ = `21.123456789`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_85 <RUN_ID>`, Vĩ độ = `21.123456789` → Lưu\n3. Mở Sửa, đọc giá trị",
+      "[Đã chốt D-31 R-6 · Q-HKG-58] số chữ số thập phân giữ lại — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo; sàn chấm được: không 5xx, không trắng trang, không stack trace (R-28); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "Q-HKG-58: Vĩ độ nhập «21.123456789» → ô trước lưu=\"21.123456789\" · toast=\"\" · mở Sửa=\"không mở được\". Không chấm số chữ số vì câu hỏi chưa chốt · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p3-ph-2026-10-14T08-13-21/evidence/HKG_PH_85/HKG_PH_85__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_143",
+    "sheet": "Phòng họp",
+    "row": 168,
+    "values": [
+      null,
+      "HKG_PH_143",
+      "CHPH_73 · R-11",
+      "Vĩ độ = `-90.0000001` (ngay sau biên dưới) — spec báo lỗi, UI kẹp về biên",
+      "P1",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tên `QA-AUTOTEST PH_143 <RUN_ID>` (RUN_ID = yyyyMMddHHmm lúc chạy) · Vĩ độ = `-90.0000001`",
+      "1. Bấm «Thêm mới»\n2. Nhập Tên `QA-AUTOTEST PH_143 <RUN_ID>`, Vĩ độ = `-90.0000001`, bấm ra ngoài ô\n3. Đọc giá trị trong ô và chữ dưới ô\n4. Bấm Lưu\n5. Gõ `QA-AUTOTEST PH_143 <RUN_ID>` vào ô tìm → Enter",
+      "3. Spec CHPH_73: báo lỗi, không lưu — [Đã chốt D-31 R-6 · Q-HKG-58] Observed ô tự kẹp về -90 — chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo\n5. Không có dòng, hoặc có dòng Vĩ độ = -90 (ghi lại); lưu = -90.0000001 → Failed; Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "D-31 R-6 (ngoài khoảng: báo lỗi hoặc kẹp về biên, không lưu giá trị ngoài khoảng): nhập \"-90.0000001\" → ô hiện \"-90.0000001\" · lỗi=[\"Vui lòng nhập vĩ độ từ -90 đến 90 độ\"] · toast=\"\" · dòng sau lưu=\"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p1-ph-2026-10-12T11-38-10/evidence/HKG_PH_143/HKG_PH_143__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_146",
+    "sheet": "Phòng họp",
+    "row": 173,
+    "values": [
+      null,
+      "HKG_PH_146",
+      "CHPH_62, CHPH_71",
+      "Kinh/vĩ độ trùng phòng khác → cho phép lưu",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · 2 phòng `QA-AUTOTEST PH_146 <RUN_ID> A` / `… B` cùng 105.8338 / 21.0275",
+      "1. Thêm phòng A, Kinh độ 105.8338, Vĩ độ 21.0275 → Lưu\n2. Thêm phòng B cùng tọa độ → Lưu",
+      "2. Lưu thành công (CHPH_62, CHPH_71); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Positive",
+      "Not test",
+      "2 phòng cùng tọa độ → 2 bản ghi · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w1-p2-ph-2026-10-12T14-30-38/evidence/HKG_PH_146/HKG_PH_146__ket-qua.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_147",
+    "sheet": "Phòng họp",
+    "row": 174,
+    "values": [
+      null,
+      "HKG_PH_147",
+      "CHPH_59",
+      "Kinh độ có khoảng trắng đầu/cuối → tự bỏ khoảng trắng, lưu đúng số",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Kinh độ `  105.8  `",
+      "1. Bấm «Thêm mới», Tên `QA-AUTOTEST PH_147 <RUN_ID>`\n2. Dán `  105.8  ` vào Kinh độ, bấm ra ngoài\n3. Lưu, mở Sửa",
+      "3. Kinh độ = 105.8 (CHPH_59); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Validation",
+      "Not test",
+      "Dán \"  105.8  \"; mở Sửa đọc lại \"105.8\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/u247-catalog-2026-10-22T06-07-50/HKG_PH_147.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_PH_148",
+    "sheet": "Phòng họp",
+    "row": 175,
+    "values": [
+      null,
+      "HKG_PH_148",
+      "CHPH_67",
+      "Vĩ độ toàn khoảng trắng → coi như trống, lưu được",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở menu «Quản lý phiên họp › Phòng họp» (`/admin/meetings/rooms`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Vĩ độ 5 khoảng trắng",
+      "1. Bấm «Thêm mới», Tên `QA-AUTOTEST PH_148 <RUN_ID>`\n2. Dán 5 khoảng trắng vào Vĩ độ\n3. Lưu, mở Sửa",
+      "3. Vĩ độ trống (CHPH_67); Sau case: xóa các phòng họp «QA-AUTOTEST <MÃ>…» vừa tạo → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Validation",
+      "Not test",
+      "Dán \"     \"; mở Sửa đọc lại \"\" · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/u247-catalog-2026-10-22T06-07-50/HKG_PH_148.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_TSP_43",
+    "sheet": "Phiên họp - Tạo sửa",
+    "row": 49,
+    "values": [
+      null,
+      "HKG_TSP_43",
+      "blueprint wave 2",
+      "Gõ Telex dở chữ rồi Lưu → không sai ký tự",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở «Quản lý phiên họp › Phiên họp» (`/admin/meetings`)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · gõ «Họp» bằng Telex sau phần ASCII đã dán (R-47)",
+      "1. Bấm «Thêm mới»\n2. Tắt bộ gõ, dán `QA-AUTOTEST TSP_43 <RUN_ID>`\n3. Bật Telex, gõ ` Hojp` rồi bấm «Lưu» ngay (không gõ phím cách)\n4. Gõ `QA-AUTOTEST TSP_43 <RUN_ID>` vào ô «Tìm kiếm theo tiêu đề phiên họp» → Enter → bấm Sửa",
+      "4. Tiêu đề kết thúc bằng « Họp» hoặc « Hojp» — không mất ký tự, không lặp ký tự; Sau case: xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo (Bản nháp/Chờ duyệt/Từ chối/Đã hủy: Xóa; Công bố: Sửa → «Hủy phiên họp» → nhập lý do → xác nhận → Xóa (quan sát 2026-10-12: Xóa/API `deletes` trực tiếp phiên Công bố bị chặn 403, phải Hủy phiên họp bằng UI trước); Đang diễn ra/Hoàn thành: theo SC_CHAY; UI không xóa được thì dọn bằng API như SC_CHAY) → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "EP",
+      "Positive",
+      "Not test",
+      "Windows t? ch?i dua c?a s? QA l�n tru?c; kh�ng g?i ph�m At C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\HKG\\send-native-ime.ps1:28 char:47 + ...  -ne $hwnd){throw 'Windows t? ch?i dua c?a s? QA l�n tru?c; kh�ng g?i ... +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~     + CategoryInfo          : OperationStopped: (Windows t? ch?i... kh�ng g?i ph�m:String) [], RuntimeException     + FullyQualifiedErrorId : Windows t? ch?i dua c?a s? QA l�n tru?c; kh�ng g?i ph�m    · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-80 · Bằng chứng: results/ime-2026-10-21T08-38-20-368Z/evidence/tool-error.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_QTP_53",
+    "sheet": "Quản trị phiên",
+    "row": 65,
+    "values": [
+      null,
+      "HKG_QTP_53",
+      "R-47 · mục 2.10",
+      "Gõ Telex «Thieeus chuwx kys» vào lý do từ chối → «Thiếu chữ ký», không mất / nhân đôi ký tự",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Mở «Quản lý phiên họp › Phiên họp» (`/admin/meetings`)\n- Đã chạy HKG_VDP_08 và PASS (quan_ly Công bố được). HKG_VDP_08 Failed/Blocked → case này Blocked, không Failed (E-05)\n- Đã chạy `node shared/upload-fixtures/gen-upload-testdata.js --nhe` và `node shared/upload-fixtures/verify-upload-testdata.js` PASS (`data/` không commit)\n- Đã chạy HKG_GCN_41 và PASS (`thanh_vien` «Gửi Duyệt» ở màn chờ «Tài liệu cá nhân» → «Chờ duyệt», `chu_tri` thấy ở panel). HKG_GCN_41 Failed/Blocked → case này Blocked, không Failed (E-05)\n- Đường `thanh_vien` (người chuẩn bị) tạo tài liệu Chờ duyệt mới quan sát một phần (KS 2026-10-08: màn chờ «Tài liệu cá nhân» có bộ đếm «Tổng · Đã duyệt · Từ chối · Chờ duyệt» và nút «…» ở hàng chủ đề; chưa thấy hết bước gửi duyệt; trong phòng thì `thanh_vien` chưa vào được khi phiên Công bố). Chủ đề không lưu, không thêm được tài liệu, hoặc tài liệu không ở «Chờ duyệt» → bước dựng hỏng, case Blocked, không Failed\n- L-01 (ADO #7981): ở case này Duyệt / Từ chối chỉ là bước dựng hoặc vế «trạng thái giữ nguyên». Ghi build đã gồm fix L-01 chưa (Q-HKG-42 (đã chốt D-32)). Vế «giữ nguyên» chỉ chấm khi HKG_QTP_32 (Duyệt) / HKG_QTP_44 (Từ chối) PASS trên cùng build; bước dựng không đổi trạng thái → các vế phụ thuộc Blocked theo HKG_QTP_32 / HKG_QTP_44 (L-01), không Failed. Các vế khác (popup, chữ lỗi, mã HTTP) vẫn chấm\n- Nhập chuỗi có `QA-AUTOTEST`: tắt bộ gõ tiếng Việt, dán/gõ phần ASCII, rồi mới bật bộ gõ để gõ phần có dấu. Thấy «QA-AUTOTÉT» trước khi gửi → xóa, nhập lại; đã gửi → case này Blocked (lỗi nhập liệu), không Failed\n- Bộ gõ: Unikey / EVKey kiểu Telex, bảng mã Unicode (R-68)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · Tiêu đề `QA-AUTOTEST QTP_53 <RUN_ID>` · Chủ trì chu_tri, Thư ký thu_ky, Người tham gia thanh_vien, Người hỗ trợ ho_tro · chủ đề `QA-AUTOTEST QTP_53 <RUN_ID> CĐ1` · TL1 thanh_vien tải · lý do = dán `QA-AUTOTEST QTP_53 <RUN_ID> ` rồi gõ Telex `Thieeus chuwx kys`",
+      "1. Bấm «Thêm mới» → Tiêu đề = `QA-AUTOTEST QTP_53 <RUN_ID>`, Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = «Phòng họp Hội đồng Nhân dân (Phòng 202)», Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88 (đã chốt D-36 R-27)), Giấy mời: bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn 1 file .docx mẫu, thấy «Đã thêm 1 giấy mời» (quan sát 2026-10-22: không còn nút «Tải lên giấy mời» rồi «Xác nhận»; Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89 (đã chốt D-36 R-27); case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ» → bấm «Lưu» ở chân trang (phiên ở Bản nháp)\n2. Tìm `QA-AUTOTEST QTP_53 <RUN_ID>` → Sửa → bấm «Gửi Duyệt» ở chân trang (phiên sang Chờ duyệt)\n3. Đăng xuất, đăng nhập `quan_ly` → mở Phiên họp → tìm `QA-AUTOTEST QTP_53 <RUN_ID>` → Sửa → bấm «Công bố» ở chân trang (phiên sang Công bố) → đăng xuất, đăng nhập lại `admin_A`\n4. Ở `admin_A`: mở «Phiên họp» → Tìm `QA-AUTOTEST QTP_53 <RUN_ID>` → Sửa → form «Cập nhật phiên họp» → tab «Tài liệu» → Bấm «Thêm chủ đề» → chủ đề mới hiện tên mặc định «Chủ đề chưa đặt tên» → ô «Tên chủ đề *» xóa hết, nhập `QA-AUTOTEST QTP_53 <RUN_ID> CĐ1` → Gạt công tắc «Tự động duyệt» của chủ đề sang Tắt → ô «Người duyệt tài liệu của chủ đề» mở → Ô «Người duyệt tài liệu của chủ đề» gõ «QA-AUTOTEST Người duyệt TL» → chọn đúng dòng «QA-AUTOTEST Người duyệt TL» → Ô «Cá nhân/ Đơn vị chuẩn bị» gõ «QA-AUTOTEST Thành viên» → chọn đúng dòng «QA-AUTOTEST Thành viên» → Bấm «Lưu» ở chân form → toast «Cập nhật phiên họp thành công»\n5. Đăng xuất, đăng nhập `thanh_vien` → bấm thẻ phiên `QA-AUTOTEST QTP_53 <RUN_ID>` ở Trang chủ (màn chờ mở, URL `/admin/meetings/scheduler?meetingId=…`) → menu trái «Tài liệu cá nhân» → ở hàng chủ đề `QA-AUTOTEST QTP_53 <RUN_ID> CĐ1` bấm «…» (Thêm hành động) → «Thêm tài liệu» → chọn bản sao của `shared/upload-fixtures/data/valid/valid_pdf_100KB.pdf` đổi tên thành `QA-AUTOTEST QTP_53 <RUN_ID> TL1.pdf` → «Xác nhận» → ở dòng `QA-AUTOTEST QTP_53 <RUN_ID> TL1.pdf` bấm «Gửi Duyệt» (nhãn theo HKG_GCN_41; icon trên dòng hoặc trong «…» của dòng — nhãn khác thì làm theo nhãn thật, ghi đường bấm vào evidence) → dòng mang nhãn «Chờ duyệt»\n6. Đăng xuất, đăng nhập `chu_tri` → mở «Phiên họp» → tìm `QA-AUTOTEST QTP_53 <RUN_ID>` → «Quản trị» (URL `?administrationMeetingId=…`) → tab «Tài liệu»\n7. Ở panel Quản trị (`chu_tri`), tab «Tài liệu»: tick ô chọn đầu dòng `QA-AUTOTEST QTP_53 <RUN_ID> TL1.pdf` → bấm «Từ chối» trên thanh công cụ (Observed KS 2026-10-08) → popup lý do mở (dòng có tích đỏ ở cột Hành động thì có thể bấm thẳng — ghi đường đã dùng) → tắt bộ gõ, dán `QA-AUTOTEST QTP_53 <RUN_ID> ` → bật Telex, gõ `Thieeus chuwx kys`\n8. Đọc nội dung ô\n9. Bấm «Từ chối» → Ở dòng `QA-AUTOTEST QTP_53 <RUN_ID> TL1.pdf` bấm «?» / nút xem lý do từ chối ở cột Hành động (ghi nhãn thật)\n10. Đăng nhập `thanh_vien` → «Thư viện tài liệu» → Thư viện cá nhân › Thư mục gốc → xóa mọi file «QA-AUTOTEST <MÃ> <RUN_ID>…» → tìm lại → 0 file; còn → CLEANUP_FAILED. Đăng xuất, đăng nhập lại `admin_A` → mở «Phiên họp». Sau case: xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo (Bản nháp/Chờ duyệt/Từ chối/Đã hủy: Xóa; Công bố: Sửa → «Hủy phiên họp» → nhập lý do → xác nhận → Xóa (quan sát 2026-10-12: Xóa/API `deletes` trực tiếp phiên Công bố bị chặn 403, phải Hủy phiên họp bằng UI trước); Đang diễn ra/Hoàn thành: theo SC_CHAY; UI không xóa được thì dọn bằng API như SC_CHAY) → Làm mới → gõ vào ô tìm đúng chuỗi «QA-AUTOTEST <MÃ> <RUN_ID>» (<MÃ> = TC-ID bỏ tiền tố HKG_, vd LPH_07; <RUN_ID> của chính lượt chạy) → Enter → lưới 0 dòng (D-01/D-02). Còn dòng → xóa lại, vẫn còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "8. Ô hiện đúng `QA-AUTOTEST QTP_53 <RUN_ID> Thiếu chữ ký`, con trỏ không nhảy, không mất / nhân đôi ký tự (R-47, mục 2.10)\n9. Lý do hiện như bước 8 (TL1 không sang «Bị từ chối» → không đổi → vế phụ thuộc Blocked theo HKG_QTP_44 (L-01), không Failed); không có nút xem lý do → riêng vế lý do Blocked, ghi «Spec mismatch» (QTPH R98), không Failed\n10. Tìm lại «QA-AUTOTEST <MÃ> <RUN_ID>» → 0 dòng ở danh sách phiên (và Thư viện cá nhân nếu bước dọn có) (D-01 / D-02); còn → CLEANUP_FAILED + cảnh báo môi trường",
+      "CL",
+      "UI",
+      "Not test",
+      "Case yêu cầu gõ Telex bằng Unikey/EVKey. Trình duyệt headless không gắn bộ gõ Telex — không gõ sẵn chữ «Thiếu chữ ký» để thay cho bước gõ. · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-80 · Bằng chứng:  · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_SDC_32",
+    "sheet": "Sơ đồ chỗ ngồi",
+    "row": 39,
+    "values": [
+      null,
+      "HKG_SDC_32",
+      "SĐCN-TD_30 · SĐCN-TD_33 · SĐCN-CH_39 · Spec mismatch · HKG_PH_76",
+      "Form phòng từ popup: Kinh độ gõ `abc` → spec «Vui lòng chỉ nhập số!»",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Nhập chuỗi có `QA-AUTOTEST`: tắt bộ gõ tiếng Việt, dán/gõ phần ASCII, rồi mới bật bộ gõ để gõ phần có dấu. Thấy «QA-AUTOTÉT» trước khi gửi → xóa, nhập lại; đã gửi → case này Blocked (lỗi nhập liệu), không Failed\n- Case tự tạo phòng + phiên `QA-AUTOTEST <MÃ> <RUN_ID> …`, không dùng / sửa / xóa phòng dùng chung (D-30 mục 6)\n- Đã chạy `node shared/upload-fixtures/gen-upload-testdata.js --nhe` và `node shared/upload-fixtures/verify-upload-testdata.js` PASS (`data/` không commit)\n- Thêm phòng có ảnh dùng thao tác của HKG_PH_46. Lưu phòng không được → case Blocked, gắn HKG_PH_46, không Failed (E-05, R-71)\n- Nhãn «Thêm vào sơ đồ phòng họp», «Bỏ chọn khỏi sơ đồ phòng họp», toast «Lưu sơ đồ phòng họp thành công!» và lưới ảnh của popup «Chọn sơ đồ phòng họp» lấy từ spec, chưa quan sát: nhãn khác → làm theo nhãn thật và chép lại; không có control → Blocked, Spec mismatch (R-75)\n- Chi tiết trường phòng họp kiểm ở sheet Phòng họp (HKG_PH_). Case này chỉ kiểm thông báo khi mở form từ popup sơ đồ (D-30 mục 5)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · phòng `QA-AUTOTEST SDC_32 <RUN_ID> Phòng` · phiên `QA-AUTOTEST SDC_32 <RUN_ID> Phiên` · 4 thành phần chuẩn D-22: QA-AUTOTEST Chủ trì · QA-AUTOTEST Thư ký · QA-AUTOTEST Thành viên · QA-AUTOTEST Hỗ trợ · phòng không có ảnh sơ đồ · Kinh độ = `abc`",
+      "1. Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → «Thêm mới» → form «Thêm mới phòng họp» → Tên phòng = `QA-AUTOTEST SDC_32 <RUN_ID> Phòng`, để trống vùng sơ đồ phòng họp → «Lưu»\n2. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Bấm «Thêm mới» → Tiêu đề = `QA-AUTOTEST SDC_32 <RUN_ID> Phiên`, Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = phòng `QA-AUTOTEST SDC_32 <RUN_ID> Phòng`, Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88 (đã chốt D-36 R-27)), Giấy mời: bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn 1 file .docx mẫu, thấy «Đã thêm 1 giấy mời» (quan sát 2026-10-22: không còn nút «Tải lên giấy mời» rồi «Xác nhận»; Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89 (đã chốt D-36 R-27); case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ» → bấm «Lưu» ở chân trang (phiên ở Bản nháp)\n3. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → tìm `QA-AUTOTEST SDC_32 <RUN_ID> Phiên` → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Sơ đồ chỗ ngồi» → bấm «Chọn sơ đồ phòng họp»\n4. Trong popup «Sắp xếp chỗ ngồi» bấm «Chọn sơ đồ phòng họp» → popup «Chọn sơ đồ phòng họp» → bấm «Quản lý phòng họp»\n5. Tên phòng = `QA-AUTOTEST SDC_32 <RUN_ID> Kinh`, ô Kinh độ gõ `abc` → bấm ra ngoài\n6. Bấm «Lưu»\n7. Bấm X đóng form phòng (không Lưu) → bấm X đóng popup «Chọn sơ đồ phòng họp» → «Hủy» popup Sắp xếp\n8. Sau case (chạy bất kể kết quả): đăng nhập `admin_A` → Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» (Bản nháp: Xóa; Công bố: Sửa → «Hủy phiên họp» → Xóa; UI không xóa được → bằng phiên đăng nhập `admin_A` gọi `POST /api/meeting-config/deletes` [id] → 403 thì `PUT /api/meeting-config/<id>/cancel-request-publish` → `deletes` lại) → tìm lại `QA-AUTOTEST <MÃ> <RUN_ID>` → 0 dòng (D-01, D-02). Còn dòng → CLEANUP_FAILED + cảnh báo môi trường. Sau đó (vẫn `admin_A`) Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → ô «Tìm theo tên, mã phòng» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → từng dòng: icon «Xóa» → xác nhận → tìm lại → 0 dòng (D-01, D-02). Báo phòng đang được sử dụng (HKG_PH_118) → còn phiên chưa xóa, quay lại xóa phiên rồi xóa phòng lại; vẫn còn → CLEANUP_FAILED + cảnh báo môi trường. Không xóa / sửa phòng không mang tiền tố của case. <MÃ> ở câu dọn = TC-ID bỏ «HKG_» (vd HKG_SDC_66 → SDC_66)",
+      "1. Toast thêm mới thành công; lưới Phòng họp có dòng `QA-AUTOTEST SDC_32 <RUN_ID> Phòng`\n2. Phiên ở trạng thái «Bản nháp» trong lưới Phiên họp\n3. Popup «Sắp xếp chỗ ngồi» mở; thống kê «Tổng: 4 | Đã xếp chỗ: 0/4 | Chưa xếp chỗ: 4/4» (Observed KS 2026-10-08)\n4. Mở form «Thêm mới phòng họp» (Observed KS 2026-10-08)\n5. Ô không nhận chữ (ô số) hoặc báo «Vui lòng chỉ nhập số!» (SĐCN-TD_30); khác → lệch spec → ghi «Spec mismatch», chép nguyên văn, không kết luận bug\n6. Không lưu phòng có Kinh độ là chữ (HKG_PH_76)\n7. Không lỗi",
+      "EP",
+      "Negative",
+      "Not test",
+      "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «abc» vào Kinh độ: ô giữ «»; chữ lỗi sau blur = false; bấm Lưu: form ĐÃ ĐÓNG, chữ lỗi sau Lưu = false, toast «Cập nhật phòng họp thành công»; đã lưu phòng = true; DB: longitude=null. Tên phòng sau case ĐÃ ĐỔI: «QA-AUTOTEST SDC_32 202610211442 Phòng». · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_32/HKG_SDC_32__form-phong.png; results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_32/HKG_SDC_32__sau-luu.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_SDC_33",
+    "sheet": "Sơ đồ chỗ ngồi",
+    "row": 40,
+    "values": [
+      null,
+      "HKG_SDC_33",
+      "SĐCN-TD_34 · SĐCN-CH_43 · [PENDING Q-HKG-58] · HKG_PH_75",
+      "Form phòng từ popup: Kinh độ `200` → báo khoảng -180 đến 180 hoặc kẹp biên",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Nhập chuỗi có `QA-AUTOTEST`: tắt bộ gõ tiếng Việt, dán/gõ phần ASCII, rồi mới bật bộ gõ để gõ phần có dấu. Thấy «QA-AUTOTÉT» trước khi gửi → xóa, nhập lại; đã gửi → case này Blocked (lỗi nhập liệu), không Failed\n- Case tự tạo phòng + phiên `QA-AUTOTEST <MÃ> <RUN_ID> …`, không dùng / sửa / xóa phòng dùng chung (D-30 mục 6)\n- Đã chạy `node shared/upload-fixtures/gen-upload-testdata.js --nhe` và `node shared/upload-fixtures/verify-upload-testdata.js` PASS (`data/` không commit)\n- Thêm phòng có ảnh dùng thao tác của HKG_PH_46. Lưu phòng không được → case Blocked, gắn HKG_PH_46, không Failed (E-05, R-71)\n- Nhãn «Thêm vào sơ đồ phòng họp», «Bỏ chọn khỏi sơ đồ phòng họp», toast «Lưu sơ đồ phòng họp thành công!» và lưới ảnh của popup «Chọn sơ đồ phòng họp» lấy từ spec, chưa quan sát: nhãn khác → làm theo nhãn thật và chép lại; không có control → Blocked, Spec mismatch (R-75)\n- Chi tiết trường phòng họp kiểm ở sheet Phòng họp (HKG_PH_). Case này chỉ kiểm thông báo khi mở form từ popup sơ đồ (D-30 mục 5)\n- [Đã chốt D-31 R-6 · Q-HKG-58] Riêng phần «chặn / kẹp / nhận Kinh độ 200»: chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo. Các vế còn lại vẫn chấm Pass/Fail; sàn chấm được: không 5xx, không trắng trang, không stack trace (R-28)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · phòng `QA-AUTOTEST SDC_33 <RUN_ID> Phòng` · phiên `QA-AUTOTEST SDC_33 <RUN_ID> Phiên` · 4 thành phần chuẩn D-22: QA-AUTOTEST Chủ trì · QA-AUTOTEST Thư ký · QA-AUTOTEST Thành viên · QA-AUTOTEST Hỗ trợ · phòng không có ảnh sơ đồ · Kinh độ = `200`",
+      "1. Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → «Thêm mới» → form «Thêm mới phòng họp» → Tên phòng = `QA-AUTOTEST SDC_33 <RUN_ID> Phòng`, để trống vùng sơ đồ phòng họp → «Lưu»\n2. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Bấm «Thêm mới» → Tiêu đề = `QA-AUTOTEST SDC_33 <RUN_ID> Phiên`, Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = phòng `QA-AUTOTEST SDC_33 <RUN_ID> Phòng`, Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88 (đã chốt D-36 R-27)), Giấy mời: bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn 1 file .docx mẫu, thấy «Đã thêm 1 giấy mời» (quan sát 2026-10-22: không còn nút «Tải lên giấy mời» rồi «Xác nhận»; Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89 (đã chốt D-36 R-27); case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ» → bấm «Lưu» ở chân trang (phiên ở Bản nháp)\n3. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → tìm `QA-AUTOTEST SDC_33 <RUN_ID> Phiên` → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Sơ đồ chỗ ngồi» → bấm «Chọn sơ đồ phòng họp»\n4. Trong popup «Sắp xếp chỗ ngồi» bấm «Chọn sơ đồ phòng họp» → popup «Chọn sơ đồ phòng họp» → bấm «Quản lý phòng họp»\n5. Tên phòng = `QA-AUTOTEST SDC_33 <RUN_ID> Kinh`, Kinh độ = `200` → bấm ra ngoài\n6. Bấm «Lưu»\n7. Bấm X đóng form phòng (không Lưu) → bấm X đóng popup «Chọn sơ đồ phòng họp» → «Hủy» popup Sắp xếp; đã lưu nhầm → vẫn dọn bằng bước cuối (tên mang tiền tố case)\n8. Sau case (chạy bất kể kết quả): đăng nhập `admin_A` → Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» (Bản nháp: Xóa; Công bố: Sửa → «Hủy phiên họp» → Xóa; UI không xóa được → bằng phiên đăng nhập `admin_A` gọi `POST /api/meeting-config/deletes` [id] → 403 thì `PUT /api/meeting-config/<id>/cancel-request-publish` → `deletes` lại) → tìm lại `QA-AUTOTEST <MÃ> <RUN_ID>` → 0 dòng (D-01, D-02). Còn dòng → CLEANUP_FAILED + cảnh báo môi trường. Sau đó (vẫn `admin_A`) Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → ô «Tìm theo tên, mã phòng» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → từng dòng: icon «Xóa» → xác nhận → tìm lại → 0 dòng (D-01, D-02). Báo phòng đang được sử dụng (HKG_PH_118) → còn phiên chưa xóa, quay lại xóa phiên rồi xóa phòng lại; vẫn còn → CLEANUP_FAILED + cảnh báo môi trường. Không xóa / sửa phòng không mang tiền tố của case. <MÃ> ở câu dọn = TC-ID bỏ «HKG_» (vd HKG_SDC_66 → SDC_66)",
+      "1. Toast thêm mới thành công; lưới Phòng họp có dòng `QA-AUTOTEST SDC_33 <RUN_ID> Phòng`\n2. Phiên ở trạng thái «Bản nháp» trong lưới Phiên họp\n3. Popup «Sắp xếp chỗ ngồi» mở; thống kê «Tổng: 4 | Đã xếp chỗ: 0/4 | Chưa xếp chỗ: 4/4» (Observed KS 2026-10-08)\n4. Mở form «Thêm mới phòng họp» (Observed KS 2026-10-08)\n5. «Vui lòng nhập kinh độ từ -180 đến 180 độ!» (SĐCN-TD_34) hoặc ô kẹp về 180\n6. Không lưu giá trị 200 (HKG_PH_75); lưu được → ghi số đã lưu\n7. Không lỗi",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «200» vào Kinh độ: ô giữ «200»; chữ lỗi sau blur = true; bấm Lưu: form còn mở, chữ lỗi sau Lưu = true, toast «»; đã lưu phòng = false; DB: longitude=null. Tên phòng sau case không đổi. · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_33/HKG_SDC_33__form-phong.png; results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_33/HKG_SDC_33__sau-luu.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_SDC_34",
+    "sheet": "Sơ đồ chỗ ngồi",
+    "row": 41,
+    "values": [
+      null,
+      "HKG_SDC_34",
+      "SĐCN-TD_43 · SĐCN-CH_52 · [PENDING Q-HKG-58] · HKG_PH_83",
+      "Form phòng từ popup: Vĩ độ `-91` → báo khoảng -90 đến 90 hoặc kẹp biên",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Nhập chuỗi có `QA-AUTOTEST`: tắt bộ gõ tiếng Việt, dán/gõ phần ASCII, rồi mới bật bộ gõ để gõ phần có dấu. Thấy «QA-AUTOTÉT» trước khi gửi → xóa, nhập lại; đã gửi → case này Blocked (lỗi nhập liệu), không Failed\n- Case tự tạo phòng + phiên `QA-AUTOTEST <MÃ> <RUN_ID> …`, không dùng / sửa / xóa phòng dùng chung (D-30 mục 6)\n- Đã chạy `node shared/upload-fixtures/gen-upload-testdata.js --nhe` và `node shared/upload-fixtures/verify-upload-testdata.js` PASS (`data/` không commit)\n- Thêm phòng có ảnh dùng thao tác của HKG_PH_46. Lưu phòng không được → case Blocked, gắn HKG_PH_46, không Failed (E-05, R-71)\n- Nhãn «Thêm vào sơ đồ phòng họp», «Bỏ chọn khỏi sơ đồ phòng họp», toast «Lưu sơ đồ phòng họp thành công!» và lưới ảnh của popup «Chọn sơ đồ phòng họp» lấy từ spec, chưa quan sát: nhãn khác → làm theo nhãn thật và chép lại; không có control → Blocked, Spec mismatch (R-75)\n- Chi tiết trường phòng họp kiểm ở sheet Phòng họp (HKG_PH_). Case này chỉ kiểm thông báo khi mở form từ popup sơ đồ (D-30 mục 5)\n- [Đã chốt D-31 R-6 · Q-HKG-58] Riêng phần «chặn / kẹp / nhận Vĩ độ -91»: chấm theo kỳ vọng đã chốt (D-31 R-6): vĩ độ [-90, 90], kinh độ [-180, 180], ngoài khoảng báo lỗi; số chữ số thập phân ghi số đo. Các vế còn lại vẫn chấm Pass/Fail; sàn chấm được: không 5xx, không trắng trang, không stack trace (R-28)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · phòng `QA-AUTOTEST SDC_34 <RUN_ID> Phòng` · phiên `QA-AUTOTEST SDC_34 <RUN_ID> Phiên` · 4 thành phần chuẩn D-22: QA-AUTOTEST Chủ trì · QA-AUTOTEST Thư ký · QA-AUTOTEST Thành viên · QA-AUTOTEST Hỗ trợ · phòng không có ảnh sơ đồ · Vĩ độ = `-91`",
+      "1. Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → «Thêm mới» → form «Thêm mới phòng họp» → Tên phòng = `QA-AUTOTEST SDC_34 <RUN_ID> Phòng`, để trống vùng sơ đồ phòng họp → «Lưu»\n2. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Bấm «Thêm mới» → Tiêu đề = `QA-AUTOTEST SDC_34 <RUN_ID> Phiên`, Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = phòng `QA-AUTOTEST SDC_34 <RUN_ID> Phòng`, Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88 (đã chốt D-36 R-27)), Giấy mời: bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn 1 file .docx mẫu, thấy «Đã thêm 1 giấy mời» (quan sát 2026-10-22: không còn nút «Tải lên giấy mời» rồi «Xác nhận»; Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89 (đã chốt D-36 R-27); case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ» → bấm «Lưu» ở chân trang (phiên ở Bản nháp)\n3. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → tìm `QA-AUTOTEST SDC_34 <RUN_ID> Phiên` → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Sơ đồ chỗ ngồi» → bấm «Chọn sơ đồ phòng họp»\n4. Trong popup «Sắp xếp chỗ ngồi» bấm «Chọn sơ đồ phòng họp» → popup «Chọn sơ đồ phòng họp» → bấm «Quản lý phòng họp»\n5. Tên phòng = `QA-AUTOTEST SDC_34 <RUN_ID> Vi`, Vĩ độ = `-91` → bấm ra ngoài\n6. Bấm «Lưu»\n7. Bấm X đóng form phòng (không Lưu) → bấm X đóng popup «Chọn sơ đồ phòng họp» → «Hủy» popup Sắp xếp; đã lưu nhầm → vẫn dọn bằng bước cuối\n8. Sau case (chạy bất kể kết quả): đăng nhập `admin_A` → Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» (Bản nháp: Xóa; Công bố: Sửa → «Hủy phiên họp» → Xóa; UI không xóa được → bằng phiên đăng nhập `admin_A` gọi `POST /api/meeting-config/deletes` [id] → 403 thì `PUT /api/meeting-config/<id>/cancel-request-publish` → `deletes` lại) → tìm lại `QA-AUTOTEST <MÃ> <RUN_ID>` → 0 dòng (D-01, D-02). Còn dòng → CLEANUP_FAILED + cảnh báo môi trường. Sau đó (vẫn `admin_A`) Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → ô «Tìm theo tên, mã phòng» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → từng dòng: icon «Xóa» → xác nhận → tìm lại → 0 dòng (D-01, D-02). Báo phòng đang được sử dụng (HKG_PH_118) → còn phiên chưa xóa, quay lại xóa phiên rồi xóa phòng lại; vẫn còn → CLEANUP_FAILED + cảnh báo môi trường. Không xóa / sửa phòng không mang tiền tố của case. <MÃ> ở câu dọn = TC-ID bỏ «HKG_» (vd HKG_SDC_66 → SDC_66)",
+      "1. Toast thêm mới thành công; lưới Phòng họp có dòng `QA-AUTOTEST SDC_34 <RUN_ID> Phòng`\n2. Phiên ở trạng thái «Bản nháp» trong lưới Phiên họp\n3. Popup «Sắp xếp chỗ ngồi» mở; thống kê «Tổng: 4 | Đã xếp chỗ: 0/4 | Chưa xếp chỗ: 4/4» (Observed KS 2026-10-08)\n4. Mở form «Thêm mới phòng họp» (Observed KS 2026-10-08)\n5. «Vui lòng nhập vĩ độ từ -90 đến 90 độ!» (SĐCN-TD_43) hoặc ô kẹp về -90\n6. Không lưu giá trị -91 (HKG_PH_83); lưu được → ghi số đã lưu\n7. Không lỗi",
+      "BVA",
+      "Boundary",
+      "Not test",
+      "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «-91» vào Vĩ độ: ô giữ «-91»; chữ lỗi sau blur = true; bấm Lưu: form còn mở, chữ lỗi sau Lưu = true, toast «»; đã lưu phòng = false; DB: latitude=null. Tên phòng sau case không đổi. · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_34/HKG_SDC_34__form-phong.png; results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_34/HKG_SDC_34__sau-luu.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_SDC_35",
+    "sheet": "Sơ đồ chỗ ngồi",
+    "row": 42,
+    "values": [
+      null,
+      "HKG_SDC_35",
+      "SĐCN-TD_39 · SĐCN-CH_48 · Spec mismatch · HKG_PH_84",
+      "Form phòng từ popup: Vĩ độ gõ `abc` → spec «Vui lòng chỉ nhập số!»",
+      "P3",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Nhập chuỗi có `QA-AUTOTEST`: tắt bộ gõ tiếng Việt, dán/gõ phần ASCII, rồi mới bật bộ gõ để gõ phần có dấu. Thấy «QA-AUTOTÉT» trước khi gửi → xóa, nhập lại; đã gửi → case này Blocked (lỗi nhập liệu), không Failed\n- Case tự tạo phòng + phiên `QA-AUTOTEST <MÃ> <RUN_ID> …`, không dùng / sửa / xóa phòng dùng chung (D-30 mục 6)\n- Đã chạy `node shared/upload-fixtures/gen-upload-testdata.js --nhe` và `node shared/upload-fixtures/verify-upload-testdata.js` PASS (`data/` không commit)\n- Thêm phòng có ảnh dùng thao tác của HKG_PH_46. Lưu phòng không được → case Blocked, gắn HKG_PH_46, không Failed (E-05, R-71)\n- Nhãn «Thêm vào sơ đồ phòng họp», «Bỏ chọn khỏi sơ đồ phòng họp», toast «Lưu sơ đồ phòng họp thành công!» và lưới ảnh của popup «Chọn sơ đồ phòng họp» lấy từ spec, chưa quan sát: nhãn khác → làm theo nhãn thật và chép lại; không có control → Blocked, Spec mismatch (R-75)\n- Chi tiết trường phòng họp kiểm ở sheet Phòng họp (HKG_PH_). Case này chỉ kiểm thông báo khi mở form từ popup sơ đồ (D-30 mục 5)",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · phòng `QA-AUTOTEST SDC_35 <RUN_ID> Phòng` · phiên `QA-AUTOTEST SDC_35 <RUN_ID> Phiên` · 4 thành phần chuẩn D-22: QA-AUTOTEST Chủ trì · QA-AUTOTEST Thư ký · QA-AUTOTEST Thành viên · QA-AUTOTEST Hỗ trợ · phòng không có ảnh sơ đồ · Vĩ độ = `abc`",
+      "1. Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → «Thêm mới» → form «Thêm mới phòng họp» → Tên phòng = `QA-AUTOTEST SDC_35 <RUN_ID> Phòng`, để trống vùng sơ đồ phòng họp → «Lưu»\n2. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Bấm «Thêm mới» → Tiêu đề = `QA-AUTOTEST SDC_35 <RUN_ID> Phiên`, Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = phòng `QA-AUTOTEST SDC_35 <RUN_ID> Phòng`, Ngày bắt đầu = ngày mai 09:00, Ngày kết thúc = ngày mai 11:00, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88 (đã chốt D-36 R-27)), Giấy mời: bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn 1 file .docx mẫu, thấy «Đã thêm 1 giấy mời» (quan sát 2026-10-22: không còn nút «Tải lên giấy mời» rồi «Xác nhận»; Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89 (đã chốt D-36 R-27); case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ» → bấm «Lưu» ở chân trang (phiên ở Bản nháp)\n3. Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → tìm `QA-AUTOTEST SDC_35 <RUN_ID> Phiên` → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Sơ đồ chỗ ngồi» → bấm «Chọn sơ đồ phòng họp»\n4. Trong popup «Sắp xếp chỗ ngồi» bấm «Chọn sơ đồ phòng họp» → popup «Chọn sơ đồ phòng họp» → bấm «Quản lý phòng họp»\n5. Tên phòng = `QA-AUTOTEST SDC_35 <RUN_ID> Vi`, ô Vĩ độ gõ `abc` → bấm ra ngoài\n6. Bấm X đóng form phòng (không Lưu) → bấm X đóng popup «Chọn sơ đồ phòng họp» → «Hủy» popup Sắp xếp\n7. Sau case (chạy bất kể kết quả): đăng nhập `admin_A` → Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» (Bản nháp: Xóa; Công bố: Sửa → «Hủy phiên họp» → Xóa; UI không xóa được → bằng phiên đăng nhập `admin_A` gọi `POST /api/meeting-config/deletes` [id] → 403 thì `PUT /api/meeting-config/<id>/cancel-request-publish` → `deletes` lại) → tìm lại `QA-AUTOTEST <MÃ> <RUN_ID>` → 0 dòng (D-01, D-02). Còn dòng → CLEANUP_FAILED + cảnh báo môi trường. Sau đó (vẫn `admin_A`) Menu «Quản lý phiên họp» → «Phòng họp» (`/admin/meetings/rooms`) → ô «Tìm theo tên, mã phòng» gõ `QA-AUTOTEST <MÃ> <RUN_ID>` → Enter → từng dòng: icon «Xóa» → xác nhận → tìm lại → 0 dòng (D-01, D-02). Báo phòng đang được sử dụng (HKG_PH_118) → còn phiên chưa xóa, quay lại xóa phiên rồi xóa phòng lại; vẫn còn → CLEANUP_FAILED + cảnh báo môi trường. Không xóa / sửa phòng không mang tiền tố của case. <MÃ> ở câu dọn = TC-ID bỏ «HKG_» (vd HKG_SDC_66 → SDC_66)",
+      "1. Toast thêm mới thành công; lưới Phòng họp có dòng `QA-AUTOTEST SDC_35 <RUN_ID> Phòng`\n2. Phiên ở trạng thái «Bản nháp» trong lưới Phiên họp\n3. Popup «Sắp xếp chỗ ngồi» mở; thống kê «Tổng: 4 | Đã xếp chỗ: 0/4 | Chưa xếp chỗ: 4/4» (Observed KS 2026-10-08)\n4. Mở form «Thêm mới phòng họp» (Observed KS 2026-10-08)\n5. Ô không nhận chữ hoặc báo «Vui lòng chỉ nhập số!» (SĐCN-TD_39); khác → lệch spec → ghi «Spec mismatch», chép nguyên văn, không kết luận bug (HKG_PH_84)\n6. Không lỗi",
+      "EP",
+      "Negative",
+      "Not test",
+      "[Form thật: «Chỉnh sửa phòng họp Mã phòng họp Tên phò…» — TC mô tả «Thêm mới phòng họp»; chấm theo hành vi] Gõ «abc» vào Vĩ độ: ô giữ «»; chữ lỗi sau blur = false; bấm Lưu: form ĐÃ ĐÓNG, chữ lỗi sau Lưu = false, toast «Cập nhật phòng họp thành công»; đã lưu phòng = true; DB: latitude=null. Tên phòng sau case ĐÃ ĐỔI: «QA-AUTOTEST SDC_35 202610211442 Phòng». · QA D-81: QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc. · Nguồn chốt: decisions.md D-81 · Bằng chứng: results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_35/HKG_SDC_35__form-phong.png; results/w6-sdc-rest-2026-10-21T07-42-35/evidence/HKG_SDC_35/HKG_SDC_35__sau-luu.png · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  },
+  {
+    "id": "HKG_KL_43",
+    "sheet": "Kết luận",
+    "row": 53,
+    "values": [
+      null,
+      "HKG_KL_43",
+      "KL_12",
+      "Từ khóa có dấu «biên bản» gõ bằng bộ gõ Telex → ra đúng, không lỗi font",
+      "P2",
+      "- Đăng nhập `admin_A` tại https://hopkhonggiay.ddns.net/auth/login\n- Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`)\n- Nhập chuỗi có `QA-AUTOTEST`: tắt bộ gõ tiếng Việt, dán/gõ phần ASCII, rồi mới bật bộ gõ để gõ phần có dấu. Thấy «QA-AUTOTÉT» trước khi gửi → xóa, nhập lại; đã gửi → case này Blocked (lỗi nhập liệu), không Failed\n- Đã chạy HKG_VDP_08 và PASS (quan_ly Công bố được). HKG_VDP_08 Failed/Blocked → case này Blocked, không Failed (E-05)\n- Bước tạo kết luận dùng thao tác của case gốc HKG_KL_11 bước 3 (Q-HKG-206 (đã chốt D-36 R-35) chưa chốt). Bước 3 không tạo được dòng, hoặc build chặn tạo khi phiên Công bố → case này Blocked, không Failed (E-05); HKG_KL_11 Failed ở vế khác không chặn case này",
+      "Tạo mới trong case, tiền tố QA-AUTOTEST, không dùng bản ghi có sẵn (R-38) · phiên `QA-AUTOTEST KL_43 <RUN_ID> Phiên` Công bố, hôm nay (Chủ trì chu_tri, Thư ký thu_ky, Người tham gia thanh_vien, Người hỗ trợ ho_tro; nội dung `ND1 QA`, `ND2 QA`) · kết luận dạng `QA-AUTOTEST KL_43 <RUN_ID> <hậu tố>` · `QA-AUTOTEST KL_43 <RUN_ID> Biên bản họp`",
+      "1. Dựng phiên Công bố hôm nay: Tìm kiếm nâng cao: Địa điểm = phòng 202, Thời gian bắt đầu = hôm nay → có phiên khác trong 2 giờ tới thì dùng «Phòng họp Chuyển đổi số và CCHC (Phòng 204)» thay phòng 202 ở bước sau → Bấm «Thêm mới» → Tiêu đề = `QA-AUTOTEST KL_43 <RUN_ID> Phiên`, Loại phiên họp = «Phiên họp Thường kỳ UBND», Địa điểm = phòng đã chọn ở bước 1 (Phòng 202 hoặc Phòng 204), Ngày bắt đầu = Ngày kết thúc = hôm nay, Giờ bắt đầu = giờ hiện tại + 10 phút, Giờ kết thúc = giờ hiện tại + 2 giờ, Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký» (quan sát 2026-10-12: Lưu báo «Vui lòng chọn thư ký cho phiên họp» nếu bỏ trống — Q-HKG-88 (đã chốt D-36 R-27)), Giấy mời: bấm «Cấu hình nâng cao» → vùng «Kéo thả tập giấy mời vào đây hoặc nhấn để chọn tệp từ máy tính» → chọn 1 file .docx mẫu, thấy «Đã thêm 1 giấy mời» (quan sát 2026-10-22: không còn nút «Tải lên giấy mời» rồi «Xác nhận»; Lưu/Gửi Duyệt báo «Vui lòng thêm giấy mời cho phiên họp» nếu thiếu — Q-HKG-89 (đã chốt D-36 R-27); case HKG_TSP_160 là case bỏ bước này), tắt công tắc «Gửi Email», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ», tab Nội dung: ND1 = `ND1 QA` hôm nay từ giờ bắt đầu phiên đến +50 phút, ND2 = `ND2 QA` từ +50 phút đến +100 phút → bấm «Lưu» ở chân trang (phiên ở Bản nháp) → Tìm `QA-AUTOTEST KL_43 <RUN_ID> Phiên` → Sửa → bấm «Gửi Duyệt» ở chân trang (phiên sang Chờ duyệt) → Đăng xuất, đăng nhập `quan_ly` → mở Phiên họp → tìm `QA-AUTOTEST KL_43 <RUN_ID> Phiên` → Sửa → bấm «Công bố» ở chân trang (phiên sang Công bố) → đăng xuất, đăng nhập lại `admin_A`\n2. Đăng xuất, đăng nhập `chu_tri` → bấm thẻ phiên `QA-AUTOTEST KL_43 <RUN_ID> Phiên` ở Trang chủ (màn chờ mở, URL `/admin/meetings/scheduler?meetingId=…`) → «Xác nhận tham gia» → «Tham gia phiên họp» (URL có `&join=1`) → thanh công cụ đáy bấm icon Điều hành (aria-label «solution») → panel Điều hành → tab «Kết luận»\n3. Ở tab «Kết luận»: ô «Nhập kết luận...» chưa hiện thì bấm «Tạo kết luận» → nhập `QA-AUTOTEST KL_43 <RUN_ID> Biên bản họp` → bấm nút lưu / gửi cạnh ô (chưa quan sát: nhãn theo màn thật, chép lại; không có nút → nhấn Enter)\n4. Bật bộ gõ Telex, gõ «biên bản» vào ô «Tìm kiếm kết luận» → Enter; ghi tên bộ gõ (R-68)\n5. Sau case (chạy bất kể kết quả): (1) xóa mọi kết luận và văn bản kết luận `QA-AUTOTEST <MÃ> <RUN_ID>…` còn ở tab «Kết luận» bằng `chu_tri` (đang ở tài khoản khác thì đăng xuất, đăng nhập `chu_tri` → vào phòng → panel Điều hành › tab «Kết luận»); không xóa được → ghi nội dung vào evidence, vẫn dọn phiên. (2) Đăng xuất, đăng nhập `admin_A` → Menu «Quản lý phiên họp» → «Phiên họp» (`/admin/meetings`) → Xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» (Bản nháp: Xóa; Công bố: Sửa → «Hủy phiên họp» → Xóa; UI không xóa được → bằng phiên đăng nhập `admin_A` gọi `POST /api/meeting-config/deletes` [id] → 403 thì `PUT /api/meeting-config/<id>/cancel-request-publish` → `deletes` lại) → tìm lại `QA-AUTOTEST <MÃ> <RUN_ID>` → 0 dòng (D-01, D-02). Còn dòng → CLEANUP_FAILED + cảnh báo môi trường",
+      "1. Phiên `QA-AUTOTEST KL_43 <RUN_ID> Phiên` ở «Công bố»\n2. Panel Điều hành có tab «Diễn biến», «Kết luận» (Observed KS 2026-10-08 — quan sát sau khi đã qua Giờ bắt đầu). Chưa qua Giờ bắt đầu mà không có nút «Tham gia phiên họp» / panel / tab → chờ tới khi qua Giờ bắt đầu đã đặt, F5, mở lại tab rồi mới kết luận; vẫn không có → Blocked (L-02), dừng case, vẫn dọn\n3. Dòng kết luận `QA-AUTOTEST KL_43 <RUN_ID> Biên bản họp` hiện ở danh sách tab «Kết luận»; chép mọi nút trên dòng\n4. Ô tìm hiện đúng «biên bản»; ra dòng «… Biên bản họp» (KL_12); không lỗi font",
+      "EP",
+      "Positive",
+      "Not test",
+      "Ngoại lệ khi chạy: locator.fill: Timeout 30000ms exceeded. · QA D-80: QA bỏ case gõ Telex; không thực thi, không chấm, không log. · Nguồn chốt: decisions.md D-80 · Bằng chứng:  · Sổ hiện tại: results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+    ]
+  }
+]

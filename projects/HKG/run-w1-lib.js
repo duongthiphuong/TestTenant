@@ -83,8 +83,26 @@ function makeRun(tag) {
     const c = await b.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
     p.on('request', (r) => { const h = r.headers()['authorization']; if (h && r.url().includes('/api/')) ctx.bearer = h; });
     const a = (() => { const A = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n'); const l = A.find((x) => x.includes('| `' + alias + '`')).split('|').map((s) => s.trim()).filter(Boolean); return { u: l[1].replace(/`/g, ''), pw: l[2].replace(/`/g, '') }; })();
-    await p.goto(L.BASE + '/auth/login', { waitUntil: 'networkidle' }); await p.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.u); await p.fill('input[type=password]', a.pw);
-    await p.locator('button[type=submit]').click(); await p.waitForTimeout(7000); ctx.P = p; return p;
+    await p.goto(L.BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await p.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible', timeout: 30000 });
+    await p.waitForLoadState('networkidle');
+    const switchTenant = p.locator('#AbpTenantSwitchLink');
+    if (await switchTenant.count()) {
+      await switchTenant.click();
+      await p.locator('#Input_Name').fill('imeeting');
+      await p.locator('.modal').filter({ has: p.locator('#Input_Name') }).getByRole('button', { name: 'Lưu' }).click();
+      await p.locator('#Input_Name').waitFor({ state: 'hidden' });
+      await p.waitForLoadState('networkidle');
+      await p.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible' });
+    }
+    const tenantSelect = p.locator('select#SelectedTenant');
+    if (await tenantSelect.count()) await tenantSelect.selectOption({ label: 'Họp thông minh' });
+    await p.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.u);
+    await p.fill('input[type=password]', a.pw);
+    await p.locator('button[type=submit]').click();
+    await p.waitForURL((u) => u.origin === L.BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 60000 });
+    await p.waitForTimeout(1500);
+    ctx.P = p; return p;
   };
   ctx.finish = (extra = {}) => {
     fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify({ fingerprint: { url: L.BASE, runId: L.RUN_ID, time: new Date().toISOString(), selfTest: L.selfTest() }, ...extra, results: R }, null, 2));

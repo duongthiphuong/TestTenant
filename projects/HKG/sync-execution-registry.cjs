@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('fs'),p=require('path'),assert=require('assert'),E=require('exceljs'),crypto=require('crypto');
+const QA_POLICY=require('./qa-status-policy.cjs');
 const ROOT=__dirname,OUT=p.join(ROOT,'results'),BOOK=p.join(ROOT,'testcases/testcase_HKG.xlsx'),TARGET='https://hopkhonggiay.ddns.net';
 const norm=x=>({PASSED:'PASS',FAILED:'FAIL','NOT TEST':'NOT_RUN','NOT-RUN':'NOT_RUN'})[String(x||'').toUpperCase()]||String(x||'').toUpperCase();
 const accepted=new Set(['PASS','FAIL','BLOCKED','OBSERVED','RECORDED','INVALIDATED']);
@@ -17,7 +18,7 @@ function executionBaseline(sourceTime){return Number.isFinite(sourceTime)?source
 function versionOf(fp){return [fp?.commit,fp?.version,fp?.bundle,fp?.build,fp?.release].find(v=>typeof v==='string'&&v.trim()&&v.trim()!=='?')||null;}
 function cleanupFailed(value){const x=typeof value==='string'?value:(value?.cleanup??value?.cleanups??[]);return /CLEANUP_FAILED|CÓ MỤC CHƯA SẠCH|còn [1-9]\d* (?:dòng|phiên|tệp)|không xóa/i.test(JSON.stringify(x||[]));}
 function latestEvents(events){const m=new Map();for(const e of events)if(!e.invalidated)m.set(e.id,e);return m;}
-function selftest(){assert.equal(norm('Passed'),'PASS');assert.equal(norm('NOT-RUN'),'NOT_RUN');assert(invalid({meta:{invalidated:'test'}},''));assert(invalid({},'> **INVALIDATED (E-04).**'));assert(!invalid({},'SẠCH'));assert.equal(rowsOf({results:[]}).length,0);assert.equal(sourceIn('Sổ hiện tại: results/a.json · note'),'results/a.json');assert(!finished({},'chưa quét cuối'));assert(finished({cleanup:[]},'- Dọn: (không tạo phiên)'));assert.equal(executionBaseline(NaN),0);assert.equal(versionOf({commit:'2382e76'}),'2382e76');assert.equal(versionOf({bundle:'?'}),null);assert(cleanupFailed({cleanup:'CLEANUP_FAILED'}));assert(cleanupFailed({cleanups:['CÓ MỤC CHƯA SẠCH: còn 1 dòng']}));assert(!cleanupFailed({cleanup:'',actual:'còn 1 dòng trong kết quả sản phẩm'}));assert(!latestEvents([{id:'x',status:'INVALIDATED',invalidated:true}]).has('x'));assert.equal(require('./sync-overview').selftest(),'12/12');return '17/17';}
+function selftest(){assert.equal(QA_POLICY.selftest(),'7/7');assert.equal(norm('Passed'),'PASS');assert.equal(norm('NOT-RUN'),'NOT_RUN');assert(invalid({meta:{invalidated:'test'}},''));assert(invalid({},'> **INVALIDATED (E-04).**'));assert(!invalid({},'SẠCH'));assert.equal(rowsOf({results:[]}).length,0);assert.equal(sourceIn('Sổ hiện tại: results/a.json · note'),'results/a.json');assert(!finished({},'chưa quét cuối'));assert(finished({cleanup:[]},'- Dọn: (không tạo phiên)'));assert.equal(executionBaseline(NaN),0);assert.equal(versionOf({commit:'2382e76'}),'2382e76');assert.equal(versionOf({bundle:'?'}),null);assert(cleanupFailed({cleanup:'CLEANUP_FAILED'}));assert(cleanupFailed({cleanups:['CÓ MỤC CHƯA SẠCH: còn 1 dòng']}));assert(!cleanupFailed({cleanup:'',actual:'còn 1 dòng trong kết quả sản phẩm'}));assert(!latestEvents([{id:'x',status:'INVALIDATED',invalidated:true}]).has('x'));assert.equal(require('./sync-overview').selftest(),'12/12');return '17/17';}
 async function main(){
  selftest();if(process.argv.includes('--selftest'))return console.log('Đồng bộ trạng thái: '+selftest());
  const apply=process.argv.includes('--apply');if(apply){const lock=p.join(OUT,'STATUS-SYNC.lock');try{const fd=fs.openSync(lock,'wx');fs.writeFileSync(fd,JSON.stringify({pid:process.pid,started:new Date().toISOString()}));fs.closeSync(fd);process.on('exit',()=>{try{fs.unlinkSync(lock);}catch{}});}catch(e){if(e.code==='EEXIST'){const owner=read(lock);try{process.kill(owner.pid,0);console.log('Đang có tiến trình đồng bộ '+owner.pid+'; không ghi song song.');return;}catch{fs.unlinkSync(lock);return main();}}throw e;}}const old=read(p.join(OUT,'RUN-STATUS.json')),wb=new E.Workbook();await wb.xlsx.readFile(BOOK);
@@ -39,8 +40,10 @@ async function main(){
  const candidate={id,status,evidence,source:rel(f),measuredAt:new Date(t).toISOString(),actual:clean(r.actual||r.summary||r.caseName||''),blockedCause:r.blockedCause||null,fingerprint:fp};
  const prev=candidates.get(id);if(!prev||t>Date.parse(prev.measuredAt))candidates.set(id,candidate);
  }}
+ const qaFile=p.join(OUT,'QA-DECISIONS.json'),qaItems=fs.existsSync(qaFile)?read(qaFile).items||{}:{};
  const changes=[],now=new Date().toISOString(),oldMap=new Map(old.cases.map(c=>[c.id,c]));
- for(const [id,c]of candidates){const o=oldMap.get(id);if(!o)continue;const row=map.get(id).r,src=sourceIn(row.getCell(12).text)||o.source,oldFile=src?p.join(ROOT,src.split(':')[0]):null;let oldTime=executionBaseline(NaN);
+ for(const [id,c]of candidates){if(qaItems[id]?.resolution&&Date.parse(c.measuredAt)<=Date.parse(qaItems[id].resolution.resolvedAt))continue; // Đã chốt QA sau phép đo này
+ const o=oldMap.get(id);if(!o)continue;const row=map.get(id).r,src=sourceIn(row.getCell(12).text)||o.source,oldFile=src?p.join(ROOT,src.split(':')[0]):null;let oldTime=executionBaseline(NaN);
  if(oldFile&&fs.existsSync(oldFile)&&/\.json$/i.test(oldFile)){try{const data=read(oldFile);const n=timestamp(data,'');if(Number.isFinite(n))oldTime=n;}catch{}}
  const recover=['NOT_RUN','UNCONFIRMED','HISTORICAL'].includes(o.execution);
  const newer=Date.parse(c.measuredAt)>Math.max(oldTime||0,Date.parse('2026-10-20T10:13:25.200Z'));
@@ -67,9 +70,10 @@ async function main(){
  const task=dispositionTasks.get(id);
  if(task&&task.execution===x.execution&&task.status===x.status&&task.source===x.source){x.dispositionSource=dispositionPath;x.dispositionGroup=task.group;x.followup=task.closed?'':task.action;if(task.closed)x.dispositionClosed=task.closedOn;else delete x.dispositionClosed;}else {delete x.dispositionSource;delete x.dispositionGroup;delete x.dispositionClosed;}
  const alias=aliasTasks.get(id);if(alias){x.legacyIds=[alias.old];x.relatedBugIds=[alias.bug];if(x.execution==='NOT_RUN')x.followup='Case chuẩn hóa từ '+alias.old+'; hồ sơ bug #'+alias.bug+' tại '+alias.source+'; chờ đo theo ID chuẩn, không tạo verdict mới từ đổi ID.';}
- x.label=labels[x.execution];cases.push(x);}
+ const qa=qaItems[id];if(qa){x.qaDecision=qa;x=QA_POLICY.applyResolution(x,event,qa);if(qa.resolution&&x.source===qa.resolution.source){row.getCell(12).value=clean(x.actual)+' · Nguồn chốt: '+qa.resolution.decisionSource+' · Bằng chứng: '+x.evidence.join('; ')+' · Sổ hiện tại: '+qa.resolution.source;}}
+ x.label=x.scope==='EXCLUDED'?'Ngoài phạm vi theo chốt QA':labels[x.execution];cases.push(x);}
  const count=arr=>arr.reduce((a,k)=>(a[k]=(a[k]||0)+1,a),{});
- const state={summary:{...old.summary,updated:now,kind:'Sổ thống nhất theo ID; đồng bộ kết quả có bằng chứng, không chạy test',counts:count(cases.map(c=>c.execution)),resultCounts:count(cases.filter(c=>c.execution==='HAS_RESULT').map(c=>c.status)),canonicalSource:'results/RUN-STATUS.json',registry:'results/EXECUTION-REGISTRY.json',updatedK:changes.length},cases};
+ const state={summary:{...old.summary,total:cases.length,excluded:cases.filter(c=>c.scope==='EXCLUDED').length,updated:now,kind:'Sổ thống nhất theo ID; đồng bộ kết quả có bằng chứng, không chạy test',counts:count(cases.map(c=>c.execution)),resultCounts:count(cases.filter(c=>c.execution==='HAS_RESULT').map(c=>c.status)),canonicalSource:'results/RUN-STATUS.json',registry:'results/EXECUTION-REGISTRY.json',updatedK:changes.length},cases};
  assert.equal(cases.length,map.size);assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
  const oldSheet=wb.getWorksheet('Sổ trạng thái run');if(oldSheet)wb.removeWorksheet(oldSheet.id);
  const overview=require('./sync-overview');
