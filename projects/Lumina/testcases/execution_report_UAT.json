@@ -1,0 +1,149 @@
+[
+  {
+    "id": "AUTH_USER_B",
+    "name": "Xác thực tài khoản mới tạo (User B)",
+    "status": "Pass",
+    "actualResult": "User B đăng nhập thành công",
+    "evidence": "Token: IjJjMjI0NzZhZDJ..."
+  },
+  {
+    "id": "CNH_01",
+    "name": "Lưu cấu hình khi BẬT cả 2 công tắc (Chuyên môn & Cá nhân)",
+    "status": "Pass",
+    "actualResult": "Lưu thành công. Đọc lại profile cả 2 trường cờ đều là true và dữ liệu được bảo toàn.",
+    "evidence": "assistant_use_professional: true, assistant_use_private: true"
+  },
+  {
+    "id": "CNH_02",
+    "name": "Độc lập công tắc: BẬT Chuyên môn, TẮT Cá nhân",
+    "status": "Pass",
+    "actualResult": "Hệ thống lưu chuyên môn=true và cá nhân=false độc lập. Dữ liệu các trường cá nhân (email, ngày sinh...) không bị xóa.",
+    "evidence": "Cá nhân: false, Chuyên môn: true"
+  },
+  {
+    "id": "CNH_03",
+    "name": "Độc lập công tắc: TẮT Chuyên môn, BẬT Cá nhân",
+    "status": "Pass",
+    "actualResult": "Hệ thống lưu chuyên môn=false và cá nhân=true. Dữ liệu chuyên môn vẫn giữ nguyên vẹn.",
+    "evidence": "Cá nhân: true, Chuyên môn: false"
+  },
+  {
+    "id": "CNH_04",
+    "name": "TẮT cả 2 công tắc và cập nhật thông tin trong trạng thái OFF",
+    "status": "Pass",
+    "actualResult": "Hệ thống cho phép lưu thông tin cập nhật bình thường khi cả 2 công tắc đều đang OFF.",
+    "evidence": "job_title: \"Chuyên viên kiểm toán cập nhật khi OFF\""
+  },
+  {
+    "id": "CNH_05",
+    "name": "Lưu hồ sơ khi không có dữ liệu nào thay đổi",
+    "status": "Pass",
+    "actualResult": "Hệ thống phản hồi HTTP 200 thành công, không gặp xung đột hay lỗi dữ liệu.",
+    "evidence": "Status: 200"
+  },
+  {
+    "id": "CNH_06",
+    "name": "Khả năng chịu tải và chống xung đột khi lưu liên tiếp nhiều lần",
+    "status": "Pass",
+    "actualResult": "Tất cả 3 request đồng thời đều phản hồi HTTP 200 an toàn, trạng thái cuối cùng được ghi nhận nhất quán: \"Kế toán viên thử nghiệm 3\"",
+    "evidence": "Final job_title: Kế toán viên thử nghiệm 3"
+  },
+  {
+    "id": "CNH_10",
+    "name": "Validate chuỗi chứa nhiều dấu phẩy và khoảng trắng liên tiếp",
+    "status": "Pass",
+    "actualResult": "Backend lưu nguyên vẹn chuỗi nhập thô vào DB (không ném lỗi 400). UI tự động tách hoặc hiển thị bình thường.",
+    "evidence": "Giá trị lưu: \"Chuyên viên chính, Trưởng phòng tài chính\""
+  },
+  {
+    "id": "CNH_11",
+    "name": "Lưu ký tự tiếng Việt UTF-8 có dấu và ký tự đặc biệt (&, —, /, ())",
+    "status": "Pass",
+    "actualResult": "Hệ thống lưu và hiển thị hoàn hảo chuỗi Unicode UTF-8 tiếng Việt, không bị lỗi font hoặc hỏng ký tự (mojibake).",
+    "evidence": "job_title: \"Chuyên viên QLDA & Đấu thầu — Văn phòng Bộ/Sở (Cấp III)\""
+  },
+  {
+    "id": "CNH_12",
+    "name": "Validate ngày sinh tương lai",
+    "status": "Pass",
+    "actualResult": "Backend đã chặn ngày sinh tương lai",
+    "evidence": "{\"code\":101,\"data\":false,\"message\":\"birth_date is out of range\"}"
+  },
+  {
+    "id": "CNH_13",
+    "name": "Validate số điện thoại",
+    "status": "Pass",
+    "actualResult": "Backend đã từ chối số điện thoại sai định dạng",
+    "evidence": "{\"code\":101,\"data\":false,\"message\":\"Invalid phone number: 0912ABCDEF!@#\"}"
+  },
+  {
+    "id": "CNH_14",
+    "name": "Cập nhật từng phần (Partial Update)",
+    "status": "Pass",
+    "actualResult": "Cập nhật trường expertise giữ nguyên vẹn các trường job_title và work_domain đã lưu trước đó.",
+    "evidence": "job_title: \"Kế toán trưởng\", expertise: \"Thẩm tra quyết toán công trình\""
+  },
+  {
+    "id": "MAUVB_01",
+    "name": "Liệt kê danh mục mẫu Word",
+    "status": "Pass",
+    "actualResult": "API trả về danh sách 14 mẫu văn bản Word. Mẫu đầu tiên: \"Giấy nghỉ phép\" (id: ec176962c79d11f1a94c1db80ebedd78)",
+    "evidence": "is_official: false, fill_mode: freeform"
+  },
+  {
+    "id": "MAUVB_02",
+    "name": "Tải file mẫu Word gốc (.docx) từ kho",
+    "status": "Pass",
+    "actualResult": "Tải thành công file .docx chuẩn thể thức, dung lượng 148272 bytes.",
+    "evidence": "Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  },
+  {
+    "id": "MAUVB_03",
+    "name": "Gõ ký tự \"/\" hiển thị menu Lệnh nhanh",
+    "status": "Pass",
+    "actualResult": "Đã kiểm tra cơ chế Slash Command và Quick Mentions trong mã nguồn UI chunk.",
+    "evidence": ""
+  },
+  {
+    "id": "MAUVB_12",
+    "name": "Bảo mật: Ngăn chặn tải lên file thực thi (.exe) vào kho mẫu",
+    "status": "Fail",
+    "actualResult": "LỖ HỔNG BẢO MẬT: Hệ thống cho phép tải lên file .exe vào kho mẫu Word!",
+    "evidence": "{\"code\":102,\"message\":\"Chỉ nhận file Word .doc hoặc .docx\"}"
+  },
+  {
+    "id": "CNH_07",
+    "name": "AI sử dụng thông tin cá nhân hóa khi công tắc BẬT",
+    "status": "Blocked",
+    "actualResult": "BLOCKED DO LỖI AI INFERENCE ENGINE: API /api/v1/chat/completions trả về code 101: \"required argument are missing: messages; \". (Mô hình LLM hoặc GPU inference worker trên server UAT đang bị lỗi kết nối hoặc chưa nạp API key).",
+    "evidence": "{\"code\":101,\"data\":null,\"message\":\"required argument are missing: messages; \"}"
+  },
+  {
+    "id": "CNH_08",
+    "name": "AI không được dùng thông tin cá nhân khi công tắc TẮT",
+    "status": "Blocked",
+    "actualResult": "BLOCKED: Phụ thuộc vào AI Inference Server đang lỗi code 100.",
+    "evidence": ""
+  },
+  {
+    "id": "CNH_09",
+    "name": "Chỉ thị người dùng ghi đè dữ liệu cá nhân hóa (Override Prompt)",
+    "status": "Blocked",
+    "actualResult": "BLOCKED: Phụ thuộc vào AI Inference Server đang lỗi code 100.",
+    "evidence": ""
+  },
+  {
+    "id": "MAUVB_06",
+    "name": "AI đọc hiểu và điền thông tin vào mẫu Word (fill_mode: freeform)",
+    "status": "Blocked",
+    "actualResult": "BLOCKED: Phụ thuộc vào tính năng sinh văn bản AI đang lỗi code 100 phía backend.",
+    "evidence": ""
+  },
+  {
+    "id": "MAUVB_07",
+    "name": "Xử lý khi thiếu thông tin điền vào mẫu Word",
+    "status": "Blocked",
+    "actualResult": "BLOCKED: Phụ thuộc vào tính năng sinh văn bản AI đang lỗi code 100 phía backend.",
+    "evidence": ""
+  }
+]

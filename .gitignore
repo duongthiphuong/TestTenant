@@ -149,3 +149,8 @@ projects/MyMeeting/_*
 projects/MyMeeting/**/_tmp-*
 projects/MyMeeting/**/_shots/
 projects/MyMeeting/**/_docx_extract/
+
+# Lumina — profile Chrome debug / script do mat khau (D-04)
+projects/Lumina/automation/chrome_debug_profile/
+projects/Lumina/automation/try-passwords.js
+projects/Lumina/automation/screenshots/
