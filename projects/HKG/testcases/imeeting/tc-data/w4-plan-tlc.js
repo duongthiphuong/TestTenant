@@ -178,7 +178,7 @@ module.exports = S('HKG_TLC_', 'Tài liệu phiên - Cấu hình', [
       ['Tải `.txt`, `.mp3`, `.mov`, `.webp`, `.svg` (chỉ TLPH_139 có) — ghi nhận từng đuôi', 'P2', '[PENDING Q-HKG-129]'],
       ['Tải `.html` → bị chặn', 'P1', 'Note demo QTTL 04.10.2024 «không dùng file html» · [security]'],
       ['Tải `.exe` → bị chặn, báo lỗi rõ', 'P0', 'mục 10.1 · [Jordan W4 #33] QA bỏ lane security — kiểm chức năng, chạy lượt thường'],
-      ['File `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → bị chặn', 'P0', 'mục 10.1 · [PENDING Q-HKG-132] · [security]'],
+      ['File `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → cho nhận theo đuôi', 'P0', 'mục 10.1 · D-99 / N-24 · [security]'],
       ['File không có đuôi → bị chặn hoặc báo lỗi', 'P2', 'mục 10.1'],
       ['File hai đuôi `bao-cao.pdf.exe` → bị chặn', 'P1', 'mục 10.1 · [security]'],
       ['Đuôi viết HOA `.PDF` → xử lý như `.pdf`', 'P3', 'mục 10.1'],

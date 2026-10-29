@@ -28168,6 +28168,1566 @@
       "decision": "decisions.md D-88",
       "importedAt": "2026-10-27T11:53:27.404Z",
       "blockedCause": null
+    },
+    {
+      "id": "HKG_MP_66",
+      "status": "FAIL",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_MP_66-toast.png",
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/MP66-layer.json"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Toast khi sao chép trùng tiêu đề: [{\"text\":\"Tạo mới mẫu phiếu biểu quyết thất bại. Tiêu đề đã tồn tại. Vui lòng kiểm tra lại!\",\"box\":{\"x\":390.046875,\"y\":6.296382904052734,\"w\":659.90625,\"h\":40},\"top\":\"ant-modal-wrap\",\"covered\":true,\"z\":\"1\"}]",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w5-P0P1P2P3-2026-10-13T15-42-52/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_04",
+      "status": "INVALIDATED",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_04-phan-quyen.png"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Hủy phép đo: bộ chọn .ant-table không bắt được dòng đối chứng; chưa kết luận sản phẩm. Cần sửa dụng cụ và dựng lại.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_05",
+      "status": "PASS",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_05-phan-quyen.png"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Đã xác minh quyền Survey.CREATE không được cấp. Đối chứng cần 1 dòng, thấy 1; Thêm mới=0; hành động=Chạy phiếu, Sửa, Xóa",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_06",
+      "status": "PASS",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_06-phan-quyen.png"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Đã xác minh quyền Survey.EDIT không được cấp. Đối chứng cần 2 dòng, thấy 2; Thêm mới=0; hành động=Xem kết quả, Xem, Sao chép, Xóa, Chạy phiếu, Xem, Sao chép, Xóa",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_07",
+      "status": "PASS",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_07-phan-quyen.png"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Đã xác minh quyền Survey.DELETE không được cấp. Đối chứng cần 1 dòng, thấy 1; Thêm mới=0; hành động=Chạy phiếu, Sao chép, Sửa",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_68",
+      "status": "OBSERVED",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_68-luu.png",
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/PLQ68-readback.json"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Chọn đơn vị QA có thật từ dropdown (build hiện tại không phải cây). Hiện thẻ đơn vị, lưu HTTP 200, đọc lại {\"http\":0}",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_69",
+      "status": "PASS",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_69-luu-nhom.png",
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_69-mo-lai.png"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Dựng nhóm QA 2 thành viên, chọn được nhóm, lưu HTTP 200, mở lại thẻ nhóm: QA-AUTOTEST D96 1793163922993 Nhóm 2 người\n×",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_13",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_13-hanh-dong.png",
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/PLQ13-link.json"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Tạo phiên Công bố và phiếu được. Lưu phiên báo Cập nhật phiên họp thất bại, đọc cấu hình không có surveyIds. Chưa liên kết được phiếu nên BLOCKED, không dùng phiếu độc lập chấm case gắn phiên.",
+      "blockedCause": "ENV",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_PLQ_74",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_74-thu-vien.png",
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/PLQ74-parts.json"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "{\"parts\":[{\"label\":\"Tệp hiện trong Thư viện cá nhân\",\"ok\":true}],\"notes\":[],\"error\":\"Không bấm được «Thêm mới»\",\"libLeft\":0}",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_MP_77",
+      "status": "FAIL",
+      "evidence": [
+        "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_MP_77-tab-B-luu.png"
+      ],
+      "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+      "measuredAt": "2026-10-28T05:32:38.537Z",
+      "actual": "Tab A xóa bằng UI, đọc lại mất. Tab B lưu: Cập nhật mẫu phiếu biểu quyết thất bại. Không thể tìm thấy mẫu phiếu; có yêu cầu reload=false; mẫu còn=0",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "tenant": "imeeting",
+        "started": "2026-10-28T05:05:22.909Z",
+        "commit": "bb2fb99",
+        "account": "admin_A",
+        "tier": "T2",
+        "lane": "ui",
+        "retries": 0,
+        "selftest": "29/29",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js",
+        "gate": "Đúng URL, tenant, login admin_A, API phiếu 200 và danh mục hợp lệ",
+        "finished": "2026-10-28T05:32:38.537Z",
+        "hygiene": "Quan sát theo ID, evidence và dữ liệu đối chứng riêng; retries=0"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/w5-mp-not-run-2026-10-22T06-27-35/results.json"
+      },
+      "importedAt": "2026-10-28T05:32:43.393Z"
+    },
+    {
+      "id": "HKG_TVT_48",
+      "status": "FAIL",
+      "evidence": [
+        "results/ready-tvt-functional-2026-10-28T08-10-22/evidence/HKG_TVT_48/HKG_TVT_48__buoc3-thong-bao.png",
+        "results/ready-tvt-functional-2026-10-28T08-10-22/evidence/HKG_TVT_48/HKG_TVT_48__buoc3-tai-xuong.png"
+      ],
+      "source": "results/ready-tvt-functional-2026-10-28T08-10-22/results.json",
+      "measuredAt": "2026-10-28T08:10:22.159Z",
+      "actual": "D-97 / Q-HKG-132: không cho nhận .exe đổi đuôi .pdf. dialog «», toast «»; ở lưới = true; tải về «QA-AUTOTEST TVT_48 202610281510 Giả.pdf», 8192 B, 2 byte đầu = MZ. Nhận vào lưới → Failed.",
+      "blockedCause": null,
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610281510",
+        "commit": "bb2fb99",
+        "started": "2026-10-28T08:10:22.159Z",
+        "accounts": [
+          "admin_A",
+          "chu_tri",
+          "thanh_vien"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — 2 dòng gốc, cây «Thư viện văn bản», fixture có",
+        "metadataReader": {
+          "knownFileSize": 102400,
+          "readback": [
+            {
+              "size": 102400,
+              "isFile": true
+            }
+          ],
+          "ok": true
+        },
+        "hygiene": "SẠCH"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/ready-tvt-functional-2026-10-21T09-17-42/results.json"
+      },
+      "importedAt": "2026-10-28T08:13:57.822Z"
+    },
+    {
+      "id": "HKG_PLQ_80",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T08-11-59/evidence/PLQ_80/PLQ_80__Rong.png",
+        "results/ready-wave5-2026-10-28T08-11-59/evidence/PLQ_80/PLQ_80__Gia.png",
+        "results/ready-wave5-2026-10-28T08-11-59/evidence/PLQ_80/PLQ_80__loi.png"
+      ],
+      "source": "results/ready-wave5-2026-10-28T08-11-59/results.json",
+      "measuredAt": "2026-10-28T08:12:00.709Z",
+      "actual": "File 0 byte và file .exe đổi đuôi .pdf → không cho nhận vào danh sách",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "commit": "bb2fb99",
+        "bundle": "https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      },
+      "importedAt": "2026-10-28T08:13:57.822Z"
+    },
+    {
+      "id": "HKG_GME_60",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-28T08-07-32/evidence/HKG_GME_60/HKG_GME_60__loi.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-28T08-07-32/results.json",
+      "measuredAt": "2026-10-28T08:10:14.963Z",
+      "actual": "Ngoại lệ khi chạy: locator.setInputFiles: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610281507",
+        "commit": "bb2fb99",
+        "started": "2026-10-28T08:07:32.003Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-28T08:10:14.963Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/w6-gme-p2-2026-10-14T08-03-51/results.json"
+      },
+      "importedAt": "2026-10-28T08:13:57.822Z"
+    },
+    {
+      "id": "HKG_GME_61",
+      "status": "BLOCKED",
+      "evidence": [
+        "results/w6-gme-p2-2026-10-28T08-07-32/evidence/HKG_GME_61/HKG_GME_61__loi.png"
+      ],
+      "source": "results/w6-gme-p2-2026-10-28T08-07-32/results.json",
+      "measuredAt": "2026-10-28T08:10:14.963Z",
+      "actual": "Ngoại lệ khi chạy: locator.setInputFiles: Timeout 30000ms exceeded.",
+      "blockedCause": "TOOL",
+      "fingerprint": {
+        "url": "https://hopkhonggiay.ddns.net",
+        "runId": "202610281507",
+        "commit": "bb2fb99",
+        "started": "2026-10-28T08:07:32.003Z",
+        "accounts": [
+          "admin_A",
+          "thanh_vien",
+          "chu_tri",
+          "thu_ky",
+          "ho_tro"
+        ],
+        "bundle": "app-JXy6TVHG.js",
+        "selftest": "ĐẠT — alias, phiên mẫu, nút Sửa, fixture (pdf10MB, ppt)",
+        "hygiene": "SẠCH",
+        "finished": "2026-10-28T08:10:14.963Z"
+      },
+      "previous": {
+        "execution": "HAS_RESULT",
+        "status": "PASS",
+        "source": "results/w6-gme-p2-2026-10-14T08-03-51/results.json"
+      },
+      "importedAt": "2026-10-28T08:13:57.822Z"
+    },
+    {
+      "id": "HKG_UQ_85",
+      "status": "PASS",
+      "source": "results/wave3-unit-rerun-2026-10-28T10-09-24/RESULT.json",
+      "measuredAt": "2026-10-28T10:33:22.071Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-101 PASS · QL cha không thấy lịch con"
+    },
+    {
+      "id": "HKG_DBP_15",
+      "status": "RECORDED",
+      "source": "results/wave3-db-rerun-2026-10-28T08-54-10/RESULT.json",
+      "measuredAt": "2026-10-28T10:33:22.071Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-98: đo lại chuỗi x=5000; «5532» cũ = fd.length cả feed. Q-HKG-117 ghi nhận, không chấm ngưỡng."
+    },
+    {
+      "id": "HKG_DBP_72",
+      "status": "FAIL",
+      "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json",
+      "measuredAt": "2026-10-28T10:33:22.071Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-98 / L-119/#8521 — Chỉ định phát biểu vẫn hiện với Chưa điểm danh / Vắng mặt (TPTD_68)."
+    },
+    {
+      "id": "HKG_TVT_48",
+      "status": "PASS",
+      "source": "results/ready-tvt-functional-2026-10-28T08-10-22/results.json",
+      "measuredAt": "2026-10-28T08:10:22.159Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-99 · PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có"
+    },
+    {
+      "id": "HKG_PLQ_80",
+      "status": "PASS",
+      "source": "results/ready-wave5-2026-10-28T08-11-59/results.json",
+      "measuredAt": "2026-10-28T08:12:00.709Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-99 · PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có"
+    },
+    {
+      "id": "HKG_GME_60",
+      "status": "PASS",
+      "source": "results/w6-gme-p2-2026-10-28T08-07-32/results.json",
+      "measuredAt": "2026-10-28T08:10:14.963Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-99 · PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có"
+    },
+    {
+      "id": "HKG_UQ_43",
+      "status": "FAIL",
+      "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json",
+      "measuredAt": "2026-10-28T10:33:22.071Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "D-101 · Sau Đồng ý không còn Từ chối (D-101); còn → FAIL · L-09/#8316"
+    },
+    {
+      "id": "HKG_TCH_29",
+      "status": "RECORDED",
+      "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json",
+      "measuredAt": "2026-10-28T10:33:22.071Z",
+      "importedAt": "2026-10-28T10:33:22.071Z",
+      "note": "regen từ RUN-STATUS cases đã chốt QA",
+      "followup": "Đọc giới hạn tại nguồn; bổ sung đúng bước thiếu và artifact. Câu hỏi đã đóng đối chiếu decisions, câu còn mở giữ chờ QA; không suy toàn bộ case đã đạt."
+    },
+    {
+      "id": "HKG_DSP_51",
+      "status": "PASS",
+      "source": "results/security-dsp51-2026-10-28T10-57-42/RESULT.json",
+      "measuredAt": "2026-10-28T10:57:42.000Z",
+      "importedAt": "2026-10-28T10:58:41.955Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_UQ_41",
+      "status": "FAIL",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:02.572Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_77",
+      "status": "RECORDED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:41.713Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_57",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.630Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_58",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.631Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_59",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.632Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_61",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.641Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_62",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.642Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_65",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.650Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_81",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.659Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_76",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.659Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_82",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.668Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_UQ_75",
+      "status": "BLOCKED",
+      "source": "results/wave3-uq-rerun-2026-10-28T10-59-04/RESULT.json",
+      "measuredAt": "2026-10-28T11:01:42.677Z",
+      "importedAt": "2026-10-28T11:02:15.967Z"
+    },
+    {
+      "id": "HKG_DSP_86",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_DSP_85",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_KL_91",
+      "status": "BLOCKED",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_MP_83",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_MP_84",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLQ_117",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLQ_118",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLB_34",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLB_72",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLB_73",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLP_59",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLP_60",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLP_62",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_PLP_63",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_SDC_118",
+      "status": "BLOCKED",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_SDC_119",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_TVT_102",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_TVT_103",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_TVT_104",
+      "status": "FAIL",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_TVT_107",
+      "status": "BLOCKED",
+      "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json",
+      "measuredAt": "2026-10-28T11:09:11.520Z",
+      "importedAt": "2026-10-28T11:09:38.065Z",
+      "note": "lane security"
+    },
+    {
+      "id": "HKG_KL_91",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-23-38/RESULT.json",
+      "measuredAt": "2026-10-28T11:28:00.000Z",
+      "actual": "ô tìm«<script>alert(1)</script>» · title không đổi · pageerror=0 · 5xxUI=false · meeting=6d94243a…",
+      "evidence": [
+        "results/security-lane-2026-10-28T11-23-38/evidence/HKG_KL_91/HKG_KL_91__xss-search.png"
+      ],
+      "importedAt": "2026-10-28T11:37:17.640Z",
+      "note": "unblock security BLOCKED 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json"
+      }
+    },
+    {
+      "id": "HKG_SDC_118",
+      "status": "PASS",
+      "source": "results/security-lane-2026-10-28T11-33-56/RESULT.json",
+      "measuredAt": "2026-10-28T11:36:00.436Z",
+      "actual": "toast«Thêm mới khách mời thành công» · imgDOM=false · pageerror=0 · dọn=đã xóa API 1 · đọc lại lưới 0",
+      "evidence": [
+        "results/security-lane-2026-10-28T11-33-56/evidence/HKG_SDC_118/HKG_SDC_118__guest-xss.png"
+      ],
+      "importedAt": "2026-10-28T11:37:17.640Z",
+      "note": "unblock security BLOCKED 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json"
+      }
+    },
+    {
+      "id": "HKG_TVT_107",
+      "status": "OBSERVED",
+      "source": "results/security-lane-2026-10-28T11-33-56/RESULT.json",
+      "measuredAt": "2026-10-28T11:36:00.436Z",
+      "actual": "put thành công · shared thấy mẫu+đích · adminApprove=200 · thanh_vien HTTP 200 body«true» · [PENDING Q-HKG-210]",
+      "evidence": [
+        "results/security-lane-2026-10-28T11-33-56/evidence/HKG_TVT_107/HKG_TVT_107__shared-after-put.png",
+        "results/security-lane-2026-10-28T11-33-56/evidence/HKG_TVT_107/HKG_TVT_107__sau-duyet-mau.png",
+        "results/security-lane-2026-10-28T11-33-56/evidence/HKG_TVT_107/HKG_TVT_107__tvt107-replay.png"
+      ],
+      "importedAt": "2026-10-28T11:37:17.640Z",
+      "note": "unblock security BLOCKED 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/security-lane-2026-10-28T11-05-50/RESULT.json"
+      }
+    },
+    {
+      "id": "HKG_MP_53",
+      "status": "PASS",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Esc / bấm ngoài: đóng hay giữ (Observed, Q-HKG-68 — chưa chấm): sau Esc modal đóng · sau bấm ngoài đóng · Không thêm mẫu: true",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/MP_53/MP_53__sau-esc.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-P0P1P2P3-2026-10-13T15-42-52/results.json"
+      }
+    },
+    {
+      "id": "HKG_MP_85",
+      "status": "PASS",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lưu emoji (Observed): HTTP + toast: HTTP 200 · Tạo mới mẫu phiếu biểu quyết thành công. · Không 5xx: true · Hiển thị ở lưới (Observed): QA-AUTOTEST MP_85 202610281842 Mẫu 📊 [người dùng] 28/10/2026 18:43 28/10/2026 18:43",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/MP_85/MP_85__luoi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-P0P1P2P3-2026-10-13T15-42-52/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_16",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Thiếu bộ lọc kết hợp. Người tạo=false (Trạng thái|Người tạo) · Nơi=true (Trạng thái|Người tạo|Vai trò|Nơi sử dụng) · ô ngày=2",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_16/PLB_16__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-plb-2026-10-21T07-08-00/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_31",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lỗi dụng cụ đo: locator.click: Timeout 30000ms exceeded.",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_31/PLB_31__url-take.png",
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_31/PLB_31__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-plb-2026-10-21T07-08-00/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_32",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lỗi dụng cụ đo: locator.click: Timeout 30000ms exceeded.",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_32/PLB_32__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-plb-2026-10-21T07-15-55/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_35",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Sửa phiếu HTTP null · ",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_35/PLB_35__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-plb-2026-10-21T07-15-55/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_36",
+      "status": "FAIL",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Gửi lại không lỗi: HTTP null ·  · Đồng ý 1/1 và Đã biểu quyết 1/1: Kết quả phiếu biểu quyết Đang biểu quyết Tổng thành phần 1 Đã biểu quyết 1 /1 100% Chưa biểu quyết 0 /1 0% 100% Tiêu đề QA-AUTOTEST PLB_36 202610281842 Thời gian bắt đầu biểu quyết 28/10/2026 18:51 Thời gian biểu quyết — Người tạo Nguyễn Mi",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_36/PLB_36__ket-qua.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "FAIL",
+        "source": "results/w5-plb-2026-10-21T07-15-55/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_38",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Gửi phiếu HTTP null —  (case gốc PLB_24)",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_38/PLB_38__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w5-plb-2026-10-21T07-15-55/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLB_76",
+      "status": "PASS",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Tab A đóng được: Đóng phiếu biểu quyết thành công · Tab B không 5xx: HTTP 200 · Đóng phiếu thất bại. Phiếu không hợp lệ để công bố, kiểu tra lại trạng thái của phiếu · Lời tab B (Q-HKG-81, chưa chấm): Đóng phiếu thất bại. Phiếu không hợp lệ để công bố, kiểu tra lại trạng thái của phiếu · Phiếu «Kết thúc» một lần: QA-AUTOTEST PLB_76 202610281842 [người dùng] 28/10/2026 18:52 Độc lập Kết thúc",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_76/PLB_76__tab-a.png",
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLB_76/PLB_76__tab-b.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "PASS",
+        "source": "results/ready-wave5-2026-10-15T11-27-53/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_09",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Vế «Phiên họp: <tên>» chưa kiểm được — không gắn được phiếu vào phiên (lưu phiên kèm phiếu bị ngắt kết nối, xem PLP_08/PLP_16) · Phiếu độc lập: Nơi sử dụng «Độc lập»: QA-AUTOTEST PLQ_09 202610281842 [người dùng] 28/10/2026 18:53 Độc lập Hoạt động",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_09/PLQ_09__doc-lap.png",
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_09/PLQ_09__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_28",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Không gắn được phiếu vào phiên nên không lọc được Nơi sử dụng theo phiên",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_28/PLQ_28__sau-gan.png",
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_28/PLQ_28__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-49-28/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_77",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Máy không có ffmpeg để sinh video 10 giây",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_77/PLQ_77__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_81",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lỗi dụng cụ đo: locator.click: Timeout 30000ms exceeded.",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_81/PLQ_81__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_82",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lỗi dụng cụ đo: locator.click: Timeout 30000ms exceeded. · Hoàn thành được: Tạo phiếu biểu quyết thành công · Tải từ danh sách: đúng tên, là PDF:  · undefined byte",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_82/PLQ_82__tai-danh-sach.png",
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_82/PLQ_82__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_83",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lỗi dụng cụ đo: locator.click: Timeout 30000ms exceeded.",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_83/PLQ_83__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      }
+    },
+    {
+      "id": "HKG_PLQ_87",
+      "status": "BLOCKED",
+      "source": "results/ready-wave5-2026-10-28T11-42-12/RESULT.json",
+      "measuredAt": "2026-10-28T11:42:13.674Z",
+      "actual": "Lỗi dụng cụ đo: locator.click: Timeout 30000ms exceeded. · Có Vấn đề 2: true · Nhân bản ra Vấn đề 3: false · Xóa vấn đề giữa, còn 2 vấn đề: đếm nhãn 2",
+      "evidence": [
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_87/PLQ_87__con-2.png",
+        "results/ready-wave5-2026-10-28T11-42-12/evidence/PLQ_87/PLQ_87__loi.png"
+      ],
+      "importedAt": "2026-10-28T11:59:10.142Z",
+      "note": "remeasure wave5 2026-10-28",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/ready-wave5-2026-10-21T06-55-14/results.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_22",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_23",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_24",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_25",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_28",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_30",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_47",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_QTP_31",
+      "status": "BLOCKED",
+      "source": "results/w4-qtp-a-2026-10-28T11-59-16/RESULT.json",
+      "measuredAt": "2026-10-28T11:59:16.191Z",
+      "actual": "Không có ô tìm — không kết hợp được từ khóa với bộ đếm và người chuẩn bị. Spec mismatch, không Failed.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:01.579Z",
+      "note": "remeasure QTP",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/readiness-20261015/investigation.json"
+      }
+    },
+    {
+      "id": "HKG_TVT_72",
+      "status": "BLOCKED",
+      "source": "results/w6-tvt-p2-2026-10-28T11-59-46/results.json",
+      "measuredAt": "2026-10-28T11:59:46.504Z",
+      "actual": "Không mở hộp xác nhận xóa (chọn thư mục).",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:27.112Z",
+      "note": "remeasure TVT",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      }
+    },
+    {
+      "id": "HKG_TVT_74",
+      "status": "PASS",
+      "source": "results/w6-tvt-p2-2026-10-28T11-59-46/results.json",
+      "measuredAt": "2026-10-28T11:59:46.504Z",
+      "actual": "Tab B thấy tệp = true; tab A xóa → mất = true. Tab B (chưa làm mới) Tải xuống: không có tệp tải về, thông báo «» (chép — Q-HKG-81); Đổi tên: không có, thông báo «». Sau làm mới tab B còn tệp «Hai tab»/«Hồi sinh» = 0 (có → Failed: thao tác trên tệp đã xóa tạo lại tệp).",
+      "evidence": [
+        "evidence/HKG_TVT_74/HKG_TVT_74__buoc2-tab-B.png",
+        "evidence/HKG_TVT_74/HKG_TVT_74__buoc3-tab-A.png",
+        "evidence/HKG_TVT_74/HKG_TVT_74__buoc4-tai-xuong.png",
+        "evidence/HKG_TVT_74/HKG_TVT_74__buoc5-doi-ten.png"
+      ],
+      "importedAt": "2026-10-28T12:02:27.112Z",
+      "note": "remeasure TVT",
+      "previous": {
+        "status": "PASS",
+        "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json"
+      }
+    },
+    {
+      "id": "HKG_TVT_85",
+      "status": "BLOCKED",
+      "source": "results/w6-tvt-p2-2026-10-28T11-59-46/results.json",
+      "measuredAt": "2026-10-28T11:59:46.504Z",
+      "actual": "Tệp không thấy ở dùng chung sau khi đưa vào.",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:02:27.112Z",
+      "note": "remeasure TVT",
+      "previous": {
+        "status": "INVALIDATED",
+        "source": "results/w6-tvt-p2-2026-10-15T11-01-21/results.json"
+      }
+    },
+    {
+      "id": "HKG_LH_17",
+      "status": "RECORDED",
+      "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json",
+      "measuredAt": "2026-10-28T12:02:27.629Z",
+      "actual": "Year: {\"appts\":1,\"cells\":504,\"withEvent\":7}; bấm ô ngày mai → chế độ «(không đổi / không bấm được)» (Q-HKG-242 chưa chấm)",
+      "evidence": [
+        "evidence/HKG_LH_17/HKG_LH_17__year.png"
+      ],
+      "importedAt": "2026-10-28T12:05:21.274Z",
+      "note": "remeasure LH",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+      }
+    },
+    {
+      "id": "HKG_LH_29",
+      "status": "RECORDED",
+      "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json",
+      "measuredAt": "2026-10-28T12:02:27.629Z",
+      "actual": "giờ phiên 09:00–11:00 (giờ VN) hiển thị theo múi giờ máy: Asia/Ho_Chi_Minh: (không thấy); UTC: (không thấy)",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:05:21.274Z",
+      "note": "remeasure LH",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+      }
+    },
+    {
+      "id": "HKG_LH_30",
+      "status": "RECORDED",
+      "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json",
+      "measuredAt": "2026-10-28T12:02:27.629Z",
+      "actual": "phiên 22:00→01:00 hôm sau: Week: 2 khối «22:00-01:00»; Month: 0 khối; Agenda: 2 khối «22:00-01:00»",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:05:21.274Z",
+      "note": "remeasure LH",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+      }
+    },
+    {
+      "id": "HKG_LH_31",
+      "status": "RECORDED",
+      "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json",
+      "measuredAt": "2026-10-28T12:02:27.629Z",
+      "actual": "phiên 09:00 ngày mai → 11:00 ngày mai+2: Week: 1 khối; Month: 1 khối",
+      "evidence": [],
+      "importedAt": "2026-10-28T12:05:21.274Z",
+      "note": "remeasure LH",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json"
+      }
+    },
+    {
+      "id": "HKG_DN_43",
+      "status": "BLOCKED",
+      "source": "results/w7-dn-2026-10-28T12-05-36/RESULT.json",
+      "measuredAt": "2026-10-28T12:05:36.712Z",
+      "actual": "đối chứng R-59: lưới tab B 0 dòng",
+      "evidence": [
+        "evidence/HKG_DN_43/HKG_DN_43__tab-B-truoc.png"
+      ],
+      "importedAt": "2026-10-28T12:06:56.835Z",
+      "note": "remeasure DN/TCH",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w7-dn-2026-10-13T15-52-39/RESULT.json"
+      }
+    },
+    {
+      "id": "HKG_TCH_07",
+      "status": "PASS",
+      "source": "results/w7-tch2-2026-10-28T12-06-12/RESULT.json",
+      "measuredAt": "2026-10-28T12:06:12.856Z",
+      "actual": "thẻ phiên 1 (ngày mai)=1, phiên 2 (ngày mai+1)=1; thứ tự xuất hiện trên trang (0=phiên1,1=phiên2): [0,1] (chỉ ghi nhận thứ tự)",
+      "evidence": [
+        "evidence/HKG_TCH_07/HKG_TCH_07__trang-chu.png"
+      ],
+      "importedAt": "2026-10-28T12:06:56.835Z",
+      "note": "remeasure DN/TCH",
+      "previous": {
+        "status": "BLOCKED",
+        "source": "results/w7-tch2-2026-10-13T16-12-46/RESULT.json"
+      }
+    },
+    {
+      "id": "HKG_DHP_61",
+      "status": "RECORDED",
+      "source": "results/wave3-dh-team-rerun-2026-10-28T12-07-48/RESULT.json",
+      "measuredAt": "2026-10-28T12:14:44.199Z",
+      "importedAt": "2026-10-28T12:29:28.274Z",
+      "evidence": [
+        "evidence/HKG_DHP_61/HKG_DHP_61__sau.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_81",
+      "status": "RECORDED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-14-44/RESULT.json",
+      "measuredAt": "2026-10-28T12:27:11.941Z",
+      "importedAt": "2026-10-28T12:29:28.274Z",
+      "evidence": [
+        "evidence/HKG_DBP_81/HKG_DBP_81__thu-ky.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_68",
+      "status": "RECORDED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-14-44/RESULT.json",
+      "measuredAt": "2026-10-28T12:27:11.941Z",
+      "importedAt": "2026-10-28T12:29:28.274Z",
+      "evidence": []
+    },
+    {
+      "id": "HKG_DBP_95",
+      "status": "BLOCKED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-14-44/RESULT.json",
+      "measuredAt": "2026-10-28T12:27:11.941Z",
+      "importedAt": "2026-10-28T12:29:28.274Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_DBP_96",
+      "status": "BLOCKED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-14-44/RESULT.json",
+      "measuredAt": "2026-10-28T12:27:11.941Z",
+      "importedAt": "2026-10-28T12:29:28.274Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_DBP_99",
+      "status": "BLOCKED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-14-44/RESULT.json",
+      "measuredAt": "2026-10-28T12:27:11.941Z",
+      "importedAt": "2026-10-28T12:29:28.274Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_DBP_55",
+      "status": "PASS",
+      "source": "results/wave3-db-rerun-2026-10-28T12-29-39/RESULT.json",
+      "measuredAt": "2026-10-28T12:36:14.912Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "evidence": [
+        "evidence/HKG_DBP_55/HKG_DBP_55__sau.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_54",
+      "status": "RECORDED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-29-39/RESULT.json",
+      "measuredAt": "2026-10-28T12:36:14.912Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "evidence": [
+        "evidence/HKG_DBP_54/HKG_DBP_54__sau.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_95",
+      "status": "BLOCKED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-29-39/RESULT.json",
+      "measuredAt": "2026-10-28T12:36:14.912Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_DBP_96",
+      "status": "BLOCKED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-29-39/RESULT.json",
+      "measuredAt": "2026-10-28T12:36:14.912Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_DBP_99",
+      "status": "BLOCKED",
+      "source": "results/wave3-db-rerun-2026-10-28T12-29-39/RESULT.json",
+      "measuredAt": "2026-10-28T12:36:14.912Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_MC_31",
+      "status": "PASS",
+      "source": "results/wave3-mc-low-rerun-2026-10-28T12-36-24/RESULT.json",
+      "measuredAt": "2026-10-28T12:37:24.268Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "evidence": [
+        "evidence/HKG_MC_31/HKG_MC_31__tab-1.png"
+      ]
+    },
+    {
+      "id": "HKG_MC_93",
+      "status": "RECORDED",
+      "source": "results/wave3-mc-low-rerun-2026-10-28T12-36-24/RESULT.json",
+      "measuredAt": "2026-10-28T12:37:24.268Z",
+      "importedAt": "2026-10-28T12:41:25.993Z",
+      "evidence": [
+        "evidence/HKG_MC_93/HKG_MC_93__tab-2.png"
+      ]
+    },
+    {
+      "id": "HKG_GCN_118",
+      "status": "BLOCKED",
+      "source": "results/w4-gcn-b-2026-10-28T12-37-24/RESULT.json",
+      "measuredAt": "2026-10-28T12:38:57.412Z",
+      "importedAt": "2026-10-28T12:41:26.136Z",
+      "blockedCause": "TOOL",
+      "evidence": []
+    },
+    {
+      "id": "HKG_GME_61",
+      "status": "BLOCKED",
+      "source": "results/w6-gme-p2-2026-10-28T12-39-11/results.json",
+      "measuredAt": "2026-10-28T12:40:37.583Z",
+      "importedAt": "2026-10-28T12:41:26.357Z",
+      "blockedCause": "TOOL",
+      "evidence": [
+        "evidence/HKG_GME_61/HKG_GME_61__loi.png"
+      ]
+    },
+    {
+      "id": "HKG_MP_62",
+      "status": "PASS",
+      "source": "results/w5-mp-not-run-2026-10-29T02-42-08/results.json",
+      "measuredAt": "2026-10-29T02:42:08.498Z",
+      "importedAt": "2026-10-29T03:08:56.772Z",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_62/MP_62__sau-luu-nhap.png",
+        "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_62/MP_62__phieu-sau-sua-mau.png"
+      ]
+    },
+    {
+      "id": "HKG_MP_76",
+      "status": "FAIL",
+      "source": "results/w5-mp-not-run-2026-10-29T02-42-08/results.json",
+      "measuredAt": "2026-10-29T02:42:08.498Z",
+      "importedAt": "2026-10-29T03:08:56.772Z",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_76/MP_76__phieu-nhap.png",
+        "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_76/MP_76__sau-xoa-mau.png",
+        "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_76/MP_76__phieu-sau-xoa-mau.png"
+      ]
+    },
+    {
+      "id": "HKG_GME_61",
+      "status": "BLOCKED",
+      "blockedCause": "FEATURE",
+      "source": "results/w6-gme-p2-2026-10-29T03-12-14/results.json",
+      "measuredAt": "2026-10-29T03:25:41.766Z",
+      "importedAt": "2026-10-29T03:25:41.766Z"
+    },
+    {
+      "id": "HKG_MP_76",
+      "status": "FAIL",
+      "source": "results/w5-mp-not-run-2026-10-29T03-08-57/results.json",
+      "measuredAt": "2026-10-29T03:25:42.166Z",
+      "importedAt": "2026-10-29T03:25:42.317Z",
+      "evidence": [
+        "results/w5-mp-not-run-2026-10-29T03-08-57/evidence/MP_76/MP_76__phieu-nhap.png",
+        "results/w5-mp-not-run-2026-10-29T03-08-57/evidence/MP_76/MP_76__sau-xoa-mau.png",
+        "results/w5-mp-not-run-2026-10-29T03-08-57/evidence/MP_76/MP_76__phieu-sau-xoa-mau.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_95",
+      "status": "FAIL",
+      "source": "results/wave3-db-rerun-2026-10-29T03-25-17/RESULT.json",
+      "measuredAt": "2026-10-29T03:32:17.458Z",
+      "importedAt": "2026-10-29T03:32:37.755Z",
+      "evidence": [
+        "evidence/HKG_DBP_95/HKG_DBP_95__sau-gui.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_96",
+      "status": "FAIL",
+      "source": "results/wave3-db-rerun-2026-10-29T03-25-17/RESULT.json",
+      "measuredAt": "2026-10-29T03:32:17.458Z",
+      "importedAt": "2026-10-29T03:32:37.755Z",
+      "evidence": [
+        "evidence/HKG_DBP_96/HKG_DBP_96__sau-gui.png"
+      ]
+    },
+    {
+      "id": "HKG_DBP_99",
+      "status": "FAIL",
+      "source": "results/wave3-db-rerun-2026-10-29T03-25-17/RESULT.json",
+      "measuredAt": "2026-10-29T03:32:17.458Z",
+      "importedAt": "2026-10-29T03:32:37.755Z",
+      "evidence": [
+        "evidence/HKG_DBP_99/HKG_DBP_99__menu.png",
+        "evidence/HKG_DBP_99/HKG_DBP_99__nguoi-gui.png"
+      ]
     }
   ]
 }

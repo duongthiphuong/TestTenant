@@ -60,16 +60,16 @@ const CASES = [
       [TIM_MP(TEN('MP_51')), '0 dòng'],
       DON_MP], 'Negative'),
 
-  t('HKG_MP_52', 'Nhập dở → X → không thêm mẫu; ghi nhận có hỏi xác nhận bỏ thay đổi không', P, TD('MP_52') + ' (không được tạo)',
+  t('HKG_MP_52', 'Nhập dở → X → phải hỏi xác nhận; đồng ý đóng thì không thêm mẫu', P, TD('MP_52') + ' (không được tạo)',
     [MO_THEM + ' → Tiêu đề = ' + TEN('MP_52') + ' → Nội dung biểu quyết = ' + VD('MP_52'),
-      ['Bấm X góc phải modal', GHI('Q-HKG-68', 'có hộp hỏi bỏ thay đổi không') + '; có hộp thì chọn đồng ý đóng'],
+      ['Bấm X góc phải modal', 'Có hộp hỏi bỏ thay đổi (D-97 / Q-HKG-68 / L-77); không hỏi → Failed. Đồng ý đóng'],
       [TIM_MP(TEN('MP_52')), '0 dòng (MPLYK_28)'],
       DON_MP], 'Negative'),
 
-  t('HKG_MP_53', 'Nhập dở → Esc / bấm ra ngoài modal → ghi nhận đóng hay giữ, có mất dữ liệu không', P, TD('MP_53') + ' (không được tạo)',
+  t('HKG_MP_53', 'Nhập dở → Esc / bấm ra ngoài modal → phải hỏi xác nhận; không mất dữ liệu im lặng', P, TD('MP_53') + ' (không được tạo)',
     [MO_THEM + ' → Tiêu đề = ' + TEN('MP_53') + ' → Nội dung biểu quyết = ' + VD('MP_53'),
-      ['Nhấn Esc', GHI('Q-HKG-68', 'modal đóng hay giữ; nếu giữ thì dữ liệu còn không')],
-      ['Nếu modal còn: bấm vào vùng tối ngoài modal', GHI('Q-HKG-68', 'đóng hay giữ')],
+      ['Nhấn Esc', 'Có hộp hỏi bỏ thay đổi (D-97 / Q-HKG-68 / L-77#8443). Không hỏi mà đóng mất dữ liệu → Failed'],
+      ['Nếu còn mở: bấm vùng tối ngoài modal', 'Cũng phải hỏi xác nhận; đồng ý đóng thì không tạo mẫu'],
       [HUY_FORM + ' (nếu còn mở) → ' + TIM_MP(TEN('MP_53')), '0 dòng'],
       DON_MP], 'UI'),
 
@@ -128,11 +128,11 @@ const CASES = [
       [MO_LAI('MP_61'), 'Tiêu đề ' + TEN('MP_61') + ', Mô tả trống — như lúc tạo'],
       HUY_FORM, DON_MP], 'Negative'),
 
-  t('HKG_MP_62', 'Sửa mẫu đã dùng để tạo phiếu → phiếu tạo trước đó không đổi nội dung', P.concat([PRE_PL('HKG_PLQ_37, HKG_PLQ_89')]), TD('MP_62') + ' · phiếu ' + TEN('MP_62', 'Phiếu') + ' tạo từ mẫu',
+  t('HKG_MP_62', 'Sửa mẫu đã dùng → phiếu Bản nháp tạo từ mẫu không đổi nội dung', P.concat([PRE_PL('HKG_PLQ_37, HKG_PLQ_89')]), TD('MP_62') + ' · phiếu nháp ' + TEN('MP_62', 'Phiếu') + ' tạo từ mẫu',
     [[THEM_MAU('MP_62'), LUU_MAU_OK],
       [MO_PL + ' → ' + NHAP_PL('MP_62', 'Phiếu', { mau: MAU_CHON('MP_62') }), 'Phiếu lưu nháp, nội dung Vấn đề 1 = ' + VD('MP_62')],
       [MO_MP + ' → ' + SUA_MAU('MP_62') + ' → Vấn đề 1 Nội dung = `QA đã sửa MP_62` → «Lưu»', LUU_SUA_OK],
-      [MO_PL + ' → ' + TIM_PL(TEN('MP_62', 'Phiếu')) + ' → Sửa phiếu; đọc Nội dung phiếu', GHI('Q-HKG-172', 'phiếu giữ ' + VD('MP_62') + ' hay đổi theo mẫu')],
+      [MO_PL + ' → ' + TIM_PL(TEN('MP_62', 'Phiếu')) + ' → Sửa phiếu; đọc Nội dung phiếu', 'Phiếu Bản nháp vẫn = ' + VD('MP_62') + ', không thành `QA đã sửa MP_62` (D-97 / Q-HKG-172 — áp phiếu nháp)'],
       DONG_PL, DON_PL_MP], 'Positive'),
 
   // ───────── UC-07 Sao chép ─────────
@@ -216,10 +216,10 @@ const CASES = [
     [['Bỏ mọi tick; đọc trạng thái nút «Xóa mẫu phiếu đã chọn»', GN('nút mờ hay bấm được')],
       ['Nếu bấm được: bấm', 'Không xóa mẫu nào; ' + GN('chữ báo') + '; không có dữ liệu để dọn']], 'UI'),
 
-  t('HKG_MP_76', 'Xóa mẫu đã dùng để tạo phiếu → ghi nhận chặn hay xóa được; phiếu đã tạo còn nguyên nội dung', P.concat([PRE_PL('HKG_PLQ_37, HKG_PLQ_89')]), TD('MP_76') + ' · phiếu ' + TEN('MP_76', 'Phiếu') + ' tạo từ mẫu',
+  t('HKG_MP_76', 'Xóa mẫu đã dùng để tạo phiếu → bị chặn; phiếu đã tạo còn nguyên nội dung', P.concat([PRE_PL('HKG_PLQ_37, HKG_PLQ_89')]), TD('MP_76') + ' · phiếu ' + TEN('MP_76', 'Phiếu') + ' tạo từ mẫu',
     [[THEM_MAU('MP_76'), LUU_MAU_OK],
       [MO_PL + ' → ' + NHAP_PL('MP_76', 'Phiếu', { mau: MAU_CHON('MP_76') }), 'Phiếu lưu nháp'],
-      [MO_MP + ' → ' + XOA_MAU(TEN('MP_76')), GHI('Q-HKG-172', 'chặn xóa hay xóa được; chép toast')],
+      [MO_MP + ' → ' + XOA_MAU(TEN('MP_76')), 'Chặn xóa (D-97 / Q-HKG-172); mẫu còn trên lưới; chép toast. Xóa được → Failed'],
       [MO_PL + ' → ' + TIM_PL(TEN('MP_76', 'Phiếu')) + ' → Sửa phiếu; đọc Nội dung phiếu', 'Phiếu còn, Nội dung phiếu = ' + VD('MP_76')],
       DONG_PL, DON_PL_MP], 'Negative'),
 
@@ -282,10 +282,10 @@ const CASES = [
       ['Cửa sổ 1 (`admin_A`): ' + TIM_MP(TEN('MP_84', 'A')), 'Dòng A còn; mất → Failed'],
       DON_MP], 'Security'),
 
-  t('HKG_MP_85', 'Tiêu đề có emoji «Mẫu 📊» → ghi nhận lưu / hiện', P, TD('MP_85', ' Mẫu 📊'),
-    [[THEM_MAU('MP_85', 'Mẫu 📊'), GHI('Q-HKG-85', 'lưu được hay báo lỗi; chép toast')],
-      [TIM_MP('`MP_85 <RUN_ID>`'), GHI('Q-HKG-85', 'emoji hiện đúng hay thành «?» / ô vuông')],
-      DON_MP], 'Negative'),
+  t('HKG_MP_85', 'Tiêu đề có emoji «Mẫu 📊» → lưu và hiện đúng như đã nhập', P, TD('MP_85', ' Mẫu 📊'),
+    [[THEM_MAU('MP_85', 'Mẫu 📊'), LUU_MAU_OK + ' (D-97 / Q-HKG-85: lưu như đã nhập, không báo lỗi vì emoji)'],
+      [TIM_MP('`MP_85 <RUN_ID>`'), 'Tiêu đề hiện đúng «Mẫu 📊», không thành «?» / ô vuông'],
+      DON_MP], 'Positive'),
 
   // ───────── Bổ sung sau review Jordan W5 (R-64) ─────────
   t('HKG_MP_86', 'Chưa đăng nhập mở thẳng `/admin/votings` → về `/auth/login`, không thấy lưới, không có response 200 chứa danh sách mẫu', ['- Trình duyệt ẩn danh mới, chưa đăng nhập', NET], 'Không tạo dữ liệu — case chỉ mở URL',

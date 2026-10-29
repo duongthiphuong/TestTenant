@@ -12,7 +12,8 @@ const { kiemVeSinh } = require(path.join(__dirname, '..', '..', 'shared', 'measu
 const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright'));
 
 const DU_KIEN = 'https://hopkhonggiay.ddns.net';
-const SEC = new Set(['HKG_PLB_34', 'HKG_PLB_72', 'HKG_PLB_73', 'HKG_PLB_74']);
+const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
+const SEC = RUN_SEC ? new Set() : new Set(['HKG_PLB_34', 'HKG_PLB_72', 'HKG_PLB_73', 'HKG_PLB_74']);
 const TCD = path.join(__dirname, 'testcases', 'imeeting', 'tc-data');
 const CASES = require(path.join(TCD, 'plb'));
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);

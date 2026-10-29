@@ -395,9 +395,10 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
   await tc('HKG_TVT_48', {}, async (c, tag) => {
     const src = MM('mismatch_pe_content_as_pdf.pdf'); if (!fs.existsSync(src)) return blocked('DATA', 'Thiếu fixture mismatch_pe_content_as_pdf.pdf.');
     const o = await uploadObs(c, tag, 'Giả.pdf', fs.readFileSync(src), 'application/pdf'); if (o.status) return o;
-    let dl = 'không lên nên không tải được'; const row = o.rows.find((r) => r.includes('Giả.pdf'));
-    if (row) { await sel1(page, 'Giả.pdf'); const d = await download(page, () => W.sfTool(page, /^\s*Tải xuống\s*$/)); dl = d ? `tải về «${d.name}», ${d.buf.length} B, 2 byte đầu = ${d.buf.slice(0, 2).toString('latin1')} (tệp không tự chạy: trình duyệt chỉ lưu tệp)` : 'bấm Tải xuống nhưng không có sự kiện tải về'; await c.ev(page, 'buoc3-tai-xuong'); }
-    return verdict(!/Exception|stack/i.test(await W.bodyText(page)), `Tệp PE đổi đuôi .pdf: dialog «${o.t}», toast «${o.toast}»; ở lưới = ${!!row}; ${dl}. [PENDING Q-HKG-212: chặn theo nội dung hay chỉ đuôi — chỉ chép].`);
+    let dl = 'không lên nên không tải'; const row = o.rows.find((r) => r.includes('Giả.pdf'));
+    if (row) { await sel1(page, 'Giả.pdf'); const d = await download(page, () => W.sfTool(page, /^\s*Tải xuống\s*$/)); dl = d ? `tải về «${d.name}», ${d.buf.length} B, 2 byte đầu = ${d.buf.slice(0, 2).toString('latin1')}` : 'bấm Tải xuống nhưng không có sự kiện tải về'; await c.ev(page, 'buoc3-tai-xuong'); }
+    const ok = !row && !/Exception|stack/i.test(await W.bodyText(page));
+    return verdict(ok, `D-97 / Q-HKG-132: không cho nhận .exe đổi đuôi .pdf. dialog «${o.t}», toast «${o.toast}»; ở lưới = ${!!row}; ${dl}. Nhận vào lưới → Failed.`);
   });
   await tc('HKG_TVT_49', {}, async (c, tag) => { const o = await uploadObs(c, tag, 'Rỗng.pdf', fs.readFileSync(EMPTY('empty_pdf_0B.pdf')), 'application/pdf'); if (o.status) return o; return verdict(!/Exception|stack/i.test(await W.bodyText(page)), `Tệp 0 byte: dialog «${o.t}», toast «${o.toast}»; dòng ở lưới: [${o.rows.join(' | ') || 'không có'}]. [PENDING Q-HKG-212: chỉ chép].`); });
   await tc('HKG_TVT_50', {}, async (c, tag) => {

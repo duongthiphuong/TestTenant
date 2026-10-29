@@ -123,19 +123,59 @@ async function main() {
   await k.run(['HKG_UQ_69', 'HKG_UQ_70', 'HKG_UQ_71', 'HKG_UQ_85'], async () => {
     if (w('HKG_UQ_70')) { const S = await k.seed('UNIT_U9', { ...k.withUnit, attendees: [...k.team] }); const S2 = await k.seed('UNIT_U9B', { ...k.withUnit, attendees: ['chu_tri', 'thu_ky', 'quan_ly'] }); await k.as('quan_ly', async (p) => { await k.openWait(p, S2.id); const b = await btns(p); const cal = await k.onCalendar('quan_ly', S2.title); await p.goto(L.BASE + '/admin/meetings/scheduler-organization', { waitUntil: 'networkidle' }); await p.waitForTimeout(3000); const calU = await p.locator('.e-appointment').filter({ hasText: S2.title }).count(); k.note('HKG_UQ_70', `quan_ly vừa là người tham dự cá nhân vừa là đại diện đơn vị được mời: màn chờ cá nhân nút ${b.join('/')}; lịch cá nhân có phiên=${cal}; lịch đơn vị có phiên=${calU > 0}`, { evidence: [await k.shot(p, 'HKG_UQ_70', 'ca-nhan-va-don-vi')], notes: 'Phân tích ủy quyền R11.' }); }); await k.drop(S2); await k.drop(S); }
     if (w('HKG_UQ_71')) { const S = await k.seed('UNIT_U10', k.withUnit); const r = await adm.api('GET', '/api/meeting-config/' + S.id); k.note('HKG_UQ_71', `Màn quản trị: đơn vị «Chưa phản hồi» có ủy quyền — ghi nhận; server cho đọc cấu hình (HTTP ${r.status}), thành phần đơn vị ${((r.json || {}).meetingAttendees || []).filter((a) => a.participantType === 2).length}`, { notes: 'Ghi chú demo (màn quản trị): xóa ủy quyền của đơn vị đang Chưa phản hồi — chưa thao tác UI quản trị ở lượt này.' }); await k.drop(S); }
-    if (w('HKG_UQ_69', 'HKG_UQ_85')) {
-      // gán thêm quan_ly làm QL của đơn vị thứ hai («Phòng Tổng hợp») rồi hoàn nguyên
-      const ous = (await adm.api('GET', '/api/identity/organization-units/all')).json.items; const ou2 = ous.find((o) => o.displayName === 'Phòng Tổng hợp'); const ouParent = ous.find((o) => o.id === k.S.ou.parentId);
-      if (!ou2) { for (const id of ['HKG_UQ_69']) if (w(id)) k.blocked(id, 'DATA', 'Không tìm thấy đơn vị thứ hai «Phòng Tổng hợp».'); }
+    if (w('HKG_UQ_69')) {
+      const ous = (await adm.api('GET', '/api/identity/organization-units/all')).json.items; const ou2 = ous.find((o) => o.displayName === 'Phòng Tổng hợp');
+      if (!ou2) k.blocked('HKG_UQ_69', 'DATA', 'Không tìm thấy đơn vị thứ hai «Phòng Tổng hợp».');
       else {
         const qlId = k.S.ids.quan_ly; const get = async (ou) => ((await adm.api('GET', `/api/identity/organization-units/${ou.id}/calendarManagers?maxResultCount=100`)).json || {}).items || [];
         const before2 = await get(ou2); const had = before2.some((x) => x.id === qlId); let putOk = 0;
         if (!had) putOk = (await adm.api('PUT', `/api/identity/organization-units/${ou2.id}/calendarManagers`, { userIds: [...before2.map((x) => x.id), qlId] })).status;
         try {
-          if (w('HKG_UQ_69')) { const S = await k.seed('UNIT_U11', { attendees: ['chu_tri', 'thu_ky'], unit: k.withUnit.unit }); // mời Phòng CNTT; thêm Phòng Tổng hợp qua cấu hình sẵn có không dựng được bằng seed một đơn vị
-            await k.as('quan_ly', async (p) => { await p.goto(L.BASE + '/admin/meetings/scheduler-organization', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500); const n = await p.locator('.e-appointment').filter({ hasText: S.title }).count(); k.note('HKG_UQ_69', `quan_ly là QL lịch của 2 đơn vị (CNTT + Tổng hợp, gán ${had ? 'sẵn có' : 'HTTP ' + putOk}); phiên chỉ mời CNTT: số sự kiện ở lịch đơn vị = ${n}`, { evidence: [await k.shot(p, 'HKG_UQ_69', 'lich-don-vi')], notes: 'Chưa dựng phiên mời CẢ HAI đơn vị (seed hiện chỉ nhận 1 đơn vị) — vế «2 đơn vị cùng được mời» chưa đo. Q-HKG-01.' }); }); await k.drop(S); }
-          if (w('HKG_UQ_85')) k.note('HKG_UQ_85', `QL lịch đơn vị cha không thấy lịch con: cấu trúc OU — Phòng CNTT thuộc «${ouParent ? ouParent.displayName : 'không rõ'}»; chưa gán quan_ly làm QL của đơn vị cha nên chưa đối chiếu`, { notes: 'Cần gán QL lịch cho đơn vị cha rồi mời đơn vị con — hoàn nguyên sau; chưa làm ở lượt này.' });
+          const S = await k.seed('UNIT_U11', { attendees: ['chu_tri', 'thu_ky'], unit: k.withUnit.unit });
+          await k.as('quan_ly', async (p) => { await p.goto(L.BASE + '/admin/meetings/scheduler-organization', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500); const n = await p.locator('.e-appointment').filter({ hasText: S.title }).count(); k.note('HKG_UQ_69', `quan_ly là QL lịch của 2 đơn vị (CNTT + Tổng hợp, gán ${had ? 'sẵn có' : 'HTTP ' + putOk}); phiên chỉ mời CNTT: số sự kiện ở lịch đơn vị = ${n}`, { evidence: [await k.shot(p, 'HKG_UQ_69', 'lich-don-vi')], notes: 'Chưa dựng phiên mời CẢ HAI đơn vị (seed hiện chỉ nhận 1 đơn vị) — vế «2 đơn vị cùng được mời» chưa đo. Q-HKG-01.' }); }); await k.drop(S);
         } finally { if (!had && putOk) await adm.api('PUT', `/api/identity/organization-units/${ou2.id}/calendarManagers`, { userIds: before2.map((x) => x.id) }); }
+      }
+    }
+    if (w('HKG_UQ_85')) {
+      // D-101: cây hiện tại không còn Phòng CNTT con — dùng k.S.ou làm CHA, tạo OU con QA-AUTOTEST tạm, gán quan_ly QL cha, đo lịch
+      const ouParent = k.S.ou;
+      const qlId = k.S.ids.quan_ly;
+      const get = async (ouId) => ((await adm.api('GET', `/api/identity/organization-units/${ouId}/calendarManagers?maxResultCount=100`)).json || {}).items || [];
+      const childName = `QA-AUTOTEST OU con UQ85 ${RID}`;
+      const created = await adm.api('POST', '/api/identity/organization-units', {
+        displayName: childName, parentId: ouParent.id, extraProperties: { DisplayOrder: 1, displayOrder: 1 },
+      });
+      const ouChild = created.json && created.json.id ? created.json : null;
+      if (!ouChild) k.blocked('HKG_UQ_85', 'DATA', `Không tạo được đơn vị con dưới «${ouParent.displayName}» (HTTP ${created.status}).`);
+      else {
+        const beforeP = await get(ouParent.id); const hadP = beforeP.some((x) => x.id === qlId);
+        // PUT thay thế toàn bộ (append khi đã ≥3 QL → HTTP 500 trên stag); hoàn nguyên beforeP sau case
+        let putP = 0;
+        if (!hadP) putP = (await adm.api('PUT', `/api/identity/organization-units/${ouParent.id}/calendarManagers`, { userIds: [qlId] })).status;
+        try {
+          if (!hadP && putP !== 204 && putP !== 200) {
+            k.blocked('HKG_UQ_85', 'ENV', `Gán quan_ly làm QL «${ouParent.displayName}» thất bại HTTP ${putP}.`);
+          } else {
+            const SCha = await k.seed('UQ_85_CHA', { attendees: ['chu_tri', 'thu_ky'], unit: { type: 2, id: ouParent.id } });
+            const SCon = await k.seed('UQ_85_CON', { attendees: ['chu_tri', 'thu_ky'], unit: { type: 2, id: ouChild.id } });
+            await k.as('quan_ly', async (p) => {
+              await p.goto(L.BASE + '/admin/meetings/scheduler-organization', { waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
+              const tree = p.getByText(ouParent.displayName, { exact: true }).first();
+              if (await tree.count()) { await tree.click().catch(() => null); await p.waitForTimeout(2500); }
+              const nCha = await p.locator('.e-appointment').filter({ hasText: SCha.title }).count();
+              const nCon = await p.locator('.e-appointment').filter({ hasText: SCon.title }).count();
+              k.grade('HKG_UQ_85', { thayCha: nCha >= 1, khongThayCon: nCon === 0 }, 'QL lịch đơn vị cha thấy phiên mời cha; không thấy phiên mời đơn vị con', {
+                actual: `cha «${ouParent.displayName}» gán QL ${hadP ? 'sẵn' : 'HTTP ' + putP}; con «${childName}»; sự kiện CHA=${nCha} CON=${nCon} (kỳ vọng CHA≥1, CON=0)`,
+                evidence: [await k.shot(p, 'HKG_UQ_85', 'lich-don-vi-cha')],
+                notes: 'D-101 · R-37: QL cha không thấy lịch con. Hoàn nguyên QL + dọn OU con sau case.',
+              });
+            });
+            await k.drop(SCon); await k.drop(SCha);
+          }
+        } finally {
+          await adm.api('PUT', `/api/identity/organization-units/${ouParent.id}/calendarManagers`, { userIds: beforeP.map((x) => x.id) }).catch(() => null);
+          await adm.api('DELETE', `/api/identity/organization-units/${ouChild.id}`).catch(() => null);
+        }
       }
     }
   });

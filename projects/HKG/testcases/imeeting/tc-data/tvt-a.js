@@ -310,10 +310,10 @@ const CASES = [
       [DONG_DLG + '; đọc lưới', 'Lên được → tên giữ `.PDF` hay đổi thành `.pdf` — chép'],
       DON], 'Positive'),
 
-  t('HKG_TVT_48', 'Nội dung tệp chạy được (PE) đổi đuôi `.pdf` → ghi nhận hệ thống kiểm nội dung hay chỉ kiểm đuôi', PD, TD('TVT_48', ' · tệp ' + F('TVT_48', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'Giả.pdf')),
+  t('HKG_TVT_48', 'Nội dung tệp chạy được (PE) đổi đuôi `.pdf` → cho nhận theo đuôi', PD, TD('TVT_48', ' · tệp ' + F('TVT_48', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'Giả.pdf')),
     [[DUNG('TVT_48'), 'Đứng trong thư mục'],
-      [TAI(F('TVT_48', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'Giả.pdf')), GHI('Q-HKG-212', 'chặn theo nội dung hay nhận vì đuôi `.pdf`')],
-      ['Nếu lên được: chọn dòng → «Tải xuống»', 'Trình duyệt tải về tệp, không tự chạy; chép tên và kiểu tệp tải về'],
+      [TAI(F('TVT_48', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'Giả.pdf')), 'Cho nhận theo đuôi .pdf (D-99 / N-24 / #8515 Done). Chặn / không lên lưới → Failed'],
+      ['Nếu vẫn lên được: chọn dòng → «Tải xuống» — ghi Failed kèm tên/kiểu tải về', 'Không được lên; nếu lên: trình duyệt tải về, không tự chạy'],
       DON], 'Negative'),
 
   t('HKG_TVT_49', 'Tệp 0 byte → ghi nhận chặn / nhận, chữ báo', PD, TD('TVT_49', ' · tệp ' + F('TVT_49', 'empty/empty_pdf_0B.pdf', 'Rỗng.pdf')),

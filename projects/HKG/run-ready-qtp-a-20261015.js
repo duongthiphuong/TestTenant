@@ -611,12 +611,17 @@ async function main() {
   if (trip) console.log('Ngắt mạch theo dõi:', trip[0], trip[1]);
 
   // ── dựng tài liệu dùng chung + canary duyệt (không ghi đè QTP_32/44) ──
-  let UI = null;
-  await guard('HKG_QTP_12', async () => {
-    UI = await withDocs('QTP_UI', {
+  const UI_DEPS = ['HKG_QTP_15', 'HKG_QTP_16', 'HKG_QTP_18', 'HKG_QTP_19', 'HKG_QTP_20', 'HKG_QTP_21', 'HKG_QTP_22', 'HKG_QTP_23', 'HKG_QTP_24', 'HKG_QTP_25', 'HKG_QTP_28', 'HKG_QTP_30', 'HKG_QTP_31', 'HKG_QTP_47'];
+  const needUI = UI_DEPS.some((id) => !skipMeasured(id));
+  async function seedUiShared() {
+    return withDocs('QTP_UI', {
       contents: 2, auto: false, preparer: NM.tv,
       files: ['TL1.pdf', 'TL2.pdf', 'TL3.pdf', 'Tài liệu một.pdf', 'TL5.pdf'].map((leaf) => fx('valid/valid_pdf_1KB.pdf', fname('QTP_UI', leaf))),
     });
+  }
+  let UI = null;
+  await guard('HKG_QTP_12', async () => {
+    UI = await seedUiShared();
     const o = await openPanel('chu_tri', UI.m.id, 'HKG_QTP_12', 'tab-tai-lieu');
     state.search = (o.ui.inputs || []).some((p) => /tìm|tiêu đề|search/i.test(p));
     if (!state.search) lessons.push('Tab Tài liệu panel Quản trị không thấy ô tìm theo tiêu đề (input placeholder). Các case tìm 18–24, 31 sẽ Blocked Spec mismatch nếu đúng vậy.');
@@ -634,8 +639,35 @@ async function main() {
     });
   });
 
+  // QTP_12 đã PASS trên sổ → guard bỏ qua seed; vẫn phải dựng QTP_UI khi còn case phụ thuộc.
+  if (!UI && needUI) {
+    try {
+      UI = await Promise.race([
+        seedUiShared(),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('TOOL: seed QTP_UI quá 120s (form Lưu/nhóm D-78)')), 120000)),
+      ]);
+      const o = await openPanel('chu_tri', UI.m.id, 'QTP_UI_SEED', 'tab-tai-lieu');
+      state.search = (o.ui.inputs || []).some((p) => /tìm|tiêu đề|search/i.test(p));
+      if (!state.search) lessons.push('Seed QTP_UI (không chạy QTP_12): tab Tài liệu không thấy ô tìm.');
+      console.log('seed QTP_UI (force):', UI.m && UI.m.id, 'ô tìm=', state.search);
+    } catch (e) {
+      console.log('seed QTP_UI (force) thất bại:', String(e.message || e).slice(0, 160));
+      try {
+        const m = await seedPub('QTP_UI_BARE');
+        UI = { m, files: [], toast: 'bare' };
+        const o = await openPanel('chu_tri', UI.m.id, 'QTP_UI_BARE', 'tab-tai-lieu');
+        state.search = (o.ui.inputs || []).some((p) => /tìm|tiêu đề|search/i.test(p));
+        console.log('seed QTP_UI bare:', m.id, 'ô tìm=', state.search);
+        lessons.push('Seed đủ file thất bại — dùng phiên trần; case tìm file có thể FAIL/FEATURE. «' + String(e.message || e).slice(0, 80) + '»');
+      } catch (e2) {
+        console.log('seed QTP_UI bare thất bại:', String(e2.message || e2).slice(0, 120));
+        UI = null;
+      }
+    }
+  }
+
   if (!UI) {
-    for (const id of ['HKG_QTP_15', 'HKG_QTP_16', 'HKG_QTP_18', 'HKG_QTP_19', 'HKG_QTP_20', 'HKG_QTP_21', 'HKG_QTP_22', 'HKG_QTP_23', 'HKG_QTP_24', 'HKG_QTP_25', 'HKG_QTP_28', 'HKG_QTP_30', 'HKG_QTP_47']) {
+    for (const id of UI_DEPS) {
       if (!skipMeasured(id) && !done().has(id)) rec(id, 'BLOCKED', { blockedCause: 'DATA', summary: 'Không dựng được phiên tài liệu dùng chung (HKG_QTP_12). Không chấm case soi lưới.' });
     }
   } else {

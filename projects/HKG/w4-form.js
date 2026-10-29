@@ -40,25 +40,28 @@ function Form(page, meeting) {
     async tag() { return tagTopics(); },
     async count() { await tagTopics(); return cards().count(); },
     async expand(i) { await tagTopics(); const c = cards().nth(i); if (!(await c.evaluate((e) => e.classList.contains('ant-collapse-item-active')))) { await c.locator(':scope > .ant-collapse-header').click(); await page.waitForTimeout(700); } },
-    /** Thêm chủ đề; name=null → giữ tên mặc định. Trả chỉ số thẻ. */
+    /** Thêm chủ đề/nhóm (D-78: UI đổi «Thêm nhóm tài liệu»). name=null → giữ tên mặc định. Trả chỉ số thẻ. */
     async addTopic(name) {
       const before = await D.count();
-      await clickVisible(dlg().locator('button').filter({ hasText: /Thêm chủ đề/ })); await page.waitForTimeout(900);
+      const added = await clickVisible(dlg().locator('button').filter({ hasText: /Thêm chủ đề|Thêm nhóm tài liệu|Thêm nhóm/ }));
+      if (!added) throw new Error('không thấy nút Thêm chủ đề/nhóm trên tab Tài liệu');
+      await page.waitForTimeout(900);
       const i = (await D.count()) - 1;
-      if (i < before) throw new Error('không thêm được chủ đề');
+      if (i < before) throw new Error('không thêm được chủ đề/nhóm');
       if (name != null) await D.setName(i, name);
       return i;
     },
+    nameInp: (i) => cards().nth(i).locator('input[placeholder="Tên chủ đề"], input[placeholder="Tên nhóm tài liệu"], input[placeholder*="Tên nhóm"], input[placeholder*="Tên chủ đề"]'),
     async setName(i, name, { paste = false, ...opts } = {}) {
-      await D.expand(i); const inp = cards().nth(i).locator('input[placeholder="Tên chủ đề"]');
+      await D.expand(i); const inp = D.nameInp(i);
       await inp.click(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete');
       if (name) { if (paste || name.length > 60) await inp.fill(name); else await page.keyboard.type(name, { delay: 8 }); }
-      await page.keyboard.press('Tab'); // KHÔNG bấm tiêu đề «Danh sách chủ đề»: nó thu gọn cả danh sách
-      // Quirk dò 12/10: Lưu trong <~1,5 s sau khi gõ tên → «Tên chủ đề không được để trống» (tên chưa được ghi nhận). Nhịp người thật ≥3 s.
+      await page.keyboard.press('Tab'); // KHÔNG bấm tiêu đề danh sách: nó thu gọn cả danh sách
+      // Quirk dò 12/10: Lưu trong <~1,5 s sau khi gõ tên → tên chưa được ghi nhận. Nhịp người thật ≥3 s.
       await page.waitForTimeout(opts.settle ?? 3000);
     },
-    nameInput: (i) => cards().nth(i).locator('input[placeholder="Tên chủ đề"]'),
-    async nameOf(i) { await D.expand(i); return cards().nth(i).locator('input[placeholder="Tên chủ đề"]').inputValue(); },
+    nameInput: (i) => D.nameInp(i),
+    async nameOf(i) { await D.expand(i); return D.nameInp(i).inputValue(); },
     /** Tên hiển thị ở tiêu đề panel của các chủ đề đang hiện (đúng cả khi panel thu gọn). */
     async visibleNames() { await tagTopics(); return cards().evaluateAll((e) => e.filter((x) => x.offsetParent !== null).map((x) => x.querySelector(':scope > .ant-collapse-header').innerText.replace(/s+/g, ' ').trim())); },
     async names() { await tagTopics(); return cards().evaluateAll((e) => e.map((x) => x.querySelector(':scope > .ant-collapse-header').innerText.replace(/s+/g, ' ').trim())); },
@@ -100,7 +103,32 @@ function Form(page, meeting) {
     async confirmYes() { return L.dlgBtn(page, /^(Xóa|Đồng ý|Xác nhận|OK|Có)$/); },
     async confirmNo() { return L.dlgBtn(page, /^(Hủy|Không|Đóng)$/); },
     /** Lưu ở chân form; trả toast. */
-    async save() { await dlg().locator('button').filter({ hasText: /^Lưu$/ }).last().click(); return toastPoll(page, 12); },
+    async save() {
+      // Đóng dropdown / modal phụ còn treo (upload «File chờ») trước khi bấm Lưu.
+      await page.keyboard.press('Escape').catch(() => null);
+      await page.waitForTimeout(400);
+      await page.keyboard.press('Escape').catch(() => null);
+      await page.waitForTimeout(400);
+      const btn = dlg().locator('button').filter({ hasText: /^Lưu$/ }).last();
+      await btn.scrollIntoViewIfNeeded().catch(() => null);
+      for (let i = 0; i < 40; i++) {
+        const disabled = await btn.isDisabled().catch(() => true);
+        if (!disabled) break;
+        await page.waitForTimeout(400);
+      }
+      const disabled = await btn.isDisabled().catch(() => true);
+      if (disabled) {
+        const tip = await page.evaluate(() => {
+          const root = [...document.querySelectorAll('.ant-modal')].filter((m) => (m.innerText || '').includes('Cập nhật phiên họp')).pop();
+          if (!root) return 'không dialog';
+          const err = [...root.querySelectorAll('.ant-form-item-explain-error, .ant-form-item-has-error')].map((e) => e.innerText.trim()).filter(Boolean).slice(0, 5);
+          return 'Lưu disabled; lỗi form: ' + (err.join(' | ') || '(không thấy)');
+        }).catch(() => 'Lưu disabled');
+        throw new Error('TOOL: ' + tip);
+      }
+      await btn.click({ timeout: 15000 });
+      return toastPoll(page, 12);
+    },
     async close() { await dlg().locator('button').filter({ hasText: /^Đóng$/ }).last().click().catch(() => null); await page.waitForTimeout(1000); const asked = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy thay đổi|thay đổi/i }).count(); return asked > 0; },
     async closeConfirm() { const asked = await D.close(); if (asked) await L.dlgBtn(page, /^Xác nhận$/); await page.waitForTimeout(800); return asked; },
     /** Lưu → đóng → mở lại tab Tài liệu. Trả toast. */
@@ -109,7 +137,20 @@ function Form(page, meeting) {
     api: (...a) => D.adm.api(...a),
     async topicsApi() { return ((await D.cfg()).documentTopics || []); },
     async shot(dir, name) { const d = path.join(D.out, 'evidence', dir); fs.mkdirSync(d, { recursive: true }); const p = path.join(d, `${dir}__${name}.png`); await page.screenshot({ path: p }).catch(() => null); return path.relative(D.out, p).replace(/\\/g, '/'); },
-    async upload(file) { await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ })); await page.waitForTimeout(1500); await page.locator('input[type=file]').last().setInputFiles(file); await page.waitForTimeout(3000); await page.locator('.ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last().click(); await page.waitForTimeout(2000); },
+    async upload(file) {
+      await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ }));
+      await page.waitForTimeout(1500);
+      const input = page.locator('input[type=file]').last();
+      await input.waitFor({ state: 'attached', timeout: 15000 });
+      await Promise.race([
+        input.setInputFiles(file),
+        page.waitForTimeout(30000).then(() => { throw new Error('TOOL: setInputFiles timeout khi Thêm tài liệu'); }),
+      ]);
+      await page.waitForTimeout(3000);
+      const conf = page.locator('.ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last();
+      await conf.click({ timeout: 15000 });
+      await page.waitForTimeout(2000);
+    },
   };
   return D;
 }

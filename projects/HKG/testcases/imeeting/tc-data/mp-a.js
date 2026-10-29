@@ -108,7 +108,7 @@ const CASES = [
 
   t('HKG_MP_15', 'Lọc Người tạo = admin_A → chỉ mẫu admin_A tạo; «Xóa bộ lọc» → về đủ danh sách', P, TD('MP_15'),
     [[THEM_MAU('MP_15'), LUU_MAU_OK],
-      ['Ô «Người tạo» chọn tên hiển thị của admin_A → áp dụng lọc', 'Có dòng ' + TEN('MP_15') + '; mọi dòng cột Người tạo = admin_A'],
+      ['Ô «Người tạo» chọn đúng tên hiển thị của tài khoản vừa tạo mẫu (admin_A) → áp dụng lọc', 'Có dòng ' + TEN('MP_15') + '; mọi dòng cột Người tạo = tên đã chọn. Lưới trống dù vừa tạo → Failed (L-111/#8510)'],
       ['Bấm «Xóa bộ lọc»', 'Ô Người tạo trống; danh sách về như lúc chưa lọc'],
       DON_MP], 'Positive'),
 
@@ -126,10 +126,10 @@ const CASES = [
       DON_MP], 'UI'),
 
   // ───────── UC-03 Form Thêm mới — giao diện, Tiêu đề, Mô tả ─────────
-  t('HKG_MP_18', 'Mặc định modal «Tạo mới mẫu phiếu biểu quyết»: Tiêu đề * trống, Mô tả trống, Vấn đề 1 radio «Biểu quyết», icon Nhân bản · Xóa, nút Thêm vấn đề · Lưu · Hủy', P_MP, 'Form Thêm mới, không lưu — case chỉ soi giao diện',
-    [[MO_THEM, 'Modal tiêu đề «Tạo mới mẫu phiếu biểu quyết» (Observed); nút X góc phải'],
+  t('HKG_MP_18', 'Mặc định modal «Tạo mới mẫu phiếu biểu quyết»: Tiêu đề * trống, Mô tả trống, Vấn đề 1 radio «Biểu quyết», icon Nhân bản · Xóa, nút Thêm vấn đề · Lưu · Hủy; chưa Lưu thì không báo lỗi bắt buộc', P_MP, 'Form Thêm mới, không lưu — case chỉ soi giao diện',
+    [[MO_THEM, 'Modal tiêu đề «Tạo mới mẫu phiếu biểu quyết» (Observed); nút X góc phải; không có lỗi đỏ dưới Tiêu đề / Nội dung biểu quyết / Phương án (L-73/#8423 — mở form không kích hoạt validate)'],
       ['Đọc các ô', '«Tiêu đề *» trống (maxlength 256); «Mô tả» trống; khối «Nội dung phiếu» có «Vấn đề 1»'],
-      ['Đọc khối Vấn đề 1', '«Loại biểu quyết *» dạng radio: «Biểu quyết» (đang chọn) · «Chọn 1 phương án» · «Chọn nhiều phương án»; «Nội dung biểu quyết *» trống; phần «Phương án» có 2 ô; icon «Nhân bản», «Xóa» ở đầu vấn đề (Observed)'],
+      ['Đọc khối Vấn đề 1', '«Loại biểu quyết *» dạng radio: «Biểu quyết» (đang chọn) · «Chọn 1 phương án» · «Chọn nhiều phương án»; «Nội dung biểu quyết *» trống; phần «Phương án» có 2 ô; icon «Nhân bản», «Xóa» ở đầu vấn đề (Observed); vẫn không có thông báo «Nội dung biểu quyết không được để trống»'],
       ['Đọc 2 ô phương án của loại Biểu quyết', 'Đồng ý / Không đồng ý, không sửa được (MPLYK_19) — Observed ghi placeholder «Phương án 1», «Phương án 2»: ô sửa được hoặc chữ khác → ' + SPEC_MM],
       ['Đọc chân modal', '«Thêm vấn đề», «Lưu», «Hủy»'],
       [HUY_FORM, 'Modal đóng, lưới không đổi; không có dữ liệu để dọn']], 'UI'),
@@ -215,9 +215,9 @@ const CASES = [
       [MO_LAI('MP_31'), 'Vấn đề 1 vẫn radio «Biểu quyết», 2 phương án như bước 2'],
       HUY_FORM, DON_MP], 'Happy path'),
 
-  t('HKG_MP_32', 'Đổi sang «Chọn 1 phương án» → 2 ô phương án trống + «Thêm phương án»; điền 2 phương án → Lưu được', P, TD('MP_32', ' · phương án ' + PA(1) + ', ' + PA(2)),
+  t('HKG_MP_32', 'Đổi sang «Chọn 1 phương án» → 2 ô phương án trống + «Thêm phương án»; điền 2 phương án → Lưu được; đổi loại chưa Lưu không báo lỗi trống', P, TD('MP_32', ' · phương án ' + PA(1) + ', ' + PA(2)),
     [MO_THEM + ' → Tiêu đề = ' + TEN('MP_32') + ' → Nội dung biểu quyết = ' + VD('MP_32'),
-      [LOAI('Chọn 1 phương án'), '2 ô phương án trống (placeholder «Phương án 1», «Phương án 2»), có nút «Thêm phương án» (Observed)'],
+      [LOAI('Chọn 1 phương án'), '2 ô phương án trống (placeholder «Phương án 1», «Phương án 2»), có nút «Thêm phương án» (Observed); không hiện «Nội dung phương án không được bỏ trống» khi chưa Lưu (L-73/#8423)'],
       ['Phương án 1 = ' + PA(1) + ', Phương án 2 = ' + PA(2) + ' → «Lưu»', LUU_MAU_OK],
       [MO_LAI('MP_32'), 'Radio «Chọn 1 phương án»; 2 phương án đúng chữ, đúng thứ tự'],
       HUY_FORM, DON_MP], 'Positive'),

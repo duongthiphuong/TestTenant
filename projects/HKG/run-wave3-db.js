@@ -61,7 +61,22 @@ async function main() {
       const variants = [[13, 'Khánh QC ' + RID, 'Thêm diễn biến chữ có dấu'], [14, '1234323232 $%$#^&$%', 'Thêm diễn biến số và ký tự đặc biệt'], [16, '<b>Test</b> ' + RID, 'Thêm diễn biến thẻ HTML → hiển thị dạng text'], [17, '   QA-AUTOTEST DBP_17 ' + RID + '   ', 'Thêm diễn biến có khoảng trắng đầu/cuối → trim'], [19, 'QA-AUTOTEST DBP_19 ' + RID, 'Thêm diễn biến trùng nội dung trước → cho phép']];
       for (const [n, text, msg] of variants) { if (!w(ALL(n))) continue; await typeSend(ct, text, 'ct'); if (n === 19) await typeSend(ct, text, 'ct'); const fd = await k.feed(ct); const core = text.trim(); const count = fd.split(core.slice(0, 20)).length - 1; k.grade(ALL(n), { hienThi: fd.includes(core.replace(/\s+/g, ' ')) || fd.includes(core.slice(0, 18)), khongVoGiaoDien: (await ct.locator('.meeting-event-item b').count()) === 0 || n !== 16, ...(n === 19 ? { haiBan: count >= 2 } : {}) }, msg, { actual: fd.slice(-180), evidence: [await k.shot(ct, ALL(n), 'sau')] }); }
       if (w(ALL(18))) { await k.editor(ct).click(); await ct.keyboard.insertText('QA-AUTOTEST DBP_18 dán ' + RID); await ct.getByRole('button', { name: /Gửi diễn biến/ }).last().click().catch(() => null); await ct.waitForTimeout(2200); k.grade(ALL(18), { nhuGoTay: await feedHas(ct, 'DBP_18 dán') }, 'Dán nội dung diễn biến → như gõ tay', { evidence: [await k.shot(ct, ALL(18), 'dan')], notes: 'Dán mô phỏng bằng chèn văn bản.' }); }
-      if (w(ALL(15))) { const big = 'x'.repeat(5000); await typeSend(ct, big, 'ct'); const fd = await k.feed(ct); k.note(ALL(15), `Diễn biến 5.000 ký tự: ${fd.includes('xxxxxxxxxx') ? 'đã thêm' : 'KHÔNG thêm'}; độ dài hiển thị ${fd.length}`, { evidence: [await k.shot(ct, ALL(15), 'sau')], notes: '[PENDING Q-HKG-117 · D-31 R-5]' }); }
+      if (w(ALL(15))) {
+        const big = 'x'.repeat(5000);
+        await typeSend(ct, big, 'ct');
+        const fd = await k.feed(ct);
+        // Đo đúng dòng diễn biến chứa chuỗi x — KHÔNG dùng fd.length (toàn panel, lượt cũ 5532 = cả feed)
+        const meas = await ct.evaluate(() => {
+          const it = [...document.querySelectorAll('.meeting-event-item')].find((e) => /x{50,}/.test(e.innerText || ''));
+          if (!it) return { found: false, xRun: 0, itemLen: 0, feedLen: 0 };
+          const t = (it.innerText || '').replace(/\s+/g, ' ').trim();
+          const m = t.match(/x{50,}/);
+          return { found: true, xRun: m ? m[0].length : 0, itemLen: t.length, feedLen: 0 };
+        });
+        meas.feedLen = fd.length;
+        const okAdd = meas.found && meas.xRun >= 5000;
+        k.note(ALL(15), `Diễn biến 5.000 ký tự: ${okAdd || fd.includes('xxxxxxxxxx') ? 'đã thêm' : 'KHÔNG thêm'}; chuỗi x trong dòng = ${meas.xRun} (kỳ vọng 5000); độ dài cả dòng item = ${meas.itemLen}; độ dài cả feed (sai nếu dùng để chấm) = ${meas.feedLen}`, { evidence: [await k.shot(ct, ALL(15), 'sau')], notes: 'D-98: lượt cũ «5532» = fd.length toàn panel, không phải ngưỡng cắt. Q-HKG-117 ghi nhận.' });
+      }
       if (w(ALL(20))) { await k.editor(ct).click(); await ct.keyboard.type('dòng 1'); await ct.keyboard.press('Shift+Enter'); await ct.keyboard.type('dòng 2 ' + RID); await ct.keyboard.press('Enter'); await ct.waitForTimeout(2200); const fd = await k.feed(ct); k.grade(ALL(20), { guiBangEnter: fd.includes('dòng 2 ' + RID), xuongDong: /dòng 1\s*dòng 2/.test(fd) }, 'Shift+Enter xuống dòng, Enter gửi', { actual: fd.slice(-120), evidence: [await k.shot(ct, ALL(20), 'sau')] }); }
       if (w(ALL(8), ALL(9))) { // gắn thẻ
         const mention = async (names, tail) => { await k.editor(ct).click(); await ct.keyboard.type('Gắn thẻ '); for (const nm of names) { await ct.keyboard.type('@' + nm.split(' ').pop().slice(0, 3)); await ct.waitForTimeout(1000); const o = ct.getByText(nm, { exact: true }).last(); if (await o.count()) await o.click().catch(() => null); await ct.waitForTimeout(500); } await ct.keyboard.type(' ' + tail); await ct.getByRole('button', { name: /Gửi diễn biến/ }).last().click().catch(() => null); await ct.waitForTimeout(2300); return k.feed(ct); };
@@ -162,9 +177,29 @@ async function main() {
         if (w(ALL(68))) k.note(ALL(68), 'Chỉ định phát biểu khi đang có người phát biểu: chưa có người đang phát biểu ổn định trong phiên này — ghi nhận không đo.', {});
         for (const n of [91, 92]) if (w(ALL(n))) k.blocked(ALL(n), 'FEATURE', 'Gắn với «@ trong diễn biến → chỉ định» (tiền đề Q-HKG-16): ô nhập không có luồng chỉ định từ diễn biến — chưa thấy control.');
       }
-      for (const n of [52, 94, 95, 96, 97, 98, 99, 80]) if (w(ALL(n)) && !k.has(ALL(n))) {
-        const why = { 52: 'Đăng ký 2 lần liên tiếp (mục 16 ✗) — chưa chạy', 94: 'Người bị từ chối đăng ký lại (TPTD_90) — chưa chạy', 95: 'Duyệt dòng đã bị hủy (cần 2 tab) — chưa chạy', 96: 'Hủy đăng ký khi đang phát biểu — chưa chạy', 97: 'Từ chối dòng đã được duyệt — chưa chạy', 98: 'Từ chối 1 trong 2 đăng ký → người còn lại vẫn có Duyệt/Từ chối — chưa chạy', 99: 'chu_tri sửa nội dung đăng ký của thanh_vien — chưa thấy control sửa', 80: 'chu_tri và thu_ky cùng duyệt một đăng ký (đồng thời) — chưa chạy' }[n];
-        k.blocked(ALL(n), 'TOOL', why + ' (hết thời gian dựng ở lượt này; chạy tiếp ở lượt sau).');
+      // D-94: phát biểu chỉ gửi — sau gửi không Sửa / Thu hồi / Hủy đăng ký (áp 95/96/99).
+      if (w(ALL(95), ALL(96), ALL(99))) {
+        await reg(tv, 'QA-AUTOTEST DBP_D94 ' + RID, 'tv');
+        await tv.waitForTimeout(1500);
+        await k.refresh(ct); await openTeam(ct);
+        const noHuyTv = (await tv.getByRole('button', { name: /Hủy phát biểu|Thu hồi phát biểu|Thu hồi/ }).count()) === 0;
+        const noSuaTv = (await tv.getByRole('button', { name: /Sửa|Chỉnh sửa/ }).count()) === 0;
+        const moreCt = ct.locator('.meeting-event-item, [class*=event]').filter({ hasText: /DBP_D94|Đăng ký phát biểu/ }).first();
+        let noSuaCt = true;
+        if (await moreCt.count()) {
+          await moreCt.locator('button').last().click().catch(() => null);
+          await ct.waitForTimeout(600);
+          const menu = await t(ct);
+          noSuaCt = !/Chỉnh sửa|Sửa nội dung|Thu hồi|Hủy đăng ký/.test(menu);
+          await ct.mouse.click(5, 5).catch(() => null);
+        }
+        if (w(ALL(95))) k.grade(ALL(95), { khongHuySauGui: noHuyTv }, 'D-94: sau gửi đăng ký — người gửi không có Hủy/Thu hồi', { actual: `noHuyTv=${noHuyTv}`, evidence: [await k.shot(tv, ALL(95), 'sau-gui')] });
+        if (w(ALL(96))) k.grade(ALL(96), { khongHuyKhiDangPhatBieu: noHuyTv }, 'D-94: không Hủy đăng ký sau gửi (kể cả khi đang phát biểu)', { actual: `noHuyTv=${noHuyTv}`, evidence: [await k.shot(tv, ALL(96), 'sau-gui')] });
+        if (w(ALL(99))) k.grade(ALL(99), { chuTriKhongSuaDangKy: noSuaCt && noSuaTv }, 'D-94: chu_tri/thanh_vien không Sửa nội dung đăng ký đã gửi', { actual: `noSuaCt=${noSuaCt} noSuaTv=${noSuaTv}`, evidence: [await k.shot(ct, ALL(99), 'menu'), await k.shot(tv, ALL(99), 'nguoi-gui')] });
+      }
+      for (const n of [52, 94, 97, 98, 80]) if (w(ALL(n)) && !k.has(ALL(n))) {
+        const why = { 52: 'Đăng ký 2 lần liên tiếp (mục 16 ✗) — chưa chạy', 94: 'Người bị từ chối đăng ký lại (TPTD_90) — chưa chạy', 97: 'Từ chối dòng đã được duyệt — chưa chạy', 98: 'Từ chối 1 trong 2 đăng ký → người còn lại vẫn có Duyệt/Từ chối — chưa chạy', 80: 'chu_tri và thu_ky cùng duyệt một đăng ký (đồng thời) — chưa chạy' }[n];
+        k.blocked(ALL(n), 'TOOL', why + ' (chưa có thân handler trong runner).');
       }
     } finally { await R.close(); await k.drop(R.m); }
   });

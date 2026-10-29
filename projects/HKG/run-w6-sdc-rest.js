@@ -12,7 +12,8 @@ const W = require('./w6-lib');
 const TCS = require('./testcases/imeeting/tc-data/sdc.js');
 
 const ONLY = (process.argv[2] || '').split(',').filter(Boolean);
-const SKIP_SEC = new Set(['HKG_SDC_11', 'HKG_SDC_12', 'HKG_SDC_117', 'HKG_SDC_118', 'HKG_SDC_119']);
+const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
+const SKIP_SEC = RUN_SEC ? new Set() : new Set(['HKG_SDC_11', 'HKG_SDC_12', 'HKG_SDC_117', 'HKG_SDC_118', 'HKG_SDC_119']);
 function measuredIds() {
   const fs2 = require('fs'); const path2 = require('path');
   const root = path2.join(__dirname, 'results'); const MEAS = new Set(['PASS', 'FAIL', 'BLOCKED', 'RECORDED', 'OBSERVED']);

@@ -79,11 +79,11 @@ const CASES = [
       ['Ở cửa sổ ẩn danh nhấn F5; đọc tên người dùng và menu', 'Vẫn là `thanh_vien`, không có «QL lịch đơn vị»'],
       'Ở cả hai cửa sổ: ' + DANG_XUAT + '; đóng cửa sổ ẩn danh (case không tạo dữ liệu, không cần dọn)'], 'Positive'),
 
-  t('HKG_DN_39', 'Cùng `thanh_vien` đăng nhập ở hai hồ sơ trình duyệt khác nhau → ghi nhận phiên trước còn hay bị đăng xuất', [PRE_FORM, ACC('thanh_vien'), '- Hai hồ sơ trình duyệt khác nhau (hồ sơ A, hồ sơ B) hoặc hai trình duyệt khác nhau, đều chưa đăng nhập'], TD_DUNG('thanh_vien'),
+  t('HKG_DN_39', 'Cùng `thanh_vien` đăng nhập ở hai hồ sơ → phiên hồ sơ A vẫn còn (cho nhiều phiên)', [PRE_FORM, ACC('thanh_vien'), '- Hai hồ sơ trình duyệt khác nhau (hồ sơ A, hồ sơ B) hoặc hai trình duyệt khác nhau, đều chưa đăng nhập'], TD_DUNG('thanh_vien'),
     [['Ở hồ sơ A: ' + DN_DUNG('thanh_vien'), OK_VAO],
       ['Ở hồ sơ B: ' + DN_DUNG('thanh_vien'), OK_VAO],
-      ['Quay lại hồ sơ A → bấm menu «Quản lý phiên họp › Phiên họp» rồi F5', GHI('Q-HKG-233', 'phiên ở hồ sơ A còn dùng được hay bị đăng xuất khi cùng tài khoản đăng nhập nơi khác')],
-      'Ở hồ sơ nào còn đăng nhập: ' + DANG_XUAT + ' (case không tạo dữ liệu, không cần dọn)'], 'Exploratory'),
+      ['Quay lại hồ sơ A → bấm menu «Quản lý phiên họp › Phiên họp» rồi F5', 'Phiên A còn dùng được (D-31 R-8 / D-98: cho nhiều phiên đồng thời — đã đo CÒN). Hồ sơ A bị đăng xuất → Failed'],
+      'Ở cả hai hồ sơ: ' + DANG_XUAT + ' (case không tạo dữ liệu, không cần dọn)'], 'Positive'),
 
   // ───────── UC-07 Đăng xuất ─────────
   t('HKG_DN_40', '`thanh_vien` đăng xuất → về landing / trang đăng nhập; ghi nhận có hộp xác nhận không', PD('thanh_vien'), TD_DUNG('thanh_vien'),

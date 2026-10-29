@@ -1,0 +1,7 @@
+# Ngắt mạch
+
+- Nguyên nhân: ENV — Lưu phiên không gắn phiếu (toast thất bại, Nơi sử dụng vẫn «Độc lập»).
+- Đã chạy: 10. Bị chặn ENV: 5.
+- Không bấm Bắt đầu phiên. Đây không phải câu trả lời cho Q-HKG-182.
+- Case còn lại phụ thuộc gắn phiếu, chạy được khi lỗi này hết:
+

@@ -109,8 +109,8 @@ module.exports = S('HKG_GME_', 'Giấy mời & Email', [
       ['.xls (không có trong danh sách) → chặn; nhận thì ghi nhận', 'P2', 'BMTPH_78–79 · [PENDING Q-HKG-189]'],
       ['Đuôi viết hoa .PDF → nhận như .pdf', 'P3', 'mục 10.1 checklist'],
       ['Đuôi kép `….pdf.exe` → chặn', 'P2', 'mục 10.1 checklist'],
-      ['Nội dung .exe đổi đuôi .pdf → ghi nhận chặn hay nhận', 'P2', '[PENDING Q-HKG-132]', 'EG'],
-      ['Tệp .docx 0 byte → ghi nhận', 'P3', '[PENDING Q-HKG-132]', 'EG'],
+      ['Nội dung .exe đổi đuôi .pdf → cho nhận theo đuôi', 'P2', 'D-99 / N-24 / #8515 Done', 'EG'],
+      ['Tệp .docx 0 byte → không cho nhận', 'P3', 'D-97 / Q-HKG-132', 'EG'],
     ]),
     B('BVA', 'Dung lượng (BMTPH_80 · popup «Tối đa 50MB»)', [
       ['Tệp đúng 52.428.800 B (50 × 1024²) và 50.000.000 B → ghi nhận nhận / chặn (⊘0)', 'P1', 'BMTPH_80 · [PENDING Q-HKG-26] · ⊘0'],

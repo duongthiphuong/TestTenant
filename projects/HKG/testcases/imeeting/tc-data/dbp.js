@@ -270,9 +270,9 @@ module.exports = [
     CX('DBP_57', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_57') + ' → đăng ký phát biểu `' + ND('DBP_57') + '`', 'chu_tri Từ chối đăng ký thanh_vien → popup lý do → X']),
     { 8: 'Vẫn còn 2 nút Duyệt / Từ chối với đăng ký của thanh_vien (DBPH_95); ' + SC3_CHAY }, 'Negative'),
 
-  k('HKG_DBP_58', 'Từ chối đăng ký để trống lý do (Q-HKG-114)', PRE, TD('DBP_58'),
+  k('HKG_DBP_58', 'Từ chối đăng ký để trống lý do → chặn, báo bắt buộc', PRE, TD('DBP_58'),
     CX('DBP_58', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_58') + ' → đăng ký phát biểu `' + ND('DBP_58') + '`', 'chu_tri Từ chối đăng ký thanh_vien → để trống lý do → V']),
-    { 8: GHI('Q-HKG-114', 'lý do từ chối phát biểu có bắt buộc không — chép hành vi (chặn + chữ «Vui lòng nhập lý do từ chối đăng ký phát biểu!» hay cho qua)') + '; ' + SC3_CHAY }, 'Business rule'),
+    { 8: 'Chặn + báo lý do bắt buộc (D-98 / Q-HKG-114 / L-114/#8516). Cho qua → Failed. Áp mọi form lý do bắt buộc, không hỏi lại; ' + SC3_CHAY }, 'Business rule'),
 
   k('HKG_DBP_59', 'Lý do từ chối phát biểu thẻ HTML → dạng text', PRE, TD('DBP_59') + ' · lý do `<b>Test</b>` (thăm dò K-02)',
     CX('DBP_59', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_59') + ' → đăng ký phát biểu `' + ND('DBP_59') + '`', 'chu_tri Từ chối đăng ký thanh_vien → lý do `<b>Test</b> ' + ND('DBP_59', 'ly-do') + '` → V']),
@@ -282,9 +282,9 @@ module.exports = [
     CX('DBP_60', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_60') + ' → đăng ký phát biểu `' + ND('DBP_60') + '`', 'chu_tri Từ chối đăng ký thanh_vien → lý do `  ' + ND('DBP_60', 'ly-do') + '  ` → V']),
     { 8: 'Response request từ chối có lý do = `' + ND('DBP_60', 'ly-do') + '`, không có dấu cách đầu/cuối (DBPH_53). Không tìm thấy request chứa nội dung → riêng vế trim Blocked; ' + SC3_CHAY }, 'Validation'),
 
-  k('HKG_DBP_61', 'Lý do từ chối phát biểu 5.000 ký tự (ghi nhận Q-HKG-117)', PRE, TD('DBP_61') + ' · ' + C5000,
-    CX('DBP_61', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_61') + ' → đăng ký phát biểu `' + ND('DBP_61') + '`', 'chu_tri Từ chối đăng ký thanh_vien → dán ' + C5000 + ' vào ô lý do → V']),
-    { 8: GHI('Q-HKG-117', 'độ dài tối đa lý do từ chối phát biểu') + ' (ghi nhận lưu đủ / cắt / báo lỗi, chép số ký tự thực tế); ' + SC3_CHAY }, 'Boundary'),
+  k('HKG_DBP_61', 'Từ chối đăng ký với lý do dài → người ra khỏi danh sách, bộ đếm giảm', PRE, TD('DBP_61') + ' · ' + C5000,
+    CX('DBP_61', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_61') + ' → đăng ký phát biểu `' + ND('DBP_61') + '`', 'chu_tri đọc số đăng ký → Từ chối thanh_vien → dán ' + C5000 + ' vào ô lý do → V → đọc lại số đăng ký']),
+    { 8: 'Từ chối có hiệu lực: thanh_vien hết trong danh sách đăng ký; bộ đếm giảm ≥1 (D-98 / L-115/#8517). Số đăng ký không đổi → Failed. Độ dài lý do: chép số đo, không chấm ngưỡng (Q-HKG-117); ' + SC3_CHAY }, 'Boundary'),
 
   k('HKG_DBP_62', 'Kết thúc phát biểu → diễn biến chuyển kết thúc, mất khỏi danh sách', PRE, TD('DBP_62'),
     CX('DBP_62', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_62') + ' → đăng ký phát biểu `' + ND('DBP_62') + '`', 'chu_tri Duyệt đăng ký thanh_vien', 'chu_tri bấm «Kết thúc phát biểu» với thanh_vien', 'Ở cửa sổ thanh_vien: Làm mới panel Diễn biến']),
@@ -329,7 +329,7 @@ module.exports = [
 
   k('HKG_DBP_72', 'Không chỉ định phát biểu người Chưa điểm danh / Vắng mặt', PRE.concat([PRE_CHIDINH]), TD('DBP_72'),
     CX('DBP_72', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_72') + ' (KHÔNG điểm danh → trạng thái «Chưa điểm danh»)', 'chu_tri: panel Thành phần → thử chọn thanh_vien (Chưa điểm danh) để chỉ định phát biểu', VAOW('ho_tro', 'DBP_72') + ' → Báo vắng trong phòng (Q-HKG-113 b — không làm được → riêng vế này Blocked)', 'chu_tri thử chỉ định ho_tro']),
-    { 8: 'Không chọn được / không có nút chỉ định với thanh_vien «Chưa điểm danh» (TPTD_68)', 10: 'Không chỉ định được người Vắng mặt (TPTD_68); ' + SC3_CHAY }, 'Negative'),
+    { 8: 'Không chọn được / không có nút chỉ định với thanh_vien «Chưa điểm danh» (TPTD_68 / D-98 / L-119/#8521). Còn nút và chỉ định được → Failed', 10: 'Không chỉ định được người Vắng mặt (TPTD_68 / L-119/#8521); ' + SC3_CHAY }, 'Negative'),
 
   k('HKG_DBP_73', 'Nội dung chỉ định phát biểu toàn khoảng trắng → trim', PRE.concat([PRE_CHIDINH, PRE_DIEMDANH]), TD('DBP_73') + ' · nội dung chỉ định = 5 dấu cách (dữ liệu thăm dò K-02)',
     CX('DBP_73', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_73') + ' → tự điểm danh', 'chu_tri: chọn thanh_vien (Đã điểm danh) → nhập 5 dấu cách vào nội dung chỉ định → tích xanh']),
@@ -364,9 +364,9 @@ module.exports = [
     CX('DBP_80', ['thanh_vien', 'thu_ky']).concat([VAOTV('thanh_vien', 'DBP_80') + ' → đăng ký phát biểu `' + ND('DBP_80') + '`', 'Ở trình duyệt chu_tri mở «Danh sách đăng ký»; ' + VAOW('thu_ky', 'DBP_80') + ' → mở «Danh sách đăng ký»', 'chu_tri và thu_ky cùng bấm Duyệt đăng ký của thanh_vien gần như đồng thời (2 trình duyệt)', 'Làm mới cả hai màn, đọc trạng thái thanh_vien và diễn biến']),
     { 9: 'Không 5xx, không trắng trang', 10: 'thanh_vien «Đang phát biểu» một lần, không nhân đôi diễn biến [Đang phát biểu]; kết quả nhất quán hai màn; ' + SAN + '; ' + SC3_CHAY }, 'Combination'),
 
-  k('HKG_DBP_81', 'chu_tri xóa diễn biến trong khi thu_ky đang sửa diễn biến đó', PRE.concat(['- Đã chạy HKG_DBP_87 và PASS (thu_ky sửa được diễn biến của mình) và HKG_DBP_89 (ghi nhận Q-HKG-127): thu_ky không có «Chỉnh sửa» trên diễn biến của chu_tri → case này Blocked, không Failed']), TD('DBP_81'),
+  k('HKG_DBP_81', 'chu_tri xóa diễn biến trong khi thu_ky đang sửa diễn biến đó → thu_ky phải được báo tải lại', PRE.concat(['- Đã chạy HKG_DBP_87 và PASS (thu_ky sửa được diễn biến của mình). thu_ky không có «Chỉnh sửa» trên diễn biến của chu_tri (HKG_DBP_89) → case này Blocked, không Failed']), TD('DBP_81'),
     CX('DBP_81', ['thu_ky']).concat(['chu_tri: thêm diễn biến `' + ND('DBP_81') + '`', VAOW('thu_ky', 'DBP_81', 'thứ hai') + ' → More trên diễn biến đó → Chỉnh sửa → đổi nội dung (chưa Gửi)', 'Ở trình duyệt chu_tri: More trên diễn biến đó → Xóa → xác nhận', 'Ở cửa sổ thu_ky: bấm Gửi để lưu bản sửa']),
-    { 9: 'Diễn biến bị xóa ở màn chu_tri, không 5xx', 10: 'thu_ky không lưu được vào diễn biến đã bị xóa (báo đã bị xóa / không lưu), chép nguyên văn thông báo hiển thị cho thu_ky; không 5xx, không trắng trang; ' + SAN + '; ' + SC3_CHAY }, 'Combination'),
+    { 9: 'Diễn biến bị xóa ở màn chu_tri, không 5xx', 10: 'thu_ky không lưu được: toast/báo cần tải lại trang (D-98 / D-86·D-89 hai tab — nguyên tắc: phiên/tab sau thao tác trên bản ghi đã đổi phải báo reload). Chỉ «Rejected» không hướng dẫn reload → Failed; không 5xx; ' + SAN + '; ' + SC3_CHAY }, 'Combination'),
 
   // ───────── UC-09 Bổ sung sau review Jordan W3 ─────────
   k('HKG_DBP_82', 'Diễn biến hệ thống khi Bắt đầu / Kết thúc phiên', PRE, TD('DBP_82'),
@@ -381,9 +381,9 @@ module.exports = [
     CHAY('DBP_84').concat([DB(ND('DBP_84', 'dien-bien-1')), DB(ND('DBP_84', 'dien-bien-2')), 'Nhấn F5, mở lại panel Diễn biến', 'Rời phòng họp (về Trang chủ) → ' + THE('DBP_84') + ' → «Tham gia phiên họp» → mở panel Diễn biến']),
     { 8: '2 diễn biến `dien-bien-1`, `dien-bien-2` còn đủ, đúng thứ tự (cũ trước, mới sau) (DBPH_67)', 9: '2 diễn biến vẫn còn đủ, đúng thứ tự; ' + SC3_CHAY }, 'Positive'),
 
-  k('HKG_DBP_85', 'Diễn biến của phiên Hoàn thành — xem / thêm được không — ghi nhận', PRE, TD('DBP_85'),
+  k('HKG_DBP_85', 'Phiên Hoàn thành: diễn biến chỉ đọc — không thêm được', PRE, TD('DBP_85'),
     CX('DBP_85', ['thanh_vien']).concat([DB(ND('DBP_85', 'truoc-kt')), 'chu_tri: panel Quản trị → «Kết thúc phiên họp»', 'Mở lại phòng / panel Diễn biến (nếu UI còn cho xem), đọc danh sách và ô thêm diễn biến; còn ô thì nhập `' + ND('DBP_85', 'sau-kt') + '` → Gửi', VAOTV('thanh_vien', 'DBP_85') + ' (nếu còn vào được) → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_85', 'sau-kt-dk') + '` → gửi']),
-    { 9: GHI('Q-HKG-128', 'phiên Hoàn thành còn xem / thêm diễn biến được không') + ' (chép diễn biến `truoc-kt` còn hay không, ô thêm còn hay không)', 10: GHI('Q-HKG-128', 'phiên Hoàn thành còn đăng ký phát biểu được không') + '; ' + SC3_CHAY + ' (phiên Hoàn thành, Q-HKG-106)' }, 'Boundary'),
+    { 9: 'Chỉ đọc (D-33 R-21 / D-98 / L-116/#8518): còn xem `truoc-kt`; không còn ô thêm / thêm không lưu được. Thêm được → Failed', 10: 'Không đăng ký phát biểu được sau Hoàn thành; đăng ký được → Failed; ' + SC3_CHAY + ' (phiên Hoàn thành, Q-HKG-106)' }, 'Boundary'),
 
   k('HKG_DBP_86', 'thu_ky thêm diễn biến → hiện tên thư ký, nội dung, giờ', PRE, TD('DBP_86'),
     CX('DBP_86', ['thu_ky']).concat([VAO('thu_ky', 'DBP_86'), DB(ND('DBP_86', 'tk'))]),
@@ -397,9 +397,9 @@ module.exports = [
     CX('DBP_88', ['thu_ky']).concat([VAO('thu_ky', 'DBP_88'), DB(ND('DBP_88')), 'More trên diễn biến vừa thêm → Xóa → đọc popup → Xóa (xác nhận)']),
     { 9: 'Hiện popup xác nhận xóa; sau Xóa, diễn biến `' + ND('DBP_88') + '` mất khỏi danh sách (DBPH_2, DBPH_83); ' + SC3_CHAY }, 'Positive'),
 
-  k('HKG_DBP_89', 'thu_ky sửa / xóa diễn biến của chu_tri — ghi nhận', PRE, TD('DBP_89'),
+  k('HKG_DBP_89', 'thu_ky trên diễn biến (timeline) của chu_tri: không có Sửa/Xóa', PRE, TD('DBP_89'),
     CX('DBP_89', ['thu_ky']).concat([DB(ND('DBP_89', 'cua-chu-tri')), VAO('thu_ky', 'DBP_89'), 'More trên diễn biến «' + ND('DBP_89', 'cua-chu-tri') + '» của chu_tri → đọc menu', 'Nếu có «Chỉnh sửa»: bấm → thêm ` tk-sua` → Gửi', 'Nếu có «Xóa»: bấm → xác nhận']),
-    { 9: GHI('Q-HKG-127', 'thu_ky có «Chỉnh sửa» / «Xóa» trên diễn biến của chu_tri không, và kết quả bước 10–11'), 11: 'Chép kết quả bước 10–11 vào evidence (thuộc Q-HKG-127); ' + SC3_CHAY }, 'Permission'),
+    { 9: 'Đây là quyền trên dòng diễn biến trong panel Diễn biến (timeline trong phòng), không phải Database. Đã đo: thu_ky không thấy menu Sửa/Xóa (D-98). Có Sửa/Xóa và dùng được → Failed (Q-HKG-127 / D-36 R-31)', 11: 'Nếu có nút mà thao tác bị chặn: chép toast; ' + SC3_CHAY }, 'Permission'),
 
   k('HKG_DBP_90', 'Tìm diễn biến theo tên người tham dự `Thành viên`', PRE, TD('DBP_90'),
     CX('DBP_90', ['thanh_vien']).concat([DB(ND('DBP_90', 'cua-chu-tri')), VAOTV('thanh_vien', 'DBP_90') + ' → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_90', 'cua-tv') + '` → gửi', 'Ở trình duyệt chu_tri: Làm mới panel Diễn biến → ô Tìm nhập `Thành viên` → Enter']),

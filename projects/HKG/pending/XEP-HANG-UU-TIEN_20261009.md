@@ -72,7 +72,6 @@ Các bảng xếp hạng §3–§5 đã gỡ (D-36); §6 giữ danh sách câu �
 | Q-HKG-77 | Độ dài tối đa từ khóa ô tìm kiếm | D-31 | Tầng B | 0/0/6 |
 | Q-HKG-78 | NBSP, zero-width có được coi là khoảng trắng khi kiểm tên/trường bắt buộc không? | D-33 | Tầng B | 0/0/2 |
 | Q-HKG-79 | Phòng «Không hoạt động» có hiện ở «Địa điểm mặc định»/ô Địa điểm của phiên không? | D-31 | Tầng B | 0/1/2 |
-| Q-HKG-81 | Hai người cùng sửa một bản ghi: ghi đè hay báo xung đột? | D-31 | Tầng B | 0/0/12 |
 | Q-HKG-82 | Mã phòng PH<số> sinh khi mở form hay khi lưu; đóng không lưu có «tiêu» mã không? | D-33 | Tầng B | 0/0/1 |
 | Q-HKG-83 | Sửa tên phòng đã gán phiên: phiên hiển thị tên mới hay tên cũ? | D-31 | Tầng B | 0/1/1 |
 | Q-HKG-84 | Bật «Nhận lịch họp qua Email» khi khách không có email: chặn hay cho lưu? | D-33 | Tầng B | 0/0/1 |

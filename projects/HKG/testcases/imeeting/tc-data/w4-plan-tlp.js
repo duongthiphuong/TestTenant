@@ -135,7 +135,7 @@ module.exports = S('HKG_TLP_', 'Trong phiên - Tài liệu, ghi chú', [
       ['`.zip` (archive/ zip sạch) → ghi nhận chặn hay nhận', 'P2', 'TLCN_57 · [PENDING Q-HKG-129]'],
       ['File không có đuôi → bị chặn / báo lỗi', 'P2', 'mục 10.1'],
       ['File hai đuôi `bao-cao.pdf.exe` (security/) → bị chặn', 'P1', 'mục 10.1 · [security]'],
-      ['File `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → bị chặn — ghi nhận nếu chỉ kiểm đuôi', 'P1', 'mục 10.1 · [PENDING Q-HKG-132] · [security]'],
+      ['File `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → cho nhận theo đuôi', 'P1', 'mục 10.1 · D-99 / N-24 · [security]'],
     ]),
     B('BVA', 'Dung lượng (spec 50MB: TLCN_58–60)', [
       ['File đúng 50MB → tải lên được', 'P1', 'TLCN_59 · [PENDING Q-HKG-26] (50MB = 50×1024² hay 50×10⁶ byte)'],

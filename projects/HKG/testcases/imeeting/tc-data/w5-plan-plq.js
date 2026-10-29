@@ -134,15 +134,15 @@ module.exports = S('HKG_PLQ_', 'Phiếu - Danh sách & form', [
     B('EP', 'Tải lên (QLPLYK_75–78) — ngưỡng và định dạng chờ chốt', [
       ['Thêm tài liệu PDF 1MB từ máy → hiện trong danh sách; Hoàn thành → mở lại còn file (khảo sát wave 4 thấy file mất sau Lưu ở form phiên — đọc lại sau lưu)', 'P1', '★happy · QLPLYK_78 · [Observed KS 2026-10-08: «Chưa có tệp nào.»]'],
       ['Chọn từ Thư viện cá nhân → thêm vào danh sách', 'P2', 'QLPLYK_75 · [PENDING Q-HKG-145]'],
-      ['Kéo thả file vào vùng tải → thêm vào danh sách', 'P2', 'QLPLYK_78'],
+      ['[Đã nghỉ D-97] Kéo thả file — bỏ; chỉ kiểm đính kèm bằng chọn file', 'P2', 'QLPLYK_78 · retired HKG_PLQ_75'],
       ['File .exe → báo không đúng định dạng, không thêm', 'P1', 'QLPLYK_77 · [PENDING Q-HKG-177]'],
       ['File .mp4 (spec phiếu không cho, popup tài liệu phiên cho) → ghi nhận nhận hay chặn', 'P2', 'QLPLYK_77 ≠ PBQCHPH_42 · [PENDING Q-HKG-177]'],
       ['File vượt 50MB (sinh lúc chạy) → báo vượt dung lượng — ghi chữ thật («Tài liệu không được quá 50MB» ≠ «Tài liệu vượt quá 50MB. Vui lòng kiểm tra lại!»)', 'P1', 'QLPLYK_76 · PBQCHPH_41 · [PENDING Q-HKG-177] · [PENDING Q-HKG-26] · ⚠0'],
       ['File đúng 50MB → ghi nhận nhận hay chặn', 'P2', '[PENDING Q-HKG-26] · ⚠0', 'BVA'],
-      ['File 0 byte; file .exe đổi đuôi .pdf → ghi nhận chặn hay nhận', 'P2', '[PENDING Q-HKG-132]', 'EG'],
+      ['File 0 byte không nhận; PE đổi đuôi .pdf cho nhận theo đuôi', 'P2', 'D-99 / N-24 (0 byte vẫn D-97)', 'EG'],
     ]),
     B('CL', 'Xem, tải, xóa (QLPLYK_79–90)', [
-      ['Xem file gốc → trình xem; 2 file có nút < >, 1 file không có < >', 'P2', 'QLPLYK_81–84'],
+      ['Xem file gốc → trình xem mở đúng; không bắt buộc nút < >', 'P2', 'QLPLYK_81–84 · D-97'],
       ['Tải file ở danh sách và trong trình xem → đúng tên, mở được', 'P2', 'QLPLYK_79 · QLPLYK_85 · QLPLYK_87 (#4573)'],
       ['Toàn màn hình → Thu nhỏ → X', 'P3', 'QLPLYK_86 · QLPLYK_89 · QLPLYK_90'],
       ['Xóa file khỏi danh sách → Hoàn thành → mở lại không còn file', 'P2', 'QLPLYK_80'],

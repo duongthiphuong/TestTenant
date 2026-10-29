@@ -875,3 +875,93 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - Xóa 29 case: 4 case Telex theo D-80 và 25 case chỉ kiểm kinh/vĩ độ theo D-81. Không xóa case Tab/Enter, nhập Unicode hay accessibility còn thuộc phạm vi.
 - Xóa dòng Excel và định nghĩa nguồn hoạt động; không regenerate toàn bộ. Danh sách ID nghỉ tại testcases/imeeting/tc-data/retired-cases-20261028.json; không dùng lại ID.
 - Giữ lịch sử thực thi/registry và bản lưu dòng đã xóa để truy vết; loại khỏi catalog và số tổng hiện tại. Case nhắn tin để phase sau theo D-88 vẫn giữ, không đánh đồng với bỏ hẳn.
+
+### D-96 · Mẫu phiếu, giới hạn tiêu đề và hai phiên đồng thời — 28/10/2026
+- **Chốt:** QA confirm 20 case MP/PLQ, yêu cầu áp mọi case liên quan, không hỏi trùng chỉ khác màn.
+- **QA manual PASS:** HKG_MP_65, HKG_MP_68, HKG_MP_71, HKG_MP_73, HKG_MP_74, HKG_MP_75, HKG_PLQ_44. Bằng chứng xác nhận: results/qa-confirm-20261028/QA-MANUAL.md.
+- **Xóa hàng loạt mẫu:** không chọn thì ẩn, chọn N dòng mới hiện Xóa N mẫu phiếu đã chọn. Xóa đúng số được chọn; Hủy giữ nguyên. Không coi thiếu nút khi chưa chọn là lỗi.
+- **Giới hạn tiêu đề:** nhập đủ 256 thì chặn ký tự 257 là đúng, không cần toast khi input đã chặn. Áp các ô cùng giới hạn đã chốt, không tự áp 256 lên trường có mốc khác.
+- **Xung đột hai tab/phiên:** khi tab A sửa/xóa bản ghi, tab B thao tác làm đổi dữ liệu cũ phải báo cần tải lại trang; không được báo thành công giả hay ghi đè im lặng. Áp mọi màn và case cùng kiểu, bao gồm HKG_MP_77. Chỉ mở hai cửa sổ để xem dữ liệu không tự kích hoạt điều kiện này.
+- **Toast:** HKG_MP_66 QA thấy toast trùng tiêu đề nhưng chìm dưới popup, yêu cầu log bug. Toast trong popup phải nhìn rõ trên popup/backdrop, áp màn cùng kiểu.
+- **Thực thi:** QA yêu cầu dựng PLQ_04/05/06/07/13; kiểm lại PLQ_69/74; điều tra PLQ_68. Lỗi ctx.lesson tại PLQ_67/73 là dụng cụ đo, phải sửa và đo sản phẩm trước khi quyết định log bug sản phẩm.
+
+
+### Kết quả đo tiếp D-96
+- PLQ05,06,07,67,68,69,73,74: PASS; 67/73 sửa lỗi dụng cụ ctx.lesson, không có bug sản phẩm.
+- MP66: FAIL, toast bị popup che, sổ gốc L-110; QA xác nhận Sprint 34, đã tạo ADO #8512 kèm ảnh và DOM.
+- MP77: FAIL, không yêu cầu tải lại khi mẫu đã bị tab kia xóa; mẫu không hồi sinh. Không hỏi lại nghiệp vụ.
+- PLQ04: đã dựng role/user và 3 phiếu đối chứng, còn lỗi đọc lưới khi thiếu VIEW_ALL. BLOCKED kỹ thuật.
+- PLQ13: dựng phiên và phiếu được, lưu liên kết báo thất bại, không có surveyIds. BLOCKED kỹ thuật.
+- Đã xóa và đọc lại sạch toàn bộ user/role/group/phiên/phiếu/mẫu/tệp tạo trong lượt.
+- Chi tiết: results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/BATCH-REPORT.md.
+
+- Đối chiếu sổ gốc L-111/#8510: MP15 chỉ xác nhận dropdown có user; vế lọc đúng người tạo trả rỗng vẫn FAIL. Không dùng xác nhận một vế để ghi PASS toàn case.
+
+### D-97 · Confirm phiếu B/R lượt 2 — 28/10/2026
+- **Chốt:** QA confirm tiếp 20 case BLOCKED/RECORDED sau D-96; yêu cầu áp case liên quan cùng hành vi, không hỏi trùng chỉ khác màn. List confirm phải ghi đủ: ID · case làm gì · đã đo gì · câu hỏi.
+- **QA đã manual thì gỡ RECORDED/BLOCKED:** HKG_MP_38 (xóa phương án giữa còn đúng thứ tự — Excel ghi QA kiểm tay 19/10) → PASS; không giữ RECORDED khi đã có kết quả manual.
+- **Esc / X / click ngoài khi đã nhập (Q-HKG-68):** phải có cảnh báo bỏ thay đổi. Áp mọi form nhập dở (MP_52/53, PLQ_96, cùng L-77/#8443 và các màn đã liệt trong L-77). Không hỏi lại từng màn.
+- **Xóa mẫu đã dùng tạo phiếu (Q-HKG-172 / MP_76):** chặn xóa; phiếu đã tạo còn.
+- **MP_62 / Q-HKG-172:** sửa mẫu **không đổi** nội dung phiếu **Bản nháp** đã tạo từ mẫu (không bắt buộc Công bố / đã biểu quyết).
+- **Emoji tiêu đề (Q-HKG-85 / MP_85):** lưu và hiện như đã nhập. Áp ô tiêu đề cùng kiểu đã chốt emoji.
+- **File .mp4 trên form phiếu (Q-HKG-177 / PLQ_77):** chặn, không vào danh sách.
+- **PLQ_80 / Q-HKG-132 (cập nhật D-99 / N-24):** file **0 byte** → **không cho nhận**. Nhánh **PE/`MZ` đổi đuôi `.pdf`** → **cho nhận** (không phải bug; #8515 Done). Đuôi `.exe` thật và `….pdf.exe` vẫn chặn.
+- **PLQ_82:** vừa tải file là xem được; tải xuống đúng tên.
+- **PLQ_83:** trình xem có nút X.
+- **PLQ_87:** thêm / nhân bản / xóa vấn đề được.
+- **PLQ_109:** kỳ vọng sao chép phiếu gắn phiên OK (Nơi sử dụng bản sao); lượt đo vẫn BLOCKED vì gắn phiếu vào phiên lỗi giống PLQ_13 — đo lại khi gỡ ENV.
+- **PLQ_09:** gắn lại phiếu–phiên rồi đo lại cột Nơi sử dụng (vế Độc lập đã đúng).
+- **PLQ_28:** chạy lại lọc Nơi sử dụng sau khi gắn phiên được.
+- **PLQ_75:** bỏ case kéo thả; chỉ kiểm đính kèm bằng chọn file (PLQ_73/74/82…). ID nghỉ, không dùng lại.
+- **PLQ_81:** trình xem mở đúng nội dung; **không bắt buộc** nút `< >` (áp case xem tệp trên form phiếu cùng kiểu).
+- **PLB_16:** kỳ vọng đúng — phải có đủ lọc Người tạo + Nơi sử dụng + Ngày tạo kết hợp; đo lại.
+- **PLB_31:** đúng — Hoạt động chưa chạy + URL Take → không gửi được, Đã BQ 0/1.
+- **PLB_32:** hết giờ khi modal mở → **báo hết hạn**, không ghi nhận.
+- **PLB_35 / PLB_36 cùng kiểu:** chỉ **tính lần cuối**; Đã BQ không nhân đôi.
+- **PLB_38:** Đã công bố → Xem phiếu đã gửi hiện đúng lựa chọn cuối.
+- **Lượt confirm 20 case phiếu B/R lượt 2: đã chốt xong.**
+
+### D-98 · Confirm RECORDED lượt DBP/DN + log mime — 28/10/2026
+- **NOTE:** case liên quan cùng hành vi → sửa kỳ vọng luôn, không hỏi trùng chỉ khác màn.
+- **#8515 / N-24 (bãi L-113):** PE đổi đuôi `.pdf` **cho nhận** — không phải bug (QA Done). Cùng TVT_48, PLQ_80 Gia, GME_60, TLP_80, TLT_12.
+- **Lý do bắt buộc để trống = bug (L-114/#8516):** nguyên tắc mọi form lý do bắt buộc (từ chối phát biểu, vắng, hủy…). DBP_58 và case cùng kiểu: trống → chặn; cho qua → Failed. Không hỏi lại.
+- **L-115/#8517 — DBP_61:** bấm Từ chối (kể cả lý do dài) mà số đăng ký không giảm = bug (từ chối không hiệu lực).
+- **Hai tab/phiên (mở rộng D-86/D-89):** thao tác sau trên bản ghi đã bị đổi ở phiên/tab khác phải **toast bắt reload** (DBP_81: sau xóa ở tab kia). Chỉ «Rejected» không hướng dẫn reload → Failed.
+- **DBP_85 / L-116/#8518:** phiên Hoàn thành — diễn biến **chỉ đọc**, không thêm (kỳ vọng đúng; đo thêm được = FAIL).
+- **DHP_88 / L-117/#8519:** phiên Đã kết thúc — **không** thêm thành phần.
+- **DN_17 / L-118/#8520:** tên có khoảng trắng đầu/cuối phải **trim rồi vào**; báo sai = FAIL.
+- **DN_18:** không phân biệt HOA/thường và vào được = cùng một kỳ vọng — đã đo khớp → **PASS**, không hỏi lại.
+- **DN_39:** cho nhiều phiên đồng thời; đã đo hồ sơ A còn sau khi B đăng nhập → PASS theo D-31 R-8.
+- **DN_14/15/16:** chấp nhận **như đã đo** (PASS theo measured).
+- **DBP_71:** đúng đã đo (F5 giữa chỉ định → không gửi).
+- **DBP_04 / DHP_12 / DHP_57 (UI + trim UI):** hoãn — chờ Figma mới rồi check lại UI.
+- **DBP_15:** lượt cũ «5532» = đo nhầm `fd.length` cả panel. Đo lại 28/10: chuỗi `x` trong dòng = **5000** (đúng); item 5038 / feed 5136 = metadata. Không phải bug ngưỡng — giữ ghi nhận Q-HKG-117 / D-31 R-5.
+- **DBP_72 / L-119/#8521:** menu «···» vẫn có «Chỉ định phát biểu» cho Chưa điểm danh / Vắng mặt — **FAIL đã log** (TPTD_68).
+- **DBP_89:** quyền Sửa/Xóa trên **dòng diễn biến (timeline trong phòng)**, không phải Database; đã đo không thấy menu → **đúng kỳ vọng / PASS**.
+
+### D-99 · Confirm RECORDED list d (DN/GME/KM/LH/MC) + bãi #8515 — 28/10/2026
+- **NOTE (củng cố D-97/D-98):** cùng hành vi đã chốt → sửa mọi case liên quan ngay, **không** đưa lên confirm lại chỉ vì khác màn.
+- **#8515 không phải bug (N-24):** PE đổi đuôi `.pdf` **cho nhận**; xóa L-113; sửa kỳ vọng TVT_48 / PLQ_80 Gia / GME_60 / TLP_80 / TLT_12. **0 byte vẫn chặn.**
+- **DN_50:** như kỳ vọng → PASS (thông báo email `.invalid`).
+- **GME_66:** có icon bút chì đổi tên → như kỳ vọng → PASS (cùng N-01).
+- **KM_145 / KM_146:** D-31 R-15 = **ghi nhận, không chấm** responsive / trình duyệt (desktop ≥1366). Đóng như đã đo; không hỏi lại.
+- **KM_93 / KM_94:** đã khớp kỳ vọng từ trước (D-57 / D-60) — **không** đưa confirm lại; đóng PASS. Cùng kiểu Ngày sinh xóa trống: KM_95.
+- **KM_95:** như kỳ vọng → PASS.
+- **LH_03:** như đã đo → PASS.
+- **LH_04, LH_11, LH_12, LH_13, LH_19, LH_22, LH_24, LH_46, LH_63, MC_04:** như đã đo → PASS (ghi nhận).
+- **LH_08 / Q-HKG-241:** lịch cá nhân **chỉ hiện phiên Công bố** (R-37: thêm Đang diễn ra / Hoàn thành; Bản nháp / Chờ duyệt / Từ chối **không** hiện). Đã đo khớp → PASS. Áp case lịch cùng rule.
+- **LH_10:** như đã đo (admin tạo không trong TP → 0 sự kiện) → PASS theo R-37.
+- **LH_48, LH_54:** như kỳ vọng → PASS.
+
+### D-100 · Confirm list e + luật «đã có R thì không hỏi» — 28/10/2026
+- **NOTE (củng cố):** cùng hành vi đã chốt → sửa mọi case liên quan; **không** đưa confirm chỉ vì khác màn.
+- **Luật list confirm:** kỳ vọng đã ghi **«Đã chốt D-xx R-yy»** / ghi nhận không chấm / đã có N-xx·D-xx chấp nhận → **áp luôn**, đóng PASS/ghi nhận theo đã đo, **cấm hỏi lại**.
+- **PASS theo đã đo:** MC_05, MC_06, MC_49, QTP_06, QTP_09, QTP_17, QTP_42, QTP_52.
+- **Áp R có sẵn (không hỏi):** MC_80 (R-4); PH_139/140, TSP_157/159, TCH_31, NTH_03/04 (R-15); QTP_08/40/41 (R-33/R-32); QTP_54, UQ_20 (R-2); PLB_58 (D-54/N-05); TCH_21 (N-04); TSP_59 (D-60..62); PQ_18 ghi nhận màn chờ.
+
+### D-101 · Confirm list f + UI hoãn + UQ_43/85 — 28/10/2026
+- **NOTE:** cùng hành vi đã chốt → sửa case liên quan, không hỏi trùng chỉ khác màn.
+- **UI đang đổi → để lại (không đóng):** QTP_19, TCH_29.
+- **PASS theo đã đo:** QTP_26, TCH_05, TCH_13, TCH_26, TCH_28, UQ_29, UQ_71.
+- **UQ_43:** sau Đồng ý **không** Từ chối — chấm FAIL nếu còn nút/từ chối được. Cùng UQ_30/UQ_44 → **L-09/#8316** (không tạo ticket mới).
+- **UQ_85:** gán `quan_ly` làm QL lịch đơn vị cha («Văn phòng UBND tỉnh»; cây hiện không còn Phòng CNTT) + tạo OU con tạm → **PASS** (thấy CHA, không thấy CON). Evidence: `results/wave3-unit-rerun-2026-10-28T10-09-24/`.

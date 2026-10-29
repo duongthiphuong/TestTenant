@@ -63,6 +63,9 @@ const SHEETS = [
 const retiredIds = new Set(require('./tc-data/retired-cases-20261028.json').ids);
 for (const sheet of SHEETS) { const returned = sheet.data.filter(tc => retiredIds.has(tc.id)); if (returned.length) throw new Error('D-95: ID đã xóa bị đưa lại vào catalog: ' + returned.map(tc => tc.id).join(', ')); }
 
+// D96_ALL_SCREENS: cùng quy tắc xung đột giữa hai tab/phiên trên mọi màn.
+for (const sheet of SHEETS) require('./tc-data/qa-decisions-20261028').apply(sheet.data);
+
 const COLS = [
   { header: 'ID', key: 'id', width: 20 },
   { header: 'Requirement / Rule Ref', key: 'ref', width: 18 },

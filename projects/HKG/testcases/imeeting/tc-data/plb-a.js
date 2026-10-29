@@ -118,7 +118,8 @@ const CASES = [
 
   t('HKG_PLB_16', '«Phiếu của tôi»: Người tạo + Nơi sử dụng + Ngày tạo kết hợp → giao điều kiện; Xóa bộ lọc → về đủ', P, TD('PLB_16'),
     [[TAO_PL('PLB_16'), HT_OK],
-      [PCT('thanh_vien') + ' → «Tìm kiếm nâng cao» → Người tạo = admin_A, Nơi sử dụng «Độc lập», Ngày tạo Từ = Đến = hôm nay → ' + TIM_PL('`PLB_16 <RUN_ID>`'), 'Có ' + TEN('PLB_16')],
+      [PCT('thanh_vien') + ' → «Tìm kiếm nâng cao»', 'Có đủ ô Người tạo · Nơi sử dụng · Ngày tạo Từ/Đến (D-97). Thiếu Người tạo → Failed'],
+      ['Người tạo = admin_A, Nơi sử dụng «Độc lập», Ngày tạo Từ = Đến = hôm nay → ' + TIM_PL('`PLB_16 <RUN_ID>`'), 'Có ' + TEN('PLB_16')],
       ['Đổi Ngày tạo Từ = Đến = hôm qua', 'Không có dòng (PLYKCT_17–42)'],
       ['Bấm «Xóa bộ lọc»', 'Mọi ô lọc trống, danh sách về đủ'],
       DON_PL], 'Positive'),
@@ -216,7 +217,7 @@ const CASES = [
 
   t('HKG_PLB_31', 'Phiếu Hoạt động (chưa chạy): thanh_vien mở thẳng URL `command=Take` → không gửi được, Đã biểu quyết 0/1', PN, TD('PLB_31'),
     [[MO_TAO_PL + ' → ' + DIEN_PL('PLB_31') + ' → «Hoàn thành» → ghi `surveyId` trên URL = ID → ' + DONG_PL, HT_OK],
-      [PCT('thanh_vien') + ' → gõ thẳng URL `https://hopkhonggiay.ddns.net/admin/votings/my?surveyId=<ID>&command=Take` → Enter', 'Không mở được modal biểu quyết, hoặc mở nhưng không gửi được (PLYKCT_6); chép màn hiện ra. ' + NHAN_KHAC],
+      [PCT('thanh_vien') + ' → gõ thẳng URL `https://hopkhonggiay.ddns.net/admin/votings/my?surveyId=<ID>&command=Take` → Enter', 'Không mở được modal biểu quyết, hoặc mở nhưng không gửi được (PLYKCT_6; D-97 đúng). Chép màn hiện ra. ' + NHAN_KHAC],
       ['Nếu modal mở và có «Gửi phiếu»: chọn «Đồng ý» → «Gửi phiếu»; đọc Network', 'Bị từ chối, không 2xx; 2xx → Failed'],
       [VE_ADMIN + ' → ' + CHAY_PL(TEN('PLB_31')) + ' → ' + KQ_PL(TEN('PLB_31')), 'Đã biểu quyết 0/1'],
       DONG_KQ, DON_PL], 'Negative'),
@@ -225,7 +226,7 @@ const CASES = [
     [[MO_TAO_PL + ' → ' + DIEN_TD5('PLB_32') + ' → «Hoàn thành» → ' + DONG_PL + ' → ' + CHAY_PL(TEN('PLB_32')), CHAY_OK],
       'Cửa sổ 2: «Làm mới» → ' + MO_BQ(TEN('PLB_32')) + ' → chọn «Đồng ý» (chưa gửi)',
       'Chờ tới khi quá thời điểm kết thúc 30 giây',
-      ['Cửa sổ 2: «Gửi phiếu»', 'Báo hết hạn / phiếu đã kết thúc (chép chữ); không 2xx (QLPLYK_247). «Thời gian còn lại» về 0 mà nút «Gửi phiếu» bị khóa hoặc modal tự đóng → cũng đạt'],
+      ['Cửa sổ 2: «Gửi phiếu»', 'Báo hết hạn (D-97 / QLPLYK_247); không 2xx. Gửi được sau hết hạn → Failed. «Thời gian còn lại» về 0 mà nút khóa / modal tự đóng kèm báo hết hạn → cũng đạt'],
       ['Cửa sổ 1: ' + KQ_PL(TEN('PLB_32')), 'Đã biểu quyết 0/1'],
       DONG_KQ, DON_PL], 'Negative'),
 
@@ -250,14 +251,14 @@ const CASES = [
     [[PL_DANG('PLB_35').join(' → '), CHAY_OK],
       [PCT('thanh_vien') + ' → ' + GUI_BQ(TEN('PLB_35'), DONG_Y), 'Gửi thành công'],
       [TIM_PL(TEN('PLB_35')) + ' → «Xem / sửa phiếu đã gửi» → chọn «Không đồng ý» → «Gửi phiếu»', 'Gửi thành công; chép toast'],
-      [VE_ADMIN + ' → ' + KQ_PL(TEN('PLB_35')), 'Không đồng ý 1/1, Đồng ý 0/1; Đã biểu quyết 1/1 (PLYKCT_60)'],
+      [VE_ADMIN + ' → ' + KQ_PL(TEN('PLB_35')), 'Chỉ tính lần cuối: Không đồng ý 1/1, Đồng ý 0/1; Đã biểu quyết vẫn 1/1 (D-97 / PLYKCT_60). Đếm 2 hoặc giữ Đồng ý → Failed'],
       DONG_KQ, DON_PL], 'Happy path'),
 
   t('HKG_PLB_36', 'Gửi lại không đổi gì → kết quả không nhân đôi', P, TD('PLB_36'),
     [[PL_DANG('PLB_36').join(' → '), CHAY_OK],
       [PCT('thanh_vien') + ' → ' + GUI_BQ(TEN('PLB_36'), DONG_Y), 'Gửi thành công'],
       [TIM_PL(TEN('PLB_36')) + ' → «Xem / sửa phiếu đã gửi» → giữ «Đồng ý» → «Gửi phiếu»', 'Không lỗi'],
-      [VE_ADMIN + ' → ' + KQ_PL(TEN('PLB_36')), 'Đồng ý 1/1; Đã biểu quyết 1/1 (không thành 2)'],
+      [VE_ADMIN + ' → ' + KQ_PL(TEN('PLB_36')), 'Chỉ tính lần cuối / không nhân đôi: Đồng ý 1/1; Đã biểu quyết 1/1 (D-97, cùng PLB_35). Thành 2 → Failed'],
       DONG_KQ, DON_PL], 'Negative'),
 
   t('HKG_PLB_37', 'Phiếu Kết thúc → «Xem phiếu đã gửi» chỉ đọc, không sửa được', P, TD('PLB_37'),
@@ -271,7 +272,7 @@ const CASES = [
     [[PL_DANG('PLB_38').join(' → '), CHAY_OK],
       [PCT('thanh_vien') + ' → ' + GUI_BQ(TEN('PLB_38'), DONG_Y) + ' → «Xem / sửa phiếu đã gửi» → «Không đồng ý» → «Gửi phiếu»', 'Gửi thành công'],
       [VE_ADMIN + ' → ' + KT_PL(TEN('PLB_38')) + ' → ' + CBO_PL(TEN('PLB_38')), 'Đã công bố'],
-      [PCT('thanh_vien') + ' → ' + TIM_PL(TEN('PLB_38')) + ' → «Xem phiếu đã gửi»', 'Hiện «Không đồng ý» (lựa chọn cuối) (Observed có nút)'],
+      [PCT('thanh_vien') + ' → ' + TIM_PL(TEN('PLB_38')) + ' → «Xem phiếu đã gửi»', 'Hiện «Không đồng ý» (lựa chọn cuối) (D-97 đúng; Observed có nút). Hiện lần gửi đầu → Failed'],
       'Đóng modal', DON_PL], 'Positive'),
 ];
 

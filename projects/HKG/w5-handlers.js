@@ -5,10 +5,27 @@ const ROUTE = { votings: '/admin/votings', surveys: '/admin/votings/surveys', my
 
 // ───────── tiện ích UI ─────────
 const norm = (t) => (t || '').replace(/\s+/g, ' ').trim();
-async function goList(page, route) { await page.goto(BASE + route, { waitUntil: 'networkidle' }); await sleep(1500); }
+async function goList(page, route) {
+  const pathOnly = route.split('?')[0];
+  await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  await sleep(1500);
+  if (!String(page.url() || '').includes(pathOnly)) {
+    await page.goto(BASE + route, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    await sleep(2000);
+  }
+}
 async function search(page, text) {
   const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
-  await s.fill(''); await s.fill(text); await s.press('Enter'); await sleep(2500);
+  if (!(await s.count())) return false;
+  try {
+    await s.fill('', { timeout: 8000 });
+    await s.fill(text, { timeout: 8000 });
+    await s.press('Enter');
+  } catch (_) {
+    try { await s.click({ force: true, timeout: 4000 }); await page.keyboard.type(text, { delay: 10 }); await page.keyboard.press('Enter'); } catch (_) { return false; }
+  }
+  await sleep(2500);
+  return true;
 }
 const rowOf = (page, text) => page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: text }).first();
 async function rowInfo(page, text) {
@@ -20,7 +37,8 @@ async function clickRow(page, text, label) {
   const row = rowOf(page, text);
   const b = row.locator(`button[aria-label="${label}"], button[title="${label}"], a[aria-label="${label}"]`).first();
   if (!(await b.count())) return false;
-  await b.click(); return true;
+  try { await b.click({ timeout: 8000 }); return true; } catch (_) {}
+  try { await b.click({ force: true, timeout: 4000 }); return true; } catch (_) { return false; }
 }
 /** Đọc toast trong ms (gom các câu khác nhau). */
 async function toasts(page, ms = 3500) {
@@ -34,7 +52,12 @@ async function toasts(page, ms = 3500) {
 const confirmShown = (page) => page.evaluate(() => [...document.querySelectorAll('.ant-popconfirm,.ant-modal-confirm,.ant-popover')].some((e) => e.getClientRects().length > 0));
 const clickBtn = async (scope, re) => {
   for (const loc of [scope.getByRole('button', { name: re }), scope.locator('button, a, [role=button]').filter({ hasText: re })]) {
-    for (let i = (await loc.count()) - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click(); return true; }
+    for (let i = (await loc.count()) - 1; i >= 0; i--) {
+      const b = loc.nth(i);
+      if (!(await b.isVisible().catch(() => false))) continue;
+      try { await b.click({ timeout: 8000 }); return true; } catch (_) {}
+      try { await b.click({ force: true, timeout: 4000 }); return true; } catch (_) {}
+    }
   }
   return false;
 };

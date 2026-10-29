@@ -65,8 +65,8 @@ module.exports = [
     [['Bấm «Thêm mới» tạo phiên Bản nháp: ' + TAO('LH_08', 'N'), 'Phiên ' + PH('LH_08', 'N') + ' ở «Bản nháp»'],
       ['Tạo ' + TAO('LH_08', 'C') + ' → Tìm ' + PH('LH_08', 'C') + ' → Sửa → «Gửi Duyệt»', 'Phiên ' + PH('LH_08', 'C') + ' ở «Chờ duyệt»'],
       ['Tạo ' + TAO('LH_08', 'T') + ' → «Gửi Duyệt» → đăng xuất, đăng nhập `quan_ly` → tìm ' + PH('LH_08', 'T') + ' → Sửa → nút từ chối duyệt (chép nhãn thật, Q-HKG-98; nhập lý do `QA-AUTOTEST LH_08 <RUN_ID> lý do` nếu hỏi) → đăng xuất, đăng nhập lại `admin_A`', 'Phiên ' + PH('LH_08', 'T') + ' ở trạng thái bị từ chối (chép nhãn trạng thái)'],
-      [LICH('thanh_vien'), GHI('Q-HKG-241', 'phiên ở Bản nháp, Chờ duyệt, Từ chối có hiện trên lịch thanh_vien hay không (ghi từng phiên; CHNND_148: lời mời gửi khi Công bố)')],
-      DON(TD_TV)], 'Exploratory'),
+      [LICH('thanh_vien'), 'Không hiện Bản nháp / Chờ duyệt / Từ chối trên lịch (D-99 / D-36 R-37 / Q-HKG-241: lịch chỉ hiện phiên Công bố (+ Đang diễn ra / Hoàn thành). Hiện các trạng thái đó → Failed)'],
+      DON(TD_TV)], 'Business rule'),
 
   t('HKG_LH_09', 'Phiên Công bố rồi bị Hủy (chưa xóa): ghi nhận còn trên lịch thanh_vien không; còn thì bấm vào thấy trạng thái «Đã hủy»', P, TD('LH_09'),
     [M('LH_09'),

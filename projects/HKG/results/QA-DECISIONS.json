@@ -791,9 +791,9 @@
       }
     },
     "HKG_LPH_129": {
-      "decision": "decisions.md D-80",
+      "decision": "decisions.md D-96",
       "source": "decisions.md D-80",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
       "kind": "RESOLVED",
       "resolution": {
@@ -816,7 +816,8 @@
           "source": "results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json"
         },
         "previousObservation": "Q-HKG-81 chưa chốt — không chấm. Tab 2 lưu sau: thông báo=\"Cập nhật loại phiên họp thành công\" · mô tả cuối=\"Tab2\" · lỗi kỹ thuật=false. · QA D-80: Hai tab cùng sửa một loại: HKG_LPH_129 Pass.\r"
-      }
+      },
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA."
     },
     "HKG_PH_09": {
       "decision": "decisions.md D-81",
@@ -3475,9 +3476,9 @@
       }
     },
     "HKG_TSP_142": {
-      "decision": "decisions.md H-04",
+      "decision": "decisions.md D-96",
       "source": "decisions.md H-04",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
       "kind": "RESOLVED",
       "resolution": {
@@ -3499,12 +3500,13 @@
           "status": "RECORDED",
           "source": "results/w2-tsp-rest-2026-10-15T11-46-44/RESULT.json"
         }
-      }
+      },
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA."
     },
     "HKG_VDP_75": {
-      "decision": "decisions.md H-04",
+      "decision": "decisions.md D-96",
       "source": "decisions.md H-04",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
       "kind": "RESOLVED",
       "resolution": {
@@ -3526,7 +3528,8 @@
           "status": "RECORDED",
           "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
         }
-      }
+      },
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA."
     },
     "HKG_VDP_30": {
       "decision": "decisions.md H-04",
@@ -4285,240 +4288,2142 @@
       }
     },
     "HKG_UQ_44": {
-      "decision": "decisions.md D-90",
-      "source": "decisions.md D-90",
-      "confirmedOn": "2026-10-27",
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_RELATED",
+      "rule": "Cùng L-09/#8316 — sau Đồng ý không còn Từ chối/Tham gia phiên (NOTE D-101)",
+      "ado": 8316,
+      "bugList": "L-09"
+    },
+    "HKG_NTH_01": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_05": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_22": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_25": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_27": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_54": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_63": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_MP_15": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
       "kind": "RESOLVED",
       "resolution": {
-        "id": "HKG_UQ_44",
+        "id": "HKG_MP_15",
         "status": "FAIL",
-        "decisionSource": "decisions.md D-90",
-        "reason": "Sau Đồng ý và Tham gia vẫn còn Từ chối/Tham gia, QA gắn L-09.",
-        "actual": "Phiên Đang diễn ra: nút trước Đồng ý ủy quyền/Từ chối ủy quyền; Đồng ý → Thông tin người tham dự Người tham dự QA-AUTOTEST Thành viên Trạng thái tham gia Tham gia Người thay mặt QA-AUTOTEST Ngư; nút sau Từ chối ủy quyền/Tham gia phiên họp; toast «không» · QA D-90: Sau Đồng ý và Tham gia vẫn còn Từ chối/Tham gia, QA gắn L-09.",
+        "reason": "Dropdown có user đã xác nhận; sổ bug gốc L-111 ghi lọc đúng người tạo trả rỗng, ADO #8510. Không ghi PASS toàn case khi còn bug đã chốt.",
+        "actual": "Dropdown hiện người dùng theo QA D-96. Vế lọc Người tạo: manual QA trong L-111 xác nhận lọc đúng người vừa tạo trả danh sách trống; bug #8510 còn mở.",
         "evidence": [
-          "results/wave3-uq-2026-10-12T11-30-28/evidence/HKG_UQ_44/HKG_UQ_44__sau-dong-y.png"
+          "results/qa-confirm-20261028/QA-MANUAL.md",
+          "defects/BUG-LIST.md#l-111"
         ],
-        "observedAt": "2026-10-12T12:07:39.855Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T05:35:28.477Z",
         "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "classification": "Application Bug"
+      }
+    },
+    "HKG_MP_65": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_65",
+        "status": "PASS",
+        "reason": "QA kiểm tay sao chép mẫu, thêm vấn đề thành công.",
+        "actual": "QA kiểm tay sao chép mẫu, thêm vấn đề thành công.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_MP_68": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_68",
+        "status": "PASS",
+        "reason": "QA kiểm tay sao chép rồi Hủy/X: Pass.",
+        "actual": "QA kiểm tay sao chép rồi Hủy/X: Pass.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_MP_71": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_71",
+        "status": "PASS",
+        "reason": "QA kiểm tay Hủy popup xóa: Pass.",
+        "actual": "QA kiểm tay Hủy popup xóa: Pass.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_MP_73": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_73",
+        "status": "PASS",
+        "reason": "Chọn 1 mẫu hiện Xóa 1 mẫu phiếu đã chọn, xóa thành công: QA xác nhận Pass.",
+        "actual": "Chọn 1 mẫu hiện Xóa 1 mẫu phiếu đã chọn, xóa thành công: QA xác nhận Pass.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_MP_74": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_74",
+        "status": "PASS",
+        "reason": "QA kiểm tay chọn hai mẫu, xóa rồi Hủy: Pass.",
+        "actual": "QA kiểm tay chọn hai mẫu, xóa rồi Hủy: Pass.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_MP_75": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_75",
+        "status": "PASS",
+        "reason": "Chưa chọn dòng không có nút xóa hàng loạt; chọn một dòng mới hiện: QA xác nhận đúng, Pass.",
+        "actual": "Chưa chọn dòng không có nút xóa hàng loạt; chọn một dòng mới hiện: QA xác nhận đúng, Pass.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_PLQ_44": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_44",
+        "status": "PASS",
+        "reason": "QA kiểm tay nhập tới 256 ký tự bị chặn, không nhập được ký tự 257: Pass.",
+        "actual": "QA kiểm tay nhập tới 256 ký tự bị chặn, không nhập được ký tự 257: Pass.",
+        "evidence": [
+          "decisions.md",
+          "results/qa-confirm-20261028/QA-MANUAL.md"
+        ],
+        "decisionSource": "decisions.md D-96",
+        "source": "results/qa-confirm-20261028/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T04:59:45.480Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION"
+      }
+    },
+    "HKG_MP_66": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_66",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Toast khi sao chép trùng tiêu đề: [{\"text\":\"Tạo mới mẫu phiếu biểu quyết thất bại. Tiêu đề đã tồn tại. Vui lòng kiểm tra lại!\",\"box\":{\"x\":390.046875,\"y\":6.296382904052734,\"w\":659.90625,\"h\":40},\"top\":\"ant-modal-wrap\",\"covered\":true,\"z\":\"1\"}]",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_MP_66-toast.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/MP66-layer.json"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
         "blockedCause": null,
-        "classification": "Application Bug",
+        "classification": "Application Bug"
+      }
+    },
+    "HKG_MP_77": {
+      "decision": "decisions.md D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_MP_77",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Tab A xóa bằng UI, đọc lại mất. Tab B lưu: Cập nhật mẫu phiếu biểu quyết thất bại. Không thể tìm thấy mẫu phiếu; có yêu cầu reload=false; mẫu còn=0",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_MP_77-tab-B-luu.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": "Application Bug"
+      },
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA."
+    },
+    "HKG_PLQ_04": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_04",
+        "status": "BLOCKED",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đã dựng/đo lại, còn chặn kỹ thuật; không hỏi lại QA.",
+        "actual": "Role tùy chỉnh có quyền nền, không admin và không Survey.VIEW_ALL; đã có đơn vị. Thấy 0 dòng; riêng=false, gán=false, người khác=false; SurveyList không trả JSON hợp lệ khi thiếu VIEW_ALL dù đã gán đơn vị và quyền nền. Role có VIEW_ALL đọc đối chứng được. Không hỏi lại nghiệp vụ.",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_04-doi-chung-du-quyen-nen.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": "ENV",
+        "classification": null
+      }
+    },
+    "HKG_PLQ_05": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_05",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Đã xác minh quyền Survey.CREATE không được cấp. Đối chứng cần 1 dòng, thấy 1; Thêm mới=0; hành động=Chạy phiếu, Sửa, Xóa",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_05-phan-quyen.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null
+      }
+    },
+    "HKG_PLQ_06": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_06",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Đã xác minh quyền Survey.EDIT không được cấp. Đối chứng cần 2 dòng, thấy 2; Thêm mới=0; hành động=Xem kết quả, Xem, Sao chép, Xóa, Chạy phiếu, Xem, Sao chép, Xóa",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_06-phan-quyen.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null
+      }
+    },
+    "HKG_PLQ_07": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_07",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Đã xác minh quyền Survey.DELETE không được cấp. Đối chứng cần 1 dòng, thấy 1; Thêm mới=0; hành động=Chạy phiếu, Sao chép, Sửa",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_07-phan-quyen.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null
+      }
+    },
+    "HKG_PLQ_13": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_13",
+        "status": "BLOCKED",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đã dựng/đo lại, còn chặn kỹ thuật; không hỏi lại QA.",
+        "actual": "Tạo phiên Công bố và phiếu được. Lưu phiên báo Cập nhật phiên họp thất bại, đọc cấu hình không có surveyIds. Chưa liên kết được phiếu nên BLOCKED, không dùng phiếu độc lập chấm case gắn phiên.",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_13-hanh-dong.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/PLQ13-link.json"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": "ENV",
+        "classification": null
+      }
+    },
+    "HKG_PLQ_67": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_67",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa ctx.lesson; không log lỗi script thành bug.",
+        "actual": "Chọn cá nhân Thành viên trên cây/ô lọc, hiện thẻ: true · QA-AUTOTEST Chủ trì | QA-AUTOTEST Thành viên; Hoàn thành được: true · Tạo phiếu biểu quyết thành công; Mở lại người biểu quyết = Thành viên: true",
+        "evidence": [
+          "results/ready-wave5-2026-10-28T05-00-19/evidence/PLQ_67/PLQ_67__the.png",
+          "results/ready-wave5-2026-10-28T05-00-19/evidence/PLQ_67/PLQ_67__mo-lai.png"
+        ],
+        "observedAt": "2026-10-28T05:00:21.078Z",
+        "resolvedAt": "2026-10-28T05:30:02.044Z",
+        "source": "results/ready-wave5-2026-10-28T05-00-19/results.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION"
+      }
+    },
+    "HKG_PLQ_68": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_68",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Chọn đơn vị QA có thật, hiển thị thẻ đơn vị; lưu HTTP 200; mở lại giữ thẻ: QA-AUTOTEST Đơn vị test HKG\n×",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_68-mo-lai.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null
+      }
+    },
+    "HKG_PLQ_69": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_69",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "Dựng nhóm QA 2 thành viên, chọn được nhóm, lưu HTTP 200, mở lại thẻ nhóm: QA-AUTOTEST D96 1793163922993 Nhóm 2 người\n×",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_69-luu-nhom.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_69-mo-lai.png"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null
+      }
+    },
+    "HKG_PLQ_73": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_73",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa ctx.lesson; không log lỗi script thành bug.",
+        "actual": "Tên tệp hiện, hết «Chưa có tệp nào.»: true · QA-AUTOTEST PLQ_73 202610281200 TL1.pdf; Hoàn thành được: true · Tạo phiếu biểu quyết thành công; Mở lại còn file: true · có tên tệp",
+        "evidence": [
+          "results/ready-wave5-2026-10-28T05-00-19/evidence/PLQ_73/PLQ_73__sau-chon-tep.png",
+          "results/ready-wave5-2026-10-28T05-00-19/evidence/PLQ_73/PLQ_73__mo-lai.png"
+        ],
+        "observedAt": "2026-10-28T05:00:21.078Z",
+        "resolvedAt": "2026-10-28T05:30:02.044Z",
+        "source": "results/ready-wave5-2026-10-28T05-00-19/results.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION"
+      }
+    },
+    "HKG_PLQ_74": {
+      "decision": "D-96",
+      "source": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "resolution": {
+        "id": "HKG_PLQ_74",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-96",
+        "reason": "Đo lại sau sửa dụng cụ.",
+        "actual": "{\"parts\":[{\"label\":\"Tệp hiện trong Thư viện cá nhân\",\"ok\":true},{\"label\":\"Thấy tệp trong hộp thư viện\",\"ok\":true},{\"label\":\"Tệp vào danh sách form\",\"ok\":true},{\"label\":\"Hoàn thành được\",\"ok\":true,\"detail\":\"Tạo phiếu biểu quyết thành công\"},{\"label\":\"Mở lại còn tệp\",\"ok\":true}],\"notes\":[],\"libLeft\":0}",
+        "evidence": [
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_74-thu-vien-d.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_74-chon-thu-vien-d.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_74-form-d.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_PLQ_74-mo-lai-d.png",
+          "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/PLQ74d-parts.json"
+        ],
+        "observedAt": "2026-10-28T05:30:02.044Z",
+        "resolvedAt": "2026-10-28T05:32:38.537Z",
+        "source": "results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/RESULT.json",
+        "executionBasis": "MEASURED_AFTER_QA_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null
+      }
+    },
+    "HKG_LPH_137": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_PH_136": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_PH_137": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_KM_135": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_DSP_31": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_DSP_32": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_VDP_64": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_MC_31": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_MC_93": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_UQ_77": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_GCN_118": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_PLB_76": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_GME_148": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_SDC_122": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_TVT_74": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_DN_38": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_DN_43": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_TCH_07": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_TCH_24": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_LH_14": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_LH_18": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_LH_32": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_PQ_56": {
+      "askAgain": false,
+      "decision": "decisions.md D-96",
+      "confirmedOn": "2026-10-28",
+      "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+    },
+    "HKG_MP_38": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA đã manual xóa phương án giữa còn đúng; gỡ RECORDED.",
+      "resolution": {
+        "id": "HKG_MP_38",
+        "status": "PASS",
+        "reason": "QA đã kiểm tay xóa phương án giữa còn đúng thứ tự (Excel 19/10); D-97 gỡ RECORDED.",
+        "actual": "QA manual: thêm phương án rồi xóa phương án giữa → còn đúng các phương án còn lại theo thứ tự.",
+        "evidence": [
+          "decisions.md D-97",
+          "results/qa-confirm-20261028-b/QA-MANUAL.md",
+          "testcase_HKG.xlsx cột L ghi QA kiểm tay 19/10/2026"
+        ],
+        "decisionSource": "decisions.md D-97",
+        "source": "results/qa-confirm-20261028-b/RESOLUTIONS.json",
+        "resolvedAt": "2026-10-28T07:20:00.000Z",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
         "previous": {
           "status": "RECORDED",
-          "source": "results/wave3-uq-2026-10-12T11-30-28/RESULT.json"
+          "source": "results/closeout-current-20261020/CURRENT-RESULTS.json"
         }
       }
     },
-    "HKG_NTH_01": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_MP_53": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Esc/ngoài khi đã nhập phải cảnh báo"
+    },
+    "HKG_MP_76": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
       "kind": "RESOLVED",
+      "rule": "D-97: chặn xóa mẫu đã dùng. Đo 29/10 toast «Xóa thành công» · xóa được=true → FAIL sản phẩm (Potential Failure, chờ QA log).",
       "resolution": {
-        "id": "HKG_NTH_01",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "Bước 1 kiểm lại: icon «message» không có trên thanh công cụ → Blocked «tính năng chưa phát triển» (không Failed, E-05). quan sát lượt này: vào phòng=true (URL /admin/meetings/scheduler); thanh công cụ chu_tri [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin: icon=KHÔNG, toast «», panel mở=false; Hỗ trợ: icon=có, nút tạo yêu cầu=0; ho_tro: vào phòng=true, icon Hỗ trợ=KHÔNG; trạng thái phiên={\"status\":\"ANNOUNCED\"} · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+        "id": "HKG_MP_76",
+        "status": "FAIL",
+        "reason": "D-97: chặn xóa mẫu đã dùng. Đo 29/10 toast «Xóa thành công» · xóa được=true → FAIL sản phẩm (Potential Failure, chờ QA log).",
+        "actual": "D-97 kỳ vọng chặn xóa mẫu đã dùng; đo: toast «Xóa thành công» · hộp «Xóa mẫu phiếu Bạn có chắc chắn muốn xóa QA-AUTOTEST MP_76 202610290942? Hủy Xóa» · chặn=false · xóa được=true | [\"QA vấn đề 1 MP_76\"]",
         "evidence": [
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ct-phong.png",
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ho-tro.png",
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ht-phong.png"
+          "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_76/MP_76__phieu-nhap.png",
+          "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_76/MP_76__sau-xoa-mau.png",
+          "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_76/MP_76__phieu-sau-xoa-mau.png"
         ],
-        "observedAt": "2026-10-13T10:02:20.532Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "BLOCKED",
-          "source": "results/w7-nth-2026-10-13T10-02-20/RESULT.json"
-        },
-        "scope": "EXCLUDED"
+        "decisionSource": "decisions.md D-97",
+        "source": "results/w5-mp-not-run-2026-10-29T02-42-08/results.json",
+        "resolvedAt": "2026-10-29T03:08:56.772Z",
+        "executionBasis": "MEASURED_20261029"
       }
     },
-    "HKG_NTH_05": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_MP_85": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Emoji lưu/hiện như nhập"
+    },
+    "HKG_PLQ_77": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Chặn .mp4 trên form phiếu"
+    },
+    "HKG_PLQ_96": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Esc/X khi nhập dở phải cảnh báo"
+    },
+    "HKG_PLQ_82": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Vừa tải file là xem được"
+    },
+    "HKG_PLQ_83": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Trình xem có nút X"
+    },
+    "HKG_PLQ_87": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Thêm/nhân bản/xóa vấn đề được"
+    },
+    "HKG_PLQ_09": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Gắn lại phiếu–phiên rồi đo lại cột Nơi sử dụng."
+    },
+    "HKG_PLQ_28": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Chạy lại lọc Nơi sử dụng sau khi gắn phiên được."
+    },
+    "HKG_PLQ_75": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "RETIRED",
+      "rule": "Bỏ case kéo thả; chỉ kiểm đính kèm bằng chọn file."
+    },
+    "HKG_PLQ_81": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Trình xem mở đúng; không bắt buộc nút < >."
+    },
+    "HKG_PLB_16": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Phải có đủ lọc Người tạo + Nơi + Ngày kết hợp; đo lại."
+    },
+    "HKG_MP_62": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
       "kind": "RESOLVED",
+      "rule": "D-97: sửa mẫu không đổi nội dung phiếu Bản nháp. Đo 29/10: giữ gốc=true · đổi theo mẫu=false.",
       "resolution": {
-        "id": "HKG_NTH_05",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "Bước 1 kiểm lại: icon «message» không có trên thanh công cụ → Blocked «tính năng chưa phát triển» (không Failed, E-05). quan sát lượt này: vào phòng=true (URL /admin/meetings/scheduler); thanh công cụ chu_tri [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin: icon=KHÔNG, toast «», panel mở=false; Hỗ trợ: icon=có, nút tạo yêu cầu=0; ho_tro: vào phòng=true, icon Hỗ trợ=KHÔNG; trạng thái phiên={\"status\":\"ANNOUNCED\"} · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+        "id": "HKG_MP_62",
+        "status": "PASS",
+        "reason": "D-97: sửa mẫu không đổi nội dung phiếu Bản nháp. Đo 29/10: giữ gốc=true · đổi theo mẫu=false.",
+        "actual": "Phiếu nháp giữ [\"QA vấn đề 1 MP_62\"] sau khi sửa mẫu thành «QA đã sửa MP_62» — khớp D-97.",
         "evidence": [
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ct-phong.png",
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ho-tro.png",
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ht-phong.png"
+          "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_62/MP_62__sau-luu-nhap.png",
+          "results/w5-mp-not-run-2026-10-29T02-42-08/evidence/MP_62/MP_62__phieu-sau-sua-mau.png"
         ],
-        "observedAt": "2026-10-13T10:02:20.532Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "BLOCKED",
-          "source": "results/w7-nth-2026-10-13T10-02-20/RESULT.json"
-        },
-        "scope": "EXCLUDED"
+        "decisionSource": "decisions.md D-97",
+        "source": "results/w5-mp-not-run-2026-10-29T02-42-08/results.json",
+        "resolvedAt": "2026-10-29T03:08:56.772Z",
+        "executionBasis": "MEASURED_20261029"
       }
     },
-    "HKG_NTH_22": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_PLQ_80": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
-      "kind": "RESOLVED",
-      "resolution": {
-        "id": "HKG_NTH_22",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "Bước 1 kiểm lại trên 4 vai trò: không vai trò nào có panel Nhắn tin dùng được (icon «message» không có / chỉ toast «đang phát triển») → tiên quyết «tính năng chưa phát triển» (cần BA xác nhận) — chu_tri: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thu_ky: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thanh_vien: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG || ho_tro: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "evidence": [
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__chu_tri-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thu_ky-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thanh_vien-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__ho_tro-phong.png"
-        ],
-        "observedAt": "2026-10-14T08:05:36.222Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "BLOCKED",
-          "source": "results/w7-nth2-2026-10-14T08-05-36/RESULT.json"
-        },
-        "scope": "EXCLUDED"
-      }
+      "kind": "NOT_A_BUG",
+      "rule": "PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có",
+      "ado": 8515,
+      "notABug": "N-24"
     },
-    "HKG_NTH_25": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_PLB_31": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
-      "kind": "RESOLVED",
-      "resolution": {
-        "id": "HKG_NTH_25",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "Bước 1 kiểm lại: icon «message» không có trên thanh công cụ → Blocked «tính năng chưa phát triển» (không Failed, E-05). quan sát lượt này: vào phòng=true (URL /admin/meetings/scheduler); thanh công cụ chu_tri [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin: icon=KHÔNG, toast «», panel mở=false; Hỗ trợ: icon=có, nút tạo yêu cầu=0; ho_tro: vào phòng=true, icon Hỗ trợ=KHÔNG; trạng thái phiên={\"status\":\"ANNOUNCED\"} · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "evidence": [
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ct-phong.png",
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ho-tro.png",
-          "results/w7-nth-2026-10-13T10-02-20/evidence/NTH_ALL/NTH_ALL__ht-phong.png"
-        ],
-        "observedAt": "2026-10-13T10:02:20.532Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "BLOCKED",
-          "source": "results/w7-nth-2026-10-13T10-02-20/RESULT.json"
-        },
-        "scope": "EXCLUDED"
-      }
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Hoạt động chưa chạy + URL Take → không gửi được, Đã BQ 0/1."
     },
-    "HKG_NTH_27": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_PLB_32": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
-      "kind": "RESOLVED",
-      "resolution": {
-        "id": "HKG_NTH_27",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "Bước 1 kiểm lại trên 4 vai trò: không vai trò nào có panel Nhắn tin dùng được (icon «message» không có / chỉ toast «đang phát triển») → tiên quyết «tính năng chưa phát triển» (cần BA xác nhận) — chu_tri: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thu_ky: vào phòng; thanh công cụ [logout,play-circle,profile,file-text,solution,folder,form,inbox,team,customer-service,logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=có, nút/ô tạo yêu cầu=KHÔNG || thanh_vien: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG || ho_tro: vào phòng; thanh công cụ [logout]; Nhắn tin icon=KHÔNG; Hỗ trợ icon=KHÔNG, nút/ô tạo yêu cầu=KHÔNG · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "evidence": [
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__chu_tri-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thu_ky-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thanh_vien-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__ho_tro-phong.png"
-        ],
-        "observedAt": "2026-10-14T08:05:36.222Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "BLOCKED",
-          "source": "results/w7-nth2-2026-10-14T08-05-36/RESULT.json"
-        },
-        "scope": "EXCLUDED"
-      }
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Hết giờ khi modal mở → báo hết hạn, không ghi nhận."
     },
-    "HKG_NTH_54": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_PLB_35": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
-      "kind": "RESOLVED",
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Sửa phiếu đã gửi chỉ tính lần cuối; Đã BQ không tăng."
+    },
+    "HKG_PLB_36": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Gửi lại không đổi → không nhân đôi (cùng PLB_35)."
+    },
+    "HKG_PLB_38": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Đã công bố → Xem phiếu đã gửi hiện lựa chọn cuối."
+    },
+    "HKG_GME_60": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOT_A_BUG",
+      "rule": "PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có",
+      "ado": 8515,
+      "notABug": "N-24"
+    },
+    "HKG_TLP_80": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOT_A_BUG",
+      "rule": "PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có",
+      "ado": 8515,
+      "notABug": "N-24"
+    },
+    "HKG_GME_61": {
+      "decision": "D-97",
+      "source": "decisions.md D-97",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "0 byte không cho nhận — chưa đo được vì UI bỏ Giấy mời",
       "resolution": {
-        "id": "HKG_NTH_54",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này. · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
+        "id": "HKG_GME_61",
+        "status": "BLOCKED",
+        "blockedCause": "FEATURE",
+        "reason": "FEATURE: form Cập nhật phiên họp không còn tab/nút Giấy mời (probe 29/10 tabs: Thông tin · Nội dung · Tài liệu · Phiếu · Sơ đồ). Chờ UI/Figma mới trước khi đo 0-byte.",
+        "actual": "FEATURE: form Cập nhật phiên họp không còn tab/nút Giấy mời (probe 29/10 tabs: Thông tin · Nội dung · Tài liệu · Phiếu · Sơ đồ). Chờ UI/Figma mới trước khi đo 0-byte.",
         "evidence": [],
-        "observedAt": null,
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "NOT_RUN",
-          "source": "Workbook / investigation.json"
-        },
-        "scope": "EXCLUDED"
+        "decisionSource": "decisions.md D-97 + probe UI 2026-10-29",
+        "source": "results/w6-gme-p2-2026-10-29T03-12-14/results.json",
+        "resolvedAt": "2026-10-29T03:25:41.766Z",
+        "executionBasis": "UI_PROBE_20261029"
       }
     },
-    "HKG_NTH_63": {
-      "decision": "decisions.md D-88",
-      "source": "decisions.md D-88",
-      "confirmedOn": "2026-10-27",
+    "HKG_TLT_12": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
       "askAgain": false,
-      "kind": "RESOLVED",
-      "resolution": {
-        "id": "HKG_NTH_63",
-        "status": "NOT_RUN",
-        "decisionSource": "decisions.md D-88",
-        "reason": "Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "actual": "bấm icon «Trò chuyện» (message): chu_tri: icon KHÔNG có; thu_ky: icon KHÔNG có; thanh_vien: icon KHÔNG có; ho_tro: icon KHÔNG có; URL sau bấm giữ /admin/meetings/scheduler · QA D-88: Nhắn tin chưa làm, để phase sau; không chạy và không chấm lỗi thiếu panel trong đợt này.",
-        "evidence": [
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__chu_tri-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thu_ky-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__thanh_vien-phong.png",
-          "results/w7-nth2-2026-10-14T08-05-36/evidence/NTH2/NTH2__ho_tro-phong.png"
-        ],
-        "observedAt": "2026-10-14T08:05:36.222Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_SCOPE_DECISION",
-        "blockedCause": null,
-        "classification": null,
-        "previous": {
-          "status": "RECORDED",
-          "source": "results/w7-nth2-2026-10-14T08-05-36/RESULT.json"
-        },
-        "scope": "EXCLUDED"
-      }
+      "kind": "NOT_A_BUG",
+      "rule": "PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có",
+      "ado": 8515,
+      "notABug": "N-24"
+    },
+    "HKG_TVT_48": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOT_A_BUG",
+      "rule": "PE đổi đuôi .pdf cho nhận (N-24 / #8515 Done); 0 byte vẫn chặn nếu case có",
+      "ado": 8515,
+      "notABug": "N-24"
+    },
+    "HKG_DBP_58": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lý do bắt buộc trống = bug L-114/#8516",
+      "ado": 8516
+    },
+    "HKG_DBP_61": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Từ chối không giảm đếm L-115/#8517",
+      "ado": 8517
+    },
+    "HKG_DBP_71": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "F5 giữa chỉ định → không gửi — đúng đã đo"
+    },
+    "HKG_DBP_81": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "rule": "Hai tab: toast bắt reload"
+    },
+    "HKG_DBP_85": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "L-116/#8518 Hoàn thành chỉ đọc",
+      "ado": 8518
+    },
+    "HKG_DBP_89": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Diễn biến timeline; không menu Sửa/Xóa"
+    },
+    "HKG_DHP_88": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "L-117/#8519 không thêm TP sau kết thúc",
+      "ado": 8519
+    },
+    "HKG_DN_17": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "L-118/#8520 phải trim",
+      "ado": 8520
+    },
+    "HKG_DN_18": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Không phân biệt HOA; vào được = PASS"
+    },
+    "HKG_DN_39": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Cho nhiều phiên; A còn"
+    },
+    "HKG_DN_14": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo"
+    },
+    "HKG_DN_15": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo"
+    },
+    "HKG_DN_16": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo"
+    },
+    "HKG_DN_02": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Như kỳ vọng (D-98)"
+    },
+    "HKG_DN_09": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Như đã đo — nhãn EN chấp nhận quan sát (D-98)"
+    },
+    "HKG_DN_11": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Như đã đo — có link Đăng ký (D-98)"
+    },
+    "HKG_DN_12": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Như đã đo — Remember me (D-98)"
+    },
+    "HKG_DN_26": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Như kỳ vọng — dán mật khẩu OK (D-98)"
+    },
+    "HKG_DBP_04": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Hoãn UI chờ Figma (D-98)"
+    },
+    "HKG_DHP_12": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Hoãn UI chờ Figma (D-98)"
+    },
+    "HKG_DHP_57": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "NOTED",
+      "rule": "Hoãn trim/UI chờ Figma (D-98)"
+    },
+    "HKG_DBP_15": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Đo lại: chuỗi x=5000; «5532» = fd.length cả feed (không phải cắt). Ghi nhận Q-HKG-117.",
+      "remeasuredAt": "2026-10-28T09:00:41.146Z",
+      "remeasureSource": "results/wave3-db-rerun-2026-10-28T08-54-10/RESULT.json"
+    },
+    "HKG_DBP_72": {
+      "decision": "D-98",
+      "source": "decisions.md D-98",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Chỉ định cho Chưa điểm danh = bug L-119/#8521 (TPTD_68)",
+      "ado": 8521
+    },
+    "HKG_DN_50": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như kỳ vọng — thông báo email .invalid"
+    },
+    "HKG_GME_66": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Có bút chì đổi tên — như kỳ vọng (N-01)"
+    },
+    "HKG_KM_93": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Đã khớp kỳ vọng từ trước (D-60) — không hỏi lại"
+    },
+    "HKG_KM_94": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Đã khớp kỳ vọng từ trước (D-57) — không hỏi lại"
+    },
+    "HKG_KM_95": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như kỳ vọng — ô Ngày sinh xóa trống"
+    },
+    "HKG_LH_48": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như kỳ vọng — double-click ô trống"
+    },
+    "HKG_LH_54": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như kỳ vọng — chỉ mời cá nhân không hiện lịch đơn vị"
+    },
+    "HKG_LH_08": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Lịch chỉ hiện Công bố; nháp/chờ/từ chối không hiện (R-37)"
+    },
+    "HKG_KM_145": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Ghi nhận responsive, không chấm (D-31 R-15)"
+    },
+    "HKG_KM_146": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Ghi nhận trình duyệt, không chấm (D-31 R-15)"
+    },
+    "HKG_LH_03": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — chính tả/zoom"
+    },
+    "HKG_LH_04": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — nhãn EN thanh công cụ"
+    },
+    "HKG_LH_10": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — admin tạo không trong TP = 0 sự kiện (R-37)"
+    },
+    "HKG_LH_11": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — mời cá nhân+đơn vị = 1 sự kiện"
+    },
+    "HKG_LH_12": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — không nhân đôi sự kiện"
+    },
+    "HKG_LH_19": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — Agenda chữ trạng thái rỗng"
+    },
+    "HKG_LH_22": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — Next/Previous"
+    },
+    "HKG_LH_24": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — bảng chọn ngày"
+    },
+    "HKG_LH_46": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — meetingId"
+    },
+    "HKG_LH_63": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — cây đơn vị"
+    },
+    "HKG_MC_04": {
+      "decision": "D-99",
+      "source": "decisions.md D-99",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Như đã đo — UI màn chờ"
+    },
+    "HKG_MC_05": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — Tab/Shift+Tab"
+    },
+    "HKG_MC_06": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — zoom 80/200"
+    },
+    "HKG_MC_49": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — Esc/bấm ngoài đóng popup Báo vắng"
+    },
+    "HKG_QTP_06": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — nguoi_duyet_tl vào tab Tài liệu"
+    },
+    "HKG_QTP_09": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — Quan sát panel Bản nháp/Chờ duyệt"
+    },
+    "HKG_QTP_17": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — 30 TL cuộn, không phân trang, Duyệt OK"
+    },
+    "HKG_QTP_42": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — thông báo tài liệu (R-23 ghi nhận)"
+    },
+    "HKG_QTP_52": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — lý do từ chối 5000 (R-5 ghi nhận)"
+    },
+    "HKG_MC_80": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-4 — tìm không dấu ghi nhận; đã đo ra Thư ký"
+    },
+    "HKG_PH_139": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-15 — responsive ghi nhận, không chấm"
+    },
+    "HKG_PH_140": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-15 — trình duyệt ghi nhận, không chấm"
+    },
+    "HKG_TSP_157": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-15 — responsive form ghi nhận (NOTE cùng PH/KM)"
+    },
+    "HKG_TSP_159": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-15 — a11y ghi nhận, không chấm"
+    },
+    "HKG_TCH_31": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-15 — thu nhỏ/zoom Trang chủ ghi nhận"
+    },
+    "HKG_PLB_58": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-54 / N-05 — QA chấp nhận toast, không log"
+    },
+    "HKG_QTP_08": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-36 R-33 — cùng QTP_06 đường vào QL/chuẩn bị; như đã đo"
+    },
+    "HKG_QTP_40": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-36 R-32 — Bị từ chối→Duyệt được (đã đo APPROVED)"
+    },
+    "HKG_QTP_41": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-36 R-32 — Đã duyệt còn Từ chối/Hủy duyệt (đã đo)"
+    },
+    "HKG_UQ_20": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-2 / Q-HKG-68 — Esc/ngoài (NOTE cùng MC_49); như đã đo"
+    },
+    "HKG_QTP_54": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-31 R-2 / Q-HKG-68 — Esc lý do từ chối; như đã đo"
+    },
+    "HKG_TCH_21": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp N-04 — QA tay Đánh dấu tất cả đã đọc đúng"
+    },
+    "HKG_TSP_59": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp D-60/D-61/D-62 — đã duyệt sửa, giữ lịch sử"
+    },
+    "HKG_NTH_03": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_04": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_PQ_18": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Ghi nhận màn chờ ho_tro (đã đo 3 nút); vế trong phòng chưa đo → đóng ghi nhận, không hỏi lại"
+    },
+    "HKG_UQ_39": {
+      "decision": "D-100",
+      "source": "decisions.md D-100",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Áp quyết định đã chốt trong kỳ vọng — không hỏi lại (D-100 NOTE)"
+    },
+    "HKG_QTP_19": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": true,
+      "kind": "HOAN_UI",
+      "rule": "Để lại — UI đang đổi (D-101)"
+    },
+    "HKG_TCH_29": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": true,
+      "kind": "HOAN_UI",
+      "rule": "Để lại — UI đang đổi (D-101)"
+    },
+    "HKG_QTP_26": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — lọc người tải (chưa đủ 2 nguồn)"
+    },
+    "HKG_TCH_05": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — admin không trong TP → thẻ Trang chủ = 0"
+    },
+    "HKG_TCH_13": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — menu theo quyền cấp thực tế"
+    },
+    "HKG_TCH_26": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — thông báo realtime không F5"
+    },
+    "HKG_TCH_28": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — Tải ứng dụng → /admin/download-app"
+    },
+    "HKG_UQ_29": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — ủy quyền chu_tri: Lưu → 0 ủy quyền"
+    },
+    "HKG_UQ_71": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "PASS theo đã đo — UQ đơn vị Chưa phản hồi ở QT ghi nhận"
+    },
+    "HKG_UQ_43": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_RELATED",
+      "rule": "Sau Đồng ý không còn Từ chối (D-101); còn → FAIL · L-09/#8316",
+      "ado": 8316,
+      "bugList": "L-09"
+    },
+    "HKG_UQ_30": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_RELATED",
+      "rule": "Cùng L-09/#8316 — sau Đồng ý không Từ chối (NOTE D-101)",
+      "ado": 8316,
+      "bugList": "L-09"
+    },
+    "HKG_UQ_85": {
+      "decision": "D-101",
+      "source": "decisions.md D-101",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "CONFIRMED_PASS",
+      "rule": "Gán QL cha + chạy lại PASS (R-37)"
+    },
+    "HKG_NTH_02": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_06": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_07": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_08": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_09": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_10": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_11": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_12": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_13": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_14": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_15": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_16": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_17": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_18": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_19": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_20": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_21": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_23": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_24": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_26": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_28": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_29": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_30": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_31": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_32": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_33": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_34": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_35": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_36": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_37": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_38": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_39": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_40": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_41": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_42": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_43": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_44": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_45": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_46": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_47": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_48": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_49": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_50": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_51": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_52": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_53": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_55": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_56": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_57": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_58": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_59": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_60": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_NTH_61": {
+      "decision": "D-88",
+      "source": "README / user 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "EXCLUDED_PHASE",
+      "rule": "Nhắn tin để phase sau — không chạy, không giữ BLOCKED"
+    },
+    "HKG_MP_83": {
+      "decision": "L-120",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8522
+    },
+    "HKG_MP_84": {
+      "decision": "L-120",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8522
+    },
+    "HKG_PLQ_117": {
+      "decision": "L-121",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8523
+    },
+    "HKG_PLB_34": {
+      "decision": "L-121",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8523
+    },
+    "HKG_PLB_73": {
+      "decision": "L-121",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8523
+    },
+    "HKG_PLP_60": {
+      "decision": "L-121",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8523
+    },
+    "HKG_PLP_62": {
+      "decision": "L-121",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8523
+    },
+    "HKG_PLP_63": {
+      "decision": "L-121",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8523
+    },
+    "HKG_TVT_103": {
+      "decision": "L-122",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8524
+    },
+    "HKG_TVT_104": {
+      "decision": "L-122",
+      "source": "decisions security-lane 2026-10-28",
+      "confirmedOn": "2026-10-28",
+      "askAgain": false,
+      "kind": "BUG_LOGGED",
+      "rule": "Lane security FAIL — Application Bug",
+      "ado": 8524
     }
   },
   "retired": {

@@ -84,10 +84,10 @@ const list = [
     PRE_SEC, TDX('TLP_79', ' · ' + FX_DOI('TLP_79', 'security/security_double_ext_hoa-don.pdf.exe', 'bao-cao.pdf.exe')), CTP('TLP_79'),
     [CHON_F(FTEN('TLP_79', 'bao-cao.pdf.exe')), XNHAN],
     { 1: CHAN(' (mục 10.1 — đuôi thật là `.exe`)'), 2: KHONG_LEN + '; ' + SC3 }, 'Security'),
-  T('TLP_80', 'Tải file `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → bị chặn — ghi nhận nếu hệ chỉ kiểm đuôi',
+  T('TLP_80', 'Tải file `.exe` đổi đuôi thành `.pdf` (mime-mismatch/) → cho nhận theo đuôi',
     PRE_SEC, TDX('TLP_80', ' · ' + FX_DOI('TLP_80', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'GIA.pdf')), CTP('TLP_80'),
-    [CHON_F(FTEN('TLP_80', 'GIA.pdf')), XNHAN, 'Nếu file lên được: bấm «Tải xuống», ' + HASH],
-    { 1: SAN, 2: GHI('Q-HKG-132', 'server kiểm nội dung (magic bytes) hay chỉ kiểm đuôi') + '; ghi bị chặn hay lên', 3: 'Nếu lên: ghi hash khớp file PE gốc (server không làm sạch); ' + SC3 }, 'Security'),
+    [CHON_F(FTEN('TLP_80', 'GIA.pdf')), XNHAN],
+    { 1: 'Cho nhận theo đuôi .pdf (D-99 / N-24 / #8515 Done, cùng PLQ_80 Gia). Chặn → Failed', 2: 'CĐ có GIA.pdf; ' + SC3 }, 'Security'),
 
   // ───────── UC-04 (tiếp) — [BVA] Dung lượng ─────────
   T('TLP_81', 'Tải file đúng 50MB (52.428.800 byte) → tải lên được',

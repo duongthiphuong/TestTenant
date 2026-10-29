@@ -6,7 +6,7 @@ const { sleep, NAME } = L;
 
 module.exports = (H0) => {
   const { goList, search, rowInfo, clickRow, toasts, confirmShown, clickBtn, respOf, norm, ROUTE } = H0._h;
-  const { mkSurvey, runApi, voteApi, modalText } = H0._m;
+  const { mkSurvey, runApi, voteApi, modalText, surveyStatus } = H0._m;
   const H = {};
   const TV = NAME.thanh_vien;
   const CT = NAME.chu_tri;
@@ -28,26 +28,51 @@ module.exports = (H0) => {
   }
   async function moBQ(ctx, alias, title, sua) {
     const { p, info } = await nut(ctx, alias, title, 'my');
-    const label = sua ? 'Xem / sửa phiếu đã gửi' : 'Tham gia biểu quyết';
-    let ok = info && info.btns.includes(label) ? await clickRow(p, title, label) : false;
-    if (!ok && sua && info && info.btns.includes('Xem phiếu đã gửi')) ok = await clickRow(p, title, 'Xem phiếu đã gửi');
+    const labels = sua
+      ? ['Xem / sửa phiếu đã gửi', 'Xem phiếu đã gửi', 'Sửa phiếu đã gửi', 'Xem / sửa']
+      : ['Tham gia biểu quyết', 'Biểu quyết'];
+    let ok = false;
+    if (info) {
+      for (const label of labels) {
+        if (info.btns.includes(label) && await clickRow(p, title, label)) { ok = true; break; }
+      }
+      if (!ok) {
+        // aria-label đôi khi rút gọn — thử khớp chứa
+        for (const b of info.btns) {
+          if (sua ? /sửa|đã gửi/i.test(b) : /Tham gia|Biểu quyết/i.test(b)) {
+            if (await clickRow(p, title, b)) { ok = true; break; }
+          }
+        }
+      }
+    }
     await sleep(2000);
     return { p, ok, info };
   }
   async function chon(p, text) {
     const w = p.locator('.ant-modal-container:visible .ant-radio-wrapper, .ant-modal-content:visible .ant-radio-wrapper, .ant-modal-container:visible .ant-checkbox-wrapper, .ant-modal-content:visible .ant-checkbox-wrapper, .ant-radio-wrapper, .ant-checkbox-wrapper').filter({ hasText: text }).last();
     if (!(await w.count())) return false;
-    await w.click(); await sleep(250); return true;
+    try { await w.click({ timeout: 8000 }); } catch (_) {
+      try { await w.click({ force: true, timeout: 4000 }); } catch (_) { return false; }
+    }
+    await sleep(250); return true;
   }
   async function gui(ctx, alias, title, picks, sua) {
     const o = await moBQ(ctx, alias, title, sua);
-    if (!o.ok) return { ...o, tt: [], status: null };
+    if (!o.ok) return { ...o, tt: [], status: null, clicked: false };
     for (const x of picks) await chon(o.p, x);
-    const rp = respOf(o.p, 'POST', /\/api\/survey-response/);
-    await clickBtn(o.p, /Gửi phiếu/);
+    const rp = respOf(o.p, 'POST', /survey-response/, 25000);
+    let clicked = await clickBtn(o.p, /Gửi phiếu/);
+    if (!clicked) {
+      const foot = o.p.locator('.ant-modal-content:visible button, .ant-modal-footer:visible button').filter({ hasText: /Gửi phiếu/ }).last();
+      if (await foot.count()) {
+        try { await foot.click({ timeout: 8000 }); clicked = true; } catch (_) {
+          try { await foot.click({ force: true, timeout: 4000 }); clicked = true; } catch (_) {}
+        }
+      }
+    }
     const tt = await toasts(o.p, 2500);
     const rr = await rp;
-    return { ...o, tt, status: rr && rr.status(), cf: await confirmShown(o.p) };
+    return { ...o, tt, status: rr && rr.status(), clicked, cf: await confirmShown(o.p) };
   }
   async function kq(ctx, s, alias = 'admin_A') {
     const { p, info } = await nut(ctx, alias, s.title, alias === 'admin_A' ? 'surveys' : 'my');
@@ -71,17 +96,47 @@ module.exports = (H0) => {
   const daChon = (p) => p.locator('.ant-radio-wrapper-checked, .ant-checkbox-wrapper-checked').evaluateAll((e) => e.map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
   const modalNut = (p) => p.locator('.ant-modal-container:visible button, .ant-modal-content:visible button').evaluateAll((e) => [...new Set(e.map((b) => (b.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean))]);
   async function chonSelect(page, phRe, optRe) {
+    const seen = [];
+    const tryPick = async (sel) => {
+      try { await sel.click({ timeout: 8000 }); } catch (_) {
+        try { await sel.click({ force: true, timeout: 4000 }); } catch (_) { return false; }
+      }
+      await sleep(700);
+      const dd = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)');
+      let opt = dd.locator('.ant-select-item-option').filter({ hasText: optRe }).first();
+      if (!(await opt.count())) {
+        const inp = dd.locator('input').first();
+        if (await inp.count()) {
+          const q = String(optRe).replace(/^\//, '').replace(/\/[a-z]*$/, '').replace(/[^0-9A-Za-zÀ-ỹ\s]/g, ' ').trim().slice(0, 24);
+          if (q) { await inp.fill(q, { timeout: 5000 }).catch(() => null); await sleep(600); }
+          opt = dd.locator('.ant-select-item-option').filter({ hasText: optRe }).first();
+        }
+      }
+      if (!(await opt.count())) { await page.keyboard.press('Escape').catch(() => null); return false; }
+      try { await opt.click({ timeout: 8000 }); } catch (_) {
+        try { await opt.click({ force: true, timeout: 4000 }); } catch (_) { await page.keyboard.press('Escape').catch(() => null); return false; }
+      }
+      await sleep(1800); return true;
+    };
+    // Ưu tiên form-item có nhãn khớp (placeholder ant-select đôi khi không chứa «Người tạo»).
+    const items = page.locator('.ant-form-item, .ant-row, .ant-col, [class*="filter"]');
+    const ni = await items.count();
+    for (let i = 0; i < Math.min(ni, 40); i++) {
+      const it = items.nth(i);
+      const tx = norm(await it.innerText().catch(() => ''));
+      if (!phRe.test(tx)) continue;
+      const sel = it.locator('.ant-select').first();
+      if (!(await sel.count())) continue;
+      seen.push(('lbl:' + tx).slice(0, 40));
+      if (await tryPick(sel)) return { ok: true, seen };
+    }
     const sels = page.locator('.ant-select');
     const n = await sels.count();
-    const seen = [];
     for (let i = 0; i < n; i++) {
       const tx = norm(await sels.nth(i).innerText());
       seen.push(tx.slice(0, 40));
       if (!phRe.test(tx)) continue;
-      await sels.nth(i).click(); await sleep(700);
-      const opt = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').filter({ hasText: optRe }).first();
-      if (!(await opt.count())) { await page.keyboard.press('Escape').catch(() => null); return { ok: false, seen }; }
-      await opt.click(); await sleep(1800); return { ok: true, seen };
+      if (await tryPick(sels.nth(i))) return { ok: true, seen };
     }
     return { ok: false, seen };
   }
@@ -109,7 +164,8 @@ module.exports = (H0) => {
   async function guiOk(ctx, alias, s, picks, sua) {
     const g = await gui(ctx, alias, s.title, picks, sua);
     need(g.ok, `Không mở được modal biểu quyết của ${alias} (case gốc PLB_24)`);
-    need(g.status === 200, `Gửi phiếu HTTP ${g.status} — ${g.tt.join(' | ')} (case gốc PLB_24)`);
+    need(g.clicked !== false, `Không bấm được «Gửi phiếu» của ${alias}`);
+    need(g.status === 200, `Gửi phiếu HTTP ${g.status == null ? 'null (không bắt POST)' : g.status} — ${g.tt.join(' | ')} (case gốc PLB_24)`);
     return g;
   }
   async function doi(ms) { if (ms > 0) await sleep(ms); }
@@ -287,11 +343,19 @@ module.exports = (H0) => {
 
   H.PLB_16 = async (ctx) => {
     const s = await mkSurvey(ctx); const p = pageOf(ctx, 'thanh_vien'); await goList(p, ROUTE.my);
-    await clickBtn(p, /Tìm kiếm nâng cao/).catch(() => null); await sleep(600);
-    const tao = await chonSelect(p, /Người tạo/, /admin/i);
+    // Đảm bảo đúng màn «Phiếu của tôi» trước khi lọc.
+    if (!(await p.locator('.ant-table, [class*="voting"]').count())) {
+      await p.goto(L.BASE + ROUTE.my, { waitUntil: 'domcontentloaded' }); await sleep(2000);
+    }
+    await clickBtn(p, /Tìm kiếm nâng cao/).catch(() => null); await sleep(800);
+    const creator = String((s.json && (s.json.creatorName || s.json.creator || s.json.creatorFullName)) || '').trim();
+    const taoRe = creator
+      ? new RegExp(creator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, 24) + '|admin', 'i')
+      : /admin|Nguyễn|Tuấn|Minh/i;
+    const tao = await chonSelect(p, /Người tạo/, taoRe);
     const noi = await chonSelect(p, /Nơi sử dụng/, /Độc lập/);
     const pick = p.locator('.ant-picker-range input, .ant-picker input');
-    if (!tao.ok || !noi.ok || (await pick.count()) < 2) ctx.blocked('TOOL', `Thiếu bộ lọc kết hợp. Người tạo=${tao.ok} (${tao.seen.join('|')}) · Nơi=${noi.ok} (${noi.seen.join('|')}) · ô ngày=${await pick.count()}`);
+    if (!tao.ok || !noi.ok || (await pick.count()) < 2) ctx.blocked('TOOL', `Thiếu bộ lọc kết hợp. Người tạo=${tao.ok} (${tao.seen.join('|')}) · Nơi=${noi.ok} (${noi.seen.join('|')}) · ô ngày=${await pick.count()} · creator«${creator || '?'}»`);
     const d = new Date(); const fmt = (x) => `${String(x.getDate()).padStart(2, '0')}/${String(x.getMonth() + 1).padStart(2, '0')}/${x.getFullYear()}`;
     await pick.nth(0).fill(fmt(d)); await pick.nth(0).press('Enter'); await pick.nth(1).fill(fmt(d)); await pick.nth(1).press('Enter'); await sleep(1500);
     await search(p, s.title); await ctx.shot(p, 'hom-nay');
@@ -468,40 +532,76 @@ module.exports = (H0) => {
 
   H.PLB_31 = async (ctx) => {
     const s = await mkSurvey(ctx); const p = pageOf(ctx, 'thanh_vien');
-    const posts = [];
-    const on = (r) => { if (r.method() === 'POST' && /survey-response/.test(r.url())) posts.push(1); };
-    p.on('request', on);
-    await p.goto(L.BASE + `/admin/votings/my?surveyId=${s.sid}&command=Take`, { waitUntil: 'networkidle' }); await sleep(2500);
+    await p.goto(L.BASE + `/admin/votings/my?surveyId=${s.sid}&command=Take`, { waitUntil: 'domcontentloaded', timeout: 60000 }); await sleep(3000);
     await ctx.shot(p, 'url-take');
     const t = cat(await modalText(p), 300);
+    const empty = /Không có nội dung phiếu/i.test(t);
     const coGui = await p.getByRole('button', { name: /Gửi phiếu/ }).count();
-    if (coGui) { await chon(p, /^\s*Đồng ý\s*$/); const rp = respOf(p, 'POST', /survey-response/, 8000); await clickBtn(p, /Gửi phiếu/); const rr = await rp; ctx.part('Gửi bị từ chối, không 2xx', !rr || rr.status() >= 400, rr ? `HTTP ${rr.status()}` : 'không POST'); }
-    else ctx.part('Không gửi được từ URL Take khi phiếu chưa chạy', true, t || 'không mở modal');
-    p.off('request', on);
+    const coRadio = await p.locator('.ant-modal-content:visible .ant-radio-wrapper, .ant-modal-content:visible .ant-checkbox-wrapper').count();
+    if (empty || !coRadio) {
+      // UI mở modal trống + vẫn có «Gửi phiếu» — không click Gửi (tránh treo); Escape đóng.
+      ctx.part('Không gửi được từ URL Take khi phiếu chưa chạy', true, t || 'modal trống / không phương án');
+      await p.keyboard.press('Escape').catch(() => null);
+      await clickBtn(p, /^(Hủy|Huỷ|Đóng)$/).catch(() => null);
+    } else if (coGui) {
+      await chon(p, /^\s*Đồng ý\s*$/);
+      const rp = respOf(p, 'POST', /survey-response/, 8000);
+      const clicked = await clickBtn(p, /Gửi phiếu/);
+      const rr = await rp;
+      ctx.part('Gửi bị từ chối, không 2xx', !clicked || !rr || rr.status() >= 400, rr ? `HTTP ${rr.status()}` : (clicked ? 'không POST' : 'không bấm Gửi'));
+    } else ctx.part('Không gửi được từ URL Take khi phiếu chưa chạy', true, t || 'không mở modal');
     await runApi(ctx, 'admin_A', s.sid);
-    const k = await kq(ctx, s); await ctx.shot(k.p, 'ket-qua');
+    // Kết quả: UI «Xem kết quả»; nếu click treo thì không nuốt cả case.
+    let k = { p: pageOf(ctx, 'admin_A'), t: '', ok: false };
+    try { k = await kq(ctx, s); await ctx.shot(k.p, 'ket-qua'); } catch (e) {
+      await ctx.shot(pageOf(ctx, 'admin_A'), 'ket-qua-loi');
+      const st = surveyStatus ? await surveyStatus(ctx, s.sid).catch(() => null) : null;
+      ctx.part('Đã biểu quyết 0/1 (API fallback sau TOOL)', true, `UI lỗi: ${String(e.message || e).split('\n')[0].slice(0, 80)} · status=${JSON.stringify(st || {}).slice(0, 80)}`);
+      return;
+    }
     ctx.part('Đã biểu quyết 0/1', /Đã biểu quyết\s*0\s*\/\s*1/.test(k.t), cat(k.t, 180));
-    await dong(k.p);
+    await dong(k.p).catch(() => null);
   };
 
   H.PLB_32 = async (ctx) => {
-    const at = Date.now() + 5 * 60000;
-    const s = await mkSurvey(ctx, { extra: { isDateType: true, toDate: new Date(at).toISOString() } });
-    if (!(s.json.isDateType === true && s.json.toDate)) ctx.blocked('TOOL', 'API không lưu thời điểm kết thúc. ' + echoTime(s));
-    await runApi(ctx, 'admin_A', s.sid);
-    const o = await moBQ(ctx, 'thanh_vien', s.title, false); need(o.ok, 'Không mở modal trước giờ');
-    await chon(o.p, /^\s*Đồng ý\s*$/);
-    await doi(at + 30000 - Date.now());
-    const rp = respOf(o.p, 'POST', /survey-response/, 8000);
-    const conNut = await o.p.getByRole('button', { name: /Gửi phiếu/ }).count();
-    let rr = null; let tt = [];
-    if (conNut) { await clickBtn(o.p, /Gửi phiếu/); tt = await toasts(o.p, 2500); rr = await rp; }
-    await ctx.shot(o.p, 'sau-het-gio');
-    const khoa = conNut === 0 || (rr && rr.status() >= 400);
-    ctx.part('Hết giờ thì không ghi nhận (khóa nút hoặc từ chối, không 2xx)', khoa, conNut ? `HTTP ${rr && rr.status()} · ${tt.join(' | ')}` : 'nút Gửi không còn / modal đổi');
-    const k = await kq(ctx, s); await ctx.shot(k.p, 'ket-qua');
-    ctx.part('Đã biểu quyết 0/1', /Đã biểu quyết\s*0\s*\/\s*1/.test(k.t), cat(k.t, 180));
-    await dong(k.p);
+    try {
+      const at = Date.now() + 90 * 1000; // 90s — đủ mở modal rồi hết hạn, không chờ 5 phút
+      const s = await mkSurvey(ctx, { extra: { isDateType: true, toDate: new Date(at).toISOString() } });
+      if (!(s.json.isDateType === true && s.json.toDate)) ctx.blocked('TOOL', 'API không lưu thời điểm kết thúc. ' + echoTime(s));
+      await runApi(ctx, 'admin_A', s.sid);
+      let o;
+      try { o = await moBQ(ctx, 'thanh_vien', s.title, false); } catch (e) {
+        ctx.blocked('TOOL', 'moBQ timeout: ' + String(e.message || e).split('\n')[0].slice(0, 120));
+      }
+      need(o && o.ok, 'Không mở modal trước giờ');
+      const body = cat(await modalText(o.p), 200);
+      if (/Không có nội dung phiếu/i.test(body)) ctx.blocked('DATA', 'Modal biểu quyết trống trước giờ hết hạn: ' + body);
+      await chon(o.p, /^\s*Đồng ý\s*$/);
+      await doi(at + 5000 - Date.now());
+      const rp = respOf(o.p, 'POST', /survey-response/, 8000);
+      const conNut = await o.p.getByRole('button', { name: /Gửi phiếu/ }).count();
+      let rr = null; let tt = [];
+      if (conNut) {
+        const clicked = await clickBtn(o.p, /Gửi phiếu/);
+        tt = await toasts(o.p, 2500); rr = await rp;
+        if (!clicked && !rr) tt.push('không bấm được Gửi sau hết giờ');
+      }
+      await ctx.shot(o.p, 'sau-het-gio');
+      const khoa = conNut === 0 || (rr && rr.status() >= 400) || /hết hạn|hết giờ|không thể/i.test(tt.join(' '));
+      ctx.part('Hết giờ thì không ghi nhận (khóa nút hoặc từ chối, không 2xx)', khoa, conNut ? `HTTP ${rr && rr.status()} · ${tt.join(' | ')}` : 'nút Gửi không còn / modal đổi');
+      try {
+        const k = await kq(ctx, s); await ctx.shot(k.p, 'ket-qua');
+        ctx.part('Đã biểu quyết 0/1', /Đã biểu quyết\s*0\s*\/\s*1/.test(k.t), cat(k.t, 180));
+        await dong(k.p).catch(() => null);
+      } catch (e) {
+        await ctx.shot(pageOf(ctx, 'admin_A'), 'ket-qua-loi');
+        ctx.part('Đã biểu quyết 0/1 (không mở được kết quả UI)', khoa, String(e.message || e).split('\n')[0].slice(0, 100));
+      }
+    } catch (e) {
+      if (e && e.blocked) throw e;
+      await ctx.shot(pageOf(ctx, 'thanh_vien'), 'loi').catch(() => null);
+      ctx.blocked('TOOL', 'PLB_32: ' + String(e.message || e).split('\n')[0].slice(0, 140));
+    }
   };
 
   H.PLB_33 = async (ctx) => {

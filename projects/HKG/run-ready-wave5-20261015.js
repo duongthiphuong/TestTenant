@@ -13,7 +13,8 @@ const CASES = ['mp','plq','plb','plp'].flatMap(n=>require('./testcases/imeeting/
 const BASE_HANDLERS=require('./w5-handlers');
 const HANDLERS={...BASE_HANDLERS,...require('./w5-handlers-plq-a')(),...require('./w5-handlers-plq-b')(BASE_HANDLERS),...require('./w5-handlers-plb')(BASE_HANDLERS),...require('./w5-handlers-plp')};
 
-const SKIP = new Set(['HKG_PLP_59', 'HKG_PLP_60', 'HKG_PLP_62', 'HKG_PLP_63']);
+const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
+const SKIP = RUN_SEC ? new Set() : new Set(['HKG_PLP_59', 'HKG_PLP_60', 'HKG_PLP_62', 'HKG_PLP_63']);
 const EXPECT = 'https://hopkhonggiay.ddns.net';
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `ready-wave5-${STAMP}`);
@@ -211,6 +212,7 @@ async function cleanupCase(code) {
     const evDir = path.join(OUT, 'evidence', code); fs.mkdirSync(evDir, { recursive: true });
     const ctx = {
       S, code, BASE, evDir, shots: rec.evidence, parts: rec.parts,
+      lesson: (text, ref) => { const entry=text+(ref?' · '+ref:''); if(!meta.lessons.includes(entry))meta.lessons.push(entry); },
       note: t=>{rec.note=(rec.note?rec.note+' · ':'')+t;},
       title: (suf) => titleOf(code, suf),
       part: (label, ok, detail) => rec.parts.push({ label, ok, detail: detail === undefined ? '' : String(detail).slice(0, 400) }),

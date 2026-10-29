@@ -208,3 +208,11 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 - Nhãn: Testcase Issue. QA chấp nhận MC_67 placeholder Lọc theo vai trò, DHP_85 chọn đơn, DBP_06 chỉ Mở rộng, DBP_69 không có ô nội dung chỉ định, LH_23 giữ ngữ cảnh, LH_25 F5 về mặc định, LH_29 theo múi giờ. Không log thiếu các hành vi mà QA không yêu cầu.
 - Đăng ký phát biểu sau gửi không được Sửa/Thu hồi/Hủy; các case DBP_29/30/50/95/96/99 đã đổi sang kiểm không có thao tác đó. Không áp quy tắc này lên diễn biến thông thường.
 - Đây là căn cứ sửa testcase, không tạo PASS mới cho phép đo chưa thực hiện.
+
+### N-24 · PE đổi đuôi `.pdf` được nhận — không phải bug (#8515 Done)
+
+**QA:** 28/10/2026 · ADO [#8515](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8515) Done · không phải bug · xóa L-113.
+
+**Triệu chứng:** Tệp nội dung PE (`MZ`) đổi đuôi `.pdf` vẫn lên lưới / File chờ; tải về còn `MZ` (TVT_48, PLQ_80 `Gia.pdf`, GME_60, TLP_80, TLT_12).
+
+**Vì sao không phải bug:** QA chốt hệ **cho nhận theo đuôi `.pdf`** (D-99). Kỳ vọng cũ «không cho nhận» (D-97) **bãi** cho nhánh PE-as-pdf. Vẫn chặn: đuôi `.exe` thật, đuôi kép `….pdf.exe`, file **0 byte**. Không log lại cùng triệu chứng.

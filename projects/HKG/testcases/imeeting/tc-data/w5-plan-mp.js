@@ -108,7 +108,7 @@ module.exports = S('HKG_MP_', 'Mẫu phiếu', [
       ['Giữ nguyên tiêu đề của chính nó, chỉ sửa Mô tả → Lưu được, không bị báo trùng với chính nó', 'P1', '[PENDING Q-HKG-169]', 'EG'],
       ['Đổi vấn đề Chọn nhiều → Biểu quyết và xóa 1 vấn đề → Lưu, mở lại đúng', 'P2', 'MPLYK_61–66'],
       ['Sửa rồi Hủy / X → lưới và nội dung mẫu như cũ', 'P2', 'MPLYK_69 · MPLYK_70'],
-      ['Sửa mẫu đã dùng để tạo phiếu → phiếu tạo trước đó không đổi nội dung', 'P2', '[PENDING Q-HKG-172]', 'EG'],
+      ['Sửa mẫu đã dùng → phiếu Bản nháp tạo từ mẫu không đổi nội dung', 'P2', 'D-97 / Q-HKG-172', 'EG'],
     ]),
   ]),
 
@@ -136,7 +136,7 @@ module.exports = S('HKG_MP_', 'Mẫu phiếu', [
       ['Không tick dòng nào → «Xóa mẫu phiếu đã chọn» mờ hoặc báo — ghi nhận', 'P3', 'mục 15 checklist', 'EG'],
     ]),
     B('EG', 'Xóa khi mẫu đang được dùng / đồng thời', [
-      ['Xóa mẫu đã dùng để tạo phiếu → ghi nhận chặn hay xóa được; phiếu đã tạo còn nguyên nội dung', 'P2', '[PENDING Q-HKG-172]'],
+      ['Xóa mẫu đã dùng để tạo phiếu → chặn xóa; phiếu đã tạo còn', 'P2', 'D-97 / Q-HKG-172'],
       ['Tab A xóa mẫu; tab B đang mở Sửa mẫu đó → Lưu → báo lỗi rõ ràng, không tạo lại mẫu', 'P3', '[PENDING Q-HKG-81]'],
     ]),
   ]),

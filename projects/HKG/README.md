@@ -633,3 +633,14 @@ QA duyệt dọn hồ sơ: [kết quả xử lý](results/catalog-disposition-20
 
 ### Xóa case đã bỏ — 28/10/2026
 - D-95: xóa 29 case Telex và kinh/vĩ độ khỏi testcase nguồn và Excel; ID không dùng lại, kết quả cũ giữ trong lịch sử. Nhắn tin phase sau vẫn giữ. [Danh sách và đối soát](results/retire-cases-20261028/REPORT.md).
+
+### QA D-96 — 28/10/2026
+- Tám case QA manual đã chuyển PASS; xóa hàng loạt mẫu chỉ hiện sau chọn, nhãn theo số dòng; giới hạn tiêu đề chặn 257 đúng.
+- Mọi case xung đột hai tab/phiên phải yêu cầu tải lại trang, áp mọi màn. [Chốt D-96](decisions.md#d-96).
+- Dựng quyền/dữ liệu và chạy lại các case phiếu; kết quả tại results/qa-confirm-20261028/.
+
+Kết quả xử lý batch QA D-96 ngày 28/10: 15/20 PASS (7 QA manual + 8 đo lại), MP15/MP66/MP77 FAIL, PLQ04/PLQ13 BLOCKED kỹ thuật. Không hỏi lại quy tắc hai tab; lỗi toast L-110 đã tạo ADO [#8512](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8512) vào Sprint 34 QA xác nhận. Chi tiết results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/BATCH-REPORT.md. Dữ liệu tạo đã xóa, đọc lại sạch.
+
+### QA D-97 — confirm phiếu B/R lượt 2 · 28/10/2026
+- Chốt Esc phải cảnh báo, chặn xóa mẫu đã dùng, emoji lưu như nhập, chặn mp4, 0 byte không upload, bỏ kéo thả PLQ_75, trình xem không bắt buộc `< >`. Chi tiết [D-97](decisions.md#d-97).
+- Catalog 2575 → 2574 sau nghỉ PLQ_75. Lượt confirm 20 case đã chốt xong (MP_62 nháp; `.exe`.pdf không nhận; PLB_31/32/35/38).

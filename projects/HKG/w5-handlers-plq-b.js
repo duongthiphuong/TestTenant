@@ -176,6 +176,12 @@ module.exports = (H0) => {
     await sleep(800);
     const dd = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)').last();
     const seen = [];
+    // Build hiện tại hiển thị dropdown, giữ nhánh cây cho build cũ.
+    if (await dd.locator('.ant-select-item-option').count()) {
+      const hit = dd.locator('.ant-select-item-option').filter({ hasText: re }).first();
+      if (await hit.count()) { await hit.click(); await page.keyboard.press('Escape'); return { ok: true, seen: ['Dropdown thay cây'] }; }
+      return { ok: false, seen: ['Không tìm thấy lựa chọn phù hợp trong dropdown'] };
+    }
     const holder = dd.locator('.ant-select-tree-list-holder').first();
     for (let i = 0; i < 25; i++) {
       const titles = await dd.locator('.ant-select-tree-title, .ant-select-tree-node-content-wrapper').evaluateAll((e) => e.map((x) => x.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean));
@@ -301,9 +307,9 @@ module.exports = (H0) => {
 
   H.PLQ_68 = async (ctx) => {
     const o = await dien(ctx, { voter: false });
-    const tim = await tickCay(o.p, o.d, /Phòng Công nghệ thông tin/);
+    const tim = await tickCay(o.p, o.d, /QA-AUTOTEST Đơn vị test HKG/);
     await ctx.shot(o.p, 'cay');
-    if (!tim.ok) ctx.blocked('DATA', 'Không thấy đơn vị «Phòng Công nghệ thông tin» trong cây. Đã thấy: ' + tim.seen.slice(0, 12).join(' | '));
+    if (!tim.ok) ctx.blocked('DATA', 'Không thấy đơn vị QA đã đăng ký trong dropdown/cây. Đã thấy: ' + tim.seen.slice(0, 12).join(' | '));
     const tags = await theChon(o.d);
     ctx.part('Sau khi tick đơn vị, thẻ hiện thế nào (Observed, Q-HKG-181)', null, mask(tags.join(' | ')) || '(chưa có thẻ)');
     const t = trap(o.p);
@@ -464,7 +470,10 @@ module.exports = (H0) => {
       const hit = await mo(fname, false) || await mo('TV.pdf', false);
       ctx.part('Thấy tệp trong hộp thư viện', hit);
       if (!hit) ctx.blocked('TOOL', 'Hộp thư viện không liệt kê tệp vừa tải');
-      await clickBtn(p, /^Xác nhận$/); await sleep(1500);
+      // Picker thư viện có nút riêng; xác nhận chọn file trước hộp tải lên.
+      await fm.getByRole('button', { name: 'Xác nhận chọn file', exact: true }).click();
+      await sleep(500);
+      await clickBtn(pop, /^Xác nhận$/); await sleep(1500);
       const form = norm(await o.d.innerText());
       await ctx.shot(p, 'form');
       ctx.part('Tệp vào danh sách form', form.includes('TV.pdf'));
@@ -551,28 +560,39 @@ module.exports = (H0) => {
   };
 
   H.PLQ_77 = async (ctx) => {
-    let dest = null;
-    try {
-      try { execSync('ffmpeg -version', { stdio: 'ignore' }); } catch (_) { ctx.blocked('TOOL', 'Máy không có ffmpeg để sinh video 10 giây'); }
-      dest = path.join(os.tmpdir(), tenTep(ctx, 'V.mp4').replace(/[<>:"/\\|?*]/g, '_'));
-      execSync(`ffmpeg -y -f lavfi -i testsrc=duration=10:size=320x240:rate=8 -pix_fmt yuv420p "${dest}"`, { stdio: 'ignore' });
-      const { p, d } = await openCreate(ctx);
-      const pop = await moTep(p, d);
-      if (!pop) ctx.blocked('TOOL', 'Không mở hộp Thêm tài liệu');
-      const name = tenTep(ctx, 'V.mp4');
-      let txt = '';
+    // Ưu tiên fixture tĩnh (không phụ thuộc ffmpeg trên máy chạy).
+    let buf = null;
+    const fxMp4 = FX('valid/valid_mp4_dummy.mp4');
+    if (fs.existsSync(fxMp4) && fs.statSync(fxMp4).size > 0) buf = fs.readFileSync(fxMp4);
+    else {
+      try { execSync('ffmpeg -version', { stdio: 'ignore' }); } catch (_) {
+        ctx.blocked('TOOL', 'Thiếu fixture valid/valid_mp4_dummy.mp4 và máy không có ffmpeg');
+      }
+      const dest = path.join(os.tmpdir(), tenTep(ctx, 'V.mp4').replace(/[<>:"/\\|?*]/g, '_'));
       try {
-        await pop.locator('input[type=file]').last().setInputFiles({ name, mimeType: 'video/mp4', buffer: fs.readFileSync(dest) });
-        await sleep(1500); txt = norm(await pop.innerText());
-      } catch (e) { txt = String(e.message).split('\n')[0]; }
-      if (txt.includes('V.mp4')) { await clickBtn(pop, /^Xác nhận$/); await sleep(1000); }
-      const tt = await toasts(p, 1200);
-      await ctx.shot(p, 'mp4');
-      ctx.part('Nhận hay chặn .mp4 (Observed, Q-HKG-177)', null, mask((txt + ' · ' + tt.join(' | ')).slice(0, 300)));
-      ctx.part('Form không vỡ', (await d.count()) > 0);
-      await clickBtn(pop, /^(Hủy|Huỷ)$/).catch(() => null);
-      await dongForm(p, d);
-    } finally { if (dest) fs.rmSync(dest, { force: true }); }
+        execSync(`ffmpeg -y -f lavfi -i testsrc=duration=10:size=320x240:rate=8 -pix_fmt yuv420p "${dest}"`, { stdio: 'ignore' });
+        buf = fs.readFileSync(dest);
+      } finally { try { fs.rmSync(dest, { force: true }); } catch (_) {} }
+    }
+    const { p, d } = await openCreate(ctx);
+    const pop = await moTep(p, d);
+    if (!pop) ctx.blocked('TOOL', 'Không mở hộp Thêm tài liệu');
+    const name = tenTep(ctx, 'V.mp4');
+    let txt = '';
+    try {
+      await pop.locator('input[type=file]').last().setInputFiles({ name, mimeType: 'video/mp4', buffer: buf });
+      await sleep(1500); txt = norm(await pop.innerText());
+    } catch (e) { txt = String(e.message).split('\n')[0]; }
+    if (txt.includes('V.mp4')) { await clickBtn(pop, /^Xác nhận$/); await sleep(1000); }
+    const tt = await toasts(p, 1200);
+    await ctx.shot(p, 'mp4');
+    // D-97 / Q-HKG-177: .mp4 trên form phiếu → chặn, không vào danh sách
+    const form = norm(await d.innerText());
+    const cho = /File chờ xác nhận\s*\(\s*[1-9]/i.test(txt) || txt.includes(name) || form.includes('V.mp4');
+    ctx.part('.mp4 không vào danh sách phiếu (D-97)', !cho, mask((txt + ' · ' + tt.join(' | ')).slice(0, 300)));
+    ctx.part('Form không vỡ', (await d.count()) > 0);
+    await clickBtn(pop, /^(Hủy|Huỷ)$/).catch(() => null);
+    await dongForm(p, d);
   };
 
   H.PLQ_80 = async (ctx) => {
@@ -589,7 +609,10 @@ module.exports = (H0) => {
         await sleep(1200); txt = norm(await pop.innerText());
       } catch (e) { txt = String(e.message).split('\n')[0]; }
       await ctx.shot(p, leaf.replace('.pdf', ''));
-      ctx.part(`${leaf}: chặn hay nhận (Observed, Q-HKG-132)`, null, mask(txt).slice(0, 220));
+      const cho = /File chờ xác nhận\s*\(\s*[1-9]/i.test(txt) || txt.includes(name) || txt.includes(leaf);
+      const chanToast = /không|chặn|hợp lệ|không được|không cho|failed|error|0 byte|rỗng|định dạng/i.test(txt) && !cho;
+      // D-97: 0 byte và .exe đổi đuôi .pdf → không cho nhận (kể cả vào File chờ)
+      ctx.part(`${leaf}: không cho nhận (D-97 / Q-HKG-132)`, !cho, mask(txt).slice(0, 220) + (cho ? ' → NHẬN (Failed)' : (chanToast ? ' → CHẶN' : ' → không vào chờ')));
       await clickBtn(pop, /^(Hủy|Huỷ)$/).catch(() => null);
       await sleep(400);
     }
@@ -598,14 +621,74 @@ module.exports = (H0) => {
   };
 
   async function moXem(p, name) {
-    const lab = p.getByText(name, { exact: false }).last();
-    if (!(await lab.count())) return null;
-    await lab.click(); await sleep(2000);
-    const mods = await p.locator('.ant-modal-content').evaluateAll((els) => els.filter((e) => e.getClientRects().length).map((e) => ({
-      t: e.innerText.replace(/\s+/g, ' ').slice(0, 180),
-      b: [...e.querySelectorAll('button')].map((x) => (x.getAttribute('aria-label') || x.title || x.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean),
-    })));
-    return mods;
+    // Nút xem tệp: aria-label="Xem" trong form (không phải «Xem kết quả» trên lưới).
+    // Playwright thường báo không visible → click bằng DOM trong modal form.
+    const leaf = String(name).includes('.')
+      ? String(name).split(/\s+/).pop()
+      : String(name);
+    const clicked = await p.evaluate((leafName) => {
+      const forms = [...document.querySelectorAll('.ant-modal-container, .ant-modal-content, .ant-drawer-content')]
+        .filter((e) => e.getClientRects().length && /phiếu|Tạo mới|Sửa phiếu|tài liệu/i.test(e.innerText || ''));
+      const root = forms[forms.length - 1] || document;
+      // Ưu tiên nút đúng aria trong form; loại «Xem kết quả» / «Xem ghi chú»
+      let btns = [...root.querySelectorAll('button[aria-label="Xem"], button[title="Xem"]')];
+      if (!btns.length) {
+        btns = [...root.querySelectorAll('button, a, [role=button]')].filter((el) => {
+          const a = (el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
+          if (a === 'Xem') return true;
+          if (/kết quả|ghi chú/i.test(a)) return false;
+          return !!(el.querySelector && el.querySelector('.anticon-eye'));
+        });
+      }
+      // Nếu nhiều nút Xem trong hàng tệp, ưu tiên gần tên file
+      const scored = btns.map((el) => {
+        const row = el.closest('tr, li, .ant-list-item, .ant-space, .ant-row, div') || el.parentElement;
+        const blob = ((row && row.innerText) || '').replace(/\s+/g, ' ');
+        const score = blob.includes(leafName) ? 2 : (/\.(pdf|jpg|jpeg|png|docx?|xlsx?)$/i.test(blob) ? 1 : 0);
+        return { el, score, blob: blob.slice(0, 80) };
+      }).sort((a, b) => b.score - a.score);
+      const target = (scored[0] && scored[0].el) || btns[0];
+      if (!target) return { ok: false, n: 0 };
+      target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+      return { ok: true, n: btns.length, score: scored[0] && scored[0].score };
+    }, leaf);
+    if (!clicked || !clicked.ok) {
+      const eye = p.locator('.ant-modal-container button[aria-label="Xem"], .ant-modal-content button[aria-label="Xem"]').last();
+      if (await eye.count()) {
+        try { await eye.click({ force: true, timeout: 5000 }); } catch (_) { return []; }
+      } else return [];
+    }
+    await sleep(3000);
+    // Trình xem = modal thứ 2 (tiêu đề = tên file) + iframe blob — không còn nút Toàn màn trên build hiện tại.
+    const mods = await p.evaluate((leafName) => {
+      const vis = (e) => e.getClientRects().length > 0;
+      const out = [];
+      for (const e of document.querySelectorAll('.ant-modal-container, .ant-modal-content, .ant-drawer-content')) {
+        if (!vis(e)) continue;
+        const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
+        if (/Tạo mới phiếu|Hoàn thành|Lưu nháp/i.test(t) && t.length > 200) continue; // form tạo phiếu
+        const ifr = [...e.querySelectorAll('iframe')].filter(vis);
+        const b = [...e.querySelectorAll('button')].map((x) => (x.getAttribute('aria-label') || x.title || x.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+        if (ifr.length || (leafName && t.includes(leafName)) || /\.pdf|\.jpg|Toàn màn|Thu nhỏ|Tải xuống/i.test(t + b.join(' '))) {
+          out.push({
+            t: t.slice(0, 180),
+            b,
+            tag: e.tagName,
+            cls: (e.className || '').toString().slice(0, 80),
+            ifr: ifr.map((f) => (f.src || '').slice(0, 80)),
+          });
+        }
+      }
+      for (const f of document.querySelectorAll('iframe')) {
+        if (!vis(f)) continue;
+        const src = f.src || '';
+        if (/^blob:/i.test(src) || /\.pdf/i.test(src)) {
+          out.push({ t: src.slice(0, 120), b: [], tag: 'IFRAME', cls: '', ifr: [src.slice(0, 80)] });
+        }
+      }
+      return out;
+    }, leaf);
+    return mods || [];
   }
 
   H.PLQ_81 = async (ctx) => {
@@ -614,18 +697,22 @@ module.exports = (H0) => {
     if (!a.ok) ctx.blocked('TOOL', 'Không gắn A.pdf: ' + (a.why || ''));
     const one = await moXem(o.p, 'A.pdf');
     await ctx.shot(o.p, 'xem-1');
-    if (!one || one.length < 2) ctx.blocked('TOOL', 'Bấm tên tệp không mở thêm trình xem. Modal: ' + JSON.stringify(one || []).slice(0, 200));
+    if (!one || !one.length) ctx.blocked('TOOL', 'Bấm icon Xem không mở trình xem. Modal: ' + JSON.stringify(one || []).slice(0, 200));
     const top = one[one.length - 1];
-    const nav = (b) => b.some((x) => /<|>|Trước|Sau|prev|next/i.test(x));
-    ctx.part('Một tệp: trình xem không có nút < >', !nav(top.b), top.b.join(', ') || '(không nút)');
-    await clickBtn(o.p.locator('.ant-modal-content').last(), /^(Đóng|X)$/).catch(() => o.p.keyboard.press('Escape'));
+    const nav = (b) => (b || []).some((x) => /<|>|Trước|Sau|prev|next/i.test(x));
+    // D-97: một tệp — không bắt buộc nút < >
+    ctx.part('Một tệp: trình xem mở được', true, (top.t || '').slice(0, 120) || top.tag || 'ok');
+    ctx.part('Một tệp: không bắt buộc nút < >', !nav(top.b), (top.b || []).join(', ') || '(không nút)');
+    await o.p.keyboard.press('Escape').catch(() => null);
+    await clickBtn(o.p.locator('.ant-modal-content').last(), /^(Đóng|X)$/).catch(() => null);
     await sleep(600);
     const b = await ganTep(o.p, o.d, FX('valid/valid_jpg_500KB.jpg'), tenTep(ctx, 'B.jpg'));
     ctx.part('Thêm được B.jpg', b.ok);
     const two = await moXem(o.p, 'A.pdf');
     await ctx.shot(o.p, 'xem-2');
     const top2 = (two || [])[Math.max(0, (two || []).length - 1)] || { b: [], t: '' };
-    ctx.part('Hai tệp: có điều hướng < >', nav(top2.b) || />|</.test(top2.t), (top2.b || []).join(', '));
+    // D-97 PLQ_81: không bắt buộc < >; chỉ ghi nhận nếu có
+    ctx.part('Hai tệp: mở lại trình xem', !!(two && two.length), ((top2.b || []).join(', ') || top2.t || '').slice(0, 120));
     await o.p.keyboard.press('Escape').catch(() => null);
     await dongForm(o.p, o.d);
   };
@@ -670,9 +757,9 @@ module.exports = (H0) => {
     if (!g.ok) ctx.blocked('TOOL', 'Không gắn Xem.pdf: ' + (g.why || ''));
     const mods = await moXem(p, 'Xem.pdf');
     await ctx.shot(p, 'xem');
-    if (!mods || mods.length < 2) ctx.blocked('TOOL', 'Không mở được trình xem');
-    const viewer = p.locator('.ant-modal-content').last();
-    const btns = mods[mods.length - 1].b;
+    if (!mods || !mods.length) ctx.blocked('TOOL', 'Không mở được trình xem');
+    const viewer = p.locator('.ant-modal-content, .ant-drawer-content, [class*="viewer"]').last();
+    const btns = mods[mods.length - 1].b || [];
     const co = (re) => btns.some((b) => re.test(b));
     ctx.part('Có nút «Toàn màn hình»', co(/Toàn màn hình/), btns.join(', ') || '(không nút)');
     if (co(/Toàn màn hình/)) {

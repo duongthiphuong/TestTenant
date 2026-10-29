@@ -11,7 +11,8 @@ const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'p
 const CASES = require('./testcases/imeeting/tc-data/plp');
 const HANDLERS = require('./w5-handlers-plp');
 
-const SKIP = new Set(['HKG_PLP_59', 'HKG_PLP_60', 'HKG_PLP_62', 'HKG_PLP_63']);
+const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
+const SKIP = RUN_SEC ? new Set() : new Set(['HKG_PLP_59', 'HKG_PLP_60', 'HKG_PLP_62', 'HKG_PLP_63']);
 const EXPECT = 'https://hopkhonggiay.ddns.net';
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `w5-plp-${STAMP}`);

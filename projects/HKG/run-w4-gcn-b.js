@@ -28,7 +28,7 @@ if (!selfOk) {
 }
 
 const L = require('./w3-lib');
-const { Form } = require('./w4-form');
+const { Form, toastOf } = require('./w4-form');
 const CASES = require('./testcases/imeeting/tc-data/gcn');
 
 const RUN = L.RUN_ID;
@@ -492,15 +492,17 @@ async function main() {
   if (!local.ok) { writeReport('**Dụng cụ đo không đạt (E-01a) — không chạy batch.**'); process.exit(2); }
   try { FP.commit = execSync('git rev-parse --short HEAD', { cwd: __dirname }).toString().trim(); } catch (_) { FP.commit = '?'; }
 
-  const scope = CASES.filter((c) => { const n = numOf(c.id); return n >= 61 && n <= 118; });
+  const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',').map((s) => s.trim()).filter(Boolean)) : null;
+  const scope = CASES.filter((c) => { const n = numOf(c.id); return n >= 61 && n <= 118; }).filter((c) => !ONLY || ONLY.has(c.id));
   const security = scope.filter(isSecurity);
-  const skipped = scope.filter((c) => MEASURED[c.id] && !isSecurity(c));
-  const todo = scope.filter((c) => !isSecurity(c) && !MEASURED[c.id]);
-  console.log(`[môi trường] ${L.BASE} · phạm vi ${scope.length} · security ${security.length} · đã đo ${skipped.length} · sẽ chạy ${todo.length}`);
+  const skipped = scope.filter((c) => !ONLY && MEASURED[c.id] && !isSecurity(c));
+  const todo = scope.filter((c) => !isSecurity(c) && (ONLY ? ONLY.has(c.id) : !MEASURED[c.id]));
+  console.log(`[môi trường] ${L.BASE} · phạm vi ${scope.length} · security ${security.length} · đã đo ${skipped.length} · sẽ chạy ${todo.length}${ONLY ? ' · ONLY=' + [...ONLY].join(',') : ''}`);
   for (const c of security) rec(c.id, 'NOT-RUN', { title: c.caseName, priority: c.priority, cause: 'GATE', actual: `${c.id}: lane security / XSS — lượt này không gọi tên lane security.` });
   for (const c of skipped) rec(c.id, 'NOT-RUN', { title: c.caseName, priority: c.priority, cause: 'ALREADY', actual: `${c.id}: đã có kết quả đo mới nhất tại ${MEASURED[c.id].run} (${MEASURED[c.id].status}) — không đo lại.` });
 
-  BROWSER = await L.chromium.launch({ headless: true });
+  const headed = process.env.HEADED === '1' || process.env.HEADED === 'true';
+  BROWSER = await L.chromium.launch({ headless: !headed, slowMo: headed ? 80 : 0 });
   let meeting = null;
   let meetingB = null;
   try {
@@ -535,7 +537,16 @@ async function main() {
     const p4 = await D.pick(D.selectOf(iTv, 'chuanBi'), 'QA-AUTOTEST Thành viên');
     await addNamed(D, nm('GCNB', 'CĐ-TL'));
     await D.upload(fx('valid/valid_pdf_2trang.pdf', nm('GCNB', 'TL1.pdf')));
-    const saved = await D.save();
+    // HEADED_PAUSE_SAVE=1 mới dừng ở Lưu form Tài liệu; mặc định headed chạy tới màn ghi chú.
+    let saved = '';
+    if (headed && process.env.HEADED_PAUSE_SAVE === '1') {
+      console.log('\n>>> HEADED: dừng trước Lưu form Tài liệu — sửa tay rồi Resume Inspector.\n');
+      await ADM.page.pause();
+      saved = await toastOf(ADM.page);
+      if (!/thành công/i.test(saved)) saved = await D.save();
+    } else {
+      saved = await D.save();
+    }
     await D.closeConfirm().catch(() => null);
     if (!/thành công/i.test(saved) || !p2.ok || !p4.ok) {
       throw new Error('DATA: dựng chủ đề không xong: toast «' + saved + '» duyệtCT=' + p1.ok + ' chuẩnBịCT=' + p2.ok + ' duyệtTV=' + p3.ok + ' chuẩnBịTV=' + p4.ok);
@@ -1149,30 +1160,49 @@ async function main() {
         if (!/join=1/.test(p2.url())) await safeWait(p2, /Tham gia phiên họp/);
         await p2.waitForTimeout(2000);
         await openNotes(p2);
-        await clickRow(P, goc, 'edit|sửa|chỉnh');
-        await clickRow(p2, goc, 'edit|sửa|chỉnh');
-        await setComposer(p2, t2);
-        await composerBtn(p2, 'ok');
-        await p2.waitForTimeout(1000);
-        const toast2 = await L.toastPoll(p2, 6);
-        await setComposer(P, t1);
-        await composerBtn(P, 'ok');
-        await P.waitForTimeout(1000);
-        const toast1 = await L.toastPoll(P, 6);
-        ev.push(await shot(P, id, 'tab1'));
-        ev.push(await shot(p2, id, 'tab2'));
-        await reloadNotes(P, meeting.id);
-        await reloadNotes(p2, meeting.id);
-        const n1 = await countText(P, 'GCN_118');
-        const has1 = await countText(P, t1);
-        const has2 = await countText(P, t2);
-        const has0 = await countText(P, goc);
-        ev.push(await shot(P, id, 'sau-f5'));
-        const one = (has1 > 0) !== (has2 > 0) && has0 === 0;
-        rec(id, one && n1 === 1 ? 'PASS' : (n1 === 0 ? 'FAIL' : 'FAIL'), {
-          title: meta(id).caseName, priority: meta(id).priority, evidence: ev,
-          actual: `${id}: toast tab2 «${toast2}»; toast tab1 «${toast1}»; sau F5 số dòng GCN_118=${n1}; tab1=${has1 > 0}; tab2=${has2 > 0}; còn gốc=${has0 > 0}. Bản thắng: ${has1 && !has2 ? 'tab1' : has2 && !has1 ? 'tab2' : 'không tách được'}.`,
-        });
+        if (headed) {
+          console.log('\n>>> HEADED GCN_118: panel Ghi chú đã mở ở 2 tab cửa sổ chu_tri (cùng phiên); đã có ghi chú gốc.');
+          console.log('>>> Bỏ qua cửa sổ admin_A (seed) và thanh_vien (canary) — chỉ thao tác 2 tab chu_tri.');
+          console.log('>>> Bạn: sửa/lưu đè 2 tab → F5 → xem còn đúng 1 ghi chú. Xong → Resume Inspector.\n');
+          await P.pause();
+          ev.push(await shot(P, id, 'tab1-manual'));
+          ev.push(await shot(p2, id, 'tab2-manual'));
+          await reloadNotes(P, meeting.id).catch(() => null);
+          const n1 = await countText(P, 'GCN_118');
+          const has1 = await countText(P, t1);
+          const has2 = await countText(P, t2);
+          const has0 = await countText(P, goc);
+          ev.push(await shot(P, id, 'sau-f5-manual'));
+          rec(id, 'RECORDED', {
+            title: meta(id).caseName, priority: meta(id).priority, evidence: ev,
+            actual: `${id}: QA headed thủ công. Sau pause/F5: số dòng GCN_118=${n1}; thấy tab1=${has1 > 0}; tab2=${has2 > 0}; còn gốc=${has0 > 0}.`,
+          });
+        } else {
+          await clickRow(P, goc, 'edit|sửa|chỉnh');
+          await clickRow(p2, goc, 'edit|sửa|chỉnh');
+          await setComposer(p2, t2);
+          await composerBtn(p2, 'ok');
+          await p2.waitForTimeout(1000);
+          const toast2 = await L.toastPoll(p2, 6);
+          await setComposer(P, t1);
+          await composerBtn(P, 'ok');
+          await P.waitForTimeout(1000);
+          const toast1 = await L.toastPoll(P, 6);
+          ev.push(await shot(P, id, 'tab1'));
+          ev.push(await shot(p2, id, 'tab2'));
+          await reloadNotes(P, meeting.id);
+          await reloadNotes(p2, meeting.id);
+          const n1 = await countText(P, 'GCN_118');
+          const has1 = await countText(P, t1);
+          const has2 = await countText(P, t2);
+          const has0 = await countText(P, goc);
+          ev.push(await shot(P, id, 'sau-f5'));
+          const one = (has1 > 0) !== (has2 > 0) && has0 === 0;
+          rec(id, one && n1 === 1 ? 'PASS' : (n1 === 0 ? 'FAIL' : 'FAIL'), {
+            title: meta(id).caseName, priority: meta(id).priority, evidence: ev,
+            actual: `${id}: toast tab2 «${toast2}»; toast tab1 «${toast1}»; sau F5 số dòng GCN_118=${n1}; tab1=${has1 > 0}; tab2=${has2 > 0}; còn gốc=${has0 > 0}. Bản thắng: ${has1 && !has2 ? 'tab1' : has2 && !has1 ? 'tab2' : 'không tách được'}.`,
+          });
+        }
         await purgeNotes(P, 'GCN_118').catch(() => null);
         await p2.close().catch(() => null);
       }

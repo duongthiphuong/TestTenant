@@ -18,7 +18,8 @@ const FP = { url: W.BASE, commit: sha, runId: W.RUN_ID, token: TOKEN, start: new
 const ONLY = new Set((process.argv[2] || '').split(',').map((s) => s.trim()).filter(Boolean));
 const selected = (id) => !ONLY.size || ONLY.has(id);
 const PAGE_KEY = ONLY.size === 1 && ONLY.has('HKG_DSP_22') ? 'DSP_22' : 'DSP_17';
-const SKIP_SEC = new Set(['HKG_DSP_85', 'HKG_DSP_86', 'HKG_DSP_51']);
+const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
+const SKIP_SEC = RUN_SEC ? new Set() : new Set(['HKG_DSP_85', 'HKG_DSP_86', 'HKG_DSP_51']);
 const MEASURED = new Set(['PASS', 'FAIL', 'BLOCKED', 'RECORDED', 'OBSERVED']);
 let admin, quanly, browser, stopped = '', daySeq = 20;
 const lessons = [];
@@ -405,7 +406,7 @@ async function phaseStatic() {
 }
 
 async function phaseSearch() {
-  if (!['HKG_DSP_39', 'HKG_DSP_40', 'HKG_DSP_41', 'HKG_DSP_42', 'HKG_DSP_45', 'HKG_DSP_46', 'HKG_DSP_49', 'HKG_DSP_52', 'HKG_DSP_53', 'HKG_DSP_54', 'HKG_DSP_10', 'HKG_DSP_48', 'HKG_DSP_13'].some(selected)) return;
+  if (!['HKG_DSP_39', 'HKG_DSP_40', 'HKG_DSP_41', 'HKG_DSP_42', 'HKG_DSP_45', 'HKG_DSP_46', 'HKG_DSP_49', 'HKG_DSP_51', 'HKG_DSP_52', 'HKG_DSP_53', 'HKG_DSP_54', 'HKG_DSP_10', 'HKG_DSP_48', 'HKG_DSP_13'].some(selected)) return;
   const p = admin.page;
   const t39 = T('DSP_39', ' Giao ban tuần'); const t40 = T('DSP_40', ' Họp rà soát'); const t41 = T('DSP_41');
   const t45 = T('DSP_45'); const t10raw = (T('DSP_10') + ' '); const t10 = (t10raw + 'Họp '.repeat(200)).slice(0, 500);
@@ -456,6 +457,15 @@ async function phaseSearch() {
     const i = searchBox(p); await i.focus(); await p.keyboard.press('Control+A'); await p.keyboard.press('Control+V'); await i.press('Enter'); await p.waitForTimeout(2000);
     const st = await listState(p); const ev = await shot(p, 'HKG_DSP_49', 'ket-qua');
     return judge(st.rows.some((r) => r.includes(t45)), `dán Ctrl+V → ${st.n} dòng · có phiên=${st.rows.some((r) => r.includes(t45))}`, ev);
+  });
+  if (RUN_SEC) await runCase('HKG_DSP_51', async () => {
+    const errs = [];
+    p.on('pageerror', (e) => errs.push(String(e).slice(0, 80)));
+    await typeSearch(p, '<b>x</b><img src=x onerror=alert(1)>');
+    const st = await listState(p);
+    const injected = await p.evaluate(() => !!document.querySelector('img[src="x"]'));
+    const ev = await shot(p, 'HKG_DSP_51', 'ket-qua');
+    return judge(!injected && !errs.length, `lane security · từ khóa thẻ HTML → ${st.n} dòng · <img src=x> trong DOM=${injected} · pageerror=${errs.length}`, ev);
   });
   await runCase('HKG_DSP_52', async () => {
     const pre = await need('45', 'HKG_DSP_52')(); if (pre) return pre;
@@ -1152,7 +1162,10 @@ function writeReport() {
   } finally {
     await cleanupAll();
     try { await phaseLogout(); } catch (e) { if (!R.some((r) => r.id === 'HKG_DSP_87')) rec('HKG_DSP_87', 'BLOCKED', String(e.message).slice(0, 160), null, { blockedCause: 'TOOL' }); }
-    if (!R.some((r) => r.id === 'HKG_DSP_51')) rec('HKG_DSP_51', 'NOT-RUN', 'XSS (thẻ HTML) — NOT-RUN, không chạy', null);
+    if (!R.some((r) => r.id === 'HKG_DSP_51')) {
+      if (RUN_SEC && selected('HKG_DSP_51')) rec('HKG_DSP_51', 'BLOCKED', 'Lane security bật nhưng chưa đo được XSS tìm kiếm trong phaseSearch', null, { blockedCause: 'TOOL' });
+      else rec('HKG_DSP_51', 'NOT-RUN', 'XSS (thẻ HTML) — NOT-RUN, không chạy (chưa gọi --security)', null);
+    }
     fillMissing();
     FP.end = new Date().toISOString();
     writeReport();

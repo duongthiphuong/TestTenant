@@ -117,17 +117,17 @@ const CASES = [
       ['Ở Network đọc request đăng nhập vừa gửi (phương thức, mã HTTP)', 'Mã HTTP không phải 5xx (chép mã); thân phản hồi không có stack trace / tên bảng'],
       DONG_AN], 'Negative'),
 
-  t('HKG_DN_17', 'Tên đăng nhập của `thanh_vien` có khoảng trắng đầu / cuối + mật khẩu đúng → ghi nhận cắt khoảng trắng (vào app) hay báo sai', PD('thanh_vien'), TD_DUNG('thanh_vien') + ' · tên gõ thêm 2 dấu cách đầu và 2 dấu cách cuối',
+  t('HKG_DN_17', 'Tên đăng nhập có khoảng trắng đầu / cuối + mật khẩu đúng → cắt khoảng trắng rồi vào app', PD('thanh_vien'), TD_DUNG('thanh_vien') + ' · tên gõ thêm 2 dấu cách đầu và 2 dấu cách cuối',
     [[MO_DN, OK_FORM],
       'Ô tên đăng nhập gõ 2 dấu cách + tên đăng nhập của `thanh_vien` + 2 dấu cách → ô mật khẩu gõ mật khẩu đúng của `thanh_vien`',
-      [BAM, GHI('Q-HKG-235', 'tên có khoảng trắng đầu / cuối: cắt rồi vào app, hay báo sai') + '. ' + MOT_LAN],
-      'Nếu đã vào app: ' + KET + '. Nếu báo sai: ' + DONG_AN], 'Exploratory'),
+      [BAM, 'Vào app (D-31 R-8 / D-98 / L-118/#8520 — trim). Báo sai / không vào → Failed. ' + MOT_LAN],
+      KET], 'Negative'),
 
-  t('HKG_DN_18', 'Tên đăng nhập của `thanh_vien` đổi HOA / thường + mật khẩu đúng → ghi nhận vào app hay báo sai', PD('thanh_vien'), TD_DUNG('thanh_vien') + ' · tên gõ toàn chữ HOA',
+  t('HKG_DN_18', 'Tên đăng nhập đổi HOA / thường + mật khẩu đúng → vào app (không phân biệt HOA/thường)', PD('thanh_vien'), TD_DUNG('thanh_vien') + ' · tên gõ toàn chữ HOA',
     [[MO_DN, OK_FORM],
       'Ô tên đăng nhập gõ tên đăng nhập của `thanh_vien` viết toàn chữ HOA → ô mật khẩu gõ mật khẩu đúng của `thanh_vien`',
-      [BAM, GHI('Q-HKG-235', 'tên đăng nhập có phân biệt HOA / thường không') + '. ' + MOT_LAN],
-      'Nếu đã vào app: ' + KET + '. Nếu báo sai: ' + DONG_AN], 'Exploratory'),
+      [BAM, 'Vào app (D-31 R-8 / D-98: không phân biệt HOA/thường — đã đo khớp kỳ vọng → PASS, không hỏi lại). Không vào → Failed. ' + MOT_LAN],
+      KET], 'Positive'),
 
   t('HKG_DN_19', 'Email giả của `thanh_vien` (D-22) thay tên đăng nhập + mật khẩu đúng → ghi nhận vào app hay báo sai', PD('thanh_vien'), TD_DUNG('thanh_vien') + ' · email giả = tên đăng nhập của `thanh_vien` + `@qa-autotest.local` (quy tắc D-22, ghép lúc chạy)',
     [[MO_DN, OK_FORM],

@@ -90,7 +90,7 @@ module.exports = S('HKG_TVT_', 'Thư viện tài liệu', [
       ['Tệp hai đuôi `hoa-don.pdf.exe` → bị chặn như `.exe`', 'P1', 'checklist mục 10.1 «Hai đuôi»', 'EG'],
       ['Đuôi ngoài `accept` nhưng không nguy hiểm (`.csv`) → ghi nhận chặn hay nhận', 'P2', '[PENDING Q-HKG-212]'],
       ['Đuôi viết hoa `.PDF` → ghi nhận nhận như `.pdf`', 'P2', '[PENDING Q-HKG-212]'],
-      ['Nội dung tệp chạy được (PE) đổi đuôi `.pdf` → ghi nhận hệ thống kiểm nội dung hay chỉ kiểm đuôi', 'P2', '[PENDING Q-HKG-212]', 'EG'],
+      ['Nội dung tệp chạy được (PE) đổi đuôi `.pdf` → cho nhận theo đuôi', 'P2', 'D-99 / N-24 / #8515 Done', 'EG'],
     ]),
     B('BVA/EG', 'Dung lượng & số tệp', [
       ['Tệp 0 byte (`empty_pdf_0B.pdf`) → ghi nhận chặn / nhận, chữ báo', 'P2', '[PENDING Q-HKG-212]'],

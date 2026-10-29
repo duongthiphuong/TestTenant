@@ -364,11 +364,11 @@ module.exports = [
     ['Mở lại URL đã chép (F5)', 'Ghi còn «Đồng ý ủy quyền» không'],
     ['Nếu còn: bấm «Đồng ý ủy quyền»', 'Ghi nhận (mục 16 — chuyển trạng thái ngược chưa có spec): chép trạng thái sau thao tác và thông báo; không chấm Pass/Fail; ' + SAN + '; ' + SC3_UQ],
   ], 'State transition'),
-  t('HKG_UQ_43', 'Từ chối ủy quyền sau khi đã Đồng ý — ghi nhận', P_NHAN, TD('UQ_43', ' · lý do ' + LY('UQ_43')), CB('UQ_43'), [
+  t('HKG_UQ_43', 'Sau Đồng ý ủy quyền → không còn «Từ chối ủy quyền»', P_NHAN, TD('UQ_43', ' · lý do ' + LY('UQ_43')), CB('UQ_43'), [
     UQ('thanh_vien', 'UQ_43', NUQ),
     [DONGY('nguoi_uy_quyen', 'UQ_43'), '«Tham gia»'],
-    [DOCTT, 'Ghi còn «Từ chối ủy quyền» không'],
-    ['Nếu còn: bấm «Từ chối ủy quyền» → nhập lý do `QA-AUTOTEST UQ_43 <RUN_ID> từ chối` → Gửi', 'Ghi nhận (mục 16 — chuyển trạng thái ngược chưa có spec): chép trạng thái sau thao tác, lịch còn phiên không; không chấm Pass/Fail; ' + SAN + '; ' + SC3_UQ],
+    [DOCTT, 'Không còn «Từ chối ủy quyền» (D-101 / L-09/#8316, cùng UQ_30). Còn nút → Failed'],
+    ['Nếu còn «Từ chối ủy quyền»: bấm → nhập lý do `QA-AUTOTEST UQ_43 <RUN_ID> từ chối` → Gửi — chép trạng thái (bằng chứng FAIL)', 'Không được Từ chối sau Đồng ý; từ chối được / trạng thái đổi → Failed; ' + SAN + '; ' + SC3_UQ],
   ], 'State transition'),
   t('HKG_UQ_44', 'Đồng ý ủy quyền khi phiên đã Đang diễn ra — ghi nhận', P_NHAN.concat([PRE_BD]), TD('UQ_44', ' · phiên hôm nay'), CB_NAY('UQ_44'), [
     UQ('thanh_vien', 'UQ_44', NUQ),

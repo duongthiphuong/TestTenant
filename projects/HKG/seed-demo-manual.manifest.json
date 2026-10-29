@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "target": "https://hopkhonggiay.ddns.net",
+  "title": "Demo HDSD - Ban Chỉ đạo CCHC tháng 10/2026",
+  "accounts": [
+    {
+      "alias": "admin_A",
+      "user": "admin",
+      "roleLabel": "Admin hệ thống",
+      "id": "2e70243a-dd46-a54d-5aab-3e91022cd3f7"
+    },
+    {
+      "alias": "chu_tri",
+      "user": "QA_chutri",
+      "roleLabel": "Chủ trì",
+      "id": "bf73243a-d4fa-27c9-5708-5dac275a0adc"
+    },
+    {
+      "alias": "thu_ky",
+      "user": "QA_TK",
+      "roleLabel": "Thư ký",
+      "id": "bf73243a-40fd-00bb-57fd-20604227ccad"
+    },
+    {
+      "alias": "quan_tri",
+      "user": "QA_qtri",
+      "roleLabel": "Người quản trị cuộc họp (role hệ «Quản trị phiên họp»)",
+      "id": "bf73243a-f5fe-6b2e-8818-47f67af7f9ce"
+    },
+    {
+      "alias": "nguoi_duyet_tl",
+      "user": "QA_duyetTL",
+      "roleLabel": "Người duyệt tài liệu",
+      "id": "c073243a-8300-e074-a230-8529d40e1c11"
+    },
+    {
+      "alias": "nguoi_chuan_bi_tl",
+      "user": "QA_cbTL",
+      "roleLabel": "Người chuẩn bị tài liệu",
+      "id": "c073243a-3502-b805-eeb8-cd72f597d573"
+    },
+    {
+      "alias": "ho_tro",
+      "user": "QA_hotro",
+      "roleLabel": "Hỗ trợ",
+      "id": "c073243a-b603-9388-9a6a-3192c10f8255"
+    },
+    {
+      "alias": "thanh_vien",
+      "user": "QA_TV",
+      "roleLabel": "Cá nhân tham gia",
+      "id": "c073243a-5a05-3274-9a8f-0e03476bc508"
+    },
+    {
+      "alias": "khach_moi",
+      "user": "QA_khach",
+      "roleLabel": "Khách mời",
+      "id": "c073243a-1207-7330-ec4c-395778b9be31"
+    },
+    {
+      "alias": "quan_ly",
+      "user": "QA_Qli",
+      "roleLabel": "Người đại diện đơn vị (QL lịch)",
+      "id": "c073243a-9b08-578b-22a6-80969f85e71a"
+    },
+    {
+      "alias": "nguoi_uy_quyen",
+      "user": "QA_uyquyen",
+      "roleLabel": "Người được ủy quyền",
+      "id": "c073243a-280a-a0db-6486-95b735b1918d"
+    }
+  ],
+  "uploads": [
+    {
+      "name": "01_ToTrinh_CCHC_2027.pdf",
+      "isPublic": true,
+      "share": "ALL"
+    },
+    {
+      "name": "02_BC_Quy3_2026.pdf",
+      "isPublic": true,
+      "share": "ALL"
+    },
+    {
+      "name": "03_DuThao_KeHoach_2027.docx",
+      "isPublic": true,
+      "share": "ALL"
+    },
+    {
+      "name": "04_TienDo_NhiemVu.xlsx",
+      "isPublic": true,
+      "share": "ALL"
+    },
+    {
+      "name": "05_TaiLieu_NoiBo_ChiShare.pdf",
+      "isPublic": false,
+      "share": [
+        "chu_tri",
+        "thu_ky",
+        "thanh_vien",
+        "nguoi_duyet_tl"
+      ]
+    },
+    {
+      "name": "06_NhomRieng_PhuLuc.pdf",
+      "isPublic": false,
+      "share": [
+        "chu_tri",
+        "thu_ky",
+        "thanh_vien",
+        "nguoi_duyet_tl"
+      ]
+    }
+  ],
+  "meetingId": "a698243a-dfc1-df6d-35b4-276dcad18957",
+  "from": "2026-10-29T15:34:00",
+  "to": "2026-10-29T18:34:00",
+  "createdAt": "2026-10-29T07:04:59.410Z",
+  "sharePrivate": [
+    "chu_tri",
+    "thu_ky",
+    "thanh_vien",
+    "nguoi_duyet_tl"
+  ],
+  "noSharePrivate": [
+    "admin_A",
+    "quan_tri",
+    "nguoi_chuan_bi_tl",
+    "ho_tro",
+    "khach_moi",
+    "quan_ly",
+    "nguoi_uy_quyen"
+  ],
+  "topicDone": true,
+  "verified": {
+    "at": "2026-10-29T07:05:01.827Z",
+    "statusApi": 4,
+    "statusOdata": "ANNOUNCED",
+    "title": "Demo HDSD - Ban Chỉ đạo CCHC tháng 10/2026",
+    "from": "2026-10-29T08:34:00Z",
+    "to": "2026-10-29T11:34:00Z",
+    "attendees": 11,
+    "topics": [
+      {
+        "name": "Hồ sơ trình Ban chỉ đạo - công khai",
+        "files": [
+          {
+            "name": "04_TienDo_NhiemVu.xlsx",
+            "isPublic": true
+          },
+          {
+            "name": "02_BC_Quy3_2026.pdf",
+            "isPublic": true
+          },
+          {
+            "name": "03_DuThao_KeHoach_2027.docx",
+            "isPublic": true
+          },
+          {
+            "name": "01_ToTrinh_CCHC_2027.pdf",
+            "isPublic": true
+          }
+        ],
+        "groups": []
+      },
+      {
+        "name": "Hồ sơ nội bộ - chỉ share",
+        "files": [
+          {
+            "name": "05_TaiLieu_NoiBo_ChiShare.pdf",
+            "isPublic": false
+          },
+          {
+            "name": "06_NhomRieng_PhuLuc.pdf",
+            "isPublic": false
+          }
+        ],
+        "groups": [
+          {
+            "name": "Nhóm phụ lục mật",
+            "isPublic": false,
+            "nFiles": 0
+          }
+        ]
+      }
+    ],
+    "fileCount": 5,
+    "groupCount": 1,
+    "linkedShareRows": 14
+  },
+  "url": "https://hopkhonggiay.ddns.net/admin/meetings/scheduler?meetingId=a698243a-dfc1-df6d-35b4-276dcad18957",
+  "started": false
+}

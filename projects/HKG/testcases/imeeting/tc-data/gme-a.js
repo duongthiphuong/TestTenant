@@ -623,23 +623,21 @@ module.exports = [
     DON,
   ], 'Negative'),
 
-  t(id(60), 'Nội dung .exe đổi đuôi .pdf → ghi nhận chặn hay nhận', PF, TD('HKG_GME_60', ' · ' + FX_DOI('HKG_GME_60', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'GM.pdf')), [
+  t(id(60), 'Nội dung .exe đổi đuôi .pdf → cho nhận theo đuôi', PF, TD('HKG_GME_60', ' · ' + FX_DOI('HKG_GME_60', 'mime-mismatch/mismatch_pe_content_as_pdf.pdf', 'GM.pdf')), [
     DUNG('HKG_GME_60'),
     MO_FORM('HKG_GME_60'),
-    [CHON_TEP('tệp .pdf nội dung .exe của test data') + ' → «Xác nhận» nếu được', GHI('Q-HKG-132', 'server có kiểm nội dung tệp (magic bytes) không')],
-    ['Nếu đã có dòng: bấm «Xem»', 'Không thực thi gì; báo không xem được hoặc trình xem lỗi có kiểm soát. ' + SAN],
-    'Đóng xem → ' + DONG_KL,
+    [CHON_TEP('tệp .pdf nội dung .exe của test data') + ' → «Xác nhận» nếu được', 'Cho nhận theo đuôi .pdf (D-99 / N-24 / #8515 Done, cùng PLQ_80 Gia). Chặn / không vào danh sách → Failed'],
+    'Bấm «Hủy» → ' + DONG_KL,
     DON,
-  ], 'Exploratory'),
+  ], 'Negative'),
 
-  t(id(61), 'Tệp .docx 0 byte → ghi nhận', PF, TD('HKG_GME_61', ' · ' + FX_DOI('HKG_GME_61', 'empty/empty_docx_0B.docx', 'GM.docx')), [
+  t(id(61), 'Tệp .docx 0 byte → không cho nhận', PF, TD('HKG_GME_61', ' · ' + FX_DOI('HKG_GME_61', 'empty/empty_docx_0B.docx', 'GM.docx')), [
     DUNG('HKG_GME_61'),
     MO_FORM('HKG_GME_61'),
-    [CHON_TEP('tệp .docx 0 byte của test data') + ' → «Xác nhận» nếu được', GHI('Q-HKG-132', 'chặn tệp rỗng hay nhận')],
-    ['Nếu đã có dòng: «Xem» và «Sửa»', SAN],
-    'Đóng (nếu mở) → ' + DONG_KL,
+    [CHON_TEP('tệp .docx 0 byte của test data') + ' → «Xác nhận» nếu được', 'Không cho nhận (D-97 / Q-HKG-132, cùng PLQ_80 0 byte). Nhận vào danh sách → Failed'],
+    'Bấm «Hủy» → ' + DONG_KL,
     DON,
-  ], 'Exploratory'),
+  ], 'Negative'),
 
   t(id(62), 'Tệp đúng 52.428.800 B và 50.000.000 B → ghi nhận nhận / chặn', P.concat([PRE_50, PRE_00('Q-HKG-26')]), TD('HKG_GME_62', ' · ' + FX_DOI('HKG_GME_62', 'boundary/boundary_pdf_50MB_vuot_moi_nguong.pdf', '50MiB.pdf') + ' (52.428.800 B) · bản sao thứ hai ' + FTEN_('HKG_GME_62', '50MB.pdf') + ' cắt còn 50.000.000 B bằng PowerShell `$s=[IO.File]::Open("<đường dẫn>","Open"); $s.SetLength(50000000); $s.Close()`'), [
     DUNG('HKG_GME_62'),

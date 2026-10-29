@@ -31,7 +31,8 @@
     "HKG_SDC_32",
     "HKG_SDC_33",
     "HKG_SDC_34",
-    "HKG_SDC_35"
+    "HKG_SDC_35",
+    "HKG_PLQ_75"
   ],
   "items": [
     {
@@ -178,6 +179,12 @@
       "id": "HKG_SDC_35",
       "priorDecision": "decisions.md D-81",
       "reason": "QA bỏ case chỉ kiểm Kinh độ/Vĩ độ ở popup phòng; áp cùng quy tắc."
+    },
+    {
+      "id": "HKG_PLQ_75",
+      "priorDecision": "decisions.md D-97",
+      "reason": "QA bỏ case kéo thả đính kèm phiếu; chỉ kiểm đính bằng chọn file. Không dùng lại ID."
     }
-  ]
+  ],
+  "noteD97": "Bổ sung HKG_PLQ_75 ngày 28/10/2026 theo D-97."
 }

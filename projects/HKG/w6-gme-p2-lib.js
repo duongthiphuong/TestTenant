@@ -62,7 +62,22 @@ async function init(label, accounts = ['admin_A']) {
       const ed = P().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first().locator('button[aria-label="Sửa"]'); if (!(await ed.count())) continue;
       await ed.first().click(); await P().waitForTimeout(4200);
       if (!(await S.editDlg())) continue;
-      await P().getByText(/^\s*Giấy mời\s*$/).first().scrollIntoViewIfNeeded().catch(() => null); await P().waitForTimeout(600); return true;
+      // UI 29/10: form chỉ còn tab Thông tin / Nội dung / Tài liệu / Phiếu / Sơ đồ — không còn tab «Giấy mời».
+      const tabs = await P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-tabs-tab').allTextContents().catch(() => []);
+      const tabBar = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-tabs-nav, .ant-tabs-nav-list').first();
+      await tabBar.evaluate((el) => { el.scrollLeft = el.scrollWidth; }).catch(() => null);
+      const tab = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-tabs-tab').filter({ hasText: /^\s*Giấy mời\s*$/ });
+      if (await tab.count()) {
+        await tab.last().click().catch(() => null);
+        await P().waitForTimeout(1500);
+      }
+      const uploadBtn = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('button').filter({ hasText: /Tải lên giấy mời/ });
+      if (!(await uploadBtn.count())) {
+        const err = new Error('FEATURE: form Cập nhật phiên họp không còn nút «Tải lên giấy mời» (tabs: ' + tabs.map((t) => t.replace(/\s+/g, ' ').trim()).join(' · ') + '). Chờ UI/Figma mới.');
+        err.blocked = 'FEATURE';
+        throw err;
+      }
+      return true;
     }
     return false;
   };
@@ -72,10 +87,30 @@ async function init(label, accounts = ['admin_A']) {
   S.closeForm = async () => { const d = await S.editDlg(); if (!d) return ''; if (!(await S.btn(P(), /^\s*Đóng\s*$/, d))) await P().getByText('Quay lại', { exact: true }).first().click(); await P().waitForTimeout(1000); const ask = await P().locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(P(), /^(Xác nhận|Đồng ý|OK|Có)$/); await P().waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
   S.addModal = () => W.visibleLast(P().locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' }));
   S.uploadFile = async (name, buf, mime) => {
-    await S.btn(P(), /Tải lên giấy mời/); await P().waitForTimeout(2000);
-    await P().locator('input[type=file]').last().setInputFiles({ name, mimeType: mime || 'application/octet-stream', buffer: buf });
-    await P().waitForFunction(() => /File chờ xác nhận|Không đúng định dạng/.test(document.body.innerText), null, { timeout: 25000 }).catch(() => null); await P().waitForTimeout(500);
-    const info = await P().evaluate(() => { const ms = [...document.querySelectorAll('.ant-modal-container, .ant-modal-content')].filter((e) => e.getClientRects().length && /Thêm giấy mời/.test(e.innerText)); const m = ms[ms.length - 1]; return m ? m.innerText.replace(/\s+/g, ' ') : ''; });
+    const root = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last();
+    const up = root.locator('button').filter({ hasText: /Tải lên giấy mời/ }).last();
+    await up.waitFor({ state: 'visible', timeout: 15000 });
+    await up.click();
+    await P().waitForTimeout(2000);
+    const add = await S.addModal();
+    const input = (add || P()).locator('input[type=file]').last();
+    await input.waitFor({ state: 'attached', timeout: 15000 });
+    // Playwright treo với buffer 0 byte — luôn ghi tệp tạm rồi set path.
+    const payload = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
+    const tmp = path.join(S.R.OUT, `_up_${Date.now()}_${name.replace(/[^\w.\-]+/g, '_') || 'file.bin'}`);
+    fs.writeFileSync(tmp, payload);
+    try {
+      await input.setInputFiles(tmp);
+    } finally {
+      try { fs.unlinkSync(tmp); } catch (_) {}
+    }
+    await P().waitForFunction(() => /File chờ xác nhận|Không đúng định dạng/.test(document.body.innerText), null, { timeout: 25000 }).catch(() => null);
+    await P().waitForTimeout(500);
+    const info = await P().evaluate(() => {
+      const ms = [...document.querySelectorAll('.ant-modal-container, .ant-modal-content')].filter((e) => e.getClientRects().length && /Thêm giấy mời/.test(e.innerText));
+      const m = ms[ms.length - 1];
+      return m ? m.innerText.replace(/\s+/g, ' ') : '';
+    });
     return { info, toast: await W.toasts(P()) };
   };
   S.confirmUpload = async () => { await S.btn(P(), /^\s*Xác nhận\s*$/, await S.addModal()); await P().waitForTimeout(2500); };

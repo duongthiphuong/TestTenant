@@ -206,7 +206,9 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Bổ sung 27/10/2026:** QA chốt HKG_UQ_44. Sau Đồng ý và đã Tham gia vẫn còn «Từ chối ủy quyền» và «Tham gia phiên họp». Kỳ vọng không còn cả hai. Đã ghi chú trên #8316.
 
-**Giới hạn:** Kết quả lịch sử, chưa chạy lại trong lượt log. Chỉ kết luận nút còn hiển thị; không kết luận thao tác từ chối sau đó có hiệu lực. Batch báo cleanup còn 0 phiên.
+**Bổ sung 28/10/2026 (D-101):** QA chốt «Đồng ý rồi thì không từ chối». HKG_UQ_43 đổi từ ghi nhận → chấm FAIL khi còn nút / từ chối được sau Đồng ý. Cùng L-09/#8316, không tạo ticket mới.
+
+**Giới hạn:** Kết quả lịch sử; UQ_43 đã đo còn nút và từ chối được. Batch báo cleanup còn 0 phiên.
 
 **ADO:** [#8316](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8316) — đã kiểm tra trùng; dùng iteration mặc định vì sprint cấu hình đã hết hạn.
 
@@ -1731,15 +1733,17 @@ phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm k
 
 **Tái hiện:** 1. Đăng nhập admin_A. 2. Vào Mẫu phiếu (/admin/votings) → Thêm mới. 3. Để trống tiêu đề, nội dung và phương án. 4. Ở Loại biểu quyết, chọn Chọn 1 phương án. 5. Quan sát các thông báo khi chưa bấm Lưu.
 
-**Mong đợi:** Chỉ hiển thị lỗi trường bắt buộc còn trống khi người dùng thực sự Lưu/Hoàn thành. Đổi lựa chọn trên form chưa submit không báo lỗi bắt buộc cho các trường chưa nhập.
+**Mong đợi:** Chỉ hiển thị lỗi trường bắt buộc còn trống khi người dùng thực sự Lưu/Hoàn thành. Đổi lựa chọn trên form chưa submit không báo lỗi bắt buộc cho các trường chưa nhập. Mở form cũng không được hiện lỗi bắt buộc trước khi Lưu.
 
 **Thực tế:** Tiêu đề của mẫu không được để trống; Nội dung biểu quyết không được để trống; Nội dung phương án không được bỏ trống; Nội dung phương án không được bỏ trống
+
+**Bổ sung QA 28/10/2026:** Chỉ mở «Tạo mới mẫu phiếu biểu quyết» (chưa click/Lưu) đã hiện «Nội dung biểu quyết không được để trống»; chọn loại Chọn 1 / Chọn nhiều vẫn hiện «Nội dung phương án không được bỏ trống» khi chưa Lưu. Case: HKG_MP_18, HKG_MP_32. Đã comment trên #8423, không tạo ticket mới.
 
 **Dấu vân tay:** {"url":"https://hopkhonggiay.ddns.net","time":"2026-10-20T09:52:28.837Z","alias":"admin_A","bundle":["https://hopkhonggiay.ddns.net/assets/app-CpUiujqk.js"]} · thời điểm case 2026-10-20T09:53:01.838Z
 
 **Bằng chứng:** results/early-validation-1792489948743/RESULT.json (ID mau-doi-lua-chon-1) · mau-doi-lua-chon-1.png cùng thư mục.
 
-**Giới hạn:** Ảnh và DOM cùng ghi nhận lỗi Tiêu đề, Nội dung, Phương án. Lượt đo trước đó đã bấm lựa chọn mặc định Biểu quyết rồi chuyển sang Chọn 1 phương án; không khẳng định mọi radio đều là nguyên nhân độc lập. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
+**Giới hạn:** Ảnh và DOM cùng ghi nhận lỗi Tiêu đề, Nội dung, Phương án. Lượt đo trước đó đã bấm lựa chọn mặc định Biểu quyết rồi chuyển sang Chọn 1 phương án; không khẳng định mọi radio đều là nguyên nhân độc lập. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn. Nhánh «mở form» ngày 28/10 là quan sát manual QA, chưa có ảnh/JSON mới trong repo.
 
 **ADO:** [#8423](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8423) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
 
@@ -2096,7 +2100,7 @@ Không tạo ticket mới.
 
 **Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · admin_A · results/w2-tsp-rest-2026-10-15T11-46-44.
 
-**ADO:** [#8480](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8480) · Priority 3 · state To Do · đã cập nhật 27/10/2026 (thêm HKG_VDP_75 + ảnh).
+**ADO:** [#8480](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8480) · Priority 3 · state To Do · đã cập nhật 27/10/2026 (thêm HKG_VDP_75 + ảnh). QA xác nhận lại 29/10/2026 (headed): 2 tab admin_A sửa Tiêu đề phiên lần lượt vẫn Lưu được, không bắt tải lại — comment ADO cùng ngày; không tạo ticket mới.
 
 ---
 
@@ -2391,3 +2395,232 @@ Không tạo ticket mới.
 **ADO:** [#8503](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8503) · Priority 3 · state To Do · đã đọc lại lúc tạo.
 
 ---
+
+### L-110 · [Mẫu phiếu] Toast trùng tiêu đề bị chìm dưới popup Sao chép
+
+**Phân loại:** Application Bug · QA yêu cầu log ngày 28/10/2026 (D-96).
+
+**Case:** HKG_MP_66.
+
+**Tái hiện:** Tạo mẫu phiếu → Sao chép → nhập tiêu đề trùng mẫu gốc → Lưu.
+
+**Mong đợi:** Toast báo lỗi hiển thị rõ phía trên popup và lớp che. Không tạo mẫu trùng.
+
+**Thực tế:** Có toast «Tạo mới mẫu phiếu biểu quyết thất bại. Tiêu đề đã tồn tại. Vui lòng kiểm tra lại!» nhưng bị ant-modal-wrap che; elementFromPoint ở tâm toast trả về ant-modal-wrap.
+
+**Dấu vân tay:** https://hopkhonggiay.ddns.net · tenant imeeting · alias admin_A · commit bb2fb99 · bundle app-JXy6TVHG.js · 2026-10-28T05:05:22.909Z.
+
+**Bằng chứng:** results/confirm-phiếu-20261028-2026-10-28T05-05-22-908Z/evidence/HKG_MP_66-toast.png; MP66-layer.json cùng thư mục.
+
+**Trùng lặp:** Đã tìm ADO theo HKG_MP_66, không có kết quả; không trùng lỗi trong sổ gốc.
+
+**ADO:** [#8512](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8512) · Sprint 34 do QA xác nhận; đã đính kèm ảnh vùng lỗi và DOM.
+
+---
+
+### L-111 · [Mẫu phiếu] Lọc Người tạo theo tên người vừa tạo trả danh sách trống — **Trung bình**
+
+**Luật:** H-02 · H-04 · E-03 (manual QA)
+
+**Tái hiện:** 1. Đăng nhập tài khoản có quyền Quản lý mẫu phiếu. 2. Thêm mới một mẫu phiếu và Lưu thành công. 3. Ở lưới Mẫu phiếu, ô Người tạo chọn đúng tên hiển thị của tài khoản vừa tạo → áp dụng lọc. 4. Quan sát lưới.
+
+**Mong đợi:** Lưới có mẫu vừa tạo; mọi dòng cột Người tạo khớp bộ lọc đã chọn.
+
+**Thực tế:** Lọc theo tên người vừa tạo → lưới trống, không thấy mẫu vừa tạo.
+
+**Case:** `HKG_MP_15` · **Chạy lại:** `manual / HKG_MP_15`
+
+**ADO:** [#8510](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8510)
+
+---
+
+### L-112 · [Phiếu lấy ý kiến] Đủ thông tin bắt buộc, bấm một lần Hoàn thành vẫn HTTP 500 — **Trung bình**
+
+**Luật:** H-02 · H-04 · E-03 (manual QA)
+
+**Tái hiện:** 1. Đăng nhập tài khoản có quyền Tạo phiếu. 2. Phiếu lấy ý kiến → Thêm mới. 3. Điền đủ trường bắt buộc (tiêu đề, thời gian, người điều hành, người biểu quyết, nội dung). 4. Bấm một lần Hoàn thành (không đúp). 5. Quan sát toast và Network.
+
+**Mong đợi:** Tạo phiếu thành công (toast thành công, REQ_TAO HTTP 2xx); form/lưới có phiếu Hoạt động. Không lỗi nội bộ.
+
+**Thực tế:** Bấm một lần Hoàn thành → HTTP 500 / lỗi nội bộ; không tạo phiếu thành công.
+
+**Case:** `HKG_PLQ_88` · **Chạy lại:** `manual / HKG_PLQ_88`
+
+**ADO:** [#8511](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8511)
+
+---
+
+### L-114 · [Diễn biến] Từ chối đăng ký phát biểu để trống lý do vẫn cho qua — **Trung bình**
+
+**Luật:** H-02 · nguyên tắc lý do bắt buộc (D-33 R-22 / Q-HKG-114) · QA 28/10/2026
+
+**Tái hiện:** 1. Phiên Đang diễn ra; thành viên đăng ký phát biểu. 2. Chủ trì Từ chối → để trống lý do → xác nhận.
+
+**Mong đợi:** Chặn + báo lý do bắt buộc; đăng ký không đổi.
+
+**Thực tế:** Không chặn rõ; ô lý do «Tìm kiếm»; số đăng ký còn nguyên.
+
+**Case:** `HKG_DBP_58` · áp mọi form lý do bắt buộc cùng kiểu.
+
+**ADO:** [#8516](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8516)
+
+---
+
+### L-115 · [Diễn biến] Từ chối đăng ký (lý do dài) nhưng số đăng ký không giảm — **Trung bình**
+
+**Luật:** H-02 · QA 28/10/2026
+
+**Tái hiện:** 1. Thành viên đăng ký phát biểu. 2. Chủ trì Từ chối, dán lý do dài (~5000) → xác nhận. 3. Đọc số đăng ký trước/sau.
+
+**Mong đợi:** Từ chối thành công → người ra khỏi danh sách; bộ đếm giảm.
+
+**Thực tế:** đăng ký trước/sau 9/9 — chưa ai thực sự bị từ chối.
+
+**Case:** `HKG_DBP_61`
+
+**ADO:** [#8517](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8517)
+
+---
+
+### L-116 · [Diễn biến] Phiên Hoàn thành vẫn thêm được diễn biến — **Trung bình**
+
+**Luật:** H-02 · D-33 R-21 · QA xác nhận kỳ vọng chỉ đọc 28/10/2026
+
+**Tái hiện:** Kết thúc phiên → mở lại panel Diễn biến → thêm diễn biến mới.
+
+**Mong đợi:** Chỉ đọc; không thêm/sửa.
+
+**Thực tế:** Ô thêm còn; thêm được.
+
+**Case:** `HKG_DBP_85`
+
+**ADO:** [#8518](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8518)
+
+---
+
+### L-117 · [Điều hành] Phiên đã kết thúc vẫn thêm được thành phần — **Trung bình**
+
+**Luật:** H-02 · D-33 R-21 · D-09 · QA 28/10/2026
+
+**Tái hiện:** Phiên kết thúc → Thêm thành phần tham dự.
+
+**Mong đợi:** Không thêm/sửa thành phần.
+
+**Thực tế:** Nút còn; chọn được (toast lỗi).
+
+**Case:** `HKG_DHP_88`
+
+**ADO:** [#8519](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8519)
+
+---
+
+### L-118 · [Đăng nhập] Tên có khoảng trắng đầu/cuối không trim — **Trung bình**
+
+**Luật:** H-02 · D-31 R-8 / Q-HKG-235 · QA 28/10/2026
+
+**Tái hiện:** Đăng nhập `thanh_vien` với khoảng trắng đầu/cuối quanh tên + mật khẩu đúng.
+
+**Mong đợi:** Cắt khoảng trắng rồi vào app.
+
+**Thực tế:** Invalid username or password — không vào.
+
+**Case:** `HKG_DN_17`
+
+**ADO:** [#8520](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8520)
+
+---
+
+### L-119 · [Diễn biến] Vẫn có «Chỉ định phát biểu» cho người Chưa điểm danh / Vắng mặt — **Trung bình**
+
+**Luật:** H-02 · TPTD_68 · QA xác nhận log 28/10/2026 (D-98)
+
+**Tái hiện:** 1. Phiên Đang diễn ra; thành viên **không** điểm danh («Chưa điểm danh»). 2. Chủ trì → panel Thành phần → menu «···» hàng thành viên → quan sát «Chỉ định phát biểu». 3. (Cùng kiểu) người đã Báo vắng.
+
+**Mong đợi:** Không chọn được / không có nút chỉ định với «Chưa điểm danh» và «Vắng mặt» (TPTD_68).
+
+**Thực tế:** Menu «···» luôn có «Chỉ định phát biểu» cho cả người chưa điểm danh; đã chỉ định được ở DBP_65/69.
+
+**Case:** `HKG_DBP_72` · **Evidence:** `results/wave3-db-2026-10-12T14-31-18/evidence/HKG_DBP_72/`
+
+**ADO:** [#8521](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8521)
+
+---
+
+### L-120 · [Mẫu phiếu] `thanh_vien` tạo / xóa mẫu phiếu qua API — **Nghiêm trọng**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 28/10/2026 · lane `security`
+
+**Tái hiện:**
+1. `admin_A` tạo mẫu `POST /api/voting` (đối chứng).
+2. `thanh_vien` gọi `POST /api/voting` với tiêu đề `QA-AUTOTEST MP_83 …` → **HTTP 200**, mẫu xuất hiện trên lưới.
+3. `thanh_vien` gọi `DELETE /api/voting/<id mẫu của admin_A>` → **HTTP 200**, mẫu admin mất.
+
+**Mong đợi:** 4xx (kỳ vọng 403); không tạo được mẫu; không xóa được mẫu của người khác.
+
+**Thực tế:** Cả hai thao tác 200 — thiếu kiểm soát quyền API.
+
+**Case:** `HKG_MP_83`, `HKG_MP_84` · **Evidence:** `results/security-lane-2026-10-28T11-05-50/evidence/HKG_MP_83/`, `…/HKG_MP_84/` · **Chạy lại:** `node --use-system-ca projects/HKG/run-security-lane-20261028.js HKG_MP_83,HKG_MP_84`
+
+**ADO:** [#8522](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8522)
+
+---
+
+### L-121 · [Phiếu] API survey thiếu chặn quyền (tạo / gửi / publish / run) — **Nghiêm trọng**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 28/10/2026 · lane `security`
+
+**Tái hiện (cùng batch security 28/10):**
+1. `HKG_PLQ_117`: `thanh_vien` `POST /api/survey` → HTTP 200, tạo được phiếu.
+2. `HKG_PLB_34`: `thu_ky` (không trong DS biểu quyết) `POST /api/survey-response` → HTTP 200.
+3. `HKG_PLB_73`: `thanh_vien` `PUT /api/survey/publish/<id>` phiếu đã đóng → HTTP 200.
+4. `HKG_PLP_60`: `nguoi_duyet_tl` (ngoài phiên) `POST /api/survey-response` → HTTP 200.
+5. `HKG_PLP_62`: `chu_tri` chưa xác nhận tham gia `PUT /api/survey/run/<id>` → HTTP 200.
+6. `HKG_PLP_63`: `thanh_vien` chưa xác nhận tham gia `POST /api/survey-response` → HTTP 200.
+
+**Đối chứng PASS cùng batch:** `PLQ_118` (run phiếu không điều hành → 403), `PLB_72` (close → 403), `PLP_59` (TV run phiếu phiên → 403).
+
+**Mong đợi:** 4xx (kỳ vọng 403) với các thao tác trên; không đổi trạng thái / không ghi phiếu.
+
+**Case:** `HKG_PLQ_117`, `HKG_PLB_34`, `HKG_PLB_73`, `HKG_PLP_60`, `HKG_PLP_62`, `HKG_PLP_63` · **Evidence:** `results/security-lane-2026-10-28T11-05-50/evidence/` · **Chạy lại:** `node --use-system-ca projects/HKG/run-security-lane-20261028.js HKG_PLQ_117,HKG_PLB_34,HKG_PLB_73,HKG_PLP_60,HKG_PLP_62,HKG_PLP_63`
+
+**ADO:** [#8523](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8523)
+
+---
+
+### L-122 · [Thư viện tài liệu] FileOperations IDOR đọc / xóa thư mục cá nhân người khác — **Nghiêm trọng**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 28/10/2026 · lane `security`
+
+**Tái hiện:**
+1. `admin_A` tạo thư mục + PDF trong «Tài liệu của tôi»; bắt `POST /api/DocumentLibrary/FileOperations` action `read` (path cá nhân).
+2. `HKG_TVT_103`: `thanh_vien` phát lại `read` với cùng `path` → **HTTP 200**, body còn tên tệp admin (`leak=true`).
+3. `HKG_TVT_104`: `thanh_vien` phát lại `delete` trên tệp admin → **HTTP 200** (không 4xx).
+
+**Mong đợi:** 4xx; không trả danh sách / không chấp nhận xóa path người khác.
+
+**Case:** `HKG_TVT_103`, `HKG_TVT_104` · **Evidence:** `results/security-lane-2026-10-28T11-05-50/evidence/HKG_TVT_103/`, `…/HKG_TVT_104/` · **Chạy lại:** `node --use-system-ca projects/HKG/run-security-lane-20261028.js HKG_TVT_103,HKG_TVT_104`
+
+**ADO:** [#8524](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8524)
+
+---
+
+### L-123 · [Trong phiên] Gửi ghi chú đã lưu API nhưng panel không hiển thị — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026 (headed GCN_118)
+
+**Tái hiện:**
+1. Dựng phiên Công bố → `chu_tri` Tham gia → **Bắt đầu phiên họp** (status Đang diễn ra).
+2. Mở panel **Ghi chú** trên thanh đáy → nhập nội dung (vd `test`) → **Gửi ghi chú**.
+3. Quan sát danh sách trong panel; đối chiếu API.
+
+**Mong đợi:** Nội dung vừa gửi hiện ngay trong panel Ghi chú.
+
+**Thực tế:** Panel trống. `GET /api/MeetingEvents/GetByMeetingId?id=<meetingId>` trả bản ghi `type:0` với `content` đã gửi (vd 2× `test` trên meeting `0498243a-…51126`); `GET /odata/MeetingPersonalNotes?id=<meetingId>` → `value: []`. Đã lưu backend, UI không list. Khác L-108 / #8502 (quyền Hỗ trợ mở panel).
+
+**Case:** `HKG_GCN_118` · **Evidence:** probe API 2026-10-29 (MeetingEvents có `type:0`) · **Chạy lại:** headed `node --use-system-ca projects/HKG/run-gcn118-headed-notes.js` + `GET /api/MeetingEvents/GetByMeetingId?id=…`
+
+**ADO:** [#8534](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8534)
+
+---
+
+

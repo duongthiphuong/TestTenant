@@ -96,13 +96,15 @@ const EXTS = 'doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg';
     const r = await S.addFile(NAME(tag, 'GM.PDF'), fx('valid_pdf_100KB.pdf'), 'application/pdf'); await c.ev(P(), 'buoc3-sau-xac-nhan'); const rows = await S.gmRows();
     return V(r.added && rows.length === 1 && !/Không đúng định dạng/.test(r.toast), `.PDF: ${r.added ? 'nhận' : 'BỊ CHẶN «' + r.toast.slice(0, 120) + '»'}; bảng ${rows.length} dòng.`);
   });
-  if (want('HKG_GME_60')) await gm('HKG_GME_60', 'Nội dung .exe đổi đuôi .pdf → ghi nhận chặn hay nhận (PENDING Q-HKG-132)', async (c, m, tag) => {
+  if (want('HKG_GME_60')) await gm('HKG_GME_60', 'Nội dung .exe đổi đuôi .pdf → không cho nhận (D-97 / Q-HKG-132)', async (c, m, tag) => {
     const r = await S.addFile(NAME(tag, 'GM.pdf'), fs.readFileSync(H.INV_('invalid_exe_10KB.exe')), 'application/pdf'); await c.ev(P(), 'buoc3-ket-qua'); const rows = await S.gmRows(); const err = ERR.test(await body());
-    return V(!err, `Ghi nhận (không chấm — Q-HKG-132 magic bytes): ${r.added ? 'NHẬN vào File chờ → Xác nhận → ' + rows.length + ' dòng' : 'CHẶN «' + r.toast.slice(0, 120) + '»'}. Sàn: không lỗi hệ thống = ${!err}.`);
+    const blocked = !r.added && rows.length === 0;
+    return V(blocked && !err, `D-97: không cho nhận. ${r.added || rows.length ? 'NHẬN vào File chờ/bảng → ' + rows.length + ' dòng' : 'CHẶN «' + (r.toast || '(không toast)').slice(0, 120) + '»'}. Sàn không 5xx = ${!err}.`);
   });
-  if (want('HKG_GME_61')) await gm('HKG_GME_61', 'Tệp .docx 0 byte → ghi nhận (PENDING Q-HKG-132)', async (c, m, tag) => {
+  if (want('HKG_GME_61')) await gm('HKG_GME_61', 'Tệp .docx 0 byte → không cho nhận (D-97 / Q-HKG-132)', async (c, m, tag) => {
     const r = await S.addFile(NAME(tag, 'GM.docx'), Buffer.alloc(0)); await c.ev(P(), 'buoc3-ket-qua'); const rows = await S.gmRows(); const err = ERR.test(await body());
-    return V(!err, `Ghi nhận (không chấm — Q-HKG-132): ${r.added ? 'NHẬN → ' + rows.length + ' dòng' : 'CHẶN «' + r.toast.slice(0, 120) + '»'}. Sàn: không lỗi hệ thống = ${!err}.`);
+    const blocked = !r.added && rows.length === 0;
+    return V(blocked && !err, `D-97: 0 byte không nhận. ${r.added || rows.length ? 'NHẬN → ' + rows.length + ' dòng' : 'CHẶN «' + (r.toast || '(không toast)').slice(0, 120) + '»'}. Sàn không 5xx = ${!err}.`);
   });
 
   if (want('HKG_GME_64')) await gm('HKG_GME_64', 'File chờ: «Xem» mở đúng tệp; «Tải xuống» tải đúng tên', async (c, m, tag) => {

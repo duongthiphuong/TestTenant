@@ -42,7 +42,8 @@ cleanup:
 lanes:
   ui: true
   api: false
-  security: false
+  # 2026-10-28: QA gọi tên lane security trong lượt rerun BLOCKED/remeasure
+  security: true
   perf: false
   et: false
 

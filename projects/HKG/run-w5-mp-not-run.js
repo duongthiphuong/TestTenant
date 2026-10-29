@@ -318,8 +318,7 @@ const CASES = [
   },
   {
     id: 'HKG_MP_62',
-    name: 'Sửa mẫu đã dùng để tạo phiếu — ghi nhận phiếu giữ hay đổi nội dung (Q-HKG-172)',
-    observe: true,
+    name: 'Sửa mẫu đã dùng → phiếu Bản nháp tạo từ mẫu không đổi nội dung (D-97 / Q-HKG-172)',
     run: async (ctx) => {
       const title = ctx.title();
       const phieu = ctx.title('Phiếu');
@@ -341,13 +340,13 @@ const CASES = [
       if (!doc) noBlock('Không mở lại được phiếu để đọc nội dung', 'DATA');
       const giu = doc.qs.includes(goc);
       const doi = doc.qs.includes('QA đã sửa MP_62');
-      ctx.part('Q-HKG-172 — phiếu giữ nội dung lúc tạo hay đổi theo mẫu', null, `nội dung đang thấy: ${JSON.stringify(doc.qs)} · giữ gốc=${giu} · đổi theo mẫu=${doi}`);
+      ctx.part('D-97: phiếu nháp giữ nội dung gốc, không đổi theo mẫu', giu && !doi, `nội dung đang thấy: ${JSON.stringify(doc.qs)} · giữ gốc=${giu} · đổi theo mẫu=${doi}`);
       await dongForm(ctx.page);
     },
   },
   {
     id: 'HKG_MP_76',
-    name: 'Xóa mẫu đã dùng để tạo phiếu — ghi nhận chặn hay xóa được; phiếu giữ nội dung',
+    name: 'Xóa mẫu đã dùng → chặn xóa; phiếu đã tạo còn (D-97 / Q-HKG-172)',
     run: async (ctx) => {
       const title = ctx.title();
       const phieu = ctx.title('Phiếu');
@@ -365,7 +364,8 @@ const CASES = [
       await ctx.shot('sau-xoa-mau');
       const chan = /không thể|không được|đã sử dụng|đang dùng|thất bại/i.test(xoa.tt.join(' ') + xoa.letter);
       const xoaDuoc = xoa.tt.some((x) => /thành công/i.test(x));
-      ctx.part('Q-HKG-172 — chặn xóa hay xóa được', null, `toast «${xoa.tt.join(' | ')}» · hộp «${xoa.letter.slice(0, 180)}» · chặn=${chan} · xóa được=${xoaDuoc}`);
+      // D-97: phải chặn xóa mẫu đã dùng — xóa được = FAIL sản phẩm.
+      ctx.part('D-97: chặn xóa mẫu đã dùng', chan && !xoaDuoc, `toast «${xoa.tt.join(' | ')}» · hộp «${xoa.letter.slice(0, 180)}» · chặn=${chan} · xóa được=${xoaDuoc}`);
       const doc = await docPhieu(ctx.page, phieu);
       await ctx.shot('phieu-sau-xoa-mau');
       ctx.part('Phiếu còn và nội dung vẫn là nội dung lúc tạo', !!doc && doc.qs.includes(goc), doc ? JSON.stringify(doc.qs) : 'không mở được phiếu');
@@ -430,12 +430,13 @@ const CASES = [
   const bundle = await holder.adm.page.evaluate(() => [...document.scripts].map((s) => s.src).find((s) => /assets\/app-/.test(s)) || null).catch(() => null);
   meta.fp = { url: holder.adm.page.url().split('?')[0], bundle, commit };
   meta.envGate = 'ĐẠT — admin_A vào /admin, OData Users 2xx';
-  const users = await holder.adm.api('GET', "/odata/Users?$top=300&$select=userName,name,surname");
+  // UserViewEntity không còn surname — chỉ name + userName (probe 2026-10-29).
+  const users = await holder.adm.api('GET', "/odata/Users?$top=300&$select=userName,name");
   const list = (users.json && users.json.value) || [];
   const show = (userName) => {
     const u = list.find((x) => x.userName === userName);
     if (!u) return '';
-    return [u.surname, u.name].filter(Boolean).join(' ').trim() || u.name || u.userName;
+    return (u.name || '').trim() || u.userName;
   };
   const people = { op: show('QA_chutri'), voter: show('QA_TV') };
   if (!people.op || !people.voter) {
