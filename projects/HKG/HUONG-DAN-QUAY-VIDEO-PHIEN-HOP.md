@@ -1,9 +1,9 @@
 # Hướng dẫn quay video — luồng một phiên họp (HKG)
 
 Môi trường: `https://hopkhonggiay.ddns.net` · tenant **imeeting**
-Phiên demo: **Demo HDSD - Ban Chỉ đạo CCHC tháng 10/2026**
+Phiên demo: **Demo HDSD CCHC 10/2026 (quay tay)**
 Trạng thái seed: **Công bố** (chưa bắt đầu) — bạn tự bấm «Bắt đầu phiên họp» khi quay.
-URL: https://hopkhonggiay.ddns.net/admin/meetings/scheduler?meetingId=a698243a-dfc1-df6d-35b4-276dcad18957
+URL: https://hopkhonggiay.ddns.net/admin/meetings/scheduler?meetingId=f598243a-2e40-938e-4d95-9a308c69a5ad
 
 > Mật khẩu nằm trong `account.md` (gitignore). File này chỉ ghi **alias** và tên đăng nhập.
 
@@ -31,12 +31,14 @@ URL: https://hopkhonggiay.ddns.net/admin/meetings/scheduler?meetingId=a698243a-d
 - Chủ đề có gắn `nguoi_duyet_tl` + `nguoi_chuan_bi_tl`
 
 ### Chủ đề B — Hồ sơ nội bộ (không công khai)
-- File `05_TaiLieu_NoiBo_ChiShare.pdf`, `06_NhomRieng_PhuLuc.pdf` (`isPublic=false`)
-- Nhóm «Nhóm phụ lục mật» (`isPublic=false`) — danh sách người được share đã gắn
+- File `05_TaiLieu_NoiBo_ChiShare.pdf`, `06_NhomRieng_PhuLuc.pdf` (`isPublic=false`, đã share)
+- Nhóm «Nhóm phụ lục mật» (placeholder ACL nhóm; file demo nằm ở cấp chủ đề B vì API seed không gắn được file vào nhóm)
 - **Được share xem:** `chu_tri`, `thu_ky`, `thanh_vien`, `nguoi_duyet_tl`
 - **Không share (để đối chứng trên camera):** `ho_tro`, `khach_moi`, `quan_ly`, `nguoi_uy_quyen`, `nguoi_chuan_bi_tl`, `quan_tri`, `admin_A`
 
-Khi quay: mở cùng panel Tài liệu bằng 2 cửa sổ — `thanh_vien` (thấy cả A+B) vs `ho_tro` hoặc `khach_moi` (chỉ thấy A).
+Khi quay: 2 cửa sổ panel Tài liệu — `thanh_vien` (thấy A+B gồm 05/06) vs `ho_tro`/`khach_moi` (chỉ thấy A).
+
+> ACL đã đối chứng API `get-document-topics`: `ok=true`.
 
 ## 3. Kịch bản quay (một take / nhiều đoạn ghép)
 

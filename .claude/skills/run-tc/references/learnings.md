@@ -89,3 +89,8 @@ Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đ�
 - Request PUT HTTP 200 chưa chứng minh quan hệ phiếu đã lưu: đọc lại `Nơi sử dụng` sau thao tác. Ghi riêng lỗi 502/transport và không gộp vào lỗi sản phẩm khi chưa xác định.
 - Kiểm vệ sinh không nên dùng mảng tóm tắt `parts` làm đại diện duy nhất cho dữ liệu quan sát: nhiều case cùng dừng tại một lỗi setup có thể sinh `parts` giống byte dù artifact DOM/ảnh khác nhau. Trước khi chạy lại, so sánh payload quan sát thực tế (DOM/status/ảnh hoặc trace) và sửa cơ chế đo; không thêm ID/chuỗi đệm vào kết quả để né trùng. Nếu không có quan sát độc lập đủ tin cậy, giữ INVALIDATED.
 - Nguồn: projects/HKG/results/plp50-check-20261021/BATCH-REPORT.md và các source `w5-plp-2026-10-21T*`.
+
+### 2026-10-29 · HKG demo/seed ≠ đã test hết trong phiên — đừng miss bug nhìn thấy
+- Seed/demo/quay video trên phiên thật **không** thay checklist trong phòng. Khi đã vào phòng với `chu_tri`/`thu_ky`, bắt buộc soi tối thiểu: (1) Điểm danh hộ / Báo vắng hộ có đổi trạng thái + HTTP ≠ 4xx; (2) «Kết thúc điểm danh» HTTP ≠ 403; (3) `thanh_vien` **không** thấy nút điểm danh hộ trên dòng người khác; (4) tạo thêm biểu quyết trong phiên không báo «xem lại nội dung» khi đã điền đủ; (5) diễn biến [Từ chối] phát biểu **bôi đỏ**; (6) sau Sửa tiêu đề → Lưu → đóng form, lưới cập nhật **không F5**; (7) ô Chủ trì tối đa 1 (D-72).
+- QA nói miệng một lỗi khi đang demo → ghi ngay vào CASE-LIST / BUG-LIST trong cùng lượt, **không** chờ hết video. Lượt 29/10 miss L-124…L-129 vì chỉ seed + nghe báo sau.
+- Case đã có (DHP_51/59/60/94/111, TSP_82/135/142, DBP_56) phải assert **Network + UI**, không chỉ «có nút». Đã siết TC + thêm DHP_113, PLP_66. Nguồn: chat QA 29/10 · ADO #8535–#8541 · L-92/#8480.

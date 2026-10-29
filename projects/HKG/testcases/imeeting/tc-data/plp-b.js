@@ -263,6 +263,14 @@ const CASES = [
       [BV('thanh_vien', 'PLP_65', 'QA-AUTOTEST PLP_65 bận', H), GN('cho Báo vắng sau khi đã xác nhận và đã gửi phiếu không; chữ báo')],
       [QTP_('chu_tri', 'PLP_65') + ' → ' + KQ_P(P1('PLP_65')) + ' → «Xem chi tiết»', GHI('Q-HKG-187', 'Đã biểu quyết còn 1 hay về 0; dòng ' + TV + ' còn «Đã biểu quyết» không; Đồng ý còn 1 không')],
       'Đóng các modal', DON], 'Positive'),
+
+  // ───────── Bổ sung sau miss bug QA manual 29/10/2026 (L-128) ─────────
+  t('HKG_PLP_66', 'Phiên Đang diễn ra: chu_tri tạo thêm mới một biểu quyết (điền đủ) → thành công, không báo «xem lại nội dung»', P.concat([PRE_L02]), TD('PLP_66', ' · phiếu thêm ' + TEN('PLP_66', 'P2')),
+    [...DANG_PHONG('PLP_66', ['chu_tri', 'thanh_vien']),
+      [VAO('chu_tri', 'PLP_66') + ' → panel Quản trị / Phiếu biểu quyết (hoặc lối «Tạo phiếu mới» / «Thêm» trong phòng) → tạo thêm phiếu mới', 'Mở form tạo phiếu'],
+      ['Điền đủ hợp lệ: Tiêu đề = ' + TEN('PLP_66', 'P2') + ' → bật đồng bộ hoặc chọn Người điều hành + người biểu quyết → nội dung vấn đề → «Hoàn thành»', 'Toast tạo thành công; **không** báo «xem lại nội dung» / lỗi nội dung khi đã điền đủ (L-128/#8540). Báo xem lại nội dung → Failed'],
+      [QTP_('chu_tri', 'PLP_66', true) + ' → tìm dòng ' + TEN('PLP_66', 'P2'), 'Có phiếu P2 trên bảng'],
+      DON], 'Positive'),
 ];
 
 module.exports = CASES;

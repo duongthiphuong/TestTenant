@@ -15,8 +15,11 @@ const OUT = path.join(ROOT, 'seed-demo-manual.manifest.json');
 const FILES = path.join(ROOT, 'demo-manual-files');
 const GUIDE = path.join(ROOT, 'HUONG-DAN-QUAY-VIDEO-PHIEN-HOP.md');
 
-// Tiêu đề ≤ 64 ký tự (server 500 nếu dài hơn)
-const TITLE = 'Demo HDSD - Ban Chỉ đạo CCHC tháng 10/2026';
+// Tiêu đề ≤ 64 ký tự (server 500 nếu dài hơn). FORCE_NEW=1 → tạo phiên mới (không dùng lại sổ cũ).
+const FORCE_NEW = process.env.FORCE_NEW === '1' || process.argv.includes('--new');
+const TITLE = FORCE_NEW
+  ? 'Demo HDSD CCHC 10/2026 (quay tay)'
+  : 'Demo HDSD - Ban Chỉ đạo CCHC tháng 10/2026';
 
 const ALIASES = [
   'admin_A',
@@ -122,12 +125,17 @@ async function xlsxBuffer(rows) {
 }
 
 (async () => {
-  assert([...TITLE].length <= 64, 'Tiêu đề > 64 ký tự');
-  const manifest = fs.existsSync(OUT)
-    ? JSON.parse(fs.readFileSync(OUT, 'utf8'))
-    : { version: 1, target: BASE, title: TITLE, accounts: [], uploads: [] };
+  let manifest = { version: 1, target: BASE, title: TITLE, accounts: [], uploads: [] };
+  if (!FORCE_NEW && fs.existsSync(OUT)) {
+    manifest = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    if (manifest.title !== TITLE) manifest.title = TITLE;
+  }
   const save = () => fs.writeFileSync(OUT, JSON.stringify(manifest, null, 2));
   fs.mkdirSync(FILES, { recursive: true });
+  if (FORCE_NEW) {
+    console.log('FORCE_NEW: tạo phiên sạch, tiêu đề =', TITLE);
+    save();
+  }
 
   const browser = await chromium.launch({ headless: true });
   try {
@@ -340,12 +348,15 @@ async function xlsxBuffer(rows) {
       // KHÔNG share: ho_tro, khach_moi, quan_ly, nguoi_uy_quyen, nguoi_chuan_bi_tl, quan_tri, admin_A
       const sharePrivate = ['chu_tri', 'thu_ky', 'thanh_vien', 'nguoi_duyet_tl'];
 
+      // 05 + 06 đều file riêng (isPublic=false + share). API groupFiles.documentTopicFiles
+      // thường không giữ file trong nhóm → đặt 06 cùng chủ đề riêng (ACL đã chứng minh qua get-document-topics).
       docs.push(
         fileOf(up1, '01_ToTrinh_CCHC_2027.pdf', true, []),
         fileOf(up2, '02_BC_Quy3_2026.pdf', true, []),
         fileOf(up3, '03_DuThao_KeHoach_2027.docx', true, []),
         fileOf(up4, '04_TienDo_NhiemVu.xlsx', true, []),
-        fileOf(up5, '05_TaiLieu_NoiBo_ChiShare.pdf', false, sharePrivate)
+        fileOf(up5, '05_TaiLieu_NoiBo_ChiShare.pdf', false, sharePrivate),
+        fileOf(up6, '06_NhomRieng_PhuLuc.pdf', false, sharePrivate)
       );
 
       await api('POST', '/api/meeting-topic-multiple', {
@@ -366,7 +377,7 @@ async function xlsxBuffer(rows) {
           },
           {
             name: 'Hồ sơ nội bộ - chỉ share',
-            description: 'Tài liệu không công khai: chỉ Chủ trì, Thư ký, Thành viên, Người duyệt TL',
+            description: 'TL không công khai: chỉ Chủ trì, Thư ký, Thành viên, Người duyệt TL',
             order: 1,
             autoApprove: true,
             enableSync: true,
@@ -379,7 +390,7 @@ async function xlsxBuffer(rows) {
                 isPublic: false,
                 syncFromTopic: true,
                 status: '1',
-                documentTopicFiles: [fileOf(up6, '06_NhomRieng_PhuLuc.pdf', false, sharePrivate)],
+                documentTopicFiles: [],
                 newAttendees: sharePrivate.map((alias) => ({
                   ParticipantType: TYPE_OF[alias] || 1,
                   ParticipantId: ids[alias],
@@ -411,6 +422,32 @@ async function xlsxBuffer(rows) {
     const groups = topics.flatMap((t) => t.groupFiles || []);
     const linked = (verify.meetingAttendees || []).filter((a) => a.topicFileId || a.topicGroupId || a.topicId);
 
+    // Đối chứng ACL qua API phòng (không dùng meeting-config — API đó trả hết file)
+    async function aclOf(alias) {
+      const s = await L.login(browser, alias);
+      const r = await s.api('GET', '/api/meeting-information/' + manifest.meetingId + '/get-document-topics');
+      await s.ctx.close();
+      const list = r.json?.topics || r.json?.documentTopics || [];
+      const names = [];
+      for (const t of list) {
+        for (const f of t.files || []) names.push(f.displayName);
+        for (const g of t.groupFiles || []) {
+          names.push('[G]' + (g.displayName || ''));
+          for (const f of g.documentTopicFiles || []) names.push(f.displayName);
+        }
+      }
+      return {
+        has01: names.some((n) => /01_/.test(n)),
+        has05: names.some((n) => /05_/.test(n)),
+        has06: names.some((n) => /06_/.test(n)),
+        names,
+      };
+    }
+    const aclTv = await aclOf('thanh_vien');
+    const aclHt = await aclOf('ho_tro');
+    const aclKm = await aclOf('khach_moi');
+    const okAcl = aclTv.has01 && aclTv.has05 && aclTv.has06 && aclHt.has01 && !aclHt.has05 && !aclKm.has05;
+
     manifest.verified = {
       at: new Date().toISOString(),
       statusApi: verify.meetingInformation.status,
@@ -427,6 +464,7 @@ async function xlsxBuffer(rows) {
       fileCount: files.length,
       groupCount: groups.length,
       linkedShareRows: linked.length,
+      acl: { thanh_vien: aclTv, ho_tro: aclHt, khach_moi: aclKm, ok: okAcl },
     };
     manifest.url = BASE + '/admin/meetings/scheduler?meetingId=' + manifest.meetingId;
     manifest.started = false;
@@ -436,12 +474,13 @@ async function xlsxBuffer(rows) {
     console.log(
       JSON.stringify(
         {
-          ok: true,
+          ok: okAcl,
           meetingId: manifest.meetingId,
           status: manifest.verified.statusOdata,
           url: manifest.url,
           attendees: manifest.verified.attendees,
           topics: manifest.verified.topics,
+          acl: manifest.verified.acl,
           guide: GUIDE,
           note: 'KHONG bat dau phien — de quay tay tu man cho.',
         },
@@ -449,6 +488,7 @@ async function xlsxBuffer(rows) {
         2
       )
     );
+    if (!okAcl) throw Error('ACL không đạt: thanh_vien phải thấy 05/06; ho_tro/khach_moi không được thấy');
   } finally {
     await browser.close();
   }
@@ -493,11 +533,16 @@ function writeGuide(manifest, accounts) {
   lines.push('- Chủ đề có gắn `nguoi_duyet_tl` + `nguoi_chuan_bi_tl`');
   lines.push('');
   lines.push('### Chủ đề B — Hồ sơ nội bộ (không công khai)');
-  lines.push('- File `05_TaiLieu_NoiBo_ChiShare.pdf` + nhóm «Nhom phu luc mat» (`06_NhomRieng_PhuLuc.pdf`)');
+  lines.push('- File `05_TaiLieu_NoiBo_ChiShare.pdf`, `06_NhomRieng_PhuLuc.pdf` (`isPublic=false`, đã share)');
+  lines.push('- Nhóm «Nhóm phụ lục mật» (placeholder ACL nhóm; file demo nằm ở cấp chủ đề B vì API seed không gắn được file vào nhóm)');
   lines.push('- **Được share xem:** `chu_tri`, `thu_ky`, `thanh_vien`, `nguoi_duyet_tl`');
-  lines.push('- **Không share (để đối chứng):** `ho_tro`, `khach_moi`, `quan_ly`, `nguoi_uy_quyen`, `nguoi_chuan_bi_tl`, `quan_tri`, `admin_A`');
+  lines.push('- **Không share (để đối chứng trên camera):** `ho_tro`, `khach_moi`, `quan_ly`, `nguoi_uy_quyen`, `nguoi_chuan_bi_tl`, `quan_tri`, `admin_A`');
   lines.push('');
-  lines.push('Khi quay: mở cùng panel Tài liệu bằng 2 cửa sổ — `thanh_vien` (thấy cả A+B) vs `ho_tro` hoặc `khach_moi` (chỉ thấy A).');
+  lines.push('Khi quay: 2 cửa sổ panel Tài liệu — `thanh_vien` (thấy A+B gồm 05/06) vs `ho_tro`/`khach_moi` (chỉ thấy A).');
+  if (manifest.verified?.acl) {
+    lines.push('');
+    lines.push('> ACL đã đối chứng API `get-document-topics`: `ok=' + !!manifest.verified.acl.ok + '`.');
+  }
   lines.push('');
   lines.push('## 3. Kịch bản quay (một take / nhiều đoạn ghép)');
   lines.push('');

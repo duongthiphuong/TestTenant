@@ -1062,7 +1062,7 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 
 **Giới hạn:** Không suy ra thời điểm validation sau blur/Lưu hoặc trường khác; lỗi chỉ là hiển thị sớm khi vừa mở. Chưa có video/Playwright trace; dùng ảnh, DOM và HTTP phù hợp. Dữ liệu test đã xóa và đọc lại 0.
 
-**ADO:** [#8367](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8367) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh.
+**ADO:** [#8367](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8367) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh. · Ticket gốc QA Phuong [#8005](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8005) (cùng triệu chứng; đồng bộ sổ 29/10/2026, không tạo mục L mới).
 
 ### L-44 · [Phiên họp - Tìm kiếm nâng cao] Cả 7 bộ lọc trạng thái trả HTTP 400 và lưới trống
 
@@ -2086,21 +2086,27 @@ Không tạo ticket mới.
 
 ---
 
-### L-92 · [Phiên họp] Tab lưu sau không báo phiên đã được cập nhật
+### L-92 · [Phiên họp] Sau cập nhật phiên, UI không đồng bộ (2 tab không bắt tải lại · 1 tab list không refresh) — **Trung bình**
 
-**Phân loại:** Application Bug · QA chốt 26/10/2026, Priority 3.
+**Phân loại:** Application Bug · QA chốt 26/10/2026, Priority 3 · QA bổ sung gộp 29/10/2026.
 
-**Case:** HKG_TSP_142, HKG_VDP_75
+**Case:** HKG_TSP_142, HKG_VDP_75 (+ quan sát list 1 tab 29/10/2026)
 
-**Tái hiện:** 1. Mở cùng một phiên ở hai tab. 2. Tab 1 sửa và lưu, hoặc Công bố. 3. Tab 2 sửa và lưu, hoặc Từ chối.
+**Tái hiện (2 tab — gốc):** 1. Mở cùng một phiên ở hai tab. 2. Tab 1 sửa và lưu, hoặc Công bố. 3. Tab 2 sửa và lưu, hoặc Từ chối.
 
-**Mong đợi:** Tab 1 đã thay đổi thì tab 2, khi bấm một thao tác làm đổi bản ghi, phải hiện yêu cầu tải lại. QA mở rộng 26/10/2026 cho mọi case hai tab.
+**Tái hiện (1 tab — gộp 29/10/2026):** 1. Danh sách phiên họp → mở Sửa một phiên. 2. Đổi **Tiêu đề** → **Lưu** (toast thành công) → đóng form. 3. Quan sát dòng trên lưới (không F5).
 
-**Thực tế:** HKG_TSP_142 cả hai tab toast «Cập nhật phiên họp thành công». Còn 1 phiên. Tiêu đề cuối là bản của tab lưu sau. HKG_VDP_75 cả hai đều thành công: «Công bố phiên họp thành công» và «Từ chối phiên họp thành công», dòng cuối «Từ chối», không thấy câu tải lại.
+**Mong đợi:**
+- Hai tab: tab kia phải hiện yêu cầu tải lại khi bản ghi đã đổi (QA 26/10/2026).
+- Một tab: sau Lưu/đóng form, **lưới danh sách cập nhật ngay** tiêu đề (và trường vừa sửa); không bắt F5.
 
-**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · admin_A · results/w2-tsp-rest-2026-10-15T11-46-44.
+**Thực tế:**
+- HKG_TSP_142 / HKG_VDP_75: cả hai tab thao tác thành công, không câu tải lại; tiêu đề/trạng thái theo tab lưu sau.
+- 29/10/2026 (1 tab): Lưu tiêu đề thành công, đóng form — lưới ngoài vẫn tên cũ; **F5 mới đúng**.
 
-**ADO:** [#8480](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8480) · Priority 3 · state To Do · đã cập nhật 27/10/2026 (thêm HKG_VDP_75 + ảnh). QA xác nhận lại 29/10/2026 (headed): 2 tab admin_A sửa Tiêu đề phiên lần lượt vẫn Lưu được, không bắt tải lại — comment ADO cùng ngày; không tạo ticket mới.
+**Dấu vân tay:** https://hopkhonggiay.ddns.net/admin/meetings · admin_A · results/w2-tsp-rest-2026-10-15T11-46-44 · QA manual 29/10/2026.
+
+**ADO:** [#8480](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8480) · Priority 3 · state To Do · cập nhật 27/10 (HKG_VDP_75) · 29/10 comment: 2 tab vẫn không bắt tải lại + gộp triệu chứng list 1 tab phải F5; **không tạo ticket mới**.
 
 ---
 
@@ -2623,4 +2629,283 @@ Không tạo ticket mới.
 
 ---
 
+### L-124 · [Phiên họp] Cho tạo/gán nhiều Chủ trì trong khi mỗi phiên chỉ được 1 Chủ trì — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026 · nguồn nghiệp vụ D-72 / D-64
+
+**Tái hiện:**
+1. Đăng nhập `admin_A` · mở **Thêm mới** / **Sửa** phiên họp.
+2. Ở thành phần tham dự, chọn vai **Chủ trì** cho từ hai người trở lên (hoặc gắn nhiều `ParticipantType` Chủ trì).
+3. **Lưu** / **Gửi duyệt** / **Công bố**.
+
+**Mong đợi:** Mỗi phiên chỉ có **một** Chủ trì (D-72). Hệ thống chặn chọn/lưu khi đã có Chủ trì (tối đa một Thư ký, khác người với Chủ trì — D-64).
+
+**Thực tế:** Vẫn tạo/gán được **nhiều Chủ trì** và lưu thành công.
+
+**Case:** `HKG_TSP_82` / `HKG_TSP_88` (D-72) · **Evidence:** QA manual 2026-10-29 · **Chạy lại:** form tạo/sửa phiên — gán ≥2 người vai Chủ trì → Lưu
+
+**ADO:** [#8535](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8535)
+
+---
+
+### L-125 · [Trong phiên] Chủ trì/Thư ký bấm Điểm danh hộ / Báo vắng hộ không hoạt động — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026
+
+**Tái hiện:**
+1. Phiên **Đang diễn ra** · đăng nhập `chu_tri` hoặc `thu_ky` → **Tham gia phiên họp**.
+2. Mở danh sách thành phần tham dự.
+3. Bấm **Điểm danh** (hộ) hoặc **Báo vắng** (hộ) trên một thành viên chưa điểm danh.
+
+**Mong đợi:** Cập nhật trạng thái thành viên (Đã điểm danh / Vắng mặt); thao tác điểm danh hộ / báo vắng hộ của Chủ trì / Thư ký hoạt động (README §4 · HKG_DHP_51 / HKG_DHP_111).
+
+**Thực tế:** Nút **không hoạt động** — bấm không đổi trạng thái / không chạy thao tác hộ.
+
+**Case:** `HKG_DHP_51`, `HKG_DHP_111` · **Evidence:** QA manual headed 2026-10-29 · **Chạy lại:** Tham gia phiên → list thành phần → Điểm danh hộ / Báo vắng hộ
+
+**ADO:** [#8536](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8536)
+
+---
+
+### L-126 · [Trong phiên] Mọi thành viên đều thấy nút Điểm danh / Báo vắng trên danh sách — chỉ Chủ trì/Thư ký được thấy để làm hộ — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026
+
+**Tái hiện:**
+1. Phiên **Đang diễn ra**.
+2. Lần lượt đăng nhập các account trong phiên (`thanh_vien`, `ho_tro`, `khach_moi`, …) → **Tham gia phiên họp** → mở danh sách thành phần tham dự.
+3. Đối chiếu với `chu_tri` / `thu_ky` trên cùng màn.
+
+**Mong đợi:** Thành viên thường chỉ thấy trạng thái **Điểm danh / Chưa điểm danh** (của mình / list). Chỉ **Chủ trì** và **Thư ký** thấy hai nút **Điểm danh** / **Báo vắng** trên từng dòng để làm hộ. Thành viên không được thấy / dùng nút làm hộ (đối chiếu HKG_DHP_96).
+
+**Thực tế:** **Tất cả** account trong phiên đều thấy hai nút Điểm danh / Báo vắng trong danh sách tham dự.
+
+**Case:** `HKG_DHP_96` · **Evidence:** QA manual headed 2026-10-29 · **Chạy lại:** cùng list thành phần với `thanh_vien` vs `chu_tri`
+
+**ADO:** [#8537](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8537)
+
+---
+
+### L-127 · [Trong phiên] Chủ trì/Thư ký bấm Kết thúc điểm danh bị HTTP 403 — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026 · khác L-125 (#8536: điểm danh hộ / báo vắng hộ)
+
+**Tái hiện:**
+1. Phiên **Đang diễn ra**; đang trong thời gian điểm danh.
+2. Đăng nhập `chu_tri` hoặc `thu_ky` → **Tham gia phiên họp**.
+3. Bấm **Kết thúc điểm danh**.
+4. Quan sát toast / Network.
+
+**Mong đợi:** Chủ trì và Thư ký được kết thúc điểm danh; API 2xx; hết trạng thái «Trong thời gian điểm danh».
+
+**Thực tế:** Bấm **Kết thúc điểm danh** → **HTTP 403**; không kết thúc được.
+
+**Case:** QA manual · **Evidence:** QA headed 2026-10-29 · **Chạy lại:** Tham gia phiên (chu_tri/thu_ky) → Kết thúc điểm danh → xem Network 403
+
+**ADO:** [#8539](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8539)
+
+---
+
+### L-128 · [Trong phiên] Tạo thêm mới một biểu quyết báo lỗi «xem lại nội dung» — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026
+
+**Tái hiện:**
+1. Phiên **Đang diễn ra**; đăng nhập tài khoản có quyền tạo biểu quyết (`chu_tri` / `thu_ky`).
+2. Trong phiên → **tạo thêm mới** một biểu quyết; điền nội dung hợp lệ.
+3. Bấm lưu / hoàn thành tạo.
+4. Quan sát thông báo lỗi.
+
+**Mong đợi:** Tạo thêm mới biểu quyết thành công khi nội dung hợp lệ.
+
+**Thực tế:** Báo lỗi kiểu **«xem lại nội dung»**; không tạo được biểu quyết mới.
+
+**Case:** QA manual · **Evidence:** QA headed 2026-10-29 · **Chạy lại:** Trong phiên → tạo thêm biểu quyết (điền đủ) → lưu
+
+**ADO:** [#8540](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8540)
+
+---
+
+### L-129 · [Diễn biến] Từ chối phát biểu chưa bôi đỏ — dễ nhầm với nội dung phát biểu — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 29/10/2026 · khác L-114 (#8516: từ chối trống lý do)
+
+**Tái hiện:**
+1. Phiên **Đang diễn ra**; thành viên đăng ký phát biểu.
+2. Chủ trì **Từ chối** đăng ký (có lý do).
+3. Quan sát hiển thị trên danh sách / diễn biến.
+
+**Mong đợi:** Chữ trạng thái / lý do **từ chối** được **bôi đỏ** (hoặc style rõ) để phân biệt với nội dung phát biểu.
+
+**Thực tế:** Bị từ chối nhưng chữ **không bôi đỏ**; dễ nhầm với nội dung phát biểu.
+
+**Case:** QA manual · **Evidence:** QA headed 2026-10-29 · **Chạy lại:** Đăng ký phát biểu → Chủ trì Từ chối → xem style chữ từ chối
+
+**ADO:** [#8541](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8541)
+
+---
+
+### L-130 · [Web+App] Click Lưu trên form phiếu → các nút bên cạnh cũng hiện load — **Thấp**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong đã log · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Mở màn tạo phiếu bất kỳ → bấm **Lưu**.
+
+**Mong đợi:** Chỉ nút vừa bấm hiện trạng thái loading.
+
+**Thực tế:** Các nút bên cạnh cũng hiện load.
+
+**ADO:** [#7988](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7988) · state To Do · tạo 2026-09-04 · Phuong
+
+---
+
+### L-131 · [App] Tab điều hướng sai (thừa Trang chủ, sai vị trí / chữ «thư viện») — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Mở app → quan sát thanh tab.
+
+**Mong đợi:** Tab theo Figma: Phiên họp · Tài liệu · Thông báo · Cá nhân; không thừa Trang chủ; chữ «Tài liệu» đúng.
+
+**Thực tế:** Thừa tab Trang chủ; vị trí tab sai; text «thư viện» sai.
+
+**ADO:** [#7998](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7998) · state To Do · tạo 2026-09-07 · Phuong
+
+---
+
+### L-132 · [App] Chọn ngày hôm nay không hiện phiên đang diễn ra — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Tạo phiên kéo dài nhiều ngày (vd 3/9–3/10) → trên app mở danh sách phiên → chọn ngày hôm nay (phiên chưa kết thúc / chưa hủy).
+
+**Mong đợi:** Vẫn thấy phiên chưa kết thúc hoặc chưa hủy.
+
+**Thực tế:** Không có phiên; chỉ hiện ngày bắt đầu (vd 3/9).
+
+**ADO:** [#7999](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7999) · state To Do · tạo 2026-09-07 · Phuong
+
+---
+
+### L-133 · [i18n] Empty state phiếu biểu quyết hiện «No records to display» khi UI tiếng Việt — **Thấp**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Tạo phiên → mở chi tiết trên Trang chủ → Phiếu biểu quyết (không có bản ghi) · ngôn ngữ Việt.
+
+**Mong đợi:** Thông báo empty bằng tiếng Việt.
+
+**Thực tế:** Hiện «No records to display».
+
+**ADO:** [#8001](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8001) · state To Do · tạo 2026-09-07 · Phuong
+
+---
+
+### L-134 · [UI web] Nhiều lệch UI (search, Tìm kiếm nâng cao, dark mode, menu, chào buổi sáng) — **Thấp**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong (gom nhiều quan sát UI trong một ticket) · chưa recheck từng vế trong lượt ghi sổ
+
+**Tái hiện:** Quan sát theo mô tả ADO #8003: khung search lệch nút; Tìm kiếm nâng cao (dropdown hiện textbox, nút xóa trắng); dark mode; form mẫu phiếu (textbox đè nút xóa, đỏ ô Mô tả không bắt buộc); thu gọn menu + hover logo; thiếu * khi từ chối phiên; lời chào «buổi sáng» buổi chiều.
+
+**Mong đợi:** UI khớp design / đúng control / đúng dark mode / đúng dấu bắt buộc / chào đúng buổi.
+
+**Thực tế:** Các lệch như mô tả ticket.
+
+**ADO:** [#8003](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8003) · state To Do · tạo 2026-09-07 · Phuong
+
+---
+
+### L-135 · [Quản trị phiên] Thiếu toast khi duyệt / từ chối / sửa / xóa / tải file thành công — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · state Ready For Test · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Phiên họp → Quản trị một phiên → duyệt / từ chối / sửa / xóa / tải file → quan sát toast.
+
+**Mong đợi:** Có toast báo thao tác thành công.
+
+**Thực tế:** Không hiện toast.
+
+**ADO:** [#8006](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8006) · state Ready For Test · tạo 2026-09-07 · Phuong
+
+---
+
+### L-136 · [Giấy mời] Tạo mới giấy mời trong tạo/sửa phiên: xuất PDF / validate tên / xem / tải lỗi — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Tạo mới / sửa phiên → tạo mới giấy mời → soạn → Xuất PDF → Lưu không tên → Lưu có tên → View → Download.
+
+**Mong đợi:** Xuất PDF được; trống tên → toast bắt buộc; View được; Download đúng nội dung giấy mời.
+
+**Thực tế:** Không xuất PDF; trống tên đứng im không toast; không View; file tải thừa dòng không thuộc giấy mời.
+
+**ADO:** [#8009](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8009) · state To Do · tạo 2026-09-07 · Phuong
+
+---
+
+### L-137 · [Biểu mẫu] Sửa biểu mẫu không hiện file mẫu đã đính kèm — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Biểu mẫu → Thêm mới + đính kèm PDF → Lưu → Sửa lại → xem trường Tệp mẫu.
+
+**Mong đợi:** Hiện tên file đã đính; xem/tải được; không chọn file mới thì giữ file cũ.
+
+**Thực tế:** Tệp mẫu trống như chưa có file.
+
+**ADO:** [#8302](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8302) · state To Do · tạo 2026-10-14 · Phuong
+
+---
+
+### L-138 · [Phiếu biểu quyết] Công bố kết quả đã xác nhận nhưng popup không đóng — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Phiên đang diễn ra; phiếu đã chạy → Công bố kết quả → xác nhận.
+
+**Mong đợi:** Sau xác nhận, popup «công bố kết quả» đóng.
+
+**Thực tế:** Popup không đóng.
+
+**ADO:** [#8383](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8383) · state To Do · tạo 2026-10-19 · Phuong
+
+---
+
+### L-139 · [i18n] Màn login lẫn tiếng Anh – Việt — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** Mở màn đăng nhập (ngôn ngữ Việt).
+
+**Mong đợi:** Toàn bộ chữ tiếng Việt.
+
+**Thực tế:** Lẫn Anh – Việt.
+
+**ADO:** [#8385](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8385) · state To Do · tạo 2026-10-19 · Phuong
+
+---
+
+### L-140 · [Danh sách phiên] Dropdown số bản ghi/trang bị bảng che khuất — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · chưa recheck trong lượt ghi sổ
+
+**Tái hiện:** `/admin/meetings` → cuộn cuối → mở dropdown số bản ghi/trang (mặc định 50).
+
+**Mong đợi:** Dropdown nổi trên bảng, đủ option chọn được.
+
+**Thực tế:** Option bị bảng danh sách che.
+
+**ADO:** [#8454](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8454) · state To Do · tạo 2026-10-23 · Phuong
+
+---
+
+### L-141 · [HKG] Ticket «Kiểm thử» thiếu mô tả — cần bổ sung trước khi triage — **Trung bình**
+
+**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO Trang Ly · **description trống** trên ADO
+
+**Tái hiện / Mong đợi / Thực tế:** Chưa ghi trên work item — QA cần bổ sung bước tái hiện và kỳ vọng trên [#8305](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8305) trước khi chấm / gán module.
+
+**ADO:** [#8305](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8305) · state To Do · tạo 2026-10-15 · Trang Ly · area `eCabinet`
+
+---
 

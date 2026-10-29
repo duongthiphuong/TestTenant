@@ -1,5 +1,11 @@
 
 
+### 2026-10-29 — HKG: miss bug khi seed/demo → learn + siết TC
+- Nguyên nhân: agent tập trung seed phiên / hướng dẫn video, không chạy checklist trong phòng; QA tự phát hiện rồi mới bảo log → L-124…L-129 (+ nhánh list stale gộp L-92).
+- Lần sau: mọi lượt «vào phòng / demo phiên» phải chạy checklist RT HKG 29/10 trong `run-tc/references/learnings.md`; quan sát miệng của QA → CASE-LIST cùng lượt.
+- TC đã cập nhật: `tsp.js` (82/88/135/142), `dhp.js` (51/59/60/94/111 + 113), `dbp.js` (56), `plp-b.js` (66). File đề xuất: `projects/HKG/testcases/CASE-LIST-proposed-20261029-miss-bugs.md`.
+
+
 ### HKG-D72-source-precedence · 20/10/2026
 Kết quả cùng nhãn PASS ở snapshot cũ và workbook mới vẫn khác nguồn/thời điểm/bằng chứng. Đồng bộ không được lấy nguồn snapshot cũ chỉ vì nhãn trùng nhau. Quyết định QA chấp nhận hành vi thì RECORDED nếu chưa xác minh thực thi mới; lỗi reader thì INVALIDATED, không giữ FAIL sản phẩm; chờ triển khai phải BLOCKED dù TC cũ từng PASS theo kỳ vọng đã bị thay. Defect có mã phát sinh ngoài mẫu TC-ID phải vào sheet Bug tự phát hiện, không cộng vào 2940 case.
 
