@@ -64,16 +64,17 @@ function executeK6(name, scriptPath, args, target, vusDesc) {
   });
 }
 
-const qcPass = process.env.QC_PASS || '';
-const ssoPass = process.env.SSO_PASS || process.env.QC_PASS || '';
-
 function readAccountLabel(label) {
   const accountFile = path.resolve(root, '../account.md');
   if (!fs.existsSync(accountFile)) return '';
   const text = fs.readFileSync(accountFile, 'utf8');
   const match = text.match(new RegExp('^' + label + ':\\s*(.+)$', 'm'));
-  return match ? match[1].trim() : '';
+  return match ? match[1].trim().replace(/^<|>$/g, '') : '';
 }
+
+const defaultAccountPass = readAccountLabel('Password');
+const qcPass = process.env.QC_PASS || defaultAccountPass;
+const ssoPass = process.env.SSO_PASS || process.env.QC_PASS || defaultAccountPass;
 
 // qc-test dùng tài khoản quantriqc, không dùng mật khẩu tenant trường.
 const tkbPass = process.env.QC_TEST_PASS || readAccountLabel('QcTestPassword');

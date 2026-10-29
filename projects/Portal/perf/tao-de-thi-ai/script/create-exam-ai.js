@@ -232,7 +232,7 @@ export default function () {
     const resData = submitRes.json();
     console.log(`[VU ${__VU}] Submit yêu cầu tạo đề AI thành công! RequestId: ${resData && resData.id}`);
   } else {
-    console.error(`[VU ${__VU}] Submit yêu cầu tạo đề AI thất bại: status ${submitRes.status}`);
+    console.error(`[VU ${__VU}] Submit yêu cầu tạo đề AI thất bại: status ${submitRes.status}, body: ${submitRes.body}`);
   }
 
   sleep(1);

@@ -440,3 +440,48 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Chốt:** 2026-10-08 18:37 · QA (trả lời trực tiếp sau lượt `202610081718-bo-sung`: «những case bảo mật cho skipped đi»)
 - **Kết luận:** `INT02_356` (EICAR), `357` (zip lồng nhiều lớp), `358` (tên file `../`, `<script>`, byte rỗng), `359` (SVG/HTML có script, polyglot), `374` («Số văn bản» chứa script) ghi **Skipped**, không chạy trên UAT. Cấm lane `security` ở README §6 giữ nguyên cho INT-02 — không mở ngoại lệ như `D-13`, `D-14`, `D-16`
 - **Ảnh hưởng:** sheet «phân quyền» 5 dòng trên; `results/phanquyen/202610081718-bo-sung/BATCH-REPORT.md` mục Blocked
+
+
+### D-31 · RULE-USER-001: Quyền tạo người dùng theo vai trò quản trị (2026-10-26)
+- **Chốt:** 2026-10-26 · Dev Lead (anh Hoàng) xác nhận theo yêu cầu nghiệp vụ
+- **Căn cứ & Lý do:** Theo yêu cầu được truyền đạt, anh Hoàng cho biết việc thay đổi logic để phân quyền tạo người dùng theo từng khối sẽ ảnh hưởng nhiều phần code. Vì vậy, thống nhất giữ phương án cho phép admin HĐND và admin UBND tạo người dùng với toàn bộ vai trò, không phân theo khối.
+- **Kết luận:**
+  1. `ADMIN_SUPER`: Được tạo người dùng với toàn bộ vai trò trong hệ thống.
+  2. `ADMIN_HDND`: Được tạo người dùng với toàn bộ vai trò trong hệ thống.
+  3. `ADMIN_UBND`: Được tạo người dùng với toàn bộ vai trò trong hệ thống.
+  4. **Không phân biệt khối HĐND/UBND khi tạo người dùng.** Admin HĐND và admin UBND đều có thể tạo tài khoản với tất cả vai trò, không bị giới hạn theo khối của admin đang đăng nhập.
+  5. **Phạm vi cần lưu ý:** Rule trên chỉ chốt **quyền tạo người dùng với toàn bộ vai trò, không phân theo khối**. Không tự suy ra rằng admin HĐND và admin UBND mặc nhiên được xem, sửa, khóa hoặc xóa mọi tài khoản trên toàn hệ thống. Màn Quản lý vai trò (`/admin/Identity/Roles`) tiếp tục bị từ chối truy cập (Deny) theo D-28.
+  6. **Lật lại một phần D-28:** Thay thế kết luận về quyền tạo tài khoản của `Q-MTTQ-143`, `Q-MTTQ-154` ở D-28. Bug `L-65` trong `BUG-LIST.md` (ADMIN_HDND tạo tài khoản mang vai ADMIN_SUPER) được xác nhận là hành vi đúng thiết kế theo rule mới, chờ QA duyệt để chuyển sang `not-a-bug.md` và gỡ khỏi `BUG-LIST.md`.
+- **Ảnh hưởng:**
+  - `docs/phanquyen/nghiep-vu.md` (R-07, R-07b)
+  - Testcase `INT02_275` (đổi kỳ vọng Deny → Allow), `INT02_049`, `INT02_050`, `INT02_051`
+  - Nhóm `PQ-08` trong `testcases/phanquyen/testcase.md` (PQ-08.1..08.6)
+  - `BUG-LIST.md` mục L-65
+
+### D-32 · RULE-PETITION-CANCEL-001: Hồ sơ đã Hủy tiếp nhận thì không thể tiếp nhận lại (2026-10-26)
+- **Chốt:** 2026-10-26 · QA xác nhận theo yêu cầu nghiệp vụ
+- **Căn cứ & Lý do:** Xác nhận nguyên tắc luồng xử lý hồ sơ kiến nghị: sau khi đã bấm «Hủy tiếp nhận» thì đây là trạng thái kết thúc nhánh xử lý tiếp nhận, hệ thống không cung cấp nút, không có API và không cho phép bất kỳ vai trò nào mở lại hay tiếp nhận lại hồ sơ đã hủy.
+- **Kết luận:**
+  1. Hồ sơ sau khi «Hủy tiếp nhận» chuyển sang trạng thái `CANCELLED` («Hủy tiếp nhận»).
+  2. **Không có luồng tiếp nhận lại:** Không vai nào (kể cả MTTQ, HĐND, UBND, hay Admin) có quyền tiếp nhận lại hồ sơ đã hủy.
+  3. Lật lại một phần giả định ở `D-29` (câu trả lời của BA tại `Q-160`: «nhưng vẫn cho phép tiếp nhận lại»). Đóng dứt điểm câu hỏi tồn đọng `Q-MTTQ-164`.
+- **Ảnh hưởng:**
+  - Testcase `INT02_326`: Sửa kỳ vọng thành «hồ sơ chuyển sang trạng thái Hủy tiếp nhận và không có vai nào tiếp nhận lại được» → Passed (khớp với kết quả UAT đã đo ngày 08/10).
+  - Testcase `INT02_328`, `INT02_329`: Kiểm tra Deny tiếp nhận lại đối với Viewer/HĐND → Passed.
+  - Testcase `INT02_327`, `INT02_330`, `INT02_331`, `INT02_332`: Các kịch bản tiếp theo của luồng tiếp nhận lại → Không áp dụng, chuyển trạng thái sang `Skipped`.
+  - Gỡ bỏ trạng thái Blocked cho toàn bộ 6 testcase trong nhóm này.
+
+### D-33 · Nghiệm thu phân quyền theo UI đối với các thao tác không hiển thị nút (2026-10-26)
+- **Chốt:** 2026-10-26 · QA xác nhận theo yêu cầu nghiệm thu
+- **Căn cứ & Lý do:** Thống nhất nguyên tắc nghiệm thu phân quyền: các thao tác kiểm thử nếu trên giao diện người dùng (UI) hoàn toàn không có nút, không có form/menu để thực hiện (UI đã chặn an toàn đối với người dùng cuối), chỉ khi dùng script tự động gửi request HTTP thô vào API backend mới bị nhận thì được đánh dấu **Skipped** trong đợt nghiệm thu này.
+- **Kết luận:**
+  1. Chuyển 9 testcase sau sang **Skipped**:
+     - Cập nhật tiến độ sau khi đã chuyển hồ sơ: `INT02_169`, `INT02_185`, `INT02_201`, `INT02_217`, `INT02_233`.
+     - Thao tác của Viewer đơn vị: `INT02_252` (cập nhật tiến độ), `INT02_253` (công khai hồ sơ).
+     - Xóa hồ sơ không do mình tạo qua API của Admin khối: `INT02_286` (HĐND), `INT02_288` (UBND).
+  2. Các case Fail còn lại tập trung vào các lỗi hiển thị, dữ liệu và thao tác thực tế có ảnh hưởng trực tiếp trên màn hình giao diện.
+
+### D-34 · Cho phép Skipped case phím Tab / Accessibility (INT02_385) (2026-10-26)
+- **Chốt:** 2026-10-26 · QA xác nhận theo yêu cầu nghiệm thu
+- **Kết luận:** Testcase `INT02_385` (Nút «Xóa» cạnh file thao tác được bằng bàn phím / phím Tab) được chuyển sang **Skipped** trong đợt nghiệm thu này theo quyết định của QA.
+- **Ảnh hưởng:** Sheet «phân quyền» dòng INT02_385 chuyển sang Skipped; Fail giảm 1.

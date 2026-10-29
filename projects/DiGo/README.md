@@ -1,5 +1,7 @@
 # DiGo — Nền tảng số tương tác Xã – Thôn («Thôn bản số»)
 
+> **Hiện trạng cập nhật tới 2026-10-28.** Nền tảng số tương tác Xã – Thôn («Thôn bản số»), tài liệu đề xuất chủ trương Sở KHCN; chờ hoàn thiện môi trường chạy thử.
+>
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **một tài liệu duy nhất**, và tài liệu đó là **báo cáo đề xuất chủ
 > trương gửi UBND tỉnh** — **không phải đặc tả phần mềm**. Xem §0 trước khi dùng bất cứ dòng nào

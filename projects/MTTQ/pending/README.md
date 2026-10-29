@@ -409,14 +409,8 @@ vọng cứng.
 - **Quan sát UAT 2026-10-02 (run-tc `results/huy-ho-so/202610020943/`, chưa BA xác nhận):** Lý do hiện ở khối «Lịch sử chuyển hồ sơ» (dòng «Hủy tiếp nhận» + lý do + giờ + tài khoản) và «Ghi chú bước trước gửi đến»; lịch sử cũ giữ nguyên (INT07_01, 59)
 - **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
 
-### Q-MTTQ-164 · INT-07: phần chưa trả lời của Q-108/Q-113 — hồ sơ đã hủy hiện ở đâu, ai tiếp nhận lại, phối hợp còn quyền gì
-- **Điền vào:** `README.md` §3 dòng Hủy hồ sơ nhập sai (INT-07) · `testcases/huy-ho-so/`
-- **Phát sinh:** 2026-10-07 — BA trả lời Q-MTTQ-160 đóng phần chính của Q-108/Q-113 (`decisions.md` D-29); các ý dưới đây BA chưa nói
-- **Vấn đề:** (1) Hồ sơ «Hủy tiếp nhận» hiện ở chế độ xem nào («Đang xử lý» / «Theo dõi» / «Tất cả»), «Đơn vị đang giữ» và «Giai đoạn» sau hủy là gì, Tổng quan có đếm không. (2) Ai được bấm tiếp nhận lại, bằng nút nào, hồ sơ quay về bước nào. (3) Đơn vị phối hợp còn quyền gì sau hủy
-- **Ảnh hưởng:** INT07 các case chấm vị trí sau hủy (`INT07_01–03, 06, 07, 09–17, 24–29, 32, 33, 56, 60, 62, 63`), `INT07_06, 37`; INT-02 bổ sung «hủy → tiếp nhận lại» `INT02_326` (vai/nút/bước chỉ ghi nhận), `INT02_327–332` phụ thuộc 326, charter ET-01 (`testcases/int-02/charters_INT02-bo-sung_20261008.md`)
-- **Cần ai trả lời:** BA
-- **Quan sát UAT 2026-10-02 (chưa BA xác nhận):** hồ sơ đã hủy ở «Đang xử lý» và «Tất cả» của admin, «Theo dõi» của Ban; Tổng quan Ban «Chờ xử lý» giảm 1; sau hủy chỉ còn nút «Danh sách» và «Lịch sử xử lý chi tiết» — **không thấy đường tiếp nhận lại**, lệch câu BA «vẫn cho phép tiếp nhận lại» (cần đo lại)
-- **Liên kết README:** ⚠ còn Q-MTTQ-109…112, 114…117, 164 (INT-07)
+### Q-MTTQ-164 · ĐÃ ĐÓNG (2026-10-26, Quyết định D-32 / RULE-PETITION-CANCEL-001)
+- **Kết luận:** Hồ sơ kiến nghị sau khi đã Hủy tiếp nhận thì KHÔNG THỂ tiếp nhận lại. Hệ thống không có nút hoặc API tiếp nhận lại cho bất kỳ vai nào.
 
 ### Q-MTTQ-165 · INT-02: phạm vi dữ liệu của Ban dân chủ — Ban tỉnh / Ban xã xem và xử lý được hồ sơ nào
 - **Điền vào:** `README.md` §3 dòng phân quyền (INT-02) · `docs/phanquyen/nghiep-vu.md` R-09 · `INT02_310`
@@ -655,3 +649,18 @@ vọng cứng.
 - **Ảnh hưởng:** 1 case sheet «Quy trình» (QT164)
 - **Cần ai trả lời:** PO / BA
 - **Liên kết README:** ⚠ còn Q-MTTQ-141 (README §3)
+
+
+### Q-MTTQ-179 · Quản lý người dùng: Phạm vi Xem / Sửa / Khóa / Xóa tài khoản của ADMIN_HDND và ADMIN_UBND
+- **Điền vào:** `docs/phanquyen/nghiep-vu.md` §Nhóm C · `README.md` §2
+- **Phát sinh:** 2026-10-26 — Chốt rule RULE-USER-001 (D-31)
+- **Vấn đề:** RULE-USER-001 chỉ chốt quyền **TẠO** người dùng với toàn bộ vai trò. Chưa xác định: ADMIN_HDND và ADMIN_UBND khi vào `/admin/Identity/Users` có quyền Xem, Sửa (thông tin, vai trò, mật khẩu), Khóa (`lockout`), hoặc Xóa tài khoản của khối khác hoặc của super admin (`admin`) hay không?
+- **Ảnh hưởng:** Các testcase quản lý danh tính PQ-08.8, PQ-08.9, PQ-08.10 và màn Quản lý người dùng.
+- **Cần ai trả lời:** BA / PO
+
+### Q-MTTQ-180 · Quản lý người dùng: Cây đơn vị tổ chức (OrganizationUnit) khi tạo tài khoản
+- **Điền vào:** `docs/phanquyen/nghiep-vu.md` §Nhóm C
+- **Phát sinh:** 2026-10-26 — Chốt rule RULE-USER-001 (D-31)
+- **Vấn đề:** Khi ADMIN_HDND hoặc ADMIN_UBND tạo tài khoản, cây đơn vị tổ chức có bị giới hạn trong khối trực thuộc hay được gán tài khoản vào mọi đơn vị trong toàn tỉnh?
+- **Ảnh hưởng:** Kịch bản kiểm thử gán đơn vị tổ chức qua UI và API (`POST /api/identity/users`).
+- **Cần ai trả lời:** BA / Dev

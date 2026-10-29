@@ -285,3 +285,14 @@ Tiêu đề màn là «Danh sách hồ sơ» (không phải «Hồ sơ kiến ng
 **Chốt QA:** 2026-10-07 (`D-24`, case `QT161`, `QT162`, `QT163`; cùng lý do `D-18`).
 
 Đo UAT 06/10 (`results/quy-trinh/202610061351/`): menu không có mục, danh sách 0 dòng, cấu hình 0 bước, không có Lưu nháp/Xuất bản với admin_hdnd, mttq_xa_a, ubnd_xa_a. Case cũ đòi «vào được, chỉ xem» → sửa thành «bị chặn», Passed.
+
+
+---
+
+## L-65 · ADMIN_HDND tạo được tài khoản mang vai ADMIN_SUPER — không phải bug
+
+**Chốt:** Dev Lead anh Hoàng xác nhận 2026-10-26 · Quyết định `D-31` / `RULE-USER-001`.
+
+Lượt chạy `results/phanquyen/202610071258-d23/` (case `INT02_275`) ghi nhận `ADMIN_HDND` tạo tài khoản gán vai `ADMIN_SUPER` thành công (HTTP 200). Trước đó, theo BA trả lời `Q-MTTQ-154` (ngày 07/10), QA đã log bug L-65 vì mong muốn chỉ tạo tài khoản thuộc khối HĐND.
+
+Tuy nhiên, ngày 2026-10-26, Dev Lead (anh Hoàng) xác nhận việc đổi logic để phân quyền tạo người dùng theo từng khối sẽ ảnh hưởng nhiều phần code. Do đó thống nhất giữ phương án cho phép `ADMIN_HDND` và `ADMIN_UBND` tạo người dùng với toàn bộ vai trò (kể cả `ADMIN_SUPER`), không phân theo khối (`RULE-USER-001`, `D-31`). Hành vi này là **đúng thiết kế**, chuyển L-65 sang không phải lỗi và gỡ khỏi `BUG-LIST.md`.

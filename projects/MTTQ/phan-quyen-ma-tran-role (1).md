@@ -1,117 +1,210 @@
-# Ma trận quyền theo BA
+# Ma trận phân quyền theo role
 
-Theo cột «BA chốt» trong `cau-hoi-BA-phan-quyen-20261006.xlsx`, và HS-04 khi Q-158 trỏ danh sách vai về tài liệu đó.
+Nguồn sự thật: seed (`CitizenVoiceSeedDataContributor`) và đảm bảo lúc boot (`CitizenVoiceStartupPermissionEnsureService`). Mapping nằm ở `CitizenVoiceRolePermissionGrants`, `CitizenVoiceBlockAdminPermissionGrants`, `CitizenVoiceAdminSuperPermissionGrants`.
 
-Mỗi ô chỉ Có hoặc Không. Điều kiện phạm vi nằm ở ghi chú dưới bảng.
+Runtime **chỉ check permission**, không check tên role. Role chỉ là chỗ gắn quyền mặc định. User nhiều vai thì quyền là **hợp**. Phạm vi dữ liệu hồ sơ còn lọc theo đơn vị (OU) — xem ghi chú dưới bảng Hồ sơ.
 
-## Cần sửa sau
+Căn cứ BA (HS-04, Q-143…Q-161) giữ trong ghi chú khi còn khớp grant.
 
-Không có vai Ban dân chủ xã/phường. Seed đang có `BAN_DAN_CHU_XA_PHUONG`. Sẽ bỏ role, quyền đang tích, và user mẫu gắn vai này. Chỉ giữ `BAN_DAN_CHU_TINH` (Q-96: Ban được thêm hồ sơ thủ công).
+## Vai trò
 
-## Cột
-
-| Viết tắt | Role |
-| --- | --- |
-| SUPER | ADMIN_SUPER |
-| A-HĐND | ADMIN_HDND |
-| A-UBND | ADMIN_UBND |
-| MTTQ-T | MTTQ_TINH |
-| MTTQ-X | MTTQ_XA_PHUONG |
-| Ban-T | BAN_DAN_CHU_TINH |
-| HĐND-T | HDND_TINH |
-| HĐND-X | HDND_XA_PHUONG |
-| UBND-T | UBND_TINH |
-| UBND-X | UBND_XA_PHUONG |
-| Sở | SO_NGANH_UBND_TINH |
-| Xem-T | VIEWER_TINH |
-| Xem-ĐV | VIEWER_DON_VI |
-
-Role `admin` của ABP không có trong HS-04.
-
-## Hồ sơ
-
-| Quyền | Căn cứ | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Xem hồ sơ trong phạm vi của vai | Q-146, Q-147 | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có |
-| Xem mọi hồ sơ | Q-146, Q-147 | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Có | Không |
-| Xử lý hồ sơ | Q-147 | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Không | Không |
-| Xử lý mọi hồ sơ | Q-147 | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Thêm hồ sơ thủ công | Q-151, Q-96 | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
-| Import Excel | Q-151 | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
-| Xóa hồ sơ | Q-152 | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
-| Đính kèm vào hồ sơ kiến nghị | Q-148 | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
-
-Người gửi kiến nghị cũng đính kèm được vào hồ sơ của mình (Q-148). Người gửi không có trong 13 vai trên. Nếu không phải người tạo hồ sơ thì chỉ Ban dân chủ được đính thêm hoặc xóa file.
-
-`ADMIN_HDND` xem và xử lý hồ sơ liên quan các role khối HĐND. `ADMIN_UBND` xem và xử lý hồ sơ liên quan các role khối UBND (Q-147). Hai vai này không xem mọi hồ sơ.
-
-Xóa hồ sơ: Có với MTTQ, Ban dân chủ tỉnh và hai admin khối là khi user đó là người tạo bản ghi. `ADMIN_SUPER` xóa được hồ sơ (Q-152).
-
-## Báo cáo
-
-| Quyền | Căn cứ | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Xem báo cáo | Q-153 | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có |
-| Tự lập, gửi, thu hồi | Q-149 | Có | Có | Có | Có | Có | Không | Có | Có | Có | Có | Có | Không | Không |
-| Báo cáo phạm vi tỉnh | Q-146, Q-147 | Có | Không | Không | Có | Không | Không | Có | Không | Có | Không | Không | Có | Không |
-
-Q-149 giao tự lập cho: `MTTQ_TINH`, `MTTQ_XA_PHUONG`, `HDND_TINH`, `HDND_XA_PHUONG`, `UBND_TINH`, `UBND_XA_PHUONG`, `SO_NGANH_UBND_TINH`, `ADMIN_SUPER`, `ADMIN_HDND`, `ADMIN_UBND`.
-
-Ban dân chủ tỉnh không nằm trong danh sách tự lập. Admin khối lập báo cáo trong khối của mình, không phạm vi tỉnh (Q-147). `VIEWER_TINH` xem toàn tỉnh, không lập (Q-146, Q-153).
-
-## Quản trị
-
-| Quyền | Căn cứ | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Tin tức / CMS | Q-145 | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Danh mục | Q-144 | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Quản lý tài khoản | Q-143, Q-154 | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Màn Quản lý vai trò | Q-143 | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Gán vai cho tài khoản | Q-154 | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Cấu hình quy trình | Q-154, HS-04 | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-| Cấu hình hệ thống | HS-04 | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
-
-`ADMIN_HDND` chỉ tạo tài khoản và gán vai thuộc HĐND. `ADMIN_UBND` chỉ tài khoản và vai thuộc UBND. Cả hai không được gán `ADMIN_SUPER` (Q-154).
-
-Một user nhiều vai thì quyền là hợp (Q-155). Khóa tài khoản hoặc gỡ vai có hiệu lực ngay (Q-156).
-
-## Theo quy trình, không gắn một permission
-
-| Việc | BA chốt |
-| --- | --- |
-| Công khai hồ sơ | Đơn vị đang giữ được bật/tắt, cộng `ADMIN_SUPER` (Q-150) |
-| Công khai kết quả trả lời | Xử lý chính của hồ sơ, cộng `ADMIN_SUPER` (Q-150) |
-| Phối hợp | Nhập kết quả của đơn vị mình ở phần riêng, nút «Cập nhật tiến độ», kèm file (Q-159) |
-| Hủy tiếp nhận | Chỉ bước 2, sau MTTQ tiếp nhận. Trạng thái Hủy tiếp nhận. Được tiếp nhận lại (Q-160) |
-| Sở chuyển tỉnh ↔ xã | Không được chuyển (Q-161) |
-| Nhập kết quả giải quyết | Người bấm giải quyết ngay thì người đó nhập. Đã chuyển UBND xã thì UBND xã nhập. Tới UBND tỉnh thì đơn vị được giao xử lý chính nhập (Q-162) |
-| Trả lại, từ chối, mở lại | Theo cấu hình quy trình (Q-157) |
-| Trình Trung ương | Theo bước đang giữ hồ sơ. Bước có hành động trình Trung ương thì người đang xử lý bước đó làm được. Không gắn `Petitions.TransferToCentral` lên role |
-| Đính kèm vào câu trả lời | Chỉ đơn vị xử lý chính và `ADMIN_SUPER` được đính file câu trả lời (Q-148). Không có permission role riêng |
-
-Q-163 chưa có chữ trong cột BA chốt: sửa kết quả của đơn vị khác khi hồ sơ chỉ có một ô kết quả.
-
-## So với seed hiện tại
-
-Ô Có/Không khác seed:
-
-| Quyền | Role | Ma trận BA | Seed |
+| Viết tắt | Role | Tên | Phạm vi dữ liệu hồ sơ |
 | --- | --- | --- | --- |
-| Xem mọi hồ sơ | ADMIN_HDND, ADMIN_UBND | Không | Có `Petitions.ViewAll` |
-| Tự lập, gửi, thu hồi báo cáo | UBND_XA_PHUONG | Có | Không |
-| Tự lập, gửi, thu hồi báo cáo | BAN_DAN_CHU_TINH | Không | Có |
-| Báo cáo phạm vi tỉnh | ADMIN_HDND, ADMIN_UBND, BAN_DAN_CHU_TINH | Không | Có `Reports.ProvinceWide` |
-| Tin tức / CMS | ADMIN_HDND, ADMIN_UBND | Có | Không (CmsKit chỉ `ADMIN_SUPER`) |
+| SUPER | `ADMIN_SUPER` | Quản trị toàn hệ thống | Mọi hồ sơ (`ViewAll` / `ProcessAll`) |
+| A-HĐND | `ADMIN_HDND` | Quản trị khối HĐND | OU được gán + khối HĐND |
+| A-UBND | `ADMIN_UBND` | Quản trị khối UBND | OU được gán + khối UBND |
+| MTTQ-T | `MTTQ_TINH` | Cán bộ MTTQ tỉnh | Theo đơn vị được gán |
+| MTTQ-X | `MTTQ_XA_PHUONG` | Cán bộ MTTQ xã/phường | Theo đơn vị được gán |
+| Ban-T | `BAN_DAN_CHU_TINH` | Ban dân chủ tỉnh | Theo đơn vị được gán |
+| HĐND-T | `HDND_TINH` | Cán bộ HĐND tỉnh | Theo đơn vị được gán |
+| HĐND-X | `HDND_XA_PHUONG` | Cán bộ HĐND xã/phường | Theo đơn vị được gán |
+| UBND-T | `UBND_TINH` | Cán bộ UBND tỉnh | Theo đơn vị được gán |
+| UBND-X | `UBND_XA_PHUONG` | Cán bộ UBND xã/phường | Theo đơn vị được gán |
+| Sở | `SO_NGANH_UBND_TINH` | Sở/ngành UBND tỉnh | Theo đơn vị được gán |
+| Xem-T | `VIEWER_TINH` | Chỉ xem cấp tỉnh | Mọi hồ sơ (`ViewAll`, không xử lý) |
+| Xem-ĐV | `VIEWER_DON_VI` | Chỉ xem theo đơn vị | Theo đơn vị được gán |
 
-Cùng ghi Có, nhưng seed rộng hơn điều kiện BA:
+Role `admin` (host ABP) không thuộc HS-04. Seed cấp gần như `ADMIN_SUPER` về hồ sơ/báo cáo/cấu hình, **cộng** SeedTools; **không** cấp cấu hình quy trình (chỉ `ADMIN_SUPER`). Identity / Audit / CmsKit của `admin` theo mặc định ABP.
 
-- Xem và xử lý hồ sơ của `ADMIN_HDND` / `ADMIN_UBND`: BA chỉ hồ sơ thuộc khối của vai đó. Seed cho xem mọi hồ sơ, xử lý theo đơn vị đang giữ.
-- Xóa hồ sơ: BA chỉ người tạo bản ghi, cộng `ADMIN_SUPER`. Seed tích `Petitions.Delete` cho cả role MTTQ, Ban dân chủ và hai admin khối.
-- Đính kèm hồ sơ kiến nghị: người gửi đính được vào hồ sơ của mình. Nếu không phải người tạo thì chỉ Ban dân chủ được đính thêm hoặc xóa file. Admin HĐND, admin UBND, MTTQ tỉnh và MTTQ xã chỉ đính hồ sơ do chính họ tạo. Seed tích `ManageAttachments` cho cả role MTTQ, và dùng cùng quyền này cho file trên câu trả lời.
-- Quản lý tài khoản và gán vai: BA chỉ khối HĐND hoặc UBND, không gán `ADMIN_SUPER`. Seed có `ManageRoles` không lọc vai.
+Không còn role `BAN_DAN_CHU_XA_PHUONG` (Q-96) — nằm trong `ObsoleteRoleNames`, xóa mềm khi seed Identity.
 
-Seed còn `BAN_DAN_CHU_XA_PHUONG`. Ma trận BA không có vai này.
+Ký hiệu: **Có** = grant; **Không** = không grant / thu hồi tường minh.
 
-Trình Trung ương không còn là ô trên role. Seed vẫn tích `Petitions.TransferToCentral` cho `HDND_TINH`, `ADMIN_HDND` và `ADMIN_SUPER`, rồi API chỉ cho trình khi user có quyền đó hoặc `ProcessAll`. Theo ma trận, bỏ cổng permission này: bước có hành động thì người đang xử lý bước đó trình được.
+---
 
-Đính kèm vào câu trả lời không gắn permission role. Chỉ đơn vị xử lý chính và `ADMIN_SUPER` được đính. Seed đang chặn file đó bằng `Petitions.ManageAttachments`, nên HĐND, UBND và Sở không đính kèm được khi trả lời. `ManageAttachments` chỉ còn cho file trên hồ sơ kiến nghị.
+## Hồ sơ (`CitizenVoice.Petitions.*`)
+
+| Permission | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Petitions` — xem theo đơn vị | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có |
+| `Petitions.ViewAll` — xem mọi hồ sơ | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Có | Không |
+| `Petitions.ViewHdnd` — xem khối HĐND | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.ViewUbnd` — xem khối UBND | Có | Không | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.Process` — xử lý theo đơn vị | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Không | Không |
+| `Petitions.ProcessAll` — xử lý mọi hồ sơ | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.ProcessHdnd` — xử lý khối HĐND | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.ProcessUbnd` — xử lý khối UBND | Có | Không | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.Create` — thêm thủ công | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.Import` — import Excel | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.DuplicateCheck` — nghi trùng | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
+| `Petitions.ViewDeleted` — xem đã xóa | Có | Có | Có | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không |
+
+`ViewAll` / `ProcessAll` không phụ thuộc OU. `ViewHdnd` / `ProcessHdnd` theo mọi OU `UnitType=HDND`; `ViewUbnd` / `ProcessUbnd` theo mọi OU `UnitType=UBND` (không gồm sở/ngành). Seed `ProcessAll` luôn kèm `ViewAll`; `ProcessHdnd` kèm `ViewHdnd`; `ProcessUbnd` kèm `ViewUbnd`.
+
+Xóa hồ sơ **không** còn permission `Petitions.Delete`. Runtime: `ProcessAll` hoặc người tạo (`CreatorId`). Không còn `ManageAttachments` / `TransferToCentral` — file và trình TW theo tick quy trình + xử lý chính (xem mục «Theo quy trình»).
+
+---
+
+## Báo cáo (`CitizenVoice.Reports.*`)
+
+| Permission | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Reports` — xem | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có |
+| `Reports.Generate` — lập / sinh | Có | Có | Có | Có | Có | Không | Có | Có | Có | Có | Có | Không | Không |
+| `Reports.Send` — gửi | Có | Có | Có | Có | Có | Không | Có | Có | Có | Có | Có | Không | Không |
+| `Reports.Recall` — thu hồi | Có | Có | Có | Có | Có | Không | Có | Có | Có | Có | Có | Không | Không |
+| `Reports.MarkRead` — đánh dấu đọc | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Không | Không |
+| `Reports.ProvinceWide` — phạm vi tỉnh | Có | Không | Không | Có | Không | Không | Có | Không | Có | Không | Không | Có | Không |
+
+Q-149: tự lập = MTTQ, HĐND, UBND, Sở, admin hệ thống / khối. Ban dân chủ tỉnh chỉ xem + đánh dấu đọc, không lập / không `ProvinceWide`. Admin khối lập trong phạm vi mình. `VIEWER_TINH` xem toàn tỉnh, không lập.
+
+---
+
+## Tài liệu (`Core.Documents.*`)
+
+| Permission | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Documents` — xem | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có |
+| `Documents.Create` | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Documents.Edit` | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Có | Không | Không |
+| `Documents.Delete` | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+
+Role lập/nhận báo cáo (kể cả xã) được `Edit`. Viewer chỉ xem.
+
+---
+
+## Thông báo & layout dùng chung
+
+Mọi role seed (kể cả `admin`) đều có: `Layouts.Admin`, `UserGuides`, `Notifications`, `Notifications.ViewOrganization`.
+
+| Permission | SUPER | A-HĐND | A-UBND | MTTQ-T | MTTQ-X | Ban-T | HĐND-T | HĐND-X | UBND-T | UBND-X | Sở | Xem-T | Xem-ĐV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Notifications.ViewAll` — trang danh sách | Có | Có | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+| `Notifications.Manage` — soạn / gửi | Có | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không | Không |
+
+`HubNotification.Manage` (module SignalR) seed cho `admin` và `ADMIN_SUPER`.
+
+---
+
+## Quản trị nền tảng
+
+| Nhóm / permission | SUPER | A-HĐND | A-UBND | Role nghiệp vụ còn lại |
+| --- | --- | --- | --- | --- |
+| Danh mục (`Catalog.*` CRUD) | Có | Không | Không | Không |
+| `OrganizationUnits.*` (CV) | Có | Có | Có | Không |
+| `Settings.*` (hệ thống, captcha, OTP, mail…) | Có | Không | Không | Không |
+| `Workflow.*` designer (nháp / xuất bản) | Có | Không | Không | Không |
+| `SeedTools.*` | Không | Không | Không | Không — chỉ `admin` host |
+| `AppVersions.*` + `MobileApp.Manage` | Có | Không | Không | Không |
+| `AccountDeletionRequests` (Default / Update / Delete / Lock) | Có | Không | Không | Không |
+| CmsKit (trang, blog, tag) | Có | Có | Có | Không |
+| Identity Users (+ `ManageRoles`, OU) | Có | Có | Có | Không |
+| Identity Roles (màn Quản lý vai trò) | Có | Không | Không | Không |
+| Identity OrganizationUnits | Có | Có | Có | Không |
+| Audit Logging | Có | Có | Có | Không |
+
+User và quyền dùng Identity ABP, **không** lọc theo khối HĐND/UBND (Q-143, Q-154). `ADMIN_HDND` / `ADMIN_UBND` quản lý user (kể cả gán vai) + OU + tin tức; không vào màn Quản lý vai trò; không catalog / settings / workflow designer; không `ViewAll` / `ProcessAll`.
+
+`AccountDeletionRequests.Create` (công dân gửi yêu cầu) không nằm trong grant admin.
+
+---
+
+## Tóm tắt theo từng role
+
+### `ADMIN_SUPER`
+
+Toàn quyền nghiệp vụ và quản trị: mọi hồ sơ (`ViewAll` + `ProcessAll` + khối HĐND/UBND), tạo/import/xem đã xóa, báo cáo tỉnh, tài liệu đầy đủ, danh mục, cấu hình hệ thống, **cấu hình quy trình**, user/vai trò/OU, audit, CmsKit, thông báo (xem + gửi), version app / APK, hàng đợi xóa tài khoản. Không dùng SeedTools.
+
+### `ADMIN_HDND`
+
+Quản trị khối HĐND: user (không màn Roles), OU, CmsKit, thông báo danh sách. Hồ sơ: xem/xử lý theo OU + **khối HĐND**; tạo/import/xem đã xóa; **không** `ViewAll` / `ProcessAll` / khối UBND. Báo cáo: lập/gửi trong phạm vi mình, không `ProvinceWide`. Tài liệu đầy đủ. Không catalog / settings / workflow / SeedTools / app version.
+
+### `ADMIN_UBND`
+
+Như `ADMIN_HDND` nhưng khối **UBND** (`ViewUbnd` / `ProcessUbnd`), không khối HĐND.
+
+### `MTTQ_TINH`
+
+Tạo/import hồ sơ, nghi trùng, xem đã xóa, xử lý theo đơn vị. Báo cáo tỉnh (lập/gửi/thu hồi). Tài liệu xem + sửa. Không xem/xử lý mọi hồ sơ hay theo khối.
+
+### `MTTQ_XA_PHUONG`
+
+Như MTTQ tỉnh nhưng báo cáo **không** `ProvinceWide`.
+
+### `BAN_DAN_CHU_TINH`
+
+Tạo/import hồ sơ, nghi trùng, xem đã xóa, xử lý theo đơn vị. Báo cáo: chỉ xem + đánh dấu đọc — **không** lập/gửi/thu hồi, không `ProvinceWide` (Q-149). Tài liệu xem + sửa.
+
+### `HDND_TINH` / `UBND_TINH`
+
+Xem + xử lý theo đơn vị. Báo cáo tỉnh (lập/gửi/thu hồi). Tài liệu xem + sửa. Không tạo/import, không xem đã xóa, không `ViewAll` / `ProcessAll`.
+
+### `HDND_XA_PHUONG` / `UBND_XA_PHUONG` / `SO_NGANH_UBND_TINH`
+
+Xem + xử lý theo đơn vị. Báo cáo lập/gửi trong phạm vi đơn vị (không `ProvinceWide`). Tài liệu xem + sửa. Không tạo/import.
+
+### `VIEWER_TINH`
+
+Chỉ xem: `ViewAll` + báo cáo tỉnh (không lập, không `MarkRead`). Tài liệu chỉ xem. Không `Process`.
+
+### `VIEWER_DON_VI`
+
+Chỉ xem theo đơn vị + xem báo cáo (không lập, không `ProvinceWide`, không `MarkRead`). Tài liệu chỉ xem. Không `Process`.
+
+### `admin` (host)
+
+Gần `ADMIN_SUPER` về hồ sơ/báo cáo/cấu hình/OU/catalog/thông báo/app; **cộng** SeedTools; Identity/Audit/CmsKit theo mặc định ABP. **Không** `Workflow.*` designer.
+
+---
+
+## Theo quy trình — không gắn một permission riêng
+
+| Việc | Runtime |
+| --- | --- |
+| Công khai hồ sơ | Tick `MANAGE_PUBLIC` + xử lý chính; `ProcessAll` inject |
+| Công khai kết quả trả lời | Tick `MANAGE_RESULT_PUBLIC` + xử lý chính; `ProcessAll` inject |
+| Phối hợp | Nhập kết quả đơn vị mình, nút «Cập nhật tiến độ», kèm file (Q-159) |
+| Hủy tiếp nhận | Tick `CANCEL` (seed B1/B2). `ProcessAll` hiện Hủy mọi bước. Bước sau user thường dùng Trả lại |
+| Sở chuyển tỉnh ↔ xã | Q-161: không được chuyển |
+| Nhập kết quả giải quyết | Tick `WRITE_PETITION_RESULT` + xử lý chính. `ProcessAll` / khối khớp bỏ qua tick |
+| Trả lại, từ chối, mở lại | Theo cấu hình quy trình (Q-157). Hủy không mở lại |
+| Trình Trung ương | Có cạnh graph + user là xử lý chính (`ProcessAll` / khối khớp). Không còn `Petitions.TransferToCentral` |
+| Đính kèm nội dung hồ sơ | Tick `CLASSIFY_PETITION` + xử lý chính; `ProcessAll` / khối khớp bỏ qua tick |
+| Đính kèm câu trả lời | Tick `WRITE_PETITION_RESULT` + xử lý chính; `ProcessAll` / khối khớp bỏ qua tick |
+
+Người gửi kiến nghị vẫn đính kèm được khi gửi hồ sơ (Q-148). Upload lúc tạo thủ công theo `Petitions.Create`.
+
+---
+
+## Permission đã thu hồi (obsolete)
+
+Không còn trên UI quyền; boot / migrate set `false` mọi role:
+
+- `CitizenVoice.Dashboard`
+- `Petitions.CreateManual` (gộp vào `Create`)
+- `Petitions.Delete` / `ManageAttachments` / `TransferToCentral` / `ProcessAny`
+- `Workflow.Cancel` / `ApprovePublic` / `CrossHandoff`
+
+---
+
+## File code
+
+| File | Vai trò |
+| --- | --- |
+| `CitizenVoice/Permissions/CitizenVoicePermissions.cs` | Tên permission |
+| `CitizenVoice/Permissions/CitizenVoicePermissionDefinitionProvider.cs` | Cây UI quyền |
+| `CitizenVoice/Permissions/CitizenVoiceRolePermissionGrants.cs` | Batch grant nghiệp vụ |
+| `CitizenVoice/Permissions/CitizenVoiceBlockAdminPermissionGrants.cs` | `ADMIN_HDND` / `ADMIN_UBND` |
+| `CitizenVoice/Permissions/CitizenVoiceAdminSuperPermissionGrants.cs` | Identity / Audit / CmsKit |
+| `CitizenVoice/Permissions/CitizenVoiceStartupPermissionEnsureService.cs` | Ensure lúc boot |
+| `CitizenVoice/Data/CitizenVoiceSeedDataContributor.cs` | Seed `--migrate-database` |

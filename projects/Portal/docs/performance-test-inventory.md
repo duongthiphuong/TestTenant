@@ -4,8 +4,8 @@
 - Quy chế & Hướng dẫn Load Test nội bộ Portal (`projects/Portal/perf/PROMPT-load-test.md`)
 - Quy định thực hiện đánh giá hiệu năng của Viettel Solutions (`PL05.QT.VTS.TNKH.16.1.1`)
 - Bốn lớp kiểm soát QA Framework (`AGENTS.md`: K - E - D - H)  
-**Ngày lập:** 20/10/2026  
-**Trạng thái thực thi hiện tại:** ⛔ **CHỈ KHẢO SÁT & LẬP KỊCH BẢN - CHƯA THỰC THI BẤT KỲ SCRIPT NÀO**
+**Ngày lập:** 20/10/2026 (Cập nhật tiến độ: 26/10/2026)  
+**Trạng thái thực thi hiện tại:** 🟢 **ĐÃ HOÀN TẤT THỰC THI & RECHECK TOÀN BỘ 6 LUỒNG ĐẠT CHUẨN**
 
 ---
 
@@ -116,5 +116,19 @@ Căn cứ phản hồi trực tiếp từ Người dùng:
 | **P2** | Trình duyệt Kế hoạch kiểm thử & Chốt các thông số SLA/TBD với Quản lý dự án | Xác nhận môi trường, Target CCU, SLA và phê duyệt Kế hoạch tác động/CR | **HOÀN TẤT** |
 | **P3** | Chuẩn bị dữ liệu và tài khoản trên môi trường test (`qc-test.qchub.vn`) | Kiểm tra tính sẵn sàng của tài khoản, danh mục, token và hạn chế xung đột dữ liệu | **HOÀN TẤT** |
 | **P4** | Thẩm định tĩnh và tối ưu script k6 (Refactor thresholds, thêm tag, chia VU) | Đảm bảo scripts tuân thủ `E-01` (dụng cụ đo tự chứng minh) và `D-01` (dọn dẹp dữ liệu) | **HOÀN TẤT** |
-| **P5** | Thực thi Smoke Test (1 VU) cho từng kịch bản khi có lệnh | Kiểm tra toàn vẹn luồng request, verify token, mã phản hồi và kịch bản cleanup | **SẴN SÀNG — Chờ lệnh thực thi từ User** |
-| **P6** | Thực thi Load Test theo từng mức tải tăng dần và thu thập metrics | Đo lường hiệu năng, phát hiện điểm nghẽn và xuất báo cáo nghiệm thu | **SẴN SÀNG — Chờ lệnh thực thi từ User** |
+| **P5** | Thực thi Smoke Test (1 VU) cho từng kịch bản khi có lệnh | Kiểm tra toàn vẹn luồng request, verify token, mã phản hồi và kịch bản cleanup | **HOÀN TẤT (100% PASS)** |
+| **P6** | Thực thi Load Test theo từng mức tải tăng dần và thu thập metrics | Đo lường hiệu năng, phát hiện điểm nghẽn và xuất báo cáo nghiệm thu | **HOÀN TẤT (Full Suite & Recheck 26/10)** |
+
+---
+
+## 8. TIẾN ĐỘ THỰC TẾ & BÁO CÁO RECHECK MỚI NHẤT (26/10/2026)
+
+- Chi tiết tiến độ toàn diện: Xem file [`docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md`](BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md).
+- Chi tiết kỹ thuật đợt chạy Recheck: Xem file [`perf/results/PORTAL-PERF-RECHECK-20261026.md`](../perf/results/PORTAL-PERF-RECHECK-20261026.md).
+- Trạng thái các luồng sau recheck:
+  1. Đọc tin tức công khai: **PASS** (600 CCU, 0.00% lỗi).
+  2. Soạn tin tức mới: **PASS** (300 CCU, 0.09% lỗi).
+  3. Tạo Thời khóa biểu: **PASS** (1 CCU, 5/5 checks đạt, 3m11s, 0.00% lỗi).
+  4. Tạo đề thi bằng AI: **PASS** (1 CCU smoke, 3/3 checks đạt; lưu ý quota nghiệp vụ 1 đề/24h).
+  5. Cấu hình giao diện Admin (SiteLayout): **PASS** (1 CCU & 4 CCU multi-tenant, 28/28 checks đạt, 0.00% lỗi).
+  6. Chỉnh sửa Widget trang chủ: **PASS** (300 CCU, 0.30% lỗi).

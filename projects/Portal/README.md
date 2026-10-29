@@ -5,9 +5,10 @@
 > ⛔ **Đây là hệ thống ĐANG VẬN HÀNH THẬT của 628 trường học.** Không phải môi trường test. Xem §6
 > trước khi chạy bất cứ thứ gì.
 >
-> Nghiệp vụ dưới đây rút từ **prompt test và quan sát hệ thống thật** — dự án **không có tài liệu
-> đặc tả nào**. `docs/` chỉ chứa danh sách tenant. Vì thế README này mô tả *cái đang thấy*, không
-> phải *cái được thiết kế*; chỗ nào chưa xác minh đều ghi `⚠`.
+> **Hiện trạng cập nhật tới 2026-10-28.** Đã bổ sung toàn diện bộ kiểm thử hiệu năng k6 (Full Suite 6 luồng) tại `perf/` và hệ thống quản lý kịch bản tại `docs/performance-test-inventory.md`.
+>
+> Nghiệp vụ dưới đây rút từ **prompt test, kịch bản tải và quan sát hệ thống thật** — dự án ban đầu **không có tài liệu
+> đặc tả chức năng riêng**. Vì thế README này mô tả *cái đang thấy và các kịch bản đang đo*; chỗ nào chưa xác minh đều ghi `⚠`.
 
 ---
 
@@ -217,6 +218,9 @@ Hiện **không có**, và **không được có** — dự án này không tạ
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
 | `docs/tenants/*.xlsx` | danh sách tenant theo cấp — **nguồn target chuẩn** (ETP Lạng Sơn) |
+| `docs/performance-test-inventory.md` | Bảng quản lý kịch bản kiểm thử hiệu năng (SCR-01 đến SCR-11), ngưỡng SLA, endpoint và trạng thái thực thi |
+| `docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md` | Báo cáo tiến độ và tổng hợp kết quả các đợt chạy kiểm thử hiệu năng Portal |
+| `perf/results/PORTAL-PERF-*.md` | Báo cáo kết quả các đợt chạy tải (Full Suite 23/10, Recheck 26/10) |
 | `docs/figma/portal-khanh-hoa/` | Figma **Portal Khánh Hòa** (cử tri / HĐND) — `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · snapshot trích |
 
 > ⚠ **Hai dòng sản phẩm trong cùng folder:** (1) cổng GDĐT Lạng Sơn (ETP) — README §1–§6, chưa có
@@ -268,7 +272,23 @@ Gộp kết quả và sinh batch report:
 node projects/Portal/testcases/etp-mamnon-smoke/scripts/compile_and_report.js
 ```
 
-Load test: `perf/PROMPT-load-test.md` — **cần cửa sổ thời gian được duyệt trước**.
+### Kiểm thử hiệu năng (Load test k6)
+
+Hệ thống k6 gồm 6 luồng nghiệp vụ chính, quản lý chi tiết tại `docs/performance-test-inventory.md`:
+- **SCR-01**: Cấu hình widget (`perf/cau-hinh-widget/script/config-widget.js`)
+- **SCR-02**: Cấu hình SiteLayout admin (`perf/cau-hinh-widget/script/config-admin-sitelayout.js`)
+- **SCR-04**: Quản trị nội dung: Tạo tin tức (`perf/tao-tin-tuc/script/create-news.js`)
+- **SCR-05**: Đọc tin tức công khai (`perf/xem-tin-tuc/script/read-news.js`)
+- **SCR-07**: Tạo thời khóa biểu ETP (`perf/tao-tkb/script/create-tkb-qc.js`)
+- **SCR-09**: Tạo đề thi AI (`perf/tao-de-thi-ai/script/create-exam-ai.js`)
+
+```bash
+# Chạy Full Suite 6 luồng tuần tự (cần cửa sổ thời gian được duyệt trước):
+node projects/Portal/perf/run-full-suite.cjs
+
+# Chạy đơn lẻ 1 luồng:
+k6 run projects/Portal/perf/tao-tin-tuc/script/create-news.js
+```
 
 ---
 

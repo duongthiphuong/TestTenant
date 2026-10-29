@@ -1,8 +1,0 @@
-{
-  "10": "captured",
-  "24": "captured",
-  "07": "captured",
-  "08": "captured",
-  "09": "captured",
-  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Tạo biên bản Word$/i }).first()\n    - locator resolved to <button type=\"button\" aria-label=\"Tạo biên bản Word\" class=\"ant-btn css-carutz ant-btn-default ant-btn-color-default ant-btn-variant-outlined\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"ant-col ant-form-item-label css-carutz\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"ant-col ant-form-item-label css-carutz\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div class=\"ant-col ant-form-item-label css-carutz\">…</div> from <div>…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at clickExact (C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\_capture-task-panels.js:87:23)\n    at async main (C:\\Users\\PCTEST\\Downloads\\TestTenant\\projects\\MyMeeting\\_capture-task-panels.js:176:9)"
-}

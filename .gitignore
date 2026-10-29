@@ -141,3 +141,16 @@ projects/HKG/results/STATUS-SYNC.lock
 !projects/HKG/results/retire-cases-20261028/REMOVED-ROWS.json
 # Snapshot trước sửa chỉ phục vụ khôi phục cục bộ.
 projects/HKG/results/**/before/
+temp_*.html
+endpoints_unit.json
+
+# Scratch va file tam chup man hinh MyMeeting
+projects/MyMeeting/_*
+projects/MyMeeting/**/_tmp-*
+projects/MyMeeting/**/_shots/
+projects/MyMeeting/**/_docx_extract/
+
+# Lumina — profile Chrome debug / script do mat khau (D-04)
+projects/Lumina/automation/chrome_debug_profile/
+projects/Lumina/automation/try-passwords.js
+projects/Lumina/automation/screenshots/
