@@ -189,10 +189,13 @@ Không bị dọn theo mặc định. Dọn phải gọi cờ riêng, có chủ 
 
 | Fixture | Giữ vì | Ai chịu trách nhiệm | Cờ dọn |
 |---|---|---|---|
-| `QA-AUTOTEST-AB-A` / `-B` + 2 trợ lý | nạp 60 tài liệu + chờ bóc tách >30 phút; QA mở xem tay cùng dev | QA Lumina | `node cleanup-qa-testdata.js --ab` |
-| `QA-AUTOTEST-OCR-KEEP-*` + trợ lý | giữ để đối chiếu OCR bằng tay | QA Lumina | `node cleanup-qa-testdata.js --ocr` |
+| ~~`QA-AUTOTEST-AB-A` / `-B` + 2 trợ lý~~ | ~~nạp 60 tài liệu + chờ bóc tách >30 phút~~ | QA Lumina | `node cleanup-qa-testdata.js --ab` |
+| ~~`QA-AUTOTEST-OCR-KEEP-*` + trợ lý~~ | ~~giữ để đối chiếu OCR bằng tay~~ | QA Lumina | `node cleanup-qa-testdata.js --ocr` |
+
+> **2026-11-02:** Đã dọn hết (kể cả AB + OCR-KEEP + rác K6/probe) theo yêu cầu QA — môi trường hết fixture đăng ký. Tạo lại khi cần A/B hoặc đối chiếu OCR.
 
 Mọi thứ khác mang tiền tố `QA-AUTOTEST` phải được dọn ngay sau case.
+Script `cleanup-qa-testdata.js` đã khớp cả tên có prefix UI `[Dữ liệu]` / `[AI]`.
 
 ---
 

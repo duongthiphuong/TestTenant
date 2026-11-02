@@ -269,7 +269,10 @@ async function cleanupIds(ids) {
   const a = await cli('admin');
   const out = [];
   for (const id of ids) {
-    const d = await a.json('DELETE', `/api/app/petition/${id}`);
+    // 2026-10-06: DELETE /api/app/petition/{id} trả 404 — dùng soft-delete như cleanup.js
+    const d = await a.json('POST', `/api/app/petition/${id}/soft-delete`, {
+      reason: 'QA-AUTOTEST dọn dữ liệu kiểm thử INT07',
+    });
     const still = await item(id, 'false');
     const inDel = await item(id, 'true');
     out.push({ id, del: d.status, sach: !still && !!inDel });

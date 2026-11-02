@@ -3,38 +3,11 @@
 # Lỗi còn tồn tại — HKG (Họp không giấy)
 
 Môi trường: `https://hopkhonggiay.ddns.net` (stag)
-Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05) · ADO: eCabinet (`bpn25106/eCabinet`, team `eCabinet Team`)
+Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manual PASS + kéo ADO) · ADO: eCabinet (`bpn25106/eCabinet`, team `eCabinet Team`)
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
 > ADO là nơi dev nhận việc. Trạng thái hai bên lệch nhau thì file này đúng.
 > Mỗi mục kèm link ngược dạng `/_sprints/taskboard/…?workitem=<id>` khi đã gắn Iteration.
-
----
-
-### L-01 · Quản trị phiên — Duyệt / Từ chối tài liệu không có hiệu lực — **CAO**
-
-**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-09-03
-
-**Tái hiện:**
-1. Đăng nhập `admin_A` trên `https://hopkhonggiay.ddns.net`
-2. Mở `/meetings` · tìm phiên `QA_QC2`
-3. Bấm nút **Quản trị** (bánh răng) trên dòng phiên
-4. Tab **Tài liệu**
-5. Tick dòng tiêu đề trên lưới · bấm **Duyệt** — quan sát toast / counters / trạng thái
-6. Tick lại · bấm **Từ chối** · nhập lý do · **Xác nhận** — quan sát
-
-**Mong đợi:** Duyệt/Từ chối cập nhật trạng thái tài liệu; có toast; counters Tổng / Chờ duyệt / Đã duyệt / Từ chối khớp số dòng thật.
-
-**Thực tế:**
-- Counters **Tổng: 0** nhưng lưới còn dòng ghost tiêu đề `QA_QC2` (cột khác trống)
-- **Duyệt** đứng im (không toast, không đổi counters/trạng thái) — probe 2026-09-03
-- **Từ chối** (theo QA): nhập lý do → xác nhận chỉ **đóng popup**, không đổi trạng thái tài liệu
-
-**Case:** `HKG-ADMIN-DOC-APPROVE` · **Evidence:** `results/probe-duyet-tuchoi-2026-09-03T04-54-20/` · **Chạy lại:** `node projects/HKG/_probe_duyet_tuchoi.js`
-
-**ADO:** #7981 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7981
-
-**Recheck 2026-10-06:** `BLOCKED` — hệ đã deploy FE mới (iMeeting, `/auth/login`), phiên `QA_QC2` không còn; chưa kết luận được fix. Evidence: `results/recheck-7981-7982-precheck-2026-10-06T04-55-42/RESULT.md`
 
 ---
 
@@ -75,6 +48,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 **Case:** `HKG_REG_220` (+ nhóm seating) · **Evidence:** `results/probe-sodo-confirm-2026-09-03T10-06-09/` · **Chạy lại:** `node projects/HKG/probe-sodo-confirm.js`
 
 **ADO:** #7985 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=7985
+
+**Recheck 2026-10-30:** `PASS` 3/3 — sau tick sơ đồ + Xác nhận: hết «Chưa có sơ đồ nào được chọn»; «Chọn tất cả» enable. Seed phòng `createRoom` wave 6. Evidence: `results/verify-rft/20261030-phuong-rft/7985-2026-10-30T08-09-17/`, `…08-11-14/`. **VERIFIED** — chưa đóng ADO / chưa xoá mục (chờ regression H-03).
 
 ---
 
@@ -256,6 +231,8 @@ Kiểm lần cuối L-06/L-07: **2026-10-16** (không recheck lại L-01–L-05)
 **Giới hạn bằng chứng:** Báo cáo batch ghi nhận trùng dòng, nhưng ảnh còn lưu không chụp danh sách sau duyệt và RESULT.json không lưu số dòng; ảnh phòng họp chỉ ghi một mục Bắt đầu phát biểu. Chưa chạy lại. Cần đối chiếu trực tiếp danh sách sau duyệt khi sửa.
 
 **ADO:** [#8320](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8320) — không thấy ticket trùng; QA xác nhận log. Chưa có ảnh trực tiếp chứng minh số dòng; đã ghi giới hạn trong ticket.
+
+**Recheck 2026-10-30:** `PASS` 3/3 (regrade ảnh). UI đưa đăng ký lên feed **Diễn biến** (không còn panel «Danh sách đăng ký phát biểu»). Trước Duyệt = 1 dòng «Đăng ký phát biểu»; sau = 1 dòng «Bắt đầu phát biểu» — không lặp. Evidence: `results/verify-rft/20261030-phuong-rft/8320-2026-10-30T07-52-55/`. **VERIFIED** — chờ regression.
 
 ### L-12 · [Màn chờ] Sau logout ở tab khác, thao tác không chuyển về đăng nhập
 
@@ -1310,6 +1287,8 @@ HKG_DHP_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610122229","start
 **Recheck 2026-10-26:** chứng nhân `HKG_DHP_81` PASS (chọn rồi Hủy, Tổng 6 → 6). Đơn vị cấu hình `00003.00001.00003` không còn trên hệ, seed dùng mã `00002`. `HKG_DHP_79` FAIL, triệu chứng đổi: bộ đếm 6 → 7 (lần trước đứng 5 → 5), toast thêm thành công, lịch người mới còn, hàng không có chữ «Chưa điểm danh». `HKG_DHP_87` PASS 1 lần: Tổng 7 → 9. `HKG_DHP_93` FAIL, triệu chứng đổi: không chọn lại được người vừa xóa, không có toast thêm thành công, hàng trống, lịch vẫn còn. Dọn đọc lại 0. Evidence: `results/wave3-dh-team-rerun-2026-10-26T10-44-34/RESULT.json`. Chưa đủ 3 lần cho case đã pass, chưa đóng ADO.
 
 **ADO:** [#8392](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8392) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+**Recheck 2026-10-30:** chứng nhân `HKG_DHP_81` PASS; `79` FAIL (thiếu «Chưa điểm danh»); `87` PASS 1 lần; `93` FAIL (không thêm lại sau xóa). Comment REOPEN trên ADO; **chuyển state → To Do** (rev 9). Evidence: `results/wave3-dh-team-rerun-2026-10-30T04-45-53/` · ADO #8392 rev 9 (To Do).
 
 ### L-58 · [Giấy mời] Khung xem trước DOCX thiếu chức năng toàn màn hình
 
@@ -2812,20 +2791,6 @@ Không tạo ticket mới.
 **Thực tế:** Các lệch như mô tả ticket.
 
 **ADO:** [#8003](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8003) · state To Do · tạo 2026-09-07 · Phuong
-
----
-
-### L-135 · [Quản trị phiên] Thiếu toast khi duyệt / từ chối / sửa / xóa / tải file thành công — **Trung bình**
-
-**Luật:** Đồng bộ sổ 29/10/2026 · ticket ADO QA Phuong · state Ready For Test · chưa recheck trong lượt ghi sổ
-
-**Tái hiện:** Phiên họp → Quản trị một phiên → duyệt / từ chối / sửa / xóa / tải file → quan sát toast.
-
-**Mong đợi:** Có toast báo thao tác thành công.
-
-**Thực tế:** Không hiện toast.
-
-**ADO:** [#8006](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8006) · state Ready For Test · tạo 2026-09-07 · Phuong
 
 ---
 

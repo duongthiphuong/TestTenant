@@ -1,6 +1,6 @@
 # BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **07/10/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **30/10/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -146,6 +146,14 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 
 ## L-35 · Tạo hồ sơ trùng nội dung, người gửi, thời gian không hiện cảnh báo nghi trùng
 
+**ADO:** [#8198](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8198) · Ready For Test · assign Phuong
+
+**Recheck 2026-10-30:** **VERIFIED** case gốc `INT06_01` — PASS **3/3** trên UAT sạch (dọn bằng `POST …/soft-delete`; `DELETE /api/app/petition/{id}` hiện 404).  
+Chứng nhân môi trường: cổng login + canary CreateManual ĐẠT mỗi lượt; trước đó `INT07_01` PASS trên cùng UAT.  
+Bổ sung cùng bug: `INT06_03` PASS · `INT06_04` PASS · `INT06_05` BLOCKED·ENV (`net::ERR_ABORTED` mở CreateManual phiên 2) — không hủy VERIFIED của `INT06_01`.  
+Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` · `…/20261030034333/` · `…/20261030034408/`.  
+**Chưa xoá mục** — chờ QA duyệt scope regression rồi chạy sạch (`H-03` · `H-04`).
+
 **Nguồn:** run-tc INT-06 2026-10-02 · lượt `results/canh-bao-nghi-trung/202610020726/` (4 FAIL) và `202610020729/` · QA Phuong xác nhận bug 2026-10-02
 
 **Luật:** `decisions.md` D-08 (popup đạt khi có câu cảnh báo và hồ sơ trùng)
@@ -156,42 +164,13 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 1. Tạo hồ sơ A với nội dung «QA-AUTOTEST nghi trùng …», người gửi, thời gian tiếp nhận cố định → Lưu.
 2. Mở lại «Thêm thủ công», nhập **đúng** nội dung, người gửi, thời gian như hồ sơ A → Lưu.
 
-**Thực tế:** Hồ sơ thứ hai lưu thẳng, không có popup. API `POST /api/app/petition-duplicate/check` gọi ngay trước lúc Lưu trả **0** ứng viên dù hồ sơ A tồn tại.
+**Thực tế (lúc log):** Hồ sơ thứ hai lưu thẳng, không có popup. API check trả **0** ứng viên dù hồ sơ A tồn tại.
 
 **Mong muốn:** Hiện popup «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ A.
 
-**Ghi chú điều tra:** chưa rõ nguyên nhân. Hồ sơ A sau khi lưu chuyển sang Ban dân chủ, người tạo không còn xem được (Q-MTTQ-119) — nghi phép kiểm trùng chỉ quét trong phạm vi người tạo xem được. Chưa so được bằng tài khoản admin vì UAT mất kết nối lúc điều tra.
+**Case:** `INT06_01`, `INT06_03`, `INT06_04`, `INT06_05` · **Chạy lại:** `$env:MTTQ_ONLY='INT06_01'; node projects/MTTQ/testcases/canh-bao-nghi-trung/run-int06.mjs`
 
-**Case:** `INT06_01`, `INT06_03`, `INT06_04`, `INT06_05` · **Chạy lại:** `node projects/MTTQ/testcases/canh-bao-nghi-trung/run-int06.mjs` (sửa selector đăng nhập sang `input[name="LoginInput.Password"]` trước khi chạy)
-
-**Evidence:** `results/canh-bao-nghi-trung/202610020726/evidence/INT06_01__dialog.png` · `results/canh-bao-nghi-trung/202610020729/evidence/INT06_01__dialog.png`
-
-**ADO:** #8198 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8198
-
----
-
-## L-36 · Hủy tiếp nhận: để trống «Chi tiết lý do» không có thông báo lỗi của hệ thống
-
-**Nguồn:** run-tc INT-07 2026-10-02 · lượt `results/huy-ho-so/202610020943/` · QA Phuong xác nhận bug 2026-10-02
-
-**Luật:** checklist case theo loại control 2.1 (thông báo lỗi tiếng Việt, không dùng thông báo mặc định của trình duyệt) · spec INT-07 «có lý do»
-
-**Màn hình:** Chi tiết hồ sơ ở B1 → nút «Hủy tiếp nhận» → popup (tài khoản `QA-AUTOTEST-ban-tinh`)
-
-**Các bước thực hiện:**
-1. Mở chi tiết hồ sơ đang ở B1 «Ban dân chủ MTTQ tỉnh tiếp nhận, duyệt, biên soạn».
-2. Bấm «Hủy tiếp nhận», để trống «Chi tiết lý do».
-3. Bấm «Xác nhận hủy».
-
-**Thực tế:** Hồ sơ không bị hủy (đúng), nhưng hệ thống không có thông báo lỗi riêng — chỉ hiện bong bóng kiểm tra mặc định của trình duyệt từ thuộc tính `required`; chữ hiện theo ngôn ngữ trình duyệt (Chromium tiếng Anh: «Please fill out this field.»).
-
-**Mong muốn:** Thông báo lỗi của hệ thống bằng tiếng Việt, highlight và focus vào ô «Chi tiết lý do». Câu thông báo cụ thể chờ BA chốt (Q-MTTQ-111).
-
-**Case:** `INT07_18` · **Chạy lại:** `node projects/MTTQ/testcases/huy-ho-so/run-int07.mjs --tc INT07_18`
-
-**Evidence:** `results/huy-ho-so/202610020943/evidence/INT07_18/INT07_18__sau-bam-xac-nhan.png`
-
-**ADO:** #8199 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8199
+**Evidence gốc:** `results/canh-bao-nghi-trung/202610020726/evidence/INT06_01__dialog.png`
 
 ---
 

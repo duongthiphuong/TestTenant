@@ -4,8 +4,8 @@
 - URL dự kiến: https://hopkhonggiay.ddns.net
 - URL thực tế: https://hopkhonggiay.ddns.net
 - HTTP trang đăng nhập: 200 · https://hopkhonggiay.ddns.net/auth/login
-- Repo commit: bb2fb99 · bundle: https://hopkhonggiay.ddns.net/assets/app-JXy6TVHG.js
-- Thời điểm: 2026-10-29T04:29:15.714Z → 2026-10-29T04:30:43.113Z
+- Repo commit: baade66 · bundle: https://hopkhonggiay.ddns.net/assets/app-p79UlQF6.js
+- Thời điểm: 2026-10-30T04:23:30.445Z → 2026-10-30T04:24:59.134Z
 - Self-test dụng cụ: 29/29 đạt
 - Trình duyệt đã thử: Edge headless: mở được
 - Đăng nhập: admin_A=OK, chu_tri=OK, thu_ky=OK, thanh_vien=OK, ho_tro=OK, quan_ly=OK, nguoi_uy_quyen=OK, nguoi_duyet_tl=OK, quan_tri=OK, nguoi_chuan_bi_tl=OK, khach_moi=OK

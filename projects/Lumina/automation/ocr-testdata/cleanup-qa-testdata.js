@@ -47,16 +47,26 @@ function isAb(name) {
   return /QA-AUTOTEST-AB-/i.test(String(name || ''));
 }
 
+/** API/UI đôi khi gắn prefix `[Dữ liệu]` / `[AI]` trước tên — bỏ trước khi khớp. */
+function bareName(name) {
+  return String(name || '')
+    .replace(/^\[(Dữ liệu|AI)\]\s*/i, '')
+    .trim();
+}
+
 function isQa(name) {
   const n = String(name || '');
-  if (INCLUDE_OCR) return isOcr(n);
-  if (INCLUDE_AB) return isAb(n);
+  const bare = bareName(n);
+  if (INCLUDE_OCR) return isOcr(n) || isOcr(bare);
+  if (INCLUDE_AB) return isAb(n) || isAb(bare);
   // KHÔNG đụng bộ OCR giữ lại để check manual — trừ khi --ocr
-  if (/QA-AUTOTEST-OCR-KEEP-/i.test(n)) return false;
-  if (/QA-AUTOTEST-OCR-auto-/i.test(n)) return false;
+  if (/QA-AUTOTEST-OCR-KEEP-/i.test(n) || /QA-AUTOTEST-OCR-KEEP-/i.test(bare)) return false;
+  if (/QA-AUTOTEST-OCR-auto-/i.test(n) || /QA-AUTOTEST-OCR-auto-/i.test(bare)) return false;
   // KHÔNG đụng bộ A/B giữ lại — trừ khi --ab
-  if (isAb(n)) return false;
-  return /^(QA-AUTOTEST|QA-SCRIPT|QA-Test\b|Trợ lý AI QA-AUTOTEST)/i.test(n);
+  if (isAb(n) || isAb(bare)) return false;
+  // Không neo ^ — tên có thể còn prefix UI hoặc "Trợ lý AI …"
+  return /(QA-AUTOTEST|QA-SCRIPT|QA-Test\b|Trợ lý AI QA-AUTOTEST)/i.test(n)
+    || /(QA-AUTOTEST|QA-SCRIPT|QA-Test\b)/i.test(bare);
 }
 
 function authHeaders(token) {

@@ -15,7 +15,7 @@ const { Client } = requireCjs(path.join(REPO, 'projects/MTTQ/automation/lib/clie
 const ExcelJS = createRequire(path.join(REPO, 'package.json'))('exceljs');
 
 const BASE = 'https://ubmattran-caobang.ddns.net';
-const RUN_ID = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '').slice(0, 12);
+const RUN_ID = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
 const OUT = path.join(REPO, 'projects/MTTQ/results/canh-bao-nghi-trung', RUN_ID);
 const EV = path.join(OUT, 'evidence');
 fs.mkdirSync(EV, { recursive: true });
@@ -303,7 +303,10 @@ async function searchCount(client, mark) {
 async function removeIds(client, ids) {
   const out = [];
   for (const id of ids) {
-    const d = await client.json('DELETE', `/api/app/petition/${id}`);
+    // 2026-10-06: DELETE /api/app/petition/{id} trả 404 — dùng soft-delete như cleanup.js
+    const d = await client.json('POST', `/api/app/petition/${id}/soft-delete`, {
+      reason: 'QA-AUTOTEST dọn dữ liệu kiểm thử INT06',
+    });
     out.push({ id, status: d.status });
   }
   return out;
@@ -684,20 +687,30 @@ fs.writeFileSync(path.join(OUT, 'BATCH-REPORT.md'), report.join('\n'));
 fs.writeFileSync(path.join(OUT, 'cleanup.json'), JSON.stringify(cleanup, null, 2));
 
 const xlsxPath = path.join(REPO, 'projects/MTTQ/testcases/testcase_MTTQ.xlsx');
-const wb = new ExcelJS.Workbook();
-await wb.xlsx.readFile(xlsxPath);
-const ws = wb.getWorksheet('Cảnh báo nghi trùng');
-const rep = wb.getWorksheet('Report');
-const when = new Date().toISOString();
-ws.eachRow((row, n) => {
-  if (n === 1) return;
-  const id = String(row.getCell(1).value || '');
-  const hit = results.find((r) => r.id === id);
-  if (!hit) return;
-  row.getCell(11).value = invalidated ? 'Blocked' : hit.status;
-  rep.addRow([when, BASE, USER_A, 'Cảnh báo nghi trùng', id, invalidated ? 'Blocked' : hit.status, '', (hit.actual || '').slice(0, 300)]);
-});
-await wb.xlsx.writeFile(xlsxPath);
+try {
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(xlsxPath);
+  const ws = wb.getWorksheet('Cảnh báo nghi trùng');
+  const rep = wb.getWorksheet('Report');
+  const when = new Date().toISOString();
+  if (ws) {
+    ws.eachRow((row, n) => {
+      if (n === 1) return;
+      const id = String(row.getCell(1).value || '');
+      const hit = results.find((r) => r.id === id);
+      if (!hit) return;
+      row.getCell(11).value = invalidated ? 'Blocked' : hit.status;
+      if (rep) {
+        rep.addRow([when, BASE, USER_A, 'Cảnh báo nghi trùng', id, invalidated ? 'Blocked' : hit.status, '', (hit.actual || '').slice(0, 300)]);
+      }
+    });
+    await wb.xlsx.writeFile(xlsxPath);
+  } else {
+    console.warn('SKIP_XLSX: không thấy sheet «Cảnh báo nghi trùng»');
+  }
+} catch (e) {
+  console.warn('SKIP_XLSX:', String(e.message || e).slice(0, 200));
+}
 console.log('REPORT', path.join(OUT, 'BATCH-REPORT.md'));
 console.log('CLEANUP_LEFT', left.length);
 console.log('INVALIDATED', invalidated);
