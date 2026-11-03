@@ -1,0 +1,15 @@
+{
+  "feature": "hub-app-settings",
+  "wave": "W9",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_SYS_01",
+      "name": "Smoke mở màn hệ thống phụ (không mutate)",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "steps": "Mở danh sách URL W9",
+      "expected_result": "Không 5xx/stack; AccessDenied chấp nhận nếu role thiếu quyền"
+    }
+  ]
+}

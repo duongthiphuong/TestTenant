@@ -1,0 +1,16 @@
+{
+  "feature": "nghi-trung",
+  "wave": "W5",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_NT_01",
+      "name": "Tạo trùng thông tin — hiện popup nghi trùng",
+      "priority": "High",
+      "tags": ["main_path", "creates"],
+      "precondition": "MTTQ_ALLOW_CREATE=1",
+      "steps": "1. Tạo hồ sơ A\n2. CreateManual lại cùng SĐT/tên/nội dung lõi\n3. Quan sát modal «Cảnh báo hồ sơ nghi trùng» / «Vẫn tạo»",
+      "expected_result": "Thấy nút «Vẫn tạo hồ sơ này» hoặc banner nghi trùng"
+    }
+  ]
+}

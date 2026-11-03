@@ -238,6 +238,7 @@ Mỗi quy trình là một file `SKILL.md`. **Đọc nguyên file rồi làm the
 |---|---|---|---|
 | **init-project** | nhận dự án mới, chưa có thư mục nào | K | `.claude/skills/init-project/SKILL.md` |
 | **gen-testcase** | có spec hoặc TC manual, muốn sinh test case (mode manual / auto / otd / tcgen) | K | `.claude/skills/gen-testcase/SKILL.md` |
+| **gen-test-script** | đã có `auto-testcase.json` (hoặc TC JSON/CSV), muốn sinh Playwright POM — mặc định luồng dài chính | K · E | `.claude/skills/gen-test-script/SKILL.md` |
 | **ui-checklist** | spec có UI control, muốn biết behavior nào chưa định nghĩa | K | `.claude/skills/ui-checklist/SKILL.md` |
 | **run-tc** | chạy test trên hệ thống thật | E · D | `.claude/skills/run-tc/SKILL.md` |
 | **analyze-failure** | có FAIL, cần phân loại trước khi bàn tới bug | E | `.claude/skills/analyze-failure/SKILL.md` |
@@ -268,31 +269,32 @@ spec ──► gen-testcase mode manual (gen + Jordan review trong 1 lượt)
               └─ learnings.md (tích lũy — lần sau ít review lặp)      K-03
         .xlsx + charter ET + pending/
               │
-      ┌───────┴───────┐
-      ▼               ▼
- gen-testcase      run-tc
- mode auto           │
- (Riley review)      ├─ E-01 self-test dụng cụ đo ─── fail → không chạy
-      │              ├─ E-02 cổng môi trường + xác nhận đúng hệ
-      ▼              ├─ chạy → E-01b assertion vệ sinh
- learnings.md        │        └─ không sạch → E-04 INVALIDATED, chạy lại
-      │              ├─ D-01 cleanup → D-02 verify
-      ▼              └─ E-03 thu bằng chứng
- auto-testcase.json  │
-                     ▼
-              analyze-failure ── E-05 phân loại 8 nhãn
-                     │
-                     ├─ không phải bug → not-a-bug.md               K-03
-                     └─ nghi là bug → 🚪 CỔNG 3 — QA xác nhận        H-02
-                                          │
-                                     log-bug
-                                          │
-                                     verify-bug ── H-03 recheck → regression
-                                          │
-                                   update-knowledge
+      ┌───────┴────────────────────────┐
+      ▼                                ▼
+ gen-testcase                       run-tc (explorative / replay)
+ mode auto                             │
+ (Riley review)                        └─ … E-01…E-03, D-01…
+      │
+      ▼
+ auto-testcase.json
+      │
+      ▼
+ gen-test-script ── Playwright POM (mặc định main-path)
+      │
+      ▼
+ analyze-failure ── E-05 phân loại 8 nhãn
+      │
+      ├─ không phải bug → not-a-bug.md               K-03
+      └─ nghi là bug → 🚪 CỔNG 3 — QA xác nhận        H-02
+                           │
+                      log-bug
+                           │
+                      verify-bug ── H-03 recheck → regression
+                           │
+                    update-knowledge
 ```
 
-**gen-testcase** gộp sinh + agent review — không cần gọi review skill riêng. Mode manual đọc thêm `.claude/skills/gen-tc-manual/SKILL.md`. Mode auto đọc thêm `.claude/skills/gen-tc-auto/SKILL.md`.
+**gen-testcase** gộp sinh + agent review — không cần gọi review skill riêng. Mode manual đọc thêm `.claude/skills/gen-tc-manual/SKILL.md`. Mode auto đọc thêm `.claude/skills/gen-tc-auto/SKILL.md`. Script POM: `.claude/skills/gen-test-script/SKILL.md`.
 
 ---
 

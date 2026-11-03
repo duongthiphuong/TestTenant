@@ -1,0 +1,18 @@
+{
+  "feature": "dashboard-cong-khai",
+  "wave": "W1",
+  "generated_at": "2026-11-03T05:10:00.000Z",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_DC_01",
+      "name": "Mở dashboard công khai — thấy bảng hồ sơ",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "precondition": "Không cần đăng nhập.",
+      "steps": "1. Mở /\n2. Chờ bảng danh sách\n3. Không lộ stack trace",
+      "expected_result": "Có table; URL /; không lỗi kỹ thuật",
+      "after_condition": "Không đổi dữ liệu"
+    }
+  ]
+}

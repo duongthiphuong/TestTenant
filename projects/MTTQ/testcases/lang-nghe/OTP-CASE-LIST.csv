@@ -24,3 +24,7 @@
 23,"Đổi sang SĐT đã thuộc tài khoản dân khác → bị chặn, không gửi OTP tới số đó"
 24,"Chưa có tài khoản: từ form gửi kiến nghị → Đăng ký + xác minh OTP → quay lại form gửi (không mất luồng)"
 25,"Nhập SĐT dạng số âm / có dấu trừ khi đăng ký → bị chặn, không gửi OTP"
+"BS_ADO_8096","OTP Zalo OA — nhập đúng OTP lần gửi mới vẫn bị buộc chờ hết hạn lần trước | ADO-8096"
+"BS_ADO_8103","Giới hạn số lần nhận OTP trong 1 ngày (theo cấu hình hệ thống) | ADO-8103"
+"BS_ADO_8155","OTP — countdown «Gửi lại» vẫn realtime sau khi rời/thoát màn rồi quay lại | ADO-8155"
+"BS_ADO_8156","OTP App + Web cùng SĐT — khi Web chưa hết hạn, App không bị ép sang Zalo OA sai luồng | ADO-8156"

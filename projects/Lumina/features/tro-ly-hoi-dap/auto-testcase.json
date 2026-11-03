@@ -1,0 +1,120 @@
+{
+  "project": "Lumina",
+  "feature": "tro-ly-hoi-dap",
+  "wave": "W2",
+  "filter": "main+toast+e2e",
+  "generated_at": "2026-11-03",
+  "auto_tc_count": 8,
+  "cases": [
+    {
+      "id": "A_AS_01",
+      "title": "Mở danh sách trợ lý /tro-chuyen",
+      "priority": "High",
+      "tags": ["main_path", "smoke", "happy"],
+      "main_path": true,
+      "script": "tests/tro-ly/w2.spec.ts"
+    },
+    {
+      "id": "A_AS_02",
+      "title": "Tạo trợ lý gắn dataset QA-AUTOTEST rồi thấy trên list",
+      "priority": "High",
+      "tags": ["main_path", "creates", "happy"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1 · doc DONE",
+      "script": "tests/tro-ly/w2.spec.ts"
+    },
+    {
+      "id": "A_AS_03",
+      "title": "Hỏi 1 câu — trả lời có nội dung tài liệu (không chỉ chào)",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "happy"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1 · doc DONE",
+      "script": "tests/tro-ly/w2.spec.ts"
+    },
+    {
+      "id": "A_AS_04",
+      "title": "Tạo trợ lý để trống tên — toast/validation",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "UI tạo trợ lý có form tên. Nếu chỉ tạo qua API không form → chạy API tương đương hoặc BLOCKED ghi UI.",
+      "steps": [
+        "Mở /tro-chuyen → Tạo trợ lý AI",
+        "Để trống tên (và field bắt buộc khác nếu có)",
+        "Xác nhận tạo",
+        "Chép toast/validation"
+      ],
+      "expected": [
+        "Không tạo trợ lý mới",
+        "Có thông báo lỗi — nguyên văn UI"
+      ]
+    },
+    {
+      "id": "A_AS_05",
+      "title": "Hỏi khi chưa gắn bộ dữ liệu / bộ rỗng — thông báo hoặc trả lời không bịa nội dung fixture",
+      "priority": "High",
+      "tags": ["negative", "toast"],
+      "precondition": "LUMINA_ALLOW_CREATE=1. Trợ lý không gắn dataset hoặc dataset 0 doc DONE.",
+      "steps": [
+        "Tạo chat không dataset_ids (hoặc dataset trống)",
+        "Hỏi: Mã bí mật QA-W2-42 trong tài liệu là gì?",
+        "Đọc câu trả lời / toast"
+      ],
+      "expected": [
+        "Không khẳng định có mã QA-W2-42 như đã đọc từ tài liệu",
+        "Có thể toast/cảnh báo thiếu dữ liệu — chép nguyên văn",
+        "Cleanup chat/dataset"
+      ]
+    },
+    {
+      "id": "A_AS_06",
+      "title": "Gửi câu hỏi rỗng / chỉ khoảng trắng — bị chặn",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Đã mở /tro-chuyen/{id} có ô nhập.",
+      "steps": [
+        "Để trống hoặc chỉ dấu cách trong ô chat",
+        "Gửi",
+        "Quan sát chặn / toast"
+      ],
+      "expected": [
+        "Không sinh completion giả",
+        "Có chặn UI hoặc không gọi API — ghi hành vi thực tế"
+      ]
+    },
+    {
+      "id": "A_AS_E2E_01",
+      "title": "Luồng dài: tạo dataset+doc DONE → tạo trợ lý → hỏi mã bí mật → cleanup",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "creates"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "API/UI tạo dataset QA-AUTOTEST-AS-E2E-* + upload TXT có mã QA-W2-42",
+        "Chờ doc DONE",
+        "Tạo chat gắn dataset",
+        "Tạo session → completion hỏi mã bí mật",
+        "Assert trả lời chứa QA-W2-42 và không chỉ lời chào",
+        "Xóa chat + dataset · verify gone"
+      ],
+      "expected": [
+        "Trả lời có mã fixture",
+        "Cleanup D-02 pass"
+      ]
+    },
+    {
+      "id": "A_AS_E2E_02",
+      "title": "Luồng dài: tạo trợ lý → mở /tro-chuyen/{id} trên UI → thấy ô nhập",
+      "priority": "High",
+      "tags": ["e2e", "creates", "happy"],
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Tạo chat QA-AUTOTEST-UI-*",
+        "Goto /tro-chuyen/{id}",
+        "Thấy textarea / ô gửi tin",
+        "Cleanup"
+      ],
+      "expected": ["URL chứa tro-chuyen/{id}", "Có control nhập câu hỏi"]
+    }
+  ]
+}

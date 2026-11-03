@@ -411,7 +411,18 @@ function capNhatBug(ss, b) {
 
 function themCase(ss, b) {
   need(b, ['nguoiThem', 'nguon', 'id', 'ten', 'buoc', 'mongDoi']);
-  ss.getSheetByName(SHEET_EXTRA).appendRow([
+  let sheet = ss.getSheetByName(SHEET_EXTRA);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_EXTRA);
+    sheet.appendRow([
+      'Thời điểm', 'Người thêm', 'Nguồn',
+      'ID', 'Requirement / Rule Ref', 'Tên Test Case (scenario)', 'Độ ưu tiên',
+      'Điều kiện tiên quyết', 'Test Data', 'Các bước thực hiện', 'Kết quả mong đợi',
+      'Kỹ thuật', 'Coverage Category', 'Kết quả Dev', 'Kết quả thực tế',
+    ]);
+    sheet.setFrozenRows(1);
+  }
+  sheet.appendRow([
     new Date(), b.nguoiThem, b.nguon,
     b.id, b.ref || '', b.ten, b.uuTien || '', b.tienQuyet || '', b.testData || '',
     b.buoc, b.mongDoi, b.kyThuat || '', b.coverage || '', '', '',

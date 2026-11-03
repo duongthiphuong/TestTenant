@@ -1,0 +1,16 @@
+{
+  "feature": "huy-ho-so",
+  "wave": "W5",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_HUY_01",
+      "name": "Tạo hồ sơ rồi hủy tiếp nhận → trạng thái hủy",
+      "priority": "High",
+      "tags": ["main_path", "creates"],
+      "precondition": "MTTQ_ALLOW_CREATE=1; Ban tỉnh hủy ở bước đầu",
+      "steps": "1. MTTQ tạo CreateManual\n2. Ban mở Detail → Hủy tiếp nhận + lý do\n3. Đọc UI trạng thái hủy",
+      "expected_result": "Hủy thành công; UI có «hủy tiếp nhận»/CANCELLED"
+    }
+  ]
+}

@@ -48,6 +48,7 @@ Test case, báo cáo, câu hỏi: **tiếng Việt UTF-8 có dấu**, không ngo
 | Việc | Đọc file này rồi làm theo |
 |---|---|
 | sinh test case (manual, auto, otd, tcgen) | `.claude/skills/gen-testcase/SKILL.md` |
+| sinh Playwright POM từ auto JSON (main-path) | `.claude/skills/gen-test-script/SKILL.md` |
 | soi spec xem UI control thiếu behavior gì | `.claude/skills/ui-checklist/SKILL.md` |
 | chạy test trên hệ thống thật | `.claude/skills/run-tc/SKILL.md` |
 

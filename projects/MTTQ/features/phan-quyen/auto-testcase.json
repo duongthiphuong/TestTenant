@@ -1,0 +1,53 @@
+{
+  "feature": "phan-quyen",
+  "wave": "W4",
+  "generated_at": "2026-11-03T05:10:00.000Z",
+  "auto_tc_count": 5,
+  "testcases": [
+    {
+      "id": "A_PQ_01",
+      "name": "Ban tỉnh — vào được Hồ sơ kiến nghị",
+      "priority": "High",
+      "tags": ["main_path", "authz"],
+      "precondition": "QA-AUTOTEST-ban-tinh",
+      "steps": "1. Login\n2. Mở /admin/Petitions",
+      "expected_result": "Không Login/AccessDenied; list body gắn được"
+    },
+    {
+      "id": "A_PQ_02",
+      "name": "MTTQ tỉnh — vào được Hồ sơ + CreateManual",
+      "priority": "High",
+      "tags": ["main_path", "authz"],
+      "precondition": "QA-AT-mttq-tinh",
+      "steps": "1. Login\n2. /admin/Petitions\n3. /admin/Petitions/CreateManual",
+      "expected_result": "Cả hai màn mở được"
+    },
+    {
+      "id": "A_PQ_03",
+      "name": "HĐND tỉnh — vào được Hồ sơ kiến nghị",
+      "priority": "High",
+      "tags": ["main_path", "authz"],
+      "precondition": "QA-AT-hdnd-tinh",
+      "steps": "1. Login\n2. /admin/Petitions",
+      "expected_result": "Mở được list"
+    },
+    {
+      "id": "A_PQ_04",
+      "name": "UBND tỉnh — vào được Hồ sơ kiến nghị",
+      "priority": "High",
+      "tags": ["main_path", "authz"],
+      "precondition": "QA-AT-ubnd-tinh",
+      "steps": "1. Login\n2. /admin/Petitions",
+      "expected_result": "Mở được list"
+    },
+    {
+      "id": "A_PQ_05",
+      "name": "Viewer tỉnh — vào Hồ sơ; không vào WorkflowConfig Edit",
+      "priority": "High",
+      "tags": ["main_path", "authz"],
+      "precondition": "QA-AT-viewer-tinh",
+      "steps": "1. Login\n2. /admin/Petitions OK\n3. /admin/WorkflowConfig/Edit/QT_TINH — AccessDenied hoặc bị đẩy về Login/Home",
+      "expected_result": "Petitions OK; Edit QT bị chặn cổng"
+    }
+  ]
+}

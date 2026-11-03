@@ -1,0 +1,46 @@
+# Manifest cho run-tc / gen-test-script. Đường dẫn tương đối từ projects/Lumina/.
+project: Lumina
+env: uat
+
+# E-02: hai hệ cùng sống — bắt buộc khớp target dự kiến
+targets:
+  - https://lumina.qctechnology.vn
+
+source:
+  testcases: testcases/testcase_Lumina.xlsx
+
+playwright:
+  root: automation/playwright
+  waves: automation/playwright/WAVES.md
+  filter_default: main-path
+
+accounts_file: account.md
+
+env_gate:
+  enabled: true
+  canary_timeout_ms: 120000
+  # Login + mở /tro-chuyen
+  canary: login_tro_chuyen
+  target_du_kien_env: LUMINA_TARGET_DU_KIEN
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.lumina.json
+  replay_dir: replay/lumina
+
+mutations_allowed: true
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST"
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false

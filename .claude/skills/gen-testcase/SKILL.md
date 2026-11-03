@@ -2,7 +2,7 @@
 name: gen-testcase
 description: >-
   Unified orchestrator sinh test case — 4 mode: manual (tiếng Việt, blueprint gate, Jordan review),
-  auto (Playwright smoke, Riley review, trigger Pasing), otd (JSON sheet-sync, full positive coverage),
+  auto (Playwright smoke JSON, Riley review; script POM qua gen-test-script), otd (JSON sheet-sync, full positive coverage),
   tcgen (atom+gate, critic context sạch). Chắt lọc điểm mạnh từ claude_QC/gen-tc-manual, claude_QC/gen-tc-auto,
   ai-sdlc/otd-test-case-design, tcgen/gen. Dùng khi user nói "gen test case", "gen tc", "sinh test case",
   hoặc cung cấp spec/file kèm yêu cầu.
@@ -19,7 +19,7 @@ description: >-
 | Mode | Input | Output | Dùng khi | Luồng | 
 |---|---|---|---|---|
 | **manual** | Spec file (`.md`, `.xlsx`) | Excel 12 cột + Blueprint + Charters + Report 12 mục | User muốn gen manual TC tiếng Việt, chạy tay | Phase 1-7.5 (`.claude/skills/gen-tc-manual/SKILL.md`) |
-| **auto** | Manual Excel file | JSON + trigger Pasing + learnings | User muốn expand manual → automation TC | Phase 1-6 (`.claude/skills/gen-tc-auto/SKILL.md`) |
+| **auto** | Manual Excel file | `auto-testcase.json` + learnings; bàn giao `gen-test-script` | User muốn expand manual → automation TC | Phase 1-8 (`.claude/skills/gen-tc-auto/SKILL.md`) |
 | **otd** | OTD module (01-13) + UC scope | JSON sheet-sync | User test OTD Legal, UC/BR driven | Full flow (ai-sdlc/otd-test-case-design) |
 | **tcgen** | BA spec file + SRS | Markdown atoms + matrix + gate | User muốn atom extraction, 13 gate, critic | Phase 0-8 (tcgen/gen) |
 
@@ -148,11 +148,13 @@ Khi gen lần sau: nạp learnings, áp dụng proactive → không lặp lại 
 - Phase 3: Riley review tự động (coverage + Playwright best practices)
 - Phase 4: Expand steps/expected dài, tách format
 - Phase 5: QA duyệt, chọn sửa
-- Phase 6: Ghi learnings + trigger Pasing
+- Phase 6–7: Learnings + export Excel
+- Phase 8: Bàn giao `run-tc` và/hoặc `/gen-test-script` (POM, main-path)
 
 **Output:**
-- JSON automation TC (đẩy sang Pasing để gen `.spec.ts`)
+- `auto-testcase.json` (source of truth)
 - Learnings update
+- Script `.spec.ts` **không** sinh ở mode này — dùng skill `gen-test-script`
 
 ---
 
@@ -231,7 +233,7 @@ Tất cả 4 mode dùng chung:
 - Mọi mode: **4 luật tối cao** + **16 luật tuyệt đối** của Test Design Engine phải giữ
 - Mọi mode: **learnings.md** tự ghi khi QA chốt
 - Mode manual + tcgen: **cổng duyệt cứng** (DỪNG THẬT chờ user)
-- Mode auto: **trigger Pasing** để gen .spec.ts
+- Mode auto: sau JSON → bàn giao `/gen-test-script` (POM) và/hoặc `run-tc`
 - Mode otd: **dry-run sync-to-sheet** trước update Sheet
 
 ---

@@ -664,3 +664,11 @@ vọng cứng.
 - **Vấn đề:** Khi ADMIN_HDND hoặc ADMIN_UBND tạo tài khoản, cây đơn vị tổ chức có bị giới hạn trong khối trực thuộc hay được gán tài khoản vào mọi đơn vị trong toàn tỉnh?
 - **Ảnh hưởng:** Kịch bản kiểm thử gán đơn vị tổ chức qua UI và API (`POST /api/identity/users`).
 - **Cần ai trả lời:** BA / Dev
+
+### Q-MTTQ-181 · ADO #8142 `[Đăng nhập][UI]` thiếu mô tả scenario
+- **Điền vào:** `testcases/testcase_MTTQ.xlsx` sheet Đăng nhập (sau khi có Actual/Expect)
+- **Phát sinh:** 2026-11-03 — đối chiếu ADO Query MTTQ ↔ TC; bỏ qua khi sinh `BS_ADO_*`
+- **Vấn đề:** Title ADO gần trống, không đủ để sinh TC (`K-01`). Cần Trang/QA bổ sung Actual · Expect · ảnh.
+- **Ảnh hưởng:** 1 case Đăng nhập chưa sinh được
+- **Cần ai trả lời:** Trang Ly / QA
+- **Chi tiết:** `pending/Q-MTTQ-ADO-8142-dang-nhap-ui.md`

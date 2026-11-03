@@ -1,0 +1,15 @@
+{
+  "feature": "bao-cao",
+  "wave": "W6",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_BC_01",
+      "name": "Mở danh sách Báo cáo (smoke — sheet TC còn 0 case)",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "steps": "1. Login admin\n2. Mở /admin/Reports",
+      "expected_result": "Trang tải; không 5xx/Login"
+    }
+  ]
+}

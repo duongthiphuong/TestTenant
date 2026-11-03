@@ -1,0 +1,22 @@
+{
+  "feature": "tongquan",
+  "variant": null,
+  "generated_at": "2026-11-03T04:50:00.000Z",
+  "source": "sheet Dashboard tổng quan + WAVES W2",
+  "source_manual_count": 166,
+  "auto_tc_count": 1,
+  "wave": "W2",
+  "testcases": [
+    {
+      "id": "A_TQ_01",
+      "module": "Dashboard tổng quan",
+      "name": "Mở /admin/Home — trang tải, không lỗi kỹ thuật",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "precondition": "Đăng nhập admin hoặc QA-AT có quyền Home.",
+      "steps": "1. Mở /admin/Home\n2. Chờ shell admin + nội dung chính\n3. Kiểm tra không còn /Account/Login; không lộ stack trace",
+      "expected_result": "2–3. Home hiển thị; không Login; không SqlException/stack trace trên body",
+      "after_condition": "Không đổi dữ liệu"
+    }
+  ]
+}

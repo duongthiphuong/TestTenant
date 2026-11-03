@@ -7,6 +7,14 @@ targets:
 
 source:
   testcases: testcases/testcase_MTTQ.xlsx
+  # Trỏ tới features/{feature}/auto-testcase.json khi đã gen-tc-auto
+  # autotests: features/<feature>/auto-testcase.json
+
+# Suite Playwright POM do skill gen-test-script sinh (tách khỏi automation/qa/playwright-pub)
+playwright:
+  root: automation/playwright
+  waves: automation/playwright/WAVES.md
+  filter_default: main-path
 
 accounts_file: account.md
 

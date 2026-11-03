@@ -1,0 +1,22 @@
+{
+  "feature": "quy-trinh",
+  "variant": null,
+  "generated_at": "2026-11-03T04:50:00.000Z",
+  "source": "sheet Quy trình + WAVES W3 — chỉ đọc",
+  "source_manual_count": 10,
+  "auto_tc_count": 1,
+  "wave": "W3",
+  "testcases": [
+    {
+      "id": "A_QT_01",
+      "module": "Quy trình",
+      "name": "Mở WorkflowConfig — thấy QT_TINH và đọc được danh sách bước (không sửa)",
+      "priority": "High",
+      "tags": ["main_path", "smoke", "read-only"],
+      "precondition": "Đăng nhập admin (hoặc role xem được cấu hình quy trình).",
+      "steps": "1. Mở /admin/WorkflowConfig\n2. Xác nhận có mã QT_TINH (và/hoặc QT_XA)\n3. Mở Edit QT_TINH\n4. Đếm bước hiển thị ≥ 1\n5. Không bấm Lưu / Xuất bản / Xóa",
+      "expected_result": "2–4. List + edit load; số bước > 0; không phát sinh request mutate",
+      "after_condition": "Không đổi cấu hình UAT"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "feature": "chi-tiet-hoso",
+  "variant": null,
+  "generated_at": "2026-11-03T14:30:00.000Z",
+  "source": "Chi tiết hồ sơ — chuyển bước happy + toast khi thao tác không hợp lệ + luồng dài",
+  "auto_tc_count": 5,
+  "wave": "W2",
+  "testcases": [
+    {
+      "id": "A_CT_01",
+      "module": "Chi tiết hồ sơ",
+      "name": "Một chuyển bước từ Ban dân chủ tỉnh (sau khi tạo hồ sơ cấp tỉnh)",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "creates", "happy"],
+      "precondition": "Có hồ sơ QA-AUTOTEST vừa tạo. Đăng nhập QA-AUTOTEST-ban-tinh.",
+      "steps": "1. Mở Detail/{id}\n2. Đọc nhãn bước/trạng thái\n3. Bấm một nút chuyển bước khả dụng\n4. Đọc lại bước/lịch sử",
+      "expected_result": "4. Chuyển thành công; bước hoặc lịch sử đổi trên UI",
+      "after_condition": "Hủy / queue dọn nếu còn quyền"
+    },
+    {
+      "id": "A_CT_02",
+      "module": "Chi tiết hồ sơ",
+      "name": "Chuyển bước khi thiếu ghi chú bắt buộc — toast/validation",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Hồ sơ QA-AUTOTEST ở bước có form bắt buộc ghi chú (nếu UI có). Nếu bước không yêu cầu → BLOCKED ghi rõ.",
+      "steps": "1. Mở Detail\n2. Mở thao tác chuyển bước\n3. Để trống field bắt buộc trên modal\n4. Xác nhận chuyển\n5. Quan sát toast / validation",
+      "expected_result": "5. Không đổi bước; có thông báo lỗi — chép nguyên văn",
+      "after_condition": "Đóng modal; không để hồ sơ kẹt nửa chừng"
+    },
+    {
+      "id": "A_CT_03",
+      "module": "Chi tiết hồ sơ",
+      "name": "Role không đúng bước — không thấy nút hoặc bị chặn + thông báo",
+      "priority": "High",
+      "tags": ["negative", "toast", "phan-quyen"],
+      "precondition": "Hồ sơ đang ở bước của Ban; đăng nhập role không giữ bước (vd viewer tỉnh) nếu có credential.",
+      "steps": "1. Mở Detail bằng role không đúng\n2. Quan sát nút chuyển bước\n3. Nếu vẫn bấm được — quan sát toast/AccessDenied",
+      "expected_result": "2–3. Không chuyển được trái phép; hoặc không có nút; nếu có chặn thì có thông báo rõ",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_CT_E2E_01",
+      "module": "Chi tiết hồ sơ",
+      "name": "Luồng dài: tạo (mttq-tinh) → Detail → chuyển 1 bước (ban-tinh) → đọc lịch sử",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "creates"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. Có đủ 2 session/role.",
+      "steps": "1. Login mttq-tinh → CreateManual → tạo QA-AUTOTEST-CT-E2E-…\n2. Lưu id\n3. Login ban-tinh → mở Detail\n4. Chuyển một bước hợp lệ\n5. Mở tab/lịch sử xử lý — thấy bản ghi chuyển",
+      "expected_result": "5. Lịch sử có sự kiện mới; trạng thái/bước khớp UI sau chuyển",
+      "after_condition": "Cleanup / hủy"
+    },
+    {
+      "id": "A_CT_04",
+      "module": "Chi tiết hồ sơ",
+      "name": "Mở Detail id không tồn tại — 404 / thông báo lỗi",
+      "priority": "Medium",
+      "tags": ["negative", "toast"],
+      "precondition": "Đã login role có menu Hồ sơ.",
+      "steps": "1. Mở /admin/Petitions/Detail/00000000-0000-0000-0000-000000000000 (hoặc GUID giả)\n2. Quan sát trang lỗi / toast / redirect",
+      "expected_result": "2. Không hiện hồ sơ thật; có trang lỗi hoặc thông báo — chép nguyên văn. Không crash trắng",
+      "after_condition": "—"
+    }
+  ]
+}

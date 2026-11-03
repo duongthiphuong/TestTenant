@@ -1,0 +1,183 @@
+{
+  "project": "Lumina",
+  "feature": "dang-nhap",
+  "wave": "W0",
+  "filter": "main+toast+e2e",
+  "source": "smoke + DOM /login-next — mở rộng happy + toast + luồng dài (giống MTTQ)",
+  "generated_at": "2026-11-03",
+  "auto_tc_count": 10,
+  "testcases": [
+    {
+      "id": "A_DN_01",
+      "title": "Đăng nhập thành công bằng tài khoản Admin",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "auth", "happy"],
+      "main_path": true,
+      "precondition": "Admin trong account.md; BASE khớp LUMINA_TARGET_DU_KIEN",
+      "steps": [
+        "Mở /login-next",
+        "Nhập email + mật khẩu Admin (auth-email / auth-password)",
+        "Bấm auth-submit",
+        "Mở /tro-chuyen"
+      ],
+      "expected": [
+        "Có token localStorage (Authorization hoặc token)",
+        "URL không còn /login",
+        "Shell /tro-chuyen hiển thị"
+      ],
+      "script": "tests/dang-nhap/dang-nhap.spec.ts"
+    },
+    {
+      "id": "A_DN_02",
+      "title": "Đăng nhập thành công bằng tài khoản User",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "auth", "happy"],
+      "main_path": true,
+      "precondition": "User trong account.md",
+      "steps": [
+        "Mở /login-next",
+        "Nhập email + mật khẩu User",
+        "Bấm Đăng nhập",
+        "Mở /tro-chuyen"
+      ],
+      "expected": [
+        "Có token localStorage",
+        "URL không còn /login",
+        "Shell /tro-chuyen hiển thị"
+      ],
+      "script": "tests/dang-nhap/dang-nhap.spec.ts"
+    },
+    {
+      "id": "A_DN_03",
+      "title": "Email không tồn tại / sai — hiện toast lỗi, không vào app",
+      "priority": "High",
+      "tags": ["negative", "toast", "auth"],
+      "precondition": "Trang /login-next. Không dùng email thật ngoài fixture giả.",
+      "steps": [
+        "Nhập email: qa.khong.ton.tai.lumina@example.test",
+        "Nhập mật khẩu bất kỳ hợp lệ độ dài",
+        "Bấm auth-submit",
+        "Chép nguyên văn toast / alert / thông báo lỗi"
+      ],
+      "expected": [
+        "Vẫn ở trang login (URL chứa login)",
+        "Không có token hợp lệ (hoặc không vào /trang-chu|/tro-chuyen)",
+        "Có thông báo lỗi rõ — chép nguyên văn UI (không bịa chữ)"
+      ]
+    },
+    {
+      "id": "A_DN_04",
+      "title": "Email đúng User + mật khẩu sai — toast lỗi",
+      "priority": "High",
+      "tags": ["negative", "toast", "auth"],
+      "precondition": "Có User trong account.md. Chỉ 1 lần sai — không flood khóa TK.",
+      "steps": [
+        "Nhập đúng email User",
+        "Nhập mật khẩu sai: SaiMatKhau@Lum99",
+        "Bấm Đăng nhập",
+        "Chép thông báo"
+      ],
+      "expected": [
+        "Không vào app",
+        "Có toast/thông báo sai đăng nhập — chép nguyên văn",
+        "Nếu hiện khóa tài khoản → BLOCKED, dừng batch"
+      ]
+    },
+    {
+      "id": "A_DN_05",
+      "title": "Để trống email — bị chặn / validation hoặc toast",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "/login-next",
+      "steps": [
+        "Để trống auth-email",
+        "Nhập mật khẩu",
+        "Bấm auth-submit",
+        "Quan sát chặn (HTML required / toast / message)"
+      ],
+      "expected": [
+        "Không vào app",
+        "Có tín hiệu lỗi rõ — ghi nguyên văn nếu có"
+      ]
+    },
+    {
+      "id": "A_DN_06",
+      "title": "Để trống mật khẩu — bị chặn / toast",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "/login-next",
+      "steps": [
+        "Nhập email User",
+        "Để trống auth-password",
+        "Bấm Đăng nhập",
+        "Quan sát validation/toast"
+      ],
+      "expected": [
+        "Không vào app",
+        "Có chặn rõ ràng"
+      ]
+    },
+    {
+      "id": "A_DN_07",
+      "title": "Để trống cả email và mật khẩu — bị chặn",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "/login-next",
+      "steps": [
+        "Để trống cả hai ô",
+        "Bấm auth-submit",
+        "Quan sát chặn"
+      ],
+      "expected": ["Không vào app", "Có validation/toast"]
+    },
+    {
+      "id": "A_DN_E2E_01",
+      "title": "Luồng dài: login User → /trang-chu → /thu-muc → /tro-chuyen",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "auth", "happy"],
+      "main_path": true,
+      "precondition": "User hợp lệ. Đúng hệ lumina.qctechnology.vn (E-02).",
+      "steps": [
+        "Đăng nhập User thành công",
+        "Mở /trang-chu — thấy shell đã login",
+        "Mở /thu-muc — thấy nút Tạo bộ dữ liệu",
+        "Mở /tro-chuyen — thấy Tạo trợ lý AI / danh sách trợ lý"
+      ],
+      "expected": [
+        "Cả ba route không bị đẩy về /login",
+        "Host vẫn khớp TARGET",
+        "Không toast lỗi hệ thống chặn điều hướng"
+      ]
+    },
+    {
+      "id": "A_DN_E2E_02",
+      "title": "Luồng dài: sai mật khẩu (toast) rồi sửa đúng — vào được app",
+      "priority": "High",
+      "tags": ["e2e", "negative", "toast", "happy"],
+      "precondition": "User hợp lệ.",
+      "steps": [
+        "Nhập email đúng + mật khẩu sai → thấy toast lỗi",
+        "Sửa mật khẩu đúng → Đăng nhập lại",
+        "Mở /tro-chuyen"
+      ],
+      "expected": [
+        "Bước 1: toast lỗi, còn login",
+        "Bước 2–3: có token; vào /tro-chuyen"
+      ]
+    },
+    {
+      "id": "A_DN_08",
+      "title": "Email chỉ khoảng trắng — không đăng nhập được",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "/login-next",
+      "steps": [
+        "Gõ vài dấu cách vào auth-email",
+        "Nhập mật khẩu",
+        "Bấm Đăng nhập",
+        "Chép thông báo / trạng thái"
+      ],
+      "expected": ["Không vào app", "Có chặn hoặc toast — ghi nguyên văn"]
+    }
+  ]
+}

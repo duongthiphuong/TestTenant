@@ -1,0 +1,15 @@
+{
+  "feature": "dang-ky",
+  "wave": "W5",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_DK_01",
+      "name": "Mở form đăng ký (submit thật chỉ khi MTTQ_ALLOW_REGISTER=1)",
+      "priority": "High",
+      "tags": ["main_path"],
+      "steps": "1. Mở /admin/Account/Register\n2. Thấy form\n3. Không submit trừ khi ALLOW_REGISTER",
+      "expected_result": "Form hiển thị; không 5xx"
+    }
+  ]
+}

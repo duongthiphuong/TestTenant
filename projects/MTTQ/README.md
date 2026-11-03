@@ -355,6 +355,11 @@ Engine JS cũ (`automation/qa/engine/`, `automation/phanquyen/`, `automation/qa/
 vẫn chạy được các case `PQ-*` / `PUB-*` / `INT-*` đời trước. Case sinh từ 2026-10-02 trở đi chạy
 bằng script `.mjs` trong `testcases/`, ghi kết quả vào xlsx và `results/`.
 
+**Playwright POM (gen-test-script):** sau khi có `features/{feature}/auto-testcase.json`, sinh suite
+bền vào `automation/playwright/` (khai báo `playwright.root` trong `testproject.yml`). Lệnh:
+`/gen-test-script MTTQ {feature}` hoặc theo wave `/gen-test-script MTTQ --wave=W0` …
+Kế hoạch full dự án: `automation/playwright/WAVES.md` (W0→W9, chỉ main-path). Không trộn với `playwright-pub`.
+
 ---
 
 ## 9. Defect — nguồn sự thật (`H-04`)

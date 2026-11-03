@@ -1,0 +1,15 @@
+{
+  "feature": "danh-muc",
+  "wave": "W7",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_DM_01",
+      "name": "Smoke mở các màn Catalog chính",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "steps": "Mở lần lượt các URL Catalog",
+      "expected_result": "Mỗi màn HTTP <500; không stack"
+    }
+  ]
+}

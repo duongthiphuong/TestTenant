@@ -1,0 +1,79 @@
+{
+  "feature": "gui-kien-nghi",
+  "wave": "W1",
+  "generated_at": "2026-11-03T14:30:00.000Z",
+  "auto_tc_count": 7,
+  "source": "Cổng gửi kiến nghị — happy + toast validation + luồng dài",
+  "testcases": [
+    {
+      "id": "A_GUI_01",
+      "name": "Đã login công dân — mở form gửi kiến nghị",
+      "priority": "High",
+      "tags": ["main_path", "smoke", "happy"],
+      "precondition": "Tài khoản citizen (alias citizen_A) từ account.md.",
+      "steps": "1. Đăng nhập công dân\n2. Mở /gui-phan-anh\n3. Thấy field nội dung / họ tên",
+      "expected_result": "Form hiển thị; không AccessDenied",
+      "after_condition": "Không gửi"
+    },
+    {
+      "id": "A_GUI_02",
+      "name": "Gửi kiến nghị thành công (đã login) — mã tra cứu",
+      "priority": "High",
+      "tags": ["main_path", "creates", "happy", "e2e"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. CAPTCHA: skip trừ MTTQ_CAPTCHA_MODE=interactive.",
+      "steps": "1. Điền form prefix QA-AUTOTEST\n2. Gửi\n3. Đọc mã TC-…",
+      "expected_result": "Có mã tra cứu TC-…; ghi cleanup",
+      "after_condition": "queue cleanup"
+    },
+    {
+      "id": "A_GUI_03",
+      "name": "Gửi khi thiếu nội dung bắt buộc — toast/validation",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Form /gui-phan-anh đã mở, đã login citizen.",
+      "steps": "1. Để trống / xóa trường nội dung (và field * bắt buộc khác nếu UI yêu cầu)\n2. Bấm Gửi\n3. Quan sát toast / validation / chặn submit",
+      "expected_result": "3. Không có mã TC mới; có thông báo lỗi rõ trên UI — chép nguyên văn",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_GUI_04",
+      "name": "Gửi thiếu họ tên người gửi — bị chặn",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Form đã mở.",
+      "steps": "1. Điền nội dung QA-AUTOTEST-GUI04 nhưng để trống họ tên (nếu là bắt buộc)\n2. Gửi\n3. Chép thông báo",
+      "expected_result": "3. Không sinh mã TC; toast/validation thiếu họ tên. Nếu field không bắt buộc trên UI → BLOCKED ghi khác biệt spec",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_GUI_E2E_01",
+      "name": "Luồng dài: mở form → điền đủ → gửi → hiện mã → sang tra cứu bằng mã",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "creates"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. Citizen. CAPTCHA theo cờ môi trường.",
+      "steps": "1. Mở /gui-phan-anh\n2. Điền đủ field hợp lệ + QA-AUTOTEST-GUI-E2E-…\n3. Gửi thành công — lưu mã TC-…\n4. Mở /tra-cuu\n5. Nhập mã vừa nhận → Tra cứu\n6. Đối chiếu nội dung / trạng thái hiển thị",
+      "expected_result": "3. Có mã TC.\n6. Tra cứu ra đúng hồ sơ (hoặc thông tin khớp mã). Không toast lỗi hệ thống",
+      "after_condition": "cleanup"
+    },
+    {
+      "id": "A_GUI_05",
+      "name": "Tra cứu mã không tồn tại — thông báo không có kết quả / toast",
+      "priority": "High",
+      "tags": ["negative", "toast"],
+      "precondition": "Mở /tra-cuu (có thể chưa login tùy hệ).",
+      "steps": "1. Nhập mã giả TC-20990101-NOPE\n2. Bấm Tra cứu\n3. Quan sát empty / toast / thông báo",
+      "expected_result": "3. Không hiện hồ sơ thật; có thông báo không tìm thấy hoặc empty rõ ràng — chép nguyên văn",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_GUI_06",
+      "name": "Nội dung chỉ khoảng trắng — bị chặn như rỗng",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Form gửi kiến nghị.",
+      "steps": "1. Gõ toàn dấu cách vào nội dung\n2. Điền các field khác hợp lệ nếu cần\n3. Gửi\n4. Quan sát chặn",
+      "expected_result": "4. Không mã TC; toast/validation — không nhận nội dung trắng",
+      "after_condition": "—"
+    }
+  ]
+}

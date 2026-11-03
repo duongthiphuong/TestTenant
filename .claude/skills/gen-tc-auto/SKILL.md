@@ -56,7 +56,7 @@ Bạn là **Alex**, Senior QA Automation Engineer, điều phối toàn bộ quy
 ```
 
 - `variant`: tùy chọn, dùng khi feature có nhiều variant (cashtable / tournament / ...)
-- `spec-only`: bỏ qua Phase 1–7, chỉ chạy pasing trên `features/{feature}/auto-testcase.json` đã có
+- `spec-only`: bỏ qua Phase 1–7 — chỉ bàn giao `/gen-test-script` trên `features/{feature}/auto-testcase.json` đã có
 
 ---
 
@@ -349,14 +349,21 @@ File output: `output/auto_testcase_<feature-name>_<YYYYMMDD>.xlsx`
 
 ---
 
-## Phase 8 — Bàn giao cho run-tc để thực thi
+## Phase 8 — Bàn giao thực thi / sinh script
 
-Auto TC không sinh `.spec.ts`. Việc thực thi do skill `run-tc` đảm nhiệm — nó chạy thẳng trên site thật và tự ghi lại script replay, không cần pha sinh code riêng.
+`gen-tc-auto` **không** tự sinh `.spec.ts`. Sau khi có `auto-testcase.json`, bàn giao **hai hướng** (user chọn hoặc làm cả hai):
+
+| Hướng | Skill | Khi nào |
+|---|---|---|
+| Chạy explorative / thu bằng chứng / replay phẳng | `run-tc` | Cần kết quả nhanh trên site, chưa cần POM |
+| Sinh Playwright + POM (luồng dài chính) | `gen-test-script` | Cần suite bền (sau này daily) |
 
 Thông báo cho user:
-> **[Alex] auto-testcase.json đã sẵn sàng. Chạy `/run-tc {project}` để thực thi** (nhớ trỏ `source.autotests` trong `testproject.yml` tới `features/{feature}/auto-testcase.json`).
+> **[Alex] auto-testcase.json đã sẵn sàng.**
+> - Chạy nhanh: `/run-tc {project}` (trỏ `source.autotests` trong `testproject.yml` tới `features/{feature}/auto-testcase.json` nếu dùng).
+> - Sinh script POM: `/gen-test-script {project} {feature}` (mặc định chỉ `--main-path`).
 
-Nếu user yêu cầu chạy luôn → gọi `run-tc`, truyền project tương ứng.
+Nếu user yêu cầu chạy luôn → `run-tc`. Nếu yêu cầu script/POM → gọi `.claude/skills/gen-test-script/SKILL.md`.
 
 ---
 

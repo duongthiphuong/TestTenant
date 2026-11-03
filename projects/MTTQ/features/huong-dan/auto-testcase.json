@@ -1,0 +1,17 @@
+{
+  "feature": "huong-dan",
+  "wave": "W1",
+  "generated_at": "2026-11-03T05:10:00.000Z",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_HD_01",
+      "name": "Mở hướng dẫn sử dụng công khai",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "steps": "1. Mở /huong-dan\n2. Thấy nội dung hướng dẫn",
+      "expected_result": "Trang tải; không stack trace",
+      "after_condition": "—"
+    }
+  ]
+}

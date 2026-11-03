@@ -1,0 +1,151 @@
+{
+  "project": "Lumina",
+  "feature": "bo-du-lieu",
+  "wave": "W1",
+  "filter": "main+toast+e2e",
+  "source": "DOM /thu-muc + API datasets — happy + toast + luồng dài",
+  "generated_at": "2026-11-03",
+  "auto_tc_count": 9,
+  "cases": [
+    {
+      "id": "A_DS_01",
+      "title": "Mở danh sách bộ dữ liệu /thu-muc",
+      "priority": "High",
+      "tags": ["main_path", "smoke", "happy"],
+      "main_path": true,
+      "steps": ["Đăng nhập User", "Mở /thu-muc", "Thấy nút Tạo bộ dữ liệu"],
+      "expected": ["URL chứa thu-muc", "Nút Tạo bộ dữ liệu hiển thị"],
+      "script": "tests/bo-du-lieu/w1.spec.ts"
+    },
+    {
+      "id": "A_DS_02",
+      "title": "Tạo bộ QA-AUTOTEST qua UI rồi dọn API",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "creates", "happy"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Mở /thu-muc → Tạo bộ dữ liệu",
+        "Nhập tên QA-AUTOTEST-W1-DS-* → Tạo",
+        "Xác nhận vào chi tiết /thu-muc/{id} hoặc thấy tên (có thể kèm [Dữ liệu])",
+        "DELETE API + verify gone"
+      ],
+      "expected": ["Tạo thành công", "API có id", "Sau cleanup không còn tên"],
+      "script": "tests/bo-du-lieu/w1.spec.ts"
+    },
+    {
+      "id": "A_DS_03",
+      "title": "Upload TXT nhỏ vào bộ mới — ghi trạng thái, dọn",
+      "priority": "High",
+      "tags": ["main_path", "creates", "happy"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Tạo bộ QA-AUTOTEST-W1-UP-*",
+        "Mở chi tiết → upload QA-AUTOTEST-W1.txt",
+        "Ghi trạng thái UI/API (không tự ngưỡng OCR)",
+        "Cleanup dataset"
+      ],
+      "expected": ["API ≥1 document", "Cleanup verify gone"],
+      "script": "tests/bo-du-lieu/w1.spec.ts"
+    },
+    {
+      "id": "A_DS_04",
+      "title": "Tạo bộ để trống tên — toast/validation, không tạo",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "LUMINA_ALLOW_CREATE=1. Dialog tạo đã mở.",
+      "steps": [
+        "Bấm Tạo bộ dữ liệu",
+        "Để trống #ds-name",
+        "Bấm Tạo",
+        "Chép toast / validation / dialog còn mở"
+      ],
+      "expected": [
+        "Dialog không đóng như đã tạo thành công",
+        "Có thông báo lỗi hoặc chặn client — chép nguyên văn",
+        "API không có bộ tên rỗng mới"
+      ]
+    },
+    {
+      "id": "A_DS_05",
+      "title": "Tạo bộ tên chỉ khoảng trắng — bị từ chối",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Dialog tạo.",
+      "steps": [
+        "Nhập toàn dấu cách vào tên",
+        "Bấm Tạo",
+        "Quan sát chặn"
+      ],
+      "expected": ["Không tạo bộ hợp lệ", "Toast/validation hoặc dialog còn mở"]
+    },
+    {
+      "id": "A_DS_06",
+      "title": "Tạo trùng tên bộ đã có — bị chặn / toast",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "LUMINA_ALLOW_CREATE=1. Đã có bộ QA-AUTOTEST-DUP-* (tạo trong setup case).",
+      "steps": [
+        "Tạo bộ tên X thành công",
+        "Tạo lại đúng tên X",
+        "Chép thông báo"
+      ],
+      "expected": [
+        "Lần 2 không tạo bản ghi mới (hoặc toast trùng tên)",
+        "Chép nguyên văn UI",
+        "Cleanup cả bộ còn lại"
+      ]
+    },
+    {
+      "id": "A_DS_E2E_01",
+      "title": "Luồng dài: list → tạo → upload TXT → thấy tài liệu → quay list → xóa",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "creates"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Mở /thu-muc",
+        "Tạo QA-AUTOTEST-DS-E2E-*",
+        "Upload file TXT nhỏ",
+        "Thấy tên file trên chi tiết (hoặc API có doc)",
+        "Quay lại danh sách — thấy card/tên bộ",
+        "Xóa qua API hoặc UI → verify gone"
+      ],
+      "expected": [
+        "Mọi bước không toast lỗi hệ thống che luồng",
+        "Cuối cùng dataset biến mất (D-02)"
+      ]
+    },
+    {
+      "id": "A_DS_E2E_02",
+      "title": "Luồng dài: tạo bộ → F5 chi tiết → tên vẫn đúng",
+      "priority": "High",
+      "tags": ["e2e", "creates", "happy"],
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Tạo bộ QA-AUTOTEST-RELOAD-*",
+        "Ở /thu-muc/{id} → reload",
+        "Đối chiếu tiêu đề / tên vẫn chứa prefix",
+        "Cleanup"
+      ],
+      "expected": ["Sau F5 vẫn đúng bộ; không 404 / mất session"]
+    },
+    {
+      "id": "A_DS_07",
+      "title": "Tìm kiếm bộ với chuỗi không khớp — empty / không crash",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "smoke"],
+      "precondition": "Đã ở /thu-muc",
+      "steps": [
+        "Gõ vào ô Tìm kiếm bộ dữ liệu: QA-AUTOTEST-NOMATCH-ZZZ",
+        "Quan sát danh sách / empty / toast"
+      ],
+      "expected": [
+        "UI ổn định",
+        "Không hiện bộ không liên quan như kết quả khớp sai",
+        "Có toast thì chép nguyên văn"
+      ]
+    }
+  ]
+}

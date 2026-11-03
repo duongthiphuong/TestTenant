@@ -1,0 +1,108 @@
+{
+  "project": "Lumina",
+  "feature": "tim-kiem-trich-dan",
+  "wave": "W3",
+  "filter": "main+toast+e2e",
+  "generated_at": "2026-11-03",
+  "auto_tc_count": 7,
+  "notes": "GET /datasets/{id}/search có thể code 100 — không dùng làm assert chính; không tự ngưỡng similarity",
+  "cases": [
+    {
+      "id": "A_SR_01",
+      "title": "Chi tiết bộ dữ liệu có ô tìm theo tên tài liệu",
+      "priority": "High",
+      "tags": ["main_path", "smoke", "happy"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "script": "tests/tim-kiem/w3.spec.ts"
+    },
+    {
+      "id": "A_SR_02",
+      "title": "Hỏi đáp có reference.chunks (trích dẫn) từ tài liệu",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "happy"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1 · doc DONE",
+      "script": "tests/tim-kiem/w3.spec.ts"
+    },
+    {
+      "id": "A_SR_03",
+      "title": "Lọc tên tài liệu không khớp — empty / không hiện file sai",
+      "priority": "High",
+      "tags": ["negative", "toast", "smoke"],
+      "precondition": "Chi tiết bộ có ≥1 file QA. Ô Tìm tài liệu theo tên...",
+      "steps": [
+        "Nhập chuỗi NOMATCH-ZZZ999",
+        "Quan sát danh sách tài liệu / empty / toast"
+      ],
+      "expected": [
+        "Không hiện nhầm file không khớp như kết quả đúng",
+        "UI không crash; có toast thì chép nguyên văn"
+      ]
+    },
+    {
+      "id": "A_SR_04",
+      "title": "Hỏi ngoài phạm vi tài liệu — không bịa mã trích dẫn fixture",
+      "priority": "High",
+      "tags": ["negative", "toast"],
+      "precondition": "Dataset chỉ có fixture mã QA-W3-CITATION-7. Trợ lý gắn đúng bộ.",
+      "steps": [
+        "Hỏi: Mã trích dẫn XYZ-KHONG-CO-TRONG-TAI-LIEU là gì?",
+        "Đọc answer + chunks"
+      ],
+      "expected": [
+        "Không khẳng định mã XYZ… như đã có trong tài liệu",
+        "Có thể trả lời không tìm thấy / không đủ căn cứ — ghi nguyên văn",
+        "Không FAIL chỉ vì dài ngắn câu trả lời (K-01 không tự ngưỡng)"
+      ]
+    },
+    {
+      "id": "A_SR_05",
+      "title": "Ô tìm tên để trống rồi Enter — không lỗi hệ thống",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Chi tiết /thu-muc/{id}",
+      "steps": [
+        "Xóa hết ô tìm tên",
+        "Enter hoặc áp dụng lọc",
+        "Quan sát danh sách trở lại / toast"
+      ],
+      "expected": ["Hiển thị lại danh sách hoặc trạng thái ổn định", "Không trang trắng / 500 toast che UI"]
+    },
+    {
+      "id": "A_SR_E2E_01",
+      "title": "Luồng dài: seed doc → hỏi mã trích dẫn → có answer + ≥1 chunk → mở chat UI",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "creates"],
+      "main_path": true,
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Tạo dataset + upload w3-cit.txt (mã QA-W3-CITATION-7) → DONE",
+        "Tạo chat + session",
+        "Completion hỏi mã trích dẫn",
+        "Assert answer có mã + reference.chunks ≥ 1",
+        "Goto /tro-chuyen/{id}",
+        "Cleanup"
+      ],
+      "expected": [
+        "Answer khớp mã fixture",
+        "Chunk gắn document_name/content liên quan",
+        "Cleanup sạch"
+      ]
+    },
+    {
+      "id": "A_SR_E2E_02",
+      "title": "Luồng dài: chi tiết bộ → lọc đúng tên file → thấy file → hỏi citation",
+      "priority": "High",
+      "tags": ["e2e", "creates", "happy"],
+      "precondition": "LUMINA_ALLOW_CREATE=1",
+      "steps": [
+        "Seed bộ + file w3-cit.txt DONE",
+        "Mở chi tiết → lọc «w3-cit» → thấy file",
+        "Tạo trợ lý gắn bộ → hỏi mã trích dẫn",
+        "Cleanup"
+      ],
+      "expected": ["Lọc thấy file", "Trả lời có mã + chunk (nếu retrieval OK)"]
+    }
+  ]
+}

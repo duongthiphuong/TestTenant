@@ -1,0 +1,27 @@
+{
+  "name": "mttq-playwright-suite",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Playwright POM suite MTTQ — sinh bởi gen-test-script (WAVES.md). Tách khỏi automation/qa/playwright-pub.",
+  "scripts": {
+    "test": "playwright test",
+    "test:w0": "playwright test tests/dang-nhap",
+    "test:w1": "playwright test tests/cong-dan",
+    "test:w2": "playwright test tests/hoso tests/chi-tiet-hoso tests/tongquan",
+    "test:w3": "playwright test tests/quy-trinh",
+    "test:w4": "playwright test tests/phan-quyen",
+    "test:w2w3": "playwright test tests/hoso tests/chi-tiet-hoso tests/tongquan tests/quy-trinh",
+    "test:w1w4": "playwright test tests/cong-dan tests/phan-quyen",
+    "test:w5": "playwright test tests/w5-nhanh",
+    "test:w6w9": "playwright test tests/w6-w9-smoke",
+    "test:w5w9": "playwright test tests/w5-nhanh tests/w6-w9-smoke",
+    "auth": "playwright test --project=setup",
+    "list": "playwright test --list",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.3"
+  }
+}

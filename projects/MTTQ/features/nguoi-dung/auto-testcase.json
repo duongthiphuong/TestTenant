@@ -1,0 +1,15 @@
+{
+  "feature": "nguoi-dung",
+  "wave": "W8",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_ND_01",
+      "name": "Mở Identity Users + OrganizationUnits",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "steps": "1. /admin/Identity/Users\n2. /admin/Identity/OrganizationUnits",
+      "expected_result": "Cả hai mở được (admin)"
+    }
+  ]
+}

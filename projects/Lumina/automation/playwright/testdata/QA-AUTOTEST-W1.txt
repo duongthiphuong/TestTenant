@@ -1,0 +1,3 @@
+QA-AUTOTEST W1 fixture — tài liệu thăm dò nhỏ cho upload bộ dữ liệu.
+Nội dung tiếng Việt có dấu. Ngày: 2026-11-03.
+Không chứa dữ liệu nghiệp vụ thật.

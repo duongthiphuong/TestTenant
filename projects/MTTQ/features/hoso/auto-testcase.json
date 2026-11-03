@@ -1,0 +1,99 @@
+{
+  "feature": "hoso",
+  "variant": null,
+  "generated_at": "2026-11-03T14:30:00.000Z",
+  "source": "sheet Hồ sơ + CreateManual — happy / toast validation / luồng dài tạo→chi tiết",
+  "source_manual_count": 183,
+  "auto_tc_count": 8,
+  "wave": "W2",
+  "testcases": [
+    {
+      "id": "A_HS_01",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Mở danh sách hồ sơ — bảng/API tải được",
+      "priority": "High",
+      "tags": ["main_path", "smoke", "happy"],
+      "precondition": "Đăng nhập QA-AT-mttq-tinh (hoặc role có quyền menu Hồ sơ).",
+      "steps": "1. Mở /admin/Petitions\n2. Chờ list body có dòng hoặc «Không có hồ sơ»\n3. Xác nhận không bị đẩy Login",
+      "expected_result": "3. Ở /admin/Petitions; list sẵn sàng",
+      "after_condition": "Không đổi dữ liệu"
+    },
+    {
+      "id": "A_HS_02",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Tạo hồ sơ thủ công prefix QA-AUTOTEST (happy)",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "creates", "happy"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. Role tạo được (mttq-tinh hoặc admin).",
+      "steps": "1. Mở /admin/Petitions/CreateManual\n2. Điền người gửi + nội dung có QA-AUTOTEST\n3. Lưu (nếu popup nghi trùng → Vẫn tạo)\n4. Đọc mã hồ sơ / id từ URL chi tiết",
+      "expected_result": "4. Vào Detail/Workspace; có petitionId; nội dung mang prefix QA-AUTOTEST",
+      "after_condition": "Ghi cleanup-queue"
+    },
+    {
+      "id": "A_HS_03",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Tạo hồ sơ thiếu trường bắt buộc — hiện toast/validation, không lưu",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. Đã mở CreateManual.",
+      "steps": "1. Để trống các trường bắt buộc (người gửi / nội dung — theo UI *)\n2. Bấm Lưu / Tạo\n3. Quan sát toast, alert, Syncfusion validation, modal lỗi\n4. Kiểm tra URL không nhảy sang Detail có id mới",
+      "expected_result": "3–4. Có thông báo lỗi rõ (toast hoặc validation); không tạo hồ sơ mới; vẫn ở form tạo",
+      "after_condition": "Không có bản ghi QA-AUTOTEST mới từ case này"
+    },
+    {
+      "id": "A_HS_04",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Tạo hồ sơ chỉ điền nội dung, thiếu người gửi — bị chặn",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. CreateManual.",
+      "steps": "1. Điền nội dung QA-AUTOTEST-HS04-…\n2. Để trống / không chọn người gửi (đúng control bắt buộc trên UI)\n3. Bấm Lưu\n4. Chép nguyên văn toast/validation",
+      "expected_result": "4. Không vào Detail; có thông báo thiếu thông tin bắt buộc",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_HS_E2E_01",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Luồng dài: list → CreateManual → tạo QA-AUTOTEST → Detail → quay list thấy hồ sơ",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "creates"],
+      "precondition": "MTTQ_ALLOW_CREATE=1. Role mttq-tinh.",
+      "steps": "1. Mở /admin/Petitions — xác nhận list OK\n2. Vào CreateManual (nút hoặc URL)\n3. Điền đủ field hợp lệ + nội dung QA-AUTOTEST-E2E-…\n4. Lưu (xử lý nghi trùng nếu có)\n5. Trên Detail: đọc mã / trạng thái / bước\n6. Quay list, lọc hoặc tìm theo prefix — thấy hồ sơ vừa tạo",
+      "expected_result": "5. Detail có id và prefix.\n6. List hiển thị bản ghi tương ứng (hoặc API list có id)",
+      "after_condition": "Queue cleanup / hủy nếu có quyền"
+    },
+    {
+      "id": "A_HS_E2E_02",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Luồng dài: tạo hồ sơ → mở lại Detail bằng URL id → nội dung khớp",
+      "priority": "High",
+      "tags": ["e2e", "creates", "happy"],
+      "precondition": "MTTQ_ALLOW_CREATE=1.",
+      "steps": "1. Tạo hồ sơ QA-AUTOTEST-REOPEN-…\n2. Lưu petitionId từ URL\n3. Điều hướng đi chỗ khác (/admin/Home)\n4. Mở lại /admin/Petitions/Detail/{id}\n5. Đối chiếu nội dung / mã trên UI với lúc tạo",
+      "expected_result": "5. Detail mở được; nội dung/mã khớp; không 404 / AccessDenied",
+      "after_condition": "Cleanup"
+    },
+    {
+      "id": "A_HS_05",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Hủy tạo trên form — không phát sinh hồ sơ",
+      "priority": "Medium",
+      "tags": ["negative", "smoke"],
+      "precondition": "CreateManual đã mở.",
+      "steps": "1. Điền một phần QA-AUTOTEST-CANCEL-…\n2. Bấm Hủy / Quay lại (đúng control UI)\n3. Xác nhận không còn ở CreateManual hoặc form đã clear\n4. List không có mã mới từ thao tác này",
+      "expected_result": "4. Không có hồ sơ mới từ case",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_HS_06",
+      "module": "Hồ sơ kiến nghị",
+      "name": "Lọc / tìm trên list với chuỗi không khớp — không crash, thông báo hoặc rỗng",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "smoke"],
+      "precondition": "Đã ở /admin/Petitions.",
+      "steps": "1. Nhập chuỗi tìm QA-AUTOTEST-NOMATCH-ZZZ999 vào ô lọc/tìm (nếu có)\n2. Áp dụng lọc\n3. Quan sát kết quả / empty / toast",
+      "expected_result": "3. UI ổn định; empty state hoặc 0 dòng; không lỗi hệ thống. Có toast thì chép nguyên văn",
+      "after_condition": "Xóa bộ lọc"
+    }
+  ]
+}

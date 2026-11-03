@@ -1,0 +1,18 @@
+{
+  "feature": "tra-cuu",
+  "wave": "W1",
+  "generated_at": "2026-11-03T05:10:00.000Z",
+  "auto_tc_count": 1,
+  "testcases": [
+    {
+      "id": "A_TR_01",
+      "name": "Tra cứu hồ sơ theo mã — trang trả kết quả UI",
+      "priority": "High",
+      "tags": ["main_path", "smoke"],
+      "precondition": "Có mã TC-… (từ A_GUI_02 hoặc tạo CreateManual khi ALLOW_CREATE) hoặc mã giả để assert UI không 500.",
+      "steps": "1. Mở /tra-cuu\n2. Nhập mã\n3. Bấm Tra cứu",
+      "expected_result": "Không 5xx/stack; có vùng kết quả hoặc thông báo xử lý",
+      "after_condition": "Không đổi dữ liệu"
+    }
+  ]
+}

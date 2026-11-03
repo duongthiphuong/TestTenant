@@ -1,0 +1,152 @@
+{
+  "feature": "dang-nhap",
+  "variant": null,
+  "generated_at": "2026-11-03T14:30:00.000Z",
+  "source": "testcases/dang-nhap/tc-data/dang-nhap.json — mở rộng happy + negative/toast + luồng dài (không còn cắt 2 case)",
+  "source_manual_count": 100,
+  "auto_tc_count": 12,
+  "wave": "W0",
+  "filter_note": "Gồm main_path + negative/toast + e2e dài. Script: --main-path hoặc --tags=main_path,toast,negative,e2e",
+  "testcases": [
+    {
+      "id": "A_DN_01",
+      "source_id": "DN_01",
+      "module": "Đăng nhập",
+      "name": "Đăng nhập thành công bằng tài khoản quản trị hợp lệ",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "auth", "happy"],
+      "precondition": "Đã mở /admin/Account/Login, chưa đăng nhập. Credential alias admin từ account.md.",
+      "steps": "1. Nhập tên đăng nhập (alias admin)\n2. Nhập mật khẩu\n3. Bấm Đăng nhập\n4. Kiểm tra đã vào khu vực quản trị",
+      "expected_result": "4. URL không còn chứa /Account/Login; vào được /admin/Home; không hiện thông báo lỗi đăng nhập",
+      "after_condition": "Có thể lưu session .auth/admin.json; không tạo dữ liệu nghiệp vụ"
+    },
+    {
+      "id": "A_DN_108",
+      "source_id": "DN_108",
+      "module": "Đăng nhập",
+      "name": "Đăng nhập thành công bằng tài khoản nhóm MTTQ cấp tỉnh",
+      "priority": "High",
+      "tags": ["main_path", "e2e", "auth", "happy"],
+      "precondition": "Credential alias QA-AT-mttq-tinh từ account.md.",
+      "steps": "1. Nhập tên đăng nhập MTTQ tỉnh\n2. Nhập mật khẩu\n3. Bấm Đăng nhập\n4. Kiểm tra vào được admin shell",
+      "expected_result": "4. URL không còn /Account/Login; currentUser khớp alias; không toast lỗi",
+      "after_condition": "Lưu .auth/mttq-tinh.json nếu suite cần"
+    },
+    {
+      "id": "A_DN_02",
+      "source_id": "DN_02",
+      "module": "Đăng nhập",
+      "name": "Đăng nhập với tên không tồn tại — hiện toast/thông báo sai",
+      "priority": "High",
+      "tags": ["negative", "toast", "auth"],
+      "precondition": "Trang Login, chưa đăng nhập. Không dùng tài khoản thật.",
+      "steps": "1. Nhập tên: khong.ton.tai.qa\n2. Nhập mật khẩu: Abc@12345\n3. Bấm Đăng nhập\n4. Đọc thông báo lỗi trên UI (alert / toast / validation)",
+      "expected_result": "4. Vẫn ở trang Login; hiện thông báo dạng «Tên đăng nhập hoặc mật khẩu không đúng!» (hoặc nguyên văn localization AbpAccount:InvalidUserNameOrPassword — chép đúng chữ trên UI)",
+      "after_condition": "Không lưu session"
+    },
+    {
+      "id": "A_DN_09",
+      "source_id": "DN_09",
+      "module": "Đăng nhập",
+      "name": "Tên sai + mật khẩu admin — toast giống case tên không tồn tại",
+      "priority": "High",
+      "tags": ["negative", "toast", "auth"],
+      "precondition": "Trang Login. Mật khẩu admin lấy từ account.md nhưng tên không tồn tại.",
+      "steps": "1. Nhập khong.ton.tai.qa\n2. Nhập mật khẩu admin\n3. Bấm Đăng nhập\n4. Chép nguyên văn thông báo",
+      "expected_result": "4. Không vào admin; thông báo sai đăng nhập; không lộ «tên tồn tại / không tồn tại»",
+      "after_condition": "Không lưu session"
+    },
+    {
+      "id": "A_DN_03",
+      "source_id": "DN_03",
+      "module": "Đăng nhập",
+      "name": "Để trống tên đăng nhập — bị chặn / hiện thông báo",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Trang Login.",
+      "steps": "1. Để trống ô tên đăng nhập\n2. Nhập mật khẩu hợp lệ\n3. Bấm Đăng nhập\n4. Quan sát chặn (HTML required / toast / text-danger)",
+      "expected_result": "4. Không vào admin; có tín hiệu lỗi rõ (toast hoặc validation) — ghi nguyên văn nếu có",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_DN_06",
+      "source_id": "DN_06",
+      "module": "Đăng nhập",
+      "name": "Để trống mật khẩu — bị chặn / hiện thông báo",
+      "priority": "High",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Trang Login.",
+      "steps": "1. Nhập tên admin\n2. Để trống mật khẩu\n3. Bấm Đăng nhập\n4. Quan sát chặn / thông báo",
+      "expected_result": "4. Không vào admin; có toast hoặc validation mật khẩu",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_DN_04",
+      "source_id": "DN_04",
+      "module": "Đăng nhập",
+      "name": "Tên chỉ khoảng trắng — không đăng nhập được",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Trang Login.",
+      "steps": "1. Gõ 3 dấu cách vào ô tên\n2. Nhập mật khẩu\n3. Bấm Đăng nhập\n4. Chép thông báo / trạng thái URL",
+      "expected_result": "4. Không vào admin; ghi nguyên văn thông báo nếu có",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_DN_E2E_01",
+      "module": "Đăng nhập",
+      "name": "Luồng dài: login admin → mở Hồ sơ → Đăng xuất về Login",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "auth"],
+      "precondition": "Credential admin. Môi trường UAT đúng target.",
+      "steps": "1. Đăng nhập admin thành công\n2. Mở /admin/Petitions (menu hoặc URL)\n3. Xác nhận list hồ sơ tải được (không AccessDenied)\n4. Đăng xuất (menu user / Logout)\n5. Xác nhận về trang Login",
+      "expected_result": "2–3. Vào được Petitions.\n5. URL chứa /Account/Login; không còn shell admin",
+      "after_condition": "Session đã hủy"
+    },
+    {
+      "id": "A_DN_E2E_02",
+      "module": "Đăng nhập",
+      "name": "Luồng dài: login MTTQ tỉnh → Home → Petitions → xác nhận userName",
+      "priority": "High",
+      "tags": ["e2e", "main_path", "auth"],
+      "precondition": "Credential QA-AT-mttq-tinh.",
+      "steps": "1. Đăng nhập MTTQ tỉnh\n2. Mở /admin/Home\n3. Mở /admin/Petitions\n4. Đọc currentUser (API application-configuration hoặc UI)",
+      "expected_result": "4. userName khớp alias; cả Home và Petitions không bị đẩy Login",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_DN_NEG_BOTH_EMPTY",
+      "module": "Đăng nhập",
+      "name": "Để trống cả tên và mật khẩu — bị chặn",
+      "priority": "Medium",
+      "tags": ["negative", "toast", "validation"],
+      "precondition": "Trang Login.",
+      "steps": "1. Để trống cả hai ô\n2. Bấm Đăng nhập\n3. Quan sát validation/toast",
+      "expected_result": "3. Không vào admin; có chặn rõ ràng",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_DN_NEG_AFTER_FAIL",
+      "module": "Đăng nhập",
+      "name": "Sai rồi sửa đúng — đăng nhập thành công sau toast lỗi",
+      "priority": "High",
+      "tags": ["e2e", "negative", "toast", "happy"],
+      "precondition": "Trang Login. Credential admin hợp lệ.",
+      "steps": "1. Nhập khong.ton.tai.qa + mật khẩu bất kỳ → Đăng nhập → thấy toast lỗi\n2. Xóa / sửa thành admin + mật khẩu đúng\n3. Bấm Đăng nhập lại\n4. Kiểm tra vào admin",
+      "expected_result": "1. Có toast lỗi, vẫn Login.\n4. Vào được admin; toast lỗi không còn chặn phiên mới",
+      "after_condition": "—"
+    },
+    {
+      "id": "A_DN_05",
+      "source_id": "DN_05",
+      "module": "Đăng nhập",
+      "name": "Mật khẩu sai trên TK test riêng — toast (không dùng admin)",
+      "priority": "High",
+      "tags": ["negative", "toast", "auth"],
+      "precondition": "Có alias TK_test_sai_mk trong account.md. Nếu thiếu → BLOCKED, không bắn sai mk vào admin.",
+      "steps": "1. Nhập TK_test_sai_mk\n2. Nhập Sai@12345\n3. Bấm Đăng nhập\n4. Chép thông báo",
+      "expected_result": "4. Không vào admin; thông báo sai đăng nhập (cùng họ DN_02). Nếu hiện khóa TK → BLOCKED theo Q1",
+      "after_condition": "Không lặp quá ngưỡng khóa TK"
+    }
+  ]
+}

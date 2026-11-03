@@ -1,6 +1,6 @@
 # BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **30/10/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/11/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -804,3 +804,39 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Evidence:** `results/phanquyen/202610071258-d23/ket-qua.json` mục `INT02_100`, `INT02_102` — đối chứng cùng lượt: hồ sơ đã qua khối thì admin khối có nút thao tác
 
 **Recheck 2026-10-22:** vẫn còn, cùng triệu chứng. `INT02_100` và `INT02_102` Failed 3/3. Hồ sơ `KN-20261022-5BCDDE23` đang ở Ủy ban MTTQ tỉnh / B1, chưa qua HĐND và UBND: cả `QA-AT-admin-hdnd` và `QA-AT-admin-ubnd` gọi `GET /api/app/petition/{id}` đều HTTP 200, thân có đúng mã hồ sơ; danh sách lọc theo mã có hồ sơ; trang chi tiết mở được, không có nút thao tác. Đối chứng cùng lượt: hồ sơ đã tới HĐND tỉnh thì admin HĐND xem được và có nút B3; hồ sơ đã tới UBND tỉnh thì admin UBND xem được và có nút B4. Chứng nhân `INT02_118` (Viewer tỉnh xem hồ sơ đang ở MTTQ) vẫn Passed. Bằng chứng: `results/phanquyen/202610221822-recheck-l68/`. ADO vẫn chưa có work item để comment.
+
+---
+
+## L-69 · Ô Từ khóa/Filter phân biệt hoa/thường trên nhiều màn — chữ thường không ra kết quả
+
+**ADO:** [#8583](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8583)
+
+**Nguồn:** probe Provinces 2026-11-02 · QA log #8583 · **mở rộng scope** sau sweep `results/search-filter-sweep/20261102/` (QA 2026-11-02)
+
+**Màn hình (FAIL — cùng gốc):**
+- Danh mục: Tỉnh/TP, Xã/Phường, Lĩnh vực, Nhóm lĩnh vực, Đối tượng, Trạng thái, Cấp đơn vị
+- Hồ sơ kiến nghị (`/admin/Petitions`)
+- Tổng quan (`/admin/Home`)
+- Quản lý thông báo (`/admin/NotificationManagement`)
+
+**Ngoại lệ PASS (đã không phân biệt hoa thường):** Báo cáo · Cấu hình quy trình
+
+**Các bước thực hiện (mẫu — Tỉnh/TP; các màn khác tương tự ô Từ khóa):**
+1. Đăng nhập `admin_A` (mk `xem account.md`).
+2. Mở từng màn FAIL ở trên.
+3. Gõ token chữ thường lấy từ dữ liệu đang hiện (vd `qa`, `kn-202…`, `ubnd`, `hđnd`) → Lọc/Enter.
+4. Gõ cùng token chữ hoa → Lọc/Enter.
+
+**Thực tế:** Chữ thường → **0 kết quả**; chữ hoa → có dòng khớp. Ví dụ:
+- Tỉnh/TP `IsActive=false`: `qa` → 0; `QA` → 2 (`QA-AUTOTEST…`)
+- Hồ sơ: `KN-20261102-606938D3` → 1 HS; `kn-20261102-606938d3` → rỗng; `KN-202` có / `kn-202` rỗng
+- Tổng quan: `UBND` có · `ubnd` → 0
+- Quản lý thông báo: `HĐND` có · `hđnd` → 0
+
+**Mong muốn:** Mọi ô Từ khóa/Filter không phân biệt hoa/thường. Fix xong regression đủ danh sách màn FAIL.
+
+**Ghi chú lọc trạng thái (không phải bug hoa/thường):** địa bàn dùng `IsActive`; lĩnh vực/đối tượng/… dùng `Status=Active|Inactive` — AND với Từ khóa đúng khi đúng param (xem `BATCH-REPORT.md`).
+
+**Case:** `L-69` · **Chạy lại:** sweep `results/search-filter-sweep/20261102/` hoặc từng URL so Filter chữ thường vs hoa
+
+**Evidence:** `results/provinces-filter-case/20261102/` · `results/search-filter-sweep/20261102/BATCH-REPORT.md` + `shots/`
