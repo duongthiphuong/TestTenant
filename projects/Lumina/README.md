@@ -208,7 +208,7 @@ Script `cleanup-qa-testdata.js` đã khớp cả tên có prefix UI `[Dữ liệ
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
 | `docs/` | tài liệu khách gửi + YC/plan bổ sung (xem dưới) |
-| `testcases/testcase_Lumina.xlsx` | workbook TC chung — sheet CNH/MAUVB chờ duyệt blueprint |
+| `testcases/testcase_Lumina.xlsx` | workbook TC chung — nguồn chính duy nhất (đã gộp bản siết CNH/MAUVB 2026-10-29; xem `docs/REVIEW-TIGHTEN-CNH-MAUVB-2026-10-29.md`) |
 
 > ⚠ **Dự án này gần như không có đặc tả.** Tài liệu nghiệp vụ gốc: `danh-sach-chuc-nang.xlsx`
 > (25 chức năng) và `bo-test-case-v2.xlsx`. **Không có** luồng trạng thái, ma trận quyền, ngưỡng,

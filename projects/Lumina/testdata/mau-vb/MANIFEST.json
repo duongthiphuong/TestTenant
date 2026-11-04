@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-10-27T08:25:50.338Z",
+  "generatedAt": "2026-10-29T04:44:01.352Z",
   "prefix": "QA-AUTOTEST",
   "note": "Dữ liệu thăm dò — không phải hồ sơ thật",
   "files": [
     {
       "file": "TPL-01-don-gian.docx",
-      "bytes": 10227
+      "bytes": 9974
     },
     {
       "file": "TPL-02-bang.docx",
-      "bytes": 10407
+      "bytes": 10156
     },
     {
       "file": "TPL-03-nhieu-trang.docx",
-      "bytes": 12951
+      "bytes": 12700
     },
     {
       "file": "TPL-BAD.txt-as-docx.docx",
@@ -33,7 +33,7 @@
     },
     {
       "file": "cnh-fixture\\DOC-CNH-02.docx",
-      "bytes": 10422
+      "bytes": 10171
     },
     {
       "file": "cnh-fixture\\CAU-HOI.md",

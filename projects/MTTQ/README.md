@@ -1,4 +1,4 @@
-# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
+﻿# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > **README này căn theo hiện trạng tới hết 2026-10-28.** Luật nghiệp vụ vẫn lấy từ khảo sát UAT
@@ -54,7 +54,7 @@ cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21; đo lại 06/10 vẫn trùng toàn 
 |---|---|---|
 | `ADMIN_SUPER` | hệ thống | thao tác nghiệp vụ đã liệt kê ở `R-06`, cấu hình quy trình |
 | `ADMIN_HDND` / `ADMIN_UBND` | quản trị | quản lý tài khoản; khác nhau ở quyền trình Trung ương (`R-16`) |
-| `BAN_DAN_CHU_TINH` / `BAN_DAN_CHU_XA_PHUONG` | tỉnh / xã | giữ bước Ban đầu luồng; quyền trùng MTTQ cùng cấp |
+| `BAN_DAN_CHU_TINH` / `BAN_DAN_CHU_XA_PHUONG` | tỉnh / xã | giữ bước Ban đầu luồng; quyền trùng MTTQ cùng cấp. ⚠ CHƯA CÓ — Q-MTTQ-182 · Ban xã còn vai trò gì sau STT 18 / ObsoleteRoleNames, hay đã bỏ/gộp sang role xã-phường? |
 | `MTTQ_TINH` / `MTTQ_XA_PHUONG` | tỉnh / xã | tạo hồ sơ, xử lý từ bước MTTQ khi đơn vị đang giữ |
 | `HDND_TINH` / `HDND_XA_PHUONG` | tỉnh / xã | xử lý khi đang giữ; không tạo hồ sơ |
 | `UBND_TINH` / `UBND_XA_PHUONG` | tỉnh / xã | xử lý khi đang giữ; không tạo hồ sơ |

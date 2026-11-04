@@ -1,8 +1,10 @@
-# BUG-LIST — MTTQ
+﻿# BUG-LIST — MTTQ
 
 UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/11/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
+
+> **Recheck + regression phân quyền 02/11/2026:** L-66 · L-67 · L-68 · L-28 → **VERIFIED** + regression sạch (`results/phanquyen/202611021130-regression-pq-verified/` · Passed 28 · Blocked 1 fixture L-13) → **đã gỡ khỏi sổ**. L-13 giữ (ADO #8097, seed Ban PASS; REG_L13 Blocked vì OU Ban). L-30 **REOPEN**.
 
 > **Đổi mã 08/10:** `L-62…L-68` trước đây là `L-47…L-53` (ghi song song ở máy khác, trùng số với `L-47…L-53` đã đẩy lên origin).
 > Nội dung ADO gửi trước 08/10 của 7 bug này (#8227, #8231, …) còn ghi số cũ — đối chiếu theo số ADO, xem `decisions.md` đầu file.
@@ -16,7 +18,9 @@ ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 **Recheck 2026-09-24 (seed mới):** **VERIFIED** — HS gốc `C92DEF9B` không tìm/không dùng được → mỗi lần verify **CreateManual** HS mới vào Ban (`QA-AUTOTEST-L13-*`).  
 HS đo: `KN-20260924-210CED81` (Ban DC MTTQ tỉnh · OU Ban tỉnh) — `admin` + `QA-AT-admin-super` có toggle + bật/tắt PASS **3/3**. Cleanup DELETE 204 · stillOpen=0.  
 Script: `testcases/_verify-L13-seed-ban.mjs` · báo cáo: `results/recheck-buglist/2026-09-24-verify-L13/LATEST-SEEDED.md`.  
-**Chưa xoá mục** — chờ QA xác nhận đóng #8097 / regression còn lại (PQ-06.10 fixture cũ · L-30 tách riêng).
+
+**Recheck 2026-11-02:** `admin` trên HS Ban mới `KN-20261102-332F597A` (OU Ban dân chủ MTTQ tỉnh) — có toggle + bật/tắt PASS **3/3**. `QA-AT-admin-super` login Playwright FAIL (mk `account.md` lệch `.env` — không đủ để reopen). Cleanup: DELETE API 404 → soft-delete 204, `isDeleted=true`.  
+**Chưa xoá mục** — chờ QA xác nhận đóng #8097 / duyệt regression.
 
 **Màn hình:** Chi tiết hồ sơ (quản trị) → công tắc **Công khai hồ sơ**
 
@@ -47,6 +51,20 @@ Script: `testcases/_verify-L13-seed-ban.mjs` · báo cáo: `results/recheck-bugl
 
 **Mong muốn:** Cùng một cách đếm: số trên thẻ / biểu đồ phải khớp số dòng (hoặc tổng) trên bảng bên dưới.
 
+**Recheck 2026-11-02:** **REOPEN — triệu chứng đổi.** Chứng nhân `TQ-01.4` Passed 5/5. Case gốc:
+- `TQ-01.1` (thẻ Chờ/Đang ↔ bảng): **Passed 3/3**
+- `TQ-01.5` (biểu đồ lĩnh vực): Passed khi có dữ liệu; Blocked khi không có cột
+- `TQ-01.6` (biểu đồ tháng ↔ tổng bảng): **Failed 3/3** trên `hdnd-tinh` / `ubnd-tinh` — SUM tháng = **0** trong khi bảng còn 9 / 7 dòng (HTML `cv-ah-bar__value` đúng là 0, không phải lỗi đọc)
+- Triệu chứng BUG-LIST «Quá hạn 30 vs bảng ~1» **không còn**: `mttq-xa-a` Quá hạn=0 bảng=0; các vai khác Quá hạn=0
+- Nguyên nhân gốc cũ (KPI/tháng = P∪F, bảng = P): **không còn** — SUM tháng không còn bằng P+F
+
+Khác lượt 13/08: trước thẻ/biểu đồ **đếm thừa** so với bảng; nay thẻ Chờ/Đang khớp, nhưng biểu đồ tháng **đếm thiếu** (0). Bằng chứng: `results/tongquan/202611021528-recheck-l15/`.
+
+**Seed data mới 2026-11-02** (`results/tongquan/202611021610-seed-l15/`): tạo 3 HS `QA-AUTOTEST` cấp tỉnh, chuyển 2 sang HĐND, đo rồi soft-delete 3/3.
+- Sau tạo (MTTQ đang giữ 3): bảng=3 · SUM tháng=3 · T11=3 → **TQ-01.6 Passed** trên data mới thuần.
+- Sau chuyển 2 → HĐND: MTTQ bảng=1 SUM=1 · **không** còn pattern L-15 cũ (F=22 nhưng SUM≠P+F). HĐND Δ bảng=+2, T11=2 đúng số seed; SUM=2 ≠ bảng=11 vì còn 9 HS cũ không vào cột tháng.
+- Quá hạn không vượt bảng. **Kết luận trên data mới: lỗi kiểu cũ (đếm thừa / Quá hạn >> bảng) đã hết; lệch TQ-01.6 còn lại là biểu đồ tháng không phủ hết HS đang ở bảng (HS cũ).**
+
 ---
 
 ## L-18 · Hồ sơ đã «Công khai kết quả» vẫn hiện nhãn «đang xử lý»
@@ -70,26 +88,6 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 
 ---
 
-## L-28 · Không phải đơn vị đang giữ vẫn còn nút ghi *(chưa log ADO — chờ QA tay xác nhận)*
-
-**Màn hình:** Chi tiết hồ sơ (quản trị) — cột nút thao tác bên phải
-
-**Lưu ý:** Không áp dụng cho `admin` / super admin (được phép ghi mọi hồ sơ).
-
-**Các bước thực hiện:**
-1. Đăng nhập `admin` (mk `xem account.md`) → mở `KN-20260917-5AA5B919`.
-2. Ghi lại dòng **Đơn vị đang giữ** (mẫu: `UBND Xã Đình Phong`).
-3. Đăng xuất. Đăng nhập tài khoản **khác** đơn vị đó, ví dụ `QA-AT-hdnd-xa-a` hoặc `QA-AT-mttq-xa-a` (mk `xem account.md`).
-4. Mở lại đúng `KN-20260917-5AA5B919`.
-5. Chỉ xem nút hành động thật: **Tiếp nhận**, **Chuyển xử lý chính**, **Giao phối hợp**, **Hủy tiếp nhận**, ô **Tiến độ**…  
-   Bỏ qua chữ trong khối **lịch sử chuyển hồ sơ** (dòng thời gian cũng có chữ «Hủy» / «chuyển»).
-
-**Thực tế (cần xác nhận tay):** Automation trước báo còn chức năng ghi; đo UI gần nhất thấy người không giữ **không** còn «Chuyển xử lý chính / Tiếp nhận / Giao phối hợp» — có thể lẫn chữ lịch sử. QA làm đúng bước 5 rồi chốt còn/hết.
-
-**Mong muốn:** Tài khoản không phải đơn vị đang giữ → chỉ xem, không còn nút ghi nghiệp vụ.
-
----
-
 ## L-30 · Vai trò ADMIN_SUPER thiếu quyền Hủy / Công khai / Chuyển quy trình
 
 **ADO:** [#8101](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8101)
@@ -108,6 +106,8 @@ Regression «tất cả»: V1 PASS · V3 Ban→MTTQ PASS · V2 tra cứu / L-19 
 **Thực tế:** Không thấy cả ba quyền trong ma trận.
 
 **Mong muốn:** Vai trò `ADMIN_SUPER` có đủ cả ba quyền (theo quy tắc R-06 đã chốt).
+
+**Recheck 2026-11-02:** **REOPEN** — vẫn thiếu đúng 3 nhãn. Ma trận ADMIN_SUPER còn ~167 ô; nhóm hồ sơ đã đổi sang «Xem/Xử lý hồ sơ theo đơn vị|khối|mọi hồ sơ» (các mục «Xem mọi hồ sơ» / «Xử lý mọi hồ sơ» đang checked). Không còn nhãn R-06 cũ. PASS 0/3 theo case gốc. Bằng chứng: `results/phanquyen/202611021117-recheck-pq-bugs/` · HTML tạm `_tmp-admin-super-perms.html`.
 
 ---
 

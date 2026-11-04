@@ -1,4 +1,4 @@
-# Câu hỏi chưa ai chốt — MTTQ Cao Bằng
+﻿# Câu hỏi chưa ai chốt — MTTQ Cao Bằng
 
 Chốt được rồi thì chuyển sang `../decisions.md` và **xoá khỏi đây** (`K-03`).
 
@@ -672,3 +672,10 @@ vọng cứng.
 - **Ảnh hưởng:** 1 case Đăng nhập chưa sinh được
 - **Cần ai trả lời:** Trang Ly / QA
 - **Chi tiết:** `pending/Q-MTTQ-ADO-8142-dang-nhap-ui.md`
+
+### Q-MTTQ-182 · Ban xã còn vai trò nghiệp vụ gì, hay đã bỏ / gộp sang role xã-phường?
+- **Điền vào:** `README.md` §2 dòng `BAN_DAN_CHU_XA_PHUONG` · `docs/phanquyen/nghiep-vu.md` · `phan-quyen-ma-tran-role.md` · liên quan `Q-MTTQ-97`, `Q-MTTQ-165`
+- **Phát sinh:** 2026-11-03 — monkey/recheck: STT 18 đưa bước 1 về Ban **tỉnh**; UAT seed đã xếp `BAN_DAN_CHU_XA_PHUONG` vào `ObsoleteRoleNames`; OU «Ban dân chủ MTTQ Xã Đình Phong» từng mất khỏi cây; tài khoản `QA-AUTOTEST-ban-xa` sau khi khôi phục role+OU vẫn **không** thấy hồ sơ QT_XA ở B1
+- **Ảnh hưởng:** fixture `QA-AUTOTEST-ban-xa` · case phạm vi Ban · charter RFT STT 15/18 · không biết PASS/FAIL khi Ban xã không thấy HS
+- **Cần ai trả lời:** BA / PO (Hoàng nếu liên quan seed ObsoleteRoleNames)
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-182 (README §2)

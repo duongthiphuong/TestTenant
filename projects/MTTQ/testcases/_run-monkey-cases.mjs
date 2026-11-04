@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, '../../..');
-const RUN = '2026-09-23-monkey-cases';
+const RUN = '2026-11-03-monkey-cases-2';
 const OUT = path.join(REPO, 'projects/MTTQ/results/lang-nghe-rft', RUN);
 const EV = path.join(OUT, 'evidence');
 fs.mkdirSync(EV, { recursive: true });
@@ -30,11 +30,18 @@ const STAMP = Date.now();
 const MARK = `QA-AUTOTEST-MONKEY-${STAMP}`;
 const WARD = 'Xã Đình Phong';
 
+// STT 18 / QT_XA B1 = Ban tỉnh (không còn Ban xã). Q-MTTQ-181 còn mở về vai Ban xã.
 const USERS = {
-  ban: 'QA-AUTOTEST-ban-xa',
+  ban: 'QA-AUTOTEST-ban-tinh',
   mttq: 'QA-AT-mttq-xa-a',
   dan: 'QA-AUTOTEST-dan-A',
 };
+
+function pageOk(finalUrl, body = '') {
+  const u = finalUrl || '';
+  if (/AccessDenied|\/Account\/Login|httpStatusCode=404|Từ chối truy cập/i.test(u + '\n' + body)) return false;
+  return true;
+}
 
 const fingerprint = {
   at: new Date().toISOString(),
@@ -146,7 +153,15 @@ async function apiPetitionTotal(client, filter = '') {
 
 async function cleanupHs(c, id, code, mark) {
   if (!id) return { ok: false, reason: 'no id' };
-  const del = await c.json('DELETE', `/api/app/petition/${id}`);
+  // UAT hiện DELETE hard thường 404 — dọn bằng soft-delete (đo 2026-11-02 L-13/L-15)
+  let del = await c.json('DELETE', `/api/app/petition/${id}`);
+  let method = 'DELETE';
+  if (!(del.status === 204 || del.status === 200)) {
+    del = await c.json('POST', `/api/app/petition/${id}/soft-delete`, {
+      reason: `${mark || 'QA-AUTOTEST-MONKEY'} dọn monkey`,
+    });
+    method = 'soft-delete';
+  }
   const delOk = del.status === 204 || del.status === 200;
 
   // D-02: đọc lại — list thường không còn; nếu có cờ đã xóa thì kiểm includeDeleted
@@ -155,6 +170,13 @@ async function cleanupHs(c, id, code, mark) {
     (it) => it.id === id || it.code === code || (it.content || '').includes(mark || '___'),
   );
   let inDeleted = null;
+  let isDeletedFlag = null;
+  try {
+    const one = await c.json('GET', `/api/app/petition/${id}`);
+    isDeletedFlag = one.data?.isDeleted ?? null;
+  } catch {
+    isDeletedFlag = null;
+  }
   try {
     const q = new URLSearchParams({
       accessMode: 'Processing',
@@ -173,9 +195,11 @@ async function cleanupHs(c, id, code, mark) {
   return {
     ok,
     status: del.status,
+    method,
     code,
     stillInActive,
     inDeletedList: inDeleted,
+    isDeleted: isDeletedFlag,
     verified: !stillInActive,
   };
 }
@@ -225,26 +249,32 @@ async function runMk02(page) {
   else set('LN_244', 'PASS', `Tin tức ?Search= rỗng — trang render OK (len=${body.length}). (MK-02)`, [ev]);
 }
 
-// ── MK-03 Ban mở chi tiết HS cùng xã ──
+// ── MK-03 Ban tỉnh mở chi tiết HS cấp xã (STT 18: B1 = Ban tỉnh) ──
 async function runMk03(page, hs) {
   await loginPage(page, USERS.ban, QA_PASS);
-  for (const p of [`/admin/Petitions/Detail/${hs.id}`, `/admin/Petitions/Workspace/${hs.id}`]) {
-    await page.goto(BASE + p, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await page.waitForTimeout(1500);
-  }
-  const url = page.url();
-  const body = await page.locator('body').innerText();
-  const ev = await shot(page, 'LN_245-ban-detail');
-  const ok = url.includes(`/Petitions/Detail/${hs.id}`) || url.includes(`/Workspace/${hs.id}`);
-  const denied404 = /404|không tồn tại|not found/i.test(body) || url.includes('httpStatusCode=404');
-  if (ok && !denied404) {
-    set('LN_245', 'PASS', `Ban mở được HS ${hs.code} thuộc ${WARD}. (MK-03)`, [ev]);
+  await page.goto(`${BASE}/admin/Petitions/Detail/${hs.id}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForTimeout(1500);
+  const detailUrl = page.url();
+  const detailBody = await page.locator('body').innerText();
+  const evDetail = await shot(page, 'LN_245-ban-detail');
+
+  await page.goto(`${BASE}/admin/Petitions/Workspace/${hs.id}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForTimeout(1000);
+  const wsUrl = page.url();
+  const wsBody = await page.locator('body').innerText();
+  const evWs = await shot(page, 'LN_245-ban-workspace');
+
+  const detailOk = pageOk(detailUrl, detailBody) && detailUrl.includes(hs.id) && (detailBody.includes(hs.code) || /kiến nghị|hồ sơ/i.test(detailBody));
+  const wsOk = pageOk(wsUrl, wsBody) && wsUrl.includes(hs.id);
+
+  if (detailOk) {
+    set('LN_245', 'PASS', `Ban tỉnh (${USERS.ban}) mở Detail HS ${hs.code} (${WARD}) OK; Workspace=${wsOk ? 'OK' : wsUrl.replace(BASE, '')}. (MK-03)`, [evDetail, evWs]);
   } else {
-    set('LN_245', 'FAIL', `Ban KHÔNG mở được HS ${hs.code} (${WARD}) — url=${url.replace(BASE, '')}. Khớp L-24. (MK-03)`, [ev]);
+    set('LN_245', 'FAIL', `Ban tỉnh KHÔNG mở được Detail ${hs.code} — detail=${detailUrl.replace(BASE, '')} ws=${wsUrl.replace(BASE, '')}. (MK-03)`, [evDetail, evWs]);
   }
 }
 
-// ── MK-04 API Ban vs MTTQ ──
+// ── MK-04 API Ban tỉnh vs MTTQ xã (B1: kỳ vọng Ban thấy; MTTQ có thể 404 — Q-119) ──
 async function runMk04(hs) {
   const banC = new Client('mk-ban');
   const mttqC = new Client('mk-mttq');
@@ -258,34 +288,47 @@ async function runMk04(hs) {
 
   const banDetail = await banC.get(`/admin/Petitions/Detail/${hs.id}`);
   const mttqDetail = await mttqC.get(`/admin/Petitions/Detail/${hs.id}`);
+  const banApi = await banC.json('GET', `/api/app/petition/${hs.id}`);
+  const mttqApi = await mttqC.json('GET', `/api/app/petition/${hs.id}`);
+
+  const banDetailOk = banDetail.status === 200 && pageOk(banDetail.finalUrl || '');
+  const mttqDetailOk = mttqDetail.status === 200 && pageOk(mttqDetail.finalUrl || '');
 
   const cmp = {
     at: new Date().toISOString(),
     code: hs.code,
     id: hs.id,
+    note: 'STT 18: B1 Ban tỉnh. MTTQ xã chưa giữ có thể 404 (Q-119) — không Fail chỉ vì MTTQ không thấy.',
     ban: {
       user: USERS.ban,
       apiFilterTotal: banFilter.total,
       apiMarkTotal: banAll.total,
+      apiGet: banApi.status,
       detailStatus: banDetail.status,
       detailUrl: banDetail.finalUrl,
+      detailOk: banDetailOk,
     },
     mttq: {
       user: USERS.mttq,
       apiFilterTotal: mttqFilter.total,
       apiMarkTotal: mttqAll.total,
+      apiGet: mttqApi.status,
       detailStatus: mttqDetail.status,
       detailUrl: mttqDetail.finalUrl,
+      detailOk: mttqDetailOk,
     },
   };
   fs.writeFileSync(path.join(OUT, 'LN_246-compare-api.json'), JSON.stringify(cmp, null, 2));
 
-  const mismatch = (mttqDetail.status === 200 && banDetail.status === 404)
-    || ((mttqFilter.total ?? 0) > 0 && (banFilter.total ?? 0) === 0);
-  if (mismatch) {
-    set('LN_246', 'FAIL', `Ban API/detail lệch MTTQ: ban detail=${banDetail.status} total=${banFilter.total}; mttq detail=${mttqDetail.status} total=${mttqFilter.total}. L-22/L-24. (MK-04)`, ['LN_246-compare-api.json']);
-  } else if (banDetail.status === 200 && mttqDetail.status === 200) {
-    set('LN_246', 'PASS', 'Ban và MTTQ cùng thấy HS qua API/detail. (MK-04)', ['LN_246-compare-api.json']);
+  if (banDetailOk && banApi.status === 200) {
+    set(
+      'LN_246',
+      'PASS',
+      `Ban tỉnh thấy HS (detail OK, API ${banApi.status}). MTTQ xã detailOk=${mttqDetailOk} api=${mttqApi.status} (ghi nhận; B1 có thể 404). (MK-04)`,
+      ['LN_246-compare-api.json'],
+    );
+  } else if (!banDetailOk && banApi.status === 404) {
+    set('LN_246', 'FAIL', `Ban tỉnh không thấy HS B1 — detailOk=false api=${banApi.status}. (MK-04)`, ['LN_246-compare-api.json']);
   } else {
     set('LN_246', 'BLOCKED', `Chưa đủ để đối chiếu: ${JSON.stringify(cmp.ban)} vs ${JSON.stringify(cmp.mttq)} (MK-04)`, ['LN_246-compare-api.json']);
   }
@@ -328,10 +371,13 @@ async function runMk06(page, hs) {
   await loginPage(page, USERS.mttq, QA_PASS);
   await page.goto(`${BASE}/admin/Petitions/Detail/${hs.id}`, { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.waitForTimeout(2000);
-  const opened = !page.url().includes('404') && page.url().includes(hs.id);
+  const url = page.url();
+  const body = await page.locator('body').innerText();
+  const opened = pageOk(url, body) && url.includes(hs.id);
   if (!opened) {
     const ev = await shot(page, 'LN_248-mttq-detail-fail');
-    set('LN_248', 'BLOCKED', `MTTQ không mở detail ${hs.code} (MK-06)`, [ev]);
+    // B1 đang Ban tỉnh giữ — MTTQ xã chưa mở được là kỳ vọng có thể chấp nhận (Q-119); không Fail sản phẩm
+    set('LN_248', 'BLOCKED', `MTTQ xã không mở Detail ${hs.code} lúc B1 (url=${url.replace(BASE, '')}) — có thể đúng STT 18/Q-119. (MK-06)`, [ev]);
     return;
   }
 

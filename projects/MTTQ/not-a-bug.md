@@ -289,6 +289,21 @@ Tiêu đề màn là «Danh sách hồ sơ» (không phải «Hồ sơ kiến ng
 
 ---
 
+## L-66 · L-67 · L-68 · L-28 — đã hết (recheck + regression 2026-11-02)
+
+**Chốt QA:** Phuong, 2026-11-02 — gỡ khỏi `BUG-LIST.md` sau VERIFIED 3/3 + regression sạch.
+
+| Bug | Case gốc | Recheck | Regression |
+|---|---|---|---|
+| L-66 CMS admin khối | `INT02_086`, `087` | Passed 3/3 | `INT02_085`–`096` Passed |
+| L-67 UBND xã tự lập báo cáo | `INT02_045` | Passed 3/3 | `INT02_035`–`046` Passed |
+| L-68 admin khối xem HS ngoài khối | `INT02_100`, `102` | Passed 3/3 (HTTP 404) | ngoài khối 404 · trong khối 200 · `INT02_118` Passed |
+| L-28 ngoài đơn vị giữ còn nút ghi | đo handler/API | không còn nút ghi | `REG_L28` Passed |
+
+Bằng chứng: `results/phanquyen/202611021116-recheck-l68/`, `…/202611021117-recheck-pq-bugs/`, `…/202611021130-regression-pq-verified/`.
+
+---
+
 ## L-65 · ADMIN_HDND tạo được tài khoản mang vai ADMIN_SUPER — không phải bug
 
 **Chốt:** Dev Lead anh Hoàng xác nhận 2026-10-26 · Quyết định `D-31` / `RULE-USER-001`.

@@ -156,6 +156,8 @@ Từ HKG wave 5 — Phiếu (2026-10-08; Jordan W5 92 phát hiện, QA chọn «
 | R-87 | Case âm chấm «người/bản ghi không có trong danh sách» phải có đối chứng dương trên cùng màn và cùng dữ liệu; đối chứng không hiện thì Blocked, chưa chấm vế âm | 2026-10-14 | HKG D-38, QA duyệt Jordan #6 cho UQ_26/27/29; tránh PASS giả khi danh sách rỗng hoặc tìm kiếm không hoạt động |
 | R-88 | Một hành động có hai nhánh loại trừ nhau cần hai case hoặc hai fixture độc lập; không thử nhánh 2 sau khi nhánh 1 đã đổi trạng thái dữ liệu | 2026-10-14 | HKG D-39, QA duyệt Jordan #2: tách PLP_57 và PLP_57b cho hai lựa chọn khi Hủy phiên |
 | R-89 | Expected chỉ khẳng định điều bước đã đo: đọc trạng thái «Đang biểu quyết» không đủ chứng minh hệ thống vẫn nhận được lượt biểu quyết | 2026-10-14 | HKG D-39, QA duyệt Jordan #5 cho PLP_56 |
+| R-90 | Monkey/STT thông luồng: luôn có ST ✗ (vai chưa giữ thử chuyển) **trước** ST hợp lệ trên cùng HS; ưu tiên đích khớp alias có sẵn | 2026-11-04 | MTTQ Monkey W2 Jordan #1,#3 — LN_272 ✗ rồi LN_273 chuyển; chọn MTTQ xã trước |
+| R-91 | Case seed phụ (CAPTCHA/dân) không được làm tiên quyết cứng của chuỗi ST chính; hạ Medium + ghi rõ độc lập | 2026-11-04 | Monkey W2 Jordan #2 — LN_263 vs LN_273 CreateManual |
 
 Mẫu quy trình (HKG wave 6 — QA ủy quyền bỏ cổng, D-30):
 
