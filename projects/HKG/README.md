@@ -1,6 +1,11 @@
 # HKG — Họp không giấy (eCabinet)
 
-> **Tra cứu kết quả hiện tại (28/10/2026):** dùng `results/RUN-STATUS.json` hoặc `RUN-STATUS.csv`. Đã hoàn tất đợt đối soát chốt QA (`results/qa-status-reconcile-20261027/`, `QA-DECISIONS.json`) và xóa bỏ các testcase đã hủy (`results/retire-cases-20261028/`). `results/EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng/thời điểm từng lần nhập. `CURRENT-RESULTS.md` / `.json` là bản xuất từ sổ này. Sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js` (tự đồng bộ Excel/sổ; `--dry-run` để xem trước). Bộ đồng bộ loại nguồn INVALIDATED, JSON rỗng, thiếu fingerprint/bằng chứng và giữ chốt QA khi chưa có phép đo mới hơn.
+> **Hiện trạng cập nhật tới 2026-11-04.** **Tra cứu kết quả:** `results/RUN-STATUS.json` / `RUN-STATUS.csv`
+> (sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js`, `--dry-run` xem trước).
+> Đã đối soát chốt QA 27/10 (`qa-status-reconcile-20261027/`, `QA-DECISIONS.json`) và retire case 28/10.
+> Sau 28/10: wave5 phiếu PLP 29/10 (vd `ready-wave5-2026-10-29T06-28-33/` — 3/3 **BLOCKED**, không FAIL);
+> recheck N6 30/10 (`recheck-n6-2026-10-30T04-25-06/`). `EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng.
+> Bộ đồng bộ loại INVALIDATED / JSON rỗng / thiếu fingerprint và giữ chốt QA khi chưa có phép đo mới hơn.
 
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).

@@ -1,7 +1,9 @@
 # MyMeeting — Bóc băng cuộc họp (Meeting Notes / ASR)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
-> **Hiện trạng cập nhật tới 2026-10-28.** Đã hoàn tất đóng gói hồ sơ kỹ thuật Gói thầu 08 (`Giai phap ky thuat Goi thau 08.docx` và `Danh_sách_chờ_duyệt_ảnh_chụp_màn_hình.docx`) với toàn bộ ảnh chụp giao diện hệ thống thực tế.
+> **Hiện trạng cập nhật tới 2026-11-04.** Đã hoàn tất đóng gói hồ sơ kỹ thuật Gói thầu 08
+> (`Giai phap ky thuat Goi thau 08.docx` và `Danh_sách_chờ_duyệt_ảnh_chụp_màn_hình.docx`) với ảnh chụp UI thật (mốc 28/10).
+> **Không có đợt chạy test mới sau 28/10.** UI chỉnh sửa biên bản vẫn chưa sẵn sàng test (Q-MYM-45).
 >
 > Nghiệp vụ dưới đây rút từ **tài liệu và hệ thống thật**. Thấy hệ thống chạy khác mô tả thì **hệ thống là căn cứ để viết
 > test**, còn chênh lệch đó phải thành câu hỏi gửi khách; đừng lặng lẽ sửa README theo hệ thống.

@@ -5,7 +5,10 @@
 > ⛔ **Đây là hệ thống ĐANG VẬN HÀNH THẬT của 628 trường học.** Không phải môi trường test. Xem §6
 > trước khi chạy bất cứ thứ gì.
 >
-> **Hiện trạng cập nhật tới 2026-10-28.** Đã bổ sung toàn diện bộ kiểm thử hiệu năng k6 (Full Suite 6 luồng) tại `perf/` và hệ thống quản lý kịch bản tại `docs/performance-test-inventory.md`.
+> **Hiện trạng cập nhật tới 2026-11-04.** Bộ k6 Full Suite (6 luồng) tại `perf/` + inventory
+> `docs/performance-test-inventory.md` (mốc 28/10). Thêm đo UX tải trang 2026-10-29
+> (`perf/ux-page-load/measure-1-5.js` · báo cáo `perf/results/PORTAL-UX-1.5-2026-10-29T04-23-54/`).
+> Doc tiêu chí: `docs/261019_1.CV.BanHanhBoTieuChiDanhGiaCongTrang.v2.pdf`.
 >
 > Nghiệp vụ dưới đây rút từ **prompt test, kịch bản tải và quan sát hệ thống thật** — dự án ban đầu **không có tài liệu
 > đặc tả chức năng riêng**. Vì thế README này mô tả *cái đang thấy và các kịch bản đang đo*; chỗ nào chưa xác minh đều ghi `⚠`.
@@ -221,6 +224,8 @@ Hiện **không có**, và **không được có** — dự án này không tạ
 | `docs/performance-test-inventory.md` | Bảng quản lý kịch bản kiểm thử hiệu năng (SCR-01 đến SCR-11), ngưỡng SLA, endpoint và trạng thái thực thi |
 | `docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md` | Báo cáo tiến độ và tổng hợp kết quả các đợt chạy kiểm thử hiệu năng Portal |
 | `perf/results/PORTAL-PERF-*.md` | Báo cáo kết quả các đợt chạy tải (Full Suite 23/10, Recheck 26/10) |
+| `perf/ux-page-load/` · `perf/results/PORTAL-UX-1.5-*` | Đo UX tải trang (1.5) · báo cáo docx 2026-10-29 |
+| `docs/261019_1.CV.BanHanhBoTieuChiDanhGiaCongTrang.v2.pdf` | CV ban hành bộ tiêu chí đánh giá cổng trang |
 | `docs/figma/portal-khanh-hoa/` | Figma **Portal Khánh Hòa** (cử tri / HĐND) — `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · snapshot trích |
 
 > ⚠ **Hai dòng sản phẩm trong cùng folder:** (1) cổng GDĐT Lạng Sơn (ETP) — README §1–§6, chưa có

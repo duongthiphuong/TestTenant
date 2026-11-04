@@ -1,6 +1,6 @@
 # DiGo — Nền tảng số tương tác Xã – Thôn («Thôn bản số»)
 
-> **Hiện trạng cập nhật tới 2026-10-28.** Nền tảng số tương tác Xã – Thôn («Thôn bản số»), tài liệu đề xuất chủ trương Sở KHCN; chờ hoàn thiện môi trường chạy thử.
+> **Hiện trạng cập nhật tới 2026-11-04.** Nền tảng số tương tác Xã – Thôn («Thôn bản số»), tài liệu đề xuất chủ trương Sở KHCN; chờ hoàn thiện môi trường chạy thử. **Không có đợt chạy mới sau 28/10.**
 >
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **một tài liệu duy nhất**, và tài liệu đó là **báo cáo đề xuất chủ
@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| Tài liệu có | (1) `docs/Bao_cao_Nen_tang_Thon_ban_so_So_KHCN_Lang_Son_1 (1).docx` — tờ trình xin chủ trương · (2) `docs/Tóm_tắt_chức_năng.md` — tóm tắt chức năng xã/thôn · (3) `docs/figma/ggov/` — Figma **GGOV** (mobile công khai) |
+| Tài liệu có | (1) `docs/Bao_cao_Nen_tang_Thon_ban_so_So_KHCN_Lang_Son_1.docx` — tờ trình xin chủ trương · (2) `docs/Tóm_tắt_chức_năng.md` — tóm tắt chức năng xã/thôn · (3) `docs/figma/ggov/` — Figma **GGOV** (mobile công khai) |
 | Vai trò tài liệu | **Hướng phát triển / base cho dev** (`D-09`) — trong quá trình làm sẽ bổ sung; **chưa** phải bản chi tiết, đầy đủ, chính xác nhất. GGOV: tóm tắt design — map với Thôn bản số còn hỏi BA |
 | Truy cập hệ thống | URL đã có; **chưa sẵn sàng chạy** theo QA 2026-08-22 — Q-DIGO-02 |
 

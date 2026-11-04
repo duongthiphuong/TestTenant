@@ -1,6 +1,8 @@
 # Lumina — Kho Tri Thức QC (Trợ lý AI trên tài liệu nội bộ)
 
-> **Hiện trạng cập nhật tới 2026-10-28.** Đã bổ sung 2 nhóm yêu cầu mới: Mẫu văn bản (MAUVB) và Cá nhân hóa hồ sơ (CNH) theo tài liệu ngày 27/10/2026; smoke test đang Blocked chờ API/UI hoàn thiện.
+> **Hiện trạng cập nhật tới 2026-11-04.** YC mới MAUVB + CNH (27/10) đã có TC Excel (siết 29/10) và suite runner.
+> Lượt `full-tight` 2026-10-29: **PASS 38 · FAIL 1 · BLOCKED 44** (`results/full-tight-2026-10-29T04-07-32/`).
+> Recheck Pass giả 30/10 **không đo được** — login UI fail dù API 200 (`results/ENV-LOGIN-FAILED-2026-10-30.md`).
 >
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **`docs/danh-sach-chuc-nang.xlsx`** — tài liệu **duy nhất** mô tả nghiệp
@@ -72,8 +74,8 @@ admin và user. ⚠ Chưa có bộ tài khoản đủ để kiểm chia sẻ nh�
 | **Hỏi đáp ảnh (Vision)** | đưa ảnh phức tạp vào và đặt câu hỏi | ⚠ chưa test |
 | **Nhóm & chia sẻ** | tạo nhóm, mời bằng email, đồng ý/từ chối, phân quyền | ⚠ chưa test |
 | **Phụ trợ** | trang chủ · theme sáng/tối · đa ngôn ngữ · thông tin cá nhân · thông báo · tin nhắn · sổ ghi chú · quản lý công việc | ⚠ chưa test |
-| **Cá nhân hóa hồ sơ (YC mới)** | bổ sung chức vụ · lĩnh vực công tác · chuyên môn khi tạo TK; dùng để tối ưu diễn đạt câu trả lời | đã có TC · smoke 2026-10-27 **BLOCKED** (API/UI chưa có) · Q-LUM-26..29,31 |
-| **Mẫu văn bản (YC mới)** | tải lên / thiết lập mẫu VB hành chính → chọn mẫu + nội dung → sinh theo bố cục mẫu → tải file | đã có TC + file TPL · smoke 2026-10-27 **BLOCKED** (UI chưa có) · Q-LUM-22..25,30,31 |
+| **Cá nhân hóa hồ sơ (YC mới)** | bổ sung chức vụ · lĩnh vực công tác · chuyên môn khi tạo TK; dùng để tối ưu diễn đạt câu trả lời | đã có TC · full-tight 29/10 nhiều CNH **PASS** (API có) · còn BLOCKED case UI/BVA (Q-LUM-26..) · recheck 30/10 kẹt login |
+| **Mẫu văn bản (YC mới)** | tải lên / thiết lập mẫu VB hành chính → chọn mẫu + nội dung → sinh theo bố cục mẫu → tải file | đã có TC + file TPL · full-tight 29/10 còn nhiều **BLOCKED** (UI/headed) · Q-LUM-22..25,30,31 |
 
 > **Phần lớn chức năng chưa được test.** Hai đợt đã chạy tập trung vào **bóc tách tài liệu** và
 > **tính tái lập của hỏi đáp**. Đó là chủ đích (chúng là lõi giá trị), nhưng cần biết là phạm vi

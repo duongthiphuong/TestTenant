@@ -1,9 +1,14 @@
 ﻿# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
-> **README này căn theo hiện trạng tới hết 2026-10-28.** Luật nghiệp vụ vẫn lấy từ khảo sát UAT
+> **README này căn theo hiện trạng tới hết 2026-11-04.** Luật nghiệp vụ vẫn lấy từ khảo sát UAT
 > 2026-08-10 và các quyết định sau đó trong `decisions.md`. Số case và kết quả chạy lấy từ
 > `testcases/testcase_MTTQ.xlsx` cùng thư mục `results/`.
+>
+> **Đợt mới sau 28/10:** Monkey W2 Lắng nghe (`LN_261…275`, UI Playwright) 2026-11-04 —
+> PASS 14 · FAIL 0 · BLOCKED 1 (CAPTCHA form dân) ·
+> `results/lang-nghe-rft/2026-11-04-monkey-w2-ui/REPORT.md`. Recheck phân quyền / tổng quan / Ban xã
+> 02–03/11 trong `results/phanquyen/`, `results/tongquan/`. Câu treo Ban xã: ⚠ CHƯA CÓ — Q-MTTQ-182.
 
 Tài liệu `*_V4.md` mô tả một mô hình quy trình **không còn là nhãn trên màn hình**. Thấy hệ thống
 chạy khác mô tả thì **hệ thống là căn cứ để viết test**, còn chênh lệch đó phải thành câu hỏi gửi
@@ -48,7 +53,7 @@ cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21; đo lại 06/10 vẫn trùng toàn 
 - `D-31` (RULE-USER-001): `ADMIN_SUPER`, `ADMIN_HDND`, `ADMIN_UBND` đều được tạo tài khoản với **toàn bộ vai trò**, không phân theo khối (Dev Lead xác nhận; runner tại `testcases/phanquyen/chay-user-rule001.mjs`).
 - `D-32` (RULE-PETITION-CANCEL-001): Hồ sơ sau khi «Hủy tiếp nhận» chuyển sang `CANCELLED`, kết thúc luồng, **không có vai trò nào được tiếp nhận lại** (đóng `Q-MTTQ-164`).
 - `D-33` & `D-34`: Nghiệm thu phân quyền theo UI — các thao tác không hiển thị nút/menu trên UI và kiểm tra phím Tab (`INT02_385`) chuyển sang `Skipped` trong đợt này.
-- Ma trận phân quyền chi tiết: xem `phan-quyen-ma-tran-role (1).md`.
+- Ma trận phân quyền chi tiết: xem `phan-quyen-ma-tran-role.md`.
 
 | Role | Cấp | Việc vai này làm trên hồ sơ |
 |---|---|---|
@@ -120,7 +125,8 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 | Hồ sơ kiến nghị (INT-03) | 2026-10-07 (QA duyệt Fail `D-23`, đo lại `results/hoso/202610071544-d23/`), 183 case | Sheet 07/10: Passed 168 · Failed 2 · Blocked 0 · Skipped 13. Failed đều là bug đã log: `INT03_077`, `111` (L-50, ADO #8238) |
 | Chi tiết hồ sơ (INT-04) | 2026-10-07 (`D-23`), 25 case | Passed 24 · Failed 1: `INT04_016` (L-51, trùng ADO #8196) |
 | Hồ sơ trùng (INT-06) | Chốt 2026-10-02 | Đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng. Còn mở `Q-MTTQ-102` (phần «Vẫn tạo hồ sơ này»), `Q-MTTQ-103…107`, `Q-MTTQ-38` |
-| Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy. BA chốt 07/10 (`decisions.md` D-29): hủy tiếp nhận = đổi trạng thái «Hủy tiếp nhận» (`CANCELLED`), không chuyển vào «Xem hồ sơ đã xóa»; hồ sơ đã hủy **được tiếp nhận lại**. Còn mở `Q-MTTQ-109…112, 114…117, 164` |
+| Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy đủ bộ. `D-29` (07/10) từng ghi hủy = `CANCELLED` và được tiếp nhận lại; **`D-32` (26/10) thắng**: sau «Hủy tiếp nhận» kết thúc luồng, **không** tiếp nhận lại (đóng `Q-MTTQ-164`). Còn mở `Q-MTTQ-109…112, 114…117` |
+| Lắng nghe — Monkey W2 (`LN_261…275`) | 2026-11-04 UI (`_run-monkey-w2-cases.mjs`) · Excel `testcase_lang-nghe_20261104_monkey-w2.xlsx` | **PASS 14 · FAIL 0 · BLOCKED 1** (CAPTCHA LN_263). Seed CreateManual UI → holder Ban tỉnh → «Gửi MTTQ phân loại» tới **Phường Thục Phán** → MTTQ `QA-AT-mttq-phuong-thuc-phan` · soft-delete OK. Ban xã không thấy HS B1 tỉnh (ghi Q-MTTQ-182). Báo cáo: `results/lang-nghe-rft/2026-11-04-monkey-w2-ui/` |
 | phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03; đối chiếu quyền thực tế 2026-10-06 (`results/phanquyen/2026-10-06-doi-chieu-quyen/`) | Sheet 07/10 (sau lượt D-28 `results/phanquyen/202610071258-d23/`): Passed 286 · Failed 23 · Blocked 1. BA đã trả lời file câu hỏi 06/10 → 82 case đổi kỳ vọng và chạy lại (73 đợt 1 + 9 đợt 2: 7 case hủy, `049`, `117`) (`decisions.md` D-28; luật `docs/phanquyen/nghiep-vu.md`). `INT02_227, 243` Passed theo D-26. `INT02_310` viết lại 07/10: chỉ kiểm Ban dân chủ tạo được hồ sơ (Q-96). Phạm vi dữ liệu của Ban: ⚠ CHƯA CÓ — Q-MTTQ-165. Failed D-28: QA xác nhận bug `275` (L-65), `086, 087` (L-66), `045` (L-67), `100, 102` (L-68) — chỉ ghi BUG-LIST, chưa log ADO; `286, 288` ⚠ CHƯA CÓ — Q-MTTQ-166; `290, 292` ⚠ CHƯA CÓ — Q-MTTQ-167; admin khối đính file câu trả lời ⚠ CHƯA CÓ — Q-MTTQ-168; định dạng / dung lượng / số file của form kết quả ⚠ CHƯA CÓ — Q-MTTQ-169, Q-MTTQ-170, Q-MTTQ-171; sửa kết quả thì file cũ giữ hay thay ⚠ CHƯA CÓ — Q-MTTQ-172; upload có phải quét mã độc không ⚠ CHƯA CÓ — Q-MTTQ-173; Sở còn sửa kết quả sau khi chuyển khỏi B5 không ⚠ CHƯA CÓ — Q-MTTQ-174; file đã «Tải lên» mà không lưu kết quả thì còn không ⚠ CHƯA CÓ — Q-MTTQ-175; xóa mềm hồ sơ có xóa file kết quả không ⚠ CHƯA CÓ — Q-MTTQ-176; ràng buộc số/ngày văn bản ⚠ CHƯA CÓ — Q-MTTQ-177; nhiều file: trùng tên / lô lẫn / thứ tự / tổng dung lượng ⚠ CHƯA CÓ — Q-MTTQ-178 (blueprint bổ sung `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` QA đã duyệt 08/10; `INT02_311–390` đã xuất Excel + Google Sheet tab «phân quyền» 08/10 (361–390: văn bản hồ sơ + nhiều file, blueprint §8), sửa theo luồng upload thật dò 08/10 13:33 (file lên qua hộp thoại «Thêm file đính kèm» → «Tải lên», tách khỏi «Lưu nháp»), chưa chạy; tài khoản `QA-AT-*` đăng nhập được 12/12 từ 08/10) và `107, 109, 135, 138, 154, 169, 185, 201, 217, 233, 252, 253, 259` (cũ). Trước khi chạy batch phân quyền phải kiểm đơn vị của **mọi** tài khoản QA, kể cả quản trị (06/10 ba tài khoản xã mất đơn vị; 07/10 ba tài khoản quản trị mất đơn vị) |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
 | Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Cột lưới, bộ 7 cờ hành động (không có «Giao đơn vị phối hợp»), popup nút chuyển bước: `D-15`. Sheet 06/10 16:30: Passed 121 · Failed 24 · Blocked 18 · Skipped 6 · Not test 1. Lane bảo mật, Skipped, QT94 (`D-17`, `D-18`), xuất bản QT140–144 (`D-16` mục 3, tự xuất bản lại nội dung cũ và đọc lại: `chay-wfcfg.mjs --xb`). QA duyệt Fail/Blocked 07/10 (`D-24`): bug L-39, L-42, L-52…L-59 (ADO #8239–#8247, #8249); QT03, QT63, QT141 Skipped; QT51, 145, 161–163 sửa case Passed. Xuất bản + hồ sơ QT148–157: `chay-xb-d24.mjs`, lượt `results/quy-trinh/202610071649-xb/` (QT148–153 Passed, QT154/155/157 PENDING). Còn mở `Q-MTTQ-120` (thêm/xoá bước, ô Màu, dòng QT_HUY), `123`, `126`, `129`, `131`, `138`, `139`, `141` |
@@ -340,13 +346,14 @@ ngay trong case rồi dọn sau case. Đừng để một tài khoản rỗng tr
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm |
 | `pending/` | câu hỏi chưa ai chốt |
-| `defects/BUG-LIST.md` | sổ lỗi còn mở. Bản trong repo cập nhật **2026-09-28** |
+| `defects/BUG-LIST.md` | sổ lỗi còn mở — đối chiếu lại **2026-11-04** |
 | `docs/` | tài liệu khách gửi — **chỉ đọc**, trừ `docs/update/` do QA ghi |
 | `docs/chung/moi-truong.md` | snapshot số liệu. Bản trong file vẫn là mốc 2026-08-06 |
 | `docs/chung/luong-nghiep-vu.md` | luật `R-01`…`R-16` và khung hai cấp |
 | `testcases/testcase_MTTQ.xlsx` | **danh sách case đang chạy**, một sheet một màn |
 | `testcases/int-02/` · `testcases/hoso/` · `testcases/tongquan/` · `testcases/quy-trinh/` · `testcases/dashboard-cong-khai/` · `testcases/dang-ky/` · `testcases/dang-nhap/` | script chạy và blueprint của đợt 2026-10-02 → 2026-10-04 |
-| `testcases/lang-nghe/` | bộ «Lắng nghe dân nói» và RFT (`LN_171`…`LN_204`). App không thuộc đợt RFT (`D-RFT-84`) |
+| `testcases/lang-nghe/` | bộ «Lắng nghe dân nói» và RFT (`LN_171`…`LN_204` + Monkey W2 `LN_261…275` / `testcase_lang-nghe_20261104_monkey-w2.xlsx`). App không thuộc đợt RFT (`D-RFT-84`) |
+| `testcases/_run-monkey-w2-cases.mjs` | runner UI Playwright Monkey W2 (seed EJ2 · Ban · chuyển MTTQ · cleanup soft-delete) |
 
 `docs/danh-sach-chuc-nang-CHINH-THUC.xlsx` là bản phạm vi chính thức (`D-03`). File
 `docs/KHONG-DUNG-danh-sach-chuc-nang-THAM-KHAO-V4.xlsx` giữ để đối chiếu, không dùng để sinh case.
@@ -364,15 +371,12 @@ Kế hoạch full dự án: `automation/playwright/WAVES.md` (W0→W9, chỉ mai
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 
-**`defects/BUG-LIST.md` là sổ gốc** (cập nhật 2026-09-28). ADO: org `bpn25106`, project **Portal**,
+**`defects/BUG-LIST.md` là sổ gốc** (đối chiếu lại 2026-11-04). ADO: org `bpn25106`, project **Portal**,
 team `Portal Team`. Ghi file trước, log ADO sau. Lỗi đã vá thì xoá khỏi file.
 
-Đang mở trong sổ: **L-13**, **L-15**, **L-18**, **L-28**, **L-30**, **L-31**, **L-33**, **L-34**.
-
-- L-13 đã đo lại 2026-09-24 trên hồ sơ seed mới và toggle công khai có đủ với `admin` lẫn
-  `QA-AT-admin-super`. Mục vẫn nằm trong sổ vì chưa có xác nhận đóng ADO.
-- L-28, L-31, L-33 chưa có work item ADO.
-- L-15, L-18, L-30, L-34 đã có link trong sổ.
+Sổ hiện còn nhiều mục **L-13…L-69** (kể cả L-66…L-69 từ đợt phân quyền / filter). **Không** liệt kê
+đủ ở đây — mở `defects/BUG-LIST.md`. Recheck gần: L-68 / Ban xã HS · L-15 (`results/phanquyen/`,
+`results/tongquan/` 02–03/11).
 
 Đọc `docs/Tài liệu hướng dẫn đánh giá Severity.docx` trước khi đánh mức severity.
 
