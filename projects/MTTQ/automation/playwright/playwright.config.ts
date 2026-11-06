@@ -32,7 +32,27 @@ export default defineConfig({
     {
       name: 'chromium',
       testDir: './tests',
+      testIgnore: /tests[\\/](negative|edge|validate)[\\/]/,
       dependencies: ['setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    /**
+     * Negative tự loginAs / clearCookies — không phụ thuộc .auth đủ 6 role
+     * (tránh một MK Ban lệch làm BLOCKED cả batch toast).
+     */
+    {
+      name: 'negative',
+      testDir: './tests/negative',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'edge',
+      testDir: './tests/edge',
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'validate',
+      testDir: './tests/validate',
       use: { ...devices['Desktop Chrome'] },
     },
   ],

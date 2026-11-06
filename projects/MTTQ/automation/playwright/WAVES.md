@@ -163,15 +163,15 @@ Sau mỗi wave: QA review script (`H-01`) → merge vào suite → mới sang wa
 
 | Wave | auto JSON | Script POM | Daily | Ghi chú |
 |---|---|---|---|---|
-| W0 | ☑ | ☑ | ☐ | 2026-11-03 · A_DN_01 + A_DN_108 + auth setup pass trên UAT |
-| W1 | ☑ | ☑ | ☐ | 2026-11-03 · A_DC/GUI_01/TR/TT/HD pass; A_GUI_02 skip CAPTCHA (cần interactive) |
-| W2 | ☑ | ☑ | ☐ | 2026-11-03 · A_HS_01/02, A_CT_01, A_TQ_01 · cần MTTQ_ALLOW_CREATE=1 |
-| W3 | ☑ | ☑ | ☐ | 2026-11-03 · A_QT_01 read-only QT_TINH |
-| W4 | ☑ | ☑ | ☐ | 2026-11-03 · A_PQ_01…05 (Ban/MTTQ/HĐND/UBND/Viewer) |
-| W5 | ☑ | ☑ | ☐ | 2026-11-03 · A_DK_01 (không tạo user) · A_HUY_01 · A_NT_01 |
-| W6 | ☑ | ☑ | ☐ | 2026-11-03 · A_BC_01 smoke Reports (sheet TC vẫn 0) |
-| W7 | ☑ | ☑ | ☐ | 2026-11-03 · A_DM_01 catalog smoke |
-| W8 | ☑ | ☑ | ☐ | 2026-11-03 · A_ND_01 Users + OU |
-| W9 | ☑ | ☑ | ☐ | 2026-11-03 · A_SYS_01; AuditLogs UAT có thể 500 (ghi nhận, không fail wave) |
+| W0 | ☑ | ☑ | ☑ | 2026-11-05 daily `20261105102600` · auth 6/6 + A_DN_01/108 (sau reset MK QA) |
+| W1 | ☑ | ☑ | ☑ | 2026-11-05 · A_DC/GUI_01/TR/TT/HD pass; A_GUI_02 skip CAPTCHA |
+| W2 | ☑ | ☑ | ☑ | 2026-11-05 · A_HS_01/02, A_CT_01, A_TQ_01 · MTTQ_ALLOW_CREATE=1 |
+| W3 | ☑ | ☑ | ☑ | 2026-11-05 · A_QT_01 read-only QT_TINH |
+| W4 | ☑ | ☑ | ☑ | 2026-11-05 · A_PQ_01…05 |
+| W5 | ☑ | ☑ | ☑ | 2026-11-05 · A_DK_01 · A_HUY_01 · A_NT_01 |
+| W6 | ☑ | ☑ | ☑ | 2026-11-05 · A_BC_01 |
+| W7 | ☑ | ☑ | ☑ | 2026-11-05 · A_DM_01 |
+| W8 | ☑ | ☑ | ☑ | 2026-11-05 · A_ND_01 |
+| W9 | ☑ | ☑ | ☑ | 2026-11-05 · A_SYS_01 (AccessDenied/5xx ghi nhận, không fail) |
 
 Cập nhật bảng này khi xong từng cột (không để trạng thái chỉ trong chat).

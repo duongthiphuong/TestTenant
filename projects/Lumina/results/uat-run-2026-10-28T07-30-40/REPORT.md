@@ -2,7 +2,7 @@
 
 - **Môi trường:** `https://lumina-qctechnology.ddns.me`
 - **Thời điểm thực thi:** 2026-10-28T07:30:57.209Z
-- **Tài khoản:** `quantriqctech@gmail.com`
+- **Tài khoản:** `[email_admin]`
 - **Phiên bản:** Lumina 2.0.1 (Bổ sung Hồ sơ cá nhân hóa + Mẫu Word + Lệnh nhanh /)
 
 ## Kết quả chi tiết các test case

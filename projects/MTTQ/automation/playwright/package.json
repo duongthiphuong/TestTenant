@@ -15,6 +15,9 @@
     "test:w5": "playwright test tests/w5-nhanh",
     "test:w6w9": "playwright test tests/w6-w9-smoke",
     "test:w5w9": "playwright test tests/w5-nhanh tests/w6-w9-smoke",
+    "test:neg": "playwright test --project=negative",
+    "test:edge": "playwright test --project=edge",
+    "test:validate": "playwright test --project=validate",
     "auth": "playwright test --project=setup",
     "list": "playwright test --list",
     "report": "playwright show-report"
