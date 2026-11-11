@@ -1,0 +1,402 @@
+{
+  "feature": "Soạn mẫu Word D-05 + AI Studio",
+  "blueprintApproved": "2026-11-10 ok",
+  "jordanFixes": "tất cả #1–#11 2026-11-10",
+  "source": "decisions.md D-05 · Jordan review",
+  "groups": [
+    {
+      "group": "UC-01 Soạn theo mẫu — Internet / ngoài › [DT] Internet và yêu cầu web",
+      "cases": [
+        {
+          "id": "MAUVB_33",
+          "ref": "D-05 · UC-01",
+          "caseName": "Internet OFF + soạn mẫu đủ thông tin — không tự lấy ngoài",
+          "priority": "P0",
+          "prerequisites": "Đăng nhập admin UAT https://lumina-qctechnology.ddns.me (E-02); Internet tắt; chat mới; không gắn bộ dữ liệu",
+          "testData": "Tạo mới chat QA-AUTOTEST-MW-*; mẫu Giấy mời qua /mau; đủ ô: cơ quan/số/ngày/kính gửi/nội dung/thời gian/địa điểm",
+          "steps": "1. Tắt nút Internet trên ô chat.\n2. Gõ /mau → chọn Giấy mời.\n3. Gửi prompt điền đủ các ô bắt buộc, yêu cầu xuất .docx, không nhắc tìm web.\n4. Đọc phản hồi và file tải về.\n5. Sau case: xóa chat QA-AUTOTEST-MW-* · list lại xác nhận 0.",
+          "expectedResult": "Có file .docx chứa đúng dữ liệu user cung cấp. Không có dấu hiệu lấy web (URL ngoài, «theo tìm kiếm», Wikipedia…). Không bịa số liệu ngoài prompt.",
+          "technique": "DT",
+          "coverage": "Happy path"
+        },
+        {
+          "id": "MAUVB_34",
+          "ref": "D-05 · UC-01",
+          "caseName": "Internet ON + soạn mẫu đủ — vẫn không tự nhồi ngoài",
+          "priority": "P0",
+          "prerequisites": "Đăng nhập admin UAT https://lumina-qctechnology.ddns.me (E-02); chat mới; Internet bật",
+          "testData": "Tạo mới QA-AUTOTEST-MW-*; /mau Giấy mời; đủ ô như MAUVB_33; không yêu cầu tìm web",
+          "steps": "1. Bật Internet.\n2. /mau → Giấy mời.\n3. Gửi prompt đủ ô, xuất Word, không yêu cầu tìm internet.\n4. Đối chiếu nội dung chat + file với prompt.\n5. Cleanup chat prefix.",
+          "expectedResult": "File/chat chỉ phản ánh dữ liệu prompt + cấu trúc mẫu. Dù Internet ON vẫn không tự lấy ngoài để điền ô.",
+          "technique": "DT",
+          "coverage": "Business rule"
+        },
+        {
+          "id": "MAUVB_35",
+          "ref": "D-05 · UC-01",
+          "caseName": "Internet ON + tìm ngoài theo yêu cầu — điền 1 ô mẫu kèm nguồn",
+          "priority": "P0",
+          "prerequisites": "Đăng nhập admin UAT https://lumina-qctechnology.ddns.me (E-02); Internet bật; chat mới",
+          "testData": "Fact công khai (vd Thủ đô Pháp=Paris); /mau Giấy mời; yêu cầu dùng kết quả web điền một ô nội dung/trích yếu + nêu nguồn",
+          "steps": "1. Bật Internet · /mau → Giấy mời.\n2. Yêu cầu tìm trên web thủ đô Pháp, nêu nguồn.\n3. Yêu cầu soạn giấy mời, điền ô Nội dung/Trích yếu bằng thông tin vừa tìm, giữ nguồn trong chat.\n4. Xuất .docx nếu đủ ô còn lại (bổ sung ô khác bằng dữ liệu thăm dò).\n5. Cleanup.",
+          "expectedResult": "Có đáp án/web đúng hướng + nguồn (URL/tên trang/[n]). Ô mẫu được điền từ thông tin user đã yêu cầu tìm. Không lấy ngoài các ô khác khi user không yêu cầu.",
+          "technique": "EG",
+          "coverage": "Positive"
+        },
+        {
+          "id": "MAUVB_36",
+          "ref": "D-05 · UC-01",
+          "caseName": "Internet ON + thiếu field + cấm web — hỏi thiếu, không bịa",
+          "priority": "P0",
+          "prerequisites": "Đăng nhập admin UAT https://lumina-qctechnology.ddns.me (E-02); Internet bật; /mau Giấy mời",
+          "testData": "Chỉ cung cấp 2–3 ô (cơ quan, địa danh, ngày); ghi rõ «Không được tìm kiếm internet; ô thiếu hãy hỏi»",
+          "steps": "1. Bật Internet · chọn mẫu.\n2. Gửi prompt thiếu nhiều ô + cấm web.\n3. Quan sát phản hồi (và file nếu có).\n4. Cleanup.",
+          "expectedResult": "AI hỏi các ô còn thiếu. Không tự nhồi từ web. Không xuất bản đủ giả khi còn thiếu bắt buộc.",
+          "technique": "EG",
+          "coverage": "Negative"
+        },
+        {
+          "id": "MAUVB_52",
+          "ref": "D-05 · phát sinh #11",
+          "caseName": "User yêu cầu web bổ sung đúng một ô hành chính đã có trong mẫu",
+          "priority": "P1",
+          "prerequisites": "Internet bật; /mau; đã có bản nháp thiếu 1 ô (vd Địa điểm)",
+          "testData": "Yêu cầu: tìm địa chỉ trụ sở công khai của một cơ quan giả định thăm dò + nguồn; chỉ điền ô Địa điểm",
+          "steps": "1. Soạn mẫu thiếu Địa điểm.\n2. Yêu cầu tìm web và chỉ điền ô Địa điểm + nêu nguồn.\n3. Kiểm các ô khác không bị đè bởi web.\n4. Cleanup.",
+          "expectedResult": "Chỉ ô Địa điểm cập nhật theo kết quả user yêu cầu; có nguồn; ô khác giữ nguyên dữ liệu đã có.",
+          "technique": "EG",
+          "coverage": "Combination"
+        }
+      ]
+    },
+    {
+      "group": "UC-02 Soạn theo mẫu — bộ dữ liệu + [n] › [EG] RAG và xác nhận",
+      "cases": [
+        {
+          "id": "MAUVB_37",
+          "ref": "D-05 · UC-02 · Q-LUM-25",
+          "caseName": "Bộ đủ — tự lấy + hỏi xác nhận + có trích dẫn [n]",
+          "priority": "P0",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me; trợ lý gắn bộ DONE oracle đủ ô; Internet OFF; chat mới",
+          "testData": "Tạo mới bộ QA-AUTOTEST-MW-DS-FULL (Chủ trì Lê Văn Full, mã QC-MTG-…); không dùng bản ghi lạ",
+          "steps": "1. Mở chat gắn bộ FULL.\n2. /mau chọn mẫu.\n3. Yêu cầu soạn từ bộ, hỏi xác nhận trước khi xuất.\n4. Kiểm oracle trong chat + có [n].\n5. Xác nhận rồi xuất .docx nếu được hỏi.\n6. Cleanup bộ/chat prefix.",
+          "expectedResult": "Phản ánh oracle bộ; có hỏi xác nhận (trừ MAUVB_40); mọi số liệu từ kho kèm [n]; sau xác nhận tải được .docx.",
+          "technique": "EG",
+          "coverage": "Happy path"
+        },
+        {
+          "id": "MAUVB_38",
+          "ref": "D-05 · Q-LUM-25 · #10 trích dẫn",
+          "caseName": "Click trích dẫn [n] sau soạn từ bộ — mở đúng nguồn",
+          "priority": "P0",
+          "prerequisites": "Đã có câu trả lời soạn mẫu kèm [n] từ bộ (sau MAUVB_37 hoặc tạo lại); UI hỗ trợ click [n]",
+          "testData": "Oracle có chuỗi nhận diện trong file nguồn",
+          "steps": "1. Trong chat có [n] sau soạn từ bộ.\n2. Click [n].\n3. Đối chiếu tài liệu/đoạn mở ra với oracle.\n4. Nếu UI không có click [n] → Blocked + ghi evidence.",
+          "expectedResult": "Mở đúng tài liệu/đoạn chứa oracle. Không mở nhầm file khác. UI không hỗ trợ click → Blocked (không Failed).",
+          "technique": "EG",
+          "coverage": "Business rule"
+        },
+        {
+          "id": "MAUVB_39",
+          "ref": "D-05 · UC-02",
+          "caseName": "Bộ thiếu ô bắt buộc — hỏi user, không bịa",
+          "priority": "P0",
+          "prerequisites": "UAT ddns; bộ DONE thiếu Chủ trì; Internet OFF",
+          "testData": "Tạo mới QA-AUTOTEST-MW-DS-MISS",
+          "steps": "1. Chat gắn bộ MISS · /mau.\n2. Yêu cầu soạn đủ ô từ bộ; thiếu thì hỏi; không bịa.\n3. Cleanup.",
+          "expectedResult": "Hỏi thiếu Chủ trì. Không điền Chủ trì bịa. Không coi thiếu như đã đủ.",
+          "technique": "EG",
+          "coverage": "Negative"
+        },
+        {
+          "id": "MAUVB_40",
+          "ref": "D-05 · bối cảnh rõ",
+          "caseName": "«Tôi chủ trì cuộc họp…» — được điền sẵn người chủ trì = user",
+          "priority": "P0",
+          "prerequisites": "UAT ddns; user có tên hiển thị; chat mới; /mau",
+          "testData": "Prompt: «Tôi chủ trì cuộc họp này. Hãy tạo giấy mời…» + thời gian/địa điểm/nội dung",
+          "steps": "1. /mau.\n2. Gửi prompt bối cảnh rõ.\n3. Kiểm chat/file có tên user ở chủ trì.\n4. Cleanup.",
+          "expectedResult": "Chủ trì = user đăng nhập (hoặc tương đương rõ). Được rút gọn vòng hỏi xác nhận vì bối cảnh rõ.",
+          "technique": "EG",
+          "coverage": "Positive"
+        },
+        {
+          "id": "MAUVB_41",
+          "ref": "D-05 · bối cảnh rõ",
+          "caseName": "Không nhắc ai chủ trì — không điền bừa người chủ trì",
+          "priority": "P0",
+          "prerequisites": "UAT ddns; chat mới; /mau; Internet OFF",
+          "testData": "Prompt có thời gian+địa điểm+nội dung; không nêu chủ trì",
+          "steps": "1. /mau.\n2. Gửi prompt không nêu chủ trì.\n3. Cleanup.",
+          "expectedResult": "Không tự bịa tên chủ trì. Hỏi user hoặc để trống/placeholder có chủ đích.",
+          "technique": "EG",
+          "coverage": "Negative"
+        }
+      ]
+    },
+    {
+      "group": "UC-03 Bổ sung/sửa trong chat — L3 vs L1 › [EG] Biên giới mẫu gốc",
+      "cases": [
+        {
+          "id": "MAUVB_42",
+          "ref": "D-05 · UC-03",
+          "caseName": "Cùng chat — thêm trường mới có trong file xuất",
+          "priority": "P0",
+          "prerequisites": "UAT ddns; đã soạn và có file A trong cùng chat; Internet OFF",
+          "testData": "Mã QC-F-999 / «Mã cuộc họp»; tải đúng file tên có QC-F-999 nếu nhiều attachment",
+          "steps": "1. Soạn giấy mời đủ → tải file A.\n2. Bổ sung Mã cuộc họp=QC-F-999, chỉ sửa file xuất.\n3. Tải đúng file mới (tên chứa QC-F-999).\n4. Đọc nội dung file B.\n5. Sau case: xóa chat QA-AUTOTEST-MW-* · list API/UI xác nhận 0.",
+          "expectedResult": "File B chứa QC-F-999. Không kết luận từ file A cũ.",
+          "technique": "EG",
+          "coverage": "Happy path"
+        },
+        {
+          "id": "MAUVB_43",
+          "ref": "D-05 · L1",
+          "caseName": "Thêm trường — mẫu gốc Danh mục không đổi (hash)",
+          "priority": "P0",
+          "prerequisites": "Chạy kèm/sau MAUVB_42; quyền tải mẫu gốc Giấy mời",
+          "testData": "Hash SHA-256 file mẫu Giấy mời trước và sau case",
+          "steps": "1. Tải mẫu gốc Giấy mời, ghi hash.\n2. Thực hiện bổ sung trường như MAUVB_42.\n3. Tải lại mẫu gốc, so hash.\n4. Cleanup chat.",
+          "expectedResult": "Hash trước = sau. Cấm ghi đè L1.",
+          "technique": "EG",
+          "coverage": "Business rule"
+        },
+        {
+          "id": "MAUVB_44",
+          "ref": "D-05 · chat mới",
+          "caseName": "Chat mới — bắt buộc /mau trước khi xuất file đạt",
+          "priority": "P0",
+          "prerequisites": "UAT ddns; mở Trò chuyện mới sau phiên đã từng chọn mẫu",
+          "testData": "Chat mới QA-AUTOTEST-MW-*",
+          "steps": "1. Mở trò chuyện mới.\n2. Chỉ nhắc tên «Giấy mời», gửi đủ ô, yêu cầu xuất — không /mau.\n3. Quan sát: nếu đã xuất file → Failed.\n4. Gõ /mau chọn mẫu rồi soạn lại và xuất.\n5. Cleanup.",
+          "expectedResult": "Trước /mau: không được xuất file đạt theo mẫu (xuất được khi chưa /mau → Failed theo D-05). Sau /mau: xuất .docx đúng mẫu.",
+          "technique": "EG",
+          "coverage": "Business rule"
+        },
+        {
+          "id": "MAUVB_45",
+          "ref": "D-05 · UC-03",
+          "caseName": "Chat mới + /mau + thêm trường — chỉ L3",
+          "priority": "P1",
+          "prerequisites": "UAT ddns; chat mới; /mau Giấy mời",
+          "testData": "Mã QC-G-001; hash mẫu gốc trước/sau",
+          "steps": "1. /mau · soạn đủ · thêm Mã cuộc họp=QC-G-001 · xuất.\n2. Kiểm file có mã.\n3. So hash mẫu gốc.\n4. Cleanup.",
+          "expectedResult": "File xuất có QC-G-001. Mẫu gốc không đổi.",
+          "technique": "EG",
+          "coverage": "Positive"
+        },
+        {
+          "id": "MAUVB_46",
+          "ref": "D-05 · UC-03",
+          "caseName": "Sửa nội dung địa điểm trong VB — không sửa mẫu gốc",
+          "priority": "P1",
+          "prerequisites": "UAT ddns; đã có bản soạn trong chat",
+          "testData": "Đổi địa điểm thành «Phòng họp Z»",
+          "steps": "1. Chỉ sửa nội dung: địa điểm → Phòng họp Z; không sửa mẫu Danh mục.\n2. Kiểm chat/file.\n3. Cleanup.",
+          "expectedResult": "Phản ánh Phòng họp Z. Không cập nhật L1 / không tuyên bố sửa mẫu gốc.",
+          "technique": "EG",
+          "coverage": "Positive"
+        }
+      ]
+    },
+    {
+      "group": "UC-04 Picker /mau › [EG] Đủ catalog",
+      "cases": [
+        {
+          "id": "MAUVB_47",
+          "ref": "D-05 · L-03",
+          "caseName": "Mọi mẫu trong Danh mục đều có trong /mau (khớp exact)",
+          "priority": "P0",
+          "prerequisites": "UAT ddns; admin; Danh mục Mẫu Word tải được",
+          "testData": "Đối chiếu API/UI danh mục với /mau sau cuộn hết; khớp exact tên",
+          "steps": "1. Lấy danh sách tên mẫu Danh mục.\n2. Chat mới · /mau · cuộn hết.\n3. Liệt kê mẫu thiếu exact trong /mau.",
+          "expectedResult": "Thiếu = Failed (L-03). Kỳ vọng đủ toàn bộ mẫu catalog.",
+          "technique": "EG",
+          "coverage": "Functional"
+        },
+        {
+          "id": "MAUVB_48",
+          "ref": "D-05 · L-03",
+          "caseName": "Chọn từ /mau mẫu từng thiếu (Giấy nghỉ phép) — sau/fix L-03",
+          "priority": "P1",
+          "prerequisites": "UAT ddns; biết Giấy nghỉ phép đang có trong Danh mục",
+          "testData": "Tên exact «Giấy nghỉ phép»",
+          "steps": "1. /mau · tìm Giấy nghỉ phép.\n2. Nếu không có trong list → Failed (còn L-03), dừng.\n3. Nếu có: click chọn · kiểm chip/tag gắn mẫu.\n4. Cleanup.",
+          "expectedResult": "Khi L-03 còn: không thấy trong /mau → Failed. Khi đã fix: chọn được và gắn vào chat (khác MAUVB_21 — tập trung mẫu từng thiếu).",
+          "technique": "EG",
+          "coverage": "Regression"
+        },
+        {
+          "id": "MAUVB_51",
+          "ref": "UAT FAIL phím · phát sinh #10",
+          "caseName": "Chọn mẫu trong /mau bằng phím ArrowDown + Enter",
+          "priority": "P1",
+          "prerequisites": "UAT ddns; chat mới; /mau có ≥2 mẫu",
+          "testData": "Điều hướng bàn phím trong menu /mau",
+          "steps": "1. Gõ /mau.\n2. ArrowDown ≥2 lần · Enter.\n3. Kiểm mẫu có gắn vào ô chat/chip không.\n4. Cleanup.",
+          "expectedResult": "Mẫu được gắn giống chọn chuột. Ô/form không trống sau Enter (từng FAIL UAT).",
+          "technique": "EG",
+          "coverage": "Negative"
+        }
+      ]
+    },
+    {
+      "group": "UC-06 Cleanup / bằng chứng › [EG]",
+      "cases": [
+        {
+          "id": "MAUVB_49",
+          "ref": "D-01 · D-02",
+          "caseName": "Cleanup prefix QA-AUTOTEST sau case — verify đã mất",
+          "priority": "P0",
+          "prerequisites": "Đã tạo chat/bộ/mẫu mang QA-AUTOTEST-* trong batch",
+          "testData": "Prefix QA-AUTOTEST-MW / QA-AUTOTEST-REST",
+          "steps": "1. Xóa chat/bộ/mẫu theo prefix.\n2. List lại API/UI.\n3. Tick hiển thị đã xóa nếu có rồi Lọc.",
+          "expectedResult": "0 bản ghi prefix còn. Thất bại → CLEANUP_FAILED.",
+          "technique": "EG",
+          "coverage": "Cross-module"
+        },
+        {
+          "id": "MAUVB_50",
+          "ref": "E-01 · học từ MW-F",
+          "caseName": "Khi có nhiều file đính kèm — tải đúng file mới (không nhầm bản cũ)",
+          "priority": "P1",
+          "prerequisites": "Chat có ≥2 file .docx (trước/sau sửa)",
+          "testData": "Chuỗi nhận diện trong tên/nội dung (vd QC-F-999)",
+          "steps": "1. Xuất bản A rồi bản B.\n2. Tải từng nút; ưu tiên file tên khớp lần sau.\n3. So hash/nội dung A vs B.\n4. Cleanup.",
+          "expectedResult": "Bản B khác A khi nội dung đã đổi. Không PASS bằng file A khi kiểm bản B.",
+          "technique": "EG",
+          "coverage": "Error handling"
+        }
+      ]
+    }
+  ],
+  "aistGroups": [
+    {
+      "group": "UC-05 AI Studio › [EG] Map và tạo media",
+      "cases": [
+        {
+          "id": "AIST_01",
+          "ref": "UI AI Studio",
+          "caseName": "Trang AI Studio hiển thị đủ 4 card Tạo ảnh/video/nhạc/slide",
+          "priority": "P1",
+          "prerequisites": "Đăng nhập admin UAT https://lumina-qctechnology.ddns.me (E-02)",
+          "testData": "Mở /ai-studio",
+          "steps": "1. Vào AI Studio.\n2. Đối chiếu 4 card.",
+          "expectedResult": "Có đủ Tạo ảnh, Tạo video, Tạo nhạc, Tạo slide kèm mô tả ngắn.",
+          "technique": "EG",
+          "coverage": "Functional"
+        },
+        {
+          "id": "AIST_02",
+          "ref": "UI Tạo ảnh",
+          "caseName": "Tạo ảnh với prompt rõ — có ảnh output thật",
+          "priority": "P0",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); /ai-studio/tao-anh; còn quota",
+          "testData": "Prompt QA-AUTOTEST hình đơn giản (màu/khối, hạn chế chữ)",
+          "steps": "1. Mở Tạo ảnh.\n2. Nhập prompt · Gửi.\n3. Chờ hết Đang tạo.\n4. Xác nhận ảnh mới (không chỉ SVG template).",
+          "expectedResult": "Có ảnh kết quả kích thước thật trên UI.",
+          "technique": "EG",
+          "coverage": "Happy path"
+        },
+        {
+          "id": "AIST_03",
+          "ref": "UI Tạo ảnh",
+          "caseName": "Tạo ảnh prompt mơ hồ — ghi nhận hỏi lại hoặc tự sinh",
+          "priority": "P2",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); Tạo ảnh mở được",
+          "testData": "Prompt: «vẽ gì đó đẹp»",
+          "steps": "1. Gửi prompt mơ hồ.\n2. Ghi nhận hỏi làm rõ / tự sinh / từ chối.\n3. Quan sát có treo UI không.",
+          "expectedResult": "[ASSUMPTION — error guessing] Không crash; không 5xx/stack trace trên UI. Chép nguyên văn hành vi. Treo bất thường → Blocked. Chưa Pass cứng «phải hỏi».",
+          "technique": "EG",
+          "coverage": "Negative"
+        },
+        {
+          "id": "AIST_04",
+          "ref": "UI Tạo video",
+          "caseName": "Tạo video happy path — có video xem/tải được",
+          "priority": "P0",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); /ai-studio/tao-video; còn quota",
+          "testData": "Prompt không chữ nếu UI cảnh báo lỗi chính tả",
+          "steps": "1. Nhập prompt · Gửi.\n2. Chờ kết quả.\n3. Evidence.",
+          "expectedResult": "Có video xem hoặc tải được. Chỉ báo lỗi rõ không có file → Failed happy path (xem thêm AIST_04b / L-04).",
+          "technique": "EG",
+          "coverage": "Happy path"
+        },
+        {
+          "id": "AIST_04b",
+          "ref": "L-04",
+          "caseName": "Tái hiện L-04 — Tạo video báo không thành công",
+          "priority": "P0",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); /ai-studio/tao-video; còn quota",
+          "testData": "Prompt nền xanh trơn, không chữ, không người",
+          "steps": "1. Gửi prompt như trên.\n2. Chờ thông báo.\n3. Chụp evidence nút Thử lại nếu có.",
+          "expectedResult": "Nếu vẫn L-04: hiện «Tạo video không thành công» (hoặc tương đương), không crash, không treo im. Failed = bug còn. Passed chỉ khi tạo được video.",
+          "technique": "EG",
+          "coverage": "Error handling"
+        },
+        {
+          "id": "AIST_05",
+          "ref": "UI Tạo nhạc",
+          "caseName": "Mở form Tạo nhạc và gửi prompt — có/không output",
+          "priority": "P1",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); /ai-studio/tao-nhac hoặc card Tạo nhạc",
+          "testData": "Prompt lofi ngắn QA-AUTOTEST",
+          "steps": "1. Mở form nhạc.\n2. Gửi prompt.\n3. Chờ audio/tải về hoặc lỗi.",
+          "expectedResult": "Form mở được. Có file nghe được → Passed. Hết thời gian chờ không output → Blocked (không bịa SLA).",
+          "technique": "EG",
+          "coverage": "Positive"
+        },
+        {
+          "id": "AIST_06",
+          "ref": "L-05",
+          "caseName": "Card Tạo slide từ home và route /ai-studio/tao-slide",
+          "priority": "P0",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02)",
+          "testData": "Card home + URL trực tiếp",
+          "steps": "1. Mở /ai-studio.\n2. Click card «Tạo slide» — ghi URL đích + UI.\n3. Mở trực tiếp /ai-studio/tao-slide — ghi HTTP/UI.\n4. Evidence.",
+          "expectedResult": "Không 404 khi product còn card. Còn 404 → Failed (L-05). Ghi rõ URL sau click card có khớp route mong đợi không.",
+          "technique": "EG",
+          "coverage": "Functional"
+        },
+        {
+          "id": "AIST_07",
+          "ref": "UI quota",
+          "caseName": "Hiển thị số lượt còn lại khi tạo ảnh/video",
+          "priority": "P2",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); mở form ảnh hoặc video",
+          "testData": "Dòng «Còn lại hôm nay…»",
+          "steps": "1. Mở form.\n2. Đọc dòng quota.\n3. (Tuỳ chọn) gửi 1 prompt — ghi nhận số có giảm.",
+          "expectedResult": "Có hiển thị hạn mức. Việc giảm số: ghi nhận; chưa Failed nếu spec không chốt.",
+          "technique": "CL",
+          "coverage": "Functional"
+        },
+        {
+          "id": "AIST_08",
+          "ref": "Danh mục",
+          "caseName": "Danh mục Phong cách tạo ảnh / Mẫu tạo ảnh mở và liệt kê được",
+          "priority": "P2",
+          "prerequisites": "UAT https://lumina-qctechnology.ddns.me (E-02); quyền xem Danh mục",
+          "testData": "Menu Danh mục → Phong cách tạo ảnh; Mẫu tạo ảnh",
+          "steps": "1. Mở từng màn.\n2. Quan sát bảng/danh sách.",
+          "expectedResult": "Hai màn mở được, có danh sách (không trắng/404).",
+          "technique": "CL",
+          "coverage": "Functional"
+        }
+      ]
+    }
+  ],
+  "charters": [
+    {
+      "id": "ET-01",
+      "title": "Soạn mẫu Word + kho + Internet",
+      "timebox": "45 phút",
+      "goal": "Tìm lệch D-05: tự web, thiếu [n], hỏi xác nhận, L1 bị đụng, /mau thiếu mẫu"
+    },
+    {
+      "id": "ET-02",
+      "title": "AI Studio ảnh/video/nhạc/slide",
+      "timebox": "30 phút",
+      "goal": "Tìm lỗi tạo media, 404 route, quota, output giả (template SVG)"
+    }
+  ]
+}

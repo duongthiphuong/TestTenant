@@ -1,9 +1,53 @@
 # Lỗi còn tồn tại — Lumina
 
-Môi trường: `https://lumina.qctechnology.vn` (uat)
-Kiểm lần cuối: **2026-08-17** · Nguồn: `Lumina/results/ab-doi-chieu/AB-REPORT-20260817-193139.md` · ADO: Lumina / Sprint 34-2026
+Môi trường mặc định README: `https://lumina.qctechnology.vn`  
+UAT Mẫu Word / AI Studio đã đo: `https://lumina-qctechnology.ddns.me` (banner 2.0.11)  
+Kiểm lần cuối (AB): **2026-08-17** · Mẫu Word picker: **2026-11-10**
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây.
+
+---
+
+### L-03 · `/mau` thiếu mẫu đang có trong Danh mục Mẫu Word — **Application Bug (QA Phuong chốt D-05)**
+
+**Môi trường:** `https://lumina-qctechnology.ddns.me` · admin · 2026-11-10  
+**Tái hiện:** Mở Danh mục → Mẫu Word (API/UI **14** mẫu). Trong chat gõ `/mau`, cuộn hết danh sách chọn mẫu.
+
+**Mong đợi (D-05):** Mọi mẫu trong Danh mục đều chọn được qua `/mau`.
+
+**Thực tế:** `/mau` chỉ còn **8** mẫu Hệ thống. Thiếu **6** (khớp exact):  
+Nghị quyết (cá biệt); Quyết định (cá biệt) quy định trực tiếp; Quyết định (quy định gián tiếp); Văn bản có tên loại; Giấy giới thiệu; Giấy nghỉ phép.
+
+**Bằng chứng:** `results/mw-d05-recheck-2026-11-10T08-50-19/picker-matrix.json` · `RECHECK-REPORT.md` · `results/mw-d05-recheck-FINAL-2026-11-10.md`
+
+**Ghi chú:** 6 mẫu thiếu vẫn soạn được bằng chữ (freeform) — không giảm mức lỗi picker.
+
+**ADO:** ⚠ chưa log (cổng H-02 — chờ QA tạo ticket nếu cần)
+
+---
+
+### L-04 · AI Studio «Tạo video» trả "Tạo video không thành công" — **Potential Application Bug (chờ QA xác nhận ticket)**
+
+**Môi trường:** `https://lumina-qctechnology.ddns.me` · admin · 2026-11-10  
+**Tái hiện:** AI Studio → Tạo video (`/ai-studio/tao-video`) → nhập prompt không chữ («nền xanh trơn, không chữ, không người») → Gửi.
+
+**Mong đợi:** Sinh được video hoặc báo lỗi cụ thể có hành động sửa.
+
+**Thực tế:** UI hiện **"Tạo video không thành công."** + nút Thử lại. Quota còn (10/ngày · 60/tháng).
+
+**Bằng chứng:** `results/ai-rest-recheck-2026-11-10T09-13-24/RECHECK.md` · `evidence/vid_done.png`
+
+**ADO:** ⚠ chưa log
+
+---
+
+### L-05 · Route `/ai-studio/tao-slide` trả 404 — **Potential Application Bug (chờ QA xác nhận)**
+
+**Tái hiện:** Mở trực tiếp `https://lumina-qctechnology.ddns.me/ai-studio/tao-slide`  
+**Thực tế:** Trang **"404 Không tìm thấy trang"**. Card «Tạo slide» trên `/ai-studio` vẫn hiện.  
+**Bằng chứng:** `results/ai-rest-recheck-2026-11-10T09-13-24/RECHECK.md` (mục Route AI Studio)
+
+**ADO:** ⚠ chưa log
 
 ---
 

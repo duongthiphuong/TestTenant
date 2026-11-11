@@ -75,7 +75,7 @@ admin và user. ⚠ Chưa có bộ tài khoản đủ để kiểm chia sẻ nh�
 | **Nhóm & chia sẻ** | tạo nhóm, mời bằng email, đồng ý/từ chối, phân quyền | ⚠ chưa test |
 | **Phụ trợ** | trang chủ · theme sáng/tối · đa ngôn ngữ · thông tin cá nhân · thông báo · tin nhắn · sổ ghi chú · quản lý công việc | ⚠ chưa test |
 | **Cá nhân hóa hồ sơ (YC mới)** | bổ sung chức vụ · lĩnh vực công tác · chuyên môn khi tạo TK; dùng để tối ưu diễn đạt câu trả lời | đã có TC · full-tight 29/10 nhiều CNH **PASS** (API có) · còn BLOCKED case UI/BVA (Q-LUM-26..) · recheck 30/10 kẹt login |
-| **Mẫu văn bản (YC mới)** | tải lên / thiết lập mẫu VB hành chính → chọn mẫu + nội dung → sinh theo bố cục mẫu → tải file | đã có TC + file TPL · full-tight 29/10 còn nhiều **BLOCKED** (UI/headed) · Q-LUM-22..25,30,31 |
+| **Mẫu văn bản (YC mới)** | tải lên / thiết lập mẫu VB hành chính → chọn mẫu + nội dung → sinh theo bố cục mẫu → tải file; **được** kéo số từ bộ gắn trợ lý + **bắt buộc `[n]`** (D-05); web chỉ khi user yêu cầu | đã có TC + file TPL · UAT Mẫu Word 06/11 · rule QA D-05 · còn Q-LUM-22..24,30,31 |
 
 > **Phần lớn chức năng chưa được test.** Hai đợt đã chạy tập trung vào **bóc tách tài liệu** và
 > **tính tái lập của hỏi đáp**. Đó là chủ đích (chúng là lõi giá trị), nhưng cần biết là phạm vi
@@ -118,6 +118,8 @@ trợ lý trả lời thiếu — đây là nguồn kết quả sai dễ bị đ
         ▼
   Câu trả lời + số trích dẫn [1] [2] ──bấm vào──► mở tài liệu gốc, bôi đậm đúng dòng
 ```
+
+**Soạn Mẫu Word từ bộ dữ liệu (D-05, đóng Q-LUM-25):** AI tự lấy số liệu từ bộ gắn trợ lý; nội dung/file xuất lấy từ kho **phải kèm `[n]`**. Không tự lấy web trừ khi user yêu cầu rõ (+ nguồn). Chi tiết rule khác: `decisions.md` D-05.
 
 **Ba tầng này tách nhau, và biết lỗi ở tầng nào là thông tin quý nhất cho dev:**
 

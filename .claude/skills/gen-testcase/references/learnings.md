@@ -278,3 +278,13 @@ Hoặc:
 
 ### HKG — cập nhật workbook gia tăng (20/10/2026)
 - Chỉ sửa sheet có A1=ID và schema 12 cột: B ref, C tên, D ưu tiên, E tiền đề, F dữ liệu, G bước, H kỳ vọng, I kỹ thuật, J coverage, K/L kết quả. Các sheet lịch sử cũng có ID case ở cột A nhưng schema khác; phải loại trước khi ghi. Chụp đầy đủ giá trị ô trước sửa.
+
+### Lumina · Mẫu Word D-05 + AI Studio · Jordan tất cả (2026-11-10)
+- Expected rule cứng (bắt buộc `/mau` trước xuất) — không viết lưỡng tính «FAIL rule / ghi nhận lệch».
+- Case Internet gắn soạn mẫu: sau tìm web phải điền ≥1 ô mẫu + giữ nguồn; case «web đúng 1 ô» tách riêng (MAUVB_52).
+- Hai case cùng setup oracle → gộp oracle+[n] vào một; case còn lại = click `[n]` (Blocked nếu UI không click được).
+- Happy path media ≠ tái hiện bug: tách AIST_04 / AIST_04b (L-04).
+- Route 404: luôn thêm bước từ card home + URL trực tiếp (AIST_06).
+- Picker `/mau`: case thu hẹp theo mẫu từng thiếu khi bug L-03 còn; thêm MAUVB_51 phím Arrow+Enter nếu UAT từng FAIL.
+- ExcelJS `mergeCells` trên sheet cũ dễ «already merged» — group row chỉ fill 12 cột, không merge lại.
+- Prerequisites AIST/MAUVB D-05 ghi URL UAT ddns (E-02); cleanup prefix Sau case trên case tạo chat.

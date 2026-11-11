@@ -139,13 +139,6 @@ Nguồn: `../docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md` · Plan: `../docs/PL
 - **Ảnh hưởng:** nhóm B8 AUTHZ
 - **Cần ai trả lời:** PO
 
-### Q-LUM-25 · Sinh từ mẫu có dùng bộ dữ liệu và trích dẫn không?
-- **Điền vào:** `README.md` §4.2 hoặc luồng mẫu mới
-- **Phát sinh:** YC “cung cấp nội dung hoặc yêu cầu” vs lõi RAG hiện tại
-- **Vấn đề:** Chỉ điền theo prompt user, hay bám kho tài liệu + `[n]`?
-- **Ảnh hưởng:** CROSS C1, regression trích dẫn
-- **Cần ai trả lời:** PO / Dev
-
 ### Q-LUM-26 · Ba trường hồ sơ — ràng buộc nhập liệu
 - **Điền vào:** `README.md` §3 nhóm Cá nhân hóa hồ sơ
 - **Phát sinh:** YC “khi tạo tài khoản: chức vụ, lĩnh vực, chuyên môn”
