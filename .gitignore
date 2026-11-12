@@ -18,6 +18,11 @@ PROBE-*.json
 .token
 **/.token
 *.token
+# EverAI session / Chrome profile (TTS video) — khong commit
+**/everai-auth.json
+**/everai-chrome-ud/
+**/everai-profile/
+**/everai-profile-*/
 
 # --- Rac cong cu ---
 node_modules/

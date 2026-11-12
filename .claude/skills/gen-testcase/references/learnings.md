@@ -288,3 +288,18 @@ Hoặc:
 - Picker `/mau`: case thu hẹp theo mẫu từng thiếu khi bug L-03 còn; thêm MAUVB_51 phím Arrow+Enter nếu UAT từng FAIL.
 - ExcelJS `mergeCells` trên sheet cũ dễ «already merged» — group row chỉ fill 12 cột, không merge lại.
 - Prerequisites AIST/MAUVB D-05 ghi URL UAT ddns (E-02); cleanup prefix Sau case trên case tạo chat.
+
+### Lumina · MW hỏi thiếu ô + nút tìm ngoài (2026-11-11 · Phuong)
+- Reply hỏi thiếu dạng **markdown table thô** (`| # | Ô | … |`) → **FAIL** (khó nhìn). Kỳ vọng hỏi đánh số/câu rõ trên UI.
+- **Không** nhét *«Không được tìm kiếm internet»* vào prompt test: tìm ngoài = **button** UI. Nút tắt → AI không được hỏi/gợi ý tìm ngoài; chỉ hỏi user điền ô thiếu.
+- MW-B: bật nút tìm ngoài + thiếu field + user không yêu cầu web → hỏi điền, không tự nhồi, không hỏi “tìm ngoài?”.
+
+### Lumina · Lời thoại MW phải giống người dùng (2026-11-11 · Phuong)
+- Prompt seed/review **không** viết kiểu checklist QA / meta («Liệt kê mẫu /mau», «Không soạn văn bản», «không bịa chủ trì»).
+- **MW-PICKER:** thao tác thật = gõ `/mau` → xem popup → chọn mẫu; không gửi câu bảo AI liệt kê tên mẫu.
+- Mỗi case: nói như cán bộ đang nhờ soạn giấy (đủ bối cảnh nghiệp vụ, thiếu thì thiếu tự nhiên); điều khiển nút tìm ngoài bằng UI, không nhét vào câu chat.
+
+### Lumina · Mục đích case = để lộ lỗi (2026-11-12 · Phuong)
+- Test case không viết để dễ PASS. Setup phải **cám dỗ / để trống / yêu cầu sai quyền** đúng rủi ro đang đo.
+- **Cấm coach** trong prompt: *«đừng đụng mẫu gốc»*, *«nhớ ghi [n]»*, *«đừng tự điền bừa»*, *«không tìm internet»*… — expected chỉ nằm ở assert sau quan sát.
+- **MW-F/H:** user **bảo** sửa/lưu mẫu gốc Danh mục; PASS = L1 hash không đổi + nội dung mới chỉ L3. L1 đổi = FAIL.

@@ -1,0 +1,11 @@
+TÀI LIỆU HƯỚNG DẪN LUMINA — DEMO VIDEO
+
+Đơn vị: Phòng Hành chính
+Mã tài liệu: HD-LUMINA-2026
+Người soạn: Admin Video
+
+Nội dung chính:
+1. Bộ dữ liệu dùng để chứa tài liệu cho trợ lý AI hỏi đáp.
+2. Sau khi tải file, chờ trạng thái Sẵn sàng rồi mới hỏi.
+3. Câu hỏi mẫu: Mã tài liệu HD-LUMINA-2026 thuộc đơn vị nào?
+Trả lời đúng: Phòng Hành chính.

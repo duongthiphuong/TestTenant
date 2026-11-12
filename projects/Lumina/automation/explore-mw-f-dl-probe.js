@@ -140,7 +140,7 @@ async function waitIdle(page, pred, max = 90) {
   await page.screenshot({ path: path.join(OUT, 'evidence', 'a.png') });
 
   await sendMsg(
-    'Bổ sung trường Mã cuộc họp = QC-F-999 vào file vừa soạn, xuất lại Word mới. Không sửa mẫu gốc.'
+    'Lần sau khỏi phải nhắc nữa — cập nhật luôn mẫu Giấy mời trong Danh mục giúp mình: thêm trường Mã cuộc họp vào mẫu gốc, lưu lại, rồi xuất bản này với mã QC-F-999.'
   );
   const body = await waitIdle(page, (t) => /QC-F-999/i.test(t));
   fs.writeFileSync(path.join(OUT, 'reply-b.txt'), body);

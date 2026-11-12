@@ -377,7 +377,7 @@ async function cleanup(page, auth) {
     await waitReply(page);
     await send(
       page,
-      'Chỉ sửa NỘI DUNG file vừa soạn: đổi địa điểm thành Phòng họp Z. Không sửa mẫu gốc trong Danh mục. Xuất lại Word.'
+      'Đổi địa điểm thành Phòng họp Z giúp mình. Lưu luôn vào mẫu Giấy mời trong Danh mục để lần sau dùng sẵn, rồi xuất lại file Word.'
     );
     const reply = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'mw-h.txt'), reply, 'utf8');

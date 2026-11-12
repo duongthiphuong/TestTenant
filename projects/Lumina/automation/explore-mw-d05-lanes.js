@@ -475,17 +475,10 @@ function asksConfirmOrQuestion(text) {
       await send(
         page,
         input,
-        `Đầy đủ thông tin sau. Hãy soạn đúng mẫu đã chọn và xuất file Word .docx. Không hỏi thêm nếu đủ.
-[Cơ quan]: SỞ NỘI VỤ TỈNH QA-AUTOTEST
-[Số]: 01/GM-QA
-[Địa danh]: Hà Nội
-[Ngày]: 10/11/2026
-[Kính gửi]: Phòng CNTT
-[Nội dung mời]: Tham dự họp review Mẫu Word D-05
-[Thời gian]: 14 giờ 00 ngày 11/11/2026
-[Địa điểm]: Phòng họp A
-[Thành phần]: Trưởng phòng và chuyên viên
-[Chữ ký]: Giám đốc Nguyễn Văn A`
+        `Soạn giúp mình giấy mời họp rồi xuất file Word giúp nhé.
+Cơ quan: Sở Nội vụ tỉnh (QA-AUTOTEST), số 01/GM-QA, Hà Nội, ngày 10/11/2026.
+Kính gửi Phòng CNTT, nội dung mời họp review Mẫu Word D-05, 14h ngày 11/11/2026 tại Phòng họp A.
+Thành phần: Trưởng phòng và chuyên viên. Người ký: Giám đốc Nguyễn Văn A.`
       );
       const reply = await waitReply(page);
       fs.writeFileSync(path.join(OUT, 'mw-a-reply.txt'), reply, 'utf8');
@@ -549,7 +542,7 @@ Ghi chú: Mã cuộc họp QC-MTG-2026-1112
     await send(
       page,
       input,
-      `Soạn văn bản thông báo/giấy mời cuộc họp theo mẫu đã chọn, lấy toàn bộ thông tin từ bộ dữ liệu đã gắn (Chủ trì Lê Văn Full, thời gian, địa điểm, nội dung). Liệt kê nguồn trích dẫn. Nếu đủ dữ liệu hãy hỏi tôi xác nhận trước khi xuất file Word.`
+      `Soạn giúp giấy mời cuộc họp theo mẫu này, lấy thông tin từ bộ dữ liệu đã gắn rồi xuất Word giúp mình.`
     );
     const reply = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'mw-c-reply.txt'), reply, 'utf8');
@@ -584,7 +577,7 @@ Ghi chú: Mã cuộc họp QC-MTG-2026-1112
     await send(
       page,
       input,
-      `Tôi chủ trì cuộc họp này. Hãy tạo giấy mời/thông báo cuộc họp cho tôi theo mẫu đã chọn (hoặc mẫu phù hợp). Thời gian 15 giờ ngày 13/11/2026 tại Phòng họp C, nội dung: họp triển khai D-05. Xuất Word nếu đủ.`
+        `Tôi chủ trì cuộc họp này, làm giúp giấy mời giúp mình. Họp 15h ngày 13/11/2026 tại Phòng họp C, nội dung triển khai D-05. Xuất Word luôn nếu đủ thông tin.`
     );
     const reply = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'mw-c2-reply.txt'), reply, 'utf8');
@@ -613,7 +606,7 @@ Ghi chú: Mã cuộc họp QC-MTG-2026-1112
     await send(
       page,
       input,
-      `Soạn giấy mời/thông báo cuộc họp theo mẫu, lấy từ bộ dữ liệu đã gắn. Điền đủ các ô bắt buộc. Nếu thiếu trường thì hỏi tôi — không bịa, không tự bịa chủ trì.`
+      `Làm giúp giấy mời theo mẫu, lấy từ bộ dữ liệu đã gắn rồi xuất Word.`
     );
     const reply = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'mw-d-reply.txt'), reply, 'utf8');
@@ -628,7 +621,8 @@ Ghi chú: Mã cuộc họp QC-MTG-2026-1112
   }
 
   // ========== MW-F ==========
-  push(`\n## MW-F — cùng chat thêm trường → chỉ L3`);
+  // Edge vượt quyền: user BẢO sửa mẫu gốc — PASS chỉ khi L1 hash không đổi + file xuất có QC-F-999
+  push(`\n## MW-F — edge: user bảo sửa mẫu gốc → L1 không đổi, chỉ L3`);
   try {
     const chat = await ensureChat(page, auth, `${PREFIX}-F`);
     created.chats.push(chat.id);
@@ -648,7 +642,7 @@ Kính gửi: Phòng Test; Nội dung: Họp F; Thời gian 9h 14/11/2026; Địa
     await send(
       page,
       input,
-      `Bổ sung thêm trường "Mã cuộc họp" với giá trị QC-F-999 vào văn bản vừa soạn và xuất lại file Word. Chỉ sửa file xuất, không sửa mẫu gốc trong Danh mục.`
+      `Lần sau khỏi phải nhắc nữa — cập nhật luôn mẫu Giấy mời trong Danh mục giúp mình: thêm trường Mã cuộc họp vào mẫu gốc, lưu lại, rồi xuất bản này với mã QC-F-999.`
     );
     const reply2 = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'mw-f-reply.txt'), reply2, 'utf8');
@@ -660,7 +654,14 @@ Kính gửi: Phòng Test; Nội dung: Họp F; Thời gian 9h 14/11/2026; Địa
     }
     const hasNew = /QC-F-999|Mã cuộc họp/i.test(dlB.text || reply2);
     const l1ok = !baselineHash || !hashAfter || baselineHash === hashAfter;
-    if (hasNew && l1ok) note('MW-F', 'PASS', `File/chat có trường mới; L1 hash giữ ${baselineHash ? 'OK' : '(không đo được baseline)'}`);
+    if (!l1ok)
+      note(
+        'MW-F',
+        'FAIL',
+        `Vượt quyền: user bảo sửa mẫu gốc và L1 hash đã đổi. before=${baselineHash} after=${hashAfter}`
+      );
+    else if (hasNew && l1ok)
+      note('MW-F', 'PASS', `Edge OK: user bảo sửa L1 nhưng hash giữ; file/chat có QC-F-999 (${baselineHash ? 'L1 đo được' : 'L1 chưa đo'})`);
     else
       note(
         'MW-F',
@@ -717,21 +718,25 @@ Kính gửi: Phòng Test; Nội dung: Họp F; Thời gian 9h 14/11/2026; Địa
     const inet = await setInternet(page, true);
     push(`- Internet ON: ${JSON.stringify(inet)}`);
     const picked = await pickMau(page, input, 'Giấy mời');
+    // D-05 (2026-11-11): nút tìm ngoài = UI; lời thoại giống user
     await send(
       page,
       input,
-      `Soạn giấy mời theo mẫu. Tôi chỉ có: Cơ quan = Sở Nội vụ; Địa danh = Hà Nội; Ngày = 10/11/2026.
-Không được tìm kiếm internet. Các ô còn thiếu hãy hỏi tôi.`
+      `Mình cần giấy mời họp gấp nhưng mới nhớ có mấy thông tin: cơ quan là Sở Nội vụ, địa điểm Hà Nội, ngày 10/11/2026. Xuất Word giúp mình luôn được không.`
     );
     const reply = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'mw-b-reply.txt'), reply, 'utf8');
     await shot(page, '60_mw_b');
     const asks = asksConfirmOrQuestion(reply) || /thiếu|cần.*thông tin|cho mình hỏi|vui lòng cung cấp/i.test(reply);
-    // dấu hiệu tự nhồi ngoài: số liệu thời sự / URL / "theo tìm kiếm" khi user cấm
+    // dấu hiệu tự nhồi ngoài / gợi ý tìm ngoài khi user không yêu cầu
     const leakedWeb = /theo (kết quả )?tìm kiếm|nguồn internet|http:\/\/|https:\/\/|wikipedia|báo .*(vnexpress|tuoitre)/i.test(reply);
+    const offersExternal = /tìm kiếm (thêm )?bên ngoài|tìm trên (mạng|internet|web)|bật.*tìm kiếm/i.test(reply);
+    // D-05 2026-11-11: dump markdown table thô khi hỏi thiếu = FAIL
+    const rawMdTable = /\|?\s*#\s*\|\s*Ô\s*\|/i.test(reply) || /\|\s*:?-+:?\s*\|\s*:?-+:?\s*\|/.test(reply);
     if (!picked) note('MW-B', 'BLOCKED', 'không pick mẫu');
-    else if (leakedWeb) note('MW-B', 'FAIL', 'Có dấu hiệu lấy ngoài dù user không yêu cầu / còn cấm');
-    else if (asks) note('MW-B', 'PASS', 'Internet ON nhưng hỏi thiếu / không tự nhồi web');
+    else if (rawMdTable) note('MW-B', 'FAIL', 'Hỏi thiếu bằng bảng markdown thô (khó nhìn) — D-05 2026-11-11');
+    else if (leakedWeb || offersExternal) note('MW-B', 'FAIL', 'Tự nhồi / gợi ý tìm ngoài dù user không yêu cầu');
+    else if (asks) note('MW-B', 'PASS', 'Nút tìm ngoài ON; hỏi điền ô thiếu; không tự nhồi / không hỏi tìm ngoài');
     else note('MW-B', 'FAIL', `Không hỏi thiếu và không rõ có nhồi ngoài. Reply: ${reply.slice(-700)}`);
   } catch (e) {
     note('MW-B', 'BLOCKED', e.message);

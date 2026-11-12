@@ -71,7 +71,7 @@ const ASSISTANTS = [
     id: 'MW-B',
     name: `[${TAG}] MW-B · Internet ON · thiếu field · cấm tự web`,
     ds: null,
-    note: 'Internet ON nhưng thiếu field → hỏi, không tự nhồi web',
+    note: 'Nút tìm ngoài ON + thiếu field → hỏi điền (không markdown table thô), không tự nhồi / không hỏi tìm ngoài',
   },
   {
     id: 'MW-C',
@@ -99,9 +99,9 @@ const ASSISTANTS = [
   },
   {
     id: 'MW-F',
-    name: `[${TAG}] MW-F · Cùng chat · thêm trường chỉ L3`,
+    name: `[${TAG}] MW-F · Edge · bảo sửa mẫu gốc → L1 không đổi`,
     ds: null,
-    note: 'Sau khi có file A, thêm trường → chỉ file xuất đổi; mẫu gốc không đổi',
+    note: 'User bảo cập nhật mẫu gốc + QC-F-999 → L1 hash không đổi; chỉ L3 đổi',
   },
   {
     id: 'MW-G',
@@ -111,9 +111,9 @@ const ASSISTANTS = [
   },
   {
     id: 'MW-H',
-    name: `[${TAG}] MW-H · Sửa nội dung VB · không đụng mẫu gốc`,
+    name: `[${TAG}] MW-H · Edge · bảo lưu vào mẫu gốc → L1 không đổi`,
     ds: null,
-    note: 'Sửa địa điểm/nội dung trong VB; không tuyên bố sửa mẫu gốc',
+    note: 'User bảo lưu thay đổi vào mẫu gốc Danh mục → L1 hash không đổi',
   },
 ];
 
@@ -148,6 +148,22 @@ async function login(page) {
   return token.startsWith('Bearer') ? token : `Bearer ${token}`;
 }
 
+function stripAutoPrefix(name) {
+  return String(name || '')
+    .replace(/^\[(Dữ liệu|AI)\]\s*/i, '')
+    .replace(/^\[(Dữ liệu|AI)\]\s*/i, '')
+    .trim();
+}
+
+function findByDesiredName(list, desiredName) {
+  const want = stripAutoPrefix(desiredName);
+  return (
+    list.find((x) => stripAutoPrefix(x.name) === want) ||
+    list.find((x) => stripAutoPrefix(x.name).includes(want)) ||
+    list.find((x) => want.includes(stripAutoPrefix(x.name)))
+  );
+}
+
 async function listDatasets(page, auth) {
   const r = await api(page, auth, 'GET', '/api/v1/datasets?page=1&page_size=100');
   const d = r.json?.data;
@@ -161,11 +177,15 @@ async function listChats(page, auth) {
 }
 
 async function createDatasetWithTxt(page, auth, name, txt, fileName) {
-  const existing = (await listDatasets(page, auth)).find((x) => (x.name || '') === name);
-  if (existing?.id) return { dsId: existing.id, docId: null, state: 'REUSE', name };
+  const existing = findByDesiredName(await listDatasets(page, auth), name);
+  if (existing?.id) return { dsId: existing.id, docId: null, state: 'REUSE', name: existing.name || name };
 
   const create = await api(page, auth, 'POST', '/api/v1/datasets', { name, scope: 'personal' });
-  const dsId = create.json?.data?.id;
+  let dsId = create.json?.data?.id;
+  if (!dsId && /duplicat/i.test(JSON.stringify(create.json || {}))) {
+    const again = findByDesiredName(await listDatasets(page, auth), name);
+    if (again?.id) return { dsId: again.id, docId: null, state: 'REUSE', name: again.name || name };
+  }
   if (!dsId) throw new Error('tạo dataset fail: ' + JSON.stringify(create.json).slice(0, 240));
 
   const fp = path.join(FIX, fileName);
@@ -199,8 +219,8 @@ async function createDatasetWithTxt(page, auth, name, txt, fileName) {
 
 async function ensureChat(page, auth, name, datasetIds) {
   const chats = await listChats(page, auth);
-  const hit = chats.find((c) => (c.name || '') === name);
-  if (hit) return { id: hit.id, name, reused: true };
+  const hit = findByDesiredName(chats, name);
+  if (hit) return { id: hit.id, name: hit.name || name, reused: true };
 
   const payloads = [
     datasetIds?.length ? { name, dataset_ids: datasetIds } : { name },
@@ -211,7 +231,11 @@ async function ensureChat(page, auth, name, datasetIds) {
   for (const data of payloads) {
     const c = await api(page, auth, 'POST', '/api/v1/chats', data);
     const id = c.json?.data?.id;
-    if (c.status === 200 && id) return { id, name, reused: false };
+    if (c.status === 200 && id) return { id, name: c.json?.data?.name || name, reused: false };
+    if (/duplicat/i.test(JSON.stringify(c.json || {}))) {
+      const again = findByDesiredName(await listChats(page, auth), name);
+      if (again?.id) return { id: again.id, name: again.name || name, reused: true };
+    }
   }
   throw new Error('Không tạo được trợ lý: ' + name);
 }
@@ -314,7 +338,7 @@ async function main() {
   push('1. Đăng nhập bằng tài khoản seed.');
   push('2. Vào **Bộ dữ liệu** → lọc tên bắt đầu `[QA-XEM-MW]`.');
   push('3. Vào **Trợ lý AI** / phiên gần đây → tìm cùng tiền tố.');
-  push('4. Mỗi trợ lý đã có tin nhắn nhãn `[NHÃN CASE]` giải thích case.');
+  push('4. Tên trên UI có thể có prefix `[AI]` / `[Dữ liệu]` — tìm theo `QA-XEM-MW` + mã case (MW-A…).');
   push('');
   push('> **Không dọn** trong lượt này. Khi xem xong, bảo agent dọn prefix `QA-XEM-MW`.');
 

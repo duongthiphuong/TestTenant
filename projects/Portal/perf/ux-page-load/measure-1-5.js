@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 
-const BASE = (process.env.PORTAL_BASE_URL || 'https://ctt-langson1.qchub.vn').replace(/\/$/, '');
+const BASE = (process.env.PORTAL_BASE_URL || 'https://ctt-langson2.qchub.vn').replace(/\/$/, '');
 const USER = process.env.PORTAL_USER || '';
 const PASS = process.env.PORTAL_PASS || '';
 const RUNS = Math.max(3, Number(process.env.RUNS || 3));

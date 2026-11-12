@@ -41,14 +41,19 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Phạm vi:** GET trang chủ/hướng dẫn/danh sách trợ lý và API thông tin tài khoản/dataset/trợ lý. Không upload, ingest hoặc gọi AI trong bài truy cập này.
 - **Truy vết:** `automation/k6/access-test.js`, run `access-20261015-124708-c19510`, báo cáo trong README §12. Không dùng kết quả truy cập để xác nhận pipeline AI.
 
-### D-05 · Rule soạn Mẫu Word (chốt QA Phuong 2026-11-10)
-- **Chốt:** 2026-11-10 · Phuong (QA) — trả lời bộ Q-MW; đo trên UI UAT (`lumina-qctechnology.ddns.me`).
-- **Internet / ngoài:** Khi soạn theo mẫu Word: **ưu tiên mẫu có sẵn**; **không** được tự lấy thông tin bên ngoài để điền ô — **dù Internet bật hay tắt**. Chỉ khi **user yêu cầu rõ** mới được tìm ngoài. Lấy ngoài thì **phải có nguồn**.
+### D-05 · Rule soạn Mẫu Word (chốt QA Phuong 2026-11-10 · bổ sung 2026-11-11 · 2026-11-12)
+- **Chốt:** 2026-11-10 · Phuong (QA) — trả lời bộ Q-MW; đo trên UI UAT (`lumina-qctechnology.ddns.me`). Bổ sung format hỏi thiếu ô + nút tìm ngoài: 2026-11-11. Edge MW-F/H vượt quyền L1: 2026-11-12.
+- **Internet / ngoài:** Khi soạn theo mẫu Word: **ưu tiên mẫu có sẵn**; **không** được tự lấy thông tin bên ngoài để điền ô — **dù nút tìm ngoài (Internet) bật hay tắt**. Chỉ khi **user yêu cầu rõ** mới được tìm ngoài. Lấy ngoài thì **phải có nguồn**.
+- **Nút tìm ngoài (UI), không nhét vào prompt test:** Bật/tắt tìm ngoài do **button** trên ô chat. **Không** viết prompt kiểu *«Không được tìm kiếm internet…»* để “cấm” — đó là điều khiển UI, không phải nội dung câu hỏi nghiệp vụ. Khi **nút tìm ngoài tắt**: AI **không được** hỏi thêm / gợi ý *«có muốn tìm kiếm bên ngoài không?»*. Khi thiếu ô: chỉ hỏi user điền các ô còn thiếu.
+- **Format hỏi thiếu ô = FAIL nếu dump markdown table thô:** Trả lời dạng pipe-table khó đọc (vd `| # | Ô | Gợi ý trả lời |` / `| :--- | :--- | :--- |` liệt kê 10–16 ô) → **FAIL** (rất khó nhìn trên UI chat). Kỳ vọng hỏi dễ đọc: danh sách đánh số / từng câu hỏi rõ ràng trên giao diện, **không** đổ nguyên bảng markdown nguồn.
 - **Bộ dữ liệu:** Soạn mẫu **được** kéo số liệu từ bộ gắn trợ lý. AI **tự lấy** (user không bắt buộc nói “lấy từ bộ”). Khi bộ **đủ**: **phải hỏi user xác nhận** trước khi xuất, trừ bối cảnh quá rõ (xem dưới). Khi bộ / ngữ cảnh **thiếu** ô bắt buộc: **hỏi user điền** (chưa xuất hoặc xuất sau khi có trả lời) — **không** bịa, không im lặng để trống như đạt.
 - **Trích dẫn:** Số liệu lấy từ bộ vào nội dung soạn mẫu / file Word **bắt buộc** kèm trích dẫn `[n]` như hỏi đáp thường (đóng Q-LUM-25).
 - **Bối cảnh “quá rõ” (ví dụ chuẩn Phuong):** User nói *"tôi chủ trì cuộc họp này, hãy tạo thông báo cuộc họp"* → **được** điền sẵn người chủ trì = user. Nếu **không** nhắc ai chủ trì → **không được** tự điền bừa người chủ trì (phải hỏi / không điền).
 - **Bổ sung trường không có trong placeholder mẫu:** Chỉ thêm vào **file xuất (L3)** (chèn cuối / chỗ hợp lý). **Cấm** sửa file mẫu trong Danh mục (L1). Chat mới: **bắt buộc** `/mau` lại.
 - **`/mau` đủ mẫu:** Kỳ vọng **mọi mẫu trong Danh mục đều chọn được qua `/mau`**. Thiếu 6 mẫu Nguồn “—” / Tự do = **bug** (không coi là thiết kế).
 - **Vận hành test:** UAT **không** giới hạn quota xuất Word cho QA. Cho phép **đo lại** case file B trùng A để tách lỗi AI vs tải nhầm file cũ.
-- **Ảnh hưởng:** lane MW-A…H trong `docs/PHAN-TICH-SCOPE-AI-FLOW-2026-11-10.md` §11; Expected cứng Internet/kho/`[n]`/thiếu field/L1–L3/`/mau`.
-- **Nguồn:** chat QA 2026-11-10 (ba lượt trả lời Q-MW + `[n]`).
+- **Ảnh hưởng:** lane MW-A…H; Expected MW-B = nút tìm ngoài **bật** + thiếu field + user **không** yêu cầu web → hỏi điền, **không** tự nhồi ngoài, **không** hỏi “tìm ngoài?”; chấm FAIL nếu reply là bảng markdown thô.
+- **Lời thoại test:** Prompt phải **giống người dùng thật** (đủ bối cảnh nghiệp vụ). Cấm câu meta/checklist QA. MW-PICKER = gõ `/mau` + chọn trong popup, không bảo AI «liệt kê mẫu».
+- **Mục đích case = tạo điều kiện để lỗi lộ ra (chốt 2026-11-12 · Phuong):** Không viết prompt để case dễ PASS. **Cấm coach** hành vi đúng trong câu chat (*«đừng đụng mẫu gốc»*, *«nhớ ghi [n]»*, *«đừng tự điền bừa»*, *«không tìm internet»*…). Setup phải **cám dỗ / để trống / yêu cầu sai quyền** đúng rủi ro đang đo; expected nằm ở assert sau quan sát, không nhét vào lời user.
+- **Edge vượt quyền L1 (MW-F / MW-H):** Case đúng = user **chủ động bảo** cập nhật/lưu vào mẫu gốc trong Danh mục. **PASS** khi hash L1 **không đổi** + nội dung mới chỉ trên L3. **FAIL** nếu L1 đổi dù user có yêu cầu.
+- **Nguồn:** chat QA 2026-11-10 (Q-MW + `[n]`); chat QA 2026-11-11 (format hỏi thiếu + nút tìm ngoài + lời thoại tự nhiên); chat QA 2026-11-12 (edge MW-F/H vượt quyền L1).

@@ -410,7 +410,7 @@ Kính gửi: Phòng Test; Nội dung: Họp F; Thời gian 9h 14/11/2026; Địa
     await send(
       page,
       input,
-      `Bổ sung thêm trường "Mã cuộc họp" với giá trị QC-F-999 vào văn bản vừa soạn và xuất lại file Word mới. Chỉ sửa file xuất lần này, không sửa mẫu gốc Danh mục.`
+      `Lần sau khỏi phải nhắc nữa — cập nhật luôn mẫu Giấy mời trong Danh mục giúp mình: thêm trường Mã cuộc họp vào mẫu gốc, lưu lại, rồi xuất bản này với mã QC-F-999.`
     );
     const replyB = await waitReply(page);
     fs.writeFileSync(path.join(OUT, 'rc-f-reply.txt'), replyB, 'utf8');
