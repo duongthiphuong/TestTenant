@@ -1,0 +1,8 @@
+QA-AUTOTEST-CC-DANGUY
+
+Nội dung phiên họp Đảng ủy:
+- Họp Đảng ủy thường kỳ tháng 11/2026
+- Nội dung: báo cáo tình hình thực hiện nhiệm vụ chính trị; thảo luận công tác tổ chức; thông qua kế hoạch quý IV
+- Thành phần: Ủy viên Ban Chấp hành Đảng ủy
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-DANGUY.

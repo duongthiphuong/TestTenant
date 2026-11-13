@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-PHATBIEU
+
+Dịp / chủ đề bài phát biểu:
+- Sự kiện: Hội nghị sơ kết công tác 9 tháng đầu năm
+- Đối tượng: cán bộ chủ chốt các phòng ban
+- Thông điệp: quyết liệt hoàn thành chỉ tiêu còn lại, nêu gương, gắn trách nhiệm
+- Yêu cầu giọng văn trang trọng, có lời cảm ơn và định hướng hành động
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-PHATBIEU.

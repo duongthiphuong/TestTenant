@@ -233,6 +233,23 @@ Từ batch Cấu hình quy trình MTTQ (2026-10-05):
 
 ---
 
+### Lumina · Công cụ Tóm tắt (2026-11-10, QA chọn «tất cả» Jordan #1–#5)
+
+| ID | Quy tắc | Từ khi nào | Mô tả ngắn |
+|---|---|---|---|
+| R-51 | DT cấu hình tool không lồng case Lịch sử | 2026-11-10 | Ma trận mức×định dạng chỉ assert kết quả lần chạy; Lịch sử để case ST riêng — tránh trùng bước |
+| R-52 | Định dạng Bảng/Danh sách AI = ASSUMPTION | 2026-11-10 | Failed chỉ khi UI có control bố cục rõ mà không đổi theo lựa chọn; không Failed vì model ra paragraph |
+| R-53 | So sánh mức Ngắn/Chi tiết ghi R-22 | 2026-11-10 | Tiên quyết nêu case đối chứng cùng nguồn trong batch |
+
+| Mẫu đã chấp nhận | Chi tiết | Ngữ cảnh |
+|---|---|---|
+| Prefix `CCT_` + sheet `Công cụ - Tóm tắt` | 12 cột; DT 16 file + 16 paste; ST có nhánh ✗ lịch sử trống | Lumina `/cong-cu` Tóm tắt công văn |
+| Prefix `CCS_` / `CCR_` / `CCK_` / `CCP_` / `CCD_` | Soạn thảo 7×5×4; Trả lời; Chính tả 3 toggle×2; Chuẩn hóa 4×5×2; Biên dịch 6×9×2 | Lumina `/cong-cu` đợt 2–6 |
+| `[PENDING Q-LUM-33]` trên chất lượng tóm tắt | Thu artifact/% gợi ý, không PASS nội dung đến khi có rubric | Cùng batch |
+| Chip «Tự động» trùng nhóm | Click theo khối nhãn (Mức độ / Phong cách / Lĩnh vực) | CCP, CCD, CCT |
+
+---
+
 ## Phát hiện đã báo nhưng QA giữ nguyên
 
 Từ claude_QC learnings.md:
@@ -278,6 +295,24 @@ Hoặc:
 
 ### HKG — cập nhật workbook gia tăng (20/10/2026)
 - Chỉ sửa sheet có A1=ID và schema 12 cột: B ref, C tên, D ưu tiên, E tiền đề, F dữ liệu, G bước, H kỳ vọng, I kỹ thuật, J coverage, K/L kết quả. Các sheet lịch sử cũng có ID case ở cột A nhưng schema khác; phải loại trước khi ghi. Chụp đầy đủ giá trị ô trước sửa.
+
+### Lumina · Bug regression (BUGREG) 2026-11-03 — QA duyệt Jordan «tất cả»
+- Case phụ thuộc file mẫu neo (OCR chữ dễ nhầm): thiếu file sau khi rà kho → Blocked + ghi path cần bổ sung, không Pass.
+- Coverage Category chỉ dùng nhãn trong 12 nhóm engine (vd theme UI → `Happy path`), không tự đặt «UI / Theme».
+- Hai case chung setup 2 bộ/2 trợ lý: case trước tạo + hoãn dọn; case sau reuse + dọn cuối (R-34).
+- Case recheck ticket Ready For Test: tiên quyết xác nhận build đã deploy fix; bản cũ thiếu control → Blocked, không Failed.
+
+### Portal · Bug regression + wave ETP 2026-11-03 — QA duyệt blueprint «tất cả»
+- Board ADO `Portal` lẫn nhiều sản phẩm: chỉ đưa ETP Lạng Sơn / Portal GD vào `BUG-LIST` + sheet Bug regression; loại MTTQ / Lắng nghe dân nói / Thôn bản số / Khánh Hòa trừ khi QA đổi phạm vi.
+- Tổng quan Portal dùng COUNTIF theo sheet — thêm Wave 4 bằng công thức cùng kiểu, không ghi số cứng.
+- Case Sở GD / theme / CKEditor RFT: tiên quyết «build đã có fix»; thiếu URL/danh sách link trên ADO → Blocked.
+- Nhuận bút (#7432) và TKB dual-job: chỉ UAT; không prod/live load khi chưa được đồng ý.
+
+### Portal · Jordan Bug regression «tất cả» 2026-11-03
+- Thiếu list URL trên ADO (vd chuyên mục 404): fallback crawl menu trên đúng tenant canary, ghi URL quan sát được rồi mới chấm — không Pass khi không có nguồn URL.
+- Cặp case ghim tin/văn bản: cùng phiên tenant; case sau dọn chung (R-34).
+- Chuỗi case cùng portal Sở: một URL chốt + chạy nối 09→10→11 cùng phiên.
+- Sheet `Bug regression` đứng ngay sau Wave 3 (trước Report).
 
 ### Lumina · Mẫu Word D-05 + AI Studio · Jordan tất cả (2026-11-10)
 - Expected rule cứng (bắt buộc `/mau` trước xuất) — không viết lưỡng tính «FAIL rule / ghi nhận lệch».

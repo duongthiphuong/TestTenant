@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-THUMOI
+
+Thông tin sự kiện cần soạn thư mời:
+- Tên sự kiện: Hội nghị sơ kết công tác quý III và triển khai nhiệm vụ quý IV năm 2026
+- Mục đích: đánh giá kết quả, giao nhiệm vụ trọng tâm còn lại
+- Thành phần dự kiến: lãnh đạo đơn vị, trưởng phòng chuyên môn, đại diện đơn vị trực thuộc
+- Chương trình: báo cáo kết quả, thảo luận, kết luận giao việc
+- Lưu ý: thể thức trang trọng, nêu rõ thời gian địa điểm và trang phục
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-THUMOI.

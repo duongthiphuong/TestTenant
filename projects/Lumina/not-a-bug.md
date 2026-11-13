@@ -26,3 +26,9 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 - **Lý do chưa coi là bug:** 8 câu nằm **liên tiếp nhau**, giống một quãng hệ thống đứng hơn là lỗi
   từng câu. Đây không phải câu trả lời sai mà là chưa lấy được câu trả lời.
 - **Còn treo:** cần chạy lại đúng 8 câu này để xác nhận. Nếu lặp lại đúng vị trí → chuyển thành bug.
+
+### N-03 · CCT_40 — Tóm tắt file 0 byte / rỗng ra khung «Chưa có thông tin»
+- **Ngày:** 2026-11-10 · **Nhãn:** `Not a bug` (QA Phuong chốt)
+- **Triệu chứng:** Upload `CC-BAD-0byte.docx` (0 byte) → sau quét vẫn chạy Tóm tắt → kết quả khung trống / «Chưa có thông tin».
+- **Lý do không phải bug:** QA xác nhận hành vi **ổn / chấp nhận được** — không log bug, không Failed sản phẩm.
+- **Case:** `CCT_40` → ghi **Passed** (accepted). Lượt FAIL/INVALIDATED trước chỉ là phân loại tạm.

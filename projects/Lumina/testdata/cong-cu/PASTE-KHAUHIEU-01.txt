@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-KHAUHIEU
+
+Chủ đề phong trào cần tạo khẩu hiệu / thông điệp:
+- Tên phong trào: Thi đua hoàn thành nhiệm vụ quý IV năm 2026
+- Mục tiêu: nâng cao chất lượng phục vụ người dân, đẩy mạnh chuyển đổi số hành chính
+- Đối tượng: cán bộ, công chức toàn đơn vị
+- Giọng điệu mong muốn: ngắn gọn, dễ nhớ, truyền cảm hứng
+- Gợi ý từ khóa: trách nhiệm · đồng lòng · hiệu quả · vì dân
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-KHAUHIEU — đợt Công cụ Khẩu hiệu.

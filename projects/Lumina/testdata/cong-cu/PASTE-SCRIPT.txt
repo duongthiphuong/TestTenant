@@ -1,0 +1,2 @@
+<script>alert(1)</script>
+Công văn thử XSS thăm dò — không phải dữ liệu nghiệp vụ.

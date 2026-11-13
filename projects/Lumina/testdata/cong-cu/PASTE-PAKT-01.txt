@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-PAKT
+
+Chỉ tiêu / nhiệm vụ cần lập phương án phát triển KT-XH:
+- Tăng thu ngân sách địa phương tối thiểu 8% so với cùng kỳ
+- Giải ngân vốn đầu tư công đạt ≥95% kế hoạch năm
+- Hỗ trợ ít nhất 50 hộ thoát nghèo theo chuẩn mới
+- Duy trì ổn định sản xuất nông nghiệp, mở rộng liên kết tiêu thụ
+- Nâng chất lượng dịch vụ công trực tuyến mức độ 3–4
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-PAKT.

@@ -28,16 +28,17 @@ test.describe('W1 · Cổng dân main-path', () => {
     await loginAs('citizen');
     await publicSubmitPage.goto();
     await publicSubmitPage.expectFormVisible();
-    if (await publicSubmitPage.hasCaptcha()) {
-      test.skip(
-        ENV.captchaMode !== 'interactive',
-        'Form có CAPTCHA ảnh — đặt MTTQ_CAPTCHA_MODE=interactive để chạy tay, hoặc bỏ qua A_GUI_02',
-      );
-    }
+    // CAPTCHA SVG: đọc chữ trong #cvCaptchaImg rồi điền #cvCaptcha (không cần interactive).
     const res = await publicSubmitPage.submitQaAutotest('W1');
-    expect(res.maTraCuu, `không có mã TC. Text: ${res.pageText.slice(0, 300)}`).toBeTruthy();
+    expect(
+      res.maTraCuu || res.maHoSo,
+      `không có mã TC/KN. Text: ${res.pageText.slice(0, 300)}`,
+    ).toBeTruthy();
     fs.mkdirSync(path.dirname(lookupBridge), { recursive: true });
-    fs.writeFileSync(lookupBridge, JSON.stringify({ maTraCuu: res.maTraCuu }, null, 2));
+    fs.writeFileSync(
+      lookupBridge,
+      JSON.stringify({ maTraCuu: res.maTraCuu || res.maHoSo, maHoSo: res.maHoSo }, null, 2),
+    );
   });
 
   test('A_TR_01 Tra cứu hồ sơ theo mã', async ({

@@ -1,0 +1,46 @@
+# Manifest cho run-tc / gen-test-script. Đường dẫn tương đối từ projects/Portal/.
+project: Portal
+env: uat
+
+# E-02: tenant canary UAT — không fan-out 628 trường live trừ khi QA yêu cầu
+targets:
+  - https://qc-sgddt-langson.qchub.vn
+
+source:
+  testcases: testcases/testcase_Portal.xlsx
+
+playwright:
+  root: automation/playwright
+  waves: automation/WAVES.md
+  filter_default: main-path
+
+accounts_file: account.md
+
+env_gate:
+  enabled: true
+  canary_timeout_ms: 60000
+  canary: login_admin
+  target_du_kien_env: PORTAL_TARGET_DU_KIEN
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.portal.json
+  replay_dir: replay/portal
+
+# Live/UAT: mặc định không mutate hàng loạt. Bật tạo QA-AUTOTEST khi PORTAL_ALLOW_CREATE=1
+mutations_allowed: false
+cleanup:
+  strategy: ui
+  prefix: "QA-AUTOTEST"
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false

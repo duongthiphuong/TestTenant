@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-TRUYENTHONG
+
+Chương trình truyền thông:
+- Tên: Truyền thông dịch vụ công trực tuyến năm 2026
+- Mục tiêu: nâng tỷ lệ hồ sơ nộp trực tuyến
+- Thời gian: quý IV/2026
+- Kênh: loa truyền thanh, website, MXH, tờ rơi
+- Thông điệp: tiện lợi, minh bạch, hỗ trợ tại chỗ
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-TRUYENTHONG.

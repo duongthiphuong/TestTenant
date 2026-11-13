@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-HSDH
+
+Nội dung hồ sơ điều hành cần tạo báo cáo:
+- Hồ sơ: Theo dõi tiến độ giải quyết văn bản đến quý IV/2026
+- Số việc tồn: 12; số việc mới: 28; đã hoàn thành: 19
+- Điểm nghẽn: chờ ý kiến liên ngành, thiếu hồ sơ bổ sung
+- Đề xuất: đôn đốc đơn vị chậm, lịch họp rà soát tuần
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-HSDH.

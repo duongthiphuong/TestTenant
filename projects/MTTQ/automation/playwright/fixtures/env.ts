@@ -77,8 +77,11 @@ export const ENV = {
   allowCreate: process.env.MTTQ_ALLOW_CREATE === '1',
   /** Tạo user đăng ký thật trên UAT — mặc định tắt */
   allowRegister: process.env.MTTQ_ALLOW_REGISTER === '1',
-  /** interactive = cho phép case cần CAPTCHA thủ công; mặc định skip */
-  captchaMode: (process.env.MTTQ_CAPTCHA_MODE ?? 'skip') as 'skip' | 'interactive',
+  /**
+   * Giữ env cũ cho tương thích. A_GUI_02 không còn phụ thuộc interactive:
+   * đọc chữ trong SVG `#cvCaptchaImg` rồi điền `input#cvCaptcha`.
+   */
+  captchaMode: (process.env.MTTQ_CAPTCHA_MODE ?? 'auto') as 'skip' | 'interactive' | 'auto',
   routes: {
     login: '/admin/Account/Login',
     logout: '/admin/Account/Logout',

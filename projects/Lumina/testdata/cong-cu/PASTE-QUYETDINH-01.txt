@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-QUYETDINH
+
+Nội dung quyết định cần soạn:
+- Về việc kiện toàn Tổ công tác chuyển đổi số năm 2026
+- Căn cứ chức năng nhiệm vụ đơn vị và nhu cầu thực tiễn
+- Quyết định: thành lập Tổ gồm 07 thành viên; giao nhiệm vụ triển khai kế hoạch
+- Cơ quan ban hành mẫu: UBND huyện QA-AUTOTEST
+- Số/ký hiệu mẫu: 123/QĐ-UBND
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-QUYETDINH.

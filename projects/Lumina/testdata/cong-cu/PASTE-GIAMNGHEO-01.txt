@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-GIAMNGHEO
+
+Yêu cầu tham mưu giảm nghèo, việc làm:
+- Địa bàn: huyện/xã mẫu QA
+- Mục tiêu: giảm tỷ lệ hộ nghèo, tăng việc làm bền vững năm 2026–2027
+- Nguồn số liệu: file đính kèm CC-SO-LIEU-01.xlsx
+- Mong muốn đầu ra: nhóm giải pháp ngắn hạn và trung hạn, chỉ rõ đầu mối thực hiện
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-GIAMNGHEO.

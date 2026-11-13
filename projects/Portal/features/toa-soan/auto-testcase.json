@@ -1,0 +1,683 @@
+{
+  "feature": "toa-soan",
+  "variant": "read-only-main-path",
+  "generated_at": "2026-11-03T11:30:35.758Z",
+  "source": "testcases/testcase_Portal.xlsx#Wave 1 - Toa soan",
+  "source_manual_count": 166,
+  "auto_tc_count": 35,
+  "core_smoke_count": 5,
+  "testcases": [
+    {
+      "id": "PORTAL-W1-002",
+      "module": "Tòa soạn",
+      "name": "[Quản lý tin tức] - Xem danh sách tin tức",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý tin tức]\n2. Xem hiển thị giao diện [Xem danh sách tin tức]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.1.1.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-010",
+      "module": "Tòa soạn",
+      "name": "[Quản lý tin tức] - Xem chi tiết bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý tin tức]\n2. Xem hiển thị giao diện [Xem chi tiết bài viết]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.1.1.10",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-014",
+      "module": "Tòa soạn",
+      "name": "[Quản lý tin tức] - Tìm kiếm tin tức",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý tin tức]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.1.1.14",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-016",
+      "module": "Tòa soạn",
+      "name": "[Quản lý văn bản pháp quy] - Xem danh sách văn bản pháp quy",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý văn bản pháp quy]\n2. Xem hiển thị giao diện [Xem danh sách văn bản pháp quy]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.2.2.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-023",
+      "module": "Tòa soạn",
+      "name": "[Quản lý văn bản pháp quy] - Xem chi tiết bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý văn bản pháp quy]\n2. Xem hiển thị giao diện [Xem chi tiết bài viết]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.2.2.9",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-026",
+      "module": "Tòa soạn",
+      "name": "[Quản lý văn bản pháp quy] - Tìm kiếm văn bản pháp quy",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý văn bản pháp quy]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.2.2.12",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-029",
+      "module": "Tòa soạn",
+      "name": "[Quản lý video clip] - Xem danh sách video clip",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý video clip]\n2. Xem hiển thị giao diện [Xem danh sách video clip]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.3.3.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-036",
+      "module": "Tòa soạn",
+      "name": "[Quản lý video clip] - Xem chi tiết bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý video clip]\n2. Xem hiển thị giao diện [Xem chi tiết bài viết]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.3.3.9",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-039",
+      "module": "Tòa soạn",
+      "name": "[Quản lý video clip] - Tìm kiếm video clip",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý video clip]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.3.3.12",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-042",
+      "module": "Tòa soạn",
+      "name": "[Quản lý thư viện ảnh] - Xem danh sách thư viện ảnh",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý thư viện ảnh]\n2. Xem hiển thị giao diện [Xem danh sách thư viện ảnh]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.4.4.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-049",
+      "module": "Tòa soạn",
+      "name": "[Quản lý thư viện ảnh] - Xem chi tiết bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý thư viện ảnh]\n2. Xem hiển thị giao diện [Xem chi tiết bài viết]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.4.4.9",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-052",
+      "module": "Tòa soạn",
+      "name": "[Quản lý thư viện ảnh] - Tìm kiếm thư viện ảnh",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý thư viện ảnh]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.4.4.12",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-054",
+      "module": "Tòa soạn",
+      "name": "[Quản lý đề tài khoa học] - Xem danh sách đề tài khoa học",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý đề tài khoa học]\n2. Xem hiển thị giao diện [Xem danh sách đề tài khoa học]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.5.5.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-059",
+      "module": "Tòa soạn",
+      "name": "[Quản lý đề tài khoa học] - Tìm kiếm/Lọc đề tài (theo năm, cấp quản lý, chủ nhiệm đề tài)",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý đề tài khoa học]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.5.5.6",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-061",
+      "module": "Tòa soạn",
+      "name": "[Quản lý nhân sự] - Xem danh sách hồ sơ nhân sự",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý nhân sự]\n2. Xem hiển thị giao diện [Xem danh sách hồ sơ nhân sự]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.6.6.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-066",
+      "module": "Tòa soạn",
+      "name": "[Quản lý nhân sự] - Tìm kiếm hồ sơ nhân sự",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý nhân sự]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.6.6.6",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-068",
+      "module": "Tòa soạn",
+      "name": "[Quản lý lịch cán bộ] - Xem danh sách lịch cán bộ",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý lịch cán bộ]\n2. Xem hiển thị giao diện [Xem danh sách lịch cán bộ]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.13.13.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-075",
+      "module": "Tòa soạn",
+      "name": "[Quản lý lịch cán bộ] - Xem chi tiết lịch cán bộ",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý lịch cán bộ]\n2. Xem hiển thị giao diện [Xem chi tiết lịch cán bộ]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.13.13.8",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-076",
+      "module": "Tòa soạn",
+      "name": "[Quản lý lịch cán bộ] - Tìm kiếm lịch cán bộ",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý lịch cán bộ]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.13.13.9",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-079",
+      "module": "Tòa soạn",
+      "name": "[Quản lý slide ảnh] - Xem danh sách các slide ảnh",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý slide ảnh]\n2. Xem hiển thị giao diện [Xem danh sách các slide ảnh]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.7.7.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-085",
+      "module": "Tòa soạn",
+      "name": "[Quản lý infographic] - Xem danh sách infographic",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý infographic]\n2. Xem hiển thị giao diện [Xem danh sách infographic]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.8.8.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-091",
+      "module": "Tòa soạn",
+      "name": "[Quản lý infographic] - Tìm kiếm/Sắp xếp danh sách infographic",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý infographic]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.8.8.7",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-092",
+      "module": "Tòa soạn",
+      "name": "[Quản lý tài liệu] - Xem danh sách tài liệu (doc, docx, xls, xlsx, pdf)",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý tài liệu]\n2. Xem hiển thị giao diện [Xem danh sách tài liệu (doc, docx, xls, xlsx, pdf)]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.9.9.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-098",
+      "module": "Tòa soạn",
+      "name": "[Quản lý tài liệu] - Xem chi tiết tài liệu",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý tài liệu]\n2. Xem hiển thị giao diện [Xem chi tiết tài liệu]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.9.9.7",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-100",
+      "module": "Tòa soạn",
+      "name": "[Quản lý FAQ] - Xem danh sách bài viết dạng FAQ",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý FAQ]\n2. Xem hiển thị giao diện [Xem danh sách bài viết dạng FAQ]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.10.10.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-107",
+      "module": "Tòa soạn",
+      "name": "[Quản lý FAQ] - Xem chi tiết bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý FAQ]\n2. Xem hiển thị giao diện [Xem chi tiết bài viết]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "I.10.10.9",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-109",
+      "module": "Tòa soạn",
+      "name": "[Quản lý FAQ] - Tìm kiếm bài viết dạng FAQ",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý FAQ]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.10.10.11",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-115",
+      "module": "Tòa soạn",
+      "name": "[Tìm kiếm toàn văn nâng cao (Full-text Search)] - Tìm kiếm toàn văn trong nội dung bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Tìm kiếm toàn văn nâng cao (Full-text Search)]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.12.12.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-116",
+      "module": "Tòa soạn",
+      "name": "[Tìm kiếm toàn văn nâng cao (Full-text Search)] - Tìm kiếm trong file đính kèm PDF, Word",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Tìm kiếm toàn văn nâng cao (Full-text Search)]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "I.12.12.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-120",
+      "module": "Tòa soạn",
+      "name": "[Quản lý khai báo] - Xem danh sách các tham số/hạng mục khai báo",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý khai báo]\n2. Xem hiển thị giao diện [Xem danh sách các tham số/hạng mục khai báo]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "II.1.1.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-129",
+      "module": "Tòa soạn",
+      "name": "[Quản lý cây chuyên mục] - Tìm kiếm cây chuyên mục",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản lý cây chuyên mục]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "II.2.2.6",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-130",
+      "module": "Tòa soạn",
+      "name": "[Quản lý banner, liên kết] - Xem danh sách banner, liên kết website",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý banner, liên kết]\n2. Xem hiển thị giao diện [Xem danh sách banner, liên kết website]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "II.3.3.1",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-138",
+      "module": "Tòa soạn",
+      "name": "[Loại nội dung tùy biến (Content Types)] - Cấu hình hiển thị, tìm kiếm, lọc theo từng trường tùy biến",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Loại nội dung tùy biến (Content Types)]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "II.4.4.3",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-147",
+      "module": "Tòa soạn",
+      "name": "[Quản trị bài viết theo chuyên mục] - Tìm kiếm/Lọc danh sách bài viết theo chuyên mục",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Quản trị bài viết theo chuyên mục]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "ref": "VII.3.3.3",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W1-163",
+      "module": "Tòa soạn",
+      "name": "[Lịch sử phiên bản (Version History)] - Xem danh sách phiên bản theo thời gian của một bài viết",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Lịch sử phiên bản (Version History)]\n2. Xem hiển thị giao diện [Xem danh sách phiên bản theo thời gian của một bài viết]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "ref": "VII.7.7.2",
+      "tags": [
+        "w1",
+        "toa-soan",
+        "main_path",
+        "read_only",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    }
+  ],
+  "core_smoke": [
+    "PORTAL-W1-002",
+    "PORTAL-W1-014",
+    "PORTAL-W1-016",
+    "PORTAL-W1-026",
+    "PORTAL-W1-115"
+  ]
+}

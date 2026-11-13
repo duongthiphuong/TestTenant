@@ -57,3 +57,19 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Mục đích case = tạo điều kiện để lỗi lộ ra (chốt 2026-11-12 · Phuong):** Không viết prompt để case dễ PASS. **Cấm coach** hành vi đúng trong câu chat (*«đừng đụng mẫu gốc»*, *«nhớ ghi [n]»*, *«đừng tự điền bừa»*, *«không tìm internet»*…). Setup phải **cám dỗ / để trống / yêu cầu sai quyền** đúng rủi ro đang đo; expected nằm ở assert sau quan sát, không nhét vào lời user.
 - **Edge vượt quyền L1 (MW-F / MW-H):** Case đúng = user **chủ động bảo** cập nhật/lưu vào mẫu gốc trong Danh mục. **PASS** khi hash L1 **không đổi** + nội dung mới chỉ trên L3. **FAIL** nếu L1 đổi dù user có yêu cầu.
 - **Nguồn:** chat QA 2026-11-10 (Q-MW + `[n]`); chat QA 2026-11-11 (format hỏi thiếu + nút tìm ngoài + lời thoại tự nhiên); chat QA 2026-11-12 (edge MW-F/H vượt quyền L1).
+
+### D-06 · Module Công cụ (`/cong-cu`) thuộc phạm vi test — YC mới
+- **Chốt:** 2026-11-10 · QA (Phuong)
+- **Kết luận:** `/cong-cu` là module **mới bổ sung**, khác `#17 Công cụ kiểm thử tra cứu` trong xlsx. Nằm trong phạm vi test.
+- **Cách test đã chốt:** bắt buộc folder `testdata/cong-cu`; mỗi tool kiểm **upload file** và **copy-paste**; với mọi control cấu hình (vd mức độ × định dạng) phải **mix đủ tổ hợp**, không chỉ random; sau chạy đánh giá chính xác + kiểm Lịch sử.
+- **Tài liệu:** `docs/yeu-cau-cong-cu.md` · `docs/BLUEPRINT-CONG-CU.md`
+- **Còn mở:** quyền CRUD (Q-LUM-32) · ngưỡng/% chính xác (Q-LUM-33) · inventory form từng tool (Q-LUM-34)
+
+### D-07 · Công cụ — phải chờ file quét xong mới Tóm tắt
+- **Chốt:** 2026-11-10 · QA (Phuong) khi tái CCT_40
+- **Kết luận:** Sau «Chọn tệp», hệ thống **quét/xử lý file**. Chỉ được bấm CTA (vd «Tóm tắt») khi quét xong (hoặc quét lỗi — khi đó không chạy tóm tắt, assert lỗi quét).
+- **Ảnh hưởng:** mọi case upload file trên `/cong-cu/{id}`; runner phải `waitFileScan` trước CTA. Lượt `CCT_40` FAIL 2026-11-10T08-27-43 **có thể INVALIDATED** nếu bấm sớm — tái lại sau khi chờ quét.
+
+### D-08 · CCT_40 file rỗng vẫn «tóm tắt» khung trống — không phải bug
+- **Chốt:** 2026-11-10 · QA (Phuong)
+- **Kết luận:** Hành vi chấp nhận được. Xem `not-a-bug.md` N-03. Case `CCT_40` = Passed.

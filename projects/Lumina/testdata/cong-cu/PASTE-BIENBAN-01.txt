@@ -1,0 +1,12 @@
+QA-AUTOTEST-CC-BIENBAN
+
+Nội dung chính của cuộc họp:
+- Họp giao ban tuần 45 năm 2026
+- Thời gian: 08h00 ngày 11/11/2026
+- Địa điểm: Phòng họp A, tầng 2
+- Chủ trì: Phó Giám đốc phụ trách
+- Nội dung: rà soát tiến độ công việc tuần, giao nhiệm vụ tuần tới, ghi nhận vướng mắc thủ tục
+- Quyết định: hoàn thành báo cáo tổng hợp trước 17h ngày 13/11/2026; các phòng gửi số liệu trước 12h cùng ngày
+- Công việc tiếp theo: lập danh sách việc tồn đọng và đề xuất giải pháp
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-BIENBAN — đợt Công cụ Biên bản họp.

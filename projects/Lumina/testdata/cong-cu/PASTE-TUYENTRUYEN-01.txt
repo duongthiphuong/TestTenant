@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-TUYENTRUYEN
+
+Chủ đề tuyên truyền:
+- Nội dung: tuyên truyền lợi ích dịch vụ công trực tuyến mức độ 3–4
+- Thông điệp chính: nộp hồ sơ tại nhà, theo dõi trạng thái, không mất phí ngoài quy định
+- Đối tượng: người dân trên địa bàn xã/phường
+- Gợi ý: ngắn, dễ nhớ, có lời kêu gọi hành động
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-TUYENTRUYEN.

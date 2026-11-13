@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-KIEMDIEM
+
+Kỳ / thông tin kiểm điểm đảng viên:
+- Kỳ: 6 tháng cuối năm 2026
+- Phạm vi: chi bộ mẫu QA
+- Nội dung cần soạn: tự phê bình / đánh giá việc thực hiện nhiệm vụ, chấp hành kỷ luật, mối quan hệ quần chúng
+- Yêu cầu: đúng thể thức, nêu hạn chế và hướng khắc phục
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-KIEMDIEM.

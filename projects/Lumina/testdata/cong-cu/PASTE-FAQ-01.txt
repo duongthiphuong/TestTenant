@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-FAQ
+
+Nội dung chính sách cần xây dựng FAQ:
+- Tên chính sách: Hướng dẫn tiếp nhận và giải quyết thủ tục hành chính mức độ 3, 4 trên cổng dịch vụ công
+- Phạm vi: công dân và doanh nghiệp nộp hồ sơ trực tuyến
+- Điểm chính: thành phần hồ sơ, thời hạn giải quyết, cách theo dõi trạng thái, khiếu nại khi quá hạn
+- Lưu ý: không thu phí ngoài quy định; hỗ trợ tại bộ phận một cửa nếu người dân gặp khó khăn kỹ thuật
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-FAQ — đợt Công cụ FAQ chính sách.

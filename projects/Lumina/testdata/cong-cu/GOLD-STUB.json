@@ -1,0 +1,14 @@
+{
+  "note": "Chưa dùng để chấm PASS/FAIL đến khi Q-LUM-33 chốt. Chỉ là gợi ý ý chính để mắt người đối chiếu.",
+  "CC-CV-01.docx": {
+    "y_chinh": [
+      "Sở Nội vụ yêu cầu rà soát quy trình công văn đến/đi tháng 11/2026",
+      "Báo cáo tiến độ trước 20/11/2026",
+      "Phân công đầu mối, không chậm hạn",
+      "Căn cứ NĐ 30/2020/NĐ-CP"
+    ]
+  },
+  "PASTE-CV-01.txt": {
+    "same_as": "CC-CV-01.docx"
+  }
+}

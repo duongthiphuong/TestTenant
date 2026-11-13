@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-10T07:59:27.880Z",
+  "files": [
+    {
+      "file": "PASTE-CV-01.txt",
+      "bytes": 660
+    },
+    {
+      "file": "PASTE-BC-01.txt",
+      "bytes": 671
+    },
+    {
+      "file": "PASTE-LONG-01.txt",
+      "bytes": 2124
+    },
+    {
+      "file": "PASTE-EMPTY.txt",
+      "bytes": 0
+    },
+    {
+      "file": "PASTE-SCRIPT.txt",
+      "bytes": 101
+    },
+    {
+      "file": "CC-CV-01.docx",
+      "bytes": 10479
+    },
+    {
+      "file": "CC-BC-01.docx",
+      "bytes": 10471
+    },
+    {
+      "file": "CC-BANG-01.docx",
+      "bytes": 10305
+    },
+    {
+      "file": "CC-SO-LIEU-01.csv",
+      "bytes": 98
+    },
+    {
+      "file": "CC-BAD-0byte.docx",
+      "bytes": 0
+    },
+    {
+      "file": "CC-BAD-fake.exe",
+      "bytes": 28
+    },
+    {
+      "file": "CC-BAD.txt-as-docx.docx",
+      "bytes": 52
+    },
+    {
+      "file": "GOLD-STUB.json",
+      "bytes": 426
+    }
+  ]
+}

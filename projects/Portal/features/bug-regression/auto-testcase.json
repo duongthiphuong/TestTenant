@@ -1,0 +1,430 @@
+{
+  "feature": "bug-regression",
+  "variant": null,
+  "generated_at": "2026-11-03T11:09:39.842Z",
+  "source": "testcases/testcase_Portal.xlsx#Bug regression",
+  "source_manual_count": 20,
+  "auto_tc_count": 20,
+  "testcases": [
+    {
+      "id": "PORTAL-BUGREG_01",
+      "module": "Bug regression ETP",
+      "name": "[Tin tức] Tìm kiếm chữ thường khớp tiêu đề có chữ hoa",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri trên tenant UAT/canary ETP.\nĐã có ≥1 tin xuất bản với tiêu đề chứa chữ hoa (tạo mới QA-AUTOTEST nếu cần).\nSau case: xoá tin QA-AUTOTEST nếu tự tạo.",
+      "test_data": "Tiêu đề tin chứa chữ hoa (vd «Thông Báo QA-AUTOTEST-BUGREG01-<RUN_ID>»).\nTừ khóa tìm: bản chữ thường của cùng cụm (vd «thông báo qa-autotest-bugreg01-<run_id>»).\nTạo mới trong case, tiền tố QA-AUTOTEST.",
+      "steps": "1. Mở Quản lý tin tức\n2. Đảm bảo có tin tiêu đề có chữ hoa (tạo + xuất bản nếu thiếu)\n3. Ô tìm kiếm: nhập từ khóa chữ thường tương ứng\n4. Thực hiện tìm / lọc\n5. Ghi lại danh sách kết quả\n6. Dọn tin QA-AUTOTEST nếu đã tạo",
+      "expected_result": "Tin có tiêu đề chữ hoa vẫn xuất hiện trong kết quả khi tìm bằng chữ thường (không phân biệt hoa/thường).\nKhông tìm thấy trong khi tin đang tồn tại = Failed (#7566).\nKhông có ô tìm kiếm / không tạo được tin → Blocked.",
+      "technique": "EP",
+      "coverage": "Negative",
+      "ref": "ADO #7566 · L-05 · W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_02",
+      "module": "Bug regression ETP",
+      "name": "[Trang công khai] Kéo thả phần tử xuống 1 bậc — vị trí đúng, không nhảy cuối",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri.\nMở màn kéo thả / thiết kế trang công khai có ≥3 phần tử xếp dọc.\nXác nhận build đã có fix #7361 (Ready For Test). Bản chưa deploy → Blocked.\nSau case: hoàn nguyên thứ tự phần tử về trạng thái trước (R-35) nếu đã đổi trên tenant dùng chung.",
+      "test_data": "Trang có ≥3 block; chọn block ở vị trí 1 hoặc 2.\nGhi thứ tự ID/nhãn trước khi kéo.",
+      "steps": "1. Ghi thứ tự các phần tử trước thao tác\n2. Kéo một phần tử xuống đúng 1 bậc (hoặc vài bậc theo mô tả bug) rồi thả\n3. Quan sát vị trí sau khi thả (không lưu nhầm nếu UI có Save — lưu nếu bắt buộc để thấy kết quả)\n4. So với thứ tự kỳ vọng\n5. Hoàn nguyên thứ tự ban đầu",
+      "expected_result": "Phần tử nằm đúng bậc đã thả (xuống 1 hoặc N bậc đã chọn), không bị đẩy xuống cuối danh sách.\nNhảy xuống cuối = Failed (#7361).",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "ADO #7361 · L-06 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_03",
+      "module": "Bug regression ETP",
+      "name": "[Quản lý bài viết] CKEditor đổi được cấp độ tiêu đề (Heading)",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri.\nMở form soạn tin/bài có CKEditor.\nBuild có fix #7660. Chưa deploy → Blocked.\nSau case: không lưu bài rác lên trang chủ công khai — lưu nháp hoặc xoá QA-AUTOTEST.",
+      "test_data": "Đoạn văn QA-AUTOTEST-BUGREG03-<RUN_ID>; thử Heading 1/2/3 (hoặc cấp có trên toolbar).",
+      "steps": "1. Mở thêm/sửa bài viết\n2. Gõ hoặc dán đoạn văn bản\n3. Chọn đoạn → chọn cấp tiêu đề trên CKEditor\n4. Quan sát HTML/preview trong editor\n5. Hủy hoặc lưu nháp rồi xoá nếu đã tạo bản ghi",
+      "expected_result": "Cấp tiêu đề đổi được (thẻ heading / style tương ứng hiển thị trong editor).\nKhông đổi được cấp / control vô hiệu sai = Failed (#7660).",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "ADO #7660 · L-07 · W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_04",
+      "module": "Bug regression ETP",
+      "name": "[Cấu hình trang tĩnh] CKEditor có chức năng tạo bảng",
+      "priority": "P1",
+      "precondition": "Đăng nhập quantri.\nMở Cấu hình hệ thống → menu / trang tĩnh dùng CKEditor.\nBuild có fix #7661. Chưa deploy → Blocked.\nSau case: không để bảng thử trên trang tĩnh production — hoàn nguyên nội dung.",
+      "test_data": "Bảng thử 2×2 text QA-AUTOTEST (không lưu công khai nếu tránh được).",
+      "steps": "1. Mở editor trang tĩnh\n2. Tìm nút/chức năng chèn bảng trên toolbar\n3. Chèn bảng nhỏ, nhập ô thử\n4. Xác nhận bảng hiện trong editor\n5. Hủy thay đổi / hoàn nguyên",
+      "expected_result": "Có chức năng tạo/chèn bảng; bảng hiển thị trong editor.\nKhông có nút tạo bảng / không chèn được = Failed (#7661).",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "ADO #7661 · L-08 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_05",
+      "module": "Bug regression ETP",
+      "name": "[Theme THCS] Chuyên mục — không còn link 404 trên mẫu đã chốt",
+      "priority": "P0",
+      "precondition": "Tenant theme THCS (canary).\nBuild có fix #7655.\nƯu tiên danh sách URL chuyên mục từ mô tả/đính kèm ADO #7655.\nNếu ADO không còn list: crawl menu Chuyên mục trên đúng tenant THCS canary, ghi toàn bộ URL quan sát được vào Test Data, rồi mới chấm trên tập đó — không fan-out 628 tenant.\nGiới hạn số link crawl hợp lý trong một phiên (ghi số đã mở).",
+      "test_data": "Nguồn A: danh sách URL chép từ ADO #7655.\nNguồn B (khi thiếu A): URL thu thập từ menu Chuyên mục tenant THCS canary tại thời điểm chạy — dán vào đây.\nTenant THCS canary (ghi hostname).",
+      "steps": "1. Thử lấy danh sách link chuyên mục từ ADO #7655\n2. Nếu không có list: mở trang chủ/menu Chuyên mục tenant THCS canary → thu thập href hiển thị → ghi vào Test Data\n3. Mở từng URL trong danh sách đang dùng (A hoặc B); ghi status / trang lỗi\n4. Tổng hợp số link 404/500\n5. Chụp bằng chứng mẫu",
+      "expected_result": "Các link trong danh sách đang dùng (ADO hoặc crawl canary) trả về trang hợp lệ (không 404/500).\nCòn 404/500 trên link đã liệt kê = Failed (#7655).\nKhông vào được tenant THCS canary và cũng không có list ADO = Blocked.",
+      "technique": "EG",
+      "coverage": "Error handling",
+      "ref": "ADO #7655 · L-09 · W0/W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_06",
+      "module": "Bug regression ETP",
+      "name": "[Theme THCS] Lượt xem nhiều nhất / tin nổi bật / bài liên quan hiển thị đúng",
+      "priority": "P1",
+      "precondition": "Tenant theme THCS.\nBuild có fix #7576.\nCần quan sát được khối «lượt xem nhiều nhất», tin nổi bật, bài liên quan trên UI.\nKhông tự đặt ngưỡng số lượt xem khi spec/ADO không ghi.",
+      "test_data": "Ghi nhận thủ công 1–3 bài và số lượt xem / cờ nổi bật nhìn thấy trên admin hoặc trang chi tiết trước khi đối chiếu khối trang chủ (chỉ số đo được, không bịa).",
+      "steps": "1. Mở trang chủ / khối liên quan theme THCS\n2. Ghi danh sách bài trong «lượt xem nhiều nhất», tin nổi bật, bài liên quan\n3. Đối chiếu với dữ liệu quan sát được từ chi tiết bài (cùng thời điểm)\n4. Chụp bằng chứng",
+      "expected_result": "Thứ tự/danh sách khớp dữ liệu quan sát được (bài có lượt xem cao hơn đứng trên nếu UI xếp theo lượt xem; tin nổi bật đúng bài được đánh dấu).\nLệch rõ so với dữ liệu vừa ghi = Failed (#7576).\nKhông đọc được số liệu nguồn để đối chiếu → Blocked, báo số đo được, không Pass.",
+      "technique": "EG",
+      "coverage": "Output conformance",
+      "ref": "ADO #7576 · L-10 · W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_07",
+      "module": "Bug regression ETP",
+      "name": "[Admin][Người dùng] Thông báo lỗi rõ ràng khi thao tác sai",
+      "priority": "P1",
+      "precondition": "Đăng nhập quantri có quyền Quản lý người dùng.\nBuild có fix #7429.\nKhông khoá tài khoản thật ngoài QA-AUTOTEST.",
+      "test_data": "Thao tác sai an toàn: để trống trường bắt buộc hoặc email không hợp lệ trên form tạo/sửa user QA-AUTOTEST (không dùng account vận hành).",
+      "steps": "1. Mở Quản lý người dùng → thêm/sửa\n2. Gửi form với dữ liệu sai đã chọn\n3. Đọc message lỗi trên UI\n4. Hủy / không lưu bản ghi rác",
+      "expected_result": "Hiển thị thông báo lỗi tiếng Việt rõ (trường nào / lỗi gì), không chỉ mã lỗi kỹ thuật hoặc thông báo trống/mơ hồ.\nMessage không rõ / không có = Failed (#7429).\nChép nguyên văn message vào Kết quả thực tế khi Failed/Blocked.",
+      "technique": "EG",
+      "coverage": "Error handling",
+      "ref": "ADO #7429 · L-11 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_08",
+      "module": "Bug regression ETP",
+      "name": "[Nhân sự] Click liên tục nút Tạo nhân sự — không tạo nhiều bản ghi trùng",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri.\nMàn thêm nhân sự.\nBuild có fix #7612.\nSau case: xoá mọi bản ghi nhân sự QA-AUTOTEST tạo ra (kể cả bản trùng) và xác nhận đã mất (D-02).",
+      "test_data": "Họ tên QA-AUTOTEST-BUGREG08-<RUN_ID>; các trường bắt buộc hợp lệ tối thiểu.\nSố lần click liên tục: 3–5 lần trong thời gian chờ response.",
+      "steps": "1. Mở form thêm nhân sự, điền dữ liệu QA-AUTOTEST\n2. Click nút Tạo/Lưu liên tục 3–5 lần khi đang chờ\n3. Đếm số bản ghi trùng tên/mã vừa tạo trên danh sách\n4. Xoá toàn bộ bản ghi QA-AUTOTEST của case; đọc lại xác nhận sạch",
+      "expected_result": "Chỉ tạo được một bản ghi (hoặc chặn double-submit rõ ràng).\nNhiều bản ghi trùng từ một lần điền = Failed (#7612).",
+      "technique": "EG",
+      "coverage": "Error handling",
+      "ref": "ADO #7612 · L-12 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_09",
+      "module": "Bug regression ETP",
+      "name": "[Portal Sở GD Lạng Sơn] Responsive — không vỡ layout ở breakpoint đã chốt",
+      "priority": "P1",
+      "precondition": "**URL Sở GD&ĐT Lạng Sơn:** lấy từ `account.md` / ghi chú môi trường đã chốt — ghi nguyên hostname vào Test Data khi chạy.\nChạy theo thứ tự PORTAL-BUGREG_09 → 10 → 11 trong **cùng phiên trình duyệt** (không đổi URL giữa các case).\nThiếu URL Sở đã chốt → cả chuỗi Blocked.\nMở đúng tenant/portal Sở GD&ĐT Lạng Sơn (URL trong ADO/account).\nBuild có fix #8370.\nBreakpoint: dùng các mức đã nêu trên ADO; ADO không ghi số px → thử 375 / 768 / 1280 và ghi nhận, không tự chấm Pass/Fail theo số bịa ngoài mô tả bug.",
+      "test_data": "Hostname Sở (chốt): <điền khi chạy>\nChuỗi: 09 → 10 → 11 cùng phiên.\nViewport: mobile ~375px, tablet ~768px, desktop ~1280px (ghi đúng nếu ADO khác).",
+      "steps": "0. Xác nhận URL Sở đã chốt; mở một phiên — giữ cho 10/11\n1. Mở trang chủ / trang admin Sở theo bug\n2. Đổi viewport từng mức\n3. Quan sát tràn chữ, chồng khối, menu cắt\n4. Chụp bằng chứng từng mức",
+      "expected_result": "Layout đọc được, không vỡ theo mô tả đã fix trên #8370.\nVẫn vỡ đúng hiện tượng bug = Failed.\nKhông xác định được URL Sở → Blocked.",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "ADO #8370 · L-13 · W0",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_10",
+      "module": "Bug regression ETP",
+      "name": "[Portal Sở GD Lạng Sơn] Giao diện bảng dữ liệu sau chỉnh sửa",
+      "priority": "P2",
+      "precondition": "**URL Sở GD&ĐT Lạng Sơn:** lấy từ `account.md` / ghi chú môi trường đã chốt — ghi nguyên hostname vào Test Data khi chạy.\nChạy theo thứ tự PORTAL-BUGREG_09 → 10 → 11 trong **cùng phiên trình duyệt** (không đổi URL giữa các case).\nThiếu URL Sở đã chốt → cả chuỗi Blocked.\nTenant Sở GD Lạng Sơn.\nBuild có fix #8372.\nĐối chiếu với mô tả/ảnh trên ADO — không tự đặt chuẩn thiết kế ngoài ADO.",
+      "test_data": "Hostname Sở (chốt): <điền khi chạy>\nChuỗi: 09 → 10 → 11 cùng phiên.\nMàn có bảng dữ liệu nêu trong #8372 (chép tên màn khi chạy).",
+      "steps": "0. Tiếp tục cùng phiên/URL từ PORTAL-BUGREG_09 (không mở tab tenant khác)\n1. Mở màn bảng theo ADO\n2. Đối chiếu header, căn cột, khoảng cách với mô tả/ảnh fix\n3. Chụp bằng chứng",
+      "expected_result": "Bảng khớp thay đổi đã mô tả trên #8372.\nLệch so với mô tả ADO = Failed.\nADO thiếu tiêu chí cụ thể → Blocked + pending, không Pass cảm tính.",
+      "technique": "EG",
+      "coverage": "Output conformance",
+      "ref": "ADO #8372 · L-13 · W0",
+      "tags": [
+        "bugreg",
+        "w4",
+        "p2",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_11",
+      "module": "Bug regression ETP",
+      "name": "[Portal Sở GD Lạng Sơn] Menu điều hướng trang admin sau chỉnh",
+      "priority": "P1",
+      "precondition": "**URL Sở GD&ĐT Lạng Sơn:** lấy từ `account.md` / ghi chú môi trường đã chốt — ghi nguyên hostname vào Test Data khi chạy.\nChạy theo thứ tự PORTAL-BUGREG_09 → 10 → 11 trong **cùng phiên trình duyệt** (không đổi URL giữa các case).\nThiếu URL Sở đã chốt → cả chuỗi Blocked.\nĐăng nhập admin Sở GD Lạng Sơn.\nBuild có fix #8374.\nBaseline menu: theo mô tả ADO hoặc ảnh đính kèm.",
+      "test_data": "Hostname Sở (chốt): <điền khi chạy>\nChuỗi: 09 → 10 → 11 cùng phiên.\nDanh sách mục menu kỳ vọng chép từ ADO khi chạy.",
+      "steps": "0. Tiếp tục cùng phiên/URL từ PORTAL-BUGREG_09/10\n1. Mở /Admin (hoặc route admin Sở)\n2. Đọc menu điều hướng\n3. Đối chiếu với thay đổi #8374\n4. Chụp bằng chứng",
+      "expected_result": "Menu khớp chỉnh sửa đã mô tả trên ADO.\nSai mục / thiếu / thừa so với mô tả = Failed.\nKhông có checklist trên ADO → Blocked.",
+      "technique": "EG",
+      "coverage": "Output conformance",
+      "ref": "ADO #8374 · L-13 · W0",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_12",
+      "module": "Bug regression ETP",
+      "name": "[Nhuận bút] Tự động điền thông tin nhuận bút (chỉ UAT)",
+      "priority": "P1",
+      "precondition": "⛔ Chỉ chạy UAT/canary — không prod live (#7432 gắn Prod trên title nhưng case kho chỉ UAT).\nĐăng nhập quantri có quyền nhuận bút.\nBuild có fix #7432.\nSau case: không để phiếu nhuận bút QA-AUTOTEST trên hệ; huỷ/xoá nếu tạo.",
+      "test_data": "Bài/phiếu QA-AUTOTEST-BUGREG12-<RUN_ID> đủ điều kiện kích hoạt tự điền (theo ADO). Thiếu điều kiện nghiệp vụ → Blocked.",
+      "steps": "1. Xác nhận URL là UAT/canary\n2. Mở luồng nhuận bút liên quan bài/phiếu test\n3. Quan sát các trường được tự điền\n4. Huỷ/xoá dữ liệu thử",
+      "expected_result": "Các trường nhuận bút tự điền đúng thông tin theo quy tắc đã fix.\nKhông tự điền = Failed.\nNhầm môi trường prod → dừng Blocked, không thao tác.",
+      "technique": "EG",
+      "coverage": "Business rule",
+      "ref": "ADO #7432 · L-14 · W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1",
+        "rft"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_13",
+      "module": "Bug regression ETP",
+      "name": "[Trang chủ] Tin ghim hiển thị đúng tin được ghim (không theo cập nhật cuối)",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri.\nTenant có trang chủ khối tin ghim.\nCase này **chuẩn bị** tin A (ghim) / tin B (không ghim, cập nhật sau) với tiền tố QA-AUTOTEST-BUGREG13-<RUN_ID>.\nNếu chạy tiếp PORTAL-BUGREG_14 trong cùng phiên: **hoãn dọn** tin/ghim — giao cho 14 dọn (R-34).\nNếu chạy riêng: bỏ ghim / xoá tin QA-AUTOTEST sau case và xác nhận đã mất.",
+      "test_data": "Hai tin: A được ghim nhưng không sửa gần đây; B không ghim nhưng cập nhật sau A.\nTiền tố QA-AUTOTEST-BUGREG13-<RUN_ID> — ghi <RUN_ID> để 14 biết cùng phiên.",
+      "steps": "1. Tạo/chọn tin A — bật ghim; ghi thời điểm\n2. Tạo/chọn tin B — không ghim; cập nhật sau A\n3. Mở trang chủ khối tin ghim\n4. Xác nhận tin nào đang hiện ở vị trí ghim\n5. Nếu không chạy BUGREG_14 ngay sau: bỏ ghim / dọn QA-AUTOTEST-BUGREG13-* và xác nhận sạch\n6. Nếu có chạy 14: giữ phiên đăng nhập + ghi RUN_ID; không dọn tin (14 không dùng chung tin nhưng cùng phiên tenant)",
+      "expected_result": "Vị trí ghim hiển thị tin A (được ghim), không thay bằng tin B chỉ vì B cập nhật sau.\nHiện B thay A = Failed (#7335).",
+      "technique": "EG",
+      "coverage": "Business rule",
+      "ref": "ADO #7335 · L-15 · W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_14",
+      "module": "Bug regression ETP",
+      "name": "[Trang chủ] Văn bản ghim hiển thị đúng văn bản được ghim",
+      "priority": "P0",
+      "precondition": "**Ưu tiên cùng phiên / cùng tenant** với PORTAL-BUGREG_13 (cùng <RUN_ID> báo cáo) — không đổi tenant giữa 13 và 14.\nModule Văn bản: chuẩn bị văn bản A ghim / B không ghim cập nhật sau.\nSau case: **dọn chung** — bỏ ghim + xoá QA-AUTOTEST của 13 (tin) và 14 (văn bản) nếu còn; xác nhận sạch (case cuối R-34).",
+      "test_data": "Văn bản A ghim; văn bản B không ghim nhưng cập nhật sau. QA-AUTOTEST-BUGREG14-<RUN_ID> (cùng RUN_ID với 13 nếu chạy nối).\nReuse phiên đăng nhập quantri từ 13.",
+      "steps": "1. Xác nhận còn đăng nhập trên đúng tenant của BUGREG_13\n2. Ghim văn bản A; cập nhật văn bản B (không ghim) sau A\n3. Mở trang chủ khối văn bản ghim\n4. Đối chiếu A vs B\n5. Dọn: bỏ ghim + xoá toàn bộ QA-AUTOTEST-BUGREG13-* và BUGREG14-* còn lại; đọc lại xác nhận sạch",
+      "expected_result": "Khối ghim hiện văn bản A, không thay bằng B vì cập nhật cuối.\nHiện B = Failed (#7359).",
+      "technique": "EG",
+      "coverage": "Business rule",
+      "ref": "ADO #7359 · L-16 · W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_15",
+      "module": "Bug regression ETP",
+      "name": "[Thăm dò ý kiến] Chưa tới ngày xuất bản — không hiển thị công khai",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri.\nTạo đợt thăm dò QA-AUTOTEST với ngày xuất bản ở tương lai (ngày hệ thống + ≥1 ngày).\nSau case: xoá/huỷ đợt thăm dò QA-AUTOTEST.",
+      "test_data": "Ngày XB = hôm nay + 1 ngày (hoặc xa hơn).\nTiêu đề QA-AUTOTEST-BUGREG15-<RUN_ID>.",
+      "steps": "1. Tạo thăm dò với ngày XB tương lai, trạng thái sẽ xuất bản theo cấu hình\n2. Đăng xuất hoặc mở trang công khai ẩn danh\n3. Kiểm tra khối thăm dò / danh sách công khai\n4. Xoá đợt QA-AUTOTEST",
+      "expected_result": "Đợt chưa tới ngày XB không xuất hiện trên trang công khai.\nVẫn hiện = Failed (#7401).",
+      "technique": "ST",
+      "coverage": "State transition",
+      "ref": "ADO #7401 · L-17 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_16",
+      "module": "Bug regression ETP",
+      "name": "[Portal GD] Mở Thăm dò ý kiến — không lỗi 500",
+      "priority": "P0",
+      "precondition": "Tenant Portal GD / ETP canary.\nMở đúng menu Thăm dò ý kiến (admin hoặc công khai theo bug).",
+      "test_data": "URL/menu thăm dò trên tenant đang test — ghi vào báo cáo.",
+      "steps": "1. Điều hướng tới Thăm dò ý kiến\n2. Quan sát HTTP status / trang lỗi\n3. Thử thao tác xem danh sách nếu trang mở được\n4. Chụp bằng chứng",
+      "expected_result": "Trang mở được, không 500 / stack trace.\n500 = Failed (#7865).",
+      "technique": "EG",
+      "coverage": "Error handling",
+      "ref": "ADO #7865 · L-18 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_17",
+      "module": "Bug regression ETP",
+      "name": "[TKB][Lớp học] Tạo mẫu THCS rồi tạo mẫu THPT — không 500",
+      "priority": "P0",
+      "precondition": "Đăng nhập quantri trên tenant có TKB/lớp học (không MN nếu module không có).\nSau case: xoá mẫu/lớp QA-AUTOTEST tạo ra; xác nhận sạch.\nKhông chạy song song load test.",
+      "test_data": "Tên mẫu/lớp QA-AUTOTEST-BUGREG17-THCS-<RUN_ID> và …-THPT-<RUN_ID>.",
+      "steps": "1. Vào Quản lý lớp học / tạo mẫu TKB\n2. Click Tạo mẫu THCS — chờ kết quả\n3. Click Tạo mẫu THPT\n4. Quan sát message / HTTP\n5. Dọn mẫu QA-AUTOTEST",
+      "expected_result": "Cả hai thao tác không trả 500; mẫu tạo được hoặc báo lỗi nghiệp vụ rõ (không crash).\nMessage/lỗi 500 = Failed (#8408).",
+      "technique": "EG",
+      "coverage": "Error handling",
+      "ref": "ADO #8408 · L-19 · W2",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "e2e",
+        "p0"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_18",
+      "module": "Bug regression ETP",
+      "name": "[MN Bắc La] Tìm kiếm theo ngày trong ô Tìm kiếm theo từ khóa",
+      "priority": "P1",
+      "precondition": "Tenant MN Bắc La (hoặc tenant MN tương đương nếu Bắc La không truy cập được — ghi rõ).\nÔ «Tìm kiếm theo từ khóa» trên UI công khai/admin theo bug.\nSau case: không để dữ liệu giả nếu đã tạo.",
+      "test_data": "Một tin/bài có ngày xác định; chuỗi tìm là ngày theo format người dùng nhập trên UI (ghi format quan sát được, không bịa).",
+      "steps": "1. Xác định tin có ngày đã biết\n2. Nhập ngày vào ô tìm theo từ khóa\n3. Quan sát kết quả\n4. Ghi bằng chứng",
+      "expected_result": "Tìm theo ngày cho kết quả liên quan tin có ngày đó (theo hành vi đã mô tả/kỳ vọng trên ADO).\nKhông tìm được trong khi dữ liệu tồn tại = Failed (#7866).\nKhông vào được tenant Bắc La → Blocked.",
+      "technique": "EP",
+      "coverage": "Happy path",
+      "ref": "ADO #7866 · L-20 · W0/W1",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_19",
+      "module": "Bug regression ETP",
+      "name": "[THCS][Trang chủ] Hiển thị lượt truy cập",
+      "priority": "P2",
+      "precondition": "Tenant theme THCS.\nTrang chủ có (hoặc phải có) vị trí hiển thị lượt truy cập theo bug.",
+      "test_data": "Ghi nhận số lượt hiển thị trên UI (chỉ quan sát).",
+      "steps": "1. Mở trang chủ tenant THCS\n2. Tìm khối/counter lượt truy cập\n3. Chụp bằng chứng",
+      "expected_result": "Có hiển thị lượt truy cập (số hoặc widget) trên trang chủ.\nKhông có = Failed (#7543).\nKhông tự chấm Pass/Fail theo «số tăng sau F5» trừ khi ADO yêu cầu.",
+      "technique": "EG",
+      "coverage": "Happy path",
+      "ref": "ADO #7543 · L-21 · W0",
+      "tags": [
+        "bugreg",
+        "w4",
+        "p2"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    },
+    {
+      "id": "PORTAL-BUGREG_20",
+      "module": "Bug regression ETP",
+      "name": "[Quy trình biên tập] Danh sách trạng thái hành động hợp lý theo ADO",
+      "priority": "P1",
+      "precondition": "Đăng nhập quantri.\nMở Cấu hình hệ thống → Quy trình biên tập.\nExpected chi tiết lấy từ mô tả #7309; chỗ ADO mơ hồ → Blocked + pending, không tự bịa danh sách trạng thái.",
+      "test_data": "Danh sách trạng thái/hành động kỳ vọng chép từ ADO khi chạy.",
+      "steps": "1. Mở màn quy trình biên tập\n2. Mở danh sách trạng thái hành động\n3. Đối chiếu với mô tả #7309\n4. Chụp bằng chứng",
+      "expected_result": "Danh sách trạng thái/hành động khớp mô tả đã chốt trên ADO (hợp lý theo bug).\nVẫn như hiện tượng bug = Failed.\nADO không nêu danh sách đúng kỳ vọng → Blocked + ghi pending.",
+      "technique": "EG",
+      "coverage": "Business rule",
+      "ref": "ADO #7309 · L-22 · W3",
+      "tags": [
+        "bugreg",
+        "w4",
+        "main_path",
+        "p1"
+      ],
+      "after_condition": "Dọn QA-AUTOTEST nếu case đã tạo; xác nhận sạch (D-01/D-02)."
+    }
+  ]
+}

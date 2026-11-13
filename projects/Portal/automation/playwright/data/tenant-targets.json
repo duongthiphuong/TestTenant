@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-11-04T03:34:49.910Z",
+  "note": "Nguồn chuẩn docs/tenants/*.xlsx — không secret. Env PORTAL_*_BASE_URL ghi đè nếu set.",
+  "so_gd": {
+    "env": "PORTAL_SO_GD_BASE_URL",
+    "url": "https://langson.edu.vn",
+    "source": "docs/tenants/Tenant_So,GDTX,DTNT.xlsx",
+    "stt": 1,
+    "name": "Sở GD-DT Lạng Sơn",
+    "cap": "Sở",
+    "deploy": "Done"
+  },
+  "thcs": {
+    "env": "PORTAL_THCS_BASE_URL",
+    "url": "https://ththcsquocvietph2.langson.edu.vn",
+    "source": "docs/tenants/Tenant_thcs.xlsx",
+    "stt": 1,
+    "name": "Trường THCS Đào Viên",
+    "domain": "ththcsquocvietph2",
+    "deploy": "Done",
+    "note": "STT đầu Deploy=Done trong file; đổi STT nếu QA chốt canary THCS khác"
+  },
+  "mn_bac_la": {
+    "env": "PORTAL_MN_BAC_LA_BASE_URL",
+    "url": "https://mnbacla.langson.edu.vn",
+    "source": "docs/tenants/Tenant.xlsx",
+    "stt": 94,
+    "name": "Trường Mầm non Bắc La",
+    "domain": "mnbacla",
+    "status": "Done"
+  },
+  "uat_canary": {
+    "env": "PORTAL_BASE_URL",
+    "url": "https://qc-sgddt-langson.qchub.vn",
+    "source": "projects/Portal/testproject.yml targets[0]",
+    "note": "UAT canary chính — mutate chỉ khi PORTAL_ALLOW_CREATE=1"
+  }
+}

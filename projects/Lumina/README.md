@@ -76,6 +76,7 @@ admin và user. ⚠ Chưa có bộ tài khoản đủ để kiểm chia sẻ nh�
 | **Phụ trợ** | trang chủ · theme sáng/tối · đa ngôn ngữ · thông tin cá nhân · thông báo · tin nhắn · sổ ghi chú · quản lý công việc | ⚠ chưa test |
 | **Cá nhân hóa hồ sơ (YC mới)** | bổ sung chức vụ · lĩnh vực công tác · chuyên môn khi tạo TK; dùng để tối ưu diễn đạt câu trả lời | đã có TC · full-tight 29/10 nhiều CNH **PASS** (API có) · còn BLOCKED case UI/BVA (Q-LUM-26..) · recheck 30/10 kẹt login |
 | **Mẫu văn bản (YC mới)** | tải lên / thiết lập mẫu VB hành chính → chọn mẫu + nội dung → sinh theo bố cục mẫu → tải file; **được** kéo số từ bộ gắn trợ lý + **bắt buộc `[n]`** (D-05); web chỉ khi user yêu cầu | đã có TC + file TPL · UAT Mẫu Word 06/11 · rule QA D-05 · còn Q-LUM-22..24,30,31 |
+| **Công cụ portal (YC mới)** | `/cong-cu` — thư viện tool AI hành chính (48 tool UAT); upload/paste → cấu hình → chạy → lịch sử; **không** phải #17 kiểm thử tra cứu | blueprint chờ duyệt · data: `testdata/cong-cu/` · Q-LUM-32..34 |
 
 > **Phần lớn chức năng chưa được test.** Hai đợt đã chạy tập trung vào **bóc tách tài liệu** và
 > **tính tái lập của hỏi đáp**. Đó là chủ đích (chúng là lõi giá trị), nhưng cần biết là phạm vi
@@ -84,8 +85,12 @@ admin và user. ⚠ Chưa có bộ tài khoản đủ để kiểm chia sẻ nh�
 > **YC bổ sung 2026-10-27:** chưa có trong xlsx 25 chức năng. Khác #13 (xuất từ phân tích) và mở
 > rộng #21 (hồ sơ hiện chỉ tên/ảnh/múi giờ/MK). Plan: `docs/PLAN-CNH-MAUVB.md` · Blueprint (cổng
 > duyệt): `docs/BLUEPRINT-CNH-MAUVB.md` · YC gốc: `docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md`.
+>
+> **YC Công cụ 2026-11-10:** `docs/yeu-cau-cong-cu.md` · Blueprint: `docs/BLUEPRINT-CONG-CU.md` ·
+> cách test chốt ở `decisions.md` D-06. ⚠ CRUD → Q-LUM-32 · ⚠ ngưỡng chính xác → Q-LUM-33 ·
+> ⚠ form từng tool → Q-LUM-34.
 
-**Nguồn:** `docs/danh-sach-chuc-nang.xlsx` · `docs/bo-test-case-v2.xlsx` · `docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md`
+**Nguồn:** `docs/danh-sach-chuc-nang.xlsx` · `docs/bo-test-case-v2.xlsx` · `docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md` · `docs/yeu-cau-cong-cu.md`
 
 ---
 

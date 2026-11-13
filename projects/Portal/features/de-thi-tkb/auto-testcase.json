@@ -1,0 +1,193 @@
+{
+  "feature": "de-thi-tkb",
+  "variant": "read-only-smoke-open",
+  "generated_at": "2026-11-04T03:28:11.765Z",
+  "source": "testcases/testcase_Portal.xlsx#Wave 2 - De thi TKB",
+  "source_manual_count": 78,
+  "auto_tc_count": 8,
+  "core_smoke_count": 4,
+  "testcases": [
+    {
+      "id": "PORTAL-W2-027",
+      "module": "Ngân hàng câu hỏi và đề thi",
+      "name": "[Ngân hàng câu hỏi và đề thi] - Tìm kiếm câu hỏi/đề trong ngân hàng",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Ngân hàng câu hỏi và đề thi]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "technique": "DT",
+      "coverage": "Happy path",
+      "ref": "X.3.3.7",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-043",
+      "module": "Thiết lập cấu hình thời khóa biểu",
+      "name": "[Thiết lập cấu hình thời khóa biểu] - Khai báo năm học, học kỳ áp dụng thời khóa biểu",
+      "priority": "P2",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Điều hướng đến chức năng [Thiết lập cấu hình thời khóa biểu] > [Khai báo năm học, học kỳ áp dụng thời khóa biểu]\n2. Thực hiện thao tác hợp lệ theo luồng chuẩn\n3. Xác nhận xử lý",
+      "expected_result": "Hệ thống thực hiện [Khai báo năm học, học kỳ áp dụng thời khóa biểu] thành công, cập nhật trạng thái và hiển thị dữ liệu chính xác",
+      "technique": "EP",
+      "coverage": "Happy path",
+      "ref": "XI.1.1.1",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p2"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-048",
+      "module": "Quản lý dữ liệu đầu vào",
+      "name": "[Quản lý dữ liệu đầu vào] - Nhập danh sách lớp học theo khối và năm học",
+      "priority": "P2",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý dữ liệu đầu vào]\n2. Xem hiển thị giao diện [Nhập danh sách lớp học theo khối và năm học]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "technique": "EP",
+      "coverage": "Happy path",
+      "ref": "XI.2.2.1",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p2"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-064",
+      "module": "Quản lý phiên bản thời khóa biểu",
+      "name": "[Quản lý phiên bản thời khóa biểu] - Xem danh sách các phiên bản TKB đã lưu",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Quản lý phiên bản thời khóa biểu]\n2. Xem hiển thị giao diện [Xem danh sách các phiên bản TKB đã lưu]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "XI.5.5.1",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-069",
+      "module": "Hiển thị và tra cứu thời khóa biểu",
+      "name": "[Hiển thị và tra cứu thời khóa biểu] - Xem TKB theo lớp học",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Hiển thị và tra cứu thời khóa biểu]\n2. Xem hiển thị giao diện [Xem TKB theo lớp học]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "XI.6.6.1",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-070",
+      "module": "Hiển thị và tra cứu thời khóa biểu",
+      "name": "[Hiển thị và tra cứu thời khóa biểu] - Xem TKB theo giáo viên",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Hiển thị và tra cứu thời khóa biểu]\n2. Xem hiển thị giao diện [Xem TKB theo giáo viên]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "XI.6.6.2",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-071",
+      "module": "Hiển thị và tra cứu thời khóa biểu",
+      "name": "[Hiển thị và tra cứu thời khóa biểu] - Xem TKB theo phòng học",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Truy cập mục [Hiển thị và tra cứu thời khóa biểu]\n2. Xem hiển thị giao diện [Xem TKB theo phòng học]\n3. Kiểm tra phân trang và các cột thông tin",
+      "expected_result": "Danh sách tải thành công, dữ liệu hiển thị rõ ràng, đúng phân trang",
+      "technique": "CL",
+      "coverage": "Happy path",
+      "ref": "XI.6.6.3",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    },
+    {
+      "id": "PORTAL-W2-072",
+      "module": "Hiển thị và tra cứu thời khóa biểu",
+      "name": "[Hiển thị và tra cứu thời khóa biểu] - Lọc và tìm kiếm TKB theo nhiều tiêu chí (tuần, lớp, môn, giáo viên)",
+      "priority": "P1",
+      "precondition": "Đăng nhập tài khoản quản trị / người dùng có thẩm quyền tương ứng",
+      "test_data": "QA-AUTOTEST hợp lệ",
+      "steps": "1. Vào mục [Hiển thị và tra cứu thời khóa biểu]\n2. Nhập từ khóa/tiêu chí tìm kiếm hợp lệ\n3. Bấm Tìm kiếm/Lọc",
+      "expected_result": "Hệ thống trả về danh sách kết quả khớp chính xác với tiêu chí tìm kiếm",
+      "technique": "DT",
+      "coverage": "Happy path",
+      "ref": "XI.6.6.4",
+      "tags": [
+        "w2",
+        "de-thi-tkb",
+        "main_path",
+        "read_only",
+        "smoke_open",
+        "p1"
+      ],
+      "after_condition": "Không tạo dữ liệu — chỉ đọc. Không cleanup."
+    }
+  ],
+  "core_smoke": [
+    "PORTAL-W2-027",
+    "PORTAL-W2-064",
+    "PORTAL-W2-069",
+    "PORTAL-W2-072"
+  ]
+}

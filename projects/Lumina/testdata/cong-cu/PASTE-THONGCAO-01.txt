@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-THONGCAO
+
+Nội dung thông cáo báo chí:
+- Sự kiện: Đơn vị công bố kết quả đánh giá mức độ chuyển đổi số năm 2026
+- Điểm nhấn: hoàn thành số hóa hồ sơ lưu trữ giai 1; mở thêm 5 dịch vụ mức độ 4
+- Thời gian công bố: 10h00 ngày 28/11/2026 tại trụ sở
+- Phát ngôn: lãnh đạo đơn vị
+- Yêu cầu: giọng điệu trang trọng, nêu số liệu rõ ràng
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-THONGCAO.

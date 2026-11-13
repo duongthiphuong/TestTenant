@@ -1,0 +1,11 @@
+QA-AUTOTEST-CC-BANTIN
+
+Nội dung cần soạn bản tin / thông báo:
+- Sự kiện: Họp triển khai kế hoạch quý IV năm 2026
+- Thời gian: 08h30 ngày 20/11/2026
+- Địa điểm: Hội trường tầng 3, trụ sở cơ quan
+- Thành phần: lãnh đạo đơn vị và trưởng phòng chuyên môn
+- Nội dung chính: đánh giá tiến độ, giao nhiệm vụ hoàn thành chỉ tiêu còn lại
+- Yêu cầu: thể thức hành chính rõ ràng, nêu hành động cụ thể
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-BANTIN — dùng cho đợt Công cụ Bản tin/Thông báo.

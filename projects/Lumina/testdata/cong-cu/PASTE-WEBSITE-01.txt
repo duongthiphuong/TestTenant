@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-WEBSITE
+
+Chủ đề bài đăng website:
+- Tiêu đề gợi ý: Triển khai dịch vụ công trực tuyến mức độ 4 tại đơn vị
+- Nội dung chính: giới thiệu quy trình nộp hồ sơ, thời hạn giải quyết, kênh hỗ trợ người dân
+- Đối tượng đọc: công dân và doanh nghiệp trên địa bàn
+- Giọng điệu: rõ ràng, thân thiện, có CTA liên hệ bộ phận một cửa
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-WEBSITE — đợt Công cụ Viết bài website.

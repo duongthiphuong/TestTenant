@@ -17,7 +17,7 @@ Không commit `.auth/`, report, mật khẩu.
 | Wave | Script | Ghi chú |
 |---|---|---|
 | W0 | `npm run test:w0` | Đăng nhập + `.auth/*` |
-| W1 | `npm run test:w1` | Cổng dân; `A_GUI_02` skip nếu CAPTCHA (hoặc `MTTQ_CAPTCHA_MODE=interactive`) |
+| W1 | `npm run test:w1` | Cổng dân; `A_GUI_02` tự đọc mã SVG `#cvCaptchaImg` → điền `#cvCaptcha` |
 | W2 | `npm run test:w2` | List / tạo / 1 chuyển bước Ban / Home — cần `MTTQ_ALLOW_CREATE=1` |
 | W3 | `npm run test:w3` | WorkflowConfig chỉ đọc |
 | W4 | `npm run test:w4` | Cổng quyền 5 role |

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S00",
+    "scene": "intro",
+    "text": "Sau đây là video hướng dẫn người dùng sử dụng chức năng Công cụ trên hệ thống Lumina. Chức năng này có nhiều công cụ nhỏ hỗ trợ nghiệp vụ. Trong video này, chúng ta minh họa hai công cụ: Soạn thảo công văn, và Phân tích dữ liệu và tạo báo cáo."
+  },
+  {
+    "id": "S01",
+    "scene": "click_cong_cu",
+    "text": "Đầu tiên, tại menu bên trái, người dùng nhấn vào mục Công cụ."
+  },
+  {
+    "id": "S02",
+    "scene": "catalog",
+    "text": "Màn hình hiện danh sách các công cụ. Người dùng có thể tìm nhanh bằng ô Tìm công cụ."
+  },
+  {
+    "id": "S03",
+    "scene": "open_soan_thao",
+    "text": "Trường hợp thứ nhất: cán bộ cần soạn công văn đôn đốc. Người dùng tìm và mở công cụ Soạn thảo công văn."
+  },
+  {
+    "id": "S04",
+    "scene": "upload_cv",
+    "text": "Tại phần Tài liệu tham chiếu, người dùng tải tờ trình đề nghị đã soạn sẵn, rồi chờ hệ thống quét file xong."
+  },
+  {
+    "id": "S05",
+    "scene": "fill_cv",
+    "text": "Tiếp theo, tại ô Nội dung yêu cầu, người dùng nhập nội dung cần soạn."
+  },
+  {
+    "id": "S06",
+    "scene": "config_cv",
+    "text": "Ở phần cấu hình, chọn Loại công văn là Đôn đốc, Phong cách Trang trọng, và Độ dài Vừa."
+  },
+  {
+    "id": "S07",
+    "scene": "run_cv",
+    "text": "Người dùng nhấn nút Soạn thảo, rồi chờ hệ thống trả kết quả."
+  },
+  {
+    "id": "S08",
+    "scene": "result_cv",
+    "text": "Khi đã có kết quả, người dùng có thể xem nội dung công văn, sao chép hoặc tải file về máy."
+  },
+  {
+    "id": "S09",
+    "scene": "open_phan_tich",
+    "text": "Trường hợp thứ hai: đơn vị cần phân tích bảng chỉ tiêu kinh tế xã hội. Người dùng tìm và mở công cụ Phân tích dữ liệu và tạo báo cáo."
+  },
+  {
+    "id": "S10",
+    "scene": "upload_pt",
+    "text": "Tại phần Dữ liệu, người dùng tải bảng số liệu chỉ tiêu chín tháng của xã, rồi chờ hệ thống quét xong."
+  },
+  {
+    "id": "S11",
+    "scene": "fill_pt",
+    "text": "Tiếp theo, tại ô Yêu cầu phân tích, người dùng nhập nội dung cần phân tích."
+  },
+  {
+    "id": "S12",
+    "scene": "config_pt",
+    "text": "Ở phần cấu hình, chọn Định dạng kết quả là Bảng, và Mô tả biểu đồ là Có."
+  },
+  {
+    "id": "S13",
+    "scene": "run_pt",
+    "text": "Người dùng nhấn nút Phân tích, rồi chờ hệ thống trả kết quả."
+  },
+  {
+    "id": "S14",
+    "scene": "result_pt",
+    "text": "Khi đã có kết quả, người dùng có thể xem báo cáo, sao chép hoặc tải file về máy."
+  },
+  {
+    "id": "S15",
+    "scene": "outro",
+    "text": "Đó là hướng dẫn chức năng Công cụ trên Lumina với hai công cụ minh họa. Xin cảm ơn quý vị đã theo dõi."
+  }
+]

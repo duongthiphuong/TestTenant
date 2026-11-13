@@ -1,0 +1,16 @@
+UBND TINH ABC
+SO NOI VU
+So: 12/SNV-VP
+V/v: Trien khai ke hoach kiem thu noi bo
+
+Kinh gui: Cac phong ban chuyen mon.
+
+Can cu Nghi dinh 30/2020/ND-CP ve cong tac van thu,
+So Noi vu yeu cau cac don vi ra soat quy trinh xu ly cong van den/di trong thang 11/2026,
+bao cao tien do truoc ngay 20/11/2026.
+
+Noi nhan: Nhu tren; Luu VT.
+Giam doc
+Nguyen Van A
+
+(QA-AUTOTEST-CC-CHINHTA: cố ý thiếu dấu / thể thức thiếu thành phần để tool soi.)

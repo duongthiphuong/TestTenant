@@ -181,3 +181,30 @@ Nguồn: `../docs/yeu-cau-bo-sung-mau-vb-va-ca-nhan-hoa.md` · Plan: `../docs/PL
 - **Vấn đề:** Môi trường đích có được phép probe macro/mã độc và tải xuất đồng thời không? (liên quan Q-LUM-18)
 - **Ảnh hưởng:** B9–B10 — mặc định **không chạy** đến khi đồng ý rõ
 - **Cần ai trả lời:** PO / QA lead
+
+---
+
+## Công cụ `/cong-cu` — YC mới 2026-11-10
+
+Nguồn: `../docs/yeu-cau-cong-cu.md` · Blueprint: `../docs/BLUEPRINT-CONG-CU.md` · Đã chốt phạm vi + cách test: `../decisions.md` D-05.
+
+### Q-LUM-32 · Ai được CRUD / cấu hình portal-tools?
+- **Điền vào:** `README.md` §2 hoặc §3 dòng Công cụ — cột quyền
+- **Phát sinh:** chốt QA «hỏi Dev» khi phân tích `/cong-cu`
+- **Vấn đề:** User thường chỉ chạy tool (`can_edit/can_delete=false` trên probe). Ai tạo/sửa/xoá tool hệ thống, seed_key, gắn lĩnh vực? Có API admin không?
+- **Ảnh hưởng:** case quản trị catalog; cleanup phiên/lịch sử
+- **Cần ai trả lời:** Dev
+
+### Q-LUM-33 · Cách đo «tỉ lệ chính xác» và ngưỡng PASS/FAIL
+- **Điền vào:** `decisions.md` + rubric trong `testdata/cong-cu/`
+- **Phát sinh:** QA yêu cầu đánh giá tỉ lệ chính xác sau khi chạy tool
+- **Vấn đề:** So với gold answer nào? % ý chính / không bịa / đúng thể thức? Ngưỡng bao nhiêu mới PASS? (`K-01` — không tự chọn ngưỡng)
+- **Ảnh hưởng:** mọi case CCT chất lượng nội dung — thiếu thì chỉ thu artifact, cột chất lượng = BLOCKED
+- **Cần ai trả lời:** PO / QA lead
+
+### Q-LUM-34 · Inventory control cấu hình từng tool
+- **Điền vào:** blueprint / sheet Công cụ — cột «form»
+- **Phát sinh:** QA yêu cầu mix đủ mức×định dạng cho **mọi** tool; UI Tóm tắt có 4×4, tool khác có thể khác
+- **Vấn đề:** Tool nào cùng bộ mức độ+định dạng? Tool nào form khác (thiếu mức, thêm field…)?
+- **Ảnh hưởng:** số case DT đợt 2 (~47 tool); gen sai form = case ảo
+- **Cần ai trả lời:** Dev (hoặc QA dò UI trước khi gen đợt 2)

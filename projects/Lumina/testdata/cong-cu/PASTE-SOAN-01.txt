@@ -1,0 +1,12 @@
+Hãy soạn công văn của Sở Nội vụ tỉnh ABC gửi các phòng ban chuyên môn.
+
+Nội dung yêu cầu:
+- Triển khai rà soát quy trình xử lý công văn đến/đi trong tháng 11/2026.
+- Báo cáo tiến độ về Văn phòng Sở trước ngày 20/11/2026.
+- Phân công đầu mối theo dõi, không để chậm hạn.
+
+Căn cứ: Nghị định 30/2020/NĐ-CP về công tác văn thư; kế hoạch công tác năm 2026 của Sở.
+Người ký: Giám đốc Nguyễn Văn A.
+Nơi nhận: Các phòng ban; Lưu VT, VP.
+
+Tiền tố kiểm thử: QA-AUTOTEST-CC-SOAN.

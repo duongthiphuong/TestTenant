@@ -1,0 +1,11 @@
+QA-AUTOTEST-CC-KICHBAN-SK
+
+Thông tin sự kiện/hội thảo:
+- Tên: Hội thảo triển khai chuyển đổi số hành chính quý IV/2026
+- Thời gian: 08h30–11h30 ngày 25/11/2026
+- Địa điểm: Hội trường tầng 3
+- Thành phần: lãnh đạo đơn vị, trưởng phòng, đại diện bộ phận một cửa
+- Mục tiêu: thống nhất lộ trình, giao nhiệm vụ, ghi nhận rủi ro
+- Mong muốn kịch bản: khai mạc → báo cáo → thảo luận → kết luận
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-KICHBAN-SK.

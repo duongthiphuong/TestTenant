@@ -1,0 +1,8 @@
+QA-AUTOTEST-CC-BCKD
+
+Yêu cầu / ghi chú cho báo cáo tình hình kinh doanh:
+- Nhấn mạnh biến động doanh thu, số hộ kinh doanh mới và kiểm tra ATTP trong kỳ
+- Đề xuất 2–3 giải pháp ngắn hạn
+- Giọng văn hành chính, có số liệu minh họa nếu file đính kèm đủ
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-BCKD.

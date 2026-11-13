@@ -1,0 +1,10 @@
+QA-AUTOTEST-CC-THUDN
+
+Nội dung thư đối ngoại & hợp tác:
+- Mục đích: mời đối tác tham dự hội thảo hợp tác phát triển kinh tế địa phương
+- Thời gian dự kiến: 09h00 ngày 15/12/2026
+- Địa điểm: Trung tâm hội nghị tỉnh
+- Mong muốn: phản hồi xác nhận trước ngày 05/12/2026
+- Giọng văn trang trọng, thân thiện hợp tác
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-THUDN.

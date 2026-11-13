@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-BCCI
+
+Nội dung báo cáo công tác cần soạn:
+- Kỳ báo cáo: quý III/2026
+- Kết quả chính: hoàn thành 85% chỉ tiêu giao; 3 nhiệm vụ trọng tâm đúng hạn
+- Tồn tại: tiến độ giải ngân chậm ở 2 dự án; thiếu nhân sự chuyên môn
+- Phương hướng quý IV: đẩy giải ngân, bổ sung nhân sự, rà soát KPI tuần
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-BCCI.

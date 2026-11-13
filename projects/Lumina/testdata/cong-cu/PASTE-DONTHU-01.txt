@@ -1,0 +1,9 @@
+QA-AUTOTEST-CC-DONTHU
+
+Thông tin thêm về đơn thư khiếu nại (mẫu QA):
+- Người gửi: công dân A (mã QA-AUTOTEST)
+- Nội dung tóm tắt: phản ánh chậm giải quyết hồ sơ đất đai tại UBND cấp xã
+- Mong muốn: được hướng dẫn quy trình, thời hạn còn lại, và đầu mối tiếp nhận
+- Ghi chú: dùng kèm file đơn thư mẫu CC-CV-01.docx
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-DONTHU — đợt Công cụ Xử lý đơn thư.

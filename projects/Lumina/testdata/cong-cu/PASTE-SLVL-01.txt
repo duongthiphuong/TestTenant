@@ -1,0 +1,8 @@
+QA-AUTOTEST-CC-SLVL
+
+Yêu cầu phân tích số liệu lĩnh vực phụ trách:
+- Tóm tắt biến động chính trong kỳ
+- Chỉ ra 3 điểm bất thường / rủi ro
+- Đề xuất hành động ngắn hạn cho đơn vị chuyên môn
+
+Ghi chú QA: tiền tố QA-AUTOTEST-CC-SLVL.
