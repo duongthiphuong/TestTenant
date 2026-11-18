@@ -121,12 +121,18 @@ module.exports = {
   ],
 
   'Biểu mẫu': [
-    c(G(8302), 'HKG_LT_8302', 'Sửa biểu mẫu thì vẫn thấy tệp mẫu PDF đã đính kèm lúc tạo', 'P2',
-      [DN_ADMIN, '- Mở `/admin/dynamic-forms`', FX_PRE],
+    c(G(8302), 'HKG_LT_8302', 'Sửa biểu mẫu thì vẫn thấy tệp mẫu PDF đã đính kèm lúc tạo; màn không trắng', 'P2',
+      [DN_ADMIN, '- Mở `/admin/identity/dynamic-forms` (Quản trị hệ thống › Biểu mẫu › Danh sách mẫu)', FX_PRE],
       TD_MOI + ' · tên ' + TEN('LT_8302') + ' · PDF ' + FX + 'valid/valid_pdf_1KB.pdf`',
-      ['Thêm mới biểu mẫu, nhập đủ thông tin, đính kèm PDF hợp lệ, bấm Lưu', 'Ở danh sách, bấm Sửa đúng biểu mẫu vừa tạo', 'Đọc trường Tệp mẫu', 'Không chọn file mới, đóng form'],
-      { 3: 'Thấy tên file PDF đã lưu, xem hoặc tải được file hiện tại. Trường trống như chưa có file → Failed (ADO #8302). ' + DON_BM },
-      'EP', 'Positive', 'ADO #8302'),
+      ['Mở Danh sách mẫu', 'Thêm mới biểu mẫu, nhập đủ thông tin, đính kèm PDF hợp lệ, bấm Lưu', 'Ở danh sách, bấm Sửa đúng biểu mẫu vừa tạo', 'Đọc trường Tệp mẫu', 'Không chọn file mới, đóng form'],
+      { 1: 'Màn load có layout/danh sách/toolbar — không trắng tinh (miss sếp #13)', 4: 'Thấy tên file PDF đã lưu, xem hoặc tải được file hiện tại. Trường trống như chưa có file → Failed (ADO #8302). ' + DON_BM },
+      'EP', 'Positive', 'ADO #8302 · CASE-LIST 20261118 · URL identity/dynamic-forms'),
+    c('Miss sếp 18/11', 'HKG_BM_01', 'Quản trị hệ thống › Biểu mẫu → Danh sách mẫu có UI; mở thiết kế không trắng', 'P0',
+      [DN_ADMIN, '- Menu «Quản trị hệ thống» › «Biểu mẫu» (Danh sách mẫu)'],
+      'URL đúng: `/admin/identity/dynamic-forms` (QA xác nhận 18/11). Không dùng `/admin/dynamic-forms` (route sai / Not found — lỗi phép đo)',
+      ['Mở `/admin/identity/dynamic-forms` (hoặc bấm menu Quản trị hệ thống › Biểu mẫu)', 'Đọc tiêu đề/danh sách mẫu', 'Bấm Thêm mới hoặc Sửa / Thiết kế một mẫu (đúng nút sếp gọi «thiết kế biểu mẫu»)', 'Đọc màn sau click + console'],
+      { 1: 'Màn Danh sách mẫu load được, không Not found / không trắng', 2: 'Có lưới hoặc empty rõ ràng', 3: 'Màn thiết kế/form không trắng tinh (miss sếp #13). Trắng sau click → Failed', 4: 'Không fatal console / 5xx' },
+      'UI', 'UI', 'miss sếp #13 · CASE-LIST 20261118 · QA 18/11 URL identity/dynamic-forms'),
   ],
 
   'Ứng dụng': [

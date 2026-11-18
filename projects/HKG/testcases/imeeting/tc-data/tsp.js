@@ -276,9 +276,9 @@ module.exports = [
   k('HKG_TSP_89', 'Người tham gia: danh sách gồm cá nhân, nhóm, đơn vị, trừ chủ trì và thư ký đã chọn', P, TD_HIENCO,
     [MOFORM, 'Chủ trì = QA-AUTOTEST Chủ trì, Thư ký = QA-AUTOTEST Thư ký', 'Mở ô Người tham gia, cuộn hết, ghi các loại mục'],
     GHI('Q-HKG-53', 'đơn vị/nhóm trong Người tham gia') + '; ghi có còn chủ trì/thư ký trong danh sách không (CHNND_68)', 'Business rule'),
-  k('HKG_TSP_90', 'Người tham gia: chọn 3 người → 3 thẻ; Lưu, mở lại đúng 3', P, TD_PHIEN('TSP_90') + ' · Người tham gia: QA-AUTOTEST Thành viên, QA-AUTOTEST Người được ủy quyền, QA-AUTOTEST Người duyệt TL',
-    [MOFORM, DU('TSP_90') + '; Người tham gia chọn 3 người như Test Data', 'Bấm «Lưu»', MOSUA('TSP_90')],
-    { 2: '3 thẻ hiện đủ tên', 4: 'Đúng 3 người (CHNND_71); ' + SC }, 'Positive'),
+  k('HKG_TSP_90', 'Người tham gia: chọn 3 người → 3 thẻ (có metadata phân biệt); Lưu, mở lại đúng 3', P, TD_PHIEN('TSP_90') + ' · Người tham gia: QA-AUTOTEST Thành viên, QA-AUTOTEST Người được ủy quyền, QA-AUTOTEST Người duyệt TL',
+    [MOFORM, DU('TSP_90') + '; Người tham gia chọn 3 người như Test Data', 'Đọc từng thẻ: tên + chức vụ/đơn vị nếu UI hiện', 'Bấm «Lưu»', MOSUA('TSP_90')],
+    { 2: '3 thẻ hiện đủ tên', 3: 'Mỗi thẻ đọc được tên; nếu có chức vụ/đơn vị thì không trống vô nghĩa (miss sếp #5 — chi tiết cứng ở HKG_TSP_165 / Q-HKG-274)', 5: 'Đúng 3 người (CHNND_71); ' + SC }, 'Positive'),
   k('HKG_TSP_91', 'Người tham gia để trống vẫn lưu', P, TD_PHIEN('TSP_91'),
     [MOFORM, DU('TSP_91'), 'Bấm «Lưu»'], { 3: 'Lưu thành công (CHNND_70); ' + SC }, 'Positive'),
   k('HKG_TSP_92', 'Người tham gia: gõ tìm cá nhân / đơn vị', P, TD_HIENCO,
@@ -312,8 +312,8 @@ module.exports = [
   k('HKG_TSP_103', '«Chi tiết thành phần tham dự» sau khi chọn → đủ người, không sửa được trong đó', P, TD_HIENCO,
     [MOFORM, 'Chủ trì = «QA-AUTOTEST Chủ trì», Thư ký = «QA-AUTOTEST Thư ký», Người tham gia = «QA-AUTOTEST Thành viên», Người hỗ trợ = «QA-AUTOTEST Hỗ trợ»', 'Bấm «Chi tiết thành phần tham dự»', 'Thử sửa / xóa trong danh sách', 'Bấm «Đóng»'],
     { 3: 'Đủ 4 người kèm vai trò (CHNND_93)', 4: 'Không sửa được (CHNND_94)' }, 'Positive'),
-  k('HKG_TSP_104', '15 người tham gia → thẻ xuống dòng, không vỡ giao diện', P, TD_HIENCO,
-    [MOFORM, 'Người tham gia chọn 15 mục'], { 2: 'Thẻ xuống dòng / thu gọn «+n», modal không tràn ngang' }, 'Boundary'),
+  k('HKG_TSP_104', '15 người tham gia → thẻ xuống dòng, không vỡ giao diện; không card chiếm nửa form', P, TD_HIENCO,
+    [MOFORM, 'Người tham gia chọn 15 mục', 'Chụp vùng Thành phần'], { 2: 'Thẻ xuống dòng / thu gọn «+n», form/modal không tràn ngang', 3: 'Card không phình trống chiếm nửa vùng Thành phần (miss sếp #5 — ngưỡng chi tiết Q-HKG-274)' }, 'Boundary'),
 
   // ───────── UC-09 Công tắc & Email ─────────
   k('HKG_TSP_105', 'Form Thêm phiên không còn công tắc «Chuẩn bị tài liệu sau khi công bố»', P, TD_HIENCO,
@@ -508,3 +508,41 @@ module.exports.push(require('./_chung').c(
   'Phát sinh',
   'L-43 · ADO #8367'
 ));
+
+// Miss sếp 18/11 — form tạo phiên (CASE-LIST 20261118, QA duyệt «tất cả»). UI-only; không seed API thay form.
+const _c = require('./_chung').c;
+module.exports.push(
+  _c('Miss sếp 18/11', 'HKG_TSP_165', 'Card Người tham gia hiện chức vụ + đơn vị; mật độ không trống lớn', 'P1',
+    P.concat(['- Có ≥2 user khác chức vụ/đơn vị để chọn (vd QA-AUTOTEST Thành viên và user đơn vị khác nếu có); thiếu → Blocked K-02']),
+    TD_HIENCO + ' · chờ Q-HKG-274 cho ngưỡng mật độ cứng',
+    [MOFORM, 'Chọn ≥2 Người tham gia khác đơn vị/chức vụ', 'Đọc từng card', 'Chụp vùng Thành phần'],
+    { 2: 'Mỗi card hiện tên', 3: GHI('Q-HKG-274', 'bắt buộc chức vụ+đơn vị trên card? mật độ theo mock?') + '; sau khi chốt: thiếu field bắt buộc hoặc card phình trống → Failed (miss sếp #5)' },
+    'UI', 'UI', 'miss sếp #5 · Q-HKG-274'),
+  _c('Miss sếp 18/11', 'HKG_TSP_166', 'Khung giờ trong ngày theo phòng: slot bận khác trống; kéo được hoặc chỉ còn 1 dòng text', 'P1',
+    P.concat([PRE_PHONG, '- Có phiên nền cùng phòng ngày mai 09:00–11:00 tiêu đề `QA-AUTOTEST TSP_166 ROOM <RUN_ID>` (tạo rồi dọn cùng case)']),
+    TD_MOI + ' · phòng trùng phiên nền · chờ Q-HKG-275',
+    ['Tạo phiên nền ROOM cùng phòng ngày mai 09:00–11:00 → Lưu (hoặc dùng API chỉ khi UI tạo nền fail — ghi rõ)', MOFORM, 'Chọn đúng phòng của phiên nền', 'Đọc thanh/khung giờ trong ngày', 'Thử kéo chọn khoảng trống'],
+    { 4: GHI('Q-HKG-275', 'heatmap đỏ/xám + kéo, hay tạm 1 dòng text?') + '; sau chốt: control kéo giả không hoạt động mà vẫn hiện → Failed (miss sếp #6); ' + SC },
+    'UI', 'UI', 'miss sếp #6 · Q-HKG-275'),
+  _c('Miss sếp 18/11', 'HKG_TSP_167', 'Thêm nội dung trên form tạo mới (UI) → Lưu → mở lại thấy ND', 'P0',
+    P, TD_PHIEN('TSP_167') + ' · ND1 ngày mai 09:00–10:00 · chỉ UI `/admin/meetings/new` hoặc «Thêm mới»',
+    [MOFORM, DU('TSP_167'), TAB_ND + '; bấm «Thêm nội dung»', THEM_ND(1, '09:00–10:00'), 'Bấm «Lưu» (hoặc «Lưu nháp»)', MOSUA('TSP_167') + ' → ' + TAB_ND],
+    { 3: 'Khối ND hiện đủ ô (không đứng im — miss sếp #7)', 5: 'Lưu thành công', 6: 'Có ND1 đúng tiêu đề và giờ; ' + SC },
+    'EP', 'Happy path', 'miss sếp #7 · bổ sung HKG_TSP_114'),
+  _c('Miss sếp 18/11', 'HKG_TSP_168', 'Tab Tài liệu lúc tạo phiên: gán Người duyệt TL → Lưu → mở lại còn đúng', 'P0',
+    P.concat(['- User `nguoi_duyet_tl` / QA-AUTOTEST Người duyệt TL tồn tại (D-42: nên thêm vào thành phần nếu UI yêu cầu)']),
+    TD_PHIEN('TSP_168') + ' · Người duyệt = QA-AUTOTEST Người duyệt TL',
+    [MOFORM, DU('TSP_168') + '; thêm Người duyệt TL vào thành phần nếu form yêu cầu', 'Mở tab Tài liệu (hoặc cấu hình TL)', 'Chọn / gán Người duyệt tài liệu theo Test Data', 'Bấm «Lưu»', MOSUA('TSP_168') + ' → tab Tài liệu, đọc Người duyệt'],
+    { 3: 'Chọn được người duyệt (không đứng im — miss sếp #8)', 4: 'Lưu thành công', 5: 'Người duyệt còn đúng; ' + SC },
+    'EP', 'Happy path', 'miss sếp #8 · D-42'),
+  _c('Miss sếp 18/11', 'HKG_TSP_169', 'Tạo phiếu trong form phiên → tab Xem trước liệt kê đúng phiếu', 'P0',
+    P, TD_PHIEN('TSP_169') + ' · phiếu tiêu đề `QA-AUTOTEST TSP_169 <RUN_ID> PLQ`',
+    [MOFORM, DU('TSP_169'), 'Tab Phiếu lấy ý kiến → tạo phiếu theo Test Data (đủ field tối thiểu) → Hoàn thành/Lưu phiếu trong form', 'Mở tab «Xem trước»', 'Đọc danh sách phiếu / nội dung xem trước'],
+    { 3: 'Phiếu nằm trong tab Phiếu', 4: 'Tab Xem trước cũng thấy phiếu vừa tạo (thiếu → Failed, miss sếp #9)', 5: SC },
+    'EP', 'Happy path', 'miss sếp #9'),
+  _c('Miss sếp 18/11', 'HKG_TSP_170', 'Tạo biểu quyết/phiếu khi phiên chưa Lưu → thoát không lưu → xóa phiếu/thông báo không lỗi', 'P0',
+    P, TD_MOI + ' · phiếu `QA-AUTOTEST TSP_170 <RUN_ID> ORPHAN` · không Lưu phiên',
+    [MOFORM, 'Không bấm Lưu phiên', 'Trong form: tạo biểu quyết/phiếu ORPHAN đủ field → lưu phiếu', 'Đóng/thoát form phiên không lưu phiên', 'Mở Danh sách phiếu / biểu quyết, tìm ORPHAN', 'Nếu còn: Xóa → quan sát', 'Click thông báo liên quan (nếu có)'],
+    { 2: 'Ghi nhận: chặn tạo khi chưa có id phiên **hoặc** tạo được phiếu độc lập', 5: 'Nếu phiếu tồn tại: xóa được, không 5xx/trắng trang (miss sếp #11)', 6: 'Thông báo mở màn hợp lệ, không crash; ' + require('./_chung').sauCase('xóa phiếu «QA-AUTOTEST TSP_170…» nếu còn; không có phiên cần xóa') },
+    'EG', 'Error handling', 'miss sếp #11')
+);

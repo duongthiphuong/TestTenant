@@ -48,9 +48,10 @@ const CASES = [
       ['Bấm nút Back của trình duyệt', 'Về URL `/admin`, thẻ ' + PH('TCH_02') + ' vẫn hiện, không về trang đăng nhập, không trắng trang'],
       DON('TCH_02')], 'Positive'),
 
-  t('HKG_TCH_03', 'Link / nút khác trên Trang chủ (xem tất cả, chuyển lịch, ô số liệu…): bấm từng cái → mở đúng màn đích, ghi URL', [PRE_DN('chu_tri'), QUY_UOC, NET], KHONG_TAO,
+  t('HKG_TCH_03', 'Link / nút khác trên Trang chủ (xem tất cả, chuyển lịch, ô số liệu…): bấm từng cái → mở đúng màn đích, ghi URL; khối Lối tắt căn hàng', [PRE_DN('chu_tri'), QUY_UOC, NET], KHONG_TAO,
     [[VAO_TC('chu_tri'), 'URL `/admin`'],
       ['Liệt kê mọi link / nút / ô bấm được trong vùng nội dung Trang chủ (không tính menu trái, header, thẻ phiên): chép chữ nhãn và `href` (F12 › Inspect)', 'Nhãn đã quan sát [Observed KS 2026-10-09]: «Xem tất cả» (khối «Phiên họp hôm nay»), «Xem tất cả» (khối «Phiên họp sắp tới»), thẻ «Lối tắt» (Lịch cá nhân · Danh sách phiên họp · Tải ứng dụng; admin_A thêm QL lịch đơn vị, quan_ly thêm Lịch họp đơn vị); URL đích (`href`) chưa quan sát. ' + GHI('Q-HKG-237', 'đích của các control ngoài thẻ phiên và control nào khác') + '. Không có control nào → ghi «Trang chủ không có link khác», case coi như không áp dụng'],
+      ['Quan sát khối «Lối tắt» (viewport 1440×900, zoom 100%)', 'Các ô Lối tắt thẳng hàng, không chồng chữ / tràn khung / lệch baseline rõ (miss sếp 18/11 #2). Lệch → Failed kèm ảnh crop'],
       ['Bấm lần lượt từng link / nút trong danh sách; sau mỗi lần chép URL đích và tiêu đề màn rồi bấm Back', 'Mỗi cái cho một kết quả đo được (đổi URL, mở popup hoặc mở tab mới): chép URL / tiêu đề đích. Không 5xx, không trắng trang, Network không có 4xx / 5xx do chính cú bấm. Đích không nằm dưới `/admin/…` hoặc trùng Trang chủ → ghi nhận, không Failed; route lạ cho trang trắng → ghi nhận (IMPACT §3, SM_86)'],
       ['Với từng link: đối chiếu nhãn với màn đích (nhãn «xem tất cả» phải sang danh sách; nhãn «lịch» phải sang lịch)', 'Nhãn và màn đích cùng nghĩa; lệch → ghi nhận ' + SPEC_MM]], 'Exploratory'),
 
@@ -91,9 +92,10 @@ const CASES = [
       ['Chép nguyên văn chữ ở trạng thái rỗng (thông báo, hình minh họa, hướng dẫn) nếu có', 'Chữ khác chữ đã quan sát → ghi nhận chữ thật, không Failed (spec không quy định); ' + GHI('Q-HKG-237', 'chữ trạng thái rỗng ngoài hai câu đã quan sát (vd khi ô thống kê khác 0 mà không có thẻ)') + '; ' + CT]], 'Boundary'),
 
   // ───────── UC-02 Menu trái theo vai trò ─────────
-  t('HKG_TCH_09', 'admin_A: menu trái đủ Trang chủ · Quản lý phiên họp (6 mục con) · Quản lý phiếu (3 mục con) · Thư viện tài liệu · QL lịch đơn vị · Tải ứng dụng', [DN_ADMIN], KHONG_TAO,
+  t('HKG_TCH_09', 'admin_A: menu trái đủ Trang chủ · Quản lý phiên họp (6 mục con) · Quản lý phiếu (3 mục con) · Thư viện tài liệu · QL lịch đơn vị · Tải ứng dụng; nhãn không bị cắt `…`', [DN_ADMIN], KHONG_TAO,
     [[MO_TC, 'URL `/admin`'],
-      [MO_NHOM, 'Đủ: ' + MENU_ADMIN + ' (Observed KS 2026-10-08: wave 6 §6 «QL lịch đơn vị», wave 5 §1.1 «Quản lý phiếu»). ' + MENU_OBS_ADMIN + '. Mục nào hiện chữ khác → ghi nhận ' + SPEC_MM + '; ' + CT]], 'Positive'),
+      [MO_NHOM, 'Đủ: ' + MENU_ADMIN + ' (Observed KS 2026-10-08: wave 6 §6 «QL lịch đơn vị», wave 5 §1.1 «Quản lý phiếu»). ' + MENU_OBS_ADMIN + '. Mục nào hiện chữ khác → ghi nhận ' + SPEC_MM + '; ' + CT],
+      ['Sidebar mở đủ (không thu gọn); đọc từng nhãn mục/con', 'Không mục nào bị truncate thành `…` / cắt chữ không đọc được (miss sếp 18/11 #1). Có `…` → Failed + ảnh']], 'Positive'),
 
   t('HKG_TCH_10', 'chu_tri: menu trái chỉ có Trang chủ · Quản lý phiên họp (Phiên họp, Lịch họp cá nhân) · Quản lý phiếu (Phiếu lấy ý kiến, Phiếu của tôi) · Thư viện tài liệu · Tải ứng dụng; không có mục quản trị', [PRE_DN('chu_tri'), '- Phạm vi: case chỉ kiểm mục hiện trên menu; ' + MENU_PQ], KHONG_TAO,
     [[MO_TC, 'URL `/admin`'],
@@ -121,10 +123,10 @@ const CASES = [
       [MO_NHOM + ' (nguoi_uy_quyen)', MENU_KPA],
       ['So bốn bộ menu đã chép với nhau và với thanh_vien (HKG_TCH_11)', 'Bốn bộ giống nhau ở mọi mục; ' + MENU_OBS_KPA + '. Mục khác → ghi nhận kèm tài khoản, ' + SPEC_MM]], 'Positive'),
 
-  t('HKG_TCH_14', 'admin_A bấm lần lượt từng mục menu → đúng route `/admin/…` và tiêu đề màn; mục đang chọn được làm nổi bật; ghi nhận mở / đóng nhóm menu con', [DN_ADMIN, NET], KHONG_TAO,
+  t('HKG_TCH_14', 'admin_A bấm lần lượt từng mục menu → đúng route `/admin/…` và tiêu đề màn; mục đang chọn được làm nổi bật; nhãn menu không cắt `…`', [DN_ADMIN, NET], KHONG_TAO,
     [[MO_TC, 'URL `/admin`, mục «Trang chủ» được làm nổi bật'],
-      ['Bấm lần lượt: Phiên họp · Loại phiên họp · Phòng họp · Khách mời · Lịch họp cá nhân · Lịch họp đơn vị · Mẫu phiếu · Phiếu lấy ý kiến · Phiếu của tôi · Thư viện tài liệu · QL lịch đơn vị; sau mỗi cú bấm chép URL và tiêu đề màn', 'URL theo IMPACT §1: `/admin/meetings`, `/admin/meetings/types`, `/admin/meetings/rooms`, `/admin/meetings/guests`, `/admin/meetings/scheduler`, `/admin/meetings/scheduler-organization`, `/admin/votings`, `/admin/votings/surveys` (tiêu đề «Danh sách phiếu lấy ý kiến»), `/admin/document-library`, `/admin/organization-unit-calendar-managers`; `/admin/votings/my` («Phiếu của tôi», Observed KS 2026-10-08, wave 5 §1.1; `admin_A` chưa quan sát — chép URL). Mục khác URL dự kiến → ' + SPEC_MM + '; màn trắng hoặc 5xx → Failed'],
-      ['Sau mỗi cú bấm đọc mục menu đang được làm nổi bật', 'Mục vừa bấm được làm nổi bật (đổi nền hoặc chữ), các mục khác không; nhóm chứa mục đó đang mở'],
+      ['Bấm lần lượt: Phiên họp · Loại phiên họp · Phòng họp · Khách mời · Lịch họp cá nhân · Lịch họp đơn vị · Mẫu phiếu · Phiếu lấy ý kiến · Phiếu của tôi · Thư viện tài liệu · QL lịch đơn vị · Tải ứng dụng (nếu có); sau mỗi cú bấm chép URL và tiêu đề màn', 'URL theo IMPACT §1: `/admin/meetings`, `/admin/meetings/types`, `/admin/meetings/rooms`, `/admin/meetings/guests`, `/admin/meetings/scheduler`, `/admin/meetings/scheduler-organization`, `/admin/votings`, `/admin/votings/surveys` (tiêu đề «Danh sách phiếu lấy ý kiến»), `/admin/document-library`, `/admin/organization-unit-calendar-managers`; `/admin/votings/my` («Phiếu của tôi», Observed KS 2026-10-08, wave 5 §1.1; `admin_A` chưa quan sát — chép URL). Mục khác URL dự kiến → ' + SPEC_MM + '; màn trắng hoặc 5xx → Failed'],
+      ['Sau mỗi cú bấm đọc mục menu đang được làm nổi bật và chữ nhãn đầy đủ', 'Mục vừa bấm được làm nổi bật (đổi nền hoặc chữ), các mục khác không; nhóm chứa mục đó đang mở; nhãn không bị `…`'],
       ['Bấm tiêu đề nhóm «Quản lý phiên họp» rồi «Quản lý phiếu» khi đang mở', 'Ghi nhận nhóm đóng lại hay giữ nguyên, mục đang chọn còn nổi bật hay không (không có đặc tả — chỉ chấm sàn: ' + 'không 5xx, không trắng trang)']], 'Positive'),
 
   // ───────── UC-03 Menu người dùng ─────────
@@ -296,6 +298,21 @@ const CASES = [
     [[VAO_SAN('chu_tri'), 'URL `/admin`'],
       ['Bấm ' + W.MO_PHIEN, 'URL `/admin/meetings`'],
       ['Bấm logo hoặc tên hệ thống ở góc trái header', 'URL `/admin`, mục «Trang chủ» được làm nổi bật. Không có logo / tên bấm được → ghi nhận, không Failed (chưa quan sát, R-75)']], 'Positive'),
+
+  // ───────── Miss sếp 18/11 — visual Trang chủ (CASE-LIST 20261118, QA duyệt «tất cả») ─────────
+  t('HKG_TCH_36', 'Menu trái (sidebar mở đủ): mọi nhãn mục/con đọc đủ, không truncate `…`', [DN_ADMIN], KHONG_TAO,
+    [[MO_TC, 'URL `/admin`; sidebar đang mở đủ (không thu gọn)'],
+      [MO_NHOM, 'Chép đủ bộ mục'],
+      ['Đọc từng nhãn mục và mục con; chụp sidebar', 'Không mục nào hiện `…` hoặc cắt giữa từ khiến không đọc được tên đầy đủ. Có cắt → Failed (miss sếp #1)']], 'UI'),
+
+  t('HKG_TCH_37', 'Khối Lối tắt trên Trang chủ: căn hàng, không chồng/tràn; bấm từng lối → đúng URL', [DN_ADMIN, NET], KHONG_TAO,
+    [[MO_TC, 'URL `/admin`; viewport 1440×900, zoom 100%'],
+      ['Chụp và đọc khối «Lối tắt»', 'Các ô thẳng hàng, không chồng chữ, không tràn khung (miss sếp #2). Lệch → Failed'],
+      ['Bấm lần lượt từng lối tắt; sau mỗi lần chép URL rồi Back về `/admin`', 'Mỗi lối mở màn hợp lệ, không 5xx, không trắng trang; nhãn khớp đích']], 'UI'),
+
+  t('HKG_TCH_38', 'Trang chủ 1440×900: vùng hero + thống kê + lối tắt + phiên hôm nay — ghi nhận có bắt buộc scroll dọc không', [DN_ADMIN], KHONG_TAO,
+    [[MO_TC, 'URL `/admin`; viewport 1440×900, zoom 100%; không mở modal'],
+      ['Đọc `document.documentElement.scrollHeight` vs `clientHeight` (F12); chụp full viewport', 'Nếu design không cho scroll: scrollHeight ≤ clientHeight (+sai số thanh cuộn) → Pass; cần scroll để thấy hết hero/thống kê/lối tắt/phiên hôm nay → Failed (miss sếp #3). Design cho phép scroll → ' + GHI('Q-HKG-237', 'dashboard có được scroll không') + ', chỉ chấm sàn không trắng trang']], 'UI'),
 
 ];
 

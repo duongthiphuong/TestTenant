@@ -91,3 +91,45 @@ Mã `Q-CONGDUC-<nn>` đánh số liên tục, **không dùng lại**.
 - **Điền vào:** `README.md` §4.2 · `account.md` (alias)
 - **Ảnh hưởng:** case DirectTransfer / Unmatched
 - **Cần ai trả lời:** Dev (Minh) hoặc QA thử trên mock
+
+---
+
+## Brainstorm 2026-11-18 — chưa trả lời (trả lời nốt khi khác)
+
+### Q-CONGDUC-15 · Parent `congduclangson` chỉ xem báo cáo hay được tạo giao dịch thay con?
+- **Điền vào:** `README.md` §4 · `decisions.md`
+- **Cần ai trả lời:** PO / Dev
+
+### Q-CONGDUC-16 · Công đức online ghi sổ ở đâu: tenant con / parent / Penny / cả ba?
+- **Điền vào:** `README.md` §4.1
+- **Cần ai trả lời:** Dev (Minh) / PO
+
+### Q-CONGDUC-17 · Server kiosk có chung hệ / DB với portal di tích không?
+- **Điền vào:** `README.md` §1 · §6
+- **Cần ai trả lời:** Dev / PO
+
+### Q-CONGDUC-18 · «Hòm công đức» = máy kiosk Inox hay module nhập tay khác? + URL tra cứu phiếu online
+- **Phát sinh:** D-10 xác nhận tra cứu đã có; chưa ghi entry URL. Hòm vs kiosk chưa chốt.
+- **Điền vào:** `README.md` §3 · §4 · D-07
+- **Cần ai trả lời:** PO / Dev
+
+### Q-CONGDUC-19 · QR tĩnh dán tại đền map `custCode`/VAC thế nào so với QR động hóa đơn?
+- **Điền vào:** `README.md` §4.1–4.2
+- **Cần ai trả lời:** Dev (Minh)
+
+### Q-CONGDUC-20 · Công đức **hiện vật** ghi nhận ra sao (không qua NH)?
+- **Điền vào:** `README.md` §4
+- **Cần ai trả lời:** PO / BA
+
+### Q-CONGDUC-21 · `admin` đền = thủ quỹ + bán vé + biên tập hay tách role? Account cấp cha: cùng admin hay chỉ xem?
+- **Liên quan:** Q-CONGDUC-04
+- **Điền vào:** `README.md` §2 · `account.md`
+- **Cần ai trả lời:** PO / Dev
+
+### Q-CONGDUC-22 · Đối soát T+1 (`_TC.dat`) còn trong scope thí điểm sau khi đơn giản hóa tiền mặt/CK (D-08)?
+- **Điền vào:** `README.md` §4 · §11
+- **Cần ai trả lời:** QA / Dev
+
+### Q-CONGDUC-23 · Đợt tới ưu tiên: hiểu lớp B sau họp / vá mock / hay test API kiosk? Kiosk staging URL?
+- **Điền vào:** `README.md` §0 · §6 · §11
+- **Cần ai trả lời:** QA lead / PO

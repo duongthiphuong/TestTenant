@@ -72,5 +72,19 @@ N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ 
 - Trả lời mong muốn: chọn một expected behavior và chỉ rõ nguồn/quyết định nghiệp vụ.
 - **Điền vào:** `projects/HKG/README.md` mục «PLP50 — kiểm handler và chạy lại»; sau khi chốt ghi `decisions.md` và xóa câu hỏi này khỏi `pending/` cùng một lượt.
 
+### Q-HKG-274 · Card người tham gia trên form tạo phiên — mật độ và metadata
+- Khi chọn người tham gia, card có bắt buộc hiện **chức vụ + đơn vị** (để phân biệt trùng tên) không? Kích thước/mật độ card theo mock Revamp nào (thu nhỏ bao nhiêu)?
+- Phát sinh: sếp soi 18/11 — card to, trống; đề xuất thu nhỏ + bổ sung chức vụ/đơn vị.
+- Ảnh hưởng: `HKG_TSP_165`, siết `HKG_TSP_90`/`104`; checklist headed mục 5.
+- Trả lời mong muốn: danh sách field bắt buộc trên card + tham chiếu mock/Figma; hoặc xác nhận chỉ ghi nhận OBSERVED.
+- **Điền vào:** `projects/HKG/README.md` mục walkthrough trước khách 18/11; sau chốt → `decisions.md` + xóa khỏi đây.
+
+### Q-HKG-275 · Thanh «Khung giờ trong ngày» khi tạo phiên — kéo hay chỉ text
+- Ý tưởng gốc: chọn phòng → hiện slot đã dùng (đỏ) / trống (xám) và kéo chọn được. Nếu chưa làm kéo được thì tạm **bỏ control kéo**, chỉ còn 1 dòng text giờ — có đúng hướng product không?
+- Phát sinh: sếp soi 18/11.
+- Ảnh hưởng: `HKG_TSP_166`; checklist headed mục 6; đóng GHI liên quan timeline phòng.
+- Trả lời mong muốn: (A) bắt buộc heatmap+kéo theo phòng · (B) tạm text đến khi có feature · (C) khác — ghi rõ.
+- **Điền vào:** `projects/HKG/README.md` mục walkthrough trước khách 18/11; sau chốt → `decisions.md` + xóa khỏi đây.
+
 ### Khôi phục tài khoản sau đổi domain 22/10/2026
 - [Thiếu cấu hình dv2_user](account-restore-20261022.md). 10 alias vai trò đã khôi phục và xác minh theo D-75; chỉ còn tài khoản đơn vị thứ hai. Điền vào README sau khi có cấu hình.

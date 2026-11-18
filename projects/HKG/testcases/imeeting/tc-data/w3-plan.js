@@ -437,6 +437,7 @@ module.exports = [
         ['Đã điểm danh → chu_tri báo vắng hộ → «Vắng mặt», bộ đếm Đã điểm danh −1, Vắng +1', 'P2', 'TPTD_103'],
         ['thu_ky điểm danh hộ thanh_vien', 'P1', 'TPTD_102 «Chủ trì/thư kí»'],
         ['thu_ky xóa thành phần nguoi_duyet_tl', 'P1', 'TPTD_105 «Chủ trì/thư kí»'],
+        ['thu_ky bấm Kết thúc điểm danh → HTTP 2xx, hết «Trong thời gian điểm danh»', 'P0', 'L-127/#8539 · CASE-LIST 20261029 · HKG_DHP_113'],
       ]),
     ]),
   ]),

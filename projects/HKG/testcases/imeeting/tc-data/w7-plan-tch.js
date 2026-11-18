@@ -101,4 +101,12 @@ module.exports = S('HKG_TCH_', 'Trang chủ', [
       ['Bấm logo / tên hệ thống ở header khi đang ở màn khác → về Trang chủ `/admin`', 'P3', 'checklist 1 (điều hướng) · chưa quan sát logo bấm được'],
     ]),
   ]),
+
+  U('Miss sếp 18/11 — visual trước khách', [
+    B('UI', 'Menu · Lối tắt · Dashboard scroll', [
+      ['Menu trái (sidebar mở đủ): mọi nhãn mục/con đọc đủ, không truncate `…`', 'P1', 'miss sếp #1 · CASE-LIST 20261118'],
+      ['Khối Lối tắt trên Trang chủ: căn hàng, không chồng/tràn; bấm từng lối → đúng URL', 'P1', 'miss sếp #2 · CASE-LIST 20261118'],
+      ['Trang chủ 1440×900: vùng hero + thống kê + lối tắt + phiên hôm nay — ghi nhận / chấm scroll dọc', 'P1', 'miss sếp #3 · CASE-LIST 20261118 · [PENDING Q-HKG-237] nếu design cho scroll'],
+    ]),
+  ]),
 ]);

@@ -216,3 +216,11 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 **Triệu chứng:** Tệp nội dung PE (`MZ`) đổi đuôi `.pdf` vẫn lên lưới / File chờ; tải về còn `MZ` (TVT_48, PLQ_80 `Gia.pdf`, GME_60, TLP_80, TLT_12).
 
 **Vì sao không phải bug:** QA chốt hệ **cho nhận theo đuôi `.pdf`** (D-99). Kỳ vọng cũ «không cho nhận» (D-97) **bãi** cho nhánh PE-as-pdf. Vẫn chặn: đuôi `.exe` thật, đuôi kép `….pdf.exe`, file **0 byte**. Không log lại cùng triệu chứng.
+
+### N-25 · CW18 — toast «Thời gian bắt đầu không được trong quá khứ» khi Lưu tạo phiên
+
+**QA:** 18/11/2026 · không phải bug · không log ADO.
+
+**Triệu chứng:** Form `/admin/meetings/new` mặc định giờ bắt đầu ≈ giờ mở form; bấm Lưu → toast «Thời gian bắt đầu không được trong quá khứ». Runner CW18 từng ghi FAIL (`cw18-residual-…/evidence/07_save.png`).
+
+**Vì sao không phải bug:** Đây là **validate đúng**. Muốn assert «Lưu OK» phải chỉnh giờ bắt đầu **tương lai** rồi mới Lưu. Không lấy toast này làm Application Bug.

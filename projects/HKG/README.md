@@ -1,11 +1,17 @@
 # HKG — Họp không giấy (eCabinet)
 
-> **Hiện trạng cập nhật tới 2026-11-04.** **Tra cứu kết quả:** `results/RUN-STATUS.json` / `RUN-STATUS.csv`
+> **Hiện trạng cập nhật tới 2026-11-18.** **Tra cứu kết quả:** `results/RUN-STATUS.json` / `RUN-STATUS.csv`
 > (sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js`, `--dry-run` xem trước).
 > Đã đối soát chốt QA 27/10 (`qa-status-reconcile-20261027/`, `QA-DECISIONS.json`) và retire case 28/10.
 > Sau 28/10: wave5 phiếu PLP 29/10 (vd `ready-wave5-2026-10-29T06-28-33/` — 3/3 **BLOCKED**, không FAIL);
 > recheck N6 30/10 (`recheck-n6-2026-10-30T04-25-06/`). `EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng.
 > Bộ đồng bộ loại INVALIDATED / JSON rỗng / thiếu fingerprint và giữ chốt QA khi chưa có phép đo mới hơn.
+>
+> **Walkthrough trước khách 18/11 (13 lỗi sếp):** checklist headed
+> [`testcases/CHECKLIST-headed-customer-walkthrough-20261118.md`](testcases/CHECKLIST-headed-customer-walkthrough-20261118.md) ·
+> CASE-LIST đề xuất [`testcases/CASE-LIST-proposed-20261118-miss-bugs-boss.md`](testcases/CASE-LIST-proposed-20261118-miss-bugs-boss.md).
+> ⚠ CHƯA CÓ — [Q-HKG-274](pending/README.md#q-hkg-274) · [Q-HKG-275](pending/README.md#q-hkg-275)
+> (card người tham gia · thanh khung giờ) — điền vào expected sau khi BA/PO chốt.
 
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).

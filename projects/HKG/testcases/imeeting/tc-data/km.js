@@ -157,9 +157,9 @@ module.exports = [
     [MOFORM, 'Quan sát dấu *'], { 2: 'Chỉ «Họ và tên», «Trạng thái hoạt động» có *; SĐT, Email không có * (Note demo «bỏ bắt buộc»)' }, 'CL', 'Positive', 'Note demo'),
   c(G.u3a, 'HKG_KM_46', 'Thêm khách chỉ với Họ và tên → lưu, dòng mới trên lưới', 'P0', P, TD_MOI + ' · Họ và tên ' + TEN('KM_46'),
     [MOFORM, 'Nhập Họ và tên → Lưu', TIM('QA-AUTOTEST KM_46 <RUN_ID>')], { 2: 'Modal đóng, có thông báo thành công — ' + TOAST, 3: '1 dòng, nhãn «Hoạt động»; ' + SC }, 'EP', 'Happy path', 'Observed'),
-  c(G.u3a, 'HKG_KM_47', 'Thêm khách đủ mọi trường → mở Sửa thấy đủ giá trị', 'P0', P, TD_MOI + ' · ảnh ' + FX + 'valid/valid_png_500KB.png` · Họ tên ' + TEN('KM_47') + ' · Ngày sinh 15/03/1985 · Nữ · Đơn vị `Sở Nội vụ` · Chức vụ `Phó Giám đốc` · SĐT `' + SDT(4747) + '` · Email `qa.km47.<RUN_ID>@example.com` · bật nhận lịch',
-    [MOFORM, '«Tải lên» ảnh PNG', 'Nhập/chọn đủ các ô theo Test Data', 'Lưu', 'Mở Sửa'],
-    { 2: 'Xem trước ảnh', 4: 'Lưu thành công — ' + TOAST, 5: 'Mọi ô đúng giá trị, công tắc bật; ' + SC }, 'EP', 'Happy path', 'Observed'),
+  c(G.u3a, 'HKG_KM_47', 'Thêm khách đủ mọi trường → Xem được · Sửa thấy đủ · avatar hiện', 'P0', P, TD_MOI + ' · ảnh ' + FX + 'valid/valid_png_500KB.png` · Họ tên ' + TEN('KM_47') + ' · Ngày sinh 15/03/1985 · Nữ · Đơn vị `Sở Nội vụ` · Chức vụ `Phó Giám đốc` · SĐT `' + SDT(4747) + '` · Email `qa.km47.<RUN_ID>@example.com` · bật nhận lịch',
+    [MOFORM, '«Tải lên» ảnh PNG', 'Nhập/chọn đủ các ô theo Test Data', 'Lưu', 'Trên lưới: bấm Xem (hoặc tương đương) đúng khách vừa tạo', 'Đóng xem → mở Sửa', 'Đọc avatar trên lưới (và form nếu có)'],
+    { 2: 'Xem trước ảnh', 4: 'Lưu thành công — ' + TOAST, 5: 'Mở được chi tiết/readonly đúng data; không màn lỗi / trắng / 5xx (miss sếp #4)', 6: 'Mọi ô đúng giá trị, công tắc bật', 7: 'Avatar ảnh hiện, không vỡ/mất (miss sếp #10); ' + SC }, 'EP', 'Happy path', 'Observed · CASE-LIST 20261118'),
   c(G.u3a, 'HKG_KM_48', 'Thêm khách Trạng thái «Không hoạt động» → nhãn đúng trên lưới', 'P1', P, TD_MOI + ' · khách ' + TEN('KM_48'),
     [MOFORM, 'Nhập Họ và tên, chọn Không hoạt động → Lưu', TIM('QA-AUTOTEST KM_48 <RUN_ID>')], { 3: 'Nhãn «Không hoạt động»; ' + SC }, 'EP', 'Positive', 'Note demo'),
 
@@ -305,11 +305,11 @@ module.exports = [
     [MOFORM, 'Nhập Họ và tên, double-click «Lưu»', TIM('QA-AUTOTEST KM_121 <RUN_ID>')], { 3: 'Đúng 1 dòng; ' + SC }, 'EG', 'Error handling', 'checklist 13.1'),
 
   // ───────── UC-04/05 ─────────
-  c(G.u4, 'HKG_KM_122', 'Sửa khách: mở đúng giá trị, đổi Chức vụ và SĐT → lưu, lưới cập nhật', 'P0', P, TD_MOI + ' · khách ' + TEN('KM_122') + ' · Nữ · 20/10/1990',
-    [TAO('KM_122', ', Nữ, Ngày sinh 20/10/1990'), 'Bấm Sửa', 'Đổi Chức vụ `Trưởng phòng`, SĐT `' + SDT(1222) + '` → Lưu', TIM('QA-AUTOTEST KM_122 <RUN_ID>')],
-    { 2: '«Sửa khách mời»; Nữ, 20/10/1990 đúng', 3: 'Lưu thành công — ' + TOAST, 4: 'Chức vụ, SĐT mới; ' + SC }, 'EP', 'Happy path', 'Observed'),
+  c(G.u4, 'HKG_KM_122', 'Sửa khách: mở đúng giá trị, đổi Chức vụ và SĐT → lưu, lưới cập nhật; trước đó Xem được', 'P0', P, TD_MOI + ' · khách ' + TEN('KM_122') + ' · Nữ · 20/10/1990',
+    [TAO('KM_122', ', Nữ, Ngày sinh 20/10/1990'), 'Bấm Xem (hoặc tương đương) → đọc dữ liệu → Đóng', 'Bấm Sửa', 'Đổi Chức vụ `Trưởng phòng`, SĐT `' + SDT(1222) + '` → Lưu', TIM('QA-AUTOTEST KM_122 <RUN_ID>')],
+    { 2: 'Xem được, đúng data, không lỗi/trắng/5xx (miss sếp #4)', 3: '«Sửa khách mời»; Nữ, 20/10/1990 đúng', 4: 'Lưu thành công — ' + TOAST, 5: 'Chức vụ, SĐT mới; ' + SC }, 'EP', 'Happy path', 'Observed · CASE-LIST 20261118'),
   c(G.u4, 'HKG_KM_123', 'Xóa khách chưa dùng → popup đúng tên, khách mất khỏi lưới', 'P0', P, TD_MOI + ' · khách ' + TEN('KM_123'),
-    [TAO('KM_123'), 'Bấm Xóa', 'Xác nhận', 'Làm mới, tìm lại'], { 2: 'Popup nêu đúng tên khách (✅ #11) — ghi nguyên văn', 3: 'Thông báo xóa — ' + TOAST, 4: 'Không còn dòng' }, 'ST', 'Happy path', 'checklist 14 · 18'),
+    [TAO('KM_123'), 'Bấm Xóa', 'Xác nhận', 'Làm mới, tìm lại'], { 2: 'Popup nêu đúng tên khách (✅ #11) — ghi nguyên văn', 3: 'Thông báo xóa — ' + TOAST, 4: 'Không còn dòng (miss sếp #10 — không xóa được → Failed)' }, 'ST', 'Happy path', 'checklist 14 · 18 · CASE-LIST 20261118'),
   c(G.u4, 'HKG_KM_124', 'Xóa khách đang có trong loại phiên họp — ghi nhận chặn hay cho xóa', 'P1', P, TD_MOI + ' · khách + loại phiên `QA-AUTOTEST KM_124 <RUN_ID> LPH` có khách đó ở ô Khách mời',
     [TAO('KM_124'), 'Ở Loại phiên họp thêm loại theo Test Data, ô Khách mời = khách KM_124', 'Quay lại Khách mời, Xóa khách KM_124 → Xác nhận', 'Mở Sửa loại phiên vừa tạo'],
     PENDING('Q-HKG-63', 'chặn hay cho xóa, thông báo') + '; ' + SAN + '; ' + sauCase('xóa loại «QA-AUTOTEST KM_124 LPH…», rồi khách «QA-AUTOTEST KM_124…»'), 'DT', 'Business rule', 'Q-HKG-63'),
@@ -328,4 +328,12 @@ module.exports = [
     { 2: 'HTTP 401/403, không trả dữ liệu SĐT/email', 3: 'HTTP 401/403', 4: 'Chỉ có `… ADMIN`; ' + SC }, 'AUTHZ', 'Permission', 'authz-depth §1, §3'),
   c(G.u6b, 'HKG_KM_130', 'Stored XSS ở Họ và tên khách → không thực thi ở lưới, Sửa, ô Khách mời của Loại phiên', 'P0', [...P, LANE_SEC], TD_MOI + ' · Họ và tên `QA-AUTOTEST KM_130 <img src=x onerror=document.title=\'XSS\'>`',
     [MOFORM, 'Nhập Họ và tên theo Test Data → Lưu', 'Quan sát lưới, tiêu đề tab', 'Mở Sửa', 'Loại phiên họp → «Thêm mới» → mở ô Khách mời'], { 3: 'Tiêu đề tab không thành «XSS»', 4: 'Như bước 3', 5: 'Như bước 3; ' + SC }, 'EG', 'Validation', 'checklist 19 · R-19'),
+
+  // ───────── Miss sếp 18/11 — KM xem/avatar/xóa (CASE-LIST 20261118, QA duyệt «tất cả») ─────────
+  c(G.u4, 'HKG_KM_153', 'Happy path: Thêm → Xem → Sửa → Lưu → Xem lại; không màn lỗi', 'P0', P, TD_MOI + ' · khách ' + TEN('KM_153') + ' · Chức vụ `Chuyên viên`',
+    [TAO('KM_153', ', Chức vụ `Chuyên viên`'), 'Bấm Xem → đọc Họ tên/Chức vụ → Đóng', 'Bấm Sửa → đổi Chức vụ `Trưởng phòng` → Lưu', 'Bấm Xem lại'],
+    { 2: 'Xem được đúng data; không lỗi/trắng/5xx', 3: 'Lưu thành công — ' + TOAST, 4: 'Xem lại thấy Chức vụ `Trưởng phòng`; ' + SC }, 'ST', 'Happy path', 'miss sếp #4 · CASE-LIST 20261118'),
+  c(G.u4, 'HKG_KM_154', 'Khách có ảnh: lưới + popup chọn trong phiên hiện avatar; Xóa thành công', 'P0', P, TD_MOI + ' · ảnh ' + FX + 'valid/valid_png_500KB.png` · Họ tên ' + TEN('KM_154'),
+    [MOFORM, '«Tải lên» ảnh PNG', 'Nhập Họ và tên → Lưu', 'Đọc avatar trên lưới Khách mời', 'Mở Phiên họp → Thêm mới → mở ô Khách mời, gõ `KM_154`, đọc avatar trong danh sách chọn', 'Đóng form phiên (Hủy/Đóng, không lưu)', 'Quay lại Khách mời → Xóa khách KM_154 → Đồng ý → tìm lại'],
+    { 3: 'Avatar ảnh hiện trên lưới', 4: 'Avatar hiện trong popup chọn (miss sếp #10)', 6: 'Xóa thành công; 0 dòng; ' + SC }, 'ST', 'Happy path', 'miss sếp #10 · CASE-LIST 20261118'),
 ];

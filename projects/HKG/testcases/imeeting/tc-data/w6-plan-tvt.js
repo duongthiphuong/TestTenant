@@ -214,4 +214,10 @@ module.exports = S('HKG_TVT_', 'Thư viện tài liệu', [
       ['admin_A xóa tệp QA ở «Thư viện dùng chung»; thanh_vien đang mở dùng chung bấm «Làm mới» → dòng mất; dòng còn hiện thì «Tải xuống» báo lỗi, không 5xx', 'P3', 'Jordan W6 #26 · [PENDING Q-HKG-81] · [PENDING Q-HKG-211] · bổ sung HKG_TVT_74'],
     ]),
   ]),
+
+  U('Miss sếp 18/11 — kéo thả gốc dùng chung', [
+    B('EG', 'Kéo PDF vào gốc Thư viện dùng chung', [
+      ['Kéo thả PDF vào gốc «Thư viện dùng chung» → lên đúng gốc hoặc chặn kèm thông báo rõ; không 5xx/im lặng', 'P0', 'miss sếp #12 · CASE-LIST 20261118 · bổ sung HKG_TVT_56'],
+    ]),
+  ]),
 ]);

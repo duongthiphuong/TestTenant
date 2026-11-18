@@ -124,4 +124,10 @@ module.exports = S('HKG_PLP_', 'Phiếu trong phiên', [
       ['thanh_vien đã gửi phiếu rồi Báo vắng → ghi nhận phiếu đã gửi còn được tính không', 'P2', 'D-04 · [PENDING Q-HKG-187] · [Jordan W5 #96]', 'ST'],
     ]),
   ]),
+
+  U('Miss demo 29/10 — CASE-LIST 20261029', [
+    B('ST', 'Tạo thêm biểu quyết trong phiên Đang diễn ra', [
+      ['Phiên Đang diễn ra: chu_tri tạo thêm mới một biểu quyết (điền đủ) → thành công, không báo «xem lại nội dung»', 'P0', 'L-128/#8540 · HKG_PLP_66 · CASE-LIST 20261029'],
+    ]),
+  ]),
 ]);

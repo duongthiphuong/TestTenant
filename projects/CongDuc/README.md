@@ -11,8 +11,9 @@
 
 | | |
 |---|---|
-| Tài liệu trong `docs/` | **Chưa có** — ⚠ CHƯA CÓ — Q-CONGDUC-03 (đặc tả đầy đủ) |
-| Phạm vi đợt này | **Thanh toán QR** gắn **bán vé** và **công đức** (`decisions.md` D-04) |
+| Tài liệu trong `Docs/` | Có biên bản 18/11 + 3 doc kiosk/API server — đặc tả app đầy đủ vẫn ⚠ Q-CONGDUC-03 |
+| `legal_refs/` | ✓ `TT-04-2023-TT-BTC.md` (`decisions.md` D-13) |
+| Phạm vi đợt này | **Thanh toán QR** gắn **bán vé** và **công đức** (`decisions.md` D-04); tenant QR mặc định `denkycung` (D-12) |
 | Entry UI đã đo | `decisions.md` **D-07** (tenant `denkycung` / `denmaudongdang`) |
 | Nguồn kiến thức hiện tại | Landing/admin · tenant di tích · mock VietinBank · Dev 2026-11-18 |
 | Tên trên UI (host) | **Di tích** |
@@ -155,8 +156,9 @@ Giữ chỗ — **ngoài phạm vi đợt QR**. Chi tiết trạng thái: Q-CONG
 
 | | |
 |---|---|
-| **BASE_URL (host)** | `https://congduclangson.ddns.net/` (`uat`) |
-| **Tenant test chính** | `…/denkycung` · `…/denmaudongdang` · root `…/congduclangson` (D-07) |
+| **Tenant cha (quần thể)** | `https://congduclangson.ddns.net/` (`uat`) |
+| **Tenant con — Đền Kỳ Cùng** | `https://congduclangson.ddns.net/denkycung/` (QR mặc định — D-12) |
+| **Tenant con — Đền mẫu Đồng Đăng** | `https://congduclangson.ddns.net/denmaudongdang` (Penny seed sau — D-12) |
 | **Mock ngân hàng** | `https://vietinbank-simulator.ddns.me/` (`uat` giả lập — **không** phải NH thật) |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-CONGDUC-07 · quan hệ Portal ETP: ⚠ Q-CONGDUC-06 · Penny URL: ⚠ Q-CONGDUC-12 |
 | Tài khoản | `projects/CongDuc/account.md` (đã `.gitignore`) |
@@ -165,6 +167,8 @@ Giữ chỗ — **ngoài phạm vi đợt QR**. Chi tiết trạng thái: Q-CONG
 
 > ⚠ Có **ít nhất 2 URL** phải ghi dấu vân tay báo cáo (`E-02`): CongDuc + mock VietinBank.
 > Chạy nhầm / quên trạng thái kịch bản mock → kết quả thanh toán «hợp lý nhưng sai ngữ cảnh».
+>
+> **Trước gen-testcase / run-tc:** đọc `NOTES-GEN-RUN.md` (domain giữ nguyên + lưu ý TT 04 thu–chi).
 
 ---
 
@@ -186,7 +190,9 @@ Cấu hình auto-pay / kịch bản lỗi trên mock là **cấu hình dùng chu
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm |
 | `pending/` | câu hỏi chưa ai chốt |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
-| `docs/` | tài liệu nguồn — **chưa có file** |
+| `Docs/` | biên bản họp · đặc tả API kiosk · giao việc server |
+| `legal_refs/` | TT 04/2023/TT-BTC — assert pháp lý công đức |
+| `NOTES-GEN-RUN.md` | domain giữ nguyên + lưu ý gen TC / run thu–chi (TT 04) |
 
 ---
 
@@ -209,6 +215,8 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 ## 11. Ràng buộc riêng
 
 - **Đợt này chỉ tập trung thanh toán QR** (bán vé + công đức + mock) — D-04. Không gen TC CMS hàng loạt.
+- Tiền chỉ **tiền mặt / chuyển khoản** (D-08); bán vé xe **ẩn** (D-11); Đồng Đăng seed Penny sau (D-12).
+- Assert pháp lý công đức chỉ từ `legal_refs/TT-04-2023-TT-BTC.md` (D-13) — không dùng «NĐ 04» / «TT 25» trong biên bản nháp.
 - UAT **không** dùng NH thật — mọi assert «đã thanh toán» phải hiểu qua mock / Penny (D-06).
 - Mặc định mock **auto-pay ~3 giây** sau tạo QR (D-05). Case cần thanh toán tay hoặc lỗi: **đổi kịch bản
   trên mock trước**, rồi trả lại mặc định sau case.

@@ -358,6 +358,19 @@ Hoặc:
 - Qg5 quota: bước đối chiếu UI + API/admin trên mọi case trừ/hoàn lượt.
 - Case lịch sử tự Gửi prompt có RUN_ID trước khi đọc tên/mở lại.
 
+### HKG · Miss sếp trước khách 18/11 (2026-11-18 · Phuong)
+- Smoke P0 «luồng còn sống» **không** bắt visual (truncate menu, lệch lối tắt, scroll dashboard) cũng không bắt happy path form tạo khi dropdown gãy → seed API che lỗi UI.
+- Lớp miss cần checklist headed riêng: form tạo UI-only (ND, người duyệt, phiếu→Xem trước, khung giờ), orphan khi phiên chưa lưu, blank màn (dynamic-forms), kéo thả **đúng context** (gốc dùng chung ≠ thư mục đang mở).
+- Siết expected cũ (TCH_03/09/14, KM_47/122/123, TSP_90/104, TVT_56, LT_8302) + case mới TCH_36–38 · KM_153–154 · TSP_165–170 · TVT_112 · BM_01; Q-HKG-274/275 trước khi cứng #5/#6.
+- Cùng lớp còn lại: Xem trước thiếu ND/TL/thành phần, orphan giấy mời/TL/sơ đồ, blank route `/{id}` thiếu `/config`, chuông 99+/deep link, card mọi vai (không chỉ Người tham gia).
+- **E-01:** probe B1 «dropdown 0 option» và B2 «`/admin/dynamic-forms` Not found» = **INVALIDATED** — QA tay: dropdown vẫn có list; Biểu mẫu đúng URL `/admin/identity/dynamic-forms` (Quản trị hệ thống › Danh sách mẫu). Miss #13 kiểm màn thiết kế **sau** khi vào list đúng, không chấm route sai.
+
+### CongDuc · domain + TT 04 thu–chi trước gen (2026-11-18 · Phuong)
+- Trước gen: đọc `projects/CongDuc/NOTES-GEN-RUN.md` + `legal_refs/TT-04-2023-TT-BTC.md` + D-07…D-13.
+- Domain giữ nguyên: cha `https://congduclangson.ddns.net/` · con `…/denkycung/` · `…/denmaudongdang` · mock `https://vietinbank-simulator.ddns.me/`.
+- QR mặc định `denkycung`; Đồng Đăng seed Penny sau (D-12) — không gen happy path QR Đồng Đăng như đã sẵn.
+- Thu–chi: chỉ tiền mặt + CK (D-08); case mặt→TK (Điều 9.2); không gen nhiều quỹ/% Điều 13 khi chưa chốt loại chủ thể; không bịa ngưỡng; vé xe ẩn (D-11); phôi phiếu xin khách (D-09).
+
 ### Lumina · D-10 ảnh/slide/nhạc confirm (2026-11-16 · Phuong)
 - «Đại diện là đủ» cho cover mẫu (ảnh + slide) — không bắt buộc đủ mọi nhóm thư viện.
 - «Có thì càng tốt» (Qs5 đính kèm) → có control thì test; không có → **Not test**, không Failed thiếu.

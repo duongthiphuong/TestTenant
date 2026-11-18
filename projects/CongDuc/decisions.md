@@ -43,3 +43,33 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   - **Admin:** `/{tenant}/Admin` → menu **CÔNG ĐỨC** / **BÁN VÉ** (vd Dashboard `…/Admin/Merit/CongDuc/Dashboard`, `…/Admin/Merit/BanVe/…`).
   - Feature: `Merit.CongDuc`, `Merit.BanVe`, `Portal.Payment` (Penny).
 - **Ảnh hưởng:** mọi case thanh toán QR bắt đầu từ URL tenant trên; host `congduclangson.ddns.net/` alone không đủ.
+
+### D-08 · Mô hình tiền: bỏ quỹ nhiều loại — chỉ tiền mặt và chuyển khoản
+- **Chốt:** 2026-11-18 · QA (Phuong) — brainstorm sau biên bản họp 18/11
+- **Kết luận:** **không** dùng mô hình nhiều quỹ / phân bổ quỹ. Chỉ chia **tiền mặt** và **chuyển khoản** (tiền gửi).
+- **Ảnh hưởng:** kỳ vọng UI/admin quỹ; không assert «chờ phân bổ → quỹ công đức» trừ khi Dev còn UI cũ chưa gỡ (khi đó ghi lệch docs↔hệ).
+
+### D-09 · Phiếu công đức in lên phôi sẵn có của khách
+- **Chốt:** 2026-11-18 · QA (Phuong)
+- **Kết luận:** **đã có** mẫu phôi; QA/Dev **sẽ xin file mẫu từ phía khách**. Không bịa layout phiếu khi chưa có file.
+- **Ảnh hưởng:** case in phiếu → BLOCKED cho tới khi có file phôi trong `Docs/` hoặc `shared/`.
+
+### D-10 · Tra cứu phiếu công đức online đã có
+- **Chốt:** 2026-11-18 · QA (Phuong)
+- **Kết luận:** chức năng tra cứu phiếu online **đã có** (khác ghi chú nháp biên bản «chưa gắn link»).
+- **Ảnh hưởng:** được đưa vào scope probe/TC khi cần; entry URL cụ thể: Q-CONGDUC-18.
+
+### D-11 · «Tạm dừng bán vé xe» = ẩn chức năng
+- **Chốt:** 2026-11-18 · QA (Phuong)
+- **Kết luận:** bán vé xe **ẩn** khỏi thí điểm (không test / không coi là thiếu sót nếu không thấy trên UI thí điểm).
+- **Ảnh hưởng:** không FAIL vì thiếu bán vé xe; module BanVe tham quan vẫn theo D-04.
+
+### D-12 · Tenant Đồng Đăng — STK/Penny seed sau
+- **Chốt:** 2026-11-18 · QA (Phuong)
+- **Kết luận:** cấu hình tài khoản nhận / Penny cho `denmaudongdang` **seed sau**. Trước đó không lấy Đồng Đăng làm tenant chính cho case QR thanh toán.
+- **Ảnh hưởng:** tenant test QR mặc định = `denkycung`; Đồng Đăng → BLOCKED hoặc ngoài scope cho tới khi seed.
+
+### D-13 · Căn cứ pháp lý công đức = TT 04/2023/TT-BTC
+- **Chốt:** 2026-11-18 · QA (Phuong) — đối chiếu Thư viện pháp luật / Cục Di sản
+- **Kết luận:** file trong `legal_refs/TT-04-2023-TT-BTC.md`. Biên bản họp nháp ghi «NĐ 04/2023» / «Thông tư 25» **không** dùng để assert — NĐ 04/2023/NĐ-CP (lao động) và TT 25/2022/TT-BTC (phí chứng khoán) không phải văn bản công đức.
+- **Ảnh hưởng:** mọi assert pháp lý công đức phải trích điều khoản từ file `legal_refs` (`K-01`).

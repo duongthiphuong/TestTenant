@@ -400,6 +400,13 @@ const CASES = [
       ['Cửa sổ thanh_vien: bấm «Làm mới»', 'Không còn dòng …Người khác xóa.pdf (còn → Failed: «Làm mới» không tải lại dữ liệu)'],
       ['Nếu dòng vẫn hiện: chọn dòng → «Tải xuống»', 'Thông báo — chép nguyên văn (Q-HKG-81); không 5xx, không trắng trang; tải về được tệp → chép'],
       DON], 'Negative'),
+
+  // Miss sếp 18/11 — kéo PDF gốc dùng chung (CASE-LIST 20261118, QA duyệt «tất cả»)
+  t('HKG_TVT_112', 'Kéo thả PDF vào gốc «Thư viện dùng chung» → lên đúng gốc hoặc chặn kèm thông báo rõ; không 5xx/im lặng', PD.concat([PRE_FX, PRE_CHUNG, NET]), TD_MOI + ' · tệp ' + F('TVT_112', PDF, 'GocDungChung.pdf') + ' (kéo thả tại gốc dùng chung)',
+    [[MO_TV + ' → ' + VAO_DC, 'Đứng ở gốc «Thư viện dùng chung» (không vào thư mục con); chép đường dẫn'],
+      ['Kéo tệp PDF ở Test Data từ OS thả vào lưới gốc dùng chung', 'Có phản hồi: upload tiến trình / toast / dialog — không im lặng'],
+      ['Đọc lưới gốc dùng chung + Network', 'Pass nếu: (a) tệp xuất hiện đúng gốc dùng chung, hoặc (b) hệ chặn kèm thông báo rõ (chép nguyên văn). 5xx / lỗi hệ thống / mất tệp không thông báo → Failed (miss sếp #12)'],
+      DON], 'Negative'),
 ];
 
 module.exports = CASES;

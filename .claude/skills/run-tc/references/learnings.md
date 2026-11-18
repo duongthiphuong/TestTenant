@@ -94,3 +94,8 @@ Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đ�
 - Seed/demo/quay video trên phiên thật **không** thay checklist trong phòng. Khi đã vào phòng với `chu_tri`/`thu_ky`, bắt buộc soi tối thiểu: (1) Điểm danh hộ / Báo vắng hộ có đổi trạng thái + HTTP ≠ 4xx; (2) «Kết thúc điểm danh» HTTP ≠ 403; (3) `thanh_vien` **không** thấy nút điểm danh hộ trên dòng người khác; (4) tạo thêm biểu quyết trong phiên không báo «xem lại nội dung» khi đã điền đủ; (5) diễn biến [Từ chối] phát biểu **bôi đỏ**; (6) sau Sửa tiêu đề → Lưu → đóng form, lưới cập nhật **không F5**; (7) ô Chủ trì tối đa 1 (D-72).
 - QA nói miệng một lỗi khi đang demo → ghi ngay vào CASE-LIST / BUG-LIST trong cùng lượt, **không** chờ hết video. Lượt 29/10 miss L-124…L-129 vì chỉ seed + nghe báo sau.
 - Case đã có (DHP_51/59/60/94/111, TSP_82/135/142, DBP_56) phải assert **Network + UI**, không chỉ «có nút». Đã siết TC + thêm DHP_113, PLP_66. Nguồn: chat QA 29/10 · ADO #8535–#8541 · L-92/#8480.
+
+### CongDuc · domain + TT 04 khi chạy (2026-11-18 · Phuong)
+- Phase 0: đọc `projects/CongDuc/NOTES-GEN-RUN.md`. URL giữ: `https://congduclangson.ddns.net/` · `…/denkycung/` · `…/denmaudongdang` · mock `https://vietinbank-simulator.ddns.me/`.
+- Dấu vân tay E-02 đủ URL thật; QR mặc định Kỳ Cùng; Đồng Đăng chưa seed Penny → BLOCKED/ngoài scope (D-12).
+- Thu–chi: không FAIL % Điều 13 khi chưa đủ căn cứ; mặt→TK phải đo được; trả mock auto-pay ~3s (D-05); assert pháp lý chỉ từ `legal_refs/TT-04-2023-TT-BTC.md`.

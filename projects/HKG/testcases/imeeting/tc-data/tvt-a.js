@@ -357,10 +357,10 @@ const CASES = [
       [DONG_DLG + ' → «Làm mới»; đọc lưới', 'Không có dòng hỏng (0 byte, tên lạ); có dòng `…Hủy.pdf` → chép kích thước qua «Chi tiết»'],
       DON], 'Exploratory'),
 
-  t('HKG_TVT_56', 'Kéo thả tệp từ máy vào lưới → ghi nhận có hỗ trợ; có thì tệp lên đúng thư mục đang mở', PD, TD('TVT_56', ' · tệp ' + F('TVT_56', PDF, 'Kéo thả.pdf')),
-    [[DUNG('TVT_56'), 'Đứng trong thư mục'],
+  t('HKG_TVT_56', 'Kéo thả tệp từ máy vào lưới → ghi nhận có hỗ trợ; có thì tệp lên đúng thư mục đang mở (không thay cho gốc dùng chung)', PD, TD('TVT_56', ' · tệp ' + F('TVT_56', PDF, 'Kéo thả.pdf')),
+    [[DUNG('TVT_56'), 'Đứng trong thư mục cá nhân vừa tạo'],
       ['Kéo tệp ở Test Data từ cửa sổ thư mục của hệ điều hành thả vào vùng lưới', '[ASSUMPTION — error guessing] ' + GN('có hỗ trợ kéo thả không')],
-      ['Nếu có: chờ xong, đọc lưới', TAI_OK(TU('TVT_56', 'Kéo thả.pdf')) + ' (đúng thư mục đang mở)'],
+      ['Nếu có: chờ xong, đọc lưới', TAI_OK(TU('TVT_56', 'Kéo thả.pdf')) + ' (đúng thư mục đang mở — biến thể gốc «Thư viện dùng chung» kiểm ở HKG_TVT_112)'],
       DON], 'Exploratory'),
 ];
 
