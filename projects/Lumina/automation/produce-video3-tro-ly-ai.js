@@ -14,11 +14,12 @@ const EMAIL = process.env.LUMINA_VIDEO_EMAIL || 'admin.video.hd@lumina.local';
 const PASSWORD = process.env.LUMINA_VIDEO_PASSWORD || 'VideoHd@2026';
 const ASSISTANT_NAME = 'Hỏi đáp tài liệu hướng dẫn';
 const DS_NAME = 'Tài liệu hướng dẫn nội bộ';
+const DEMO_TEAM = 'Nhóm phối hợp nội bộ';
 const QUESTION = 'Mã tài liệu HD-LUMINA-2026 thuộc đơn vị nào?';
 const EXPECTED = /Phòng Hành chính|Hành chính|HD-LUMINA-2026/i;
 const RUN_ID = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT =
-  process.env.LUMINA_VIDEO3_OUT || path.join(__dirname, '..', 'results', `video3-final-${RUN_ID}`);
+  process.env.LUMINA_VIDEO3_OUT || path.join(__dirname, '..', 'results', 'video3-final');
 const AUDIO_DIR = path.join(OUT, 'audio');
 const FRAMES = path.join(OUT, 'frames');
 const AUDIO_RESUME = process.env.LUMINA_VIDEO3_AUDIO_RESUME || '';
@@ -62,7 +63,7 @@ const NARRATION = [
   {
     id: '07',
     text:
-      'Phần Phạm vi: chọn Cá nhân nếu chỉ mình sử dụng, hoặc Nhóm nếu muốn chia sẻ với thành viên nhóm. Video này giữ lựa chọn Cá nhân.',
+      'Phần Phạm vi quyết định ai được dùng trợ lý. Mặc định là Cá nhân — chỉ mình bạn. Khi chọn Nhóm, hệ thống hiện mục Chọn nhóm bắt buộc. Mình mở danh sách nhóm, rồi chọn Nhóm phối hợp nội bộ — thành viên nhóm này sẽ dùng chung trợ lý. Bản demo giữ phạm vi Nhóm với nhóm vừa chọn.',
   },
   {
     id: '08',
@@ -100,12 +101,22 @@ const NARRATION = [
   {
     id: '15',
     text:
-      'Khi có câu trả lời, bạn có thể hỏi tiếp các câu khác trên cùng bộ tài liệu. Quay lại danh sách Trợ lý AI, trợ lý mới đã xuất hiện sẵn để mở lại lần sau.',
+      'Sau khi có câu trả lời, bạn có thể chia sẻ hội thoại. Nhấn Chia sẻ liên kết hội thoại. Cửa sổ Chia sẻ hội thoại có hai lựa chọn: Giữ riêng tư — chỉ bạn truy cập; hoặc Tạo liên kết công khai — ai có liên kết đều xem được. Mình chọn Tạo liên kết công khai.',
   },
   {
     id: '16',
     text:
-      'Vậy là bạn đã tạo trợ lý AI gắn với bộ dữ liệu và thực hiện hỏi đáp trên hệ thống Lumina. Cảm ơn bạn đã xem.',
+      'Tiếp theo nhấn Tạo liên kết chia sẻ. Hệ thống báo Đã chia sẻ hội thoại và hiện đường liên kết. Nhấn Sao chép liên kết để lấy link gửi đồng nghiệp. Nếu muốn ngừng chia sẻ, chọn lại Giữ riêng tư.',
+  },
+  {
+    id: '17',
+    text:
+      'Quay lại danh sách Trợ lý AI, trợ lý mới đã xuất hiện sẵn để mở lại lần sau.',
+  },
+  {
+    id: '18',
+    text:
+      'Vậy là bạn đã tạo trợ lý theo phạm vi nhóm, hỏi đáp theo bộ dữ liệu, và đi hết luồng chia sẻ liên kết hội thoại trên hệ thống Lumina. Cảm ơn bạn đã xem.',
   },
 ];
 
@@ -298,8 +309,11 @@ async function record(meta) {
     storageState: statePath,
     recordVideo: { dir: path.join(OUT, 'raw-video'), size: { width: 1440, height: 900 } },
     ignoreHTTPSErrors: true,
+    permissions: ['clipboard-read', 'clipboard-write'],
   });
   const page = await context.newPage();
+  // Origin thật — tránh toast «Không tạo được liên kết chia sẻ» khi Sao chép
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: BASE });
   const segments = [];
   let videoOriginMs = Date.now();
   let trimStartSec = 0;
@@ -437,19 +451,61 @@ async function record(meta) {
     t0 = await mark('07');
     await runBeats(page, meta[6].duration, t0, [
       {
-        at: 0.2,
-        run: async () => {
-          const dlg = page.getByRole('dialog');
-          const group = dlg.getByRole('button', { name: /^Nhóm$/i }).or(dlg.getByText(/^Nhóm$/)).first();
-          if (await group.isVisible().catch(() => false)) await humanMoveTo(page, group, 500);
-        },
-      },
-      {
-        at: 0.55,
+        at: 0.08,
         run: async () => {
           const dlg = page.getByRole('dialog');
           const personal = dlg.getByRole('button', { name: /^Cá nhân$/i }).or(dlg.getByText(/^Cá nhân$/)).first();
-          if (await personal.isVisible().catch(() => false)) await humanClick(page, personal, 500);
+          if (await personal.isVisible().catch(() => false)) await humanMoveTo(page, personal, 500);
+        },
+      },
+      {
+        at: 0.22,
+        run: async () => {
+          const dlg = page.getByRole('dialog');
+          const group = dlg.getByRole('button', { name: /^Nhóm$/i }).or(dlg.getByText(/^Nhóm$/)).first();
+          await humanClick(page, group, 800);
+        },
+      },
+      {
+        at: 0.4,
+        run: async () => {
+          const dlg = page.getByRole('dialog');
+          const pick = dlg
+            .locator('button')
+            .filter({ hasText: /Kingdom|Nhóm hướng dẫn|Nhóm phối hợp|Nhóm của tôi|Chọn nhóm/i })
+            .first();
+          if (await pick.count()) await humanClick(page, pick, 700);
+          else {
+            const label = dlg.getByText(/Chọn nhóm/i).first();
+            if (await label.isVisible().catch(() => false)) await humanClick(page, label, 600);
+          }
+          await page.locator('[role=listbox]').waitFor({ state: 'visible', timeout: 5000 }).catch(() => null);
+        },
+      },
+      {
+        at: 0.58,
+        run: async () => {
+          const list = page.locator('[role=listbox]');
+          if (await list.isVisible().catch(() => false)) await humanMoveTo(page, list, 600);
+        },
+      },
+      {
+        at: 0.72,
+        run: async () => {
+          const target = page.locator('[role=listbox]').getByText(DEMO_TEAM, { exact: true }).first();
+          if (await target.isVisible().catch(() => false)) await humanClick(page, target, 800);
+          else {
+            const fb = page.getByText(DEMO_TEAM, { exact: true }).last();
+            if (await fb.isVisible().catch(() => false)) await humanClick(page, fb, 800);
+          }
+          await page.waitForTimeout(400);
+        },
+      },
+      {
+        at: 0.88,
+        run: async () => {
+          const selected = page.getByRole('dialog').getByText(DEMO_TEAM).first();
+          if (await selected.isVisible().catch(() => false)) await humanMoveTo(page, selected, 550);
         },
       },
     ]);
@@ -608,27 +664,43 @@ async function record(meta) {
     t0 = await mark('15');
     await runBeats(page, meta[14].duration, t0, [
       {
-        at: 0.15,
+        at: 0.1,
         run: async () => {
-          // focus câu trả lời
           const ans = page.getByText(EXPECTED).first();
-          if (await ans.isVisible().catch(() => false)) await humanMoveTo(page, ans, 700);
-          else await humanMoveXY(page, 720, 420, 500);
+          if (await ans.isVisible().catch(() => false)) await humanMoveTo(page, ans, 500);
         },
       },
       {
-        at: 0.55,
+        at: 0.25,
         run: async () => {
-          await humanClick(page, page.getByRole('link', { name: /Trợ lý AI/i }).first(), 1000);
-          await page.waitForURL(/\/tro-chuyen\/?$/i, { timeout: 15000 }).catch(() => null);
-          await prepare(page);
+          const share = page
+            .getByRole('button', { name: /Chia sẻ liên kết hội thoại|Chia sẻ/i })
+            .or(page.locator('[aria-label*="Chia sẻ" i]'))
+            .first();
+          await humanClick(page, share, 900);
+          await page.getByText(/Chia sẻ hội thoại/i).first().waitFor({ state: 'visible', timeout: 8000 });
+          await installCursor(page);
         },
       },
       {
-        at: 0.8,
+        at: 0.45,
         run: async () => {
-          const card = page.getByText(ASSISTANT_NAME, { exact: false }).first();
-          if (await card.count()) await humanMoveTo(page, card, 600);
+          const priv = page.getByRole('button', { name: /Giữ riêng tư/i }).first();
+          if (await priv.isVisible().catch(() => false)) await humanMoveTo(page, priv, 650);
+        },
+      },
+      {
+        at: 0.68,
+        run: async () => {
+          const pub = page.getByRole('button', { name: /Tạo liên kết công khai/i }).first();
+          await humanClick(page, pub, 800);
+        },
+      },
+      {
+        at: 0.88,
+        run: async () => {
+          const pub = page.getByRole('button', { name: /Tạo liên kết công khai/i }).first();
+          if (await pub.isVisible().catch(() => false)) await humanMoveTo(page, pub, 500);
         },
       },
     ]);
@@ -637,10 +709,106 @@ async function record(meta) {
 
     t0 = await mark('16');
     await runBeats(page, meta[15].duration, t0, [
-      { at: 0.35, run: async () => humanMoveXY(page, 700, 380, 500) },
+      {
+        at: 0.12,
+        run: async () => {
+          // đảm bảo đang chọn công khai trước khi tạo
+          const pub = page.getByRole('button', { name: /Tạo liên kết công khai/i }).first();
+          if (await pub.isVisible().catch(() => false)) await humanClick(page, pub, 400);
+          const create = page.getByRole('button', { name: /Tạo liên kết chia sẻ/i }).first();
+          const shareResp = page
+            .waitForResponse(
+              (r) =>
+                /\/public-share/i.test(r.url()) &&
+                ['PUT', 'POST'].includes(r.request().method()) &&
+                r.status() === 200,
+              { timeout: 15000 },
+            )
+            .catch(() => null);
+          await humanClick(page, create, 600);
+          const resp = await shareResp;
+          if (resp) {
+            const j = await resp.json().catch(() => null);
+            if (j && j.code !== 0) throw new Error('Tạo liên kết chia sẻ API lỗi: ' + JSON.stringify(j));
+          }
+          await page.getByText(/Đã chia sẻ hội thoại/i).first().waitFor({ state: 'visible', timeout: 12000 });
+          await page.getByRole('button', { name: /Sao chép liên kết/i }).first().waitFor({ state: 'visible', timeout: 5000 });
+          await installCursor(page);
+        },
+      },
+      {
+        at: 0.38,
+        run: async () => {
+          const link = page.getByText(/https?:\/\/\S*chats\/share/i).first();
+          if (await link.isVisible().catch(() => false)) await humanMoveTo(page, link, 650);
+          else {
+            const done = page.getByText(/Đã chia sẻ hội thoại/i).first();
+            if (await done.isVisible().catch(() => false)) await humanMoveTo(page, done, 650);
+          }
+        },
+      },
+      {
+        at: 0.55,
+        run: async () => {
+          const copy = page.getByRole('button', { name: /Sao chép liên kết/i }).first();
+          await humanClick(page, copy, 800);
+          await page
+            .getByText(/Đã sao chép liên kết/i)
+            .first()
+            .waitFor({ state: 'visible', timeout: 8000 });
+          // chặn toast lỗi clipboard nếu vẫn lọt
+          const bad = page.getByText(/Không tạo được liên kết chia sẻ/i);
+          if (await bad.isVisible().catch(() => false)) {
+            throw new Error('Vẫn hiện lỗi Sao chép liên kết — kiểm tra clipboard permission');
+          }
+        },
+      },
+      {
+        at: 0.82,
+        run: async () => {
+          await page.screenshot({ path: path.join(FRAMES, '16-shared.png') });
+          const priv = page.getByRole('button', { name: /Giữ riêng tư/i }).first();
+          if (await priv.isVisible().catch(() => false)) {
+            await humanClick(page, priv, 700);
+            await page.waitForTimeout(600);
+          }
+          const closeShare = page.getByRole('dialog').getByRole('button', { name: /^Đóng$/i }).first();
+          if (await closeShare.isVisible().catch(() => false)) await humanClick(page, closeShare, 500);
+          else await page.keyboard.press('Escape').catch(() => null);
+          await page.waitForTimeout(400);
+        },
+      },
     ]);
     await page.screenshot({ path: path.join(FRAMES, '16.png') });
     endMark('16', t0);
+
+    t0 = await mark('17');
+    await runBeats(page, meta[16].duration, t0, [
+      {
+        at: 0.25,
+        run: async () => {
+          await humanClick(page, page.getByRole('link', { name: /Trợ lý AI/i }).first(), 1000);
+          await page.waitForURL(/\/tro-chuyen\/?$/i, { timeout: 15000 }).catch(() => null);
+          await prepare(page);
+        },
+      },
+      {
+        at: 0.65,
+        run: async () => {
+          const card = page.getByText(ASSISTANT_NAME, { exact: false }).first();
+          if (await card.count()) await humanMoveTo(page, card, 600);
+        },
+      },
+    ]);
+    await page.screenshot({ path: path.join(FRAMES, '17.png') });
+    endMark('17', t0);
+
+    t0 = await mark('18');
+    await runBeats(page, meta[17].duration, t0, [
+      { at: 0.35, run: async () => humanMoveXY(page, 700, 380, 500) },
+    ]);
+    await page.screenshot({ path: path.join(FRAMES, '18.png') });
+    endMark('18', t0);
 
     trimStartSec = Math.max(0, (segments[0].startMs - videoOriginMs) / 1000);
     const base = segments[0].startMs;

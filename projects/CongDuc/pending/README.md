@@ -1,0 +1,93 @@
+# Câu hỏi chưa ai chốt — CongDuc
+
+Chốt được rồi thì chuyển sang `../decisions.md` (hoặc lấp `⚠` trong README) và **xoá khỏi đây** (`K-03`).
+
+Mã `Q-CONGDUC-<nn>` đánh số liên tục, **không dùng lại**.
+
+---
+
+### Q-CONGDUC-03 · Tài liệu đặc tả đầy đủ / danh sách chức năng chuẩn bao giờ có?
+- **Phát sinh:** chưa có file trong `docs/`; đợt này chỉ chốt scope QR (D-04), chưa có đặc tả đủ
+- **Điền vào:** `README.md` §0 · `docs/` (thêm file)
+- **Ảnh hưởng:** gen TC ngoài đợt QR; truy vết `X-01`
+- **Cần ai trả lời:** PO / BA / khách
+
+---
+
+### Q-CONGDUC-04 · Danh sách vai trò và ma trận quyền trên app (bán vé / công đức) + tài khoản test
+- **Phát sinh:** chỉ có `host_admin` CongDuc và `vtb_sim_admin` mock
+- **Điền vào:** `README.md` §2 — bảng vai trò; `account.md` thêm alias
+- **Ảnh hưởng:** case phân quyền thanh toán / vận hành quầy vé
+- **Cần ai trả lời:** PO / Dev
+
+---
+
+### Q-CONGDUC-05 · Tên trạng thái CMS biên tập + vòng đời tenant/gói
+- **Phát sinh:** ngoài scope đợt QR nhưng vẫn treo từ init
+- **Điền vào:** `README.md` §4.3
+- **Ảnh hưởng:** đợt CMS sau này
+- **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-CONGDUC-06 · Quan hệ với dự án Portal / `*.langson.edu.vn` và các cổng công khai khác
+- **Phát sinh:** landing liệt kê Sở GD&ĐT, UBND xã Quảng Lâm
+- **Điền vào:** `README.md` §1 · §6 · §11
+- **Ảnh hưởng:** tránh chạy nhầm hệ (`E-02`)
+- **Cần ai trả lời:** PO / QA lead
+
+---
+
+### Q-CONGDUC-07 · Ngoài UAT còn môi trường nào (dev / stag / prod)? URL từng hệ?
+- **Phát sinh:** chỉ được giao CongDuc UAT + mock
+- **Điền vào:** `README.md` §6 — «Hệ khác cùng tồn tại»
+- **Ảnh hưởng:** chọn đúng target trước batch
+- **Cần ai trả lời:** Dev / PO
+
+---
+
+### Q-CONGDUC-08 · Azure DevOps: project / team để log bug?
+- **Phát sinh:** `bug-routing.yml` đang `FILL_ME`
+- **Điền vào:** `bug-routing.yml` · `README.md` §9
+- **Ảnh hưởng:** `log-bug` dừng hỏi nếu chưa điền
+- **Cần ai trả lời:** QA lead / PO
+
+---
+
+### Q-CONGDUC-09 · Có fixture / dữ liệu phải giữ lại giữa các lượt chạy không?
+- **Phát sinh:** checklist init `D-01`
+- **Điền vào:** `README.md` §7
+- **Ảnh hưởng:** cleanup; cấu hình mock dùng chung
+- **Cần ai trả lời:** QA / Dev
+
+---
+
+### Q-CONGDUC-10 · Tên sản phẩm chính thức khi báo cáo cho khách: «Di tích» hay tên khác?
+- **Phát sinh:** UI «Di tích», folder «CongDuc», hostname «congduc…»
+- **Điền vào:** `README.md` §0 · tiêu đề báo cáo / bug
+- **Ảnh hưởng:** truy vết với khách
+- **Cần ai trả lời:** PO / khách
+
+---
+
+### Q-CONGDUC-12 · URL gốc Penny (ngoài feature `Portal.Payment`) — admin Penny riêng hay chỉ qua mock Settings?
+- **Phát sinh:** mock gọi hệ «Penny»; feature tenant `Portal.Payment` = «Cổng thanh toán Penny»; chưa có BASE_URL Penny độc lập
+- **Điền vào:** `README.md` §0 · §6
+- **Ảnh hưởng:** dấu vân tay môi trường khi debug notify
+- **Cần ai trả lời:** Dev (Minh)
+
+---
+
+### Q-CONGDUC-13 · Sau thanh toán thành công / thất bại, UI bán vé & công đức hiện **tên trạng thái** gì?
+- **Phát sinh:** đã có entry (D-07); chưa đo hết màn sau QR + auto-pay
+- **Điền vào:** `README.md` §4.1 — bảng trạng thái
+- **Ảnh hưởng:** kỳ vọng PASS/FAIL
+- **Cần ai trả lời:** QA probe tiếp / Dev
+
+---
+
+### Q-CONGDUC-14 · STK / VAC chuẩn cho case **CK trực tiếp không hóa đơn** trên mock Balance?
+- **Phát sinh:** public công đức Đền Kỳ Cùng hiện `VietinBank` · `116002680669` · nhãn `PennySandbox` / `ttb_denkycung` — chưa xác nhận có đúng field «Tài khoản nhận» trên mock không
+- **Điền vào:** `README.md` §4.2 · `account.md` (alias)
+- **Ảnh hưởng:** case DirectTransfer / Unmatched
+- **Cần ai trả lời:** Dev (Minh) hoặc QA thử trên mock

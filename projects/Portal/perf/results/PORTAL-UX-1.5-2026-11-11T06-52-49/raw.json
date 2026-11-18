@@ -1,0 +1,154 @@
+{
+  "gate": {
+    "target": "https://ctt-langson2.qchub.vn",
+    "accountAlias": "adminqc",
+    "time": "2026-11-11T06:52:49.108Z",
+    "tool": "playwright-chromium + PerformanceObserver (FCP/LCP/nav Timing)",
+    "bandwidthNote": "Máy đo local — chưa chứng minh ≥100 Mbps theo CV; ghi nhận điều kiện thực tế.",
+    "thresholds": {
+      "firstContent": 3,
+      "largestContent": 4,
+      "fullContent": 5.8,
+      "response": 0.6
+    },
+    "source": "CV BKHCN 2026 mục 1.5 · Điều 6 TT 22/2023/TT-BTTTT Phụ lục II",
+    "httpStatusHome": 200
+  },
+  "public": {
+    "med": {
+      "fcpS": 1.648,
+      "lcpS": 1.648,
+      "loadS": 2.802,
+      "maxRequestTtfbS": 0.489
+    },
+    "checks": {
+      "firstContent": true,
+      "largestContent": true,
+      "fullContent": true,
+      "response": true
+    },
+    "slowTop": [],
+    "runs": [
+      {
+        "label": "public-home-run1",
+        "url": "https://ctt-langson2.qchub.vn/",
+        "httpStatus": 200,
+        "wallMs": 6557,
+        "fcpS": 1.704,
+        "lcpS": 2.036,
+        "loadS": 2.8020999999046325,
+        "dclS": 1.4174000000953675,
+        "docTtfbS": 0.6957999999523163,
+        "maxRequestTtfbS": 0.48843200000000003,
+        "requestCount": 76,
+        "slowRequests": [],
+        "title": "Cổng thông tin Tỉnh Lạng Sơn",
+        "screenshot": "perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/public-home-run1.png",
+        "authenticated": false
+      },
+      {
+        "label": "public-home-run2",
+        "url": "https://ctt-langson2.qchub.vn/",
+        "httpStatus": 200,
+        "wallMs": 6652,
+        "fcpS": 1.508,
+        "lcpS": 1.616,
+        "loadS": 2.8852999999523163,
+        "dclS": 1.2660999999046325,
+        "docTtfbS": 0.6080999999046326,
+        "maxRequestTtfbS": 0.506053,
+        "requestCount": 76,
+        "slowRequests": [],
+        "title": "Cổng thông tin Tỉnh Lạng Sơn",
+        "screenshot": "perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/public-home-run2.png",
+        "authenticated": false
+      },
+      {
+        "label": "public-home-run3",
+        "url": "https://ctt-langson2.qchub.vn/",
+        "httpStatus": 200,
+        "wallMs": 5463,
+        "fcpS": 1.648,
+        "lcpS": 1.648,
+        "loadS": 1.7172000000476837,
+        "dclS": 1.2147999999523162,
+        "docTtfbS": 0.5931000001430512,
+        "maxRequestTtfbS": 0.48871899999999996,
+        "requestCount": 76,
+        "slowRequests": [],
+        "title": "Cổng thông tin Tỉnh Lạng Sơn",
+        "screenshot": "perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/public-home-run3.png",
+        "authenticated": false
+      }
+    ]
+  },
+  "authenticated": {
+    "med": {
+      "fcpS": 1.544,
+      "lcpS": 1.728,
+      "loadS": 1.651,
+      "maxRequestTtfbS": 0.499
+    },
+    "checks": {
+      "firstContent": true,
+      "largestContent": true,
+      "fullContent": true,
+      "response": true
+    },
+    "slowTop": [],
+    "runs": [
+      {
+        "label": "authed-home-run1",
+        "url": "https://ctt-langson2.qchub.vn/",
+        "httpStatus": 200,
+        "wallMs": 6684,
+        "fcpS": 1.544,
+        "lcpS": 1.892,
+        "loadS": 2.7655,
+        "dclS": 1.2848999998569488,
+        "docTtfbS": 0.5887999999523162,
+        "maxRequestTtfbS": 0.49946899999999994,
+        "requestCount": 77,
+        "slowRequests": [],
+        "title": "Cổng thông tin Tỉnh Lạng Sơn",
+        "screenshot": "perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/authed-home-run1.png",
+        "authenticated": true
+      },
+      {
+        "label": "authed-home-run2",
+        "url": "https://ctt-langson2.qchub.vn/",
+        "httpStatus": 200,
+        "wallMs": 5311,
+        "fcpS": 1.728,
+        "lcpS": null,
+        "loadS": 1.5230999999046326,
+        "dclS": 1.2907999999523163,
+        "docTtfbS": 0.6057999999523163,
+        "maxRequestTtfbS": 0.503169,
+        "requestCount": 80,
+        "slowRequests": [],
+        "title": "Cổng thông tin Tỉnh Lạng Sơn",
+        "screenshot": "perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/authed-home-run2.png",
+        "authenticated": true
+      },
+      {
+        "label": "authed-home-run3",
+        "url": "https://ctt-langson2.qchub.vn/",
+        "httpStatus": 200,
+        "wallMs": 5389,
+        "fcpS": 1.536,
+        "lcpS": 1.564,
+        "loadS": 1.6511000001430511,
+        "dclS": 1.1521000001430513,
+        "docTtfbS": 0.5036000001430512,
+        "maxRequestTtfbS": 0.438202,
+        "requestCount": 80,
+        "slowRequests": [],
+        "title": "Cổng thông tin Tỉnh Lạng Sơn",
+        "screenshot": "perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/authed-home-run3.png",
+        "authenticated": true
+      }
+    ]
+  },
+  "loginOk": true
+}

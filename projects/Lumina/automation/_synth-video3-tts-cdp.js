@@ -45,7 +45,7 @@ const NARRATION = [
   {
     id: '07',
     text:
-      'Phần Phạm vi: chọn Cá nhân nếu chỉ mình sử dụng, hoặc Nhóm nếu muốn chia sẻ với thành viên nhóm. Video này giữ lựa chọn Cá nhân.',
+      'Phần Phạm vi quyết định ai được dùng trợ lý. Mặc định là Cá nhân — chỉ mình bạn. Khi chọn Nhóm, hệ thống hiện mục Chọn nhóm bắt buộc. Mình mở danh sách nhóm, rồi chọn Nhóm phối hợp nội bộ — thành viên nhóm này sẽ dùng chung trợ lý. Bản demo giữ phạm vi Nhóm với nhóm vừa chọn.',
   },
   {
     id: '08',
@@ -83,12 +83,22 @@ const NARRATION = [
   {
     id: '15',
     text:
-      'Khi có câu trả lời, bạn có thể hỏi tiếp các câu khác trên cùng bộ tài liệu. Quay lại danh sách Trợ lý AI, trợ lý mới đã xuất hiện sẵn để mở lại lần sau.',
+      'Sau khi có câu trả lời, bạn có thể chia sẻ hội thoại. Nhấn Chia sẻ liên kết hội thoại. Cửa sổ Chia sẻ hội thoại có hai lựa chọn: Giữ riêng tư — chỉ bạn truy cập; hoặc Tạo liên kết công khai — ai có liên kết đều xem được. Mình chọn Tạo liên kết công khai.',
   },
   {
     id: '16',
     text:
-      'Vậy là bạn đã tạo trợ lý AI gắn với bộ dữ liệu và thực hiện hỏi đáp trên hệ thống Lumina. Cảm ơn bạn đã xem.',
+      'Tiếp theo nhấn Tạo liên kết chia sẻ. Hệ thống báo Đã chia sẻ hội thoại và hiện đường liên kết. Nhấn Sao chép liên kết để lấy link gửi đồng nghiệp. Nếu muốn ngừng chia sẻ, chọn lại Giữ riêng tư.',
+  },
+  {
+    id: '17',
+    text:
+      'Quay lại danh sách Trợ lý AI, trợ lý mới đã xuất hiện sẵn để mở lại lần sau.',
+  },
+  {
+    id: '18',
+    text:
+      'Vậy là bạn đã tạo trợ lý theo phạm vi nhóm, hỏi đáp theo bộ dữ liệu, và đi hết luồng chia sẻ liên kết hội thoại trên hệ thống Lumina. Cảm ơn bạn đã xem.',
   },
 ];
 

@@ -119,9 +119,10 @@ Trên giao diện hiện tại, hệ thống gọi chức năng tạo AI là **�
 |---|---|
 | **Tên video** | Hướng dẫn tạo trợ lý AI và hỏi đáp thông tin trong bộ dữ liệu trên hệ thống Lumina |
 | **Mục đích** | Giúp người dùng tạo trợ lý AI, gắn bộ dữ liệu đã có, rồi đặt câu hỏi để AI trả lời dựa trên tài liệu |
-| **Điều kiện chuẩn bị** | TK `Admin Video`; bộ `Tài liệu hướng dẫn nội bộ` có file **Sẵn sàng** (`seed-video3-tro-ly-ai.js`); EverAI Thùy Trang |
-| **Kết quả đạt được** | Trợ lý AI mới được tạo và mở hội thoại; hỏi đáp dựa trên bộ dữ liệu đã gắn |
+| **Điều kiện chuẩn bị** | TK `Admin Video`; seed `seed-video3-tro-ly-ai.js` (bộ sẵn sàng + nhóm `Nhóm hướng dẫn Lumina` / `Nhóm phối hợp nội bộ`); EverAI Thùy Trang |
+| **Kết quả đạt được** | Trợ lý AI tạo theo **phạm vi Nhóm** (đã chọn nhóm); hỏi đáp theo bộ; đi hết **Chia sẻ hội thoại** (công khai → tạo liên kết → sao chép) |
 | **Câu hỏi demo** | `Mã tài liệu HD-LUMINA-2026 thuộc đơn vị nào?` → gợi ý đúng: Phòng Hành chính |
+| **Nhóm demo Chọn nhóm** | Chọn **`Nhóm phối hợp nội bộ`** (list còn `Nhóm hướng dẫn Lumina`) |
 
 ## Kịch bản
 
@@ -133,7 +134,7 @@ Trên giao diện hiện tại, hệ thống gọi chức năng tạo AI là **�
 | 4 | Nhấn nút đỏ **+ Tạo trợ lý AI**. | Để tạo trợ lý mới, nhấn nút màu đỏ Tạo trợ lý AI ở góc trên bên phải. | Close-up nút **+ Tạo trợ lý AI**. |
 | 5 | Chỉ **Ảnh đại diện**. | Cửa sổ Tạo trợ lý AI mới hiện ra. Phía trên là Ảnh đại diện — chọn biểu tượng, nhấn Tải lên, hoặc giữ mặc định. | Hàng biểu tượng / **Tải lên**. |
 | 6 | Nhập **Tên trợ lý\*** (`#chat-name`). | Ô Tên trợ lý là bắt buộc. Ví dụ: Hỏi đáp tài liệu hướng dẫn. Ô có gợi ý mẫu sẵn. | Ô **Tên trợ lý\*** đang nhập. |
-| 7 | Chọn **Phạm vi\***: **Cá nhân** / **Nhóm**. | Phạm vi: Cá nhân nếu chỉ mình dùng; Nhóm nếu chia sẻ với thành viên nhóm. Video này giữ Cá nhân. | Mục **Cá nhân** đang chọn. |
+| 7 | **Phạm vi\***: **Cá nhân** → **Nhóm** → mở **Chọn nhóm\*** → chọn **Nhóm phối hợp nội bộ** (giữ chọn). | Phạm vi: Cá nhân chỉ mình dùng. Chọn Nhóm thì bắt buộc Chọn nhóm. Mở danh sách, chọn Nhóm phối hợp nội bộ — thành viên nhóm dùng chung trợ lý. Bản demo giữ phạm vi Nhóm. | Listbox nhóm mở + nhóm đã chọn. |
 | 8 | **Chọn bộ dữ liệu**: tìm + tích chọn. | Dùng ô tìm kiếm bộ dữ liệu, tích chọn bộ cần gắn. Có thể chọn nhiều bộ; dòng Đã chọn cập nhật số lượng. | Ô tìm kiếm + bộ đã tích. |
 | 9 | Chỉ chú thích dưới danh sách. | Chọn bộ không bắt buộc. Nếu bỏ trống, hệ thống tự tạo bộ gắn với trợ lý. Video này chọn bộ đã có tài liệu sẵn sàng. | Dòng chú thích UI. |
 | 10 | Nhấn **Tạo**. | Khi đã chọn xong, nhấn nút Tạo màu đỏ để hoàn tất. | Click **Tạo**. |
@@ -141,8 +142,10 @@ Trên giao diện hiện tại, hệ thống gọi chức năng tạo AI là **�
 | 12 | Nhập câu hỏi theo tài liệu. | Hỏi cụ thể theo nội dung tài liệu. Ví dụ: Mã tài liệu HD-LUMINA-2026 thuộc đơn vị nào? | Câu hỏi đã gõ. |
 | 13 | Nhấn gửi / Enter. | Sau khi gõ xong, nhấn nút gửi hoặc phím Enter. | Click gửi. |
 | 14 | Chờ xử lý + câu trả lời. | Có thể thấy Đang phân tích. Đợi câu trả lời hiện ra (không cắt ghép nếu chưa sẵn sàng). | Trạng thái + câu trả lời. |
-| 15 | Quay lại danh sách **Trợ lý AI**. | Trợ lý mới đã xuất hiện trong danh sách để mở lại lần sau. | Thẻ trợ lý mới. |
-| 16 | Kết thúc. | Vậy là bạn đã tạo trợ lý AI gắn với bộ dữ liệu và thực hiện hỏi đáp trên Lumina. Cảm ơn bạn đã xem. | Toàn cảnh danh sách. |
+| 15 | Mở **Chia sẻ liên kết hội thoại** → chỉ **Giữ riêng tư** / **Tạo liên kết công khai** → chọn công khai. | Nhấn Chia sẻ liên kết hội thoại. Cửa sổ có Giữ riêng tư (chỉ bạn) và Tạo liên kết công khai (ai có link đều xem). Chọn Tạo liên kết công khai. | Hai lựa chọn + đang chọn công khai. |
+| 16 | **Tạo liên kết chia sẻ** → **Đã chia sẻ hội thoại** → **Sao chép liên kết** → (tuỳ chọn) **Giữ riêng tư**. | Nhấn Tạo liên kết chia sẻ. Hệ thống báo Đã chia sẻ và hiện URL. Sao chép liên kết để gửi đồng nghiệp. Muốn ngừng chia sẻ thì chọn lại Giữ riêng tư. | URL + nút Sao chép. |
+| 17 | Quay lại danh sách **Trợ lý AI**. | Trợ lý mới đã xuất hiện trong danh sách để mở lại lần sau. | Thẻ trợ lý mới. |
+| 18 | Kết thúc. | Đã tạo trợ lý theo phạm vi nhóm, hỏi đáp và đi hết luồng chia sẻ hội thoại. Cảm ơn bạn đã xem. | Toàn cảnh danh sách. |
 
 ---
 
@@ -170,9 +173,11 @@ Trên giao diện hiện tại, hệ thống gọi chức năng tạo AI là **�
 ### Video 3 · Trợ lý AI (`/tro-chuyen`)
 - Nút: **+ Tạo trợ lý AI**
 - Modal: **Tạo trợ lý AI mới**
-- Trường: **Tên trợ lý\*** (`#chat-name`) · **Phạm vi\*** · **Chọn bộ dữ liệu** (checkbox + tìm kiếm)
+- Trường: **Tên trợ lý\*** (`#chat-name`) · **Phạm vi\*** (Cá nhân/Nhóm) · **Chọn nhóm\*** (khi Nhóm) · **Chọn bộ dữ liệu** (checkbox + tìm kiếm)
 - Nút modal: **Hủy** · **Tạo**
 - Sau tạo: vào hội thoại; ô hỏi đáp; trạng thái xử lý quan sát được: **Đang phân tích ...**
+- Chia sẻ hội thoại: nút **Chia sẻ liên kết hội thoại** → **Giữ riêng tư** / **Tạo liên kết công khai** → **Tạo liên kết chia sẻ** → **Đã chia sẻ hội thoại** + **Sao chép liên kết** (API `PUT/POST …/public-share`)
+- Seed nhóm demo: **Nhóm hướng dẫn Lumina** · **Nhóm phối hợp nội bộ** (`seed-video3-tro-ly-ai.js`)
 
 ---
 
