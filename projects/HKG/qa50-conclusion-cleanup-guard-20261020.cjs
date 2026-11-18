@@ -1,2 +1,0 @@
-﻿'use strict';
-const fs=require('fs'),path=require('path'),f=path.join(__dirname,'qa50-resume-preload-20261020.cjs');let s=fs.readFileSync(f,'utf8');const anchor="if(name==='run-wave6-kl-p2.js')s=s.replaceAll";if(!s.includes(anchor))throw Error('Không tìm được hook KL');s=s.replace(anchor,"if(name==='run-wave6-kl-p2.js')s=s.replace(\"if (k === 'ct') { await btn(a.page, /Kết thúc phiên họp/)\",\"if (false && k === 'ct') { await btn(a.page, /Kết thúc phiên họp/)\");\n"+anchor);fs.writeFileSync(f,s,'utf8');

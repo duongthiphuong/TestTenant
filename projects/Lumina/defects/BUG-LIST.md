@@ -2,7 +2,7 @@
 
 Môi trường mặc định README: `https://lumina.qctechnology.vn`  
 UAT Mẫu Word / AI Studio / Công cụ đã đo: `https://lumina-qctechnology.ddns.me` (banner 2.0.11)  
-Kiểm lần cuối: **2026-11-13** · Nguồn: fan-out `/cong-cu` + verify AI Studio + CBC Word format · AB: **2026-08-17** · Mẫu Word picker: **2026-11-10** · ADO: Lumina
+Kiểm lần cuối: **2026-11-17** · Nguồn: verify RFT assign Phượng (pass2) · AB: **2026-08-17** · Mẫu Word picker: **2026-11-10** · ADO: Lumina
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây.
 >
@@ -181,9 +181,9 @@ Chunk hai bộ giống hệt nhau → lệch phát sinh ở tầng tìm đoạn 
 
 ---
 
-### L-08 · Công cụ — CTA thiếu đầu vào vẫn sinh kết quả mẫu (CGS + CCT2) — **chưa đánh mức (QA chỉnh trên ADO)**
+### L-08 · Công cụ — CTA thiếu đầu vào vẫn sinh kết quả mẫu (CGS + CCT2) — **VERIFIED 2026-11-17 · chờ regression**
 
-**ADO state:** To Do
+**ADO state:** Ready For Test
 
 **Tái hiện:**
 1. `CGS_08` — «Báo cáo giám sát thi công»: không chọn tệp / trống ghi chú → «Soạn báo cáo».
@@ -191,18 +191,20 @@ Chunk hai bộ giống hệt nhau → lệch phát sinh ở tầng tìm đoạn 
 
 **Mong đợi:** Chặn hoặc báo thiếu đầu vào; panel Kết quả vẫn «Chưa có kết quả».
 
-**Thực tế:** Vẫn chạy / xử lý; hiện Sao chép·Word và sinh khung mẫu («Chưa có thông tin» / báo cáo khung). Tái lập headless + headed 2026-11-12 trên cả hai tool — gộp một Issue.
+**Thực tế gốc:** Vẫn chạy / xử lý; hiện Sao chép·Word và sinh khung mẫu. Tái lập 2026-11-12.
 
-**Case:** `CGS_08`, `CCT2_08` · **Chạy lại:** `node automation/run-fanout-tool.js CGS` · `node automation/run-fanout-tool.js CCT2` (BASE UAT)  
-**Evidence:** `cgs-gs-…/CGS_08.png` · `_cgs08-headed-demo/` · `cct2-ct-…/CCT2_08.png` · `_cct208-headed-demo/`
+**Recheck 2026-11-17 (verify-bug pass2):** chứng nhân default PASS. `CGS_08` ×3 PASS + `CCT2_08` ×3 PASS (panel vẫn «Chưa có kết quả», không nút Sao chép/Word). → **VERIFIED**. Chưa xoá khỏi sổ — chờ QA chọn scope regression (`H-03`/`H-04`). Evidence: `results/verify-rft-phuong-pass2-2026-11-17T10-39-09/`.
+
+**Case:** `CGS_08`, `CCT2_08`  
+**Evidence gốc:** `cgs-gs-…/CGS_08.png` · `cct2-ct-…/CCT2_08.png`
 
 **ADO:** #8657 — https://dev.azure.com/bpn25106/Lumina/_sprints/taskboard/Lumina%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8657
 
 ---
 
-### L-10 · AI Studio — tạo slide thất bại («Không tạo được bài thuyết trình») — **chưa đánh mức · FLAKY khi recheck**
+### L-10 · AI Studio — tạo slide thất bại («Không tạo được bài thuyết trình») — **FLAKY (giữ mở)**
 
-**ADO state:** To Do
+**ADO state:** To Do (QA chuyển lại 2026-11-17 sau verify FLAKY)
 
 **Phát hiện:** 2026-11-12 · quay video AI Studio · UAT `https://lumina-qctechnology.ddns.me` · Admin
 
@@ -216,11 +218,13 @@ Chunk hai bộ giống hệt nhau → lệch phát sinh ở tầng tìm đoạn 
 
 **Thực tế (gốc 2026-11-12):** UI *«Không tạo được bài thuyết trình. Vui lòng thử lại.»*
 
-**Recheck 2026-11-13 (verify-bug):** chứng nhân Tạo biểu đồ PASS. Case gốc ×3:
-- L10-2 → **PASS** (có **Tải PPTX**)
-- L10-1 → **FAIL** cùng message gốc (sau đóng gói lâu)
-- L10-3 → **FAIL** cùng message gốc
-→ **FLAKY** (1 PASS / 2 FAIL) — **không đóng**. Evidence: `results/verify-L09-L10-2026-11-13T04-14-25/` (`L10-poll.json`, `L10-*-06-poll.png`).
+**Recheck 2026-11-13:** FLAKY 1 PASS / 2 FAIL — `results/verify-L09-L10-2026-11-13T04-14-25/`.
+
+**Recheck 2026-11-17 (verify-bug pass2):** chứng nhân Tạo biểu đồ PASS. Case gốc ×3:
+- L10-1 → **PASS** (có Tải PPTX)
+- L10-2 → **PASS** (có Tải PPTX)
+- L10-3 → **FAIL** message gốc «Không tạo được bài thuyết trình. Vui lòng thử lại.»
+→ **FLAKY** (2 PASS / 1 FAIL) — **không đóng**. Evidence: `results/verify-rft-phuong-pass2-2026-11-17T10-39-09/` (`L10-3-05-final.png`).
 
 **Bằng chứng gốc:** `docs/kich-ban-video/output/Huong-dan-AI-Studio.mp4` · `frames-ai/t95.jpg`
 
@@ -230,9 +234,9 @@ Chunk hai bộ giống hệt nhau → lệch phát sinh ở tầng tìm đoạn 
 
 ---
 
-### L-11 · AI Studio — không hiển thị thumbnail video tại «Đã tạo gần đây» — **chưa đánh mức (QA chỉnh trên ADO)**
+### L-11 · AI Studio — không hiển thị thumbnail video tại «Đã tạo gần đây» — **VERIFIED 2026-11-17 · chờ regression**
 
-**ADO state:** To Do
+**ADO state:** Ready For Test
 
 **Phát hiện:** 2026-11-13 · UAT `https://lumina-qctechnology.ddns.me` · Admin · hub `/ai-studio`
 
@@ -245,17 +249,19 @@ Chunk hai bộ giống hệt nhau → lệch phát sinh ở tầng tìm đoạn 
 - Hiển thị thumbnail tương ứng nội dung video đã tạo.
 - Nếu không tải được thumbnail → ảnh placeholder mặc định; **không** lộ biểu tượng ảnh lỗi hay Alt text trên giao diện.
 
-**Thực tế:** Thumbnail video không tải (img `naturalWidth=0`, blob URL hỏng). UI hiện icon ảnh lỗi và Alt text = toàn bộ prompt video (rất dài). Thẻ Ảnh / Biểu đồ cùng khu vực vẫn hiện thumbnail bình thường.
+**Thực tế gốc:** Thumbnail video `naturalWidth=0`; UI lộ icon lỗi + Alt = prompt dài.
 
-**Bằng chứng:** `results/ai-studio-video-thumb-2026-11-13T04-43-59/hub-recent.png` · `thumb-scan.json` (≥2 thẻ Video broken)
+**Recheck 2026-11-17 (verify-bug pass2):** chứng nhân gallery okThumbs=18. Case gốc ×3: **PASS** (brokenVideo=0, longAltBroken=0). → **VERIFIED**. Chưa xoá khỏi sổ — chờ QA chọn scope regression. Evidence: `results/verify-rft-phuong-pass2-2026-11-17T10-39-09/`.
+
+**Bằng chứng gốc:** `results/ai-studio-video-thumb-2026-11-13T04-43-59/hub-recent.png` · `thumb-scan.json`
 
 **ADO:** #8680 — https://dev.azure.com/bpn25106/Lumina/_sprints/taskboard/Lumina%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8680
 
 ---
 
-### L-12 · Công cụ — Soạn báo cáo công tác: tải Word lẫn CoT/meta AI — **chưa đánh mức (QA chỉnh trên ADO)**
+### L-12 · Công cụ — Soạn báo cáo công tác: tải Word lẫn CoT/meta AI — **VERIFIED 2026-11-17 · chờ regression**
 
-**ADO state:** To Do
+**ADO state:** Ready For Test
 
 **Phát hiện:** 2026-11-13 · UAT `https://lumina-qctechnology.ddns.me` · alias user · tool Soạn báo cáo công tác
 
@@ -267,9 +273,11 @@ Chunk hai bộ giống hệt nhau → lệch phát sinh ở tầng tìm đoạn 
 
 **Mong đợi:** Panel Kết quả và `.docx` chỉ chứa nội dung báo cáo hành chính — không lộ prompt nội bộ / chuỗi suy nghĩ model / chỉ dẫn markdown.
 
-**Thực tế:** Kết quả + Word lẫn meta tiếng Anh (`The user wants a work report…`, `Format: auto → văn bản Markdown`, `Let's write.`, `Header:`) trộn với báo cáo tiếng Việt. Nút Word xuất nguyên panel (kể cả meta).
+**Thực tế gốc:** Kết quả + Word lẫn meta tiếng Anh (`The user wants…`, `Let's write.`, …).
 
-**Bằng chứng:** `results/cbc-word-format-2026-11-13T06-29-54/evidence/02-result-ui.png` · `Soạn báo cáo công tác.docx` · `03-word-text.txt`
+**Recheck 2026-11-17 (verify-bug):** chứng nhân default PASS. Case gốc ×3: **PASS** (uiCot=false, wordCot=false — file Word chỉ còn nội dung báo cáo). → **VERIFIED**. Chưa xoá khỏi sổ — chờ QA chọn scope regression. Evidence: `results/verify-rft-phuong-2026-11-17T10-29-19/` (`L12-*-word.txt`).
+
+**Bằng chứng gốc:** `results/cbc-word-format-2026-11-13T06-29-54/`
 
 **ADO:** #8681 — https://dev.azure.com/bpn25106/Lumina/_sprints/taskboard/Lumina%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8681
 

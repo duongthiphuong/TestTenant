@@ -1,2 +1,0 @@
-- **HKG_SM_08** FAIL — Đã Bắt đầu nhưng chưa thấy Đang diễn ra
-- **HKG_SM_09** BLOCKED — Opened điểm danh

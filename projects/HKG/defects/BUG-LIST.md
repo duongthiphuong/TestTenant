@@ -2874,3 +2874,41 @@ Không tạo ticket mới.
 
 ---
 
+### L-142 · [Phiên họp] UI Tạo mới lệch Revamp (footer, giấy mời, empty-state) — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-11-17 (kéo khỏi Task/Requirement → Issue/Bug)
+
+**Tái hiện:**
+1. Login `admin_A` → `/admin/meetings/new`
+2. Đối chiếu mockup `Tạo mới phiên họp – Revamp UI.html`
+3. Kiểm footer, cuối form Thông tin, empty-state Khách mời / Người hỗ trợ, breadcrumb
+
+**Mong đợi:** Khớp Revamp — breadcrumb `Phiên họp > Tạo mới`; footer Đóng · Lưu nháp · Gửi duyệt · Công bố + «Chưa lưu thay đổi»; block Danh sách giấy mời; empty «Chọn Khách mời / Người hỗ trợ».
+
+**Thực tế:** LIVE thiếu breadcrumb + block giấy mời; nút **Lưu** (không phải Lưu nháp); không có «Chưa lưu thay đổi»; empty «Chưa có khách mời / người hỗ trợ»; thứ tự footer khác design.
+
+**Evidence:** `results/compare-web-first-revamp-2026-11-17T08-36-09/` · `results/compare-create-alltabs-20261117/`
+
+**ADO:** [#8702](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8702) · type **Issue** (Bug category eCabinet; project không có type tên Bug) · state To Do · assign Huy Hoàng Phạm · **không còn parent Requirement** (đã đổi Task→Issue)
+
+---
+
+### L-143 · [App] UI lịch/Phiên họp lệch Revamp mobile (nav, card, filter, FAB) — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA yêu cầu log Issue riêng 2026-11-17 (tách khỏi #8702 web)
+
+**Tái hiện:**
+1. MuMu · package `com.qc.vpso.ecabinet` v1.0.0 · mở app (đã login)
+2. Vào lịch / Phiên họp — xem Tháng · Tuần · Ngày · danh sách
+3. Đối chiếu frame Mobile trong `Tạo mới phiên họp – Revamp UI.html`
+
+**Mong đợi:** Bottom nav 4 tab (Phiên họp · Tài liệu · Thông báo · Cá nhân); header «Lịch phiên họp»; card có tag loại + trạng thái dot + meta đầy đủ; list có search/chip/FAB +.
+
+**Thực tế:** Nav 5 tab (Trang chủ · Thông báo · FAB camera · Thư viện · Cá nhân); thiếu tiêu đề «Lịch phiên họp»; card «Cá nhân/Hoàn thành»; thiếu search, chip trạng thái, FAB +.
+
+**Evidence:** `results/compare-mumu-revamp-2026-11-17T08-59-37/` · **Related web:** #8702
+
+**ADO:** [#8703](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8703) · Issue · To Do · Sprint 34 · related #8702
+
+---
+

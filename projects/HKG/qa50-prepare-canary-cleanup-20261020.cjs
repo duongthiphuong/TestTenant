@@ -1,2 +1,0 @@
-﻿'use strict';
-const fs=require('fs'),path=require('path'),P=__dirname;let s=fs.readFileSync(path.join(P,'qa50-folder-cleanup-20261020.cjs'),'utf8');s=s.replace("const run='202610201059',name='QA-AUTOTEST TVT_24 '+run+' TM';","const run='202610201026',name='QA-AUTOTEST READY_TVT_CANARY '+run+' TM';");s=s.replace('await W.sfDeleteRow(p,name);','report.deleteResult=await W.sfDeleteRow(p,name);');s=s.replaceAll('TVT24-CLEANUP-VERIFIED','CANARY-CLEANUP-VERIFIED');fs.writeFileSync(path.join(P,'qa50-canary-cleanup-20261020.cjs'),s,'utf8');

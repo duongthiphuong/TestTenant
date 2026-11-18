@@ -1,2 +1,0 @@
-- **HKG_SM_08** PASS — Đang diễn ra sau Tham gia/Bắt đầu
-- **HKG_SM_09** BLOCKED — Opened điểm danh

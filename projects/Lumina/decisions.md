@@ -73,3 +73,67 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 ### D-08 · CCT_40 file rỗng vẫn «tóm tắt» khung trống — không phải bug
 - **Chốt:** 2026-11-10 · QA (Phuong)
 - **Kết luận:** Hành vi chấp nhận được. Xem `not-a-bug.md` N-03. Case `CCT_40` = Passed.
+
+### D-09 · AI Studio · Tạo video — rule UI / validation / quota (Q1–Q18)
+- **Chốt:** 2026-11-16 · QA (Phuong) — confirm bộ câu hỏi AISV
+- **Màn:** `/ai-studio/tao-video` (UAT `lumina-qctechnology.ddns.me`)
+- **Kết luận:**
+  | # | Rule |
+  |---|---|
+  | 1 | Chế độ **mặc định** = **Dùng ảnh tham chiếu** |
+  | 2 | Đổi chế độ sau upload → ảnh **xóa / thay đổi** theo chế độ mới; **prompt giữ nguyên** |
+  | 3 | Chế độ ảnh tham chiếu: ảnh **không bắt buộc** |
+  | 4 | Thời lượng **mặc định** = **10 giây** (max thanh 3–10s) |
+  | 5 | Prompt **bắt buộc** — không mô tả thì nút Send **disabled** |
+  | 6 | Prompt **không** giới hạn ký tự |
+  | 7 | Upload đầu vào ảnh: **JPG, PNG** |
+  | 8 | Dung lượng upload: **hiện chưa giới hạn** |
+  | 9 | Kích thước px: **hiện chưa giới hạn** |
+  | 10 | Icon đũa thần = **Tối ưu câu lệnh** |
+  | 11 | **Có** kéo-thả ảnh |
+  | 12 | F5 / rời trang khi đang tạo → job **tiếp tục** |
+  | 13 | **Có** tải video về; format **mp4** |
+  | 14 | Tên trong lịch sử = **prompt cắt ngắn** |
+  | 15 | Đối chiếu hạn mức: **cả UI và API/admin** |
+  | 16 | Trừ lượt khi tạo **thành công** (fail → không trừ theo rule này) |
+  | 17 | Bổ sung hạn mức trên UAT: **không cần quan tâm** khi test (AISV_80 = Not test) |
+  | 18 | «Tạo cảnh tiếp theo»: khi **đã có cảnh trước** thì tạo tiếp cảnh sau |
+- **Ảnh hưởng:** bộ `AISV_*` · Excel `testcases/ai-studio-tao-video/testcase_ai-studio-tao-video_20261116.xlsx` · đóng Q-LUM-35…52
+- **Nguồn:** chat QA 2026-11-16
+
+### D-10 · AI Studio · Ảnh / Slide / Nhạc — rule UI (Qa/Qs/Qm)
+- **Chốt:** 2026-11-16 · QA (Phuong) — confirm bộ câu hỏi AISA / AISS / AISM
+- **Màn:** `/ai-studio/tao-anh` · `/ai-studio/tao-slide` · `/ai-studio/tao-nhac` (UAT)
+- **Qg:** Qg1–Qg6 kế thừa **D-09**; Qg7 = chỉ màn tạo (không Danh mục đợt này)
+- **Ảnh — kết luận:**
+  | # | Rule |
+  |---|---|
+  | Qa1 | Tab công cụ mặc định = **Tạo ảnh** |
+  | Qa2 | Tỉ lệ: dropdown; mặc định **Tự động**. List UI 2026-11-16: Tự động, 1:1, 1:2, 2:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 9:21, 21:9. Các tỉ lệ chuẩn ngành **hợp lý**; 1:2 / 2:1 / 9:21 / 21:9 là biên (Stability cũng có) — không loại khỏi UI, nên có TC đề xuất biên |
+  | Qa3 | Phong cách = dropdown; mặc định **Tự động**. List UI: Sống động, Tự nhiên, Chân dung, Đơn sắc, Phác họa, Điện ảnh, 3D, Siêu thực, Hoạt hình, Anime, Poster quảng cáo, Chữ viết tay, Thiết kế biểu tượng/giao diện/nội thất, Mặt cắt, Cyberpunk, Nghệ thuật, Tranh sơn dầu — hợp lý |
+  | Qa4 | Thư viện mẫu: **đại diện là đủ** (không bắt buộc đủ mọi nhóm) |
+  | Qa5 | Bôi vàng chưa sửa → **vẫn cho tạo** |
+  | Qa6 | Đổi mẫu khi đã sửa prompt → **hỏi xác nhận** |
+  | Qa7 | Format tải ảnh = **đúng như API trả** → hiện tại **png** (`image/png`) |
+  | Qa8 | Nút Sao chép = copy **prompt** |
+- **Slide — kết luận:**
+  | # | Rule |
+  |---|---|
+  | Qs1 | Cover mẫu: **đại diện là đủ** |
+  | Qs2 | Số trang mặc định = **8** |
+  | Qs3 | **Có** case max **40 trang** trên UAT |
+  | Qs4 | **Có** thư viện câu lệnh trên màn slide |
+  | Qs5 | Đính kèm: **có trên UI** (2026-11-16). Hint: tối đa **10** tài liệu; mỗi tệp **≤50 MB**; ảnh **≤20 MB**. Không bắt buộc để tạo. BVA vượt hạn = TC đề xuất |
+- **Nhạc — kết luận:**
+  | # | Rule |
+  |---|---|
+  | Qm1 | Lời hát mặc định = **Không lời** |
+  | Qm2 | Độ dài mặc định = **Chuẩn** |
+  | Qm3 | Thể loại / Tâm trạng: theo UI hiện tại. Dump: Tự động, Pop, Ballad, EDM, Lofi, Rock, Jazz, Hip-hop, V-Pop, Thiếu nhi… + Tâm trạng Tự động / Vui / Êm dịu / … — **hợp lý**, không mục «lạ» cần báo |
+  | Qm4 | **Có** thư viện câu lệnh trên màn nhạc |
+  | Qm5 | **Không** bắt buộc hiện lyric text trên UI |
+  | Qm6 | Ngắn/Chuẩn giây: **chưa biết** — đo và ghi số giây; **không** Failed theo ngưỡng giây |
+  | Qm7 | Format tải = **mp3** |
+- **Ảnh hưởng:** bộ `AISA_*` / `AISS_*` / `AISM_*` · 3 Excel ngày 2026-11-16 · đóng Q-LUM-53…72 (Qa7 bổ sung cùng ngày: png theo API)
+- **Nguồn:** chat QA 2026-11-16
+- **Bổ sung Q-LUM-73** (QA «bổ sung đi» 2026-11-16): `AISA_49–56` · `AISS_41–43` · `AISM_43–46` — tỉ lệ biên, đính kèm ảnh/slide BVA, nhạc tham chiếu. Đóng Q-LUM-73.

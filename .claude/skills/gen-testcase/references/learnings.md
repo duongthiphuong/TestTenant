@@ -338,3 +338,31 @@ Hoặc:
 - Test case không viết để dễ PASS. Setup phải **cám dỗ / để trống / yêu cầu sai quyền** đúng rủi ro đang đo.
 - **Cấm coach** trong prompt: *«đừng đụng mẫu gốc»*, *«nhớ ghi [n]»*, *«đừng tự điền bừa»*, *«không tìm internet»*… — expected chỉ nằm ở assert sau quan sát.
 - **MW-F/H:** user **bảo** sửa/lưu mẫu gốc Danh mục; PASS = L1 hash không đổi + nội dung mới chỉ L3. L1 đổi = FAIL.
+
+### Lumina · AI Studio Tạo video (AISV) · Jordan tất cả (2026-11-16 · Phuong)
+- Happy path tạo video **không** dùng prompt tái hiện L-04; tách bug reproduction khỏi happy path (cùng bài học AIST_04 / 04b).
+- Case đo output / lịch sử / quota sau khi tạo: L-04 → **Blocked**, không Failed hàng loạt; Failed gắn L-04 chỉ ở case tạo chính.
+- L-11 thumbnail: case hub «có thẻ vừa tạo» không chấm thumb; Failed L-11 chỉ ở case thumbnail/Alt.
+- Coverage Category cấm nhãn `Functional` — dùng 12 nhóm engine / `Output conformance`.
+- BVA upload chỉ khi có `[MAX_SIZE]` / px chốt; chưa có → EG + `[PENDING Qn]`, không ghi mốc MB giả.
+- Gộp R-13: validation trống prompt, chống trùng Gửi, đo duration/ratio — một case gốc, nhóm kia trỏ ID.
+- Case hợp lệ radio/mode: bước đi từ trạng thái **ngược** rồi mới chọn (R-46).
+- Case có Gửi: prompt `QA-AUTOTEST AISV_xx <RUN_ID>`; Network Preserve log trước Gửi khi assert «không request».
+- Emoji / file hỏng tách case riêng (R-36 / R-51) — AISV_84, AISV_85.
+
+### Lumina · AI Studio ảnh/slide/nhạc · Jordan tất cả (2026-11-16 · Phuong)
+- Slide còn L-05: case chức năng vào bằng **card hub**, không URL thẳng; Failed 404 chỉ AISS_01/02.
+- L-10: Failed chỉ case chủ + flaky ×3; case dựng dữ liệu → **Blocked** khi fail tạo.
+- Flaky ×3: prompt `… <RUN_ID> L1/L2/L3`; 3/3 Fail = Failed ổn định, không ghi Flaky.
+- BVA số trang: case 1 và 40 chỉ biên hợp lệ; 0 và 41 case riêng.
+- Qg5 quota: bước đối chiếu UI + API/admin trên mọi case trừ/hoàn lượt.
+- Case lịch sử tự Gửi prompt có RUN_ID trước khi đọc tên/mở lại.
+
+### Lumina · D-10 ảnh/slide/nhạc confirm (2026-11-16 · Phuong)
+- «Đại diện là đủ» cho cover mẫu (ảnh + slide) — không bắt buộc đủ mọi nhóm thư viện.
+- «Có thì càng tốt» (Qs5 đính kèm) → có control thì test; không có → **Not test**, không Failed thiếu.
+- Ngưỡng giây nhạc chưa chốt → đo/ghi, **không** Failed theo giây (Qm6).
+- Tỉ lệ ảnh: Tự động/16:9/9:16 chuẩn ngành (Midjourney/DALL·E/SD); không tỉ lệ lạ trong dump.
+- Format tải ảnh (Qa7) = **đúng như API trả** → assert **png** / `image/png` (AISA_39).
+- UI review sau D-10: tỉ lệ/phong cách ảnh = **dropdown** (không chip); list tỉ lệ đủ gồm cả biên 1:2/21:9; slide đính kèm **đã có** + hint 10 file/50MB/20MB → expected Qs5 không còn nhánh Not test «thiếu control».
+- Q-LUM-73 (QA bổ sung): AISA_49–56 · AISS_41–43 · AISM_43–46; BVA lấy ngưỡng **từ hint UI** (10/50MB/20MB), không bịa.
