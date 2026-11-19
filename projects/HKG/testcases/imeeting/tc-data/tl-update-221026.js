@@ -1,4 +1,6 @@
 // Case thay mô hình chủ đề bằng nhóm tài liệu. QA chốt 23/10/2026 (D-78).
+// Bổ sung 18/11/2026 (D-102 · Q-HKG-274…278): duyệt/chuẩn bị chung + đồng bộ/truy cập/chuẩn bị nhóm còn đủ;
+// nút thêm nhóm chấp nhận «+»; mở cấu hình nhóm nếu control không hiện view mặc định.
 // Nguồn: docs/HKG_doc/14. Họp không giấy/nghiep-vu-tai-lieu-phien-hop-update22_10_26.md
 const W = require('./_w4');
 const C = require('./_chung');
@@ -10,17 +12,22 @@ function lienQuan(tc) {
   return LIEN_QUAN.test([tc.caseName, tc.prerequisites, tc.testData, tc.steps, tc.expectedResult, tc.group].join('\n'));
 }
 
-const PB = P.concat([GO, '- Nghiệp vụ tài liệu theo bản 22/10/2026: cây là Phiên hoặc Nội dung → Nhóm → File. Thấy «Thêm chủ đề» hoặc tầng chủ đề ở case này → Failed, không chấm tiếp']);
+const D102 = '- D-102 (18/11/2026): Người duyệt tài liệu chung · Cá nhân/Đơn vị chuẩn bị (chung) · Đồng bộ từ phiên họp / người truy cập / chuẩn bị theo nhóm vẫn còn đủ. Không hiện trên view mặc định tab Tài liệu → mở cấu hình nhóm (icon/menu trên dòng nhóm hoặc «+»). Đã tìm trên form tạo/sửa phiên mà vẫn không có → Failed (UI thiếu), không Blocked «spec đã bỏ». Nút thêm nhóm: bấm «+» cạnh «Nhóm tài liệu» (còn chữ «Thêm nhóm tài liệu» cũng Pass — Q-HKG-277)';
+const PB = P.concat([GO, '- Nghiệp vụ tài liệu theo bản 22/10/2026 + D-78: cây là Phiên hoặc Nội dung → Nhóm → File. Thấy «Thêm chủ đề» hoặc tầng chủ đề ở case này → Failed, không chấm tiếp', D102]);
 const PF = PB.concat([FX_PRE]);
 const TV = 'QA-AUTOTEST Thành viên';
 const HT = 'QA-AUTOTEST Hỗ trợ';
 const ND1 = 'sang tab nội dung → bấm «Thêm nội dung» → Tiêu đề = `ND1 QA`, Ngày bắt đầu = Ngày kết thúc = ngày mai, giờ 09:00–10:00 → lưu nội dung → mở tài liệu của nội dung đó';
 const O_CB = 'Cá nhân/ Đơn vị chuẩn bị';
 const O_TC = 'Cá nhân/ Đơn vị/ Nhóm truy cập tài liệu';
+const THEM_NHOM = 'bấm «+» cạnh «Nhóm tài liệu» (hoặc «Thêm nhóm tài liệu» nếu UI còn chữ — D-102)';
+const MO_CFG_NHOM = 'mở cấu hình nhóm đang chọn (icon/menu trên dòng nhóm; view mặc định không hiện Đồng bộ / người truy cập / chuẩn bị / duyệt chung thì phải mở — D-102)';
 const TEN = (id, hau) => '`QA-AUTOTEST ' + id + ' <RUN_ID> ' + hau + '`';
 const FILE = (id, ten = 'TL1.pdf', rel = 'valid/valid_pdf_1KB.pdf') => FX_DOI(id, rel, ten);
 const TAO = (id) => TAOP(id, TP);
 const MO = (id) => MO_SUA(id);
+/** Thêm nhóm người tạo: THEM_NHOM rồi nhập tên (không Fail vì thiếu chữ «Thêm nhóm tài liệu»). */
+const THEM_NHOM_TEN = (ten) => THEM_NHOM + ' → nhập tên ' + ten + ' → lưu nhóm';
 
 function t(group, id, caseName, priority, pre, td, items, technique, coverage, ref) {
   const steps = [];
@@ -44,8 +51,8 @@ const G_CN = 'UC-07 Gửi từ tài liệu cá nhân › [EP] Chọn nhóm đíc
 const tlc = [
   t(G_GOC, 'HKG_TLC_103', 'Tạo phiên mới → tab Tài liệu có nhóm gốc «Tài liệu chung», không có chủ đề, đồng bộ đang Bật', 'P0', PB, TD('TLC_103'), [
     TAO('TLC_103'),
-    [MO('TLC_103'), 'Có đúng nhóm gốc «Tài liệu chung». Không có «Thêm chủ đề», «Sắp xếp chủ đề», «Danh sách chủ đề», ô tên chủ đề. Công tắc «Đồng bộ từ phiên họp» của nhóm gốc đang Bật. Không kết luận trạng thái mặc định của «Tự động duyệt»'],
-  ], 'EP', 'Happy path', 'Kịch bản 1'),
+    [MO('TLC_103') + ' → ' + MO_CFG_NHOM + ' «Tài liệu chung»', 'Có đúng nhóm gốc «Tài liệu chung». Không có «Thêm chủ đề», «Sắp xếp chủ đề», «Danh sách chủ đề», ô tên chủ đề. Công tắc «Đồng bộ từ phiên họp» của nhóm gốc đang Bật (sau khi mở cấu hình nhóm nếu cần — D-102). Không kết luận trạng thái mặc định của «Tự động duyệt». Không mở được chỗ đọc Đồng bộ → Failed'],
+  ], 'EP', 'Happy path', 'Kịch bản 1 · D-102'),
 
   t(G_DUYET, 'HKG_TLC_115', 'Bật Tự động duyệt của phiên → file tải vào nhóm phiên ở trạng thái Đã duyệt', 'P0', PF, TD('TLC_115', ' · file ' + FILE('TLC_115')), [
     TAO('TLC_115'),
@@ -55,17 +62,17 @@ const tlc = [
 
   t(G_DUYET, 'HKG_TLC_116', 'Tắt Tự động duyệt: người chuẩn bị tải lên thì Chờ duyệt; chủ trì tải lên thì Đã duyệt', 'P0', PF, TD('TLC_116', ' · người chuẩn bị «' + TV + '» · file chuẩn bị ' + FILE('TLC_116') + ' · file chủ trì ' + FILE('TLC_116', 'TL-CT.docx', 'valid/valid_docx_50KB.docx')), [
     TAO('TLC_116'),
-    MO('TLC_116') + ' → gạt «Tự động duyệt» của phiên sang Tắt → ' + CHON(O_CB, TV) + ' → ' + LUU,
+    MO('TLC_116') + ' → gạt «Tự động duyệt» của phiên sang Tắt → tìm «' + O_CB + '» (đầu tab hoặc ' + MO_CFG_NHOM + ') → ' + CHON(O_CB, TV) + ' (không thấy ô → Failed D-102 Q-HKG-275) → ' + LUU,
     'Đăng xuất, đăng nhập `thanh_vien` → mở phiên ' + TIEU('TLC_116') + ' → tab tài liệu → thêm ' + FILE('TLC_116') + ' vào «Tài liệu chung» → Lưu',
     ['Đăng xuất, đăng nhập `chu_tri` → mở cùng phiên → thêm ' + FILE('TLC_116', 'TL-CT.docx', 'valid/valid_docx_50KB.docx') + ' vào «Tài liệu chung» → Lưu', 'File của `thanh_vien` ở Chờ duyệt. File của `chu_tri` ở Đã duyệt'],
   ], 'ST', 'State transition', 'Kịch bản 8'),
 
   t(G_DUYET, 'HKG_TLC_117', 'Tắt Tự động duyệt thì ô «Người duyệt tài liệu chung» sửa được; bật lại thì ô khóa', 'P1', PB, TD('TLC_117', ' · người duyệt «' + ND_DUYET + '»'), [
     TAO('TLC_117'),
-    [MO('TLC_117') + ' → gạt «Tự động duyệt» của phiên sang Tắt → gõ vào ô «Người duyệt tài liệu chung»', 'Ô mở, chọn được người (D-68)'],
+    [MO('TLC_117') + ' → gạt «Tự động duyệt» của phiên sang Tắt → tìm ô «Người duyệt tài liệu chung» (đầu tab Tài liệu hoặc sau ' + MO_CFG_NHOM + ') → gõ vào ô', 'Ô có và mở, chọn được người (D-68 · D-102 Q-HKG-274). Không tìm thấy ô sau khi đã mở cấu hình nhóm / quét tab Tài liệu → Failed (UI thiếu)'],
     [CHON('Người duyệt tài liệu chung', ND_DUYET) + ' → gạt «Tự động duyệt» sang Bật → gõ «QA» vào ô người duyệt', 'Ô người duyệt không nhận chữ và không mở danh sách. Không nhầm với ô người truy cập của nhóm'],
     [LUU + ' → ' + MO('TLC_117'), '«Tự động duyệt» còn Bật. Ô «Người duyệt tài liệu chung» vẫn không sửa được'],
-  ], 'ST', 'State transition', 'D-68'),
+  ], 'ST', 'State transition', 'D-68 · D-102'),
 
   t(G_GOC, 'HKG_TLC_118', 'Tạo nội dung → có «Tài liệu chung» riêng, trống, không nhận file của phiên', 'P0', PF, TD('TLC_118', ' · nội dung `ND1 QA` · file phiên ' + FILE('TLC_118')), [
     TAO('TLC_118'),
@@ -192,8 +199,8 @@ const tlt = [
 
   t(G_GOC, 'HKG_TLT_111', 'Thêm nhóm «Mật» đồng cấp với «Tài liệu chung», không nằm trong nhóm gốc', 'P1', PB, TD('TLT_111', ' · nhóm ' + TEN('TLT_111', 'Mat')), [
     TAO('TLT_111'),
-    [MO('TLT_111') + ' → bấm «Thêm nhóm tài liệu» → tên ' + TEN('TLT_111', 'Mat') + ' → lưu nhóm → ' + LUU, 'Nhóm mới đứng cùng cấp với nhóm gốc, không phải thư mục con. Nhóm gốc vẫn đứng trước'],
-  ], 'EP', 'Happy path', 'Kịch bản 5'),
+    [MO('TLT_111') + ' → ' + THEM_NHOM_TEN(TEN('TLT_111', 'Mat')) + ' → ' + LUU, 'Nhóm mới đứng cùng cấp với nhóm gốc, không phải thư mục con. Nhóm gốc vẫn đứng trước. Chỉ có «+» không có chữ «Thêm nhóm tài liệu» → vẫn Pass (D-102)'],
+  ], 'EP', 'Happy path', 'Kịch bản 5 · D-102'),
 
   t(G_TEN, 'HKG_TLT_112', 'Hai nhóm cùng tên «Mat» và «MAT» trong một phiên → bị chặn', 'P1', PB, TD('TLT_112'), [
     TAO('TLT_112'),
@@ -283,7 +290,7 @@ const tlt = [
 
   t(G_QUYEN, 'HKG_TLT_126', 'Nhóm mới tạo ở phiên và ở nội dung có đồng bộ đang Bật, chưa cần chọn người truy cập', 'P1', PB, TD('TLT_126'), [
     TAO('TLT_126'),
-    MO('TLT_126') + ' → bấm «Thêm nhóm tài liệu» của phiên, lưu nhóm ' + TEN('TLT_126', 'Mat') + ' → ' + ND1 + ' → thêm nhóm ' + TEN('TLT_126', 'Khac') + ' của nội dung, chưa gạt công tắc',
+    MO('TLT_126') + ' → ' + THEM_NHOM_TEN(TEN('TLT_126', 'Mat')) + ' (phạm vi phiên) → ' + ND1 + ' → ' + THEM_NHOM_TEN(TEN('TLT_126', 'Khac')) + ' (phạm vi nội dung), chưa gạt công tắc',
     ['Đọc công tắc đồng bộ của hai nhóm vừa tạo, trước khi sửa', 'Cả hai đang Bật. Ô người truy cập không bắt buộc'],
   ], 'EP', 'Business rule', 'Đồng bộ mặc định của nhóm mới'),
 

@@ -6,15 +6,25 @@ const path = require('path');
 const fs = require('fs');
 const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright'));
 
-const BASE = 'https://hopkhonggiay.ddns.net';
+// 2026-11-18: FE UI = imeeting; API/OIDC issuer = hopkhonggiay (SPA gọi chéo origin).
+const BASE = 'https://imeeting.ddns.net';
+const API = 'https://hopkhonggiay.ddns.net';
 const OU_CODE = '00003.00001.00003'; // Phòng Công nghệ thông tin
 const ACC = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n');
+const ACC_DOCS = fs.existsSync(path.join(__dirname, 'docs', 'account.md'))
+  ? fs.readFileSync(path.join(__dirname, 'docs', 'account.md'), 'utf8').split('\n') : [];
 const loadAlias = (a) => {
   const cellsOf = (l) => l.split('|').map((s) => s.trim().replace(/`/g, '')).filter(Boolean);
-  const line = ACC.find((l) => cellsOf(l)[0] === a);
-  if (!line) throw new Error('Thiếu alias ' + a + ' trong account.md');
-  const c = cellsOf(line);
-  return { user: c[1], pass: c[2] };
+  // 2026-11-18: admin_A trên SSO khớp docs/account.md; account.md gốc lệch mật khẩu
+  const files = a === 'admin_A' ? [ACC_DOCS, ACC] : [ACC, ACC_DOCS];
+  for (const lines of files) {
+    const line = lines.find((l) => cellsOf(l)[0] === a);
+    if (line) {
+      const c = cellsOf(line);
+      return { user: c[1], pass: c[2] };
+    }
+  }
+  throw new Error('Thiếu alias ' + a + ' trong account.md');
 };
 const isoNoZ = (d) => d.toISOString().slice(0, 19);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -26,10 +36,13 @@ async function login(browser, alias, { incognito = true } = {}) {
   const ctx = await browser.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   let bearer = null;
-  page.on('request', (r) => { const h = r.headers()['authorization']; if (h && /^Bearer\s+\S+$/i.test(h) && r.url().startsWith(BASE) && /\/(?:api|odata)\//.test(r.url())) bearer = h; });
+  page.on('request', (r) => {
+    const h = r.headers().authorization;
+    if (h && /^Bearer\s+\S+$/i.test(h) && r.url().startsWith(API) && /\/(?:api|odata)\//.test(r.url())) bearer = h;
+  });
   const a = loadAlias(alias);
   await page.goto(BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible', timeout: 30000 });
+  await page.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible', timeout: 45000 });
   await page.waitForLoadState('networkidle');
   const switchTenant=page.locator('#AbpTenantSwitchLink');
   if(await switchTenant.count()) {
@@ -45,26 +58,47 @@ async function login(browser, alias, { incognito = true } = {}) {
   }
   const tenantSelect = page.locator('select#SelectedTenant');
   if (await tenantSelect.count()) await tenantSelect.selectOption({ label: 'Họp thông minh' });
-  await page.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.user);
-  await page.fill('input[type=password]', a.pass);
+  // ABP: input readonly tới khi focus
+  const userInp = page.locator('input[name="LoginInput.UserNameOrEmailAddress"]');
+  await userInp.click({ force: true });
+  await userInp.evaluate((el) => el.removeAttribute('readonly'));
+  await userInp.fill(a.user);
+  const passInp = page.locator('input[type=password]');
+  await passInp.click({ force: true });
+  await passInp.evaluate((el) => el.removeAttribute('readonly'));
+  await passInp.fill(a.pass);
   await page.locator('button[type=submit]').click();
-  await page.waitForURL(u => u.origin === BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 30000 });
+  await page.waitForURL(u => u.origin === BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 60000 });
   await page.waitForTimeout(1200);
-  const api = (method, url, body, withAuth = true) => page.evaluate(async ({ method, url, body, bearer, withAuth, expected }) => {
-    if (location.origin !== expected) throw new Error('E-02: trang thực tế khác target dự kiến');
-    const endpoint = new URL(url, expected);
-    if (endpoint.origin !== expected) throw new Error('E-02: API ngoài target dự kiến');
+  // kích hoạt SPA gọi API (hopkhonggiay) để bắt Bearer
+  await page.goto(BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  await page.waitForTimeout(2500);
+  const api = (method, url, body, withAuth = true) => page.evaluate(async ({ method, url, body, bearer, withAuth, ui, apiHost }) => {
+    if (location.origin !== ui) throw new Error('E-02: trang thực tế khác UI dự kiến');
+    const endpoint = new URL(url, apiHost);
+    if (endpoint.origin !== apiHost) throw new Error('E-02: API ngoài host dự kiến');
     const claims = token => { try { const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'); return JSON.parse(atob(part)); } catch { return null; } };
     let authorization = bearer;
     for (const storage of [localStorage, sessionStorage]) for (const key of Object.keys(storage)) {
-      if (!key.startsWith('oidc.user:')) continue;
-      try { const value=JSON.parse(storage.getItem(key)); const c=claims(value.access_token || ''); if (c && c.iss === expected+'/' && c.exp*1000 > Date.now()) authorization='Bearer '+value.access_token; } catch {}
+      try {
+        const raw = storage.getItem(key);
+        if (!raw || raw.length < 20) continue;
+        let value = null;
+        try { value = JSON.parse(raw); } catch { continue; }
+        const token = value && (value.access_token || value.accessToken || value.token);
+        if (!token || typeof token !== 'string' || token.length < 20) continue;
+        const c = claims(token);
+        if (c && c.exp * 1000 > Date.now()) {
+          const issOk = !c.iss || String(c.iss).includes(new URL(apiHost).hostname) || String(c.iss).includes(new URL(ui).hostname);
+          if (issOk || key.startsWith('oidc.user:')) authorization = 'Bearer ' + token;
+        }
+      } catch {}
     }
     if (withAuth && !authorization) throw new Error('Chưa có token phiên đăng nhập');
     let r; try { r = await fetch(endpoint.href, { method, redirect: 'error', headers: { ...(withAuth ? { Authorization: authorization } : {}), 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); } catch (e) { return { status: 0, json: null, text: 'FETCH_ERR '+e.message }; }
     const text=await r.text(); let json=null;try { json=JSON.parse(text); } catch {}
     return { status:r.status,json,text:json?null:text.slice(0,300) };
-  }, {method,url,body,bearer,withAuth,expected:BASE});
+  }, {method,url,body,bearer,withAuth,ui:BASE,apiHost:API});
   let authenticated=false;
   for(let n=0;n<15;n++){
     const conf=await api('GET','/api/abp/application-configuration');
@@ -137,20 +171,21 @@ async function findRoom(adm, part) { const r = await adm.api('GET', '/odata/Meet
 const readAtt = async (adm, id, ids) => ((await adm.api('GET', '/api/meeting-config/' + id)).json.meetingAttendees || [])
   .map((x) => ({ type: x.participantType, who: Object.keys(ids).find((k) => ids[k] === x.participantId) || 'khác', status: x.status, delegated: x.delegatedPath ? 'có' : null, comment: x.comment ? 'có' : null, raw: x }));
 
-/** Dọn + verify (D-01/D-02). Trả {steps,left}. */
+/** Dọn + verify (D-01/D-02). Trả {steps,left}. Phiên Công bố: hủy bằng `comment` rồi deletes (D-106). */
 async function cleanupMeeting(adm, id, title) {
   const steps = [];
   for (let attempt = 1; attempt <= 3; attempt++) {
     let d = await adm.api('POST', '/api/meeting-config/deletes', [id]);
     steps.push('deletes:' + d.status);
     if (d.status >= 300) {
-      const cc = await adm.api('PUT', `/api/meeting-config/${id}/cancel-request-publish`, {});
+      const cc = await adm.api('PUT', `/api/meeting-config/${id}/cancel-request-publish`, { comment: 'QA-AUTOTEST cleanup' });
       steps.push('cancel:' + cc.status);
       d = await adm.api('POST', '/api/meeting-config/deletes', [id]);
       steps.push('deletes:' + d.status);
     }
-    const left = await adm.api('GET', `/odata/Meetings?$filter=startswith(Title,'${title}')&$select=Id`);
-    if(left.status!==200 || !Array.isArray(left.json?.value))throw Error('CLEANUP_FAILED: không đọc được dữ liệu sau xóa HTTP '+left.status);
+    const safeTitle = String(title || '').replace(/'/g, "''");
+    const left = await adm.api('GET', `/odata/Meetings?$filter=startswith(Title,'${safeTitle}')&$select=Id`);
+    if (left.status !== 200 || !Array.isArray(left.json?.value)) throw Error('CLEANUP_FAILED: không đọc được dữ liệu sau xóa HTTP ' + left.status);
     const n = left.json.value.length;
     if (n === 0 || attempt === 3) return { steps, left: n };
     await sleep(4000); // 409 thoáng qua (xung đột đồng thời) → thử lại
@@ -199,4 +234,4 @@ const buttonsOf = (page) => page.evaluate(() => {
   return [...new Set([...document.querySelectorAll('button,[role=button],[role=menuitem],[role=tab],a.btn')].filter(vis).map((e) => (e.innerText || e.getAttribute('aria-label') || e.title || '').replace(/\s+/g, ' ').trim()).filter((t) => t && t.length < 60))];
 });
 
-module.exports = { findRoom, BASE, OU_CODE, RUN_ID, chromium, loadAlias, isoNoZ, sleep, login, seedMeeting, findTemplate, readAtt, cleanupMeeting, btn, waitClick, dlgBtn, bodyText, buttonsOf };
+module.exports = { findRoom, BASE, API, OU_CODE, RUN_ID, chromium, loadAlias, isoNoZ, sleep, login, seedMeeting, findTemplate, readAtt, cleanupMeeting, btn, waitClick, dlgBtn, bodyText, buttonsOf };

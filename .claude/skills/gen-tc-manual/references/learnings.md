@@ -12,6 +12,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | Feature / nguồn | Quy tắc |
 |------|-----------------|---------|
+| 2026-11-18 | CongDuc Công đức QR · QA `tất cả` (#1–#15,#17–#20; bỏ #16 ngoài blueprint) | Form công đức có **2 bước tạo QR**: «Tiếp tục» → màn «Xác nhận thông tin» + captcha «không phải robot» → «Xác nhận & tạo mã QR» — không gộp một nút. Hai control riêng «Công đức ẩn danh» và «Hiển thị tên trên bảng vàng». Mỗi TC một invalid. Mock: tắt auto-pay khi đo Pay tay / bắt request; ★ trả D-05. TC tạo khoản: ★ cleanup ngay + prefix `QA-AUTOTEST`. «tất cả» **không** gồm đề xuất ngoài blueprint (ST ✗ thứ 3). Priority xuất Excel: High/Medium/Low. |
 | 2026-10-27 | Lumina CNH+MAUVB · QA `tất cả` Jordan #1–#7 | Không gắn tag `BVA` khi spec không có min/max — dùng `EP`/`EG` + thăm dò độ dài. Case “hai nhánh kỳ vọng đều chấp nhận” (ô rỗng cho phép/chặn) → mặc định **Blocked** + ghi quan sát, không Passed đến khi PO chốt. Cột K/L để trống lúc sinh; Đề xuất đánh dấu trong **tên** (`[Đề xuất·Not test]`). Upload thiếu `MAX_SIZE` → case Pending/Blocked, không bịa MB. Case tạo `QA-AUTOTEST` nhắc cleanup + verify D-02 trong tiên quyết. Charter ET tách file, không thay TC. |
 | 2026-10-14 | HKG D-38/D-39 · QA duyệt Jordan #1–#7 | Danh sách ủy quyền chỉ cho tài khoản cùng đơn vị, chưa được mời; người đã mời dù chưa xác nhận và chính mình đều bị loại. Case âm phải có tài khoản hợp lệ hiện làm đối chứng trước khi chấm dòng bị cấm vắng mặt (thiếu → Blocked). Phiếu phiên Công bố chạy được kể cả nội dung chưa diễn ra; hủy phiên có phiếu đang chạy tách hai hướng thành hai case/fixture. Sau Xóa phiên chỉ ghi nhận nếu rule mới chốt đến Hủy/Kết thúc. |
 | 2026-09-25 | MTTQ Đổi MK · App MuMu chạy xong DMK_22–29 | Luồng App: `pm clear` → tab Hồ sơ (Tab 4) → CTA Đăng nhập (không nhầm tiêu đề form) → form → tab Hồ sơ → «Đổi mật khẩu / Cập nhật mật khẩu đăng nhập». **Không** bấm «Hồ sơ cá nhân» trên home (mở form chỉnh hồ sơ). Home có EditText tìm kiếm → đừng coi có EditText = form ĐN; chỉ tin khi có «Quên mật khẩu» + password field. `tap(node)` phải nhận object trước khi check `y==null`. Ưu tiên `MuMuPlayer\nx_main\adb.exe` hơn `.mumu-sdk`. Toast đổi MK có thể không vào dump → chấm bằng ĐN lại. DMK_29: SĐT+MK mới ĐN được trên build đo (ghi nhận Q-MTTQ-82). |
@@ -124,6 +125,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | # issue | TC-ID | Lý do QA giữ nguyên |
 |------|---------|-------|---------------------|
+| 2026-11-18 | Jordan #16 (CD_59_1 ✗ ST thứ 3) | — | Ngoài blueprint; «tất cả» không gồm mục ngoài phạm vi đã duyệt |
 | _(chưa có — lượt 2026-08-20 QA chọn `sửa tất cả`, không bỏ mục nào)_ | | | |
 | 2026-10-08 | Jordan #30 (INT-02 bổ sung) | `INT02_333, 336, 338–340` | Case chỉ soi UI vẫn mỗi case một hồ sơ mới — QA đã duyệt ở blueprint, không gộp chuỗi hồ sơ chung |
 | 2026-10-08 | Jordan #33 (INT-02 bổ sung) | `INT02_355` | Giữ vế `X-Content-Type-Options: nosniff` dù ngoài blueprint — chỉ ghi nhận, không chấm |

@@ -965,3 +965,15 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **PASS theo đã đo:** QTP_26, TCH_05, TCH_13, TCH_26, TCH_28, UQ_29, UQ_71.
 - **UQ_43:** sau Đồng ý **không** Từ chối — chấm FAIL nếu còn nút/từ chối được. Cùng UQ_30/UQ_44 → **L-09/#8316** (không tạo ticket mới).
 - **UQ_85:** gán `quan_ly` làm QL lịch đơn vị cha («Văn phòng UBND tỉnh»; cây hiện không còn Phòng CNTT) + tạo OU con tạm → **PASS** (thấy CHA, không thấy CON). Evidence: `results/wave3-unit-rerun-2026-10-28T10-09-24/`.
+
+### D-102 · Confirm tài liệu nhóm vs UI (Q-HKG-274…278 một phần) — 18/11/2026
+- **Ai trả lời:** QA Phuong (confirm nghiệp vụ sau diff site vs file 22/10).
+- **Q-HKG-274 (Người duyệt tài liệu chung):** **Còn** — expected giữ như `nghiep-vu-tai-lieu-phien-hop-update22_10_26.md`. Form tạo phiên tab Tài liệu (đo 18/11) **chưa thấy** control → coi là **UI thiếu / sai chỗ** so với expected đã chốt; chưa log bug (cổng H-02). Ảnh hưởng: case phân quyền duyệt chung; không Pass khi không có ô khai báo.
+- **Q-HKG-275 (Chuẩn bị chung cá nhân/đơn vị):** **Còn** — cùng xử lý như 274. UI form tạo mới chưa thấy → **UI thiếu / sai chỗ**; chưa log bug.
+- **Q-HKG-276 (Đồng bộ / người truy cập / chuẩn bị theo nhóm):** Phuong bổ sung cùng ngày: **còn đủ** cả 3 (đồng bộ · người truy cập khi tắt · chuẩn bị theo nhóm) như file 22/10. View mặc định form tạo chưa thấy → QA phải tìm đúng chỗ cấu hình nhóm trên UI trước khi chấm thiếu; chưa log bug.
+- **Q-HKG-277 (Nhãn «Thêm nhóm tài liệu»):** **Được** chỉ nút **«+»** — không bắt buộc chữ «Thêm nhóm tài liệu». Cập nhật expected UI; không Fail vì thiếu nhãn chữ.
+- **Q-HKG-278 (Tài liệu cấp nội dung):** **Đúng** spec 22/10 (nhóm gốc riêng + tự động duyệt riêng từng nội dung). QA được đo khi có nội dung (cần seed/Lưu nháp nếu được phép).
+- **Đã khớp từ trước, không hỏi lại:** bỏ chủ đề / hạn / công khai / chuẩn bị sau công bố; có Tài liệu chung + Tự động duyệt cấp phiên.
+- **Nguồn đo:** `results/DIFF-REVIEW-20261118.md` · `results/diff-deep-docs-2026-11-18T09-29-10/`.
+- **Đóng Q-HKG-274…278** hết trong D-102 (276 chốt bổ sung 18/11/2026).
+- **Smoke đo 18/11/2026** (`results/smoke-tl-d102-2026-11-18T10-48-36/`, imeeting, admin_A docs/account.md): HKG_TLC_103 · 121 · TLT_110 · TLT_111 · TLC_117 = **5/5 PASS**. TLC_117 thấy «Người duyệt» sau khi mở cấu hình nhóm — **không mất control**, nằm sau bước mở cfg nhóm (khớp hướng «tìm đúng chỗ» trong D-102). TLT_111 Pass với nút «+».
