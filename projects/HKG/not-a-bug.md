@@ -224,3 +224,35 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 **Triệu chứng:** Form `/admin/meetings/new` mặc định giờ bắt đầu ≈ giờ mở form; bấm Lưu → toast «Thời gian bắt đầu không được trong quá khứ». Runner CW18 từng ghi FAIL (`cw18-residual-…/evidence/07_save.png`).
 
 **Vì sao không phải bug:** Đây là **validate đúng**. Muốn assert «Lưu OK» phải chỉnh giờ bắt đầu **tương lai** rồi mới Lưu. Không lấy toast này làm Application Bug.
+
+### N-26 · HKG_TLT_112 — trùng tên nhóm Mat/MAT (không phân biệt hoa/thường)
+
+**QA:** 19/11/2026 · không cần thiết · gỡ khỏi #8724 / L-144.
+
+**Triệu chứng:** Thêm nhóm `Mat` rồi `MAT` trong cùng phiên vẫn lưu được cả hai (lượt full-tl-d102 19/11).
+
+**Vì sao không phải bug:** QA chốt **không bắt buộc** chặn trùng tên không phân biệt hoa/thường cho nhóm tài liệu. Không giữ trong phạm vi #8724; không log riêng.
+
+### N-27 · HKG_DBP_85 — thêm diễn biến sau phiên Hoàn thành (#8518)
+
+**QA:** 20/11/2026 · ADO [#8518](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8518) · xóa L-116.
+
+**Triệu chứng:** Kết thúc phiên → panel Diễn biến vẫn còn ô thêm; thêm được nội dung mới.
+
+**Vì sao không phải bug:** Được phép thêm diễn biến sau khi phiên họp đã hoàn thành. Kỳ vọng cũ «chỉ đọc / không thêm» (D-98) **bãi** theo D-103 / R-21. Không log lại cùng triệu chứng.
+
+### N-28 · HKG_DHP_88 — thêm thành phần sau phiên Đã kết thúc (#8519)
+
+**QA:** 20/11/2026 · ADO [#8519](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8519) · xóa L-117.
+
+**Triệu chứng:** Phiên đã kết thúc → còn nút «Thêm thành phần»; chọn/lưu người mới được.
+
+**Vì sao không phải bug:** Được phép thêm thành phần sau khi phiên đã kết thúc. Kỳ vọng cũ «không thêm» (D-98) **bãi** theo D-103 / R-21. Không log lại cùng triệu chứng.
+
+### N-29 · HKG_MOI_40 — FAIL batch P1 không đủ căn cứ log sản phẩm
+
+**QA:** 27/11/2026 · không tạo ADO · Automation Issue (E-05)
+
+**Triệu chứng:** Batch ghi FAIL `hasInOu=false` khi mời ĐV X và mở danh sách cử.
+
+**Vì sao không log bug:** Ảnh evidence mở drawer **«Ủy quyền thay mặt cá nhân»** (UQ cá nhân), không phải UI phân công/ủy quyền **đơn vị** theo TC G8. Chưa đo đúng control → không kết luận «cử được người ngoài ĐV». Sửa harness (mở đúng drawer ĐV / QL lịch) rồi chạy lại; giữ FAIL lịch sử để truy vết.

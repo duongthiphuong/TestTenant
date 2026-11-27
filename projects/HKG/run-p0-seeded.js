@@ -72,11 +72,15 @@ const guard = async (id, fn) => { try { await fn(); } catch (e) { const m = e.me
 (async () => {
   console.log('selftest', L.selfTest());
   const b = await L.chromium.launch({ headless: true });
-  const ctx = await b.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); PG = p;
+  // Login qua L.login (gỡ readonly + tenant) — form login hiện tại không fill được bằng page.fill thuần.
+  const { ctx, page: p } = await L.login(b, 'admin_A'); PG = p;
   p.on('request', (r) => { const h = r.headers()['authorization']; if (h && r.url().includes('/api/')) bearer = h; });
-  const a = (() => { const A = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n'); const l = A.find((x) => x.includes('| `admin_A`')).split('|').map((s) => s.trim()).filter(Boolean); return { u: l[1].replace(/`/g, ''), pw: l[2].replace(/`/g, '') }; })();
-  await p.goto(L.BASE + '/auth/login', { waitUntil: 'networkidle' }); await p.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.u); await p.fill('input[type=password]', a.pw);
-  await p.locator('button[type=submit]').click(); await p.waitForTimeout(7000); await open(p, 'types');
+  await open(p, 'types');
+  if (!bearer) {
+    // kích hoạt một request /api để lấy bearer
+    await p.goto(L.BASE + '/admin/meetings/types', { waitUntil: 'networkidle' }).catch(() => null);
+    await p.waitForTimeout(2000);
+  }
   if (!bearer) throw new Error('admin_A không lấy được token');
   const left = {};
   // Dọn tồn dư của lượt trước theo mã case (không đụng fixture đăng ký QA-AUTOTEST-FIX-*)

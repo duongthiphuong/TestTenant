@@ -11,7 +11,7 @@ const { xacNhanDungHe } = require(path.join(__dirname, '..', '..', 'shared', 'me
 const { kiemVeSinh } = require(path.join(__dirname, '..', '..', 'shared', 'measurement-integrity', 've-sinh'));
 const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'playwright'));
 
-const DU_KIEN = 'https://hopkhonggiay.ddns.net';
+const DU_KIEN = 'https://imeeting.ddns.net'; // FE UI 2026-11; API vẫn hopkhonggiay (w3-lib)
 const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
 const SEC = RUN_SEC ? new Set() : new Set(['HKG_PLB_34', 'HKG_PLB_72', 'HKG_PLB_73', 'HKG_PLB_74']);
 const TCD = path.join(__dirname, 'testcases', 'imeeting', 'tc-data');

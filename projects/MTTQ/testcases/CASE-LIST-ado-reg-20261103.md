@@ -121,12 +121,12 @@ Thêm **117** case (bỏ trùng 0). Open tailored 26; Done generic gap.
 | `BS_ADO_8106` | ADO-8106 | Done | Đăng nhập | Gap tương tự ADO #8106: [Đăng nhập] Bổ sung luồng đăng nhập bằng số điện thoại |
 | `BS_ADO_8107` | ADO-8107 | Done | Đăng nhập | Gap tương tự ADO #8107: Hiển thị sai thông báo “Phiên OTP đã hết hạn” khi người dùng xác nhận lại OT |
 | `BS_ADO_8111` | ADO-8111 | Done | Hồ sơ kiến nghị | Gap tương tự ADO #8111: [Đăng kí ] Sửa trường email không bắt buộc |
-| `BS_ADO_8112` | ADO-8112 | Open | Đăng nhập | Sai mật khẩu — hiển thị số lần thử đăng nhập còn lại |
-| `BS_ADO_8113` | ADO-8113 | Open | Đăng nhập | Khóa tài khoản sau 5 lần sai MK — thời gian khóa đúng cấu hình (ADO nêu ~30 phút) |
+| `BS_ADO_8112` | ADO-8112 | Recheck 2026-11-23 VERIFIED | Đăng nhập | Sai mật khẩu — hiển thị số lần thử đăng nhập còn lại · evidence `results/recheck-buglist/2026-11-23-verify-8112-8113-…` · chờ regression |
+| `BS_ADO_8113` | ADO-8113 | Recheck 2026-11-23 VERIFIED | Đăng nhập | Khóa tài khoản sau 5 lần sai MK — thời gian khóa ~30 phút · cùng lượt 8112 · chờ regression |
 | `BS_ADO_8114` | ADO-8114 | Done | Đăng nhập | Gap tương tự ADO #8114: [Mobile][Thay đổi thông tin] Lỗi đổi số điện thoại chưa xác thực OTP |
 | `BS_ADO_8115` | ADO-8115 | Done | Hồ sơ kiến nghị | Gap tương tự ADO #8115: [Hồ sơ kiến nghị][Hồ sơ đã xóa] Thực hiện xem chi tiết hồ sơ đã xóa Lỗi: 404 |
 | `BS_ADO_8117` | ADO-8117 | Done | Dashboard công khai | Gap tương tự ADO #8117: [Trang chủ][Danh sách hồ sơ kiến nghị][UI] |
-| `BS_ADO_8120` | ADO-8120 | Open | Đăng nhập | Mobile Đổi mật khẩu — sai MK hiện tại: message đủ rõ (không chỉ «không đúng» chung chung) |
+| `BS_ADO_8120` | ADO-8120 | Ready For Test → **BLOCKED** 2026-11-25 | Đăng nhập | Mobile Đổi MK message — MuMu/ADB không sẵn sàng; cần APK mới. |
 | `BS_ADO_8121` | ADO-8121 | Done | Đăng nhập | Gap tương tự ADO #8121: [Đổi mật khẩu] Lỗi không đổi được mật khẩu |
 | `BS_ADO_8122` | ADO-8122 | Done | Gửi kiến nghị | Gap tương tự ADO #8122: [Mobile][Gửi kiến nghị] Tại droplist xã phường bổ sung chức năng tìm kiếm |
 | `BS_ADO_8123` | ADO-8123 | Done | Tin tức | Gap tương tự ADO #8123: [app- thiết bị thật ] Lỗi k search được trong Tin tức |
@@ -139,7 +139,7 @@ Thêm **117** case (bỏ trùng 0). Open tailored 26; Done generic gap.
 | `BS_ADO_8141` | ADO-8141 | Done | Hồ sơ kiến nghị | Gap tương tự ADO #8141: - Khi giao cho sở xử lý, chuyển cho UBND tỉnh duyệt, UBND tỉnh đánh giá đạt  |
 | `BS_ADO_8153` | ADO-8153 | Open | Gửi kiến nghị | Form gửi kiến nghị — UI ghi rõ giới hạn dung lượng đính kèm 200MB |
 | `BS_ADO_8154` | ADO-8154 | Done | Đăng nhập | Gap tương tự ADO #8154: Lỗi tự động tạo Email khi đăng ký để trống trường Email |
-| `BS_ADO_8157` | ADO-8157 | Open | Đăng nhập | Mobile Register — không hiện «SĐT bắt buộc» khi user chưa tương tác ô SĐT |
+| `BS_ADO_8157` | ADO-8157 | Ready For Test → **BLOCKED** 2026-11-25 | Đăng nhập | Mobile Register — cần build `a11b664` + MuMu. |
 | `BS_ADO_8168` | ADO-8168 | Open | Hồ sơ kiến nghị | Import — dòng «đã giải quyết + công khai» không bị thành «Đã xử lý, chờ công khai» |
 | `BS_ADO_8169` | ADO-8169 | Done | Hồ sơ kiến nghị | Gap tương tự ADO #8169: Bổ sung thêm đánh * ở các trường bắt buộc trong file mẫu import |
 | `BS_ADO_8171` | ADO-8171 | Open | Hồ sơ kiến nghị | Import — xã/phường thụ lý chỉ nhận Ủy ban MTTQ xã/phường (theo rule ADO) |
@@ -159,7 +159,7 @@ Thêm **117** case (bỏ trùng 0). Open tailored 26; Done generic gap.
 | `BS_ADO_8219` | ADO-8219 | Done | Hồ sơ kiến nghị | Gap tương tự ADO #8219: [Admin][Quản trị] Thực hiện kiểm tra combobox Địa bàn Lỗi: hiển thị địa bàn  |
 | `BS_ADO_8223` | ADO-8223 | Done | Dashboard công khai | Gap tương tự ADO #8223: [Trang công khai] Bộ lọc Trạng thái thiếu «Tiếp nhận» dù danh sách có hồ sơ  |
 | `BS_ADO_8228` | ADO-8228 | Open | Đăng nhập | Đăng ký — trường bắt buộc có dấu * |
-| `BS_ADO_8229` | ADO-8229 | Open | Tin tức | Mobile App — ảnh trong tin tức hiển thị đúng (không vỡ/trắng) |
+| `BS_ADO_8229` | ADO-8229 | Ready For Test → **BLOCKED** 2026-11-25 | Tin tức | Mobile tin tức ảnh — cần build `1c4b06a` + MuMu. |
 | `BS_ADO_8233` | ADO-8233 | Done | Đăng nhập | Gap tương tự ADO #8233: [Đăng nhập] Nhập số điện thoại sai định dạng (thêm -, dấu cách, #, ++84) hoặ |
 | `BS_ADO_8236` | ADO-8236 | Done | Dashboard tổng quan | Gap tương tự ADO #8236: [Admin][Tổng quan] Chọn Từ ngày lớn hơn Đến ngày ở ô Khoảng thời gian Lỗi: k |
 | `BS_ADO_8237` | ADO-8237 | Open | Dashboard tổng quan | Tổng quan admin — tìm không dấu ra được HS nội dung có dấu |
@@ -176,3 +176,7 @@ Thêm **117** case (bỏ trùng 0). Open tailored 26; Done generic gap.
 | `BS_ADO_8444` | ADO-8444 | Open | Hồ sơ kiến nghị | Thêm thủ công — đơn vị xử lý chính bắt buộc; có thêm đơn vị hỗ trợ |
 | `BS_ADO_8568` | ADO-8568 | Open | Báo cáo | Báo cáo — lọc theo Trạng thái (đã đọc / hoàn thành…) đúng kết quả |
 | `BS_ADO_8578` | ADO-8578 | Open | Báo cáo | Báo cáo đến/đi — không còn checkbox «Hiển thị báo cáo đã xóa» (theo ADO) |
+| `BS_ADO_8694` | ADO-8694 | Ready For Test → **VERIFIED** 2026-11-25 | Hồ sơ kiến nghị | File đính kèm form kết quả/trả lời — tên dài rút gọn `…` + giữ `.pdf`, không tràn khung (chứng nhân short PASS; gốc ×3 PASS). Evidence: `results/recheck-buglist/2026-11-25-verify-8694-2026-11-25T03-56-58/`. Script: `testcases/_verify-8694-long-filename.mjs`. Gần INT02_345. Chưa đóng ADO — chờ QA duyệt scope regression. |
+| `BS_ADO_8196` | ADO-8196 | Ready For Test → **VERIFIED** 2026-11-25 | Hồ sơ kiến nghị | Hủy tiếp nhận không còn ở HĐND/Sở (PASS 3/3; chứng nhân PASS). Case `INT04_016` / L-51. Evidence: `results/recheck-buglist/2026-11-25-verify-rft-listbug-2026-11-25T04-12-37/`. Lượt `…T04-09-32` INVALIDATED (false positive). Chờ regression. |
+| `BS_ADO_8747` | ADO-8747 | Ready For Test → **VERIFIED** 2026-11-25 | Tin tức | Chi tiết tin công khai — không còn ảnh bìa lặp (PASS 3/3). Evidence: `…/2026-11-25-verify-rft-listbug-2026-11-25T04-09-32/`. Chờ QA duyệt regression. |
+| `BS_ADO_8604` | ADO-8604 | Ready For Test → **BLOCKED** 2026-11-25 | Gửi kiến nghị | App validation Nội dung — cần build `9df2d25` + MuMu. |

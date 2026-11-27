@@ -131,6 +131,8 @@ Severity: **chưa đánh mức (QA chỉnh trên ADO)**.
 
 **ADO:** #7655 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2031-2026%20from%2027-7%20to%2031-7?workitem=7655
 
+> Recheck 2026-11-27: **VERIFIED** case gốc PASS 3/3 + chứng nhân PASS trên `ththcsquocvietph2` (href không còn lặp path; 9/9 HTTP 200). Chưa xoá mục — chờ QA duyệt / chạy regression. Bằng chứng: `reports/verify-7655/VERIFY-7655-2026-11-27T08-10-08-346Z.md`.
+
 ---
 
 ### L-10 · Theme THCS — lượt xem / tin nổi bật không chính xác — **chưa đánh mức**

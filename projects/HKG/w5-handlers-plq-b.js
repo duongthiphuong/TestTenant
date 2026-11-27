@@ -20,7 +20,8 @@ module.exports = (H0) => {
   const { mkSurvey, runApi } = H0._m;
   const H = {};
 
-  const modalOf = (p, re = /phiếu biểu quyết/i) => p.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: re }).last();
+  // UI 25/11/2026: tiêu đề form đổi «Tạo mới phiếu lấy ý kiến» (trước: phiếu biểu quyết).
+  const modalOf = (p, re = /phiếu (biểu quyết|lấy ý kiến)/i) => p.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content, .ant-modal').filter({ hasText: re }).last();
   const addon = (d, x) => d.locator('.ant-input-group-wrapper, .ant-input-number-group-wrapper, .ant-space-compact, .ant-input-group').filter({ hasText: new RegExp('^\\s*' + x + '\\s*$') }).locator('input').first();
   const qIn = (d) => d.locator('textarea[id^="q-content"]');
   const ansIn = (d) => d.locator('input[id^="answer_"]:not([disabled])');
@@ -29,10 +30,13 @@ module.exports = (H0) => {
   async function openCreate(ctx) {
     const p = ctx.S.adm.page;
     await goList(p, ROUTE.surveys);
-    if (!(await clickBtn(p, /Thêm mới/))) ctx.blocked('TOOL', 'Không bấm được «Thêm mới»');
+    // Nút primary «Thêm mới» — tránh bản ẩn (.last() từng fail trên UI mới).
+    const add = p.locator('button.ant-btn-primary').filter({ hasText: /Thêm mới|Tạo mới/ }).first();
+    if (await add.count()) await add.click({ force: true });
+    else if (!(await clickBtn(p, /Thêm mới/))) ctx.blocked('TOOL', 'Không bấm được «Thêm mới»');
     await sleep(3000);
     const d = modalOf(p);
-    if (!(await d.count())) ctx.blocked('TOOL', 'Không mở được form «Tạo mới phiếu biểu quyết»');
+    if (!(await d.count())) ctx.blocked('TOOL', 'Không mở được form «Tạo mới phiếu lấy ý kiến / biểu quyết»');
     return { p, d };
   }
   async function setGio(d, h, m) {
@@ -141,7 +145,8 @@ module.exports = (H0) => {
   }
   const dongPhieu = (ctx, sid) => ctx.S.adm.api('PUT', '/api/survey/close/' + sid, {});
   const congBo = (ctx, sid) => ctx.S.adm.api('PUT', '/api/survey/publish/' + sid, {});
-  const okTao = (r) => !!(r && r.rr && r.rr.status() < 300 && r.tt.some((x) => /Tạo phiếu biểu quyết thành công/.test(x)));
+  // UI 25/11: toast «Tạo phiếu lấy ý kiến thành công» (trước: phiếu biểu quyết).
+  const okTao = (r) => !!(r && r.rr && r.rr.status() < 300 && r.tt.some((x) => /Tạo phiếu (biểu quyết|lấy ý kiến) thành công/.test(x)));
 
   async function moTep(p, d) {
     if (!(await clickBtn(d, /Thêm tài liệu/))) return null;

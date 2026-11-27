@@ -260,7 +260,7 @@ module.exports = [
         ['Mặc định trống', 'P3', 'CHNND_59'],
         ['Danh sách không có người đã chọn làm Chủ trì', 'P2', 'CHNND_60 · [PENDING Q-HKG-88]'],
         ['Để trống Thư ký rồi Lưu — spec bắt buộc, UI không có dấu *', 'P1', 'CHNND_62 · [PENDING Q-HKG-88]'],
-        ['Chọn người thứ hai — spec chỉ 1', 'P2', 'CHNND_63 · [PENDING Q-HKG-88]'],
+        ['Chọn người thứ hai — được giữ nhiều (D-104)', 'P2', 'D-104 · CHNND_63'],
       ]),
       B('CL', 'Người tham gia · Khách mời · Người hỗ trợ (chọn nhiều, 4.2)', [
         ['Người tham gia: danh sách gồm cá nhân, nhóm, đơn vị, trừ chủ trì và thư ký đã chọn', 'P2', 'CHNND_68 · [PENDING Q-HKG-53]'],

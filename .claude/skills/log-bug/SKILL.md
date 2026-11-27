@@ -221,7 +221,7 @@ Sau khi tạo: mở URL Bug trên ADO → assign · Severity · Priority (nếu 
 
 **Không bắt buộc** severity / priority / assignedTo — QA chỉnh trên ADO app sau Phase 4.
 
-Template: [`references/ado-bug-template.md`](references/ado-bug-template.md)
+Template: [`references/ado-bug-template.md`](references/ado-bug-template.md) — **QA HKG 27/11:** (1) Title = `[Module/Chức năng] hành vi sai` (bắt buộc có module, không chỉ `[BUG]`, không mã TC) · (2) Actual = thao tác + phản hồi · (3) Expected = hệ thống phải thế nào · (4) Technical Evidence (API/log/path) tách riêng.
 
 Gọi create (từ agent hoặc script tương đương với guards):
 

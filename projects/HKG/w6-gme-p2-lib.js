@@ -50,7 +50,13 @@ async function init(label, accounts = ['admin_A']) {
   const P = () => S.page;
   S.seed = (tag) => W.seedMeeting(S.adm, S.ids, S.tpl, { tag, tomorrow: { hh: 9 }, durMin: 120 });
   S.kill = async (m) => { const r = await W.cleanupMeeting(S.adm, m.id, m.title); return `phiên ${m.id.slice(0, 8)}: ${r.steps.join('→')}; còn ${r.left} phiên «${m.title}» sau dọn (đọc lại OData)`; };
-  S.editDlg = () => W.visibleLast(P().locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+  // UI 25/11: form sửa là trang full «Cập nhật phiên họp» (không bắt buộc .ant-modal).
+  S.editDlg = async () => {
+    const modal = await W.visibleLast(P().locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+    if (modal) return modal;
+    const onPage = await P().getByText(/Cập nhật phiên họp/).first().isVisible().catch(() => false);
+    return onPage ? P().locator('body') : null;
+  };
   S.btn = async (p, re, scope = p) => { const b = await W.visibleLast(scope.locator('button').filter({ hasText: re })); if (!b) return false; await b.click().catch(() => null); return true; };
   S.relogin = async () => { await S.adm.ctx.close().catch(() => null); S.adm = await loginAdmin(); S.page = S.adm.page; };
   S.openEdit = async (m, tries = 2) => {
@@ -62,18 +68,18 @@ async function init(label, accounts = ['admin_A']) {
       const ed = P().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first().locator('button[aria-label="Sửa"]'); if (!(await ed.count())) continue;
       await ed.first().click(); await P().waitForTimeout(4200);
       if (!(await S.editDlg())) continue;
-      // UI 29/10: form chỉ còn tab Thông tin / Nội dung / Tài liệu / Phiếu / Sơ đồ — không còn tab «Giấy mời».
-      const tabs = await P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-tabs-tab').allTextContents().catch(() => []);
-      const tabBar = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-tabs-nav, .ant-tabs-nav-list').first();
-      await tabBar.evaluate((el) => { el.scrollLeft = el.scrollWidth; }).catch(() => null);
-      const tab = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-tabs-tab').filter({ hasText: /^\s*Giấy mời\s*$/ });
-      if (await tab.count()) {
-        await tab.last().click().catch(() => null);
-        await P().waitForTimeout(1500);
-      }
-      const uploadBtn = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('button').filter({ hasText: /Tải lên giấy mời/ });
-      if (!(await uploadBtn.count())) {
-        const err = new Error('FEATURE: form Cập nhật phiên họp không còn nút «Tải lên giấy mời» (tabs: ' + tabs.map((t) => t.replace(/\s+/g, ' ').trim()).join(' · ') + '). Chờ UI/Figma mới.');
+      const tabs = await P().locator('.ant-tabs-tab').allTextContents().catch(() => []);
+      // UI 25/11: «Thêm giấy mời» trong collapse «Giấy mời và thông báo» trên tab Thông tin.
+      await P().locator('.ant-tabs-tab').filter({ hasText: /^\s*Thông tin phiên họp\s*$/ }).first().click().catch(() => null);
+      await P().waitForTimeout(800);
+      for (let i = 0; i < 6; i++) { await P().keyboard.press('PageDown'); await P().waitForTimeout(150); }
+      const adv = P().locator('.ant-collapse-header').filter({ hasText: /Giấy mời và thông báo|Cấu hình nâng cao/i });
+      if (await adv.count()) { await adv.first().click({ force: true }).catch(() => null); await P().waitForTimeout(1000); }
+      const uploadBtn = P().locator('button').filter({ hasText: /Tải lên giấy mời|Thêm giấy mời|Tạo mới giấy mời/ });
+      // Đôi khi vùng kéo thả chỉ có chữ, chưa có nút — vẫn coi có UI giấy mời nếu thấy «Danh sách giấy mời» / dropzone.
+      const hasZone = await P().getByText(/Danh sách giấy mời|Kéo thả.*giấy mời/i).count();
+      if (!(await uploadBtn.count()) && !hasZone) {
+        const err = new Error('FEATURE: form không còn nút/vùng giấy mời (tabs: ' + tabs.map((t) => t.replace(/\s+/g, ' ').trim()).join(' · ') + ').');
         err.blocked = 'FEATURE';
         throw err;
       }
@@ -87,14 +93,22 @@ async function init(label, accounts = ['admin_A']) {
   S.closeForm = async () => { const d = await S.editDlg(); if (!d) return ''; if (!(await S.btn(P(), /^\s*Đóng\s*$/, d))) await P().getByText('Quay lại', { exact: true }).first().click(); await P().waitForTimeout(1000); const ask = await P().locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(P(), /^(Xác nhận|Đồng ý|OK|Có)$/); await P().waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
   S.addModal = () => W.visibleLast(P().locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' }));
   S.uploadFile = async (name, buf, mime) => {
-    const root = P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last();
-    const up = root.locator('button').filter({ hasText: /Tải lên giấy mời/ }).last();
-    await up.waitFor({ state: 'visible', timeout: 15000 });
-    await up.click();
-    await P().waitForTimeout(2000);
+    const adv = P().locator('.ant-collapse-header').filter({ hasText: /Giấy mời và thông báo|Cấu hình nâng cao/i });
+    if (await adv.count()) { await adv.first().click({ force: true }).catch(() => null); await P().waitForTimeout(600); }
+    const up = P().locator('button').filter({ hasText: /Tải lên giấy mời|Thêm giấy mời/ });
+    if (await up.count()) {
+      await up.last().click({ force: true }).catch(() => null);
+      await P().waitForTimeout(1500);
+    }
     const add = await S.addModal();
-    const input = (add || P()).locator('input[type=file]').last();
-    await input.waitFor({ state: 'attached', timeout: 15000 });
+    // UI mới: input file ẩn trong vùng kéo thả «Danh sách giấy mời»
+    let input = (add || P()).locator('input[type=file]').last();
+    if (!(await input.count())) {
+      // mở lại collapse / cuộn
+      for (let i = 0; i < 4; i++) { await P().keyboard.press('PageDown'); await P().waitForTimeout(100); }
+      input = P().locator('input[type=file]').last();
+    }
+    await input.waitFor({ state: 'attached', timeout: 20000 });
     // Playwright treo với buffer 0 byte — luôn ghi tệp tạm rồi set path.
     const payload = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
     const tmp = path.join(S.R.OUT, `_up_${Date.now()}_${name.replace(/[^\w.\-]+/g, '_') || 'file.bin'}`);

@@ -14,7 +14,8 @@ const { spawnSync, execSync } = require('child_process');
 const REPO = path.join(__dirname, '..', '..');
 const { xacNhanDungHe } = require(path.join(REPO, 'shared', 'measurement-integrity', 'dau-van-tay'));
 
-const EXPECTED = 'https://hopkhonggiay.ddns.net';
+// FE UI 2026-11: imeeting (API vẫn hopkhonggiay trong w3-lib.login)
+const EXPECTED = 'https://imeeting.ddns.net';
 try { xacNhanDungHe(EXPECTED, EXPECTED); }
 catch (e) { console.error(e.message); process.exit(2); }
 
@@ -28,7 +29,7 @@ if (!selfOk) {
 }
 
 const L = require('./w3-lib');
-const { Form, toastOf } = require('./w4-form');
+const { Form, toastOf, toastPoll } = require('./w4-form');
 const CASES = require('./testcases/imeeting/tc-data/gcn');
 
 const RUN = L.RUN_ID;
@@ -232,29 +233,35 @@ let ADM, CT, TV, IDS = {}, TPL, BROWSER;
 const created = [];
 const sessions = [];
 
+/** D-78: UI mới = tab Tài liệu + «Tài liệu chung» / «Thêm nhóm» / nút + (không còn «Thêm chủ đề»). */
 async function ensureTopics(page, meeting) {
-  const dlg = () => page.locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' });
+  const onForm = async () => {
+    const modal = page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp/ });
+    if ((await modal.count()) && await modal.last().isVisible().catch(() => false)) return true;
+    return page.getByText(/Cập nhật phiên họp/).first().isVisible().catch(() => false);
+  };
   for (let attempt = 1; attempt <= 3; attempt++) {
     await page.goto(`${L.BASE}/admin/meetings?meetingId=${meeting.id}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
-    for (let i = 0; i < 30; i++) {
-      if ((await dlg().count()) && await dlg().last().isVisible().catch(() => false)) break;
-      await page.waitForTimeout(500);
+    await page.waitForTimeout(2000);
+    if (!(await onForm())) {
+      // Fallback: danh sách → Sửa
+      await page.goto(`${L.BASE}/admin/meetings`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+      await page.waitForTimeout(1500);
+      const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
+      if (await s.count()) { await s.fill(meeting.title); await s.press('Enter'); await page.waitForTimeout(2200); }
+      const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: meeting.title }).locator('button[aria-label="Sửa"]');
+      if (await ed.count()) { await ed.first().click(); await page.waitForTimeout(3500); }
     }
-    const box = dlg().last();
-    const tab = box.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ });
+    const tab = page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ });
     if (await tab.count()) await tab.last().click().catch(() => null);
-    await page.waitForTimeout(800);
-    await page.evaluate(() => {
-      const root = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop();
-      if (!root) return;
-      const h = [...root.querySelectorAll('.ant-collapse-header')].find((x) => (x.innerText || '').replace(/\s+/g, ' ').includes('Tài liệu phiên họp'));
-      const item = h && h.closest('.ant-collapse-item');
-      if (item && !item.classList.contains('ant-collapse-item-active')) h.click();
-    }).catch(() => null);
-    await page.waitForTimeout(600);
-    const btn = box.locator('button').filter({ hasText: /Thêm chủ đề/ });
-    for (let i = 0; i < 12 && !(await btn.count()); i++) await page.waitForTimeout(400);
-    if (await btn.count()) return true;
+    await page.waitForTimeout(1000);
+    const ok = await page.evaluate(() => {
+      const t = document.body.innerText || '';
+      const hasTab = /Tài liệu chung|Nhóm tài liệu|Danh sách nhóm/i.test(t);
+      const hasBtn = [...document.querySelectorAll('button')].some((b) => /Thêm chủ đề|Thêm nhóm/.test(b.innerText || '') || b.querySelector('.anticon-plus'));
+      return hasTab || hasBtn;
+    });
+    if (ok) return true;
     await shot(page, 'CANARY', 'form-lan-' + attempt).catch(() => null);
   }
   return false;
@@ -295,19 +302,40 @@ async function seed(tag) {
   }
   throw last;
 }
+/** UI mới: sau Tham gia → `/admin/meetings/{id}/join` (cũ: scheduler?...&join=1). */
+function inRoomUrl(url) {
+  return /join=1/.test(url) || /\/meetings\/[^/]+\/join(?:\?|$)/.test(url);
+}
 async function joinRoom(page, meetingId) {
-  await page.goto(`${L.BASE}/admin/meetings/scheduler?meetingId=${meetingId}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
-  await page.getByText('Thông tin người tham dự').first().waitFor({ timeout: 20000 }).catch(() => null);
+  // Thử URL mới trước, fallback scheduler
+  await page.goto(`${L.BASE}/admin/meetings/${meetingId}/join`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  await page.waitForTimeout(1500);
+  if (!inRoomUrl(page.url()) && !/Tham gia|Xác nhận|người tham dự|Phòng họp/i.test(await L.bodyText(page).catch(() => ''))) {
+    await page.goto(`${L.BASE}/admin/meetings/scheduler?meetingId=${meetingId}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  }
+  await page.getByText('Thông tin người tham dự').first().waitFor({ timeout: 15000 }).catch(() => null);
   await safeWait(page, /Xác nhận tham gia/).catch(() => null);
   await page.waitForTimeout(800);
   const joined = await safeWait(page, /Tham gia phiên họp/);
   await page.waitForTimeout(4000);
+  // Nếu còn nút Tham gia mà URL chưa vào phòng — bấm lại / đi thẳng /join
+  if (!inRoomUrl(page.url())) {
+    await page.goto(`${L.BASE}/admin/meetings/${meetingId}/join`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    await page.waitForTimeout(3000);
+  }
   const stt = ((await ADM.api('GET', '/api/meeting-config/' + meetingId)).json || {}).meetingInformation || {};
-  return { joined, inRoom: /join=1/.test(page.url()), url: page.url().replace(L.BASE, ''), status: stt.status };
+  return { joined, inRoom: inRoomUrl(page.url()), url: page.url().replace(L.BASE, ''), status: stt.status };
+}
+async function notesPanelOpen(page) {
+  // UI mới: panel «Ghi chú» + placeholder «Nhập ghi chú...» (không còn nút «Gửi ghi chú»).
+  if (await page.locator('textarea[placeholder*="Nhập ghi chú"], input[placeholder*="Nhập ghi chú"], [placeholder*="Nhập ghi chú"]').count()) return true;
+  if (await page.getByRole('button', { name: /Gửi ghi chú/ }).count()) return true;
+  return false;
 }
 async function openNotes(page) {
-  if (await page.getByRole('button', { name: /Gửi ghi chú/ }).count()) return true;
-  const loc = page.locator('button:has([aria-label="edit"])');
+  if (await notesPanelOpen(page)) return true;
+  // Dock: aria-label=form (UI mới) hoặc edit (cũ) — ưu tiên gần đáy màn hình
+  const loc = page.locator('button:has([aria-label="form"]), button:has([aria-label="edit"]), [aria-label="form"], [aria-label="edit"]');
   const n = await loc.count();
   const vh = (page.viewportSize() || { height: 900 }).height;
   let best = null; let y = -1;
@@ -315,12 +343,16 @@ async function openNotes(page) {
     const b = loc.nth(i);
     if (!(await b.isVisible().catch(() => false))) continue;
     const box = await b.boundingBox();
-    if (box && box.y > vh - 180 && box.y >= y) { y = box.y; best = b; }
+    if (box && box.y > vh - 200 && box.y >= y) { y = box.y; best = b; }
   }
   if (!best && n) best = loc.last();
   if (best) await best.click({ timeout: 5000 }).catch(() => null);
   await page.waitForTimeout(1500);
-  return (await page.getByRole('button', { name: /Gửi ghi chú/ }).count()) > 0;
+  if (await notesPanelOpen(page)) return true;
+  // Fallback: tooltip «Ghi chú»
+  const dock = page.locator('button').filter({ has: page.locator('[aria-label="form"], [aria-label="edit"]') });
+  if (await dock.count()) { await dock.last().click({ force: true }).catch(() => null); await page.waitForTimeout(1200); }
+  return notesPanelOpen(page);
 }
 async function openDocs(page) {
   const dock = page.locator('button:has([aria-label="folder"])');
@@ -339,6 +371,12 @@ async function openDocs(page) {
   return (await page.locator('.meeting-tree-title').count()) > 0 || /Cá nhân|Phiên họp/.test(await L.bodyText(page));
 }
 async function setComposer(page, text) {
+  const noteInp = page.locator('textarea[placeholder*="Nhập ghi chú"], input[placeholder*="Nhập ghi chú"], [placeholder*="Nhập ghi chú"]').first();
+  if (await noteInp.count()) {
+    await noteInp.click({ timeout: 5000 }).catch(() => null);
+    await noteInp.fill(text);
+    return 'placeholder-nhap';
+  }
   const ta = page.locator('textarea:visible').last();
   if (await ta.count()) {
     await ta.click({ timeout: 5000 }).catch(() => null);
@@ -351,6 +389,21 @@ async function setComposer(page, text) {
   await page.keyboard.insertText(text);
   return 'contenteditable';
 }
+async function clickSendNote(page) {
+  // UI mới: icon paper-plane cạnh ô «Nhập ghi chú»; cũ: nút «Gửi ghi chú»
+  if (await page.getByRole('button', { name: /Gửi ghi chú/ }).count()) {
+    await safeWait(page, /Gửi ghi chú/);
+    return 'btn-gui';
+  }
+  const panel = page.locator('div').filter({ hasText: /^Ghi chú$/ }).locator('..').locator('button, [role=button]').last();
+  // Gửi = nút gần input placeholder
+  const near = page.locator('[placeholder*="Nhập ghi chú"]').locator('xpath=ancestor::*[self::div][1]//button').last();
+  if (await near.count()) { await near.click({ force: true }).catch(() => null); return 'near-input'; }
+  const send = page.locator('button:has([aria-label="send"]), [aria-label="send"], button:has(.anticon-send), .anticon-send').last();
+  if (await send.count()) { await send.click({ force: true }).catch(() => null); return 'send-icon'; }
+  await page.keyboard.press('Enter');
+  return 'enter';
+}
 async function sendNote(page, text, { enter = false, type = false } = {}) {
   const net = [];
   const on = async (r) => {
@@ -361,15 +414,15 @@ async function sendNote(page, text, { enter = false, type = false } = {}) {
   };
   page.on('response', on);
   if (type) {
-    const ta = page.locator('textarea:visible').last();
+    const ta = page.locator('[placeholder*="Nhập ghi chú"], textarea:visible').last();
     await ta.click({ timeout: 4000 }).catch(() => null);
     await ta.fill('');
     await page.keyboard.type(text, { delay: 8 });
   } else await setComposer(page, text);
   if (enter) await page.keyboard.press('Enter');
-  else await safeWait(page, /Gửi ghi chú/);
+  else await clickSendNote(page);
   await page.waitForTimeout(1800);
-  const toast = await L.toastPoll(page, 8);
+  const toast = await toastPoll(page, 8);
   page.off('response', on);
   return { net: net.filter((x) => /note|comment|ghi|personal/i.test(x) || /POST|PUT/.test(x)).slice(0, 6), toast };
 }
@@ -431,10 +484,14 @@ async function searchNote(page, q) {
 async function reloadNotes(page, meetingId) {
   await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => null);
   await page.waitForTimeout(3000);
-  if (!/join=1/.test(page.url())) {
-    await page.goto(`${L.BASE}/admin/meetings/scheduler?meetingId=${meetingId}&join=1`, { waitUntil: 'domcontentloaded' }).catch(() => null);
+  if (!inRoomUrl(page.url())) {
+    await page.goto(`${L.BASE}/admin/meetings/${meetingId}/join`, { waitUntil: 'domcontentloaded' }).catch(() => null);
     await page.waitForTimeout(2500);
-    if (!/join=1/.test(page.url())) await safeWait(page, /Tham gia phiên họp/);
+    if (!inRoomUrl(page.url())) {
+      await page.goto(`${L.BASE}/admin/meetings/scheduler?meetingId=${meetingId}&join=1`, { waitUntil: 'domcontentloaded' }).catch(() => null);
+      await page.waitForTimeout(2500);
+      if (!inRoomUrl(page.url())) await safeWait(page, /Tham gia phiên họp/);
+    }
     await page.waitForTimeout(2500);
   }
   return openNotes(page);
@@ -492,7 +549,14 @@ async function main() {
   if (!local.ok) { writeReport('**Dụng cụ đo không đạt (E-01a) — không chạy batch.**'); process.exit(2); }
   try { FP.commit = execSync('git rev-parse --short HEAD', { cwd: __dirname }).toString().trim(); } catch (_) { FP.commit = '?'; }
 
-  const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',').map((s) => s.trim()).filter(Boolean)) : null;
+  const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',').map((s) => {
+    const t = s.trim();
+    if (!t) return '';
+    // Cho phép ONLY=GCN_118 hoặc HKG_GCN_118
+    if (/^HKG_GCN_\d+$/i.test(t)) return t.replace(/^hkg_gcn_/i, 'HKG_GCN_');
+    if (/^GCN_\d+$/i.test(t)) return 'HKG_' + t.replace(/^gcn_/i, 'GCN_');
+    return t;
+  }).filter(Boolean)) : null;
   const scope = CASES.filter((c) => { const n = numOf(c.id); return n >= 61 && n <= 118; }).filter((c) => !ONLY || ONLY.has(c.id));
   const security = scope.filter(isSecurity);
   const skipped = scope.filter((c) => !ONLY && MEASURED[c.id] && !isSecurity(c));
@@ -525,45 +589,58 @@ async function main() {
     if (/\/auth\/login/.test(CT.page.url()) || /\/auth\/login/.test(TV.page.url())) throw new Error('ENV: không đăng nhập được chu_tri hoặc thanh_vien');
 
     meeting = await seed('GCNB');
-    const D = Form(ADM.page, meeting); D.adm = ADM; D.out = OUT;
-    if (!(await ensureTopics(ADM.page, meeting))) throw new Error('ENV: không mở được form Tài liệu (không thấy nút Thêm chủ đề)');
-    const iCt = await addNamed(D, nm('GCNB', 'CĐ-CT'));
-    await D.setSw(iCt, 'tuDongDuyet', false);
-    const p1 = await D.pick(D.selectOf(iCt, 'duyetCD'), 'QA-AUTOTEST Chủ trì');
-    const p2 = await D.pick(D.selectOf(iCt, 'chuanBi'), 'QA-AUTOTEST Chủ trì');
-    const iTv = await addNamed(D, nm('GCNB', 'CĐ-TV'));
-    await D.setSw(iTv, 'tuDongDuyet', false);
-    const p3 = await D.pick(D.selectOf(iTv, 'duyetCD'), 'QA-AUTOTEST Chủ trì');
-    const p4 = await D.pick(D.selectOf(iTv, 'chuanBi'), 'QA-AUTOTEST Thành viên');
-    await addNamed(D, nm('GCNB', 'CĐ-TL'));
-    await D.upload(fx('valid/valid_pdf_2trang.pdf', nm('GCNB', 'TL1.pdf')));
-    // HEADED_PAUSE_SAVE=1 mới dừng ở Lưu form Tài liệu; mặc định headed chạy tới màn ghi chú.
-    let saved = '';
-    if (headed && process.env.HEADED_PAUSE_SAVE === '1') {
-      console.log('\n>>> HEADED: dừng trước Lưu form Tài liệu — sửa tay rồi Resume Inspector.\n');
-      await ADM.page.pause();
-      saved = await toastOf(ADM.page);
-      if (!/thành công/i.test(saved)) saved = await D.save();
+    // GCN_100..118 (ghi chú) không cần nhóm tài liệu — ONLY chỉ ghi chú → bỏ seed Tài liệu (D-78).
+    const onlyIds = ONLY ? [...ONLY] : null;
+    const notesOnly = onlyIds && onlyIds.length > 0 && onlyIds.every((id) => {
+      const n = numOf(id); return n >= 100 && n <= 118;
+    });
+    if (!notesOnly) {
+      const D = Form(ADM.page, meeting); D.adm = ADM; D.out = OUT;
+      if (!(await ensureTopics(ADM.page, meeting))) throw new Error('ENV: không mở được form Tài liệu (tab Tài liệu / Tài liệu chung / Thêm nhóm)');
+      const iCt = await addNamed(D, nm('GCNB', 'CĐ-CT'));
+      await D.setSw(iCt, 'tuDongDuyet', false);
+      const p1 = await D.pick(D.selectOf(iCt, 'duyetCD'), 'QA-AUTOTEST Chủ trì');
+      const p2 = await D.pick(D.selectOf(iCt, 'chuanBi'), 'QA-AUTOTEST Chủ trì');
+      const iTv = await addNamed(D, nm('GCNB', 'CĐ-TV'));
+      await D.setSw(iTv, 'tuDongDuyet', false);
+      const p3 = await D.pick(D.selectOf(iTv, 'duyetCD'), 'QA-AUTOTEST Chủ trì');
+      const p4 = await D.pick(D.selectOf(iTv, 'chuanBi'), 'QA-AUTOTEST Thành viên');
+      await addNamed(D, nm('GCNB', 'CĐ-TL'));
+      await D.upload(fx('valid/valid_pdf_2trang.pdf', nm('GCNB', 'TL1.pdf')));
+      // HEADED_PAUSE_SAVE=1 mới dừng ở Lưu form Tài liệu; mặc định headed chạy tới màn ghi chú.
+      let saved = '';
+      if (headed && process.env.HEADED_PAUSE_SAVE === '1') {
+        console.log('\n>>> HEADED: dừng trước Lưu form Tài liệu — sửa tay rồi Resume Inspector.\n');
+        await ADM.page.pause();
+        saved = await toastOf(ADM.page);
+        if (!/thành công/i.test(saved)) saved = await D.save();
+      } else {
+        saved = await D.save();
+      }
+      await D.closeConfirm().catch(() => null);
+      if (!/thành công/i.test(saved) || !p2.ok || !p4.ok) {
+        throw new Error('DATA: dựng chủ đề không xong: toast «' + saved + '» duyệtCT=' + p1.ok + ' chuẩnBịCT=' + p2.ok + ' duyệtTV=' + p3.ok + ' chuẩnBịTV=' + p4.ok);
+      }
     } else {
-      saved = await D.save();
-    }
-    await D.closeConfirm().catch(() => null);
-    if (!/thành công/i.test(saved) || !p2.ok || !p4.ok) {
-      throw new Error('DATA: dựng chủ đề không xong: toast «' + saved + '» duyệtCT=' + p1.ok + ' chuẩnBịCT=' + p2.ok + ' duyệtTV=' + p3.ok + ' chuẩnBịTV=' + p4.ok);
+      console.log('[seed] ONLY ghi chú — bỏ dựng nhóm tài liệu / Thêm chủ đề');
     }
     await ADM.page.goto(L.BASE + '/admin', { waitUntil: 'domcontentloaded' }).catch(() => null);
 
-    const can = await openPersonal(TV.page, meeting.id);
-    const canEv = await shot(TV.page, 'CANARY', 'tai-lieu-ca-nhan');
-    const canSee = (await L.bodyText(TV.page)).includes('CĐ-TV');
-    if (!can || !canSee) {
-      FP.envGate = 'KHÔNG ĐẠT — canary Tài liệu cá nhân';
-      fs.writeFileSync(path.join(__dirname, 'results', 'ENV-GATE-FAILED-w4-gcn-b.md'), `# Cổng môi trường không đạt\n\n- URL: ${L.BASE}\n- Mở Tài liệu cá nhân=${can}, thấy chủ đề CĐ-TV=${canSee}\n- Ảnh: ${canEv}\n`, 'utf8');
-      writeReport('**Cổng môi trường KHÔNG ĐẠT — không chạy batch.**');
-      process.exitCode = 2;
-      return;
+    if (!notesOnly) {
+      const can = await openPersonal(TV.page, meeting.id);
+      const canEv = await shot(TV.page, 'CANARY', 'tai-lieu-ca-nhan');
+      const canSee = (await L.bodyText(TV.page)).includes('CĐ-TV');
+      if (!can || !canSee) {
+        FP.envGate = 'KHÔNG ĐẠT — canary Tài liệu cá nhân';
+        fs.writeFileSync(path.join(__dirname, 'results', 'ENV-GATE-FAILED-w4-gcn-b.md'), `# Cổng môi trường không đạt\n\n- URL: ${L.BASE}\n- Mở Tài liệu cá nhân=${can}, thấy chủ đề CĐ-TV=${canSee}\n- Ảnh: ${canEv}\n`, 'utf8');
+        writeReport('**Cổng môi trường KHÔNG ĐẠT — không chạy batch.**');
+        process.exitCode = 2;
+        return;
+      }
+      FP.envGate = `ĐẠT — canary Tài liệu cá nhân thấy CĐ-TV (${canEv})`;
+    } else {
+      FP.envGate = 'ĐẠT — ONLY ghi chú: bỏ canary Tài liệu cá nhân / CĐ-TV';
     }
-    FP.envGate = `ĐẠT — canary Tài liệu cá nhân thấy CĐ-TV (${canEv})`;
     console.log(FP.envGate);
 
     const tvJoin = await joinRoom(TV.page, meeting.id);
@@ -669,7 +746,7 @@ async function main() {
         await setComposer(P, '');
         await safeWait(P, /Gửi ghi chú/);
         await P.waitForTimeout(1200);
-        const toast = await L.toastPoll(P, 6);
+        const toast = await toastPoll(P, 6);
         const after = await countText(P, 'QA-AUTOTEST');
         ev.push(await shot(P, id, 'trong'));
         empty73 = { dis, toast, grew: after > before };
@@ -682,7 +759,7 @@ async function main() {
         await setComposer(P, '     ');
         await safeWait(P, /Gửi ghi chú/);
         await P.waitForTimeout(1200);
-        const toast = await L.toastPoll(P, 6);
+        const toast = await toastPoll(P, 6);
         const after = await countText(P, 'QA-AUTOTEST');
         ev.push(await shot(P, id, 'khoang-trang'));
         const grew = after > before;
@@ -817,7 +894,7 @@ async function main() {
         await setComposer(P, '');
         const v = await composerBtn(P, 'ok');
         await P.waitForTimeout(800);
-        const toast = await L.toastPoll(P, 6);
+        const toast = await toastPoll(P, 6);
         const still = await countText(P, goc);
         ev.push(await shot(P, id, 'sua-rong'));
         q('Q-HKG-156', 'Sửa ghi chú để trống', `Nút V (${v}); toast «${toast}»; gốc còn=${still > 0}.`, id);
@@ -1129,7 +1206,7 @@ async function main() {
           if (await d.count()) pop = san(await d.innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 240);
           if (/File chờ|không|vượt|tải lên|lỗi/i.test(pop)) break;
         }
-        const toast = await L.toastPoll(TV.page, 8);
+        const toast = await toastPoll(TV.page, 8);
         ev.push(await shot(TV.page, id, 'sau-tai'));
         q('Q-HKG-26', 'Ngưỡng dung lượng tài liệu cá nhân', `File đúng ${len} byte: popup «${pop}»; toast «${toast}»; HTTP ${writes.filter((w) => /upload|attachment/i.test(w)).join(' | ') || writes.slice(-4).join(' | ')}.`, id);
         rec(id, 'BLOCKED', { title: meta(id).caseName, priority: meta(id).priority, cause: 'SPEC', evidence: ev, actual: `${id}: chỉ ghi nhận, không chấm. Kích thước đo được ${len} byte. Popup «${pop}». Toast «${toast}». Request ${writes.slice(-6).join(' | ') || 'không'}. Gắn Q-HKG-26.` });
@@ -1157,7 +1234,11 @@ async function main() {
         const p2 = await CT.ctx.newPage();
         await p2.goto(P.url(), { waitUntil: 'domcontentloaded' }).catch(() => null);
         await p2.waitForTimeout(3000);
-        if (!/join=1/.test(p2.url())) await safeWait(p2, /Tham gia phiên họp/);
+        if (!inRoomUrl(p2.url())) await safeWait(p2, /Tham gia phiên họp/);
+        if (!inRoomUrl(p2.url())) {
+          await p2.goto(`${L.BASE}/admin/meetings/${meeting.id}/join`, { waitUntil: 'domcontentloaded' }).catch(() => null);
+          await p2.waitForTimeout(2500);
+        }
         await p2.waitForTimeout(2000);
         await openNotes(p2);
         if (headed) {
@@ -1183,11 +1264,11 @@ async function main() {
           await setComposer(p2, t2);
           await composerBtn(p2, 'ok');
           await p2.waitForTimeout(1000);
-          const toast2 = await L.toastPoll(p2, 6);
+          const toast2 = await toastPoll(p2, 6);
           await setComposer(P, t1);
           await composerBtn(P, 'ok');
           await P.waitForTimeout(1000);
-          const toast1 = await L.toastPoll(P, 6);
+          const toast1 = await toastPoll(P, 6);
           ev.push(await shot(P, id, 'tab1'));
           ev.push(await shot(p2, id, 'tab2'));
           await reloadNotes(P, meeting.id);
@@ -1222,7 +1303,7 @@ async function main() {
       for (const s of notePages) {
         if (!meeting) break;
         await joinRoom(s.page, meeting.id).catch(() => null);
-        if (!/join=1/.test(s.page.url())) continue;
+        if (!inRoomUrl(s.page.url())) continue;
         await openNotes(s.page).catch(() => null);
         await searchNote(s.page, '').catch(() => null);
         const blob = await L.bodyText(s.page);
@@ -1235,7 +1316,7 @@ async function main() {
       }
       if (meetingB && CT && noteOkSafe(CT)) {
         await joinRoom(CT.page, meetingB.id).catch(() => null);
-        if (/join=1/.test(CT.page.url())) {
+        if (inRoomUrl(CT.page.url())) {
           await openNotes(CT.page).catch(() => null);
           const r = await purgeNotes(CT.page, `GCN_72 ${RUN}`).catch(() => ({ left: 0 }));
           leftNotes += r.left || 0;

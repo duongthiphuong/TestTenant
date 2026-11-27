@@ -152,21 +152,35 @@ async function searchDuplicates({ projectKey, title, testId, limit = 10 }) {
   return { project: route.project, adoProject: route.adoProject, matches };
 }
 
+/** Mô tả bug theo 4 nguyên tắc QA HKG 27/11: Title nghiệp vụ; Actual/Expected tách; Technical Evidence riêng. */
 function buildDescription(bundle, analysis = {}) {
-  const lines = [
-    `<p><strong>Environment:</strong> ${bundle.env || 'unknown'}</p>`,
-    `<p><strong>Project:</strong> ${bundle.project}</p>`,
-    `<p><strong>Test:</strong> ${bundle.testId || '—'} — ${bundle.testName || '—'}</p>`,
-    `<p><strong>URL:</strong> ${bundle.url || '—'}</p>`,
-    `<p><strong>Expected:</strong> ${bundle.expected || '—'}</p>`,
-    `<p><strong>Actual:</strong> ${bundle.actual || '—'}</p>`,
-    `<p><strong>AI Classification:</strong> ${analysis.classification || '—'} (${analysis.evidenceStrength || bundle.evidenceStrength || '—'})</p>`,
-    `<p><strong>Reason:</strong> ${analysis.reason || '—'}</p>`,
-    `<p><strong>Error:</strong> ${bundle.errorMessage || '—'}</p>`,
-    `<p><strong>Source:</strong> ${bundle.sourcePath || bundle.source}</p>`,
-    `<p><strong>Automation:</strong> ${bundle.source}</p>`,
-  ];
-  return lines.join('\n');
+  const steps = Array.isArray(bundle.steps) && bundle.steps.length
+    ? bundle.steps
+    : ['(Bổ sung bước tái hiện — ưu tiên mô tả thao tác UI, không dán payload.)'];
+  const chucNang = bundle.feature || bundle.testName || '—';
+  const tech = [
+    bundle.testId ? `<li><strong>Test case:</strong> ${bundle.testId}${bundle.testName ? ' — ' + bundle.testName : ''}</li>` : '',
+    `<li><strong>Automation:</strong> ${bundle.automationNote || bundle.source || '—'}</li>`,
+    bundle.sourcePath || bundle.evidenceNote
+      ? `<li><strong>Evidence:</strong> ${bundle.evidenceNote || bundle.sourcePath}</li>`
+      : '',
+    bundle.errorMessage ? `<li><strong>Error / log:</strong> ${bundle.errorMessage}</li>` : '',
+    bundle.url ? `<li><strong>URL:</strong> ${bundle.url}</li>` : '',
+    analysis.classification
+      ? `<li><strong>AI class:</strong> ${analysis.classification} (${analysis.evidenceStrength || bundle.evidenceStrength || '—'})</li>`
+      : '',
+  ].filter(Boolean);
+  return [
+    `<p><strong>Environment:</strong> ${bundle.env || 'Staging'}</p>`,
+    `<p><strong>Project:</strong> ${bundle.project || '—'}</p>`,
+    `<p><strong>Chức năng:</strong> ${chucNang}</p>`,
+    `<p><strong>Các bước tái hiện:</strong></p>`,
+    `<ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>`,
+    `<p><strong>Kết quả thực tế:</strong><br/>${bundle.actual || '—'}</p>`,
+    `<p><strong>Kết quả mong muốn:</strong><br/>${bundle.expected || '—'}</p>`,
+    `<hr/><p><strong>Technical Evidence</strong> (không trộn mô tả nghiệp vụ)</p>`,
+    `<ul>${tech.join('')}</ul>`,
+  ].join('\n');
 }
 
 function assertCreateAllowed(guards) {

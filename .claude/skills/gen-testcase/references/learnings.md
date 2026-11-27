@@ -365,6 +365,26 @@ Hoặc:
 - Cùng lớp còn lại: Xem trước thiếu ND/TL/thành phần, orphan giấy mời/TL/sơ đồ, blank route `/{id}` thiếu `/config`, chuông 99+/deep link, card mọi vai (không chỉ Người tham gia).
 - **E-01:** probe B1 «dropdown 0 option» và B2 «`/admin/dynamic-forms` Not found» = **INVALIDATED** — QA tay: dropdown vẫn có list; Biểu mẫu đúng URL `/admin/identity/dynamic-forms` (Quản trị hệ thống › Danh sách mẫu). Miss #13 kiểm màn thiết kế **sau** khi vào list đúng, không chấm route sai.
 
+### HKG · Đơn vị vs Nhóm tổng hợp D-105 (2026-11-26 · Phuong)
+- Trưởng ĐV ≠ QL lịch; nhóm không có trưởng; `HKG_NTG_` ≠ `HKG_NTH_`.
+- Mời ĐV: không dropdown TV; chỉ trưởng nhận TB; phân công = ủy quyền; chưa cử → chặn chờ/phòng.
+- Mời nhóm: dropdown mặc định chọn hết, không để 0; chỉ subset được TB/lịch.
+- Attribution: `Tên > ĐV/Nhóm`; cử 2 → 2 phiếu (thay R-34 đại diện-only).
+- QA «tất cả» Jordan: bổ sung wave 1b checklist (`dv-b`/`ntg-b`); MOI có «Dựng nhanh» + `PRE_BD`; siết PLB_68/UQ_52–53 theo D-105; toast thiếu trưởng = chép nguyên văn.
+- **Siết 26/11 tối:** gán trưởng **bắt buộc trên popup Thêm thành viên** — thiếu control = bug (L-148 #8817). Không né bằng Cấu hình › Thay đổi; tab đó chỉ để **đổi** trưởng. TC `dv`/`dv-b`/`moi` đã siết.
+- **Chạy 27/11 (fixture ĐV có trưởng):** deep-link `scheduler-organization?meetingId=&organizationUnitParticipantId=` → `/admin/meetings` (list), không mở màn chờ ĐV — trưởng/thu_ky đều vậy. Phân công tạm qua «Ủy quyền thay mặt cá nhân» của trưởng (cũng là Chủ trì): lưu được 1 người; cử ≥2 cần UI đại diện ĐV → BLOCKED TOOL. `networkidle` dễ treo → dùng `domcontentloaded` + timeout. Sau ủy quyền phải Tham gia vào `/join` trước khi chờ Bắt đầu (status 4 = Công bố, chưa start). Status map: 2=Đang diễn ra, 4=Công bố.
+- **PASS ảo 27/11:** NTG_02/03/05/15/29 map sai / chấm nông; MOI_12…16 chỉ API không UI → **INVALIDATED**. QA liệt kê bug thật → L-149…154 (#8824…#8829). Siết: TV bắt buộc khi tạo nhóm; mã disable; filter Thành phần mặc định; dropdown mời nhóm + xem trước.
+- **Q-HKG-279 chốt:** mời nhóm / xem trước **phải hiện mã nhóm** → L-155 #8830. Format log bug: Title `[Module/Chức năng] hành vi sai` (bắt buộc có module, không chỉ `[BUG]`) · Actual/Expected nghiệp vụ · Technical Evidence tách riêng (QA 27/11).
+- **D-106 chốt:** cấm PASS giả — (1) đúng bước TC đúng lớp UI/API (2) cấm map sai ID (3) API ≠ thay UI dropdown/xem trước (4) bug mở → FAIL/BLOCKED không vòng PASS (5) lượt nông → INVALIDATED (6) trước PASS: khớp ID · đã thao tác control · artifact đúng màn · không chỉ HTTP 200 seed.
+
+### HKG · Gap D-105b MOI_30…56 · Jordan tất cả (2026-11-27 · Phuong)
+- Attribution nguồn: đọc lưới thành phần trước; không có cột nguồn → đọc log sau Bắt đầu phiên; cả hai trống → **Blocked TOOL**, không Failed.
+- Membership sau mời nhóm: chấm theo D-105 MOI-BR02 (chỉ subset lúc mời); người thêm sau Công bố tự vào → Failed Spec mismatch, không Exploratory mãi.
+- Case âm «không có trong danh sách cử»: bắt buộc đối chứng dương ≥1 TV thuộc ĐV trên cùng màn (R-87).
+- TB đổi giờ/địa điểm: Failed chỉ khi **cả** lịch không cập nhật **và** không TB.
+- Module biên bản / nút Xuất thiếu trên build → **Not test** phần đó, không Failed.
+- Fixture ma trận A–E: cho phép `QA-AUTOTEST MOI_FX <RUN_ID>` tái dùng trong cùng RUN.
+
 ### CongDuc · domain + TT 04 thu–chi trước gen (2026-11-18 · Phuong)
 - Trước gen: đọc `projects/CongDuc/NOTES-GEN-RUN.md` + `legal_refs/TT-04-2023-TT-BTC.md` + D-07…D-13.
 - Domain giữ nguyên: cha `https://congduclangson.ddns.net/` · con `…/denkycung/` · `…/denmaudongdang` · mock `https://vietinbank-simulator.ddns.me/`.

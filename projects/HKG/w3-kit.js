@@ -35,7 +35,7 @@ function init(name) {
     },
     text: async (page) => san(await L.bodyText(page)),
     sched: (id) => `${L.BASE}/admin/meetings/scheduler?meetingId=${id}`,
-    async openWait(page, id, join = false) { await page.goto(k.sched(id) + (join ? '&join=1' : ''), { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null); await page.waitForTimeout(3500); },
+    async openWait(page, id, join = false) { await page.goto(k.sched(id) + (join ? '&join=1' : ''), { waitUntil: 'domcontentloaded', timeout: 60000, timeout: 60000 }).catch(() => null); await page.waitForTimeout(3500); },
     async block(page) { const t = await k.text(page); const i = t.indexOf('Thông tin người tham dự'); const j = t.indexOf('Nội dung phiên họp', i); return i < 0 ? '(không thấy khối)' : t.slice(i, j > i ? j : i + 400); },
     async infoBlock(page) { const t = await k.text(page); const i = t.indexOf('Thông tin phiên họp'); const j = t.indexOf('Thông tin người tham dự', i); return i < 0 ? '' : t.slice(i, j > i ? j : i + 500); },
     async btnsOf(page) { return (await L.buttonsOf(page)).filter((b) => /Xác nhận tham gia|Ủy quyền thay mặt|Ủy quyền đại diện|Chỉnh sửa người thay mặt|Báo vắng|Tham gia phiên họp|Đồng ý ủy quyền|Từ chối ủy quyền/.test(b)); },
@@ -82,7 +82,7 @@ function init(name) {
       await L.waitClick(page, /^Lưu$/); await page.waitForTimeout(3000); return ok;
     },
     async openFromCalendar(np, title) {
-      await np.goto(L.BASE + '/admin/meetings/scheduler', { waitUntil: 'networkidle' }); await np.waitForTimeout(3500);
+      await np.goto(L.BASE + '/admin/meetings/scheduler', { waitUntil: 'domcontentloaded', timeout: 60000 }); await np.waitForTimeout(3500);
       const n = await np.locator('.e-appointment').count();
       const ev = np.locator('.e-appointment').filter({ hasText: title }).first();
       if (!(await ev.count())) return { opened: false, n };
@@ -90,8 +90,8 @@ function init(name) {
       await ev.dblclick().catch(() => null); await np.waitForTimeout(4000);
       return { opened: /meetingId=/.test(np.url()) && (await k.text(np)).includes(title), n, delegated: /cal-event-delegated/.test(cls), url: np.url().replace(L.BASE, '') };
     },
-    async onCalendar(alias, title) { return k.as(alias, async (np) => { await np.goto(L.BASE + '/admin/meetings/scheduler', { waitUntil: 'networkidle' }); await np.waitForTimeout(3500); return (await np.locator('.e-appointment').filter({ hasText: title }).count()) > 0; }); },
-    async bellText(page) { await page.goto(L.BASE + '/admin', { waitUntil: 'networkidle' }); await page.waitForTimeout(2500); await page.locator('button:has(.anticon-bell)').first().click().catch(() => null); await page.waitForTimeout(3000); return k.text(page); },
+    async onCalendar(alias, title) { return k.as(alias, async (np) => { await np.goto(L.BASE + '/admin/meetings/scheduler', { waitUntil: 'domcontentloaded', timeout: 60000 }); await np.waitForTimeout(3500); return (await np.locator('.e-appointment').filter({ hasText: title }).count()) > 0; }); },
+    async bellText(page) { await page.goto(L.BASE + '/admin', { waitUntil: 'domcontentloaded', timeout: 60000 }); await page.waitForTimeout(2500); await page.locator('button:has(.anticon-bell)').first().click().catch(() => null); await page.waitForTimeout(3000); return k.text(page); },
     fails: (c) => Object.entries(c).filter(([, v]) => !v).map(([kk]) => kk).join(','),
     grade(id, c, okMsg, extra = {}) { const ok = Object.values(c).every(Boolean); k.rec(id, ok ? 'PASS' : 'FAIL', { summary: ok ? okMsg : 'Lệch: ' + k.fails(c), checks: c, ...extra }); },
     tool: (id, e) => k.rec(id, 'BLOCKED', { blockedCause: 'TOOL', summary: 'Lỗi chạy: ' + san(e.message).slice(0, 140) }),
@@ -133,7 +133,7 @@ function init(name) {
       const pages = {}, sessions = {};
       for (const a of roles) {
         sessions[a] = await L.login(S.browser, a); pages[a] = sessions[a].page;
-        await pages[a].goto(k.sched(m.id), { waitUntil: 'networkidle' }).catch(() => null); await pages[a].waitForTimeout(3000);
+        await pages[a].goto(k.sched(m.id), { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null); await pages[a].waitForTimeout(3000);
         if (confirm.includes(a)) { await L.waitClick(pages[a], /Xác nhận tham gia/); await pages[a].waitForTimeout(1500); }
       }
       if (before) await before({ m, pages, sessions });
@@ -144,7 +144,7 @@ function init(name) {
       await ct.waitForTimeout(3000);
       const status = (await S.adm.api('GET', '/api/meeting-config/' + m.id)).json.meetingInformation.status;
       const R = { m, pages, sessions, status, ok: status === 2,
-        async join(a) { const p = pages[a]; await p.reload({ waitUntil: 'networkidle' }).catch(() => null); await p.waitForTimeout(3500); const j = await L.waitClick(p, /Tham gia phiên họp/); await p.waitForTimeout(5000); return j && /join=1/.test(p.url()); },
+        async join(a) { const p = pages[a]; await p.reload({ waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null); await p.waitForTimeout(3500); const j = await L.waitClick(p, /Tham gia phiên họp/); await p.waitForTimeout(5000); return j && /join=1/.test(p.url()); },
         async close() { for (const s of Object.values(sessions)) await s.ctx.close().catch(() => null); } };
       return R;
     },

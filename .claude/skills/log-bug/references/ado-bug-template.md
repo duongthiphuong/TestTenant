@@ -2,68 +2,59 @@
 
 Dùng khi Phase 4 tạo work item loại Bug. Title và description **tiếng Việt UTF-8 có dấu**.
 
+## Nguyên tắc title + mô tả (QA HKG chốt 27/11/2026)
+
+1. **Title:** `[Chức năng hoặc Module] hành vi sai ngắn`. **Bắt buộc** có module/chức năng trong ngoặc vuông (vd `[Quản lý phiên họp]`, `[Nhóm tổng hợp]`, `[Đơn vị]`). **Không** chỉ `[BUG] …` không có module. **Không** dùng mã test làm tiêu đề.
+2. **Actual:** Người dùng thao tác gì, hệ thống phản hồi thế nào (ngôn ngữ nghiệp vụ).
+3. **Expected:** Hệ thống cần hoạt động thế nào.
+4. **Technical Evidence:** API, payload, response, log automation, path evidence — **để riêng**, không trộn vào mô tả nghiệp vụ.
+
 ## Title
 
 ```
-[Module] Mô tả hành vi sản phẩm ngắn gọn
+[Quản lý phiên họp] Không hiển thị danh sách đối tượng khi mở tìm kiếm nâng cao tại Thành phần tham gia
+[Nhóm tổng hợp] Lưu tạo nhóm khi chưa thêm thành viên báo thành công nhưng không thấy trên danh sách
 ```
 
-Prefix `[Automation]` tùy chọn nếu team quy ước. **Không** dùng:
-- `Test failed`
-- `Playwright timeout`
-- `Automation error`
+**Không** dùng:
+- Chỉ `[BUG] …` mà thiếu tên chức năng/module
+- `Test failed` / `Playwright timeout` / `Automation error`
+- Mã TC làm tiêu đề (`HKG_MOI_14 …`)
+- Jargon API trong title (`NewAttendees=[]`)
 
-## Description (HTML hoặc Markdown — theo field ADO của team)
+## Description (HTML)
 
 ```
-Environment: {env}
-Project: {project}
-Test: {testId} — {testName}
-URL: {url}
+Environment: Staging
+Project: {HKG|…}
+Chức năng: {module → màn / luồng}
 
-Steps to Reproduce:
-1. ...
-2. ...
+Các bước tái hiện:
+1. …
+2. …
 
-Expected Result:
-{expected}
+Kết quả thực tế:
+{actual — nghiệp vụ}
 
-Actual Result:
-{actual}
+Kết quả mong muốn:
+{expected — nghiệp vụ}
 
-AI Analysis:
-Classification: {classification}
-Evidence strength: {evidenceStrength}
-Reason: {reason}
-
-Failure Details:
-{errorMessage}
-
-Automation: Playwright / run-tc / engine
-Browser: {browser}
-Branch: {gitBranch}
-Commit: {gitSha}
-Timestamp: {timestamp}
-Source: {sourcePath}
-
-Evidence (local paths — attach riêng):
-- Screenshot: {screenshot}
-- Trace: {trace}
-- Video: {video}
+---
+Technical Evidence (không trộn mô tả nghiệp vụ)
+- Test case: {testId}
+- Automation: {PASS|FAIL|Manual} – {batch/ngày}
+- Evidence: {path RESULT / ảnh / note}
+- (tuỳ chọn) API / payload / HTTP — chỉ ở đây
 ```
 
-## Trường ADO thường dùng
+## Trường ADO
 
 | Field | Giá trị |
 |---|---|
-| System.Title | proposedTitle |
+| System.Title | `[BUG] …` theo nguyên tắc 1 |
 | System.Description | template trên |
-| System.IterationPath | **tự đề xuất theo ngày log** (`ado-sprints.yml`) — QA xác nhận |
-| System.AreaPath | `areaPath` của route trong `bug-routing.yml` (bỏ trống → ADO dùng area mặc định) |
-| Microsoft.VSTS.TCM.ReproSteps | Steps to Reproduce |
-| Microsoft.VSTS.Common.Severity | **Không set lúc tạo** — QA chỉnh trên ADO app |
-| Microsoft.VSTS.Common.Priority | **Không set lúc tạo** — QA chỉnh trên ADO app |
-| System.AssignedTo | **Không set lúc tạo** — QA assign trên ADO app |
-| Custom.BugSignature | `{project}:{testId}:{hash ngắn của actual}` — chống trùng |
+| System.IterationPath | đề xuất theo `ado-sprints.yml` — QA xác nhận |
+| System.AreaPath | `areaPath` trong `bug-routing.yml` |
+| Severity / Priority / AssignedTo | **Không set lúc tạo** — QA chỉnh trên app |
 
-**Không** đưa PAT, password, cookie vào description.
+**Không** đưa PAT, password, cookie, email thật vào description.

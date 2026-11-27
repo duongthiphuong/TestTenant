@@ -30,7 +30,7 @@ const SHEETS = [
   { name: 'Phiên họp - Vòng đời', data: withLt('Phiên họp - Vòng đời', require('./tc-data/vdp')) },
   // Wave 3 Người tham dự — blueprint wave 3 + sửa Jordan W3 #1–#127 (QA chọn «tất cả» 2026-10-07)
   { name: 'Màn chờ', data: withLt('Màn chờ', require('./tc-data/mc')) },
-  { name: 'Ủy quyền', data: require('./tc-data/uq') },
+  { name: 'Ủy quyền', data: require('./tc-data/uq').concat(require('./tc-data/uq-d105')) },
   { name: 'Trong phiên - Điều hành', data: require('./tc-data/dhp') },
   { name: 'Trong phiên - Diễn biến', data: require('./tc-data/dbp') },
   // Wave 4 Tài liệu — blueprint wave 4 + khảo sát UI 2026-10-08 + sửa Jordan W4 #1–#117 + phát sinh 28 case (QA chọn «tất cả» 2026-10-08)
@@ -42,7 +42,7 @@ const SHEETS = [
   // Wave 5 Phiếu — blueprint wave 5 + khảo sát UI 2026-10-08 + sửa Jordan W5 #1–#92 + phát sinh 13 case (QA chọn «tất cả» 2026-10-08)
   { name: 'Mẫu phiếu', data: withLt('Mẫu phiếu', require('./tc-data/mp')) },
   { name: 'Phiếu - Danh sách & form', data: require('./tc-data/plq') },
-  { name: 'Phiếu - Biểu quyết & kết quả', data: require('./tc-data/plb') },
+  { name: 'Phiếu - Biểu quyết & kết quả', data: require('./tc-data/plb').concat(require('./tc-data/plb-d105')) },
   { name: 'Phiếu trong phiên', data: withLt('Phiếu trong phiên', require('./tc-data/plp')) },
   // Wave 6 Giấy mời · Sơ đồ · Kết luận · Thư viện — blueprint wave 6 + khảo sát UI 2026-10-08 + sửa Jordan W6 (QA ủy quyền bỏ cổng — D-30)
   { name: 'Giấy mời & Email', data: require('./tc-data/gme') },
@@ -57,6 +57,10 @@ const SHEETS = [
   { name: 'Phân quyền tổng', data: require('./tc-data/pq') },
   { name: 'Biểu mẫu', data: LT['Biểu mẫu'] },
   { name: 'Ứng dụng', data: LT['Ứng dụng'] },
+  // Đơn vị · Nhóm tổng hợp · Mời ĐV-Nhóm — blueprint 2026-11-26 · D-105 · QA «gen hết»
+  { name: 'Đơn vị', data: require('./tc-data/dv').concat(require('./tc-data/dv-b')) },
+  { name: 'Nhóm tổng hợp', data: require('./tc-data/ntg').concat(require('./tc-data/ntg-b')) },
+  { name: 'Mời ĐV-Nhóm', data: require('./tc-data/moi').concat(require('./tc-data/moi-b')) },
 ];
 
 // D95_RETIREMENT_GUARD

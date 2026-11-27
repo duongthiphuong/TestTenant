@@ -76,3 +76,5 @@ N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ 
 - [Thiếu cấu hình dv2_user](account-restore-20261022.md). 10 alias vai trò đã khôi phục và xác minh theo D-75; chỉ còn tài khoản đơn vị thứ hai. Điền vào README sau khi có cấu hình.
 
 **Đã đóng 2026-11-18 → D-102:** Q-HKG-274 · 275 · 276 · 277 · 278 (tài liệu theo nhóm vs UI; 276 = còn đủ đồng bộ/truy cập/chuẩn bị nhóm).
+
+**Đã đóng 2026-11-27 → D-105:** Q-HKG-279 (mời nhóm phải hiện mã nhóm; thiếu = L-155 #8830).

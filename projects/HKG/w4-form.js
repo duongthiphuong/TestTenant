@@ -16,40 +16,88 @@ const toastOf = (page) => page.evaluate(() => [...document.querySelectorAll('.an
 async function toastPoll(page, n = 12, step = 250) { let t = ''; for (let i = 0; i < n; i++) { await page.waitForTimeout(step); const x = await toastOf(page); if (x && !t.includes(x)) t += (t ? ' | ' : '') + x; } return t; }
 async function clickVisible(loc) { for (let i = (await loc.count()) - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click(); return true; } return false; }
 
-/** Điều khiển form của một phiên đã có. `page` = trang admin_A. */
+/** Điều khiển form của một phiên đã có. `page` = trang admin_A.
+ * UI 25/11/2026: form tạo/sửa là trang full (không còn chỉ .ant-modal «Cập nhật phiên họp»). */
 function Form(page, meeting) {
-  const dlg = () => page.locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last();
-  const cards = () => dlg().locator('[data-qa-topic]');
-  // Mỗi chủ đề là .ant-collapse-item nằm trực tiếp trong mục «Tài liệu phiên họp»; panel thu gọn không render ô nhập → phải mở trước khi thao tác.
+  const dlg = () => {
+    const modal = page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp/ });
+    // Ưu tiên modal nếu còn; không thì shell trang form.
+    return modal.or(page.locator('.meeting-page-shell-container, .meeting-config, main, body')).last();
+  };
+  const root = () => page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp/ }).or(page.locator('body')).last();
+  const cards = () => page.locator('[data-qa-topic]');
+  // Nhóm tài liệu (D-78) hoặc chủ đề cũ — đánh dấu data-qa-topic để đếm.
   const tagTopics = () => page.evaluate(() => {
-    const root = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); if (!root) return 0;
     document.querySelectorAll('[data-qa-topic]').forEach((e) => e.removeAttribute('data-qa-topic'));
-    const outer = [...root.querySelectorAll('.ant-collapse-item')].find((it) => { const h = it.querySelector(':scope > .ant-collapse-header'); return h && h.innerText.replace(/s+/g, ' ').trim() === 'Tài liệu phiên họp'; });
+    const rootEl = [...document.querySelectorAll('.ant-modal')].filter((m) => /Cập nhật phiên họp|Tạo mới phiên họp/.test(m.innerText)).pop() || document.body;
+    // UI mới: danh sách nhóm / collapse nhóm
+    const groupItems = [...rootEl.querySelectorAll('.ant-collapse-item, [class*="group"], [class*="document-group"]')]
+      .filter((it) => {
+        const h = (it.querySelector('.ant-collapse-header, [class*="title"], h3, h4') || it).innerText || '';
+        return /Tài liệu chung|Nhóm|Chủ đề|Tài liệu phiên/i.test(h) && !/Danh sách nhóm|Nhóm tài liệu\s*\d/i.test(h.trim());
+      });
+    if (groupItems.length) {
+      groupItems.forEach((it, i) => it.setAttribute('data-qa-topic', String(i)));
+      return groupItems.length;
+    }
+    const outer = [...rootEl.querySelectorAll('.ant-collapse-item')].find((it) => {
+      const h = it.querySelector(':scope > .ant-collapse-header');
+      return h && /Tài liệu phiên họp/.test(h.innerText.replace(/\s+/g, ' ').trim());
+    });
     if (!outer) return 0;
     const items = [...outer.querySelectorAll('.ant-collapse-item')].filter((it) => it.parentElement.closest('.ant-collapse-item') === outer);
-    items.forEach((it, i) => it.setAttribute('data-qa-topic', String(i))); return items.length;
+    items.forEach((it, i) => it.setAttribute('data-qa-topic', String(i)));
+    return items.length;
   });
   const D = {
     page, meeting, dlg, cards,
     async open() {
+      // Thử deep-link rồi fallback: danh sách → Sửa
       await page.goto(`${L.BASE}/admin/meetings?meetingId=${meeting.id}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
-      await page.waitForTimeout(3500);
+      await page.waitForTimeout(2500);
+      const onForm = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }).count();
+      if (!onForm) {
+        await page.goto(`${L.BASE}/admin/meetings`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+        await page.waitForTimeout(2000);
+        const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
+        if (await s.count()) { await s.fill(meeting.title); await s.press('Enter'); await page.waitForTimeout(2500); }
+        const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: meeting.title }).first().locator('button[aria-label="Sửa"]');
+        if (await ed.count()) { await ed.first().click(); await page.waitForTimeout(3500); }
+      }
       const t = page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }); await clickVisible(t); await page.waitForTimeout(1500);
     },
     async tab(re) { await clickVisible(page.locator('.ant-tabs-tab').filter({ hasText: re })); await page.waitForTimeout(1200); },
     async tag() { return tagTopics(); },
     async count() { await tagTopics(); return cards().count(); },
-    async expand(i) { await tagTopics(); const c = cards().nth(i); if (!(await c.evaluate((e) => e.classList.contains('ant-collapse-item-active')))) { await c.locator(':scope > .ant-collapse-header').click(); await page.waitForTimeout(700); } },
-    /** Thêm chủ đề/nhóm (D-78: UI đổi «Thêm nhóm tài liệu»). name=null → giữ tên mặc định. Trả chỉ số thẻ. */
+    async expand(i) { await tagTopics(); const c = cards().nth(i); if (!(await c.evaluate((e) => e.classList.contains('ant-collapse-item-active')))) { await c.locator(':scope > .ant-collapse-header').click().catch(() => null); await page.waitForTimeout(700); } },
+    /** Thêm chủ đề/nhóm (D-78). UI 25/11 edit: nút «+» cạnh «Tự động duyệt» (không còn chữ «Thêm nhóm»). */
     async addTopic(name) {
       const before = await D.count();
-      const added = await clickVisible(dlg().locator('button').filter({ hasText: /Thêm chủ đề|Thêm nhóm tài liệu|Thêm nhóm/ }));
-      if (!added) throw new Error('không thấy nút Thêm chủ đề/nhóm trên tab Tài liệu');
-      await page.waitForTimeout(900);
-      const i = (await D.count()) - 1;
-      if (i < before) throw new Error('không thêm được chủ đề/nhóm');
-      if (name != null) await D.setName(i, name);
-      return i;
+      const scope = page.locator('.ant-tabs-tabpane-active, .meeting-page-shell-container, main, body').last();
+      let added = await clickVisible(scope.locator('button').filter({ hasText: /Thêm chủ đề|Thêm nhóm tài liệu|Thêm nhóm/ }));
+      if (!added) {
+        // Nút + cạnh «Tự động duyệt tài liệu»
+        const plusNear = page.locator('button').filter({ has: page.locator('.anticon-plus, [aria-label="plus"]') });
+        added = await clickVisible(plusNear);
+      }
+      if (!added) {
+        const anyPlus = page.getByRole('button', { name: /^\s*\+\s*$/ });
+        added = await clickVisible(anyPlus);
+      }
+      if (!added) throw new Error('không thấy nút Thêm chủ đề/nhóm/+ trên tab Tài liệu');
+      await page.waitForTimeout(1200);
+      // Modal «Nhóm tài liệu» nếu có — điền tên rồi Lưu
+      const groupModal = page.locator('.ant-modal').filter({ hasText: /Nhóm tài liệu|Tên nhóm/i }).last();
+      if (await groupModal.count()) {
+        const inp = groupModal.locator('input').first();
+        if (name != null && await inp.count()) await inp.fill(name);
+        await clickVisible(groupModal.locator('button').filter({ hasText: /^\s*Lưu\s*$/ }));
+        await page.waitForTimeout(800);
+      } else if (name != null) {
+        const i = (await D.count()) - 1;
+        if (i >= 0) await D.setName(i, name);
+      }
+      return Math.max((await D.count()) - 1, 0);
     },
     nameInp: (i) => cards().nth(i).locator('input[placeholder="Tên chủ đề"], input[placeholder="Tên nhóm tài liệu"], input[placeholder*="Tên nhóm"], input[placeholder*="Tên chủ đề"]'),
     async setName(i, name, { paste = false, ...opts } = {}) {

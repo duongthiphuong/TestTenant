@@ -20,7 +20,8 @@ Sổ: `seed-showcase-one.manifest.json` · mật khẩu đại biểu: `seed-han
 - 24 đại biểu (đơn vị / chức vụ hư cấu theo yêu cầu trình bày)
 - Điểm danh: 21 có mặt, 3 vắng (có lý do)
 - 5 nội dung chương trình
-- 10 tài liệu có nội dung thật (PDF bảng số liệu, DOCX dự thảo, XLSX danh mục/tiến độ) — bản cục bộ: `showcase-files/`
+- 10 tài liệu hành chính nguyên chất (PDF/DOCX/XLSX) — nguồn chuẩn: `shared/seed-documents/hanh-chinh/tai-lieu-phien/` (`D-106`)
+- Tệp mẫu Biểu mẫu Giấy mời / Kết luận: `shared/seed-documents/hanh-chinh/bieu-mau/`
 - 5 diễn biến phát biểu + 1 kết luận
 - 4 phiếu biểu quyết (2 đã đóng, 1 đang mở, 1 nháp) kèm lượt gửi của 21 đại biểu
 

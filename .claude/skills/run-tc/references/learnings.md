@@ -46,6 +46,7 @@ Ghi sau mỗi lượt chạy (`K-03`). Lần chạy sau đọc trước Phase 0.
 | RT-35 | Case kiểm tra thời lượng/countdown phải seed đúng các trường API (isDateType, hour, minute hoặc toDate) theo expected; đọc lại response để xác minh seed đã được lưu trước khi chấm UI. Nếu backend không giữ seed thì BLOCKED DATA, không kết luận lỗi hiển thị. | 2026-10-19 · HKG PLB_22/23 | Seed 1 giờ 0 phút được giữ; PLB_22 hiển thị thời lượng/countdown và PLB_23 giảm 61 giây sau 60 giây chờ; cả hai PASS. |
 
 | RT-36 | QA50 enum và DOM cũ: luôn đọc lại sau mutation; dòng còn trong DOM có thể là trạng thái trước khi lưu. OData có enum tên, API chi tiết có enum số: chuẩn hóa kiểu trước assertion. Container đếm thẻ trả 0 thì đối chiếu ảnh trước khi kết luận. Khi source title là prefix của bản sao, cleanup phải xác minh theo Id, không đếm cả prefix để kết luận từng object. | 2026-10-20 · HKG QA50 | VDP_27/31 đổi kết quả sau tải lại; TSP_149 WAITING/ANNOUNCED đối chứng 0/4; ảnh TSP_99 có đủ hai thẻ. |
+| RT-37 | Seed/demo/Biểu mẫu: file lấy từ `shared/seed-documents/hanh-chinh/` — nội dung hành chính nguyên chất; cấm stub trong tệp; `upload-fixtures` chỉ case biên (`D-106`) | 2026-11-27 · HKG Phuong | Tránh gắn `valid_pdf_1KB` / chữ QA-AUTOTEST vào giấy mời·kết luận trình bày |
 
 ### HKG QA50 — cleanup và control thực tế (20/10/2026)
 - Chờ tất cả process replay thực tế kết thúc trước sweeper; job đã khởi động lại riêng phải được đưa vào ledger, không chỉ chờ Promise của lần chạy lỗi ban đầu. Cleanup chéo → INVALIDATED và chạy lại tuần tự.
@@ -99,3 +100,7 @@ Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đ�
 - Phase 0: đọc `projects/CongDuc/NOTES-GEN-RUN.md`. URL giữ: `https://congduclangson.ddns.net/` · `…/denkycung/` · `…/denmaudongdang` · mock `https://vietinbank-simulator.ddns.me/`.
 - Dấu vân tay E-02 đủ URL thật; QR mặc định Kỳ Cùng; Đồng Đăng chưa seed Penny → BLOCKED/ngoài scope (D-12).
 - Thu–chi: không FAIL % Điều 13 khi chưa đủ căn cứ; mặt→TK phải đo được; trả mock auto-pay ~3s (D-05); assert pháp lý chỉ từ `legal_refs/TT-04-2023-TT-BTC.md`.
+
+### HKG · file seed hành chính nguyên chất (2026-11-27 · Phuong · D-106)
+- Seed / demo / tạo Biểu mẫu: chỉ dùng file trong `shared/seed-documents/hanh-chinh/` (giấy mời, kết luận, tờ trình…). **Cấm** stub «QA-AUTOTEST» trong nội dung tệp; `upload-fixtures` chỉ cho case biên.
+- Biểu mẫu Giấy mời/Kết luận: `hanh-chinh/bieu-mau/`. Sinh lại: `node shared/seed-documents/gen-bieu-mau-files.cjs`.

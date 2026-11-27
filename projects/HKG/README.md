@@ -414,6 +414,10 @@ node projects/HKG/run-all-real.js                # batch full — seed trước,
 `seed-batch-data.js` tạo PDF `QA-AUTOTEST-SEED-*` vào Thư viện cá nhân → Tài liệu của tôi,
 và phiên Bản nháp / Chờ duyệt / Công bố (cố gắng).
 
+**File seed / demo / Biểu mẫu** (`D-106`): nguồn chuẩn `shared/seed-documents/hanh-chinh/`
+(`bieu-mau/` · `tai-lieu-phien/` · `so-do/`). Nội dung phải là văn bản hành chính nguyên chất —
+không stub «QA-AUTOTEST» trong tệp; `upload-fixtures` chỉ cho case biên.
+
 **Fixture giữ lâu:** xem §7 (đăng ký lại 2026-10-06 sau reset DB). `seed-batch-data.js` và một số
 script cũ còn dùng route + selector hệ cũ; dùng các runner iMeeting `run-w*` / `run-wave*` sau khi qua cổng môi trường.
 
@@ -425,7 +429,9 @@ charter · câu hỏi · `MAP-cu-moi.md`). Xuất lại: `node testcases/imeetin
 - **Wave 3 (đã có, 2026-10-07):** Màn chờ 104 · Ủy quyền 87 · Trong phiên - Điều hành 112 · Trong phiên - Diễn biến 100 = **403 TC**
   (`HKG_MC_` · `HKG_UQ_` · `HKG_DHP_` · `HKG_DBP_`). Trước lượt chạy đầu: gán `quan_ly` làm QL lịch Phòng Công nghệ thông tin (D-26).
 - **Wave 4–7 (đã sinh):** các màn tài liệu, quản trị phiên, phiếu, thư viện, đăng nhập, trang chủ, lịch,
-  nhắn tin/hỗ trợ và phân quyền tổng đã có trong cùng workbook. Sổ chạy giữ **2.940 ID**. Bốn case phát sinh khi chạy nằm trên sheet chức năng (Tạo sửa 1, Danh sách 2, Ủy quyền 1), nên đếm trên sheet là **2.944**. Không có sheet Case bổ sung hay Bug tự phát hiện.
+  nhắn tin/hỗ trợ và phân quyền tổng đã có trong cùng workbook.
+- **2026-11-26 (D-105):** sheet `Đơn vị` (`HKG_DV_*` 38) · `Nhóm tổng hợp` (`HKG_NTG_*` 41, ≠ `HKG_NTH_` Nhắn tin) · `Mời ĐV-Nhóm` (`HKG_MOI_*` 29); hồi quy `HKG_UQ_88…92` · `HKG_PLB_80…82` + siết `PLB_68`/`UQ_52–53`. Jordan «tất cả» đã áp. Blueprint + Jordan: `testcases/imeeting/blueprint_DonVi_NhomTongHop_20261126.md`.
+- **2026-11-27 (D-106):** **Cấm PASS giả / test nông** khi chạy HKG — PASS chỉ khi đo đúng bước TC đúng lớp (UI≠API); cấm map sai ID; bug đã biết → FAIL/BLOCKED FEATURE không vòng PASS; lượt nông → INVALIDATED. Chi tiết `decisions.md` D-106. Runner `run-d105-full.js` đã siết.
 
 **Bàn giao lượt chạy 15/10/2026:** hồ sơ sheet đã gỡ khỏi workbook ngày 22/10/2026, lưu tại
 [workbook-archive-20261022](results/workbook-archive-20261022/README.md).
@@ -590,8 +596,8 @@ KL_50, KL_53, LH_34, LH_45 đều PASS trong phạm vi đã đo; không log bug.
 Lượt có đổi bundle app-DGInWKRp.js → app-CpUiujqk.js; ba case đầu đo bản trước, nhánh trong phòng LH_45 đo bản sau. Không gọi đây là nghiệm thu cùng một build hay dev đã fix. Các kết quả FAIL cũ thuộc lỗi dụng cụ đã đối chứng, không dùng log bug. Không còn câu hỏi QA50 #5/#7/#8 cần QA trả lời.
 
 
-### Sổ kết quả hiện tại — chốt D-72
-Một Chủ trì, tối đa một Thư ký, hai người khác nhau; Thư ký vẫn được để trống (D-64/D-72). Không còn câu nghiệp vụ cần confirm trong phần đã rà. [Kết quả tổng hợp và backlog](results/closeout-current-20261020/REPORT.md) · [JSON](results/closeout-current-20261020/CURRENT-RESULTS.json). Excel đã đồng bộ các quyết định QA, nguồn chạy mới nhất và link ticket. Các batch cũ là lịch sử, không dùng số cũ thay hiện trạng.
+### Sổ kết quả hiện tại — chốt D-72 / D-104
+Một Chủ trì (D-72); Thư ký **được chọn nhiều** (D-104, thay «tối đa 1» cũ); Chủ trì và từng Thư ký khác người; Thư ký vẫn được để trống (D-64). Không còn câu nghiệp vụ cần confirm trong phần đã rà. [Kết quả tổng hợp và backlog](results/closeout-current-20261020/REPORT.md) · [JSON](results/closeout-current-20261020/CURRENT-RESULTS.json). Excel đã đồng bộ các quyết định QA, nguồn chạy mới nhất và link ticket. Các batch cũ là lịch sử, không dùng số cũ thay hiện trạng.
 
 Validation sớm 20/10/2026: quy tắc QA tại D-73; [báo cáo kiểm mở rộng](results/early-validation-1792489948743/BATCH-REPORT.md). Chờ duyệt blueprint bổ sung testcase và iteration log bug phiếu.
 

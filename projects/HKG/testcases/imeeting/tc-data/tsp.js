@@ -268,9 +268,9 @@ module.exports = [
   k('HKG_TSP_87', 'Để trống Thư ký rồi Lưu — spec bắt buộc, UI không có dấu *', P, TD_PHIEN('TSP_87'),
     [MOFORM, DU('TSP_87') + ', Thư ký để trống', 'Bấm «Lưu»', TIM('QA-AUTOTEST TSP_87 <RUN_ID>')],
     GHI('Q-HKG-88', 'Thư ký có bắt buộc (CHNND_62)') + '; ' + SC, 'Validation'),
-  k('HKG_TSP_88', 'Chọn người thứ hai cho Thư ký → chỉ giữ 1', P, TD_HIENCO,
-    [MOFORM, 'Thư ký chọn «QA-AUTOTEST Thư ký»', 'Mở lại, chọn «QA-AUTOTEST Hỗ trợ»', 'Đọc số thẻ / người trong ô Thư ký'],
-    { 3: 'Ô Thư ký chỉ còn **1** người (D-72 / CHNND_63). Giữ ≥2 → Failed' }, 'Business rule'),
+  k('HKG_TSP_88', 'Chọn người thứ hai cho Thư ký — được giữ nhiều', P, TD_HIENCO,
+    [MOFORM, 'Thư ký chọn «QA-AUTOTEST Thư ký»', 'Mở lại, chọn thêm «QA-AUTOTEST Hỗ trợ»', 'Đọc số thẻ / người trong ô Thư ký'],
+    { 3: 'Ô Thư ký giữ **≥2** người đã chọn (D-104). Chỉ còn 1 hoặc chặn chọn thêm → Failed' }, 'Business rule'),
 
   // ───────── Người tham gia · Khách mời · Hỗ trợ ─────────
   k('HKG_TSP_89', 'Người tham gia: danh sách gồm cá nhân, nhóm, đơn vị, trừ chủ trì và thư ký đã chọn', P, TD_HIENCO,

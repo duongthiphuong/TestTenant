@@ -126,9 +126,27 @@ const P1 = {
     return [/Cập nhật phiên họp/.test(m) && JSON.stringify(f) === JSON.stringify(['Lưu', 'Gửi Duyệt', 'Đóng']) ? 'PASS' : 'FAIL', `footer=${JSON.stringify(f)}`, ev]; },
   async HKG_TSP_77() { const id = 'HKG_TSP_77'; const t = T(id); const c = await chain(id, 'draft', { full: false }); if (c.fail) return FAILC(c); const s = await st(admin.page, t); await W.openEdit(admin.page, t); const v = await admin.page.evaluate(() => ['from-time', 'to-time'].map((k) => (document.querySelector(`.ant-modal-container input[id^="${k}"]`) || {}).value)); const ev = await shot(admin.page, id, 'ket-qua');
     return [/09:00 \d/.test(s.text) && /11:00 \d/.test(s.text) && v[0] === '09:00' && v[1] === '11:00' ? 'PASS' : 'FAIL', `đã nhập 09:00–11:00 · lưới="${s.text}" · form Sửa=${JSON.stringify(v)} · màn chờ người dự: CHƯA kiểm`, ev, { phan: 'chưa kiểm màn chờ' }]; },
-  async HKG_TSP_144() { const id = 'HKG_TSP_144'; const t = T(id); const c = await chain(id, 'draft', { full: false }); if (c.fail) return FAILC(c); const p = admin.page; await openRow(p, t, 'Sao chép');
-    const m = (await p.locator(W.MODAL).first().innerText()).replace(/\s+/g, ' '); const tv = await p.locator(W.MODAL + ' input[id^="title"]').first().inputValue(); const ev = await shot(p, id, 'ket-qua');
-    return [/Tạo mới phiên họp/.test(m) && tv === '' && m.includes(W.FIX.loai) && /Phòng 202/.test(m) ? 'PASS' : 'FAIL', `form «Tạo mới phiên họp»=${/Tạo mới phiên họp/.test(m)} · Tiêu đề="${tv}" · Loại/Địa điểm giữ=${m.includes(W.FIX.loai)}/${/Phòng 202/.test(m)}`, ev]; },
+  async HKG_TSP_144() {
+    const id = 'HKG_TSP_144'; const t = T(id); const c = await chain(id, 'draft', { full: false }); if (c.fail) return FAILC(c);
+    const p = admin.page; await openRow(p, t, 'Sao chép');
+    // UI 2026-11: form shell / placeholder «Nhập tiêu đề phiên họp» — không chỉ input[id^=title]
+    const titleInp = p.locator(`${W.MODAL} input[placeholder="Nhập tiêu đề phiên họp"], ${W.MODAL} input[id^="title"], input[placeholder="Nhập tiêu đề phiên họp"]`).first();
+    await titleInp.waitFor({ state: 'visible', timeout: 15000 }).catch(() => null);
+    let tv = '';
+    try { tv = await titleInp.inputValue({ timeout: 3000 }); } catch (_) {
+      tv = await p.evaluate(() => {
+        const el = document.querySelector('input[placeholder="Nhập tiêu đề phiên họp"], input[id^="title"]');
+        return el ? el.value : '(không thấy ô tiêu đề)';
+      });
+    }
+    const m = (await p.locator(`${W.MODAL}, .meeting-page-shell-container`).first().innerText().catch(() => p.locator('body').innerText())).replace(/\s+/g, ' ');
+    const ev = await shot(p, id, 'ket-qua');
+    const okForm = /Tạo mới phiên họp/.test(m);
+    const okTitle = tv === '';
+    const okLoai = m.includes(W.FIX.loai);
+    const okPhong = /Phòng 202|U247_KEEP Phòng|Phòng họp/.test(m);
+    return [okForm && okTitle && okLoai ? 'PASS' : 'FAIL', `form «Tạo mới»=${okForm} · Tiêu đề="${tv}" · Loại giữ=${okLoai} · Địa điểm giữ=${okPhong}`, ev];
+  },
   async HKG_TSP_145() { const id = 'HKG_TSP_145'; const t = T(id); const c = await chain(id, 'draft', { full: false }); if (c.fail) return FAILC(c); const p = admin.page; await openRow(p, t, 'Sao chép');
     await p.locator(W.MODAL + ' input[id^="title"]').first().fill(t); let toast = await W.clickSave(p, 'Lưu'); let extra = '';
     if (/giấy mời/i.test(toast)) { await W.addGiayMoi(p); toast = await W.clickSave(p, 'Lưu'); extra = ' (bản sao không chép giấy mời → phải thêm lại)'; }

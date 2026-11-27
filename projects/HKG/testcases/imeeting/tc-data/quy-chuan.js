@@ -108,8 +108,8 @@ const TABLE = `
 216|D-33|R-20|cham|hai thư mục gốc không đổi tên / không xóa; F5 theo R-3
 217|D-33|R-20|cham|tìm kiếm theo R-4 (không phân biệt HOA/thường, cắt khoảng trắng, ký tự đặc biệt là ký tự thường)
 219|D-33|R-20|ghi|di chuyển / sao chép tệp: ghi nhận UI có hay không
-126|D-33|R-21|cham|phiên Đã kết thúc chỉ đọc: không thêm thành phần
-128|D-33|R-21|cham|phiên Hoàn thành chỉ đọc: không sửa diễn biến
+126|D-33|R-21|cham|phiên Đã kết thúc: được thêm thành phần (D-103)
+128|D-33|R-21|cham|phiên Hoàn thành: được thêm diễn biến (D-103)
 163|D-33|R-21|cham|phiên Đã kết thúc: tài liệu chỉ xem/tải, ghi chú không sửa
 65|D-33|R-22|ghi|giới hạn Mô tả ghi số đo
 71|D-33|R-22|cham|mặc định khi thêm theo UI quan sát (Trạng thái «Hoạt động», Giới tính Nam)
@@ -170,7 +170,7 @@ const TABLE = `
 54|D-36|R-26|cham|vai chỉ-xem: popup Xem, mọi trường disable (LPH_91 Pass); chưa có tài khoản vai này thì ghi nhận
 67|D-36|R-26|cham|không đủ quyền → /auth/unauthorized hoặc 403; trang trắng / 5xx là FAIL; nút Thêm mới theo quyền được cấp
 80|D-36|R-27|cham|một người không giữ hai vai trong thành phần (Note Ủy quyền); Thư ký loại trừ Chủ trì (CHNND_60)
-88|D-36|R-27|cham|Thư ký bắt buộc, chỉ 1, loại trừ Chủ trì (CHNND_60–63 Pass); Chủ trì 1 người; UI thiếu dấu * ghi «Spec mismatch»
+88|D-36|R-27|cham|Thư ký không bắt buộc (D-64), được chọn nhiều (D-104), loại trừ Chủ trì; Chủ trì tối đa 1 (D-72)
 89|D-36|R-27|cham|Giấy mời bắt buộc; lỗi «Vui lòng chọn giấy mời cho phiên họp» (CHNND_158 Pass); UI thiếu dấu * ghi «Spec mismatch»
 93|D-36|R-27|ghi|ai tạo được phiên theo quyền được cấp; quan_ly tạo được hay không ghi theo quyền thật
 255|D-36|R-27|ghi|nhiều vai trong phiên: quyền là hợp các vai; tự duyệt tài liệu của mình ghi nhận
@@ -212,7 +212,7 @@ const TABLE = `
 178|D-36|R-34|cham|«Người điều hành» = «Người theo dõi» (QLPLYK_74); Hỗ trợ không biểu quyết nên không vào mẫu số
 179|D-36|R-34|ghi|sửa phiếu Đang biểu quyết: chỉ phần UI mở (Lưu / Hủy), còn lại ghi nhận
 180|D-36|R-34|cham|nút trên dòng phiếu theo QLPLYK_6; lệch ghi «Spec mismatch»
-181|D-36|R-34|cham|người đại diện đơn vị (QL lịch) biểu quyết thay đơn vị; QA seed đơn vị QA-AUTOTEST và gán người
+181|D-105|R-34|cham|phiếu/phiên mời ĐV: người được cử biểu quyết; cử 2 → 2 phiếu (D-105 E22). Không còn «chỉ đại diện/QL lịch 1 phiếu thay ĐV». Seed đơn vị QA + trưởng + phân công
 186|D-36|R-34|cham|công tắc xem thông tin biểu quyết Tắt: điều hành không xem chi tiết (QLPLYK_108 Pass); % và làm tròn theo UI
 187|D-36|R-34|ghi|Báo vắng sau khi đã gửi phiếu: ghi nhận
 202|D-36|R-35|ghi|sau khi lưu sơ đồ: gỡ thành phần / đổi địa điểm / xóa ảnh: ghi hành vi thật, FAIL chỉ khi 5xx hoặc mất dữ liệu

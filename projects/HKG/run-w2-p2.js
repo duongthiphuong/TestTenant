@@ -161,7 +161,7 @@ const G = {
     await W.pick(p, 'id-meeting-chair', 'QA-AUTOTEST Chủ trì'); const si = p.locator(`${W.MODAL} input[id^="id-meeting-secretary"]`).first(); await si.click({ force: true }); await p.waitForTimeout(1000); const so = await opts(p); await p.keyboard.press('Escape');
     out.push(PASSIF('HKG_TSP_86', so.length > 0 && !so.some((x) => /QA-AUTOTEST Chủ trì/.test(x)), `danh sách Thư ký (${so.length} mục) có người đã chọn làm Chủ trì: ${so.some((x) => /QA-AUTOTEST Chủ trì/.test(x))}`, ev0));
     // Thư ký chọn 2 người
-    await W.pick(p, 'id-meeting-secretary', 'QA-AUTOTEST Thư ký'); await W.pick(p, 'id-meeting-secretary', 'QA-AUTOTEST Thành viên'); const st2 = await selText(p, 'id-meeting-secretary'); out.push(PASSIF('HKG_TSP_88', nQA(st2) === 1, `chọn 2 lần ô Thư ký → "${st2}" (spec chỉ 1)`, ev0));
+    await W.pick(p, 'id-meeting-secretary', 'QA-AUTOTEST Thư ký'); await W.pick(p, 'id-meeting-secretary', 'QA-AUTOTEST Thành viên'); const st2 = await selText(p, 'id-meeting-secretary'); out.push(PASSIF('HKG_TSP_88', nQA(st2) >= 2, `chọn 2 lần ô Thư ký → "${st2}" (D-104: được nhiều)`, ev0));
     await W.pick(p, 'id-meeting-secretary', 'QA-AUTOTEST Thư ký');
     // Người tham gia 3 người, Khách mời 2, Hỗ trợ 2; Thư ký = Hỗ trợ (TSP_101)
     for (const n of ['QA-AUTOTEST Thành viên', 'QA-AUTOTEST Người duyệt TL', 'QA-AUTOTEST Người được ủy quyền']) await W.pick(p, 'id-meeting-participant', n); const pt = await selText(p, 'id-meeting-participant');

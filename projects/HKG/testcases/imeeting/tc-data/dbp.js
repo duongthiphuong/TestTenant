@@ -381,9 +381,9 @@ module.exports = [
     CHAY('DBP_84').concat([DB(ND('DBP_84', 'dien-bien-1')), DB(ND('DBP_84', 'dien-bien-2')), 'Nhấn F5, mở lại panel Diễn biến', 'Rời phòng họp (về Trang chủ) → ' + THE('DBP_84') + ' → «Tham gia phiên họp» → mở panel Diễn biến']),
     { 8: '2 diễn biến `dien-bien-1`, `dien-bien-2` còn đủ, đúng thứ tự (cũ trước, mới sau) (DBPH_67)', 9: '2 diễn biến vẫn còn đủ, đúng thứ tự; ' + SC3_CHAY }, 'Positive'),
 
-  k('HKG_DBP_85', 'Phiên Hoàn thành: diễn biến chỉ đọc — không thêm được', PRE, TD('DBP_85'),
+  k('HKG_DBP_85', 'Phiên Hoàn thành: được thêm diễn biến', PRE, TD('DBP_85'),
     CX('DBP_85', ['thanh_vien']).concat([DB(ND('DBP_85', 'truoc-kt')), 'chu_tri: panel Quản trị → «Kết thúc phiên họp»', 'Mở lại phòng / panel Diễn biến (nếu UI còn cho xem), đọc danh sách và ô thêm diễn biến; còn ô thì nhập `' + ND('DBP_85', 'sau-kt') + '` → Gửi', VAOTV('thanh_vien', 'DBP_85') + ' (nếu còn vào được) → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_85', 'sau-kt-dk') + '` → gửi']),
-    { 9: 'Chỉ đọc (D-33 R-21 / D-98 / L-116/#8518): còn xem `truoc-kt`; không còn ô thêm / thêm không lưu được. Thêm được → Failed', 10: 'Không đăng ký phát biểu được sau Hoàn thành; đăng ký được → Failed; ' + SC3_CHAY + ' (phiên Hoàn thành, Q-HKG-106)' }, 'Boundary'),
+    { 9: 'Được thêm diễn biến sau Hoàn thành (D-33 R-21 / D-103): còn xem `truoc-kt`; ô thêm còn và lưu được `sau-kt`. Không thêm được → Failed', 10: 'Không đăng ký phát biểu được sau Hoàn thành; đăng ký được → Failed; ' + SC3_CHAY + ' (phiên Hoàn thành, Q-HKG-106)' }, 'Boundary'),
 
   k('HKG_DBP_86', 'thu_ky thêm diễn biến → hiện tên thư ký, nội dung, giờ', PRE, TD('DBP_86'),
     CX('DBP_86', ['thu_ky']).concat([VAO('thu_ky', 'DBP_86'), DB(ND('DBP_86', 'tk'))]),

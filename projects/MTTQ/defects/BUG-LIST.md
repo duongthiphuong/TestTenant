@@ -484,6 +484,8 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 **Evidence:** `results/hoso/202610071544-d23/evidence/INT04_016_B2.png`, `INT04_016_B3.png` · `…/BATCH-REPORT.md`
 
+**Recheck 2026-11-25 (Ready For Test):** **VERIFIED** (sau khi loại false positive: modal `handler=Cancel` luôn có trong HTML dù nút ẩn). Chứng nhân còn nút hủy PASS; case gốc ×3 tại HĐND tỉnh + Sở NN **không còn** nút «Hủy tiếp nhận» (PASS 3/3). Lượt đo sai trước đó (`…T04-09-32`) **INVALIDATED** cho kết luận REOPEN. Bằng chứng đúng: `results/recheck-buglist/2026-11-25-verify-rft-listbug-2026-11-25T04-12-37/`. **Chưa xoá mục** — chờ QA duyệt scope regression (`H-03`/`H-04`).
+
 ---
 
 ## L-52 · Cấu hình quy trình: Lưu nháp khi Tên bước trống / toàn khoảng trắng trả HTTP 500
@@ -840,3 +842,5 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Case:** `L-69` · **Chạy lại:** sweep `results/search-filter-sweep/20261102/` hoặc từng URL so Filter chữ thường vs hoa
 
 **Evidence:** `results/provinces-filter-case/20261102/` · `results/search-filter-sweep/20261102/BATCH-REPORT.md` + `shots/`
+
+**Recheck 2026-11-23 (Ready For Test · commit 5aba797):** **VERIFIED** case gốc Provinces — `Filter=qa` và `QA` đều **2/2 mục**; `k`/`K` đều **1/1 mục** (PASS **3/3**). Pattern bug cũ (chữ thường → 0) **không còn**. Sweep: Provinces · Wards · PetitionCategories · NotificationManagement PASS; Petitions/Home chưa đọc được count UI (BLOCKED đo). Chứng nhân Reports BLOCKED (URL Filter không áp). Bằng chứng: `results/recheck-buglist/2026-11-23-verify-L69-8583-2026-11-23T03-09-02/`. **Chưa xoá mục** — chờ QA duyệt scope regression rồi chạy sạch.

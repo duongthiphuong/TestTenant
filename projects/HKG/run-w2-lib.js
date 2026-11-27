@@ -2,7 +2,8 @@
 const path = require('path'), fs = require('fs');
 const L = require('./run-p0-lib.js');
 const { BASE, RUN_ID } = L;
-const MODAL = '.ant-modal-container:visible';
+// 2026-11-19: form tạo phiên là trang /admin/meetings/new (shell ant-modal), không còn popup chồng list.
+const MODAL = '.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .ant-modal-container:visible, [role=dialog]';
 const FIX = { loai: 'QA-AUTOTEST U247_KEEP Loại', phong: 'QA-AUTOTEST U247_KEEP Phòng', chuTri: 'QA-AUTOTEST Chủ trì', thuKy: 'QA-AUTOTEST Thư ký', thanhVien: 'QA-AUTOTEST Thành viên', hoTro: 'QA-AUTOTEST Hỗ trợ' };
 
 /** Đăng nhập 1 vai trò, gắn bắt bearer để gọi API (đọc lại / dọn). */
@@ -18,27 +19,90 @@ const watch = (p) => p.waitForSelector('.ant-message-notice, .ant-notification-n
 
 const pad = (n) => String(n).padStart(2, '0');
 const vn = (d) => new Date(d.getTime() + 7 * 3600 * 1000); // quy đổi giờ VN trên máy giờ UTC; máy chạy local → dùng local
-const fmtD = (d) => `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
+// UI iMeeting dùng DD/MM/YYYY (readonly ant-picker) — không dùng dấu gạch
+const fmtD = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 const fmtT = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const tomorrow = (h, m = 0) => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(h, m, 0, 0); return d; };
 
-async function closeDd(p) { await p.locator(`${MODAL} .ant-modal-title`).first().click().catch(() => null); await p.waitForTimeout(400); }
-/** Chọn trong ô select/tree-select theo text: gõ để lọc rồi bấm option khớp. */
+async function closeDd(p) { await p.locator(`${MODAL} .ant-modal-title, .meeting-page-shell-container .ant-modal-title, h1, h2`).first().click({ force: true }).catch(() => null); await p.waitForTimeout(400); }
+/** Đóng overlay chặn footer (dropdown / modal «Danh sách thành phần tham dự»). */
+async function closeOverlays(p) {
+  await p.keyboard.press('Escape').catch(() => null);
+  await p.waitForTimeout(300);
+  await p.keyboard.press('Escape').catch(() => null);
+  await p.waitForTimeout(300);
+  const wrap = p.locator('.ant-modal-wrap:visible').filter({ hasText: /Danh sách thành phần|Thành phần tham dự/ });
+  if (await wrap.count()) {
+    const x = wrap.locator('button.ant-modal-close, .ant-modal-close').first();
+    if (await x.count()) await x.click({ force: true }).catch(() => null);
+    else await p.keyboard.press('Escape').catch(() => null);
+    await p.waitForTimeout(500);
+  }
+}
+/** Chọn trong ô select/tree-select theo text.
+ *  2026-11-20: gõ cả chuỗi dài (vd «QA-AUTOTEST U247_KEEP Phòng») làm dropdown ant-select lọc ra «Trống»;
+ *  mở không gõ hoặc gõ token ngắn (KEEP / tên cuối) thì thấy option. */
 async function pick(p, idPrefix, text) {
-  const inp = p.locator(`${MODAL} input[id^="${idPrefix}"]`).first();
-  await inp.click({ force: true }).catch(() => null); await p.waitForTimeout(900);
-  if (text) { await inp.type(text, { delay: 25 }).catch(() => null); await p.waitForTimeout(1100); }
+  let inp = p.locator(`input[id^="${idPrefix}"]`).first();
+  // UI mới: Chủ trì/Thư ký nằm trong modal «Chi tiết thành phần» — ô id-meeting-* có thể không có trên form chính.
+  if (!(await inp.count())) return false;
+  const key = text
+    ? (/U247_KEEP/.test(text) ? 'U247_KEEP' : /GATE-TPL/.test(text) ? 'GATE-TPL' : String(text).trim().split(/\s+/).slice(-2).join(' '))
+    : '';
+  const readSel = async () => p.evaluate((prefix) => {
+    const el = document.querySelector(`input[id^="${prefix}"]`);
+    const sel = el && el.closest('.ant-select, .ant-tree-select');
+    return sel ? sel.innerText.replace(/\s+/g, ' ').trim() : '';
+  }, idPrefix);
+  const stuck = async () => {
+    const s = await readSel();
+    if (!text) return !!s && !/chọn|select/i.test(s);
+    return s.includes(key) || s.includes(text);
+  };
   const dd = p.locator('.ant-select-dropdown:visible, .ant-tree-select-dropdown:visible');
-  const opt = dd.locator('.ant-select-item-option, .ant-select-tree-node-content-wrapper').filter({ hasText: text || '' }).first();
-  const ok = await opt.count();
-  if (ok) await opt.click().catch(() => null);
-  await p.waitForTimeout(600); await closeDd(p); return !!ok;
+  const tryClick = async (q) => {
+    const opt = dd.locator('.ant-select-item-option').filter({ hasText: q }).first();
+    if (!(await opt.count())) return false;
+    await opt.click();
+    await p.waitForTimeout(800);
+    return stuck();
+  };
+  // Mở list đầy đủ (không gõ — gõ chuỗi dài → «Trống»), chọn option
+  await inp.click({ force: true });
+  await p.waitForTimeout(1200);
+  if (await tryClick(text)) return true;
+  if (key && await tryClick(key)) return true;
+  // Fallback: gõ token ngắn
+  for (const t of [...new Set([key, text].filter(Boolean))]) {
+    await inp.click({ force: true }).catch(() => null);
+    await inp.fill('').catch(() => null);
+    await inp.type(t.length > 24 ? key || t.slice(-16) : t, { delay: 20 }).catch(() => null);
+    await p.waitForTimeout(1200);
+    if (await tryClick(text) || (key && await tryClick(key))) return true;
+  }
+  await p.keyboard.press('Escape').catch(() => null);
+  return stuck();
 }
 async function setPicker(p, id, val) {
-  const sel = { from0: 'input[id^="from"]:not([id^="from-time"])', 'from-time0': 'input[id^="from-time"]', to0: 'input[id^="to"]:not([id^="to-time"])', 'to-time0': 'input[id^="to-time"]' }[id] || `input[id^="${id}"]`;
-  const inp = p.locator(`${MODAL} ${sel}`).first();
-  await inp.click().catch(() => null); await inp.fill('').catch(() => null); await inp.type(val, { delay: 25 }).catch(() => null);
-  await p.keyboard.press('Enter').catch(() => null); await p.waitForTimeout(500); await closeDd(p);
+  // id mới: from{guid} / from{guid}-time — input readonly, phải gỡ readonly hoặc gõ qua bàn phím
+  const sel = {
+    from0: 'input[id^="from"]:not([id$="-time"])',
+    'from-time0': 'input[id^="from"][id$="-time"], input[id^="from-time"]',
+    to0: 'input[id^="to"]:not([id$="-time"])',
+    'to-time0': 'input[id^="to"][id$="-time"], input[id^="to-time"]',
+  }[id] || `input[id^="${id}"]`;
+  let inp = p.locator(sel).first();
+  if (!(await inp.count())) return null;
+  await inp.waitFor({ state: 'visible', timeout: 15000 }).catch(() => null);
+  await inp.click({ force: true }).catch(() => null);
+  await inp.evaluate((el) => el.removeAttribute('readonly')).catch(() => null);
+  await inp.fill(val || '', { force: true, timeout: 5000 }).catch(async () => {
+    await p.keyboard.press('Control+A').catch(() => null);
+    await p.keyboard.type(val || '', { delay: 20 }).catch(() => null);
+  });
+  await p.keyboard.press('Enter').catch(() => null);
+  await p.waitForTimeout(400);
+  await p.keyboard.press('Escape').catch(() => null);
   return inp.inputValue().catch(() => null);
 }
 /** Giấy mời là bắt buộc khi Lưu (quan sát 2026-10-12, TC không ghi bước này) → tải 1 docx tổng hợp. */
@@ -78,26 +142,84 @@ async function addGiayMoi(p) {
 /** Mở form Thêm mới → điền → (chưa bấm nút cuối). Trả về giá trị đọc lại từng ô. */
 async function openAndFill(p, o) {
   await p.goto(BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await p.waitForTimeout(2000);
-  await p.locator('button').filter({ hasText: /^\s*Thêm mới\s*$/ }).first().click(); await p.waitForTimeout(3000);
+  // UI mới: nút primary «Thêm mới» thường là bản nhìn thấy (tránh .first() trúng bản ẩn).
+  const addBtn = p.locator('button.ant-btn-primary').filter({ hasText: /^\s*Thêm mới\s*$/ }).first();
+  if (await addBtn.count()) await addBtn.click({ force: true });
+  else await p.locator('button').filter({ hasText: /^\s*Thêm mới\s*$/ }).last().click({ force: true });
+  await p.waitForURL((u) => /\/admin\/meetings\/new/.test(u.pathname) || /\/admin\/meetings/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+  await p.waitForTimeout(3000);
   const got = {};
   const skip = (n) => (o.skip || []).includes(n);
-  await p.locator(`${MODAL} input[id^="title"]`).fill(o.title);
-  if (!skip('loai')) got.loai = await pick(p, 'typeId', FIX.loai);
+  const titleInp = p.locator('input[placeholder="Nhập tiêu đề phiên họp"], input[id^="title"], input[placeholder*="tiêu đề" i]').first();
+  await titleInp.waitFor({ state: 'visible', timeout: 30000 });
+  await titleInp.click({ force: true }).catch(() => null);
+  await titleInp.fill('').catch(() => null);
+  await titleInp.fill(o.title, { force: true, timeout: 15000 }).catch(async () => {
+    await titleInp.evaluate((el, v) => { el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, o.title);
+  });
+  if (!skip('loai')) {
+    // Xóa lựa chọn cũ (nếu SPA giữ typeId) rồi chọn lại — nếu không onChange không kéo thành phần → «Vui lòng chọn chủ trì»
+    const typeInp = p.locator('input[id^="typeId"]').first();
+    if (await typeInp.count()) {
+      await typeInp.click({ force: true }).catch(() => null);
+      await p.waitForTimeout(400);
+      const clear = p.locator('.ant-select-clear').first();
+      if (await clear.count()) await clear.click({ force: true }).catch(() => null);
+      await p.keyboard.press('Escape').catch(() => null);
+      await p.waitForTimeout(400);
+    }
+    got.loai = await pick(p, 'typeId', FIX.loai);
+  }
+  // Loại phiên kéo thành phần mặc định (Chủ trì/Thư ký) — đợi card hiện trước khi đụng ô khác
+  if (got.loai) {
+    await p.waitForTimeout(1500);
+    for (let i = 0; i < 12; i++) {
+      const hasChair = await p.evaluate(() => {
+        const lab = [...document.querySelectorAll('.attendee-detail-role-label')].find((el) => /^Chủ trì$/.test((el.textContent || '').trim()));
+        if (!lab) return false;
+        const wrap = lab.parentElement;
+        return !!(wrap && wrap.innerText && wrap.innerText.replace(/\s+/g, ' ').trim().length > 15);
+      });
+      if (hasChair) break;
+      await p.waitForTimeout(500);
+    }
+  }
   if (!skip('phong')) got.phong = await pick(p, 'locationId', o.phong || FIX.phong);
   const st = o.start || tomorrow(9), en = o.end || tomorrow(11);
   got.d = [await setPicker(p, 'from0', skip('startDate') ? '' : fmtD(st)), await setPicker(p, 'from-time0', fmtT(st)), await setPicker(p, 'to0', fmtD(en)), await setPicker(p, 'to-time0', fmtT(en))];
-  if (!skip('chair')) got.chair = await pick(p, 'id-meeting-chair', o.chair || FIX.chuTri);
+  // UI 2026-11: Chủ trì/Thư ký không còn ô id-meeting-* trên form chính — lấy từ loại phiên / card thành phần.
+  if (!skip('chair')) {
+    got.chair = await pick(p, 'id-meeting-chair', o.chair || FIX.chuTri);
+    if (!got.chair) {
+      const has = await p.evaluate(() => {
+        const labels = [...document.querySelectorAll('.attendee-detail-role-label')];
+        const lab = labels.find((el) => /^Chủ trì$/.test(el.textContent.trim()));
+        if (!lab) return false;
+        const wrap = lab.closest('.ant-col, .ant-row, .attendee, section, div');
+        const t = (wrap && wrap.innerText || '').replace(/\s+/g, ' ');
+        return /Chủ trì/.test(t) && !/Chủ trì \*\s*$/.test(t) && t.length > 20;
+      });
+      got.chair = !!has;
+    }
+  }
   if (!skip('tk')) got.tk = await pick(p, 'id-meeting-secretary', FIX.thuKy);
   if (o.full) { got.tv = await pick(p, 'id-meeting-participant', FIX.thanhVien); got.ht = await pick(p, 'id-meeting-supporter', FIX.hoTro); }
   got.admin = await pick(p, 'id-meeting-participant', L.acc('admin_A').user);
   if (o.guest) got.guest = await pick(p, 'id-meeting-guest', '');
-  if (!skip('giay')) { got.giayMoi = await addGiayMoi(p); if (!got.giayMoi) got.giayMoi = await addGiayMoi(p); }
+  // D-58: giấy mời không bắt buộc khi tạo phiên — chỉ upload khi o.withGiay (tránh setInputFiles gãy UI mới)
+  if (!skip('giay') && o.withGiay) {
+    got.giayMoi = await addGiayMoi(p);
+    if (!got.giayMoi) got.giayMoi = await addGiayMoi(p);
+  }
   // «Gửi Email» mặc định Bật: tắt trừ khi o.emailOn
-  // công tắc «Gửi Email» là .ant-switch cuối; mặc định hiện là Tắt (2026-10-12) nhưng khảo sát 06/10 ghi Bật → đưa về đúng trạng thái yêu cầu
-  const sw = p.locator(`${MODAL} .ant-switch`).last(); const swOn = (await sw.getAttribute('aria-checked')) === 'true';
-  if (!!o.emailOn !== swOn) { await sw.click().catch(() => null); await p.waitForTimeout(600); }
-  if (o.emailSubject !== undefined) await p.locator(`${MODAL} #emailSubject`).fill(o.emailSubject).catch(() => null);
-  got.emailSwitchOn = (await sw.getAttribute('aria-checked')) === 'true';
+  const sw = p.locator(`${MODAL} .ant-switch, .meeting-page-shell-container .ant-switch, .ant-switch`).last();
+  if (await sw.count()) {
+    const swOn = (await sw.getAttribute('aria-checked')) === 'true';
+    if (!!o.emailOn !== swOn) { await sw.click().catch(() => null); await p.waitForTimeout(600); }
+    got.emailSwitchOn = (await sw.getAttribute('aria-checked')) === 'true';
+  }
+  if (o.emailSubject !== undefined) await p.locator(`${MODAL} #emailSubject, #emailSubject`).fill(o.emailSubject).catch(() => null);
+  await closeOverlays(p);
   return got;
 }
 const footerBtn = (p, name) => {
@@ -106,11 +228,26 @@ const footerBtn = (p, name) => {
   const inModal = p.locator(`${MODAL} button`).filter({ hasText: re });
   return onPage.or(inModal).last();
 };
-async function clickSave(p, name = 'Lưu') { const w = watch(p); await footerBtn(p, name).click(); const t = await w; await p.waitForTimeout(2000); return t; }
+async function clickSave(p, name = 'Lưu') {
+  await closeOverlays(p);
+  const w = watch(p);
+  const btn = footerBtn(p, name);
+  await btn.click({ force: true }).catch(async () => { await btn.click({ trial: false }); });
+  const t = await w; await p.waitForTimeout(2000); return t;
+}
 async function searchTitle(p, t) {
   for (let k = 0; k < 3; k++) {
     await p.goto(BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await p.waitForTimeout(1800);
-    const i = p.locator('input[type=search]').first(); await i.fill(t); await i.press('Enter'); await p.waitForTimeout(2000);
+    const i = p.locator('input[type=search], input[placeholder*="Tìm"], input[placeholder*="tìm"]').first();
+    if (!(await i.count())) {
+      // fallback OData-backed: không có ô search trên UI
+      return;
+    }
+    await i.click({ force: true }).catch(() => null);
+    await i.fill(t, { force: true, timeout: 8000 }).catch(async () => {
+      await i.evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, t);
+    });
+    await i.press('Enter').catch(() => null); await p.waitForTimeout(2000);
     if (await p.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: t }).count()) return;
   }
 }
@@ -119,7 +256,20 @@ async function rowStatus(p, t) { const r = rowOf(p, t); const n = await r.count(
 async function openEdit(p, t) { await searchTitle(p, t); await rowOf(p, t).first().locator('button[aria-label="Sửa"]').click(); await p.waitForTimeout(3500); }
 
 /** Tạo bản nháp bằng UI. Trả {toast, got}. */
-async function createDraft(p, o) { let got = await openAndFill(p, o); let toast = await clickSave(p, 'Lưu'); let retried = 0; if (/thất bại/i.test(toast)) { retried = 1; await searchTitle(p, o.title); if (await rowOf(p, o.title).count()) return { toast, got, retried: 'đã tạo dù báo thất bại' }; got = await openAndFill(p, o); toast = await clickSave(p, 'Lưu'); } return { toast, got, retried }; }
+async function createDraft(p, o) {
+  let got = await openAndFill(p, o);
+  let toast = await clickSave(p, 'Lưu');
+  let retried = 0;
+  const bad = /thất bại|không được để trống|Vui lòng chọn chủ trì|Vui lòng chọn/i;
+  if (bad.test(toast)) {
+    retried = 1;
+    await searchTitle(p, o.title);
+    if (await rowOf(p, o.title).count()) return { toast, got, retried: 'đã tạo dù báo lỗi' };
+    got = await openAndFill(p, o);
+    toast = await clickSave(p, 'Lưu');
+  }
+  return { toast, got, retried };
+}
 async function guiDuyet(p, t) { await openEdit(p, t); return clickSave(p, 'Gửi Duyệt'); }
 /** quan_ly công bố (session riêng). */
 async function congBo(qs, t) { await openEdit(qs.page, t); return clickSave(qs.page, 'Công bố'); }
@@ -135,4 +285,4 @@ async function sweepApi(s, prefix, log = []) {
   return (await findLike(s, prefix)).length;
 }
 const SELFTEST = () => { const t = [['Chờ duyệt', ST[1] === 'Chờ duyệt'], ['Công bố', ST[4] === 'Công bố']]; return t.filter(([, ok]) => ok).length + '/' + t.length + ' · lọc mẫu ' + L.selfTest(); };
-module.exports = { ...L, addGiayMoi, session, findLike, ST, toasts, watch, pad, fmtD, fmtT, tomorrow, pick, setPicker, openAndFill, footerBtn, clickSave, searchTitle, rowOf, rowStatus, openEdit, createDraft, guiDuyet, congBo, sweepApi, MODAL, FIX, SELFTEST };
+module.exports = { ...L, addGiayMoi, session, findLike, ST, toasts, watch, pad, fmtD, fmtT, tomorrow, pick, setPicker, openAndFill, footerBtn, clickSave, closeOverlays, searchTitle, rowOf, rowStatus, openEdit, createDraft, guiDuyet, congBo, sweepApi, MODAL, FIX, SELFTEST };

@@ -1,5 +1,6 @@
-/* Seed 1 phiên họp trình bày — đầy đủ, tài liệu có nội dung thật.
+/* Seed 1 phiên họp trình bày — đầy đủ, tài liệu hành chính nguyên chất (D-106).
  * node projects/HKG/seed-showcase-one.cjs
+ * File: shared/seed-documents/hanh-chinh/tai-lieu-phien/ — không stub QA-AUTOTEST trong nội dung tệp.
  * Dùng lại đại biểu hn.cchc.* + phòng/loại từ seed-hanoi.manifest.json
  */
 const fs = require('fs');
@@ -10,11 +11,13 @@ const JSZip = require('jszip');
 const { chromium } = require('playwright');
 
 const ROOT = __dirname;
+const REPO = path.join(ROOT, '..', '..');
 const BASE = 'https://hopkhonggiay.ddns.net';
 const PRIVATE = path.join(ROOT, 'seed-hanoi.private.json');
 const HANOI_MANIFEST = path.join(ROOT, 'seed-hanoi.manifest.json');
 const OUT_MANIFEST = path.join(ROOT, 'seed-showcase-one.manifest.json');
-const FILES_DIR = path.join(ROOT, 'showcase-files');
+/** Nguồn chuẩn dùng chung — shared/seed-documents/hanh-chinh (D-106). Không seed file stub «QA-AUTOTEST». */
+const FILES_DIR = path.join(REPO, 'shared', 'seed-documents', 'hanh-chinh', 'tai-lieu-phien');
 
 // Server chặn Title > 64 ký tự (HTTP 500) — giữ dưới ngưỡng này.
 const TITLE = 'Họp Ban Chỉ đạo CCHC - giao ban tháng 10/2026';

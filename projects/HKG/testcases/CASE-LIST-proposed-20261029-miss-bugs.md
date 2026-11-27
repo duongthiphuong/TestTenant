@@ -6,7 +6,7 @@ Mục tiêu: lần sau `run-tc` / headed không miss cùng lớp lỗi.
 | # | Case | Thay đổi | Defect |
 |---|---|---|---|
 | 1 | `HKG_TSP_82` | Kỳ vọng cứng: chỉ 1 Chủ trì; ≥2 → Failed | L-124/#8535 · D-72 |
-| 2 | `HKG_TSP_88` | Kỳ vọng cứng: chỉ 1 Thư ký | D-72 |
+| 2 | `HKG_TSP_88` | Kỳ vọng: được chọn nhiều Thư ký (≥2 giữ đủ) — **D-104**; UI hiện chỉ 1 → **L-145 / #8761** | D-104 · L-145/#8761 |
 | 3 | `HKG_TSP_135` | Sau Lưu/đóng form: lưới đổi **không F5** | L-92/#8480 |
 | 4 | `HKG_TSP_142` | Tab 2 phải báo tải lại / xung đột | L-92/#8480 |
 | 5 | `HKG_DHP_51` / `59` / `111` | Assert đổi trạng thái + HTTP ≠ 4xx khi điểm danh hộ / báo vắng hộ | L-125/#8536 |

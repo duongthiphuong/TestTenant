@@ -5278,12 +5278,12 @@
       "rule": "Hai tab: toast bắt reload"
     },
     "HKG_DBP_85": {
-      "decision": "D-98",
-      "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "decision": "D-103",
+      "source": "decisions.md D-103",
+      "confirmedOn": "2026-11-20",
       "askAgain": false,
-      "kind": "BUG_LOGGED",
-      "rule": "L-116/#8518 Hoàn thành chỉ đọc",
+      "kind": "NOT_A_BUG",
+      "rule": "Hoàn thành: được thêm diễn biến (N-27; bãi L-116/#8518)",
       "ado": 8518
     },
     "HKG_DBP_89": {
@@ -5295,12 +5295,12 @@
       "rule": "Diễn biến timeline; không menu Sửa/Xóa"
     },
     "HKG_DHP_88": {
-      "decision": "D-98",
-      "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "decision": "D-103",
+      "source": "decisions.md D-103",
+      "confirmedOn": "2026-11-20",
       "askAgain": false,
-      "kind": "BUG_LOGGED",
-      "rule": "L-117/#8519 không thêm TP sau kết thúc",
+      "kind": "NOT_A_BUG",
+      "rule": "Đã kết thúc: được thêm thành phần (N-28; bãi L-117/#8519)",
       "ado": 8519
     },
     "HKG_DN_17": {

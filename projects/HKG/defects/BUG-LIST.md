@@ -29,6 +29,22 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 
 **Quan sát 2026-10-06 (khảo sát UI, KHÔNG phải recheck):** trên `QA-AUTOTEST-FIX-QC2` (Công bố), `chu_tri` Xác nhận tham gia → Tham gia phiên họp → Bắt đầu phiên họp → badge **Đang diễn ra** — 1 lượt, chưa có chứng nhân / lặp 3 lần (`verify-bug`) → **chưa** đổi trạng thái mục này. Evidence: `results/survey-participant-2026-10-06T07-53-59/shots/B-chu_tri-3-start.png`
 
+### L-02b · Không bắt đầu phiên dù đã trong khoảng thời gian cấu hình — **CAO**
+
+**Luật:** E-05 Application Bug · H-02 (ticket khách / Ready For Test) · D-08 vòng đời phiên
+
+**Tái hiện (ADO):** Tạo phiên Công bố có khung giờ bao phủ thời điểm hiện tại (vd From đã qua, To còn tương lai) → `chu_tri` Tham gia → Bắt đầu phiên họp.
+
+**Mong đợi:** Bắt đầu được → badge **Đang diễn ra**; không báo ngoài khung / thất bại.
+
+**Thực tế (lịch sử ticket):** Hệ báo lỗi, không tổ chức ngay được.
+
+**Case / script:** `HKG_RFT_8216` · `node --use-system-ca projects/HKG/_recheck-8216.cjs`
+
+**ADO:** [#8216](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8216)
+
+**Recheck 26/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân (From=now+2′) PASS status 4→2. Case gốc (From=now−60′, To=+180′) ×3 **PASS** — status 4→2, có «Đang diễn ra», không toast ngoài khung/thất bại. Evidence: `results/recheck-8216-2026-11-26T06-21-13`. **VERIFIED** — chờ QA duyệt regression; chưa xoá mục / đóng ADO.
+
 ---
 
 ### L-03 · Sơ đồ chỗ ngồi — Chọn sơ đồ + Xác nhận không áp dụng — **CAO**
@@ -184,6 +200,8 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 **Bổ sung 28/10/2026 (D-101):** QA chốt «Đồng ý rồi thì không từ chối». HKG_UQ_43 đổi từ ghi nhận → chấm FAIL khi còn nút / từ chối được sau Đồng ý. Cùng L-09/#8316, không tạo ticket mới.
 
 **Giới hạn:** Kết quả lịch sử; UQ_43 đã đo còn nút và từ chối được. Batch báo cleanup còn 0 phiên.
+
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân `HKG_UQ_01` PASS. Case gốc `HKG_UQ_43` ×3: sau Đồng ý **không còn** «Từ chối ủy quyền» (còn «Tham gia phiên họp») — khớp tiêu đề #8316. Evidence: `results/wave3-uq-rerun-2026-11-25T04-35-43` · `…T04-45-39` · `…T05-06-17`. **VERIFIED** triệu chứng Từ chối; **chưa** xoá mục / đóng ADO — chờ QA duyệt scope regression (`results/verify-rft-20261125/PROGRESS.md`).
 
 **ADO:** [#8316](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team?workitem=8316) — đã kiểm tra trùng; dùng iteration mặc định vì sprint cấu hình đã hết hạn.
 
@@ -647,6 +665,8 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 
 **ADO:** [#8346](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8346) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
 
+**Recheck 25/11/2026:** `HKG_PLQ_08` ×3 **PASS** — thanh có «Xóa». Hệ `imeeting.ddns.net`. **VERIFIED**; chờ QA duyệt regression trước khi xoá mục / đóng ADO. Evidence: `results/w5-plq-a-2026-11-25T05-14-18` · `…T05-21-08` · `…T05-24-34`.
+
 ### L-28 · [Phiếu lấy ý kiến] Xóa bộ lọc vẫn giữ tiêu đề và trạng thái
 
 **Phân loại:** Application Bug · QA duyệt #18 ngày 19/10/2026.
@@ -665,6 +685,8 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 
 **ADO:** [#8347](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8347) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
 
+**Recheck 25/11/2026:** `HKG_PLQ_32` ×3 **PASS** — Xóa bộ lọc sạch. **VERIFIED**; chờ regression. Evidence: cùng lượt w5-plq-a với #8346.
+
 ### L-29 · [Phiếu lấy ý kiến] Mở Sửa không khôi phục đủ loại biểu quyết
 
 **Phân loại:** Application Bug · QA duyệt #19 ngày 19/10/2026.
@@ -682,6 +704,10 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 **Giới hạn:** Ảnh cho thấy radio vấn đề đầu chưa được chọn; chưa phân biệt mất dữ liệu lưu hay lỗi hiển thị, không khẳng định nguyên nhân. Kết quả lịch sử 14–15/10/2026, chưa tái hiện FAIL trên bản hiện tại; chưa có video/trace.
 
 **ADO:** [#8348](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8348) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
+
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. `HKG_PLQ_86` ×3 **PASS** — mở Sửa đủ 3 loại (Biểu quyết · Chọn 1 · Chọn nhiều) + phương án. Evidence: `results/w5-ids-2026-11-25T11-37-07` · `…T11-41-32` · `…T11-42-53`. **VERIFIED** — chờ regression.
+
+**Recheck 26/11/2026 (verify-bug):** chứng nhân `HKG_PH_92` PASS (cùng phiên). `HKG_PLQ_86` ×3 **PASS** — đủ 3 loại + phương án. Evidence: `results/w5-ids-2026-11-26T04-05-26` · `…T04-06-45` · `…T04-08-07`. **VERIFIED** — chờ QA duyệt regression (`H-03`); chưa xoá mục / đóng ADO.
 
 ### L-30 · [Phiếu lấy ý kiến] Bấm đúp Hoàn thành gây HTTP 500
 
@@ -720,6 +746,10 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 **ADO:** [#8350](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8350) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8.
 
 **Bổ sung QA50-30-GME64:** HKG_GME_64 cùng triệu chứng không nhận tệp ở bước file chờ; đã bổ sung phạm vi và giới hạn vào #8350, GET xác minh. Chưa kết luận cùng nguyên nhân.
+
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Case `HKG_GME_77` **BLOCKED** — form Cập nhật phiên không còn nút «Tải lên giấy mời» (tabs mới). Không đo được đường tải từ xem trước DOCX. Evidence: `results/w6-gme-p2-2026-11-25T09-04-58`.
+
+**Recheck 26/11/2026 (verify-bug):** UI «Thêm giấy mời» / kéo thả trong collapse «Giấy mời và thông báo». `HKG_GME_77` ×3 **PASS** — upload DOCX → Xem (đúng dòng, không tab Xem trước) → tải về đúng tên + `document.xml` có nội dung. Evidence: `results/recheck-gme77-2026-11-26T02-5*`. **VERIFIED*** — chờ QA duyệt regression (`H-03`); chưa xoá mục / đóng ADO.
 
 ### L-27 · [Loại phiên họp] Không tự focus ô Tên khi mở form thêm mới (HKG_LPH_51)
 
@@ -780,6 +810,10 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 **Giới hạn:** Kết quả lịch sử, chưa chạy lại trên bản hiện tại. Ảnh chụp sau Đóng, không có video quá trình hoặc trace. Chỉ log thao tác Đóng; không log riêng F5. Ảnh có dữ liệu nền nên giữ cục bộ.
 
 **ADO:** [#8353](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8353) — đã tạo, đối chiếu hồ sơ qa-log-next10-20261019.
+
+**Recheck 25/11/2026 (verify-bug):** UI nhóm (D-78): nút «+» thêm nhóm → Đóng → hộp «Bỏ thay đổi chưa lưu?» → Xác nhận → mở lại không còn nhóm mới. `HKG_TLC_18` ×2 **PASS**. Evidence: `results/recheck-tlc18-*`. **VERIFIED*** (cần thêm 1 lượt khi site ổn) — chờ regression.
+
+**Recheck 26/11/2026 (verify-bug):** `HKG_TLC_18` ×3 **PASS** — Đóng → hộp «Bỏ thay đổi chưa lưu?» → mở lại không còn nhóm. Evidence: `results/recheck-tlc18-2026-11-26T04-0*`. **VERIFIED** — chờ QA duyệt regression; chưa xoá mục / đóng ADO.
 
 ### L-30 · [Điều hành phiên] Giờ kết thúc 10:60 tự đổi thành 11:00 và được lưu (HKG_DHP_38)
 
@@ -961,6 +995,10 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 
 **ADO:** [#8362](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8362) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
 
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Case gốc `HKG_PH_95` **FAIL** — giống lần trước: ảnh 0 byte không thông báo (`xem trước=0 · thông báo=[]`). Evidence: `results/w1-p2-ph-2026-11-25T09-23-33`. **REOPEN** — fix chưa ăn / chưa đổi triệu chứng.
+
+**Recheck 26/11/2026 (verify-bug):** chứng nhân `HKG_PH_92` **PASS**. Case gốc `HKG_PH_95` **FAIL** — **giống** lần 25/11: `xem trước=0 · thông báo=[]`. Evidence: `results/w1-p2-ph-2026-11-26T04-00-25`. **REOPEN** — chuyển ADO về To Do + comment.
+
 ### L-40 · [Phiên họp] F5 vẫn giữ từ khóa thay vì đưa bộ lọc về mặc định (HKG_DSP_52)
 
 **Phân loại:** Application Bug · QA xác nhận log mục #8 ngày 19/10/2026.
@@ -1101,6 +1139,8 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 
 **ADO:** [#8373](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8373) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · cập nhật cùng ticket, đính kèm bằng chứng mới PLB_43, PLB_46, PLB_48 và PLB_77.
 
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân `HKG_PLB_42` PASS. Case gốc `HKG_PLB_39` ×3 PASS — modal kết quả có «Xem chi tiết». Evidence: `results/w5-plb-2026-11-25T09-23-53` · `…T09-39-10` · `…T09-40-20`. **VERIFIED** — chưa xoá mục / đóng ADO (chờ regression H-03).
+
 ### L-47 · [Thư viện tài liệu] Bấm Tạo hai lần tạo hai thư mục cùng tên (HKG_TVT_36)
 
 **Phân loại:** Application Bug · QA xác nhận log ngày 19/10/2026.
@@ -1118,6 +1158,8 @@ Kiểm lần cuối: **2026-10-30** (xoá L-01 #7981 · L-135 #8006 — QA manua
 **Giới hạn:** Chứng minh thao tác nhanh hai lần tạo hai thư mục; chưa kết luận cơ chế debounce/idempotency cụ thể. Cleanup đã xóa và đọc lại còn 0 mục QA-AUTOTEST.
 
 **ADO:** [#8375](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8375) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app.
+
+**Recheck 25/11/2026:** `HKG_TVT_36` ×3 **PASS** — double-click Tạo → còn 1 thư mục. **VERIFIED**; chờ regression. Evidence: `results/w6-tvt-p2-2026-11-25T05-19-48` · `…T05-28-33` · `…T05-29-02`.
 
 ### L-48 · [Điều hành phiên] Gia hạn trùng giờ không hiện cảnh báo xung đột (HKG_DHP_32)
 
@@ -1290,6 +1332,8 @@ HKG_DHP_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610122229","start
 
 **Recheck 2026-10-30:** chứng nhân `HKG_DHP_81` PASS; `79` FAIL (thiếu «Chưa điểm danh»); `87` PASS 1 lần; `93` FAIL (không thêm lại sau xóa). Comment REOPEN trên ADO; **chuyển state → To Do** (rev 9). Evidence: `results/wave3-dh-team-rerun-2026-10-30T04-45-53/` · ADO #8392 rev 9 (To Do).
 
+**Recheck 26/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. UI thêm thành phần đổi (nút «+» theo vai trò → drawer checkbox); bộ đếm «Tổng/…» không còn trên panel — chấm theo số card / hàng. Tool: sửa `pickPerson` + null-safe counters trong `run-wave3-dh-team.js`. Chứng nhân `HKG_DHP_81` ×3 **PASS**. Case gốc `HKG_DHP_79` · `87` · `93` ×3 **PASS** (toast thành công · danh sách + lịch cập nhật). Evidence: `results/wave3-dh-team-rerun-2026-11-26T05-13-10` · `…T05-26-28` · `…T05-39-22`. **VERIFIED** — chờ QA duyệt regression; chưa xoá mục / đóng ADO (state vẫn To Do).
+
 ### L-58 · [Giấy mời] Khung xem trước DOCX thiếu chức năng toàn màn hình
 
 **Hồ sơ:** QA50-32 · QA xác nhận log mục #32 ngày 19/10/2026.
@@ -1371,6 +1415,8 @@ HKG_GME_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131456","commi
 **Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
 
 **ADO:** [#8396](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8396) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
+
+**Recheck 25/11/2026:** `HKG_TVT_23` ×3 **PASS** — gốc bị chặn tạo thư mục + toast đúng. **VERIFIED**; chờ regression. Evidence: `results/w6-tvt-p1-2026-11-25T05-19-31` · `…T05-28-00` · `…T05-28-16`.
 
 ### L-62 · [Thư viện tài liệu] Tên thư mục có khoảng trắng đầu cuối bị từ chối thay vì trim
 
@@ -1484,6 +1530,11 @@ HKG_KM_87: {}
 **Ticket liên quan:** [#5502](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Meeting%20Phase%201?workitem=5502) đã Done; QA xác nhận log ticket mới do lỗi tái hiện lại.
 
 **ADO:** [#8418](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8418) · ticket mới do tái hiện sau khi #5502 đã Done; iteration đã được QA xác nhận cho HKG ngày 20/10/2026.
+
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`.
+- Lượt sáng: FAIL/`REOPEN` do matcher tên cũ → **chưa Xóa thật** (Automation Issue); lịch còn là hệ quả.
+- Lượt `2026-11-25T07-58-16`: Xóa đúng card `.participant-custom-card` → `matKhoiDs=true`, `biDayKhoiPhong=true`, **`matLich=true`** (UI `/admin/meetings/scheduler` · `.e-appointment`, **không phải API**; lịch trước/sau `true/false`). Ảnh `HKG_DHP_89__lich-sau-xoa.png` không còn thẻ DH_T2P. Grade từng FAIL chỉ vì `hopXacNhan` (đọc modal lệch banner) — không phải lỗi sản phẩm.
+- **Kết luận sản phẩm:** hết lỗi lịch sau xóa (khớp QA thử tay). **VERIFIED*** — PASS `results/wave3-dh-team-rerun-2026-11-25T08-22-28` (×1; cần ×3 + duyệt regression trước khi xoá mục / đóng ADO).
 
 ---
 
@@ -1747,6 +1798,9 @@ phien-phieu-ket-thuc: Tiêu đề không được bỏ trống; Thời điểm k
 
 **ADO:** [#8424](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8424) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
 
+**Recheck 25/11/2026 (verify-bug):** Email nằm trong collapse «Cấu hình nâng cao › Giấy mời và thông báo». Bật «Gửi Email thông báo» trước Lưu → **không** báo «Tiêu đề email…» sớm. `HKG_EARLY_8424` ×3 **PASS**. Evidence: `results/probe-8424-email-2026-11-25T11-25-20` · `…T11-39-07` · `…T11-46-00`. **VERIFIED** — chờ regression.
+
+**Recheck 26/11/2026 (verify-bug):** `HKG_EARLY_8424` ×3 **PASS** — bật Gửi Email, không báo tiêu đề sớm. Evidence: `results/probe-8424-email-2026-11-26T04-01-04` · `…T04-01-21` · `…T04-01-37`. **VERIFIED** — chờ QA duyệt regression; chưa xoá mục / đóng ADO.
 
 ### L-75 · [Thư viện tài liệu] Lưới chỉ hiển thị một phần dòng và dữ liệu tràn khỏi khung
 
@@ -1838,6 +1892,10 @@ Không tạo ticket mới.
 **Case:** `HKG_DSP_35` · **Chạy lại:** `node projects/HKG/run-w2-dsp-rest.js HKG_DSP_35`
 
 **ADO:** [#8449](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8449)
+
+**Recheck 25/11/2026 (verify-bug):** `HKG_DSP_35` ×1 **PASS** — Gửi duyệt thành công; sau Làm mới dòng còn, trạng thái **Chờ duyệt**. Evidence: `results/recheck-dsp35-*/RESULT.json`.
+
+**Recheck 26/11/2026:** thêm ×2 **PASS** (đủ 3/3) — sau Gửi duyệt listText có **Chờ duyệt**. Evidence: `results/recheck-dsp35-*` (26/11). **VERIFIED*** — chờ regression; chưa xoá mục / đóng ADO.
 
 ---
 
@@ -2359,6 +2417,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8502](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8502) · Priority 3 · state To Do · đã đọc lại lúc tạo.
 
+**Recheck 26/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân `chu_tri` mở Ghi chú **PASS**. Case gốc `HKG_PQ_20` ×3 **FAIL** — `ho_tro` vẫn mở được Ghi chú (`form`) và Tài liệu (`folder`/`file-text`); panel nội dung hiện như lần log (D-91). Evidence: `results/wave3-recheck-8502-2026-11-26T10-11-16`. **REOPEN** — comment ADO + chuyển Ready For Test → To Do.
+
 ---
 
 ### L-109 · [Quản trị phiên] Phiên Đã hủy vẫn còn Duyệt / Từ chối tài liệu
@@ -2465,37 +2525,7 @@ Không tạo ticket mới.
 
 **ADO:** [#8517](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8517)
 
----
-
-### L-116 · [Diễn biến] Phiên Hoàn thành vẫn thêm được diễn biến — **Trung bình**
-
-**Luật:** H-02 · D-33 R-21 · QA xác nhận kỳ vọng chỉ đọc 28/10/2026
-
-**Tái hiện:** Kết thúc phiên → mở lại panel Diễn biến → thêm diễn biến mới.
-
-**Mong đợi:** Chỉ đọc; không thêm/sửa.
-
-**Thực tế:** Ô thêm còn; thêm được.
-
-**Case:** `HKG_DBP_85`
-
-**ADO:** [#8518](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8518)
-
----
-
-### L-117 · [Điều hành] Phiên đã kết thúc vẫn thêm được thành phần — **Trung bình**
-
-**Luật:** H-02 · D-33 R-21 · D-09 · QA 28/10/2026
-
-**Tái hiện:** Phiên kết thúc → Thêm thành phần tham dự.
-
-**Mong đợi:** Không thêm/sửa thành phần.
-
-**Thực tế:** Nút còn; chọn được (toast lỗi).
-
-**Case:** `HKG_DHP_88`
-
-**ADO:** [#8519](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8519)
+**Recheck 25/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Case gốc `HKG_DBP_61` ×3 — đăng ký trước/sau **4/3**, summary «đã từ chối» (triệu chứng L-115 hết). Runner vẫn `RECORDED` vì Q-HKG-117 (không chấm ngưỡng độ dài). Evidence: `results/wave3-db-rerun-2026-11-25T09-15-35` · `…T09-52-43` · `…T09-59-43`. **VERIFIED** — chờ regression trước khi xoá mục / đóng ADO.
 
 ---
 
@@ -2548,6 +2578,10 @@ Không tạo ticket mới.
 
 **ADO:** [#8522](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8522)
 
+**Recheck 25/11/2026 (security):** `HKG_MP_83`/`HKG_MP_84` **PASS** — HTTP 403, không tạo/xóa mẫu admin. Evidence: `results/security-lane-2026-11-25T11-39-24`. **VERIFIED** — chờ regression.
+
+**Recheck 26/11/2026:** `HKG_MP_83`/`HKG_MP_84` **PASS** lại — HTTP 403. Evidence: `results/security-lane-2026-11-26T03-20-08`. **VERIFIED*** giữ — chưa đóng ADO.
+
 ---
 
 ### L-121 · [Phiếu] API survey thiếu chặn quyền (tạo / gửi / publish / run) — **Nghiêm trọng**
@@ -2570,6 +2604,10 @@ Không tạo ticket mới.
 
 **ADO:** [#8523](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8523)
 
+**Recheck 25/11/2026 (security):** PASS 403: PLQ_117, PLB_34, PLB_73, PLP_60. **FAIL** vẫn HTTP 200: **PLP_62**, **PLP_63** (chưa XN tham gia vẫn run/response). Evidence: `results/security-lane-2026-11-25T11-19-43` · `…T11-39-24`. **REOPEN** nhánh PLP_62/63.
+
+**Recheck 26/11/2026:** chứng nhân PASS 403: PLQ_117/118, PLB_34/72/73, PLP_59/60. **FAIL** giữ HTTP **200**: **PLP_62**, **PLP_63**. Evidence: `results/security-lane-2026-11-26T03-20-08`. **REOPEN** xác nhận — fix chưa ăn nhánh chưa XN tham gia.
+
 ---
 
 ### L-122 · [Thư viện tài liệu] FileOperations IDOR đọc / xóa thư mục cá nhân người khác — **Nghiêm trọng**
@@ -2586,6 +2624,10 @@ Không tạo ticket mới.
 **Case:** `HKG_TVT_103`, `HKG_TVT_104` · **Evidence:** `results/security-lane-2026-10-28T11-05-50/evidence/HKG_TVT_103/`, `…/HKG_TVT_104/` · **Chạy lại:** `node --use-system-ca projects/HKG/run-security-lane-20261028.js HKG_TVT_103,HKG_TVT_104`
 
 **ADO:** [#8524](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8524)
+
+**Recheck 25/11/2026 (security):** `HKG_TVT_103`/`HKG_TVT_104` **PASS** — HTTP 403, leak=false. Evidence: `results/security-lane-2026-11-25T11-19-43`. **VERIFIED** — chờ regression.
+
+**Recheck 26/11/2026:** `HKG_TVT_103`/`HKG_TVT_104` **PASS** lại — HTTP 403, leak=false, tệp còn. Evidence: `results/security-lane-2026-11-26T03-20-08`. **VERIFIED*** giữ — chưa đóng ADO.
 
 ---
 
@@ -2606,6 +2648,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8534](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8534)
 
+**Recheck 26/11/2026 (verify-bug):** hệ `imeeting.ddns.net`. Phòng `/admin/meetings/{id}/join` · dock `form` · «Nhập ghi chú...». `HKG_GCN_118` ×3 **PASS** — Bắt đầu phiên → gửi ghi chú → panel hiện ngay (`visibleCount=1`). Evidence: `results/recheck-gcn118-2026-11-26T03-1*`. **VERIFIED*** — chờ regression; chưa xoá mục / đóng ADO. *(Ghi chú: endpoint MeetingEvents/PersonalNotes lượt này không thấy bản ghi — UI đã hiện; khác triệu chứng gốc panel trống.)*
+
 ---
 
 ### L-124 · [Phiên họp] Cho tạo/gán nhiều Chủ trì trong khi mỗi phiên chỉ được 1 Chủ trì — **Trung bình**
@@ -2617,11 +2661,11 @@ Không tạo ticket mới.
 2. Ở thành phần tham dự, chọn vai **Chủ trì** cho từ hai người trở lên (hoặc gắn nhiều `ParticipantType` Chủ trì).
 3. **Lưu** / **Gửi duyệt** / **Công bố**.
 
-**Mong đợi:** Mỗi phiên chỉ có **một** Chủ trì (D-72). Hệ thống chặn chọn/lưu khi đã có Chủ trì (tối đa một Thư ký, khác người với Chủ trì — D-64).
+**Mong đợi:** Mỗi phiên chỉ có **một** Chủ trì (D-72). Hệ thống chặn chọn/lưu khi đã có Chủ trì. Chủ trì khác người với Thư ký (D-64). *(Thư ký được chọn nhiều — D-104; không thuộc defect này.)*
 
 **Thực tế:** Vẫn tạo/gán được **nhiều Chủ trì** và lưu thành công.
 
-**Case:** `HKG_TSP_82` / `HKG_TSP_88` (D-72) · **Evidence:** QA manual 2026-10-29 · **Chạy lại:** form tạo/sửa phiên — gán ≥2 người vai Chủ trì → Lưu
+**Case:** `HKG_TSP_82` (D-72) · **Evidence:** QA manual 2026-10-29 · **Chạy lại:** form tạo/sửa phiên — gán ≥2 người vai Chủ trì → Lưu
 
 **ADO:** [#8535](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8535)
 
@@ -2806,6 +2850,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8009](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8009) · state To Do · tạo 2026-09-07 · Phuong
 
+**Recheck 26/11/2026:** **chưa đo** — khác đường upload DOCX của #8350/GME_77 (đã VERIFIED*). Cần case «Tạo mới giấy mời» (editor) riêng.
+
 ---
 
 ### L-137 · [Biểu mẫu] Sửa biểu mẫu không hiện file mẫu đã đính kèm — **Trung bình**
@@ -2912,3 +2958,273 @@ Không tạo ticket mới.
 
 ---
 
+
+### L-144 · [Tài liệu phiên] Nhóm: tên khoảng trắng · xóa nhóm còn file ở gốc · thiếu ô chuẩn bị chung — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA gộp ticket 2026-11-19 · D-78/D-102  
+**Cập nhật 19/11/2026:** gỡ HKG_TLT_112 (trùng Mat/MAT không phân biệt hoa/thường) — QA chốt không cần thiết → `not-a-bug.md` N-26.
+
+**Tái hiện:** 1) TLT_115: tên toàn khoảng trắng. 2) TLT_119: xóa nhóm có file → file còn ở Tài liệu chung. 3) TLC_116: tắt Tự động duyệt → không thấy «Cá nhân/Đơn vị chuẩn bị».
+
+**Mong đợi:** Chặn tên trắng; xóa nhóm+file không đẩy về gốc; có ô chuẩn bị chung (D-102).
+
+**Thực tế:** Tên trắng không chặn rõ; file còn ở nhóm gốc sau xóa; cfg nhóm thiếu ô chuẩn bị.
+
+**Case:** `HKG_TLT_115, HKG_TLT_119, HKG_TLC_116` · **Chạy lại:** `node --use-system-ca projects/HKG/run-full-tl-d102.cjs HKG_TLT_115,HKG_TLT_119,HKG_TLC_116`
+
+**ADO:** #8724 — https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8724  
+*(Chưa gắn Iteration — `ado-sprints.yml` hết hạn; QA chọn sprint / Severity / Priority / Assign trên ADO.)*
+
+---
+
+### L-145 · Ô Thư ký chỉ chọn được 1 người trong khi được phép chọn nhiều — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 25/11/2026 · nguồn nghiệp vụ D-104 / D-64 · case HKG_TSP_88
+
+**Tái hiện:** 1. Đăng nhập `admin_A` · mở **Thêm mới** / **Sửa** phiên họp.
+2. Ở ô **Thư ký**, chọn «QA-AUTOTEST Thư ký».
+3. Chọn thêm người thứ hai (vd «QA-AUTOTEST Hỗ trợ» / «QA-AUTOTEST Thành viên»).
+4. Đọc số thẻ/người trong ô Thư ký; thử **Lưu**.
+
+**Mong đợi:** Ô Thư ký giữ **≥2** người đã chọn; Lưu thành công (D-104). Không thay/xóa người đã chọn trước. Chủ trì vẫn tối đa 1 (D-72); từng Thư ký khác Chủ trì (D-64).
+
+**Thực tế:** Chỉ chọn được **1** thư ký (chọn người thứ hai thì thay hoặc không giữ nhiều).
+
+**Case:** `HKG_TSP_88` · **Chạy lại:** `form tạo/sửa phiên — chọn ≥2 người ô Thư ký → Lưu · hoặc `node projects/HKG/run-w2-p2.js` (assert TSP_88)`
+
+**ADO:** #8761 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8761
+
+---
+
+### L-146 · Nhập bất kỳ ô trên form tạo mới mẫu phiếu đã báo đỏ trường bắt buộc còn trống (trước khi Lưu) — **Trung bình**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 25/11/2026 · khác #8423/L-73 (trigger nhập ô bất kỳ, không chỉ đổi loại)
+
+**Tái hiện:** 1. Đăng nhập admin_A · mở /admin/votings → Thêm mới. 2. Gõ Tiêu đề (giữ focus, chưa Lưu) — quan sát. 3. Gõ Mô tả (không bắt buộc) — quan sát. 4. (tuỳ chọn) đổi Loại biểu quyết «Chọn 1 phương án». 5. Không bấm Lưu; Hủy.
+
+**Mong đợi:** Chỉ báo lỗi trường bắt buộc còn trống khi bấm Lưu. Nhập bất kỳ ô không kích hoạt báo đỏ các trường còn trống.
+
+**Thực tế:** Gõ Tiêu đề → đỏ «Nội dung biểu quyết không được để trống». Gõ Mô tả → vẫn đỏ cùng lỗi. Đổi loại → đỏ «Nội dung phương án không được bỏ trống». Mở form sạch không lỗi.
+
+**Case:** `HKG_MP_EARLY_VAL` · **Chạy lại:** `node --use-system-ca projects/HKG/probe-mp-early-validation.cjs`
+
+**Bằng chứng:** `results/probe-mp-early-val-2026-11-25T05-00-48/` (RESULT.json · ảnh nhap-tieu-de / nhap-mo-ta / doi-loai · mở form sạch không lỗi)
+
+**ADO:** #8763 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8763
+
+---
+
+### L-147 · Sau khi A ủy quyền cho B (B đã Đồng ý), A vẫn phát biểu / biểu quyết / điều khiển — chỉ được theo dõi — **CAO**
+
+**Luật:** E-05 Application Bug · H-02 QA chốt 25/11/2026 (sửa kỳ vọng cùng ngày): sau ủy quyền A→B (B Đồng ý), A được theo dõi phiên nhưng không phát biểu / biểu quyết / hành động khác · liên quan D-04 / HKG_UQ_75
+
+**Tái hiện:** 1. Dựng phiên Công bố; A (thành viên hoặc chủ trì) mở màn chờ → Ủy quyền thay mặt → chọn B (chưa được mời) → Lưu. 2. B Đồng ý ủy quyền. 3a. A thử Tham gia / phát biểu / POST biểu quyết. 3b. Nếu A=chủ trì: thử Bắt đầu / Kết thúc phiên. 4. Đọc nút màn chờ của A, HTTP vote, diễn biến (danh tính).
+
+**Mong đợi:** Sau khi A ủy quyền cho B và B đã Đồng ý: A vẫn được **theo dõi** quá trình phiên họp, nhưng **không** được phát biểu, biểu quyết, hay thực hiện hành động nào khác ngoài theo dõi. Chỉ B (người nhận đã Đồng ý) thay A tham dự và thao tác (phát biểu, biểu quyết, Bắt đầu/Kết thúc…).
+
+**Thực tế:** A vẫn còn Tham gia / Chỉnh sửa / Báo vắng; vào phòng được; phát biểu hiện «Người được ủy quyền < A»; vote A HTTP 200; chu_tri sau ủy vẫn Bắt đầu (status=2) và Kết thúc (status=3), diễn biến gắn B < Chủ trì.
+
+**Case:** `HKG_UQ_BLOCK_A` · **Chạy lại:** `node --use-system-ca projects/HKG/probe-uq-a-vote-chair.cjs`
+
+**Bằng chứng:** `results/wave3-uq-a-vote-chair-2026-11-25T06-44-44/` (RESULT.json · M1_A_inroom_vote · M2_A_chair_actions · M1_A_delegate)
+
+**ADO:** #8765 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8765
+
+---
+
+### L-148 · [Đơn vị] Popup Thêm thành viên thiếu bắt buộc chọn trưởng đơn vị — **CAO**
+
+**Luật:** E-05 Application Bug · H-02 QA xác nhận log 26/11/2026 · D-105 (rule QA: thêm thành viên ĐV phải bắt buộc chọn trưởng; không né bằng tab Cấu hình › Thay đổi)
+
+**Tái hiện:**
+1. Đăng nhập `admin_A` → `/admin/identity/organization-units`.
+2. Chọn đơn vị (vd `QA-AUTOTEST Đơn vị test HKG`) → tab **Thành viên**.
+3. Bấm **Thêm thành viên** → đọc form/popup.
+
+**Mong đợi:** Popup có control **chọn Trưởng đơn vị** và **bắt buộc** chọn trưởng trước khi Thêm/Lưu (D-105).
+
+**Thực tế:** Popup chỉ có tìm user · checkbox · Tên đăng nhập / Họ tên / Email / Chức vụ (toàn `—`) · Hủy / Thêm. **Không** có control chọn trưởng / bắt buộc trưởng. Trưởng chỉ xuất hiện ở tab Cấu hình › Thay đổi (lệch rule).
+
+**Case:** `HKG_DV_20` (và các case gán trưởng qua popup Thêm TV) · **Evidence:** `results/probe-add-member-head2-2026-11-26T11-26-09/`
+
+**Recheck 27/11 ~14:00:** `HKG_DV_08` FAIL — ĐV mới tạo xong vẫn «Chưa chọn trưởng»; picker Cấu hình › Thay đổi không chọn được `QA-AUTOTEST Chủ trì` (vòng xoắn 0 TV). Evidence: `results/d105-dv-ntg-p0-2026-11-27T07-00-57/evidence/HKG_DV_08/`. `DV_17`/`19` BLOCKED FEATURE cùng gốc.
+
+**ADO:** #8817 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8817
+
+---
+
+### L-149 · [Quản lý phiên họp] Cho phép lưu lời mời nhóm khi chưa chọn thành viên — **CAO**
+
+**Luật:** E-05 · H-02 QA 27/11 · D-105 · format bug QA 27/11
+
+**Chức năng:** Quản lý phiên họp → Mời nhóm
+
+**Tái hiện:** Mời nhóm → không chọn thành viên → Lưu.
+
+**Thực tế:** Hệ thống vẫn cho lưu lời mời khi chưa chọn thành viên.
+
+**Mong đợi:** Bắt buộc ≥1 thành viên; chưa chọn → không lưu + thông báo yêu cầu chọn.
+
+**Technical Evidence:** TC `HKG_MOI_14` · Automation FAIL Batch 27/11 · `results/wave3-d105-full-2026-11-27T03-01-27/RESULT.json`
+
+**ADO:** #8824 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8824
+
+---
+
+### L-150 · [Nhóm tổng hợp] Ô Mã nhóm vẫn cho phép focus và nhập sau khi hệ thống đã sinh mã — **Trung bình**
+
+**Chức năng:** Nhóm tổng hợp → Thêm mới / Sửa
+
+**Tái hiện:** Click ô Mã nhóm (form tạo để trống mã hoặc form sửa).
+
+**Thực tế:** Vẫn focus (nháy con trỏ) và nhập được.
+
+**Mong đợi:** Textbox disabled hẳn — không focus, không nhập.
+
+**Technical Evidence:** QA observe 27/11 · Staging
+
+**ADO:** #8825 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8825
+
+---
+
+### L-151 · [Nhóm tổng hợp] Tên nhóm trùng hiển thị thông báo lỗi nội bộ thay vì thông báo nghiệp vụ — **Trung bình**
+
+**Chức năng:** Nhóm tổng hợp → Thêm mới
+
+**Tái hiện:** Nhập tên trùng → Lưu.
+
+**Thực tế:** «Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn».
+
+**Mong đợi:** Thông báo nghiệp vụ (tên đã tồn tại); không dùng lỗi nội bộ.
+
+**Technical Evidence:** QA observe 27/11 · Staging
+
+**ADO:** #8826 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8826
+
+---
+
+### L-152 · [Nhóm tổng hợp] Lưu tạo nhóm khi chưa thêm thành viên báo thành công nhưng không thấy trên danh sách — **CAO**
+
+**Chức năng:** Nhóm tổng hợp → Thêm mới
+
+**Tái hiện:** Nhập tên, không thêm TV → Lưu → tìm list.
+
+**Thực tế:** Báo thành công; list không thấy nhóm.
+
+**Mong đợi:** TV bắt buộc; chưa có TV → không lưu + thông báo.
+
+**Technical Evidence:** `HKG_NTG_14` (siết 27/11) · QA observe · **Recheck 27/11 ~14:00** FAIL lại — toast «Lưu thành công», list lọc tên **Trống** (`results/d105-dv-ntg-p0-2026-11-27T07-00-57/evidence/HKG_NTG_14/`)
+
+**ADO:** #8827 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8827
+
+---
+
+### L-153 · [Nhóm tổng hợp] Danh sách trống khi chưa chọn Thành phần; chọn Cá nhân và Đơn vị vẫn trống — **CAO**
+
+**Chức năng:** Danh sách nhóm tổng hợp
+
+**Tái hiện:** Mở list (mặc định) → chọn Thành phần Cá nhân + Đơn vị.
+
+**Thực tế:** Mặc định trống; chọn cả hai vẫn trống.
+
+**Mong đợi:** Mặc định đã chọn Cá nhân + Đơn vị; lọc đúng không trống oan.
+
+**Technical Evidence:** QA observe 27/11 · PASS NTG list batch trước INVALIDATED · **Recheck 27/11 ~14:00** `HKG_NTG_01` FAIL đúng (`selected=[]` · rows=0) — `results/d105-dv-ntg-p0-2026-11-27T07-00-57/evidence/HKG_NTG_01/`
+
+**ADO:** #8828 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8828
+
+---
+
+### L-154 · [Quản lý phiên họp] Mời nhóm thiếu chọn thành viên và Xem trước hiện dấu gạch — **CAO**
+
+**Chức năng:** Phiên họp → Thêm nhóm → Xem trước
+
+**Tái hiện:** Thêm nhóm vào thành phần → xem control chọn TV → Xem trước.
+
+**Thực tế:** Không dropdown chọn TV; xem trước hiện «-».
+
+**Mong đợi:** Có chọn TV trong nhóm; xem trước liệt kê nhóm + TV đã chọn.
+
+**Technical Evidence:** `HKG_MOI_12…15` · PASS API trước INVALIDATED
+
+**ADO:** #8829 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8829
+
+---
+
+### L-155 · [Quản lý phiên họp] Khi mời nhóm vào phiên không hiển thị mã nhóm — **Trung bình**
+
+**Luật:** Q-HKG-279 chốt 27/11 → cần hiện mã nhóm · H-02
+
+**Chức năng:** Phiên họp → Mời nhóm / Xem trước
+
+**Tái hiện:** Có nhóm đã sinh mã → thêm nhóm vào phiên → đọc picker / xem trước.
+
+**Thực tế:** Chỉ thấy tên nhóm, không thấy mã.
+
+**Mong đợi:** Hiển thị mã nhóm kèm tên nhóm khi mời / xem trước.
+
+**Technical Evidence:** Q-HKG-279 → D-105 · QA 27/11
+
+**ADO:** #8830 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8830
+
+---
+
+### L-158 · [Quản lý phiên họp] Danh sách cử ĐV vẫn hiện người không thuộc đơn vị — **CAO**
+
+**Luật:** E-05 · H-02 QA 27/11 · D-105b G8 · **đã patch bước tái hiện trên ADO 27/11 chiều**
+
+**Các bước tái hiện:**
+1. ĐV X có TV A; người D chỉ ∈ Nhóm Y, không ∈ X.
+2. Tạo phiên **chỉ mời ĐV X**.
+3. Trưởng X mở màn chờ → «Ủy quyền thay mặt».
+4. Tìm A (đối chứng dương) rồi tìm D trên danh sách cử.
+
+**Thực tế:** D vẫn hiện dù không thuộc ĐV X.
+
+**Mong đợi:** Chỉ TV thuộc ĐV X; người ngoài ĐV không có / không chọn được.
+
+**Technical Evidence:** `HKG_MOI_40` · `results/wave3-d105-moi-gap-p1-rerun-2026-11-27T08-06-36`
+
+**ADO:** #8832 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8832
+
+---
+
+### L-159 · [Quản lý phiên họp] Chỉ mời Nhóm — Trưởng ĐV (không ∈ nhóm) vẫn nhận lịch/TB — **CAO**
+
+**Luật:** E-05 · H-02 QA 27/11 · D-105b G9 · **đã patch bước tái hiện trên ADO 27/11 chiều**
+
+**Các bước tái hiện:**
+1. Nhóm Y có A; Trưởng X **không** ∈ Y.
+2. Tạo phiên **chỉ mời Nhóm Y** (subset có A, không có Trưởng X).
+3. A mở lịch/chuông (đối chứng dương).
+4. Trưởng X mở lịch/chuông — kiểm tra có phiên vừa tạo không.
+
+**Thực tế:** Trưởng X vẫn có lịch + TB; A cũng có lịch đúng.
+
+**Mong đợi:** Trưởng không ∈ subset nhóm không nhận TB/lịch chỉ vì là Trưởng.
+
+**Technical Evidence:** `HKG_MOI_44` · cùng batch P1 08-06-36
+
+**ADO:** #8833 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8833
+
+---
+
+### L-160 · [Quản lý phiên họp] Gỡ TV khỏi Nhóm sau khi chỉ mời nhóm — vẫn còn lịch — **CAO**
+
+**Luật:** E-05 · H-02 QA 27/11 · D-105b G10/G13 · **đã patch bước tái hiện trên ADO 27/11 chiều**
+
+**Các bước tái hiện:**
+1. Nhóm Y có A → tạo phiên **chỉ mời Nhóm Y** (subset có A).
+2. A mở lịch — xác nhận có sự kiện.
+3. Admin › Nhóm tổng hợp › Sửa Y → gỡ A → Lưu.
+4. A mở lại lịch/chuông/màn chờ — kiểm tra còn quyền dự không.
+
+**Thực tế:** Lưu gỡ OK nhưng A vẫn còn lịch phiên.
+
+**Mong đợi:** A mất lịch/TB/quyền dự sau khi không còn trong nhóm nguồn duy nhất.
+
+**Technical Evidence:** `HKG_MOI_47` · cùng batch P1 08-06-36
+
+**ADO:** #8834 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8834
+
+---

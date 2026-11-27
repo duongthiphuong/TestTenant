@@ -26,7 +26,7 @@ const XEM_CT = 'Trong modal kết quả bấm «Xem chi tiết» → modal «Xem
 const XEM_NG = (ten) => 'Ở dòng «' + ten + '» bấm «Xem»';
 // Công tắc «Cho phép xem thông tin biểu quyết» ở đầu form phiếu
 const TAO_SW = (m, bat) => MO_TAO_PL + ' → gạt «Cho phép xem thông tin biểu quyết» sang ' + (bat ? 'Bật' : 'Tắt') + ' → ' + DIEN_PL(m, '', HAI_NGUOI) + ' → «Hoàn thành» → ' + DONG_PL;
-const PRE_DV = '- Cần tài khoản trưởng / đại diện đơn vị và cấu hình đơn vị / nhóm biểu quyết (Q-HKG-181, Q-HKG-110). Khảo sát 2026-10-08 chưa quan sát đơn vị / nhóm biểu quyết → chưa có thì case Blocked, không Failed';
+const PRE_DV = '- Cần đơn vị QA có **trưởng đơn vị** (D-105, tab Cấu hình) và ≥2 thành viên được cử đi họp khi phiếu gắn phiên mời ĐV. QL lịch (`quan_ly`) ≠ mặc định người biểu quyết thay cả ĐV (D-105 E22). Thiếu cấu hình → Blocked, không Failed';
 
 const CASES = [
   // ───────── UC-05 Xem kết quả & chi tiết ─────────
@@ -211,11 +211,12 @@ const CASES = [
       'Đóng modal', DON_PL], 'Negative'),
 
   // ───────── UC-09 Đơn vị / nhóm ─────────
-  t('HKG_PLB_68', 'Gán đơn vị: trưởng / đại diện đơn vị biểu quyết 1 lần cho đơn vị; Tổng thành phần đếm đơn vị là 1', P.concat([PRE_DV, PRE_DVQ]), TD('PLB_68', ' (biểu quyết: ' + DVQ + ')'),
-    [[PL_DANG('PLB_68', '', { bq: DVQ }).join(' → '), CHAY_OK + ' (chọn đơn vị trong cây ô «' + O_BQ + '»)'],
-      [KQ_PL(TEN('PLB_68')), GHI('Q-HKG-181', '«Tổng thành phần» = 1 (đơn vị) hay số người trong đơn vị')],
-      [PCT('<trưởng đơn vị>') + ' → ' + GUI_BQ(TEN('PLB_68'), DONG_Y), 'Gửi được (PLYKCT_56)'],
-      [PCT('thanh_vien') + ' → ' + TIM_PL(TEN('PLB_68')), GHI('Q-HKG-110', 'thành viên thường của đơn vị có thấy / biểu quyết được không')],
+  t('HKG_PLB_68', 'Phiếu gắn phiên mời ĐV: người được cử biểu quyết; cử 2 người → 2 phiếu (D-105; không còn «đại diện/QL lịch 1 phiếu thay ĐV»)', P.concat([PRE_DV, PRE_DVQ]), TD('PLB_68', ' (biểu quyết: ' + DVQ + ' · đã phân công A+B)'),
+    [[PL_DANG('PLB_68', '', { bq: DVQ }).join(' → '), CHAY_OK + ' (chọn đơn vị trong cây ô «' + O_BQ + '» nếu UI còn)'],
+      [KQ_PL(TEN('PLB_68')), 'Ghi nhận «Tổng thành phần» (số đơn vị vs số người được cử) — không chấm sai nếu chỉ lệch cách đếm UI; D-105 chấm số phiếu gửi'],
+      [PCT('A (được cử)') + ' → ' + GUI_BQ(TEN('PLB_68'), DONG_Y), 'A gửi được (D-105 E22)'],
+      [PCT('B (được cử)') + ' → ' + GUI_BQ(TEN('PLB_68'), DONG_Y), 'B gửi được; đã biểu quyết đếm +2 so với trước A'],
+      [PCT('quan_ly hoặc trưởng chưa cử') + ' → ' + TIM_PL(TEN('PLB_68')), 'Không mặc định gửi 1 phiếu nuốt quyền A+B (D-105). Chỉ QL lịch gửi được mà A+B không → Failed'],
       DON_PL], 'Positive'),
 
   t('HKG_PLB_69', 'Một người là trưởng của 2 đơn vị được gán → biểu quyết 1 lần, ghi nhận cho cả 2 đơn vị', P.concat([PRE_DV]), TD('PLB_69', ' (biểu quyết: 2 đơn vị cùng trưởng)'),

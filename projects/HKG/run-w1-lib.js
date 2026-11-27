@@ -97,8 +97,15 @@ function makeRun(tag) {
     }
     const tenantSelect = p.locator('select#SelectedTenant');
     if (await tenantSelect.count()) await tenantSelect.selectOption({ label: 'Họp thông minh' });
-    await p.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.u);
-    await p.fill('input[type=password]', a.pw);
+    // ABP: input readonly tới khi focus (cùng w3-lib 2026-11)
+    const userInp = p.locator('input[name="LoginInput.UserNameOrEmailAddress"]');
+    await userInp.click({ force: true });
+    await userInp.evaluate((el) => el.removeAttribute('readonly'));
+    await userInp.fill(a.u);
+    const passInp = p.locator('input[type=password]');
+    await passInp.click({ force: true });
+    await passInp.evaluate((el) => el.removeAttribute('readonly'));
+    await passInp.fill(a.pw);
     await p.locator('button[type=submit]').click();
     await p.waitForURL((u) => u.origin === L.BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 60000 });
     await p.waitForTimeout(1500);

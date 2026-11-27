@@ -443,12 +443,12 @@ module.exports = [
   ], 'Negative'),
 
   // ───────── UC-06 Đơn vị được mời — đại diện đơn vị ─────────
-  t('HKG_UQ_52', 'quan_ly (đại diện Phòng Công nghệ thông tin) thấy phiên ở Lịch họp đơn vị', P.concat([PRE_CB, PRE_QLDV]), TDV('UQ_52'), CB('UQ_52', DV), [
-    [LDV('UQ_52'), 'Có sự kiện ' + TIEU('UQ_52') + ' 09:00–11:00 ngày mai (MTT_63; README §2 «người đại diện đơn vị = người quản lý lịch của đơn vị»). Không thấy sự kiện: kiểm lại tiên quyết D-26 — chưa gán → Blocked (môi trường chưa dựng); đã gán mà vẫn không thấy → chép lại, báo QA (Observed 2026-10-07 xảy ra khi quan_ly chưa được gán QL lịch — khảo sát lại); giờ lệch → Failed, cùng nguyên nhân HKG_TSP_77'],
+  t('HKG_UQ_52', 'quan_ly (QL lịch Phòng Công nghệ thông tin) thấy phiên ở Lịch họp đơn vị', P.concat([PRE_CB, PRE_QLDV]), TDV('UQ_52'), CB('UQ_52', DV), [
+    [LDV('UQ_52'), 'Có sự kiện ' + TIEU('UQ_52') + ' 09:00–11:00 ngày mai (MTT_63; lịch đơn vị theo QL lịch — D-26). D-105: lời mời/TB Công bố ĐV tới **trưởng ĐV**, không đồng nghĩa quan_ly nhận TB cá nhân. Không thấy sự kiện lịch ĐV: kiểm D-26 — chưa gán → Blocked; đã gán mà vẫn không → chép lại; giờ lệch → Failed như HKG_TSP_77'],
     ['Bấm sự kiện', 'Màn chờ mở đúng phiên ' + TIEU('UQ_52') + '; ' + SC3],
   ], 'Happy path'),
-  t('HKG_UQ_53', 'Màn chờ của đại diện đơn vị: nút «Ủy quyền đại diện đơn vị» · «Báo vắng», đơn vị Chưa phản hồi', P_DV, TDV('UQ_53'), CB('UQ_53', DV), [
-    [MCDV('UQ_53') + ', đọc các nút', 'Có «Ủy quyền đại diện đơn vị» và «Báo vắng» (MTT_9 #8, MTT_63). ' + PENDING('Q-HKG-110', 'bộ nút và tên nút của đại diện đơn vị')],
+  t('HKG_UQ_53', 'Màn chờ đơn vị được mời: trưởng ĐV (D-105) hoặc đại diện/QL lịch thao tác «Ủy quyền…» · «Báo vắng», đơn vị Chưa phản hồi', P_DV, TDV('UQ_53'), CB('UQ_53', DV), [
+    [MCDV('UQ_53') + ', đọc các nút (đăng nhập đúng **trưởng ĐV** nếu trưởng ≠ quan_ly — D-105)', 'Có nút ủy quyền/phân công và «Báo vắng» (MTT_9 #8, MTT_63, D-105 D13). ' + PENDING('Q-HKG-110', 'bộ nút và tên nút') + '. quan_ly không phải trưởng mà vẫn vào được như trưởng → ghi nhận lệch D-105'],
     ['Đọc khối «Thông tin người tham dự»', 'Người/đơn vị tham dự = «' + PCNTT + '», Trạng thái «Chưa phản hồi» (MTT_9 #2, #4)'],
     ['Bấm «Báo vắng»', 'Popup «Lý do vắng mặt» mở: nhãn «Lý do vắng mặt *», ô «Nhập lý do» trống, nút Gửi · Hủy · X (Observed màn chờ cá nhân)'],
     ['Bấm X đóng popup', 'Đơn vị vẫn «Chưa phản hồi»; ' + SC3],

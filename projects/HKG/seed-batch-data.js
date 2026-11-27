@@ -7,6 +7,9 @@
  *  3) Phiên nguồn Sao chép ổn định (KEEP hoặc tạo Bản nháp seed)
  *  4) Phiên mẫu: Bản nháp · Chờ duyệt · (cố gắng) Công bố
  *
+ * File tải lên = bản sao từ shared/seed-documents/hanh-chinh (D-106) —
+ * nội dung hành chính; chỉ đổi tên file mang tiền tố QA-AUTOTEST để dọn.
+ *
  * Chạy độc lập:  node seed-batch-data.js
  * Được require từ run-all-real.js
  */
@@ -15,6 +18,15 @@ const fs = require('fs');
 
 const BASE = 'https://hopkhonggiay.ddns.net';
 const KEEP_SOURCE = 'QA-AUTOTEST-SEED-KEEP-SOURCE';
+const SEED_PDFS = [
+  '01_ToTrinh_KeHoachCCHC_2027.pdf',
+  '02_BC_KetQuaCCHC_Quy3_2026.pdf',
+  '03_BC_DichVuCongTrucTuyen.pdf',
+];
+
+function seedPdfDir(rootDir) {
+  return path.join(rootDir, '..', '..', 'shared', 'seed-documents', 'hanh-chinh', 'tai-lieu-phien');
+}
 
 function loadAccounts(rootDir) {
   const map = {};
@@ -31,24 +43,21 @@ function loadAccounts(rootDir) {
   return map;
 }
 
-function makePdf(filePath, label) {
-  const content = `%PDF-1.4
-1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
-2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj
-3 0 obj<</Type/Page/MediaBox[0 0 300 300]/Parent 2 0 R/Contents 4 0 R>>endobj
-4 0 obj<</Length ${40 + label.length}>>stream
-BT /F1 12 Tf 40 250 Td (${label}) Tj ET
-endstream
-endobj
-xref
-0 5
-trailer<</Size 5/Root 1 0 R>>
-startxref
-0
-%%EOF
-`;
-  fs.writeFileSync(filePath, content, 'utf8');
-  return filePath;
+/** Sao chép PDF hành chính từ shared; tên đích mang prefix dọn (D-106). */
+function copySeedPdf(destPath, sourceIndex, rootDir) {
+  const root = rootDir || path.join(__dirname);
+  const srcName = SEED_PDFS[sourceIndex % SEED_PDFS.length];
+  const src = path.join(seedPdfDir(root), srcName);
+  if (!fs.existsSync(src)) throw new Error('Thiếu file seed hành chính: ' + src);
+  fs.mkdirSync(path.dirname(destPath), { recursive: true });
+  fs.copyFileSync(src, destPath);
+  return destPath;
+}
+
+/** @deprecated D-106 — giữ tên cũ cho caller; luôn copy PDF hành chính, bỏ stub. */
+function makePdf(filePath, _label, rootDir) {
+  const n = Math.abs(String(_label || filePath).split('').reduce((a, c) => a + c.charCodeAt(0), 0));
+  return copySeedPdf(filePath, n, rootDir || __dirname);
 }
 
 async function login(page, acc) {
@@ -258,7 +267,7 @@ async function bodyHasSeedName(page, name) {
   return body.includes(name) || body.includes(stem) || /Tải lên tệp/i.test(body);
 }
 
-async function seedDocumentLibrary(page, outDir, prefix) {
+async function seedDocumentLibrary(page, outDir, prefix, rootDir) {
   const result = { personal: [], shared: [], errors: [] };
   fs.mkdirSync(outDir, { recursive: true });
 
@@ -290,7 +299,7 @@ async function seedDocumentLibrary(page, outDir, prefix) {
 
     for (let i = 1; i <= 2; i++) {
       const name = `${prefix}-personal-${i}.pdf`;
-      const p = makePdf(path.join(outDir, name), `SEED-P${i}`);
+      const p = copySeedPdf(path.join(outDir, name), i - 1, rootDir);
       await uploadPdfToCurrentFolder(page, p);
       // dialog trùng tên / canceled
       await clickExact(page, /^\s*(Giữ cả hai|Thay thế|Đồng ý|OK)\s*$/);
@@ -330,7 +339,7 @@ async function seedDocumentLibrary(page, outDir, prefix) {
     await page.waitForTimeout(2000);
 
     const name = `${prefix}-shared-1.pdf`;
-    const p = makePdf(path.join(outDir, name), 'SEED-S1');
+    const p = copySeedPdf(path.join(outDir, name), 2, rootDir);
     await uploadPdfToCurrentFolder(page, p);
     const toast = await page.locator('body').innerText();
     const blocked = /Không thể tải lên tài liệu tại đây/i.test(toast);
@@ -413,7 +422,7 @@ async function seedBatchData(opts) {
   await login(page, accounts.admin_A);
 
   // 1) Document library
-  report.doclib = await seedDocumentLibrary(page, path.join(outDir, 'files'), prefix);
+  report.doclib = await seedDocumentLibrary(page, path.join(outDir, 'files'), prefix, rootDir);
   const personalOk = (report.doclib.personal || []).some((x) => x.ok);
   if (!personalOk) report.blockers.push('DOC_LIB_PERSONAL_EMPTY — upload thư viện cá nhân thất bại');
 
@@ -460,6 +469,7 @@ module.exports = {
   BASE,
   KEEP_SOURCE,
   loadAccounts,
+  copySeedPdf,
   makePdf,
   login,
   seedBatchData,

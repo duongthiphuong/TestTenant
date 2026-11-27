@@ -329,7 +329,7 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 | R-18 | **Tài khoản & API:** tài khoản vô hiệu / hết hạn → **cùng thông báo chung** như sai mật khẩu (OWASP) và các phiên đang có bị thu hồi. **Không có tự đăng ký** (hệ nội bộ, quản trị cấp tài khoản); nếu build có trang đăng ký → ghi nhận. API danh sách tra cứu (Loại phiên, Phòng, Khách mời): phải đăng nhập (401), vai trò thường đọc được trường tối thiểu (id, tên), **lộ SĐT / email / ngày sinh = FAIL**. | 234 · 258 · 264 |
 | R-19 | **Trình soạn & giấy mời:** nhãn tiếng Anh của trình soạn (thư viện mặc định) và định dạng mặc định → ghi nhận, không FAIL. Thứ tự Tab theo chuẩn web (trái → phải, trên → dưới); spec ngược → «Spec mismatch». Tên giấy mời theo R-5. Sửa rồi Đóng khi chưa Lưu theo R-2. Chỉ có công tắc «Gửi Email» thì cấu hình SMS ghi nhận «chưa có». «Cập nhật thông tin» chỉ điền 5 trường BMTPH_53, ngày giờ `dd/MM/yyyy HH:mm`. | 188 · 191 · 192 · 193 · 195 · 197 · 198 · 209 · 220 |
 | R-20 | **Thư viện tài liệu:** hai thư mục gốc không đổi tên / không xóa. Xóa thư mục còn tệp → cảnh báo rồi xóa cả; thùng rác / khôi phục ghi nhận. Tải nhiều tệp hoặc thư mục → nén `.zip`. Nhấp đúp thư mục = vào trong, tệp = xem / tải. Tìm kiếm theo R-4. Di chuyển / sao chép tệp: ghi nhận theo UI có hay không. F5 theo R-3. | 214 · 215 · 216 · 217 · 219 |
-| R-21 | **Phiên Đã kết thúc / Hoàn thành chỉ đọc** (D-09): không thêm thành phần, không sửa diễn biến, tài liệu chỉ xem / tải, ghi chú không sửa. | 126 · 128 · 163 |
+| R-21 | **Phiên Đã kết thúc / Hoàn thành** (D-09: không sửa form phiên · không khôi phục): **được** thêm diễn biến; **được** thêm thành phần (D-103); tài liệu chỉ xem / tải; ghi chú không sửa. | 126 · 128 · 163 |
 | R-22 | **Trường & nhập liệu:** Mô tả loại phiên theo R-5 (ghi số đo) · mặc định khi thêm theo **UI quan sát** (Trạng thái «Hoạt động», Giới tính Nam…) · khoảng trắng đặc biệt (NBSP) cắt như khoảng trắng thường, ký tự rộng bằng 0 ghi nhận · mã phòng duy nhất, không phân biệt HOA/thường, dạng theo quan sát · «Nhận lịch qua Email» khi không có email → bỏ qua, không lỗi · lọc theo cột theo R-4 · mặc định form phiên theo UI quan sát, **cấm ngày quá khứ**, `dd/MM/yyyy` · «Gửi Email» Bật thì Tiêu đề email bắt buộc, thiếu thì chặn Lưu (đúng) · lý do từ chối phát biểu **bắt buộc**, cắt khoảng trắng (cùng CHNND_142) · lý do toàn khoảng trắng = rỗng → báo lỗi · Báo vắng lại khi đã Vắng: không đổi, không lỗi · giờ kết thúc phải sau giờ bắt đầu; 00:00 là đầu ngày hợp lệ; phiên qua ngày hợp lệ · ghi chú: nội dung bắt buộc, tiêu đề ghi chú ghi nhận · «Lọc theo thành phần chuẩn bị» theo quan sát · tiêu đề phiếu / mẫu trùng: so theo R-4 · phiếu cần ≥ 1 vấn đề (xóa vấn đề cuối bị chặn) · giới hạn nội dung phiếu ghi số đo · thời gian biểu quyết tính bằng **phút**, ghi nhận giới hạn · một người có hai phiên Công bố chồng giờ: cho phép, không chặn. | 65 · 71 · 78 · 82 · 84 · 86 · 90 · 91 · 114 · 119 · 124 · 125 · 153 · 156 · 157 · 166 · 169 · 170 · 171 · 175 · 260 |
 | R-23 | **Tài liệu, phiếu, đồng bộ:** tài liệu chọn từ thư viện cá nhân là **bản sao độc lập** (xóa gốc không ảnh hưởng) · phiếu tạo từ mẫu là bản sao · «Đồng bộ thành phần» chép **một lần** tại lúc bấm · xóa chủ đề đang có tài liệu theo R-7 (chặn kèm thông báo) · Duyệt / Từ chối hàng loạt: chỉ áp dòng đã tick của trang hiện tại, không tick thì nút mờ hoặc báo, không lỗi (R-3) · hạn truy cập tài liệu: ngày sớm nhất là hôm nay, hết hạn tính hết ngày 23:59:59 · nhóm tài liệu ở form phiên: Hủy popup không báo lỗi, tên nhóm bắt buộc · thông báo về tài liệu theo R-12, chữ theo R-1. | 133 · 134 · 138 · 144 · 145 · 149 · 154 · 172 · 204 |
 | R-24 | **UI quan sát = kỳ vọng, ghi «Spec mismatch»:** control «Chỉ định phát biểu» (thấy thì chấm TPTD_63–68, không thấy thì Blocked như đã ghi) · deep link thông báo đi tới đối tượng (R-12) · Mẫu phiếu bỏ trạng thái kích hoạt · vị trí «Chỉnh sửa thời gian», nút bàn tay trong phòng · chữ tab Tài liệu và hai hàng TLPH bỏ trống kỳ vọng · popup Thêm / Sửa tài liệu có dùng chung hay không: ghi nhận · Thêm nhóm tài liệu cá nhân, Tài liệu cá nhân ở tab «Cá nhân» · ngăn kéo «Chọn từ danh sách phiếu» · nút «Quản lý phòng họp» mở form Thêm mới trống · phạm vi ô tìm trong popup sơ đồ theo R-4 · phòng chưa có ảnh sơ đồ: ghi hành vi thật khi Xác nhận / Lưu · kéo-thả sơ đồ: ghi có / không · quyền nút «Quản lý phòng họp» theo vai trò vào được màn Phòng họp · nhãn vai trò theo README §2 · tài khoản test được dùng Thư viện cá nhân của chính mình (dữ liệu `QA-AUTOTEST`, dọn sau case) · `admin_A` **không** xem Thư viện cá nhân của người khác (PA1, nhất quán HDSD v2.4) · trang chủ `/admin`, «Tải ứng dụng», menu người dùng, menu `quan_ly`: ghi cấu trúc, số liệu ghi nhận. | 16 · 20 · 47 · 113 · 139 · 140 · 155 · 159 · 165 · 183 · 199 · 200 · 201 · 205 · 222 · 223 · 227 · 229 · 237 · 239 · 240 · 259 |
@@ -360,13 +360,13 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 | # | Quy chuẩn | Đóng các câu |
 |---|---|---|
 | R-26 | **Loại phiên / phòng / khách mời:** Chủ trì mặc định **chỉ 1** (LPH_59 Pass; UI cho nhiều → Spec mismatch) · vai trò chỉ-xem: chấm theo LPH_91 (popup Xem, mọi trường disable) khi có tài khoản, chưa có → ghi nhận · «Người tham gia» mặc định gồm đơn vị: ghi hành vi thật · quyền 3 màn: không đủ quyền → chuyển `/auth/unauthorized` hoặc 403 (đã quan sát 2026-10-09), **trang trắng / 500 = FAIL**; nút Thêm mới theo quyền được cấp. | 52 · 53 · 54 · 67 |
-| R-27 | **Thành phần phiên:** Thư ký **không bắt buộc**, **tối đa 1**, **loại trừ Chủ trì** (QA cập nhật D-64/D-72, thay vế bắt buộc cũ) (CHNND_60–63 Pass) · một người không giữ hai vai trong thành phần (Note Ủy quyền: «một thành phần chỉ nhận một vai trò»); vai chuẩn bị / duyệt tài liệu cộng thêm → quyền = **hợp** các vai; tự duyệt tài liệu của mình: ghi nhận · **Giấy mời không bắt buộc khi tạo phiên** theo QA chốt 20/10/2026 tại D-58 (thay kết luận cũ dựa CHNND_158) · tạo phiên theo quyền được cấp (Update 17/07: người không có quyền QL lịch chỉ được Gửi duyệt). | 80 · 88 · 89 · 93 · 255 |
+| R-27 | **Thành phần phiên:** Thư ký **không bắt buộc**, **được chọn nhiều** (D-104 thay vế «tối đa 1» của D-72), **loại trừ Chủ trì** (D-64) · Chủ trì vẫn **tối đa 1** (D-72) · một người không giữ hai vai trong thành phần (Note Ủy quyền: «một thành phần chỉ nhận một vai trò»); vai chuẩn bị / duyệt tài liệu cộng thêm → quyền = **hợp** các vai; tự duyệt tài liệu của mình: ghi nhận · **Giấy mời không bắt buộc khi tạo phiên** theo QA chốt 20/10/2026 tại D-58 (thay kết luận cũ dựa CHNND_158) · tạo phiên theo quyền được cấp (Update 17/07: người không có quyền QL lịch chỉ được Gửi duyệt). | 80 · 88 · 89 · 93 · 255 |
 | R-28 | **Vòng đời phiên:** bắt đầu trước giờ → chặn, «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình…» (DHPH_23 Pass) · quá giờ chưa Kết thúc: ghi nhận · phiên Đang diễn ra: **không đổi Địa điểm và trạng thái**; còn thời gian trống → kéo dài, không duyệt lại; trùng phòng → cảnh báo «Thời gian của phiên họp trùng…», Gửi duyệt cho QL lịch đơn vị (người có quyền Duyệt, D-24), phiên **vẫn Đang diễn ra**; tới giờ kết thúc cũ mà chưa duyệt → kết thúc theo giờ cũ (DHPH_30–31 Pass) · phiên Công bố: đổi **thời gian / địa điểm → duyệt lại**, đổi thứ khác mà giữ hai thứ đó → không (CHNND_164); thông báo lại thành phần khi đổi địa điểm / thời gian / nội dung / giấy mời (Update 17/07) · Hủy: chỉ phiên Công bố, có nhập lý do, thông báo mọi thành phần; Bản nháp / Chờ duyệt / Từ chối / Đã hủy thì **xóa thẳng** · trùng phòng cùng giờ: cảnh báo; timeline phòng không thấy trên UI → ghi nhận. | 95 · 96 · 97 · 99 · 101 · 116 |
 | R-29 | **Nội dung phiên:** giờ mặc định = ngày giờ phiên · mỗi nội dung có giờ riêng, **tổng ≤ phiên**, vượt → báo đỏ · đổi giờ phiên → giờ nội dung **dời theo** · bỏ nút Đồng bộ từng nội dung, «Bật đồng bộ thành phần / tài liệu / phiếu» ở chi tiết nội dung mặc định Bật (Update 17/07; chép một lần — R-23). | 102 |
 | R-30 | **Ủy quyền & màn chờ:** đã ủy quyền thì **không Báo vắng** (chỉ hủy / đổi người — UseCase); Xác nhận tham gia hoặc Báo vắng của người đã ủy quyền **hủy ủy quyền** (MTT_33, MTT_36 Pass) · Lưu khi chưa chọn người nhận: **chặn** (UseCase: bắt buộc chọn) · đơn vị ủy quyền nhiều người trong đơn vị: được; cá nhân nhiều người nhận: ghi nhận · người đã xác nhận Tham gia **không nhận được** ủy quyền (Note 18.09) · **người được ủy quyền được ủy quyền tiếp** (Note 18.09, MTT_6; ma trận dòng 6 thiếu cột → Spec mismatch) · cá nhân ủy quyền cho đơn vị cũng được mời: hợp lệ (Phân tích ủy quyền R7), cách hiển thị ghi nhận · trạng thái đơn vị **theo người đại diện** (Note 20.11 mới hơn MTT_54 → MTT_54 Spec mismatch); đơn vị «Chưa phản hồi» thì không xóa ủy quyền · «Ủy quyền cá nhân» (ma trận) = nút «Ủy quyền thay mặt» (MTT_63) · «Ủy quyền đơn vị» chỉ người đại diện; đại diện = QL lịch đơn vị (D-26); tên nút theo UI · đăng ký phát biểu thay đơn vị do **thành viên được chọn tham dự** thực hiện · nhãn trạng thái theo 4 nhãn chú thích lịch; nhãn sau Báo vắng / ủy quyền: ghi nhận · phiên Đã hủy / Hoàn thành: khóa mọi nút (R-21); phiên Đang diễn ra còn «Tham gia phiên họp» (ma trận dòng 7), còn lại ghi nhận · bộ đếm khi mời cả đơn vị lẫn cá nhân, phiên Chờ duyệt mở màn chờ, kênh thông báo cho người nhận ủy quyền chưa được mời: ghi nhận (chuông theo R-12). | 109 · 110 · 111 · 112 · 115 · 118 · 120 · 121 · 122 · 123 · 265 |
 | R-31 | **Diễn biến:** Chủ trì và Thư ký Thêm / Sửa / Xóa **mọi** diễn biến — ma trận dòng 52 không giới hạn «của mình» (DBPH_2 Pass). | 127 |
 | R-32 | **Tài liệu — luồng duyệt:** chủ đề bật **Tự động duyệt** → tài liệu **không** qua người duyệt chung, ô người duyệt chủ đề bị khóa (TLPH_47 Pass, Note 02/08; TLPH_13 áp cho chủ đề không tự động duyệt) · Chủ trì / Thư ký thêm tài liệu → mặc định **Đã duyệt**, thành phần khác → **Chờ duyệt** (Phân tích nghiệp vụ) · người chuẩn bị chỉ thao tác tài liệu được giao (TLPH_4) · Hỗ trợ **không** thêm tài liệu (ma trận dòng 16, 28, 39; TPTDt_117 → Spec mismatch) · Duyệt / Từ chối / **Hủy duyệt** do Chủ trì, Thư ký, Người duyệt (ma trận dòng 45) · **Thu hồi** tài liệu cá nhân Chờ duyệt do chính chủ (TLCN_139–142 Pass); xóa chỉ khi **chưa gửi / đã thu hồi** (TLCN_144, 148 Pass → README §4.2 đúng) · tài liệu Bị từ chối: người tải + Chủ trì / Thư ký / Người duyệt thấy (ma trận dòng 24, 43) · chuyển trạng thái ngoài luồng, «Bản nháp» / «Thu hồi» không có trên bộ đếm, chủ đề bật «Chuẩn bị sau công bố» chặn bằng cách nào, chủ trì xóa tài liệu thành viên: ghi hành vi thật. | 136 · 141 · 143 · 150 · 151 · 158 · 160 · 161 · 162 · 164 |
-| R-33 | **Panel Quản trị:** chủ trì / thư ký / quản trị được gán vào phiên có **nút Quản trị khi hover lịch** (Note 20.11); người duyệt / chuẩn bị tài liệu vào từ **thông báo / danh sách phiên** (Note 04.10) · phiên **phải hiện trên Lịch họp cá nhân** của người duyệt / chuẩn bị (UC lịch họp) — build không thấy → **Potential Failure** → `analyze-failure` · Bản nháp / Chờ duyệt không mở (MHQT_1: «đã công bố») · Đã hủy / Hoàn thành chỉ đọc (R-21) · «Người quản trị cuộc họp» = vai trò hệ «Quản trị phiên họp» (D-35). | 49 · 146 · 147 · 252 |
+| R-33 | **Panel Quản trị:** chủ trì / thư ký / quản trị được gán vào phiên có **nút Quản trị khi hover lịch** (Note 20.11); người duyệt / chuẩn bị tài liệu vào từ **thông báo / danh sách phiên** (Note 04.10) · phiên **phải hiện trên Lịch họp cá nhân** của người duyệt / chuẩn bị (UC lịch họp) — build không thấy → **Potential Failure** → `analyze-failure` · Bản nháp / Chờ duyệt không mở (MHQT_1: «đã công bố») · Đã hủy / Hoàn thành theo R-21 (D-103: được thêm diễn biến / thành phần) · «Người quản trị cuộc họp» = vai trò hệ «Quản trị phiên họp» (D-35). | 49 · 146 · 147 · 252 |
 | R-34 | **Phiếu:** quyền gán qua **vai trò** — QA tự seed vai trò `QA-AUTOTEST …` chia quyền lẻ như D-35 · «Người điều hành» = «Người theo dõi» (QLPLYK_74); Hỗ trợ **không** biểu quyết (ma trận dòng 63, 68) nên không vào mẫu số · nút trên dòng phiếu theo QLPLYK_6, lệch → Spec mismatch · công tắc «xem thông tin biểu quyết» Tắt → điều hành **không** xem chi tiết (QLPLYK_108 Pass) · % và làm tròn theo UI (1 chữ số); thời điểm kết thúc theo placeholder `DD/MM/YYYY HH:mm`, thời lượng tính từ lúc Chạy (R-22) · sửa phiếu Đang biểu quyết: chỉ phần UI mở (Lưu / Hủy), còn lại ghi nhận · Báo vắng sau khi đã gửi phiếu: ghi nhận · biểu quyết theo đơn vị: **người đại diện đơn vị (QL lịch)** biểu quyết thay; QA seed đơn vị `QA-AUTOTEST` + gán người (seed hoặc báo dev). | 167 · 176 · 178 · 179 · 180 · 181 · 186 · 187 |
 | R-35 | **Sơ đồ & kết luận:** sửa sơ đồ khi phiên Đang diễn ra, gỡ thành phần / đổi địa điểm / xóa ảnh sau khi lưu, hiển thị người ủy quyền: spec không ghi → ghi hành vi thật; FAIL chỉ khi 500 hoặc mất dữ liệu · Kết luận thuộc UC «Tham dự phiên họp» → **PA1**: tạo / sửa / xóa khi **Đang diễn ra**; sau kết thúc chỉ xem (R-21); phiên bị hủy → chặn · Chủ trì, Thư ký sửa / xóa **mọi** kết luận (ma trận dòng 77–79) · Hỗ trợ **xem** được kết luận (Phân tích nghiệp vụ) · biểu mẫu văn bản kết luận lấy ở menu **Biểu mẫu** (`/admin/dynamic-forms`, D-34); toast «Không thể tải danh sách biểu mẫu» = Potential Failure → `analyze-failure`; mẫu mặc định, bắt buộc tên, định dạng tải, nguồn dữ liệu văn bản, người tham gia xem kết luận ở đâu: ghi nhận. | 202 · 203 · 206 · 207 · 208 · 224 · 225 · 226 |
 | R-36 | **Thư viện tài liệu:** «Đưa vào thư viện chung» là **bản sao** (R-23) · nút Duyệt / Hủy duyệt hiện cho vai không có quyền → Potential Failure → `analyze-failure` → cổng 3 · Thư viện dùng chung: sửa / xóa tệp người khác chỉ **người đưa vào + quản trị** (PA1) · «Chia sẻ tài liệu»: popup chưa khảo sát → ghi hành vi thật khi chạy, không chấm. | 210 · 211 · 218 |
@@ -575,7 +575,7 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 
 ### D-64 · Chủ trì và thư ký khác người; thư ký không bắt buộc (2026-10-20)
 - **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
-- Một người không được đồng thời là Chủ trì và Thư ký của cùng phiên. Có thể chỉ có Chủ trì, không bắt buộc Thư ký. Đóng hai vế này của Q-HKG-88; số lượng tối đa mỗi vai trò đã chốt tại D-72. Ảnh hưởng TSP_86/TSP_87; không coi quan sát cũ bắt buộc thư ký là yêu cầu.
+- Một người không được đồng thời là Chủ trì và Thư ký của cùng phiên. Có thể chỉ có Chủ trì, không bắt buộc Thư ký. Đóng hai vế này của Q-HKG-88. Số lượng: Chủ trì tối đa 1 (D-72); Thư ký được chọn nhiều (D-104, thay vế «tối đa 1 Thư ký» cũ của D-72). Ảnh hưởng TSP_86/TSP_87/TSP_88; không coi quan sát cũ bắt buộc thư ký là yêu cầu.
 
 ### D-65 · Người quản lý mở phiên Chờ duyệt có nút Lưu (2026-10-20)
 - **Chốt:** QA xác nhận trong hội thoại và yêu cầu sửa testcase, chạy tiếp.
@@ -621,10 +621,10 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 
 
 ### D-72 · Mỗi phiên tối đa một Chủ trì và một Thư ký (2026-10-20)
-- **Chốt:** QA trả lời «chỉ có 1 chủ trì và 1 thư kí» cho câu hỏi số lượng tối đa, đồng thời yêu cầu cập nhật toàn bộ hồ sơ và Excel.
-- Mỗi phiên có một Chủ trì, tối đa một Thư ký. Giữ quy tắc D-64: Chủ trì và Thư ký khác người; Thư ký không bắt buộc. Đây là giới hạn số lượng, không tự thay đổi quyết định cho phép Thư ký trống.
-- Đóng nốt vế số lượng của Q-HKG-88; ảnh hưởng TSP_82/TSP_88. Cập nhật gia tăng kỳ vọng và nguồn testcase, không tạo verdict thực thi mới khi chưa chạy.
-- Rà soát lệch hồ sơ: D-67 chỉ chốt phần xem; quyền Chủ trì/Thư ký sửa/xóa mọi kết luận đã có ở D-36 R-35, không hỏi lại Q-HKG-208.
+- **Chốt (lịch sử 20/10/2026):** QA trả lời «chỉ có 1 chủ trì và 1 thư kí» cho câu hỏi số lượng tối đa, đồng thời yêu cầu cập nhật toàn bộ hồ sơ và Excel.
+- **Còn hiệu lực:** mỗi phiên **một Chủ trì** (tối đa 1). Giữ D-64: Chủ trì và Thư ký khác người; Thư ký không bắt buộc.
+- **Đã thay (25/11/2026):** vế «tối đa một Thư ký» → xem **D-104** (được chọn nhiều). Case `HKG_TSP_82` vẫn theo D-72; `HKG_TSP_88` theo D-104.
+- Đóng nốt vế số lượng Chủ trì của Q-HKG-88. Rà soát lệch hồ sơ: D-67 chỉ chốt phần xem; quyền Chủ trì/Thư ký sửa/xóa mọi kết luận đã có ở D-36 R-35, không hỏi lại Q-HKG-208.
 
 
 **Đối chứng QA578 phân biệt ngữ cảnh D-71:** màn chờ chưa vào phòng: X đóng chi tiết; trong modal phòng đã tham gia: X mở xác nhận Rời phiên họp, Hủy ở lại, Xác nhận rời phòng. Đây là quan sát đã có bằng chứng ở results/recheck-qa578-2026-10-20T08-57-20/; không suy hành vi ở hai ngữ cảnh là một.
@@ -927,8 +927,8 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Lý do bắt buộc để trống = bug (L-114/#8516):** nguyên tắc mọi form lý do bắt buộc (từ chối phát biểu, vắng, hủy…). DBP_58 và case cùng kiểu: trống → chặn; cho qua → Failed. Không hỏi lại.
 - **L-115/#8517 — DBP_61:** bấm Từ chối (kể cả lý do dài) mà số đăng ký không giảm = bug (từ chối không hiệu lực).
 - **Hai tab/phiên (mở rộng D-86/D-89):** thao tác sau trên bản ghi đã bị đổi ở phiên/tab khác phải **toast bắt reload** (DBP_81: sau xóa ở tab kia). Chỉ «Rejected» không hướng dẫn reload → Failed.
-- **DBP_85 / L-116/#8518:** phiên Hoàn thành — diễn biến **chỉ đọc**, không thêm (kỳ vọng đúng; đo thêm được = FAIL).
-- **DHP_88 / L-117/#8519:** phiên Đã kết thúc — **không** thêm thành phần.
+- **DBP_85 / #8518:** ~~phiên Hoàn thành — diễn biến chỉ đọc~~ → **bãi** bởi D-103 (được thêm diễn biến).
+- **DHP_88 / #8519:** ~~phiên Đã kết thúc — không thêm thành phần~~ → **bãi** bởi D-103 (được thêm thành phần).
 - **DN_17 / L-118/#8520:** tên có khoảng trắng đầu/cuối phải **trim rồi vào**; báo sai = FAIL.
 - **DN_18:** không phân biệt HOA/thường và vào được = cùng một kỳ vọng — đã đo khớp → **PASS**, không hỏi lại.
 - **DN_39:** cho nhiều phiên đồng thời; đã đo hồ sơ A còn sau khi B đăng nhập → PASS theo D-31 R-8.
@@ -977,3 +977,127 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **Nguồn đo:** `results/DIFF-REVIEW-20261118.md` · `results/diff-deep-docs-2026-11-18T09-29-10/`.
 - **Đóng Q-HKG-274…278** hết trong D-102 (276 chốt bổ sung 18/11/2026).
 - **Smoke đo 18/11/2026** (`results/smoke-tl-d102-2026-11-18T10-48-36/`, imeeting, admin_A docs/account.md): HKG_TLC_103 · 121 · TLT_110 · TLT_111 · TLC_117 = **5/5 PASS**. TLC_117 thấy «Người duyệt» sau khi mở cấu hình nhóm — **không mất control**, nằm sau bước mở cfg nhóm (khớp hướng «tìm đúng chỗ» trong D-102). TLT_111 Pass với nút «+».
+
+### D-103 · Phiên Hoàn thành / Đã kết thúc: được thêm diễn biến và thành phần — 20/11/2026
+- **Bãi** kỳ vọng cũ D-98 (DBP_85 / DHP_88 «chỉ đọc / không thêm») và phần R-21 cũ «không thêm thành phần, không sửa diễn biến».
+- **Được** thêm diễn biến sau khi phiên **Hoàn thành** — `HKG_DBP_85`; bỏ L-116 / [#8518](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8518) (N-27).
+- **Được** thêm thành phần sau khi phiên **Đã kết thúc** — `HKG_DHP_88`; bỏ L-117 / [#8519](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8519) (N-28).
+- D-09 vẫn giữ: không sửa form phiên · không khôi phục / mở lại phiên Đã kết thúc. Không suy ra quyền khác (đăng ký phát biểu, sửa ghi chú, thêm tài liệu…) nếu chưa chốt riêng.
+
+### D-104 · Thư ký được chọn nhiều khi tạo/sửa phiên — 25/11/2026
+- **Chốt:** QA Phuong yêu cầu sửa quyết định và testcase: ô Thư ký **được chọn nhiều người**, không còn giới hạn «chỉ 1».
+- **Thay** vế «tối đa một Thư ký» của D-72. Chủ trì vẫn tối đa 1 (D-72). Giữ D-64: Thư ký không bắt buộc; không đồng thời là Chủ trì.
+- **Ảnh hưởng:** `HKG_TSP_88` (kỳ vọng giữ ≥2 thẻ / người sau khi chọn người thứ hai; Lưu và mở lại đủ số đã chọn). R-27 cập nhật cùng ngày. Không mở lại bắt buộc Thư ký; không đổi rule Chủ trì một người (`HKG_TSP_82`).
+- Cập nhật gia tăng nguồn TC / runner / README; không tạo verdict thực thi mới khi chưa chạy lại.
+
+### D-105 · Đơn vị vs Nhóm tổng hợp — rule mời / phân công / attribution (2026-11-26)
+- **Chốt:** QA Phuong trả lời bộ câu A1–F23 (chat 26/11/2026). Đóng rule nghiệp vụ trước khi gen TC module Quản trị HT «Đơn vị» + «Nhóm tổng hợp» và luồng mời phiên.
+- **Vai trò**
+  - **Trưởng đơn vị ≠ QL lịch đơn vị** (`quan_ly`). Trưởng là cấu hình riêng trên màn Đơn vị. Nhóm tổng hợp **không** có trưởng. Chỗ viết «trưởng nhóm» khi nói đơn vị = nhầm thuật ngữ → trưởng đơn vị.
+  - Một đơn vị **đúng 1** trưởng; đổi trưởng → lời mời/phân công chuyển sang trưởng mới.
+  - User **được** thuộc nhiều đơn vị / nhiều nhóm.
+- **CRUD Đơn vị** (`/admin/identity/organization-units`)
+  - Một màn; chọn/đổi trưởng trên cấu hình đơn vị (QA: khi thêm/sửa thành viên + bắt buộc có trưởng). **Tạo + Sửa** đều bắt buộc có trưởng; thiếu → toast lỗi, không lưu. Nguyên văn toast: chấm theo UI lúc chạy.
+  - Observed 26/11 (`results/probe-ou-group*`): cây trái + 4 tab «Thành viên · Vai trò · Cấu hình đơn vị · Quản lý lịch đơn vị»; UI hiện **Trưởng** ở tab «Cấu hình đơn vị» (nút Thay đổi).
+  - **QA chốt lại 26/11/2026 (sau probe):** rule đúng = **popup Thêm thành viên** phải có **bắt buộc chọn trưởng**. Thiếu control = bug sản phẩm (L-148 / ADO #8817). **Không** đổi kỳ vọng TC sang né bằng Cấu hình › Thay đổi. Tab Cấu hình › Thay đổi chỉ dùng cho **đổi** trưởng sau khi đã có.
+- **CRUD Nhóm tổng hợp** (`/admin/identity/group-generals`)
+  - Lưới cột: **Mã nhóm · Tên nhóm · Thành phần · Số thành viên · Hành động** (khớp UI 26/11). Form tạo: Mã nhóm (để trống → hệ tự sinh) · Tên nhóm · Mô tả (0/1000) · Thành viên + «Thêm thành viên». Thành viên chỉ User (theo trả lời); field bắt buộc khác chấm theo UI.
+  - **Siết QA 27/11/2026:** (1) **Thành viên bắt buộc** khi tạo — Lưu không TV phải báo lỗi, không «thành công ma» (L-152 #8827; siết `HKG_NTG_14`). (2) Ô **Mã nhóm** sau sinh/sau tạo phải **disabled hẳn** (L-150 #8825). (3) Tên trùng → msg nghiệp vụ, không «lỗi nội bộ» (L-151 #8826). (4) List mặc định filter Thành phần = **Cá nhân + Đơn vị**; AND hai loại không được trống oan (L-153 #8828).
+- **Mời vào phiên**
+  - **Đơn vị:** chỉ chọn đơn vị — **không** dropdown thành viên (tạo + sửa). Công bố: **chỉ trưởng** nhận TB. Thành viên được phân công sau mới nhận TB lúc phân công.
+  - **Nhóm:** dropdown chọn người — mặc định chọn hết; bỏ bớt được; **không được để 0**. Chỉ **subset đã chọn** nhận TB / vào thành phần / lịch. Người không chọn: không thành phần, không TB, không lịch.
+  - **Q-HKG-279 chốt 27/11/2026 (Phuong):** khi mời nhóm vào phiên / xem trước thành phần phải **hiển thị mã nhóm** kèm tên nhóm. Thiếu mã trên UI = bug (L-155 #8830).
+- **Phân công & lịch (đơn vị)**
+  - «Phân công người đi» **giống ủy quyền** (cùng hành vi/luồng ủy quyền hiện có trên màn chờ). Được phân công **nhiều** người.
+  - Lịch cá nhân: trưởng + người được cử. Lịch họp đơn vị: trưởng (hoặc QL lịch) thấy theo hiện trạng lịch đơn vị.
+  - Người không được cử: **không lịch + chặn** màn chờ / vào phòng.
+  - Trưởng không bắt buộc đi họp; muốn đi thì tự phân công mình (hoặc tương đương ủy quyền).
+- **Attribution trong phiên**
+  - Format chuẩn: `A > Tester` (dấu `>`, có khoảng trắng) trên điểm danh / báo vắng / ủy quyền / phát biểu / ghi chú / biểu quyết / …
+  - Nhiều đơn vị/nhóm cùng được mời: liệt kê các tập thể được mời trong phiên; **không chấm thứ tự** (ghi nhận UI).
+  - Vừa mời cá nhân vừa mời qua đơn vị/nhóm: attribution **chỉ theo kênh đơn vị/nhóm** được mời (bỏ kênh cá nhân trên log tập thể).
+  - Chỉ qua nhóm: `Tên > Nhóm Y`.
+  - Biểu quyết theo đơn vị: **người được cử** biểu quyết; cử 2 người → **2 phiếu**. Thu hẹp / thay R-34 «chỉ đại diện (QL lịch) biểu quyết thay».
+- **Phạm vi gen TC (F23-D):** CRUD Đơn vị + Nhóm tổng hợp + luồng mời/phân công/lịch/attribution + **hồi quy ủy quyền đơn vị (UQ)** bị ảnh hưởng.
+- **Ảnh hưởng tri thức cũ:** R-30 / README «đại diện = QL lịch» vẫn đúng cho **ủy quyền / QL lịch**; **lời mời đơn vị + phân công đi họp** theo **trưởng đơn vị** (D-105). R-34 biểu quyết đơn vị → theo người được cử. Không tự sửa hàng loạt TC UQ/PLB cũ trước khi có blueprint duyệt + gen gia tăng.
+
+### D-106 · Cấm PASS giả / test nông khi chạy HKG (2026-11-27)
+
+- **Chốt:** QA Phuong 27/11/2026 — sau batch D-105 báo PASS NTG/MOI ảo.
+- **Luật chạy (bổ sung E-03 / E-04 cho HKG):**
+  1. **PASS chỉ khi đo đúng bước TC trên đúng lớp** (UI nếu TC là UI; API chỉ khi TC ghi API hoặc case thuần API). Có chữ trên trang / có cột / seed API thành công **không** đủ PASS case UI.
+  2. **Cấm map sai ID:** không gán kết quả «có mã / tìm tên» cho case khác nội dung (vd NTG_29 ≠ «có mã»).
+  3. **API ≠ UI:** chứng minh payload `NewAttendees` **không** thay dropdown / xem trước trên form phiên. Case UI mời nhóm khi chưa mở UI → `BLOCKED TOOL` hoặc `NOT_RUN`, **không PASS**.
+  4. **Bug đã biết trên đường đi:** nếu bước TC phụ thuộc L-149…155 / #8817 và chưa fix → `FAIL` (đã tái hiện) hoặc `BLOCKED FEATURE`, **không PASS vòng qua**.
+  5. **Lượt PASS nông đã báo:** đánh `INVALIDATED` (`E-04`), cấm trích số sang báo cáo tổng; sửa runner trước khi chạy lại cùng ID.
+  6. **Trước khi ghi PASS:** checklist tối thiểu — (a) ID khớp TC file, (b) đã thao tác control TC yêu cầu, (c) artifact đúng màn, (d) không chỉ đọc HTTP 200 của seed.
+- **Hệ quả:** `run-d105-full.js` không còn grade nông NTG_02/03/05/15/29 và không PASS MOI_12…16 chỉ bằng API; học vào `learnings.md` + README HKG.
+
+### D-105b · Luồng nghiệp vụ thành phần tham dự theo Đơn vị / Nhóm (checklist QA 26/11/2026)
+
+> Nguồn: checklist «Quản lý thành phần tham dự theo Đơn vị và Nhóm» do QA Phuong đưa 2026-11-26.
+> Bổ sung / làm rõ D-105; **không thay** rule UI mời Nhóm (dropdown subset) đã chốt ở D-105.
+
+#### Luồng tóm tắt
+
+```
+[Quản trị] Đơn vị (có Trưởng) ──mời──► Công bố ──► chỉ Trưởng nhận TB
+                                              └──► Trưởng phân công (=ủy quyền)
+                                                    └──► chỉ người được cử: TB + lịch + tham dự (nguồn ĐV)
+
+[Quản trị] Nhóm tổng hợp (không Trưởng) ──mời──► Công bố ──► subset đã chọn trên dropdown
+                                                         └──► TB + lịch + tham dự (nguồn Nhóm)
+                                                         └──► KHÔNG cần Trưởng ĐV phân công
+
+Một người nhiều nguồn hợp lệ ──► ĐÚNG MỘT bản ghi thành phần tham dự
+                              ──► hiển thị đủ nguồn: `A > Đơn vị X, Nhóm Y` (không chấm thứ tự)
+```
+
+#### Quy tắc đã chốt (checklist §I)
+
+1. **Độc lập:** Đơn vị ≠ Nhóm. Mời ĐV và mời Nhóm là hai luồng độc lập. Một người có thể thuộc nhiều ĐV và nhiều Nhóm.
+2. **Nguồn Đơn vị chỉ hợp lệ khi** Trưởng đơn vị đã phân công người đó. Thành viên ĐV chưa cử → không TB, không lịch, không tham dự theo nguồn ĐV.
+3. **Nguồn Nhóm hợp lệ khi** người đó thuộc (và nằm trong subset được chọn khi) Nhóm được mời. Không cần Trưởng ĐV; không có Trưởng nhóm phê duyệt.
+4. **Trưởng ĐV và luồng Nhóm:** Trưởng không nhận TB chỉ vì giữ vai trò Trưởng khi chỉ mời Nhóm; vẫn nhận TB nếu chính Trưởng cũng là thành viên Nhóm được mời (subset).
+5. **Một người = một bản ghi thành phần.** Hệ thống tổng hợp mọi nguồn hợp lệ; không nhân bản dòng. Không bắt buộc thứ tự ĐV trước / Nhóm trước.
+6. **Không loại người** khỏi cuộc họp nếu còn ít nhất một nguồn hợp lệ. Đổi/hủy một nguồn phải bảo toàn các nguồn còn lại.
+7. **Alignment với D-105 UI:** Checklist nói «tất cả thành viên Nhóm nhận TB» = trường hợp mặc định chọn hết trên dropdown (MOI-BR02). Khi bỏ bớt → chỉ subset — vẫn đúng D-105.
+
+#### Ma trận ví dụ đã chốt (checklist §I.5)
+
+| Tình huống | Mong đợi |
+|---|---|
+| A ∈ X, chỉ mời X, Trưởng cử A | `A > Đơn vị X` |
+| A ∈ X, chỉ mời X, không cử A | A không tham dự |
+| A ∈ Y, chỉ mời Y | `A > Nhóm Y` |
+| A ∈ X∩Y, mời cả hai, không cử A | `A > Nhóm Y` (không ghi nguồn X) |
+| A ∈ X∩Y, mời cả hai, cử A | `A > Đơn vị X, Nhóm Y` |
+| A ∈ Y∩Z, mời cả hai Nhóm | `A > Nhóm Y, Nhóm Z` |
+| A nhiều ĐV/Nhóm, đủ nguồn hợp lệ | Một bản ghi, đủ nguồn |
+| A ∈ X∩Y, chỉ mời X, không cử | A không tham dự |
+| A ∈ X∩Y, chỉ mời Y | `A > Nhóm Y` (không ghi X) |
+
+#### Fixture gợi ý (checklist §III)
+
+| Alias | Đơn vị | Nhóm | Dùng cho |
+|---|---|---|---|
+| A | X | Y, Z | một ĐV + nhiều Nhóm |
+| B | X | — | chỉ ĐV |
+| C | W | Y | ĐV khác + cùng Nhóm |
+| D | — (không ∈ X) | Y, Z | chỉ Nhóm |
+| E | X, W | Z | nhiều ĐV + Nhóm |
+
+#### Đối chiếu coverage TC (2026-11-26)
+
+- Đã phủ lõi CRUD + mời/phân công/attribution cơ bản: sheet `Đơn vị` (`HKG_DV_*`), `Nhóm tổng hợp` (`HKG_NTG_*`), `Mời ĐV-Nhóm` (`HKG_MOI_*`), hồi quy `HKG_UQ_88…92`, `HKG_PLB_80…82`.
+- **Còn thiếu / yếu** so với checklist §II — xem `testcases/CASE-LIST-proposed-20261126-d105-donvi-nhom.md` mục «Gap checklist».
+- **Đã gen gia tăng 2026-11-27** (QA «gen luôn»): `HKG_MOI_30…56` trong `tc-data/moi-b.js` → sheet `Mời ĐV-Nhóm` (`testcase_HKG.xlsx` ~2732 TC). Jordan gap: chờ QA chọn sửa (`JORDAN-REVIEW_DonVi_NhomTongHop_gap_20261127.md`).
+
+### D-106 · File seed = văn bản hành chính nguyên chất; chỗ dùng chung `shared/seed-documents/` — 27/11/2026
+- **Chốt:** 2026-11-27 · QA Phuong
+- **Kết luận:**
+  1. Mọi file dùng khi **seed / demo / tạo Biểu mẫu** phải là nội dung **hành chính đọc được** (tờ trình, báo cáo, giấy mời, thông báo kết luận, quy chế, danh mục TTHC, tiến độ…). Cấm stub «QA-AUTOTEST», lorem, PDF/DOCX trống chữ chỉ để upload cho có.
+  2. Nguồn chuẩn dùng chung: `shared/seed-documents/hanh-chinh/` (`bieu-mau/` · `tai-lieu-phien/` · `so-do/`). Không nhân bản lệch vào `projects/HKG/showcase-files/` (`D-03`).
+  3. `shared/upload-fixtures/` chỉ cho case biên / security (`K-02`) — **không** thay seed nghiệp vụ / trình bày.
+  4. Tiền tố `QA-AUTOTEST` chỉ trên **tên bản ghi hệ thống** để dọn; không ghi vào nội dung tệp mẫu.
+- **Hệ quả:** `seed-showcase-one.cjs`, `gen-bieu-mau-files.cjs`, `gen-sodo-phong-hop.cjs` đọc/ghi shared. Tạo Biểu mẫu Giấy mời/Kết luận → lấy file trong `hanh-chinh/bieu-mau/`.

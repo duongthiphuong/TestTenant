@@ -8,6 +8,7 @@ tưởng là giống — kiểu lệch không lộ ra ở log.
 |---|---|---|
 | [`measurement-integrity/`](measurement-integrity/) | Kiểm **toàn vẹn phép đo** — `E-01`, `E-02` | mọi runner |
 | [`upload-fixtures/`](upload-fixtures/) | Bộ file test **upload** — hợp lệ, hỏng, biên, độc hại | test upload của mọi dự án |
+| [`seed-documents/`](seed-documents/) | Tài liệu **seed nghiệp vụ hành chính** (giấy mời, tờ trình, kết luận…) — không stub | seed / demo / tạo biểu mẫu |
 | [`figma/`](figma/) | **Kéo design về repo** thành snapshot đối chiếu được — `K-06`, `X-01` | dự án nào có design Figma |
 
 ---
@@ -75,6 +76,19 @@ node shared/upload-fixtures/verify-upload-testdata.js         # kiểm bộ đã
 > Đây là **dữ liệu thăm dò tổng hợp** theo `K-02` — bắt buộc phải sinh ra, vì chính nó là nội dung
 > của case biên. Khác hẳn **dữ liệu nghiệp vụ** (tài khoản, hồ sơ, số liệu thật) — thiếu thì
 > `BLOCKED`, tuyệt đối không bịa.
+
+---
+
+## `seed-documents/` — tài liệu seed hành chính
+
+File PDF/DOCX/XLSX/ảnh dùng khi **seed phiên, demo, tạo biểu mẫu** — nội dung phải đọc được như
+văn bản hành chính (`D-106`). **Không** dùng `valid_pdf_1KB.pdf` hay chữ «QA-AUTOTEST» trong nội dung tệp.
+
+```bash
+node shared/seed-documents/gen-bieu-mau-files.cjs   # Giấy mời / Kết luận → hanh-chinh/bieu-mau/
+```
+
+Chi tiết: [`seed-documents/README.md`](seed-documents/README.md).
 
 ---
 

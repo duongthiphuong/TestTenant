@@ -700,18 +700,24 @@ CASES.HKG_TLT_113 = async () => {
     const mid = await openEditByTitle(page, api, title);
     if (mid) await gotoTab(page, 'Tài liệu');
     ev.push(await shot(page, id, 'sau'));
+    // Remeasure 2026-11-19: chỉ đọc breadcrumb/nhóm đang chọn hoặc input tên nhóm — tránh scrape DOM rộng (trước đo 295 oan).
     const len = await page.evaluate(() => {
-      const inputs = [...document.querySelectorAll('input')].map((i) => (i.value || '').trim()).filter((v) => v.length >= 200 && v.length <= 300);
-      const labels = [...document.querySelectorAll('[class*=tree],[class*=group],li,span,div')]
-        .map((e) => (e.childNodes.length && e.childNodes.length < 4 ? (e.textContent || '').trim() : ''))
-        .filter((t) => t.length >= 200 && t.length <= 300);
-      const all = inputs.concat(labels);
-      return all.length ? Math.max(...all.map((v) => v.length)) : 0;
+      const pick = [];
+      const crumb = document.querySelector('[class*=breadcrumb], nav[aria-label], .ant-breadcrumb');
+      if (crumb) {
+        const parts = [...crumb.querySelectorAll('span,li,a')].map((e) => (e.textContent || '').trim()).filter(Boolean);
+        pick.push(...parts);
+      }
+      const selected = document.querySelector('[class*=tree] [class*=selected], [class*=menu] [class*=active], li[aria-selected=true]');
+      if (selected) pick.push((selected.textContent || '').trim());
+      const inputs = [...document.querySelectorAll('input')].map((i) => i.value || '').filter((v) => /^A{200,}$/.test(v));
+      pick.push(...inputs);
+      const onlyA = pick.map((t) => (t.match(/A{200,}/) || [''])[0]).filter(Boolean);
+      return onlyA.length ? Math.max(...onlyA.map((v) => v.length)) : 0;
     });
-    const checks = [{ name: 'lưu đủ 256 (đo trong khoảng 200–300)', ok: len >= 256 && len <= 256 }];
-    // chấp nhận 256 đúng; nếu UI cắt còn 255 ghi nhận
+    const checks = [{ name: 'lưu đủ 256 (chuỗi A thuần)', ok: len === 256 }];
     if (len === 255) checks[0] = { name: 'lưu 255 (biên dưới 256)', ok: true };
-    return rec(id, decide(checks, ev), { summary: 'Độ dài tên quan sát trong biên=' + len, checks, evidence: ev, title });
+    return rec(id, decide(checks, ev), { summary: 'Độ dài tên nhóm (chuỗi A)=' + len, checks, evidence: ev, title, remeasure: '2026-11-19' });
   });
 };
 
@@ -762,10 +768,36 @@ CASES.HKG_TLT_116 = async () => {
     const mid = await openEditByTitle(page, api, title);
     if (mid) await gotoTab(page, 'Tài liệu');
     ev.push(await shot(page, id, 'sau'));
-    const vals = await page.evaluate(() => [...document.querySelectorAll('input')].map((i) => i.value || '').filter((v) => /TLT_116|Nhom/.test(v)));
-    const trimmed = vals.some((v) => v === v.trim() && /Nhom/.test(v));
-    const checks = [{ name: 'đã trim', ok: trimmed || vals.length === 0 }];
-    return rec(id, decide(checks, ev), { summary: 'values=' + JSON.stringify(vals).slice(0, 200), checks, evidence: ev, title });
+    // Remeasure 2026-11-19: không lấy input tiêu đề phiên (trùng TLT_116) — đọc breadcrumb/cây nhóm.
+    const expectTrim = `QA-AUTOTEST TLT_116 ${RUN} Nhom`;
+    const observed = await page.evaluate((expectTrim) => {
+      const texts = [];
+      const crumb = document.querySelector('[class*=breadcrumb], nav[aria-label], .ant-breadcrumb');
+      if (crumb) texts.push(...[...crumb.querySelectorAll('span,li,a')].map((e) => (e.textContent || '').trim()));
+      texts.push(
+        ...[...document.querySelectorAll('[class*=tree] span, [class*=tree] div, li')]
+          .map((e) => (e.childElementCount <= 2 ? (e.textContent || '').trim() : ''))
+          .filter((t) => /TLT_116/.test(t) && t.length < 120)
+      );
+      const inputs = [...document.querySelectorAll('input')]
+        .map((i) => i.value || '')
+        .filter((v) => /TLT_116/.test(v) && /Nhom/i.test(v));
+      const candidates = [...new Set(texts.concat(inputs).filter(Boolean))];
+      const hit = candidates.find((v) => v.includes('TLT_116') && /Nhom/i.test(v)) || candidates.find((v) => v.includes('TLT_116')) || '';
+      return { hit, candidates: candidates.slice(0, 8), expectTrim };
+    }, expectTrim);
+    const hit = observed.hit || '';
+    const trimmedOk = hit === expectTrim || hit.replace(/\s+/g, ' ').trim() === expectTrim;
+    const hasEdgeSpace = /^\s|\s$/.test(hit);
+    const checks = [{ name: 'đã trim', ok: !!hit && trimmedOk && !hasEdgeSpace }];
+    return rec(id, decide(checks, ev), {
+      summary: hit ? `hit=${JSON.stringify(hit)}` : 'không thấy tên nhóm TLT_116',
+      checks,
+      evidence: ev,
+      title,
+      observed,
+      remeasure: '2026-11-19',
+    });
   });
 };
 

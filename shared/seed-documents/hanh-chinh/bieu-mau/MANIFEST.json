@@ -1,0 +1,44 @@
+{
+  "generatedAt": "2026-11-27T03:56:15.806Z",
+  "outDir": "C:\\Users\\PCTEST\\Downloads\\TestTenant\\shared\\seed-documents\\hanh-chinh\\bieu-mau",
+  "files": [
+    {
+      "file": "BM_GiayMoi_Hop_BanChiDao_CCHC.docx",
+      "bytes": 11452,
+      "loaiMau": "Mẫu Word",
+      "loaiBieuMau": "Giấy mời"
+    },
+    {
+      "file": "BM_ThongBao_KetLuan_PhienHop_CCHC.docx",
+      "bytes": 13472,
+      "loaiMau": "Mẫu Word",
+      "loaiBieuMau": "Kết luận"
+    },
+    {
+      "file": "BM_GiayMoi_Hop_BanChiDao_CCHC.pdf",
+      "bytes": 113766,
+      "loaiMau": "Mẫu PDF",
+      "loaiBieuMau": "Giấy mời"
+    },
+    {
+      "file": "BM_ThongBao_KetLuan_PhienHop_CCHC.pdf",
+      "bytes": 113631,
+      "loaiMau": "Mẫu PDF",
+      "loaiBieuMau": "Kết luận"
+    }
+  ],
+  "placeholders": {
+    "chuTri": "{{Chu_Tri}}",
+    "thuKy": "{{Thu_Ky}}",
+    "diaDiem": "{{Dia_Diem}}",
+    "gioBD": "{{Gio_Bat_Dau}}",
+    "gioKT": "{{Gio_Ket_Thuc}}",
+    "loaiPhien": "{{Loai_Phien_Hop}}",
+    "donVi": "{{Don_Vi_Tham_Gia}}",
+    "khachMoi": "{{Khach_Moi}}",
+    "noiDung": "{{Noi_Dung}}",
+    "ketLuan": "{{Ket_luan_cuoc_hop}}",
+    "tieuDe": "{{Tieu_De}}",
+    "thanhPhan": "{{Thanh_Phan_Tham_Gia}}"
+  }
+}

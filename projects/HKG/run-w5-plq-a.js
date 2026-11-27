@@ -10,7 +10,7 @@ const { chromium } = require(path.join(__dirname, '..', '..', 'node_modules', 'p
 const { spawnSync } = require('child_process');
 const { kiemVeSinh } = require(path.join(__dirname, '..', '..', 'shared', 'measurement-integrity', 've-sinh'));
 
-const EXPECTED = 'https://hopkhonggiay.ddns.net';
+const EXPECTED = 'https://imeeting.ddns.net'; // FE UI 2026-11; API vẫn hopkhonggiay (w3-lib)
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `w5-plq-a-${STAMP}`);
 fs.mkdirSync(OUT, { recursive: true });
@@ -151,7 +151,7 @@ function selftest() {
     const code = c.id.replace('HKG_', '');
     if (isSec(c)) { meta.excluded.push({ id: c.id, why: 'security' }); continue; }
     if (handlerElsewhere(code)) { meta.excluded.push({ id: c.id, why: 'đã có handler' }); continue; }
-    const prev = latestMeasured(c.id);
+    const prev = ONLY.length ? null : latestMeasured(c.id); // ONLY=… → luôn chạy lại (verify-bug)
     if (prev) { meta.excluded.push({ id: c.id, why: 'đã đo ' + prev.verdict }); continue; }
     if (!HANDLERS[code]) { meta.excluded.push({ id: c.id, why: 'chưa viết handler trong file này' }); continue; }
     queue.push(c);

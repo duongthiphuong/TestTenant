@@ -130,7 +130,7 @@ async function main() {
           if (w(ALL(90))) { const fd = await s('Thành viên'); k.grade(ALL(90), { theoTenNguoi: /Thành viên/.test(fd) }, 'Tìm diễn biến theo tên người tham dự `Thành viên`', { actual: fd.slice(-150), evidence: [await k.shot(ct, ALL(90), 'ten')] }); }
         }
       }
-      if (w(ALL(85))) { await L.waitClick(ct, /Kết thúc phiên họp/); await ct.waitForTimeout(1500); await L.waitClick(ct, /^Kết thúc$/, 3000); await ct.waitForTimeout(3000); const had = (await k.editor(ct).count()) > 0; let r = ''; if (had) { await typeSend(ct, 'QA-AUTOTEST DBP_85 ' + RID, 'ct'); r = (await feedHas(ct, 'DBP_85')) ? 'thêm được' : 'không thêm được'; } k.note(ALL(85), `Phiên đã kết thúc: ô thêm diễn biến ${had ? 'CÒN' : 'ẩn'}; ${r}`, { evidence: [await k.shot(ct, ALL(85), 'sau-ket-thuc')], notes: '[PENDING Q-HKG-128]' }); }
+      if (w(ALL(85))) { await L.waitClick(ct, /Kết thúc phiên họp/); await ct.waitForTimeout(1500); await L.waitClick(ct, /^Kết thúc$/, 3000); await ct.waitForTimeout(3000); const had = (await k.editor(ct).count()) > 0; let ok = false; let r = ''; if (had) { await typeSend(ct, 'QA-AUTOTEST DBP_85 ' + RID, 'ct'); ok = await feedHas(ct, 'DBP_85'); r = ok ? 'thêm được' : 'không thêm được'; } k.grade(ALL(85), { themDuoc: had && ok }, `Phiên Hoàn thành: được thêm diễn biến (D-103) — ô ${had ? 'CÒN' : 'ẩn'}; ${r}`, { evidence: [await k.shot(ct, ALL(85), 'sau-ket-thuc')], notes: 'D-103 / N-27 · bãi L-116/#8518' }); }
     } finally { await R.close(); await k.drop(R.m); }
   });
 

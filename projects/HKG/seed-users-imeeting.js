@@ -45,11 +45,27 @@ function loadAlias(alias) {
 }
 
 async function login(page, acc) {
-  await page.goto(BASE + '/auth/login', { waitUntil: 'networkidle', timeout: 60000 });
-  await page.fill('input[name="LoginInput.UserNameOrEmailAddress"]', acc.user);
-  await page.fill('input[type=password]', acc.pass);
+  await page.goto(BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible', timeout: 45000 });
+  const switchTenant = page.locator('#AbpTenantSwitchLink');
+  if (await switchTenant.count()) {
+    await switchTenant.click();
+    await page.locator('#Input_Name').fill('imeeting');
+    await page.locator('.modal').filter({ has: page.locator('#Input_Name') }).getByRole('button', { name: 'Lưu' }).click();
+    await page.locator('#Input_Name').waitFor({ state: 'hidden' });
+    await page.waitForLoadState('networkidle').catch(() => null);
+  }
+  const userInp = page.locator('input[name="LoginInput.UserNameOrEmailAddress"]');
+  await userInp.click({ force: true });
+  await userInp.evaluate((el) => el.removeAttribute('readonly'));
+  await userInp.fill(acc.user);
+  const passInp = page.locator('input[type=password]');
+  await passInp.click({ force: true });
+  await passInp.evaluate((el) => el.removeAttribute('readonly'));
+  await passInp.fill(acc.pass);
   await page.locator('button[type=submit]').click();
-  await page.waitForTimeout(6000);
+  await page.waitForURL((u) => u.origin === BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 60000 }).catch(() => null);
+  await page.waitForTimeout(1500);
   return new URL(page.url()).origin === BASE && /\/admin(?:\/|$)/.test(new URL(page.url()).pathname);
 }
 
