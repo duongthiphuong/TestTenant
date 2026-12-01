@@ -7,10 +7,12 @@
 # Sau khi pull ở máy mới phải khôi phục account.md từ nguồn bí mật trước khi chạy case đăng nhập.
 
 project: hkg
+# Batch UI mặc định: stag. CCU product-qc cấu hình riêng tại automation/ccu/config.json.
 env: stag
 
 targets:
   - https://imeeting.ddns.net
+  - https://imeeting-qc.qchub.vn
 
 source:
   testcases: testcases/testcase_HKG.xlsx
@@ -44,7 +46,8 @@ lanes:
   api: false
   # 2026-10-28: QA gọi tên lane security trong lượt rerun BLOCKED/remeasure
   security: true
-  perf: false
+  # 2026-12-01: CCU HKG — lane perf bật theo plan CCU 10 VU
+  perf: true
   et: false
 
 security:
@@ -52,5 +55,6 @@ security:
 
 perf:
   load_allowed: true
+  # Cửa sổ duyệt chi tiết nằm ở automation/ccu/config.json
 
 results_dir: results

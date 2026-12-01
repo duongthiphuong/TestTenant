@@ -1,0 +1,3 @@
+API: https://devicecongduclangson.ddns.net
+Device Serial: KBA-00013-XYZ
+Firmware: 1.1.1

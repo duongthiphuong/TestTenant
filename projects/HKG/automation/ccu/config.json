@@ -1,0 +1,20 @@
+{
+  "env": "product-qc",
+  "baseUrl": "https://imeeting-qc.qchub.vn",
+  "apiUrl": "",
+  "tenant": "imeeting",
+  "adminAlias": "quantri",
+  "vusDefault": 50,
+  "rampSteps": [1, 10, 25, 50],
+  "holdSeconds": 20,
+  "prefix": "QA-AUTOTEST-CCU",
+  "userPrefix": "qa-ccu-",
+  "userCount": 50,
+  "loadAllowed": true,
+  "mutationsAllowed": true,
+  "approvedWindowStart": "2026-12-01T00:00:00+07:00",
+  "approvedWindowEnd": "2026-12-01T23:59:59+07:00",
+  "resultsDir": "../../results",
+  "accountsFile": "../../account.md",
+  "secretsFile": "ccu-secrets.local.json"
+}

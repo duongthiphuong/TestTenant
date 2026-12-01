@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Device KBA-00013-XYZ heartbeat",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://devicecongduclangson.ddns.net:7443"
+    },
+    {
+      "key": "fw_version",
+      "value": "1.1.1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Heartbeat",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/v1/heartbeat",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Device-Id",
+            "value": "KBA-00013-XYZ"
+          },
+          {
+            "key": "X-Fw-Version",
+            "value": "{{fw_version}}"
+          },
+          {
+            "key": "X-Request-Id",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \u0022device_id\u0022: \u0022KBA-00013-XYZ\u0022,\n  \u0022time\u0022: \u0022{{$isoTimestamp}}\u0022,\n  \u0022fw_version\u0022: \u0022{{fw_version}}\u0022,\n  \u0022commands_done\u0022: []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

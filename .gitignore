@@ -3,12 +3,28 @@ account.md
 **/account.md
 **/account.auto-created.local.md
 account.auto-created.local.md
+# HKG CCU — secret sinh lúc seed, không commit
+**/automation/ccu/ccu-secrets.local.json
+**/automation/ccu/account.product-qc.local.md
 # So mat khau cua bo tai khoan kiem phan quyen MTTQ. Ban mau: mat-khau.example.md
 mat-khau.md
 **/mat-khau.md
 .env
 .env.*
 !.env.example
+# Client cert / khoá thiết bị kiosk (mTLS) — không commit
+*.pfx
+*.p12
+*.pem
+# Gói Dev kiosk_simulator: passphrase trong README + binary tool
+projects/CongDuc/Docs/kiosk_simulator/Device_RoZ2/README.txt
+projects/CongDuc/Docs/kiosk_simulator/**/*.exe
+projects/CongDuc/Docs/kiosk_simulator/**/device.pfx
+projects/CongDuc/Docs/kiosk_simulator/**/device-key.pem
+projects/CongDuc/Docs/kiosk_simulator/**/device.pem
+projects/CongDuc/Docs/kiosk_simulator/**/ca.pem
+projects/CongDuc/Docs/kiosk_simulator/**/public-key.pem
+projects/CongDuc/Docs/kiosk_simulator/**/registration.json
 selectors.*.json
 api-map.*.json
 # Dump DOM tho tu `--probe`. Chup nguyen trang sau khi dang nhap nen luon keo theo
