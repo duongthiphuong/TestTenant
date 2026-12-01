@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Seed / purge 10 user CCU trên product-qc.
+ * Seed / purge user CCU trên product-qc (số lượng = config.userCount).
  *   node seed-ccu-users.js
  *   node seed-ccu-users.js --purge
  *   node seed-ccu-users.js --verify-only
@@ -38,7 +38,7 @@ async function main() {
   const outDir = ensureOut(cfg.resultsRoot, PURGE ? 'seed-purge' : 'seed-users');
   const report = {
     scenarioId: PURGE ? 'seed-purge' : 'seed-users',
-    scenarioName: PURGE ? 'Purge user CCU' : 'Seed 10 user CCU',
+    scenarioName: PURGE ? 'Purge user CCU' : `Seed ${cfg.userCount || 10} user CCU`,
     ccuLabel: 'seed',
     fingerprint: {
       url: cfg.baseUrl,

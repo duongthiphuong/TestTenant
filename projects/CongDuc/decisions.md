@@ -73,3 +73,12 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Chốt:** 2026-11-18 · QA (Phuong) — đối chiếu Thư viện pháp luật / Cục Di sản
 - **Kết luận:** file trong `legal_refs/TT-04-2023-TT-BTC.md`. Biên bản họp nháp ghi «NĐ 04/2023» / «Thông tư 25» **không** dùng để assert — NĐ 04/2023/NĐ-CP (lao động) và TT 25/2022/TT-BTC (phí chứng khoán) không phải văn bản công đức.
 - **Ảnh hưởng:** mọi assert pháp lý công đức phải trích điều khoản từ file `legal_refs` (`K-01`).
+
+### D-14 · Product-QC + sandbox đa client cho CCU chuyển tiền
+- **Chốt:** 2026-12-01 · QA (Phuong)
+- **Kết luận:**
+  - Host product-QC: `https://congduc-qc.qchub.vn/` — ghi `env: product-qc` (không `prod`). Alias admin: `host_admin_qc`.
+  - Mock vẫn `https://vietinbank-simulator.ddns.me/` nhưng **đa client** — mọi thao tác Pay/Balance/Settings phải chọn Client **Công Đức QC**.
+  - CCU chuyển tiền gồm hai scenario tuần tự: QR/công đức trên product rồi CK trực tiếp trên sandbox; ramp mặc định 1→5→10 VU; báo cáo OBSERVATION (không SLA).
+  - API tạo QR public quan sát trên product-QC: `POST /cong-duc-online/create` (JSON `amount`, `donorName`, …). STK nhận Balance mặc định quan sát: `116002680669`.
+- **Ảnh hưởng:** fingerprint báo cáo bắt buộc có product URL + sandbox URL + tên Client; tooling `automation/ccu-payment/`.

@@ -1,9 +1,9 @@
-# HKG CCU — 10 VU, script tách kịch bản
+# HKG CCU — script tách kịch bản
 
 Target: `https://imeeting-qc.qchub.vn` (`env: product-qc`, **không** `prod`).
 
 Admin seed: alias `quantri` trong `projects/HKG/account.md` (gitignore).  
-Pool VU: `qa-ccu-01`…`qa-ccu-10` → `ccu-secrets.local.json` (gitignore).
+Pool VU: `qa-ccu-01`…`qa-ccu-300` → `ccu-secrets.local.json` (gitignore).
 
 ## Luật chạy
 
@@ -19,12 +19,16 @@ cd projects/HKG/automation/ccu
 node selftest.cjs
 node selftest.cjs --live
 node seed-ccu-users.js
-node run.cjs --scenario 01-login-lich --run --ramp
+node run.cjs --scenario 02-vao-phong --run --ramp
+node run.cjs --scenario 05-nhieu-phien --run --vus 80 --meetings 20
 node run.cjs --all --run --ramp
 node seed-ccu-users.js --purge
 ```
 
-Ramp mặc định: VU **1 → 10 → 25 → 50 → 80**. Một mức: `--vus 80` (không `--ramp`).
+Ramp / ceiling: chỉnh `rampSteps` + `userCount` trong `config.json`, rồi `node run.cjs --scenario 02-vao-phong --run --ramp`.  
+Đợt 2026-12-01 (điều kiện dừng errorRate > 3%): vượt ngưỡng từ **VU=290** (≤3% tới **VU=280**) — xem `TONG-HOP-CCU-CEILING-2026-12-01.md`.
+
+Bậc nhiều phiên (scenario 05): `--meetings 10|20|30` (VU cố định, ví dụ `--vus 80`).
 
 ## Scenario
 
@@ -39,12 +43,12 @@ Ramp mặc định: VU **1 → 10 → 25 → 50 → 80**. Một mức: `--vus 80
 | 07 | `scenarios/07-ghi-chu.js` | Ghi chú đồng thời |
 
 Kết quả: `projects/HKG/results/ccu-<scenario>-<stamp>/RESULT.md`.  
-Tổng hợp đợt 2026-12-01: `projects/HKG/results/TONG-HOP-CCU-2026-12-01.md`.
+Tổng hợp: `TONG-HOP-CCU-2026-12-01.md` · `TONG-HOP-CCU-150-VA-NHIEU-PHIEN-2026-12-01.md` · `TONG-HOP-CCU-CEILING-2026-12-01.md`.
 
 ## Fixture giữ lâu
 
 | Fixture | Mục đích | Chịu trách nhiệm | Cờ dọn |
 |---|---|---|---|
-| `qa-ccu-01`…`qa-ccu-80` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp | QA HKG | `node seed-ccu-users.js --purge` |
+| `qa-ccu-01`…`qa-ccu-300` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp / ceiling | QA HKG | `node seed-ccu-users.js --purge` |
 
 API origin thực tế trên product-qc: `https://imeeting.qchub.vn` (UI `imeeting-qc`).

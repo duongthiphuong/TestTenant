@@ -121,9 +121,10 @@ async function createPublishedMeeting(client, { title, typeId, locationId, from,
     UpdateType: 0,
   };
 
-  const c = await client.api('POST', '/api/meeting-config/create-and-approve-publish', body);
+  // Pool lớn (200–300 attendee) dễ vượt 60s mặc định → timeout riêng
+  const c = await client.api('POST', '/api/meeting-config/create-and-approve-publish', body, { timeoutMs: 300000 });
   const q = encodeURIComponent(`contains(Title,'${title.replace(/'/g, "''")}')`);
-  const found = await client.api('GET', `/odata/Meetings?$filter=${q}&$select=Id,Status,Title`);
+  const found = await client.api('GET', `/odata/Meetings?$filter=${q}&$select=Id,Status,Title`, undefined, { timeoutMs: 120000 });
   const v = (found.json && found.json.value && found.json.value[0]) || null;
   const id = (v && (v.Id || v.id)) || (c.json && (c.json.meetingId || c.json.id));
   if (!id) {
@@ -133,15 +134,20 @@ async function createPublishedMeeting(client, { title, typeId, locationId, from,
 }
 
 async function startMeeting(client, meetingId) {
-  const r = await client.api('POST', `/odata/Meetings/${meetingId}/StartMeeting`, {});
+  const r = await client.api('POST', `/odata/Meetings/${meetingId}/StartMeeting`, {}, { timeoutMs: 120000 });
   return r;
 }
 
 async function rollCallAll(client, meetingId, userIds) {
-  return client.api('POST', `/api/meeting/${meetingId}/participant-roll-call`, {
-    meetingId,
-    attendees: userIds.map((id) => ({ participantId: id, status: 2, comment: 'CCU' })),
-  });
+  return client.api(
+    'POST',
+    `/api/meeting/${meetingId}/participant-roll-call`,
+    {
+      meetingId,
+      attendees: userIds.map((id) => ({ participantId: id, status: 2, comment: 'CCU' })),
+    },
+    { timeoutMs: 300000 }
+  );
 }
 
 async function attachMinimalDoc(client, page, meetingId, prefix, authorId) {

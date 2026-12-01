@@ -11,7 +11,9 @@ module.exports = {
     const catalog = await fixture.resolveCatalog(ctx.adminClient, ctx.cfg.prefix);
     const from = new Date(Date.now() - 5 * 60e3);
     const to = new Date(Date.now() + 2 * 3600e3);
-    const attendees = ctx.allUsers.filter((u) => u.id);
+    // Attendee = pool VU của lượt (max ramp), không kéo thừa ngoài bậc đang đo
+    const pool = (ctx.users && ctx.users.length ? ctx.users : ctx.allUsers).filter((u) => u.id);
+    const attendees = pool.slice();
     if (ctx.adminId) attendees.unshift({ id: ctx.adminId });
     const title = `${ctx.cfg.prefix} VAOPHONG ${Date.now()}`;
     const m = await fixture.createPublishedMeeting(ctx.adminClient, {

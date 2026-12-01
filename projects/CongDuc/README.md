@@ -159,16 +159,19 @@ Giữ chỗ — **ngoài phạm vi đợt QR**. Chi tiết trạng thái: Q-CONG
 | **Tenant cha (quần thể)** | `https://congduclangson.ddns.net/` (`uat`) |
 | **Tenant con — Đền Kỳ Cùng** | `https://congduclangson.ddns.net/denkycung/` (QR mặc định — D-12) |
 | **Tenant con — Đền mẫu Đồng Đăng** | `https://congduclangson.ddns.net/denmaudongdang` (Penny seed sau — D-12) |
-| **Mock ngân hàng** | `https://vietinbank-simulator.ddns.me/` (`uat` giả lập — **không** phải NH thật) |
+| **Product-QC (host)** | `https://congduc-qc.qchub.vn/` (`product-qc`, **không** prod) — alias `host_admin_qc` |
+| **Mock ngân hàng** | `https://vietinbank-simulator.ddns.me/` (giả lập — **không** phải NH thật) |
+| **Sandbox client (product-QC)** | Chọn Client **Công Đức QC** trước Pay/Balance/Settings (đa client — D-14) |
 | **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-CONGDUC-07 · quan hệ Portal ETP: ⚠ Q-CONGDUC-06 · Penny URL: ⚠ Q-CONGDUC-12 |
 | Tài khoản | `projects/CongDuc/account.md` (đã `.gitignore`) |
-| **Được mutate dữ liệu** | **CÓ** (`decisions.md` D-02) |
+| **Được mutate dữ liệu** | **CÓ** (`decisions.md` D-02 / D-14 trên product-QC) |
 | **Có dữ liệu thật của người dùng** | **KHÔNG** (`decisions.md` D-03) |
 
-> ⚠ Có **ít nhất 2 URL** phải ghi dấu vân tay báo cáo (`E-02`): CongDuc + mock VietinBank.
-> Chạy nhầm / quên trạng thái kịch bản mock → kết quả thanh toán «hợp lý nhưng sai ngữ cảnh».
+> ⚠ Có **ít nhất 2 URL** phải ghi dấu vân tay báo cáo (`E-02`): CongDuc + mock VietinBank (+ **tên Client** sandbox).
+> Chạy nhầm / quên chọn Client / quên trạng thái kịch bản mock → kết quả thanh toán «hợp lý nhưng sai ngữ cảnh».
 >
 > **Trước gen-testcase / run-tc:** đọc `NOTES-GEN-RUN.md` (domain giữ nguyên + lưu ý TT 04 thu–chi).
+> CCU chuyển tiền product-QC: `projects/CongDuc/automation/ccu-payment/`.
 
 ---
 

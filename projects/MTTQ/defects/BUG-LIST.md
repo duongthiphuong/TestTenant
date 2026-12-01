@@ -619,6 +619,8 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 **Evidence:** `results/quy-trinh/202610071623/evidence/QT131/QT131__lich-su.png`, `QT131__audit-logs.png`
 
+> Recheck 2026-12-01: **VERIFIED** case gốc PASS 3/3 + chứng nhân PASS trên `QT_QAAT` (Lưu nháp bắt `changeReason`; «Lịch sử thay đổi» hiện `Số ngày SLA: 5 → 6`, người, thời gian, lý do). Chưa xoá mục — chờ QA duyệt / chạy regression. Bằng chứng: `results/recheck-buglist/2026-12-01-verify-8247-2026-12-01T11-30-42/`.
+
 ---
 
 ## L-59 · Cấu hình quy trình: mã quy trình không tồn tại tự về danh sách, không báo
