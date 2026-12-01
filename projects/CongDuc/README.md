@@ -223,3 +223,14 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 - **Không commit credential** — `account.md` only.
 - Mutate **CÓ** (D-02); không dữ liệu thật (D-03); vẫn dọn `QA-AUTOTEST`.
 - Quan hệ Portal / tên báo cáo khách: Q-CONGDUC-06 · Q-CONGDUC-10.
+
+### Fixture thiết bị CCU (D-01) — giữ lâu, không dọn mặc định
+
+| | |
+|---|---|
+| Prefix nhận diện | `QA-AUTOTEST-KBA-01` … `QA-AUTOTEST-KBA-10` |
+| Mục đích | Đo **CCU N device/cert thật** (khác CCU-proxy 1-cert) |
+| Ai chịu trách nhiệm | Phuong |
+| Nơi lưu cert/ZIP/PFX | `projects/CongDuc/.local/ccu-devices/` (**gitignore**, không commit) |
+| Admin tạo | `https://congduclangson.ddns.net/Admin/Devices` |
+| Cờ dọn | Chỉ xoá khi QA gọi rõ; script cleanup chưa có — xoá tay trên Admin + xoá `.local` |

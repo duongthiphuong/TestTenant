@@ -11,7 +11,7 @@ module.exports = {
     const catalog = await fixture.resolveCatalog(ctx.adminClient, ctx.cfg.prefix);
     const from = new Date(Date.now() - 5 * 60e3);
     const to = new Date(Date.now() + 2 * 3600e3);
-    const attendees = ctx.allUsers.filter((u) => u.id).slice(0, 10);
+    const attendees = ctx.allUsers.filter((u) => u.id);
     if (ctx.adminId) attendees.unshift({ id: ctx.adminId });
     const title = `${ctx.cfg.prefix} VAOPHONG ${Date.now()}`;
     const m = await fixture.createPublishedMeeting(ctx.adminClient, {
@@ -35,13 +35,19 @@ module.exports = {
     const sessions = pre || (await loginVuSessions({ ...ctx, users: ctx.allUsers.slice(0, vus) }));
     const samples = await runConcurrent(sessions, async (s) => {
       const client = makeClient(s);
+      // Phải đọc được cấu hình phiên (quyền vào phòng) VÀ bản ghi họp — thiếu một cái = lỗi
       const cfg = await client.api('GET', `/api/meeting-config/${st.meetingId}`);
       const join = await client.api('GET', `/odata/Meetings/${st.meetingId}`);
-      // một số bản có endpoint join info
-      const ok = cfg.ok || join.ok;
-      return { ok, status: cfg.status || join.status, ms: (cfg.ms || 0) + (join.ms || 0) };
+      const ok = !!(cfg.ok && join.ok);
+      const status = cfg.ok ? join.status : cfg.status;
+      return {
+        ok,
+        status,
+        ms: (cfg.ms || 0) + (join.ms || 0),
+        text: ok ? undefined : `meeting-config=${cfg.status}; odata=${join.status}`,
+      };
     });
-    return { samples, notes: `meetingId=${st.meetingId}` };
+    return { samples, notes: `meetingId=${st.meetingId}; ok chỉ khi cả meeting-config và odata Meetings đều 2xx` };
   },
   async cleanup(ctx, st) {
     if (!st.meetingId) return { skipped: true };

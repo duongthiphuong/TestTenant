@@ -25,6 +25,8 @@ projects/CongDuc/Docs/kiosk_simulator/**/device.pem
 projects/CongDuc/Docs/kiosk_simulator/**/ca.pem
 projects/CongDuc/Docs/kiosk_simulator/**/public-key.pem
 projects/CongDuc/Docs/kiosk_simulator/**/registration.json
+# Cert/PFX/ZIP thiết bị CCU tạo tay — giữ local, không commit
+projects/CongDuc/.local/
 selectors.*.json
 api-map.*.json
 # Dump DOM tho tu `--probe`. Chup nguyen trang sau khi dang nhap nen luon keo theo

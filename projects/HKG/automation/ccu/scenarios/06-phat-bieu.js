@@ -11,7 +11,7 @@ module.exports = {
     const catalog = await fixture.resolveCatalog(ctx.adminClient, ctx.cfg.prefix);
     const from = new Date(Date.now() - 5 * 60e3);
     const to = new Date(Date.now() + 2 * 3600e3);
-    const attendees = ctx.allUsers.filter((u) => u.id).slice(0, 10);
+    const attendees = ctx.allUsers.filter((u) => u.id);
     if (ctx.adminId) attendees.unshift({ id: ctx.adminId });
     const title = `${ctx.cfg.prefix} PHATBIEU ${Date.now()}`;
     const m = await fixture.createPublishedMeeting(ctx.adminClient, {

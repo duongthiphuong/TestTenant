@@ -24,7 +24,7 @@ node run.cjs --all --run --ramp
 node seed-ccu-users.js --purge
 ```
 
-Ramp mặc định: VU **1 → 10 → 25 → 50**. Một mức: `--vus 50` (không `--ramp`).
+Ramp mặc định: VU **1 → 10 → 25 → 50 → 80**. Một mức: `--vus 80` (không `--ramp`).
 
 ## Scenario
 
@@ -45,6 +45,6 @@ Tổng hợp đợt 2026-12-01: `projects/HKG/results/TONG-HOP-CCU-2026-12-01.md
 
 | Fixture | Mục đích | Chịu trách nhiệm | Cờ dọn |
 |---|---|---|---|
-| `qa-ccu-01`…`qa-ccu-50` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp | QA HKG | `node seed-ccu-users.js --purge` |
+| `qa-ccu-01`…`qa-ccu-80` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp | QA HKG | `node seed-ccu-users.js --purge` |
 
 API origin thực tế trên product-qc: `https://imeeting.qchub.vn` (UI `imeeting-qc`).
