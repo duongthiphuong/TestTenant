@@ -1,0 +1,6 @@
+- **E205-OPTIONS** PASS: options=195 ct=Sở Công Thương
+- **E205-ASSIGN** PASS: HTTP 200 · Đơn vị phối hợp trong bước này Chưa làm Sở Công Thương QA-AUTOTEST-RASOAT5-1796183859043 viec phoi hop Cập nhật 02/12/2026 Giao hạn Xem Xóa Xem Sở Công Thương C
+- **E205-COORD-SEE** PASS: HTTP 200
+- **R01-DRIVE** PASS: KN-20261202-2A06608F PUBLIC_DONE
+- **R01-SET-RESULT-PUBLIC** FAIL: ck=PetitionResultIsPublic before=false after=false HTTP 200
+- **CLEANUP** PASS: 2

@@ -1,0 +1,7 @@
+- **DRIVE** PASS: KN-20261202-CA4A9D7D PUBLIC_DONE
+- **R01-HANDLERS** PASS: SetVisibilityPublic=true SetPetitionResultPublic=true
+- **R01-SET-RESULT-PUBLIC** FAIL: before=false after=false HTTP 200 url=https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a254712-94e0-3ec4-8410-b4e03033a829?handler=SetPetitionResultPublic
+- **R01-SET-VIS-PUBLIC** PASS: handler HTTP 200; api HTTP 200; vis false→true
+- **E205-HAS-HANDLER** PASS: AddCoordinator=true
+- **E205-ASSIGN** FAIL: HTTP 200 · Đơn vị phối hợp trong bước này Chưa giao đơn vị phối hợp tại bước này. Giao đơn vị phối hợp Lịch sử chuyển hồ sơ Lịch sử xử lý chi tiết Ban dân chủ giám sát và phản biện xã hội MTTQ tỉnh — chuyển
+- **CLEANUP** PASS: 2
