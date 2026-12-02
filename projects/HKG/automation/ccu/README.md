@@ -3,7 +3,7 @@
 Target: `https://imeeting-qc.qchub.vn` (`env: product-qc`, **không** `prod`).
 
 Admin seed: alias `quantri` trong `projects/HKG/account.md` (gitignore).  
-Pool VU: `qa-ccu-01`…`qa-ccu-300` → `ccu-secrets.local.json` (gitignore).
+Pool VU: `qa-ccu-01`…`qa-ccu-450` → `ccu-secrets.local.json` (gitignore).
 
 ## Luật chạy
 
@@ -26,9 +26,10 @@ node seed-ccu-users.js --purge
 ```
 
 Ramp / ceiling: chỉnh `rampSteps` + `userCount` trong `config.json`, rồi `node run.cjs --scenario 02-vao-phong --run --ramp`.  
-Đợt 2026-12-01 (điều kiện dừng errorRate > 3%): vượt ngưỡng từ **VU=290** (≤3% tới **VU=280**) — xem `TONG-HOP-CCU-CEILING-2026-12-01.md`.
+Ceiling lần lượt: `node find-all-ceilings.cjs --run --from 180 --step 30 --max 300 --skip 02-vao-phong`.
 
-Bậc nhiều phiên (scenario 05): `--meetings 10|20|30` (VU cố định, ví dụ `--vus 80`).
+Bậc nhiều phiên (scenario 05): `--meetings 10|20|30` (VU cố định, ví dụ `--vus 80`).  
+Tìm điểm gãy số phiên: `node find-meeting-ceiling.cjs --run --vus 80 --from 40 --step 10 --max 150`
 
 ## Scenario
 
@@ -42,13 +43,13 @@ Bậc nhiều phiên (scenario 05): `--meetings 10|20|30` (VU cố định, ví 
 | 06 | `scenarios/06-phat-bieu.js` | Phát biểu đồng thời |
 | 07 | `scenarios/07-ghi-chu.js` | Ghi chú đồng thời |
 
-Kết quả: `projects/HKG/results/ccu-<scenario>-<stamp>/RESULT.md`.  
-Tổng hợp: `TONG-HOP-CCU-2026-12-01.md` · `TONG-HOP-CCU-150-VA-NHIEU-PHIEN-2026-12-01.md` · `TONG-HOP-CCU-CEILING-2026-12-01.md`.
+**Báo cáo đọc:** `projects/HKG/results/TONG-HOP-CCU.md` (một file).  
+Bằng chứng thô từng lần chạy: `projects/HKG/results/ccu-<scenario>-<stamp>/` — không cần mở trừ khi đối chứng.
 
 ## Fixture giữ lâu
 
 | Fixture | Mục đích | Chịu trách nhiệm | Cờ dọn |
 |---|---|---|---|
-| `qa-ccu-01`…`qa-ccu-300` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp / ceiling | QA HKG | `node seed-ccu-users.js --purge` |
+| `qa-ccu-01`…`qa-ccu-450` (`QA-AUTOTEST-CCU-*`) | pool CCU xoay ramp / ceiling | QA HKG | `node seed-ccu-users.js --purge` |
 
 API origin thực tế trên product-qc: `https://imeeting.qchub.vn` (UI `imeeting-qc`).

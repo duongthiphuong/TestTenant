@@ -28,6 +28,11 @@ Tóm tắt:
 | 1 | [01-kich-ban-cong-cu.md](./01-kich-ban-cong-cu.md) | `/cong-cu` | Soạn thảo công văn · Lập PA KT-XH · Viết biên bản họp |
 | 2 | [02-kich-ban-ai-studio.md](./02-kich-ban-ai-studio.md) | `/ai-studio` | Tạo ảnh (sửa bôi vàng + giới thiệu) · Tạo slide · HDSD Video · HDSD Nhạc |
 
+## Skill agent
+
+Quy trình chung mọi dự án: `.claude/skills/hdsd-video/SKILL.md`  
+Gọi: «quay video Lumina» / `/hdsd-video Lumina` · `ai-studio` · `both`.
+
 ## Cách chạy lại
 
 ```bash

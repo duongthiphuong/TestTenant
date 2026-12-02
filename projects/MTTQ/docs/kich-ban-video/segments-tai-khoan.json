@@ -1,0 +1,51 @@
+[
+  {
+    "id": "01",
+    "text": "Sau đây là hướng dẫn quản trị tài khoản trên hệ thống.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 400
+  },
+  {
+    "id": "02",
+    "text": "Vào Quản lý danh tính, mở Người dùng.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 500
+  },
+  {
+    "id": "03",
+    "text": "Bấm tạo người dùng mới.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 400
+  },
+  {
+    "id": "04",
+    "text": "Nhập tên đăng nhập và thông tin bắt buộc. Không đọc mật khẩu thành tiếng.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "05",
+    "text": "Gán vai trò phù hợp rồi lưu.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 600
+  },
+  {
+    "id": "06",
+    "text": "Tìm lại người dùng trên danh sách để xác nhận đã tạo.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 500
+  },
+  {
+    "id": "07",
+    "text": "Đó là các bước tạo tài khoản và gán vai. Xin cảm ơn quý vị đã theo dõi.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 400
+  }
+]

@@ -245,6 +245,8 @@ Mỗi quy trình là một file `SKILL.md`. **Đọc nguyên file rồi làm the
 | **log-bug** | log Bug sau khi QA xác nhận (cổng QA) | H | `.claude/skills/log-bug/SKILL.md` |
 | **verify-bug** | dev báo đã fix, cần recheck + regression | H | `.claude/skills/verify-bug/SKILL.md` |
 | **update-knowledge** | kết thúc chu kỳ, chốt lại tri thức | K | `.claude/skills/update-knowledge/SKILL.md` |
+| **hdsd-kich-ban** | viết kịch bản + segments HDSD cho một chức năng (chờ QA duyệt trước khi quay) | K | `.claude/skills/hdsd-kich-ban/SKILL.md` |
+| **hdsd-video** | quay / tái sản xuất video HDSD cho mọi dự án (TTS mặc định Thùy Trang; nhận kịch bản đã duyệt) | K · E | `.claude/skills/hdsd-video/SKILL.md` |
 
 Bốn file tham chiếu mà `gen-testcase` bắt buộc đọc trước:
 - `.claude/skills/gen-testcase/references/test-design-engine.md` — pipeline 11 bước

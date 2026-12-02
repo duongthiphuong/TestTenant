@@ -1,6 +1,6 @@
 ﻿# BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/11/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/12/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -846,3 +846,31 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Evidence:** `results/provinces-filter-case/20261102/` · `results/search-filter-sweep/20261102/BATCH-REPORT.md` + `shots/`
 
 **Recheck 2026-11-23 (Ready For Test · commit 5aba797):** **VERIFIED** case gốc Provinces — `Filter=qa` và `QA` đều **2/2 mục**; `k`/`K` đều **1/1 mục** (PASS **3/3**). Pattern bug cũ (chữ thường → 0) **không còn**. Sweep: Provinces · Wards · PetitionCategories · NotificationManagement PASS; Petitions/Home chưa đọc được count UI (BLOCKED đo). Chứng nhân Reports BLOCKED (URL Filter không áp). Bằng chứng: `results/recheck-buglist/2026-11-23-verify-L69-8583-2026-11-23T03-09-02/`. **Chưa xoá mục** — chờ QA duyệt scope regression rồi chạy sạch.
+
+---
+
+## L-70 · OTP: nút «Gửi lại mã» chờ ~5 phút trong khi Cài đặt ghi 30 giây
+
+**ADO:** [#8898](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8898)
+
+**Nguồn:** run-tc Đăng ký OTP 2026-12-02 · QA xác nhận log · case `DK-DT-03` / quan sát `VerifyActionOtp`  
+**Phân loại:** Application Bug
+
+**Màn hình:**
+- Cấu hình: `/admin/SettingManagement` → tab **OTP** → «Thời gian chờ gửi lại (giây)»
+- Người dùng: `/admin/Account/VerifyActionOtp` (sau Đăng ký) · nút `#cvOtpResendBtn`
+
+**Các bước thực hiện:**
+1. Đăng nhập `admin` → Cài đặt → tab OTP → xác nhận «Thời gian chờ gửi lại» = **30** giây (không đổi nếu đang 30).
+2. Đăng xuất / ẩn danh → Đăng ký tài khoản dân với SĐT hợp lệ → vào màn **Xác nhận OTP**.
+3. Đọc nhãn nút **«Gửi lại mã OTP (…)»** ngay sau khi vừa gửi (không chờ hết phiên).
+
+**Thực tế:** Nút bị `disabled`, nhãn dạng **«Gửi lại mã OTP (04:57)»** / `(04:46)`; HTML có `data-cooldown="297"` (~**5 phút**). Không khớp 30 giây trên Cài đặt.
+
+**Mong muốn:** Khoảng cách gửi lại trên UI **bằng** giá trị Cài đặt OTP (30 giây), hoặc Cài đặt phải hiện đúng thời gian hệ thống đang áp dụng.
+
+**Case:** `DK-DT-03` · **Chạy lại:** Đăng ký → VerifyActionOtp · đối chiếu tab OTP
+
+**Evidence:** `results/doi-sdt-dk-otp/2026-12-02-TONG-HOP-4KT.md` · `results/doi-sdt-dk-otp/2026-12-02-4kt-1796197215683/evidence/DK-BVA-02.png` · `…/DK-DT-01.png` · ảnh tab OTP `probe-ui-*/03-otp-tab.png` · **đã đính #8898:** `03-otp-tab.png` (Cài đặt = 30s) + `DK-BVA-02.png` (Gửi lại 04:57)
+
+**Ghi chú trùng ADO:** #8103 (max 5 OTP/ngày), #8155 (countdown không realtime sau rời màn), #8104 (bổ sung nút Gửi lại) — **khác** triệu chứng «Cài đặt 30s vs chờ ~5 phút».

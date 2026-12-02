@@ -176,7 +176,8 @@ Tạo mới
         ▼
   UBND tỉnh Cao Bằng | UBND tỉnh đánh giá kết quả xử lý của sở ban ngành
   | Đang đánh giá kết quả
-        │  Nhập kết quả, công khai hồ sơ, công khai kết quả
+        │  Nhập kết quả → công khai hồ sơ → công khai kết quả
+        │  (`D-35`: phải CK hồ sơ trước mới CK kết quả được)
         ▼
   Khối Kết quả giải quyết có nội dung vừa nhập; lịch sử có cả hai lần công khai
 

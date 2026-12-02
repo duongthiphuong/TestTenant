@@ -485,3 +485,9 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Chốt:** 2026-10-26 · QA xác nhận theo yêu cầu nghiệm thu
 - **Kết luận:** Testcase `INT02_385` (Nút «Xóa» cạnh file thao tác được bằng bàn phím / phím Tab) được chuyển sang **Skipped** trong đợt nghiệm thu này theo quyết định của QA.
 - **Ảnh hưởng:** Sheet «phân quyền» dòng INT02_385 chuyển sang Skipped; Fail giảm 1.
+
+### D-35 · Công khai kết quả chỉ sau khi đã công khai hồ sơ (2026-12-02)
+- **Chốt:** 2026-12-02 · Phuong (QA)
+- **Câu hỏi gốc:** Rà soát 02/12 thấy toggle «Công khai kết quả» (`PetitionResultIsPublicToggle`) `disabled` ở `PUBLIC_DONE` — có phải bug?
+- **Kết luận:** **Phải bật «Công khai hồ sơ» trước mới bật được «Công khai kết quả».** Toggle kết quả khóa khi hồ sơ chưa công khai là **đúng nghiệp vụ** (UI có tooltip: «Cần bật Công khai hồ sơ trước khi công khai kết quả.»).
+- **Ảnh hưởng:** Case/automation đo `SetPetitionResultPublic` phải có precondition hồ sơ đã công khai; không chấm FAIL chỉ vì toggle disabled khi hồ sơ còn «Không công khai». Xem `not-a-bug.md` mục R-01 đợt 2026-12-02.

@@ -311,3 +311,17 @@ Bằng chứng: `results/phanquyen/202611021116-recheck-l68/`, `…/202611021117
 Lượt chạy `results/phanquyen/202610071258-d23/` (case `INT02_275`) ghi nhận `ADMIN_HDND` tạo tài khoản gán vai `ADMIN_SUPER` thành công (HTTP 200). Trước đó, theo BA trả lời `Q-MTTQ-154` (ngày 07/10), QA đã log bug L-65 vì mong muốn chỉ tạo tài khoản thuộc khối HĐND.
 
 Tuy nhiên, ngày 2026-10-26, Dev Lead (anh Hoàng) xác nhận việc đổi logic để phân quyền tạo người dùng theo từng khối sẽ ảnh hưởng nhiều phần code. Do đó thống nhất giữ phương án cho phép `ADMIN_HDND` và `ADMIN_UBND` tạo người dùng với toàn bộ vai trò (kể cả `ADMIN_SUPER`), không phân theo khối (`RULE-USER-001`, `D-31`). Hành vi này là **đúng thiết kế**, chuyển L-65 sang không phải lỗi và gỡ khỏi `BUG-LIST.md`.
+
+---
+
+## R-01 đợt 2026-12-02 · Toggle «Công khai kết quả» disabled — không phải bug
+
+**Chốt QA:** Phuong, 2026-12-02 · `D-35`.
+
+**Triệu chứng (lượt rà soát):** Ở `PUBLIC_DONE`, toggle `PetitionResultIsPublicToggle` (`form-switch`) bị `disabled`; POST `SetPetitionResultPublic` HTTP 200 nhưng state vẫn `false` / nhãn «Nội bộ». Ban đầu xếp ứng viên Application Bug.
+
+**Lý do không phải bug:** Phải **công khai hồ sơ trước** mới công khai kết quả được. HTML evidence `detail-public-done.html` lúc đo đang «Không công khai» hồ sơ + tooltip «Cần bật Công khai hồ sơ trước khi công khai kết quả.» — khóa toggle là đúng thiết kế.
+
+**Nhãn:** Testcase Issue / Requirement (thiếu precondition), không Application Bug. **Không log ADO.**
+
+Bằng chứng: `results/ra-soat-toan-bo/2026-12-02-ra-soat-chot2-1796183859043/detail-public-done.html`. Lần sau đo: bật hồ sơ → rồi mới assert kết quả.

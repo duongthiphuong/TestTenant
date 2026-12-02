@@ -1,0 +1,121 @@
+[
+  {
+    "id": "01",
+    "text": "Sau đây là hướng dẫn xử lý hồ sơ kiến nghị trên hệ thống. Người xem sẽ tạo hồ sơ và đi tới bước công khai kết quả.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 400
+  },
+  {
+    "id": "02",
+    "text": "Mở Hồ sơ kiến nghị trên menu quản trị.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 500
+  },
+  {
+    "id": "03",
+    "text": "Bấm Tạo mới để lập hồ sơ thủ công.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 400
+  },
+  {
+    "id": "04",
+    "text": "Điền các trường bắt buộc của hồ sơ. Đang nhập yêu cầu trên form.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "05",
+    "text": "Lưu hồ sơ. Hệ thống tạo mã kiến nghị.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 600
+  },
+  {
+    "id": "06",
+    "text": "Mở chi tiết hồ sơ vừa tạo.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 500
+  },
+  {
+    "id": "07",
+    "text": "Ở bước Ban dân chủ, bấm Gửi MTTQ phân loại.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "08",
+    "text": "Tiếp tục chuyển tới HĐND tỉnh theo nút đang hiện trên màn.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "09",
+    "text": "Chuyển tiếp tới UBND tỉnh.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "10",
+    "text": "Giao sở ban ngành xử lý theo nút trên màn.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "11",
+    "text": "Ở bước sở, ghi nhận xử lý rồi gửi đánh giá theo nút đang hiện.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "12",
+    "text": "Ở UBND đánh giá, mở nhập kết quả giải quyết.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 500
+  },
+  {
+    "id": "13",
+    "text": "Nhập nội dung kết quả ngắn. Đã nhập yêu cầu kết quả.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "14",
+    "text": "Công khai hồ sơ trước.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 600
+  },
+  {
+    "id": "15",
+    "text": "Sau đó công khai kết quả.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 600
+  },
+  {
+    "id": "16",
+    "text": "Kiểm khối kết quả giải quyết và lịch sử đã có hai lần công khai.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 500
+  },
+  {
+    "id": "17",
+    "text": "Đó là luồng hồ sơ kiến nghị từ tạo mới tới công khai kết quả. Xin cảm ơn quý vị đã theo dõi.",
+    "voice": "Thùy Trang",
+    "speed": 1.0,
+    "pauseAfterMs": 400
+  }
+]
