@@ -20,9 +20,33 @@ if (!fs.existsSync(AUTH)) {
   console.error('Thiếu everai-auth.json — chạy wait-everai-real-chrome ở Lumina/_video-tools');
   process.exit(1);
 }
+const crypto = require('crypto');
 const SEGMENTS = JSON.parse(fs.readFileSync(path.resolve(__dirname, SEG_FILE), 'utf8'));
 const PREFIX = path.basename(SEG_FILE, '.json').replace(/^segments-/, '');
 fs.mkdirSync(OUT, { recursive: true });
+const META_PATH = path.join(OUT, `${PREFIX}-segments-meta.json`);
+/** Khi PREFIX đổi (phan-1…), vẫn reuse mp3 + meta từ pack gốc nếu textHash khớp — tránh đốt credit */
+const REUSE_PREFIXES = [PREFIX, 'ho-so-kien-nghi', 'ho-so-kien-nghi-phan-1'].filter(
+  (v, i, a) => a.indexOf(v) === i,
+);
+const prevMetaById = (() => {
+  const map = {};
+  for (const pref of REUSE_PREFIXES) {
+    const p = path.join(OUT, `${pref}-segments-meta.json`);
+    try {
+      if (!fs.existsSync(p)) continue;
+      const arr = JSON.parse(fs.readFileSync(p, 'utf8'));
+      for (const m of arr || []) {
+        if (m?.id && !map[m.id]) map[m.id] = m;
+      }
+    } catch (_) {}
+  }
+  return map;
+})();
+
+function textHash(text) {
+  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex').slice(0, 16);
+}
 
 function isGoodMp3(buf) {
   if (!buf || buf.length < 1000) return false;
@@ -121,7 +145,20 @@ async function createAndDownload(page, context, outFile, text) {
     j = JSON.parse(raw);
   } catch (_) {}
   const requestId = j?.request_id || j?.result?.request_id;
-  if (!requestId) throw new Error('create-request fail: ' + raw.slice(0, 200));
+  if (!requestId) {
+    const msg = raw.slice(0, 240);
+    if (j?.error_code === 422 || /422|không đủ credit|credit/i.test(msg)) {
+      const err = new Error('EVERAI_CREDIT_EXHAUSTED: ' + msg + ' — DỪNG, không fallback Google');
+      err.code = 422;
+      throw err;
+    }
+    if (/429|giới hạn|limit/i.test(msg) || j?.error_code === 429) {
+      const err = new Error('RATE_LIMIT: ' + msg);
+      err.code = 429;
+      throw err;
+    }
+    throw new Error('create-request fail: ' + msg);
+  }
   for (let i = 0; i < 40; i++) {
     await page.waitForTimeout(1500);
     const st = await context.request.get(
@@ -170,51 +207,110 @@ async function createAndDownload(page, context, outFile, text) {
 
   const meta = [];
   let prevHash = null;
+  let nReuse = 0;
+  let nGen = 0;
   for (const seg of SEGMENTS) {
     const outFile = path.join(OUT, `${PREFIX}-${seg.id}.mp3`);
+    const th = textHash(seg.text);
     console.log('===', seg.id, seg.text.slice(0, 40));
+    // Copy từ prefix cũ nếu text khớp và file hiện thiếu
+    if (!fs.existsSync(outFile) || !isGoodMp3(fs.readFileSync(outFile))) {
+      const old = prevMetaById[seg.id];
+      const textOk = old && (old.textHash === th || old.text === seg.text);
+      if (textOk) {
+        for (const pref of REUSE_PREFIXES) {
+          const cand = path.join(OUT, `${pref}-${seg.id}.mp3`);
+          if (cand === outFile) continue;
+          if (fs.existsSync(cand) && isGoodMp3(fs.readFileSync(cand))) {
+            let sr = 0;
+            try {
+              sr = Number(
+                execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate', '-of', 'default=nk=1:nw=1', cand], {
+                  encoding: 'utf8',
+                }).trim(),
+              );
+            } catch (_) {}
+            if (sr && sr < 40000) continue;
+            fs.copyFileSync(cand, outFile);
+            console.log('copy-reuse', path.basename(cand), '→', path.basename(outFile));
+            break;
+          }
+        }
+      }
+    }
     if (fs.existsSync(outFile) && isGoodMp3(fs.readFileSync(outFile))) {
-      const buf = fs.readFileSync(outFile);
-      const hash = require('crypto').createHash('sha1').update(buf).digest('hex');
-      if (prevHash && hash === prevHash) {
-        console.warn('reuse file trùng hash — xóa và TTS lại', seg.id);
+      // EverAI Thùy Trang = 44.1kHz/128k; Google gtrans = 24kHz/64k — cấm reuse giọng ngoài
+      let sr = 0;
+      try {
+        sr = Number(
+          execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=sample_rate', '-of', 'default=nk=1:nw=1', outFile], {
+            encoding: 'utf8',
+          }).trim(),
+        );
+      } catch (_) {}
+      const old = prevMetaById[seg.id];
+      const textOk = old && (old.textHash === th || old.text === seg.text);
+      if (sr && sr < 40000) {
+        console.warn('reject non-EverAI sample_rate', sr, seg.id, '— TTS lại');
+        fs.unlinkSync(outFile);
+      } else if (old && !textOk) {
+        console.warn('stale text', seg.id, '— TTS lại (tiết kiệm: chỉ đoạn này)');
         fs.unlinkSync(outFile);
       } else {
-        const duration = ffprobeDuration(outFile);
-        meta.push({ ...seg, file: outFile, duration });
-        prevHash = hash;
-        console.log('reuse', duration.toFixed(2));
-        continue;
+        const buf = fs.readFileSync(outFile);
+        const hash = crypto.createHash('sha1').update(buf).digest('hex');
+        if (prevHash && hash === prevHash) {
+          console.warn('reuse file trùng audio hash — TTS lại', seg.id);
+          fs.unlinkSync(outFile);
+        } else {
+          const duration = ffprobeDuration(outFile);
+          meta.push({ ...seg, file: outFile, duration, textHash: th });
+          prevHash = hash;
+          nReuse += 1;
+          console.log('reuse', duration.toFixed(2), 'sr', sr || '?', textOk ? 'textOk' : 'no-meta-assume-ok');
+          continue;
+        }
       }
     }
     await dismissSwal(page);
     await selectThuyTrang(page);
     let okDup = false;
-    for (let attempt = 1; attempt <= 3 && !okDup; attempt++) {
+    for (let attempt = 1; attempt <= 6 && !okDup; attempt++) {
       const text = seg.text + (attempt > 1 ? ' ' : '');
       if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
-      await createAndDownload(page, context, outFile, text);
+      try {
+        await createAndDownload(page, context, outFile, text);
+      } catch (e) {
+        if (e.code === 429 || /RATE_LIMIT|429|giới hạn/i.test(String(e.message || e))) {
+          const waitMs = Math.min(120000, 15000 * attempt);
+          console.warn(`429 rate limit ${seg.id} — chờ ${Math.round(waitMs / 1000)}s (lần ${attempt}/6)`);
+          await page.waitForTimeout(waitMs);
+          continue;
+        }
+        throw e;
+      }
       const buf = fs.readFileSync(outFile);
-      const hash = require('crypto').createHash('sha1').update(buf).digest('hex');
+      const hash = crypto.createHash('sha1').update(buf).digest('hex');
       if (prevHash && hash === prevHash) {
-        console.warn(`WARN ${seg.id} trùng hash — thử lại ${attempt}/3`);
+        console.warn(`WARN ${seg.id} trùng hash — thử lại ${attempt}/6`);
         continue;
       }
       okDup = true;
       prevHash = hash;
       const duration = ffprobeDuration(outFile);
-      meta.push({ ...seg, file: outFile, duration });
+      meta.push({ ...seg, file: outFile, duration, textHash: th });
+      nGen += 1;
       console.log('ok', duration.toFixed(2));
     }
-    if (!okDup) throw new Error(`TTS ${seg.id} trùng file sau 3 lần`);
-    await page.waitForTimeout(400);
+    if (!okDup) throw new Error(`TTS ${seg.id} thất bại sau nhiều lần (429/trùng hash)`);
+    await page.waitForTimeout(1200);
   }
-  fs.writeFileSync(path.join(OUT, `${PREFIX}-segments-meta.json`), JSON.stringify(meta, null, 2));
+  fs.writeFileSync(META_PATH, JSON.stringify(meta, null, 2));
   const list = path.join(OUT, `${PREFIX}-concat.txt`);
   fs.writeFileSync(list, meta.map((m) => `file '${m.file.replace(/\\/g, '/')}'`).join('\n'));
   const full = path.join(OUT, `${PREFIX}-loi-thoai-thuy-trang.mp3`);
   execFileSync('ffmpeg', ['-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', full], { stdio: 'inherit' });
-  console.log('DONE', full, 'total', meta.reduce((s, m) => s + m.duration, 0).toFixed(2));
+  console.log('DONE', full, 'total', meta.reduce((s, m) => s + m.duration, 0).toFixed(2), `reuse ${nReuse} gen ${nGen}`);
   await browser.close();
 })().catch((e) => {
   console.error(e);

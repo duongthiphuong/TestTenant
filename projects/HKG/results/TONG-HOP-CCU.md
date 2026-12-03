@@ -1,64 +1,53 @@
-# Báo cáo CCU HKG — bản đọc chính
+# Báo cáo CCU HKG
 
-**Đây là file tổng hợp duy nhất cần đọc.** Các thư mục `ccu-*` / `ccu-ceiling-*` chỉ là bằng chứng thô từng lần chạy.
-
-**Nhãn:** OBSERVATION — ngưỡng **3% lỗi** chỉ là điều kiện dừng đo QA, **không** phải SLA sản phẩm.  
-**Môi trường:** `product-qc` · UI `https://imeeting-qc.qchub.vn` · API `https://imeeting.qchub.vn` · admin alias `quantri`.  
-**Pool:** `qa-ccu-01`…`qa-ccu-450` (seed 02/12 loginOk 450/450).  
-**Đợt đo:** 2026-12-01 → 2026-12-02.
+**Môi trường:** product-qc · `https://imeeting-qc.qchub.vn`  
+**Đợt đo:** 01–02/12/2026 · pool 450 user (`qa-ccu-01`…`450`)  
+**Nhãn:** OBSERVATION (chưa có SLA sản phẩm; ngưỡng 3% lỗi chỉ để QA biết khi nào dừng đo)
 
 ---
 
-## 1. Ceiling VU (bảng chính)
+## Hệ chịu được bao nhiêu người?
 
-| Scenario | ≤3% — VU cao nhất đã đo | >3% — VU thấp nhất đã đo | Khoảng chưa khoanh |
-|---|---:|---:|---|
-| 01 Đăng nhập + mở lịch | **400** (0%) | chưa thấy tới 400 | >400 (QA cắt tại 400) |
-| 02 Vào phòng | **280** (0%) | **290** (26,55%) | đã khép (280–290) |
-| 03 Biểu quyết | **80** (0%) | **180** (11,11%) | **(80, 180)** |
-| 04 Mở/tải tài liệu | **210** (0%) | **240** (17,50%) | (210, 240) |
-| 05 Nhiều phiên (VU, 5 phòng) | **210** (0%) | **240** (29,58%) | (210, 240) |
-| 06 Phát biểu | **80** (0%) | **180** (44,44%) | **(80, 180)** |
-| 07 Ghi chú | **270** (0%) | **300** (8,67%) | (270, 300) |
+Mỗi dòng = một việc người dùng làm. Cột giữa = số người chạy cùng lúc vẫn ổn (≤3% lỗi).
 
-### Chi tiết 01 kéo thêm (02/12 chiều)
+| Việc | Ổn tới | Bắt đầu lỗi từ |
+|---|---:|---:|
+| Đăng nhập + mở lịch | **400** | chưa thấy (cắt đo tại 400) |
+| Vào phòng họp | **280** | **290** |
+| Biểu quyết | **80** | **180** (chưa khoanh chặt) |
+| Mở / tải tài liệu | **210** | **240** |
+| Nhiều phòng họp cùng lúc (*) | **210** | **240** |
+| Phát biểu | **80** | **180** (chưa khoanh chặt) |
+| Ghi chú | **270** | **300** |
 
-| VU | ok/n | % lỗi | p95 |
-|---:|---:|---:|---:|
-| 330 | 330/330 | 0% | 2827 ms |
-| 360 | 360/360 | 0% | 7307 ms |
-| 390 | 390/390 | 0% | 6351 ms |
-| 400 | 400/400 | 0% | 3805 ms |
-
-### Chi tiết 02 ramp tinh (01/12)
-
-| VU | ok/n | % lỗi | p95 |
-|---:|---:|---:|---:|
-| 280 | 280/280 | 0% | 17943 ms |
-| 290 | 213/290 | 26,55% | 37658 ms |
+(*) Dòng này đo **số người**, lúc đo đang mở sẵn **5 phòng**. Không phải kết luận «hệ chỉ có 5 phòng».
 
 ---
 
-## 2. Baseline đã đo ổn
+## Hệ chịu được bao nhiêu phòng họp cùng lúc?
 
-| Phạm vi | Kết quả |
-|---|---|
-| VU=**80**, cả 7 scenario (01/12) | **0% lỗi** |
-| Ramp VU **80→150** (01, 02, 05) | **0% lỗi** |
-| Nhiều phiên **10 / 20 / 30** @ VU=80 (01/12) | **0% lỗi** (~8 / 4 / 2–3 người poll mỗi phiên) |
+Câu này đo riêng. Giữ **80 người**, tăng số phòng:
 
----
+| Số phòng cùng lúc | Kết quả |
+|---:|---|
+| 10 | ổn (0% lỗi) |
+| 20 | ổn (0% lỗi) |
+| 30 | ổn (0% lỗi) |
+| trên 30 | **chưa đo** — chưa biết điểm gãy |
 
-## 3. Việc còn mở
-
-1. Ramp tinh **03** và **06** trong **100 → 120 → 150** (khoanh khoảng 80–180).
-2. Ceiling **số phiên** N @ VU cố định (điểm gãy N; baseline mới tới 30 @80).
+→ Tới nay đã chứng minh ổn **ít nhất 30 phòng** @ 80 người. **5 phòng không phải trần.**
 
 ---
 
-## 4. Ghi chú
+## Việc còn làm
 
-- Scenario **05** ở §1 = ceiling **số người** với 5 phiên, không phải trục tăng số phiên.
-- **07:** POST `MeetingPersonalNotes` không mở trên product-qc; đo ghi qua `MeetingEvent` type=1.
-- Cleanup meeting thường `403` trên product-qc.
-- Bằng chứng thô: `projects/HKG/results/ccu-*/` và `ccu-ceiling-*/` — không cần mở trừ khi đối chứng.
+1. Khoanh chặt biểu quyết và phát biểu (đo thêm 100 → 120 → 150 người).
+2. Tìm điểm gãy số phòng (từ 40 trở lên, vẫn 80 người).
+
+---
+
+## Ghi chú kỹ thuật
+
+- Ghi chú: API `MeetingPersonalNotes` không mở trên product-qc → đo qua `MeetingEvent`.
+- Xóa phiên test trên product-qc thường bị `403`.
+- Bằng chứng thô từng lần chạy: `projects/HKG/results/ccu-*/`.

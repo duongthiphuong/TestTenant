@@ -27,13 +27,15 @@ Thứ tự quay khi `both`: ____
 - Tốc độ: ________ (vd 1.0)
 - Cách confirm: đọc nhãn UI + nghe câu mẫu cố định → ghi `speakerConfirm` trong `status.json`
 
-## 4. Luật chuột / sync thoại / gõ
+## 4. Luật chuột / sync thoại / gõ / nhịp / độ sâu
 
-- Overlay chuột: **có** (rõ trên hình + ripple click) — `K-09`
+- Overlay chuột: **có** (icon đủ lớn + ripple); **ẩn cursor OS** — `K-09`
 - Nói ↔ thao tác đồng bộ; chuột chỉ đúng chỗ đang giới thiệu — `K-07`
 - Tốc độ chuột: từ từ vừa phải (~450–700 ms/chặng), không teleport / không quá chậm — `K-22`
 - Textbox demo: gõ từng ký tự trên hình, không `fill()` — `K-23`
-- Thông số lệch mặc định kho (nếu có): độ phân giải / fps / timeout / delay gõ — ghi tại đây
+- Nhịp: giữ màn hết audio; không tua/cắt chờ — `K-24`
+- Độ sâu kịch bản: bắt buộc theo `hdsd-kich-ban` `S-07` / `do-sau-gioi-thieu.md`; chưa PASS → không quay — `K-25`
+- Thông số lệch mặc định kho (nếu có): độ phân giải / fps / timeout / delay gõ / pause — ghi tại đây
 
 ## 5. Data trên hình + cleanup
 

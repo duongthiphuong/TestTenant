@@ -1,0 +1,268 @@
+[
+  {
+    "id": "01",
+    "text": "Hồ sơ kiến nghị giúp tiếp nhận ý kiến người dân, chuyển đúng cơ quan xử lý, đến khi có kết quả và công khai.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 600
+  },
+  {
+    "id": "02",
+    "text": "Mở menu Hồ sơ kiến nghị. Đây là danh sách hồ sơ đang theo dõi.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 600
+  },
+  {
+    "id": "03",
+    "text": "Ô Từ khóa tìm theo mã hồ sơ, điện thoại hoặc người gửi. Đang tìm đúng mã trên danh sách.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "04",
+    "text": "Xóa từ khóa và bấm Lọc để trở về danh sách ban đầu.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "05",
+    "text": "Có thể lọc theo trạng thái, lĩnh vực, địa bàn, đơn vị xử lý và ngày tiếp nhận.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "06",
+    "text": "Hồ sơ vào hệ thống bằng thêm thủ công, import Excel, hoặc người dân gửi từ trang chủ. Chọn Thêm thủ công.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "07",
+    "text": "Tình trạng hồ sơ cho biết hồ sơ đang ở bước nào. Trường này bắt buộc. Đang mở danh sách và chọn Mới tiếp nhận. Giá trị Mới tiếp nhận đã hiện trên ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "08",
+    "text": "Lĩnh vực giúp phân nhóm nội dung kiến nghị. Đang chọn Chưa phân loại, mã L V zero zero. Giá trị đã hiện trên ô lĩnh vực.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "09",
+    "text": "Nguồn hồ sơ ghi kênh tiếp nhận. Đang chọn Tiếp xúc cử tri. Giá trị Tiếp xúc cử tri đã hiện trên ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "10",
+    "text": "Ngày tiếp nhận là ngày hệ thống ghi nhận hồ sơ. Đang để ngày hôm nay. Kiểm tra ngày đã hiện đúng trên ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "11",
+    "text": "Cấp xử lý có cấp tỉnh và cấp xã phường. Đang mở danh sách để xem hai cấp, rồi chọn cấp tỉnh. Giá trị cấp tỉnh đã hiện trên ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "12",
+    "text": "Địa bàn gắn kiến nghị với nơi phát sinh. Đang chọn Phường Thục Phán. Giá trị Phường Thục Phán đã hiện trên ô địa bàn.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "13",
+    "text": "Đơn vị xử lý chính là đơn vị giữ trách nhiệm chính với hồ sơ. Có thể chọn ngay trên form, hoặc để hệ thống gán sau khi lưu. Ở bước này chỉ chỉ vị trí trường.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "14",
+    "text": "Đơn vị phối hợp để thêm đơn vị cùng hỗ trợ xử lý. Đang mở danh sách xem vài đơn vị, rê chuột từng dòng, rồi đóng lại và để trống lúc tạo mới.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "15",
+    "text": "Phần người nêu ý kiến. Có thể chọn ẩn danh trên kênh công khai. Hướng dẫn này không ẩn danh, nên phải nhập đủ các trường bắt buộc bên dưới.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "16",
+    "text": "Người kiến nghị là trường bắt buộc, ghi họ tên người gửi. Đang nhập Nguyễn Văn Thành. Kiểm tra họ tên đã hiện giữa ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "17",
+    "text": "Điện thoại liên hệ. Đang nhập số điện thoại demo trên ô. Tiếp theo là email liên hệ. Đang nhập email demo. Kiểm tra hai ô đã có giá trị.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "18",
+    "text": "Địa chỉ người gửi. Đang nhập Tổ ba, Phường Thục Phán, thành phố Cao Bằng. Kiểm tra địa chỉ đã hiện đủ trên ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "19",
+    "text": "Bạn thuộc đối tượng là trường bắt buộc, chọn nhóm người gửi kiến nghị. Đang mở danh sách, chọn Nông dân. Kiểm tra nhãn Nông dân đã hiện trên ô đối tượng.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1400
+  },
+  {
+    "id": "20",
+    "text": "Nội dung kiến nghị là trường bắt buộc, mô tả sự việc cần phản ánh. Đang nhập phản ánh đường gần chợ bị ngập. Kiểm tra nội dung đã hiện trong khung.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "21",
+    "text": "Đề xuất hướng xử lý, có thể ghi mong muốn của người gửi. Đang nhập đề xuất khảo sát sớm. Kiểm tra đề xuất đã hiện trên ô.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "22",
+    "text": "Đính kèm tệp minh họa cho nội dung kiến nghị. Đang thêm một tệp phụ lục. Kiểm tra tên tệp đã hiện ở vùng đính kèm.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "23",
+    "text": "Kiểm tra thông tin rồi bấm Lưu để tạo hồ sơ.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "24",
+    "text": "Hồ sơ đã có mã. Trang chi tiết gồm thông tin, nội dung, đính kèm và các thao tác xử lý.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "25",
+    "text": "Chỉnh sửa hồ sơ dùng để sửa thông tin đã lưu. Đang mở rồi hủy, không lưu thay đổi.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "26",
+    "text": "Hủy tiếp nhận dùng khi dừng tiếp nhận hồ sơ. Chỉ giới thiệu nút, không xác nhận hủy.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "27",
+    "text": "Giao đơn vị phối hợp để thêm đơn vị hỗ trợ trên hồ sơ đang xử lý.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "28",
+    "text": "Bắt đầu chuyển xử lý. Bấm gửi Mặt trận Tổ quốc phân loại để hồ sơ sang bước phân loại của Mặt trận Tổ quốc.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "29",
+    "text": "Hồ sơ đã chuyển. Đơn vị hoặc trạng thái trên trang chi tiết đã đổi.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "30",
+    "text": "Tiếp tục chuyển sang Hội đồng nhân dân tỉnh theo nút trên màn.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "31",
+    "text": "Chuyển tiếp sang Ủy ban nhân dân tỉnh để giao việc xử lý.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "32",
+    "text": "Ủy ban nhân dân giao sở ngành hoặc đơn vị chuyên môn xử lý theo nút hiện có.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "33",
+    "text": "Tại đơn vị xử lý: tiếp nhận hồ sơ nếu có nút Tiếp nhận, rồi gửi đánh giá kết quả về cấp trên.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "34",
+    "text": "Nhập kết quả giải quyết. Đang gõ kết quả ngắn rồi lưu.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "35",
+    "text": "Phân loại hồ sơ để gắn đúng nhóm trước khi công khai. Đang thao tác phân loại trên đúng nút.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "36",
+    "text": "Công khai hồ sơ trên kênh công khai. Đang bấm Công khai hồ sơ và xác nhận.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "37",
+    "text": "Công khai kết quả sau khi đã có kết quả. Đang bấm Công khai kết quả; chọn gửi thư nếu có.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "38",
+    "text": "Đã đi từ tiếp nhận, chuyển qua Mặt trận Tổ quốc, Hội đồng nhân dân, Ủy ban nhân dân, đến kết quả và công khai. Xin cảm ơn quý vị đã theo dõi.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  }
+]

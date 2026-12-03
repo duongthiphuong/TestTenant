@@ -26,10 +26,13 @@ Khi áp bất kỳ luật nào: **ghi rõ đang theo file nào** (đường dẫ
 | **K-02** | Đọc YEU-CAU đúng dự án + ghi file đang theo |
 | **K-05** | Giọng đã chốt — confirm trước quay |
 | **K-06** | Sửa feedback **gia tăng** — không regenerate cả bộ khi chưa yêu cầu |
-| **K-07** | Nói đến đâu làm đến đó · chuột chỉ đúng chỗ đang nhắc |
-| **K-09** | Overlay chuột luôn rõ |
+| **K-07** | Chuột **tới trước**, thoại sau · chỉ đúng chỗ đang nhắc |
+| **K-09** | Overlay chuột luôn rõ trên hình; **ẩn cursor hệ thống**; không lấy «có mouse.move» thay cho chuột nhìn thấy |
 | **K-22** | Chuột đi từ từ vừa phải (không teleport / không quá chậm) |
 | **K-23** | Gõ từng ký tự vào textbox demo (không `fill`) |
+| **K-24** | Nhịp không nhanh / không qua loa: giữ màn hết audio · `pauseAfterMs` đủ · clip dài được · không tua/cắt chờ |
+| **K-25** | Chỉ quay khi kịch bản đã duyệt (`S-06`) **và** PASS độ sâu `S-07`/`S-08` ([do-sau-gioi-thieu.md](../hdsd-kich-ban/references/do-sau-gioi-thieu.md)) |
+| **K-26** | Vùng giới thiệu gần **giữa màn** (scroll) · form trái→phải/trên→dưới · giá trị trên ô nhìn thấy |
 | **K-03** | Tài khoản từ `account.md` (đúng vai) |
 | **K-15** | Không `QA-AUTOTEST` trên hình trừ khi YEU-CAU cho phép |
 | **K-18** | Không commit secret / `everai-auth.json` |
@@ -95,23 +98,33 @@ node tts-thuy-trang.js segments-<ten>.json
 
 Chỉ TTS lại segment `audio: stale` / hash đổi — không TTS cả file nếu phần còn khớp (`K-06`).
 
+**Tận dụng audio đã có (tiết kiệm credit EverAI) — luật cứng:**
+1. Trước khi TTS: liệt kê mp3 đã có; đoạn **EverAI hợp lệ** (thường 44.1 kHz) + **lời thoại khớp** (textHash / meta) → **reuse**, không gọi create-request.
+2. Chỉ gen: thiếu file · textHash đổi · mp3 giọng ngoài (vd Google 24 kHz) · file hỏng.
+3. **Cấm** `Remove-Item` / xóa hàng loạt toàn bộ `*-NN.mp3` rồi gen từ đầu — trừ khi user/QA **yêu cầu rõ** trong lượt đó.
+4. Resume sau 422/hết credit: giữ đoạn đã `ok`, chỉ tiếp từ đoạn lỗi trở đi; báo số đoạn reuse / gen mới.
+
 **Google chặn Playwright:** Chrome thật + CDP trong `_video-tools` của dự án (nếu có). User đăng nhập trên đúng cửa sổ → «xong». Không bảo login trên cửa sổ bị chặn.
 
 Thiếu EverAI credential → hỏi; **không** bịa, không commit `everai-auth.json` (`K-18`).
+
+**Hết credit / token EverAI (422, giới hạn chuyển đổi):** **DỪNG Phase 1**, báo rõ user (nạp credit hoặc đổi Gmail + login lại CDP). **Cấm** tự chuyển Google TTS / giọng khác trừ khi QA **cho phép rõ trong lượt đó**.
 
 Dự án quay tay / không TTS → bỏ Phase 1.
 
 ---
 
-## Phase 2 — Quay (`K-07`…`K-13`, `K-20`)
+## Phase 2 — Quay (`K-07`…`K-13`, `K-20`, `K-24`, `K-25`)
 
+0. **Cổng trước quay (`K-25`):** `qa` ≥ `approved-script` (`S-06`) và checklist độ sâu `S-07` đã PASS trên kịch bản đang theo. Fail → **không quay**; trả lại `/hdsd-kich-ban … sua` hoặc bảo QA duyệt bản đủ độ sâu.
 1. Thứ tự clip = YEU-CAU khi `both` (`K-13`).
 2. Chạy đúng script record của pack — không bịa script dự án khác.
-3. Trước quay: login đúng vai · warmup · **overlay chuột rõ** · zoom 100% · ẩn thông báo/tab thừa/bookmark.
+3. Trước quay: login đúng vai · warmup · **overlay chuột rõ + ẩn cursor OS** (`K-09`) · zoom 100% · ẩn thông báo/tab thừa/bookmark. Smoke 1 khung: thấy icon overlay.
 4. Trong quay:
-   - Sync thoại ↔ thao tác (`K-07`): nhắc control nào → chuột **đi tới** control đó.
+   - Sync thoại ↔ thao tác (`K-07`/`K-26`): **scroll giữa** → chuột **tới** control → **rồi** thoại → **rồi** click/gõ; nêu giá trị trên ô.
    - Chuột **từ từ vừa phải** (~450–700 ms/chặng) — không nhảy tức thì, không lê >1 s (`K-22`).
    - Textbox demo: **gõ từng ký tự** nhìn thấy; cấm `fill()` (`K-23`).
+   - Nhịp không nhanh / không qua loa (`K-24`): chờ hết audio; tôn trọng `pauseAfterMs`; clip dài OK; không tăng tốc / cắt chờ UI.
    - Silence chờ đúng chỗ (`K-10`); YEU-CAU cấm tải thật → chỉ rê chuột tới Sao chép/tải (`K-20`).
 
 **Thông số mặc định** (YEU-CAU ghi đè): [record-defaults.md](references/record-defaults.md) — 1080p30 · chuột/gõ · timeout **N=15s** · AI/upload **180s**.
@@ -142,8 +155,9 @@ node .claude/skills/hdsd-video/scripts/verify-output.js \
 Checklist:
 
 - [ ] `ffprobe`: có stream **video + audio**, độ phân giải đúng kỳ vọng, duration > 0
-- [ ] So duration video với tổng mp3 clip — lệch quá ngưỡng (±8% hoặc ±2s) → fail theo script
+- [ ] So duration video với tổng mp3 clip — lệch quá ngưỡng (±8% hoặc ±2s) → fail theo script (`K-24` nếu video ngắn bất thường so tổng thoại)
 - [ ] Khung mẫu mỗi **5 s** — rà chữ cấm (`QA-AUTOTEST`, …); OCR nếu có tesseract (thiếu tesseract → WARN, không fail trừ `--require-ocr`)
+- [ ] Khung mẫu: **thấy overlay chuột** trên ít nhất một phần lớn các khung thao tác — không thấy → `record: needs-fix` (`K-09`)
 - [ ] Exit code ≠ 0 → **không** báo bàn giao xong (`K-21`)
 
 Vị trí script (đã chốt): `.claude/skills/hdsd-video/scripts/verify-output.js`.
@@ -205,21 +219,26 @@ Chỉ làm khi user / YEU-CAU bật rõ:
 - Commit `account.md`, `everai-auth.json`, cookie, mật khẩu (`K-18`)
 - Hiện data test cấm trên hình (`K-15`)
 - Quay khi chưa confirm giọng — pack TTS (`K-05`)
-- Báo xong khi `verify-output` fail (`K-21`)
+- Quay khi kịch bản chưa duyệt hoặc chưa PASS độ sâu (`K-25` / `S-06` / `S-07`)
+- Báo xong khi `verify-output` fail (`K-21`) hoặc không thấy chuột trên hình (`K-09`)
 - Regenerate cả bộ khi feedback chỉ một đoạn/clip (`K-06`)
+- Xóa sạch mp3 rồi TTS lại từ đầu khi chưa được yêu cầu — lãng phí credit (`K-06`)
+- Tăng tốc / cắt nhịp để «clip ngắn hơn» khi lời thoại chưa hết (`K-24`)
 
 ---
 
 ## Upstream — kịch bản
 
 Viết / sửa kịch bản + segments: skill **`hdsd-kich-ban`** (`.claude/skills/hdsd-kich-ban/SKILL.md`).  
-Chỉ quay khi QA đã duyệt kịch bản (`S-06`); `status.json` có thể mang `qa: approved-script` từ skill đó.
+Chuẩn độ sâu: `.claude/skills/hdsd-kich-ban/references/do-sau-gioi-thieu.md` (`S-07`).  
+Chỉ quay khi QA đã duyệt kịch bản (`S-06`) **và** độ sâu PASS (`K-25`); `status.json` có thể mang `qa: approved-script` từ skill đó.
 
 ## Tham chiếu
 
 | File | Nội dung |
 |---|---|
-| [checklist.md](references/checklist.md) | Toàn bộ mã luật K-01…K-21 |
+| [checklist.md](references/checklist.md) | Toàn bộ mã luật K-01…K-25 |
+| `../hdsd-kich-ban/references/do-sau-gioi-thieu.md` | Độ sâu giới thiệu (`S-07` / `K-25`) |
 | [record-defaults.md](references/record-defaults.md) | Thông số quay + xử lý lỗi |
 | [status-schema.md](references/status-schema.md) | `status.json` · resume · cache hash |
 | [pack-layout.md](references/pack-layout.md) | Cây thư mục · `-vN` · verify |

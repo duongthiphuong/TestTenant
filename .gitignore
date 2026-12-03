@@ -38,9 +38,12 @@ PROBE-*.json
 *.token
 # EverAI session / Chrome profile (TTS video) — khong commit
 **/everai-auth.json
+**/everai-auth.json.bak*
 **/everai-chrome-ud/
 **/everai-profile/
 **/everai-profile-*/
+# HDSD raw/render nặng — không commit mp4/webm/mp3 tạm
+**/docs/kich-ban-video/output/
 
 # --- Rac cong cu ---
 node_modules/

@@ -16,14 +16,17 @@ Khi áp luật: **ghi rõ đang theo file nào** (đường dẫn `YEU-CAU-…` 
 
 | Mã | Luật |
 |---|---|
-| **K-05** | Giọng đúng chốt (mặc định kho: Thùy Trang) — đã confirm trước quay; fail → abort |
-| **K-06** | Sửa theo feedback: **gia tăng** (đúng clip / đúng segment hash đổi) — không regenerate cả bộ khi chưa yêu cầu |
-| **K-07** | Nói đến đâu làm đến đó — không thao tác trước thoại; giữ màn đến hết audio đoạn; chuột **chỉ đúng** control đang được nhắc |
-| **K-08** | Không đọc dài nội dung đang dán / đang gõ |
-| **K-09** | Overlay chuột **luôn rõ** trên hình (icon + ripple click) — bắt buộc khi quay automation |
+| **K-05** | Giọng đúng chốt (mặc định kho: Thùy Trang / EverAI) — đã confirm trước quay; fail → abort. **Hết credit/token → DỪNG + báo user**; cấm tự fallback Google/giọng khác trừ khi QA cho phép rõ trong lượt |
+| **K-06** | Sửa theo feedback: **gia tăng** (đúng clip / đúng segment hash đổi) — không regenerate cả bộ khi chưa yêu cầu. TTS: **reuse** mp3 EverAI còn khớp lời; chỉ gen thiếu/stale; **cấm** xóa hàng loạt audio để gen lại từ đầu (tiết kiệm credit) |
+| **K-07** | **Chuột tới trước, thoại sau:** trước khi giới thiệu control A, chuột đã **đi tới A**; giữ màn hết audio; không nói A khi chuột còn ở B. Click/gõ A chỉ sau khi thoại đã bắt đầu nhắc A (không click A rồi mới nói) |
+| **K-08** | Không đọc nguyên khối nội dung đang dán / đang gõ — được nhắc **nhãn + ý giá trị** ngắn |
+| **K-09** | Overlay chuột **luôn rõ** trên hình (icon đủ lớn + viền đậm + ripple click); **ẩn cursor hệ thống** khi record — bắt buộc khi quay automation. «Có `mouse.move`» ≠ đã hiện chuột |
 | **K-10** | Silence chờ đúng chỗ (không dồn cuối) khi có chờ AI/upload |
 | **K-22** | Chuột đi tới đích **từ từ, nhìn theo được** (~450–700 ms/chặng) — không teleport, không kéo lê quá chậm (>1 s/chặng trừ YEU-CAU) |
 | **K-23** | Textbox đang demo: **gõ từng ký tự** nhìn thấy trên hình — cấm `fill()` / dán cả khối cho ô đó |
+| **K-24** | Nhịp clip **không bị nhanh / không giới thiệu qua loa**: giữ màn hết audio; tôn trọng `pauseAfterMs`; không tăng tốc / cắt chờ chỉ để rút phút — **clip dài được chấp nhận** |
+| **K-25** | Chỉ quay khi kịch bản đã `approved-script` (`S-06`) **và** PASS checklist độ sâu `S-07`/`S-08` (`hdsd-kich-ban/references/do-sau-gioi-thieu.md`) |
+| **K-26** | Vùng đang giới thiệu phải **gần giữa khung hình** (scrollIntoView / scroll trước khi nói); form điền **trên→dưới**, cùng hàng **trái→phải**; sau chọn/gõ phải để giá trị **nhìn thấy** trên ô trước khi sang cảnh sau |
 
 ## Sản phẩm · phiên bản
 
@@ -49,12 +52,12 @@ Khi áp luật: **ghi rõ đang theo file nào** (đường dẫn `YEU-CAU-…` 
 | Mã | Luật |
 |---|---|
 | **K-20** | Khi YEU-CAU cấm tải thật: chỉ rê chuột tới nút Sao chép / tải — không tải / không mở file ngoài trong clip |
-| **K-21** | Trước bàn giao: chạy verify đầu ra bắt buộc (ffprobe · lệch duration · khung chữ cấm) — fail → không báo xong |
+| **K-21** | Trước bàn giao: chạy verify đầu ra bắt buộc (ffprobe · lệch duration · khung chữ cấm · thấy overlay chuột) — fail → không báo xong |
 
 ### Checklist tick nhanh
 
 - [ ] K-01…K-04 định vị
-- [ ] K-05…K-10 · K-22 · K-23 thoại/chuột/gõ
+- [ ] K-05…K-10 · K-22…K-26 thoại/chuột/gõ/nhịp/giữa màn/cổng độ sâu
 - [ ] K-11…K-14 sản phẩm
 - [ ] K-15…K-19 data/bảo mật
 - [ ] K-20…K-21 sau kết quả / verify
