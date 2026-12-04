@@ -92,10 +92,10 @@
   },
   {
     "id": "14",
-    "text": "Trước hết, mở ô Trạng thái. Trong danh sách có Chưa đọc, Chờ xử lý, Đã đọc, và Đã hoàn thành. Bây giờ chọn Chưa đọc.",
+    "text": "Trước hết, mở ô Trạng thái. Trong bộ lọc có Tất cả, Chưa đọc, và Đã đọc. Bây giờ chọn Chưa đọc.",
     "voice": "Thùy Trang",
     "speed": 0.9,
-    "pauseAfterMs": 1400
+    "pauseAfterMs": 1200
   },
   {
     "id": "15",

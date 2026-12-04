@@ -246,24 +246,28 @@ async function pulseAt(page, x, y) {
   );
 }
 
-async function mouseMoveVisible(page, x, y, steps = 18) {
-  await ensureCursorDom(page);
+async function mouseMoveVisible(page, x, y, steps = 14) {
   await page.mouse.move(x, y, { steps });
-  await pulseAt(page, x, y);
+  await page.evaluate(
+    ({ x, y }) => {
+      if (typeof window.__qaGuideMove === 'function') window.__qaGuideMove(x, y);
+    },
+    { x, y },
+  );
 }
 
 async function mouseClickAt(page, x, y) {
-  await mouseMoveVisible(page, x, y, 16);
-  await sleep(160);
+  await mouseMoveVisible(page, x, y, 12);
+  await sleep(120);
   await pulseAt(page, x, y);
   await page.mouse.down();
-  await sleep(90);
+  await sleep(80);
   await page.mouse.up();
-  await sleep(420);
+  await sleep(350);
 }
 
-async function pointTo(page, loc, holdMs = 500) {
-  await loc.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+async function pointTo(page, loc, holdMs = 350) {
+  await loc.waitFor({ state: 'visible', timeout: 6000 }).catch(() => {});
   await loc
     .evaluate((el) => {
       try {
@@ -271,37 +275,30 @@ async function pointTo(page, loc, holdMs = 500) {
       } catch (_) {}
     })
     .catch(() => {});
-  await sleep(280);
+  await sleep(180);
   const box = await loc.boundingBox().catch(() => null);
   if (box) {
     const x = box.x + box.width / 2;
     const y = box.y + box.height / 2;
-    await mouseMoveVisible(page, x, y, 24);
+    await mouseMoveVisible(page, x, y, 18);
     await sleep(holdMs);
-    await pulseAt(page, x, y);
   }
   return box;
 }
 
-/** Giữ chuột + nháy đều trên đúng control đang giới thiệu */
-async function holdPoint(page, loc, ms = 1600) {
-  const box = await pointTo(page, loc, 400);
+/** Giữ chuột yên trên control — không rung / không nháy liên tục (tránh giật lag) */
+async function holdPoint(page, loc, ms = 800) {
+  const box = await pointTo(page, loc, 250);
   if (!box) return null;
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
-  const t0 = Date.now();
-  let n = 0;
-  while (Date.now() - t0 < ms) {
-    await pulseAt(page, x, y);
-    await page.mouse.move(x + ((n % 2) * 3 - 1.5), y + (((n + 1) % 2) * 2 - 1), { steps: 4 });
-    await sleep(520);
-    n += 1;
-  }
+  await pulseAt(page, x, y); // một lần nháy đầu
+  await sleep(Math.max(200, ms));
   return box;
 }
 
 async function pointClick(page, loc) {
-  const box = await pointTo(page, loc, 450);
+  const box = await pointTo(page, loc, 280);
   if (!box) throw new Error('pointClick: no box');
   await mouseClickAt(page, box.x + box.width / 2, box.y + box.height / 2);
 }
@@ -434,157 +431,186 @@ async function openReportsMenu(page) {
   await mouseMoveVisible(page, 420, 220, 16);
 }
 
-/** Mở dropdown Trạng thái → rê qua đủ 4 giá trị → chọn Chưa đọc */
-async function openStatusShowAllThenChuaDoc(page) {
+/** Syncfusion e-dropdownlist wrap quanh #id */
+function sfWrap(page, selectId) {
+  return page.locator('span.e-ddl').filter({ has: page.locator(`#${selectId}`) }).first();
+}
+
+function escapeRe(s) {
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Mở SF dropdown → rê từng option (yên) → chọn đúng text */
+async function sfOpenShowAndSelect(page, selectId, optionText, { showAll = false } = {}) {
   await ensureCursorDom(page);
-  const scope = main(page);
-  const label = scope.locator('label, .form-label').filter({ hasText: /Trạng thái/i }).first();
-  let trigger = page.locator('.select2-selection, [role=combobox]').first();
-  if (await label.count()) {
-    await holdPoint(page, label, 800);
-    const wrap = label.locator(
-      'xpath=ancestor::*[contains(@class,"form-group") or contains(@class,"mb-3") or contains(@class,"col-") or contains(@class,"mb-")][1]',
-    );
-    const near = wrap.locator('.select2-selection, .form-select, [role=combobox]').first();
-    if (await near.count()) trigger = near;
+  const wrap = sfWrap(page, selectId);
+  if (!(await wrap.count())) {
+    console.warn('SF wrap missing', selectId);
+    return false;
   }
-  if (await trigger.count()) {
-    await holdPoint(page, trigger, 700);
-    await pointClick(page, trigger);
-    await sleep(500);
-  } else {
-    await select2NearLabel(page, /Trạng thái/i, 'Chưa đọc');
-    return;
-  }
-  const names = ['Chưa đọc', 'Chờ xử lý', 'Đã đọc', 'Đã hoàn thành'];
-  for (const name of names) {
-    const opt = page
-      .locator('.select2-results__option, [role=option]')
-      .filter({ hasText: new RegExp(`^\\s*${name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}\\s*$`, 'i') })
-      .first();
-    if (await opt.count()) {
-      await holdPoint(page, opt, 700);
-    } else {
-      const loose = page.locator('.select2-results__option, [role=option]').filter({ hasText: new RegExp(name, 'i') }).first();
-      if (await loose.count()) await holdPoint(page, loose, 700);
+  await holdPoint(page, wrap, 700);
+  await pointClick(page, wrap);
+  await sleep(450);
+  const popup = page.locator('.e-popup-open').last();
+  await popup.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  if (showAll) {
+    const items = popup.locator('.e-list-item');
+    const n = Math.min(8, await items.count());
+    for (let i = 0; i < n; i++) {
+      await holdPoint(page, items.nth(i), 420); // rê chậm từng dòng, không giật
     }
   }
-  const chuaDoc = page
-    .locator('.select2-results__option, [role=option]')
-    .filter({ hasText: /Chưa đọc/i })
+  const opt = popup
+    .locator('.e-list-item')
+    .filter({ hasText: new RegExp(`^\\s*${escapeRe(optionText)}\\s*$`, 'i') })
     .first();
-  if (await chuaDoc.count()) {
-    await holdPoint(page, chuaDoc, 600);
-    await pointClick(page, chuaDoc);
-  } else {
-    await page.keyboard.type('Chưa đọc', { delay: 40 });
-    await sleep(200);
-    await page.keyboard.press('Enter');
+  if (!(await opt.count())) {
+    const loose = popup.locator('.e-list-item').filter({ hasText: new RegExp(escapeRe(optionText), 'i') }).first();
+    if (await loose.count()) {
+      await holdPoint(page, loose, 500);
+      await pointClick(page, loose);
+      await sleep(400);
+      return true;
+    }
+    console.warn('SF option missing', selectId, optionText);
+    await page.keyboard.press('Escape').catch(() => {});
+    return false;
   }
-  await sleep(500);
-  await ensureCursorDom(page);
+  await holdPoint(page, opt, 550);
+  await pointClick(page, opt);
+  await sleep(400);
+  return true;
+}
+
+/** Mở Trạng thái (#AssignmentStatus) — UI thật: Tất cả / Chưa đọc / Đã đọc */
+async function openStatusShowAllThenChuaDoc(page) {
+  const label = main(page).locator('label, .form-label').filter({ hasText: /^Trạng thái$/i }).first();
+  if (await label.count()) await holdPoint(page, label, 600);
+  return sfOpenShowAndSelect(page, 'AssignmentStatus', 'Chưa đọc', { showAll: true });
 }
 
 async function clickTab(page, name) {
   await ensureCursorDom(page);
-  const re = new RegExp(`^\\s*${name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')}\\b`, 'i');
-  const tab = page.locator('.nav-tabs a, .nav-link, [role=tab]').filter({ hasText: re }).first();
-  if (await tab.count()) {
-    await holdPoint(page, tab, 700);
-    await pointClick(page, tab);
-  } else {
-    const any = page.locator('a, button').filter({ hasText: re }).locator('visible=true').first();
-    await holdPoint(page, any, 700);
-    await pointClick(page, any);
+  const re = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  // Tabs Reports: a.cv-al-tabs__link (href /admin/Reports/Create | ?Mailbox=…)
+  let tab = page.locator('a.cv-al-tabs__link').filter({ hasText: re }).first();
+  if (!(await tab.count())) {
+    tab = page.locator('.nav-tabs a, .nav-link, [role=tab], a').filter({ hasText: re }).locator('visible=true').first();
   }
-  await sleep(900);
+  await holdPoint(page, tab, 600);
+  await pointClick(page, tab);
+  await sleep(1200);
   await ensureCursorDom(page);
 }
 
+/** Chọn SF dropdown theo label — map id đúng list vs form Create */
 async function select2NearLabel(page, labelRe, optionText) {
   const scope = main(page);
   const label = scope.locator('label, .form-label').filter({ hasText: labelRe }).first();
-  if (!(await label.count())) {
-    console.warn('select2 label missing', String(labelRe));
+  if (await label.count()) await holdPoint(page, label, 500);
+
+  let selectId = null;
+  if (/Trạng thái/i.test(String(labelRe))) selectId = 'AssignmentStatus';
+  else if (/Mẫu báo cáo/i.test(String(labelRe))) {
+    selectId = (await page.locator('#TemplateCode').count()) ? 'TemplateCode' : 'ReportType';
+  } else if (/Đơn vị/i.test(String(labelRe))) {
+    selectId = (await page.locator('#OwnerOrganizationUnitId').count())
+      ? 'OwnerOrganizationUnitId'
+      : 'OrganizationUnitId';
+  } else if (/Cấp xử lý/i.test(String(labelRe))) selectId = 'HandlingLevels';
+  else if (/Lĩnh vực/i.test(String(labelRe))) selectId = 'CategoryIds';
+
+  if (!selectId || !(await page.locator(`#${selectId}`).count())) {
+    console.warn('SF id missing for', String(labelRe), selectId);
     return false;
   }
-  await holdPoint(page, label, 900);
-  const wrap = label.locator(
-    'xpath=ancestor::*[contains(@class,"form-group") or contains(@class,"mb-3") or contains(@class,"col-") or contains(@class,"mb-")][1]',
-  );
-  const trigger = wrap.locator('.select2-selection, .form-select, [role=combobox]').first();
-  const native = wrap.locator('select').first();
-  if (await trigger.count()) {
-    await pointClick(page, trigger);
-    await sleep(450);
-    const opt = page
-      .locator('.select2-results__option--highlighted, .select2-results__option, [role=option]')
-      .filter({ hasText: new RegExp(optionText, 'i') })
-      .first();
-    if (await opt.count()) {
-      await holdPoint(page, opt, 600);
-      await pointClick(page, opt);
-      await sleep(450);
-      return true;
-    }
-    await page.keyboard.type(String(optionText).slice(0, 12), { delay: 55 });
-    await sleep(350);
-    await page.keyboard.press('Enter');
-    await sleep(400);
-    return true;
+  // Multi-select (Cấp xử lý / Lĩnh vực)
+  if (selectId === 'HandlingLevels' || selectId === 'CategoryIds') {
+    return sfMultiPick(page, selectId, optionText);
   }
-  if (await native.count()) {
-    const box = await native.boundingBox().catch(() => null);
-    if (box) await mouseClickAt(page, box.x + box.width / 2, box.y + box.height / 2);
-    await native.selectOption({ label: new RegExp(optionText, 'i') }).catch(async () => {
-      await native.selectOption({ index: 1 }).catch(() => {});
-    });
-    await sleep(400);
-    return true;
+  return sfOpenShowAndSelect(page, selectId, optionText, { showAll: false });
+}
+
+/** Syncfusion multi-select: mở → chọn 1 option rồi đóng */
+async function sfMultiPick(page, selectId, optionText) {
+  await ensureCursorDom(page);
+  const wrap = page
+    .locator('.e-multiselect, .e-multi-select-wrapper, span.e-ddl')
+    .filter({ has: page.locator(`#${selectId}`) })
+    .first();
+  const fallback = page.locator(`#${selectId}`).locator('xpath=ancestor::*[contains(@class,"e-multiselect") or contains(@class,"e-input-group")][1]');
+  const target = (await wrap.count()) ? wrap : fallback;
+  if (!(await target.count())) {
+    console.warn('SF multi missing', selectId);
+    return false;
   }
-  return false;
+  await holdPoint(page, target, 500);
+  await pointClick(page, target);
+  await sleep(400);
+  const popup = page.locator('.e-popup-open').last();
+  await popup.waitFor({ state: 'visible', timeout: 4000 }).catch(() => {});
+  let opt = popup.locator('.e-list-item').filter({ hasText: new RegExp(escapeRe(optionText), 'i') }).first();
+  if (!(await opt.count())) opt = popup.locator('.e-list-item').nth(1);
+  if (await opt.count()) {
+    await holdPoint(page, opt, 450);
+    await pointClick(page, opt);
+  }
+  await sleep(300);
+  await page.keyboard.press('Escape').catch(() => {});
+  await sleep(250);
+  return true;
 }
 
 async function setPeriodLast30(page) {
   const to = new Date();
   const from = new Date(to.getTime() - 30 * 86400000);
-  const fmt = (d) => d.toISOString().slice(0, 10);
+  const fmt = (d) => {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  };
   const f = fmt(from);
   const t = fmt(to);
-  // Chỉ rê + set value — tránh typeInto trên ô date (dễ treo / readonly)
-  const range = page.locator('#cvPeriodRange').first();
-  const fromEl = page.locator('#PeriodFrom, input[name="PeriodFrom"]').first();
-  const label = page.locator('label, .form-label').filter({ hasText: /Từ ngày|Đến ngày|Kỳ|thời gian/i }).first();
-  if ((await range.count()) && (await range.isVisible().catch(() => false))) {
-    await holdPoint(page, range, 800);
-  } else if ((await fromEl.count()) && (await fromEl.isVisible().catch(() => false))) {
-    await holdPoint(page, fromEl, 800);
-  } else if (await label.count()) {
-    await holdPoint(page, label, 800);
-  } else {
-    await page.mouse.move(900, 420, { steps: 12 });
-    await sleep(500);
+  const label = page.locator('label, .form-label').filter({ hasText: /Khoảng thời gian|Từ ngày|thời gian/i }).first();
+  if (await label.count()) await holdPoint(page, label, 500);
+  const range = page.locator('#cvPeriodRange:visible, #cvReportPeriod:visible').first();
+  if (await range.count()) {
+    await holdPoint(page, range, 600);
+    await pointClick(page, range);
+    await sleep(350);
   }
-  await page.evaluate(
+  // Set qua Syncfusion DateRangePicker nếu có instance
+  const ok = await page.evaluate(
     ({ f, t }) => {
-      const setVal = (el, val) => {
-        if (!el) return;
-        el.removeAttribute?.('readonly');
-        el.value = val;
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-        el.dispatchEvent(new Event('change', { bubbles: true }));
-        if (window.jQuery) window.jQuery(el).val(val).trigger('change');
+      const el =
+        document.querySelector('#cvPeriodRange') ||
+        document.querySelector('#cvReportPeriod');
+      if (!el) return false;
+      const parse = (s) => {
+        const [dd, mm, yyyy] = s.split('/').map(Number);
+        return new Date(yyyy, mm - 1, dd);
       };
-      setVal(document.querySelector('#PeriodFrom'), f);
-      setVal(document.querySelector('input[name="PeriodFrom"]'), f);
-      setVal(document.querySelector('#PeriodTo'), t);
-      setVal(document.querySelector('input[name="PeriodTo"]'), t);
-      const r = document.querySelector('#cvPeriodRange');
-      if (r) setVal(r, `${f} - ${t}`);
+      const inst = el.ej2_instances && el.ej2_instances[0];
+      if (inst && typeof inst.value !== 'undefined') {
+        try {
+          inst.value = [parse(f), parse(t)];
+          if (typeof inst.dataBind === 'function') inst.dataBind();
+          return true;
+        } catch (_) {}
+      }
+      el.value = `${f} - ${t}`;
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      el.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
     },
     { f, t },
   );
-  await sleep(700);
+  await sleep(500);
+  // Đóng popup calendar nếu còn mở
+  await page.keyboard.press('Escape').catch(() => {});
+  await sleep(300);
+  if (!ok) console.warn('period set failed');
 }
 
 async function clickBtn(page, nameRe) {
@@ -612,7 +638,7 @@ async function clickBtn(page, nameRe) {
   const ADMIN_PASS = loadAdminPass();
   const videoDir = path.join(OUT, `_raw-bao-cao-${STAMP}`);
   fs.mkdirSync(videoDir, { recursive: true });
-  const browser = await chromium.launch({ headless: true, slowMo: 50, ignoreHTTPSErrors: true });
+  const browser = await chromium.launch({ headless: true, slowMo: 20, ignoreHTTPSErrors: true });
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 },
     locale: 'vi-VN',
@@ -746,26 +772,20 @@ async function clickBtn(page, nameRe) {
     );
     timings.push(
       await sync('15', async () => {
-        await select2NearLabel(page, /Mẫu báo cáo/i, 'Tổng hợp');
-        await sleep(500);
+        const lab = main(page).locator('label, .form-label').filter({ hasText: /Mẫu báo cáo/i }).first();
+        if (await lab.count()) await holdPoint(page, lab, 500);
+        await sfOpenShowAndSelect(page, 'ReportType', 'Tổng hợp', { showAll: true });
+        await sleep(300);
       }),
     );
     timings.push(
       await sync('16', async () => {
-        const ok = await select2NearLabel(page, /Đơn vị lập/i, 'tỉnh');
-        if (!ok) {
-          const lab = page.locator('label').filter({ hasText: /Đơn vị lập/i }).first();
-          if (await lab.count()) {
-            await holdPoint(page, lab, 700);
-            await pointClick(page, lab);
-            await sleep(350);
-            await page.keyboard.press('ArrowDown');
-            await sleep(250);
-            await page.keyboard.press('Enter');
-            await sleep(400);
-          }
-        }
-        await sleep(400);
+        const lab = main(page).locator('label, .form-label').filter({ hasText: /Đơn vị lập/i }).first();
+        if (await lab.count()) await holdPoint(page, lab, 500);
+        // Chọn đơn vị thật trên UI (probe: HĐND tỉnh…)
+        const ok = await sfOpenShowAndSelect(page, 'OrganizationUnitId', 'HĐND tỉnh', { showAll: false });
+        if (!ok) await sfOpenShowAndSelect(page, 'OrganizationUnitId', 'Ban dân chủ', { showAll: false });
+        await sleep(300);
       }),
     );
     timings.push(
@@ -885,14 +905,14 @@ async function clickBtn(page, nameRe) {
     );
     timings.push(
       await sync('30', async () => {
-        await select2NearLabel(page, /Đơn vị báo cáo/i, 'tỉnh');
-        await sleep(400);
+        await select2NearLabel(page, /Đơn vị báo cáo/i, 'Ban dân chủ');
+        await sleep(300);
       }),
     );
     timings.push(
       await sync('31', async () => {
         await select2NearLabel(page, /Mẫu báo cáo/i, 'Tổng hợp');
-        await sleep(400);
+        await sleep(300);
       }),
     );
     timings.push(
@@ -902,32 +922,14 @@ async function clickBtn(page, nameRe) {
     );
     timings.push(
       await sync('33', async () => {
-        const ok = await select2NearLabel(page, /Cấp xử lý/i, 'Tỉnh');
-        if (!ok) {
-          const lab = page.locator('label').filter({ hasText: /Cấp xử lý/i }).first();
-          if (await lab.count()) {
-            await holdPoint(page, lab, 700);
-            await pointClick(page, lab);
-            await page.keyboard.press('ArrowDown');
-            await page.keyboard.press('Enter');
-          }
-        }
-        await sleep(400);
+        await select2NearLabel(page, /Cấp xử lý/i, 'Tỉnh');
+        await sleep(300);
       }),
     );
     timings.push(
       await sync('34', async () => {
-        const ok = await select2NearLabel(page, /Lĩnh vực/i, '.');
-        if (!ok) {
-          const lab = page.locator('label').filter({ hasText: /Lĩnh vực/i }).first();
-          if (await lab.count()) {
-            await holdPoint(page, lab, 700);
-            await pointClick(page, lab);
-            await page.keyboard.press('ArrowDown');
-            await page.keyboard.press('Enter');
-          }
-        }
-        await sleep(400);
+        await select2NearLabel(page, /Lĩnh vực/i, 'Chưa phân loại');
+        await sleep(300);
       }),
     );
     timings.push(
