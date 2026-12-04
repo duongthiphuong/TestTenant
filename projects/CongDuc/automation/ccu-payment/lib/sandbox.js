@@ -2,34 +2,72 @@
 const { chromium } = require('playwright');
 const { loadAlias } = require('./config');
 
-async function openSandboxSession(cfg) {
+async function loginSandboxPage(page, cfg) {
   const cred = loadAlias(cfg, cfg.sandboxAlias || 'vtb_sim_admin');
-  const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ ignoreHTTPSErrors: true });
-  const page = await context.newPage();
   await page.goto(cfg.sandboxUrl + '/Account/Login', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.locator('input[type=text], input[name*=User]').first().fill(cred.user);
   await page.locator('input[type=password]').first().fill(cred.pass);
   await page.getByRole('button', { name: /log in|đăng nhập|login/i }).first().click();
   await page.waitForLoadState('domcontentloaded');
   await page.waitForTimeout(800);
+}
+
+/**
+ * Đọc client đang chọn trên Home (client mặc định của simulator).
+ */
+async function discoverDefaultClient(cfg) {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ ignoreHTTPSErrors: true });
+  const page = await context.newPage();
+  try {
+    await loginSandboxPage(page, cfg);
+    await page.goto(cfg.sandboxUrl + '/', { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await page.waitForTimeout(600);
+    let clientId = '';
+    let clientName = '';
+    if (await page.locator('#client-switcher').count()) {
+      const selected = await page.locator('#client-switcher').evaluate((el) => {
+        const o = el.options[el.selectedIndex];
+        return o ? { value: o.value, text: (o.textContent || '').trim() } : null;
+      });
+      if (selected) {
+        clientId = selected.value;
+        clientName = selected.text || 'Client mặc định';
+      }
+    }
+    if (!clientName) {
+      const body = await page.locator('body').innerText();
+      const m = body.match(/CLIENT ĐANG XEM\s*\n?\s*([^\n]+)/i);
+      clientName = (m && m[1].trim()) || 'Client mặc định';
+    }
+    return { clientId, clientName, url: page.url() };
+  } finally {
+    await browser.close();
+  }
+}
+
+async function openSandboxSession(cfg) {
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ ignoreHTTPSErrors: true });
+  const page = await context.newPage();
+  await loginSandboxPage(page, cfg);
 
   const clientId = cfg.sandboxClientId;
-  await page.goto(`${cfg.sandboxUrl}/?clientId=${clientId}`, {
-    waitUntil: 'domcontentloaded',
-    timeout: 30000,
-  });
+  const home = clientId ? `${cfg.sandboxUrl}/?clientId=${clientId}` : `${cfg.sandboxUrl}/`;
+  await page.goto(home, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await ensureClient(page, cfg);
   const body = await page.locator('body').innerText();
-  const clientOk = new RegExp(cfg.sandboxClientName || 'Công Đức QC', 'i').test(body);
+  const want = cfg.sandboxClientName || 'Client mặc định';
+  const clientOk = new RegExp(want.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(body);
   if (!clientOk) {
     await browser.close();
-    throw new Error(`Sandbox chưa chọn được client «${cfg.sandboxClientName}»`);
+    throw new Error(`Sandbox chưa chọn được client «${want}»`);
   }
   return { browser, context, page, clientId, clientOk };
 }
 
 async function ensureClient(page, cfg) {
+  if (!cfg.sandboxClientId) return;
   if (!(await page.locator('#client-switcher').count())) return;
   const current = await page.locator('#client-switcher').inputValue().catch(() => '');
   if (current === cfg.sandboxClientId) return;
@@ -250,6 +288,7 @@ async function closeWorkers(bundle) {
 module.exports = {
   openSandboxSession,
   ensureClient,
+  discoverDefaultClient,
   postBalanceOnce,
   verifyTransactionMarker,
   payInvoiceOnce,

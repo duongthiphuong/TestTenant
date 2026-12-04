@@ -1,7 +1,8 @@
-# CongDuc CCU payment — product-QC (v2)
+# CongDuc CCU payment — product-QC (v3 · bàn tiếp nhận)
 
 Target: `https://congduc-qc.qchub.vn` (`env: product-qc`, **không** prod).  
-Sandbox: `https://vietinbank-simulator.ddns.me` — Client **Công Đức QC** (preflight bắt buộc).
+Entry: **`/tiep-nhan-cong-duc`** → `POST /tiep-nhan-cong-duc/confirm-transfer` (QR Transfer).  
+Sandbox: `https://vietinbank-simulator.qchub.vn` — **client mặc định** (preflight discover + assert).
 
 **Nhãn:** mọi kết quả **OBSERVATION** — không SLA / không PASS-FAIL tải.  
 Prefix: `QA-AUTOTEST-PAY-CCU`. Credential chỉ trong `account.md` (gitignore).
@@ -10,11 +11,12 @@ Prefix: `QA-AUTOTEST-PAY-CCU`. Credential chỉ trong `account.md` (gitignore).
 
 | ID | Nghiệp vụ |
 |---|---|
-| `01-qr-cong-duc` | Tạo QR (lập lệnh thu) |
+| `01-qr-cong-duc` | Tạo QR qua bàn tiếp nhận (`confirm-transfer`) |
 | `02-ck-truc-tiep` | CK thẳng STK — tầng L1/L2/L3 |
 | `02b-ck-unmatched` | CK thẳng cố ý không khớp → Unmatched |
-| `03-qr-roi-thanh-toan` | QR rồi Pay đúng bill (`custCode`/`intentId`, **không** khớp amount) |
+| `03-qr-roi-thanh-toan` | QR bàn tiếp nhận rồi Pay đúng bill (`custCode`/`intentId`) |
 | `03b-double-pay` | Pay 2 lần cùng bill (VU thấp, tách ramp) |
+| `smoke-functional-tiep-nhan` | Smoke chức năng A1–A4 (auto-pay bật/tắt + restore) |
 
 ## Profiles (`--profile`)
 
@@ -25,7 +27,7 @@ Prefix: `QA-AUTOTEST-PAY-CCU`. Credential chỉ trong `account.md` (gitignore).
 | `spike` | 1-shot đồng thời — **ghi rõ spike**, không gọi là CCU giữ tải |
 | `soak` | Giữ VU + thời lượng (`--soak-minutes`), có think-time |
 
-Tham số: `--rounds` (mặc định 3) · `--vus` · `--hold-seconds` · `--settle-timeout` · `--poll-interval` · `--autopay` (03) · `--think-time` · `--soak-minutes`.
+Tham số: `--rounds` · `--vus` · `--hold-seconds` · `--settle-timeout` · `--poll-interval` · `--autopay` (03) · `--think-time` · `--soak-minutes` · `--skip-window-gate`.
 
 ## Outcome
 
@@ -37,12 +39,14 @@ Thống kê: n, ok, error rate, median, p90, p95 (**chỉ khi n≥20**), max, th
 ```powershell
 cd projects/CongDuc/automation/ccu-payment
 node selftest.cjs
-node selftest.cjs --live
+node selftest.cjs --live --skip-window-gate
+node scenarios/smoke-functional-tiep-nhan.js
 node run.cjs --scenario 01-qr-cong-duc --run --profile smoke --vus 3 --rounds 3
-node run.cjs --scenario 02-ck-truc-tiep --run --profile smoke --vus 3 --rounds 3
-node run.cjs --scenario 02b-ck-unmatched --run --profile smoke --vus 3 --rounds 3
+node run.cjs --scenario 01-qr-cong-duc --run --profile ramp
 node run.cjs --scenario 03-qr-roi-thanh-toan --run --profile smoke --vus 3 --rounds 3
 ```
 
 Kết quả: `projects/CongDuc/results/ccu-pay-<scenario>-<stamp>/RESULT.md`.  
 Template: `projects/CongDuc/results/REPORT-TEMPLATE-CCU-PAY.md`.
+
+**Auto-pay:** snapshot trước / restore sau (D-05). Pay thủ công → tắt; happy auto → bật có chủ đích.

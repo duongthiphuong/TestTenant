@@ -2,10 +2,25 @@
 
 async function readAutopayState(page) {
   const body = await page.locator('body').innerText();
-  const block = body.match(/TỰ ĐỘNG[\s\S]{0,80}(Bật|Tắt|Đang bật)/i);
-  const label = block ? block[1] : /Tự thanh toán sau khi tạo QR/i.test(body) ? 'unknown' : 'Tắt';
-  const enabled = /bật/i.test(label);
-  return { enabled, label, snippet: body.slice(0, 200) };
+  // View mode: «Tự động thanh toán … KHI TẠO QR … Bật/Tắt»
+  const block = body.match(/Tự động thanh toán[\s\S]{0,120}?(Bật|Tắt|Đang bật)/i);
+  let label = block ? block[1] : null;
+  let enabled = label ? /bật/i.test(label) : null;
+
+  // Edit mode checkbox
+  const box = page.locator('#Input_AutoPayEnabled');
+  if (await box.count()) {
+    const checked = await box.isChecked().catch(() => null);
+    if (checked != null) {
+      enabled = checked;
+      label = checked ? 'Bật' : 'Tắt';
+    }
+  }
+  if (enabled == null) {
+    enabled = /TỰ ĐỘNG[\s\S]{0,40}Bật/i.test(body);
+    label = enabled ? 'Bật' : 'Tắt';
+  }
+  return { enabled: !!enabled, label: label || (enabled ? 'Bật' : 'Tắt'), snippet: body.slice(0, 240) };
 }
 
 async function gotoSettings(cfg, page) {
@@ -13,23 +28,35 @@ async function gotoSettings(cfg, page) {
     waitUntil: 'domcontentloaded',
     timeout: 30000,
   });
+  await page.waitForTimeout(400);
+}
+
+async function enterEditMode(page) {
+  const box = page.locator('#Input_AutoPayEnabled');
+  if ((await box.count()) && (await box.isVisible().catch(() => false))) return true;
+  const edit = page.getByRole('button', { name: /Chỉnh sửa/i }).first();
+  if (await edit.count()) {
+    await edit.click();
+    await page.waitForTimeout(600);
+  }
+  return (await box.count()) > 0;
 }
 
 async function trySetAutopay(page, enable) {
-  const lab = page.getByText(/Tự động thanh toán|Tự thanh toán sau khi tạo QR/i).first();
-  if (await lab.count()) await lab.click({ force: true }).catch(() => {});
-  const boxes = page.locator('input[type=checkbox]');
-  const n = await boxes.count();
-  for (let i = 0; i < n; i++) {
-    const box = boxes.nth(i);
-    const checked = await box.isChecked().catch(() => null);
-    if (checked == null) continue;
-    if (enable && !checked) await box.check({ force: true }).catch(() => box.click({ force: true }));
-    if (!enable && checked) await box.uncheck({ force: true }).catch(() => box.click({ force: true }));
-  }
-  const save = page.getByRole('button', { name: /Lưu/i }).first();
-  if (await save.count()) await save.click().catch(() => {});
-  await page.waitForTimeout(800);
+  const okEdit = await enterEditMode(page);
+  if (!okEdit) throw new Error('Không mở được form Chỉnh sửa Settings (AutoPay)');
+
+  const box = page.locator('#Input_AutoPayEnabled');
+  await box.waitFor({ state: 'visible', timeout: 10000 });
+  const checked = await box.isChecked();
+  if (enable && !checked) await box.check({ force: true });
+  if (!enable && checked) await box.uncheck({ force: true });
+
+  const save = page.getByRole('button', { name: /Lưu cấu hình|Lưu/i }).first();
+  if (!(await save.count())) throw new Error('Không thấy nút Lưu cấu hình');
+  await save.click();
+  await page.waitForLoadState('domcontentloaded').catch(() => null);
+  await page.waitForTimeout(1000);
 }
 
 /**
@@ -43,6 +70,15 @@ async function snapshotAutopay(cfg, page) {
 async function enableAutopay(cfg, page) {
   const before = await snapshotAutopay(cfg, page);
   if (!before.enabled) await trySetAutopay(page, true);
+  await gotoSettings(cfg, page);
+  const after = await readAutopayState(page);
+  return { before, after };
+}
+
+async function disableAutopay(cfg, page) {
+  const before = await snapshotAutopay(cfg, page);
+  if (before.enabled) await trySetAutopay(page, false);
+  await gotoSettings(cfg, page);
   const after = await readAutopayState(page);
   return { before, after };
 }
@@ -53,8 +89,15 @@ async function restoreAutopay(cfg, page, before) {
   if (before && before.enabled !== now.enabled) {
     await trySetAutopay(page, !!before.enabled);
   }
+  await gotoSettings(cfg, page);
   const restored = await readAutopayState(page);
   return { before, restored };
 }
 
-module.exports = { readAutopayState, snapshotAutopay, enableAutopay, restoreAutopay };
+module.exports = {
+  readAutopayState,
+  snapshotAutopay,
+  enableAutopay,
+  disableAutopay,
+  restoreAutopay,
+};

@@ -21,6 +21,8 @@ runScenario({
   name: 'Tạo QR rồi thanh toán đúng bill (correlate custCode/intentId)',
   ccuLabel: 'OBSERVATION · QR→Pay (ceiling; bỏ chứng minh tiền vào)',
   async setup(cfg, { stepsPlan, runId, opts, settleTimeoutMs, pollIntervalMs }) {
+    const { ensureProductSession } = require('../lib/product');
+    await ensureProductSession(cfg);
     const maxVus = Math.max(...stepsPlan);
     bundle = await createPayWorkers(cfg, maxVus);
     const ctx = {
@@ -121,14 +123,14 @@ runScenario({
   },
   notes(ctx, samples) {
     const payOk = samples.filter((s) => s.outcome === 'OK' || s.tPayOk).length;
-    return `correlate=custCode via donorName; ceilingMode=payOnly (skip Penny/L3); payOk=${payOk}; autopay=${!!(ctx.opts && ctx.opts.autopay)}`;
+    return `entry=/tiep-nhan-cong-duc confirm-transfer; correlate=custCode via donorName; ceilingMode=payOnly (skip Penny/L3); payOk=${payOk}; autopay=${!!(ctx.opts && ctx.opts.autopay)}`;
   },
   async cleanup() {
     return {
       mode: 'sandbox-ledger+qr-expire',
       createdCount: inventory.length,
       inventory: inventory.slice(0, 50),
-      howToClean: 'QR hết hạn ~15 phút; Transactions giữ trên sandbox theo client Công Đức QC.',
+      howToClean: 'QR hết hạn ~15 phút; Transactions giữ trên sandbox theo client mặc định.',
       verifiedGone: false,
     };
   },
@@ -145,6 +147,9 @@ runScenario({
       } catch (_) {}
       autopaySession = null;
     }
+    try {
+      require('../lib/product').clearProductSession();
+    } catch (_) {}
     if (ctx && bundle) ctx.browserNote = bundle.note;
     await closeWorkers(bundle);
     bundle = null;

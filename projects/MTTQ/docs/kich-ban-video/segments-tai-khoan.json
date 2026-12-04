@@ -1,51 +1,170 @@
 [
   {
     "id": "01",
-    "text": "Sau đây là hướng dẫn quản trị tài khoản trên hệ thống.",
+    "text": "Quản trị tài khoản dùng để tạo người dùng hệ thống, gán vai trò và đơn vị, để cán bộ đăng nhập làm việc. Sau hướng dẫn này sẽ tạo được một tài khoản demo, gán vai xem, rồi sửa lại thông tin trên danh sách.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 400
+    "speed": 1,
+    "pauseAfterMs": 900
   },
   {
     "id": "02",
-    "text": "Vào Quản lý danh tính, mở Người dùng.",
+    "text": "Mở menu Quản lý danh tính, chọn Người dùng. Đây là danh sách tài khoản đang quản lý.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 500
-  },
-  {
-    "id": "03",
-    "text": "Bấm tạo người dùng mới.",
-    "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 400
-  },
-  {
-    "id": "04",
-    "text": "Nhập tên đăng nhập và thông tin bắt buộc. Không đọc mật khẩu thành tiếng.",
-    "voice": "Thùy Trang",
-    "speed": 1.0,
+    "speed": 1,
     "pauseAfterMs": 800
   },
   {
-    "id": "05",
-    "text": "Gán vai trò phù hợp rồi lưu.",
+    "id": "03",
+    "text": "Góc trên có nút Tạo người dùng mới để thêm tài khoản. Bên cạnh còn Nhập và Xuất khi cần đưa dữ liệu hàng loạt.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 600
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "04",
+    "text": "Ô tìm và bộ lọc giúp tìm theo tên đăng nhập, vai trò, đơn vị tổ chức, số điện thoại, email và khoảng ngày tạo hoặc sửa.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "05",
+    "text": "Bấm Tạo người dùng mới để mở form thêm tài khoản.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
   },
   {
     "id": "06",
-    "text": "Tìm lại người dùng trên danh sách để xác nhận đã tạo.",
+    "text": "Form tạo có ba mục: Thông tin người dùng, Vai trò và Đơn vị. Bắt đầu từ Thông tin người dùng.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 500
+    "speed": 1,
+    "pauseAfterMs": 1200
   },
   {
     "id": "07",
-    "text": "Đó là các bước tạo tài khoản và gán vai. Xin cảm ơn quý vị đã theo dõi.",
+    "text": "Tiếp theo là ô Tên đăng nhập, trường bắt buộc. Ô này là tài khoản dùng để đăng nhập; bỏ trống thì không lưu được. Đang nhập tên đăng nhập demo.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 400
+    "speed": 1,
+    "pauseAfterMs": 1600
+  },
+  {
+    "id": "08",
+    "text": "Tiếp theo là ô Tên. Ô này không bắt buộc, ghi tên gọi của người dùng. Đang nhập Minh.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "09",
+    "text": "Tiếp theo là ô Họ. Ô này không bắt buộc. Đang nhập Nguyễn.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "10",
+    "text": "Tiếp theo là ô Mật khẩu, trường bắt buộc để đăng nhập lần đầu. Đang nhập mật khẩu.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1400
+  },
+  {
+    "id": "11",
+    "text": "Tiếp theo là ô Địa chỉ email, trường bắt buộc. Đang nhập email demo.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1500
+  },
+  {
+    "id": "12",
+    "text": "Tiếp theo là ô Địa chỉ. Ô này không bắt buộc. Đang nhập địa chỉ.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "13",
+    "text": "Tiếp theo là ô Số điện thoại. Ô này không bắt buộc, dùng để liên hệ. Đang nhập số điện thoại demo.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1300
+  },
+  {
+    "id": "14",
+    "text": "Các tùy chọn phía dưới: Tích cực để tài khoản được dùng; Email đã xác nhận để xác nhận hộp thư. Đang để Tích cực và Email đã xác nhận ở trạng thái bật; không khóa tài khoản; không bắt buộc đổi mật khẩu lần sau; không tick xác nhận số điện thoại.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1800
+  },
+  {
+    "id": "15",
+    "text": "Chuyển sang mục Vai trò để gán quyền làm việc cho tài khoản.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "16",
+    "text": "Danh sách vai trò cho biết tài khoản thuộc nhóm nào trên hệ thống. Đang chọn VIEWER_TINH — vai xem cấp tỉnh, phù hợp tài khoản chỉ xem. Ô vai trò đang thể hiện đã chọn VIEWER_TINH.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1800
+  },
+  {
+    "id": "17",
+    "text": "Chuyển sang mục Đơn vị để gắn tài khoản với đơn vị tổ chức.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 900
+  },
+  {
+    "id": "18",
+    "text": "Đơn vị tổ chức cho biết phạm vi dữ liệu người dùng nhìn thấy. Đang chọn một đơn vị trên danh sách.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1500
+  },
+  {
+    "id": "19",
+    "text": "Đã điền đủ thông tin cần thiết. Bấm Lưu để tạo tài khoản.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1400
+  },
+  {
+    "id": "20",
+    "text": "Tài khoản đã có trên danh sách. Đang tìm đúng tên đăng nhập vừa tạo.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1400
+  },
+  {
+    "id": "21",
+    "text": "Dòng tài khoản hiện tên đăng nhập và vai trò đã gán.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "22",
+    "text": "Chỉnh sửa dùng để đổi thông tin đã lưu. Đang mở sửa tài khoản này.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "23",
+    "text": "Đang sửa số điện thoại rồi lưu.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1500
+  },
+  {
+    "id": "24",
+    "text": "Đã tạo tài khoản, gán vai VIEWER_TINH, gắn đơn vị và sửa lại thông tin trên danh sách. Xin cảm ơn quý vị đã lắng nghe.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
   }
 ]

@@ -97,8 +97,10 @@ async function runScenario(def, argv = process.argv.slice(2)) {
     profile: opts.profile,
     fingerprint: {
       productUrl: cfg.baseUrl,
+      entryPath: cfg.entryPath || '/tiep-nhan-cong-duc',
       sandboxUrl: cfg.sandboxUrl,
       sandboxClient: cfg.sandboxClientName,
+      sandboxClientId: cfg.sandboxClientId,
       pennyUrl: cfg.pennyUrl,
       env: cfg.env,
       time: new Date().toISOString(),

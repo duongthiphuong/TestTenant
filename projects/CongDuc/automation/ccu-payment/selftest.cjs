@@ -4,7 +4,7 @@ const { spawnSync } = require('child_process');
 const { loadConfig, assertLoadGates, loadAlias } = require('./lib/config');
 const { summarizeLatencies } = require('./lib/metrics');
 const { classifySample } = require('./lib/classify');
-const { createQrDonation } = require('./lib/product');
+const { createQrDonation, clearProductSession } = require('./lib/product');
 const { assertSandboxClient } = require('./lib/preflight');
 
 function ok(name) {
@@ -26,8 +26,13 @@ async function main() {
   const cfg = loadConfig();
   if (!cfg.baseUrl.includes('congduc-qc')) throw new Error('baseUrl phải trỏ product-qc');
   if (cfg.env === 'prod') throw new Error('env không được là prod');
-  if (!cfg.sandboxClientId || !cfg.sandboxClientName) throw new Error('thiếu sandbox client');
-  ok('config shape');
+  if (!String(cfg.sandboxUrl || '').includes('vietinbank-simulator.qchub.vn')) {
+    throw new Error('sandboxUrl phải là vietinbank-simulator.qchub.vn');
+  }
+  if (!cfg.entryPath || !cfg.entryPath.includes('tiep-nhan')) {
+    throw new Error('entryPath phải là /tiep-nhan-cong-duc');
+  }
+  ok('config shape (reception + qchub sandbox)');
 
   loadAlias(cfg, cfg.adminAlias);
   loadAlias(cfg, cfg.sandboxAlias);
@@ -44,21 +49,23 @@ async function main() {
   ok('metrics+classify');
 
   if (!process.argv.includes('--live')) {
-    console.log('[selftest] offline OK — thêm --live để preflight client + 1 QR.');
+    console.log('[selftest] offline OK — thêm --live để preflight client + 1 QR bàn tiếp nhận.');
     return;
   }
 
   assertLoadGates(cfg, { requireWindow: !process.argv.includes('--skip-window-gate') });
   await assertSandboxClient(cfg);
-  ok('preflight client «' + cfg.sandboxClientName + '»');
+  ok('preflight client «' + cfg.sandboxClientName + '» id=' + cfg.sandboxClientId);
 
+  clearProductSession();
   const qr = await createQrDonation(cfg, {
     amount: 10000,
     donorName: cfg.prefix + '-SELFTEST',
     note: cfg.prefix + '-SELFTEST',
   });
-  if (!qr.ok) throw new Error('live QR create fail: ' + (qr.reason || qr.status));
-  ok('live QR create ' + qr.intentId);
+  if (!qr.ok) throw new Error('live confirm-transfer fail: ' + (qr.reason || qr.status));
+  ok('live bàn tiếp nhận QR ' + qr.intentId + ' code=' + (qr.code || ''));
+  clearProductSession();
 }
 
 main().catch((e) => fail('selftest', e));

@@ -7,9 +7,11 @@ const created = [];
 
 runScenario({
   id: '01-qr-cong-duc',
-  name: 'Tạo QR chuyển khoản (lập lệnh thu) — product-QC',
-  ccuLabel: 'OBSERVATION · tạo QR · không phải đã chuyển tiền',
+  name: 'Tạo QR chuyển khoản qua bàn tiếp nhận — product-QC',
+  ccuLabel: 'OBSERVATION · confirm-transfer bàn tiếp nhận · chưa phải đã chuyển tiền',
   async setup(cfg, { runId }) {
+    const { ensureProductSession } = require('../lib/product');
+    await ensureProductSession(cfg);
     return { cfg, runId, created };
   },
   async worker(ctx, i, vus) {
@@ -35,18 +37,17 @@ runScenario({
     const ids = samples.map((s) => s.intentId).filter(Boolean);
     const uniq = new Set(ids);
     const dup = ids.length - uniq.size;
-    return `POST ${ctx.cfg.qrCreatePath}; uniqueIntentCheck dup=${dup}; sample=${ids.slice(0, 3).join(',') || '(none)'}`;
+    const path = ctx.cfg.confirmTransferPath || ctx.cfg.qrCreatePath;
+    return `POST ${path} entry=${ctx.cfg.entryPath}; uniqueIntentCheck dup=${dup}; sample=${ids.slice(0, 3).join(',') || '(none)'}`;
   },
   async cleanup(ctx, payload) {
-    const intents = [];
-    for (const step of payload.steps || []) {
-      /* inventory from created */
-    }
+    const { clearProductSession } = require('../lib/product');
+    clearProductSession();
     const onlyIntents = created.filter((x) => !String(x).startsWith('bill:'));
     const uniq = new Set(onlyIntents);
     return {
       mode: 'list-only',
-      reason: 'Không có API xóa bill/QR — để hết hạn UI (~15 phút).',
+      reason: 'Không có API xóa bill/QR — để hết hạn UI (~15 phút). Entry: bàn tiếp nhận.',
       createdCount: onlyIntents.length,
       uniqueIntentIds: uniq.size,
       duplicateIntentIds: onlyIntents.length - uniq.size,
