@@ -370,13 +370,13 @@ const CASES = [
       DON], 'Security'),
 
   // ───────── UC-14 Bổ sung sau review Jordan W6 (R-64: nối cuối) ─────────
-  t('HKG_TVT_108', '«Duyệt» lần hai trên tệp đã duyệt, và «Hủy duyệt» trên tệp chưa duyệt ở «Thư viện dùng chung» → không 5xx; ghi nhận trạng thái và chữ thông báo', PD.concat([PRE_CHUNG, '- Bước «Duyệt» dùng thao tác của HKG_TVT_85; «Duyệt» không có tác dụng quan sát được → vế «Duyệt lần hai» Blocked (R-71)']), TD('TVT_108', ' · tệp ' + F('TVT_108', PDF, 'Đã duyệt.pdf') + ', ' + F('TVT_108', DOCX, 'Chưa duyệt.docx') + ', cả hai đưa vào dùng chung'),
-    [[DUNG('TVT_108') + ' → ' + TAI(F('TVT_108', PDF, 'Đã duyệt.pdf')) + ' → ' + TAI(F('TVT_108', DOCX, 'Chưa duyệt.docx')) + ' → ' + DUA_CHUNG(TU('TVT_108', 'Đã duyệt.pdf')) + ' → ' + DUA_CHUNG(TU('TVT_108', 'Chưa duyệt.docx')), 'Hai tệp đã ở dùng chung'],
+  t('HKG_TVT_108', 'Tệp đã duyệt: nút «Duyệt» disable; sau «Hủy duyệt» duyệt lại được', PD.concat([PRE_CHUNG, '- Bước «Duyệt» dùng thao tác của HKG_TVT_85; «Duyệt» không có tác dụng quan sát được → vế này Blocked (R-71)']), TD('TVT_108', ' · tệp ' + F('TVT_108', PDF, 'Đã duyệt.pdf') + ' đưa vào dùng chung'),
+    [[DUNG('TVT_108') + ' → ' + TAI(F('TVT_108', PDF, 'Đã duyệt.pdf')) + ' → ' + DUA_CHUNG(TU('TVT_108', 'Đã duyệt.pdf')), 'Tệp đã ở dùng chung'],
       [VE_GOC + ' → ' + VAO_DC + ' → ' + TIM('`TVT_108 <RUN_ID>`') + ' → chọn …Đã duyệt.pdf → «Duyệt»', 'Duyệt xong (như HKG_TVT_85); chép nhãn trạng thái'],
-      ['Chọn lại …Đã duyệt.pdf → bấm «Duyệt» lần hai', 'Chép nhãn trạng thái trước / sau; ' + GHI('Q-HKG-210', 'chữ thông báo khi duyệt lại tệp đã duyệt; trạng thái có đổi không')],
-      ['Chọn …Chưa duyệt.docx → bấm «Hủy duyệt»', 'Chép nhãn trạng thái trước / sau; ' + GHI('Q-HKG-210', 'chữ thông báo khi hủy duyệt tệp chưa duyệt; trạng thái có đổi không')],
-      ['Bấm «Làm mới»; đọc trạng thái hai tệp', 'Chép; hai tệp vẫn ở dùng chung (mất → chép, ghi nhận Q-HKG-210)'],
-      DON], 'Negative'),
+      ['Chọn lại …Đã duyệt.pdf → đọc nút «Duyệt»', 'Nút «Duyệt» disabled / không bấm được (D-120). Còn bấm được và đổi trạng thái → Failed'],
+      ['Bấm «Hủy duyệt» → chọn lại tệp → đọc nút «Duyệt» → bấm «Duyệt»', 'Sau Hủy duyệt: nút «Duyệt» bật lại; bấm Duyệt thành công (duyệt lại được — D-120). Không bật / duyệt không được → Failed'],
+      ['Bấm «Làm mới»; đọc trạng thái', 'Tệp vẫn ở dùng chung, trạng thái Đã duyệt'],
+      DON], 'Positive'),
 
   t('HKG_TVT_109', 'thanh_vien tạo thư mục + tệp trong Thư viện cá nhân của mình → admin_A không thấy ở lưới và ô tìm (đối chứng: thanh_vien tìm ra)', P_TV.concat([PRE_DUNG, PRE_FX, PRE_HAI]), TD('TVT_109', ' (của `thanh_vien`) · tệp ' + F('TVT_109', PDF, 'Của cán bộ.pdf')),
     [[AN('thanh_vien') + ' → ' + DUNG('TVT_109') + ' → ' + TAI(F('TVT_109', PDF, 'Của cán bộ.pdf')), TAI_OK(TU('TVT_109', 'Của cán bộ.pdf'))],

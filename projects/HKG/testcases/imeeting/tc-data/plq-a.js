@@ -197,11 +197,11 @@ const CASES = [
       ['Ô Người tạo gõ `QA-KHONG-CO-<RUN_ID>`', 'Danh sách gợi ý trống / «Không có dữ liệu» (QLPLYK_21) — chép chữ'],
       ['Xóa bộ lọc', 'Không có dữ liệu để dọn']], 'Negative'),
 
-  t('HKG_PLQ_28', 'Nơi sử dụng «Độc lập» / theo tên phiên → đúng phiếu; ghi nhận kiểu control', P.concat([PRE_PHIEN]), TD('PLQ_28', ' (độc lập) · phiên ' + W.TEN('PLQ_28', 'Phiên') + ' có phiếu ' + TEN('PLQ_28', 'Phiếu')),
+  t('HKG_PLQ_28', 'Nơi sử dụng «Độc lập» / theo tên phiên → đúng phiếu', P.concat([PRE_PHIEN]), TD('PLQ_28', ' (độc lập) · phiên ' + W.TEN('PLQ_28', 'Phiên') + ' có phiếu ' + TEN('PLQ_28', 'Phiếu')),
     [[TAO_PL('PLQ_28'), HT_OK], [TAO_PHIEN('PLQ_28'), 'Phiên Công bố được tạo'], [PL_PHIEN('PLQ_28'), 'Phiếu gắn phiên tạo'],
       [MO_PL + ' → ' + NC + ' → ' + TIM_PL('`PLQ_28 <RUN_ID>`'), 'Thấy 2 dòng'],
-      ['Ô Nơi sử dụng chọn / gõ «Độc lập»', 'Chỉ ' + TEN('PLQ_28') + ' (QLPLYK_29); ' + GN('kiểu control: ô chọn hay ô gõ')],
-      ['Ô Nơi sử dụng chọn / gõ tên phiên `QA-AUTOTEST PLQ_28 <RUN_ID> Phiên`', 'Chỉ ' + TEN('PLQ_28', 'Phiếu') + ' (QLPLYK_30)'],
+      ['Ô Nơi sử dụng chọn / gõ «Độc lập»', 'Chỉ ' + TEN('PLQ_28') + ' (QLPLYK_29 / D-97)'],
+      ['Ô Nơi sử dụng chọn / gõ tên phiên `QA-AUTOTEST PLQ_28 <RUN_ID> Phiên`', 'Chỉ ' + TEN('PLQ_28', 'Phiếu') + ' (QLPLYK_30 / D-97)'],
       DON_PL_PHIEN], 'Positive'),
 
   t('HKG_PLQ_29', 'Ngày tạo Từ = Đến = hôm nay → có phiếu vừa tạo; khoảng không có phiếu → trống', P, TD('PLQ_29'),

@@ -15,7 +15,13 @@ function init(name) {
   fs.mkdirSync(path.join(OUT, 'evidence'), { recursive: true });
   const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
   const results = [], created = [], CLEAN = [];
-  const FP = { url: L.BASE, runId: L.RUN_ID, started: new Date().toISOString() };
+  const FP = {
+    url: L.BASE,
+    runId: L.RUN_ID,
+    started: new Date().toISOString(),
+    accounts: ['admin_A', 'chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_uy_quyen', 'nguoi_duyet_tl', 'quan_ly'],
+    bundle: null,
+  };
   const S = { adm: null, ids: {}, tpl: null, ou: null, browser: null };
   const save = () => fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify({ fingerprint: FP, results, cleanup: CLEAN }, null, 2), 'utf8');
   const want = (...a) => !ONLY || a.some((i) => ONLY.has(i));
@@ -107,6 +113,7 @@ function init(name) {
     async start() {
       S.browser = await L.chromium.launch({ headless: true });
       S.adm = await L.login(S.browser, 'admin_A');
+      FP.bundle = await S.adm.page.evaluate(() => [...document.scripts].map((s) => s.src).find((s) => /assets\/app-/.test(s)) || null).catch(() => null);
       for (const a of ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_uy_quyen', 'nguoi_duyet_tl', 'quan_ly']) S.ids[a] = ((await S.adm.api('GET', '/api/identity/users/by-username/' + encodeURIComponent(L.loadAlias(a).user))).json || {}).id;
       S.tpl = await L.findTemplate(S.adm);
       const ouRes = await S.adm.api('GET', '/api/identity/organization-units/all');
@@ -115,6 +122,7 @@ function init(name) {
       if (!S.ou) throw new Error('DATA: không có đơn vị tổ chức');
       if (S.ou.code !== L.OU_CODE) console.log('Đơn vị cấu hình', L.OU_CODE, 'không còn; seed dùng', S.ou.code);
       k.withUnit = { unit: { type: 2, id: S.ou.id } };
+      save();
       return k;
     },
     team: ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro'],
@@ -161,7 +169,7 @@ function init(name) {
     async finish() {
       for (const m of [...created]) await k.drop(m);
       const sw = await S.adm.api('GET', `/odata/Meetings?$filter=contains(Title,'${L.RUN_ID}')&$select=Id`);
-      CLEAN.push({ sweepSauCung: ((sw.json && sw.json.value) || []).length });
+      CLEAN.push({ sweepSauCung: ((sw.json && sw.json.value) || []).length, left: ((sw.json && sw.json.value) || []).length });
       FP.finished = new Date().toISOString(); save(); await S.browser.close();
       console.log(OUT); console.table(results.map((r) => ({ id: r.id, status: r.status, cause: r.blockedCause || '' }))); console.log(JSON.stringify(CLEAN).slice(0, 900));
     },

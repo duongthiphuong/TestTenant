@@ -391,6 +391,11 @@ Hoặc:
 - QR mặc định `denkycung`; Đồng Đăng seed Penny sau (D-12) — không gen happy path QR Đồng Đăng như đã sẵn.
 - Thu–chi: chỉ tiền mặt + CK (D-08); case mặt→TK (Điều 9.2); không gen nhiều quỹ/% Điều 13 khi chưa chốt loại chủ thể; không bịa ngưỡng; vé xe ẩn (D-11); phôi phiếu xin khách (D-09).
 
+### CongDuc · QR wave1 gen manual (2026-12-01 · Phuong)
+- **D-14:** gen/run = UAT + mock; CCU = product `congduc-qc.qchub.vn`.
+- QA `ok` blueprint + A–E; Jordan `tất cả`: tách 1 invalid/case (CD_08/CD_31); tách từng preset (CD_04, CD_27–30); nhóm technique khớp tag (MV_10 → CL); Q-13 → chép nguyên văn UI; purpose default CD_32; mock Settings thiếu control → **Not test**.
+- Workbook: `projects/CongDuc/testcases/testcase_CongDuc.xlsx` (70 TC).
+
 ### Lumina · D-10 ảnh/slide/nhạc confirm (2026-11-16 · Phuong)
 - «Đại diện là đủ» cho cover mẫu (ảnh + slide) — không bắt buộc đủ mọi nhóm thư viện.
 - «Có thì càng tốt» (Qs5 đính kèm) → có control thì test; không có → **Not test**, không Failed thiếu.

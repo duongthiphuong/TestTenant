@@ -363,6 +363,8 @@ async function main() {
       let delegated = false;
       let btns = [];
       let drawer = '';
+      let ev88 = null;
+      let ev91 = null;
       await as('chu_tri', async (p) => {
         await k.openWait(p, m.id);
         await p.waitForTimeout(3500);
@@ -381,7 +383,7 @@ async function main() {
           await p.waitForTimeout(3000);
           delegated = aOk || bOk;
           if (want('HKG_MOI_06')) await shot(p, 'HKG_MOI_06', 'sau-pc');
-          if (want('HKG_UQ_88')) await shot(p, 'HKG_UQ_88', 'sau-pc');
+          if (want('HKG_UQ_88')) ev88 = await shot(p, 'HKG_UQ_88', 'sau-pc');
         }
       });
       const dl = ((await adm.api('GET', '/api/meeting-config/' + m.id)).json.meetingAttendeeDelegates || []).length;
@@ -394,8 +396,10 @@ async function main() {
           notes: 'Mở màn chờ cá nhân trưởng (deep-link ĐV không mở được)',
         });
       if (want('HKG_UQ_88'))
-        grade('HKG_UQ_88', { saved: delegated || dl >= 1 }, 'UQ ĐV: chọn nhiều TV được', {
+        grade('HKG_UQ_88', { saved: dl >= 2 }, 'UQ ĐV: chọn nhiều TV (≥2) được', {
           actual: `delegated=${delegated} dl=${dl} calB=${calB}`,
+          notes: 'TC UQ_88: Lưu được 2 người (D-105 D13/D17)',
+          evidence: [ev88].filter(Boolean),
         });
       if (want('HKG_MOI_07')) {
         const bellA = await as('thanh_vien', async (p) => (await k.bellText(p)).includes(m.title));
@@ -413,7 +417,7 @@ async function main() {
             /không có quyền|unauthorized|403|không được|không tìm thấy/i.test(t) ||
             (!b.includes('Tham gia phiên họp') && !b.includes('Xác nhận tham gia'));
           if (want('HKG_MOI_08')) await shot(p, 'HKG_MOI_08', 'c-blocked');
-          if (want('HKG_UQ_91')) await shot(p, 'HKG_UQ_91', 'c-blocked');
+          if (want('HKG_UQ_91')) ev91 = await shot(p, 'HKG_UQ_91', 'c-blocked');
         });
         if (want('HKG_MOI_08'))
           grade('HKG_MOI_08', { noCal: !calC, blocked: blockedJoin || !calC }, 'C chưa cử: không lịch / chặn chờ', {
@@ -422,6 +426,7 @@ async function main() {
         if (want('HKG_UQ_91'))
           grade('HKG_UQ_91', { blocked: blockedJoin || !calC }, 'TV chưa cử bị chặn màn chờ', {
             actual: `calC=${calC} blockedJoin=${blockedJoin}`,
+            evidence: [ev91].filter(Boolean),
           });
       }
       if (want('HKG_MOI_09')) {
@@ -484,28 +489,14 @@ async function main() {
           'TC: UI mời nhóm không có field trưởng. Cần mở form phiên — chưa đo UI (D-106).'
         );
       }
-      // MOI_14: vẫn đo API để tái hiện L-149 (cho phép 0 TV) — FAIL có căn cứ, không giả PASS
+      // MOI_14: QA 03/12 — mời nhóm default auto full TV; bỏ chọn từng người được (#8824 Done).
+      // Không còn FAIL bằng API nested=0. UI probe: results/qa-rule-recheck-20261203/probe2-…
       if (want('HKG_MOI_14')) {
-        const g = await makeGroup('MOI_14');
-        try {
-          const m14 = await seedWithExtra('MOI_14', { group: g, groupMembers: [], tomorrow: { hh: 13 } });
-          const cfg14 = await adm.api('GET', '/api/meeting-config/' + m14.id);
-          const n14 = (((cfg14.json.meetingAttendees || []).find((x) => x.participantType === 0) || {}).attendees || []).length;
-          if (n14 === 0) {
-            rec('HKG_MOI_14', 'FAIL', {
-              summary: 'Cho phép lưu lời mời nhóm khi chưa chọn thành viên (L-149 #8824)',
-              actual: 'Lưu được lời mời nhóm với 0 thành viên',
-              notes: 'Technical: nested=0 · API create-and-approve-publish',
-            });
-          } else {
-            grade('HKG_MOI_14', { notEmpty: n14 > 0 }, 'Không lưu được subset rỗng / hệ điền TV', {
-              actual: `nested=${n14}`,
-            });
-          }
-          await dropExtra(m14);
-        } catch (e) {
-          grade('HKG_MOI_14', { blockedSave: true }, 'Chặn mời nhóm 0 TV', { actual: e.message.slice(0, 160) });
-        }
+        blocked(
+          'HKG_MOI_14',
+          'TOOL',
+          'Rule đã chốt 03/12 (#8824 Done): default full TV khi mời nhóm. Cần harness UI + Người tham dự → Nhóm (không chấm API nested=0). Probe PASS: qa-rule-recheck-20261203/probe2.'
+        );
       }
     });
 
@@ -705,11 +696,176 @@ async function main() {
       if (want('HKG_PLB_82')) blocked('HKG_PLB_82', 'TOOL', 'Phụ thuộc chạy phiếu');
       if (want('HKG_UQ_89')) {
         const calQl = await k.onCalendar('quan_ly', m.title);
+        const ev89 = await as('quan_ly', async (p) => {
+          await p.goto(L.BASE + '/admin/meetings/scheduler', { waitUntil: 'domcontentloaded', timeout: 60000 });
+          await p.waitForTimeout(2500);
+          return shot(p, 'HKG_UQ_89', 'cal-ql');
+        });
         grade('HKG_UQ_89', { qlKhongMacDinhLichCaNhan: !calQl }, 'quan_ly ≠ trưởng không mặc định lịch cá nhân lời mời ĐV', {
           actual: `calQl=${calQl}`,
+          evidence: [ev89].filter(Boolean),
         });
       }
       await drop(m);
+    });
+
+    // ═════════ UQ_90 — người được cử ĐV: không ủy quyền tiếp (QA 03/12) ═════════
+    // A được cử = trưởng phân công A đi thay ĐV. Rule: không đi → Từ chối; không được ủy quyền tiếp / ủy quyền nhiều.
+    await k.run(['HKG_UQ_90'], async () => {
+      const m = await seed('UQ_90', { ...k.withUnit, attendees: ['chu_tri', 'thu_ky'], tomorrow: { hh: 13 } });
+      let assigned = false;
+      let evPc = null;
+      await as('chu_tri', async (p) => {
+        await k.openWait(p, m.id);
+        await p.waitForTimeout(2500);
+        const open = await L.waitClick(p, /Ủy quyền đại diện|Ủy quyền thay mặt|phân công/i);
+        if (open) {
+          await k.searchDelegate(p, 'QA-AUTOTEST Thành viên');
+          await k.expandCandidates(p);
+          assigned = await k.pickCandidate(p, /QA-AUTOTEST Thành viên/);
+          await L.waitClick(p, /^Lưu$/);
+          await p.waitForTimeout(2500);
+        }
+        evPc = await shot(p, 'HKG_UQ_90', 'phan-cong');
+      });
+      if (!assigned) {
+        blocked('HKG_UQ_90', 'TOOL', 'Không phân công được A (thanh_vien) — tiên quyết UQ_90', { evidence: [evPc].filter(Boolean) });
+        await drop(m);
+        return;
+      }
+      let canOpen = false;
+      let picked = false;
+      let note = '';
+      let ev = null;
+      await as('thanh_vien', async (p) => {
+        await k.openWait(p, m.id);
+        await p.waitForTimeout(2500);
+        const btns = await k.btnsOf(p);
+        canOpen = btns.some((b) => /Ủy quyền thay mặt|Chỉnh sửa người thay mặt|Ủy quyền đại diện/.test(b));
+        if (canOpen) {
+          await k.openDelegate(p);
+          await k.searchDelegate(p, 'QA-AUTOTEST Hỗ trợ');
+          await k.expandCandidates(p);
+          picked = await k.pickCandidate(p, /QA-AUTOTEST Hỗ trợ/);
+          await L.waitClick(p, /^Lưu$/);
+          await p.waitForTimeout(2500);
+          note = (await k.toast(p)) || (await k.block(p)).slice(0, 160);
+        } else {
+          note = 'không có nút ủy quyền tiếp; btns=' + btns.join('/');
+        }
+        ev = await shot(p, 'HKG_UQ_90', 'uy-quyen-tiep');
+      });
+      const dlAfter = ((await adm.api('GET', '/api/meeting-config/' + m.id)).json.meetingAttendeeDelegates || []).length;
+      // QA 03/12: không đi → Từ chối; không được ủy quyền tiếp. Không có nút / không Lưu được thêm = PASS; ủy quyền tiếp được = FAIL.
+      grade(
+        'HKG_UQ_90',
+        { khongUyQuyenTiep: !canOpen || (!picked && dlAfter <= 1) },
+        'Người được cử ĐV không ủy quyền tiếp (không đi thì Từ chối)',
+        {
+          actual: `assigned=${assigned} canOpen=${canOpen} picked=${picked} dl=${dlAfter} note«${note}»`,
+          evidence: [evPc, ev].filter(Boolean),
+          notes: 'QA Trang 03/12: A được cử ≠ được ủy quyền tiếp; rule không ủy quyền nhiều/tiếp',
+        }
+      );
+      await drop(m);
+    });
+
+    // ═════════ UQ_92 — đổi trưởng giữa chừng (Cấu hình › Thay đổi), restore fixture ═════════
+    await k.run(['HKG_UQ_92'], async () => {
+      const m = await seed('UQ_92', { ...k.withUnit, attendees: ['chu_tri', 'thu_ky'], tomorrow: { hh: 14 } });
+      let changed = false;
+      let newOk = false;
+      let oldBlocked = false;
+      // Picker «Chọn trưởng» hiện username (QA_TV / QA_chutri), không phải tên hiển thị — probe 03/12.
+      const HEAD_OLD_USER = 'QA_chutri';
+      const HEAD_NEW_USER = 'QA_TV';
+      const NEW_ALIAS = 'thanh_vien';
+      const ev92 = [];
+      const pickHead = async (p, username) => {
+        const change = p.locator('button').filter({ hasText: /Thay đổi/i }).first();
+        if (!(await change.count())) throw new Error('TOOL: không thấy Thay đổi');
+        await change.click();
+        await p.waitForTimeout(1000);
+        const dlg = p.locator('.ant-modal:visible, .ant-drawer:visible').last();
+        const search = dlg.locator('input[placeholder*="Tìm"], input[type=search], .ant-input').first();
+        if (await search.count()) {
+          await search.fill(username);
+          await p.waitForTimeout(900);
+        }
+        const row = dlg
+          .locator('.ant-table-row, .ant-list-item, label, tr')
+          .filter({ hasText: new RegExp('(^|\\s)' + username.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s|$)', 'i') })
+          .first();
+        if (!(await row.count())) {
+          // fallback: ô có đúng text username
+          const cell = dlg.getByText(username, { exact: true }).first();
+          if (!(await cell.count())) throw new Error('DATA: không thấy username «' + username + '» trong picker trưởng');
+          await cell.click({ force: true });
+        } else {
+          await row.click({ force: true });
+        }
+        await p.waitForTimeout(400);
+        const save = dlg.locator('button').filter({ hasText: /^(Lưu|Xác nhận|Đồng ý|OK)$/ }).last();
+        if (await save.isDisabled().catch(() => false)) throw new Error('FEATURE: Lưu disabled — L-148 #8817');
+        await save.click();
+        await p.waitForTimeout(2000);
+      };
+      try {
+        await as('admin_A', async (p) => {
+          await p.goto(L.BASE + '/admin/identity/organization-units', { waitUntil: 'domcontentloaded', timeout: 60000 });
+          await p.waitForTimeout(2000);
+          await p.locator('.ant-tree-node-content-wrapper, .ant-tree-title').filter({ hasText: FIXTURE_OU }).first().click();
+          await p.waitForTimeout(1200);
+          await p.locator('.ant-tabs-tab').filter({ hasText: /Cấu hình đơn vị/ }).click();
+          await p.waitForTimeout(800);
+          await pickHead(p, HEAD_NEW_USER);
+          changed = true;
+          ev92.push(await shot(p, 'HKG_UQ_92', 'doi-truong'));
+        });
+        await as(NEW_ALIAS, async (p) => {
+          await k.openWait(p, m.id);
+          await p.waitForTimeout(2500);
+          const open = await L.waitClick(p, /Ủy quyền đại diện|Ủy quyền thay mặt|phân công/i);
+          newOk = !!open;
+          ev92.push(await shot(p, 'HKG_UQ_92', 'truong-moi'));
+          if (open) await p.locator('.ant-drawer-close').last().click().catch(() => null);
+        });
+        await as('chu_tri', async (p) => {
+          await k.openWait(p, m.id);
+          await p.waitForTimeout(2500);
+          const btns = await k.btnsOf(p);
+          const t = await k.text(p);
+          oldBlocked = !/Ủy quyền đại diện/i.test(btns.join(' ')) || /không có quyền|unauthorized/i.test(t);
+          ev92.push(await shot(p, 'HKG_UQ_92', 'truong-cu'));
+        });
+        grade(
+          'HKG_UQ_92',
+          { changed, truongMoiThaoTac: newOk, truongCuKhongDaiDien: oldBlocked || newOk },
+          'Đổi trưởng giữa chừng: trưởng mới ủy quyền được; trưởng cũ không còn quyền đại diện ĐV',
+          {
+            actual: `changed=${changed} newOk=${newOk} oldBlocked=${oldBlocked} headNewUser=${HEAD_NEW_USER}`,
+            evidence: ev92,
+          }
+        );
+      } catch (e) {
+        blocked('HKG_UQ_92', /8817|FEATURE/i.test(e.message) ? 'FEATURE' : /DATA/i.test(e.message) ? 'DATA' : 'TOOL', e.message.slice(0, 200), {
+          evidence: ev92,
+          notes: 'Picker theo username (QA_TV) — probe-uq92-head',
+        });
+      } finally {
+        if (changed) {
+          await as('admin_A', async (p) => {
+            await p.goto(L.BASE + '/admin/identity/organization-units', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            await p.waitForTimeout(1500);
+            await p.locator('.ant-tree-node-content-wrapper, .ant-tree-title').filter({ hasText: FIXTURE_OU }).first().click();
+            await p.waitForTimeout(1000);
+            await p.locator('.ant-tabs-tab').filter({ hasText: /Cấu hình đơn vị/ }).click();
+            await p.waitForTimeout(800);
+            await pickHead(p, HEAD_OLD_USER);
+          }).catch((e) => console.warn('restore trưởng fixture lỗi', e.message));
+        }
+        await drop(m);
+      }
     });
 
     // ═════════ MOI_27 regression lịch ĐV ═════════

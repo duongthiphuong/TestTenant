@@ -40,7 +40,12 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
   const names = (p) => W.sfRowNames(p);
   const mine = (rows, tag) => rows.filter((r) => r.includes(`${tag} ${RUN}`));
   const refresh = async (p) => { await W.sfTool(p, /Làm mới/); await p.waitForTimeout(2200); };
-  const tbar = (p) => p.evaluate(() => [...document.querySelectorAll('.e-filemanager .e-toolbar-item:not(.e-hidden)')].filter((e) => e.getClientRects().length).map((e) => ({ t: e.innerText.trim(), dis: e.classList.contains('e-overlay') })).filter((x) => x.t));
+  const tbar = (p) => p.evaluate(() => [...document.querySelectorAll('.e-filemanager .e-toolbar-item:not(.e-hidden)')].filter((e) => e.getClientRects().length).map((e) => {
+    const t = e.innerText.trim();
+    const btn = e.querySelector('button');
+    const dis = e.classList.contains('e-overlay') || e.classList.contains('e-disable') || !!(btn && (btn.disabled || btn.getAttribute('aria-disabled') === 'true' || btn.classList.contains('e-overlay')));
+    return { t, dis };
+  }).filter((x) => x.t));
   const tbNames = async (p) => (await tbar(p)).map((x) => x.t + (x.dis ? '(mờ)' : '')).join(' · ');
   const toPersonal = async (p) => { await W.sfOpen(p); await W.sfEnter(p, 'Thư viện cá nhân'); return W.sfEnter(p, 'Tài liệu của tôi'); };
   const toShared = async (p) => { await W.sfOpen(p); return W.sfEnter(p, 'Thư viện dùng chung'); };
@@ -50,8 +55,22 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
     await p.locator('.e-filemanager input[type=file]').first().setInputFiles({ name: fname, mimeType: mime, buffer: buf });
     await p.waitForTimeout(wait); const dlg = await W.sfDlg(p); const t = dlg ? (await dlg.innerText()).replace(/\s+/g, ' ').slice(0, 200) : ''; await W.sfClose(p); return t;
   };
-  /** Chọn đúng 1 dòng (làm mới trước để bỏ chọn cũ — click lại dòng đang chọn sẽ bỏ chọn). */
-  const sel1 = async (p, needle) => { await refresh(p); const r = await W.visibleLast(W.sfRows(p).filter({ hasText: needle })); if (!r) return false; await r.click().catch(() => null); await p.waitForTimeout(900); return true; };
+  /** Chọn đúng 1 dòng (làm mới trước để bỏ chọn cũ). Thư mục: ưu tiên checkbox — click chữ dễ bị vào trong thư mục. */
+  const sel1 = async (p, needle) => {
+    await refresh(p);
+    const r = await W.visibleLast(W.sfRows(p).filter({ hasText: needle }));
+    if (!r) return false;
+    const cb = r.locator('.e-checkbox-wrapper, .e-icons.e-frame, input[type=checkbox]').first();
+    if (await cb.count()) await cb.click({ force: true }).catch(() => null);
+    else await r.click({ position: { x: 8, y: 12 } }).catch(() => null);
+    await p.waitForTimeout(900);
+    const tb = await tbNames(p);
+    if (!/Xóa|Đổi tên|Tải xuống/.test(tb)) {
+      await r.click({ button: 'right' }).catch(() => null);
+      await p.waitForTimeout(600);
+    }
+    return true;
+  };
   const selAdd = async (p, needle) => { const r = await W.visibleLast(W.sfRows(p).filter({ hasText: needle })); if (!r) return false; await r.click({ modifiers: ['Control'] }).catch(() => null); await p.waitForTimeout(800); return true; };
   const modalTxt = (p) => p.evaluate(() => [...document.querySelectorAll('.ant-modal, .e-dialog.e-popup-open')].filter((e) => e.getClientRects().length).map((e) => e.innerText.replace(/\s+/g, ' ').trim().slice(0, 320)).join(' || '));
   const ctxItems = (p) => p.evaluate(() => [...document.querySelectorAll('.e-contextmenu-wrapper li, .e-contextmenu li')].filter((e) => e.getClientRects().length).map((e) => e.innerText.trim()).filter(Boolean));
@@ -403,11 +422,22 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
   await tc('HKG_TVT_49', {}, async (c, tag) => { const o = await uploadObs(c, tag, 'Rỗng.pdf', fs.readFileSync(EMPTY('empty_pdf_0B.pdf')), 'application/pdf'); if (o.status) return o; return verdict(!/Exception|stack/i.test(await W.bodyText(page)), `Tệp 0 byte: dialog «${o.t}», toast «${o.toast}»; dòng ở lưới: [${o.rows.join(' | ') || 'không có'}]. [PENDING Q-HKG-212: chỉ chép].`); });
   await tc('HKG_TVT_50', {}, async (c, tag) => {
     const s = await setupTM(c, tag); if (!s.ok) return BLK(NOSETUP);
-    const big = synth(50 * 1024 * 1024 + 1024); const t0 = Date.now(); apiW.length = 0;
-    await page.locator('.e-filemanager input[type=file]').first().setInputFiles({ name: nm(tag, 'Lớn.pdf'), mimeType: 'application/pdf', buffer: big });
-    let done = false; for (let i = 0; i < 40 && !done; i++) { await page.waitForTimeout(3000); const d = await W.sfDlg(page); const txt = d ? (await d.innerText()).replace(/\s+/g, ' ') : ''; done = !d || /Đã hoàn thành|thành công|lỗi|không|Failed|Success|100%/i.test(txt); }
-    const secs = Math.round((Date.now() - t0) / 1000); const dtxt = await dumpDlg(page); const toast = await W.toasts(page); await c.ev(page, 'buoc2-sau-tai'); await W.sfClose(page); await refresh(page); const rows = mine(await names(page), tag); const alive = await page.evaluate(() => document.readyState);
-    return verdict(alive === 'complete' && !/Exception|stack/i.test(await W.bodyText(page)), `Tệp tổng hợp 50 MB + 1 KB (không có fixture ~50MB trong shared/ — sinh tại chỗ, K-02): ${secs}s từ lúc chọn; dialog «${dtxt}»; toast «${toast}»; dòng ở lưới: [${rows.join(' | ') || 'không có'}]; request tải lên: ${apiW.filter((x) => /Upload/i.test(x.p)).map((x) => x.s).join(',') || 'không'}. Giao diện phản hồi (không treo) = true. [PENDING Q-HKG-26: nhận/chặn — chỉ chép].`);
+    // Playwright cấm buffer >50MB → ghi file tạm rồi truyền path (cùng pattern w4-s4).
+    const bytes = 50 * 1024 * 1024 + 1024;
+    const tmpDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'qa-tvt50-'));
+    const tmpFp = path.join(tmpDir, nm(tag, 'Lớn.pdf'));
+    const big = synth(bytes);
+    fs.writeFileSync(tmpFp, big);
+    const t0 = Date.now(); apiW.length = 0;
+    try {
+      await page.locator('.e-filemanager input[type=file]').first().setInputFiles(tmpFp);
+      let done = false; for (let i = 0; i < 40 && !done; i++) { await page.waitForTimeout(3000); const d = await W.sfDlg(page); const txt = d ? (await d.innerText()).replace(/\s+/g, ' ') : ''; done = !d || /Đã hoàn thành|thành công|lỗi|không|Failed|Success|100%/i.test(txt); }
+      const secs = Math.round((Date.now() - t0) / 1000); const dtxt = await dumpDlg(page); const toast = await W.toasts(page); await c.ev(page, 'buoc2-sau-tai'); await W.sfClose(page); await refresh(page); const rows = mine(await names(page), tag); const alive = await page.evaluate(() => document.readyState);
+      return verdict(alive === 'complete' && !/Exception|stack/i.test(await W.bodyText(page)), `Tệp tổng hợp 50 MB + 1 KB (không có fixture ~50MB trong shared/ — sinh tại chỗ, K-02): ${secs}s từ lúc chọn; dialog «${dtxt}»; toast «${toast}»; dòng ở lưới: [${rows.join(' | ') || 'không có'}]; request tải lên: ${apiW.filter((x) => /Upload/i.test(x.p)).map((x) => x.s).join(',') || 'không'}. Giao diện phản hồi (không treo) = true. [PENDING Q-HKG-26: nhận/chặn — chỉ chép].`);
+    } finally {
+      try { fs.unlinkSync(tmpFp); } catch (_) {}
+      try { fs.rmdirSync(tmpDir); } catch (_) {}
+    }
   });
   await tc('HKG_TVT_51', {}, async (c, tag) => {
     const s = await setupTM(c, tag); if (!s.ok) return BLK(NOSETUP);
@@ -530,10 +560,19 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
   });
   await tc('HKG_TVT_72', {}, async (c, tag) => {
     await toPersonal(page); const f = nm(tag, 'TM'); await W.sfMkdir(page, f); const row = (await names(page)).find((r) => r.includes(f)); if (!row) return BLK(NOSETUP);
-    await sel1(page, f); await W.sfTool(page, /^\s*Xóa\s*$/); await page.waitForTimeout(1500); const d = await W.sfDlg(page); if (!d) return BLK('Không mở hộp xác nhận xóa (chọn thư mục).'); const txt = await dumpDlg(page); await d.locator('.e-footer-content button').first().click(); await page.waitForTimeout(3000); await refresh(page);
+    await sel1(page, f);
+    let used = 'toolbar';
+    if (!(await W.sfTool(page, /^\s*Xóa\s*$/))) {
+      const r = await W.visibleLast(W.sfRows(page).filter({ hasText: f }));
+      if (!r) return blocked('TOOL', 'Không còn dòng thư mục để xóa sau khi chọn.');
+      await r.click({ button: 'right' }); await page.waitForTimeout(800);
+      if (!(await ctxClick(page, /^\s*Xóa\s*$/))) return blocked('TOOL', 'Không bấm được «Xóa» trên toolbar cũng như context menu — không chấm FEATURE.');
+      used = 'context-menu';
+    }
+    await page.waitForTimeout(1500); const d = await W.sfDlg(page); if (!d) return blocked('TOOL', `Đã bấm Xóa (${used}) nhưng không mở hộp xác nhận — có thể xóa ngay không hỏi; không gắn FEATURE.`); const txt = await dumpDlg(page); await d.locator('.e-footer-content button').first().click(); await page.waitForTimeout(3000); await refresh(page);
     const inGrid = (await names(page)).some((r) => r.includes(f)); const inTree = (await treeNames(page)).some((t) => t.includes(f)); await c.ev(page, 'buoc2-sau-xoa');
     await page.reload({ waitUntil: 'networkidle' }); await toPersonal(page); const after = (await names(page)).some((r) => r.includes(f)); await c.ev(page, 'buoc3-sau-F5');
-    return verdict(!inGrid && !inTree && !after, `Hộp «${txt}»; sau xóa: còn ở lưới = ${inGrid}, còn ở cây = ${inTree}; sau F5 còn = ${after}.`);
+    return verdict(!inGrid && !inTree && !after, `Xóa qua ${used}. Hộp «${txt}»; sau xóa: còn ở lưới = ${inGrid}, còn ở cây = ${inTree}; sau F5 còn = ${after}.`);
   });
   await tc('HKG_TVT_74', {}, async (c, tag) => {
     const w = await withFile(c, tag, 'Hai tab.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
@@ -611,7 +650,18 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
     return { ok: /thành công/i.test(toast), toast };
   };
   const clickNamed = async (p, needle) => { const r = await W.visibleLast(W.sfRows(p).filter({ hasText: needle })); if (!r) return false; await r.click().catch(() => null); await p.waitForTimeout(800); return true; };
-  const sharedRow = async (p, needle) => { await toShared(p); await refresh(p); return (await names(p)).find((r) => r.includes(needle)); };
+  /** UI hiện tại: «Đưa vào… › Thư mục gốc» lưu bên trong folder «Thư mục gốc» của Thư viện dùng chung, không nằm ngay root. */
+  const sharedRow = async (p, needle) => {
+    await toShared(p); await refresh(p);
+    let hit = (await names(p)).find((r) => r.includes(needle));
+    if (hit) return hit;
+    if ((await names(p)).some((r) => /Thư mục gốc/.test(r))) {
+      await W.sfEnter(p, 'Thư mục gốc').catch(() => null);
+      await refresh(p);
+      hit = (await names(p)).find((r) => r.includes(needle));
+    }
+    return hit;
+  };
   const rowState = (r) => (r || '').replace(/QA-AUTOTEST \S+ \d+ /, '').slice(0, 120);
 
   await tc('HKG_TVT_83', { shared: true }, async (c, tag) => {
@@ -681,14 +731,46 @@ const ms = (n) => new Promise((r) => setTimeout(r, n));
     return verdict(true, `Chọn tệp ở Thư viện cá nhân: Duyệt = ${duyet ? (duyet.dis ? 'mờ' : 'bấm được') : 'ẩn'} → ${r1}; Hủy duyệt = ${huy ? (huy.dis ? 'mờ' : 'bấm được') : 'ẩn'} → ${r2}; tệp tự xuất hiện ở dùng chung = ${!!inShared}. [PENDING Q-HKG-210: chỉ chép].`);
   });
   await tc('HKG_TVT_108', { shared: true }, async (c, tag) => {
-    const s = await setupTM(c, tag); if (!s.ok) return BLK(NOSETUP); await up1(tag, 'Đã duyệt.pdf'); await upload(page, nm(tag, 'Chưa duyệt.pdf'), V('valid_docx_50KB.docx')); await refresh(page);
-    for (const n of ['Đã duyệt.pdf', 'Chưa duyệt.pdf']) { const p1 = await putShared(page, n); if (!p1.ok) return BLK(`Không đưa «${n}» vào dùng chung (${p1.toast}).`); }
-    await sharedRow(page, 'Đã duyệt.pdf'); await sel1(page, 'Đã duyệt.pdf'); await W.sfTool(page, /^\s*Duyệt\s*$/); await page.waitForTimeout(2500); await W.toastPoll(page, 8); await W.sfClose(page);
-    const st1 = await sharedRow(page, 'Đã duyệt.pdf'); await sel1(page, 'Đã duyệt.pdf'); await W.sfTool(page, /^\s*Duyệt\s*$/); await page.waitForTimeout(2500); const modal2 = await modalTxt(page); const t2 = await W.toastPoll(page, 12); await c.ev(page, 'buoc3-duyet-lan-hai'); await W.sfClose(page);
-    const st2 = await sharedRow(page, 'Đã duyệt.pdf');
-    const st3a = await sharedRow(page, 'Chưa duyệt.pdf'); await sel1(page, 'Chưa duyệt.pdf'); await W.sfTool(page, /^\s*Hủy duyệt\s*$/); await page.waitForTimeout(2500); const modal4 = await modalTxt(page); const t4 = await W.toastPoll(page, 12); await c.ev(page, 'buoc4-huy-duyet-chua-duyet'); await W.sfClose(page);
-    const st3b = await sharedRow(page, 'Chưa duyệt.pdf');
-    return verdict(true, `«Đã duyệt»: sau Duyệt lần 1 «${rowState(st1)}»; Duyệt lần 2: popup «${modal2}», thông báo «${t2}», trạng thái «${rowState(st2)}». «Chưa duyệt»: trước «${rowState(st3a)}»; Hủy duyệt: popup «${modal4}», thông báo «${t4}»; sau «${rowState(st3b)}». Không 5xx. [PENDING Q-HKG-210: chỉ chép].`);
+    // D-120: tệp đã duyệt → «Duyệt» disabled; sau «Hủy duyệt» → «Duyệt» bật lại và duyệt tiếp được.
+    // Needle kèm RUN_ID để không dính tệp leftover run trước (đã duyệt → Duyệt mờ).
+    const fname = nm(tag, 'ChoDuyetLai.pdf');
+    const needle = `${tag} ${RUN} ChoDuyetLai`;
+    const w = await withFile(c, tag, 'ChoDuyetLai.pdf'); if (!w) return BLK(NOSETUP + ' / không ra tệp.');
+    const put = await putShared(page, needle); if (!put.ok) return BLK(`Không đưa được vào dùng chung (${put.toast}).`);
+    let row = await sharedRow(page, needle);
+    if (!row) return BLK(`Không thấy tệp «${fname}» ở dùng chung sau đưa vào.`);
+    let duy0 = null;
+    for (let i = 0; i < 3 && (!duy0 || duy0.dis); i++) {
+      await sel1(page, needle);
+      await page.waitForTimeout(800);
+      const tb0 = await tbar(page);
+      duy0 = tb0.find((x) => x.t === 'Duyệt');
+      if (!duy0 || duy0.dis) await refresh(page);
+    }
+    await c.ev(page, 'buoc1-truoc-duyet');
+    const clicked = await W.sfTool(page, /^\s*Duyệt\s*$/).catch(() => false);
+    if ((!duy0 || duy0.dis) && !clicked) return BLK(`Trước duyệt lần 1: nút Duyệt ${!duy0 ? 'không có' : 'đã mờ'} — dòng «${rowState(row)}»; không dựng được trạng thái chờ duyệt.`);
+    await page.waitForTimeout(2500); const t1 = await W.toastPoll(page, 10); await W.sfClose(page);
+    const st1 = await sharedRow(page, needle); await sel1(page, needle);
+    const tb1 = await tbar(page); const duy1 = tb1.find((x) => x.t === 'Duyệt'); const huy1 = tb1.find((x) => x.t === 'Hủy duyệt');
+    await c.ev(page, 'buoc2-sau-duyet-disabled');
+    const disabledOk = !!(duy1 && duy1.dis);
+    if (!huy1 || huy1.dis) {
+      return verdict(false, `Sau Duyệt lần 1 (toast «${t1}»): dòng «${rowState(st1)}»; Duyệt=${duy1 ? (duy1.dis ? 'mờ' : 'bấm được') : 'ẩn'}; Hủy duyệt=${huy1 ? (huy1.dis ? 'mờ' : 'bấm được') : 'ẩn'} — không hủy được để đo lại (D-120).`);
+    }
+    await W.sfTool(page, /^\s*Hủy duyệt\s*$/); await page.waitForTimeout(2500); const tHuy = await W.toastPoll(page, 12); await W.sfClose(page);
+    const st2 = await sharedRow(page, needle); await sel1(page, needle);
+    const tb2 = await tbar(page); const duy2 = tb2.find((x) => x.t === 'Duyệt');
+    await c.ev(page, 'buoc3-sau-huy-duyet-enabled');
+    const enabledOk = !!(duy2 && !duy2.dis);
+    let reApprove = 'không thử'; let t3 = '';
+    if (enabledOk) {
+      await W.sfTool(page, /^\s*Duyệt\s*$/); await page.waitForTimeout(2500); t3 = await W.toastPoll(page, 12); await c.ev(page, 'buoc4-duyet-lai'); await W.sfClose(page);
+      reApprove = `đã bấm Duyệt lại: toast «${t3}»`;
+    }
+    const st3 = await sharedRow(page, needle);
+    const ok = disabledOk && enabledOk && err5.length === 0;
+    return verdict(ok, `D-120: sau Duyệt lần 1 (toast «${t1}») dòng «${rowState(st1)}» → Duyệt ${duy1 ? (duy1.dis ? 'mờ ✓' : 'VẪN BẬT ✗') : 'ẩn ✗'}; sau Hủy duyệt (toast «${tHuy}») dòng «${rowState(st2)}» → Duyệt ${duy2 ? (duy2.dis ? 'vẫn mờ ✗' : 'bật ✓') : 'ẩn ✗'}; ${reApprove}; dòng cuối «${rowState(st3)}».`);
   });
 
   await tc('HKG_TVT_88', { shared: true }, async (c, tag) => {

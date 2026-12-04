@@ -39,10 +39,12 @@ Mã `Q-CONGDUC-<nn>` đánh số liên tục, **không dùng lại**.
 ---
 
 ### Q-CONGDUC-07 · Ngoài UAT còn môi trường nào (dev / stag / prod)? URL từng hệ?
-- **Phát sinh:** chỉ được giao CongDuc UAT + mock
-- **Điền vào:** `README.md` §6 — «Hệ khác cùng tồn tại»
+- **Phát sinh:** trước chỉ có UAT Lạng Sơn + mock
+- **Đã biết (2026-12-01):** Product QC `https://congduc-qc.qchub.vn/` (single-tenant «Công Đức QC») + UAT `congduclangson.ddns.net` + mock VTB
+- **Còn thiếu:** còn stag/prod khác không?
+- **Điền vào:** `README.md` §6
 - **Ảnh hưởng:** chọn đúng target trước batch
-- **Cần ai trả lời:** Dev / PO
+- **Cần ai trả lời:** Dev / PO · liên quan Q-CONGDUC-24
 
 ---
 
@@ -133,3 +135,7 @@ Mã `Q-CONGDUC-<nn>` đánh số liên tục, **không dùng lại**.
 ### Q-CONGDUC-23 · Đợt tới ưu tiên: hiểu lớp B sau họp / vá mock / hay test API kiosk? Kiosk staging URL?
 - **Điền vào:** `README.md` §0 · §6 · §11
 - **Cần ai trả lời:** QA lead / PO
+
+### Q-CONGDUC-24 · Wave 1 QR (bán vé + công đức) chạy trên env nào?
+- **Đóng:** 2026-12-01 · QA (Phuong) → `decisions.md` **D-14**
+- **Kết luận:** gen + run-tc = UAT Lạng Sơn + mock; CCU = Product QC `congduc-qc.qchub.vn`

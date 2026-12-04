@@ -1,7 +1,7 @@
 # Lưu ý gen testcase & run-tc — CongDuc
 
 > Đọc cùng `README.md` · `decisions.md` · `legal_refs/` trước khi **gen-testcase** hoặc **run-tc** (`K-04`).
-> Cập nhật: 2026-11-18 · QA (Phuong).
+> Cập nhật: 2026-12-01 · QA (Phuong) — mock VTB + scope QR; **D-14:** gen/run = UAT, CCU = product QC.
 
 ---
 
@@ -9,7 +9,8 @@
 
 | Vai trò | URL đầy đủ |
 |---|---|
-| **Tenant cha** — quần thể Công Đức Lạng Sơn | `https://congduclangson.ddns.net/` |
+| **Product QC** — Công Đức QC (qchub) | `https://congduc-qc.qchub.vn/` |
+| **Tenant cha** — quần thể Công Đức Lạng Sơn (UAT) | `https://congduclangson.ddns.net/` |
 | **Tenant con** — Đền Kỳ Cùng | `https://congduclangson.ddns.net/denkycung/` |
 | **Tenant con** — Đền mẫu Đồng Đăng | `https://congduclangson.ddns.net/denmaudongdang` |
 | Mock VietinBank (dụng cụ UAT, không phải NH thật) | `https://vietinbank-simulator.ddns.me/` |

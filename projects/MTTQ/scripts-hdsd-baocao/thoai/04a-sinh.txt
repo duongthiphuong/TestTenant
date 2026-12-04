@@ -1,0 +1,6 @@
+Có hai cách lập báo cáo. Cách một: Sinh từ hệ thống — hệ thống lấy dữ liệu hồ sơ và tạo nội dung giúp bạn.
+Giữ chế độ Sinh từ hệ thống.
+Nhập tiêu đề — đây là ô bắt buộc.
+Chọn Đơn vị báo cáo.
+Chọn Mẫu báo cáo, ví dụ Tổng hợp.
+Chọn khoảng thời gian.

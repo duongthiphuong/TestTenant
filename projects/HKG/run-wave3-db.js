@@ -106,7 +106,22 @@ async function main() {
       if (w(ALL(88))) { const ok = await menuOf(tk, 'DBP_87 mới', 'Xóa'); await L.waitClick(tk, /^(Xóa|Xác nhận|Đồng ý)$/, 3000); await tk.waitForTimeout(2200); k.grade(ALL(88), { moXoa: ok, mat: !(await feedHas(tk, 'DBP_87 mới')) }, 'thu_ky xóa diễn biến của chính mình', { evidence: [await k.shot(tk, ALL(88), 'sau')] }); }
       if (w(ALL(89))) { const mi = await menuItems(tk, 'DBP_21'); k.note(ALL(89), `thu_ky trên diễn biến của chu_tri: menu «${mi ? mi.join(' | ') || '(không có)' : '(không thấy)'}»`, { evidence: [await k.shot(tk, ALL(89), 'thu-ky')], notes: '[PENDING Q-HKG-127]' }); }
       if (w(ALL(84))) { await ct.reload({ waitUntil: 'networkidle' }); await ct.waitForTimeout(4500); const a = await k.feed(ct); k.grade(ALL(84), { conDuSauF5: a.includes('DBP_21') && /Bắt đầu phiên họp/.test(a) }, 'Diễn biến còn đủ sau F5', { actual: a.slice(-150), evidence: [await k.shot(ct, ALL(84), 'sau-f5')], notes: 'Vế «rời phòng vào lại» đã đo ở DHP_10.' }); }
-      if (w(ALL(81))) { await typeSend(ct, 'QA-AUTOTEST DBP_81 ' + RID, 'ct'); await menuOf(tk, 'DBP_81', 'Chỉnh sửa nội dung diễn biến'); await menuOf(ct, 'DBP_81', 'Xóa'); await L.waitClick(ct, /^(Xóa|Xác nhận|Đồng ý)$/, 3000); await ct.waitForTimeout(2000); await tk.getByRole('button', { name: /Gửi diễn biến|Lưu/ }).last().click().catch(() => null); await tk.waitForTimeout(2500); k.note(ALL(81), `chu_tri xóa khi thu_ky đang sửa: thu_ky ${await feedHas(tk, 'DBP_81') ? 'vẫn thấy' : 'không còn thấy'} diễn biến; toast «${await k.toast(tk) || 'không'}»; không 5xx: ${!/lỗi nội bộ/i.test(await t(tk))}`, { evidence: [await k.shot(tk, ALL(81), 'thu-ky')], notes: 'mục 18.' }); }
+      if (w(ALL(81))) {
+        await typeSend(ct, 'QA-AUTOTEST DBP_81 ' + RID, 'ct');
+        await menuOf(tk, 'DBP_81', 'Chỉnh sửa nội dung diễn biến');
+        await menuOf(ct, 'DBP_81', 'Xóa');
+        await L.waitClick(ct, /^(Xóa|Xác nhận|Đồng ý)$/, 3000);
+        await ct.waitForTimeout(2000);
+        await tk.getByRole('button', { name: /Gửi diễn biến|Lưu/ }).last().click().catch(() => null);
+        await tk.waitForTimeout(2500);
+        const tt = await k.toast(tk);
+        const no5xx = !/lỗi nội bộ/i.test(await t(tk));
+        // D-98: thao tác trên bản ghi đã đổi ở tab kia → toast bắt reload
+        k.grade(ALL(81), { baoReload: /tải lại|reload|đã thay đổi|không còn|đã bị xóa|không tồn tại/i.test(tt || ''), khong5xx: no5xx }, 'D-98: sau xóa ở tab khác, tab đang sửa phải báo tải lại (không ghi đè im lặng)', {
+          actual: `thu_ky ${await feedHas(tk, 'DBP_81') ? 'vẫn thấy' : 'không còn thấy'}; toast «${tt || 'không'}»`,
+          evidence: [await k.shot(tk, ALL(81), 'thu-ky')],
+        });
+      }
       // 32–41 tìm diễn biến
       if (w(...[32, 33, 34, 35, 36, 37, 38, 39, 40, 41].map(ALL))) {
         await typeSend(ct, 'QA-AUTOTEST DBP_33 Khánh tìm ' + RID, 'ct');
@@ -160,7 +175,25 @@ async function main() {
       if (w(ALL(57))) { await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null); await ct.waitForTimeout(900); await regReason(ct, 'QA-AUTOTEST DBP_57', 'x'); k.grade(ALL(57), { vanConNutDuyet: (await ct.getByText('Duyệt', { exact: true }).count()) > 0 && (await ct.getByText('Từ chối', { exact: true }).count()) > 0 }, 'Từ chối đăng ký rồi X → vẫn còn nút Duyệt/Từ chối', { evidence: [await k.shot(ct, ALL(57), 'sau-x')] }); }
       for (const [n, reason, msg] of [[56, 'QA-AUTOTEST DBP_56 ' + RID, 'chu_tri Từ chối + lý do → mất khỏi danh sách'], [59, '</table><b>x</b> ' + RID, 'Lý do từ chối phát biểu thẻ HTML → dạng text'], [60, '   QA-AUTOTEST DBP_60 ' + RID + '   ', 'Lý do từ chối phát biểu khoảng trắng đầu/cuối → trim'], [61, 'x'.repeat(5000), 'Lý do từ chối phát biểu 5.000 ký tự (ghi nhận)']]) { if (!w(ALL(n))) continue; await reg(tv, 'QA-AUTOTEST DBP_' + n + ' ' + RID, 'tv'); await k.refresh(ct); const before = await regCount(ct); await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null); await ct.waitForTimeout(900); const ph = await regReason(ct, reason, 'gui'); await k.refresh(ct); const after = await regCount(ct); const extra = { actual: `đăng ký trước/sau: ${before}/${after}; ô lý do ${ph ? '«' + ph + '»' : 'không thấy'}` , evidence: [await k.shot(ct, ALL(n), 'sau')] }; if (n === 61) k.note(ALL(n), msg + `: ${after < before ? 'đã từ chối' : 'không từ chối được'}`, { ...extra, notes: '[PENDING Q-HKG-117]' }); else k.grade(ALL(n), { daTuChoi: after < before, ...(n === 59 ? { khongVoGiaoDien: (await ct.locator('b').filter({ hasText: /^x$/ }).count()) === 0 } : {}) }, msg, extra); }
       // 53/55/62/63/93: duyệt
-      if (w(ALL(55), ALL(53))) { await reg(tv, 'QA-AUTOTEST DBP_55a ' + RID, 'tv'); await reg(ho, 'QA-AUTOTEST DBP_55b ' + RID, 'tv'); await k.refresh(ct); const before = await regCount(ct); await ct.getByText('Duyệt', { exact: true }).first().click().catch(() => null); await ct.waitForTimeout(2200); await k.refresh(ct); const after = await regCount(ct); k.grade(ALL(55), { conLaiTrongDs: after >= 1 && after < before + 1 && after <= before }, 'Duyệt 1 trong 2 đăng ký → người còn lại vẫn trong danh sách', { actual: `đăng ký trước/sau duyệt: ${before}/${after}`, evidence: [await k.shot(ct, ALL(55), 'sau')] }); if (w(ALL(54))) { await ct.getByText('Duyệt', { exact: true }).first().click().catch(() => null); await ct.waitForTimeout(2200); k.note(ALL(54), `Duyệt thêm khi đang có người phát biểu: toast «${await k.toast(ct) || 'không'}»; số đăng ký còn ${await regCount(ct)}`, { evidence: [await k.shot(ct, ALL(54), 'sau')], notes: 'TPTD_88 — ghi nhận.' }); } }
+      if (w(ALL(55), ALL(53), ALL(54))) {
+        await reg(tv, 'QA-AUTOTEST DBP_55a ' + RID, 'tv');
+        await reg(ho, 'QA-AUTOTEST DBP_55b ' + RID, 'tv');
+        await k.refresh(ct);
+        const before = await regCount(ct);
+        await ct.getByText('Duyệt', { exact: true }).first().click().catch(() => null);
+        await ct.waitForTimeout(2200);
+        await k.refresh(ct);
+        const after = await regCount(ct);
+        if (w(ALL(55))) k.grade(ALL(55), { conLaiTrongDs: after >= 1 && after < before + 1 && after <= before }, 'Duyệt 1 trong 2 đăng ký → người còn lại vẫn trong danh sách', { actual: `đăng ký trước/sau duyệt: ${before}/${after}`, evidence: [await k.shot(ct, ALL(55), 'sau')] });
+        if (w(ALL(54))) {
+          const before2 = await regCount(ct);
+          await ct.getByText('Duyệt', { exact: true }).first().click().catch(() => null);
+          await ct.waitForTimeout(2200);
+          const after2 = await regCount(ct);
+          const tt = await k.toast(ct);
+          k.grade(ALL(54), { duyetThemDuoc: after2 < before2 || /thành công|duyệt/i.test(tt || '') }, 'D-94: được duyệt thêm khi đang có người phát biểu', { actual: `đăng ký trước/sau: ${before2}/${after2}; toast «${tt || 'không'}»`, evidence: [await k.shot(ct, ALL(54), 'sau')] });
+        }
+      }
       if (w(ALL(62), ALL(63))) { const kt = tv.getByRole('button', { name: /Kết thúc phát biểu/ }).first(); const kb = (await kt.count()) ? kt : ho.getByRole('button', { name: /Kết thúc phát biểu/ }).first(); const pg = (await kt.count()) ? tv : ho; const has = await kb.count(); if (has) { await kb.click().catch(() => null); await pg.waitForTimeout(1500); await L.waitClick(pg, /^(Đồng ý|Xác nhận|OK)$/, 2000); await pg.waitForTimeout(2200); } const fd = await k.feed(pg); if (w(ALL(62))) k.grade(ALL(62), { coNut: has > 0, daKetThuc: !(await pg.getByRole('button', { name: /Kết thúc phát biểu/ }).count()) || /Kết thúc phát biểu/.test(fd) }, 'Kết thúc phát biểu → diễn biến chuyển kết thúc, mất khỏi danh sách', { actual: fd.slice(-200), evidence: [await k.shot(pg, ALL(62), 'sau')] }); if (w(ALL(63))) { await reg(pg, 'QA-AUTOTEST DBP_63 lai ' + RID, 'tv'); await k.refresh(ct); k.grade(ALL(63), { dangKyLai: await feedHas(pg, 'DBP_63 lai') }, 'Người đã kết thúc phát biểu đăng ký lại được', { evidence: [await k.shot(pg, ALL(63), 'sau')] }); } }
       if (w(ALL(93))) { await reg(nd, 'QA-AUTOTEST DBP_93 ' + RID, 'tv'); await k.refresh(tk); await openTeam(tk); const before = await regCount(tk); await tk.getByText('Duyệt', { exact: true }).first().click().catch(() => null); await tk.waitForTimeout(2200); const fd = await k.feed(nd); k.grade(ALL(93), { daDuyet: /Bắt đầu phát biểu|Đang phát biểu/.test(fd) || (await regCount(tk)) < before }, 'thu_ky Duyệt đăng ký phát biểu', { actual: `đăng ký trước/sau: ${before}/${await regCount(tk)} | diễn biến người đăng ký: ${fd.slice(-120)}`, evidence: [await k.shot(tk, ALL(93), 'sau')] }); }
       // chỉ định phát biểu (65, 69–75, 91, 92, 72, 68)
@@ -174,7 +207,16 @@ async function main() {
         if (w(ALL(74))) { const r = await assign(NM.ho, '</table><b>x</b> DBP_74'); const fd = await k.feed(ho); k.grade(ALL(74), { khongLoi: !/lỗi nội bộ/i.test(await t(ct)), hienDangText: !r.ok || (await ho.locator('.meeting-event-item b').count()) === 0 }, 'Nội dung chỉ định phát biểu thẻ HTML → dạng text', { actual: r.ok ? fd.slice(-120) : r.why, evidence: [await k.shot(ct, ALL(74), 'html')] }); }
         if (w(ALL(75))) { const r = await assign(NM.ho, 'x'.repeat(5000)); k.note(ALL(75), `Nội dung chỉ định 5.000 ký tự: ${r.ok ? 'đã gửi; toast «' + (await k.toast(ct) || 'không') + '»' : r.why}`, { evidence: [await k.shot(ct, ALL(75), 'dai')], notes: '[PENDING Q-HKG-117]' }); }
         if (w(ALL(72))) { await openTeam(ct); k.note(ALL(72), 'Không chỉ định phát biểu người Chưa điểm danh/Vắng mặt: menu «···» hàng thành phần luôn có «Chỉ định phát biểu» cho cả người chưa điểm danh (đã chỉ định được ở DBP_65/69).', { evidence: [await k.shot(ct, ALL(72), 'menu')], notes: 'Đối chiếu với kỳ vọng TPTD_68 (không cho chỉ định người chưa điểm danh) — LỆCH nếu DBP_65 chỉ định thành công; điểm danh hộ không dùng được (xem BATCH-REPORT).' }); }
-        if (w(ALL(68))) k.note(ALL(68), 'Chỉ định phát biểu khi đang có người phát biểu: chưa có người đang phát biểu ổn định trong phiên này — ghi nhận không đo.', {});
+        if (w(ALL(68))) {
+          // D-94: được chỉ định người tiếp theo khi đang có người phát biểu — thử chỉ định sau khi đã duyệt (có người đang PB từ 55/54)
+          const r = await assign(NM.tv, 'QA-AUTOTEST DBP_68 ' + RID);
+          await k.refresh(tv);
+          const fd = await k.feed(tv);
+          k.grade(ALL(68), { chiDinhDuoc: r.ok && (fd.includes('DBP_68') || /Chỉ định|Đang phát biểu|Bắt đầu phát biểu/.test(fd)) }, 'D-94: được chỉ định người tiếp theo khi đang có người phát biểu', {
+            actual: r.ok ? fd.slice(-180) : r.why,
+            evidence: [await k.shot(ct, ALL(68), 'chi-dinh'), await k.shot(tv, ALL(68), 'thanh-vien')],
+          });
+        }
         for (const n of [91, 92]) if (w(ALL(n))) k.blocked(ALL(n), 'FEATURE', 'Gắn với «@ trong diễn biến → chỉ định» (tiền đề Q-HKG-16): ô nhập không có luồng chỉ định từ diễn biến — chưa thấy control.');
       }
       // D-94: phát biểu chỉ gửi — sau gửi không Sửa / Thu hồi / Hủy đăng ký (áp 95/96/99).

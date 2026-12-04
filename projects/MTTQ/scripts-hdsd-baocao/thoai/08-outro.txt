@@ -1,0 +1,3 @@
+Tóm lại: mở Báo cáo từ menu trái; dùng bốn tab để nhận, lập, theo dõi và tra cứu.
+Lọc bằng cách chọn đủ điều kiện rồi bấm Lọc và kiểm tra kết quả. Lập bằng sinh từ hệ thống hoặc upload file; gửi cho đơn vị nhận; rồi xem và tải tệp trên chi tiết.
+Nếu không thấy tab Tự lập hoặc nút Gửi — tài khoản chưa được cấp quyền, hãy liên hệ quản trị hệ thống. Cảm ơn bạn đã theo dõi.

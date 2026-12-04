@@ -1,0 +1,64 @@
+Xin chào. Video này hướng dẫn chức năng Báo cáo trên hệ thống Lắng nghe dân nói.
+Bạn sẽ biết cách mở hộp thư, lọc và xem báo cáo, lập báo cáo theo hai cách, gửi báo cáo, rồi xem và tải tệp trên trang chi tiết.
+
+Sau khi đăng nhập trang quản trị dành cho cán bộ…
+…nhìn cột menu bên trái và chọn Báo cáo.
+Màn hình mặc định mở tab Báo cáo đến — đây là các báo cáo đơn vị khác gửi tới đơn vị của bạn.
+Bạn chỉ nhìn thấy báo cáo thuộc đơn vị mình hoặc được gửi tới đơn vị mình.
+
+Chức năng báo cáo có bốn tab.
+Báo cáo đến: báo cáo đơn vị khác gửi tới. Trạng thái phía nhận gồm Chưa đọc, Chờ xử lý, Đã đọc, Đã hoàn thành. Dòng chưa đọc có dấu chấm; tab có thể hiện số chưa đọc.
+Tự lập báo cáo: mở thẳng form tạo mới — không phải danh sách. Tab này chỉ hiện nếu tài khoản được phép lập báo cáo.
+Báo cáo đi: danh sách báo cáo đơn vị bạn đã gửi đi.
+Tra cứu báo cáo: tìm rộng hơn trong phạm vi được phép xem — tại đây có thể thấy các trạng thái như nháp, sẵn sàng gửi, đã gửi.
+Tiếp theo, chúng ta thử bộ lọc trên danh sách báo cáo đến.
+
+Để tìm nhanh, dùng vùng Lọc phía trên danh sách.
+Trước hết, mở ô Trạng thái và chọn Chưa đọc.
+Tiếp theo, mở ô Mẫu báo cáo và chọn một mẫu — ví dụ Tổng hợp.
+Mở ô Đơn vị lập và chọn một đơn vị trong danh sách.
+Chọn khoảng thời gian: đặt Từ ngày và Đến ngày trong kỳ cần xem.
+Ở bước này có thể để trống từ khóa.
+Chỉ tích Hiển thị báo cáo đã xóa hoặc thu hồi khi thật sự cần xem các bản đó. Ở đây ta không tích.
+Bấm Lọc để áp dụng điều kiện.
+Sau khi lọc, nhìn danh sách: các dòng hiện ra phải đúng trạng thái Chưa đọc, đúng mẫu và đơn vị lập vừa chọn, nằm trong khoảng thời gian đã chọn. Như vậy bộ lọc đang hoạt động đúng.
+Muốn về danh sách mặc định, bấm Xóa bộ lọc.
+Ở cột thao tác, bấm Xem trên một dòng để mở trang Chi tiết báo cáo.
+Tại đây bạn đọc tiêu đề, mẫu, kỳ, trạng thái, tệp đính kèm và nội dung. Các nút thao tác — nếu có quyền — nằm phía trên bên phải.
+
+Có hai cách lập báo cáo. Cách một: Sinh từ hệ thống — hệ thống lấy dữ liệu hồ sơ và tạo nội dung giúp bạn.
+Giữ chế độ Sinh từ hệ thống.
+Nhập tiêu đề — đây là ô bắt buộc.
+Chọn Đơn vị báo cáo.
+Chọn Mẫu báo cáo, ví dụ Tổng hợp.
+Chọn khoảng thời gian: Từ ngày không được sau Đến ngày.
+Thu hẹp hồ sơ: mở Cấp xử lý và chọn một giá trị.
+Mở Lĩnh vực và chọn một lĩnh vực.
+Bấm Tạo dự thảo từ dữ liệu hồ sơ.
+Hệ thống đã tạo nội dung từ các hồ sơ khớp điều kiện và hiện vùng xem trước.
+Có thể mở Xem phụ lục chi tiết để xem danh sách hồ sơ trong báo cáo.
+Khi xong, bấm Lưu nháp nếu chưa gửi — hoặc Hoàn tất khi sẵn sàng gửi. Ở đây ta bấm Hoàn tất để chuẩn bị gửi.
+
+Cách hai: Upload báo cáo từ thiết bị — dùng khi bạn đã soạn sẵn file Word, Excel hoặc PDF. Mẫu sẽ lưu là Thủ công.
+Form đổi sang vùng tải tệp.
+Nhập tiêu đề bắt buộc.
+Chọn đơn vị và kỳ báo cáo.
+Chọn ít nhất một tệp Word, Excel hoặc PDF. Lưu ý: tối đa mười tệp, mỗi tệp không quá mười megabyte.
+Bắt buộc có tệp đính kèm trước khi gửi. Báo cáo thủ công thường không có nội dung Word sinh sẵn — thao tác chính là xem và tải tệp đính kèm.
+Bấm Hoàn tất để lưu bản sẵn sàng gửi.
+
+Mở Chi tiết báo cáo do đơn vị bạn vừa lập — bản chưa gửi tìm ở Tra cứu hoặc mở ngay sau khi lưu; sau khi gửi mới nằm ở Báo cáo đi.
+Bấm Gửi báo cáo.
+Trong hộp thoại, chọn một hoặc nhiều đơn vị nhận — không gửi cho chính đơn vị đang lập.
+Ghi chú gửi nếu cần, rồi xác nhận.
+Báo cáo xuất hiện ở tab Báo cáo đi phía đơn vị lập; bên nhận sẽ thấy ở Báo cáo đến.
+
+Mở lại Chi tiết báo cáo để xem tệp.
+Kéo xuống mục Tệp đính kèm.
+Nếu có tệp, bấm Xem hoặc Tải xuống để lưu về máy.
+Với báo cáo tạo từ hệ thống, trang chi tiết có thể hiện vùng xem nội dung Word và nút Tải xuống.
+Quy tắc tệp: Word, Excel hoặc PDF; tối đa mười tệp; mỗi tệp không quá mười megabyte.
+
+Tóm lại: mở Báo cáo từ menu trái; dùng bốn tab để nhận, lập, theo dõi và tra cứu.
+Lọc bằng cách chọn đủ điều kiện rồi bấm Lọc và kiểm tra kết quả. Lập bằng sinh từ hệ thống hoặc upload file; gửi cho đơn vị nhận; rồi xem và tải tệp trên chi tiết.
+Nếu không thấy tab Tự lập hoặc nút Gửi — tài khoản chưa được cấp quyền, hãy liên hệ quản trị hệ thống. Cảm ơn bạn đã theo dõi.

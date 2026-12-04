@@ -9,7 +9,7 @@ const R = W.start('dn2', ['thanh_vien', 'admin_A', 'thu_ky', 'ho_tro', 'nguoi_du
 const { rec, shot } = R;
 const T = (page) => L.bodyText(page).then(san);
 const onLogin = (u) => /\/Account\/Login|\/auth\/login/i.test(u);
-const inApp = (u) => /hopkhonggiay\.ddns\.net\/admin/.test(u);
+const inApp = (u) => /(?:hopkhonggiay|imeeting)\.ddns\.net\/admin/i.test(u) || /\/admin(?:\/|$|\?)/i.test((() => { try { return new URL(u).pathname; } catch { return u; } })());
 const U = 'input[name="LoginInput.UserNameOrEmailAddress"]';
 const P = 'input[name="LoginInput.Password"]';
 const PW = `QA-AUTOTEST-thamdo-${L.RUN_ID}`;
@@ -206,6 +206,37 @@ async function main() {
     await g.ctx.setOffline(false); await p.waitForTimeout(1000); await toLogin(p).catch(() => null); await p.fill(U, NOEXIST); await p.fill(P, PW); await W.submit(p); await p.waitForTimeout(3500); const t = await T(p); const e2 = await shot(p, 'HKG_DN_62', 'online');
     rec('HKG_DN_62', tOff.trim().length > 0 && /Invalid/i.test(t) && floor(g, t) ? 'PASS' : 'FAIL', { summary: `Offline khi gửi → trang chữ: «${tOff.slice(0, 120)}» (${tOff.trim().length} ký tự, không treo); bật mạng + gửi lại → thông báo: «${t.match(/Invalid[^.!]*!?/i)?.[0] || '(không)'}»`, evidence: [e1, e2] });
   });
+  // D-120 · HKG_DN_05 — ẩn danh mở scheduler → đăng nhập thanh_vien → ghi nhận returnUrl (Q-HKG-232)
+  await run('HKG_DN_05', async (g) => {
+    const p = g.page;
+    const target = L.BASE + '/admin/meetings/scheduler';
+    await p.goto(target, { waitUntil: 'networkidle', timeout: 60000 });
+    await p.waitForTimeout(2500);
+    const url1 = p.url();
+    const e1 = await shot(p, 'HKG_DN_05', 'anon-scheduler');
+    const redirectedLogin = onLogin(url1);
+    const hasReturn = /returnUrl|ReturnUrl|redirect_uri/i.test(url1) && /scheduler/i.test(url1);
+    const a = L.loadAlias('thanh_vien');
+    if (!(await p.locator(U).count())) await toLogin(p);
+    await W.fillLogin(p, a.user, a.pass);
+    await W.submit(p);
+    await p.waitForURL(/\/admin/, { timeout: 45000 }).catch(() => null);
+    await p.waitForLoadState('networkidle').catch(() => null);
+    await p.waitForTimeout(3000);
+    const url2 = p.url();
+    const path2 = (() => { try { return new URL(url2).pathname; } catch { return url2; } })();
+    const e2 = await shot(p, 'HKG_DN_05', 'sau-dang-nhap');
+    const backToScheduler = /\/admin\/meetings\/scheduler/i.test(path2);
+    const inAdmin = inApp(url2);
+    // Exploratory / ghi nhận (D-120): sàn = vào được app sau login; đích scheduler vs Trang chủ chỉ chép.
+    const ok = redirectedLogin && inAdmin && floor(g, await T(p));
+    rec('HKG_DN_05', ok ? 'PASS' : 'FAIL', {
+      summary: `Ẩn danh mở scheduler → ${redirectedLogin ? 'login' : 'KHÔNG login'} URL «${url1.slice(0, 180)}» (returnUrl/scheduler trong URL=${hasReturn}); sau login thanh_vien → «${path2}» (scheduler=${backToScheduler}, Trang chủ/admin=${inAdmin && !backToScheduler}) — ghi nhận Q-HKG-232`,
+      actual: JSON.stringify({ urlBefore: url1, urlAfter: url2, hasReturn, backToScheduler }),
+      evidence: [e1, e2],
+    });
+  });
+
   for (const [id, why] of [['HKG_DN_06', 'open redirect'], ['HKG_DN_45', 'phát lại token sau đăng xuất'], ['HKG_DN_57', 'SQLi ô tên'], ['HKG_DN_58', 'SQLi ô mật khẩu'], ['HKG_DN_59', 'XSS ô tên'], ['HKG_DN_60', 'XSS tham số URL']]) if (!ONLY || ONLY.includes(id)) rec(id, 'NOT_RUN', { summary: `[security] ${why}: lane security chưa được gọi tên trong lượt này — không chạy` });
   blocked('HKG_DN_63', 'SPEC', 'Chờ Q-HKG-39 có số thời gian hết phiên.');
   await browser.close();

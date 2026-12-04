@@ -249,17 +249,17 @@ module.exports = [
     DON,
   ], 'Positive'),
 
-  t(id(98), 'Bật → nhập tiêu đề → Tắt → Bật lại: ghi nhận giữ hay mất', PE, TDE('HKG_GME_98', ' · tiêu đề ' + TEN('HKG_GME_98', 'Email')), [
+  t(id(98), 'Bật → nhập tiêu đề → Tắt → Bật lại: giữ tiêu đề', PE, TDE('HKG_GME_98', ' · tiêu đề ' + TEN('HKG_GME_98', 'Email')), [
     DUNG('HKG_GME_98'),
     MO_EMAIL('HKG_GME_98'),
     BAT,
     O_TE + ' gõ ' + TEN('HKG_GME_98', 'Email'),
-    ['Tắt → Bật lại', GN('tiêu đề còn hay mất')],
+    ['Tắt → Bật lại', 'Ô tiêu đề vẫn còn ' + TEN('HKG_GME_98', 'Email') + ' (giữ — D-112). Mất → Failed'],
     ['Tắt công tắc → «Lưu» (Tắt thì không gửi mail)', LUU_OK],
-    [MO_LAI('HKG_GME_98').replace('khối «Giấy mời»', 'khối «Cấu hình gửi Email»'), 'Công tắc Tắt; ' + GN('bật lên có còn tiêu đề cũ không')],
+    [MO_LAI('HKG_GME_98').replace('khối «Giấy mời»', 'khối «Cấu hình gửi Email»'), 'Công tắc Tắt; bật lại → tiêu đề vẫn còn (giữ — D-112). Mất → Failed'],
     KHONG_LUU,
     DON,
-  ], 'Exploratory'),
+  ], 'Positive'),
 
   t(id(99), 'Tổng thể khi Bật: font, chính tả, căn lề, zoom', PE, TDE('HKG_GME_99'), [
     DUNG('HKG_GME_99'),
@@ -300,16 +300,16 @@ module.exports = [
     DON,
   ], 'Negative'),
 
-  t(id(103), 'Tiêu đề email có khoảng trắng đầu / cuối → Lưu → ghi nhận cắt hay giữ', PEM, TDE('HKG_GME_103', ' · tiêu đề = 2 dấu cách + ' + TEN('HKG_GME_103', 'Email') + ' + 2 dấu cách'), [
+  t(id(103), 'Tiêu đề email có khoảng trắng đầu / cuối → Lưu → cắt', PEM, TDE('HKG_GME_103', ' · tiêu đề = 2 dấu cách + ' + TEN('HKG_GME_103', 'Email') + ' + 2 dấu cách'), [
     DUNG('HKG_GME_103'),
     MO_EMAIL('HKG_GME_103'),
     BAT,
     O_TE + ' gõ tiêu đề có khoảng trắng đầu / cuối; ' + VS + ' gõ `Nội dung QA HKG_GME_103 <RUN_ID>`',
     ['Bấm «Lưu» (chỉ khi tiền quyết hộp thư test đã có)', LUU_OK],
-    [MO_LAI('HKG_GME_103').replace('khối «Giấy mời»', 'khối «Cấu hình gửi Email»'), GHI('Q-HKG-196', 'tiêu đề có bị cắt khoảng trắng không (spec CHGES_22 ghi nhiều phương án)') + '; tiêu đề mail ở hộp thư test chép lại'],
+    [MO_LAI('HKG_GME_103').replace('khối «Giấy mời»', 'khối «Cấu hình gửi Email»'), 'Tiêu đề đã cắt khoảng trắng đầu/cuối = ' + TEN('HKG_GME_103', 'Email') + ' (D-113). Giữ khoảng trắng → Failed; tiêu đề mail ở hộp thư test chép lại'],
     KHONG_LUU,
     DON,
-  ], 'Exploratory'),
+  ], 'Boundary'),
 
   t(id(104), 'Thẻ `<b>…</b>` trong Tiêu đề email → Lưu → ghi nhận', PEM, TDE('HKG_GME_104', ' · tiêu đề ' + TEN('HKG_GME_104', '<b>Đậm</b>')), [
     DUNG('HKG_GME_104'),
@@ -486,7 +486,7 @@ module.exports = [
     MO_EMAIL('HKG_GME_120'),
     BAT,
     MO_MAU,
-    [TIM_MAU('2 dấu cách + một từ có dấu trong tiêu đề MAU_A + 2 dấu cách (dán bằng Ctrl+V)'), 'Ra MAU_A (CHGES_8, CHGES_11–13). Không ra → ' + GN('có cắt khoảng trắng không')],
+    [TIM_MAU('2 dấu cách + một từ có dấu trong tiêu đề MAU_A + 2 dấu cách (dán bằng Ctrl+V)'), 'Ra MAU_A (CHGES_8, CHGES_11–13; cắt khoảng trắng đầu/cuối theo D-113). Không ra → Failed'],
     KHONG_LUU,
     DON,
   ], 'Exploratory'),
@@ -586,9 +586,9 @@ module.exports = [
     ['Dán không định dạng (Ctrl+Shift+V hoặc nút của trình soạn)', 'Dán chữ thường không in đậm'],
   ]), 'UI'),
 
-  t(id(137), 'Dán từ Word (chữ đậm, bảng, ảnh) → ghi nhận giữ định dạng gì', PTS, TDE('HKG_GME_137', ' · tài liệu Word nháp tạo lúc chạy có 1 dòng đậm, 1 bảng 2 × 2, 1 ảnh'), TS_E('HKG_GME_137', [
-    ['Mở tài liệu Word nháp → Ctrl+A → Ctrl+C → dán vào ' + VS, GHI('Q-HKG-197', 'giữ định dạng nào khi dán từ Word')],
-  ]), 'Exploratory'),
+  t(id(137), 'Dán từ Word (chữ đậm, bảng, ảnh) → giữ nguyên định dạng Word', PTS, TDE('HKG_GME_137', ' · tài liệu Word nháp tạo lúc chạy có 1 dòng đậm, 1 bảng 2 × 2, 1 ảnh'), TS_E('HKG_GME_137', [
+    ['Mở tài liệu Word nháp → Ctrl+A → Ctrl+C → dán vào ' + VS, 'Giữ nguyên định dạng Word: dòng đậm còn đậm, bảng 2×2 còn bảng, ảnh còn ảnh (D-115). Mất/đổi định dạng → Failed'],
+  ]), 'Positive'),
 
   t(id(138), 'Xóa tất cả định dạng → về mặc định; spec ghi cỡ 12 ≠ mặc định 13', PTS, TDE('HKG_GME_138'), TS_E('HKG_GME_138', [
     ['Gõ chữ → đậm, đỏ, cỡ 20 → bôi đen → xóa định dạng', 'Mất đậm / màu; ' + GHI('Q-HKG-197', 'cỡ sau xóa định dạng: 12 (CHGES_131–132) hay 13 (CHGES_50) — spec mâu thuẫn')],

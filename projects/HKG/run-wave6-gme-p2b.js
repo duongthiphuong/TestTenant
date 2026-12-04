@@ -31,9 +31,10 @@ const ERR = /\b50[0-4]\b|Internal Server Error|Exception|stack ?trace|Cannot rea
   const evShot = async (c, n) => c.ev(P(), n);
 
   // ═════ Tiêu đề email ═════
-  if (want('HKG_GME_98')) await em('HKG_GME_98', 'Bật → nhập tiêu đề → Tắt → Bật lại: ghi nhận giữ hay mất', async (c, m, tag) => {
+  if (want('HKG_GME_98')) await em('HKG_GME_98', 'Bật → nhập tiêu đề → Tắt → Bật lại → giữ tiêu đề (D-112)', async (c, m, tag) => {
     const v = `QA-AUTOTEST ${tag} ${RUN} Email`; await S.subj().fill(v); await S.emailToggle(); const off = await S.emailSw(false); await evShot(c, 'buoc5-tat'); await S.emailToggle(); await P().locator('#emailSubject').first().waitFor({ timeout: 8000 }).catch(() => null); const back = await S.subj().inputValue().catch(() => null); await evShot(c, 'buoc6-bat-lai');
-    return V(off === false && back !== null && !ERR.test(await body()), `Tắt: công tắc = ${off === false ? 'Tắt' : off}; Bật lại: tiêu đề «${back}» — ${back === v ? 'GIỮ' : back === '' ? 'MẤT' : 'khác'} (ghi nhận, không chấm).`);
+    const keep = back === v;
+    return V(off === false && keep && !ERR.test(await body()), `Tắt: công tắc = ${off === false ? 'Tắt' : off}; Bật lại: tiêu đề «${back}» — ${keep ? 'GIỮ (đúng D-112)' : back === '' ? 'MẤT (FAIL)' : 'khác (FAIL)'}.`);
   });
   if (want('HKG_GME_101')) await em('HKG_GME_101', 'Tiêu đề email: chữ có dấu, không dấu, số, ký tự đặc biệt; copy / paste', async (c, m, tag) => {
     await P().context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => null);

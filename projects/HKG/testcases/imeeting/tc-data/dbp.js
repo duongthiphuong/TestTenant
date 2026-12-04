@@ -151,13 +151,13 @@ module.exports = [
     CHAY('DBP_28').concat(['Chọn diễn biến hệ thống «Bắt đầu phiên họp …» (DBPH_72) → More → tìm nút Xóa']),
     { 6: 'Không xóa được diễn biến hệ thống tự tạo (DBPH_85); ' + SC3_CHAY }, 'Business rule'),
 
-  k('HKG_DBP_29', 'thanh_vien sửa nội dung phát biểu của mình → nội dung mới', PRE, TD('DBP_29'),
-    CX('DBP_29', ['thanh_vien']).concat([VAO('thanh_vien', 'DBP_29') + ' → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_29', 'cu') + '` → gửi', 'thanh_vien: More trên nội dung phát biểu của mình → Chỉnh sửa → đổi thành `' + ND('DBP_29', 'moi') + '` → V']),
-    { 8: 'Nội dung phát biểu mới «' + ND('DBP_29', 'moi') + '» hiển thị (DBPH_80); ' + SC3_CHAY }, 'Positive'),
+  k('HKG_DBP_29', 'Phát biểu đã gửi: thanh_vien không Sửa / Thu hồi / Hủy đăng ký', PRE, TD('DBP_29'),
+    CX('DBP_29', ['thanh_vien']).concat([VAO('thanh_vien', 'DBP_29') + ' → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_29', 'cu') + '` → gửi', 'thanh_vien: More trên dòng phát biểu đã gửi (nếu có)']),
+    { 8: 'Không có «Chỉnh sửa» / «Thu hồi» / «Hủy đăng ký» sau gửi (D-94). Còn và sửa được → Failed; ' + SC3_CHAY }, 'Negative'),
 
-  k('HKG_DBP_30', 'thanh_vien sửa nội dung phát biểu rồi X → giữ', PRE, TD('DBP_30'),
-    CX('DBP_30', ['thanh_vien']).concat([VAO('thanh_vien', 'DBP_30') + ' → nhập nội dung phát biểu `' + ND('DBP_30', 'cu') + '` → gửi', 'thanh_vien: More → Chỉnh sửa → đổi nội dung → X']),
-    { 8: 'Giữ nội dung phát biểu cũ «' + ND('DBP_30', 'cu') + '» (DBPH_81); ' + SC3_CHAY }, 'Negative'),
+  k('HKG_DBP_30', 'Phát biểu đã gửi: không Sửa (kể cả hủy giữa chừng)', PRE, TD('DBP_30'),
+    CX('DBP_30', ['thanh_vien']).concat([VAO('thanh_vien', 'DBP_30') + ' → nhập nội dung phát biểu `' + ND('DBP_30', 'cu') + '` → gửi', 'thanh_vien: đọc menu More trên dòng đã gửi']),
+    { 8: 'Giữ nội dung gốc «' + ND('DBP_30', 'cu') + '»; không có lối Sửa sau gửi (D-94); ' + SC3_CHAY }, 'Negative'),
 
   k('HKG_DBP_31', 'thanh_vien không sửa được diễn biến của người khác', PRE, TD('DBP_31'),
     CX('DBP_31', ['thanh_vien']).concat([DB(ND('DBP_31', 'cua-chu-tri')), VAOTV('thanh_vien', 'DBP_31') + ' → More trên diễn biến «' + ND('DBP_31', 'cua-chu-tri') + '» của chu_tri']),
@@ -237,9 +237,9 @@ module.exports = [
     CX('DBP_49', ['thanh_vien'], ND2_NAY).concat(['chu_tri «Bắt đầu nội dung» `ND1 QA`', VAOTV('thanh_vien', 'DBP_49') + ' → nhập nội dung phát biểu `' + ND('DBP_49') + '` → gửi', 'Ở trình duyệt chu_tri: mở «Danh sách đăng ký phát biểu» → Làm mới']),
     { 9: 'Danh sách hiển thị «QA-AUTOTEST Thành viên» với cột Tên · Chức vụ: chép giá trị hiển thị (trống thì ghi nhận, không Failed) · Đơn vị «Phòng Công nghệ thông tin» (D-22) · Nội dung phiên = «ND1 QA» · Nội dung phát biểu «' + ND('DBP_49') + '» · nút Duyệt + Từ chối (TPTD_5); ' + SC3_CHAY }, 'Output conformance'),
 
-  k('HKG_DBP_50', 'Hủy đăng ký trước khi duyệt → mất khỏi danh sách chu_tri', PRE, TD('DBP_50'),
-    CX('DBP_50', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_50') + ' → nhập nội dung phát biểu `' + ND('DBP_50') + '` → gửi', 'Ở trình duyệt chu_tri: «Danh sách đăng ký phát biểu» → Làm mới', 'Ở cửa sổ thanh_vien: bấm «Hủy phát biểu»', 'Ở trình duyệt chu_tri: Làm mới «Danh sách đăng ký phát biểu»']),
-    { 8: 'chu_tri thấy thanh_vien trong danh sách đăng ký', 10: 'Sau khi hủy, chu_tri không còn thấy thanh_vien trong danh sách đăng ký (DBPH_97); ' + SC3_CHAY }, 'State transition'),
+  k('HKG_DBP_50', 'Sau gửi đăng ký: không Hủy / Thu hồi trên dòng đã gửi', PRE, TD('DBP_50'),
+    CX('DBP_50', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_50') + ' → nhập nội dung phát biểu `' + ND('DBP_50') + '` → gửi', 'Ở trình duyệt chu_tri: «Danh sách đăng ký phát biểu» → Làm mới', 'Ở cửa sổ thanh_vien: đọc khu phát biểu / menu trên dòng đã gửi']),
+    { 8: 'chu_tri thấy thanh_vien trong danh sách đăng ký', 10: 'thanh_vien không có «Hủy phát biểu» / «Thu hồi» sau gửi (D-94). Còn và hủy được → Failed; ' + SC3_CHAY }, 'State transition'),
 
   k('HKG_DBP_51', 'Thành viên đại diện đơn vị đăng ký phát biểu thay đơn vị (Q-HKG-110)', PRE.concat([PRE_DV]), TD('DBP_51') + DV,
     CHAY('DBP_51', DV).concat(['Xác định đại diện đơn vị «Phòng Công nghệ thông tin» (Q-HKG-110 chưa chốt ai là đại diện) → đăng nhập đại diện → vào phòng → đăng ký phát biểu thay đơn vị `' + ND('DBP_51') + '`']),
@@ -254,9 +254,9 @@ module.exports = [
     CX('DBP_53', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_53') + ' → nhập nội dung phát biểu `' + ND('DBP_53') + '` → gửi', 'Ở trình duyệt chu_tri: «Danh sách đăng ký» → Duyệt (tích xanh) đăng ký của thanh_vien', 'Ở cửa sổ thanh_vien: Làm mới panel Diễn biến', VAOW('ho_tro', 'DBP_53') + ' → Làm mới panel Diễn biến']),
     { 8: 'thanh_vien «Đang phát biểu»; diễn biến [Đang phát biểu]; nút đổi thành «Kết thúc phát biểu» (TPTD_87 · DBPH_90)', 9: 'thanh_vien thấy diễn biến [Đang phát biểu] của chính mình', 10: 'ho_tro cũng thấy diễn biến [Đang phát biểu] của «QA-AUTOTEST Thành viên» (DBPH_90 — hiển thị cho tất cả); ' + SC3_CHAY }, 'Happy path'),
 
-  k('HKG_DBP_54', 'Duyệt thêm khi đang có người phát biểu (ghi nhận)', PRE, TD('DBP_54'),
+  k('HKG_DBP_54', 'Được duyệt thêm khi đang có người phát biểu', PRE, TD('DBP_54'),
     CX('DBP_54', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_54') + ' → đăng ký phát biểu `' + ND('DBP_54', 'tv') + '`', VAOW('ho_tro', 'DBP_54') + ' → đăng ký phát biểu `' + ND('DBP_54', 'ht') + '`', 'chu_tri Duyệt đăng ký thanh_vien', 'chu_tri Duyệt đăng ký ho_tro (khi thanh_vien đang phát biểu)']),
-    { 10: 'Ghi nhận cả thanh_vien và ho_tro cùng «Đang phát biểu» (TPTD_88); ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
+    { 10: 'Duyệt đăng ký ho_tro thành công khi đã có người đang phát biểu (D-94 / TPTD_88). Không suy hai người cùng «Đang phát biểu»; kiểm đúng thao tác Duyệt. Chặn duyệt thêm → Failed; ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
 
   k('HKG_DBP_55', 'Duyệt 1 trong 2 đăng ký → người còn lại vẫn trong danh sách', PRE, TD('DBP_55'),
     CX('DBP_55', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_55') + ' → đăng ký phát biểu `' + ND('DBP_55', 'tv') + '`', VAOW('ho_tro', 'DBP_55') + ' → đăng ký phát biểu `' + ND('DBP_55', 'ht') + '`', 'chu_tri Duyệt đăng ký thanh_vien', 'chu_tri đọc «Danh sách đăng ký»']),
@@ -311,9 +311,9 @@ module.exports = [
     CX('DBP_67', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_67') + ' → tự điểm danh (nút Điểm danh) → «Đã điểm danh»', 'chu_tri: panel Thành phần → chọn thanh_vien (Đã điểm danh) → nhập nội dung chỉ định `' + ND('DBP_67') + '` → icon tích xanh']),
     { 8: 'thanh_vien lên đầu Danh sách đăng ký phát biểu; diễn biến [Chỉ định phát biểu]; tự vào chế độ phát biểu, có nút «Kết thúc phát biểu» (TPTD_63); ' + SC3_CHAY }, 'Happy path'),
 
-  k('HKG_DBP_68', 'Chỉ định phát biểu khi đang có người phát biểu', PRE.concat([PRE_CHIDINH, PRE_DIEMDANH]), TD('DBP_68'),
-    CX('DBP_68', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_68') + ' → tự điểm danh', VAOW('ho_tro', 'DBP_68') + ' → đăng ký phát biểu → chu_tri Duyệt (ho_tro Đang phát biểu)', 'chu_tri: chọn thanh_vien (Đã điểm danh) → nhập nội dung chỉ định `' + ND('DBP_68') + '` → tích xanh']),
-    { 9: 'Chỉ định thành công kể cả khi ho_tro đang phát biểu: thanh_vien có diễn biến [Chỉ định phát biểu] (TPTD_64); ' + SC3_CHAY }, 'State transition'),
+  k('HKG_DBP_68', 'Được chỉ định người tiếp theo khi đang có người phát biểu', PRE.concat([PRE_CHIDINH, PRE_DIEMDANH]), TD('DBP_68'),
+    CX('DBP_68', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_68') + ' → tự điểm danh', VAOW('ho_tro', 'DBP_68') + ' → đăng ký phát biểu → chu_tri Duyệt (ho_tro Đang phát biểu)', 'chu_tri: chọn thanh_vien (Đã điểm danh) → Chỉ định phát biểu (không bắt buộc ô nội dung — D-94)']),
+    { 9: 'Chỉ định thành công khi ho_tro đang phát biểu: thanh_vien có diễn biến [Chỉ định phát biểu] / vào hàng đợi (D-94 / TPTD_64). Chặn chỉ định → Failed; ' + SC3_CHAY }, 'State transition'),
 
   k('HKG_DBP_69', 'Chỉ định phát biểu bỏ trống nội dung', PRE.concat([PRE_CHIDINH, PRE_DIEMDANH]), TD('DBP_69'),
     CX('DBP_69', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_69') + ' → tự điểm danh', 'chu_tri: chọn thanh_vien (Đã điểm danh) → bỏ trống nội dung chỉ định → icon tích xanh']),
@@ -366,7 +366,7 @@ module.exports = [
 
   k('HKG_DBP_81', 'chu_tri xóa diễn biến trong khi thu_ky đang sửa diễn biến đó → thu_ky phải được báo tải lại', PRE.concat(['- Đã chạy HKG_DBP_87 và PASS (thu_ky sửa được diễn biến của mình). thu_ky không có «Chỉnh sửa» trên diễn biến của chu_tri (HKG_DBP_89) → case này Blocked, không Failed']), TD('DBP_81'),
     CX('DBP_81', ['thu_ky']).concat(['chu_tri: thêm diễn biến `' + ND('DBP_81') + '`', VAOW('thu_ky', 'DBP_81', 'thứ hai') + ' → More trên diễn biến đó → Chỉnh sửa → đổi nội dung (chưa Gửi)', 'Ở trình duyệt chu_tri: More trên diễn biến đó → Xóa → xác nhận', 'Ở cửa sổ thu_ky: bấm Gửi để lưu bản sửa']),
-    { 9: 'Diễn biến bị xóa ở màn chu_tri, không 5xx', 10: 'thu_ky không lưu được: toast/báo cần tải lại trang (D-98 / D-86·D-89 hai tab — nguyên tắc: phiên/tab sau thao tác trên bản ghi đã đổi phải báo reload). Chỉ «Rejected» không hướng dẫn reload → Failed; không 5xx; ' + SAN + '; ' + SC3_CHAY }, 'Combination'),
+    { 9: 'Diễn biến bị xóa ở màn chu_tri, không 5xx', 10: 'thu_ky không lưu được: toast/báo cần tải lại trang (D-98 / D-86·D-89). Chỉ «Rejected» không hướng dẫn reload → Failed (L-208/#9003); không 5xx; ' + SAN + '; ' + SC3_CHAY }, 'Combination'),
 
   // ───────── UC-09 Bổ sung sau review Jordan W3 ─────────
   k('HKG_DBP_82', 'Diễn biến hệ thống khi Bắt đầu / Kết thúc phiên', PRE, TD('DBP_82'),
@@ -421,13 +421,13 @@ module.exports = [
     CX('DBP_94', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_94') + ' → đăng ký phát biểu `' + ND('DBP_94', 'lan-1') + '`', 'chu_tri Từ chối đăng ký thanh_vien → lý do `' + ND('DBP_94', 'ly-do') + '` → V', 'Ở cửa sổ thanh_vien: đăng ký phát biểu `' + ND('DBP_94', 'lan-2') + '`; ở trình duyệt chu_tri Làm mới «Danh sách đăng ký phát biểu»']),
     { 8: 'thanh_vien mất khỏi danh sách đăng ký (TPTD_89)', 9: '[ASSUMPTION — error guessing] Ghi nhận được/không đăng ký lại, chép thực tế; ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
 
-  k('HKG_DBP_95', 'Duyệt dòng đăng ký đã bị hủy (tab cũ) → không vào Đang phát biểu', PRE, TD('DBP_95'),
-    CX('DBP_95', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_95') + ' → đăng ký phát biểu `' + ND('DBP_95') + '`', 'Ở trình duyệt chu_tri: mở «Danh sách đăng ký phát biểu» → Làm mới', 'Ở cửa sổ thanh_vien: bấm «Hủy phát biểu»', 'Ở trình duyệt chu_tri (KHÔNG làm mới): bấm Duyệt trên dòng cũ của thanh_vien', 'Làm mới cả hai màn, đọc trạng thái thanh_vien và diễn biến']),
-    { 8: 'chu_tri thấy dòng «QA-AUTOTEST Thành viên» có Duyệt + Từ chối', 11: 'thanh_vien không vào «Đang phát biểu», không sinh diễn biến [Đang phát biểu]; ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
+  k('HKG_DBP_95', 'Sau gửi đăng ký: người gửi không có Hủy / Thu hồi', PRE, TD('DBP_95'),
+    CX('DBP_95', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_95') + ' → đăng ký phát biểu `' + ND('DBP_95') + '`', 'Ở cửa sổ thanh_vien: đọc khu phát biểu / menu trên dòng đăng ký đã gửi']),
+    { 8: 'Không có «Hủy phát biểu» / «Thu hồi» / «Hủy đăng ký» sau gửi (D-94). Còn nút và hủy được → Failed; ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
 
-  k('HKG_DBP_96', 'Hủy đăng ký khi đang phát biểu — ghi nhận', PRE, TD('DBP_96'),
-    CX('DBP_96', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_96') + ' → đăng ký phát biểu `' + ND('DBP_96') + '`', 'chu_tri Duyệt đăng ký thanh_vien', 'Ở cửa sổ thanh_vien: đọc khu phát biểu; nếu còn nút «Hủy phát biểu» → bấm', 'Làm mới cả hai màn, đọc trạng thái thanh_vien và diễn biến']),
-    { 8: 'thanh_vien «Đang phát biểu» (TPTD_87)', 10: '[ASSUMPTION — error guessing] Ghi nhận nút «Hủy phát biểu» còn/không và trạng thái sau đó, chép thực tế; ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
+  k('HKG_DBP_96', 'Không Hủy đăng ký sau gửi (kể cả khi đang phát biểu)', PRE, TD('DBP_96'),
+    CX('DBP_96', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_96') + ' → đăng ký phát biểu `' + ND('DBP_96') + '`', 'chu_tri Duyệt đăng ký thanh_vien', 'Ở cửa sổ thanh_vien: đọc khu phát biểu / menu trên dòng đang phát biểu']),
+    { 8: 'thanh_vien «Đang phát biểu» (TPTD_87)', 10: 'Không có «Hủy phát biểu» / «Thu hồi» sau gửi, kể cả khi đang phát biểu (D-94). Còn và hủy được → Failed; ' + SAN + '; ' + SC3_CHAY }, 'State transition'),
 
   k('HKG_DBP_97', 'Từ chối dòng đã được duyệt — ghi nhận', PRE, TD('DBP_97'),
     CX('DBP_97', ['thanh_vien', 'thu_ky']).concat([VAOTV('thanh_vien', 'DBP_97') + ' → đăng ký phát biểu `' + ND('DBP_97') + '`', 'Ở trình duyệt chu_tri: mở «Danh sách đăng ký phát biểu» → Làm mới', VAOW('thu_ky', 'DBP_97') + ' → «Danh sách đăng ký phát biểu» → Làm mới → Duyệt đăng ký của thanh_vien', 'Ở trình duyệt chu_tri (KHÔNG làm mới): Từ chối dòng của thanh_vien → lý do `' + ND('DBP_97', 'ly-do') + '` → V', 'Làm mới cả ba màn, đọc trạng thái thanh_vien và diễn biến']),
@@ -437,9 +437,9 @@ module.exports = [
     CX('DBP_98', ['thanh_vien', 'ho_tro']).concat([VAOTV('thanh_vien', 'DBP_98') + ' → đăng ký phát biểu `' + ND('DBP_98', 'tv') + '`', VAOW('ho_tro', 'DBP_98') + ' → đăng ký phát biểu `' + ND('DBP_98', 'ht') + '`', 'Ở trình duyệt chu_tri: «Danh sách đăng ký phát biểu» → Làm mới', 'chu_tri Từ chối đăng ký thanh_vien → lý do `' + ND('DBP_98', 'ly-do') + '` → V', 'chu_tri đọc «Danh sách đăng ký phát biểu»']),
     { 9: 'Danh sách có 2 dòng «QA-AUTOTEST Thành viên», «QA-AUTOTEST Hỗ trợ»', 11: 'ho_tro vẫn trong danh sách với Duyệt + Từ chối (DBPH_94 · DBPH_91); ' + SC3_CHAY }, 'State transition'),
 
-  k('HKG_DBP_99', 'chu_tri sửa nội dung đăng ký của thanh_vien', PRE, TD('DBP_99'),
-    CX('DBP_99', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_99') + ' → đăng ký phát biểu `' + ND('DBP_99', 'cu') + '`', 'Ở trình duyệt chu_tri: Làm mới panel Diễn biến → More trên diễn biến đăng ký của thanh_vien → Chỉnh sửa → đổi thành `' + ND('DBP_99', 'ct-sua') + '` → Gửi', 'Ở cửa sổ thanh_vien: Làm mới panel Diễn biến']),
-    { 8: 'Nội dung mới `' + ND('DBP_99', 'ct-sua') + '` hiện ở màn chu_tri (DBPH_88)', 9: 'Nội dung mới cũng hiện ở màn thanh_vien; ' + SC3_CHAY }, 'Positive'),
+  k('HKG_DBP_99', 'chu_tri / thanh_vien không Sửa nội dung đăng ký đã gửi', PRE, TD('DBP_99'),
+    CX('DBP_99', ['thanh_vien']).concat([VAOTV('thanh_vien', 'DBP_99') + ' → đăng ký phát biểu `' + ND('DBP_99', 'cu') + '`', 'Ở trình duyệt chu_tri: Làm mới panel Diễn biến → More trên diễn biến đăng ký của thanh_vien', 'Ở cửa sổ thanh_vien: More trên diễn biến đăng ký của mình']),
+    { 8: 'Menu chu_tri không có «Chỉnh sửa» trên đăng ký đã gửi (D-94)', 9: 'Menu thanh_vien không có «Chỉnh sửa» trên đăng ký đã gửi; còn Sửa và đổi được → Failed; ' + SC3_CHAY }, 'Negative'),
 
   k('HKG_DBP_100', 'Khách mời đăng ký phát biểu — chưa có tài khoản', ['- [PENDING Q-HKG-01] Có tài khoản khách mời. Chưa có → case này Blocked'].concat(PRE), TD('DBP_100', ' · khách `QA-AUTOTEST DBP_100 <RUN_ID> KM` gắn tài khoản khách mời (alias chờ Q-HKG-01)'),
     CB_NAY('DBP_100', ', Khách mời = «QA-AUTOTEST DBP_100 <RUN_ID> KM»').flatMap((b, i) => (i === 0 ? [b, 'Ở «Khách mời» thêm khách `QA-AUTOTEST DBP_100 <RUN_ID> KM` (gắn tài khoản khách mời) → Lưu; quay lại Phiên họp'] : [b])).concat(['Trước Giờ bắt đầu (phiên còn Công bố): đăng xuất, đăng nhập tài khoản khách mời → ' + THE('DBP_100') + ' → «Xác nhận tham gia»', BATDAU('DBP_100'), 'Ở cửa sổ trình duyệt thứ hai (ẩn danh) đăng nhập tài khoản khách mời → ' + THE('DBP_100') + ' → «Tham gia phiên họp» → ô «Nhập nội dung phát biểu…» nhập `' + ND('DBP_100', 'khach') + '` → gửi', 'Ở trình duyệt chu_tri: «Danh sách đăng ký phát biểu» → Làm mới']),

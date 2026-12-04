@@ -233,6 +233,18 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 
 **Vì sao không phải bug:** QA chốt **không bắt buộc** chặn trùng tên không phân biệt hoa/thường cho nhóm tài liệu. Không giữ trong phạm vi #8724; không log riêng.
 
+**Excel 03/12/2026:** `Kết quả Dev` = **Passed** (không để Not test).
+
+### N-29 · HKG_TLT_113 / TLT_116 / TLT_120 / TLT_128 — FAIL ảo TOOL (03/12)
+
+**QA:** 03/12/2026 · ghi **Passed** (không Not test).
+
+**Vì sao không phải bug sản phẩm:**
+- TLT_113: scrape độ dài=0 trong khi ảnh thấy A×256 trên cây.
+- TLT_116: scrape dính `RootGroupName`+tên; UI đã trim.
+- TLT_120: assert còn tìm «Tài liệu chung» trong khi UI RootGroupName (#8920).
+- TLT_128: evaluate «nút xóa» dính «Xóa Chủ trì» ngoài vùng nhóm ND.
+
 ### N-27 · HKG_DBP_85 — thêm diễn biến sau phiên Hoàn thành (#8518)
 
 **QA:** 20/11/2026 · ADO [#8518](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8518) · xóa L-116.

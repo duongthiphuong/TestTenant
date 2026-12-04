@@ -1,0 +1,326 @@
+{
+  "0.1": {
+    "file": "clips/0/01.wav",
+    "ms": 3989,
+    "scene": "0",
+    "text": "Xin chào. Video này hướng dẫn chức năng Báo cáo trên hệ thống Lắng nghe dân nói."
+  },
+  "0.2": {
+    "file": "clips/0/02.wav",
+    "ms": 8055,
+    "scene": "0",
+    "text": "Bạn sẽ biết cách mở hộp thư, lọc và xem báo cáo, lập báo cáo theo hai cách, gửi báo cáo, rồi xem và tải tệp trên trang chi tiết."
+  },
+  "1.1": {
+    "file": "clips/1/01.wav",
+    "ms": 2545,
+    "scene": "1",
+    "text": "Sau khi đăng nhập trang quản trị dành cho cán bộ…"
+  },
+  "1.2": {
+    "file": "clips/1/02.wav",
+    "ms": 2801,
+    "scene": "1",
+    "text": "…nhìn cột menu bên trái và chọn Báo cáo."
+  },
+  "1.3": {
+    "file": "clips/1/03.wav",
+    "ms": 4949,
+    "scene": "1",
+    "text": "Màn hình mặc định mở tab Báo cáo đến — đây là các báo cáo đơn vị khác gửi tới đơn vị của bạn."
+  },
+  "1.4": {
+    "file": "clips/1/04.wav",
+    "ms": 4499,
+    "scene": "1",
+    "text": "Bạn chỉ nhìn thấy báo cáo thuộc đơn vị mình hoặc được gửi tới đơn vị mình."
+  },
+  "2.1": {
+    "file": "clips/2/01.wav",
+    "ms": 1594,
+    "scene": "2",
+    "text": "Chức năng báo cáo có bốn tab."
+  },
+  "2.2": {
+    "file": "clips/2/02.wav",
+    "ms": 10046,
+    "scene": "2",
+    "text": "Báo cáo đến: báo cáo đơn vị khác gửi tới. Trạng thái phía nhận gồm Chưa đọc, Chờ xử lý, Đã đọc, Đã hoàn thành. Dòng chưa đọc có dấu chấm; tab có thể hiện số chưa đọc."
+  },
+  "2.3": {
+    "file": "clips/2/03.wav",
+    "ms": 6502,
+    "scene": "2",
+    "text": "Tự lập báo cáo: mở thẳng form tạo mới — không phải danh sách. Tab này chỉ hiện nếu tài khoản được phép lập báo cáo."
+  },
+  "2.4": {
+    "file": "clips/2/04.wav",
+    "ms": 3250,
+    "scene": "2",
+    "text": "Báo cáo đi: danh sách báo cáo đơn vị bạn đã gửi đi."
+  },
+  "2.5": {
+    "file": "clips/2/05.wav",
+    "ms": 7128,
+    "scene": "2",
+    "text": "Tra cứu báo cáo: tìm rộng hơn trong phạm vi được phép xem — tại đây có thể thấy các trạng thái như nháp, sẵn sàng gửi, đã gửi."
+  },
+  "2.6": {
+    "file": "clips/2/06.wav",
+    "ms": 3566,
+    "scene": "2",
+    "text": "Tiếp theo, chúng ta thử bộ lọc trên danh sách báo cáo đến."
+  },
+  "5.1": {
+    "file": "clips/5/01.wav",
+    "ms": 6834,
+    "scene": "5",
+    "text": "Cách hai: Upload báo cáo từ thiết bị — dùng khi bạn đã soạn sẵn file Word, Excel hoặc PDF. Mẫu sẽ lưu là Thủ công."
+  },
+  "5.2": {
+    "file": "clips/5/02.wav",
+    "ms": 1848,
+    "scene": "5",
+    "text": "Form đổi sang vùng tải tệp."
+  },
+  "5.3": {
+    "file": "clips/5/03.wav",
+    "ms": 1574,
+    "scene": "5",
+    "text": "Nhập tiêu đề bắt buộc."
+  },
+  "5.4": {
+    "file": "clips/5/04.wav",
+    "ms": 2060,
+    "scene": "5",
+    "text": "Chọn đơn vị và kỳ báo cáo."
+  },
+  "5.5": {
+    "file": "clips/5/05.wav",
+    "ms": 6354,
+    "scene": "5",
+    "text": "Chọn ít nhất một tệp Word, Excel hoặc PDF. Lưu ý: tối đa mười tệp, mỗi tệp không quá mười megabyte."
+  },
+  "5.6": {
+    "file": "clips/5/06.wav",
+    "ms": 7589,
+    "scene": "5",
+    "text": "Bắt buộc có tệp đính kèm trước khi gửi. Báo cáo thủ công thường không có nội dung Word sinh sẵn — thao tác chính là xem và tải tệp đính kèm."
+  },
+  "5.7": {
+    "file": "clips/5/07.wav",
+    "ms": 2926,
+    "scene": "5",
+    "text": "Bấm Hoàn tất để lưu bản sẵn sàng gửi."
+  },
+  "6.1": {
+    "file": "clips/6/01.wav",
+    "ms": 7005,
+    "scene": "6",
+    "text": "Mở Chi tiết báo cáo do đơn vị bạn vừa lập — bản chưa gửi tìm ở Tra cứu hoặc mở ngay sau khi lưu; sau khi gửi mới nằm ở Báo cáo đi."
+  },
+  "6.2": {
+    "file": "clips/6/02.wav",
+    "ms": 1485,
+    "scene": "6",
+    "text": "Bấm Gửi báo cáo."
+  },
+  "6.3": {
+    "file": "clips/6/03.wav",
+    "ms": 4564,
+    "scene": "6",
+    "text": "Trong hộp thoại, chọn một hoặc nhiều đơn vị nhận — không gửi cho chính đơn vị đang lập."
+  },
+  "6.4": {
+    "file": "clips/6/04.wav",
+    "ms": 3271,
+    "scene": "6",
+    "text": "Đóng danh sách đơn vị nhận, rồi bấm Gửi và Đồng ý để xác nhận gửi báo cáo."
+  },
+  "6.5": {
+    "file": "clips/6/05.wav",
+    "ms": 5261,
+    "scene": "6",
+    "text": "Báo cáo xuất hiện ở tab Báo cáo đi phía đơn vị lập; bên nhận sẽ thấy ở Báo cáo đến."
+  },
+  "8.1": {
+    "file": "clips/8/01.wav",
+    "ms": 5325,
+    "scene": "8",
+    "text": "Tóm lại: mở Báo cáo từ menu trái; dùng bốn tab để nhận, lập, theo dõi và tra cứu."
+  },
+  "8.2": {
+    "file": "clips/8/02.wav",
+    "ms": 9420,
+    "scene": "8",
+    "text": "Lọc bằng cách chọn đủ điều kiện rồi bấm Lọc và kiểm tra kết quả. Lập bằng sinh từ hệ thống hoặc upload file; gửi cho đơn vị nhận; rồi xem và tải tệp trên chi tiết."
+  },
+  "8.3": {
+    "file": "clips/8/03.wav",
+    "ms": 7340,
+    "scene": "8",
+    "text": "Nếu không thấy tab Tự lập hoặc nút Gửi — tài khoản chưa được cấp quyền, hãy liên hệ quản trị hệ thống. Cảm ơn bạn đã theo dõi."
+  },
+  "3.1": {
+    "file": "clips/3a/01.wav",
+    "ms": 2382,
+    "scene": "3a",
+    "text": "Để tìm nhanh, dùng vùng Lọc phía trên danh sách."
+  },
+  "3.2": {
+    "file": "clips/3a/02.wav",
+    "ms": 2818,
+    "scene": "3a",
+    "text": "Trước hết, mở ô Trạng thái và chọn Chưa đọc."
+  },
+  "3.3": {
+    "file": "clips/3a/03.wav",
+    "ms": 3845,
+    "scene": "3a",
+    "text": "Tiếp theo, mở ô Mẫu báo cáo và chọn một mẫu — ví dụ Tổng hợp."
+  },
+  "3.4": {
+    "file": "clips/3a/04.wav",
+    "ms": 2884,
+    "scene": "3a",
+    "text": "Mở ô Đơn vị lập và chọn một đơn vị trong danh sách."
+  },
+  "3.5": {
+    "file": "clips/3a/05.wav",
+    "ms": 3976,
+    "scene": "3a",
+    "text": "Chọn khoảng thời gian: đặt Từ ngày và Đến ngày trong kỳ cần xem."
+  },
+  "3.6": {
+    "file": "clips/3a/06.wav",
+    "ms": 2611,
+    "scene": "3a",
+    "text": "Ở bước này có thể để trống từ khóa."
+  },
+  "3.7": {
+    "file": "clips/3b/01.wav",
+    "ms": 1929,
+    "scene": "3b",
+    "text": "Bấm Lọc để áp dụng điều kiện."
+  },
+  "3.8": {
+    "file": "clips/3b/02.wav",
+    "ms": 9670,
+    "scene": "3b",
+    "text": "Sau khi lọc, nhìn danh sách: các dòng hiện ra phải đúng trạng thái Chưa đọc, đúng mẫu và đơn vị lập vừa chọn, nằm trong khoảng thời gian đã chọn. Như vậy bộ lọc đang hoạt động đúng."
+  },
+  "3.9": {
+    "file": "clips/3b/03.wav",
+    "ms": 2754,
+    "scene": "3b",
+    "text": "Muốn về danh sách mặc định, bấm Xóa bộ lọc."
+  },
+  "3.10": {
+    "file": "clips/3b/04.wav",
+    "ms": 3916,
+    "scene": "3b",
+    "text": "Ở cột thao tác, bấm Xem trên một dòng để mở trang Chi tiết báo cáo."
+  },
+  "3.11": {
+    "file": "clips/3b/05.wav",
+    "ms": 7812,
+    "scene": "3b",
+    "text": "Tại đây bạn đọc tiêu đề, mẫu, kỳ, trạng thái, tệp đính kèm và nội dung. Các nút thao tác — nếu có quyền — nằm phía trên bên phải."
+  },
+  "3.12": {
+    "file": "clips/3b/06.wav",
+    "ms": 1946,
+    "scene": "3b",
+    "text": "Kéo xuống mục Tệp đính kèm."
+  },
+  "3.13": {
+    "file": "clips/3b/07.wav",
+    "ms": 3102,
+    "scene": "3b",
+    "text": "Nếu có tệp, bấm Xem hoặc Tải xuống để lưu về máy."
+  },
+  "3.14": {
+    "file": "clips/3b/08.wav",
+    "ms": 5186,
+    "scene": "3b",
+    "text": "Với báo cáo tạo từ hệ thống, trang chi tiết có thể hiện vùng xem nội dung Word và nút Tải xuống."
+  },
+  "3.15": {
+    "file": "clips/3b/09.wav",
+    "ms": 5803,
+    "scene": "3b",
+    "text": "Quy tắc tệp: Word, Excel hoặc PDF; tối đa mười tệp; mỗi tệp không quá mười megabyte."
+  },
+  "4.1": {
+    "file": "clips/4a/01.wav",
+    "ms": 6179,
+    "scene": "4a",
+    "text": "Có hai cách lập báo cáo. Cách một: Sinh từ hệ thống — hệ thống lấy dữ liệu hồ sơ và tạo nội dung giúp bạn."
+  },
+  "4.2": {
+    "file": "clips/4a/02.wav",
+    "ms": 2089,
+    "scene": "4a",
+    "text": "Giữ chế độ Sinh từ hệ thống."
+  },
+  "4.3": {
+    "file": "clips/4a/03.wav",
+    "ms": 2313,
+    "scene": "4a",
+    "text": "Nhập tiêu đề — đây là ô bắt buộc."
+  },
+  "4.4": {
+    "file": "clips/4a/04.wav",
+    "ms": 1776,
+    "scene": "4a",
+    "text": "Chọn Đơn vị báo cáo."
+  },
+  "4.5": {
+    "file": "clips/4a/05.wav",
+    "ms": 2353,
+    "scene": "4a",
+    "text": "Chọn Mẫu báo cáo, ví dụ Tổng hợp."
+  },
+  "4.6": {
+    "file": "clips/4a/06.wav",
+    "ms": 1665,
+    "scene": "4a",
+    "text": "Chọn khoảng thời gian."
+  },
+  "4.7": {
+    "file": "clips/4b/01.wav",
+    "ms": 2857,
+    "scene": "4b",
+    "text": "Thu hẹp hồ sơ: mở Cấp xử lý và chọn giá trị."
+  },
+  "4.8": {
+    "file": "clips/4b/02.wav",
+    "ms": 1895,
+    "scene": "4b",
+    "text": "Mở Lĩnh vực và chọn lĩnh vực."
+  },
+  "4.9": {
+    "file": "clips/4b/03.wav",
+    "ms": 2374,
+    "scene": "4b",
+    "text": "Bấm Tạo dự thảo từ dữ liệu hồ sơ."
+  },
+  "4.10": {
+    "file": "clips/4b/04.wav",
+    "ms": 4139,
+    "scene": "4b",
+    "text": "Hệ thống đã tạo nội dung từ các hồ sơ khớp điều kiện và hiện vùng xem trước."
+  },
+  "4.11": {
+    "file": "clips/4b/05.wav",
+    "ms": 3974,
+    "scene": "4b",
+    "text": "Có thể mở Xem phụ lục chi tiết để xem danh sách hồ sơ trong báo cáo."
+  },
+  "4.12": {
+    "file": "clips/4b/06.wav",
+    "ms": 6926,
+    "scene": "4b",
+    "text": "Khi xong, bấm Lưu nháp nếu chưa gửi — hoặc Hoàn tất khi sẵn sàng gửi. Ở đây ta bấm Hoàn tất để chuẩn bị gửi."
+  }
+}

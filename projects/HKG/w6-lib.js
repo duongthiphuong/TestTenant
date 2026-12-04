@@ -84,7 +84,11 @@ async function makeDocx(text) {
 
 const visibleLast = async (loc) => { for (let i = (await loc.count()) - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) return loc.nth(i); return null; };
 const clickText = async (page, re, sel = 'button, a, [role=button], [role=menuitem], [role=tab], li, .ant-menu-item, span') => { const b = await visibleLast(page.locator(sel).filter({ hasText: re })); if (!b) return false; await b.click().catch(() => null); return true; };
-const toasts = (page) => page.evaluate(() => [...new Set([...document.querySelectorAll('.ant-message-notice,.ant-notification-notice,[role=alert],.e-toast,.ant-form-item-explain-error')].map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean))].join(' | '));
+// Không lấy [role=alert] toàn trang — switch «Gửi Email thông báo…» cũng role=alert → nhiễu toastPoll (GME_96).
+const toasts = (page) => page.evaluate(() => {
+  const noise = /Gửi Email thông báo|Tự động gửi email đến người tham dự|Cấu hình nâng cao/i;
+  return [...new Set([...document.querySelectorAll('.ant-message-notice,.ant-notification-notice,.e-toast,.ant-form-item-explain-error')].map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter((t) => t && !noise.test(t)))].join(' | ');
+});
 async function toastPoll(page, n = 14, step = 250) { let t = ''; for (let i = 0; i < n; i++) { await page.waitForTimeout(step); const x = await toasts(page); if (x && !t.includes(x)) t += (t ? ' | ' : '') + x; } return t; }
 
 // ───── Syncfusion FileManager (Thư viện tài liệu) ─────

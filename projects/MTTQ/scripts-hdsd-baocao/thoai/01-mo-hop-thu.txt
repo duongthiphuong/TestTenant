@@ -1,0 +1,4 @@
+Sau khi đăng nhập trang quản trị dành cho cán bộ…
+…nhìn cột menu bên trái và chọn Báo cáo.
+Màn hình mặc định mở tab Báo cáo đến — đây là các báo cáo đơn vị khác gửi tới đơn vị của bạn.
+Bạn chỉ nhìn thấy báo cáo thuộc đơn vị mình hoặc được gửi tới đơn vị mình.

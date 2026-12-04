@@ -47,10 +47,16 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   const cerr = []; page.on('console', (m) => { if (m.type() === 'error') cerr.push(m.text().slice(0, 140)); }); page.on('pageerror', (e) => cerr.push('pageerror ' + String(e.message).slice(0, 140)));
   const ids = {}; for (const a of ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_duyet_tl']) { try { ids[a] = ((await adm.api('GET', '/api/identity/users/by-username/' + encodeURIComponent(W.loadAlias(a).user))).json || {}).id; } catch (_) { ids[a] = null; } }
   const tpl = await W.findTemplate(adm);
-  const ous = (await adm.api('GET', '/api/identity/organization-units/all')).json; const OU = ((ous && ous.items) || []).find((o) => o.code === W.OU_CODE);
+  const ous = (await adm.api('GET', '/api/identity/organization-units/all')).json;
+  const ouItems = (ous && ous.items) || [];
+  // Stag đổi cây đơn vị: 00003.00001.00003 không còn → fallback như w3-kit (00024.00001 / phần tử đầu).
+  let OU = ouItems.find((o) => o.code === W.OU_CODE) || ouItems.find((o) => o.code === '00024.00001') || ouItems[0] || null;
+  if (OU && OU.code !== W.OU_CODE) console.log('Đơn vị cấu hình', W.OU_CODE, 'không còn; seed dùng', OU.code);
   await page.goto(W.BASE + '/admin/meetings/rooms', { waitUntil: 'networkidle' }); await page.waitForTimeout(2500);
-  const selfOk = !!(ids.chu_tri && ids.thanh_vien && ids.thu_ky && ids.ho_tro && tpl.typeId && OU && (await page.locator('input[placeholder="Tìm theo tên, mã phòng"]').count()) && [PNG, JPG, PDF].every((f) => fs.existsSync(f)));
-  R.FP.selftest = selfOk ? 'ĐẠT — 4 alias, phiên mẫu, đơn vị CNTT, trang Phòng họp, fixture PNG/JPG/PDF' : 'KHÔNG ĐẠT'; console.log('self-test:', R.FP.selftest);
+  const missingFx = [PNG, JPG, PDF].filter((f) => !fs.existsSync(f)).map((f) => path.basename(f));
+  const selfOk = !!(ids.chu_tri && ids.thanh_vien && ids.thu_ky && ids.ho_tro && tpl.typeId && OU && (await page.locator('input[placeholder="Tìm theo tên, mã phòng"]').count()) && !missingFx.length);
+  R.FP.selftest = selfOk ? `ĐẠT — 4 alias, phiên mẫu, đơn vị ${OU.code}, trang Phòng họp, fixture PNG/JPG/PDF` : `KHÔNG ĐẠT (OU=${OU && OU.code}; fx thiếu=${missingFx.join(',') || '—'}; ids=${['chu_tri','thu_ky','thanh_vien','ho_tro'].map((a)=>a+':'+(ids[a]?'ok':'null')).join(',')})`;
+  console.log('self-test:', R.FP.selftest);
   if (!selfOk) { R.write('**Dụng cụ đo không đạt (E-01a).**'); await browser.close(); process.exit(1); }
 
   const V = (ok, actual, label) => ({ status: ok ? 'PASS' : 'FAIL', label: ok ? null : (label || 'Potential Failure — chưa phân loại'), actual });
@@ -132,8 +138,8 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     const ok = await W.visibleLast(pk.locator('button').filter({ hasText: /^\s*Xác nhận\s*$/ })); if (!ok) return false; await ok.click({ timeout: 6000 }); await page.waitForTimeout(3000);
     return !(await stats()).none;
   };
-  const arrangeAll = async () => { const sm = await seatModal(); const b = await W.visibleLast(sm.locator('button').filter({ hasText: /^\s*\+?\s*Chọn tất cả\s*$/ })); if (!b) throw new Error('không thấy nút Chọn tất cả'); await b.click({ timeout: 6000 }); await page.waitForTimeout(2200); };
-  const cardOf = async (name) => (await seatModal()).locator('li.e-list-item').filter({ hasText: name }).first();
+  const arrangeAll = async () => { const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi Chọn tất cả'); const b = await W.visibleLast(sm.locator('button').filter({ hasText: /^\s*\+?\s*Chọn tất cả\s*$/ })); if (!b) throw new Error('không thấy nút Chọn tất cả'); await b.click({ timeout: 6000 }); await page.waitForTimeout(2200); };
+  const cardOf = async (name) => { const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi đọc thẻ'); return sm.locator('li.e-list-item').filter({ hasText: name }).first(); };
   const cardBtn = async (name) => { const c = await cardOf(name); await c.locator('button').first().click({ timeout: 6000 }); await page.waitForTimeout(1300); };
   const closeDd = async () => { const sm = await seatModal(); if (sm) await sm.getByText('Sắp xếp chỗ ngồi', { exact: true }).first().click({ timeout: 3000 }).catch(() => null); await page.waitForTimeout(500); };
   const closeSeat = async (save) => { const sm = await seatModal(); if (!sm) return; await W.visibleLast(sm.locator('button').filter({ hasText: save ? /^\s*Lưu\s*$/ : /^\s*Hủy\s*$/ })).then((b) => b && b.click()); await page.waitForTimeout(1500); };
@@ -141,7 +147,15 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   const confirmLeave = async () => { const ask = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi|rời/i }).last().innerText().catch(() => ''); if (ask) await W.dlgBtn(page, /^(Xác nhận|Đồng ý|OK|Có|Không lưu)$/); await page.waitForTimeout(900); return norm(ask).slice(0, 160); };
   const closeForm = async () => { const d = await editDlg(); if (!d) return ''; await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Đóng\s*$/ })).then((b) => b && b.click()); await page.waitForTimeout(1200); return confirmLeave(); };
   const closeFormX = async () => { const d = await editDlg(); if (!d) return ''; await W.visibleLast(d.locator('.ant-modal-close')).then((b) => b && b.click()); await page.waitForTimeout(1200); return confirmLeave(); };
-  const saveForm = async () => { const d = await editDlg(); await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Lưu\s*$/ })).then((b) => b && b.click()); return W.toastPoll(page, 16); };
+  const saveForm = async () => {
+    const d = await editDlg();
+    if (!d) return '';
+    await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Lưu\s*$/ })).then((b) => b && b.click());
+    await page.waitForTimeout(600);
+    const conflict = page.locator('.ant-modal-confirm, [role=dialog], .ant-modal').filter({ hasText: /trùng khung giờ|vẫn muốn tiếp tục lưu/i }).last();
+    if (await conflict.isVisible().catch(() => false)) await conflict.getByRole('button', { name: /^\s*Vẫn lưu\s*$/ }).click().catch(() => null);
+    return W.toastPoll(page, 16);
+  };
   const searchBox = async (i, q, enter = true) => { const sm = await seatModal(); const all = sm.locator('input[placeholder="Tìm kiếm theo tên"]'); const inp = i === 1 ? all.last() : all.first(); await inp.fill(q);
     if (enter) await inp.press('Enter'); else { const ib = i === 1 ? sm.locator('button:has([aria-label="search"])').last() : sm.locator('button:has([aria-label="search"])').first(); await ib.click(); } await page.waitForTimeout(1800); return inp; };
   const roleSelect = async (i) => { const sm = await seatModal(); const all = sm.locator('input.e-dropdownbase[placeholder="Lọc theo vai trò"]'); const s = i === 1 ? all.last() : all.first(); const val = await s.inputValue().catch(() => ''); const cur = (await s.getAttribute('placeholder').catch(() => '')) || ''; await s.click({ timeout: 5000 }); await page.waitForTimeout(900); const opts = await page.locator('.e-popup-open .e-list-item').evaluateAll((e) => e.filter((x) => x.getClientRects().length).map((x) => x.innerText.replace(/\s+/g, ' ').trim())); return { cur: norm(val || cur), opts }; };
@@ -157,9 +171,10 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   // ═════════ dựng nền nhóm A (chỉ khi cần) ═════════
   const A_IDS = ['13', '15', '16', '17', '18', '21', '22', '24', '25', '44', '47', '48', '50', '51', '53', '54', '55', '56', '59', '61', '63', '64', '68', '70', '71', '74', '124'].map((k) => 'HKG_SDC_' + k);
   const C_IDS = ['28', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40'].map((k) => 'HKG_SDC_' + k);
-  const needA = A_IDS.some(want); const needTwo = want('HKG_SDC_23') || want('HKG_SDC_93'); const needC = C_IDS.some(want) || want('HKG_SDC_26') || want('HKG_SDC_27');
+  const needA = A_IDS.some(want); const needNo = needA || want('HKG_SDC_83') || want('HKG_SDC_24');
+  const needTwo = want('HKG_SDC_23') || want('HKG_SDC_93'); const needC = C_IDS.some(want) || want('HKG_SDC_26') || want('HKG_SDC_27');
   if (want('HKG_SDC_31')) await mkRoom('P2dup');
-  const rUI = needA ? await mkRoom('P2ui') : null; const rNo = needA ? await mkRoom('P2no', []) : null; const rTwo = needTwo ? await mkRoom('P2two', [PNG, RED]) : null; const rRF = needC ? await mkRoom('P2rf') : null;
+  const rUI = needA ? await mkRoom('P2ui') : null; const rNo = needNo ? await mkRoom('P2no', []) : null; const rTwo = needTwo ? await mkRoom('P2two', [PNG, RED]) : null; const rRF = needC ? await mkRoom('P2rf') : null;
   if (rUI) await base('P2ui', rUI, 9); if (rNo) await base('P2no', rNo, 10); if (rTwo) await base('P2two', rTwo, 11); if (rRF) await base('P2rf', rRF, 12);
   const dumpErr = (b) => cerr.slice(b);
 
@@ -450,7 +465,9 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   });
   const sharedEv = [];
   if (want('HKG_SDC_05')) await inRoom('HKG_SDC_05', 'ho_tro chỉ xem sơ đồ trong phòng, không có nút sắp xếp', 'ho_tro', 'all', async (c, r) => {
-    const s = await r.k.stats(); const t = await r.k.btnTexts(); await c.ev(r.p, 'popup'); const bad = t.filter((x) => /Chọn sơ đồ|Chọn tất cả|Bỏ chọn|Lưu|Thêm vào/.test(x)); const liBtn = await (await r.k.modal()).locator('li.e-list-item button').count();
+    const mod = await r.k.modal();
+    if (!mod) return B('TOOL', 'Popup sơ đồ trong phòng không còn sau khi mở (modal=null).');
+    const s = await r.k.stats(); const t = await r.k.btnTexts(); await c.ev(r.p, 'popup'); const bad = t.filter((x) => /Chọn sơ đồ|Chọn tất cả|Bỏ chọn|Lưu|Thêm vào/.test(x)); const liBtn = await mod.locator('li.e-list-item button').count();
     return V(/Đã xếp chỗ:\s*4\/4/.test(s.tot) && !bad.length && liBtn === 0, `ho_tro thấy popup: thống kê «${s.tot}»; nút sửa còn hiện: [${bad.join(' | ')}]; nút trên thẻ người: ${liBtn} (TC: xem được, không có nút sắp xếp — SĐCN-TD_2).`);
   }, { noBtn: async () => V(false, 'ho_tro: panel Thành phần tham dự KHÔNG có nút «Sơ đồ chỗ ngồi» → không xem được sơ đồ (TC: xem được, chỉ đọc; SĐCN-TD_2).') });
   if (want('HKG_SDC_75') || ['76', '77', '78', '79'].some((k) => want('HKG_SDC_' + k))) await inRoom('HKG_SDC_75', 'Trong phòng: ảnh vừa khung, có icon đổi kích thước (toolbar)', 'chu_tri', 'all', async (c, r) => {

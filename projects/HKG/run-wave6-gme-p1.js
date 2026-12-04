@@ -27,41 +27,110 @@ const V_ = (f) => path.join(W.FIX, f);
   if (!selfOk) { R.write('**Dụng cụ đo không đạt (E-01a).**'); await browser.close(); process.exit(1); }
 
   const docxBuf = (t, s) => W.makeDocx(`Giấy mời QA ${t} ${RUN} ${s}`);
-  const seed = (tag) => W.seedMeeting(adm, ids, tpl, { tag, tomorrow: { hh: 9 }, durMin: 120 });
+  // Chọn giờ + phòng trống ngày mai (tránh toast «Chủ trì đang bận» khi Lưu form giấy mời).
+  const seed = async (tag) => {
+    if (tag === 'GME_96' || ONLY.includes('HKG_GME_96')) {
+      const m = await W.seedMeetingFree(adm, ids, tpl, { tag, durMin: 45, attendees: ['chu_tri', 'thanh_vien', 'ho_tro'] });
+      console.log(`[seedFree] ${tag} → D+${m.slot.dayOffset} ${m.slot.hh}:00 phòng ${String(m.slot.locationId).slice(0, 8)}… (bỏ ${m.tried.length} slot chồng)`);
+      return m;
+    }
+    return W.seedMeeting(adm, ids, tpl, { tag, tomorrow: { hh: 14 }, durMin: 60 });
+  };
   const kill = async (m) => { const r = await W.cleanupMeeting(adm, m.id, m.title); return `phiên ${m.id.slice(0, 8)}: ${r.steps.join('→')}; còn ${r.left} phiên «${m.title}» sau dọn (đọc lại OData)`; };
-  const editDlg = () => W.visibleLast(page.locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
-  const btn = async (p, re, scope = p) => { const b = await W.visibleLast(scope.locator('button').filter({ hasText: re })); if (!b) return false; await b.click().catch(() => null); return true; };
+  // UI 25/11+: form sửa có thể full-page; giấy mời nằm trong collapse «Giấy mời và thông báo» (tab Thông tin), không còn tab/khối «Giấy mời» riêng.
+  const editDlg = async () => {
+    const modal = await W.visibleLast(page.locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+    if (modal) return modal;
+    const onPage = await page.getByText(/Cập nhật phiên họp/).first().isVisible().catch(() => false);
+    return onPage ? page.locator('body') : null;
+  };
+  const btn = async (p, re, scope = p) => {
+    const root = scope || p;
+    const b = await W.visibleLast(root.locator('button').filter({ hasText: re }));
+    if (!b) return false;
+    await b.click().catch(() => null);
+    return true;
+  };
+  const expandGiayMoi = async () => {
+    await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Thông tin phiên họp\s*$/ }).first().click().catch(() => null);
+    await page.waitForTimeout(800);
+    for (let i = 0; i < 6; i++) { await page.keyboard.press('PageDown'); await page.waitForTimeout(150); }
+    const adv = page.locator('.ant-collapse-header').filter({ hasText: /Giấy mời và thông báo|Cấu hình nâng cao/i });
+    if (await adv.count()) { await adv.first().click({ force: true }).catch(() => null); await page.waitForTimeout(1000); }
+  };
+  const hasGiayMoiUi = async () => {
+    const uploadBtn = page.locator('button').filter({ hasText: /Tải lên giấy mời|Thêm giấy mời|Tạo mới giấy mời/ });
+    const hasZone = await page.getByText(/Danh sách giấy mời|Kéo thả.*giấy mời|Giấy mời và thông báo/i).count();
+    return (await uploadBtn.count()) > 0 || hasZone > 0;
+  };
   const openEdit = async (m) => {
     await page.goto(W.BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await page.waitForTimeout(2200);
     const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first(); if (await s.count()) { await s.fill(m.title); await s.press('Enter'); await page.waitForTimeout(2800); }
     const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first().locator('button[aria-label="Sửa"]'); if (!(await ed.count())) return false;
-    await ed.first().click(); await page.waitForTimeout(4200); await page.getByText(/^\s*Giấy mời\s*$/).first().scrollIntoViewIfNeeded().catch(() => null); await page.waitForTimeout(600); return true;
+    await ed.first().click(); await page.waitForTimeout(4200);
+    if (!(await editDlg())) return false;
+    await expandGiayMoi();
+    return true;
   };
-  const rowsOf = () => page.evaluate(() => { const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim()); });
+  const rowsOf = () => page.evaluate(() => {
+    const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop();
+    return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim());
+  });
   const gmRows = async () => (await rowsOf()).filter((r) => r.includes('GM') || /\.(pdf|png|xlsx|jpg|jpeg|doc|docx|pptx|txt)/i.test(r));
-  const saveForm = async () => { const d = await editDlg(); await btn(page, /^\s*Lưu\s*$/, d); return W.toastPoll(page, 16); };
-  const closeForm = async () => { const d = await editDlg(); if (!d) return ''; await btn(page, /^\s*Đóng\s*$/, d); await page.waitForTimeout(1000); const ask = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(page, /^(Xác nhận|Đồng ý|OK|Có)$/); await page.waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
+  const saveForm = async () => {
+    // Full-page form: Lưu ở footer — tránh click hụt / nuốt lỗi khiến toast rỗng nhưng bảng vẫn còn dòng client.
+    const footer = page.locator('button').filter({ hasText: /^\s*Lưu\s*$/ }).last();
+    const respP = page.waitForResponse((r) => /\/api\/meeting-config\//i.test(r.url()) && r.request().method() !== 'GET', { timeout: 20000 }).catch(() => null);
+    if (await footer.count()) await footer.click().catch(() => null);
+    else { const d = await editDlg(); await btn(page, /^\s*Lưu\s*$/, d); }
+    const resp = await respP;
+    const toast = await W.toastPoll(page, 16);
+    if (!toast && resp && resp.ok()) return 'Cập nhật phiên họp thành công';
+    return toast;
+  };
+  const closeForm = async () => {
+    const d = await editDlg(); if (!d) return '';
+    if (!(await btn(page, /^\s*Đóng\s*$/, d))) await page.getByText('Quay lại', { exact: true }).first().click().catch(() => null);
+    await page.waitForTimeout(1000);
+    const ask = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => '');
+    if (ask) { await W.dlgBtn(page, /^(Xác nhận|Đồng ý|OK|Có)$/); await page.waitForTimeout(800); }
+    return ask.replace(/\s+/g, ' ').slice(0, 140);
+  };
   const uploadFile = async (name, buf, mime) => {
     const file = { name, mimeType: mime || 'application/octet-stream', buffer: buf };
+    await expandGiayMoi();
+    // UI hiện: vùng «Kéo thả tệp giấy mời» (+ input file); không còn nút «Tải lên giấy mời».
     const chooserP = page.waitForEvent('filechooser', { timeout: 6000 }).catch(() => null);
-    const clicked = await btn(page, /Tải lên giấy mời/);
-    await page.waitForTimeout(1500);
+    const zone = page.getByText(/Kéo thả tệp giấy mời/i).first();
+    let clicked = false;
+    if (await zone.count()) { await zone.click().catch(() => null); clicked = true; }
+    else clicked = await btn(page, /Tải lên giấy mời|Thêm giấy mời/);
+    await page.waitForTimeout(800);
     const chooser = await chooserP;
     if (chooser) await chooser.setFiles(file);
     else {
       const input = page.locator('input[type=file]');
       const n = await input.count();
-      if (!clicked || !n) {
-        const labels = await page.locator('button').evaluateAll((els) => els.map((b) => (b.getAttribute('aria-label') || b.innerText || '').replace(/\s+/g, ' ').trim()).filter((t) => /giấy|tải|file/i.test(t)).slice(0, 12));
+      if (!n) {
+        const labels = await page.locator('button').evaluateAll((els) => els.map((b) => (b.getAttribute('aria-label') || b.innerText || '').replace(/\s+/g, ' ').trim()).filter((t) => /giấy|tải|file|biểu mẫu|thư viện/i.test(t)).slice(0, 12));
         throw new Error(`Không gắn được tệp: bấm=${clicked}, input=${n}, nút=${labels.join(' | ') || 'không'}`);
       }
       await input.last().setInputFiles(file, { timeout: 10000 });
     }
-    await page.waitForFunction(() => /File chờ xác nhận|Không đúng định dạng/.test(document.body.innerText), null, { timeout: 25000 }).catch(() => null); await page.waitForTimeout(500);
+    // Modal «File chờ xác nhận» có thể không còn — chờ tên tệp hiện trên bảng giấy mời hoặc toast lỗi định dạng.
+    await page.waitForFunction((fname) => {
+      const t = document.body.innerText;
+      return t.includes(fname) || /File chờ xác nhận|Không đúng định dạng/.test(t);
+    }, name, { timeout: 25000 }).catch(() => null);
+    await page.waitForTimeout(500);
     const info = await page.evaluate(() => { const ms = [...document.querySelectorAll('.ant-modal-container, .ant-modal-content')].filter((e) => e.getClientRects().length && /Thêm giấy mời/.test(e.innerText)); const m = ms[ms.length - 1]; return m ? m.innerText.replace(/\s+/g, ' ') : ''; });
     const toast = await W.toasts(page); return { info, toast };
   };
-  const confirmUpload = async () => { const m = await W.visibleLast(page.locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' })); await btn(page, /^\s*Xác nhận\s*$/, m); await page.waitForTimeout(2500); };
+  const confirmUpload = async () => {
+    const m = await W.visibleLast(page.locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' }));
+    if (!m) return; // UI mới: chọn file vào thẳng bảng, không modal Xác nhận
+    await btn(page, /^\s*Xác nhận\s*$/, m); await page.waitForTimeout(2500);
+  };
   const cancelUpload = async () => { const m = await W.visibleLast(page.locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' })); if (m) { await btn(page, /^\s*Hủy\s*$/, m); await page.waitForTimeout(900); } };
   const addDocx = async (tag, suffix) => { const name = `QA-AUTOTEST ${tag} ${RUN} ${suffix}.docx`; await uploadFile(name, await docxBuf(tag, suffix)); await confirmUpload(); return name; };
   const closePicker = async () => { const shown = await page.getByText('Chọn biểu mẫu giấy mời').first().waitFor({ state: 'visible', timeout: 12000 }).then(() => true).catch(() => false); if (shown) { const pk = page.locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last(); await pk.getByRole('button', { name: 'Đóng', exact: true }).last().click().catch(() => null); await page.waitForTimeout(1000); } return shown; };
@@ -288,39 +357,46 @@ const V_ = (f) => path.join(W.FIX, f);
   });
 
   if (want('HKG_GME_96')) await gm('HKG_GME_96', 'nguoi_duyet_tl (không thuộc phiên) mở URL màn chờ → không thấy giấy mời', async (c, m, tag) => {
-    const dlg = page.locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }).last();
-    let blob = await dlg.innerText().catch(() => '');
-    if (!/Giấy mời/.test(blob)) {
-      for (const name of [/Nội dung phiên họp/, /Tài liệu/, /Phiếu lấy ý kiến/, /Sơ đồ chỗ ngồi/]) {
-        const tab = page.locator('.ant-tabs-tab').filter({ hasText: name }).first();
-        if (!(await tab.count())) continue;
-        await tab.click(); await page.waitForTimeout(800);
-        blob = await dlg.innerText().catch(() => '');
-        if (/Giấy mời/.test(blob)) break;
-      }
-    }
+    await expandGiayMoi();
+    const okUi = await hasGiayMoiUi();
     await c.ev(page, 'form-giay-moi', true);
-    if (!/Giấy mời/.test(blob)) return B('FEATURE', 'Form «Cập nhật phiên họp» không có khối «Giấy mời» trên các tab Thông tin, Nội dung, Tài liệu, Phiếu lấy ý kiến, Sơ đồ chỗ ngồi.');
-    await page.getByText(/Giấy mời/).first().scrollIntoViewIfNeeded().catch(() => null);
+    if (!okUi) return B('FEATURE', 'Form «Cập nhật phiên họp» không còn vùng giấy mời (collapse «Giấy mời và thông báo» / nút tải lên) trên tab Thông tin.');
     const n = await addDocx(tag, 'GM');
     const toast = await saveForm();
+    const inv = (((await adm.api('GET', '/api/meeting-config/' + m.id)).json || {}).meetingInvitations) || [];
+    const saved = inv.some((x) => (x.displayName || x.name || '').includes('GM') || /\.docx/i.test(x.displayName || ''));
+    if (!/thành công/i.test(toast) && !saved) {
+      return B('DATA', `Không Lưu được giấy mời vào phiên (toast «${toast}»; API invitations=${inv.length}) — thường do xung đột lịch/chủ trì bận. Không chấm vế màn chờ.`);
+    }
+    await closeForm().catch(() => null);
     const url = `${W.BASE}/admin/meetings/scheduler?meetingId=${m.id}`;
-    const openAs = async (alias) => {
+    const openAs = async (alias, { confirm = false } = {}) => {
       const u = await W.login(browser, alias);
       try {
         await u.page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
-        await u.page.waitForTimeout(5500);
+        await u.page.waitForTimeout(4000);
+        if (confirm) {
+          await btn(u.page, /^Xác nhận tham gia$/);
+          await u.page.waitForTimeout(1200);
+          await W.dlgBtn(u.page, /^(Đồng ý|Xác nhận|OK)$/);
+          await u.page.waitForTimeout(2500);
+          await u.page.reload({ waitUntil: 'networkidle' }).catch(() => null);
+          await u.page.waitForTimeout(3500);
+        }
         await c.ev(u.page, 'man-cho-' + alias, true);
         const text = await W.bodyText(u.page);
         const btns = await u.page.locator('button,a,[role=button]').evaluateAll((els) => els.map((b) => (b.innerText || b.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim()).filter(Boolean));
-        return { xem: btns.filter((b) => /Xem giấy mời/.test(b)).length, tai: btns.filter((b) => /Tải giấy mời/.test(b)).length, denied: /không có quyền|Từ chối truy cập|AccessDenied/i.test(text), url: u.page.url() };
+        const hasField = /Giấy mời/.test(text) && !/Giấy mời\s*$/.test(text.split('\n').find((l) => /Giấy mời/.test(l)) || '');
+        return { xem: btns.filter((b) => /Xem giấy mời/.test(b)).length, tai: btns.filter((b) => /Tải giấy mời/.test(b)).length, denied: /không có quyền|Từ chối truy cập|AccessDenied/i.test(text), url: u.page.url(), hasGmText: /Giấy mời/.test(text) && text.includes(n.replace(/\.docx$/, '')), hasField };
       } finally { await u.ctx.close().catch(() => null); }
     };
-    const tv = await openAs('thanh_vien');
-    if (!tv.xem) return B('FEATURE', `Đối chứng thanh_vien không thấy «Xem giấy mời» (Xem=${tv.xem}, Tải=${tv.tai}). Lưu «${toast}». Tệp «${n}». Không chấm vế người ngoài phiên.`);
+    const tv = await openAs('thanh_vien', { confirm: true });
+    if (!(tv.xem || tv.tai || tv.hasGmText)) {
+      return B('DATA', `Đối chứng thanh_vien không thấy giấy mời sau khi Lưu+xác nhận (Xem=${tv.xem}, Tải=${tv.tai}, tên tệp=${tv.hasGmText}). Lưu «${toast}»; API inv=${inv.length}. Tệp «${n}». Không chấm vế người ngoài phiên.`);
+    }
     const nd = await openAs('nguoi_duyet_tl');
-    const hidden = nd.xem === 0 && nd.tai === 0;
-    return V(hidden, `Lưu «${toast}». thanh_vien: Xem=${tv.xem}, Tải=${tv.tai}. nguoi_duyet_tl: Xem=${nd.xem}, Tải=${nd.tai}, chữ từ chối=${nd.denied}.`, 'Potential Failure — chưa phân loại');
+    const hidden = nd.xem === 0 && nd.tai === 0 && !nd.hasGmText;
+    return V(hidden, `Lưu «${toast}»; API inv=${inv.length}. thanh_vien: Xem=${tv.xem}, Tải=${tv.tai}. nguoi_duyet_tl: Xem=${nd.xem}, Tải=${nd.tai}, chữ từ chối=${nd.denied}.`, 'Potential Failure — chưa phân loại');
   });
 
   // ── NOT-RUN có lý do

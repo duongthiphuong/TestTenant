@@ -1,0 +1,5 @@
+Mở Chi tiết báo cáo do đơn vị bạn vừa lập — bản chưa gửi tìm ở Tra cứu hoặc mở ngay sau khi lưu; sau khi gửi mới nằm ở Báo cáo đi.
+Bấm Gửi báo cáo.
+Trong hộp thoại, chọn một hoặc nhiều đơn vị nhận — không gửi cho chính đơn vị đang lập.
+Đóng danh sách đơn vị nhận, rồi bấm Gửi và Đồng ý để xác nhận gửi báo cáo.
+Báo cáo xuất hiện ở tab Báo cáo đi phía đơn vị lập; bên nhận sẽ thấy ở Báo cáo đến.

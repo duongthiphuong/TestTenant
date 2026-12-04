@@ -8,7 +8,181 @@ const FX = '`shared/upload-fixtures/data/';
 const DON_PHIEN = sauCase('xóa phiên «QA-AUTOTEST <MÃ> <RUN_ID>»');
 const DON_BM = sauCase('xóa biểu mẫu «QA-AUTOTEST LT_8302 <RUN_ID>»');
 
-module.exports = {
+
+// === BEGIN sync ADO 2026-12-02 (auto) ===
+const SYNC_20261202 = {
+  'Phiên họp - Tạo sửa': [
+    c(G(8514), 'HKG_LT_8514', 'Sau khi tạo user mới, tìm được user đó khi sửa thành phần phiên đã lưu nháp', 'P1',
+      [DN_ADMIN, '- Có quyền tạo người dùng'],
+      TD_MOI + ' · phiên ' + TEN('LT_8514'),
+      ['Tạo phiên `QA-AUTOTEST LT_8514 <RUN_ID>`, điền tối thiểu, Lưu nháp', 'Mở màn người dùng, tạo user mới QA-AUTOTEST LT_8514-U <RUN_ID>, Lưu', 'Quay lại Sửa phiên vừa lưu → mục người tham gia → tìm user vừa tạo'],
+      { 3: 'Thấy user vừa tạo trong kết quả tìm và chọn được. Không thấy → Failed (ADO #8514). ' + DON_PHIEN },
+      'EP', 'Positive', 'ADO #8514 · L-161 · sync 2026-12-02'),
+    c(G(8728), 'HKG_LT_8728', 'Panel chọn Chủ trì / Thư ký là chọn đơn, không checkbox multi', 'P2',
+      [DN_ADMIN],
+      TD_MOI,
+      ['Mở Thêm mới phiên họp', 'Tại Thành phần tham dự, mở thêm người ở trường Chủ trì', 'Đọc control chọn (radio / single vs checkbox)', 'Làm tương tự với Thư ký; Hủy không lưu'],
+      { 3: 'Chủ trì: chọn đơn (radio/single). Checkbox multi như bug #8728 → Failed', 4: 'Thư ký: chọn đơn theo nghiệp vụ hiện tại (1 thư ký). Checkbox multi → Failed' },
+      'UI', 'UI', 'ADO #8728 · L-163 · sync 2026-12-02'),
+    c(G(8853), 'HKG_LT_8853', 'Chọn phòng đã gắn 3 thư ký → ô Thư ký phiên chỉ liệt kê đúng 3 người đó, chọn tối đa 1, được để trống', 'P2',
+      [DN_ADMIN, '- Đã có / tạo được phòng họp gắn sẵn ≥3 thư ký (A,B,C). Phòng họp được chọn nhiều thư ký; thư ký không bắt buộc'],
+      TD_MOI + ' · phòng `QA-AUTOTEST LT_8853 <RUN_ID> PH` gắn thư ký A,B,C · phiên ' + TEN('LT_8853'),
+      [
+        'Ở «Quản lý phiên họp › Phòng họp»: tạo/sửa phòng gắn 3 thư ký A,B,C (multi OK) → Lưu',
+        'Mở Thêm mới phiên họp → chọn đúng phòng vừa gắn 3 thư ký',
+        'Đọc ô Thư ký trên form phiên: có đang prefill cả 3 không',
+        'Mở danh sách/picker Thư ký — đọc các lựa chọn hiện ra',
+        'Thử chọn 1 người trong 3 → đọc ô; thử chọn thêm người thứ hai',
+        'Xóa hết thư ký (để trống) → Lưu nháp/Lưu nếu đủ trường khác bắt buộc',
+      ],
+      {
+        3: 'Không tự gắn sẵn cả 3 thư ký vào ô phiên. Prefill cả A,B,C như bug #8853 → Failed',
+        4: 'List Thư ký của phiên chỉ gồm đúng A,B,C đã gắn trên phòng (không lẫn người ngoài bộ 3). Thiếu người trong bộ 3 hoặc hiện người ngoài → Failed',
+        5: 'Chọn được tối đa 1 thư ký; chọn người 2 thì thay người 1 hoặc bị chặn — không giữ ≥2. Giữ ≥2 → Failed',
+        6: 'Để trống Thư ký vẫn Lưu được (thư ký không bắt buộc). Bắt buộc / chặn lưu vì thiếu thư ký → Failed. ' + DON_PHIEN,
+      },
+      'EP', 'Business rule', 'ADO #8853 · L-169 · QA chốt 02/12: phòng multi thư ký + không bắt buộc; phiên list lọc theo phòng, max 1')
+  ],
+  'Loại phiên họp': [
+    c(G(8726), 'HKG_LT_8726', 'Tìm kiếm nâng cao Thành phần tham gia mặc định vẫn hiện danh sách đối tượng', 'P1',
+      [DN_ADMIN, '- Mở Quản lý phiên họp › Loại phiên họp'],
+      'Loại phiên đang có; không bắt buộc tạo mới',
+      ['Mở Sửa một loại phiên', 'Tại Thành phần tham gia mặc định, mở thêm người ở một trường (Chủ trì / Thư ký / Người tham gia…)', 'Bấm Tìm kiếm nâng cao', 'Đọc tab Tất cả / Đơn vị / Nhóm'],
+      { 4: 'Có danh sách đối tượng (không chỉ «Không tìm thấy giá trị tương ứng» khi hệ còn user). Trống cứng như bug #8726 → Failed' },
+      'EP', 'UI', 'ADO #8726 · L-162 · sync 2026-12-02')
+  ],
+  'Giấy mời & Email': [
+    c(G(8797), 'HKG_LT_8797', 'Popup công cụ soạn thảo giấy mời: label không đè input', 'P3',
+      [DN_ADMIN],
+      'Form tạo/sửa giấy mời; không bắt buộc lưu',
+      ['Mở tạo mới giấy mời họp', 'Lần lượt mở popup: Chèn bảng, Phông chữ, Đoạn văn, Chèn siêu liên kết', 'Nhìn label và ô nhập trong từng popup'],
+      { 3: 'Label nằm trên/cạnh rõ, không đè viền input. Đè/chồng như #8797 → Failed' },
+      'UI', 'UI', 'ADO #8797 · L-164 · sync 2026-12-02'),
+    c(G(8798), 'HKG_LT_8798', 'Popup Đoạn văn không hiện giá trị undefined trên dropdown', 'P3',
+      [DN_ADMIN],
+      'Form tạo giấy mời',
+      ['Mở tạo mới giấy mời', 'Mở công cụ Đoạn văn', 'Đọc dropdown tab Thụt lề và Khoảng cách'],
+      { 3: 'Giá trị đọc được, có đơn vị hợp lệ. Chuỗi kiểu undefined0/undefined5 → Failed (ADO #8798)' },
+      'UI', 'UI', 'ADO #8798 · L-165 · sync 2026-12-02'),
+    c(G(8821), 'HKG_LT_8821', 'Tạo giấy mời từ biểu mẫu: danh sách có cả mẫu PDF đã cấu hình', 'P1',
+      [DN_ADMIN, '- Đã có biểu mẫu loại PDF trong Quản trị hệ thống › Biểu mẫu'],
+      'Phiên đang có; biểu mẫu PDF đã tạo sẵn',
+      ['Mở một phiên → Giấy mời → Tạo mới từ biểu mẫu', 'Đọc danh sách biểu mẫu'],
+      { 2: 'Thấy cả mẫu Word và PDF đã cấu hình (nếu nghiệp vụ hỗ trợ PDF). Chỉ Word, thiếu PDF đã có → Failed (ADO #8821)' },
+      'EP', 'Positive', 'ADO #8821 · L-167 · sync 2026-12-02'),
+    c(G(8856), 'HKG_LT_8856', 'Nút Xác nhận chọn file đồng nhất khi mở thư mục bằng mũi tên hoặc click tên', 'P1',
+      [DN_ADMIN],
+      'Form giấy mời / chọn file từ thư viện',
+      ['Mở luồng chọn file giấy mời từ thư mục', 'Mở một thư mục bằng mũi tên expand — đọc trạng thái nút Xác nhận chọn file', 'Quay lại, mở cùng thư mục bằng click tên thư mục — đọc lại nút'],
+      { 3: 'Hai cách mở thư mục cho cùng trạng thái enable/disable của nút Xác nhận. Lệch như #8856 → Failed' },
+      'UI', 'UI', 'ADO #8856 · L-170 · sync 2026-12-02')
+  ],
+  'Thư viện tài liệu': [
+    c(G(8803), 'HKG_LT_8803', 'Xem trước file PDF trên thư viện tài liệu mở được nội dung', 'P1',
+      [DN_ADMIN, '- Thư viện có sẵn ít nhất 1 PDF hợp lệ'],
+      'PDF đang có trên thư viện dùng chung/nhóm',
+      ['Mở Thư viện tài liệu', 'Mở thư mục chứa PDF', 'Bấm một file PDF để xem trước', 'Đọc vùng xem trước / thông báo'],
+      { 4: 'Thấy nội dung PDF hoặc tải được file. Toast/màn «Không mở được tài liệu này» với PDF hợp lệ → Failed (ADO #8803)' },
+      'EP', 'Positive', 'ADO #8803 · L-166 · sync 2026-12-02')
+  ],
+  'Biểu mẫu': [
+    c(G(8822), 'HKG_LT_8822', 'Thiết kế biểu mẫu PDF vẫn hiện nội dung PDF trên vùng thiết kế', 'P1',
+      [DN_ADMIN, '- Mở `/admin/identity/dynamic-forms`', FX_PRE],
+      'Biểu mẫu PDF đã upload; xem trước OK',
+      ['Chọn biểu mẫu PDF đã có', 'Mở Xem trước — xác nhận PDF hiện', 'Mở Thiết kế biểu mẫu', 'Đọc vùng thiết kế'],
+      { 2: 'Xem trước có nội dung PDF', 4: 'Vùng thiết kế hiện PDF, không trắng. Trắng như #8822 / miss thiết kế → Failed' },
+      'EP', 'UI', 'ADO #8822 · L-168 · sync 2026-12-02')
+  ],
+  'Ghi chú & Tài liệu cá nhân': [
+    c(G(8865), 'HKG_LT_8865', 'Trong phiên Đang diễn ra vẫn tạo được thư mục mới ở khu vực Cá nhân (không 500)', 'P1',
+      [DN('chu_tri'), '- Có phiên Đang diễn ra; nếu không bắt đầu được → Blocked L-02, không Failed'],
+      'Phiên Đang diễn ra + quyền tài liệu cá nhân',
+      ['Vào phòng phiên Đang diễn ra', 'Mở Tài liệu cá nhân / khu vực Cá nhân', 'Tạo thư mục mới, đọc response/toast'],
+      { 3: 'Tạo thư mục thành công, không HTTP 500. 500 như #8865 → Failed' },
+      'EP', 'Error handling', 'ADO #8865 · L-171 · sync 2026-12-02'),
+    c(G(8869), 'HKG_LT_8869', 'Danh sách ghi chú hiện người tạo, thời gian tạo và thứ tự đúng', 'P2',
+      [DN('chu_tri'), '- Phiên Đang diễn ra; Blocked nếu không vào phòng'],
+      'Tạo ≥2 ghi chú cách nhau vài giây / bởi 2 user nếu được',
+      ['Tạo hai ghi chú trong phiên', 'Mở danh sách ghi chú', 'Đọc meta từng dòng và thứ tự'],
+      { 3: 'Mỗi dòng có người tạo + thời gian; thứ tự mới nhất đúng quy ước. Thiếu meta / đảo thứ tự như #8869 → Failed' },
+      'EP', 'Output conformance', 'ADO #8869 · L-173 · sync 2026-12-02')
+  ],
+  'Trong phiên - Diễn biến': [
+    c(G(8867), 'HKG_LT_8867', 'Dòng phát biểu hiện đúng tên và avatar người phát biểu (không lấy nhầm Chủ trì)', 'P1',
+      [DN('chu_tri'), '- Phiên Đang diễn ra có Thư ký; nếu không vào được phòng → Blocked'],
+      'Thư ký gửi một phát biểu; Chủ trì quan sát danh sách',
+      ['Thu_ky gửi một nội dung phát biểu', 'Chu_tri đọc dòng phát biểu đó: tên + ảnh đại diện'],
+      { 2: 'Hiện tên/ảnh Thư ký vừa gửi, không hiện thông tin Chủ trì thay thế. Sai như #8867 → Failed' },
+      'EP', 'Output conformance', 'ADO #8867 · L-172 · sync 2026-12-02'),
+    c(G(8870), 'HKG_LT_8870', 'Sau khi kết thúc phát biểu không còn thêm/sửa nội dung phát biểu đó', 'P1',
+      [DN('chu_tri'), '- Phiên Đang diễn ra'],
+      'Một phát biểu đã kết thúc',
+      ['Kết thúc một lượt/nội dung phát biểu', 'Thử thêm hoặc sửa nội dung phát biểu đã kết thúc'],
+      { 2: 'Không cho thêm/sửa (ẩn nút hoặc báo chặn). Vẫn sửa được như #8870 → Failed' },
+      'EP', 'Business rule', 'ADO #8870 · L-174 · sync 2026-12-02')
+  ],
+  'Phiếu trong phiên': [
+    c(G(8872), 'HKG_LT_8872', 'Chủ trì phiên (khác người tạo phiếu) bắt đầu chạy phiếu không bị 403', 'P1',
+      [DN_ADMIN, '- Dựng phiên: người A tạo phiếu, chu_tri ≠ A; phiên Đang diễn ra'],
+      TD_MOI + ' · phiếu do admin_A tạo, Chủ trì là chu_tri',
+      ['Công bố / bắt đầu phiên với Chủ trì chu_tri', 'Đăng nhập chu_tri, mở phiếu, bấm bắt đầu chạy phiếu biểu quyết', 'Đọc HTTP/toast'],
+      { 3: 'Chạy được, không 403 Forbidden. 403 như #8872 → Failed. ' + DON_PHIEN },
+      'EP', 'Authorization', 'ADO #8872 · L-175 · sync 2026-12-02'),
+    c(G(8876), 'HKG_LT_8876', 'Công bố phiên thì trạng thái phiếu biểu quyết đổi đúng vòng đời', 'P1',
+      [DN_ADMIN],
+      TD_MOI + ' · phiên có phiếu ở trạng thái trước công bố',
+      ['Tạo phiên có phiếu biểu quyết, ghi trạng thái phiếu', 'Công bố phiên', 'Đọc lại trạng thái phiếu'],
+      { 3: 'Trạng thái phiếu đổi theo quy tắc sau công bố (không kẹt trạng thái cũ). Không đổi như #8876 → Failed. ' + DON_PHIEN },
+      'EP', 'State transition', 'ADO #8876 · L-178 · sync 2026-12-02')
+  ],
+  'Ủy quyền': [
+    c(G(8875), 'HKG_LT_8875', 'B đã Đồng ý nhận ủy quyền từ A thì B chạy được phiếu biểu quyết thay A', 'P1',
+      [DN('thanh_vien'), '- A ủy quyền cho B, B Đồng ý; phiên có phiếu'],
+      'Chuỗi ủy quyền hoàn tất + phiếu sẵn sàng chạy theo quyền của A',
+      ['B mở phiếu biểu quyết trong phiên', 'Thử thao tác chạy / biểu quyết đúng quyền đã nhận'],
+      { 2: 'B thao tác được theo ủy quyền. Bị chặn dù đã Đồng ý như #8875 → Failed' },
+      'EP', 'Authorization', 'ADO #8875 · L-177 · sync 2026-12-02'),
+    c(G(8880), 'HKG_LT_8880', 'A ủy quyền cho B chưa Đồng ý: danh sách tham gia không hiện hai dòng A', 'P1',
+      [DN('thanh_vien')],
+      'A gửi ủy quyền cho B, B chưa Đồng ý',
+      ['A gửi ủy quyền cho B, chưa xác nhận phía B', 'Mở Thành phần tham dự / danh sách người tham gia', 'Đếm dòng của A và B'],
+      { 3: 'Không nhân đôi A thành 2 dòng. Hiện 2 A như #8880 → Failed' },
+      'EP', 'Output conformance', 'ADO #8880 · L-180 · sync 2026-12-02'),
+    c(G(8889), 'HKG_LT_8889', 'Popup từ chối ủy quyền: tiêu đề không lặp từ «Lí do từ chối ủy quyền»', 'P3',
+      [DN('nguoi_uy_quyen'), '- Có lời mời ủy quyền đang chờ'],
+      'Lời ủy quyền chờ Từ chối',
+      ['Bấm Từ chối ủy quyền', 'Đọc tiêu đề modal'],
+      { 2: 'Tiêu đề đúng một lần, không lặp từ. Lặp như #8889 → Failed' },
+      'UI', 'UI', 'ADO #8889 · L-182 · sync 2026-12-02')
+  ],
+  'Tài liệu phiên - Tệp, nhóm': [
+    c(G(8879), 'HKG_LT_8879', 'Cấu hình đối tượng truy cập tài liệu chỉ liệt kê người thuộc phiên', 'P1',
+      [DN_ADMIN],
+      TD_MOI + ' · phiên có thành phần đã chọn',
+      ['Mở cấu hình đối tượng được truy cập tài liệu của phiên', 'Đọc danh sách người hiện ra'],
+      { 2: 'Chỉ người đã thêm vào phiên. Hiện người ngoài phiên như #8879 → Failed. ' + DON_PHIEN },
+      'EP', 'Authorization', 'ADO #8879 · L-179 · sync 2026-12-02')
+  ],
+  'Phiên họp - Danh sách': [
+    c(G(8881), 'HKG_LT_8881', 'Phiên đã Công bố không còn nút Xóa (hoặc Xóa bị chặn rõ)', 'P2',
+      [DN_ADMIN],
+      TD_MOI + ' · phiên Công bố ' + TEN('LT_8881'),
+      ['Tạo và công bố phiên `QA-AUTOTEST LT_8881 <RUN_ID>`', 'Trên danh sách/chi tiết, tìm nút Xóa', 'Nếu còn nút: bấm và đọc kết quả'],
+      { 2: 'Không hiện nút Xóa cho phiên Công bố — hoặc hiện nhưng chặn kèm thông báo rõ. Còn nút xóa được im lặng như #8881 → Failed. ' + DON_PHIEN },
+      'EP', 'Business rule', 'ADO #8881 · L-181 · sync 2026-12-02')
+  ]
+};
+
+function mergeSync(target, extra) {
+  for (const [k, arr] of Object.entries(extra)) {
+    if (!target[k]) target[k] = [];
+    target[k].push(...arr);
+  }
+  return target;
+}
+// === END sync ADO 2026-12-02 ===
+
+const _LOG_TAY_BASE = {
   'Phiên họp - Danh sách': [
     c(G(8454), 'HKG_LT_8454', 'Dropdown số bản ghi/trang ở cuối danh sách phiên không bị bảng che', 'P3',
       [DN_ADMIN, '- Mở `/admin/meetings`'],
@@ -150,3 +324,4 @@ module.exports = {
       'EP', 'Positive', 'ADO #7999'),
   ],
 };
+module.exports = mergeSync(_LOG_TAY_BASE, SYNC_20261202);

@@ -217,7 +217,7 @@ const CASES = [
 
   t('HKG_PLB_31', 'Phiếu Hoạt động (chưa chạy): thanh_vien mở thẳng URL `command=Take` → không gửi được, Đã biểu quyết 0/1', PN, TD('PLB_31'),
     [[MO_TAO_PL + ' → ' + DIEN_PL('PLB_31') + ' → «Hoàn thành» → ghi `surveyId` trên URL = ID → ' + DONG_PL, HT_OK],
-      [PCT('thanh_vien') + ' → gõ thẳng URL `https://hopkhonggiay.ddns.net/admin/votings/my?surveyId=<ID>&command=Take` → Enter', 'Không mở được modal biểu quyết, hoặc mở nhưng không gửi được (PLYKCT_6; D-97 đúng). Chép màn hiện ra. ' + NHAN_KHAC],
+      [PCT('thanh_vien') + ' → gõ thẳng URL `https://imeeting.ddns.net/admin/votings/my?surveyId=<ID>&command=Take` → Enter', 'Không mở được modal biểu quyết, hoặc mở nhưng không gửi được (PLYKCT_6; D-97 đúng). Chép màn hiện ra. ' + NHAN_KHAC],
       ['Nếu modal mở và có «Gửi phiếu»: chọn «Đồng ý» → «Gửi phiếu»; đọc Network', 'Bị từ chối, không 2xx; 2xx → Failed'],
       [VE_ADMIN + ' → ' + CHAY_PL(TEN('PLB_31')) + ' → ' + KQ_PL(TEN('PLB_31')), 'Đã biểu quyết 0/1'],
       DONG_KQ, DON_PL], 'Negative'),

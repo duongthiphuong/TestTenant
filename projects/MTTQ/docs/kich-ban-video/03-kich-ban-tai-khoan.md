@@ -1,127 +1,224 @@
-# Kịch bản quay — Quản trị tài khoản · tạo / gán vai / sửa (một clip)
+# Kịch bản quay HDSD — Quản trị tài khoản (MTTQ)
 
-- **Dự án:** MTTQ — Lắng nghe dân nói (Cao Bằng)
-- **Route / menu:** Quản trị → Quản lý danh tính → **Người dùng** (`/admin/Identity/Users`)
-- **File xuất:** `Huong-dan-tai-khoan-v1.mp4`
-- **Alias quay:** `admin`
-- **YEU-CAU đang theo:** `docs/kich-ban-video/YEU-CAU-QUAY-VIDEO.md` §1 mục 3
-- **Skill luật:** `.claude/skills/hdsd-kich-ban/references/do-sau-gioi-thieu.md` + `learnings.md`
-- **Trạng thái:** chờ QA duyệt (`S-06`) — đã probe UI UAT **2026-12-04**
-- **Segments:** `segments-tai-khoan.json`
-- **Probe:** `output/_probe-users-list.png` · `output/_probe-users-create.png` (local, gitignore)
+> **Nguồn:** Chức năng **Quản lý danh tính → Người dùng** (`/admin/Identity/Users`)  
+> **Trạng thái:** Đã duyệt (`S-06`) — đang quay  
+
+> **Hình thức:** **1 video dài**  
+> **Thời lượng dự kiến:** ~6–8 phút  
+> **Giọng:** **Voice-over AI — Thùy Trang** ([EverAI Text-to-Speech](https://www.everai.vn/text-to-speech))  
+> **Đối tượng xem:** Cán bộ quản trị dùng trang quản trị  
+> **Alias quay:** `admin`  
+> **File xuất:** `Huong-dan-tai-khoan-v1.mp4`
 
 ---
 
-## Thông tin chung
+## Quyết định đã chốt
 
-| Mục | Nội dung |
+| # | Nội dung | Chốt |
+|---|---|---|
+| 1 | Độ dài | **1 video dài** |
+| 2 | Phạm vi demo | **Tạo user → gán vai → gán đơn vị → Lưu → tìm lại → Hành động (giới thiệu) → Sửa ngắn → Lưu** |
+| 3 | Vai gán trên hình | **VIEWER_TINH** (không gán `ADMIN_*` / `ADMIN_SUPER`) |
+| 4 | Menu Hành động | **Mở menu, giới thiệu các mục**; **chỉ demo Sửa** — không click Xóa / Quyền / Khóa / Đặt mật khẩu… |
+| 5 | Demo Xóa / Khóa hàng loạt / Nhập / Xuất | **Không** |
+| 6 | Hiện / đọc mật khẩu trên hình | **Không** |
+| 7 | Bộ lọc trên danh sách | **Demo lọc thật** (mở dropdown → chọn giá trị → Lọc → đối chiếu) |
+| 8 | Giọng | **EverAI — Thùy Trang**; chuột **đồng bộ tuyệt đối** với lời |
+
+---
+
+## Quy tắc quay (bắt buộc)
+
+1. **Lời nói đến đâu — chuột thao tác đến đó.** Không nói một việc mà chuột đang làm việc khác. Không thao tác trước/sau lời quá sớm hoặc quá muộn.
+2. **Cách làm:** dùng giọng AI → khi quay, phát voice-over (hoặc cắt theo từng câu) và di chuột **theo nhịp lời**. Mỗi câu thoại = đúng một thao tác (hoặc pause nhìn kết quả).
+3. **Màn có lọc:** phải **mở hết từng dropdown** dùng trong demo, **chọn 1 giá trị thật**, bấm **Lọc thật**, rồi **đối chiếu kết quả** trên danh sách trước khi sang bước khác.
+4. Không skip dropdown; không chỉ hover mà không chọn (trừ **Nhập / Xuất** và các mục trong **Hành động** ngoài **Sửa** — chỉ rê/chỉ chuột, không click).
+5. Sau **Lọc**: pause 1–2 giây nhìn bảng, thoại giải thích kết quả.
+6. Ô **Mật khẩu**: gõ thật nhưng **không đọc chuỗi**, không phóng to ô.
+7. Ô text đang demo: **gõ từng ký tự** nhìn thấy trên hình.
+
+---
+
+## A. Chuẩn bị trước khi quay
+
+| Hạng mục | Chi tiết |
 |---|---|
-| Mục đích tính năng | Tạo và quản lý tài khoản cán bộ trên hệ thống: đăng nhập, gán vai trò và đơn vị |
-| Mục tiêu người xem | Tạo được user demo, gán vai, sửa thông tin và thấy lại trên danh sách |
-| Vai | `admin` |
-| Đường vào | Menu **Quản lý danh tính** → **Người dùng**; nút **Tạo người dùng mới** |
-| Màn list | Lưới user; ô/bộ lọc (tên đăng nhập, vai trò, đơn vị, SĐT, email, ngày…); nút Tạo / Nhập / Xuất |
-| Form tạo | Modal/form 3 tab: **Thông tin người dùng** · **Vai trò** · **Đơn vị** |
-| Tiền điều kiện | Login `admin`; không đọc/hiện rõ mật khẩu trên hình |
-| Luồng chính | List → Tạo → điền đủ trường → gán vai → (đơn vị nếu cần) → Lưu → tìm lại → Sửa ngắn → Lưu |
-| Kết quả cuối | User demo hiện trên danh sách với vai đã gán |
-| Nhánh phụ / không demo | Xóa hàng loạt; khóa hàng loạt; Nhập/Xuất Excel; tạo `ADMIN_SUPER` |
-| Chỗ chờ | Lưu form; reload lưới |
+| Tài khoản | **1 account `admin`** (có quyền Quản lý danh tính / Người dùng) |
+| Dữ liệu lọc | Danh sách Người dùng có vài bản; có ít nhất 1 user có **vai** và **đơn vị** để lọc ra được |
+| Data tạo | User demo chưa tồn tại: tên đăng nhập `hdsd.viewer.demo` |
+| Vai / đơn vị | Biết trước sẽ tick **VIEWER_TINH**; biết **1 đơn vị tổ chức** có trên list UAT |
+| Môi trường | Zoom ~100–125%; tắt notification; Full HD |
+| Âm thanh | EverAI TTS — giọng **Thùy Trang**; render theo cột Thoại đã chốt (chia theo cảnh/câu nếu cần) |
+| Cleanup sau quay | Xóa / vô hiệu user demo `hdsd.viewer.demo` (`D-01`) |
 
----
+### Giá trị form tạo (đã probe UI)
 
-## 2. Bảng kiểm kê form tạo (probe 2026-12-04)
-
-Nguồn: Create trên `/admin/Identity/Users` (nút **Tạo người dùng mới**).
-
-### Tab Thông tin người dùng
-
-| # | Nhãn UI | Loại | Bắt buộc | Giá trị quay | Ghi chú |
-|---|---|---|---|---|---|
-| A | Tên đăng nhập | text | Có | `hdsd.viewer.demo` | Không `QA-AT-*` |
-| B | Tên | text | Không | `Minh` | — |
-| C | Họ | text | Không | `Nguyễn` | — |
-| D | Mật khẩu | password | Có | *(gõ, không đọc)* | YEU-CAU: không hiện/đọc mật khẩu |
-| E | Địa chỉ email | email | Có | `hdsd.viewer.demo@example.com` | — |
-| F | Địa chỉ | text | Không | `Phường Thục Phán, Cao Bằng` | Ô gõ: không đọc lại chuỗi |
-| G | Số điện thoại | text | Không | `0912000111` | Demo |
-| H | Tích cực | checkbox | Không | **Bật** (mặc định thường bật) | — |
-| I | Khóa tài khoản | checkbox | Không | **Tắt** | Không demo khóa |
-| J | Email đã xác nhận | checkbox | Không | **Bật** | Tránh chặn đăng nhập demo |
-| K | Số điện thoại đã xác nhận | checkbox | Không | Tắt / bỏ qua | — |
-| L | Bắt buộc đổi mật khẩu lần đăng nhập tiếp theo | checkbox | Không | **Tắt** | — |
-
-### Tab Vai trò
-
-Checkbox danh sách vai (đo UAT): `admin`, `ADMIN_HDND`, `ADMIN_SUPER`, `ADMIN_UBND`, `BAN_DAN_CHU_TINH`, `HDND_TINH`, `HDND_XA_PHUONG`, `MTTQ_TINH`, `MTTQ_XA_PHUONG`, `QA`, `SO_NGANH_UBND_TINH`, `UBND_TINH`, `UBND_XA_PHUONG`, `VIEWER_DON_VI`, `VIEWER_TINH`.
-
-| # | Demo | Giá trị quay |
-|---|---|---|
-| M | Gán một vai xem | **VIEWER_TINH** (không gán ADMIN_*) |
-
-### Tab Đơn vị
-
-| # | Demo | Giá trị quay |
-|---|---|---|
-| N | Gán đơn vị tổ chức | Chọn **một** đơn vị có trên list (vd đơn vị tỉnh/demo nhìn thấy) — `[CẦN XÁC NHẬN]` tên đúng lúc quay nếu UI đổi |
+| # | Nhãn UI | Bắt buộc | Giá trị quay | Ghi chú |
+|---|---|---|---|---|
+| A | Tên đăng nhập | Có | `hdsd.viewer.demo` | Không dùng `QA-AT-*` |
+| B | Tên | Không | `Minh` | — |
+| C | Họ | Không | `Nguyễn` | — |
+| D | Mật khẩu | Có | *(gõ, không đọc)* | Không hiện/đọc mật khẩu |
+| E | Địa chỉ email | Có | `hdsd.viewer.demo@example.com` | — |
+| F | Địa chỉ | Không | `Phường Thục Phán, Cao Bằng` | Không đọc lại chuỗi dài |
+| G | Số điện thoại | Không | `0912000111` | Sửa sau thành `0912000222` |
+| H | Tích cực | Không | **Bật** | — |
+| I | Khóa tài khoản | Không | **Tắt** | Không demo khóa |
+| J | Email đã xác nhận | Không | **Bật** | Tránh chặn đăng nhập demo |
+| K | Số điện thoại đã xác nhận | Không | **Tắt** | — |
+| L | Bắt buộc đổi mật khẩu lần đăng nhập tiếp theo | Không | **Tắt** | — |
+| M | Vai trò | — | **VIEWER_TINH** | Một vai xem cấp tỉnh |
+| N | Đơn vị | — | **Bộ Chỉ huy Quân sự tỉnh** | Đã chốt theo chỉnh kịch bản |
 
 Nút form: **Hủy bỏ** · **Lưu**.
 
 ---
 
-## 3. Bảng cảnh
+## B. Cấu trúc video (1 file)
 
-| Cảnh | THOẠI | THAO TÁC | Chờ | Data |
-|---|---|---|---|---|
-| 01 | Quản trị tài khoản dùng để tạo người dùng hệ thống, gán vai trò và đơn vị, để cán bộ đăng nhập làm việc. Sau hướng dẫn này sẽ tạo được một tài khoản demo, gán vai xem, rồi sửa lại thông tin trên danh sách. | Warmup giữa màn Home/Users | 900 | — |
-| 02 | Mở menu Quản lý danh tính, chọn Người dùng. Đây là danh sách tài khoản đang quản lý. | Scroll menu → chuột tới **Người dùng** → thoại → click → chờ lưới | 800 | — |
-| 03 | Góc trên có nút Tạo người dùng mới để thêm tài khoản. Bên cạnh còn Nhập và Xuất khi cần đưa dữ liệu hàng loạt. | Chuột tới **Tạo người dùng mới** → rê **Nhập** / **Xuất** (không click) | 1000 | — |
-| 04 | Ô tìm và bộ lọc giúp tìm theo tên đăng nhập, vai trò, đơn vị tổ chức, số điện thoại, email và khoảng ngày tạo hoặc sửa. | Rê vùng lọc / nêu nhóm; **không** mở từng dropdown | 1000 | — |
-| 05 | Bấm Tạo người dùng mới để mở form thêm tài khoản. | Chuột tới → thoại → click → chờ form/modal | 1000 | — |
-| 06 | Form tạo có ba mục: Thông tin người dùng, Vai trò và Đơn vị. Bắt đầu từ Thông tin người dùng. | Rê 3 tab → giữ tab Thông tin giữa khung | 1200 | — |
-| 07 | Tiếp theo là ô Tên đăng nhập, trường bắt buộc. Ô này là tài khoản dùng để đăng nhập; bỏ trống thì không lưu được. Đang nhập tên đăng nhập demo. | Scroll giữa → chuột tới → thoại → gõ từng ký tự → giữ ô | 1600 | `hdsd.viewer.demo` |
-| 08 | Tiếp theo là ô Tên. Ô này không bắt buộc, ghi tên gọi của người dùng. Đang nhập Minh. | Point → thoại → gõ → giữ | 1200 | Minh |
-| 09 | Tiếp theo là ô Họ. Ô này không bắt buộc. Đang nhập Nguyễn. | Point → thoại → gõ → giữ | 1200 | Nguyễn |
-| 10 | Tiếp theo là ô Mật khẩu, trường bắt buộc để đăng nhập lần đầu. Đang nhập mật khẩu. | Point ô (không zoom rõ) → thoại → gõ chậm · **không đọc chuỗi** | 1400 | mk demo (im) |
-| 11 | Tiếp theo là ô Địa chỉ email, trường bắt buộc. Đang nhập email demo. | Point → thoại → gõ → giữ | 1500 | `hdsd.viewer.demo@example.com` |
-| 12 | Tiếp theo là ô Địa chỉ. Ô này không bắt buộc. Đang nhập địa chỉ. | Point → thoại → gõ (không đọc lại chuỗi) → giữ | 1200 | Phường Thục Phán… |
-| 13 | Tiếp theo là ô Số điện thoại. Ô này không bắt buộc, dùng để liên hệ. Đang nhập số điện thoại demo. | Point → thoại → gõ → giữ | 1300 | 0912000111 |
-| 14 | Các tùy chọn phía dưới: Tích cực để tài khoản được dùng; Email đã xác nhận để xác nhận hộp thư. Đang để Tích cực và Email đã xác nhận ở trạng thái bật; không khóa tài khoản; không bắt buộc đổi mật khẩu lần sau; không tick xác nhận số điện thoại. | Scroll giữa nhóm checkbox → chuột từng ô → thoại → tick/untick nếu lệch mặc định → giữ | 1800 | Active + Email confirmed |
-| 15 | Chuyển sang mục Vai trò để gán quyền làm việc cho tài khoản. | Click tab **Vai trò** → giữa khung | 1000 | — |
-| 16 | Danh sách vai trò cho biết tài khoản thuộc nhóm nào trên hệ thống. Đang chọn VIEWER_TINH — vai xem cấp tỉnh, phù hợp tài khoản chỉ xem. Ô vai trò đang thể hiện đã chọn VIEWER_TINH. | Scroll list → chuột tới checkbox **VIEWER_TINH** → thoại → tick → giữ nhãn nhìn thấy | 1800 | VIEWER_TINH |
-| 17 | Chuyển sang mục Đơn vị để gắn tài khoản với đơn vị tổ chức. | Click tab **Đơn vị** | 900 | — |
-| 18 | Đơn vị tổ chức cho biết phạm vi dữ liệu người dùng nhìn thấy. Đang chọn một đơn vị trên danh sách. | Point → chọn 1 đơn vị nhìn thấy → giữ | 1500 | đơn vị UAT |
-| 19 | Đã điền đủ thông tin cần thiết. Bấm Lưu để tạo tài khoản. | Chuột tới **Lưu** → click → chờ đóng form / toast | 1400 | — |
-| 20 | Tài khoản đã có trên danh sách. Đang tìm đúng tên đăng nhập vừa tạo. | Ô tìm/lọc tên đăng nhập → gõ `hdsd.viewer.demo` → áp dụng lọc nếu có | 1400 | hdsd.viewer.demo |
-| 21 | Dòng tài khoản hiện tên đăng nhập và vai trò đã gán. | Point dòng kết quả giữa khung | 1000 | — |
-| 22 | Chỉnh sửa dùng để đổi thông tin đã lưu. Đang mở sửa tài khoản này. | Chuột tới **Sửa**/Hành động → mở form | 1000 | — |
-| 23 | Đang sửa số điện thoại rồi lưu. | Point SĐT → gõ số mới → **Lưu** (không đọc mk) | 1500 | 0912000222 |
-| 24 | Đã tạo tài khoản, gán vai VIEWER_TINH, gắn đơn vị và sửa lại thông tin trên danh sách. Xin cảm ơn quý vị đã lắng nghe. | Giữ màn list | 1000 | — |
+| Cảnh | Nội dung | Thời lượng (ước) |
+|---|---|---|
+| 0 | Intro | ~20s |
+| 1 | Mở danh sách Người dùng | ~40s |
+| 2 | Nút tạo / Nhập / Xuất | ~30s |
+| 3 | Bộ lọc thật + đối chiếu kết quả | ~1.5–2 phút |
+| 4 | Tạo người dùng — tab Thông tin | ~2–2.5 phút |
+| 5 | Gán vai trò + đơn vị + Lưu | ~1.5 phút |
+| 6 | Tìm lại trên danh sách | ~40s |
+| 7 | Hành động (giới thiệu) + Sửa ngắn | ~1–1.2 phút |
+| 8 | Outro | ~25s |
 
 ---
 
-## 4. Không làm trong clip
+## C. Kịch bản chi tiết — từng nhịp (thoại ↔ chuột)
 
-- Đọc / phóng to ô mật khẩu
-- Gán `ADMIN_SUPER` / admin khối trên hình demo
-- Xóa hoặc khóa hàng loạt
-- Click Nhập / Xuất thật
-- Tiền tố `QA-AUTOTEST` / `QA-AT-*`
-- Để user demo không dọn sau quay (`D-01`)
+> Cột **Chuột** phải xảy ra **đúng lúc** câu thoại tương ứng đang được đọc.
+
+### CẢNH 0 — Intro (~20s)
+
+| # | Thoại (AI) | Chuột / màn hình |
+|---|---|---|
+| 0.1 | Xin chào. Video này hướng dẫn quản trị tài khoản trên hệ thống Lắng nghe dân nói. | Logo / trang đăng nhập (tĩnh hoặc fade-in) |
+| 0.2 | Bạn sẽ biết cách mở danh sách người dùng, lọc tài khoản, tạo tài khoản mới, gán vai trò và đơn vị, rồi sửa lại thông tin trên danh sách. | Giữ màn intro / chuyển nhẹ sang form đăng nhập hoặc dashboard |
 
 ---
 
-## 5. Checklist độ sâu (`S-07` / `S-08`)
+### CẢNH 1 — Mở danh sách Người dùng (~40s)
 
-- [x] Mở đầu: mục đích + kết quả sau clip
-- [x] List: đường tạo + tìm/lọc + nút tạo (Nhập/Xuất chỉ rê)
-- [x] Form: từng trường Thông tin L→R / trên→dưới; bắt buộc nói kỹ; nêu giá trị (trừ mk); đủ checkbox
-- [x] Tab Vai trò / Đơn vị đủ nhóm trong phạm vi
-- [x] Luồng: tạo → thấy list → sửa → lưu
-- [x] Chuột tới trước thoại; không meta; kết «cảm ơn đã lắng nghe»
-- [x] Segments khớp bảng 01–24 từng chữ
-- [ ] `[CẦN XÁC NHẬN]` tên đơn vị tổ chức chọn lúc quay (phụ thuộc data UAT)
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 1.1 | Sau khi đăng nhập trang quản trị… | Đang ở dashboard; chuột nghỉ giữa màn |
+| 1.2 | …nhìn cột menu bên trái, mở Quản lý danh tính và chọn Người dùng. | Di chuột menu trái → mở **Quản lý danh tính** → click **Người dùng** |
+| 1.3 | Đây là danh sách tài khoản đang quản lý trên hệ thống. | Pause trên lưới; chuột quét nhẹ vùng danh sách (không click) |
 
-**Ước thời lượng:** ~5–6 phút thoại + thao tác (~312 s ước tính).
+---
 
-**S-06:** chờ QA duyệt lời thoại / chọn đơn vị / vai `VIEWER_TINH` trước khi `/hdsd-video MTTQ tai-khoan`.
+### CẢNH 2 — Nút tạo / Nhập / Xuất (~30s)
+
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 2.1 | Góc trên có nút Tạo người dùng mới để thêm tài khoản. | Chuột chỉ / rê tới **Tạo người dùng mới** (chưa click) |
+| 2.2 | Bên cạnh còn Nhập và Xuất khi cần đưa dữ liệu hàng loạt — video này không demo hai nút đó. | Rê **Nhập** → rê **Xuất** — **không click** |
+
+---
+
+### CẢNH 3 — Bộ lọc thật + đối chiếu (~1.5–2 phút)
+
+**Luật cảnh này:** mở **từng** dropdown dùng trong demo → chọn **1 giá trị thật** → bấm **Lọc** → **đọc kết quả có khớp không**.
+
+> Giá trị mẫu dưới đây dùng khi quay; nếu môi trường khác thì chọn giá trị **có thật trên UI**. Ưu tiên lọc theo **Vai trò = VIEWER_TINH** (hoặc một vai đang có dữ liệu) để đối chiếu rõ.
+
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 3.1 | Để tìm nhanh, dùng vùng lọc phía trên danh sách. | Chuột chỉ vùng **lọc / tìm** |
+| 3.2 | Trước hết, mở ô Vai trò và chọn một vai — ví dụ VIEWER_TINH. | Click dropdown **Vai trò** → chọn **VIEWER_TINH** (hoặc vai có dữ liệu) → đóng dropdown |
+| 3.6 | Sau khi lọc, nhìn danh sách: các dòng hiện ra phải đúng vai vừa chọn. Như vậy bộ lọc đang hoạt động đúng. *(Nếu lệch: nói rõ dòng nào lệch tiêu chí.)* | Chuột **chậm** chỉ cột Vai trò trên **từng dòng** kết quả (không click vội) |
+| 3.7 | Muốn về danh sách mặc định, xóa bộ lọc. | Click **Xóa bộ lọc** / clear → đợi danh sách về mặc định |
+
+---
+
+### CẢNH 4 — Tạo người dùng: tab Thông tin (~2–2.5 phút)
+
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 4.1 | Bấm Tạo người dùng mới để mở form thêm tài khoản. | Click **Tạo người dùng mới** → đợi form/modal |
+| 4.2 | Form tạo có ba mục: Thông tin người dùng, Vai trò và Đơn vị. Bắt đầu từ Thông tin người dùng. | Chuột chỉ 3 tab → giữ tab **Thông tin người dùng** giữa khung |
+| 4.3 | Ô Tên đăng nhập là trường bắt buộc — đây là tài khoản dùng để đăng nhập. Đang nhập tên đăng nhập demo. | Click **Tên đăng nhập** → gõ từng ký tự `hdsd.viewer.demo` → giữ ô |
+| 4.4 | Ô Tên không bắt buộc. Đang nhập Minh. | Click **Tên** → gõ `Minh` |
+| 4.5 | Ô Họ không bắt buộc. Đang nhập Nguyễn. | Click **Họ** → gõ `Nguyễn` |
+| 4.6 | Ô Mật khẩu là trường bắt buộc để đăng nhập lần đầu. Đang nhập mật khẩu. | Click **Mật khẩu** → gõ chậm · **không đọc chuỗi** · không phóng to ô |
+| 4.7 | Ô Địa chỉ email là trường bắt buộc. Đang nhập email demo. | Click **Email** → gõ `hdsd.viewer.demo@example.com` |
+| 4.8 | Ô Địa chỉ không bắt buộc. Đang nhập địa chỉ. | Click **Địa chỉ** → gõ địa chỉ demo (không đọc lại chuỗi) |
+| 4.9 | Ô Số điện thoại không bắt buộc, dùng để liên hệ. Đang nhập số điện thoại demo. | Click **Số điện thoại** → gõ `0912000111` |
+| 4.10 | Các tùy chọn phía dưới: để Tích cực và Email đã xác nhận ở trạng thái bật; không khóa tài khoản; không bắt buộc đổi mật khẩu lần sau; không tick xác nhận số điện thoại. | Scroll tới nhóm checkbox → tick/untick đúng trạng thái vừa nói → pause |
+
+---
+
+### CẢNH 5 — Gán vai trò + đơn vị + Lưu (~1.5 phút)
+
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 5.1 | Chuyển sang mục Vai trò để gán quyền làm việc cho tài khoản. | Click tab **Vai trò** → đợi list hiện |
+| 5.2 | Danh sách vai trò cho biết tài khoản thuộc nhóm nào trên hệ thống. Đang chọn VIEWER_TINH — vai xem cấp tỉnh, phù hợp tài khoản chỉ xem. | Scroll list → click checkbox **VIEWER_TINH** → giữ nhãn nhìn thấy |
+| 5.3 | Chuyển sang mục Đơn vị để gắn tài khoản với đơn vị tổ chức. | Click tab **Đơn vị** |
+| 5.4 | Đơn vị tổ chức cho biết phạm vi dữ liệu người dùng nhìn thấy. | Tick checkbox **Bộ Chỉ huy Quân sự tỉnh** |
+| 5.5 | Đã điền đủ thông tin cần thiết. Bấm Lưu để tạo tài khoản. | Click **Lưu** → đợi đóng form / toast thành công |
+
+---
+
+### CẢNH 6 — Tìm lại trên danh sách (~40s)
+
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 6.1 | Tài khoản đã có trên danh sách. Đang tìm đúng tên đăng nhập vừa tạo. | Click ô tìm/lọc **Tên đăng nhập** → gõ `hdsd.viewer.demo` |
+| 6.2 | Dòng tài khoản hiện tên đăng nhập và vai trò đã gán. | Chuột chỉ dòng kết quả giữa khung — pause nhìn cột tên / vai |
+
+---
+
+### CẢNH 7 — Hành động + Sửa thông tin ngắn (~1–1.2 phút)
+
+> **Luật cảnh này:** mở menu **Hành động** → **giới thiệu qua** các mục (chỉ rê/chỉ chuột) → **chỉ click Sửa** để demo. Không click Xóa, Quyền, Khóa, Đặt mật khẩu hay mục khác.
+
+| # | Thoại (AI) | Chuột |
+|---|---|---|
+| 7.1 | Trên mỗi dòng tài khoản có nút Hành động. Bấm Hành động để mở danh sách thao tác với tài khoản đó. | Click **Hành động** trên dòng vừa tìm → đợi menu sổ xuống |
+| 7.2 | Trong menu có các mục như Sửa, Quyền, Xóa, Đặt mật khẩu hoặc Khóa tài khoản tùy quyền — dùng khi cần đổi thông tin, cấp quyền chi tiết, xóa, đặt lại mật khẩu hoặc khóa. Video này chỉ demo Sửa; không thao tác các mục còn lại. | Chuột **chậm** chỉ lần lượt các mục trong menu (**không click**); pause để nhìn rõ nhãn |
+| 7.3 | Chọn Sửa để mở form chỉnh thông tin đã lưu. | Click **Sửa** → đợi form mở |
+| 7.4 | Đang sửa số điện thoại rồi lưu. | Click ô **Số điện thoại** → xóa/gõ `0912000222` → click **Lưu** (không đụng ô mật khẩu) |
+| 7.5 | Thông tin đã được cập nhật trên danh sách. | Pause trên list / dòng user sau khi lưu |
+
+---
+
+### CẢNH 8 — Outro (~25s)
+
+| # | Thoại (AI) | Chuột / màn |
+|---|---|---|
+| 8.1 | Tóm lại: mở Người dùng từ menu Quản lý danh tính; lọc bằng cách chọn điều kiện rồi kiểm tra kết quả; tạo tài khoản ở form ba mục Thông tin, Vai trò và Đơn vị; tìm lại rồi mở Hành động để sửa khi cần. Nếu không thấy nút Tạo hoặc Sửa — hãy liên hệ quản trị hệ thống. Cảm ơn bạn đã theo dõi. | Giữ danh sách Người dùng / fade out |
+
+**Slide tóm tắt (tuỳ chọn):**
+1. Menu → Quản lý danh tính → Người dùng  
+2. Lọc: chọn dropdown → Lọc → đối chiếu kết quả  
+3. Tạo: Thông tin → Vai trò → Đơn vị → Lưu  
+4. Tìm lại → **Hành động** (giới thiệu) → **Sửa** → Lưu  
+
+---
+
+## D. Checklist trước khi bấm Record
+
+- [ ] Thoại AI đã render đủ cảnh 0–8 (đúng script đã duyệt)
+- [ ] Đã thử nhịp: phát 1 câu → thao tác khớp (không lệch)
+- [ ] Đã biết trước giá trị sẽ chọn ở từng dropdown lọc (Vai trò / Đơn vị)
+- [ ] User `hdsd.viewer.demo` **chưa tồn tại** (hoặc đã xóa trước take)
+- [x] Đơn vị tạo: **Bộ Chỉ huy Quân sự tỉnh**
+- [ ] Cảnh 7: mở **Hành động** → giới thiệu mục → chỉ click **Sửa**
+- [ ] Không kế hoạch demo Xóa / Quyền / Khóa / Đặt mật khẩu / Nhập / Xuất / đọc mật khẩu trong take chính
+- [ ] Có kế hoạch cleanup user demo sau khi take đạt
+
+---
+
+## E. Chờ duyệt
+
+Trang này = **bản sửa theo format HDSD Báo cáo** (thoại ↔ chuột đồng bộ, lọc thật, 1 clip dài). Sau khi bạn **OK**, mới:
+1. Tạo file thoại AI trên EverAI (`https://www.everai.vn/text-to-speech`) — chọn giọng **Thùy Trang**, đúng cột **Thoại**
+2. Quay màn hình **theo nhịp thoại** (lời tới đâu chuột tới đó)
+

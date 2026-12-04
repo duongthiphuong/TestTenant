@@ -10,7 +10,7 @@ const R = [];
 const only = (process.argv[2] || '').split(',').filter(Boolean);
 const SKIP = new Set(['HKG_TSP_150', 'HKG_TSP_151', 'HKG_TSP_152', 'HKG_TSP_153', 'HKG_TSP_154']);
 const T = (id, hau = '') => `QA-AUTOTEST ${id.replace('HKG_', '')} ${W.RUN_ID}${hau}`;
-const ORDER = ['HKG_TSP_02','HKG_TSP_03','HKG_TSP_04','HKG_TSP_05','HKG_TSP_07','HKG_TSP_11','HKG_TSP_13','HKG_TSP_14','HKG_TSP_17','HKG_TSP_18','HKG_TSP_21','HKG_TSP_22','HKG_TSP_24','HKG_TSP_25','HKG_TSP_31','HKG_TSP_32','HKG_TSP_35','HKG_TSP_38','HKG_TSP_39','HKG_TSP_40','HKG_TSP_41','HKG_TSP_42','HKG_TSP_43','HKG_TSP_44','HKG_TSP_45','HKG_TSP_48','HKG_TSP_50','HKG_TSP_52','HKG_TSP_54','HKG_TSP_55','HKG_TSP_56','HKG_TSP_57','HKG_TSP_61','HKG_TSP_62','HKG_TSP_64','HKG_TSP_65','HKG_TSP_66','HKG_TSP_67','HKG_TSP_68','HKG_TSP_76','HKG_TSP_79','HKG_TSP_80','HKG_TSP_83','HKG_TSP_85','HKG_TSP_89','HKG_TSP_91','HKG_TSP_92','HKG_TSP_93','HKG_TSP_94','HKG_TSP_95','HKG_TSP_96','HKG_TSP_98','HKG_TSP_100','HKG_TSP_102','HKG_TSP_103','HKG_TSP_104','HKG_TSP_107','HKG_TSP_108','HKG_TSP_109','HKG_TSP_113','HKG_TSP_114','HKG_TSP_115','HKG_TSP_116','HKG_TSP_117','HKG_TSP_118','HKG_TSP_119','HKG_TSP_120','HKG_TSP_121','HKG_TSP_122','HKG_TSP_123','HKG_TSP_124','HKG_TSP_125','HKG_TSP_126','HKG_TSP_127','HKG_TSP_128','HKG_TSP_129','HKG_TSP_130','HKG_TSP_131','HKG_TSP_132','HKG_TSP_133','HKG_TSP_136','HKG_TSP_137','HKG_TSP_138','HKG_TSP_139','HKG_TSP_140','HKG_TSP_141','HKG_TSP_142','HKG_TSP_143','HKG_TSP_146','HKG_TSP_147','HKG_TSP_148','HKG_TSP_149','HKG_TSP_156','HKG_TSP_157','HKG_TSP_158','HKG_TSP_159','HKG_TSP_161','HKG_TSP_162','HKG_TSP_163'];
+const ORDER = ['HKG_TSP_02','HKG_TSP_03','HKG_TSP_04','HKG_TSP_05','HKG_TSP_07','HKG_TSP_11','HKG_TSP_13','HKG_TSP_14','HKG_TSP_17','HKG_TSP_18','HKG_TSP_21','HKG_TSP_22','HKG_TSP_24','HKG_TSP_25','HKG_TSP_31','HKG_TSP_32','HKG_TSP_35','HKG_TSP_38','HKG_TSP_39','HKG_TSP_40','HKG_TSP_41','HKG_TSP_42','HKG_TSP_43','HKG_TSP_44','HKG_TSP_45','HKG_TSP_48','HKG_TSP_50','HKG_TSP_52','HKG_TSP_54','HKG_TSP_55','HKG_TSP_56','HKG_TSP_57','HKG_TSP_61','HKG_TSP_62','HKG_TSP_64','HKG_TSP_65','HKG_TSP_66','HKG_TSP_67','HKG_TSP_68','HKG_TSP_76','HKG_TSP_79','HKG_TSP_80','HKG_TSP_83','HKG_TSP_85','HKG_TSP_89','HKG_TSP_91','HKG_TSP_92','HKG_TSP_93','HKG_TSP_94','HKG_TSP_95','HKG_TSP_96','HKG_TSP_98','HKG_TSP_100','HKG_TSP_102','HKG_TSP_103','HKG_TSP_104','HKG_TSP_107','HKG_TSP_108','HKG_TSP_109','HKG_TSP_113','HKG_TSP_114','HKG_TSP_115','HKG_TSP_116','HKG_TSP_117','HKG_TSP_118','HKG_TSP_119','HKG_TSP_120','HKG_TSP_121','HKG_TSP_122','HKG_TSP_123','HKG_TSP_124','HKG_TSP_125','HKG_TSP_126','HKG_TSP_127','HKG_TSP_128','HKG_TSP_129','HKG_TSP_130','HKG_TSP_131','HKG_TSP_132','HKG_TSP_133','HKG_TSP_136','HKG_TSP_137','HKG_TSP_138','HKG_TSP_139','HKG_TSP_140','HKG_TSP_141','HKG_TSP_142','HKG_TSP_143','HKG_TSP_146','HKG_TSP_147','HKG_TSP_148','HKG_TSP_149','HKG_TSP_156','HKG_TSP_157','HKG_TSP_158','HKG_TSP_159','HKG_TSP_161','HKG_TSP_162','HKG_TSP_163','HKG_TSP_164'];
 let commit = 'unknown';
 try { commit = require('child_process').execSync('git rev-parse --short HEAD', { cwd: path.join(__dirname, '..', '..'), timeout: 8000 }).toString().trim(); } catch (_) {}
 const FP = { url: W.BASE, commit, runId: W.RUN_ID, start: new Date().toISOString(), account: 'admin_A', loaiFixture: W.FIX.loai, tier: 'T2', lane: 'ui' };
@@ -259,9 +259,29 @@ function blockedTool(ids, msg) { return ids.filter(want).map((id) => BL(id, msg,
 const GROUPS = [];
 function group(name, ids, fn) { GROUPS.push({ name, ids, fn }); }
 
-group('form-doc', ['HKG_TSP_02', 'HKG_TSP_03', 'HKG_TSP_04', 'HKG_TSP_05', 'HKG_TSP_07', 'HKG_TSP_156', 'HKG_TSP_159'], async () => {
+group('form-doc', ['HKG_TSP_164', 'HKG_TSP_02', 'HKG_TSP_03', 'HKG_TSP_04', 'HKG_TSP_05', 'HKG_TSP_07', 'HKG_TSP_156', 'HKG_TSP_159'], async () => {
   const out = []; const p = admin.page;
   await openForm(p);
+  if (want('HKG_TSP_164')) {
+    // ADO #8367 / L-43: form Thêm mới vừa mở — không gõ, không Lưu → KHÔNG được hiện lỗi bắt buộc Tiêu đề. Chạy trước TSP_02 (02 có gõ phím).
+    const RE_ERR = /Tiêu đề không được để trống/i;
+    await p.waitForTimeout(500);
+    const titleInp = p.locator(`${W.MODAL} input[id^="title"]`).first();
+    const formOpen = (await p.locator(W.MODAL).count()) > 0 && (await titleInp.count()) > 0 && await titleInp.isVisible().catch(() => false);
+    const titleVal = formOpen ? await titleInp.inputValue().catch(() => '?') : '';
+    const item = p.locator(`${W.MODAL} .ant-form-item`).filter({ has: p.locator('input[id^="title"]') }).first();
+    const itemTx = (await item.count()) ? squ(await item.innerText().catch(() => '')) : '';
+    const explain = (await item.count()) ? squ(await item.locator('.ant-form-item-explain-error, [class*="explain"], [class*="error"]').allInnerTexts().then((a) => a.join(' | ')).catch(() => '')) : '';
+    const scopeTx = squ(await p.locator(W.MODAL).first().innerText().catch(() => ''));
+    const bodyTx = squ(await p.evaluate(() => document.body.innerText).catch(() => ''));
+    const shownUnderTitle = RE_ERR.test(itemTx) || RE_ERR.test(explain);
+    const shownInForm = RE_ERR.test(scopeTx);
+    const shownBody = RE_ERR.test(bodyTx);
+    const ev = await shot(p, 'HKG_TSP_164', 'ket-qua');
+    if (!formOpen) out.push(BL('HKG_TSP_164', 'không mở được form Thêm mới / không thấy ô Tiêu đề nên không chấm lỗi sớm', ev, 'TOOL'));
+    else out.push(P('HKG_TSP_164', !shownUnderTitle && !shownInForm && !shownBody, `mở form Thêm mới, chờ 500ms, không gõ/không Lưu · ô Tiêu đề=${JSON.stringify(titleVal)} · lỗi «Tiêu đề không được để trống» dưới ô=${shownUnderTitle} · trong form=${shownInForm} · trên trang=${shownBody} · explain=${JSON.stringify(explain)} · form-item=${itemTx.slice(0, 80)}`, ev));
+    await dismiss(p); await openForm(p);
+  }
   if (want('HKG_TSP_02')) {
     await p.keyboard.type('abc', { delay: 30 });
     await p.waitForTimeout(300);
@@ -1368,7 +1388,7 @@ group('sua-sao', ['HKG_TSP_93', 'HKG_TSP_136', 'HKG_TSP_137', 'HKG_TSP_138', 'HK
   FP.selfTest = st;
   console.log('[Casey] Cổng dụng cụ đo:', st === '2/2 · lọc mẫu 4/4' ? 'ĐẠT' : 'KHÔNG ĐẠT', st);
   if (st !== '2/2 · lọc mẫu 4/4') { fs.writeFileSync(path.join(OUT, 'BATCH-REPORT.md'), '# Dừng\n\nSelf-test không đạt: ' + st + '\n'); process.exit(2); }
-  if (ORDER.length !== 99) { console.log('ORDER', ORDER.length); process.exit(2); }
+  if (ORDER.length !== 100) { console.log('ORDER', ORDER.length); process.exit(2); }
   browser = await W.chromium.launch({ headless: true, args: ['--disable-gpu', '--disable-dev-shm-usage', '--no-sandbox'] });
   admin = await W.session(browser, 'admin_A');
   admin.page.on('pageerror', (e) => pageErrors.push(String(e).slice(0, 140)));

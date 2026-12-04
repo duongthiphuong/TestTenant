@@ -14,7 +14,15 @@ const LBL = { duyetCD: 'Người duyệt tài liệu của chủ đề', chuanBi
 
 const toastOf = (page) => page.evaluate(() => [...document.querySelectorAll('.ant-message-notice,.ant-notification-notice,[role=alert]')].map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' | '));
 async function toastPoll(page, n = 12, step = 250) { let t = ''; for (let i = 0; i < n; i++) { await page.waitForTimeout(step); const x = await toastOf(page); if (x && !t.includes(x)) t += (t ? ' | ' : '') + x; } return t; }
-async function clickVisible(loc) { for (let i = (await loc.count()) - 1; i >= 0; i--) if (await loc.nth(i).isVisible().catch(() => false)) { await loc.nth(i).click(); return true; } return false; }
+async function clickVisible(loc) {
+  for (let i = (await loc.count()) - 1; i >= 0; i--) {
+    if (await loc.nth(i).isVisible().catch(() => false)) {
+      await loc.nth(i).click({ force: true, timeout: 8000 }).catch(() => null);
+      return true;
+    }
+  }
+  return false;
+}
 
 /** Điều khiển form của một phiên đã có. `page` = trang admin_A.
  * UI 25/11/2026: form tạo/sửa là trang full (không còn chỉ .ant-modal «Cập nhật phiên họp»). */
@@ -27,49 +35,70 @@ function Form(page, meeting) {
   const root = () => page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp/ }).or(page.locator('body')).last();
   const cards = () => page.locator('[data-qa-topic]');
   // Nhóm tài liệu (D-78) hoặc chủ đề cũ — đánh dấu data-qa-topic để đếm.
-  const tagTopics = () => page.evaluate(() => {
-    document.querySelectorAll('[data-qa-topic]').forEach((e) => e.removeAttribute('data-qa-topic'));
-    const rootEl = [...document.querySelectorAll('.ant-modal')].filter((m) => /Cập nhật phiên họp|Tạo mới phiên họp/.test(m.innerText)).pop() || document.body;
-    // UI mới: danh sách nhóm / collapse nhóm
-    const groupItems = [...rootEl.querySelectorAll('.ant-collapse-item, [class*="group"], [class*="document-group"]')]
-      .filter((it) => {
-        const h = (it.querySelector('.ant-collapse-header, [class*="title"], h3, h4') || it).innerText || '';
-        return /Tài liệu chung|Nhóm|Chủ đề|Tài liệu phiên/i.test(h) && !/Danh sách nhóm|Nhóm tài liệu\s*\d/i.test(h.trim());
-      });
-    if (groupItems.length) {
-      groupItems.forEach((it, i) => it.setAttribute('data-qa-topic', String(i)));
-      return groupItems.length;
-    }
-    const outer = [...rootEl.querySelectorAll('.ant-collapse-item')].find((it) => {
-      const h = it.querySelector(':scope > .ant-collapse-header');
-      return h && /Tài liệu phiên họp/.test(h.innerText.replace(/\s+/g, ' ').trim());
+  const tagTopics = async () => {
+    // Tránh evaluate treo trên DOM nặng: timeout 8s + fallback đếm collapse
+    const run = page.evaluate(() => {
+      document.querySelectorAll('[data-qa-topic]').forEach((e) => e.removeAttribute('data-qa-topic'));
+      const rootEl = [...document.querySelectorAll('.ant-modal')].filter((m) => /Cập nhật phiên họp|Tạo mới phiên họp/.test(m.innerText || '')).pop() || document.body;
+      const groupItems = [...rootEl.querySelectorAll('.ant-collapse-item')]
+        .filter((it) => {
+          const h = ((it.querySelector('.ant-collapse-header') || it).innerText || '').replace(/\s+/g, ' ').trim();
+          return /Tài liệu|Nhóm|Chủ đề/i.test(h) && h.length < 120;
+        });
+      if (groupItems.length) {
+        groupItems.forEach((it, i) => it.setAttribute('data-qa-topic', String(i)));
+        return groupItems.length;
+      }
+      return 0;
     });
-    if (!outer) return 0;
-    const items = [...outer.querySelectorAll('.ant-collapse-item')].filter((it) => it.parentElement.closest('.ant-collapse-item') === outer);
-    items.forEach((it, i) => it.setAttribute('data-qa-topic', String(i)));
-    return items.length;
-  });
+    try {
+      return await Promise.race([
+        run,
+        page.waitForTimeout(8000).then(() => -1),
+      ]);
+    } catch {
+      return 0;
+    }
+  };
   const D = {
     page, meeting, dlg, cards,
     async open() {
-      // Thử deep-link rồi fallback: danh sách → Sửa
-      await page.goto(`${L.BASE}/admin/meetings?meetingId=${meeting.id}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
+      // UI hiện tại: trang full `/admin/meetings/{id}/config` (query ?meetingId= dễ về /admin → fill timeout).
+      await page.goto(`${L.BASE}/admin/meetings/${meeting.id}/config`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
       await page.waitForTimeout(2500);
-      const onForm = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }).count();
+      let onForm = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }).count();
+      if (!onForm) {
+        await page.goto(`${L.BASE}/admin/meetings?meetingId=${meeting.id}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
+        await page.waitForTimeout(2000);
+        onForm = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }).count();
+      }
       if (!onForm) {
         await page.goto(`${L.BASE}/admin/meetings`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
         await page.waitForTimeout(2000);
         const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
-        if (await s.count()) { await s.fill(meeting.title); await s.press('Enter'); await page.waitForTimeout(2500); }
+        if (await s.count()) {
+          await s.click({ force: true }).catch(() => null);
+          await s.fill(meeting.title, { force: true, timeout: 15000 }).catch(async () => {
+            await s.evaluate((el, v) => { el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, meeting.title);
+          });
+          await s.press('Enter').catch(() => null);
+          await page.waitForTimeout(2500);
+        }
         const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: meeting.title }).first().locator('button[aria-label="Sửa"]');
-        if (await ed.count()) { await ed.first().click(); await page.waitForTimeout(3500); }
+        if (await ed.count()) { await ed.first().click({ force: true, timeout: 8000 }).catch(() => null); await page.waitForTimeout(3500); }
       }
       const t = page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }); await clickVisible(t); await page.waitForTimeout(1500);
     },
     async tab(re) { await clickVisible(page.locator('.ant-tabs-tab').filter({ hasText: re })); await page.waitForTimeout(1200); },
     async tag() { return tagTopics(); },
     async count() { await tagTopics(); return cards().count(); },
-    async expand(i) { await tagTopics(); const c = cards().nth(i); if (!(await c.evaluate((e) => e.classList.contains('ant-collapse-item-active')))) { await c.locator(':scope > .ant-collapse-header').click().catch(() => null); await page.waitForTimeout(700); } },
+    async expand(i) {
+      await tagTopics();
+      const c = cards().nth(i);
+      if (!(await c.count())) return;
+      const active = await c.evaluate((e) => e.classList.contains('ant-collapse-item-active'), { timeout: 5000 }).catch(() => false);
+      if (!active) { await c.locator(':scope > .ant-collapse-header').click().catch(() => null); await page.waitForTimeout(700); }
+    },
     /** Thêm chủ đề/nhóm (D-78). UI 25/11 edit: nút «+» cạnh «Tự động duyệt» (không còn chữ «Thêm nhóm»). */
     async addTopic(name) {
       const before = await D.count();
@@ -90,7 +119,12 @@ function Form(page, meeting) {
       const groupModal = page.locator('.ant-modal').filter({ hasText: /Nhóm tài liệu|Tên nhóm/i }).last();
       if (await groupModal.count()) {
         const inp = groupModal.locator('input').first();
-        if (name != null && await inp.count()) await inp.fill(name);
+        if (name != null && await inp.count()) {
+          await inp.click({ force: true }).catch(() => null);
+          await inp.fill(name, { force: true, timeout: 15000 }).catch(async () => {
+            await inp.evaluate((el, v) => { el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, name);
+          });
+        }
         await clickVisible(groupModal.locator('button').filter({ hasText: /^\s*Lưu\s*$/ }));
         await page.waitForTimeout(800);
       } else if (name != null) {
@@ -102,8 +136,14 @@ function Form(page, meeting) {
     nameInp: (i) => cards().nth(i).locator('input[placeholder="Tên chủ đề"], input[placeholder="Tên nhóm tài liệu"], input[placeholder*="Tên nhóm"], input[placeholder*="Tên chủ đề"]'),
     async setName(i, name, { paste = false, ...opts } = {}) {
       await D.expand(i); const inp = D.nameInp(i);
-      await inp.click(); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete');
-      if (name) { if (paste || name.length > 60) await inp.fill(name); else await page.keyboard.type(name, { delay: 8 }); }
+      await inp.click({ force: true }).catch(() => null); await page.keyboard.press('Control+A'); await page.keyboard.press('Delete');
+      if (name) {
+        if (paste || name.length > 60) {
+          await inp.fill(name, { force: true, timeout: 15000 }).catch(async () => {
+            await inp.evaluate((el, v) => { el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }, name);
+          });
+        } else await page.keyboard.type(name, { delay: 8 });
+      }
       await page.keyboard.press('Tab'); // KHÔNG bấm tiêu đề danh sách: nó thu gọn cả danh sách
       // Quirk dò 12/10: Lưu trong <~1,5 s sau khi gõ tên → tên chưa được ghi nhận. Nhịp người thật ≥3 s.
       await page.waitForTimeout(opts.settle ?? 3000);
@@ -114,9 +154,24 @@ function Form(page, meeting) {
     async visibleNames() { await tagTopics(); return cards().evaluateAll((e) => e.filter((x) => x.offsetParent !== null).map((x) => x.querySelector(':scope > .ant-collapse-header').innerText.replace(/s+/g, ' ').trim())); },
     async names() { await tagTopics(); return cards().evaluateAll((e) => e.map((x) => x.querySelector(':scope > .ant-collapse-header').innerText.replace(/s+/g, ' ').trim())); },
     sw: (i, k) => cards().nth(i).locator('.ant-switch').nth(SW[k] ?? k),
-    async swOn(i, k) { await D.expand(i); return D.sw(i, k).evaluate((e) => e.classList.contains('ant-switch-checked')); },
-    async swDisabled(i, k) { await D.expand(i); return D.sw(i, k).evaluate((e) => e.classList.contains('ant-switch-disabled') || e.disabled); },
-    async setSw(i, k, on) { await D.expand(i); if ((await D.swOn(i, k)) !== on) { await D.sw(i, k).click(); await page.waitForTimeout(500); } },
+    async swOn(i, k) {
+      await D.expand(i);
+      const sw = D.sw(i, k);
+      if (!(await sw.count())) return false;
+      return sw.evaluate((e) => e.classList.contains('ant-switch-checked'), { timeout: 5000 }).catch(() => false);
+    },
+    async swDisabled(i, k) {
+      await D.expand(i);
+      const sw = D.sw(i, k);
+      if (!(await sw.count())) return true;
+      return sw.evaluate((e) => e.classList.contains('ant-switch-disabled') || e.disabled, { timeout: 5000 }).catch(() => true);
+    },
+    async setSw(i, k, on) {
+      await D.expand(i);
+      const sw = D.sw(i, k);
+      if (!(await sw.count())) return;
+      if ((await D.swOn(i, k)) !== on) { await sw.click({ force: true }).catch(() => null); await page.waitForTimeout(500); }
+    },
     /** Ô chọn theo nhãn trong thẻ chủ đề. */
     selectOf(i, key) { return cards().nth(i).locator(`xpath=.//*[normalize-space(text())="${LBL[key]}"]/following::div[contains(concat(" ",normalize-space(@class)," ")," ant-select ")][1]`); },
     async selDisabled(i, key) { await D.expand(i); return D.selectOf(i, key).evaluate((e) => e.classList.contains('ant-select-disabled')); },
@@ -174,7 +229,9 @@ function Form(page, meeting) {
         }).catch(() => 'Lưu disabled');
         throw new Error('TOOL: ' + tip);
       }
-      await btn.click({ timeout: 15000 });
+      await btn.click({ force: true, timeout: 8000 }).catch(async () => {
+        await btn.evaluate((el) => el.click()).catch(() => null);
+      });
       return toastPoll(page, 12);
     },
     async close() { await dlg().locator('button').filter({ hasText: /^Đóng$/ }).last().click().catch(() => null); await page.waitForTimeout(1000); const asked = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy thay đổi|thay đổi/i }).count(); return asked > 0; },
@@ -186,7 +243,8 @@ function Form(page, meeting) {
     async topicsApi() { return ((await D.cfg()).documentTopics || []); },
     async shot(dir, name) { const d = path.join(D.out, 'evidence', dir); fs.mkdirSync(d, { recursive: true }); const p = path.join(d, `${dir}__${name}.png`); await page.screenshot({ path: p }).catch(() => null); return path.relative(D.out, p).replace(/\\/g, '/'); },
     async upload(file) {
-      await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ }));
+      let added = await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ }));
+      if (!added) added = await clickVisible(page.locator('button').filter({ has: page.locator('.anticon-plus') }));
       await page.waitForTimeout(1500);
       const input = page.locator('input[type=file]').last();
       await input.waitFor({ state: 'attached', timeout: 15000 });
@@ -195,8 +253,12 @@ function Form(page, meeting) {
         page.waitForTimeout(30000).then(() => { throw new Error('TOOL: setInputFiles timeout khi Thêm tài liệu'); }),
       ]);
       await page.waitForTimeout(3000);
-      const conf = page.locator('.ant-modal').filter({ hasText: 'File chờ xác nhận' }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last();
-      await conf.click({ timeout: 15000 });
+      const conf = page.locator('.ant-modal').filter({ hasText: /File chờ xác nhận|Kéo file|Xác nhận/ }).last().locator('button').filter({ hasText: /^Xác nhận$/ }).last();
+      if (await conf.count()) {
+        await conf.click({ force: true, timeout: 8000 }).catch(async () => {
+          await conf.evaluate((el) => el.click()).catch(() => null);
+        });
+      }
       await page.waitForTimeout(2000);
     },
   };

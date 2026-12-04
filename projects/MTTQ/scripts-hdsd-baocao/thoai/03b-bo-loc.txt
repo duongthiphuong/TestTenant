@@ -1,0 +1,9 @@
+Bấm Lọc để áp dụng điều kiện.
+Sau khi lọc, nhìn danh sách: các dòng hiện ra phải đúng trạng thái Chưa đọc, đúng mẫu và đơn vị lập vừa chọn, nằm trong khoảng thời gian đã chọn. Như vậy bộ lọc đang hoạt động đúng.
+Muốn về danh sách mặc định, bấm Xóa bộ lọc.
+Ở cột thao tác, bấm Xem trên một dòng để mở trang Chi tiết báo cáo.
+Tại đây bạn đọc tiêu đề, mẫu, kỳ, trạng thái, tệp đính kèm và nội dung. Các nút thao tác — nếu có quyền — nằm phía trên bên phải.
+Kéo xuống mục Tệp đính kèm.
+Nếu có tệp, bấm Xem hoặc Tải xuống để lưu về máy.
+Với báo cáo tạo từ hệ thống, trang chi tiết có thể hiện vùng xem nội dung Word và nút Tải xuống.
+Quy tắc tệp: Word, Excel hoặc PDF; tối đa mười tệp; mỗi tệp không quá mười megabyte.

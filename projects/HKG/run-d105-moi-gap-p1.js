@@ -221,7 +221,9 @@ async function main() {
 
     // ═════════ MOI_39 — hủy rồi cử lại A ═════════
     await k.run(['HKG_MOI_39'], async () => {
+      console.log('[Casey] start HKG_MOI_39');
       const m = await seedMix('MOI_39', { unit: fix, tomorrow: { hh: 9 } });
+      console.log('[Casey] seeded HKG_MOI_39', m.id);
       let calAfterAssign = false;
       let calAfterCancel = true;
       let calAfterRe = false;
@@ -328,11 +330,15 @@ async function main() {
 
     // ═════════ MOI_38 — đổi B→C cần cử ≥2; UI chỉ «Ủy quyền thay mặt cá nhân» (max 1) ═════════
     await k.run(['HKG_MOI_38'], async () => {
+      console.log('[Casey] start HKG_MOI_38');
       const m = await seedMix('MOI_38', { unit: fix, tomorrow: { hh: 11 } });
+      console.log('[Casey] seeded HKG_MOI_38', m.id, m.title);
       let nPick = 0;
       let drawerTitle = '';
       await as('chu_tri', async (p) => {
+        console.log('[Casey] MOI_38 openWait chu_tri');
         await k.openWait(p, m.id);
+        console.log('[Casey] MOI_38 after openWait');
         await L.waitClick(p, /Xác nhận tham gia/, 8000).catch(() => null);
         const opened = await openDelegateDrawer(p);
         if (!opened) {
@@ -367,6 +373,7 @@ async function main() {
 
     // ═════════ MOI_44 — chỉ mời Nhóm; trưởng KHÔNG ∈ Y → không TB/lịch mặc định ═════════
     await k.run(['HKG_MOI_44'], async () => {
+      console.log('[Casey] start HKG_MOI_44');
       const gY = await makeGroup('MOI_44_Y', ['thanh_vien', 'ho_tro']);
       const m = await seedMix('MOI_44', {
         groups: [{ g: gY, members: ['thanh_vien'] }],
@@ -395,6 +402,7 @@ async function main() {
 
     // ═════════ MOI_45 — trưởng ∈ Y (subset) → có TB/lịch với tư cách TV nhóm ═════════
     await k.run(['HKG_MOI_45'], async () => {
+      console.log('[Casey] start HKG_MOI_45');
       const gY = await makeGroup('MOI_45_Y', ['chu_tri', 'thanh_vien']);
       const m = await seedMix('MOI_45', {
         groups: [{ g: gY, members: ['chu_tri', 'thanh_vien'] }],
@@ -422,6 +430,7 @@ async function main() {
 
     // ═════════ MOI_43 — gỡ A khỏi Nhóm Y; A vẫn cử ĐV X → giữ quyền từ X ═════════
     await k.run(['HKG_MOI_43'], async () => {
+      console.log('[Casey] start HKG_MOI_43');
       const gY = await makeGroup('MOI_43_Y', ['thanh_vien', 'ho_tro']);
       const m = await seedMix('MOI_43', {
         unit: fix,
@@ -450,6 +459,7 @@ async function main() {
 
     // ═════════ MOI_46 — thêm B vào Nhóm sau Công bố; B không tự vào thành phần ═════════
     await k.run(['HKG_MOI_46'], async () => {
+      console.log('[Casey] start HKG_MOI_46');
       const gY = await makeGroup('MOI_46_Y', ['thanh_vien']);
       const m = await seedMix('MOI_46', {
         groups: [{ g: gY, members: ['thanh_vien'] }],
@@ -474,6 +484,7 @@ async function main() {
 
     // ═════════ MOI_47 — gỡ A khỏi Nhóm (chỉ mời Y) → A mất lịch ═════════
     await k.run(['HKG_MOI_47'], async () => {
+      console.log('[Casey] start HKG_MOI_47');
       const gY = await makeGroup('MOI_47_Y', ['thanh_vien', 'ho_tro']);
       const m = await seedMix('MOI_47', {
         groups: [{ g: gY, members: ['thanh_vien'] }],

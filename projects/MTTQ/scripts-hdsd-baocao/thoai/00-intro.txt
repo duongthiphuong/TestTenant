@@ -1,0 +1,2 @@
+Xin chào. Video này hướng dẫn chức năng Báo cáo trên hệ thống Lắng nghe dân nói.
+Bạn sẽ biết cách mở hộp thư, lọc và xem báo cáo, lập báo cáo theo hai cách, gửi báo cáo, rồi xem và tải tệp trên trang chi tiết.

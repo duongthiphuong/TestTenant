@@ -1,0 +1,12 @@
+Có hai cách lập báo cáo. Cách một: Sinh từ hệ thống — hệ thống lấy dữ liệu hồ sơ và tạo nội dung giúp bạn.
+Giữ chế độ Sinh từ hệ thống.
+Nhập tiêu đề — đây là ô bắt buộc.
+Chọn Đơn vị báo cáo.
+Chọn Mẫu báo cáo, ví dụ Tổng hợp.
+Chọn khoảng thời gian: Từ ngày không được sau Đến ngày.
+Thu hẹp hồ sơ: mở Cấp xử lý và chọn một giá trị.
+Mở Lĩnh vực và chọn một lĩnh vực.
+Bấm Tạo dự thảo từ dữ liệu hồ sơ.
+Hệ thống đã tạo nội dung từ các hồ sơ khớp điều kiện và hiện vùng xem trước.
+Có thể mở Xem phụ lục chi tiết để xem danh sách hồ sơ trong báo cáo.
+Khi xong, bấm Lưu nháp nếu chưa gửi — hoặc Hoàn tất khi sẵn sàng gửi. Ở đây ta bấm Hoàn tất để chuẩn bị gửi.

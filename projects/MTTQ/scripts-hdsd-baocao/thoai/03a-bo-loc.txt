@@ -1,0 +1,6 @@
+Để tìm nhanh, dùng vùng Lọc phía trên danh sách.
+Trước hết, mở ô Trạng thái và chọn Chưa đọc.
+Tiếp theo, mở ô Mẫu báo cáo và chọn một mẫu — ví dụ Tổng hợp.
+Mở ô Đơn vị lập và chọn một đơn vị trong danh sách.
+Chọn khoảng thời gian: đặt Từ ngày và Đến ngày trong kỳ cần xem.
+Ở bước này có thể để trống từ khóa.

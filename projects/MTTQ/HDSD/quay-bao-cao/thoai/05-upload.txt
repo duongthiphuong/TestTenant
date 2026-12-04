@@ -1,0 +1,7 @@
+Cách hai: Upload báo cáo từ thiết bị — dùng khi bạn đã soạn sẵn file Word, Excel hoặc PDF. Mẫu sẽ lưu là Thủ công.
+Form đổi sang vùng tải tệp.
+Nhập tiêu đề bắt buộc.
+Chọn đơn vị và kỳ báo cáo.
+Chọn ít nhất một tệp Word, Excel hoặc PDF. Lưu ý: tối đa mười tệp, mỗi tệp không quá mười megabyte.
+Bắt buộc có tệp đính kèm trước khi gửi. Báo cáo thủ công thường không có nội dung Word sinh sẵn — thao tác chính là xem và tải tệp đính kèm.
+Bấm Hoàn tất để lưu bản sẵn sàng gửi.

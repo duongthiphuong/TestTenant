@@ -1,0 +1,409 @@
+{
+  "stamp": "2026-12-04T06-59-07",
+  "timeline": [
+    {
+      "type": "clip",
+      "note": "0.1",
+      "file": "clips/0/01.wav",
+      "ms": 3989
+    },
+    {
+      "type": "clip",
+      "note": "0.2",
+      "file": "clips/0/02.wav",
+      "ms": 8055
+    },
+    {
+      "type": "clip",
+      "note": "1.1",
+      "file": "clips/1/01.wav",
+      "ms": 2545
+    },
+    {
+      "type": "clip",
+      "note": "1.2",
+      "file": "clips/1/02.wav",
+      "ms": 2801
+    },
+    {
+      "type": "silence",
+      "ms": 1200
+    },
+    {
+      "type": "clip",
+      "note": "1.3",
+      "file": "clips/1/03.wav",
+      "ms": 4949
+    },
+    {
+      "type": "clip",
+      "note": "1.4",
+      "file": "clips/1/04.wav",
+      "ms": 4499
+    },
+    {
+      "type": "clip",
+      "note": "2.1",
+      "file": "clips/2/01.wav",
+      "ms": 1594
+    },
+    {
+      "type": "clip",
+      "note": "2.2",
+      "file": "clips/2/02.wav",
+      "ms": 10046
+    },
+    {
+      "type": "silence",
+      "ms": 600
+    },
+    {
+      "type": "clip",
+      "note": "2.3",
+      "file": "clips/2/03.wav",
+      "ms": 6502
+    },
+    {
+      "type": "silence",
+      "ms": 700
+    },
+    {
+      "type": "clip",
+      "note": "2.4",
+      "file": "clips/2/04.wav",
+      "ms": 3250
+    },
+    {
+      "type": "silence",
+      "ms": 600
+    },
+    {
+      "type": "clip",
+      "note": "2.5",
+      "file": "clips/2/05.wav",
+      "ms": 7128
+    },
+    {
+      "type": "silence",
+      "ms": 600
+    },
+    {
+      "type": "clip",
+      "note": "2.6",
+      "file": "clips/2/06.wav",
+      "ms": 3566
+    },
+    {
+      "type": "silence",
+      "ms": 700
+    },
+    {
+      "type": "silence",
+      "ms": 500
+    },
+    {
+      "type": "clip",
+      "note": "3.1",
+      "file": "clips/3a/01.wav",
+      "ms": 2382
+    },
+    {
+      "type": "clip",
+      "note": "3.2",
+      "file": "clips/3a/02.wav",
+      "ms": 2818
+    },
+    {
+      "type": "clip",
+      "note": "3.3",
+      "file": "clips/3a/03.wav",
+      "ms": 3845
+    },
+    {
+      "type": "clip",
+      "note": "3.4",
+      "file": "clips/3a/04.wav",
+      "ms": 2884
+    },
+    {
+      "type": "clip",
+      "note": "3.5",
+      "file": "clips/3a/05.wav",
+      "ms": 3976
+    },
+    {
+      "type": "clip",
+      "note": "3.6",
+      "file": "clips/3a/06.wav",
+      "ms": 2611
+    },
+    {
+      "type": "clip",
+      "note": "3.7",
+      "file": "clips/3b/01.wav",
+      "ms": 1929
+    },
+    {
+      "type": "silence",
+      "ms": 1400
+    },
+    {
+      "type": "clip",
+      "note": "3.8",
+      "file": "clips/3b/02.wav",
+      "ms": 9670
+    },
+    {
+      "type": "clip",
+      "note": "3.9",
+      "file": "clips/3b/03.wav",
+      "ms": 2754
+    },
+    {
+      "type": "silence",
+      "ms": 700
+    },
+    {
+      "type": "clip",
+      "note": "3.10",
+      "file": "clips/3b/04.wav",
+      "ms": 3916
+    },
+    {
+      "type": "silence",
+      "ms": 1200
+    },
+    {
+      "type": "clip",
+      "note": "3.11",
+      "file": "clips/3b/05.wav",
+      "ms": 7812
+    },
+    {
+      "type": "clip",
+      "note": "3.12",
+      "file": "clips/3b/06.wav",
+      "ms": 1946
+    },
+    {
+      "type": "clip",
+      "note": "3.13",
+      "file": "clips/3b/07.wav",
+      "ms": 3102
+    },
+    {
+      "type": "clip",
+      "note": "3.14",
+      "file": "clips/3b/08.wav",
+      "ms": 5186
+    },
+    {
+      "type": "clip",
+      "note": "3.15",
+      "file": "clips/3b/09.wav",
+      "ms": 5803
+    },
+    {
+      "type": "silence",
+      "ms": 700
+    },
+    {
+      "type": "clip",
+      "note": "4.1",
+      "file": "clips/4a/01.wav",
+      "ms": 6179
+    },
+    {
+      "type": "silence",
+      "ms": 700
+    },
+    {
+      "type": "clip",
+      "note": "4.2",
+      "file": "clips/4a/02.wav",
+      "ms": 2089
+    },
+    {
+      "type": "clip",
+      "note": "4.3",
+      "file": "clips/4a/03.wav",
+      "ms": 2313
+    },
+    {
+      "type": "clip",
+      "note": "4.4",
+      "file": "clips/4a/04.wav",
+      "ms": 1776
+    },
+    {
+      "type": "clip",
+      "note": "4.5",
+      "file": "clips/4a/05.wav",
+      "ms": 2353
+    },
+    {
+      "type": "clip",
+      "note": "4.6",
+      "file": "clips/4a/06.wav",
+      "ms": 1665
+    },
+    {
+      "type": "clip",
+      "note": "4.7",
+      "file": "clips/4b/01.wav",
+      "ms": 2857
+    },
+    {
+      "type": "clip",
+      "note": "4.8",
+      "file": "clips/4b/02.wav",
+      "ms": 1895
+    },
+    {
+      "type": "clip",
+      "note": "4.9",
+      "file": "clips/4b/03.wav",
+      "ms": 2374
+    },
+    {
+      "type": "silence",
+      "ms": 4200
+    },
+    {
+      "type": "clip",
+      "note": "4.10",
+      "file": "clips/4b/04.wav",
+      "ms": 4139
+    },
+    {
+      "type": "clip",
+      "note": "4.11",
+      "file": "clips/4b/05.wav",
+      "ms": 3974
+    },
+    {
+      "type": "clip",
+      "note": "4.12",
+      "file": "clips/4b/06.wav",
+      "ms": 6926
+    },
+    {
+      "type": "silence",
+      "ms": 1800
+    },
+    {
+      "type": "silence",
+      "ms": 600
+    },
+    {
+      "type": "clip",
+      "note": "5.1",
+      "file": "clips/5/01.wav",
+      "ms": 6834
+    },
+    {
+      "type": "clip",
+      "note": "5.2",
+      "file": "clips/5/02.wav",
+      "ms": 1848
+    },
+    {
+      "type": "clip",
+      "note": "5.3",
+      "file": "clips/5/03.wav",
+      "ms": 1574
+    },
+    {
+      "type": "clip",
+      "note": "5.4",
+      "file": "clips/5/04.wav",
+      "ms": 2060
+    },
+    {
+      "type": "clip",
+      "note": "5.5",
+      "file": "clips/5/05.wav",
+      "ms": 6354
+    },
+    {
+      "type": "clip",
+      "note": "5.6",
+      "file": "clips/5/06.wav",
+      "ms": 7589
+    },
+    {
+      "type": "clip",
+      "note": "5.7",
+      "file": "clips/5/07.wav",
+      "ms": 2926
+    },
+    {
+      "type": "silence",
+      "ms": 1800
+    },
+    {
+      "type": "clip",
+      "note": "6.1",
+      "file": "clips/6/01.wav",
+      "ms": 7005
+    },
+    {
+      "type": "clip",
+      "note": "6.2",
+      "file": "clips/6/02.wav",
+      "ms": 1485
+    },
+    {
+      "type": "silence",
+      "ms": 500
+    },
+    {
+      "type": "clip",
+      "note": "6.3",
+      "file": "clips/6/03.wav",
+      "ms": 4564
+    },
+    {
+      "type": "clip",
+      "note": "6.4",
+      "file": "clips/6/04.wav",
+      "ms": 3271
+    },
+    {
+      "type": "silence",
+      "ms": 1000
+    },
+    {
+      "type": "clip",
+      "note": "6.5",
+      "file": "clips/6/05.wav",
+      "ms": 5261
+    },
+    {
+      "type": "silence",
+      "ms": 700
+    },
+    {
+      "type": "clip",
+      "note": "8.1",
+      "file": "clips/8/01.wav",
+      "ms": 5325
+    },
+    {
+      "type": "clip",
+      "note": "8.2",
+      "file": "clips/8/02.wav",
+      "ms": 9420
+    },
+    {
+      "type": "clip",
+      "note": "8.3",
+      "file": "clips/8/03.wav",
+      "ms": 7340
+    },
+    {
+      "type": "silence",
+      "ms": 1000
+    }
+  ]
+}

@@ -24,9 +24,7 @@ module.exports = function apply({ lph, ph, km }) {
     c(G('UC-06 Áp dụng sang phiên họp › [CROSS-B] Ưu tiên mặc định'), 'HKG_LPH_156', 'Phiên đã nhập tay Địa điểm và Chủ trì, rồi chọn loại có mặc định → ưu tiên thông tin của loại', 'P1', [DN_ADMIN, MO_LPH], TD_MOI + ' · phòng PH-A, PH-B · loại có Địa điểm PH-B, Chủ trì `QA-AUTOTEST Thư ký` · phiên nhập tay PH-A, Chủ trì `QA-AUTOTEST Chủ trì`',
       ['Ở «Phòng họp» thêm phòng `QA-AUTOTEST LPH_156 <RUN_ID> PH-A` và `… <RUN_ID> PH-B`', 'Thêm loại `QA-AUTOTEST LPH_156 <RUN_ID>`, Địa điểm PH-B, Chủ trì `QA-AUTOTEST Thư ký`', '«Phiên họp» → «Thêm mới»: nhập tay Địa điểm PH-A, Chủ trì `QA-AUTOTEST Chủ trì`, Tiêu đề `QA-AUTOTEST LPH_156 <RUN_ID> PHIEN`, ngày giờ trong tuần chạy (chưa chọn loại)', 'Chọn Loại = LPH_156', 'Lưu, mở lại'],
       { 4: 'Địa điểm đổi thành PH-B, Chủ trì thành `QA-AUTOTEST Thư ký` (LPH_103 «ưu tiên cho thông tin mặc định của loại phiên họp vừa thêm»)', 5: 'Phiên lưu theo loại; ' + SC_CROSS }, 'CROSS-B', 'Cross-module', 'LPH_103'),
-    c(G('UC-07 Phân quyền & an toàn › [AUTHZ] Popup xem'), 'HKG_LPH_157', 'Popup xem loại phiên (vai chỉ xem): đóng bằng Đóng · X · F5 về danh sách', 'P3', ['- Tài khoản có quyền chỉ xem loại phiên họp (chưa xác định — Q-HKG-54)'], '—',
-      ['Đăng nhập tài khoản chỉ xem, mở Loại phiên họp', 'Bấm biểu tượng Xem một dòng → bấm «Đóng»', 'Mở lại → bấm X', 'Mở lại → nhấn F5'],
-      PENDING('Q-HKG-54', 'vai trò chỉ xem, có nút Xem không') + '; spec LPH_92–94: mỗi cách đều đóng popup, về danh sách; chưa có tài khoản → Blocked', 'AUTHZ', 'Permission', 'LPH_92–94 · Q-HKG-54'),
+    // HKG_LPH_157 removed 2026-12-02 (Phuong): không có tài khoản vai chỉ-xem → xóa case
   );
 
   // ── Phòng họp: PH_142…152 ──

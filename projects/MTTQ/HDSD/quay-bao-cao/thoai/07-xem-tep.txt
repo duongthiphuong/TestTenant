@@ -1,0 +1,5 @@
+Mở lại Chi tiết báo cáo để xem tệp.
+Kéo xuống mục Tệp đính kèm.
+Nếu có tệp, bấm Xem hoặc Tải xuống để lưu về máy.
+Với báo cáo tạo từ hệ thống, trang chi tiết có thể hiện vùng xem nội dung Word và nút Tải xuống.
+Quy tắc tệp: Word, Excel hoặc PDF; tối đa mười tệp; mỗi tệp không quá mười megabyte.

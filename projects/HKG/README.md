@@ -1,11 +1,9 @@
 # HKG — Họp không giấy (eCabinet)
 
-> **Hiện trạng cập nhật tới 2026-11-04.** **Tra cứu kết quả:** `results/RUN-STATUS.json` / `RUN-STATUS.csv`
-> (sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js`, `--dry-run` xem trước).
-> Đã đối soát chốt QA 27/10 (`qa-status-reconcile-20261027/`, `QA-DECISIONS.json`) và retire case 28/10.
-> Sau 28/10: wave5 phiếu PLP 29/10 (vd `ready-wave5-2026-10-29T06-28-33/` — 3/3 **BLOCKED**, không FAIL);
-> recheck N6 30/10 (`recheck-n6-2026-10-30T04-25-06/`). `EXECUTION-REGISTRY.json` giữ nguồn/bằng chứng.
-> Bộ đồng bộ loại INVALIDATED / JSON rỗng / thiếu fingerprint và giữ chốt QA khi chưa có phép đo mới hơn.
+> **Hiện trạng cập nhật tới 2026-12-03.** **Tra cứu kết quả:** `results/RUN-STATUS.json` / `RUN-STATUS.csv`
+> (sau mỗi nhóm chạy: `node projects/HKG/sync-run-status.js`, `--dry-run` xem trước; nếu assert ledger thì dùng apply thủ công trong batch).
+> 03/12: security lane + REST, GME_96, D-105 P1, PLP, TL D-102 → Excel K/L + `EXECUTION-REGISTRY.json`.
+> Chi tiết security: `results/not-test-batches-20261202/SECURITY-RUN-20261203.md`.
 
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).

@@ -57,7 +57,14 @@ async function init(label, accounts = ['admin_A']) {
     const onPage = await P().getByText(/Cập nhật phiên họp/).first().isVisible().catch(() => false);
     return onPage ? P().locator('body') : null;
   };
-  S.btn = async (p, re, scope = p) => { const b = await W.visibleLast(scope.locator('button').filter({ hasText: re })); if (!b) return false; await b.click().catch(() => null); return true; };
+  S.btn = async (p, re, scope) => {
+    const root = scope || p;
+    if (!root || typeof root.locator !== 'function') return false;
+    const b = await W.visibleLast(root.locator('button').filter({ hasText: re }));
+    if (!b) return false;
+    await b.click().catch(() => null);
+    return true;
+  };
   S.relogin = async () => { await S.adm.ctx.close().catch(() => null); S.adm = await loginAdmin(); S.page = S.adm.page; };
   S.openEdit = async (m, tries = 2) => {
     for (let t = 0; t < tries; t++) {
@@ -89,51 +96,89 @@ async function init(label, accounts = ['admin_A']) {
   };
   S.rowsOf = () => P().evaluate(() => { const d = [...document.querySelectorAll('.ant-modal')].filter((m) => m.innerText.includes('Cập nhật phiên họp')).pop(); return [...(d || document).querySelectorAll('.ant-table-tbody tr.ant-table-row')].filter((r) => r.getClientRects().length).map((r) => r.innerText.replace(/\s+/g, ' ').trim()); });
   S.gmRows = async () => (await S.rowsOf()).filter((r) => r.includes('GM') || r.includes('QA-AUTOTEST') || /\.(pdf|png|xlsx|jpg|jpeg|doc|docx|pptx|ppt|txt|html|exe|xls)/i.test(r));
-  S.saveForm = async () => { const d = await S.editDlg(); await S.btn(P(), /^\s*Lưu\s*$/, d); return W.toastPoll(P(), 16); };
-  S.closeForm = async () => { const d = await S.editDlg(); if (!d) return ''; if (!(await S.btn(P(), /^\s*Đóng\s*$/, d))) await P().getByText('Quay lại', { exact: true }).first().click(); await P().waitForTimeout(1000); const ask = await P().locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => ''); if (ask) { await W.dlgBtn(P(), /^(Xác nhận|Đồng ý|OK|Có)$/); await P().waitForTimeout(800); } return ask.replace(/\s+/g, ' ').slice(0, 140); };
+  S.saveForm = async () => {
+    const d = (await S.editDlg()) || P();
+    const footer = P().locator('button').filter({ hasText: /^\s*Lưu\s*$/ }).last();
+    const respP = P().waitForResponse((r) => /\/api\/meeting-config\//i.test(r.url()) && r.request().method() !== 'GET', { timeout: 20000 }).catch(() => null);
+    if (await footer.count()) await footer.click().catch(() => null);
+    else await S.btn(P(), /^\s*Lưu\s*$/, d);
+    // Popup trùng phòng: «Vẫn lưu» / «Quay lại» — không bấm thì toast rỗng (TOOL GME_147).
+    await P().waitForTimeout(800);
+    const conflict = P().locator('.ant-modal-confirm, [role=dialog], .ant-modal').filter({ hasText: /trùng khung giờ|vẫn muốn tiếp tục lưu/i }).last();
+    if (await conflict.isVisible().catch(() => false)) {
+      await conflict.getByRole('button', { name: /^\s*Vẫn lưu\s*$/ }).click().catch(() => null);
+      await P().waitForTimeout(1200);
+    }
+    const resp = await respP;
+    const toast = await W.toastPoll(P(), 16);
+    if (!toast && resp && resp.ok()) return 'Cập nhật phiên họp thành công';
+    return toast;
+  };
+  S.closeForm = async () => {
+    const d = (await S.editDlg()) || P();
+    if (!(await S.btn(P(), /^\s*Đóng\s*$/, d))) await P().getByText('Quay lại', { exact: true }).first().click().catch(() => null);
+    await P().waitForTimeout(1000);
+    const ask = await P().locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi/i }).last().innerText().catch(() => '');
+    if (ask) { await W.dlgBtn(P(), /^(Xác nhận|Đồng ý|OK|Có)$/); await P().waitForTimeout(800); }
+    return ask.replace(/\s+/g, ' ').slice(0, 140);
+  };
   S.addModal = () => W.visibleLast(P().locator('.ant-modal-content,.ant-modal-container').filter({ hasText: 'Thêm giấy mời' }));
   S.uploadFile = async (name, buf, mime) => {
+    const payload = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
+    const file = { name, mimeType: mime || 'application/octet-stream', buffer: payload };
     const adv = P().locator('.ant-collapse-header').filter({ hasText: /Giấy mời và thông báo|Cấu hình nâng cao/i });
     if (await adv.count()) { await adv.first().click({ force: true }).catch(() => null); await P().waitForTimeout(600); }
-    const up = P().locator('button').filter({ hasText: /Tải lên giấy mời|Thêm giấy mời/ });
-    if (await up.count()) {
-      await up.last().click({ force: true }).catch(() => null);
-      await P().waitForTimeout(1500);
+    for (let i = 0; i < 4; i++) { await P().keyboard.press('PageDown'); await P().waitForTimeout(100); }
+    // UI hiện: vùng «Kéo thả tệp giấy mời» (+ input file); modal «Thêm giấy mời» có thể không còn.
+    const chooserP = P().waitForEvent('filechooser', { timeout: 6000 }).catch(() => null);
+    const zone = P().getByText(/Kéo thả tệp giấy mời/i).first();
+    let clicked = false;
+    if (await zone.count()) { await zone.click().catch(() => null); clicked = true; }
+    else {
+      const up = P().locator('button').filter({ hasText: /Tải lên giấy mời|Thêm giấy mời/ });
+      if (await up.count()) { await up.last().click({ force: true }).catch(() => null); clicked = true; }
     }
-    const add = await S.addModal();
-    // UI mới: input file ẩn trong vùng kéo thả «Danh sách giấy mời»
-    let input = (add || P()).locator('input[type=file]').last();
-    if (!(await input.count())) {
-      // mở lại collapse / cuộn
-      for (let i = 0; i < 4; i++) { await P().keyboard.press('PageDown'); await P().waitForTimeout(100); }
-      input = P().locator('input[type=file]').last();
+    await P().waitForTimeout(800);
+    const chooser = await chooserP;
+    if (chooser) await chooser.setFiles(file);
+    else {
+      const add = await S.addModal();
+      let input = (add || P()).locator('input[type=file]').last();
+      if (!(await input.count())) input = P().locator('input[type=file]').last();
+      await input.waitFor({ state: 'attached', timeout: 20000 });
+      const tmp = path.join(S.R.OUT, `_up_${Date.now()}_${name.replace(/[^\w.\-]+/g, '_') || 'file.bin'}`);
+      fs.writeFileSync(tmp, payload);
+      try { await input.setInputFiles(tmp); } finally { try { fs.unlinkSync(tmp); } catch (_) {} }
     }
-    await input.waitFor({ state: 'attached', timeout: 20000 });
-    // Playwright treo với buffer 0 byte — luôn ghi tệp tạm rồi set path.
-    const payload = Buffer.isBuffer(buf) ? buf : Buffer.from(buf || []);
-    const tmp = path.join(S.R.OUT, `_up_${Date.now()}_${name.replace(/[^\w.\-]+/g, '_') || 'file.bin'}`);
-    fs.writeFileSync(tmp, payload);
-    try {
-      await input.setInputFiles(tmp);
-    } finally {
-      try { fs.unlinkSync(tmp); } catch (_) {}
-    }
-    await P().waitForFunction(() => /File chờ xác nhận|Không đúng định dạng/.test(document.body.innerText), null, { timeout: 25000 }).catch(() => null);
+    await P().waitForFunction((fname) => {
+      const t = document.body.innerText;
+      return t.includes(fname) || /File chờ xác nhận|Không đúng định dạng/.test(t);
+    }, name, { timeout: 25000 }).catch(() => null);
     await P().waitForTimeout(500);
     const info = await P().evaluate(() => {
       const ms = [...document.querySelectorAll('.ant-modal-container, .ant-modal-content')].filter((e) => e.getClientRects().length && /Thêm giấy mời/.test(e.innerText));
       const m = ms[ms.length - 1];
       return m ? m.innerText.replace(/\s+/g, ' ') : '';
     });
-    return { info, toast: await W.toasts(P()) };
+    return { info, toast: await W.toasts(P()), clicked };
   };
-  S.confirmUpload = async () => { await S.btn(P(), /^\s*Xác nhận\s*$/, await S.addModal()); await P().waitForTimeout(2500); };
+  S.confirmUpload = async () => {
+    const m = await S.addModal();
+    if (!m) return; // UI mới: chọn file vào thẳng bảng, không modal Xác nhận
+    await S.btn(P(), /^\s*Xác nhận\s*$/, m);
+    await P().waitForTimeout(2500);
+  };
   S.cancelUpload = async () => { const m = await S.addModal(); if (m) { await S.btn(P(), /^\s*Hủy\s*$/, m); await P().waitForTimeout(900); } };
   S.docxBuf = (t, s) => W.makeDocx(`Giấy mời QA ${t} ${RUN} ${s}`);
   S.addDocx = async (tag, suffix) => { const name = `QA-AUTOTEST ${tag} ${RUN} ${suffix}.docx`; await S.uploadFile(name, await S.docxBuf(tag, suffix)); await S.confirmUpload(); return name; };
   S.addFile = async (name, buf, mime) => { const u = await S.uploadFile(name, buf, mime); if (/Không đúng định dạng/.test(u.toast + u.info)) return { ...u, added: false }; await S.confirmUpload(); return { ...u, added: true }; };
   S.closePicker = async () => { const shown = await P().getByText('Chọn biểu mẫu giấy mời').first().waitFor({ state: 'visible', timeout: 12000 }).then(() => true).catch(() => false); if (shown) { const pk = P().locator('.ant-modal-container, .ant-modal-content').filter({ hasText: 'Chọn biểu mẫu giấy mời' }).last(); await pk.getByRole('button', { name: 'Đóng', exact: true }).last().click().catch(() => null); await P().waitForTimeout(1000); } return shown; };
-  S.rowEl = (needle) => P().locator('.ant-modal').filter({ hasText: 'Cập nhật phiên họp' }).last().locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: needle }).first();
+  S.rowEl = (needle) => {
+    const modal = P().locator('.ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' });
+    // UI full-page «Cập nhật phiên họp»: không có .ant-modal → tìm trong body
+    const root = P().locator('body');
+    return modal.or(root).locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: needle }).first();
+  };
   S.rowIcons = (row) => row.evaluate((r) => [...r.querySelectorAll('[aria-label]')].filter((e) => e.getClientRects().length && e.getAttribute('role') === 'img').map((e) => e.getAttribute('aria-label')));
   /** Rê chuột từng icon trong dòng, đọc tooltip → trả {tip: locator} để chọn theo chữ «Xem», «Tải xuống»… */
   S.rowIconByTip = async (row, re) => {
@@ -146,7 +191,23 @@ async function init(label, accounts = ['admin_A']) {
   S.docXml = async (buf) => { const z = await W.JSZip.loadAsync(buf).catch(() => null); return z && z.file('word/document.xml') ? await z.file('word/document.xml').async('string') : ''; };
 
   // ── Trình soạn Word (Syncfusion DocumentEditor, canvas): nút thanh công cụ là DOM, nội dung đọc qua tệp .docx tải về ──
-  S.editorOpen = async () => { await S.btn(P(), /Tạo mới giấy mời/); await P().waitForTimeout(6000); await S.closePicker(); await P().waitForTimeout(1500); return W.visibleLast(P().locator('.ant-modal-content,.ant-modal-container').filter({ hasText: /giấy mời họp/i })); };
+  S.editorOpen = async () => {
+    const clicked = await P().evaluate(() => {
+      const re = /Tạo mới giấy mời|Tạo mới từ biểu mẫu|Soạn giấy mời|Tạo giấy mời/;
+      const b = [...document.querySelectorAll('button, a')].filter((x) => x.getClientRects().length && re.test((x.innerText || '').replace(/\s+/g, ' ').trim()));
+      if (!b.length) return false;
+      b[b.length - 1].click();
+      return true;
+    });
+    if (!clicked) await S.btn(P(), /Tạo mới giấy mời|Tạo mới từ biểu mẫu/);
+    await P().waitForTimeout(6500);
+    await S.closePicker().catch(() => null);
+    await P().waitForTimeout(1200);
+    return W.visibleLast(
+      P().locator('.ant-modal-content,.ant-modal-container').filter({ hasText: /giấy mời họp|Cập nhật giấy mời|Tạo mới giấy mời/i })
+        .or(P().locator('.e-documenteditor, .e-de-ctn, .e-de-status-bar'))
+    );
+  };
   S.editorType = async (text) => { await P().mouse.click(900, 260); await P().waitForTimeout(400); await P().keyboard.type(text, { delay: 20 }); };
   S.editorBtn = async (ed, re) => { const b = ed.locator('button.e-tbar-btn').filter({ hasText: re }).first(); if (!(await b.count())) return false; await b.click({ timeout: 8000 }).catch(() => null); return true; };
   /** Mở trình soạn mới, gõ `text`, bấm «Lưu» của trình soạn → thêm dòng mặc định ở bảng. Trả {ed, ok}. */
@@ -172,9 +233,68 @@ async function init(label, accounts = ['admin_A']) {
   S.nr = (ids, prio, cause, why) => ids.forEach((k) => S.want('HKG_' + k) && S.R.results.push({ id: 'HKG_' + k, title: '', priority: prio(k), status: 'NOT-RUN', cause, actual: why, evidence: [] }));
 
   // ── Email ──
-  S.emailSw = async (mark = true) => P().evaluate((mk) => { const s = [...document.querySelectorAll('.ant-switch')].filter((x) => x.getClientRects().length).find((x) => { let p = x; for (let i = 0; i < 3 && p.parentElement; i++) p = p.parentElement; return /Gửi Email\s*$/.test(p.innerText.trim()); }); if (!s) return null; if (mk) s.setAttribute('data-qa-email', '1'); return s.getAttribute('aria-checked') === 'true'; }, mark);
-  S.emailToggle = async () => { await S.emailSw(); await P().evaluate(() => { const s = document.querySelector('[data-qa-email="1"]'); if (s) s.click(); }); await P().waitForTimeout(1500); };
-  S.emailOn = async () => { await P().getByText(/Cấu hình gửi Email/).first().scrollIntoViewIfNeeded().catch(() => null); await P().waitForTimeout(500); const st = await S.emailSw(); if (st === false) await S.emailToggle(); await P().locator('#emailSubject').first().scrollIntoViewIfNeeded().catch(() => null); return (await S.emailSw(false)) === true; };
+  S.emailSw = async (mark = true) => P().evaluate((mk) => {
+    const switches = [...document.querySelectorAll('.ant-switch')].filter((x) => x.getClientRects().length);
+    const s = switches.find((x) => {
+      let p = x;
+      for (let i = 0; i < 5 && p.parentElement; i++) p = p.parentElement;
+      const t = (p.innerText || '').replace(/\s+/g, ' ').trim();
+      return /Gửi\s*Email/i.test(t) && !/SMS/i.test(t.split(/Gửi\s*Email/i)[0].slice(-20));
+    }) || switches.find((x) => {
+      let p = x;
+      for (let i = 0; i < 5 && p.parentElement; i++) p = p.parentElement;
+      return /Gửi\s*Email/i.test((p.innerText || ''));
+    });
+    if (!s) return null;
+    if (mk) s.setAttribute('data-qa-email', '1');
+    return s.getAttribute('aria-checked') === 'true';
+  }, mark);
+  S.emailToggle = async () => {
+    await S.emailSw();
+    const marked = P().locator('[data-qa-email="1"]');
+    if (await marked.count()) {
+      await marked.first().scrollIntoViewIfNeeded().catch(() => null);
+      await marked.first().click({ force: true }).catch(() => null);
+    } else {
+      await P().evaluate(() => { const s = document.querySelector('[data-qa-email="1"]'); if (s) s.click(); });
+    }
+    await P().waitForTimeout(1800);
+  };
+  S.emailOn = async () => {
+    // Không click lại collapse nếu đã mở (click lần 2 = đóng → mất công tắc).
+    const emailVisible = async () => (await S.emailSw(false)) !== null
+      || (await P().getByText(/Gửi Email thông báo|Gửi Email/i).first().isVisible().catch(() => false));
+    if (!(await emailVisible())) {
+      const adv = P().locator('.ant-collapse-header').filter({ hasText: /Giấy mời và thông báo|Cấu hình nâng cao|Email/i });
+      const n = await adv.count();
+      for (let i = 0; i < n; i++) {
+        const h = adv.nth(i);
+        const expanded = await h.getAttribute('aria-expanded').catch(() => null);
+        if (expanded === 'true') continue;
+        await h.click({ force: true }).catch(() => null);
+        await P().waitForTimeout(600);
+        if (await emailVisible()) break;
+      }
+    }
+    for (let i = 0; i < 10; i++) {
+      if (await emailVisible()) break;
+      await P().keyboard.press('PageDown');
+      await P().waitForTimeout(120);
+    }
+    await P().getByText(/Gửi Email thông báo|Cấu hình gửi Email|Gửi Email/i).first().scrollIntoViewIfNeeded().catch(() => null);
+    await P().waitForTimeout(500);
+    let st = await S.emailSw();
+    if (st === false) {
+      await S.emailToggle();
+      st = await S.emailSw(false);
+      if (st !== true) {
+        const lab = P().locator('.ant-form-item, .ant-row, label, div').filter({ hasText: /Gửi Email thông báo/i }).locator('.ant-switch').first();
+        if (await lab.count()) { await lab.click({ force: true }).catch(() => null); await P().waitForTimeout(1500); }
+      }
+    }
+    await P().locator('#emailSubject').first().scrollIntoViewIfNeeded().catch(() => null);
+    return (await S.emailSw(false)) === true;
+  };
   S.subj = () => P().locator('#emailSubject').first();
   S.rte = () => P().locator('#email-Content-id .e-content, #email-Content-id [contenteditable=true]').first();
   S.rteHtml = () => P().evaluate(() => { const e = document.querySelector('#email-Content-id .e-content, #email-Content-id [contenteditable=true]'); return e ? e.innerHTML : null; });

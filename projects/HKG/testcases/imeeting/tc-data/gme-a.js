@@ -15,17 +15,17 @@ module.exports = [
     DON,
   ], 'Happy path'),
 
-  t(id(2), 'Form Thêm mới phiên, form Sửa phiên Bản nháp và phiên Công bố: ghi nhận có khối Giấy mời / Email không', [DN_ADMIN, MO, GO], W.TD_MOI + ' · phiên Bản nháp ' + TIEU('HKG_GME_02', ' Phiên') + ' và phiên Công bố ' + TIEU('HKG_GME_02', ' Phiên CB') + ' (Gửi Email tắt, thành phần chu_tri · thu_ky · thanh_vien · ho_tro)', [
-    ['Bấm «Thêm mới» → form Thêm mới phiên → cuộn hết form', GN('form Thêm mới có khối «Giấy mời» / «Cấu hình gửi Email» không') + ' — chụp toàn form'],
+  t(id(2), 'Form Thêm mới phiên, form Sửa phiên Bản nháp và phiên Công bố: có khối Giấy mời / Email', [DN_ADMIN, MO, GO], W.TD_MOI + ' · phiên Bản nháp ' + TIEU('HKG_GME_02', ' Phiên') + ' và phiên Công bố ' + TIEU('HKG_GME_02', ' Phiên CB') + ' (Gửi Email tắt, thành phần chu_tri · thu_ky · thanh_vien · ho_tro)', [
+    ['Bấm «Thêm mới» → form Thêm mới phiên → cuộn hết form', 'Có khối «Giấy mời» và khối «Cấu hình gửi Email» (D-108) — chụp toàn form'],
     'Bấm «Hủy» / «Đóng» form Thêm mới (không lưu)',
     'Ở «Phiên họp»: ' + TAO_NHAP('HKG_GME_02'),
-    [MO_FORM('HKG_GME_02'), GN('form Sửa phiên Bản nháp có khối «Giấy mời» / «Cấu hình gửi Email» không') + ' (Observed — khảo sát 2026-10-08 chưa mở form này) — chụp toàn form'],
+    [MO_FORM('HKG_GME_02'), 'Có khối «Giấy mời» và khối «Cấu hình gửi Email» (D-108) — chụp toàn form'],
     DONG_KL,
     ['Ở «Phiên họp»: ' + TAO_NHAP('HKG_GME_02', '', ' Phiên CB').replace(' → bấm «Lưu» ở chân trang (phiên ở Bản nháp)', CONG_BO), 'Dòng ' + TIEU('HKG_GME_02', ' Phiên CB') + ' ở trạng thái «Công bố». Trạng thái khác → bước sau Blocked (bước dựng, E-05)'],
-    [W.MO_PHIEN + ' → tìm ' + TIEU('HKG_GME_02', ' Phiên CB') + ' → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Thông tin phiên họp»', 'Có khối «Giấy mời» và khối «Cấu hình gửi Email» (Observed KS 2026-10-08). Phiên Công bố không có hai khối → Failed và mọi case khác của sheet Giấy mời & Email Blocked (R-55, R-79)'],
+    [W.MO_PHIEN + ' → tìm ' + TIEU('HKG_GME_02', ' Phiên CB') + ' → icon «Sửa» trên dòng → form «Cập nhật phiên họp» → tab «Thông tin phiên họp»', 'Có khối «Giấy mời» và khối «Cấu hình gửi Email» (D-108). Phiên Công bố không có hai khối → Failed và mọi case khác của sheet Giấy mời & Email Blocked (R-55, R-79)'],
     DONG_KL,
     DON,
-  ], 'Exploratory'),
+  ], 'Positive'),
 
   t(id(3), 'thanh_vien ở màn chờ chỉ có «Xem giấy mời» · «Tải giấy mời», không có thao tác sửa / xóa', P, TD('HKG_GME_03', ' · ' + DOCX_TD('HKG_GME_03')), [
     DUNG('HKG_GME_03'),
@@ -38,13 +38,13 @@ module.exports = [
     DON,
   ], 'Positive'),
 
-  t(id(4), 'chu_tri: ghi nhận có mở được form Sửa phiên và khối Giấy mời không', P.concat([PENDING('Q-HKG-94', 'chu_tri có quyền sửa giấy mời không')]), TD('HKG_GME_04'), [
+  t(id(4), 'chu_tri: mở được form Sửa phiên và thấy khối Giấy mời', P, TD('HKG_GME_04'), [
     DUNG('HKG_GME_04'),
     'Đăng xuất, ' + DN('chu_tri').slice(2) + ' → Menu «Quản lý phiên họp» → «Phiên họp» → tìm ' + TIEU('HKG_GME_04', ' Phiên'),
-    ['Ghi nhận dòng phiên có icon «Sửa» không; có → bấm → form → cuộn tới khối «Giấy mời»', GHI('Q-HKG-94', 'chu_tri thấy / dùng được khối Giấy mời')],
-    'Có khối → không thêm / xóa gì → «Đóng» form không Lưu',
+    ['Dòng phiên có icon «Sửa» → bấm → form → cuộn tới khối «Giấy mời»', 'Mở được form Sửa; có khối «Giấy mời» (D-108)'],
+    'Không thêm / xóa gì → «Đóng» form không Lưu',
     DON,
-  ], 'Exploratory'),
+  ], 'Positive'),
 
   t(id(5), 'Tài khoản không có quyền Sửa phiên không thêm / xóa được giấy mời', P.concat([PENDING('Q-HKG-01', 'ma trận quyền chưa có — tài khoản nào «không có quyền Sửa phiên» (Q-HKG-167)')]), TD('HKG_GME_05'), [
     DUNG('HKG_GME_05'),
@@ -386,15 +386,15 @@ module.exports = [
     DON,
   ], 'Positive'),
 
-  t(id(37), 'Tên có khoảng trắng đầu / cuối → ghi nhận cắt hay giữ', P.concat([PRE_EN]), TD('HKG_GME_37', ' · tên = 2 dấu cách + ' + TEN('HKG_GME_37', 'GM') + ' + 2 dấu cách'), [
+  t(id(37), 'Tên có khoảng trắng đầu / cuối → cắt', P.concat([PRE_EN]), TD('HKG_GME_37', ' · tên = 2 dấu cách + ' + TEN('HKG_GME_37', 'GM') + ' + 2 dấu cách'), [
     DUNG('HKG_GME_37'),
     MO_FORM('HKG_GME_37'),
     MO_TS,
     GO_TS('HKG_GME_37'),
-    ['«Lưu» → tên có 2 dấu cách đầu và cuối → lưu', GHI('Q-HKG-191', 'tên có bị cắt khoảng trắng không') + ' (đọc ở F12 › Elements)'],
+    ['«Lưu» → tên có 2 dấu cách đầu và cuối → lưu', 'Lưu thành công; tên trên bảng / Elements = ' + TEN('HKG_GME_37', 'GM') + ' (đã cắt khoảng trắng đầu/cuối — D-111). Giữ khoảng trắng → Failed'],
     DONG_KL,
     DON,
-  ], 'Exploratory'),
+  ], 'Boundary'),
 
   t(id(38), 'Tên trùng giấy mời đã có trong phiên → ghi nhận', P.concat([PRE_EN]), TD('HKG_GME_38'), [
     DUNG('HKG_GME_38'),
@@ -522,7 +522,7 @@ module.exports = [
     DON,
   ], 'Negative'),
 
-  t(id(49), 'Sửa tên rồi «Đóng» form phiên không Lưu → ghi nhận tên cũ hay mới', PF, TD('HKG_GME_49', ' · ' + DOCX_TD('HKG_GME_49')), [
+  t(id(49), 'Sửa tên rồi «Đóng» form phiên không Lưu → tên cũ', PF, TD('HKG_GME_49', ' · ' + DOCX_TD('HKG_GME_49')), [
     DUNG('HKG_GME_49'),
     MO_FORM('HKG_GME_49'),
     TAI_LEN(DOCX('HKG_GME_49')),
@@ -530,10 +530,10 @@ module.exports = [
     MO_FORM('HKG_GME_49'),
     '«Sửa tên giấy mời» → ' + TEN('HKG_GME_49', 'DOI') + ' → xác nhận',
     DONG_KL,
-    [MO_LAI('HKG_GME_49'), GHI('Q-HKG-192', 'tên mới có hiệu lực khi chưa Lưu phiên không')],
+    [MO_LAI('HKG_GME_49'), 'Tên dòng vẫn tên cũ trước khi đổi (chưa Lưu phiên → đổi tên chưa có hiệu lực — D-112). Hiện tên mới → Failed'],
     DONG_KL,
     DON,
-  ], 'Exploratory'),
+  ], 'Negative'),
 
   // ───── UC-05 Tải lên giấy mời ─────
   t(id(50), '«Cấu hình nâng cao» → vùng thả giấy mời đủ chữ hướng dẫn', P, TD('HKG_GME_50'), [

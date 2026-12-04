@@ -610,13 +610,13 @@ module.exports = [
     ['Đối chiếu tên hiển thị của `dv2_user` trong quản lý tài khoản → tìm tên đó trong ngăn kéo; xóa ô tìm và cuộn hết danh sách', 'Không có bất kỳ dòng tương ứng `dv2_user` / QA_dv2 vì khác đơn vị (D-38), kể cả dòng bị vô hiệu hóa. Có dòng → Failed; không xác định được tên hiển thị hoặc không có tài khoản đối chứng hợp lệ → Blocked do dữ liệu'],
     [DONG, 'Ngăn kéo đóng, không tạo ủy quyền tiếp; ' + SC3_UQ],
   ], 'Business rule'),
-  t('HKG_UQ_77', 'Ủy quyền ở tab 1, Xác nhận tham gia ở tab 2 → trạng thái cuối nhất quán', P_UQ, TD('UQ_77', ' · 2 tab cùng phiên đăng nhập `thanh_vien`'), CB('UQ_77'), [
+  t('HKG_UQ_77', 'Ủy quyền ở tab 1, Xác nhận tham gia ở tab 2 → trạng thái cuối nhất quán / báo xung đột', P_UQ, TD('UQ_77', ' · 2 tab cùng phiên đăng nhập `thanh_vien`'), CB('UQ_77'), [
     MOUQ('thanh_vien', 'UQ_77') + ' (tab 1)',
     'Tab 1: ' + MODS + ' → ' + CHON(NUQ) + ' (chưa Lưu)',
     'Mở tab 2, dán URL màn chờ của tab 1 → Enter',
     ['Tab 2: bấm «Xác nhận tham gia»', '«Tham gia»'],
-    ['Tab 1: bấm «Lưu»', 'Không 5xx, không trắng trang; chép thông báo (nếu có)'],
-    ['F5 cả hai tab, đọc khối «Thông tin người tham dự» ở từng tab', 'Hai tab hiển thị cùng một Trạng thái và cùng dòng «Người được ủy quyền» (có / không). ' + PENDING('Q-HKG-112', '(a) bên nào thắng: «Tham gia» hủy ủy quyền (MTT_33) hay ủy quyền bị chặn (UseCase Màn hình chờ)')],
+    ['Tab 1: bấm «Lưu»', 'Không 5xx, không trắng trang; nếu bản ghi đã đổi ở tab kia → toast/báo cần tải lại (D-96), không thành công giả'],
+    ['F5 cả hai tab, đọc khối «Thông tin người tham dự» ở từng tab', 'Hai tab cùng một Trạng thái và cùng dòng «Người được ủy quyền» (có / không). Chép trạng thái cuối server + UI (D-96: nhất quán sau F5)'],
     [TPCT('UQ_77') + ', đọc dòng «QA-AUTOTEST Thành viên»', 'Trạng thái khớp bước 9; ' + SC3_UQ],
   ], 'Error handling'),
   t('HKG_UQ_78', 'Xóa thành phần đã ủy quyền ở phòng họp → ủy quyền cũng bị xóa, người nhận mất lịch', P_NHAN.concat([PRE_BD, '- Nút xóa thành phần trong phòng chạy được (HKG_DHP_89 PASS). HKG_DHP_89 Failed/Blocked → case này Blocked']), TD('UQ_78', ' · phiên hôm nay · người nhận `nguoi_uy_quyen` chưa phản hồi'), CB_NAY('UQ_78'), [

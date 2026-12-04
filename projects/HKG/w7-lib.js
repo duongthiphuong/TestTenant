@@ -47,10 +47,22 @@ async function guest(browser) {
   return { ctx, page, net, cons };
 }
 
-/** Điền form đăng nhập OIDC; không chờ chuyển trang. */
+/** Điền form đăng nhập OIDC; chờ ô hiện rồi fill (stag đôi khi redirect chậm). */
 async function fillLogin(page, user, pass) {
-  await page.fill('input[name="LoginInput.UserNameOrEmailAddress"]', user);
-  if (pass != null) await page.fill('input[name="LoginInput.Password"]', pass);
+  const uSel = 'input[name="LoginInput.UserNameOrEmailAddress"], input#LoginInput_UserNameOrEmailAddress, input[placeholder*="Tên đăng nhập" i], input[type=email], input[autocomplete=username]';
+  const pSel = 'input[name="LoginInput.Password"], input#LoginInput_Password, input[type=password]';
+  const u = page.locator(uSel).first();
+  await u.waitFor({ state: 'visible', timeout: 45000 });
+  await u.click({ force: true }).catch(() => null);
+  await u.fill('');
+  await u.fill(user);
+  if (pass != null) {
+    const pw = page.locator(pSel).first();
+    await pw.waitFor({ state: 'visible', timeout: 15000 });
+    await pw.click({ force: true }).catch(() => null);
+    await pw.fill('');
+    await pw.fill(pass);
+  }
 }
 const submit = (page) => page.locator('button[type=submit]').first().click();
 const logoutBtn = (page) => page.locator('button[aria-label="Đăng xuất"]').first();

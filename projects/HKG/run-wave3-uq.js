@@ -316,7 +316,46 @@ async function main() {
     } finally { await tv.ctx.close().catch(() => null); await k.drop(S); }
   });
 
-  // ═════════ UQ_31 · UQ_40 · UQ_44 — phòng họp ═════════
+  // ═════════ UQ_87 — Lưu ủy quyền không HTTP 500 (L-51 / #8384) ═════════
+  await k.run(['HKG_UQ_87'], async () => {
+    const S = await k.seed('UQ_87'); // Công bố; nguoi_uy_quyen ngoài danh sách mời (D-38)
+    await k.as('thanh_vien', async (p) => {
+      await k.openWait(p, S.id);
+      const network = [];
+      const onRes = async (r) => {
+        const m = r.request().method();
+        if (['GET', 'OPTIONS'].includes(m)) return;
+        if (!/\/api\/meeting/i.test(r.url())) return;
+        network.push({ method: m, path: new URL(r.url()).pathname, status: r.status() });
+      };
+      p.on('response', onRes);
+      try {
+        const picked = await k.delegateTo(p);
+        const toast = await k.toast(p) || '';
+        const dl = await delegatesOf(S.id);
+        const info = await k.block(p);
+        const posts = network.filter((n) => /delegate/i.test(n.path));
+        const has500 = network.some((n) => n.status >= 500);
+        const saved = dl.length > 0 || /Người thay mặt/.test(info);
+        const bizReject = /thất bại|không thành công|bắt buộc|không hợp lệ/i.test(toast) && !has500;
+        k.grade(
+          'HKG_UQ_87',
+          { chonDuoc: picked, khong500: !has500, luuHopLeHoacBaoNghiepVu: saved || bizReject },
+          'Lưu ủy quyền cá nhân không HTTP 500; hợp lệ thì có người thay mặt',
+          {
+            actual: `picked=${picked} dl=${dl.length} toast«${toast || 'không'}» posts=${JSON.stringify(posts).slice(0, 220)} net5xx=${has500}`,
+            evidence: [await k.shot(p, 'HKG_UQ_87', 'sau-luu')],
+            notes: 'L-51 · ADO #8384 · alias nguoi_uy_quyen ngoài mời',
+          }
+        );
+      } finally {
+        p.off('response', onRes);
+      }
+    });
+    await k.drop(S);
+  });
+
+  // ═════════ UQ_31 · UQ_40 · UQ_44 — phòng họp (seed Đang diễn ra qua k.room) ═════════
   await k.run(['HKG_UQ_31', 'HKG_UQ_40'], async () => {
     const R = await k.room('UQ_31', { roles: ['chu_tri'], attendees: k.team, confirm: ['chu_tri'], startInMin: 6, before: async ({ m }) => {
       const picked = await k.as('thanh_vien', async (p) => { await k.openWait(p, m.id); return k.delegateTo(p); });
@@ -342,8 +381,28 @@ async function main() {
     try {
       if (!R.ok) return k.blocked('HKG_UQ_44', 'ENV', `Chủ trì không bắt đầu được phiên (status=${R.status})`);
       await k.as('nguoi_uy_quyen', async (np) => {
-        const r = await recvOpen(np, R.m); const b0 = await k.btnsOf(np); await accept(np); const b1 = await k.btnsOf(np); const bl = await k.block(np);
-        k.note('HKG_UQ_44', `Phiên Đang diễn ra: nút trước ${b0.join('/')}; Đồng ý → ${bl.slice(0, 120)}; nút sau ${b1.join('/')}; toast «${await k.toast(np) || 'không'}»`, { evidence: [await k.shot(np, 'HKG_UQ_44', 'sau-dong-y')], notes: '[PENDING Q-HKG-115]' });
+        await recvOpen(np, R.m);
+        const b0 = await k.btnsOf(np);
+        await accept(np);
+        const b1 = await k.btnsOf(np);
+        const bl = await k.block(np);
+        const toast = (await k.toast(np)) || 'không';
+        // Rule: phiên Đang diễn ra vẫn Đồng ý được → Tham gia; sau Đồng ý không còn Từ chối (D-101/L-09). «Tham gia phiên họp» để vào phòng là đúng.
+        k.grade(
+          'HKG_UQ_44',
+          {
+            coDongYTruoc: b0.includes('Đồng ý ủy quyền'),
+            sauDongYThamGia: /Trạng thái tham gia\s*Tham gia/.test(bl),
+            khongTuChoiSau: !b1.includes('Từ chối ủy quyền'),
+            coThamGiaPhien: b1.includes('Tham gia phiên họp'),
+          },
+          'Đồng ý ủy quyền khi Đang diễn ra: Tham gia, không Từ chối, còn «Tham gia phiên họp»',
+          {
+            actual: `nút trước ${b0.join('/')}; Đồng ý → ${bl.slice(0, 140)}; nút sau ${b1.join('/')}; toast «${toast}»`,
+            evidence: [await k.shot(np, 'HKG_UQ_44', 'sau-dong-y')],
+            notes: 'QA 03/12: đúng rule → PASS (không gắn L-09 cho vế Tham gia phiên họp khi vừa Đồng ý)',
+          }
+        );
       });
     } finally { await R.close(); await k.drop(R.m); }
   });

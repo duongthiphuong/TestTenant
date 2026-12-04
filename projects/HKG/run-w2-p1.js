@@ -45,7 +45,16 @@ const sweep = async (id) => {
 const SPEC = (actual, ev, extra) => ['BLOCKED', actual + ' · [ghi nhận hành vi — expected «ghi nhận»/PENDING, chưa chấm đúng/sai (K-01)]', ev, { blockedCause: 'SPEC', ...(extra || {}) }];
 const inlineErr = (p) => p.evaluate(() => [...document.querySelectorAll('.ant-modal-container .ant-form-item-explain-error')].map((x) => x.innerText.trim()).filter(Boolean).join(' | '));
 const made = async (t) => (await W.findLike(admin, t)).length;
-const foot = (p) => p.evaluate(() => { const m = [...document.querySelectorAll('.ant-modal-container')].filter((x) => x.offsetParent).pop(); return m ? [...m.querySelectorAll('.ant-modal-footer button')].map((b) => b.innerText.trim()).filter(Boolean) : []; });
+// UI Revamp: footer nằm .meeting-config-footer-actions (Lưu nháp / Gửi duyệt / Công bố / Đóng), không còn .ant-modal-footer.
+const foot = (p) => p.evaluate(() => {
+  const zone = document.querySelector('.meeting-config-footer-actions');
+  if (zone) return [...zone.querySelectorAll('button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const m = [...document.querySelectorAll('.ant-modal-container, .meeting-page-shell-container')].filter((x) => x.offsetParent).pop();
+  if (!m) return [];
+  const fromClassic = [...m.querySelectorAll('.ant-modal-footer button')].map((b) => b.innerText.trim()).filter(Boolean);
+  if (fromClassic.length) return fromClassic;
+  return [...m.querySelectorAll('button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()).filter((t) => /Lưu|Gửi|Công bố|Đóng|Hủy/.test(t));
+});
 const rowBtns = (p, t) => W.rowOf(p, t).first().locator('button').evaluateAll((bs) => bs.map((b) => b.getAttribute('aria-label') || b.innerText.trim()));
 const bellText = async (s) => { await s.page.goto(W.BASE + '/admin', { waitUntil: 'networkidle' }).catch(() => null); await s.page.waitForTimeout(2000); const b = s.page.locator('.ant-badge').first(); if (await b.count()) { await b.click().catch(() => null); await s.page.waitForTimeout(1500); } return s.page.locator('body').innerText(); };
 const role = (alias) => W.session(browser, alias);
@@ -115,13 +124,49 @@ const P1 = {
   async HKG_TSP_10() { const id = 'HKG_TSP_10'; const t = T(id); const p = admin.page; await W.openAndFill(p, { title: t, emailOn: true, emailSubject: 'QA-AUTOTEST thư mời' }); const toast = await W.clickSave(p, 'Lưu'); const n = await made(t); const ev = await shot(p, id, 'ket-qua'); return [n === 1 && /thành công/.test(toast) ? 'PASS' : 'FAIL', `Gửi Email Bật + Tiêu đề email: toast="${toast}" · tạo=${n}`, ev]; },
   async HKG_TSP_12() { const id = 'HKG_TSP_12'; const t = T(id); const p = admin.page; await W.openAndFill(p, { title: t }); await W.footerBtn(p, 'Lưu').dblclick(); await p.waitForTimeout(3500); const n = await made(t); const ev = await shot(p, id, 'ket-qua'); return [n === 1 ? 'PASS' : 'FAIL', `double-click Lưu → ${n} phiên`, ev]; },
   async HKG_TSP_01() { const p = admin.page; await p.goto(W.BASE + '/admin/meetings', { waitUntil: 'networkidle' }); await p.waitForTimeout(2000); await p.locator('button').filter({ hasText: /^\s*Thêm mới\s*$/ }).first().click(); await p.waitForTimeout(3000);
-    const m = (await p.locator(W.MODAL).first().innerText()).replace(/\s+/g, ' '); const tabs = await p.locator('.ant-tabs-tab').allInnerTexts(); const f = await foot(p); const ev = await shot(p, 'HKG_TSP_01', 'ket-qua'); const mailOn = await p.locator(W.MODAL + ' .ant-switch-checked').count();
-    return [/Tạo mới phiên họp/.test(m) && tabs.length >= 5 && /Bản nháp/.test(m) && ['Lưu', 'Gửi Duyệt', 'Công bố', 'Đóng'].every((x) => f.includes(x)) ? 'PASS' : 'FAIL', `tab=${JSON.stringify(tabs)} · footer=${JSON.stringify(f)} · công tắc Bật=${mailOn}`, ev]; },
+    const m = (await p.locator(`${W.MODAL}, body`).first().innerText()).replace(/\s+/g, ' '); const tabs = await p.locator('.ant-tabs-tab').allInnerTexts(); const f = await foot(p); const ev = await shot(p, 'HKG_TSP_01', 'ket-qua'); const mailOn = await p.locator(`${W.MODAL} .ant-switch-checked, .meeting-page-shell-container .ant-switch-checked, .ant-switch-checked`).count();
+    const hasLuu = f.some((x) => /^Lưu( nháp)?$/i.test(x));
+    const hasGui = f.some((x) => /^Gửi\s*duyệt$/i.test(x));
+    const hasCb = f.some((x) => /^Công bố$/i.test(x));
+    const hasDong = f.some((x) => /^Đóng$/i.test(x));
+    return [/Tạo mới phiên họp/.test(m) && tabs.length >= 5 && (/Bản nháp/.test(m) || /Chưa lưu thay đổi/.test(m)) && hasLuu && hasGui && hasCb && hasDong ? 'PASS' : 'FAIL', `tab=${JSON.stringify(tabs)} · footer=${JSON.stringify(f)} · công tắc Bật=${mailOn}`, ev]; },
   async HKG_TSP_36() { const id = 'HKG_TSP_36'; const t = T(id); const p = admin.page; for (let i = 0; i < 2; i++) { const c = await W.createDraft(p, { title: t }); if (!/thành công/.test(c.toast)) return ['FAIL', `lần ${i + 1}: ${c.toast}`, null]; } const n = await made(t); const ev = await shot(p, id, 'ket-qua'); return [n === 2 ? 'PASS' : 'FAIL', `2 lần tạo cùng tiêu đề → ${n} phiên`, ev]; },
   async HKG_TSP_51() { const id = 'HKG_TSP_51'; const t = T(id); const p = admin.page; const r = []; for (let i = 0; i < 2; i++) { const c = await W.createDraft(p, { title: t + ' ' + (i + 1) }); r.push(c.toast); } const n = await made(t); const ev = await shot(p, id, 'ket-qua'); return SPEC(`2 phiên cùng phòng 202, cùng 09:00–11:00 ngày mai: toast=${JSON.stringify(r)} · tạo=${n} (Q-HKG-101)`, ev); },
-  async HKG_TSP_82() { const id = 'HKG_TSP_82'; const t = T(id); const p = admin.page; await W.openAndFill(p, { title: t, skip: ['chair'] }); await W.pick(p, 'id-meeting-chair', 'QA-AUTOTEST Chủ trì'); await W.pick(p, 'id-meeting-chair', 'QA-AUTOTEST Hỗ trợ');
-    const txt = await p.locator(W.MODAL + ' #id-meeting-chair').first().evaluate((i) => (i.closest('.ant-select') || i.parentElement).innerText.replace(/\s+/g, ' ')); const tags = await p.locator(W.MODAL + ' #id-meeting-chair').first().evaluate((i) => (i.closest('.ant-select') || i.parentElement).querySelectorAll('.ant-select-selection-item').length); const ev = await shot(p, id, 'ket-qua');
-    return [txt.includes('QA-AUTOTEST Hỗ trợ') && !txt.includes('QA-AUTOTEST Chủ trì') ? 'PASS' : 'FAIL', `ô Chủ trì sau khi chọn lần lượt 2 người: "${txt}" → chỉ giữ người chọn sau (1 giá trị)`, ev]; },
+  async HKG_TSP_82() {
+    // UI Revamp: không còn #id-meeting-chair multi-select — Chủ trì trên card + «Chi tiết thành phần tham dự».
+    // Kỳ vọng D-72 / #8535: đúng 1 dòng Vai trò=Chủ trì; không checkbox multi trên control Chủ trì.
+    const id = 'HKG_TSP_82'; const t = T(id); const p = admin.page;
+    await W.openAndFill(p, { title: t, skip: ['chair'] });
+    // thử pick cũ nếu control còn (build cũ); bỏ qua nếu không có
+    await W.pick(p, 'id-meeting-chair', 'QA-AUTOTEST Chủ trì').catch(() => null);
+    await W.pick(p, 'id-meeting-chair', 'QA-AUTOTEST Hỗ trợ').catch(() => null);
+    const legacy = await p.locator('input[id^="id-meeting-chair"]').count();
+    let legacyTxt = '', legacyTags = 0;
+    if (legacy) {
+      legacyTxt = await p.locator('input[id^="id-meeting-chair"]').first().evaluate((i) => (i.closest('.ant-select') || i.parentElement).innerText.replace(/\s+/g, ' '));
+      legacyTags = await p.locator('input[id^="id-meeting-chair"]').first().evaluate((i) => (i.closest('.ant-select') || i.parentElement).querySelectorAll('.ant-select-selection-item').length);
+    }
+    await p.locator('button').filter({ hasText: /Chi tiết thành phần tham dự/ }).first().click().catch(() => null);
+    await p.waitForTimeout(2000);
+    const detail = await p.evaluate(() => {
+      const modal = [...document.querySelectorAll('.ant-modal-container')].find((m) => /Danh sách thành phần tham dự/.test(m.innerText || ''));
+      if (!modal) return { chairs: 0, chairRows: [], hasMultiCb: false, rowCount: 0, modal: false };
+      const rows = [...modal.querySelectorAll('.ant-table-tbody tr.ant-table-row, .ant-table-row')]
+        .map((r) => r.innerText.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+      // Đếm theo dòng bảng có Vai trò Chủ trì (không đếm mọi span «Chủ trì» — dễ ×2 với label).
+      // Không dùng \\b — chữ Việt không phải \\w nên \\bChủ trì\\b luôn miss.
+      const chairRows = rows.filter((t) => /Chủ trì/.test(t));
+      const hasMultiCb = !!modal.querySelector('.ant-checkbox-wrapper');
+      return { chairs: chairRows.length, chairRows: chairRows.slice(0, 5), hasMultiCb, rowCount: rows.length, modal: true };
+    });
+    const ev = await shot(p, id, 'ket-qua');
+    await p.keyboard.press('Escape').catch(() => null);
+    const okLegacy = legacy ? (legacyTags <= 1 && /Hỗ trợ|Chủ trì|NV |QA-AUTOTEST/.test(legacyTxt)) : true;
+    const okDetail = detail.chairs === 1 && !detail.hasMultiCb;
+    const ok = okLegacy && okDetail;
+    return [ok ? 'PASS' : 'FAIL', `legacy#id-meeting-chair=${legacy} tags=${legacyTags} txt="${legacyTxt.slice(0, 80)}" · Chi tiết: chairs=${detail.chairs} multiCb=${detail.hasMultiCb} rows=${detail.rowCount} · ${JSON.stringify(detail.chairRows)}`, ev];
+  },
   async HKG_TSP_134() { const id = 'HKG_TSP_134'; const t = T(id); const c = await chain(id, 'draft', { full: false }); if (c.fail) return FAILC(c); await W.openEdit(admin.page, t); const m = (await admin.page.locator(W.MODAL).first().innerText()).replace(/\s+/g, ' '); const f = await foot(admin.page); const ev = await shot(admin.page, id, 'ket-qua');
     return [/Cập nhật phiên họp/.test(m) && JSON.stringify(f) === JSON.stringify(['Lưu', 'Gửi Duyệt', 'Đóng']) ? 'PASS' : 'FAIL', `footer=${JSON.stringify(f)}`, ev]; },
   async HKG_TSP_77() { const id = 'HKG_TSP_77'; const t = T(id); const c = await chain(id, 'draft', { full: false }); if (c.fail) return FAILC(c); const s = await st(admin.page, t); await W.openEdit(admin.page, t); const v = await admin.page.evaluate(() => ['from-time', 'to-time'].map((k) => (document.querySelector(`.ant-modal-container input[id^="${k}"]`) || {}).value)); const ev = await shot(admin.page, id, 'ket-qua');

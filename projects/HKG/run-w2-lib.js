@@ -223,7 +223,10 @@ async function openAndFill(p, o) {
   return got;
 }
 const footerBtn = (p, name) => {
-  const re = new RegExp(`^\\s*${name}\\s*$`);
+  // Revamp: «Lưu» → «Lưu nháp»; «Gửi Duyệt» → «Gửi duyệt»
+  let re = new RegExp(`^\\s*${name}\\s*$`, 'i');
+  if (/^Lưu$/i.test(name)) re = /^\s*Lưu(\s*nháp)?\s*$/i;
+  if (/^Gửi\s*Duyệt$/i.test(name)) re = /^\s*Gửi\s*duyệt\s*$/i;
   const onPage = p.locator('.meeting-config-footer-actions button').filter({ hasText: re });
   const inModal = p.locator(`${MODAL} button`).filter({ hasText: re });
   return onPage.or(inModal).last();

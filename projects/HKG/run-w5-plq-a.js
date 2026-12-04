@@ -131,8 +131,10 @@ function selftest() {
   await sleep(1500);
   const gateTxt = await S.adm.page.evaluate(() => document.body.innerText);
   const api = await S.adm.api('GET', '/odata/SurveyList?$top=1&$select=id');
-  if (!/Danh sách phiếu lấy ý kiến/.test(gateTxt) || !(api.status >= 200 && api.status < 300)) {
-    fs.writeFileSync(path.join(__dirname, 'results', `ENV-GATE-FAILED-w5-plq-a-${STAMP}.md`), `# Cổng môi trường không đạt\n\nURL ${S.adm.page.url()}\nAPI SurveyList HTTP ${api.status}\nThấy tiêu đề danh sách: ${/Danh sách phiếu lấy ý kiến/.test(gateTxt)}\n`);
+  // UI 03/12/2026: tiêu đề trang = «Danh sách phiếu biểu quyết» (trước: «…lấy ý kiến»)
+  const listTitleOk = /Danh sách phiếu (lấy ý kiến|biểu quyết)/.test(gateTxt);
+  if (!listTitleOk || !(api.status >= 200 && api.status < 300)) {
+    fs.writeFileSync(path.join(__dirname, 'results', `ENV-GATE-FAILED-w5-plq-a-${STAMP}.md`), `# Cổng môi trường không đạt\n\nURL ${S.adm.page.url()}\nAPI SurveyList HTTP ${api.status}\nThấy tiêu đề danh sách: ${listTitleOk}\n`);
     console.error('Canary không đạt');
     process.exit(2);
   }

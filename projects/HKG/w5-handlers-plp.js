@@ -99,13 +99,27 @@ async function closeDiscard(page) {
   await sleep(600);
 }
 function phieuForm(page) {
-  return page.locator('.ant-modal-content, .ant-modal-container, .ant-drawer-content').filter({ hasText: /phiếu biểu quyết/i }).last();
+  return page.locator('.ant-modal-content, .ant-modal-container, .ant-drawer-content').filter({ hasText: /phiếu biểu quyết|Tạo mới phiếu|phiếu lấy ý kiến/i }).last();
 }
 async function openTao(page) {
-  const ok = await clickBtn(page, /Tạo phiếu mới|Thêm phiếu lấy ý kiến/);
-  if (!ok) return null;
-  await sleep(2500);
-  const d = phieuForm(page);
+  // UI 12/2026: không còn nút chữ «Tạo phiếu mới» — chỉ nút + trong panel meeting-config-voting → menu.
+  try {
+    await L.clickVotingPlusThenTaoPhieu(page);
+  } catch (e) {
+    // fallback cũ nếu panel id đổi
+    const plus = page.locator('.ant-tabs-tabpane-active button').filter({ has: page.locator('.anticon-plus') }).first();
+    if (!(await plus.count()) || !(await plus.isVisible().catch(() => false))) return null;
+    await plus.click({ force: true }).catch(() => null);
+    await sleep(900);
+    const item = page.locator('.ant-dropdown:visible li, .ant-dropdown:visible [role=menuitem], [class*="dropdown"]:visible li').filter({ hasText: /^\s*Tạo phiếu mới\s*$/ }).first();
+    if (await item.count()) await item.click().catch(() => null);
+    else return null;
+    await sleep(2500);
+  }
+  let d = phieuForm(page);
+  if (!(await d.count())) {
+    d = page.locator('.ant-modal-content:visible, .ant-drawer-content:visible, [role=dialog]:visible').last();
+  }
   return (await d.count()) ? d : null;
 }
 async function setSync(d, on) {
@@ -146,10 +160,9 @@ async function saveMeeting(page) {
   let current = await currentFooter();
   let footer = current.footer;
   let footerText = current.text;
-  if (!footer) throw new Error('Không thấy footer đang hiển thị để lưu');
   // Modal sửa nội dung ND1 có footer riêng: Lưu + Đóng. Lưu nó trước,
   // đóng modal con, rồi mới lưu footer phiên họp cha.
-  if (/Lưu/.test(footerText) && /Đóng/.test(footerText) && !/Hủy phiên họp/.test(footerText)) {
+  if (footer && /Lưu/.test(footerText) && /Đóng/.test(footerText) && !/Hủy phiên họp/.test(footerText)) {
     const childSave = footer.getByRole('button', { name: /^\s*Lưu\s*$/ });
     if (!(await childSave.count())) throw new Error('Không thấy nút Lưu ở modal nội dung ND1');
     await childSave.click(); await sleep(1000);
@@ -160,11 +173,25 @@ async function saveMeeting(page) {
     }
     current = await currentFooter(); footer = current.footer; footerText = current.text;
   }
-  if (!footer) throw new Error('Sau khi lưu nội dung, không thấy footer phiên họp cha');
-  const save = footer.getByRole('button', { name: /^\s*Lưu\s*$/ });
-  if (!(await save.count())) throw new Error(`Không thấy nút Lưu ở form phiên họp; footer=${footerText}`);
-  const debug = `footer=${footerText} · count=${await save.count()} · enabled=${await save.last().isEnabled()}`;
-  await save.click();
+  // Page-shell (không ant-modal-footer): Đóng / Lưu|Lưu nháp / Hủy phiên họp
+  const pageSave = page.getByRole('button', { name: /^\s*Lưu nháp\s*$/ }).last()
+    .or(page.getByRole('button', { name: /^\s*Lưu\s*$/ }).last());
+  if (footer) {
+    const save = footer.getByRole('button', { name: /^\s*Lưu nháp\s*$/ }).or(footer.getByRole('button', { name: /^\s*Lưu\s*$/ }));
+    if (await save.count()) {
+      const debug = `footer=${footerText} · count=${await save.count()} · enabled=${await save.last().isEnabled()}`;
+      await save.last().click();
+      const tt = await toasts(page, 4000);
+      tt.unshift(debug);
+      if (network.length) tt.push(...network);
+      return tt;
+    }
+  }
+  if (!(await pageSave.count()) || !(await pageSave.isVisible().catch(() => false))) {
+    throw new Error(`Không thấy nút Lưu/Lưu nháp ở form phiên họp; footer=${footerText || '(page-shell)'}`);
+  }
+  const debug = `page-shell Lưu · enabled=${await pageSave.isEnabled()}`;
+  await pageSave.click();
   const tt = await toasts(page, 4000);
   tt.unshift(debug);
   if (network.length) tt.push(...network);
@@ -497,7 +524,7 @@ H.PLP_21 = async (ctx) => {
   await clickBtn(d, /Hoàn thành/);
   const tt = await toasts(p, 3500);
   await ctx.shot(p, 'hoan-thanh');
-  ctx.part('Toast «Tạo phiếu biểu quyết thành công»', tt.some((x) => /Tạo phiếu biểu quyết thành công/.test(x)), tt.join(' | '));
+  ctx.part('Toast «Tạo phiếu … thành công»', tt.some((x) => /Tạo phiếu (biểu quyết|lấy ý kiến) thành công/.test(x)), tt.join(' | '));
   await clickBtn(phieuForm(p), /^(Hủy|Huỷ)$/).catch(() => null);
   await closeDiscard(p);
 };
@@ -587,7 +614,7 @@ async function taoVaLuu(ctx, m, suffix) {
   await d.locator('textarea[id^="q-content"]').first().fill('QA vấn đề 1 ' + ctx.code).catch(() => null);
   await clickBtn(d, /Hoàn thành/);
   const tt1 = await toasts(p, 3000);
-  ctx.part('Toast «Tạo phiếu biểu quyết thành công»', tt1.some((x) => /Tạo phiếu biểu quyết thành công/.test(x)), tt1.join(' | '));
+  ctx.part('Toast «Tạo phiếu … thành công»', tt1.some((x) => /Tạo phiếu (biểu quyết|lấy ý kiến) thành công/.test(x)), tt1.join(' | '));
   await clickBtn(phieuForm(p), /^(Hủy|Huỷ)$/).catch(() => null);
   await sleep(600);
   const tt2 = await saveMeeting(p);
@@ -718,7 +745,7 @@ H.PLP_32 = async (ctx) => {
   await form.locator('textarea[id^="q-content"]').first().fill('QA vấn đề 1 PLP_32');
   await clickBtn(form, /Hoàn thành/);
   const createToasts = await toasts(p, 2500);
-  ctx.part('Tạo phiếu ND1 thành công', createToasts.some((x) => /Tạo phiếu biểu quyết thành công/.test(x)), createToasts.join(' | '));
+  ctx.part('Tạo phiếu ND1 thành công', createToasts.some((x) => /Tạo phiếu (biểu quyết|lấy ý kiến) thành công/.test(x)), createToasts.join(' | '));
   await clickBtn(phieuForm(p), /^(Hủy|Huỷ)$/);
   const saved = await saveMeeting(p);
   ctx.part('Lưu phiên sau khi tạo phiếu ND1', saved.some((x) => /Cập nhật phiên họp thành công/.test(x)), saved.join(' | '));

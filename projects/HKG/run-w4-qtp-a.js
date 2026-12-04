@@ -4,6 +4,7 @@
  * Không bấm «Bắt đầu phiên». Không đổi vai trò. Dọn phiên QA-AUTOTEST của đúng RUN_ID.
  *
  *   node --use-system-ca projects/HKG/run-w4-qtp-a.js
+ *   node --use-system-ca projects/HKG/run-w4-qtp-a.js QTP_07,QTP_14,QTP_31   # chỉ các ID (bỏ qua priorMeasured)
  */
 const path = require('path');
 const fs = require('fs');
@@ -14,7 +15,7 @@ const { Form, toastPoll, clickVisible } = require('./w4-form');
 const { kiemVeSinh } = require('../../shared/measurement-integrity/ve-sinh');
 const { xacNhanDungHe } = require('../../shared/measurement-integrity/dau-van-tay');
 
-const EXPECT_URL = 'https://hopkhonggiay.ddns.net';
+const EXPECT_URL = L.BASE;
 const FIX = path.join(__dirname, '..', '..', 'shared', 'upload-fixtures', 'data');
 const QTP_SRC = path.join(__dirname, 'testcases', 'imeeting', 'tc-data', 'qtp.js');
 const NM = {
@@ -24,6 +25,11 @@ const NM = {
 const STT = { APPROVED: 'Đã duyệt', REJECTED: 'Bị từ chối', WAIT_APPROVE: 'Chờ duyệt' };
 const MEASURED = new Set(['PASS', 'FAIL', 'BLOCKED', 'RECORDED', 'OBSERVED']);
 const SEC_RE = /\[security\]|\bXSS\b|\bIDOR\b|phát lại API|Copy as cURL|lane `security`/i;
+const ONLY = (process.argv[2] || '').split(',').filter(Boolean).map((x) => {
+  const t = x.trim().replace(/^HKG_/, '');
+  return t.startsWith('QTP_') ? 'HKG_' + t : (/^\d+$/.test(t) ? 'HKG_QTP_' + t.padStart(2, '0') : 'HKG_' + t);
+});
+const wantOnly = (id) => !ONLY.length || ONLY.includes(id);
 
 function selftest() {
   const script = path.join(__dirname, '..', '..', 'shared', 'measurement-integrity', 'selftest.js');
@@ -158,12 +164,13 @@ async function seedPub(tag, extra = {}) {
   await refreshAdmin();
   for (let k = 1; ; k++) {
     try {
-      const m = await L.seedMeeting(ADM, IDS, TPL, { tag, tomorrow: { hh: 9 }, durMin: 120, contents: extra.contents || 1 });
+      // Ưu tiên khung giờ/phòng trống — tránh Lưu form bị «Chủ trì đang bận» (cùng gốc GME_96).
+      const m = await L.seedMeetingFree(ADM, IDS, TPL, { tag, durMin: 90, contents: extra.contents || 1, hours: [7, 8, 10, 11, 13, 15, 16, 18, 19, 20] });
       created.push({ id: m.id, title: m.title });
       return m;
     } catch (e) {
-      if (k >= 3 || !/409/.test(String(e.message))) throw e;
-      await L.sleep(4000 * k);
+      if (k >= 2) throw e;
+      await L.sleep(3000 * k);
     }
   }
 }
@@ -317,7 +324,7 @@ async function toolBtn(page, label) {
     const e = b.nth(i);
     const t = ((await e.innerText().catch(() => '')) || '').replace(/\s+/g, ' ').trim();
     if (/Bắt đầu phiên/.test(t)) continue;
-    if (await e.isVisible().catch(() => false) && await e.isEnabled().catch(() => false)) { await e.click(); return true; }
+    if (await e.isVisible().catch(() => false) && await e.isEnabled().catch(() => false)) { await e.click({ force: true, timeout: 8000 }).catch(() => null); return true; }
   }
   return false;
 }
@@ -374,7 +381,7 @@ async function cleanupAll() {
 }
 
 const done = () => new Set(results.map((r) => r.id));
-const skipMeasured = (id) => !!PRIOR[id];
+const skipMeasured = (id) => !wantOnly(id) || (!ONLY.length && !!PRIOR[id]);
 async function guard(id, fn) {
   if (skipMeasured(id) || done().has(id)) return;
   if (SEC_IDS.includes(id)) {
@@ -886,8 +893,10 @@ async function main() {
     });
   }
 
-  // ── 11 + 29: ba trạng thái ──
-  await guard('HKG_QTP_11', async () => {
+  // ── 11 + 29: ba trạng thái (ONLY=QTP_29 vẫn phải dựng 11 vì 29 nằm trong cùng setup)
+  const need11 = !skipMeasured('HKG_QTP_11') && !done().has('HKG_QTP_11');
+  const need29 = !skipMeasured('HKG_QTP_29') && !done().has('HKG_QTP_29');
+  if (need11 || need29) await guard(need11 ? 'HKG_QTP_11' : 'HKG_QTP_29', async () => {
     const w = await withDocs('QTP_11', {
       auto: false,
       files: [1, 2, 3].map((n) => fx('valid/valid_pdf_1KB.pdf', fname('QTP_11', 'TL' + n + '.pdf'))),
@@ -912,12 +921,12 @@ async function main() {
     FP.l01Canary = { approved: state.l01, reject: files.some((f) => f.status === 'REJECTED'), bundle: FP.bundle };
     const cOk = num(ui.text, 'Tổng') === 3 && num(ui.text, 'Đã duyệt') === 1 && num(ui.text, 'Từ chối') === 1 && num(ui.text, 'Chờ duyệt') === 1;
     const apiOk = files.filter((f) => f.status === 'APPROVED').length === 1 && files.filter((f) => f.status === 'REJECTED').length === 1 && files.filter((f) => f.status === 'WAIT_APPROVE').length === 1;
-    rec('HKG_QTP_11', cOk && apiOk && (ui.rows || []).length === 3 ? 'PASS' : 'FAIL', {
+    if (need11) rec('HKG_QTP_11', cOk && apiOk && (ui.rows || []).length === 3 ? 'PASS' : 'FAIL', {
       summary: `UI [${counters(ui.text)}], dòng=${(ui.rows || []).length}. API: ${files.map((f) => f.status).join(',')}.`,
       actual: (ui.rows || []).join(' || '), evidence: [ev],
       label: cOk && apiOk ? undefined : 'Potential Failure — nếu duyệt/từ chối không đổi trạng thái thì khớp L-01. Không tạo bug ticket (H-02)',
     });
-    if (!skipMeasured('HKG_QTP_29') && !done().has('HKG_QTP_29')) {
+    if (need29) {
       await s.page.goto(`${L.BASE}/admin/meetings?administrationMeetingId=${w.m.id}`, { waitUntil: 'domcontentloaded' }).catch(() => null);
       await s.page.waitForTimeout(2500);
       await clickVisible(s.page.locator('button, div, span').filter({ hasText: /Đã duyệt:\s*1/ }));
@@ -935,7 +944,7 @@ async function main() {
         evidence: [evA, evB],
       });
     }
-  });
+  }, need11 && need29 ? ['HKG_QTP_29'] : []);
 
   async function oneWait(tag) {
     return withDocs(tag, { auto: false, preparer: NM.tv, files: [fx('valid/valid_pdf_1KB.pdf', fname(tag, 'TL1.pdf'))] });
@@ -1179,7 +1188,7 @@ async function main() {
 
   await guard('HKG_QTP_31', async () => {
     if (!state.search) {
-      rec('HKG_QTP_31', 'BLOCKED', { blockedCause: 'FEATURE', summary: 'Không có ô tìm — không kết hợp được từ khóa với bộ đếm và người chuẩn bị. Spec mismatch, không Failed.' });
+      rec('HKG_QTP_31', 'BLOCKED', { blockedCause: 'SPEC', summary: 'Không có ô tìm — không kết hợp được từ khóa với bộ đếm và người chuẩn bị. Spec mismatch, không Failed.' });
       return;
     }
     rec('HKG_QTP_31', 'BLOCKED', { blockedCause: 'DATA', summary: 'Ô tìm có, nhưng chưa dựng được đúng bộ ba: tài liệu Chờ duyệt do thanh_vien tải + từ khóa TL + lọc đúng người. File form đang mang tác giả admin.' });
@@ -1431,10 +1440,12 @@ async function main() {
     });
   });
 
-  // ID trong phạm vi chưa ghi — không bỏ im lặng
-  for (const c of CASES) {
-    if (skipMeasured(c.id) || done().has(c.id)) continue;
-    rec(c.id, 'BLOCKED', { blockedCause: 'TOOL', summary: 'Runner không có nhánh cho case này trong lượt — không để trống và không ghi PASS.' });
+  // ID trong phạm vi chưa ghi — không bỏ im lặng (bỏ qua khi ONLY: chỉ đo đúng danh sách chỉ định)
+  if (!ONLY.length) {
+    for (const c of CASES) {
+      if (skipMeasured(c.id) || done().has(c.id)) continue;
+      rec(c.id, 'BLOCKED', { blockedCause: 'TOOL', summary: 'Runner không có nhánh cho case này trong lượt — không để trống và không ghi PASS.' });
+    }
   }
 
   await cleanupAll();

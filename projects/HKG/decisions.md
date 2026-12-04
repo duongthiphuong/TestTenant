@@ -870,6 +870,14 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - HKG_DHP_84 đã đọc đúng ô Nội dung: mặc định là Phiên họp; danh sách có Phiên họp, ND1, ND2. Giữ RECORDED; QA chỉ yêu cầu đo lại, chưa chốt mặc định phải trống hay chọn Phiên. Không tự log bug.
 - Quy tắc lịch dùng chung được cập nhật thêm HKG_LH_01, HKG_LH_52, HKG_LH_58.
 
+#### D-94 / D-98 — đo lại 03/12/2026 (wave3-db + w7-lh2)
+- **DBP PASS:** HKG_DBP_95, HKG_DBP_96, HKG_DBP_99 → MEASURED PASS.
+- **DBP_81 FAIL (D-98):** toast «Rejected», không hướng tải lại → **L-208 / ADO #9003**.
+- **DBP_54 / DBP_68:** ảnh trống / regCount=-1 / không thấy hàng → **BLOCKED TOOL**, không log product; đo lại khi staging ổn.
+- **LH:** HKG_LH_30 / HKG_LH_31 PASS; HKG_LH_17 / HKG_LH_29 BLOCKED TOOL.
+- **DHP_61 FAIL:** sau «Kết thúc điểm danh» chu_tri vẫn điểm danh hộ được (hàng Hỗ trợ → Đã điểm danh) → **L-212 / ADO #9007**. Nguồn: `results/wave3-dh-team-rerun-2026-12-03T12-33-12`.
+- Nguồn DBP/LH: `results/wave3-db-rerun-2026-12-03T11-49-08`, `results/w7-lh2-2026-12-03T11-45-04`.
+
 ### D-95 · Xóa hẳn case đã bỏ khỏi testcase — 28/10/2026
 - **Chốt:** QA yêu cầu case đã bỏ, ví dụ gõ bàn phím/Telex, phải xóa khỏi testcase thay vì giữ Not test.
 - Xóa 29 case: 4 case Telex theo D-80 và 25 case chỉ kiểm kinh/vĩ độ theo D-81. Không xóa case Tab/Enter, nhập Unicode hay accessibility còn thuộc phạm vi.
@@ -897,6 +905,20 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 
 - Đối chiếu sổ gốc L-111/#8510: MP15 chỉ xác nhận dropdown có user; vế lọc đúng người tạo trả rỗng vẫn FAIL. Không dùng xác nhận một vế để ghi PASS toàn case.
 
+#### D-96 — đo lại 03/12/2026
+- **PH_137:** đã FAIL + L-184/#8923 → đóng cờ MEASURED (không chạy lại).
+- **MC_93 / UQ_77:** MEASURED RECORDED (ghi nhận 2 tab; có evidence).
+- **DN_43:** BLOCKED TOOL (click timeout) — giữ chờ đo lại.
+- **VDP_64:** canary tạo nháp không đạt trên imeeting — chưa đo được.
+- **GME_61:** giữ BLOCKED FEATURE (form phiên không còn tab Giấy mời).
+- **GCN_118 / GME_148:** chưa chạy lượt này (GCN headed/TOOL; GME_148 chưa có runner gắn ID).
+
+#### D-96 — đo lại 04/12/2026
+- **DN_43:** vẫn BLOCKED TOOL (locator.click timeout) — `w7-dn-2026-12-04T06-05-14`.
+- **VDP_64:** canary tạo nháp không đạt — không vào batch (`_d96-vdp64-remeasure.log`).
+- **GCN_118:** headless chạy được vào phòng; ảnh tab1 còn GC-gốc + text GC-tab1 trong composer (chưa lưu edit); sau F5 0 dòng → **BLOCKED TOOL** (chưa đủ căn cứ product; cần headed). Nguồn `w4-gcn-b-2026-12-04T06-15-58`.
+- **GME_148:** vẫn chưa có runner gắn ID.
+
 ### D-97 · Confirm phiếu B/R lượt 2 — 28/10/2026
 - **Chốt:** QA confirm tiếp 20 case BLOCKED/RECORDED sau D-96; yêu cầu áp case liên quan cùng hành vi, không hỏi trùng chỉ khác màn. List confirm phải ghi đủ: ID · case làm gì · đã đo gì · câu hỏi.
 - **QA đã manual thì gỡ RECORDED/BLOCKED:** HKG_MP_38 (xóa phương án giữa còn đúng thứ tự — Excel ghi QA kiểm tay 19/10) → PASS; không giữ RECORDED khi đã có kết quả manual.
@@ -920,6 +942,20 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
 - **PLB_35 / PLB_36 cùng kiểu:** chỉ **tính lần cuối**; Đã BQ không nhân đôi.
 - **PLB_38:** Đã công bố → Xem phiếu đã gửi hiện đúng lựa chọn cuối.
 - **Lượt confirm 20 case phiếu B/R lượt 2: đã chốt xong.**
+
+#### D-97 — đo lại 03/12/2026
+- **PASS:** HKG_PLB_31, HKG_PLQ_81 → MEASURED.
+- **BLOCKED DATA:** PLB_32 / 35 / 36 / 38 (không mở modal biểu quyết thanh_vien / trước giờ).
+- **BLOCKED TOOL:** PLB_16 (thiếu bộ lọc kết hợp), PLQ_77 / 82 / 83 / 87.
+- **BLOCKED ENV:** PLQ_09 / PLQ_28 (không gắn phiếu vào phiên — giống PLP_13).
+- Không log product bug lượt này (không FAIL sản phẩm rõ). Nguồn: `w5-plb-2026-12-03T12-52-44`, `w5-plq-a-2026-12-03T12-59-30`, `w5-plq-b-2026-12-03T13-02-58`, `w5-P1-2026-12-03T12-57-08`.
+
+#### D-97 — đo lại 04/12/2026
+- **PASS:** `HKG_PLQ_77` (.mp4 bị chặn) — sau gen `valid_mp4_dummy.mp4` → MEASURED. Nguồn `w5-plq-b-2026-12-04T06-15-54`.
+- **FAIL:** `HKG_GME_61` — nhận .docx 0 byte vào danh sách giấy mời → **L-221** / [ADO #9021](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9021). Evidence `w6-gme-p2-2026-12-04T06-15-55`.
+- **BLOCKED DATA:** PLB_32 / 35 / 36 / 38 — vẫn không mở modal biểu quyết (`w5-plb-2026-12-04T06-05-13`).
+- **BLOCKED TOOL:** PLB_16 (thiếu lọc Người tạo); PLQ_28 / 82 / 83 / 87.
+- **BLOCKED ENV:** PLQ_09 (không gắn phiếu–phiên).
 
 ### D-98 · Confirm RECORDED lượt DBP/DN + log mime — 28/10/2026
 - **NOTE:** case liên quan cùng hành vi → sửa kỳ vọng luôn, không hỏi trùng chỉ khác màn.
@@ -1000,12 +1036,14 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
   - Một màn; chọn/đổi trưởng trên cấu hình đơn vị (QA: khi thêm/sửa thành viên + bắt buộc có trưởng). **Tạo + Sửa** đều bắt buộc có trưởng; thiếu → toast lỗi, không lưu. Nguyên văn toast: chấm theo UI lúc chạy.
   - Observed 26/11 (`results/probe-ou-group*`): cây trái + 4 tab «Thành viên · Vai trò · Cấu hình đơn vị · Quản lý lịch đơn vị»; UI hiện **Trưởng** ở tab «Cấu hình đơn vị» (nút Thay đổi).
   - **QA chốt lại 26/11/2026 (sau probe):** rule đúng = **popup Thêm thành viên** phải có **bắt buộc chọn trưởng**. Thiếu control = bug sản phẩm (L-148 / ADO #8817). **Không** đổi kỳ vọng TC sang né bằng Cấu hình › Thay đổi. Tab Cấu hình › Thay đổi chỉ dùng cho **đổi** trưởng sau khi đã có.
+  - **QA siết 03/12/2026 (Phuong):** khi **chọn trưởng**, người đó **bắt buộc đã là thành viên** của đơn vị (vd A,B là TV → không chọn C ngoài TV làm trưởng). Picker UI: «Chọn một thành viên của đơn vị». Recheck PASS → **#8817 Done**.
 - **CRUD Nhóm tổng hợp** (`/admin/identity/group-generals`)
   - Lưới cột: **Mã nhóm · Tên nhóm · Thành phần · Số thành viên · Hành động** (khớp UI 26/11). Form tạo: Mã nhóm (để trống → hệ tự sinh) · Tên nhóm · Mô tả (0/1000) · Thành viên + «Thêm thành viên». Thành viên chỉ User (theo trả lời); field bắt buộc khác chấm theo UI.
   - **Siết QA 27/11/2026:** (1) **Thành viên bắt buộc** khi tạo — Lưu không TV phải báo lỗi, không «thành công ma» (L-152 #8827; siết `HKG_NTG_14`). (2) Ô **Mã nhóm** sau sinh/sau tạo phải **disabled hẳn** (L-150 #8825). (3) Tên trùng → msg nghiệp vụ, không «lỗi nội bộ» (L-151 #8826). (4) List mặc định filter Thành phần = **Cá nhân + Đơn vị**; AND hai loại không được trống oan (L-153 #8828).
+  - **Recheck 03/12/2026 (Phuong):** filter mặc định Cá nhân+Đơn vị đã đúng, list hiện nhóm → **#8828 Done** (reopen sáng cùng ngày là nhầm).
 - **Mời vào phiên**
   - **Đơn vị:** chỉ chọn đơn vị — **không** dropdown thành viên (tạo + sửa). Công bố: **chỉ trưởng** nhận TB. Thành viên được phân công sau mới nhận TB lúc phân công.
-  - **Nhóm:** dropdown chọn người — mặc định chọn hết; bỏ bớt được; **không được để 0**. Chỉ **subset đã chọn** nhận TB / vào thành phần / lịch. Người không chọn: không thành phần, không TB, không lịch.
+  - **Nhóm:** khi chọn mời nhóm → **default auto chọn full** thành viên trong nhóm; user click vào nhóm để **hủy mời 1/nhiều** TV; không thao tác thì mặc định mời full nhóm (**QA siết 03/12/2026** · #8824 Done). Vẫn **không được để 0** sau khi bỏ hết. Chỉ **subset đã chọn** nhận TB / vào thành phần / lịch.
   - **Q-HKG-279 chốt 27/11/2026 (Phuong):** khi mời nhóm vào phiên / xem trước thành phần phải **hiển thị mã nhóm** kèm tên nhóm. Thiếu mã trên UI = bug (L-155 #8830).
 - **Phân công & lịch (đơn vị)**
   - «Phân công người đi» **giống ủy quyền** (cùng hành vi/luồng ủy quyền hiện có trên màn chờ). Được phân công **nhiều** người.
@@ -1101,3 +1139,107 @@ Một người nhiều nguồn hợp lệ ──► ĐÚNG MỘT bản ghi thàn
   3. `shared/upload-fixtures/` chỉ cho case biên / security (`K-02`) — **không** thay seed nghiệp vụ / trình bày.
   4. Tiền tố `QA-AUTOTEST` chỉ trên **tên bản ghi hệ thống** để dọn; không ghi vào nội dung tệp mẫu.
 - **Hệ quả:** `seed-showcase-one.cjs`, `gen-bieu-mau-files.cjs`, `gen-sodo-phong-hop.cjs` đọc/ghi shared. Tạo Biểu mẫu Giấy mời/Kết luận → lấy file trong `hanh-chinh/bieu-mau/`.
+
+### D-107 · Confirm list 10 UNCONFIRMED (DSP_60/81 · QTP_29/79/82/90/91/92/101/102) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng / hành vi thật; đo lại cùng ngày → chấm theo D-106 khi đủ artifact.
+- **HKG_DSP_60:** Lọc trạng thái **lần lượt** hoặc **AND** đều đạt nếu lưới đúng tập. Option UI thật: `Bản nháp|Chờ duyệt|Đang diễn ra|Đã diễn ra|Công bố|Từ chối|Đã hủy` (nhãn hàng «Hoàn thành» ≡ filter **Đã diễn ra**). Đo `probe-d107-dsp-2026-12-03T05-02-37` → **PASS** (6/6).
+- **HKG_DSP_81:** `ho_tro` trên phiên Công bố **phải thấy đúng 1 dòng** ở `/admin/meetings` (để vào hỗ trợ). Lịch bổ sung, không thay list. **Bãi** Q-HKG-94 «ho_tro 0 dòng list». Đo cùng probe → **PASS** (list=1 · lịch=true).
+- **HKG_QTP_79:** Kỳ vọng TC đúng. Đo `w4-qtp-b-2026-12-03T03-57-09` → **PASS**.
+- **HKG_QTP_101:** Kỳ vọng TC đúng. Đo `w4-qtp-b-2026-12-03T05-12-06` → **PASS** (ô=📁; dòng=1/4).
+- **HKG_QTP_29:** Kỳ vọng TC đúng; đo `w4-qtp-a-2026-12-03T05-14-19` → **BLOCKED TOOL** (Form upload/Lưu treo) — còn cần đo lại.
+- **HKG_QTP_91, HKG_QTP_92, HKG_QTP_102:** Kỳ vọng TC đúng — đã đo PASS trước đó trong batch D-107.
+- **HKG_QTP_82:** Panel thành phần **không** nút Thêm/Xóa toolbar. **Thêm:** `+` từng phần → checkbox → Lưu. **Xóa:** `X` trên thẻ tên.
+- **HKG_QTP_90:** lý do vắng 5.000 ký tự = **cắt**; FAIL chỉ khi 5xx / mất dữ liệu im lặng.
+- **Hệ quả:** cập nhật `tc-data/dsp.js`, `tc-data/qtp-b.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`. Cấm hỏi lại cùng nội dung.
+
+### D-108 · Confirm list 10 UNCONFIRMED (QTP_103/106 · PLP_57b · GME_02/04/07/14/15/17/18) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng; chưa đo lại trong lượt này → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_QTP_103:** Tìm tên không tồn tại **và** kết hợp với lọc vai trò + bộ đếm «Chưa phản hồi» → lưới **0 dòng** (AND). Không còn kỳ vọng giao với `QA-AUTOTEST` chỉ còn dòng Hỗ trợ trong cùng bước kết hợp tên không tồn tại.
+- **HKG_QTP_106, HKG_PLP_57b, HKG_GME_14:** Kỳ vọng TC giữ nguyên (các vế «→» như đang viết).
+- **HKG_GME_02:** Form Thêm mới, Sửa Bản nháp và Sửa phiên Công bố **có** khối «Giấy mời» và «Cấu hình gửi Email».
+- **HKG_GME_04:** `chu_tri` **có** mở được form Sửa phiên và thấy khối Giấy mời (chốt phần case này; không hỏi lại «có/không»).
+- **HKG_GME_07, HKG_GME_15, HKG_GME_17, HKG_GME_18:** Kỳ vọng TC đúng (QA: ok).
+- **Hệ quả:** `tc-data/qtp-b.js`, `tc-data/gme-a.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-02.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+- **Đo 03/12/2026:**
+  - `HKG_QTP_106` **PASS** (`w4-qtp-b-2026-12-03T08-01-53`)
+  - `HKG_QTP_103` **FAIL** — tìm tên không tồn tại vẫn còn dòng (`w4-qtp-b-2026-12-03T08-11-42`)
+  - `HKG_GME_04` **PASS** · `HKG_GME_07` **OBSERVED** (zoom ảnh)
+  - `HKG_GME_02` **FAIL** (CB thiếu Email theo detector / Lưu nháp không thành)
+  - `HKG_GME_14/15/18` **FAIL** (lượt đầu — selector EN; false alarm)
+  - `HKG_GME_17` **BLOCKED TOOL** (lượt đầu — không khớp «Mở»)
+  - `HKG_PLP_57b` **FAIL** — phiếu `Processing` nhưng Hủy phiên không cảnh báo «Phiếu đang chạy» / không «Đi đến màn phiếu» (lệch D-39)
+- **Đo lại toolbar VI 03/12/2026** (`probe-d108-retry` · selector `Mở`/`Hoàn tác`/`Làm lại`):
+  - `HKG_GME_14` **PASS** · `HKG_GME_18` **PASS** (`…T10-44-40`) — toolbar VI đủ; L-202 #8953 = false alarm harness
+  - `HKG_GME_15` **OBSERVED** SPEC_MM (UI Việt hóa vs kỳ vọng nhãn EN)
+  - `HKG_GME_17` **PASS** (`…T10-48-00`) — Mở+.pdf → chặn định dạng, không nạp vào soạn
+- **Log bug 03/12/2026:** L-200 #8951 (`QTP_103`) · L-201 #8952 (`PLP_57b`) · L-202 #8953 (`GME_18`/`GME_14`, **VERIFIED** false alarm). Không log `GME_02` (FAIL một phần / Lưu nháp TOOL), `GME_15` (SPEC_MM), `GME_17` (PASS sau gỡ TOOL).
+
+### D-109 · Người được cử ĐV không ủy quyền tiếp — 03/12/2026
+- **Chốt:** QA Trang (chat 03/12/2026).
+- **Thuật ngữ:** «A được cử» = trưởng ĐV **phân công** A đi thay đơn vị (luồng mời ĐV), **không** nghĩa A nhận ủy quyền cá nhân rồi được ủy tiếp.
+- **Rule:** Người được cử **không đi** thì **Từ chối** — **không** được ủy quyền tiếp / ủy quyền nhiều.
+- **Thu hẹp R-30:** câu cũ «người được ủy quyền được ủy quyền tiếp» (Note 18.09) **không áp** cho người được cử ĐV (`HKG_UQ_90`). Cùng tinh thần D-90 / `HKG_UQ_45` (đã Đồng ý → không nút ủy tiếp).
+- **Hệ quả:** `HKG_UQ_90` PASS khi không có nút ủy quyền tiếp (hoặc còn nút mà Lưu thêm bị chặn); FAIL nếu ủy tiếp được. Cập nhật `uq-d105.js`, `run-d105-full.js`, `QA-DECISIONS.json`.
+
+### D-110 · Confirm list 10 UNCONFIRMED (GME_19/20/21/22/26/30/31/32/33/35) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng TC đúng; chưa đo lại trong lượt này → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_19, HKG_GME_20, HKG_GME_21, HKG_GME_22, HKG_GME_26, HKG_GME_30, HKG_GME_31, HKG_GME_32, HKG_GME_33, HKG_GME_35:** Kỳ vọng TC đúng (các vế «→» như đang viết trong `tc-data/gme-a.js`).
+- **Hệ quả:** `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-03.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-111 · Confirm list 10 UNCONFIRMED (GME_36/37/38/39/41/43/44/45/47/48) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_37:** Tên giấy mời có khoảng trắng đầu / cuối → **cắt** khi lưu (không giữ). Bãi ghi nhận Q-HKG-191 phần cắt/giữ tên.
+- **HKG_GME_36, HKG_GME_38, HKG_GME_39, HKG_GME_41, HKG_GME_43, HKG_GME_44, HKG_GME_45, HKG_GME_47, HKG_GME_48:** Kỳ vọng TC đúng (như `tc-data/gme-a.js`).
+- **Hệ quả:** `tc-data/gme-a.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-04.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-112 · Confirm list 10 UNCONFIRMED (GME_49/75/82/83/89/92/94/98/99/100) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_49:** Sửa tên rồi «Đóng» form phiên **không Lưu** → mở lại vẫn **tên cũ** (đổi tên chưa có hiệu lực). Bãi ghi nhận Q-HKG-192 phần này.
+- **HKG_GME_98:** Bật → nhập tiêu đề → Tắt → Bật lại → **giữ** tiêu đề (kể cả sau Lưu khi Tắt rồi mở lại Bật).
+- **HKG_GME_75, HKG_GME_82, HKG_GME_83, HKG_GME_89, HKG_GME_92, HKG_GME_94, HKG_GME_99, HKG_GME_100:** Kỳ vọng TC đúng (như `tc-data/gme-a.js` / `gme-b.js`).
+- **Hệ quả:** `tc-data/gme-a.js`, `gme-b.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-05.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-113 · Confirm list 10 UNCONFIRMED (GME_103/104/105/108/111/112/114/115/116/117) + rule cắt khoảng trắng — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **Rule chung (áp mọi module HKG):** mọi ô nhập liệu / tên / tiêu đề — **khoảng trắng đầu và cuối phải cắt** khi lưu (và khi tìm nếu có áp R-4). Giữ khoảng trắng → Failed. **Cấm hỏi lại** «cắt hay giữ». Cùng tinh thần D-111 (`GME_37`), D-108 (`QTP_106` lý do vắng), R-4 / R-10 / R-22.
+- **HKG_GME_103:** Tiêu đề email khoảng trắng đầu/cuối → Lưu → **cắt**. Bãi ghi nhận Q-HKG-196 phần cắt/giữ tiêu đề.
+- **HKG_GME_104, HKG_GME_105, HKG_GME_108, HKG_GME_111, HKG_GME_112, HKG_GME_114, HKG_GME_115, HKG_GME_116, HKG_GME_117:** Kỳ vọng TC đúng (như `tc-data/gme-b.js`).
+- **Hệ quả:** `tc-data/gme-b.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-06.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung / hỏi lại cắt-giữ khoảng trắng.
+
+### D-114 · Confirm list 10 UNCONFIRMED (GME_118/119/120/121/122/123/125/126/127/128) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng TC đúng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_118 … HKG_GME_128 (10 ID trên):** Kỳ vọng TC đúng. `HKG_GME_120` áp D-113 (từ khóa tìm có khoảng trắng đầu/cuối → cắt, ra đúng mẫu).
+- **Hệ quả:** `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-07.json` (+ chỉnh `gme-b.js` GME_120 nếu còn GN cắt/giữ). Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-115 · Confirm list 10 UNCONFIRMED (GME_129…138) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_137:** Dán từ Word (đậm, bảng, ảnh) → **giữ nguyên định dạng Word**. Bãi ghi nhận Q-HKG-197 phần này.
+- **HKG_GME_129, HKG_GME_130, HKG_GME_131, HKG_GME_132, HKG_GME_133, HKG_GME_134, HKG_GME_135, HKG_GME_136, HKG_GME_138:** Kỳ vọng TC đúng (như `tc-data/gme-b.js`).
+- **Hệ quả:** `tc-data/gme-b.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-08.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-116 · Confirm list 10 UNCONFIRMED (GME_139/140/141/147/149/150/151/152/153/154) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng TC đúng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_139, HKG_GME_140, HKG_GME_141, HKG_GME_147, HKG_GME_149, HKG_GME_150, HKG_GME_151, HKG_GME_152, HKG_GME_153, HKG_GME_154:** Kỳ vọng TC đúng (như `tc-data/gme-b.js`).
+- **Hệ quả:** `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-09.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-117 · Confirm list 10 UNCONFIRMED (GME_155 · SDC_05/06/10/60/62/82/83/97/99) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng TC đúng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_GME_155, HKG_SDC_05, HKG_SDC_06, HKG_SDC_10, HKG_SDC_60, HKG_SDC_62, HKG_SDC_82, HKG_SDC_83, HKG_SDC_97, HKG_SDC_99:** Kỳ vọng TC đúng (như `tc-data/gme-b.js` / `sdc-*.js`).
+- **Hệ quả:** `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-10.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-118 · Confirm list 10 UNCONFIRMED (SDC_105/111–116/120/121 · TVT_50) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng TC đúng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_SDC_105, HKG_SDC_111, HKG_SDC_112, HKG_SDC_113, HKG_SDC_114, HKG_SDC_115, HKG_SDC_116, HKG_SDC_120, HKG_SDC_121, HKG_TVT_50:** Kỳ vọng TC đúng (như `tc-data/sdc-*.js` / `tvt-*.js`).
+- **Hệ quả:** `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-11.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-119 · Confirm list 10 UNCONFIRMED (TVT_77/79/86/87/89/90/95/96/97/98) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng TC đúng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_TVT_77, HKG_TVT_79, HKG_TVT_86, HKG_TVT_87, HKG_TVT_89, HKG_TVT_90, HKG_TVT_95, HKG_TVT_96, HKG_TVT_97, HKG_TVT_98:** Kỳ vọng TC đúng (như `tc-data/tvt-*.js`).
+- **Hệ quả:** `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-12.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+
+### D-120 · Confirm list 5 UNCONFIRMED cuối (TVT_99/108/110/111 · DN_05) — 03/12/2026
+- **Ai trả lời:** QA Phuong (chat 03/12/2026) — chốt kỳ vọng; chưa đo lại → `CONFIRMED_NEEDS_MEASUREMENT` (D-106: không PASS giả).
+- **HKG_TVT_108:** Tệp **đã duyệt** → nút «Duyệt» **disabled**. Sau **Hủy duyệt** → nút «Duyệt» bật lại, **duyệt tiếp được**. Bãi ghi nhận Q-HKG-210 phần duyệt lần hai / hủy trên chưa duyệt của case này.
+- **HKG_TVT_99, HKG_TVT_110, HKG_TVT_111, HKG_DN_05:** Kỳ vọng TC đúng (như `tc-data/tvt-b.js` / dn).
+- **Hệ quả:** `tc-data/tvt-b.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-13.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
+- **Ghi chú:** Hết danh sách UNCONFIRMED chờ confirm kỳ vọng (pending confirm = 0).

@@ -1,0 +1,6 @@
+Chức năng báo cáo có bốn tab.
+Báo cáo đến: báo cáo đơn vị khác gửi tới. Trạng thái phía nhận gồm Chưa đọc, Chờ xử lý, Đã đọc, Đã hoàn thành. Dòng chưa đọc có dấu chấm; tab có thể hiện số chưa đọc.
+Tự lập báo cáo: mở thẳng form tạo mới — không phải danh sách. Tab này chỉ hiện nếu tài khoản được phép lập báo cáo.
+Báo cáo đi: danh sách báo cáo đơn vị bạn đã gửi đi.
+Tra cứu báo cáo: tìm rộng hơn trong phạm vi được phép xem — tại đây có thể thấy các trạng thái như nháp, sẵn sàng gửi, đã gửi.
+Tiếp theo, chúng ta thử bộ lọc trên danh sách báo cáo đến.

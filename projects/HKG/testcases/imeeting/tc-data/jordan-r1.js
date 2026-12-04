@@ -331,8 +331,8 @@ module.exports = function apply(sheets) {
       [tPH('PH_135'), 'Xóa phòng đó → Xác nhận', tPH('PH_135')], PENDING('Q-HKG-73', 'xóa thật/mềm') + '; ' + SAN + '; ' + SC_PH, 'ST', 'Business rule', 'checklist 18 · ← LPH_134'),
     c(g4b, 'HKG_PH_136', 'Hai tab cùng xóa một phòng → tab thứ hai báo không còn tồn tại, không lỗi 500', 'P2', PP, TD_MOI + ' · phòng ' + TEN('PH_136'),
       [tPH('PH_136'), 'Tab 1 và tab 2 cùng tìm phòng đó', 'Tab 1: Xóa → Xác nhận', 'Tab 2: Xóa → Xác nhận'], { 4: 'Tab 2 báo không còn tồn tại (ghi nguyên văn), không 5xx; Làm mới không còn dòng' + KHONG_DON('PH_136') }, 'EG', 'Error handling', 'checklist 18 · ← LPH_137'),
-    c(g4b, 'HKG_PH_137', 'Hai tab cùng sửa một phòng — ghi nhận ghi đè hay báo xung đột', 'P3', PP, TD_MOI + ' · phòng ' + TEN('PH_137'),
-      [tPH('PH_137'), 'Tab 1 và tab 2 cùng mở Sửa phòng đó', 'Tab 1: Kinh độ `10` → Lưu', 'Tab 2: Kinh độ `20` → Lưu', 'Làm mới ở tab 1, mở Sửa'], PENDING('Q-HKG-81', 'ghi đè hay báo xung đột') + '; ' + SAN + '; ' + SC_PH, 'EG', 'Business rule', 'checklist 18 · ← LPH_129'),
+    c(g4b, 'HKG_PH_137', 'Hai tab cùng sửa một phòng — phải báo xung đột / tải lại', 'P3', PP, TD_MOI + ' · phòng ' + TEN('PH_137'),
+      [tPH('PH_137'), 'Tab 1 và tab 2 cùng mở Sửa phòng đó', 'Tab 1: Kinh độ `10` → Lưu', 'Tab 2: Kinh độ `20` → Lưu', 'Làm mới ở tab 1, mở Sửa'], 'Tab 2 không được ghi đè im lặng: phải báo bản ghi đã thay đổi / yêu cầu tải lại trang (D-96). Ghi đè im lặng → Failed (L-184/#8923); ' + SAN + '; ' + SC_PH, 'EG', 'Business rule', 'checklist 18 · ← LPH_129 · D-96'),
     c(g4b, 'HKG_PH_138', 'Sửa xóa trống Tên phòng → báo lỗi bắt buộc, không lưu', 'P1', [...PP, '- Nếu HKG_PH_52 Failed/Blocked → case này Blocked (R-22)'], TD_MOI + ' · phòng ' + TEN('PH_138'),
       [tPH('PH_138'), 'Sửa, xóa hết Tên → Lưu'], { 2: 'Cùng lỗi như HKG_PH_52; phòng giữ tên cũ; ' + SC_PH }, 'CL', 'Validation', 'CHPH_111 · ← LPH_123'),
   );

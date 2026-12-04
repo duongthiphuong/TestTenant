@@ -85,7 +85,50 @@ async function linkSurveysViaUI(page, meeting, surveyIds) {
 }
 module.exports.linkSurveysViaUI = linkSurveysViaUI;
 
-/** Tạo phiếu GẮN PHIÊN bằng đúng luồng UI (form Sửa phiên → tab «Phiếu lấy ý kiến» → «Tạo phiếu mới», bật đồng bộ) rồi Lưu phiên. Trả {ok, toasts}. */
+/**
+ * UI Revamp 12/2026: tab Phiếu không còn nút chữ «Tạo phiếu mới».
+ * Empty-state chỉ có nút + trong panel `#rc-tabs-*-panel-meeting-config-voting` → dropdown «Tạo phiếu mới».
+ * Selector ổn định: id kết thúc `-panel-meeting-config-voting` (số rc-tabs động; class `_root_*` CSS-module bỏ).
+ */
+async function clickVotingPlusThenTaoPhieu(page) {
+  // Probe 03/12: button aria-label=«Thêm phiếu lấy ý kiến» trong #rc-tabs-*-panel-meeting-config-voting
+  // (class _root_/_iconButton_ là CSS-module — không dùng cứng).
+  const plusCandidates = [
+    page.locator('[id$="-panel-meeting-config-voting"] button[aria-label="Thêm phiếu lấy ý kiến"]').first(),
+    page.locator('button[aria-label="Thêm phiếu lấy ý kiến"]').filter({ visible: true }).first(),
+    page.locator('[id$="-panel-meeting-config-voting"] > div > div > button').first(),
+    page.locator('[id*="panel-meeting-config-voting"] button').first(),
+    page.locator('.ant-tabs-tabpane-active').locator('button').filter({ has: page.locator('.anticon-plus') }).first(),
+  ];
+  let plusOk = false;
+  for (const btn of plusCandidates) {
+    if (!(await btn.count()) || !(await btn.isVisible().catch(() => false))) continue;
+    await btn.scrollIntoViewIfNeeded().catch(() => null);
+    await btn.click({ timeout: 10000 });
+    plusOk = true;
+    break;
+  }
+  if (!plusOk) throw new Error('TOOL: không thấy nút + «Thêm phiếu lấy ý kiến» (panel meeting-config-voting)');
+  await page.waitForTimeout(900);
+  const menuItem = page
+    .locator('.ant-dropdown:visible [role=menuitem], .ant-dropdown-menu:visible li, .ant-popover:visible [role=menuitem], .ant-dropdown:visible li')
+    .filter({ hasText: /^\s*Tạo phiếu mới\s*$/ })
+    .first();
+  if (await menuItem.count()) {
+    await menuItem.click({ timeout: 8000 });
+  } else {
+    const byText = page.getByText('Tạo phiếu mới', { exact: true }).last();
+    if (!(await byText.count()) || !(await byText.isVisible().catch(() => false))) {
+      throw new Error('TOOL: đã bấm + nhưng không thấy menu «Tạo phiếu mới»');
+    }
+    await byText.click({ timeout: 8000 });
+  }
+  await page.waitForTimeout(2500);
+  return true;
+}
+module.exports.clickVotingPlusThenTaoPhieu = clickVotingPlusThenTaoPhieu;
+
+/** Tạo phiếu GẮN PHIÊN bằng đúng luồng UI (form Sửa phiên → tab «Phiếu lấy ý kiến» → nút + → «Tạo phiếu mới», bật đồng bộ) rồi Lưu phiên. Trả {ok, toasts}. */
 async function createSurveyInMeetingUI(page, meeting, title, { content = 'QA vấn đề 1' } = {}) {
   const out = { toasts: [] };
   const toast = () => page.evaluate(() => [...document.querySelectorAll('.ant-message-notice,.ant-notification-notice')].map((e) => e.innerText.replace(/\s+/g, ' ').trim()));
@@ -93,8 +136,9 @@ async function createSurveyInMeetingUI(page, meeting, title, { content = 'QA v�
   const se = page.locator('input[type=search], input[placeholder*="Tìm" i]').first(); await se.fill(meeting.title); await se.press('Enter'); await page.waitForTimeout(3000);
   await page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: meeting.title }).first().locator('button[aria-label="Sửa"]').first().click(); await page.waitForTimeout(4000);
   await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Phiếu lấy ý kiến\s*$/ }).first().click(); await page.waitForTimeout(2000);
-  await page.getByRole('button', { name: /Tạo phiếu mới/ }).first().click(); await page.waitForTimeout(3000);
-  const d = page.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /Tạo mới phiếu/ }).last();
+  await clickVotingPlusThenTaoPhieu(page);
+  const d = page.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /Tạo mới phiếu|phiếu biểu quyết|phiếu lấy ý kiến/i }).last();
+  if (!(await d.count())) throw new Error('TOOL: bấm + → Tạo phiếu mới nhưng không mở form phiếu');
   await d.locator('input[maxlength="256"]').first().fill(title);
   const duration = d.getByText('Chọn thời gian biểu quyết', { exact: true });
   if (await duration.count()) await duration.click();
@@ -104,11 +148,12 @@ async function createSurveyInMeetingUI(page, meeting, title, { content = 'QA v�
   await d.locator('textarea[id^="q-content"]').first().fill(content);
   await d.locator('.ant-switch').nth(1).click().catch(() => null); await page.waitForTimeout(2500);
   await d.getByRole('button', { name: /Hoàn thành/ }).last().click(); await page.waitForTimeout(2500);
-  out.toasts.push(...await toast()); await page.screenshot({ path: process.env.TEMP + '/c1.png' });
+  out.toasts.push(...await toast()); await page.screenshot({ path: process.env.TEMP + '/c1.png' }).catch(() => null);
   await d.getByRole('button', { name: /^(Hủy|Huỷ)$/ }).last().click().catch(() => null); await page.waitForTimeout(1200);
   await page.getByRole('button', { name: /^(Đồng ý|Xác nhận|OK|Có)$/ }).last().click({ timeout: 1500 }).catch(() => null);
   const pr = page.waitForResponse((r) => r.request().method() === 'PUT' && /meeting-config\/[0-9a-f-]+$/.test(r.url()), { timeout: 30000 }).catch(() => null);
-  await page.getByRole('button', { name: /^\s*Lưu\s*$/ }).last().click();
+  const saveBtn = page.getByRole('button', { name: /^\s*Lưu nháp\s*$/ }).last().or(page.getByRole('button', { name: /^\s*Lưu\s*$/ }).last());
+  await saveBtn.click({ timeout: 10000 });
   const prr = await pr; out.put = prr ? { status: prr.status(), body: (await prr.text().catch((e) => 'ERR ' + e.message)).slice(0, 400) } : 'không có PUT';
   await page.waitForTimeout(1500); out.toasts.push(...await toast()); await page.waitForTimeout(3000);
   out.toasts.push(...await toast());

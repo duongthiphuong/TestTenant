@@ -13,7 +13,8 @@ const HANDLERS = require('./w5-handlers-plp');
 
 const RUN_SEC = process.argv.includes('--security') || process.env.HKG_LANE_SECURITY === '1';
 const SKIP = RUN_SEC ? new Set() : new Set(['HKG_PLP_59', 'HKG_PLP_60', 'HKG_PLP_62', 'HKG_PLP_63']);
-const EXPECT = 'https://hopkhonggiay.ddns.net';
+// UI hiện tại = imeeting (w3-lib.BASE); API vẫn hopkhonggiay. Không ép về hopkhonggiay UI.
+const EXPECT = BASE;
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `w5-plp-${STAMP}`);
 fs.mkdirSync(OUT, { recursive: true });
@@ -68,7 +69,7 @@ function isSec(c) {
 const measured = latestMeasured();
 const ORDER = ['PLP_04', 'PLP_06', 'PLP_09', 'PLP_11', 'PLP_12', 'PLP_13', 'PLP_15', 'PLP_17', 'PLP_18', 'PLP_21', 'PLP_24', 'PLP_25', 'PLP_07', 'PLP_33', 'PLP_03', 'PLP_05', 'PLP_10', 'PLP_14', 'PLP_26', 'PLP_29', 'PLP_30', 'PLP_32', 'PLP_55', 'PLP_51', 'PLP_58', 'PLP_01', 'PLP_02', 'PLP_19', 'PLP_20', 'PLP_22', 'PLP_23', 'PLP_27', 'PLP_28', 'PLP_31', 'PLP_34', 'PLP_37', 'PLP_38', 'PLP_39', 'PLP_40', 'PLP_41', 'PLP_42', 'PLP_43', 'PLP_44', 'PLP_45', 'PLP_49', 'PLP_50', 'PLP_52', 'PLP_53', 'PLP_54', 'PLP_56', 'PLP_57', 'PLP_61', 'PLP_64', 'PLP_65'];
 const ONLY = (process.argv[2] || '').split(',').filter(Boolean);
-const scope = CASES.filter((c) => c.id.startsWith('HKG_PLP_') && !SKIP.has(c.id) && !isSec(c) && (!ONLY.length ? !measured[c.id] : ONLY.includes(c.id)));
+const scope = CASES.filter((c) => c.id.startsWith('HKG_PLP_') && !SKIP.has(c.id) && (RUN_SEC || !isSec(c)) && (!ONLY.length ? !measured[c.id] : ONLY.includes(c.id)));
 const byId = Object.fromEntries(scope.map((c) => [c.id.replace('HKG_', ''), c]));
 const list = [...ORDER.filter((id) => byId[id]).map((id) => byId[id]), ...scope.filter((c) => !ORDER.includes(c.id.replace('HKG_', '')))];
 

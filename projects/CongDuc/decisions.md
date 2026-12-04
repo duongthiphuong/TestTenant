@@ -1,4 +1,4 @@
-# Quyết định đã chốt — CongDuc
+﻿# Quyết định đã chốt — CongDuc
 
 Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thuộc `pending/`.
 
@@ -20,18 +20,18 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Ảnh hưởng:** không cần cảnh báo ⛔ PII môi trường; vẫn không ghi credential / PII vào artifact (`D-04` framework).
 
 ### D-04 · Phạm vi đợt này = thanh toán QR (bán vé + công đức)
-- **Chốt:** 2026-11-18 · QA (Phuong) theo Dev (Minh)
+- **Chốt:** 2026-11-18 · QA (Phuong) theo Dev (Minh) · **xác nhận lại 2026-12-01** (Phuong)
 - **Kết luận:** tập trung test **thanh toán QR** đang áp dụng vào hai chức năng **bán vé** và **công đức**. CMS host / multi-tenant / biên tập **ngoài** đợt này trừ khi QA mở rộng.
 - **Ảnh hưởng:** README §3 · §4.1–4.2; chưa đủ để đóng hết Q-CONGDUC-03 (vẫn thiếu đặc tả đầy đủ / entry URL).
 
 ### D-05 · Mock VietinBank mặc định auto-pay ~3 giây sau khi xuất/tạo QR
-- **Chốt:** 2026-11-18 · Dev (Minh) + đối chiếu mock UI (log «auto-pay sau 3s»; Settings «Tự động thanh toán khi tạo QR»)
-- **Kết luận:** sau khi tạo QR thành công, simulator tự gửi thanh toán/notify; cấu hình hiện ~**3 giây**. Tester vẫn có thể Pay thủ công hoặc đổi kịch bản.
+- **Chốt:** 2026-11-18 · Dev (Minh) + đối chiếu mock UI (log «auto-pay sau 3s»; Settings «Tự động thanh toán khi tạo QR») · **xác nhận lại 2026-12-01** (Phuong theo Minh)
+- **Kết luận:** sau khi tạo QR thành công, simulator tự gửi thanh toán/notify; cấu hình hiện ~**3 giây**. Tester vẫn có thể vào mock xác nhận Pay thủ công hoặc đổi kịch bản.
 - **Ảnh hưởng:** case happy path chờ ≥3s (+ buffer); case lỗi phải **tắt/đổi** auto-pay trước; trả về mặc định sau case (README §7).
 
 ### D-06 · UAT không nối ngân hàng thật — dùng mock VietinBank
-- **Chốt:** 2026-11-18 · Dev (Minh)
-- **Kết luận:** không assert hành vi NH production. Dụng cụ: `https://vietinbank-simulator.ddns.me/` (Pay theo hóa đơn, Balance CK trực tiếp không hóa đơn, kịch bản lỗi, đối soát).
+- **Chốt:** 2026-11-18 · Dev (Minh) · **xác nhận lại 2026-12-01** (Phuong: mock do Minh làm; login `vtb_sim_admin` trong `account.md`)
+- **Kết luận:** không assert hành vi NH production. Dụng cụ: `https://vietinbank-simulator.ddns.me/` (Pay theo hóa đơn/QR sinh từ hóa đơn, Balance CK trực tiếp không hóa đơn, kịch bản lỗi, đối soát).
 - **Ảnh hưởng:** mọi báo cáo thanh toán ghi cả URL CongDuc và URL mock (`E-02`).
 
 ### D-07 · Entry UI bán vé / công đức trên UAT (đo UI 2026-11-18)
@@ -74,11 +74,13 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Kết luận:** file trong `legal_refs/TT-04-2023-TT-BTC.md`. Biên bản họp nháp ghi «NĐ 04/2023» / «Thông tư 25» **không** dùng để assert — NĐ 04/2023/NĐ-CP (lao động) và TT 25/2022/TT-BTC (phí chứng khoán) không phải văn bản công đức.
 - **Ảnh hưởng:** mọi assert pháp lý công đức phải trích điều khoản từ file `legal_refs` (`K-01`).
 
-### D-14 · Product-QC + sandbox đa client cho CCU chuyển tiền
-- **Chốt:** 2026-12-01 · QA (Phuong)
+### D-14 · Gen/run TC trên UAT; CCU trên Product QC (+ sandbox đa client)
+- **Chốt:** 2026-12-01 · QA (Phuong) — đóng Q-CONGDUC-24
 - **Kết luận:**
-  - Host product-QC: `https://congduc-qc.qchub.vn/` — ghi `env: product-qc` (không `prod`). Alias admin: `host_admin_qc`.
-  - Mock vẫn `https://vietinbank-simulator.ddns.me/` nhưng **đa client** — mọi thao tác Pay/Balance/Settings phải chọn Client **Công Đức QC**.
-  - CCU chuyển tiền gồm hai scenario tuần tự: QR/công đức trên product rồi CK trực tiếp trên sandbox; ramp mặc định 1→5→10 VU; báo cáo OBSERVATION (không SLA).
-  - API tạo QR public quan sát trên product-QC: `POST /cong-duc-online/create` (JSON `amount`, `donorName`, …). STK nhận Balance mặc định quan sát: `116002680669`.
-- **Ảnh hưởng:** fingerprint báo cáo bắt buộc có product URL + sandbox URL + tên Client; tooling `automation/ccu-payment/`.
+  - **Gen testcase** và **run-tc** → UAT Lạng Sơn `https://congduclangson.ddns.net/` (tenant QR mặc định `denkycung`) + mock `https://vietinbank-simulator.ddns.me/`
+  - **CCU / performance** → Product QC `https://congduc-qc.qchub.vn/` (`product_qc_admin` / `host_admin_qc`); ghi `env: product-qc` (không `prod`)
+  - Mock CCU **đa client** — mọi thao tác Pay/Balance/Settings phải chọn Client **Công Đức QC**
+  - CCU chuyển tiền gồm hai scenario tuần tự: QR/công đức trên product rồi CK trực tiếp trên sandbox; ramp mặc định 1→5→10 VU; báo cáo OBSERVATION (không SLA)
+  - API tạo QR public quan sát trên product-QC: `POST /cong-duc-online/create` (JSON `amount`, `donorName`, …). STK nhận Balance mặc định quan sát: `116002680669`
+- **Ảnh hưởng:** `NOTES-GEN-RUN.md` · `README.md` §6 · fingerprint `E-02` (product URL + sandbox URL + tên Client khi CCU) · tooling `automation/ccu-payment/`
+

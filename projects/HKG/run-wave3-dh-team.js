@@ -209,7 +209,15 @@ async function main() {
         const tx = await t(ct); const evA = await k.shot(ct, 'HKG_DHP_60', 'sau-ket-thuc-diem-danh');
         await tv.reload({ waitUntil: 'networkidle' }); await tv.waitForTimeout(4500); const tvBtn = await markCard(tv); const tvTx = await t(tv);
         if (k.want('HKG_DHP_60')) k.grade('HKG_DHP_60', { nhanKetThuc: /Kết thúc thời gian điểm danh/.test(tx), anNutNguoiDu: tvBtn === 0 || !/Điểm danh\/Chưa điểm danh/.test(tvTx) }, 'Kết thúc điểm danh → «Kết thúc thời gian điểm danh», ẩn nút điểm danh/báo vắng ở người dự', { actual: `hộp: ${dlg.slice(0, 140)} | nhãn có «Kết thúc thời gian điểm danh»: ${/Kết thúc thời gian điểm danh/.test(tx)} | nút tay của người dự: ${tvBtn}`, evidence: [evA, await k.shot(tv, 'HKG_DHP_60', 'nguoi-du')], notes: '[PENDING Q-HKG-113]' });
-        if (k.want('HKG_DHP_61')) { const r = await proxy(ct, NM.ho, 0); const rt = await rowText(ct, NM.ho); k.note('HKG_DHP_61', `Sau khi kết thúc điểm danh, chu_tri điểm danh hộ: ${r.ok ? 'bấm được' : r.why}; hàng: ${rt.slice(0, 120)}`, { evidence: [await k.shot(ct, 'HKG_DHP_61', 'sau')], notes: '[PENDING Q-HKG-113]' }); }
+        if (k.want('HKG_DHP_61')) {
+          const r = await proxy(ct, NM.ho, 0);
+          const rt = await rowText(ct, NM.ho);
+          // D-94: sau Kết thúc điểm danh → không điểm danh hộ được
+          k.grade('HKG_DHP_61', { khongDiemDanhHo: !r.ok }, 'D-94: sau Kết thúc điểm danh, chu_tri không điểm danh hộ được', {
+            actual: `điểm danh hộ: ${r.ok ? 'bấm được (FAIL)' : r.why}; hàng: ${rt.slice(0, 120)}`,
+            evidence: [await k.shot(ct, 'HKG_DHP_61', 'sau')],
+          });
+        }
       }
     } finally { await R.close(); await k.drop(R.m); }
   });

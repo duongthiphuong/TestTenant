@@ -1,4 +1,4 @@
-# CongDuc — Cổng thông tin / Hạ tầng nội dung đa đơn vị (UAT)
+﻿# CongDuc — Cổng thông tin / Hạ tầng nội dung đa đơn vị (UAT)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **quan sát hệ thống UAT / mock** + **thông tin Dev (Minh)**, **chưa có
@@ -156,19 +156,20 @@ Giữ chỗ — **ngoài phạm vi đợt QR**. Chi tiết trạng thái: Q-CONG
 
 | | |
 |---|---|
-| **Tenant cha (quần thể)** | `https://congduclangson.ddns.net/` (`uat`) |
-| **Tenant con — Đền Kỳ Cùng** | `https://congduclangson.ddns.net/denkycung/` (QR mặc định — D-12) |
+| **Product QC (qchub)** | `https://congduc-qc.qchub.vn/` — brand «Công Đức QC» · single-tenant · alias `product_qc_admin` (2026-12-01) |
+| **Tenant cha (quần thể) — UAT Lạng Sơn** | `https://congduclangson.ddns.net/` (`uat`) |
+| **Tenant con — Đền Kỳ Cùng** | `https://congduclangson.ddns.net/denkycung/` (QR mặc định UAT — D-12) |
 | **Tenant con — Đền mẫu Đồng Đăng** | `https://congduclangson.ddns.net/denmaudongdang` (Penny seed sau — D-12) |
-| **Product-QC (host)** | `https://congduc-qc.qchub.vn/` (`product-qc`, **không** prod) — alias `host_admin_qc` |
-| **Mock ngân hàng** | `https://vietinbank-simulator.ddns.me/` (giả lập — **không** phải NH thật) |
+| **Mock ngân hàng** | `https://vietinbank-simulator.ddns.me/` (`uat` giả lập — **không** phải NH thật) |
 | **Sandbox client (product-QC)** | Chọn Client **Công Đức QC** trước Pay/Balance/Settings (đa client — D-14) |
-| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-CONGDUC-07 · quan hệ Portal ETP: ⚠ Q-CONGDUC-06 · Penny URL: ⚠ Q-CONGDUC-12 |
+| **Hệ khác cùng tồn tại** | ⚠ còn env khác? Q-CONGDUC-07 · quan hệ Portal: ⚠ Q-CONGDUC-06 · Penny: ⚠ Q-CONGDUC-12 |
+| **Env theo loại việc (D-14)** | **Gen + run-tc** → UAT Lạng Sơn + mock · **CCU** → Product QC |
 | Tài khoản | `projects/CongDuc/account.md` (đã `.gitignore`) |
-| **Được mutate dữ liệu** | **CÓ** (`decisions.md` D-02 / D-14 trên product-QC) |
-| **Có dữ liệu thật của người dùng** | **KHÔNG** (`decisions.md` D-03) |
+| **Được mutate dữ liệu** | **CÓ** trên UAT (`decisions.md` D-02) — product QC (CCU): ⚠ xác nhận cùng policy nếu mutate |
+| **Có dữ liệu thật của người dùng** | **KHÔNG** trên UAT (`decisions.md` D-03) — product QC: ⚠ xác nhận trước CCU nặng |
 
-> ⚠ Có **ít nhất 2 URL** phải ghi dấu vân tay báo cáo (`E-02`): CongDuc + mock VietinBank (+ **tên Client** sandbox).
-> Chạy nhầm / quên chọn Client / quên trạng thái kịch bản mock → kết quả thanh toán «hợp lý nhưng sai ngữ cảnh».
+> ⚠ Có **ít nhất 2 URL** phải ghi dấu vân tay báo cáo (`E-02`): CongDuc + mock VietinBank.
+> Chạy nhầm / quên trạng thái kịch bản mock → kết quả thanh toán «hợp lý nhưng sai ngữ cảnh».
 >
 > **Trước gen-testcase / run-tc:** đọc `NOTES-GEN-RUN.md` (domain giữ nguyên + lưu ý TT 04 thu–chi).
 > CCU chuyển tiền product-QC: `projects/CongDuc/automation/ccu-payment/`.
@@ -237,3 +238,4 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 | Nơi lưu cert/ZIP/PFX | `projects/CongDuc/.local/ccu-devices/` (**gitignore**, không commit) |
 | Admin tạo | `https://congduclangson.ddns.net/Admin/Devices` |
 | Cờ dọn | Chỉ xoá khi QA gọi rõ; script cleanup chưa có — xoá tay trên Admin + xoá `.local` |
+

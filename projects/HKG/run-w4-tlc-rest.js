@@ -56,7 +56,7 @@ fs.mkdirSync(path.join(OUT, 'evidence'), { recursive: true });
 const results = [], created = [], CLEAN = [], QUESTIONS = [];
 const san = (s) => String(s || '').replace(/[\w.+-]+@[\w.-]+/g, '<email>');
 const sha = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8' }).stdout.trim();
-const FP = { url: null, expectedUrl: 'https://hopkhonggiay.ddns.net', runId: L.RUN_ID, started: new Date().toISOString(), accounts: ['admin_A'], bundle: null, commit: sha || null, selftest: 'ĐẠT — measurement-integrity 29/29 · bộ chấm 4/4', hygiene: null };
+const FP = { url: null, expectedUrl: L.BASE, runId: L.RUN_ID, started: new Date().toISOString(), accounts: ['admin_A'], bundle: null, commit: sha || null, selftest: 'ĐẠT — measurement-integrity 29/29 · bộ chấm 4/4', hygiene: null };
 const save = () => fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify({ fingerprint: FP, results, cleanup: CLEAN, questions: QUESTIONS }, null, 2), 'utf8');
 function rec(id, status, o = {}) {
   const r = { id, status, ...o, actual: san(o.actual), summary: san(o.summary), time: new Date().toISOString() };
@@ -596,7 +596,7 @@ async function cases() {
   await T('TLC_52', 'P1', async (D, x) => {
     const a = await openAdv(D);
     await x.shot('popup');
-    if (!a.opened) { x.stop('FEATURE', 'Không thấy lối mở popup tìm kiếm nâng cao ở ô Người duyệt tài liệu chung — Spec mismatch TLPH_24, Blocked không Failed'); return; }
+    if (!a.opened) { x.stop('SPEC', 'Không thấy lối mở popup tìm kiếm nâng cao ở ô Người duyệt tài liệu chung — Spec mismatch TLPH_24, Blocked không Failed'); return; }
     const txt = (await a.pop.innerText()).replace(/\s+/g, ' ');
     x.obs(`popup: ${txt.slice(0, 240)}`);
     x.chk('Popup có chế độ Tất cả / Đơn vị / Nhóm', /Tất cả/.test(txt) && /Đơn vị/.test(txt) && /Nhóm/.test(txt), txt.slice(0, 120));
@@ -621,7 +621,7 @@ async function cases() {
     await T(code, pr, async (D, x) => {
       const a = await openAdv(D);
       await x.shot('popup');
-      if (!a.opened) { x.stop('FEATURE', 'Không mở được popup tìm kiếm nâng cao — Spec mismatch, Blocked không Failed'); return; }
+      if (!a.opened) { x.stop('SPEC', 'Không mở được popup tìm kiếm nâng cao — Spec mismatch, Blocked không Failed'); return; }
       const box = a.pop.locator('input').first();
       await box.click(); await box.fill(typed); await D.page.keyboard.press('Enter'); await D.page.waitForTimeout(1500);
       const txt = (await a.pop.innerText()).replace(/\s+/g, ' ');
@@ -1225,7 +1225,7 @@ async function main() {
   BROWSER = await L.chromium.launch({ headless: true });
   ADM = await L.login(BROWSER, 'admin_A');
   FP.url = ADM.page.url().startsWith(L.BASE) ? L.BASE : ADM.page.url();
-  const khop = xacNhanDungHe(FP.url, 'https://hopkhonggiay.ddns.net');
+  const khop = xacNhanDungHe(FP.url, L.BASE);
   if (!khop.khop) throw new Error('E-02 lệch hệ');
   FP.bundle = await ADM.page.evaluate(() => [...document.scripts].map((s) => s.src).filter((s) => /assets\/app-/.test(s))[0] || null).catch(() => null);
   const me = await ADM.api('GET', '/api/account/my-profile');
@@ -1245,15 +1245,18 @@ async function main() {
   console.log('Canary: dựng phiên và mở form Tài liệu…');
   const canary = await seedPub('CANARY');
   const D = Form(ADM.page, canary); D.adm = ADM; D.out = OUT;
+  // UI 25/11+: form full-page /config; nút thêm nhóm là icon «+» cạnh «Tự động duyệt» (không còn chữ «Thêm chủ đề»).
   let add = 0;
   for (let k = 0; k < 2 && !add; k++) {
     await D.open();
     for (let i = 0; i < 6 && !add; i++) {
-      add = await D.dlg().locator('button').filter({ hasText: /Thêm chủ đề/ }).count();
+      const scope = ADM.page.locator('.ant-tabs-tabpane-active, .meeting-page-shell-container, main, body').last();
+      const byText = await scope.locator('button').filter({ hasText: /Thêm chủ đề|Thêm nhóm tài liệu|Thêm nhóm/ }).count();
+      const byPlus = await ADM.page.locator('button').filter({ has: ADM.page.locator('.anticon-plus, [aria-label="plus"]') }).count();
+      add = byText || byPlus;
       if (!add) await ADM.page.waitForTimeout(2000);
     }
   }
-  await cleanupOne(canary);
   if (!add) {
     const evDir = path.join(OUT, 'evidence', 'CANARY'); fs.mkdirSync(evDir, { recursive: true });
     await ADM.page.screenshot({ path: path.join(evDir, 'canary-form.png'), fullPage: true }).catch(() => null);
@@ -1263,12 +1266,14 @@ async function main() {
       buttons: [...document.querySelectorAll('button')].map((b) => b.innerText.replace(/\s+/g, ' ').trim()).filter((t) => t && t.length < 40).slice(0, 30),
     })).catch((e) => ({ err: String(e.message).slice(0, 120) }));
     const safe = JSON.stringify(info).replace(/[\w.+-]+@[\w.-]+/g, '<email>');
-    fs.writeFileSync(path.join(OUT, 'ENV-GATE-FAILED.md'), `# Canary không đạt\n\nMở form Cập nhật phiên không thấy «Thêm chủ đề» sau 2 lần mở.\n\n- URL: ${FP.url}\n- Phiên canary đã dọn: ${canary.id}\n- Quan sát (đã che email): ${safe}\n- Ảnh: evidence/CANARY/canary-form.png\n`, 'utf8');
+    fs.writeFileSync(path.join(OUT, 'ENV-GATE-FAILED.md'), `# Canary không đạt\n\nMở form Cập nhật phiên không thấy nút thêm nhóm/chủ đề (chữ hoặc icon +) sau 2 lần mở.\n\n- URL: ${FP.url}\n- Phiên canary: ${canary.id}\n- Quan sát (đã che email): ${safe}\n- Ảnh: evidence/CANARY/canary-form.png\n`, 'utf8');
     console.error('Canary: KHÔNG ĐẠT', safe.slice(0, 400));
+    await cleanupOne(canary);
     await BROWSER.close();
     process.exit(2);
   }
-  console.log('Cổng môi trường: ĐẠT. Canary form Tài liệu có «Thêm chủ đề». URL', FP.url);
+  await cleanupOne(canary);
+  console.log('Cổng môi trường: ĐẠT. Canary form Tài liệu có nút thêm nhóm (+/Thêm chủ đề). URL', FP.url);
   await cases();
   const vs = kiemVeSinh(results.map((r) => ({ id: r.id, text: (r.actual || r.summary || 'đo ' + r.id + ' ' + (r.time || '')).slice(0, 800) })));
   FP.hygiene = vs.sach ? 'SẠCH' : 'INVALIDATED — ' + vs.tomTat();

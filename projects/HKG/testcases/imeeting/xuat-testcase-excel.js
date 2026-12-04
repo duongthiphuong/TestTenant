@@ -21,7 +21,7 @@ const QC = require('./tc-data/quy-chuan.js');
 const LT = require('./tc-data/log-tay-ado');
 const withLt = (name, data) => data.concat(LT[name] || []);
 const SHEETS = [
-  { name: 'Loại phiên họp', data: TC.lph },
+  { name: 'Loại phiên họp', data: withLt('Loại phiên họp', TC.lph) },
   { name: 'Phòng họp', data: TC.ph },
   { name: 'Khách mời', data: TC.km },
   // Wave 2 Phiên họp — blueprint wave 2 + sửa Jordan W2 #1–#30 + phát sinh #31–#39 (QA chốt 2026-10-07)
@@ -30,25 +30,25 @@ const SHEETS = [
   { name: 'Phiên họp - Vòng đời', data: withLt('Phiên họp - Vòng đời', require('./tc-data/vdp')) },
   // Wave 3 Người tham dự — blueprint wave 3 + sửa Jordan W3 #1–#127 (QA chọn «tất cả» 2026-10-07)
   { name: 'Màn chờ', data: withLt('Màn chờ', require('./tc-data/mc')) },
-  { name: 'Ủy quyền', data: require('./tc-data/uq').concat(require('./tc-data/uq-d105')) },
+  { name: 'Ủy quyền', data: withLt('Ủy quyền', require('./tc-data/uq').concat(require('./tc-data/uq-d105'))) },
   { name: 'Trong phiên - Điều hành', data: require('./tc-data/dhp') },
-  { name: 'Trong phiên - Diễn biến', data: require('./tc-data/dbp') },
+  { name: 'Trong phiên - Diễn biến', data: withLt('Trong phiên - Diễn biến', require('./tc-data/dbp')) },
   // Wave 4 Tài liệu — blueprint wave 4 + khảo sát UI 2026-10-08 + sửa Jordan W4 #1–#117 + phát sinh 28 case (QA chọn «tất cả» 2026-10-08)
   { name: 'Tài liệu phiên - Chủ đề, duyệt', data: require('./tc-data/tlc') },
-  { name: 'Tài liệu phiên - Tệp, nhóm', data: require('./tc-data/tlt') },
+  { name: 'Tài liệu phiên - Tệp, nhóm', data: withLt('Tài liệu phiên - Tệp, nhóm', require('./tc-data/tlt')) },
   { name: 'Quản trị phiên', data: withLt('Quản trị phiên', require('./tc-data/qtp')) },
   { name: 'Trong phiên - Tài liệu', data: require('./tc-data/tlp') },
-  { name: 'Ghi chú & Tài liệu cá nhân', data: require('./tc-data/gcn') },
+  { name: 'Ghi chú & Tài liệu cá nhân', data: withLt('Ghi chú & Tài liệu cá nhân', require('./tc-data/gcn')) },
   // Wave 5 Phiếu — blueprint wave 5 + khảo sát UI 2026-10-08 + sửa Jordan W5 #1–#92 + phát sinh 13 case (QA chọn «tất cả» 2026-10-08)
   { name: 'Mẫu phiếu', data: withLt('Mẫu phiếu', require('./tc-data/mp')) },
   { name: 'Phiếu - Danh sách & form', data: require('./tc-data/plq') },
   { name: 'Phiếu - Biểu quyết & kết quả', data: require('./tc-data/plb').concat(require('./tc-data/plb-d105')) },
   { name: 'Phiếu trong phiên', data: withLt('Phiếu trong phiên', require('./tc-data/plp')) },
   // Wave 6 Giấy mời · Sơ đồ · Kết luận · Thư viện — blueprint wave 6 + khảo sát UI 2026-10-08 + sửa Jordan W6 (QA ủy quyền bỏ cổng — D-30)
-  { name: 'Giấy mời & Email', data: require('./tc-data/gme') },
+  { name: 'Giấy mời & Email', data: withLt('Giấy mời & Email', require('./tc-data/gme')) },
   { name: 'Sơ đồ chỗ ngồi', data: require('./tc-data/sdc') },
   { name: 'Kết luận', data: require('./tc-data/kl') },
-  { name: 'Thư viện tài liệu', data: require('./tc-data/tvt') },
+  { name: 'Thư viện tài liệu', data: withLt('Thư viện tài liệu', require('./tc-data/tvt')) },
   // Wave 7 Đăng nhập · Trang chủ · Lịch họp · Nhắn tin & Hỗ trợ · Phân quyền tổng — blueprint wave 7 + sửa Jordan W7 (QA ủy quyền bỏ cổng — D-30)
   { name: 'Đăng nhập', data: withLt('Đăng nhập', require('./tc-data/dn')) },
   { name: 'Trang chủ', data: withLt('Trang chủ', require('./tc-data/tch')) },

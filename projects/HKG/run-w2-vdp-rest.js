@@ -17,8 +17,10 @@ if (!fs.existsSync(path.join(__dirname, 'account.md'))) {
   process.exit(2);
 }
 const yml = fs.readFileSync(path.join(__dirname, 'testproject.yml'), 'utf8');
-if (!yml.includes('https://hopkhonggiay.ddns.net') || W.BASE !== 'https://hopkhonggiay.ddns.net') {
-  console.error('[Casey] Target thực tế lệch testproject.yml. BASE=' + W.BASE);
+// FE 2026-11+: imeeting.ddns.net (yml liệt kê); không còn khóa cứng hopkhonggiay
+const allowed = [...yml.matchAll(/https:\/\/[^\s"']+/g)].map((m) => m[0].replace(/\/$/, ''));
+if (!allowed.includes(W.BASE.replace(/\/$/, ''))) {
+  console.error('[Casey] Target thực tế lệch testproject.yml. BASE=' + W.BASE + ' · allowed=' + allowed.join(','));
   process.exit(2);
 }
 let commit = 'không đọc được';

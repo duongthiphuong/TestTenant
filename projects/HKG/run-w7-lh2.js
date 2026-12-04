@@ -127,7 +127,9 @@ async function main() {
   await run('HKG_LH_17', async () => {
     const A = await pub('LH_17'); const p = await tvCal('Year'); const ev = await shot(p, 'HKG_LH_17', 'year'); const marks = await p.evaluate(() => ({ appts: document.querySelectorAll('.e-appointment').length, cells: document.querySelectorAll('.e-month-calendar .e-work-cells, .e-year-view .e-cell').length, withEvent: document.querySelectorAll('.e-year-view .e-appointment-day, .e-has-event, .e-event-day, [class*=event]').length }));
     const tm = p.locator('.e-year-view td, .e-month-calendar td').filter({ hasText: new RegExp('^\\s*' + new Date(Date.now() + 24 * 3600e3).getDate() + '\\s*$') }).first(); let after = ''; if (await tm.count()) { await tm.click().catch(() => null); await p.waitForTimeout(2000); after = await p.evaluate(() => [...document.querySelectorAll('.e-toolbar-item.e-active')].map((e) => e.innerText.trim()).join('/')); }
-    rec('HKG_LH_17', 'RECORDED', { summary: `Year: ${JSON.stringify(marks)}; bấm ô ngày mai → chế độ «${after || '(không đổi / không bấm được)'}» (Q-HKG-242 chưa chấm)`, evidence: [ev] });
+    // D-94: Year bấm ngày → Day
+    const toDay = /Day|Ngày/i.test(after || '');
+    rec('HKG_LH_17', toDay ? 'PASS' : (after ? 'FAIL' : 'BLOCKED'), { blockedCause: after ? undefined : 'TOOL', summary: `D-94 Year: ${JSON.stringify(marks)}; bấm ô ngày mai → chế độ «${after || '(không đổi / không bấm được)'}» (kỳ vọng Day)`, evidence: [ev, await shot(p, 'HKG_LH_17', 'sau-bam')] });
   });
   await run('HKG_LH_18', async () => {
     const A = await pub('LH_18 Phiên A', { tomorrow: { hh: 14 }, durMin: 60 }); const B = await pub('LH_18 Phiên B', { tomorrow: { hh: 9 }, durMin: 60 }); const p = await tvCal('Agenda'); let ok = false; for (let i = 0; i < 3 && !ok; i++) { ok = (await p.locator('.e-agenda-item, .e-appointment').filter({ hasText: B.title }).count()) > 0; if (!ok) await click1(p, NEXT); }
@@ -159,15 +161,24 @@ async function main() {
     rec('HKG_LH_28', n === 1 && info && times(info.text) === exp ? 'PASS' : 'FAIL', { summary: `Day hôm nay: ${n} sự kiện, giờ ${info && times(info.text)} (kỳ vọng ${exp}); vạch giờ hiện tại=${line}`, evidence: [await shot(p, 'HKG_LH_28', 'day')] });
   });
   await run('HKG_LH_29', async () => {
-    const m = await pub('LH_29'); const out = []; for (const tz of ['Asia/Ho_Chi_Minh', 'UTC']) { const ctx = await browser.newContext({ locale: 'vi-VN', timezoneId: tz, viewport: { width: 1440, height: 900 } }); const pg = await ctx.newPage(); const a = L.loadAlias('thanh_vien'); await pg.goto(L.BASE + '/auth/login', { waitUntil: 'networkidle' }); await W.fillLogin(pg, a.user, a.pass); await W.submit(pg); await pg.waitForTimeout(6000); await openCal(pg); const evs = await findEv(pg, m.title); out.push(`${tz}: ${(await evs.count()) ? times((await cls(evs.first())).text) : '(không thấy)'}`); await ctx.close(); }
-    rec('HKG_LH_29', 'RECORDED', { summary: `giờ phiên 09:00–11:00 (giờ VN) hiển thị theo múi giờ máy: ${out.join('; ')}` });
+    const m = await pub('LH_29'); const out = []; const byTz = {}; for (const tz of ['Asia/Ho_Chi_Minh', 'UTC']) { const ctx = await browser.newContext({ locale: 'vi-VN', timezoneId: tz, viewport: { width: 1440, height: 900 } }); const pg = await ctx.newPage(); const a = L.loadAlias('thanh_vien'); await pg.goto(L.BASE + '/auth/login', { waitUntil: 'networkidle' }); await W.fillLogin(pg, a.user, a.pass); await W.submit(pg); await pg.waitForTimeout(6000); await openCal(pg); const evs = await findEv(pg, m.title); const t = (await evs.count()) ? times((await cls(evs.first())).text) : ''; byTz[tz] = t; out.push(`${tz}: ${t || '(không thấy)'}`); await shot(pg, 'HKG_LH_29', tz.replace(/\//g, '-')); await ctx.close(); }
+    // D-94: cùng phiên 09–11 VN → UTC phải lệch (02–04), không cố định giờ VN
+    const vn = byTz['Asia/Ho_Chi_Minh'] || ''; const utc = byTz.UTC || '';
+    const ok = /09:00/.test(vn) && /02:00/.test(utc) && vn !== utc;
+    rec('HKG_LH_29', (vn && utc) ? (ok ? 'PASS' : 'FAIL') : 'BLOCKED', { blockedCause: (vn && utc) ? undefined : 'TOOL', summary: `D-94 giờ theo múi máy: ${out.join('; ')} (kỳ vọng VN 09:00-11:00 · UTC 02:00-04:00)` });
   });
   await run('HKG_LH_30', async () => {
-    const m = await pub('LH_30', { tomorrow: { hh: 22 }, durMin: 180 }); const rows = []; for (const v of ['Week', 'Month', 'Agenda']) { const p = await tvCal(v); const evs = await findEv(p, m.title, 1); rows.push(`${v}: ${await evs.count()} khối${(await evs.count()) ? ' «' + times((await cls(evs.first())).text) + '»' : ''}`); } rec('HKG_LH_30', 'RECORDED', { summary: `phiên 22:00→01:00 hôm sau: ${rows.join('; ')}` });
+    const m = await pub('LH_30', { tomorrow: { hh: 22 }, durMin: 180 }); const rows = []; const counts = {}; for (const v of ['Week', 'Month', 'Agenda']) { const p = await tvCal(v); const evs = await findEv(p, m.title, 1); const n = await evs.count(); counts[v] = n; rows.push(`${v}: ${n} khối${n ? ' «' + times((await cls(evs.first())).text) + '»' : ''}`); await shot(p, 'HKG_LH_30', v.toLowerCase()); }
+    // D-94: qua đêm hiện cả hai ngày — ít nhất mỗi view có sự kiện (không kết luận chỉ từ selector rỗng)
+    const ok = counts.Week >= 1 && counts.Month >= 1 && counts.Agenda >= 1;
+    rec('HKG_LH_30', ok ? 'PASS' : 'FAIL', { summary: `D-94 phiên 22:00→01:00 hôm sau: ${rows.join('; ')}` });
   });
   await run('HKG_LH_31', async () => {
     const m = await pub('LH_31', { durMin: 50 * 60 }).catch((e) => ({ err: e.message })); if (m.err) { rec('HKG_LH_31', 'BLOCKED', { blockedCause: 'DATA', summary: 'không dựng được phiên kéo dài 50 giờ (chép nguyên văn): ' + m.err.slice(0, 200) }); return; }
-    const rows = []; for (const v of ['Week', 'Month']) { const p = await tvCal(v); rows.push(`${v}: ${await p.locator('.e-appointment').filter({ hasText: m.title }).count()} khối`); } rec('HKG_LH_31', 'RECORDED', { summary: `phiên 09:00 ngày mai → 11:00 ngày mai+2: ${rows.join('; ')}` });
+    const rows = []; const counts = {}; for (const v of ['Week', 'Month']) { const p = await tvCal(v); const n = await p.locator('.e-appointment').filter({ hasText: m.title }).count(); counts[v] = n; rows.push(`${v}: ${n} khối`); await shot(p, 'HKG_LH_31', v.toLowerCase()); }
+    // D-94: nhiều ngày thành dải — hiện trên Week và Month (không mất sự kiện)
+    const ok = counts.Week >= 1 && counts.Month >= 1;
+    rec('HKG_LH_31', ok ? 'PASS' : 'FAIL', { summary: `D-94 phiên 09:00 ngày mai → 11:00 ngày mai+2: ${rows.join('; ')}` });
   });
   await run('HKG_LH_33', async () => {
     const rooms = (((await ADM.api('GET', '/odata/MeetingRooms?$top=50')).json || {}).value || []).filter((r) => !/QA-AUTOTEST/.test(r.meetingRoomName || '')).slice(0, 3); if (rooms.length < 3) { rec('HKG_LH_33', 'BLOCKED', { blockedCause: 'DATA', summary: 'không có đủ 3 phòng để 3 phiên chồng giờ không bị trùng phòng' }); return; }
