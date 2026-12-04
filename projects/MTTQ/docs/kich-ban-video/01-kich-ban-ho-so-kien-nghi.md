@@ -2,7 +2,7 @@
 
 - **Dự án:** MTTQ — Lắng nghe dân nói (Cao Bằng)
 - **Route:** `/admin/Petitions` · `CreateManual` · chi tiết
-- **File xuất:** `Huong-dan-ho-so-kien-nghi-v1.mp4`
+- **File xuất:** `Huong-dan-ho-so-kien-nghi-phan-1.mp4` · `Huong-dan-ho-so-kien-nghi-phan-2.mp4` · ghép `Huong-dan-ho-so-kien-nghi.mp4`
 - **Alias:** `admin`
 - **YEU-CAU:** `docs/kich-ban-video/YEU-CAU-QUAY-VIDEO.md`
 - **Skill luật:** `.claude/skills/hdsd-kich-ban/references/learnings.md` (mục 1–12) + `SKILL.md` / `do-sau-gioi-thieu.md`
@@ -40,7 +40,7 @@ Nguồn chi tiết: `.claude/skills/hdsd-kich-ban/references/learnings.md`. **S�
 
 ## 2. Bảng kiểm kê form thật (`CreateManual`, probe 2026-12-03)
 
-Nguồn: `output/_v8-form-inventory.json` + `_v8-form-inventory.png` · doc `docs/phanquyen/luong-tiep-nhan-ho-so.md` §1.2.
+Nguồn: form CreateManual đã khóa vào bảng dưới · doc `docs/phanquyen/luong-tiep-nhan-ho-so.md` §1.2.
 
 | # | Nhãn UI | Loại | Bắt buộc | Điều kiện | Lựa chọn / mặc định | Giá trị quay | Ảnh hưởng bước sau |
 |---|---|---|---|---|---|---|---|

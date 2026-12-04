@@ -7,13 +7,15 @@ UAT: `https://ubmattran-caobang.ddns.net` (đối chiếu `account.md` / testpro
 - Viết / sửa kịch bản: `.claude/skills/hdsd-kich-ban/SKILL.md`
 - Quay: `.claude/skills/hdsd-video/SKILL.md` — chỉ sau QA duyệt (`S-06`)
 
-## Clip (đã chốt 2026-12-02)
+## Clip (đã chốt 2026-12-02 · chia HS 2 phần 2026-12-03)
 
-| # | Kịch bản | File xuất |
-|---|---|---|
-| 1 | [01-kich-ban-ho-so-kien-nghi.md](./01-kich-ban-ho-so-kien-nghi.md) | `Huong-dan-ho-so-kien-nghi-v1.mp4` |
-| 2 | [02-kich-ban-bao-cao.md](./02-kich-ban-bao-cao.md) | `Huong-dan-bao-cao-v1.mp4` |
-| 3 | [03-kich-ban-tai-khoan.md](./03-kich-ban-tai-khoan.md) | `Huong-dan-tai-khoan-v1.mp4` |
+| # | Kịch bản | File xuất | Trạng thái |
+|---|---|---|---|
+| 1a | [01-kich-ban-ho-so-kien-nghi.md](./01-kich-ban-ho-so-kien-nghi.md) (P1) | `Huong-dan-ho-so-kien-nghi-phan-1.mp4` | `qa: pending` |
+| 1b | [01b-kich-ban-ho-so-kien-nghi-phan-2.md](./01b-kich-ban-ho-so-kien-nghi-phan-2.md) | `Huong-dan-ho-so-kien-nghi-phan-2.mp4` | `qa: pending` (đã cắt im + outro) |
+| 1 | Ghép P1+P2 | `Huong-dan-ho-so-kien-nghi.mp4` | chờ QA |
+| 2 | [02-kich-ban-bao-cao.md](./02-kich-ban-bao-cao.md) | `Huong-dan-bao-cao-v1.mp4` | nháp |
+| 3 | [03-kich-ban-tai-khoan.md](./03-kich-ban-tai-khoan.md) | `Huong-dan-tai-khoan-v1.mp4` | nháp |
 
 YEU-CAU: [YEU-CAU-QUAY-VIDEO.md](./YEU-CAU-QUAY-VIDEO.md)
 

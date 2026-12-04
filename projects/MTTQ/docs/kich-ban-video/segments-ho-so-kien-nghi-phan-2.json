@@ -1,0 +1,107 @@
+[
+  {
+    "id": "01",
+    "text": "Phần hai hướng dẫn xử lý hồ sơ kiến nghị trên trang chi tiết. Từ chỉnh sửa và phối hợp, chuyển đúng đơn vị, nhập kết quả, đến công khai hồ sơ và công khai kết quả.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 900
+  },
+  {
+    "id": "02",
+    "text": "Chỉnh sửa hồ sơ dùng để sửa thông tin đã lưu.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "03",
+    "text": "Hủy tiếp nhận dùng khi cần dừng tiếp nhận hồ sơ.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "04",
+    "text": "Giao đơn vị phối hợp để thêm đơn vị hỗ trợ trên hồ sơ đang xử lý.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  },
+  {
+    "id": "05",
+    "text": "Bắt đầu chuyển xử lý. Đang bấm gửi Mặt trận Tổ quốc phân loại để hồ sơ sang bước phân loại của Mặt trận Tổ quốc. Chờ trang chi tiết cập nhật đơn vị và trạng thái.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "06",
+    "text": "Hồ sơ đã chuyển. Đơn vị hoặc trạng thái trên trang chi tiết đã đổi.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 700
+  },
+  {
+    "id": "07",
+    "text": "Tiếp tục chuyển sang Hội đồng nhân dân tỉnh. Đang bấm nút chuyển và chờ cập nhật.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "08",
+    "text": "Chuyển tiếp sang Ủy ban nhân dân tỉnh để giao việc xử lý. Đang bấm nút chuyển và chờ cập nhật.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "09",
+    "text": "Ủy ban nhân dân giao sở ngành hoặc đơn vị chuyên môn xử lý. Đang bấm nút giao và chờ trang cập nhật.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "10",
+    "text": "Tại đơn vị xử lý: tiếp nhận hồ sơ, rồi gửi đánh giá kết quả về cấp trên. Đang thao tác tiếp nhận và gửi đánh giá.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "11",
+    "text": "Nhập kết quả giải quyết. Đang mở ô kết quả, gõ nội dung ngắn rồi lưu.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "12",
+    "text": "Phân loại hồ sơ để gắn đúng nhóm trước khi công khai. Đang bấm Phân loại.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "13",
+    "text": "Công khai hồ sơ trên kênh công khai để người dân xem được. Đang bật công tắc Công khai hồ sơ trên trang chi tiết.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "14",
+    "text": "Công khai kết quả sau khi đã có kết quả giải quyết. Đang bật công tắc Công khai kết quả.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "15",
+    "text": "Đã đi từ tiếp nhận, chuyển qua Mặt trận Tổ quốc, Hội đồng nhân dân, Ủy ban nhân dân, đến kết quả và công khai. Xin cảm ơn quý vị đã lắng nghe.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 1000
+  }
+]

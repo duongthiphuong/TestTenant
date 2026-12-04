@@ -1,0 +1,9 @@
+[
+  {
+    "id": "outro",
+    "text": "Xin cảm ơn quý vị đã lắng nghe.",
+    "voice": "Thùy Trang",
+    "speed": 1,
+    "pauseAfterMs": 800
+  }
+]

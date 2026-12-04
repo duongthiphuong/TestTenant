@@ -26,9 +26,14 @@ const PREFIX = path.basename(SEG_FILE, '.json').replace(/^segments-/, '');
 fs.mkdirSync(OUT, { recursive: true });
 const META_PATH = path.join(OUT, `${PREFIX}-segments-meta.json`);
 /** Khi PREFIX đổi (phan-1…), vẫn reuse mp3 + meta từ pack gốc nếu textHash khớp — tránh đốt credit */
-const REUSE_PREFIXES = [PREFIX, 'ho-so-kien-nghi', 'ho-so-kien-nghi-phan-1'].filter(
+const REUSE_PREFIXES = [PREFIX, 'ho-so-kien-nghi', 'ho-so-kien-nghi-phan-1', 'ho-so-kien-nghi-phan-2'].filter(
   (v, i, a) => a.indexOf(v) === i,
 );
+
+function textHash(text) {
+  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex').slice(0, 16);
+}
+
 const prevMetaById = (() => {
   const map = {};
   for (const pref of REUSE_PREFIXES) {
@@ -43,10 +48,22 @@ const prevMetaById = (() => {
   }
   return map;
 })();
-
-function textHash(text) {
-  return crypto.createHash('sha256').update(String(text || ''), 'utf8').digest('hex').slice(0, 16);
-}
+/** Reuse theo textHash khi id đổi (vd phan-2 02 ← full 30) */
+const prevMetaByHash = (() => {
+  const map = {};
+  for (const pref of REUSE_PREFIXES) {
+    const p = path.join(OUT, `${pref}-segments-meta.json`);
+    try {
+      if (!fs.existsSync(p)) continue;
+      const arr = JSON.parse(fs.readFileSync(p, 'utf8'));
+      for (const m of arr || []) {
+        const h = m?.textHash || (m?.text ? textHash(m.text) : null);
+        if (h && !map[h]) map[h] = { ...m, _pref: pref };
+      }
+    } catch (_) {}
+  }
+  return map;
+})();
 
 function isGoodMp3(buf) {
   if (!buf || buf.length < 1000) return false;
@@ -213,14 +230,30 @@ async function createAndDownload(page, context, outFile, text) {
     const outFile = path.join(OUT, `${PREFIX}-${seg.id}.mp3`);
     const th = textHash(seg.text);
     console.log('===', seg.id, seg.text.slice(0, 40));
-    // Copy từ prefix cũ nếu text khớp và file hiện thiếu
+    // Copy từ prefix cũ nếu text khớp (cùng id hoặc cùng textHash) và file hiện thiếu
     if (!fs.existsSync(outFile) || !isGoodMp3(fs.readFileSync(outFile))) {
       const old = prevMetaById[seg.id];
-      const textOk = old && (old.textHash === th || old.text === seg.text);
+      const byHash = prevMetaByHash[th];
+      const textOk = (old && (old.textHash === th || old.text === seg.text)) || !!byHash;
       if (textOk) {
-        for (const pref of REUSE_PREFIXES) {
-          const cand = path.join(OUT, `${pref}-${seg.id}.mp3`);
-          if (cand === outFile) continue;
+        // Ưu tiên file khớp textHash — cấm copy cùng id khi lời thoại khác (phan-2 02 ≠ full 02)
+        const candidates = [];
+        if (byHash?.file) {
+          const f = path.isAbsolute(byHash.file) ? byHash.file : path.join(OUT, path.basename(byHash.file));
+          candidates.push(f);
+          if (byHash.id && byHash._pref) candidates.push(path.join(OUT, `${byHash._pref}-${byHash.id}.mp3`));
+        }
+        if (old && (old.textHash === th || old.text === seg.text)) {
+          if (old.file) {
+            const f = path.isAbsolute(old.file) ? old.file : path.join(OUT, path.basename(old.file));
+            candidates.push(f);
+          }
+          for (const pref of REUSE_PREFIXES) {
+            candidates.push(path.join(OUT, `${pref}-${seg.id}.mp3`));
+          }
+        }
+        for (const cand of candidates) {
+          if (!cand || cand === outFile) continue;
           if (fs.existsSync(cand) && isGoodMp3(fs.readFileSync(cand))) {
             let sr = 0;
             try {
@@ -249,11 +282,13 @@ async function createAndDownload(page, context, outFile, text) {
         );
       } catch (_) {}
       const old = prevMetaById[seg.id];
-      const textOk = old && (old.textHash === th || old.text === seg.text);
+      const byHash = prevMetaByHash[th];
+      const textOk =
+        (old && (old.textHash === th || old.text === seg.text)) || !!byHash || (!old && !byHash);
       if (sr && sr < 40000) {
         console.warn('reject non-EverAI sample_rate', sr, seg.id, '— TTS lại');
         fs.unlinkSync(outFile);
-      } else if (old && !textOk) {
+      } else if (old && !textOk && !byHash) {
         console.warn('stale text', seg.id, '— TTS lại (tiết kiệm: chỉ đoạn này)');
         fs.unlinkSync(outFile);
       } else {
