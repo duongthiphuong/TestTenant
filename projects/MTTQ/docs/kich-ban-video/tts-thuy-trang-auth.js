@@ -125,7 +125,7 @@ async function fillText(page, text) {
   await page.keyboard.insertText(text);
 }
 
-async function createAndDownload(page, context, outFile, text) {
+async function createAndDownload(page, context, outFile, text, speed = 1) {
   await dismissSwal(page);
   await page.evaluate(() => {
     try {
@@ -138,6 +138,7 @@ async function createAndDownload(page, context, outFile, text) {
       const m = document.cookie.match(/csrftoken=([^;]+)/);
       return m ? m[1] : '';
     }));
+  const speedStr = String(Number(speed) > 0 ? Number(speed) : 1);
   const create = await context.request.post('https://www.everai.vn/text-to-speech/create-request', {
     headers: {
       'Content-Type': 'application/json',
@@ -149,7 +150,7 @@ async function createAndDownload(page, context, outFile, text) {
     data: {
       input_text: text,
       audio_type: 'mp3',
-      speed: '1.0',
+      speed: speedStr,
       pitch: '1.0',
       volume: '100',
       bitrate: '128 kbps',
@@ -314,7 +315,7 @@ async function createAndDownload(page, context, outFile, text) {
       const text = seg.text + (attempt > 1 ? ' ' : '');
       if (fs.existsSync(outFile)) fs.unlinkSync(outFile);
       try {
-        await createAndDownload(page, context, outFile, text);
+        await createAndDownload(page, context, outFile, text, seg.speed ?? 1);
       } catch (e) {
         if (e.code === 429 || /RATE_LIMIT|429|giới hạn/i.test(String(e.message || e))) {
           const waitMs = Math.min(120000, 15000 * attempt);

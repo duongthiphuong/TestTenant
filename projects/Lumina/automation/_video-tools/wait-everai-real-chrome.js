@@ -11,8 +11,10 @@ const path = require('path');
 const http = require('http');
 
 const STATE = path.join(__dirname, 'everai-auth.json');
-const PROFILE = path.join(__dirname, 'everai-chrome-ud');
-const PORT = 9333;
+const PROFILE = process.env.EVERAI_CHROME_UD
+  ? path.resolve(process.env.EVERAI_CHROME_UD)
+  : path.join(__dirname, 'everai-chrome-ud');
+const PORT = Number(process.env.EVERAI_CDP_PORT || 9333);
 const WAIT_MS = 20 * 60 * 1000;
 
 function findChrome() {

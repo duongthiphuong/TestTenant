@@ -40,6 +40,7 @@ PROBE-*.json
 **/everai-auth.json
 **/everai-auth.json.bak*
 **/everai-chrome-ud/
+**/everai-chrome-ud-*/
 **/everai-profile/
 **/everai-profile-*/
 # HDSD raw/render nặng — không commit mp4/webm/mp3 tạm

@@ -1,51 +1,324 @@
 [
   {
     "id": "01",
-    "text": "Sau đây là hướng dẫn lập báo cáo trên hệ thống.",
+    "text": "Xin chào. Video này hướng dẫn chức năng Báo cáo trên hệ thống Lắng nghe dân nói.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 400
+    "speed": 0.9,
+    "pauseAfterMs": 900
   },
   {
     "id": "02",
-    "text": "Mở menu Báo cáo.",
+    "text": "Bạn sẽ biết cách mở hộp thư báo cáo, lọc và xem báo cáo, lập báo cáo theo hai cách, gửi báo cáo, rồi xem và tải tệp trên trang chi tiết.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 500
+    "speed": 0.9,
+    "pauseAfterMs": 1000
   },
   {
     "id": "03",
-    "text": "Bấm lập báo cáo mới.",
+    "text": "Sau khi đăng nhập trang quản trị dành cho cán bộ…",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 400
+    "speed": 0.9,
+    "pauseAfterMs": 700
   },
   {
     "id": "04",
-    "text": "Chọn đơn vị nhận và điền thông tin bắt buộc. Đang nhập yêu cầu trên form.",
+    "text": "…nhìn cột menu bên trái, rồi chọn mục Báo cáo.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 800
+    "speed": 0.9,
+    "pauseAfterMs": 1000
   },
   {
     "id": "05",
-    "text": "Gửi báo cáo để phê duyệt.",
+    "text": "Màn hình mặc định mở tab Báo cáo đến. Đây là các báo cáo đơn vị khác gửi tới đơn vị của bạn.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 600
+    "speed": 0.9,
+    "pauseAfterMs": 1100
   },
   {
     "id": "06",
-    "text": "Kiểm trạng thái báo cáo đã gửi trên danh sách hoặc chi tiết.",
+    "text": "Bạn chỉ nhìn thấy báo cáo thuộc đơn vị mình, hoặc được gửi tới đơn vị mình.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 500
+    "speed": 0.9,
+    "pauseAfterMs": 1000
   },
   {
     "id": "07",
-    "text": "Đó là các bước lập và gửi báo cáo. Xin cảm ơn quý vị đã theo dõi.",
+    "text": "Chức năng báo cáo có bốn tab. Hãy nhìn hàng tab phía trên.",
     "voice": "Thùy Trang",
-    "speed": 1.0,
-    "pauseAfterMs": 400
+    "speed": 0.9,
+    "pauseAfterMs": 900
+  },
+  {
+    "id": "08",
+    "text": "Tab Báo cáo đến: nhận báo cáo từ đơn vị khác. Trạng thái phía nhận gồm Chưa đọc, Chờ xử lý, Đã đọc, và Đã hoàn thành. Dòng chưa đọc có dấu chấm.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "09",
+    "text": "Tab Tự lập báo cáo: mở thẳng form tạo mới, không phải danh sách. Tab này chỉ hiện nếu tài khoản được phép lập báo cáo.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "10",
+    "text": "Tab Báo cáo đi: danh sách báo cáo đơn vị bạn đã gửi đi.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "11",
+    "text": "Tab Tra cứu báo cáo: tìm rộng hơn trong phạm vi được phép xem. Tại đây có thể thấy các trạng thái như nháp, sẵn sàng gửi, đã gửi.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "12",
+    "text": "Tiếp theo, chúng ta quay lại tab Báo cáo đến để thử bộ lọc.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 900
+  },
+  {
+    "id": "13",
+    "text": "Để tìm nhanh, dùng vùng Lọc phía trên danh sách. Chuột đang chỉ vùng lọc này.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "14",
+    "text": "Trước hết, mở ô Trạng thái. Trong danh sách có Chưa đọc, Chờ xử lý, Đã đọc, và Đã hoàn thành. Bây giờ chọn Chưa đọc.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1400
+  },
+  {
+    "id": "15",
+    "text": "Tiếp theo, mở ô Mẫu báo cáo. Chọn một mẫu, ví dụ Tổng hợp.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "16",
+    "text": "Mở ô Đơn vị lập. Chọn một đơn vị trong danh sách.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "17",
+    "text": "Chọn khoảng thời gian. Đặt Từ ngày và Đến ngày trong kỳ cần xem.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "18",
+    "text": "Ở bước này có thể để trống từ khóa. Chuột đang chỉ ô từ khóa.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "19",
+    "text": "Bấm nút Lọc để áp dụng điều kiện vừa chọn.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "20",
+    "text": "Sau khi lọc, nhìn danh sách. Các dòng hiện ra phải đúng trạng thái Chưa đọc, đúng mẫu và đơn vị lập vừa chọn, nằm trong khoảng thời gian đã chọn. Như vậy bộ lọc đang hoạt động đúng.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1400
+  },
+  {
+    "id": "21",
+    "text": "Muốn về danh sách mặc định, bấm Xóa bộ lọc.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "22",
+    "text": "Ở cột thao tác, bấm Xem trên một dòng để mở trang Chi tiết báo cáo.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "23",
+    "text": "Tại đây bạn đọc tiêu đề, mẫu, kỳ, trạng thái, tệp đính kèm và nội dung. Các nút thao tác, nếu có quyền, nằm phía trên bên phải.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "24",
+    "text": "Kéo xuống mục Tệp đính kèm.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "25",
+    "text": "Nếu có tệp, dùng nút Xem hoặc Tải xuống để lưu về máy. Trong video hướng dẫn, chúng ta chỉ chỉ vào nút, không tải thật.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "26",
+    "text": "Quy tắc tệp: Word, Excel hoặc PDF. Tối đa mười tệp. Mỗi tệp không quá mười megabyte.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "27",
+    "text": "Có hai cách lập báo cáo. Cách một: Sinh từ hệ thống. Hệ thống lấy dữ liệu hồ sơ và tạo nội dung giúp bạn.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "28",
+    "text": "Mở tab Tự lập báo cáo. Giữ chế độ Sinh từ hệ thống.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "29",
+    "text": "Nhập tiêu đề. Đây là ô bắt buộc.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "30",
+    "text": "Chọn Đơn vị báo cáo.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "31",
+    "text": "Chọn Mẫu báo cáo, ví dụ Tổng hợp.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "32",
+    "text": "Chọn khoảng thời gian cho báo cáo.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1000
+  },
+  {
+    "id": "33",
+    "text": "Thu hẹp hồ sơ: mở Cấp xử lý và chọn một giá trị.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "34",
+    "text": "Mở Lĩnh vực và chọn lĩnh vực.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "35",
+    "text": "Bấm Tạo dự thảo từ dữ liệu hồ sơ. Đợi hệ thống tạo nội dung.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "36",
+    "text": "Hệ thống đã tạo nội dung từ các hồ sơ khớp điều kiện và hiện vùng xem trước. Có thể mở Xem phụ lục chi tiết để xem danh sách hồ sơ trong báo cáo.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1300
+  },
+  {
+    "id": "37",
+    "text": "Khi xong, bấm Lưu nháp nếu chưa gửi, hoặc Hoàn tất khi sẵn sàng gửi. Ở đây ta bấm Hoàn tất để chuẩn bị gửi.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "38",
+    "text": "Cách hai: Upload báo cáo từ thiết bị. Dùng khi bạn đã soạn sẵn file Word, Excel hoặc PDF. Mẫu sẽ lưu là Thủ công.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "39",
+    "text": "Form đổi sang vùng tải tệp. Nhập tiêu đề bắt buộc.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "40",
+    "text": "Chọn đơn vị và kỳ báo cáo. Chọn ít nhất một tệp Word, Excel hoặc PDF.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "41",
+    "text": "Lưu ý: tối đa mười tệp, mỗi tệp không quá mười megabyte. Bắt buộc có tệp đính kèm trước khi gửi. Bấm Hoàn tất để lưu bản sẵn sàng gửi.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "42",
+    "text": "Mở Chi tiết báo cáo do đơn vị bạn vừa lập. Bấm Gửi báo cáo.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1100
+  },
+  {
+    "id": "43",
+    "text": "Trong hộp thoại, chọn một hoặc nhiều đơn vị nhận. Không gửi cho chính đơn vị đang lập. Đóng danh sách đơn vị nhận, rồi bấm Gửi và Đồng ý để xác nhận.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1300
+  },
+  {
+    "id": "44",
+    "text": "Báo cáo xuất hiện ở tab Báo cáo đi phía đơn vị lập. Bên nhận sẽ thấy ở Báo cáo đến.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "45",
+    "text": "Tóm lại: mở Báo cáo từ menu trái. Dùng bốn tab để nhận, lập, theo dõi và tra cứu. Lọc bằng cách chọn đủ điều kiện, bấm Lọc, rồi kiểm tra kết quả.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1200
+  },
+  {
+    "id": "46",
+    "text": "Lập bằng sinh từ hệ thống hoặc upload file. Gửi cho đơn vị nhận. Rồi xem và tải tệp trên chi tiết. Nếu không thấy tab Tự lập hoặc nút Gửi, tài khoản chưa được cấp quyền — hãy liên hệ quản trị hệ thống. Cảm ơn bạn đã theo dõi.",
+    "voice": "Thùy Trang",
+    "speed": 0.9,
+    "pauseAfterMs": 1600
   }
 ]

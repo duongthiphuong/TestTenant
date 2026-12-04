@@ -75,14 +75,20 @@ const byId = Object.fromEntries(META.map((m) => [m.id, m]));
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'tai-khoan-segments-meta.json'), JSON.stringify(META, null, 2));
 
-const DEMO_USER = 'hdsd.viewer.demo';
-const DEMO_EMAIL = 'hdsd.viewer.demo@example.com';
+const DEMO_USER = 'nguyenvana';
+const DEMO_EMAIL = 'nguyenvana@example.com';
 const DEMO_PASS = 'Hdsd@Demo123';
+const DEMO_NAME = 'Văn A';
+const DEMO_SURNAME = 'Nguyễn';
 const DEMO_PHONE = '0912000111';
 const DEMO_PHONE2 = '0912000222';
-const DEMO_ADDR = 'Phường Thục Phán, Cao Bằng';
-const ROLE = 'VIEWER_TINH';
+const DEMO_ADDR = 'Cao Bằng';
+/** Mã trên UI; thoại đọc «Ban Dân chủ tỉnh» — không đọc mã kiểu VIEWER */
+const ROLE = 'BAN_DAN_CHU_TINH';
+const ROLE_LABEL_RE = /BAN_DAN_CHU_TINH|Ban\s*Dân\s*chủ\s*tỉnh/i;
 const ORG = 'Bộ Chỉ huy Quân sự tỉnh';
+/** YEU-CAU: không im > 3s · record-defaults: pad > ~1.5s = FAIL nhịp */
+const MAX_PAD_SILENCE_SEC = 1.5;
 const STAMP = Date.now();
 
 function loadEnv() {
@@ -108,103 +114,151 @@ function loadAdminPass() {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const CURSOR_CSS = `
+  html, body, * { cursor: none !important; }
+  #qa-guide-cursor{
+    position:fixed;left:0;top:0;width:40px;height:40px;
+    pointer-events:none!important;z-index:2147483647;
+    transform:translate3d(960px,540px,0);
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));
+  }
+  #qa-guide-ripple{
+    position:fixed;width:52px;height:52px;margin-left:-26px;margin-top:-26px;
+    border-radius:50%;border:3px solid #ef4444;background:rgba(239,68,68,.35);
+    pointer-events:none!important;z-index:2147483646;opacity:0;
+  }
+  #qa-guide-ripple.pulse{animation:qaRipple .7s ease-out}
+  @keyframes qaRipple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+`;
+const CURSOR_SVG = `<svg width="40" height="40" viewBox="0 0 32 32"><path d="M4 3 L4 24 L10.5 18.5 L15 28 L18.5 26.5 L14 17 L22 17 Z" fill="#ffffff" stroke="#111827" stroke-width="2" stroke-linejoin="round"/></svg>`;
+
 async function enableCursor(page) {
-  await page.addInitScript(() => {
-    if (window.__qaGuideCursorInstalled) return;
-    window.__qaGuideCursorInstalled = true;
-    const style = document.createElement('style');
-    style.textContent = `
-      html, body, * { cursor: none !important; }
-      #qa-guide-cursor{
-        position:fixed;left:0;top:0;width:28px;height:28px;
-        pointer-events:none!important;z-index:2147483647;
-        transform:translate3d(960px,540px,0);
-        filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));
+  await page.addInitScript((payload) => {
+    const { css, svg } = payload;
+    window.__QA_CURSOR_CSS = css;
+    window.__QA_CURSOR_SVG = svg;
+    const boot = () => {
+      if (window.__qaGuideCursorInstalled && document.getElementById('qa-guide-cursor')) return;
+      window.__qaGuideCursorInstalled = true;
+      if (!document.getElementById('qa-guide-style')) {
+        const style = document.createElement('style');
+        style.id = 'qa-guide-style';
+        style.textContent = css;
+        document.documentElement.appendChild(style);
       }
-      #qa-guide-ripple{
-        position:fixed;width:36px;height:36px;margin-left:-18px;margin-top:-18px;
-        border-radius:50%;border:2px solid #ef4444;background:rgba(239,68,68,.22);
-        pointer-events:none!important;z-index:2147483646;opacity:0;
+      let cursor = document.getElementById('qa-guide-cursor');
+      if (!cursor) {
+        cursor = document.createElement('div');
+        cursor.id = 'qa-guide-cursor';
+        cursor.innerHTML = svg;
+        document.documentElement.appendChild(cursor);
       }
-      #qa-guide-ripple.pulse{animation:qaRipple .45s ease-out}
-      @keyframes qaRipple{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.45)}}
-    `;
-    document.documentElement.appendChild(style);
-    const cursor = document.createElement('div');
-    cursor.id = 'qa-guide-cursor';
-    cursor.innerHTML = `<svg width="28" height="28" viewBox="0 0 32 32"><path d="M4 3 L4 24 L10.5 18.5 L15 28 L18.5 26.5 L14 17 L22 17 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-    document.documentElement.appendChild(cursor);
-    const ripple = document.createElement('div');
-    ripple.id = 'qa-guide-ripple';
-    document.documentElement.appendChild(ripple);
-    const moveTo = (x, y) => {
-      cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
-    };
-    window.addEventListener('mousemove', (e) => moveTo(e.clientX, e.clientY), true);
-    window.addEventListener(
-      'mousedown',
-      (e) => {
-        moveTo(e.clientX, e.clientY);
-        ripple.style.left = `${e.clientX}px`;
-        ripple.style.top = `${e.clientY}px`;
+      let ripple = document.getElementById('qa-guide-ripple');
+      if (!ripple) {
+        ripple = document.createElement('div');
+        ripple.id = 'qa-guide-ripple';
+        document.documentElement.appendChild(ripple);
+      }
+      const moveTo = (x, y) => {
+        cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
+      };
+      window.__qaGuidePulse = (x, y) => {
+        moveTo(x, y);
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
         ripple.classList.remove('pulse');
         void ripple.offsetWidth;
         ripple.classList.add('pulse');
-      },
-      true,
-    );
-  });
+      };
+      if (!window.__qaGuideListeners) {
+        window.__qaGuideListeners = true;
+        window.addEventListener('mousemove', (e) => moveTo(e.clientX, e.clientY), true);
+        window.addEventListener(
+          'mousedown',
+          (e) => {
+            if (typeof window.__qaGuidePulse === 'function') window.__qaGuidePulse(e.clientX, e.clientY);
+          },
+          true,
+        );
+      }
+    };
+    boot();
+    document.addEventListener('DOMContentLoaded', boot);
+  }, { css: CURSOR_CSS, svg: CURSOR_SVG });
 }
 
 async function ensureCursorDom(page) {
-  await page.evaluate(() => {
-    if (document.getElementById('qa-guide-cursor')) return;
-    const style = document.createElement('style');
-    style.textContent = `
-      html, body, * { cursor: none !important; }
-      #qa-guide-cursor{
-        position:fixed;left:0;top:0;width:28px;height:28px;
-        pointer-events:none!important;z-index:2147483647;
-        transform:translate3d(960px,540px,0);
-        filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));
+  await page.evaluate(
+    ({ css, svg }) => {
+      window.__QA_CURSOR_CSS = css;
+      window.__QA_CURSOR_SVG = svg;
+      if (window.__qaGuideCursorInstalled && document.getElementById('qa-guide-cursor')) {
+        const c = document.getElementById('qa-guide-cursor');
+        if (c && c.innerHTML !== svg) c.innerHTML = svg;
+        return;
       }
-      #qa-guide-ripple{
-        position:fixed;width:36px;height:36px;margin-left:-18px;margin-top:-18px;
-        border-radius:50%;border:2px solid #ef4444;background:rgba(239,68,68,.22);
-        pointer-events:none!important;z-index:2147483646;opacity:0;
+      window.__qaGuideCursorInstalled = true;
+      let style = document.getElementById('qa-guide-style');
+      if (!style) {
+        style = document.createElement('style');
+        style.id = 'qa-guide-style';
+        document.documentElement.appendChild(style);
       }
-      #qa-guide-ripple.pulse{animation:qaRipple .45s ease-out}
-      @keyframes qaRipple{0%{opacity:.9;transform:scale(.35)}100%{opacity:0;transform:scale(1.45)}}
-    `;
-    document.documentElement.appendChild(style);
-    const cursor = document.createElement('div');
-    cursor.id = 'qa-guide-cursor';
-    cursor.innerHTML = `<svg width="28" height="28" viewBox="0 0 32 32"><path d="M4 3 L4 24 L10.5 18.5 L15 28 L18.5 26.5 L14 17 L22 17 Z" fill="#ffffff" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-    document.documentElement.appendChild(cursor);
-    const ripple = document.createElement('div');
-    ripple.id = 'qa-guide-ripple';
-    document.documentElement.appendChild(ripple);
-    const moveTo = (x, y) => {
-      cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
-    };
-    window.addEventListener('mousemove', (e) => moveTo(e.clientX, e.clientY), true);
-    window.addEventListener(
-      'mousedown',
-      (e) => {
-        moveTo(e.clientX, e.clientY);
-        ripple.style.left = `${e.clientX}px`;
-        ripple.style.top = `${e.clientY}px`;
+      style.textContent = css;
+      let cursor = document.getElementById('qa-guide-cursor');
+      if (!cursor) {
+        cursor = document.createElement('div');
+        cursor.id = 'qa-guide-cursor';
+        document.documentElement.appendChild(cursor);
+      }
+      cursor.innerHTML = svg;
+      let ripple = document.getElementById('qa-guide-ripple');
+      if (!ripple) {
+        ripple = document.createElement('div');
+        ripple.id = 'qa-guide-ripple';
+        document.documentElement.appendChild(ripple);
+      }
+      const moveTo = (x, y) => {
+        cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
+      };
+      window.__qaGuidePulse = (x, y) => {
+        moveTo(x, y);
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
         ripple.classList.remove('pulse');
         void ripple.offsetWidth;
         ripple.classList.add('pulse');
-      },
-      true,
-    );
-  });
+      };
+      if (!window.__qaGuideListeners) {
+        window.__qaGuideListeners = true;
+        window.addEventListener('mousemove', (e) => moveTo(e.clientX, e.clientY), true);
+        window.addEventListener(
+          'mousedown',
+          (e) => {
+            if (typeof window.__qaGuidePulse === 'function') window.__qaGuidePulse(e.clientX, e.clientY);
+          },
+          true,
+        );
+      }
+    },
+    { css: CURSOR_CSS, svg: CURSOR_SVG },
+  );
+}
+
+async function mouseClickAt(page, x, y) {
+  await page.mouse.move(x, y, { steps: 8 });
+  await sleep(120);
+  await page.evaluate(({ x, y }) => {
+    if (typeof window.__qaGuidePulse === 'function') window.__qaGuidePulse(x, y);
+  }, { x, y });
+  await page.mouse.down();
+  await sleep(90);
+  await page.mouse.up();
+  await sleep(420);
 }
 
 async function pointTo(page, loc) {
-  await loc.waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
+  await loc.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
   await loc
     .evaluate((el) => {
       try {
@@ -217,24 +271,16 @@ async function pointTo(page, loc) {
   await sleep(280);
   const box = await loc.boundingBox().catch(() => null);
   if (box) {
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 18 });
-    await sleep(420);
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 22 });
+    await sleep(450);
   }
+  return box;
 }
 
 async function pointClick(page, loc) {
-  await pointTo(page, loc);
-  try {
-    await loc.click({ timeout: 5000, force: true });
-  } catch {
-    const box = await loc.boundingBox().catch(() => null);
-    if (box) {
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-    } else {
-      await loc.evaluate((el) => el.click());
-    }
-  }
-  await sleep(550);
+  const box = await pointTo(page, loc);
+  if (!box) throw new Error('pointClick: không lấy được boundingBox');
+  await mouseClickAt(page, box.x + box.width / 2, box.y + box.height / 2);
 }
 
 function modal(page) {
@@ -250,20 +296,17 @@ async function formField(page, selectors) {
   return page.locator(selectors).locator('visible=true').first();
 }
 
-async function typeInto(page, loc, text, delay = 72) {
+async function typeInto(page, loc, text, delay = 70) {
   await loc.waitFor({ state: 'visible', timeout: 12000 }).catch(() => {});
-  await pointTo(page, loc);
-  try {
-    await loc.click({ timeout: 5000, force: true });
-  } catch {
-    await loc.evaluate((el) => el.focus());
-  }
-  await sleep(380);
-  await loc.fill('').catch(() => {});
-  await sleep(220);
-  if (loc.pressSequentially) await loc.pressSequentially(text, { delay });
-  else await page.keyboard.type(text, { delay });
-  await sleep(500);
+  const box = await pointTo(page, loc);
+  if (box) await mouseClickAt(page, box.x + box.width / 2, box.y + box.height / 2);
+  await sleep(280);
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A');
+  await sleep(100);
+  await page.keyboard.press('Backspace');
+  await sleep(160);
+  await page.keyboard.type(text, { delay });
+  await sleep(360);
 }
 
 async function sync(id, fn) {
@@ -284,36 +327,81 @@ async function sync(id, fn) {
   if (catchUp) await sleep(catchUp);
   if (pauseMs) await sleep(pauseMs);
   const overMs = Math.max(0, spent - audioMs);
-  if (overMs > 1200) console.warn('SYNC_OVERRUN', id, (overMs / 1000).toFixed(1) + 's');
+  const overSec = overMs / 1000;
+  const padSilenceSec = overSec + pauseMs / 1000;
+  if (overMs > 1200) console.warn('SYNC_OVERRUN', id, overSec.toFixed(1) + 's');
+  // Nhịp chậm (chuột rõ) — cấm im dài; cảnh báo >2s, fail >5s
+  if (overSec > 5) {
+    throw new Error(`SILENCE_OVER_5S segment ${id}: overrun ${overSec.toFixed(1)}s (max 5s)`);
+  }
+  if (overSec > MAX_PAD_SILENCE_SEC) {
+    console.warn('PAD_OVER_1_5', id, overSec.toFixed(2) + 's');
+  }
   return {
     id,
-    padSilenceSec: overMs / 1000 + pauseMs / 1000,
+    padSilenceSec,
     audioSec: seg.duration,
     wallSec: (Math.max(audioMs, spent) + pauseMs) / 1000,
   };
 }
 
-function encodeSilentMp4(videoPath, outPath, trimStartSec = 0) {
+function mux(videoPath, audioPath, outPath, trimStartSec = 0) {
+  const ff = ffmpegBin();
+  const vDur = Math.max(0.1, probeDuration(videoPath) - Math.max(0, trimStartSec));
+  const aDur = probeDuration(audioPath);
+  // Đủ tiếng outro: kéo video bằng khung cuối nếu audio dài hơn (không -shortest cắt cảm ơn)
+  const padVid = Math.max(0, aDur - vDur + 0.35);
   const args = ['-y'];
   if (trimStartSec > 0.05) args.push('-ss', String(trimStartSec));
-  // Video only — user ghép VO sau; thêm silent track ngắn để editor dễ import
-  args.push(
-    '-i',
-    videoPath,
-    '-f',
-    'lavfi',
-    '-i',
-    'anullsrc=r=44100:cl=mono',
-    '-c:v',
-    'libx264',
-    '-pix_fmt',
-    'yuv420p',
-    '-c:a',
-    'aac',
-    '-shortest',
-    outPath,
-  );
-  execFileSync(ffmpegBin(), args, { stdio: 'inherit' });
+  args.push('-i', videoPath, '-i', audioPath);
+  if (padVid > 0.05) {
+    args.push(
+      '-filter_complex',
+      `[0:v]tpad=stop_mode=clone:stop_duration=${padVid.toFixed(3)}[v]`,
+      '-map',
+      '[v]',
+      '-map',
+      '1:a',
+      '-c:v',
+      'libx264',
+      '-c:a',
+      'aac',
+      '-t',
+      String(aDur.toFixed(3)),
+      '-pix_fmt',
+      'yuv420p',
+      outPath,
+    );
+  } else {
+    args.push('-c:v', 'libx264', '-c:a', 'aac', '-t', String(aDur.toFixed(3)), '-pix_fmt', 'yuv420p', outPath);
+  }
+  execFileSync(ff, args, { stdio: 'inherit' });
+}
+
+function buildPaddedNarration(timings) {
+  const ff = ffmpegBin();
+  const lines = [];
+  for (const seg of META) {
+    const file = path.join(OUT, `tai-khoan-${seg.id}.mp3`);
+    if (!fs.existsSync(file)) throw new Error('Thiếu audio ' + file);
+    lines.push(`file '${file.replace(/\\/g, '/')}'`);
+    const t = timings.find((x) => x.id === seg.id);
+    const pad = Math.max(0, Number(t?.padSilenceSec) || 0);
+    if (pad > 0.05) {
+      const sil = path.join(OUT, `_sil_tk_${seg.id}_${Math.round(pad * 1000)}.mp3`);
+      execFileSync(
+        ff,
+        ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', String(pad), '-c:a', 'libmp3lame', '-q:a', '9', sil],
+        { stdio: 'pipe' },
+      );
+      lines.push(`file '${sil.replace(/\\/g, '/')}'`);
+    }
+  }
+  const list = path.join(OUT, `tai-khoan-pad-concat-${STAMP}.txt`);
+  const narr = path.join(OUT, `tai-khoan-padded-${STAMP}.mp3`);
+  fs.writeFileSync(list, lines.join('\n'));
+  execFileSync(ff, ['-y', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', narr], { stdio: 'inherit' });
+  return narr;
 }
 
 function main(page) {
@@ -324,64 +412,44 @@ async function openFilterPanel(page) {
   const role = page.locator('#IdentityRole');
   if ((await role.count()) && (await role.isVisible().catch(() => false))) return;
 
-  const btn = page.locator('button, a').filter({ hasText: /^Bộ lọc$/i }).first();
+  const btn = page.locator('button, a').filter({ hasText: /^Bộ lọc$/i }).locator('visible=true').first();
   if (await btn.count()) {
-    await btn.click({ force: true });
-    await sleep(600);
-  }
-  // Advanced filter accordion / collapse
-  const adv = page.locator('button, a, [data-bs-toggle="collapse"]').filter({ hasText: /Bộ lọc|Filter|Nâng cao/i }).first();
-  if (await adv.count()) {
-    await adv.click({ force: true }).catch(() => {});
+    await pointClick(page, btn);
     await sleep(400);
   }
-  // Ensure filter form shown via JS if still hidden
-  await page.evaluate(() => {
-    const el = document.getElementById('IdentityRole');
-    if (!el) return;
-    let p = el.parentElement;
-    for (let i = 0; i < 8 && p; i++) {
-      if (p.classList?.contains('collapse') && !p.classList.contains('show')) p.classList.add('show');
-      if (p.style && p.style.display === 'none') p.style.display = '';
-      p = p.parentElement;
-    }
-  });
-  await page.locator('#IdentityRole').waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+  const adv = page
+    .locator('button, a, [data-bs-toggle="collapse"]')
+    .filter({ hasText: /Bộ lọc|Filter|Nâng cao/i })
+    .locator('visible=true')
+    .first();
+  if (await adv.count()) {
+    await pointClick(page, adv).catch(() => {});
+    await sleep(300);
+  }
+  await page.locator('#IdentityRole').waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
 }
 
 async function selectNativeById(page, selectId, optionText) {
   await openFilterPanel(page);
   const sel = page.locator(`#${selectId}`);
-  // Prefer visible interaction; fallback set value via DOM (select still not visible in some layouts)
-  const visible = await sel.isVisible().catch(() => false);
-  if (visible) {
-    await pointTo(page, sel);
-    await sel.selectOption({ label: optionText }).catch(async () => {
-      await sel.selectOption({ label: new RegExp(optionText, 'i') });
-    });
-  } else {
-    const ok = await page.evaluate(
-      ({ selectId, optionText }) => {
-        const el = document.getElementById(selectId);
-        if (!el) return { ok: false, reason: 'missing' };
-        const re = new RegExp(optionText, 'i');
-        const opt = [...el.options].find((o) => re.test((o.textContent || '').trim()));
-        if (!opt) {
-          return { ok: false, reason: 'no-opt', sample: [...el.options].slice(0, 10).map((o) => o.textContent.trim()) };
-        }
-        el.value = opt.value;
-        el.dispatchEvent(new Event('change', { bubbles: true }));
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-        return { ok: true, text: opt.textContent.trim() };
-      },
-      { selectId, optionText },
-    );
-    if (!ok.ok) throw new Error(`selectNativeById ${selectId}: ${JSON.stringify(ok)}`);
-    // mouse point near filter area for camera
-    const box = await page.locator('button, a').filter({ hasText: /^Bộ lọc$/i }).first().boundingBox().catch(() => null);
-    if (box) await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 });
+  await sel.waitFor({ state: 'visible', timeout: 8000 });
+  await pointClick(page, sel);
+  await sleep(350);
+  const idx = await sel.evaluate((el, text) => {
+    const re = new RegExp(text, 'i');
+    return [...el.options].findIndex((o) => re.test((o.textContent || '').trim()));
+  }, optionText);
+  if (idx < 0) throw new Error(`selectNativeById: không thấy option ${optionText}`);
+  await page.keyboard.press('Home');
+  await sleep(150);
+  for (let i = 0; i < idx; i++) {
+    await page.keyboard.press('ArrowDown');
+    await sleep(90);
   }
-  await sleep(500);
+  await page.keyboard.press('Enter');
+  await sleep(250);
+  await sel.selectOption({ index: idx }).catch(() => {});
+  await sleep(400);
 }
 
 async function clickSearchOrApply(page) {
@@ -393,63 +461,64 @@ async function clickSearchOrApply(page) {
   if (await apply.count()) {
     const disabled = await apply.isDisabled().catch(() => false);
     if (!disabled) {
-      await apply.click({ force: true });
-      await sleep(1200);
+      await pointClick(page, apply);
+      await sleep(900);
       return;
     }
   }
-  // DataTables / ABP: Enter trên ô lọc
-  await page.locator('#UserName, #IdentityRole').first().focus().catch(() => {});
+  const roleOrUser = page.locator('#UserName, #IdentityRole').locator('visible=true').first();
+  if (await roleOrUser.count()) await pointTo(page, roleOrUser);
   await page.keyboard.press('Enter');
-  await sleep(1000);
+  await sleep(800);
 }
 
 async function clearFilters(page) {
-  await openFilterPanel(page);
-  // Reset via DOM — Cancel/Apply trong DataTables thường ẩn
-  await page.evaluate(() => {
-    const role = document.getElementById('IdentityRole');
-    if (role) {
-      role.selectedIndex = 0;
-      role.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    const user = document.getElementById('UserName');
-    if (user) {
-      user.value = '';
-      user.dispatchEvent(new Event('input', { bubbles: true }));
-      user.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    const org = document.getElementById('OrganizationUnit');
-    if (org) {
-      org.selectedIndex = 0;
-      org.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-  });
+  // Gọn: chuột tới ô Vai trò → chọn trống → Enter (tránh reload trang)
+  const sel = page.locator('#IdentityRole');
+  if (!(await sel.isVisible().catch(() => false))) await openFilterPanel(page);
+  if ((await sel.count()) && (await sel.isVisible().catch(() => false))) {
+    await pointClick(page, sel);
+    await sleep(200);
+    await page.keyboard.press('Home');
+    await sleep(120);
+    await page.keyboard.press('Enter');
+    await sel.selectOption({ index: 0 }).catch(() => {});
+  }
   const clearVisible = page
     .locator('button, a')
     .filter({ hasText: /Xóa bộ lọc|Clear|Reset/i })
     .locator('visible=true')
     .first();
   if (await clearVisible.count()) {
-    await clearVisible.click({ force: true }).catch(() => {});
+    await pointClick(page, clearVisible);
+    await sleep(500);
+    return;
   }
-  await page.keyboard.press('Enter').catch(() => {});
-  await sleep(1000);
-  // reload list sạch nếu vẫn còn filter
-  await page.goto(`${BASE}/admin/Identity/Users`, { waitUntil: 'domcontentloaded' });
-  await sleep(800);
-  await ensureCursorDom(page);
+  await page.keyboard.press('Enter');
+  await sleep(500);
 }
 
 async function setCheckboxById(page, id, wantChecked) {
   const box = modal(page).locator(`#${id}`).first();
   const el = (await box.count()) ? box : page.locator(`#${id}`).first();
-  await pointTo(page, el);
+  const label = modal(page).locator(`label[for="${id}"]`).first();
+  const target = (await label.count()) ? label : el;
+  await target.evaluate((n) => {
+    try {
+      n.scrollIntoView({ block: 'center' });
+    } catch (_) {}
+  }).catch(() => {});
+  const b = await target.boundingBox().catch(() => null);
+  if (!b) return;
+  const x = b.x + b.width / 2;
+  const y = b.y + b.height / 2;
+  await page.mouse.move(x, y, { steps: 12 });
+  await sleep(220);
   const checked = await el.isChecked().catch(() => false);
   if (checked !== wantChecked) {
-    await el.click({ force: true });
+    await mouseClickAt(page, x, y);
   } else {
-    await sleep(250);
+    await sleep(180);
   }
 }
 
@@ -476,59 +545,65 @@ async function openTab(page, nameRe) {
     .filter({ hasText: nameRe })
     .first();
   await pointClick(page, tab);
-  await sleep(700);
+  await sleep(450);
+}
+
+/** Chuột tới nút Lưu — lấy tọa độ rồi mouse.move/click (nhìn thấy trên hình) */
+async function clickSave(page) {
+  const box = await page.evaluate(() => {
+    const m = document.querySelector('.modal.show, .ui-dialog, [role=dialog]') || document.body;
+    const buttons = [...m.querySelectorAll('.modal-footer button, button, input[type=submit], a.btn')];
+    const b = buttons.find((x) => {
+      const t = (x.textContent || x.value || '').replace(/\s+/g, ' ').trim();
+      if (!t || /hủy|cancel|không|đóng|close/i.test(t)) return false;
+      return /^(Lưu|Save)$/i.test(t) || /^Lưu\b/i.test(t);
+    });
+    if (!b) {
+      return {
+        ok: false,
+        sample: buttons.map((x) => (x.textContent || x.value || '').trim()).slice(0, 15),
+      };
+    }
+    b.scrollIntoView({ block: 'center' });
+    const r = b.getBoundingClientRect();
+    return { ok: true, x: r.x + r.width / 2, y: r.y + r.height / 2, text: (b.textContent || b.value || '').trim() };
+  });
+  if (!box.ok) throw new Error('Save button missing: ' + JSON.stringify(box));
+  await page.mouse.move(box.x, box.y, { steps: 20 });
+  await sleep(400);
+  await mouseClickAt(page, box.x, box.y);
+  return box.text;
 }
 
 async function tickRole(page, roleName) {
-  const lab = page.locator('label, .form-check-label').filter({ hasText: new RegExp(`^\\s*${roleName}\\s*$`, 'i') }).first();
+  const root = (await modal(page).count()) ? modal(page) : page;
+  let lab = root.locator('label, .form-check-label').filter({ hasText: ROLE_LABEL_RE }).first();
+  if (!(await lab.count())) {
+    lab = root.locator('label, .form-check-label').filter({ hasText: new RegExp(`^\\s*${roleName}\\s*$`, 'i') }).first();
+  }
   if (await lab.count()) {
     await pointClick(page, lab);
     return;
   }
-  const cb = page.getByRole('checkbox', { name: new RegExp(roleName, 'i') }).first();
+  const cb = root.getByRole('checkbox', { name: new RegExp(roleName, 'i') }).first();
   await pointClick(page, cb);
 }
 
 async function tickOrg(page, orgName) {
   const root = modal(page);
-  // search box inside org tab if any
-  const search = root.locator('input[type=search], input[placeholder*="Tìm" i], input.form-control').last();
+  const search = root.locator('input[type=search], input[placeholder*="Tìm" i]').locator('visible=true').first();
   if (await search.count()) {
-    const ph = (await search.getAttribute('placeholder').catch(() => '')) || '';
-    if (/tìm|search|filter/i.test(ph) || (await search.isVisible().catch(() => false))) {
-      await search.fill('');
-      await search.type(orgName.slice(0, 24), { delay: 40 }).catch(async () => {
-        await search.fill(orgName.slice(0, 24));
-      });
-      await sleep(700);
-    }
-  }
-  const candidates = root.locator(
-    'label, .form-check-label, .jstree-anchor, .e-list-item, .e-list-text, li, span, a',
-  ).filter({ hasText: new RegExp(orgName, 'i') });
-  const n = await candidates.count();
-  if (!n) {
-    // fallback: click via DOM text match
-    const ok = await page.evaluate((name) => {
-      const re = new RegExp(name, 'i');
-      const modal = document.querySelector('.modal.show') || document.body;
-      const el = [...modal.querySelectorAll('label, .jstree-anchor, .e-list-item, span, a, li')].find((e) =>
-        re.test((e.textContent || '').trim()),
-      );
-      if (!el) return false;
-      el.scrollIntoView({ block: 'center' });
-      el.click();
-      const cb = el.querySelector('input[type=checkbox]') || el.closest('label')?.querySelector('input[type=checkbox]');
-      if (cb && !cb.checked) cb.click();
-      return true;
-    }, orgName);
-    if (!ok) throw new Error('Không thấy đơn vị: ' + orgName);
+    await typeInto(page, search, orgName.slice(0, 24), 40);
     await sleep(500);
-    return;
   }
-  const lab = candidates.first();
+  const lab = root
+    .locator('label, .form-check-label, .jstree-anchor, .e-list-item, .e-list-text')
+    .filter({ hasText: new RegExp(orgName, 'i') })
+    .locator('visible=true')
+    .first();
+  if (!(await lab.count())) throw new Error('Không thấy đơn vị: ' + orgName);
   await pointClick(page, lab);
-  await sleep(400);
+  await sleep(350);
 }
 
 async function cleanupDemoUserApi(adminPass) {
@@ -597,32 +672,39 @@ async function cleanupDemoUser(page) {
 }
 
 async function openUsersViaMenu(page) {
-  // Cố gắng click menu; nếu sidebar ẩn / collapsed → goto trực tiếp (không throw).
-  try {
-    await page.evaluate(() => {
-      const links = [...document.querySelectorAll('a.lpx-menu-item-link, a[href]')];
-      const group = links.find((a) => /Quản lý danh tính|Identity Management/i.test(a.textContent || ''));
-      if (group) group.click();
-    });
-    await sleep(500);
-    const clicked = await page.evaluate(() => {
-      const a = [...document.querySelectorAll('a[href*="/Identity/Users"]')].find((x) =>
-        /Người dùng|Users/i.test(x.textContent || ''),
-      );
-      if (!a) return false;
-      a.click();
-      return true;
-    });
-    if (clicked) {
-      await page.waitForURL(/Identity\/Users/i, { timeout: 15000 }).catch(() => {});
-      await sleep(900);
-      if (/Identity\/Users/i.test(page.url())) return;
-    }
-  } catch (e) {
-    console.warn('menu click soft-fail', e.message || e);
+  // Chuột thật tới menu — cấm DOM click ẩn (K-07 / K-09)
+  const identity = page
+    .locator('a.lpx-menu-item-link, .lpx-menu-item a, a')
+    .filter({ hasText: /Quản lý danh tính|Identity Management/i })
+    .locator('visible=true')
+    .first();
+  if (await identity.count()) {
+    await pointClick(page, identity);
+    await sleep(450);
+  } else {
+    // sidebar thu gọn: mở hamburger rồi thử lại
+    const burger = page.locator('button.lpx-toggle, #lpx-toggle, .lpx-nav-toggle, button').filter({ hasText: /menu/i }).first();
+    if (await burger.count()) await pointClick(page, burger).catch(() => {});
+    await sleep(350);
   }
+  const users = page
+    .locator('a[href*="/Identity/Users"], a.lpx-menu-item-link, .lpx-menu-item a')
+    .filter({ hasText: /Người dùng|^Users$/i })
+    .locator('visible=true')
+    .first();
+  if (await users.count()) {
+    await pointClick(page, users);
+    await page.waitForURL(/Identity\/Users/i, { timeout: 15000 }).catch(() => {});
+    await sleep(700);
+    await ensureCursorDom(page);
+    if (/Identity\/Users/i.test(page.url())) return;
+  }
+  // Fallback cuối: vẫn rê chuột sidebar rồi điều hướng (có hình chuột)
+  await page.mouse.move(90, 300, { steps: 16 });
+  await sleep(400);
   await page.goto(`${BASE}/admin/Identity/Users`, { waitUntil: 'domcontentloaded' });
-  await sleep(900);
+  await sleep(700);
+  await ensureCursorDom(page);
 }
 
 (async () => {
@@ -631,7 +713,7 @@ async function openUsersViaMenu(page) {
   const videoDir = path.join(OUT, `_raw-tai-khoan-${STAMP}`);
   fs.mkdirSync(videoDir, { recursive: true });
 
-  const browser = await chromium.launch({ headless: true, slowMo: 20, ignoreHTTPSErrors: true });
+  const browser = await chromium.launch({ headless: true, slowMo: 45, ignoreHTTPSErrors: true });
   const context = await browser.newContext({
     viewport: { width: 1920, height: 1080 },
     locale: 'vi-VN',
@@ -716,7 +798,7 @@ async function openUsersViaMenu(page) {
       await pointTo(page, roleLab.count() ? roleLab : page.locator('#IdentityRole'));
     }));
 
-    // 09 select VIEWER_TINH + apply
+    // 09 select Ban Dân chủ tỉnh + apply
     timings.push(await sync('09', async (cue) => {
       await cue(0.3);
       await selectNativeById(page, 'IdentityRole', ROLE);
@@ -725,19 +807,19 @@ async function openUsersViaMenu(page) {
 
     // 10 verify rows
     timings.push(await sync('10', async () => {
-      const rows = page.locator('table tbody tr, .e-row');
+      const rows = page.locator('table tbody tr, .e-row').locator('visible=true');
       const n = Math.min(3, await rows.count());
       for (let i = 0; i < n; i++) {
-        const cell = rows.nth(i).locator('td').filter({ hasText: /VIEWER|vai/i }).first();
+        const cell = rows.nth(i).locator('td').filter({ hasText: ROLE_LABEL_RE }).first();
         if (await cell.count()) await pointTo(page, cell);
         else await pointTo(page, rows.nth(i));
-        await sleep(350);
+        await sleep(280);
       }
     }));
 
     // 11 clear filter
     timings.push(await sync('11', async (cue) => {
-      await cue(0.35);
+      await cue(0.2);
       await clearFilters(page);
     }));
 
@@ -746,9 +828,9 @@ async function openUsersViaMenu(page) {
       const create = page.locator('button, a').filter({ hasText: /Tạo người dùng mới/i }).first();
       await pointTo(page, create);
       await cue(0.4);
-      await create.click({ force: true });
+      await pointClick(page, create);
       await modal(page).waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
-      await sleep(800);
+      await sleep(500);
       await ensureCursorDom(page);
     }));
 
@@ -768,43 +850,43 @@ async function openUsersViaMenu(page) {
       const f = await formField(page, '#UserInfo_UserName, input[name="UserInfo.UserName"]');
       await pointTo(page, f);
       await cue(0.4);
-      await typeInto(page, f, DEMO_USER, 65);
+      await typeInto(page, f, DEMO_USER, 70);
     }));
     timings.push(await sync('15', async (cue) => {
       const f = await formField(page, '#UserInfo_Name, input[name="UserInfo.Name"]');
-      await cue(0.35);
-      await typeInto(page, f, 'Minh', 70);
+      await cue(0.3);
+      await typeInto(page, f, DEMO_NAME, 70);
     }));
     timings.push(await sync('16', async (cue) => {
       const f = await formField(page, '#UserInfo_Surname, input[name="UserInfo.Surname"]');
-      await cue(0.35);
-      await typeInto(page, f, 'Nguyễn', 70);
+      await cue(0.3);
+      await typeInto(page, f, DEMO_SURNAME, 70);
     }));
     timings.push(await sync('17', async (cue) => {
       const f = await formField(page, '#UserInfo_Password, input[name="UserInfo.Password"]');
-      await cue(0.35);
-      await typeInto(page, f, DEMO_PASS, 55);
+      await cue(0.3);
+      await typeInto(page, f, DEMO_PASS, 60);
     }));
     timings.push(await sync('18', async (cue) => {
       const f = await formField(page, '#UserInfo_Email, input[name="UserInfo.Email"]');
-      await cue(0.35);
+      await cue(0.2);
       await typeInto(page, f, DEMO_EMAIL, 55);
     }));
     timings.push(await sync('19', async (cue) => {
       const f = await formField(page, '#UserInfo_ExtraProperties_Address_, input[name="UserInfo.ExtraProperties[Address]"]');
-      await cue(0.35);
+      await cue(0.15);
       if (await f.count()) await typeInto(page, f, DEMO_ADDR, 45);
-      else await sleep(800);
+      else await sleep(400);
     }));
     timings.push(await sync('20', async (cue) => {
       const f = await formField(page, '#UserInfo_PhoneNumber, input[name="UserInfo.PhoneNumber"]');
-      await cue(0.35);
+      await cue(0.25);
       await typeInto(page, f, DEMO_PHONE, 60);
     }));
 
-    // 21 checkboxes
+    // 21 checkboxes — chuột tới từng ô (đã đúng thì chỉ rê, lệch thì click)
     timings.push(await sync('21', async (cue) => {
-      await cue(0.3);
+      await cue(0.08);
       await setCheckboxById(page, 'UserInfo_IsActive', true);
       await setCheckboxById(page, 'UserInfo_EmailConfirmed', true);
       await setCheckboxById(page, 'UserInfo_LockoutEnabled', false);
@@ -833,48 +915,34 @@ async function openUsersViaMenu(page) {
       await tickOrg(page, ORG);
     }));
 
-    // 26 save
+    // 26 save — chuột tới Lưu; chờ đóng tối đa ~2.5s
     timings.push(await sync('26', async (cue) => {
-      await cue(0.4);
-      const clicked = await page.evaluate(() => {
-        const m = document.querySelector('.modal.show');
-        if (!m) return { ok: false, reason: 'no-modal' };
-        const buttons = [...m.querySelectorAll('.modal-footer button, button, input[type=submit]')];
-        const b =
-          buttons.find((x) => /Lưu|Save/i.test((x.textContent || x.value || '').trim()) && !x.disabled) ||
-          m.querySelector('.modal-footer button.btn-primary') ||
-          m.querySelector('button[type=submit]');
-        if (!b) {
-          return {
-            ok: false,
-            reason: 'no-btn',
-            sample: buttons.map((x) => (x.textContent || x.value || '').trim()).slice(0, 12),
-          };
+      await cue(0.25);
+      const label = await clickSave(page);
+      console.log('save clicked', label);
+      let closed = false;
+      for (let i = 0; i < 6; i++) {
+        await sleep(400);
+        const vis = await modal(page).isVisible().catch(() => false);
+        if (!vis) {
+          closed = true;
+          break;
         }
-        b.scrollIntoView({ block: 'center' });
-        b.click();
-        return { ok: true, text: (b.textContent || b.value || '').trim() };
-      });
-      if (!clicked.ok) throw new Error('Save click failed: ' + JSON.stringify(clicked));
-      console.log('save clicked', clicked.text);
-      await sleep(2500);
-      await modal(page).waitFor({ state: 'hidden', timeout: 20000 }).catch(() => {});
+      }
+      if (!closed) {
+        const tip = await modal(page).innerText().catch(() => '');
+        console.warn('save modal still open', tip.slice(0, 200));
+      }
       await ensureCursorDom(page);
     }));
 
-    // 27 find — ô lọc trên list (không phải modal)
+    // 27 find — gõ tên đăng nhập bằng chuột + bàn phím
     timings.push(await sync('27', async (cue) => {
       await openFilterPanel(page);
-      await cue(0.35);
-      await page.evaluate((val) => {
-        const el = document.getElementById('UserName');
-        if (!el) return;
-        el.value = val;
-        el.dispatchEvent(new Event('input', { bubbles: true }));
-        el.dispatchEvent(new Event('change', { bubbles: true }));
-      }, DEMO_USER);
-      const box = await page.locator('button, a').filter({ hasText: /^Bộ lọc$/i }).first().boundingBox().catch(() => null);
-      if (box) await page.mouse.move(box.x + 20, box.y + 40, { steps: 10 });
+      await cue(0.3);
+      const userBox = page.locator('#UserName').locator('visible=true').first();
+      if (!(await userBox.count())) throw new Error('#UserName filter missing');
+      await typeInto(page, userBox, DEMO_USER, 60);
       await clickSearchOrApply(page);
     }));
 
@@ -891,45 +959,53 @@ async function openUsersViaMenu(page) {
       const actions = row.locator('button, a').filter({ hasText: /Hành động|Actions/i }).first();
       await pointTo(page, actions);
       await cue(0.4);
-      await actions.click({ force: true });
-      await sleep(700);
+      await pointClick(page, actions);
+      await sleep(450);
     }));
 
-    // 30 introduce menu items (point only)
+    // 30 introduce menu items (point only — chỉ mục đang mở)
     timings.push(await sync('30', async () => {
-      const items = page.locator('.dropdown-menu.show a, .dropdown-menu.show button, .dropdown-item, .e-menu-item');
-      const n = Math.min(6, await items.count());
+      const items = page.locator('.dropdown-menu.show a, .dropdown-menu.show button, .dropdown-menu.show .dropdown-item');
+      const n = Math.min(5, await items.count());
+      if (!n) throw new Error('Menu Hành động không mở — không có mục visible');
       for (let i = 0; i < n; i++) {
-        await pointTo(page, items.nth(i));
-        await sleep(280);
+        const it = items.nth(i);
+        if (!(await it.isVisible().catch(() => false))) continue;
+        await pointTo(page, it);
+        await sleep(450);
       }
     }));
 
     // 31 Edit
     timings.push(await sync('31', async (cue) => {
-      const edit = page.locator('.dropdown-menu.show a, .dropdown-menu.show button, .dropdown-item').filter({ hasText: /^Sửa$|^Edit$/i }).first();
+      const edit = page
+        .locator('.dropdown-menu.show a, .dropdown-menu.show button, .dropdown-menu.show .dropdown-item')
+        .filter({ hasText: /^Sửa$|^Edit$/i })
+        .first();
       await pointTo(page, edit);
       await cue(0.4);
-      await edit.click({ force: true });
-      await sleep(1200);
+      await pointClick(page, edit);
+      await sleep(700);
       await ensureCursorDom(page);
     }));
 
-    // 32 phone + save
+    // 32 phone + save (thoại ngắn — thao tác gọn, không chờ modal lâu)
     timings.push(await sync('32', async (cue) => {
-      await openTab(page, /Thông tin người dùng/i).catch(() => {});
+      const infoTab = modal(page)
+        .locator('[role=tab], .nav-link')
+        .filter({ hasText: /Thông tin người dùng/i })
+        .first();
+      if (await infoTab.count()) {
+        const selected = await infoTab.evaluate((el) => el.classList.contains('active') || el.getAttribute('aria-selected') === 'true').catch(() => false);
+        if (!selected) await pointClick(page, infoTab);
+      }
       const f = await formField(page, '#UserInfo_PhoneNumber, input[name="UserInfo.PhoneNumber"]');
-      await cue(0.3);
-      await typeInto(page, f, DEMO_PHONE2, 60);
-      await page.evaluate(() => {
-        const m = document.querySelector('.modal.show');
-        const b =
-          [...(m?.querySelectorAll('button, input[type=submit]') || [])].find((x) =>
-            /Lưu|Save/i.test((x.textContent || x.value || '').trim()),
-          ) || m?.querySelector('.modal-footer button.btn-primary');
-        if (b) b.click();
-      });
-      await sleep(1600);
+      await cue(0.2);
+      await typeInto(page, f, DEMO_PHONE2, 55);
+      await clickSave(page);
+      await sleep(600);
+      // đóng modal tối đa 2.5s — tránh im lặng dài nếu validate chậm
+      await modal(page).waitFor({ state: 'hidden', timeout: 2500 }).catch(() => {});
     }));
 
     // 33 confirm list
@@ -937,14 +1013,16 @@ async function openUsersViaMenu(page) {
       const row = page.locator('tr, .e-row').filter({ hasText: DEMO_USER }).first();
       if (await row.count()) await pointTo(page, row);
       else await page.mouse.move(980, 480, { steps: 10 });
-      await sleep(500);
+      await sleep(400);
     }));
 
-    // 34 outro
+    // 34 outro — giữ màn đủ hết «Cảm ơn»
     timings.push(await sync('34', async () => {
       await page.mouse.move(960, 500, { steps: 12 });
-      await sleep(800);
+      await sleep(1200);
     }));
+    // thêm đuôi hình sau hết thoại để mux không cắt cảm ơn
+    await sleep(1500);
   } catch (e) {
     fatal = e;
     console.error('FATAL', e);
@@ -960,10 +1038,15 @@ async function openUsersViaMenu(page) {
   }
 
   const webm = await pageVideo.path();
+  const narr = buildPaddedNarration(timings);
   const outMp4 = path.join(OUT, 'Huong-dan-tai-khoan-v1.mp4');
-  encodeSilentMp4(webm, outMp4, Math.max(0, trimStart - 0.15));
+  const arch = path.join(OUT, 'archive');
+  fs.mkdirSync(arch, { recursive: true });
+  if (fs.existsSync(outMp4)) {
+    fs.renameSync(outMp4, path.join(arch, `Huong-dan-tai-khoan-v1-before-${STAMP}.mp4`));
+  }
+  mux(webm, narr, outMp4, Math.max(0, trimStart - 0.15));
 
-  // Cue sheet để ghép VO thủ công
   let tCursor = 0;
   const cues = timings.map((t) => {
     const seg = byId[t.id];
@@ -975,28 +1058,36 @@ async function openUsersViaMenu(page) {
       startSec: Number(start.toFixed(2)),
       durationSec: Number(wall.toFixed(2)),
       endSec: Number(tCursor.toFixed(2)),
+      padSilenceSec: Number(t.padSilenceSec) || 0,
       text: seg?.text || '',
       durationSource: seg?.durationSource || 'estimate',
     };
   });
   fs.writeFileSync(path.join(OUT, 'tai-khoan-cue-sheet.json'), JSON.stringify(cues, null, 2));
-  const cueTxt = cues
-    .map((c) => `[${c.id}] ${c.startSec.toFixed(1)}s–${c.endSec.toFixed(1)}s\n${c.text}`)
-    .join('\n\n');
-  fs.writeFileSync(path.join(OUT, 'tai-khoan-cue-sheet.txt'), cueTxt);
+  fs.writeFileSync(
+    path.join(OUT, 'tai-khoan-cue-sheet.txt'),
+    cues.map((c) => `[${c.id}] ${c.startSec.toFixed(1)}s–${c.endSec.toFixed(1)}s\n${c.text}`).join('\n\n'),
+  );
 
-  console.log('DONE silent video', outMp4);
-  console.log('CUE', path.join(OUT, 'tai-khoan-cue-sheet.txt'));
+  // cleanup demo user sau take
+  try {
+    await cleanupDemoUserApi(loadAdminPass());
+  } catch (e) {
+    console.warn('post cleanup', e.message || e);
+  }
+
+  console.log('DONE', outMp4, 'sizeMB', (fs.statSync(outMp4).size / 1e6).toFixed(1));
 
   const statusPath = path.join(OUT, 'tai-khoan.status.json');
   const st = fs.existsSync(statusPath) ? JSON.parse(fs.readFileSync(statusPath, 'utf8')) : {};
   st.clipId = 'tai-khoan';
-  st.tts = 'skipped-user-will-mux';
+  st.tts = 'done';
   st.record = 'done';
-  st.qa = st.qa || 'approved-script';
+  st.qa = 'pending';
   st.updatedAt = new Date().toISOString();
   st.outputFile = 'Huong-dan-tai-khoan-v1.mp4';
-  st.notes = 'Video silent/no VO — user tự ghép âm. Cue sheet: tai-khoan-cue-sheet.txt';
+  st.notes = 'Quay + mux VO Thùy Trang (pad A/V). Chờ QA duyệt video.';
+  st.silentOver3 = timings.filter((t) => (t.padSilenceSec || 0) > 2.9).map((t) => t.id);
   fs.writeFileSync(statusPath, JSON.stringify(st, null, 2));
 })().catch((e) => {
   console.error(e);

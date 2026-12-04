@@ -30,8 +30,10 @@ function writeReport(outDir, payload) {
   lines.push('');
   lines.push('## Dấu vân tay môi trường');
   lines.push(`- Product URL: ${fp.productUrl}`);
+  if (fp.entryPath) lines.push(`- Entry: ${fp.entryPath}`);
   lines.push(`- Sandbox URL: ${fp.sandboxUrl}`);
   lines.push(`- Sandbox client: ${fp.sandboxClient}`);
+  if (fp.sandboxClientId) lines.push(`- Sandbox clientId: ${fp.sandboxClientId}`);
   lines.push(`- Penny URL: ${fp.pennyUrl || '(n/a)'}`);
   lines.push(`- env: ${fp.env} (không phải prod)`);
   lines.push(`- Thời điểm: ${fp.time}`);

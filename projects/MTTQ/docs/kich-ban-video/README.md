@@ -14,8 +14,8 @@ UAT: `https://ubmattran-caobang.ddns.net` (đối chiếu `account.md` / testpro
 | 1a | [01-kich-ban-ho-so-kien-nghi.md](./01-kich-ban-ho-so-kien-nghi.md) (P1) | `Huong-dan-ho-so-kien-nghi-phan-1.mp4` | `qa: pending` |
 | 1b | [01b-kich-ban-ho-so-kien-nghi-phan-2.md](./01b-kich-ban-ho-so-kien-nghi-phan-2.md) | `Huong-dan-ho-so-kien-nghi-phan-2.mp4` | `qa: pending` (đã cắt im + outro) |
 | 1 | Ghép P1+P2 | `Huong-dan-ho-so-kien-nghi.mp4` | chờ QA |
-| 2 | [02-kich-ban-bao-cao.md](./02-kich-ban-bao-cao.md) | `Huong-dan-bao-cao-v1.mp4` | nháp |
-| 3 | [03-kich-ban-tai-khoan.md](./03-kich-ban-tai-khoan.md) | `Huong-dan-tai-khoan-v1.mp4` | kịch bản chờ duyệt (`S-06`) |
+| 2 | [HDSD/KICH-BAN-QUAY-BAO-CAO.md](../../HDSD/KICH-BAN-QUAY-BAO-CAO.md) | `Huong-dan-bao-cao-v1.mp4` | `record: done` · take chỉnh chu 46 nhịp + lọc thật · chờ QA duyệt |
+| 3 | [03-kich-ban-tai-khoan.md](./03-kich-ban-tai-khoan.md) | `Huong-dan-tai-khoan-v1.mp4` | `record: done` · đã sửa feedback chuột/vai/user/outro/silence · chờ QA duyệt |
 
 YEU-CAU: [YEU-CAU-QUAY-VIDEO.md](./YEU-CAU-QUAY-VIDEO.md)
 
