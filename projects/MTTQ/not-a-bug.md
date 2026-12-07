@@ -314,6 +314,29 @@ Tuy nhiên, ngày 2026-10-26, Dev Lead (anh Hoàng) xác nhận việc đổi lo
 
 ---
 
+## L-71 · CreateManual cấp tỉnh vào Ủy ban MTTQ — không phải bug (dương tính giả automation)
+
+**Chốt QA:** Phuong, 2026-12-07 · ADO [#9073](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9073) cần đóng/Removed.
+
+**Triệu chứng lúc log:** CreateManual cấp tỉnh → **Đơn vị đang giữ = Ủy ban MTTQ tỉnh** (không vào Ban dân chủ). Đo với `mttq-tinh` và `ban-tinh`.
+
+**Lý do không phải bug:** Script đo tự chọn option đầu của droplist **Đơn vị xử lý chính** (`PrimaryOrganizationUnitId`). UI mặc định để **trống**; option đầu với tài khoản MTTQ/Ban = «Ủy ban MTTQ…» → POST nhét đơn vị đó → holder = Ủy ban MTTQ. Đó là lỗi **dụng cụ đo**, không phải sản phẩm.
+
+**Đối chứng đúng (07/12, để trống Primary như UI):** CreateManual cấp tỉnh với **mọi** tài khoản R-11 được tạo → holder = **Ban dân chủ MTTQ tỉnh**, step B1:
+
+| Vai | Holder |
+|---|---|
+| admin / ADMIN_SUPER / ADMIN_HDND / ADMIN_UBND | Ban dân chủ MTTQ tỉnh |
+| MTTQ_TINH / BAN_TINH / MTTQ_XA (cấp tỉnh) | Ban dân chủ MTTQ tỉnh |
+
+HĐND / UBND / Sở: AccessDenied CreateManual (đúng R-11). Ban xã: login FAIL (ACCOUNT).
+
+**Nhãn:** Automation Issue. Đã sửa `do-chuoi-role` / `chay-chuoi-role` không tự chọn Primary. Gỡ khỏi `BUG-LIST.md`.
+
+Bằng chứng: `results/phanquyen/202612071404-do-holder-createmanual/` · form mặc định `…/202612071404-do-form-default-createmanual/`.
+
+---
+
 ## R-01 đợt 2026-12-02 · Toggle «Công khai kết quả» disabled — không phải bug
 
 **Chốt QA:** Phuong, 2026-12-02 · `D-35`.

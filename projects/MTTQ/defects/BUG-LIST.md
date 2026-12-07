@@ -1,6 +1,6 @@
 ﻿# BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **02/12/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **07/12/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -874,3 +874,5 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Evidence:** `results/doi-sdt-dk-otp/2026-12-02-TONG-HOP-4KT.md` · `results/doi-sdt-dk-otp/2026-12-02-4kt-1796197215683/evidence/DK-BVA-02.png` · `…/DK-DT-01.png` · ảnh tab OTP `probe-ui-*/03-otp-tab.png` · **đã đính #8898:** `03-otp-tab.png` (Cài đặt = 30s) + `DK-BVA-02.png` (Gửi lại 04:57)
 
 **Ghi chú trùng ADO:** #8103 (max 5 OTP/ngày), #8155 (countdown không realtime sau rời màn), #8104 (bổ sung nút Gửi lại) — **khác** triệu chứng «Cài đặt 30s vs chờ ~5 phút».
+
+---
