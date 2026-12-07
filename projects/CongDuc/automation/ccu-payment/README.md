@@ -14,7 +14,7 @@ Prefix: `QA-AUTOTEST-PAY-CCU`. Credential chỉ trong `account.md` (gitignore).
 | `01-qr-cong-duc` | Tạo QR qua bàn tiếp nhận (`confirm-transfer`) |
 | `02-ck-truc-tiep` | CK thẳng STK — tầng L1/L2/L3 |
 | `02b-ck-unmatched` | CK thẳng cố ý không khớp → Unmatched |
-| `03-qr-roi-thanh-toan` | QR bàn tiếp nhận rồi Pay đúng bill (`custCode`/`intentId`) |
+| `03-qr-roi-thanh-toan` | QR rồi thanh toán — **mặc định auto-pay BẬT**; Pay tay chỉ với `--no-autopay` |
 | `03b-double-pay` | Pay 2 lần cùng bill (VU thấp); assert Transactions đúng 1 dòng/`custCode` |
 | `smoke-functional-tiep-nhan` | Smoke chức năng A1–A4 (auto-pay bật/tắt + restore) |
 
@@ -27,7 +27,7 @@ Prefix: `QA-AUTOTEST-PAY-CCU`. Credential chỉ trong `account.md` (gitignore).
 | `spike` | 1-shot đồng thời — **ghi rõ spike**, không gọi là CCU giữ tải |
 | `soak` | Giữ VU + thời lượng (`--soak-minutes`), có think-time |
 
-Tham số: `--rounds` · `--vus` · `--hold-seconds` · `--settle-timeout` · `--poll-interval` · `--autopay` (03) · `--think-time` · `--soak-minutes` · `--skip-window-gate`.
+Tham số: `--rounds` · `--vus` · `--hold-seconds` · `--settle-timeout` · `--poll-interval` · `--no-autopay` (03, tắt auto) · `--think-time` · `--soak-minutes` · `--skip-window-gate`.
 
 ## Outcome
 

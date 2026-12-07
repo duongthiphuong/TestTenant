@@ -1,6 +1,11 @@
 'use strict';
+/**
+ * 03 — Tạo QR rồi chờ thanh toán.
+ * Mặc định: auto-pay BẬT (đúng điều kiện đo CCU sản phẩm QC).
+ * Pay tay chỉ khi truyền --no-autopay.
+ */
 const { runScenario } = require('../lib/runner');
-const { createQrDonation } = require('../lib/product');
+const { createQrDonation, ensureProductSession, clearProductSession } = require('../lib/product');
 const {
   createPayWorkers,
   resolveCustCodeByDonor,
@@ -9,6 +14,7 @@ const {
   openSandboxSession,
 } = require('../lib/sandbox');
 const { enableAutopay, restoreAutopay } = require('../lib/autopay');
+const { waitPennyOnTransactions, countTransactionRowsByMarker } = require('../lib/settle');
 const { txId, uniqueAmountBase } = require('../lib/ids');
 
 let bundle = null;
@@ -16,15 +22,22 @@ let autopaySession = null;
 let autopayBefore = null;
 const inventory = [];
 
+function wantAutopay(opts) {
+  // Mặc định BẬT. Chỉ tắt khi --no-autopay.
+  if (opts && opts.argv && opts.argv.includes('--no-autopay')) return false;
+  if (opts && opts.noAutopay) return false;
+  return true;
+}
+
 runScenario({
   id: '03-qr-roi-thanh-toan',
   name: 'Tạo QR rồi thanh toán đúng bill (correlate custCode/intentId)',
-  ccuLabel: 'OBSERVATION · QR→Pay (ceiling; bỏ chứng minh tiền vào)',
+  ccuLabel: 'OBSERVATION · QR→auto-pay (mặc định bật) · ceiling',
   async setup(cfg, { stepsPlan, runId, opts, settleTimeoutMs, pollIntervalMs }) {
-    const { ensureProductSession } = require('../lib/product');
     await ensureProductSession(cfg);
     const maxVus = Math.max(...stepsPlan);
     bundle = await createPayWorkers(cfg, maxVus);
+    const useAutopay = wantAutopay(opts);
     const ctx = {
       cfg,
       runId,
@@ -33,12 +46,21 @@ runScenario({
       pollIntervalMs,
       browserNote: bundle.note,
       opts,
+      useAutopay,
     };
-    if (opts && opts.autopay) {
-      autopaySession = await openSandboxSession(cfg);
+    autopaySession = await openSandboxSession(cfg);
+    if (useAutopay) {
       const snap = await enableAutopay(cfg, autopaySession.page);
       autopayBefore = snap.before;
-      ctx.autopay = { before: snap.before, afterEnable: snap.after };
+      ctx.autopay = { mode: 'on', before: snap.before, afterEnable: snap.after };
+      if (!snap.after.enabled) {
+        throw new Error('ABORT: yêu cầu auto-pay BẬT nhưng Settings vẫn Tắt sau enableAutopay');
+      }
+    } else {
+      const { disableAutopay } = require('../lib/autopay');
+      const snap = await disableAutopay(cfg, autopaySession.page);
+      autopayBefore = snap.before;
+      ctx.autopay = { mode: 'off', before: snap.before, afterDisable: snap.after };
     }
     return ctx;
   },
@@ -58,6 +80,73 @@ runScenario({
         status: qr.status,
       };
     }
+
+    // --- Nhánh auto-pay (mặc định): lấy custCode sớm (trước khi list Pay bị nuốt) → chờ Transactions ---
+    if (ctx.useAutopay) {
+      await new Promise((r) => setTimeout(r, 400));
+      const resolved = await resolveCustCodeByDonor(ctx.cfg, w, { donorName: id });
+      const markers = [resolved.custCode, qr.code, id].filter(Boolean);
+      let hit = null;
+      let lastCount = null;
+      const timeoutMs = ctx.settleTimeoutMs || 30000;
+      const pollMs = ctx.pollIntervalMs || 2000;
+      const started = Date.now();
+      while (Date.now() - started < timeoutMs) {
+        for (const m of markers) {
+          lastCount = await countTransactionRowsByMarker(ctx.cfg, w, { marker: String(m) });
+          if (lastCount.count >= 1) {
+            hit = { marker: m, ...lastCount };
+            break;
+          }
+        }
+        if (hit) break;
+        await new Promise((r) => setTimeout(r, pollMs));
+      }
+      if (!hit) {
+        inventory.push({ txId: id, intentId: qr.intentId, custCode: resolved.custCode, phase: 'autopay-timeout' });
+        return {
+          ok: false,
+          outcome: 'TIMEOUT',
+          vuIndex: i,
+          txId: id,
+          intentId: qr.intentId,
+          billId: qr.billId,
+          custCode: resolved.custCode || null,
+          autopay: true,
+          reason: `Auto-pay: hết ${timeoutMs}ms chưa thấy dòng Transactions (custCode/code/donor)`,
+          text: lastCount && lastCount.rows ? lastCount.rows.join(' | ') : '',
+          status: 0,
+        };
+      }
+      inventory.push({
+        txId: id,
+        intentId: qr.intentId,
+        custCode: resolved.custCode || hit.marker,
+        outcome: 'OK',
+        autopay: true,
+        txRowCount: hit.count,
+        marker: hit.marker,
+      });
+      return {
+        ok: true,
+        outcome: 'OK',
+        vuIndex: i,
+        txId: id,
+        intentId: qr.intentId,
+        billId: qr.billId,
+        code: qr.code,
+        custCode: resolved.custCode || null,
+        autopay: true,
+        txRowCount: hit.count,
+        settleMarker: hit.marker,
+        tSettled: Date.now(),
+        status: 200,
+        reason: undefined,
+        text: (hit.rows && hit.rows[0]) || '',
+      };
+    }
+
+    // --- Nhánh Pay tay (--no-autopay) ---
     await new Promise((r) => setTimeout(r, 1000));
     const resolved = await resolveCustCodeByDonor(ctx.cfg, w, { donorName: id });
     if (!resolved.custCode) {
@@ -92,38 +181,36 @@ runScenario({
         status: pay.status,
       };
     }
-
-    // QA: đo trần CCU — không bắt chứng minh tiền vào (bỏ chờ Penny + L3 product).
-    // Thành công = tạo QR + Pay sandbox OK.
-    const outcome = 'OK';
+    const settled = await waitPennyOnTransactions(ctx.cfg, w, {
+      marker: resolved.custCode,
+      timeoutMs: ctx.settleTimeoutMs || 30000,
+      pollMs: ctx.pollIntervalMs || 2000,
+    });
     inventory.push({
       txId: id,
       intentId: qr.intentId,
       custCode: resolved.custCode,
-      outcome,
-      settleSkipped: true,
+      outcome: 'OK',
+      autopay: false,
     });
-
     return {
       ok: true,
-      outcome,
-      settled: false,
-      settleSkipped: true,
+      outcome: 'OK',
       vuIndex: i,
       txId: id,
       intentId: qr.intentId,
       billId: qr.billId,
       custCode: resolved.custCode,
       tPayOk,
-      tSettled: null,
+      tSettled: settled.ok ? Date.now() : null,
       status: pay.status,
-      reason: 'Pay OK — bỏ chứng minh Penny/L3 theo yêu cầu đo trần',
+      penny: settled.state,
       text: pay.text,
     };
   },
   notes(ctx, samples) {
-    const payOk = samples.filter((s) => s.outcome === 'OK' || s.tPayOk).length;
-    return `entry=/tiep-nhan-cong-duc confirm-transfer; correlate=custCode via donorName; ceilingMode=payOnly (skip Penny/L3); payOk=${payOk}; autopay=${!!(ctx.opts && ctx.opts.autopay)}`;
+    const ok = samples.filter((s) => s.outcome === 'OK').length;
+    return `entry=/tiep-nhan-cong-duc; mode=${ctx.useAutopay ? 'auto-pay ON' : 'Pay tay (--no-autopay)'}; ok=${ok}/${samples.length}`;
   },
   async cleanup() {
     return {
@@ -148,7 +235,7 @@ runScenario({
       autopaySession = null;
     }
     try {
-      require('../lib/product').clearProductSession();
+      clearProductSession();
     } catch (_) {}
     if (ctx && bundle) ctx.browserNote = bundle.note;
     await closeWorkers(bundle);
