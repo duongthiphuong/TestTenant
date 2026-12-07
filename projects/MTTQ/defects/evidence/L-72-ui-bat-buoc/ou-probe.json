@@ -1,0 +1,84 @@
+{
+  "url": "https://ubmattran-caobang.ddns.net/admin/Identity/OrganizationUnits",
+  "findings": {
+    "openedModalOrForm": true,
+    "labels": {
+      "labs": [
+        {
+          "text": "Mã đơn vị",
+          "html": "Mã đơn vị",
+          "hasStar": false
+        },
+        {
+          "text": "Tên hiển thị",
+          "html": "Tên hiển thị",
+          "hasStar": false
+        },
+        {
+          "text": "Khối *",
+          "html": "Khối<span> * </span>",
+          "hasStar": true
+        },
+        {
+          "text": "Cấp *",
+          "html": "Cấp<span> * </span>",
+          "hasStar": true
+        },
+        {
+          "text": "Tỉnh/TP",
+          "html": "Tỉnh/TP",
+          "hasStar": false
+        },
+        {
+          "text": "Xã/Phường",
+          "html": "Xã/Phường",
+          "hasStar": false
+        },
+        {
+          "text": "Thứ tự",
+          "html": "Thứ tự",
+          "hasStar": false
+        }
+      ],
+      "requiredInputs": [],
+      "title": "Đơn vị tổ chức | Lắng nghe dân nói",
+      "url": "https://ubmattran-caobang.ddns.net/admin/Identity/OrganizationUnits"
+    },
+    "after": {
+      "errs": [
+        "Trường Mã đơn vị là bắt buộc.",
+        "Trường Tên hiển thị là bắt buộc."
+      ],
+      "labs": [
+        {
+          "text": "Mã đơn vị",
+          "hasStar": false
+        },
+        {
+          "text": "Tên hiển thị",
+          "hasStar": false
+        },
+        {
+          "text": "Khối *",
+          "hasStar": true
+        },
+        {
+          "text": "Cấp *",
+          "hasStar": true
+        },
+        {
+          "text": "Tỉnh/TP",
+          "hasStar": false
+        },
+        {
+          "text": "Xã/Phường",
+          "hasStar": false
+        },
+        {
+          "text": "Thứ tự",
+          "hasStar": false
+        }
+      ]
+    }
+  }
+}

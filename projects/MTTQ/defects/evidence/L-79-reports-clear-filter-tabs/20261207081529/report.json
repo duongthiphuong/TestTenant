@@ -1,0 +1,44 @@
+{
+  "urlReports": "https://ubmattran-caobang.ddns.net/admin/Reports",
+  "stamp": "20261207081529",
+  "results": [
+    {
+      "tab": "Báo cáo đến",
+      "ok": true,
+      "clearBtnFound": true,
+      "beforeVal": "",
+      "filledVal": "zzzz-raf-01",
+      "afterVal": "",
+      "cleared": true
+    },
+    {
+      "tab": "Tự lập báo cáo",
+      "ok": true,
+      "clearBtnFound": true,
+      "beforeVal": "",
+      "filledVal": "zzzz-raf-02",
+      "afterVal": "",
+      "cleared": true
+    },
+    {
+      "tab": "Báo cáo đi",
+      "ok": true,
+      "clearBtnFound": true,
+      "beforeVal": "",
+      "filledVal": "zzzz-raf-03",
+      "afterVal": "",
+      "cleared": true
+    },
+    {
+      "tab": "Tra cứu báo cáo",
+      "ok": true,
+      "clearBtnFound": true,
+      "beforeVal": "",
+      "filledVal": "zzzz-raf-04",
+      "afterVal": "",
+      "cleared": true
+    }
+  ],
+  "failTabs": [],
+  "failCount": 0
+}

@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-07T08:23:50.546Z",
+  "results": [
+    {
+      "id": 9074,
+      "l": "L-72",
+      "priority": 3,
+      "why": "UI droplist option rỗng",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": 9075,
+      "l": "L-73",
+      "priority": 3,
+      "why": "UI thiếu * / message nhãn",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": 9076,
+      "l": "L-74",
+      "priority": 2,
+      "why": "tính năng: lưu trùng báo sai",
+      "before": 2,
+      "after": 2
+    },
+    {
+      "id": 9077,
+      "l": "L-75",
+      "priority": 2,
+      "why": "tính năng: điều hướng danh sách đã xóa",
+      "before": 2,
+      "after": 2
+    },
+    {
+      "id": 9078,
+      "l": "L-76",
+      "priority": 3,
+      "why": "UX confirm rời form",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": 9079,
+      "l": "L-77",
+      "priority": 3,
+      "why": "UI nút thừa/trùng",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": 9080,
+      "l": "L-78",
+      "priority": 3,
+      "why": "localization chuỗi rỗng",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "id": 9081,
+      "l": "L-79",
+      "priority": 2,
+      "why": "tính năng: Xóa bộ lọc không reset droplist",
+      "before": 2,
+      "after": 2
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-07T08:21:08.109Z",
+  "summary": [
+    {
+      "id": 9074,
+      "removed": [
+        "image7.png",
+        "image3.png"
+      ],
+      "kept": [],
+      "removedCount": 2
+    },
+    {
+      "id": 9075,
+      "removed": [
+        "image8.png",
+        "image6.png"
+      ],
+      "kept": [
+        "ou-save-empty.png",
+        "ou-form.png"
+      ],
+      "removedCount": 2
+    },
+    {
+      "id": 9076,
+      "removed": [
+        "image7.png"
+      ],
+      "kept": [],
+      "removedCount": 1
+    },
+    {
+      "id": 9077,
+      "removed": [
+        "image2.png"
+      ],
+      "kept": [],
+      "removedCount": 1
+    },
+    {
+      "id": 9078,
+      "removed": [
+        "image3.png"
+      ],
+      "kept": [
+        "back.mp4"
+      ],
+      "removedCount": 1
+    },
+    {
+      "id": 9079,
+      "removed": [
+        "image1.png",
+        "image5.png",
+        "image4.png"
+      ],
+      "kept": [],
+      "removedCount": 3
+    },
+    {
+      "id": 9080,
+      "removed": [
+        "image9.png"
+      ],
+      "kept": [],
+      "removedCount": 1
+    }
+  ]
+}

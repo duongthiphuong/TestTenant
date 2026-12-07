@@ -1,0 +1,44 @@
+[
+  {
+    "id": "L-72",
+    "workItemId": 9074,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9074",
+    "title": "[Tạo hồ sơ / Danh mục] Droplist thừa giá trị rỗng (Đơn vị xử lý chính, Nhóm lĩnh vực)"
+  },
+  {
+    "id": "L-73",
+    "workItemId": 9075,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9075",
+    "title": "[Danh mục / Đơn vị tổ chức] Trường bắt buộc thiếu dấu * và thông báo không khớp nhãn"
+  },
+  {
+    "id": "L-74",
+    "workItemId": 9076,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9076",
+    "title": "[Danh mục Lĩnh vực] Lưu trùng mã/tên báo lỗi nội bộ thay vì báo trùng"
+  },
+  {
+    "id": "L-75",
+    "workItemId": 9077,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9077",
+    "title": "[Hồ sơ kiến nghị] Từ chi tiết hồ sơ đã xóa, «← Danh sách» không quay lại danh sách đã xóa"
+  },
+  {
+    "id": "L-76",
+    "workItemId": 9078,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9078",
+    "title": "[Tạo hồ sơ thủ công] Rời form khi đã nhập dữ liệu không có popup confirm"
+  },
+  {
+    "id": "L-77",
+    "workItemId": 9079,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9079",
+    "title": "[UI] Nút thừa/trùng: date picker Áp dụng, PDF 3 nút tải, Users thiếu xóa bộ lọc"
+  },
+  {
+    "id": "L-78",
+    "workItemId": 9080,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9080",
+    "title": "[CMS Đăng bài] Chuỗi rỗng hiển thị tiếng Anh «No matching records found»"
+  }
+]

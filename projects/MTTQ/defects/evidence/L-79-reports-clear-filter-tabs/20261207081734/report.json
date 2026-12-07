@@ -1,0 +1,1538 @@
+{
+  "urlReports": "https://ubmattran-caobang.ddns.net/admin/Reports",
+  "stamp": "20261207081734",
+  "results": [
+    {
+      "tab": "Báo cáo đến",
+      "ok": true,
+      "clearBtnFound": true,
+      "keywordFilled": true,
+      "nativeChanged": [],
+      "customChanged": [
+        {
+          "before": "",
+          "after": "",
+          "opted": "Chưa đọc"
+        },
+        {
+          "before": "",
+          "after": "",
+          "opted": "Tổng hợp"
+        },
+        {
+          "before": "",
+          "after": "",
+          "opted": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+        }
+      ],
+      "dateFilled": {
+        "filled": false
+      },
+      "beforeSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "AssignmentStatus",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "",
+            "text": "Tất cả"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "AssignmentStatus_hidden",
+            "text": "Tất cả Tất cả Chưa đọc Đã đọc"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tất cả Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Tất cả Tất cả Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban Quản"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "filledSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": "zzzz-raf-01"
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Chưa đọc"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tổng hợp"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "AssignmentStatus",
+            "value": "UNREAD",
+            "text": "Chưa đọc"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "TONG_HOP",
+            "text": "Tổng hợp"
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "3a23b67a-45e7-0776-4ff9-f267571e7971",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "AssignmentStatus_hidden",
+            "text": "Chưa đọc Tất cả Chưa đọc Đã đọc"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tổng hợp Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Tất cả Ban dân chủ MTT"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "afterSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "AssignmentStatus",
+            "value": "",
+            "text": ""
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "",
+            "text": ""
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "",
+            "text": ""
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "AssignmentStatus_hidden",
+            "text": "Tất cả Chưa đọc Đã đọc"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Tất cả Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban Quản lý Khu"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "issues": []
+    },
+    {
+      "tab": "Tự lập báo cáo",
+      "ok": false,
+      "clearBtnFound": true,
+      "keywordFilled": true,
+      "nativeChanged": [],
+      "customChanged": [],
+      "dateFilled": {
+        "filled": false,
+        "before": "07/11/2026  -  07/12/2026",
+        "after": "07/11/2026  -  07/12/2026"
+      },
+      "beforeSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Title",
+            "placeholder": "Nhập tiêu đề báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị báo cáo",
+            "placeholder": "Đơn vị báo cáo",
+            "value": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tổng hợp"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "Khoảng thời gian",
+            "value": "07/11/2026  -  07/12/2026"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "",
+            "value": "07/11/2026"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "",
+            "value": "07/12/2026"
+          },
+          {
+            "kind": "input",
+            "name": "",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "OwnerOrganizationUnitId",
+            "value": "3a23b67a-45e7-0776-4ff9-f267571e7971",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "select",
+            "name": "TemplateCode",
+            "value": "TONG_HOP",
+            "text": "Tổng hợp"
+          },
+          {
+            "kind": "select",
+            "name": "HandlingLevels",
+            "value": "TINH",
+            "text": "0"
+          },
+          {
+            "kind": "select",
+            "name": "CategoryIds",
+            "value": "3a2311f2-e711-455e-94e5-34c4f696796c",
+            "text": "0"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "OwnerOrganizationUnitId_hidden",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban dân chủ MTTQ tỉnh "
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "TemplateCode_hidden",
+            "text": "Tổng hợp Tổng hợp Tổng hợp thống kê Kết quả trả lời"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvPeriodRange",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-multiselect e-input-group e-control-wr",
+            "text": "Tỉnh, Xã / phường, Trung ương, Tỉnh, Xã / phường (+1) Tỉnh Xã / phường Trung ươn"
+          },
+          {
+            "kind": "combo",
+            "name": "e-dropdownbase",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-multiselect e-input-group e-control-wr",
+            "text": "Chưa phân loại, a, aaa, Sản xuất nông, lâm nghiệp và xây dựng nông thôn mới, Côn"
+          },
+          {
+            "kind": "combo",
+            "name": "e-dropdownbase",
+            "text": ""
+          }
+        ]
+      },
+      "filledSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Title",
+            "placeholder": "Nhập tiêu đề báo cáo…",
+            "value": "zzzz-raf-02"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị báo cáo",
+            "placeholder": "Đơn vị báo cáo",
+            "value": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tổng hợp"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "Khoảng thời gian",
+            "value": "07/11/2026  -  07/12/2026"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "",
+            "value": "07/11/2026"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "",
+            "value": "07/12/2026"
+          },
+          {
+            "kind": "input",
+            "name": "",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "OwnerOrganizationUnitId",
+            "value": "3a23b67a-45e7-0776-4ff9-f267571e7971",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "select",
+            "name": "TemplateCode",
+            "value": "TONG_HOP",
+            "text": "Tổng hợp"
+          },
+          {
+            "kind": "select",
+            "name": "HandlingLevels",
+            "value": "TINH",
+            "text": "0"
+          },
+          {
+            "kind": "select",
+            "name": "CategoryIds",
+            "value": "3a2311f2-e711-455e-94e5-34c4f696796c",
+            "text": "0"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "OwnerOrganizationUnitId_hidden",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban dân chủ MTTQ tỉnh "
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "TemplateCode_hidden",
+            "text": "Tổng hợp Tổng hợp Tổng hợp thống kê Kết quả trả lời"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvPeriodRange",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-multiselect e-input-group e-control-wr",
+            "text": "Tỉnh, Xã / phường, Trung ương, Tỉnh, Xã / phường (+1) Tỉnh Xã / phường Trung ươn"
+          },
+          {
+            "kind": "combo",
+            "name": "e-dropdownbase",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-multiselect e-input-group e-control-wr",
+            "text": "Chưa phân loại, a, aaa, Sản xuất nông, lâm nghiệp và xây dựng nông thôn mới, Côn"
+          },
+          {
+            "kind": "combo",
+            "name": "e-dropdownbase",
+            "text": ""
+          }
+        ]
+      },
+      "afterSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Title",
+            "placeholder": "Nhập tiêu đề báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị báo cáo",
+            "placeholder": "Đơn vị báo cáo",
+            "value": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tổng hợp"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "Khoảng thời gian",
+            "value": "07/11/2026  -  07/12/2026"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "",
+            "value": "07/11/2026"
+          },
+          {
+            "kind": "input",
+            "name": "cvPeriodRange",
+            "placeholder": "",
+            "value": "07/12/2026"
+          },
+          {
+            "kind": "input",
+            "name": "",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "OwnerOrganizationUnitId",
+            "value": "3a23b67a-45e7-0776-4ff9-f267571e7971",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "select",
+            "name": "TemplateCode",
+            "value": "TONG_HOP",
+            "text": "Tổng hợp"
+          },
+          {
+            "kind": "select",
+            "name": "HandlingLevels",
+            "value": "TINH",
+            "text": "0"
+          },
+          {
+            "kind": "select",
+            "name": "CategoryIds",
+            "value": "3a2311f2-e711-455e-94e5-34c4f696796c",
+            "text": "0"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "OwnerOrganizationUnitId_hidden",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban dân chủ MTTQ tỉnh "
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "TemplateCode_hidden",
+            "text": "Tổng hợp Tổng hợp Tổng hợp thống kê Kết quả trả lời"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvPeriodRange",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-multiselect e-input-group e-control-wr",
+            "text": "Tỉnh, Xã / phường, Trung ương, Tỉnh, Xã / phường (+1) Tỉnh Xã / phường Trung ươn"
+          },
+          {
+            "kind": "combo",
+            "name": "e-dropdownbase",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-multiselect e-input-group e-control-wr",
+            "text": "Chưa phân loại, a, aaa, Sản xuất nông, lâm nghiệp và xây dựng nông thôn mới, Côn"
+          },
+          {
+            "kind": "combo",
+            "name": "e-dropdownbase",
+            "text": ""
+          }
+        ]
+      },
+      "issues": [
+        {
+          "field": "select:OwnerOrganizationUnitId",
+          "expected": "Tất cả / trống",
+          "actual": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+        },
+        {
+          "field": "select:TemplateCode",
+          "expected": "Tất cả / trống",
+          "actual": "Tổng hợp"
+        },
+        {
+          "field": "select:HandlingLevels",
+          "expected": "Tất cả / trống",
+          "actual": "0"
+        },
+        {
+          "field": "select:CategoryIds",
+          "expected": "Tất cả / trống",
+          "actual": "0"
+        },
+        {
+          "field": "combo:TemplateCode_hidden",
+          "expected": "Tất cả",
+          "actual": "Tổng hợp Tổng hợp Tổng hợp thống kê Kết quả trả lời"
+        }
+      ]
+    },
+    {
+      "tab": "Báo cáo đi",
+      "ok": true,
+      "clearBtnFound": true,
+      "keywordFilled": true,
+      "nativeChanged": [],
+      "customChanged": [
+        {
+          "before": "",
+          "after": "",
+          "opted": "Đã gửi"
+        },
+        {
+          "before": "",
+          "after": "",
+          "opted": "Tổng hợp"
+        },
+        {
+          "before": "",
+          "after": "",
+          "opted": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+        }
+      ],
+      "dateFilled": {
+        "filled": false
+      },
+      "beforeSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "Status",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "",
+            "text": "Tất cả"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "Status_hidden",
+            "text": "Tất cả Tất cả Đã gửi"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tất cả Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Tất cả Tất cả Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban Quản"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "filledSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": "zzzz-raf-03"
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Đã gửi"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tổng hợp"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "Status",
+            "value": "SENT",
+            "text": "Đã gửi"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "TONG_HOP",
+            "text": "Tổng hợp"
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "3a23b67a-45e7-0776-4ff9-f267571e7971",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "Status_hidden",
+            "text": "Đã gửi Tất cả Đã gửi"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tổng hợp Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Tất cả Ban dân chủ MTT"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "afterSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "Status",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "",
+            "text": ""
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "",
+            "text": ""
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "Status_hidden",
+            "text": "Tất cả Tất cả Đã gửi"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Tất cả Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban Quản lý Khu"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "issues": []
+    },
+    {
+      "tab": "Tra cứu báo cáo",
+      "ok": true,
+      "clearBtnFound": true,
+      "keywordFilled": true,
+      "nativeChanged": [],
+      "customChanged": [
+        {
+          "before": "",
+          "after": "",
+          "opted": "Nháp"
+        },
+        {
+          "before": "",
+          "after": "",
+          "opted": "Tổng hợp"
+        },
+        {
+          "before": "",
+          "after": "",
+          "opted": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+        }
+      ],
+      "dateFilled": {
+        "filled": false
+      },
+      "beforeSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "Status",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "",
+            "text": "Tất cả"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "Status_hidden",
+            "text": "Tất cả Tất cả Nháp Sẵn sàng gửi Đã gửi Đã thu hồi"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tất cả Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Tất cả Tất cả Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban Quản"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "filledSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": "zzzz-raf-04"
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Nháp"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": "Tổng hợp"
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "Status",
+            "value": "DRAFT",
+            "text": "Nháp"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "TONG_HOP",
+            "text": "Tổng hợp"
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "3a23b67a-45e7-0776-4ff9-f267571e7971",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "Status_hidden",
+            "text": "Nháp Tất cả Nháp Sẵn sàng gửi Đã gửi Đã thu hồi"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tổng hợp Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Tất cả Ban dân chủ MTT"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "afterSnap": {
+        "ok": true,
+        "inputs": [
+          {
+            "kind": "input",
+            "name": "Filter",
+            "placeholder": "Tiêu đề, kỳ báo cáo…",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Trạng thái",
+            "placeholder": "Trạng thái",
+            "value": "Tất cả"
+          },
+          {
+            "kind": "input",
+            "name": "Mẫu báo cáo",
+            "placeholder": "Mẫu báo cáo",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "Đơn vị lập",
+            "placeholder": "Đơn vị lập",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "Khoảng thời gian",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          },
+          {
+            "kind": "input",
+            "name": "cvReportPeriod",
+            "placeholder": "",
+            "value": ""
+          }
+        ],
+        "selects": [
+          {
+            "kind": "select",
+            "name": "Status",
+            "value": "",
+            "text": "Tất cả"
+          },
+          {
+            "kind": "select",
+            "name": "ReportType",
+            "value": "",
+            "text": ""
+          },
+          {
+            "kind": "select",
+            "name": "OrganizationUnitId",
+            "value": "",
+            "text": ""
+          }
+        ],
+        "combos": [
+          {
+            "kind": "combo",
+            "name": "Status_hidden",
+            "text": "Tất cả Tất cả Nháp Sẵn sàng gửi Đã gửi Đã thu hồi"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "ReportType_hidden",
+            "text": "Tất cả Tổng hợp Tổng hợp thống kê Kết quả trả lời Thủ công"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "OrganizationUnitId_hidden",
+            "text": "Tất cả Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu Ban Quản lý Khu"
+          },
+          {
+            "kind": "combo",
+            "name": "e-input",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "e-input-group e-control-wrapper cv-sf-fi",
+            "text": ""
+          },
+          {
+            "kind": "combo",
+            "name": "cvReportPeriod",
+            "text": ""
+          }
+        ]
+      },
+      "issues": []
+    }
+  ],
+  "failTabs": [
+    {
+      "tab": "Tự lập báo cáo",
+      "issues": [
+        {
+          "field": "select:OwnerOrganizationUnitId",
+          "expected": "Tất cả / trống",
+          "actual": "Ban dân chủ MTTQ tỉnh Cao Bằng — Tỉnh · caobang.bandanchu"
+        },
+        {
+          "field": "select:TemplateCode",
+          "expected": "Tất cả / trống",
+          "actual": "Tổng hợp"
+        },
+        {
+          "field": "select:HandlingLevels",
+          "expected": "Tất cả / trống",
+          "actual": "0"
+        },
+        {
+          "field": "select:CategoryIds",
+          "expected": "Tất cả / trống",
+          "actual": "0"
+        },
+        {
+          "field": "combo:TemplateCode_hidden",
+          "expected": "Tất cả",
+          "actual": "Tổng hợp Tổng hợp Tổng hợp thống kê Kết quả trả lời"
+        }
+      ],
+      "keywordFilled": true
+    }
+  ],
+  "failCount": 1
+}

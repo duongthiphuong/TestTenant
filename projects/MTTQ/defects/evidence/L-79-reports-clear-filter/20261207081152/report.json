@@ -1,0 +1,15 @@
+{
+  "urlReports": "https://ubmattran-caobang.ddns.net/admin/Reports",
+  "stamp": "20261207081152",
+  "failures": [],
+  "byTab": [
+    {
+      "tab": "(default)",
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": true
+    }
+  ],
+  "failCount": 0
+}

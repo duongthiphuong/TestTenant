@@ -876,3 +876,207 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Ghi chú trùng ADO:** #8103 (max 5 OTP/ngày), #8155 (countdown không realtime sau rời màn), #8104 (bổ sung nút Gửi lại) — **khác** triệu chứng «Cài đặt 30s vs chờ ~5 phút».
 
 ---
+
+## L-72 · Danh mục: droplist thừa giá trị rỗng (CreateManual / Nhóm lĩnh vực)
+
+**ADO:** [#9074](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9074)  
+**Priority:** 3 (UI)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (UI)
+
+**Màn hình:**
+- `/admin/Petitions/CreateManual` · droplist «Đơn vị xử lý chính»
+- Modal «Thêm lĩnh vực» · droplist «Nhóm lĩnh vực»
+
+**Các bước thực hiện:**
+1. Mở CreateManual, mở droplist «Đơn vị xử lý chính».
+2. Mở «Thêm lĩnh vực», mở droplist «Nhóm lĩnh vực».
+
+**Thực tế:** Option đầu tiên là **giá trị rỗng**.
+
+**Mong muốn:** Không hiển thị option rỗng trong droplist.
+
+**Evidence:** _(đã gỡ ảnh Document1.docx khỏi ADO #9074)_
+
+---
+
+## L-73 · Danh mục: trường bắt buộc thiếu dấu * và thông báo không khớp nhãn
+
+**ADO:** [#9075](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9075)  
+**Priority:** 3 (UI)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (UI/Validation)
+
+**Màn hình:**
+- Modal Thêm nhóm lĩnh vực, Thêm lĩnh vực, Thêm đối tượng, Thêm tỉnh/TP, Thêm cấp trường, Thêm trạng thái
+- `admin/Identity/OrganizationUnits` · (theo URL bạn gửi) cũng thiếu dấu `*` trên các trường bắt buộc
+
+**Các bước thực hiện:**
+1. Mở các modal thêm mới nêu trên.
+2. Để trống các trường bắt buộc rồi bấm Lưu.
+3. (Bổ sung) Mở `/admin/Identity/OrganizationUnits` và quan sát nhãn trường bắt buộc (thiếu `*`).
+
+**Thực tế:**
+- Nhiều nhãn bắt buộc **không có dấu `*`**.
+- `/admin/Identity/OrganizationUnits`: «Mã đơn vị», «Tên hiển thị» báo bắt buộc sau Lưu nhưng nhãn **không có `*`** (Khối/Cấp có `*`).
+- Modal Thêm đối tượng báo lỗi «Trường Code/Name là bắt buộc» (tiếng Anh), không khớp nhãn tiếng Việt.
+
+**Mong muốn:**
+- Mọi trường bắt buộc hiển thị `*` ngay trên nhãn.
+- Thông báo lỗi bắt buộc dùng tiếng Việt và khớp nhãn trường trên form.
+
+**Evidence:** `defects/evidence/L-72-ui-bat-buoc/ou-form.png`, `ou-save-empty.png` (probe 07/12; đã gỡ ảnh Document1.docx khỏi ADO #9075)
+
+---
+
+## L-74 · Danh mục: lưu lĩnh vực trùng báo «lỗi nội bộ» thay vì báo trùng
+
+**ADO:** [#9076](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9076)  
+**Priority:** 2 (tính năng)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (Validation/Message)
+
+**Màn hình:** Modal «Thêm lĩnh vực»
+
+**Các bước thực hiện:**
+1. Nhập mã/tên lĩnh vực đã tồn tại.
+2. Bấm Lưu.
+
+**Thực tế:** Popup «Có một lỗi nội bộ xảy ra…».
+
+**Mong muốn:** Thông báo nghiệp vụ rõ ràng là trùng mã/tên lĩnh vực.
+
+**Evidence:** _(đã gỡ ảnh Document1.docx khỏi ADO #9076)_
+
+---
+
+## L-75 · Hồ sơ đã xóa: nút «← Danh sách» không quay lại đúng danh sách đã xóa
+
+**ADO:** [#9077](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9077)  
+**Priority:** 2 (tính năng)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (Navigation)
+
+**Màn hình:** Danh sách hồ sơ đã xóa → Chi tiết hồ sơ đã xóa
+
+**Các bước thực hiện:**
+1. Vào danh sách hồ sơ đã xóa.
+2. Mở 1 hồ sơ đã xóa.
+3. Bấm «← Danh sách».
+
+**Thực tế:** Điều hướng về danh sách thường/đã dùng trước đó, không giữ context danh sách đã xóa.
+
+**Mong muốn:** Quay lại đúng danh sách đã xóa với filter/context trước đó.
+
+**Evidence:** _(đã gỡ ảnh Document1.docx khỏi ADO #9077)_
+
+---
+
+## L-76 · CreateManual: rời form khi đã nhập dữ liệu không có popup confirm
+
+**ADO:** [#9078](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9078)  
+**Priority:** 3 (UX)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (UX)
+
+**Màn hình:** `/admin/Petitions/CreateManual`
+
+**Các bước thực hiện:**
+1. Vào CreateManual, nhập một vài trường.
+2. Bấm back về danh sách.
+
+**Thực tế:** Không có popup confirm mất dữ liệu.
+
+**Mong muốn:** Khi form bẩn phải có popup xác nhận trước khi rời trang.
+
+**Evidence:** ADO #9078 còn `back.mp4` (tự quay); đã gỡ ảnh Document1.docx
+
+---
+
+## L-77 · UI không nhất quán: nút thừa/trùng (date picker, PDF viewer, bộ lọc Người dùng)
+
+**ADO:** [#9079](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9079)  
+**Priority:** 3 (UI)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (UI/UX)
+
+**Màn hình:**
+- Popup «Giao đơn vị phối hợp» (date picker)
+- Xem PDF trong báo cáo
+- Người dùng `/admin/Identity/Users` (bộ lọc)
+
+**Các bước thực hiện:**
+1. Mở date picker hạn phối hợp, click chọn ngày.
+2. Mở màn preview PDF báo cáo.
+3. Mở bộ lọc Người dùng.
+
+**Thực tế:**
+- Chọn ngày xong lịch tự đóng nhưng vẫn có nút «Áp dụng» (thừa).
+- Màn PDF hiển thị đồng thời 3 điểm «Tải xuống».
+- Bộ lọc Người dùng thiếu nút xóa/reset bộ lọc.
+
+**Mong muốn:**
+- Date picker bỏ/ẩn nút «Áp dụng» nếu click ngày đã chốt.
+- Chỉ giữ 1 điểm tải xuống rõ ràng trên màn preview PDF.
+- Có nút xóa/reset bộ lọc ở màn Người dùng.
+
+**Evidence:** _(đã gỡ ảnh Document1.docx khỏi ADO #9079)_
+
+---
+
+## L-78 · CMS Đăng bài: chuỗi rỗng hiển thị tiếng Anh «No matching records found»
+
+**ADO:** [#9080](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9080)  
+**Priority:** 3 (UI)
+
+**Nguồn:** Telegram nhóm lắng nghe · file `Document1.docx` (07/12/2026)  
+**Phân loại:** Application Bug (Localization/UI)
+
+**Màn hình:** `Đăng bài` (lọc «Đang chờ xem xét»)
+
+**Các bước thực hiện:**
+1. Vào màn Đăng bài.
+2. Chọn filter không có dữ liệu.
+
+**Thực tế:** Bảng hiển thị «No matching records found».
+
+**Mong muốn:** Hiển thị tiếng Việt thống nhất (vd: «Không tìm thấy bản ghi phù hợp»).
+
+**Evidence:** _(đã gỡ ảnh Document1.docx khỏi ADO #9080)_
+
+---
+
+## L-79 · Báo cáo / Tự lập báo cáo: «Xóa bộ lọc» chỉ xóa tiêu đề, không reset droplist + khoảng thời gian
+
+**ADO:** [#9081](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9081)  
+**AreaPath:** `Portal\CitizenVoice`  
+**Priority:** 2 (tính năng)
+
+**Nguồn:** Probe `/admin/Reports` 07/12/2026 (`evidence/L-79-reports-clear-filter-tabs/20261207081734`)  
+**Phân loại:** Application Bug
+
+**Màn hình:** `Báo cáo` → tab `Tự lập báo cáo` → `Sinh từ hệ thống`
+
+**Các bước thực hiện:**
+1. Đăng nhập quản trị → menu Báo cáo → tab «Tự lập báo cáo» → «Sinh từ hệ thống».
+2. Điền Tiêu đề; chọn Đơn vị báo cáo, Mẫu báo cáo, Khoảng thời gian, Cấp xử lý, Lĩnh vực.
+3. Bấm «Xóa bộ lọc».
+
+**Thực tế:** Tiêu đề về trống; droplist (Đơn vị báo cáo, Mẫu báo cáo, Cấp xử lý, Lĩnh vực) và Khoảng thời gian vẫn giữ giá trị đã chọn.
+
+**Mong muốn:** «Xóa bộ lọc» reset toàn bộ bộ lọc — tiêu đề trống và mọi droplist/khoảng thời gian về mặc định (Tất cả / trống).
+
+**Ghi chú đo:** 3 tab danh sách («Báo cáo đến», «Báo cáo đi», «Tra cứu báo cáo») — từ khóa + droplist reset OK. Chỉ tab «Tự lập báo cáo» FAIL.
+
+**Evidence:**
+- `defects/evidence/L-79-reports-clear-filter-tabs/20261207081734/shots/02-Tự lập báo cáo-filled.png`
+- `defects/evidence/L-79-reports-clear-filter-tabs/20261207081734/shots/02-Tự lập báo cáo-after.png`
+- `defects/evidence/L-79-reports-clear-filter-tabs/20261207081734/report.json`
+
+---

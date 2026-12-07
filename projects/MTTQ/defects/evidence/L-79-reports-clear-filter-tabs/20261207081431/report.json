@@ -1,0 +1,73 @@
+{
+  "urlReports": "https://ubmattran-caobang.ddns.net/admin/Reports",
+  "stamp": "20261207081431",
+  "results": [
+    {
+      "tab": "Báo cáo đến",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    },
+    {
+      "tab": "Tự lập báo cáo",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    },
+    {
+      "tab": "Báo cáo đi",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    },
+    {
+      "tab": "Tra cứu báo cáo",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    }
+  ],
+  "failTabs": [
+    {
+      "tab": "Báo cáo đến",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    },
+    {
+      "tab": "Tự lập báo cáo",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    },
+    {
+      "tab": "Báo cáo đi",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    },
+    {
+      "tab": "Tra cứu báo cáo",
+      "ok": false,
+      "clearBtnFound": true,
+      "beforeVal": null,
+      "afterVal": null,
+      "cleared": false
+    }
+  ],
+  "failCount": 4
+}
