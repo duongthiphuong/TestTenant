@@ -13,7 +13,7 @@ const inventory = [];
 runScenario({
   id: '02b-ck-unmatched',
   name: 'CK thẳng cố ý không khớp → Unmatched',
-  ccuLabel: 'OBSERVATION · unmatched DirectTransfer',
+  ccuLabel: 'OBSERVATION · unmatched DirectTransfer · ceilingMode=L1L2 (L3 chưa auto)',
   async setup(cfg, { stepsPlan, runId, settleTimeoutMs, pollIntervalMs }) {
     const maxVus = Math.max(...stepsPlan);
     bundle = await createBalanceWorkers(cfg, maxVus);
@@ -34,16 +34,18 @@ runScenario({
     if (!sub.ok) {
       return { ok: false, outcome: 'FAIL_SYSTEM', vuIndex: i, txId: id, layers, reason: sub.reason, text: sub.text };
     }
-    const l1 = await verifyTransactionMarker(ctx.cfg, w, id);
+    const marker = sub.sandboxTxId || id;
+    const l1 = await verifyTransactionMarker(ctx.cfg, w, marker);
     layers.L1 = !!l1.ok;
     const l2 = await waitPennyOnTransactions(ctx.cfg, w, {
-      marker: id,
+      marker,
       timeoutMs: ctx.settleTimeoutMs || 30000,
       pollMs: ctx.pollIntervalMs || 2000,
       expectUnmatched: true,
     });
     layers.L2 = l2.state === 'UNMATCHED';
     const l3 = await checkProductThuL3(ctx.cfg, w, { marker: id });
+    // L3 «không thu nhầm» chưa auto — ghi chú, không đếm vào errorRate CCU.
     layers.L3 = false;
 
     let outcome = 'OK';
@@ -51,9 +53,8 @@ runScenario({
     else if (l2.state === 'UNEXPECTED_MATCHED') outcome = 'FAIL_SYSTEM';
     else if (l2.state === 'TIMEOUT') outcome = 'TIMEOUT';
     else if (!layers.L2) outcome = 'FAIL_SYSTEM';
-    else outcome = 'UNVERIFIED'; // L3 không xác minh được «không có thu nhầm» tự động
 
-    inventory.push({ txId: id, fakeCust, outcome, l2: l2.state });
+    inventory.push({ txId: id, fakeCust, outcome, l2: l2.state, l3: l3.outcome || 'UNVERIFIED' });
     return {
       ok: outcome === 'OK',
       outcome,
@@ -61,12 +62,16 @@ runScenario({
       txId: id,
       layers,
       status: sub.status,
-      reason: `expect Unmatched; L2=${l2.state}; L3 không auto-verify không thu nhầm → UNVERIFIED khi L2 ok`,
+      l3Note: l3.reason || 'L3 chưa auto',
+      reason:
+        outcome !== 'OK'
+          ? `expect Unmatched; L1=${layers.L1} L2=${l2.state}`
+          : undefined,
       text: l2.snippet || sub.text,
     };
   },
   notes() {
-    return 'Kỳ vọng Unmatched; L3 (không thu nhầm hóa đơn) chưa auto → UNVERIFIED khi L2 đạt.';
+    return 'Kỳ vọng Unmatched L1+L2; ceilingMode=L1L2 (L3 không thu nhầm chưa auto, không đếm lỗi CCU).';
   },
   async cleanup() {
     return {

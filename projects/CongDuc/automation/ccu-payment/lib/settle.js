@@ -46,6 +46,38 @@ async function waitPennyOnTransactions(cfg, session, { marker, timeoutMs = 30000
 }
 
 /**
+ * Đếm số dòng Transactions chứa marker (custCode / remark) — dùng assert double-pay.
+ * Đếm theo <tr> / .list-group-item có text chứa marker (không đếm occurrence trong body).
+ */
+async function countTransactionRowsByMarker(cfg, session, { marker } = {}) {
+  if (!marker) {
+    return { ok: false, count: 0, reason: 'Thiếu marker', rows: [] };
+  }
+  const clientId = cfg.sandboxClientId;
+  await session.page.goto(`${cfg.sandboxUrl}/Transactions?clientId=${clientId}`, {
+    waitUntil: 'domcontentloaded',
+    timeout: 30000,
+  });
+  await session.page.waitForTimeout(600);
+  const rows = await session.page.evaluate((m) => {
+    const nodes = [...document.querySelectorAll('table tbody tr, table tr, .list-group-item')];
+    return nodes
+      .map((el) => (el.innerText || '').replace(/\s+/g, ' ').trim())
+      .filter((t) => t && t.includes(m))
+      // bỏ hàng header nếu lỡ match
+      .filter((t) => !/^custcode|tài khoản|mã/i.test(t));
+  }, String(marker));
+  // unique theo text dòng (tránh double-select table tr + tbody tr)
+  const uniq = [...new Set(rows)];
+  return {
+    ok: true,
+    count: uniq.length,
+    rows: uniq.slice(0, 10),
+    marker: String(marker),
+  };
+}
+
+/**
  * L3 product/admin — chưa có API ổn định → UNVERIFIED (không bịa OK).
  */
 async function checkProductThuL3(_cfg, _session, { marker } = {}) {
@@ -59,4 +91,4 @@ async function checkProductThuL3(_cfg, _session, { marker } = {}) {
   };
 }
 
-module.exports = { waitPennyOnTransactions, checkProductThuL3 };
+module.exports = { waitPennyOnTransactions, countTransactionRowsByMarker, checkProductThuL3 };

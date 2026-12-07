@@ -15,7 +15,7 @@ Prefix: `QA-AUTOTEST-PAY-CCU`. Credential chỉ trong `account.md` (gitignore).
 | `02-ck-truc-tiep` | CK thẳng STK — tầng L1/L2/L3 |
 | `02b-ck-unmatched` | CK thẳng cố ý không khớp → Unmatched |
 | `03-qr-roi-thanh-toan` | QR bàn tiếp nhận rồi Pay đúng bill (`custCode`/`intentId`) |
-| `03b-double-pay` | Pay 2 lần cùng bill (VU thấp, tách ramp) |
+| `03b-double-pay` | Pay 2 lần cùng bill (VU thấp); assert Transactions đúng 1 dòng/`custCode` |
 | `smoke-functional-tiep-nhan` | Smoke chức năng A1–A4 (auto-pay bật/tắt + restore) |
 
 ## Profiles (`--profile`)

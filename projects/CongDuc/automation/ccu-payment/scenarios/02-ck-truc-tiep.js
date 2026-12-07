@@ -10,7 +10,7 @@ const inventory = [];
 runScenario({
   id: '02-ck-truc-tiep',
   name: 'CK thẳng STK (không dùng QR) — assert L1/L2/L3',
-  ccuLabel: 'OBSERVATION · Balance DirectTransfer path',
+  ccuLabel: 'OBSERVATION · Balance DirectTransfer · ceilingMode=L1L2 (L3 chưa auto)',
   async setup(cfg, { stepsPlan, runId, settleTimeoutMs, pollIntervalMs }) {
     const maxVus = Math.max(...stepsPlan);
     bundle = await createBalanceWorkers(cfg, maxVus);
@@ -63,15 +63,15 @@ runScenario({
     timing.delaySubmitToPennyMs = l2.ok ? l2.ms : null;
 
     const l3 = await checkProductThuL3(ctx.cfg, w, { marker: id });
+    // L3 chưa auto — ghi layers, không đếm vào errorRate CCU (ceilingMode=L1L2).
     layers.L3 = false;
     timing.tL3 = Date.now();
 
     let outcome = 'OK';
     if (!layers.L1) outcome = 'FAIL_SYSTEM';
     else if (!layers.L2) outcome = l2.state === 'TIMEOUT' ? 'TIMEOUT' : 'FAIL_SYSTEM';
-    else if (l3.outcome === 'UNVERIFIED') outcome = 'UNVERIFIED';
 
-    inventory.push({ txId: id, outcome, layers });
+    inventory.push({ txId: id, outcome, layers, l3: l3.outcome || 'UNVERIFIED' });
     return {
       ok: outcome === 'OK',
       outcome,
@@ -80,17 +80,16 @@ runScenario({
       layers,
       timing,
       status: sub.status,
+      l3Note: l3.reason || 'L3 chưa auto',
       reason:
-        outcome === 'UNVERIFIED'
-          ? 'L1/L2 ok hoặc L2 pending xử lý; L3 product UNVERIFIED'
-          : outcome !== 'OK'
-            ? `L1=${layers.L1} L2=${layers.L2} state=${l2.state}`
-            : undefined,
+        outcome !== 'OK'
+          ? `L1=${layers.L1} L2=${layers.L2} state=${l2.state}`
+          : undefined,
       text: l2.snippet || sub.text,
     };
   },
   notes(ctx) {
-    return `Balance→L1 Transactions→L2 Penny; L3 UNVERIFIED nếu chưa auto; client=${ctx.cfg.sandboxClientName}; ${ctx.browserNote || ''}`;
+    return `Balance→L1→L2 Penny; ceilingMode=L1L2 (L3 chưa auto, không đếm lỗi CCU); client=${ctx.cfg.sandboxClientName}; ${ctx.browserNote || ''}`;
   },
   async cleanup() {
     return {

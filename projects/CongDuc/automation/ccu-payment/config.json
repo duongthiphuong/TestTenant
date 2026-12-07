@@ -32,9 +32,9 @@
   "prefix": "QA-AUTOTEST-PAY-CCU",
   "loadAllowed": true,
   "mutationsAllowed": true,
-  "approvedWindowStart": "2026-12-04T11:00:00+07:00",
-  "approvedWindowEnd": "2026-12-04T23:59:59+07:00",
-  "approvedWindowNote": "Mở sớm hơn 15:45 theo lệnh execute full todos; vẫn cùng ngày product-QC 2026-12-04",
+  "approvedWindowStart": "2026-12-07T15:30:00+07:00",
+  "approvedWindowEnd": "2026-12-07T23:59:59+07:00",
+  "approvedWindowNote": "User duyệt thử CCU 10 VU công đức QR product-QC ngày 2026-12-07",
   "resultsDir": "../../results",
   "accountsFile": "../../account.md"
 }
