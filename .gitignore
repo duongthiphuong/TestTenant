@@ -25,6 +25,11 @@ projects/CongDuc/Docs/kiosk_simulator/**/device.pem
 projects/CongDuc/Docs/kiosk_simulator/**/ca.pem
 projects/CongDuc/Docs/kiosk_simulator/**/public-key.pem
 projects/CongDuc/Docs/kiosk_simulator/**/registration.json
+# Penny API keys/zip/secret + ảnh chat có credential — chỉ local
+projects/CongDuc/Docs/kiosk_simulator/**/keys.zip
+projects/CongDuc/Docs/kiosk_simulator/**/keys*/
+projects/CongDuc/Docs/kiosk_simulator/**/api-auth/
+projects/CongDuc/Docs/kiosk_simulator/image.png
 # Cert/PFX/ZIP thiết bị CCU tạo tay — giữ local, không commit
 projects/CongDuc/.local/
 selectors.*.json

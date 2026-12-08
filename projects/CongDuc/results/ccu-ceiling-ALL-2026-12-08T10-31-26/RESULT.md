@@ -1,0 +1,11 @@
+# CCU ceiling — toàn scenario · CongDuc payment
+
+**Nhãn:** OBSERVATION — không chấm SLA.
+**Ngưỡng dừng:** errorRate ≥ 1.0%
+**Rounds/bậc:** 1
+
+| Scenario | Trần quan sát (OK dưới ngưỡng) | Gãy tại VU | Ghi chú |
+|---|---:|---:|---|
+| 04-api-ccu-split | 1700 | 1800 | trần quan sát: VU=1700 còn <1%; gãy tại VU=1800 |
+
+Chi tiết từng scenario nằm ở `ccu-ceiling-<id>-*/RESULT.md`.

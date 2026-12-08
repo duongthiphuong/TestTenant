@@ -12,6 +12,7 @@
   "receptionPurpose": "GeneralOffering",
   "qrCreateMode": "reception-api",
   "pennyUrl": "https://penny.qchub.vn",
+  "pennySecretsPath": "../../.local/penny-api/secrets.json",
   "adminAlias": "host_admin_qc",
   "sandboxAlias": "vtb_sim_admin",
   "recvAcctId": "116002680669",

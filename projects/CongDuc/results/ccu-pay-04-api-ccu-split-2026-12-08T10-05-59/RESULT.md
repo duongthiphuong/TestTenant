@@ -1,0 +1,41 @@
+# CCU CongDuc payment — 04-api-ccu-split · CCU split API: tạo HĐ/QR + vấn tin + báo có + verify Paid (Penny)
+
+**Nhãn:** OBSERVATION — không chấm SLA / không PASS-FAIL tải.
+**Profile:** spike (1-shot đồng thời) — **không** gọi là CCU giữ tải.
+
+## Dấu vân tay môi trường
+- Product URL: https://congduc-qc.qchub.vn
+- Entry: /tiep-nhan-cong-duc
+- Sandbox URL: https://vietinbank-simulator.qchub.vn
+- Sandbox client: Client mặc định
+- Sandbox clientId: 7e2a1c40-5b91-4d0e-8f33-2c6a9b1e4d70
+- Penny URL: https://penny.qchub.vn
+- env: product-qc (không phải prod)
+- Thời điểm: 2026-12-08T10:05:59.607Z
+- Thời lượng tường (ms): 7297
+- VU / rounds: 130 · rounds=1
+- Alias product: host_admin_qc
+- Alias sandbox: vtb_sim_admin
+- runId: 20261208100559-95wjxw
+- Scenario: 04-api-ccu-split
+- Label: OBSERVATION · Penny API (không simulator UI)
+
+## Host generator (máy phát tải)
+- CPU peak: 91.5% · avg: 66.3%
+- CẢNH BÁO: CPU máy phát tải > 80% — độ trễ có thể gồm nghẽn phía generator.
+
+## Browser / API
+API-only — không mở browser / sandbox UI.
+
+## Spike VU=130 · rounds=1
+
+- Phương sai giữa rounds: medianVar=null · errorRateVar=null
+- n=130 · ok(OK)=130 · errors=0 · errorRate=0.0%
+- median=1858ms · p90=1903ms · p95=1908ms · max=1938ms
+- byOutcome: `{"OK":130,"FAIL_SYSTEM":0,"FAIL_ENV":0,"FAIL_TOOL":0,"TIMEOUT":0,"UNVERIFIED":0,"PAY_OK_UNSETTLED":0}`
+- byStatus: `{"200":130}`
+- Tầng: L1=130/130 · L2=130/130 · L3=130/130
+- Ghi chú: Penny API · client=congduc · tenant=congduc_qc · provider=9169
+
+## Kết luận
+OBSERVATION — chỉ báo số đo, không chấm SLA.

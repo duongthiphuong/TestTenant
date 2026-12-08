@@ -139,3 +139,14 @@ Mã `Q-CONGDUC-<nn>` đánh số liên tục, **không dùng lại**.
 ### Q-CONGDUC-24 · Wave 1 QR (bán vé + công đức) chạy trên env nào?
 - **Đóng:** 2026-12-01 · QA (Phuong) → `decisions.md` **D-14**
 - **Kết luận:** gen + run-tc = UAT Lạng Sơn + mock; CCU = Product QC `congduc-qc.qchub.vn`
+
+---
+
+### Q-CONGDUC-25 · Penny API CCU split — secret OAuth + định danh kênh VietinBank
+- **Phát sinh:** 2026-12-08 · Dev gửi `FLOW-CCU-SPLIT.md` + keys + `clientId=congduc` + `client_secret` (Telegram) để test API thay simulator
+- **Đã thử:** secret cũ lệch 1 ký tự (`…Li9bb…` vs `…Li9bB…`) → 401; secret đúng → OAuth 200
+- **Đã có (2026-12-08):** channel IDs + tenant + scope; smoke `04-api-ccu-split` **OK=1/1** (Paid)
+- **Còn thiếu:** không — có thể đóng khi QA chốt vào `decisions.md`
+- **Điền vào:** `.local/penny-api/secrets.json` · scenario `04-api-ccu-split`
+- **Ảnh hưởng:** đã chạy được CCU API-only
+- **Cần ai trả lời:** QA chốt đóng câu hỏi

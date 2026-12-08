@@ -118,9 +118,13 @@ async function runScenario(def, argv = process.argv.slice(2)) {
 
   let ctx = null;
   try {
-    console.log('[CCU-PAY] Preflight client…');
-    await assertSandboxClient(cfg);
-    console.log('[CCU-PAY] Preflight OK · Client', cfg.sandboxClientName);
+    if (def.skipSandboxPreflight) {
+      console.log('[CCU-PAY] Preflight sandbox UI: bỏ qua (scenario API-only).');
+    } else {
+      console.log('[CCU-PAY] Preflight client…');
+      await assertSandboxClient(cfg);
+      console.log('[CCU-PAY] Preflight OK · Client', cfg.sandboxClientName);
+    }
 
     ctx = def.setup
       ? await def.setup(cfg, {

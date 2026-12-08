@@ -19,6 +19,7 @@ const SCENARIOS = [
   '02b-ck-unmatched',
   '03-qr-roi-thanh-toan',
   '03b-double-pay',
+  '04-api-ccu-split',
 ];
 
 /** Bậc mặc định theo scenario (01 đã OK tới 80). 03b chỉ VU thấp theo thiết kế. */
@@ -28,6 +29,8 @@ const DEFAULTS = {
   '02b-ck-unmatched': { from: 1, step: 1, max: 20 },
   '03-qr-roi-thanh-toan': { from: 3, step: 5, max: 50 },
   '03b-double-pay': { from: 1, step: 1, max: 5 },
+  // API-only (không browser) — đo trần Penny OAuth+HĐ+vấn tin+báo có
+  '04-api-ccu-split': { from: 10, step: 10, max: 100 },
 };
 
 function arg(name, fb) {

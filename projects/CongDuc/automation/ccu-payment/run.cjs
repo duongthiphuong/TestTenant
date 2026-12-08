@@ -18,6 +18,7 @@ const SCENARIOS = [
   '02b-ck-unmatched',
   '03-qr-roi-thanh-toan',
   '03b-double-pay',
+  '04-api-ccu-split',
 ];
 
 function arg(name, fb) {
