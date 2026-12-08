@@ -12,7 +12,10 @@ async function search(page, text) {
 }
 const rowOf = (page, text) => page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: text }).first();
 async function clickRow(page, text, label) {
-  const b = rowOf(page, text).locator(`button[aria-label="${label}"], button[title="${label}"]`).first();
+  const alts = label === 'Sửa' || label === 'Edit'
+    ? 'button[aria-label="Sửa"], button[aria-label="Edit"], button[title="Sửa"], button[title="Edit"]'
+    : `button[aria-label="${label}"], button[title="${label}"]`;
+  const b = rowOf(page, text).locator(alts).first();
   if (!(await b.count())) return false;
   await b.click(); return true;
 }
@@ -52,9 +55,21 @@ async function findExact(ctx, title) {
 }
 
 async function seedPhien(ctx, { contents = 1, hh = 9, today = false } = {}) {
-  const opt = { tag: ctx.code, durMin: 120, contents };
-  if (today) opt.startInMin = 20; else opt.tomorrow = { hh };
-  const m = await L.seedMeeting(ctx.S.adm, ctx.S.ids, ctx.S.tpl, opt);
+  let m;
+  if (today) {
+    m = await L.seedMeeting(ctx.S.adm, ctx.S.ids, ctx.S.tpl, { tag: ctx.code, durMin: 120, contents, startInMin: 20 });
+  } else {
+    try {
+      m = await L.seedMeetingFree(ctx.S.adm, ctx.S.ids, ctx.S.tpl, {
+        tag: ctx.code,
+        durMin: 120,
+        contents,
+        hours: [hh, hh + 1, hh + 2, 6, 8, 10, 14, 16, 18, 20].filter((h) => h >= 6 && h <= 22),
+      });
+    } catch (_) {
+      m = await L.seedMeeting(ctx.S.adm, ctx.S.ids, ctx.S.tpl, { tag: ctx.code, durMin: 120, contents, tomorrow: { hh }, dayOffset: 2 });
+    }
+  }
   ctx.part('Setup: phiên Công bố', String(m.statusAfter) === 'ANNOUNCED' || m.statusAfter === 4, `trạng thái ${m.statusAfter}`);
   return m;
 }
@@ -64,12 +79,17 @@ async function mkInd(ctx, suffix, extra = {}) {
   if (r.status !== 200 || !r.json || !r.json.id) ctx.blocked('DATA', `Không tạo được phiếu độc lập: HTTP ${r.status} ${JSON.stringify(r.json || r.text).slice(0, 180)}`);
   return { sid: r.json.id, title };
 }
-async function openPhieuTab(page, meetingTitle) {
-  await go(page, '/admin/meetings');
-  await search(page, meetingTitle);
-  if (!(await clickRow(page, meetingTitle, 'Sửa'))) return false;
-  await sleep(3500);
-  const tab = page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Phiếu lấy ý kiến\s*$/ }).first();
+async function openPhieuTab(page, meetingTitle, meetingId) {
+  if (meetingId && L.openMeetingEdit) {
+    const opened = await L.openMeetingEdit(page, { title: meetingTitle, id: meetingId });
+    if (!opened) return false;
+  } else {
+    await go(page, '/admin/meetings');
+    await search(page, meetingTitle);
+    if (!(await clickRow(page, meetingTitle, 'Sửa'))) return false;
+    await sleep(3500);
+  }
+  const tab = page.locator('.ant-tabs-tab').filter({ hasText: /Phiếu lấy ý kiến|Phiếu biểu quyết|Voting|Survey/i }).first();
   if (!(await tab.count())) return false;
   await tab.click(); await sleep(1200);
   return true;
@@ -79,7 +99,31 @@ function drawerOf(page) {
 }
 async function openDrawer(page, meetingTitle) {
   if (!(await openPhieuTab(page, meetingTitle))) return null;
-  if (!(await clickBtn(page, /Chọn từ danh sách/))) return null;
+  // UI 12/2026: empty-state / toolbar dùng nút + → menu «Chọn từ danh sách…»; không còn nút chữ độc lập.
+  let opened = await clickBtn(page, /Chọn từ danh sách/);
+  if (!opened) {
+    const plusCandidates = [
+      page.getByRole('button', { name: /Thêm phiếu lấy ý kiến/i }).first(),
+      page.locator('[id$="-panel-meeting-config-voting"] button[aria-label*="Thêm phiếu"]').first(),
+      page.locator('.ant-tabs-tabpane-active button').filter({ has: page.locator('.anticon-plus') }).first(),
+      page.locator('.ant-tabs-tabpane-active').locator('button, [role=button], .anticon-plus').filter({ has: page.locator('svg, .anticon-plus') }).first(),
+    ];
+    for (const plus of plusCandidates) {
+      if (!(await plus.count()) || !(await plus.isVisible().catch(() => false))) continue;
+      await plus.click({ timeout: 8000 }).catch(() => null);
+      await sleep(900);
+      opened = await clickBtn(page, /Chọn từ danh sách/);
+      if (opened) break;
+      // nếu menu hiện, bấm item trực tiếp
+      const item = page.locator('.ant-dropdown:visible li, .ant-dropdown:visible [role=menuitem]').filter({ hasText: /Chọn từ danh sách/i }).first();
+      if (await item.count()) {
+        await item.click().catch(() => null);
+        opened = true;
+        break;
+      }
+    }
+  }
+  if (!opened) return null;
   await sleep(2000);
   const dr = drawerOf(page);
   return (await dr.count()) ? dr : null;

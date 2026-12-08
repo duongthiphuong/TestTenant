@@ -11,8 +11,36 @@ async function rowInfo(page, text) {
   return { text: norm(await row.innerText()), btns: await row.locator('button,a').evaluateAll((els) => els.map((b) => b.getAttribute('aria-label') || b.title || b.innerText.trim()).filter(Boolean)) };
 }
 async function clickRow(page, text, label) {
-  const b = rowOf(page, text).locator(`button[aria-label="${label}"], button[title="${label}"], a[aria-label="${label}"]`).first();
-  if (!(await b.count())) return false; await b.click(); return true;
+  const row = rowOf(page, text);
+  const aliases = {
+    Sửa: ['Sửa', 'Edit', 'Chỉnh sửa'],
+    Xóa: ['Xóa', 'Xoá', 'Delete'],
+    'Xem kết quả': ['Xem kết quả', 'View', 'View result'],
+    'Chạy phiếu': ['Chạy phiếu', 'Run', 'Play'],
+    'Tham gia biểu quyết': ['Tham gia biểu quyết', 'Vote'],
+  };
+  const names = aliases[label] || [label];
+  for (const name of names) {
+    const b = row.locator(`button[aria-label="${name}"], button[title="${name}"], a[aria-label="${name}"]`).first();
+    if (!(await b.count())) continue;
+    try { await b.click({ timeout: 8000 }); return true; } catch (_) {}
+    try { await b.click({ force: true, timeout: 4000 }); return true; } catch (_) {}
+  }
+  if (label === 'Sửa') {
+    const b = row.locator('button[aria-label="Edit"], button:has(.anticon-edit)').first();
+    if (await b.count()) {
+      try { await b.click({ timeout: 8000 }); return true; } catch (_) {}
+      try { await b.click({ force: true, timeout: 4000 }); return true; } catch (_) {}
+    }
+  }
+  if (label === 'Xóa') {
+    const b = row.locator('button[aria-label="Delete"], button:has(.anticon-delete)').first();
+    if (await b.count()) {
+      try { await b.click({ timeout: 8000 }); return true; } catch (_) {}
+      try { await b.click({ force: true, timeout: 4000 }); return true; } catch (_) {}
+    }
+  }
+  return false;
 }
 async function toasts(page, ms = 3500) {
   const seen = new Set(); const t0 = Date.now();

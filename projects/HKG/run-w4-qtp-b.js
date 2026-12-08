@@ -113,7 +113,8 @@ async function seedPub(tag, opts = {}) {
   let last;
   for (let i = 0; i < 2; i++) {
     try {
-      const m = await L.seedMeeting(ADM, IDS, TPL, { tag, tomorrow: { hh: 9 }, durMin: 120, contents: opts.contents || 1, ...opts });
+      // Ưu tiên khung giờ/phòng trống (tránh «Chủ trì/phòng bận» khi nhiều runner song song).
+      const m = await L.seedMeetingFree(ADM, IDS, TPL, { tag, durMin: 120, contents: opts.contents || 1, ...opts });
       created.push({ id: m.id, title: m.title });
       return m;
     } catch (e) {
@@ -147,15 +148,16 @@ function docRow(page, name) {
 async function rowMoreItems(page, name) {
   const row = docRow(page, name);
   if (!(await row.count())) return { ok: false, items: [], why: 'không thấy dòng ' + name };
-  const more = row.locator('button[aria-label="Thêm hành động"], button[aria-label*="hành động"], button[aria-label*="More"], button:has(.anticon-ellipsis), button:has(.anticon-more)').last();
+  const more = row.locator('button[aria-label="Thêm hành động"], button[aria-label*="hành động"], button[aria-label*="More"], button[aria-label*="more" i], button[aria-label*="Ellipsis"], button:has(.anticon-ellipsis), button:has(.anticon-more), button:has(.anticon-ellipsis-v)').last();
   if (!(await more.count())) {
     const any = row.locator('button').last();
     if (await any.count()) await any.click({ force: true, timeout: 8000 }).catch(() => null);
   } else {
     await more.click({ force: true, timeout: 8000 }).catch(() => null);
   }
-  await page.waitForTimeout(700);
-  const items = await page.locator('.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .ant-dropdown-menu-item, li[role=menuitem]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
+  await page.waitForTimeout(900);
+  // Menu có thể là dropdown hoặc popover/portal ngoài row.
+  const items = await page.locator('.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item, .ant-popover:not(.ant-popover-hidden) .ant-dropdown-menu-item, .ant-dropdown-menu-item, li[role=menuitem]').evaluateAll((els) => els.map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
   return { ok: items.length > 0, items, why: items.length ? '' : 'không mở được menu …' };
 }
 async function rowMoreClick(page, name, labelRe) {

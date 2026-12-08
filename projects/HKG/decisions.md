@@ -1037,10 +1037,12 @@ liệu cũ. Cùng lúc đó soi luôn lệch chữ mobile «Công khai kết qu�
   - Observed 26/11 (`results/probe-ou-group*`): cây trái + 4 tab «Thành viên · Vai trò · Cấu hình đơn vị · Quản lý lịch đơn vị»; UI hiện **Trưởng** ở tab «Cấu hình đơn vị» (nút Thay đổi).
   - **QA chốt lại 26/11/2026 (sau probe):** rule đúng = **popup Thêm thành viên** phải có **bắt buộc chọn trưởng**. Thiếu control = bug sản phẩm (L-148 / ADO #8817). **Không** đổi kỳ vọng TC sang né bằng Cấu hình › Thay đổi. Tab Cấu hình › Thay đổi chỉ dùng cho **đổi** trưởng sau khi đã có.
   - **QA siết 03/12/2026 (Phuong):** khi **chọn trưởng**, người đó **bắt buộc đã là thành viên** của đơn vị (vd A,B là TV → không chọn C ngoài TV làm trưởng). Picker UI: «Chọn một thành viên của đơn vị». Recheck PASS → **#8817 Done**.
+  - **Sắp xếp (N-32 / #9067 Done 07/12):** nút «Sắp xếp» vào **chế độ trên list** — lên/xuống và/hoặc kéo thả + «Xong sắp xếp»; **không** bắt buộc modal/drawer. Bãi L-225 · siết `HKG_DV_38`.
 - **CRUD Nhóm tổng hợp** (`/admin/identity/group-generals`)
-  - Lưới cột: **Mã nhóm · Tên nhóm · Thành phần · Số thành viên · Hành động** (khớp UI 26/11). Form tạo: Mã nhóm (để trống → hệ tự sinh) · Tên nhóm · Mô tả (0/1000) · Thành viên + «Thêm thành viên». Thành viên chỉ User (theo trả lời); field bắt buộc khác chấm theo UI.
+  - Lưới cột: **Mã nhóm · Tên nhóm · Thành phần · Số thành viên · Hành động** (khớp UI 26/11). Form tạo: Mã nhóm (để trống → hệ tự sinh) · Tên nhóm · Mô tả (0/1000) · Thành viên + «Thêm thành viên». Thành viên nhóm = **Cá nhân (User) và/hoặc Đơn vị** — picker «Thêm thành viên» **được** có loại Đơn vị; field bắt buộc khác chấm theo UI.
   - **Siết QA 27/11/2026:** (1) **Thành viên bắt buộc** khi tạo — Lưu không TV phải báo lỗi, không «thành công ma» (L-152 #8827; siết `HKG_NTG_14`). (2) Ô **Mã nhóm** sau sinh/sau tạo phải **disabled hẳn** (L-150 #8825). (3) Tên trùng → msg nghiệp vụ, không «lỗi nội bộ» (L-151 #8826). (4) List mặc định filter Thành phần = **Cá nhân + Đơn vị**; AND hai loại không được trống oan (L-153 #8828).
   - **Recheck 03/12/2026 (Phuong):** filter mặc định Cá nhân+Đơn vị đã đúng, list hiện nhóm → **#8828 Done** (reopen sáng cùng ngày là nhầm).
+  - **Sửa sai 07/12/2026 (Phuong):** bản D-105 cũ ghi «Thành viên chỉ User» là **sai rule** (mâu thuẫn luôn với filter Thành phần Cá nhân+Đơn vị). Picker còn «Đơn vị» = đúng. **Bãi** L-222 / ADO [#9064](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9064) · N-31 · siết `HKG_NTG_18`.
 - **Mời vào phiên**
   - **Đơn vị:** chỉ chọn đơn vị — **không** dropdown thành viên (tạo + sửa). Công bố: **chỉ trưởng** nhận TB. Thành viên được phân công sau mới nhận TB lúc phân công.
   - **Nhóm:** khi chọn mời nhóm → **default auto chọn full** thành viên trong nhóm; user click vào nhóm để **hủy mời 1/nhiều** TV; không thao tác thì mặc định mời full nhóm (**QA siết 03/12/2026** · #8824 Done). Vẫn **không được để 0** sau khi bỏ hết. Chỉ **subset đã chọn** nhận TB / vào thành phần / lịch.
@@ -1243,3 +1245,30 @@ Một người nhiều nguồn hợp lệ ──► ĐÚNG MỘT bản ghi thàn
 - **HKG_TVT_99, HKG_TVT_110, HKG_TVT_111, HKG_DN_05:** Kỳ vọng TC đúng (như `tc-data/tvt-b.js` / dn).
 - **Hệ quả:** `tc-data/tvt-b.js`, `QA-DECISIONS.json`, `RUN-STATUS.json` / `.csv`, `CURRENT-RESULTS.json`, `_confirm-batch-13.json`. Đo lại rồi mới chấm Pass/Fail. Cấm hỏi lại cùng nội dung.
 - **Ghi chú:** Hết danh sách UNCONFIRMED chờ confirm kỳ vọng (pending confirm = 0).
+
+### D-122 · Vòng đời VDP NEED_START đo lại 07/12/2026 (seed Công bố → Bắt đầu)
+- **Ai đo:** automation `run-w2-vdp-start.js` · URL `https://imeeting.ddns.net` · Q-HKG-106 đã đóng (D-32) nên được Bắt đầu phiên.
+- **Chốt kỳ vọng (cập nhật `tc-data/vdp.js`, xuất Excel giữ K/L):**
+  - **HKG_VDP_41 / Q-HKG-95 (bắt đầu sớm):** chặn — toast «Không thể bắt đầu phiên họp ngoài khung thời gian đã cấu hình…»; vẫn Công bố.
+  - **HKG_VDP_46 / Q-HKG-95 (quá giờ):** không bấm Kết thúc → tự **Hoàn thành** (status=3). Cửa sổ đo ngắn (start +2′ / end +5′) đủ.
+  - **HKG_VDP_36 / Q-HKG-48:** Đang diễn ra → **không** có «Hủy phiên họp» ở footer Sửa.
+  - **HKG_VDP_39:** `thu_ky` **có** «Bắt đầu phiên họp» và bắt đầu được → Đang diễn ra.
+  - **HKG_VDP_47:** Hoàn thành → không còn nút «Lưu» (D-09).
+  - **HKG_VDP_59 / 60:** không có nút Xóa trên dòng (Quản trị/Copy/Edit) khi Đang diễn ra / Hoàn thành; phiên còn.
+- **Còn OBSERVED (chưa cứng Pass/Fail):** VDP_49 (Địa điểm), 51–53 (nội dung), 70/79/80 — harness/ghi nhận; không bịa kỳ vọng.
+- **Login UI 07/12:** OIDC `hopkhonggiay` form `#loginForm` — nút `.auth-btn-primary` «Đăng nhập»/«Login»; ô user/pass `readonly` tới khi focus. Harness: `w3-lib.js` / `run-p0-lib.js`.
+- **Hệ quả:** `tc-data/vdp.js`, `_w2.js` (SC_CHAY), `decisions.md`; `node …/xuat-testcase-excel.js`. Cấm hỏi lại Q-95/48 phần đã đo.
+
+### D-121 · Q-HKG-273 + đóng SPEC nhãn cũ (confirm QA 07/12/2026)
+- **Ai trả lời:** QA Trang (chat 07/12/2026).
+- **Q-HKG-273 (ĐÃ ĐÓNG):** Gắn phiếu vào ND1 trong phiên + Lưu thành công → cột **Nơi sử dụng vẫn «Độc lập»** (không đổi thành «Phiên họp: …» / «Phiên họp / Nội dung: …»). Kỳ vọng TC PLP_05 / PLP_14 cập nhật theo; lượt đo cũ readback «Độc lập» khớp → **PASS**. Không log bug vì giữ Độc lập.
+- **Desk-close PASS theo đo đã có + quyết định đã chốt:**
+  - `HKG_PH_123` / `HKG_PH_124` — R-26 / Q-67: unauthorized đúng; `quan_ly` thấy Thêm/Sửa/Xóa.
+  - `HKG_KM_33` · `HKG_DSP_40` · `HKG_DSP_50` · `HKG_DSP_88` — bỏ nhãn «ghi số đo / OBSERVED»; chấp nhận số đo đã có → **PASS** (chỉ còn Pass/Fail).
+  - `HKG_DSP_90` · `HKG_QTP_62` · `HKG_QTP_69` — chấp nhận UI quan sát → **PASS**.
+  - `HKG_PLP_05` · `HKG_PLP_14` — theo Q-273 ở trên.
+- **Đo lại Pass/Fail (không còn BLOCKED SPEC):** `HKG_KM_16` (D-79: chuyển trang phải giữ check), `HKG_KM_34` (D-41: tìm không phân biệt HOA/thường).
+- **Giữ nguyên:**
+  - `HKG_LPH_149` — Not test / BLOCKED ACCOUNT: chưa có TK «chỉ xem» (R-26); không bịa tài khoản.
+  - `HKG_GME_103`/`104`/`105`/`108`/`111` — giữ BLOCKED GATE (D-44 mail sink); Q-25 đã đóng không ủy quyền Save+mail không sink.
+- **Hệ quả:** `pending/README` xóa Q-HKG-273; `README.md` PLP50 lấp ⚠; `tc-data/plp-a.js`; `QA-DECISIONS.json`; sync sổ. Cấm hỏi lại Q-273.

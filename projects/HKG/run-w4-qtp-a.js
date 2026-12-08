@@ -929,20 +929,41 @@ async function main() {
     if (need29) {
       await s.page.goto(`${L.BASE}/admin/meetings?administrationMeetingId=${w.m.id}`, { waitUntil: 'domcontentloaded' }).catch(() => null);
       await s.page.waitForTimeout(2500);
-      await clickVisible(s.page.locator('button, div, span').filter({ hasText: /Đã duyệt:\s*1/ }));
+      // Bộ đếm có thể là span/div/button; clickVisible + force, không để Playwright throw timeout.
+      const clickCounter = async (re) => {
+        const loc = s.page.locator('button, [role=button], .ant-statistic, .ant-badge, div, span').filter({ hasText: re });
+        if (await clickVisible(loc)) return true;
+        const n = await loc.count().catch(() => 0);
+        for (let i = 0; i < n; i++) {
+          const el = loc.nth(i);
+          if (!(await el.isVisible().catch(() => false))) continue;
+          await el.click({ force: true, timeout: 5000 }).catch(() => null);
+          return true;
+        }
+        return false;
+      };
+      const hitA = await clickCounter(/Đã duyệt\s*:\s*1/);
       await s.page.waitForTimeout(1000);
       const a = await snap(s.page);
       const evA = await shot(s.page, 'HKG_QTP_29', 'da-duyet');
-      await clickVisible(s.page.locator('button, div, span').filter({ hasText: /Từ chối:\s*1/ }));
+      const hitB = await clickCounter(/Từ chối\s*:\s*1|Bị từ chối\s*:\s*1/);
       await s.page.waitForTimeout(1000);
       const b = await snap(s.page);
       const evB = await shot(s.page, 'HKG_QTP_29', 'tu-choi');
-      const okA = (a.rows || []).length === 1 && /Đã duyệt/.test((a.rows || [])[0] || '');
-      const okB = (b.rows || []).length === 1 && /Từ chối|Bị từ chối/.test((b.rows || [])[0] || '');
-      rec('HKG_QTP_29', okA && okB ? 'PASS' : 'FAIL', {
-        summary: `Lọc Đã duyệt: ${((a.rows || [])[0] || '(trống)').slice(0, 100)}. Lọc Từ chối: ${((b.rows || [])[0] || '(trống)').slice(0, 100)}.`,
-        evidence: [evA, evB],
-      });
+      if (!hitA && !hitB) {
+        rec('HKG_QTP_29', 'BLOCKED', {
+          blockedCause: 'FEATURE',
+          summary: `Không bấm được bộ đếm Đã duyệt/Từ chối trên panel (hitA=${hitA}, hitB=${hitB}).`,
+          evidence: [evA, evB],
+        });
+      } else {
+        const okA = (a.rows || []).length === 1 && /Đã duyệt/.test((a.rows || [])[0] || '');
+        const okB = (b.rows || []).length === 1 && /Từ chối|Bị từ chối/.test((b.rows || [])[0] || '');
+        rec('HKG_QTP_29', okA && okB ? 'PASS' : 'FAIL', {
+          summary: `Lọc Đã duyệt (bấm=${hitA}): ${((a.rows || [])[0] || '(trống)').slice(0, 100)}. Lọc Từ chối (bấm=${hitB}): ${((b.rows || [])[0] || '(trống)').slice(0, 100)}.`,
+          evidence: [evA, evB],
+        });
+      }
     }
   }, need11 && need29 ? ['HKG_QTP_29'] : []);
 

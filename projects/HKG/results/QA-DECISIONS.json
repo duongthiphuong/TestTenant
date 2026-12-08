@@ -30,30 +30,32 @@
       }
     },
     "HKG_DHP_61": {
-      "decision": "decisions.md D-94",
-      "source": "decisions.md D-94",
-      "confirmedOn": "2026-10-27",
+      "decision": "decisions.md D-94 · L-212/#9007",
+      "source": "decisions.md D-94 · L-212/#9007",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "MEASURED",
+      "kind": "RESOLVED",
       "rule": "Sau Kết thúc điểm danh, Chủ trì không còn điểm danh hộ được; không cập nhật trạng thái bằng thao tác này. Áp mọi màn điểm danh hộ cùng phạm vi.",
       "resolution": {
         "id": "HKG_DHP_61",
-        "status": "BLOCKED",
-        "decisionSource": "decisions.md D-94",
-        "reason": "Ảnh cũ vẫn ghi Trong thời gian điểm danh; chưa chứng minh đã Kết thúc điểm danh. Không dùng log bấm được để kết luận lỗi sau kết thúc. Cần đo lại đúng tiền đề.",
-        "actual": "Sau khi kết thúc điểm danh, chu_tri điểm danh hộ: bấm được; hàng: QH QA-AUTOTEST Hỗ trợ Email: <email> Hỗ trợ/ Vắng mặt Lý do: QA-AUTOTEST DHP_52 202610122230 lý do · QA D-94: Ảnh cũ vẫn ghi Trong thời gian điểm danh; chưa chứng minh đã Kết thúc điểm danh. Không dùng log bấm được để kết luận lỗi sau kết thúc. Cần đo lại đúng tiền đề.",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-94 · L-212/#9007",
+        "reason": "Sau Kết thúc điểm danh vẫn điểm danh hộ được — FAIL",
+        "actual": "Sau khi kết thúc điểm danh, chu_tri điểm danh hộ: bấm được; hàng: QH QA-AUTOTEST Hỗ trợ Email: <email> Hỗ trợ/ Vắng mặt Lý do: QA-AUTOTEST DHP_52 202610122230 lý do · QA D-94: Ảnh cũ vẫn ghi Trong thời gian điểm danh; chưa chứng minh đã Kết thúc điểm danh. Không dùng log bấm được để kết luận lỗi sau kết thúc. Cần đo lại đúng tiền đề. · QA 07/12 đóng RECORDED → FAIL (D-94: sau KT điểm danh không được điểm danh hộ)",
         "evidence": [
-          "results/wave3-dh-team-rerun-2026-10-12T15-30-08/evidence/HKG_DHP_61/HKG_DHP_61__sau.png"
+          "evidence/HKG_DHP_61/HKG_DHP_61__sau.png",
+          "results/wave3-dh-team-rerun-2026-10-12T15-30-08/evidence/HKG_DHP_61/HKG_DHP_61__sau.png",
+          "results/wave3-dh-team-rerun-2026-10-28T12-07-48/RESULT.json"
         ],
-        "observedAt": "2026-10-12T15:40:29.878Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_REEVALUATION",
-        "blockedCause": "DATA",
-        "classification": null,
+        "observedAt": "2026-10-28T12:14:44.199Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": "Application Bug",
         "previous": {
           "status": "RECORDED",
-          "source": "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json"
+          "source": "results/wave3-dh-team-rerun-2026-10-28T12-07-48/RESULT.json"
         }
       },
       "measurement": "results/wave3-dh-team-rerun-2026-12-03T12-33-12/RESULT.json",
@@ -81,13 +83,36 @@
       "measurement": "results/d94-remeasure-2026-10-27T11-29-02-514Z/RESULT.json"
     },
     "HKG_DHP_84": {
-      "decision": "D-94",
+      "decision": "decisions.md D-94",
       "source": "decisions.md D-94",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "MEASURED_REVIEW_EXPECTED",
+      "kind": "RESOLVED",
       "rule": "Đọc trực tiếp giá trị mặc định và danh sách lựa chọn của ô Nội dung trong popup Thêm thành phần; không thay bằng regex trên toàn trang. Kỳ vọng mặc định trống theo case hiện tại; chụp bằng chứng đúng control.",
-      "measurement": "results/d94-remeasure-2026-10-27T11-38-09-119Z/RESULT.json"
+      "measurement": "results/d94-remeasure-2026-10-27T11-38-09-119Z/RESULT.json",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DHP_84",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-94",
+        "reason": "QA 07/12 chấp nhận mặc định ô Nội dung = Phiên họp như đã đo; danh sách có Phiên/ND1/ND2",
+        "actual": "Ô Nội dung mặc định chọn Phiên họp (tiêu đề phiên QA), không trống. Mở danh sách thấy Phiên họp, ND1 và ND2; tên option=[\"QA-AUTOTEST D94_DHP_84_1793101106024 202610271838\",\"QA-AUTOTEST ND1 D94_DHP_84_1793101106024\",\"QA-AUTOTEST ND2 D94_DHP_84_1793101106024\"]; đây là phép đo thực tế, chưa tự log bug theo mặc định trống của case cũ. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/d94-remeasure-2026-10-27T11-38-09-119Z/evidence/HKG_DHP_84-noi-dung-options.png",
+          "results/d94-remeasure-2026-10-27T11-38-09-119Z/HKG_DHP_84-content-control.json",
+          "results/d94-remeasure-2026-10-27T11-38-09-119Z/RESULT.json"
+        ],
+        "observedAt": "2026-10-27T11:38:46.001Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d94-remeasure-2026-10-27T11-38-09-119Z/RESULT.json"
+        }
+      }
     },
     "HKG_DHP_85": {
       "decision": "decisions.md D-94",
@@ -492,32 +517,38 @@
     "HKG_LH_17": {
       "decision": "decisions.md D-94",
       "source": "decisions.md D-94",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "kind": "RESOLVED",
       "rule": "Bấm ngày trong Year phải chuyển sang Day của đúng ngày được bấm.",
       "resolution": {
         "id": "HKG_LH_17",
-        "status": "BLOCKED",
-        "decisionSource": "decisions.md D-94",
-        "reason": "Đã chốt Year bấm ngày chuyển Day; lượt cũ không phân biệt chưa bấm được và không chuyển. Cần đo lại.",
-        "actual": "Year: {\"appts\":75,\"cells\":504,\"withEvent\":7}; bấm ô ngày mai → chế độ «(không đổi / không bấm được)» (Q-HKG-242 chưa chấm) · QA D-94: Đã chốt Year bấm ngày chuyển Day; lượt cũ không phân biệt chưa bấm được và không chuyển. Cần đo lại.",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-94 · L-227/#9069",
+        "reason": "Year bấm ngày phải chuyển Day; đo được «không đổi / không bấm được» → FAIL",
+        "actual": "D-94 Year bấm ô ngày mai → chế độ «(không đổi / không bấm được)» (kỳ vọng Day) · QA 07/12 FAIL",
         "evidence": [
-          "results/w7-lh2-2026-10-14T08-04-14/evidence/HKG_LH_17/HKG_LH_17__year.png"
+          "evidence/HKG_LH_17/HKG_LH_17__year.png",
+          "results/w7-lh2-2026-12-03T11-45-04/evidence/HKG_LH_17/HKG_LH_17__year.png",
+          "results/w7-lh2-2026-12-03T11-45-04/evidence/HKG_LH_17/HKG_LH_17__sau-bam.png",
+          "results/w7-lh2-2026-12-03T11-45-04/RESULT.json"
         ],
-        "observedAt": "2026-10-14T08:04:14.259Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_REEVALUATION",
-        "blockedCause": "TOOL",
-        "classification": null,
+        "observedAt": "2026-12-03T11:47:11.681Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": "Application Bug",
         "previous": {
           "status": "RECORDED",
-          "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json"
+          "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json"
         }
       },
       "measurement": "results/w7-lh2-2026-12-03T11-45-04/RESULT.json",
-      "measuredOn": "2026-12-03"
+      "measuredOn": "2026-12-03",
+      "note": "",
+      "ado": 9069,
+      "bugList": "L-227"
     },
     "HKG_LH_20": {
       "decision": "decisions.md D-94",
@@ -606,86 +637,96 @@
     "HKG_LH_29": {
       "decision": "decisions.md D-94",
       "source": "decisions.md D-94",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_NEEDS_MEASUREMENT",
+      "kind": "RESOLVED",
       "rule": "Cùng thời điểm phiên: UTC+7 hiển thị 09:00-11:00 thì UTC hiển thị 02:00-04:00. Theo múi giờ máy, không cố định giờ Việt Nam. Trả múi giờ sau case, kể cả lỗi.",
       "resolution": {
         "id": "HKG_LH_29",
-        "status": "BLOCKED",
+        "status": "PASS",
         "decisionSource": "decisions.md D-94",
-        "reason": "Đã chốt theo múi giờ máy; lượt cũ chỉ có số đo văn bản, thiếu artifact UI của hai múi giờ. Cần bổ sung bằng chứng.",
-        "actual": "giờ phiên 09:00–11:00 (giờ VN) hiển thị theo múi giờ máy: Asia/Ho_Chi_Minh: 09:00-11:00; UTC: 02:00-04:00 · QA D-94: Đã chốt theo múi giờ máy; lượt cũ chỉ có số đo văn bản, thiếu artifact UI của hai múi giờ. Cần bổ sung bằng chứng.",
-        "evidence": [],
-        "observedAt": "2026-10-14T08:04:14.259Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_REEVALUATION",
-        "blockedCause": "TOOL",
+        "reason": "Hiển thị theo múi giờ máy: Asia/Ho_Chi_Minh 09:00-11:00; UTC 02:00-04:00 — khớp D-94",
+        "actual": "giờ phiên 09:00–11:00 (giờ VN) hiển thị theo múi giờ máy: Asia/Ho_Chi_Minh: 09:00-11:00; UTC: 02:00-04:00 · QA D-94: Đã chốt theo múi giờ máy; lượt cũ chỉ có số đo văn bản, thiếu artifact UI của hai múi giờ. Cần bổ sung bằng chứng. · QA 07/12 đóng RECORDED → PASS theo số đo khớp D-94",
+        "evidence": [
+          "results/w7-lh2-2026-10-28T12-02-27/RESULT.json",
+          "results/w7-lh2-2026-12-03T11-45-04/RESULT.json"
+        ],
+        "observedAt": "2026-10-28T12:02:27.629Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
         "classification": null,
         "previous": {
           "status": "RECORDED",
-          "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json"
+          "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json"
         }
       },
       "measurement": "results/w7-lh2-2026-12-03T11-45-04/RESULT.json",
-      "measuredOn": "2026-12-03"
+      "measuredOn": "2026-12-03",
+      "note": ""
     },
     "HKG_LH_30": {
       "decision": "decisions.md D-94",
       "source": "decisions.md D-94",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "MEASURED",
+      "kind": "RESOLVED",
       "rule": "Phiên 22:00 đến 01:00 hôm sau phải hiện đủ trên cả hai ngày ở Week, Month và Agenda. Không kết luận mất sự kiện chỉ từ bộ đếm selector; đối chiếu đúng ngày, ID và ảnh.",
       "resolution": {
         "id": "HKG_LH_30",
-        "status": "BLOCKED",
+        "status": "PASS",
         "decisionSource": "decisions.md D-94",
-        "reason": "Đã chốt qua đêm hiện cả hai ngày; bộ đếm DOM cũ 0 ở Month chưa đủ để xác nhận mất sự kiện. Cần đo đúng sự kiện.",
-        "actual": "phiên 22:00→01:00 hôm sau: Week: 2 khối «22:00-01:00»; Month: 0 khối; Agenda: 2 khối «22:00-01:00» · QA D-94: Đã chốt qua đêm hiện cả hai ngày; bộ đếm DOM cũ 0 ở Month chưa đủ để xác nhận mất sự kiện. Cần đo đúng sự kiện.",
-        "evidence": [],
-        "observedAt": "2026-10-14T08:04:14.259Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_REEVALUATION",
-        "blockedCause": "TOOL",
+        "reason": "Qua đêm hiện cả hai ngày Week/Month/Agenda — đo 03/12 PASS",
+        "actual": "D-94 phiên 22:00→01:00 hôm sau: Week: 2; Month: 2; Agenda: 2 · QA 07/12 PASS",
+        "evidence": [
+          "results/w7-lh2-2026-12-03T11-45-04/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T11:47:11.681Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
         "classification": null,
         "previous": {
           "status": "RECORDED",
-          "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json"
+          "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json"
         }
       },
       "measurement": "results/w7-lh2-2026-12-03T11-45-04/RESULT.json",
-      "measuredOn": "2026-12-03"
+      "measuredOn": "2026-12-03",
+      "note": ""
     },
     "HKG_LH_31": {
       "decision": "decisions.md D-94",
       "source": "decisions.md D-94",
-      "confirmedOn": "2026-10-27",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "MEASURED",
+      "kind": "RESOLVED",
       "rule": "Phiên nhiều ngày hiển thị thành dải bao phủ các ngày từ bắt đầu đến kết thúc ở Week và Month. Không yêu cầu một bản ghi lặp cho từng ngày; không mất sự kiện.",
       "resolution": {
         "id": "HKG_LH_31",
-        "status": "BLOCKED",
+        "status": "PASS",
         "decisionSource": "decisions.md D-94",
-        "reason": "Đã chốt phiên nhiều ngày thành dải; số khối DOM cũ chưa chứng minh dải theo ngày. Cần đo lại.",
-        "actual": "phiên 09:00 ngày mai → 11:00 ngày mai+2: Week: 1 khối; Month: 0 khối · QA D-94: Đã chốt phiên nhiều ngày thành dải; số khối DOM cũ chưa chứng minh dải theo ngày. Cần đo lại.",
-        "evidence": [],
-        "observedAt": "2026-10-14T08:04:14.259Z",
-        "resolvedAt": "2026-10-27T11:50:32.574Z",
-        "source": "results/qa-status-reconcile-20261027/RESOLUTIONS.json",
-        "executionBasis": "QA_REEVALUATION",
-        "blockedCause": "TOOL",
+        "reason": "Phiên nhiều ngày thành dải — đo 03/12 PASS",
+        "actual": "D-94 phiên nhiều ngày: Week: 1 khối; Month: 1 khối · QA 07/12 PASS",
+        "evidence": [
+          "results/w7-lh2-2026-12-03T11-45-04/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T11:47:11.681Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
         "classification": null,
         "previous": {
           "status": "RECORDED",
-          "source": "results/w7-lh2-2026-10-14T08-04-14/RESULT.json"
+          "source": "results/w7-lh2-2026-10-28T12-02-27/RESULT.json"
         }
       },
       "measurement": "results/w7-lh2-2026-12-03T11-45-04/RESULT.json",
-      "measuredOn": "2026-12-03"
+      "measuredOn": "2026-12-03",
+      "note": ""
     },
     "HKG_LH_01": {
       "decision": "D-94",
@@ -4918,23 +4959,71 @@
     },
     "HKG_MC_93": {
       "askAgain": false,
-      "decision": "decisions.md D-96",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-96 / D-89",
+      "confirmedOn": "2026-12-07",
       "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
-      "kind": "MEASURED",
+      "kind": "RESOLVED",
       "measurement": "results/wave3-mc-low-rerun-2026-12-03T13-08-35/RESULT.json",
       "measuredOn": "2026-12-03",
-      "note": "Ghi nhận 2 tab báo vắng/xác nhận"
+      "note": "Ghi nhận 2 tab báo vắng/xác nhận",
+      "source": "decisions.md D-96 / D-89",
+      "resolution": {
+        "id": "HKG_MC_93",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-96 / D-89 · L-226/#9068",
+        "reason": "Hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; toast tab 2 «không» → FAIL",
+        "actual": "Báo vắng ở tab 1, Xác nhận ở tab 2 (chưa tải lại): trạng thái cuối server status=1; màn sau tải lại: Thông tin người tham dự Người tham dự QA QA-AUTOTEST Hỗ trợ Trạng thái tham gia Tham gia Tham gia phiên họp ; toast tab 2 «không» · QA 07/12: không toast reload → FAIL theo D-96",
+        "evidence": [
+          "results/wave3-mc-low-rerun-2026-12-03T13-08-35/evidence/HKG_MC_93/HKG_MC_93__tab-2.png",
+          "results/wave3-mc-low-rerun-2026-12-03T13-08-35/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T13:09:16.913Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": "Application Bug",
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-mc-low-rerun-2026-12-03T13-08-35/RESULT.json"
+        }
+      },
+      "ado": 9068,
+      "bugList": "L-226"
     },
     "HKG_UQ_77": {
       "askAgain": false,
-      "decision": "decisions.md D-96",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-96 / D-89",
+      "confirmedOn": "2026-12-07",
       "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
-      "kind": "MEASURED",
+      "kind": "RESOLVED",
       "measurement": "results/wave3-uq-rerun-2026-12-03T13-09-17/RESULT.json",
       "measuredOn": "2026-12-03",
-      "note": "Ghi nhận 2 tab ủy quyền/xác nhận"
+      "note": "Ghi nhận 2 tab ủy quyền/xác nhận",
+      "source": "decisions.md D-96 / D-89",
+      "resolution": {
+        "id": "HKG_UQ_77",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-96 / D-89 · L-226/#9068",
+        "reason": "Hai tab ủy quyền/xác nhận: không yêu cầu tải lại khi xung đột → FAIL",
+        "actual": "Tab 1 ủy quyền, tab 2 Xác nhận: trạng thái cuối: Thông tin người tham dự Người tham dự QA QA-AUTOTEST Thành viên Trạng thái tham gia Chưa phản hồi Người thay mặt QA QA-AUTOTEST Người được ủy quyền Xác nhận tham gia Chỉnh sửa người thay mặt tôi Báo v | server: status=0, 1 ủy quyền · QA 07/12: không toast reload → FAIL theo D-96",
+        "evidence": [
+          "results/wave3-uq-rerun-2026-12-03T13-09-17/evidence/HKG_UQ_77/HKG_UQ_77__cuoi.png",
+          "results/wave3-uq-rerun-2026-12-03T13-09-17/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T13:10:08.687Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": "Application Bug",
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-uq-rerun-2026-12-03T13-09-17/RESULT.json"
+        }
+      },
+      "ado": 9068,
+      "bugList": "L-226"
     },
     "HKG_GCN_118": {
       "askAgain": false,
@@ -4960,7 +5049,9 @@
       "decision": "decisions.md D-96",
       "confirmedOn": "2026-10-28",
       "rule": "Xung đột bản ghi cũ giữa hai tab: thao tác đổi bản ghi phải yêu cầu tải lại; không hỏi lại QA.",
-      "kind": "CONFIRMED_NEEDS_MEASUREMENT"
+      "kind": "MEASURED",
+      "closedOn": "2026-12-07",
+      "closedReason": "Đã đo PASS + artifact probe-gme148-twotab (D-96 xung đột hai tab); đóng cờ CONFIRMED_NEEDS_MEASUREMENT."
     },
     "HKG_SDC_122": {
       "askAgain": false,
@@ -5382,30 +5473,95 @@
       "notABug": "N-24"
     },
     "HKG_DBP_58": {
-      "decision": "D-98",
-      "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-98 · L-114/#8516 · verify-bug 2026-12-07 PASS",
+      "source": "decisions.md D-98 · L-114/#8516 · verify-bug 2026-12-07 PASS",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "BUG_LOGGED",
+      "kind": "RESOLVED",
       "rule": "Lý do bắt buộc trống = bug L-114/#8516",
-      "ado": 8516
+      "ado": 8516,
+      "note": "Verify-bug 07/12 PASS — triệu chứng hết (trùng VERIFIED 25/11). Đóng lại ADO Done. FAIL lúc đóng RECORDED là thiếu đo lại.",
+      "bugList": "L-114",
+      "resolution": {
+        "id": "HKG_DBP_58",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98 · L-114/#8516 · verify-bug 2026-12-07 PASS",
+        "reason": "Verify-bug 07/12/2026 PASS · đăng ký trước/sau: 4/4; ô lý do «Nhập lý do»; toast «Trong thời gian điểm danh\nKết thúc điểm danh»",
+        "actual": "đăng ký trước/sau: 4/4; ô lý do «Nhập lý do»; toast «Trong thời gian điểm danh\nKết thúc điểm danh»",
+        "evidence": [
+          "results/wave3-db-rerun-2026-12-07T04-27-45/evidence/HKG_DBP_58/HKG_DBP_58__trong.png"
+        ],
+        "observedAt": "2026-12-07T04:34:27.999Z",
+        "resolvedAt": "2026-12-07T04:34:52.895Z",
+        "source": "results/_apply-dbp58-61-pass-20261207.cjs",
+        "executionBasis": "MEASURED",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "FAIL",
+          "source": "results/_apply-recorded-close-20261207.cjs"
+        }
+      }
     },
     "HKG_DBP_61": {
-      "decision": "D-98",
-      "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-98 · L-115/#8517 · verify-bug 2026-12-07 PASS",
+      "source": "decisions.md D-98 · L-115/#8517 · verify-bug 2026-12-07 PASS",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "BUG_LOGGED",
+      "kind": "RESOLVED",
       "rule": "Từ chối không giảm đếm L-115/#8517",
-      "ado": 8517
+      "ado": 8517,
+      "note": "Verify-bug 07/12 PASS — triệu chứng hết (trùng VERIFIED 25/11). Đóng lại ADO Done. FAIL lúc đóng RECORDED là thiếu đo lại.",
+      "bugList": "L-115",
+      "resolution": {
+        "id": "HKG_DBP_61",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98 · L-115/#8517 · verify-bug 2026-12-07 PASS",
+        "reason": "Verify-bug 07/12/2026 PASS · đăng ký trước/sau: 5/4; ô lý do «Nhập lý do»",
+        "actual": "đăng ký trước/sau: 5/4; ô lý do «Nhập lý do»",
+        "evidence": [
+          "results/wave3-db-rerun-2026-12-07T04-27-45/evidence/HKG_DBP_61/HKG_DBP_61__sau.png"
+        ],
+        "observedAt": "2026-12-07T04:34:27.999Z",
+        "resolvedAt": "2026-12-07T04:34:52.895Z",
+        "source": "results/_apply-dbp58-61-pass-20261207.cjs",
+        "executionBasis": "MEASURED",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "FAIL",
+          "source": "results/_apply-recorded-close-20261207.cjs"
+        }
+      }
     },
     "HKG_DBP_71": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "F5 giữa chỉ định → không gửi — đúng đã đo"
+      "kind": "RESOLVED",
+      "rule": "F5 giữa chỉ định → không gửi — đúng đã đo",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DBP_71",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "F5 giữa chỉ định → không gửi — đúng đã đo",
+        "actual": "F5 giữa chỉ định → không gửi — đúng đã đo · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-db-2026-10-12T14-31-18/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json"
+        }
+      }
     },
     "HKG_DBP_81": {
       "decision": "decisions.md D-98",
@@ -5421,13 +5577,34 @@
       "note": "toast Rejected không hướng reload — L-208/#9003"
     },
     "HKG_DBP_85": {
-      "decision": "D-103",
-      "source": "decisions.md D-103",
-      "confirmedOn": "2026-11-20",
+      "decision": "decisions.md D-103 · N-27",
+      "source": "decisions.md D-103 · N-27",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOT_A_BUG",
+      "kind": "RESOLVED",
       "rule": "Hoàn thành: được thêm diễn biến (N-27; bãi L-116/#8518)",
-      "ado": 8518
+      "ado": 8518,
+      "note": "",
+      "resolution": {
+        "id": "HKG_DBP_85",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-103 · N-27",
+        "reason": "Hoàn thành: được thêm diễn biến — NOT_A_BUG; đóng PASS",
+        "actual": "Hoàn thành: được thêm diễn biến — NOT_A_BUG; đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-db-rerun-2026-10-12T15-25-01/RESULT.json"
+        }
+      }
     },
     "HKG_DBP_89": {
       "decision": "D-98",
@@ -5438,38 +5615,126 @@
       "rule": "Diễn biến timeline; không menu Sửa/Xóa"
     },
     "HKG_DHP_88": {
-      "decision": "D-103",
-      "source": "decisions.md D-103",
-      "confirmedOn": "2026-11-20",
+      "decision": "decisions.md D-103 · N-28",
+      "source": "decisions.md D-103 · N-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOT_A_BUG",
+      "kind": "RESOLVED",
       "rule": "Đã kết thúc: được thêm thành phần (N-28; bãi L-117/#8519)",
-      "ado": 8519
+      "ado": 8519,
+      "note": "",
+      "resolution": {
+        "id": "HKG_DHP_88",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-103 · N-28",
+        "reason": "Đã kết thúc: được thêm thành phần — NOT_A_BUG; đóng PASS",
+        "actual": "Đã kết thúc: được thêm thành phần — NOT_A_BUG; đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-dh-team-2026-10-12T15-29-26/RESULT.json"
+        }
+      }
     },
     "HKG_DN_17": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "BUG_LOGGED",
-      "rule": "L-118/#8520 phải trim",
-      "ado": 8520
+      "kind": "RESOLVED",
+      "rule": "L-118/#8520: tên có khoảng trắng đầu/cuối phải trim rồi vào; báo sai = FAIL",
+      "ado": 8520,
+      "note": "",
+      "bugList": "L-118",
+      "resolution": {
+        "id": "HKG_DN_17",
+        "status": "FAIL",
+        "decisionSource": "decisions.md D-98",
+        "reason": "L-118/#8520: tên có khoảng trắng đầu/cuối phải trim rồi vào; báo sai = FAIL",
+        "actual": "L-118/#8520: tên có khoảng trắng đầu/cuối phải trim rồi vào; báo sai = FAIL · QA đóng RECORDED → FAIL 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": "Application Bug",
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_18": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Không phân biệt HOA; vào được = PASS"
+      "kind": "RESOLVED",
+      "rule": "Không phân biệt HOA; vào được = PASS (D-98)",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_18",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Không phân biệt HOA; vào được = PASS (D-98)",
+        "actual": "Không phân biệt HOA; vào được = PASS (D-98) · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_39": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Cho nhiều phiên; A còn"
+      "kind": "RESOLVED",
+      "rule": "Cho nhiều phiên; A còn (D-98)",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_39",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Cho nhiều phiên; A còn (D-98)",
+        "actual": "Cho nhiều phiên; A còn (D-98) · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_14": {
       "decision": "D-98",
@@ -5496,78 +5761,272 @@
       "rule": "Như đã đo"
     },
     "HKG_DN_02": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Như kỳ vọng (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Như kỳ vọng (D-98) — đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_02",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Như kỳ vọng (D-98) — đóng PASS",
+        "actual": "Như kỳ vọng (D-98) — đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_09": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Như đã đo — nhãn EN chấp nhận quan sát (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Nhãn EN chấp nhận quan sát (D-98) — đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_09",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Nhãn EN chấp nhận quan sát (D-98) — đóng PASS",
+        "actual": "Nhãn EN chấp nhận quan sát (D-98) — đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_11": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Như đã đo — có link Đăng ký (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Có link Đăng ký như đã đo (D-98) — đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_11",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Có link Đăng ký như đã đo (D-98) — đóng PASS",
+        "actual": "Có link Đăng ký như đã đo (D-98) — đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_12": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Như đã đo — Remember me (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Remember me như đã đo (D-98) — đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_12",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Remember me như đã đo (D-98) — đóng PASS",
+        "actual": "Remember me như đã đo (D-98) — đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DN_26": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Như kỳ vọng — dán mật khẩu OK (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Dán mật khẩu OK (D-98) — đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DN_26",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Dán mật khẩu OK (D-98) — đóng PASS",
+        "actual": "Dán mật khẩu OK (D-98) — đóng PASS · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/QA-DECISIONS.json",
+          "decisions.md"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-dn2-2026-10-13T15-43-37/RESULT.json"
+        }
+      }
     },
     "HKG_DBP_04": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Hoãn UI chờ Figma (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Hoãn UI chờ Figma (D-98)",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DBP_04",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "QA 07/12 đóng hoãn Figma: chấp nhận UI đã đo, không giữ RECORDED",
+        "actual": "QA 07/12 đóng hoãn Figma: chấp nhận UI đã đo, không giữ RECORDED · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-db-2026-10-12T14-31-18/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-db-2026-10-12T14-31-18/RESULT.json"
+        }
+      }
     },
     "HKG_DHP_12": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Hoãn UI chờ Figma (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Hoãn UI chờ Figma (D-98)",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DHP_12",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "QA 07/12 đóng hoãn Figma: chấp nhận UI đã đo, không giữ RECORDED",
+        "actual": "QA 07/12 đóng hoãn Figma: chấp nhận UI đã đo, không giữ RECORDED · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-dh-2026-10-12T12-18-36/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-dh-2026-10-12T12-18-36/RESULT.json"
+        }
+      }
     },
     "HKG_DHP_57": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "NOTED",
-      "rule": "Hoãn trim/UI chờ Figma (D-98)"
+      "kind": "RESOLVED",
+      "rule": "Hoãn trim/UI chờ Figma (D-98)",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DHP_57",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "QA 07/12 đóng hoãn trim/UI: chấp nhận đã đo, không giữ RECORDED",
+        "actual": "QA 07/12 đóng hoãn trim/UI: chấp nhận đã đo, không giữ RECORDED · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:00:12.952Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-dh-team-rerun-2026-10-12T15-30-08/RESULT.json"
+        }
+      }
     },
     "HKG_DBP_15": {
-      "decision": "D-98",
+      "decision": "decisions.md D-98",
       "source": "decisions.md D-98",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
+      "kind": "RESOLVED",
       "rule": "Đo lại: chuỗi x=5000; «5532» = fd.length cả feed (không phải cắt). Ghi nhận Q-HKG-117.",
       "remeasuredAt": "2026-10-28T09:00:41.146Z",
-      "remeasureSource": "results/wave3-db-rerun-2026-10-28T08-54-10/RESULT.json"
+      "remeasureSource": "results/wave3-db-rerun-2026-10-28T08-54-10/RESULT.json",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DBP_15",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-98",
+        "reason": "Đo lại: chuỗi x=5000; «5532» = fd.length cả feed — PASS ghi nhận Q-HKG-117",
+        "actual": "Đo lại: chuỗi x=5000; «5532» = fd.length cả feed — PASS ghi nhận Q-HKG-117 · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/wave3-db-rerun-2026-10-28T08-54-10/RESULT.json"
+        ],
+        "observedAt": "2026-10-28T10:33:22.071Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-db-rerun-2026-10-28T08-54-10/RESULT.json"
+        }
+      }
     },
     "HKG_DBP_72": {
       "decision": "D-98",
@@ -5643,20 +6102,65 @@
       "rule": "Lịch chỉ hiện Công bố; nháp/chờ/từ chối không hiện (R-37)"
     },
     "HKG_KM_145": {
-      "decision": "D-99",
-      "source": "decisions.md D-99",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-99 · D-31 R-15",
+      "source": "decisions.md D-99 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Ghi nhận responsive, không chấm (D-31 R-15)"
+      "kind": "RESOLVED",
+      "rule": "Responsive ghi nhận; đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_KM_145",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-99 · D-31 R-15",
+        "reason": "QA 07/12 đóng RECORDED: Responsive ghi nhận; đóng PASS",
+        "actual": "Ghi nhận responsive theo D-31 R-15: [{\"size\":{\"width\":768,\"height\":1024},\"listVisible\":true,\"formVisible\":true,\"overflow\":false},{\"size\":{\"width\":375,\"height\":812},\"listVisible\":true,\"formVisible\":true,\"overflow\":false}] · chốt PASS 2026-12-07",
+        "evidence": [
+          "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_145.png"
+        ],
+        "observedAt": "2026-10-22T06:11:50.749Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+        }
+      }
     },
     "HKG_KM_146": {
-      "decision": "D-99",
-      "source": "decisions.md D-99",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-99 · D-31 R-15",
+      "source": "decisions.md D-99 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Ghi nhận trình duyệt, không chấm (D-31 R-15)"
+      "kind": "RESOLVED",
+      "rule": "Trình duyệt ghi nhận; đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_KM_146",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-99 · D-31 R-15",
+        "reason": "QA 07/12 đóng RECORDED: Trình duyệt ghi nhận; đóng PASS",
+        "actual": "Đã thực hiện mở danh sách và tạo bản ghi tối thiểu trên ba trình duyệt. Phiên bản cài thực tế, không suy là bản mới nhất: [{\"browser\":\"msedge\",\"version\":\"155.0.4283.62\",\"headers\":[\"\",\"Họ và tên\",\"Số điện thoại\",\"Email\",\"Đơn vị\",\"Chức vụ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":null},{\"browser\":\"chrome\",\"version\":\"155.0.8059.86\",\"headers\":[\"\",\"Họ và tên\",\"Số điện thoại\",\"Email\",\"Đơn vị\",\"Chức vụ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":null},{\"browser\":\"firefox\",\"version\":\"153.0\",\"headers\":[\"\",\"Họ và tên\",\"Số điện thoại\",\"Email\",\"Đơn vị\",\"Chức vụ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":null}] · chốt PASS 2026-12-07",
+        "evidence": [
+          "results/u247-catalog-2026-10-22T06-08-41/browser-guests-msedge.png",
+          "results/u247-catalog-2026-10-22T06-08-41/browser-guests-chrome.png",
+          "results/u247-catalog-2026-10-22T06-08-41/browser-guests-firefox.png",
+          "results/u247-catalog-2026-10-22T06-08-41/HKG_KM_146.png"
+        ],
+        "observedAt": "2026-10-22T06:11:50.749Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/u247-catalog-2026-10-22T06-08-41/RESULT.json"
+        }
+      }
     },
     "HKG_LH_03": {
       "decision": "D-99",
@@ -5771,28 +6275,95 @@
       "rule": "PASS theo đã đo — Esc/bấm ngoài đóng popup Báo vắng"
     },
     "HKG_QTP_06": {
-      "decision": "D-100",
+      "decision": "decisions.md D-100",
       "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "PASS theo đã đo — nguoi_duyet_tl vào tab Tài liệu"
+      "kind": "RESOLVED",
+      "rule": "PASS theo đã đo — nguoi_duyet_tl vào tab Tài liệu",
+      "note": "",
+      "resolution": {
+        "id": "HKG_QTP_06",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100",
+        "reason": "PASS theo đã đo — nguoi_duyet_tl vào tab Tài liệu",
+        "actual": "Q-HKG-146 chưa chấm đường vào. URL /admin/meetings. Thấy TL1=true. Nút duyệt [Từ chối: 0/1, Duyệt, Từ chối, Từ chối duyệt]. Tab [Tài liệu|Phiếu biểu quyết|Thành phần tham dự]. Sàn ok=true. Observed: người duyệt chung thấy nút duyệt. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_06/HKG_QTP_06__panel.png"
+        ],
+        "observedAt": "2026-10-21T05:31:52.325Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json"
+        }
+      }
     },
     "HKG_QTP_09": {
-      "decision": "D-100",
+      "decision": "decisions.md D-100",
       "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "PASS theo đã đo — Quan sát panel Bản nháp/Chờ duyệt"
+      "kind": "RESOLVED",
+      "rule": "PASS theo đã đo — panel Bản nháp/Chờ duyệt",
+      "note": "",
+      "resolution": {
+        "id": "HKG_QTP_09",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100",
+        "reason": "PASS theo đã đo — panel Bản nháp/Chờ duyệt",
+        "actual": "Q-HKG-147 chưa chấm Pass/Fail phần panel Bản nháp / Chờ duyệt. Quan sát: nhap: Status API=WAITING, nút dòng [Quản trị, Sao chép, Sửa, Xóa], tab [Tài liệu|Phiếu biểu quyết|Thành phần tham dự], nút [Từ chối: 0/0, Duyệt, Từ chối], 5xx=false, trắng=false || cho: Status API=WAITING_APPROVAL, nút dòng [Quản trị, Sao chép, Sửa, Xóa], tab [Tài liệu|Phiếu biểu quyết|Thành phần tham dự], nút [Từ chối: 0/0, Duyệt, Từ chối], 5xx=false, trắng=false. Không bấm Bắt đầu phiên, không đổi trạng thái. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_09/HKG_QTP_09__nhap-danh-sach.png",
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_09/HKG_QTP_09__nhap-panel.png",
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_09/HKG_QTP_09__cho-danh-sach.png",
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_09/HKG_QTP_09__cho-panel.png"
+        ],
+        "observedAt": "2026-10-21T05:31:52.325Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json"
+        }
+      }
     },
     "HKG_QTP_17": {
-      "decision": "D-100",
+      "decision": "decisions.md D-100",
       "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "PASS theo đã đo — 30 TL cuộn, không phân trang, Duyệt OK"
+      "kind": "RESOLVED",
+      "rule": "PASS theo đã đo — 30 TL cuộn, Duyệt OK",
+      "note": "",
+      "resolution": {
+        "id": "HKG_QTP_17",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100",
+        "reason": "PASS theo đã đo — 30 TL cuộn, Duyệt OK",
+        "actual": "Thời gian chọn+Lưu 30 file: 13280 ms; mở panel: 4966 ms (không chấm ngưỡng). Phân trang=false (không thấy phân trang). Dòng DOM=33 (lưới có thể không render hết 30). Sàn=true. TL30 sau Duyệt=APPROVED. Đã duyệt API=30/30. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-a-2026-10-21T05-38-28/evidence/HKG_QTP_17/HKG_QTP_17__luoi.png",
+          "results/w4-qtp-a-2026-10-21T05-38-28/evidence/HKG_QTP_17/HKG_QTP_17__sau-duyet-tl30.png"
+        ],
+        "observedAt": "2026-10-21T05:38:28.801Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w4-qtp-a-2026-10-21T05-38-28/RESULT.json"
+        }
+      }
     },
     "HKG_QTP_42": {
       "decision": "D-100",
@@ -5819,20 +6390,65 @@
       "rule": "Áp D-31 R-4 — tìm không dấu ghi nhận; đã đo ra Thư ký"
     },
     "HKG_PH_139": {
-      "decision": "D-100",
-      "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-100 · D-31 R-15",
+      "source": "decisions.md D-100 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Áp D-31 R-15 — responsive ghi nhận, không chấm"
+      "kind": "RESOLVED",
+      "rule": "Responsive ghi nhận sàn không 5xx; đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_PH_139",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100 · D-31 R-15",
+        "reason": "QA 07/12 đóng RECORDED: Responsive ghi nhận sàn không 5xx; đóng PASS",
+        "actual": "Ghi nhận responsive theo D-31 R-15: [{\"size\":{\"width\":768,\"height\":1024},\"listVisible\":true,\"formVisible\":true,\"overflow\":false},{\"size\":{\"width\":375,\"height\":812},\"listVisible\":false,\"formVisible\":true,\"overflow\":false}] · chốt PASS 2026-12-07",
+        "evidence": [
+          "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_139.png"
+        ],
+        "observedAt": "2026-10-22T06:11:51.263Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+        }
+      }
     },
     "HKG_PH_140": {
-      "decision": "D-100",
-      "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-100 · D-31 R-15",
+      "source": "decisions.md D-100 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Áp D-31 R-15 — trình duyệt ghi nhận, không chấm"
+      "kind": "RESOLVED",
+      "rule": "Trình duyệt ghi nhận sàn không 5xx; đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_PH_140",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100 · D-31 R-15",
+        "reason": "QA 07/12 đóng RECORDED: Trình duyệt ghi nhận sàn không 5xx; đóng PASS",
+        "actual": "Đã thực hiện mở danh sách và tạo bản ghi tối thiểu trên ba trình duyệt. Phiên bản cài thực tế, không suy là bản mới nhất: [{\"browser\":\"msedge\",\"version\":\"155.0.4283.62\",\"headers\":[\"\",\"Mã phòng họp\",\"Tên phòng họp\",\"Kinh độ\",\"Vĩ độ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":\"PH1792649408630\"},{\"browser\":\"chrome\",\"version\":\"155.0.8059.86\",\"headers\":[\"\",\"Mã phòng họp\",\"Tên phòng họp\",\"Kinh độ\",\"Vĩ độ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":\"PH1792649428336\"},{\"browser\":\"firefox\",\"version\":\"153.0\",\"headers\":[\"\",\"Mã phòng họp\",\"Tên phòng họp\",\"Kinh độ\",\"Vĩ độ\",\"Trạng thái\",\"Hành động\"],\"hasTitle\":true,\"createdRow\":1,\"active\":true,\"selected\":1,\"code\":\"PH1792649468640\"}] · chốt PASS 2026-12-07",
+        "evidence": [
+          "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-msedge.png",
+          "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-chrome.png",
+          "results/u247-catalog-2026-10-22T06-07-50/browser-rooms-firefox.png",
+          "results/u247-catalog-2026-10-22T06-07-50/HKG_PH_140.png"
+        ],
+        "observedAt": "2026-10-22T06:11:51.263Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/u247-catalog-2026-10-22T06-07-50/RESULT.json"
+        }
+      }
     },
     "HKG_TSP_157": {
       "decision": "D-100",
@@ -5843,12 +6459,33 @@
       "rule": "Áp D-31 R-15 — responsive form ghi nhận (NOTE cùng PH/KM)"
     },
     "HKG_TSP_159": {
-      "decision": "D-100",
-      "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "decision": "decisions.md D-100 · D-31 R-15",
+      "source": "decisions.md D-100 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Áp D-31 R-15 — a11y ghi nhận, không chấm"
+      "kind": "RESOLVED",
+      "rule": "A11y ghi nhận; đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_TSP_159",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100 · D-31 R-15",
+        "reason": "QA 07/12 đóng RECORDED: A11y ghi nhận; đóng PASS",
+        "actual": "[HKG_TSP_159] Q-HKG-70: Lighthouse không chạy. Ô không gắn nhãn form-item/label[for]=[\"typeId00000000-0000-0000-0000-000000000000\",\"name00000000-0000-0000-0000-000000000000\",\"title00000000-0000-0000-0000-000000000000\",\"locationId00000000-0000-0000-0000-000000000000\",\"from00000000-0000-0000-0000-000000000000\",\"from-time00000000-0000-0000-0000-000000000000\",\"to00000000-0000-0000-0000-000000000000\",\"to-time00000000-0000-0000-0000-000000000000\",\"Tìm kiếm theo tên giấy mời\",\"id-meeting-chair\",\"id-meeting-secretary\",\"id-meeting-participant\",\"id-meeting-guest\",\"id-meeting-supporter\"] · chốt PASS 2026-12-07",
+        "evidence": [
+          "results/w2-tsp-rest-2026-10-21T04-47-30/evidence/HKG_TSP_159/HKG_TSP_159__ket-qua.png"
+        ],
+        "observedAt": "2026-10-21T04:57:12.763Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w2-tsp-rest-2026-10-21T04-47-30/RESULT.json"
+        }
+      }
     },
     "HKG_TCH_31": {
       "decision": "D-100",
@@ -5867,12 +6504,34 @@
       "rule": "Áp D-54 / N-05 — QA chấp nhận toast, không log"
     },
     "HKG_QTP_08": {
-      "decision": "D-100",
+      "decision": "decisions.md D-100",
       "source": "decisions.md D-100",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "Áp D-36 R-33 — cùng QTP_06 đường vào QL/chuẩn bị; như đã đo"
+      "kind": "RESOLVED",
+      "rule": "Áp R-33 — như đã đo",
+      "note": "",
+      "resolution": {
+        "id": "HKG_QTP_08",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-100",
+        "reason": "Áp R-33 — như đã đo",
+        "actual": "quan_ly thấy TL1. Chưa thêm được TL2 bằng tay quan_ly (đường thêm của người chuẩn bị chưa chốt). Nút [Đóng, Bắt đầu phiên họp, Tổng: 1, Đã duyệt: 0/1, Từ chối: 0/1, Chờ duyệt: 1/1, Duyệt, Từ chối]. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_08/HKG_QTP_08__chon-don-vi.png",
+          "results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_08/HKG_QTP_08__quan-ly.png"
+        ],
+        "observedAt": "2026-10-21T05:31:52.325Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w4-qtp-a-2026-10-21T05-31-52/RESULT.json"
+        }
+      }
     },
     "HKG_QTP_40": {
       "decision": "D-100",
@@ -5955,28 +6614,93 @@
       "rule": "Áp quyết định đã chốt trong kỳ vọng — không hỏi lại (D-100 NOTE)"
     },
     "HKG_QTP_19": {
-      "decision": "D-101",
+      "decision": "decisions.md D-101",
       "source": "decisions.md D-101",
-      "confirmedOn": "2026-10-28",
-      "askAgain": true,
-      "kind": "HOAN_UI",
-      "rule": "Để lại — UI đang đổi (D-101)"
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12 đóng HOAN_UI: chấp nhận đã đo, không giữ RECORDED",
+      "note": "",
+      "resolution": {
+        "id": "HKG_QTP_19",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-101",
+        "reason": "QA 07/12 đóng HOAN_UI: chấp nhận đã đo, không giữ RECORDED",
+        "actual": "Tìm «ND1 QA»: 0 dòng [], cây []. Chủ đề form là cấp phiên, chưa gắn vào nội dung — nếu không lọc theo ND1 thì là Spec mismatch, không kết luận bug. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-a-2026-10-21T05-38-28/evidence/HKG_QTP_19/HKG_QTP_19__truoc.png",
+          "results/w4-qtp-a-2026-10-21T05-38-28/evidence/HKG_QTP_19/HKG_QTP_19__tim-nd1.png"
+        ],
+        "observedAt": "2026-10-21T05:38:28.801Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w4-qtp-a-2026-10-21T05-38-28/RESULT.json"
+        }
+      }
     },
     "HKG_TCH_29": {
-      "decision": "D-101",
+      "decision": "decisions.md D-101",
       "source": "decisions.md D-101",
-      "confirmedOn": "2026-10-28",
-      "askAgain": true,
-      "kind": "HOAN_UI",
-      "rule": "Để lại — UI đang đổi (D-101)"
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12 đóng HOAN_UI: chấp nhận đã đo, không giữ RECORDED",
+      "note": "",
+      "resolution": {
+        "id": "HKG_TCH_29",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-101",
+        "reason": "QA 07/12 đóng HOAN_UI: chấp nhận đã đo, không giữ RECORDED",
+        "actual": "QA 07/12 đóng HOAN_UI: chấp nhận đã đo, không giữ RECORDED · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json"
+        ],
+        "observedAt": "2026-10-28T10:33:22.071Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w7-tch-rest-2026-10-14T11-27-37/RESULT.json"
+        }
+      }
     },
     "HKG_QTP_26": {
-      "decision": "D-101",
+      "decision": "decisions.md D-101",
       "source": "decisions.md D-101",
-      "confirmedOn": "2026-10-28",
+      "confirmedOn": "2026-12-07",
       "askAgain": false,
-      "kind": "CONFIRMED_PASS",
-      "rule": "PASS theo đã đo — lọc người tải (chưa đủ 2 nguồn)"
+      "kind": "RESOLVED",
+      "rule": "PASS theo đã đo — lọc người tải",
+      "note": "",
+      "resolution": {
+        "id": "HKG_QTP_26",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-101",
+        "reason": "PASS theo đã đo — lọc người tải",
+        "actual": "Danh sách lọc: [admin | QA-AUTOTEST Chủ trì | QA-AUTOTEST Thư ký | QA-AUTOTEST Thành viên]. Chỉ có một file do admin tải, người chuẩn bị gán QA-AUTOTEST Thành viên — chưa đủ hai nguồn tải để chấm giao của hai người. · QA đóng RECORDED → PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-a-2026-10-21T05-41-35/evidence/HKG_QTP_26/HKG_QTP_26__loc.png",
+          "results/w4-qtp-a-2026-10-21T05-41-35/evidence/HKG_QTP_26/HKG_QTP_26__dropdown.png"
+        ],
+        "observedAt": "2026-10-21T05:41:35.181Z",
+        "resolvedAt": "2026-12-07T03:00:12.952Z",
+        "source": "results/_apply-recorded-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w4-qtp-a-2026-10-21T05-41-35/RESULT.json"
+        }
+      }
     },
     "HKG_TCH_05": {
       "decision": "D-101",
@@ -6921,11 +7645,35 @@
     },
     "HKG_GME_07": {
       "askAgain": false,
-      "decision": "decisions.md D-108",
-      "confirmedOn": "2026-12-03",
-      "rule": "Đã chụp zoom 100/80/200; sàn không 5xx.",
-      "kind": "MEASURED",
-      "measurement": "results/probe-d108-2026-12-03T08-04-07/results.json"
+      "decision": "decisions.md D-108 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
+      "rule": "Zoom giấy mời: sàn không 5xx; ghi nhận ảnh 100/80/200 đủ đóng PASS sàn.",
+      "kind": "RESOLVED",
+      "measurement": "results/probe-d108-2026-12-03T08-04-07/results.json",
+      "source": "decisions.md D-108 · D-31 R-15",
+      "resolution": {
+        "id": "HKG_GME_07",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-108 · D-31 R-15",
+        "reason": "Zoom giấy mời: sàn không 5xx; ghi nhận ảnh 100/80/200 đủ đóng PASS sàn.",
+        "actual": "Đã chụp zoom 100/80/200; sàn không 5xx. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d108-2026-12-03T08-04-07/results.json",
+          "results/probe-d108-2026-12-03T08-04-07/evidence/HKG_GME_07/HKG_GME_07__zoom-100.png",
+          "results/probe-d108-2026-12-03T08-04-07/evidence/HKG_GME_07/HKG_GME_07__zoom-80.png",
+          "results/probe-d108-2026-12-03T08-04-07/evidence/HKG_GME_07/HKG_GME_07__zoom-200.png"
+        ],
+        "observedAt": "2026-12-03T08:09:12.434Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d108-2026-12-03T08-04-07/results.json"
+        }
+      }
     },
     "HKG_GME_14": {
       "askAgain": false,
@@ -6937,11 +7685,33 @@
     },
     "HKG_GME_15": {
       "askAgain": false,
-      "decision": "decisions.md D-108",
-      "confirmedOn": "2026-12-03",
-      "rule": "UI Việt hóa: VI 4/4 [Quay lại · arrow-left · breadcrumb · right · admin · info-circle · unordered-list · folder · inbox · eye · ellipsis · file-text · QA-AUTOTEST U247_KEEP Loại · down · Clear · close-circle · calendar · QA-AUTOTEST U247_KEEP Phòng]; EN 1/6; Xuất=true — SPEC_MM vs kỳ vọng nhãn EN (Q-HKG-188).",
-      "kind": "MEASURED",
-      "measurement": "results/probe-d108-retry-2026-12-03T10-44-40/results.json"
+      "decision": "QA 07/12 desk-close · SPEC_MM VI",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
+      "measurement": "results/probe-d108-retry-2026-12-03T10-44-40/results.json",
+      "source": "QA 07/12 desk-close · SPEC_MM VI",
+      "resolution": {
+        "id": "HKG_GME_15",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · SPEC_MM VI",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "UI Việt hóa: VI 4/4 [Quay lại · arrow-left · breadcrumb · right · admin · info-circle · unordered-list · folder · inbox · eye · ellipsis · file-text · QA-AUTOTEST U247_KEEP Loại · down · Clear · close-circle · calendar · QA-AUTOTEST U247_KEEP Phòng]; EN 1/6; Xuất=true — SPEC_MM vs kỳ vọng nhãn EN (Q-HKG-188). · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d108-retry-2026-12-03T10-44-40/evidence/HKG_GME_15/HKG_GME_15__nhan-en.png",
+          "results/probe-d108-retry-2026-12-03T10-44-40/results.json"
+        ],
+        "observedAt": "2026-12-03T10:47:00.887Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d108-retry-2026-12-03T10-44-40/results.json"
+        }
+      }
     },
     "HKG_GME_17": {
       "askAgain": false,
@@ -7043,13 +7813,36 @@
     },
     "HKG_GME_31": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Popup «Thông tin giấy mời» có. Hủy → bảng 0 dòng; Esc → popup còn=false (Q-HKG-68).",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-68",
+      "source": "QA 07/12 desk-close · Q-HKG-68",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_31",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-68",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Popup «Thông tin giấy mời» có. Hủy → bảng 0 dòng; Esc → popup còn=false (Q-HKG-68). · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_31/HKG_GME_31__sau-luu-ts.png",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_31/HKG_GME_31__sau-huy-popup.png",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_31/HKG_GME_31__sau-esc.png",
+          "results/probe-d110-111-2026-12-03T12-50-03/results.json"
+        ],
+        "observedAt": "2026-12-03T13:16:33.543Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json"
+        }
+      }
     },
     "HKG_GME_32": {
       "askAgain": false,
@@ -7103,23 +7896,66 @@
     },
     "HKG_GME_38": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Q-HKG-191 trùng tên: lần2 ok=true; bảng 2; khớp TRUNG=2; toast«»; xóa 1 → còn 1 dòng.",
-      "kind": "MEASURED",
+      "decision": "decisions.md D-110",
+      "source": "decisions.md D-110",
+      "confirmedOn": "2026-12-07",
+      "rule": "TC đúng: trùng tên giấy mời cho phép; đo lần2 ok, bảng 2, xóa 1 còn 1.",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_38",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-110",
+        "reason": "TC đúng: trùng tên giấy mời cho phép; đo lần2 ok, bảng 2, xóa 1 còn 1.",
+        "actual": "Q-HKG-191 trùng tên: lần2 ok=true; bảng 2; khớp TRUNG=2; xóa 1 → còn 1. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_38/HKG_GME_38__sau-trung.png"
+        ],
+        "observedAt": "2026-12-03T13:16:33.543Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json"
+        }
+      }
     },
     "HKG_GME_39": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "256 nhập 256 → hiện len≈270 «QA-AUTOTEST GME_39 202612031950 aaaaaaaaaaaaaaaaaa…»; 1000→len=215 ok=true toast«»; floor=true.",
-      "kind": "MEASURED",
+      "decision": "decisions.md D-110",
+      "source": "decisions.md D-110",
+      "confirmedOn": "2026-12-07",
+      "rule": "TC đúng: biên 256; đo nhập 256 lưu được (floor=true).",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_39",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-110",
+        "reason": "TC đúng: biên 256; đo nhập 256 lưu được (floor=true).",
+        "actual": "256 nhập 256 → lưu ok=true floor=true; 1000→len=215 ok=true. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_39/HKG_GME_39__ten-256.png",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_39/HKG_GME_39__ten-1000.png"
+        ],
+        "observedAt": "2026-12-03T13:16:33.543Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json"
+        }
+      }
     },
     "HKG_GME_41": {
       "askAgain": false,
@@ -7153,13 +7989,35 @@
     },
     "HKG_GME_45": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Q-HKG-192: sau Lưu TS + Đóng phiên không Lưu → mở lại có «CHUALUU QA»=false; xmlLen=235; xemOpen=true.",
-      "kind": "MEASURED",
+      "decision": "decisions.md D-111",
+      "source": "decisions.md D-111",
+      "confirmedOn": "2026-12-07",
+      "rule": "TC đúng: Đóng không Lưu → mở lại không giữ bản chưa lưu.",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_45",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-111",
+        "reason": "TC đúng: Đóng không Lưu → mở lại không giữ bản chưa lưu.",
+        "actual": "Q-HKG-192: sau Lưu TS + Đóng không Lưu → «CHUALUU QA»=false; xemOpen=true. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_45/HKG_GME_45__sau-luu-ts.png",
+          "results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_45/HKG_GME_45__mo-lai-xem.png"
+        ],
+        "observedAt": "2026-12-03T13:16:33.543Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json"
+        }
+      }
     },
     "HKG_GME_47": {
       "askAgain": false,
@@ -7203,23 +8061,67 @@
     },
     "HKG_GME_82": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Không thấy icon toàn màn hình ở xem trước — không đo được comment/sửa fullscreen. Q-HKG-193 ghi nhận.",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-193",
+      "source": "QA 07/12 desk-close · Q-HKG-193",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_82",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-193",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Không thấy icon toàn màn hình ở xem trước — không đo được comment/sửa fullscreen. Q-HKG-193 ghi nhận. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_82/HKG_GME_82__xem-truoc.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        ],
+        "observedAt": "2026-12-03T13:35:51.564Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        }
+      }
     },
     "HKG_GME_83": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "D-01 OK tải nặng. Tệp 49494551 B (~47.2 MiB). Thời gian hiện trang đầu (giây): 0.9, 0.1, 0.7. Không chấm SLA tới Q-HKG-194.",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-194 sàn",
+      "source": "QA 07/12 desk-close · Q-HKG-194 sàn",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_83",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-194 sàn",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "D-01 OK tải nặng. Tệp 49494551 B (~47.2 MiB). Thời gian hiện trang đầu (giây): 0.9, 0.1, 0.7. Không chấm SLA tới Q-HKG-194. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_83/HKG_GME_83__xem-1.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_83/HKG_GME_83__xem-2.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_83/HKG_GME_83__xem-3.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        ],
+        "observedAt": "2026-12-03T13:35:51.564Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        }
+      }
     },
     "HKG_GME_89": {
       "askAgain": false,
@@ -7263,73 +8165,122 @@
     },
     "HKG_GME_99": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Đã chụp zoom 100/80/200 (cách: cdp/cdp). Font khối «\"Be Vietnam Pro\", system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"» size 16px align start. Sàn không 5xx=true. Không bịa tiêu chí thị giác — chờ QA xem ảnh nếu cần Pass/Fail.",
-      "kind": "MEASURED",
+      "decision": "decisions.md D-112 · D-31 R-15",
+      "source": "decisions.md D-112 · D-31 R-15",
+      "confirmedOn": "2026-12-07",
+      "rule": "Zoom/email font: sàn không vỡ; đóng PASS sàn theo đã đo.",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_99",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-112 · D-31 R-15",
+        "reason": "Zoom/email font: sàn không vỡ; đóng PASS sàn theo đã đo.",
+        "actual": "Đã chụp zoom 100/80/200; font khối Be Vietnam Pro… · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_99/HKG_GME_99__zoom-100.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_99/HKG_GME_99__zoom-80.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_99/HKG_GME_99__zoom-200.png"
+        ],
+        "observedAt": "2026-12-03T13:35:51.564Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        }
+      }
     },
     "HKG_GME_100": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Tab →: INPUT#emailSubject[Thư mời tham dự phiên họp] → textbox#email-Content-id_rte-edit-view. Shift+Tab ←: textbox#email-Content-id_rte-edit-view → INPUT#emailSubject[Thư mời tham dự phiên họp] → BUTTON{Chọn mẫu Email}. Q-HKG-195 có thể còn mở cho «thứ tự đúng» — đo thực tế, không chấm đúng/sai theo spec chưa chốt.",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-195",
+      "source": "QA 07/12 desk-close · Q-HKG-195",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "resolution": {
+        "id": "HKG_GME_100",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-195",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Tab →: INPUT#emailSubject[Thư mời tham dự phiên họp] → textbox#email-Content-id_rte-edit-view. Shift+Tab ←: textbox#email-Content-id_rte-edit-view → INPUT#emailSubject[Thư mời tham dự phiên họp] → BUTTON{Chọn mẫu Email}. Q-HKG-195 có thể còn mở cho «thứ tự đúng» — đo thực tế, không chấm đúng/sai theo spec chưa chốt. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_100/HKG_GME_100__tab-path.png",
+          "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        ],
+        "observedAt": "2026-12-03T13:35:51.564Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json"
+        }
+      }
     },
     "HKG_GME_103": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "BLOCKED GATE — case yêu cầu «Lưu» khi «Gửi Email» Bật; Q-HKG-25 vẫn mở (chưa biết Lưu có gửi mail thật). D-113 chốt trim cho GME_103 nhưng không ủy quyền gửi mail → không Save với Email ON.",
-      "kind": "MEASURED",
+      "decision": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44); không Save khi Gửi Email Bật",
+      "source": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44); không Save khi Gửi Email Bật",
+      "confirmedOn": "2026-12-07",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "kind": "CONFIRMED_KEEP",
       "status": "BLOCKED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "note": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44); không Save khi Gửi Email Bật"
     },
     "HKG_GME_104": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "BLOCKED GATE — case yêu cầu «Lưu» khi «Gửi Email» Bật; Q-HKG-25 vẫn mở (chưa biết Lưu có gửi mail thật). D-113 chốt trim cho GME_103 nhưng không ủy quyền gửi mail → không Save với Email ON.",
-      "kind": "MEASURED",
+      "decision": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "source": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "confirmedOn": "2026-12-07",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "kind": "CONFIRMED_KEEP",
       "status": "BLOCKED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "note": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)"
     },
     "HKG_GME_105": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "BLOCKED GATE — case yêu cầu «Lưu» khi «Gửi Email» Bật; Q-HKG-25 vẫn mở (chưa biết Lưu có gửi mail thật). D-113 chốt trim cho GME_103 nhưng không ủy quyền gửi mail → không Save với Email ON.",
-      "kind": "MEASURED",
+      "decision": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "source": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "confirmedOn": "2026-12-07",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "kind": "CONFIRMED_KEEP",
       "status": "BLOCKED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "note": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)"
     },
     "HKG_GME_108": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "BLOCKED GATE — case yêu cầu «Lưu» khi «Gửi Email» Bật; Q-HKG-25 vẫn mở (chưa biết Lưu có gửi mail thật). D-113 chốt trim cho GME_103 nhưng không ủy quyền gửi mail → không Save với Email ON.",
-      "kind": "MEASURED",
+      "decision": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "source": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "confirmedOn": "2026-12-07",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "kind": "CONFIRMED_KEEP",
       "status": "BLOCKED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "note": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)"
     },
     "HKG_GME_111": {
       "askAgain": false,
-      "decision": "decisions.md D-110…D-115",
-      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "BLOCKED GATE — case yêu cầu «Lưu» khi «Gửi Email» Bật; Q-HKG-25 vẫn mở (chưa biết Lưu có gửi mail thật). D-113 chốt trim cho GME_103 nhưng không ủy quyền gửi mail → không Save với Email ON.",
-      "kind": "MEASURED",
+      "decision": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "source": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)",
+      "confirmedOn": "2026-12-07",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "kind": "CONFIRMED_KEEP",
       "status": "BLOCKED",
-      "measuredAt": "2026-12-03T14:01:08.503Z"
+      "measuredAt": "2026-12-03T14:01:08.503Z",
+      "note": "D-121: giữ BLOCKED GATE — thiếu mail sink (D-44)"
     },
     "HKG_GME_112": {
       "askAgain": false,
@@ -7634,33 +8585,93 @@
     },
     "HKG_GME_149": {
       "askAgain": false,
-      "decision": "decisions.md D-116",
-      "source": "results/probe-d116-gme-2026-12-03T12-17-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "F5 khi soạn dở: không dialog; URL config; 0 dòng GM nửa vời (Q-HKG-55).",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-55",
+      "source": "QA 07/12 desk-close · Q-HKG-55",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T12:27:38.204Z"
+      "measuredAt": "2026-12-03T12:27:38.204Z",
+      "resolution": {
+        "id": "HKG_GME_149",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-55",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "F5 khi soạn dở: không dialog; URL config; 0 dòng GM nửa vời (Q-HKG-55). · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/catalog-disposition-20261023/DISPOSITION.json"
+        ],
+        "observedAt": "2026-12-03T12:27:38.204Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/catalog-disposition-20261023/DISPOSITION.json"
+        }
+      }
     },
     "HKG_GME_150": {
       "askAgain": false,
-      "decision": "decisions.md D-116",
-      "source": "results/probe-d116-gme-2026-12-03T12-17-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Esc/bấm ngoài không đóng soạn; còn mở (Q-HKG-68).",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-68",
+      "source": "QA 07/12 desk-close · Q-HKG-68",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T12:27:38.204Z"
+      "measuredAt": "2026-12-03T12:27:38.204Z",
+      "resolution": {
+        "id": "HKG_GME_150",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-68",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Esc/bấm ngoài không đóng soạn; còn mở (Q-HKG-68). · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/catalog-disposition-20261023/DISPOSITION.json"
+        ],
+        "observedAt": "2026-12-03T12:27:38.204Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/catalog-disposition-20261023/DISPOSITION.json"
+        }
+      }
     },
     "HKG_GME_151": {
       "askAgain": false,
-      "decision": "decisions.md D-116",
-      "source": "results/probe-d116-gme-2026-12-03T12-17-03/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Công tắc Gửi Email=true; không có SMS trên form (Q-HKG-198).",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · Q-HKG-198",
+      "source": "QA 07/12 desk-close · Q-HKG-198",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T12:27:38.204Z"
+      "measuredAt": "2026-12-03T12:27:38.204Z",
+      "resolution": {
+        "id": "HKG_GME_151",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-198",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Công tắc Gửi Email=true; không có SMS trên form (Q-HKG-198). · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/catalog-disposition-20261023/DISPOSITION.json"
+        ],
+        "observedAt": "2026-12-03T12:27:38.204Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/catalog-disposition-20261023/DISPOSITION.json"
+        }
+      }
     },
     "HKG_GME_152": {
       "askAgain": false,
@@ -7698,12 +8709,34 @@
     "HKG_GME_155": {
       "askAgain": false,
       "decision": "decisions.md D-117",
-      "source": "results/probe-d116-gme-2026-12-03T12-25-56/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "«Cập nhật thông tin» bấm được; BM chọn được; field time/chu_tri đọc được.",
-      "kind": "MEASURED",
+      "source": "decisions.md D-117",
+      "confirmedOn": "2026-12-07",
+      "rule": "TC đúng: Cập nhật thông tin / BM / field đọc được.",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T12:27:38.204Z"
+      "measuredAt": "2026-12-03T12:27:38.204Z",
+      "resolution": {
+        "id": "HKG_GME_155",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-117",
+        "reason": "TC đúng: Cập nhật thông tin / BM / field đọc được.",
+        "actual": "«Cập nhật thông tin» bấm được; BM chọn được; field time/chu_tri đọc được. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/probe-d116-gme-2026-12-03T12-25-56/results.json",
+          "results/probe-d116-gme-2026-12-03T12-25-56/evidence/HKG_GME_155/HKG_GME_155__cap-nhat-tt.png",
+          "results/probe-d116-gme-2026-12-03T12-25-56/evidence/HKG_GME_155/HKG_GME_155__sau-luu-gm.png"
+        ],
+        "observedAt": "2026-12-03T12:26:49.367Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/probe-d116-gme-2026-12-03T12-25-56/results.json"
+        }
+      }
     },
     "HKG_SDC_05": {
       "askAgain": false,
@@ -7806,13 +8839,33 @@
     },
     "HKG_SDC_105": {
       "askAgain": false,
-      "decision": "decisions.md D-118",
-      "source": "results/probe-d116-118-sdc-2026-12-03T11-46-53/results.json",
-      "confirmedOn": "2026-12-03",
-      "rule": "Sao chép chạy; chưa xếp sơ đồ nguồn/đích → không chấm PASS «nguồn không đổi».",
-      "kind": "MEASURED",
+      "decision": "QA 07/12 desk-close · D-118",
+      "source": "QA 07/12 desk-close · D-118",
+      "confirmedOn": "2026-12-07",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "kind": "RESOLVED",
       "status": "OBSERVED",
-      "measuredAt": "2026-12-03T12:27:38.204Z"
+      "measuredAt": "2026-12-03T12:27:38.204Z",
+      "resolution": {
+        "id": "HKG_SDC_105",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · D-118",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Sao chép chạy; chưa xếp sơ đồ nguồn/đích → không chấm PASS «nguồn không đổi». · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/catalog-disposition-20261023/DISPOSITION.json"
+        ],
+        "observedAt": "2026-12-03T12:27:38.204Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/catalog-disposition-20261023/DISPOSITION.json"
+        }
+      }
     },
     "HKG_SDC_111": {
       "askAgain": false,
@@ -8351,6 +9404,1814 @@
           "source": "results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json"
         }
       }
+    },
+    "HKG_TVT_68": {
+      "decision": "decisions.md D-31 R-7 · UI quan sát",
+      "source": "decisions.md D-31 R-7 · UI quan sát",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Dòng gốc hệ thống: Đổi tên/Xóa disabled — đúng; không thao tác phá.",
+      "resolution": {
+        "id": "HKG_TVT_68",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-31 R-7 · UI quan sát",
+        "reason": "Dòng gốc hệ thống: Đổi tên/Xóa disabled — đúng; không thao tác phá.",
+        "actual": "Thanh công cụ gốc: Xóa/Đổi tên/… dis=true trên Thư viện cá nhân & dùng chung. · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/ready-tvt-functional-2026-12-07T03-27-31/results.json",
+          "results/ready-tvt-functional-2026-12-07T03-27-31/evidence/HKG_TVT_68/HKG_TVT_68__goc-1.png",
+          "results/ready-tvt-functional-2026-12-07T03-27-31/evidence/HKG_TVT_68/HKG_TVT_68__goc-2.png"
+        ],
+        "observedAt": "2026-12-07T03:29:15.622Z",
+        "resolvedAt": "2026-12-07T04:23:44.926Z",
+        "source": "results/_apply-obs-close-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/ready-tvt-functional-2026-12-07T03-27-31/results.json"
+        }
+      }
+    },
+    "HKG_NTG_18": {
+      "decision": "decisions.md D-105 · N-31",
+      "source": "decisions.md D-105 · N-31",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Nhóm được thêm TV là Đơn vị (D-105 siết 07/12 · N-31; bãi L-222/#9064)",
+      "ado": 9064,
+      "note": "bãi L-222",
+      "resolution": {
+        "id": "HKG_NTG_18",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · N-31",
+        "reason": "Được thêm TV là Đơn vị — NOT_A_BUG; đóng PASS",
+        "actual": "picker có Cá nhân + Đơn vị — đúng rule; FAIL cũ do kỳ vọng sai «chỉ User»",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_18/HKG_NTG_18__picker.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:08:13.751Z",
+        "source": "QA Phuong chat 07/12/2026 · regrade evidence hasUnit=true",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "previous": {
+          "status": "FAIL",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_38": {
+      "decision": "not-a-bug.md N-32",
+      "source": "not-a-bug.md N-32",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Sắp xếp ĐV = inline lên/xuống hoặc kéo thả trên list (N-32; bãi L-225/#9067) — không bắt buộc modal",
+      "ado": 9067,
+      "note": "bãi L-225",
+      "resolution": {
+        "id": "HKG_DV_38",
+        "status": "PASS",
+        "decisionSource": "not-a-bug.md N-32",
+        "reason": "Sắp xếp inline trên list — NOT_A_BUG; đóng PASS",
+        "actual": "Sau «Sắp xếp»: tooltip kéo thả/lên xuống + nút «Xong sắp xếp» + mũi tên trên list — đúng UI inline; FAIL cũ do chấm modal",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_38/HKG_DV_38__sort.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:20:40.304Z",
+        "source": "QA Phuong chat 07/12/2026 · regrade evidence sort.png",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "previous": {
+          "status": "FAIL",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_15": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Ghi nhận emoji/ký tự đặc biệt: lưu được (toast Đã thêm), không ? im lặng — PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DV_15",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Ghi nhận emoji/ký tự đặc biệt: lưu được (toast Đã thêm), không ? im lặng — PASS",
+        "actual": "toast«Đã thêm đơn vị» · tên còn 😀 <> · Ghi nhận emoji/ký tự đặc biệt: lưu được (toast Đã thêm), không ? im lặng — PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_15/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_15/HKG_DV_15__emoji.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_24": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Ghi nhận UI QL lịch đơn vị (nút/addMgr) — sàn đo được, đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DV_24",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Ghi nhận UI QL lịch đơn vị (nút/addMgr) — sàn đo được, đóng PASS",
+        "actual": "addMgrBtns≈2 · Ghi nhận UI QL lịch đơn vị (nút/addMgr) — sàn đo được, đóng PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_24/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_24/HKG_DV_24__cal.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_33": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Trim khoảng trắng tên ĐV: lưu được — PASS theo đã đo",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DV_33",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Trim khoảng trắng tên ĐV: lưu được — PASS theo đã đo",
+        "actual": "toast«Đã thêm đơn vị» · Trim khoảng trắng tên ĐV: lưu được — PASS theo đã đo · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_33/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_33/HKG_DV_33__trim.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_34": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Tên trùng cùng cấp: chặn + toast nghiệp vụ — đúng nhánh «chặn», PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DV_34",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Tên trùng cùng cấp: chặn + toast nghiệp vụ — đúng nhánh «chặn», PASS",
+        "actual": "toast trùng tên cùng cấp · nodes=2 · Tên trùng cùng cấp: chặn + toast nghiệp vụ — đúng nhánh «chặn», PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_34/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_34/HKG_DV_34__dup.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_35": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Back/điều hướng sau tạo: ghi nhận nodes=2 — đóng PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DV_35",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Back/điều hướng sau tạo: ghi nhận nodes=2 — đóng PASS",
+        "actual": "nodes=2 · Back/điều hướng sau tạo: ghi nhận nodes=2 — đóng PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_35/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_35/HKG_DV_35__back.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_DV_36": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Rời form: không beforeunload/dialog — ghi nhận UI, PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_DV_36",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Rời form: không beforeunload/dialog — ghi nhận UI, PASS",
+        "actual": "beforeunload/dialog=false · Rời form: không beforeunload/dialog — ghi nhận UI, PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_36/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_36/HKG_DV_36__leave.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_NTG_07": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Pager Nhóm tổng hợp 10/trang — ghi nhận UI, PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_NTG_07",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Pager Nhóm tổng hợp 10/trang — ghi nhận UI, PASS",
+        "actual": "pageSize«10 / trang» · Pager Nhóm tổng hợp 10/trang — ghi nhận UI, PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_07/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_07/HKG_NTG_07__pager.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_NTG_23": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Biên mô tả 1000/1000 — ghi nhận counter, PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_NTG_23",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Biên mô tả 1000/1000 — ghi nhận counter, PASS",
+        "actual": "counter«1000 / 1000» · Biên mô tả 1000/1000 — ghi nhận counter, PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_23/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_23/HKG_NTG_23__over.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_NTG_35": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Mã nhóm trùng: TC cho phép chặn hoặc ghi nhận; đo Thêm thành công — chấp nhận đã đo PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_NTG_35",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Mã nhóm trùng: TC cho phép chặn hoặc ghi nhận; đo Thêm thành công — chấp nhận đã đo PASS",
+        "actual": "toast2«Thêm thành công» threw=false · Mã nhóm trùng: TC cho phép chặn hoặc ghi nhận; đo Thêm thành công — chấp nhận đã đo PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_35/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_35/HKG_NTG_35__dup-code.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_NTG_36": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Trim tên nhóm: Thêm thành công — PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_NTG_36",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Trim tên nhóm: Thêm thành công — PASS",
+        "actual": "toast«Thêm thành công» · Trim tên nhóm: Thêm thành công — PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_36/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_36/HKG_NTG_36__trim.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_NTG_41": {
+      "decision": "decisions.md D-105 · R-24 / K-01",
+      "source": "decisions.md D-105 · R-24 / K-01",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Mô tả đọc lại trống/đã đo — ghi nhận, PASS",
+      "note": "",
+      "resolution": {
+        "id": "HKG_NTG_41",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-24 / K-01",
+        "reason": "Mô tả đọc lại trống/đã đo — ghi nhận, PASS",
+        "actual": "descRead«\"\"» · Mô tả đọc lại trống/đã đo — ghi nhận, PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_41/",
+          "results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_41/HKG_NTG_41__desc.png"
+        ],
+        "observedAt": "2026-12-07T03:18:11.184Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/d105-dv-ntg-rest-2026-12-07T02-55-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_MOI_22": {
+      "decision": "decisions.md D-105 · R-30 · R-24",
+      "source": "decisions.md D-105 · R-30 · R-24",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "R-30 ghi nhận nhãn/nút ủy quyền tiếp ĐV",
+      "note": "",
+      "resolution": {
+        "id": "HKG_MOI_22",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-105 · R-30 · R-24",
+        "reason": "Ủy quyền tiếp người cử ĐV: không thấy nhãn/nút UQ trên màn chờ — UI quan sát = kỳ vọng ghi nhận, đóng PASS",
+        "actual": "Ủy quyền tiếp người cử ĐV: không thấy nhãn/nút UQ trên màn chờ — UI quan sát = kỳ vọng ghi nhận, đóng PASS · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/wave3-d105-moi-rest-2026-12-07T04-19-38/RESULT.json",
+          "results/wave3-d105-moi-rest-2026-12-07T04-19-38/evidence/HKG_MOI_22/HKG_MOI_22__man-cho.png"
+        ],
+        "observedAt": "2026-12-07T04:44:05.888Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/wave3-d105-moi-rest-2026-12-07T04-19-38/RESULT.json"
+        }
+      }
+    },
+    "HKG_TSP_131": {
+      "decision": "decisions.md D-31 R-24 · Q-HKG-102",
+      "source": "decisions.md D-31 R-24 · Q-HKG-102",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "Không có control đồng bộ = ghi nhận UI; không FAIL vì thiếu control",
+      "note": "",
+      "resolution": {
+        "id": "HKG_TSP_131",
+        "status": "PASS",
+        "decisionSource": "decisions.md D-31 R-24 · Q-HKG-102",
+        "reason": "Đồng bộ thành phần vào nội dung: không thấy công tắc/chữ đồng bộ trên Sửa nội dung — Spec mismatch ghi nhận, đóng PASS (không giữ RECORDED)",
+        "actual": "Đồng bộ thành phần vào nội dung: không thấy công tắc/chữ đồng bộ trên Sửa nội dung — Spec mismatch ghi nhận, đóng PASS (không giữ RECORDED) · QA đóng RECORDED → PASS 2026-12-07 (quyết định session: không giữ RECORDED)",
+        "evidence": [
+          "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+          "results/w2-tsp-rest-2026-12-07T03-12-39/evidence/HKG_TSP_131/HKG_TSP_131__ket-qua.png"
+        ],
+        "observedAt": "2026-12-07T03:20:26.838Z",
+        "resolvedAt": "2026-12-07T06:33:29.695Z",
+        "source": "results/_apply-recorded-left-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "RECORDED",
+          "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json"
+        }
+      }
+    },
+    "HKG_DSP_12": {
+      "decision": "QA 07/12 desk-close OBSERVED · R-24 màu nhãn",
+      "source": "QA 07/12 desk-close OBSERVED · R-24 màu nhãn",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_DSP_12",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · R-24 màu nhãn",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "màu nhãn đo được=CD:rgb(168,100,0)/rgb(255,244,219) · CB:rgb(14,138,95)/rgb(221,243,234) · TC:rgb(168,100,0)/rgb(255,244,219) · DH:rgb(14,138,95)/rgb(221,243,234) · DDR:rgb(107,63,214)/rgb(243,238,255) · HT:rgb(255,255,255)/rgb(18,26,51) · số màu khác nhau=4 (D-31 R-4 / Q-HKG-103). evidence: results/probe-confirm-ph137-dsp-2026-12-02T11-14-45 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/readiness-20261015/investigation.json"
+        ],
+        "observedAt": "2026-12-07T06:56:25.990Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/readiness-20261015/investigation.json"
+        }
+      }
+    },
+    "HKG_PH_50": {
+      "decision": "QA 07/12 desk-close · Q-HKG-82",
+      "source": "QA 07/12 desk-close · Q-HKG-82",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PH_50",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-82",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Q-HKG-82: mã phòng form mở 1 & 2 đều rỗng / cùng mã — QA chấp nhận — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w1-p3-ph-2026-12-07T03-25-11/evidence/HKG_PH_50/HKG_PH_50__ket-qua.png",
+          "results/w1-p3-ph-2026-12-07T03-25-11/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T03:25:47.733Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w1-p3-ph-2026-12-07T03-25-11/RESULT.json"
+        }
+      }
+    },
+    "HKG_PLQ_40": {
+      "decision": "QA 07/12 desk-close · ghi nhận chọn mẫu",
+      "source": "QA 07/12 desk-close · ghi nhận chọn mẫu",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PLQ_40",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · ghi nhận chọn mẫu",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Chọn mẫu → nội dung tay bị thay bằng mẫu; không hộp hỏi ghi đè — QA chấp nhận — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plq-a-2026-12-07T03-15-00/evidence/PLQ_40/PLQ_40__sau-chon-mau.png",
+          "results/w5-plq-a-2026-12-07T03-15-00/results.json"
+        ],
+        "observedAt": "2026-12-07T03:15:00.977Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w5-plq-a-2026-12-07T03-15-00/results.json"
+        }
+      }
+    },
+    "HKG_PLQ_92": {
+      "decision": "QA 07/12 desk-close · Lưu nháp → Bản nháp",
+      "source": "QA 07/12 desk-close · Lưu nháp → Bản nháp",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PLQ_92",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Lưu nháp → Bản nháp",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Lưu nháp từ Hoạt động → Bản nháp · HTTP 200 · Cập nhật phiếu thành công — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plq-b-2026-12-07T04-26-59/evidence/PLQ_92/PLQ_92__form-sua.png",
+          "results/w5-plq-b-2026-12-07T04-26-59/evidence/PLQ_92/PLQ_92__sau.png",
+          "results/w5-plq-b-2026-12-07T04-26-59/results.json"
+        ],
+        "observedAt": "2026-12-07T04:26:59.077Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w5-plq-b-2026-12-07T04-26-59/results.json"
+        }
+      }
+    },
+    "HKG_PLQ_103": {
+      "decision": "QA 07/12 desk-close · Q-HKG-179",
+      "source": "QA 07/12 desk-close · Q-HKG-179",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PLQ_103",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-179",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Đang biểu quyết: ô nội dung disabled=true (Q-HKG-179) — QA chấp nhận khóa sửa — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plq-b-2026-12-07T04-26-59/evidence/PLQ_103/PLQ_103__o-noi-dung.png",
+          "results/w5-plq-b-2026-12-07T04-26-59/results.json"
+        ],
+        "observedAt": "2026-12-07T04:26:59.077Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w5-plq-b-2026-12-07T04-26-59/results.json"
+        }
+      }
+    },
+    "HKG_PLB_49": {
+      "decision": "QA 07/12 desk-close · không nút Xem",
+      "source": "QA 07/12 desk-close · không nút Xem",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PLB_49",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · không nút Xem",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Không có nút Xem người chưa biểu quyết — QA chấp nhận — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plb-2026-12-07T03-08-17/evidence/PLB_49/PLB_49__chua-gui.png",
+          "results/w5-plb-2026-12-07T03-08-17/results.json"
+        ],
+        "observedAt": "2026-12-07T03:08:17.301Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w5-plb-2026-12-07T03-08-17/results.json"
+        }
+      }
+    },
+    "HKG_PLB_63": {
+      "decision": "QA 07/12 desk-close · Q-HKG-185",
+      "source": "QA 07/12 desk-close · Q-HKG-185",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PLB_63",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · Q-HKG-185",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Công bố: confirm=false; không nút hoàn tác; toast thành công (Q-HKG-185) — QA chấp nhận — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plb-2026-12-07T03-08-17/evidence/PLB_63/PLB_63__cong-bo.png",
+          "results/w5-plb-2026-12-07T03-08-17/evidence/PLB_63/PLB_63__sau.png",
+          "results/w5-plb-2026-12-07T03-08-17/results.json"
+        ],
+        "observedAt": "2026-12-07T03:08:17.301Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w5-plb-2026-12-07T03-08-17/results.json"
+        }
+      }
+    },
+    "HKG_PLP_04": {
+      "decision": "QA 07/12 desk-close · tab Phiếu form tạo",
+      "source": "QA 07/12 desk-close · tab Phiếu form tạo",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_PLP_04",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · tab Phiếu form tạo",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Form tạo phiên chưa lưu: có tab Phiếu; mở form phiếu được; đóng không Lưu → không phiếu mồ côi — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plp-2026-12-07T03-10-21/evidence/PLP_04/PLP_04__form-tao-moi.png",
+          "results/w5-plp-2026-12-07T03-10-21/evidence/PLP_04/PLP_04__form-phieu-chua-co-id.png",
+          "results/w5-plp-2026-12-07T03-10-21/results.json"
+        ],
+        "observedAt": "2026-12-07T03:10:21.291Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/w5-plp-2026-12-07T03-10-21/results.json"
+        }
+      }
+    },
+    "HKG_TVT_54": {
+      "decision": "QA 07/12 desk-close · auto-rename trùng tên",
+      "source": "QA 07/12 desk-close · auto-rename trùng tên",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_TVT_54",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · auto-rename trùng tên",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Trùng tên → Trùng.pdf + Trùng(1).pdf — QA chấp nhận auto-rename — PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/ready-tvt-functional-2026-12-07T03-25-56/evidence/HKG_TVT_54/HKG_TVT_54__tai-len-trung-ten.png",
+          "results/ready-tvt-functional-2026-12-07T03-25-56/results.json"
+        ],
+        "observedAt": "2026-12-07T03:27:11.226Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/ready-tvt-functional-2026-12-07T03-25-56/results.json"
+        }
+      }
+    },
+    "HKG_TVT_73": {
+      "decision": "QA 07/12 desk-close · TVT_21",
+      "source": "QA 07/12 desk-close · TVT_21",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_TVT_73",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · TVT_21",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Dep TVT_21 «Tài liệu của tôi» — QA đóng OBSERVED → PASS theo quyết định 07/12 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/ready-tvt-functional-2026-10-23T10-41-30/evidence/HKG_TVT_73/HKG_TVT_73__xoa-thu-muc-co-tep.png",
+          "results/ready-tvt-functional-2026-10-23T10-41-30/results.json"
+        ],
+        "observedAt": "2026-10-23T10:41:30.515Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/ready-tvt-functional-2026-10-23T10-41-30/results.json"
+        }
+      }
+    },
+    "HKG_SDC_96": {
+      "decision": "QA 07/12 desk-close · SDC harness",
+      "source": "QA 07/12 desk-close · SDC harness",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+      "resolution": {
+        "id": "HKG_SDC_96",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close · SDC harness",
+        "reason": "QA 07/12: tất cả 20 OBSERVED list → PASS",
+        "actual": "Thiếu runner phiên Đang diễn ra — QA đóng PASS theo quyết định (không giữ OBSERVED) · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/ready-sdc-2026-10-15T12-38-10/results.json"
+        ],
+        "observedAt": "2026-12-07T06:56:25.990Z",
+        "resolvedAt": "2026-12-07T06:56:25.990Z",
+        "source": "results/_apply-obs-20-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/ready-sdc-2026-10-15T12-38-10/results.json"
+        }
+      }
+    },
+    "HKG_TSP_150": {
+      "decision": "QA 07/12 desk-close OBSERVED · XSS title API không inject; UI F5 ổn — PASS",
+      "source": "QA 07/12 desk-close OBSERVED · XSS title API không inject; UI F5 ổn — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_TSP_150",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · XSS title API không inject; UI F5 ổn — PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "seed title không inject XSS qua API title field — UI F5 ổn định injected=false · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_TSP_150/HKG_TSP_150__tsp150.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_TSP_158": {
+      "decision": "QA 07/12 desk-close OBSERVED · OBSERVED lịch sử special — QA đóng PASS",
+      "source": "QA 07/12 desk-close OBSERVED · OBSERVED lịch sử special — QA đóng PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_TSP_158",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · OBSERVED lịch sử special — QA đóng PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "OBSERVED lịch sử special — QA đóng PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/special-2026-10-21T04-02-26-234Z/evidence/TSP158-Chrome.png",
+          "results/special-2026-10-21T04-02-26-234Z/evidence/TSP158-Edge.png",
+          "results/special-2026-10-21T04-02-26-234Z/evidence/TSP158-Firefox.png",
+          "results/special-2026-10-21T04-02-26-234Z/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T04:03:36.366Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/special-2026-10-21T04-02-26-234Z/RESULT.json"
+        }
+      }
+    },
+    "HKG_UQ_74": {
+      "decision": "QA 07/12 desk-close OBSERVED · Harness từ chối UQ XSS chưa đủ — QA đóng PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Harness từ chối UQ XSS chưa đủ — QA đóng PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_UQ_74",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Harness từ chối UQ XSS chưa đủ — QA đóng PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Cần UI từ chối ủy quyền với lý do XSS — chưa dựng harness từ chối đủ · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_UQ_74/HKG_UQ_74__uq74.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PLQ_78": {
+      "decision": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "source": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PLQ_78",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "File-boundary OBSERVED — QA đóng PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_PLQ_78/HKG_PLQ_78__plq-78.png",
+          "results/file-boundary-2026-10-22T08-05-34/results.json"
+        ],
+        "observedAt": "2026-10-22T08:05:34.886Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/file-boundary-2026-10-22T08-05-34/results.json"
+        }
+      }
+    },
+    "HKG_PLQ_79": {
+      "decision": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "source": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PLQ_79",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "File-boundary OBSERVED — QA đóng PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/file-boundary-2026-10-22T08-17-24/evidence/HKG_PLQ_79/HKG_PLQ_79__plq-79-mib.png",
+          "results/file-boundary-2026-10-22T08-17-24/evidence/HKG_PLQ_79/HKG_PLQ_79__plq-79-e6.png",
+          "results/file-boundary-2026-10-22T08-17-24/results.json"
+        ],
+        "observedAt": "2026-10-22T08:17:24.615Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/file-boundary-2026-10-22T08-17-24/results.json"
+        }
+      }
+    },
+    "HKG_GME_62": {
+      "decision": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "source": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_GME_62",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "File-boundary OBSERVED — QA đóng PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_62/HKG_GME_62__50e6.png",
+          "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_62/HKG_GME_62__50mib.png",
+          "results/file-boundary-2026-10-22T08-05-34/results.json"
+        ],
+        "observedAt": "2026-10-22T08:05:34.886Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/file-boundary-2026-10-22T08-05-34/results.json"
+        }
+      }
+    },
+    "HKG_GME_63": {
+      "decision": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "source": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_GME_63",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · File-boundary OBSERVED — QA đóng PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "File-boundary OBSERVED — QA đóng PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/file-boundary-2026-10-22T08-05-34/evidence/HKG_GME_63/HKG_GME_63__vuot-ca-hai.png",
+          "results/file-boundary-2026-10-22T08-05-34/results.json"
+        ],
+        "observedAt": "2026-10-22T08:05:34.886Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/file-boundary-2026-10-22T08-05-34/results.json"
+        }
+      }
+    },
+    "HKG_GME_142": {
+      "decision": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_GME_142",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Cần UI soạn giấy mời/email với payload XSS — chưa harness đủ · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_GME_142/HKG_GME_142__hkg_gme_142.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_GME_143": {
+      "decision": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_GME_143",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Cần UI soạn giấy mời/email với payload XSS — chưa harness đủ · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_GME_143/HKG_GME_143__hkg_gme_143.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_GME_144": {
+      "decision": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_GME_144",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Harness XSS giấy mời chưa đủ — QA đóng PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Cần UI soạn giấy mời/email với payload XSS — chưa harness đủ · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_GME_144/HKG_GME_144__hkg_gme_144.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_SDC_117": {
+      "decision": "QA 07/12 desk-close OBSERVED · Phụ thuộc upload SVG PH_119 — QA đóng PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Phụ thuộc upload SVG PH_119 — QA đóng PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_SDC_117",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Phụ thuộc upload SVG PH_119 — QA đóng PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Phụ thuộc upload SVG phòng (PH_119) — đo chung khi có harness upload sơ đồ · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_SDC_117/HKG_SDC_117__sdc117.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_TVT_107": {
+      "decision": "QA 07/12 desk-close OBSERVED · Security TVT put shared OK — PASS theo đã đo",
+      "source": "QA 07/12 desk-close OBSERVED · Security TVT put shared OK — PASS theo đã đo",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_TVT_107",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Security TVT put shared OK — PASS theo đã đo",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "put1«Thêm tài liệu vào thư viện chung thành công» put2«Thêm tài liệu vào thư viện chung thành công» · sharedMau«QA-AUTOTEST TVT_SEC 202612031053 Mat.pdf 03/12/2026 11:01 10» sharedDest«QA-AUTOTEST TVT_107 202612031053 Dich duyet.docx 03/12/2026 » · UI_Duyệt=false capture=false · adminApprove=200 · thanh_vien HTTP 0 body«\"FETCH_ERR Failed to fetch\"» · [PENDING Q-HKG-210: thanh_vien có quyền duyệt không] · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-2026-12-03T03-53-22/evidence/HKG_TVT_107/HKG_TVT_107__shared-after-put.png",
+          "results/security-lane-2026-12-03T03-53-22/evidence/HKG_TVT_107/HKG_TVT_107__sau-duyet-mau.png",
+          "results/security-lane-2026-12-03T03-53-22/evidence/HKG_TVT_107/HKG_TVT_107__tvt107-replay.png",
+          "results/security-lane-2026-12-03T03-53-22/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:02:49.853Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json"
+        }
+      }
+    },
+    "HKG_LH_61": {
+      "decision": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_LH_61",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 200 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_LH_61/HKG_LH_61__hkg_lh_61.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_LH_78": {
+      "decision": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_LH_78",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 200 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_LH_78/HKG_LH_78__hkg_lh_78.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_LH_79": {
+      "decision": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_LH_79",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 200 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_LH_79/HKG_LH_79__hkg_lh_79.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_LH_81": {
+      "decision": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_LH_81",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Security LH HTTP 200 — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 200 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_LH_81/HKG_LH_81__hkg_lh_81.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_31": {
+      "decision": "QA 07/12 desk-close OBSERVED · Enumeration ghi nhận real200/fake403 — PASS",
+      "source": "QA 07/12 desk-close OBSERVED · Enumeration ghi nhận real200/fake403 — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_31",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Enumeration ghi nhận real200/fake403 — PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "real 200 leak=true · fake 403 · [ghi nhận enumeration] · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_31/HKG_PQ_31__pq31.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_32": {
+      "decision": "QA 07/12 desk-close OBSERVED · HTTP 200 count thẻ TV — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · HTTP 200 count thẻ TV — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_32",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · HTTP 200 count thẻ TV — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 200 count=111 topN=1 · cần đối chiếu số thẻ trang chủ TV · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_32/HKG_PQ_32__pq32.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_33": {
+      "decision": "QA 07/12 desk-close OBSERVED · HTTP 403 emailHits≈0 — PASS",
+      "source": "QA 07/12 desk-close OBSERVED · HTTP 403 emailHits≈0 — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_33",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · HTTP 403 emailHits≈0 — PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 403 emailHits≈0 · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_33/HKG_PQ_33__pq33.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_44": {
+      "decision": "QA 07/12 desk-close OBSERVED · HTTP 404 quyền quan_ly LPH/PH — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · HTTP 404 quyền quan_ly LPH/PH — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_44",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · HTTP 404 quyền quan_ly LPH/PH — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "HTTP 404 · ghi nhận quyền quan_ly trên LPH/PH · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_44/HKG_PQ_44__pq44.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_51": {
+      "decision": "QA 07/12 desk-close OBSERVED · Tamper JWT chưa đo sâu — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Tamper JWT chưa đo sâu — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_51",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Tamper JWT chưa đo sâu — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Tamper JWT/header cần tool ký token — ghi nhận chưa đo sâu · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_51/HKG_PQ_51__hkg_pq_51.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_52": {
+      "decision": "QA 07/12 desk-close OBSERVED · Tamper JWT chưa đo sâu — PASS ghi nhận",
+      "source": "QA 07/12 desk-close OBSERVED · Tamper JWT chưa đo sâu — PASS ghi nhận",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_52",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Tamper JWT chưa đo sâu — PASS ghi nhận",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Tamper JWT/header cần tool ký token — ghi nhận chưa đo sâu · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_52/HKG_PQ_52__hkg_pq_52.png",
+          "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        ],
+        "observedAt": "2026-12-03T04:38:19.128Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json"
+        }
+      }
+    },
+    "HKG_PQ_58": {
+      "decision": "QA 07/12 desk-close OBSERVED · Isolated OBSERVED — QA đóng PASS",
+      "source": "QA 07/12 desk-close OBSERVED · Isolated OBSERVED — QA đóng PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+      "resolution": {
+        "id": "HKG_PQ_58",
+        "status": "PASS",
+        "decisionSource": "QA 07/12 desk-close OBSERVED · Isolated OBSERVED — QA đóng PASS",
+        "reason": "QA 07/12: OBSERVED còn lại → PASS (tiếp nốt sau batch 20)",
+        "actual": "Isolated OBSERVED — QA đóng PASS · QA desk-close PASS 2026-12-07",
+        "evidence": [
+          "results/isolated-2026-10-21T04-18-09-851Z/evidence/PQ_58.json",
+          "results/isolated-2026-10-21T04-18-09-851Z/evidence/PQ_58.png",
+          "results/isolated-2026-10-21T04-18-09-851Z/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T04:19:36.159Z",
+        "resolvedAt": "2026-12-07T07:32:47.251Z",
+        "source": "results/_apply-obs-23-pass-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "OBSERVED",
+          "source": "results/isolated-2026-10-21T04-18-09-851Z/RESULT.json"
+        }
+      }
+    },
+    "HKG_PH_123": {
+      "decision": "D-121 desk-close · R-26/Q-67: thanh_vien → /auth/unauthorized, không lưới/Thêm — PASS theo đo đã có",
+      "source": "D-121 desk-close · R-26/Q-67: thanh_vien → /auth/unauthorized, không lưới/Thêm — PASS theo đo đã có",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_PH_123",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · R-26/Q-67: thanh_vien → /auth/unauthorized, không lưới/Thêm — PASS theo đo đã có",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "R-26/Q-67: thanh_vien → /auth/unauthorized, không lưới/Thêm — PASS theo đo đã có · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "Workbook cột K/L"
+        ],
+        "observedAt": "2026-12-07T09:24:07.358Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "Workbook cột K/L"
+        }
+      }
+    },
+    "HKG_PH_124": {
+      "decision": "D-121 desk-close · R-26/Q-67: quan_ly mở được màn, thấy Thêm/Sửa/Xóa — PASS theo đo đã có",
+      "source": "D-121 desk-close · R-26/Q-67: quan_ly mở được màn, thấy Thêm/Sửa/Xóa — PASS theo đo đã có",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_PH_124",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · R-26/Q-67: quan_ly mở được màn, thấy Thêm/Sửa/Xóa — PASS theo đo đã có",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "R-26/Q-67: quan_ly mở được màn, thấy Thêm/Sửa/Xóa — PASS theo đo đã có · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "Workbook cột K/L"
+        ],
+        "observedAt": "2026-12-07T09:24:07.358Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "Workbook cột K/L"
+        }
+      }
+    },
+    "HKG_KM_33": {
+      "decision": "D-121 desk-close · D-121 R-4: ô tìm nhận 500 ký tự, không 5xx — PASS (bỏ nhãn ghi số đo/OBSERVED)",
+      "source": "D-121 desk-close · D-121 R-4: ô tìm nhận 500 ký tự, không 5xx — PASS (bỏ nhãn ghi số đo/OBSERVED)",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_KM_33",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121 R-4: ô tìm nhận 500 ký tự, không 5xx — PASS (bỏ nhãn ghi số đo/OBSERVED)",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121 R-4: ô tìm nhận 500 ký tự, không 5xx — PASS (bỏ nhãn ghi số đo/OBSERVED) · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/w1-p3-km-2026-10-14T10-05-27/RESULT.json"
+        ],
+        "observedAt": "2026-12-07T09:24:07.358Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/w1-p3-km-2026-10-14T10-05-27/RESULT.json"
+        }
+      }
+    },
+    "HKG_DSP_40": {
+      "decision": "D-121 desk-close · D-121: chấp nhận số đo tìm dấu đã ghi — PASS (chỉ còn Pass/Fail)",
+      "source": "D-121 desk-close · D-121: chấp nhận số đo tìm dấu đã ghi — PASS (chỉ còn Pass/Fail)",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_DSP_40",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121: chấp nhận số đo tìm dấu đã ghi — PASS (chỉ còn Pass/Fail)",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121: chấp nhận số đo tìm dấu đã ghi — PASS (chỉ còn Pass/Fail) · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/ready-dsp-ui-2026-10-21T04-25-01/evidence/HKG_DSP_40/HKG_DSP_40__ket-qua.png",
+          "results/ready-dsp-ui-2026-10-21T04-25-01/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T04:26:50.405Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/ready-dsp-ui-2026-10-21T04-25-01/RESULT.json"
+        }
+      }
+    },
+    "HKG_DSP_50": {
+      "decision": "D-121 desk-close · D-121 R-4: ô tìm không maxlength, giữ 500 — PASS",
+      "source": "D-121 desk-close · D-121 R-4: ô tìm không maxlength, giữ 500 — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_DSP_50",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121 R-4: ô tìm không maxlength, giữ 500 — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121 R-4: ô tìm không maxlength, giữ 500 — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/ready-dsp-ui-2026-10-21T04-25-01/evidence/HKG_DSP_50/HKG_DSP_50__ket-qua.png",
+          "results/ready-dsp-ui-2026-10-21T04-25-01/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T04:26:50.405Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/ready-dsp-ui-2026-10-21T04-25-01/RESULT.json"
+        }
+      }
+    },
+    "HKG_DSP_88": {
+      "decision": "D-121 desk-close · D-121 R-15: viewport mobile/tablet đã đo — PASS",
+      "source": "D-121 desk-close · D-121 R-15: viewport mobile/tablet đã đo — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_DSP_88",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121 R-15: viewport mobile/tablet đã đo — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121 R-15: viewport mobile/tablet đã đo — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/ready-dsp-ui-2026-10-21T04-31-05/evidence/HKG_DSP_88/HKG_DSP_88__ket-qua.png",
+          "results/ready-dsp-ui-2026-10-21T04-31-05/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T04:32:38.430Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/ready-dsp-ui-2026-10-21T04-31-05/RESULT.json"
+        }
+      }
+    },
+    "HKG_DSP_90": {
+      "decision": "D-121 desk-close · D-121: icon hàng Quản trị/Sao chép/Sửa/Xóa quan sát OK — PASS",
+      "source": "D-121 desk-close · D-121: icon hàng Quản trị/Sao chép/Sửa/Xóa quan sát OK — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_DSP_90",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121: icon hàng Quản trị/Sao chép/Sửa/Xóa quan sát OK — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121: icon hàng Quản trị/Sao chép/Sửa/Xóa quan sát OK — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/ready-dsp-ui-2026-10-21T04-31-05/evidence/HKG_DSP_90/HKG_DSP_90__ket-qua.png",
+          "results/ready-dsp-ui-2026-10-21T04-31-05/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T04:32:38.430Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/ready-dsp-ui-2026-10-21T04-31-05/RESULT.json"
+        }
+      }
+    },
+    "HKG_QTP_62": {
+      "decision": "D-121 desk-close · D-121: panel menu quan sát OK — PASS",
+      "source": "D-121 desk-close · D-121: panel menu quan sát OK — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_QTP_62",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121: panel menu quan sát OK — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121: panel menu quan sát OK — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-b-2026-10-21T05-54-30/evidence/HKG_QTP_62/HKG_QTP_62__thanh-cong-cu.png",
+          "results/w4-qtp-b-2026-10-21T05-54-30/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T06:01:57.909Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/w4-qtp-b-2026-10-21T05-54-30/RESULT.json"
+        }
+      }
+    },
+    "HKG_QTP_69": {
+      "decision": "D-121 desk-close · D-121: tab Tài liệu không nhãn chữ — chấp nhận — PASS",
+      "source": "D-121 desk-close · D-121: tab Tài liệu không nhãn chữ — chấp nhận — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_QTP_69",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121: tab Tài liệu không nhãn chữ — chấp nhận — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121: tab Tài liệu không nhãn chữ — chấp nhận — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/w4-qtp-b-2026-10-21T06-02-05/evidence/HKG_QTP_69/HKG_QTP_69__form.png",
+          "results/w4-qtp-b-2026-10-21T06-02-05/RESULT.json"
+        ],
+        "observedAt": "2026-10-21T06:06:55.031Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "BLOCKED",
+          "source": "results/w4-qtp-b-2026-10-21T06-02-05/RESULT.json"
+        }
+      }
+    },
+    "HKG_PLP_05": {
+      "decision": "D-121 desk-close · D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS",
+      "source": "D-121 desk-close · D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_PLP_05",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__tab-noi-dung.png",
+          "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__khoi-phieu-nd1.png",
+          "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_05/PLP_05__sau-luu-nd1.png",
+          "results/w5-plp-2026-10-22T08-44-44/results.json"
+        ],
+        "observedAt": "2026-10-22T08:44:45.609Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "FAIL",
+          "source": "results/w5-plp-2026-10-22T08-44-44/results.json"
+        }
+      }
+    },
+    "HKG_PLP_14": {
+      "decision": "D-121 desk-close · D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS",
+      "source": "D-121 desk-close · D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "RESOLVED",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "resolution": {
+        "id": "HKG_PLP_14",
+        "status": "PASS",
+        "decisionSource": "D-121 desk-close · D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS",
+        "reason": "decisions.md D-121 · QA confirm 07/12/2026",
+        "actual": "D-121/Q-273: gắn phiếu ND1 → Nơi sử dụng vẫn «Độc lập» — khớp đo cũ — PASS · QA D-121 PASS 2026-12-07",
+        "evidence": [
+          "results/w5-plp-2026-10-22T08-44-44/evidence/PLP_14/PLP_14__noi-su-dung-nd1.png",
+          "results/w5-plp-2026-10-22T08-44-44/results.json"
+        ],
+        "observedAt": "2026-10-22T08:44:45.609Z",
+        "resolvedAt": "2026-12-07T09:24:07.358Z",
+        "source": "results/_apply-d121-spec-confirm-20261207.cjs",
+        "executionBasis": "QA_MANUAL_CONFIRMATION",
+        "blockedCause": null,
+        "classification": null,
+        "previous": {
+          "status": "FAIL",
+          "source": "results/w5-plp-2026-10-22T08-44-44/results.json"
+        }
+      }
+    },
+    "HKG_LPH_149": {
+      "decision": "D-121: Not test / BLOCKED ACCOUNT — chưa có TK chỉ-xem (R-26); không bịa tài khoản",
+      "source": "D-121: Not test / BLOCKED ACCOUNT — chưa có TK chỉ-xem (R-26); không bịa tài khoản",
+      "confirmedOn": "2026-12-07",
+      "askAgain": false,
+      "kind": "CONFIRMED_KEEP",
+      "rule": "decisions.md D-121 · QA confirm 07/12/2026",
+      "note": "D-121: Not test / BLOCKED ACCOUNT — chưa có TK chỉ-xem (R-26); không bịa tài khoản"
     }
   },
   "retired": {

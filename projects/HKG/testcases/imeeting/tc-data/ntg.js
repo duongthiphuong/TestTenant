@@ -100,9 +100,9 @@ module.exports = [
   c(G.u3, 'HKG_NTG_17', 'Cùng user thuộc hai nhóm QA — cả hai nhóm đếm có user', 'P1', P, TD_MOI + ' · nhóm A/B · user `QA-AUTOTEST Người được ủy quyền`',
     [TAO('NTG_17') + 'A + thêm `QA-AUTOTEST Người được ủy quyền`', TAO('NTG_17') + 'B + thêm cùng user', 'Đọc Số thành viên hai nhóm'],
     { 3: 'Cả hai ≥ 1 và có đúng user; ' + SC }, 'EP', 'Business rule', 'D-105 B6'),
-  c(G.u3, 'HKG_NTG_18', 'Thêm nhóm không có field chọn Đơn vị làm thành viên — chỉ User', 'P1', P, TD_MOI + ' · nhóm ' + TEN('NTG_18'),
-    [MOFORM, 'Mở «Thêm thành viên»', 'Đọc loại lựa chọn (User / Đơn vị / …)'],
-    { 2: 'Chỉ chọn User (D-105). Có Đơn vị → Failed Spec mismatch / ghi nhận lệch D-105; ' + SC + ' nếu đã lưu' }, 'CL', 'Business rule', 'D-105'),
+  c(G.u3, 'HKG_NTG_18', 'Picker Thêm thành viên nhóm có Cá nhân và Đơn vị', 'P1', P, TD_MOI + ' · nhóm ' + TEN('NTG_18'),
+    [MOFORM, 'Mở «Thêm thành viên»', 'Đọc loại lựa chọn (Cá nhân / Đơn vị / …)'],
+    { 2: 'Có loại Cá nhân (User) và Đơn vị — được thêm thành viên là đơn vị (D-105 siết 07/12 · N-31). Thiếu Đơn vị → Failed; ' + SC + ' nếu đã lưu' }, 'CL', 'Business rule', 'D-105 NTG-BR02'),
 
   c(G.u4, 'HKG_NTG_19', 'Form tạo — mặc định: Mã, Tên, Mô tả 0/1000, Thành viên (0), Thêm thành viên, Hủy, Lưu', 'P1', P, TD_HIENCO,
     [MOFORM, 'Đọc nhãn và counter mô tả', 'Hủy'],

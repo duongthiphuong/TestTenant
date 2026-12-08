@@ -6,7 +6,7 @@ const { makeRun, L } = require('./run-w1-lib.js');
 const { xacNhanDungHe } = require('../../shared/measurement-integrity/dau-van-tay.js');
 
 const REPO = path.join(__dirname, '..', '..');
-const EXPECTED = 'https://hopkhonggiay.ddns.net';
+const EXPECTED = 'https://imeeting.ddns.net';
 const JPG = path.join(REPO, 'shared', 'upload-fixtures', 'data', 'valid', 'valid_jpg_500KB.jpg');
 const SEARCH = 'input[placeholder="Tìm theo tên, số điện thoại, email"]';
 const SKIP = [
@@ -501,21 +501,27 @@ function jpegOrientation6(src, dest) {
       await p.locator('.ant-table-tbody tr.ant-table-row .ant-checkbox-wrapper').first().click().catch(() => {});
       const b0 = await broken(p); const ev = await shot(p, ID(16), 'ket-qua');
       const bad = floorFail(b0);
-      rec(ID(16), bad ? 'FAIL' : 'BLOCKED', bad || `blockedCause=SPEC · Q-HKG-75 · tổng=${M} · đang chọn trước=${before} · sau khi quay lại=${after}`, ev);
+      // D-79 / D-121: chuyển trang phải giữ check
+      const ok = !bad && before >= 1 && after === before;
+      rec(ID(16), bad ? 'FAIL' : (ok ? 'PASS' : 'FAIL'), bad || `D-79 giữ check khi đổi trang · tổng=${M} · đang chọn trước=${before} · sau khi quay lại=${after}`, ev);
     });
     observe(33, async () => {
       const kw = 'A'.repeat(500);
       await X.open(p, 'guests'); const i = p.locator(SEARCH); await i.fill(kw); await i.press('Enter'); await X.idle(p);
       const len = (await i.inputValue()).length; const b0 = await broken(p); const ev = await shot(p, ID(33), 'ket-qua');
       const bad = floorFail(b0);
-      rec(ID(33), bad ? 'FAIL' : 'BLOCKED', bad || `blockedCause=SPEC · Q-HKG-77 · dán 500 ký tự, ô còn ${len} ký tự · không 5xx`, ev);
+      // D-31 R-4 / D-121: không maxlength → chấp nhận giữ 500, không 5xx → PASS
+      const ok = !bad && len === 500;
+      rec(ID(33), bad ? 'FAIL' : (ok ? 'PASS' : 'FAIL'), bad || `D-121 R-4 ô tìm 500 ký tự · ô còn ${len} · không 5xx`, ev);
     });
     observe(34, async () => {
       const n = `${NM(34)} Trần Văn Bình`; await fillSave(p, n);
       const hit = async (kw) => { await X.search(p, 'guests', kw); return { rows: await p.locator('.ant-table-tbody tr.ant-table-row').count(), mine: await X.rows(p, NM(34)).count() }; };
       const up = await hit('TRẦN VĂN BÌNH'); const low = await hit('trần văn bình');
       const b0 = await broken(p); const ev = await shot(p, ID(34), 'ket-qua'); const bad = floorFail(b0);
-      rec(ID(34), bad ? 'FAIL' : 'BLOCKED', bad || `blockedCause=SPEC · Q-HKG-76 · HOA ${up.rows} dòng (khớp tên case=${up.mine}) · thường ${low.rows} dòng (khớp=${low.mine})`, ev);
+      // D-41 / D-121: không phân biệt HOA/thường
+      const ok = !bad && up.mine >= 1 && low.mine >= 1;
+      rec(ID(34), bad ? 'FAIL' : (ok ? 'PASS' : 'FAIL'), bad || `D-41 tìm HOA/thường · HOA ${up.rows} dòng (khớp=${up.mine}) · thường ${low.rows} dòng (khớp=${low.mine})`, ev);
     });
     observe(42, async () => {
       await X.open(p, 'guests');
@@ -622,6 +628,7 @@ function jpegOrientation6(src, dest) {
     for (const n of [12, 13, 26, 31]) { const q = queue.find((x) => x.n === n); if (q) q.grid = true; }
 
     for (const item of queue) {
+      if (X.only.length && !X.only.includes(ID(item.n))) continue;
       if (stopped) {
         const skip = stopped.c === 'ENV' || stopped.c === 'TOOL'
           || (stopped.c === 'SPEC' && item.pending)

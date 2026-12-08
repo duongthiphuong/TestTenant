@@ -2,8 +2,8 @@
 const path = require('path'), fs = require('fs');
 const L = require('./run-p0-lib.js');
 const { BASE, RUN_ID } = L;
-// 2026-11-19: form tạo phiên là trang /admin/meetings/new (shell ant-modal), không còn popup chồng list.
-const MODAL = '.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .ant-modal-container:visible, [role=dialog]';
+// 2026-12-07: Sửa → `/admin/meetings/{id}/config` (shell); `/edit` = 404 trên imeeting.ddns.net.
+const MODAL = '.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .meeting-config-page, .ant-modal-container:visible, [role=dialog]';
 const FIX = { loai: 'QA-AUTOTEST U247_KEEP Loại', phong: 'QA-AUTOTEST U247_KEEP Phòng', chuTri: 'QA-AUTOTEST Chủ trì', thuKy: 'QA-AUTOTEST Thư ký', thanhVien: 'QA-AUTOTEST Thành viên', hoTro: 'QA-AUTOTEST Hỗ trợ' };
 
 /** Đăng nhập 1 vai trò, gắn bắt bearer để gọi API (đọc lại / dọn). */
@@ -256,7 +256,23 @@ async function searchTitle(p, t) {
 }
 const rowOf = (p, t) => p.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: t });
 async function rowStatus(p, t) { const r = rowOf(p, t); const n = await r.count(); return { n, text: n ? (await r.first().innerText()).replace(/\s+/g, ' ') : '' }; }
-async function openEdit(p, t) { await searchTitle(p, t); await rowOf(p, t).first().locator('button[aria-label="Sửa"]').click(); await p.waitForTimeout(3500); }
+async function openEdit(p, t) {
+  await searchTitle(p, t);
+  const row = rowOf(p, t).first();
+  const edit = row.locator('button[aria-label="Sửa"], button[aria-label="Edit"], button[title="Sửa"], button[title="Edit"]').first();
+  await edit.waitFor({ state: 'visible', timeout: 15000 });
+  await edit.click({ force: true });
+  // Live: Sửa → `/config`. Nếu app vẫn đẩy `/edit` (404) thì deep-link lại `/config`.
+  await p.waitForURL((u) => /\/admin\/meetings\/[^/]+/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+  const path = (() => { try { return new URL(p.url()).pathname; } catch { return ''; } })();
+  const m = path.match(/\/admin\/meetings\/([^/]+)/);
+  if (m && !/\/(config|new)$/.test(path)) {
+    await p.goto(BASE + `/admin/meetings/${m[1]}/config`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  }
+  await p.waitForURL((u) => /\/admin\/meetings\/[^/]+\/config/.test(u.pathname), { timeout: 20000 }).catch(() => null);
+  await p.locator(MODAL).first().waitFor({ state: 'visible', timeout: 20000 }).catch(() => null);
+  await p.waitForTimeout(1500);
+}
 
 /** Tạo bản nháp bằng UI. Trả {toast, got}. */
 async function createDraft(p, o) {

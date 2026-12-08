@@ -31,9 +31,41 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const VN = (d = new Date()) => new Date(d.getTime() + 7 * 3600e3);
 const RUN_ID = VN().toISOString().replace(/[-:T]/g, '').slice(0, 12);
 
+/** Form OIDC mới (2026-12): auth-btn-primary «Đăng nhập»/«Login»; ô readonly tới khi focus. */
+const LOGIN_USER = 'input[name="LoginInput.UserNameOrEmailAddress"], #LoginInput_UserNameOrEmailAddress';
+const LOGIN_PASS = 'input[name="LoginInput.Password"], #password-input, input[type=password]';
+async function fillReadonly(page, sel, value) {
+  const el = page.locator(sel).first();
+  await el.waitFor({ state: 'visible', timeout: 45000 });
+  await el.click({ force: true }).catch(() => null);
+  await el.evaluate((n) => { n.removeAttribute('readonly'); n.removeAttribute('disabled'); }).catch(() => null);
+  await el.fill('');
+  await el.fill(value, { force: true });
+}
+async function clickLoginSubmit(page) {
+  // UI mới: button.auth-btn-primary type=submit («Đăng nhập» / «Login») — không dựa vào vị trí cũ.
+  const primary = page.locator('button.auth-btn-primary[type=submit], form#loginForm button.auth-btn-primary, form#loginForm button[type=submit], button[type=submit]')
+    .filter({ hasText: /^(Đăng nhập|Login)$/i }).first();
+  if (await primary.count() && await primary.isVisible().catch(() => false)) {
+    await primary.click({ force: true, timeout: 15000 });
+    return 'auth-btn-primary';
+  }
+  const byRole = page.getByRole('button', { name: /^(Đăng nhập|Login)$/i }).last();
+  if (await byRole.count() && await byRole.isVisible().catch(() => false)) {
+    await byRole.click({ force: true, timeout: 15000 });
+    return 'role';
+  }
+  await page.locator('button[type=submit]').last().click({ force: true, timeout: 15000 });
+  return 'submit-fallback';
+}
+
 /** Đăng nhập một alias; trả {ctx,page,bearer(),api(method,url,body)} — api chạy fetch trong trang với Bearer của alias đó. */
 async function login(browser, alias, { incognito = true } = {}) {
   const ctx = await browser.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } });
+  await ctx.addCookies([
+    { name: '.AspNetCore.Culture', value: 'c=vi|uic=vi', url: BASE },
+    { name: '.AspNetCore.Culture', value: 'c=vi|uic=vi', url: API },
+  ]);
   const page = await ctx.newPage();
   let bearer = null;
   page.on('request', (r) => {
@@ -41,34 +73,33 @@ async function login(browser, alias, { incognito = true } = {}) {
     if (h && /^Bearer\s+\S+$/i.test(h) && r.url().startsWith(API) && /\/(?:api|odata)\//.test(r.url())) bearer = h;
   });
   const a = loadAlias(alias);
-  await page.goto(BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible', timeout: 45000 });
-  await page.waitForLoadState('networkidle');
+  await page.goto(BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  // SPA redirect → hopkhonggiay /Account/Login (OIDC); đợi ô user, không treo networkidle.
+  await page.locator(LOGIN_USER).first().waitFor({ state: 'visible', timeout: 60000 });
+  await page.waitForLoadState('domcontentloaded').catch(() => null);
   const switchTenant=page.locator('#AbpTenantSwitchLink');
   if(await switchTenant.count()) {
     await switchTenant.click();
     await page.locator('#Input_Name').fill('imeeting');
     await page.locator('.modal').filter({has:page.locator('#Input_Name')}).getByRole('button',{name:'Lưu'}).click();
     await page.locator('#Input_Name').waitFor({state:'hidden'});
-    await page.waitForLoadState('networkidle');
     await page.waitForTimeout(600);
-    await page.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({state:'visible'});
+    await page.locator(LOGIN_USER).first().waitFor({state:'visible'});
     const tenantText=await page.locator('body').innerText();
     if(!tenantText.includes('imeeting'))throw Error('E-02: chưa xác nhận người thuê imeeting');
   }
   const tenantSelect = page.locator('select#SelectedTenant');
   if (await tenantSelect.count()) await tenantSelect.selectOption({ label: 'Họp thông minh' });
-  // ABP: input readonly tới khi focus
-  const userInp = page.locator('input[name="LoginInput.UserNameOrEmailAddress"]');
-  await userInp.click({ force: true });
-  await userInp.evaluate((el) => el.removeAttribute('readonly'));
-  await userInp.fill(a.user);
-  const passInp = page.locator('input[type=password]');
-  await passInp.click({ force: true });
-  await passInp.evaluate((el) => el.removeAttribute('readonly'));
-  await passInp.fill(a.pass);
-  await page.locator('button[type=submit]').click();
-  await page.waitForURL(u => u.origin === BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 60000 });
+  await fillReadonly(page, LOGIN_USER, a.user);
+  await fillReadonly(page, LOGIN_PASS, a.pass);
+  await clickLoginSubmit(page);
+  // OIDC callback → /admin; một số lượt treo «load» — bắt pathname rồi fallback goto.
+  await page.waitForURL(u => u.origin === BASE && /^\/admin(?:\/|$)/.test(u.pathname), { timeout: 90000 }).catch(async () => {
+    await page.waitForTimeout(3000);
+    if (!/^\/admin(?:\/|$)/.test(new URL(page.url()).pathname)) {
+      await page.goto(BASE + '/admin', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    }
+  });
   await page.waitForTimeout(1200);
   // kích hoạt SPA gọi API (hopkhonggiay) để bắt Bearer
   await page.goto(BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
@@ -139,10 +170,32 @@ async function seedMeeting(adm, ids, tpl, { tag, startInMin = 3, durMin = 90, at
     NewMeetingAttendees: att,
     UpdateType: 0,
   };
-  const c = await adm.api('POST', '/api/meeting-config/create-and-approve-publish', body);
-  const found = await adm.api('GET', `/odata/Meetings?$filter=Title eq '${title}'&$select=Id,Status`);
-  const v = found.json && found.json.value && found.json.value[0];
-  const id = v && (v.Id || v.id);
+  // 409 concurrency thoáng qua khi chạy song song nhiều runner — thử lại tối đa 4 lần, lệch phòng/slot.
+  let c, v, id;
+  const roomsRes = await adm.api('GET', '/odata/MeetingRooms?$top=30&$orderby=creationTime desc');
+  const roomIds = [locationId || tpl.locationId, ...(((roomsRes.json && roomsRes.json.value) || []).map((r) => r.id || r.Id).filter(Boolean))]
+    .filter((x, i, a) => x && a.indexOf(x) === i);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (attempt > 0) {
+      body.MeetingInformation.LocationId = roomIds[attempt % roomIds.length] || body.MeetingInformation.LocationId;
+      const shift = (attempt * 17) % 50;
+      const f2 = new Date(f.getTime() + shift * 60e3);
+      const to2 = new Date(f2.getTime() + durMin * 60e3);
+      body.MeetingInformation.From = isoNoZ(f2);
+      body.MeetingInformation.To = isoNoZ(to2);
+      body.NewMeetingContents = Array.from({ length: contents }, (_, i) => {
+        const cf = new Date(f2.getTime() + i * 30 * 60e3);
+        return { MeetingContentInformation: { Title: `QA-AUTOTEST ND${i + 1} ${tag}`, From: isoNoZ(cf), To: isoNoZ(new Date(cf.getTime() + 30 * 60e3)), ProgramContent: '<p>QA-AUTOTEST</p>', IsSendNotification: false, Order: i, Status: 0 }, NewMeetingAttendees: att.map((x) => ({ ...x })), Order: i };
+      });
+      await sleep(800 * attempt);
+    }
+    c = await adm.api('POST', '/api/meeting-config/create-and-approve-publish', body);
+    const found = await adm.api('GET', `/odata/Meetings?$filter=Title eq '${title}'&$select=Id,Status`);
+    v = found.json && found.json.value && found.json.value[0];
+    id = v && (v.Id || v.id);
+    if (id) break;
+    if (c.status !== 409 && !/already been changed|trùng/i.test(JSON.stringify(c.json || c.text || ''))) break;
+  }
   if (!id) throw new Error('Không dựng được phiên ' + title + ': ' + c.status + ' ' + JSON.stringify(c.json || c.text).slice(0, 200));
   const ledgerFile=path.join(__dirname,'results/u247-20261022/MEETING-LEDGER-OLD.json');
   fs.mkdirSync(path.dirname(ledgerFile),{recursive:true});
@@ -152,17 +205,22 @@ async function seedMeeting(adm, ids, tpl, { tag, startInMin = 3, durMin = 90, at
 
 /** Lấy typeId/locationId từ một phiên có sẵn, hoặc từ danh mục loại/phòng khi tenant không còn phiên mẫu. */
 async function findTemplate(adm) {
-  const list = await adm.api('GET', `/odata/Meetings?$select=Id&$top=40&$orderby=CreationTime desc`);
+  const list = await adm.api('GET', `/odata/Meetings?$select=Id,LocationId&$top=80&$orderby=CreationTime desc`);
   for (const m of (list.json && list.json.value) || []) {
     const c = (await adm.api('GET', '/api/meeting-config/' + (m.Id || m.id))).json;
     const mi = c && c.meetingInformation;
     if (mi && mi.typeId && mi.locationId) return { typeId: mi.typeId, locationId: mi.locationId, from: m.Id || m.id };
   }
   const types = (((await adm.api('GET', '/odata/MeetingTypes?$top=50&$orderby=creationTime desc')).json || {}).value) || [];
-  const rooms = (((await adm.api('GET', '/odata/MeetingRooms?$top=50&$orderby=creationTime desc')).json || {}).value) || [];
+  let rooms = (((await adm.api('GET', '/odata/MeetingRooms?$top=50&$orderby=creationTime desc')).json || {}).value) || [];
+  // OData MeetingRooms đôi khi rỗng — lấy LocationId từ phiên gần đây.
+  if (!rooms.length) {
+    const locs = [...new Set(((list.json && list.json.value) || []).map((m) => m.LocationId || m.locationId).filter(Boolean))];
+    rooms = locs.map((id) => ({ id, meetingRoomName: '' }));
+  }
   const prefer = (rows, field) => rows.find((x) => /QA-AUTOTEST GATE-TPL/.test(String(x[field] || ''))) || rows.find((x) => /QA-AUTOTEST/.test(String(x[field] || ''))) || rows.find((x) => x.id || x.Id);
   const type = prefer(types, 'name');
-  const room = prefer(rooms, 'meetingRoomName');
+  const room = prefer(rooms, 'meetingRoomName') || rooms[0];
   if ((type && (type.id || type.Id)) && (room && (room.id || room.Id))) return { typeId: type.id || type.Id, locationId: room.id || room.Id, from: 'catalog' };
   throw new Error('Không tìm được phiên mẫu để lấy typeId/locationId');
 }
@@ -209,10 +267,16 @@ function vnWallToUtc(wall) {
 async function seedMeetingFree(adm, ids, tpl, opts = {}) {
   const tag = opts.tag || 'FREE';
   const durMin = opts.durMin || 45;
-  const hours = opts.hours || [6, 7, 8, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22];
-  const dayOffsets = opts.dayOffsets || [1, 2, 3];
-  const roomsRes = await adm.api('GET', '/odata/MeetingRooms?$top=80&$orderby=creationTime desc');
-  const rooms = ((roomsRes.json && roomsRes.json.value) || []).map((r) => ({ id: r.id || r.Id, name: r.meetingRoomName || r.name || '' })).filter((r) => r.id);
+  const hours = opts.hours || [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
+  const dayOffsets = opts.dayOffsets || [1, 2, 3, 4, 5];
+  let roomsRes = await adm.api('GET', '/odata/MeetingRooms?$top=80&$orderby=creationTime desc');
+  let rooms = ((roomsRes.json && roomsRes.json.value) || []).map((r) => ({ id: r.id || r.Id, name: r.meetingRoomName || r.name || '' })).filter((r) => r.id);
+  // Một số tenant OData MeetingRooms rỗng — lấy thêm locationId từ phiên gần đây.
+  if (!rooms.length) {
+    const recent = ((await adm.api('GET', `/odata/Meetings?$select=Id,LocationId&$top=80&$orderby=CreationTime desc`)).json || {}).value || [];
+    const locIds = [...new Set(recent.map((m) => m.LocationId || m.locationId).filter(Boolean))];
+    rooms = locIds.map((id) => ({ id, name: '' }));
+  }
   const prefer = [opts.locationId, tpl.locationId].filter(Boolean);
   const roomIds = [...new Set([...prefer, ...rooms.map((r) => r.id)])];
   if (!roomIds.length) throw new Error('DATA: không có phòng họp để seedMeetingFree');
@@ -225,11 +289,17 @@ async function seedMeetingFree(adm, ids, tpl, opts = {}) {
       const toWall = new Date(fromWall.getTime() + durMin * 60e3);
       const fromUtc = vnWallToUtc(fromWall);
       const toUtc = vnWallToUtc(toWall);
-      if (slotOverlaps(fromUtc, toUtc, busy)) {
-        tried.push(`D+${dayOffset} ${hh}:00=chồng ${busy.filter((b) => fromUtc < b.to && toUtc > b.from).length}`);
+      const hourBusy = busy.filter((b) => fromUtc < b.to && toUtc > b.from);
+      // Chỉ bỏ giờ khi MỌI phòng ứng viên đều chồng — không để 1 phiên ở phòng A chặn phòng B.
+      const freeRooms = roomIds.filter((locationId) => {
+        const roomBusy = hourBusy.filter((b) => !b.locationId || String(b.locationId) === String(locationId));
+        return !slotOverlaps(fromUtc, toUtc, roomBusy);
+      });
+      if (!freeRooms.length) {
+        tried.push(`D+${dayOffset} ${hh}:00=chồng ${hourBusy.length}`);
         continue;
       }
-      for (const locationId of roomIds) {
+      for (const locationId of freeRooms) {
         try {
           const m = await seedMeeting(adm, ids, tpl, { ...opts, tag, dayOffset, tomorrow: { hh, mm: opts.mm || 0, dayOffset }, durMin, locationId });
           return { ...m, slot: { hh, dayOffset, locationId, roomName: (rooms.find((r) => r.id === locationId) || {}).name || '' }, tried };
@@ -240,7 +310,7 @@ async function seedMeetingFree(adm, ids, tpl, opts = {}) {
       }
     }
   }
-  throw new Error('DATA: không tìm được khung giờ/phòng trống (D+1…3) cho «' + tag + '». Đã thử: ' + tried.slice(0, 16).join(' · '));
+  throw new Error('DATA: không tìm được khung giờ/phòng trống (D+1…5) cho «' + tag + '». Đã thử: ' + tried.slice(0, 16).join(' · '));
 }
 const readAtt = async (adm, id, ids) => ((await adm.api('GET', '/api/meeting-config/' + id)).json.meetingAttendees || [])
   .map((x) => ({ type: x.participantType, who: Object.keys(ids).find((k) => ids[k] === x.participantId) || 'khác', status: x.status, delegated: x.delegatedPath ? 'có' : null, comment: x.comment ? 'có' : null, raw: x }));

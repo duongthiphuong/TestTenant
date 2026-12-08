@@ -80,9 +80,19 @@ function makeRun(tag) {
   };
   ctx.delMeeting = async (p, id) => (await ctx.api(p, 'POST', '/api/meeting-config/deletes', [id])).status;
   ctx.login = async (b, alias) => {
-    const c = await b.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } }); const p = await c.newPage();
+    const c = await b.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 } });
+    // UI kỳ vọng tiếng Việt (canary + assertion nhãn). Cookie Culture en làm tiêu đề «Meeting types».
+    await c.addCookies([{ name: '.AspNetCore.Culture', value: 'c=vi|uic=vi', url: L.BASE }]);
+    const p = await c.newPage();
     p.on('request', (r) => { const h = r.headers()['authorization']; if (h && r.url().includes('/api/')) ctx.bearer = h; });
-    const a = (() => { const A = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n'); const l = A.find((x) => x.includes('| `' + alias + '`')).split('|').map((s) => s.trim()).filter(Boolean); return { u: l[1].replace(/`/g, ''), pw: l[2].replace(/`/g, '') }; })();
+    const a = (() => {
+      const A = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8').split('\n');
+      const cells = (l) => l.split('|').map((s) => s.trim().replace(/`/g, '')).filter(Boolean);
+      const line = A.find((x) => cells(x)[0] === alias);
+      if (!line) throw new Error('Thiếu alias ' + alias + ' trong account.md');
+      const c = cells(line);
+      return { u: c[1], pw: c[2] };
+    })();
     await p.goto(L.BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 30000 });
     await p.locator('input[name="LoginInput.UserNameOrEmailAddress"]').waitFor({ state: 'visible', timeout: 30000 });
     await p.waitForLoadState('networkidle');
@@ -112,7 +122,15 @@ function makeRun(tag) {
     ctx.P = p; return p;
   };
   ctx.finish = (extra = {}) => {
-    fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify({ fingerprint: { url: L.BASE, runId: L.RUN_ID, time: new Date().toISOString(), selfTest: L.selfTest() }, ...extra, results: R }, null, 2));
+    const fingerprint = {
+      url: L.BASE,
+      runId: L.RUN_ID,
+      time: new Date().toISOString(),
+      selfTest: L.selfTest(),
+      ...(extra.commit ? { commit: extra.commit } : {}),
+      ...(extra.bundle ? { bundle: extra.bundle } : {}),
+    };
+    fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify({ fingerprint, ...extra, results: R }, null, 2));
     const c = {}; R.forEach((r) => (c[r.status] = (c[r.status] || 0) + 1)); console.log('TỔNG', JSON.stringify(c)); console.log(OUT);
   };
   return ctx;

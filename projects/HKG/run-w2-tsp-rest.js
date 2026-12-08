@@ -19,7 +19,27 @@ let browser, admin, lastActual = '', toolStreak = 0, stopTool = false, pageError
 const want = (id) => !SKIP.has(id) && (!only.length || only.includes(id));
 const shot = (p, id, n) => W.shot(p, OUT, id, n).catch(() => null);
 const squ = (s) => (s || '').replace(/\s+/g, ' ').trim();
-const scope = (p) => p.locator('.ant-modal-container:visible').last();
+// 2026-12-07: form tạo/sửa = trang shell (.meeting-page-shell-container), không còn chỉ .ant-modal-container
+const scope = (p) => p.locator('.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .ant-modal-container:visible, [role=dialog]').last();
+// UI 2026-12: trước khi có dòng = icon aria-label «Thêm nội dung»; sau dòng 1+ = ant-btn chữ «Thêm nội dung»
+const btnThemNoiDung = (root) => root.getByRole('button', { name: /Thêm nội dung|Add content/i });
+async function goNoiDungTab(p) {
+  await p.locator('.ant-tabs-tab').filter({ hasText: /Nội dung phiên họp|Meeting content/i }).first().click({ force: true }).catch(() => null);
+  await p.waitForTimeout(700);
+  await btnThemNoiDung(p).last().waitFor({ state: 'attached', timeout: 15000 }).catch(() => null);
+}
+/** Đóng overlay picker/select; không click h1/breadcrumb (dễ rời tab Nội dung trên shell /new). */
+async function settleNoiDungForm(p) {
+  const overlay = await p.locator('.ant-select-dropdown:visible, .ant-picker-dropdown:visible, .ant-popover:visible').count().catch(() => 0);
+  if (overlay) {
+    await p.keyboard.press('Escape').catch(() => null);
+    await p.waitForTimeout(300);
+  }
+  // Blur ô đang focus trong tab nội dung — không đụng title trang
+  await p.locator('.ant-tabs-tabpane-active, .meeting-page-shell-container').locator('.ant-tabs-tab-active, [class*="content"]').first()
+    .click({ force: true }).catch(() => null);
+  await p.waitForTimeout(200);
+}
 const P = (id, ok, actual, ev, extra) => [id, ok ? 'PASS' : 'FAIL', `[${id}] ${actual}`, ev, extra || {}];
 const BL = (id, actual, ev, cause) => [id, 'BLOCKED', `[${id}] ${actual}`, ev, { blockedCause: cause || 'SPEC' }];
 const RC = (id, actual, ev) => [id, 'RECORDED', `[${id}] ${actual}`, ev, {}];
@@ -45,6 +65,13 @@ function writeReport() {
 }
 const inlineErr = (p) => p.evaluate(() => [...document.querySelectorAll('.ant-modal-container [class*="error"]')].filter((x) => x.getClientRects().length).map((x) => x.innerText.trim()).filter(Boolean).join(' | ')).catch(() => '');
 async function dismiss(p) {
+  // UI 2026-12: tạo/sửa phiên = trang /new|/edit (shell), không còn modal chồng list.
+  // Escape/Đóng trên shell dễ để lại trạng thái nửa vời → luôn về list khi đang ở form trang.
+  if (/\/admin\/meetings\/(?:new|[^/]+(?:\/edit)?)/.test(p.url()) && !/\/admin\/meetings\/?$/.test(new URL(p.url()).pathname)) {
+    await p.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    await p.waitForTimeout(800);
+    return;
+  }
   for (let i = 0; i < 4; i++) {
     const n = await p.locator('.ant-modal-container:visible').count().catch(() => 0);
     if (!n) return;
@@ -98,13 +125,18 @@ async function clearSel(p, idPrefix) {
 }
 const selText = (p, id) => p.locator(`${W.MODAL} input[id^="${id}"]`).first().evaluate((i) => ((i.closest('.ant-select') || i.parentElement).innerText || '').replace(/\s+/g, ' ').trim()).catch(() => '');
 async function typePicker(p, index, val) {
+  // ant-picker input thường readonly — gỡ readonly / gõ bàn phím, không fill() treo timeout
   const inp = scope(p).locator('.ant-picker input').nth(index);
-  await inp.click().catch(() => null);
-  await inp.fill('').catch(() => null);
-  if (val) await inp.pressSequentially(val, { delay: 18 }).catch(() => null);
+  if (!(await inp.count())) return '';
+  await inp.click({ force: true }).catch(() => null);
+  await inp.evaluate((el) => el.removeAttribute('readonly')).catch(() => null);
+  await inp.fill(val || '', { force: true, timeout: 3000 }).catch(async () => {
+    await p.keyboard.press('Control+A').catch(() => null);
+    if (val) await p.keyboard.type(val, { delay: 15 }).catch(() => null);
+  });
   await p.keyboard.press('Enter').catch(() => null);
-  await p.waitForTimeout(250);
-  await scope(p).locator('.ant-modal-title').first().click().catch(() => null);
+  await p.waitForTimeout(200);
+  if (await p.locator('.ant-picker-dropdown:visible').count()) await p.keyboard.press('Escape').catch(() => null);
   return inp.inputValue().catch(() => '');
 }
 async function pickerVals(p) { return scope(p).locator('.ant-picker input').evaluateAll((els) => els.filter((e) => e.offsetParent).map((e) => e.value)).catch(() => []); }
@@ -169,36 +201,40 @@ async function recover() {
   admin.page.setDefaultNavigationTimeout(60000);
 }
 async function clickAddNd(p) {
-  await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click();
-  await p.waitForTimeout(700);
-  await scope(p).locator('button').filter({ hasText: /^\s*Thêm nội dung\s*$/ }).first().click();
+  await goNoiDungTab(p);
+  await btnThemNoiDung(p).first().click();
   await p.waitForTimeout(900);
 }
 async function ndInfo(p) {
   return p.evaluate(() => {
-    const m = [...document.querySelectorAll('.ant-modal-container')].filter((x) => x.getClientRects().length).pop();
+    const m = [...document.querySelectorAll('.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .ant-modal-container, [role=dialog]')]
+      .filter((x) => x.getClientRects().length).pop();
     if (!m) return { buttons: [], inputs: [], text: '', req: [] };
-    const buttons = [...m.querySelectorAll('button')].filter((b) => b.offsetParent).map((b) => (b.getAttribute('aria-label') || b.getAttribute('title') || b.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const inputs = [...m.querySelectorAll('input,textarea')].filter((i) => i.offsetParent).map((i) => `${i.id}|${i.placeholder || ''}|${i.value}`);
-    const req = [...m.querySelectorAll('.ant-form-item-required')].filter((e) => e.offsetParent).map((e) => e.innerText.replace(/\s+/g, ' ').trim());
+    const buttons = [...m.querySelectorAll('button')].filter((b) => b.offsetParent || b.getClientRects().length)
+      .map((b) => (b.getAttribute('aria-label') || b.getAttribute('title') || b.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const inputs = [...m.querySelectorAll('input,textarea')].filter((i) => i.offsetParent || i.getClientRects().length)
+      .map((i) => `${i.id}|${i.placeholder || ''}|${i.value}`);
+    const req = [...m.querySelectorAll('.ant-form-item-required')].filter((e) => e.offsetParent || e.getClientRects().length)
+      .map((e) => e.innerText.replace(/\s+/g, ' ').trim());
     return { buttons, inputs, req, text: m.innerText.replace(/\s+/g, ' ').slice(0, 900) };
   });
 }
 async function fillContentTitle(p, title) {
-  const ok = await p.evaluate((title) => {
-    const m = [...document.querySelectorAll('.ant-modal-container')].filter((x) => x.getClientRects().length).pop();
-    if (!m) return false;
-    const inputs = [...m.querySelectorAll('input,textarea')].filter((i) => i.offsetParent && !i.closest('.ant-picker') && i.type !== 'search' && i.type !== 'file');
-    const by = inputs.find((i) => /tiêu đề/i.test(i.placeholder || i.getAttribute('aria-label') || '')) || inputs.find((i) => /title/i.test(i.id || '')) || inputs[0];
-    if (!by) return false;
-    by.focus();
-    return true;
-  }, title);
-  if (!ok) return false;
-  const inp = scope(p).locator('input:visible:not(.ant-picker input), textarea:visible').filter({ hasNot: p.locator('[type=search]') });
-  const ph = scope(p).locator('input[placeholder*="Tiêu đề"]:visible, textarea[placeholder*="Tiêu đề"]:visible').last();
-  const target = (await ph.count()) ? ph : inp.last();
+  // UI 2026-12: textarea id^=title, placeholder «Nhập "tiêu đề" của nội dung» (chữ thường) — không dùng *=Tiêu đề (CSS phân biệt hoa thường).
+  const s = scope(p);
+  let target = s.locator('textarea[id^="title"], input[id^="title"]').last();
+  if (!(await target.count())) {
+    target = s.getByPlaceholder(/tiêu đề|title/i).last();
+  }
+  if (!(await target.count())) {
+    target = s.locator('textarea:visible, input:visible').filter({
+      hasNot: p.locator('.ant-picker input, [type=search], [type=file], [readonly]'),
+    }).last();
+  }
   if (!(await target.count())) return false;
+  await target.waitFor({ state: 'visible', timeout: 10000 });
+  await target.click({ force: true }).catch(() => null);
+  await target.fill('');
   await target.fill(title);
   return true;
 }
@@ -218,10 +254,12 @@ async function setContentTimes(p, d, t0, t1) {
 async function clickAct(p, name) {
   if (/bắt đầu phiên/i.test(name)) return false;
   const s = scope(p);
-  let b = s.locator(`button[aria-label="${name}"], button[title="${name}"]`);
+  const en = ({ Sửa: 'Edit', Xóa: 'Delete', 'Sao chép': 'Copy' })[name] || name;
+  let b = s.locator(`button[aria-label="${name}"], button[aria-label="${en}"], button[title="${name}"], button[title="${en}"]`);
+  if (!(await b.count())) b = p.getByRole('button', { name: new RegExp(`^\\s*(?:${name}|${en})\\s*$`) });
   if (!(await b.count())) b = s.locator('button').filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) });
   if (!(await b.count())) return false;
-  await b.first().click();
+  await b.first().click({ force: true });
   await p.waitForTimeout(600);
   return true;
 }
@@ -654,7 +692,8 @@ group('noi-dung-form', ['HKG_TSP_113', 'HKG_TSP_122', 'HKG_TSP_124', 'HKG_TSP_12
     const hasTitle = info.req.some((x) => /Tiêu đề/.test(x)) || info.inputs.some((x) => /tiêu đề/i.test(x)) || /Tiêu đề/.test(info.text);
     const hasTime = (info.inputs.filter((x) => /\|/.test(x)).length >= 4) || /Giờ bắt đầu/.test(info.text);
     const hasDur = /phút|giờ/.test(info.text);
-    const hasBtns = ['Sao chép', 'Sửa', 'Xóa'].every((n) => info.buttons.some((b) => b.includes(n)) || info.text.includes(n));
+    // UI 2026-12: aria icon = Copy/Edit/Delete (EN); bản cũ = Sao chép/Sửa/Xóa
+    const hasBtns = [['Sao chép', 'Copy'], ['Sửa', 'Edit'], ['Xóa', 'Delete']].every((names) => names.some((n) => info.buttons.some((b) => b.includes(n)) || info.text.includes(n)));
     const struct = hasTitle && hasTime && hasDur && hasBtns;
     questions.push('Q-HKG-102 giờ mặc định của nội dung');
     out.push(struct ? P('HKG_TSP_113', true, `khối có tiêu đề=${hasTitle} · giờ=${hasTime} · thời lượng=${hasDur} · nút=${hasBtns} · nhãn*=${JSON.stringify(info.req)} · giờ mặc định chưa chấm (Q-HKG-102). Nút=${JSON.stringify(info.buttons.slice(0, 12))}`, ev) : P('HKG_TSP_113', false, `thiếu cấu trúc khối: tiêu đề=${hasTitle} giờ=${hasTime} thời lượng=${hasDur} nút=${hasBtns} · text=${info.text.slice(0, 240)} · inputs=${JSON.stringify(info.inputs.slice(0, 8))}`, ev));
@@ -676,7 +715,7 @@ group('noi-dung-form', ['HKG_TSP_113', 'HKG_TSP_122', 'HKG_TSP_124', 'HKG_TSP_12
   }
   if (want('HKG_TSP_125')) {
     await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click().catch(() => null);
-    await scope(p).locator('button').filter({ hasText: /^\s*Thêm nội dung\s*$/ }).first().click().catch(() => null);
+    await btnThemNoiDung(scope(p)).first().click().catch(() => null);
     await p.waitForTimeout(700);
     const before = (squ(await scope(p).innerText()).match(/Thêm nội dung/g) || []).length;
     await clickAct(p, 'Xóa');
@@ -1010,8 +1049,34 @@ group('luu-gio-bat-buoc', ['HKG_TSP_45', 'HKG_TSP_50', 'HKG_TSP_64', 'HKG_TSP_65
 
 group('noi-dung-luu', ['HKG_TSP_114', 'HKG_TSP_115', 'HKG_TSP_116', 'HKG_TSP_117', 'HKG_TSP_118', 'HKG_TSP_119', 'HKG_TSP_120', 'HKG_TSP_121', 'HKG_TSP_123', 'HKG_TSP_126', 'HKG_TSP_127', 'HKG_TSP_128', 'HKG_TSP_129', 'HKG_TSP_132', 'HKG_TSP_133'], async () => {
   const out = []; const p = admin.page; const d = tomorrowD();
-  async function base(id) { await W.openAndFill(p, { title: T(id) }); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click(); await p.waitForTimeout(400); }
-  async function addOne(title, t0, t1) { await scope(p).locator('button').filter({ hasText: /^\s*Thêm nội dung\s*$/ }).first().click(); await p.waitForTimeout(600); const ok = await fillContentTitle(p, title); await setContentTimes(p, d, t0, t1); return ok; }
+  async function base(id) {
+    await p.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    await p.waitForTimeout(800);
+    await W.openAndFill(p, { title: T(id) });
+    console.log('[nd-luu] after fill', p.url());
+    await goNoiDungTab(p);
+    const n = await btnThemNoiDung(p).count();
+    const vis = await btnThemNoiDung(p).first().isVisible().catch(() => false);
+    console.log('[nd-luu] tab content · btn count=', n, 'visible=', vis);
+    if (!vis) await shot(p, id, 'no-them-nd');
+  }
+  async function addOne(title, t0, t1) {
+    await goNoiDungTab(p);
+    await settleNoiDungForm(p);
+    let btn = btnThemNoiDung(p).last();
+    if (!(await btn.count())) {
+      await goNoiDungTab(p);
+      btn = btnThemNoiDung(p).last();
+    }
+    await btn.waitFor({ state: 'attached', timeout: 20000 });
+    await btn.evaluate((b) => b.scrollIntoView({ block: 'center' })).catch(() => null);
+    await btn.click({ force: true });
+    await p.waitForTimeout(800);
+    const ok = await fillContentTitle(p, title);
+    await setContentTimes(p, d, t0, t1);
+    await settleNoiDungForm(p);
+    return ok;
+  }
   async function reopenNd(id) { await dismiss(p); await W.openEdit(p, T(id)); await p.locator('.ant-tabs-tab').filter({ hasText: 'Nội dung phiên họp' }).first().click(); await p.waitForTimeout(800); const s = scope(p); return squ(await s.innerText()) + ' ' + (await s.locator('textarea, input').evaluateAll((xs) => xs.filter((x) => x.getClientRects().length).map((x) => x.value).join(' | '))); }
   if (want('HKG_TSP_116')) {
     const c = await W.createDraft(p, { title: T('HKG_TSP_116') });
@@ -1068,11 +1133,14 @@ group('noi-dung-luu', ['HKG_TSP_114', 'HKG_TSP_115', 'HKG_TSP_116', 'HKG_TSP_117
     if (!want(id)) return;
     await base(id);
     await addOne('ND1 QA', '09:00', '09:40'); await addOne('ND2 QA', '09:40', '10:20'); await addOne('ND3 QA', '10:20', '11:00');
-    const btns = scope(p).locator('button[aria-label="Xóa"], button[title="Xóa"]');
+    // UI EN: Delete / VI: Xóa — mỗi khối nội dung một nút
+    const btns = scope(p).locator('button[aria-label="Xóa"], button[aria-label="Delete"], button[title="Xóa"], button[title="Delete"]');
     const nBtn = await btns.count();
     const idx = which === 'first' ? 0 : which === 'mid' ? 1 : Math.max(0, nBtn - 1);
-    if (nBtn) await btns.nth(idx).click();
-    await confirmBox(p, 'xoa');
+    if (nBtn) {
+      await btns.nth(idx).click({ force: true });
+      await confirmBox(p, 'xoa');
+    }
     const toast = await W.clickSave(p, 'Lưu');
     const tx = /thành công/i.test(toast) ? await reopenNd(id) : '';
     const ev = await shot(p, id, 'ket-qua'); await dismiss(p);
@@ -1407,6 +1475,9 @@ group('sua-sao', ['HKG_TSP_93', 'HKG_TSP_136', 'HKG_TSP_137', 'HKG_TSP_138', 'HK
     const api = await admin.api('GET', '/odata/Meetings?$top=1&$select=Id');
     await dismiss(admin.page);
     if (!/Tạo mới phiên họp/.test(title) || !(api.status >= 200 && api.status < 300)) throw new Error('canary modal=' + title + ' api=' + api.status);
+    // Form tạo phiên là trang /new (shell), dismiss đôi khi để lại /new — luôn về list trước batch
+    await admin.page.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    await admin.page.waitForTimeout(800);
     console.log('[Casey] Cổng môi trường: ĐẠT. Canary mở form Thêm mới —', Date.now() - tCanary, 'ms');
   } catch (e) {
     fs.writeFileSync(path.join(__dirname, 'results', 'ENV-GATE-FAILED-w2-tsp-rest.md'), `# Cổng môi trường không đạt\n\n- URL: ${FP.urlHit}\n- Canary: ${e.message}\n- Đã chờ: ${Date.now() - tCanary} ms\n`);

@@ -51,10 +51,12 @@ async function main() {
   const adm = await L.login(browser, 'admin_A'); ADM = adm; const ids = {};
   for (const a of ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_uy_quyen', 'quan_ly']) ids[a] = ((await adm.api('GET', '/api/identity/users/by-username/' + encodeURIComponent(L.loadAlias(a).user))).json || {}).id;
   const tpl = await L.findTemplate(adm);
-  const ou = (await adm.api('GET', '/api/identity/organization-units/all')).json.items.find((o) => o.code === L.OU_CODE);
+  const ouItems = ((await adm.api('GET', '/api/identity/organization-units/all')).json || {}).items || [];
+  const ou = ouItems.find((o) => o.code === L.OU_CODE) || ouItems.find((o) => /Công nghệ thông tin|CNTT/i.test(o.displayName || o.name || '')) || null;
+  if (!ou) console.log('WARN: không tìm thấy OU', L.OU_CODE, '— seed không gắn đơn vị');
   const team = ['chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro'];
   const seed = async (tag, o = {}) => { const m = await L.seedMeeting(adm, ids, tpl, { tag, tomorrow: { hh: 9 }, durMin: 120, attendees: team, ...o }); created.push({ id: m.id, title: m.title }); return m; };
-  const withUnit = { unit: { type: 2, id: ou.id } };
+  const withUnit = ou ? { unit: { type: 2, id: ou.id } } : {};
   const as = async (alias, fn) => { const s = await L.login(browser, alias); try { return await fn(s.page, s); } finally { await s.ctx.close().catch(() => null); } };
 
   // ───────── S1: phiên nguyên vẹn (đọc) ─────────

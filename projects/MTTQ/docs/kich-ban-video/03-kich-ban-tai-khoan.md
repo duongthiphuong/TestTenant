@@ -1,7 +1,8 @@
 # Kịch bản quay HDSD — Quản trị tài khoản (MTTQ)
 
 > **Nguồn:** Chức năng **Quản lý danh tính → Người dùng** (`/admin/Identity/Users`)  
-> **Trạng thái:** Đã duyệt (`S-06`) — đang quay  
+> **Trạng thái:** Đã quay silent — `docs/kich-ban-video/output/Huong-dan-tai-khoan-v1.mp4` (user tự ghép VO)  
+
 
 > **Hình thức:** **1 video dài**  
 > **Thời lượng dự kiến:** ~6–8 phút  

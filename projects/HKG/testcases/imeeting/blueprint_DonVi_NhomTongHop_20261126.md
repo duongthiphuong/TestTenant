@@ -63,7 +63,7 @@ MOD-REG  Hồi quy UQ đơn vị bị ảnh hưởng D-105 ......... ~10–15 TC
 | DV-BR02 | Tạo + sửa đơn vị / cấu hình: **bắt buộc** có trưởng; thiếu → toast, không lưu | DV |
 | DV-BR03 | User thuộc nhiều đơn vị được | ATT · MOI |
 | NTG-BR01 | Nhóm không có trưởng; lưới 5 cột như Observed; form Mã/Tên/Mô tả/Thành viên | NTG |
-| NTG-BR02 | Thành viên nhóm = User; user nhiều nhóm được | NTG · MOI |
+| NTG-BR02 | Thành viên nhóm = Cá nhân (User) và/hoặc Đơn vị; user nhiều nhóm được (D-105 siết 07/12 — bãi «chỉ User») | NTG · MOI |
 | MOI-BR01 | Mời ĐV: không dropdown TV; Công bố chỉ trưởng nhận TB; phân công xong mới TB người được cử | MOI |
 | MOI-BR02 | Mời Nhóm: dropdown mặc định chọn hết; bỏ bớt OK; **không để 0**; chỉ subset được TB/lịch/thành phần | MOI |
 | PC-BR01 | Phân công = luồng ủy quyền hiện có; nhiều người được; trưởng tự phân công mình nếu muốn đi | PC · UQ |

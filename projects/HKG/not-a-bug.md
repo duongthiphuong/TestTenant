@@ -261,6 +261,30 @@ Mục đích không phải thủ tục: lần sau gặp lại đúng triệu ch�
 
 **Vì sao không phải bug:** Được phép thêm thành phần sau khi phiên đã kết thúc. Kỳ vọng cũ «không thêm» (D-98) **bãi** theo D-103 / R-21. Không log lại cùng triệu chứng.
 
+### N-30 · HKG_DV_26 / HKG_NTG_17 — FAIL d105-dv-ntg-rest 07/12 (Automation Issue)
+
+**QA vận hành:** 07/12/2026 · không tạo ADO · E-05 Automation Issue
+
+**DV_26:** API DELETE báo `gone=true` nhưng ô tìm cây vẫn `nodes=2` (trùng node/cache UI). Chưa chứng minh xóa thất bại trên sản phẩm.
+
+**NTG_17:** kỳ vọng 2 nhóm cùng user; đo `rows=1` — khả năng lọc/tạo nhóm thứ hai lỗi harness (picker TV timeout cùng lượt). Chạy lại với seed ổn định trước khi log sản phẩm.
+
+### N-31 · HKG_NTG_18 — picker còn «Đơn vị» (#9064) — không phải bug
+
+**QA:** 07/12/2026 · ADO [#9064](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9064) · xóa L-222.
+
+**Triệu chứng:** Nhóm tổng hợp › Thêm thành viên → picker hiện «Cá nhân» và «Đơn vị».
+
+**Vì sao không phải bug:** Nhóm **được phép** thêm thành viên là đơn vị. Kỳ vọng cũ D-105 «Thành viên chỉ User» / `HKG_NTG_18` cấm Đơn vị là **sai rule** (mâu thuẫn filter Thành phần Cá nhân+Đơn vị). Siết D-105 + NTG-BR02 + TC/runner; không log lại cùng triệu chứng.
+
+### N-32 · HKG_DV_38 — Sắp xếp Đơn vị không mở modal (#9067) — không phải bug
+
+**QA:** 07/12/2026 · ADO [#9067](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9067) · xóa L-225.
+
+**Triệu chứng:** Bấm «Sắp xếp» trên màn Đơn vị → không mở modal/drawer (`sortUiOpen=false`).
+
+**Vì sao không phải bug:** Sắp xếp là **chế độ trên list**: hiện nút lên/xuống và/hoặc kéo thả, tooltip «Sắp xếp bằng kéo thả hoặc nút lên / xuống», nút «Xong sắp xếp». Không bắt buộc modal. Kỳ vọng runner/TC cũ «mở modal» sai; evidence `HKG_DV_38__sort.png` đã thấy UI inline. Siết `HKG_DV_38` + runner; không log lại.
+
 ### N-29 · HKG_MOI_40 — FAIL batch P1 không đủ căn cứ log sản phẩm
 
 **QA:** 27/11/2026 · không tạo ADO · Automation Issue (E-05)

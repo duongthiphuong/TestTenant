@@ -104,7 +104,11 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     const list = ((await adm.api('GET', '/odata/MeetingRooms?$top=300')).json || {}).value || []; const rec = list.find((x) => (x.id || x.Id) === r.id); if (!rec) return `còn 0 dòng «${r.name}» (đã mất)`;
     const nm = rec.meetingRoomName || r.name; const q = (/QA-AUTOTEST/.test(nm) && nm.includes(RUN)) ? nm : (rec.meetingRoomCode || rec.code || nm);
     await roomsPage(); const hit = (await searchRoom(q)).filter((x) => x.includes(q)); if (hit.length !== 1) return `không xóa: ${hit.length} dòng khớp «${q}»`;
-    await page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: q }).first().locator('button[aria-label="Xóa"]').click(); await page.waitForTimeout(1200); await W.dlgBtn(page, /^(Xóa|Đồng ý|Xác nhận|OK)$/); const t = await W.toastPoll(page, 10);
+    await page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: q }).first().locator('button[aria-label="Xóa"], button[aria-label="Delete"]').first().click({ force: true }); await page.waitForTimeout(1200);
+    const dongY = page.getByRole('button', { name: 'Đồng ý', exact: true });
+    if (await dongY.count()) await dongY.last().click({ force: true });
+    else await W.dlgBtn(page, /^(Xóa|Đồng ý|Xác nhận|OK|Delete)$/);
+    const t = await W.toastPoll(page, 10);
     return `«${t}»; còn ${(await searchRoom(q)).filter((x) => x.includes(q)).length} dòng «${q}»`;
   };
   const roomRec = async (r) => (((await adm.api('GET', '/odata/MeetingRooms?$top=300')).json || {}).value || []).find((x) => (x.id || x.Id) === r.id);
@@ -112,54 +116,186 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   // ── Phiên
   const seed = (tag, room, hh = 9, o = {}) => W.seedMeeting(adm, ids, tpl, { tag, tomorrow: { hh }, durMin: 90, locationId: room.id, ...o });
   const kill = async (m) => { if (!m) return 'không có phiên'; const r = await W.cleanupMeeting(adm, m.id, m.title).catch((e) => ({ steps: ['CLEANUP_FAILED ' + e.message], left: '?' })); return `phiên ${m.id.slice(0, 8)}: ${r.steps.join('→')}; còn ${r.left} phiên`; };
-  const editDlg = () => W.visibleLast(page.locator('[role=dialog].ant-modal, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+  // UI 2026-12: Sửa/Tạo phiên = trang shell `/admin/meetings/{id}/edit|/new` (.meeting-page-shell-container), không còn modal chồng list.
+  const SHELL = '.ant-modal.meeting-page-shell-container, .meeting-page-shell-container';
+  const editDlg = async () => {
+    const shell = await W.visibleLast(page.locator(SHELL).filter({ hasText: /Cập nhật phiên họp|Thông tin phiên họp|Sơ đồ chỗ ngồi/ }));
+    if (shell) return shell;
+    const modal = await W.visibleLast(page.locator('[role=dialog].ant-modal, .ant-modal-container, .ant-drawer-content').filter({ hasText: 'Cập nhật phiên họp' }));
+    if (modal) return modal;
+    const onPage = /\/admin\/meetings\/[^/]+\/(edit|new)/.test(page.url()) || await page.getByText(/Cập nhật phiên họp/).first().isVisible().catch(() => false);
+    return onPage ? page.locator('body') : null;
+  };
   const openEdit = async (m) => {
     for (let attempt = 0; attempt < 2; attempt++) {
       await page.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null); await page.waitForTimeout(2500);
       const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
       if (!(await s.count())) { await page.waitForTimeout(2000); continue; }
       await s.fill(m.title); await s.press('Enter'); await page.waitForTimeout(3200);
-      const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first().locator('button[aria-label="Sửa"]');
+      const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first()
+        .locator('button[aria-label="Sửa"], button[aria-label="Edit"], button[title="Sửa"], button[title="Edit"]');
       if (!(await ed.count())) continue;
-      await ed.first().click(); await page.waitForTimeout(4200); await W.clickText(page, /^\s*Sơ đồ chỗ ngồi\s*$/, '.ant-tabs-tab'); await page.waitForTimeout(1800); return true;
+      await ed.first().click({ force: true });
+      await page.waitForURL((u) => /\/admin\/meetings\/[^/]+/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+      await page.waitForTimeout(2800);
+      if (!(await editDlg())) continue;
+      await W.clickText(page, /^\s*Sơ đồ chỗ ngồi\s*$/, '.ant-tabs-tab'); await page.waitForTimeout(1800); return true;
     }
     return false;
   };
-  const seatModal = () => W.visibleLast(page.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /Sắp xếp chỗ ngồi/ }).filter({ hasNotText: 'Cập nhật phiên họp' }));
+  // Popup xếp chỗ: modal skin riêng; shell form cũng có chữ «Sắp xếp chỗ ngồi» sau khi đã chọn ảnh → loại bằng hasNotText.
+  const seatModal = () => W.visibleLast(page.locator('.ant-modal.meeting-config-skin-modal, .ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /Sắp xếp chỗ ngồi/ }).filter({ hasNotText: 'Cập nhật phiên họp' }));
   const pickDrawer = () => W.visibleLast(page.locator('.seating-room-image-drawer'));
   const stats = async () => { const m = await seatModal(); const t = m ? norm(await m.innerText()) : ''; return { t, tot: (t.match(/Tổng:\s*\d+\s*\|\s*Đã xếp chỗ:\s*\d+\/\d+\s*\|\s*Chưa xếp chỗ:\s*\d+\/\d+/) || [''])[0], none: /Chưa có sơ đồ nào được chọn/.test(t) }; };
   const left = (t) => t.slice(t.indexOf('Danh sách chưa xếp chỗ'), t.indexOf('Danh sách đã xếp chỗ'));
   const right = (t) => t.slice(t.indexOf('Danh sách đã xếp chỗ'));
   const has = (t, key) => t.includes(NAMES[key]);
-  const openSeat = async () => { const d = await editDlg(); const b = d && await W.visibleLast(d.locator('button').filter({ hasText: /Chọn sơ đồ phòng họp|Sắp xếp chỗ ngồi/ })); if (b) await b.click(); await page.waitForTimeout(3000); return seatModal(); };
-  const chooseMap = async (n = 0) => {
-    const sm = await seatModal(); const open = await W.visibleLast(sm.locator('button').filter({ hasText: 'Chọn sơ đồ phòng họp' })); if (!open) return false; await open.click({ timeout: 6000 }); await page.waitForTimeout(2500);
-    const pk = await pickDrawer(); if (!pk) return false; await pk.getByRole('checkbox').nth(n).check({ timeout: 6000 }); await page.waitForTimeout(600);
-    const ok = await W.visibleLast(pk.locator('button').filter({ hasText: /^\s*Xác nhận\s*$/ })); if (!ok) return false; await ok.click({ timeout: 6000 }); await page.waitForTimeout(3000);
-    return !(await stats()).none;
+  /** UI 2026-12: tab trống → nút icon aria-label «Thêm sơ đồ» mở drawer chọn ảnh; đã có ảnh → nút «Sắp xếp chỗ ngồi». */
+  const openSeat = async () => {
+    const d = await editDlg(); if (!d) return null;
+    if (await seatModal()) return seatModal();
+    const arrange = await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Sắp xếp chỗ ngồi\s*$/ }));
+    if (arrange) { await arrange.click({ force: true, timeout: 10000 }); await page.waitForTimeout(3000); return seatModal(); }
+    const add = d.locator('button[aria-label="Thêm sơ đồ"], button[aria-label*="Thêm sơ đồ" i], button[aria-label="Add seating" i]').first();
+    if (await add.count()) {
+      await add.click({ force: true }); await page.waitForTimeout(2500);
+      const pk = await pickDrawer();
+      if (pk && (await pk.getByRole('checkbox').count()) > 0) {
+        await pk.getByRole('checkbox').first().check({ timeout: 8000 }).catch(() => null);
+        const ok = await W.visibleLast(pk.locator('button').filter({ hasText: /^\s*Xác nhận\s*$/ }));
+        if (ok) { await ok.click({ force: true, timeout: 10000 }); await page.waitForTimeout(3000); }
+        return seatModal();
+      }
+      // Phòng chưa có ảnh: để drawer mở — một số case (24/83) tự xử lý; không có modal xếp chỗ.
+      return null;
+    }
+    const legacy = await W.visibleLast(d.locator('button').filter({ hasText: /Chọn sơ đồ phòng họp|Sắp xếp chỗ ngồi|Thêm sơ đồ/ }));
+    if (legacy) { await legacy.click({ force: true, timeout: 10000 }); await page.waitForTimeout(3000); }
+    return seatModal();
   };
-  const arrangeAll = async () => { const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi Chọn tất cả'); const b = await W.visibleLast(sm.locator('button').filter({ hasText: /^\s*\+?\s*Chọn tất cả\s*$/ })); if (!b) throw new Error('không thấy nút Chọn tất cả'); await b.click({ timeout: 6000 }); await page.waitForTimeout(2200); };
+  const openPickDrawer = async () => {
+    const d = await editDlg(); if (!d) return null;
+    let pk = await pickDrawer(); if (pk) return pk;
+    // Đóng modal xếp chỗ nếu đang che nút Đổi sơ đồ trên tab
+    const smOpen = await seatModal();
+    if (smOpen) {
+      await W.visibleLast(smOpen.locator('button').filter({ hasText: /^\s*Hủy\s*$/ })).then((b) => b && b.click({ force: true })).catch(() => null);
+      await page.waitForTimeout(1000);
+    }
+    const change = await W.visibleLast((await editDlg() || page).locator('button').filter({ hasText: /^\s*Đổi sơ đồ\s*$/ }));
+    if (change) { await change.click({ force: true, timeout: 10000 }); await page.waitForTimeout(2500); return pickDrawer(); }
+    const add = page.locator('button[aria-label="Thêm sơ đồ"], button[aria-label*="Thêm sơ đồ" i]').first();
+    if (await add.count()) { await add.click({ force: true }); await page.waitForTimeout(2500); return pickDrawer(); }
+    return pickDrawer();
+  };
+  const chooseMap = async (n = 0) => {
+    // openSeat UI mới đã chọn ảnh 0 và mở modal — không mở lại drawer trừ khi cần ảnh khác.
+    const sm0 = await seatModal(); const s0 = await stats();
+    if (sm0 && !s0.none && n === 0) return true;
+    let pk = await pickDrawer();
+    if (!pk) {
+      const sm = await seatModal();
+      const open = sm && await W.visibleLast(sm.locator('button').filter({ hasText: /Chọn sơ đồ phòng họp|Đổi sơ đồ/ }));
+      if (open) { await open.click({ force: true, timeout: 10000 }); await page.waitForTimeout(2500); pk = await pickDrawer(); }
+      else pk = await openPickDrawer();
+    }
+    if (!pk) return false;
+    const boxes = pk.getByRole('checkbox'); const nBox = await boxes.count(); if (nBox <= n) return false;
+    await boxes.nth(n).check({ timeout: 8000 }); await page.waitForTimeout(600);
+    const ok = await W.visibleLast(pk.locator('button').filter({ hasText: /^\s*Xác nhận\s*$/ })); if (!ok) return false; await ok.click({ force: true, timeout: 10000 }); await page.waitForTimeout(3000);
+    // Sau xác nhận UI mới tự mở modal xếp chỗ; nếu không, bấm «Sắp xếp chỗ ngồi» trên tab.
+    if (!(await seatModal())) {
+      const d = await editDlg();
+      const arrange = d && await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Sắp xếp chỗ ngồi\s*$/ }));
+      if (arrange) { await arrange.click({ force: true, timeout: 10000 }); await page.waitForTimeout(3000); }
+    }
+    const s = await stats(); return !s.none && !!(await seatModal());
+  };
+  const arrangeAll = async () => {
+    const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi Chọn tất cả');
+    const b = await W.visibleLast(sm.locator('button').filter({ hasText: /^\s*\+?\s*Chọn tất cả\s*$/ }));
+    if (!b) throw new Error('không thấy nút Chọn tất cả');
+    await b.scrollIntoViewIfNeeded().catch(() => null);
+    await b.click({ force: true, timeout: 10000 }); await page.waitForTimeout(2200);
+  };
   const cardOf = async (name) => { const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi đọc thẻ'); return sm.locator('li.e-list-item').filter({ hasText: name }).first(); };
-  const cardBtn = async (name) => { const c = await cardOf(name); await c.locator('button').first().click({ timeout: 6000 }); await page.waitForTimeout(1300); };
+  const cardBtn = async (name) => { const c = await cardOf(name); await c.locator('button').first().click({ force: true, timeout: 10000 }); await page.waitForTimeout(1300); };
   const closeDd = async () => { const sm = await seatModal(); if (sm) await sm.getByText('Sắp xếp chỗ ngồi', { exact: true }).first().click({ timeout: 3000 }).catch(() => null); await page.waitForTimeout(500); };
   const closeSeat = async (save) => { const sm = await seatModal(); if (!sm) return; await W.visibleLast(sm.locator('button').filter({ hasText: save ? /^\s*Lưu\s*$/ : /^\s*Hủy\s*$/ })).then((b) => b && b.click()); await page.waitForTimeout(1500); };
   const closeSeatX = async () => { const sm = await seatModal(); if (!sm) return; await W.visibleLast(sm.locator('.ant-modal-close')).then((b) => b && b.click()); await page.waitForTimeout(1500); };
-  const confirmLeave = async () => { const ask = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy|bỏ|thay đổi|rời/i }).last().innerText().catch(() => ''); if (ask) await W.dlgBtn(page, /^(Xác nhận|Đồng ý|OK|Có|Không lưu)$/); await page.waitForTimeout(900); return norm(ask).slice(0, 160); };
-  const closeForm = async () => { const d = await editDlg(); if (!d) return ''; await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Đóng\s*$/ })).then((b) => b && b.click()); await page.waitForTimeout(1200); return confirmLeave(); };
-  const closeFormX = async () => { const d = await editDlg(); if (!d) return ''; await W.visibleLast(d.locator('.ant-modal-close')).then((b) => b && b.click()); await page.waitForTimeout(1200); return confirmLeave(); };
+  // Tránh khớp nhầm popup «Sắp xếp chỗ ngồi» (có nút «Bỏ chọn tất cả») khi đóng form shell.
+  const confirmLeave = async () => {
+    const ask = await page.locator('.ant-modal-confirm, .ant-modal-confirm-body, [role=dialog]').filter({ hasText: /thay đổi|rời khỏi|chưa lưu|không lưu|hủy thay đổi|bỏ thay đổi/i }).filter({ hasNotText: /Sắp xếp chỗ ngồi|Danh sách chưa xếp|Bỏ chọn tất cả/ }).last().innerText().catch(() => '');
+    if (ask) await W.dlgBtn(page, /^(Xác nhận|Đồng ý|OK|Có|Không lưu)$/); await page.waitForTimeout(900); return norm(ask).slice(0, 160);
+  };
+  const closeForm = async () => {
+    const d = await editDlg(); if (!d) return '';
+    const btn = await W.visibleLast(d.locator('button').filter({ hasText: /^\s*(Đóng|Quay lại)\s*$/ }));
+    if (btn) await btn.click().catch(() => null);
+    else await page.getByText('Quay lại', { exact: true }).first().click().catch(() => null);
+    await page.waitForTimeout(1200); return confirmLeave();
+  };
+  const closeFormX = async () => {
+    const d = await editDlg(); if (!d) return '';
+    const x = await W.visibleLast(d.locator('.ant-modal-close, button[aria-label="Đóng"], button[aria-label="Close"]'));
+    if (x) await x.click().catch(() => null);
+    else await W.visibleLast(d.locator('button').filter({ hasText: /^\s*(Đóng|Quay lại)\s*$/ })).then((b) => b && b.click()).catch(() => null);
+    await page.waitForTimeout(1200); return confirmLeave();
+  };
   const saveForm = async () => {
-    const d = await editDlg();
-    if (!d) return '';
+    const d = (await editDlg()) || page;
     await W.visibleLast(d.locator('button').filter({ hasText: /^\s*Lưu\s*$/ })).then((b) => b && b.click());
     await page.waitForTimeout(600);
     const conflict = page.locator('.ant-modal-confirm, [role=dialog], .ant-modal').filter({ hasText: /trùng khung giờ|vẫn muốn tiếp tục lưu/i }).last();
     if (await conflict.isVisible().catch(() => false)) await conflict.getByRole('button', { name: /^\s*Vẫn lưu\s*$/ }).click().catch(() => null);
     return W.toastPoll(page, 16);
   };
-  const searchBox = async (i, q, enter = true) => { const sm = await seatModal(); const all = sm.locator('input[placeholder="Tìm kiếm theo tên"]'); const inp = i === 1 ? all.last() : all.first(); await inp.fill(q);
-    if (enter) await inp.press('Enter'); else { const ib = i === 1 ? sm.locator('button:has([aria-label="search"])').last() : sm.locator('button:has([aria-label="search"])').first(); await ib.click(); } await page.waitForTimeout(1800); return inp; };
-  const roleSelect = async (i) => { const sm = await seatModal(); const all = sm.locator('input.e-dropdownbase[placeholder="Lọc theo vai trò"]'); const s = i === 1 ? all.last() : all.first(); const val = await s.inputValue().catch(() => ''); const cur = (await s.getAttribute('placeholder').catch(() => '')) || ''; await s.click({ timeout: 5000 }); await page.waitForTimeout(900); const opts = await page.locator('.e-popup-open .e-list-item').evaluateAll((e) => e.filter((x) => x.getClientRects().length).map((x) => x.innerText.replace(/\s+/g, ' ').trim())); return { cur: norm(val || cur), opts }; };
-  const pickRole = async (re) => { const o = page.locator('.e-popup-open .e-list-item').filter({ hasText: re }).first(); if (await o.count()) { await o.click({ timeout: 5000 }); await page.waitForTimeout(800); await closeDd(); await page.waitForTimeout(700); return true; } return false; };
+  const searchBox = async (i, q, enter = true) => {
+    const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi tìm');
+    const all = sm.locator('input[placeholder="Tìm kiếm theo tên"]'); const inp = i === 1 ? all.last() : all.first(); await inp.fill(q);
+    if (enter) await inp.press('Enter');
+    else {
+      const ibAll = sm.locator('button[aria-label="Tìm kiếm"], button[aria-label="Search"], button:has([aria-label="search"])');
+      const ib = i === 1 ? ibAll.last() : ibAll.first();
+      await ib.click();
+    }
+    await page.waitForTimeout(1800); return inp;
+  };
+  const roleSelect = async (i) => {
+    const sm = await seatModal(); if (!sm) throw new Error('FEATURE: popup sơ đồ null khi lọc vai trò');
+    const all = sm.locator('input[placeholder="Lọc theo vai trò"], input[aria-label="multiselect"]');
+    const n = await all.count();
+    const s = n === 0 ? null : (i === 1 ? all.last() : all.first());
+    if (!s) throw new Error('FEATURE: không thấy ô Lọc theo vai trò');
+    const val = await s.inputValue().catch(() => ''); const cur = (await s.getAttribute('placeholder').catch(() => '')) || '';
+    // Syncfusion multiselect: click wrapper; force vì overlay canvas/modal.
+    await s.evaluate((el) => { const w = el.closest('.e-multiselect, .e-input-group') || el; w.click(); });
+    await page.waitForTimeout(1000);
+    let opts = await page.locator('.e-popup-open .e-list-item, .e-multi-select-list-wrapper.e-popup-open .e-list-item').evaluateAll((e) => e.filter((x) => x.getClientRects().length).map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
+    if (!opts.length) {
+      await s.click({ force: true, timeout: 5000 }).catch(() => null);
+      await page.waitForTimeout(800);
+      opts = await page.locator('.e-popup-open .e-list-item, .e-multi-select-list-wrapper.e-popup-open .e-list-item').evaluateAll((e) => e.filter((x) => x.getClientRects().length).map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
+    }
+    return { cur: norm(val || cur), opts };
+  };
+  const pickRole = async (re) => {
+    // UI mới: «Người hỗ trợ» (không còn nhãn ngắn «Hỗ trợ»); «Thư kí» thiếu dấu.
+    const patterns = [re];
+    const src = String(re);
+    if (/Hỗ trợ/.test(src) && !/Người hỗ trợ/.test(src)) patterns.push(/^\s*Người hỗ trợ\s*$/, /Người hỗ trợ/);
+    if (/Thư k[ýí]/.test(src)) patterns.push(/^\s*Thư k[ýí]\s*$/);
+    const root = page.locator('.e-popup-open .e-list-item, .e-multi-select-list-wrapper.e-popup-open .e-list-item');
+    for (const p of patterns) {
+      const o = root.filter({ hasText: p }).first();
+      if (await o.count()) {
+        await o.click({ force: true, timeout: 8000 }); await page.waitForTimeout(800);
+        await closeDd(); await page.waitForTimeout(500);
+        return true;
+      }
+    }
+    return false;
+  };
   const hhOf = (id) => 8 + (parseInt(id.match(/\d+$/)[0], 10) % 11); // giờ bắt đầu khác nhau để phiên cùng phòng không đụng lịch
   const sess = {}; // phiên nền dùng chung
   const base = async (key, room, hh, o) => sess[key] || (sess[key] = (room.id ? await seed('SDC_' + key, room, hh, o) : null));
@@ -180,7 +316,8 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
 
   // ═════════ NHÓM A — form phiên, không lưu ═════════
   if (want('HKG_SDC_13')) await shared('HKG_SDC_13', 'Tab Sơ đồ chưa chọn: chỉ có nút «Chọn sơ đồ phòng họp»', 'P2ui', async (c) => {
-    const d = await editDlg(); const t = norm(await d.innerText()); await c.ev(page, 'tab-so-do'); const btn = await d.locator('button').filter({ hasText: 'Chọn sơ đồ phòng họp' }).count(); const cv = await d.locator('canvas, img').count();
+    const d = await editDlg(); if (!d) return B('FEATURE', 'Form Sửa/shell không còn sau khi mở tab Sơ đồ.');
+    const t = norm(await d.innerText()); await c.ev(page, 'tab-so-do'); const btn = await d.locator('button').filter({ hasText: 'Chọn sơ đồ phòng họp' }).count(); const cv = await d.locator('canvas, img').count();
     return V(btn >= 1 && cv === 0 && !/Danh sách chưa xếp chỗ|Danh sách đã xếp chỗ/.test(t), `Nút «Chọn sơ đồ phòng họp» = ${btn}; canvas/ảnh = ${cv}; có danh sách người = ${/Danh sách chưa xếp chỗ/.test(t)}; chữ tab: «${t.slice(t.indexOf('Sơ đồ chỗ ngồi'), t.indexOf('Sơ đồ chỗ ngồi') + 220)}».`);
   });
   if (want('HKG_SDC_15')) await shared('HKG_SDC_15', 'Chính tả nhãn vai trò «Thư ký» trong popup', 'P2ui', async (c) => {
@@ -283,13 +420,32 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     return V(/Không có dữ liệu phù hợp/.test(t) && val === '</td>' && !dE.length, `Danh sách: «${t.slice(0, 120)}»; ô tìm còn «${val}»; lỗi Console mới = ${dE.length}${dE.length ? ' [' + dE.join(' | ') + ']' : ''}.`);
   });
   if (want('HKG_SDC_59')) await shared('HKG_SDC_59', 'Lọc nhiều vai trò Chủ trì + Hỗ trợ', 'P2ui', async (c) => {
-    const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup.'); await roleSelect(0); const a = await pickRole(/^\s*Chủ trì\s*$/); const r2 = await roleSelect(0); const b = await pickRole(/^\s*Hỗ trợ\s*$/); await c.ev(page, 'loc-2-vai-tro'); const t = left(norm(await (await seatModal()).innerText()));
-    const ok = a && b && has(t, 'ct') && has(t, 'ht') && !has(t, 'tk') && !has(t, 'tv'); return V(ok, `Chọn Chủ trì = ${a}, thêm Hỗ trợ = ${b} (mục ở lần mở thứ hai: ${r2.opts.join(' | ')}); danh sách còn: Chủ trì = ${has(t, 'ct')}, Hỗ trợ = ${has(t, 'ht')}, Thư ký = ${has(t, 'tk')}, Thành viên = ${has(t, 'tv')}${ok ? '' : ' — chỉ giữ được một vai trò → Spec mismatch SĐCN-TD_108 (TC: ghi nhận, không kết luận bug)'}.`, 'Requirement Unclear — Spec mismatch (SĐCN-TD_108), chờ BA');
+    const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup.'); await roleSelect(0); const a = await pickRole(/^\s*Chủ trì\s*$/); const r2 = await roleSelect(0); const b = await pickRole(/Người hỗ trợ|^\s*Hỗ trợ\s*$/); await c.ev(page, 'loc-2-vai-tro'); const t = left(norm(await (await seatModal()).innerText()));
+    const ok = a && b && has(t, 'ct') && has(t, 'ht') && !has(t, 'tk') && !has(t, 'tv'); return V(ok, `Chọn Chủ trì = ${a}, thêm Hỗ trợ/Người hỗ trợ = ${b} (mục ở lần mở thứ hai: ${r2.opts.join(' | ')}); danh sách còn: Chủ trì = ${has(t, 'ct')}, Hỗ trợ = ${has(t, 'ht')}, Thư ký = ${has(t, 'tk')}, Thành viên = ${has(t, 'tv')}${ok ? '' : ' — chỉ giữ được một vai trò → Spec mismatch SĐCN-TD_108 (TC: ghi nhận, không kết luận bug)'}.`, 'Requirement Unclear — Spec mismatch (SĐCN-TD_108), chờ BA');
   });
+  const clearRoles = async (i = 0) => {
+    const sm = await seatModal(); if (!sm) return false;
+    const wraps = sm.locator('.e-multiselect').filter({ has: sm.locator('input[placeholder="Lọc theo vai trò"]') });
+    const wrap = i === 1 ? wraps.last() : wraps.first();
+    if (!(await wrap.count())) return false;
+    const removed = await wrap.evaluate((el) => {
+      let n = 0;
+      for (let k = 0; k < 8; k++) {
+        const x = el.querySelector('.e-chips-close, .e-chip-delete, .e-clear-icon');
+        if (!x) break;
+        x.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+        x.click();
+        n++;
+      }
+      return n;
+    }).catch(() => 0);
+    await page.waitForTimeout(600);
+    return removed > 0 || !(await wrap.locator('.e-chips').count());
+  };
   if (want('HKG_SDC_61')) await shared('HKG_SDC_61', 'Tìm «QA-AUTOTEST» + lọc Thư ký → chỉ thu_ky; bỏ lọc → đủ 4', 'P2ui', async (c) => {
     const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup.'); await searchBox(0, 'QA-AUTOTEST', false); const t0 = left(norm(await (await seatModal()).innerText())); await roleSelect(0); const ok1 = await pickRole(/Thư k[ýí]/); const t1 = left(norm(await (await seatModal()).innerText())); await c.ev(page, 'tim-va-loc');
-    await roleSelect(0); const ok2 = await pickRole(/Lọc tất cả/); await searchBox(0, '', false); const t2 = left(norm(await (await seatModal()).innerText())); await c.ev(page, 'bo-loc');
-    return V(['ct', 'tk', 'tv', 'ht'].every((k) => has(t0, k)) && ok1 && only1(t1, 'tk') && ok2 && ['ct', 'tk', 'tv', 'ht'].every((k) => has(t2, k)), `Chỉ tìm: đủ 4 = ${['ct', 'tk', 'tv', 'ht'].every((k) => has(t0, k))}; + lọc Thư ký (chọn được = ${ok1}): chỉ Thư ký = ${only1(t1, 'tk')}; chọn lại «Lọc tất cả» (= ${ok2}) + xóa ô tìm: đủ 4 = ${['ct', 'tk', 'tv', 'ht'].every((k) => has(t2, k))}.`);
+    const ok2 = await clearRoles(0); await searchBox(0, '', false); const t2 = left(norm(await (await seatModal()).innerText())); await c.ev(page, 'bo-loc');
+    return V(['ct', 'tk', 'tv', 'ht'].every((k) => has(t0, k)) && ok1 && only1(t1, 'tk') && ok2 && ['ct', 'tk', 'tv', 'ht'].every((k) => has(t2, k)), `Chỉ tìm: đủ 4 = ${['ct', 'tk', 'tv', 'ht'].every((k) => has(t0, k))}; + lọc Thư ký (chọn được = ${ok1}): chỉ Thư ký = ${only1(t1, 'tk')}; gỡ chip lọc (= ${ok2}) + xóa ô tìm: đủ 4 = ${['ct', 'tk', 'tv', 'ht'].every((k) => has(t2, k))} (UI mới không còn mục «Lọc tất cả»).`);
   });
   if (want('HKG_SDC_63')) await shared('HKG_SDC_63', 'Chưa xếp ai: danh sách đã xếp hiện chữ rỗng', 'P2ui', async (c) => {
     const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup.'); const s = await stats(); await c.ev(page, 'popup'); const r = right(s.t); return V(/Tất cả các thành phần tham gia chưa được xếp chỗ/.test(r), `Khu «Danh sách đã xếp chỗ»: «${r.slice(0, 160)}» (spec SĐCN-CH_87 «Chưa có vị…» — lệch spec, ghi nhận).`);
@@ -312,8 +468,8 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     return V(only1(r1, 'tk') && only1(r2, 'tk') && /Không có dữ liệu phù hợp/.test(r3) && !dE.length, `Khoảng trắng: chỉ Thư ký = ${only1(r1, 'tk')}; chữ thường: chỉ Thư ký = ${only1(r2, 'tk')}; \`</td>\`: «Không có dữ liệu phù hợp» = ${/Không có dữ liệu phù hợp/.test(r3)}; lỗi Console mới = ${dE.length}.`);
   });
   if (want('HKG_SDC_74')) await shared('HKG_SDC_74', 'Danh sách đã xếp: lọc nhiều vai trò Thư ký + Hỗ trợ', 'P2ui', async (c) => {
-    if (!(await arranged())) return B('FEATURE', 'Không dựng được trạng thái đã xếp.'); await roleSelect(1); const a = await pickRole(/Thư k[ýí]/); await roleSelect(1); const b = await pickRole(/^\s*Hỗ trợ\s*$/); await c.ev(page, 'loc-2-vai-tro'); const r = right(norm(await (await seatModal()).innerText())); const ok = a && b && has(r, 'tk') && has(r, 'ht') && !has(r, 'ct') && !has(r, 'tv');
-    return V(ok, `Chọn Thư ký = ${a}, thêm Hỗ trợ = ${b}; khu đã xếp: Thư ký = ${has(r, 'tk')}, Hỗ trợ = ${has(r, 'ht')}, Chủ trì = ${has(r, 'ct')}, Thành viên = ${has(r, 'tv')}${ok ? '' : ' — chỉ giữ được một vai trò → Spec mismatch SĐCN-TD_94 (TC: ghi nhận, không kết luận bug)'}.`, 'Requirement Unclear — Spec mismatch (SĐCN-TD_94), chờ BA');
+    if (!(await arranged())) return B('FEATURE', 'Không dựng được trạng thái đã xếp.'); await roleSelect(1); const a = await pickRole(/Thư k[ýí]/); await roleSelect(1); const b = await pickRole(/Người hỗ trợ|^\s*Hỗ trợ\s*$/); await c.ev(page, 'loc-2-vai-tro'); const r = right(norm(await (await seatModal()).innerText())); const ok = a && b && has(r, 'tk') && has(r, 'ht') && !has(r, 'ct') && !has(r, 'tv');
+    return V(ok, `Chọn Thư ký = ${a}, thêm Hỗ trợ/Người hỗ trợ = ${b}; khu đã xếp: Thư ký = ${has(r, 'tk')}, Hỗ trợ = ${has(r, 'ht')}, Chủ trì = ${has(r, 'ct')}, Thành viên = ${has(r, 'tv')}${ok ? '' : ' — chỉ giữ được một vai trò → Spec mismatch SĐCN-TD_94 (TC: ghi nhận, không kết luận bug)'}.`, 'Requirement Unclear — Spec mismatch (SĐCN-TD_94), chờ BA');
   });
   if (want('HKG_SDC_124')) await shared('HKG_SDC_124', 'Double-click nút thêm → không nhân đôi avatar', 'P2ui', async (c) => {
     const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup.'); if (!(await chooseMap())) return B('FEATURE', 'Không chọn được sơ đồ.'); const card = await cardOf(NAMES.tk); await card.locator('button').first().dblclick({ timeout: 6000 }); await page.waitForTimeout(1800); const s = await stats(); const n = (right(s.t).match(/QA-AUTOTEST Thư ký/g) || []).length; await c.ev(page, 'sau-dblclick');
@@ -321,7 +477,8 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   });
 
   // ═════════ NHÓM C — form phòng mở từ popup chọn sơ đồ ═════════
-  const roomForm = () => W.visibleLast(page.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /(Chỉnh sửa|Thêm mới) phòng họp/ }));
+  // UI 2026-12: tiêu đề form phòng = «Sửa phòng họp» (không còn «Chỉnh sửa phòng họp»).
+  const roomForm = () => W.visibleLast(page.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content, .ant-modal').filter({ hasText: /(Chỉnh sửa|Sửa|Thêm mới)\s*phòng họp/i }));
   const fld = (f, label) => f.locator('.ant-form-item').filter({ hasText: new RegExp(label) }).locator('input').first();
   const openRoomForm = async () => { const sm = await openSeat(); if (!sm) return null; await (await W.visibleLast(sm.locator('button').filter({ hasText: 'Chọn sơ đồ phòng họp' }))).click(); await page.waitForTimeout(2500); const pk = await pickDrawer(); if (!pk) return null; await pk.locator('button').filter({ hasText: 'Quản lý phòng họp' }).first().click(); await page.waitForTimeout(2500); return roomForm(); };
   const closeRoomChain = async () => { const rf = await roomForm(); if (rf) { await W.visibleLast(rf.locator('.ant-modal-close, button[aria-label="Đóng"]')).then((b) => b && b.click()).catch(() => null); await page.waitForTimeout(1000); } const pk = await pickDrawer(); if (pk) { await pk.locator('button[aria-label="Đóng"]').first().click().catch(() => null); await page.waitForTimeout(1000); } await closeSeat(false).catch(() => null); };
@@ -396,8 +553,24 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   const reopenSeat = async (m) => { if (!(await openEdit(m))) return null; return openSeat(); };
   const buildSaved = async (m, n = 4) => { await openSeat(); if (!(await chooseMap())) throw new Error('FEATURE: không chọn được sơ đồ'); if (n === 4) await arrangeAll(); else for (const k of n) await cardBtn(NAMES[k]); await closeSeat(true); await W.toastPoll(page, 8); const t = await saveForm(); await closeForm(); return t; };
   if (want('HKG_SDC_83')) await shared('HKG_SDC_83', 'Phòng chưa có sơ đồ → Lưu popup (ghi nhận)', 'P2no', async (c) => {
-    const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup.'); const b0 = bad5.length; await closeSeat(true); const toast = await W.toastPoll(page, 8); const still = !!(await seatModal()); await c.ev(page, 'sau-luu');
-    return V(bad5.length === b0, `Bấm Lưu khi chưa chọn sơ đồ: toast «${toast}», popup ${still ? 'còn mở' : 'đóng'} (SĐCN-CH_105 vs CH_107: ghi nhận, chưa chấm); 5xx mới = ${bad5.length - b0}.`);
+    // UI mới: phòng không ảnh → «Thêm sơ đồ» mở drawer (không có modal xếp chỗ để Lưu).
+    const sm = await openSeat(); const pk = !sm ? await pickDrawer() : null;
+    if (!sm && !pk) {
+      const d = await editDlg(); const add = d && d.locator('button[aria-label="Thêm sơ đồ"]').first();
+      if (add && await add.count()) { await add.click({ force: true }); await page.waitForTimeout(2500); }
+    }
+    const drawer = await pickDrawer(); const b0 = bad5.length;
+    if (sm) {
+      await closeSeat(true); const toast = await W.toastPoll(page, 8); const still = !!(await seatModal()); await c.ev(page, 'sau-luu');
+      return V(bad5.length === b0, `Bấm Lưu khi chưa chọn sơ đồ: toast «${toast}», popup ${still ? 'còn mở' : 'đóng'} (SĐCN-CH_105 vs CH_107: ghi nhận, chưa chấm); 5xx mới = ${bad5.length - b0}.`);
+    }
+    if (!drawer) return B('FEATURE', 'Phòng không ảnh: không mở được drawer chọn sơ đồ từ «Thêm sơ đồ».');
+    const t0 = norm(await drawer.innerText());
+    const xn = await W.visibleLast(drawer.locator('button').filter({ hasText: /^\s*Xác nhận\s*$/ }));
+    if (xn) await xn.click(); await page.waitForTimeout(1500);
+    const toast = await W.toasts(page); const still = !!(await pickDrawer()); await c.ev(page, 'sau-xac-nhan-khong-anh');
+    if (still) await (await pickDrawer()).locator('button[aria-label="Đóng"]').first().click().catch(() => null);
+    return V(bad5.length === b0, `UI mới (không còn Lưu popup khi chưa có ảnh): drawer «${t0.slice(0, 120)}»; sau Xác nhận: drawer ${still ? 'còn mở' : 'đóng'}, toast «${toast}» (ghi nhận); 5xx mới = ${bad5.length - b0}.`);
   });
   if (want('HKG_SDC_84')) await own('HKG_SDC_84', 'Bấm Lưu popup 2 lần thật nhanh → không lỗi, mở lại đúng 4', 'P2sv', async (c, m) => {
     await openSeat(); if (!(await chooseMap())) return B('FEATURE', 'Không chọn được sơ đồ.'); await arrangeAll(); const sm = await seatModal(); const l = await W.visibleLast(sm.locator('button').filter({ hasText: /^\s*Lưu\s*$/ })); const b0 = bad5.length; await l.dblclick({ timeout: 6000 }); const toast = await W.toastPoll(page, 10); const saves = (toast.match(/Lưu sơ đồ/g) || []).length; const t2 = await saveForm(); await closeSeat(false).catch(() => null); await closeForm();
@@ -439,17 +612,28 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     const modal = () => W.visibleLast(pg.locator('.ant-modal-container, .ant-modal-content, .ant-drawer-content').filter({ hasText: /Sắp xếp chỗ ngồi/ }).filter({ hasNotText: 'Cập nhật phiên họp' }));
     const stats2 = async () => { const m = await modal(); const t = m ? norm(await m.innerText()) : ''; return { t, tot: (t.match(/Tổng:\s*\d+\s*\|\s*Đã xếp chỗ:\s*\d+\/\d+\s*\|\s*Chưa xếp chỗ:\s*\d+\/\d+/) || [''])[0], none: /Chưa có sơ đồ nào được chọn/.test(t) }; };
     const btnTexts = async () => { const m = await modal(); return m ? m.locator('button').evaluateAll((bs) => bs.filter((e) => e.getClientRects().length).map((e) => e.innerText.replace(/\s+/g, ' ').trim()).filter(Boolean)) : []; };
-    const card = async (name) => (await modal()).locator('li.e-list-item').filter({ hasText: name }).first();
-    const clickBtn = async (re) => { const m = await modal(); const b = await W.visibleLast(m.locator('button').filter({ hasText: re })); if (!b) return false; await b.click({ timeout: 6000 }); await pg.waitForTimeout(1500); return true; };
+    const card = async (name) => { const m = await modal(); if (!m) throw new Error('FEATURE: popup sơ đồ trong phòng null khi đọc thẻ'); return m.locator('li.e-list-item').filter({ hasText: name }).first(); };
+    const clickBtn = async (re) => { const m = await modal(); if (!m) return false; const b = await W.visibleLast(m.locator('button').filter({ hasText: re })); if (!b) return false; await b.click({ timeout: 6000 }); await pg.waitForTimeout(1500); return true; };
     return { modal, stats: stats2, btnTexts, card, clickBtn };
   };
-  const enter = async (alias, m) => {
+  const enter = async (alias, m, ev) => {
     const s = await W.login(browser, alias); const p = s.page; await p.goto(`${W.BASE}/admin/meetings/scheduler?meetingId=${m.id}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
     await p.getByText('Thông tin người tham dự').first().waitFor({ timeout: 20000 }).catch(() => null); await W.waitClick(p, /Xác nhận tham gia/); await p.waitForTimeout(1500); await W.waitClick(p, /Tham gia phiên họp/); await p.waitForTimeout(4000);
-    if (!/join=1/.test(p.url())) { const why = `${alias}: URL «${p.url().replace(W.BASE, '').slice(0, 90)}»; màn hình: «${norm(await W.bodyText(p)).slice(0, 220)}»`; await R.shot(p, 'enter-fail', alias); await s.ctx.close().catch(() => null); return { fail: why }; }
+    if (!/join=1/.test(p.url())) {
+      const why = `${alias}: URL «${p.url().replace(W.BASE, '').slice(0, 90)}»; màn hình: «${norm(await W.bodyText(p)).slice(0, 220)}»`;
+      if (ev) await ev(p, 'env-l02').catch(() => null); else await R.shot(p, 'enter-fail', alias);
+      await s.ctx.close().catch(() => null); return { fail: why };
+    }
     return { s, p, k: kit(p), close: () => s.ctx.close().catch(() => null) };
   };
-  const openRoomSeat = async (r) => { await r.p.locator('button:has([aria-label="team"])').last().click({ timeout: 8000 }); await r.p.waitForTimeout(2200); const b = r.p.locator('button[aria-label="Sơ đồ chỗ ngồi"]').first(); if (!(await b.count())) return false; await b.click({ timeout: 6000 }); await r.p.waitForTimeout(3500); return !!(await r.k.modal()); };
+  const openRoomSeat = async (r) => {
+    const team = r.p.locator('button:has([aria-label="team"]), button[aria-label="team"], button[aria-label*="Thành phần" i]').last();
+    await team.click({ force: true, timeout: 12000 }).catch(() => null); await r.p.waitForTimeout(2200);
+    const b = r.p.locator('button[aria-label="Sơ đồ chỗ ngồi"], button[aria-label*="Sơ đồ" i], button').filter({ hasText: /Sơ đồ chỗ ngồi/ }).first();
+    if (!(await b.count())) return false;
+    await b.click({ force: true, timeout: 10000 }); await r.p.waitForTimeout(3500);
+    return !!(await r.k.modal());
+  };
   const roomClose = async (r) => { await r.k.clickBtn(/^\s*Hủy\s*$/).catch(() => null); };
   /** Khung case trong phòng: dựng phiên (phòng ảnh), admin lưu sơ đồ theo `pre`, vào phòng bằng alias, fn, dọn */
   const inRoom = (id, title, alias, pre, fn, o = {}) => run(id, title, async (c) => {
@@ -457,7 +641,9 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     try {
       m = o.build ? await o.build(room) : await seed(id.replace('HKG_', ''), room, o.hh || hhOf(id), o.seed || {}); if (!m) return B('DATA', 'Không dựng được phiên nền.');
       if (pre) { if (!(await openEdit(m))) return B('FEATURE', 'Không mở form Sửa để dựng sơ đồ.'); await buildSaved(m, pre === 'all' ? 4 : pre); }
-      const r = await enter(alias, m); if (r.fail) return B('ENV', `${alias} không vào được phòng (L-02). ${r.fail}`); opened.push(r);
+      const r = await enter(alias, m, c.ev);
+      if (r.fail) return B('ENV', `${alias} không vào được phòng (L-02). ${r.fail}`);
+      opened.push(r);
       if (!(await openRoomSeat(r))) { await c.ev(r.p, 'khong-co-nut'); return o.noBtn ? o.noBtn(c, r) : V(false, `${alias}: panel Thành phần tham dự không có nút «Sơ đồ chỗ ngồi» hoặc popup không mở.`); }
       out = await fn(c, r, m);
     } finally { for (const x of opened) await x.close(); c.cleanup = await kill(m).catch((e) => 'CLEANUP_FAILED ' + e.message); }
@@ -525,10 +711,24 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
     const room = await mkRoom('P2r121'); if (!room.id) return B('FEATURE', 'Không dựng được phòng nền.'); let m = null; let out;
     try { m = await seed('SDC_121', room, 14); if (!(await openEdit(m))) return B('FEATURE', 'Không mở form Sửa.'); await buildSaved(m); const b0 = bad5.length;
       await roomsPage(); const rows = (await searchRoom(room.name)).filter((x) => x.includes(room.name)); if (rows.length !== 1) return B('FEATURE', `Tìm phòng được ${rows.length} dòng.`);
-      await page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: room.name }).first().locator('button[aria-label="Sửa"]').click(); await page.waitForTimeout(2500); const rf = await roomForm(); const rm = rf && rf.locator('button[aria-label^="Xóa "]').first(); if (!rm || !(await rm.count())) return B('FEATURE', 'Form phòng không có nút xóa ảnh.');
-      await rm.click(); await page.waitForTimeout(800); await rf.locator('button').filter({ hasText: /^\s*Lưu\s*$/ }).first().click(); const toast = await W.toastPoll(page, 12); await c.ev(page, 'sau-xoa-anh'); const open = !!(await roomForm()); if (open) await W.visibleLast((await roomForm()).locator('.ant-modal-close')).then((b) => b && b.click()).catch(() => null);
-      if (!(await reopenSeat(m))) return B('FEATURE', 'Không mở lại popup sơ đồ của phiên.'); const s = await stats(); const cv = await (await seatModal()).locator('canvas').count(); await c.ev(page, 'so-do-phien'); await closeSeat(false);
-      out = V(bad5.length === b0, `Xóa ảnh khỏi phòng rồi Lưu: toast «${toast}», form ${open ? 'còn mở' : 'đóng'} (ghi nhận chặn/cho xóa/cảnh báo); sơ đồ phiên sau đó: «${s.tot}», «Chưa có sơ đồ…» = ${s.none}, canvas = ${cv} (ghi nhận); 5xx mới = ${bad5.length - b0}.`);
+      await page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: room.name }).first().locator('button[aria-label="Sửa"], button[aria-label="Edit"]').click(); await page.waitForTimeout(2500); const rf = await roomForm(); if (!rf) return B('FEATURE', 'Không mở form sửa phòng để xóa ảnh.');
+      // UI mới: nút xóa ảnh là ant-btn-dangerous icon (không còn aria-label «Xóa …»).
+      let rm = rf.locator('button[aria-label^="Xóa"], button[aria-label^="Delete"], button[aria-label*="Xóa" i], button[aria-label*="Delete" i]').first();
+      if (!(await rm.count())) rm = rf.locator('button.ant-btn-dangerous, button.ant-btn-dangerous').first();
+      if (!(await rm.count())) return B('FEATURE', 'Form phòng không có nút xóa ảnh (aria-label/dangerous).');
+      await rm.click({ force: true }); await page.waitForTimeout(800); await rf.locator('button').filter({ hasText: /^\s*Lưu\s*$/ }).first().click(); const toast = await W.toastPoll(page, 12); await c.ev(page, 'sau-xoa-anh'); const open = !!(await roomForm()); if (open) await W.visibleLast((await roomForm()).locator('.ant-modal-close, button[aria-label="Đóng"]')).then((b) => b && b.click()).catch(() => null);
+      const re = await reopenSeat(m);
+      let s = { tot: '', none: true }; let cv = 0; let reopenNote = '';
+      if (!re) {
+        // UI mới: phòng hết ảnh → tab sơ đồ không mở popup xếp chỗ (chỉ empty state / drawer).
+        const d = await editDlg();
+        const tabTxt = d ? norm(await d.innerText()).slice(0, 200) : '';
+        reopenNote = `không mở được popup xếp chỗ sau khi xóa ảnh (UI mới); chữ form «${tabTxt}»`;
+        await c.ev(page, 'so-do-phien');
+      } else {
+        const sm2 = await seatModal(); s = await stats(); cv = sm2 ? await sm2.locator('canvas').count() : 0; reopenNote = `«${s.tot}», none=${s.none}, canvas=${cv}`; await c.ev(page, 'so-do-phien'); await closeSeat(false);
+      }
+      out = V(bad5.length === b0, `Xóa ảnh khỏi phòng rồi Lưu: toast «${toast}», form ${open ? 'còn mở' : 'đóng'} (ghi nhận chặn/cho xóa/cảnh báo); sơ đồ phiên sau đó: ${reopenNote}; 5xx mới = ${bad5.length - b0}.`);
     } finally { await closeSeat(false).catch(() => null); await closeForm().catch(() => null); c.cleanup = await kill(m); }
     return out;
   });
@@ -623,13 +823,20 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
       await page.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(2500);
       const search = page.locator('input[type=search], input[placeholder*="Tìm" i]').first(); await search.fill(m.title); await search.press('Enter'); await page.waitForTimeout(2500);
       const row = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: m.title }).first();
-      const cp = row.locator('button[aria-label="Sao chép"]');
+      const cp = row.locator('button[aria-label="Sao chép"], button[aria-label="Copy"], button[title="Sao chép"], button[title="Copy"]');
       if (!(await cp.count())) { await c.ev(page, 'khong-co-sao-chep'); return B('FEATURE', 'Không thấy nút Sao chép của phiên nguồn.'); }
-      await cp.click(); await page.waitForTimeout(2500);
-      const title = page.locator('[role=dialog] input[id^="title"]').last();
-      if (!(await title.count())) { await c.ev(page, 'form-sao-chep'); return B('TOOL', 'Form sao chép mở nhưng không bắt được ô Tiêu đề.'); }
-      await title.fill(copyTitle); await require('./run-w2-lib').addGiayMoi(page); await c.ev(page, 'form-sao-chep');
-      const dlg = page.locator('[role=dialog]').last(); await dlg.getByRole('button', { name: /^Lưu$/ }).last().click(); toast = await W.toastPoll(page, 12);
+      await cp.first().click({ force: true });
+      await page.waitForURL((u) => /\/admin\/meetings\/[^/]+\/copy|\/admin\/meetings\/new/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+      await page.waitForTimeout(2500);
+      const title = page.locator('input[placeholder="Nhập tiêu đề phiên họp"], input[placeholder*="tiêu đề phiên" i], input[id^="title"]').first();
+      if (!(await title.count()) || !(await title.isVisible().catch(() => false))) { await c.ev(page, 'form-sao-chep'); return B('TOOL', 'Form sao chép mở nhưng không bắt được ô Tiêu đề (shell/dialog).'); }
+      await title.click({ force: true }); await title.fill(''); await title.fill(copyTitle, { force: true });
+      try { await require('./run-w2-lib').addGiayMoi(page); } catch (e) { /* UI shell có thể không còn input file giấy mời — thử lưu và ghi nhận */ }
+      await c.ev(page, 'form-sao-chep');
+      // UI /copy: footer = Lưu nháp | Gửi duyệt | Công bố (không còn nút «Lưu» đơn).
+      const saveBtn = await W.visibleLast(page.locator('button').filter({ hasText: /^\s*(Lưu nháp|Lưu|Công bố)\s*$/ }));
+      if (!saveBtn) return B('TOOL', 'Form sao chép không thấy nút Lưu nháp/Lưu/Công bố.');
+      await saveBtn.click({ force: true }); toast = await W.toastPoll(page, 12);
       const q = await adm.api('GET', `/odata/Meetings?$filter=contains(Title,'${RUN}')&$select=Id,Title&$top=100`);
       copied = ((q.json && q.json.value) || []).some((x) => (x.Title || x.title) === copyTitle);
       await c.ev(page, 'sau-luu-ban-sao');
@@ -641,6 +848,18 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
       for (const x of copies) { const z = await W.cleanupMeeting(adm, x.Id || x.id, copyTitle); logs.push(`bản sao còn ${z.left}`); }
       c.cleanupExtra = logs.join(', ') || 'bản sao không tạo';
     }
+  });
+
+  // Lane security (chỉ khi --security / HKG_LANE_SECURITY=1): XSS ô tìm trong popup sơ đồ
+  // UI mới: không còn modal xếp chỗ khi phòng không ảnh — đo XSS trên ô tìm của popup sau khi chọn sơ đồ (cùng control).
+  if (want('HKG_SDC_119')) await own('HKG_SDC_119', '[security] XSS ô tìm sơ đồ chỗ ngồi', 'P2xss119', async (c) => {
+    const XSS = '<img src=x onerror=alert(1)>';
+    const sm = await openSeat(); if (!sm) return B('FEATURE', 'Không mở popup sơ đồ để đo XSS ô tìm.');
+    const e0 = cerr.length; const inp = await searchBox(0, XSS, true); await c.ev(page, 'xss-tim');
+    const val = await inp.inputValue().catch(() => '');
+    const injected = await page.evaluate(() => !!document.querySelector('img[src="x"]') || document.title === 'XSS');
+    const dE = dumpErr(e0);
+    return V(!injected && !dE.length && val.includes('<img'), `Ô tìm giữ «${val.slice(0, 80)}»; img DOM / title XSS = ${injected}; pageerror/console error mới = ${dE.length}${dE.length ? ' [' + dE.join(' | ') + ']' : ''}.`);
   });
 
   // ═════════ BLOCKED có lý do (không bấm Bắt đầu phiên) ═════════
@@ -657,7 +876,7 @@ const ALL_IDS = TCS.filter((t) => /^P[23]$/.test(t.priority)).map((t) => t.id);
   const fin = [];
   for (const k of Object.keys(sess)) if (sess[k]) fin.push(await kill(sess[k]).catch((e) => 'CLEANUP_FAILED ' + e.message));
   await page.waitForTimeout(3000);
-  for (const r of created.slice()) { let last = ''; for (let i = 0; i < 5; i++) { last = await deleteRoom(r).catch((e) => String(e.message)); if (/còn 0 dòng/.test(last)) break; await page.waitForTimeout(20000); } fin.push(`phòng ${r.name}: ${last}`); }
+  for (const r of created.slice()) { let last = ''; for (let i = 0; i < 3; i++) { last = await deleteRoom(r).catch((e) => String(e.message)); if (/còn 0 dòng/.test(last)) break; await page.waitForTimeout(8000); } fin.push(`phòng ${r.name}: ${last}`); }
   fs.rmSync(path.dirname(RED), { recursive: true, force: true });
   for (const r of R.results) { if (/dọn cuối lượt/.test(r.cleanup || '')) r.cleanup += ' → ' + (fin.some((x) => /CLEANUP_FAILED|không xóa|còn [1-9]/.test(x)) ? 'CÓ MỤC CHƯA SẠCH (xem Dọn chung)' : 'đã dọn sạch cuối lượt'); }
   if (R.skipped && R.skipped.length) fs.appendFileSync(path.join(R.OUT, 'CIRCUIT-BREAK.md'), '\n## Case UI chưa chạy vì ngắt mạch\n\n' + R.skipped.join(', ') + '\n');

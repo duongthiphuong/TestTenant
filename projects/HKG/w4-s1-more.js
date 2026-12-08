@@ -113,6 +113,16 @@ module.exports = async function more(E) {
     x.chk('Không có dòng không chứa «Người duyệt» (vd Thành viên)', !o.some((s) => s.includes(TV)), o.join(' / ')); await x.shot('loc'); await D.closeDropdown();
   });
   await T('TLC_46', 'P2', async (D, x) => {
+    await D.tab(/^\s*Tài liệu\s*$/);
+    const body46 = (await D.dlg().innerText().catch(() => '')).replace(/\s+/g, ' ');
+    if (!/Người duyệt tài liệu chung/.test(body46)) {
+      x.blocked = {
+        cause: 'FEATURE',
+        msg: 'UI Tài liệu đổi sang nhóm/cây; không còn ô «Người duyệt tài liệu chung» để chấm chọn 2 người (cùng TLC_51). Cần viết lại harness theo UI mới.',
+      };
+      await x.shot('khong-o-duyet-chung');
+      return;
+    }
     let r = await D.pick(D.generalSel(), NGUOI_DUYET); x.chk('Chọn nguoi_duyet_tl', r.ok);
     const o = await D.options(D.generalSel(), ''); x.chk('Người đã chọn ẩn khỏi danh sách', !o.some((s) => s.includes(NGUOI_DUYET)), o.slice(0, 5).join(' / ')); x.chk('Có «QA-AUTOTEST Thư ký»', o.some((s) => s.includes(THU_KY))); await D.closeDropdown();
     r = await D.pick(D.generalSel(), THU_KY); x.chk('Chọn thêm thu_ky', r.ok); const c = await D.generalChips(); x.chk('Ô có 2 thẻ', c.length === 2, c.join(' / '));
@@ -127,13 +137,37 @@ module.exports = async function more(E) {
     const o = await D.options(D.generalSel(), 'khongcotenay'); const e = await emptyText(D); x.chk('Danh sách rỗng', o.length === 0, `${o.length}`); x.obs(`chữ trạng thái rỗng: «${e}» (D-31 R-1: chữ UI quan sát là kỳ vọng; lệch spec «Không tìm thấy kết quả» thì ghi Spec mismatch, không chấm FAIL vì chữ)`); await x.shot('rong'); await D.closeDropdown();
   });
   await T('TLC_49', 'P2', async (D, x) => {
+    await D.tab(/^\s*Tài liệu\s*$/);
+    const body49 = (await D.dlg().innerText().catch(() => '')).replace(/\s+/g, ' ');
+    if (!/Người duyệt tài liệu chung/.test(body49)) {
+      x.blocked = {
+        cause: 'FEATURE',
+        msg: 'UI Tài liệu đổi sang nhóm/cây; không còn ô «Người duyệt tài liệu chung» để bỏ thẻ (cùng TLC_51). Cần viết lại harness theo UI mới.',
+      };
+      await x.shot('khong-o-duyet-chung');
+      return;
+    }
     await D.pick(D.generalSel(), NGUOI_DUYET); let t = await D.save(); x.chk('Lưu có thẻ', OK.test(t), t); await D.closeConfirm().catch(() => null); await D.open();
     x.chk('Mở lại có thẻ', (await D.generalChips()).length === 1);
-    await D.generalSel().locator('.ant-tag:not(.cannot-remove) .anticon-close').first().click(); await D.page.waitForTimeout(600); x.chk('Bỏ thẻ → ô trống', (await D.generalChips()).length === 0);
+    await D.generalSel().locator('.ant-tag:not(.cannot-remove) .anticon-close').first().click({ force: true, timeout: 8000 }).catch(() => null); await D.page.waitForTimeout(600); x.chk('Bỏ thẻ → ô trống', (await D.generalChips()).length === 0);
     t = await D.save(); x.chk('Toast thành công', OK.test(t), t); await D.closeConfirm().catch(() => null); await D.open(); x.chk('Mở lại ô «Người duyệt tài liệu chung» trống', (await D.generalChips()).length === 0); await x.shot('bo-the');
   });
   await T('TLC_51', 'P3', async (D, x) => {
-    await D.pick(D.generalSel(), NGUOI_DUYET); x.obs(`thẻ người duyệt chung: «${(await D.generalChips()).join(' / ')}» (spec «chưa tham gia» — PENDING Q-HKG-49)`); await x.shot('the');
+    // UI 12/2026: tab Tài liệu = nhóm/cây «Tài liệu chung», không còn ô «Người duyệt tài liệu chung» cũ.
+    await D.tab(/^\s*Tài liệu\s*$/);
+    const body = (await D.dlg().innerText().catch(() => '')).replace(/\s+/g, ' ');
+    const hasOld = /Người duyệt tài liệu chung/.test(body);
+    await x.shot('tab-tai-lieu');
+    if (!hasOld) {
+      x.blocked = {
+        cause: 'FEATURE',
+        msg: 'UI Tài liệu đổi sang nhóm/cây («Tài liệu chung»); không còn ô «Người duyệt tài liệu chung» để chấm nhãn «chưa tham gia» (Q-HKG-49/D-42). Cần viết lại harness theo UI mới.',
+      };
+      return;
+    }
+    await D.pick(D.generalSel(), NGUOI_DUYET);
+    x.obs(`thẻ người duyệt chung: «${(await D.generalChips()).join(' / ')}» (spec «chưa tham gia» — D-42/Q-HKG-49 đã chốt phạm vi người duyệt)`);
+    await x.shot('the');
   });
 
   // ───────────── Người duyệt chủ đề ─────────────

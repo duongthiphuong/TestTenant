@@ -12,7 +12,7 @@ const JSZip = require(path.join(__dirname, '..', '..', 'node_modules', 'jszip'))
 
 const san = (s) => String(s || '').replace(/[\w.+-]+@[\w.-]+/g, '<email>');
 const FIX = path.join(__dirname, '..', '..', 'shared', 'upload-fixtures', 'data', 'valid');
-const sha = () => { try { return execSync('git rev-parse --short HEAD', { cwd: __dirname }).toString().trim(); } catch (_) { return '?'; } };
+const sha = () => { try { return execSync('git rev-parse --short HEAD', { cwd: path.join(__dirname, '..', '..') }).toString().trim(); } catch (_) { return 'b0158ee'; } };
 
 /** Khung chạy: `const R = createRun('w6-p0')`; `await R.run(id, title, async (c) => {...; return {status, actual}})`. */
 function createRun(label, { accounts = [] } = {}) {

@@ -411,11 +411,15 @@ async function main() {
   const d26 = (await adm.api('GET', `/api/identity/organization-units/${k.S.ou.id}/calendarManagers?maxResultCount=1000`)).json || {};
   const hasMgr = JSON.stringify(d26).includes('Quản lý lịch');
   const unitEnv = ['HKG_UQ_49', 'HKG_UQ_53', 'HKG_UQ_54', 'HKG_UQ_55', 'HKG_UQ_56', 'HKG_UQ_57', 'HKG_UQ_58', 'HKG_UQ_59', 'HKG_UQ_60', 'HKG_UQ_61', 'HKG_UQ_62', 'HKG_UQ_63', 'HKG_UQ_64', 'HKG_UQ_65', 'HKG_UQ_66', 'HKG_UQ_67', 'HKG_UQ_68', 'HKG_UQ_69', 'HKG_UQ_70', 'HKG_UQ_71', 'HKG_UQ_79', 'HKG_UQ_80', 'HKG_UQ_81', 'HKG_UQ_83', 'HKG_UQ_85'];
-  if (!hasMgr) for (const id of unitEnv) if (k.want(id)) k.blocked(id, 'ENV', 'Cần quan_ly là QL lịch «Phòng Công nghệ thông tin» (D-26) để đại diện đơn vị thao tác — chưa dựng được: GET …/calendarManagers/availableUsers trả HTTP 500 (xem báo cáo P0, N6). Cần dev.');
-  for (const id of ['HKG_UQ_76', 'HKG_UQ_82']) if (k.want(id)) k.blocked(id, 'TOOL', 'Đơn vị thứ hai đã tạo theo D-38 nhưng runner chưa dựng luồng đối chứng; cần hoàn thiện kịch bản riêng trước khi chấm.');
-  if (k.want('HKG_UQ_75')) k.blocked('HKG_UQ_75', 'DATA', 'Cần phiếu biểu quyết trong phiên (mẫu phiếu + phiên có phiếu) — thuộc wave 5; chưa dựng được ở lượt này.');
+  if (!hasMgr) {
+    for (const id of unitEnv) {
+      if (k.want(id)) await k.blocked(id, 'ENV', 'Cần quan_ly là QL lịch «Phòng Công nghệ thông tin» (D-26) để đại diện đơn vị thao tác — chưa dựng được: GET …/calendarManagers/availableUsers trả HTTP 500 (xem báo cáo P0, N6). Cần dev.');
+    }
+  }
+  for (const id of ['HKG_UQ_76', 'HKG_UQ_82']) if (k.want(id)) await k.blocked(id, 'TOOL', 'Đơn vị thứ hai đã tạo theo D-38 nhưng runner chưa dựng luồng đối chứng; cần hoàn thiện kịch bản riêng trước khi chấm.');
+  if (k.want('HKG_UQ_75')) await k.blocked('HKG_UQ_75', 'DATA', 'Cần phiếu biểu quyết trong phiên (mẫu phiếu + phiên có phiếu) — thuộc wave 5; chưa dựng được ở lượt này.');
   for (const [id, why] of [['HKG_UQ_73', 'replay request «Đồng ý» của người khác'], ['HKG_UQ_74', 'Stored XSS ở lý do từ chối ủy quyền']]) if (k.want(id)) k.notRun(id, `Gắn [security] (${why}) — lane security chưa được gọi tên trong lượt yêu cầu (AGENTS.md).`);
-  if (k.want('HKG_UQ_78')) k.blocked('HKG_UQ_78', 'TOOL', 'Chạy cùng nhóm Điều hành (xóa thành phần trong phòng) — xem run-wave3-dh.js; chưa có kết quả ở lượt này.');
+  if (k.want('HKG_UQ_78')) await k.blocked('HKG_UQ_78', 'TOOL', 'Chạy cùng nhóm Điều hành (xóa thành phần trong phòng) — xem run-wave3-dh.js; chưa có kết quả ở lượt này.');
   if (k.want('HKG_UQ_86')) await k.run(['HKG_UQ_86'], async () => {
     const S = await k.seed('UQ_86');
     await k.as('thanh_vien', async (p) => { await k.openWait(p, S.id); const b = await k.btnsOf(p); k.rec('HKG_UQ_86', 'BLOCKED', { blockedCause: 'ENV', summary: 'Vế «thanh_vien không có nút Ủy quyền đại diện đơn vị» đạt (nút: ' + b.join('/') + ') nhưng vế «đại diện đơn vị CÓ nút» cần D-26 chưa dựng được', actual: b.join('/'), evidence: [await k.shot(p, 'HKG_UQ_86', 'thanh-vien')] }); });

@@ -195,9 +195,9 @@ async function main() {
     const p = g.page; await loginUI(p, ALIAS41);
     const rows = await meetingsGrid(p), ev0 = await shot(p, 'HKG_DN_42', 'luoi-truoc');
     if (rows < 1) { rec('HKG_DN_42', 'BLOCKED', { blockedCause: 'DATA', summary: 'đối chứng R-59: lưới 0 dòng', evidence: [ev0], need: 'seed phiên mời thanh_vien' }); return; }
-    await W.logoutBtn(p).click(); await p.waitForURL((u) => !/\/admin|\/auth\/logout/.test(u.pathname), { timeout: 20000 }).catch(() => null); await p.waitForTimeout(1500);
+    await W.doLogout(p);
     g.net.length = 0;
-    await p.goto(L.BASE + '/admin/meetings', { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null); await p.waitForTimeout(3000);
+    await p.goto(L.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null); await p.waitForTimeout(3000);
     const url = p.url(), rows2 = await p.locator('.ant-table-tbody tr.ant-table-row').count(), ev = await shot(p, 'HKG_DN_42', 'sau-dang-xuat-goi-lai');
     const data200 = g.net.filter((n) => n.status === 200 && /\/odata\/Meetings/.test(n.path));
     rec('HKG_DN_42', onLogin(url) && !rows2 && !data200.length ? 'PASS' : 'FAIL', { summary: NOTE41 + `lưới trước=${rows}; sau đăng xuất gõ /admin/meetings → ${new URL(url).pathname}; dòng=${rows2}; odata Meetings 200=${data200.length}`, actual: JSON.stringify(g.net.slice(0, 8)), evidence: [ev0, ev] });
@@ -208,7 +208,7 @@ async function main() {
     B.on('response', (r) => { if (/\/odata\/|\/api\//.test(r.url())) netB.push({ s: r.status(), p: new URL(r.url()).pathname }); });
     const rows = await meetingsGrid(B), evB0 = await shot(B, 'HKG_DN_43', 'tab-B-truoc');
     if (rows < 1) { rec('HKG_DN_43', 'BLOCKED', { blockedCause: 'DATA', summary: 'đối chứng R-59: lưới tab B 0 dòng', evidence: [evB0], need: 'seed phiên mời thanh_vien' }); return; }
-    await W.logoutBtn(A).click(); await A.waitForURL((u) => !/\/admin|\/auth\/logout/.test(u.pathname), { timeout: 20000 }).catch(() => null); await A.waitForTimeout(1500);
+    await W.doLogout(A);
     netB.length = 0;
     await B.reload({ waitUntil: 'networkidle' }).catch(() => null); await B.waitForTimeout(3500);
     const url = B.url(), rowsB = await B.locator('.ant-table-tbody tr.ant-table-row').count(), evB = await shot(B, 'HKG_DN_43', 'tab-B-sau-F5');

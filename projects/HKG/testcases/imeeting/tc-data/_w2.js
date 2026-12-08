@@ -51,8 +51,8 @@ const PRE_CB = '- Đã chạy HKG_VDP_08 và PASS (quan_ly Công bố được).
 const PRE_PHONG = '- Đã chạy HKG_TSP_51. Nếu hệ chặn/cảnh báo trùng phòng cùng giờ → mỗi phiên thứ n trong case dùng ngày mai + n ngày (giữ giờ)';
 
 const SC = C.sauCase('xóa các phiên «QA-AUTOTEST <MÃ> <RUN_ID>…» vừa tạo (Bản nháp/Chờ duyệt/Từ chối/Đã hủy: Xóa; Công bố: Sửa → «Hủy phiên họp» → nhập lý do → xác nhận → Xóa (quan sát 2026-10-12: Xóa/API `deletes` trực tiếp phiên Công bố bị chặn 403, phải Hủy phiên họp bằng UI trước); Đang diễn ra/Hoàn thành: theo SC_CHAY; UI không xóa được thì dọn bằng API như SC_CHAY)');
-// Jordan W2 #5: đường dọn phiên Đang diễn ra / Hoàn thành (chưa chứng minh — Q-HKG-106)
-const SC_CHAY = 'Sau case (phiên đã chạy): Đang diễn ra → panel Quản trị «Kết thúc phiên họp»; rồi bằng phiên đăng nhập admin gọi POST `/api/meeting-config/deletes` [id]; 4xx → PUT `/api/meeting-config/<id>/cancel-request-publish` → `deletes` lại; GET `/odata/Meetings?$filter=startswith(Title,\'QA-AUTOTEST <MÃ> <RUN_ID>\')` → 0 dòng. Còn → CLEANUP_FAILED, ghi id, báo QA (Q-HKG-106)';
+// Jordan W2 #5 · siết 07/12/2026: Q-HKG-106 đã đóng (D-32) — đường dọn đã chứng minh (Kết thúc → cancel-request-publish → deletes)
+const SC_CHAY = 'Sau case (phiên đã chạy): Đang diễn ra → panel Quản trị / trong phòng «Kết thúc phiên họp»; rồi admin POST `/api/meeting-config/deletes` [id]; 4xx → PUT `/api/meeting-config/<id>/cancel-request-publish` `{comment}` → `deletes` lại; GET `/odata/Meetings?$filter=startswith(Title,\'QA-AUTOTEST <MÃ> <RUN_ID>\')` → 0 dòng. Còn → CLEANUP_FAILED, ghi id (D-32 / Q-HKG-106)';
 // Jordan W2 #17: PENDING chỉ khóa phần đang hỏi, các vế còn lại vẫn chấm
 const PENDING = (q, viec) => '[PENDING Q&A ' + q + '] Riêng phần «' + viec + '»: chép nguyên văn vào evidence, chưa chấm cho tới khi ' + q + ' được trả lời. Các vế còn lại vẫn chấm Pass/Fail';
 const GHI = (q, viec) => PENDING(q, viec) + '; ' + C.SAN;

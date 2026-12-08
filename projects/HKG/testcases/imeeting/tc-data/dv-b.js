@@ -37,7 +37,7 @@ module.exports = [
   c(G.xss, 'HKG_DV_37', '[security] XSS trong tên đơn vị — hiện chữ, không chạy script', 'P1', [LANE_SEC].concat(P), TD_MOI + ' · `<img src=x onerror=alert(1)>`',
     ['Thêm mới → Tên = `QA-AUTOTEST DV_37 <RUN_ID> <img src=x onerror=alert(1)>` → Lưu', 'Đọc cây và tab'],
     { 2: 'Dạng chữ; không alert; tab ≠ XSS. Chưa gọi lane → Not test; ' + SC }, 'AUTHZ', 'Security', 'Jordan #1 · checklist 19'),
-  c(G.sx, 'HKG_DV_38', 'Nút Sắp xếp trên màn Đơn vị — mở được, không 5xx; ghi nhận UI sắp xếp', 'P2', P, TD_HIENCO,
-    ['Bấm «Sắp xếp» (Observed)', 'Đọc modal/màn', 'Hủy/Đóng nếu có'],
-    { 1: 'Mở được', 2: SAN + '; ghi nhận cách sắp xếp. Không đổi thứ tự dữ liệu dùng chung nếu không chắc dọn được' }, 'CL', 'Exploratory', 'Jordan #13'),
+  c(G.sx, 'HKG_DV_38', 'Nút Sắp xếp trên màn Đơn vị — vào chế độ sắp xếp trên list (lên/xuống hoặc kéo thả)', 'P2', P, TD_HIENCO,
+    ['Bấm «Sắp xếp» (Observed)', 'Đọc list đơn vị: nút lên/xuống và/hoặc kéo thả; nút «Xong sắp xếp»', 'Bấm «Xong sắp xếp»'],
+    { 1: 'Vào chế độ sắp xếp trên list (không bắt buộc modal/drawer — N-32)', 2: 'Có lên/xuống hoặc kéo thả + «Xong sắp xếp»; ' + SAN + '. Không đổi thứ tự dữ liệu dùng chung nếu không chắc dọn được', 3: 'Thoát chế độ sắp xếp' }, 'CL', 'Exploratory', 'Jordan #13 · N-32'),
 ];

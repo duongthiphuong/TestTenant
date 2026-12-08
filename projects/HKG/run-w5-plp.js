@@ -195,7 +195,25 @@ async function cleanupCase(code) {
     commit: meta.commit,
     bundle: await S.adm.page.evaluate(() => [...document.scripts].map((s) => s.src).find((s) => /assets\/app-/.test(s)) || null).catch(() => null),
   };
-  const canary = await L.seedMeeting(S.adm, S.ids, S.tpl, { tag: 'PLP_CANARY', tomorrow: { hh: 8 }, durMin: 30 });
+  let canary = null;
+  let canaryErr = null;
+  try {
+    canary = await L.seedMeetingFree(S.adm, S.ids, S.tpl, { tag: 'PLP_CANARY', durMin: 30, hours: [6, 7, 8, 9, 10, 14, 15, 16, 17, 18] });
+  } catch (e) {
+    canaryErr = String(e && e.message || e).split('\n')[0].slice(0, 220);
+    try {
+      canary = await L.seedMeeting(S.adm, S.ids, S.tpl, { tag: 'PLP_CANARY', tomorrow: { hh: 21 }, durMin: 30, dayOffset: 2 });
+    } catch (e2) {
+      canaryErr = (canaryErr || '') + ' · fallback: ' + String(e2 && e2.message || e2).split('\n')[0].slice(0, 180);
+    }
+  }
+  if (!canary) {
+    meta.envGate = `KHÔNG ĐẠT — canary seed fail: ${canaryErr || 'unknown'}`;
+    fs.writeFileSync(path.join(__dirname, 'results', 'ENV-GATE-FAILED-w5-plp.md'), `# Cổng môi trường không đạt\n\n- ${meta.envGate}\n- URL: ${origin}\n`);
+    writeReport(true);
+    await browser.close();
+    process.exit(2);
+  }
   const gone = await L.cleanupMeeting(S.adm, canary.id, canary.title);
   meta.envGate = gone.left === 0 && String(canary.statusAfter) === 'ANNOUNCED' ? `ĐẠT — đúng hệ ${origin}, canary phiên Công bố tạo rồi xóa (còn ${gone.left})` : `KHÔNG ĐẠT — canary còn ${gone.left}, trạng thái ${canary.statusAfter}`;
   console.log('env:', meta.envGate);
@@ -213,18 +231,39 @@ async function cleanupCase(code) {
   async function ensureAdmin() {
     let ping = { status: 0 };
     try { ping = await S.adm.api('GET', '/odata/Users?$top=1&$select=id'); } catch (_) { ping = { status: 0 }; }
-    if (ping.status >= 200 && ping.status < 300 && ping.json) return;
+    if (ping.status >= 200 && ping.status < 300 && ping.json) return true;
     await S.adm.ctx.close().catch(() => null);
-    S.sess.admin_A = await L.login(S.browser, 'admin_A');
-    S.adm = S.sess.admin_A;
-    await S.adm.page.waitForTimeout(1500);
-    console.log('đăng nhập lại admin_A, HTTP ping trước đó', ping.status);
+    let last = null;
+    for (let i = 0; i < 3; i++) {
+      try {
+        S.sess.admin_A = await L.login(S.browser, 'admin_A');
+        S.adm = S.sess.admin_A;
+        await S.adm.page.waitForTimeout(1500);
+        console.log('đăng nhập lại admin_A, HTTP ping trước đó', ping.status, 'lần', i + 1);
+        return true;
+      } catch (e) {
+        last = e;
+        console.log('login admin_A thất bại lần', i + 1, String(e.message || e).split('\n')[0].slice(0, 120));
+        await sleep(2500);
+      }
+    }
+    throw Object.assign(new Error('Không đăng nhập lại được admin_A: ' + String(last && last.message || last).split('\n')[0].slice(0, 180)), { blocked: 'ENV' });
   }
   for (const c of list) {
-    await ensureAdmin();
     const code = c.id.replace('HKG_', '');
     const rec = { id: c.id, priority: c.priority, caseName: c.caseName, parts: [], evidence: [], q182: false };
     const h = HANDLERS[code];
+    try {
+      await ensureAdmin();
+    } catch (e) {
+      rec.verdict = 'BLOCKED';
+      rec.blockedCause = e.blocked || 'ENV';
+      rec.note = e.message;
+      results.push(rec); writeReport();
+      console.log('▶', code, c.priority);
+      console.log('  →', rec.verdict, (rec.note || '').slice(0, 140));
+      continue;
+    }
     if (circuit === 'ENV' && h && h.needs === 'link') {
       rec.verdict = 'NOT-RUN';
       rec.note = 'Ngắt mạch ENV — gắn phiếu vào phiên đã thất bại quá ngưỡng, không chạy lại cùng một lỗi';

@@ -207,11 +207,18 @@ async function T(code, pr, fn, opts = {}) {
 }
 
 async function openCreate(page) {
-  await page.goto(L.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
-  await page.waitForTimeout(2500);
-  await clickVisible(page.locator('button').filter({ hasText: /Thêm mới/ }));
-  await page.waitForTimeout(2000);
-  const dlg = page.locator('.ant-modal').filter({ hasText: /Tạo mới phiên họp/ }).last();
+  // UI 2026-12: tạo mới = trang shell `/admin/meetings/new` (không còn modal chồng list).
+  await page.goto(L.BASE + '/admin/meetings/new', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+  await page.waitForURL((u) => /\/admin\/meetings\/new/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+  await page.locator('.meeting-page-shell-container, .ant-modal.meeting-page-shell-container').first().waitFor({ state: 'visible', timeout: 25000 }).catch(() => null);
+  await page.waitForTimeout(1500);
+  if (!(await page.locator('.meeting-page-shell-container, .ant-tabs-tab').count())) {
+    await page.goto(L.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+    await page.waitForTimeout(2000);
+    await clickVisible(page.locator('button').filter({ hasText: /Thêm mới|Tạo mới|Add/ }));
+    await page.waitForTimeout(2000);
+  }
+  const dlg = page.locator('.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .ant-modal').filter({ hasText: /Tạo mới phiên họp|Thông tin phiên họp|Cập nhật phiên họp/ }).last();
   return dlg;
 }
 async function setPrep(D, on) {

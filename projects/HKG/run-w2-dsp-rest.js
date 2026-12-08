@@ -82,10 +82,20 @@ async function dialog(p, reason) {
 const dayOffset = (n, h, m = 0) => { const d = new Date(); d.setDate(d.getDate() + n); d.setHours(h, m, 0, 0); return d; };
 const nextSlot = () => { const n = daySeq++; return { start: dayOffset(n, 9), end: dayOffset(n, 11) }; };
 const openList = async (p) => { await p.goto(W.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(2200); };
-const searchBox = (p) => p.locator('input[type=search]').first();
+const searchBox = (p) => p.locator('input[type=search], input[placeholder*="Tìm kiếm theo tiêu đề" i], input[placeholder*="Tìm" i]').first();
 async function typeSearch(p, kw, how = 'enter') {
   await openList(p);
-  const i = searchBox(p); await i.fill(kw);
+  if (W.closeOverlays) await W.closeOverlays(p).catch(() => null);
+  const i = searchBox(p);
+  await i.waitFor({ state: 'visible', timeout: 20000 });
+  await i.click({ force: true }).catch(() => null);
+  try {
+    await i.fill(kw, { timeout: 15000 });
+  } catch (_) {
+    await i.fill(kw, { force: true, timeout: 8000 }).catch(async () => {
+      await i.evaluate((el, v) => { el.focus(); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, kw);
+    });
+  }
   if (how === 'enter') await i.press('Enter');
   else {
     const b = p.locator('.ant-input-search-button, .ant-input-suffix button').first();
@@ -968,7 +978,7 @@ async function catalogForm(p, route, name, inactive) {
 }
 async function delCatalog(p, route, name) {
   await p.goto(W.BASE + route, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500);
-  const box = p.locator('input[type=search]').first(); if (await box.count()) { await box.fill(name); await box.press('Enter'); await p.waitForTimeout(1500); }
+  const box = searchBox(p); if (await box.count()) { await box.fill(name); await box.press('Enter'); await p.waitForTimeout(1500); }
   let left = 0;
   for (let i = 0; i < 5; i++) {
     const row = p.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: name });
@@ -1001,7 +1011,7 @@ async function phaseCatalog() {
   await runCase('HKG_DSP_62', async () => {
     if (!room.ok || meet.fail) return ['BLOCKED', `phòng="${room.toast}" · phiên="${meet.fail || meet.toast}"`, await shot(p, 'HKG_DSP_62', 'ket-qua'), { blockedCause: 'TOOL' }];
     await p.goto(W.BASE + '/admin/meetings/rooms', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(1500);
-    const box = p.locator('input[type=search]').first(); await box.fill(phong); await box.press('Enter'); await p.waitForTimeout(1200);
+    const box = searchBox(p); await box.fill(phong); await box.press('Enter'); await p.waitForTimeout(1200);
     const row = p.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: phong });
     if (!(await row.count())) return ['BLOCKED', 'không thấy phòng vừa tạo để đổi trạng thái', await shot(p, 'HKG_DSP_62', 'ket-qua'), { blockedCause: 'TOOL' }];
     await row.first().locator('button[aria-label="Sửa"]').click(); await p.waitForTimeout(1200);

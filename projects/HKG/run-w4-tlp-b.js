@@ -16,7 +16,7 @@ const { Form, toastPoll } = require('./w4-form');
 const W6 = require('./w6-lib');
 const P0 = require('./run-p0-lib');
 
-const EXPECT_URL = 'https://hopkhonggiay.ddns.net';
+const EXPECT_URL = L.BASE; // imeeting.ddns.net (đồng bộ w3-lib / qtp)
 const FIX = path.join(__dirname, '..', '..', 'shared', 'upload-fixtures', 'data');
 const STAMP = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const OUT = path.join(__dirname, 'results', `w4-tlp-b-${STAMP}`);
@@ -176,15 +176,32 @@ function writeReport(extra) {
 }
 
 async function loginDl(browser, alias) {
+  // OIDC mới: ô readonly tới khi focus + nút auth-btn-primary.
   const ctx = await browser.newContext({ locale: 'vi-VN', viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+  await ctx.addCookies([
+    { name: '.AspNetCore.Culture', value: 'c=vi|uic=vi', url: L.BASE },
+    { name: '.AspNetCore.Culture', value: 'c=vi|uic=vi', url: L.API },
+  ]);
   const page = await ctx.newPage();
   page.setDefaultTimeout(60000);
   const a = L.loadAlias(alias);
+  const USER = 'input[name="LoginInput.UserNameOrEmailAddress"], #LoginInput_UserNameOrEmailAddress';
+  const PASS = 'input[name="LoginInput.Password"], #password-input, input[type=password]';
   await page.goto(L.BASE + '/auth/login', { waitUntil: 'domcontentloaded', timeout: 90000 });
-  await page.waitForSelector('input[name="LoginInput.UserNameOrEmailAddress"]', { timeout: 90000 });
-  await page.fill('input[name="LoginInput.UserNameOrEmailAddress"]', a.user);
-  await page.fill('input[name="LoginInput.Password"], input[type=password]', a.pass);
-  await page.locator('button[type=submit]').click();
+  await page.locator(USER).first().waitFor({ state: 'visible', timeout: 90000 });
+  const fillRO = async (sel, val) => {
+    const el = page.locator(sel).first();
+    await el.click({ force: true }).catch(() => null);
+    await el.evaluate((n) => { n.removeAttribute('readonly'); n.removeAttribute('disabled'); }).catch(() => null);
+    await el.fill('');
+    await el.fill(val, { force: true });
+  };
+  await fillRO(USER, a.user);
+  await fillRO(PASS, a.pass);
+  const primary = page.locator('button.auth-btn-primary[type=submit], form#loginForm button[type=submit], button[type=submit]')
+    .filter({ hasText: /^(Đăng nhập|Login)$/i }).first();
+  if (await primary.count()) await primary.click({ force: true });
+  else await page.locator('button[type=submit]').last().click({ force: true });
   await page.waitForTimeout(6000);
   await page.goto(L.BASE + '/admin', { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => null);
   await page.waitForTimeout(2000);

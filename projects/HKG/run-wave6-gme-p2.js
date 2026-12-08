@@ -173,7 +173,25 @@ const EXTS = 'doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg';
   // ═════ Nhóm R — hàng giấy mời, xem trước ═════
   const iconOf = (tag, a) => S.rowEl(tag).locator(`[aria-label=${a}]`).first();
   const title0 = (d) => d ? d.evaluate((el) => { const x = [...el.querySelectorAll('*')].filter((e) => e.children.length === 0 && /\.(docx|pdf|xlsx|pptx|txt|png|jpg|jpeg)\s*$/i.test((e.innerText || '').trim())).map((e) => e.innerText.trim()); return x[0] || null; }) : Promise.resolve(null);
-  const closePrev = async () => { await P().keyboard.press('Escape').catch(() => null); await P().waitForTimeout(900); if (!(await S.editDlg())) { await P().mouse.click(1410, 25).catch(() => null); await P().waitForTimeout(900); } };
+  const closePrev = async () => {
+    // Preview overlay: nút X / aria-label close (Esc đôi khi không đóng — GME_79 TOOL 2026-12-07).
+    for (let i = 0; i < 3; i++) {
+      const closed = await P().evaluate(() => {
+        const btns = [...document.querySelectorAll('button, [role=button], .anticon-close')].filter((e) => e.getClientRects().length);
+        const hit = btns.find((b) => {
+          const a = (b.getAttribute('aria-label') || '') + ' ' + (b.getAttribute('title') || '');
+          return /^(close|đóng)$/i.test(a.trim()) || /anticon-close/.test(b.className || '') || b.classList.contains('ant-modal-close-x');
+        });
+        if (hit) { (hit.closest('button') || hit).click(); return true; }
+        return false;
+      }).catch(() => false);
+      await P().keyboard.press('Escape').catch(() => null);
+      await P().waitForTimeout(700);
+      const still = await P().locator('.ant-modal, [role=dialog]').filter({ hasText: /\.(docx|pdf|xlsx|pptx|txt|png)\b/i }).count().catch(() => 0);
+      if (!still) break;
+      if (!closed) await P().mouse.click(20, 20).catch(() => null);
+    }
+  };
   if (want('HKG_GME_77')) await gm('HKG_GME_77', 'Tải về từ xem trước → đúng tên và đuôi', async (c, m, tag) => {
     const n = await S.addDocx(tag, 'GM'); await S.saveForm(); await iconOf(tag, 'eye').click(); await P().waitForTimeout(6000); await c.ev(P(), 'buoc3-xem-truoc');
     const [d] = await Promise.all([P().waitForEvent('download', { timeout: 20000 }).catch(() => null), P().locator('[aria-label=download]').last().click().catch(() => null)]); const buf = await S.dlBytes(d); const xml = buf ? await S.docXml(buf) : ''; await c.ev(P(), 'buoc5-sau-tai'); await closePrev();
@@ -194,8 +212,13 @@ const EXTS = 'doc, docx, xlsx, pdf, pptx, ppt, txt, png, jpg, jpeg';
     for (const [e, f] of set) { const n = NAME(tag, `GM.${e}`); const r = await S.addFile(n, f ? fx(f) : await S.docxBuf(tag, 'GM')); if (!r.added) return B('TOOL', `Không thêm được .${e}: ${r.toast.slice(0, 100)}`); }
     await S.saveForm(); const out = [];
     for (const [e] of set) {
-      const eye = S.rowEl(`GM.${e}`).locator('[aria-label=eye]').first(); if (!(await eye.count())) { out.push(`${e}: không có icon Xem`); continue; }
-      await eye.click(); await P().waitForTimeout(6500); await c.ev(P(), 'xem-' + e); const t = await body(); const kinds = await P().evaluate(() => ({ canvas: document.querySelectorAll('canvas').length, iframe: document.querySelectorAll('iframe').length, img: [...document.querySelectorAll('img')].filter((i) => i.getClientRects().length && i.naturalWidth > 50).length }));
+      await closePrev();
+      const eye = S.rowEl(`GM.${e}`).locator('[aria-label=eye], button:has([aria-label=eye]), .anticon-eye').first();
+      if (!(await eye.count())) { out.push(`${e}: không có icon Xem`); continue; }
+      await eye.click({ force: true, timeout: 15000 }).catch(async () => {
+        await S.rowEl(`GM.${e}`).locator('button').nth(0).click({ force: true }).catch(() => null);
+      });
+      await P().waitForTimeout(6500); await c.ev(P(), 'xem-' + e); const t = await body(); const kinds = await P().evaluate(() => ({ canvas: document.querySelectorAll('canvas').length, iframe: document.querySelectorAll('iframe').length, img: [...document.querySelectorAll('img')].filter((i) => i.getClientRects().length && i.naturalWidth > 50).length }));
       out.push(`${e}: ${ERR.test(t) ? 'LỖI hiển thị' : 'ok'} (canvas ${kinds.canvas}, iframe ${kinds.iframe}, img ${kinds.img})`); await closePrev(); if (!(await S.editDlg())) { out.push('  (không về được form — dừng)'); break; }
     }
     return V(out.length === 6 && out.every((x) => /: ok/.test(x)), `Xem trước từng định dạng: ${out.join('; ')}. Nội dung hiển thị: xác nhận bằng ảnh xem-<đuôi> (DOM không đọc được).`);

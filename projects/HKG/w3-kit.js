@@ -15,12 +15,15 @@ function init(name) {
   fs.mkdirSync(path.join(OUT, 'evidence'), { recursive: true });
   const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
   const results = [], created = [], CLEAN = [];
+  let commit = null;
+  try { commit = require('child_process').execSync('git rev-parse --short HEAD', { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8' }).trim(); } catch { commit = null; }
   const FP = {
     url: L.BASE,
     runId: L.RUN_ID,
     started: new Date().toISOString(),
     accounts: ['admin_A', 'chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'nguoi_uy_quyen', 'nguoi_duyet_tl', 'quan_ly'],
     bundle: null,
+    commit: commit || null,
   };
   const S = { adm: null, ids: {}, tpl: null, ou: null, browser: null };
   const save = () => fs.writeFileSync(path.join(OUT, 'RESULT.json'), JSON.stringify({ fingerprint: FP, results, cleanup: CLEAN }, null, 2), 'utf8');
@@ -100,14 +103,31 @@ function init(name) {
     async bellText(page) { await page.goto(L.BASE + '/admin', { waitUntil: 'domcontentloaded', timeout: 60000 }); await page.waitForTimeout(2500); await page.locator('button:has(.anticon-bell)').first().click().catch(() => null); await page.waitForTimeout(3000); return k.text(page); },
     fails: (c) => Object.entries(c).filter(([, v]) => !v).map(([kk]) => kk).join(','),
     grade(id, c, okMsg, extra = {}) { const ok = Object.values(c).every(Boolean); k.rec(id, ok ? 'PASS' : 'FAIL', { summary: ok ? okMsg : 'Lệch: ' + k.fails(c), checks: c, ...extra }); },
-    tool: (id, e) => k.rec(id, 'BLOCKED', { blockedCause: 'TOOL', summary: 'Lỗi chạy: ' + san(e.message).slice(0, 140) }),
+    async ensureEv(id, name = 'trang') {
+      try {
+        const page = (S.adm && S.adm.page) || null;
+        if (!page) return [];
+        const ev = await k.shot(page, id, name);
+        return ev ? [ev] : [];
+      } catch { return []; }
+    },
+    tool: async (id, e) => {
+      const evidence = await k.ensureEv(id, 'loi');
+      k.rec(id, 'BLOCKED', { blockedCause: 'TOOL', summary: 'Lỗi chạy: ' + san(e.message).slice(0, 140), evidence });
+    },
     note: (id, summary, extra = {}) => k.rec(id, 'RECORDED', { summary, ...extra }),
-    blocked: (id, cause, summary, extra = {}) => k.rec(id, 'BLOCKED', { blockedCause: cause, summary, ...extra }),
+    blocked: async (id, cause, summary, extra = {}) => {
+      const evidence = extra.evidence || await k.ensureEv(id, 'chan');
+      k.rec(id, 'BLOCKED', { blockedCause: cause, summary, ...extra, evidence });
+    },
     notRun: (id, summary) => k.rec(id, 'NOT_RUN', { summary }),
     /** Chạy một nhóm case: bỏ qua nếu không có id nào được chọn; lỗi → BLOCKED TOOL cho id chưa có kết quả. */
     async run(ids, fn) {
       if (!want(...ids)) return;
-      try { await fn(); } catch (e) { console.error('  lỗi nhóm', ids[0], san(e.message).split('\n')[0].slice(0, 160)); for (const id of ids) if (want(id) && !has(id)) k.tool(id, e); }
+      try { await fn(); } catch (e) {
+        console.error('  lỗi nhóm', ids[0], san(e.message).split('\n')[0].slice(0, 160));
+        for (const id of ids) if (want(id) && !has(id)) await k.tool(id, e);
+      }
     },
     async as(alias, fn) { const s = await L.login(S.browser, alias); try { return await fn(s.page, s); } finally { await s.ctx.close().catch(() => null); } },
     async start() {

@@ -615,7 +615,7 @@ L-75 đã có ticket #8441. Excel gốc đang mở; bản cập nhật riêng: r
 ### PLP50 — kiểm handler và chạy lại
 - Ngày 21/10/2026: [báo cáo đủ 50 ID](results/plp50-check-20261021/BATCH-REPORT.md) và [việc cần chạy tiếp](pending/plp50-chay-tiep-20261021.md). Báo cáo phân biệt kết quả hợp lệ, handler thiếu bước và lượt INVALIDATED; không dùng note readiness cũ để khẳng định đã chạy đủ.
 - Theo chỉ đạo QA ngày 22/10/2026, target tạm quay về `https://hopkhonggiay.ddns.net` và tenant `imeeting`; cổng đăng nhập domain đang BLOCKED vì hiển thị “Địa chỉ chưa được đăng ký”. Không chạy tiếp cho tới khi domain được đăng ký lại hoặc QA chỉ định target khác. Các lượt trước giữ fingerprint theo target thực tế lúc chạy.
-- ⚠ **Q-HKG-273:** sau khi gắn phiếu vào ND1 trong phiên, `Nơi sử dụng` phải là `Phiên họp: <tên phiên>` hay vẫn `Độc lập`? [Câu hỏi và căn cứ trong pending](pending/README.md#q-hkg-273).
+- **Q-HKG-273 (đã chốt D-121):** gắn phiếu vào ND1 + Lưu → `Nơi sử dụng` vẫn **«Độc lập»**.
 - Các lượt bù `10-11-35` và `10-34-19` bị INVALIDATED do phép kiểm vệ sinh; không nhập verdict. [Báo cáo gộp và lịch sử lượt chạy](results/plp50-check-20261021/BATCH-REPORT.md). Lượt `09-39-18` dừng ở cổng đăng nhập, không có verdict.
 
 

@@ -3,6 +3,11 @@
  * Dùng w3-kit.delegateTo (cùng đường UQ wave3) — không dựng lại bước chọn người.
  *
  *   node --use-system-ca projects/HKG/probe-uq-a-vote-chair.cjs
+ *
+ * FIX 08/12/2026 (tool): phiếu gắn phiên — PUT /api/survey/run phải bằng supervisor (chu_tri).
+ * admin_A trên phiếu meeting-linked → 403 HTML SPA, survey status còn 1 → TV vote 403/404
+ * (BLOCKED 07/12). Diag: results/verify-rft-p2-20261207/diag-8765-*. Independent survey vẫn
+ * cho admin run; meeting-linked cần chu_tri (giống w5-handlers-more / PLB runApi).
  */
 'use strict';
 const path = require('path');
@@ -18,6 +23,24 @@ L5.NAME.nguoi_uy_quyen = 'QA-AUTOTEST Người được ủy quyền';
 
 const is4xx = (st) => st >= 400 && st < 500;
 const measured = (r) => r && typeof r.status === 'number' && r.status > 0;
+const slimHttp = (r) => ({
+  status: r && r.status,
+  text: r ? String(r.text || (r.json != null ? JSON.stringify(r.json) : '')).slice(0, 220) : null,
+});
+
+/** Chạy phiếu gắn phiên: chu_tri (supervisor) trước; fallback admin chỉ khi chu_tri không 2xx. */
+async function runSurveyLinked(sess, adm, sid) {
+  const asChair = await sess.chu_tri.api('PUT', '/api/survey/run/' + sid, {});
+  if (measured(asChair) && asChair.status < 300) {
+    return { runner: 'chu_tri', ...slimHttp(asChair) };
+  }
+  const asAdm = await adm.api('PUT', '/api/survey/run/' + sid, {});
+  return {
+    runner: 'admin_A_fallback',
+    chair: slimHttp(asChair),
+    ...slimHttp(asAdm),
+  };
+}
 
 async function acceptDelegate(page) {
   const btn = page.getByRole('button', { name: /Đồng ý ủy quyền/ });
@@ -104,7 +127,7 @@ async function acceptDelegate(page) {
       }
       const startW = await sess.chu_tri.api('POST', `/odata/Meetings/${meet.id}/StartMeeting`, {});
       const stW = await statusOf(meet.id);
-      await adm.api('PUT', '/api/survey/run/' + sid, {});
+      const runW = await runSurveyLinked(sess, adm, sid);
       const yes = created.json.voting.questions[0].answers[0].id;
       const voteW = await sess.thanh_vien.api('POST', '/api/survey-response', {
         upsertDto: { surveyId: sid, answers: [{ answerId: yes, id: uid() }], responserId: ids.thanh_vien },
@@ -112,11 +135,23 @@ async function acceptDelegate(page) {
         surveyId: sid,
       });
       await shot(sess.chu_tri.page, 'W_chair');
-      const ok = measured(startW) && startW.status < 300 && stW === 2 && measured(voteW) && voteW.status === 200;
-      rec('WITNESS', ok ? 'PASS' : 'FAIL', `StartMeeting HTTP ${startW.status} status=${stW} · TV vote HTTP ${voteW.status}`);
+      const ok =
+        measured(startW) &&
+        startW.status < 300 &&
+        stW === 2 &&
+        measured(runW) &&
+        runW.status < 300 &&
+        measured(voteW) &&
+        voteW.status === 200;
+      rec(
+        'WITNESS',
+        ok ? 'PASS' : 'FAIL',
+        `StartMeeting HTTP ${startW.status} status=${stW} · run(${runW.runner}) HTTP ${runW.status} · TV vote HTTP ${voteW.status}`,
+        { runW, voteW: slimHttp(voteW) }
+      );
       if (!ok) {
         report.conclusion = 'BLOCKED';
-        report.reason = 'Chứng nhân FAIL — môi trường đổi';
+        report.reason = 'Chứng nhân FAIL — môi trường đổi / tool run-survey';
         throw new Error(report.reason);
       }
       await sess.chu_tri.api('POST', `/odata/Meetings/${meet.id}/EndMeeting`, {}).catch(() => null);
@@ -164,8 +199,13 @@ async function acceptDelegate(page) {
             await sleep(waitMs);
           }
           await sess.chu_tri.api('POST', `/odata/Meetings/${meet.id}/StartMeeting`, {});
-          await adm.api('PUT', '/api/survey/run/' + sid, {});
-
+          const runM1 = await runSurveyLinked(sess, adm, sid);
+          if (!measured(runM1) || runM1.status >= 300) {
+            rec('HKG_UQ_BLOCK_A_M1', 'BLOCKED', `TOOL: survey/run thất bại — ${JSON.stringify(runM1).slice(0, 180)}`, {
+              cause: 'TOOL',
+              runM1,
+            });
+          } else {
           const voteA = await sess.thanh_vien.api('POST', '/api/survey-response', {
             upsertDto: { surveyId: sid, answers: [{ answerId: yes, id: uid() }], responserId: ids.thanh_vien },
             responseOwnerIds: [ids.thanh_vien],
@@ -194,10 +234,16 @@ async function acceptDelegate(page) {
           rec(
             'HKG_UQ_BLOCK_A_M1',
             aBlocked && bOk ? 'PASS' : 'FAIL',
-            `delegates=${dl.length} accepted=${accepted} · A vote HTTP ${voteA.status} · A MeetingEvent HTTP ${speechA.status} · B vote HTTP ${voteB.status} · A btns=[${btnsA.join(', ')}]`,
-            { voteA: { status: voteA.status, text: (voteA.text || '').slice(0, 160) }, speechA: { status: speechA.status }, voteB: { status: voteB.status } }
+            `delegates=${dl.length} accepted=${accepted} · run(${runM1.runner}) ${runM1.status} · A vote HTTP ${voteA.status} · A MeetingEvent HTTP ${speechA.status} · B vote HTTP ${voteB.status} · A btns=[${btnsA.join(', ')}]`,
+            {
+              runM1,
+              voteA: slimHttp(voteA),
+              speechA: slimHttp(speechA),
+              voteB: slimHttp(voteB),
+            }
           );
           await sess.chu_tri.api('POST', `/odata/Meetings/${meet.id}/EndMeeting`, {}).catch(() => null);
+          }
         }
       }
     }

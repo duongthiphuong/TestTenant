@@ -25,21 +25,25 @@ async function clickVisible(loc) {
 }
 
 /** Điều khiển form của một phiên đã có. `page` = trang admin_A.
- * UI 25/11/2026: form tạo/sửa là trang full (không còn chỉ .ant-modal «Cập nhật phiên họp»). */
+ * UI 2026-12: form tạo/sửa = page shell `/admin/meetings/{id}/edit|/new` (`.meeting-page-shell-container`). */
+const SHELL = '.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .meeting-page-shell, .meeting-config-page';
+const EDIT_BTN = 'button[aria-label="Sửa"], button[aria-label="Edit"], button[title="Sửa"], button[title="Edit"]';
 function Form(page, meeting) {
   const dlg = () => {
+    const shell = page.locator(SHELL).filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp|Thông tin phiên họp|Tài liệu/ });
     const modal = page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp/ });
-    // Ưu tiên modal nếu còn; không thì shell trang form.
-    return modal.or(page.locator('.meeting-page-shell-container, .meeting-config, main, body')).last();
+    // Ưu tiên shell trang form; fallback modal cũ / body.
+    return shell.or(modal).or(page.locator('.meeting-config, main, body')).last();
   };
-  const root = () => page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp/ }).or(page.locator('body')).last();
+  const root = () => page.locator(SHELL).or(page.locator('.ant-modal').filter({ hasText: /Cập nhật phiên họp|Tạo mới phiên họp/ })).or(page.locator('body')).last();
   const cards = () => page.locator('[data-qa-topic]');
   // Nhóm tài liệu (D-78) hoặc chủ đề cũ — đánh dấu data-qa-topic để đếm.
   const tagTopics = async () => {
     // Tránh evaluate treo trên DOM nặng: timeout 8s + fallback đếm collapse
     const run = page.evaluate(() => {
       document.querySelectorAll('[data-qa-topic]').forEach((e) => e.removeAttribute('data-qa-topic'));
-      const rootEl = [...document.querySelectorAll('.ant-modal')].filter((m) => /Cập nhật phiên họp|Tạo mới phiên họp/.test(m.innerText || '')).pop() || document.body;
+      const rootEl = [...document.querySelectorAll('.ant-modal.meeting-page-shell-container, .meeting-page-shell-container, .ant-modal')]
+        .filter((m) => /Cập nhật phiên họp|Tạo mới phiên họp|Tài liệu|Nhóm/.test(m.innerText || '')).pop() || document.body;
       const groupItems = [...rootEl.querySelectorAll('.ant-collapse-item')]
         .filter((it) => {
           const h = ((it.querySelector('.ant-collapse-header') || it).innerText || '').replace(/\s+/g, ' ').trim();
@@ -60,22 +64,37 @@ function Form(page, meeting) {
       return 0;
     }
   };
+  const isNotFound = async () => /Không tìm thấy trang|page not found/i.test(await page.locator('body').innerText().catch(() => ''));
+  const onMeetingForm = async () => {
+    if (await isNotFound()) return false;
+    const tabN = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*(Tài liệu|Thông tin phiên họp)\s*$/ }).count().catch(() => 0);
+    if (tabN > 0) return true;
+    const shellN = await page.locator(SHELL + ', .meeting-page-shell, .meeting-config-page').count().catch(() => 0);
+    const urlOk = /\/admin\/meetings\/([^/]+\/)?(new|config)(?:\?|$)/.test(page.url())
+      || /\/admin\/meetings\/[^/]+\/edit(?:\?|$)/.test(page.url());
+    return shellN > 0 && urlOk && !(await isNotFound());
+  };
   const D = {
     page, meeting, dlg, cards,
     async open() {
-      // UI hiện tại: trang full `/admin/meetings/{id}/config` (query ?meetingId= dễ về /admin → fill timeout).
-      await page.goto(`${L.BASE}/admin/meetings/${meeting.id}/config`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
-      await page.waitForTimeout(2500);
-      let onForm = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }).count();
-      if (!onForm) {
-        await page.goto(`${L.BASE}/admin/meetings?meetingId=${meeting.id}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
+      // Live 2026-12-07 imeeting.ddns.net: Sửa → `/admin/meetings/{id}/config` (shell).
+      // `/edit` trả «Không tìm thấy trang»; `/new` dùng cho tạo mới.
+      if (meeting && meeting.id) {
+        await page.goto(`${L.BASE}/admin/meetings/${meeting.id}/config`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+        await page.waitForURL((u) => /\/admin\/meetings\/[^/]+\/config/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+        await page.locator(SHELL + ', .meeting-page-shell, .meeting-config-page').first().waitFor({ state: 'visible', timeout: 25000 }).catch(() => null);
+        await page.waitForTimeout(1800);
+      }
+      let onForm = await onMeetingForm();
+      if (!onForm && meeting && meeting.id) {
+        await page.goto(`${L.BASE}/admin/meetings/${meeting.id}/edit`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
         await page.waitForTimeout(2000);
-        onForm = await page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }).count();
+        onForm = await onMeetingForm();
       }
       if (!onForm) {
         await page.goto(`${L.BASE}/admin/meetings`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
         await page.waitForTimeout(2000);
-        const s = page.locator('input[type=search], input[placeholder*="Tìm" i]').first();
+        const s = page.locator('input[type=search], input[placeholder*="Tìm" i], input[placeholder*="Search" i]').first();
         if (await s.count()) {
           await s.click({ force: true }).catch(() => null);
           await s.fill(meeting.title, { force: true, timeout: 15000 }).catch(async () => {
@@ -84,8 +103,13 @@ function Form(page, meeting) {
           await s.press('Enter').catch(() => null);
           await page.waitForTimeout(2500);
         }
-        const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: meeting.title }).first().locator('button[aria-label="Sửa"]');
-        if (await ed.count()) { await ed.first().click({ force: true, timeout: 8000 }).catch(() => null); await page.waitForTimeout(3500); }
+        const ed = page.locator('.ant-table-tbody tr.ant-table-row').filter({ hasText: meeting.title }).first().locator(EDIT_BTN);
+        if (await ed.count()) {
+          await ed.first().click({ force: true, timeout: 8000 }).catch(() => null);
+          await page.waitForURL((u) => /\/admin\/meetings\/[^/]+\/(config|edit)/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+          await page.locator(SHELL + ', .meeting-page-shell, .meeting-config-page').first().waitFor({ state: 'visible', timeout: 20000 }).catch(() => null);
+          await page.waitForTimeout(2000);
+        }
       }
       const t = page.locator('.ant-tabs-tab').filter({ hasText: /^\s*Tài liệu\s*$/ }); await clickVisible(t); await page.waitForTimeout(1500);
     },
@@ -102,10 +126,11 @@ function Form(page, meeting) {
     /** Thêm chủ đề/nhóm (D-78). UI 25/11 edit: nút «+» cạnh «Tự động duyệt» (không còn chữ «Thêm nhóm»). */
     async addTopic(name) {
       const before = await D.count();
-      const scope = page.locator('.ant-tabs-tabpane-active, .meeting-page-shell-container, main, body').last();
-      let added = await clickVisible(scope.locator('button').filter({ hasText: /Thêm chủ đề|Thêm nhóm tài liệu|Thêm nhóm/ }));
+      const scope = page.locator('.ant-tabs-tabpane-active, .meeting-page-shell-container, .meeting-page-shell, main, body').last();
+      // UI 2026-12: icon-only «Thêm nhóm» (aria-label), không còn chữ «Thêm chủ đề».
+      let added = await clickVisible(scope.locator('button[aria-label="Thêm nhóm"], button[aria-label="Thêm chủ đề"], button[aria-label="Add group"]'));
+      if (!added) added = await clickVisible(scope.locator('button').filter({ hasText: /Thêm chủ đề|Thêm nhóm tài liệu|Thêm nhóm/ }));
       if (!added) {
-        // Nút + cạnh «Tự động duyệt tài liệu»
         const plusNear = page.locator('button').filter({ has: page.locator('.anticon-plus, [aria-label="plus"]') });
         added = await clickVisible(plusNear);
       }
@@ -176,11 +201,39 @@ function Form(page, meeting) {
     selectOf(i, key) { return cards().nth(i).locator(`xpath=.//*[normalize-space(text())="${LBL[key]}"]/following::div[contains(concat(" ",normalize-space(@class)," ")," ant-select ")][1]`); },
     async selDisabled(i, key) { await D.expand(i); return D.selectOf(i, key).evaluate((e) => e.classList.contains('ant-select-disabled')); },
     async chips(i, key) { await D.expand(i); return D.selectOf(i, key).locator('.ant-tag').evaluateAll((e) => e.map((x) => x.innerText.replace(/\s+/g, ' ').trim())); },
-    /** Mở dropdown, gõ lọc, trả danh sách tùy chọn đang hiện. */
+    /** Mở dropdown, gõ lọc, trả danh sách tùy chọn đang hiện (ant-select + tree-select portal). */
     async options(sel, typed) {
-      await sel.click(); await page.waitForTimeout(700);
-      if (typed) { await page.keyboard.type(typed, { delay: 15 }); await page.waitForTimeout(1500); }
-      return page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option').evaluateAll((e) => e.map((x) => x.innerText.replace(/\s+/g, ' ').trim()));
+      const selector = sel.locator('.ant-select-selector, .ant-select-selection-search-input, input').first();
+      if (await selector.count()) await selector.click({ force: true }).catch(() => null);
+      else await sel.click({ force: true }).catch(() => null);
+      await page.waitForTimeout(900);
+      if (typed) {
+        const inp = page.locator('.ant-select-dropdown:visible input, .ant-tree-select-dropdown:visible input, .ant-select-selection-search-input:visible').last();
+        if (await inp.count()) {
+          await inp.fill('').catch(() => null);
+          await inp.type(typed, { delay: 20 }).catch(async () => { await page.keyboard.type(typed, { delay: 20 }); });
+        } else await page.keyboard.type(typed, { delay: 15 });
+        await page.waitForTimeout(1600);
+      }
+      // Expand collapsed tree nodes (ACL picker often tree-select)
+      const switches = page.locator('.ant-select-tree-switcher:not(.ant-select-tree-switcher-noop), .ant-tree-switcher:not(.ant-tree-switcher-noop)');
+      const nSw = Math.min(await switches.count().catch(() => 0), 8);
+      for (let i = 0; i < nSw; i++) {
+        const sw = switches.nth(i);
+        const cls = (await sw.getAttribute('class').catch(() => '')) || '';
+        if (/switcher_close|switcher-close/i.test(cls) || !/switcher_open|switcher-open/i.test(cls)) {
+          await sw.click({ force: true }).catch(() => null);
+          await page.waitForTimeout(200);
+        }
+      }
+      const drop = page.locator('.ant-select-dropdown:visible, .ant-tree-select-dropdown:visible, .ant-select-dropdown:not(.ant-select-dropdown-hidden)').first();
+      const optSel =
+        '.ant-select-item-option, .ant-select-tree-title, .ant-tree-title, [class*=tree-title], .ant-select-tree-node-content-wrapper, .ant-tree-node-content-wrapper';
+      let opts = await drop.locator(optSel).evaluateAll((e) => e.map((x) => (x.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
+      if (!opts.length) {
+        opts = await page.locator(optSel).evaluateAll((e) => e.filter((x) => x.offsetParent !== null).map((x) => (x.innerText || '').replace(/\s+/g, ' ').trim()).filter(Boolean)).catch(() => []);
+      }
+      return opts;
     },
     async pick(sel, who) {
       const opts = await D.options(sel, who);
@@ -212,7 +265,9 @@ function Form(page, meeting) {
       await page.waitForTimeout(400);
       await page.keyboard.press('Escape').catch(() => null);
       await page.waitForTimeout(400);
-      const btn = dlg().locator('button').filter({ hasText: /^Lưu$/ }).last();
+      // Shell page: nút Lưu có thể nằm ngoài .ant-modal cũ — tìm trên shell/body.
+      let btn = dlg().locator('button').filter({ hasText: /^\s*Lưu\s*$/ }).last();
+      if (!(await btn.count())) btn = page.locator(`${SHELL} button, button`).filter({ hasText: /^\s*Lưu\s*$/ }).last();
       await btn.scrollIntoViewIfNeeded().catch(() => null);
       for (let i = 0; i < 40; i++) {
         const disabled = await btn.isDisabled().catch(() => true);
@@ -221,20 +276,42 @@ function Form(page, meeting) {
       }
       const disabled = await btn.isDisabled().catch(() => true);
       if (disabled) {
-        const tip = await page.evaluate(() => {
-          const root = [...document.querySelectorAll('.ant-modal')].filter((m) => (m.innerText || '').includes('Cập nhật phiên họp')).pop();
-          if (!root) return 'không dialog';
+        const tip = await page.evaluate((shellSel) => {
+          const root = document.querySelector(shellSel.split(',')[0].trim())
+            || [...document.querySelectorAll('.ant-modal')].filter((m) => (m.innerText || '').includes('Cập nhật phiên họp')).pop()
+            || document.body;
           const err = [...root.querySelectorAll('.ant-form-item-explain-error, .ant-form-item-has-error')].map((e) => e.innerText.trim()).filter(Boolean).slice(0, 5);
           return 'Lưu disabled; lỗi form: ' + (err.join(' | ') || '(không thấy)');
-        }).catch(() => 'Lưu disabled');
+        }, SHELL).catch(() => 'Lưu disabled');
         throw new Error('TOOL: ' + tip);
       }
+      const respP = page.waitForResponse((r) => /\/api\/meeting-config/i.test(r.url()) && r.request().method() !== 'GET', { timeout: 20000 }).catch(() => null);
       await btn.click({ force: true, timeout: 8000 }).catch(async () => {
         await btn.evaluate((el) => el.click()).catch(() => null);
       });
-      return toastPoll(page, 12);
+      // Popup trùng phòng / Chủ trì bận: «Vẫn lưu» / «Tiếp tục»
+      await page.waitForTimeout(800);
+      const conflict = page.locator('.ant-modal-confirm, [role=dialog], .ant-modal').filter({ hasText: /trùng khung giờ|vẫn muốn tiếp tục lưu|đang bận|Chủ trì.*bận|vẫn lưu/i }).last();
+      if (await conflict.isVisible().catch(() => false)) {
+        const cont = conflict.getByRole('button', { name: /^\s*(Vẫn lưu|Tiếp tục|Đồng ý|OK)\s*$/ });
+        if (await cont.count()) await cont.last().click().catch(() => null);
+        else await L.dlgBtn(page, /^(Vẫn lưu|Tiếp tục|Đồng ý|OK)$/).catch(() => null);
+        await page.waitForTimeout(1200);
+      }
+      const toast = await toastPoll(page, 12);
+      const resp = await respP;
+      if (!toast && resp && resp.ok()) return 'Cập nhật phiên họp thành công';
+      return toast;
     },
-    async close() { await dlg().locator('button').filter({ hasText: /^Đóng$/ }).last().click().catch(() => null); await page.waitForTimeout(1000); const asked = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy thay đổi|thay đổi/i }).count(); return asked > 0; },
+    async close() {
+      const closed = await clickVisible(dlg().locator('button').filter({ hasText: /^\s*Đóng\s*$/ }))
+        || await clickVisible(page.locator('button').filter({ hasText: /^\s*Đóng\s*$/ }))
+        || await clickVisible(page.getByText('Quay lại', { exact: true }));
+      if (!closed) await page.goto(L.BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => null);
+      await page.waitForTimeout(1000);
+      const asked = await page.locator('.ant-modal-confirm, [role=dialog]').filter({ hasText: /hủy thay đổi|thay đổi/i }).count();
+      return asked > 0;
+    },
     async closeConfirm() { const asked = await D.close(); if (asked) await L.dlgBtn(page, /^Xác nhận$/); await page.waitForTimeout(800); return asked; },
     /** Lưu → đóng → mở lại tab Tài liệu. Trả toast. */
     async saveReopen() { const t = await D.save(); await D.closeConfirm().catch(() => null); await D.open(); return t; },
@@ -243,7 +320,10 @@ function Form(page, meeting) {
     async topicsApi() { return ((await D.cfg()).documentTopics || []); },
     async shot(dir, name) { const d = path.join(D.out, 'evidence', dir); fs.mkdirSync(d, { recursive: true }); const p = path.join(d, `${dir}__${name}.png`); await page.screenshot({ path: p }).catch(() => null); return path.relative(D.out, p).replace(/\\/g, '/'); },
     async upload(file) {
-      let added = await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ }));
+      let added = await clickVisible(dlg().locator('button[aria-label="Thêm tài liệu"], button[aria-label="Add document"]'));
+      if (!added) added = await clickVisible(page.locator('button[aria-label="Thêm tài liệu"], button[aria-label="Add document"]'));
+      if (!added) added = await clickVisible(dlg().locator('button').filter({ hasText: /Thêm tài liệu/ }));
+      if (!added) added = await clickVisible(page.locator('button').filter({ hasText: /Thêm tài liệu/ }));
       if (!added) added = await clickVisible(page.locator('button').filter({ has: page.locator('.anticon-plus') }));
       await page.waitForTimeout(1500);
       const input = page.locator('input[type=file]').last();

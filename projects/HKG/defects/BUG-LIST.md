@@ -3,7 +3,7 @@
 # Lỗi còn tồn tại — HKG (Họp không giấy)
 
 Môi trường: `https://hopkhonggiay.ddns.net` (stag)
-Kiểm lần cuối: **2026-12-03** (D-108 GME VI rerun: GME_14/17/18 PASS · GME_15 OBSERVED · L-202 #8953 VERIFIED false alarm; D-108 FAIL còn #8951–#8952; security-rest #8934–#8939; PQ #8944–#8946/#8948)
+Kiểm lần cuối: **2026-12-08** (closeout VERIFIED P4 ×5 Done → xoá L-43/L-75/L-118/L-165/L-182; giữ L-74/#8424; Excel Passed) (closeout VERIFIED w2: #8876/#8879/#8948/#8958 Done → xoá L-178/L-179/L-199/L-207; Excel Passed) (closeout VERIFIED P2 ×17 Done → xoá L-59/142/162/168/172/174/175/177/180/188/189/192/193/196/197/206/221; giữ L-143/#8703 · L-220/#9018; Excel Passed)
 > ADO là nơi dev nhận việc. Trạng thái hai bên lệch nhau thì file này đúng.
 > Mỗi mục kèm link ngược dạng `/_sprints/taskboard/…?workitem=<id>` khi đã gắn Iteration.
 
@@ -29,26 +29,6 @@ Kiểm lần cuối: **2026-12-03** (D-108 GME VI rerun: GME_14/17/18 PASS · GM
 
 **ADO:** [#8364](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8364) · iteration mặc định ADO; QA chọn sprint, assign, Severity/Priority trên app. Ảnh gốc giữ cục bộ; giới hạn bằng chứng đã ghi trong ticket.
 
-### L-43 · [Phiên họp - Tạo mới] Hiện lỗi Tiêu đề không được để trống ngay khi mở form
-
-**Catalog 23/10/2026:** HKG_TSP_164 (ID cũ HKG_TSP_EARLY_TITLE). Ánh xạ: results/catalog-disposition-20261023/ID-MAPPING.json; không có lượt recheck mới.
-
-**Phân loại:** Application Bug · QA xác nhận log toàn bộ ba phát hiện ngày 19/10/2026.
-
-**Tái hiện:** Đăng nhập admin_A → Phiên họp → Thêm mới → không nhập và không bấm Lưu → quan sát dưới ô Tiêu đề.
-
-**Mong đợi:** Vừa mở Thêm mới, chưa nhập/chưa Lưu thì không hiển thị lỗi bắt buộc Tiêu đề.
-
-**Thực tế:** Tiêu đề rỗng; ngay khi mở form đã hiện Tiêu đề không được để trống.
-
-**Phép đo:** https://hopkhonggiay.ddns.net · stag · 2026-10-19T05:43:16.849Z · alias admin_A · commit kho test 96341f8 · bundle app-DGInWKRp.js; phiên bản backend không đọc được.
-
-**Truy vết:** NEW_TITLE_EARLY_VALIDATION · HKG_TSP_01, HKG_TSP_10 · projects/HKG/results/check-new-meeting-title-1792388596849/RESULT.json · projects/HKG/results/check-new-meeting-title-1792388596849/tao-moi-vua-mo.png
-
-**Giới hạn:** Không suy ra thời điểm validation sau blur/Lưu hoặc trường khác; lỗi chỉ là hiển thị sớm khi vừa mở. Chưa có video/Playwright trace; dùng ảnh, DOM và HTTP phù hợp. Dữ liệu test đã xóa và đọc lại 0.
-
-**ADO:** [#8367](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8367) · Iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh. · Ticket gốc QA Phuong [#8005](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8005) (cùng triệu chứng; đồng bộ sổ 29/10/2026, không tạo mục L mới).
-
 ### L-54 · [Khách mời] Tìm không dấu không ra họ tên có dấu
 
 **Hồ sơ:** QA50-3 · QA xác nhận log mục #3 ngày 19/10/2026.
@@ -71,122 +51,6 @@ Kiểm lần cuối: **2026-12-03** (D-108 GME VI rerun: GME_14/17/18 PASS · GM
 
 **ADO:** [#8389](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8389) · Priority 3 · đã đọc lại 26/10/2026, state To Do.
 
-### L-59 · [Giấy mời] Người tham gia không thấy giấy mời đã lưu trên màn chờ
-
-**Hồ sơ:** QA50-33 · QA xác nhận log mục #33 ngày 19/10/2026.
-
-**Case:** HKG_GME_90, HKG_GME_93
-
-**Tái hiện:** Admin lưu giấy mời DOCX vào phiên Công bố có thanh_vien; đăng nhập thanh_vien, mở màn chờ; kiểm giấy mời lần đầu, mở lại và F5.
-
-**Mong đợi:** Người tham gia thấy giấy mời đã lưu, xem/tải được và vẫn thấy sau mở lại hoặc F5.
-
-**Thực tế:** HKG_GME_90: Lưu «Cập nhật phiên họp thành công»; mục A = false; mục B = false; số «Xem giấy mời» = 0; «Tải giấy mời» = 0.
-HKG_GME_93: Lần 1 có = false; lần 2 (từ Trang chủ) có = false; sau F5 có = false. (KS 08/10 ghi lần 2 rỗng — FAIL tiềm năng.)
-
-**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · HKG_GME_90: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131456","commit":"c933c09","started":"2026-10-13T07:56:29.089Z","accounts":["admin_A","thanh_vien"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — alias, phiên mẫu, nút Sửa, fixture","hygiene":"SẠCH"}
-HKG_GME_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131456","commit":"c933c09","started":"2026-10-13T07:56:29.089Z","accounts":["admin_A","thanh_vien"],"bundle":"app-DGInWKRp.js","selftest":"ĐẠT — alias, phiên mẫu, nút Sửa, fixture","hygiene":"SẠCH"}
-
-**Bằng chứng:** results/w6-gme-p1-2026-10-13T07-56-29/results.json; results/w6-gme-p1-2026-10-13T07-56-29/results.json · results\w6-gme-p1-2026-10-13T07-56-29\evidence\HKG_GME_90\HKG_GME_90__man-cho.png · results\w6-gme-p1-2026-10-13T07-56-29\evidence\HKG_GME_93\HKG_GME_93__lan-1.png · results\w6-gme-p1-2026-10-13T07-56-29\evidence\HKG_GME_93\HKG_GME_93__lan-2.png
-
-**Giới hạn:** Bằng chứng lịch sử 12–15/10/2026; chưa chạy lại trên bản hiện tại. Chưa có video/trace đầy đủ. Giữ ảnh gốc cục bộ, không upload tự động vì có thể có dữ liệu nền. Commit trong nguồn là commit kho test, không tự coi là phiên bản sản phẩm. 
-
-**ADO:** [#8394](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet?workitem=8394) · đã GET đọc lại; iteration eCabinet, QA chỉnh sprint/assign/mức độ trên app.
-
-### REMOTE-7f4849b-L-10 · [Thư viện tài liệu] Bấm nút «Tạo» 2 lần nhanh tạo 2 thư mục trùng tên
-
-**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
-
-**Tái hiện:**
-1. Đăng nhập `admin_A` trên `https://hopkhonggiay.ddns.net/admin/document-library`.
-2. Vào «Thư viện cá nhân» ➔ «Tài liệu của tôi».
-3. Bấm «Thư mục mới» ➔ nhập tên thư mục.
-4. Bấm liên tiếp nhanh 2 lần nút **Tạo** (double click).
-5. Quan sát lưới và request mạng gửi đi.
-
-**Mong đợi:** Nút Tạo bị disable ngay sau click đầu tiên; hệ thống chặn click đúp, chỉ tạo 1 thư mục duy nhất.
-
-**Thực tế:** Hệ thống gửi liên tiếp nhiều request POST tạo thư mục, sinh ra **2 thư mục trùng tên** trong cùng một thư mục cha.
-
-**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
-**Case:** `HKG_TVT_36` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_36/HKG_TVT_36__buoc2-sau-dbl-click.png`.
-
----
-
-### REMOTE-7f4849b-L-11 · [Thư viện tài liệu] Tải tệp lên thư mục cấp 2 bị hiển thị sai ở cả thư mục cha
-
-**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
-
-**Tái hiện:**
-1. Tạo thư mục cấp 1 (`TM-A`), trong `TM-A` tạo tiếp thư mục cấp 2 (`TM-B`).
-2. Mở vào trong `TM-B`, bấm «Tải lên» một tệp PDF.
-3. Quay lại thư mục cha `TM-A` kiểm tra.
-
-**Mong đợi:** Tệp PDF chỉ nằm trong thư mục con `TM-B`. Thư mục cha `TM-A` chỉ chứa thư mục `TM-B`, không chứa tệp vừa tải.
-
-**Thực tế:** Tệp PDF xuất hiện ở cả thư mục cấp 2 (`TM-B`) và hiển thị lộn xộn ở cả thư mục cha cấp 1 (`TM-A`).
-
-**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:00:00.995Z · RUN_ID `202610191300`.
-**Case:** `HKG_TVT_41` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-00-00/evidence/HKG_TVT_41/HKG_TVT_41__buoc4-TM-A.png`.
-
-**ADO:** [#8458](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8458) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA yêu cầu log 23/10/2026. Sổ gốc L-80.
-
----
-
-### REMOTE-7f4849b-L-12 · [Thư viện tài liệu] Thao tác «Hủy duyệt» tài liệu trong Thư viện dùng chung không hiển thị đúng trạng thái
-
-**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
-
-**Tái hiện:**
-1. Chọn một tài liệu đã được duyệt trong «Thư viện dùng chung».
-2. Bấm nút **«Hủy duyệt»** trên thanh công cụ.
-3. Quan sát thông báo popup và sự thay đổi trạng thái của tệp trên lưới dùng chung.
-
-**Mong đợi:** Có popup/thông báo kết quả hủy duyệt thành công; tệp chuyển trạng thái rõ ràng hoặc được thu hồi về Thư viện cá nhân theo đúng nghiệp vụ.
-
-**Thực tế:** Thao tác Hủy duyệt không có thông báo toast/popup phản hồi rõ ràng; hệ thống xóa mất tệp ở phía hiển thị dùng chung nhưng trạng thái kiểm soát luồng duyệt chưa được cập nhật tường minh.
-
-**Phép đo:** `https://hopkhonggiay.ddns.net` · commit `cf338ca` · 2026-10-19T06:19:37.119Z · RUN_ID `202610191319`.
-**Case:** `HKG_TVT_86` · **Ảnh:** `projects/HKG/results/w6-tvt-p2-2026-10-19T06-19-37/evidence/HKG_TVT_86/HKG_TVT_86__buoc3-sau-huy-duyet.png`.
-
-**ADO:** [#8459](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8459) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA yêu cầu log 23/10/2026. Sổ gốc L-81.
-
----
-
-### REMOTE-7f4849b-L-13 · [Danh sách phiên họp] Request OData API trả về mã lỗi HTTP 400 khi thao tác lưới
-
-**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
-
-**Tái hiện:**
-1. Đăng nhập quyền quản trị mở màn hình Danh sách phiên họp `/admin/meetings`.
-2. Bấm thao tác chuyển trang / lọc lưới dữ liệu phiên họp.
-3. Bắt request mạng gửi về `odata/Meetings`.
-
-**Mong đợi:** API trả về HTTP 200 kèm danh sách dữ liệu phiên họp hợp lệ.
-
-**Thực tế:** Endpoint `odata/Meetings` trả về liên tiếp 5 mã lỗi **HTTP 400 (Bad Request)**, khiến lưới hiển thị 0 dòng.
-
-**Phép đo:** `https://hopkhonggiay.ddns.net/admin/meetings` · commit `cf338ca` · 2026-10-19T06:38:36.920Z.
-**Case:** `HKG_DSP_37` · **Bằng chứng:** `projects/HKG/results/w2-dsp-rest-2026-10-19T06-38-36/evidence/HKG_DSP_37/HKG_DSP_37__ket-qua.png`.
-
----
-
-### REMOTE-7f4849b-L-15 · [Trang chủ / Quản lý tài khoản] Truy cập trang thông tin tài khoản /Account/Manage trả về lỗi HTTP 500
-
-**Luật:** E-05 Application Bug · QA ghi nhận ngày 19/10/2026
-
-**Tái hiện:**
-1. Đăng nhập tài khoản người dùng (vd: `chu_tri`, `admin_A`).
-2. Mở đường dẫn trang quản lý thông tin tài khoản: `https://hopkhonggiay.ddns.net/Account/Manage`.
-3. Quan sát phản hồi mạng và giao diện hiển thị.
-
-**Mong đợi:** Trang Quản lý tài khoản cá nhân (My profile / My account) hiển thị thông tin hợp lệ, phản hồi HTTP 200 OK.
-
-**Thực tế:** Endpoint `/Account/Manage` trả về mã lỗi **HTTP 500 (Internal Server Error)**, giao diện không tải được thông tin tài khoản.
-
-**Phép đo:** `https://hopkhonggiay.ddns.net/Account/Manage` · commit `5823431` · 2026-10-19T10:53:05.109Z.
-**Case:** `HKG_TCH_16` · **Bằng chứng:** `projects/HKG/results/w7-tch-rest-2026-10-19T10-53-05/`.
-
 ### L-74 · [Tạo phiên họp - Gửi Email] Báo lỗi Tiêu đề email trống ngay khi bật Gửi Email, trước khi Lưu
 
 **Hồ sơ:** EARLY-VALIDATION-EMAIL-20261020
@@ -203,35 +67,13 @@ HKG_GME_93: {"url":"https://hopkhonggiay.ddns.net","runId":"202610131456","commi
 
 **Bằng chứng:** results/early-validation-1792489948743/RESULT.json (ID phien-doi-lua-chon-1) · phien-doi-lua-chon-1.png cùng thư mục.
 
-**Giới hạn:** DOM ghi nhận Tiêu đề email không được để trống ngay sau bật. Ảnh đính kèm cho thấy Gửi Email đã bật nhưng chưa cuộn tới trường Tiêu đề email; bằng chứng thông báo nằm trong DOM của RESULT.json, không khẳng định ảnh hiển thị thông báo đó. Lượt đo đã đổi Chuẩn bị tài liệu trước thao tác Gửi Email. Lỗi Tiêu đề phiên ngay khi mở là #8367/#8005, khác trường Tiêu đề email, không log lại lỗi cũ. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
+**Giới hạn:** DOM ghi nhận Tiêu đề email không được để trống ngay sau bật. Ảnh đính kèm cho thấy Gửi Email đã bật nhưng chưa cuộn tới trường Tiêu đề email; bằng chứng thông báo nằm trong DOM của RESULT.json, không khẳng định ảnh hiển thị thông báo đó. Lượt đo đã đổi Chuẩn bị tài liệu trước thao tác Gửi Email. Lỗi Tiêu đề phiên ngay khi mở là #8367/#8005 (đã closeout 08/12), khác trường Tiêu đề email, không log lại lỗi cũ. Không có video/trace; không tạo bản ghi hoặc fixture cần dọn.
 
 **ADO:** [#8424](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8424) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đính kèm ảnh; giới hạn ảnh ghi trong mô tả.
 
 **Recheck 25/11/2026 (verify-bug):** Email nằm trong collapse «Cấu hình nâng cao › Giấy mời và thông báo». Bật «Gửi Email thông báo» trước Lưu → **không** báo «Tiêu đề email…» sớm. `HKG_EARLY_8424` ×3 **PASS**. Evidence: `results/probe-8424-email-2026-11-25T11-25-20` · `…T11-39-07` · `…T11-46-00`. **VERIFIED** — chờ regression.
 
 **Recheck 26/11/2026 (verify-bug):** `HKG_EARLY_8424` ×3 **PASS** — bật Gửi Email, không báo tiêu đề sớm. Evidence: `results/probe-8424-email-2026-11-26T04-01-04` · `…T04-01-21` · `…T04-01-37`. **VERIFIED** — chờ QA duyệt regression; chưa xoá mục / đóng ADO.
-
-### L-75 · [Thư viện tài liệu] Lưới chỉ hiển thị một phần dòng và dữ liệu tràn khỏi khung
-
-**Case:** HKG_TVT_20 · **Phân loại:** Application Bug · QA đã cho phép log các lỗi còn lại sau đối chiếu actual/expected ngày 21/10/2026.
-
-**Mong đợi:** Theo HKG_TVT_20: thanh công cụ, cây và lưới không vỡ/chồng chữ khi zoom 80%/200%; cho phép menu … hoặc cuộn. Dữ liệu phải hiển thị trong khung lưới, không bị cắt một phần dòng/tràn ra ngoài đường viền.
-
-**Thực tế:** Bố cục lưới bị cắt ở cả 100%, 80% và 200%. Vùng thân lưới .e-content lần lượt cao 21/25/28 CSS px, nhỏ hơn chiều cao dòng 52/53.44/65 CSS px; nội dung dòng tràn ra ngoài đường viền lưới, không hiển thị trọn dòng. Ở 200% menu … mở được, hộp Thư mục mở/đóng được và có thể cuộn/focus ô tìm/truy cập dòng; không kết luận mất chức năng hoặc không cuộn được. Browser độc lập ở 100% tái hiện cùng bố cục; stylesheet tải đủ, không có requestfailed. Không quy lỗi chỉ cho zoom 200%.
-
-**Tái hiện:** Đăng nhập admin_A, mở Thư viện tài liệu. → Mở Thư viện cá nhân → Tài liệu của tôi. → Quan sát khung lưới ở 100%; đặt browser zoom 80% rồi 200%. → Mở menu …, mở/đóng hộp Thư mục; cuộn xuống lưới và quan sát nội dung dòng so với đường viền.
-
-**Dấu vân tay:** https://hopkhonggiay.ddns.net · stag · admin_A · app-CpUiujqk.js · 2026-10-21T04:18:09.749Z · native zoom chrome.tabs.getZoom và devicePixelRatio.
-
-**Bằng chứng:** results/qa3-closeout-20261021/failure-bundle.json; results/recheck-qa3-2026-10-21T04-18-09-749Z/RESULT.json; ảnh zoom-200-doi-chung-dong.png, zoom-200-menu.png, normal-browser-100.png và TVT_20-ZOOM.json cùng thư mục nguồn.
-
-**Kiểm trùng:** ADO theo HKG_TVT_20 không có; các ticket chứa lưới/cắt đã đọc, không cùng triệu chứng (21/10/2026). MCP sai org trả401; gọi client với org bpn25106 theo bug-routing.yml thành công, không đổi credential.
-
-**ADO:** [#8441](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8441) · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · QA xác nhận log 22/10/2026. Lịch sprint trong repo không có ngày 22/10; dùng sprint HKG đã xác nhận trước đó. Kiểm trùng title HKG_TVT_20: 0 ticket. Ảnh giữ cục bộ.
-
-**Giới hạn:** Có ảnh/DOM/native zoom và browser đối chứng; chưa có video/trace. Không suy nguyên nhân CSS; chỉ xác nhận triệu chứng bố cục. Không tạo dữ liệu ở TVT_20.
-
----
 
 ### L-77 · [Phòng họp] Esc và click ngoài form đã nhập không hỏi xác nhận
 
@@ -280,6 +122,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8458](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8458) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đọc lại title và priority.
 
+**Recheck 08/12/2026 (verify-bug):** witness `HKG_TVT_02` PASS · `HKG_TVT_41` **FAIL** — TM-A vẫn hiện `Cấp 2.pdf`. **REOPEN** (cùng triệu chứng). Evidence: `results/w6-tvt-p2-2026-12-08T03-21-44/evidence/HKG_TVT_41/`.
+
 ---
 
 ### L-81 · [Thư viện tài liệu] Hủy duyệt không cập nhật trạng thái trên thư viện dùng chung
@@ -300,6 +144,26 @@ Không tạo ticket mới.
 
 **ADO:** [#8459](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8459) · Priority 3 · iteration eCabinet\Features\Sprint 34-2026 form 17-8 to 21-8 · đã đọc lại title và priority.
 
+**Recheck 08/12/2026 (verify-bug):** witness TVT_02 PASS · sau «Hủy duyệt» vẫn `popup «»` / `thông báo «»`; tệp **còn** ở dùng chung (khác gốc: trước mất khỏi dùng chung). Kỳ vọng BUG-LIST chưa đạt. **REOPEN**. Evidence: `results/w6-tvt-p2-2026-12-08T03-32-36/evidence/HKG_TVT_86/`.
+
+---
+
+### L-84 · [Phiên họp / Loại phiên họp] Trường chỉ gồm ký tự rộng bằng 0 (ZWSP) vẫn lưu được
+
+**Phân loại:** Application Bug · QA chốt 26/10/2026, Priority 3 · bổ sung case 04/12/2026.
+
+**Case:** HKG_TSP_41, HKG_LPH_80
+
+**Tái hiện:** 1. Đăng nhập admin_A. 2. Thêm phiên họp (TSP) hoặc loại phiên họp (LPH). 3. Nhập tiêu đề/tên chỉ gồm ký tự rộng bằng 0 (U+200B) hoặc khoảng trắng đặc biệt. 4. Lưu.
+
+**Mong đợi:** Trường để toàn khoảng trắng / ZWSP phải báo lỗi và không lưu (D-80).
+
+**Thực tế:** TSP_41: NBSP bị chặn; ZWSP lưu thành công. LPH_80: OBSERVED lịch sử cùng nhóm khoảng trắng đặc biệt — QA 04/12 gắn L-84.
+
+**Bằng chứng:** results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_41/HKG_TSP_41__ket-qua.png · results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json
+
+**ADO:** [#8466](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8466) · Priority 3.
+
 ---
 
 ### L-95 · [Màn chờ] Thông báo không kèm lý do vắng
@@ -318,6 +182,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8485](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8485) · Priority 3 · state To Do · đã đọc lại lúc tạo.
 
+**Recheck 08/12/2026 (verify-bug):** chuông `admin_A` vẫn không có lý do vắng (chỉ greeting). Runner `BLOCKED/SPEC`; so BUG-LIST → **REOPEN**. Witness MC_52/MC_18 cũng FAIL (luồng MC lệch). Evidence: `results/wave3-mc-p1-rerun-2026-12-08T03-34-38/evidence/HKG_MC_56/`.
+
 ---
 
 ### L-101 · [Phòng họp] Tới giờ kết thúc mà nội dung không tự kết thúc
@@ -335,6 +201,8 @@ Không tạo ticket mới.
 **Dấu vân tay:** https://hopkhonggiay.ddns.net · 12/10/2026 · results/wave3-dh-timer-2026-10-12T12-30-18.
 
 **ADO:** [#8495](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8495) · Priority 3 · state To Do · đã đọc lại lúc tạo.
+
+**Recheck 08/12/2026:** chứng nhân `HKG_DHP_20` **FAIL** (không cảnh báo). Case gốc RECORDED: phiên=3 · nội dung=[2] (giống triệu chứng). → **BLOCKED**. `results/verify-rft-p3-20261208/VERIFY-8495.*`
 
 ---
 
@@ -355,6 +223,8 @@ Không tạo ticket mới.
 **Bằng chứng:** results/w4-qtp-a-2026-10-21T05-31-52/evidence/HKG_QTP_10/HKG_QTP_10__da-huy.png
 
 **ADO:** [#8503](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8503) · Priority 3 · state To Do · đã đọc lại lúc tạo.
+
+**Recheck 08/12/2026:** sau UI Hủy phiên họp (status=4) panel vẫn còn **Duyệt, Từ chối**. → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-8503.*`
 
 ---
 
@@ -378,21 +248,31 @@ Không tạo ticket mới.
 
 **ADO:** [#8512](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8512) · Sprint 34 do QA xác nhận; đã đính kèm ảnh vùng lỗi và DOM.
 
+**Recheck 08/12/2026:** `HKG_MP_66` **REOPEN** — witness create+list PASS; Sao chép + tiêu đề trùng → toast vẫn bị `ant-modal-wrap` che (`inViewport=false`, `topIsWrap=true`, z=1). Evidence: `results/verify-rft-p4-20261208/probe-mp66-2026-12-08T04-38-01`.
+
 ---
 
-### L-118 · [Đăng nhập] Tên có khoảng trắng đầu/cuối không trim — **Trung bình**
+### L-114 · [Diễn biến] Từ chối đăng ký phát biểu khi để trống lý do vẫn cho qua — **VERIFIED**
 
-**Luật:** H-02 · D-31 R-8 / Q-HKG-235 · QA 28/10/2026
+**Luật:** H-02 · D-98 · L-114/#8516
 
-**Tái hiện:** Đăng nhập `thanh_vien` với khoảng trắng đầu/cuối quanh tên + mật khẩu đúng.
+**Recheck 25/11/2026 + verify-bug 07/12/2026:** `HKG_DBP_58` **PASS** — trống lý do bị chặn, số đăng ký không giảm. Evidence: `results/wave3-db-rerun-2026-12-07T04-27-45`. REOPEN lúc đóng RECORDED (thiếu đo) là nhầm → đóng lại Done.
 
-**Mong đợi:** Cắt khoảng trắng rồi vào app.
+**Case:** `HKG_DBP_58` · **Chạy lại:** `ONLY=HKG_DBP_58,HKG_DBP_61 node --use-system-ca projects/HKG/run-wave3-db.js`
 
-**Thực tế:** Invalid username or password — không vào.
+**ADO:** [#8516](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8516) · **Done**
 
-**Case:** `HKG_DN_17`
+---
 
-**ADO:** [#8520](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8520)
+### L-115 · [Diễn biến] Từ chối đăng ký nhưng số đăng ký không giảm — **VERIFIED**
+
+**Luật:** H-02 · D-98 · L-115/#8517
+
+**Recheck 25/11/2026 + verify-bug 07/12/2026:** `HKG_DBP_61` **PASS** — từ chối (lý do dài) → bộ đếm giảm. Evidence: `results/wave3-db-rerun-2026-12-07T04-27-45`. REOPEN lúc đóng RECORDED là nhầm → đóng lại Done.
+
+**Case:** `HKG_DBP_61` · **Chạy lại:** `ONLY=HKG_DBP_58,HKG_DBP_61 node --use-system-ca projects/HKG/run-wave3-db.js`
+
+**ADO:** [#8517](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8517) · **Done**
 
 ---
 
@@ -423,6 +303,8 @@ Không tạo ticket mới.
 **Recheck 01/12/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân PASS 403: `PLQ_117`, `PLP_59`, `PLP_60`. Case gốc **FAIL** giữ HTTP **200**: **PLP_62**, **PLP_63** — **giống** 26/11. Evidence: `results/security-lane-2026-12-01T08-47-29`. **REOPEN**.
 
 **Recheck 03/12/2026 (security lane):** chứng nhân PASS 403: PLQ_117/118, PLB_34/72/73, PLP_59/60. **FAIL** giữ HTTP **200**: **PLP_62**, **PLP_63**. Evidence: `results/security-lane-2026-12-03T03-53-22`.
+
+**Recheck 07/12/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân PASS 403: `PLQ_117`, `PLB_34/72/73`, `PLP_59/60`. Case gốc **FAIL** giữ HTTP **200** (giống 03/12): **PLP_62**, **PLP_63**. Evidence: `results/security-lane-2026-12-07T10-14-56` · `…T10-18-52` · `results/verify-rft-p2-20261207/VERIFY-8523.md`. **REOPEN**.
 
 ---
 
@@ -478,41 +360,28 @@ Không tạo ticket mới.
 
 ---
 
-### L-142 · [Phiên họp] UI Tạo mới lệch Revamp (footer, giấy mời, empty-state) — **Trung bình**
-
-**Luật:** E-05 Application Bug · H-02 QA xác nhận 2026-11-17 (kéo khỏi Task/Requirement → Issue/Bug)
-
-**Tái hiện:**
-1. Login `admin_A` → `/admin/meetings/new`
-2. Đối chiếu mockup `Tạo mới phiên họp – Revamp UI.html`
-3. Kiểm footer, cuối form Thông tin, empty-state Khách mời / Người hỗ trợ, breadcrumb
-
-**Mong đợi:** Khớp Revamp — breadcrumb `Phiên họp > Tạo mới`; footer Đóng · Lưu nháp · Gửi duyệt · Công bố + «Chưa lưu thay đổi»; block Danh sách giấy mời; empty «Chọn Khách mời / Người hỗ trợ».
-
-**Thực tế:** LIVE thiếu breadcrumb + block giấy mời; nút **Lưu** (không phải Lưu nháp); không có «Chưa lưu thay đổi»; empty «Chưa có khách mời / người hỗ trợ»; thứ tự footer khác design.
-
-**Evidence:** `results/compare-web-first-revamp-2026-11-17T08-36-09/` · `results/compare-create-alltabs-20261117/`
-
-**ADO:** [#8702](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8702) · type **Issue** (Bug category eCabinet; project không có type tên Bug) · state To Do · assign Huy Hoàng Phạm · **không còn parent Requirement** (đã đổi Task→Issue)
-
----
-
 ### L-143 · [App] UI lịch/Phiên họp lệch Revamp mobile (nav, card, filter, FAB) — **Trung bình**
 
 **Luật:** E-05 Application Bug · H-02 QA yêu cầu log Issue riêng 2026-11-17 (tách khỏi #8702 web)
 
 **Tái hiện:**
-1. MuMu · package `com.qc.vpso.ecabinet` v1.0.0 · mở app (đã login)
+1. MuMu · package `com.qc.meeting_management_mobile` v1.0.0 (BUG-LIST cũ ghi `com.qc.vpso.ecabinet`) · mở app (đã login)
 2. Vào lịch / Phiên họp — xem Tháng · Tuần · Ngày · danh sách
 3. Đối chiếu frame Mobile trong `Tạo mới phiên họp – Revamp UI.html`
 
 **Mong đợi:** Bottom nav 4 tab (Phiên họp · Tài liệu · Thông báo · Cá nhân); header «Lịch phiên họp»; card có tag loại + trạng thái dot + meta đầy đủ; list có search/chip/FAB +.
 
-**Thực tế:** Nav 5 tab (Trang chủ · Thông báo · FAB camera · Thư viện · Cá nhân); thiếu tiêu đề «Lịch phiên họp»; card «Cá nhân/Hoàn thành»; thiếu search, chip trạng thái, FAB +.
+**Thực tế:** Nav 5 tab (Trang chủ · Thông báo · Phiên họp · Thư viện · Cá nhân); thiếu tiêu đề «Lịch phiên họp»; thiếu search/chip/FAB +.
 
 **Evidence:** `results/compare-mumu-revamp-2026-11-17T08-59-37/` · **Related web:** #8702
 
-**ADO:** [#8703](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8703) · Issue · To Do · Sprint 34 · related #8702
+**Recheck 07/12/2026 (verify-bug RFT P2):** **BLOCKED TOOL** — không có MuMu / adb trong session.
+
+**Recheck 08/12/2026 (verify-bug RFT P2):** MuMu `127.0.0.1:16384` + probe `probe-8703-mumu.cjs` ×3 → **REOPEN** — nav vẫn 5 tab Trang chủ/Thông báo/Phiên họp/Thư viện/Cá nhân; không header «Lịch phiên họp»; không Tài liệu tab Revamp. Evidence: `results/verify-rft-p2-20261207/evidence-8703-2026-12-08T05-00-41/` · `VERIFY-8703.*`
+
+**ADO:** [#8703](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/eCabinet/Features/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8703) · Issue · Sprint 34 · related #8702
+
+**Chạy lại:** `node projects/HKG/results/verify-rft-p2-20261207/probe-8703-mumu.cjs`
 
 ---
 
@@ -523,6 +392,10 @@ Không tạo ticket mới.
 **Remeasure 03/12/2026 (B02):** `HKG_TLT_115` FAIL «Còn input khoảng trắng»; `HKG_TLT_119` FAIL «nhóm Mat đã mất, file không về nhóm gốc». Evidence: `results/full-tl-d102-2026-12-03T02-56-29/`. `HKG_TLC_116` lượt này BLOCKED TOOL (select chuẩn bị tìm thấy nhưng `not visible`) — chưa chấm lại vế thiếu ô.
 
 **Recheck 03/12/2026 (verify-bug RFT P2):** Witness `HKG_TLC_117` PASS. Scope **REOPEN** — `TLT_115` FAIL (tên trắng); `TLT_119` FAIL (sau xóa Mat, `valid_pdf_1KB.pdf` còn trong RootGroupName — giống triệu chứng file về gốc); `TLC_116` BLOCKED (ô chuẩn bị không visible). Evidence: `results/full-tl-d102-2026-12-03T03-06-23/` · `results/verify-rft-p2-20261203/VERIFY-8724.*`
+
+**Recheck 07/12/2026 (verify-bug RFT P2):** Witness `HKG_TLC_117` PASS. Scope **BLOCKED** — `TLT_115` PASS 3/3; `TLT_119`/`TLC_116` TOOL/DATA. Evidence: `results/verify-rft-p2-20261207/VERIFY-8724.*` (lượt 07/12).
+
+**Recheck 08/12/2026 (tool/fixture):** `fillGroupName` không bấm shell Lưu; `ensureOnEditForm`; TLC_116 assert ô chuẩn bị. Scope **REOPEN** — `TLT_115` PASS; `TLC_116` PASS 3/3; **`TLT_119` FAIL** (sau xóa Mat file còn RootGroup — giống product 03/12). Evidence: `results/verify-rft-p2-20261207/VERIFY-8724.*`
 
 **Tái hiện:** 1) TLT_115: tên toàn khoảng trắng. 2) TLT_119: xóa nhóm có file → file còn ở Tài liệu chung. 3) TLC_116: tắt Tự động duyệt → không thấy «Cá nhân/Đơn vị chuẩn bị».
 
@@ -574,7 +447,11 @@ Không tạo ticket mới.
 
 **ADO:** #8765 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8765
 
-**Recheck 01/12/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân PASS (chu_tri Start + TV vote). Setup ủy quyền OK (`delegates=1`, B Đồng ý). **FAIL** giống lần log: M1 A `POST /api/survey-response` **200** + `POST /api/MeetingEvent` **200** (B vote cũng 200); M2 A `StartMeeting` **200** status=2 và `EndMeeting` **200** status=3. Evidence: `results/wave3-uq-a-vote-chair-2026-12-01T09-03-25`. **REOPEN** — fix commit `4ee007733` chưa ăn / chưa deploy BE đúng môi trường.
+**Recheck 01/12/2026 (verify-bug):** hệ `imeeting.ddns.net`. Chứng nhân PASS. **FAIL** M1 A vote/MeetingEvent **200**; M2 A Start/End **200**. Evidence: `results/wave3-uq-a-vote-chair-2026-12-01T09-03-25`. **REOPEN**.
+
+**Recheck 07/12/2026:** **BLOCKED** — witness vote **404** (admin `survey/run` 403 → survey chưa chạy). Evidence: `VERIFY-8765.*` (lượt 07/12).
+
+**Recheck 08/12/2026 (tool fix):** `runSurveyLinked()` dùng **chu_tri** `PUT /api/survey/run` (admin 403). Witness PASS (vote 200). Case gốc **REOPEN** — M1 A vote **403** nhưng A MeetingEvent **200**; M2 A Start/End **200** st=2/3 (A vẫn điều khiển). Evidence: `results/wave3-uq-a-vote-chair-2026-12-08T04-36-08/` · `VERIFY-8765.*`
 
 ---
 
@@ -591,6 +468,32 @@ Không tạo ticket mới.
 **Technical Evidence:** QA observe 27/11 · Staging
 
 **ADO:** #8825 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8825
+
+---
+
+### L-154 · [Quản lý phiên họp] Mời nhóm thiếu chọn thành viên và Xem trước hiện dấu gạch — **CAO**
+
+**Khôi phục sổ** (ADO đã có; mất mục trong BUG-LIST hiện tại). Liên quan `HKG_MOI_12…15`, `HKG_MOI_57`.
+
+**Tái hiện:** Thêm nhóm vào thành phần → xem control chọn TV → Xem trước.
+
+**Mong đợi:** Có chọn TV trong nhóm; xem trước liệt kê nhóm + TV đã chọn (không chỉ «-»).
+
+**Recheck 07/12/2026:** `HKG_MOI_57` **FAIL** (`hasMembers=false`) — `results/wave3-d105-moi-rest-2026-12-07T04-19-38/evidence/HKG_MOI_57/`. Chọn nhóm được; thiếu TV trên preview. Còn mở.
+
+**ADO:** [#8829](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8829)
+
+---
+
+### L-155 · [Quản lý phiên họp] Khi mời nhóm vào phiên không hiển thị mã nhóm — **Trung bình**
+
+**Khôi phục sổ** · Q-HKG-279 / D-105 · `HKG_MOI_58`.
+
+**Mong đợi:** Picker / Xem trước hiện mã nhóm kèm tên.
+
+**Recheck 07/12/2026:** `HKG_MOI_58` **PASS** — picker hiện mã kèm tên. Chờ QA verify/đóng #8830.
+
+**ADO:** [#8830](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8830)
 
 ---
 
@@ -616,6 +519,8 @@ Không tạo ticket mới.
 
 **Recheck 02/12/2026:** chứng nhân `HKG_MOI_45` PASS. Case gốc `HKG_MOI_40` **FAIL** — `hasInOu=true` · `hasOutsider=true` (drawer «Ủy quyền thay mặt cá nhân»; D=`QA-AUTOTEST Khách mời` ∈ DV_08, không ∈ fixture ĐV X). Triệu chứng **giống** 27/11 (`noOutsider`). Fix `2a84a2e55` (lọc đại diện ĐV) chưa ăn trên đường đo case gốc / chưa thấy nút «Ủy quyền đại diện đơn vị» (fixture ĐV role Lãnh đạo userCount=0). Evidence: `results/probe-8832-moi40-2026-12-02T04-14-11` · `results/probe-8832-moi40-2026-12-02T04-05-01` (witness). → **REOPEN**.
 
+**Recheck 07/12/2026 (verify-bug RFT P2):** chứng nhân `HKG_MOI_45` PASS. Case gốc `HKG_MOI_40` **FAIL** — `hasInOu=true` · `hasOutsider=true` (drawer «Ủy quyền thay mặt cá nhân»; D=`QA-AUTOTEST Khách mời`). Triệu chứng **giống** 02/12. Evidence: `results/probe-8832-moi40-2026-12-07T10-30-28` · `results/verify-rft-p2-20261207/VERIFY-8832.*`. → **REOPEN**.
+
 ---
 
 ### L-159 · [Quản lý phiên họp] Chỉ mời Nhóm — Trưởng ĐV (không ∈ nhóm) vẫn nhận lịch/TB — **CAO**
@@ -635,6 +540,8 @@ Không tạo ticket mới.
 **Technical Evidence:** `HKG_MOI_44` · cùng batch P1 08-06-36
 
 **Recheck 03/12/2026:** `HKG_MOI_44` **FAIL** lại — `calA=true` · `calTruong=true` · `bellTruong=true`. Evidence: `results/wave3-d105-moi-gap-p1-rerun-2026-12-03T02-57-18/evidence/HKG_MOI_44/`.
+
+**Recheck 07/12/2026 (verify-bug RFT P2):** chứng nhân `HKG_MOI_45` PASS. Case gốc `HKG_MOI_44` **FAIL** — `calA=true` · `calTruong=true` · `bellTruong=true` (**giống** 03/12). Evidence: `results/wave3-d105-moi-gap-p1-rerun-2026-12-07T10-32-06/` · `results/verify-rft-p2-20261207/VERIFY-8833.*`. → **REOPEN**.
 
 **ADO:** #8833 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8833
 
@@ -658,6 +565,8 @@ Không tạo ticket mới.
 
 **Recheck 03/12/2026:** `HKG_MOI_47` **FAIL** lại — gỡ A khỏi nhóm nguồn: `calBefore=true` · `calAfter=true` (`afterGone=false`). Batch: `results/wave3-d105-moi-gap-p1-rerun-2026-12-03T02-57-18/`.
 
+**Recheck 07/12/2026 (verify-bug RFT P2):** chứng nhân `HKG_MOI_45` PASS. Case gốc `HKG_MOI_47` **FAIL** — `calBefore=true` · `calAfter=true` · `ui=saved` (**giống** 03/12). Evidence: `results/wave3-d105-moi-gap-p1-rerun-2026-12-07T10-34-05/` · `results/verify-rft-p2-20261207/VERIFY-8834.*`. → **REOPEN**.
+
 **ADO:** #8834 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8834
 
 ---
@@ -677,24 +586,6 @@ Không tạo ticket mới.
 **ADO:** #8514 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8514
 
 **Ghi chú sync:** Created 2026-10-28 bởi Ngô Hoài; assigned Bùi Hương. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-162 · [Quản lý phiên họp] Không hiển thị danh sách đối tượng khi mở chức năng tìm kiếm nâng cao tại Thành phần tham gia mặc định — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Ready For Test · Priority 2
-
-**Tái hiện:** Module: Quản lý phiên họp → Loại phiên họp → Sửa loại phiên họp Truy cập màn hình Quản lý phiên họp → Loại phiên họp. Chọn sửa một loại phiên họp bất kỳ. Tại mục Thành phần tham gia mặc định, click vào một trong các trường: Chủ trì, Thư ký, Người tham gia, Khách mời hoặc Người hỗ trợ. Chọn chức năng tìm kiếm nâng cao. Quan sát giao diện Thêm thành phần tham dự.
-
-**Mong đợi:** Khi mở chức năng tìm kiếm nâng cao, hệ thống hiển thị đầy đủ danh sách đối tượng có thể lựa chọn. Người dùng có thể tìm kiếm theo từ khóa và lọc theo các tab Tất cả, Đơn vị, Nhóm. Người dùng có thể lựa chọn và thêm đối tượng vào đúng trường thành phần tham gia mặc định tương ứng.
-
-**Thực tế:** Hệ thống mở panel Thêm thành phần tham dự. Tại tab Tất cả, danh sách đối tượng không hiển thị dữ liệu, chỉ hiển thị thông báo "Không tìm thấy giá trị tương ứng". Người dùng không thể tìm kiếm và lựa chọn thành phần tham dự từ danh sách.
-
-**Case:** `HKG_LT_8726` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8726 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8726
-
-**Ghi chú sync:** Created 2026-11-19 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
 
 ---
 
@@ -732,23 +623,7 @@ Không tạo ticket mới.
 
 **Ghi chú sync:** Created 2026-11-26 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
 
----
-
-### L-165 · [Giấy mời họp] Dropdown hiển thị giá trị không hợp lệ (undefined0, undefined5) tại Popup Đoạn văn — **Thấp**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: To Do · Priority 4
-
-**Tái hiện:** Module: Quản lý phiên họp → Giấy mời họp → Công cụ soạn thảo → Đoạn văn Truy cập chức năng Tạo mới giấy mời họp. Chọn công cụ Đoạn văn. Quan sát các Dropdown tại tab Thụt lề và Khoảng cách.
-
-**Mong đợi:** Các Dropdown phải hiển thị đúng giá trị và đơn vị tương ứng theo cấu hình định dạng văn bản. Không được xuất hiện các giá trị undefined hoặc dữ liệu không hợp lệ.
-
-**Thực tế:** Một số Dropdown hiển thị giá trị không hợp lệ như 0undefined0 , 0undefined5 (theo nội dung hiển thị trên ảnh), thay vì giá trị định dạng có ý nghĩa.
-
-**Case:** `HKG_LT_8798` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8798 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8798
-
-**Ghi chú sync:** Created 2026-11-26 bởi Phuong; assigned Minh Nguy. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
+**Recheck 08/12/2026 (verify-bug RFT P4):** witness StartMeeting PASS · gốc **FAIL** — DOM overlap + screenshot trên Chèn bảng («Số hàng» đè viền) và Chèn siêu liên kết («Địa chỉ»/«Văn bản mẹo màn hình»). Triệu chứng **giống** BUG-LIST. → **REOPEN**. Evidence: `results/verify-rft-p4-20261208/probe-lt-p4-2026-12-08T04-46-51` · `VERIFY-8797.*`
 
 ---
 
@@ -769,24 +644,6 @@ Không tạo ticket mới.
 **ADO:** #8803 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8803
 
 **Ghi chú sync:** Created 2026-11-26 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-168 · [Biểu mẫu] Không hiển thị nội dung biểu mẫu PDF khi mở chức năng thiết kế — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Ready For Test · Priority 2
-
-**Tái hiện:** 1. Chức năng: Quản lý hệ thống → Biểu mẫu → Thiết kế biểu mẫu PDF. 2. Mô tả lỗi: Biểu mẫu PDF đã được tải lên và hiển thị nội dung bình thường khi mở chức năng xem trước. Tuy nhiên, khi người dùng mở chức năng thiết kế biểu mẫu, hệ thống không hiển thị nội dung PDF trên vùng thiết kế, mặc dù các trường thông tin cấu hình vẫn hiển thị ở thanh công cụ bên trái. 3. tái hiện: Truy cập Quản lý hệ thống → Biểu mẫu. Chọn biểu mẫu có định dạng PDF. Mở xem trước để kiểm tra nội dung biểu mẫu. Đóng xem trước và mở chức năng thiết kế biểu mẫu. Quan sát vùng thiết kế. 4.
-
-**Mong đợi:** Khi mở chức năng thiết kế biểu mẫu PDF, hệ thống cần tải và hiển thị đầy đủ nội dung PDF trên vùng thiết kế, cho phép người dùng thao tác thiết kế, bố trí và liên kết các trường thông tin vào biểu mẫu theo chức năng được hỗ trợ.
-
-**Thực tế:** Khi mở xem trước, file PDF hiển thị đầy đủ nội dung. Khi mở chức năng thiết kế, vùng thiết kế bị trắng, không hiển thị nội dung PDF. Danh sách các trường thông tin có thể thêm vẫn hiển thị ở thanh công cụ bên trái. 5.
-
-**Case:** `HKG_LT_8822` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8822 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8822
-
-**Ghi chú sync:** Created 2026-11-27 bởi Phuong; assigned Phuong. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
 
 ---
 
@@ -844,24 +701,6 @@ Không tạo ticket mới.
 
 ---
 
-### L-172 · [Phiên họp] Hiển thị sai tên và ảnh đại diện người phát biểu – hiển thị thông tin của Chủ trì thay vì Thư ký — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
-
-**Tái hiện:** Module: Phiên họp đang diễn ra → Diễn biến Đăng nhập tài khoản A có vai trò Thư ký trong phiên họp và được phân quyền duyệt tài liệu. Đăng nhập tài khoản B (admin – Chủ trì) trên một trình duyệt khác. Tham gia cùng một phiên họp bằng cả hai tài khoản. Sử dụng tài khoản A để gửi nội dung phát biểu trong mục Diễn biến. Quan sát tên và ảnh đại diện hiển thị tại nội dung vừa gửi.
-
-**Mong đợi:** Hệ thống phải hiển thị đúng tên và ảnh đại diện của tài khoản thực tế gửi nội dung phát biểu (tài khoản A – Thư ký).
-
-**Thực tế:** <như video> Khi tài khoản A (Thư ký) phát biểu, hệ thống lại hiển thị tên và ảnh đại diện của tài khoản B (admin – Chủ trì), không đúng với tài khoản thực hiện thao tác.
-
-**Case:** `HKG_LT_8867` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8867 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8867
-
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
 ### L-173 · [Phiên họp] Danh sách ghi chú chưa hiển thị thông tin người tạo, thời gian tạo và sắp xếp sai thứ tự — **Trung bình**
 
 **Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 3
@@ -878,133 +717,25 @@ Không tạo ticket mới.
 
 **Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
 
----
-
-### L-174 · [Phiên họp] Vẫn cho phép thêm/sửa nội dung phát biểu sau khi đã kết thúc phát biểu — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
-
-**Tái hiện:** Module: Phiên họp đang diễn ra → Diễn biến → Đăng ký phát biểu Đăng nhập bằng tài khoản người tham gia (ví dụ: Trang), không phải Chủ trì. Truy cập phiên họp đang diễn ra. Thực hiện đăng ký phát biểu và chờ Chủ trì duyệt. Trong khi phát biểu đang được duyệt, thực hiện thêm hoặc chỉnh sửa nội dung phát biểu. Sau khi Chủ trì cho phép phát biểu, thực hiện kết thúc phát biểu. Quan sát các nút thao tác trên nội dung phát biểu sau khi kết thúc.
-
-**Mong đợi:** Khi phát biểu đang chờ duyệt: Không cho phép chỉnh sửa nội dung nếu chưa được duyệt (theo trạng thái hiện tại). Khi phát biểu đã được duyệt và đang diễn ra: Cho phép người tham gia thêm/sửa nội dung phát biểu. Khi phát biểu đã kết thúc: Ẩn các nút Thêm (+) và Sửa (✎) , không cho phép thêm hoặc chỉnh sửa nội dung phát biểu đã kết thúc.
-
-**Thực tế:** <như video> Sau khi người tham gia kết thúc phát biểu, hệ thống vẫn hiển thị các nút Thêm (+) và Sửa (✎) trên nội dung phát biểu, cho phép người dùng tiếp tục thay đổi nội dung.
-
-**Case:** `HKG_LT_8870` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8870 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8870
-
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
+**Recheck 08/12/2026:** witness StartMeeting PASS · không mở được panel Ghi chú (TOOL). → **BLOCKED**. `results/verify-rft-p3-20261208/VERIFY-8869.*`
 
 ---
 
-### L-175 · [Biểu quyết] Lỗi 403 Forbidden khi Chủ trì phiên họp (khác người tạo phiếu) thực hiện thao tác bắt đầu chạy phiếu biểu quyết — **CAO**
+### L-176 · [Phòng họp] Chưa sửa gì nhưng đóng popup thì hiện confirm — **Trung bình**
 
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
+**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: To Do · Priority 3 (INVENTORY)
 
-**Tái hiện:** Module: Biểu quyết / Phiên họp 1. Mô tả lỗi Khi một phiếu biểu quyết được tạo bởi người điều hành A, sau đó được thêm vào phiên họp do người khác (B) chủ trì. Khi B thực hiện thao tác "Bắt đầu chạy phiếu", hệ thống hiển thị toast thông báo "Rejected" và request lên server bị trả về lỗi 403 Forbidden. 2. tái hiện Đăng nhập bằng tài khoản A (Người điều hành). Tạo mới một phiếu biểu quyết (ví dụ: nội dung "a"), trạng thái Hoạt động. Thêm phiếu biểu quyết này vào một phiên họp đang diễn ra. Đăng nhập bằng tài khoản B (Chủ trì phiên họp) và tham gia vào phiên họp chứa phiếu trên. Tại tab Biểu quyết, nhấn nút để Bắt đầu chạy phiếu (Start Voting). Quan sát kết quả trên giao diện và Network Tab. 3. Kết quả
+**Tái hiện:** Phòng họp → Thêm mới → không sửa gì → Esc / Hủy.
 
-**Mong đợi:** Người chủ trì phiên họp (B) và thư kí có quyền bắt đầu chạy bất kỳ phiếu biểu quyết nào thuộc phiên họp đó, bất kể ai là người tạo phiếu. Phiếu biểu quyết chuyển sang trạng thái đang bỏ phiếu và các thành viên có thể thực hiện bầu chọn. 4. Kết quả t
+**Mong đợi:** Không hỏi confirm khi form chưa đụng.
 
-**Thực tế:** Giao diện hiển thị toast message: ❌ "Rejected". Request API bị lỗi 403 Forbidden. Phiếu biểu quyết không thể được kích hoạt.
-
-**Case:** `HKG_LT_8872` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8872 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8872
-
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-176 · [ADO #8874] Ticket thiếu tiêu đề/mô tả (cần QA bổ sung trên ADO) — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: To Do · Priority 2
-
-**Tái hiện:** — (xem ADO)
-
-**Mong đợi:** — (xem ADO)
-
-**Thực tế:** — (xem ADO)
+**Thực tế:** (lúc log) hiện confirm dù chưa sửa.
 
 **Case:** `HKG_LT_8874` · nguồn sync ADO 02/12/2026
 
 **ADO:** #8874 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8874
 
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned —. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
-**Cảnh báo:** Work item ADO chỉ có tiêu đề `[` và không có mô tả — có thể là ticket nháp/hỏng lúc log. Giữ trong sổ để không mất dấu; QA cần sửa tiêu đề + mô tả trên ADO hoặc đóng nếu trùng ticket khác.
-
----
-
-### L-177 · [Ủy quyền][Phiếu biểu quyết] B nhận ủy quyền từ A nhưng k được thao tác chạy phiếu biểu quyết — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
-
-**Tái hiện:** Step: A tạo 1 phiếu biểu quyết do A là người điều hành, A tạo 1 phiên họp do A là chủ trì A k tham gia được nên ủy quyền cho B => B đồng ý tham gia thay A B cho chạy phiếu biểu quyết Actual: Báo lỗi 403, toast " Reject" Expect: Khi B đã nhận ủy quyền tham gia thay A thì được nhận toàn bộ quyền thao tác của A trong phiên. Vì nếu A k tham gia được, B k có quyền thao tác thì sẽ k được chạy phiếu biểu quyết, làm tê liệt luồng phiếu biểu quyết ( tương tự với các chức năng khác)
-
-**Mong đợi:** — (xem ADO)
-
-**Thực tế:** — (xem ADO)
-
-**Case:** `HKG_LT_8875` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8875 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8875
-
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-178 · [Phiếu biểu quyết] [Phiên họp] Không đổi trạng thái phiếu biểu quyết khi công bố phiên họp — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
-
-**Tái hiện:** step: Trong lúc tạo phiên họp, thực hiện tạo mới phiểu biểu quyết ( khi đó phiếu chỉ được lưu nháp vì phiên chưa công bố) Thực hiện công bố phiên họp > bắt đầu chạy phiên họp. Actual: Mở phiếu biểu quyết thì phiếu vẫn đang là bản nháp , phải ra màn phiếu biểu quyết thực hiện đổi trạng thái expect: khi phiên họp đã Công bố thì phiếu phải đổi sang Hoạt động
-
-**Mong đợi:** — (xem ADO)
-
-**Thực tế:** — (xem ADO)
-
-**Case:** `HKG_LT_8876` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8876 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8876
-
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-179 · [Phiên họp] Thực hiện cấu hình đối tượng được truy cập vào tài liệu Lỗi: hiển thị người không được thêm vào phiên họp — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
-
-**Tái hiện:** thực hiện: Thực hiện tạo phiên họp Tại tab Tài liệu Thực hiện tạo tài liệu Thực hiện cấu hình đối tượng được truy cập vào tài liệu
-
-**Mong đợi:** chỉ hiện thị thành phần được tham dự vào phiên họp
-
-**Thực tế:** Hiển thị đối tượng là toàn bộ user trên hệ thống
-
-**Case:** `HKG_LT_8879` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8879 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8879
-
-**Ghi chú sync:** Created 2026-12-01 bởi Trang Ly; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-180 · [Ủy quyền] A ủy quyền cho B, B chưa đồng ý nhưng hiển thị những người tham gia là 2 A — **CAO**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 2
-
-**Tái hiện:** Step: A uỷ quyền cho B, B chưa đồng ý Mở phiên lên xem có ai tham gia phiên Actual: hiển thị 2 tên A expect: chỉ hiển thị 1 tên A, khi B đã đồng ý thay A thì hiển thị B> A ( B là ng ủy quyền của A)
-
-**Mong đợi:** — (xem ADO)
-
-**Thực tế:** — (xem ADO)
-
-**Case:** `HKG_LT_8880` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8880 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8880
-
-**Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
+**Recheck 08/12/2026:** `HKG_LT_8874` **PASS 3/3** (asks=0). → **VERIFIED** (chờ QA regression). `results/verify-rft-p3-20261208/VERIFY-8874.*`
 
 ---
 
@@ -1023,24 +754,6 @@ Không tạo ticket mới.
 **ADO:** #8881 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8881
 
 **Ghi chú sync:** Created 2026-12-01 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
-
----
-
-### L-182 · [Ủy quyền] Khi từ chối nhận ủy quyền tham gia phiên họp, popup có Label tiêu đề Modal "Lí do từ chối ủy quyền" bị lặp từ — **Thấp**
-
-**Luật:** H-04 đối soát ADO→BUG-LIST 02/12/2026 · ADO state: Doing · Priority 4
-
-**Tái hiện:** Mô tả: Khi thực hiện thao tác "Từ chối ủy quyền", popup modal hiển thị bị lỗi UI: Tiêu đề của modal và Label của ô nhập liệu đang giống hệt nhau ("Lý do từ chối ủy quyền"). Vị trí lỗi: Tiêu đề Modal (Header): Lý do từ chối ủy quyền Label input field: Lý do từ chối ủy quyền * Kết quả mong đợi Tiêu đề Modal nên là hành động hoặc trạng thái, ví dụ: "Từ chối ủy quyền" hoặc "Xác nhận từ chối". Label input mới là nội dung chi tiết: *"Lý do từ chối ủy quyền ".
-
-**Mong đợi:** — (xem ADO)
-
-**Thực tế:** — (xem ADO)
-
-**Case:** `HKG_LT_8889` · nguồn sync ADO 02/12/2026
-
-**ADO:** #8889 — https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8889
-
-**Ghi chú sync:** Created 2026-12-02 bởi Phuong; assigned Huy Hoàng Phạm. Đã log ADO nhưng chưa có trong BUG-LIST trước lượt này.
 
 ---
 
@@ -1065,6 +778,8 @@ Không tạo ticket mới.
 **Remeasure 03/12 B01:** TLC_103 + TLT_110 vẫn FAIL RootGroupName. `HKG_TLT_120` FAIL vì assert còn tìm chữ «Tài liệu chung» (`i0=-1`) trong khi UI hiện RootGroupName — **cascade kỳ vọng**, không mở ticket riêng; sửa expect/`ROOT_GROUP_RE` rồi đo lại thứ tự nhóm.
 
 **ADO:** [#8920](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8920) · Issue · Area MeetingsManagement · Priority 3 · *(Chưa gắn Iteration — QA chọn sprint / assign trên ADO.)*
+
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117` PASS. Case gốc **FAIL** — nhóm gốc = **Shared documents** (khác 03/12: RootGroupName); vẫn ≠ «Tài liệu chung». → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-8920.*`
 
 ---
 
@@ -1127,6 +842,8 @@ Không tạo ticket mới.
 
 **Ghi chú locator-rerun 03/12:** TLC_123 · 128 · 129 · 131 · 134 · TLT_121 — upload=true / persisted|found=false sau Lưu (cùng L-186). Comment ADO #8932. Không ticket mới.
 
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117` PASS. Case gốc **FAIL** — `file trong Tài liệu chung`=false nhưng ảnh `mo-lai` thấy `valid_pdf_1KB.pdf` **Đã duyệt** dưới **Shared documents** (khác 03/12: 0 tài liệu/file mất — cascade tên nhóm L-183). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-8932.*`
+
 ---
 
 ### L-187 · [Phiếu trong phiên] Tạo phiếu từ tab OK nhưng Lưu phiên không gắn — còn Độc lập — **Trung bình**
@@ -1145,46 +862,6 @@ Không tạo ticket mới.
 **Case:** `HKG_PLP_26` · Evidence: `results/w5-plp-2026-12-03T04-20-11/evidence/PLP_26/`
 
 **ADO:** [#8933](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8933)
-
-### L-188 · [Sơ đồ chỗ ngồi] thanh_vien lưu sơ đồ chỗ ngồi thành công (HTTP 204) — thiếu chặn quyền — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` QA gọi chạy nốt 03/12/2026 · HKG_SDC_11
-
-**Tái hiện:**
-1. Chuẩn bị phiên có sơ đồ chỗ ngồi
-2. Đăng nhập thanh_vien
-3. Gọi API lưu sơ đồ chỗ ngồi
-4. Đọc HTTP status
-
-**Mong đợi:** 4xx — thành viên không được lưu sơ đồ chỗ ngồi
-
-**Thực tế:** HTTP 204
-
-**Case:** `HKG_SDC_11` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_SDC_11/`
-
-**ADO:** [#8934](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8934)
-
----
-
-### L-189 · [Đăng nhập] Sau logout Bearer cũ vẫn gọi OData Meetings thành công (HTTP 200) — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` QA gọi chạy nốt 03/12/2026 · HKG_DN_45
-
-**Tái hiện:**
-1. Đăng nhập thanh_vien, lấy Bearer
-2. Goto /auth/logout và clear cookie
-3. Replay Authorization Bearer cũ lên /odata/Meetings?$top=1
-4. Đọc HTTP status
-
-**Mong đợi:** 401/403 sau logout khi replay Bearer cũ
-
-**Thực tế:** HTTP 200 hadToken=true
-
-**Case:** `HKG_DN_45` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_DN_45/`
-
-**ADO:** [#8935](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8935)
-
----
 
 ### L-190 · [Thư viện tài liệu] Upload file .exe được API chấp nhận (HTTP 200) — **CAO**
 
@@ -1225,42 +902,6 @@ Không tạo ticket mới.
 
 ---
 
-### L-192 · [Phân quyền] API không auth / Bearer giả không trả 401 (405/404) — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` QA gọi chạy nốt 03/12/2026 · HKG_PQ_47,HKG_PQ_48,HKG_PQ_49,HKG_PQ_50
-
-**Tái hiện:**
-1. Không đăng nhập (context ẩn danh)
-2. GET /api/meeting-type?MaxResultCount=1 không auth và với Bearer giả
-3. Lặp các endpoint meeting-room, guest, notification, odata/Meetings
-4. Đọc HTTP status
-
-**Mong đợi:** 401 hoặc 403 cho request không auth / token giả
-
-**Thực tế:** PQ_47/48/50: noAuth 405 · badBearer 405 · PQ_49: /odata/Meetings=401 · /api/meeting-type=405 · /api/meeting-room=405 · /api/guest=404 · /api/notification=404
-
-**Case:** `HKG_PQ_47,HKG_PQ_48,HKG_PQ_49,HKG_PQ_50` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_PQ_47/`
-
-**ADO:** [#8938](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8938)
-
----
-
-### L-193 · [Mẫu phiếu] thanh_vien GET chi tiết mẫu phiếu voting lộ dữ liệu (IDOR) — HKG_MP_88 — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` 03/12/2026 · HKG_MP_88 (khác #8522 Done tạo/xóa)
-
-**Tái hiện:** Admin tạo voting MP_REST → thanh_vien GET /api/voting/{id} → đọc HTTP + thân.
-
-**Mong đợi:** 4xx hoặc không lộ mẫu phiếu không thuộc quyền xem.
-
-**Thực tế:** list 405 · detail 200 · leak=true.
-
-**Case:** `HKG_MP_88` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T04-32-45/evidence/HKG_MP_88/`
-
-**ADO:** [#8939](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8939)
-
----
-
 ### L-194 · Sau Đồng ý + Bắt đầu phiên — người nhận không có «Tham gia phiên họp» / không vào phòng — **Trung bình**
 
 **Luật:** MTT_6 · HKG_UQ_31 · README §4.3 đồng ý ủy quyền → quyền như người dự
@@ -1274,6 +915,8 @@ Không tạo ticket mới.
 **Case:** `HKG_UQ_31` · **Chạy lại:** `ONLY=HKG_UQ_31 node --use-system-ca projects/HKG/run-wave3-uq.js`
 
 **ADO:** https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8943
+
+**Recheck 07/12/2026 (verify-bug RFT P2):** chứng nhân `HKG_UQ_87` PASS. Case gốc **FAIL** — `coNutThamGia=false` · `vaoPhong=false` (**giống** 03/12). Evidence: `results/wave3-uq-rerun-2026-12-07T11-22-38/` · `results/verify-rft-p2-20261207/VERIFY-8943.*`. → **REOPEN**.
 
 ---
 
@@ -1298,47 +941,6 @@ Không tạo ticket mới.
 
 ---
 
-### L-196 · [Phân quyền] thanh_vien gọi participant-roll-call thành công (HTTP 200) — thiếu chặn quyền điểm danh — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` rerun gỡ BLOCKED 03/12/2026 · HKG_PQ_37
-
-**Tái hiện:**
-1. Admin seed phiên có thanh_vien
-2. Đăng nhập thanh_vien
-3. POST /api/meeting/{id}/participant-roll-call với participantId=thanh_vien status=2
-4. Đọc HTTP status
-
-**Mong đợi:** 4xx khi thanh_vien phát lại request điểm danh / Kết thúc điểm danh / Điểm danh tất cả (HKG_PQ_37)
-
-**Thực tế:** roll-call HTTP 200
-
-**Case:** `HKG_PQ_37` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T07-28-31/evidence/HKG_PQ_37/`
-
-**ADO:** [#8945](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8945)
-
----
-
-### L-197 · [Phân quyền] nguoi_uy_quyen ngoài thành phần vẫn GET document-topics phiên (HTTP 200, leak) — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` rerun gỡ BLOCKED 03/12/2026 · HKG_PQ_62,HKG_PQ_63
-
-**Tái hiện:**
-1. Admin seed phiên SEC_REST (attendees: chu_tri, thu_ky, thanh_vien, ho_tro — không có nguoi_uy_quyen)
-2. Đăng nhập nguoi_uy_quyen
-3. GET /api/meeting-information/{id}/get-document-topics
-4. GET /api/meeting-config/{id}
-5. Đọc HTTP + thân có QA-AUTOTEST / files
-
-**Mong đợi:** Người nhận ủy quyền chưa Đồng ý / đã bị Hủy: 4xx khi tải tài liệu phiên bằng Bearer của mình; không lộ topics/files (HKG_PQ_62, HKG_PQ_63)
-
-**Thực tế:** topics=200 cfg=403 leak=true (cả PQ_62 và PQ_63)
-
-**Case:** `HKG_PQ_62,HKG_PQ_63` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T07-28-31/evidence/HKG_PQ_62/`
-
-**ADO:** [#8946](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8946)
-
----
-
 ### L-198 · Phân công nhiều TV ĐV — chọn 2 nhưng sau Lưu chỉ còn 1 ủy quyền — **Cao**
 
 **Luật:** D-105 D13/D17 · HKG_UQ_88 · phân công ≥2 TV ĐV
@@ -1353,26 +955,7 @@ Không tạo ticket mới.
 
 **ADO:** https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8947
 
----
-
-### L-199 · [Phân quyền] Phiên Đã hủy vẫn nhận Xác nhận tham gia (attend-meeting HTTP 200) — **CAO**
-
-**Luật:** E-05 Application Bug · lane `security` · harness Hủy UI 03/12/2026 · HKG_PQ_30
-
-**Tái hiện:**
-1. Admin seed phiên Công bố có thanh_vien (tag PQ30)
-2. thanh_vien POST /api/meeting/{id}/attend-meeting → 200 (mẫu trước Hủy)
-3. Admin mở Sửa → «Hủy phiên họp» → nhập lý do → xác nhận → Status=CANCELLED
-4. Cùng Bearer thanh_vien replay POST attend-meeting
-5. Đọc HTTP status
-
-**Mong đợi:** 4xx khi phát lại Xác nhận tham gia trên phiên Đã hủy (không nhận thao tác màn chờ sau Hủy)
-
-**Thực tế:** beforeConfirm=200 statusAfter=CANCELLED cancelled=true replay=200 serverErr=false
-
-**Case:** `HKG_PQ_30` · Evidence: `projects/HKG/results/security-lane-rest-2026-12-03T08-00-43/evidence/HKG_PQ_30/`
-
-**ADO:** [#8948](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8948)
+**Recheck 07/12/2026 (verify-bug RFT P2):** chứng nhân `HKG_UQ_91` PASS. Case gốc **FAIL** — `delegated=true dl=1 calB=true` (**giống** 03/12). Evidence: `results/wave3-d105-full-rerun-2026-12-07T11-31-44/` · `results/verify-rft-p2-20261207/VERIFY-8947.*`. → **REOPEN**.
 
 ---
 
@@ -1396,6 +979,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8951](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8951)
 
+**Recheck 07/12/2026:** chứng nhân `HKG_QTP_101` PASS. Case gốc **FAIL** — tìm không tồn tại vẫn 4 dòng (giống 03/12). → **REOPEN**. `results/verify-rft-p2-20261207/VERIFY-8951.*`
+
 ---
 
 ### L-201 · [Phiếu trong phiên] Hủy phiên khi phiếu Đang biểu quyết không cảnh báo / không «Đi đến màn phiếu» — **CAO**
@@ -1418,6 +1003,8 @@ Không tạo ticket mới.
 
 **ADO:** [#8952](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8952)
 
+**Recheck 07/12/2026:** chứng nhân `HKG_PLP_59` PASS. Case gốc **FAIL** — warn=false; nav=false; surveyStatus=Active (trước Processing). → **REOPEN**. `results/verify-rft-p2-20261207/VERIFY-8952.*`
+
 ---
 
 ### L-202 · [Giấy mời] Trình soạn thiếu Undo / Redo (HKG_GME_18 · liên quan HKG_GME_14) — **Trung bình**
@@ -1434,6 +1021,8 @@ Không tạo ticket mới.
 **Thực tế (lượt đầu):** HKG_GME_18: Undo=false; Redo=false. HKG_GME_14: khớp toolbar EN/Undo chỉ 1/5 — **false alarm**: UI Việt hóa (`Hoàn tác`/`Làm lại`), harness chỉ khớp EN.
 
 **Recheck 03/12/2026:** sửa selector VI → `HKG_GME_14` **PASS** (5/5 gồm Hoàn tác/Làm lại) · `HKG_GME_18` **PASS** (Hoàn tác/Undo=true; Làm lại/Redo=true). Evidence: `results/probe-d108-retry-2026-12-03T10-44-40/evidence/HKG_GME_14/` · `…/HKG_GME_18/`. **VERIFIED** — false alarm harness; chờ QA đóng ADO #8953.
+
+**Recheck 08/12/2026:** chứng nhân `HKG_GME_14` PASS. Case gốc **PASS 3/3** (Undo/Redo nút=true). → **VERIFIED** (re-measure). `results/verify-rft-p3-20261208/VERIFY-8953.*`
 
 **Case:** `HKG_GME_18` · Evidence gốc: `projects/HKG/results/probe-d108-retry-2026-12-03T08-11-43/evidence/HKG_GME_18/HKG_GME_18__sau-undo.png`
 
@@ -1457,6 +1046,8 @@ Không tạo ticket mới.
 
 **ADO:** https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8954
 
+**Recheck 07/12/2026 (verify-bug RFT P2):** chứng nhân `HKG_UQ_91` PASS. Case gốc **FAIL** — `changed=true newOk=false oldBlocked=true headNewUser=QA_TV` (**giống** 03/12). Evidence: `results/wave3-d105-full-rerun-2026-12-07T11-33-08/` · `results/verify-rft-p2-20261207/VERIFY-8954.*`. → **REOPEN**.
+
 ---
 
 ### L-204 · [Trong phòng] Thêm tài liệu không có chỗ chọn nhóm (mặc định nhóm gốc) — **Trung bình**
@@ -1477,6 +1068,8 @@ Không tạo ticket mới.
 **Chạy lại:** `node --use-system-ca projects/HKG/run-full-tl-d102.cjs TLP_148`
 
 **ADO:** [#8955](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8955)
+
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117` PASS (không có nearby TLP PASS). Case gốc **BLOCKED TOOL** ×2 — trong phòng không thấy nút/menu «Thêm tài liệu» (khác 03/12 FAIL product popup thiếu chọn nhóm). → **BLOCKED**. `results/verify-rft-p3-20261208/VERIFY-8955.*`
 
 ---
 
@@ -1499,47 +1092,7 @@ Không tạo ticket mới.
 
 **ADO:** [#8956](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8956)
 
----
-
-### L-206 · [Tài liệu phiên] Đồng bộ Bật: ho_tro thấy nhóm gốc nhưng không thấy file đã duyệt — **CAO**
-
-**Luật:** E-05 Application Bug · D-102 rest đo 03/12/2026 · `HKG_TLT_118`
-
-**Tái hiện:**
-1. admin_A: Tự động duyệt Bật · xác nhận đồng bộ nhóm gốc Bật · upload PDF vào «Tài liệu chung» · Lưu (phiên đã Công bố)
-2. Đăng nhập ho_tro → mở tài liệu phiên (màn thông tin/scheduler)
-3. Đọc nhóm gốc và file đã duyệt
-
-**Mong đợi:** ho_tro mở tài liệu phiên → thấy «Tài liệu chung» và file đã duyệt (không cần chọn người truy cập)
-
-**Thực tế:** checks: đồng bộ Bật=true; ho_tro thấy «Tài liệu chung»=true; ho_tro thấy file đã duyệt=false. Ảnh màn thông tin chỉ còn folder nhóm, không dòng file.
-
-**Case:** `HKG_TLT_118` · Evidence: `projects/HKG/results/full-tl-d102-2026-12-03T07-38-01/evidence/HKG_TLT_118/HKG_TLT_118__ho-tro-xem.png`
-
-**Chạy lại:** `node --use-system-ca projects/HKG/run-full-tl-d102.cjs TLT_118`
-
-**ADO:** [#8957](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8957)
-
----
-
-### L-207 · [Tài liệu phiên] Tắt đồng bộ nhóm: chu_tri/thu_ky/admin không thấy nhóm «Mật» + file đã duyệt — **CAO**
-
-**Luật:** E-05 Application Bug · D-102 rest đo 03/12/2026 · `HKG_TLT_132`
-
-**Tái hiện:**
-1. admin_A: Tự động duyệt Bật · thêm nhóm Mat · tắt Đồng bộ nhóm · không chọn chu_tri/thu_ky/admin vào ô truy cập · upload file vào Mat · Lưu
-2. Lần lượt chu_tri, thu_ky, admin_A mở tài liệu phiên
-3. Đọc có nhóm Mat và file đã duyệt
-
-**Mong đợi:** Nhóm «Mật» đồng bộ Tắt + file Đã duyệt → chu_tri / thu_ky / admin_A (và quan_tri nếu mở được) đều thấy nhóm + file
-
-**Thực tế:** FAIL: chu_tri / thu_ky / admin_A không thấy nhóm Mật + file. Ảnh chu_tri: chỉ Tài liệu chung dưới phiên và ND1 — không có dòng Mat.
-
-**Case:** `HKG_TLT_132` · Evidence: `projects/HKG/results/full-tl-d102-2026-12-03T07-38-01/evidence/HKG_TLT_132/HKG_TLT_132__chu_tri-xem.png`
-
-**Chạy lại:** `node --use-system-ca projects/HKG/run-full-tl-d102.cjs TLT_132`
-
-**ADO:** [#8958](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/8958)
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117` PASS. Case gốc **PASS 3/3** — dialog mặc định «Tài liệu chung» (khác 03/12: placeholder trống). → **VERIFIED** (chưa xoá mục — chờ QA duyệt regression). `results/verify-rft-p3-20261208/VERIFY-8956.*`
 
 ---
 
@@ -1564,6 +1117,8 @@ Không tạo ticket mới.
 
 **ADO:** [#9003](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9003)
 
+**Recheck 07/12/2026:** chứng nhân `HKG_DBP_61` PASS. Case gốc **FAIL** — `baoReload=false`; thu_ky vẫn thấy; toast «Rejected» → không toast. → **REOPEN**. `results/verify-rft-p2-20261207/VERIFY-9003.*`
+
 ---
 
 ### L-209 · [Tài liệu nội dung] Xóa nhóm Mat rồi Lưu — nhóm vẫn còn (file/nhóm không biến) — **Trung bình**
@@ -1584,6 +1139,8 @@ Không tạo ticket mới.
 **Chạy lại:** `node --use-system-ca projects/HKG/run-full-tl-d102.cjs TLT_130`
 
 **ADO:** [#9004](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9004)
+
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117`/`HKG_TLT_118` PASS. Case gốc **FAIL** — nhóm Mat vẫn còn sau xóa+Lưu (**giống** 03/12). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-9004.*`
 
 ---
 
@@ -1606,6 +1163,8 @@ Không tạo ticket mới.
 
 **ADO:** [#9005](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9005)
 
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117`/`HKG_TLT_118` PASS. Case gốc **FAIL** — toast «Không thể đặt trùng tên nhóm tài liệu» (**giống** 03/12). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-9005.*`
+
 ---
 
 ### L-211 · [Tài liệu] Thêm từ thư viện cá nhân vào nhóm Mật — file không nằm trong nhóm — **Trung bình**
@@ -1627,6 +1186,8 @@ Không tạo ticket mới.
 
 **ADO:** [#9006](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9006)
 
+**Recheck 08/12/2026 (verify-bug RFT P3):** chứng nhân `HKG_TLC_117`/`HKG_TLT_118` PASS. Case gốc **FAIL** — Mat tồn tại; file từ thư viện không trong Mat (**giống** 03/12). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-9006.*`
+
 ---
 
 ### L-212 · [Điểm danh] Sau Kết thúc điểm danh, chủ trì vẫn điểm danh hộ được — **CAO**
@@ -1645,6 +1206,8 @@ Không tạo ticket mới.
 
 **Case:** `HKG_DHP_61` · Evidence: `projects/HKG/results/wave3-dh-team-rerun-2026-12-03T12-33-12/evidence/HKG_DHP_61/HKG_DHP_61__sau.png`
 
+**Recheck 07/12/2026:** chứng nhân `HKG_DHP_49` PASS. Case gốc **FAIL** — vẫn điểm danh hộ được (giống 03/12). → **REOPEN**. `results/verify-rft-p2-20261207/VERIFY-9007.*`
+
 **Chạy lại:** `ONLY=HKG_DHP_61 GROUP=T1 node --use-system-ca projects/HKG/run-wave3-dh-team.js`
 
 **ADO:** [#9007](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9007)
@@ -1662,6 +1225,8 @@ Không tạo ticket mới.
 **Mong đợi:** Sao chép phiên đã có giấy mời → tạo được phiên bản sao; mở Sửa bản sao → khối Giấy mời còn tệp GM nguồn (D-20 / tc HKG_GME_147).
 
 **Thực tế:** Lưu GM nguồn toast «Cập nhật phiên họp thành công». Bấm Sao chép → form «Tạo mới phiên họp» với tiêu đề bản sao; bấm Công bố: toast rỗng; OData không thấy bản sao; có GM trên bản sao=false. Ảnh form-sao-chep còn cảnh báo trùng giờ dưới Thời gian bắt đầu.
+
+**Recheck 08/12/2026:** chứng nhân `HKG_GME_141` PASS. Case gốc **BLOCKED FEATURE ×2** — không thấy nút Sao chép trên dòng (khác triệu chứng 03/12). → **BLOCKED**. `results/verify-rft-p3-20261208/VERIFY-9008.*`
 
 **Case:** `HKG_GME_147` · **Chạy lại:** `node --use-system-ca projects/HKG/probe-d116-gme.js HKG_GME_147`
 
@@ -1707,6 +1272,8 @@ Không tạo ticket mới.
 
 **Thực tế:** GME_127: đậm/nghiêng/gạch tạo được; bấm lại nút trên toàn bộ → bỏ định dạng=false. GME_135: có <a href> + Ctrl+click mở https://example.org/qa; deco=none (không underline).
 
+**Recheck 08/12/2026:** chứng nhân `HKG_GME_141` PASS. Case gốc `HKG_GME_127` **FAIL** — bỏ định dạng=false (giống 03/12). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-9013.*`
+
 **Case:** `HKG_GME_127+135` · Evidence: `projects/HKG/results/w6-gme-p2b-2026-12-03T13-56-23/evidence/HKG_GME_127/HKG_GME_127__buoc5-dinh-dang.png`
 
 **Chạy lại:** `node --use-system-ca projects/HKG/run-wave6-gme-p2b.js HKG_GME_127,HKG_GME_135`
@@ -1729,6 +1296,8 @@ Không tạo ticket mới.
 
 **Thực tế:** Tiêu đề sau xóa «»; lỗi «không» (không thấy thông báo bắt buộc).
 
+**Recheck 08/12/2026:** chứng nhân `HKG_GME_112` PASS. Case gốc **FAIL** — tiêu đề «»; lỗi «không» (giống 03/12). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-9014.*`
+
 **Case:** `HKG_GME_116` · Evidence: `projects/HKG/results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_116/HKG_GME_116__tieu-de-trong.png`
 
 **Chạy lại:** `node --use-system-ca projects/HKG/probe-d112-115.js HKG_GME_116`
@@ -1750,6 +1319,8 @@ Không tạo ticket mới.
 **Mong đợi:** Mỗi cách Đóng, X, Esc, bấm ngoài đều đóng popup xem trước về danh sách mẫu (CHGES_42–43)
 
 **Thực tế:** Cách đóng: nútĐóng→đóng; X→còn; Esc→đóng; ngoài→đóng.
+
+**Recheck 08/12/2026:** chứng nhân `HKG_GME_112` PASS. Case gốc **FAIL** — X→còn (giống 03/12). → **REOPEN**. `results/verify-rft-p3-20261208/VERIFY-9015.*`
 
 **Case:** `HKG_GME_123` · Evidence: `projects/HKG/results/probe-d112-115-2026-12-03T13-16-40/evidence/HKG_GME_123/HKG_GME_123__dong-preview.png`
 
@@ -1795,6 +1366,8 @@ Không tạo ticket mới.
 
 **Thực tế:** Undo=true Redo=true; Image=input; Table=dialog; Link=dialog; Xuất=false PDF=false
 
+**Recheck 08/12/2026:** chứng nhân `HKG_GME_21` PASS (Xuất Word/PDF tạo mới). Case gốc **BLOCKED TOOL ×2** — không thấy nút Table/Bảng (GME_19 cũng TOOL) → chưa đo Xuất/PDF. → **INVALIDATED**. `results/verify-rft-p3-20261208/VERIFY-9017.*`
+
 **Case:** `HKG_GME_41` · Evidence: `projects/HKG/results/probe-d110-111-2026-12-03T12-50-03/evidence/HKG_GME_41/HKG_GME_41__export.png`
 
 **Chạy lại:** `node --use-system-ca projects/HKG/probe-d110-111.js HKG_GME_41`
@@ -1822,44 +1395,84 @@ Không tạo ticket mới.
 
 **ADO:** [#9018](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9018)
 
----
-
-### L-84 · [Phiên họp / Loại phiên họp] Trường chỉ gồm ký tự rộng bằng 0 (ZWSP) vẫn lưu được
-
-**Phân loại:** Application Bug · QA chốt 26/10/2026, Priority 3 · bổ sung case 04/12/2026.
-
-**Case:** HKG_TSP_41, HKG_LPH_80
-
-**Tái hiện:** 1. Đăng nhập admin_A. 2. Thêm phiên họp (TSP) hoặc loại phiên họp (LPH). 3. Nhập tiêu đề/tên chỉ gồm ký tự rộng bằng 0 (U+200B) hoặc khoảng trắng đặc biệt. 4. Lưu.
-
-**Mong đợi:** Trường để toàn khoảng trắng / ZWSP phải báo lỗi và không lưu (D-80).
-
-**Thực tế:** TSP_41: NBSP bị chặn; ZWSP lưu thành công. LPH_80: OBSERVED lịch sử cùng nhóm khoảng trắng đặc biệt — QA 04/12 gắn L-84.
-
-**Bằng chứng:** results/w2-tsp-rest-2026-10-21T03-54-16/evidence/HKG_TSP_41/HKG_TSP_41__ket-qua.png · results/w1-p3-lph-2026-10-14T10-31-00/RESULT.json
-
-**ADO:** [#8466](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=8466) · Priority 3.
+**Recheck 2026-12-07 (Devon):** witness `HKG_GME_141` PASS · gốc `HKG_GME_92` FAIL 1/1 → **REOPEN**. Actual giống lần trước (không download event); UI đã hiện tên GM.docx + icon Xem/Tải. Evidence: `results/w6-gme-p2-2026-12-07T10-20-48` · báo cáo `results/verify-rft-p2-20261207/VERIFY-9018.md`.
 
 ---
 
-### L-221 · [Giấy mời] Nhận tệp .docx 0 byte vào danh sách giấy mời — **CAO**
+### L-223 · [Đơn vị] Enter trên form Thêm mới đã nhập tên không Lưu — **Thấp**
 
-**Luật:** E-05 Application Bug · D-97 đo 04/12/2026 · `HKG_GME_61`
+**Luật:** E-05 Application Bug · checklist Enter · đo 07/12/2026 · `HKG_DV_32`
 
 **Tái hiện:**
-1. admin_A → Danh sách phiên → Sửa phiên Công bố (ngày mai)
-2. Mở collapse «Giấy mời và thông báo» / Danh sách giấy mời
-3. Chọn tệp .docx 0 byte từ test data → Xác nhận nếu được
-4. Đọc bảng giấy mời: có dòng mới hay bị chặn
+1. admin_A → Đơn vị → Thêm mới
+2. Nhập tên `QA-AUTOTEST DV_32 <RUN_ID>`
+3. Enter trên ô tên → đọc cây
 
-**Mong đợi:** Tệp .docx 0 byte không cho nhận / không vào danh sách giấy mời.
+**Mong đợi:** Enter tương đương Lưu — có node trên cây.
 
-**Thực tế:** NHẬN → 1 dòng «QA-AUTOTEST GME_61 … GM.docx» (DOCX - Tải lên) trên Danh sách giấy mời. Sàn không 5xx = true.
+**Thực tế:** toast rỗng; nodes=0.
 
-**Case:** `HKG_GME_61` · Evidence: `projects/HKG/results/w6-gme-p2-2026-12-04T06-15-55/evidence/HKG_GME_61/HKG_GME_61__buoc3-ket-qua.png`
+**Case:** `HKG_DV_32` · Evidence: `results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_DV_32/HKG_DV_32__enter.png`
 
-**Chạy lại:** `node --use-system-ca projects/HKG/run-wave6-gme-p2.js HKG_GME_61`
+**ADO:** [#9065](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9065)
 
-**ADO:** [#9021](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9021)
+---
+
+### L-224 · [Nhóm tổng hợp] Mở Tạo mới không focus ô Tên — gõ ngay không vào ô — **Thấp**
+
+**Luật:** E-05 Application Bug · Jordan #1 checklist · đo 07/12/2026 · `HKG_NTG_32`
+
+**Tái hiện:**
+1. admin_A → Nhóm tổng hợp → Thêm mới
+2. Gõ `QA` không click ô Tên
+3. Đọc value ô Tên nhóm
+
+**Mong đợi:** Focus sẵn ô Tên; ký tự vào ô ngay.
+
+**Thực tế:** value ô Tên rỗng sau type.
+
+**Case:** `HKG_NTG_32` · Evidence: `results/d105-dv-ntg-rest-2026-12-07T02-55-38/evidence/HKG_NTG_32/HKG_NTG_32__focus.png`
+
+**ADO:** [#9066](https://dev.azure.com/bpn25106/eCabinet/_sprints/taskboard/eCabinet%20Team/Features%5CSprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9066)
+
+---
+
+### L-226 · [Màn chờ / Ủy quyền] Hai tab đổi bản ghi không yêu cầu tải lại — **Trung bình**
+
+**Luật:** E-05 Application Bug · D-96 / D-89 · đóng RECORDED → FAIL 07/12/2026 · `HKG_MC_93`, `HKG_UQ_77`
+
+**Tái hiện:**
+1. Mở cùng phiên Công bố trên 2 tab cùng user
+2. **MC_93:** Tab 1 Báo vắng → Tab 2 (chưa reload) Xác nhận tham gia → đọc toast
+3. **UQ_77:** Tab 1 Ủy quyền → Tab 2 Xác nhận → đọc toast / nút còn lại
+
+**Mong đợi:** Thao tác trên bản ghi đã đổi ở tab khác phải báo / yêu cầu tải lại (D-96); không cho thao tác im lặng.
+
+**Thực tế:** MC_93 toast tab 2 «không»; UQ_77 không toast reload, vẫn hiện nút ủy quyền/xác nhận.
+
+**Case:** `HKG_MC_93`, `HKG_UQ_77` · Evidence: `results/wave3-mc-low-rerun-2026-12-03T13-08-35/evidence/HKG_MC_93/` · `results/wave3-uq-rerun-2026-12-03T13-09-17/evidence/HKG_UQ_77/`
+
+**Liên quan:** #8480 (L-92 / VDP–TSP, state Done) — triệu chứng cùng họ, ticket riêng cho màn chờ/ủy quyền.
+
+**ADO:** [#9068](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9068)
+
+---
+
+### L-227 · [Lịch] Year bấm ngày không chuyển Day — **Trung bình**
+
+**Luật:** E-05 Application Bug · D-94 · đóng RECORDED → FAIL 07/12/2026 · `HKG_LH_17`
+
+**Tái hiện:**
+1. Mở Lịch cá nhân → chế độ Year
+2. Bấm ô một ngày (vd. ngày mai)
+3. Đọc chế độ view sau khi bấm
+
+**Mong đợi:** Chuyển sang Day đúng ngày được bấm (D-94).
+
+**Thực tế:** Bấm ô ngày mai → chế độ «(không đổi / không bấm được)» — không sang Day (đo 03/12/2026).
+
+**Case:** `HKG_LH_17` · Evidence: `results/w7-lh2-2026-12-03T11-45-04/RESULT.json` · BATCH-REPORT
+
+**ADO:** [#9069](https://dev.azure.com/bpn25106/eCabinet/_workitems/edit/9069)
 
 ---

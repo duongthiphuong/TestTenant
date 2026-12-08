@@ -1,21 +1,26 @@
 {
   "summary": {
-    "time": "2026-12-04T04:38:22.014Z",
+    "time": "2026-12-08T03:31:28.174Z",
     "apply": true,
     "productTestRun": false,
     "total": 2757,
-    "scanned": 262,
+    "scanned": 590,
     "emptyJson": 0,
-    "invalidBatches": 6,
-    "imports": 0,
-    "definitionHash": "1064016ec86fa162a19c5195761fd79080591ace0495b8db57b3809d89545302"
+    "invalidBatches": 11,
+    "imports": 1,
+    "definitionHash": "b1194d7f6ac4c2fcc03c7ab615e9fbb65230a01fb118c76e49ddd9d0d47fb868"
   },
-  "files": 262,
+  "files": 590,
   "emptyJson": [],
   "malformedJson": [],
   "excludedInvalid": [
+    "results/w1-p3-ph-2026-12-07T11-49-02/RESULT.json",
     "results/w2-dsp-rest-2026-12-03T03-13-32/RESULT.json",
     "results/w2-dsp-rest-2026-12-03T03-33-55/RESULT.json",
+    "results/w2-dsp-rest-2026-12-08T02-48-52/RESULT.json",
+    "results/w2-dsp-rest-2026-12-08T02-57-41/RESULT.json",
+    "results/w4-qtp-b-2026-12-07T08-40-47/RESULT.json",
+    "results/w4-qtp-b-2026-12-08T03-07-32/RESULT.json",
     "results/w5-plp-2026-12-02T11-19-03/results.json",
     "results/w5-plp-2026-12-02T11-28-23/results.json",
     "results/w5-plp-2026-12-03T03-06-07/results.json",
@@ -27,7 +32,17 @@
       "reason": "Chưa xác minh fingerprint đúng hệ"
     },
     {
+      "id": "HKG_TLC_103",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_115",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_117",
       "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -42,12 +57,142 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_121",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_138",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_108",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_109",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_110",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_111",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_116",
+      "source": "results/full-tl-d102-2026-12-02T10-49-58/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_112",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_113",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_114",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_115",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_116",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_119",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_120",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_126",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_128",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_135",
+      "source": "results/full-tl-d102-2026-12-02T11-03-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_115",
+      "source": "results/full-tl-d102-2026-12-02T11-49-17/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_138",
+      "source": "results/full-tl-d102-2026-12-02T11-49-17/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLT_108",
       "source": "results/full-tl-d102-2026-12-02T11-49-17/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLT_111",
+      "source": "results/full-tl-d102-2026-12-02T11-49-17/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_103",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_115",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_117",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_118",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_119",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_121",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_138",
       "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -62,8 +207,93 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLT_110",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_111",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_116",
+      "source": "results/full-tl-d102-2026-12-03T02-44-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_112",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_113",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_114",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_115",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_116",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_119",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_120",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_126",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_128",
+      "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLT_135",
       "source": "results/full-tl-d102-2026-12-03T02-56-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_117",
+      "source": "results/full-tl-d102-2026-12-03T03-04-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_115",
+      "source": "results/full-tl-d102-2026-12-03T03-06-23/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_119",
+      "source": "results/full-tl-d102-2026-12-03T03-06-23/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_116",
+      "source": "results/full-tl-d102-2026-12-03T03-06-23/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_115",
+      "source": "results/full-tl-d102-2026-12-03T03-44-30/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -72,8 +302,103 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_119",
+      "source": "results/full-tl-d102-2026-12-03T03-44-30/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLT_108",
       "source": "results/full-tl-d102-2026-12-03T03-44-30/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_128",
+      "source": "results/full-tl-d102-2026-12-03T03-44-30/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_116",
+      "source": "results/full-tl-d102-2026-12-03T03-44-30/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_115",
+      "source": "results/full-tl-d102-2026-12-03T04-15-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_118",
+      "source": "results/full-tl-d102-2026-12-03T04-15-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_119",
+      "source": "results/full-tl-d102-2026-12-03T04-15-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_108",
+      "source": "results/full-tl-d102-2026-12-03T04-15-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_128",
+      "source": "results/full-tl-d102-2026-12-03T04-15-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_116",
+      "source": "results/full-tl-d102-2026-12-03T04-15-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_115",
+      "source": "results/full-tl-d102-2026-12-03T04-15-59/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_118",
+      "source": "results/full-tl-d102-2026-12-03T04-15-59/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_119",
+      "source": "results/full-tl-d102-2026-12-03T04-15-59/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_108",
+      "source": "results/full-tl-d102-2026-12-03T04-15-59/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_128",
+      "source": "results/full-tl-d102-2026-12-03T04-15-59/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_116",
+      "source": "results/full-tl-d102-2026-12-03T04-15-59/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_118",
+      "source": "results/full-tl-d102-2026-12-03T04-25-42/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_119",
+      "source": "results/full-tl-d102-2026-12-03T04-25-42/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_128",
+      "source": "results/full-tl-d102-2026-12-03T04-25-42/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T07-20-25/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -92,6 +417,11 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_127",
       "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -102,7 +432,27 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_129",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_130",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_131",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_132",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_133",
       "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -112,8 +462,73 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_135",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_136",
       "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_137",
+      "source": "results/full-tl-d102-2026-12-03T07-25-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_117",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_118",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_121",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_123",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_124",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_125",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_127",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_129",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_130",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_131",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_132",
+      "source": "results/full-tl-d102-2026-12-03T07-38-01/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -122,7 +537,52 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLT_134",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_145",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_146",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_147",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_148",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_149",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLP_150",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_151",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_152",
+      "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_153",
       "source": "results/full-tl-d102-2026-12-03T07-48-45/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -137,8 +597,73 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLP_156",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_157",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_158",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_159",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_160",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_161",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_119",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_120",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_121",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_122",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_123",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_124",
+      "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GCN_125",
       "source": "results/full-tl-d102-2026-12-03T07-55-47/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T10-45-14/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -172,8 +697,18 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_133",
+      "source": "results/full-tl-d102-2026-12-03T10-45-14/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_134",
       "source": "results/full-tl-d102-2026-12-03T10-45-14/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T11-00-09/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -181,7 +716,42 @@
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T11-03-19/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T11-04-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T11-05-57/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T11-07-17/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_123",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_127",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_128",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_129",
       "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -191,7 +761,22 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TLC_131",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TLC_132",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_133",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_134",
       "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -204,6 +789,130 @@
       "id": "HKG_TLC_136",
       "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_137",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_121",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_123",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_124",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_127",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_129",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_130",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_131",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_134",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_145",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_146",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_147",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_151",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_152",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_156",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_158",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_159",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLP_161",
+      "source": "results/full-tl-d102-2026-12-03T11-10-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_130",
+      "source": "results/full-tl-d102-2026-12-07T08-41-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_135",
+      "source": "results/full-tl-d102-2026-12-07T08-41-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/full-tl-d102-2026-12-07T09-09-13/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/full-tl-d102-2026-12-07T09-19-09/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/full-tl-d102-2026-12-08T02-53-31/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/full-tl-d102-2026-12-08T03-05-13/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/full-tl-d102-2026-12-08T03-07-32/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/full-tl-d102-2026-12-08T03-08-31/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
     },
     {
       "source": "results/probe-8368-adv-status-2026-12-01T10-08-29/RESULT.json",
@@ -262,6 +971,14 @@
       "reason": "Chưa xác minh fingerprint đúng hệ"
     },
     {
+      "source": "results/probe-8832-moi40-2026-12-07T10-27-47/RESULT.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
+      "source": "results/probe-8832-moi40-2026-12-07T10-30-28/RESULT.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
       "source": "results/probe-confirm-dsp-74-76-2026-12-02T11-07-54/RESULT.json",
       "reason": "Thiếu thời điểm thực thi"
     },
@@ -279,6 +996,10 @@
     },
     {
       "source": "results/probe-confirm-ph137-dsp-rerun-2026-12-02T11-29-17/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-confirm-ph137-dsp-rerun-2026-12-08T03-21-55/RESULT.json",
       "reason": "Thiếu thời điểm thực thi"
     },
     {
@@ -334,6 +1055,61 @@
       "reason": "Thiếu thời điểm thực thi"
     },
     {
+      "id": "HKG_GME_02",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_04",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_07",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_14",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_15",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_17",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_18",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_57b",
+      "source": "results/probe-d108-2026-12-03T08-02-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_02",
+      "source": "results/probe-d108-2026-12-03T08-04-07/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_04",
+      "source": "results/probe-d108-2026-12-03T08-04-07/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_07",
+      "source": "results/probe-d108-2026-12-03T08-04-07/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_14",
       "source": "results/probe-d108-2026-12-03T08-04-07/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -354,15 +1130,100 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_PLP_57b",
+      "source": "results/probe-d108-2026-12-03T08-04-07/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_02",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_04",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_14",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_15",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_17",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_18",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_57b",
+      "source": "results/probe-d108-retry-2026-12-03T08-11-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_14",
+      "source": "results/probe-d108-retry-2026-12-03T10-44-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_15",
+      "source": "results/probe-d108-retry-2026-12-03T10-44-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_17",
+      "source": "results/probe-d108-retry-2026-12-03T10-44-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_18",
+      "source": "results/probe-d108-retry-2026-12-03T10-44-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_17",
+      "source": "results/probe-d108-retry-2026-12-03T10-48-00/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "source": "results/probe-d110-111-2026-12-03T11-45-31/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_30",
+      "source": "results/probe-d110-111-2026-12-03T11-49-28/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "source": "results/probe-d110-111-2026-12-03T11-50-27/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_GME_19",
+      "source": "results/probe-d110-111-2026-12-03T12-13-28/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_31",
+      "source": "results/probe-d110-111-2026-12-03T12-13-28/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_32",
+      "source": "results/probe-d110-111-2026-12-03T12-13-28/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_33",
       "source": "results/probe-d110-111-2026-12-03T12-13-28/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -392,8 +1253,73 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_31",
+      "source": "results/probe-d110-111-2026-12-03T12-21-16/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_32",
+      "source": "results/probe-d110-111-2026-12-03T12-21-16/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_33",
+      "source": "results/probe-d110-111-2026-12-03T12-21-16/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_35",
       "source": "results/probe-d110-111-2026-12-03T12-21-16/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_37",
+      "source": "results/probe-d110-111-2026-12-03T12-21-16/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_32",
+      "source": "results/probe-d110-111-2026-12-03T12-25-47/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_35",
+      "source": "results/probe-d110-111-2026-12-03T12-25-47/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_36",
+      "source": "results/probe-d110-111-2026-12-03T12-25-47/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_38",
+      "source": "results/probe-d110-111-2026-12-03T12-25-47/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_39",
+      "source": "results/probe-d110-111-2026-12-03T12-25-47/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_36",
+      "source": "results/probe-d110-111-2026-12-03T12-32-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_41",
+      "source": "results/probe-d110-111-2026-12-03T12-32-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_43",
+      "source": "results/probe-d110-111-2026-12-03T12-32-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_44",
+      "source": "results/probe-d110-111-2026-12-03T12-32-35/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -402,10 +1328,140 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_47",
+      "source": "results/probe-d110-111-2026-12-03T12-32-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_48",
+      "source": "results/probe-d110-111-2026-12-03T12-32-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "source": "results/probe-d110-111-2026-12-03T12-44-22/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_GME_19",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_20",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_21",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_22",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_26",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_30",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_31",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_32",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_33",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_35",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_36",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_37",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_38",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_39",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_41",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_43",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_44",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_45",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_47",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_48",
+      "source": "results/probe-d110-111-2026-12-03T12-50-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_41",
+      "source": "results/probe-d110-111-2026-12-03T12-50-04/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_45",
+      "source": "results/probe-d110-111-2026-12-03T12-50-04/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_47",
+      "source": "results/probe-d110-111-2026-12-03T12-50-04/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_48",
+      "source": "results/probe-d110-111-2026-12-03T12-50-04/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_47",
       "source": "results/probe-d110-111-2026-12-03T13-02-26/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -447,6 +1503,16 @@
     },
     {
       "id": "HKG_GME_47",
+      "source": "results/probe-d110-111-2026-12-03T13-13-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_47",
+      "source": "results/probe-d110-111-2026-12-03T13-16-24/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_48",
       "source": "results/probe-d110-111-2026-12-03T13-16-24/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -456,7 +1522,17 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_48",
+      "source": "results/probe-d110-111-2026-12-03T13-17-32/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_47",
+      "source": "results/probe-d110-111-2026-12-03T13-20-20/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_48",
       "source": "results/probe-d110-111-2026-12-03T13-20-20/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -472,6 +1548,26 @@
     {
       "id": "HKG_GME_49",
       "source": "results/probe-d112-115-2026-12-03T11-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_49",
+      "source": "results/probe-d112-115-2026-12-03T11-52-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_49",
+      "source": "results/probe-d112-115-2026-12-03T11-54-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_49",
+      "source": "results/probe-d112-115-2026-12-03T11-57-33/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_49",
+      "source": "results/probe-d112-115-2026-12-03T12-12-59/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -491,8 +1587,63 @@
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_GME_112",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_114",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_115",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_116",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_117",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_118",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_119",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_120",
+      "source": "results/probe-d112-115-2026-12-03T12-38-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "source": "results/probe-d112-115-2026-12-03T12-43-34/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T12-43-36/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_83",
+      "source": "results/probe-d112-115-2026-12-03T12-43-36/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T12-43-36/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "id": "HKG_GME_103",
@@ -517,6 +1668,11 @@
     {
       "id": "HKG_GME_111",
       "source": "results/probe-d112-115-2026-12-03T12-43-36/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -525,8 +1681,118 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_119",
+      "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_133",
+      "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_134",
       "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_136",
+      "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_138",
+      "source": "results/probe-d112-115-2026-12-03T12-51-18/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T12-59-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_83",
+      "source": "results/probe-d112-115-2026-12-03T12-59-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T12-59-35/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T13-04-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T13-04-03/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T13-07-49/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T13-07-49/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T13-09-50/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T13-09-50/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_83",
+      "source": "results/probe-d112-115-2026-12-03T13-14-32/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_49",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_75",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_82",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_83",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_89",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_99",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_100",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -555,12 +1821,101 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_112",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_114",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_115",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_116",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_117",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_118",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_119",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_120",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_121",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_122",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_123",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_128",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_133",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_134",
       "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_136",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_137",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_138",
+      "source": "results/probe-d112-115-2026-12-03T13-16-40/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_134",
+      "source": "results/probe-d112-115-2026-12-07T10-17-38/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "source": "results/probe-d116-118-sdc-2026-12-03T11-46-53/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/probe-d116-118-sdc-2026-12-07T03-12-42/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
@@ -570,6 +1925,11 @@
     {
       "source": "results/probe-d116-gme-2026-12-03T12-17-03/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_155",
+      "source": "results/probe-d116-gme-2026-12-03T12-25-56/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "id": "HKG_GME_139",
@@ -587,6 +1947,11 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_147",
+      "source": "results/probe-d116-gme-2026-12-03T12-33-57/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_152",
       "source": "results/probe-d116-gme-2026-12-03T12-33-57/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -594,6 +1959,21 @@
     {
       "id": "HKG_GME_153",
       "source": "results/probe-d116-gme-2026-12-03T12-33-57/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_154",
+      "source": "results/probe-d116-gme-2026-12-03T12-33-57/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_153",
+      "source": "results/probe-d116-gme-2026-12-07T09-42-47/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_153",
+      "source": "results/probe-d116-gme-2026-12-07T09-43-39/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -605,6 +1985,58 @@
       "reason": "Thiếu thời điểm thực thi"
     },
     {
+      "source": "results/probe-verify-dsp52-2026-12-08T03-04-07/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-dsp52-2026-12-08T03-07-39-r1/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-dsp52-2026-12-08T03-09-33-r1b/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-dsp52-2026-12-08T03-10-04-r2/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-dsp52-2026-12-08T03-10-30-r3/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph132-r1-2026-12-08T03-16-20/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph132-r1-2026-12-08T03-17-40/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph132-r2-2026-12-08T03-16-35/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph132-r2-2026-12-08T03-18-57/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph132-r3-2026-12-08T03-16-49/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph132-r3-2026-12-08T03-20-14/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph137-r1-2026-12-08T03-29-58/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/probe-verify-ph137-r2-2026-12-08T03-30-58/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
       "source": "results/qa-rule-recheck-20261203/probe-2026-12-03T03-36-24/RESULT.json",
       "reason": "Thiếu thời điểm thực thi"
     },
@@ -613,8 +2045,233 @@
       "reason": "Thiếu thời điểm thực thi"
     },
     {
+      "id": "HKG_TVT_73",
+      "source": "results/ready-tvt-functional-2026-12-07T03-27-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_117",
+      "source": "results/security-lane-2026-12-01T08-47-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_59",
+      "source": "results/security-lane-2026-12-01T08-47-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_60",
+      "source": "results/security-lane-2026-12-01T08-47-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_62",
+      "source": "results/security-lane-2026-12-01T08-47-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_63",
+      "source": "results/security-lane-2026-12-01T08-47-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_117",
+      "source": "results/security-lane-2026-12-01T08-47-29/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_59",
+      "source": "results/security-lane-2026-12-01T08-47-29/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_60",
+      "source": "results/security-lane-2026-12-01T08-47-29/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_62",
+      "source": "results/security-lane-2026-12-01T08-47-29/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_63",
+      "source": "results/security-lane-2026-12-01T08-47-29/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_86",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_85",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_91",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_83",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_84",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_117",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_118",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_34",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_72",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_73",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_59",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_60",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_62",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_63",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_118",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_SDC_119",
       "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_102",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_103",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_104",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_107",
+      "source": "results/security-lane-2026-12-03T03-53-22/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_86",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_85",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_91",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_83",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_84",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_117",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_118",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_34",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_72",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_73",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_59",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_60",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_62",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_63",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_118",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -623,7 +2280,387 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_TVT_102",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_103",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_104",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_107",
+      "source": "results/security-lane-2026-12-03T03-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_86",
+      "source": "results/security-lane-2026-12-07T10-28-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DSP_86",
+      "source": "results/security-lane-2026-12-07T10-28-07/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LPH_145",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_125",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KM_129",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_152",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_153",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_154",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_87",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_88",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_81",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_82",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_119",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_PLQ_122",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_120",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_74",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_76",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_77",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_78",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MC_92",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MC_102",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MC_91",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DHP_95",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DHP_97",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_78",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_79",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_76",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_77",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_72",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_73",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_74",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_11",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_12",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_117",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_145",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_146",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_142",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_143",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_144",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_14",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_15",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_31",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_32",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_45",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_46",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_47",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_48",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_50",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_49",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_45",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_51",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_52",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_53",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_55",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_54",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_40",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_41",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_42",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_43",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_44",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_28",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_29",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_30",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_33",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_36",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_37",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_38",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_39",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_62",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_63",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_65",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_66",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_06",
       "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -638,7 +2675,517 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_DN_59",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_60",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LPH_146",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_126",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KM_130",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_150",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_151",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TCH_27",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_50",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_122",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_111",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_113",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_90",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_92",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_93",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_94",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_95",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_96",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_102",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_100",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_101",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_105",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_106",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_61",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_78",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_79",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_80",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_81",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_119",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_96",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_98",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_99",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LPH_145",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_125",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KM_129",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_152",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_153",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_154",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_87",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_88",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_81",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MP_82",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_119",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_PLQ_122",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_120",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_74",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_76",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_77",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_78",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MC_92",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MC_102",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MC_91",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DHP_95",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DHP_97",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_78",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_79",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_76",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_77",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_72",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_73",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_74",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_11",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_12",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_117",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_145",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_146",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_142",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_143",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_144",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_14",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_15",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_31",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_32",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_45",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_46",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_47",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_48",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_50",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_49",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_45",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_51",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_52",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_53",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_55",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_54",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_40",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_41",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_42",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_43",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_44",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_28",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_29",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_30",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_33",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_36",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_37",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_38",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_39",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_62",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_63",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_65",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_66",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_06",
       "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -649,6 +3196,166 @@
     },
     {
       "id": "HKG_DN_58",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_59",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_60",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LPH_146",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_126",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KM_130",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_150",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_151",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TCH_27",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_50",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_122",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_111",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_113",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_90",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_92",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_93",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_94",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_95",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_96",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_102",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_100",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_101",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_105",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_106",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_61",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_78",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_79",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_80",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_81",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_119",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_96",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_98",
+      "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_99",
       "source": "results/security-lane-rest-2026-12-03T04-32-45/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -658,12 +3365,1108 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_PQ_53",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_28",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_29",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_30",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_36",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_37",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_38",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_39",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_62",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_63",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_66",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_57",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_58",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LPH_146",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_126",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KM_130",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_151",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TCH_27",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_50",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_122",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_111",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_90",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_92",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_96",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_100",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_101",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_80",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_119",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_98",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_PLQ_122",
       "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_PQ_53",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_28",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_29",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_30",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_36",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_37",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_38",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_39",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_62",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_63",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_66",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_57",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DN_58",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LPH_146",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_126",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KM_130",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_151",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TCH_27",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_50",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLT_122",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_111",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_90",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_92",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_96",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_100",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_101",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_LH_80",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PH_119",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_98",
+      "source": "results/security-lane-rest-2026-12-03T07-28-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_122",
+      "source": "results/security-lane-rest-2026-12-03T07-35-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_53",
+      "source": "results/security-lane-rest-2026-12-03T07-35-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_122",
+      "source": "results/security-lane-rest-2026-12-03T07-35-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_53",
+      "source": "results/security-lane-rest-2026-12-03T07-35-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_122",
+      "source": "results/security-lane-rest-2026-12-03T07-37-19/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_122",
+      "source": "results/security-lane-rest-2026-12-03T07-37-19/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_30",
+      "source": "results/security-lane-rest-2026-12-03T08-00-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PQ_30",
+      "source": "results/security-lane-rest-2026-12-03T08-00-43/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/verify-rft-p2-20261207/evidence-8702/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/w1-p2-km-2026-12-08T03-07-40/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/w1-p2-km-2026-12-08T03-09-35/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "source": "results/w1-p2-km-2026-12-08T03-10-34/RESULT.json",
+      "reason": "Thiếu thời điểm thực thi"
+    },
+    {
+      "id": "HKG_TSP_01",
+      "source": "results/w2-p1-2026-12-03T03-04-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_01",
+      "source": "results/w2-p1-2026-12-03T03-10-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-18-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-23-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-28-10/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-32-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-36-38/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-38-30/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-42-52/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_82",
+      "source": "results/w2-p1-2026-12-03T03-47-21/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_164",
+      "source": "results/w2-tsp-rest-2026-12-03T08-06-15/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_113",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_122",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_124",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_125",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_130",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_131",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-09-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-12-39/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-22-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-31-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-37-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-44-41/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_119",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_123",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T03-50-20/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T03-57-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_126",
+      "source": "results/w2-tsp-rest-2026-12-07T04-03-11/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T04-06-09/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T04-09-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T04-12-04/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T04-15-29/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T04-21-40/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T04-25-16/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T04-28-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T08-34-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T08-34-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T08-34-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T08-34-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_121",
+      "source": "results/w2-tsp-rest-2026-12-07T08-39-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_127",
+      "source": "results/w2-tsp-rest-2026-12-07T08-39-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_128",
+      "source": "results/w2-tsp-rest-2026-12-07T08-39-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TSP_129",
+      "source": "results/w2-tsp-rest-2026-12-07T08-39-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_68",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_69",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_70",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_71",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_72",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_73",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_74",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_75",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_76",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_77",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_78",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_79",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_80",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_81",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_82",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_83",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_84",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_85",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_86",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_87",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_88",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_89",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_90",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_91",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_92",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_93",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_94",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_95",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_107",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_111",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_113",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_114",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_118",
+      "source": "results/w4-gcn-b-2026-12-07T04-32-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_68",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_69",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_70",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_71",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_72",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_73",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_74",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_75",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_76",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_77",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_78",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_79",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_80",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_81",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_82",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_83",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_84",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_85",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_86",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_87",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_88",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_89",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_90",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_91",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_92",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_93",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_94",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_95",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_114",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GCN_118",
+      "source": "results/w4-gcn-b-2026-12-07T11-08-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_43",
+      "source": "results/w4-qtp-a-2026-12-02T11-18-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_07",
+      "source": "results/w4-qtp-a-2026-12-02T11-18-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_14",
+      "source": "results/w4-qtp-a-2026-12-02T11-18-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_QTP_31",
+      "source": "results/w4-qtp-a-2026-12-02T11-18-07/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_37",
       "source": "results/w4-qtp-a-2026-12-02T11-18-07/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -692,13 +4495,227 @@
       "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
     },
     {
+      "source": "results/w4-qtp-a-2026-12-07T08-40-48/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w4-qtp-a-2026-12-07T10-49-55/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w4-qtp-a-2026-12-08T02-51-53/RESULT.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "id": "HKG_QTP_82",
+      "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_92",
+      "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_QTP_79",
       "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_QTP_90",
+      "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_91",
+      "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_102",
+      "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T03-13-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_79",
+      "source": "results/w4-qtp-b-2026-12-03T03-28-10/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_79",
+      "source": "results/w4-qtp-b-2026-12-03T03-29-55/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T03-31-05/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_79",
+      "source": "results/w4-qtp-b-2026-12-03T03-57-09/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T03-57-09/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T04-07-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T04-15-46/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T04-35-15/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T05-10-21/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_101",
+      "source": "results/w4-qtp-b-2026-12-03T05-12-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_106",
+      "source": "results/w4-qtp-b-2026-12-03T08-01-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_103",
+      "source": "results/w4-qtp-b-2026-12-03T08-01-53/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_103",
+      "source": "results/w4-qtp-b-2026-12-03T08-04-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_QTP_103",
+      "source": "results/w4-qtp-b-2026-12-03T08-11-42/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/w4-s1-2026-12-07T03-06-12/RESULT.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_TLC_52",
+      "source": "results/w4-tlc-rest-2026-12-02T11-15-23/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_53",
+      "source": "results/w4-tlc-rest-2026-12-02T11-15-23/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TLC_54",
+      "source": "results/w4-tlc-rest-2026-12-02T11-15-23/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "source": "results/w5-P1-2026-12-03T12-57-08/results.json",
       "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
+      "source": "results/w5-P1-2026-12-04T06-10-39/results.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
+      "id": "HKG_PLB_16",
+      "source": "results/w5-plb-2026-12-03T12-52-44/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_31",
+      "source": "results/w5-plb-2026-12-03T12-52-44/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_32",
+      "source": "results/w5-plb-2026-12-03T12-52-44/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_35",
+      "source": "results/w5-plb-2026-12-03T12-52-44/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_36",
+      "source": "results/w5-plb-2026-12-03T12-52-44/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLB_38",
+      "source": "results/w5-plb-2026-12-03T12-52-44/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_03",
+      "source": "results/w5-plp-2026-12-03T04-20-11/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_26",
+      "source": "results/w5-plp-2026-12-03T04-20-11/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLP_19",
+      "source": "results/w5-plp-2026-12-03T04-20-11/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/w5-plp-2026-12-07T08-40-13/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_PLQ_28",
+      "source": "results/w5-plq-a-2026-12-03T12-59-30/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_77",
+      "source": "results/w5-plq-b-2026-12-03T13-02-58/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_81",
+      "source": "results/w5-plq-b-2026-12-03T13-02-58/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_82",
+      "source": "results/w5-plq-b-2026-12-03T13-02-58/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_83",
+      "source": "results/w5-plq-b-2026-12-03T13-02-58/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_PLQ_87",
+      "source": "results/w5-plq-b-2026-12-03T13-02-58/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "source": "results/w6-gme-p1-2026-12-02T11-04-17/results.json",
@@ -707,6 +4724,11 @@
     {
       "source": "results/w6-gme-p1-2026-12-02T11-08-21/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_96",
+      "source": "results/w6-gme-p1-2026-12-02T11-11-17/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "source": "results/w6-gme-p1-2026-12-02T11-45-02/results.json",
@@ -729,11 +4751,78 @@
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_GME_96",
+      "source": "results/w6-gme-p1-2026-12-03T02-53-22/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/w6-gme-p1-2026-12-07T10-38-03/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/w6-gme-p1-2026-12-07T10-44-17/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/w6-gme-p1-2026-12-07T10-50-18/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_92",
+      "source": "results/w6-gme-p2-2026-12-03T11-40-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_94",
+      "source": "results/w6-gme-p2-2026-12-03T11-40-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_92",
+      "source": "results/w6-gme-p2-2026-12-03T11-42-42/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_94",
+      "source": "results/w6-gme-p2-2026-12-03T11-42-42/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_92",
+      "source": "results/w6-gme-p2-2026-12-03T11-43-00/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_94",
+      "source": "results/w6-gme-p2-2026-12-03T11-43-00/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_92",
+      "source": "results/w6-gme-p2-2026-12-03T11-45-46/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_94",
       "source": "results/w6-gme-p2-2026-12-03T11-45-46/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_GME_92",
+      "source": "results/w6-gme-p2-2026-12-03T13-35-54/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_94",
+      "source": "results/w6-gme-p2-2026-12-03T13-35-54/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_08",
+      "source": "results/w6-gme-p2-2026-12-07T10-15-34/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_GME_98",
       "source": "results/w6-gme-p2b-2026-12-03T13-41-10/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -821,6 +4910,31 @@
     {
       "id": "HKG_GME_130",
       "source": "results/w6-gme-p2b-2026-12-03T13-45-38/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_98",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_125",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_126",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_127",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_129",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -830,6 +4944,16 @@
     },
     {
       "id": "HKG_GME_131",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_132",
+      "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_135",
       "source": "results/w6-gme-p2b-2026-12-03T13-56-23/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
@@ -840,6 +4964,93 @@
     {
       "source": "results/w6-gme-p2b-2026-12-03T14-00-34/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/w6-gme-p2b-2026-12-07T09-12-51/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_140",
+      "source": "results/w6-gme-p2b-2026-12-07T09-40-31/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_131",
+      "source": "results/w6-gme-p2b-2026-12-07T09-42-06/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_140",
+      "source": "results/w6-gme-p2b-2026-12-07T09-42-06/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_141",
+      "source": "results/w6-gme-p2b-2026-12-07T09-42-06/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_130",
+      "source": "results/w6-gme-p2b-2026-12-07T09-42-06/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_131",
+      "source": "results/w6-gme-p2b-2026-12-07T10-15-20/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_140",
+      "source": "results/w6-gme-p2b-2026-12-07T10-15-20/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_130",
+      "source": "results/w6-gme-p2b-2026-12-07T10-15-20/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_141",
+      "source": "results/w6-gme-p2b-2026-12-07T10-15-20/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/w6-gme-p2b-2026-12-07T10-47-38/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_GME_140",
+      "source": "results/w6-gme-p2b-2026-12-08T03-07-00/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_131",
+      "source": "results/w6-gme-p2b-2026-12-08T03-07-00/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_GME_130",
+      "source": "results/w6-gme-p2b-2026-12-08T03-07-00/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_KL_51",
+      "source": "results/w6-kl-p2-2026-12-07T04-40-13/results.json",
+      "reason": "CLEANUP_FAILED theo từng case"
+    },
+    {
+      "id": "HKG_KL_101",
+      "source": "results/w6-kl-p2-2026-12-07T04-52-20/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/w6-kl-p2-2026-12-07T08-46-36/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_KL_07",
+      "source": "results/w6-kl-p2-2026-12-08T03-28-05/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "source": "results/w6-sdc-nr-d117-118-2026-12-03T12-06-09/results.json",
@@ -891,12 +5102,79 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "source": "results/w6-sdc-rest-2026-12-07T08-34-33/results.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
+      "id": "HKG_SDC_59",
+      "source": "results/w6-sdc-rest-2026-12-07T08-56-07/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_59",
+      "source": "results/w6-sdc-rest-2026-12-07T09-04-46/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_05",
+      "source": "results/w6-sdc-rest-2026-12-07T09-18-56/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_121",
+      "source": "results/w6-sdc-rest-2026-12-07T09-18-56/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_SDC_120",
+      "source": "results/w6-sdc-rest-2026-12-07T09-18-56/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T09-20-29/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T09-41-34/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T09-44-18/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T10-02-11/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T10-12-09/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T10-31-43/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
+      "source": "results/w6-sdc-rest-2026-12-07T10-33-41/results.json",
+      "reason": "CLEANUP_FAILED / còn dữ liệu sau dọn"
+    },
+    {
       "source": "results/w6-tvt-p2-2026-12-02T10-54-08/results.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_TVT_72",
+      "source": "results/w6-tvt-p2-2026-12-02T11-02-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_TVT_85",
       "source": "results/w6-tvt-p2-2026-12-02T11-02-45/results.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_TVT_85",
+      "source": "results/w6-tvt-p2-2026-12-02T11-06-44/results.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -928,11 +5206,35 @@
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "source": "results/w6-tvt-p2-2026-12-07T08-46-42/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/w6-tvt-p2-2026-12-07T11-11-12/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/w6-tvt-p2-2026-12-08T03-21-44/results.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
       "source": "results/w7-dn-2026-12-03T13-08-34/RESULT.json",
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
       "source": "results/w7-dn-2026-12-03T13-10-25/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "source": "results/w7-dn-2026-12-04T06-05-14/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "source": "results/w7-dn-2026-12-07T08-45-45/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "source": "results/w7-dn-2026-12-07T08-51-26/RESULT.json",
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
@@ -956,7 +5258,23 @@
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
+      "source": "results/w7-dn2-2026-12-07T11-23-48/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
       "source": "results/w7-lh2-2026-12-03T11-45-04/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "source": "results/w7-pq-2026-12-07T08-46-36/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "source": "results/w7-pq2-2026-12-07T11-37-48/RESULT.json",
+      "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "source": "results/w7-tch2-2026-12-07T08-45-47/RESULT.json",
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
@@ -964,8 +5282,48 @@
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
+      "id": "HKG_UQ_88",
+      "source": "results/wave3-d105-full-rerun-2026-12-03T07-32-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_91",
+      "source": "results/wave3-d105-full-rerun-2026-12-03T07-32-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_89",
+      "source": "results/wave3-d105-full-rerun-2026-12-03T07-32-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_90",
+      "source": "results/wave3-d105-full-rerun-2026-12-03T07-32-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_UQ_92",
       "source": "results/wave3-d105-full-rerun-2026-12-03T07-32-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_92",
+      "source": "results/wave3-d105-full-rerun-2026-12-03T07-39-32/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_92",
+      "source": "results/wave3-d105-full-rerun-2026-12-03T08-03-48/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DV_20",
+      "source": "results/wave3-d105-full-rerun-2026-12-08T03-05-56/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DV_22",
+      "source": "results/wave3-d105-full-rerun-2026-12-08T03-05-56/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
@@ -986,6 +5344,16 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_MOI_44",
+      "source": "results/wave3-d105-moi-gap-p1-rerun-2026-12-03T02-57-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_MOI_45",
+      "source": "results/wave3-d105-moi-gap-p1-rerun-2026-12-03T02-57-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_MOI_43",
       "source": "results/wave3-d105-moi-gap-p1-rerun-2026-12-03T02-57-18/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
@@ -1001,12 +5369,79 @@
       "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
+      "id": "HKG_MOI_38",
+      "source": "results/wave3-d105-moi-gap-p1-rerun-2026-12-07T08-52-03/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/wave3-d105-moi-gap-p1-rerun-2026-12-07T10-32-06/RESULT.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/wave3-d105-moi-gap-p1-rerun-2026-12-07T10-34-05/RESULT.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "id": "HKG_DBP_81",
+      "source": "results/wave3-db-rerun-2026-12-03T11-49-08/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_54",
+      "source": "results/wave3-db-rerun-2026-12-03T11-49-08/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_68",
+      "source": "results/wave3-db-rerun-2026-12-03T11-49-08/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_95",
+      "source": "results/wave3-db-rerun-2026-12-03T11-49-08/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_96",
+      "source": "results/wave3-db-rerun-2026-12-03T11-49-08/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_99",
+      "source": "results/wave3-db-rerun-2026-12-03T11-49-08/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DBP_90",
+      "source": "results/wave3-db-rerun-2026-12-07T08-47-37/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "source": "results/wave3-db-rerun-2026-12-07T10-27-46/RESULT.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
       "source": "results/wave3-dh-team-rerun-2026-12-03T12-33-12/RESULT.json",
       "reason": "Thiếu xác nhận kết thúc/cleanup"
     },
     {
+      "id": "HKG_DHP_20",
+      "source": "results/wave3-dh-timer-2026-12-08T02-49-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_DHP_28",
+      "source": "results/wave3-dh-timer-2026-12-08T02-49-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "source": "results/wave3-mc-low-rerun-2026-12-01T10-02-26/RESULT.json",
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "id": "HKG_MC_93",
+      "source": "results/wave3-mc-low-rerun-2026-12-03T13-08-35/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "source": "results/wave3-mc70-8488-rerun-2026-12-01T10-14-41/RESULT.json",
@@ -1041,12 +5476,35 @@
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
+      "source": "results/wave3-probe-8832-moi40-2026-12-07T10-27-47/RESULT.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
+      "source": "results/wave3-probe-8832-moi40-2026-12-07T10-30-28/RESULT.json",
+      "reason": "Thiếu xác nhận kết thúc/cleanup"
+    },
+    {
       "source": "results/wave3-probe-8832-moi40-rerun-2026-12-02T04-08-32/RESULT.json",
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
     },
     {
       "source": "results/wave3-probe-8832-moi40-rerun-2026-12-02T04-14-11/RESULT.json",
       "reason": "Thiếu commit/phiên bản/bundle fingerprint"
+    },
+    {
+      "id": "HKG_UQ_74",
+      "source": "results/wave3-sec-xss-ui-rerun-2026-12-04T07-02-51/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_74",
+      "source": "results/wave3-sec-xss-ui-rerun-2026-12-04T07-09-18/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_74",
+      "source": "results/wave3-sec-xss-ui-rerun-2026-12-04T07-17-00/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     },
     {
       "source": "results/wave3-uq-a-vote-chair-2026-12-01T08-55-02/RESULT.json",
@@ -1057,12 +5515,131 @@
       "reason": "Chưa xác minh fingerprint đúng hệ"
     },
     {
+      "source": "results/wave3-uq-a-vote-chair-2026-12-07T10-15-06/RESULT.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
+      "source": "results/wave3-uq-a-vote-chair-2026-12-07T10-19-05/RESULT.json",
+      "reason": "Chưa xác minh fingerprint đúng hệ"
+    },
+    {
+      "id": "HKG_UQ_87",
+      "source": "results/wave3-uq-rerun-2026-12-03T07-11-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_31",
+      "source": "results/wave3-uq-rerun-2026-12-03T07-11-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
       "id": "HKG_UQ_40",
       "source": "results/wave3-uq-rerun-2026-12-03T07-11-02/RESULT.json",
       "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_44",
+      "source": "results/wave3-uq-rerun-2026-12-03T07-11-02/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_77",
+      "source": "results/wave3-uq-rerun-2026-12-03T13-09-17/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_57",
+      "source": "results/wave3-uq-rerun-2026-12-07T08-41-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_58",
+      "source": "results/wave3-uq-rerun-2026-12-07T08-41-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_59",
+      "source": "results/wave3-uq-rerun-2026-12-07T08-41-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_61",
+      "source": "results/wave3-uq-rerun-2026-12-07T08-41-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_62",
+      "source": "results/wave3-uq-rerun-2026-12-07T08-41-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_65",
+      "source": "results/wave3-uq-rerun-2026-12-07T08-41-06/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_59",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-17-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_61",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-17-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_62",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-17-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_65",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-17-54/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_59",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-18-04/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_61",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-18-04/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_62",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-18-04/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_UQ_65",
+      "source": "results/wave3-uq-rerun-2026-12-07T09-18-04/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_46",
+      "source": "results/wave3-vdp-start-2026-12-07T08-36-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_49",
+      "source": "results/wave3-vdp-start-2026-12-07T08-36-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
+    },
+    {
+      "id": "HKG_VDP_53",
+      "source": "results/wave3-vdp-start-2026-12-07T08-36-43/RESULT.json",
+      "reason": "Thiếu artifact tồn tại và có nội dung"
     }
   ],
-  "imported": [],
+  "imported": [
+    {
+      "id": "HKG_GCN_120",
+      "status": "BLOCKED",
+      "source": "results/full-tl-d102-2026-12-07T08-41-07/RESULT.json"
+    }
+  ],
   "candidates": [],
   "definitionPreserved": true
 }

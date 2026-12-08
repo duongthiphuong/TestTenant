@@ -1,4 +1,0 @@
-# D-107 DSP
-
-- **HKG_DSP_60** BLOCKED: CD:đúng dòng=1 "QA-AUTOTEST 202612031107-P2948 DSP_60 CD QA-AUTOTEST U247_KEEP Loại 09" sel=true · CB:đúng dòng=1 "QA-AUTOTEST 202612031107-P2948 DSP_60 CB QA-AUTOTEST U247_KEEP Loại 09" sel=true · TC:đúng dòng=1 "QA-AUTOTEST 202612031107-P2948 DSP_60 TC QA-AUTOTEST U247_KEEP Loại 09" sel=true · DH:đúng dòng=1 "QA-AUTOTEST 202612031107-P2948 DSP_60 DH QA-AUTOTEST U247_KEEP Loại 09" sel=true · DDR:KHÔNG DỰNG sau Bắt đầu status=IN_PROGRESS · Đã bắt đầu phiên họp · HT:KHÔNG DỰNG sau Kết thúc status=COMPLETED · Đã kết thúc phiên họp
-- **HKG_DSP_81** PASS: danh sách ho_tro=1 · lịch chứa tiêu đề=true (D-107: list=1)

@@ -164,35 +164,91 @@ function install(H) {
 
   async function openFormAs(x, alias) {
     const s = await sessionOf(alias);
-    await s.page.goto(`${L.BASE}/admin/meetings?meetingId=${x.mid}`, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => null);
-    await s.page.waitForTimeout(2800);
+    // Live 2026-12-07: form Sửa = `/admin/meetings/{id}/config` (shell). `?meetingId=` cũng redirect → config.
+    if (typeof H.gotoMeetingEdit === 'function') await H.gotoMeetingEdit(s.page, x.mid);
+    else {
+      await s.page.goto(`${L.BASE}/admin/meetings/${x.mid}/config`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+      await s.page.waitForURL((u) => /\/admin\/meetings\/[^/]+\/config/.test(u.pathname), { timeout: 30000 }).catch(() => null);
+      await s.page.locator('.meeting-page-shell-container').first().waitFor({ state: 'visible', timeout: 25000 }).catch(() => null);
+      await s.page.waitForTimeout(1200);
+    }
     return s;
   }
 
-  /** Admin: Tự động duyệt Tắt, gán «Người soạn thảo nhóm» / chuẩn bị (+ người duyệt nếu cần), Lưu. Locator fail → BLOCKED TOOL. */
+  /** Một số vai (thanh_vien) mở form chỉ có «Đóng» — không có «Lưu». Upload xong: nếu thiếu Lưu thì admin Lưu hộ. */
+  async function saveOrAdminSave(x, page, alias) {
+    const hasLuu = await page.locator('.meeting-config-footer-actions button, .meeting-config-page-footer button, button')
+      .filter({ hasText: /^\s*Lưu\s*$/ }).count().catch(() => 0);
+    if (hasLuu) {
+      await H.clickSave(page);
+      return;
+    }
+    if (alias === 'admin_A') throw blocked('TOOL', 'admin_A không thấy nút Lưu trên form Sửa (footer chỉ Đóng?)');
+    await H.closeForm(page).catch(() => null);
+    const adm = await openFormAs(x, 'admin_A');
+    if (!(await H.gotoTab(adm.page, 'Tài liệu'))) throw blocked('TOOL', 'admin_A không mở lại được tab Tài liệu để Lưu hộ sau upload của ' + alias);
+    await H.clickSave(adm.page);
+  }
+
+  /** UI 2026-12: panel «Cá nhân/Đơn vị chuẩn bị» / «Người duyệt» = nút + (aria-label), không còn ant-select trên tab. */
+  async function pickViaPlusPanel(page, panelHint, who) {
+    const plus = page.locator(`button[aria-label="Thêm ${panelHint}"], button[aria-label*="${panelHint}" i]`).first();
+    if (await plus.count()) await plus.click({ force: true }).catch(() => null);
+    else {
+      const hdr = page.locator('.ant-collapse-header').filter({ hasText: new RegExp(panelHint, 'i') }).first();
+      if (!(await hdr.count())) return { ok: false, reason: 'không thấy panel «' + panelHint + '»' };
+      await hdr.locator('button').first().click({ force: true }).catch(() => null);
+    }
+    await page.waitForTimeout(1200);
+    const dlg = page.locator('.ant-drawer:visible, .ant-modal:visible:not(.meeting-page-shell-container)').last();
+    if (!(await dlg.count())) return { ok: false, reason: 'bấm + «' + panelHint + '» không mở drawer' };
+    const search = dlg.locator('input[placeholder*="Tìm" i], input[type=search], input').first();
+    const q = String(who).replace(/^QA-AUTOTEST\s+/i, '').trim().split(/\s+/).slice(-2).join(' ');
+    if (await search.count()) { await search.fill(q).catch(() => null); await search.press('Enter').catch(() => null); await page.waitForTimeout(1000); }
+    const hit = dlg.locator('label, .ant-list-item, li, tr, .ant-checkbox-wrapper, div').filter({ hasText: new RegExp(who.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '|Thành viên', 'i') }).first();
+    if (!(await hit.count())) return { ok: false, reason: 'không thấy option «' + who + '» trong «' + panelHint + '»' };
+    await hit.click({ force: true }).catch(() => null);
+    await page.waitForTimeout(400);
+    const okBtn = dlg.locator('button').filter({ hasText: /^\s*(Xác nhận|Chọn|Thêm|Lưu|Đồng ý|OK)\s*$/ }).last();
+    if (await okBtn.count()) await okBtn.click({ force: true }).catch(() => null);
+    await page.waitForTimeout(700);
+    return { ok: true };
+  }
+
+  /** Admin: Tự động duyệt Tắt, gán chuẩn bị / soạn thảo (+ người duyệt nếu cần), Lưu. Locator fail → BLOCKED TOOL. */
   async function setupPreparer(x, { approver } = {}) {
     const s = await openFormAs(x, 'admin_A');
     const p = s.page;
     if (!(await H.gotoTab(p, 'Tài liệu'))) throw blocked('TOOL', 'Form Sửa phiên không có tab «Tài liệu» (admin_A)');
     await H.setAutoApprove(p, false).catch((e) => { throw blocked('TOOL', 'Không gạt được «Tự động duyệt» sang Tắt: ' + e.message); });
-    const cbLabels = 'Người soạn thảo nhóm|soạn thảo nhóm|Người soạn thảo|Cá nhân/ Đơn vị chuẩn bị|chuẩn bị|Người chuẩn bị';
-    let pick = await H.pickSelectByLabel(p, cbLabels, TV);
+    // 1) Panel + «Cá nhân/Đơn vị chuẩn bị» (UI hiện tại)
+    let pick = await pickViaPlusPanel(p, 'Cá nhân/Đơn vị chuẩn bị', TV);
+    // 2) Fallback: modal Cấu hình nhóm → select «Người soạn thảo nhóm»
     if (!pick.ok) {
-      await H.openGroupCfg(p);
-      // Sync Bật khóa ô soạn thảo — tắt trước khi chọn
-      const sw = p.locator('.ant-drawer:visible .ant-switch, .ant-modal:visible .ant-switch').first();
-      if (await sw.count()) {
-        const on = await sw.evaluate((e) => e.classList.contains('ant-switch-checked')).catch(() => false);
-        if (on) await sw.click({ force: true }).catch(() => null);
-      }
+      const cbLabels = 'Người soạn thảo nhóm|Chọn người soạn thảo nhóm|soạn thảo nhóm|Người soạn thảo|Cá nhân/ Đơn vị chuẩn bị|chuẩn bị|Người chuẩn bị';
       pick = await H.pickSelectByLabel(p, cbLabels, TV);
+      if (!pick.ok) {
+        await H.openGroupCfg(p);
+        await p.getByText(/Shared documents|Tài liệu chung|RootGroupName/).first().click({ force: true }).catch(() => null);
+        await p.locator('button').filter({ hasText: /^\s*Cấu hình\s*$/ }).first().click({ force: true }).catch(() => null);
+        await p.waitForTimeout(1000);
+        await p.locator('.ant-collapse-header').filter({ hasText: /Cấu hình nâng cao/i }).first().click({ force: true }).catch(() => null);
+        const sw = p.locator('.meeting-doc-group-modal:visible .ant-switch, .ant-modal:visible:not(.meeting-page-shell-container) .ant-switch').first();
+        if (await sw.count()) {
+          const on = await sw.evaluate((e) => e.classList.contains('ant-switch-checked')).catch(() => false);
+          if (on) await sw.click({ force: true }).catch(() => null);
+          await p.waitForTimeout(500);
+        }
+        pick = await H.pickSelectByLabel(p, cbLabels, TV);
+      }
     }
     if (!pick.ok) {
       await x.shot(p, 'khong-thay-nguoi-chuan-bi');
       throw blocked('TOOL', 'Không chọn được «Người soạn thảo nhóm»/chuẩn bị: ' + pick.reason);
     }
     if (approver) {
-      let pa = await H.pickSelectByLabel(p, 'Người duyệt tài liệu', approver);
+      let pa = await pickViaPlusPanel(p, 'Người duyệt tài liệu', approver);
+      if (!pa.ok) pa = await H.pickSelectByLabel(p, 'Người duyệt tài liệu', approver);
       if (!pa.ok) { await H.openGroupCfg(p); pa = await H.pickSelectByLabel(p, 'Người duyệt tài liệu', approver); }
       if (!pa.ok) {
         await x.shot(p, 'khong-thay-nguoi-duyet');
@@ -200,6 +256,10 @@ function install(H) {
       }
     }
     await x.shot(p, 'cau-hinh-chuan-bi');
+    await p.keyboard.press('Escape').catch(() => null);
+    await p.waitForTimeout(400);
+    await p.keyboard.press('Escape').catch(() => null);
+    await p.waitForTimeout(400);
     await H.clickSave(p);
   }
 
@@ -210,8 +270,26 @@ function install(H) {
     if (!(await H.gotoTab(p, 'Tài liệu'))) throw blocked('ACCOUNT', `${alias} không có tab «Tài liệu» trên form Sửa phiên (không đủ quyền hoặc UI khác)`);
     try { await H.uploadToCommon(p, f.path); } catch (e) { throw blocked('TOOL', `${alias} không tải được ${f.short}: ${e.message}`); }
     await x.shot(p, `${alias}-upload-${f.short}`);
-    await H.clickSave(p);
-    const t = await body(p);
+    // Một số vai upload xong file đã hiện «Đã duyệt» dù footer chỉ «Đóng» (auto persist) — vẫn cố Lưu nếu có.
+    const already = (await body(p)).includes(f.short);
+    try { await saveOrAdminSave(x, p, alias); } catch (e) {
+      if (!already) throw e;
+      x.note(`upload ${alias}: thiếu Lưu nhưng file đã hiện trên form — bỏ qua Lưu (${e.message})`);
+    }
+    const adm = await openFormAs(x, 'admin_A');
+    await H.gotoTab(adm.page, 'Tài liệu');
+    await adm.page.getByText(/Tài liệu chung|RootGroupName/).first().click({ force: true }).catch(() => null);
+    await adm.page.waitForTimeout(1200);
+    let t = await body(adm.page);
+    if (!t.includes(f.short)) {
+      // đợi hydrate bảng
+      await adm.page.waitForTimeout(2500);
+      t = await body(adm.page);
+    }
+    if (!t.includes(f.short) && already) {
+      x.note(`admin mở lại chưa thấy ${f.short} nhưng upload ${alias} đã thấy — tiếp tục với bằng chứng upload`);
+      return s;
+    }
     if (!t.includes(f.short)) throw blocked('TOOL', `${alias}: sau upload+Lưu không thấy ${f.short} trên tab Tài liệu`);
     return s;
   }

@@ -43,7 +43,8 @@ const DOC = ['58', '59', '60', '61', '62', '63', '64', '66', '67', '68', '69', '
   const sched = (id) => `${W.BASE}/admin/meetings/scheduler?meetingId=${id}`;
   const body = (p) => p.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
   const five = [];
-  const mA = await W.seedMeeting(adm, ids, tpl, { tag: 'KLREST', startInMin: -5, durMin: 90, contents: 2 });
+  // API từ chối From quá khứ («Start time cannot be in the past») — seed sắp tới rồi chờ + Bắt đầu.
+  const mA = await W.seedMeeting(adm, ids, tpl, { tag: 'KLREST', startInMin: 3, durMin: 90, contents: 2 });
   console.log('đã dựng', mA.title);
   const actors = {};
   const cleanup = async () => {

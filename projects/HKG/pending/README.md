@@ -65,12 +65,7 @@ N1 đã là bug L-04 có QA xác nhận, không phải câu hỏi nghiệp vụ 
 - [Backlog thực thi/automation](plp50-chay-tiep-20261021.md). Không phải câu hỏi nghiệp vụ mới.
 - Điền vào: README mục PLP50 và kết quả thực thi mới.
 
-### Q-HKG-273 · Giá trị «Nơi sử dụng» sau khi gắn phiếu vào ND1
-- Khi gắn phiếu lấy ý kiến vào ND1 trong một phiên họp và lưu thành công, `Nơi sử dụng` phải đổi thành `Phiên họp: <tên phiên>` hay vẫn là `Độc lập`?
-- Căn cứ cần chốt: nguồn yêu cầu/spec chính thức hoặc xác nhận của PO/BA. Lượt hợp lệ PLP_05/14 ghi nhận PUT phiên HTTP 200 nhưng đọc lại vẫn `Độc lập`; hiện chưa đủ căn cứ kết luận bug.
-- Ảnh hưởng: PLP_05, PLP_14 và các case phụ thuộc kiểm tra phiếu đã gắn vào phiên. Không dùng kết quả từ các lượt INVALIDATED.
-- Trả lời mong muốn: chọn một expected behavior và chỉ rõ nguồn/quyết định nghiệp vụ.
-- **Điền vào:** `projects/HKG/README.md` mục «PLP50 — kiểm handler và chạy lại»; sau khi chốt ghi `decisions.md` và xóa câu hỏi này khỏi `pending/` cùng một lượt.
+**Đã đóng 2026-12-07 → D-121:** Q-HKG-273 (Nơi sử dụng sau gắn phiếu ND1 = vẫn «Độc lập»).
 
 ### Khôi phục tài khoản sau đổi domain 22/10/2026
 - [Thiếu cấu hình dv2_user](account-restore-20261022.md). 10 alias vai trò đã khôi phục và xác minh theo D-75; chỉ còn tài khoản đơn vị thứ hai. Điền vào README sau khi có cấu hình.

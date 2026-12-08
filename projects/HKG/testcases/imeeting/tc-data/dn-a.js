@@ -55,7 +55,7 @@ const CASES = [
   // ───────── UC-02 Form đăng nhập — giao diện ─────────
   t('HKG_DN_07', 'Form đăng nhập có ô tên đăng nhập, ô mật khẩu, nút «Đăng nhập», liên kết «Forgot password?» — đối chiếu nhãn / placeholder Observed', PF, TD_KO,
     [[MO_DN, OK_FORM],
-      ['Đọc mọi nhãn, placeholder, nút, liên kết của form; chụp', 'Có ô tên đăng nhập, ô mật khẩu, nút «Đăng nhập» (thiếu một trong ba → Failed); có liên kết «Forgot password?» (Figma mobile «Quên mật khẩu?» — chỉ tham khảo; không có → ' + SPEC_MM + '). ' + OBS_FORM + '. Chép nguyên văn từng nhãn / placeholder / maxlength (Inspect ô) và mọi control khác; khác Observed → ghi lệch build, không Failed chỉ vì khác chữ. Nhãn tiếng Anh: không chấm chính tả / ngôn ngữ, ghi «giao diện không Việt hóa» (D-29; ngôn ngữ chờ Q-HKG-230)'],
+      ['Đọc mọi nhãn, placeholder, nút, liên kết của form; chụp', 'Có ô tên đăng nhập, ô mật khẩu, nút «Đăng nhập» / «Login» class `auth-btn-primary` trên form `#loginForm` (OIDC hopkhonggiay; đo 07/12/2026 — thiếu một trong ba → Failed); có liên kết «Forgot password?» / «Quên mật khẩu?» (Figma mobile — chỉ tham khảo; không có → ' + SPEC_MM + '). ' + OBS_FORM + '. Ô user/pass có `readonly` tới khi focus. Chép nguyên văn từng nhãn / placeholder; khác Observed → ghi lệch build, không Failed chỉ vì khác chữ. Nhãn tiếng Anh: ghi «giao diện không Việt hóa» (D-29; ngôn ngữ chờ Q-HKG-230)'],
       DONG_AN], 'UI'),
 
   t('HKG_DN_08', 'Mặc định form đăng nhập: hai ô trống, bật; con trỏ ở ô tên đăng nhập; ô mật khẩu `type=password`', PF, TD_KO,

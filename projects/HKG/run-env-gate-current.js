@@ -4,7 +4,8 @@ const path = require('path');
 const L = require('./w3-lib');
 const W5 = require('./w5-lib');
 
-const EXPECT = 'https://hopkhonggiay.ddns.net';
+// 2026-11-18+: UI target = imeeting; hopkhonggiay chỉ còn API/OIDC (khớp w3-lib BASE).
+const EXPECT = 'https://imeeting.ddns.net';
 const OUT = path.join(__dirname, 'results', 'ENV-GATE-CURRENT.md');
 const ROLES = ['admin_A', 'chu_tri', 'thu_ky', 'thanh_vien', 'ho_tro', 'quan_ly', 'nguoi_uy_quyen', 'nguoi_duyet_tl', 'quan_tri', 'nguoi_chuan_bi_tl', 'khach_moi'];
 const started = new Date().toISOString();

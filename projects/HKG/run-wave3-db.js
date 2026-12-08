@@ -171,9 +171,41 @@ async function main() {
       if (w(ALL(50))) { await reg(ho, 'QA-AUTOTEST DBP_50 hoi ' + RID, 'tv'); await k.refresh(ct); const before = await regCount(ct); const th = ho.getByRole('button', { name: 'Thu hồi phát biểu' }).first(); const has = await th.count(); if (has) { await th.click().catch(() => null); await ho.waitForTimeout(1500); await L.waitClick(ho, /^(Đồng ý|Xác nhận|OK)$/, 2000); await ho.waitForTimeout(1500); } await k.refresh(ct); const after = await regCount(ct); k.grade(ALL(50), { coNutThuHoi: has > 0, mat: after < before }, 'Hủy đăng ký trước khi duyệt → mất khỏi danh sách chu_tri', { actual: `số đăng ký trước/sau ở chu_tri: ${before}/${after}`, evidence: [await k.shot(ct, ALL(50), 'sau')], notes: 'Nút tên «Thu hồi phát biểu» (spec: Hủy đăng ký).' }); }
       // 56/57/58/59/60/61: từ chối
       const rejectOne = async (who, text, reason, how, tag) => { await reg(who, text, 'tv'); await k.refresh(ct); await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null); await ct.waitForTimeout(1000); const ph = await regReason(ct, reason, how); return ph; };
-      if (w(ALL(58))) { await reg(tv, 'QA-AUTOTEST DBP_58 ' + RID, 'tv'); await k.refresh(ct); await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null); await ct.waitForTimeout(1000); const ph = await regReason(ct, '', 'gui'); const tt = await k.toast(ct); k.note(ALL(58), `Từ chối đăng ký để trống lý do: ô lý do ${ph ? '«' + ph + '»' : 'không thấy'}; toast «${tt || 'không'}»; số đăng ký còn ${await regCount(ct)}`, { evidence: [await k.shot(ct, ALL(58), 'trong')], notes: '[PENDING Q-HKG-114 · D-33 R-22]' }); }
+      if (w(ALL(58))) {
+        await reg(tv, 'QA-AUTOTEST DBP_58 ' + RID, 'tv');
+        await k.refresh(ct);
+        const before58 = await regCount(ct);
+        await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null);
+        await ct.waitForTimeout(1000);
+        const ph = await regReason(ct, '', 'gui');
+        const tt = await k.toast(ct);
+        await k.refresh(ct);
+        const after58 = await regCount(ct);
+        // D-98 / L-114: lý do trống phải chặn — số đăng ký không giảm
+        k.grade(ALL(58), { biChanKhiTrong: after58 >= before58 }, 'Từ chối đăng ký để trống lý do → chặn, không cho qua', {
+          actual: `đăng ký trước/sau: ${before58}/${after58}; ô lý do ${ph ? '«' + ph + '»' : 'không thấy'}; toast «${tt || 'không'}»`,
+          evidence: [await k.shot(ct, ALL(58), 'trong')],
+          notes: 'D-98 L-114/#8516 — verify-bug 07/12/2026',
+        });
+      }
       if (w(ALL(57))) { await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null); await ct.waitForTimeout(900); await regReason(ct, 'QA-AUTOTEST DBP_57', 'x'); k.grade(ALL(57), { vanConNutDuyet: (await ct.getByText('Duyệt', { exact: true }).count()) > 0 && (await ct.getByText('Từ chối', { exact: true }).count()) > 0 }, 'Từ chối đăng ký rồi X → vẫn còn nút Duyệt/Từ chối', { evidence: [await k.shot(ct, ALL(57), 'sau-x')] }); }
-      for (const [n, reason, msg] of [[56, 'QA-AUTOTEST DBP_56 ' + RID, 'chu_tri Từ chối + lý do → mất khỏi danh sách'], [59, '</table><b>x</b> ' + RID, 'Lý do từ chối phát biểu thẻ HTML → dạng text'], [60, '   QA-AUTOTEST DBP_60 ' + RID + '   ', 'Lý do từ chối phát biểu khoảng trắng đầu/cuối → trim'], [61, 'x'.repeat(5000), 'Lý do từ chối phát biểu 5.000 ký tự (ghi nhận)']]) { if (!w(ALL(n))) continue; await reg(tv, 'QA-AUTOTEST DBP_' + n + ' ' + RID, 'tv'); await k.refresh(ct); const before = await regCount(ct); await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null); await ct.waitForTimeout(900); const ph = await regReason(ct, reason, 'gui'); await k.refresh(ct); const after = await regCount(ct); const extra = { actual: `đăng ký trước/sau: ${before}/${after}; ô lý do ${ph ? '«' + ph + '»' : 'không thấy'}` , evidence: [await k.shot(ct, ALL(n), 'sau')] }; if (n === 61) k.note(ALL(n), msg + `: ${after < before ? 'đã từ chối' : 'không từ chối được'}`, { ...extra, notes: '[PENDING Q-HKG-117]' }); else k.grade(ALL(n), { daTuChoi: after < before, ...(n === 59 ? { khongVoGiaoDien: (await ct.locator('b').filter({ hasText: /^x$/ }).count()) === 0 } : {}) }, msg, extra); }
+      for (const [n, reason, msg] of [[56, 'QA-AUTOTEST DBP_56 ' + RID, 'chu_tri Từ chối + lý do → mất khỏi danh sách'], [59, '</table><b>x</b> ' + RID, 'Lý do từ chối phát biểu thẻ HTML → dạng text'], [60, '   QA-AUTOTEST DBP_60 ' + RID + '   ', 'Lý do từ chối phát biểu khoảng trắng đầu/cuối → trim'], [61, 'x'.repeat(5000), 'Lý do từ chối phát biểu dài → người ra khỏi danh sách, bộ đếm giảm']]) {
+        if (!w(ALL(n))) continue;
+        await reg(tv, 'QA-AUTOTEST DBP_' + n + ' ' + RID, 'tv');
+        await k.refresh(ct);
+        const before = await regCount(ct);
+        await ct.getByText('Từ chối', { exact: true }).last().click().catch(() => null);
+        await ct.waitForTimeout(900);
+        const ph = await regReason(ct, reason, 'gui');
+        await k.refresh(ct);
+        const after = await regCount(ct);
+        const extra = {
+          actual: `đăng ký trước/sau: ${before}/${after}; ô lý do ${ph ? '«' + ph + '»' : 'không thấy'}`,
+          evidence: [await k.shot(ct, ALL(n), 'sau')],
+          notes: n === 61 ? 'D-98 L-115/#8517 — verify-bug 07/12/2026 (không chấm ngưỡng độ dài)' : undefined,
+        };
+        k.grade(ALL(n), { daTuChoi: after < before, ...(n === 59 ? { khongVoGiaoDien: (await ct.locator('b').filter({ hasText: /^x$/ }).count()) === 0 } : {}) }, msg, extra);
+      }
       // 53/55/62/63/93: duyệt
       if (w(ALL(55), ALL(53), ALL(54))) {
         await reg(tv, 'QA-AUTOTEST DBP_55a ' + RID, 'tv');

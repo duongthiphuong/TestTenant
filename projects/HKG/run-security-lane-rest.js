@@ -997,24 +997,34 @@ async function resolveIds(adm) {
           ? await apiViaRequest(tv, 'POST', '/api/meeting-attendee/confirm', { meetingId: mid30 })
           : before;
 
-        // UI Hủy phiên họp
+        // UI Hủy phiên họp — mở /config trực tiếp (aria-label Sửa/Edit trên lưới hay thiếu; Form.open 07/12 dùng /config).
         const p = adm.page;
-        await p.goto(BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
-        await sleep(1500);
-        const se = p.locator('input[type=search], input[placeholder*="Tìm" i]').first();
-        await se.fill(m30.title).catch(() => null);
-        await se.press('Enter').catch(() => null);
+        const EDIT_SEL =
+          'button[aria-label="Sửa"], button[aria-label="Edit"], button[title="Sửa"], button[title="Edit"], button:has(.anticon-edit)';
+        let onEdit = false;
+        await p.goto(BASE + `/admin/meetings/${mid30}/config`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
         await sleep(2500);
-        const row = p.locator('.ant-table-row').filter({ hasText: m30.title.slice(0, 40) }).first();
-        const editBtn = row.locator('button[aria-label="Sửa"]');
-        if (!(await editBtn.count())) {
-          await c.ev(p, 'pq30');
-          return { status: 'BLOCKED', cause: 'TOOL', actual: `Không mở Sửa được phiên «${m30.title}»` };
+        const shellN = await p.locator('.meeting-page-shell-container, .meeting-config-page, .ant-modal.meeting-page-shell-container').count().catch(() => 0);
+        const hasHuyProbe = await p.locator('button').filter({ hasText: /^\s*Hủy phiên họp\s*$/ }).count().catch(() => 0);
+        if (shellN > 0 || hasHuyProbe > 0) onEdit = true;
+        if (!onEdit) {
+          await p.goto(BASE + '/admin/meetings', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => null);
+          await sleep(1500);
+          const se = p.locator('input[type=search], input[placeholder*="Tìm" i]').first();
+          await se.fill(m30.title).catch(() => null);
+          await se.press('Enter').catch(() => null);
+          await sleep(2500);
+          const row = p.locator('.ant-table-row').filter({ hasText: m30.title.slice(0, 40) }).first();
+          const editBtn = row.locator(EDIT_SEL).first();
+          if (!(await editBtn.count())) {
+            await c.ev(p, 'pq30');
+            return { status: 'BLOCKED', cause: 'TOOL', actual: `Không mở Sửa được phiên «${m30.title}» (config+list)` };
+          }
+          await editBtn.click({ force: true }).catch(() => null);
+          await sleep(3500);
         }
-        await editBtn.click();
-        await sleep(3500);
         const huyBtn = p
-          .locator('.meeting-config-footer-actions button, .ant-modal button, button')
+          .locator('.meeting-config-footer-actions button, .meeting-page-shell-container button, .ant-modal button, button')
           .filter({ hasText: /^\s*Hủy phiên họp\s*$/ });
         if (!(await huyBtn.count())) {
           await c.ev(p, 'pq30');

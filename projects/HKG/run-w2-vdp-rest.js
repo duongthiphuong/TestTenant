@@ -1,6 +1,8 @@
 /** Vòng đời phiên còn thiếu — HKG_VDP_* chưa có kết quả đo.
- *  Bỏ lane security (VDP_76, 77, 78). Không bấm «Bắt đầu phiên».
- *  Case cần Đang diễn ra / Hoàn thành: BLOCKED, lý do Q-HKG-106.
+ *  Bỏ lane security (VDP_76, 77, 78).
+ *  Case cần Đang diễn ra / Hoàn thành (NEED_START): chạy riêng
+ *    node --use-system-ca projects/HKG/run-w2-vdp-start.js
+ *  (Q-HKG-106 đã đóng D-32 — seed Công bố → Bắt đầu, dọn SC_CHAY).
  *  node --use-system-ca projects/HKG/run-w2-vdp-rest.js [ID,ID…]
  */
 const fs = require('fs'), path = require('path'), cp = require('child_process');

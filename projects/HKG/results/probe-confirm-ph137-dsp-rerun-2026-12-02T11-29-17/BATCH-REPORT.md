@@ -1,6 +1,0 @@
-# rerun
-
-- **HKG_PH_137** FAIL: create="Thêm mới phòng họp thành công" · tab1="Cập nhật phòng họp thành công" · tab2="Cập nhật phòng họp thành công" · popup/err=" " · Kinh độ sau reload="20" · conflict=false · silentOverwrite=true (D-96)
-- **HKG_DSP_11** BLOCKED: nhãn lưới=NHAP:Bản nháp · CD:Chờ duyệt · CB:KHÔNG DỰNG(/api/meeting-config/create-and-approve-publish 409 {"error":{"code":null,"message":"Dữ liệu bạn gửi đã bị người dùng/khách hàng khác thay đổi. Vui lòng hủy các thay đổi bạn đã thực hiện và th) · TC:Chờ duyệt · DH:Công bố · DDR:Đang diễn ra · HT:Đã diễn ra
-- **HKG_DSP_12** OBSERVED: màu nhãn đo được=CD:rgb(168, 100, 0)/rgb(255, 244, 219) · CB:rgb(14, 138, 95)/rgb(221, 243, 234) · TC:rgb(168, 100, 0)/rgb(255, 244, 219) · DH:rgb(14, 138, 95)/rgb(221, 243, 234) · DDR:rgb(107, 63, 214)/rgb(243, 238, 255) · HT:rgb(255, 255, 255)/rgb(18, 26, 51) · số màu khác nhau=4 (D-31 R-4 / Q-HKG-103: bảng màu không chấm — ghi số đo)
-- **HKG_DSP_33** PASS: popup="Xóa phiên họp đã chọn? Không thể xóa 1 phiên họp: QA-AUTOTEST 202612021814-P10716 DSP_33 CB — Không được phép xóa phiên họp đã công bố Sẽ xó" · toast="Xóa thành công!" · nháp còn API=0 · công bố còn API=1 · lưới=[" QA-AUTOTEST 202612021814-P10716 DSP_33 CB Họp thường niên 0"]

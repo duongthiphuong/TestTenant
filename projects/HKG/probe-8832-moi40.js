@@ -80,8 +80,17 @@ async function main() {
         members,
       });
       if (c.status >= 300) throw new Error('Tạo nhóm HTTP ' + c.status);
-      const g = ((await adm.api('GET', '/api/group-general?MaxResultCount=100')).json?.items || []).find((x) => x.groupName === name);
-      if (!g) throw new Error('Không đọc lại nhóm ' + name);
+      const fromCreate = c.json && (c.json.id || c.json.Id) ? { ...c.json, id: c.json.id || c.json.Id, groupName: c.json.groupName || name } : null;
+      let g = fromCreate;
+      if (!g || !g.id) {
+        const kw = await adm.api('GET', '/api/group-general?Keyword=' + encodeURIComponent(name) + '&MaxResultCount=50');
+        g = ((kw.json && kw.json.items) || []).find((x) => x.groupName === name) || null;
+      }
+      if (!g || !g.id) {
+        const list = await adm.api('GET', '/api/group-general?MaxResultCount=1000');
+        g = ((list.json && list.json.items) || []).find((x) => x.groupName === name) || null;
+      }
+      if (!g || !g.id) throw new Error('Không đọc lại nhóm ' + name + ' create=' + c.status + ' ' + JSON.stringify(c.json || {}).slice(0, 180));
       groups.push(g);
       return g;
     }

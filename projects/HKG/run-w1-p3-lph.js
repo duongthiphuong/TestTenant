@@ -145,8 +145,9 @@ let tabOrder = [];
     p = await X.login(b, 'admin_A');
     p.setDefaultTimeout(45000);
     const landed = new URL(p.url());
+    const expectHost = new URL(L.BASE).host;
     console.log('URL đã bắn vào:', landed.origin + landed.pathname);
-    if (landed.host !== 'hopkhonggiay.ddns.net') throw new Error('ENV: sai hệ ' + landed.host);
+    if (landed.host !== expectHost) throw new Error('ENV: sai hệ ' + landed.host + ' (kỳ vọng ' + expectHost + ')');
     await X.open(p, 'types');
     if (!X.bearer) throw new Error('ENV: admin_A không lấy được token');
     const h0 = (await p.locator('h1,h2,h3,h4').first().innerText().catch(() => '')).trim();
@@ -401,6 +402,7 @@ let tabOrder = [];
     }, {});
 
     await run(39, async () => {
+      // N-02: danh sách rỗng → pagination có thể không có tổng (M=null); rỗng vẫn = không trả toàn bộ danh sách.
       await X.open(p, 'types'); const full = await readM(p); const out = [];
       for (const ch of ['%', '_']) {
         await X.search(p, 'types', ch); const now = await readM(p); const rows = await p.locator('.ant-table-tbody tr.ant-table-row').count();
@@ -408,7 +410,11 @@ let tabOrder = [];
         const foreign = texts.filter((t) => !t.includes(ch)).length; out.push({ ch, M: now.M, rows, foreign });
       }
       const ev = await L.shot(p, X.OUT, ID(39), 'ket-qua');
-      const ok = full.M > 0 && out.every((o) => o.M != null && o.M < full.M && o.foreign === 0);
+      const ok = full.M > 0 && out.every((o) => {
+        const empty = o.rows === 0;
+        const smaller = o.M != null ? o.M < full.M : empty;
+        return smaller && o.foreign === 0;
+      });
       rec(ID(39), ok ? 'PASS' : 'FAIL', `M ban đầu=${full.M} · ${JSON.stringify(out)}`, ev);
     }, {});
 
@@ -563,13 +569,29 @@ let tabOrder = [];
     }, {});
 
     await run(91, async () => {
-      await X.open(p, 'types'); await X.addNew(p); await setStatus(p, 'Không hoạt động'); await setStatus(p, 'Hoạt động');
-      const sel = modalSel(p, 1); await sel.click(); await p.waitForTimeout(300);
-      const opt = p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option', { hasText: 'Không hoạt động' }).first();
-      if (await opt.count()) await opt.click({ modifiers: ['Control'] }).catch(() => {});
-      await p.waitForTimeout(300); const shown = (await sel.innerText()).replace(/\s+/g, ' ').trim(); const ev = await L.shot(p, X.OUT, ID(91), 'ket-qua'); await closeModal(p);
-      const both = /Hoạt động/.test(shown) && /Không hoạt động/.test(shown);
-      rec(ID(91), /Hoạt động/.test(shown) && !both ? 'PASS' : 'FAIL', `sau Không hoạt động → Hoạt động và Ctrl+click: "${shown}"`, ev);
+      // D-69 / N automation: chọn đơn như radio; Ctrl+click không tạo đa chọn; click option khác = chuyển 1 lựa chọn.
+      await X.open(p, 'types'); await X.addNew(p);
+      await setStatus(p, 'Không hoạt động'); await setStatus(p, 'Hoạt động');
+      const sel = modalSel(p, 1);
+      const readSel = async () => (await sel.innerText()).replace(/\s+/g, ' ').trim();
+      const afterSwitch = await readSel();
+      const switchOk = /Hoạt động/.test(afterSwitch) && !/Không hoạt động/.test(afterSwitch);
+      await sel.click(); await p.waitForTimeout(300);
+      const optActive = p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option', { hasText: 'Hoạt động' }).first();
+      if (await optActive.count()) await optActive.click({ modifiers: ['Control'] }).catch(() => {});
+      await p.waitForTimeout(300);
+      const afterCtrlSame = await readSel();
+      const keepOk = /Hoạt động/.test(afterCtrlSame) && !/Không hoạt động/.test(afterCtrlSame);
+      await sel.click(); await p.waitForTimeout(300);
+      const optOther = p.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden) .ant-select-item-option', { hasText: 'Không hoạt động' }).first();
+      if (await optOther.count()) await optOther.click({ modifiers: ['Control'] }).catch(() => {});
+      await p.waitForTimeout(300);
+      const afterCtrlOther = await readSel();
+      const both = /Hoạt động/.test(afterCtrlOther) && /Không hoạt động/.test(afterCtrlOther);
+      const singleOk = /Không hoạt động/.test(afterCtrlOther) && !both;
+      const ev = await L.shot(p, X.OUT, ID(91), 'ket-qua'); await closeModal(p);
+      rec(ID(91), switchOk && keepOk && singleOk ? 'PASS' : 'FAIL',
+        `đổi→Hoạt động=${switchOk} («${afterSwitch}») · Ctrl giữ=${keepOk} («${afterCtrlSame}») · Ctrl đổi khác single=${singleOk} («${afterCtrlOther}»)`, ev);
     }, {});
 
     await run(95, async () => {
@@ -775,15 +797,15 @@ let tabOrder = [];
     const probes = X.R.map((r) => r.actual || '');
     let hygiene = 'SẠCH';
     for (let i = 1; i < probes.length; i++) if (probes[i] && probes[i] === probes[i - 1]) hygiene = 'INVALIDATED — hai case liên tiếp cùng actual';
-    let sha = '?'; try { sha = execSync('git rev-parse --short HEAD', { cwd: __dirname, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (_) {}
+    let sha = '?'; try { sha = execSync('git rev-parse --short HEAD', { cwd: path.join(__dirname, '..', '..'), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch (_) {}
     const c = {}; X.R.forEach((r) => { c[r.status] = (c[r.status] || 0) + 1; });
-    const fp = { url: 'https://hopkhonggiay.ddns.net', hostThucTe: 'hopkhonggiay.ddns.net', runId: L.RUN_ID, commit: sha, account: 'admin_A', t0, t1: new Date().toISOString(), selfTest: self, hygiene, tier: 'T2', lane: 'ui' };
+    const fp = { url: L.BASE, hostThucTe: new URL(L.BASE).host, runId: L.RUN_ID, commit: sha, account: 'admin_A', t0, t1: new Date().toISOString(), selfTest: self, hygiene, tier: 'T2', lane: 'ui' };
     fs.writeFileSync(path.join(X.OUT, 'RESULT.json'), JSON.stringify({ fingerprint: fp, cleanupLeft: left, cleanupNote, lessons, results: X.R }, null, 2));
     const lines = [];
     lines.push('# Báo cáo kiểm thử — HKG Loại phiên họp (w1-p3)');
     lines.push('');
     lines.push('## Dấu vân tay môi trường');
-    lines.push(`- URL đã bắn vào: https://hopkhonggiay.ddns.net`);
+    lines.push(`- URL đã bắn vào: ${L.BASE}`);
     lines.push(`- Commit / phiên bản: ${sha} | Tài khoản: admin_A`);
     lines.push(`- Thời điểm: ${t0} → ${fp.t1}`);
     lines.push(`- Run ID: ${L.RUN_ID} | Môi trường: stag`);

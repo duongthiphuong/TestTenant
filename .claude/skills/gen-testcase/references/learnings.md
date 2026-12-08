@@ -371,6 +371,7 @@ Hoặc:
 - Mời nhóm: dropdown mặc định chọn hết, không để 0; chỉ subset được TB/lịch.
 - Attribution: `Tên > ĐV/Nhóm`; cử 2 → 2 phiếu (thay R-34 đại diện-only).
 - QA «tất cả» Jordan: bổ sung wave 1b checklist (`dv-b`/`ntg-b`); MOI có «Dựng nhanh» + `PRE_BD`; siết PLB_68/UQ_52–53 theo D-105; toast thiếu trưởng = chép nguyên văn.
+- **Siết 07/12 (Phuong):** thành viên Nhóm tổng hợp = **Cá nhân và/hoặc Đơn vị** — bãi «chỉ User»; L-222/#9064 = N-31 không phải bug; siết `HKG_NTG_18`.
 - **Siết 26/11 tối:** gán trưởng **bắt buộc trên popup Thêm thành viên** — thiếu control = bug (L-148 #8817). Không né bằng Cấu hình › Thay đổi; tab đó chỉ để **đổi** trưởng. TC `dv`/`dv-b`/`moi` đã siết.
 - **Chạy 27/11 (fixture ĐV có trưởng):** deep-link `scheduler-organization?meetingId=&organizationUnitParticipantId=` → `/admin/meetings` (list), không mở màn chờ ĐV — trưởng/thu_ky đều vậy. Phân công tạm qua «Ủy quyền thay mặt cá nhân» của trưởng (cũng là Chủ trì): lưu được 1 người; cử ≥2 cần UI đại diện ĐV → BLOCKED TOOL. `networkidle` dễ treo → dùng `domcontentloaded` + timeout. Sau ủy quyền phải Tham gia vào `/join` trước khi chờ Bắt đầu (status 4 = Công bố, chưa start). Status map: 2=Đang diễn ra, 4=Công bố.
 - **PASS ảo 27/11:** NTG_02/03/05/15/29 map sai / chấm nông; MOI_12…16 chỉ API không UI → **INVALIDATED**. QA liệt kê bug thật → L-149…154 (#8824…#8829). Siết: TV bắt buộc khi tạo nhóm; mã disable; filter Thành phần mặc định; dropdown mời nhóm + xem trước.

@@ -105,7 +105,17 @@ function writeReport(extra) {
   lines.push('');
   fs.writeFileSync(path.join(X.OUT, 'BATCH-REPORT.md'), lines.join('\n'));
   fs.writeFileSync(path.join(X.OUT, 'RESULT.json'), JSON.stringify({
-    fingerprint: { url: FP.host || FP.url, runId: L.RUN_ID, time: new Date().toISOString(), selfTest: FP.selftest, commit: FP.sha, account: 'admin_A' },
+    fingerprint: {
+      url: (FP.host || FP.url || '').replace(/\/admin.*/, '') || L.BASE,
+      runId: L.RUN_ID,
+      time: new Date().toISOString(),
+      started: FP.started,
+      finished: new Date().toISOString(),
+      selfTest: FP.selftest,
+      commit: FP.sha || undefined,
+      bundle: FP.bundle || undefined,
+      account: 'admin_A',
+    },
     cleanupLeft: left, cleanup: extra && extra.cleanup, results: R,
   }, null, 2));
 }
@@ -190,6 +200,7 @@ async function pickExact(p, label) {
 async function netBad() { return http500.splice(0, http500.length).map((u) => u.split('?')[0]); }
 async function runCase(n, fn, clean = { rooms: [] }) {
   const id = ID(n);
+  if (ONLY.length && !ONLY.includes(id)) return;
   if (stopped) { mark(id, 'NOT-RUN', `Không chạy: ngắt mạch do BLOCKED ${stopped} > 30%`, null, { cause: stopped }); return; }
   http500.length = 0;
   await p0().evaluate(() => { document.documentElement.style.zoom = ''; }).catch(() => {});
@@ -271,8 +282,8 @@ async function sweepOwn(p) {
   const accTxt = fs.readFileSync(path.join(__dirname, 'account.md'), 'utf8');
   const checks = [
     ['bộ lọc chuỗi mẫu', L.selfTest() === '4/4', L.selfTest()],
-    ['BASE_URL', L.BASE === 'https://hopkhonggiay.ddns.net', L.BASE],
-    ['account admin_A', accTxt.includes('| `admin_A` |'), 'alias'],
+    ['BASE_URL', L.BASE === 'https://imeeting.ddns.net', L.BASE],
+    ['account admin_A', /\| `?admin_A`? \|/.test(accTxt), 'alias'],
     ['fixture JPG', fileOk(JPG), 'valid_jpg_500KB.jpg'],
     ['fixture JPG hoa', fileOk(JPGU), 'filenameedge_ext_hoa_anh.JPG'],
   ];
@@ -296,7 +307,7 @@ async function sweepOwn(p) {
     const title = (await p.locator('h1,h2,h3,h4').first().innerText().catch(() => '')).trim();
     const selN = await p.locator(SEARCH).count();
     const th = await p.locator('.ant-table-thead').count();
-    if (host !== 'hopkhonggiay.ddns.net' || !X.bearer || selN !== 1 || th < 1 || title !== 'Danh sách phòng họp') {
+    if (host !== 'imeeting.ddns.net' || !X.bearer || selN !== 1 || th < 1 || title !== 'Danh sách phòng họp') {
       if (selN !== 1 || th < 1) FP.selftest = `KHÔNG ĐẠT — ô tìm=${selN}, bảng=${th}`;
       FP.env = `KHÔNG ĐẠT — host=${host} · token=${!!X.bearer} · tiêu đề=«${title}» · ${Date.now() - t0}ms`;
       writeReport();

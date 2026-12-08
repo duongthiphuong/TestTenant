@@ -40,7 +40,7 @@ const CASES = [
       [MO_ND1('PLP_05'), 'ND1 có khối phiếu riêng với «Tạo phiếu mới», «Chọn từ danh sách phiếu», ô tìm (PBQCHPH_108–112). ' + NHAN_KHAC],
       ['Ở khối phiếu ND1: «Tạo phiếu mới» → ' + DIEN_DB('PLP_05', 'ND1') + ' → «Hoàn thành» → đóng form phiếu → ' + LUU_PHIEN, 'Cập nhật phiên thành công'],
       [MO_TAB('PLP_05'), 'Lưới phiếu của phiên KHÔNG có ' + TEN('PLP_05', 'ND1')],
-      [VE_PL + ' → ' + TIM_PL(TEN('PLP_05', 'ND1')), 'Cột Nơi sử dụng chứa tên phiên ' + PH('PLP_05') + ' và «ND1 QA» (Observed §1.6 dạng «Phiên họp / Nội dung») — chép nguyên văn'],
+      [VE_PL + ' → ' + TIM_PL(TEN('PLP_05', 'ND1')), 'Cột Nơi sử dụng «Độc lập» (D-121 / Q-HKG-273)'],
       DON_PL_PHIEN], 'Positive'),
 
   // ───────── UC-02 Chọn từ danh sách phiếu ─────────
@@ -100,10 +100,10 @@ const CASES = [
       [MO_TAB('PLP_13'), 'Lưới tab không có DL'],
       DONG_FORM, DON_PL_PHIEN], 'Negative'),
 
-  t('HKG_PLP_14', 'Chọn phiếu cho nội dung ND1 → Lưu phiên → Nơi sử dụng ghi ND1', P, TD_ND('PLP_14', ' · phiếu độc lập ' + TEN('PLP_14', 'DL')),
+  t('HKG_PLP_14', 'Chọn phiếu cho nội dung ND1 → Lưu phiên → Nơi sử dụng vẫn «Độc lập»', P, TD_ND('PLP_14', ' · phiếu độc lập ' + TEN('PLP_14', 'DL')),
     [[S.TAO_DL('PLP_14', 'DL'), ''], [S.DUNG_PH('PLP_14', ND2()), 'Phiên «Công bố» có ND1, ND2'],
       [MO_ND1('PLP_14') + ' → ở khối phiếu ND1 bấm «Chọn từ danh sách phiếu» → tick DL → «Xác nhận»', 'DL hiện ở khối phiếu ND1 (PBQCHPH_118)'],
-      [LUU_PHIEN + ' → ' + VE_PL + ' → ' + TIM_PL(TEN('PLP_14', 'DL')), 'Nơi sử dụng ghi phiên và ND1 (dạng «Phiên họp / Nội dung: ND1 …») — chép nguyên văn'],
+      [LUU_PHIEN + ' → ' + VE_PL + ' → ' + TIM_PL(TEN('PLP_14', 'DL')), 'Nơi sử dụng «Độc lập» (D-121 / Q-HKG-273)'],
       DON_PL_PHIEN], 'Positive'),
 
   // ───────── UC-03 Tạo phiếu mới trong phiên ─────────
