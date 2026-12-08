@@ -1,8 +1,12 @@
 'use strict';
 /**
  * 03b — Pay hai lần cùng bill (VU thấp).
- * Điều kiện: auto-pay BẬT — lần 1 = auto-pay; lần 2 = Pay tay lại cùng custCode.
- * Kỳ vọng: Transactions vẫn đúng 1 dòng / custCode.
+ *
+ * Mặc định / khuyến nghị kiểm idempotent: --no-autopay
+ *   → tắt auto-pay, Pay tay ×2, đếm Transactions == 1
+ *
+ * Không gắn --no-autopay: auto-pay BẬT = lần 1; Pay tay = lần 2
+ *   (dễ chồng xử lý — đúng giải thích dev; không dùng để kết luận bug thu trùng)
  */
 const { runScenario } = require('../lib/runner');
 const {
@@ -14,12 +18,16 @@ const {
 } = require('../lib/sandbox');
 const { countTransactionRowsByMarker } = require('../lib/settle');
 const { createQrDonation, ensureProductSession, clearProductSession } = require('../lib/product');
-const { enableAutopay, restoreAutopay } = require('../lib/autopay');
+const { enableAutopay, disableAutopay, restoreAutopay } = require('../lib/autopay');
 const { txId, uniqueAmountBase } = require('../lib/ids');
 
 let bundle = null;
 let autopaySession = null;
 let autopayBefore = null;
+
+function wantManualDouble(opts) {
+  return !!(opts && opts.argv && opts.argv.includes('--no-autopay'));
+}
 
 async function waitTxRows(cfg, session, markers, { timeoutMs, pollMs }) {
   const started = Date.now();
@@ -37,15 +45,20 @@ async function waitTxRows(cfg, session, markers, { timeoutMs, pollMs }) {
 runScenario({
   id: '03b-double-pay',
   name: 'Pay hai lần cùng bill (VU thấp)',
-  ccuLabel: 'OBSERVATION · auto-pay ON = lần 1; Pay tay lần 2; assert txRowCount==1',
-  async setup(cfg, { runId, settleTimeoutMs, pollIntervalMs }) {
+  ccuLabel: 'OBSERVATION · double-pay · --no-autopay = Pay tay×2',
+  async setup(cfg, { runId, settleTimeoutMs, pollIntervalMs, opts }) {
     await ensureProductSession(cfg);
     autopaySession = await openSandboxSession(cfg);
-    const snap = await enableAutopay(cfg, autopaySession.page);
-    autopayBefore = snap.before;
-    if (!snap.after.enabled) {
-      throw new Error('ABORT 03b: auto-pay phải BẬT nhưng Settings vẫn Tắt');
+    const manual = wantManualDouble(opts);
+    let snap;
+    if (manual) {
+      snap = await disableAutopay(cfg, autopaySession.page);
+      if (snap.after.enabled) throw new Error('ABORT 03b: cần auto-pay TẮT (--no-autopay) nhưng vẫn Bật');
+    } else {
+      snap = await enableAutopay(cfg, autopaySession.page);
+      if (!snap.after.enabled) throw new Error('ABORT 03b: auto-pay phải BẬT nhưng Settings vẫn Tắt');
     }
+    autopayBefore = snap.before;
     bundle = await createPayWorkers(cfg, 2);
     return {
       cfg,
@@ -54,7 +67,13 @@ runScenario({
       settleTimeoutMs,
       pollIntervalMs,
       browserNote: bundle.note,
-      autopay: { mode: 'on', before: snap.before, afterEnable: snap.after },
+      opts,
+      manualDouble: manual,
+      autopay: {
+        mode: manual ? 'off-manual-x2' : 'on-then-manual',
+        before: snap.before,
+        after: snap.after,
+      },
     };
   },
   async worker(ctx, i) {
@@ -73,47 +92,77 @@ runScenario({
     const qr = await createQrDonation(ctx.cfg, { amount, donorName: id, note: id });
     if (!qr.ok) return { ok: false, outcome: 'FAIL_SYSTEM', reason: qr.reason, vuIndex: 0 };
 
-    await new Promise((r) => setTimeout(r, 400));
+    await new Promise((r) => setTimeout(r, 500));
     const resolved = await resolveCustCodeByDonor(ctx.cfg, w, { donorName: id });
-    const markers = [resolved.custCode, qr.code, id].filter(Boolean);
-
-    // Lần 1: chờ auto-pay đưa dòng vào Transactions
-    const first = await waitTxRows(ctx.cfg, w, markers, {
-      timeoutMs: ctx.settleTimeoutMs || 30000,
-      pollMs: ctx.pollIntervalMs || 2000,
-    });
-    if (!first.hit) {
+    if (!resolved.custCode) {
       return {
         ok: false,
-        outcome: 'TIMEOUT',
+        outcome: 'FAIL_TOOL',
         vuIndex: 0,
         txId: id,
         intentId: qr.intentId,
-        custCode: resolved.custCode || null,
-        pay1: false,
-        pay2: false,
-        txRowCount: 0,
-        reason: 'Auto-pay lần 1: chưa thấy dòng Transactions',
-        text: (first.rows || []).join(' | '),
+        reason: 'no custCode',
       };
     }
 
-    // Lần 2: Pay tay lại cùng bill (nếu còn nút / còn inquire được)
-    let pay2 = { ok: false, reason: 'skip' };
-    if (resolved.custCode) {
+    let pay1 = { ok: false };
+    let pay2 = { ok: false };
+
+    if (ctx.manualDouble) {
+      // Auto-pay TẮT: Pay tay lần 1 + lần 2
+      pay1 = await payInvoiceOnce(ctx.cfg, w, {
+        custCode: resolved.custCode,
+        intentId: qr.intentId,
+        billId: qr.billId,
+      });
+      if (!pay1.ok) {
+        return {
+          ok: false,
+          outcome: pay1.outcome || 'FAIL_SYSTEM',
+          vuIndex: 0,
+          txId: id,
+          intentId: qr.intentId,
+          custCode: resolved.custCode,
+          pay1: false,
+          pay2: false,
+          reason: pay1.reason || 'Pay tay lần 1 thất bại',
+          text: pay1.text,
+        };
+      }
       pay2 = await payInvoiceOnce(ctx.cfg, w, {
         custCode: resolved.custCode,
         intentId: qr.intentId,
         billId: qr.billId,
       });
     } else {
-      pay2 = { ok: false, reason: 'không có custCode để Pay lần 2' };
+      // Auto-pay BẬT: lần 1 = chờ TX; lần 2 = Pay tay
+      const first = await waitTxRows(ctx.cfg, w, [resolved.custCode, qr.code, id], {
+        timeoutMs: ctx.settleTimeoutMs || 30000,
+        pollMs: ctx.pollIntervalMs || 2000,
+      });
+      if (!first.hit) {
+        return {
+          ok: false,
+          outcome: 'TIMEOUT',
+          vuIndex: 0,
+          txId: id,
+          intentId: qr.intentId,
+          custCode: resolved.custCode,
+          pay1: false,
+          pay2: false,
+          reason: 'Auto-pay lần 1: chưa thấy dòng Transactions',
+        };
+      }
+      pay1 = { ok: true };
+      pay2 = await payInvoiceOnce(ctx.cfg, w, {
+        custCode: resolved.custCode,
+        intentId: qr.intentId,
+        billId: qr.billId,
+      });
     }
 
     await new Promise((r) => setTimeout(r, 800));
-    const after = await countTransactionRowsByMarker(ctx.cfg, w, {
-      marker: String(resolved.custCode || first.marker),
-    });
+    const after = await countTransactionRowsByMarker(ctx.cfg, w, { marker: resolved.custCode });
     const txCount = after.count;
 
     if (txCount === 0) {
@@ -123,12 +172,12 @@ runScenario({
         vuIndex: 0,
         txId: id,
         intentId: qr.intentId,
-        custCode: resolved.custCode || null,
-        pay1: true,
+        custCode: resolved.custCode,
+        pay1: !!pay1.ok,
         pay2: !!pay2.ok,
         txRowCount: 0,
-        reason: 'Sau auto-pay + Pay×2: Transactions mất dòng custCode',
-        text: pay2.reason || '',
+        mode: ctx.manualDouble ? 'manual-x2' : 'autopay+manual',
+        reason: 'Transactions không có dòng custCode sau double-pay',
       };
     }
     if (txCount > 1) {
@@ -138,10 +187,11 @@ runScenario({
         vuIndex: 0,
         txId: id,
         intentId: qr.intentId,
-        custCode: resolved.custCode || null,
-        pay1: true,
+        custCode: resolved.custCode,
+        pay1: !!pay1.ok,
         pay2: !!pay2.ok,
         txRowCount: txCount,
+        mode: ctx.manualDouble ? 'manual-x2' : 'autopay+manual',
         reason: `Thu trùng: Transactions có ${txCount} dòng cho cùng custCode (kỳ vọng 1)`,
         text: (after.rows || []).join(' | ').slice(0, 400),
       };
@@ -152,16 +202,17 @@ runScenario({
       vuIndex: 0,
       txId: id,
       intentId: qr.intentId,
-      custCode: resolved.custCode || null,
-      pay1: true,
+      custCode: resolved.custCode,
+      pay1: !!pay1.ok,
       pay2: !!pay2.ok,
-      pay2Reason: pay2.ok ? undefined : pay2.reason,
+      pay2Note: pay2.ok ? 'Pay lần 2 cũng OK (UI)' : pay2.reason || 'Pay lần 2 không OK (có thể đã paid)',
       txRowCount: 1,
+      mode: ctx.manualDouble ? 'manual-x2' : 'autopay+manual',
       text: (after.rows && after.rows[0]) || '',
     };
   },
   notes(ctx) {
-    return `Double-pay: auto-pay ON (lần 1) + Pay tay lần 2; assert txRowCount==1. ${ctx.browserNote || ''}`;
+    return `Double-pay mode=${ctx.manualDouble ? 'Pay tay×2 (--no-autopay)' : 'auto-pay+Pay tay'}; assert txRowCount==1. ${ctx.browserNote || ''}`;
   },
   async cleanup() {
     return { mode: 'manual-review', verifiedGone: false };
