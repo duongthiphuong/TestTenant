@@ -39,8 +39,8 @@ vừa thấy mà bộ case chưa phủ (vd gửi nhiều đơn vị, Xem phụ l
 /run-tc <project> --lane api,security      # chọn lane (mặc định: theo `lanes` trong manifest)
 ```
 
-**Lane** = góc kiểm, chạy trên cùng bộ target: `ui` (mặc định) · `api` · `security` · `perf` · `et`.
-Chi tiết ở Phase 5.5. Lane `security` và `perf --load` có gate cứng, đọc kỹ trước khi bật.
+**Lane** = góc kiểm, chạy trên cùng bộ target: `ui` (mặc định) · `crawl` · `responsive` · `api` · `security-passive` · `security` (active) · `perf` · `et`.
+Chi tiết ở Phase 5.5. Lane `security` (active) và `perf --load` có gate cứng, đọc kỹ trước khi bật.
 
 ---
 
@@ -343,7 +343,38 @@ Ma trận phân quyền là thứ đắt giá nhất ở lane này — nó phủ
 
 5xx với **bất kỳ** input nào đều là FAIL, kể cả input rác — server phải từ chối, không được sập.
 
-### Lane `security` — có gate cứng
+### Lane `crawl` — Site Health & Discovery (tự động, không mutate)
+
+Chạy bằng script Playwright/fetch trước hoặc song song với `ui` trên cổng thông tin / public web:
+
+1. **BFS crawl link nội bộ** (giới hạn mẫu bài chi tiết để không nổ request, nghỉ 0,25–0,4s giữa các request): kiểm tra HTTP 200, **0 lỗi JS console**, **0 failed network request**, **0 ảnh vỡ** (`naturalWidth === 0`).
+2. **JS Bundle Mining**: đọc các file `.js` tải về để trích xuất danh sách API ẩn (cập nhật `api-map.<project>.json`), kiểm tra rò rỉ **source map (`.map`)** và **hardcoded secret / API key / password**.
+
+### Lane `responsive` — Ma trận Trang × Viewport + DOM Metrics
+
+Chạy ma trận tối thiểu 5–7 viewport chuẩn: Desktop `1920×1080`, Laptop `1366×768`, iPad ngang `1024×768`, Tablet dọc `800×1280`, iPad dọc `768×1024`, iPhone `390×844`, Android `360×740` (bật `hasTouch: true` cho tablet/mobile).
+
+Không chỉ nhìn bằng mắt — chạy script đo **DOM metrics** trên từng ô (Trang × Viewport):
+- **Tràn ngang**: `document.documentElement.scrollWidth > clientWidth` hoặc phần tử/ảnh tràn khỏi viewport.
+- **Nav wrap**: menu chính bị rớt xuống 2 dòng ở breakpoint lửng (vd 800–1024px).
+- **Vùng chạm (tap target)**: link/button tương tác cao `< 24px` (WCAG 2.2; khuyến nghị `≥ 44px`) trên mobile/tablet.
+- **Cỡ chữ nhỏ**: text nội dung `< 12px` trên mobile.
+- **Menu mobile**: nút hamburger mở/đóng được (kể cả phím `Esc`).
+
+### Lane `security-passive` — Bảo mật thụ động (không phá hoại, chạy được cả trên QC/Prod chỉ đọc)
+
+Không fuzz, không brute-force, không DoS, không gửi payload ghi dữ liệu. Gồm bộ kiểm chuẩn:
+- **HTTP → HTTPS**: `http://` cổng 80 phải redirect `301/308` sang `https://` (không 502/timeout).
+- **TLS & Chứng chỉ**: từ chối TLS 1.0/1.1, chỉ nhận TLS 1.2/1.3; cảnh báo nếu cert sắp hết hạn (`< 30–45 ngày`).
+- **Security Headers đầy đủ**: `Content-Security-Policy` (kèm `frame-ancestors`), `X-Frame-Options`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` (`max-age >= 31536000; includeSubDomains`).
+- **Clickjacking PoC**: thử nhúng trang chủ / form nhạy cảm vào `<iframe>` từ origin khác.
+- **Cookie flags**: kiểm `Secure`, `HttpOnly`, `SameSite` trên mọi `Set-Cookie` (kể cả cookie antiforgery).
+- **CORS & Mixed content**: thử `GET`/`OPTIONS` với `Origin` lạ; quét tài nguyên `http://` trên trang `https://`.
+- **OIDC / Discovery & Server leak**: kiểm `/.well-known/openid-configuration` (cảnh báo nếu bật PKCE `plain`), kiểm lộ header `Server` / `X-Powered-By` trên cả HTTP lẫn HTTPS.
+- **Exposure & Reflected marker vô hại**: kiểm `/.env`, `/.git/HEAD`, `appsettings*.json`, `web.config`, `backup.zip`, `swagger`, directory listing, stack trace; thử marker vô hại trên query param để xác nhận HTML-encode.
+- **Anti-spam form công khai**: kiểm tra có captcha / rate-limit / CSRF token trên form/API public ghi dữ liệu.
+
+### Lane `security` (active) — có gate cứng
 
 **Chỉ chạy khi đủ CẢ BA điều kiện. Thiếu một là không chạy, không thương lượng:**
 
@@ -377,7 +408,9 @@ bằng chứng đã che, tác động, đề xuất khắc phục.
 ### Lane `perf` — mặc định chỉ đo, không tải
 
 Chế độ mặc định là **baseline một người dùng**: gọi mỗi đường dẫn trong `perf.paths`
-(trống → lấy các trang chính trong checklist) đúng `perf.samples` lần, báo `p50` / `p95` / `max`.
+(trống → lấy các trang chính trong checklist) đúng `perf.samples` lần (mặc định ≥ 3), báo:
+- **Network**: `TTFB`, `p50` / `p95` / `max`.
+- **Browser & Asset Weight** (khi đo bằng Chromium): thời gian `load`, tổng số request, tổng dung lượng trang (MB), và **danh sách asset nặng** (ảnh/bundle > 200 KB, ảnh hero thiếu WebP/`srcset`).
 Rẻ, an toàn, chạy được cả trên prod.
 
 Chấm:
@@ -409,10 +442,33 @@ qua từng chu kỳ.
 
 ---
 
+## Phase 5.6 — Lớp audit bù phủ (bắt buộc khi lane tương ứng bật)
+
+TC từ spec không đủ để bắt lỗi phân quyền API, upload, session, responsive modal, hiệu năng tải lạnh. Khi `lanes` có các lane sau, **bắt buộc chạy** skill tương ứng, không chỉ chạy các TC từ spec:
+
+| Lane | Skill bắt buộc | Chạy gì |
+|---|---|---|
+| `security-passive` / `security` | `.claude/skills/security-audit/SKILL.md` | Phần 1 hạ tầng, Phần 2 session, Phần 3 OData/IDOR với token `norole` + vai trò, Phần 4 upload |
+| `responsive` | `.claude/skills/responsive-audit/SKILL.md` | Trang × 7 viewport **và** Modal × 7 viewport, DOM metrics |
+| `perf` | `.claude/skills/fe-perf-audit/SKILL.md` | Cold/warm load, mobile 4G + CPU 4x, boot waterfall, headers |
+| `crawl` / heuristic | `.claude/skills/site-audit/SKILL.md` (Luồng A) | Thao tác không hoàn tác có confirm, lỗi API không hiện UI, key chưa dịch, trang công khai 404 |
+
+Quy tắc:
+- Mỗi kết quả của lớp này ghi `Coverage Category = AUDIT-BU-PHU` trong `Report`, phân biệt với TC từ spec.
+- Phát hiện từ lớp này **không** được ghi PASS khi chưa có bằng chứng (HTTP status, DOM, ảnh/txt đã che PII), theo luật số 1.
+- Một lượt chạy có lane audit mà không chạy skill tương ứng → báo cáo phải ghi rõ `Lane audit: BỎ QUA (lý do)`, không được im lặng.
+- Trước khi báo "xong batch", đối chiếu danh sách 4 nhóm trên với `testproject.yml`. Thiếu nhóm nào đang bật mà chưa chạy → chưa được kết thúc.
+
+> **[Casey] Lớp audit bù phủ: security {a} · responsive {b} · perf {c} · heuristic {d} · bỏ qua {e} (lý do).**
+
+---
+
 ## Phase 6 — Dữ liệu test và dọn dẹp bằng API
 
 ### Nếu `mutations_allowed: false`
-Skill **từ chối tạo/sửa/xóa bất kỳ dữ liệu nghiệp vụ nào**. Chỉ navigate + login + assert. Check nào bắt buộc phải tạo dữ liệu → `BLOCKED`, ghi rõ. (Bộ smoke cổng thông tin thường thuộc nhóm này.)
+Skill **từ chối tạo/sửa/xóa bất kỳ dữ liệu nghiệp vụ nào** trên server.
+- Mặc định: chỉ navigate + login + assert; check nào bắt buộc phải tạo dữ liệu thật trên server → `BLOCKED`, ghi rõ.
+- **Chế độ `dry_run_forms` (Intercept & Abort POST):** với các case kiểm **client-side validation / payload / CSRF / captcha** trên form nhạy cảm hoặc môi trường QC/Prod không được tạo rác, bật `page.route` để **chặn (`route.abort()`) mọi request `POST/PUT/DELETE`** ở tầng trình duyệt trước khi rời máy. Ghi nhận payload/headers mà client định gửi đi làm bằng chứng, nhưng ghi rõ giới hạn *"chưa kiểm chứng server-side vì request đã bị chặn tại trình duyệt"*.
 
 ### Nếu `mutations_allowed: true`
 1. Mọi object tạo ra đặt tên tiền tố `cleanup.prefix` (mặc định `QA-AUTOTEST-`) + caseId.
@@ -663,6 +719,10 @@ không ai xác định được số liệu này thuộc hệ nào — và khi m
 ```
 
 **Gom pattern là bắt buộc:** 13 tenant cùng lỗi một kiểu thì viết 1 mục nêu nguyên nhân chung, không viết 13 mục giống nhau.
+
+**Đối chiếu môi trường & Báo cáo trực quan (tùy chọn):**
+- Khi phát hiện lỗi hạ tầng/header/config trên QC/UAT (vd `http://` 502, thiếu security headers, trang trống), nếu có URL đối chứng (vd bản production) → kiểm tra nhanh thụ động 1 lượt và ghi chú lỗi nào đang ảnh hưởng cả hai để Dev vá đồng bộ.
+- Với đợt audit lớn (nhiều trang × nhiều viewport + nhiều ảnh bằng chứng), có thể xuất kèm 1 file `index.html` trực quan (Dashboard KPI, ma trận Trang × Viewport gắn thumbnail, bảng lỗi kèm ảnh) cạnh `BATCH-REPORT.md`.
 
 **Không được kết thúc chat “batch xong” khi:** (a) còn data `QA-AUTOTEST` sót mà chưa dọn /
 chưa ghi lý do bỏ qua; hoặc (b) thấy UI mới trong phiên mà chưa ghi vào mục TC đề xuất / LESSONS.

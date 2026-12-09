@@ -1,0 +1,1765 @@
+TITLE\n3
+Cổng thông tin
+
+
+
+
+
+10%
+
+Trang chủ – Desktop (wireframe)
+
+
+
+PLAY
+Trang chủ – Mobile (wireframe)
+
+
+
+Trang chủ – Desktop (hi-fi)
+
+
+
+
+PLAY
+Trang chủ – Mobile (hi-fi)
+
+
+
+
+Tra cứu công đức – Kết quả (hi-fi)
+
+
+Tin tức – Danh sách (hi-fi)
+
+
+
+PLAY
+Tin tức – Chi tiết (hi-fi)
+
+
+
+PLAY
+Tin tức – Chi tiết bài đăng (hi-fi)
+
+
+
+PLAY
+Tin tức – Danh sách (mobile)
+
+
+
+Tin tức – Chi tiết (mobile)
+
+
+
+Tin tức – Chi tiết bài đăng (mobile)
+
+
+
+Wireframe trang chủ · Cổng thông tin Đền Kỳ Cùng
+Hi-fi trang chủ · Design system Công đức
+Cổng thông tin
+, artboards: 11
+
+
+Tiếp nhận công đức
+, artboards: 11
+
+Quản trị
+, artboards: 0
+\n\n=== 0 ===\nTrang thông tin chính thức · Di tích tỉnh Lạng Sơn
+Hotline: [Số điện thoại]
+[Email Ban Quản lý]
+Đăng nhập quản trị
+Logo
+Đền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Công đức ngay
+Trang chủ
+Giới thiệu
+Tin tức
+Lễ hội
+Thư viện
+Bản đồ di tích
+Bảng vàng công đức
+Công khai thu chi
+Liên hệ
+Ảnh toàn cảnh di tích – tràn toàn màn hình (slider 3–5 ảnh, tự chuyển 6 giây)
+01 · Hero – ảnh full màn hình, chữ trên lớp phủ tối
+DI TÍCH LỊCH SỬ – VĂN HÓA · [CẤP XẾP HẠNG]
+Đền Kỳ Cùng
+
+[2–3 câu giới thiệu ngắn: vị trí bên bờ sông Kỳ Cùng, giá trị lịch sử, tín ngưỡng và lễ hội tiêu biểu của di tích.]
+
+Công đức ngay
+Tìm hiểu di tích
+[Chú thích ảnh] · © [Nguồn ảnh]
+Giờ mở cửa
+6:00 – 18:00
+Tất cả các ngày
+Vé tham quan
+Miễn phí
+Áp dụng cho mọi du khách
+Lễ hội chính
+Rằm tháng Giêng
+Âm lịch hằng năm
+Đơn vị quản lý
+Ban Quản lý di tích
+[Cơ quan chủ quản]
+02 · Lối tắt chức năng
+Công đức trực tuyến
+Quét QR / chuyển khoản
+Bảng vàng công đức
+Danh sách đã ghi nhận
+Tra cứu công đức
+Theo tên, SĐT, mã
+Công khai thu chi
+Báo cáo theo kỳ
+Bản đồ di tích
+Vị trí, chỉ đường
+03 · Giới thiệu – 4 điểm nổi bật, bấm để xem (tương tác)
+Khám phá di tích
+
+Chọn một điểm nổi bật để xem thông tin.
+
+01
+Ngôi chùa trong lòng núi đá
+02
+Dấu ấn Ngô Thì Sĩ và các bậc danh nhân
+03
+Tượng Phật trên đá và hồ Âm Ti huyền bí
+04
+Trung tâm tín ngưỡng và lễ hội đầu xuân
+Ảnh cửa hang và không gian chùa trong lòng núi · © Nguồn
+ĐIỂM NỔI BẬT 01 / 04
+←
+→
+Ngôi chùa trong lòng núi đá
+
+[1–2 câu: chùa nằm trong hang đá tự nhiên, điểm đặc biệt khiến du khách nhớ đến.]
+
+Vị trí
+[Vị trí hang]
+Niên đại
+[Thế kỷ / năm]
+Đặc điểm
+[Chiều sâu, cấu trúc]
+Đọc bài chi tiết
+Xem ảnh liên quan
+04 · Công đức trực tuyến (khối vàng kim ở bản hi-fi)
+Phát tâm công đức
+
+Quý khách thập phương có thể công đức từ xa: nhập thông tin, chọn số tiền rồi quét mã QR hoặc chuyển khoản trực tiếp vào tài khoản của di tích.
+
+1. Thông tin người công đức
+Họ và tên / Tên tổ chức
+Số điện thoại (không bắt buộc)
+Địa chỉ (tỉnh / thành phố)
+Ẩn danh trên bảng vàng công đức
+2. Số tiền công đức
+100.000 ₫
+200.000 ₫
+500.000 ₫
+1.000.000 ₫
+Số khác
+3. Lời phát nguyện (không bắt buộc)
+Tạo mã QR công đức
+Quét mã để công đức
+Mã QR VietQR
+(cập nhật theo số tiền)
+Ngân hàng
+[Tên ngân hàng]
+Số tài khoản
+[Số tài khoản]
+Chủ tài khoản
+[Tên chủ tài khoản]
+Nội dung
+CONGDUC [Mã]
+Sao chép số tài khoản
+
+Khoản công đức được ghi lên bảng vàng sau khi Ban Quản lý đối soát.
+
+05 · Bảng vàng công đức
+Bảng vàng công đức
+Mới nhất
+Tháng này
+Cả năm
+Người công đức	Địa phương	Ngày	Số tiền
+[Họ và tên]	[Tỉnh/TP]	dd/mm/yyyy	x.xxx.xxx ₫
+[Tên tổ chức]	[Tỉnh/TP]	dd/mm/yyyy	x.xxx.xxx ₫
+Người công đức ẩn danh	—	dd/mm/yyyy	x.xxx.xxx ₫
+[Họ và tên]	[Tỉnh/TP]	dd/mm/yyyy	x.xxx.xxx ₫
+[Họ và tên]	[Tỉnh/TP]	dd/mm/yyyy	x.xxx.xxx ₫
+Xem toàn bộ bảng vàng →
+Tra cứu công đức
+Họ tên, số điện thoại hoặc mã công đức
+Tra cứu
+Lượt công đức đã ghi nhận
+x.xxx lượt
+Cập nhật: dd/mm/yyyy
+06 · Minh bạch thu – chi tài chính
+Công khai thu – chi
+
+Số liệu theo từng kỳ đã chốt. Mọi khoản chi được ghi nhận sau khi Ban Quản lý kiểm duyệt.
+
+Kỳ: Quý III/2026
+Tải báo cáo PDF
+Số dư quỹ công đức
+x.xxx.xxx.xxx ₫
+Tính đến hết kỳ đã chốt
+Tổng thu trong kỳ
++ xxx.xxx.xxx ₫
+xxx khoản thu
+Tổng chi trong kỳ
+− xxx.xxx.xxx ₫
+xx khoản chi
+Ngày	Nội dung	Hạng mục	Thu	Chi
+dd/mm/yyyy	Công đức trực tuyến qua QR	Thu công đức	+ x.xxx.xxx ₫	—
+dd/mm/yyyy	[Nội dung khoản chi]	Tu bổ, sửa chữa	—	− x.xxx.xxx ₫
+dd/mm/yyyy	Hòm công đức tại di tích	Thu công đức	+ x.xxx.xxx ₫	—
+dd/mm/yyyy	[Nội dung khoản chi]	Tổ chức lễ hội	—	− x.xxx.xxx ₫
+Xem báo cáo thu – chi chi tiết →
+07 · Tin tức & Lễ hội
+Tin tức & Lễ hội
+Tất cả
+Tin tức
+Lễ hội
+Thông báo
+Xem tất cả →
+Ảnh bài nổi bật
+LỄ HỘI · dd/mm/yyyy
+[Tiêu đề bài viết nổi bật về lễ hội Rằm tháng Giêng]
+[Đoạn trích 2 dòng…]
+Ảnh
+TIN TỨC · dd/mm/yyyy
+[Tiêu đề tin tức]
+Ảnh
+THÔNG BÁO · dd/mm/yyyy
+[Tiêu đề thông báo]
+Ảnh
+SỰ KIỆN · dd/mm/yyyy
+[Tiêu đề sự kiện]
+08 · Thư viện ảnh
+Thư viện ảnh
+Tất cả
+Không gian thờ tự
+Cảnh quan
+Kiến trúc
+Ảnh lớn
+Chú thích · © Nguồn ảnh
+Ảnh · © Nguồn
+Ảnh · © Nguồn
+Ảnh · © Nguồn
++ 120 ảnh · Xem thư viện
+09 · Bản đồ di tích
+Bản đồ di tích
+
+[Địa chỉ di tích]
+
+Chỉ đường
+Mở bản đồ lớn
+Bản đồ tương tác – ghim vị trí di tích, phóng to / thu nhỏ
+10 · Footer
+Đền Kỳ Cùng
+Trang thông tin chính thức · Ban Quản lý di tích
+Cơ quan chủ quản: [Tên cơ quan]
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Đăng nhập quản trị
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.\n=== 1 ===\nĐền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+DI TÍCH LỊCH SỬ – VĂN HÓA
+Đền Kỳ Cùng
+
+[2–3 câu giới thiệu ngắn về di tích.]
+
+Công đức ngay
+Tìm hiểu di tích
+Ảnh: © [Nguồn ảnh]
+Giờ mở cửa
+6:00 – 18:00
+Vé tham quan
+Miễn phí
+Lễ hội chính
+Rằm tháng Giêng
+Đơn vị quản lý
+Ban Quản lý di tích
+Công đức trực tuyến
+Tra cứu công đức
+Công khai thu chi
+Bản đồ di tích
+Khám phá di tích
+Ngôi chùa trong lòng núi đá
+Dấu ấn của các bậc danh nhân
+Tượng Phật trên đá và hồ Âm Ti
+Lễ hội đầu xuân
+Ảnh cửa hang và không gian chùa
+© [Nguồn]
+Điểm nổi bật
+01
+/ 04
+Ngôi chùa trong lòng núi đá
+
+[1–2 câu: chùa nằm trong hang đá tự nhiên, điểm đặc biệt khiến du khách nhớ đến.]
+
+Đọc bài chi tiết
+Tin tức & Lễ hội
+Tất cả
+Tin tức
+Lễ hội
+Thông báo
+[Tiêu đề bài nổi bật về lễ hội Rằm tháng Giêng]
+
+[Tóm tắt 2 dòng nội dung bài viết.]
+
+dd/mm/yyyy
+[Tiêu đề tin tức]
+dd/mm/yyyy
+[Tiêu đề thông báo]
+dd/mm/yyyy
+[Tiêu đề sự kiện]
+dd/mm/yyyy
+Xem tất cả
+Phát tâm công đức
+
+Quý khách có thể phát tâm công đức trực tuyến bằng hình thức chuyển khoản. 
+
+Danh nghĩa công đức
+Cá nhân / Gia đình
+Tổ chức / Doanh nghiệp
+Ẩn danh
+Họ và tên *
+Địa chỉ / quê quán
+Số điện thoại
+Email
+Số tiền công đức (VND) *
+VND
+100.000
+200.000
+500.000
+1.000.000
+2.000.000
+Nội dung / lời nguyện (không bắt buộc)
+Hiển thị trên Bảng vàng công đức
+Tạo mã QR công đức
+THÔNG TIN CHUYỂN KHOẢN
+Quét bằng ứng dụng ngân hàng hoặc ví điện tử
+Ngân hàng
+[Tên ngân hàng]
+Số tài khoản
+[Số tài khoản]
+Chủ tài khoản
+BQL Di tích Đền Kỳ Cùng
+Nội dung chuyển khoản
+CD [Mã công đức] [Họ và tên]
+Sau khi nhấn Tạo mã QR công đức, mã QR sẽ tự điền số tiền và nội dung chuyển khoản.
+Bia lưu danh công đức
+Ban Quản lý di tích trân trọng ghi nhận tấm lòng của các cá nhân, tổ chức đã phát tâm công đức.
+T11/2026
+1.286
+lượt công đức
+Mới nhất
+Gia đình ông Hoàng Văn Bình
+Lạng Sơn · 28/11
+10.000.000 ₫
+Chị Vi Thị Hoa
+Lạng Sơn · 28/11
+300.000 ₫
+Người công đức ẩn danh
+28/11
+200.000 ₫
+Công ty [Tên doanh nghiệp]
+Hà Nội · 27/11
+5.000.000 ₫
+Bà Nguyễn Thị Lan
+Bắc Giang · 27/11
+1.000.000 ₫
+Người công đức ẩn danh
+27/11
+2.000.000 ₫
+Ông Lý Văn Minh
+Lạng Sơn · 26/11
+500.000 ₫
+Gia đình anh Trần Quốc Huy
+Hà Nội · 26/11
+500.000 ₫
+Ông Hoàng Đức Thắng
+Cao Bằng · 25/11
+200.000 ₫
+Bà Lương Thị Mai
+Lạng Sơn · 25/11
+1.000.000 ₫
+Xem tất cả
+Công khai thu – chi
+
+Số liệu theo từng kỳ đã chốt. Mọi khoản chi được ghi nhận sau khi Ban Quản lý kiểm duyệt.
+
+Kỳ: Quý III/2026
+
+Số dư quỹ công đức
+
+1.248.650.000 ₫
+Tính đến hết kỳ đã chốt
+
+Tổng thu trong kỳ
+
++ 186.400.000 ₫
+
+Tổng chi trong kỳ
+
+− 74.250.000 ₫
+Công đức trực tuyến qua mã QR
+28/09/2026 · Thu công đức
++ 12.500.000 ₫
+[Nội dung khoản chi tu bổ]
+25/09/2026 · Tu bổ, sửa chữa
+− 28.000.000 ₫
+Hòm công đức tại di tích
+20/09/2026 · Thu công đức
++ 9.850.000 ₫
+[Nội dung khoản chi lễ hội]
+15/09/2026 · Tổ chức lễ hội
+− 15.600.000 ₫
+Xem tất cả
+Không gian di tích
+Tất cả
+Không gian thờ tự
+Cảnh quan
+Kiến trúc
+Lễ hội
+[Chú thích ảnh]
+© [Nguồn ảnh]
+© [Nguồn]
+© [Nguồn]
+© [Nguồn]
+© [Nguồn]
+Xem tất cả
+Bản đồ di tích
+[Địa chỉ di tích]
+Đền Kỳ Cùng
+Chỉ đường
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 2 ===\nTrang thông tin chính thức · Di tích tỉnh Lạng Sơn
+[Số điện thoại]
+[Email Ban Quản lý]
+Đăng nhập quản trị
+Đền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Công đức ngay
+Trang chủ
+Giới thiệu
+Tin tức
+Lễ hội
+Thư viện
+Bản đồ di tích
+Bảng vàng công đức
+Công khai thu chi
+Liên hệ
+Trang chủ
+Tin tức
+Tin tức
+
+Hoạt động của di tích, lễ hội, thông báo và công khai công đức từ Ban Quản lý di tích Đền Kỳ Cùng.
+
+Tất cả
+84
+Di tích lịch sử
+22
+Đền chùa · tín ngưỡng
+14
+Lễ hội
+18
+Du lịch tâm linh
+16
+Bảo tồn
+14
+Sắp xếp
+Mới nhất
+Xem nhiều nhất
+Cũ nhất
+Ảnh lễ rước kiệu khai hội
+Tin nổi bật
+LỄ HỘI
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+
+[2–3 câu tóm tắt: thời gian, địa điểm khai mạc, các nghi lễ và hoạt động chính của lễ hội, lưu ý cho du khách.]
+
+28/11/2026
+·
+2.418
+lượt xem
+Ảnh bia ma nhai trên vách đá
+DI TÍCH LỊCH SỬ
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+
+[1–2 câu: giá trị lịch sử, văn hóa của hệ thống bia ma nhai gắn với di tích.]
+
+30/11/2026
+·
+986
+lượt xem
+Ảnh mái chính điện sau tu bổ
+BẢO TỒN
+Hoàn thành tu bổ mái ngói khu chính điện
+
+[1–2 câu: hạng mục tu bổ, thời gian thực hiện, nguồn kinh phí công đức.]
+
+25/11/2026
+·
+1.204
+lượt xem
+Ảnh du khách dâng hương đầu xuân
+DU LỊCH TÂM LINH
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+
+[1–2 câu: lịch trình gợi ý, thời điểm nên đến, lưu ý khi đi lễ đầu năm.]
+
+20/11/2026
+·
+1.532
+lượt xem
+Ảnh đoàn học sinh tại sân đền
+DI TÍCH LỊCH SỬ
+Đón đoàn học sinh tham quan, tìm hiểu lịch sử di tích
+
+[1–2 câu: đơn vị tham quan, nội dung buổi giới thiệu, ý nghĩa giáo dục truyền thống.]
+
+15/11/2026
+·
+642
+lượt xem
+Ảnh tập luyện đội rước kiệu
+LỄ HỘI
+Chuẩn bị nghi lễ rước kiệu và trò chơi dân gian đầu xuân
+
+[1–2 câu: công tác chuẩn bị, phân công lực lượng, danh sách trò chơi dân gian.]
+
+10/11/2026
+·
+874
+lượt xem
+Ảnh ban thờ chính điện
+ĐỀN CHÙA · TÍN NGƯỠNG
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+
+[1–2 câu: các bước dâng hương, lễ vật phù hợp và những điều nên tránh.]
+
+05/11/2026
+·
+1.105
+lượt xem
+Hiển thị 1–7 trong 84 bài viết
+1
+2
+3
+…
+12
+Đọc nhiều
+1
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+28/11/2026 · 2.418 lượt xem
+2
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026 · 1.532 lượt xem
+3
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026 · 986 lượt xem
+4
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026 · 1.105 lượt xem
+5
+Hoàn thành tu bổ mái ngói khu chính điện
+25/11/2026 · 1.204 lượt xem
+Sự kiện sắp tới
+THG 2
+07
+Lễ khai hội Đền Kỳ Cùng – Tả Phủ
+[Ngày âm lịch] · Sân Đền Kỳ Cùng
+THG 2
+12
+Lễ rước kiệu từ Đền Kỳ Cùng về Đền Tả Phủ
+[Ngày âm lịch] · Tuyến rước kiệu
+Chung tay gìn giữ di tích
+
+Mọi khoản công đức đều được ghi nhận trên bảng vàng và công khai thu chi hằng tháng.
+
+Công đức ngay
+Tra cứu công đức
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 3 ===\nTrang thông tin chính thức · Di tích tỉnh Lạng Sơn
+[Số điện thoại]
+[Email Ban Quản lý]
+Đăng nhập quản trị
+Đền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Công đức ngay
+Trang chủ
+Giới thiệu
+Tin tức
+Lễ hội
+Thư viện
+Bản đồ di tích
+Bảng vàng công đức
+Công khai thu chi
+Liên hệ
+Trang chủ
+Tin tức
+Lễ hội
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+LỄ HỘI
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+BQL
+Ban Quản lý di tích
+Đăng 08:30, 28/11/2026
+5 phút đọc
+2.418 lượt xem
+Sao chép liên kết
+
+[Sapo 2–3 câu: lễ hội được khai mạc vào ngày nào, quy mô, thành phần tham dự và điểm nhấn của năm nay.]
+
+Ảnh lễ rước kiệu khai hội
+[Chú thích ảnh: nội dung ảnh, địa điểm.] Ảnh: © [Nguồn]
+
+[Đoạn 1: diễn biến buổi lễ khai mạc — thời gian bắt đầu, đại biểu tham dự, phần nghi lễ dâng hương và đọc chúc văn.]
+
+[Đoạn 2: ý nghĩa của lễ hội đối với đời sống tâm linh của người dân Xứ Lạng và du khách thập phương.]
+
+Chương trình lễ hội
+[Ngày 1] · 7:30
+Lễ dâng hương, khai mạc lễ hội
+Sân Đền Kỳ Cùng
+[Ngày 1] · 9:00
+Lễ rước kiệu từ Đền Kỳ Cùng về Đền Tả Phủ
+Tuyến phố trung tâm
+[Ngày 1–3]
+Trò chơi dân gian, giao lưu văn nghệ
+Khu vực quanh di tích
+[Ngày 3] · 15:00
+Lễ rước kiệu hoàn cung, bế mạc
+Đền Kỳ Cùng
+
+[Đoạn 3: mô tả nghi lễ rước kiệu, tuyến đường, đội hình rước và các nghi thức truyền thống đi kèm.]
+
+“[Trích dẫn phát biểu của đại diện Ban Tổ chức về ý nghĩa và công tác chuẩn bị lễ hội năm nay.]”
+
+— [Họ tên], [Chức vụ]
+
+[Đoạn 4: các trò chơi dân gian, hoạt động văn nghệ diễn ra song song trong những ngày lễ hội.]
+
+[Đoạn kết: lời mời du khách tham dự, kênh liên hệ Ban Quản lý để được hỗ trợ.]
+
+Từ khóa:
+Lễ hội
+Rước kiệu
+Đền Tả Phủ
+Xuân 2027
+Nguồn: Ban Quản lý di tích Đền Kỳ Cùng
+BÀI TRƯỚC
+Hoàn thành tu bổ mái ngói khu chính điện
+BÀI SAU
+Công khai thu chi công đức tháng 11/2026
+Bình luận (12)
+Nội dung bình luận *
+Email *
+Email không hiển thị công khai.
+Mã xác nhận *
+K
+7
+M
+Q
+2
+Gửi bình luận
+N
+ng•••@gmail.com
+2 giờ trước
+
+[Nội dung bình luận mẫu: cảm nghĩ của khách về bài viết, lời chúc hoặc câu hỏi ngắn.]
+
+BQL
+Ban Quản lý di tích
+Quản trị
+1 giờ trước
+
+[Nội dung phản hồi của Ban Quản lý di tích.]
+
+T
+tr•••@yahoo.com
+Hôm qua, 20:15
+
+[Nội dung bình luận mẫu thứ hai.]
+
+H
+ho•••@gmail.com
+26/11/2026
+
+[Nội dung bình luận mẫu thứ ba, có thể dài hơn để thấy cách xuống dòng của đoạn văn trong danh sách bình luận.]
+
+Xem thêm bình luận
+TRONG BÀI NÀY
+Chương trình lễ hội
+Nghi lễ rước kiệu
+Lưu ý cho du khách
+Tin mới nhất
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026
+Hoàn thành tu bổ mái ngói khu chính điện
+25/11/2026
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026
+Chung tay gìn giữ di tích
+
+Mọi khoản công đức đều được ghi nhận trên bảng vàng và công khai thu chi hằng tháng.
+
+Công đức ngay
+Tra cứu công đức
+Tin liên quan
+Xem tất cả tin tức
+Ảnh tập luyện đội rước kiệu
+LỄ HỘI
+Chuẩn bị nghi lễ rước kiệu và trò chơi dân gian đầu xuân
+10/11/2026
+·
+874
+lượt xem
+Ảnh du khách dâng hương đầu xuân
+DU LỊCH TÂM LINH
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026
+·
+1.532
+lượt xem
+Ảnh ban thờ chính điện
+ĐỀN CHÙA · TÍN NGƯỠNG
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026
+·
+1.105
+lượt xem
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 4 ===\nTrang thông tin chính thức · Di tích tỉnh Lạng Sơn
+[Số điện thoại]
+[Email Ban Quản lý]
+Đăng nhập quản trị
+Đền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Công đức ngay
+Trang chủ
+Giới thiệu
+Tin tức
+Lễ hội
+Thư viện
+Bản đồ di tích
+Bảng vàng công đức
+Công khai thu chi
+Liên hệ
+DI TÍCH LỊCH SỬ – VĂN HÓA · [CẤP XẾP HẠNG]
+Đền Kỳ Cùng
+
+[2–3 câu giới thiệu ngắn: vị trí bên bờ sông Kỳ Cùng, giá trị lịch sử, tín ngưỡng và lễ hội tiêu biểu của di tích.]
+
+Công đức ngay
+Tìm hiểu di tích
+Ảnh: [Chú thích] · © [Nguồn ảnh]
+Giờ mở cửa
+6:00 – 18:00
+Vé tham quan
+Miễn phí
+Lễ hội chính
+Rằm tháng Giêng
+Đơn vị quản lý
+Ban Quản lý di tích
+Công đức trực tuyến
+Tra cứu công đức
+Công khai thu chi
+Bản đồ di tích
+Khám phá di tích
+Ngôi chùa trong lòng núi đá
+Dấu ấn của các bậc danh nhân
+Tượng Phật trên đá và hồ Âm Ti 
+Lễ hội đầu xuân
+Ảnh cửa hang và không gian chùa trong lòng núi
+Ảnh: [Chú thích] · © [Nguồn]
+Điểm nổi bật
+01
+/ 04
+Ngôi chùa trong lòng núi đá
+
+[1–2 câu: chùa nằm trong hang đá tự nhiên, điểm đặc biệt khiến du khách nhớ đến.]
+
+Đọc bài chi tiết
+Tin tức & Lễ hội
+Tất cả
+Tin tức
+Lễ hội
+Thông báo
+[Tiêu đề bài nổi bật về lễ hội Rằm tháng Giêng]
+
+[Tóm tắt 2 dòng nội dung bài viết, giúp du khách nắm nhanh thông tin chính.]
+
+dd/mm/yyyy
+[Tiêu đề tin tức]
+dd/mm/yyyy
+[Tiêu đề thông báo]
+dd/mm/yyyy
+[Tiêu đề sự kiện]
+dd/mm/yyyy
+Xem tất cả
+Phát tâm công đức
+
+Quý khách có thể phát tâm công đức trực tuyến bằng hình thức chuyển khoản. 
+
+Danh nghĩa công đức
+Cá nhân / Gia đình
+Tổ chức / Doanh nghiệp
+Ẩn danh
+Họ và tên *
+Địa chỉ / quê quán
+Số điện thoại
+Email
+Số tiền công đức (VND) *
+VND
+100.000
+200.000
+500.000
+1.000.000
+2.000.000
+Nội dung / lời nguyện (không bắt buộc)
+Hiển thị trên Bảng vàng công đức
+Tạo mã QR công đức
+Thông tin chuyển khoản
+Quét bằng ứng dụng ngân hàng hoặc ví điện tử
+Ngân hàng
+[Tên ngân hàng]
+Số tài khoản
+[Số tài khoản]
+Chủ tài khoản
+BQL Di tích Đền Kỳ Cùng
+Nội dung chuyển khoản
+CD [Mã công đức] [Họ và tên]
+Sau khi nhấn Tạo mã QR công đức, mã QR sẽ tự điền số tiền và nội dung chuyển khoản.
+Bia lưu danh công đức
+Ban Quản lý di tích trân trọng ghi nhận tấm lòng của các cá nhân, tổ chức đã phát tâm công đức.
+Kỳ: Tháng 11/2026
+1.286 lượt công đức đã ghi nhận
+Sắp xếp: Mới nhất
+Gia đình ông Hoàng Văn Bình
+Lạng Sơn · 28/11
+10.000.000 ₫
+Chị Vi Thị Hoa
+Lạng Sơn · 28/11
+300.000 ₫
+Người công đức ẩn danh
+28/11
+200.000 ₫
+Công ty [Tên doanh nghiệp]
+Hà Nội · 27/11
+5.000.000 ₫
+Bà Nguyễn Thị Lan
+Bắc Giang · 27/11
+1.000.000 ₫
+Người công đức ẩn danh
+27/11
+2.000.000 ₫
+Ông Lý Văn Minh
+Lạng Sơn · 26/11
+500.000 ₫
+Gia đình anh Trần Quốc Huy
+Hà Nội · 26/11
+500.000 ₫
+Ông Hoàng Đức Thắng
+Cao Bằng · 25/11
+200.000 ₫
+Bà Lương Thị Mai
+Lạng Sơn · 25/11
+1.000.000 ₫
+Anh Nông Văn Tùng
+Thái Nguyên · 25/11
+300.000 ₫
+Gia đình chị Đỗ Thu Hà
+Hải Phòng · 24/11
+2.000.000 ₫
+Người công đức ẩn danh
+24/11
+100.000 ₫
+Ông Phạm Văn Long
+Lạng Sơn · 24/11
+500.000 ₫
+Hội Phụ nữ [Tên đơn vị]
+Lạng Sơn · 23/11
+3.000.000 ₫
+Chị Hà Thị Ngọc
+Bắc Ninh · 23/11
+200.000 ₫
+Gia đình ông Triệu Văn Sơn
+Lạng Sơn · 23/11
+1.000.000 ₫
+Bà Đinh Thị Hằng
+Hà Nội · 22/11
+500.000 ₫
+Anh Lộc Văn Đông
+Cao Bằng · 22/11
+200.000 ₫
+Người công đức ẩn danh
+22/11
+1.000.000 ₫
+Tra cứu
+Xem tất cả
+Công khai thu – chi
+
+Số liệu theo từng kỳ đã chốt. Mọi khoản chi được ghi nhận sau khi Ban Quản lý kiểm duyệt.
+
+Kỳ: Quý III/2026
+
+Số dư quỹ công đức
+
+1.248.650.000 ₫
+Tính đến hết kỳ đã chốt
+
+Tổng thu trong kỳ
+
++ 186.400.000 ₫
+412 khoản thu
+
+Tổng chi trong kỳ
+
+− 74.250.000 ₫
+18 khoản chi
+Ngày	Nội dung	Hạng mục	Thu	Chi
+28/09/2026	Công đức trực tuyến qua mã QR	Thu công đức	+ 12.500.000 ₫	—
+25/09/2026	[Nội dung khoản chi tu bổ]	Tu bổ, sửa chữa	—	− 28.000.000 ₫
+20/09/2026	Hòm công đức tại di tích	Thu công đức	+ 9.850.000 ₫	—
+15/09/2026	[Nội dung khoản chi lễ hội]	Tổ chức lễ hội	—	− 15.600.000 ₫
+Xem tất cả
+Không gian di tích
+Tất cả
+Không gian thờ tự
+Cảnh quan
+Kiến trúc
+Lễ hội
+[Chú thích ảnh]
+© [Nguồn ảnh]
+[Chú thích] · © [Nguồn]
+[Chú thích] · © [Nguồn]
+[Chú thích] · © [Nguồn]
+[Chú thích] · © [Nguồn]
+Xem tất cả
+Bản đồ di tích
+[Địa chỉ di tích]
+Chỉ đường
+Đền Kỳ Cùng
+Bản đồ tương tác (nhúng)
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 5 ===\nTrạng thái 1 · Tìm thấy kết quả
+Kết quả tra cứu công đức
+Tra cứu
+Tìm thấy 3 khoản công đức khớp với “Hoàng Văn Bình”
+Gia đình ông Hoàng Văn Bình
+Lạng Sơn · 28/11/2026 · Mã CD-261128-0042 · SĐT 09•• ••• 218
+10.000.000 ₫
+Ông Hoàng Văn Bình
+Lạng Sơn · 15/02/2026 · Mã CD-260215-0118
+500.000 ₫
+Hoàng Văn Bình
+Hà Nội · 30/11/2026 · Mã CD-261130-0007
+200.000 ₫
+Đóng
+Trạng thái 2 · Không tìm thấy
+Kết quả tra cứu công đức
+Chưa tìm thấy khoản công đức
+
+Không có kết quả cho “CD-261201-0099”. Khoản công đức vừa chuyển có thể đang được Ban Quản lý đối soát, thường trong [số] ngày làm việc.
+
+Kiểm tra lại chính tả họ tên hoặc mã công đức.
+Thử tra cứu bằng số điện thoại đã nhập khi công đức.
+Liên hệ Ban Quản lý nếu cần xác nhận khoản đã chuyển.
+Đóng\n=== 6 ===\nTrang thông tin chính thức · Di tích tỉnh Lạng Sơn
+[Số điện thoại]
+[Email Ban Quản lý]
+Đăng nhập quản trị
+Đền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Công đức ngay
+Trang chủ
+Giới thiệu
+Tin tức
+Lễ hội
+Thư viện
+Bản đồ di tích
+Bảng vàng công đức
+Công khai thu chi
+Liên hệ
+Trang chủ
+Tin tức
+Bảo tồn
+Hoàn thành tu bổ mái ngói khu chính điện
+BẢO TỒN
+Hoàn thành tu bổ mái ngói khu chính điện
+QT
+Quản trị viên
+Đăng 14:15, 25/11/2026
+4 phút đọc
+1.204 lượt xem
+Sao chép liên kết
+
+[Sapo 2–3 câu: Ban Quản lý di tích hoàn thành tu bổ mái ngói khu chính điện sau [số] tháng thi công, bảo đảm an toàn cho công trình và giữ nguyên kiến trúc truyền thống.]
+
+Ảnh mái chính điện sau tu bổ
+[Chú thích ảnh: toàn cảnh mái chính điện sau khi hoàn thành tu bổ.] Ảnh: © Ban Quản lý di tích
+
+[Đoạn 1: bối cảnh — hiện trạng mái ngói trước khi tu bổ (thấm dột, ngói vỡ, kết cấu xuống cấp) và yêu cầu cấp thiết phải sửa chữa.]
+
+[Đoạn 2: quá trình lập hồ sơ, xin ý kiến cơ quan chuyên môn về văn hóa và lựa chọn đơn vị thi công.]
+
+Các hạng mục đã thực hiện
+[Hạng mục 1: tháo dỡ, phân loại ngói cũ; giữ lại ngói còn sử dụng được.]
+[Hạng mục 2: thay thế hệ vì kèo, xà gồ bị mục bằng gỗ cùng chủng loại.]
+[Hạng mục 3: lợp lại ngói mũi hài theo kỹ thuật truyền thống, xử lý chống thấm.]
+[Hạng mục 4: phục hồi các chi tiết trang trí bờ nóc, đầu đao.]
+Ảnh mái ngói trước tu bổ
+Trước tu bổ
+[Hiện trạng mái trước khi thi công, ảnh chụp tháng ...]
+Ảnh mái ngói sau tu bổ
+Sau tu bổ
+[Mái chính điện sau khi hoàn thành, ảnh chụp tháng ...]
+
+[Đoạn 3: các nguyên tắc bảo tồn được tuân thủ — tận dụng ngói cũ còn tốt, dùng vật liệu truyền thống, giữ nguyên hình dáng mái.]
+
+Ảnh tháo dỡ, phân loại ngói cũ
+[Chú thích: công nhân tháo dỡ và phân loại ngói cũ để tái sử dụng.] Ảnh: © Ban Quản lý di tích
+Ảnh thay thế hệ vì kèo
+[Chú thích: thay thế các cấu kiện gỗ bị mục bằng gỗ cùng chủng loại.] Ảnh: © Ban Quản lý di tích
+Ảnh lợp ngói mũi hài
+[Chú thích: lợp lại ngói mũi hài theo kỹ thuật truyền thống.] Ảnh: © Ban Quản lý di tích
+Tài liệu đính kèm
+PDF
+Quyết định phê duyệt dự án tu bổ
+PDF · 1,2 MB · 12/06/2026
+Tải về
+PDF
+Báo cáo quyết toán kinh phí
+PDF · 860 KB · 24/11/2026
+Tải về
+
+[Đoạn kết: lời cảm ơn các tổ chức, cá nhân đã công đức; kế hoạch tu bổ các hạng mục tiếp theo.]
+
+Từ khóa:
+Bảo tồn
+Tu bổ
+Chính điện
+Công đức
+Người đăng: admin
+BÀI TRƯỚC
+Đón đoàn học sinh tham quan, tìm hiểu lịch sử di tích
+BÀI SAU
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+Bình luận (12)
+Nội dung bình luận *
+Email *
+Email không hiển thị công khai.
+Mã xác nhận *
+K
+7
+M
+Q
+2
+Nhập 5 ký tự trong ảnh.
+Bình luận sẽ hiển thị sau khi Ban Quản lý di tích duyệt.
+Gửi bình luận
+N
+ng•••@gmail.com
+2 giờ trước
+
+[Nội dung bình luận mẫu: cảm nghĩ của khách về bài viết, lời chúc hoặc câu hỏi ngắn.]
+
+BQL
+Ban Quản lý di tích
+Quản trị
+1 giờ trước
+
+[Nội dung phản hồi của Ban Quản lý di tích.]
+
+T
+tr•••@yahoo.com
+Hôm qua, 20:15
+
+[Nội dung bình luận mẫu thứ hai.]
+
+H
+ho•••@gmail.com
+26/11/2026
+
+[Nội dung bình luận mẫu thứ ba, có thể dài hơn để thấy cách xuống dòng của đoạn văn trong danh sách bình luận.]
+
+Xem thêm bình luận
+TRONG BÀI NÀY
+Các hạng mục đã thực hiện
+Hình ảnh trước và sau tu bổ
+Kinh phí thực hiện
+Hình ảnh thi công
+Tài liệu đính kèm
+Tin mới nhất
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+28/11/2026
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026
+Chung tay gìn giữ di tích
+
+Mọi khoản công đức đều được ghi nhận trên bảng vàng và công khai thu chi hằng tháng.
+
+Công đức ngay
+Tin liên quan
+Xem tất cả tin tức
+Ảnh bia ma nhai trên vách đá
+DI TÍCH LỊCH SỬ
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026
+·
+986
+lượt xem
+Ảnh đoàn học sinh tại sân đền
+DI TÍCH LỊCH SỬ
+Đón đoàn học sinh tham quan, tìm hiểu lịch sử di tích
+15/11/2026
+·
+642
+lượt xem
+Ảnh ban thờ chính điện
+ĐỀN CHÙA · TÍN NGƯỠNG
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026
+·
+1.105
+lượt xem
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 7 ===\nLogo
+Đền Kỳ Cùng
+Di tích tỉnh Lạng Sơn
+01 · Hero
+Ảnh toàn cảnh (vuốt ngang)
+Đền Kỳ Cùng
+
+[2–3 câu giới thiệu ngắn về di tích.]
+
+Công đức ngay
+Tìm hiểu di tích
+Giờ mở cửa
+6:00 – 18:00
+Vé tham quan
+Miễn phí
+Lễ hội chính
+Rằm tháng Giêng
+Đơn vị quản lý
+Ban Quản lý di tích
+02 · Lối tắt
+Công đức
+Bảng vàng
+Tra cứu
+Thu – chi
+Bản đồ
+03 · Giới thiệu – accordion (tương tác)
+Khám phá di tích
+
+Chọn một điểm nổi bật để xem thông tin.
+
+01
+Ngôi chùa trong lòng núi đá
+−
+Ảnh chùa trong lòng núi · © Nguồn
+
+[1–2 câu giới thiệu ngắn.]
+
+Vị trí
+[Vị trí hang]
+Niên đại
+[Thế kỷ / năm]
+Đặc điểm
+[Chiều sâu, cấu trúc]
+Đọc bài chi tiết →
+02
+Dấu ấn Ngô Thì Sĩ và các bậc danh nhân
++
+03
+Tượng Phật trên đá và hồ Âm Ti huyền bí
++
+04
+Trung tâm tín ngưỡng và lễ hội đầu xuân
++
+04 · Công đức trực tuyến
+Phát tâm công đức
+
+Nhập thông tin, chọn số tiền rồi quét mã QR hoặc chuyển khoản.
+
+Họ và tên / Tên tổ chức
+Số điện thoại (không bắt buộc)
+Địa chỉ
+Ẩn danh trên bảng vàng
+Số tiền công đức
+100.000 ₫
+200.000 ₫
+500.000 ₫
+1.000.000 ₫
+Số khác
+Tạo mã QR công đức
+Mã QR VietQR
+Ngân hàng
+[Tên ngân hàng]
+Số tài khoản
+[Số tài khoản]
+Chủ tài khoản
+[Tên chủ TK]
+Sao chép số tài khoản
+Lưu ảnh mã QR
+05 · Bảng vàng công đức
+Bảng vàng công đức
+Tra cứu
+[Họ và tên]
+[Tỉnh/TP] · dd/mm/yyyy
+x.xxx.xxx ₫
+[Tên tổ chức]
+[Tỉnh/TP] · dd/mm/yyyy
+x.xxx.xxx ₫
+Ẩn danh
+dd/mm/yyyy
+x.xxx.xxx ₫
+Xem toàn bộ bảng vàng →
+06 · Công khai thu – chi
+Công khai thu – chi
+Kỳ: Quý III/2026
+Số dư quỹ công đức
+x.xxx.xxx.xxx ₫
+Tổng thu kỳ
++ xxx.xxx.xxx ₫
+Tổng chi kỳ
+− xxx.xxx.xxx ₫
+Công đức trực tuyến
+dd/mm/yyyy
++ x.xxx.xxx ₫
+[Khoản chi tu bổ]
+dd/mm/yyyy
+− x.xxx.xxx ₫
+[Khoản chi lễ hội]
+dd/mm/yyyy
+− x.xxx.xxx ₫
+Xem báo cáo chi tiết
+07 · Tin tức & Lễ hội
+Tin tức & Lễ hội
+Tất cả
+Tin tức
+Lễ hội
+Thông báo
+Ảnh bài nổi bật
+LỄ HỘI · dd/mm/yyyy
+[Tiêu đề bài nổi bật]
+Ảnh
+TIN TỨC
+[Tiêu đề tin tức]
+Ảnh
+THÔNG BÁO
+[Tiêu đề thông báo]
+08 · Thư viện ảnh
+Thư viện ảnh
+Ảnh lớn · © Nguồn
+Ảnh · © Nguồn
+Ảnh · © Nguồn
+Xem thư viện →
+09 · Bản đồ di tích
+Bản đồ di tích
+
+[Địa chỉ di tích]
+
+Bản đồ vị trí di tích
+Chỉ đường
+10 · Footer
+Đền Kỳ Cùng
+Ban Quản lý di tích · Cơ quan chủ quản: [Tên cơ quan]
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+Đăng nhập quản trị
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng.
+11 · Thanh thao tác cố định đáy màn hình
+Công đức ngay
+Gọi BQL\n=== 8 ===\nĐền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Trang chủ
+Tin tức
+Tin tức
+
+Hoạt động của di tích, lễ hội, thông báo và công khai công đức từ Ban Quản lý di tích.
+
+Tất cả
+84
+Di tích lịch sử
+22
+Đền chùa · tín ngưỡng
+14
+Lễ hội
+18
+Du lịch tâm linh
+16
+Bảo tồn
+14
+84 bài viết
+Mới nhất
+Xem nhiều nhất
+Cũ nhất
+Ảnh lễ rước kiệu khai hội
+Tin nổi bật
+LỄ HỘI
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+
+[2–3 câu tóm tắt: thời gian, địa điểm khai mạc, các nghi lễ và hoạt động chính của lễ hội, lưu ý cho du khách.]
+
+28/11/2026
+·
+2.418
+lượt xem
+DI TÍCH LỊCH SỬ
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026 · 986 lượt xem
+BẢO TỒN
+Hoàn thành tu bổ mái ngói khu chính điện
+25/11/2026 · 1.204 lượt xem
+DU LỊCH TÂM LINH
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026 · 1.532 lượt xem
+DI TÍCH LỊCH SỬ
+Đón đoàn học sinh tham quan, tìm hiểu lịch sử di tích
+15/11/2026 · 642 lượt xem
+LỄ HỘI
+Chuẩn bị nghi lễ rước kiệu và trò chơi dân gian đầu xuân
+10/11/2026 · 874 lượt xem
+ĐỀN CHÙA · TÍN NGƯỠNG
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026 · 1.105 lượt xem
+1
+2
+3
+…
+12
+
+Hiển thị 1–7 trong 84 bài viết
+
+Đọc nhiều
+1
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+28/11/2026 · 2.418 lượt xem
+2
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026 · 1.532 lượt xem
+3
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026 · 986 lượt xem
+4
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026 · 1.105 lượt xem
+5
+Hoàn thành tu bổ mái ngói khu chính điện
+25/11/2026 · 1.204 lượt xem
+Sự kiện sắp tới
+THG 2
+07
+Lễ khai hội Đền Kỳ Cùng – Tả Phủ
+[Ngày âm lịch] · Sân Đền Kỳ Cùng
+THG 2
+12
+Lễ rước kiệu từ Đền Kỳ Cùng về Đền Tả Phủ
+[Ngày âm lịch] · Tuyến rước kiệu
+Chung tay gìn giữ di tích
+
+Mọi khoản công đức đều được ghi nhận trên bảng vàng và công khai thu chi hằng tháng.
+
+Công đức ngay
+Tra cứu công đức
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 9 ===\nĐền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Trang chủ
+Tin tức
+Lễ hội
+LỄ HỘI
+Khai mạc Lễ hội Đền Kỳ Cùng – Tả Phủ năm 2027
+BQL
+Ban Quản lý di tích
+08:30, 28/11/2026 · 5 phút đọc · 2.418 lượt xem
+Sao chép liên kết
+Chia sẻ
+TRONG BÀI NÀY
+Chương trình lễ hội
+Nghi lễ rước kiệu
+Lưu ý cho du khách
+
+[Sapo 2–3 câu: lễ hội được khai mạc vào ngày nào, quy mô, thành phần tham dự và điểm nhấn của năm nay.]
+
+Ảnh lễ rước kiệu khai hội
+[Chú thích ảnh: nội dung ảnh, địa điểm.] Ảnh: © [Nguồn]
+
+[Đoạn 1: diễn biến buổi lễ khai mạc — thời gian bắt đầu, đại biểu tham dự, phần nghi lễ dâng hương và đọc chúc văn.]
+
+[Đoạn 2: ý nghĩa của lễ hội đối với đời sống tâm linh của người dân Xứ Lạng và du khách thập phương.]
+
+Chương trình lễ hội
+[Ngày 1] · 7:30
+Lễ dâng hương, khai mạc lễ hội
+Sân Đền Kỳ Cùng
+[Ngày 1] · 9:00
+Lễ rước kiệu từ Đền Kỳ Cùng về Đền Tả Phủ
+Tuyến phố trung tâm
+[Ngày 1–3]
+Trò chơi dân gian, giao lưu văn nghệ
+Khu vực quanh di tích
+[Ngày 3] · 15:00
+Lễ rước kiệu hoàn cung, bế mạc
+Đền Kỳ Cùng
+
+[Đoạn 3: mô tả nghi lễ rước kiệu, tuyến đường, đội hình rước và các nghi thức truyền thống đi kèm.]
+
+“[Trích dẫn phát biểu của đại diện Ban Tổ chức về ý nghĩa và công tác chuẩn bị lễ hội năm nay.]”
+
+— [Họ tên], [Chức vụ]
+
+[Đoạn 4: các trò chơi dân gian, hoạt động văn nghệ diễn ra song song trong những ngày lễ hội.]
+
+[Đoạn kết: lời mời du khách tham dự, kênh liên hệ Ban Quản lý để được hỗ trợ.]
+
+Lễ hội
+Rước kiệu
+Đền Tả Phủ
+Xuân 2027
+Nguồn: Ban Quản lý di tích Đền Kỳ Cùng
+BÀI TRƯỚC
+Hoàn thành tu bổ mái ngói khu chính điện
+BÀI SAU
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+Bình luận (12)
+Nội dung bình luận *
+Email *
+Email không hiển thị công khai.
+Mã xác nhận *
+K
+7
+M
+Q
+2
+Gửi bình luận
+N
+ng•••@gmail.com
+2 giờ trước
+
+[Nội dung bình luận mẫu: cảm nghĩ của khách về bài viết, lời chúc hoặc câu hỏi ngắn.]
+
+BQL
+Ban Quản lý di tích
+Quản trị
+1 giờ trước
+
+[Nội dung phản hồi của Ban Quản lý di tích.]
+
+T
+tr•••@yahoo.com
+Hôm qua, 20:15
+
+[Nội dung bình luận mẫu thứ hai.]
+
+H
+ho•••@gmail.com
+26/11/2026
+
+[Nội dung bình luận mẫu thứ ba, có thể dài hơn để thấy cách xuống dòng của đoạn văn trong danh sách bình luận.]
+
+Xem thêm bình luận
+Tin liên quan
+LỄ HỘI
+Chuẩn bị nghi lễ rước kiệu và trò chơi dân gian đầu xuân
+10/11/2026
+DU LỊCH TÂM LINH
+Gợi ý hành trình hành hương Đền Kỳ Cùng dịp đầu xuân
+20/11/2026
+ĐỀN CHÙA · TÍN NGƯỠNG
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026
+Xem tất cả tin tức
+Chung tay gìn giữ di tích
+
+Mọi khoản công đức đều được ghi nhận trên bảng vàng và công khai thu chi hằng tháng.
+
+Công đức ngay
+Tra cứu công đức
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị\n=== 10 ===\nĐền Kỳ Cùng
+Di tích lịch sử – văn hóa · Lạng Sơn
+Trang chủ
+Tin tức
+Bảo tồn
+BẢO TỒN
+Hoàn thành tu bổ mái ngói khu chính điện
+QT
+Quản trị viên
+14:15, 25/11/2026 · 4 phút đọc · 1.204 lượt xem
+Sao chép liên kết
+Chia sẻ
+TRONG BÀI NÀY
+Các hạng mục đã thực hiện
+Hình ảnh trước và sau tu bổ
+Kinh phí thực hiện
+Hình ảnh thi công
+Tài liệu đính kèm
+
+[Sapo 2–3 câu: Ban Quản lý di tích hoàn thành tu bổ mái ngói khu chính điện sau [số] tháng thi công, bảo đảm an toàn cho công trình và giữ nguyên kiến trúc truyền thống.]
+
+Ảnh mái chính điện sau tu bổ
+[Chú thích ảnh: toàn cảnh mái chính điện sau khi hoàn thành tu bổ.] Ảnh: © Ban Quản lý di tích
+
+[Đoạn 1: bối cảnh — hiện trạng mái ngói trước khi tu bổ (thấm dột, ngói vỡ, kết cấu xuống cấp) và yêu cầu cấp thiết phải sửa chữa.]
+
+[Đoạn 2: quá trình lập hồ sơ, xin ý kiến cơ quan chuyên môn về văn hóa và lựa chọn đơn vị thi công.]
+
+Các hạng mục đã thực hiện
+[Hạng mục 1: tháo dỡ, phân loại ngói cũ; giữ lại ngói còn sử dụng được.]
+[Hạng mục 2: thay thế hệ vì kèo, xà gồ bị mục bằng gỗ cùng chủng loại.]
+[Hạng mục 3: lợp lại ngói mũi hài theo kỹ thuật truyền thống, xử lý chống thấm.]
+[Hạng mục 4: phục hồi các chi tiết trang trí bờ nóc, đầu đao.]
+Ảnh mái ngói trước tu bổ
+Trước tu bổ
+[Hiện trạng mái trước khi thi công, ảnh chụp tháng ...]
+Ảnh mái ngói sau tu bổ
+Sau tu bổ
+[Mái chính điện sau khi hoàn thành, ảnh chụp tháng ...]
+
+[Đoạn 3: các nguyên tắc bảo tồn được tuân thủ — tận dụng ngói cũ còn tốt, dùng vật liệu truyền thống, giữ nguyên hình dáng mái.]
+
+Ảnh tháo dỡ, phân loại ngói cũ
+[Chú thích: công nhân tháo dỡ và phân loại ngói cũ để tái sử dụng.] Ảnh: © Ban Quản lý di tích
+Ảnh thay thế hệ vì kèo
+[Chú thích: thay thế các cấu kiện gỗ bị mục bằng gỗ cùng chủng loại.] Ảnh: © Ban Quản lý di tích
+Ảnh lợp ngói mũi hài
+[Chú thích: lợp lại ngói mũi hài theo kỹ thuật truyền thống.] Ảnh: © Ban Quản lý di tích
+Tài liệu đính kèm
+PDF
+Quyết định phê duyệt dự án tu bổ
+PDF · 1,2 MB · 12/06/2026
+Tải về
+PDF
+Báo cáo quyết toán kinh phí
+PDF · 860 KB · 24/11/2026
+Tải về
+
+[Đoạn kết: lời cảm ơn các tổ chức, cá nhân đã công đức; kế hoạch tu bổ các hạng mục tiếp theo.]
+
+Bảo tồn
+Tu bổ
+Chính điện
+Công đức
+Người đăng: admin
+BÀI TRƯỚC
+Đón đoàn học sinh tham quan, tìm hiểu lịch sử di tích
+BÀI SAU
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+Bình luận (12)
+Nội dung bình luận *
+Email *
+Email không hiển thị công khai.
+Mã xác nhận *
+K
+7
+M
+Q
+2
+Gửi bình luận
+N
+ng•••@gmail.com
+2 giờ trước
+
+[Nội dung bình luận mẫu: cảm nghĩ của khách về bài viết, lời chúc hoặc câu hỏi ngắn.]
+
+BQL
+Ban Quản lý di tích
+Quản trị
+1 giờ trước
+
+[Nội dung phản hồi của Ban Quản lý di tích.]
+
+T
+tr•••@yahoo.com
+Hôm qua, 20:15
+
+[Nội dung bình luận mẫu thứ hai.]
+
+H
+ho•••@gmail.com
+26/11/2026
+
+[Nội dung bình luận mẫu thứ ba, có thể dài hơn để thấy cách xuống dòng của đoạn văn trong danh sách bình luận.]
+
+Xem thêm bình luận
+Tin liên quan
+DI TÍCH LỊCH SỬ
+Hệ thống bia ma nhai và dấu ấn danh nhân Ngô Thì Sĩ
+30/11/2026
+DI TÍCH LỊCH SỬ
+Đón đoàn học sinh tham quan, tìm hiểu lịch sử di tích
+15/11/2026
+ĐỀN CHÙA · TÍN NGƯỠNG
+Nghi thức dâng hương, đặt lễ đúng cách khi vào đền
+05/11/2026
+Xem tất cả tin tức
+Chung tay gìn giữ di tích
+
+Mọi khoản công đức đều được ghi nhận trên bảng vàng và công khai thu chi hằng tháng.
+
+Công đức ngay
+Đền Kỳ Cùng
+TRANG THÔNG TIN CHÍNH THỨC DI TÍCH TỈNH LẠNG SƠN
+Ban Quản lý di tích Đền Kỳ Cùng
+Di tích
+Giới thiệu
+Bản đồ di tích
+Thư viện
+Công đức & Tin tức
+Bảng vàng công đức
+Công khai thu chi
+Tin tức
+Lễ hội
+Liên hệ Ban Quản lý
+[Địa chỉ di tích]
+[Số điện thoại]
+[Email]
+Mở cửa 6:00 – 18:00, tất cả các ngày
+© 2026 Ban Quản lý di tích Đền Kỳ Cùng. Hình ảnh được ghi rõ nguồn và bản quyền.
+Đăng nhập quản trị

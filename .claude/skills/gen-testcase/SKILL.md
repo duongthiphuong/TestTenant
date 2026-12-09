@@ -67,12 +67,12 @@ Từ `K-01`, `K-02`, `K-05`, `H-01`:
 
 📄 `references/checklist_case_theo_loai_control.md` — **đọc trước khi vào mode**, áp cho mọi mode sinh case từ spec có UI.
 
-Checklist liệt kê đủ case cần kiểm cho từng loại control: textbox (mã/unique, email, SĐT, URL, tìm kiếm, số/tiền, chỉ đọc, slug, textarea, mật khẩu), droplist, combobox (4 kiểu), date picker, checkbox, radio, toggle, numeric, upload (1 file, nhiều file, ảnh), rich text, link, button (gồm Làm mới, Xóa hàng loạt, Xuất file, Nhập file), popup, lưới, workflow, màn xem, CRUD, an toàn thông tin.
+Checklist liệt kê đủ case cần kiểm cho từng loại control: textbox (mã/unique, email, SĐT, URL, tìm kiếm, số/tiền, chỉ đọc, slug, textarea, mật khẩu), droplist, combobox (4 kiểu), date picker, checkbox, radio, toggle, numeric, upload (1 file, nhiều file, ảnh), rich text, link, button (gồm Làm mới, Xóa hàng loạt, Xuất file, Nhập file), popup, lưới, workflow, màn xem, CRUD, an toàn thông tin, **Đăng nhập/Đăng xuất (mục 21), Giao diện/Dark mode/In ấn (mục 22), và Ngôn ngữ/Copy/Đơn vị/Đối chiếu spec (mục 23)**.
 
 Cách áp dụng:
 
 1. Spec có control nào → lấy **đúng mục** của loại control đó trong checklist. Control không có trong spec (hoặc chức năng không có workflow) thì bỏ cả mục, ghi rõ lý do vào blueprint.
-2. **Giữ nguyên toàn bộ case trong mục đã chọn.** Không tự lược, không gộp, không bỏ case vì "ít giá trị". Muốn bỏ hay gộp case nào thì đưa vào blueprint để QA duyệt (cổng cứng).
+2. **Giữ nguyên toàn bộ case trong mục đã chọn.** Không tự lược, không gộp, không bỏ case vì "ít giá trị" (kể cả khi gen từ prototype). Muốn bỏ hay gộp case nào thì đưa vào blueprint để QA duyệt (cổng cứng).
 3. Chỗ có `[MIN]`, `[MAX]`, `[MAX_SIZE]`… → lấy số từ spec. Spec không ghi → `⚠ HỎI QA` + ghi `pending/`, `BLOCKED`, không tự điền số (`K-01`).
 4. Nhãn `⚠ HỎI QA` và `⚠ THEO DỰ ÁN` trong checklist là câu hỏi cho QA/BA, không phải kỳ vọng. Chưa có đáp án thì case chưa chạy được, đưa vào Chỗ hở của blueprint.
 5. Nhãn `✅ ĐÃ CHỐT` (mục 20 của checklist) là kết luận QA đã xác nhận, dùng làm kỳ vọng. Spec của màn hình ghi khác thì theo spec và ghi rõ chỗ lệch.
@@ -115,6 +115,22 @@ Mỗi mode sau gen → ghi vào `references/learnings.md` (chung cho 4 mode):
 - Mục QA giữ nguyên (kèm lý do)
 
 Khi gen lần sau: nạp learnings, áp dụng proactive → không lặp lại lỗi.
+
+---
+
+## Shared: Lớp bù phủ ngoài spec (bắt buộc mọi mode, từ 2026-12-09)
+
+Spec và TC chỉ phủ những gì tài liệu nêu. Các lỗi hay lọt nhất nằm **ngoài** spec. Mọi mode phải sinh thêm bộ case bù phủ sau, đánh nhãn `Coverage Category = AUDIT-BU-PHU` để QA lọc được:
+
+1. **Phân quyền ngoài UI** (`security-audit` Phần 3): với mỗi chức năng có vai trò, sinh case gọi API/OData bằng token vai trò **không** được phép (`norole`, vai trò khác đơn vị). Expected: 403 JSON, không 200, không 302 về `/Error`.
+2. **Upload** (`security-audit` Phần 4): mọi điểm upload có spec → case sai đuôi, `.exe`/`.html`/`.svg`, đuôi đúng nội dung sai. Spec không nêu whitelist → `PENDING Q&A`, không tự chọn.
+3. **Vòng đời session** (`security-audit` Phần 2): đổi mật khẩu / khóa / đăng xuất → token cũ bị thu hồi.
+4. **Heuristic UX** (`site-audit` Luồng A): thao tác không hoàn tác có confirm; lỗi server 4xx/5xx có hiện ra UI; key chưa dịch; tiếng Anh lẫn tiếng Việt; form đóng khi đã nhập có hỏi.
+5. **Responsive** (`responsive-audit`): mọi màn/modal có control → ít nhất 1 case ở viewport 1366 và 390. Spec không có ngưỡng → chỉ ghi nhận, không chấm.
+6. **Hiệu năng tải lạnh** (`fe-perf-audit`): mọi trang chính có case thời gian tới nội dung, ngưỡng lấy từ spec; spec không có → `PENDING Q&A`.
+7. **Trang công khai & route** (`/download-app`, `/agenda`, chính sách, điều khoản, 404): có case mở không đăng nhập, expected không 404 và không lộ key chưa dịch.
+
+Ghi các case này vào blueprint **kèm nguồn** (`nguồn: site-audit A/B/C/D`) để cổng duyệt QA thấy đây là lớp bổ sung, không phải từ spec. Không bỏ lớp này vì "spec không ghi".
 
 ---
 

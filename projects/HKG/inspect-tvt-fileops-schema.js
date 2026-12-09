@@ -1,1 +1,0 @@
-﻿const x=require('./results/readiness-20261015/TVT-NAV-PROBE.json');console.log(JSON.stringify({rows:x.after.rows,requests:x.network.map(v=>({url:v.url,body:v.request,keys:v.response.keys,files:v.response.files})).slice(0,2)},null,2));

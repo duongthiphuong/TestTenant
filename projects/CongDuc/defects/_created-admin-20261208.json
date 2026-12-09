@@ -1,0 +1,42 @@
+{
+  "createdAt": "2026-12-08T09:40:42.757Z",
+  "iteration": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "results": [
+    {
+      "key": "L-13",
+      "title": "[Quản trị / Quản lí công đức] UI che mất trạng thái «Chờ thanh toán»",
+      "workItemId": 9112,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9112"
+    },
+    {
+      "key": "L-14",
+      "title": "[Quản trị / Quản lí công đức] Phần lọc và tìm kiếm lỗi UI",
+      "workItemId": 9113,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9113"
+    },
+    {
+      "key": "L-15",
+      "title": "[Quản trị / Bảng vàng công đức] Bật/tắt toggle hiển thị trả về lỗi 500",
+      "workItemId": 9114,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9114"
+    },
+    {
+      "key": "L-16",
+      "title": "[Quản trị / Lập phiếu chi] Chế độ dark — chữ nội dung chi không nhìn thấy",
+      "workItemId": 9115,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9115"
+    },
+    {
+      "key": "L-17",
+      "title": "[Quản trị / Phiếu chi] Phiếu đã duyệt/đã chốt vẫn mở popup sửa và còn nút Lưu & gửi duyệt",
+      "workItemId": 9116,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9116"
+    },
+    {
+      "key": "L-18",
+      "title": "[Công khai thu – chi] Phiếu chi đã duyệt/đã chốt — Số tiền đã chi không hiển thị",
+      "workItemId": 9117,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9117"
+    }
+  ]
+}

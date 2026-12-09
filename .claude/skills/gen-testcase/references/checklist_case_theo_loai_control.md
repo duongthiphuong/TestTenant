@@ -906,6 +906,7 @@ Với `[N]` là số bản ghi mỗi trang (nhiều cỡ trang nếu có chọn:
 - Click [Trước] → về trang 1; [Trước] disable ở trang đầu.
 - Chuyển trang bằng Next / Previous / số trang cụ thể / nhập số trang → đúng dữ liệu, **giữ nguyên bộ lọc và sắp xếp**.
 - Nhập số trang không hợp lệ (0, âm, quá lớn, chữ) → không lỗi, không hiện trang trống; về trang hợp lệ gần nhất hoặc báo lỗi. ⚠ HỎI QA chọn một.
+- **Query parameter robustness (với màn phân trang/lọc qua URL):** thử tham số bất hợp lệ trực tiếp trên URL (`page=-1`, `page=0`, `page=abc`, `page=max+1`, `page=99999999999999999999`, `%00`, `category[]=...`) → xử lý an toàn (400/404 hoặc fallback trang 1), **không 500**, không lộ stack trace.
 - Số bản ghi mặc định mỗi trang đúng theo doc.
   - ⚠ HỎI QA: số bản ghi mặc định mỗi trang là bao nhiêu (⚠ THEO DỰ ÁN, mục 20 #12). Đối chiếu số đếm thực tế trên UI với doc; số liệu trong kết quả mong đợi (tổng bản ghi, số trang) phải tính lại từ dữ liệu thật, không chép từ case cũ.
 - Chuyển trang rồi quay lại → trạng thái checkbox theo doc (mục 6.3).
@@ -1066,8 +1067,11 @@ Khác:
 - Phiên và cookie: cờ `HttpOnly`, `Secure`, `SameSite`; token phiên mới sau khi đăng nhập; sau khi đăng xuất, nút Back không xem lại được trang có dữ liệu; token không nằm trên URL.
 - Đăng nhập sai nhiều lần → bị khóa hoặc làm chậm; thông báo sai không cho biết tên đăng nhập có tồn tại hay không. ⚠ HỎI QA.
 - Tham số chuyển hướng (`returnUrl`, `redirect`) trỏ ra miền ngoài → bị chặn (open redirect).
-- Chống nhúng trang vào khung của site khác (clickjacking: `X-Frame-Options` / CSP `frame-ancestors`) và các header bảo mật khác. ⚠ HỎI QA.
-- Không liệt kê thư mục; không lộ phiên bản máy chủ / framework trong header; tệp cấu hình hoặc sao lưu (`.bak`, `.git`) không truy cập được.
+- Chống nhúng trang vào khung của site khác (clickjacking: `X-Frame-Options` / CSP `frame-ancestors`) và đầy đủ security headers (`Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS `max-age >= 31536000; includeSubDomains`). ⚠ HỎI QA.
+- **HTTP → HTTPS & TLS/Cert:** truy cập `http://` cổng 80 phải redirect `301/308` sang `https://` (không 502); chỉ hỗ trợ TLS 1.2/1.3 (từ chối TLS 1.0/1.1); chứng chỉ SSL còn hạn an toàn (cảnh báo nếu `< 30–45 ngày`).
+- **CORS, Mixed content & OIDC:** không trả `Access-Control-Allow-Origin` cho Origin lạ; không có tài nguyên `http://` trên trang `https://`; OIDC discovery (nếu có) không bật PKCE `plain` khi không cần thiết.
+- **Anti-spam cho form/API công khai ghi dữ liệu:** có captcha (không gửi `captchaToken` rỗng) và/hoặc rate-limit theo IP; bắt buộc validate lại phía server.
+- Không liệt kê thư mục; không lộ phiên bản máy chủ / framework trong header (`Server`, `X-Powered-By` trên cả HTTP và HTTPS); không lộ source map (`.map`) hay secret/API key trong JS bundle; tệp cấu hình hoặc sao lưu (`.bak`, `.git`, `.env`, `appsettings*.json`, `web.config`) không truy cập được.
 - Chỉ thực hiện các case bảo mật trên môi trường kiểm thử được phép, theo quy trình chạy test của đơn vị; không thử payload phá hủy trên môi trường thật.
 
 ---
@@ -1091,3 +1095,66 @@ Các điểm từng gây tranh luận khi tổng hợp bộ case này, kèm kế
 13. ⚠ **THEO DỰ ÁN — Xóa thật hay xóa mềm** (18): ⚠ HỎI QA.
 14. ✅ **ĐÃ CHỐT — Case SQL Injection kiểu Select** (19): giữ, nhưng chỉ áp dụng cho những màn đã có đủ bước thực hiện và kết quả mong đợi. Màn có bước thực hiện trống hoặc kết quả không rõ thì không đưa vào.
 15. ⚠ **THEO DỰ ÁN — Kết quả mong đợi kiểu «A hoặc B»** (làm tròn hay thập phân, báo lỗi hay tự sửa, cắt hay báo lỗi): hỏi lại QA về nghiệp vụ xử lý. Chưa có đáp án thì không viết thành case chạy được, ghi BLOCKED.
+
+---
+
+## 21. ĐĂNG NHẬP / ĐĂNG XUẤT (AUTH)
+
+Áp dụng bắt buộc cho mọi hệ thống có màn Đăng nhập (không chỉ viết 1 case smoke login).
+
+- Nhãn trường bắt buộc (Tên đăng nhập / Mật khẩu): có dấu `*` thống nhất.
+- Nhất quán thuật ngữ giữa Label và Placeholder (vd không để Label «Tên người dùng» nhưng Placeholder «Tên đăng nhập»).
+- Bỏ trống / nhập sai định dạng → thông báo lỗi đúng ngôn ngữ UI (không lẫn tiếng Anh trên UI tiếng Việt).
+- Nhập đúng username có khoảng trắng đầu/cuối + mật khẩu đúng → trim khoảng trắng rồi xác thực thành công (hoặc báo rõ theo spec).
+- Nhập sai username hoặc mật khẩu → thông báo lỗi hiển thị đầy đủ (không bị che khuất), nội dung đúng ngữ cảnh tiếng Việt tự nhiên.
+- Giao diện mobile (viewport ~375–430px): tiêu đề trang đăng nhập, form, nút Đăng nhập và thông báo lỗi không bị header/banner che khuất.
+- Đăng xuất: bấm Đăng xuất → thoát phiên thành công, chuyển về trang đăng nhập/trang chủ; bấm Back hoặc gọi lại URL quản trị không còn truy cập được.
+
+---
+
+## 22. GIAO DIỆN, DARK MODE, RESPONSIVE & TRÀN KHUNG IN
+
+- Không che khuất / overlap: kiểm tra tiêu đề, badge trạng thái (vd «Chờ thanh toán»), thanh lọc/tìm kiếm, thông báo lỗi trên cả Desktop, Tablet và Mobile.
+- **Responsive định lượng (Desktop / Tablet 800px / iPad / Mobile 360–390px):**
+  - Không tràn ngang (`scrollWidth <= clientWidth`), không tràn ảnh/card.
+  - Menu chính không bị rớt 2 dòng ở breakpoint lửng (vd 800–1024px) — phải gọn 1 dòng hoặc chuyển sang hamburger.
+  - Vùng chạm (tap target) của link/nút trên mobile/tablet ≥ 24px (WCAG 2.2; khuyến nghị ≥ 44px).
+  - Cỡ chữ nội dung trên mobile ≥ 12px (không để 10–11px gây khó đọc).
+- **Định dạng ngày/tháng/giờ trên widget & card:** kiểm giá trị thực tế hiển thị đúng tháng/ngày (tránh lỗi format `mm` phút thay vì `MM` tháng kiểu «THG 47»).
+- Dark mode (nếu hệ thống có hỗ trợ): kiểm tra chữ nhập trong input/textarea, label, placeholder, nội dung bảng đọc được rõ ràng, đủ độ tương phản.
+- Trường chỉ đọc / mã tự sinh (auto-generated code): click vào không hiện con trỏ nhập (caret), không cho sửa.
+- In phiếu / xuất PDF / xem trước in: nhập dữ liệu dài sát ngưỡng tối đa vào các trường (Họ tên, Địa chỉ, Tên tổ chức, Lời nguyện...) → nội dung gọn trong khung in, không tràn viền, không lỗi khi tạo/in phiếu.
+- Trường có giới hạn ký tự (như Nội dung/Lời nguyện): hiển thị rõ giới hạn và bộ đếm ký tự nếu spec yêu cầu; validate chặn hoặc cảnh báo khi vượt ngưỡng.
+
+---
+
+## 23. NGÔN NGỮ (I18N), COPY, ĐƠN VỊ & ĐỐI CHIẾU SPEC/PROTOTYPE
+
+- Ngôn ngữ validation & thông báo hệ thống: 100% khớp ngôn ngữ giao diện đang chọn (không lọt thông báo mặc định tiếng Anh của framework/browser trên UI tiếng Việt).
+- Đơn vị tiền tệ & định dạng số: thống nhất toàn hệ thống theo spec (vd `VNĐ` thay vì `đ`, dấu phân cách hàng nghìn).
+- Đối chiếu nhãn, placeholder, thông báo (alert/helper text) và tên trạng thái với spec/prototype:
+  - Không sai thuật ngữ (vd «Đơn vị quản lý» vs «Địa chỉ», «Đang mở» vs «Đang có người trực», «Đang dùng/Tạm ẩn» vs «Đang hoạt động/Ngừng hoạt động»).
+  - Không thiếu alert/hướng dẫn bắt buộc khi đổi lựa chọn (vd chọn «Ẩn danh» phải hiện alert Bảng vàng).
+  - Không thừa trường không có trong spec/nghiệp vụ trên popup/form.
+- Ảnh nội dung: có nguồn ảnh / chú thích nếu spec yêu cầu.
+- Bộ lọc thời gian & số liệu công khai: đúng loại bộ lọc yêu cầu (theo Tháng / theo Kỳ) và số liệu tổng hợp (vd Số tiền đã chi) khớp các bản ghi đã duyệt/đã chốt.
+
+---
+
+## 24. CỔNG THÔNG TIN / PUBLIC WEB — SEO, TECHNICAL & PRE-GO-LIVE HYGIENE
+
+Áp dụng khi dự án là cổng thông tin / website công khai (bỏ qua với hệ thống nội bộ thuần admin):
+
+### 24.1 SEO & Technical Web Hygiene
+- Có `/robots.txt`, `/sitemap.xml`, `/favicon.ico` (không trả 404).
+- Mỗi trang (kể cả trang chi tiết bài viết) có thẻ `<title>` riêng theo nội dung trang, không lặp chung 1 tiêu đề toàn site.
+- Mỗi trang có đúng 1 thẻ `<h1>` mô tả tiêu đề chính của trang.
+- Trang lỗi 404 (URL không tồn tại / ID bài viết không tồn tại): hiển thị trang 404 thân thiện theo theme, có `<meta viewport>` cho mobile và link điều hướng về trang chủ (không trả trang trắng 0 byte).
+- Link liên hệ trên header/footer: dùng `tel:` / `mailto:` thật khi có SĐT/email, không chỉ trỏ vòng về `/lien-he` đang trống.
+
+### 24.2 Pre-Go-Live Content Readiness (chạy ở đợt UAT cuối / trước go-live)
+- Không còn nội dung mẫu / placeholder của sản phẩm (tiêu đề hero chung chung, ảnh slide là icon placeholder, chữ «Đang cập nhật» tràn lan).
+- Các mục công khai trên menu (Danh bạ, Bản đồ, Công khai thu – chi…) có dữ liệu thật hoặc có trạng thái giải thích rõ / ẩn menu nếu chưa triển khai.
+- Đã dọn dữ liệu seed / dữ liệu test trùng lặp khỏi các bảng công khai (vd Bảng vàng) trước khi go-live.
+
+

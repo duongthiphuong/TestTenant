@@ -1,10 +1,842 @@
 # Lỗi còn tồn tại — CongDuc
 
-Môi trường: `https://congduclangson.ddns.net/` (UAT) · Kiểm lần cuối: **chưa có đợt chạy**
+Môi trường: `https://congduc-qc.qchub.vn/` (Product) · Kiểm lần cuối: **2026-12-09** · Nguồn: `manual-app`, `dev-audit-20261209` · ADO: Portal / `Portal\Portal Merit`
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
-> ADO là nơi dev nhận việc (khi đã chốt Q-CONGDUC-08).
+> ADO là nơi dev nhận việc.
 
 ---
 
-_(chưa có lỗi)_
+### L-00 · [App][UI] «Đăng nhập quản trị» bị che khuất — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Truy cập trang Đăng nhập trên mobile (iPhone 16) → quan sát tiêu đề phía trên form.
+
+**Mong đợi:** Title «Đăng nhập quản trị» hiển thị đầy đủ, không bị overlap bởi header/banner.
+
+**Thực tế:** Title bị che khuất một phần bởi vùng banner/logo phía trên, gây khó đọc.
+
+**Case:** `ADO-9096` · **Chạy lại:** manual trên Product (mobile)
+
+**ADO:** #9096 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9096
+
+---
+
+### L-01 · [Đăng nhập] Thiếu dấu * trường bắt buộc — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở màn Đăng nhập → quan sát nhãn trường bắt buộc.
+
+**Mong đợi:** Trường bắt buộc có dấu `*`.
+
+**Thực tế:** Không có dấu `*`.
+
+**Case:** `MANUAL-L-01` · **Chạy lại:** manual trên Product
+
+**ADO:** #9100 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9100
+
+---
+
+### L-02 · [Đăng nhập] Validation message tiếng Anh trên UI VN — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** UI tiếng Việt → bỏ trống / nhập không hợp lệ → submit.
+
+**Mong đợi:** Message validation tiếng Việt.
+
+**Thực tế:** Message tiếng Anh.
+
+**Case:** `MANUAL-L-02` · **Chạy lại:** manual trên Product
+
+**ADO:** #9101 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9101
+
+---
+
+### L-03 · [Đăng nhập] Sai username/pw — lỗi bị che, msg sai — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Nhập sai username/password → đăng nhập.
+
+**Mong đợi:** Lỗi hiển thị đầy đủ; nội dung phù hợp sai thông tin đăng nhập.
+
+**Thực tế:** Lỗi bị che; msg «Cố gắng đăng nhập không hợp lệ.»
+
+**Case:** `MANUAL-L-03` · **Chạy lại:** manual trên Product
+
+**ADO:** #9102 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9102
+
+---
+
+### L-04 · [Đăng nhập] Label vs placeholder không thống nhất — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đối chiếu label và placeholder trường đăng nhập.
+
+**Mong đợi:** Cùng thuật ngữ.
+
+**Thực tế:** Label «Tên người dùng hoặc địa chỉ email» / placeholder «Tên đăng nhập hoặc email».
+
+**Case:** `MANUAL-L-04` · **Chạy lại:** manual trên Product
+
+**ADO:** #9103 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9103
+
+---
+
+### L-05 · [Đăng nhập] Username không trim khoảng trắng đầu/cuối — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Username đúng nhưng có space đầu/cuối + mật khẩu đúng → đăng nhập.
+
+**Mong đợi:** Trim space rồi xác thực.
+
+**Thực tế:** Không trim → đăng nhập thất bại.
+
+**Case:** `MANUAL-L-05` · **Chạy lại:** manual trên Product
+
+**ADO:** #9104 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9104
+
+---
+
+### L-06 · [Chung] Đơn vị tiền tệ «đ» thay vì «VNĐ» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở các màn có số tiền.
+
+**Mong đợi:** Đơn vị `VNĐ`.
+
+**Thực tế:** Hiển thị `đ`.
+
+**Case:** `MANUAL-L-06` · **Chạy lại:** manual trên Product
+
+**ADO:** #9105 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9105
+
+---
+
+### L-07 · [Trang chủ] Artifact «Đơn vị quản lý» (đúng phải «Địa chỉ») — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở Trang chủ → đối chiếu nhãn artifact với product.
+
+**Mong đợi:** Nhãn «Địa chỉ».
+
+**Thực tế:** «Đơn vị quản lý».
+
+**Case:** `MANUAL-L-07` · **Chạy lại:** manual trên Product
+
+**ADO:** #9106 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9106
+
+---
+
+### L-08 · [Trang chủ] Ảnh thiếu nguồn — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Trang chủ → xem dưới các ảnh.
+
+**Mong đợi:** Có nguồn ảnh.
+
+**Thực tế:** Thiếu nguồn.
+
+**Case:** `MANUAL-L-08` · **Chạy lại:** manual trên Product
+
+**ADO:** #9107 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9107
+
+---
+
+### L-09 · [Phát tâm công đức] Placeholder tổ chức sai copy — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Form Phát tâm → trường «Tên tổ chức / doanh nghiệp».
+
+**Mong đợi:** Placeholder «VD: Công ty TNHH...».
+
+**Thực tế:** «VD: Công ty / tổ chức ABC».
+
+**Case:** `MANUAL-L-09` · **Chạy lại:** manual trên Product
+
+**ADO:** #9108 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9108
+
+---
+
+### L-10 · [Phát tâm công đức] Ẩn danh thiếu alert bảng vàng — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Chọn Ẩn danh trên form Phát tâm.
+
+**Mong đợi:** Alert «Bảng vàng sẽ hiển thị “Phát tâm ẩn danh”. Không cần ghi họ tên.»
+
+**Thực tế:** Không có alert.
+
+**Case:** `MANUAL-L-10` · **Chạy lại:** manual trên Product
+
+**ADO:** #9109 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9109
+
+---
+
+### L-11 · [Bia lưu danh] Filter kỳ/quý → cần theo Tháng — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Bia lưu danh công đức → mở bộ lọc thời gian.
+
+**Mong đợi:** Filter theo Tháng (vd `T12/2026`).
+
+**Thực tế:** Filter theo kỳ / quý.
+
+**Case:** `MANUAL-L-11` · **Chạy lại:** manual trên Product
+
+**ADO:** #9110 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9110
+
+---
+
+### L-12 · [Công khai thu – chi] Thiếu filter theo Kỳ — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở Công khai thu – chi → vùng bộ lọc.
+
+**Mong đợi:** Có filter theo Kỳ.
+
+**Thực tế:** Không có.
+
+**Case:** `MANUAL-L-12` · **Chạy lại:** manual trên Product
+
+**ADO:** #9111 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9111
+
+---
+
+### L-13 · [Quản trị / Quản lí công đức] UI che mất «Chờ thanh toán» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → Quản lí công đức → quan sát trạng thái «Chờ thanh toán».
+
+**Mong đợi:** «Chờ thanh toán» hiển thị đầy đủ, không bị che.
+
+**Thực tế:** UI che mất nội dung «Chờ thanh toán».
+
+**Case:** `MANUAL-L-13` · **Chạy lại:** manual trên Product
+
+**ADO:** #9112 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9112
+
+---
+
+### L-14 · [Quản trị / Quản lí công đức] Lọc / tìm kiếm lỗi UI — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản lí công đức → mở / thao tác vùng lọc và tìm kiếm.
+
+**Mong đợi:** Lọc và tìm kiếm hiển thị đúng, dùng bình thường.
+
+**Thực tế:** Phần lọc, tìm kiếm lỗi UI.
+
+**Case:** `MANUAL-L-14` · **Chạy lại:** manual trên Product
+
+**ADO:** #9113 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9113
+
+---
+
+### L-15 · [Quản trị / Bảng vàng công đức] Toggle hiển thị báo 500 — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Bảng vàng công đức → click toggle hiển thị.
+
+**Mong đợi:** Toggle thành công, không lỗi server.
+
+**Thực tế:** Báo lỗi 500.
+
+**Case:** `MANUAL-L-15` · **Chạy lại:** manual trên Product
+
+**ADO:** #9114 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9114
+
+---
+
+### L-16 · [Quản trị / Lập phiếu chi] Dark mode — chữ nội dung chi không nhìn thấy — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Bật dark → Lập phiếu chi → nhập / xem trường nội dung chi.
+
+**Mong đợi:** Chữ đọc được rõ trên dark mode.
+
+**Thực tế:** Không nhìn thấy chữ.
+
+**Case:** `MANUAL-L-16` · **Chạy lại:** manual trên Product
+
+**ADO:** #9115 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9115
+
+---
+
+### L-17 · [Quản trị / Phiếu chi] Đã duyệt/đã chốt vẫn mở popup sửa + còn Lưu & gửi duyệt — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở xem phiếu chi đã duyệt, đã chốt → quan sát form/nút → thử Lưu.
+
+**Mong đợi:** Chỉ nút Xem; trường và nút disable, không sửa được.
+
+**Thực tế:** Hiện popup sửa, còn «Lưu & gửi duyệt»; click Lưu không thay đổi gì.
+
+**Case:** `MANUAL-L-17` · **Chạy lại:** manual trên Product
+
+**ADO:** #9116 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9116
+
+---
+
+### L-18 · [Công khai thu – chi] Số tiền đã chi không hiển thị (phiếu đã duyệt/chốt) — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Có phiếu chi đã duyệt/đã chốt → mở trang công khai → kiểm tra «Số tiền đã chi».
+
+**Mong đợi:** Số tiền đã chi hiển thị đúng.
+
+**Thực tế:** Không hiển thị.
+
+**Case:** `MANUAL-L-18` · **Chạy lại:** manual trên Product
+
+**ADO:** #9117 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9117
+
+---
+
+### L-19 · [Quản trị] Trường bắt buộc thiếu dấu * (gộp quét module) — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:**
+1. Đối soát két → Lập biên bản đối soát → «Số tiền đếm trong két»
+2. Loại hiện vật → Thêm loại hiện vật → «Tên loại hiện vật»
+3. Quét các form Thêm/Lập/Tạo khác trong Quản trị CongDuc: trường bắt buộc phải có `*`
+
+**Mong đợi:** Mọi trường bắt buộc có dấu `*` trên nhãn (thống nhất toàn module).
+
+**Thực tế (Product, đã xác nhận):**
+- «Số tiền đếm trong két» bắt buộc nhưng không có `*`
+- «Tên loại hiện vật» bắt buộc nhưng không có `*` (form Thêm loại hiện vật cũng thiếu `*` các trường bắt buộc khác)
+- Cần Dev quét/vá đồng bộ các màn Quản trị còn lại cùng pattern
+
+**Case:** `MANUAL-L-19` · **Chạy lại:** manual + `probe-asterisk-shots/` · **Liên quan:** L-01 (#9100) Đăng nhập thiếu `*` (ticket riêng)
+
+**ADO:** #9119 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9119
+
+---
+
+### L-20 · [Điểm tiếp nhận / CTV] Trạng thái điểm tiếp nhận hiển thị sai («Đang mở», «Tạm đóng») — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Màn CTV chọn điểm tiếp nhận → quan sát trạng thái các điểm.
+
+**Mong đợi:** Hiển thị đúng 3 trạng thái: «Đang có người trực», «Chưa có người trực», «Tạm đóng».
+
+**Thực tế:** Đang hiển thị «Đang mở», «Tạm đóng».
+
+**Case:** `MANUAL-L-20` · **Chạy lại:** manual trên Product
+
+**ADO:** #9128 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9128
+
+---
+
+### L-21 · [Quản trị / Điểm tiếp nhận] Tên trạng thái điểm chưa phù hợp («Đang dùng», «Tạm ẩn») — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Màn tạo điểm tiếp nhận → quan sát các lựa chọn trạng thái.
+
+**Mong đợi:** Đổi tên trạng thái: «Đang dùng» → «Đang hoạt động»; «Tạm ẩn» → «Ngừng hoạt động» (khi thực sự muốn vô hiệu hóa điểm).
+
+**Thực tế:** Đang hiển thị «Đang dùng», «Tạm ẩn».
+
+**Case:** `MANUAL-L-21` · **Chạy lại:** manual trên Product
+
+**ADO:** #9129 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9129
+
+---
+
+### L-22 · [Quản trị / Điểm tiếp nhận] Popup tạo điểm — click vào trường mã điểm tự động vẫn hiện trỏ chuột — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Màn tạo điểm tiếp nhận → popup tạo điểm → click vào trường mã điểm tự động.
+
+**Mong đợi:** Không hiện con trỏ chuột khi click vào mã điểm tự động.
+
+**Thực tế:** Click vào vẫn hiện con trỏ chuột.
+
+**Case:** `MANUAL-L-22` · **Chạy lại:** manual trên Product
+
+**ADO:** #9130 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9130
+
+---
+
+### L-23 · [Quản trị / Điểm tiếp nhận] Popup tạo điểm thừa trường «Thứ tự» và «Biểu tượng» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Màn tạo điểm tiếp nhận → popup tạo điểm → quan sát các trường.
+
+**Mong đợi:** Bỏ 2 trường «Thứ tự» và «Biểu tượng».
+
+**Thực tế:** Đang hiển thị thừa trường «Thứ tự» và «Biểu tượng».
+
+**Case:** `MANUAL-L-23` · **Chạy lại:** manual trên Product
+
+**ADO:** #9131 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9131
+
+---
+
+### L-24 · [Đăng xuất] Không đăng xuất được khỏi hệ thống — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đăng nhập hệ thống → thực hiện Đăng xuất.
+
+**Mong đợi:** Đăng xuất thành công, thoát phiên đăng nhập.
+
+**Thực tế:** Không đăng xuất được.
+
+**Case:** `MANUAL-L-24` · **Chạy lại:** manual trên Product
+
+**ADO:** #9132 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9132
+
+---
+
+### L-25 · [Điểm tiếp nhận / CTV] Tạo phiếu công đức chưa validate các trường (Họ tên, Địa chỉ, Tên tổ chức, SĐT, Email, Nội dung phát nguyện...) gây tràn phiếu in / lỗi không tạo được phiếu — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Màn CTV chọn điểm tiếp nhận → tạo phiếu công đức → nhập dữ liệu quá dài / không hợp lệ vào Họ tên, Địa chỉ, Tên tổ chức, SĐT, Email, Nội dung phát nguyện,... → tạo / in phiếu ở các hình thức.
+
+**Mong đợi:** Validate đầy đủ độ dài và định dạng hợp lệ cho các trường (Họ tên, Địa chỉ, Tên tổ chức, SĐT, Email, Nội dung phát nguyện...). Riêng trường Nội dung phát nguyện (lời nguyện) cần ghi rõ giới hạn số ký tự và có bộ đếm ký tự ở phía dưới. Nội dung gọn trong khung phiếu in, tạo và in được phiếu công đức thành công ở mọi hình thức.
+
+**Thực tế:** Chưa validate các trường nên khi nhập quá dài / không hợp lệ làm phiếu in bị tràn và gây lỗi không tạo/in được phiếu công đức ở mọi hình thức (thử nhập nội dung phát nguyện dài thì báo lỗi, xóa đi thì tạo được).
+
+**Case:** `MANUAL-L-25` · **Chạy lại:** manual trên Product
+
+**ADO:** #9133 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9133
+
+---
+
+<!-- Nguồn: Dev audit 2026-12-09 (audit-congduc-qc-20261209/index.html) — CD-001..CD-023 -->
+
+### L-26 · [Tìm kiếm] Tìm kiếm chung (/tim-kiem) không trả về kết quả nào — *(severity: Cao)*
+
+**Tái hiện:** Bấm biểu tượng kính lúp trên header → nhập `"Tam Thanh"` (hoặc `"chùa"`), Enter → so sánh với `/tin-tuc?keyword=Tam%20Thanh`.
+
+**Mong đợi:** Trả về các bài viết/di tích chứa từ khóa (ít nhất 5 bài tin tức có `"Tam Thanh"`).
+
+**Thực tế:** Luôn hiện «Không tìm thấy nội dung phù hợp.» trong khi ô tìm trong trang Tin tức trả về 5 bài.
+
+**Case:** `DEV-AUDIT-CD-001` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-search-compare.png` · **Chạy lại:** `/tim-kiem?query=Tam%20Thanh` trên Product
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-27 · [Hạ tầng / HTTPS] Truy cập http:// trả về 502 Bad Gateway, không chuyển hướng sang HTTPS — *(severity: Cao)*
+
+**Tái hiện:** Mở `http://congduc-qc.qchub.vn/` và `http://congduc-qc.qchub.vn/lien-he` (gõ tên miền không có `https://`).
+
+**Mong đợi:** Trả 301/308 chuyển hướng sang `https://congduc-qc.qchub.vn/…`.
+
+**Thực tế:** Trả `HTTP/1.1 502 Bad Gateway` (`Server: Pingora`), body rỗng (lặp lại 3 lần đều 502). Production `quanlyditich.qchub.vn` cũng bị tương tự.
+
+**Case:** `DEV-AUDIT-CD-002` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-http-502.png` · **Chạy lại:** `curl -I http://congduc-qc.qchub.vn/`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-28 · [Tin tức / Lễ hội] Widget «Tin lễ hội» hiển thị tháng sai («THG 47», «THG 30») — *(severity: Trung bình)*
+
+**Tái hiện:** Mở `/tin-tuc` (hoặc trang chuyên mục / chi tiết) → xem khối «Tin lễ hội» ở cột phải.
+
+**Mong đợi:** Bài đăng 08/12/2026 hiển thị «THG 12 · 08»; bài 10/03/2026 hiển thị «THG 3 · 10».
+
+**Thực tế:** Hiển thị «THG 47 · 08» và «THG 30 · 10» — dùng sai format `mm` (phút) thay vì `MM` (tháng).
+
+**Case:** `DEV-AUDIT-CD-003` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-thg-month.png` · **Chạy lại:** `/tin-tuc` trên Product
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-29 · [Tin tức] Sắp xếp «Mới nhất» không đúng thứ tự thời gian — *(severity: Trung bình)*
+
+**Tái hiện:** Mở `/tin-tuc` (mặc định «Mới nhất») → đọc ngày đăng của 7 bài trang 1, rồi sang trang 2.
+
+**Mong đợi:** Giảm dần theo ngày đăng (08/12/2026 → 10/03/2026 → 26/02/2026 → 20/02/2026…); trang 2 chỉ gồm các bài cũ hơn trang 1.
+
+**Thực tế:** Trang 1: 08/12/2026, 10/03/2026, 20/02/2026, 15/01/2026, 05/01/2026, **20/04/2025, 26/02/2026**; trang 2 lại có 20/11/2025 và 12/08/2025 (mới hơn 20/04/2025). Sắp xếp «Cũ nhất» thì đúng.
+
+**Case:** `DEV-AUDIT-CD-004` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-sort-newest.png` · **Chạy lại:** `/tin-tuc` trên Product
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-30 · [Công đức trực tuyến / Bảo mật] Form `/cong-duc` thiếu kiểm tra dữ liệu và không có captcha — *(severity: Trung bình)*
+
+**Tái hiện:** Mở `/cong-duc` → nhập Họ tên `"[TEST QC] a"` (hoặc tên 600 ký tự / chứa HTML), SĐT `"abc"`, Email `"khong-phai-email"`, Số tiền `99.999.999.999.999` → bấm «Tạo mã QR công đức» (chặn POST ở trình duyệt để soi payload).
+
+**Mong đợi:** Báo lỗi ngay trên form (SĐT 9–11 chữ số, email hợp lệ, trần số tiền, maxlength tên, encode/strip HTML); có captcha + rate-limit cho endpoint công khai ghi lên Bảng vàng.
+
+**Thực tế:** Client vẫn gửi `POST /tiep-nhan-cong-duc/cong-duc/create` với `donorPhone="abc"`, `donorEmail` sai, `amount=99999999999999`, tên 610 ký tự / chứa HTML; `captchaToken` luôn rỗng. (Chỉ chặn tên trống và số tiền < 10.000đ.)
+
+**Case:** `DEV-AUDIT-CD-005` · **Liên quan:** L-25 (#9133) phía CTV · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-donation-payload.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-31 · [Bảo mật] Thiếu security headers; trang chủ và form công đức có thể bị nhúng iframe (clickjacking) — *(severity: Trung bình)*
+
+**Tái hiện:** `curl -I https://congduc-qc.qchub.vn/` và thử nhúng trang chủ vào `<iframe>` từ trang khác.
+
+**Mong đợi:** Có đầy đủ `Content-Security-Policy` (kèm `frame-ancestors`), `X-Frame-Options`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` trên mọi trang.
+
+**Thực tế:** Trang chủ chỉ có HSTS; thiếu CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Trang chủ hiển thị đầy đủ trong iframe bên thứ ba (chỉ `/login` có `X-Frame-Options: SAMEORIGIN`). Production `quanlyditich.qchub.vn` cũng bị tương tự.
+
+**Case:** `DEV-AUDIT-CD-006` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-clickjacking-iframe.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-32 · [Danh bạ / Bản đồ di tích] Không có dữ liệu di tích và bản đồ — *(severity: Trung bình)*
+
+**Tái hiện:** Mở `/di-tich` (tìm `"Tam"`), mở `/ban-do`, xem khối «Bản đồ di tích» cuối trang chủ.
+
+**Mong đợi:** Hiển thị ít nhất di tích chùa Tam Thanh cùng vị trí trên bản đồ (hoặc ẩn menu khi chưa có dữ liệu).
+
+**Thực tế:** «Chưa có di tích phù hợp.» ở cả `/di-tich` và `/ban-do`; trang chủ hiện «Bản đồ đang cập nhật». Production `quanlyditich.qchub.vn` cũng trống.
+
+**Case:** `DEV-AUDIT-CD-007` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-ditich-empty.png`, `CD-bando-empty.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-33 · [Công khai thu – chi] Trang trống, không khớp với Bảng vàng (20.800 lượt · 106,68 tỷ đ) — *(severity: Trung bình)*
+
+**Tái hiện:** Mở `/bang-vang` thấy «20800 lượt công đức đã ghi nhận · 106,68 tỷ đ» → mở `/cong-khai-thu-chi`.
+
+**Mong đợi:** Số liệu thu – chi theo kỳ đã chốt tương ứng với các khoản công đức đã ghi nhận (hoặc giải thích rõ trạng thái chưa chốt kỳ).
+
+**Thực tế:** Số dư, tổng thu, tổng chi đều «—»; «0 khoản thu»; «Chưa có kỳ thu chi đã chốt.» gây mâu thuẫn với Bảng vàng.
+
+**Case:** `DEV-AUDIT-CD-008` · **Liên quan:** L-18 (#9117) · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-thuchi-vs-bangvang.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-34 · [Liên hệ / Header] Thiếu SĐT, email; link header «Số điện thoại» / «Email» chỉ dẫn về /lien-he — *(severity: Thấp)*
+
+**Tái hiện:** Bấm «Số điện thoại» hoặc «Email Ban Quản lý» trên thanh trên cùng → xem trang `/lien-he`.
+
+**Mong đợi:** Link `tel:`/`mailto:` thật; trang Liên hệ có SĐT, email, kênh kết nối.
+
+**Thực tế:** Cả hai link dẫn về `/lien-he`; trang hiện «Điện thoại: Đang cập nhật», «Email: Đang cập nhật», «Chưa có kênh kết nối trực tuyến.»
+
+**Case:** `DEV-AUDIT-CD-009` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-lienhe-dangcapnhat.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-35 · [Trang chủ] Dùng nội dung mẫu (hero chung chung) và ảnh «Khám phá di tích» là placeholder — *(severity: Thấp)*
+
+**Tái hiện:** Mở trang chủ `/` → xem khối hero và kéo tới «Khám phá di tích».
+
+**Mong đợi:** Hero giới thiệu đúng di tích (tên, mô tả); các slide «Khám phá di tích» có ảnh thật.
+
+**Thực tế:** H1 là «Giới thiệu di tích», mô tả chung chung của sản phẩm; khối ảnh slide chỉ có icon placeholder kèm chữ «Ngôi chùa trong lòng núi đá».
+
+**Case:** `DEV-AUDIT-CD-010` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-hero-placeholder.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-36 · [Trang lỗi 404] Trả về trang trắng (0 byte), không có giao diện/điều hướng — *(severity: Thấp)*
+
+**Tái hiện:** Mở URL không tồn tại, vd `/trang-khong-ton-tai` hoặc `/tin-tuc/chi-tiet/xxxxxxxx`.
+
+**Mong đợi:** Trang 404 thân thiện theo theme, có link về trang chủ và ô tìm kiếm.
+
+**Thực tế:** HTTP 404 với body rỗng (0 byte) → trình duyệt hiện trang trắng; trên mobile bố cục 980px do không có thẻ viewport.
+
+**Case:** `DEV-AUDIT-CD-011` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-404-blank.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-37 · [Responsive / Tablet] Menu chính bị xuống 2 dòng ở viewport 800px — *(severity: Thấp)*
+
+**Tái hiện:** Mở trang bất kỳ ở độ rộng `800×1280` (tablet dọc).
+
+**Mong đợi:** Menu nằm gọn 1 dòng hoặc chuyển sang nút hamburger như ở 768px.
+
+**Thực tế:** «Công khai thu chi» và «Liên hệ» rơi xuống dòng 2, căn lệch hai đầu.
+
+**Case:** `DEV-AUDIT-CD-012` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-tablet-nav-wrap.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-38 · [Responsive / Mobile-Tablet] Vùng chạm (tap target) quá nhỏ (cao 15–20px) — *(severity: Thấp)*
+
+**Tái hiện:** Mở trang ở viewport `390×844`, `360×740`, iPad, Tablet → kiểm tra link footer, breadcrumb, nhãn chuyên mục, «← Về trang chủ» ở `/login`.
+
+**Mong đợi:** Vùng chạm tối thiểu ≥ 24px (WCAG 2.2), khuyến nghị 44–48px.
+
+**Thực tế:** Link footer cao 18px, breadcrumb 19px, nhãn chuyên mục «LỄ HỘI» 15px, link top bar 16px (tablet), «← Về trang chủ» 16px.
+
+**Case:** `DEV-AUDIT-CD-013` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-mobile-tap-footer.png`, `CD-mobile-tap-breadcrumb.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-39 · [Responsive / Mobile] Chữ quá nhỏ (10–11px) trên mobile — *(severity: Thấp)*
+
+**Tái hiện:** Mở trang chủ `/` ở `360×740` / `390×844` → xem khối Bia lưu danh công đức và Bản đồ.
+
+**Mong đợi:** Cỡ chữ nội dung ≥ 12px (khuyến nghị ≥ 14px).
+
+**Thực tế:** «lượt công đức đã ghi nhận» 10px, địa chỉ người công đức 10,8px, nhãn «Tất cả» 10,4px, «Bản đồ đang cập nhật» 11px.
+
+**Case:** `DEV-AUDIT-CD-014` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-mobile-tiny-text.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-40 · [Hiệu năng] Thời gian phản hồi máy chủ (TTFB) ~1s mỗi trang; ảnh banner nặng 813 KB — *(severity: Thấp)*
+
+**Tái hiện:** Đo TTFB 3 lần cho 6 trang chính; đo tải trang chủ `/` bằng Chromium.
+
+**Mong đợi:** TTFB < 600ms; trang chủ < 1 MB; ảnh hero nén tối ưu (≤ 200 KB) + responsive `srcset`.
+
+**Thực tế:** TTFB 0,83–1,34s ở mọi trang; trang chủ 32 request ~1,4 MB, load ~2,6–3,3s; `merit-banner-1440.webp` 813 KB, `donor-board-frame.png` 254 KB.
+
+**Case:** `DEV-AUDIT-CD-015` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-perf.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-41 · [Bảo mật / Cookie] Cookie antiforgery thiếu cờ Secure — *(severity: Thấp)*
+
+**Tái hiện:** `curl -I https://congduc-qc.qchub.vn/login` → kiểm tra header `Set-Cookie`.
+
+**Mong đợi:** Mọi cookie có đủ `Secure; HttpOnly; SameSite`.
+
+**Thực tế:** `__orchantiforgery_…` có `HttpOnly`, `SameSite=Strict` nhưng thiếu `Secure`.
+
+**Case:** `DEV-AUDIT-CD-016` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-headers.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-42 · [Bảo mật / HSTS] HSTS chỉ 30 ngày, thiếu includeSubDomains — *(severity: Thấp)*
+
+**Tái hiện:** Kiểm tra header `Strict-Transport-Security` trên `https://congduc-qc.qchub.vn/`.
+
+**Mong đợi:** `max-age >= 31536000; includeSubDomains` (sau khi sửa HTTPS toàn subdomain).
+
+**Thực tế:** `strict-transport-security: max-age=2592000` (30 ngày).
+
+**Case:** `DEV-AUDIT-CD-017` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-headers.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-43 · [SEO / Cấu trúc] Mọi trang cùng `<title>`, thiếu robots.txt/sitemap.xml/favicon.ico, một số trang không có H1 — *(severity: Thấp)*
+
+**Tái hiện:** Mở `/robots.txt`, `/sitemap.xml`, `/favicon.ico`; kiểm tra `<title>` và thẻ `<h1>` các trang.
+
+**Mong đợi:** Mỗi trang có `<title>` riêng và 1 thẻ `<h1>`; có `robots.txt`, `sitemap.xml`, `favicon.ico`.
+
+**Thực tế:** `robots.txt`, `sitemap.xml`, `favicon.ico` đều 404; mọi trang (kể cả bài viết) cùng title «Công Đức QC»; `/cong-duc`, `/bang-vang`, `/cong-khai-thu-chi` không có `<h1>`.
+
+**Case:** `DEV-AUDIT-CD-018` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-seo.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-44 · [Bảng vàng] Chứa dữ liệu test/trùng lặp; định dạng số không thống nhất — *(severity: Thấp)*
+
+**Tái hiện:** Mở `/bang-vang` trang 1 và đối chiếu với trang chủ `/`.
+
+**Mong đợi:** Dữ liệu thật, không trùng lặp; định dạng số thống nhất `vi-VN` ở mọi nơi.
+
+**Thực tế:** 20.800 lượt (1.040 trang) cùng ngày 08/12/2026 với nhiều tên lặp lại ngay trang 1; trang chủ ghi «20.800», `/bang-vang` ghi «20800».
+
+**Case:** `DEV-AUDIT-CD-019` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-bangvang-duplicates.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-45 · [Công đức trực tuyến / UI] Lặp tiêu đề «Công đức trực tuyến»; mức tiền gợi ý khác trang chủ — *(severity: Thấp)*
+
+**Tái hiện:** Mở `/cong-duc` → so sánh tiêu đề và các nút mức tiền gợi ý với khối «Phát tâm công đức» trên trang chủ `/`.
+
+**Mong đợi:** Một tiêu đề duy nhất; cùng bộ mức tiền gợi ý giữa trang chủ và `/cong-duc`.
+
+**Thực tế:** Tiêu đề «Công đức trực tuyến» xuất hiện 2 lần (khối QR tĩnh + form); trang chủ có mức `50.000`, `/cong-duc` thì không.
+
+**Case:** `DEV-AUDIT-CD-020` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-congduc-duplicate-heading.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-46 · [Bảo mật / TLS] Chứng chỉ *.qchub.vn hết hạn 15/01/2027 (còn ~37 ngày) — *(severity: Thông tin)*
+
+**Tái hiện:** `openssl s_client -connect congduc-qc.qchub.vn:443`.
+
+**Mong đợi:** Gia hạn trước hạn ≥ 30 ngày hoặc bật tự động gia hạn.
+
+**Thực tế:** `notAfter=Jan 15 23:59:59 2027 GMT` (Sectigo DV R36). TLS 1.0/1.1 bị từ chối, TLS 1.2/1.3 OK.
+
+**Case:** `DEV-AUDIT-CD-021` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-tls-oidc.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-47 · [Bảo mật / OIDC] OIDC discovery công khai hỗ trợ PKCE «plain»; cổng HTTP lộ «Server: Pingora» — *(severity: Thông tin)*
+
+**Tái hiện:** Mở `/.well-known/openid-configuration` và chạy `curl -I http://congduc-qc.qchub.vn/`.
+
+**Mong đợi:** Chỉ bật `code_challenge_method` là `S256`; ẩn header `Server` ở proxy.
+
+**Thực tế:** `code_challenge_methods_supported: ["plain","S256"]`; HTTP 502 kèm header `Server: Pingora`.
+
+**Case:** `DEV-AUDIT-CD-022` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-tls-oidc.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-48 · [Đăng nhập] Form đăng nhập không có kiểm tra phía client (gửi POST khi để trống) — *(severity: Thông tin)*
+
+**Tái hiện:** Mở `/login`, để trống tất cả trường, bấm Đăng nhập (chặn POST ở trình duyệt).
+
+**Mong đợi:** Báo lỗi «Vui lòng nhập…» ngay phía client trước khi gửi request.
+
+**Thực tế:** Trình duyệt gửi `POST /Login` ngay; validate chỉ dựa vào server (`merit-login.js` có chuỗi «Vui lòng nhập mật khẩu.» nhưng không chặn submit).
+
+**Case:** `DEV-AUDIT-CD-023` · **Liên quan:** L-02 (#9101)
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-49 · [Tiếp nhận công đức / Chọn điểm tiếp nhận] «Phiên làm việc của bạn» hiển thị sai giờ (chênh 7 tiếng) — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Màn Tiếp nhận công đức → Chọn điểm tiếp nhận → quan sát thời gian tại mục «Phiên làm việc của bạn».
+
+**Mong đợi:** Thời gian hiển thị đúng theo múi giờ Việt Nam (UTC+7).
+
+**Thực tế:** Hiển thị sai giờ, chênh 7 tiếng so với giờ thực tế (UTC vs UTC+7).
+
+**Case:** `MANUAL-L-49` · **Chạy lại:** manual trên Product
+
+**ADO:** #9135 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9135
+
+---
+
+### L-50 · [Quản trị / Quản lý thu] Khoản thu đã khóa — click Xem vẫn cho chọn/thay đổi số tiền — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → Quản lý thu → mở Xem một khoản thu đã khóa → thử click chọn/thay đổi số tiền.
+
+**Mong đợi:** Chỉ cho xem; tất cả trường và tùy chọn chọn số tiền phải disable, không cho click thay đổi.
+
+**Thực tế:** Vẫn click chọn/thay đổi số tiền được (chỉ là không Lưu được).
+
+**Case:** `MANUAL-L-50` · **Chạy lại:** manual trên Product · **Liên quan:** L-17 (#9116)
+
+**ADO:** #9136 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9136
+
+---
+
+### L-51 · [Quản trị / Phiếu chi] Nhập nội dung chi, diễn giải chi tiết dài → Lưu & gửi duyệt báo lỗi 500 — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → Tạo phiếu chi → nhập Nội dung chi, Diễn giải chi tiết dài → click «Lưu & gửi duyệt».
+
+**Mong đợi:** Validate giới hạn độ dài ký tự rõ ràng trên form (không vượt quá giới hạn DB/server); với các trường textbox có validate số ký tự nên có bộ đếm ký tự. Lưu & gửi duyệt thành công, không báo lỗi 500.
+
+**Thực tế:** Hệ thống báo lỗi 500.
+
+**Case:** `MANUAL-L-51` · **Chạy lại:** manual trên Product
+
+**ADO:** #9137 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9137
+
+---
+
+### L-52 · [Quản trị] Bộ lọc từ ngày – đến ngày cho phép chọn ngày bắt đầu > ngày kết thúc (Quản lý chi, Quản lý thu, Quản lý công đức) — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở Quản lý chi (`/Admin/Merit/CongDuc/Chi`), Quản lý thu (`/Admin/Merit/CongDuc/Thu`), Quản lý công đức (`/Admin/Merit/CongDuc/CongDuc`) → chọn Từ ngày `31/12/2026`, Đến ngày `29/11/2026` → bấm Lọc.
+
+**Mong đợi:** Không cho phép chọn ngày bắt đầu > ngày kết thúc (ràng buộc `min`/`max` giữa 2 ô ngày hoặc validate + thông báo lỗi rõ ràng, chặn gửi yêu cầu lọc).
+
+**Thực tế:** Cả 3 màn đều cho phép chọn và gửi lọc với `fromDate=2026-12-31` > `toDate=2026-11-29` mà không chặn hay báo lỗi.
+
+**Case:** `MANUAL-L-52` · **Chạy lại:** manual + `probe-date-filters-20261209.json`
+
+**ADO:** #9139 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9139
+
+---
+
+### L-53 · [Quản trị / Ghi nhận công đức] Trường «Ngày nhận» hiển thị giờ UTC và chi tiết tới giây/tích tắc — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → Công đức → bấm «+ Ghi nhận công đức» → quan sát trường «Ngày nhận» (`#ReceivedAt`).
+
+**Mong đợi:** Hiển thị đúng giờ Việt Nam (UTC+7), chỉ hiển thị giờ:phút (AM/PM), không hiển thị giây và tích tắc (mili giây).
+
+**Thực tế:** Đổ giá trị theo giờ UTC (chênh 7 tiếng, vd `06:50` thay vì `13:50`) và chi tiết tới giây + mili giây (`2026-12-09T06:50:47.544`). Đã quét toàn bộ 19 màn Merit/CongDuc và các form Tạo/Thêm/Ghi nhận — chỉ màn này bị.
+
+**Case:** `MANUAL-L-53` · **Chạy lại:** manual + `probe-datetime-inputs-20261209.json`
+
+**ADO:** #9140 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9140
+
+---
+
+### L-54 · [Quản trị / UI] Cụm «Hiển thị số dòng / trang» đang đặt chung với bộ lọc thay vì đặt ở khu vực phân trang phía dưới (7 màn) — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở các màn danh sách trong Quản trị CongDuc → quan sát vị trí dropdown chọn số dòng/trang (`pageSize`).
+
+**Mong đợi:** Cụm «Hiển thị số dòng / trang» đặt ở phía dưới bảng, đi cùng thanh phân trang — không đặt chung với bộ lọc phía trên.
+
+**Thực tế:** 7 màn đang đặt chung với khu vực bộ lọc phía trên bảng: Quản lý công đức (`/Admin/Merit/CongDuc/CongDuc`), Bảng vàng công đức (`/Admin/Merit/CongDuc/BangVang`), Quản lý thu (`/Admin/Merit/CongDuc/Thu`), Quản lý chi (`/Admin/Merit/CongDuc/Chi`), Tài khoản nhận (`/Admin/Merit/CongDuc/TaiKhoan`), Loại hiện vật (`/Admin/Merit/CongDuc/HienVat`), Điểm tiếp nhận (`/Admin/Merit/CongDuc/DiemTiepNhan`).
+
+**Case:** `MANUAL-L-54` · **Chạy lại:** manual + `probe-pagesize-position-20261209.json`
+
+**ADO:** #9141 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9141
+
+---
+
+### L-55 · [Tin tức / Bình luận] Nhập sai mã CAPTCHA — thông báo lỗi không bôi đỏ — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở chi tiết bài tin tức → khu vực Bình luận → nhập sai mã CAPTCHA → gửi bình luận.
+
+**Mong đợi:** Thông báo lỗi sai mã CAPTCHA (và/hoặc viền ô nhập) hiển thị màu đỏ theo đúng trạng thái lỗi.
+
+**Thực tế:** Có hiển thị message lỗi nhưng không bôi đỏ.
+
+**Case:** `MANUAL-L-55` · **Chạy lại:** manual trên Product
+
+**ADO:** #9143 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9143
+
+---
+
+### L-56 · [Quản trị / Tạo mới Tin tức] Validation báo lỗi tiếng Anh và đánh dấu * trường bắt buộc không khớp — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → Tạo mới Tin tức → không nhập gì → click Tạo tin → quan sát message lỗi và dấu `*` các trường Tiêu đề, Nội dung, Liên kết cố định.
+
+**Mong đợi:** Thông báo lỗi tiếng Việt hoàn toàn; các trường bắt buộc (Tiêu đề, Nội dung, Chuyên mục...) có dấu `*`; trường «Liên kết cố định» bỏ dấu `*` nếu không bắt buộc (hoặc validate bắt buộc nếu có `*`).
+
+**Thực tế:** Báo lỗi tiếng Anh «A value is required for Chuyên mục.»; nhãn «Tiêu đề» và «Nội dung» không có `*` nhưng lại bắt buộc; «Liên kết cố định» đánh `*` nhưng bỏ trống không báo lỗi.
+
+**Case:** `MANUAL-L-56` · **Chạy lại:** manual trên Product
+
+**ADO:** #9144 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9144
+
+---
+
+### L-57 · [Tin tức / Bình luận] Sau khi duyệt bình luận → mở xem bài viết bị lỗi 500 — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Gửi bình luận trên một bài viết (lúc chưa duyệt vẫn xem bài bình thường) → vào Quản trị duyệt bình luận → mở lại bài viết.
+
+**Mong đợi:** Bài viết mở xem bình thường kèm bình luận đã duyệt, không lỗi server.
+
+**Thực tế:** Mở xem bài viết sau khi duyệt bình luận bị lỗi 500.
+
+**Case:** `MANUAL-L-57` · **Chạy lại:** manual trên Product
+
+**ADO:** #9145 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9145
+
+---
+
+### L-58 · [Quản trị / Quản lý công đức] Click dấu sao ở cột Bảng vàng làm reload toàn trang — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → Quản lý công đức (`/Admin/Merit/CongDuc/CongDuc`) → click biểu tượng dấu sao ở cột «Bảng vàng».
+
+**Mong đợi:** Cập nhật trạng thái dấu sao tại chỗ (AJAX/fetch), giữ nguyên vị trí cuộn và bộ lọc, không reload toàn trang.
+
+**Thực tế:** Hệ thống reload lại toàn bộ trang.
+
+**Case:** `MANUAL-L-58` · **Chạy lại:** manual trên Product
+
+**ADO:** #9146 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9146
+
+---

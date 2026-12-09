@@ -1,0 +1,89 @@
+URL: about:srcdoc\n\nĐền Kỳ Cùng
+Tiếp nhận công đức
+Chính điện
+· Đổi
+CT
+[Họ tên cộng tác viên]
+Cộng tác viên
+Tạo phiếu công đức
+Mã phiếu CD-0112-0128
+Nói để tự điền phiếu
+Ví dụ: “Gia đình ông Nguyễn Văn An ở Kỳ Lừa, công đức năm trăm nghìn, chuyển khoản, tu bổ di tích.”
+NGƯỜI CÔNG ĐỨC
+Cá nhân / Gia đình
+Tổ chức / Doanh nghiệp
+Ẩn danh
+Họ và tên *
+Địa chỉ / quê quán
+Số điện thoại
+Email
+Nội dung / lời nguyện (không bắt buộc)
+HÌNH THỨC CÔNG ĐỨC
+Tiền mặt
+Chuyển khoản
+Hiện vật
+1
+Hiện vật
+1
+Phân loại *
+Gạo tẻ · kg
+Gạo tẻ · kg
+Gạo nếp · kg
+Dầu thắp · lít
+Lư hương · cái
+Hương (nhang) · bó
+Nến · hộp
+Hoa quả · kg
+Vàng mã · bộ
+Khác
+Tình trạng
+Mới
+Mới
+Đã qua sử dụng – còn tốt
+Cần kiểm tra
+Số lượng *
+kg
+Giá trị ước tính (VND) *
+VND
+2
+Hiện vật
+2
+Phân loại *
+Khác
+Gạo tẻ · kg
+Gạo nếp · kg
+Dầu thắp · lít
+Lư hương · cái
+Hương (nhang) · bó
+Nến · hộp
+Hoa quả · kg
+Vàng mã · bộ
+Khác
+Tình trạng
+Mới
+Mới
+Đã qua sử dụng – còn tốt
+Cần kiểm tra
+Tên hiện vật *
+Đơn vị *
+chiếc
+kg
+lít
+cái
+chiếc
+bộ
+bó
+hộp
+bao
+thùng
+Số lượng *
+chiếc
+Giá trị ước tính (VND) *
+VND
+Thêm hiện vật
+Tổng giá trị ước tính · 2 hiện vật
+6.000.000 VND
+Hiển thị trên Bảng vàng công đức
+Hủy
+Xem trước
+Tạo phiếu & in

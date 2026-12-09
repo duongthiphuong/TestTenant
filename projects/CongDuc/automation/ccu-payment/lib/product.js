@@ -201,18 +201,20 @@ async function createQrDonation(cfg, { amount, donorName, note } = {}) {
   const intentId = json && json.intentId;
   const billId = json && (json.id || json.billId);
   const code = json && json.code;
-  const hasQr = !!(json && json.qrImageBase64);
+  const hasQr = !!(json && (json.qrImageBase64 || json.qrImageUrl));
   const expireAt = json && json.expireAt;
   const transferContent = json && json.transferContent;
   const gotAmount = json && json.amount != null ? Number(json.amount) : null;
   const amountOk = gotAmount == null || gotAmount === Number(wantAmount);
-  const ok =
+  // 2026-12-08 product-QC: confirm-transfer trả intent/id/amount OK nhưng qrImageBase64="" / qrImageUrl=null.
+  // Vẫn cho ok khi đủ intent+bill+amount (+ transferContent) để Pay/Balance chạy; gắn qrMissing.
+  const coreOk =
     res.status >= 200 &&
     res.status < 300 &&
     !!intentId &&
     !!billId &&
-    hasQr &&
     amountOk;
+  const ok = coreOk && (hasQr || !!transferContent);
 
   return {
     ok,
@@ -226,10 +228,13 @@ async function createQrDonation(cfg, { amount, donorName, note } = {}) {
     expectedAmount: wantAmount,
     expireAt,
     hasQr,
+    qrMissing: ok && !hasQr,
     transferContent,
     entry: cfg.entryPath || '/tiep-nhan-cong-duc',
     reason: ok
-      ? undefined
+      ? hasQr
+        ? undefined
+        : 'QR image empty — tiếp tục bằng intent/transferContent (product gap 2026-12-08)'
       : `confirm-transfer invalid: status=${res.status} intent=${!!intentId} id=${!!billId} qr=${hasQr} amountOk=${amountOk}`,
     text: text.slice(0, 200),
   };

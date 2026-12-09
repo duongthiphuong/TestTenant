@@ -1,0 +1,80 @@
+imeeting-qc.qchub.vn/.env -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/.git/HEAD -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/.git/config -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/swagger -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/swagger/index.html -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/swagger/v1/swagger.json -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/api/swagger -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/api-docs -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/openapi.json -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/docs -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/redoc -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/backup.zip -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/backup.sql -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/db.sql -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/web.config -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/appsettings.json -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/appsettings.Development.json -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/.DS_Store -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/server-status -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/robots.txt -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/sitemap.xml -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/.well-known/openid-configuration -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/connect/.well-known/jwks -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/health -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/healthz -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/api/health -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/metrics -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/elmah.axd -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/hangfire -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/Files -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/uploads/ -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/assets/ -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/wwwroot/ -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/api/abp/api-definition -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/api/abp/api-definition?includeTypes=false -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/Error -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/Error?httpStatusCode=500 -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/Account/Login.map -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/bin/ -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting-qc.qchub.vn/logs/ -> 200 text/html; charset=utf-8 14829 | <!doctype html> <html lang="vi">   <head>     <meta charset=
+imeeting.qchub.vn/.env -> 302  0 | 
+imeeting.qchub.vn/.git/HEAD -> 302  0 | 
+imeeting.qchub.vn/.git/config -> 302  0 | 
+imeeting.qchub.vn/swagger -> 302  0 | 
+imeeting.qchub.vn/swagger/index.html -> 302  0 | 
+imeeting.qchub.vn/swagger/v1/swagger.json -> 302  0 | 
+imeeting.qchub.vn/api/swagger -> 302  0 | 
+imeeting.qchub.vn/api-docs -> 302  0 | 
+imeeting.qchub.vn/openapi.json -> 302  0 | 
+imeeting.qchub.vn/docs -> 302  0 | 
+imeeting.qchub.vn/redoc -> 302  0 | 
+imeeting.qchub.vn/backup.zip -> 302  0 | 
+imeeting.qchub.vn/backup.sql -> 302  0 | 
+imeeting.qchub.vn/db.sql -> 302  0 | 
+imeeting.qchub.vn/web.config -> 302  0 | 
+imeeting.qchub.vn/appsettings.json -> 302  0 | 
+imeeting.qchub.vn/appsettings.Development.json -> 302  0 | 
+imeeting.qchub.vn/.DS_Store -> 302  0 | 
+imeeting.qchub.vn/server-status -> 302  0 | 
+imeeting.qchub.vn/robots.txt -> 302  0 | 
+imeeting.qchub.vn/sitemap.xml -> 302  0 | 
+imeeting.qchub.vn/.well-known/openid-configuration -> 200 application/json;charset=UTF-8 2728 | {   "issuer": "https://imeeting.qchub.vn/",   "authorization
+imeeting.qchub.vn/connect/.well-known/jwks -> 302  0 | 
+imeeting.qchub.vn/health -> 302  0 | 
+imeeting.qchub.vn/healthz -> 302  0 | 
+imeeting.qchub.vn/api/health -> 302  0 | 
+imeeting.qchub.vn/metrics -> 302  0 | 
+imeeting.qchub.vn/elmah.axd -> 302  0 | 
+imeeting.qchub.vn/hangfire -> 302  0 | 
+imeeting.qchub.vn/Files -> 302  0 | 
+imeeting.qchub.vn/uploads/ -> 302  0 | 
+imeeting.qchub.vn/assets/ -> 302  0 | 
+imeeting.qchub.vn/wwwroot/ -> 302  0 | 
+imeeting.qchub.vn/api/abp/api-definition -> 302  0 | 
+imeeting.qchub.vn/api/abp/api-definition?includeTypes=false -> 302  0 | 
+imeeting.qchub.vn/Error -> 500 text/html; charset=utf-8 23192 |   <!DOCTYPE html>  <html lang="vi" dir="">    <head>        
+imeeting.qchub.vn/Error?httpStatusCode=500 -> 500 text/html; charset=utf-8 23330 |   <!DOCTYPE html>  <html lang="vi" dir="">    <head>        
+imeeting.qchub.vn/Account/Login.map -> 302  0 | 
+imeeting.qchub.vn/bin/ -> 302  0 | 
+imeeting.qchub.vn/logs/ -> 302  0 | 

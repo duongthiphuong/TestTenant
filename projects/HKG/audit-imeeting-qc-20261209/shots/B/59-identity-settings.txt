@@ -1,0 +1,2 @@
+GET /api/abp/application-configuration (cả ẩn danh): [pw] RequiredLength=6; Lockout 5 lần/300s; Captcha login=false; PreventEmailEnumeration=false; Idle.Enabled=False; TwoFactor Optional; PreventConcurrentLogin=Disabled.
+POST /api/identity/users mật khẩu yếu -> HTTP 403 (đúng ra 400) kèm thông điệp chính sách; trùng username/email -> 403.

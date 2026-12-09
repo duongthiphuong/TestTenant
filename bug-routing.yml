@@ -9,7 +9,7 @@
 # | MTTQ    | Portal      | log chung board Portal (theo quy ước team) |
 # | HKG     | eCabinet    | https://dev.azure.com/bpn25106/eCabinet |
 # | DiGo    | GovServices-Platform | https://dev.azure.com/bpn25106/GovServices-Platform |
-# | CongDuc | FILL_ME (Q-CONGDUC-08) | UAT https://congduclangson.ddns.net/ |
+# | CongDuc | Portal (Portal Merit) | Product https://congduc-qc.qchub.vn/ — Q-CONGDUC-08 chốt 2026-12-08 |
 #
 # PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
 #
@@ -72,11 +72,13 @@ routes:
       - digital-gov
       - thon-ban-so
 
+  # Chốt 2026-12-08 (Q-CONGDUC-08): log board Portal, Area Portal\Portal Merit.
   CongDuc:
     repoRoot: projects/CongDuc
-    adoProject: FILL_ME
-    adoTeam: ""
+    adoProject: Portal
+    adoTeam: Portal Team
     workItemType: Issue
+    areaPath: Portal\Portal Merit
     bugListFile: projects/CongDuc/defects/BUG-LIST.md
     aliases:
       - congduc

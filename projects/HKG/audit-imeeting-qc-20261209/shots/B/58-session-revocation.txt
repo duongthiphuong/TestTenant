@@ -1,0 +1,5 @@
+testqc.session: logout UI -> /connect/revocation + endsession; access token cũ -> 401, refresh token -> invalid_grant (PASS).
+Admin khóa tài khoản -> access token 401, refresh SessionExpired (PASS).
+Admin đổi mật khẩu (PUT /api/identity/users/{id}/change-[pw] 204) -> access token cũ vẫn 200; refresh-token cũ vẫn đổi được token mới (HTTP 200) (FAIL).
+Token OIDC (access+refresh+id_token) lưu trong localStorage key oidc.user:https://imeeting.qchub.vn:qc-react-app.
+Cookie .AspNetCore.Antiforgery.* và .AspNetCore.Mvc.CookieTempDataProvider trên imeeting.qchub.vn không có cờ Secure.

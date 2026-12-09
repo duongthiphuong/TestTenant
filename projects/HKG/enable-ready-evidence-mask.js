@@ -1,1 +1,0 @@
-﻿const fs=require('fs'),p=require('path');const f=p.join(__dirname,'execute-ready-wave5-queue.js');let s=fs.readFileSync(f,'utf8');s=s.replace("['--use-system-ca',p.join(__dirname,job.runner)","['--use-system-ca','--require',p.join(__dirname,'readiness-safe-evidence.js'),p.join(__dirname,job.runner)");fs.writeFileSync(f,s);

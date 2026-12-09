@@ -1,0 +1,446 @@
+[
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "3\nCổng thông tin\n",
+    "className": "cds-reset group/btn isolate inline-flex items-center justify"
+  },
+  {
+    "tag": "SPAN",
+    "role": "radio",
+    "text": "",
+    "className": "cds-reset relative z-[1] inline-flex h-full items-center jus"
+  },
+  {
+    "tag": "SPAN",
+    "role": "radio",
+    "text": "",
+    "className": "cds-reset relative z-[1] inline-flex h-full items-center jus"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "relative inline-flex shrink-0 rounded align-top outline-none"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "relative inline-flex shrink-0 rounded align-top outline-none"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex shrink-0 it"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "10%\n",
+    "className": "relative inline-flex shrink-0 rounded align-top outline-none"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "10%\n",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n\nPLAY",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "\nPLAY",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n\n\nPLAY",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "\nPLAY",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n\n",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tra cứu công đức – Kết quả (hi-fi)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tin tức – Danh sách (hi-fi)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n\nPLAY",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "\nPLAY",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tin tức – Chi tiết (hi-fi)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n\nPLAY",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "\nPLAY",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tin tức – Chi tiết bài đăng (hi-fi)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n\nPLAY",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "\nPLAY",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tin tức – Danh sách (mobile)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tin tức – Chi tiết (mobile)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "SPAN",
+    "role": "button",
+    "text": "Tin tức – Chi tiết bài đăng (mobile)",
+    "className": "peer -ms-1 min-w-[min(4.25rem,100%_+_5px)] truncate rounded-"
+  },
+  {
+    "tag": "DIV",
+    "role": null,
+    "text": "\n\n",
+    "className": "ml-auto flex shrink-0 items-center gap-1.5"
+  },
+  {
+    "tag": "SPAN",
+    "role": null,
+    "text": "",
+    "className": "inline-flex rounded outline-none focus-visible:outline-hidde"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  },
+  {
+    "tag": "BUTTON",
+    "role": null,
+    "text": "",
+    "className": "cds-reset group/btn relative isolate inline-flex items-cente"
+  }
+]

@@ -1,0 +1,43 @@
+URL: about:srcdoc\n\nĐền Kỳ Cùng
+Tiếp nhận công đức
+Chính điện
+· Đổi
+CT
+[Họ tên cộng tác viên]
+Cộng tác viên
+Tạo phiếu công đức
+Mã phiếu CD-0112-0128
+Nói để tự điền phiếu
+Ví dụ: “Gia đình ông Nguyễn Văn An ở Kỳ Lừa, công đức năm trăm nghìn, chuyển khoản, tu bổ di tích.”
+NGƯỜI CÔNG ĐỨC
+Cá nhân / Gia đình
+Tổ chức / Doanh nghiệp
+Ẩn danh
+Họ và tên *
+Địa chỉ / quê quán
+Số điện thoại
+Email
+Nội dung / lời nguyện (không bắt buộc)
+HÌNH THỨC CÔNG ĐỨC
+Tiền mặt
+Chuyển khoản
+Hiện vật
+Hình thức tiền mặt *
+VND
+Việt Nam đồng
+Số tiền (VND) *
+VND
+100.000
+200.000
+500.000
+1.000.000
+2.000.000
+Tiền khách đưa (VND)
+VND
+Tiền trả lại
+300.000
+VND
+Hiển thị trên Bảng vàng công đức
+Hủy
+Xem trước
+Tạo phiếu & in

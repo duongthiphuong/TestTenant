@@ -1,0 +1,15 @@
+HTTP/2 200 
+alt-svc: h3=":8443"; ma=2592000
+cache-control: no-cache, no-store
+content-security-policy: object-src 'none'; form-action 'self' https:; frame-ancestors 'self'
+content-type: text/html; charset=utf-8
+date: Wed, 09 Dec 2026 04:27:49 GMT
+pragma: no-cache
+set-cookie: .AspNetCore.Antiforgery.7kLcFU8qVdg=[masked]; path=/; samesite=strict; httponly
+set-cookie: XSRF-TOKEN=[masked]; expires=Sat, 06 Dec 2036 04:27:50 GMT; path=/; secure; samesite=none
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-correlation-id: 9166b044d7a34936ad3deeea6076c921
+x-frame-options: SAMEORIGIN
+x-xss-protection: 1; mode=block
+

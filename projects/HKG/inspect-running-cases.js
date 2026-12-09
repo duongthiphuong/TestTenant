@@ -1,1 +1,0 @@
-﻿const d=require('./results/readiness-20261015/investigation.json');for(const id of ['HKG_SDC_96','HKG_VDP_39','HKG_VDP_70']){const c=d.unknown.find(c=>c.id===id);if(c)console.log(id,c.title+'\n'+c.steps.slice(0,1000)+'\n'+c.expected.slice(0,450));}

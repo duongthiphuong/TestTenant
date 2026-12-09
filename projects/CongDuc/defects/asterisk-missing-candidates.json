@@ -1,0 +1,1129 @@
+[
+  {
+    "page": "doi-soat-ket",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+    "field": "Số tiền đếm trong két",
+    "html": "<label>Số tiền đếm trong két</label>",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "doi-soat-ket",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+    "field": "Người xác nhận (tuỳ chọn)",
+    "html": "<label>Người xác nhận (tuỳ chọn)</label>",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "doi-soat-ket",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+    "field": "Ghi chú / lý do lệch",
+    "html": "<label>Ghi chú / lý do lệch</label>",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "loai-hien-vat / + Thêm loại hiện vật",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/HienVat",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                        Hiển thị\n                        <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-chi / Lập phiếu chi",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Chi",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                        Hiển thị\n                        <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                        Hiển thị\n                        <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I49MXEGW5X3 + 11.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I16",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"fe6f1e3b-b415-4e89-9459-b9e4af16e90a\" data-date=\"2026-12-08\" data-search=\"164t4i49mxegw5x3 ct den:thanh toan qr-1796719976591-vu1-i16 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I48MXEGW5BH + 14.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I10",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"58cb8213-0715-47e3-ae17-1b84d6c81a6d\" data-date=\"2026-12-08\" data-search=\"164t4i48mxegw5bh ct den:thanh toan qr-1796719976591-vu4-i10 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I47MXEGW4PE + 12.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I7",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c6143415-a9cb-4345-9f85-c291748b92a1\" data-date=\"2026-12-08\" data-search=\"164t4i47mxegw4pe ct den:thanh toan qr-1796719976591-vu2-i7 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I46MXEGW45M + 15.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"cfd2fdf8-5d78-4e1f-ad5f-20822c8f5f26\" data-date=\"2026-12-08\" data-search=\"164t4i46mxegw45m ct den:thanh toan qr-1796719976591-vu5-i4 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I45MXEGW3LT + 13.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I12",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"93f6b146-8b75-4c17-abaa-35e7edf480c4\" data-date=\"2026-12-08\" data-search=\"164t4i45mxegw3lt ct den:thanh toan qr-1796719976591-vu3-i12 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I45MXEGUYMR + 14.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I9",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d6e8ce86-3f2a-4c1c-b924-1ad735122693\" data-date=\"2026-12-08\" data-search=\"164t2i45mxeguymr ct den:thanh toan qr-1796719976591-vu4-i9 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I44MXEGUY0B + 12.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I6",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"862dbf45-fb3c-40b4-aeb6-733cb4b25f4b\" data-date=\"2026-12-08\" data-search=\"164t2i44mxeguy0b ct den:thanh toan qr-1796719976591-vu2-i6 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I42MXEGUXH8 + 15.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b143d539-11db-42ec-8708-c70b17c0d197\" data-date=\"2026-12-08\" data-search=\"164t3i42mxeguxh8 ct den:thanh toan qr-1796719976591-vu5-i3 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I43MXEGUXGI + 15.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"ce6dc11f-cf98-4271-9d48-7b0e408bf4a3\" data-date=\"2026-12-08\" data-search=\"164t2i43mxeguxgi ct den:thanh toan qr-1796719976591-vu5-i3 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I39MXEGUWXM + 13.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I11",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"9e1d4a87-9f5c-4a46-80a9-fa575686694f\" data-date=\"2026-12-08\" data-search=\"164t5i39mxeguwxm ct den:thanh toan qr-1796719976591-vu3-i11 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I41MXEGUWWK + 13.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I11",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"29e3a720-f33a-4151-b5fb-a8d474e5b20d\" data-date=\"2026-12-08\" data-search=\"164t3i41mxeguwwk ct den:thanh toan qr-1796719976591-vu3-i11 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I42MXEGUWWK + 13.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I11",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"70d210a2-270a-4460-8ae7-13c3e1f43b46\" data-date=\"2026-12-08\" data-search=\"164t2i42mxeguwwk ct den:thanh toan qr-1796719976591-vu3-i11 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I38MXEGUWCX + 11.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I14",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"9f384265-a821-4f57-9710-e984da7fb5c8\" data-date=\"2026-12-08\" data-search=\"164t5i38mxeguwcx ct den:thanh toan qr-1796719976591-vu1-i14 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I41MXEGUWBR + 11.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I14",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"db81a3de-5693-44cf-8db9-2148dcea02c0\" data-date=\"2026-12-08\" data-search=\"164t2i41mxeguwbr ct den:thanh toan qr-1796719976591-vu1-i14 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I40MXEGUWB3 + 11.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I14",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b69716b1-ee62-4117-8ff9-005ec44d2149\" data-date=\"2026-12-08\" data-search=\"164t3i40mxeguwb3 ct den:thanh toan qr-1796719976591-vu1-i14 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I37MXEGUVQO + 14.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I8",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"db19070b-c5fd-42e3-a2d7-a0f35fa62d31\" data-date=\"2026-12-08\" data-search=\"164t5i37mxeguvqo ct den:thanh toan qr-1796719976591-vu4-i8 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I40MXEGUVP2 + 14.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I8",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"61bb348a-0e9f-4adf-b29b-e18be3fb9f22\" data-date=\"2026-12-08\" data-search=\"164t2i40mxeguvp2 ct den:thanh toan qr-1796719976591-vu4-i8 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I39MXEGUVNO + 14.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I8",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"6b8e80bb-4c8a-49f9-8c9d-d93d9ad0a4a3\" data-date=\"2026-12-08\" data-search=\"164t3i39mxeguvno ct den:thanh toan qr-1796719976591-vu4-i8 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I39MXEGUV2J + 12.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"112cc5e1-dcac-48f9-8c96-7de5a131ab10\" data-date=\"2026-12-08\" data-search=\"164t2i39mxeguv2j ct den:thanh toan qr-1796719976591-vu2-i5 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I38MXEGUV1X + 12.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"3af4166d-2dc2-41ed-81ee-8a4fb6bc15ac\" data-date=\"2026-12-08\" data-search=\"164t3i38mxeguv1x ct den:thanh toan qr-1796719976591-vu2-i5 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I38MXEGUUH1 + 15.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"a6b97f9a-4b28-4520-adfb-32fdf66a4354\" data-date=\"2026-12-08\" data-search=\"164t2i38mxeguuh1 ct den:thanh toan qr-1796719976591-vu5-i2 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I37MXEGUUGD + 15.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"87c20576-4abe-4807-b95d-49d40e1eca71\" data-date=\"2026-12-08\" data-search=\"164t3i37mxeguugd ct den:thanh toan qr-1796719976591-vu5-i2 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I37MXEGUTUS + 13.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I10",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"fa42cca6-3d92-4913-87a3-b4d14d25c620\" data-date=\"2026-12-08\" data-search=\"164t2i37mxegutus ct den:thanh toan qr-1796719976591-vu3-i10 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I36MXEGUTUD + 13.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I10",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"bf473625-07e3-44c5-82fa-80a2c53e79c3\" data-date=\"2026-12-08\" data-search=\"164t3i36mxegutud ct den:thanh toan qr-1796719976591-vu3-i10 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I36MXEGUT9E + 11.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I13",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"762ca52e-5e99-4efe-9239-7175c45d17c2\" data-date=\"2026-12-08\" data-search=\"164t2i36mxegut9e ct den:thanh toan qr-1796719976591-vu1-i13 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I35MXEGUT8M + 11.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I13",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"40cb63b0-1fcd-4ecf-9385-ac71e086d1e7\" data-date=\"2026-12-08\" data-search=\"164t3i35mxegut8m ct den:thanh toan qr-1796719976591-vu1-i13 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I35MXEGUSM8 + 14.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I7",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"9b8eed57-6de6-47a5-8d9f-cbd075ef7a7c\" data-date=\"2026-12-08\" data-search=\"164t2i35mxegusm8 ct den:thanh toan qr-1796719976591-vu4-i7 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T3I34MXEGUSM1 + 14.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I7",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"1edf6361-8368-4503-ad38-b102baf9739a\" data-date=\"2026-12-08\" data-search=\"164t3i34mxegusm1 ct den:thanh toan qr-1796719976591-vu4-i7 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I34MXEGUS0W + 12.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"9b08eeef-2025-4303-9620-7cfa0c70fcc8\" data-date=\"2026-12-08\" data-search=\"164t2i34mxegus0w ct den:thanh toan qr-1796719976591-vu2-i4 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I33MXEGUREB + 15.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"3ffa0173-fdf8-4982-ba57-e9a88994951c\" data-date=\"2026-12-08\" data-search=\"164t2i33mxegureb ct den:thanh toan qr-1796719976591-vu5-i1 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I32MXEGUQSG + 13.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I9",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e08cc2f5-5530-47e5-ba3b-f8220b47661c\" data-date=\"2026-12-08\" data-search=\"164t2i32mxeguqsg ct den:thanh toan qr-1796719976591-vu3-i9 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I31MXEGUQ6N + 11.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I12",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"eaf43641-92c1-47e5-be55-0a21d513881d\" data-date=\"2026-12-08\" data-search=\"164t2i31mxeguq6n ct den:thanh toan qr-1796719976591-vu1-i12 vie",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I30MXEGUPK4 + 14.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I6",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"f0d84c34-b5d4-4724-ab6b-be68c116a55d\" data-date=\"2026-12-08\" data-search=\"164t2i30mxegupk4 ct den:thanh toan qr-1796719976591-vu4-i6 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I29MXEGUOZH + 12.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"91d82a73-d689-4c79-ba3c-3fd934c3394e\" data-date=\"2026-12-08\" data-search=\"164t2i29mxeguozh ct den:thanh toan qr-1796719976591-vu2-i3 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I28MXEGUOFP + 15.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU5-I0",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c458ed2c-584d-4b2f-9a51-363a9662193d\" data-date=\"2026-12-08\" data-search=\"164t2i28mxeguofp ct den:thanh toan qr-1796719976591-vu5-i0 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I17MXEGU58A + 12.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e52cc4cd-e58f-437b-9dc4-3c276f9b5395\" data-date=\"2026-12-08\" data-search=\"164t5i17mxegu58a ct den:thanh toan qr-1796719976591-vu2-i1 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I20MXEGU57Y + 12.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"a3d24bda-89c5-4c6a-ad84-64ef0b1ff93e\" data-date=\"2026-12-08\" data-search=\"164t2i20mxegu57y ct den:thanh toan qr-1796719976591-vu2-i1 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I16MXEGU4LT + 11.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I9",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c5870cf3-841f-472c-a8dc-a7d12822f3c3\" data-date=\"2026-12-08\" data-search=\"164t5i16mxegu4lt ct den:thanh toan qr-1796719976591-vu1-i9 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I19MXEGU4L5 + 11.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I9",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"44adf329-358f-43d2-a619-a23aeae50b2d\" data-date=\"2026-12-08\" data-search=\"164t2i19mxegu4l5 ct den:thanh toan qr-1796719976591-vu1-i9 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I15MXEGU3ZI + 13.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I6",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"81968983-48cd-4d9e-a2f4-3963ad67daa5\" data-date=\"2026-12-08\" data-search=\"164t5i15mxegu3zi ct den:thanh toan qr-1796719976591-vu3-i6 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I18MXEGU3Z6 + 13.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I6",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"07d6912e-baf2-485e-9a96-9912160ae185\" data-date=\"2026-12-08\" data-search=\"164t2i18mxegu3z6 ct den:thanh toan qr-1796719976591-vu3-i6 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I14MXEGU3DL + 14.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d4cff95b-d7d3-44b1-8ce4-d2e4186e6bda\" data-date=\"2026-12-08\" data-search=\"164t5i14mxegu3dl ct den:thanh toan qr-1796719976591-vu4-i3 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I17MXEGU3CY + 14.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"3dce4603-b3c7-4b20-bcb5-d729ff9f1fc0\" data-date=\"2026-12-08\" data-search=\"164t2i17mxegu3cy ct den:thanh toan qr-1796719976591-vu4-i3 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I13MXEGU2R2 + 12.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I0",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"8d3a8dcc-6c72-45f2-8a7e-776d819849f1\" data-date=\"2026-12-08\" data-search=\"164t5i13mxegu2r2 ct den:thanh toan qr-1796719976591-vu2-i0 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I16MXEGU2R2 + 12.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU2-I0",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"7667fa72-87b8-472c-a34f-3939987a22b9\" data-date=\"2026-12-08\" data-search=\"164t2i16mxegu2r2 ct den:thanh toan qr-1796719976591-vu2-i0 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I15MXEGU257 + 11.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I8",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"822a81da-f881-410a-8d1b-ec15ef066afc\" data-date=\"2026-12-08\" data-search=\"164t2i15mxegu257 ct den:thanh toan qr-1796719976591-vu1-i8 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I12MXEGU24W + 11.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I8",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b3ca56ee-d182-4c46-863c-9752e207d17c\" data-date=\"2026-12-08\" data-search=\"164t5i12mxegu24w ct den:thanh toan qr-1796719976591-vu1-i8 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I14MXEGU1HD + 13.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"6d1d8fb5-7016-4ef2-b0d8-9b67f66a83f2\" data-date=\"2026-12-08\" data-search=\"164t2i14mxegu1hd ct den:thanh toan qr-1796719976591-vu3-i5 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I11MXEGU1D8 + 13.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"ea499150-8fe2-48aa-908b-c2cbde59774e\" data-date=\"2026-12-08\" data-search=\"164t5i11mxegu1d8 ct den:thanh toan qr-1796719976591-vu3-i5 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I13MXEGU0RX + 14.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"ab209b34-9d7d-4386-8cba-4b4a6bf63ef5\" data-date=\"2026-12-08\" data-search=\"164t2i13mxegu0rx ct den:thanh toan qr-1796719976591-vu4-i2 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I11MXEGU0RB + 14.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d40a3773-5192-45f0-967d-cb4b32165553\" data-date=\"2026-12-08\" data-search=\"164t4i11mxegu0rb ct den:thanh toan qr-1796719976591-vu4-i2 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T2I12MXEGTZVV + 11.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I7",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"bb5ebab2-d37f-4875-aa48-a5dd4121f65e\" data-date=\"2026-12-08\" data-search=\"164t2i12mxegtzvv ct den:thanh toan qr-1796719976591-vu1-i7 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I10MXEGTZVB + 11.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I7",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c48413fe-f036-4551-8d0c-93de4800bcbf\" data-date=\"2026-12-08\" data-search=\"164t4i10mxegtzvb ct den:thanh toan qr-1796719976591-vu1-i7 viet",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T5I8MXEGTZAH + 13.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c88def1e-5ec8-4d24-ad23-7c310a4d0cf2\" data-date=\"2026-12-08\" data-search=\"164t5i8mxegtzah ct den:thanh toan qr-1796719976591-vu3-i4 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I9MXEGTZ93 + 13.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"ebc8afc7-14c5-4d02-ba43-f7e3cf2d78d1\" data-date=\"2026-12-08\" data-search=\"164t4i9mxegtz93 ct den:thanh toan qr-1796719976591-vu3-i4 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I8MXEGTYO3 + 14.100 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"0e335d90-9306-4429-b41b-e8fce0cbb89e\" data-date=\"2026-12-08\" data-search=\"164t4i8mxegtyo3 ct den:thanh toan qr-1796719976591-vu4-i1 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I7MXEGTY24 + 11.600 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I6",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"9e04de84-8d75-47cf-9111-25dc61e2fea7\" data-date=\"2026-12-08\" data-search=\"164t4i7mxegty24 ct den:thanh toan qr-1796719976591-vu1-i6 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I6MXEGTXG5 + 13.300 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"812afb77-0d57-4ad8-a508-0741b537be8f\" data-date=\"2026-12-08\" data-search=\"164t4i6mxegtxg5 ct den:thanh toan qr-1796719976591-vu3-i3 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I5MXEGTWV5 + 14.000 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU4-I0",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"799914a6-da47-451d-99b3-3e37f6273d1c\" data-date=\"2026-12-08\" data-search=\"164t4i5mxegtwv5 ct den:thanh toan qr-1796719976591-vu4-i0 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I4MXEGTWAC + 11.500 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"7edf7388-9d1a-42d4-a507-0c2be065a80b\" data-date=\"2026-12-08\" data-search=\"164t4i4mxegtwac ct den:thanh toan qr-1796719976591-vu1-i5 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I3MXEGTVO3 + 13.200 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU3-I2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"91fc120d-f664-4190-83fd-ea5c38361ae4\" data-date=\"2026-12-08\" data-search=\"164t4i3mxegtvo3 ct den:thanh toan qr-1796719976591-vu3-i2 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T4I2MXEGTV22 + 11.400 đ VietinBank · 116002680669 · CT DEN:Thanh toan QR-1796719976591-VU1-I4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"fb5b54a1-bbb0-4047-bfdd-f9795021702f\" data-date=\"2026-12-08\" data-search=\"164t4i2mxegtv22 ct den:thanh toan qr-1796719976591-vu1-i4 vieti",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · 164T031DE39453F8 + 10.000 đ VietinBank · 116002680669 · CT DEN:PENNY TEST QR",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"989ab6fa-84b4-4379-b70c-93d8a60a62a5\" data-date=\"2026-12-08\" data-search=\"164t031de39453f8 ct den:penny test qr vietinbank · 116002680669",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 08/12/2026 · FTE9B0AFEBA879 + 51.863 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261208082508-n0b6iy-VU004-A4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d16a52f4-ffae-483c-ae59-323b2f642ef9\" data-date=\"2026-12-08\" data-search=\"fte9b0afeba879 qa-autotest-pay-ccu-r20261208082508-n0b6iy-vu004",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTD45BEA5B1E18 + 50.000 đ VietinBank · 116002680669 · CHUYEN TIEN CONG DUC",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"650537a7-92f2-440b-b427-6f29a31d8c63\" data-date=\"2026-12-07\" data-search=\"ftd45bea5b1e18 chuyen tien cong duc vietinbank · 116002680669 5",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT6CCD61BCEEC1 + 50.000 đ VietinBank · 116002680669 · CHUYEN TIEN CONG DUC",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b5493a2a-c594-4735-86c5-4178daf35fe2\" data-date=\"2026-12-07\" data-search=\"ft6ccd61bceec1 chuyen tien cong duc vietinbank · 116002680669 5",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT3F3ED850D171 + 50.000 đ VietinBank · 116002680669 · CHUYEN TIEN CONG DUC",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"bb4dc1d3-eadc-4d6b-a1a3-51d88bfa0b7a\" data-date=\"2026-12-07\" data-search=\"ft3f3ed850d171 chuyen tien cong duc vietinbank · 116002680669 5",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164T5B83B0AC47E6 + 29.624 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070022825",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d8059eae-c353-4277-8584-fe36491098f8\" data-date=\"2026-12-07\" data-search=\"164t5b83b0ac47e6 ct den:thanh toan cgl070022825 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TB33E89BB3403 + 73.128 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070022824",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"fbeb63ef-765b-4d55-a744-6b9f7cbc7aab\" data-date=\"2026-12-07\" data-search=\"164tb33e89bb3403 ct den:thanh toan cgl070022824 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164T632920A2264F + 73.128 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070022823",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b27df1ae-bc9b-4b11-b60c-22e2e26c1be4\" data-date=\"2026-12-07\" data-search=\"164t632920a2264f ct den:thanh toan cgl070022823 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164T0A3EDE726276 + 73.128 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070022822",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"497809e0-1df2-47a8-a802-95d0d3b345eb\" data-date=\"2026-12-07\" data-search=\"164t0a3ede726276 ct den:thanh toan cgl070022822 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT1CE5435555E7 + 13.131 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207120541-lxufyk-VU004-A4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e288458d-8030-4f21-92ce-743d87072b3e\" data-date=\"2026-12-07\" data-search=\"ft1ce5435555e7 qa-autotest-pay-ccu-r20261207120541-lxufyk-vu004",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TB61ACCA9D534 + 66.175 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070022818",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"6a5d5f5c-95ba-4902-8386-1e798b90d05f\" data-date=\"2026-12-07\" data-search=\"164tb61acca9d534 ct den:thanh toan cgl070022818 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTCCB36559C847 + 70.731 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115936-3yn64c-VU000-um2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"6e2d5e6c-ef6e-426d-9f11-5f960a74cb91\" data-date=\"2026-12-07\" data-search=\"ftccb36559c847 qa-autotest-pay-ccu-r20261207115936-3yn64c-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTD003F4843351 + 70.731 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115936-3yn64c-VU000-um2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"769e9910-d9ec-47b7-94cd-170446587029\" data-date=\"2026-12-07\" data-search=\"ftd003f4843351 qa-autotest-pay-ccu-r20261207115936-3yn64c-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTD818638CA410 + 70.748 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115936-3yn64c-VU001-um2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e9958c4c-4e4b-46d2-bd21-018fa3b11fed\" data-date=\"2026-12-07\" data-search=\"ftd818638ca410 qa-autotest-pay-ccu-r20261207115936-3yn64c-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTEA0ACD4CEA18 + 36.492 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115919-kf0lcu-VU000-um1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"bbf7b097-005c-4148-981c-54402d465461\" data-date=\"2026-12-07\" data-search=\"ftea0acd4cea18 qa-autotest-pay-ccu-r20261207115919-kf0lcu-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT8A8F329479A4 + 36.492 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115919-kf0lcu-VU000-um1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"3eba60f3-1c2a-4c45-a9c4-828591eedbfd\" data-date=\"2026-12-07\" data-search=\"ft8a8f329479a4 qa-autotest-pay-ccu-r20261207115919-kf0lcu-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT73773C23DA6E + 17.089 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115859-8mdqky-VU001-ck2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"72973693-2c17-4135-96d5-78a2210da423\" data-date=\"2026-12-07\" data-search=\"ft73773c23da6e qa-autotest-pay-ccu-r20261207115859-8mdqky-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT9C7B46EA27E5 + 17.072 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115859-8mdqky-VU000-ck2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"8d58dfe8-c51d-4384-adf8-aadc73e0a5ec\" data-date=\"2026-12-07\" data-search=\"ft9c7b46ea27e5 qa-autotest-pay-ccu-r20261207115859-8mdqky-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTAEA085CFEDB7 + 17.089 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115859-8mdqky-VU001-ck2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"28c3e478-c342-40f5-b368-842f29291e8a\" data-date=\"2026-12-07\" data-search=\"ftaea085cfedb7 qa-autotest-pay-ccu-r20261207115859-8mdqky-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTFEA35683602B + 38.179 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115842-xx2lwj-VU000-ck1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"df8d816f-e793-4d81-8e69-28efac572431\" data-date=\"2026-12-07\" data-search=\"ftfea35683602b qa-autotest-pay-ccu-r20261207115842-xx2lwj-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT06BCAE79B8AD + 38.179 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207115842-xx2lwj-VU000-ck1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"f6f63a87-b076-465e-8d66-9525ee6efa4f\" data-date=\"2026-12-07\" data-search=\"ft06bcae79b8ad qa-autotest-pay-ccu-r20261207115842-xx2lwj-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164T338AFE2659C0 + 75.419 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070021333",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d19d470e-1ade-47d0-b875-a8fd867faaec\" data-date=\"2026-12-07\" data-search=\"164t338afe2659c0 ct den:thanh toan cgl070021333 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT88538DDD1CFF + 69.692 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207105840-ngs1u9-VU004-A4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"4b1a2d61-859f-486b-9cca-95a30c2c8e77\" data-date=\"2026-12-07\" data-search=\"ft88538ddd1cff qa-autotest-pay-ccu-r20261207105840-ngs1u9-vu004",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TAC30B73CF279 + 54.320 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070021327",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"071974ac-f60f-4c65-8c82-39fc18d4371c\" data-date=\"2026-12-07\" data-search=\"164tac30b73cf279 ct den:thanh toan cgl070021327 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTADED4A01E265 + 81.569 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207091103-qfhuzd-VU000-um2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b191882e-74c7-4b7b-8879-ca230d09f7a3\" data-date=\"2026-12-07\" data-search=\"ftaded4a01e265 qa-autotest-pay-ccu-r20261207091103-qfhuzd-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT5A407C638F44 + 81.586 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207091103-qfhuzd-VU001-um2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"a2e366eb-dc89-4299-9af4-3a92293835b4\" data-date=\"2026-12-07\" data-search=\"ft5a407c638f44 qa-autotest-pay-ccu-r20261207091103-qfhuzd-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT45A2B8E93985 + 36.833 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207091046-8altsl-VU000-um1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"83bebf0d-e873-4895-85ce-f75099ec93fc\" data-date=\"2026-12-07\" data-search=\"ft45a2b8e93985 qa-autotest-pay-ccu-r20261207091046-8altsl-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTE6D0BF75EAC5 + 36.833 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207091046-8altsl-VU000-um1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"2896963b-cdc0-48cd-a3e4-4f57c05edc6f\" data-date=\"2026-12-07\" data-search=\"fte6d0bf75eac5 qa-autotest-pay-ccu-r20261207091046-8altsl-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTAADDA4AFA26E + 80.441 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090912-ab7rj1-VU000-um1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"f1d9d9d8-4281-4a52-8cc1-3b2311d0c511\" data-date=\"2026-12-07\" data-search=\"ftaadda4afa26e qa-autotest-pay-ccu-r20261207090912-ab7rj1-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT6F42A9CB8BD5 + 80.441 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090912-ab7rj1-VU000-um1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"15c6c1d6-ee6a-4c38-9553-95a28b582651\" data-date=\"2026-12-07\" data-search=\"ft6f42a9cb8bd5 qa-autotest-pay-ccu-r20261207090912-ab7rj1-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT26046B2AA3EF + 18.147 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090542-t7123z-VU001-ck2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"04ada48d-ddb4-4e5b-a352-019f8b008fe4\" data-date=\"2026-12-07\" data-search=\"ft26046b2aa3ef qa-autotest-pay-ccu-r20261207090542-t7123z-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT64FE2004A9E4 + 18.130 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090542-t7123z-VU000-ck2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"dc689d75-d239-4bbb-8628-0ba00b47e674\" data-date=\"2026-12-07\" data-search=\"ft64fe2004a9e4 qa-autotest-pay-ccu-r20261207090542-t7123z-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT9A94CC6A19E8 + 18.147 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090542-t7123z-VU001-ck2",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"34d13703-d3be-46bd-aa1a-af874c2356f4\" data-date=\"2026-12-07\" data-search=\"ft9a94cc6a19e8 qa-autotest-pay-ccu-r20261207090542-t7123z-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT4EE6B943D9E7 + 82.110 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090516-zwfg7i-VU002-ck3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"aff99c1a-c977-4bb8-878b-779c957d2532\" data-date=\"2026-12-07\" data-search=\"ft4ee6b943d9e7 qa-autotest-pay-ccu-r20261207090516-zwfg7i-vu002",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT48CA85CAF135 + 82.093 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090516-zwfg7i-VU001-ck3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e43c868c-3b79-4447-9ff6-b6836337b8e5\" data-date=\"2026-12-07\" data-search=\"ft48ca85caf135 qa-autotest-pay-ccu-r20261207090516-zwfg7i-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT0F51872EE586 + 24.112 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090459-dv8dvb-VU000-ck1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"914e3e7e-a795-4112-b61c-07ed8d2bb792\" data-date=\"2026-12-07\" data-search=\"ft0f51872ee586 qa-autotest-pay-ccu-r20261207090459-dv8dvb-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT3419F4816019 + 24.112 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207090459-dv8dvb-VU000-ck1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"f44e9627-50ad-4181-8eb0-dd3525cceb24\" data-date=\"2026-12-07\" data-search=\"ft3419f4816019 qa-autotest-pay-ccu-r20261207090459-dv8dvb-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TB45E4B9C34A6 + 50.616 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007361",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d09e0f77-55ec-4966-9a46-ffbe541ee50d\" data-date=\"2026-12-07\" data-search=\"164tb45e4b9c34a6 ct den:thanh toan cgl070007361 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TCB039C478421 + 50.616 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007361",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"879dea86-bd4d-428f-a712-9e206f403bd2\" data-date=\"2026-12-07\" data-search=\"164tcb039c478421 ct den:thanh toan cgl070007361 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TB8CA22914F2A + 28.650 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007357",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d2a002ca-fdc7-4fa6-8c72-7c5394b7b8d8\" data-date=\"2026-12-07\" data-search=\"164tb8ca22914f2a ct den:thanh toan cgl070007357 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TE48E5FAB20B4 + 28.650 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007356",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b3035944-7c06-4d03-bb16-77bac9004d2e\" data-date=\"2026-12-07\" data-search=\"164te48e5fab20b4 ct den:thanh toan cgl070007356 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TEDF895CEC761 + 73.977 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007355",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"aacd6710-51ff-4ab3-89a5-de2cb6e78bfb\" data-date=\"2026-12-07\" data-search=\"164tedf895cec761 ct den:thanh toan cgl070007355 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TC952DFE7D8C9 + 29.107 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007354",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d492fcfa-ea64-4ab0-8e5d-1043d9ad904f\" data-date=\"2026-12-07\" data-search=\"164tc952dfe7d8c9 ct den:thanh toan cgl070007354 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTA442FFEF703F + 90.207 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085512-wrp71j-VU000-ck1",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e5fe6950-f40c-45d7-be22-816dd7eb5179\" data-date=\"2026-12-07\" data-search=\"fta442ffef703f qa-autotest-pay-ccu-r20261207085512-wrp71j-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164T7103DA545A3F + 47.263 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007353",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"74c18ae5-6487-40d0-821e-20614136f83c\" data-date=\"2026-12-07\" data-search=\"164t7103da545a3f ct den:thanh toan cgl070007353 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TA2DBA59AA825 + 32.766 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007351",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"d8ad158b-2215-4ba5-8562-48753a6f8f13\" data-date=\"2026-12-07\" data-search=\"164ta2dba59aa825 ct den:thanh toan cgl070007351 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164T750F6500F7F3 + 32.766 đ VietinBank · 116002680669 · CT DEN:QA-AUTOTEST-PAY-CCU-R20261207085329-qhjeyg-VU000-p3",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e5ad3886-a958-4f67-b44a-c49ab4fe36d0\" data-date=\"2026-12-07\" data-search=\"164t750f6500f7f3 ct den:qa-autotest-pay-ccu-r20261207085329-qhj",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · 164TE91911DB9EC2 + 32.783 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL070007348",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"965c3a39-102b-4595-b08e-d0453c7cd26a\" data-date=\"2026-12-07\" data-search=\"164te91911db9ec2 ct den:thanh toan cgl070007348 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT56FFA2D3545D + 26.573 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085203-m85ggv-VU000-um5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"4249fa9b-7d4e-455a-bcec-100340dd2ee0\" data-date=\"2026-12-07\" data-search=\"ft56ffa2d3545d qa-autotest-pay-ccu-r20261207085203-m85ggv-vu000",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTB8E6471A2D44 + 26.590 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085203-m85ggv-VU001-um5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"0d8a8303-d511-4d78-970b-ded53f3a8429\" data-date=\"2026-12-07\" data-search=\"ftb8e6471a2d44 qa-autotest-pay-ccu-r20261207085203-m85ggv-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT6AE7D7879B22 + 26.624 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085203-m85ggv-VU003-um5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"40117c1c-3c97-4cd8-8d60-8067fe010b03\" data-date=\"2026-12-07\" data-search=\"ft6ae7d7879b22 qa-autotest-pay-ccu-r20261207085203-m85ggv-vu003",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT88453DA225AD + 79.314 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085137-7l72w7-VU001-ck5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"69759de2-2c07-436f-96c7-fe3daaef7b6d\" data-date=\"2026-12-07\" data-search=\"ft88453da225ad qa-autotest-pay-ccu-r20261207085137-7l72w7-vu001",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT016E0742C56E + 79.348 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085137-7l72w7-VU003-ck5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"da94cfd2-dcfb-4759-a588-27dff85eab8b\" data-date=\"2026-12-07\" data-search=\"ft016e0742c56e qa-autotest-pay-ccu-r20261207085137-7l72w7-vu003",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FTD5C23247BC3B + 79.365 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085137-7l72w7-VU004-ck5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"fd1fd567-1b84-4abe-860f-235551f38424\" data-date=\"2026-12-07\" data-search=\"ftd5c23247bc3b qa-autotest-pay-ccu-r20261207085137-7l72w7-vu004",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 07/12/2026 · FT910F3CA6D24B + 79.348 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261207085137-7l72w7-VU003-ck5",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"dbbc07b0-5c06-4323-9510-9b16055ea9f4\" data-date=\"2026-12-07\" data-search=\"ft910f3ca6d24b qa-autotest-pay-ccu-r20261207085137-7l72w7-vu003",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T60FC0FD00D9B + 36.381 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002324",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"609be0bb-1737-4edd-a4bb-6a5182235adb\" data-date=\"2026-12-04\" data-search=\"164t60fc0fd00d9b ct den:thanh toan cgl040002324 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TEC5229B2EF3A + 35.939 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002262",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"2a313dbb-d110-4422-929a-c109ee5acd4e\" data-date=\"2026-12-04\" data-search=\"164tec5229b2ef3a ct den:thanh toan cgl040002262 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TAEAB81BB4FEB + 35.939 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002262",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"9a0f73f0-1b10-4500-8ce5-47221bd25970\" data-date=\"2026-12-04\" data-search=\"164taeab81bb4feb ct den:thanh toan cgl040002262 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TCFE2A14E76A7 + 35.905 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002174",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"1131b253-b258-4c97-9e0f-94ab493e9471\" data-date=\"2026-12-04\" data-search=\"164tcfe2a14e76a7 ct den:thanh toan cgl040002174 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T9C8FE53F375B + 35.905 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002174",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"88d7e14f-87f3-4c86-bff0-3deb56046c59\" data-date=\"2026-12-04\" data-search=\"164t9c8fe53f375b ct den:thanh toan cgl040002174 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TEA0E23FFD881 + 35.905 đ VietinBank · 116002680669 · CT DEN:QA-AUTOTEST-PAY-CCU-R20261204042049-bjdv0z-VU038-p50",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"8a2f8bc9-c5f3-443b-8db6-c3b48a4f4588\" data-date=\"2026-12-04\" data-search=\"164tea0e23ffd881 ct den:qa-autotest-pay-ccu-r20261204042049-bjd",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T6387C197A1AA + 35.973 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002132",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"4add85d7-ac6c-4cb5-b1ba-3fbbac9e660c\" data-date=\"2026-12-04\" data-search=\"164t6387c197a1aa ct den:thanh toan cgl040002132 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T127DDCBE6CDD + 35.973 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002132",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"67712822-5956-4b8a-9bca-55294f356744\" data-date=\"2026-12-04\" data-search=\"164t127ddcbe6cdd ct den:thanh toan cgl040002132 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TB8CEC9B725D2 + 35.735 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002082",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"37912361-534c-4137-a866-e298f2c23a1e\" data-date=\"2026-12-04\" data-search=\"164tb8cec9b725d2 ct den:thanh toan cgl040002082 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T56FBAC8064B5 + 35.735 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002082",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"14295e01-b8a4-4903-b354-5616ac665ff6\" data-date=\"2026-12-04\" data-search=\"164t56fbac8064b5 ct den:thanh toan cgl040002082 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TF62BFB1D7E4B + 35.735 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002082",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"f480c140-7137-4d7d-8415-bdd61f66763e\" data-date=\"2026-12-04\" data-search=\"164tf62bfb1d7e4b ct den:thanh toan cgl040002082 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T65E8B5E011D7 + 35.735 đ VietinBank · 116002680669 · CT DEN:QA-AUTOTEST-PAY-CCU-R20261204042049-bjdv0z-VU028-p30",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"5b73efd1-1c2f-4055-9606-a92df2ad4a6d\" data-date=\"2026-12-04\" data-search=\"164t65e8b5e011d7 ct den:qa-autotest-pay-ccu-r20261204042049-bjd",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TAE9A6459BE6D + 35.497 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002051",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"54cba6f7-ca04-4370-965c-19e52fcec520\" data-date=\"2026-12-04\" data-search=\"164tae9a6459be6d ct den:thanh toan cgl040002051 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T0CEEEAF9F929 + 35.497 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002051",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"55d7ca3d-af12-42a9-ad04-6566da5839f8\" data-date=\"2026-12-04\" data-search=\"164t0ceeeaf9f929 ct den:thanh toan cgl040002051 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T154472523010 + 35.378 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002002",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"e43ff93f-7f88-41a7-abc5-2d3f703f9ee7\" data-date=\"2026-12-04\" data-search=\"164t154472523010 ct den:thanh toan cgl040002002 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TCB2C84DBA354 + 35.378 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040002002",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"3b0ff647-1161-425a-92ec-e8c1108c9562\" data-date=\"2026-12-04\" data-search=\"164tcb2c84dba354 ct den:thanh toan cgl040002002 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T9166B50BC9C7 + 35.361 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001982",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"18a44ceb-44de-484d-b961-595aa7438939\" data-date=\"2026-12-04\" data-search=\"164t9166b50bc9c7 ct den:thanh toan cgl040001982 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T93F7C63D3236 + 35.344 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001970",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"08a2e68d-6139-45be-b0af-f23d69e40f9e\" data-date=\"2026-12-04\" data-search=\"164t93f7c63d3236 ct den:thanh toan cgl040001970 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T3CDC00EA346E + 35.344 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001970",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"f308dad5-9490-4c28-964a-1fa9b0ad8405\" data-date=\"2026-12-04\" data-search=\"164t3cdc00ea346e ct den:thanh toan cgl040001970 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TAE811FB68B1F + 35.344 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001970",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"b3a72e56-3573-4f77-87a4-23ca30345a78\" data-date=\"2026-12-04\" data-search=\"164tae811fb68b1f ct den:thanh toan cgl040001970 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T790E2C31B713 + 11.205 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001961",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"2cce3d6f-998e-4733-aeaa-6d2bf2b39d5f\" data-date=\"2026-12-04\" data-search=\"164t790e2c31b713 ct den:thanh toan cgl040001961 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T02CB0A535DF6 + 11.205 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001961",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"a9824fd8-ae08-4523-bd97-2473d09b63f6\" data-date=\"2026-12-04\" data-search=\"164t02cb0a535df6 ct den:thanh toan cgl040001961 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T31C84993F274 + 11.239 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001959",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"5345468d-639c-4a45-9bd3-4e9c0e6aaf26\" data-date=\"2026-12-04\" data-search=\"164t31c84993f274 ct den:thanh toan cgl040001959 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TC48F004ABA60 + 11.239 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001959",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c08f0169-253b-4cb3-ab7b-9e4d7b1f0986\" data-date=\"2026-12-04\" data-search=\"164tc48f004aba60 ct den:thanh toan cgl040001959 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TA50A2E53DEAB + 11.222 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001956",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"67873a79-d381-434d-b1e7-a900f28982fb\" data-date=\"2026-12-04\" data-search=\"164ta50a2e53deab ct den:thanh toan cgl040001956 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164T0F8A1642C308 + 11.222 đ VietinBank · 116002680669 · CT DEN:Thanh toan CGL040001956",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"2f71b7c1-778f-4ed0-9359-ac668956e21b\" data-date=\"2026-12-04\" data-search=\"164t0f8a1642c308 ct den:thanh toan cgl040001956 vietinbank · 11",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · FT72506326F741 + 78.918 đ VietinBank · 116002680669 · QA-AUTOTEST-PAY-CCU-R20261204040316-m2macv-VU004-A4",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"7830b012-ad22-4ae4-b48c-a776861c0c6b\" data-date=\"2026-12-04\" data-search=\"ft72506326f741 qa-autotest-pay-ccu-r20261204040316-m2macv-vu004",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-thu / Lập phiếu thu",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu",
+    "field": "★ Gợi ý 04/12/2026 · 164TF3A92ADDA64E + 10.000 đ VietinBank · 116002680669 · CT DEN:PENNY TEST QR",
+    "html": "<label class=\"cd-match-item\" data-line-id=\"c256c61f-3b40-424d-9f61-21b606879b0c\" data-date=\"2026-12-04\" data-search=\"164tf3a92adda64e ct den:penny test qr vietinbank · 116002680669",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "quan-ly-cong-duc",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/CongDuc",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                    Hiển thị\n                    <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=\"\">20</o",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "diem-tiep-nhan / + Thêm điểm",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/DiemTiepNhan",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                    Hiển thị\n                    <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=\"\">20</o",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "tai-khoan-nhan",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/TaiKhoan",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                    Hiển thị\n                    <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=\"\">20</o",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "kho-hien-vat / Thêm kho",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Kho",
+    "field": "Hiển thị 20 50 100 / trang",
+    "html": "<label>\n                    Hiển thị\n                    <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n <option value=\"20\" selected=\"\">20</o",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "kho-hien-vat / Thêm kho",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Kho",
+    "field": "Tình trạng hàng nhập",
+    "html": "<label>Tình trạng hàng nhập</label>",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "kho-hien-vat / Thêm kho",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Kho",
+    "field": "Hóa đơn hoặc biên nhận giao hàng",
+    "html": "<label><span data-cd-media-label=\"\">Hóa đơn hoặc biên nhận giao hàng</span> <span class=\"cd-req\" data-cd-star=\"media\" hidden=\"\">*</span></label>",
+    "reason": "cd-req hidden"
+  },
+  {
+    "page": "kho-hien-vat / Thêm kho",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Kho",
+    "field": "Chọn tệp hoặc kéo thả vào đâyPDF, JPG hoặc PNG · tối đa 10 MB ×",
+    "html": "<label class=\"cd-upload\" data-cd-upload=\"\" data-cd-bound=\"1\">\n                                <input name=\"Attachment\" type=\"file\" accept=\".pdf,.jpg,.jpeg,.png\" style=\"\">\n         ",
+    "reason": "no cd-req / no *"
+  },
+  {
+    "page": "kho-hien-vat / Thêm kho",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Kho",
+    "field": "Ghi chú",
+    "html": "<label>Ghi chú <span class=\"cd-req\" data-cd-star=\"note\" hidden=\"\">*</span></label>",
+    "reason": "cd-req hidden"
+  },
+  {
+    "page": "kho-hien-vat / Thêm kho",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Kho",
+    "field": "Đơn giá cho phần tăng (đ/)",
+    "html": "<label>Đơn giá cho phần tăng (đ/<span data-cd-unit=\"\"></span>) <span class=\"cd-req\" data-cd-star=\"price\" hidden=\"\">*</span></label>",
+    "reason": "cd-req hidden"
+  },
+  {
+    "page": "bang-vang",
+    "url": "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/BangVang",
+    "field": "Dòng / trang 20 50 100",
+    "html": "<label>\n                    Dòng / trang\n                    <select name=\"pageSize\" onchange=\"this.form.submit()\" aria-label=\"Số dòng mỗi trang\">\n                                <",
+    "reason": "no cd-req / no *"
+  }
+]

@@ -1,1 +1,0 @@
-﻿const j=require('./results/w6-tvt-p2-2026-10-15T11-01-21/results.json');console.log(JSON.stringify(j.results.slice(0,6).map(x=>({id:x.id,status:x.status,cleanup:x.cleanup,evidence:x.evidence.length}))));

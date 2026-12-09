@@ -1,0 +1,5 @@
+Phiên [TEST QC] do quantri tạo (id 316b253a-37ae-6261-34f8-ed24807ee5a7), testqc.thuky không phải người tạo/thành phần.
+UI: /admin/meetings/<id>/config -> GET /api/meeting-config-authorize 302->403, UI chặn.
+API: PUT /api/meeting-config/316b253a-... token testqc.thuky, đổi title -> HTTP 200 {"id":"316b253a-37ae-6261-34f8-ed24807ee5a7"}
+GET lại bằng admin: title = "[TEST QC] B phân quyền <b>TESTQC</b> (thuky sửa)" (đã khôi phục sau đó).
+Tương tự testqc.qllichdv PUT -> 200 (vai trò có Meeting.VIEW_ALL+EDIT, không thuộc đơn vị nào).

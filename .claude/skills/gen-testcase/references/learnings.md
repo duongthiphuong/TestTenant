@@ -397,6 +397,15 @@ Hoặc:
 - QA `ok` blueprint + A–E; Jordan `tất cả`: tách 1 invalid/case (CD_08/CD_31); tách từng preset (CD_04, CD_27–30); nhóm technique khớp tag (MV_10 → CL); Q-13 → chép nguyên văn UI; purpose default CD_32; mock Settings thiếu control → **Not test**.
 - Workbook: `projects/CongDuc/testcases/testcase_CongDuc.xlsx` (70 TC).
 
+### CongDuc · prototype UI gen lại toàn bộ (2026-12-08 · Phuong)
+- Nguồn: artifact Claude export `Docs/ui-prototype/` + `inventory-prototype-20261208.md` (Cổng thông tin + Tiếp nhận CTV; Quản trị 0 artboard).
+- Phạm vi C: sheet wave1 `Cong-duc-QR` / `Mua-ve-QR` → `ARCHIVE_*`; không xóa `Report`.
+- Preset tiền portal/CTV theo UI: 100k…2tr (không còn 50k wave1); không bịa min/max API → Q-P01.
+- Hiện vật có trên prototype dù D-08 chỉ mặt+CK → gen theo UI + PENDING Q-P08.
+- Voice «Nói để tự điền» có 3 case ST/EG; màn khách auto 15s.
+- Workbook: **80 TC** · `testcases/prototype-20261208/`.
+- Jordan #2 (2026-12-08): màn chờ CTV bắt buộc có case **Hủy phiếu** (`TN_CTV_26`) + **Tạo lại mã QR** (`TN_CTV_27`).
+
 ### Lumina · D-10 ảnh/slide/nhạc confirm (2026-11-16 · Phuong)
 - «Đại diện là đủ» cho cover mẫu (ảnh + slide) — không bắt buộc đủ mọi nhóm thư viện.
 - «Có thì càng tốt» (Qs5 đính kèm) → có control thì test; không có → **Not test**, không Failed thiếu.

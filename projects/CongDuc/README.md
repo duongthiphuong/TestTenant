@@ -202,7 +202,7 @@ Cấu hình auto-pay / kịch bản lỗi trên mock là **cấu hình dùng chu
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 
-**`defects/BUG-LIST.md` là sổ gốc.** ADO: ⚠ CHƯA CÓ — Q-CONGDUC-08 (`FILL_ME` trong `bug-routing.yml`).
+**`defects/BUG-LIST.md` là sổ gốc.** ADO: **Portal** · Area `Portal\Portal Merit` · Team `Portal Team` (D-15 / Q-CONGDUC-08).
 Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá → **xoá khỏi file**.
 
 ---

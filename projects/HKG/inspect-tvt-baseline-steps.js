@@ -1,1 +1,0 @@
-﻿const d=require('./results/readiness-20261015/investigation.json');for(const n of [3,33,54,65,68,69,73,83,88,91,92,93]){const c=d.scope.find(c=>c.id==='HKG_TVT_'+String(n).padStart(2,'0'));console.log(c.id+' '+c.steps.split(/Sau case|Sau mỗi case/)[0].slice(0,1100)+'\nEXPECT '+c.expected.split(/Sau case/)[0].slice(0,450));}

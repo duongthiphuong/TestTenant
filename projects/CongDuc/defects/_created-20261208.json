@@ -1,0 +1,126 @@
+{
+  "createdAt": "2026-12-08T09:12:17.867Z",
+  "iteration": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "results": [
+    {
+      "key": "L-01",
+      "title": "[Đăng nhập] Thiếu dấu * cho trường bắt buộc",
+      "workItemId": 9100,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9100",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9100",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-02",
+      "title": "[Đăng nhập] Validation message hiển thị tiếng Anh trên giao diện tiếng Việt",
+      "workItemId": 9101,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9101",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9101",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-03",
+      "title": "[Đăng nhập] Đăng nhập sai username/password — thông báo lỗi bị che và nội dung sai",
+      "workItemId": 9102,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9102",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9102",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-04",
+      "title": "[Đăng nhập] Label và placeholder trường đăng nhập không thống nhất",
+      "workItemId": 9103,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9103",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9103",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-05",
+      "title": "[Đăng nhập] Username có khoảng trắng đầu/cuối không được trim trước khi đăng nhập",
+      "workItemId": 9104,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9104",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9104",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-06",
+      "title": "[Chung] Đơn vị tiền tệ hiển thị «đ» thay vì «VNĐ»",
+      "workItemId": 9105,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9105",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9105",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-07",
+      "title": "[Trang chủ] Artifact ghi «Đơn vị quản lý» trong khi product ghi «Địa chỉ»",
+      "workItemId": 9106,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9106",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9106",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-08",
+      "title": "[Trang chủ] Ảnh thiếu nguồn",
+      "workItemId": 9107,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9107",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9107",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-09",
+      "title": "[Phát tâm công đức] Placeholder «Tên tổ chức / doanh nghiệp» chưa đúng copy",
+      "workItemId": 9108,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9108",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9108",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-10",
+      "title": "[Phát tâm công đức] Chọn Ẩn danh thiếu alert về bảng vàng",
+      "workItemId": 9109,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9109",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9109",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-11",
+      "title": "[Bia lưu danh công đức] Filter theo kỳ/quý — cần filter theo Tháng",
+      "workItemId": 9110,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9110",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9110",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    },
+    {
+      "key": "L-12",
+      "title": "[Công khai thu – chi] Thiếu filter theo Kỳ",
+      "workItemId": 9111,
+      "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9111",
+      "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9111",
+      "areaPath": "Portal\\Portal Merit",
+      "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+      "attachWarnings": []
+    }
+  ]
+}

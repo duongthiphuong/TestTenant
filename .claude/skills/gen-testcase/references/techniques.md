@@ -342,6 +342,8 @@ filter nếu quan sát được trên mockup.
 1. **Sort mặc định**: màn mới mở sort theo cột nào, chiều nào (khớp spec).
 2. **Sort từng cột sortable** (`CL`): click header → asc → desc → (nếu có) bỏ sort; icon chiều
    sort hiển thị đúng. Liệt kê cột nào sortable theo spec; cột không sortable click không đổi.
+   **Bắt buộc kiểm thứ tự thật xuyên trang** (so giá trị cuối trang 1 với đầu trang 2, đặc biệt
+   với ngày đăng/số tiền/mới nhất–cũ nhất) — không chỉ bấm icon rồi kết luận PASS.
 3. **Phân trang** (`BVA` số bản ghi): tuỳ chọn "Rows per page"; chuyển trang tiến/lùi; nhãn
    "1–N of M" đúng; trang cuối lẻ dòng; ngưỡng phân trang & ngưỡng+1.
 4. **Empty-state**: filter ra 0 dòng → hiện thông báo rỗng. **Câu chữ chính xác của thông báo
@@ -493,6 +495,18 @@ Active thì hiện lại; Project Tab luôn hiện tất cả" (áp cho MỌI mo
 4. Set P = Cancelled → hành vi tương tự Completed.
 5. Màn Project/Project Tab **luôn hiển thị** P ở mọi trạng thái.
 1 case, nhiều bước quan sát trải nhiều màn — tag `ST` (chuyển trạng thái cha) + `CL`.
+
+### CROSS-F — Cross-Screen Consistency / Parity (nhất quán giữa các màn/khối dùng chung)
+Áp dụng cho cổng thông tin / hệ thống có cùng một dữ liệu, công cụ tìm kiếm hoặc cấu hình hiển thị
+ở nhiều màn khác nhau:
+1. **Tìm kiếm toàn cục vs cục bộ**: cùng 1 từ khoá có thật → kết quả ở ô tìm kiếm chung (`/tim-kiem`)
+   phải trả về dữ liệu khớp (không trống trong khi tìm kiếm trong trang con trả về kết quả).
+2. **Số liệu tổng hợp giữa các trang liên quan**: KPI/tổng số lượt/tổng tiền hiển thị ở trang A
+   (vd Bảng vàng) phải khớp hoặc có giải thích trạng thái rõ ràng khi đối chiếu trang B (vd Công khai thu – chi).
+3. **Định dạng số / tiền tệ / ngày tháng**: thống nhất cùng một chuẩn giữa trang chủ, trang danh sách
+   và trang chi tiết (vd `20.800` vs `20800`; `VNĐ` vs `đ`).
+4. **Cấu hình & UI dùng chung**: bộ nút gợi ý (vd mức tiền gợi ý), tiêu đề, nội dung widget dùng chung
+   giữa trang chủ và trang con phải đồng bộ, không lặp tiêu đề trên cùng một trang.
 
 **Tag kỹ thuật:** `ST` (trigger đổi trạng thái) + `DT` (bảng điều kiện khớp khoá) + `CL` (đối chiếu bảng ánh xạ field).
 

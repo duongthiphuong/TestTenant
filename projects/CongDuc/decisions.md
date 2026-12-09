@@ -84,3 +84,12 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   - API tạo QR public quan sát trên product-QC: `POST /cong-duc-online/create` (JSON `amount`, `donorName`, …). STK nhận Balance mặc định quan sát: `116002680669`
 - **Ảnh hưởng:** `NOTES-GEN-RUN.md` · `README.md` §6 · fingerprint `E-02` (product URL + sandbox URL + tên Client khi CCU) · tooling `automation/ccu-payment/`
 
+### D-15 · ADO log bug CongDuc = Portal / Portal Merit
+- **Chốt:** 2026-12-08 · QA (Phuong) — đóng Q-CONGDUC-08
+- **Kết luận:**
+  - ADO project: **Portal** · team: **Portal Team** · area: **`Portal\Portal Merit`**
+  - Work item type: **Issue** (cùng quy ước board Portal)
+  - Iteration khi log: theo sprint đang mở trên board (hiện `Portal\Sprint 34-2026 form 17-8 to 21-8`)
+  - Sổ gốc: `projects/CongDuc/defects/BUG-LIST.md`
+- **Ảnh hưởng:** `bug-routing.yml` route CongDuc · `README.md` §9 · skill `log-bug`
+

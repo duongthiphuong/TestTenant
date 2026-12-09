@@ -1,0 +1,80 @@
+# testproject.yml — CongDuc (Product QC)
+# Đường dẫn tính tương đối từ thư mục dự án: projects/CongDuc/
+
+project: CongDuc
+env: stag
+
+targets:
+  - https://congduc-qc.qchub.vn
+
+source:
+  testcases: testcases/testcase_CongDuc.xlsx
+  checklist: testcases/prototype-20261208/tc_bo_sung_20261209.md
+
+accounts_file: account.md
+
+env_gate:
+  enabled: true
+  canary_timeout_ms: 60000
+  canary: open_admin_page
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.CongDuc.json
+  api_map:   cache/api.CongDuc.json
+  replay_dir: replay/CongDuc
+
+mutations_allowed: true
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST-"
+  sweeper: true
+
+lanes:
+  ui:       true
+  api:      true
+  security: false
+  perf:     false
+  et:       false
+
+testdata:
+  generate: true
+  file: data/dataset.json
+  prefix: "QA-AUTOTEST-"
+
+security:
+  allowed: false
+  scope: [authz, input, session, config, exposure]
+
+perf:
+  samples: 5
+  paths: []
+  thresholds: {}
+  load_allowed: false
+
+evidence:
+  dir: evidence
+  screenshot_on_pass: true
+  full_page_on_fail: true
+  video_on_fail: true
+  trace_on_fail: true
+  console_network_on_fail: true
+  mask_pii: true
+
+legal_refs:
+  - legal_refs/TT-04-2023-TT-BTC.md
+
+concurrency: 5
+timeout_ms: 10000
+slow_ops:
+  upload_processing_ms: 60000
+
+high_risk_cases: []
+
+report:
+  group_similar_failures: true
+  customer_summary: false

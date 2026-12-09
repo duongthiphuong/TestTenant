@@ -48,14 +48,6 @@ Mã `Q-CONGDUC-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
-### Q-CONGDUC-08 · Azure DevOps: project / team để log bug?
-- **Phát sinh:** `bug-routing.yml` đang `FILL_ME`
-- **Điền vào:** `bug-routing.yml` · `README.md` §9
-- **Ảnh hưởng:** `log-bug` dừng hỏi nếu chưa điền
-- **Cần ai trả lời:** QA lead / PO
-
----
-
 ### Q-CONGDUC-09 · Có fixture / dữ liệu phải giữ lại giữa các lượt chạy không?
 - **Phát sinh:** checklist init `D-01`
 - **Điền vào:** `README.md` §7

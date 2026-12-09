@@ -1,0 +1,71 @@
+3
+Cổng thông tin
+
+
+
+
+
+10%
+
+Trang chủ – Desktop (wireframe)
+
+
+
+PLAY
+Trang chủ – Mobile (wireframe)
+
+
+
+Trang chủ – Desktop (hi-fi)
+
+
+
+
+PLAY
+Trang chủ – Mobile (hi-fi)
+
+
+
+
+Tra cứu công đức – Kết quả (hi-fi)
+
+
+Tin tức – Danh sách (hi-fi)
+
+
+
+PLAY
+Tin tức – Chi tiết (hi-fi)
+
+
+
+PLAY
+Tin tức – Chi tiết bài đăng (hi-fi)
+
+
+
+PLAY
+Tin tức – Danh sách (mobile)
+
+
+
+Tin tức – Chi tiết (mobile)
+
+
+
+Tin tức – Chi tiết bài đăng (mobile)
+
+
+
+Wireframe trang chủ · Cổng thông tin Đền Kỳ Cùng
+Hi-fi trang chủ · Design system Công đức
+Cổng thông tin
+, artboards: 11
+
+
+Tiếp nhận công đức
+, artboards: 11
+
+Quản trị
+, artboards: 0
+

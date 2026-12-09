@@ -1,0 +1,1 @@
+GET /odata/SurveyList?$top=3 token testqc.canbo/testqc.norole -> server đóng kết nối không trả response (RemoteDisconnected / ChunkedEncodingError), lặp lại 3 lần. Admin -> 200 count=9.

@@ -1,0 +1,14 @@
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":8443"; ma=2592000
+content-security-policy: object-src 'none'; form-action 'self' https://api-imeeting.qchub.vn; frame-ancestors 'self'
+content-type: text/html; charset=utf-8
+etag: "dneeio1ve8sbrrp"
+last-modified: Mon, 07 Dec 2026 09:43:11 GMT
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+content-length: 35989
+date: Wed, 09 Dec 2026 04:27:49 GMT
+

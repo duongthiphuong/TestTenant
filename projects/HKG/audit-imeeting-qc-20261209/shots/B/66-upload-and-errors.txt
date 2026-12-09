@@ -1,0 +1,134 @@
+== Avatar POST /api/account/profile-picture (testqc.canbo)
+png.png 204  
+text.txt 204  
+fake.png (html content) 204  
+page.html 204  
+doc.svg 204  
+run.exe 204  
+== MeetingRooms/UploadFileTemp (admin)
+png.png 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+text.txt 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+fake.png (html content) 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+page.html 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+doc.svg 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+run.exe 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+== MeetingInvitations/UploadFileTemp (admin)
+text.txt 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+page.html 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+run.exe 400  
+ <!DOCTYPE html>
+ <html lang="vi" dir="">
+ 
+ <head>
+ 
+     
+ 
+ 
+     <title>iMeeting - H&#x1ECD;p th&#xF4;ng minh</title>
+ 
+     <meta name="viewport" content="width=device-width,initial-scale=1.0" /
+== Verbose errors
+GET /api/meeting-config/not-a-guid 302 /Error?httpStatusCode=404 
+GET /api/identity/users/not-a-guid 400  {"error":{"code":null,"message":"Yêu cầu của bạn không hợp lệ!","details":"Các lỗi sau đây đã được phát hiện trong quá trình xác nhận\n - The value 'not-a-guid' is not valid.\n","data":null,"validationErrors":[{"message":"The value 'not-a-guid' is not valid.","members":["id"]}]}}
+POST /api/meeting-config 400  {"error":{"code":null,"message":"Yêu cầu của bạn không hợp lệ!","details":"Các lỗi sau đây đã được phát hiện trong quá trình xác nhận\n - 'b' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.\n - The input field is required.\n","data":null,"validationErrors":[{"message":"'b' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 1.","members":["$"]},{"message":"The input field is required.","m
+GET /odata/Meetings?$filter=badfield eq 1 400  {"error":{"code":"","message":"The query specified in the URI is not valid. Could not find a property named 'badfield' on type 'Module.MeetingsManagement.Views.MeetingViewEntity'.","details":[],"innererror":{"message":"Could not find a property named 'badfield' on type 'Module.MeetingsManagement.Views.MeetingViewEntity'.","type":"Microsoft.OData.ODataException","stacktrace":"   at Microsoft.OData.UriParser.EndPathBinder.GeneratePropertyAccessQueryForOpenType(EndPathToken endPathToken, SingleValu
+GET /odata/Meetings?$top=abc 400  {"error":{"code":"","message":"The query specified in the URI is not valid. Invalid value 'abc' for $top query option found. The $top query option requires a non-negative integer value.","details":[],"innererror":{"message":"Invalid value 'abc' for $top query option found. The $top query option requires a non-negative integer value.","type":"Microsoft.OData.ODataException","stacktrace":"   at Microsoft.OData.UriParser.ODataQueryOptionParser.ParseTop(String topQuery)\n   at Microsoft.AspNetCore.O
+GET /odata/MeetingViews?$select=nope 400  {"error":{"code":"","message":"The query specified in the URI is not valid. Could not find a property named 'nope' on type 'Module.MeetingsManagement.Views.MeetingViewEntity'.","details":[],"innererror":{"message":"Could not find a property named 'nope' on type 'Module.MeetingsManagement.Views.MeetingViewEntity'.","type":"Microsoft.OData.ODataException","stacktrace":"   at Microsoft.OData.UriParser.SelectPathSegmentTokenBinder.ConvertNonTypeTokenToSegment(PathSegmentToken tokenIn, IEdmModel mode
+GET /api/meeting-config/00000000-0000-0000-0000-000000000000 403  {"error":{"code":"404","message":"Có một lỗi nội bộ xảy ra trong quá trình thực hiện yêu cầu của bạn!","details":null,"data":{},"validationErrors":null}}
+POST /api/identity/users 400  {"error":{"code":null,"message":"Yêu cầu của bạn không hợp lệ!","details":"Các lỗi sau đây đã được phát hiện trong quá trình xác nhận\n - Email không được để trống\n - Mật khẩu không được để trống\n - Tên đăng nhập không được để trống\n","data":null,"validationErrors":[{"message":"Email không được để trống","members":["email"]},{"message":"Mật khẩu không được để trống","members":["[pw]"]},{"message":"Tên đăng nhập không được để trống","members":["userName"]}]}}
+== avatar GET (last upload run.exe) 200 application/json; charset=utf-8 3782 b'{"type":1,"source":"'
+anon avatar 404
+restore 204
+stacktrace len 698
+   at Microsoft.OData.UriParser.ODataQueryOptionParser.ParseTop(String topQuery)
+   at Microsoft.AspNetCore.OData.Query.TopQueryOption.get_Value()
+   at Microsoft.AspNetCore.OData.Query.Validator.TopQueryValidator.Validate(TopQueryOption topQueryOption, ODataValidationSettings validationSettings)
+  
