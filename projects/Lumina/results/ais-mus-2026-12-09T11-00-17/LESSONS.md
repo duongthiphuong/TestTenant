@@ -1,0 +1,3 @@
+- L1: Quota UI nhạc khớp media_type=audio (giây) → QUOTA-001
+- L2: Locale lyrics* không có ô UI khi Có lời → FUNC-012
+- L3: GET /music code=100 — dùng sessions/assets audio → STATE-011

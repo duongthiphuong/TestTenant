@@ -772,7 +772,7 @@
         {
           "prerequisites": "1. Có tài khoản User trên UAT.\n2. Đăng nhập thành công.\n3. Vào AI Studio → Tạo video (`/ai-studio/tao-video`).\n4. Còn hạn mức video (giây) > 0 (xem dòng «Còn … giây hôm nay»).",
           "resultDev": "",
-          "actualResult": "",
+          "actualResult": "PASS — sawBusy=true ok=false sendDisabledDuring=true Δunits≈null remaining=undefined | batch=ais-vid-2026-12-09T10-53-43 | results/ais-vid-2026-12-09T10-53-43/evidence/AIS-VID-VAL-011/AIS-VID-VAL-011__assert.png",
           "afterCase": "",
           "group": "UC-02 Validation / Negative › [BVA/EP]",
           "id": "AIS-VID-VAL-011",
@@ -974,7 +974,7 @@
         {
           "prerequisites": "1. Có tài khoản User trên UAT.\n2. Đăng nhập thành công.\n3. Vào AI Studio → Tạo video (`/ai-studio/tao-video`).\n4. Còn hạn mức video (giây) > 0 (xem dòng «Còn … giây hôm nay»).",
           "resultDev": "",
-          "actualResult": "",
+          "actualResult": "WAITING_HUMAN — Có video/job · sawBusy=true · Δsec=5 · để người chấm nội dung | batch=ais-vid-2026-12-09T10-53-43 | results/ais-vid-2026-12-09T10-53-43/evidence/AIS-VID-VI-006/AIS-VID-VI-006__leave.png",
           "afterCase": "",
           "group": "UC-03 Tiếng Việt › [EP]",
           "id": "AIS-VID-VI-006",
@@ -1052,7 +1052,7 @@
         {
           "prerequisites": "1. Có tài khoản User trên UAT.\n2. Đăng nhập thành công.\n3. Vào AI Studio → Tạo video (`/ai-studio/tao-video`).\n4. Còn hạn mức video (giây) > 0 (xem dòng «Còn … giây hôm nay»).",
           "resultDev": "",
-          "actualResult": "",
+          "actualResult": "PASS — Δ giây=5 (kỳ vọng 5) · Δday lượt=1 | batch=ais-vid-2026-12-09T10-53-43 | results/ais-vid-2026-12-09T10-53-43/evidence/AIS-VID-QUOTA-003/AIS-VID-QUOTA-003__assert.png",
           "afterCase": "",
           "group": "UC-04 Quota › [BVA/CROSS]",
           "id": "AIS-VID-QUOTA-003",
@@ -1274,7 +1274,7 @@
         {
           "prerequisites": "1. Có tài khoản User trên UAT.\n2. Đăng nhập thành công.\n3. Vào AI Studio → Tạo video (`/ai-studio/tao-video`).\n4. Còn hạn mức video (giây) > 0 (xem dòng «Còn … giây hôm nay»).",
           "resultDev": "",
-          "actualResult": "",
+          "actualResult": "PASS — Thấy trạng thái đang dựng sau Gửi | batch=ais-vid-2026-12-09T10-53-43 | results/ais-vid-2026-12-09T10-53-43/evidence/AIS-VID-STATE-001/AIS-VID-STATE-001__assert.png",
           "afterCase": "",
           "group": "UC-05 Trạng thái & lỗi › [ST]",
           "id": "AIS-VID-STATE-001",
@@ -2393,7 +2393,7 @@
         {
           "prerequisites": "1. Có tài khoản User trên UAT.\n2. Đăng nhập thành công.\n3. Vào AI Studio → Tạo video (`/ai-studio/tao-video`).\n4. Còn hạn mức video (giây) > 0 (xem dòng «Còn … giây hôm nay»).",
           "resultDev": "",
-          "actualResult": "",
+          "actualResult": "PASS — Gửi→xong ≈95655ms · sawBusy=true ok=true (không chấm SLA) | batch=ais-vid-2026-12-09T10-53-43 | results/ais-vid-2026-12-09T10-53-43/evidence/AIS-VID-PERF-001/AIS-VID-PERF-001__assert.png",
           "afterCase": "",
           "group": "UC-10 Hiệu năng & bảo mật › [EG/AUTHZ]",
           "id": "AIS-VID-PERF-001",
@@ -2566,7 +2566,7 @@
         {
           "prerequisites": "1. Có tài khoản User trên UAT.\n2. Đăng nhập thành công.\n3. Vào AI Studio → Tạo video (`/ai-studio/tao-video`).",
           "resultDev": "",
-          "actualResult": "",
+          "actualResult": "WAITING_HUMAN — Bấm khu vực thông báo — vẫn trên Tạo video | batch=ais-vid-2026-12-09T10-53-43 | results/ais-vid-2026-12-09T10-53-43/evidence/AIS-VID-XMOD-002/AIS-VID-XMOD-002__leave.png",
           "afterCase": "",
           "group": "UC-11 Liên module › [CROSS]",
           "id": "AIS-VID-XMOD-002",

@@ -17,6 +17,7 @@ const DEFAULT_BATCHES = [
   'ais-vid-2026-12-09T02-40-16',
   'ais-vid-2026-12-09T10-24-18',
   'ais-vid-2026-12-09T10-30-55',
+  'ais-vid-2026-12-09T10-53-43',
 ];
 
 const batchIds = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_BATCHES;
