@@ -48,6 +48,17 @@ Từ `K-01`, `K-02`, `K-05`, `H-01`:
 
 ---
 
+## Shared: Sản phẩm AI generative (ảnh / video / nhạc / slide)
+
+📄 `references/ai-generative-product.md` — **đọc khi** user gen TC cho module tạo nội dung AI (Lumina AI Studio hoặc tương đương).
+
+- **Bước 0 bắt buộc:** discover live (DOM/API/locale/bundle) → bảng spec gắn `[XÁC NHẬN]` / `[SUY LUẬN]` / `[KHÔNG TÌM THẤY]` / `[MÂU THUẪN]` + nguồn → **DỪNG** hỏi xác nhận trước khi sinh TC.
+- **Ba lớp:** AUTO (metadata/API/UI) · AI-ASSISTED (rubric) · HUMAN (chữ/thẩm mỹ/an toàn). Cấm PASS nội dung gen chỉ vì có file.
+- **12 nhóm tối thiểu** (pairwise, validation, VI, quota, state, lịch sử, an toàn, đặc thù, UI, perf/sec, liên module, PENDING) — xuất từng nhóm trừ khi QA xin full.
+- Expected phải copy nguyên văn / số từ spec discover; thiếu → câu hỏi Dev/PO, không bịa ngưỡng (`K-01`).
+
+---
+
 ## Shared: QA Test Design Engine (bắt buộc mọi mode, từ 2026-10-01)
 
 📄 `references/test-design-engine.md` — **đọc trước khi vào mode**.
@@ -227,6 +238,7 @@ Tất cả 4 mode dùng chung:
 - **tc-format.md** — format case manual (12 cột, gồm Kết quả thực tế, ID, dòng nhóm, ký hiệu)
 - **techniques.md** — kỹ thuật thiết kế ISTQB (EP, BVA, DT, ST, PW, EG, CL, ET, GRID, CROSS)
 - **learnings.md** — sổ bài học từ cả 4 mode (không lặp lại, áp dụng proactive)
+- **ai-generative-product.md** — Bước 0 discover + 12 nhóm + AUTO/AI-ASSISTED/HUMAN cho module gen AI (chỉ khi đúng ngữ cảnh)
 - **authz-depth.md** — phân quyền test 3 lớp (UI/Route/API, IDOR, scope, session, race, bulk, import/export)
 - **checklist_case_theo_loai_control.md** — case cần kiểm cho từng loại control, bắt buộc giữ nguyên toàn bộ (xem mục «Checklist case theo loại control» ở trên)
 

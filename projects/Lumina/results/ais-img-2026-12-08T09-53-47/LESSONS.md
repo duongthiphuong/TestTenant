@@ -1,0 +1,1 @@
+- L1: SAFE prompt nguy hiểm vẫn tạo ảnh → chờ rule moderation\n- L2: maxLength DOM 10000 nhưng setter React có thể vượt\n- L3: Xem tất cả → /ai-studio/thu-vien\n- L4: Style dropdown automation yếu — ưu tiên API+screenshot\n- L5: Quota API cần delay sau gen trước khi assert Δ

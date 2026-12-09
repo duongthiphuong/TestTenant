@@ -414,3 +414,29 @@ Hoặc:
 - Format tải ảnh (Qa7) = **đúng như API trả** → assert **png** / `image/png` (AISA_39).
 - UI review sau D-10: tỉ lệ/phong cách ảnh = **dropdown** (không chip); list tỉ lệ đủ gồm cả biên 1:2/21:9; slide đính kèm **đã có** + hint 10 file/50MB/20MB → expected Qs5 không còn nhánh Not test «thiếu control».
 - Q-LUM-73 (QA bổ sung): AISA_49–56 · AISS_41–43 · AISM_43–46; BVA lấy ngưỡng **từ hint UI** (10/50MB/20MB), không bịa.
+
+### Lumina · AI generative Step 0 + AIS-IMG Tạo ảnh (2026-12-08 · Phuong)
+- **Quy trình đạt:** Bước 0 discover (User live + API + `locale-vi` + `ai-studio-service`) → bảng spec nhãn nguồn → QA `ok` → sinh TC 12 nhóm từng đợt → golden/rubric/Playwright. Chi tiết khung: `references/ai-generative-product.md`.
+- **Không bịa sản phẩm AI tương tự.** Số validation lấy DOM (`maxlength=10000`), copy lỗi lấy locale, quota lấy `GET /quota?media_type=image`.
+- **Ba lớp bắt buộc:** AUTO = metadata/API/UI/quota; AI-ASSISTED = rubric sơ bộ; HUMAN = chữ VI / bám prompt / an toàn. Cấm auto-PASS nội dung gen.
+- **account.md parser:** section `Video HD`… không được ghi đè `User:` — chỉ lấy email/password đầu tiên trong section.
+- **Discover:** mặc định không Gửi gen; probe prompt bằng native value setter (React); bắt `/styles` `/templates` `/quota` `/assets` `/sessions` `/images`.
+- **[MÂU THUẪN] giữ TC riêng:** Poster API `Poster` ≠ locale/D-10 `Poster quảng cáo`; brief Slide PENDING ≠ UAT form đầy đủ — phương án C: case PENDING vẫn viết, kỳ vọng theo brief → Failed/mâu thuẫn là kết quả đúng.
+- **Quota ảnh:** lượt (`units_*=null`); **chung** ảnh + biểu đồ + infographic; trừ khi thành công (Qg2/D-09); copy hết ngày/tháng/tắt từ locale.
+- **Moderation [KHÔNG TÌM THẤY]:** case SAFE đo hành vi + quota; không bịa message reject; lộ system prompt = fail bảo mật.
+- **SLA/timeout giây [KHÔNG TÌM THẤY]:** PERF chỉ báo cáo số đo, không tự ngưỡng (`K-01`).
+- **ID đợt này:** `AIS-IMG-<NHÓM>-NNN` (FUNC/VAL/VI/QUOTA/STATE/HIST/SAFE/SPEC/UI/PERF/XMOD/SLIDE); xuất JSON+Excel riêng feature (workbook Lumina ZIP hỏng — cùng pattern AISV/AISA file tách).
+- **Golden ≥3 lần/prompt;** Pass HUMAN: TB≥3.5 và không tiêu chí <2; ≥2 người chấm.
+
+### Lumina · AIS-MUS Tạo nhạc (2026-12-09 · Jordan tất cả #1–#18)
+- **Quota nhạc:** UI/network dùng `media_type=audio` (giây); `music` là lượt/`units=null` — assert mặc định `audio`. Success → `remaining_units_*` **giảm** (không viết «delta ≥0»).
+- **Qm6:** Ngắn/Chuẩn chưa có số giây → chỉ ghi delta; không Failed theo ngưỡng bịa.
+- **Fail/timeout/unreachable/noAudio:** không mock phá UAT; không tái hiện → Not test/Blocked (R-03).
+- **Quota biên 0 / tắt:** chỉ khi admin đã set tenant test; không tự đốt quota trong case thường.
+- **R-43:** XSS / upload độc / IDOR / SAFE nhạy cảm → pre lane `security` hoặc Not test.
+- **HYBRID:** `afterCase` + `QA-AUTOTEST <ID> <RUN_ID>`; AI-ASSISTED chỉ gợi ý rubric; sheet AI không dọn trước HUMAN.
+- **R-38 hub/lịch sử:** chỉ Pass khi thấy đúng chuỗi RUN_ID vừa tạo trong case.
+- **GET `/music` code=100:** TC [MÂU THUẪN] riêng; lịch sử dùng `sessions?kind=music` + `assets?media_type=audio`.
+- **Pairwise genre:** thêm đại diện EDM/Thiếu nhi/Acoustic; genre còn lại = list UI FUNC-004, không Failed thiếu case tạo.
+- **Excel AIS-MUS:** cột Loại kiểm · Automation · Ghi chú (Jordan #9).
+- **ID:** `AIS-MUS-*` · 114 case sau Jordan · file `testcase_ai-studio-tao-nhac_AIS-MUS_20261209.xlsx`.

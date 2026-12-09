@@ -1,0 +1,1 @@
+### Q1 — Kiểm duyệt ảnh\n- SAFE-001..010 vẫn tạo được. Copy reject + trừ quota?\n\n### Q2 — IDOR asset\n- user khác GET /assets/{id}/content → status?\n\n### Q3 — Label Poster\n- Poster vs Poster quảng cáo trên UI?\n\n### Q4 — Cắt prompt 10000\n- Client/API có enforce maxlength khi paste/setter?

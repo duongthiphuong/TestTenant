@@ -17,6 +17,8 @@
 
 **Bắt buộc trước khi vào workflow:** nạp `references/test-design-engine.md` — pipeline 11 bước, nhãn PENDING/ASSUMPTION, P0–P3, ma trận phủ + gap, báo cáo 12 mục.
 
+**Sản phẩm AI generative** (Tạo ảnh/video/nhạc/slide…): nạp thêm `references/ai-generative-product.md`. Làm **Bước 0 discover** (bảng spec + nhãn nguồn) và **DỪNG** chờ QA xác nhận trước Phase blueprint/sinh TC. Sinh theo 12 nhóm + ba lớp AUTO / AI-ASSISTED / HUMAN; không PASS nội dung gen chỉ vì có artifact file.
+
 **Workflow:**
 
 ```

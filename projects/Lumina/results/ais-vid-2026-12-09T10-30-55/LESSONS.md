@@ -1,0 +1,2 @@
+- L1: UI quota video tính giây (remaining_units); API còn song song remaining_day lượt → QUOTA-001/002
+- L2: Chế độ đầu–cuối hiện 2 slot; tham chiếu dùng ghim jpg/png/mp4 → FUNC-002/003
