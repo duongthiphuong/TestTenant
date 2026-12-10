@@ -1,0 +1,2955 @@
+{
+  "scannedAt": "2026-12-10T04:36:23.003Z",
+  "targetBase": "https://congduclangson.ddns.net/denkycung",
+  "pages": [
+    {
+      "group": "CÔNG ĐỨC",
+      "name": "Tổng quan công đức",
+      "path": "/Admin/Merit/CongDuc/Dashboard",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Dashboard",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tổng quan công đức",
+        "Công đức 6 tháng gần nhất",
+        "Tỷ trọng theo hình thức",
+        "Phân bổ theo mục đích công đức",
+        "Kênh tiếp nhận công đức",
+        "Nguồn tiền theo hòm công đức",
+        "Việc cần xử lý"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [],
+      "buttons": [
+        {
+          "text": "Quản lý công đức",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở wizard tiếp nhận",
+          "href": "/denkycung/tiep-nhan-cong-duc",
+          "dataTarget": ""
+        },
+        {
+          "text": "+ Ghi nhận công đức",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Tiền mặt",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Chuyển khoản",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Hiện vật",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Theo giá trị",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Theo lượt",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem hòm công đức",
+          "href": "/denkycung/Admin/Merit/CongDuc/HomCongDuc",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Tổng quan công đức Đền Kỳ Cùng · Tổng hợp công đức tiền mặt, chuyển khoản và hiện vật Kỳ đang mở · Quý IV / 2026 Quản lý công đức Mở wizard tiếp nhận + Ghi nhận công đức TỔNG CÔNG ĐỨC TRONG KỲ 58,45 tr VNĐ 19 lượt · Đã ghi nhận TIỀN MẶT 9 lượt 49 tr VNĐ 83,8% tổng giá trị · Quỹ tiền mặt CHUYỂN KHOẢN 9 lượt 9,35 tr VNĐ 16,0% tổng giá trị · Quỹ tiền "
+    },
+    {
+      "group": "CÔNG ĐỨC",
+      "name": "Quản lý công đức",
+      "path": "/Admin/Merit/CongDuc/CongDuc",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/CongDuc",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Quản lý công đức",
+        "Danh sách công đức · 19 khoản"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "fromDate",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "toDate",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "search",
+          "label": "",
+          "placeholder": "Tên, mã phiếu, mã giao dịch…",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Mở wizard tiếp nhận",
+          "href": "/denkycung/tiep-nhan-cong-duc",
+          "dataTarget": ""
+        },
+        {
+          "text": "Ghi nhận công đức",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "★",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/a0c6a858-8b93-45d7-8d10-ad2c011ff457",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/a0c6a858-8b93-45d7-8d10-ad2c011ff457",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/70457ce8-99fb-412b-9614-a63233540388",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/70457ce8-99fb-412b-9614-a63233540388",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/aafc1732-9131-4b95-80d4-72544df64401",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/aafc1732-9131-4b95-80d4-72544df64401",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/908e25b2-ebc1-4fa9-84ca-5583283e0bae",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/908e25b2-ebc1-4fa9-84ca-5583283e0bae",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/7ef4e1aa-65e4-4b58-b273-6fdce25a25cf",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/7ef4e1aa-65e4-4b58-b273-6fdce25a25cf",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/0989f295-0d27-4691-9b55-1896a5b9c32d",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/0989f295-0d27-4691-9b55-1896a5b9c32d",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/03994630-5262-4321-9e7f-46d927238733",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/03994630-5262-4321-9e7f-46d927238733",
+          "dataTarget": ""
+        },
+        {
+          "text": "☆",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/654b9d30-0aab-46bd-a8eb-2d7d93425ebc",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/654b9d30-0aab-46bd-a8eb-2d7d93425ebc",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/93c1d48f-d299-45f8-b6af-0c7d835ce8c8",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/93c1d48f-d299-45f8-b6af-0c7d835ce8c8",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/View/d72a0ae4-eb8f-4602-b9b3-5ffe1540dd8d",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/CongDuc/Edit/d72a0ae4-eb8f-4602-b9b3-5ffe1540dd8d",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Quản lý công đức Theo dõi từng khoản — lọc nhanh theo trạng thái & hình thức Kỳ đang mở · Quý IV / 2026 1 phiếu hiện vật chưa nhập đủ kho Mở wizard tiếp nhận Ghi nhận công đức TỔNG CÔNG ĐỨC 58,45 tr VNĐ 19 lượt đã ghi nhận TIỀN MẶT 49 tr VNĐ 9 lượt CHUYỂN KHOẢN 9,35 tr VNĐ 9 lượt HIỆN VẬT ƯỚC TÍNH ≈ 100.000 VNĐ 1 lượt Tất cả 19 Đã ghi nhận 19 Chờ t"
+    },
+    {
+      "group": "CÔNG ĐỨC",
+      "name": "Hòm công đức",
+      "path": "/Admin/Merit/CongDuc/HomCongDuc",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HomCongDuc",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Hòm công đức"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [],
+      "buttons": [
+        {
+          "text": "Tổng quan công đức",
+          "href": "/denkycung/Admin/Merit/CongDuc/Dashboard",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Hòm công đức Máy kiosk được phân công cho Đền Kỳ Cùng · nguồn thiết bị trên tenant Default Tổng quan công đức Chưa bật tính năng Quản lý thiết bị trên đơn vị này (và trên tenant Default). Bật Features → Device management để xem hòm công đức."
+    },
+    {
+      "group": "CÔNG ĐỨC",
+      "name": "Bảng vàng công đức",
+      "path": "/Admin/Merit/CongDuc/BangVang",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/BangVang",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Bảng vàng công đức",
+        "Danh sách xếp hạng · 19 bản ghi"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "HẠNG ↕",
+            "NGƯỜI CÔNG ĐỨC ↕",
+            "HÌNH THỨC ↕",
+            "GIÁ TRỊ ↓",
+            "HIỂN THỊ ↕",
+            "THAO TÁC"
+          ],
+          "rows": 19
+        }
+      ],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "q",
+          "label": "",
+          "placeholder": "Tìm theo tên / địa phương…",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Bản ghi vinh danh",
+          "href": "/denkycung/Admin/Merit/CongDuc/BangVang/Create",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lưu thứ hạng",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Tìm",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Bảng vàng công đức Thứ hạng hiển thị trên bảng vàng · kéo–thả để sắp xếp Kỳ đang mở · Quý IV / 2026 Bản ghi vinh danh Lưu thứ hạng Tất cả Đang hiển thị Đang ẩn Tất cả Tiền mặt CK Hiện vật Tìm Danh sách xếp hạng · 19 bản ghi Kéo hàng để đổi thứ tự, rồi bấm Lưu thứ hạng. Dòng / trang 20 50 100 HẠNG ↕ NGƯỜI CÔNG ĐỨC ↕ HÌNH THỨC ↕ GIÁ TRỊ ↓ HIỂN THỊ ↕ "
+    },
+    {
+      "group": "THU CHI",
+      "name": "Tổng quan thu chi",
+      "path": "/Admin/Merit/CongDuc/ThuChi",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/ThuChi",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tổng quan thu chi",
+        "Thu – chi 6 tháng gần nhất",
+        "Thu – chi theo quỹ",
+        "Cơ cấu nguồn thu",
+        "Cơ cấu chi theo hạng mục"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "month",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả các tháng",
+            "Tháng 12/2026",
+            "Tháng 11/2026",
+            "Tháng 10/2026",
+            "Tháng 09/2026",
+            "Tháng 08/2026",
+            "Tháng 07/2026",
+            "Tháng 06/2026",
+            "Tháng 05/2026",
+            "Tháng 04/2026"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Quản lý thu",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu",
+          "dataTarget": ""
+        },
+        {
+          "text": "Quản lý chi",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi",
+          "dataTarget": ""
+        },
+        {
+          "text": "Thu",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Chi",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Tổng quan thu chi Đền Kỳ Cùng · Theo dõi dòng tiền thu – chi theo tháng, quỹ và hạng mục Kỳ đang mở · Quý IV / 2026 Tất cả các tháng Tháng 12/2026 Tháng 11/2026 Tháng 10/2026 Tháng 09/2026 Tháng 08/2026 Tháng 07/2026 Tháng 06/2026 Tháng 05/2026 Tháng 04/2026 Tháng 03/2026 Tháng 02/2026 Tháng 01/2026 Quản lý thu Quản lý chi CHÊNH LỆCH THU – CHI +99,"
+    },
+    {
+      "group": "THU CHI",
+      "name": "Quản lý thu",
+      "path": "/Admin/Merit/CongDuc/Thu",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Thu",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Quản lý thu",
+        "Khớp giao dịch ngân hàng"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "fundId",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả quỹ",
+            "Quỹ tiền mặt",
+            "Quỹ tiền gửi"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "fromDate",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "toDate",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "search",
+          "label": "",
+          "placeholder": "Tìm số phiếu / nội dung…",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Xuất Excel",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/ExportExcel?status=all&unit=DenKyCung",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lập phiếu thu",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Khóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/1dac47fb-dc8a-467f-863e-915a7cd9af8a",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/29146bd6-6e1a-4e53-b18c-d6b43880914d",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/0a1187ab-56db-4bc4-bb67-75d1da4d5182",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/76e66fd7-3215-4a30-af1c-2925f4b249eb",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/6b7af7b9-9eb7-4712-a5c0-261551628497",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/346e2c56-7fed-414b-9ca8-2a1c2db8d779",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/c56f6a97-3879-4aa7-a7da-7ed60d3a9b44",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/89012c2f-f525-470c-a3ec-4665c5ad9f1c",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/fa6cf6c0-db84-421c-baa0-e642bf9859fb",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/32f404af-1df1-4286-ae79-ae066a9eb2cf",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/e948df6e-9069-4910-bb7a-c8cd26f1bd37",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/052b5324-b220-466b-aa23-fa319ab5d01b",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/8e4f3bc1-06c2-47f3-9774-ed144e7cfffc",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/de88e284-ec4e-41ea-b50e-55268bd5b72c",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở khóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/aca678af-17df-4c06-b8e2-7ac8bb377fa0",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/0f76b5fb-3f0c-48ad-801a-70970e11074b",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/76e7948b-1baa-4cdc-ba0b-9bef329a4c3a",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/4159566e-dd5f-4c77-bc22-325d21ee95c8",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Thu/Edit/5f6b2b26-2c7f-4578-96b4-e7f96723e3ee",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Quản lý thu Phiếu thu trong kỳ · ghi sổ và khóa khi cần Kỳ đang mở · Quý IV / 2026 Xuất Excel Lập phiếu thu TỔNG THU TRONG KỲ 93,9 tr VNĐ Quý IV / 2026 · mọi nguồn KHỚP CHUYỂN KHOẢN 9,35 tr VNĐ Đã khớp giao dịch ngân hàng CHƯA KHỚP CK 0 VNĐ 0 phiếu chờ khớp sao kê SỐ PHIẾU THU 20 phiếu Trong kỳ báo cáo Tất cả 20 Chưa ghi sổ 0 Đã ghi sổ 20 Chưa khớp"
+    },
+    {
+      "group": "THU CHI",
+      "name": "Quản lý chi",
+      "path": "/Admin/Merit/CongDuc/Chi",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Chi",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Quản lý chi"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "fundId",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả quỹ",
+            "Quỹ tiền mặt",
+            "Quỹ tiền gửi"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "fromDate",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "toDate",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "search",
+          "label": "",
+          "placeholder": "Tìm nội dung / người nhận…",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Xuất Excel",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/ExportExcel?status=all&unit=DenKyCung",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lập phiếu chi",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit/f1298e12-a012-4cce-b721-2eb61da56fac",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở khóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit/bdc1174c-a219-4233-a2be-d83520927706",
+          "dataTarget": ""
+        },
+        {
+          "text": "Duyệt",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit/7b95d865-9377-4ecc-ba62-ed195758856e",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit/c74e2133-6940-4af5-b541-67e15f6f791f",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit/e427e2d0-fa71-489b-abef-68fa905040b4",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Chi/Edit/65afa59f-ff3a-4885-9941-78f0bd4951fb",
+          "dataTarget": ""
+        },
+        {
+          "text": "‹",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "›",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Quản lý chi Phiếu chi từ quỹ · chỉ phiếu đã duyệt mới vào số dư & báo cáo Kỳ đang mở · Quý IV / 2026 Xuất Excel Lập phiếu chi TỔNG CHI TRONG KỲ 36,4 tr VNĐ Mọi trạng thái ĐÃ DUYỆT 600.000 VNĐ 2 phiếu CHỜ DUYỆT 35,8 tr VNĐ 4 phiếu Tất cả 6 Chờ duyệt 4 Đã duyệt 2 Tất cả quỹ Quỹ tiền mặt Quỹ tiền gửi – Lọc Hiển thị 20 50 100 / trang NỘI DUNG ↕ DANH MỤ"
+    },
+    {
+      "group": "THU CHI",
+      "name": "Quỹ",
+      "path": "/Admin/Merit/CongDuc/Quy",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Quy",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Quỹ · Đền Kỳ Cùng",
+        "Quỹ tiền mặt",
+        "Quỹ tiền gửi"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [],
+      "buttons": [
+        {
+          "text": "Đối soát két",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xuất Excel",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/ExportListExcel?unit=DenKyCung",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ quỹ",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Detail/26f18bb5-e987-4ddb-91f0-9dae796f2b9a",
+          "dataTarget": ""
+        },
+        {
+          "text": "Nộp vào NH",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Detail/26f18bb5-e987-4ddb-91f0-9dae796f2b9a?op=deposit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Điều chỉnh",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Detail/26f18bb5-e987-4ddb-91f0-9dae796f2b9a?op=adjust",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ quỹ",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Detail/26a2c99c-7026-402c-8a2e-ebdae776b0af",
+          "dataTarget": ""
+        },
+        {
+          "text": "Quản lý STK",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Edit/26a2c99c-7026-402c-8a2e-ebdae776b0af",
+          "dataTarget": ""
+        },
+        {
+          "text": "Ghi lãi NH",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Detail/26a2c99c-7026-402c-8a2e-ebdae776b0af?op=interest",
+          "dataTarget": ""
+        },
+        {
+          "text": "Điều chỉnh",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy/Detail/26a2c99c-7026-402c-8a2e-ebdae776b0af?op=adjust",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Quỹ · Đền Kỳ Cùng Kỳ đang mở · Quý IV / 2026 Đối soát két Xuất Excel TỔNG HAI QUỸ 94,86 tr VNĐ Tiền mặt 83,9 tr VNĐ 88% Tiền gửi 10,96 tr VNĐ 12% TIENMAT Quỹ tiền mặt 83,9 tr VNĐ ĐẦU KỲ từ 01/10/2026 0 VNĐ THU KỲ Quý IV / 2026 + 84,55 tr VNĐ CHI KỲ Quý IV / 2026 − 650.000 VNĐ BIẾN ĐỘNG GẦN NHẤT Xem sổ 10/12/2026 Cầu an, cầu siêu cho cửu huyền thất "
+    },
+    {
+      "group": "THU CHI",
+      "name": "Tài khoản nhận",
+      "path": "/Admin/Merit/CongDuc/TaiKhoan",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/TaiKhoan",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tài khoản nhận công đức",
+        "Tài khoản / quỹ · 1"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "‹",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "›",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Tài khoản nhận công đức Tài khoản / quỹ nhận dùng cho QR công đức Kỳ đang mở · Quý IV / 2026 Tài khoản / quỹ · 1 Hiển thị 20 50 100 / trang TÊN QUỸ ↑ NGÂN HÀNG ↕ SỐ TK ↕ CHỦ TK ↕ TRẠNG THÁI ↕ ttb_denkycung VietinBank 116002680669 PennySandbox Đang dùng Hiển thị 1–1 / 1 tài khoản ‹ 1 ›"
+    },
+    {
+      "group": "THU CHI",
+      "name": "Đối soát két",
+      "path": "/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Đối soát két tiền mặt",
+        "Lập biên bản đối soát",
+        "Lịch sử gần đây"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "CountedAmount",
+          "label": "",
+          "placeholder": "0",
+          "required": true
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "ConfirmedByName",
+          "label": "",
+          "placeholder": "Họ tên người chứng kiến",
+          "required": false
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "Note",
+          "label": "",
+          "placeholder": "VD: Thiếu do chưa kịp nộp biên lai…",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "← Quỹ",
+          "href": "/denkycung/Admin/Merit/CongDuc/Quy",
+          "dataTarget": ""
+        },
+        {
+          "text": "Ghi nhận đối soát",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Quỹ Đối soát két tiền mặt So sánh số dư Quỹ tiền mặt trên sổ với số đếm thực tế trong két Kỳ đang mở · Quý IV / 2026 ← Quỹ Lập biên bản đối soát SỐ DƯ SỔ · QUỸ TIỀN MẶT 83,9 tr VNĐ Cập nhật realtime Số tiền đếm trong két Người xác nhận (tuỳ chọn) Ghi chú / lý do lệch 0/512 Nếu lệch: ghi biên bản tại đây, rồi bấm Tạo điều chỉnh ở lịch sử bên phải — "
+    },
+    {
+      "group": "HIỆN VẬT",
+      "name": "Tổng quan hiện vật",
+      "path": "/Admin/Merit/CongDuc/HienVat/TongQuan",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HienVat/TongQuan",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tổng quan hiện vật",
+        "Nhập – xuất 6 tháng gần nhất",
+        "Nhập – xuất theo kho",
+        "Kho di vật của di tích",
+        "Nhà kho vật tư – tu bổ",
+        "Trưng bày / sử dụng tại chỗ",
+        "Cơ cấu nguồn nhập",
+        "Cơ cấu tồn theo nhóm",
+        "Tồn theo kho",
+        "Kho di vật của di tích",
+        "Nhà kho vật tư – tu bổ",
+        "Trưng bày / sử dụng tại chỗ"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "month",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả các tháng",
+            "Tháng 10/2026",
+            "Tháng 11/2026",
+            "Tháng 12/2026"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Loại hiện vật",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat",
+          "dataTarget": ""
+        },
+        {
+          "text": "Kho hiện vật",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho",
+          "dataTarget": ""
+        },
+        {
+          "text": "Nhập",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xuất",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Tổng quan hiện vật Đền Kỳ Cùng · Theo dõi nhập, xuất và tồn theo tháng, kho và nhóm Kỳ đang mở · Quý IV / 2026 Phạm vi Tất cả các tháng Tháng 10/2026 Tháng 11/2026 Tháng 12/2026 Loại hiện vật Kho hiện vật CHÊNH LỆCH NHẬP − XUẤT +50.000 VNĐ Tất cả các tháng Tồn hiện tại 50.000 VNĐ · dùng được 50.000 VNĐ · hỏng 0 VNĐ TỔNG NHẬP 50.000 VNĐ 1 phiếu nhập"
+    },
+    {
+      "group": "HIỆN VẬT",
+      "name": "Loại hiện vật",
+      "path": "/Admin/Merit/CongDuc/HienVat",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HienVat",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Loại hiện vật"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "q",
+          "label": "",
+          "placeholder": "Tìm tên / mã loại hiện vật…",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Quản lý kho",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho",
+          "dataTarget": ""
+        },
+        {
+          "text": "+ Thêm loại hiện vật",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ chi tiết",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Detail/ffbe7794-1d23-4a46-8ce0-2cb1780a3a88",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit/ffbe7794-1d23-4a46-8ce0-2cb1780a3a88",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ chi tiết",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Detail/21359d6e-be9f-4668-a0d0-c052709c7253",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit/21359d6e-be9f-4668-a0d0-c052709c7253",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ chi tiết",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Detail/e048e54b-33b6-445b-bfbc-c58f8be80177",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit/e048e54b-33b6-445b-bfbc-c58f8be80177",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ chi tiết",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Detail/1c2cdc3b-7503-4c8e-be59-68829be3f0af",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit/1c2cdc3b-7503-4c8e-be59-68829be3f0af",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ chi tiết",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Detail/4c42fb50-5c5a-44c0-851d-44ef58e38ee7",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit/4c42fb50-5c5a-44c0-851d-44ef58e38ee7",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sổ chi tiết",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Detail/fd84cbac-ed7c-4836-8597-0f6861bdc114",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat/Edit/fd84cbac-ed7c-4836-8597-0f6861bdc114",
+          "dataTarget": ""
+        },
+        {
+          "text": "‹",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "›",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Loại hiện vật Loại hiện vật · tồn theo từng kho và tình trạng 6 mức (mới, tốt, khá, cổ vật, cần tu sửa, hỏng một phần) từ sổ phiếu Kỳ đang mở · Quý IV / 2026 Quản lý kho + Thêm loại hiện vật GIÁ TRỊ TỒN 50.000 VNĐ Theo thành tiền các phiếu MỚI 100% 0 mọi loại, mọi kho ĐÃ QUA SỬ DỤNG – TỐT 0 mọi loại, mọi kho ĐÃ QUA SỬ DỤNG – KHÁ 1 mọi loại, mọi kho"
+    },
+    {
+      "group": "HIỆN VẬT",
+      "name": "Chờ nhập từ công đức",
+      "path": "/Admin/Merit/CongDuc/HienVat/ChoNhapCongDuc",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HienVat/ChoNhapCongDuc",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Chờ nhập từ công đức"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [],
+      "buttons": [
+        {
+          "text": "← Loại hiện vật",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat",
+          "dataTarget": ""
+        },
+        {
+          "text": "Nhập kho",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Chờ nhập từ công đức Các dòng hiện vật công đức chưa nhập kho Kỳ đang mở · Quý IV / 2026 1 dòng chờ nhập ← Loại hiện vật Hiện vật Phiếu công đức Số lượng Giá ước tính Ngày THAO TÁC Lư hương Mới 100% CD-20261204-8935850BE1C90EA1 1 Cái ≈ 100.000 VNĐ 04/12/2026 Nhập kho"
+    },
+    {
+      "group": "HIỆN VẬT",
+      "name": "Kho hiện vật",
+      "path": "/Admin/Merit/CongDuc/Kho",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Kho",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Kho hiện vật",
+        "Danh sách kho · 3"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "Tình trạng",
+            "Sổ sách",
+            "Thực tế đếm được *",
+            "Chênh lệch"
+          ],
+          "rows": 6
+        }
+      ],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Nhập kho",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xuất kho",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Điều chuyển",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Kiểm kê",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Danh mục",
+          "href": "/denkycung/Admin/Merit/CongDuc/HienVat",
+          "dataTarget": ""
+        },
+        {
+          "text": "Thêm kho",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem kho",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Stock/4a8ce8b0-4c2c-4caa-9354-3504d7388494",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Edit/4a8ce8b0-4c2c-4caa-9354-3504d7388494",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem kho",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Stock/8213af04-12e4-41d0-9df6-1b3754a1fef0",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Edit/8213af04-12e4-41d0-9df6-1b3754a1fef0",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem kho",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Stock/690d6ab5-d7f6-4498-9d6b-918366becd95",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/Kho/Edit/690d6ab5-d7f6-4498-9d6b-918366becd95",
+          "dataTarget": ""
+        },
+        {
+          "text": "‹",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "›",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Kho hiện vật Nơi lưu giữ / bàn giao · tồn giá trị realtime Kỳ đang mở · Quý IV / 2026 Nhập kho Xuất kho Điều chuyển Kiểm kê Danh mục Thêm kho TỔNG GIÁ TRỊ TỒN 50.000 VNĐ Toàn bộ kho di tích SỐ KHO 3 3 kho đang dùng LOẠI CÒN TỒN 1 trên 6 loại Danh sách kho · 3 Hiển thị 20 50 100 / trang KHO ↑ GIÁ TRỊ TỒN ↕ LOẠI HÀNG ↕ TRẠNG THÁI ↕ THAO TÁC Kho di vậ"
+    },
+    {
+      "group": "VẬN HÀNH & CẤU HÌNH",
+      "name": "Điểm tiếp nhận",
+      "path": "/Admin/Merit/CongDuc/DiemTiepNhan",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/DiemTiepNhan",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Điểm tiếp nhận",
+        "Danh sách điểm tiếp nhận · 5"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "+ Thêm điểm",
+          "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở kiosk",
+          "href": "https://congduclangson.ddns.net/denkycung/tiep-nhan-cong-duc?mode=kiosk&pointId=5ada3341-3c76-4aa0-a4db-2ff8e025962f",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sao chép liên kết",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan/Edit/5ada3341-3c76-4aa0-a4db-2ff8e025962f",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở kiosk",
+          "href": "https://congduclangson.ddns.net/denkycung/tiep-nhan-cong-duc?mode=kiosk&pointId=815888b5-78bf-4a78-80e3-e13f1a68e95f",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan/Edit/815888b5-78bf-4a78-80e3-e13f1a68e95f",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở kiosk",
+          "href": "https://congduclangson.ddns.net/denkycung/tiep-nhan-cong-duc?mode=kiosk&pointId=525e0f0c-0100-4a18-9164-d96b13d9c5eb",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan/Edit/525e0f0c-0100-4a18-9164-d96b13d9c5eb",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở kiosk",
+          "href": "https://congduclangson.ddns.net/denkycung/tiep-nhan-cong-duc?mode=kiosk&pointId=0118d764-57ea-42f4-8a21-2730796dd2d9",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan/Edit/0118d764-57ea-42f4-8a21-2730796dd2d9",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở kiosk",
+          "href": "https://congduclangson.ddns.net/denkycung/tiep-nhan-cong-duc?mode=kiosk&pointId=4194c638-0cd9-49a8-a774-2131939d8f4a",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan/Edit/4194c638-0cd9-49a8-a774-2131939d8f4a",
+          "dataTarget": ""
+        },
+        {
+          "text": "‹",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "›",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Điểm tiếp nhận Vị trí bàn tiếp nhận công đức (Stage 0 của wizard / kiosk) Kỳ đang mở · Quý IV / 2026 + Thêm điểm Danh sách điểm tiếp nhận · 5 Hiển thị 20 50 100 / trang MÃ ↕ TÊN ĐIỂM ↕ TÊN NGẮN ↕ TRẠNG THÁI ↕ THAO TÁC BÀN 04 Bàn tiếp nhận Bến Đá Kỳ Cùng Bến Đá Kỳ Cùng Đang dùng Mở kiosk Sao chép liên kết Sửa Xóa BÀN 03 Bàn tiếp nhận Hậu Cung · Cung"
+    },
+    {
+      "group": "BÁO CÁO & KỲ",
+      "name": "Báo cáo tài chính",
+      "path": "/Admin/Merit/CongDuc/BaoCao",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/BaoCao",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Báo cáo tài chính",
+        "Luân chuyển số dư trong kỳ",
+        "Diễn biến số dư cuối kỳ",
+        "Diễn biến thu – chi theo tháng",
+        "Cơ cấu thu theo hình thức",
+        "Chi theo hạng mục: kỳ này so với kỳ trước",
+        "Luân chuyển từng quỹ",
+        "Đối chiếu số dư ngân hàng & tiền mặt",
+        "Kiểm soát kỳ báo cáo"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "periodFilter",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Quý I / 2027 (Đã khóa sổ)",
+            "Quý IV / 2026 (Đã khóa sổ)",
+            "Quý III / 2026 (Đang mở)",
+            "Quý II / 2026 (Đang mở)",
+            "Quý I / 2026 (Đang mở)",
+            "Quý IV / 2025 (Đang mở)",
+            "Quý III / 2025 (Đang mở)",
+            "Quý II / 2025 (Đang mở)",
+            "Quý I / 2025 (Đang mở)",
+            "Quý IV / 2024 (Đang mở)"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Xuất báo cáo PDF",
+          "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/BaoCao/Print?periodKey=2026-Q4&unit=DenKyCung",
+          "dataTarget": ""
+        },
+        {
+          "text": "Thu",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Chi",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Báo cáo tài chính Đền Kỳ Cùng · Luân chuyển quỹ, đối chiếu ngân hàng và kiểm soát chứng từ theo kỳ Đã khóa sổ · Quý IV / 2026 Quý I / 2027 (Đã khóa sổ) Quý IV / 2026 (Đã khóa sổ) Quý III / 2026 (Đang mở) Quý II / 2026 (Đang mở) Quý I / 2026 (Đang mở) Quý IV / 2025 (Đang mở) Quý III / 2025 (Đang mở) Quý II / 2025 (Đang mở) Quý I / 2025 (Đang mở) Quý"
+    },
+    {
+      "group": "BÁO CÁO & KỲ",
+      "name": "Kỳ tài chính",
+      "path": "/Admin/Merit/CongDuc/KyTaiChinh",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/KyTaiChinh",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Kỳ tài chính",
+        "Lịch tài chính toàn tỉnh",
+        "Các kỳ"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [],
+      "buttons": [
+        {
+          "text": "Mở lại",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Đóng kỳ",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Kỳ tài chính Lịch tài chính tỉnh thiết lập chung · di tích đóng/mở sổ trong từng kỳ Kỳ đang mở · Quý IV / 2026 Lịch tài chính toàn tỉnh Kế thừa từ tỉnh Chu kỳ hiện tại: Theo quý · năm tài chính bắt đầu Tháng 1. Di tích không sửa lịch — chỉ đóng/mở sổ kỳ của mình. Đổi chu kỳ chỉ ảnh hưởng bản ghi phát sinh sau đó. Các kỳ KỲ TRẠNG THÁI Quý I / 2027 Đ"
+    },
+    {
+      "group": "VẬN HÀNH & CẤU HÌNH",
+      "name": "Cấu hình QR/Thanh toán",
+      "path": "/Admin/Merit/CongDuc/QrConfig",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/QrConfig",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tài khoản nhận (đồng bộ Penny)",
+        "QR tĩnh (in / dán quầy)"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "QUỸ / TÊN",
+            "NH / STK",
+            "NGUỒN",
+            "TRẠNG THÁI",
+            "ĐỒNG BỘ"
+          ],
+          "rows": 1
+        }
+      ],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "static-account",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "— Chọn —",
+            "VietinBank — 116002680669 (PennySandbox) · Penny"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "static-template",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Gọn (compact)",
+            "Gọn + thông tin (compact2)",
+            "Chỉ mã QR (qr_only)",
+            "In ấn (print)"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Đồng bộ từ Penny",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem QR tĩnh",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Tạo QR với key",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lưu vào tài khoản",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Tài khoản nhận (đồng bộ Penny) Đồng bộ từ Penny QUỸ / TÊN NH / STK NGUỒN TRẠNG THÁI ĐỒNG BỘ ttb_denkycung VietinBank · 116002680669 PennySandbox Penny Active Đang dùng 2/12/2026 11:42 QR tĩnh (in / dán quầy) Tài khoản nhận (đang dùng) — Chọn — VietinBank — 116002680669 (PennySandbox) · Penny Mẫu Gọn (compact) Gọn + thông tin (compact2) Chỉ mã QR (q"
+    },
+    {
+      "group": "VẬN HÀNH & CẤU HÌNH",
+      "name": "Âm thanh đọc số tiền",
+      "path": "/Admin/Merit/CongDuc/MoneyAudio",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/MoneyAudio",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Âm thanh đọc số tiền",
+        "Cấu hình",
+        "Nghe thử"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "Settings.AutoPlayOnDonation",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "number",
+          "name": "Settings.Volume",
+          "label": "Âm lượng (%)",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "Settings.PrefixFiles",
+          "label": "File mở đầu (prefix)",
+          "placeholder": "Vd: 001.mp3 — để trống dùng manifest.json",
+          "required": false
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "Settings.SuffixFiles",
+          "label": "File kết thúc (suffix)",
+          "placeholder": "Cụm sau phần số (chứa “VNĐ”)",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "cd-ma-amount",
+          "label": "Số tiền",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Lưu cấu hình",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Nghe thử",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Dừng",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Âm thanh đọc số tiền Đọc thành tiếng số tiền sau chuyển khoản thành công · nghe thử tại đây Kỳ đang mở · Quý IV / 2026 Cấu hình Tự động đọc khi khách CK công đức thành công Âm lượng (%) File mở đầu (prefix) File kết thúc (suffix) Lưu cấu hình Nghe thử Nhập số tiền rồi nghe thử — dùng cấu hình prefix/suffix & âm lượng (chưa cần lưu). Số tiền Nghe th"
+    },
+    {
+      "group": "VẬN HÀNH & CẤU HÌNH",
+      "name": "Xóa dữ liệu",
+      "path": "/Admin/Merit/CongDuc/XoaDuLieu",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/XoaDuLieu",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Xóa dữ liệu tài chính",
+        "1. Chọn kiểu dữ liệu",
+        "Kênh tiếp nhận công đức",
+        "2. Cảnh báo sẽ xóa"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "cd-purge-kinds-all",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "kind",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "kind",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "kind",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "kind",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "kind",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Xem số lượng sẽ xóa",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa dữ liệu đã chọn",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Xóa dữ liệu tài chính Xóa hàng loạt dữ liệu giao dịch của đơn vị Đền Kỳ Cùng. Thao tác không hoàn tác được. Chỉ xóa dữ liệu giao dịch . Không xóa danh mục quỹ, kho, điểm tiếp nhận, tài khoản nhận, loại hiện vật. Chỉ tài khoản Administrator được dùng chức năng này. 1. Chọn kiểu dữ liệu Chọn tất cả Dữ liệu công đức Dữ liệu thu Dữ liệu chi Dữ liệu hiệ"
+    },
+    {
+      "group": "THANH TOÁN",
+      "name": "Tra cứu sự kiện thanh toán",
+      "path": "/Admin/PaymentEvents",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/PaymentEvents",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Sự kiện thanh toán (Penny / CAP)"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "Thời gian nhận",
+            "Loại sự kiện",
+            "Mã Event / Bill / HĐ",
+            "Số tiền",
+            "Trạng thái",
+            "Queue / Client",
+            "Chi tiết"
+          ],
+          "rows": 1
+        }
+      ],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "q",
+          "label": "Tìm kiếm",
+          "placeholder": "Mã event, billId, mã HĐ, nội dung...",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "eventType",
+          "label": "Loại sự kiện",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "-- Tất cả --",
+            "penny.v1.invoice.paid"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "status",
+          "label": "Trạng thái CAP",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "-- Tất cả --",
+            "Succeeded",
+            "Failed",
+            "Scheduled"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "from",
+          "label": "Từ ngày",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "name": "to",
+          "label": "Đến ngày",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa lọc",
+          "href": "/denkycung/Admin/PaymentEvents",
+          "dataTarget": ""
+        },
+        {
+          "text": "JSON",
+          "href": "",
+          "dataTarget": "#evt-json-8685020666894495745"
+        }
+      ],
+      "modals": [
+        {
+          "id": "evt-json-8685020666894495745",
+          "title": "Chi tiết sự kiện #8685020666894495745 — penny.v1.invoice.paid",
+          "fieldCount": 0,
+          "fields": []
+        }
+      ],
+      "bodySnippet": "Sự kiện thanh toán (Penny / CAP) Sự kiện của đơn vị DenKyCung (Tổng: 1) Tìm kiếm Loại sự kiện -- Tất cả -- penny.v1.invoice.paid Trạng thái CAP -- Tất cả -- Succeeded Failed Scheduled Từ ngày Đến ngày Lọc Xóa lọc Thời gian nhận Loại sự kiện Mã Event / Bill / HĐ Số tiền Trạng thái Queue / Client Chi tiết 09/12/2026 06:17:39 CAP #8685020666894495745 "
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Tin tức (Admin)",
+      "path": "/Admin/TinTuc",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/TinTuc",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Danh sách tin tức"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "STT",
+            "TÍNH NĂNG",
+            "TIN TỨC",
+            "TRẠNG THÁI",
+            "CHUYÊN MỤC",
+            "NGÀY XUẤT BẢN",
+            "ĐỒNG BỘ",
+            "THAO TÁC"
+          ],
+          "rows": 1
+        }
+      ],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "title",
+          "label": "TIÊU ĐỀ",
+          "placeholder": "Tìm theo tiêu đề...",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "categories",
+          "label": "CHUYÊN MỤC",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả",
+            "Di tích lịch sử",
+            "Đền chùa · tín ngưỡng",
+            "Lễ hội",
+            "Du lịch tâm linh",
+            "Bảo tồn"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "status",
+          "label": "TRẠNG THÁI BIÊN TẬP",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả",
+            "Biên soạn",
+            "Chờ biên tập",
+            "Đang biên tập",
+            "Chờ biên tập kỹ thuật",
+            "Biên tập kỹ thuật",
+            "Trả lại biên tập viên",
+            "Chờ kiểm duyệt",
+            "Đang kiểm duyệt",
+            "Chờ xuất bản"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "visibility",
+          "label": "HIỂN THỊ",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả",
+            "Công khai",
+            "Ẩn"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "sort",
+          "label": "SẮP XẾP THEO",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Mới nhất",
+            "Cũ nhất",
+            "Mới xuất bản",
+            "Ngày ghim giảm dần"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "news-select-all",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Xuất Excel",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Thêm tin tức",
+          "href": "/denkycung/Admin/TinTuc/Tao",
+          "dataTarget": ""
+        },
+        {
+          "text": "Tải lại",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Danh sách tin tức Xuất Excel Thêm tin tức TIÊU ĐỀ CHUYÊN MỤC Tất cả Di tích lịch sử Đền chùa · tín ngưỡng Lễ hội Du lịch tâm linh Bảo tồn TRẠNG THÁI BIÊN TẬP Tất cả Biên soạn Chờ biên tập Đang biên tập Chờ biên tập kỹ thuật Biên tập kỹ thuật Trả lại biên tập viên Chờ kiểm duyệt Đang kiểm duyệt Chờ xuất bản Chờ ngày xuất bản Đang xuất bản Xuất bản G"
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Bình luận (Admin)",
+      "path": "/Admin/Portal.Core.Modules.Comment/CommentAdmin/Index",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Portal.Core.Modules.Comment/CommentAdmin/Index",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Bình luận"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "Bài viết",
+            "Email",
+            "Bình luận",
+            "Trạng thái",
+            "Cập nhật",
+            "Thao tác"
+          ],
+          "rows": 0
+        }
+      ],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "search",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "status",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả trạng thái",
+            "Chờ duyệt",
+            "Đã đăng",
+            "Đã gỡ"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "sort",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Mới nhất",
+            "Cũ nhất"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "pageSize",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "20",
+            "50",
+            "100"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Bình luận Chờ duyệt (0) Đã đăng (0) Đã gỡ (0) Tìm kiếm Trạng thái Tất cả trạng thái Chờ duyệt Đã đăng Đã gỡ Sắp xếp Mới nhất Cũ nhất Số dòng 20 50 100 Lọc 0 bình luận Bài viết Email Bình luận Trạng thái Cập nhật Thao tác Trang 1"
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Email bị chặn",
+      "path": "/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Index",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Index",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Email bị chặn"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "Email",
+            "Mô tả"
+          ],
+          "rows": 0
+        }
+      ],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "search",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Chặn email",
+          "href": "/denkycung/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Edit",
+          "dataTarget": ""
+        },
+        {
+          "text": "Tìm kiếm",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Email bị chặn Chặn email Tìm kiếm Tìm kiếm 0 email bị chặn Email Mô tả Trang 1"
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Văn bản / Tư liệu",
+      "path": "/Admin/VanBan",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/VanBan",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Văn bản pháp quy",
+        "Bộ lọc",
+        "Văn bản pháp quy"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "CHỌN",
+            "SỐ HIỆU",
+            "TRÍCH YẾU",
+            "NGÀY BAN HÀNH",
+            "TRẠNG THÁI",
+            "LƯỢT XEM",
+            "THAO TÁC"
+          ],
+          "rows": 0
+        }
+      ],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "title",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "status",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả",
+            "Biên soạn",
+            "Chờ biên tập",
+            "Đang biên tập",
+            "Chờ biên tập kỹ thuật",
+            "Biên tập kỹ thuật",
+            "Trả lại biên tập viên",
+            "Chờ kiểm duyệt",
+            "Đang kiểm duyệt",
+            "Chờ xuất bản"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "visibility",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả",
+            "Công khai",
+            "Nội bộ"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "sort",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Mới cập nhật",
+            "Cũ nhất",
+            "Ngày ban hành giảm dần",
+            "Ngày ban hành tăng dần",
+            "Ngày xuất bản giảm dần",
+            "Ngày xuất bản tăng dần"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xuất Excel",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Văn bản pháp quy Thêm văn bản Bộ lọc Trích yếu hoặc số hiệu Trạng thái Tất cả Biên soạn Chờ biên tập Đang biên tập Chờ biên tập kỹ thuật Biên tập kỹ thuật Trả lại biên tập viên Chờ kiểm duyệt Đang kiểm duyệt Chờ xuất bản Chờ ngày xuất bản Đang xuất bản Xuất bản Gỡ bài Hết hạn Xóa bài viết Hiển thị Tất cả Công khai Nội bộ Sắp xếp Mới cập nhật Cũ nhấ"
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Hỏi đáp",
+      "path": "/Admin/HoiDap",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/HoiDap",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Quản lý hỏi đáp",
+        "Bộ lọc",
+        "Danh sách hỏi đáp"
+      ],
+      "tabs": [],
+      "tables": [
+        {
+          "headers": [
+            "CHỌN",
+            "TIÊU ĐỀ",
+            "NGÀY HỎI",
+            "TRẠNG THÁI",
+            "NGƯỜI XỬ LÝ",
+            "SỐ CÂU TRẢ LỜI"
+          ],
+          "rows": 0
+        }
+      ],
+      "filters": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "tenant",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Đơn vị hiện tại"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "title",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "assignedName",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "status",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Tất cả",
+            "Chờ xử lý",
+            "Duyệt",
+            "Đã xử lý",
+            "Không xử lý"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "sort",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "Mới nhất",
+            "Cũ nhất"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Lọc",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xuất Excel",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Quản lý hỏi đáp Bộ lọc Đơn vị Đơn vị hiện tại Tiêu đề Người xử lý Trạng thái Tất cả Chờ xử lý Duyệt Đã xử lý Không xử lý Sắp xếp Mới nhất Cũ nhất Lọc Xuất Excel Chọn các câu hỏi để chỉ xuất dòng đã chọn; không chọn sẽ xuất toàn bộ kết quả đang lọc. Tổng số: 0 Danh sách hỏi đáp CHỌN TIÊU ĐỀ NGÀY HỎI TRẠNG THÁI NGƯỜI XỬ LÝ SỐ CÂU TRẢ LỜI Không tìm th"
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Giới thiệu trang chủ",
+      "path": "/Admin/TrangChu/GioiThieu",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/TrangChu/GioiThieu",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Giới thiệu trang chủ",
+        "Trên trang này",
+        "Nội dung giới thiệu",
+        "Thông tin tham quan",
+        "Số liệu nổi bật",
+        "Thư viện ảnh"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "Title",
+          "label": "Tiêu đề",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "BodyHtml",
+          "label": "Nội dung giới thiệu",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "VisitOpeningHours",
+          "label": "Giờ mở cửa",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "VisitTicket",
+          "label": "Vé tham quan",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "VisitFestival",
+          "label": "Lễ hội chính",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "VisitAddress",
+          "label": "Địa chỉ",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "H1Num",
+          "label": "Số liệu 1",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "H1Label",
+          "label": "Nhãn cho số liệu 1",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "H2Num",
+          "label": "Số liệu 2",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "H2Label",
+          "label": "Nhãn cho số liệu 2",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "H3Num",
+          "label": "Số liệu 3",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "H3Label",
+          "label": "Nhãn cho số liệu 3",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "GalleryCaptions",
+          "label": "Chú thích ảnh",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Xem trang chủ ↗",
+          "href": "/denkycung/",
+          "dataTarget": ""
+        },
+        {
+          "text": "Lưu giới thiệu",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Giới thiệu trang chủ Cập nhật nội dung giới thiệu, thông tin tham quan và tư liệu hiển thị trên trang chủ. Xem trang chủ ↗ Lưu giới thiệu Trên trang này Nội dung giới thiệu Thông tin tham quan Số liệu nổi bật Thư viện ảnh Nội dung giới thiệu Banner di tích có thể dùng tiêu đề và đoạn trích từ nội dung giới thiệu. Các mục mô tả có ảnh được quản lý t"
+    },
+    {
+      "group": "NỘI DUNG",
+      "name": "Thông tin cổng thông tin",
+      "path": "/Admin/ThongTinCong",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/ThongTinCong",
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Thông tin cổng thông tin",
+        "Trên trang này",
+        "Cấu hình bổ sung",
+        "Đầu trang di tích",
+        "Hình ảnh nhận diện",
+        "Liên kết và mạng xã hội",
+        "Đối tác"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "HeaderTitle",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "HeaderSubtitle",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "tel",
+          "name": "Hotline",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "email",
+          "name": "Email",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "Address",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "WorkingHours",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "AppLogoPath",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "LoginBackgroundPath",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "SiteFaviconPath",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "WebsiteUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "GoogleMapsEmbedUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "ZaloUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "MessengerUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "FacebookUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "InstagramUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "YouTubeUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "LinkedInUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "RssUrl",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "Name",
+          "label": "",
+          "placeholder": "",
+          "required": true
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "Url",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "LogoPath",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "number",
+          "name": "DisplayOrder",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Lưu thông tin",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Mở thư viện phương tiện ↗",
+          "href": "/denkycung/Admin/Media",
+          "dataTarget": ""
+        },
+        {
+          "text": "Thêm đối tác",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Thông tin cổng thông tin Chỉnh sửa nội dung đầu trang, thông tin liên hệ và đối tác hiển thị trên cổng thông tin. Lưu thông tin Trên trang này Đầu trang di tích Hình ảnh nhận diện Liên kết và mạng xã hội Đối tác Cấu hình bổ sung Chi nhánh và thống kê trung tâm Đầu trang di tích Để trống tiêu đề hoặc dòng mô tả để giao diện dùng nội dung mặc định. T"
+    },
+    {
+      "group": "BẢO MẬT",
+      "name": "Người dùng",
+      "path": "/Admin/Users/Index",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Users/Index",
+      "title": "Đền Kỳ Cùng - Người dùng",
+      "headings": [
+        "Người dùng",
+        "admin qctechdev@gmail.com"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "submit",
+          "name": "submit.Filter",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "submit",
+          "name": "submit.BulkAction",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "Options.SearchText",
+          "label": "Tìm kiếm",
+          "placeholder": "Tìm kiếm",
+          "required": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "select-all",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "Options.SelectedRole",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "",
+            "Bất kỳ vai trò nào",
+            "Authenticated (no roles)",
+            "Administrator",
+            "Anonymous",
+            "Authenticated",
+            "CongTacVien",
+            "GiamSatTinh",
+            "KeToan",
+            "KeToanBanVe"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "Options.Filter",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "",
+            "Tất cả người dùng",
+            "Người dùng đã kích hoạt",
+            "Người dùng bị vô hiệu hóa"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "Options.Order",
+          "label": "",
+          "placeholder": "",
+          "required": false,
+          "options": [
+            "",
+            "Tên",
+            "Email"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "itemIds",
+          "label": "",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Thêm người dùng",
+          "href": "/denkycung/Admin/Users/Create",
+          "dataTarget": ""
+        },
+        {
+          "text": "Quyền hạn",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Hiện",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sắp xếp",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Thao tác",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [
+        {
+          "id": "modalUserIndexOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fieldCount": 0,
+          "fields": []
+        }
+      ],
+      "bodySnippet": "Người dùng Tìm kiếm Thêm người dùng 1 item / 1 mục trong tổng số Bất kỳ vai trò nào Authenticated (no roles) Administrator Anonymous Authenticated CongTacVien GiamSatTinh KeToan KeToanBanVe NhanVienBanVe QuanLyBanVe QuanLyCongDuc QuanLyHienVat QuanTri SoatVe Quyền hạn Tất cả người dùng Người dùng đã kích hoạt Người dùng bị vô hiệu hóa Hiện Tên Emai"
+    },
+    {
+      "group": "BẢO MẬT",
+      "name": "Vai trò",
+      "path": "/Admin/Roles/Index",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Roles/Index",
+      "title": "Đền Kỳ Cùng - Vai trò",
+      "headings": [
+        "Vai trò"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "search-box",
+          "label": "",
+          "placeholder": "Tìm kiếm",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Thêm Vai trò",
+          "href": "/denkycung/Admin/Roles/Create",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/Administrator",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/Anonymous",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/Anonymous",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/Authenticated",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/Authenticated",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/CongTacVien",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/CongTacVien",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "/denkycung/Admin/Roles/Delete/CongTacVien",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/GiamSatTinh",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/GiamSatTinh",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "/denkycung/Admin/Roles/Delete/GiamSatTinh",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/KeToan",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/KeToan",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "/denkycung/Admin/Roles/Delete/KeToan",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/KeToanBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/KeToanBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "/denkycung/Admin/Roles/Delete/KeToanBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/NhanVienBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/NhanVienBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "/denkycung/Admin/Roles/Delete/NhanVienBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/QuanLyBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Clone",
+          "href": "/denkycung/Admin/Roles/Clone/QuanLyBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xóa",
+          "href": "/denkycung/Admin/Roles/Delete/QuanLyBanVe",
+          "dataTarget": ""
+        },
+        {
+          "text": "Sửa",
+          "href": "/denkycung/Admin/Roles/Edit/QuanLyCongDuc",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Vai trò Thêm Vai trò Administrator System Sửa Quản trị di tích (tenant admin Orchard) — toàn quyền tài chính/công đức/vé trong phạm vi tỉnh (cross-tenant), gồm mở khóa bản ghi đã chốt và quản lý người dùng. Anonymous System Sửa Clone Anonymous role Authenticated System Sửa Clone Authenticated role CongTacVien Sửa Clone Xóa Cộng tác viên tiếp nhận —"
+    },
+    {
+      "group": "CTV",
+      "name": "Tiếp nhận công đức (CTV)",
+      "path": "/tiep-nhan-cong-duc",
+      "status": 200,
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/tiep-nhan-cong-duc",
+      "title": "Tiếp nhận công đức · Đền Kỳ Cùng",
+      "headings": [
+        "Chọn điểm tiếp nhận"
+      ],
+      "tabs": [],
+      "tables": [],
+      "filters": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "",
+          "label": "",
+          "placeholder": "Tìm điểm tiếp nhận…",
+          "required": false
+        }
+      ],
+      "buttons": [
+        {
+          "text": "Tất cả (5)",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Đang mở (5)",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Tạm đóng (0)",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Bàn tiếp nhận Bến Đá Kỳ Cùng Điểm tiếp nhận công đức khu vực Bến Đá sông Kỳ Cùng phục vụ mùa lễ hội. Đang mở",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Bàn tiếp nhận Hậu Cung · Cung Cấm Điểm tiếp nhận công đức và hiện vật dâng tiến tại khu vực Hậu Cung. Đang mở",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Bàn tiếp nhận Cổng Tam Quan Bàn đón tiếp khách thập phương và ghi nhận công đức ngay khu vực Cổng Tam Quan Đền Kỳ Cùng. Đang mở",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Bàn tiếp nhận chính Bàn 1 Đang mở",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Bàn tiếp nhận chính · Chính điện Bàn tiếp nhận chính trong khu nội tự Đang mở",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Xem lịch sử & thống kê",
+          "href": "",
+          "dataTarget": ""
+        },
+        {
+          "text": "Bắt đầu tiếp nhận →",
+          "href": "",
+          "dataTarget": ""
+        }
+      ],
+      "modals": [],
+      "bodySnippet": "Đền Kỳ Cùng Tiếp nhận công đức 📅 Thứ Năm, 10/12/2026 ↗ AD admin Cộng tác viên Chọn điểm tiếp nhận Chọn vị trí đang vận hành. Sau khi vào màn tạo phiếu, điểm tiếp nhận được cố định để đảm bảo đối soát đúng điểm. ⌕ Tất cả (5) Đang mở (5) Tạm đóng (0) Bàn tiếp nhận Bến Đá Kỳ Cùng Điểm tiếp nhận công đức khu vực Bến Đá sông Kỳ Cùng phục vụ mùa lễ hội."
+    }
+  ]
+}

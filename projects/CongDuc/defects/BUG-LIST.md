@@ -821,6 +821,13 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · Kiểm lần cuối:
 
 **Thực tế:** Mở xem bài viết sau khi duyệt bình luận bị lỗi 500.
 
+**Mở rộng 2026-12-09 (smoke `results/smoke-tablet-mobile-500-2026-12-09`):** quét 11 bài trên `/tin-tuc` (trang 1–3) → 3 bài trả **HTTP 500** khi mở chi tiết, 8 bài còn lại 200:
+- `/tin-tuc/chi-tiet/41spjx4zfc8ctzvey5vyyejndy` — Khai mạc Lễ hội chùa Tam Thanh – Tam Giáo xuân Bính Ngọ 2026
+- `/tin-tuc/chi-tiet/492nnfzwa4mz7sx16y4bnd8jn8` — Thông báo: Bảo đảm an ninh trật tự phục vụ mùa lễ hội đầu xuân
+- `/tin-tuc/chi-tiet/4v7mn2w71j479ztwwwh0w0rfdf` — Thông báo: Giờ mở cửa và quy định khi vào chiêm bái di tích
+
+Chưa xác nhận 3 bài này có bình luận đã duyệt hay không — cần kiểm để khẳng định đúng nguyên nhân như L-57.
+
 **Case:** `MANUAL-L-57` · **Chạy lại:** manual trên Product
 
 **ADO:** #9145 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9145
@@ -838,5 +845,161 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · Kiểm lần cuối:
 **Case:** `MANUAL-L-58` · **Chạy lại:** manual trên Product
 
 **ADO:** #9146 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9146
+
+---
+
+### L-59 · [Quản trị / Loại hiện vật] UI bị che các nút trên iPad Pro 13 — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Quản trị → HIỆN VẬT → Loại hiện vật (`/Admin/Merit/CongDuc/HienVat`) trên iPad Pro 13 → quan sát bố cục và các nút thao tác.
+
+**Mong đợi:** Giao diện hiển thị responsive đầy đủ trên iPad Pro 13, tất cả các nút thao tác hiển thị rõ ràng, không bị che khuất hoặc chồng lấn.
+
+**Thực tế:** Trên iPad Pro 13, UI bị che khuất các nút thao tác trong màn Loại hiện vật.
+
+**Case:** `MANUAL-L-59` · **Chạy lại:** manual trên Product (iPad Pro 13)
+
+**ADO:** #9147 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9147
+
+---
+
+### L-60 · [Quản trị / Quản lý công đức] Lọc theo ngày biên (`toDate=9999-12-31`) trả lỗi 500 — *(severity: Cao)*
+
+**Tái hiện:** Mở `/Admin/Merit/CongDuc/CongDuc?toDate=9999-12-31` (hoặc `?fromDate=0001-01-01&toDate=9999-12-31`) trên Product.
+
+**Mong đợi:** Lọc thành công hoặc báo lỗi validate rõ ràng (vd «Ngày không hợp lệ»), không trả trang lỗi server.
+
+**Thực tế:** Trả HTTP 500 — trang «Hệ thống đang gặp sự cố · Hệ thống Công đức số». Chỉ riêng màn Quản lý công đức bị; cùng tham số trên `Thu`, `Chi`, `BangVang`, `ThuChi`, `Dashboard`, `HomCongDuc`, `ChoNhapCongDuc`, `Kho`, `BaoCao`, `DoiSoatKet` đều không 500. `fromDate=0001-01-01` một mình không 500.
+
+**Nghi ngờ nguyên nhân (chưa xác nhận từ code):** xử lý «đến hết ngày» (cộng ngày / đổi múi giờ) trên giá trị `9999-12-31` gây tràn kiểu `DateTime`.
+
+**Case:** `QA-SMOKE-CD-20261209-01` · **Liên quan:** L-52 (bộ lọc ngày chưa validate) · **Chạy lại:** `curl -I "https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/CongDuc?toDate=9999-12-31"` (cần cookie admin) · **Bằng chứng:** `results/smoke-tablet-mobile-500-2026-12-09/phase3-deep-probe.json` (mục `date500s`)
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-61 · [Quản trị / Responsive iPad Pro 13] Bảng danh sách bị cắt — nút «Xóa», «Duyệt», «Mở khóa», «Sao chép liên kết» nằm ngoài màn hình; tiêu đề cột đè lên nhau (mở rộng L-59) — *(severity: Trung bình)*
+
+**Tái hiện:** Mở trên iPad Pro 13 dọc (`1024×1366`) từng màn dưới đây → xem cuối các dòng trong bảng.
+- Quản lý thu — `/Admin/Merit/CongDuc/Thu`
+- Quản lý chi — `/Admin/Merit/CongDuc/Chi`
+- Điểm tiếp nhận — `/Admin/Merit/CongDuc/DiemTiepNhan`
+- Bảng vàng công đức — `/Admin/Merit/CongDuc/BangVang`
+
+**Mong đợi:** Toàn bộ nút thao tác hiển thị và bấm được; cột không đè nhau; nếu bảng rộng thì có thanh cuộn ngang trong khung bảng.
+
+**Thực tế:**
+- **Thu:** nút «Xóa» nằm hoàn toàn ngoài màn hình (x 1082–1127 / viewport 1024); nút «Khóa» bị cắt nửa; tiêu đề «PHIẾU / NỘI DUNG» đè lên «QUỸ»; badge «Quỹ tiền mặt» đè lên mã phiếu.
+- **Chi:** nút «Duyệt», «Mở khóa», «Xóa» bị cắt/mất hoàn toàn; tiêu đề «NỘI DUNG» đè lên «DANH MỤC»; badge danh mục đè lên nội dung chi.
+- **Điểm tiếp nhận:** nút «Xóa» mất hoàn toàn; «Sao chép liên kết» bị cắt chữ («Sao chép l»).
+- **Bảng vàng:** tiêu đề cột «HIỂN THỊ» bị cắt thành «HIỂN TH»; công tắc toggle sát/cắt mép phải (~4px).
+
+Không thấy lỗi cùng kiểu ở: Quản lý công đức, Hòm công đức, Quỹ, Tài khoản nhận, Đối soát két, Chờ nhập từ công đức, Kho hiện vật, Kỳ tài chính, Cấu hình QR.
+
+**Case:** `QA-SMOKE-CD-20261209-02` · **Cùng nguyên nhân khả nghi với:** L-59 (`Loại hiện vật`) — sidebar cố định + khung bảng không cuộn ngang ở 1024px · **Bằng chứng:** `results/smoke-tablet-mobile-500-2026-12-09/shots/ipadPro13P__quan-ly-thu.png`, `ipadPro13P__quan-ly-chi.png`, `ipadPro13P__iem-tiep-nhan.png`, `ipadPro13P__bang-vang-cong-uc.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-62 · [Chung / Responsive 360px] Không thấy/không bấm được nút tài khoản (đăng xuất) trên thanh header Admin — *(severity: Cao)*
+
+**Tái hiện:** Mở `/Admin/Merit/CongDuc/Dashboard` (hoặc bất kỳ màn Admin nào) trên màn 360×740 (Android) → nhìn góc phải thanh trên cùng.
+
+**Mong đợi:** Nút tài khoản (avatar / dropdown đăng xuất) hiển thị đầy đủ trong màn hình và bấm được.
+
+**Thực tế:** Cụm Ngôn ngữ «Tiếng Việt» + Cài đặt + Xem trang chiếm hết chiều ngang; nút `#navbarDropdown` nằm ở x 355–387 (viewport 360) → bị cắt 27px, avatar không thấy. Gặp trên các màn Admin đã quét (Tổng quan, Quản lý công đức, Hòm công đức, Bảng vàng, Thu, Chi, Quỹ, Tài khoản nhận, Đối soát két, Hiện vật, Điểm tiếp nhận, Cấu hình QR, Nội dung, ...). Trên 390×844 không thấy lỗi này.
+
+**Ảnh hưởng:** Trên điện thoại 360px không thể đăng xuất qua menu tài khoản (liên quan L-24).
+
+**Case:** `QA-SMOKE-CD-20261209-03` · **Liên quan:** L-24 (#9132) · **Bằng chứng:** `results/smoke-tablet-mobile-500-2026-12-09/shots/android360__tong-quan-cong-uc.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-63 · [Đăng nhập / Mobile] Trang `/Login` trên mobile: tiêu đề «Log in» bằng tiếng Anh, sát/đè mép banner — *(severity: Thấp)*
+
+**Tái hiện:** Mở `https://congduc-qc.qchub.vn/Login` trên 390×844 → nhìn tiêu đề phía trên form.
+
+**Mong đợi:** Tiêu đề tiếng Việt (vd «Đăng nhập quản trị») hiển thị đầy đủ, không bị banner che.
+
+**Thực tế:** Tiêu đề hiển thị «Log in» (tiếng Anh) nằm sát mép dưới của banner ảnh, phần trên chữ bị đè. Đây là cùng vị trí với L-00.
+
+**Lưu ý đối chiếu:** `results/run-full-2026-12-09/RESULT.md` ghi AUTH_02 PASS (title top=222px, không bị che) — kết quả mâu thuẫn với ảnh chụp lần này. Cần QA chụp lại trên thiết bị thật trước khi đóng L-00.
+
+**Case:** `QA-SMOKE-CD-20261209-04` · **Liên quan:** L-00 (#9096), L-02 (#9101) · **Bằng chứng:** `results/smoke-tablet-mobile-500-2026-12-09/shots/iphone390__login.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-64 · [Quản trị / Nội dung] Badge metadata trong danh sách Nội dung bị cắt chữ trên iPad 1024px — *(severity: Thấp)*
+
+**Tái hiện:** Quản trị → Các mục Nội dung (`/Admin/Contents/ContentItems`) trên 1024×1366 → xem cột badge loại nội dung / trạng thái / thời gian / tác giả.
+
+**Mong đợi:** Badge hiển thị đủ chữ hoặc xuống dòng gọn.
+
+**Thực tế:** Badge bị bóp còn ~37px trong khi nội dung rộng 61–100px → chữ «NewsArticle», «Đã phát hành», «Bản nháp», «1 ngày trước», «admin» bị cắt.
+
+**Case:** `QA-SMOKE-CD-20261209-05` · **Bằng chứng:** `results/smoke-tablet-mobile-500-2026-12-09/shots/ipadPro13P__cac-muc-noi-dung.png`
+
+**ADO:** Chưa log ADO
+
+---
+
+### L-65 · [Quản trị / Menu] Mở hết dropdown của menu không scroll được hết xuống dưới, bị che mất mục «Cài đặt» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đăng nhập trang Quản trị → mở hết các dropdown của menu bên trái → cuộn (scroll) xuống cuối menu.
+
+**Mong đợi:** Scroll được hết xuống dưới cùng, hiển thị đầy đủ và bấm được mục «Cài đặt».
+
+**Thực tế:** Khi mở hết dropdown của menu thì không scroll được hết xuống dưới, mục «Cài đặt» bị che mất.
+
+**Case:** `MANUAL-L-65` · **Chạy lại:** manual trên Product
+
+**ADO:** #9156 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9156
+
+---
+
+### L-66 · [Quản trị / Header] Đổi nút «Visit site» góc trên phải thành icon trái đất kèm tooltip «Trang công khai» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đăng nhập trang Quản trị → quan sát nút «Visit site» ở góc trên cùng bên phải thanh header.
+
+**Mong đợi:** Hiển thị icon trái đất (globe); khi hover chuột vào hiển thị tooltip «Trang công khai».
+
+**Thực tế:** Hiện đang hiển thị nút chữ tiếng Anh «Visit site» (chưa dùng icon trái đất và tooltip «Trang công khai»).
+
+**Case:** `MANUAL-L-66` · **Chạy lại:** manual trên Product
+
+**ADO:** #9157 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9157
+
+---
+
+### L-67 · [Quản trị / Menu / Đa ngôn ngữ] Đổi ngôn ngữ sang tiếng Anh nhưng các menu vẫn giữ tiếng Việt — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đăng nhập trang Quản trị → đổi ngôn ngữ hệ thống sang tiếng Anh (English) → quan sát các mục menu.
+
+**Mong đợi:** Các mục menu chuyển sang hiển thị tiếng Anh tương ứng với ngôn ngữ đã chọn.
+
+**Thực tế:** Khi đổi sang tiếng Anh, các mục menu vẫn giữ nguyên tiếng Việt.
+
+**Case:** `MANUAL-L-67` · **Chạy lại:** manual trên Product
+
+**ADO:** #9158 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9158
+
+---
+
+### L-68 · [Quản trị / Menu / Responsive Tablet] Màn hình tablet ngang bị che mất 2 tab «Di tích» và «Cổng thông tin» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đăng nhập trang Quản trị trên kích thước màn hình tablet ngang → quan sát 2 tab «Di tích» và «Cổng thông tin» trên menu quản trị.
+
+**Mong đợi:** 2 tab «Di tích» và «Cổng thông tin» hiển thị đầy đủ, không bị che khuất và bấm chọn được bình thường.
+
+**Thực tế:** Khi ở kích thước ngang màn hình tablet, 2 nút tab «Di tích» và «Cổng thông tin» trên menu quản trị bị che mất.
+
+**Case:** `MANUAL-L-68` · **Chạy lại:** manual trên Product (tablet ngang)
+
+**ADO:** #9159 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9159
 
 ---

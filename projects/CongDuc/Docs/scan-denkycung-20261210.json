@@ -1,0 +1,2405 @@
+{
+  "scannedAt": "2026-12-10T04:33:36.932Z",
+  "targetBase": "https://congduclangson.ddns.net/denkycung",
+  "accountAlias": "host_admin",
+  "publicSite": {
+    "status": 200,
+    "url": "https://congduclangson.ddns.net/denkycung/",
+    "title": "Đền Kỳ Cùng",
+    "navLinks": [
+      {
+        "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn",
+        "href": "/denkycung/"
+      },
+      {
+        "text": "Công đức ngay",
+        "href": "/denkycung/cong-duc"
+      },
+      {
+        "text": "Trang chủ",
+        "href": "/denkycung/"
+      },
+      {
+        "text": "Giới thiệu",
+        "href": "/denkycung/#dt-mo-ta"
+      },
+      {
+        "text": "Tin tức",
+        "href": "/denkycung/tin-tuc"
+      },
+      {
+        "text": "Lễ hội",
+        "href": "/denkycung/tin-tuc/le-hoi"
+      },
+      {
+        "text": "Thư viện",
+        "href": "/denkycung/#dt-thu-vien"
+      },
+      {
+        "text": "Bản đồ di tích",
+        "href": "/denkycung/ban-do"
+      },
+      {
+        "text": "Bảng vàng công đức",
+        "href": "/denkycung/bang-vang"
+      },
+      {
+        "text": "Công khai thu chi",
+        "href": "/denkycung/cong-khai-thu-chi"
+      },
+      {
+        "text": "Liên hệ",
+        "href": "/denkycung/lien-he"
+      },
+      {
+        "text": "Đăng nhập quản trị",
+        "href": "/denkycung/login"
+      },
+      {
+        "text": "Công đức trực tuyến",
+        "href": "/denkycung/cong-duc"
+      },
+      {
+        "text": "Tra cứu công đức",
+        "href": "/denkycung/bang-vang"
+      },
+      {
+        "text": "Đền Kỳ Cùng",
+        "href": "/denkycung/"
+      }
+    ],
+    "sections": [
+      "Giới thiệu di tích",
+      "Khám phá di tích",
+      "Ngôi chùa trong lòng núi đá",
+      "Dấu ấn Ngô Thì Sĩ và các bậc danh nhân",
+      "Tượng Phật trên đá và hồ Âm Ti huyền bí",
+      "Trung tâm tín ngưỡng và lễ hội đầu xuân",
+      "Tin tức & Lễ hội",
+      "Phát tâm công đức",
+      "Bia lưu danh công đức",
+      "Công khai thu – chi",
+      "Không gian di tích",
+      "Bản đồ di tích",
+      "Di tích",
+      "Công đức & Tin tức",
+      "Liên hệ Ban Quản lý"
+    ]
+  },
+  "publicRoutes": [
+    {
+      "path": "/cong-duc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/cong-duc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Công đức trực tuyến",
+        "Công đức trực tuyến",
+        "Quét mã để công đức",
+        "Đã nhận công đức, xin cảm ơn!",
+        "Công đức trực tuyến",
+        "Đã nhận công đức, xin trân trọng cảm ơn!"
+      ],
+      "buttons": [
+        "Công đức trực tuyến",
+        "Cá nhân / Gia đình",
+        "Tổ chức / Doanh nghiệp",
+        "Ẩn danh",
+        "100.000",
+        "200.000",
+        "500.000",
+        "1.000.000",
+        "2.000.000",
+        "Tạo mã QR công đức"
+      ]
+    },
+    {
+      "path": "/bang-vang",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/bang-vang",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Bia lưu danh công đức"
+      ],
+      "buttons": [
+        "Tra cứu"
+      ]
+    },
+    {
+      "path": "/tra-cuu",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/tra-cuu",
+      "status": 404,
+      "title": "",
+      "headings": [],
+      "buttons": []
+    },
+    {
+      "path": "/cong-khai-thu-chi",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/cong-khai-thu-chi",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Công khai thu – chi"
+      ],
+      "buttons": []
+    },
+    {
+      "path": "/tin-tuc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/tin-tuc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tin tức",
+        "Chung tay gìn giữ di tích"
+      ],
+      "buttons": []
+    },
+    {
+      "path": "/di-tich",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/di-tich",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Danh bạ di tích"
+      ],
+      "buttons": [
+        "Tìm kiếm"
+      ]
+    },
+    {
+      "path": "/ban-do",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/ban-do",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Bản đồ di tích"
+      ],
+      "buttons": []
+    },
+    {
+      "path": "/lien-he",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/lien-he",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Liên hệ",
+        "Thông tin liên hệ",
+        "Kênh kết nối"
+      ],
+      "buttons": []
+    },
+    {
+      "path": "/tim-kiem",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/tim-kiem",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tìm kiếm",
+        "Kết quả tìm kiếm"
+      ],
+      "buttons": [
+        "Tìm kiếm"
+      ]
+    },
+    {
+      "path": "/tiep-nhan-cong-duc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Login?ReturnUrl=%2Fdenkycung%2Ftiep-nhan-cong-duc",
+      "status": 200,
+      "title": "Đăng nhập · Đền Kỳ Cùng",
+      "headings": [
+        "Đền Kỳ Cùng",
+        "Log in"
+      ],
+      "buttons": [
+        "Đăng nhập"
+      ]
+    },
+    {
+      "path": "/ban-ve",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/ban-ve",
+      "status": 404,
+      "title": "",
+      "headings": [],
+      "buttons": []
+    },
+    {
+      "path": "/mua-ve",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/mua-ve",
+      "status": 404,
+      "title": "",
+      "headings": [],
+      "buttons": []
+    },
+    {
+      "path": "/soat-ve",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/soat-ve",
+      "status": 404,
+      "title": "",
+      "headings": [],
+      "buttons": []
+    },
+    {
+      "path": "/man-hinh-khach",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/man-hinh-khach",
+      "status": 404,
+      "title": "",
+      "headings": [],
+      "buttons": []
+    }
+  ],
+  "adminLoginUrl": "https://congduclangson.ddns.net/denkycung/Login?ReturnUrl=%2Fdenkycung%2FAdmin",
+  "adminSidebar": [
+    {
+      "group": "",
+      "text": "Tổng quan công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/Dashboard"
+    },
+    {
+      "group": "",
+      "text": "Quản lý công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/CongDuc"
+    },
+    {
+      "group": "",
+      "text": "Hòm công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/HomCongDuc"
+    },
+    {
+      "group": "",
+      "text": "Bảng vàng công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/BangVang"
+    },
+    {
+      "group": "",
+      "text": "Tổng quan thu chi",
+      "href": "/denkycung/Admin/Merit/CongDuc/ThuChi"
+    },
+    {
+      "group": "",
+      "text": "Quản lý thu",
+      "href": "/denkycung/Admin/Merit/CongDuc/Thu"
+    },
+    {
+      "group": "",
+      "text": "Quản lý chi",
+      "href": "/denkycung/Admin/Merit/CongDuc/Chi"
+    },
+    {
+      "group": "",
+      "text": "Quỹ",
+      "href": "/denkycung/Admin/Merit/CongDuc/Quy"
+    },
+    {
+      "group": "",
+      "text": "Tài khoản nhận",
+      "href": "/denkycung/Admin/Merit/CongDuc/TaiKhoan"
+    },
+    {
+      "group": "",
+      "text": "Đối soát két",
+      "href": "/denkycung/Admin/Merit/CongDuc/Quy/DoiSoatKet"
+    },
+    {
+      "group": "",
+      "text": "Tổng quan hiện vật",
+      "href": "/denkycung/Admin/Merit/CongDuc/HienVat/TongQuan"
+    },
+    {
+      "group": "",
+      "text": "Loại hiện vật",
+      "href": "/denkycung/Admin/Merit/CongDuc/HienVat"
+    },
+    {
+      "group": "",
+      "text": "Chờ nhập từ công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/HienVat/ChoNhapCongDuc"
+    },
+    {
+      "group": "",
+      "text": "Kho hiện vật",
+      "href": "/denkycung/Admin/Merit/CongDuc/Kho"
+    },
+    {
+      "group": "",
+      "text": "Điểm tiếp nhận",
+      "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan"
+    },
+    {
+      "group": "",
+      "text": "Báo cáo tài chính",
+      "href": "/denkycung/Admin/Merit/CongDuc/BaoCao"
+    },
+    {
+      "group": "",
+      "text": "Kỳ tài chính",
+      "href": "/denkycung/Admin/Merit/CongDuc/KyTaiChinh"
+    },
+    {
+      "group": "",
+      "text": "Cấu hình QR/Thanh toán",
+      "href": "/denkycung/Admin/Merit/CongDuc/QrConfig"
+    },
+    {
+      "group": "",
+      "text": "Âm thanh đọc số tiền",
+      "href": "/denkycung/Admin/Merit/CongDuc/MoneyAudio"
+    },
+    {
+      "group": "",
+      "text": "Các mục Nội dung",
+      "href": "/denkycung/Admin/Contents/ContentItems"
+    },
+    {
+      "group": "",
+      "text": "Menu",
+      "href": "/denkycung/Admin/Contents/ContentItems/Menu?Options.SelectedContentType=Menu&Options.CanCreateSelectedContentType=True"
+    },
+    {
+      "group": "",
+      "text": "Chủ đề",
+      "href": "/denkycung/Admin/Themes"
+    },
+    {
+      "group": "",
+      "text": "Tiện ích",
+      "href": "/denkycung/Admin/Layers"
+    },
+    {
+      "group": "",
+      "text": "Loại Nội dung",
+      "href": "/denkycung/Admin/ContentTypes/List"
+    },
+    {
+      "group": "",
+      "text": "Phần Nội dung",
+      "href": "/denkycung/Admin/ContentTypes/ListParts"
+    },
+    {
+      "group": "",
+      "text": "Quảng cáo",
+      "href": "/denkycung/Admin/Contents/ContentItems/Advertisement"
+    },
+    {
+      "group": "",
+      "text": "Chiến dịch",
+      "href": "/denkycung/Admin/Contents/ContentItems/AdvertisingCampaign"
+    },
+    {
+      "group": "",
+      "text": "Văn bản / Tư liệu",
+      "href": "/denkycung/Admin/VanBan"
+    },
+    {
+      "group": "",
+      "text": "Tin tức",
+      "href": "/denkycung/Admin/TinTuc"
+    },
+    {
+      "group": "",
+      "text": "Bình luận",
+      "href": "/denkycung/Admin/Portal.Core.Modules.Comment/CommentAdmin/Index"
+    },
+    {
+      "group": "",
+      "text": "Email bị chặn",
+      "href": "/denkycung/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Index"
+    },
+    {
+      "group": "",
+      "text": "Indexes",
+      "href": "/denkycung/Admin/indexing"
+    },
+    {
+      "group": "",
+      "text": "All Queries",
+      "href": "/denkycung/Admin/Queries/Index"
+    },
+    {
+      "group": "",
+      "text": "Run Lucene Query",
+      "href": "/denkycung/Admin/Lucene/query"
+    },
+    {
+      "group": "",
+      "text": "Thực hiện truy vấn SQL",
+      "href": "/denkycung/Admin/Queries/Sql/Query"
+    },
+    {
+      "group": "",
+      "text": "Quy trình biên tập",
+      "href": "/denkycung/Admin/BienTap/QuyTrinh"
+    },
+    {
+      "group": "",
+      "text": "Hỏi đáp",
+      "href": "/denkycung/Admin/HoiDap"
+    },
+    {
+      "group": "",
+      "text": "Giới thiệu trang chủ",
+      "href": "/denkycung/Admin/TrangChu/GioiThieu"
+    },
+    {
+      "group": "",
+      "text": "Thông tin cổng thông tin",
+      "href": "/denkycung/Admin/ThongTinCong"
+    },
+    {
+      "group": "",
+      "text": "Nhuận bút bài viết",
+      "href": "/denkycung/Admin/NhuanBut/BaiViet"
+    },
+    {
+      "group": "",
+      "text": "Cộng tác viên",
+      "href": "/denkycung/Admin/NhuanBut/CongTacVien"
+    },
+    {
+      "group": "",
+      "text": "Đơn giá nhuận bút",
+      "href": "/denkycung/Admin/NhuanBut/DonGia"
+    },
+    {
+      "group": "",
+      "text": "Vai trò nhuận bút",
+      "href": "/denkycung/Admin/NhuanBut/VaiTro"
+    },
+    {
+      "group": "",
+      "text": "Đồng bộ nội dung",
+      "href": "/denkycung/Admin/DongBo/NoiDung"
+    },
+    {
+      "group": "",
+      "text": "Nội dung đơn vị cấp dưới",
+      "href": "/denkycung/Admin/DonVi/NoiDung"
+    },
+    {
+      "group": "",
+      "text": "Danh sách biên tập",
+      "href": "/denkycung/Admin/BienTap/DanhSach"
+    },
+    {
+      "group": "",
+      "text": "Người dùng",
+      "href": "/denkycung/Admin/Users/Index"
+    },
+    {
+      "group": "",
+      "text": "Applications",
+      "href": "/denkycung/Admin/OpenId/Application"
+    },
+    {
+      "group": "",
+      "text": "Scopes",
+      "href": "/denkycung/Admin/OpenId/Scope"
+    },
+    {
+      "group": "",
+      "text": "Vai trò",
+      "href": "/denkycung/Admin/Roles/Index"
+    },
+    {
+      "group": "",
+      "text": "Tra cứu",
+      "href": "/denkycung/Admin/PaymentEvents"
+    },
+    {
+      "group": "",
+      "text": "Xóa dữ liệu",
+      "href": "/denkycung/Admin/Merit/CongDuc/XoaDuLieu"
+    },
+    {
+      "group": "",
+      "text": "Library",
+      "href": "/denkycung/Admin/Media"
+    },
+    {
+      "group": "",
+      "text": "Profiles",
+      "href": "/denkycung/Admin/MediaProfiles"
+    },
+    {
+      "group": "",
+      "text": "Công thức",
+      "href": "/denkycung/Admin/Recipes"
+    },
+    {
+      "group": "",
+      "text": "Lịch sử hoạt động",
+      "href": "/denkycung/Admin/AuditTrail"
+    },
+    {
+      "group": "",
+      "text": "Tác vụ Chạy nền",
+      "href": "/denkycung/Admin/BackgroundTasks"
+    },
+    {
+      "group": "",
+      "text": "Tính năng",
+      "href": "/denkycung/Admin/Features"
+    },
+    {
+      "group": "",
+      "text": "Tổng quát",
+      "href": "/denkycung/Admin/Settings/general"
+    },
+    {
+      "group": "",
+      "text": "Debugging",
+      "href": "/denkycung/Admin/Settings/debugging"
+    },
+    {
+      "group": "",
+      "text": "Ngôn ngữ",
+      "href": "/denkycung/Admin/Settings/localization"
+    },
+    {
+      "group": "",
+      "text": "Người dùng đăng nhập",
+      "href": "/denkycung/Admin/Settings/userLogin"
+    },
+    {
+      "group": "",
+      "text": "reCaptcha",
+      "href": "/denkycung/Admin/Settings/recaptcha"
+    },
+    {
+      "group": "",
+      "text": "Khu vực",
+      "href": "/denkycung/Admin/Settings/zones"
+    },
+    {
+      "group": "",
+      "text": "Lịch sử hoạt động",
+      "href": "/denkycung/Admin/Settings/AuditTrail"
+    },
+    {
+      "group": "",
+      "text": "Options",
+      "href": "/denkycung/Admin/Media/Options"
+    },
+    {
+      "group": "",
+      "text": "Nội dung trang chủ",
+      "href": "/denkycung/Admin/Settings/HomepageContent"
+    },
+    {
+      "group": "",
+      "text": "Authorization Server",
+      "href": "/denkycung/Admin/OpenId/ServerConfiguration"
+    },
+    {
+      "group": "",
+      "text": "Token Validation",
+      "href": "/denkycung/Admin/OpenId/ValidationConfiguration"
+    },
+    {
+      "group": "",
+      "text": "Quản trị",
+      "href": "/denkycung/Admin/Settings/admin"
+    },
+    {
+      "group": "",
+      "text": "Site Search",
+      "href": "/denkycung/Admin/Settings/search"
+    }
+  ],
+  "adminPages": [
+    {
+      "group": "",
+      "menuText": "Tổng quan công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/Dashboard",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Dashboard",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quản lý công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/CongDuc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/CongDuc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Hòm công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/HomCongDuc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HomCongDuc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Bảng vàng công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/BangVang",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/BangVang",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tổng quan thu chi",
+      "href": "/denkycung/Admin/Merit/CongDuc/ThuChi",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/ThuChi",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quản lý thu",
+      "href": "/denkycung/Admin/Merit/CongDuc/Thu",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Thu",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quản lý chi",
+      "href": "/denkycung/Admin/Merit/CongDuc/Chi",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Chi",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quỹ",
+      "href": "/denkycung/Admin/Merit/CongDuc/Quy",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Quy",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tài khoản nhận",
+      "href": "/denkycung/Admin/Merit/CongDuc/TaiKhoan",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/TaiKhoan",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Đối soát két",
+      "href": "/denkycung/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tổng quan hiện vật",
+      "href": "/denkycung/Admin/Merit/CongDuc/HienVat/TongQuan",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HienVat/TongQuan",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Loại hiện vật",
+      "href": "/denkycung/Admin/Merit/CongDuc/HienVat",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HienVat",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Chờ nhập từ công đức",
+      "href": "/denkycung/Admin/Merit/CongDuc/HienVat/ChoNhapCongDuc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HienVat/ChoNhapCongDuc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Kho hiện vật",
+      "href": "/denkycung/Admin/Merit/CongDuc/Kho",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Kho",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Điểm tiếp nhận",
+      "href": "/denkycung/Admin/Merit/CongDuc/DiemTiepNhan",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/DiemTiepNhan",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Báo cáo tài chính",
+      "href": "/denkycung/Admin/Merit/CongDuc/BaoCao",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/BaoCao",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Kỳ tài chính",
+      "href": "/denkycung/Admin/Merit/CongDuc/KyTaiChinh",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/KyTaiChinh",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Cấu hình QR/Thanh toán",
+      "href": "/denkycung/Admin/Merit/CongDuc/QrConfig",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/QrConfig",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Âm thanh đọc số tiền",
+      "href": "/denkycung/Admin/Merit/CongDuc/MoneyAudio",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/MoneyAudio",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Các mục Nội dung",
+      "href": "/denkycung/Admin/Contents/ContentItems",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Contents/ContentItems",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Quản lý Nội dung",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m19161928",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalContentOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fields": [],
+          "submitBtns": [
+            "Đóng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Menu",
+      "href": "/denkycung/Admin/Contents/ContentItems/Menu?Options.SelectedContentType=Menu&Options.CanCreateSelectedContentType=True",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Contents/ContentItems/Menu?Options.SelectedContentType=Menu&Options.CanCreateSelectedContentType=True",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Quản lý Nội dung",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m30253974",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalContentOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fields": [],
+          "submitBtns": [
+            "Đóng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Chủ đề",
+      "href": "/denkycung/Admin/Themes",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Themes",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Các mẫu giao diện",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m66069472",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tiện ích",
+      "href": "/denkycung/Admin/Layers",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Layers",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Chỉnh sửa Tiện ích và Lớp",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m6998650",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Loại Nội dung",
+      "href": "/denkycung/Admin/ContentTypes/List",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/ContentTypes/List",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Loại Nội dung",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m25726780",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Phần Nội dung",
+      "href": "/denkycung/Admin/ContentTypes/ListParts",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/ContentTypes/ListParts",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Phần Nội dung",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m47161020",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quảng cáo",
+      "href": "/denkycung/Admin/Contents/ContentItems/Advertisement",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Contents/ContentItems/Advertisement",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Quản lý Nội dung",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m27445614",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalContentOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fields": [],
+          "submitBtns": [
+            "Đóng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Chiến dịch",
+      "href": "/denkycung/Admin/Contents/ContentItems/AdvertisingCampaign",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Contents/ContentItems/AdvertisingCampaign",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Quản lý Nội dung",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m27741551",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalContentOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fields": [],
+          "submitBtns": [
+            "Đóng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Văn bản / Tư liệu",
+      "href": "/denkycung/Admin/VanBan",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/VanBan",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m38511745",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tin tức",
+      "href": "/denkycung/Admin/TinTuc",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/TinTuc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m48206376",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Bình luận",
+      "href": "/denkycung/Admin/Portal.Core.Modules.Comment/CommentAdmin/Index",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Portal.Core.Modules.Comment/CommentAdmin/Index",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m25080068",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Email bị chặn",
+      "href": "/denkycung/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Index",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Index",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m6324506",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Indexes",
+      "href": "/denkycung/Admin/indexing",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/indexing",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Indexes",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m7125805",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalAddIndex",
+          "title": "Available Sources",
+          "fields": [],
+          "submitBtns": [
+            "Cancel"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "All Queries",
+      "href": "/denkycung/Admin/Queries/Index",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Queries/Index",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Các truy vấn",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m8721069",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalAddQuery",
+          "title": "Các loại Truy vấn Đã có",
+          "fields": [],
+          "submitBtns": [
+            "Bỏ qua"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Run Lucene Query",
+      "href": "/denkycung/Admin/Lucene/query",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Lucene/query",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Lucene Query",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m21640280",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Thực hiện truy vấn SQL",
+      "href": "/denkycung/Admin/Queries/Sql/Query",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Queries/Sql/Query",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Truy vấn SQL",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m6518285",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quy trình biên tập",
+      "href": "/denkycung/Admin/BienTap/QuyTrinh",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/BienTap/QuyTrinh",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m20561418",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Hỏi đáp",
+      "href": "/denkycung/Admin/HoiDap",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/HoiDap",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m19827715",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Giới thiệu trang chủ",
+      "href": "/denkycung/Admin/TrangChu/GioiThieu",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/TrangChu/GioiThieu",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m9948689",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Thông tin cổng thông tin",
+      "href": "/denkycung/Admin/ThongTinCong",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/ThongTinCong",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m50590860",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Nhuận bút bài viết",
+      "href": "/denkycung/Admin/NhuanBut/BaiViet",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/NhuanBut/BaiViet",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m66147409",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Cộng tác viên",
+      "href": "/denkycung/Admin/NhuanBut/CongTacVien",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/NhuanBut/CongTacVien",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m47853688",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Đơn giá nhuận bút",
+      "href": "/denkycung/Admin/NhuanBut/DonGia",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/NhuanBut/DonGia",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m64401728",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Vai trò nhuận bút",
+      "href": "/denkycung/Admin/NhuanBut/VaiTro",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/NhuanBut/VaiTro",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m38251328",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Đồng bộ nội dung",
+      "href": "/denkycung/Admin/DongBo/NoiDung",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/DongBo/NoiDung",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m5305473",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Nội dung đơn vị cấp dưới",
+      "href": "/denkycung/Admin/DonVi/NoiDung",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/DonVi/NoiDung",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m28272686",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Danh sách biên tập",
+      "href": "/denkycung/Admin/BienTap/DanhSach",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/BienTap/DanhSach",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m35542762",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Người dùng",
+      "href": "/denkycung/Admin/Users/Index",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Users/Index",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Người dùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m10594671",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalUserIndexOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fields": [],
+          "submitBtns": [
+            "Đóng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Applications",
+      "href": "/denkycung/Admin/OpenId/Application",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/OpenId/Application",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Ứng dụng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m22830675",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Scopes",
+      "href": "/denkycung/Admin/OpenId/Scope",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/OpenId/Scope",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Phạm vi",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m8238910",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Vai trò",
+      "href": "/denkycung/Admin/Roles/Index",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Roles/Index",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Vai trò",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m46832399",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tra cứu",
+      "href": "/denkycung/Admin/PaymentEvents",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/PaymentEvents",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "evt-json-8685020666894495745",
+          "title": "Chi tiết sự kiện #8685020666894495745 — penny.v1.invoice.paid",
+          "fields": [],
+          "submitBtns": []
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Xóa dữ liệu",
+      "href": "/denkycung/Admin/Merit/CongDuc/XoaDuLieu",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/XoaDuLieu",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Library",
+      "href": "/denkycung/Admin/Media",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Media",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Tài nguyên",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m3585185",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "createFolderModal",
+          "title": "Tạo Thư mục",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "create-folder-name",
+              "label": "Tên thư mục",
+              "required": false,
+              "placeholder": "",
+              "readonly": false
+            }
+          ],
+          "submitBtns": [
+            "Đồng ý",
+            "Bỏ qua"
+          ]
+        },
+        {
+          "id": "renameMediaModal",
+          "title": "Đổi tên mục",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "new-item-name",
+              "label": "Tên Mới",
+              "required": false,
+              "placeholder": "",
+              "readonly": false
+            }
+          ],
+          "submitBtns": [
+            "Đồng ý",
+            "Bỏ qua"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Profiles",
+      "href": "/denkycung/Admin/MediaProfiles",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/MediaProfiles",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Hồ sơ Media",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m56297352",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Công thức",
+      "href": "/denkycung/Admin/Recipes",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Recipes",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Công thức",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m46958323",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Lịch sử hoạt động",
+      "href": "/denkycung/Admin/AuditTrail",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/AuditTrail",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Lịch sử hoạt động",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m49638742",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "modalAuditTrailIndexOptionsFilterSyntax",
+          "title": "Bộ lọc có sẵn",
+          "fields": [],
+          "submitBtns": [
+            "Đóng"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Tác vụ Chạy nền",
+      "href": "/denkycung/Admin/BackgroundTasks",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/BackgroundTasks",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Tác vụ Chạy nền",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m55072744",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tính năng",
+      "href": "/denkycung/Admin/Features",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Features",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Tính năng",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m43983519",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Tổng quát",
+      "href": "/denkycung/Admin/Settings/general",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/general",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m62884474",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Debugging",
+      "href": "/denkycung/Admin/Settings/debugging",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/debugging",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m66453560",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Ngôn ngữ",
+      "href": "/denkycung/Admin/Settings/localization",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/localization",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m58626756",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Người dùng đăng nhập",
+      "href": "/denkycung/Admin/Settings/userLogin",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/userLogin",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m37663103",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "reCaptcha",
+      "href": "/denkycung/Admin/Settings/recaptcha",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/recaptcha",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m42231439",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Khu vực",
+      "href": "/denkycung/Admin/Settings/zones",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/zones",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m27465723",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Lịch sử hoạt động",
+      "href": "/denkycung/Admin/Settings/AuditTrail",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/AuditTrail",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt lịch sử hoạt động",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m43817928",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Options",
+      "href": "/denkycung/Admin/Media/Options",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Media/Options",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Media options",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m3238710",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Nội dung trang chủ",
+      "href": "/denkycung/Admin/Settings/HomepageContent",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/HomepageContent",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m52087918",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": [
+        {
+          "id": "createFolderModal",
+          "title": "Tạo Thư mục",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "create-folder-name",
+              "label": "Tên thư mục",
+              "required": false,
+              "placeholder": "",
+              "readonly": false
+            }
+          ],
+          "submitBtns": [
+            "Đồng ý",
+            "Bỏ qua"
+          ]
+        },
+        {
+          "id": "renameMediaModal",
+          "title": "Đổi tên mục",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "text",
+              "name": "new-item-name",
+              "label": "Tên Mới",
+              "required": false,
+              "placeholder": "",
+              "readonly": false
+            }
+          ],
+          "submitBtns": [
+            "Đồng ý",
+            "Bỏ qua"
+          ]
+        },
+        {
+          "id": "shortcodeModal",
+          "title": "Available Shortcodes",
+          "fields": [
+            {
+              "tag": "input",
+              "type": "search",
+              "name": "",
+              "label": "",
+              "required": false,
+              "placeholder": "Bộ lọc",
+              "readonly": false
+            }
+          ],
+          "submitBtns": [
+            "Thêm",
+            "Thêm",
+            "Thêm",
+            "Hủy bỏ"
+          ]
+        },
+        {
+          "id": "mediaModalHtmlField",
+          "title": "Chon Tài nguyên",
+          "fields": [],
+          "submitBtns": [
+            "Đồng ý",
+            "Bỏ qua"
+          ]
+        }
+      ]
+    },
+    {
+      "group": "",
+      "menuText": "Authorization Server",
+      "href": "/denkycung/Admin/OpenId/ServerConfiguration",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/OpenId/ServerConfiguration",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Configure OpenID Connect server settings",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m48633322",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Token Validation",
+      "href": "/denkycung/Admin/OpenId/ValidationConfiguration",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/OpenId/ValidationConfiguration",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Configure OpenID Connect validation settings",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m5734385",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Quản trị",
+      "href": "/denkycung/Admin/Settings/admin",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/admin",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m45944951",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    },
+    {
+      "group": "",
+      "menuText": "Site Search",
+      "href": "/denkycung/Admin/Settings/search",
+      "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Settings/search",
+      "status": 200,
+      "title": "Đền Kỳ Cùng - Cài đặt",
+      "headings": [],
+      "tabs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "filters": [],
+      "buttons": [
+        {
+          "text": "NỘI DUNG",
+          "href": "",
+          "type": "button",
+          "dataTarget": "#m20430648",
+          "onclick": ""
+        }
+      ],
+      "statCards": [],
+      "hasPagination": false,
+      "modals": []
+    }
+  ],
+  "createPages": []
+}

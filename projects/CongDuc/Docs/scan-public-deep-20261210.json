@@ -1,0 +1,941 @@
+{
+  "scannedAt": "2026-12-10T05:58:47.033Z",
+  "base": "https://congduclangson.ddns.net/denkycung",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Giới thiệu di tích",
+        "Khám phá di tích",
+        "Ngôi chùa trong lòng núi đá",
+        "Dấu ấn Ngô Thì Sĩ và các bậc danh nhân",
+        "Tượng Phật trên đá và hồ Âm Ti huyền bí",
+        "Trung tâm tín ngưỡng và lễ hội đầu xuân",
+        "Tin tức & Lễ hội",
+        "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+        "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+        "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+        "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+        "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+        "Phát tâm công đức",
+        "Bia lưu danh công đức",
+        "Công khai thu – chi",
+        "Không gian di tích",
+        "Bản đồ di tích",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Ngôi chùa trong lòng núi đá",
+          "href": ""
+        },
+        {
+          "text": "Dấu ấn Ngô Thì Sĩ và các bậc danh nhân",
+          "href": ""
+        },
+        {
+          "text": "Tượng Phật trên đá và hồ Âm Ti huyền bí",
+          "href": ""
+        },
+        {
+          "text": "Trung tâm tín ngưỡng và lễ hội đầu xuân",
+          "href": ""
+        },
+        {
+          "text": "‹",
+          "href": ""
+        },
+        {
+          "text": "›",
+          "href": ""
+        },
+        {
+          "text": "Tất cả",
+          "href": ""
+        },
+        {
+          "text": "Tin tức",
+          "href": ""
+        },
+        {
+          "text": "Lễ hội",
+          "href": ""
+        },
+        {
+          "text": "Thông báo",
+          "href": ""
+        },
+        {
+          "text": "Cá nhân / Gia đình",
+          "href": ""
+        },
+        {
+          "text": "Tổ chức / Doanh nghiệp",
+          "href": ""
+        },
+        {
+          "text": "Ẩn danh",
+          "href": ""
+        },
+        {
+          "text": "100.000",
+          "href": ""
+        },
+        {
+          "text": "200.000",
+          "href": ""
+        },
+        {
+          "text": "500.000",
+          "href": ""
+        },
+        {
+          "text": "1.000.000",
+          "href": ""
+        },
+        {
+          "text": "2.000.000",
+          "href": ""
+        },
+        {
+          "text": "Tạo mã QR công đức",
+          "href": ""
+        },
+        {
+          "text": "Sao chép",
+          "href": ""
+        },
+        {
+          "text": "Tra cứu",
+          "href": ""
+        },
+        {
+          "text": "Không gian thờ tự",
+          "href": ""
+        },
+        {
+          "text": "Cảnh quan",
+          "href": ""
+        },
+        {
+          "text": "Kiến trúc",
+          "href": ""
+        },
+        {
+          "text": "Xem tất cả →",
+          "href": ""
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": "VD: Gia đình ông Nguyễn Văn A"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": "VD: Phường, tỉnh"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": "VD: 0912 345 678"
+        },
+        {
+          "tag": "input",
+          "type": "email",
+          "name": "",
+          "placeholder": "VD: nguyenvana@gmail.com"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "",
+          "placeholder": "Nhập nội dung/lời nguyện"
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "donor-period",
+          "placeholder": "",
+          "options": [
+            "Tất cả các kỳ",
+            "Kỳ: Quý IV / 2026"
+          ]
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "donor-sort",
+          "placeholder": "",
+          "options": [
+            "Sắp xếp: Mới nhất",
+            "Sắp xếp: Giá trị cao nhất"
+          ]
+        },
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "donor-q",
+          "placeholder": "Tra cứu theo họ tên"
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "transparency-period",
+          "placeholder": "",
+          "options": [
+            "Kỳ: Quý I / 2027",
+            "Kỳ: Quý IV / 2026"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tìm hiểu di tích",
+          "href": "/denkycung/#dt-mo-ta"
+        },
+        {
+          "text": "Công đức trực tuyến",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tra cứu công đức",
+          "href": "/denkycung/bang-vang"
+        },
+        {
+          "text": "Công khai thu chi",
+          "href": "/denkycung/cong-khai-thu-chi"
+        },
+        {
+          "text": "Bản đồ di tích",
+          "href": "/denkycung/ban-do"
+        },
+        {
+          "text": "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+          "href": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w"
+        },
+        {
+          "text": "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+          "href": "/denkycung/tin-tuc/chi-tiet/49cfmhkdtwv6f3bv1y3d4rdnxa"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Xem tất cả →",
+          "href": "/denkycung/tin-tuc"
+        },
+        {
+          "text": "Xem tất cả →",
+          "href": "/denkycung/bang-vang"
+        },
+        {
+          "text": "Xem tất cả →",
+          "href": "/denkycung/cong-khai-thu-chi"
+        },
+        {
+          "text": "© Tycho",
+          "href": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BB%99ng_Tam_Thanh.JPG"
+        },
+        {
+          "text": "CC BY-SA 3.0",
+          "href": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "text": "Chỉ đường",
+          "href": "https://www.google.com/maps/dir/?api=1&destination=%C4%90%E1%BB%81n+K%E1%BB%B3+C%C3%B9ng%2C+Ph%C6%B0%E1%BB%9Dng+Tam+Thanh%2C+TP+L%E1%BA%A1ng+S%C6%A1n"
+        }
+      ]
+    },
+    {
+      "path": "/cong-duc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Công đức trực tuyến",
+        "Công đức trực tuyến",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Công đức trực tuyến",
+          "href": ""
+        },
+        {
+          "text": "Cá nhân / Gia đình",
+          "href": ""
+        },
+        {
+          "text": "Tổ chức / Doanh nghiệp",
+          "href": ""
+        },
+        {
+          "text": "Ẩn danh",
+          "href": ""
+        },
+        {
+          "text": "100.000",
+          "href": ""
+        },
+        {
+          "text": "200.000",
+          "href": ""
+        },
+        {
+          "text": "500.000",
+          "href": ""
+        },
+        {
+          "text": "1.000.000",
+          "href": ""
+        },
+        {
+          "text": "2.000.000",
+          "href": ""
+        },
+        {
+          "text": "Tạo mã QR công đức",
+          "href": ""
+        },
+        {
+          "text": "Sao chép",
+          "href": ""
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": "VD: Gia đình ông Nguyễn Văn A"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": "VD: Phường, tỉnh"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": "VD: 0912 345 678"
+        },
+        {
+          "tag": "input",
+          "type": "email",
+          "name": "",
+          "placeholder": "VD: nguyenvana@gmail.com"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "",
+          "placeholder": "Nhập nội dung/lời nguyện"
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "",
+          "placeholder": ""
+        }
+      ],
+      "links": []
+    },
+    {
+      "path": "/bang-vang",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Bia lưu danh công đức",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tra cứu",
+          "href": ""
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "donor-q",
+          "placeholder": "Tra cứu theo họ tên"
+        }
+      ],
+      "links": []
+    },
+    {
+      "path": "/cong-khai-thu-chi",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Công khai thu – chi",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "transparency-period",
+          "placeholder": "",
+          "options": [
+            "Kỳ: Quý I / 2027",
+            "Kỳ: Quý IV / 2026"
+          ]
+        }
+      ],
+      "links": []
+    },
+    {
+      "path": "/tin-tuc",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tin tức",
+        "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+        "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+        "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+        "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+        "Đọc nhiều",
+        "Tin lễ hội",
+        "Chung tay gìn giữ di tích",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "keyword",
+          "placeholder": "Tìm trong tin tức..."
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "sort",
+          "placeholder": "",
+          "options": [
+            "Mới nhất",
+            "Cũ nhất",
+            "Đọc nhiều"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "text": "Trang chủ",
+          "href": "/denkycung/"
+        },
+        {
+          "text": "Tất cả 4",
+          "href": "/denkycung/tin-tuc"
+        },
+        {
+          "text": "Di tích lịch sử 0",
+          "href": "/denkycung/tin-tuc?category=4h7vrg1b23jep4tqdy0fqeaqxy"
+        },
+        {
+          "text": "Đền chùa · tín ngưỡng 1",
+          "href": "/denkycung/tin-tuc?category=4w9aqq2zw4yb24evfva1ks69d6"
+        },
+        {
+          "text": "Lễ hội 1",
+          "href": "/denkycung/tin-tuc?category=4hv91zsg4bgrm1qcpxdsbrdens"
+        },
+        {
+          "text": "Du lịch tâm linh 1",
+          "href": "/denkycung/tin-tuc?category=4dggrjg3e1tmj20tp31zbvv2n7"
+        },
+        {
+          "text": "Bảo tồn 1",
+          "href": "/denkycung/tin-tuc?category=450ygtt9swza24td6vfenmyqw9"
+        },
+        {
+          "text": "Tin nổi bật",
+          "href": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w"
+        },
+        {
+          "text": "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+          "href": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w"
+        },
+        {
+          "text": "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+          "href": "/denkycung/tin-tuc/chi-tiet/49cfmhkdtwv6f3bv1y3d4rdnxa"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+          "href": "/denkycung/tin-tuc/chi-tiet/49cfmhkdtwv6f3bv1y3d4rdnxa"
+        },
+        {
+          "text": "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+          "href": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Tin lễ hội",
+          "href": "/denkycung/tin-tuc?category=4hv91zsg4bgrm1qcpxdsbrdens"
+        },
+        {
+          "text": "THG 12 10 Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng Đăng 10/12/2026",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tra cứu công đức →",
+          "href": "/denkycung/bang-vang"
+        }
+      ]
+    },
+    {
+      "path": "/tin-tuc/le-hoi",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Lễ hội",
+        "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+        "Đọc nhiều",
+        "Tin lễ hội",
+        "Chung tay gìn giữ di tích",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "keyword",
+          "placeholder": "Tìm trong tin tức..."
+        },
+        {
+          "tag": "select",
+          "type": "select-one",
+          "name": "sort",
+          "placeholder": "",
+          "options": [
+            "Mới nhất",
+            "Cũ nhất",
+            "Đọc nhiều"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "text": "Trang chủ",
+          "href": "/denkycung/"
+        },
+        {
+          "text": "Tin tức",
+          "href": "/denkycung/tin-tuc"
+        },
+        {
+          "text": "Tất cả 4",
+          "href": "/denkycung/tin-tuc"
+        },
+        {
+          "text": "Di tích lịch sử 0",
+          "href": "/denkycung/tin-tuc?category=4h7vrg1b23jep4tqdy0fqeaqxy"
+        },
+        {
+          "text": "Đền chùa · tín ngưỡng 1",
+          "href": "/denkycung/tin-tuc?category=4w9aqq2zw4yb24evfva1ks69d6"
+        },
+        {
+          "text": "Lễ hội 1",
+          "href": "/denkycung/tin-tuc?category=4hv91zsg4bgrm1qcpxdsbrdens"
+        },
+        {
+          "text": "Du lịch tâm linh 1",
+          "href": "/denkycung/tin-tuc?category=4dggrjg3e1tmj20tp31zbvv2n7"
+        },
+        {
+          "text": "Bảo tồn 1",
+          "href": "/denkycung/tin-tuc?category=450ygtt9swza24td6vfenmyqw9"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+          "href": "/denkycung/tin-tuc/chi-tiet/49cfmhkdtwv6f3bv1y3d4rdnxa"
+        },
+        {
+          "text": "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+          "href": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Tin lễ hội",
+          "href": "/denkycung/tin-tuc?category=4hv91zsg4bgrm1qcpxdsbrdens"
+        },
+        {
+          "text": "THG 12 10 Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng Đăng 10/12/2026",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tra cứu công đức →",
+          "href": "/denkycung/bang-vang"
+        }
+      ]
+    },
+    {
+      "path": "/di-tich",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Danh bạ di tích",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tìm kiếm",
+          "href": ""
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "q",
+          "placeholder": ""
+        }
+      ],
+      "links": [
+        {
+          "text": "Danh bạ",
+          "href": "/denkycung/di-tich"
+        },
+        {
+          "text": "Bản đồ",
+          "href": "/denkycung/ban-do"
+        }
+      ]
+    },
+    {
+      "path": "/ban-do",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Bản đồ di tích",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Danh bạ",
+          "href": "/denkycung/di-tich"
+        },
+        {
+          "text": "Bản đồ",
+          "href": "/denkycung/ban-do"
+        }
+      ]
+    },
+    {
+      "path": "/lien-he",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Liên hệ",
+        "Thông tin liên hệ",
+        "Kênh kết nối",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        }
+      ],
+      "inputs": [],
+      "links": []
+    },
+    {
+      "path": "/tim-kiem",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Tìm kiếm",
+        "Kết quả tìm kiếm",
+        "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+        "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+        "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+        "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tìm kiếm",
+          "href": ""
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "search",
+          "name": "query",
+          "placeholder": "Nhập từ khóa tìm kiếm…"
+        }
+      ],
+      "links": [
+        {
+          "text": "Trang chủ",
+          "href": "/denkycung/"
+        },
+        {
+          "text": "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+          "href": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w"
+        },
+        {
+          "text": "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR",
+          "href": "/denkycung/tin-tuc/chi-tiet/49cfmhkdtwv6f3bv1y3d4rdnxa"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        }
+      ]
+    },
+    {
+      "path": "/denkycung/tin-tuc/chi-tiet/43esv2jjw6tjdvk63e1k62sr5w",
+      "status": 200,
+      "title": "Đền Kỳ Cùng",
+      "headings": [
+        "Hướng dẫn du khách thập phương hành hương, chiêm bái Đền Kỳ Cùng văn minh, an toàn",
+        "Bình luận (0)",
+        "Tin mới nhất",
+        "Chung tay gìn giữ di tích",
+        "Di tích",
+        "Công đức & Tin tức",
+        "Liên hệ Ban Quản lý"
+      ],
+      "buttons": [
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Sao chép liên kết",
+          "href": ""
+        },
+        {
+          "text": "In bài",
+          "href": ""
+        },
+        {
+          "text": "↻",
+          "href": ""
+        },
+        {
+          "text": "Gửi bình luận",
+          "href": ""
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "textarea",
+          "type": "textarea",
+          "name": "Body",
+          "placeholder": "Chia sẻ cảm nghĩ của quý khách về bài viết…"
+        },
+        {
+          "tag": "input",
+          "type": "email",
+          "name": "Email",
+          "placeholder": "VD: nguyenvana@gmail.com"
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "name": "CaptchaAnswer",
+          "placeholder": "Nhập mã"
+        }
+      ],
+      "links": [
+        {
+          "text": "Trang chủ",
+          "href": "/denkycung/"
+        },
+        {
+          "text": "Tin tức",
+          "href": "/denkycung/tin-tuc"
+        },
+        {
+          "text": "Du lịch tâm linh",
+          "href": "/denkycung/tin-tuc?category=4dggrjg3e1tmj20tp31zbvv2n7"
+        },
+        {
+          "text": "DU LỊCH TÂM LINH",
+          "href": "/denkycung/tin-tuc?category=4dggrjg3e1tmj20tp31zbvv2n7"
+        },
+        {
+          "text": "‹ BÀI TRƯỚC Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Hoàn thành hạng mục bảo dưỡng mái ngói Hậu Cung và chỉnh trang khuôn viên Bến Đá 10/12/2026",
+          "href": "/denkycung/tin-tuc/chi-tiet/4ec27tevewpvp0fkkh3h13epmn"
+        },
+        {
+          "text": "Đền Kỳ Cùng đẩy mạnh chuyển đổi số, công khai minh bạch tiền công đức qua mã QR 10/12/2026",
+          "href": "/denkycung/tin-tuc/chi-tiet/49cfmhkdtwv6f3bv1y3d4rdnxa"
+        },
+        {
+          "text": "Lễ hội Đền Kỳ Cùng – Tả Phủ: Nét đẹp văn hóa tâm linh đặc sắc xứ Lạng 10/12/2026",
+          "href": "/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm"
+        },
+        {
+          "text": "Công đức ngay",
+          "href": "/denkycung/cong-duc"
+        },
+        {
+          "text": "Tra cứu công đức →",
+          "href": "/denkycung/bang-vang"
+        }
+      ]
+    }
+  ]
+}

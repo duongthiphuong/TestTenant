@@ -1,0 +1,260 @@
+{
+  "scannedAt": "2026-12-10T04:58:55.985Z",
+  "domainTree": [
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Các mục Nội dung",
+          "href": "/denkycung/Admin/Contents/ContentItems"
+        },
+        {
+          "text": "Menu",
+          "href": "/denkycung/Admin/Contents/ContentItems/Menu?Options.SelectedContentType=Menu&Options.CanCreateSelectedContentType=True"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Chủ đề",
+          "href": "/denkycung/Admin/Themes"
+        },
+        {
+          "text": "Tiện ích",
+          "href": "/denkycung/Admin/Layers"
+        },
+        {
+          "text": "Loại Nội dung",
+          "href": "/denkycung/Admin/ContentTypes/List"
+        },
+        {
+          "text": "Phần Nội dung",
+          "href": "/denkycung/Admin/ContentTypes/ListParts"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Quảng cáo",
+          "href": "/denkycung/Admin/Contents/ContentItems/Advertisement"
+        },
+        {
+          "text": "Chiến dịch",
+          "href": "/denkycung/Admin/Contents/ContentItems/AdvertisingCampaign"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Văn bản / Tư liệu",
+          "href": "/denkycung/Admin/VanBan"
+        },
+        {
+          "text": "Tin tức",
+          "href": "/denkycung/Admin/TinTuc"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Bình luận",
+          "href": "/denkycung/Admin/Portal.Core.Modules.Comment/CommentAdmin/Index"
+        },
+        {
+          "text": "Email bị chặn",
+          "href": "/denkycung/Admin/Portal.Core.Modules.Comment/BlockedEmailAdmin/Index"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Indexes",
+          "href": "/denkycung/Admin/indexing"
+        },
+        {
+          "text": "All Queries",
+          "href": "/denkycung/Admin/Queries/Index"
+        },
+        {
+          "text": "Run Lucene Query",
+          "href": "/denkycung/Admin/Lucene/query"
+        },
+        {
+          "text": "Thực hiện truy vấn SQL",
+          "href": "/denkycung/Admin/Queries/Sql/Query"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Quy trình biên tập",
+          "href": "/denkycung/Admin/BienTap/QuyTrinh"
+        },
+        {
+          "text": "Hỏi đáp",
+          "href": "/denkycung/Admin/HoiDap"
+        },
+        {
+          "text": "Giới thiệu trang chủ",
+          "href": "/denkycung/Admin/TrangChu/GioiThieu"
+        },
+        {
+          "text": "Thông tin cổng thông tin",
+          "href": "/denkycung/Admin/ThongTinCong"
+        },
+        {
+          "text": "Nhuận bút bài viết",
+          "href": "/denkycung/Admin/NhuanBut/BaiViet"
+        },
+        {
+          "text": "Cộng tác viên",
+          "href": "/denkycung/Admin/NhuanBut/CongTacVien"
+        },
+        {
+          "text": "Đơn giá nhuận bút",
+          "href": "/denkycung/Admin/NhuanBut/DonGia"
+        },
+        {
+          "text": "Vai trò nhuận bút",
+          "href": "/denkycung/Admin/NhuanBut/VaiTro"
+        },
+        {
+          "text": "Đồng bộ nội dung",
+          "href": "/denkycung/Admin/DongBo/NoiDung"
+        },
+        {
+          "text": "Nội dung đơn vị cấp dưới",
+          "href": "/denkycung/Admin/DonVi/NoiDung"
+        },
+        {
+          "text": "Danh sách biên tập",
+          "href": "/denkycung/Admin/BienTap/DanhSach"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Người dùng",
+          "href": "/denkycung/Admin/Users/Index"
+        },
+        {
+          "text": "Applications",
+          "href": "/denkycung/Admin/OpenId/Application"
+        },
+        {
+          "text": "Scopes",
+          "href": "/denkycung/Admin/OpenId/Scope"
+        },
+        {
+          "text": "Vai trò",
+          "href": "/denkycung/Admin/Roles/Index"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Library",
+          "href": "/denkycung/Admin/Media"
+        },
+        {
+          "text": "Profiles",
+          "href": "/denkycung/Admin/MediaProfiles"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Công thức",
+          "href": "/denkycung/Admin/Recipes"
+        },
+        {
+          "text": "Lịch sử hoạt động",
+          "href": "/denkycung/Admin/AuditTrail"
+        },
+        {
+          "text": "Tác vụ Chạy nền",
+          "href": "/denkycung/Admin/BackgroundTasks"
+        },
+        {
+          "text": "Tính năng",
+          "href": "/denkycung/Admin/Features"
+        }
+      ]
+    },
+    {
+      "section": "",
+      "links": [
+        {
+          "text": "Tổng quát",
+          "href": "/denkycung/Admin/Settings/general"
+        },
+        {
+          "text": "Debugging",
+          "href": "/denkycung/Admin/Settings/debugging"
+        },
+        {
+          "text": "Ngôn ngữ",
+          "href": "/denkycung/Admin/Settings/localization"
+        },
+        {
+          "text": "Người dùng đăng nhập",
+          "href": "/denkycung/Admin/Settings/userLogin"
+        },
+        {
+          "text": "reCaptcha",
+          "href": "/denkycung/Admin/Settings/recaptcha"
+        },
+        {
+          "text": "Khu vực",
+          "href": "/denkycung/Admin/Settings/zones"
+        },
+        {
+          "text": "Lịch sử hoạt động",
+          "href": "/denkycung/Admin/Settings/AuditTrail"
+        },
+        {
+          "text": "Options",
+          "href": "/denkycung/Admin/Media/Options"
+        },
+        {
+          "text": "Nội dung trang chủ",
+          "href": "/denkycung/Admin/Settings/HomepageContent"
+        },
+        {
+          "text": "Authorization Server",
+          "href": "/denkycung/Admin/OpenId/ServerConfiguration"
+        },
+        {
+          "text": "Token Validation",
+          "href": "/denkycung/Admin/OpenId/ValidationConfiguration"
+        },
+        {
+          "text": "Quản trị",
+          "href": "/denkycung/Admin/Settings/admin"
+        },
+        {
+          "text": "Site Search",
+          "href": "/denkycung/Admin/Settings/search"
+        }
+      ]
+    }
+  ]
+}

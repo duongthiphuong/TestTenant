@@ -1,0 +1,1478 @@
+{
+  "scannedAt": "2026-12-10T05:38:52.048Z",
+  "base": "https://congduclangson.ddns.net/denkycung",
+  "matrix": {
+    "QuanLyCongDuc": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Merit.CongDuc.ManageQrConfig",
+        "desc": "Cấu hình QR/thanh toán & danh mục ngân hàng"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageQrConfig",
+        "desc": "Cấu hình QR/thanh toán & danh mục ngân hàng"
+      },
+      {
+        "code": "Merit.CongDuc.LockRecords",
+        "desc": "Chốt (khóa) bản ghi tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.LockRecords",
+        "desc": "Chốt (khóa) bản ghi tài chính"
+      },
+      {
+        "code": "Merit.CongDuc.ApproveChi",
+        "desc": "Duyệt chi"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ApproveChi",
+        "desc": "Duyệt chi"
+      },
+      {
+        "code": "Merit.CongDuc.ManageBangVang",
+        "desc": "Quản lý bảng vàng công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageBangVang",
+        "desc": "Quản lý bảng vàng công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReceptionPoints",
+        "desc": "Quản lý điểm tiếp nhận"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReceptionPoints",
+        "desc": "Quản lý điểm tiếp nhận"
+      },
+      {
+        "code": "Merit.CongDuc.ManageFunds",
+        "desc": "Quản lý quỹ công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageFunds",
+        "desc": "Quản lý quỹ công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageAccounts",
+        "desc": "Quản lý tài khoản nhận công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageAccounts",
+        "desc": "Quản lý tài khoản nhận công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageCongDuc",
+        "desc": "Quản lý toàn bộ sổ công đức (mọi bản ghi)"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageCongDuc",
+        "desc": "Quản lý toàn bộ sổ công đức (mọi bản ghi)"
+      },
+      {
+        "code": "Merit.CongDuc.ReceiveCongDuc",
+        "desc": "Tiếp nhận công đức (wizard tablet/kiosk)"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ReceiveCongDuc",
+        "desc": "Tiếp nhận công đức (wizard tablet/kiosk)"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "KeToan": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Merit.CongDuc.LockRecords",
+        "desc": "Chốt (khóa) bản ghi tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.LockRecords",
+        "desc": "Chốt (khóa) bản ghi tài chính"
+      },
+      {
+        "code": "Merit.CongDuc.CloseFinancialPeriod",
+        "desc": "Đóng/mở kỳ tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.CloseFinancialPeriod",
+        "desc": "Đóng/mở kỳ tài chính"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReconcile",
+        "desc": "Đối soát & phân bổ dòng tiền quỹ"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReconcile",
+        "desc": "Đối soát & phân bổ dòng tiền quỹ"
+      },
+      {
+        "code": "Merit.CongDuc.ManageFunds",
+        "desc": "Quản lý quỹ công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageFunds",
+        "desc": "Quản lý quỹ công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageChi",
+        "desc": "Quản lý sổ chi"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageChi",
+        "desc": "Quản lý sổ chi"
+      },
+      {
+        "code": "Merit.CongDuc.ManageThu",
+        "desc": "Quản lý sổ thu công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageThu",
+        "desc": "Quản lý sổ thu công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageAccounts",
+        "desc": "Quản lý tài khoản nhận công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageAccounts",
+        "desc": "Quản lý tài khoản nhận công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageCongDuc",
+        "desc": "Quản lý toàn bộ sổ công đức (mọi bản ghi)"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageCongDuc",
+        "desc": "Quản lý toàn bộ sổ công đức (mọi bản ghi)"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "CongTacVien": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Merit.CongDuc.ReceiveCongDuc",
+        "desc": "Tiếp nhận công đức (wizard tablet/kiosk)"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ReceiveCongDuc",
+        "desc": "Tiếp nhận công đức (wizard tablet/kiosk)"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "GiamSatTinh": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "QuanLyHienVat": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.PostWarehouseVoucher",
+        "desc": "Ghi phiếu kho (nhập, xuất, điều chuyển, kiểm kê)"
+      },
+      {
+        "code": "Merit.CongDuc.ManageHienVat",
+        "desc": "Quản lý hiện vật & tư liệu"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageHienVat",
+        "desc": "Quản lý hiện vật & tư liệu"
+      },
+      {
+        "code": "Merit.CongDuc.ManageWarehouses",
+        "desc": "Quản lý kho hiện vật"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageWarehouses",
+        "desc": "Quản lý kho hiện vật"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "QuanTri": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "ViewAuditTrail",
+        "desc": "View audit trail"
+      },
+      {
+        "code": "Effective.ViewAuditTrail",
+        "desc": "View audit trail"
+      },
+      {
+        "code": "SetHomepage",
+        "desc": "Set homepage."
+      },
+      {
+        "code": "Effective.SetHomepage",
+        "desc": "Set homepage."
+      },
+      {
+        "code": "Portal.Workflow.Manage",
+        "desc": "Quản lý quy trình biên tập"
+      },
+      {
+        "code": "Effective.Portal.Workflow.Manage",
+        "desc": "Quản lý quy trình biên tập"
+      },
+      {
+        "code": "Effective.Preview_AdvertisingCampaign",
+        "desc": "Preview Chiến dịch by others"
+      },
+      {
+        "code": "Effective.PreviewOwn_AdvertisingCampaign",
+        "desc": "Preview own Chiến dịch"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "AccessContentApi",
+        "desc": "Access content via the api"
+      },
+      {
+        "code": "Effective.AccessContentApi",
+        "desc": "Access content via the api"
+      },
+      {
+        "code": "PreviewContent",
+        "desc": "Preview content"
+      },
+      {
+        "code": "Effective.PreviewContent",
+        "desc": "Preview content"
+      },
+      {
+        "code": "PreviewOwnContent",
+        "desc": "Preview own content"
+      },
+      {
+        "code": "Effective.PreviewOwnContent",
+        "desc": "Preview own content"
+      },
+      {
+        "code": "ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Merit.CongDuc.ManageFinancePeriodCalendar",
+        "desc": "Cấu hình lịch tài chính toàn tỉnh & gửi yêu cầu đóng kỳ Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageFinancePeriodCalendar",
+        "desc": "Cấu hình lịch tài chính toàn tỉnh & gửi yêu cầu đóng kỳ Bảo mật Quan trọng"
+      },
+      {
+        "code": "Merit.CongDuc.ManageQrConfig",
+        "desc": "Cấu hình QR/thanh toán & danh mục ngân hàng"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageQrConfig",
+        "desc": "Cấu hình QR/thanh toán & danh mục ngân hàng"
+      },
+      {
+        "code": "Merit.CongDuc.LockRecords",
+        "desc": "Chốt (khóa) bản ghi tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.LockRecords",
+        "desc": "Chốt (khóa) bản ghi tài chính"
+      },
+      {
+        "code": "Merit.CongDuc.ApproveChi",
+        "desc": "Duyệt chi"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ApproveChi",
+        "desc": "Duyệt chi"
+      },
+      {
+        "code": "Merit.CongDuc.CloseFinancialPeriod",
+        "desc": "Đóng/mở kỳ tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.CloseFinancialPeriod",
+        "desc": "Đóng/mở kỳ tài chính"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReconcile",
+        "desc": "Đối soát & phân bổ dòng tiền quỹ"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReconcile",
+        "desc": "Đối soát & phân bổ dòng tiền quỹ"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.PostWarehouseVoucher",
+        "desc": "Ghi phiếu kho (nhập, xuất, điều chuyển, kiểm kê)"
+      },
+      {
+        "code": "Merit.CongDuc.UnlockRecords",
+        "desc": "Mở khóa bản ghi đã chốt Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.UnlockRecords",
+        "desc": "Mở khóa bản ghi đã chốt Bảo mật Quan trọng"
+      },
+      {
+        "code": "Merit.CongDuc.ManageBangVang",
+        "desc": "Quản lý bảng vàng công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageBangVang",
+        "desc": "Quản lý bảng vàng công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReceptionPoints",
+        "desc": "Quản lý điểm tiếp nhận"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReceptionPoints",
+        "desc": "Quản lý điểm tiếp nhận"
+      },
+      {
+        "code": "Merit.CongDuc.ManageHienVat",
+        "desc": "Quản lý hiện vật & tư liệu"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageHienVat",
+        "desc": "Quản lý hiện vật & tư liệu"
+      },
+      {
+        "code": "Merit.CongDuc.ManageWarehouses",
+        "desc": "Quản lý kho hiện vật"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageWarehouses",
+        "desc": "Quản lý kho hiện vật"
+      },
+      {
+        "code": "Merit.CongDuc.ManageFunds",
+        "desc": "Quản lý quỹ công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageFunds",
+        "desc": "Quản lý quỹ công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageChi",
+        "desc": "Quản lý sổ chi"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageChi",
+        "desc": "Quản lý sổ chi"
+      },
+      {
+        "code": "Merit.CongDuc.ManageThu",
+        "desc": "Quản lý sổ thu công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageThu",
+        "desc": "Quản lý sổ thu công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageAccounts",
+        "desc": "Quản lý tài khoản nhận công đức"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageAccounts",
+        "desc": "Quản lý tài khoản nhận công đức"
+      },
+      {
+        "code": "Merit.CongDuc.ManageCongDuc",
+        "desc": "Quản lý toàn bộ sổ công đức (mọi bản ghi)"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageCongDuc",
+        "desc": "Quản lý toàn bộ sổ công đức (mọi bản ghi)"
+      },
+      {
+        "code": "Merit.CongDuc.ReceiveCongDuc",
+        "desc": "Tiếp nhận công đức (wizard tablet/kiosk)"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ReceiveCongDuc",
+        "desc": "Tiếp nhận công đức (wizard tablet/kiosk)"
+      },
+      {
+        "code": "Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Effective.Merit.CongDuc.ManageReports",
+        "desc": "Xem & xuất báo cáo tài chính"
+      },
+      {
+        "code": "Portal.QuestionAnswer.Manage",
+        "desc": "Quản lý hỏi đáp"
+      },
+      {
+        "code": "Effective.Portal.QuestionAnswer.Manage",
+        "desc": "Quản lý hỏi đáp"
+      },
+      {
+        "code": "Effective.Preview_Question",
+        "desc": "Preview Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.PreviewOwn_Question",
+        "desc": "Preview own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "ManageAttachedMediaFieldsFolder",
+        "desc": "Manage Attached Media Fields Folder"
+      },
+      {
+        "code": "Effective.ManageAttachedMediaFieldsFolder",
+        "desc": "Manage Attached Media Fields Folder"
+      },
+      {
+        "code": "ManageMediaContent",
+        "desc": "Manage Media"
+      },
+      {
+        "code": "Effective.ManageMediaContent",
+        "desc": "Manage Media"
+      },
+      {
+        "code": "ManageMenu",
+        "desc": "Manage menus"
+      },
+      {
+        "code": "Effective.ManageMenu",
+        "desc": "Manage menus"
+      },
+      {
+        "code": "Effective.Preview_HomeDescriptionSection",
+        "desc": "Preview Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.PreviewOwn_HomeDescriptionSection",
+        "desc": "Preview own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Portal.TenantRegistry.Manage",
+        "desc": "Quản lý phân cấp đơn vị"
+      },
+      {
+        "code": "Effective.Portal.TenantRegistry.Manage",
+        "desc": "Quản lý phân cấp đơn vị"
+      },
+      {
+        "code": "Portal.Core.Modules.Advertising.ManageAds",
+        "desc": "Quản lý quảng cáo và chiến dịch"
+      },
+      {
+        "code": "Effective.Portal.Core.Modules.Advertising.ManageAds",
+        "desc": "Quản lý quảng cáo và chiến dịch"
+      },
+      {
+        "code": "Effective.PreviewOwn_Advertisement",
+        "desc": "Preview own Quảng cáo"
+      },
+      {
+        "code": "Effective.Preview_Advertisement",
+        "desc": "Preview Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "ManageRoles",
+        "desc": "Managing Roles Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageRoles",
+        "desc": "Managing Roles Bảo mật Quan trọng"
+      },
+      {
+        "code": "ManageSettings",
+        "desc": "Manage settings"
+      },
+      {
+        "code": "Effective.ManageSettings",
+        "desc": "Manage settings"
+      },
+      {
+        "code": "ManageTaxonomy",
+        "desc": "Manage taxonomies"
+      },
+      {
+        "code": "Effective.ManageTaxonomy",
+        "desc": "Manage taxonomies"
+      },
+      {
+        "code": "Portal.SiteInfo.Manage",
+        "desc": "Quản lý thông tin cổng thông tin"
+      },
+      {
+        "code": "Effective.Portal.SiteInfo.Manage",
+        "desc": "Quản lý thông tin cổng thông tin"
+      },
+      {
+        "code": "Portal.News.Manage",
+        "desc": "Quản lý tin tức"
+      },
+      {
+        "code": "Effective.Portal.News.Manage",
+        "desc": "Quản lý tin tức"
+      },
+      {
+        "code": "Effective.PreviewOwn_NewsArticle",
+        "desc": "Preview own Tin tức"
+      },
+      {
+        "code": "Effective.Preview_NewsArticle",
+        "desc": "Preview Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Portal.HomePage.Manage",
+        "desc": "Quản lý trang chủ"
+      },
+      {
+        "code": "Effective.Portal.HomePage.Manage",
+        "desc": "Quản lý trang chủ"
+      },
+      {
+        "code": "AssignRoleToUsers",
+        "desc": "Assign any role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers",
+        "desc": "Assign any role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_CongTacVien",
+        "desc": "Assign CongTacVien role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_GiamSatTinh",
+        "desc": "Assign GiamSatTinh role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_KeToan",
+        "desc": "Assign KeToan role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_KeToanBanVe",
+        "desc": "Assign KeToanBanVe role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_NhanVienBanVe",
+        "desc": "Assign NhanVienBanVe role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_QuanLyBanVe",
+        "desc": "Assign QuanLyBanVe role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_QuanLyCongDuc",
+        "desc": "Assign QuanLyCongDuc role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_QuanLyHienVat",
+        "desc": "Assign QuanLyHienVat role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_QuanTri",
+        "desc": "Assign QuanTri role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.AssignRoleToUsers_SoatVe",
+        "desc": "Assign SoatVe role to users Bảo mật Quan trọng"
+      },
+      {
+        "code": "DeleteUsers",
+        "desc": "Delete any user Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsers",
+        "desc": "Delete any user Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_CongTacVien",
+        "desc": "Delete users in CongTacVien role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_GiamSatTinh",
+        "desc": "Delete users in GiamSatTinh role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_KeToan",
+        "desc": "Delete users in KeToan role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_KeToanBanVe",
+        "desc": "Delete users in KeToanBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_NhanVienBanVe",
+        "desc": "Delete users in NhanVienBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_QuanLyBanVe",
+        "desc": "Delete users in QuanLyBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_QuanLyCongDuc",
+        "desc": "Delete users in QuanLyCongDuc role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_QuanLyHienVat",
+        "desc": "Delete users in QuanLyHienVat role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_QuanTri",
+        "desc": "Delete users in QuanTri role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.DeleteUsersInRole_SoatVe",
+        "desc": "Delete users in SoatVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "EditUsers",
+        "desc": "Edit any user Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsers",
+        "desc": "Edit any user Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageOwnUserInformation",
+        "desc": "Edit own user information"
+      },
+      {
+        "code": "Effective.EditUsersInRole_Administrator",
+        "desc": "Edit users in Administrator role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_CongTacVien",
+        "desc": "Edit users in CongTacVien role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_GiamSatTinh",
+        "desc": "Edit users in GiamSatTinh role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_KeToan",
+        "desc": "Edit users in KeToan role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_KeToanBanVe",
+        "desc": "Edit users in KeToanBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_NhanVienBanVe",
+        "desc": "Edit users in NhanVienBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_QuanLyBanVe",
+        "desc": "Edit users in QuanLyBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_QuanLyCongDuc",
+        "desc": "Edit users in QuanLyCongDuc role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_QuanLyHienVat",
+        "desc": "Edit users in QuanLyHienVat role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_QuanTri",
+        "desc": "Edit users in QuanTri role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.EditUsersInRole_SoatVe",
+        "desc": "Edit users in SoatVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "ListUsers",
+        "desc": "List all users"
+      },
+      {
+        "code": "Effective.ListUsers",
+        "desc": "List all users"
+      },
+      {
+        "code": "Effective.ListUsersInRole_Administrator",
+        "desc": "List users in Administrator role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_CongTacVien",
+        "desc": "List users in CongTacVien role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_GiamSatTinh",
+        "desc": "List users in GiamSatTinh role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_KeToan",
+        "desc": "List users in KeToan role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_KeToanBanVe",
+        "desc": "List users in KeToanBanVe role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_NhanVienBanVe",
+        "desc": "List users in NhanVienBanVe role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_QuanLyBanVe",
+        "desc": "List users in QuanLyBanVe role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_QuanLyCongDuc",
+        "desc": "List users in QuanLyCongDuc role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_QuanLyHienVat",
+        "desc": "List users in QuanLyHienVat role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_QuanTri",
+        "desc": "List users in QuanTri role"
+      },
+      {
+        "code": "Effective.ListUsersInRole_SoatVe",
+        "desc": "List users in SoatVe role"
+      },
+      {
+        "code": "ManageUsers",
+        "desc": "Manage security settings and all users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsers",
+        "desc": "Manage security settings and all users Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_Administrator",
+        "desc": "Manage users in Administrator role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_CongTacVien",
+        "desc": "Manage users in CongTacVien role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_GiamSatTinh",
+        "desc": "Manage users in GiamSatTinh role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_KeToan",
+        "desc": "Manage users in KeToan role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_KeToanBanVe",
+        "desc": "Manage users in KeToanBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_NhanVienBanVe",
+        "desc": "Manage users in NhanVienBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_QuanLyBanVe",
+        "desc": "Manage users in QuanLyBanVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_QuanLyCongDuc",
+        "desc": "Manage users in QuanLyCongDuc role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_QuanLyHienVat",
+        "desc": "Manage users in QuanLyHienVat role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_QuanTri",
+        "desc": "Manage users in QuanTri role Bảo mật Quan trọng"
+      },
+      {
+        "code": "Effective.ManageUsersInRole_SoatVe",
+        "desc": "Manage users in SoatVe role Bảo mật Quan trọng"
+      },
+      {
+        "code": "View Users",
+        "desc": "View user profiles"
+      },
+      {
+        "code": "Effective.View Users",
+        "desc": "View user profiles"
+      },
+      {
+        "code": "Portal.Document.Manage",
+        "desc": "Quản lý văn bản pháp quy"
+      },
+      {
+        "code": "Effective.Portal.Document.Manage",
+        "desc": "Quản lý văn bản pháp quy"
+      },
+      {
+        "code": "Effective.PreviewOwn_Document",
+        "desc": "Preview own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.Preview_Document",
+        "desc": "Preview Văn bản pháp quy by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "QuanLyBanVe": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "KeToanBanVe": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "NhanVienBanVe": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ],
+    "SoatVe": [
+      {
+        "code": "AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.AccessAdminPanel",
+        "desc": "Access admin panel"
+      },
+      {
+        "code": "Effective.View_AdvertisingCampaign",
+        "desc": "View Chiến dịch by others"
+      },
+      {
+        "code": "Effective.ViewOwn_AdvertisingCampaign",
+        "desc": "View own Chiến dịch"
+      },
+      {
+        "code": "Effective.ViewContent",
+        "desc": "View all content"
+      },
+      {
+        "code": "Effective.ViewOwnContent",
+        "desc": "View own content"
+      },
+      {
+        "code": "Effective.View_Question",
+        "desc": "View Hỏi đáp by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Question",
+        "desc": "View own Hỏi đáp"
+      },
+      {
+        "code": "Effective.View_HomeDescriptionSection",
+        "desc": "View Mục mô tả di tích by others"
+      },
+      {
+        "code": "Effective.ViewOwn_HomeDescriptionSection",
+        "desc": "View own Mục mô tả di tích"
+      },
+      {
+        "code": "Effective.ViewOwn_Advertisement",
+        "desc": "View own Quảng cáo"
+      },
+      {
+        "code": "Effective.View_Advertisement",
+        "desc": "View Quảng cáo by others"
+      },
+      {
+        "code": "Effective.ViewOwn_NewsArticle",
+        "desc": "View own Tin tức"
+      },
+      {
+        "code": "Effective.View_NewsArticle",
+        "desc": "View Tin tức by others"
+      },
+      {
+        "code": "Effective.ViewOwn_Document",
+        "desc": "View own Văn bản pháp quy"
+      },
+      {
+        "code": "Effective.View_Document",
+        "desc": "View Văn bản pháp quy by others"
+      }
+    ]
+  }
+}
