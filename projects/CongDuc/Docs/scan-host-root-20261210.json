@@ -1,0 +1,362 @@
+{
+  "scannedAt": "2026-12-10T07:54:37.333Z",
+  "baseUrl": "https://congduclangson.ddns.net/",
+  "publicRoot": {
+    "title": "Hệ thống Di tích số",
+    "url": "https://congduclangson.ddns.net/",
+    "h1": [
+      "Trọn vẹn tấm lòng thành minh bạch từng đồng công đức"
+    ],
+    "h2": [
+      "Mọi việc công đức, trên một nền tảng",
+      "Một hệ thống — nhiều cụm — muôn di tích",
+      "Bắt đầu chỉ trong vài ngày",
+      "Mỗi tấm lòng thành đều được ghi nhận",
+      "Phù hợp với mọi cơ sở tín ngưỡng",
+      "Cùng gìn giữ nét đẹp công đức"
+    ],
+    "links": [
+      {
+        "text": "Đi đến nội dung chính",
+        "href": "#main",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "Di tích số Nền tảng cho di tích & cơ sở tôn giáo",
+        "href": "#top",
+        "inHeader": true,
+        "inFooter": false
+      },
+      {
+        "text": "Giới thiệu",
+        "href": "#gioi-thieu",
+        "inHeader": true,
+        "inFooter": false
+      },
+      {
+        "text": "Tính năng",
+        "href": "#tinh-nang",
+        "inHeader": true,
+        "inFooter": false
+      },
+      {
+        "text": "Mô hình",
+        "href": "#mo-hinh",
+        "inHeader": true,
+        "inFooter": false
+      },
+      {
+        "text": "Triển khai",
+        "href": "#quy-trinh",
+        "inHeader": true,
+        "inFooter": false
+      },
+      {
+        "text": "Liên hệ tư vấn",
+        "href": "#lien-he",
+        "inHeader": true,
+        "inFooter": false
+      },
+      {
+        "text": "Đăng ký tư vấn",
+        "href": "#lien-he",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "Gọi 0974 797 999",
+        "href": "tel:0974797999",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "",
+        "href": "#gioi-thieu",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "Xem demo trực tiếp",
+        "href": "#lien-he",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "0974 797 999",
+        "href": "tel:0974797999",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "Gọi ngay",
+        "href": "tel:0974797999",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "Nhắn Zalo",
+        "href": "https://zalo.me/0974797999",
+        "inHeader": false,
+        "inFooter": false
+      },
+      {
+        "text": "Tính năng",
+        "href": "#tinh-nang",
+        "inHeader": false,
+        "inFooter": true
+      },
+      {
+        "text": "Mô hình quản lý",
+        "href": "#mo-hinh",
+        "inHeader": false,
+        "inFooter": true
+      },
+      {
+        "text": "Quy trình triển khai",
+        "href": "#quy-trinh",
+        "inHeader": false,
+        "inFooter": true
+      },
+      {
+        "text": "0974 797 999",
+        "href": "tel:0974797999",
+        "inHeader": false,
+        "inFooter": true
+      },
+      {
+        "text": "Zalo hỗ trợ",
+        "href": "https://zalo.me/0974797999",
+        "inHeader": false,
+        "inFooter": true
+      },
+      {
+        "text": "",
+        "href": "tel:0974797999",
+        "inHeader": false,
+        "inFooter": false
+      }
+    ],
+    "buttons": [
+      "↑"
+    ],
+    "forms": [],
+    "stats": [
+      "0 Tiếp nhận công đức mọi lúc 0 Cấp quản lý: hệ thống · cụm · di tích 0 Giao dịch có biên nhận điện tử 0 Sổ sách thủ công phải lưu trữ",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  },
+  "adminRedirectUrl": "https://congduclangson.ddns.net/Login?ReturnUrl=%2Fadmin",
+  "afterLoginUrl": "https://congduclangson.ddns.net/admin",
+  "hostAdmin": {
+    "domainBtns": [],
+    "defaultView": {
+      "title": "Quản lý di tích",
+      "url": "https://congduclangson.ddns.net/admin",
+      "navLinks": [
+        {
+          "text": "home",
+          "href": "https://congduclangson.ddns.net/Admin",
+          "visible": true
+        },
+        {
+          "text": "folder_open Nội dung",
+          "href": "/Admin/Contents/ContentItems",
+          "visible": false
+        },
+        {
+          "text": "edit_note Loại nội dung",
+          "href": "/Admin/ContentTypes/List",
+          "visible": false
+        },
+        {
+          "text": "edit_note Thành phần nội dung",
+          "href": "/Admin/ContentTypes/ListParts",
+          "visible": false
+        },
+        {
+          "text": "desktop_windows Giao diện",
+          "href": "/Admin/Themes",
+          "visible": false
+        },
+        {
+          "text": "admin_panel_settings Vai trò",
+          "href": "/Admin/Roles/Index",
+          "visible": false
+        },
+        {
+          "text": "group Người dùng",
+          "href": "/Admin/Users/Index",
+          "visible": false
+        },
+        {
+          "text": "account_tree Sơ đồ phân cấp",
+          "href": "/Admin/TenantRegistry",
+          "visible": false
+        },
+        {
+          "text": "account_tree Nhóm tenant",
+          "href": "/Admin/TenantRegistry/Organizations",
+          "visible": false
+        },
+        {
+          "text": "account_tree Loại tenant",
+          "href": "/Admin/TenantRegistry/Types",
+          "visible": false
+        },
+        {
+          "text": "notifications",
+          "href": "/Admin/ThongBaoHeThong",
+          "visible": true
+        },
+        {
+          "text": "inventory_2 Inventory",
+          "href": "/Admin/Devices",
+          "visible": false
+        },
+        {
+          "text": "system_update Phần mềm thiết bị",
+          "href": "/Admin/Devices/Firmware",
+          "visible": false
+        },
+        {
+          "text": "settings Danh mục lệnh",
+          "href": "/Admin/Devices/Commands",
+          "visible": false
+        },
+        {
+          "text": "devices Cấu hình STT/TTS",
+          "href": "/Admin/Devices/SpeechQueue",
+          "visible": false
+        },
+        {
+          "text": "perm_media Library",
+          "href": "/Admin/Media",
+          "visible": false
+        },
+        {
+          "text": "perm_media Profiles",
+          "href": "/Admin/MediaProfiles",
+          "visible": false
+        },
+        {
+          "text": "domain Đơn vị",
+          "href": "/Admin/Tenants",
+          "visible": false
+        },
+        {
+          "text": "extension Tính năng",
+          "href": "/Admin/Features",
+          "visible": false
+        },
+        {
+          "text": "science Công thức",
+          "href": "/Admin/Recipes",
+          "visible": false
+        },
+        {
+          "text": "settings Cài đặt chung",
+          "href": "/Admin/Settings/general",
+          "visible": false
+        },
+        {
+          "text": "settings Debugging",
+          "href": "/Admin/Settings/debugging",
+          "visible": false
+        },
+        {
+          "text": "settings Quản trị",
+          "href": "/Admin/Settings/admin",
+          "visible": false
+        },
+        {
+          "text": "settings Ngôn ngữ",
+          "href": "/Admin/Settings/localization",
+          "visible": false
+        },
+        {
+          "text": "perm_media Options",
+          "href": "/Admin/Media/Options",
+          "visible": false
+        },
+        {
+          "text": "shield Tiêu đề bảo mật",
+          "href": "/Admin/Settings/SecurityHeaders",
+          "visible": false
+        },
+        {
+          "text": "settings Đăng nhập người dùng",
+          "href": "/Admin/Settings/userLogin",
+          "visible": false
+        }
+      ],
+      "headerItems": [
+        {
+          "text": "",
+          "href": "",
+          "title": "Mở menu"
+        },
+        {
+          "text": "Quản lý di tích",
+          "href": "/Admin",
+          "title": ""
+        },
+        {
+          "text": "light_mode Toggle theme",
+          "href": "",
+          "title": ""
+        },
+        {
+          "text": "Auto",
+          "href": "",
+          "title": ""
+        },
+        {
+          "text": "admin qctechdev@gmail.com expand_more",
+          "href": "",
+          "title": ""
+        },
+        {
+          "text": "close",
+          "href": "",
+          "title": ""
+        },
+        {
+          "text": "manage_accountsCài đặt tài khoảnchevron_right",
+          "href": "/Admin/Users/Edit",
+          "title": ""
+        },
+        {
+          "text": "manage_accountsCài đặt tài khoảnchevron_right",
+          "href": "/Admin/Users/EditPassword/4b5wnngbax4j1wkg0rv8fnbbcq?returnUrl=%2Fadmin",
+          "title": ""
+        },
+        {
+          "text": "light_modeSáng",
+          "href": "",
+          "title": ""
+        },
+        {
+          "text": "dark_modeTối",
+          "href": "",
+          "title": ""
+        },
+        {
+          "text": "languageXem trang webchevron_right",
+          "href": "/",
+          "title": "Xem trang web"
+        },
+        {
+          "text": "logoutĐăng xuất",
+          "href": "",
+          "title": ""
+        }
+      ],
+      "headings": []
+    }
+  }
+}

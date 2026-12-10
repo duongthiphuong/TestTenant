@@ -1,0 +1,1026 @@
+{
+  "scannedAt": "2026-12-10T07:57:12.086Z",
+  "pages": [
+    {
+      "key": "Dashboard",
+      "path": "/Admin",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Welcome to Orchard Core"
+      ],
+      "buttons": [],
+      "inputs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "TenantRegistry",
+      "path": "/Admin/TenantRegistry",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Sơ đồ phân cấp người thuê"
+      ],
+      "buttons": [
+        "Thêm người thuê",
+        "Nhóm người thuê",
+        "Loại đơn vị",
+        "Con",
+        "Con",
+        "Thêm người thuê đầu tiên",
+        "Chọn tất cả",
+        "Xóa tất cả",
+        "Áp loại",
+        "Áp cha",
+        "Áp tất cả",
+        "Hủy",
+        "Lưu",
+        "Gắn tất cả"
+      ],
+      "inputs": [
+        {
+          "type": "select-one",
+          "name": "tr-org-select",
+          "placeholder": ""
+        },
+        {
+          "type": "search",
+          "name": "tr-tree-search",
+          "placeholder": "Lọc theo tên, shell..."
+        },
+        {
+          "type": "select-one",
+          "name": "tr-tree-type-filter",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "tr-edit-target-types",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "tr-edit-tenant",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "tr-edit-display",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "tr-edit-type",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "tr-edit-parent",
+          "placeholder": ""
+        },
+        {
+          "type": "number",
+          "name": "tr-edit-sort",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-active",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-recv-sync",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-init-sync",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-dir-Ancestors",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-dir-Peers",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-dir-DirectChildren",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-edit-dir-Descendants",
+          "placeholder": ""
+        },
+        {
+          "type": "search",
+          "name": "tr-bulk-shell-search",
+          "placeholder": "Lọc theo shell, prefix..."
+        },
+        {
+          "type": "select-one",
+          "name": "tr-bulk-batch-type",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "tr-bulk-batch-parent",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tr-bulk-default-recv",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [
+        "Shell",
+        "Tên hiển thị",
+        "Loại",
+        "Cha",
+        "Nhận",
+        "Gửi",
+        "Phạm vi"
+      ],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "TenantOrganizations",
+      "path": "/Admin/TenantRegistry/Organizations",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Nhóm tenant",
+        "Xóa"
+      ],
+      "buttons": [
+        "Sơ đồ phân cấp",
+        "Thêm mới",
+        "Sơ đồ phân cấp",
+        "Chỉnh sửa",
+        "Xóa",
+        "×",
+        "Xóa",
+        "Đóng"
+      ],
+      "inputs": [],
+      "tableHeaders": [
+        "TÊN",
+        "MÃ",
+        "TRẠNG THÁI",
+        "THAO TÁC"
+      ],
+      "rowCount": 1,
+      "tabs": []
+    },
+    {
+      "key": "TenantTypes",
+      "path": "/Admin/TenantRegistry/Types",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Loại tenant",
+        "Nhập loại Lạng Sơn",
+        "Nhập loại Hà Nội",
+        "Xóa",
+        "Xóa"
+      ],
+      "buttons": [
+        "Sơ đồ phân cấp",
+        "Thêm mới",
+        "Nhập loại Lạng Sơn",
+        "Nhập loại Hà Nội",
+        "Chỉnh sửa",
+        "Xóa",
+        "Chỉnh sửa",
+        "Xóa",
+        "×",
+        "Nhập loại Lạng Sơn",
+        "Đóng",
+        "×",
+        "Nhập loại Hà Nội",
+        "Đóng",
+        "×",
+        "Xóa",
+        "Đóng",
+        "×",
+        "Xóa",
+        "Đóng"
+      ],
+      "inputs": [],
+      "tableHeaders": [
+        "TÊN",
+        "MÃ",
+        "TRẠNG THÁI",
+        "THAO TÁC"
+      ],
+      "rowCount": 2,
+      "tabs": []
+    },
+    {
+      "key": "Tenants",
+      "path": "/Admin/Tenants",
+      "status": 200,
+      "title": "Quản lý di tích - Tenants",
+      "headings": [
+        "Tenants"
+      ],
+      "buttons": [
+        "Add Tenant",
+        "Actions",
+        "Category",
+        "×",
+        "State",
+        "×",
+        "Sort",
+        "×",
+        "Edit",
+        "View",
+        "Reload",
+        "Edit",
+        "View",
+        "Disable",
+        "Reload",
+        "Features",
+        "Edit",
+        "View",
+        "Disable",
+        "Reload",
+        "Features"
+      ],
+      "inputs": [
+        {
+          "type": "submit",
+          "name": "submit.Filter",
+          "placeholder": ""
+        },
+        {
+          "type": "submit",
+          "name": "submit.BulkAction",
+          "placeholder": ""
+        },
+        {
+          "type": "search",
+          "name": "Options.Search",
+          "placeholder": "Search"
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "Options.Category",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "Options.Status",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "Options.OrderBy",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tenantNames",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tenantNames",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "tenantNames",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "ThongBaoHeThong",
+      "path": "/Admin/ThongBaoHeThong",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Thông báo toàn hệ thống"
+      ],
+      "buttons": [
+        "Tạo thông báo"
+      ],
+      "inputs": [],
+      "tableHeaders": [
+        "TIÊU ĐỀ",
+        "NGƯỜI NHẬN",
+        "HIỂN THỊ",
+        "LỊCH (UTC+7)",
+        "TRẠNG THÁI",
+        "THAO TÁC"
+      ],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "DevicesInventory",
+      "path": "/Admin/Devices",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Thiết bị",
+        "Danh sách thiết bị"
+      ],
+      "buttons": [
+        "Tổng thiết bị 15 toàn hệ thống",
+        "Trực tuyến 0 tín hiệu trong 6 phút",
+        "Chậm nhịp 0 trễ 6–15 phút",
+        "Mất kết nối 15 quá 15 phút hoặc chưa từng",
+        "Bỏ lọc",
+        "Thẻ",
+        "Bảng",
+        "Xếp lệnh thực thi",
+        "Thêm thiết bị",
+        "Xếp lệnh cho Test",
+        "Tạo bộ chứng thư cho Test",
+        "Xếp lệnh cho HuyTest",
+        "Tạo bộ chứng thư cho HuyTest",
+        "Xếp lệnh cho Device huy",
+        "Tạo bộ chứng thư cho Device huy",
+        "Xếp lệnh cho Kiosk-DenKyCung",
+        "Tạo bộ chứng thư cho Kiosk-DenKyCung",
+        "Xếp lệnh cho Vũ Test",
+        "Tạo bộ chứng thư cho Vũ Test",
+        "Xếp lệnh cho QA-AUTOTEST-KBA-01",
+        "Tạo bộ chứng thư cho QA-AUTOTEST-KBA-01",
+        "Xếp lệnh cho QA-AUTOTEST-KBA-03",
+        "Tạo bộ chứng thư cho QA-AUTOTEST-KBA-03",
+        "Xếp lệnh cho QA-AUTOTEST-KBA-04",
+        "Tạo bộ chứng thư cho QA-AUTOTEST-KBA-04"
+      ],
+      "inputs": [
+        {
+          "type": "search",
+          "name": "device-search",
+          "placeholder": "Tìm theo tên, số sê-ri, phần mềm hoặc đơn vị…"
+        },
+        {
+          "type": "select-one",
+          "name": "",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [
+        "Thiết bị",
+        "Số sê-ri",
+        "Trạng thái",
+        "Phần mềm",
+        "Phân công",
+        "Thao tác"
+      ],
+      "rowCount": 15,
+      "tabs": []
+    },
+    {
+      "key": "DevicesFirmware",
+      "path": "/Admin/Devices/Firmware",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Phần mềm thiết bị",
+        "Bộ lọc",
+        "Danh sách bản phát hành",
+        "Chi tiết bản phát hành"
+      ],
+      "buttons": [
+        "Thêm bản phát hành",
+        "Xem bản phát hành KM-1 1.2.3",
+        "Chỉnh sửa",
+        "Xóa bản phát hành KM-1 1.2.3",
+        "‹",
+        "›",
+        "×",
+        "Tải tệp xuống",
+        "Đóng"
+      ],
+      "inputs": [
+        {
+          "type": "search",
+          "name": "",
+          "placeholder": "Tìm kiếm trong danh sách…"
+        },
+        {
+          "type": "select-one",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "url",
+          "name": "",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [
+        "TÊN PHẦN MỀM",
+        "PHIÊN BẢN",
+        "MÔ TẢ",
+        "DOMAIN",
+        "LOẠI THIẾT BỊ",
+        "TỆP",
+        "DUNG LƯỢNG (BYTE)",
+        "CÀI ĐẶT",
+        "CHỮ KÝ",
+        "THAO TÁC Thêm bản phát hành"
+      ],
+      "rowCount": 1,
+      "tabs": []
+    },
+    {
+      "key": "DevicesCommands",
+      "path": "/Admin/Devices/Commands",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Danh mục lệnh",
+        "Bộ lọc",
+        "Danh sách lệnh",
+        "Chi tiết lệnh",
+        "Chi tiết lệnh",
+        "Chi tiết lệnh",
+        "Chi tiết lệnh",
+        "Chi tiết lệnh"
+      ],
+      "buttons": [
+        "Xếp lệnh thực thi",
+        "Thêm lệnh",
+        "Xem lệnh reboot",
+        "Xếp lệnh reboot",
+        "Chỉnh sửa lệnh reboot",
+        "Xóa lệnh reboot",
+        "Xem lệnh release_session",
+        "Xếp lệnh release_session",
+        "Chỉnh sửa lệnh release_session",
+        "Xóa lệnh release_session",
+        "Xem lệnh upload_logs",
+        "Xếp lệnh upload_logs",
+        "Chỉnh sửa lệnh upload_logs",
+        "Xóa lệnh upload_logs",
+        "Xem lệnh voice_off",
+        "Xếp lệnh voice_off",
+        "Chỉnh sửa lệnh voice_off",
+        "Xóa lệnh voice_off",
+        "Xem lệnh voice_on",
+        "Xếp lệnh voice_on",
+        "Chỉnh sửa lệnh voice_on",
+        "Xóa lệnh voice_on",
+        "‹",
+        "›",
+        "×"
+      ],
+      "inputs": [
+        {
+          "type": "search",
+          "name": "",
+          "placeholder": "Tìm kiếm trong danh sách…"
+        },
+        {
+          "type": "select-one",
+          "name": "",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [
+        "LỆNH",
+        "MÔ TẢ",
+        "TỰ ĐỘNG SỬ DỤNG KHI",
+        "THAO TÁC Thêm lệnh"
+      ],
+      "rowCount": 5,
+      "tabs": []
+    },
+    {
+      "key": "DevicesSpeechQueue",
+      "path": "/Admin/Devices/SpeechQueue",
+      "status": 200,
+      "title": "Quản lý di tích",
+      "headings": [
+        "Cấu hình STT/TTS",
+        "Lưu audio khi xử lý Đang bật"
+      ],
+      "buttons": [
+        "Lưu audio khi xử lý Đang bật",
+        "Chỉnh sửa cấu hình STT/TTS",
+        "×",
+        "Lưu audio khi xử lý Đang bật",
+        "Đóng"
+      ],
+      "inputs": [],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "Features",
+      "path": "/Admin/Features",
+      "status": 200,
+      "title": "Quản lý di tích - Features",
+      "headings": [
+        "Features",
+        "Administration",
+        "Api",
+        "Application",
+        "Bảo mật",
+        "Communication",
+        "Configuration",
+        "Content",
+        "Content Management",
+        "Deployment",
+        "Development",
+        "Di tích"
+      ],
+      "buttons": [
+        "Bulk Actions",
+        "Visibility",
+        "×",
+        "Status",
+        "×",
+        "Disable",
+        "Enable",
+        "Disable",
+        "Disable",
+        "Show indirect dependencies",
+        "Enable",
+        "Show indirect dependencies",
+        "Enable",
+        "Enable",
+        "Enable",
+        "Enable",
+        "Enable",
+        "Enable",
+        "Disable",
+        "Show indirect dependencies",
+        "Enable",
+        "Show indirect dependencies",
+        "Enable",
+        "Show indirect dependencies",
+        "Enable"
+      ],
+      "inputs": [
+        {
+          "type": "search",
+          "name": "search-box",
+          "placeholder": "Search"
+        },
+        {
+          "type": "submit",
+          "name": "submit.BulkAction",
+          "placeholder": ""
+        },
+        {
+          "type": "select-multiple",
+          "name": "visibility-filter",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "status-filter",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-Administration",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-Api",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-Application",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-B_o_m_t",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-Communication",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "featureIds",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-Configuration",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all-Content",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "Recipes",
+      "path": "/Admin/Recipes",
+      "status": 200,
+      "title": "Quản lý di tích - Recipes",
+      "headings": [
+        "Recipes",
+        "Trang giới thiệu hệ thống công đức",
+        "Admin",
+        "Menu",
+        "Tiện ích dùng chung",
+        "Thư viện tệp",
+        "Quản lý đơn vị",
+        "Bình luận",
+        "Tìm kiếm",
+        "Văn bản pháp quy",
+        "Bố cục khối nội dung",
+        "Thông tin cổng thông tin"
+      ],
+      "buttons": [
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run",
+        "Run"
+      ],
+      "inputs": [
+        {
+          "type": "search",
+          "name": "search-box",
+          "placeholder": "Search"
+        }
+      ],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "SecurityHeaders",
+      "path": "/Admin/Settings/SecurityHeaders",
+      "status": 200,
+      "title": "Quản lý di tích - Settings",
+      "headings": [
+        "Settings",
+        "Settings"
+      ],
+      "buttons": [
+        "Chỉnh sửa Settings",
+        "×",
+        "Save",
+        "Đóng"
+      ],
+      "inputs": [
+        {
+          "type": "checkbox",
+          "name": "ISite.SecuritySettings.EnableSandbox",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "ISite.SecuritySettings.UpgradeInsecureRequests",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[base-uri]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[child-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[connect-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[default-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[font-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[form-action]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[frame-ancestors]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[frame-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[img-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[manifest-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[media-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[object-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[script-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[style-src]",
+          "placeholder": ""
+        },
+        {
+          "type": "text",
+          "name": "ISite.SecuritySettings.ContentSecurityPolicy[sandbox]",
+          "placeholder": ""
+        },
+        {
+          "type": "radio",
+          "name": "accelerometer",
+          "placeholder": ""
+        },
+        {
+          "type": "radio",
+          "name": "accelerometer",
+          "placeholder": ""
+        },
+        {
+          "type": "radio",
+          "name": "accelerometer",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [
+        "Name",
+        "Name",
+        "None",
+        "Any",
+        "Self"
+      ],
+      "rowCount": 44,
+      "tabs": [
+        "Content Security Policy",
+        "Permissions Policy",
+        "Referrer Policy"
+      ]
+    },
+    {
+      "key": "UserLoginSettings",
+      "path": "/Admin/Settings/userLogin",
+      "status": 200,
+      "title": "Quản lý di tích - Settings",
+      "headings": [
+        "Settings",
+        "Settings"
+      ],
+      "buttons": [
+        "Chỉnh sửa Settings",
+        "×",
+        "Save",
+        "Đóng"
+      ],
+      "inputs": [
+        {
+          "type": "checkbox",
+          "name": "ISite.LoginSettings.AllowRememberMe",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "ISite.LoginSettings.AllowChangingUsername",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "ISite.LoginSettings.AllowChangingEmail",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "ISite.LoginSettings.AllowChangingPhoneNumber",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "ISite.LoginSettings.UseSiteTheme",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "ISite.LoginSettings.DisableLocalLogin",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "Users",
+      "path": "/Admin/Users/Index",
+      "status": 200,
+      "title": "Quản lý di tích - Users",
+      "headings": [
+        "Users"
+      ],
+      "buttons": [
+        "Add User",
+        "Role",
+        "×",
+        "Show",
+        "×",
+        "Sort",
+        "×",
+        "Actions",
+        "Edit",
+        "Actions"
+      ],
+      "inputs": [
+        {
+          "type": "submit",
+          "name": "submit.Filter",
+          "placeholder": ""
+        },
+        {
+          "type": "submit",
+          "name": "submit.BulkAction",
+          "placeholder": ""
+        },
+        {
+          "type": "search",
+          "name": "Options.SearchText",
+          "placeholder": "Search"
+        },
+        {
+          "type": "checkbox",
+          "name": "select-all",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "Options.SelectedRole",
+          "placeholder": ""
+        },
+        {
+          "type": "search",
+          "name": "",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "Options.Filter",
+          "placeholder": ""
+        },
+        {
+          "type": "select-one",
+          "name": "Options.Order",
+          "placeholder": ""
+        },
+        {
+          "type": "checkbox",
+          "name": "itemIds",
+          "placeholder": ""
+        }
+      ],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    },
+    {
+      "key": "Roles",
+      "path": "/Admin/Roles/Index",
+      "status": 200,
+      "title": "Quản lý di tích - Roles",
+      "headings": [
+        "Roles"
+      ],
+      "buttons": [
+        "Add Role",
+        "Edit",
+        "Edit",
+        "Clone",
+        "Edit",
+        "Clone"
+      ],
+      "inputs": [
+        {
+          "type": "search",
+          "name": "search-box",
+          "placeholder": "Search"
+        }
+      ],
+      "tableHeaders": [],
+      "rowCount": 0,
+      "tabs": []
+    }
+  ]
+}

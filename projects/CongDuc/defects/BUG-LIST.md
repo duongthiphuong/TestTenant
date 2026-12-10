@@ -1003,3 +1003,45 @@ Không thấy lỗi cùng kiểu ở: Quản lý công đức, Hòm công đức
 **ADO:** #9159 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9159
 
 ---
+
+### L-69 · [Quản trị / Ghi nhận công đức] Chọn số tiền, không nhập trường nào → Lưu & cấp phiếu hiển thị cảnh báo ở cả Địa chỉ, SĐT, Email — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Trang Quản trị → Quản lý công đức (`/Admin/Merit/CongDuc/CongDuc`) → click «Ghi nhận công đức» → chọn số tiền, không nhập trường thông tin nào → click «Lưu & cấp phiếu».
+
+**Mong đợi:** Chỉ hiển thị cảnh báo bắt buộc ở trường «Họ tên».
+
+**Thực tế:** Hiển thị cảnh báo ở cả Địa chỉ, SĐT, Email.
+
+**Case:** `MANUAL-L-69` · **Chạy lại:** manual trên Product
+
+**ADO:** #9163 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9163
+
+---
+
+### L-70 · [Quản trị / Ghi nhận công đức] Không nhập số tiền, chỉ nhập Họ tên vẫn cho phép lưu với số tiền = 0 VNĐ — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Trang Quản trị → Quản lý công đức (`/Admin/Merit/CongDuc/CongDuc`) → click «Ghi nhận công đức» → không nhập/chọn số tiền, chỉ nhập «Họ tên» → click «Lưu & cấp phiếu».
+
+**Mong đợi:** Không cho phép lưu khi chưa nhập số tiền (hoặc số tiền = 0); yêu cầu nhập số tiền công đức hợp lệ (> 0).
+
+**Thực tế:** Hệ thống cho phép lưu với số tiền công đức = 0 VNĐ.
+
+**Case:** `MANUAL-L-70` · **Chạy lại:** manual trên Product
+
+**ADO:** #9164 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9164
+
+---
+
+### L-71 · [Quản trị / Tổng quan công đức] Bảng công đức 6 tháng gần nhất — các cột Tiền mặt, Chuyển khoản, Hiện vật quá sát nhau khiến số liệu đè lên nhau — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Trang Quản trị → Tổng quan công đức (`/Admin/Merit/CongDuc/Dashboard`) → quan sát bảng «Công đức 6 tháng gần nhất» tại các cột Tiền mặt, Chuyển khoản, Hiện vật.
+
+**Mong đợi:** Khoảng cách giữa các cột Tiền mặt, Chuyển khoản, Hiện vật hợp lý; số liệu hiển thị rõ ràng, không chồng/đè lên nhau.
+
+**Thực tế:** Các cột Tiền mặt, Chuyển khoản, Hiện vật đặt quá gần nhau khiến số liệu của cột trước đè sang cột kế tiếp.
+
+**Case:** `MANUAL-L-71` · **Chạy lại:** manual trên Product
+
+**ADO:** #9165 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9165
+
+---
