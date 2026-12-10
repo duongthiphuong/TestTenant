@@ -491,3 +491,12 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Câu hỏi gốc:** Rà soát 02/12 thấy toggle «Công khai kết quả» (`PetitionResultIsPublicToggle`) `disabled` ở `PUBLIC_DONE` — có phải bug?
 - **Kết luận:** **Phải bật «Công khai hồ sơ» trước mới bật được «Công khai kết quả».** Toggle kết quả khóa khi hồ sơ chưa công khai là **đúng nghiệp vụ** (UI có tooltip: «Cần bật Công khai hồ sơ trước khi công khai kết quả.»).
 - **Ảnh hưởng:** Case/automation đo `SetPetitionResultPublic` phải có precondition hồ sơ đã công khai; không chấm FAIL chỉ vì toggle disabled khi hồ sơ còn «Không công khai». Xem `not-a-bug.md` mục R-01 đợt 2026-12-02.
+
+### D-36 · Hai host: UAT và PROD «Lắng nghe dân nói» (đóng Q-MTTQ-61 một phần)
+- **Chốt:** 2026-12-10 · smoke prod
+- **Kết luận:** Có **hai hệ** cùng sản phẩm:
+  - UAT: `https://ubmattran-caobang.ddns.net/`
+  - PROD: `https://langnghedannoi.caobang.gov.vn/`
+  Chưa xác nhận thêm host dev/staging riêng. Mọi báo cáo đợt prod phải fingerprint URL prod (`E-02`). Mutate prod chỉ `QA-AUTOTEST-PROD-` + cleanup verify.
+- **Ảnh hưởng:** README §6; kế hoạch `docs/ke-hoach-test-prod-lang-nghe-20261210.md`; kết quả `results/lang-nghe-prod/2026-12-10T02-57-58/`.
+- **Đóng:** `Q-MTTQ-61` (đã biết hệ thứ hai = prod; phần «còn staging không» không còn chặn).
