@@ -287,14 +287,15 @@ BA ký thành luật riêng — dùng câu thông báo trên form, đừng bịa
 
 | | |
 |---|---|
-| **BASE_URL** | `https://ubmattran-caobang.ddns.net/` (**UAT**) |
-| **Hệ khác** | Chưa thấy host thứ hai. App và `.env.development` đều trỏ UAT này. `Q-MTTQ-61` còn mở |
+| **BASE_URL (UAT)** | `https://ubmattran-caobang.ddns.net/` (**UAT**) — môi trường chạy case hàng ngày |
+| **BASE_URL (PROD)** | `https://langnghedannoi.caobang.gov.vn/` (**prod**) — đợt smoke 2026-12-10; kế hoạch `docs/ke-hoach-test-prod-lang-nghe-20261210.md` |
+| **Hệ khác** | Hai host: UAT (`ubmattran-caobang.ddns.net`) và PROD (`langnghedannoi.caobang.gov.vn`). App và `.env.development` historically trỏ UAT. `Q-MTTQ-61` còn mở |
 | **Form gửi trên Web** | `/gui-phan-anh` đang sống và là form các case `GK_*` đang chạy. `D-RFT-92`, `D-RFT-93`. Form vẫn còn «Mã xác minh», lệch `D-06` (`Q-MTTQ-118` còn mở) |
 | **Cổng mới tách khỏi form này** | `Q-MTTQ-77` chưa đóng hết |
 | **App di động** | `caobang.langnghedannoi` v1.0.2, cùng host UAT. Phạm vi app theo `D-RFT-84` chỉ là phía dân. Luồng app còn lệch luật Web (`Q-MTTQ-82` chưa đóng) |
-| Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` |
-| **Được mutate dữ liệu** | Có — chỉ đối tượng `QA-AUTOTEST` |
-| **Có dữ liệu thật của người dùng** | **Có** |
+| Tài khoản | `account.md` (root dự án) · `automation/tai-khoan/tai-khoan.json` · prod: alias `admin_prod` |
+| **Được mutate dữ liệu** | UAT: Có — chỉ `QA-AUTOTEST`. PROD: Có — chỉ `QA-AUTOTEST-PROD-`, cleanup verify sạch bắt buộc trước khi báo xong |
+| **Có dữ liệu thật của người dùng** | **Có** (cả UAT và PROD) |
 
 > ⛔ **UAT chứa dữ liệu thật của công dân.**
 > - **Không** chạy lane `security` — ngoại lệ: payload ô tìm/ô mã/URL công khai của PUB-01 (`D-13`) 9 case bảo mật của Đăng nhập (`D-14`), 10 case bảo mật của Quy trình (`D-16`)
@@ -303,12 +304,20 @@ BA ký thành luật riêng — dùng câu thông báo trên form, đừng bịa
 > - Hồ sơ thật `KN-20260806-28235FF0` — **chỉ đọc, không mutate**
 > - Mọi đối tượng tạo ra phải mang tiền tố `QA-AUTOTEST`
 
+> ⛔ **PROD (`langnghedannoi.caobang.gov.vn`) — khách đang dùng.**
+> - **Không** chạy lane `security` độc hại · không tải nặng · không quét OData/IDOR rộng
+> - Chỉ mutate bản ghi tiền tố `QA-AUTOTEST-PROD-`; **không** đụng hồ sơ công dân
+> - Kết thúc đợt: soft-delete → list thường = 0 → tick «đã xoá/thu hồi» + Lọc → sweeper → sót = `CLEANUP_FAILED`
+> - Fingerprint mọi báo cáo: URL prod · thời điểm · alias (`E-02`)
+> - Chi tiết đợt: `docs/ke-hoach-test-prod-lang-nghe-20261210.md` · kết quả: `results/lang-nghe-prod/`
+
 Số liệu snapshot **2026-08-06** (638 hồ sơ, 633 quá hạn) nằm ở `docs/chung/moi-truong.md` và **không
 còn là số hiện thời**. Lượt 2026-10-03, admin đọc danh sách hồ sơ ra `totalCount=1400`. Case khẳng
 định tuyệt đối phải đọc lại giá trị trong chính bước kiểm tra. Đừng chép 638 hay 1400 sang file khác
 rồi dùng làm mốc cứng.
 
-Chặn chạy nhầm hệ: `MTTQ_TARGET_DU_KIEN=https://ubmattran-caobang.ddns.net/`
+Chặn chạy nhầm hệ (UAT): `MTTQ_TARGET_DU_KIEN=https://ubmattran-caobang.ddns.net/`
+Chặn chạy nhầm hệ (PROD đợt này): `MTTQ_TARGET_DU_KIEN=https://langnghedannoi.caobang.gov.vn/`
 
 ---
 

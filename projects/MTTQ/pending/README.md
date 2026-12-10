@@ -12,18 +12,7 @@ Chốt được rồi thì chuyển sang `../decisions.md` và **xoá khỏi đ�
 
 ---
 
-### Q-MTTQ-61 · Có hệ dev/staging riêng ngoài UAT không?
-- **Điền vào:** `README.md` §6 — dòng "Hệ khác cùng tồn tại"
-- **Phát sinh:** rà README theo mẫu chuẩn 2026-08-19
-- **Vấn đề:** chỉ biết một URL là UAT `ubmattran-caobang.ddns.net`. Nếu có hệ thứ hai (dev/staging)
-  thì phải ghi cả danh sách kèm cảnh báo `E-02` — chạy nhầm hệ **không** làm script chết, nó cho ra
-  báo cáo hợp lý và sai.
-- **Ảnh hưởng:** không chặn gì hiện tại, nhưng là rủi ro âm thầm nếu về sau có người chạy nhầm
-- **Cần ai trả lời:** Dev / QA
-- **Cập nhật 2026-09-03 (probe app di động):** app `caobang.langnghedannoi` bundle `.env` **và**
-  `.env.development` — **cả hai** trỏ `https://ubmattran-caobang.ddns.net`. Chưa thấy host thứ hai
-  từ phía app. Vẫn cần Dev xác nhận có hệ dev/staging tách biệt không. Xem
-  `testcases/lang-nghe/UI-PROBE_20260903.md`.
+<!-- Q-MTTQ-61 ĐÃ ĐÓNG 2026-12-10 → decisions.md D-36 (UAT + PROD langnghedannoi.caobang.gov.vn) -->
 
 ---
 
@@ -672,6 +661,14 @@ vọng cứng.
 - **Ảnh hưởng:** 1 case Đăng nhập chưa sinh được
 - **Cần ai trả lời:** Trang Ly / QA
 - **Chi tiết:** `pending/Q-MTTQ-ADO-8142-dang-nhap-ui.md`
+
+### Q-MTTQ-183 · Tài khoản Ban / MTTQ trên PROD để thông luồng 1 bước
+- **Phát sinh:** smoke prod 2026-12-10 — `P1-ADVANCE` BLOCKED (chỉ có `admin_prod`)
+- **Điền vào:** `account.md` (alias prod) · đợt sau `results/lang-nghe-prod/`
+- **Ảnh hưởng:** không chạy được case chuyển bước Ban→MTTQ trên prod cho đến khi có credential role
+- **Cần ai trả lời:** khách / QA cấp tài khoản prod (không dùng admin để chuyển bước)
+
+---
 
 ### Q-MTTQ-182 · Ban xã còn vai trò nghiệp vụ gì, hay đã bỏ / gộp sang role xã-phường?
 - **Điền vào:** `README.md` §2 dòng `BAN_DAN_CHU_XA_PHUONG` · `docs/phanquyen/nghiep-vu.md` · `phan-quyen-ma-tran-role.md` · liên quan `Q-MTTQ-97`, `Q-MTTQ-165`
