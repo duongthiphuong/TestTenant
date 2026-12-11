@@ -662,6 +662,16 @@ vọng cứng.
 - **Cần ai trả lời:** Trang Ly / QA
 - **Chi tiết:** `pending/Q-MTTQ-ADO-8142-dang-nhap-ui.md`
 
+### Q-MTTQ-184 · Import Excel: các đề xuất ngày 2026-12-11 chưa được BA/Dev chốt
+- **Điền vào:** `testcases/import-excel/` · case import khi kết quả mong đợi còn `[CHỐT]` hoặc «theo đề xuất»
+- **Phát sinh:** thiết kế test import hồ sơ từ Excel, 2026-12-11. Bản ghi trả lời: `testcases/import-excel/phan-1-tra-loi-20261211.md`
+- **Vấn đề:** 28 câu làm rõ đã có đề xuất kiểm thử. Nhiều mục còn `[CHỐT]` hành vi thực tế. Câu 8 chờ BA điền bảng 8 tình trạng. Câu 12 giữ nhóm trùng lặp ở Blocked/Pending `Q-MTTQ-107`. Câu 26 chưa chốt đơn vị của giới hạn 200 MB.
+- **Ảnh hưởng:** chưa chấm đạt/không đạt cho các case còn `[CHỐT]`, quan sát, hoặc chờ bảng BA
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-184
+
+---
+
 ### Q-MTTQ-183 · Tài khoản Ban / MTTQ trên PROD để thông luồng 1 bước
 - **Phát sinh:** smoke prod 2026-12-10 — `P1-ADVANCE` BLOCKED (chỉ có `admin_prod`)
 - **Điền vào:** `account.md` (alias prod) · đợt sau `results/lang-nghe-prod/`

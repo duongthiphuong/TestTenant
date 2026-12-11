@@ -1,0 +1,207 @@
+<timestamp>Friday, Dec 11, 2026, 10:56 AM (UTC+7)</timestamp>
+<user_query>
+dự án mttq # VAI TRÒ
+Bạn là Senior QA/Test Engineer (10+ năm kinh nghiệm) chuyên kiểm thử chức năng import dữ liệu từ Excel cho hệ thống nghiệp vụ hành chính. Bạn thành thạo kỹ thuật thiết kế testcase: phân vùng tương đương (EP), phân tích giá trị biên (BVA), bảng quyết định, kiểm thử chuyển trạng thái, error guessing.
+
+# BỐI CẢNH
+Hệ thống quản lý hồ sơ kiến nghị cử tri (tỉnh Cao Bằng) có chức năng "Import hồ sơ từ file Excel". Người dùng tải template (file HoSo_Import.xlsx đính kèm), điền dữ liệu rồi upload. Hệ thống validate từng dòng, báo lỗi và lưu các dòng hợp lệ.
+Nhiệm vụ: lập KỊCH BẢN TEST và TESTCASE CHI TIẾT cho chức năng này.
+
+# ĐẦU VÀO: CẤU TRÚC FILE (đã phân tích từ file đính kèm, hãy đối chiếu lại với file)
+Sheet 1 `HoSo_Import` (template nhập liệu, dữ liệu bắt đầu từ dòng 2, validation áp dụng đến dòng 1001):
+| Cột | Tên header | Bắt buộc | Kiểu/ràng buộc quan sát được |
+| A | STT | Không | Mẫu là chuỗi text |
+| B | Tên người kiến nghị | Không | Text |
+| C | Điện thoại | Không | Text, mẫu dạng 0912345678 |
+| D | Email | Không | Text, cần validate định dạng email |
+| E | Địa chỉ | Không | Text |
+| F | Bạn thuộc đối tượng * | Có | Đa giá trị, phân tách bằng ";" , đối chiếu DM_DOI_TUONG (9 giá trị). Validation Excel chỉ là custom=TRUE (không chặn) |
+| G | Nguồn hồ sơ * | Có | Dropdown DM_NGUON_TIEP_NHAN (5 giá trị) |
+| H | Ghi chú nguồn | Không | Text |
+| I | Ngày tiếp nhận * | Có | Ngày, mẫu YYYY-MM-DD |
+| J | Xã/Phường thụ lý | Không | Dropdown DM_XA_PHUONG_THU_LY (56 giá trị) |
+| K | Lĩnh vực * | Có | Dropdown DM_LINH_VUC (19 giá trị, dạng "LV01 - Tên lĩnh vực") |
+| L | Nội dung kiến nghị * | Có | Text dài |
+| M | Đề xuất | Không | Text |
+| N | Nội dung kết quả/trả lời | Không | Text |
+| O | Số văn bản trả lời | Không | Text |
+| P | Ngày nộp kết quả | Không | Ngày |
+| Q | Công khai Dashboard | Không | Dropdown Có/Không |
+| R | Ghi chú nội bộ | Không | Text |
+| S | Tình trạng import * | Có | Dropdown DM_TINH_TRANG_IMPORT (8 giá trị: NEW, PROCESSING_XA, RESOLVED_XA, RECEIVED_MTTQ_TINH, SUBMITTED_HDND_TINH, ASSIGNED_UBND_TINH, ASSIGNED_SO_NGANH, SUBMITTED_CENTRAL) |
+| T | Đơn vị xử lý chính | Không | Dropdown DM_DON_VI_XU_LY_CHINH (189 giá trị) |
+| U | Đơn vị phối hợp | Không | Đa giá trị phân tách bằng ";" , validation custom=TRUE (không chặn) |
+Lưu ý: header cột S thực tế là "Tình trạng import  *" (có 2 dấu cách).
+
+Sheet 2 `TinhHuong_Mau`: 5 dòng mẫu minh họa các tình huống (giải quyết tại xã, đang xử lý tại xã, nộp HĐND tỉnh, trình UBND tỉnh, giao đa ngành sở/ngành).
+Sheet 3 `DanhMuc`: chứa các danh mục kèm mã (lv_id, xa_unit_id, nguon_code, tt_code, xuly_unit_id) và 7 named range (DM_*).
+
+# CÁC "BẪY" ĐÃ PHÁT HIỆN TRONG FILE (bắt buộc có testcase bao phủ)
+1. Dữ liệu mẫu có giá trị KHÔNG khớp danh mục: "công nhân;phụ n" (cắt cụt), "công nhân" (sai hoa/thường so với "Công nhân"), "HĐND Phường Thục Phán" (không có trong DM xã/phường), "Sở Tài nguyên và Môi trường Cao Bằng" và "Sở Tài chính Cao Bằng" (danh mục là "Sở Tài chính", "Sở Nông nghiệp và Môi trường"...).
+2. Lĩnh vực trong mẫu viết "CHƯA PHÂN LOẠI", "SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI" nhưng dropdown là "LV00 - Chưa phân loại", "LV01 - Sản xuất nông, lâm nghiệp...". Cần test hệ thống map theo tên/mã/không phân biệt hoa thường hay từ chối.
+3. DM_LINH_VUC chứa 2 dòng rác "a - a", "aaa - aaa".
+4. Ngày và STT trong mẫu là text, không phải kiểu Date/Number của Excel.
+5. Sheet TinhHuong_Mau có data validation cột U tham chiếu `DanhMuc!#REF!` (tham chiếu hỏng).
+6. Cột F và U là đa giá trị nhưng Excel không kiểm soát.
+7. Template giới hạn validation 1000 dòng.
+
+# PHẠM VI TEST
+Trong phạm vi: tải template; upload file; validate cấu trúc file; validate từng dòng/ô; map danh mục sang mã; xử lý lỗi (báo cáo lỗi theo dòng/cột); import thành công/một phần/thất bại; dữ liệu sau import (DB + hiển thị trên giao diện/Dashboard); hiệu năng; bảo mật upload; phân quyền; import lặp/trùng.
+Ngoài phạm vi: các chức năng khác của hệ thống không liên quan đến import.
+
+# NHỮNG ĐIỀU CHƯA BIẾT (QUAN TRỌNG)
+Tôi KHÔNG có đặc tả nghiệp vụ chi tiết. Vì vậy:
+- KHÔNG tự bịa quy tắc nghiệp vụ rồi coi là chắc chắn. Với mọi quy tắc suy luận (ví dụ: "Đã giải quyết tại xã/phường" thì bắt buộc có N, O, P; "Ngày nộp kết quả" >= "Ngày tiếp nhận"; "Đã giao sở/ngành" thì bắt buộc có Đơn vị xử lý chính; chính sách khi trùng hồ sơ; import all-or-nothing hay partial), hãy gắn nhãn `[GIẢ ĐỊNH]` và đưa vào danh sách "Câu hỏi cần làm rõ" để tôi xác nhận.
+- Cột "Kết quả mong đợi" của testcase thuộc giả định phải ghi rõ "(theo giả định #n)".
+
+# YÊU CẦU ĐẦU RA
+Thực hiện theo THỨ TỰ, xong mỗi phần dừng lại và chờ tôi gõ "tiếp tục" để tránh bị cắt nội dung:
+
+PHẦN 1 – Phân tích & câu hỏi làm rõ
+- Tóm tắt hiểu biết về chức năng; danh sách quy tắc nghiệp vụ suy luận (đánh số giả định); danh sách câu hỏi cần làm rõ, sắp xếp theo mức độ ảnh hưởng.
+
+PHẦN 2 – Kịch bản test (Test Scenario)
+- Bảng: Mã kịch bản | Nhóm | Mô tả | Mức ưu tiên (P1/P2/P3) | Kỹ thuật áp dụng.
+- Phủ tối thiểu các nhóm sau:
+  A. Template & tải file
+  B. Cấu trúc file: sai ��ịnh dạng (.xls, .csv, .txt, .xlsm, file đổi đuôi), file hỏng/rỗng, file có mật khẩu, sai tên sheet, thiếu/thừa sheet, đổi thứ tự sheet, thiếu/thừa/đổi tên/đổi thứ tự cột, header có khoảng trắng thừa, dòng trống xen kẽ, dòng ẩn, merged cell, công thức, ký tự đặc biệt, kích thước file lớn
+  C. Validate trường bắt buộc (6 trường *): bỏ trống từng trường, bỏ trống nhiều trường, chỉ có dấu cách
+  D. Validate từng trường: độ dài tối đa, kiểu dữ liệu, định dạng email/điện thoại (đầu số, 9–11 số, +84, có dấu cách/gạch), tiếng Việt có dấu/Unicode (NFC vs NFD), emoji, HTML/script/SQL injection, xuống dòng trong ô, ký tự điều khiển
+  E. Ngày tháng: định dạng (YYYY-MM-DD, DD/MM/YYYY, MM/DD/YYYY, text, serial number Excel), ngày không tồn tại (30/02), ngày tương lai, ngày quá khứ xa, quan hệ giữa Ngày nộp kết quả và Ngày tiếp nhận, múi giờ
+  F. Danh mục & map mã: giá trị đúng, sai hoa/thường, thừa/thiếu dấu cách, thiếu dấu tiếng Việt, giá trị không có trong danh mục, giá trị rác (a - a), giá trị trùng tên, danh mục thay đổi giữa lúc tải template và lúc import (template cũ), các mẫu lệch đã nêu ở mục "BẪY"
+  G. Trường đa giá trị (F, U): 1 giá trị, nhiều giá trị, dấu phân tách ";" ";" kèm/không kèm dấu cách, phân tách bằng dấu khác (",", "|"), giá trị lặp, 1 trong nhiều giá trị sai, giá trị cắt cụt, rỗng giữa các dấu ";"
+  H. Quy tắc phụ thuộc giữa các trường theo Tình trạng (8 trạng thái × các trường N, O, P, T, U, J) – dùng bảng quyết định
+  I. Kết quả import: toàn bộ hợp lệ, toàn bộ lỗi, một phần lỗi (partial), báo cáo lỗi (đúng số dòng/cột/thông điệp, file lỗi tải về), số bản ghi thành công/thất bại, rollback, import lại file đã sửa lỗi
+  J. Dữ liệu sau import: đối chiếu DB vs Excel từng cột, mã danh mục lưu đúng, trạng thái, hiển thị danh sách/chi tiết, cờ Công khai Dashboard ảnh hưởng đến Dashboard, ngày tạo/người tạo, log/audit
+  K. Trùng lặp & idempotency: import cùng file 2 lần, trùng trong cùng file, trùng với dữ liệu đã có (theo tiêu chí giả định), 2 người import đồng thời
+  L. Hiệu năng & giới hạn: 1, 10, 100, 1000, 1001 dòng, 5000 dòng, file ~ MB giới hạn, ô văn bản rất dài, thời gian xử lý, timeout, hủy giữa chừng, F5/đóng tab khi đang import
+  M. Phân quyền & bảo mật: người dùng không có quyền, quyền theo đơn vị (import hồ sơ của xã/phường khác?), upload file độc hại (macro, file giả mạo đuôi), tên file đặc biệt, CSV/Formula injection (=, +, -, @), path traversal, token hết hạn
+  N. Giao diện & trải nghiệm: thông báo tiếng Việt, tiến trình, nút bấm, responsive, trình duyệt (Chrome, Edge, Firefox, Safari), dữ liệu tiếng Việt hiển thị đúng
+  O. Tương thích file: Excel 2016/365, LibreOffice, Google Sheets xuất ra, Mac Excel
+- Tối thiểu bao phủ 100% trường (21 cột) và 100% giá trị của mỗi danh mục (ít nhất mỗi giá trị trạng thái/nguồn/công khai được dùng 1 lần trong luồng thành công).
+
+PHẦN 3 – Testcase chi tiết
+Mỗi testcase là 1 dòng bảng với các cột:
+| Mã TC (TC_IMP_001...) | Mã kịch bản | Tiêu đề | Loại (Positive/Negative/Boundary/Security/Performance) | Mức ưu tiên | Điều kiện tiên quyết | Dữ liệu test (ghi RÕ: dòng nào, cột nào, giá trị cụ thể trong file Excel) | Các bước thực hiện (đánh số) | Kết quả mong đợi (cụ thể: thông báo lỗi chính xác, số bản ghi, dữ liệu lưu) | Ghi chú/Giả định |
+Quy tắc viết:
+- Mỗi testcase kiểm tra MỘT mục đích duy nhất; các bước đủ rõ để người khác làm theo mà không cần hỏi.
+- Dữ liệu test phải là giá trị CỤ THỂ (ví dụ: Điện thoại = "091234567" (9 số), Ngày tiếp nhận = "31/04/2026"), không viết chung chung như "nhập dữ liệu sai".
+- Với lỗi validate: nêu rõ thông báo lỗi mong đợi dạng "Dòng X, cột 'Tên cột': <nội dung lỗi>" (nếu chưa biết thông điệp chính xác, ghi "[CẦN XÁC NHẬN]").
+- Dùng BVA cho các trường có giới hạn (độ dài, số dòng, ngày): n-1, n, n+1.
+- Có testcase riêng cho từng "bẫy" ở mục trên, tham chiếu số bẫy.
+- Có ít nhất 1 testcase "luồng hạnh phúc" cho mỗi trong 8 tình trạng import, dựa trên 5 dòng mẫu ở sheet TinhHuong_Mau (sửa lại cho khớp danh mục).
+
+PHẦN 4 – Bộ dữ liệu test (Test Data)
+- Liệt kê danh sách các file Excel cần chuẩn bị (tên file, mục đích, nội dung từng dòng) để tôi tạo đ��ợc ngay; ví dụ: HoSo_Import_Valid_5rows.xlsx, HoSo_Import_MissingRequired.xlsx, HoSo_Import_WrongHeader.xlsx, HoSo_Import_1000rows.xlsx, HoSo_Import_1001rows.xlsx ...
+- Với mỗi file: bảng dữ liệu từng dòng (đủ 21 cột hoặc ghi rõ cột nào để trống) và mapping testcase sử dụng file đó.
+
+PHẦN 5 – Ma trận truy vết & tổng kết
+- Ma trận: Cột Excel × Testcase (đảm bảo mỗi cột đều có test).
+- Thống kê số TC theo nhóm / ưu tiên / loại.
+- Đề xuất tập smoke test (10–15 TC) và regression test.
+- Rủi ro & đề xuất tự động hóa.
+
+# ĐỊNH DẠNG & CHẤT LƯỢNG
+- Trả lời bằng tiếng Việt, bảng Markdown (hoặc CSV nếu tôi yêu cầu để import vào Excel/Jira/TestRail).
+- Không lặp testcase; không viết testcase mà không có dữ liệu cụ thể; không bỏ qua nhóm nào ở Phần 2.
+- Trước khi gửi mỗi phần, tự kiểm tra: (1) mọi cột A–U đã có testcase chưa, (2) mọi trường bắt buộc đã có negative case chưa, (3) mọi danh mục đã có case giá trị hợp lệ + không hợp lệ chưa, (4) các "bẫy" đã được phủ chưa.
+- Bắt đầu bằng PHẦN 1 ngay bây giờ.# PHỤ LỤC BẮT BUỘC: DANH MỤC CASE "NGƯỜI DÙNG PHÁ HỆ THỐNG"
+Giả định người dùng có thể làm MỌI thao tác sai, vô tình hoặc cố ý, trên file Excel và khi upload. Với mỗi nhóm dưới đây, hãy sinh testcase cụ thể (dữ liệu, dòng, cột rõ ràng). Nguyên tắc chung cho kết quả mong đợi của mọi case lỗi:
+(a) hệ thống KHÔNG crash, KHÔNG treo, KHÔNG trả lỗi 500 hay stack trace;
+(b) KHÔNG lưu dữ liệu rác/dữ liệu nửa vời vào DB (trừ khi nghiệp vụ cho phép import một phần);
+(c) thông báo lỗi bằng tiếng Việt, chỉ rõ dòng + cột + lý do + cách sửa;
+(d) không lộ thông tin nội bộ (đường dẫn, SQL, tên bảng);
+(e) có thể import lại sau khi sửa lỗi mà không bị trùng hay kẹt trạng thái.
+
+## P1. File rỗng / gần rỗng
+1. File 0 byte (đổi đuôi .xlsx).
+2. File .xlsx hợp lệ nhưng không có sheet nào hoạt động / workbook trống.
+3. Sheet HoSo_Import chỉ có header, 0 dòng dữ liệu.
+4. Sheet HoSo_Import hoàn toàn trống (xóa cả header).
+5. Có dữ liệu nhưng toàn bộ là khoảng trắng / Tab / xuống dòng ("   ").
+6. Có dòng chỉ chứa STT (cột A), các cột khác trống.
+7. Có dòng chỉ chứa định dạng (tô màu, border) nhưng không có giá trị (dòng "trống ảo" làm used range phình to).
+8. Chỉ có dữ liệu ở sheet TinhHuong_Mau, sheet HoSo_Import trống.
+
+## P2. Dòng trống xen kẽ / dữ liệu không liên tục (mẫu pattern)
+Dùng ký hiệu: D = dòng có dữ liệu hợp lệ, _ = dòng trống hoàn toàn, X = dòng có lỗi, P = dòng trống một phần.
+1. D _ D (dòng 2 có, dòng 3 trống, dòng 4 có).
+2. _ D _ D _ (bắt đầu bằng dòng trống ngay dòng 2).
+3. D D _ _ _ D (nhiều dòng trống liên tiếp rồi lại có dữ liệu).
+4. D _ _ ... (500 dòng trống) ... D (dữ liệu ở dòng 600 hoặc 1001).
+5. Chỉ có dữ liệu ở dòng 1001, 1002, 5000 (ngoài vùng validation).
+6. D X D X D (xen kẽ dòng đúng và dòng sai): kiểm tra số dòng báo lỗi, STT báo lỗi khớp số dòng thực tế trong Excel.
+7. D P D (dòng giữa chỉ điền 1 vài cột).
+8. Dữ liệu bắt đầu từ cột B hoặc dòng 3, bỏ trống cột A / dòng 2.
+9. Dữ liệu cách xa: dòng 2 có, dòng 3 trống, dòng 4 đến 10 có, dòng 11 trống, dòng 12 có.
+10. Dòng trống nằm cuối (vài chục dòng format trống phía dưới), dòng trống nằm giữa hai dòng trùng nhau.
+11. STT không liên tục / trùng / nhảy cóc / âm / số thập phân / chữ (1, 2, 2, 5, "a", -1, 1.5).
+12. Số dòng báo lỗi phải tính theo số dòng THỰC trong Excel hay theo STT? Kiểm tra thống nhất. Ghi [CẦN XÁC NHẬN].
+
+## P3. Header / cấu trúc cột bị phá
+1. Xóa 1 cột / xóa cột bắt buộc / xóa toàn bộ header.
+2. Thêm cột lạ ở đầu, giữa, cuối.
+3. Đổi thứ tự cột (hoán vị A↔B, đ���o ngược toàn bộ).
+4. Sửa tên header: sai chính tả, mất dấu tiếng Việt, mất dấu "*", thừa/thiếu khoảng trắng (đặc biệt "Tình trạng import  *" hai dấu cách), viết hoa/thường khác, thêm ký tự ẩn (zero-width space, non-breaking space).
+5. Header trùng nhau (2 cột cùng tên).
+6. Header nằm dòng 2 thay vì dòng 1; chèn thêm dòng tiêu đề/ghi chú phía trên header.
+7. Merge cell ở header hoặc ở dòng dữ liệu.
+8. Ẩn cột / ẩn dòng / ẩn sheet / sheet "very hidden" (có dữ liệu bên trong).
+9. Bật AutoFilter, lọc bớt dòng rồi lưu; sắp xếp lại dữ liệu; freeze pane; group/outline dòng.
+10. Chuyển vùng dữ liệu thành Excel Table (Ctrl+T).
+11. Xóa/sửa data validation, xóa named range DM_*, xóa sheet DanhMuc, đổi tên sheet DanhMuc, sửa danh mục bên trong DanhMuc (thêm/xóa/sửa giá trị) rồi import.
+12. Đổi tên sheet HoSo_Import; có 2 sheet cùng cấu trúc; sheet HoSo_Import nằm sau sheet khác; sheet đầu tiên không phải HoSo_Import.
+13. Dùng template cũ (phiên bản danh mục cũ) / template của hệ thống khác / file tự tạo không dựa template.
+
+## P4. Dữ liệu ô bị phá (áp dụng cho từng cột A–U, nêu rõ cột)
+1. Bỏ trống từng trường bắt buộc (F, G, I, K, L, S), bỏ trống từng trường một, bỏ trống tất cả, bỏ trống 2-3 trường cùng lúc (kiểm tra báo đủ lỗi hay chỉ lỗi đầu tiên).
+2. Chỉ nhập khoảng trắng / Tab / xuống dòng / "-" / "N/A" / "null" / "NULL" / "undefined" / "0" / "." vào trường bắt buộc.
+3. Độ dài: 0, 1, max-1, max, max+1, 32.767 ký tự (giới hạn ô Excel), 10.000 ký tự cho Nội dung kiến nghị.
+4. Ký tự đặc biệt: dấu nháy đơn/đôi, \ / % _ & < > ; -- /* */, null byte, tab, xuống dòng (Alt+Enter) trong ô, ký tự điều khiển, emoji, chữ Trung/Nhật/Ả Rập (RTL), Unicode NFC vs NFD (tiếng Việt tổ hợp), ký tự full-width, zero-width space, non-breaking space.
+5. Chèn mã: <script>alert(1)</script>, <img src=x onerror=...>, ' OR 1=1 --, '; DROP TABLE x;--, ${7*7}, {{7*7}}, ../../etc/passwd, %00. Kiểm tra lưu rồi HIỂN THỊ lại có bị XSS, SQL injection, template injection không.
+6. CSV/Formula injection: ô bắt đầu bằng =, +, -, @, ví dụ =HYPERLINK("http://x"), =cmd|' /C calc'!A0; kiểm tra khi xuất lại ra Excel.
+7. Ô chứa công thức (=A1&B1, =TODAY(), =1/0 ra #DIV/0!, #N/A, #REF!, #VALUE!, #NAME?), tham chiếu sang file ngoài, công thức vòng tròn; ô hiển thị giá trị khác giá trị thực.
+8. Ô có ghi chú (comment), hyperlink, hình ảnh/shape/chart đè lên ô, ô gắn object nhúng.
+9. Ô kiểu khác kỳ vọng: số thay vì chữ, chữ thay vì ngày, boolean TRUE/FALSE, ô định dạng %, tiền tệ, khoa học (1E+10), số bị Excel tự cắt số 0 đầu (điện thoại 0912345678 → 912345678), số điện thoại dạng số lớn hoặc E+, STT dạng text vs number.
+10. Khoảng trắng đầu/cuối/giữa quá nhiều trong mọi ô text và ô danh mục (" Công nhân ", "Công  nhân").
+11. Điện thoại: thiếu/thừa số (8, 9, 10, 11, 12 số), chữ cái, +84, 84, (024) 3xxx, có dấu cách/gạch/chấm, nhiều số ngăn bởi ";" hoặc ",", đầu số không tồn tại (0000000000, 1234567890), số toàn 0, số có ký tự Unicode số (٠١٢٣).
+12. Email: thiếu @, thiếu domain, 2 dấu @, khoảng trắng, dấu phẩy, nhiều email, email hoa/thường, email có tiếng Việt có dấu, rất dài (>254), "a@b", "a@b.c", ".@x.com".
+13. Ngày (cột I và P): 31/04/2026, 30/02/2026, 29/02/2025, 00/00/0000, 2026-13-45, "10/04/26", "10-04-2026", "April 10", "hôm nay", serial number 46000, số âm, 0, 1/1/1900, ngày năm 1899, năm 9999, ngày tương lai xa, giờ có kèm phút giây, định dạng text vs Date, ngày kiểu Mỹ MM/DD/YYYY mơ hồ (03/04/2026), Ngày nộp kết quả < Ngày tiếp nhận, Ngày nộp kết quả có nhưng Ngày tiếp nhận trống, ngày nộp kết quả có nhưng không có nội dung trả lời.
+15. Danh mục (G, J, K, Q, S, T) và đa giá trị (F, U): đúng nhưng sai hoa/thường; thiếu dấu; thừa/thiếu dấu cách; giá trị gần giống (sai 1 ký tự); giá trị cắt cụt ("công nhân;phụ n"); ghi mã thay vì tên (TXCT, LV01, NEW); ghi tên không kèm mã (lĩnh vực không có "LV01 - "); ghi "CHƯA PHÂN LOẠI" kiểu mẫu; ghi giá trị rác trong danh mục ("a - a"); ghi giá trị trùng tên ở 2 đơn vị; Công khai Dashboard = "Yes", "1", "true", "có " (thừa dấu cách), "CÓ"; đa giá trị phân tách bằng ",", "|", "/", xuống dòng, ";;", ";" ở đầu/cuối, giá trị lặp ("Nông dân;Nông dân"), 1 trong nhiều giá trị sai, 9/9 giá trị, 50 giá trị, chuỗi quá dài.
+16. Đơn vị xử lý chính (T) trùng với Đơn vị phối hợp (U); U chứa chính T; U toàn giá trị sai; T có nhưng trạng thái không đòi hỏi; trạng thái đòi hỏi T mà T trống.
+17. Mâu thuẫn giữa các trường: Tình trạng = "Mới tiếp nhận" nhưng đã có Nội dung kết quả/Số văn bản/Ngày nộp; Tình trạng = "Đã giải quyết tại xã/phường" nhưng thiếu kết quả/số văn bản/ngày; Tình trạng = "Đã giao sở/ngành" nhưng T trống; Xã/Phường thụ lý trống/có không khớp với trạng thái; Địa chỉ ghi xã A nhưng Xã/Phường thụ lý là xã B; Nguồn = "Tiếp xúc cử tri (TXCT)" nhưng Ghi chú nguồn trống (mẫu có dòng như vậy). Ghi [GIẢ ĐỊNH] nếu chưa biết luật.
+18. Trùng lặp: 2 dòng giống hệt nhau trong file; giống nhau chỉ khác hoa/thường hoặc khoảng trắng; trùng với hồ sơ đã có trong hệ thống; cùng người + cùng nội dung + khác ngày; trùng STT.
+
+## P5. Quy mô & giới hạn
+1. 1 dòng; 2 dòng; 999; 1000; 1001; 2000; 10.000; 100.000 dòng.
+2. File 1MB; sát giới hạn dung lượng; vượt giới hạn dung lượng 1 byte; 100MB.
+3. 21 cột đủ; 22 cột; 256+ cột; 16.384 cột.
+4. Toàn bộ 1000 dòng đều lỗi (kích thước file báo lỗi, thời gian sinh báo cáo lỗi).
+5. 1 dòng lỗi trong 1000 dòng (kiểm tra có xác định đúng dòng).
+
+## P6. Hành vi upload / thao tác người dùng
+1. Không chọn file bấm Import; chọn file rồi bỏ chọn; chọn nhiều file cùng lúc; kéo thả thư mục.
+2. Upload sai định dạng: .xls (cũ), .xlsm (macro), .xlsb, .csv, .tsv, .ods, .txt, .pdf, .docx, .zip, .exe đổi đuôi .xlsx, .xlsx thật nhưng là file đổi đuôi từ .zip, .xlsx bị hỏng (cắt cụt vài byte), .xlsx có mật khẩu mở, .xlsx chỉ bảo vệ sheet, .xlsx có macro, .xlsx chứa file nhúng/liên kết ngoài, "zip bomb"/XML bomb (XXE, billion laughs).
+3. Tên file: rất dài, có dấu tiếng Việt, ký tự đặc biệt (#, %, &, ..\\, ../), khoảng trắng, emoji, trùng tên file đã upload, không có đuôi.
+4. File đang mở trong Excel (bị khóa) khi chọn upload; file bị sửa/xóa sau khi chọn nhưng trước khi bấm Import; file từ ổ mạng/USB bị rút giữa chừng.
+5. Bấm Import nhiều lần liên tiếp (double click), bấm Import 2 tab cùng lúc, F5 / Back / đóng tab / mất mạng / hết phiên đăng nhập giữa chừng, hủy giữa chừng, Chuyển trang khi đang xử lý.
+6. 2 người dùng import cùng lúc cùng 1 file/ cùng dữ liệu; 1 người import trong khi người khác sửa danh mục.
+7. Import lại ngay file vừa import thành công; import lại file đã sửa lỗi sau khi import một phần.
+8. Chưa đăng nhập, hết phiên, token sai, người dùng không có quyền import, quyền theo đơn vị (import hồ sơ thuộc đơn vị khác), tài khoản bị khóa giữa chừng; gọi API upload trực tiếp (Postman) không qua giao diện; sửa request (đổi content-type, bỏ field, file rỗng multipart, gửi payload cực lớn).
+9. Trình duyệt: Chrome, Edge, Firefox, Safari; di động; khi mạng chậm (throttle 3G), ngắt mạng khi upload 50%.
+10. Tạo file bằng các công cụ khác: Excel Windows/Mac, LibreOffice, Google Sheets (export), WPS, openpyxl/Python (không có styles, không có shared strings), xlsx do công cụ khác ghi không có dimension.
+
+## P7. Yêu cầu về báo cáo lỗi (kiểm tra ở MỌI case lỗi ở trên)
+- Có hiển thị/ tải được danh sách lỗi theo dòng/cột không; số dòng khớp Excel thực tế (tính cả dòng header).
+- Báo đủ TẤT CẢ lỗi hay dừng ở lỗi đầu tiên (ghi rõ hành vi thực tế vs kỳ vọng).
+- 1 dòng nhiều lỗi: báo đủ mọi lỗi của dòng đó hay chỉ 1.
+- Thông báo dễ hiểu, không trùng lặp, không bị cắt cụt khi quá nhiều lỗi (1000 lỗi), không lộ thông tin kỹ thuật.
+- Tải file lỗi về: có đánh dấu dòng lỗi, có thể sửa và import lại trực tiếp không.
+- Tổng kết: Tổng số dòng / Thành công / Thất bại / Bỏ qua (dòng trống), cộng lại phải khớp.
+
+## YÊU CẦU ĐỊNH LƯỢNG
+- Mỗi nhóm P1–P7 phải có testcase riêng; các mục con đánh số (P2.6, P4.13...) phải được truy vết sang mã TC trong ma trận phủ (không bỏ sót mục nào).
+- Ở Phần 4 (Test Data), với MỖI mẫu dòng trống/xen kẽ ở P2, mô tả file Excel cụ thể: dòng nào có dữ liệu gì, dòng nào trống.
+- Phần 5 phải có bảng "Mục P → số TC" để tôi kiểm tra không sót.
+- Ưu tiên P1 cho: file rỗng, thiếu cột/sai header, trường bắt buộc, dòng trống xen kẽ, danh mục sai, ngày sai, quy mô 1000/1001 dòng, injection, quyền truy cập, import lặp.
+</user_query>

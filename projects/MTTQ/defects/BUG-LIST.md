@@ -1,6 +1,6 @@
 ﻿# BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **07/12/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **11/12/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -1078,5 +1078,139 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 - `defects/evidence/L-79-reports-clear-filter-tabs/20261207081734/shots/02-Tự lập báo cáo-filled.png`
 - `defects/evidence/L-79-reports-clear-filter-tabs/20261207081734/shots/02-Tự lập báo cáo-after.png`
 - `defects/evidence/L-79-reports-clear-filter-tabs/20261207081734/report.json`
+
+---
+
+## L-80 · Import Excel: file vượt mốc 200 MB hiện trang 400 chung
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_094` · lượt `results/import-excel/20261211-W2-lan2/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file `TC_IMP_094.xlsx`, dung lượng đo được 209715201 byte, lớn hơn 1 byte so với mốc 200 × 1024 × 1024.
+4. Bấm kiểm tra xem trước.
+
+**Thực tế:** Hệ thống chuyển sang trang lỗi «400» với câu «Không thể hoàn tất yêu cầu lúc này.» Không tạo hồ sơ.
+
+**Mong muốn:** Khi từ chối file quá dung lượng, thông báo phải rõ lý do file vượt giới hạn. Không đưa người dùng sang trang lỗi 400 chung.
+
+**Case:** `TC_IMP_094` · **Chạy lại:** import lại file lớn hơn 1 byte so với mốc 200 MB theo MiB trên `/admin/Petitions/Import`.
+
+**Evidence:** `results/import-excel/20261211-W2-lan2/TC_IMP_094-xem-truoc.png`
+
+**ADO:** [#9199](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9199)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-81 · Import Excel: dòng «Đã giải quyết tại xã/phường» không tạo được hồ sơ
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_702` · lượt `results/import-excel/20261211-W1-lan3/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file `TC_IMP_702-1dong.xlsx`. Dòng dữ liệu có tình trạng «Đã giải quyết tại xã/phường», nội dung kết quả, số văn bản «QĐ số 12/2026», ngày nộp 2026-05-10. Cột «Đơn vị xử lý chính» để trống.
+4. Bấm kiểm tra xem trước.
+
+**Thực tế:** Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Dòng bị đánh Lỗi, thông báo «Thiếu đơn vị xử lý chính». Không tạo hồ sơ.
+
+**Mong muốn:** Theo case, dòng hợp lệ với tình trạng «Đã giải quyết tại xã/phường» phải tạo 1 hồ sơ.
+
+**Case:** `TC_IMP_702` · **Chạy lại:** import lại file một dòng tình trạng «Đã giải quyết tại xã/phường» như dữ liệu case.
+
+**Evidence:** `results/import-excel/20261211-W1-lan3/TC_IMP_702-xem-truoc.png`
+
+**ADO:** [#9200](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9200)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-82 · Import Excel: đơn vị xã Nguyên Bình hiện hộp thoại lỗi chung
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_557` · lượt `results/import-excel/20261211-W6/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file một dòng, tình trạng «Đã giao sở/ngành», đơn vị xử lý chính «Ủy ban MTTQ Việt Nam Xã Nguyên Bình».
+4. Bấm kiểm tra xem trước.
+
+**Thực tế:** Hiện hộp thoại «Một lỗi đã xảy ra» và «Chi tiết lỗi không được gửi bởi máy chủ». Không tạo hồ sơ.
+
+**Mong muốn:** Nếu đơn vị không được nhận, hệ thống báo lý do cụ thể bằng tiếng Việt. Không hiện hộp thoại lỗi chung không có chi tiết.
+
+**Case:** `TC_IMP_557`
+
+**Evidence:** `results/import-excel/20261211-W6/TC_IMP_557-xem-truoc.png`
+
+**ADO:** [#9201](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9201)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-83 · Import Excel: file bị từ chối hiện thông báo tiếng Anh
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_090` · lượt `results/import-excel/20261211-W2-lan2/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file bị hệ thống từ chối, ví dụ file khoảng 1 MB.
+4. Bấm kiểm tra xem trước.
+
+**Thực tế:** Hiện thông báo tiếng Anh «File contains corrupted data.» Không tạo hồ sơ.
+
+**Mong muốn:** Thông báo từ chối file phải bằng tiếng Việt.
+
+**Case:** `TC_IMP_090`, cùng câu này ở `TC_IMP_018`, `TC_IMP_020`, `TC_IMP_021`, `TC_IMP_091`, `TC_IMP_092`, `TC_IMP_093`, `TC_IMP_095`, `TC_IMP_096`, `TC_IMP_097`, `TC_IMP_690`.
+
+**Evidence:** `results/import-excel/20261211-W2-lan2/TC_IMP_090-xem-truoc.png`
+
+**ADO:** [#9202](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9202)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-84 · Hoàn thành phối hợp mức 25% bị lỗi 409, thẻ không chuyển sang Hoàn thành
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `INT04_0000035` · lượt `results/hoso/202612111201-hoan-thanh-phoi-hop/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản đơn vị Ban dân chủ MTTQ tỉnh Cao Bằng
+
+**Màn hình:** Chi tiết hồ sơ → cập nhật tiến độ phối hợp
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản đơn vị phối hợp Ban dân chủ MTTQ tỉnh Cao Bằng.
+2. Mở hồ sơ đang được giao phối hợp.
+3. Chọn mức 25%, nhập kết quả, bấm Hoàn thành rồi Đồng ý.
+
+**Thực tế:** Máy chủ trả HTTP 409. Trang hiện «Không thực hiện được thao tác. Vui lòng thử lại.» và «409 Không thể hoàn tất yêu cầu lúc này.» Thẻ không chuyển sang Hoàn thành. Hồ sơ đo `KN-20261211-46156620` đã được dọn sau case.
+
+**Mong muốn:** Sau khi chọn mức 25% và xác nhận Hoàn thành, thẻ phối hợp hiện Hoàn thành và lưu tiến độ 25%.
+
+**Case:** `INT04_0000035:Ban dân chủ MTTQ tỉnh Cao Bằng:25`
+
+**Evidence:** `results/hoso/202612111201-hoan-thanh-phoi-hop/results.jsonl` và ảnh danh sách sau case.
+
+**ADO:** [#9203](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9203)  
+**AreaPath:** `Portal\CitizenVoice`
 
 ---

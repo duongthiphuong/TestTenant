@@ -1,0 +1,1734 @@
+{
+  "label": "uat",
+  "names": [
+    {
+      "Name": "_xlnm._FilterDatabase",
+      "Sheet": 1,
+      "Hidden": true,
+      "Ref": "TinhHuong_Mau!$F$1:$F$12"
+    },
+    {
+      "Name": "DM_CONG_KHAI",
+      "Ref": "DanhMuc!$P$2:$P$3"
+    },
+    {
+      "Name": "DM_DOI_TUONG",
+      "Ref": "DanhMuc!$R$2:$R$10"
+    },
+    {
+      "Name": "DM_DON_VI_XU_LY_CHINH",
+      "Ref": "DanhMuc!$M$2:$M$190"
+    },
+    {
+      "Name": "DM_LINH_VUC",
+      "Ref": "DanhMuc!$A$2:$A$20"
+    },
+    {
+      "Name": "DM_NGUON_TIEP_NHAN",
+      "Ref": "DanhMuc!$G$2:$G$6"
+    },
+    {
+      "Name": "DM_TINH_TRANG_IMPORT",
+      "Ref": "DanhMuc!$J$2:$J$9"
+    },
+    {
+      "Name": "DM_XA_PHUONG_THU_LY",
+      "Ref": "DanhMuc!$D$2:$D$57"
+    }
+  ],
+  "hosoHeader": {
+    "r": 1,
+    "cells": [
+      {
+        "addr": "A1",
+        "t": "s",
+        "v": "STT",
+        "w": "STT",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "B1",
+        "t": "s",
+        "v": "Tên người kiến nghị",
+        "w": "Tên người kiến nghị",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "C1",
+        "t": "s",
+        "v": "Điện thoại",
+        "w": "Điện thoại",
+        "z": "@",
+        "f": null
+      },
+      {
+        "addr": "D1",
+        "t": "s",
+        "v": "Email",
+        "w": "Email",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "E1",
+        "t": "s",
+        "v": "Địa chỉ",
+        "w": "Địa chỉ",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "F1",
+        "t": "s",
+        "v": "Bạn thuộc đối tượng *",
+        "w": "Bạn thuộc đối tượng *",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "G1",
+        "t": "s",
+        "v": "Nguồn hồ sơ *",
+        "w": "Nguồn hồ sơ *",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "H1",
+        "t": "s",
+        "v": "Ghi chú nguồn",
+        "w": "Ghi chú nguồn",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "I1",
+        "t": "s",
+        "v": "Ngày tiếp nhận *",
+        "w": "Ngày tiếp nhận *",
+        "z": "dd/MM/yyyy",
+        "f": null
+      },
+      {
+        "addr": "J1",
+        "t": "s",
+        "v": "Xã/Phường thụ lý",
+        "w": "Xã/Phường thụ lý",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "K1",
+        "t": "s",
+        "v": "Lĩnh vực *",
+        "w": "Lĩnh vực *",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "L1",
+        "t": "s",
+        "v": "Nội dung kiến nghị *",
+        "w": "Nội dung kiến nghị *",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "M1",
+        "t": "s",
+        "v": "Đề xuất",
+        "w": "Đề xuất",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "N1",
+        "t": "s",
+        "v": "Nội dung kết quả/trả lời",
+        "w": "Nội dung kết quả/trả lời",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "O1",
+        "t": "s",
+        "v": "Số văn bản trả lời",
+        "w": "Số văn bản trả lời",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "P1",
+        "t": "s",
+        "v": "Ngày nộp kết quả",
+        "w": "Ngày nộp kết quả",
+        "z": "dd/MM/yyyy",
+        "f": null
+      },
+      {
+        "addr": "Q1",
+        "t": "s",
+        "v": "Công khai Dashboard",
+        "w": "Công khai Dashboard",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "R1",
+        "t": "s",
+        "v": "Ghi chú nội bộ",
+        "w": "Ghi chú nội bộ",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "S1",
+        "t": "s",
+        "v": "Tình trạng import  *",
+        "w": "Tình trạng import  *",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "T1",
+        "t": "s",
+        "v": "Đơn vị xử lý chính",
+        "w": "Đơn vị xử lý chính",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "U1",
+        "t": "s",
+        "v": "Đơn vị phối hợp",
+        "w": "Đơn vị phối hợp",
+        "z": "General",
+        "f": null
+      }
+    ]
+  },
+  "hosoDataRows": [],
+  "hosoNonEmptyBeyondHeader": 0,
+  "mau": {
+    "ref": "A1:U12",
+    "merges": [],
+    "autofilter": {
+      "ref": "F1:F12"
+    },
+    "rows": [
+      {
+        "r": 1,
+        "cells": [
+          {
+            "addr": "A1",
+            "t": "s",
+            "v": "STT",
+            "w": "STT",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "B1",
+            "t": "s",
+            "v": "Tên người kiến nghị",
+            "w": "Tên người kiến nghị",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "C1",
+            "t": "s",
+            "v": "Điện thoại",
+            "w": "Điện thoại",
+            "z": "@",
+            "f": null
+          },
+          {
+            "addr": "D1",
+            "t": "s",
+            "v": "Email",
+            "w": "Email",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "E1",
+            "t": "s",
+            "v": "Địa chỉ",
+            "w": "Địa chỉ",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "F1",
+            "t": "s",
+            "v": "Thuộc Đối tượng",
+            "w": "Thuộc Đối tượng",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "G1",
+            "t": "s",
+            "v": "Nguồn hồ sơ",
+            "w": "Nguồn hồ sơ",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "H1",
+            "t": "s",
+            "v": "Ghi chú nguồn",
+            "w": "Ghi chú nguồn",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "I1",
+            "t": "s",
+            "v": "Ngày tiếp nhận",
+            "w": "Ngày tiếp nhận",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "J1",
+            "t": "s",
+            "v": "Xã/Phường thụ lý",
+            "w": "Xã/Phường thụ lý",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "K1",
+            "t": "s",
+            "v": "Lĩnh vực",
+            "w": "Lĩnh vực",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "L1",
+            "t": "s",
+            "v": "Nội dung kiến nghị",
+            "w": "Nội dung kiến nghị",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "M1",
+            "t": "s",
+            "v": "Đề xuất",
+            "w": "Đề xuất",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "N1",
+            "t": "s",
+            "v": "Nội dung kết quả/trả lời",
+            "w": "Nội dung kết quả/trả lời",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "O1",
+            "t": "s",
+            "v": "Số văn bản trả lời",
+            "w": "Số văn bản trả lời",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "P1",
+            "t": "s",
+            "v": "Ngày nộp kết quả",
+            "w": "Ngày nộp kết quả",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "Q1",
+            "t": "s",
+            "v": "Công khai Dashboard",
+            "w": "Công khai Dashboard",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "R1",
+            "t": "s",
+            "v": "Ghi chú nội bộ",
+            "w": "Ghi chú nội bộ",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "S1",
+            "t": "s",
+            "v": "Tình trạng import",
+            "w": "Tình trạng import",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "T1",
+            "t": "s",
+            "v": "Đơn vị xử lý chính",
+            "w": "Đơn vị xử lý chính",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "U1",
+            "t": "s",
+            "v": "Đơn vị phối hợp",
+            "w": "Đơn vị phối hợp",
+            "z": "General",
+            "f": null
+          }
+        ]
+      },
+      {
+        "r": 2,
+        "cells": [
+          {
+            "addr": "A2",
+            "t": "s",
+            "v": "1",
+            "w": "1",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "B2",
+            "t": "s",
+            "v": "Nguyễn Văn A",
+            "w": "Nguyễn Văn A",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "C2",
+            "t": "s",
+            "v": "0912345678",
+            "w": "0912345678",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "D2",
+            "t": "s",
+            "v": "vana@email.com",
+            "w": "vana@email.com",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "E2",
+            "t": "s",
+            "v": "Xóm 3, xã Thục Phán",
+            "w": "Xóm 3, xã Thục Phán",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "F2",
+            "t": "s",
+            "v": "công nhân;phụ nữ",
+            "w": "công nhân;phụ nữ",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "G2",
+            "t": "s",
+            "v": "Tiếp xúc cử tri (TXCT)",
+            "w": "Tiếp xúc cử tri (TXCT)",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "I2",
+            "t": "s",
+            "v": "2026-04-10",
+            "w": "2026-04-10",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "J2",
+            "t": "s",
+            "v": "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+            "w": "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "K2",
+            "t": "s",
+            "v": "CHƯA PHÂN LOẠI",
+            "w": "CHƯA PHÂN LOẠI",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "L2",
+            "t": "s",
+            "v": "Đề nghị cấp giấy chứng nhận quyền sử dụng đất thửa số 123.",
+            "w": "Đề nghị cấp giấy chứng nhận quyền sử dụng đất thửa số 123.",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "M2",
+            "t": "s",
+            "v": "Cấp sổ đỏ trong 30 ngày",
+            "w": "Cấp sổ đỏ trong 30 ngày",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "N2",
+            "t": "s",
+            "v": "HĐND xã đã xem xét và đề nghị UBND cấp GCN.",
+            "w": "HĐND xã đã xem xét và đề nghị UBND cấp GCN.",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "O2",
+            "t": "s",
+            "v": "QĐ số 12/2026",
+            "w": "QĐ số 12/2026",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "P2",
+            "t": "s",
+            "v": "2026-05-10",
+            "w": "2026-05-10",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "Q2",
+            "t": "s",
+            "v": "Có",
+            "w": "Có",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "S2",
+            "t": "s",
+            "v": "Đã giải quyết tại xã/phường",
+            "w": "Đã giải quyết tại xã/phường",
+            "z": "General",
+            "f": null
+          }
+        ]
+      },
+      {
+        "r": 3,
+        "cells": [
+          {
+            "addr": "A3",
+            "t": "s",
+            "v": "2",
+            "w": "2",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "B3",
+            "t": "s",
+            "v": "Trần Thị B",
+            "w": "Trần Thị B",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "C3",
+            "t": "s",
+            "v": "0978123456",
+            "w": "0978123456",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "E3",
+            "t": "s",
+            "v": "Tổ 5, xã Ngọc Sơn",
+            "w": "Tổ 5, xã Ngọc Sơn",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "F3",
+            "t": "s",
+            "v": "công nhân;phụ nữ",
+            "w": "công nhân;phụ nữ",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "G3",
+            "t": "s",
+            "v": "Công dân gửi trực tiếp",
+            "w": "Công dân gửi trực tiếp",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "H3",
+            "t": "s",
+            "v": "TXCT phiên 15/05/2026",
+            "w": "TXCT phiên 15/05/2026",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "I3",
+            "t": "s",
+            "v": "2026-05-15",
+            "w": "2026-05-15",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "J3",
+            "t": "s",
+            "v": "HĐND Phường Thục Phán",
+            "w": "HĐND Phường Thục Phán",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "K3",
+            "t": "s",
+            "v": "SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+            "w": "SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "L3",
+            "t": "s",
+            "v": "Khu vực gần nhà máy có mùi hôi nặng ảnh hưởng sức khỏe người dân.",
+            "w": "Khu vực gần nhà máy có mùi hôi nặng ảnh hưởng sức khỏe người dân.",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "Q3",
+            "t": "s",
+            "v": "Không",
+            "w": "Không",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "R3",
+            "t": "s",
+            "v": "Cần phối hợp Sở TN&MT",
+            "w": "Cần phối hợp Sở TN&MT",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "S3",
+            "t": "s",
+            "v": "Đang xử lý tại xã/phường",
+            "w": "Đang xử lý tại xã/phường",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "U3",
+            "t": "s",
+            "v": "Sở Tài nguyên và Môi trường Cao Bằng",
+            "w": "Sở Tài nguyên và Môi trường Cao Bằng",
+            "z": "General",
+            "f": null
+          }
+        ]
+      },
+      {
+        "r": 4,
+        "cells": [
+          {
+            "addr": "A4",
+            "t": "s",
+            "v": "3",
+            "w": "3",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "B4",
+            "t": "s",
+            "v": "Lê Quang C",
+            "w": "Lê Quang C",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "E4",
+            "t": "s",
+            "v": "Tổ 2, thị trấn Quảng Uyên",
+            "w": "Tổ 2, thị trấn Quảng Uyên",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "F4",
+            "t": "s",
+            "v": "công nhân;phụ n",
+            "w": "công nhân;phụ n",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "G4",
+            "t": "s",
+            "v": "Tiếp xúc cử tri (TXCT)",
+            "w": "Tiếp xúc cử tri (TXCT)",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "H4",
+            "t": "s",
+            "v": "TXCT phiên 20/05/2026",
+            "w": "TXCT phiên 20/05/2026",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "I4",
+            "t": "s",
+            "v": "2026-05-20",
+            "w": "2026-05-20",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "J4",
+            "t": "s",
+            "v": "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+            "w": "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "K4",
+            "t": "s",
+            "v": "CHƯA PHÂN LOẠI",
+            "w": "CHƯA PHÂN LOẠI",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "L4",
+            "t": "s",
+            "v": "Đề nghị xem xét mức hỗ trợ thiệt hại do thiên tai năm 2025.",
+            "w": "Đề nghị xem xét mức hỗ trợ thiệt hại do thiên tai năm 2025.",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "M4",
+            "t": "s",
+            "v": "Bồi thường đầy đủ",
+            "w": "Bồi thường đầy đủ",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "Q4",
+            "t": "s",
+            "v": "Không",
+            "w": "Không",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "R4",
+            "t": "s",
+            "v": "Phức tạp, cần cấp tỉnh xử lý",
+            "w": "Phức tạp, cần cấp tỉnh xử lý",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "S4",
+            "t": "s",
+            "v": "Đã nộp lên HĐND tỉnh",
+            "w": "Đã nộp lên HĐND tỉnh",
+            "z": "General",
+            "f": null
+          }
+        ]
+      },
+      {
+        "r": 5,
+        "cells": [
+          {
+            "addr": "A5",
+            "t": "s",
+            "v": "4",
+            "w": "4",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "B5",
+            "t": "s",
+            "v": "Phạm Thị D",
+            "w": "Phạm Thị D",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "C5",
+            "t": "s",
+            "v": "0965432100",
+            "w": "0965432100",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "E5",
+            "t": "s",
+            "v": "Phường Hợp Giang, TP Cao Bằng",
+            "w": "Phường Hợp Giang, TP Cao Bằng",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "F5",
+            "t": "s",
+            "v": "nông dân",
+            "w": "nông dân",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "G5",
+            "t": "s",
+            "v": "Công dân gửi trực tiếp",
+            "w": "Công dân gửi trực tiếp",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "I5",
+            "t": "s",
+            "v": "2026-05-25",
+            "w": "2026-05-25",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "K5",
+            "t": "s",
+            "v": "SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+            "w": "SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "L5",
+            "t": "s",
+            "v": "Đề nghị xem xét chính sách hỗ trợ doanh nghiệp vừa và nhỏ trên địa bàn tỉnh.",
+            "w": "Đề nghị xem xét chính sách hỗ trợ doanh nghiệp vừa và nhỏ trên địa bàn tỉnh.",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "Q5",
+            "t": "s",
+            "v": "Không",
+            "w": "Không",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "R5",
+            "t": "s",
+            "v": "Hồ sơ cấp tỉnh",
+            "w": "Hồ sơ cấp tỉnh",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "S5",
+            "t": "s",
+            "v": "Đã trình UBND tỉnh",
+            "w": "Đã trình UBND tỉnh",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "U5",
+            "t": "s",
+            "v": "Sở Tài chính Cao Bằng",
+            "w": "Sở Tài chính Cao Bằng",
+            "z": "General",
+            "f": null
+          }
+        ]
+      },
+      {
+        "r": 6,
+        "cells": [
+          {
+            "addr": "A6",
+            "t": "s",
+            "v": "5",
+            "w": "5",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "B6",
+            "t": "s",
+            "v": "Hoàng Văn E",
+            "w": "Hoàng Văn E",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "C6",
+            "t": "s",
+            "v": "0912000111",
+            "w": "0912000111",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "E6",
+            "t": "s",
+            "v": "Xã Quảng Hưng, huyện Quảng Hòa",
+            "w": "Xã Quảng Hưng, huyện Quảng Hòa",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "F6",
+            "t": "s",
+            "v": "Người cao tuổi;cựu chiến binh",
+            "w": "Người cao tuổi;cựu chiến binh",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "G6",
+            "t": "s",
+            "v": "Tiếp xúc cử tri (TXCT)",
+            "w": "Tiếp xúc cử tri (TXCT)",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "I6",
+            "t": "s",
+            "v": "2026-06-01",
+            "w": "2026-06-01",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "K6",
+            "t": "s",
+            "v": "CHƯA PHÂN LOẠI",
+            "w": "CHƯA PHÂN LOẠI",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "L6",
+            "t": "s",
+            "v": "Kiến nghị về quy hoạch sử dụng đất vùng biên giới tại xã Quảng Hưng.",
+            "w": "Kiến nghị về quy hoạch sử dụng đất vùng biên giới tại xã Quảng Hưng.",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "Q6",
+            "t": "s",
+            "v": "Không",
+            "w": "Không",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "R6",
+            "t": "s",
+            "v": "Giao đa ngành",
+            "w": "Giao đa ngành",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "S6",
+            "t": "s",
+            "v": "Đã giao sở/ngành",
+            "w": "Đã giao sở/ngành",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "T6",
+            "t": "s",
+            "v": "Sở Xây dựng Cao Bằng",
+            "w": "Sở Xây dựng Cao Bằng",
+            "z": "General",
+            "f": null
+          },
+          {
+            "addr": "U6",
+            "t": "s",
+            "v": "Sở Tài nguyên và Môi trường Cao Bằng; Sở Nội vụ Cao Bằng",
+            "w": "Sở Tài nguyên và Môi trường Cao Bằng; Sở Nội vụ Cao Bằng",
+            "z": "General",
+            "f": null
+          }
+        ]
+      }
+    ]
+  },
+  "dmHeader": {
+    "r": 1,
+    "cells": [
+      {
+        "addr": "A1",
+        "t": "s",
+        "v": "DM_LINH_VUC",
+        "w": "DM_LINH_VUC",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "B1",
+        "t": "s",
+        "v": "lv_id",
+        "w": "lv_id",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "D1",
+        "t": "s",
+        "v": "DM_XA_PHUONG_THU_LY",
+        "w": "DM_XA_PHUONG_THU_LY",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "E1",
+        "t": "s",
+        "v": "xa_unit_id",
+        "w": "xa_unit_id",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "G1",
+        "t": "s",
+        "v": "DM_NGUON_TIEP_NHAN",
+        "w": "DM_NGUON_TIEP_NHAN",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "H1",
+        "t": "s",
+        "v": "nguon_code",
+        "w": "nguon_code",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "J1",
+        "t": "s",
+        "v": "DM_TINH_TRANG_IMPORT",
+        "w": "DM_TINH_TRANG_IMPORT",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "K1",
+        "t": "s",
+        "v": "tt_code",
+        "w": "tt_code",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "M1",
+        "t": "s",
+        "v": "DM_DON_VI_XU_LY_CHINH",
+        "w": "DM_DON_VI_XU_LY_CHINH",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "N1",
+        "t": "s",
+        "v": "xuly_unit_id",
+        "w": "xuly_unit_id",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "P1",
+        "t": "s",
+        "v": "DM_CONG_KHAI",
+        "w": "DM_CONG_KHAI",
+        "z": "General",
+        "f": null
+      },
+      {
+        "addr": "R1",
+        "t": "s",
+        "v": "DM_DOI_TUONG",
+        "w": "DM_DOI_TUONG",
+        "z": "General",
+        "f": null
+      }
+    ]
+  },
+  "catalogs": {
+    "A": {
+      "n": 19,
+      "values": [
+        "a - a",
+        "aaa - aaa",
+        "LV00 - Chưa phân loại",
+        "LV01 - Sản xuất nông, lâm nghiệp và xây dựng nông thôn mới",
+        "LV02 - Công nghiệp – Xây dựng",
+        "LV03 - Thương mại – Dịch vụ",
+        "LV04 - Cải cách hành chính; cải thiện, nâng cao năng lực cạnh tranh và khuyến khích phát triển kinh tế tư nhân, kinh tế tập thể",
+        "LV05 - Quản lý, điều hành ngân sách, tài sản công, hoạt động tín dụng",
+        "LV06 - Quy hoạch, đầu tư kết cấu hạ tầng giao thông, hạ tầng đô thị, hạ tầng khu kinh tế, khu công nghiệp",
+        "LV07 - Lao động, việc làm, giảm nghèo và an sinh xã hội",
+        "LV08 - Y tế, chăm sóc sức khỏe Nhân dân",
+        "LV09 - Giáo dục – Đào tạo",
+        "LV10 - Khoa học công nghệ và thông tin",
+        "LV11 - Văn hóa, thể thao, du lịch và truyền thông",
+        "LV12 - Dân tộc, tôn giáo",
+        "LV13 - Nội vụ, thanh tra, tư pháp",
+        "LV14 - Quản lý tài nguyên, môi trường; phòng chống thiên tai, ứng phó với biến đổi khí hậu",
+        "LV15 - Đối ngoại, Quốc phòng – An ninh và trật tự an toàn xã hội",
+        "LV16 - Khác"
+      ]
+    },
+    "B": {
+      "n": 19,
+      "values": [
+        "a",
+        "aaa",
+        "LV00",
+        "LV01",
+        "LV02",
+        "LV03",
+        "LV04",
+        "LV05",
+        "LV06",
+        "LV07",
+        "LV08",
+        "LV09",
+        "LV10",
+        "LV11",
+        "LV12",
+        "LV13",
+        "LV14",
+        "LV15",
+        "LV16"
+      ]
+    },
+    "D": {
+      "n": 56,
+      "values": [
+        "Ủy ban MTTQ Việt Nam Phường Nùng Trí Cao",
+        "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+        "Ủy ban MTTQ Việt Nam Phường Tân Giang",
+        "Ủy ban MTTQ Việt Nam Xã Bạch Đằng",
+        "Ủy ban MTTQ Việt Nam Xã Bảo Lâm",
+        "Ủy ban MTTQ Việt Nam Xã Bảo Lạc",
+        "Ủy ban MTTQ Việt Nam Xã Bế Văn Đàn",
+        "Ủy ban MTTQ Việt Nam Xã Ca Thành",
+        "Ủy ban MTTQ Việt Nam Xã Canh Tân",
+        "Ủy ban MTTQ Việt Nam Xã Cô Ba",
+        "Ủy ban MTTQ Việt Nam Xã Cần Yên",
+        "Ủy ban MTTQ Việt Nam Xã Cốc Pàng",
+        "Ủy ban MTTQ Việt Nam Xã Huy Giáp",
+        "Ủy ban MTTQ Việt Nam Xã Hà Quảng",
+        "Ủy ban MTTQ Việt Nam Xã Hòa An",
+        "Ủy ban MTTQ Việt Nam Xã Hưng Đạo",
+        "Ủy ban MTTQ Việt Nam Xã Hạ Lang",
+        "Ủy ban MTTQ Việt Nam Xã Hạnh Phúc",
+        "Ủy ban MTTQ Việt Nam Xã Khánh Xuân",
+        "Ủy ban MTTQ Việt Nam Xã Kim Đồng",
+        "Ủy ban MTTQ Việt Nam Xã Lý Bôn",
+        "Ủy ban MTTQ Việt Nam Xã Lý Quốc",
+        "Ủy ban MTTQ Việt Nam Xã Lũng Nặm",
+        "Ủy ban MTTQ Việt Nam Xã Minh Khai",
+        "Ủy ban MTTQ Việt Nam Xã Minh Tâm",
+        "Ủy ban MTTQ Việt Nam Xã Nam Quang",
+        "Ủy ban MTTQ Việt Nam Xã Nam Tuấn",
+        "Ủy ban MTTQ Việt Nam Xã Nguyên Bình",
+        "Ủy ban MTTQ Việt Nam Xã Nguyễn Huệ",
+        "Ủy ban MTTQ Việt Nam Xã Phan Thanh",
+        "Ủy ban MTTQ Việt Nam Xã Phục Hòa",
+        "Ủy ban MTTQ Việt Nam Xã Quang Hán",
+        "Ủy ban MTTQ Việt Nam Xã Quang Long",
+        "Ủy ban MTTQ Việt Nam Xã Quang Trung",
+        "Ủy ban MTTQ Việt Nam Xã Quảng Lâm",
+        "Ủy ban MTTQ Việt Nam Xã Quảng Uyên",
+        "Ủy ban MTTQ Việt Nam Xã Sơn Lộ",
+        "Ủy ban MTTQ Việt Nam Xã Tam Kim",
+        "Ủy ban MTTQ Việt Nam Xã Thanh Long",
+        "Ủy ban MTTQ Việt Nam Xã Thành Công",
+        "Ủy ban MTTQ Việt Nam Xã Thông Nông",
+        "Ủy ban MTTQ Việt Nam Xã Thạch An",
+        "Ủy ban MTTQ Việt Nam Xã Trà Lĩnh",
+        "Ủy ban MTTQ Việt Nam Xã Trùng Khánh",
+        "Ủy ban MTTQ Việt Nam Xã Trường Hà",
+        "Ủy ban MTTQ Việt Nam Xã Tĩnh Túc",
+        "Ủy ban MTTQ Việt Nam Xã Tổng Cọt",
+        "Ủy ban MTTQ Việt Nam Xã Vinh Quý",
+        "Ủy ban MTTQ Việt Nam Xã Xuân Trường",
+        "Ủy ban MTTQ Việt Nam Xã Yên Thổ",
+        "Ủy ban MTTQ Việt Nam Xã Đoài Dương",
+        "Ủy ban MTTQ Việt Nam Xã Đàm Thủy",
+        "Ủy ban MTTQ Việt Nam Xã Đình Phong",
+        "Ủy ban MTTQ Việt Nam Xã Đông Khê",
+        "Ủy ban MTTQ Việt Nam Xã Độc Lập",
+        "Ủy ban MTTQ Việt Nam Xã Đức Long"
+      ]
+    },
+    "E": {
+      "n": 56,
+      "values": [
+        "nungtricao.mttq",
+        "thucphan.mttq",
+        "tangiang.mttq",
+        "bachdang.mttq",
+        "baolam.mttq",
+        "baolac.mttq",
+        "bevandan.mttq",
+        "cathanh.mttq",
+        "canhtan.mttq",
+        "coba.mttq",
+        "canyen.mttq",
+        "cocpang.mttq",
+        "huygiap.mttq",
+        "haquang.mttq",
+        "hoaan.mttq",
+        "hungdao.mttq",
+        "halang.mttq",
+        "hanhphuc.mttq",
+        "khanhxuan.mttq",
+        "kimdong.mttq",
+        "lybon.mttq",
+        "lyquoc.mttq",
+        "lungnam.mttq",
+        "minhkhai.mttq",
+        "minhtam.mttq",
+        "namquang.mttq",
+        "namtuan.mttq",
+        "nguyenbinh.mttq",
+        "nguyenhue.mttq",
+        "phanthanh.mttq",
+        "phuchoa.mttq",
+        "quanghan.mttq",
+        "quanglong.mttq",
+        "quangtrung.mttq",
+        "quanglam.mttq",
+        "quanguyen.mttq",
+        "sonlo.mttq",
+        "tamkim.mttq",
+        "thanhlong.mttq",
+        "thanhcong.mttq",
+        "thongnong.mttq",
+        "thachan.mttq",
+        "tralinh.mttq",
+        "trungkhanh.mttq",
+        "truongha.mttq",
+        "tuc.mttq",
+        "tongcot.mttq",
+        "vinhquy.mttq",
+        "xuantruong.mttq",
+        "yentho.mttq",
+        "doaiduong.mttq",
+        "damthuy.mttq",
+        "dinhphong.mttq",
+        "dongkhe.mttq",
+        "doclap.mttq",
+        "duclong.mttq"
+      ]
+    },
+    "G": {
+      "n": 5,
+      "values": [
+        "Tiếp xúc cử tri (TXCT)",
+        "Công dân gửi trực tiếp",
+        "Cơ quan chuyển đến",
+        "Báo cáo chuyên đề",
+        "Khác"
+      ]
+    },
+    "H": {
+      "n": 5,
+      "values": [
+        "TXCT",
+        "CONG_DAN_GUI",
+        "CO_QUAN_CHUYEN_DEN",
+        "BAO_CAO_CHUYEN_DE",
+        "KHAC"
+      ]
+    },
+    "J": {
+      "n": 8,
+      "values": [
+        "Mới tiếp nhận",
+        "Đang xử lý tại xã/phường",
+        "Đã giải quyết tại xã/phường",
+        "MTTQ tỉnh tiếp nhận",
+        "Đã nộp lên HĐND tỉnh",
+        "Đã trình UBND tỉnh",
+        "Đã giao sở/ngành",
+        "Đã trình trung ương"
+      ]
+    },
+    "K": {
+      "n": 8,
+      "values": [
+        "NEW",
+        "PROCESSING_XA",
+        "RESOLVED_XA",
+        "RECEIVED_MTTQ_TINH",
+        "SUBMITTED_HDND_TINH",
+        "ASSIGNED_UBND_TINH",
+        "ASSIGNED_SO_NGANH",
+        "SUBMITTED_CENTRAL"
+      ]
+    },
+    "M": {
+      "n": 189,
+      "values": [
+        "HĐND tỉnh Cao Bằng",
+        "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng",
+        "Ban Quản lý Khu kinh tế tỉnh Cao Bằng",
+        "Bộ Chỉ huy Quân sự tỉnh",
+        "Công an tỉnh",
+        "Sở Công Thương",
+        "Sở Dân tộc và Tôn giáo",
+        "Sở Giáo dục và Đào tạo",
+        "Sở Khoa học và Công nghệ",
+        "Sở Ngoại vụ",
+        "Sở Nông nghiệp và Môi trường",
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Tư pháp",
+        "Sở Văn hoá, Thể thao và Du lịch",
+        "Sở Xây dựng",
+        "Sở Y tế",
+        "Thanh tra tỉnh",
+        "Thi hành án dân sự tỉnh",
+        "Văn phòng UBND tỉnh",
+        "UBND tỉnh Cao Bằng",
+        "HĐND Phường Nùng Trí Cao",
+        "HĐND Phường Thục Phán",
+        "HĐND Phường Tân Giang",
+        "HĐND Xã Bạch Đằng",
+        "HĐND Xã Bảo Lâm",
+        "HĐND Xã Bảo Lạc",
+        "HĐND Xã Bế Văn Đàn",
+        "HĐND Xã Ca Thành",
+        "HĐND Xã Canh Tân",
+        "HĐND Xã Cô Ba",
+        "HĐND Xã Cần Yên",
+        "HĐND Xã Cốc Pàng",
+        "HĐND Xã Huy Giáp",
+        "HĐND Xã Hà Quảng",
+        "HĐND Xã Hòa An",
+        "HĐND Xã Hưng Đạo",
+        "HĐND Xã Hạ Lang",
+        "HĐND Xã Hạnh Phúc",
+        "HĐND Xã Khánh Xuân",
+        "HĐND Xã Kim Đồng",
+        "HĐND Xã Lý Bôn",
+        "HĐND Xã Lý Quốc",
+        "HĐND Xã Lũng Nặm",
+        "HĐND Xã Minh Khai",
+        "HĐND Xã Minh Tâm",
+        "HĐND Xã Nam Quang",
+        "HĐND Xã Nam Tuấn",
+        "HĐND Xã Nguyên Bình",
+        "HĐND Xã Nguyễn Huệ",
+        "HĐND Xã Phan Thanh",
+        "HĐND Xã Phục Hòa",
+        "HĐND Xã Quang Hán",
+        "HĐND Xã Quang Long",
+        "HĐND Xã Quang Trung",
+        "HĐND Xã Quảng Lâm",
+        "HĐND Xã Quảng Uyên",
+        "HĐND Xã Sơn Lộ",
+        "HĐND Xã Tam Kim",
+        "HĐND Xã Thanh Long",
+        "HĐND Xã Thành Công",
+        "HĐND Xã Thông Nông",
+        "HĐND Xã Thạch An",
+        "HĐND Xã Trà Lĩnh",
+        "HĐND Xã Trùng Khánh",
+        "HĐND Xã Trường Hà",
+        "HĐND Xã Tĩnh Túc",
+        "HĐND Xã Tổng Cọt",
+        "HĐND Xã Vinh Quý",
+        "HĐND Xã Xuân Trường",
+        "HĐND Xã Yên Thổ",
+        "HĐND Xã Đoài Dương",
+        "HĐND Xã Đàm Thủy",
+        "HĐND Xã Đình Phong",
+        "HĐND Xã Đông Khê",
+        "HĐND Xã Độc Lập",
+        "HĐND Xã Đức Long",
+        "Ủy ban MTTQ Việt Nam Phường Nùng Trí Cao",
+        "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+        "Ủy ban MTTQ Việt Nam Phường Tân Giang",
+        "Ủy ban MTTQ Việt Nam Xã Bạch Đằng",
+        "Ủy ban MTTQ Việt Nam Xã Bảo Lâm",
+        "Ủy ban MTTQ Việt Nam Xã Bảo Lạc",
+        "Ủy ban MTTQ Việt Nam Xã Bế Văn Đàn",
+        "Ủy ban MTTQ Việt Nam Xã Ca Thành",
+        "Ủy ban MTTQ Việt Nam Xã Canh Tân",
+        "Ủy ban MTTQ Việt Nam Xã Cô Ba",
+        "Ủy ban MTTQ Việt Nam Xã Cần Yên",
+        "Ủy ban MTTQ Việt Nam Xã Cốc Pàng",
+        "Ủy ban MTTQ Việt Nam Xã Huy Giáp",
+        "Ủy ban MTTQ Việt Nam Xã Hà Quảng",
+        "Ủy ban MTTQ Việt Nam Xã Hòa An",
+        "Ủy ban MTTQ Việt Nam Xã Hưng Đạo",
+        "Ủy ban MTTQ Việt Nam Xã Hạ Lang",
+        "Ủy ban MTTQ Việt Nam Xã Hạnh Phúc",
+        "Ủy ban MTTQ Việt Nam Xã Khánh Xuân",
+        "Ủy ban MTTQ Việt Nam Xã Kim Đồng",
+        "Ủy ban MTTQ Việt Nam Xã Lý Bôn",
+        "Ủy ban MTTQ Việt Nam Xã Lý Quốc",
+        "Ủy ban MTTQ Việt Nam Xã Lũng Nặm",
+        "Ủy ban MTTQ Việt Nam Xã Minh Khai",
+        "Ủy ban MTTQ Việt Nam Xã Minh Tâm",
+        "Ủy ban MTTQ Việt Nam Xã Nam Quang",
+        "Ủy ban MTTQ Việt Nam Xã Nam Tuấn",
+        "Ủy ban MTTQ Việt Nam Xã Nguyên Bình",
+        "Ủy ban MTTQ Việt Nam Xã Nguyễn Huệ",
+        "Ủy ban MTTQ Việt Nam Xã Phan Thanh",
+        "Ủy ban MTTQ Việt Nam Xã Phục Hòa",
+        "Ủy ban MTTQ Việt Nam Xã Quang Hán",
+        "Ủy ban MTTQ Việt Nam Xã Quang Long",
+        "Ủy ban MTTQ Việt Nam Xã Quang Trung",
+        "Ủy ban MTTQ Việt Nam Xã Quảng Lâm",
+        "Ủy ban MTTQ Việt Nam Xã Quảng Uyên",
+        "Ủy ban MTTQ Việt Nam Xã Sơn Lộ",
+        "Ủy ban MTTQ Việt Nam Xã Tam Kim",
+        "Ủy ban MTTQ Việt Nam Xã Thanh Long",
+        "Ủy ban MTTQ Việt Nam Xã Thành Công",
+        "Ủy ban MTTQ Việt Nam Xã Thông Nông",
+        "Ủy ban MTTQ Việt Nam Xã Thạch An",
+        "Ủy ban MTTQ Việt Nam Xã Trà Lĩnh",
+        "Ủy ban MTTQ Việt Nam Xã Trùng Khánh",
+        "Ủy ban MTTQ Việt Nam Xã Trường Hà",
+        "Ủy ban MTTQ Việt Nam Xã Tĩnh Túc",
+        "Ủy ban MTTQ Việt Nam Xã Tổng Cọt",
+        "Ủy ban MTTQ Việt Nam Xã Vinh Quý",
+        "Ủy ban MTTQ Việt Nam Xã Xuân Trường",
+        "Ủy ban MTTQ Việt Nam Xã Yên Thổ",
+        "Ủy ban MTTQ Việt Nam Xã Đoài Dương",
+        "Ủy ban MTTQ Việt Nam Xã Đàm Thủy",
+        "Ủy ban MTTQ Việt Nam Xã Đình Phong",
+        "Ủy ban MTTQ Việt Nam Xã Đông Khê",
+        "Ủy ban MTTQ Việt Nam Xã Độc Lập",
+        "Ủy ban MTTQ Việt Nam Xã Đức Long",
+        "UBND Phường Nùng Trí Cao",
+        "UBND Phường Thục Phán",
+        "UBND Phường Tân Giang",
+        "UBND Xã Bạch Đằng",
+        "UBND Xã Bảo Lâm",
+        "UBND Xã Bảo Lạc",
+        "UBND Xã Bế Văn Đàn",
+        "UBND Xã Ca Thành",
+        "UBND Xã Canh Tân",
+        "UBND Xã Cô Ba",
+        "UBND Xã Cần Yên",
+        "UBND Xã Cốc Pàng",
+        "UBND Xã Huy Giáp",
+        "UBND Xã Hà Quảng",
+        "UBND Xã Hòa An",
+        "UBND Xã Hưng Đạo",
+        "UBND Xã Hạ Lang",
+        "UBND Xã Hạnh Phúc",
+        "UBND Xã Khánh Xuân",
+        "UBND Xã Kim Đồng",
+        "UBND Xã Lý Bôn",
+        "UBND Xã Lý Quốc",
+        "UBND Xã Lũng Nặm",
+        "UBND Xã Minh Khai",
+        "UBND Xã Minh Tâm",
+        "UBND Xã Nam Quang",
+        "UBND Xã Nam Tuấn",
+        "UBND Xã Nguyên Bình",
+        "UBND Xã Nguyễn Huệ",
+        "UBND Xã Phan Thanh",
+        "UBND Xã Phục Hòa",
+        "UBND Xã Quang Hán",
+        "UBND Xã Quang Long",
+        "UBND Xã Quang Trung",
+        "UBND Xã Quảng Lâm",
+        "UBND Xã Quảng Uyên",
+        "UBND Xã Sơn Lộ",
+        "UBND Xã Tam Kim",
+        "UBND Xã Thanh Long",
+        "UBND Xã Thành Công",
+        "UBND Xã Thông Nông",
+        "UBND Xã Thạch An",
+        "UBND Xã Trà Lĩnh",
+        "UBND Xã Trùng Khánh",
+        "UBND Xã Trường Hà",
+        "UBND Xã Tĩnh Túc",
+        "UBND Xã Tổng Cọt",
+        "UBND Xã Vinh Quý",
+        "UBND Xã Xuân Trường",
+        "UBND Xã Yên Thổ",
+        "UBND Xã Đoài Dương",
+        "UBND Xã Đàm Thủy",
+        "UBND Xã Đình Phong",
+        "UBND Xã Đông Khê",
+        "UBND Xã Độc Lập",
+        "UBND Xã Đức Long"
+      ]
+    },
+    "N": {
+      "n": 189,
+      "values": [
+        "caobang.hdnd",
+        "caobang.mttq",
+        "banquanlykukinhte.ubnd",
+        "bchqst",
+        "congantinh.cat",
+        "socongthuong.ubnd",
+        "sodantocvatongiao.ubnd",
+        "sogiaoducvadaotao.ubnd",
+        "sokhoahocvacongnghe.ubnd",
+        "songoaivu.ubnd",
+        "sonongnghiepvamoitruong.ubnd",
+        "sonoivu.ubnd",
+        "sotaichinh.ubnd",
+        "sotuphap.ubnd",
+        "sovanhoathethaovadulich.ubnd",
+        "soxaydung.ubnd",
+        "soyte.ubnd",
+        "thanhtratinh.ubnd",
+        "thihanhandansutinh",
+        "vanphongubndtinh.ubnd",
+        "caobang.ubnd",
+        "nungtricao.hdnd",
+        "thucphan.hdnd",
+        "tangiang.hdnd",
+        "bachdang.hdnd",
+        "baolam.hdnd",
+        "baolac.hdnd",
+        "bevandan.hdnd",
+        "cathanh.hdnd",
+        "canhtan.hdnd",
+        "coba.hdnd",
+        "canyen.hdnd",
+        "cocpang.hdnd",
+        "huygiap.hdnd",
+        "haquang.hdnd",
+        "hoaan.hdnd",
+        "hungdao.hdnd",
+        "halang.hdnd",
+        "hanhphuc.hdnd",
+        "khanhxuan.hdnd",
+        "kimdong.hdnd",
+        "lybon.hdnd",
+        "lyquoc.hdnd",
+        "lungnam.hdnd",
+        "minhkhai.hdnd",
+        "minhtam.hdnd",
+        "namquang.hdnd",
+        "namtuan.hdnd",
+        "nguyenbinh.hdnd",
+        "nguyenhue.hdnd",
+        "phanthanh.hdnd",
+        "phuchoa.hdnd",
+        "quanghan.hdnd",
+        "quanglong.hdnd",
+        "quangtrung.hdnd",
+        "quanglam.hdnd",
+        "quanguyen.hdnd",
+        "sonlo.hdnd",
+        "tamkim.hdnd",
+        "thanhlong.hdnd",
+        "thanhcong.hdnd",
+        "thongnong.hdnd",
+        "thachan.hdnd",
+        "tralinh.hdnd",
+        "trungkhanh.hdnd",
+        "truongha.hdnd",
+        "tuc.hdnd",
+        "tongcot.hdnd",
+        "vinhquy.hdnd",
+        "xuantruong.hdnd",
+        "yentho.hdnd",
+        "doaiduong.hdnd",
+        "damthuy.hdnd",
+        "dinhphong.hdnd",
+        "dongkhe.hdnd",
+        "doclap.hdnd",
+        "duclong.hdnd",
+        "nungtricao.mttq",
+        "thucphan.mttq",
+        "tangiang.mttq",
+        "bachdang.mttq",
+        "baolam.mttq",
+        "baolac.mttq",
+        "bevandan.mttq",
+        "cathanh.mttq",
+        "canhtan.mttq",
+        "coba.mttq",
+        "canyen.mttq",
+        "cocpang.mttq",
+        "huygiap.mttq",
+        "haquang.mttq",
+        "hoaan.mttq",
+        "hungdao.mttq",
+        "halang.mttq",
+        "hanhphuc.mttq",
+        "khanhxuan.mttq",
+        "kimdong.mttq",
+        "lybon.mttq",
+        "lyquoc.mttq",
+        "lungnam.mttq",
+        "minhkhai.mttq",
+        "minhtam.mttq",
+        "namquang.mttq",
+        "namtuan.mttq",
+        "nguyenbinh.mttq",
+        "nguyenhue.mttq",
+        "phanthanh.mttq",
+        "phuchoa.mttq",
+        "quanghan.mttq",
+        "quanglong.mttq",
+        "quangtrung.mttq",
+        "quanglam.mttq",
+        "quanguyen.mttq",
+        "sonlo.mttq",
+        "tamkim.mttq",
+        "thanhlong.mttq",
+        "thanhcong.mttq",
+        "thongnong.mttq",
+        "thachan.mttq",
+        "tralinh.mttq",
+        "trungkhanh.mttq",
+        "truongha.mttq",
+        "tuc.mttq",
+        "tongcot.mttq",
+        "vinhquy.mttq",
+        "xuantruong.mttq",
+        "yentho.mttq",
+        "doaiduong.mttq",
+        "damthuy.mttq",
+        "dinhphong.mttq",
+        "dongkhe.mttq",
+        "doclap.mttq",
+        "duclong.mttq",
+        "nungtricao.ubnd",
+        "thucphan.ubnd",
+        "tangiang.ubnd",
+        "bachdang.ubnd",
+        "baolam.ubnd",
+        "baolac.ubnd",
+        "bevandan.ubnd",
+        "cathanh.ubnd",
+        "canhtan.ubnd",
+        "coba.ubnd",
+        "canyen.ubnd",
+        "cocpang.ubnd",
+        "huygiap.ubnd",
+        "haquang.ubnd",
+        "hoaan.ubnd",
+        "hungdao.ubnd",
+        "halang.ubnd",
+        "hanhphuc.ubnd",
+        "khanhxuan.ubnd",
+        "kimdong.ubnd",
+        "lybon.ubnd",
+        "lyquoc.ubnd",
+        "lungnam.ubnd",
+        "minhkhai.ubnd",
+        "minhtam.ubnd",
+        "namquang.ubnd",
+        "namtuan.ubnd",
+        "nguyenbinh.ubnd",
+        "nguyenhue.ubnd",
+        "phanthanh.ubnd",
+        "phuchoa.ubnd",
+        "quanghan.ubnd",
+        "quanglong.ubnd",
+        "quangtrung.ubnd",
+        "quanglam.ubnd",
+        "quanguyen.ubnd",
+        "sonlo.ubnd",
+        "tamkim.ubnd",
+        "thanhlong.ubnd",
+        "thanhcong.ubnd",
+        "thongnong.ubnd",
+        "thachan.ubnd",
+        "tralinh.ubnd",
+        "trungkhanh.ubnd",
+        "truongha.ubnd",
+        "tuc.ubnd",
+        "tongcot.ubnd",
+        "vinhquy.ubnd",
+        "xuantruong.ubnd",
+        "yentho.ubnd",
+        "doaiduong.ubnd",
+        "damthuy.ubnd",
+        "dinhphong.ubnd",
+        "dongkhe.ubnd",
+        "doclap.ubnd",
+        "duclong.ubnd"
+      ]
+    },
+    "P": {
+      "n": 2,
+      "values": [
+        "Có",
+        "Không"
+      ]
+    },
+    "R": {
+      "n": 9,
+      "values": [
+        "Nông dân",
+        "Công nhân",
+        "Cán bộ công chức viên chức",
+        "Thanh niên",
+        "Phụ nữ",
+        "Người cao tuổi",
+        "Cựu chiến binh",
+        "Doanh nghiệp/HTX",
+        "Cử tri"
+      ]
+    }
+  },
+  "dmRowCount": 190
+}

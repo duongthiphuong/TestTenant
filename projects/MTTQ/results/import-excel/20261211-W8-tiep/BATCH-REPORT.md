@@ -1,0 +1,25 @@
+# Báo cáo wave W8 — import Excel
+
+- URL đã bắn vào: https://ubmattran-caobang.ddns.net
+- API dọn dữ liệu: https://ubmattran-caobang.ddns.net
+- Thời điểm: 2026-12-11T08:55:42.149Z → 2026-12-11T08:57:13.439Z
+- Tài khoản: admin
+- Self-test: ĐẠT
+- Đăng nhập: được
+- Màn import HTTP: 200
+
+| Mã TC | Tiêu đề | Kết quả | Bằng chứng | Ghi nhận |
+|---|---|---|---|---|
+| TC_IMP_767 | Dữ liệu sau import của tình trạng Đã giải quyết tại xã/phường | OBSERVED | TC_IMP_767-xem-truoc.png | {"file":"HoSo_Import_Valid_5status.xlsx","preview":"Tổng 5 dòng — hợp lệ 4 — lỗi 1","saved":"Đã lưu 4 hồ sơ. Bỏ qua 1 dòng lỗi.","alert":"Thiếu đơn vị xử lý chính","created":4,"cleanup":{"deleted":4,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_768 | Dữ liệu sau import của tình trạng MTTQ tỉnh tiếp nhận | OBSERVED | TC_IMP_768-xem-truoc.png | {"file":"HoSo_Import_Valid_5status.xlsx","preview":"Tổng 5 dòng — hợp lệ 4 — lỗi 1","saved":"Đã lưu 4 hồ sơ. Bỏ qua 1 dòng lỗi.","alert":"Thiếu đơn vị xử lý chính","created":4,"cleanup":{"deleted":4,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_769 | Dữ liệu sau import của tình trạng Đã nộp lên HĐND tỉnh | OBSERVED | TC_IMP_769-xem-truoc.png | {"file":"HoSo_Import_Valid_5status.xlsx","preview":"Tổng 5 dòng — hợp lệ 4 — lỗi 1","saved":"Đã lưu 4 hồ sơ. Bỏ qua 1 dòng lỗi.","alert":"Thiếu đơn vị xử lý chính","created":4,"cleanup":{"deleted":4,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_770 | Dữ liệu sau import của tình trạng Đã trình UBND tỉnh | OBSERVED | TC_IMP_770-xem-truoc.png | {"file":"HoSo_Import_Valid_3status.xlsx","preview":"Tổng 3 dòng — hợp lệ 3 — lỗi 0","saved":"Đã lưu 3 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":3,"cleanup":{"deleted":3,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_771 | Dữ liệu sau import của tình trạng Đã giao sở/ngành | OBSERVED | TC_IMP_771-xem-truoc.png | {"file":"HoSo_Import_Valid_3status.xlsx","preview":"Tổng 3 dòng — hợp lệ 3 — lỗi 0","saved":"Đã lưu 3 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":3,"cleanup":{"deleted":3,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_772 | Dữ liệu sau import của tình trạng Đã trình trung ương | OBSERVED | TC_IMP_772-xem-truoc.png | {"file":"HoSo_Import_Valid_3status.xlsx","preview":"Tổng 3 dòng — hợp lệ 3 — lỗi 0","saved":"Đã lưu 3 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":3,"cleanup":{"deleted":3,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_773 | Hồ sơ vừa import hiện trên danh sách và chi tiết | OBSERVED | TC_IMP_773-xem-truoc.png | {"file":"TC_IMP_773.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_774 | Công khai Dashboard = Có với Mới tiếp nhận | OBSERVED | TC_IMP_774-xem-truoc.png | {"file":"TC_IMP_774.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_775 | Công khai Dashboard = Có với Đã giải quyết tại xã/phường | OBSERVED | TC_IMP_775-xem-truoc.png | {"file":"HoSo_Import_Valid_5status.xlsx","preview":"Tổng 5 dòng — hợp lệ 4 — lỗi 1","saved":"Đã lưu 4 hồ sơ. Bỏ qua 1 dòng lỗi.","alert":"Thiếu đơn vị xử lý chính","created":4,"cleanup":{"deleted":4,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_776 | Công khai Dashboard = Có với Đã trình trung ương | OBSERVED | TC_IMP_776-xem-truoc.png | {"file":"HoSo_Import_Valid_3status.xlsx","preview":"Tổng 3 dòng — hợp lệ 3 — lỗi 0","saved":"Đã lưu 3 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":3,"cleanup":{"deleted":3,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_777 | Công khai Dashboard để trống | OBSERVED | TC_IMP_777-xem-truoc.png | {"file":"TC_IMP_777.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_778 | Người tạo và thời điểm tạo | OBSERVED | TC_IMP_778-xem-truoc.png | {"file":"TC_IMP_778.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_779 | STT có được lưu hay không | OBSERVED | TC_IMP_779-xem-truoc.png | {"file":"TC_IMP_779.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |

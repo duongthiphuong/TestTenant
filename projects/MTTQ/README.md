@@ -365,7 +365,7 @@ ngay trong case rồi dọn sau case. Đừng để một tài khoản rỗng tr
 |---|---|
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm |
-| `pending/` | câu hỏi chưa ai chốt |
+| `pending/` | câu hỏi chưa ai chốt. ⚠ CHƯA CÓ — Q-MTTQ-184 (đề xuất import Excel 2026-12-11 chưa được BA/Dev chốt; xem `pending/README.md`) |
 | `defects/BUG-LIST.md` | sổ lỗi còn mở — đối chiếu lại **2026-11-04** |
 | `docs/` | tài liệu khách gửi — **chỉ đọc**, trừ `docs/update/` do QA ghi |
 | `docs/chung/moi-truong.md` | snapshot số liệu. Bản trong file vẫn là mốc 2026-08-06 |

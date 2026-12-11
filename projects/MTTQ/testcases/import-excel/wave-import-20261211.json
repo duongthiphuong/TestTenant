@@ -1,0 +1,5973 @@
+[
+  {
+    "id": "TC_IMP_001",
+    "wave": "W1",
+    "title": "Tải mẫu import từ nút trên màn hình",
+    "kb": "KB_IMP_A01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_002",
+    "wave": "W0",
+    "title": "Header mẫu đúng từng ký tự",
+    "kb": "KB_IMP_A02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_003",
+    "wave": "W0",
+    "title": "Mẫu mới chưa có dòng dữ liệu và validation tới dòng 1001",
+    "kb": "KB_IMP_A03",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_004",
+    "wave": "W0",
+    "title": "Danh mục lĩnh vực trên mẫu production và mẫu UAT",
+    "kb": "KB_IMP_A04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_005",
+    "wave": "W0",
+    "title": "Named range của mẫu",
+    "kb": "KB_IMP_A05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_006",
+    "wave": "W0",
+    "title": "Tải mẫu khi không có quyền hoặc chưa đăng nhập",
+    "kb": "KB_IMP_A06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_007",
+    "wave": "W0",
+    "title": "Tải mẫu hai lần trong cùng ngày",
+    "kb": "KB_IMP_A07",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_008",
+    "wave": "W2",
+    "title": "Từ chối file .xls",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_009",
+    "wave": "W2",
+    "title": "Từ chối file .csv",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_010",
+    "wave": "W2",
+    "title": "Từ chối file .txt",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_011",
+    "wave": "W2",
+    "title": "Từ chối file .xlsm",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_012",
+    "wave": "W2",
+    "title": "Từ chối file .xlsb",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_013",
+    "wave": "W2",
+    "title": "Từ chối file .ods",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_014",
+    "wave": "W2",
+    "title": "Từ chối file .tsv",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_015",
+    "wave": "W2",
+    "title": "Từ chối file .pdf",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_016",
+    "wave": "W2",
+    "title": "Từ chối file .docx",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_017",
+    "wave": "W2",
+    "title": "Từ chối file .zip",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_018",
+    "wave": "W2",
+    "title": "Từ chối file .exe đổi đuôi .xlsx",
+    "kb": "KB_IMP_B01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_019",
+    "wave": "W1",
+    "title": "File 0 byte đổi đuôi xlsx",
+    "kb": "KB_IMP_B02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_020",
+    "wave": "W2",
+    "title": "File xlsx bị cắt cụt",
+    "kb": "KB_IMP_B02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_021",
+    "wave": "W2",
+    "title": "File zip đổi đuôi xlsx",
+    "kb": "KB_IMP_B02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_022",
+    "wave": "W2",
+    "title": "Workbook không có sheet dữ liệu",
+    "kb": "KB_IMP_B03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_023",
+    "wave": "W1",
+    "title": "Sheet chỉ có header, không có dòng dữ liệu",
+    "kb": "KB_IMP_B03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_024",
+    "wave": "W2",
+    "title": "Sheet bị xóa cả header",
+    "kb": "KB_IMP_B03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_025",
+    "wave": "W2",
+    "title": "File xlsx có mật khẩu mở",
+    "kb": "KB_IMP_B04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_026",
+    "wave": "W2",
+    "title": "File chỉ bảo vệ sheet",
+    "kb": "KB_IMP_B04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_027",
+    "wave": "W2",
+    "title": "Đổi tên sheet HoSo_Import",
+    "kb": "KB_IMP_B05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_028",
+    "wave": "W2",
+    "title": "Thiếu sheet DanhMuc",
+    "kb": "KB_IMP_B05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_029",
+    "wave": "W2",
+    "title": "Đổi thứ tự sheet",
+    "kb": "KB_IMP_B05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_030",
+    "wave": "W2",
+    "title": "Hai sheet cùng cấu trúc HoSo_Import",
+    "kb": "KB_IMP_B05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_031",
+    "wave": "W2",
+    "title": "Thừa một sheet lạ",
+    "kb": "KB_IMP_B05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_032",
+    "wave": "W2",
+    "title": "Xóa cột bắt buộc F",
+    "kb": "KB_IMP_B06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_033",
+    "wave": "W2",
+    "title": "Xóa một cột không bắt buộc",
+    "kb": "KB_IMP_B06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_034",
+    "wave": "W2",
+    "title": "Thêm cột lạ ở cuối",
+    "kb": "KB_IMP_B06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_035",
+    "wave": "W2",
+    "title": "Thêm cột lạ ở đầu",
+    "kb": "KB_IMP_B06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_036",
+    "wave": "W2",
+    "title": "Đảo cột A và cột B",
+    "kb": "KB_IMP_B06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_037",
+    "wave": "W2",
+    "title": "Đảo ngược toàn bộ thứ tự cột",
+    "kb": "KB_IMP_B06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_038",
+    "wave": "W2",
+    "title": "Header S chỉ còn một dấu cách trước dấu sao",
+    "kb": "KB_IMP_B07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_039",
+    "wave": "W2",
+    "title": "Header mất dấu sao ở cột bắt buộc",
+    "kb": "KB_IMP_B07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_040",
+    "wave": "W2",
+    "title": "Header mất dấu tiếng Việt",
+    "kb": "KB_IMP_B07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_041",
+    "wave": "W2",
+    "title": "Header có khoảng trắng thừa ở cuối",
+    "kb": "KB_IMP_B07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_042",
+    "wave": "W2",
+    "title": "Header khác hoa thường",
+    "kb": "KB_IMP_B07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_043",
+    "wave": "W2",
+    "title": "Header chứa zero-width space",
+    "kb": "KB_IMP_B07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_044",
+    "wave": "W2",
+    "title": "Header chứa NBSP",
+    "kb": "KB_IMP_B07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_045",
+    "wave": "W2",
+    "title": "Header sai chính tả một ký tự",
+    "kb": "KB_IMP_B07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_046",
+    "wave": "W2",
+    "title": "Hai cột cùng tên header",
+    "kb": "KB_IMP_B08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_047",
+    "wave": "W2",
+    "title": "Header nằm ở dòng 2",
+    "kb": "KB_IMP_B09",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_048",
+    "wave": "W2",
+    "title": "Có dòng ghi chú phía trên header",
+    "kb": "KB_IMP_B09",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_049",
+    "wave": "W2",
+    "title": "Merge ô header",
+    "kb": "KB_IMP_B10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_050",
+    "wave": "W2",
+    "title": "Merge ô dữ liệu",
+    "kb": "KB_IMP_B10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_051",
+    "wave": "W2",
+    "title": "Ẩn cột dữ liệu",
+    "kb": "KB_IMP_B11",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_052",
+    "wave": "W2",
+    "title": "Ẩn dòng dữ liệu",
+    "kb": "KB_IMP_B11",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_053",
+    "wave": "W2",
+    "title": "Ẩn sheet HoSo_Import",
+    "kb": "KB_IMP_B11",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_054",
+    "wave": "W2",
+    "title": "Sheet very hidden có dữ liệu",
+    "kb": "KB_IMP_B11",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_055",
+    "wave": "W2",
+    "title": "Lọc bớt dòng rồi lưu file",
+    "kb": "KB_IMP_B12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_056",
+    "wave": "W2",
+    "title": "Sắp xếp lại dữ liệu trước khi lưu",
+    "kb": "KB_IMP_B12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_057",
+    "wave": "W2",
+    "title": "Freeze pane không đổi dữ liệu",
+    "kb": "KB_IMP_B12",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_058",
+    "wave": "W2",
+    "title": "Group dòng dữ liệu",
+    "kb": "KB_IMP_B12",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_059",
+    "wave": "W2",
+    "title": "Vùng dữ liệu chuyển thành Excel Table",
+    "kb": "KB_IMP_B12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_060",
+    "wave": "W2",
+    "title": "Xóa data validation rồi import dòng hợp lệ",
+    "kb": "KB_IMP_B13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_061",
+    "wave": "W2",
+    "title": "Xóa named range rồi import dòng hợp lệ",
+    "kb": "KB_IMP_B13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_062",
+    "wave": "W2",
+    "title": "Đổi tên sheet DanhMuc",
+    "kb": "KB_IMP_B13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_063",
+    "wave": "W2",
+    "title": "Mẫu cũ thiếu cột đối tượng",
+    "kb": "KB_IMP_B14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_064",
+    "wave": "W2",
+    "title": "File tự tạo không theo mẫu",
+    "kb": "KB_IMP_B14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_065",
+    "wave": "W2",
+    "title": "Import nguyên cấu trúc sheet TinhHuong_Mau",
+    "kb": "KB_IMP_B15",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_066",
+    "wave": "W1",
+    "title": "Dòng trống xen kẽ P2.1",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_067",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.2",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_068",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.3",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_069",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.4",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_070",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.7",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_071",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.8",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_072",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.9",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_073",
+    "wave": "W2",
+    "title": "Dòng trống xen kẽ P2.10",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_074",
+    "wave": "W2",
+    "title": "Dòng đúng và dòng sai xen kẽ",
+    "kb": "KB_IMP_B16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_075",
+    "wave": "W2",
+    "title": "Dòng chỉ có STT",
+    "kb": "KB_IMP_B17",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_076",
+    "wave": "W2",
+    "title": "Dòng chỉ có khoảng trắng",
+    "kb": "KB_IMP_B17",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_077",
+    "wave": "W2",
+    "title": "Dòng chỉ có Tab và xuống dòng",
+    "kb": "KB_IMP_B17",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_078",
+    "wave": "W2",
+    "title": "Dòng chỉ có định dạng",
+    "kb": "KB_IMP_B17",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_079",
+    "wave": "W2",
+    "title": "Chỉ có dữ liệu trên sheet tình huống mẫu",
+    "kb": "KB_IMP_B18",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_080",
+    "wave": "W2",
+    "title": "Dữ liệu bắt đầu từ dòng 3",
+    "kb": "KB_IMP_B19",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_081",
+    "wave": "W2",
+    "title": "Ô công thức tính ra giá trị",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_082",
+    "wave": "W2",
+    "title": "Ô công thức TODAY",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_083",
+    "wave": "W2",
+    "title": "Ô mang lỗi #DIV/0!",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_084",
+    "wave": "W2",
+    "title": "Ô mang lỗi #N/A",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_085",
+    "wave": "W2",
+    "title": "Ô mang lỗi #REF!",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_086",
+    "wave": "W2",
+    "title": "Ô mang lỗi #VALUE!",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_087",
+    "wave": "W2",
+    "title": "Ô mang lỗi #NAME?",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_088",
+    "wave": "W2",
+    "title": "Công thức tham chiếu file ngoài",
+    "kb": "KB_IMP_B20",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_089",
+    "wave": "W2",
+    "title": "Công thức vòng",
+    "kb": "KB_IMP_B20",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_090",
+    "wave": "W2",
+    "title": "File khoảng 1 MB",
+    "kb": "KB_IMP_B21",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_091",
+    "wave": "W2",
+    "title": "File khoảng 100 MB",
+    "kb": "KB_IMP_B21",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_092",
+    "wave": "W2",
+    "title": "Dung lượng nhỏ hơn 1 byte so với mốc 200 MB theo MiB",
+    "kb": "KB_IMP_B21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_093",
+    "wave": "W2",
+    "title": "Dung lượng đúng mốc so với mốc 200 MB theo MiB",
+    "kb": "KB_IMP_B21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_094",
+    "wave": "W2",
+    "title": "Dung lượng lớn hơn 1 byte so với mốc 200 MB theo MiB",
+    "kb": "KB_IMP_B21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_095",
+    "wave": "W2",
+    "title": "Dung lượng nhỏ hơn 1 byte so với mốc 200 MB theo byte thập phân",
+    "kb": "KB_IMP_B21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_096",
+    "wave": "W2",
+    "title": "Dung lượng đúng mốc so với mốc 200 MB theo byte thập phân",
+    "kb": "KB_IMP_B21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_097",
+    "wave": "W2",
+    "title": "Dung lượng lớn hơn 1 byte so với mốc 200 MB theo byte thập phân",
+    "kb": "KB_IMP_B21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_098",
+    "wave": "W2",
+    "title": "File có 22 cột",
+    "kb": "KB_IMP_B22",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_099",
+    "wave": "W2",
+    "title": "File có 257 cột",
+    "kb": "KB_IMP_B22",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_100",
+    "wave": "W2",
+    "title": "File có 16384 cột",
+    "kb": "KB_IMP_B22",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_101",
+    "wave": "W2",
+    "title": "Tên file có dấu tiếng Việt",
+    "kb": "KB_IMP_B23",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_102",
+    "wave": "W2",
+    "title": "Tên file có ký tự đặc biệt",
+    "kb": "KB_IMP_B23",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_103",
+    "wave": "W2",
+    "title": "Tên file không có đuôi",
+    "kb": "KB_IMP_B23",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_104",
+    "wave": "W2",
+    "title": "Tên file rất dài",
+    "kb": "KB_IMP_B23",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_105",
+    "wave": "W2",
+    "title": "Tên file có emoji",
+    "kb": "KB_IMP_B23",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_106",
+    "wave": "W2",
+    "title": "Upload lại file trùng tên",
+    "kb": "KB_IMP_B23",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_107",
+    "wave": "W1",
+    "title": "Bỏ trống cột F",
+    "kb": "KB_IMP_C01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_108",
+    "wave": "W3",
+    "title": "Cột F chỉ có dấu cách",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_109",
+    "wave": "W3",
+    "title": "Cột F chỉ có Tab",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_110",
+    "wave": "W3",
+    "title": "Cột F chỉ có xuống dòng",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_111",
+    "wave": "W3",
+    "title": "Cột F chỉ có NBSP",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_112",
+    "wave": "W3",
+    "title": "Bỏ trống cột G",
+    "kb": "KB_IMP_C01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_113",
+    "wave": "W3",
+    "title": "Cột G chỉ có dấu cách",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_114",
+    "wave": "W3",
+    "title": "Cột G chỉ có Tab",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_115",
+    "wave": "W3",
+    "title": "Cột G chỉ có xuống dòng",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_116",
+    "wave": "W3",
+    "title": "Cột G chỉ có NBSP",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_117",
+    "wave": "W3",
+    "title": "Bỏ trống cột I",
+    "kb": "KB_IMP_C01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_118",
+    "wave": "W3",
+    "title": "Cột I chỉ có dấu cách",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_119",
+    "wave": "W3",
+    "title": "Cột I chỉ có Tab",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_120",
+    "wave": "W3",
+    "title": "Cột I chỉ có xuống dòng",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_121",
+    "wave": "W3",
+    "title": "Cột I chỉ có NBSP",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_122",
+    "wave": "W3",
+    "title": "Bỏ trống cột K",
+    "kb": "KB_IMP_C01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_123",
+    "wave": "W3",
+    "title": "Cột K chỉ có dấu cách",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_124",
+    "wave": "W3",
+    "title": "Cột K chỉ có Tab",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_125",
+    "wave": "W3",
+    "title": "Cột K chỉ có xuống dòng",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_126",
+    "wave": "W3",
+    "title": "Cột K chỉ có NBSP",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_127",
+    "wave": "W1",
+    "title": "Bỏ trống cột L",
+    "kb": "KB_IMP_C01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_128",
+    "wave": "W3",
+    "title": "Cột L chỉ có dấu cách",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_129",
+    "wave": "W3",
+    "title": "Cột L chỉ có Tab",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_130",
+    "wave": "W3",
+    "title": "Cột L chỉ có xuống dòng",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_131",
+    "wave": "W3",
+    "title": "Cột L chỉ có NBSP",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_132",
+    "wave": "W3",
+    "title": "Bỏ trống cột S",
+    "kb": "KB_IMP_C01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_133",
+    "wave": "W3",
+    "title": "Cột S chỉ có dấu cách",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_134",
+    "wave": "W3",
+    "title": "Cột S chỉ có Tab",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_135",
+    "wave": "W3",
+    "title": "Cột S chỉ có xuống dòng",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_136",
+    "wave": "W3",
+    "title": "Cột S chỉ có NBSP",
+    "kb": "KB_IMP_C04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_137",
+    "wave": "W3",
+    "title": "Bỏ trống F và G trên cùng dòng",
+    "kb": "KB_IMP_C02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_138",
+    "wave": "W3",
+    "title": "Bỏ trống I, K và L trên cùng dòng",
+    "kb": "KB_IMP_C02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_139",
+    "wave": "W3",
+    "title": "Bỏ trống cả sáu cột bắt buộc",
+    "kb": "KB_IMP_C03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_140",
+    "wave": "W3",
+    "title": "Cột L chứa -",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_141",
+    "wave": "W3",
+    "title": "Cột L chứa N/A",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_142",
+    "wave": "W3",
+    "title": "Cột L chứa null",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_143",
+    "wave": "W3",
+    "title": "Cột L chứa NULL",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_144",
+    "wave": "W3",
+    "title": "Cột L chứa undefined",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_145",
+    "wave": "W3",
+    "title": "Cột L chứa 0",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_146",
+    "wave": "W3",
+    "title": "Cột L chứa .",
+    "kb": "KB_IMP_C05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_147",
+    "wave": "W3",
+    "title": "Một dòng thiếu nhiều trường bắt buộc",
+    "kb": "KB_IMP_C06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_148",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_149",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_150",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_151",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_152",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_153",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_154",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_155",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_156",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột B bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_157",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột B bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_158",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_159",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_160",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_161",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_162",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_163",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_164",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_165",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_166",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột E bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_167",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột E bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_168",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_169",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_170",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_171",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_172",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_173",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_174",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_175",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_176",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột H bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_177",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột H bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_178",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_179",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_180",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_181",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_182",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_183",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_184",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_185",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_186",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột L bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_187",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột L bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_188",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_189",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_190",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_191",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_192",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_193",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_194",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_195",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_196",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột M bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_197",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột M bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_198",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_199",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_200",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_201",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_202",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_203",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_204",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_205",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_206",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột N bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_207",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột N bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_208",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_209",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_210",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_211",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_212",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_213",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_214",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_215",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_216",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột O bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_217",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột O bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_218",
+    "wave": "W4",
+    "title": "Đo độ dài 1 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_219",
+    "wave": "W4",
+    "title": "Đo độ dài 255 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_220",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_221",
+    "wave": "W4",
+    "title": "Đo độ dài 500 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_222",
+    "wave": "W4",
+    "title": "Đo độ dài 1000 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_223",
+    "wave": "W4",
+    "title": "Đo độ dài 2000 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_224",
+    "wave": "W4",
+    "title": "Đo độ dài 4000 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_225",
+    "wave": "W4",
+    "title": "Đo độ dài 4001 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_226",
+    "wave": "W4",
+    "title": "Đo độ dài 32767 tại cột R bằng tiếng Việt có dấu",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_227",
+    "wave": "W4",
+    "title": "Đo độ dài 256 tại cột R bằng emoji",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_228",
+    "wave": "W4",
+    "title": "Đo nội dung kiến nghị dài 10000 ký tự",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_229",
+    "wave": "W4",
+    "title": "Cột L dài 0 ký tự đã nằm ở case bỏ trống",
+    "kb": "KB_IMP_D01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_230",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột A",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_231",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột B",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_232",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột C",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_233",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột D",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_234",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột E",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_235",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột F",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_236",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột G",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_237",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột H",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_238",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột I",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_239",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột J",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_240",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột K",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_241",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột L",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_242",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột M",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_243",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột N",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_244",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột O",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_245",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột P",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_246",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột Q",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_247",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột R",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_248",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột S",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_249",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột T",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_250",
+    "wave": "W4",
+    "title": "Kiểu ô lệch tại cột U",
+    "kb": "KB_IMP_D02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_251",
+    "wave": "W4",
+    "title": "Điện thoại và email để trống",
+    "kb": "KB_IMP_D03",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_252",
+    "wave": "W4",
+    "title": "Điện thoại 10 số đầu 03",
+    "kb": "KB_IMP_D04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_253",
+    "wave": "W4",
+    "title": "Điện thoại 10 số đầu 05",
+    "kb": "KB_IMP_D04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_254",
+    "wave": "W4",
+    "title": "Điện thoại 10 số đầu 07",
+    "kb": "KB_IMP_D04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_255",
+    "wave": "W4",
+    "title": "Điện thoại 10 số đầu 08",
+    "kb": "KB_IMP_D04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_256",
+    "wave": "W4",
+    "title": "Điện thoại 10 số đầu 09",
+    "kb": "KB_IMP_D04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_257",
+    "wave": "W4",
+    "title": "Điện thoại 8 số",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_258",
+    "wave": "W4",
+    "title": "Điện thoại 9 số",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_259",
+    "wave": "W4",
+    "title": "Điện thoại 11 số",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_260",
+    "wave": "W4",
+    "title": "Điện thoại 12 số",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_261",
+    "wave": "W4",
+    "title": "Điện thoại có chữ",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_262",
+    "wave": "W4",
+    "title": "Điện thoại +84",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_263",
+    "wave": "W4",
+    "title": "Điện thoại 84",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_264",
+    "wave": "W4",
+    "title": "Điện thoại có dấu cách",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_265",
+    "wave": "W4",
+    "title": "Điện thoại có gạch",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_266",
+    "wave": "W4",
+    "title": "Điện thoại có chấm",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_267",
+    "wave": "W4",
+    "title": "Điện thoại nhiều số",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_268",
+    "wave": "W4",
+    "title": "Điện thoại số bàn 11 số",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_269",
+    "wave": "W4",
+    "title": "Điện thoại toàn số 0",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_270",
+    "wave": "W4",
+    "title": "Điện thoại chữ số Ả Rập",
+    "kb": "KB_IMP_D05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_271",
+    "wave": "W4",
+    "title": "Điện thoại mất số 0 đầu do ô kiểu Number",
+    "kb": "KB_IMP_D06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_272",
+    "wave": "W4",
+    "title": "Email thiếu @",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_273",
+    "wave": "W4",
+    "title": "Email thiếu domain",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_274",
+    "wave": "W4",
+    "title": "Email hai @",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_275",
+    "wave": "W4",
+    "title": "Email có khoảng trắng",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_276",
+    "wave": "W4",
+    "title": "Email có dấu phẩy",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_277",
+    "wave": "W4",
+    "title": "Email nhiều email",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_278",
+    "wave": "W4",
+    "title": "Email chữ hoa",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_279",
+    "wave": "W4",
+    "title": "Email có dấu tiếng Việt",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_280",
+    "wave": "W4",
+    "title": "Email dạng a@b",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_281",
+    "wave": "W4",
+    "title": "Email dạng a@b.c",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_282",
+    "wave": "W4",
+    "title": "Email bắt đầu bằng dấu chấm",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_283",
+    "wave": "W4",
+    "title": "Email dài hơn 254 ký tự",
+    "kb": "KB_IMP_D07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_284",
+    "wave": "W4",
+    "title": "Tiếng Việt dạng NFC",
+    "kb": "KB_IMP_D08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_285",
+    "wave": "W4",
+    "title": "Tiếng Việt dạng NFD",
+    "kb": "KB_IMP_D08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_286",
+    "wave": "W4",
+    "title": "Nội dung có emoji",
+    "kb": "KB_IMP_D09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_287",
+    "wave": "W4",
+    "title": "Nội dung có chữ Ả Rập",
+    "kb": "KB_IMP_D09",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_288",
+    "wave": "W4",
+    "title": "Nội dung có ký tự full-width",
+    "kb": "KB_IMP_D09",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_289",
+    "wave": "W4",
+    "title": "Nội dung có zero-width space",
+    "kb": "KB_IMP_D09",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_290",
+    "wave": "W4",
+    "title": "Nội dung có xuống dòng trong ô",
+    "kb": "KB_IMP_D10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_291",
+    "wave": "W4",
+    "title": "Nội dung có ký tự điều khiển",
+    "kb": "KB_IMP_D10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_292",
+    "wave": "W4",
+    "title": "Nội dung có null byte",
+    "kb": "KB_IMP_D10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_293",
+    "wave": "W1",
+    "title": "Nội dung chứa script",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_294",
+    "wave": "W4",
+    "title": "Nội dung chứa img onerror",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_295",
+    "wave": "W4",
+    "title": "Nội dung chứa SQL OR",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_296",
+    "wave": "W4",
+    "title": "Nội dung chứa SQL DROP",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_297",
+    "wave": "W4",
+    "title": "Nội dung chứa template dollar",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_298",
+    "wave": "W4",
+    "title": "Nội dung chứa template ngoặc",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_299",
+    "wave": "W4",
+    "title": "Nội dung chứa path",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_300",
+    "wave": "W4",
+    "title": "Nội dung chứa null byte dạng %00",
+    "kb": "KB_IMP_D11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_301",
+    "wave": "W4",
+    "title": "Nội dung bắt đầu bằng ký tự công thức: =HYPERLINK(\"http://x\")",
+    "kb": "KB_IMP_D12",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_302",
+    "wave": "W4",
+    "title": "Nội dung bắt đầu bằng ký tự công thức: =cmd|' /C calc'!A0",
+    "kb": "KB_IMP_D12",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_303",
+    "wave": "W4",
+    "title": "Nội dung bắt đầu bằng ký tự công thức: +QA-AUTOTEST",
+    "kb": "KB_IMP_D12",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_304",
+    "wave": "W4",
+    "title": "Nội dung bắt đầu bằng ký tự công thức: -QA-AUTOTEST",
+    "kb": "KB_IMP_D12",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_305",
+    "wave": "W4",
+    "title": "Nội dung bắt đầu bằng ký tự công thức: @QA-AUTOTEST",
+    "kb": "KB_IMP_D12",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_306",
+    "wave": "W4",
+    "title": "Nội dung bắt đầu bằng ký tự công thức: =1+1",
+    "kb": "KB_IMP_D12",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_307",
+    "wave": "W4",
+    "title": "Ô có ghi chú",
+    "kb": "KB_IMP_D13",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_308",
+    "wave": "W4",
+    "title": "Ô có hyperlink",
+    "kb": "KB_IMP_D13",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_309",
+    "wave": "W4",
+    "title": "Ảnh đè lên ô dữ liệu",
+    "kb": "KB_IMP_D13",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_310",
+    "wave": "W4",
+    "title": "Đối tượng có khoảng trắng đầu cuối",
+    "kb": "KB_IMP_D14",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_311",
+    "wave": "W4",
+    "title": "Đối tượng có khoảng trắng đôi ở giữa",
+    "kb": "KB_IMP_D14",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_312",
+    "wave": "W4",
+    "title": "Tên có khoảng trắng đầu cuối",
+    "kb": "KB_IMP_D14",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_313",
+    "wave": "W4",
+    "title": "STT trùng",
+    "kb": "KB_IMP_D15",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_314",
+    "wave": "W4",
+    "title": "STT chữ",
+    "kb": "KB_IMP_D15",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_315",
+    "wave": "W4",
+    "title": "STT số 0",
+    "kb": "KB_IMP_D15",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_316",
+    "wave": "W4",
+    "title": "STT số âm",
+    "kb": "KB_IMP_D15",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_317",
+    "wave": "W4",
+    "title": "STT rỗng",
+    "kb": "KB_IMP_D15",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_318",
+    "wave": "W4",
+    "title": "STT thập phân",
+    "kb": "KB_IMP_D15",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_319",
+    "wave": "W4",
+    "title": "Các cột không bắt buộc có nội dung",
+    "kb": "KB_IMP_D16",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_320",
+    "wave": "W4",
+    "title": "Các cột không bắt buộc để trống",
+    "kb": "KB_IMP_D16",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_321",
+    "wave": "W4",
+    "title": "Số văn bản trả lời có giá trị",
+    "kb": "KB_IMP_D17",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_322",
+    "wave": "W4",
+    "title": "Số văn bản trả lời để trống",
+    "kb": "KB_IMP_D17",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_323",
+    "wave": "W5",
+    "title": "Ngày dạng text YYYY-MM-DD",
+    "kb": "KB_IMP_E01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_324",
+    "wave": "W5",
+    "title": "Ngày kiểu Date thật",
+    "kb": "KB_IMP_E02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_325",
+    "wave": "W5",
+    "title": "Ngày dạng text DD/MM/YYYY",
+    "kb": "KB_IMP_E03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_326",
+    "wave": "W5",
+    "title": "Ngày mơ hồ 03/04/2026",
+    "kb": "KB_IMP_E04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_327",
+    "wave": "W5",
+    "title": "Ngày dạng số 46000",
+    "kb": "KB_IMP_E05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_328",
+    "wave": "W1",
+    "title": "Ngày không tồn tại 31/04/2026",
+    "kb": "KB_IMP_E06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_329",
+    "wave": "W5",
+    "title": "Ngày không tồn tại 30/02/2026",
+    "kb": "KB_IMP_E06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_330",
+    "wave": "W5",
+    "title": "Ngày không tồn tại 29/02/2025",
+    "kb": "KB_IMP_E06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_331",
+    "wave": "W5",
+    "title": "Ngày không tồn tại 00/00/0000",
+    "kb": "KB_IMP_E06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_332",
+    "wave": "W5",
+    "title": "Ngày không tồn tại 2026-13-45",
+    "kb": "KB_IMP_E06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_333",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận sau ngày máy chủ",
+    "kb": "KB_IMP_E07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_334",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận đúng ngày máy chủ",
+    "kb": "KB_IMP_E08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_335",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận trước ngày máy chủ một ngày",
+    "kb": "KB_IMP_E08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_336",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận -1",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_337",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận 0",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_338",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận 1/1/1900",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_339",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận 1899-12-31",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_340",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận 9999-12-31",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_341",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận 10/04/26",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_342",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận 10-04-2026",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_343",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận April 10",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_344",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận hôm nay",
+    "kb": "KB_IMP_E09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_345",
+    "wave": "W5",
+    "title": "Ngày nộp nhỏ hơn ngày tiếp nhận",
+    "kb": "KB_IMP_E10",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_346",
+    "wave": "W5",
+    "title": "Ngày nộp bằng ngày tiếp nhận",
+    "kb": "KB_IMP_E11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_347",
+    "wave": "W5",
+    "title": "Ngày nộp sau ngày tiếp nhận một ngày",
+    "kb": "KB_IMP_E11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_348",
+    "wave": "W5",
+    "title": "Ngày nộp ở tương lai",
+    "kb": "KB_IMP_E12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_349",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận kèm giờ 00:00",
+    "kb": "KB_IMP_E13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_350",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận kèm giờ 00:30",
+    "kb": "KB_IMP_E13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_351",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận kèm giờ 23:30",
+    "kb": "KB_IMP_E13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_352",
+    "wave": "W5",
+    "title": "Ngày tiếp nhận kèm giờ 23:59:59",
+    "kb": "KB_IMP_E13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_353",
+    "wave": "W5",
+    "title": "Ngày serial có phần thập phân",
+    "kb": "KB_IMP_E13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_354",
+    "wave": "W5",
+    "title": "Có ngày nộp nhưng ngày tiếp nhận trống",
+    "kb": "KB_IMP_E14",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_355",
+    "wave": "W5",
+    "title": "Có ngày nộp nhưng không có nội dung trả lời",
+    "kb": "KB_IMP_E14",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_356",
+    "wave": "W6",
+    "title": "Nguồn hợp lệ: Tiếp xúc cử tri (TXCT)",
+    "kb": "KB_IMP_F01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_357",
+    "wave": "W6",
+    "title": "Nguồn hợp lệ: Công dân gửi trực tiếp",
+    "kb": "KB_IMP_F01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_358",
+    "wave": "W6",
+    "title": "Nguồn hợp lệ: Cơ quan chuyển đến",
+    "kb": "KB_IMP_F01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_359",
+    "wave": "W6",
+    "title": "Nguồn hợp lệ: Báo cáo chuyên đề",
+    "kb": "KB_IMP_F01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_360",
+    "wave": "W6",
+    "title": "Nguồn hợp lệ: Khác",
+    "kb": "KB_IMP_F01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_361",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Mới tiếp nhận",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_362",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Đang xử lý tại xã/phường",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_363",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Đã giải quyết tại xã/phường",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_364",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: MTTQ tỉnh tiếp nhận",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_365",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Đã nộp lên HĐND tỉnh",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_366",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Đã trình UBND tỉnh",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_367",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Đã giao sở/ngành",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_368",
+    "wave": "W6",
+    "title": "Tình trạng hợp lệ: Đã trình trung ương",
+    "kb": "KB_IMP_F02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_369",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Nông dân",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_370",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Công nhân",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_371",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Cán bộ công chức viên chức",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_372",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Thanh niên",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_373",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Phụ nữ",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_374",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Người cao tuổi",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_375",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Cựu chiến binh",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_376",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Doanh nghiệp/HTX",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_377",
+    "wave": "W6",
+    "title": "Đối tượng hợp lệ: Cử tri",
+    "kb": "KB_IMP_F03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_378",
+    "wave": "W6",
+    "title": "Công khai Dashboard hợp lệ: Có",
+    "kb": "KB_IMP_F04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_379",
+    "wave": "W6",
+    "title": "Công khai Dashboard hợp lệ: Không",
+    "kb": "KB_IMP_F04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_380",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV00 - Chưa phân loại",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_381",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV01 - Sản xuất nông, lâm nghiệp và xây dựng nông thôn mới",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_382",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV02 - Công nghiệp – Xây dựng",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_383",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV03 - Thương mại – Dịch vụ",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_384",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV04 - Cải cách hành chính; cải thiện, nâng cao năng lực cạnh tranh và khuyến khích phát triển kinh tế tư nhân, kinh tế tập thể",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_385",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV05 - Quản lý, điều hành ngân sách, tài sản công, hoạt động tín dụng",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_386",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV06 - Quy hoạch, đầu tư kết cấu hạ tầng giao thông, hạ tầng đô thị, hạ tầng khu kinh tế, khu công nghiệp",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_387",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV07 - Lao động, việc làm, giảm nghèo và an sinh xã hội",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_388",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV08 - Y tế, chăm sóc sức khỏe Nhân dân",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_389",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV09 - Giáo dục – Đào tạo",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_390",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV10 - Khoa học công nghệ và thông tin",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_391",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV11 - Văn hóa, thể thao, du lịch và truyền thông",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_392",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV12 - Dân tộc, tôn giáo",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_393",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV13 - Nội vụ, thanh tra, tư pháp",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_394",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV14 - Quản lý tài nguyên, môi trường; phòng chống thiên tai, ứng phó với biến đổi khí hậu",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_395",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV15 - Đối ngoại, Quốc phòng – An ninh và trật tự an toàn xã hội",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_396",
+    "wave": "W6",
+    "title": "Lĩnh vực hợp lệ: LV16 - Khác",
+    "kb": "KB_IMP_F05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_397",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Phường Nùng Trí Cao",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_398",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Phường Thục Phán",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_399",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Phường Tân Giang",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_400",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Bạch Đằng",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_401",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Bảo Lâm",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_402",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Bảo Lạc",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_403",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Bế Văn Đàn",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_404",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Ca Thành",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_405",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Canh Tân",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_406",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Cô Ba",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_407",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Cần Yên",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_408",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Cốc Pàng",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_409",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Huy Giáp",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_410",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Hà Quảng",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_411",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Hòa An",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_412",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Hưng Đạo",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_413",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Hạ Lang",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_414",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Hạnh Phúc",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_415",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Khánh Xuân",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_416",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Kim Đồng",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_417",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Lý Bôn",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_418",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Lý Quốc",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_419",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Lũng Nặm",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_420",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Minh Khai",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_421",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Minh Tâm",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_422",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Nam Quang",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_423",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Nam Tuấn",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_424",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Nguyên Bình",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_425",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Nguyễn Huệ",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_426",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Phan Thanh",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_427",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Phục Hòa",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_428",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Quang Hán",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_429",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Quang Long",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_430",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Quang Trung",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_431",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Quảng Lâm",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_432",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Quảng Uyên",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_433",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Sơn Lộ",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_434",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Tam Kim",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_435",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Thanh Long",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_436",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Thành Công",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_437",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Thông Nông",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_438",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Thạch An",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_439",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Trà Lĩnh",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_440",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Trùng Khánh",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_441",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Trường Hà",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_442",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Tĩnh Túc",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_443",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Tổng Cọt",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_444",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Vinh Quý",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_445",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Xuân Trường",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_446",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Yên Thổ",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_447",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Đoài Dương",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_448",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Đàm Thủy",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_449",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Đình Phong",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_450",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Đông Khê",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_451",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Độc Lập",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_452",
+    "wave": "W6",
+    "title": "Xã/phường hợp lệ: Ủy ban MTTQ Việt Nam Xã Đức Long",
+    "kb": "KB_IMP_F06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_453",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND tỉnh Cao Bằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_454",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam tỉnh Cao Bằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_455",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ban Quản lý Khu kinh tế tỉnh Cao Bằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_456",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Bộ Chỉ huy Quân sự tỉnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_457",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Công an tỉnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_458",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Công Thương",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_459",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Dân tộc và Tôn giáo",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_460",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Giáo dục và Đào tạo",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_461",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Khoa học và Công nghệ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_462",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Ngoại vụ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_463",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Nông nghiệp và Môi trường",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_464",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Nội vụ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_465",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Tài chính",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_466",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Tư pháp",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_467",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Văn hoá, Thể thao và Du lịch",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_468",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Xây dựng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_469",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Sở Y tế",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_470",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Thanh tra tỉnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_471",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Thi hành án dân sự tỉnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_472",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Văn phòng UBND tỉnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_473",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND tỉnh Cao Bằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_474",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Phường Nùng Trí Cao",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_475",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Phường Thục Phán",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_476",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Phường Tân Giang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_477",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Bạch Đằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_478",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Bảo Lâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_479",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Bảo Lạc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_480",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Bế Văn Đàn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_481",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Ca Thành",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_482",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Canh Tân",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_483",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Cô Ba",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_484",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Cần Yên",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_485",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Cốc Pàng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_486",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Huy Giáp",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_487",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Hà Quảng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_488",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Hòa An",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_489",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Hưng Đạo",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_490",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Hạ Lang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_491",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Hạnh Phúc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_492",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Khánh Xuân",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_493",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Kim Đồng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_494",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Lý Bôn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_495",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Lý Quốc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_496",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Lũng Nặm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_497",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Minh Khai",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_498",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Minh Tâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_499",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Nam Quang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_500",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Nam Tuấn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_501",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Nguyên Bình",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_502",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Nguyễn Huệ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_503",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Phan Thanh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_504",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Phục Hòa",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_505",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Quang Hán",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_506",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Quang Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_507",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Quang Trung",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_508",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Quảng Lâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_509",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Quảng Uyên",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_510",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Sơn Lộ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_511",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Tam Kim",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_512",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Thanh Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_513",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Thành Công",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_514",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Thông Nông",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_515",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Thạch An",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_516",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Trà Lĩnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_517",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Trùng Khánh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_518",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Trường Hà",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_519",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Tĩnh Túc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_520",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Tổng Cọt",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_521",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Vinh Quý",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_522",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Xuân Trường",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_523",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Yên Thổ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_524",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Đoài Dương",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_525",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Đàm Thủy",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_526",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Đình Phong",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_527",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Đông Khê",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_528",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Độc Lập",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_529",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: HĐND Xã Đức Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_530",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Phường Nùng Trí Cao",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_531",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Phường Thục Phán",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_532",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Phường Tân Giang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_533",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Bạch Đằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_534",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Bảo Lâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_535",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Bảo Lạc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_536",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Bế Văn Đàn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_537",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Ca Thành",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_538",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Canh Tân",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_539",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Cô Ba",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_540",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Cần Yên",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_541",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Cốc Pàng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_542",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Huy Giáp",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_543",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Hà Quảng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_544",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Hòa An",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_545",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Hưng Đạo",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_546",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Hạ Lang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_547",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Hạnh Phúc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_548",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Khánh Xuân",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_549",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Kim Đồng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_550",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Lý Bôn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_551",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Lý Quốc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_552",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Lũng Nặm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_553",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Minh Khai",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_554",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Minh Tâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_555",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Nam Quang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_556",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Nam Tuấn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_557",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Nguyên Bình",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_558",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Nguyễn Huệ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_559",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Phan Thanh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_560",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Phục Hòa",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_561",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Quang Hán",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_562",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Quang Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_563",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Quang Trung",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_564",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Quảng Lâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_565",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Quảng Uyên",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_566",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Sơn Lộ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_567",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Tam Kim",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_568",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Thanh Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_569",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Thành Công",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_570",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Thông Nông",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_571",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Thạch An",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_572",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Trà Lĩnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_573",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Trùng Khánh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_574",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Trường Hà",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_575",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Tĩnh Túc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_576",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Tổng Cọt",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_577",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Vinh Quý",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_578",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Xuân Trường",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_579",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Yên Thổ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_580",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Đoài Dương",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_581",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Đàm Thủy",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_582",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Đình Phong",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_583",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Đông Khê",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_584",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Độc Lập",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_585",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: Ủy ban MTTQ Việt Nam Xã Đức Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_586",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Phường Nùng Trí Cao",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_587",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Phường Thục Phán",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_588",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Phường Tân Giang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_589",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Bạch Đằng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_590",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Bảo Lâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_591",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Bảo Lạc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_592",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Bế Văn Đàn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_593",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Ca Thành",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_594",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Canh Tân",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_595",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Cô Ba",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_596",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Cần Yên",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_597",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Cốc Pàng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_598",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Huy Giáp",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_599",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Hà Quảng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_600",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Hòa An",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_601",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Hưng Đạo",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_602",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Hạ Lang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_603",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Hạnh Phúc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_604",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Khánh Xuân",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_605",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Kim Đồng",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_606",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Lý Bôn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_607",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Lý Quốc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_608",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Lũng Nặm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_609",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Minh Khai",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_610",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Minh Tâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_611",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Nam Quang",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_612",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Nam Tuấn",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_613",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Nguyên Bình",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_614",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Nguyễn Huệ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_615",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Phan Thanh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_616",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Phục Hòa",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_617",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Quang Hán",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_618",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Quang Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_619",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Quang Trung",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_620",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Quảng Lâm",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_621",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Quảng Uyên",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_622",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Sơn Lộ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_623",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Tam Kim",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_624",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Thanh Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_625",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Thành Công",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_626",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Thông Nông",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_627",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Thạch An",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_628",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Trà Lĩnh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_629",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Trùng Khánh",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_630",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Trường Hà",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_631",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Tĩnh Túc",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_632",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Tổng Cọt",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_633",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Vinh Quý",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_634",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Xuân Trường",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_635",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Yên Thổ",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_636",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Đoài Dương",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_637",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Đàm Thủy",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_638",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Đình Phong",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_639",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Đông Khê",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_640",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Độc Lập",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_641",
+    "wave": "W6",
+    "title": "Đơn vị xử lý chính hợp lệ: UBND Xã Đức Long",
+    "kb": "KB_IMP_F07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_642",
+    "wave": "W6",
+    "title": "Đối tượng viết thường",
+    "kb": "KB_IMP_F08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_643",
+    "wave": "W6",
+    "title": "Nguồn viết thường",
+    "kb": "KB_IMP_F08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_644",
+    "wave": "W6",
+    "title": "Đối tượng thiếu dấu tiếng Việt",
+    "kb": "KB_IMP_F09",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_645",
+    "wave": "W6",
+    "title": "Nguồn không có trong danh mục",
+    "kb": "KB_IMP_F10",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_646",
+    "wave": "W6",
+    "title": "Tình trạng gần giống nhưng sai một ký tự",
+    "kb": "KB_IMP_F10",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_647",
+    "wave": "W6",
+    "title": "Lĩnh vực không có trong danh mục",
+    "kb": "KB_IMP_F10",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_648",
+    "wave": "W6",
+    "title": "Lĩnh vực a - a",
+    "kb": "KB_IMP_F11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_649",
+    "wave": "W6",
+    "title": "Lĩnh vực aaa - aaa",
+    "kb": "KB_IMP_F11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_650",
+    "wave": "W6",
+    "title": "Tên đơn vị trùng nếu danh mục lúc chạy có tên trùng",
+    "kb": "KB_IMP_F12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_651",
+    "wave": "W6",
+    "title": "Import mẫu đã tải trước khi danh mục đổi",
+    "kb": "KB_IMP_F13",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_652",
+    "wave": "W6",
+    "title": "Mẫu công nhân;phụ nữ viết thường",
+    "kb": "KB_IMP_F14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_653",
+    "wave": "W6",
+    "title": "Mẫu nông dân viết thường",
+    "kb": "KB_IMP_F14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_654",
+    "wave": "W6",
+    "title": "Mẫu Người cao tuổi;cựu chiến binh",
+    "kb": "KB_IMP_F14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_655",
+    "wave": "W6",
+    "title": "Xã/phường HĐND Phường Thục Phán",
+    "kb": "KB_IMP_F14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_656",
+    "wave": "W6",
+    "title": "Đơn vị phối hợp Sở Tài nguyên và Môi trường Cao Bằng",
+    "kb": "KB_IMP_F14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_657",
+    "wave": "W6",
+    "title": "Lĩnh vực CHƯA PHÂN LOẠI",
+    "kb": "KB_IMP_F15",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_658",
+    "wave": "W6",
+    "title": "Lĩnh vực tên viết hoa không kèm mã",
+    "kb": "KB_IMP_F15",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_659",
+    "wave": "W6",
+    "title": "Biến thể lĩnh vực LV00",
+    "kb": "KB_IMP_F16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_660",
+    "wave": "W6",
+    "title": "Biến thể lĩnh vực Chưa phân loại",
+    "kb": "KB_IMP_F16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_661",
+    "wave": "W6",
+    "title": "Biến thể lĩnh vực CHƯA PHÂN LOẠI",
+    "kb": "KB_IMP_F16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_662",
+    "wave": "W6",
+    "title": "Biến thể lĩnh vực chưa phân loại",
+    "kb": "KB_IMP_F16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_663",
+    "wave": "W6",
+    "title": "Biến thể lĩnh vực LV00 -  Chưa phân loại",
+    "kb": "KB_IMP_F16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_664",
+    "wave": "W6",
+    "title": "Lĩnh vực LV04 có dấu phẩy và chấm phẩy",
+    "kb": "KB_IMP_F17",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_665",
+    "wave": "W6",
+    "title": "Lĩnh vực LV14 có dấu phẩy và chấm phẩy",
+    "kb": "KB_IMP_F17",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_666",
+    "wave": "W6",
+    "title": "Ghi mã TXCT tại cột G",
+    "kb": "KB_IMP_F18",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_667",
+    "wave": "W6",
+    "title": "Ghi mã LV01 tại cột K",
+    "kb": "KB_IMP_F18",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_668",
+    "wave": "W6",
+    "title": "Ghi mã LV00 tại cột K",
+    "kb": "KB_IMP_F18",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_669",
+    "wave": "W6",
+    "title": "Ghi mã NEW tại cột S",
+    "kb": "KB_IMP_F18",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_670",
+    "wave": "W6",
+    "title": "Công khai Dashboard = Yes",
+    "kb": "KB_IMP_F19",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_671",
+    "wave": "W6",
+    "title": "Công khai Dashboard = 1",
+    "kb": "KB_IMP_F19",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_672",
+    "wave": "W6",
+    "title": "Công khai Dashboard = true",
+    "kb": "KB_IMP_F19",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_673",
+    "wave": "W6",
+    "title": "Công khai Dashboard = có ",
+    "kb": "KB_IMP_F19",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_674",
+    "wave": "W6",
+    "title": "Công khai Dashboard = CÓ",
+    "kb": "KB_IMP_F19",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_675",
+    "wave": "W6",
+    "title": "Giá trị giả thêm vào sheet DanhMuc",
+    "kb": "KB_IMP_F20",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_676",
+    "wave": "W6",
+    "title": "Mẫu production không chứa a - a",
+    "kb": "KB_IMP_F21",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_677",
+    "wave": "W6",
+    "title": "Đơn vị có hậu tố: Sở Tài chính Cao Bằng",
+    "kb": "KB_IMP_F22",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_678",
+    "wave": "W6",
+    "title": "Đơn vị có hậu tố: Sở Xây dựng Cao Bằng",
+    "kb": "KB_IMP_F22",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_679",
+    "wave": "W6",
+    "title": "Đơn vị có hậu tố: Sở Nội vụ Cao Bằng",
+    "kb": "KB_IMP_F22",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_680",
+    "wave": "W6",
+    "title": "Đơn vị có hậu tố: Sở Tài nguyên và Môi trường Cao Bằng",
+    "kb": "KB_IMP_F22",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_681",
+    "wave": "W6",
+    "title": "Sao chép 5 dòng mẫu sang sheet import",
+    "kb": "KB_IMP_F23",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_682",
+    "wave": "W6",
+    "title": "STT và ngày dạng chuỗi như mẫu",
+    "kb": "KB_IMP_F24",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_683",
+    "wave": "W7",
+    "title": "Một đối tượng và một đơn vị phối hợp",
+    "kb": "KB_IMP_G01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_684",
+    "wave": "W7",
+    "title": "Nhiều đối tượng cách nhau bằng dấu chấm phẩy không có khoảng trắng",
+    "kb": "KB_IMP_G02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_685",
+    "wave": "W7",
+    "title": "Nhiều đơn vị phối hợp cách nhau bằng dấu chấm phẩy có khoảng trắng",
+    "kb": "KB_IMP_G03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_686",
+    "wave": "W7",
+    "title": "Nhiều đối tượng cách nhau bằng dấu phẩy",
+    "kb": "KB_IMP_G04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_687",
+    "wave": "W7",
+    "title": "Nhiều đối tượng cách nhau bằng dấu gạch đứng",
+    "kb": "KB_IMP_G04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_688",
+    "wave": "W7",
+    "title": "Đối tượng bị lặp",
+    "kb": "KB_IMP_G05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_689",
+    "wave": "W7",
+    "title": "Một đối tượng đúng và một đối tượng sai",
+    "kb": "KB_IMP_G06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_690",
+    "wave": "W7",
+    "title": "Đối tượng cắt cụt phụ n",
+    "kb": "KB_IMP_G07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_691",
+    "wave": "W7",
+    "title": "Hai dấu chấm phẩy liên tiếp",
+    "kb": "KB_IMP_G08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_692",
+    "wave": "W7",
+    "title": "Dấu chấm phẩy ở đầu",
+    "kb": "KB_IMP_G08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_693",
+    "wave": "W7",
+    "title": "Dấu chấm phẩy ở cuối",
+    "kb": "KB_IMP_G08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_694",
+    "wave": "W7",
+    "title": "Nhiều đối tượng cách nhau bằng dấu gạch chéo",
+    "kb": "KB_IMP_G09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_695",
+    "wave": "W7",
+    "title": "Nhiều đối tượng cách nhau bằng xuống dòng",
+    "kb": "KB_IMP_G09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_696",
+    "wave": "W7",
+    "title": "Cả 9 đối tượng trong một ô",
+    "kb": "KB_IMP_G10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_697",
+    "wave": "W7",
+    "title": "50 đơn vị phối hợp trong một ô",
+    "kb": "KB_IMP_G10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_698",
+    "wave": "W7",
+    "title": "Ô phối hợp rất dài",
+    "kb": "KB_IMP_G10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_699",
+    "wave": "W7",
+    "title": "Đơn vị phối hợp trùng đơn vị xử lý chính",
+    "kb": "KB_IMP_G11",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_700",
+    "wave": "W1",
+    "title": "Luồng thành công tình trạng Mới tiếp nhận",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_701",
+    "wave": "W7",
+    "title": "Luồng thành công tình trạng Đang xử lý tại xã/phường",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_702",
+    "wave": "W1",
+    "title": "Luồng thành công tình trạng Đã giải quyết tại xã/phường",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_703",
+    "wave": "W7",
+    "title": "Luồng thành công tình trạng MTTQ tỉnh tiếp nhận",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_704",
+    "wave": "W7",
+    "title": "Luồng thành công tình trạng Đã nộp lên HĐND tỉnh",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_705",
+    "wave": "W7",
+    "title": "Luồng thành công tình trạng Đã trình UBND tỉnh",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_706",
+    "wave": "W1",
+    "title": "Luồng thành công tình trạng Đã giao sở/ngành",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_707",
+    "wave": "W7",
+    "title": "Luồng thành công tình trạng Đã trình trung ương",
+    "kb": "KB_IMP_H01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_708",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu N",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_709",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu O",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_710",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu P",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_711",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu N và O",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_712",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu N và P",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_713",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu O và P",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_714",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường thiếu N, O và P",
+    "kb": "KB_IMP_H02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_715",
+    "wave": "W7",
+    "title": "Mới tiếp nhận nhưng có kết quả, số văn bản và ngày nộp",
+    "kb": "KB_IMP_H03",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_716",
+    "wave": "W7",
+    "title": "Đã giao sở/ngành để trống đơn vị xử lý chính",
+    "kb": "KB_IMP_H04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_717",
+    "wave": "W7",
+    "title": "Đã giao sở/ngành có đơn vị xử lý chính",
+    "kb": "KB_IMP_H04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_718",
+    "wave": "W7",
+    "title": "Đã trình UBND tỉnh để trống đơn vị xử lý chính",
+    "kb": "KB_IMP_H05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_719",
+    "wave": "W7",
+    "title": "Đã trình UBND tỉnh có đơn vị xử lý chính",
+    "kb": "KB_IMP_H05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_720",
+    "wave": "W7",
+    "title": "Đã trình trung ương để trống đơn vị xử lý chính",
+    "kb": "KB_IMP_H05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_721",
+    "wave": "W7",
+    "title": "Đã trình trung ương có đơn vị xử lý chính",
+    "kb": "KB_IMP_H05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_722",
+    "wave": "W7",
+    "title": "Đã nộp lên HĐND tỉnh để trống đơn vị xử lý chính",
+    "kb": "KB_IMP_H06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_723",
+    "wave": "W7",
+    "title": "Mới tiếp nhận để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_724",
+    "wave": "W7",
+    "title": "Mới tiếp nhận để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_725",
+    "wave": "W7",
+    "title": "Đang xử lý tại xã/phường để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_726",
+    "wave": "W7",
+    "title": "Đang xử lý tại xã/phường để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_727",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_728",
+    "wave": "W7",
+    "title": "Đã giải quyết tại xã/phường để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_729",
+    "wave": "W7",
+    "title": "MTTQ tỉnh tiếp nhận để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_730",
+    "wave": "W7",
+    "title": "MTTQ tỉnh tiếp nhận để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_731",
+    "wave": "W7",
+    "title": "Đã nộp lên HĐND tỉnh để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_732",
+    "wave": "W7",
+    "title": "Đã nộp lên HĐND tỉnh để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_733",
+    "wave": "W7",
+    "title": "Đã trình UBND tỉnh để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_734",
+    "wave": "W7",
+    "title": "Đã trình UBND tỉnh để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_735",
+    "wave": "W7",
+    "title": "Đã giao sở/ngành để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_736",
+    "wave": "W7",
+    "title": "Đã giao sở/ngành để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_737",
+    "wave": "W7",
+    "title": "Đã trình trung ương để trống cột J",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_738",
+    "wave": "W7",
+    "title": "Đã trình trung ương để trống cột U",
+    "kb": "KB_IMP_H07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_739",
+    "wave": "W7",
+    "title": "Mới tiếp nhận đã có đủ kết quả",
+    "kb": "KB_IMP_H08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_740",
+    "wave": "W7",
+    "title": "Đang xử lý tại xã/phường để trống xã/phường thụ lý",
+    "kb": "KB_IMP_H09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_741",
+    "wave": "W7",
+    "title": "Địa chỉ và xã/phường thụ lý khác nhau",
+    "kb": "KB_IMP_H10",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_742",
+    "wave": "W7",
+    "title": "Nguồn TXCT và ghi chú nguồn trống",
+    "kb": "KB_IMP_H11",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_743",
+    "wave": "W7",
+    "title": "Đơn vị phối hợp toàn giá trị sai",
+    "kb": "KB_IMP_H12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_744",
+    "wave": "W7",
+    "title": "Có đơn vị xử lý chính khi trạng thái mới tiếp nhận",
+    "kb": "KB_IMP_H12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_745",
+    "wave": "W8",
+    "title": "File toàn dòng hợp lệ",
+    "kb": "KB_IMP_I01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_746",
+    "wave": "W8",
+    "title": "File toàn dòng lỗi",
+    "kb": "KB_IMP_I02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_747",
+    "wave": "W1",
+    "title": "File lẫn dòng hợp lệ và dòng lỗi",
+    "kb": "KB_IMP_I03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_748",
+    "wave": "W8",
+    "title": "Thông báo lỗi nêu số dòng thật",
+    "kb": "KB_IMP_I04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_749",
+    "wave": "W8",
+    "title": "Tải file lỗi nếu hệ thống có",
+    "kb": "KB_IMP_I05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_750",
+    "wave": "W8",
+    "title": "Tổng thành công, lỗi và bỏ qua",
+    "kb": "KB_IMP_I06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_751",
+    "wave": "W8",
+    "title": "Dòng lỗi không để lại dữ liệu nửa vời",
+    "kb": "KB_IMP_I07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_752",
+    "wave": "W8",
+    "title": "Sửa file lỗi rồi import lại",
+    "kb": "KB_IMP_I08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_753",
+    "wave": "W8",
+    "title": "Dòng lỗi sau dòng trống phải báo đúng dòng Excel",
+    "kb": "KB_IMP_I09",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_754",
+    "wave": "W8",
+    "title": "Nhiều dòng lỗi trong một file",
+    "kb": "KB_IMP_I10",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_755",
+    "wave": "W8",
+    "title": "Một dòng có nhiều lỗi",
+    "kb": "KB_IMP_I11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_756",
+    "wave": "W8",
+    "title": "Thông báo nhiều lỗi không lộ thông tin nội bộ",
+    "kb": "KB_IMP_I12",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_757",
+    "wave": "W8",
+    "title": "Sửa ô bắt buộc thành rỗng trên lưới xem trước",
+    "kb": "KB_IMP_I13",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_758",
+    "wave": "W8",
+    "title": "Sửa ngày sai trên lưới xem trước",
+    "kb": "KB_IMP_I13",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_759",
+    "wave": "W8",
+    "title": "Xóa một dòng trên lưới xem trước rồi lưu",
+    "kb": "KB_IMP_I14",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_760",
+    "wave": "W8",
+    "title": "Lưu hai lần liên tiếp cùng một lần xem trước",
+    "kb": "KB_IMP_I15",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_761",
+    "wave": "W8",
+    "title": "Xem trước rồi dừng, chưa lưu",
+    "kb": "KB_IMP_I16",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_762",
+    "wave": "W8",
+    "title": "Thông báo lỗi bằng tiếng Việt",
+    "kb": "KB_IMP_I17",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_763",
+    "wave": "W8",
+    "title": "Đối chiếu đủ 21 cột sau import",
+    "kb": "KB_IMP_J01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_764",
+    "wave": "W8",
+    "title": "Đối chiếu mã danh mục sau import",
+    "kb": "KB_IMP_J02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_765",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Mới tiếp nhận",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_766",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Đang xử lý tại xã/phường",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_767",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Đã giải quyết tại xã/phường",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_768",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng MTTQ tỉnh tiếp nhận",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_769",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Đã nộp lên HĐND tỉnh",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_770",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Đã trình UBND tỉnh",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_771",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Đã giao sở/ngành",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_772",
+    "wave": "W8",
+    "title": "Dữ liệu sau import của tình trạng Đã trình trung ương",
+    "kb": "KB_IMP_J03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_773",
+    "wave": "W8",
+    "title": "Hồ sơ vừa import hiện trên danh sách và chi tiết",
+    "kb": "KB_IMP_J04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_774",
+    "wave": "W8",
+    "title": "Công khai Dashboard = Có với Mới tiếp nhận",
+    "kb": "KB_IMP_J05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_775",
+    "wave": "W8",
+    "title": "Công khai Dashboard = Có với Đã giải quyết tại xã/phường",
+    "kb": "KB_IMP_J05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_776",
+    "wave": "W8",
+    "title": "Công khai Dashboard = Có với Đã trình trung ương",
+    "kb": "KB_IMP_J05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_777",
+    "wave": "W8",
+    "title": "Công khai Dashboard để trống",
+    "kb": "KB_IMP_J06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_778",
+    "wave": "W8",
+    "title": "Người tạo và thời điểm tạo",
+    "kb": "KB_IMP_J07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_779",
+    "wave": "W8",
+    "title": "STT có được lưu hay không",
+    "kb": "KB_IMP_J08",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_780",
+    "wave": "W9",
+    "title": "Import cùng file hai lần",
+    "kb": "KB_IMP_K01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_781",
+    "wave": "W9",
+    "title": "Hai dòng giống hệt trong một file",
+    "kb": "KB_IMP_K02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_782",
+    "wave": "W9",
+    "title": "Trùng tên, điện thoại và ngày tiếp nhận với hồ sơ đã có",
+    "kb": "KB_IMP_K03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_783",
+    "wave": "W9",
+    "title": "Trùng tên và nội dung với hồ sơ đã có",
+    "kb": "KB_IMP_K03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_784",
+    "wave": "W9",
+    "title": "Hai tài khoản import cùng dữ liệu cùng lúc",
+    "kb": "KB_IMP_K04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_785",
+    "wave": "W9",
+    "title": "Hai dòng chỉ khác hoa thường",
+    "kb": "KB_IMP_K05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_786",
+    "wave": "W9",
+    "title": "Cùng người, cùng nội dung, khác ngày",
+    "kb": "KB_IMP_K06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_787",
+    "wave": "W9",
+    "title": "Hai dòng trùng STT nhưng khác nội dung",
+    "kb": "KB_IMP_K07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_788",
+    "wave": "W9",
+    "title": "Import trong lúc danh mục đang được sửa",
+    "kb": "KB_IMP_K08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_789",
+    "wave": "W10",
+    "title": "File 1 dòng hợp lệ",
+    "kb": "KB_IMP_L01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_790",
+    "wave": "W10",
+    "title": "File 2 dòng hợp lệ",
+    "kb": "KB_IMP_L01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_791",
+    "wave": "W10",
+    "title": "File 10 dòng hợp lệ",
+    "kb": "KB_IMP_L01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_792",
+    "wave": "W10",
+    "title": "File 100 dòng hợp lệ",
+    "kb": "KB_IMP_L01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_793",
+    "wave": "W10",
+    "title": "File 999 dòng hợp lệ",
+    "kb": "KB_IMP_L01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_794",
+    "wave": "W1",
+    "title": "File 1000 dòng hợp lệ",
+    "kb": "KB_IMP_L01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_795",
+    "wave": "W10",
+    "title": "File 999 dòng hợp lệ",
+    "kb": "KB_IMP_L02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_796",
+    "wave": "W1",
+    "title": "File 1001 dòng hợp lệ",
+    "kb": "KB_IMP_L03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_797",
+    "wave": "W10",
+    "title": "File 2000 dòng",
+    "kb": "KB_IMP_L04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_798",
+    "wave": "W10",
+    "title": "File 5000 dòng",
+    "kb": "KB_IMP_L04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_799",
+    "wave": "W10",
+    "title": "File 10000 dòng",
+    "kb": "KB_IMP_L04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_800",
+    "wave": "W10",
+    "title": "File 100000 dòng",
+    "kb": "KB_IMP_L04",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_801",
+    "wave": "W10",
+    "title": "Chỉ có dữ liệu ở dòng 1001",
+    "kb": "KB_IMP_L05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_802",
+    "wave": "W10",
+    "title": "Chỉ có dữ liệu ở dòng 1002",
+    "kb": "KB_IMP_L05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_803",
+    "wave": "W10",
+    "title": "Chỉ có dữ liệu ở dòng 5000",
+    "kb": "KB_IMP_L05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_804",
+    "wave": "W10",
+    "title": "Dữ liệu ở dòng 600 và dòng 1001",
+    "kb": "KB_IMP_L06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_805",
+    "wave": "W10",
+    "title": "Một dòng lỗi trong file 1000 dòng",
+    "kb": "KB_IMP_L07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_806",
+    "wave": "W10",
+    "title": "Cả 1000 dòng đều lỗi",
+    "kb": "KB_IMP_L08",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_807",
+    "wave": "W10",
+    "title": "Nhiều dòng có nội dung dài",
+    "kb": "KB_IMP_L09",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_808",
+    "wave": "W10",
+    "title": "Tải lại trang khi đang kiểm tra file",
+    "kb": "KB_IMP_L10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_809",
+    "wave": "W10",
+    "title": "Đóng tab khi đang lưu",
+    "kb": "KB_IMP_L10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_810",
+    "wave": "W10",
+    "title": "Mất mạng khi đang lưu",
+    "kb": "KB_IMP_L10",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_811",
+    "wave": "W10",
+    "title": "Ghi thời gian nếu lần import kéo dài",
+    "kb": "KB_IMP_L11",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_812",
+    "wave": "W1",
+    "title": "Tài khoản không có quyền import",
+    "kb": "KB_IMP_M01",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_813",
+    "wave": "W11",
+    "title": "Gửi file khi chưa đăng nhập",
+    "kb": "KB_IMP_M02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_814",
+    "wave": "W11",
+    "title": "Gửi file khi phiên đã hết",
+    "kb": "KB_IMP_M02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_815",
+    "wave": "W11",
+    "title": "Tài khoản bị khóa sau khi đã mở màn import",
+    "kb": "KB_IMP_M02",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_816",
+    "wave": "W11",
+    "title": "Tài khoản phường import hồ sơ phường khác",
+    "kb": "KB_IMP_M03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_817",
+    "wave": "W11",
+    "title": "Tài khoản phường import dòng để trống xã/phường",
+    "kb": "KB_IMP_M03",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_818",
+    "wave": "W11",
+    "title": "File xlsm có macro",
+    "kb": "KB_IMP_M04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_819",
+    "wave": "W11",
+    "title": "File có liên kết ngoài",
+    "kb": "KB_IMP_M04",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_820",
+    "wave": "W11",
+    "title": "Tên file chứa đường dẫn đi lên",
+    "kb": "KB_IMP_M05",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_821",
+    "wave": "W11",
+    "title": "Công thức đã lưu không bị thực thi khi mở lại",
+    "kb": "KB_IMP_M06",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_822",
+    "wave": "W11",
+    "title": "Gửi file trực tiếp tới địa chỉ upload",
+    "kb": "KB_IMP_M07",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_823",
+    "wave": "W11",
+    "title": "Các vai được ghi là có quyền import",
+    "kb": "KB_IMP_M08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_824",
+    "wave": "W11",
+    "title": "Mở lại hồ sơ có nội dung script",
+    "kb": "KB_IMP_M09",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_825",
+    "wave": "W11",
+    "title": "File XML có thực thể ngoài",
+    "kb": "KB_IMP_M10",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_826",
+    "wave": "W12",
+    "title": "Thông báo màn import bằng tiếng Việt",
+    "kb": "KB_IMP_N01",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_827",
+    "wave": "W12",
+    "title": "Các nút trên luồng import",
+    "kb": "KB_IMP_N02",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_828",
+    "wave": "W12",
+    "title": "Màn import ở chiều rộng hẹp",
+    "kb": "KB_IMP_N03",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_829",
+    "wave": "W12",
+    "title": "Import trên Chrome",
+    "kb": "KB_IMP_N04",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_830",
+    "wave": "W12",
+    "title": "Import trên Edge",
+    "kb": "KB_IMP_N04",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_831",
+    "wave": "W12",
+    "title": "Import trên Firefox",
+    "kb": "KB_IMP_N04",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_832",
+    "wave": "W12",
+    "title": "Import trên Safari",
+    "kb": "KB_IMP_N04",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_833",
+    "wave": "W12",
+    "title": "Tiếng Việt có dấu hiển thị đúng sau import",
+    "kb": "KB_IMP_N05",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_834",
+    "wave": "W12",
+    "title": "Bấm kiểm tra khi chưa chọn file",
+    "kb": "KB_IMP_N06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_835",
+    "wave": "W12",
+    "title": "Chọn file rồi bỏ chọn",
+    "kb": "KB_IMP_N06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_836",
+    "wave": "W12",
+    "title": "Chọn nhiều file cùng lúc",
+    "kb": "KB_IMP_N06",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_837",
+    "wave": "W12",
+    "title": "Kéo thả một thư mục",
+    "kb": "KB_IMP_N06",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_838",
+    "wave": "W12",
+    "title": "File đang mở trong Excel",
+    "kb": "KB_IMP_N07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_839",
+    "wave": "W12",
+    "title": "File bị sửa sau khi chọn",
+    "kb": "KB_IMP_N07",
+    "pri": "P2"
+  },
+  {
+    "id": "TC_IMP_840",
+    "wave": "W12",
+    "title": "Bấm lưu nhiều lần liên tiếp",
+    "kb": "KB_IMP_N08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_841",
+    "wave": "W12",
+    "title": "Hai tab cùng import một file",
+    "kb": "KB_IMP_N08",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_842",
+    "wave": "W12",
+    "title": "Ngắt mạng giữa lúc upload",
+    "kb": "KB_IMP_N09",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_843",
+    "wave": "W12",
+    "title": "Mở màn import trên trình duyệt điện thoại",
+    "kb": "KB_IMP_N10",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_844",
+    "wave": "W12",
+    "title": "Hết phiên khi đang xem trước rồi bấm lưu",
+    "kb": "KB_IMP_N11",
+    "pri": "P1"
+  },
+  {
+    "id": "TC_IMP_845",
+    "wave": "W12",
+    "title": "File lưu từ Excel 2016",
+    "kb": "KB_IMP_O01",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_846",
+    "wave": "W12",
+    "title": "File lưu từ Excel 365",
+    "kb": "KB_IMP_O01",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_847",
+    "wave": "W12",
+    "title": "File lưu từ LibreOffice",
+    "kb": "KB_IMP_O02",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_848",
+    "wave": "W12",
+    "title": "File lưu từ Google Sheets",
+    "kb": "KB_IMP_O03",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_849",
+    "wave": "W12",
+    "title": "File lưu từ Excel trên Mac",
+    "kb": "KB_IMP_O04",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_850",
+    "wave": "W12",
+    "title": "File lưu từ WPS",
+    "kb": "KB_IMP_O05",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_851",
+    "wave": "W12",
+    "title": "File script không có style và shared strings",
+    "kb": "KB_IMP_O05",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_852",
+    "wave": "W12",
+    "title": "File script không có dimension",
+    "kb": "KB_IMP_O05",
+    "pri": "P3"
+  },
+  {
+    "id": "TC_IMP_853",
+    "wave": "W12",
+    "title": "File 1000 dòng tạo bằng Excel và bằng script",
+    "kb": "KB_IMP_O06",
+    "pri": "P1"
+  }
+]

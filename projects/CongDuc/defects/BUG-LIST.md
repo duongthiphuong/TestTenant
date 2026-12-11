@@ -1045,3 +1045,31 @@ Không thấy lỗi cùng kiểu ở: Quản lý công đức, Hòm công đức
 **ADO:** #9165 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9165
 
 ---
+
+### L-72 · [Tin tức / Bình luận] Bỏ trống trường bắt buộc hiện thông báo tiếng Anh — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Mở chi tiết một bài viết trên cổng UAT Đền Kỳ Cùng → để trống Nội dung bình luận, Email hoặc CAPTCHA → bấm Gửi bình luận.
+
+**Mong đợi:** Chặn gửi bình luận và hiển thị thông báo lỗi tiếng Việt rõ ràng tại từng trường.
+
+**Thực tế:** Form không gửi. Trình duyệt hiện «Please fill out this field.» bằng tiếng Anh trên trường Email. Không có thông báo tiếng Việt tại từng trường.
+
+**Case:** `TN_12` · **Chạy lại:** 2026-12-11 trên UAT `https://congduclangson.ddns.net/denkycung`
+
+**ADO:** #9197 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9197
+
+---
+
+### L-73 · [Host Admin / Dropdown tài khoản] Hai mục cùng nhãn «Cài đặt tài khoản» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:** Đăng nhập Host `/admin` bằng alias `host_admin` → mở dropdown tài khoản góc trên phải → đọc nhãn hai mục và mở trang đích.
+
+**Mong đợi:** Hai mục có hai nhãn khác nhau: «Cài đặt tài khoản» và «Đổi mật khẩu». Mỗi mục mở đúng trang đích.
+
+**Thực tế:** Hai mục cùng nhãn «Cài đặt tài khoản». Mục đầu mở `/Admin/Users/Edit` HTTP 200. Mục sau mở trang Change Password HTTP 200. Không có nhãn «Đổi mật khẩu».
+
+**Case:** `HT_02` · **Chạy lại:** 2026-12-11 trên Host `https://congduclangson.ddns.net/admin`
+
+**ADO:** #9198 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9198
+
+---

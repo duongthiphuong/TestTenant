@@ -1,0 +1,40 @@
+# Báo cáo wave W12 — import Excel
+
+- URL đã bắn vào: https://ubmattran-caobang.ddns.net
+- API dọn dữ liệu: https://ubmattran-caobang.ddns.net
+- Thời điểm: 2026-12-11T09:08:05.084Z → 2026-12-11T09:11:07.179Z
+- Tài khoản: admin
+- Self-test: ĐẠT
+- Đăng nhập: được
+- Màn import HTTP: 200
+
+| Mã TC | Tiêu đề | Kết quả | Bằng chứng | Ghi nhận |
+|---|---|---|---|---|
+| TC_IMP_826 | Thông báo màn import bằng tiếng Việt | OBSERVED | TC_IMP_826.png | {"cleanup":null} |
+| TC_IMP_827 | Các nút trên luồng import | OBSERVED | TC_IMP_827.png | {"cleanup":null} |
+| TC_IMP_828 | Màn import ở chiều rộng hẹp | OBSERVED | TC_IMP_828.png | {"cleanup":null} |
+| TC_IMP_829 | Import trên Chrome | OBSERVED | TC_IMP_829-xem-truoc.png | {"file":"TC_IMP_829.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_830 | Import trên Edge | BLOCKED |  | {"cleanup":null,"reason":"Chưa mở phiên Edge trong lượt Chromium này."} |
+| TC_IMP_831 | Import trên Firefox | BLOCKED |  | {"cleanup":null,"reason":"Chưa mở phiên Firefox trong lượt Chromium này."} |
+| TC_IMP_832 | Import trên Safari | BLOCKED |  | {"cleanup":null,"reason":"Máy chạy không có Safari để mở màn import."} |
+| TC_IMP_833 | Tiếng Việt có dấu hiển thị đúng sau import | OBSERVED | TC_IMP_833-xem-truoc.png | {"file":"TC_IMP_833.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_834 | Bấm kiểm tra khi chưa chọn file | OBSERVED | TC_IMP_834.png | {"cleanup":null} |
+| TC_IMP_835 | Chọn file rồi bỏ chọn | OBSERVED | TC_IMP_835-xem-truoc.png | {"file":"TC_IMP_835.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_836 | Chọn nhiều file cùng lúc | OBSERVED | TC_IMP_836-xem-truoc.png | {"file":"TC_IMP_836.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_837 | Kéo thả một thư mục | OBSERVED | TC_IMP_837-xem-truoc.png | {"file":"TC_IMP_837.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_838 | File đang mở trong Excel | OBSERVED | TC_IMP_838-xem-truoc.png | {"file":"TC_IMP_838.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_839 | File bị sửa sau khi chọn | OBSERVED | TC_IMP_839-xem-truoc.png | {"file":"TC_IMP_839.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_840 | Bấm lưu nhiều lần liên tiếp | OBSERVED | TC_IMP_840-xem-truoc.png | {"file":"TC_IMP_840.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_841 | Hai tab cùng import một file | OBSERVED | TC_IMP_841-xem-truoc.png | {"file":"TC_IMP_841.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_842 | Ngắt mạng giữa lúc upload | OBSERVED | TC_IMP_842-xem-truoc.png | {"file":"TC_IMP_842.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_843 | Mở màn import trên trình duyệt điện thoại | OBSERVED | TC_IMP_843-xem-truoc.png | {"file":"TC_IMP_843.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_844 | Hết phiên khi đang xem trước rồi bấm lưu | OBSERVED | TC_IMP_844-xem-truoc.png | {"file":"TC_IMP_844.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_845 | File lưu từ Excel 2016 | OBSERVED | TC_IMP_845-xem-truoc.png | {"file":"TC_IMP_845.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_846 | File lưu từ Excel 365 | OBSERVED | TC_IMP_846-xem-truoc.png | {"file":"TC_IMP_846.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_847 | File lưu từ LibreOffice | OBSERVED | TC_IMP_847-xem-truoc.png | {"file":"TC_IMP_847.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_848 | File lưu từ Google Sheets | OBSERVED | TC_IMP_848-xem-truoc.png | {"file":"TC_IMP_848.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_849 | File lưu từ Excel trên Mac | OBSERVED | TC_IMP_849-xem-truoc.png | {"file":"TC_IMP_849.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":{"clicked":true,"dialog":"!\nBạn chắc chắn?\nChỉ các dòng hợp lệ sẽ được lưu. Tiếp tục?\nHủy bỏ\nĐồng ý"},"alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":0,"cleanup":{"deleted":0,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_850 | File lưu từ WPS | OBSERVED | TC_IMP_850-xem-truoc.png | {"file":"TC_IMP_850.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_851 | File script không có style và shared strings | OBSERVED | TC_IMP_851-xem-truoc.png | {"file":"HoSo_Import_XSS.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0 — nghi trùng 1","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_852 | File script không có dimension | OBSERVED | TC_IMP_852-xem-truoc.png | {"file":"HoSo_Import_XSS.xlsx","preview":"Tổng 1 dòng — hợp lệ 1 — lỗi 0 — nghi trùng 1","saved":"Đã lưu 1 hồ sơ. Bỏ qua 0 dòng lỗi.","alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":1,"cleanup":{"deleted":1,"remain":0,"failed":[]},"measured":null} |
+| TC_IMP_853 | File 1000 dòng tạo bằng Excel và bằng script | OBSERVED | TC_IMP_853-xem-truoc.png | {"file":"HoSo_Import_1000rows.xlsx","preview":"Tổng 1000 dòng — hợp lệ 1000 — lỗi 0","saved":{"clicked":true,"dialog":"!\nBạn chắc chắn?\nChỉ các dòng hợp lệ sẽ được lưu. Tiếp tục?\nHủy bỏ\nĐồng ý"},"alert":"Chỉ nhận .xlsx, tối đa 200 MB.","created":0,"cleanup":{"deleted":0,"remain":0,"failed":[]},"measured":null} |

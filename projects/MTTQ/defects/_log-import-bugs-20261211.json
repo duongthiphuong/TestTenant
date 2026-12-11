@@ -1,0 +1,47 @@
+[
+  {
+    "localId": "L-80",
+    "id": 9199,
+    "title": "[Lắng nghe dân nói][Import Excel] File vượt mốc 200 MB hiện trang 400 chung, không nói rõ file quá dung lượng",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9199",
+    "attachWarnings": []
+  },
+  {
+    "localId": "L-81",
+    "id": 9200,
+    "title": "[Lắng nghe dân nói][Import Excel] Dòng «Đã giải quyết tại xã/phường» không tạo được hồ sơ, báo thiếu đơn vị xử lý chính",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9200",
+    "attachWarnings": []
+  },
+  {
+    "localId": "L-82",
+    "id": 9201,
+    "title": "[Lắng nghe dân nói][Import Excel] Đơn vị xã Nguyên Bình hiện hộp thoại lỗi chung, không nêu lý do",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9201",
+    "attachWarnings": []
+  },
+  {
+    "localId": "L-83",
+    "id": 9202,
+    "title": "[Lắng nghe dân nói][Import Excel] File bị từ chối hiện thông báo tiếng Anh «File contains corrupted data.»",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9202",
+    "attachWarnings": []
+  },
+  {
+    "localId": "L-84",
+    "id": 9203,
+    "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Hoàn thành phối hợp mức 25% bị lỗi 409, thẻ không chuyển sang Hoàn thành",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9203",
+    "attachWarnings": []
+  }
+]
