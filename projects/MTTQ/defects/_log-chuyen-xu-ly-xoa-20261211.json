@@ -1,0 +1,14 @@
+{
+  "localId": "L-89",
+  "id": 9208,
+  "title": "[Lắng nghe dân nói][Chi tiết hồ sơ] Chuyển xử lý chính hồ sơ đã bị xóa ở phiên khác báo không tìm thấy thực thể Petition theo id",
+  "areaPath": "Portal\\CitizenVoice",
+  "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "workItemType": "Issue",
+  "state": "To Do",
+  "severity": null,
+  "priority": 2,
+  "assignedTo": null,
+  "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9208",
+  "attachWarnings": []
+}

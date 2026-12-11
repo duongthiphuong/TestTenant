@@ -1,0 +1,29 @@
+[
+  {
+    "localId": "L-85",
+    "id": 9204,
+    "title": "[Lắng nghe dân nói][Import Excel] File 1000 dòng hợp lệ không lưu được, hiện lỗi xung đột dữ liệu",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9204",
+    "attachWarnings": []
+  },
+  {
+    "localId": "L-86",
+    "id": 9205,
+    "title": "[Lắng nghe dân nói][Import Excel] Mẫu UAT còn lĩnh vực «a - a» và «aaa - aaa»",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9205",
+    "attachWarnings": []
+  },
+  {
+    "localId": "L-87",
+    "id": 9206,
+    "title": "[Lắng nghe dân nói][Import Excel] Đơn vị «Sở Tài chính Cao Bằng» bị từ chối vì không tìm thấy đơn vị xử lý chính",
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9206",
+    "attachWarnings": []
+  }
+]

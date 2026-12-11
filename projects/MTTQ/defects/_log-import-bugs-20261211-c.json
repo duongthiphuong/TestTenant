@@ -1,0 +1,56 @@
+{
+  "duplicateTitles": [
+    {
+      "id": 9206,
+      "title": "[Lắng nghe dân nói][Import Excel] Đơn vị «Sở Tài chính Cao Bằng» bị từ chối vì không tìm thấy đơn vị xử lý chính"
+    },
+    {
+      "id": 9205,
+      "title": "[Lắng nghe dân nói][Import Excel] Mẫu UAT còn lĩnh vực «a - a» và «aaa - aaa»"
+    },
+    {
+      "id": 9204,
+      "title": "[Lắng nghe dân nói][Import Excel] File 1000 dòng hợp lệ không lưu được, hiện lỗi xung đột dữ liệu"
+    },
+    {
+      "id": 9199,
+      "title": "[Lắng nghe dân nói][Import Excel] File vượt mốc 200 MB hiện trang 400 chung, không nói rõ file quá dung lượng"
+    },
+    {
+      "id": 9200,
+      "title": "[Lắng nghe dân nói][Import Excel] Dòng «Đã giải quyết tại xã/phường» không tạo được hồ sơ, báo thiếu đơn vị xử lý chính"
+    },
+    {
+      "id": 9201,
+      "title": "[Lắng nghe dân nói][Import Excel] Đơn vị xã Nguyên Bình hiện hộp thoại lỗi chung, không nêu lý do"
+    },
+    {
+      "id": 9202,
+      "title": "[Lắng nghe dân nói][Import Excel] File bị từ chối hiện thông báo tiếng Anh «File contains corrupted data.»"
+    },
+    {
+      "id": 9203,
+      "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Hoàn thành phối hợp mức 25% bị lỗi 409, thẻ không chuyển sang Hoàn thành"
+    },
+    {
+      "id": 9191,
+      "title": "[Lắng nghe dân nói][Trang chủ][Tin tức] Thực hiện tìm kiếm dữ liệu Lỗi: hiển thị không có dữ liệu"
+    },
+    {
+      "id": 9162,
+      "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Thực hiện cập nhật tiến độ sau đó chọn đính kèm file Lỗi: sau khi có file đính kèm vẫn hiển thị chưa có file đính kèm"
+    }
+  ],
+  "linked708": {
+    "workItemId": 9200,
+    "attachWarning": ""
+  },
+  "bug655": {
+    "localId": "L-88",
+    "id": 9207,
+    "areaPath": "Portal\\CitizenVoice",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9207",
+    "attachWarnings": []
+  }
+}

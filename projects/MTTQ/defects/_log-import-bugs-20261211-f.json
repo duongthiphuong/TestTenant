@@ -1,0 +1,63 @@
+{
+  "testId": "TC_IMP_345",
+  "id": 9215,
+  "areaPath": "Portal\\CitizenVoice",
+  "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "workItemType": "Issue",
+  "title": "[Lắng nghe dân nói][Import Excel] Ngày nộp kết quả sớm hơn ngày tiếp nhận vẫn được lưu",
+  "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9215",
+  "attachWarnings": [],
+  "extra": "",
+  "duplicates": [
+    {
+      "id": 9213,
+      "title": "[Lắng nghe dân nói][Import Excel] File 10000 dòng bị từ chối vì vượt quá số dòng cho phép",
+      "state": "To Do"
+    },
+    {
+      "id": 9212,
+      "title": "[Lắng nghe dân nói][Import Excel] Mã NEW ở cột tình trạng được nhận, khi lưu hiện lỗi tiếng Anh",
+      "state": "To Do"
+    },
+    {
+      "id": 9210,
+      "title": "[Lắng nghe dân nói][Import Excel] File 999 dòng hợp lệ không lưu được",
+      "state": "To Do"
+    },
+    {
+      "id": 9200,
+      "title": "[Lắng nghe dân nói][Import Excel] Dòng «Đã giải quyết tại xã/phường» không tạo được hồ sơ, báo thiếu đơn vị xử lý chính",
+      "state": "To Do"
+    },
+    {
+      "id": 9207,
+      "title": "[Lắng nghe dân nói][Import Excel] Xã/phường thụ lý «HĐND Phường Thục Phán» bị từ chối",
+      "state": "Done"
+    },
+    {
+      "id": 9208,
+      "title": "[Lắng nghe dân nói][Chi tiết hồ sơ] Chuyển xử lý chính hồ sơ đã bị xóa ở phiên khác báo không tìm thấy thực thể Petition theo id",
+      "state": "To Do"
+    },
+    {
+      "id": 9206,
+      "title": "[Lắng nghe dân nói][Import Excel] Đơn vị «Sở Tài chính Cao Bằng» bị từ chối vì không tìm thấy đơn vị xử lý chính",
+      "state": "To Do"
+    },
+    {
+      "id": 9205,
+      "title": "[Lắng nghe dân nói][Import Excel] Mẫu UAT còn lĩnh vực «a - a» và «aaa - aaa»",
+      "state": "To Do"
+    },
+    {
+      "id": 9204,
+      "title": "[Lắng nghe dân nói][Import Excel] File 1000 dòng hợp lệ không lưu được, hiện lỗi xung đột dữ liệu",
+      "state": "To Do"
+    },
+    {
+      "id": 9199,
+      "title": "[Lắng nghe dân nói][Import Excel] File vượt mốc 200 MB hiện trang 400 chung, không nói rõ file quá dung lượng",
+      "state": "To Do"
+    }
+  ]
+}

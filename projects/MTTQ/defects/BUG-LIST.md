@@ -1110,7 +1110,7 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 ## L-81 · Import Excel: dòng «Đã giải quyết tại xã/phường» không tạo được hồ sơ
 
-**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_702` · lượt `results/import-excel/20261211-W1-lan3/`  
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_702` · lượt `results/import-excel/20261211-W1-lan3/` · QA yêu cầu gắn thêm `TC_IMP_708` ngày 11/12/2026  
 **Mức độ:** QA chưa chọn  
 **Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
 
@@ -1126,9 +1126,13 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 **Mong muốn:** Theo case, dòng hợp lệ với tình trạng «Đã giải quyết tại xã/phường» phải tạo 1 hồ sơ.
 
-**Case:** `TC_IMP_702` · **Chạy lại:** import lại file một dòng tình trạng «Đã giải quyết tại xã/phường» như dữ liệu case.
+**Case:** `TC_IMP_702`, gắn thêm `TC_IMP_708` theo yêu cầu QA ngày 11/12/2026, gắn thêm `TC_IMP_363` theo yêu cầu QA ngày 11/12/2026 · **Chạy lại:** import lại file một dòng tình trạng «Đã giải quyết tại xã/phường» như dữ liệu case.
 
 **Evidence:** `results/import-excel/20261211-W1-lan3/TC_IMP_702-xem-truoc.png`
+
+**Gắn thêm TC_IMP_708:** lượt `results/import-excel/20261211-716-708-dung-case/`. Một dòng, tình trạng «Đã giải quyết tại xã/phường», nội dung kết quả trống, số văn bản «QĐ số 12/2026», ngày nộp 2026-05-10, cột đơn vị xử lý chính trống. Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Thông báo «Thiếu đơn vị xử lý chính; Tình trạng đã giải quyết bắt buộc có nội dung kết quả/trả lời». Không tạo hồ sơ. Ảnh `results/import-excel/20261211-716-708-dung-case/TC_IMP_708-xem-truoc.png`.
+
+**Gắn thêm TC_IMP_363:** lượt `results/import-excel/20261211-W6/`. Một dòng, tình trạng «Đã giải quyết tại xã/phường», nội dung kết quả «HĐND xã đã xem xét.», số văn bản «QĐ số 12/2026», ngày nộp 2026-05-10, Công khai Dashboard «Có», cột đơn vị xử lý chính trống. Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Thông báo «Thiếu đơn vị xử lý chính». Không tạo hồ sơ. Ảnh `results/import-excel/20261211-W6/TC_IMP_363-xem-truoc.png`.
 
 **ADO:** [#9200](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9200)  
 **AreaPath:** `Portal\CitizenVoice`
@@ -1211,6 +1215,223 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Evidence:** `results/hoso/202612111201-hoan-thanh-phoi-hop/results.jsonl` và ảnh danh sách sau case.
 
 **ADO:** [#9203](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9203)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-85 · Import Excel: file 1000 dòng hợp lệ không lưu được
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_794` · lượt `results/import-excel/20261211-W1-794c/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file `HoSo_Import_1000rows.xlsx`.
+4. Bấm kiểm tra xem trước, rồi Lưu vào hệ thống và Đồng ý.
+
+**Thực tế:** Xem trước báo «Tổng 1000 dòng — hợp lệ 1000 — lỗi 0». Sau khi lưu, màn hình hiện thông báo tiếng Anh: «The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.» Không tạo hồ sơ nào.
+
+**Mong muốn:** File 1000 dòng hợp lệ lưu được và tạo đủ hồ sơ từ các dòng hợp lệ. Theo case, đề xuất là tạo đủ 1000 hồ sơ nếu không vượt giới hạn khác.
+
+**Case:** `TC_IMP_794`
+
+**Evidence:** `results/import-excel/20261211-W1-794c/TC_IMP_794-luu.png`
+
+**ADO:** [#9204](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9204)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-86 · Import Excel: mẫu UAT còn lĩnh vực «a - a» và «aaa - aaa»
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_004` · lượt `results/import-excel/20261211-W0/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Tải mẫu Excel.
+4. Đọc danh mục lĩnh vực trên sheet `DanhMuc`.
+
+**Thực tế:** Mẫu tải từ UAT có lĩnh vực «a - a» và «aaa - aaa», cùng các lĩnh vực từ «LV00 - Chưa phân loại» đến «LV16 - Khác».
+
+**Mong muốn:** Mẫu phát hành không được chứa lĩnh vực «a - a». Hai giá trị «a - a» và «aaa - aaa» trên UAT cần được dọn trước khi phát hành.
+
+**Case:** `TC_IMP_004`
+
+**Evidence:** `results/import-excel/20261211-W0/mau-tai-w0.xlsx`
+
+**ADO:** [#9205](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9205)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-87 · Import Excel: đơn vị «Sở Tài chính Cao Bằng» bị từ chối
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_677` · lượt `results/import-excel/20261211-W6/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file một dòng, tình trạng «Đã giao sở/ngành», đơn vị xử lý chính «Sở Tài chính Cao Bằng».
+4. Bấm kiểm tra xem trước.
+
+**Thực tế:** Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Dòng bị từ chối với thông báo «Không tìm thấy đơn vị xử lý chính» và «Thiếu đơn vị xử lý chính». Không tạo hồ sơ.
+
+**Mong muốn:** QA yêu cầu ghi nhận việc từ chối tên «Sở Tài chính Cao Bằng». Thông báo cần nêu đúng tên đơn vị không khớp danh mục.
+
+**Case:** `TC_IMP_677`
+
+**Evidence:** `results/import-excel/20261211-W6/TC_IMP_677-xem-truoc.png`
+
+**ADO:** [#9206](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9206)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-89 · Chi tiết hồ sơ: chuyển xử lý chính hồ sơ đã bị xóa ở phiên khác báo không tìm thấy thực thể Petition theo id
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · quan sát thủ công trên popup «Chuyển xử lý chính»  
+**Mức độ:** QA chưa chọn  
+**Phân loại:** Application Bug (thông báo / hồ sơ đã xóa)  
+**Môi trường:** https://ubmattran-caobang.ddns.net
+
+**Màn hình:** Chi tiết hồ sơ → popup «Chuyển xử lý chính»
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản có quyền xử lý hồ sơ.
+2. Mở Chi tiết một hồ sơ đang hiện nút «Chuyển xử lý chính». Ghi lại mã hồ sơ.
+3. Giữ nguyên màn Chi tiết hồ sơ này ở phiên hoặc tab thứ nhất.
+4. Ở phiên hoặc màn hình khác, xóa cùng hồ sơ đó. Xác nhận hồ sơ đã bị xóa thành công.
+5. Quay lại phiên thứ nhất, trên popup «Chuyển xử lý chính» thực hiện chuyển xử lý chính.
+6. Đọc thông báo hiện ra sau khi xác nhận chuyển.
+
+**Thực tế:** Khi xác nhận chuyển xử lý chính trên hồ sơ đã bị xóa ở phiên hoặc màn hình khác, popup báo không tìm thấy thực thể Petition theo id (GUID). Hệ thống không báo «Hồ sơ đã bị xóa» và không chặn thao tác bằng thông báo nghiệp vụ tương ứng.
+
+**Mong muốn:** Hệ thống không thực hiện chuyển xử lý chính trên hồ sơ đã bị xóa. Hệ thống chặn thao tác và báo rõ bằng ngôn ngữ nghiệp vụ, ví dụ «Hồ sơ đã bị xóa». Thông báo không lộ tên thực thể Petition hay GUID của hồ sơ.
+
+**Evidence:** Quan sát QA ngày 11/12/2026. Chưa có ảnh popup, mã hồ sơ và GUID cụ thể trong lần ghi này.
+
+**ADO:** [#9208](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9208)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-90 · Import Excel: file 999 dòng hợp lệ không lưu được
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_793` · lượt `results/import-excel/20261211-W10/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file `HoSo_Import_999rows.xlsx`.
+4. Bấm kiểm tra xem trước, rồi Lưu vào hệ thống và Đồng ý.
+
+**Thực tế:** Xem trước báo «Tổng 999 dòng — hợp lệ 999 — lỗi 0». Sau khi lưu, màn hình hiện thông báo tiếng Anh: «The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.» Không tạo hồ sơ nào.
+
+**Mong muốn:** File 999 dòng hợp lệ lưu được và tạo hồ sơ từ các dòng hợp lệ. Thông báo lỗi, nếu có, phải bằng tiếng Việt.
+
+**Case:** `TC_IMP_793`
+
+**Evidence:** `results/import-excel/20261211-W10/TC_IMP_793-luu.png`
+
+**ADO:** [#9210](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9210)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-91 · Import Excel: mã NEW ở cột tình trạng được nhận rồi lưu lỗi tiếng Anh
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_669` · lượt `results/import-excel/20261211-W6/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file một dòng, cột «Tình trạng import» ghi mã `NEW`. Các cột khác giống dòng hợp lệ «Mới tiếp nhận».
+4. Bấm kiểm tra xem trước, rồi Lưu vào hệ thống và Đồng ý.
+
+**Thực tế:** Xem trước báo «Tổng 1 dòng — hợp lệ 1 — lỗi 0». Sau khi lưu, màn hình hiện thông báo tiếng Anh: «The database operation was expected to affect 1 row(s), but actually affected 0 row(s); data may have been modified or deleted since entities were loaded.» Không tạo hồ sơ.
+
+**Mong muốn:** Nếu mã `NEW` không phải tình trạng hợp lệ, dòng phải bị từ chối ở bước xem trước bằng thông báo tiếng Việt. Nếu mã được nhận, lưu phải tạo được hồ sơ hoặc báo lỗi tiếng Việt. Không hiện thông báo kỹ thuật tiếng Anh.
+
+**Case:** `TC_IMP_669`
+
+**Evidence:** `results/import-excel/20261211-W6/TC_IMP_669-luu.png`
+
+**ADO:** [#9212](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9212)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-92 · Import Excel: file 10000 dòng bị từ chối vì vượt quá số dòng cho phép
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 nếu không trùng bug đã log · case `TC_IMP_799` · lượt `results/import-excel/20261211-check-lai-dot-4/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file `TC_IMP_799.xlsx` gồm 10000 dòng hợp lệ.
+4. Bấm kiểm tra xem trước.
+
+**Thực tế:** Hệ thống từ chối file và hiện «Vượt quá số dòng cho phép.» Không tạo hồ sơ. Lượt chạy trước dùng nhầm file 1000 dòng, hiện thông báo tiếng Anh về xung đột dữ liệu; hiện tượng đó trùng L-85.
+
+**Mong muốn:** QA chốt giới hạn là 1000 dòng. Khi file vượt giới hạn, thông báo phải bằng tiếng Việt.
+
+**Case:** `TC_IMP_799`
+
+**Evidence:** `results/import-excel/20261211-check-lai-dot-4/TC_IMP_799-xem-truoc.png`
+
+**ADO:** [#9213](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9213)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-93 · Import Excel: ngày nộp kết quả sớm hơn ngày tiếp nhận vẫn được lưu
+
+**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_345` · lượt `results/import-excel/20261211-345-co-don-vi/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file một dòng, tình trạng «Đã giải quyết tại xã/phường», ngày tiếp nhận 2026-05-10, ngày nộp kết quả 2026-04-10, đơn vị xử lý chính «Ủy ban MTTQ Việt Nam Phường Thục Phán».
+4. Bấm kiểm tra xem trước, rồi Lưu vào hệ thống và Đồng ý.
+
+**Thực tế:** Xem trước báo «Tổng 1 dòng — hợp lệ 1 — lỗi 0». Hệ thống lưu 1 hồ sơ `KN-20261211-137D83C8`. Ngày tiếp nhận lưu 2026-05-10, ngày nộp kết quả lưu 2026-04-10. Không có thông báo từ chối vì ngày nộp kết quả sớm hơn ngày tiếp nhận. Hồ sơ đã được dọn sau case.
+
+**Mong muốn:** Theo đề xuất câu 9 của case, dòng bị từ chối vì ngày nộp kết quả nhỏ hơn ngày tiếp nhận. Không tạo hồ sơ với ngày nộp kết quả sớm hơn ngày tiếp nhận.
+
+**Case:** `TC_IMP_345`
+
+**Evidence:** `results/import-excel/20261211-345-co-don-vi/TC_IMP_345-xem-truoc.png` · `results/import-excel/20261211-345-co-don-vi/TC_IMP_345-luu.png`
+
+**ADO:** [#9215](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9215)  
 **AreaPath:** `Portal\CitizenVoice`
 
 ---

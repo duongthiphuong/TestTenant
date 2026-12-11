@@ -1,0 +1,11 @@
+{
+  "project": "MTTQ",
+  "testId": "TC_IMP_345",
+  "title": "[Lắng nghe dân nói][Import Excel] Ngày nộp kết quả sớm hơn ngày tiếp nhận vẫn được lưu",
+  "status": "FAIL",
+  "classification": "PRODUCT_BUG",
+  "expected": "Theo đề xuất câu 9 của case TC_IMP_345, dòng bị từ chối vì ngày nộp kết quả nhỏ hơn ngày tiếp nhận.",
+  "actual": "Sau khi điền đơn vị xử lý chính «Ủy ban MTTQ Việt Nam Phường Thục Phán», xem trước báo tổng 1 dòng, hợp lệ 1, lỗi 0. Hệ thống lưu 1 hồ sơ KN-20261211-137D83C8. Ngày tiếp nhận lưu 2026-05-10, ngày nộp kết quả lưu 2026-04-10. Không có thông báo từ chối ngày.",
+  "sourcePath": "projects/MTTQ/results/import-excel/20261211-345-co-don-vi/BATCH-REPORT.md",
+  "qaDecision": "QA yêu cầu log bug ngày 11/12/2026"
+}

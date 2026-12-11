@@ -1,0 +1,33 @@
+{
+  "bundleVersion": "1.0",
+  "source": "manual",
+  "sourcePath": "QA mô tả ngày 11/12/2026 — Chi tiết hồ sơ, popup Chuyển xử lý chính",
+  "project": "MTTQ",
+  "projectKey": "MTTQ",
+  "env": "UAT https://ubmattran-caobang.ddns.net",
+  "feature": "Chi tiết hồ sơ → popup «Chuyển xử lý chính»",
+  "testId": "manual-chuyen-xu-ly-chinh-ho-so-da-xoa",
+  "testName": "Chuyển xử lý chính trên hồ sơ đã bị xóa ở phiên khác",
+  "status": "FAIL",
+  "url": "https://ubmattran-caobang.ddns.net",
+  "timestamp": "2026-12-11T17:14:00+07:00",
+  "steps": [
+    "Đăng nhập tài khoản có quyền xử lý hồ sơ.",
+    "Mở Chi tiết một hồ sơ đang hiện nút «Chuyển xử lý chính». Ghi lại mã hồ sơ.",
+    "Giữ nguyên màn Chi tiết hồ sơ này ở phiên hoặc tab thứ nhất.",
+    "Ở phiên hoặc màn hình khác, xóa cùng hồ sơ đó. Xác nhận hồ sơ đã bị xóa thành công.",
+    "Quay lại phiên thứ nhất, trên popup «Chuyển xử lý chính» thực hiện chuyển xử lý chính.",
+    "Đọc thông báo hiện ra sau khi xác nhận chuyển."
+  ],
+  "actual": "Khi xác nhận chuyển xử lý chính trên hồ sơ đã bị xóa ở phiên hoặc màn hình khác, popup báo không tìm thấy thực thể Petition theo id (GUID). Hệ thống không báo «Hồ sơ đã bị xóa» và không chặn thao tác bằng thông báo nghiệp vụ tương ứng.",
+  "expected": "Hệ thống không thực hiện chuyển xử lý chính trên hồ sơ đã bị xóa. Hệ thống chặn thao tác và báo rõ bằng ngôn ngữ nghiệp vụ, ví dụ «Hồ sơ đã bị xóa». Thông báo không lộ tên thực thể Petition hay GUID của hồ sơ.",
+  "errorMessage": "Popup báo không tìm thấy thực thể Petition theo id (GUID).",
+  "evidenceNote": "Quan sát QA ngày 11/12/2026. Chưa có ảnh popup, mã hồ sơ và GUID cụ thể.",
+  "automationNote": "Manual – QA yêu cầu log ngày 11/12/2026",
+  "evidence": {
+    "screenshot": null,
+    "trace": null,
+    "video": null
+  },
+  "evidenceMissing": ["screenshot", "ma-ho-so", "guid-tren-thong-bao", "alias-tai-khoan"]
+}

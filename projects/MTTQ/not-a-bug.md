@@ -348,3 +348,33 @@ Bằng chứng: `results/phanquyen/202612071404-do-holder-createmanual/` · form
 **Nhãn:** Testcase Issue / Requirement (thiếu precondition), không Application Bug. **Không log ADO.**
 
 Bằng chứng: `results/ra-soat-toan-bo/2026-12-02-ra-soat-chot2-1796183859043/detail-public-done.html`. Lần sau đo: bật hồ sơ → rồi mới assert kết quả.
+
+---
+
+## L-88 · Import Excel: xã/phường thụ lý «HĐND Phường Thục Phán» bị từ chối — không phải bug
+
+**Chốt QA:** yêu cầu xóa bug ngày 11/12/2026 · ADO [#9207](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9207) đã chuyển **Done**. Tài khoản không đủ quyền xóa work item.
+
+**Triệu chứng lúc log:** case `TC_IMP_655`, một dòng tình trạng «Mới tiếp nhận», cột xã/phường thụ lý ghi «HĐND Phường Thục Phán». Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Thông báo «Xã/Phường thụ lý phải là Ủy ban MTTQ (không dùng HĐND/UBND)» và «Chưa có quy trình đã xuất bản: —». Không tạo hồ sơ.
+
+**Lý do không phải bug:** Cột xã/phường thụ lý nhận Ủy ban MTTQ của xã/phường. Hồ sơ «Mới tiếp nhận» chưa giao cho HĐND qua cột này. Việc từ chối HĐND/UBND ở cột đó là hành vi đúng, không giữ là lỗi mở. Đã gỡ khỏi `BUG-LIST.md`.
+
+**Bằng chứng:** `results/import-excel/20261211-W6/TC_IMP_655-xem-truoc.png`
+
+---
+
+## INT04_0000042 · INT04_0000043 · INT04_0000044 · Tiến độ ngoài khoảng hoặc lệch bước vẫn hoàn thành — không phải bug
+
+**Chốt QA:** Trang, 2026-12-11 — hành vi hợp lý, không log bug.
+
+**Triệu chứng lúc chạy:** Đơn vị phối hợp Sở Văn hoá, Thể thao và Du lịch nhập tiến độ rồi bấm Hoàn thành. Request `CompleteAssignment` trả HTTP 302.
+
+- `INT04_0000042`: nhập `-1`, thẻ hiện «Hoàn thành 0%».
+- `INT04_0000043`: nhập `101`, thẻ hiện «Hoàn thành 100%».
+- `INT04_0000044`: nhập `1.5`, thẻ hiện «Hoàn thành 2%».
+
+Kỳ vọng viết trong case là form không gửi và trình duyệt báo lỗi ràng buộc. Nếu gửi được thì case ghi Failed.
+
+**Lý do không phải bug:** QA chốt hành vi này là hợp lý. Giá trị ngoài khoảng được đưa về biên đang hiện trên thẻ, và giá trị lệch bước được làm tròn rồi vẫn hoàn thành. Không giữ ba case này là lỗi mở.
+
+**Bằng chứng:** `results/hoso/202612111201-hoan-thanh-phoi-hop/shots/INT04_0000042-sau.png` · `…/INT04_0000043-sau.png` · `…/INT04_0000044-sau.png`
