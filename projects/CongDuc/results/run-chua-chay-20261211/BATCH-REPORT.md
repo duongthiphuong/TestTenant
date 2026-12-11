@@ -1,0 +1,225 @@
+# Báo cáo kiểm thử — CongDuc
+
+## Dấu vân tay môi trường
+- URL đã bắn vào: https://congduclangson.ddns.net/denkycung/
+- Mock đã bắn vào: https://vietinbank-simulator.qchub.vn/
+- Commit / phiên bản: 8227da6 | Tài khoản: host_admin, vtb_sim_admin
+- Thời điểm: 2026-12-11 10:25 (UTC+7) → 2026-12-11 10:55 (UTC+7)
+
+- Run ID: run-chua-chay-20261211 | Môi trường: UAT Đền Kỳ Cùng
+- Tiến độ: 208/208 · PASS 82 · FAIL 28 · BLOCKED 96 · Not test 2 · INVALIDATED 0
+- Cổng dụng cụ đo: ĐẠT — self-test 5/5 · Vệ sinh dữ liệu: các kết quả giống nhau liên tiếp là cùng một quan sát hợp lệ (CT_63/CT_64 cùng về 200/200; nhóm BLOCKED cùng lý do captcha, 404 hoặc mock chưa gắn hóa đơn), ảnh bằng chứng khác nhau nên không INVALIDATED
+- Phân tầng đã dùng: T1 trang tĩnh và header · T2 Playwright · T3 không dùng
+- Lane đã chạy: ui. Lane security active không được gọi tên trong lượt này nên không chạy. Lane perf và et không chạy.
+
+## Giới hạn của phép đo này
+- Form công đức công khai không tạo được mã QR vì hiện «Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý.» Các case thanh toán online, nội dung chuyển khoản sau khi tạo, hết hạn QR và đối chiếu sau thanh toán chưa được chứng minh.
+- Ngưỡng số tiền Q-P01 chưa được PO chốt. UI đang hiện «Số tiền công đức phải từ 10.000 đ đến 100.000.000 đ.» nhưng các case biên phụ thuộc Q-P01 vẫn ghi BLOCKED.
+- Safari không có trên máy Windows này. Firefox không khởi động được vì thiếu msvcp140_1.dll.
+- Không tạo bug ticket. Các FAIL dưới đây là lệch quan sát được, chờ QA xác nhận.
+
+## FAIL
+- CT_69 — Chọn Ẩn danh thì ẩn Họ và tên và Địa chỉ / quê quán
+  - Thực tế: {"name":false,"addr":false,"phone":false,"email":false,"amount":true,"prayer":true}
+  - Bằng chứng: evidence/CT_69.png
+- UI_37 — [Phi chức năng] Accessibility cơ bản trên trang chủ và form công đức
+  - Thực tế: images=3; missingAlt=2; alts=(rỗng) | QR ttb_denkycung | (rỗng); focusKeyboard=true
+  - Bằng chứng: evidence/UI_37.png
+- TCU_02 — Đóng kết quả tra cứu
+  - Thực tế: Nút đóng kết quả=0. overlayText=true
+  - Bằng chứng: evidence/TCU_02.png
+- TCU_03 — Mã không tồn tại — empty state
+  - Thực tế: Không tìm thấy lượt công đức công khai khớp với tên đã nhập.
+  - Bằng chứng: evidence/TCU_03.png
+- TN_05 — Mở bài lễ hội — meta + chương trình
+  - Thực tế: title=true; meta=true; program=false; url=https://congduclangson.ddns.net/denkycung/tin-tuc/chi-tiet/4vr6g5689jcvryqksk7qvgr2cm
+  - Bằng chứng: evidence/TN_05.png
+- TN_10 — Thiếu Nội dung bình luận — báo lỗi
+  - Thực tế: Form không gửi, nhưng thông báo đang hiện là tooltip trình duyệt bằng tiếng Anh, không phải thông báo tiếng Việt tại trường. msg=Đi đến nội dung chính | Email Ban Quản lý | Nội dung bình luận * | Email * | Email không hiển thị công khai. | Mã xác nhận * | Gửi bình luận; native=Please fill out this field.; url=https://c
+  - Bằng chứng: evidence/TN_10.png
+- TN_11 — Email sai format — lỗi
+  - Thực tế: Form không gửi, nhưng thông báo đang hiện là tooltip trình duyệt bằng tiếng Anh, không phải thông báo tiếng Việt tại trường. msg=Đi đến nội dung chính | Email Ban Quản lý | Nội dung bình luận * | Email * | Email không hiển thị công khai. | Mã xác nhận * | Gửi bình luận; native=A part following '@' should not contain th
+  - Bằng chứng: evidence/TN_11.png
+- TN_14 — Thiếu Email bình luận — báo lỗi
+  - Thực tế: Form không gửi, nhưng thông báo đang hiện là tooltip trình duyệt bằng tiếng Anh, không phải thông báo tiếng Việt tại trường. msg=Đi đến nội dung chính | Email Ban Quản lý | Nội dung bình luận * | Email * | Email không hiển thị công khai. | Mã xác nhận * | Gửi bình luận; native=Please fill out this field.
+  - Bằng chứng: evidence/TN_14.png
+- TN_15 — Thiếu CAPTCHA bình luận — báo lỗi
+  - Thực tế: Form không gửi, nhưng thông báo đang hiện là tooltip trình duyệt bằng tiếng Anh, không phải thông báo tiếng Việt tại trường. msg=Đi đến nội dung chính | Email Ban Quản lý | Nội dung bình luận * | Email * | Email không hiển thị công khai. | Mã xác nhận * | Gửi bình luận; native=Please fill out this field.
+  - Bằng chứng: evidence/TN_15.png
+- CD_04 — Chọn preset 50.000 đ — ô Số tiền nhận đúng 50000
+  - Thực tế: clicked=false; amount=200.000
+  - Bằng chứng: evidence/CD_04.png
+- CD_31 — Nhập số âm «-1000» vào Số tiền — từ chối, không tạo QR
+  - Thực tế: shown=1.000; created=false; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số tiền công đức phải từ 10.000 đ đến 100.000.000 đ. | Sau khi nhấn Tạo mã QR công đức, mã QR sẽ tự điền số tiền và
+  - Bằng chứng: evidence/CD_31.png
+- CD_13 — Mỗi mã mục đích (TuBo…LeHoi) tạo được QR với amount hợp lệ
+  - Thực tế: hasPurpose=false; selects=
+  - Bằng chứng: evidence/CD_13.png
+- MV_01 — Trang mua vé hiện 2 loại: Người lớn 30.000 đ và Trẻ em 15.000 đ
+  - Thực tế: HTTP 404; url=https://congduclangson.ddns.net/denkycung/mua-ve
+  - Bằng chứng: evidence/MV_01.png
+- HL_08 — P2
+  - Thực tế: https=https:; missing=strict-transport-security,content-security-policy,x-frame-options; title=Hệ thống Di tích số; h1=1; h1text=Trọn vẹn tấm lòng thành minh bạch từng đồng công đức
+  - Bằng chứng: evidence/HL_08.png
+- TN_CTV_18 — Preset tiền 100k…2tr trên form CTV
+  - Thực tế: 100.000=100.000; 200.000=300.000; 500.000=800.000; 1.000.000=1.800.000; 2.000.000=3.800.000; 50.000=3.850.000
+  - Bằng chứng: evidence/TN_CTV_18.png
+- TN_CTV_13 — Thiếu họ tên (không ẩn danh) — lỗi
+  - Thực tế: Để trống họ tên rồi bấm tạo. Form vẫn ở bản nháp, không thấy thông báo bắt buộc họ tên.
+  - Bằng chứng: evidence/TN_CTV_13.png
+- TN_CTV_14 — Thiếu số tiền mặt/CK — lỗi
+  - Thực tế: Để số tiền 0 rồi bấm tạo. Form vẫn ở bản nháp, không thấy thông báo lỗi số tiền.
+  - Bằng chứng: evidence/TN_CTV_14.png
+- TN_CTV_22 — Double-submit Tạo phiếu — một mã
+  - Thực tế: codes=CD-20261211-D3BBD98D0ECF0FB6; adminCount=2; success=true
+  - Bằng chứng: evidence/TN_CTV_22.png
+- TN_CTV_25 — Xác nhận đã nhận tiền thủ công
+  - Thực tế: Bấm Xác nhận đã nhận tiền, chấp nhận hộp thoại nếu có. dialogs=[{"type":"alert","message":"Giao dịch chưa được xác nhận thanh toán."}]. waiting=true. success=false. snippet=Đền Kỳ Cùng Tiếp nhận công đức Bến Đá Kỳ Cùng · Đổi AD admin Cộng tác viên Toàn màn hình Đang đồng bộ màn hình khách Mở màn hình khách Đang chờ tha
+  - Bằng chứng: evidence/TN_CTV_25.png
+- TN_CTV_33 — [CTV] Mất mạng khi tạo phiếu
+  - Thực tế: Ngắt mạng rồi bấm tạo. Không hiện phiếu thành công và không hiện thông báo trạng thái rõ. Form vẫn ở bản nháp.
+  - Bằng chứng: evidence/TN_CTV_33.png
+- CT_39 — [Bảng quyết định] Cá nhân · Bảng vàng bật · CTV chuyển khoản
+  - Thực tế: admin=true; board=false; expectBoard=true; method=Chuyển khoản
+  - Bằng chứng: evidence/CT_39.png
+- CT_41 — [Bảng quyết định] Cá nhân · Bảng vàng tắt · CTV tiền mặt
+  - Thực tế: admin=true; board=true; expectBoard=false; method=Tiền mặt
+  - Bằng chứng: evidence/CT_41.png
+- CT_45 — [Bảng quyết định] Gia đình · Bảng vàng bật · CTV chuyển khoản
+  - Thực tế: admin=true; board=false; expectBoard=true; method=Chuyển khoản
+  - Bằng chứng: evidence/CT_45.png
+- CT_47 — [Bảng quyết định] Gia đình · Bảng vàng tắt · CTV tiền mặt
+  - Thực tế: admin=true; board=true; expectBoard=false; method=Tiền mặt
+  - Bằng chứng: evidence/CT_47.png
+- CT_50 — [Bảng quyết định] Tổ chức · Bảng vàng bật · CTV tiền mặt
+  - Thực tế: Không thấy CT_50 trên danh sách Admin sau khi tạo phiếu tổ chức. Lọc QA-AUTOTEST CT_50=false. admin=false; board=false; expectBoard=true; method=Tiền mặt
+  - Bằng chứng: evidence/CT_50.png
+- CT_51 — [Bảng quyết định] Tổ chức · Bảng vàng bật · CTV chuyển khoản
+  - Thực tế: Không thấy CT_51 trên danh sách Admin sau khi tạo phiếu tổ chức. Lọc QA-AUTOTEST CT_50=false. admin=false; board=false; expectBoard=true; method=Chuyển khoản
+  - Bằng chứng: evidence/CT_51.png
+- CT_53 — [Bảng quyết định] Tổ chức · Bảng vàng tắt · CTV tiền mặt
+  - Thực tế: Không thấy CT_53 trên danh sách Admin sau khi tạo phiếu tổ chức. Lọc QA-AUTOTEST CT_50=false. admin=false; board=false; expectBoard=false; method=Tiền mặt
+  - Bằng chứng: evidence/CT_53.png
+- CT_54 — [Bảng quyết định] Tổ chức · Bảng vàng tắt · CTV chuyển khoản
+  - Thực tế: Không thấy CT_54 trên danh sách Admin sau khi tạo phiếu tổ chức. Lọc QA-AUTOTEST CT_50=false. admin=false; board=false; expectBoard=false; method=Chuyển khoản
+  - Bằng chứng: evidence/CT_54.png
+
+## BLOCKED
+- CT_15: Checkbox trước submit=true; sau=true. Không tạo được mã QR nên chưa xác nhận trạng thái lúc tạo thành công. (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số
+- CT_25: Checkbox trước submit=false; sau=false. Không tạo được mã QR nên chưa xác nhận trạng thái lúc tạo thành công. (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | 
+- CT_27: Q-P01 chưa chốt ngưỡng tối thiểu. shown=1; created=false; msg=(không bắt buộc, tối đa 200 ký tự) | Số tiền công đức phải từ 10.000 đ đến 100.000.000 đ. | Số điện thoại | Email Ban Quản lý | Họ và tên * | Email | Số tiền 
+- CT_28: Q-P01 chưa chốt số tiền tối thiểu nên không chọn được giá trị biên.
+- CT_29: Q-P01 chưa chốt số tiền tối đa nên không chọn được giá trị biên.
+- CT_31: Hành vi thập phân chưa được PO chốt. shown=1.000.005; created=false; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | Email Ban Quản lý | H
+- CT_32: Q-P01 chưa chốt mức tối đa nên không xác định được giá trị vượt giới hạn.
+- CT_33: kept=A; created=false; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | Email Ban Quản lý | Họ và tên * | Email | Số tiền công đức — VNĐ * 
+- CT_34: Độ dài tối đa họ tên chưa được PO chốt. maxlength quan sát=256.
+- CT_35: Độ dài tối đa họ tên chưa được PO chốt. maxlength quan sát=256.
+- CT_17: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_18: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_19: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_20: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_37: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_40: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_43: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_46: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_49: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_52: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_55: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- CT_58: Không tạo được mã QR nên chưa thanh toán và chưa đối chiếu Bảng vàng/Admin. captcha=true; msg=(không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Số điện thoại | 
+- UI_38: Máy chạy Windows không có trình duyệt Safari. WebKit của Playwright không phải Safari.
+- UI_39: Firefox không khởi động được: browserType.launch: Host system is missing dependencies! Full list of missing libraries: msvcp140_1.dll 
+- TCU_01: Không có khoản QA-AUTOTEST công khai để tra theo tên. Không dùng tên người có sẵn.
+- TCU_04: Expected là đề xuất, chờ PO chốt. Quan sát: Không tìm thấy lượt công đức công khai khớp với tên đã nhập.
+- TCU_05: Expected là đề xuất. Chưa có khoản QA-AUTOTEST kèm số điện thoại để tra.
+- TCU_06: Chưa lấy được mã CD của phiếu QA-AUTOTEST trong lượt này.
+- TCU_08: Chưa có khoản QA-AUTOTEST có số điện thoại đã biết. Quy tắc mask cũng chưa được PO chốt.
+- TCU_10: Chưa có hai khoản QA-AUTOTEST để kiểm tra phạm vi tra cứu.
+- TCU_09: Ngưỡng giới hạn tần suất chưa chốt. Sau 8 lần, captcha hoặc giới hạn=false
+- TN_04: Danh sách chỉ có một trang: Hiển thị 1–4 trong 4 bài viết. Điều kiện danh sách hơn một trang chưa có.
+- TN_09: Expected là đề xuất, chờ PO chốt. Form có mã xác nhận dạng ảnh; chưa đọc được đáp án captcha nên chưa gửi bình luận đủ trường.
+- QT_04: Case ghi trùng UI_15. Đã mở Admin. darkControl=1. Không đổi giao diện dùng chung khi chưa có chế độ tối rõ.
+- CD_02: Điều kiện hasUnit=false không còn đúng. Tài khoản nhận đang hiện=true.
+- CD_05: Q-P01 chưa chốt mức tối thiểu. shown=10.000; created=false; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên h
+- CD_09: Q-P01 chưa chốt mức tối thiểu. shown=9.999.
+- CD_10: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_11: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_12: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_15: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_16: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_18: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_19: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_21: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_22: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_24: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_25: Không tạo được mã QR. created=false; captcha=true; msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quả
+- CD_14: Quy tắc bắt buộc họ tên còn PENDING. msg=Họ và tên * | Số tiền công đức — VNĐ * | Nội dung / lời nguyện (không bắt buộc, tối đa 200 ký tự) | Xác minh chống robot chưa được cấu hình. Vui lòng liên hệ Ban quản lý. | Vui lò
+- CD_20: Hành vi ẩn danh kèm Bảng vàng còn PENDING và không tạo được mã QR.
+- CD_23: Hành vi hết hạn QR còn PENDING và không tạo được mã QR.
+- MV_02: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_03: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_04: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_05: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_06: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_07: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_08: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_09: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_10: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_11: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_12: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_13: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_14: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_15: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_16: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_17: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_18: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- MV_19: Trang /denkycung/mua-ve trả HTTP 404, không mở được luồng mua vé.
+- AUTH_17: Không có tài khoản khóa riêng. Không thử khóa host_admin dùng chung.
+- AUTH_18: Thời gian hết phiên chưa được chốt nên không chọn thời gian chờ.
+- AUTH_22: Không mô phỏng được việc đóng hẳn trình duyệt. rememberControl=true.
+- AUTH_19: Sau đăng nhập, form có token chống giả mạo=true. Chưa gửi request đổi dữ liệu thiếu token.
+- HIOT_03: Không có thiết bị hoặc simulator để gửi heartbeat. Trang thiết bị HTTP 200. onlineHint=true
+- HIOT_04: Phụ thuộc thiết bị đang Trực tuyến ở HIOT_03. Không có thiết bị hoặc simulator để ngắt tín hiệu.
+- HIOT_10: Không có thiết bị test đang trực tuyến để xếp lệnh. Không gửi lệnh reboot.
+- HIOT_12: Không có thiết bị đếm tiền hoặc kiosk để tạo giao dịch giọng nói.
+- QT_05: Chưa có phiếu chi QA-AUTOTEST đã duyệt từ TCQ_12 để mở chế độ chỉ xem.
+- PQA_38: Chỉ có alias host_admin, không có admin riêng của tenant. Mở /denmaudongdang/Admin được HTTP 404, url=https://congduclangson.ddns.net/denmaudongdang/Admin, có nội dung quản trị=true.
+- PQA_37: Chỉ có alias host_admin. Không có tài khoản admin tenant A và bản ghi QA-AUTOTEST của tenant B.
+- TN_CTV_10: Phân loại Gạo tẻ không có trên form. Các lựa chọn: Chọn phân loại | Bộ đỉnh đồng ngũ sự chạm rồng · cái | Hoành phi câu đối gỗ gụ thếp vàng · cái | Lư hương · Cái | Ngói mũi hài phục chế mái đền · cái | Đèn lồng gỗ hương
+- TN_CTV_23: Màn thành công có mã=true, Xem phiếu=true, In phiếu=true, Tạo phiếu mới=true, xem được=true. D-09: chưa có file phôi in nên chưa chấm phần In.
+- TN_CTV_34: Không có hai tài khoản CTV riêng để mở cùng một điểm tiếp nhận.
+- TN_CTV_35: D-09 chưa có file phôi in của khách nên chưa đối chiếu được nội dung in lại.
+- TN_CTV_36: Độ dài tối đa để phiếu in không tràn chưa được chốt, và D-09 chưa có file phôi in.
+- CT_56: Checkbox Bảng vàng khi Ẩn danh disabled=true, checked=false, yêu cầu bật. Sau tạo: Đền Kỳ Cùng Tiếp nhận công đức Bến Đá Kỳ Cùng · Đổi AD admin Cộng tác viên Tạo phiếu công đức thành công Phiếu CD-20261211-F811A0ACFEF7AB
+- CT_57: Checkbox Bảng vàng khi Ẩn danh disabled=true, checked=false, yêu cầu bật. Sau tạo: Đền Kỳ Cùng Tiếp nhận công đức Bến Đá Kỳ Cùng · Đổi AD admin Cộng tác viên Toàn màn hình Đang đồng bộ màn hình khách Mở màn hình khách Đa
+- CT_59: Checkbox Bảng vàng khi Ẩn danh disabled=true, checked=false, yêu cầu tắt. Sau tạo: Đền Kỳ Cùng Tiếp nhận công đức Bến Đá Kỳ Cùng · Đổi AD admin Cộng tác viên Tạo phiếu công đức thành công Phiếu CD-20261211-48B8CF03A53F4D
+- CT_60: Checkbox Bảng vàng khi Ẩn danh disabled=true, checked=false, yêu cầu tắt. Sau tạo: Đền Kỳ Cùng Tiếp nhận công đức Bến Đá Kỳ Cùng · Đổi AD admin Cộng tác viên Toàn màn hình Đang đồng bộ màn hình khách Mở màn hình khách Đa
+- MK_11: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+- MK_12: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+- MK_13: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+- MK_14: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+- MK_15: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+- MK_16: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+- MK_17: Chưa gắn được kịch bản thanh toán vào một hóa đơn QA-AUTOTEST đang chờ. Mock đang mở tại https://vietinbank-simulator.qchub.vn/. Nội dung đầu trang đã lưu trong mock-dump.json.
+
+## PASS
+CT_04, CT_21, CT_22, CT_23, CT_24, CT_61, CT_75, CT_62, CT_63, CT_64, CT_65, CT_66, CT_67, CT_68, CT_70, CT_71, CT_72, CT_73, CT_74, CT_26, CT_30, CT_36, UI_13, UI_33, UI_34, UI_35, UI_36, UI_40, UI_41, TCU_07, TN_01, TN_02, TN_03, TN_06, TN_07, TN_08, QT_30, QT_39, QT_31, QT_35, QT_36, QT_29, QT_40, QT_32, QT_33, QT_34, QT_37, QT_38, MK_18, CD_01, CD_03, CD_27, CD_28, CD_29, CD_30, CD_06, CD_07, CD_08, CD_32, CD_17, CD_26, AUTH_21, AUTH_20, HL_06, HT_14, TN_CTV_19, TN_CTV_06, TN_CTV_08, TN_CTV_20, TN_CTV_21, TN_CTV_07, TN_CTV_09, KH_07, TN_CTV_11, TN_CTV_12, TN_CTV_24, TN_CTV_26, TN_CTV_27, CT_38, CT_42, CT_44, CT_48
+
+## Not test
+- MK_10: Out of scope / Not test. Không tính vào số case hoạt động.
+- AD_03: Out of scope / Not test. Không tính vào số case hoạt động.
+
+## Dọn dẹp
+- Phiếu thu QA-AUTOTEST: đã xóa các phiếu tìm được. Lọc lại «QA-AUTOTEST» trên Quản lý thu không còn phiếu. Ảnh: evidence/cleanup-thu-2.png và evidence/cleanup-thu-3.png.
+- Phiếu chuyển khoản đang chờ của lượt xác nhận lại đã hủy. Hộp thoại: «Hủy phiếu chuyển khoản đang chờ thanh toán và quay lại chọn điểm?» Sau khi đồng ý, màn hình về chọn điểm tiếp nhận. Ảnh: evidence/huy-phieu-ctv25.png.
+- Khoản công đức QA-AUTOTEST: CLEANUP_FAILED. Lọc «QA-AUTOTEST» còn 29 khoản. Danh sách không có xóa từng bản ghi. Thao tác hàng là Xác nhận, Xem, Sửa. Hộp Sửa có Hủy và Lưu & cấp phiếu, không có Xóa. Không dùng «Xóa dữ liệu» hàng loạt.
+- Còn sót: QA-AUTOTEST CTV 25 dialog; QA-AUTOTEST CTV 25 bam 2; QA-AUTOTEST CTV 25 bam; QA-AUTOTEST KH 07; QA-AUTOTEST CTV 26 lai; QA-AUTOTEST CTV 25 lai; QA-AUTOTEST CT_48; QA-AUTOTEST CT_47; QA-AUTOTEST CT_45; QA-AUTOTEST CT_44; QA-AUTOTEST CT_42; QA-AUTOTEST CT_41; QA-AUTOTEST CT_39; QA-AUTOTEST CT_38; QA-AUTOTEST CTV 27 (2 khoản); QA-AUTOTEST CTV 26; QA-AUTOTEST CTV 25; QA-AUTOTEST CTV 24; QA-AUTOTEST CTV 23; QA-AUTOTEST CTV Double (2 khoản); QA-AUTOTEST Hien vat 2; QA-AUTOTEST Hien vat Khac; QA-AUTOTEST CTV 07; QA-AUTOTEST Org; QA-AUTOTEST CTV 06; QA-AUTOTEST CK Admin (2 khoản); QA-AUTOTEST loi nguyen (2 khoản).
+- Ảnh danh sách còn sót: evidence/cleanup-congduc-loc.png, evidence/cleanup-congduc-danh-sach.png, evidence/cleanup-congduc-cuoi.png.
+- Mock: đã trả «Tự thanh toán sau khi tạo QR» về bật, chờ 3 giây. Ảnh: evidence/mock-sau-khoi-phuc.png. Nút «Lưu kịch bản» khi bấm trên trình duyệt không gửi form; lần lưu thành công dùng chính form đang mở.
+
+## Bài học UI / TC đề xuất
+Xem LESSONS.md trong cùng thư mục.
+
+## Ghi workbook
+- Đã ghi 208 kết quả vào testcase_CongDuc_v3.xlsx. Không tìm thấy: không.
+- Đã cập nhật 157 dòng trên sheet Report.

@@ -1,0 +1,590 @@
+{
+  "base": "https://ubmattran-caobang.ddns.net",
+  "at": "2026-12-10T11:19:07.634Z",
+  "roles": [
+    "ADMIN_HDND",
+    "ADMIN_SUPER",
+    "ADMIN_UBND",
+    "BAN_DAN_CHU_TINH",
+    "HDND_TINH",
+    "HDND_XA_PHUONG",
+    "MTTQ_TINH",
+    "MTTQ_XA_PHUONG",
+    "QA",
+    "SO_NGANH_UBND_TINH",
+    "UBND_TINH",
+    "UBND_XA_PHUONG",
+    "VIEWER_DON_VI",
+    "VIEWER_TINH",
+    "admin"
+  ],
+  "userCount": 254,
+  "roleByKind": {
+    "SO": {
+      "SO_NGANH_UBND_TINH": 18
+    },
+    "KHAC:": {
+      "admin": 5,
+      "BAN_DAN_CHU_TINH": 2,
+      "UBND_XA_PHUONG": 1,
+      "HDND_XA_PHUONG": 1,
+      "SO_NGANH_UBND_TINH": 1,
+      "MTTQ_XA_PHUONG": 1,
+      "ADMIN_UBND": 1,
+      "ADMIN_HDND": 1,
+      "ADMIN_SUPER": 3
+    },
+    "UBND_PHUONG": {
+      "HDND_XA_PHUONG": 1,
+      "UBND_XA_PHUONG": 3
+    },
+    "UBND_XA": {
+      "HDND_XA_PHUONG": 1,
+      "MTTQ_XA_PHUONG": 1,
+      "UBND_XA_PHUONG": 55,
+      "VIEWER_DON_VI": 1
+    },
+    "UBND_TINH": {
+      "BAN_DAN_CHU_TINH": 1,
+      "ADMIN_UBND": 1,
+      "UBND_TINH": 2
+    },
+    "MTTQ_TINH": {
+      "BAN_DAN_CHU_TINH": 1,
+      "ADMIN_SUPER": 2,
+      "MTTQ_TINH": 2
+    },
+    "BAN_TINH": {
+      "BAN_DAN_CHU_TINH": 1
+    },
+    "HDND_TINH": {
+      "ADMIN_HDND": 1,
+      "HDND_TINH": 2
+    },
+    "MTTQ_PHUONG": {
+      "MTTQ_XA_PHUONG": 4
+    },
+    "MTTQ_XA": {
+      "HDND_XA_PHUONG": 1,
+      "MTTQ_XA_PHUONG": 55
+    },
+    "KHAC:Bộ Chỉ huy Quân sự tỉnh": {
+      "VIEWER_TINH": 1
+    },
+    "HDND_XA": {
+      "HDND_XA_PHUONG": 54
+    },
+    "HDND_PHUONG": {
+      "HDND_XA_PHUONG": 3
+    },
+    "KHAC:Ban Quản lý Khu kinh tế tỉnh Cao Bằng": {
+      "SO_NGANH_UBND_TINH": 1
+    },
+    "KHAC:Thanh tra tỉnh": {
+      "SO_NGANH_UBND_TINH": 1
+    },
+    "KHAC:Văn phòng UBND tỉnh": {
+      "SO_NGANH_UBND_TINH": 1
+    }
+  },
+  "sampleUsers": [
+    {
+      "user": "trangg",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [
+        "Sở Khoa học và Công nghệ"
+      ],
+      "kind": "SO"
+    },
+    {
+      "user": "QA-AT-so-vanhoa",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [
+        "Sở Văn hoá, Thể thao và Du lịch"
+      ],
+      "kind": "SO"
+    },
+    {
+      "user": "QA-AT-so-xaydung",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [
+        "Sở Xây dựng"
+      ],
+      "kind": "SO"
+    },
+    {
+      "user": "trang",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [
+        "Sở Văn hoá, Thể thao và Du lịch"
+      ],
+      "kind": "SO"
+    },
+    {
+      "user": "hoaingo88",
+      "roles": [],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AUTOTEST-ban-tinh",
+      "roles": [
+        "BAN_DAN_CHU_TINH"
+      ],
+      "units": [
+        "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng",
+        "Ban dân chủ MTTQ tỉnh Cao Bằng"
+      ],
+      "kind": "MTTQ_TINH"
+    },
+    {
+      "user": "QA-AUTOTEST-ban-xa",
+      "roles": [],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AUTOTEST-dan-A",
+      "roles": [],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-admin-ubnd",
+      "roles": [
+        "ADMIN_UBND"
+      ],
+      "units": [
+        "UBND tỉnh Cao Bằng"
+      ],
+      "kind": "UBND_TINH"
+    },
+    {
+      "user": "QA-AT-admin-hdnd",
+      "roles": [
+        "ADMIN_HDND"
+      ],
+      "units": [
+        "HĐND tỉnh Cao Bằng"
+      ],
+      "kind": "HDND_TINH"
+    },
+    {
+      "user": "QA-AT-ubnd-phuong-thuc-phan",
+      "roles": [
+        "UBND_XA_PHUONG"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-hdnd-phuong-thuc-phan",
+      "roles": [
+        "HDND_XA_PHUONG"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-mttq-phuong-thuc-phan",
+      "roles": [
+        "MTTQ_XA_PHUONG"
+      ],
+      "units": [
+        "Ủy ban MTTQ Việt Nam Phường Thục Phán"
+      ],
+      "kind": "MTTQ_PHUONG"
+    },
+    {
+      "user": "QA-AT-selfreg",
+      "roles": [],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-norole",
+      "roles": [],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-multirole",
+      "roles": [
+        "HDND_XA_PHUONG",
+        "MTTQ_XA_PHUONG"
+      ],
+      "units": [
+        "Ủy ban MTTQ Việt Nam Xã Đình Phong"
+      ],
+      "kind": "MTTQ_XA"
+    },
+    {
+      "user": "QA-AT-viewer-dv",
+      "roles": [
+        "VIEWER_DON_VI"
+      ],
+      "units": [
+        "UBND Xã Đình Phong"
+      ],
+      "kind": "UBND_XA"
+    },
+    {
+      "user": "QA-AT-viewer-tinh",
+      "roles": [
+        "VIEWER_TINH"
+      ],
+      "units": [
+        "Bộ Chỉ huy Quân sự tỉnh"
+      ],
+      "kind": "KHAC:Bộ Chỉ huy Quân sự tỉnh"
+    },
+    {
+      "user": "QA-AT-admin-super",
+      "roles": [
+        "ADMIN_SUPER"
+      ],
+      "units": [
+        "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
+      ],
+      "kind": "MTTQ_TINH"
+    },
+    {
+      "user": "QA-AT-so-giaoduc",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-so-congthuong",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [
+        "Sở Công Thương"
+      ],
+      "kind": "SO"
+    },
+    {
+      "user": "QA-AT-songanh",
+      "roles": [
+        "SO_NGANH_UBND_TINH"
+      ],
+      "units": [
+        "Sở Nông nghiệp và Môi trường"
+      ],
+      "kind": "SO"
+    },
+    {
+      "user": "QA-AT-ubnd-tinh",
+      "roles": [
+        "UBND_TINH"
+      ],
+      "units": [
+        "UBND tỉnh Cao Bằng"
+      ],
+      "kind": "UBND_TINH"
+    },
+    {
+      "user": "QA-AT-ubnd-xa-a",
+      "roles": [
+        "UBND_XA_PHUONG"
+      ],
+      "units": [
+        "UBND Xã Đình Phong"
+      ],
+      "kind": "UBND_XA"
+    },
+    {
+      "user": "QA-AT-hdnd-tinh",
+      "roles": [
+        "HDND_TINH"
+      ],
+      "units": [
+        "HĐND tỉnh Cao Bằng"
+      ],
+      "kind": "HDND_TINH"
+    },
+    {
+      "user": "QA-AT-hdnd-xa-a",
+      "roles": [
+        "HDND_XA_PHUONG"
+      ],
+      "units": [
+        "HĐND Xã Đình Phong"
+      ],
+      "kind": "HDND_XA"
+    },
+    {
+      "user": "QA-AT-mttq-tinh",
+      "roles": [
+        "MTTQ_TINH"
+      ],
+      "units": [
+        "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng"
+      ],
+      "kind": "MTTQ_TINH"
+    },
+    {
+      "user": "QA-AT-mttq-xa-b",
+      "roles": [
+        "MTTQ_XA_PHUONG"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "QA-AT-mttq-xa-a",
+      "roles": [
+        "MTTQ_XA_PHUONG"
+      ],
+      "units": [
+        "Ủy ban MTTQ Việt Nam Xã Đình Phong"
+      ],
+      "kind": "MTTQ_XA"
+    },
+    {
+      "user": "admin.ubnd",
+      "roles": [
+        "ADMIN_UBND"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "admin.hdnd",
+      "roles": [
+        "ADMIN_HDND"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "admin.langnghedannoi",
+      "roles": [
+        "ADMIN_SUPER"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "admin.super",
+      "roles": [
+        "ADMIN_SUPER"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    },
+    {
+      "user": "admin",
+      "roles": [
+        "ADMIN_SUPER",
+        "admin"
+      ],
+      "units": [],
+      "kind": "KHAC:"
+    }
+  ],
+  "logins": {
+    "QA-AUTOTEST-ban-tinh": "ok",
+    "QA-AT-mttq-tinh": "ok",
+    "QA-AT-hdnd-tinh": "ok",
+    "QA-AT-ubnd-tinh": "ok",
+    "QA-AUTOTEST-ban-xa": "status 200 → https://ubmattran-caobang.ddns.net/admin/Account/Login",
+    "QA-AT-mttq-xa-a": "status 200 → https://ubmattran-caobang.ddns.net/admin/Account/Login",
+    "QA-AT-hdnd-xa-a": "status 200 → https://ubmattran-caobang.ddns.net/admin/Account/Login",
+    "QA-AT-ubnd-xa-a": "status 200 → https://ubmattran-caobang.ddns.net/admin/Account/Login",
+    "QA-AT-so-xaydung": "ok",
+    "QA-AT-so-vanhoa": "ok"
+  },
+  "province": [
+    {
+      "code": "KN-20261210-2055AB61",
+      "holder": "Ban dân chủ MTTQ tỉnh Cao Bằng",
+      "step": "B1",
+      "status": "NEW",
+      "positionVersion": 0,
+      "canAssign": true,
+      "candidateCount": 188,
+      "actions": [
+        {
+          "code": "B1_B2",
+          "label": "Gửi MTTQ phân loại"
+        },
+        {
+          "code": "CANCEL",
+          "label": "Hủy tiếp nhận"
+        }
+      ],
+      "keys": [
+        "assignedOrganizationUnitId",
+        "assignedOrganizationUnitName",
+        "canAssignPrimary",
+        "canAssignCoordinators",
+        "primaryCandidateUnits",
+        "coordinatorCandidateUnits",
+        "assignments",
+        "availableActions"
+      ],
+      "viewer": "QA-AUTOTEST-ban-tinh"
+    },
+    {
+      "code": "KN-20261210-2055AB61",
+      "holder": "Ủy ban MTTQ Việt Nam tỉnh Cao Bằng",
+      "step": "B2",
+      "status": "NEW",
+      "positionVersion": 1,
+      "canAssign": true,
+      "candidateCount": 189,
+      "actions": [
+        {
+          "code": "B2_B1_BACK",
+          "label": "Quay lại Ban dân chủ"
+        },
+        {
+          "code": "B2_B3",
+          "label": "Chuyển HĐND tỉnh"
+        },
+        {
+          "code": "B2_B7M",
+          "label": "Trả kết quả"
+        },
+        {
+          "code": "CANCEL",
+          "label": "Hủy tiếp nhận"
+        }
+      ],
+      "keys": [
+        "assignedOrganizationUnitId",
+        "assignedOrganizationUnitName",
+        "canAssignPrimary",
+        "canAssignCoordinators",
+        "primaryCandidateUnits",
+        "coordinatorCandidateUnits",
+        "assignments",
+        "availableActions"
+      ],
+      "viewer": "QA-AT-mttq-tinh"
+    },
+    {
+      "code": "KN-20261210-2055AB61",
+      "holder": "HĐND tỉnh Cao Bằng",
+      "step": "B3",
+      "status": "CLASSIFIED_MTTQ",
+      "positionVersion": 2,
+      "canAssign": true,
+      "candidateCount": 189,
+      "actions": [
+        {
+          "code": "B3_B2_BACK",
+          "label": "Quay lại phân loại MTTQ"
+        },
+        {
+          "code": "B3_B4",
+          "label": "Chuyển UBND tỉnh"
+        },
+        {
+          "code": "B3_B6",
+          "label": "Trình Trung ương"
+        },
+        {
+          "code": "B3_B7H",
+          "label": "Trả kết quả"
+        }
+      ],
+      "keys": [
+        "assignedOrganizationUnitId",
+        "assignedOrganizationUnitName",
+        "canAssignPrimary",
+        "canAssignCoordinators",
+        "primaryCandidateUnits",
+        "coordinatorCandidateUnits",
+        "assignments",
+        "availableActions"
+      ],
+      "viewer": "QA-AT-hdnd-tinh"
+    },
+    {
+      "code": "KN-20261210-2055AB61",
+      "holder": "UBND tỉnh Cao Bằng",
+      "step": "B4",
+      "status": "CLASSIFIED_HDND",
+      "positionVersion": 3,
+      "canAssign": true,
+      "candidateCount": 189,
+      "actions": [
+        {
+          "code": "B4_B3_BACK",
+          "label": "Quay lại phân loại HĐND"
+        },
+        {
+          "code": "B4_B5",
+          "label": "Giao sở/ngành"
+        },
+        {
+          "code": "B4_B7U",
+          "label": "Trả kết quả"
+        }
+      ],
+      "keys": [
+        "assignedOrganizationUnitId",
+        "assignedOrganizationUnitName",
+        "canAssignPrimary",
+        "canAssignCoordinators",
+        "primaryCandidateUnits",
+        "coordinatorCandidateUnits",
+        "assignments",
+        "availableActions"
+      ],
+      "viewer": "QA-AT-ubnd-tinh",
+      "primaryCandidateCount": 18
+    },
+    {
+      "code": "KN-20261210-2055AB61",
+      "holder": "Sở Xây dựng",
+      "step": "B5",
+      "status": "IN_PROGRESS",
+      "positionVersion": 4,
+      "canAssign": true,
+      "candidateCount": 189,
+      "actions": [
+        {
+          "code": "B5_B4_BACK",
+          "label": "Quay lại UBND giao việc"
+        },
+        {
+          "code": "B5_B5E",
+          "label": "Gửi đánh giá"
+        }
+      ],
+      "keys": [
+        "assignedOrganizationUnitId",
+        "assignedOrganizationUnitName",
+        "canAssignPrimary",
+        "canAssignCoordinators",
+        "primaryCandidateUnits",
+        "coordinatorCandidateUnits",
+        "assignments",
+        "availableActions"
+      ],
+      "viewer": "QA-AT-so-xaydung"
+    }
+  ],
+  "commune": [
+    {
+      "loi": "không đăng nhập được tài khoản xã để tạo hồ sơ"
+    }
+  ],
+  "made": [
+    "3a2571da-6c62-4d0d-c4d4-846be83f9833"
+  ]
+}

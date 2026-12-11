@@ -1,0 +1,34 @@
+[
+  {
+    "env": "uat",
+    "base": "https://ubmattran-caobang.ddns.net",
+    "ok": true,
+    "login": {
+      "ok": true,
+      "url": "https://ubmattran-caobang.ddns.net/admin/Home"
+    },
+    "importStatus": 200,
+    "importUrl": "https://ubmattran-caobang.ddns.net/admin/Petitions/Import",
+    "pageText": "Lắng nghe dân nói Bảng quản trị nội bộ Quản trị Hồ sơ kiến nghị Báo cáo Thông báo Danh mục Cấu hình quy trình Hướng dẫn sử dụng Quản trị Tin bài Nhập hồ sơ từ Excel Tải file mẫu V4, kiểm tra xem trước, sửa/xóa dòng rồi mới lưu vào hệ thống. Tải mẫu Excel Danh sách 1. Tải file Excel Chọn file .xlsx Chọn tệp Chưa chọn tệp Kiểm tra xem trước Chỉ nhận .xlsx, tối đa 200 MB. admin Trang công khai",
+    "href": "/admin/Petitions/Import?handler=DownloadTemplate",
+    "suggested": "HoSo_Import.xlsx",
+    "saved": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MTTQ\\testcases\\import-excel\\_live\\mau-import-uat-20261211.xlsx",
+    "bytes": 26386
+  },
+  {
+    "env": "prod",
+    "base": "https://langnghedannoi.caobang.gov.vn",
+    "ok": true,
+    "login": {
+      "ok": true,
+      "url": "https://langnghedannoi.caobang.gov.vn/admin/Home"
+    },
+    "importStatus": 200,
+    "importUrl": "https://langnghedannoi.caobang.gov.vn/admin/Petitions/Import",
+    "pageText": "Lắng nghe dân nói Bảng quản trị nội bộ Quản trị Hồ sơ kiến nghị Báo cáo Thông báo Danh mục Cấu hình quy trình Hướng dẫn sử dụng Quản trị Tin bài Nhập hồ sơ từ Excel Tải file mẫu V4, kiểm tra xem trước, sửa/xóa dòng rồi mới lưu vào hệ thống. Tải mẫu Excel Danh sách 1. Tải file Excel Chọn file .xlsx Chọn tệp Chưa chọn tệp Kiểm tra xem trước Chỉ nhận .xlsx, tối đa 200 MB. admin Trang công khai 5",
+    "href": "/admin/Petitions/Import?handler=DownloadTemplate",
+    "suggested": "HoSo_Import.xlsx",
+    "saved": "C:\\Users\\qctec\\Downloads\\QC\\projects\\MTTQ\\testcases\\import-excel\\_live\\mau-import-prod-20261211.xlsx",
+    "bytes": 26378
+  }
+]

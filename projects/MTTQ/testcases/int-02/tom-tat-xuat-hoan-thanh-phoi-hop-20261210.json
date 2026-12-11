@@ -1,0 +1,14 @@
+{
+  "cases": 147,
+  "files": [
+    "testcase_hoan_thanh_phoi_hop_20261210.xlsx"
+  ],
+  "dataCounts": {
+    "DATA_UC02": 17,
+    "DATA_UC03_LUU": 101,
+    "DATA_UC03_HT": 101,
+    "DATA_UC03_DAIDIEN": 85,
+    "DATA_UC05": 51510
+  },
+  "env": "https://ubmattran-caobang.ddns.net"
+}

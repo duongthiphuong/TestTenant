@@ -341,6 +341,16 @@ Cờ dọn: `node automation/qa/engine/cleanup-rpt.js --confirm` (nhóm báo cá
 | **Script tạo** | `testcases/_seed-flow-keep-all-audiences.mjs` |
 | **Ghi chú 06/10** | Lượt đối chiếu quyền 06/10 thấy 27 hồ sơ KEEP trong sổ đã bị xoá trên UAT (không do lượt nào của QA ghi biên bản). Chờ QA xác nhận rồi gỡ mục fixture này |
 
+### `QA-AUTOTEST` tài khoản đơn vị phối hợp — fixture của đợt hoàn thành phối hợp
+
+| | |
+|---|---|
+| **Tiền tố** | `QA-AUTOTEST-PH-` |
+| **Giữ để làm gì** | Đăng nhập đúng đơn vị phối hợp khi đơn vị đó chưa có tài khoản, trong đợt kiểm Hoàn thành phối hợp trên UAT |
+| **Ai chịu trách nhiệm** | Trang |
+| **Cờ dọn riêng** | Xóa tài khoản có tên bắt đầu bằng `QA-AUTOTEST-PH-` sau khi đợt chạy kết thúc |
+| **Lịch quét** | Quét khi kết thúc đợt chạy, và quét lại sau 14 ngày nếu đợt chưa kết thúc |
+
 ### `dan_moi` chưa phải fixture giữ lâu
 
 `LN_76` cần một tài khoản luôn rỗng. Tài khoản đó chỉ thành fixture khi có đủ 4 điều kiện của `D-01`.

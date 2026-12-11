@@ -1,0 +1,1462 @@
+{
+  "QT_TINH": {
+    "status": 200,
+    "transitions": [
+      {
+        "code": "B1_B2",
+        "label": "Gửi MTTQ phân loại",
+        "from": "B1",
+        "to": "B2",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2_B1_BACK",
+        "label": "Quay lại Ban dân chủ",
+        "from": "B2",
+        "to": "B1",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2_B3",
+        "label": "Chuyển HĐND tỉnh",
+        "from": "B2",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2_B7M",
+        "label": "Trả kết quả",
+        "from": "B2",
+        "to": "B7M",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B2_BACK",
+        "label": "Quay lại phân loại MTTQ",
+        "from": "B3",
+        "to": "B2",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B4",
+        "label": "Chuyển UBND tỉnh",
+        "from": "B3",
+        "to": "B4",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B6",
+        "label": "Trình Trung ương",
+        "from": "B3",
+        "to": "B6",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B7H",
+        "label": "Trả kết quả",
+        "from": "B3",
+        "to": "B7H",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4_B3_BACK",
+        "label": "Quay lại phân loại HĐND",
+        "from": "B4",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4_B5",
+        "label": "Giao sở/ngành",
+        "from": "B4",
+        "to": "B5",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4_B7U",
+        "label": "Trả kết quả",
+        "from": "B4",
+        "to": "B7U",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5_B4_BACK",
+        "label": "Quay lại UBND giao việc",
+        "from": "B5",
+        "to": "B4",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5_B5E",
+        "label": "Gửi đánh giá",
+        "from": "B5",
+        "to": "B5E",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5E_B5S",
+        "label": "Đạt",
+        "from": "B5E",
+        "to": "B5S",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5E_B5_BACK",
+        "label": "Không đạt",
+        "from": "B5E",
+        "to": "B5",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5S_B5_BACK",
+        "label": "Chỉnh sửa kết quả xử lý",
+        "from": "B5S",
+        "to": "B5",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B6_B3_BACK",
+        "label": "Quay lại phân loại HĐND",
+        "from": "B6",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B6_B7H",
+        "label": "Trả kết quả",
+        "from": "B6",
+        "to": "B7H",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B7M_B2_BACK",
+        "label": "Quay lại phân loại MTTQ",
+        "from": "B7M",
+        "to": "B2",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B7H_B3_BACK",
+        "label": "Quay lại phân loại HĐND",
+        "from": "B7H",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B7U_B4_BACK",
+        "label": "Quay lại UBND giao việc",
+        "from": "B7U",
+        "to": "B4",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      }
+    ],
+    "stepActions": [
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B4",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CANCEL",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B5",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B7H",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B7M",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B6",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B7U",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B5E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CANCEL",
+        "step": "B1",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CLASSIFY_PETITION",
+        "step": "B3",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B5S",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "EDIT_PETITION",
+        "step": "B1",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CLASSIFY_PETITION",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B7H",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B7U",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B3",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B7M",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B5",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B5S",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B5E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B7M",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B7H",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CLASSIFY_PETITION",
+        "step": "B1",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B7U",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      }
+    ],
+    "handoffs": [
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "TINH_B1_TO_XA_B2",
+        "label": "Giao xuống MTTQ xã",
+        "from": "B1",
+        "to": "QT_XA"
+      },
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "TINH_B2_TO_XA_B2",
+        "label": "Giao xuống MTTQ xã",
+        "from": "B2",
+        "to": "QT_XA"
+      },
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "TINH_B3_TO_XA_B3",
+        "label": "Chuyển xuống HĐND xã",
+        "from": "B3",
+        "to": "QT_XA"
+      },
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "TINH_B4_TO_XA_B4",
+        "label": "Chuyển xuống UBND xã",
+        "from": "B4",
+        "to": "QT_XA"
+      }
+    ]
+  },
+  "QT_XA": {
+    "status": 200,
+    "transitions": [
+      {
+        "code": "B1_B2",
+        "label": "Gửi MTTQ phân loại",
+        "from": "B1",
+        "to": "B2",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2_B1_BACK",
+        "label": "Quay lại Ban dân chủ",
+        "from": "B2",
+        "to": "B1",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2_B2P",
+        "label": "Xử lý ngay",
+        "from": "B2",
+        "to": "B2P",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2_B3",
+        "label": "Chuyển HĐND",
+        "from": "B2",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2P_B2_BACK",
+        "label": "Quay lại phân loại MTTQ",
+        "from": "B2P",
+        "to": "B2",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2P_B2E",
+        "label": "Gửi đánh giá",
+        "from": "B2P",
+        "to": "B2E",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B2_BACK",
+        "label": "Quay lại phân loại MTTQ",
+        "from": "B3",
+        "to": "B2",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B3P",
+        "label": "Xử lý ngay",
+        "from": "B3",
+        "to": "B3P",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3_B4",
+        "label": "Chuyển UBND",
+        "from": "B3",
+        "to": "B4",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3P_B3_BACK",
+        "label": "Quay lại phân loại HĐND",
+        "from": "B3P",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3P_B3E",
+        "label": "Gửi đánh giá",
+        "from": "B3P",
+        "to": "B3E",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4_B3_BACK",
+        "label": "Quay lại phân loại HĐND",
+        "from": "B4",
+        "to": "B3",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4_B4E",
+        "label": "Gửi đánh giá",
+        "from": "B4",
+        "to": "B4E",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2E_B5M",
+        "label": "Đạt",
+        "from": "B2E",
+        "to": "B5M",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B2E_B2P_BACK",
+        "label": "Không đạt",
+        "from": "B2E",
+        "to": "B2P",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3E_B5H",
+        "label": "Đạt",
+        "from": "B3E",
+        "to": "B5H",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B3E_B3P_BACK",
+        "label": "Không đạt",
+        "from": "B3E",
+        "to": "B3P",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4E_B5U",
+        "label": "Đạt",
+        "from": "B4E",
+        "to": "B5U",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B4E_B4_BACK",
+        "label": "Không đạt",
+        "from": "B4E",
+        "to": "B4",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5M_B2P_BACK",
+        "label": "Chỉnh sửa kết quả xử lý",
+        "from": "B5M",
+        "to": "B2P",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5H_B3P_BACK",
+        "label": "Chỉnh sửa kết quả xử lý",
+        "from": "B5H",
+        "to": "B3P",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      },
+      {
+        "code": "B5U_B4_BACK",
+        "label": "Chỉnh sửa kết quả xử lý",
+        "from": "B5U",
+        "to": "B4",
+        "keys": [
+          "fromStepCode",
+          "toStepCode",
+          "actionCode",
+          "displayName",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ]
+      }
+    ],
+    "stepActions": [
+      {
+        "code": "CLASSIFY_PETITION",
+        "step": "B3",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B4",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CANCEL",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B3E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B2E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B5H",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CANCEL",
+        "step": "B1",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B5M",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B5U",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B2P",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B4E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "WRITE_PETITION_RESULT",
+        "step": "B3P",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B2E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B4",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B5U",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B2P",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B3E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B4E",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B5M",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "EDIT_PETITION",
+        "step": "B1",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CLASSIFY_PETITION",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B3",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_RESULT_PUBLIC",
+        "step": "B5H",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B3P",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "CLASSIFY_PETITION",
+        "step": "B1",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "MANAGE_PUBLIC",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "TRANSFER_PRIMARY",
+        "step": "B4",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "TRANSFER_PRIMARY",
+        "step": "B3",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      },
+      {
+        "code": "TRANSFER_PRIMARY",
+        "step": "B2",
+        "keys": [
+          "stepCode",
+          "actionCode",
+          "isActive",
+          "sortOrder",
+          "resultStatusCode"
+        ]
+      }
+    ],
+    "handoffs": [
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "XA_B1_TO_TINH_B2",
+        "label": "Chuyển lên MTTQ tỉnh",
+        "from": "B1",
+        "to": "QT_TINH"
+      },
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "XA_B2_TO_TINH_B2",
+        "label": "Chuyển lên MTTQ tỉnh",
+        "from": "B2",
+        "to": "QT_TINH"
+      },
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "XA_B3_TO_TINH_B3",
+        "label": "Chuyển lên HĐND tỉnh",
+        "from": "B3",
+        "to": "QT_TINH"
+      },
+      {
+        "keys": [
+          "id",
+          "code",
+          "name",
+          "fromProcessCode",
+          "fromStepCode",
+          "toProcessCode",
+          "toStepCode",
+          "actionCode",
+          "requiresNote",
+          "buttonColor",
+          "isActive",
+          "sortOrder"
+        ],
+        "code": "XA_B4_TO_TINH_B4",
+        "label": "Chuyển lên UBND tỉnh",
+        "from": "B4",
+        "to": "QT_TINH"
+      }
+    ]
+  }
+}

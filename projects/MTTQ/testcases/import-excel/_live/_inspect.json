@@ -1,0 +1,1562 @@
+{
+  "mau": {
+    "file": "projects/MTTQ/testcases/import-excel/_live/mau-import.xlsx",
+    "headers": [
+      {
+        "col": 1,
+        "v": "STT",
+        "codes": [
+          83,
+          84,
+          84
+        ]
+      },
+      {
+        "col": 2,
+        "v": "Tên người kiến nghị",
+        "codes": [
+          84,
+          234,
+          110,
+          32,
+          110,
+          103,
+          432,
+          7901,
+          105,
+          32,
+          107,
+          105,
+          7871,
+          110,
+          32,
+          110,
+          103,
+          104,
+          7883
+        ]
+      },
+      {
+        "col": 3,
+        "v": "Điện thoại",
+        "codes": [
+          272,
+          105,
+          7879,
+          110,
+          32,
+          116,
+          104,
+          111,
+          7841,
+          105
+        ]
+      },
+      {
+        "col": 4,
+        "v": "Email",
+        "codes": [
+          69,
+          109,
+          97,
+          105,
+          108
+        ]
+      },
+      {
+        "col": 5,
+        "v": "Địa chỉ",
+        "codes": [
+          272,
+          7883,
+          97,
+          32,
+          99,
+          104,
+          7881
+        ]
+      },
+      {
+        "col": 6,
+        "v": "Nguồn hồ sơ",
+        "codes": [
+          78,
+          103,
+          117,
+          7891,
+          110,
+          32,
+          104,
+          7891,
+          32,
+          115,
+          417
+        ]
+      },
+      {
+        "col": 7,
+        "v": "Ghi chú nguồn",
+        "codes": [
+          71,
+          104,
+          105,
+          32,
+          99,
+          104,
+          250,
+          32,
+          110,
+          103,
+          117,
+          7891,
+          110
+        ]
+      },
+      {
+        "col": 8,
+        "v": "Ngày tiếp nhận",
+        "codes": [
+          78,
+          103,
+          224,
+          121,
+          32,
+          116,
+          105,
+          7871,
+          112,
+          32,
+          110,
+          104,
+          7853,
+          110
+        ]
+      },
+      {
+        "col": 9,
+        "v": "Xã/Phường thụ lý",
+        "codes": [
+          88,
+          227,
+          47,
+          80,
+          104,
+          432,
+          7901,
+          110,
+          103,
+          32,
+          116,
+          104,
+          7909,
+          32,
+          108,
+          253
+        ]
+      },
+      {
+        "col": 10,
+        "v": "Lĩnh vực",
+        "codes": [
+          76,
+          297,
+          110,
+          104,
+          32,
+          118,
+          7921,
+          99
+        ]
+      },
+      {
+        "col": 11,
+        "v": "Nội dung kiến nghị",
+        "codes": [
+          78,
+          7897,
+          105,
+          32,
+          100,
+          117,
+          110,
+          103,
+          32,
+          107,
+          105,
+          7871,
+          110,
+          32,
+          110,
+          103,
+          104,
+          7883
+        ]
+      },
+      {
+        "col": 12,
+        "v": "Đề xuất",
+        "codes": [
+          272,
+          7873,
+          32,
+          120,
+          117,
+          7845,
+          116
+        ]
+      },
+      {
+        "col": 13,
+        "v": "Tình trạng import",
+        "codes": [
+          84,
+          236,
+          110,
+          104,
+          32,
+          116,
+          114,
+          7841,
+          110,
+          103,
+          32,
+          105,
+          109,
+          112,
+          111,
+          114,
+          116
+        ]
+      },
+      {
+        "col": 14,
+        "v": "Nội dung kết quả/trả lời",
+        "codes": [
+          78,
+          7897,
+          105,
+          32,
+          100,
+          117,
+          110,
+          103,
+          32,
+          107,
+          7871,
+          116,
+          32,
+          113,
+          117,
+          7843,
+          47,
+          116,
+          114,
+          7843,
+          32,
+          108,
+          7901,
+          105
+        ]
+      },
+      {
+        "col": 15,
+        "v": "Số văn bản trả lời",
+        "codes": [
+          83,
+          7889,
+          32,
+          118,
+          259,
+          110,
+          32,
+          98,
+          7843,
+          110,
+          32,
+          116,
+          114,
+          7843,
+          32,
+          108,
+          7901,
+          105
+        ]
+      },
+      {
+        "col": 16,
+        "v": "Ngày nộp kết quả",
+        "codes": [
+          78,
+          103,
+          224,
+          121,
+          32,
+          110,
+          7897,
+          112,
+          32,
+          107,
+          7871,
+          116,
+          32,
+          113,
+          117,
+          7843
+        ]
+      },
+      {
+        "col": 17,
+        "v": "Công khai Dashboard",
+        "codes": [
+          67,
+          244,
+          110,
+          103,
+          32,
+          107,
+          104,
+          97,
+          105,
+          32,
+          68,
+          97,
+          115,
+          104,
+          98,
+          111,
+          97,
+          114,
+          100
+        ]
+      },
+      {
+        "col": 18,
+        "v": "Ghi chú nội bộ",
+        "codes": [
+          71,
+          104,
+          105,
+          32,
+          99,
+          104,
+          250,
+          32,
+          110,
+          7897,
+          105,
+          32,
+          98,
+          7897
+        ]
+      },
+      {
+        "col": 19,
+        "v": "Đơn vị xử lý chính",
+        "codes": [
+          272,
+          417,
+          110,
+          32,
+          118,
+          7883,
+          32,
+          120,
+          7917,
+          32,
+          108,
+          253,
+          32,
+          99,
+          104,
+          237,
+          110,
+          104
+        ]
+      },
+      {
+        "col": 20,
+        "v": "Đơn vị phối hợp",
+        "codes": [
+          272,
+          417,
+          110,
+          32,
+          118,
+          7883,
+          32,
+          112,
+          104,
+          7889,
+          105,
+          32,
+          104,
+          7907,
+          112
+        ]
+      }
+    ],
+    "headerStars": [],
+    "validationSummary": [
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$G$2:$G$6"
+          ],
+          "showErrorMessage": true
+        },
+        "cols": {
+          "F": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$D$2:$D$169"
+          ],
+          "allowBlank": true,
+          "showErrorMessage": true
+        },
+        "cols": {
+          "I": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$U$2:$U$18"
+          ],
+          "showErrorMessage": true
+        },
+        "cols": {
+          "J": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$J$2:$J$6"
+          ],
+          "showErrorMessage": true
+        },
+        "cols": {
+          "M": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$S$2:$S$3"
+          ],
+          "showErrorMessage": true
+        },
+        "cols": {
+          "Q": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$M$2:$M$17"
+          ],
+          "allowBlank": true,
+          "showErrorMessage": true
+        },
+        "cols": {
+          "S": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "DanhMuc!$P$2:$P$190"
+          ],
+          "allowBlank": true,
+          "showErrorMessage": true
+        },
+        "cols": {
+          "T": {
+            "min": 2,
+            "max": 1001,
+            "n": 1000
+          }
+        },
+        "count": 1000
+      }
+    ],
+    "catalogCounts": {
+      "linhVuc": 17,
+      "linhVucTen": 17,
+      "xa": 168,
+      "nguon": 5,
+      "tinhTrang": 5,
+      "tinhTrangCode": 5,
+      "donVi": 16,
+      "phoiHop": 189,
+      "congKhai": 2
+    },
+    "catalogsSmall": {
+      "linhVuc": [
+        "LV00 - CHƯA PHÂN LOẠI",
+        "LV01 - SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+        "LV02 - CÔNG NGHIỆP – XÂY DỰNG",
+        "LV03 - THƯƠNG MẠI – DỊCH VỤ",
+        "LV04 - CẢI CÁCH HÀNH CHÍNH; CẢI THIỆN, NÂNG CAO NĂNG LỰC CẠNH TRANH VÀ KHUYẾN KHÍCH PHÁT TRIỂN KINH TẾ TƯ NHÂN, KINH TẾ TẬP THỂ",
+        "LV05 - QUẢN LÝ, ĐIỀU HÀNH NGÂN SÁCH, TÀI SẢN CÔNG, HOẠT ĐỘNG TÍN DỤNG",
+        "LV06 - QUY HOẠCH, ĐẦU TƯ KẾT CẤU HẠ TẦNG GIAO THÔNG, HẠ TẦNG ĐÔ THỊ, HẠ TẦNG KHU KINH TẾ, KHU CÔNG NGHIỆP",
+        "LV07 - LAO ĐỘNG, VIỆC LÀM, GIẢM NGHÈO VÀ AN SINH XÃ HỘI",
+        "LV08 - Y TẾ, CHĂM SÓC SỨC KHỎE NHÂN DÂN",
+        "LV09 - GIÁO DỤC – ĐÀO TẠO",
+        "LV10 - KHOA HỌC CÔNG NGHỆ VÀ THÔNG TIN",
+        "LV11 - VĂN HÓA, THỂ THAO, DU LỊCH VÀ TRUYỀN THÔNG",
+        "LV12 - DÂN TỘC, TÔN GIÁO",
+        "LV13 - NỘI VỤ, THANH TRA, TƯ PHÁP",
+        "LV14 - QUẢN LÝ TÀI NGUYÊN, MÔI TRƯỜNG; PHÒNG CHỐNG THIÊN TAI, ỨNG PHÓ VỚI BIẾN ĐỔI KHÍ HẬU",
+        "LV15 - ĐỐI NGOẠI, QUỐC PHÒNG – AN NINH VÀ TRẬT TỰ AN TOÀN XÃ HỘI",
+        "LV16 - KHÁC"
+      ],
+      "linhVucTen": [
+        "CHƯA PHÂN LOẠI",
+        "SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+        "CÔNG NGHIỆP – XÂY DỰNG",
+        "THƯƠNG MẠI – DỊCH VỤ",
+        "CẢI CÁCH HÀNH CHÍNH; CẢI THIỆN, NÂNG CAO NĂNG LỰC CẠNH TRANH VÀ KHUYẾN KHÍCH PHÁT TRIỂN KINH TẾ TƯ NHÂN, KINH TẾ TẬP THỂ",
+        "QUẢN LÝ, ĐIỀU HÀNH NGÂN SÁCH, TÀI SẢN CÔNG, HOẠT ĐỘNG TÍN DỤNG",
+        "QUY HOẠCH, ĐẦU TƯ KẾT CẤU HẠ TẦNG GIAO THÔNG, HẠ TẦNG ĐÔ THỊ, HẠ TẦNG KHU KINH TẾ, KHU CÔNG NGHIỆP",
+        "LAO ĐỘNG, VIỆC LÀM, GIẢM NGHÈO VÀ AN SINH XÃ HỘI",
+        "Y TẾ, CHĂM SÓC SỨC KHỎE NHÂN DÂN",
+        "GIÁO DỤC – ĐÀO TẠO",
+        "KHOA HỌC CÔNG NGHỆ VÀ THÔNG TIN",
+        "VĂN HÓA, THỂ THAO, DU LỊCH VÀ TRUYỀN THÔNG",
+        "DÂN TỘC, TÔN GIÁO",
+        "NỘI VỤ, THANH TRA, TƯ PHÁP",
+        "QUẢN LÝ TÀI NGUYÊN, MÔI TRƯỜNG; PHÒNG CHỐNG THIÊN TAI, ỨNG PHÓ VỚI BIẾN ĐỔI KHÍ HẬU",
+        "ĐỐI NGOẠI, QUỐC PHÒNG – AN NINH VÀ TRẬT TỰ AN TOÀN XÃ HỘI",
+        "KHÁC"
+      ],
+      "nguon": [
+        "Tiếp xúc cử tri (TXCT)",
+        "Công dân gửi trực tiếp",
+        "Cơ quan chuyển đến",
+        "Báo cáo chuyên đề",
+        "Khác"
+      ],
+      "tinhTrang": [
+        "Đã giải quyết tại xã/phường",
+        "Đang xử lý tại xã/phường",
+        "Đã nộp lên HĐND tỉnh",
+        "Đã trình UBND tỉnh",
+        "Đã giao sở/ngành"
+      ],
+      "tinhTrangCode": [
+        "RESOLVED_XA",
+        "PROCESSING_XA",
+        "SUBMITTED_HDND_TINH",
+        "ASSIGNED_UBND_TINH",
+        "ASSIGNED_SO_NGANH"
+      ],
+      "congKhai": [
+        "Có",
+        "Không"
+      ],
+      "donVi": [
+        "UBND tỉnh Cao Bằng",
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Xây dựng",
+        "Sở Nông nghiệp và Môi trường",
+        "Sở Khoa học và Công nghệ",
+        "Sở Dân tộc và Tôn giáo",
+        "Văn phòng UBND tỉnh",
+        "Thanh tra tỉnh",
+        "Sở Tư pháp",
+        "Sở Giáo dục và Đào tạo",
+        "Sở Y tế",
+        "Sở Công Thương",
+        "Sở Văn hoá, Thể thao và Du lịch",
+        "Sở Ngoại vụ",
+        "Ban Quản lý Khu kinh tế tỉnh Cao Bằng"
+      ],
+      "xaCount": 168,
+      "xaFirst": [
+        "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+        "HĐND Phường Thục Phán",
+        "UBND Phường Thục Phán"
+      ],
+      "xaLast": [
+        "Ủy ban MTTQ Việt Nam Xã Đình Phong",
+        "HĐND Xã Đình Phong",
+        "UBND Xã Đình Phong"
+      ],
+      "phoiHopCount": 189,
+      "phoiHopHasTest": [
+        "TEST Ủy ban Tỉnh Thử Nghiệm",
+        "TEST Xã Bình Long Thử Nghiệm",
+        "TEST Xã An Hòa Thử Nghiệm"
+      ],
+      "phoiHopHasHdndThucPhan": true,
+      "xaHasHdndThucPhan": true,
+      "donViHasTaiChinh": [
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Xây dựng",
+        "Sở Nông nghiệp và Môi trường"
+      ],
+      "phoiHopHasTaiChinh": [
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Xây dựng",
+        "Sở Nông nghiệp và Môi trường"
+      ],
+      "junk": []
+    },
+    "dataRows": 1,
+    "lastData": 2,
+    "rowCount": 634,
+    "sampleDates": [
+      {
+        "sheet": "HoSo_Import",
+        "r": 2,
+        "col": 1,
+        "type": 3,
+        "value": "1"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 2,
+        "col": 3,
+        "type": 3,
+        "value": "0912345678"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 2,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2021-05-20"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 2,
+        "col": 16,
+        "type": 3,
+        "value": "2026-05-10"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 1,
+        "type": 3,
+        "value": "1"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 3,
+        "type": 3,
+        "value": "0912345678"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 8,
+        "type": 2,
+        "value": 44661
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 16,
+        "type": 3,
+        "value": "2026-05-10"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 3,
+        "col": 1,
+        "type": 3,
+        "value": "2"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 3,
+        "col": 3,
+        "type": 3,
+        "value": "0978123456"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 3,
+        "col": 8,
+        "type": 2,
+        "value": 46157
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 4,
+        "col": 1,
+        "type": 3,
+        "value": "3"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 4,
+        "col": 8,
+        "type": 2,
+        "value": 46162
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 5,
+        "col": 1,
+        "type": 3,
+        "value": "4"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 5,
+        "col": 3,
+        "type": 3,
+        "value": "0965432100"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 5,
+        "col": 8,
+        "type": 3,
+        "value": "2026-05-25"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 6,
+        "col": 1,
+        "type": 3,
+        "value": "5"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 6,
+        "col": 3,
+        "type": 3,
+        "value": "0912000111"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 6,
+        "col": 8,
+        "type": 3,
+        "value": "2026-06-01"
+      }
+    ],
+    "definedNames": []
+  },
+  "v4": {
+    "file": "projects/MTTQ/docs/HoSo_Import_V4_Phu_luc_19-6-2026.xlsx",
+    "headers": [
+      {
+        "col": 1,
+        "v": "STT",
+        "codes": [
+          83,
+          84,
+          84
+        ]
+      },
+      {
+        "col": 2,
+        "v": "Tên người kiến nghị",
+        "codes": [
+          84,
+          234,
+          110,
+          32,
+          110,
+          103,
+          432,
+          7901,
+          105,
+          32,
+          107,
+          105,
+          7871,
+          110,
+          32,
+          110,
+          103,
+          104,
+          7883
+        ]
+      },
+      {
+        "col": 3,
+        "v": "Điện thoại",
+        "codes": [
+          272,
+          105,
+          7879,
+          110,
+          32,
+          116,
+          104,
+          111,
+          7841,
+          105
+        ]
+      },
+      {
+        "col": 4,
+        "v": "Email",
+        "codes": [
+          69,
+          109,
+          97,
+          105,
+          108
+        ]
+      },
+      {
+        "col": 5,
+        "v": "Địa chỉ",
+        "codes": [
+          272,
+          7883,
+          97,
+          32,
+          99,
+          104,
+          7881
+        ]
+      },
+      {
+        "col": 6,
+        "v": "Nguồn hồ sơ",
+        "codes": [
+          78,
+          103,
+          117,
+          7891,
+          110,
+          32,
+          104,
+          7891,
+          32,
+          115,
+          417
+        ]
+      },
+      {
+        "col": 7,
+        "v": "Ghi chú nguồn",
+        "codes": [
+          71,
+          104,
+          105,
+          32,
+          99,
+          104,
+          250,
+          32,
+          110,
+          103,
+          117,
+          7891,
+          110
+        ]
+      },
+      {
+        "col": 8,
+        "v": "Ngày tiếp nhận",
+        "codes": [
+          78,
+          103,
+          224,
+          121,
+          32,
+          116,
+          105,
+          7871,
+          112,
+          32,
+          110,
+          104,
+          7853,
+          110
+        ]
+      },
+      {
+        "col": 9,
+        "v": "Xã/Phường thụ lý",
+        "codes": [
+          88,
+          227,
+          47,
+          80,
+          104,
+          432,
+          7901,
+          110,
+          103,
+          32,
+          116,
+          104,
+          7909,
+          32,
+          108,
+          253
+        ]
+      },
+      {
+        "col": 10,
+        "v": "Lĩnh vực",
+        "codes": [
+          76,
+          297,
+          110,
+          104,
+          32,
+          118,
+          7921,
+          99
+        ]
+      },
+      {
+        "col": 11,
+        "v": "Nội dung kiến nghị",
+        "codes": [
+          78,
+          7897,
+          105,
+          32,
+          100,
+          117,
+          110,
+          103,
+          32,
+          107,
+          105,
+          7871,
+          110,
+          32,
+          110,
+          103,
+          104,
+          7883
+        ]
+      },
+      {
+        "col": 12,
+        "v": "Đề xuất",
+        "codes": [
+          272,
+          7873,
+          32,
+          120,
+          117,
+          7845,
+          116
+        ]
+      },
+      {
+        "col": 13,
+        "v": "Tình trạng import",
+        "codes": [
+          84,
+          236,
+          110,
+          104,
+          32,
+          116,
+          114,
+          7841,
+          110,
+          103,
+          32,
+          105,
+          109,
+          112,
+          111,
+          114,
+          116
+        ]
+      },
+      {
+        "col": 14,
+        "v": "Nội dung kết quả/trả lời",
+        "codes": [
+          78,
+          7897,
+          105,
+          32,
+          100,
+          117,
+          110,
+          103,
+          32,
+          107,
+          7871,
+          116,
+          32,
+          113,
+          117,
+          7843,
+          47,
+          116,
+          114,
+          7843,
+          32,
+          108,
+          7901,
+          105
+        ]
+      },
+      {
+        "col": 15,
+        "v": "Số văn bản trả lời",
+        "codes": [
+          83,
+          7889,
+          32,
+          118,
+          259,
+          110,
+          32,
+          98,
+          7843,
+          110,
+          32,
+          116,
+          114,
+          7843,
+          32,
+          108,
+          7901,
+          105
+        ]
+      },
+      {
+        "col": 16,
+        "v": "Ngày nộp kết quả",
+        "codes": [
+          78,
+          103,
+          224,
+          121,
+          32,
+          110,
+          7897,
+          112,
+          32,
+          107,
+          7871,
+          116,
+          32,
+          113,
+          117,
+          7843
+        ]
+      },
+      {
+        "col": 17,
+        "v": "Công khai Dashboard",
+        "codes": [
+          67,
+          244,
+          110,
+          103,
+          32,
+          107,
+          104,
+          97,
+          105,
+          32,
+          68,
+          97,
+          115,
+          104,
+          98,
+          111,
+          97,
+          114,
+          100
+        ]
+      },
+      {
+        "col": 18,
+        "v": "Ghi chú nội bộ",
+        "codes": [
+          71,
+          104,
+          105,
+          32,
+          99,
+          104,
+          250,
+          32,
+          110,
+          7897,
+          105,
+          32,
+          98,
+          7897
+        ]
+      },
+      {
+        "col": 19,
+        "v": "Đơn vị xử lý chính",
+        "codes": [
+          272,
+          417,
+          110,
+          32,
+          118,
+          7883,
+          32,
+          120,
+          7917,
+          32,
+          108,
+          253,
+          32,
+          99,
+          104,
+          237,
+          110,
+          104
+        ]
+      },
+      {
+        "col": 20,
+        "v": "Đơn vị phối hợp",
+        "codes": [
+          272,
+          417,
+          110,
+          32,
+          118,
+          7883,
+          32,
+          112,
+          104,
+          7889,
+          105,
+          32,
+          104,
+          7907,
+          112
+        ]
+      }
+    ],
+    "headerStars": [],
+    "validationSummary": [
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "\"Tiếp xúc cử tri (TXCT),Công dân gửi trực tiếp,Cơ quan chuyển đến,Báo cáo chuyên đề,Khác\""
+          ]
+        },
+        "cols": {
+          "F": {
+            "min": 2,
+            "max": 634,
+            "n": 633
+          }
+        },
+        "count": 633
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "\"Đã giải quyết tại xã/phường,Đang xử lý tại xã/phường,Đã nộp lên HĐND tỉnh,Đã trình UBND tỉnh,Đã giao sở/ngành\""
+          ]
+        },
+        "cols": {
+          "M": {
+            "min": 2,
+            "max": 634,
+            "n": 633
+          }
+        },
+        "count": 633
+      },
+      {
+        "rule": {
+          "type": "list",
+          "formulae": [
+            "\"Có,Không\""
+          ]
+        },
+        "cols": {
+          "Q": {
+            "min": 2,
+            "max": 634,
+            "n": 633
+          }
+        },
+        "count": 633
+      }
+    ],
+    "catalogCounts": {
+      "linhVuc": 17,
+      "linhVucTen": 0,
+      "xa": 168,
+      "nguon": 5,
+      "tinhTrang": 5,
+      "tinhTrangCode": 5,
+      "donVi": 16,
+      "phoiHop": 189,
+      "congKhai": 2
+    },
+    "catalogsSmall": {
+      "linhVuc": [
+        "LV00 - CHƯA PHÂN LOẠI",
+        "LV01 - SẢN XUẤT NÔNG, LÂM NGHIỆP VÀ XÂY DỰNG NÔNG THÔN MỚI",
+        "LV02 - CÔNG NGHIỆP – XÂY DỰNG",
+        "LV03 - THƯƠNG MẠI – DỊCH VỤ",
+        "LV04 - CẢI CÁCH HÀNH CHÍNH; CẢI THIỆN, NÂNG CAO NĂNG LỰC CẠNH TRANH VÀ KHUYẾN KHÍCH PHÁT TRIỂN KINH TẾ TƯ NHÂN, KINH TẾ TẬP THỂ",
+        "LV05 - QUẢN LÝ, ĐIỀU HÀNH NGÂN SÁCH, TÀI SẢN CÔNG, HOẠT ĐỘNG TÍN DỤNG",
+        "LV06 - QUY HOẠCH, ĐẦU TƯ KẾT CẤU HẠ TẦNG GIAO THÔNG, HẠ TẦNG ĐÔ THỊ, HẠ TẦNG KHU KINH TẾ, KHU CÔNG NGHIỆP",
+        "LV07 - LAO ĐỘNG, VIỆC LÀM, GIẢM NGHÈO VÀ AN SINH XÃ HỘI",
+        "LV08 - Y TẾ, CHĂM SÓC SỨC KHỎE NHÂN DÂN",
+        "LV09 - GIÁO DỤC – ĐÀO TẠO",
+        "LV10 - KHOA HỌC CÔNG NGHỆ VÀ THÔNG TIN",
+        "LV11 - VĂN HÓA, THỂ THAO, DU LỊCH VÀ TRUYỀN THÔNG",
+        "LV12 - DÂN TỘC, TÔN GIÁO",
+        "LV13 - NỘI VỤ, THANH TRA, TƯ PHÁP",
+        "LV14 - QUẢN LÝ TÀI NGUYÊN, MÔI TRƯỜNG; PHÒNG CHỐNG THIÊN TAI, ỨNG PHÓ VỚI BIẾN ĐỔI KHÍ HẬU",
+        "LV15 - ĐỐI NGOẠI, QUỐC PHÒNG – AN NINH VÀ TRẬT TỰ AN TOÀN XÃ HỘI",
+        "LV16 - KHÁC"
+      ],
+      "linhVucTen": [],
+      "nguon": [
+        "Tiếp xúc cử tri (TXCT)",
+        "Công dân gửi trực tiếp",
+        "Cơ quan chuyển đến",
+        "Báo cáo chuyên đề",
+        "Khác"
+      ],
+      "tinhTrang": [
+        "Đã giải quyết tại xã/phường",
+        "Đang xử lý tại xã/phường",
+        "Đã nộp lên HĐND tỉnh",
+        "Đã trình UBND tỉnh",
+        "Đã giao sở/ngành"
+      ],
+      "tinhTrangCode": [
+        "RESOLVED_XA",
+        "PROCESSING_XA",
+        "SUBMITTED_HDND_TINH",
+        "ASSIGNED_UBND_TINH",
+        "ASSIGNED_SO_NGANH"
+      ],
+      "congKhai": [
+        "Có",
+        "Không"
+      ],
+      "donVi": [
+        "UBND tỉnh Cao Bằng",
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Xây dựng",
+        "Sở Nông nghiệp và Môi trường",
+        "Sở Khoa học và Công nghệ",
+        "Sở Dân tộc và Tôn giáo",
+        "Văn phòng UBND tỉnh",
+        "Thanh tra tỉnh",
+        "Sở Tư pháp",
+        "Sở Giáo dục và Đào tạo",
+        "Sở Y tế",
+        "Sở Công Thương",
+        "Sở Văn hoá, Thể thao và Du lịch",
+        "Sở Ngoại vụ",
+        "Ban Quản lý Khu kinh tế tỉnh Cao Bằng"
+      ],
+      "xaCount": 168,
+      "xaFirst": [
+        "Ủy ban MTTQ Việt Nam Phường Thục Phán",
+        "HĐND Phường Thục Phán",
+        "UBND Phường Thục Phán"
+      ],
+      "xaLast": [
+        "Ủy ban MTTQ Việt Nam Xã Đình Phong",
+        "HĐND Xã Đình Phong",
+        "UBND Xã Đình Phong"
+      ],
+      "phoiHopCount": 189,
+      "phoiHopHasTest": [
+        "TEST Ủy ban Tỉnh Thử Nghiệm",
+        "TEST Xã Bình Long Thử Nghiệm",
+        "TEST Xã An Hòa Thử Nghiệm"
+      ],
+      "phoiHopHasHdndThucPhan": true,
+      "xaHasHdndThucPhan": true,
+      "donViHasTaiChinh": [
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Xây dựng",
+        "Sở Nông nghiệp và Môi trường"
+      ],
+      "phoiHopHasTaiChinh": [
+        "Sở Nội vụ",
+        "Sở Tài chính",
+        "Sở Xây dựng",
+        "Sở Nông nghiệp và Môi trường"
+      ],
+      "junk": []
+    },
+    "dataRows": 633,
+    "lastData": 634,
+    "rowCount": 634,
+    "sampleDates": [
+      {
+        "sheet": "HoSo_Import",
+        "r": 2,
+        "col": 1,
+        "type": 2,
+        "value": 1
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 2,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 3,
+        "col": 1,
+        "type": 2,
+        "value": 2
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 3,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 4,
+        "col": 1,
+        "type": 2,
+        "value": 3
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 4,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 5,
+        "col": 1,
+        "type": 2,
+        "value": 4
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 5,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 6,
+        "col": 1,
+        "type": 2,
+        "value": 5
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 6,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 7,
+        "col": 1,
+        "type": 2,
+        "value": 6
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 7,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 8,
+        "col": 1,
+        "type": 2,
+        "value": 7
+      },
+      {
+        "sheet": "HoSo_Import",
+        "r": 8,
+        "col": 8,
+        "type": 3,
+        "numFmt": "@",
+        "value": "2026-05-18"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 1,
+        "type": 3,
+        "value": "1"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 3,
+        "type": 3,
+        "value": "0912345678"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 8,
+        "type": 3,
+        "value": "2026-04-10"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 2,
+        "col": 16,
+        "type": 3,
+        "value": "2026-05-10"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 3,
+        "col": 1,
+        "type": 3,
+        "value": "2"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 3,
+        "col": 3,
+        "type": 3,
+        "value": "0978123456"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 3,
+        "col": 8,
+        "type": 3,
+        "value": "2026-05-15"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 4,
+        "col": 1,
+        "type": 3,
+        "value": "3"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 4,
+        "col": 8,
+        "type": 3,
+        "value": "2026-05-20"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 5,
+        "col": 1,
+        "type": 3,
+        "value": "4"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 5,
+        "col": 3,
+        "type": 3,
+        "value": "0965432100"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 5,
+        "col": 8,
+        "type": 3,
+        "value": "2026-05-25"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 6,
+        "col": 1,
+        "type": 3,
+        "value": "5"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 6,
+        "col": 3,
+        "type": 3,
+        "value": "0912000111"
+      },
+      {
+        "sheet": "TinhHuong_Mau",
+        "r": 6,
+        "col": 8,
+        "type": 3,
+        "value": "2026-06-01"
+      }
+    ],
+    "definedNames": []
+  }
+}

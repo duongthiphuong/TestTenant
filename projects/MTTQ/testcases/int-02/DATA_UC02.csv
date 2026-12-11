@@ -1,0 +1,18 @@
+Mã case mẫu,Loại đơn vị,Đơn vị phối hợp,Tiến độ,Kết quả,Ghi chú
+INT04_0000030,Ban dân chủ,Ban dân chủ MTTQ tỉnh Cao Bằng,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại Ban dân chủ
+INT04_0000030,Ban Quản lý Khu kinh tế tỉnh Cao Bằng,Ban Quản lý Khu kinh tế tỉnh Cao Bằng,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại Ban Quản lý Khu kinh tế tỉnh Cao Bằng
+INT04_0000030,Bộ Chỉ huy Quân sự tỉnh,Bộ Chỉ huy Quân sự tỉnh,100,QA-AUTOTEST kết quả phối hợp,Blocked nếu không tạo được tài khoản đúng vai trò
+INT04_0000030,Công an tỉnh,Công an tỉnh,100,QA-AUTOTEST kết quả phối hợp,Blocked nếu không tạo được tài khoản đúng vai trò
+INT04_0000030,HĐND phường,HĐND Phường Thục Phán,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại HĐND phường
+INT04_0000030,HĐND tỉnh,HĐND tỉnh Cao Bằng,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại HĐND tỉnh
+INT04_0000030,HĐND xã,HĐND Xã Đình Phong,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại HĐND xã
+INT04_0000030,Sở,"Sở Văn hoá, Thể thao và Du lịch",100,QA-AUTOTEST kết quả phối hợp,Đại diện loại Sở
+INT04_0000030,Thanh tra tỉnh,Thanh tra tỉnh,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại Thanh tra tỉnh
+INT04_0000030,Thi hành án dân sự tỉnh,Thi hành án dân sự tỉnh,100,QA-AUTOTEST kết quả phối hợp,Blocked nếu không tạo được tài khoản đúng vai trò
+INT04_0000030,UBND phường,UBND Phường Thục Phán,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại UBND phường
+INT04_0000030,UBND tỉnh,UBND tỉnh Cao Bằng,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại UBND tỉnh
+INT04_0000030,UBND xã,UBND Xã Đình Phong,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại UBND xã
+INT04_0000030,MTTQ phường,Ủy ban MTTQ Việt Nam Phường Thục Phán,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại MTTQ phường
+INT04_0000030,MTTQ tỉnh,Ủy ban MTTQ Việt Nam tỉnh Cao Bằng,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại MTTQ tỉnh
+INT04_0000030,MTTQ xã,Ủy ban MTTQ Việt Nam Xã Đình Phong,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại MTTQ xã
+INT04_0000030,Văn phòng UBND tỉnh,Văn phòng UBND tỉnh,100,QA-AUTOTEST kết quả phối hợp,Đại diện loại Văn phòng UBND tỉnh
