@@ -378,3 +378,27 @@ Kỳ vọng viết trong case là form không gửi và trình duyệt báo lỗ
 **Lý do không phải bug:** QA chốt hành vi này là hợp lý. Giá trị ngoài khoảng được đưa về biên đang hiện trên thẻ, và giá trị lệch bước được làm tròn rồi vẫn hoàn thành. Không giữ ba case này là lỗi mở.
 
 **Bằng chứng:** `results/hoso/202612111201-hoan-thanh-phoi-hop/shots/INT04_0000042-sau.png` · `…/INT04_0000043-sau.png` · `…/INT04_0000044-sau.png`
+
+---
+
+## L-81 · Import Excel: dòng «Đã giải quyết tại xã/phường» bị từ chối khi thiếu đơn vị xử lý chính — không phải bug
+
+**Chốt QA:** Trang, 2026-12-15 — trả lời «ok» khi được hỏi gỡ L-81 theo D-37. ADO [#9200](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9200) chưa chuyển trạng thái trong lượt này.
+
+**Triệu chứng lúc log:** `TC_IMP_702`, `TC_IMP_708`, `TC_IMP_363`. Một dòng tình trạng «Đã giải quyết tại xã/phường», cột đơn vị xử lý chính trống. Xem trước báo lỗi «Thiếu đơn vị xử lý chính». Không tạo hồ sơ.
+
+**Lý do không phải bug:** D-37 chốt đơn vị xử lý chính bắt buộc với tình trạng «Đã giải quyết tại xã/phường». Từ chối dòng để trống cột đó là hành vi đúng. Đã gỡ khỏi `BUG-LIST.md`.
+
+**Bằng chứng:** `results/import-excel/20261211-W1-lan3/TC_IMP_702-xem-truoc.png` · `results/import-excel/20261211-716-708-dung-case/TC_IMP_708-xem-truoc.png` · `results/import-excel/20261211-W6/TC_IMP_363-xem-truoc.png` · form CreateManual `results/import-excel/20261215-khao-sat-createmanual-tinhtrang/01-createmanual.png`
+
+---
+
+## L-94 · Import Excel: tình trạng «Đang xử lý tại xã/phường» được gán UBND — không phải bug
+
+**Chốt QA:** Trang, 2026-12-15 — trả lời «ok» khi được hỏi gỡ L-94 theo D-37; trước đó cùng ngày chốt PASS `TC_IMP_362`. ADO [#9241](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9241) lúc đọc 15/12 vẫn **To Do**, chưa chuyển trạng thái trong lượt này.
+
+**Triệu chứng lúc log:** `TC_IMP_701`. File ghi tình trạng «Đang xử lý tại xã/phường». Sau lưu, hồ sơ `KN-20261211-36E76FD6` có trạng thái `ASSIGNED_UBND` «UBND tiếp nhận/giao xử lý», bước B4. `TC_IMP_362` cùng hiện tượng, hồ sơ `KN-20261211-84D6566E`.
+
+**Lý do không phải bug:** D-37 chốt tình trạng này được để trống đơn vị xử lý chính; hệ thống gán theo cấp/địa bàn. Hồ sơ cấp xã/phường vào UBND xã / B4 khớp luật gán đó. CreateManual ghi cùng tập tình trạng và cùng luật bắt buộc đơn vị. Đã gỡ khỏi `BUG-LIST.md`.
+
+**Bằng chứng:** `results/import-excel/20261211-W7/TC_IMP_701-xem-truoc.png` · `results/import-excel/20261211-W7/TC_IMP_701-luu.png` · `results/import-excel/20261211-W6/TC_IMP_362-xem-truoc.png` · `results/import-excel/20261215-khao-sat-createmanual-tinhtrang/01-createmanual.png`

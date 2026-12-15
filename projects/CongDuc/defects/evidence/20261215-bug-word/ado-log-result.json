@@ -1,0 +1,31 @@
+{
+  "updated": [
+    {
+      "id": 9221,
+      "title": "#9221 Đa ngôn ngữ EN",
+      "url": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9221"
+    },
+    {
+      "id": 9237,
+      "title": "#9237 Date picker",
+      "url": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9237"
+    }
+  ],
+  "created": [
+    {
+      "id": 9260,
+      "title": "[Quản trị / Người dùng] Form Thêm người dùng — danh sách vai trò xếp 1 cột dài, nút thao tác khó dùng trên mobile",
+      "url": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9260"
+    },
+    {
+      "id": 9261,
+      "title": "[Quản trị / Header / Mobile] Menu theme còn Auto/Light/Dark tiếng Anh; dropdown theme mở che thao tác bên dưới",
+      "url": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9261"
+    },
+    {
+      "id": 9262,
+      "title": "[Trang công khai / Công khai thu–chi] Mũi tên chọn Kỳ nằm ngoài ô dropdown",
+      "url": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9262"
+    }
+  ]
+}

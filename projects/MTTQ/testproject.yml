@@ -1,5 +1,6 @@
 # Manifest cho run-tc. Đường dẫn tương đối từ projects/MTTQ/.
 project: MTTQ
+# stag = UAT hàng ngày (ubmattran). PROD: đổi target + MTTQ_TARGET_DU_KIEN + prefix QA-AUTOTEST-PROD-
 env: stag
 
 targets:
@@ -22,6 +23,7 @@ env_gate:
   enabled: true
   canary_timeout_ms: 120000
   canary: open_admin_page
+  target_du_kien_env: MTTQ_TARGET_DU_KIEN
 
 circuit_breaker:
   enabled: true

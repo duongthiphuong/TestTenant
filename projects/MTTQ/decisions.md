@@ -500,3 +500,21 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   Chưa xác nhận thêm host dev/staging riêng. Mọi báo cáo đợt prod phải fingerprint URL prod (`E-02`). Mutate prod chỉ `QA-AUTOTEST-PROD-` + cleanup verify.
 - **Ảnh hưởng:** README §6; kế hoạch `docs/ke-hoach-test-prod-lang-nghe-20261210.md`; kết quả `results/lang-nghe-prod/2026-12-10T02-57-58/`.
 - **Đóng:** `Q-MTTQ-61` (đã biết hệ thứ hai = prod; phần «còn staging không» không còn chặn).
+
+### D-37 · Import / CreateManual: «Đơn vị xử lý chính» chỉ bắt buộc với hai tình trạng (2026-12-15)
+- **Chốt:** 2026-12-15 · QA (Trang), đối chiếu chữ trên form `/admin/Petitions/CreateManual` UAT
+- **Căn cứ UI 15/12/2026:** form ghi «Chọn đủ tình trạng như lúc import. Đơn vị xử lý chính chỉ bắt buộc với Đã giải quyết tại xã/phường và Đã giao sở/ngành.» và «Bắt buộc khi tình trạng Đã giải quyết tại xã/phường hoặc Đã giao sở/ngành. Các tình trạng khác có thể để trống — hệ thống gán theo cấp/địa bàn.» Ảnh `results/import-excel/20261215-khao-sat-createmanual-tinhtrang/01-createmanual.png`.
+- **Kết luận:**
+  1. Cột / ô **Đơn vị xử lý chính** bắt buộc khi tình trạng là **Đã giải quyết tại xã/phường** hoặc **Đã giao sở/ngành**.
+  2. Các tình trạng còn lại được để trống đơn vị xử lý chính. Hệ thống gán đơn vị theo cấp xử lý và địa bàn.
+  3. CreateManual dùng cùng tập 8 tình trạng như import.
+- **Ảnh hưởng:** câu 7 của `testcases/import-excel/phan-1-tra-loi-20261211.md`; case import để trống cột T; `TC_IMP_362` chốt PASS ngày 15/12/2026. `Q-MTTQ-184` còn mở cho các câu chưa chốt khác. Cùng ngày QA chốt gỡ L-81 và L-94, ghi `not-a-bug.md`. ADO #9200 và #9241 chưa chuyển trạng thái trong lượt ghi này.
+
+### D-38 · Ngày ở tương lai trên hồ sơ đã xử lý là bug (Import + CreateManual) (2026-12-15)
+- **Chốt:** 2026-12-15 · QA (Trang)
+- **Kết luận:**
+  1. Import Excel: ngày nộp kết quả ở tương lai mà vẫn lưu hồ sơ đã xử lý → bug **L-95** / #9258 (`TC_IMP_348`).
+  2. CreateManual: form không có ô «Ngày nộp kết quả»; API gán `processingResults.submittedAt` theo Ngày tiếp nhận. Tạo «Đã giải quyết tại xã/phường» với Ngày tiếp nhận = 31/12/2026 vẫn lưu `PUBLIC_DONE` → bug **L-96** / #9259.
+  3. Cùng lớp với L-93 (ngày nộp sớm hơn ngày tiếp nhận) — không phải hành vi đúng.
+- **Bằng chứng CreateManual:** `results/import-excel/20261215-createmanual-ngay-nop-tuong-lai/REPORT-FUTURE-HTTP.md` · hồ sơ đo `KN-20261215-D933CF5C` (đã dọn).
+- **Ảnh hưởng:** README §0 · BUG-LIST L-95/L-96 · đóng đợt import 15/12.

@@ -4,7 +4,7 @@ File này là bản tóm tắt dùng chung cho **mọi agent** (Cursor, Claude C
 Quy trình chi tiết nằm trong `.claude/skills/` — file này chỉ nói **có gì, gọi khi nào, luật nào
 không được vi phạm**.
 
-Bộ luật đầy đủ kèm lý do từng luật: `QA AUTOMATION FRAMEWORK — WORKFLOW v1.1.md`.
+Bộ luật đầy đủ kèm lý do từng luật: `huong-dan-kho/quy-trinh-qa-workflow-v1.1.md`.
 File này là bản rút gọn để làm việc; khi hai bên lệch nhau thì v1.1 đúng.
 
 ---
@@ -316,7 +316,7 @@ spec ──► gen-testcase mode manual (gen + Jordan review trong 1 lượt)
 - Tự tạo bug ticket khi QA chưa xác nhận — `H-02`
 - Bịa quy định pháp luật, bịa **dữ liệu nghiệp vụ**, bịa **ngưỡng**, bịa kết luận khi spec chưa rõ — `K-01`
 - Sửa tay `.cursor/mcp.json` hoặc `.vscode/mcp.json` — hai file này **sinh ra** từ `.mcp.json`.
-  Sửa `.mcp.json` rồi chạy `node scripts/sync-mcp.mjs` (xem README §MCP server)
+  Sửa `.mcp.json` rồi chạy `node cong-cu-kho/sync-mcp.mjs` (xem README §MCP server)
 
 ---
 

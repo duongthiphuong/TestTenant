@@ -1,0 +1,69 @@
+{
+  "vw": 360,
+  "navRight": 360,
+  "items": [
+    {
+      "cls": "merit-mobile-nav-open",
+      "text": "",
+      "right": 48.796875,
+      "clipped": false,
+      "w": 40
+    },
+    {
+      "cls": "nav-link",
+      "text": "Tiếng Việt",
+      "right": 0,
+      "clipped": false,
+      "w": 0
+    },
+    {
+      "cls": "btn btn-link nav-link dropdown-toggle",
+      "text": "",
+      "right": 290.109375,
+      "clipped": false,
+      "w": 29.59375
+    },
+    {
+      "cls": "dropdown-item",
+      "text": "Auto",
+      "right": 0,
+      "clipped": false,
+      "w": 0
+    },
+    {
+      "cls": "dropdown-item active",
+      "text": "Light",
+      "right": 0,
+      "clipped": false,
+      "w": 0
+    },
+    {
+      "cls": "dropdown-item",
+      "text": "Dark",
+      "right": 0,
+      "clipped": false,
+      "w": 0
+    },
+    {
+      "cls": "nav-link",
+      "text": "",
+      "right": 319.703125,
+      "clipped": false,
+      "w": 29.59375
+    },
+    {
+      "cls": "dropdown-toggle nav-link",
+      "text": "",
+      "right": 349.296875,
+      "clipped": false,
+      "w": 29.59375
+    },
+    {
+      "cls": "dropdown-item",
+      "text": "Đăng xuất",
+      "right": 0,
+      "clipped": false,
+      "w": 0
+    }
+  ]
+}

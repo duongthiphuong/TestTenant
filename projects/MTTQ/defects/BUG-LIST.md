@@ -1,6 +1,6 @@
 ﻿# BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **11/12/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **15/12/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -1103,38 +1103,9 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 **Evidence:** `results/import-excel/20261211-W2-lan2/TC_IMP_094-xem-truoc.png`
 
+**Recheck 2026-12-14:** **VERIFIED** case gốc `TC_IMP_094` — PASS **3/3**. File đo lại 209715201 byte. Không còn trang 400. Popup «File Excel vượt quá dung lượng cho phép (tối đa 200 MB)», ở lại `/admin/Petitions/Import`. Chứng nhân `TC_IMP_027` vẫn lưu được 1 hồ sơ rồi đã dọn. Báo cáo: `results/import-excel/20261214-recheck-L80/RECHECK.md`. **Chưa xoá mục** — chờ QA xác nhận đóng #9199 / duyệt regression.
+
 **ADO:** [#9199](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9199)  
-**AreaPath:** `Portal\CitizenVoice`
-
----
-
-## L-81 · Import Excel: dòng «Đã giải quyết tại xã/phường» không tạo được hồ sơ
-
-**Nguồn:** QA yêu cầu log bug ngày 11/12/2026 · case `TC_IMP_702` · lượt `results/import-excel/20261211-W1-lan3/` · QA yêu cầu gắn thêm `TC_IMP_708` ngày 11/12/2026  
-**Mức độ:** QA chưa chọn  
-**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
-
-**Màn hình:** `/admin/Petitions/Import`
-
-**Các bước thực hiện:**
-1. Đăng nhập tài khoản `admin`.
-2. Mở màn Import từ Excel.
-3. Chọn file `TC_IMP_702-1dong.xlsx`. Dòng dữ liệu có tình trạng «Đã giải quyết tại xã/phường», nội dung kết quả, số văn bản «QĐ số 12/2026», ngày nộp 2026-05-10. Cột «Đơn vị xử lý chính» để trống.
-4. Bấm kiểm tra xem trước.
-
-**Thực tế:** Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Dòng bị đánh Lỗi, thông báo «Thiếu đơn vị xử lý chính». Không tạo hồ sơ.
-
-**Mong muốn:** Theo case, dòng hợp lệ với tình trạng «Đã giải quyết tại xã/phường» phải tạo 1 hồ sơ.
-
-**Case:** `TC_IMP_702`, gắn thêm `TC_IMP_708` theo yêu cầu QA ngày 11/12/2026, gắn thêm `TC_IMP_363` theo yêu cầu QA ngày 11/12/2026 · **Chạy lại:** import lại file một dòng tình trạng «Đã giải quyết tại xã/phường» như dữ liệu case.
-
-**Evidence:** `results/import-excel/20261211-W1-lan3/TC_IMP_702-xem-truoc.png`
-
-**Gắn thêm TC_IMP_708:** lượt `results/import-excel/20261211-716-708-dung-case/`. Một dòng, tình trạng «Đã giải quyết tại xã/phường», nội dung kết quả trống, số văn bản «QĐ số 12/2026», ngày nộp 2026-05-10, cột đơn vị xử lý chính trống. Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Thông báo «Thiếu đơn vị xử lý chính; Tình trạng đã giải quyết bắt buộc có nội dung kết quả/trả lời». Không tạo hồ sơ. Ảnh `results/import-excel/20261211-716-708-dung-case/TC_IMP_708-xem-truoc.png`.
-
-**Gắn thêm TC_IMP_363:** lượt `results/import-excel/20261211-W6/`. Một dòng, tình trạng «Đã giải quyết tại xã/phường», nội dung kết quả «HĐND xã đã xem xét.», số văn bản «QĐ số 12/2026», ngày nộp 2026-05-10, Công khai Dashboard «Có», cột đơn vị xử lý chính trống. Xem trước báo «Tổng 1 dòng — hợp lệ 0 — lỗi 1». Thông báo «Thiếu đơn vị xử lý chính». Không tạo hồ sơ. Ảnh `results/import-excel/20261211-W6/TC_IMP_363-xem-truoc.png`.
-
-**ADO:** [#9200](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9200)  
 **AreaPath:** `Portal\CitizenVoice`
 
 ---
@@ -1264,9 +1235,11 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 **Mong muốn:** Mẫu phát hành không được chứa lĩnh vực «a - a». Hai giá trị «a - a» và «aaa - aaa» trên UAT cần được dọn trước khi phát hành.
 
+**Cập nhật 15/12/2026:** Đo lại `TC_IMP_676` — sheet DanhMuc trên mẫu tải **không còn** «a - a» / «aaa - aaa» (PASS mẫu). QA: hai giá trị vẫn còn trong danh sách lĩnh vực đang hoạt động — xóa khỏi danh mục là được. L-86 giữ đến khi danh mục được dọn.
+
 **Case:** `TC_IMP_004`
 
-**Evidence:** `results/import-excel/20261211-W0/mau-tai-w0.xlsx`
+**Evidence:** `results/import-excel/20261211-W0/mau-tai-w0.xlsx` · mẫu sạch 15/12: `results/import-excel/20261215-mot-dong-con-lai/mau-tai-676.xlsx`
 
 **ADO:** [#9205](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9205)  
 **AreaPath:** `Portal\CitizenVoice`
@@ -1432,6 +1405,62 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 **Evidence:** `results/import-excel/20261211-345-co-don-vi/TC_IMP_345-xem-truoc.png` · `results/import-excel/20261211-345-co-don-vi/TC_IMP_345-luu.png`
 
 **ADO:** [#9215](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9215)  
+**AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-95 · Import Excel: ngày nộp kết quả ở tương lai vẫn được lưu
+
+**Nguồn:** QA xác nhận bug ngày 15/12/2026 · case `TC_IMP_348` · lượt `results/import-excel/20261215-mot-dong-con-lai/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/Import`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở màn Import từ Excel.
+3. Chọn file một dòng, tình trạng «Đã giải quyết tại xã/phường», ngày tiếp nhận 2026-04-10, ngày nộp kết quả 2026-12-31, đơn vị xử lý chính «Ủy ban MTTQ Việt Nam Phường Thục Phán».
+4. Bấm kiểm tra xem trước, rồi Lưu vào hệ thống và Đồng ý.
+
+**Thực tế:** Xem trước báo «Tổng 1 dòng — hợp lệ 1 — lỗi 0». Hệ thống lưu 1 hồ sơ `KN-20261215-8339208B`. Ngày tiếp nhận lưu 2026-04-10, ngày nộp kết quả 2026-12-31 (sau ngày chạy test 15/12/2026). Không có thông báo từ chối vì ngày nộp kết quả ở tương lai. Hồ sơ đã được dọn sau case (remain=0).
+
+**Mong muốn:** Dòng bị từ chối khi ngày nộp kết quả lớn hơn ngày hiện tại (hoặc lớn hơn ngày tiếp nhận theo quy tắc nghiệp vụ đã chốt). Không tạo hồ sơ với ngày nộp kết quả ở tương lai.
+
+**Case:** `TC_IMP_348`
+
+**Evidence:** `results/import-excel/20261215-mot-dong-con-lai/TC_IMP_348-xem-truoc.png` · `results/import-excel/20261215-mot-dong-con-lai/TC_IMP_348-luu.png`
+
+**ADO:** [#9258](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9258)  
+**AreaPath:** `Portal\CitizenVoice`
+
+**Liên quan:** CreateManual cùng ngày — form không có ô «Ngày nộp kết quả»; ngày kết quả API = Ngày tiếp nhận. Đo CreateManual chấp nhận ngày tiếp nhận tương lai trên hồ sơ đã giải quyết → **L-96**.
+
+---
+
+## L-96 · CreateManual: hồ sơ đã giải quyết chấp nhận ngày tiếp nhận ở tương lai
+
+**Nguồn:** QA yêu cầu đo và log trước đóng dự án 15/12/2026 · lượt `results/import-excel/20261215-createmanual-ngay-nop-tuong-lai/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · tài khoản `admin`
+
+**Màn hình:** `/admin/Petitions/CreateManual`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản `admin`.
+2. Mở CreateManual, chọn cấp xã/phường, địa bàn Phường Thục Phán.
+3. Chọn tình trạng «Đã giải quyết tại xã/phường», đơn vị xử lý chính «Ủy ban MTTQ Việt Nam Phường Thục Phán».
+4. Đặt Ngày tiếp nhận = 31/12/2026, nhập nội dung kết quả, bấm Lưu.
+
+**Thực tế:** Lưu thành công `KN-20261215-D933CF5C`. Trạng thái «Đã xử lý, chờ công khai» (`PUBLIC_DONE`), bước B5M. API `receivedAt=2026-12-31T00:00:00Z`, `processingResults[0].submittedAt=2026-12-31T00:00:00Z`. Form CreateManual không có ô «Ngày nộp kết quả» riêng. Không có thông báo từ chối ngày tương lai. Đã soft-delete, remain marker = 0.
+
+**Mong muốn:** Không cho tạo hồ sơ đã giải quyết / đã xử lý với ngày tiếp nhận (và ngày kết quả gắn theo) ở tương lai. Báo lỗi rõ trên form.
+
+**Case:** CreateManual đối chứng L-95 / TC_IMP_348
+
+**Evidence:** `results/import-excel/20261215-createmanual-ngay-nop-tuong-lai/07-chi-tiet-future-http.png` · `petition-api-future-http.json` · `REPORT-FUTURE-HTTP.md`
+
+**ADO:** [#9259](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9259)  
 **AreaPath:** `Portal\CitizenVoice`
 
 ---

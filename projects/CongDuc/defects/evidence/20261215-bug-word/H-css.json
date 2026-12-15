@@ -1,0 +1,35 @@
+{
+  "wrap": {
+    "class": "dt-transparency-preview__picker",
+    "w": 354,
+    "right": 372,
+    "bg": "none",
+    "pos": "relative",
+    "after": {
+      "content": "\"\"",
+      "w": "8px",
+      "h": "8px",
+      "right": "16px",
+      "left": "328px",
+      "pos": "absolute",
+      "bg": "none",
+      "display": "block"
+    }
+  },
+  "sel": {
+    "w": 224,
+    "right": 242,
+    "left": 18,
+    "appearance": "none",
+    "bg": "none",
+    "after": {
+      "content": "none",
+      "w": "auto",
+      "right": "auto"
+    }
+  },
+  "overflow": {
+    "wrapOutsideSel": 130,
+    "html": "<div class=\"dt-transparency-preview__picker\">\n          <select name=\"transparency-period\" aria-label=\"Kỳ công khai thu chi\">\n            \n              \n                <option value=\"2026-Q4\" selected=\"\">Kỳ: Quý IV / 2026</option>\n              \n            \n          </select>\n        </div>"
+  }
+}

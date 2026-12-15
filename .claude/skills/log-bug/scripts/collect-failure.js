@@ -7,7 +7,7 @@
  *   node collect-failure.js --source=mcp-batch --path=Portal/reports/thcs/4-....json
  *   node collect-failure.js --source=playwright-json --path=Lumina/reports/full-suite/playwright-report.json
  *   node collect-failure.js --source=run-tc --path=results/Portal/20260812/FAIL/ETP-03.json
- *   node collect-failure.js --source=wdio-json --path=mobile-automation/.wdio-json
+ *   node collect-failure.js --source=wdio-json --path=projects/DiGo/mobile-automation/.wdio-json
  */
 
 const fs = require('fs');

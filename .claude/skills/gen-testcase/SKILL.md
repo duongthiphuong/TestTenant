@@ -94,7 +94,16 @@ Skill `ui-checklist` vẫn dùng để soi spec thiếu behavior (Phần A/B), c
 
 ---
 
-## Workbook theo màn hình (bắt buộc từ 2026-10-01)
+## Hai format workbook — đừng lẫn
+
+| Format | Khi nào | File / chỗ |
+|---|---|---|
+| **Nội bộ kho (mặc định)** | Mọi đợt gen / chạy trong kho | `tc-format.md` · `shared/workbook-mau/testcase_MAU.xlsx` · `projects/<DuAn>/testcases/testcase_<DuAn>.xlsx` |
+| **Viettel** | **Chỉ khi** bên Viettel / khách yêu cầu đúng format của họ | `shared/workbook-mau/viettel/` · action `taoSheetViettel` chỉ khi QA gọi tên trong lượt đó |
+
+Checklist control (`references/checklist_case_theo_loai_control.md`) là **nội dung case theo loại control** dùng chung — không phải lệnh xuất file format Viettel.
+
+## Workbook theo màn hình (bắt buộc từ 2026-10-01) — format nội bộ
 
 Sinh case **theo từng màn hình / module chức năng**. Cả dự án dùng **một file**:
 

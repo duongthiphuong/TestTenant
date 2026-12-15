@@ -267,9 +267,9 @@ selector/case đến khi chốt.
 ## 9. Defect — nguồn sự thật (`H-04`)
 
 **`defects/BUG-LIST.md` là sổ gốc.** Azure DevOps: org `bpn25106`, project
-**`GovServices-Platform`**, team **`GovServices-Platform Team`** (`D-06` · `bug-routing.yml`).
+**`GovServices-Platform`**, team **`GovServices-Platform Team`** (`D-06` · `cau-hinh-ado/bug-routing.yml`).
 
-Ghi file trước, log ADO sau. Lệch nhau thì file đúng. Sprint path lấy từ `ado-sprints.yml` (không
+Ghi file trước, log ADO sau. Lệch nhau thì file đúng. Sprint path lấy từ `cau-hinh-ado/ado-sprints.yml` (không
 đoán tên iteration).
 
 ## 10. Chạy

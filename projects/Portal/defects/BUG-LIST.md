@@ -1,6 +1,6 @@
 # Lỗi còn tồn tại — Portal (ETP Lạng Sơn)
 
-Môi trường: `*.langson.edu.vn` (628 tenant) · Kiểm lần cuối: **2026-11-03**
+Môi trường: `*.langson.edu.vn` (628 tenant) · Kiểm lần cuối sổ: **2026-12-15** (đóng đợt README) · đồng bộ ADO gốc **2026-11-03** · recheck L-09 **2026-11-27**
 Nguồn: batch MN 2026-08-17 · đồng bộ Issue mở ADO project Portal (lọc ETP / Portal GD) · Wave: `automation/WAVES.md`
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);

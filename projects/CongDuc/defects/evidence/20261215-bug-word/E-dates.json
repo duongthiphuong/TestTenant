@@ -1,0 +1,34 @@
+{
+  "url": "https://congduc-qc.qchub.vn/bang-vang",
+  "dates": [
+    {
+      "type": "date",
+      "placeholder": "",
+      "name": "donor-from",
+      "value": "",
+      "label": "Từ ngày"
+    },
+    {
+      "type": "text",
+      "placeholder": "dd/mm/yyyy",
+      "name": "",
+      "value": "",
+      "label": "Từ ngày"
+    },
+    {
+      "type": "date",
+      "placeholder": "",
+      "name": "donor-through",
+      "value": "",
+      "label": "Đến ngày"
+    },
+    {
+      "type": "text",
+      "placeholder": "dd/mm/yyyy",
+      "name": "",
+      "value": "",
+      "label": "Đến ngày"
+    }
+  ],
+  "snippet": "Đi đến nội dung chính\nCông Đức QC\nDi tích lịch sử – văn hóa · Lạng Sơn\nTrang chủ\n›\nBảng vàng công đức\nBảng vàng công đức\n\nBan Quản lý di tích trân trọng ghi nhận tấm lòng của các cá nhân, tổ chức đã phát tâm công đức. Danh sách được cập nhật sau khi đối soát.\n\nTìm kiếm\nTừ ngày\nĐến ngày\nDanh nghĩa\nTấ"
+}

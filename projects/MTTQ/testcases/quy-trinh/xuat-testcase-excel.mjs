@@ -5,7 +5,8 @@
 // Style dùng lại của workbook: 2 = header, 60/96 = dòng nhóm nền xanh, 9 = ô dữ liệu, 16 = ô K trống.
 //
 // Chạy:  node projects/MTTQ/testcases/quy-trinh/xuat-testcase-excel.mjs [đường dẫn .xlsx] [--ghi-de]
-//   mặc định ghi vào Testcase_MTTQ.xlsx ở gốc kho.
+//   mặc định ghi vào projects/MTTQ/testcases/testcase_MTTQ.xlsx.
+//   Bản workbook đầy đủ cũ (10/2026): testcases/_archive/Testcase_MTTQ-20261005-workbook-day-du.xlsx
 //   Sheet đã có case thì dừng, trừ khi có --ghi-de (tránh xoá kết quả đã chạy ở cột K, L).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +22,9 @@ const JSZip = require(path.join(repo, 'node_modules/jszip'));
 const TEN_SHEET = 'Quy trình';
 const args = process.argv.slice(2);
 const ghiDe = args.includes('--ghi-de');
-const file = path.resolve(args.find((a) => !a.startsWith('--')) || path.join(repo, 'Testcase_MTTQ.xlsx'));
+const file = path.resolve(
+  args.find((a) => !a.startsWith('--')) || path.join(repo, 'projects/MTTQ/testcases/testcase_MTTQ.xlsx'),
+);
 
 const COT = ['id', 'ref', 'caseName', 'priority', 'prerequisites', 'testData', 'steps', 'expectedResult', 'technique', 'coverage', 'resultDev', 'actualResult'];
 const CHU = 'ABCDEFGHIJKL';

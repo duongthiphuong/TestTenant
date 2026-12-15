@@ -1,0 +1,108 @@
+{
+  "A": "\n            \n                \n                    \n                        \n                    \n                    Auto\n                \n            \n            \n                \n                    \n                        \n                    \n                    Light\n                \n            \n            \n                \n                    \n                        \n                    \n                    Dark\n                \n            \n            \n        ",
+  "B": "Công Đức QC\nDi tích\nCổng thông tin\nNỘI DUNG\nTHIẾT KẾ\nQUẢN LÝ NỘI DUNG\nTIN BÀI & TƯ LIỆU\nCỘNG ĐỒNG\nTÌM KIẾM\nCÔNG CỤ NỘI DUNG\nKIỂM SOÁT TRUY CẬP\nDEVICES\nTÀI NGUYÊN\nCÔNG CỤ\nCÀI ĐẶT\nTính năng\nLoạt Hành động \nShowing 208 of 226 features\nHide on demand\nHide always enabled\nVisibility\nAny status\nEnabled only\nDisabled only\nStatus\nAdministration\nSelect all 1 features grouped under Administration category\nDe",
+  "C": "Công Đức QC\nDi tích\nCổng thông tin\nNỘI DUNG\nTHIẾT KẾ\nQUẢN LÝ NỘI DUNG\nTIN BÀI & TƯ LIỆU\nCỘNG ĐỒNG\nTÌM KIẾM\nCÔNG CỤ NỘI DUNG\nKIỂM SOÁT TRUY CẬP\nKết nối OpenID\nNgười dùng\nVai trò\nDEVICES\nTÀI NGUYÊN\nCÔNG CỤ\nCÀI ĐẶT\nTạo Vai trò\nName\nDescription\nTạo Bỏ qua",
+  "D": "Công Đức QC\nDi tích\nCổng thông tin\nNỘI DUNG\nTHIẾT KẾ\nQUẢN LÝ NỘI DUNG\nTIN BÀI & TƯ LIỆU\nCỘNG ĐỒNG\nTÌM KIẾM\nCÔNG CỤ NỘI DUNG\nKIỂM SOÁT TRUY CẬP\nKết nối OpenID\nNgười dùng\nVai trò\nDEVICES\nTÀI NGUYÊN\nCÔNG CỤ\nCÀI ĐẶT\nClone 'Anonymous' Role\nRole name\nDescription\nCho phép Quyền được cấp rõ ràng.\nHiệu quả Quyền được bao hàm bởi sự cho phép cấp cao hơn, hoặc được cấp rõ ràng.\nAdmin (OrchardCore.Admin)\nQuyề",
+  "G_header": [
+    {
+      "i": 0,
+      "txt": "",
+      "cls": "merit-mobile-nav-open",
+      "box": {
+        "x": 8.796875,
+        "y": 5,
+        "width": 40,
+        "height": 40
+      }
+    },
+    {
+      "i": 1,
+      "txt": "Tiếng Việt",
+      "cls": "nav-link",
+      "box": null
+    },
+    {
+      "i": 2,
+      "txt": "",
+      "cls": "btn btn-link nav-link dropdown-toggle",
+      "box": {
+        "x": 290.515625,
+        "y": 9,
+        "width": 29.59375,
+        "height": 32
+      }
+    },
+    {
+      "i": 3,
+      "txt": "Auto",
+      "cls": "dropdown-item",
+      "box": null
+    },
+    {
+      "i": 4,
+      "txt": "Light",
+      "cls": "dropdown-item active",
+      "box": null
+    },
+    {
+      "i": 5,
+      "txt": "Dark",
+      "cls": "dropdown-item",
+      "box": null
+    },
+    {
+      "i": 6,
+      "txt": "",
+      "cls": "nav-link",
+      "box": {
+        "x": 320.109375,
+        "y": 9,
+        "width": 29.59375,
+        "height": 32
+      }
+    },
+    {
+      "i": 7,
+      "txt": "",
+      "cls": "dropdown-toggle nav-link",
+      "box": {
+        "x": 349.703125,
+        "y": 9,
+        "width": 29.59375,
+        "height": 32
+      }
+    },
+    {
+      "i": 8,
+      "txt": "Đăng xuất",
+      "cls": "dropdown-item",
+      "box": null
+    }
+  ],
+  "G": {
+    "darkResult": {
+      "attempted": true,
+      "clicked": true,
+      "error": null,
+      "darkApplied": true
+    },
+    "profileResult": {
+      "attempted": true,
+      "clicked": true,
+      "error": null
+    },
+    "navBox": null,
+    "viewport": {
+      "width": 390,
+      "height": 664
+    }
+  },
+  "E": {
+    "url": "https://congduc-qc.qchub.vn/",
+    "snippet": "Đi đến nội dung chính\nCông Đức QC\nDi tích lịch sử – văn hóa · Lạng Sơn\n\nDI TÍCH LỊCH SỬ – VĂN HÓA\n\nGiới thiệu di tích\n\nTrang thông tin riêng của mỗi di tích giúp ban quản trị cập nhật nội dung, thông báo và các bài viết chuyên đề.\n\nCông đức ngay\nTìm "
+  },
+  "H": {
+    "url": "https://congduc-qc.qchub.vn/cong-khai-thu-chi",
+    "snippet": "Đi đến nội dung chính\nCông Đức QC\nDi tích lịch sử – văn hóa · Lạng Sơn\nCông khai thu – chi\n\nSố liệu theo từng kỳ đã chốt. Mọi khoản chi được ghi nhận sau khi Ban Quản lý kiểm duyệt.\n\nKỳ: Quý IV / 2026\nSố dư quỹ công đức\n52 tỷ VNĐ\nTính đến hết kỳ đã c"
+  }
+}

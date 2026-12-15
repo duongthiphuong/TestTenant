@@ -160,7 +160,7 @@ Giữ chỗ — **ngoài phạm vi đợt QR**. Chi tiết trạng thái: Q-CONG
 | **Tenant cha (quần thể) — UAT Lạng Sơn** | `https://congduclangson.ddns.net/` (`uat`) |
 | **Tenant con — Đền Kỳ Cùng** | `https://congduclangson.ddns.net/denkycung/` (QR mặc định UAT — D-12) |
 | **Tenant con — Đền mẫu Đồng Đăng** | `https://congduclangson.ddns.net/denmaudongdang` (Penny seed sau — D-12) |
-| **Mock ngân hàng** | `https://vietinbank-simulator.ddns.me/` (`uat` giả lập — **không** phải NH thật) |
+| **Mock ngân hàng** | `https://vietinbank-simulator.qchub.vn/` (`uat` giả lập — **không** phải NH thật; URL cũ `vietinbank-simulator.ddns.me` không dùng) |
 | **Sandbox client (product-QC)** | Chọn Client **Công Đức QC** trước Pay/Balance/Settings (đa client — D-14) |
 | **Hệ khác cùng tồn tại** | ⚠ còn env khác? Q-CONGDUC-07 · quan hệ Portal: ⚠ Q-CONGDUC-06 · Penny: ⚠ Q-CONGDUC-12 |
 | **Env theo loại việc (D-14)** | **Gen + run-tc** → UAT Lạng Sơn + mock · **CCU** → Product QC |

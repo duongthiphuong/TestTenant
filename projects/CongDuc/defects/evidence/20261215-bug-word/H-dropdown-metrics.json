@@ -1,0 +1,21 @@
+[
+  {
+    "tag": "SELECT",
+    "class": "",
+    "text": "Kỳ: Quý IV / 2026",
+    "rect": {
+      "x": 18,
+      "y": 224.515625,
+      "w": 224,
+      "h": 44,
+      "right": 242
+    },
+    "afterContent": "none",
+    "afterPos": {
+      "left": "auto",
+      "right": "auto",
+      "width": "auto"
+    },
+    "beforeContent": "none"
+  }
+]

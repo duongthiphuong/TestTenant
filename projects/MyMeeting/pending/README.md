@@ -295,7 +295,7 @@ recognised` càng chắc là bug thật — xem `defects/BUG-LIST.md` § "Ứng 
 
 ### Q-MYM-20 · ĐÃ ĐÓNG — xem `decisions.md` D-27
 Log bug MyMeeting chung board ADO **Portal** (team **Portal Team**), cùng quy ước với MTTQ.
-`bug-routing.yml` đã cập nhật. QA đã tự log 10 bug (BUG-MYM-001..010) — còn thiếu số work item cụ
+`cau-hinh-ado/bug-routing.yml` đã cập nhật. QA đã tự log 10 bug (BUG-MYM-001..010) — còn thiếu số work item cụ
 thể để điền cột **ADO** trong `defects/BUG-LIST.md` (không suy đoán số).
 
 ---

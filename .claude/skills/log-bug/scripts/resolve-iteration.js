@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..');
-const DEFAULT_CONFIG = path.join(REPO_ROOT, 'ado-sprints.yml');
+const DEFAULT_CONFIG = path.join(REPO_ROOT, 'cau-hinh-ado', 'ado-sprints.yml');
 
 /**
  * Parse YYYY-MM-DD → Date UTC midnight (so sánh theo ngày lịch).

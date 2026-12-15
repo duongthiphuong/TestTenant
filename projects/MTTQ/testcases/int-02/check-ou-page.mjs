@@ -15,7 +15,9 @@ await admin.login('admin', process.env.MTTQ_ADMIN_PASS);
 
 const p = await admin.get('/admin/Identity/OrganizationUnits');
 const html = await p.text();
-fs.writeFileSync(path.join(repo, 'temp_ou_page.html'), html, 'utf8');
+const probeDir = path.join(repo, 'projects/MTTQ/results/_probe');
+fs.mkdirSync(probeDir, { recursive: true });
+fs.writeFileSync(path.join(probeDir, 'temp_ou_page.html'), html, 'utf8');
 console.log('OU page status:', p.status, 'HTML length:', html.length);
 // check if there is any custom modal or script for assigning wards/units
 const scripts = html.match(/<script[\s\S]*?<\/script>/gi) || [];

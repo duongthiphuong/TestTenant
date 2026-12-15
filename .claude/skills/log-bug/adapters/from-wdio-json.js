@@ -5,9 +5,9 @@ const path = require('path');
 const { normalizeBundle } = require('../scripts/normalize-bundle');
 
 /**
- * Adapter: WebdriverIO `@wdio/json-reporter` output (mobile-automation, DiGo App).
- * Nguồn: mobile-automation/.wdio-json/results-<cid>.json (đường dẫn thô, gitignored —
- * xem mobile-automation/wdio.conf.js `reporters`).
+ * Adapter: WebdriverIO `@wdio/json-reporter` output (DiGo App · projects/DiGo/mobile-automation).
+ * Nguồn: projects/DiGo/mobile-automation/.wdio-json/results-<cid>.json (đường dẫn thô, gitignored —
+ * xem projects/DiGo/mobile-automation/wdio.conf.js `reporters`).
  *
  * Khác Playwright ở hai điểm bắt buộc xử lý riêng:
  *
@@ -79,7 +79,7 @@ function fromWdioJson(jsonPath, opts = {}) {
     status: 'FAIL',
     url: buildTarget(report.capabilities),
     browser: null,
-    os: 'Android · MuMu Player (x86_64, giả lập) — xem mobile-automation/README.md §7.1: '
+    os: 'Android · MuMu Player (x86_64, giả lập) — xem projects/DiGo/mobile-automation/README.md §7.1: '
       + 'không kết luận cho case định vị/camera/offline/push từ lượt chạy giả lập',
     expected: opts.expected || null,
     actual: error.message || null,
@@ -124,7 +124,7 @@ function resolveReportPath(inputPath) {
   if (!files.length) {
     throw new Error(
       `Không thấy results-*.json trong ${abs}. `
-        + `Kiểm tra reporters trong mobile-automation/wdio.conf.js đã bật 'json' chưa.`
+        + `Kiểm tra reporters trong projects/DiGo/mobile-automation/wdio.conf.js đã bật 'json' chưa.`
     );
   }
   files.sort((a, b) => fs.statSync(path.join(abs, b)).mtimeMs - fs.statSync(path.join(abs, a)).mtimeMs);
@@ -155,7 +155,7 @@ function isHarnessBlocked(test) {
 
 /**
  * Khớp file bằng chứng theo nhãn. Phải PHẢN CHIẾU ĐÚNG hàm `antoan()` trong
- * `mobile-automation/src/utils/evidence.js` — sai một ký tự là không khớp được file nào.
+ * `projects/DiGo/mobile-automation/src/utils/evidence.js` — sai một ký tự là không khớp được file nào.
  */
 function sanitizeLabel(s) {
   return s.replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 80);
@@ -185,7 +185,7 @@ function findEvidenceFiles(evidenceDir, label) {
 }
 
 /**
- * Kết quả không nằm trong `mobile-automation/` mà ở `projects/<project>/results/mobile/<runId>/`
+ * Kết quả không nằm trong `projects/DiGo/mobile-automation/` mà ở `projects/DiGo/results/mobile/<runId>/`
  * (xem `config/device.js` RESULTS_DIR). Tự dò thư mục lượt chạy MỚI NHẤT khi không truyền `runDir`.
  * Tên thư mục là ISO timestamp đã escape (`moLuotChay` trong evidence.js) nên sort chuỗi = sort thời gian.
  */

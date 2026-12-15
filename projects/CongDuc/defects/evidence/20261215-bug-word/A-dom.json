@@ -1,0 +1,138 @@
+{
+  "menus": [
+    {
+      "i": 0,
+      "text": "Auto Light Dark",
+      "html": "\n            <li>\n                <button type=\"button\" class=\"dropdown-item\" data-bs-theme-value=\"auto\" aria-pressed=\"false\">\n                    <span class=\"theme-icon\">\n                        <i class=\"fa-solid fa-circle-half-stroke\"></i>\n                    </span>\n                    <span class=\"ps-2\">Auto</span>\n                </button>\n            </li>\n            <li>\n                <button type=\"button\" class=\"dropdown-item active\" data-bs-theme-value=\"light\" aria-pressed=\"true\">\n",
+      "parent": "dropdown"
+    },
+    {
+      "i": 1,
+      "text": "Đã đăng nhập với tư cách Signed in as admin Hồ sơ Đổi mật khẩu Đăng xuất",
+      "html": "\n            \n<li>\n    <h6 class=\"dropdown-header\">Đã đăng nhập với tư cách Signed in as admin</h6>\n</li>\n<li>\n    <hr class=\"dropdown-divider\">\n</li>\n\n\n\n\n    <li>\n        <a class=\"dropdown-item\" href=\"/Admin/Users/Edit\" title=\"Hồ sơ\" aria-label=\"Hồ sơ\"><i class=\"fa-regular fa-address-card\" aria-hidden=\"true\"></i> <span>Hồ sơ</span></a>\n    </li>\n\n\n<li>\n    <a class=\"dropdown-item\" href=\"/Admin/Users/EditPassword/4dnethpqeyrh6rd5ah2t5pt7ny?returnUrl=%2FAdmin%2FUsers%2FIndex\" title=\"Đổi mật khẩu",
+      "parent": "dropdown"
+    },
+    {
+      "i": 2,
+      "text": "Chỉ người dùng đang bật Chỉ người dùng đã tắt Cú pháp lọc",
+      "html": "\n        <li><a class=\"dropdown-item\" href=\"?q=status:Enabled\">Chỉ người dùng đang bật</a></li>\n        <li><a class=\"dropdown-item\" href=\"?q=status:Disabled\">Chỉ người dùng đã tắt</a></li>\n        <li><a class=\"dropdown-item\" href=\"#\" data-bs-toggle=\"modal\" data-bs-target=\"#modalUserIndexOptionsFilterSyntax\">Cú pháp lọc</a></li>\n    ",
+      "parent": "input-group has-filter"
+    },
+    {
+      "i": 3,
+      "text": "×Filter by role",
+      "html": "<div class=\"popover-header\"><button type=\"button\" class=\"close\" aria-hidden=\"true\">×</button>Filter by role</div><div class=\"bs-searchbox\"><input type=\"search\" class=\"form-control\" autocomplete=\"off\" role=\"combobox\" aria-label=\"Search\" aria-controls=\"bs-select-1\" aria-autocomplete=\"list\"></div><div class=\"inner show\" role=\"listbox\" id=\"bs-select-1\" tabindex=\"-1\"><ul class=\"dropdown-menu inner show\" role=\"presentation\"></ul></div>",
+      "parent": "dropdown bootstrap-select show-tick userroles- me-2 fit-width"
+    },
+    {
+      "i": 4,
+      "text": "",
+      "html": "",
+      "parent": "inner show"
+    },
+    {
+      "i": 5,
+      "text": "×Lọc theo trạng thái",
+      "html": "<div class=\"popover-header\"><button type=\"button\" class=\"close\" aria-hidden=\"true\">×</button>Lọc theo trạng thái</div><div class=\"inner show\" role=\"listbox\" id=\"bs-select-2\" tabindex=\"-1\"><ul class=\"dropdown-menu inner show\" role=\"presentation\"></ul></div>",
+      "parent": "dropdown bootstrap-select show-tick userstatuses- me-2 fit-width"
+    },
+    {
+      "i": 6,
+      "text": "",
+      "html": "",
+      "parent": "inner show"
+    },
+    {
+      "i": 7,
+      "text": "×Sắp xếp theo",
+      "html": "<div class=\"popover-header\"><button type=\"button\" class=\"close\" aria-hidden=\"true\">×</button>Sắp xếp theo</div><div class=\"inner show\" role=\"listbox\" id=\"bs-select-3\" tabindex=\"-1\"><ul class=\"dropdown-menu inner show\" role=\"presentation\"></ul></div>",
+      "parent": "dropdown bootstrap-select show-tick usersorts- fit-width"
+    },
+    {
+      "i": 8,
+      "text": "",
+      "html": "",
+      "parent": "inner show"
+    },
+    {
+      "i": 9,
+      "text": "Confirm email Kích hoạt Vô hiệu hóa Xóa",
+      "html": "\n\n    <a class=\"dropdown-item\" href=\"javascript:void(0)\" data-action=\"ConfirmEmail\" data-title=\"Loạt thao tác\" data-message=\"Bạn có chắc chắn muốn confirm email mục này?\">Confirm email</a>\n    <a class=\"dropdown-item\" href=\"javascript:void(0)\" data-action=\"Enable\" data-title=\"Loạt thao tác\" data-message=\"Bạn có chắc chắn muốn kích hoạt mục này?\">Kích hoạt</a>\n    <a class=\"dropdown-item\" href=\"javascript:void(0)\" data-action=\"Disable\" data-title=\"Loạt thao tác\" data-message=\"Bạn có chắc chắn muố",
+      "parent": "dropdown mt-1"
+    },
+    {
+      "i": 10,
+      "text": "Change password Disable",
+      "html": "\n                    \n\n\n\n    <li>\n        <a class=\"dropdown-item\" href=\"/Admin/Users/EditPassword/4dnethpqeyrh6rd5ah2t5pt7ny\">Change password</a>\n    </li>\n        <li>\n            <a class=\"dropdown-item\" data-url-af=\"RemoveUrl UnsafeUrl\" data-title=\"Disable user\" data-message=\"Are you sure you want to disable this user?\" href=\"/Admin/Users/Disable/4dnethpqeyrh6rd5ah2t5pt7ny\">Disable</a>\n        </li>\n\n\n\n                ",
+      "parent": "btn-group"
+    },
+    {
+      "i": 11,
+      "text": "Change password Disable Xóa",
+      "html": "\n                    \n\n\n\n    <li>\n        <a class=\"dropdown-item\" href=\"/Admin/Users/EditPassword/4svwbt9vpg82m4fa1szv47v5me\">Change password</a>\n    </li>\n        <li>\n            <a class=\"dropdown-item\" data-url-af=\"RemoveUrl UnsafeUrl\" data-title=\"Disable user\" data-message=\"Are you sure you want to disable this user?\" href=\"/Admin/Users/Disable/4svwbt9vpg82m4fa1szv47v5me\">Disable</a>\n        </li>\n\n\n    <li>\n        <a class=\"dropdown-item text-danger\" data-url-af=\"RemoveUrl UnsafeUrl\" hre",
+      "parent": "btn-group"
+    }
+  ],
+  "buttons": [
+    {
+      "text": "",
+      "id": "bd-theme",
+      "cls": "btn btn-link nav-link dropdown-toggle",
+      "visible": true
+    },
+    {
+      "text": "",
+      "id": "navbarDropdown",
+      "cls": "dropdown-toggle nav-link",
+      "visible": true
+    },
+    {
+      "text": "",
+      "id": "filter-dropdown",
+      "cls": "btn btn-outline-secondary dropdown-toggle",
+      "visible": true
+    },
+    {
+      "text": "Quyền hạn",
+      "id": "",
+      "cls": "btn dropdown-toggle bs-placeholder btn-sm",
+      "visible": true
+    },
+    {
+      "text": "Hiện",
+      "id": "",
+      "cls": "btn dropdown-toggle btn-sm",
+      "visible": true
+    },
+    {
+      "text": "Sắp xếp",
+      "id": "",
+      "cls": "btn dropdown-toggle btn-sm",
+      "visible": true
+    },
+    {
+      "text": "Các thao tác",
+      "id": "bulk-action-menu-button",
+      "cls": "btn btn-sm btn-light dropdown-toggle",
+      "visible": false
+    },
+    {
+      "text": "Thao tác",
+      "id": "",
+      "cls": "btn btn-sm btn-secondary dropdown-toggle actions",
+      "visible": true
+    },
+    {
+      "text": "Thao tác",
+      "id": "",
+      "cls": "btn btn-sm btn-secondary dropdown-toggle actions",
+      "visible": true
+    }
+  ],
+  "bodyHas": {
+    "changePassword": false,
+    "disable": false,
+    "view": true,
+    "item": true
+  }
+}

@@ -6,7 +6,7 @@ const path = require('path');
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 
 function loadRouting(configPath) {
-  const abs = path.resolve(configPath || path.join(REPO_ROOT, 'bug-routing.yml'));
+  const abs = path.resolve(configPath || path.join(REPO_ROOT, 'cau-hinh-ado', 'bug-routing.yml'));
   const text = fs.readFileSync(abs, 'utf8');
   const orgLine = text.match(/^org:\s*(.+)$/m);
   const orgFromFile = orgLine

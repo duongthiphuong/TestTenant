@@ -28,7 +28,7 @@ Bốn luật hay bị vi phạm nhất, vi phạm là hỏng toàn bộ giá tr�
 3. **Dụng cụ đo phải tự chứng minh** (`E-01`). Self-test fail thì không chạy batch. Bằng chứng chứng minh *đã quan sát thấy*, không chứng minh *đã quan sát đúng chỗ*.
 4. **Không lấy quy định pháp luật từ trí nhớ** (`K-01`). Mọi assert pháp lý phải trích được điều khoản từ `legal_refs`.
 
-Bộ luật đầy đủ: `AGENTS.md` (bản làm việc) · `QA AUTOMATION FRAMEWORK — WORKFLOW v1.1.md` (kèm lý do).
+Bộ luật đầy đủ: `AGENTS.md` (bản làm việc) · `huong-dan-kho/quy-trinh-qa-workflow-v1.1.md` (kèm lý do).
 
 Và một luật vận hành, học từ sự cố thật:
 
@@ -300,14 +300,14 @@ Codex đọc `AGENTS.md` trực tiếp (luật chung), nạp skill từ `.agents
 `.codex/config.toml`. Cả hai thư mục đều **sinh ra**, không sửa tay:
 
 ```
-.claude/skills/*/SKILL.md ──► node scripts/sync-codex-skills.mjs ──► .agents/skills/*/SKILL.md (con trỏ)
-.mcp.json                 ──► node scripts/sync-mcp.mjs          ──► .codex/config.toml
+.claude/skills/*/SKILL.md ──► node cong-cu-kho/sync-codex-skills.mjs ──► .agents/skills/*/SKILL.md (con trỏ)
+.mcp.json                 ──► node cong-cu-kho/sync-mcp.mjs          ──► .codex/config.toml
 ```
 
 Cài một lần: `npm i -g @openai/codex` → `codex login` → mở `codex` trong thư mục kho, chọn **Trust**
 (hoặc thêm `[projects.'<đường dẫn kho>'] trust_level = "trusted"` vào `~/.codex/config.toml`;
 chưa trust thì Codex bỏ qua `.codex/config.toml` của kho). Gọi skill bằng `$run-tc`, `$gen-testcase`…
-Thêm skill mới ở `.claude/skills/` thì chạy lại `node scripts/sync-codex-skills.mjs`.
+Thêm skill mới ở `.claude/skills/` thì chạy lại `node cong-cu-kho/sync-codex-skills.mjs`.
 
 ---
 
@@ -330,15 +330,15 @@ Kho này giải quyết bằng một nguồn gốc rồi sinh ra phần còn l�
 ```
 .mcp.json  ← SỬA Ở ĐÂY (Claude Code đọc trực tiếp)
    │
-   │  node scripts/sync-mcp.mjs
+   │  node cong-cu-kho/sync-mcp.mjs
    │
    ├─► .cursor/mcp.json    Cursor           (khoá `mcpServers`)
    ├─► .vscode/mcp.json    VS Code/Copilot  (khoá `servers`, bắt buộc có `type`)
    └─► .codex/config.toml  OpenAI Codex CLI (TOML, bảng `[mcp_servers.<tên>]`)
 ```
 
-Thêm hoặc sửa server: sửa `.mcp.json` → chạy `node scripts/sync-mcp.mjs` → commit cả ba file.
-`node scripts/sync-mcp.mjs --check` kiểm tra lệch mà không ghi (exit 1 nếu lệch) — hợp để cắm
+Thêm hoặc sửa server: sửa `.mcp.json` → chạy `node cong-cu-kho/sync-mcp.mjs` → commit cả ba file.
+`node cong-cu-kho/sync-mcp.mjs --check` kiểm tra lệch mà không ghi (exit 1 nếu lệch) — hợp để cắm
 vào pre-commit sau này.
 
 > Vì sao phải sinh tự động: `figma` từng được thêm vào `.mcp.json` (commit `42e8507`) nhưng không
@@ -372,16 +372,17 @@ Postman truy ra đúng người, không phải một tài khoản dùng chung v�
 Gốc kho chỉ chứa thứ **dùng chung**. Mọi thứ còn lại nằm trong thư mục của dự án sở hữu nó.
 
 ```
-.claude/skills/        quy trình — gen-testcase (+ modes/, references/),
-                       ui-checklist, run-tc, log-bug
-                       ← NGUỒN SỰ THẬT DUY NHẤT, sửa quy trình là sửa ở đây
-.claude/agents/        agent phụ (debugger, generator, refactorer, reviewer)
-.cursor/commands/      file mỏng trỏ về .claude/skills/ — để gõ /lệnh trong Cursor
-.cursor/rules/         rule tự áp trong Cursor (qa-core luôn bật, playwright-code theo file)
-AGENTS.md              tóm tắt dùng chung cho mọi AI agent
-CLAUDE.md              trỏ về AGENTS.md
-README.md              file này
+.claude/skills/        quy trình (NGUỒN SỰ THẬT)
+.cursor/commands/      con trỏ mỏng → .claude/skills/
+cau-hinh-ado/          bug-routing.yml · ado-sprints.yml
+cong-cu-kho/           sync-mcp · sync-codex-skills · luu-tru/
+huong-dan-kho/         quy-trinh-qa-workflow-v1.1.md
+shared/                fixture dùng chung · figma · workbook mẫu
+AGENTS.md · CLAUDE.md · README.md
+package.json           dependency Node gốc kho
 ```
+
+Thư mục tên **tiếng Việt không dấu** = dễ hiểu mục đích. `node_modules/` — local `npm install`, không commit.
 
 Mỗi dự án theo cùng một bố cục, nên `testproject.yml` copy sang dự án nào cũng chạy được mà không sửa
 đường dẫn:
@@ -390,10 +391,10 @@ Mỗi dự án theo cùng một bố cục, nên `testproject.yml` copy sang d�
 <Dự án>/
   docs/                đặc tả, tài liệu nghiệp vụ, danh sách tenant (.xlsx)
   prompts/             prompt viết tay — thế hệ trước run-tc
-  qa/                  công cụ và dữ liệu test (bộ Playwright, bộ sinh dữ liệu)
   results/             kết quả theo đợt chạy
   verify/              kết quả chạy lại sau khi dev sửa
-  testproject.yml      cấu hình run-tc của dự án (chưa tạo — copy từ template)
+  testproject.yml      cấu hình run-tc của dự án
+  account.md           credential cục bộ — KHÔNG commit
 ```
 
 Các dự án hiện có trong kho:
@@ -405,7 +406,7 @@ Các dự án hiện có trong kho:
 | `projects/MTTQ/` | `ubmattran-caobang.ddns.net` | Xử lý kiến nghị cử tri Cao Bằng (2 cấp tỉnh - xã, 16 vai trò ma trận phân quyền, dữ liệu UAT công dân) |
 | `projects/HKG/` | `imeeting.ddns.net` | Hệ thống Họp không giấy eCabinet / iMeeting (Web + Mobile APK, điều hành phiên họp, sổ trạng thái `RUN-STATUS.json`) |
 | `projects/MyMeeting/` | `mymeeting.vn:8443` | Bóc băng cuộc họp ASR (thời gian thực WebSocket + hậu kỳ), hồ sơ giải pháp kỹ thuật Gói thầu 08 |
-| `projects/DiGo/` | Nền tảng số Xã – Thôn | Mô hình kết nối 2 cấp chính quyền Xã – Thôn («Thôn bản số», tài liệu đề xuất chủ trương Sở KHCN) |
+| `projects/DiGo/` | Nền tảng số Xã – Thôn | Web + App; Appium/WDIO tại `projects/DiGo/mobile-automation/` |
 
 **Đường dẫn trong file của một dự án tính từ gốc dự án đó**, không phải gốc repo. Trong
 `projects/MTTQ/prompts/…`, `results/caobang/` nghĩa là `projects/MTTQ/results/caobang/`. Khi cần trỏ sang dự án

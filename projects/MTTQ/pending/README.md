@@ -665,7 +665,7 @@ vọng cứng.
 ### Q-MTTQ-184 · Import Excel: các đề xuất ngày 2026-12-11 chưa được BA/Dev chốt
 - **Điền vào:** `testcases/import-excel/` · case import khi kết quả mong đợi còn `[CHỐT]` hoặc «theo đề xuất»
 - **Phát sinh:** thiết kế test import hồ sơ từ Excel, 2026-12-11. Bản ghi trả lời: `testcases/import-excel/phan-1-tra-loi-20261211.md`
-- **Vấn đề:** 28 câu làm rõ đã có đề xuất kiểm thử. Nhiều mục còn `[CHỐT]` hành vi thực tế. Câu 8 chờ BA điền bảng 8 tình trạng. Câu 12 giữ nhóm trùng lặp ở Blocked/Pending `Q-MTTQ-107`. Câu 26 chưa chốt đơn vị của giới hạn 200 MB.
+- **Vấn đề:** 28 câu làm rõ đã có đề xuất kiểm thử. Nhiều mục còn `[CHỐT]` hành vi thực tế. Câu 7 đã chốt 15/12/2026 (`D-37`: đơn vị xử lý chính bắt buộc với «Đã giải quyết tại xã/phường» và «Đã giao sở/ngành»). Câu 8 chờ BA điền bảng 8 tình trạng. Câu 12 giữ nhóm trùng lặp ở Blocked/Pending `Q-MTTQ-107`. Câu 26 chưa chốt đơn vị của giới hạn 200 MB.
 - **Ảnh hưởng:** chưa chấm đạt/không đạt cho các case còn `[CHỐT]`, quan sát, hoặc chờ bảng BA
 - **Cần ai trả lời:** BA / Dev
 - **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-184

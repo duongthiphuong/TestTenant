@@ -1,18 +1,68 @@
 ﻿# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
-> **README này căn theo hiện trạng tới hết 2026-11-04.** Luật nghiệp vụ vẫn lấy từ khảo sát UAT
-> 2026-08-10 và các quyết định sau đó trong `decisions.md`. Số case và kết quả chạy lấy từ
-> `testcases/testcase_MTTQ.xlsx` cùng thư mục `results/`.
+> **README này căn theo hiện trạng tới hết 2026-12-15** (đóng đợt QA import Excel + đối chứng
+> CreateManual). Luật nghiệp vụ: khảo sát UAT 2026-08-10 + `decisions.md` (mới nhất `D-37`).
+> Case/sheet: `testcases/testcase_MTTQ.xlsx` · kết quả: `results/`.
 >
-> **Đợt mới sau 28/10:** Monkey W2 Lắng nghe (`LN_261…275`, UI Playwright) 2026-11-04 —
-> PASS 14 · FAIL 0 · BLOCKED 1 (CAPTCHA form dân) ·
-> `results/lang-nghe-rft/2026-11-04-monkey-w2-ui/REPORT.md`. Recheck phân quyền / tổng quan / Ban xã
-> 02–03/11 trong `results/phanquyen/`, `results/tongquan/`. Câu treo Ban xã: ⚠ CHƯA CÓ — Q-MTTQ-182.
+> **Đóng đợt 15/12/2026 — việc đã xong:** Import Excel xác nhận đợt 7→10; đo lại một dòng các
+> case còn lại; `TC_IMP_800` bỏ (QA: biên đã đủ); CreateManual đối chứng ngày tương lai đã đo +
+> log. **Sổ lỗi còn mở:** `defects/BUG-LIST.md` (gồm L-95 #9258, L-96 #9259; L-80 recheck PASS 3/3
+> chờ QA đóng #9199). **Còn BLOCKED import:** `059`, `100`, `812`, `831`, `832`. Prod/CCU 14/12
+> chỉ quan sát, không chấm ngưỡng.
 
 Tài liệu `*_V4.md` mô tả một mô hình quy trình **không còn là nhãn trên màn hình**. Thấy hệ thống
 chạy khác mô tả thì **hệ thống là căn cứ để viết test**, còn chênh lệch đó phải thành câu hỏi gửi
 khách (`decisions.md` D-01).
+
+---
+
+## 0. Hiện trạng đóng đợt (2026-12-15)
+
+### Môi trường đang dùng
+
+| | |
+|---|---|
+| **UAT** | `https://ubmattran-caobang.ddns.net` — import Excel, CreateManual, recheck L-80 |
+| **PROD** | `https://langnghedannoi.caobang.gov.vn` — smoke 10/12 · CCU 5 kịch bản 14/12 (quan sát) |
+| **Tài khoản đo** | UAT: `admin` / `QA-AT-*` · PROD: alias `admin_prod` — mật khẩu chỉ trong `account.md` |
+| **Mutate** | UAT: tiền tố `QA-AUTOTEST` · PROD: `QA-AUTOTEST-PROD-` / `QA-AUTOTEST-PROD-CCU-` — dọn verify remain=0 |
+
+### Import Excel (chốt 15/12/2026)
+
+| Mục | Trạng thái |
+|---|---|
+| Xác nhận QA | Đợt 7–10: `results/import-excel/20261214-qa-xac-nhan-dot-7.md` … `20261215-qa-xac-nhan-dot-10.md` |
+| Đo lại một dòng | `20261215-mot-dong-con-lai/` + `…-lan2/` (lan1 INVALIDATED một phần vì dựng sai ô trống) |
+| Danh sách chờ confirm | **Hết** — `20261211-qa-xac-nhan-con-lai.md` chỉ còn BLOCKED + `TC_IMP_800` bỏ |
+| `D-37` | Đơn vị xử lý chính chỉ bắt buộc với «Đã giải quyết tại xã/phường» và «Đã giao sở/ngành»; CreateManual cùng 8 tình trạng như import |
+| Bug ngày kết quả | **L-95** import ngày nộp tương lai vẫn lưu — [#9258](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9258) · **L-93** ngày nộp sớm hơn ngày tiếp nhận — #9215 |
+| CreateManual đối chứng | Form **không** có ô «Ngày nộp kết quả»; `submittedAt` = Ngày tiếp nhận. Đặt ReceivedAt=31/12/2026 + tình trạng đã giải quyết → lưu `PUBLIC_DONE` — **L-96** [#9259](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9259) · evidence `results/import-excel/20261215-createmanual-ngay-nop-tuong-lai/` |
+| L-80 (file >200 MB → 400) | Recheck 14/12 **PASS 3/3** — chờ QA đóng #9199 / regression |
+| L-86 (mẫu a-a) | Mẫu tải 15/12 **không còn** a-a trên sheet DanhMuc (`TC_IMP_676` PASS); QA: còn trong danh mục lĩnh vực đang hoạt động → xóa danh mục; L-86 giữ |
+| Gỡ không-bug | L-81, L-94 → `not-a-bug.md` (D-37) |
+
+### Prod / hiệu năng (14/12/2026)
+
+| Mục | Trạng thái |
+|---|---|
+| Smoke prod | `results/lang-nghe-prod/` · kế hoạch `docs/ke-hoach-test-prod-lang-nghe-20261210.md` |
+| CCU UAT | `results/lang-nghe-uat-ccu/BAO-CAO-CCU-5-KICH-BAN-UAT-20261214.md` |
+| CCU PROD | `results/lang-nghe-prod-ccu/BAO-CAO-CCU-5-KICH-BAN-PROD-20261214.md` — 200 VU × 3 lần; **OBSERVATION** (chưa ngưỡng khách). Tra cứu mã ~70% lỗi (chủ yếu HTTP 429); đăng nhập ~50% `fetch failed` |
+| Cleanup prod CCU | Prefix `QA-AUTOTEST-PROD-CCU-` — báo cáo ghi CLEANUP sau lượt |
+
+### Việc còn mở khi đóng đợt
+
+1. Sổ `defects/BUG-LIST.md` — lỗi chưa vá (không liệt kê đủ ở README; mở file).
+2. L-80: QA xác nhận đóng #9199 + scope regression nếu cần.
+3. Import BLOCKED: `TC_IMP_059`, `100`, `812`, `831`, `832`.
+4. `pending/` còn câu hỏi BA/khách (kể cả `Q-MTTQ-184` đề xuất import). Đã chốt thì phải rời pending → `decisions.md`.
+5. Câu treo cũ vẫn ghi ⚠ trong các mục dưới (Ban xã Q-182, …) — không tự bịa trả lời.
+
+### Lịch sử đợt trước (giữ truy vết)
+
+- Monkey W2 Lắng nghe 2026-11-04: PASS 14 · FAIL 0 · BLOCKED 1 (CAPTCHA) — `results/lang-nghe-rft/2026-11-04-monkey-w2-ui/REPORT.md`
+- Recheck phân quyền / tổng quan / Ban xã 02–03/11 — `results/phanquyen/`, `results/tongquan/`
 
 ---
 
@@ -127,6 +177,8 @@ giữ bộ lọc · Năm 2022 đến 2026 (mặc định 2026) · Tháng «Cả 
 | Hồ sơ trùng (INT-06) | Chốt 2026-10-02 | Đạt khi popup có «Phát hiện hồ sơ có thông tin gần giống. Kiểm tra trước khi tạo mới.» kèm hồ sơ trùng. Còn mở `Q-MTTQ-102` (phần «Vẫn tạo hồ sơ này»), `Q-MTTQ-103…107`, `Q-MTTQ-38` |
 | Hủy hồ sơ nhập sai (INT-07) | 64 case kịch bản (`testcases/huy-ho-so/`) | Chưa chạy đủ bộ. `D-29` (07/10) từng ghi hủy = `CANCELLED` và được tiếp nhận lại; **`D-32` (26/10) thắng**: sau «Hủy tiếp nhận» kết thúc luồng, **không** tiếp nhận lại (đóng `Q-MTTQ-164`). Còn mở `Q-MTTQ-109…112, 114…117` |
 | Lắng nghe — Monkey W2 (`LN_261…275`) | 2026-11-04 UI (`_run-monkey-w2-cases.mjs`) · Excel `testcase_lang-nghe_20261104_monkey-w2.xlsx` | **PASS 14 · FAIL 0 · BLOCKED 1** (CAPTCHA LN_263). Seed CreateManual UI → holder Ban tỉnh → «Gửi MTTQ phân loại» tới **Phường Thục Phán** → MTTQ `QA-AT-mttq-phuong-thuc-phan` · soft-delete OK. Ban xã không thấy HS B1 tỉnh (ghi Q-MTTQ-182). Báo cáo: `results/lang-nghe-rft/2026-11-04-monkey-w2-ui/` |
+| Import Excel (`TC_IMP_*`) | 2026-12-11…15 · xác nhận QA đợt 7–10 · đo một dòng 15/12 | Chốt đợt 10: còn lại PASS trừ `TC_IMP_348` → L-95; CreateManual ngày tương lai → L-96. Bỏ `TC_IMP_800`. BLOCKED: 059/100/812/831/832. Chi tiết §0 · `results/import-excel/` |
+| CCU Lắng nghe (UAT + PROD) | 2026-12-14 · 5 kịch bản × 200 VU × 3 lần | Chỉ **quan sát** (chưa ngưỡng). PROD: lookup ~70% lỗi (429); login ~50% fail. Báo cáo §0 · `results/lang-nghe-prod-ccu/` · `results/lang-nghe-uat-ccu/` |
 | phân quyền (INT-02) | Sinh 310 case; chạy 2026-10-03; đối chiếu quyền thực tế 2026-10-06 (`results/phanquyen/2026-10-06-doi-chieu-quyen/`) | Sheet 07/10 (sau lượt D-28 `results/phanquyen/202610071258-d23/`): Passed 286 · Failed 23 · Blocked 1. BA đã trả lời file câu hỏi 06/10 → 82 case đổi kỳ vọng và chạy lại (73 đợt 1 + 9 đợt 2: 7 case hủy, `049`, `117`) (`decisions.md` D-28; luật `docs/phanquyen/nghiep-vu.md`). `INT02_227, 243` Passed theo D-26. `INT02_310` viết lại 07/10: chỉ kiểm Ban dân chủ tạo được hồ sơ (Q-96). Phạm vi dữ liệu của Ban: ⚠ CHƯA CÓ — Q-MTTQ-165. Failed D-28: QA xác nhận bug `275` (L-65), `086, 087` (L-66), `045` (L-67), `100, 102` (L-68) — chỉ ghi BUG-LIST, chưa log ADO; `286, 288` ⚠ CHƯA CÓ — Q-MTTQ-166; `290, 292` ⚠ CHƯA CÓ — Q-MTTQ-167; admin khối đính file câu trả lời ⚠ CHƯA CÓ — Q-MTTQ-168; định dạng / dung lượng / số file của form kết quả ⚠ CHƯA CÓ — Q-MTTQ-169, Q-MTTQ-170, Q-MTTQ-171; sửa kết quả thì file cũ giữ hay thay ⚠ CHƯA CÓ — Q-MTTQ-172; upload có phải quét mã độc không ⚠ CHƯA CÓ — Q-MTTQ-173; Sở còn sửa kết quả sau khi chuyển khỏi B5 không ⚠ CHƯA CÓ — Q-MTTQ-174; file đã «Tải lên» mà không lưu kết quả thì còn không ⚠ CHƯA CÓ — Q-MTTQ-175; xóa mềm hồ sơ có xóa file kết quả không ⚠ CHƯA CÓ — Q-MTTQ-176; ràng buộc số/ngày văn bản ⚠ CHƯA CÓ — Q-MTTQ-177; nhiều file: trùng tên / lô lẫn / thứ tự / tổng dung lượng ⚠ CHƯA CÓ — Q-MTTQ-178 (blueprint bổ sung `testcases/int-02/blueprint_INT02-bo-sung_20261008.md` QA đã duyệt 08/10; `INT02_311–390` đã xuất Excel + Google Sheet tab «phân quyền» 08/10 (361–390: văn bản hồ sơ + nhiều file, blueprint §8), sửa theo luồng upload thật dò 08/10 13:33 (file lên qua hộp thoại «Thêm file đính kèm» → «Tải lên», tách khỏi «Lưu nháp»), chưa chạy; tài khoản `QA-AT-*` đăng nhập được 12/12 từ 08/10) và `107, 109, 135, 138, 154, 169, 185, 201, 217, 233, 252, 253, 259` (cũ). Trước khi chạy batch phân quyền phải kiểm đơn vị của **mọi** tài khoản QA, kể cả quản trị (06/10 ba tài khoản xã mất đơn vị; 07/10 ba tài khoản quản trị mất đơn vị) |
 | Quy trình | 2026-10-03 | Đi bằng admin trên UI: 11/11 bước đã bấm đều qua (Ban → HĐND → UBND → sở → đánh giá → công khai, cộng trả lại và Trình Trung ương). Cùng ngày, lượt giao cho đúng vai: 4 qua / 7 fail — tài khoản đơn vị không mở được hồ sơ mà admin mở được |
 | Cấu hình quy trình `/admin/WorkflowConfig` | 2026-10-05, 170 case `QT01–QT170` (`testcases/quy-trinh/`) | Lượt chỉ xem: `results/quy-trinh/202610051604/`. Sửa bản nháp được, khôi phục sau từng case (`D-11`, `chay-wfcfg.mjs --sua`). Kỳ vọng ô bắt buộc, khoảng trắng, miền giá trị SLA, trùng nút, rời màn, sửa đồng thời, nhật ký SLA: `D-12`. Cột lưới, bộ 7 cờ hành động (không có «Giao đơn vị phối hợp»), popup nút chuyển bước: `D-15`. Sheet 06/10 16:30: Passed 121 · Failed 24 · Blocked 18 · Skipped 6 · Not test 1. Lane bảo mật, Skipped, QT94 (`D-17`, `D-18`), xuất bản QT140–144 (`D-16` mục 3, tự xuất bản lại nội dung cũ và đọc lại: `chay-wfcfg.mjs --xb`). QA duyệt Fail/Blocked 07/10 (`D-24`): bug L-39, L-42, L-52…L-59 (ADO #8239–#8247, #8249); QT03, QT63, QT141 Skipped; QT51, 145, 161–163 sửa case Passed. Xuất bản + hồ sơ QT148–157: `chay-xb-d24.mjs`, lượt `results/quy-trinh/202610071649-xb/` (QT148–153 Passed, QT154/155/157 PENDING). Còn mở `Q-MTTQ-120` (thêm/xoá bước, ô Màu, dòng QT_HUY), `123`, `126`, `129`, `131`, `138`, `139`, `141` |
@@ -365,8 +417,8 @@ ngay trong case rồi dọn sau case. Đừng để một tài khoản rỗng tr
 |---|---|
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm |
-| `pending/` | câu hỏi chưa ai chốt. ⚠ CHƯA CÓ — Q-MTTQ-184 (đề xuất import Excel 2026-12-11 chưa được BA/Dev chốt; xem `pending/README.md`) |
-| `defects/BUG-LIST.md` | sổ lỗi còn mở — đối chiếu lại **2026-11-04** |
+| `pending/` | câu hỏi chưa ai chốt. ⚠ CHƯA CÓ — Q-MTTQ-184 (đề xuất import Excel; một phần đã chốt qua D-37 / đợt 10 — xem `pending/README.md`) |
+| `defects/BUG-LIST.md` | sổ lỗi còn mở — đối chiếu lại **2026-12-15** (L-95 #9258, L-96 #9259 mới) |
 | `docs/` | tài liệu khách gửi — **chỉ đọc**, trừ `docs/update/` do QA ghi |
 | `docs/chung/moi-truong.md` | snapshot số liệu. Bản trong file vẫn là mốc 2026-08-06 |
 | `docs/chung/luong-nghiep-vu.md` | luật `R-01`…`R-16` và khung hai cấp |
@@ -391,12 +443,18 @@ Kế hoạch full dự án: `automation/playwright/WAVES.md` (W0→W9, chỉ mai
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 
-**`defects/BUG-LIST.md` là sổ gốc** (đối chiếu lại 2026-11-04). ADO: org `bpn25106`, project **Portal**,
+**`defects/BUG-LIST.md` là sổ gốc** (đối chiếu lại **2026-12-15**). ADO: org `bpn25106`, project **Portal**,
 team `Portal Team`. Ghi file trước, log ADO sau. Lỗi đã vá thì xoá khỏi file.
 
-Sổ hiện còn nhiều mục **L-13…L-69** (kể cả L-66…L-69 từ đợt phân quyền / filter). **Không** liệt kê
-đủ ở đây — mở `defects/BUG-LIST.md`. Recheck gần: L-68 / Ban xã HS · L-15 (`results/phanquyen/`,
-`results/tongquan/` 02–03/11).
+Sổ còn nhiều mục từ L-13 trở đi (phân quyền, quy trình, import, CreateManual…). **Không** liệt kê
+đủ ở đây — mở `defects/BUG-LIST.md`.
+
+**Mốc gần (12/2026):**
+- L-95 #9258 — Import: ngày nộp kết quả tương lai vẫn lưu (`TC_IMP_348`)
+- L-96 #9259 — CreateManual: đã giải quyết + ngày tiếp nhận tương lai vẫn lưu
+- L-93 #9215 — Import: ngày nộp sớm hơn ngày tiếp nhận vẫn lưu
+- L-80 #9199 — file >200 MB; recheck 14/12 PASS 3/3, chờ QA đóng
+- L-81 / L-94 — đã gỡ, ghi `not-a-bug.md` (D-37)
 
 Đọc `docs/Tài liệu hướng dẫn đánh giá Severity.docx` trước khi đánh mức severity.
 

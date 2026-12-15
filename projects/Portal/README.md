@@ -5,13 +5,43 @@
 > ⛔ **Đây là hệ thống ĐANG VẬN HÀNH THẬT của 628 trường học.** Không phải môi trường test. Xem §6
 > trước khi chạy bất cứ thứ gì.
 >
-> **Hiện trạng cập nhật tới 2026-11-04.** Bộ k6 Full Suite (6 luồng) tại `perf/` + inventory
-> `docs/performance-test-inventory.md` (mốc 28/10). Thêm đo UX tải trang 2026-10-29
-> (`perf/ux-page-load/measure-1-5.js` · báo cáo `perf/results/PORTAL-UX-1.5-2026-10-29T04-23-54/`).
-> Doc tiêu chí: `docs/261019_1.CV.BanHanhBoTieuChiDanhGiaCongTrang.v2.pdf`.
->
-> Nghiệp vụ dưới đây rút từ **prompt test, kịch bản tải và quan sát hệ thống thật** — dự án ban đầu **không có tài liệu
-> đặc tả chức năng riêng**. Vì thế README này mô tả *cái đang thấy và các kịch bản đang đo*; chỗ nào chưa xác minh đều ghi `⚠`.
+> **Hiện trạng cập nhật tới 2026-12-15** (đóng đợt QA ETP Lạng Sơn trong kho này). Nghiệp vụ rút từ
+> prompt test / kịch bản tải / quan sát hệ thống thật — ban đầu **không có đặc tả chức năng riêng**.
+> Chỗ chưa xác minh ghi `⚠`. Doc tiêu chí: `docs/261019_1.CV.BanHanhBoTieuChiDanhGiaCongTrang.v2.pdf`.
+
+---
+
+## 0. Hiện trạng đóng đợt (2026-12-15)
+
+### Phạm vi đã chạy trong kho
+
+| Mảng | Mốc mới nhất | Kết quả / ghi chú |
+|---|---|---|
+| Smoke đa tenant (MN / TH / THCS / …) | Batch MN 2026-08-17 + báo cáo theo cấp trong `reports/` | Gộp pattern; rule Thời khóa biểu đã sửa theo `D-02` (rule cũ PASS oan — `Q-POR-03` còn cần chạy lại full 628) |
+| POM Playwright waves | 2026-11-04 · `automation/WAVES.md` · canary `qc-sgddt-langson.qchub.vn` | W0 daily ✓ · W1 35 case · W2/W3 POM · W4 bugreg: lần 1 63 pass / 20 skip / 6 fail → recheck còn **BUGREG_19 FAIL** (L-21 / #7543) |
+| Bug regression #7655 (L-09) | 2026-11-27 | **VERIFIED** PASS 3/3 + chứng nhân — `reports/verify-7655/`. **Chưa xoá** khỏi `BUG-LIST` — chờ QA đóng / regression |
+| Hiệu năng k6 Full Suite | 23/10 + recheck 26/10 | `perf/results/PORTAL-PERF-*` · inventory `docs/performance-test-inventory.md` |
+| UX tải trang tiêu chí 1.5 | 2026-11-11 · host `ctt-langson2.qchub.vn` | **ĐẠT** 4/4 (median) công khai + sau login — `perf/results/PORTAL-UX-1.5-2026-11-11T06-52-49/` |
+
+### Sổ lỗi khi đóng đợt
+
+- **`defects/BUG-LIST.md`** là sổ gốc — kiểm lần cuối đồng bộ ADO **2026-11-03**, cộng recheck L-09 **2026-11-27**.
+- Còn mở: L-01…L-04 (smoke MN, một phần chưa log ADO) · L-05…L-22 (bugreg / ADO) trừ việc L-09 đã VERIFIED chờ đóng.
+- `not-a-bug.md`: chưa có mục (batch 08/17 chưa qua analyze-failure đủ).
+- `pending/`: Q-POR-03…06 còn mở (chạy lại rule mới; ma trận quyền; checklist gốc; staging).
+
+### Việc còn mở / không tự bịa khi đóng
+
+1. QA đóng hoặc giữ L-09 #7655 sau VERIFIED; quyết định regression.
+2. BUGREG_19 / L-21 #7543 còn FAIL trên canary 04/11.
+3. L-01…L-04 chưa log ADO (L-04 chưa phân loại).
+4. `Q-POR-03`: chưa chạy lại 628 tenant bằng rule Thời khóa biểu hiện hành — **không** đem số 43 tenant etest ra ngoài như số cuối.
+5. ⚠ CHƯA CÓ — Q-POR-04 / 05 / 06 (vai trò, checklist gốc, staging).
+
+### Hai dòng sản phẩm trong folder
+
+1. **ETP Lạng Sơn** (`*.langson.edu.vn`) — phạm vi chính README §1–§11.
+2. **Portal Khánh Hòa** — Figma `docs/figma/portal-khanh-hoa/` — **chưa chốt** cùng codebase (P-09 trong REVIEW). Không gộp sổ lỗi ETP.
 
 ---
 
@@ -224,40 +254,41 @@ Hiện **không có**, và **không được có** — dự án này không tạ
 | `docs/performance-test-inventory.md` | Bảng quản lý kịch bản kiểm thử hiệu năng (SCR-01 đến SCR-11), ngưỡng SLA, endpoint và trạng thái thực thi |
 | `docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md` | Báo cáo tiến độ và tổng hợp kết quả các đợt chạy kiểm thử hiệu năng Portal |
 | `perf/results/PORTAL-PERF-*.md` | Báo cáo kết quả các đợt chạy tải (Full Suite 23/10, Recheck 26/10) |
-| `perf/ux-page-load/` · `perf/results/PORTAL-UX-1.5-*` | Đo UX tải trang (1.5) · báo cáo docx 2026-10-29 |
+| `perf/ux-page-load/` · `perf/results/PORTAL-UX-1.5-*` | Đo UX tải trang (1.5) · mới nhất **2026-11-11** ĐẠT 4/4 · còn bản 2026-10-29 |
+| `automation/WAVES.md` · `automation/playwright/` | Wave W0–W4 POM (từ 2026-11) — daily W0; bugreg W4 |
 | `docs/261019_1.CV.BanHanhBoTieuChiDanhGiaCongTrang.v2.pdf` | CV ban hành bộ tiêu chí đánh giá cổng trang |
-| `docs/figma/portal-khanh-hoa/` | Figma **Portal Khánh Hòa** (cử tri / HĐND) — `LUONG-HE-THONG.md` · `REVIEW-BA-CONFIRM.md` · snapshot trích |
+| `docs/figma/portal-khanh-hoa/` | Figma **Portal Khánh Hòa** — xem §0 |
 
-> ⚠ **Hai dòng sản phẩm trong cùng folder:** (1) cổng GDĐT Lạng Sơn (ETP) — README §1–§6, chưa có
-> đặc tả Figma; nghiệp vụ rút từ prompt test. (2) Portal Khánh Hòa — design Figma ở
-> `docs/figma/portal-khanh-hoa/`. **Chưa chốt** cùng codebase (xem P-09 trong REVIEW).
+### Bố cục thư mục
 
-### Bố cục — vì sao Portal không có `automation/`
+Năm tầng v1.1: `docs/ testcases/ automation/ reports/ defects/`.
 
-Năm tầng chuẩn của v1.1 là `docs/ testcases/ automation/ reports/ defects/`. Portal **cố ý không có
-`automation/` riêng**: mỗi bộ test ở `testcases/<tên>/` gồm *cả* file prompt `.md` (định nghĩa case)
-*lẫn* `scripts/` (automation của chính bộ đó), tham chiếu nhau bằng đường dẫn tương đối. Tách ra sẽ
-làm gãy các tham chiếu đó mà không đổi lại được gì.
+- Bộ smoke gốc vẫn nằm trong `testcases/<tên>/` (PROMPT + `scripts/` + selectors) — tham chiếu tương đối.
+- Từ 2026-11 thêm **`automation/playwright/`** (POM W0–W4) và `automation/WAVES.md` — không thay thế prompt smoke đa tenant.
+- `perf/` (k6) và `verify/` / `reports/verify-*` nằm ngoài 5 tầng (ngoại lệ v1.1 §VI).
 
 ```
 testcases/etp-mamnon-smoke/    PROMPT-*.md · selectors.*.json · scripts/
 testcases/etp-smoke/           cho TH/THCS/THPT
-testcases/chuyen-muc-thcs/     
+testcases/chuyen-muc-thcs/
+automation/playwright/         POM W0–W4
+perf/                          k6 + UX page load
 ```
-
-`perf/` (bộ load test k6) và `verify/` (đối chiếu claim) nằm **ngoài 5 tầng** vì không thuộc tầng
-nào — ngoại lệ được v1.1 §VI cho phép, không phải sót.
 
 ---
 
 ## 9. Defect — nguồn sự thật (`H-04`)
 
-**`defects/BUG-LIST.md` là sổ gốc.** ADO: org `bpn25106`, project `Portal`, team `Portal Team`.
+**`defects/BUG-LIST.md` là sổ gốc** (đối chiếu đóng đợt **2026-12-15**). ADO: org `bpn25106`,
+project `Portal`, team `Portal Team`.
 
 Ghi file trước, log ADO sau. Lệch nhau thì file đúng. Lỗi đã vá → **xoá khỏi file**.
 
-> ⚠ Con số trong `BUG-LIST.md` hiện đo bằng **rule cũ** (so khớp nguyên chuỗi → PASS oan phần Thời
-> khóa biểu). Chạy lại bằng rule hiện hành sẽ ra **nhiều lỗi hơn**, không ít đi. Xem `pending/` Q-POR-03.
+**Mốc gần:** L-09 #7655 VERIFIED 27/11 (chờ QA đóng) · BUGREG_19 / L-21 #7543 còn FAIL canary 04/11 ·
+L-01…L-22 xem file (không liệt kê đủ ở đây).
+
+> ⚠ Số liệu L-01 / bảng eTest 43 tenant đo bằng **rule cũ** (PASS oan Thời khóa biểu). Chạy lại rule
+> hiện hành sẽ ra **nhiều lỗi hơn**. Xem `pending/` Q-POR-03 — **không** báo số đó ra ngoài như số cuối.
 
 ---
 

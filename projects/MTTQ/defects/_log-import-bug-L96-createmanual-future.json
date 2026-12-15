@@ -1,0 +1,36 @@
+{
+  "localId": "L-96",
+  "id": 9259,
+  "areaPath": "Portal\\CitizenVoice",
+  "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "title": "[Lắng nghe dân nói][CreateManual] Hồ sơ đã giải quyết chấp nhận ngày tiếp nhận ở tương lai",
+  "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9259",
+  "extra": "",
+  "duplicates": [
+    {
+      "id": 9258,
+      "title": "[Lắng nghe dân nói][Import Excel] Ngày nộp kết quả ở tương lai vẫn được lưu",
+      "state": "To Do"
+    },
+    {
+      "id": 9167,
+      "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Tại Giao đơn vị phối hợp Thực hiện tìm kiếm từ khóa ko tồn tại Lỗi: hiển thị dữ liệu ko chính xác",
+      "state": "Ready For Test"
+    },
+    {
+      "id": 9241,
+      "title": "[Lắng nghe dân nói][Import Excel] Hồ sơ tình trạng Đang xử lý tại xã/phường bị đưa sang UBND",
+      "state": "Done"
+    },
+    {
+      "id": 9245,
+      "title": "[Lắng nghe dân nói][Import] Thực hiện import file đã giải quyết tại xã phường, đơn vị xử lý để trống Lỗi: hệ thống hiển thị đơn vị xử lý là MTTQ tỉnh, trạng thái lỗi là không dùng tình trạng xã cho đơn vị tỉnh",
+      "state": "Done"
+    },
+    {
+      "id": 9247,
+      "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Lỗi hiển thị thời gian cập nhật tiến độ không chính xác",
+      "state": "Done"
+    }
+  ]
+}

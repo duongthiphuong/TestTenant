@@ -16,7 +16,7 @@ Lớp chính: **H** (Human Decision) — luật `H-02`, `H-04`.
 
 1. **Không auto tạo Bug** khi Playwright/run-tc/engine FAIL — chỉ sau QA chọn «Xác nhận Bug» +
    «Tạo Bug mới» (`H-02`).
-2. **Không đoán ADO project** — lấy từ `bug-routing.yml` hoặc QA chọn; `FILL_ME` /
+2. **Không đoán ADO project** — lấy từ `cau-hinh-ado/bug-routing.yml` hoặc QA chọn; `FILL_ME` /
    `PROJECT_UNKNOWN` → dừng.
 3. **Không đưa secret** vào bundle, prompt, log, hay Bug ADO — PAT, password, cookie, email thật
    (`D-04`). Trong mô tả bug dùng alias.
@@ -42,7 +42,7 @@ Nếu **thiếu project hoặc path** → in bảng gợi ý ngắn (Phase 0) r�
 /log-bug --source=mcp-batch --path=<tenant.json>
 /log-bug --source=playwright-json --path=<report.json>
 /log-bug --source=run-tc --path=<FAIL/check.json>
-/log-bug --source=wdio-json --path=<mobile-automation/.wdio-json> [--runDir=<results/DiGo/results/mobile/runId>]
+/log-bug --source=wdio-json --path=<projects/DiGo/mobile-automation/.wdio-json> [--runDir=<projects/DiGo/results/mobile/runId>]
 /log-bug tc=PQ-01.2                             # lọc testId
 ```
 
@@ -57,7 +57,7 @@ Nếu **thiếu project hoặc path** → in bảng gợi ý ngắn (Phase 0) r�
 node .claude/skills/log-bug/scripts/collect-failure.js --source=<source> --path=<path> [--testId=] [--out=failure-bundle.json]
 ```
 
-3. Đọc [`bug-routing.yml`](../../../bug-routing.yml). Nếu `adoProject: FILL_ME` → cảnh báo: **chưa log ADO được** cho đến khi user điền tên project.
+3. Đọc [`cau-hinh-ado/bug-routing.yml`](../../../cau-hinh-ado/bug-routing.yml). Nếu `adoProject: FILL_ME` → cảnh báo: **chưa log ADO được** cho đến khi user điền tên project.
 4. Kiểm tra bundle: `status` phải `FAIL`; `evidence`/`expected`/`actual` — thiếu → ghi `evidenceMissing`, không suy diễn PASS/FAIL mới.
 
 | Adapter | `--source` | Path mẫu |
@@ -66,7 +66,7 @@ node .claude/skills/log-bug/scripts/collect-failure.js --source=<source> --path=
 | MTTQ engine | `engine` | `projects/MTTQ/automation/qa/engine/results/RESULT-latest.json` |
 | Playwright JSON | `playwright-json` | `projects/Lumina/reports/full-suite/playwright-report.json` |
 | Portal MCP batch | `mcp-batch` | `projects/Portal/reports/thcs/<tenant>.json` |
-| DiGo mobile (WDIO) | `wdio-json` | `mobile-automation/.wdio-json` (hoặc file `results-*.json` cụ thể) — tự lọc bỏ FAIL do INVALIDATED (`E-01b`) / BLOCKED môi trường trước khi đóng gói |
+| DiGo mobile (WDIO) | `wdio-json` | `projects/DiGo/mobile-automation/.wdio-json` (hoặc file `results-*.json` cụ thể) — tự lọc bỏ FAIL do INVALIDATED (`E-01b`) / BLOCKED môi trường trước khi đóng gói |
 
 **Thiếu path / không có FAIL** → DỪNG, hỏi user chỉ rõ file hoặc chạy lại test.
 
@@ -155,7 +155,7 @@ Thiếu PAT/org → **BLOCKED** ghi rõ; vẫn có thể cập nhật BUG-LIST l
 
 ## Phase 3.5 — Iteration theo ngày log (tự động, QA xác nhận)
 
-**Ngày log** = hôm nay (timezone `ado-sprints.yml`, mặc định `Asia/Ho_Chi_Minh`), hoặc
+**Ngày log** = hôm nay (timezone `cau-hinh-ado/ado-sprints.yml`, mặc định `Asia/Ho_Chi_Minh`), hoặc
 `bundle.timestamp` nếu có trong FailureBundle.
 
 Chạy:
@@ -164,7 +164,7 @@ Chạy:
 node -e "const {proposeIteration}=require('./.claude/skills/log-bug/scripts/ado-client'); console.log(JSON.stringify(proposeIteration({projectKey:'MTTQ', bundle: require('./failure-bundle.json')}), null, 2))"
 ```
 
-Đọc lịch sprint từ [`ado-sprints.yml`](../../../ado-sprints.yml) — **cập nhật file này khi mở sprint mới**.
+Đọc lịch sprint từ [`cau-hinh-ado/ado-sprints.yml`](../../../cau-hinh-ado/ado-sprints.yml) — **cập nhật file này khi mở sprint mới**.
 
 Trình QA:
 
@@ -177,9 +177,9 @@ Cảnh báo:     {warning nếu không khớp sprint — QA phải nhập path t
 AskQuestion: QA **xác nhận** iteration đề xuất, hoặc gõ path ADO khác. **Không tự đoán** nếu
 `matched: false`.
 
-Nếu `ado-sprints.yml` chưa khớp path thật trên ADO (tạo Bug báo `Invalid tree name` / `TF401347`)
+Nếu `cau-hinh-ado/ado-sprints.yml` chưa khớp path thật trên ADO (tạo Bug báo `Invalid tree name` / `TF401347`)
 → lấy `System.IterationPath` từ work item cùng sprint (vd #7838) hoặc **tạo Bug không set Iteration**,
-ghi chú QA chọn sprint trên app. Cập nhật `ado-sprints.yml` khi có path đúng từ board ADO.
+ghi chú QA chọn sprint trên app. Cập nhật `cau-hinh-ado/ado-sprints.yml` khi có path đúng từ board ADO.
 
 **Format link BUG-LIST (link chính = Sprint Taskboard, không dùng `/_workitems/edit`):**
 
@@ -187,7 +187,7 @@ ghi chú QA chọn sprint trên app. Cập nhật `ado-sprints.yml` khi có path
 #7842 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2033-2026%20form%2010-8%20to%2014-8?workitem=7842
 ```
 
-Cấu hình team: `adoTeam` trong `bug-routing.yml` (Portal và MTTQ → `Portal Team`).
+Cấu hình team: `adoTeam` trong `cau-hinh-ado/bug-routing.yml` (Portal và MTTQ → `Portal Team`).
 Work item lên taskboard nhờ `System.IterationPath` đúng sprint — API vẫn tạo qua WIT, URL output
 trỏ `/_sprints/taskboard/...?workitem={id}`.
 
@@ -201,7 +201,7 @@ Sau khi tạo: mở URL Bug trên ADO → assign · Severity · Priority (nếu 
 | Trường ADO | Lúc tạo Bug | Sau tạo (QA trên app) |
 |---|---|---|
 | `System.IterationPath` | Quinn đề xuất theo ngày → QA xác nhận | Sửa trên ADO nếu sai sprint |
-| `System.AreaPath` | Tự set theo `areaPath` trong `bug-routing.yml` (HKG → `eCabinet\Features\MeetingsManagement`); không khai báo thì không set | Sửa trên ADO nếu sai |
+| `System.AreaPath` | Tự set theo `areaPath` trong `cau-hinh-ado/bug-routing.yml` (HKG → `eCabinet\Features\MeetingsManagement`); không khai báo thì không set | Sửa trên ADO nếu sai |
 | `Microsoft.VSTS.Common.Severity` | **Không set** | QA đánh trên app |
 | `Microsoft.VSTS.Common.Priority` | **Không set** | QA đánh trên app |
 | `System.AssignedTo` | **Không set** | QA assign trên app |
@@ -311,9 +311,9 @@ Test FAIL → collect FailureBundle → Phase 1 phân tích
 | `scripts/collect-failure.js` | Adapter → failure-bundle.json |
 | `scripts/normalize-bundle.js` | Validate + evidenceStrength |
 | `scripts/ado-client.js` | search / create / attach / proposeIteration |
-| `scripts/resolve-iteration.js` | Chọn Iteration theo ngày + `ado-sprints.yml` |
+| `scripts/resolve-iteration.js` | Chọn Iteration theo ngày + `cau-hinh-ado/ado-sprints.yml` |
 | `scripts/append-bug-list.js` | Ghi BUG-LIST.md |
-| `scripts/load-routing.js` | Đọc `bug-routing.yml` |
+| `scripts/load-routing.js` | Đọc `cau-hinh-ado/bug-routing.yml` |
 | `scripts/test-guards.js` | Test guards + adapter mcp-batch |
 
 ## Constraints

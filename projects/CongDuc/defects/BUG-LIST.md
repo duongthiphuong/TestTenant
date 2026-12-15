@@ -1,6 +1,6 @@
 # Lỗi còn tồn tại — CongDuc
 
-Môi trường: `https://congduc-qc.qchub.vn/` (Product) · Kiểm lần cuối: **2026-12-09** · Nguồn: `manual-app`, `dev-audit-20261209` · ADO: Portal / `Portal\Portal Merit`
+Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `https://congduclangson.ddns.net/denkycung/` · Kiểm lần cuối: **2026-12-15** · Nguồn: `manual-app`, `dev-audit-20261209`, `verify-rft-20261215`, `bug.docx-20261215` · ADO: Portal / `Portal\Portal Merit`
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
 > ADO là nơi dev nhận việc.
@@ -363,19 +363,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · Kiểm lần cuối:
 
 ---
 
-### L-25 · [Điểm tiếp nhận / CTV] Tạo phiếu công đức chưa validate các trường (Họ tên, Địa chỉ, Tên tổ chức, SĐT, Email, Nội dung phát nguyện...) gây tràn phiếu in / lỗi không tạo được phiếu — *(severity: chỉnh trên ADO)*
-
-**Tái hiện:** Màn CTV chọn điểm tiếp nhận → tạo phiếu công đức → nhập dữ liệu quá dài / không hợp lệ vào Họ tên, Địa chỉ, Tên tổ chức, SĐT, Email, Nội dung phát nguyện,... → tạo / in phiếu ở các hình thức.
-
-**Mong đợi:** Validate đầy đủ độ dài và định dạng hợp lệ cho các trường (Họ tên, Địa chỉ, Tên tổ chức, SĐT, Email, Nội dung phát nguyện...). Riêng trường Nội dung phát nguyện (lời nguyện) cần ghi rõ giới hạn số ký tự và có bộ đếm ký tự ở phía dưới. Nội dung gọn trong khung phiếu in, tạo và in được phiếu công đức thành công ở mọi hình thức.
-
-**Thực tế:** Chưa validate các trường nên khi nhập quá dài / không hợp lệ làm phiếu in bị tràn và gây lỗi không tạo/in được phiếu công đức ở mọi hình thức (thử nhập nội dung phát nguyện dài thì báo lỗi, xóa đi thì tạo được).
-
-**Case:** `MANUAL-L-25` · **Chạy lại:** manual trên Product
-
-**ADO:** #9133 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9133
-
----
+<!-- L-25 / ADO #9133 — ĐÓNG 2026-12-15: VERIFIED + regression tất cả vòng SẠCH (results/verify-rft-20261215 · results/regression-rft-verified-20261215). -->
 
 <!-- Nguồn: Dev audit 2026-12-09 (audit-congduc-qc-20261209/index.html) — CD-001..CD-023 -->
 
@@ -848,19 +836,7 @@ Chưa xác nhận 3 bài này có bình luận đã duyệt hay không — cần
 
 ---
 
-### L-59 · [Quản trị / Loại hiện vật] UI bị che các nút trên iPad Pro 13 — *(severity: chỉnh trên ADO)*
-
-**Tái hiện:** Quản trị → HIỆN VẬT → Loại hiện vật (`/Admin/Merit/CongDuc/HienVat`) trên iPad Pro 13 → quan sát bố cục và các nút thao tác.
-
-**Mong đợi:** Giao diện hiển thị responsive đầy đủ trên iPad Pro 13, tất cả các nút thao tác hiển thị rõ ràng, không bị che khuất hoặc chồng lấn.
-
-**Thực tế:** Trên iPad Pro 13, UI bị che khuất các nút thao tác trong màn Loại hiện vật.
-
-**Case:** `MANUAL-L-59` · **Chạy lại:** manual trên Product (iPad Pro 13)
-
-**ADO:** #9147 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9147
-
----
+<!-- L-59 / ADO #9147 — ĐÓNG 2026-12-15: case gốc HienVat VERIFIED. Regression @1024 Thu/Chi/Điểm TN vẫn cắt = L-61 có sẵn (không reopen #9147). results/regression-rft-verified-20261215 -->
 
 ### L-60 · [Quản trị / Quản lý công đức] Lọc theo ngày biên (`toDate=9999-12-31`) trả lỗi 500 — *(severity: Cao)*
 
@@ -879,6 +855,8 @@ Chưa xác nhận 3 bài này có bình luận đã duyệt hay không — cần
 ---
 
 ### L-61 · [Quản trị / Responsive iPad Pro 13] Bảng danh sách bị cắt — nút «Xóa», «Duyệt», «Mở khóa», «Sao chép liên kết» nằm ngoài màn hình; tiêu đề cột đè lên nhau (mở rộng L-59) — *(severity: Trung bình)*
+
+**Recheck kèm regression #9147 2026-12-15:** Vẫn FAIL @1024 trên **Thu · Chi · Điểm tiếp nhận**. CongDuc + Bảng vàng PASS. Kho đo clip nút Xóa — xem `results/regression-rft-verified-20261215/evidence/9147-Kho.png`. L-59 (HienVat) đã đóng riêng.
 
 **Tái hiện:** Mở trên iPad Pro 13 dọc (`1024×1366`) từng màn dưới đây → xem cuối các dòng trong bảng.
 - Quản lý thu — `/Admin/Merit/CongDuc/Thu`
@@ -1062,14 +1040,123 @@ Không thấy lỗi cùng kiểu ở: Quản lý công đức, Hòm công đức
 
 ### L-73 · [Host Admin / Dropdown tài khoản] Hai mục cùng nhãn «Cài đặt tài khoản» — *(severity: chỉnh trên ADO)*
 
+**Recheck 2026-12-15 (Ready For Test · assign Phuong):** **REOPEN** — chứng nhân Admin PASS; case `HT_02` FAIL **3/3**. Vẫn 2 mục «Cài đặt tài khoản», không có nhãn «Đổi mật khẩu» (giống triệu chứng gốc). Bằng chứng: `results/verify-rft-phuong-20261215/evidence/HT_02-run*.png`.
+
 **Tái hiện:** Đăng nhập Host `/admin` bằng alias `host_admin` → mở dropdown tài khoản góc trên phải → đọc nhãn hai mục và mở trang đích.
 
 **Mong đợi:** Hai mục có hai nhãn khác nhau: «Cài đặt tài khoản» và «Đổi mật khẩu». Mỗi mục mở đúng trang đích.
 
 **Thực tế:** Hai mục cùng nhãn «Cài đặt tài khoản». Mục đầu mở `/Admin/Users/Edit` HTTP 200. Mục sau mở trang Change Password HTTP 200. Không có nhãn «Đổi mật khẩu».
 
-**Case:** `HT_02` · **Chạy lại:** 2026-12-11 trên Host `https://congduclangson.ddns.net/admin`
+**Case:** `HT_02` · **Chạy lại:** `results/verify-rft-phuong-20261215/verify-phuong-rft.mjs`
 
 **ADO:** #9198 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9198
+
+---
+
+### L-74 · [Quản trị / Đa ngôn ngữ] Còn sót nút và nhãn tiếng Anh trên UI tiếng Việt — *(Severity: Trung bình)*
+
+**Tái hiện:** Đăng nhập Quản trị Product QC (UI Tiếng Việt) → mở Người dùng, Tính năng, Tạo/Clone Vai trò, menu theme header.
+
+**Mong đợi:** Toàn bộ nhãn/nút/thông báo tiếng Việt có dấu.
+
+**Thực tế:** Còn sót nhiều chuỗi tiếng Anh: «Change password», «Disable», «Filter by role», «View», «item», «Showing … features», Visibility/Status, «Name»/«Description», «Clone … Role», «Search permissions», theme «Auto/Light/Dark», «Signed in as …», v.v.
+
+**Case:** `MANUAL-20261215-EN` · **Chạy lại:** mobile viewport iPhone · Product `congduc-qc.qchub.vn` · **Bằng chứng:** `defects/evidence/20261215-bug-word/` (A/B/C/D/G-theme)
+
+**ADO:** #9221 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9221 · Assign: Tuan Huy · Priority **2** · Cập nhật ảnh 2026-12-15
+
+---
+
+### L-75 · [Quản trị / Người dùng] Form Thêm người dùng — danh sách vai trò 1 cột dài trên mobile — *(Severity: Thấp)*
+
+**Tái hiện:** Mobile → Người dùng → Thêm người dùng → cuộn khối Vai trò.
+
+**Mong đợi:** Vai trò bố cục nhiều cột/lưới; nút thao tác dễ với tới.
+
+**Thực tế:** Danh sách vai trò xếp một cột dọc rất dài, form khó dùng trên điện thoại.
+
+**Case:** `MANUAL-20261215-F` · **Bằng chứng:** `defects/evidence/20261215-bug-word/F-add-user-roles-*.png`
+
+**ADO:** #9260 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9260 · Assign: Tuan Huy · Priority **3**
+
+---
+
+### L-76 · [Quản trị / Header / Mobile] Menu theme Auto/Light/Dark tiếng Anh; dropdown che thao tác — *(Severity: Trung bình)*
+
+**Tái hiện:** Mobile Admin → bấm icon theme trên header; thử bấm nút bên dưới khi dropdown đang mở.
+
+**Mong đợi:** Nhãn theme tiếng Việt; dropdown không che thao tác.
+
+**Thực tế:** Menu hiện «Auto / Light / Dark»; dropdown theme có thể chặn click nút phía dưới. Liên quan #9221 và L-62.
+
+**Case:** `MANUAL-20261215-G` · **Bằng chứng:** `defects/evidence/20261215-bug-word/G-*.png`
+
+**ADO:** #9261 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9261 · Assign: Tuan Huy · Priority **2**
+
+---
+
+### L-77 · [Trang công khai / Công khai thu–chi] Mũi tên chọn Kỳ nằm ngoài ô dropdown — *(Severity: Thấp)*
+
+**Tái hiện:** Mở `/cong-khai-thu-chi` trên mobile → quan sát ô «Kỳ» và mũi tên.
+
+**Mong đợi:** Mũi tên nằm trong/ô sát mép phải control chọn Kỳ.
+
+**Thực tế:** `select` ~224px nhưng ::after của wrapper `.dt-transparency-preview__picker` đặt theo wrapper rộng hơn → mũi tên lệch ra ngoài ô.
+
+**Case:** `MANUAL-20261215-H` · **Bằng chứng:** `defects/evidence/20261215-bug-word/H-thuchi-*.png`
+
+**ADO:** #9262 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9262 · Assign: Tuan Huy · Priority **3**
+
+---
+
+### L-78 · [Chung / Date picker] Placeholder/ô ngày `dd/mm/yyyy` hoặc `mm/dd/yyyy` trên UI tiếng Việt — *(Severity: Trung bình)*
+
+**Tái hiện:** Bảng vàng `/bang-vang` → bộ lọc «Từ ngày» / «Đến ngày».
+
+**Mong đợi:** Định dạng ngày phù hợp locale tiếng Việt, không lộ placeholder kiểu `dd/mm/yyyy` lẫn Anh.
+
+**Thực tế:** Placeholder `dd/mm/yyyy` trên overlay của input date (Product QC 2026-12-15). Ticket gốc #9237 (RFT) — đã gắn thêm ảnh tự chụp.
+
+**Case:** `MANUAL-20261215-E` · **Bằng chứng:** `defects/evidence/20261215-bug-word/E-bangvang-date-placeholder.png` · **Liên quan:** #9237
+
+**ADO:** #9237 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9237 · Assign: Tuan Huy · Priority **2** · Cập nhật ảnh 2026-12-15
+
+---
+
+### L-83 · [Quản trị / Quản lý công đức] Bản ghi ẩn danh vẫn cho tích ngôi sao lên Bảng vàng
+
+**Recheck 2026-12-15 (RFT · Phuong):** **VERIFIED** case gốc — ngôi sao trên dòng Ẩn danh disabled PASS **3/3**.  
+**Regression 2026-12-15 (tất cả vòng):** chưa đủ để đóng — `REG_star_non_anon` **BLOCKED** (không bắt được control ngôi sao trên dòng không ẩn danh). **Giữ mục.** Evidence: `results/verify-rft-phuong-20261215/` · `results/regression-rft-verified-20261215/`.
+
+**Case:** `MANUAL-L-83` · **ADO:** [#9196](https://dev.azure.com/bpn25106/Portal/_workitems/edit/9196)
+
+---
+
+### L-84 · [Quản trị / UI] Popup confirm trình duyệt thay modal hệ thống (6 màn)
+
+**Recheck 2026-12-15 (RFT · Phuong):** **REOPEN** — DOM vẫn còn `confirm()` native trên Chi/Thu/Kho/… FAIL **3/3** (giống gốc). Evidence: `results/verify-rft-phuong-20261215/` · scan L84.
+
+**Case:** `MANUAL-L-84` · **ADO:** [#9209](https://dev.azure.com/bpn25106/Portal/_workitems/edit/9209)
+
+---
+
+<!-- L-85 / ADO #9211 — ĐÓNG 2026-12-15: VERIFIED + regression filter SẠCH (PaymentEvents/CongDuc/Thu/Chi + click Lọc). results/regression-rft-verified-20261215 -->
+
+### L-86 · [Quản trị / UX] Checkbox chọn dòng / Chọn tất cả trên danh sách
+
+**Recheck 2026-12-15 (RFT · Phuong):** **REOPEN — fix dở.** Quản lý công đức đã có checkbox; **Thu/Chi vẫn 0** checkbox hàng loạt FAIL **3/3**. Evidence: `…/L86-Thu-run*.png`.
+
+**Case:** `MANUAL-L-86` · **ADO:** [#9214](https://dev.azure.com/bpn25106/Portal/_workitems/edit/9214)
+
+---
+
+<!-- L-97 / ADO #9226 — ĐÓNG 2026-12-15: VERIFIED + regression logo SẠCH (admin/public/login/host). results/regression-rft-verified-20261215 -->
+
+### L-107 · [Màn khách] Sau CK thành công — thiếu thông tin khách / lệch CTV
+
+**Recheck 2026-12-15 (RFT · Phuong):** **BLOCKED** — chưa đo được trạng thái sau CK thành công (thiếu mock Pay/QR hoàn tất). Evidence: `…/L107-*-run*.png`.
+
+**Case:** `MANUAL-L-107` · **ADO:** [#9238](https://dev.azure.com/bpn25106/Portal/_workitems/edit/9238)
 
 ---

@@ -42,7 +42,7 @@ lượt đọc trúng **lời chào mở đầu** của trợ lý thay vì câu 
 **Không phải runner nào cũng áp được cả 3 phép kiểm** — chúng kiểm dữ liệu *đọc về từ sản phẩm*.
 Nơi trường được ghi lại là chuỗi do chính script soạn, "trùng liền kề" sẽ báo động giả liên tục,
 rồi bị tắt, rồi mất luôn tác dụng ở nơi thật sự cần. Bảng phủ sóng theo từng runner: xem Phụ lục B
-của `QA AUTOMATION FRAMEWORK — WORKFLOW v1.1.md`.
+của `huong-dan-kho/quy-trinh-qa-workflow-v1.1.md`.
 
 ---
 

@@ -1,7 +1,7 @@
 # testproject.yml — DiGo («Thôn bản số»): case [Web] và [Both] của Wave 1
 #
 # Chỉ phủ phần chạy được qua Playwright (web). Case [App] (~26 case, testcase_digo-wave1)
-# chạy qua bộ Appium/WebdriverIO riêng ở mobile-automation/ — /run-tc KHÔNG lái được Appium,
+# chạy qua bộ Appium/WebdriverIO riêng ở projects/DiGo/mobile-automation/ — /run-tc KHÔNG lái được Appium,
 # kết quả app đi qua adapter wdio-json của log-bug (xem mobile-automation/README.md §7.2).
 #
 # Field lấy từ quyết định đã chốt trong decisions.md — không suy diễn (K-01):

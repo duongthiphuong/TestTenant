@@ -20,7 +20,7 @@ Mã đánh số liên tục, **không dùng lại** kể cả khi câu cũ đã 
 
 **Đã đóng 2026-10-06:** Q-HKG-41→D-22 · 43→D-21 (mã đặt trong `testcases/IMPACT-iMeeting-20261006.md`, QA trả lời ngay cùng lượt).
 
-**Đã đóng 2026-08-21:** Q-HKG-02→D-17 · 03→D-08 · 04→D-09 · 05→D-10 · 06→D-11 · 07→`ado-sprints.yml` eCabinet ·
+**Đã đóng 2026-08-21:** Q-HKG-02→D-17 · 03→D-08 · 04→D-09 · 05→D-10 · 06→D-11 · 07→`cau-hinh-ado/ado-sprints.yml` eCabinet ·
 08→D-15 · 11→D-12 · 12→D-13 · 14→D-14 · 15→D-16 (Q-HKG-09→D-05 · 13→D-07 trước đó).
 
 **Đã đóng 2026-10-14 → D-38 (QA confirm điều kiện danh sách ủy quyền & duyệt tạo đơn vị 2):**

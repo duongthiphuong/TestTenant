@@ -35,13 +35,13 @@ Log bug sau test — chuyển FAIL sang Azure DevOps (Issue) qua cổng QA.
 
 **Nếu user chỉ gõ `/log-bug` không kèm gì** → in bảng gợi ý trên (1 lần, ngắn) rồi hỏi: project nào, file FAIL ở đâu, testId (nếu file có nhiều FAIL).
 
-**Điều kiện môi trường:** `AZURE_DEVOPS_PAT` đã set (org `bpn25106` trong `bug-routing.yml`). MTTQ log vào ADO project **Portal**.
+**Điều kiện môi trường:** `AZURE_DEVOPS_PAT` đã set (org `bpn25106` trong `cau-hinh-ado/bug-routing.yml`). MTTQ log vào ADO project **Portal**.
 
-**Iteration:** tự chọn theo ngày log (`ado-sprints.yml`). **Link BUG-LIST** dùng `/_sprints/taskboard/...?workitem={id}` — không dùng `/_workitems/edit`. **Severity / Priority / Assign** — QA chỉnh trên ADO app sau khi tạo.
+**Iteration:** tự chọn theo ngày log (`cau-hinh-ado/ado-sprints.yml`). **Link BUG-LIST** dùng `/_sprints/taskboard/...?workitem={id}` — không dùng `/_workitems/edit`. **Severity / Priority / Assign** — QA chỉnh trên ADO app sau khi tạo.
 
 Bốn luật không được vi phạm:
 
 - **Không auto tạo Bug** khi test FAIL — chỉ sau QA «Xác nhận Bug» + «Tạo Bug mới».
-- **Không đoán ADO project** — đọc `bug-routing.yml`.
+- **Không đoán ADO project** — đọc `cau-hinh-ado/bug-routing.yml`.
 - **Không đưa secret** (PAT, password, cookie) vào bundle / Bug / log.
 - **MCP không bypass Manual Review** (Phase 2).

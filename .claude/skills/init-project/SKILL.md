@@ -309,7 +309,7 @@ projects/<TenDuAn>/
 `testcases/` `automation/` `reports/` **chưa tạo** — tạo khi có nội dung. Thư mục rỗng làm người đọc
 tưởng đã có gì ở trong.
 
-Thêm route vào `bug-routing.yml`:
+Thêm route vào `cau-hinh-ado/bug-routing.yml`:
 
 ```yaml
   <TenDuAn>:
