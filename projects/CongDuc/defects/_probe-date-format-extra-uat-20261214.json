@@ -1,0 +1,121 @@
+[
+  {
+    "path": "/Admin/Merit/CongDuc/CongDuc/Edit",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/CongDuc/Edit",
+    "title": "Đền Kỳ Cùng",
+    "inputs": [
+      {
+        "type": "datetime-local",
+        "name": "ReceivedAt",
+        "id": "ReceivedAt",
+        "placeholder": "",
+        "className": "rc-input",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "path": "/Admin/Merit/CongDuc/Chi/Edit",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Chi/Edit",
+    "title": "Đền Kỳ Cùng",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "Date",
+        "id": "Date",
+        "placeholder": "",
+        "className": "",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "path": "/Admin/Merit/CongDuc/Thu/Edit",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Thu/Edit",
+    "title": "Đền Kỳ Cùng",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "Date",
+        "id": "Date",
+        "placeholder": "",
+        "className": "",
+        "visible": true
+      },
+      {
+        "type": "text",
+        "name": "",
+        "id": "",
+        "placeholder": "Tìm mã GD, nội dung, số tiền, ngày…",
+        "className": "cd-bl__in",
+        "visible": false
+      },
+      {
+        "type": "date",
+        "name": "",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-bl__in",
+        "visible": false
+      },
+      {
+        "type": "date",
+        "name": "",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-bl__in",
+        "visible": false
+      },
+      {
+        "type": "text",
+        "name": "",
+        "id": "",
+        "placeholder": "Từ ngày – đến ngày",
+        "className": "mdr__text",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "path": "/Admin/Merit/CongDuc/HomCongDuc",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/HomCongDuc",
+    "title": "Đền Kỳ Cùng",
+    "inputs": []
+  },
+  {
+    "path": "/Admin/AuditTrail",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/AuditTrail",
+    "title": "Đền Kỳ Cùng - Lịch sử hoạt động",
+    "inputs": []
+  },
+  {
+    "path": "/Admin/Merit/CongDuc/ThuChi",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/ThuChi",
+    "title": "Đền Kỳ Cùng",
+    "inputs": []
+  },
+  {
+    "path": "/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/Quy/DoiSoatKet",
+    "title": "Đền Kỳ Cùng",
+    "inputs": []
+  },
+  {
+    "path": "/cong-khai-thu-chi",
+    "href": "https://congduclangson.ddns.net/denkycung/cong-khai-thu-chi",
+    "title": "Đền Kỳ Cùng",
+    "inputs": []
+  },
+  {
+    "path": "/bia-luu-danh",
+    "href": "https://congduclangson.ddns.net/denkycung/bia-luu-danh",
+    "title": "",
+    "inputs": []
+  },
+  {
+    "path": "/Admin/Merit/CongDuc/KyTaiChinh",
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/KyTaiChinh",
+    "title": "Đền Kỳ Cùng",
+    "inputs": []
+  }
+]

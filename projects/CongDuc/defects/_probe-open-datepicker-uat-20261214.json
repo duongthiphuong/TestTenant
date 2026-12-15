@@ -1,0 +1,218 @@
+[
+  {
+    "name": "public_bang_vang",
+    "path": "/bang-vang",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "donor-from",
+        "id": "",
+        "placeholder": "",
+        "className": "",
+        "outer": "<input type=\"date\" name=\"donor-from\" value=\"\">"
+      },
+      {
+        "type": "date",
+        "name": "donor-through",
+        "id": "",
+        "placeholder": "",
+        "className": "",
+        "outer": "<input type=\"date\" name=\"donor-through\" value=\"\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_public_bang_vang.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "CongDuc",
+    "path": "/Admin/Merit/CongDuc/CongDuc",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "fromDate",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-date-input",
+        "outer": "<input type=\"date\" name=\"fromDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Từ ngày\" title=\"Từ ngày\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "date",
+        "name": "toDate",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-date-input",
+        "outer": "<input type=\"date\" name=\"toDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Đến ngày\" title=\"Đến ngày\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "text",
+        "name": "",
+        "id": "",
+        "placeholder": "Từ ngày – đến ngày",
+        "className": "mdr__text",
+        "outer": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_CongDuc.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "Thu",
+    "path": "/Admin/Merit/CongDuc/Thu",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "fromDate",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-date-input",
+        "outer": "<input type=\"date\" name=\"fromDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Từ ngày\" title=\"Từ ngày\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "date",
+        "name": "toDate",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-date-input",
+        "outer": "<input type=\"date\" name=\"toDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Đến ngày\" title=\"Đến ngày\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "text",
+        "name": "",
+        "id": "",
+        "placeholder": "Từ ngày – đến ngày",
+        "className": "mdr__text",
+        "outer": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_Thu.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "Chi",
+    "path": "/Admin/Merit/CongDuc/Chi",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "fromDate",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-date-input",
+        "outer": "<input type=\"date\" name=\"fromDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Từ ngày\" title=\"Từ ngày\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "date",
+        "name": "toDate",
+        "id": "",
+        "placeholder": "",
+        "className": "cd-date-input",
+        "outer": "<input type=\"date\" name=\"toDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Đến ngày\" title=\"Đến ngày\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "text",
+        "name": "",
+        "id": "",
+        "placeholder": "Từ ngày – đến ngày",
+        "className": "mdr__text",
+        "outer": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_Chi.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "PaymentEvents",
+    "path": "/Admin/PaymentEvents",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "from",
+        "id": "",
+        "placeholder": "",
+        "className": "form-control form-control-sm",
+        "outer": "<input type=\"date\" name=\"from\" class=\"form-control form-control-sm\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "date",
+        "name": "to",
+        "id": "",
+        "placeholder": "",
+        "className": "form-control form-control-sm",
+        "outer": "<input type=\"date\" name=\"to\" class=\"form-control form-control-sm\" data-mdr-ready=\"1\">"
+      },
+      {
+        "type": "text",
+        "name": "",
+        "id": "",
+        "placeholder": "Từ ngày – đến ngày",
+        "className": "mdr__text",
+        "outer": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_PaymentEvents.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "Thu_Edit",
+    "path": "/Admin/Merit/CongDuc/Thu/Edit",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "Date",
+        "id": "Date",
+        "placeholder": "",
+        "className": "",
+        "outer": "<input type=\"date\" data-cd-preview=\"date\" id=\"Date\" name=\"Date\" value=\"2026-12-14\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_Thu_Edit.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "Chi_Edit",
+    "path": "/Admin/Merit/CongDuc/Chi/Edit",
+    "inputs": [
+      {
+        "type": "date",
+        "name": "Date",
+        "id": "Date",
+        "placeholder": "",
+        "className": "",
+        "outer": "<input type=\"date\" id=\"Date\" name=\"Date\" value=\"2026-12-14\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_Chi_Edit.png",
+    "en": false,
+    "status": "CHECK"
+  },
+  {
+    "name": "CongDuc_Edit",
+    "path": "/Admin/Merit/CongDuc/CongDuc/Edit",
+    "inputs": [
+      {
+        "type": "datetime-local",
+        "name": "ReceivedAt",
+        "id": "ReceivedAt",
+        "placeholder": "",
+        "className": "rc-input",
+        "outer": "<input type=\"datetime-local\" class=\"rc-input\" id=\"ReceivedAt\" name=\"ReceivedAt\" value=\"2026-12-14T10:54:09.000\">"
+      }
+    ],
+    "widgets": [],
+    "shot": "_shot_datepicker_open_CongDuc_Edit.png",
+    "en": false,
+    "status": "CHECK"
+  }
+]

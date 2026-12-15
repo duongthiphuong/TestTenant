@@ -1,0 +1,463 @@
+{
+  "updatedCount": 74,
+  "failedCount": 0,
+  "descChangedCount": 69,
+  "updates": [
+    {
+      "id": 9096,
+      "title": "[App][UI] \"Đăng nhập quản trị\" bị che khuất",
+      "descChanged": false,
+      "ok": true
+    },
+    {
+      "id": 9100,
+      "title": "[Đăng nhập] Thiếu dấu * cho trường bắt buộc",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9101,
+      "title": "[Đăng nhập] Validation message hiển thị tiếng Anh trên giao diện tiếng Việt",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9102,
+      "title": "[Đăng nhập] Đăng nhập sai username/password — thông báo lỗi bị che và nội dung s",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9103,
+      "title": "[Đăng nhập] Label và placeholder trường đăng nhập không thống nhất",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9104,
+      "title": "[Đăng nhập] Username có khoảng trắng đầu/cuối không được trim trước khi đăng nhậ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9105,
+      "title": "[Chung] Đơn vị tiền tệ hiển thị «đ» thay vì «VNĐ»",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9106,
+      "title": "[Trang chủ] Artifact ghi «Đơn vị quản lý» trong khi product ghi «Địa chỉ»",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9107,
+      "title": "[Trang chủ] Ảnh thiếu nguồn",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9108,
+      "title": "[Phát tâm công đức] Placeholder «Tên tổ chức / doanh nghiệp» chưa đúng copy",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9109,
+      "title": "[Phát tâm công đức] Chọn Ẩn danh thiếu alert về bảng vàng, thừa trường SĐT, Emai",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9110,
+      "title": "[Bia lưu danh công đức] Filter theo kỳ/quý — cần filter theo Tháng",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9111,
+      "title": "[Công khai thu – chi] Thiếu filter theo Kỳ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9112,
+      "title": "[Quản trị / Quản lí công đức] UI che mất trạng thái «Chờ thanh toán»/ «Chờ đối s",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9113,
+      "title": "[Quản trị / Quản lí công đức] Phần lọc và tìm kiếm lỗi UI",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9114,
+      "title": "[Quản trị / Bảng vàng công đức] Bật/tắt toggle hiển thị trả về lỗi 500",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9115,
+      "title": "[Quản trị / Lập phiếu chi/thu] Chế độ dark — chữ nội dung chi không nhìn thấy",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9116,
+      "title": "[Quản trị / Phiếu chi] Phiếu đã duyệt/đã chốt vẫn mở popup sửa và còn nút Lưu & ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9117,
+      "title": "[Công khai thu – chi] Phiếu chi đã duyệt/đã chốt — Số tiền đã chi không hiển thị",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9119,
+      "title": "[Quản trị] Trường bắt buộc thiếu dấu * (Đối soát két, Loại hiện vật — quét toàn ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9128,
+      "title": "[Điểm tiếp nhận / CTV] Trạng thái điểm tiếp nhận hiển thị sai («Đang mở», «Tạm đ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9129,
+      "title": "[Quản trị / Điểm tiếp nhận] Tên trạng thái điểm chưa phù hợp («Đang dùng», «Tạm ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9130,
+      "title": "[Quản trị / Điểm tiếp nhận] Popup tạo điểm — click vào trường mã điểm tự động vẫ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9131,
+      "title": "[Quản trị / Điểm tiếp nhận] Popup tạo điểm thừa trường «Thứ tự» và «Biểu tượng»",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9132,
+      "title": "[Đăng xuất] Không đăng xuất được khỏi hệ thống",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9133,
+      "title": "[Điểm tiếp nhận / CTV] Tạo phiếu công đức chưa validate các trường (Họ tên, Địa ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9135,
+      "title": "[Tiếp nhận công đức / Chọn điểm tiếp nhận] «Phiên làm việc của bạn» hiển thị sai",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9136,
+      "title": "[Quản trị / Quản lý thu] Khoản thu đã khóa — click Xem vẫn cho chọn/thay đổi số ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9137,
+      "title": "[Quản trị / Phiếu chi] Nhập nội dung chi, diễn giải chi tiết dài → Lưu & gửi duy",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9139,
+      "title": "[Quản trị] Bộ lọc từ ngày – đến ngày cho phép chọn ngày bắt đầu > ngày kết thúc ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9140,
+      "title": "[Quản trị / Ghi nhận công đức] Trường «Ngày nhận» hiển thị giờ UTC và chi tiết t",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9141,
+      "title": "[Quản trị / UI] Cụm «Hiển thị số dòng / trang» đang đặt chung với bộ lọc thay vì",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9143,
+      "title": "[Tin tức / Bình luận] Nhập sai mã CAPTCHA — thông báo lỗi không bôi đỏ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9144,
+      "title": "[Quản trị / Tạo mới Tin tức] Validation báo lỗi tiếng Anh và đánh dấu * trường b",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9145,
+      "title": "[Tin tức / Bình luận] Sau khi duyệt bình luận → mở xem bài viết bị lỗi 500",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9146,
+      "title": "[Quản trị / Quản lý công đức] Click dấu sao ở cột Bảng vàng làm reload toàn tran",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9147,
+      "title": "[Quản trị / Loại hiện vật] UI bị che các nút trên iPad Pro 13",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9156,
+      "title": "[Quản trị / Menu] Mở hết dropdown của menu không scroll được hết xuống dưới, bị ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9157,
+      "title": "[Quản trị / Header] Đổi nút «Visit site» góc trên phải thành icon trái đất kèm t",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9158,
+      "title": "[Quản trị / Menu / Đa ngôn ngữ] Đổi ngôn ngữ sang tiếng Anh nhưng các menu vẫn g",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9159,
+      "title": "[Quản trị / Menu / Responsive Tablet] Màn hình tablet ngang/dọc bị che mất 2 tab",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9163,
+      "title": "[Quản trị / Ghi nhận công đức] Chọn số tiền, không nhập trường nào → Lưu & cấp p",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9164,
+      "title": "[Quản trị / Ghi nhận công đức] Không nhập số tiền, chỉ nhập Họ tên vẫn cho phép ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9165,
+      "title": "[Quản trị / Tổng quan công đức] Bảng công đức 6 tháng gần nhất — các cột Tiền mặ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9166,
+      "title": "[Trang công khai / Trang chủ] Các bài tin tức chưa hiển thị lượt xem",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9168,
+      "title": "[Trang công khai / Trang chủ / Phát tâm công đức] Thiếu CAPTCHA khiến không tạo ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9169,
+      "title": "[Quản trị / Bảng vàng công đức] Tắt toggle ẩn bản ghi nhưng vẫn hiển thị ở trang",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9170,
+      "title": "[Quản trị / Bảng vàng công đức] Danh sách xếp hạng thừa cột «Thao tác»",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9171,
+      "title": "[Quản trị / Quản lý công đức] Quản trị cao nhất sửa bản ghi công đức (Tiền mặt, ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9185,
+      "title": "[Quản trị / Header / Responsive] Trên thiết bị thật, nút menu, cụm ngôn ngữ, cá ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9188,
+      "title": "[Trang công khai / Bảng vàng — Tra cứu công đức] Tra cứu theo họ tên không dấu k",
+      "descChanged": false,
+      "ok": true
+    },
+    {
+      "id": 9189,
+      "title": "[Trang công khai / Tin tức] Danh sách tin tức có 15 bài viết nhưng không hiển th",
+      "descChanged": false,
+      "ok": true
+    },
+    {
+      "id": 9190,
+      "title": "[Tiếp nhận công đức / Tạo mã QR] Sau khi tạo mã QR, mở màn khách không hiển thị ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9192,
+      "title": "[Quản trị / Đối soát két] Bỏ trống «Số tiền đếm trong két» và bấm Ghi nhận hiển ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9193,
+      "title": "[Quản trị / Tin tức] Ảnh hiển thị bị lỗi",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9194,
+      "title": "[Tin tức / Bình luận] Gửi bình luận thành công — thông báo hiển thị màu đen thay",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9195,
+      "title": "[Quản trị / Bình luận / UI] Khi trả lời bình luận, các nút «Đăng phản hồi», «Xóa",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9196,
+      "title": "[Quản trị / Quản lý công đức] Bản ghi công đức ẩn danh vẫn cho tích ngôi sao đưa",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9209,
+      "title": "[Quản trị / UI] Dùng popup confirm mặc định của trình duyệt thay vì modal xác nh",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9211,
+      "title": "[Quản trị / Sự kiện thanh toán / Tra cứu] Cụm bộ lọc lỗi UI — ô «Khoảng ngày» đè",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9214,
+      "title": "[Quản trị / UX] Bổ sung checkbox đầu dòng và checkbox Chọn tất cả trên hàng tiêu",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9216,
+      "title": "[Update][Trang công khai / Bia lưu danh công đức] Bỏ filter tháng/kỳ/năm, đưa Tr",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9217,
+      "title": "[Update][Trang công khai / Công khai thu – chi] Gộp 2 cột Thu và Chi thành 1 cột",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9218,
+      "title": "[Trang công khai / Công khai thu – chi] Khi mở trang chưa mặc định chọn Quý hiện",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9219,
+      "title": "[Trang công khai / Footer / UI] Logo ở footer bị lỗi hiển thị",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9220,
+      "title": "[Quản trị / Tin tức] Chưa có phân trang và chọn số dòng hiển thị mỗi trang",
+      "descChanged": false,
+      "ok": true
+    },
+    {
+      "id": 9221,
+      "title": "[Quản trị / Đa ngôn ngữ] Còn sót nút và nhãn tiếng Anh trên UI tiếng Việt («Unpu",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9222,
+      "title": "[Quản trị / Bình luận] Click «Duyệt» bình luận không hiển thị toast thành công v",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9223,
+      "title": "[Quản trị / Tạo mới Tin tức] Yêu cầu tất cả các trường đều bắt buộc và hiển thị ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9224,
+      "title": "[Quản trị / Tin tức] Bộ lọc thiếu nút «Lọc» — chọn Chuyên mục/trường lọc phải bấ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9225,
+      "title": "[Quản trị / Đồng bộ nội dung] Trường «Mã nội dung đã xuất bản» (contentId) và ta",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9226,
+      "title": "[Chung / UI] Logo hiển thị không đồng nhất giữa trang quản trị và trang công kha",
+      "descChanged": false,
+      "ok": true
+    },
+    {
+      "id": 9227,
+      "title": "[Trang công khai / Bản đồ di tích] Hiển thị sai thành 2 nút «Danh bạ» và «Bản đồ",
+      "descChanged": true,
+      "ok": true
+    },
+    {
+      "id": 9228,
+      "title": "[Quản trị / Ghi nhận công đức] Nhập email để gửi biên nhận nhưng hộp thư không n",
+      "descChanged": true,
+      "ok": true
+    }
+  ],
+  "createL100": {
+    "workItemId": 9234,
+    "workItemUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9234",
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9234",
+    "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9234",
+    "adoProject": "Portal",
+    "project": "CongDuc",
+    "bugSignature": "CongDuc:MANUAL-L-100:fc4oyz",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "areaPath": "Portal\\Portal Merit",
+    "attachWarnings": []
+  }
+}

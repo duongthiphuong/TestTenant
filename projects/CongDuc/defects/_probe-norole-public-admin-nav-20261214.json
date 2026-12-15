@@ -1,0 +1,567 @@
+{
+  "afterLogin": {
+    "href": "https://congduclangson.ddns.net/denkycung/",
+    "title": "Đền Kỳ Cùng"
+  },
+  "fail": [
+    {
+      "name": "home",
+      "path": "/",
+      "href": "https://congduclangson.ddns.net/denkycung/",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "bang_vang",
+      "path": "/bang-vang",
+      "href": "https://congduclangson.ddns.net/denkycung/bang-vang",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          },
+          {
+            "href": "/denkycung/",
+            "text": "Trang chủ"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "tin_tuc",
+      "path": "/tin-tuc",
+      "href": "https://congduclangson.ddns.net/denkycung/tin-tuc",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          },
+          {
+            "href": "/denkycung/",
+            "text": "Trang chủ"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "cong_duc",
+      "path": "/cong-duc",
+      "href": "https://congduclangson.ddns.net/denkycung/cong-duc",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "lien_he",
+      "path": "/lien-he",
+      "href": "https://congduclangson.ddns.net/denkycung/lien-he",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    }
+  ],
+  "pass": [],
+  "results": [
+    {
+      "name": "home",
+      "path": "/",
+      "href": "https://congduclangson.ddns.net/denkycung/",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "bang_vang",
+      "path": "/bang-vang",
+      "href": "https://congduclangson.ddns.net/denkycung/bang-vang",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          },
+          {
+            "href": "/denkycung/",
+            "text": "Trang chủ"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "tin_tuc",
+      "path": "/tin-tuc",
+      "href": "https://congduclangson.ddns.net/denkycung/tin-tuc",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          },
+          {
+            "href": "/denkycung/",
+            "text": "Trang chủ"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "cong_duc",
+      "path": "/cong-duc",
+      "href": "https://congduclangson.ddns.net/denkycung/cong-duc",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "name": "lien_he",
+      "path": "/lien-he",
+      "href": "https://congduclangson.ddns.net/denkycung/lien-he",
+      "nav": {
+        "adminish": [
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị · qa_role_norole",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          },
+          {
+            "tag": "A",
+            "href": "/denkycung/Admin",
+            "text": "Trang quản trị",
+            "cls": ""
+          }
+        ],
+        "userMenu": [
+          {
+            "href": "/denkycung/",
+            "text": "Đền Kỳ Cùng Di tích lịch sử – văn hóa · Lạng Sơn"
+          },
+          {
+            "href": "/denkycung/cong-duc",
+            "text": "Công đức ngay"
+          }
+        ]
+      },
+      "afterDropdown": [],
+      "adminLink": {
+        "tag": "A",
+        "href": "/denkycung/Admin",
+        "text": "Trang quản trị · qa_role_norole",
+        "cls": ""
+      },
+      "hasAdminNav": true,
+      "clickResult": {
+        "href": "https://congduclangson.ddns.net/denkycung/Error/403?ReturnUrl=%2Fdenkycung%2FAdmin",
+        "title": "",
+        "text": "",
+        "statusHints": false,
+        "http": 404,
+        "gotoError": null
+      },
+      "status": "FAIL"
+    }
+  ]
+}

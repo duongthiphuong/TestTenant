@@ -1,0 +1,402 @@
+[
+  {
+    "name": "CongDuc",
+    "path": "/Admin/Merit/CongDuc/CongDuc",
+    "mdr": {
+      "hasMdr": true,
+      "mdrHtml": "<div class=\"cd-date-range mdr-host\" aria-label=\"Lọc theo ngày\" data-mdr-ready=\"1\">\n                    <input type=\"date\" name=\"fromDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Từ ngày\" title=\"Từ ngày\" data-mdr-ready=\"1\">\n                    <span class=\"cd-date-sep\" aria-hidden=\"true\">–</span>\n                    <input type=\"date\" name=\"toDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Đến ngày\" title=\"Đến ngày\" data-mdr-ready=\"1\">\n                <div class=\"mdr\"><button type=\"button\" cl",
+      "textPlaceholder": "Từ ngày – đến ngày",
+      "nearbyHtml": "<div class=\"mdr\"><button type=\"button\" class=\"mdr__field\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\"><svg class=\"mdr__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"></rect><path d=\"M8 3.5v3M16 3.5v3M3.5 9.5h17\"></path></svg></button><div class=\"mdr__pop\" role=\"dialog\" aria-label=\"Chọn khoảng ngày\" hidden=\"\"></div></div>",
+      "scripts": [
+        "https://congduclangson.ddns.net/denkycung/MeritTheme/js/merit-date-range.js?v=3&v=0wa8CRwvwiUB9EAuCUaBXSkZjb8V8XhUg1kKJq0_VGs"
+      ]
+    },
+    "afterClick": {
+      "popups": [
+        {
+          "className": "dropdown",
+          "text": "Tiếng Việt",
+          "tag": "DIV"
+        },
+        {
+          "className": "cd-date-range mdr-host",
+          "text": "–\n‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr is-open",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__field",
+          "text": "",
+          "tag": "BUTTON"
+        },
+        {
+          "className": "mdr__text",
+          "text": "",
+          "tag": "INPUT"
+        },
+        {
+          "className": "mdr__pop",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__months",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "‹\nTháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__dow",
+          "text": "T2\nT3\nT4\nT5\nT6\nT7\nCN",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__grid",
+          "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "Tháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "Tháng 1 2027\n›",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 1 2027",
+          "tag": "DIV"
+        }
+      ],
+      "bodyHasMmDdYyyy": false,
+      "activeOuter": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+    },
+    "shot": "_shot_mdr_CongDuc.png"
+  },
+  {
+    "name": "Thu",
+    "path": "/Admin/Merit/CongDuc/Thu",
+    "mdr": {
+      "hasMdr": true,
+      "mdrHtml": "<div class=\"cd-date-range mdr-host\" aria-label=\"Lọc theo ngày\" data-mdr-ready=\"1\">\n                        <input type=\"date\" name=\"fromDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Từ ngày\" title=\"Từ ngày\" data-mdr-ready=\"1\">\n                        <span class=\"cd-date-sep\" aria-hidden=\"true\">–</span>\n                        <input type=\"date\" name=\"toDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Đến ngày\" title=\"Đến ngày\" data-mdr-ready=\"1\">\n                    <div class=\"mdr\"><button ",
+      "textPlaceholder": "Từ ngày – đến ngày",
+      "nearbyHtml": "<div class=\"mdr\"><button type=\"button\" class=\"mdr__field\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\"><svg class=\"mdr__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"></rect><path d=\"M8 3.5v3M16 3.5v3M3.5 9.5h17\"></path></svg></button><div class=\"mdr__pop\" role=\"dialog\" aria-label=\"Chọn khoảng ngày\" hidden=\"\"></div></div>",
+      "scripts": [
+        "https://congduclangson.ddns.net/denkycung/MeritTheme/js/merit-date-range.js?v=3&v=0wa8CRwvwiUB9EAuCUaBXSkZjb8V8XhUg1kKJq0_VGs"
+      ]
+    },
+    "afterClick": {
+      "popups": [
+        {
+          "className": "dropdown",
+          "text": "Tiếng Việt",
+          "tag": "DIV"
+        },
+        {
+          "className": "cd-date-range mdr-host",
+          "text": "–\n‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr is-open",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__field",
+          "text": "",
+          "tag": "BUTTON"
+        },
+        {
+          "className": "mdr__text",
+          "text": "",
+          "tag": "INPUT"
+        },
+        {
+          "className": "mdr__pop",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__months",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "‹\nTháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__dow",
+          "text": "T2\nT3\nT4\nT5\nT6\nT7\nCN",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__grid",
+          "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "Tháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "Tháng 1 2027\n›",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 1 2027",
+          "tag": "DIV"
+        }
+      ],
+      "bodyHasMmDdYyyy": false,
+      "activeOuter": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+    },
+    "shot": "_shot_mdr_Thu.png"
+  },
+  {
+    "name": "Chi",
+    "path": "/Admin/Merit/CongDuc/Chi",
+    "mdr": {
+      "hasMdr": true,
+      "mdrHtml": "<div class=\"cd-date-range mdr-host\" aria-label=\"Lọc theo ngày\" data-mdr-ready=\"1\">\n                        <input type=\"date\" name=\"fromDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Từ ngày\" title=\"Từ ngày\" data-mdr-ready=\"1\">\n                        <span class=\"cd-date-sep\" aria-hidden=\"true\">–</span>\n                        <input type=\"date\" name=\"toDate\" value=\"\" class=\"cd-date-input\" aria-label=\"Đến ngày\" title=\"Đến ngày\" data-mdr-ready=\"1\">\n                    <div class=\"mdr\"><button ",
+      "textPlaceholder": "Từ ngày – đến ngày",
+      "nearbyHtml": "<div class=\"mdr\"><button type=\"button\" class=\"mdr__field\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\"><svg class=\"mdr__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"></rect><path d=\"M8 3.5v3M16 3.5v3M3.5 9.5h17\"></path></svg></button><div class=\"mdr__pop\" role=\"dialog\" aria-label=\"Chọn khoảng ngày\" hidden=\"\"></div></div>",
+      "scripts": [
+        "https://congduclangson.ddns.net/denkycung/MeritTheme/js/merit-date-range.js?v=3&v=0wa8CRwvwiUB9EAuCUaBXSkZjb8V8XhUg1kKJq0_VGs"
+      ]
+    },
+    "afterClick": {
+      "popups": [
+        {
+          "className": "dropdown",
+          "text": "Tiếng Việt",
+          "tag": "DIV"
+        },
+        {
+          "className": "cd-date-range mdr-host",
+          "text": "–\n‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr is-open",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__field",
+          "text": "",
+          "tag": "BUTTON"
+        },
+        {
+          "className": "mdr__text",
+          "text": "",
+          "tag": "INPUT"
+        },
+        {
+          "className": "mdr__pop",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__months",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "‹\nTháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__dow",
+          "text": "T2\nT3\nT4\nT5\nT6\nT7\nCN",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__grid",
+          "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "Tháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "Tháng 1 2027\n›",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 1 2027",
+          "tag": "DIV"
+        }
+      ],
+      "bodyHasMmDdYyyy": false,
+      "activeOuter": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+    },
+    "shot": "_shot_mdr_Chi.png"
+  },
+  {
+    "name": "PaymentEvents",
+    "path": "/Admin/PaymentEvents",
+    "mdr": {
+      "hasMdr": true,
+      "mdrHtml": "<div class=\"cd-date-range col-md-2 mdr-host\" data-merit-date-range=\"\" data-mdr-ready=\"1\"><div class=\"mdr-filter-label\">Khoảng ngày</div><input type=\"date\" name=\"from\" class=\"form-control form-control-sm\" data-mdr-ready=\"1\"><input type=\"date\" name=\"to\" class=\"form-control form-control-sm\" data-mdr-ready=\"1\"><div class=\"mdr\"><button type=\"button\" class=\"mdr__field\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến",
+      "textPlaceholder": "Từ ngày – đến ngày",
+      "nearbyHtml": "<div class=\"mdr\"><button type=\"button\" class=\"mdr__field\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\"><svg class=\"mdr__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"></rect><path d=\"M8 3.5v3M16 3.5v3M3.5 9.5h17\"></path></svg></button><div class=\"mdr__pop\" role=\"dialog\" aria-label=\"Chọn khoảng ngày\" hidden=\"\"></div></div>",
+      "scripts": [
+        "https://congduclangson.ddns.net/denkycung/MeritTheme/js/merit-date-range.js?v=3&v=0wa8CRwvwiUB9EAuCUaBXSkZjb8V8XhUg1kKJq0_VGs"
+      ]
+    },
+    "afterClick": {
+      "popups": [
+        {
+          "className": "dropdown",
+          "text": "Tiếng Việt",
+          "tag": "DIV"
+        },
+        {
+          "className": "cd-date-range col-md-2 mdr-host",
+          "text": "Khoảng ngày\n‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr-filter-label",
+          "text": "Khoảng ngày",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr is-open",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__field",
+          "text": "",
+          "tag": "BUTTON"
+        },
+        {
+          "className": "mdr__text",
+          "text": "",
+          "tag": "INPUT"
+        },
+        {
+          "className": "mdr__pop",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nChọn khoảng ngày\nXóa bộ lọc\nÁp dụng",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__months",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nTháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "‹\nTháng 12 2026\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "‹\nTháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__title",
+          "text": "Tháng 12 2026",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__dow",
+          "text": "T2\nT3\nT4\nT5\nT6\nT7\nCN",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__grid",
+          "text": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__cal",
+          "text": "Tháng 1 2027\n›\nT2\nT3\nT4\nT5\nT6\nT7\nCN\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31",
+          "tag": "DIV"
+        },
+        {
+          "className": "mdr__head",
+          "text": "Tháng 1 2027\n›",
+          "tag": "DIV"
+        }
+      ],
+      "bodyHasMmDdYyyy": false,
+      "activeOuter": "<input class=\"mdr__text\" type=\"text\" readonly=\"\" tabindex=\"-1\" placeholder=\"Từ ngày – đến ngày\">"
+    },
+    "shot": "_shot_mdr_PaymentEvents.png"
+  },
+  {
+    "name": "public_bang_vang",
+    "path": "/bang-vang",
+    "mdr": {
+      "hasMdr": false,
+      "mdrHtml": null,
+      "textPlaceholder": null,
+      "nearbyHtml": null,
+      "scripts": [
+        "https://congduclangson.ddns.net/denkycung/Portal.Core.Modules.Media/js/portal-media-picker.js?v=cE17ENPqQdf9kBHsCAnzMFdQyJk8V5ynxbLuv8yt_o8",
+        "https://congduclangson.ddns.net/denkycung/MeritTheme/js/merit-date-range.js?v=3&v=0wa8CRwvwiUB9EAuCUaBXSkZjb8V8XhUg1kKJq0_VGs"
+      ]
+    },
+    "afterClick": {
+      "popups": [],
+      "bodyHasMmDdYyyy": false,
+      "activeOuter": "<input type=\"date\" name=\"donor-from\" value=\"\">"
+    },
+    "shot": "_shot_mdr_public_bang_vang.png"
+  }
+]

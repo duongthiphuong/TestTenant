@@ -1,0 +1,22 @@
+[
+  {
+    "bugListRef": "L-78",
+    "testId": "BS_KH_03",
+    "workItemId": 9188,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9188",
+    "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9188",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "areaPath": "Portal\\Portal Merit",
+    "attachWarnings": []
+  },
+  {
+    "bugListRef": "L-79",
+    "testId": "TN_11",
+    "workItemId": 9189,
+    "taskboardUrl": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9189",
+    "editUrl": "https://dev.azure.com/bpn25106/Portal/_workitems/edit/9189",
+    "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+    "areaPath": "Portal\\Portal Merit",
+    "attachWarnings": []
+  }
+]

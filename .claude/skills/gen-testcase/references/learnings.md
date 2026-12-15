@@ -455,3 +455,20 @@ Hoặc:
 - **Pairwise genre:** thêm đại diện EDM/Thiếu nhi/Acoustic; genre còn lại = list UI FUNC-004, không Failed thiếu case tạo.
 - **Excel AIS-MUS:** cột Loại kiểm · Automation · Ghi chú (Jordan #9).
 - **ID:** `AIS-MUS-*` · 114 case sau Jordan · file `testcase_ai-studio-tao-nhac_AIS-MUS_20261209.xlsx`.
+
+### CongDuc · W1-B gen (2026-12-15 · Tester B)
+- Workbook chưa tách sheet `DT-*`: nối case vào sheet nhóm hiện có (`Quan-tri-CongDuc`, `Cau-hinh-Va-Van-Hanh`, `Tra-cuu-CD`, `Auth-Dang-nhap`, `Admin-smoke`), ID liên tục QT_/CHVH_/TCU_/AUTH_/AD_.
+- Tiền tố dữ liệu B: `QA-AUTOTEST-B-`. H1 phụ thuộc A (Mock/QR); B không sửa QrConfig/Mock.
+- Q-13 / Q2 / Q3 / Q4 / Q6 / Q-AB-2 → case PENDING, không bịa expected.
+
+### CongDuc · W2-B gen (2026-12-15 · Tester B)
+- Nối `TCQ_29…66` vào `Quan-tri-Thu-Chi-Quy` (chưa tách DT-*). H2 trên Quản lý thu; Quỹ/Đối soát/public thu–chi không gen (A). Kỳ tài chính: case báo A trước khi đóng (3A.5).
+
+### CongDuc · W3-B gen (2026-12-15 · Tester B)
+- `HVK_19…35` (Tổng quan/Loại/Kho + H3); `CHVH_25…29` Xóa DL cuối wave, báo A, chỉ QA. Không gen Chờ nhập / Điểm TN / Âm thanh (A).
+
+### CongDuc · W4-B gen (2026-12-15 · Tester B)
+- `CT_76…83` sync Giới thiệu/Thông tin cổng → public + nav/viewport; `CMS_21…33` gap Admin. Không gen thêm BVA tiền/họ tên (PENDING Q1–Q3 đã có).
+
+### CongDuc · W5-B gen (2026-12-15 · Tester B)
+- `CTT_25…60` trên `CTT-BienTap-NhuanBut`: Thống kê lần đầu, Nhuận bút+H4, CTV, Đơn giá, Vai trò NB, Đồng bộ, ĐV cấp dưới. Không gen CTT_01…10 (A).

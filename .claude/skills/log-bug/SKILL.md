@@ -32,12 +32,13 @@ Schema: [`references/failure-bundle.schema.md`](references/failure-bundle.schema
 ## Cú pháp
 
 **Placeholder khi user gõ `/log-bug`:**  
-`<Portal|Lumina|MTTQ> [--source=engine|run-tc|playwright-json|mcp-batch] [--path=...] [--testId=...]`
+`<Portal|Lumina|MTTQ|DiGo|CongDuc|HKG> [--source=manual|engine|run-tc|playwright-json|mcp-batch|wdio-json] [--path=...] [--testId=...]`
 
-Nếu **thiếu project hoặc path** → in bảng gợi ý ngắn (Phase 0) rồi hỏi, không đoán.
+Nếu **thiếu project hoặc path** (và không phải QA mô tả trực tiếp 1 case lỗi manual) → in bảng gợi ý ngắn (Phase 0) rồi hỏi, không đoán.
 
 ```
 /log-bug <project>                              # quét FAIL gần nhất của project
+/log-bug <project> --source=manual              # QA đưa trực tiếp 1 case lỗi manual (tự quét & gom các màn tương tự)
 /log-bug --source=engine --path=<file.json>     # adapter cụ thể
 /log-bug --source=mcp-batch --path=<tenant.json>
 /log-bug --source=playwright-json --path=<report.json>
@@ -62,6 +63,7 @@ node .claude/skills/log-bug/scripts/collect-failure.js --source=<source> --path=
 
 | Adapter | `--source` | Path mẫu |
 |---|---|---|
+| Manual (QA đưa case lỗi) | `manual` | Không cần file — QA mô tả trực tiếp 1 case lỗi (màn, bước tái hiện, thực tế, mong đợi). **Bắt buộc chạy Phase 1.5** quét các màn tương tự trước khi log |
 | run-tc | `run-tc` | `results/<project>/<runId>/FAIL/<checkId>.json` |
 | MTTQ engine | `engine` | `projects/MTTQ/automation/qa/engine/results/RESULT-latest.json` |
 | Playwright JSON | `playwright-json` | `projects/Lumina/reports/full-suite/playwright-report.json` |
@@ -108,6 +110,37 @@ Expected:    {expected}
 Actual:      {actual}
 Evidence:    screenshot · trace · error
 Source:      {sourcePath}
+========================================
+```
+
+---
+
+## Phase 1.5 — Quét & re-run check các màn tương tự (Bắt buộc khi log bug Manual)
+
+Khi QA đưa **1 case lỗi manual** (từ `--source=manual` hoặc mô tả trực tiếp trong chat), **KHÔNG log riêng lẻ ngay cho 1 màn**. Bắt buộc thực hiện trước khi sang Phase 2:
+
+1. **Xác định hướng test / pattern lỗi** từ case QA đưa (vd: thiếu dấu `*` bắt buộc, validate input, filter/search, phân trang, nút Lưu/Hủy, thông báo lỗi, permission, UI tràn/lệch…).
+2. **Liệt kê các màn hình khác trong cùng dự án** có cùng hướng test / cùng loại chức năng / cùng component (vd: các form tạo/sửa khác, các màn danh mục/danh sách tương tự, các modal cùng kiểu).
+3. **Thực hiện re-run check thực tế** (chạy kiểm tra trên môi trường test bằng Playwright/browser hoặc script check) với cùng kịch bản/hướng test trên các màn đã liệt kê — **không đoán mò**.
+4. **Gom chung 1 task (1 Bug ADO + 1 mục `BUG-LIST.md`)** cho **tất cả các màn cùng gặp lỗi tương tự**, tránh tình trạng 1 kiểu lỗi nhưng khác màn phải log thành nhiều task riêng lẻ:
+   - **Màn bị cùng lỗi (`FAIL`)**: gộp vào danh sách **Các màn hình bị ảnh hưởng** của cùng 1 Bug.
+   - **Màn không bị lỗi (`PASS`)**: ghi chú ngắn trong bảng kết quả quét để QA nắm phạm vi đã kiểm (không đưa vào danh sách màn lỗi).
+   - **Màn khác bản chất lỗi**: tách riêng, không gộp ép vào cùng task.
+
+Trình bảng kết quả quét cho QA trước khi hỏi ở Phase 2:
+
+```
+========================================
+KẾT QUẢ RE-RUN CHECK CÁC MÀN TƯƠNG TỰ
+========================================
+Hướng test:  {mô tả ngắn pattern lỗi}
+Màn gốc:     {màn QA đưa} — FAIL
+| Màn hình | Trạng thái | Ghi chú / Evidence |
+|---|---|---|
+| {Màn A} | FAIL (gom chung) | {chi tiết ngắn} |
+| {Màn B} | FAIL (gom chung) | {chi tiết ngắn} |
+| {Màn C} | PASS | Không bị lỗi này |
+→ Đề xuất: Gom {N} màn FAIL vào CÙNG 1 Bug ADO.
 ========================================
 ```
 
@@ -298,7 +331,8 @@ Tools MCP chỉ wrap `searchDuplicates` / `createBug` với **bắt buộc** tha
 ## Workflow bắt buộc (tóm tắt)
 
 ```
-Test FAIL → collect FailureBundle → Phase 1 phân tích
+Test FAIL / Manual bug → collect FailureBundle → Phase 1 phân tích
+→ (Nếu Manual) Phase 1.5 Re-run check các màn tương tự & gom các màn cùng lỗi vào 1 task
 → Phase 2 QA Review → (Confirm) → Phase 3 duplicate
 → Phase 3.5 Iteration (ngày log) — severity/priority/assign: QA trên ADO app sau
 → (Create new) → Phase 4 ADO → Phase 5 BUG-LIST

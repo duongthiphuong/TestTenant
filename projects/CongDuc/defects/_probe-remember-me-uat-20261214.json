@@ -1,0 +1,56 @@
+[
+  {
+    "name": "tenant_Admin",
+    "url": "https://congduclangson.ddns.net/denkycung/Login",
+    "finalUrl": "https://congduclangson.ddns.net/denkycung/Login",
+    "remember": {
+      "id": "LoginForm_RememberMe",
+      "name": "LoginForm.RememberMe",
+      "type": "checkbox",
+      "required": false,
+      "ariaRequired": null,
+      "checked": false,
+      "className": "form-check-input",
+      "outer": "<input class=\"form-check-input\" tabindex=\"3\" type=\"checkbox\" data-val=\"true\" data-val-required=\"The RememberMe field is required.\" id=\"LoginForm_RememberMe\" name=\"LoginForm.RememberMe\" value=\"true\">"
+    },
+    "labels": [
+      "Tên người dùng hoặc địa chỉ email *",
+      "Mật khẩu *",
+      "Ghi nhớ đăng nhập"
+    ],
+    "after": {
+      "url": "https://congduclangson.ddns.net/denkycung/Login",
+      "title": "Đăng nhập · Đền Kỳ Cùng",
+      "msgs": [
+        "Vui lòng nhập tên đăng nhập.",
+        "The RememberMe field is required."
+      ],
+      "validity": {
+        "required": false,
+        "valid": true,
+        "validationMessage": "",
+        "checked": false
+      }
+    },
+    "shot": "_shot_remember_tenant_Admin.png",
+    "status": "FAIL"
+  },
+  {
+    "name": "tenant_Admin_slash",
+    "url": "https://congduclangson.ddns.net/denkycung/Admin/Login",
+    "finalUrl": "https://congduclangson.ddns.net/denkycung/Admin/Login",
+    "remember": null,
+    "labels": [],
+    "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('button[type=\"submit\"], input[type=\"submit\"], button:has-text(\"Đăng nhập\"), button:has-text(\"Log in\")').first()\n",
+    "status": "ERROR"
+  },
+  {
+    "name": "host_Admin",
+    "url": "https://congduclangson.ddns.net/admin/Login",
+    "finalUrl": "https://congduclangson.ddns.net/admin/Login",
+    "remember": null,
+    "labels": [],
+    "error": "locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('button[type=\"submit\"], input[type=\"submit\"], button:has-text(\"Đăng nhập\"), button:has-text(\"Log in\")').first()\n",
+    "status": "ERROR"
+  }
+]

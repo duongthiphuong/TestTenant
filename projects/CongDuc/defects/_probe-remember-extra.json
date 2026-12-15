@@ -1,0 +1,68 @@
+[
+  {
+    "requested": "https://congduclangson.ddns.net/denkycung/Admin/Login",
+    "status": 404,
+    "href": "https://congduclangson.ddns.net/denkycung/Admin/Login",
+    "title": "",
+    "hasRemember": false,
+    "hasUser": false,
+    "inputs": [],
+    "bodyText": ""
+  },
+  {
+    "requested": "https://congduclangson.ddns.net/Admin/Login",
+    "status": 404,
+    "href": "https://congduclangson.ddns.net/Admin/Login",
+    "title": "Quản lý di tích",
+    "hasRemember": false,
+    "hasUser": false,
+    "inputs": [],
+    "bodyText": "Quản lý di tích\n \n Log in\n\n404\n\nKhông tìm thấy trang\n\nTrang quý vị tìm có thể đã được di chuyển, đổi tên hoặc không còn tồn tại. Mời quý vị quay về trang chủ để tiếp tục.\n\nVề trang chủ\nLiên hệ hỗ trợ"
+  },
+  {
+    "requested": "https://congduclangson.ddns.net/admin/Login",
+    "status": 404,
+    "href": "https://congduclangson.ddns.net/admin/Login",
+    "title": "Quản lý di tích",
+    "hasRemember": false,
+    "hasUser": false,
+    "inputs": [],
+    "bodyText": "Quản lý di tích\n \n Log in\n\n404\n\nKhông tìm thấy trang\n\nTrang quý vị tìm có thể đã được di chuyển, đổi tên hoặc không còn tồn tại. Mời quý vị quay về trang chủ để tiếp tục.\n\nVề trang chủ\nLiên hệ hỗ trợ"
+  },
+  {
+    "requested": "https://congduclangson.ddns.net/Login",
+    "status": 200,
+    "href": "https://congduclangson.ddns.net/Login",
+    "title": "Đăng nhập · Quản lý di tích",
+    "hasRemember": true,
+    "hasUser": true,
+    "inputs": [
+      {
+        "id": "LoginForm_UserName",
+        "name": "LoginForm.UserName",
+        "type": "text"
+      },
+      {
+        "id": "LoginForm_Password",
+        "name": "LoginForm.Password",
+        "type": "password"
+      },
+      {
+        "id": "LoginForm_RememberMe",
+        "name": "LoginForm.RememberMe",
+        "type": "checkbox"
+      },
+      {
+        "id": "",
+        "name": "__RequestVerificationToken",
+        "type": "hidden"
+      },
+      {
+        "id": "",
+        "name": "LoginForm.RememberMe",
+        "type": "hidden"
+      }
+    ],
+    "bodyText": "KHU VỰC QUẢN TRỊ\nQuản lý di tích\n\nQuản lý công đức, sổ vàng và công khai thu chi cho di tích, đền chùa và cơ sở tôn giáo.\n\nĐăng nhập\n\nVào khu vực quản trị công đức & thu chi.\n\nTên người dùng hoặc địa "
+  }
+]

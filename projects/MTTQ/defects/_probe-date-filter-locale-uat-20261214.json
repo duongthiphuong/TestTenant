@@ -1,0 +1,2139 @@
+{
+  "summary": {
+    "scanned": 54,
+    "failCount": 1,
+    "fail": [
+      {
+        "name": "/admin/Petitions/CreateManual",
+        "path": "/admin/Petitions/CreateManual",
+        "flags": {
+          "localeEn": true,
+          "localeMixed": false,
+          "nativeDate": false,
+          "dupIcon": true
+        },
+        "groups": [
+          {
+            "type": "text",
+            "name": "cvReceivedAt",
+            "id": "cvReceivedAt",
+            "placeholder": "Ngày tiếp nhận",
+            "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+            "label": "datepicker",
+            "iconCount": 0,
+            "iconClasses": []
+          },
+          {
+            "type": "text",
+            "name": "Input.SenderFullName",
+            "id": "SenderFullName",
+            "placeholder": "Họ tên (bắt buộc nếu không ẩn danh)",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          },
+          {
+            "type": "tel",
+            "name": "Input.SenderPhone",
+            "id": "SenderPhone",
+            "placeholder": "Nhập số điện thoại",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          },
+          {
+            "type": "email",
+            "name": "Input.SenderEmail",
+            "id": "SenderEmail",
+            "placeholder": "Nhập email nếu muốn nhận thông báo",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          },
+          {
+            "type": "text",
+            "name": "Input.SenderAddress",
+            "id": "SenderAddress",
+            "placeholder": "Số nhà, thôn/xóm, tổ...",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          }
+        ],
+        "duplicateIcons": [
+          {
+            "type": "text",
+            "name": "Input.SenderFullName",
+            "id": "SenderFullName",
+            "placeholder": "Họ tên (bắt buộc nếu không ẩn danh)",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          },
+          {
+            "type": "tel",
+            "name": "Input.SenderPhone",
+            "id": "SenderPhone",
+            "placeholder": "Nhập số điện thoại",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          },
+          {
+            "type": "email",
+            "name": "Input.SenderEmail",
+            "id": "SenderEmail",
+            "placeholder": "Nhập email nếu muốn nhận thông báo",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          },
+          {
+            "type": "text",
+            "name": "Input.SenderAddress",
+            "id": "SenderAddress",
+            "placeholder": "Số nhà, thôn/xóm, tổ...",
+            "className": "form-control",
+            "label": "Tình trạng hồ sơ *",
+            "iconCount": 10,
+            "iconClasses": [
+              "e-input-group-icon e-ddl-icon e-search-icon",
+              "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+              "e-input-group-icon e-date-icon e-icons",
+              "e-input-group-icon e-ddl-icon"
+            ]
+          }
+        ],
+        "popupSample": "December 2026\n\n29\t30\t1\t2\t3\t4\t5\n6\t7\t8\t9\t10\t11\t12\n13\t14\t15\t16\t17\t18\t19\n20\t21\t22\t23\t24\t25\t26\n27\t28\t29\t30\t31\t1\t2",
+        "enHits": [
+          "/\\bDecember\\b/i"
+        ],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Petitions_CreateManual.png"
+      }
+    ],
+    "passVi": [],
+    "other": [
+      {
+        "name": "Public home",
+        "path": "/",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "Admin Home / Tong quan",
+        "path": "/admin/Home",
+        "status": "CHECK"
+      },
+      {
+        "name": "Ho so kien nghi",
+        "path": "/admin/Petitions",
+        "status": "CHECK"
+      },
+      {
+        "name": "Bao cao",
+        "path": "/admin/Reports",
+        "status": "CHECK"
+      },
+      {
+        "name": "Import Excel",
+        "path": "/admin/Petitions/Import",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "Audit",
+        "path": "/admin/AuditLogs",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/AppVersions",
+        "path": "/admin/AppVersions",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin",
+        "path": "/admin",
+        "status": "CHECK"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a254c1c-d5e5-4da8-75ac-0ed9339b911a",
+        "path": "/admin/Petitions/Detail/3a254c1c-d5e5-4da8-75ac-0ed9339b911a",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a254c02-d215-ce1d-2b87-bcdf0e46c092",
+        "path": "/admin/Petitions/Detail/3a254c02-d215-ce1d-2b87-bcdf0e46c092",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a254c04-6265-93ad-a51c-6015e02ebcd1",
+        "path": "/admin/Petitions/Detail/3a254c04-6265-93ad-a51c-6015e02ebcd1",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a254895-ceb3-bcb0-c291-3df3e6e65ee3",
+        "path": "/admin/Petitions/Detail/3a254895-ceb3-bcb0-c291-3df3e6e65ee3",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a258078-f1ca-c374-345f-1ea85258c959",
+        "path": "/admin/Petitions/Detail/3a258078-f1ca-c374-345f-1ea85258c959",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a25806d-9066-f6ad-d066-5265a514cddb",
+        "path": "/admin/Petitions/Detail/3a25806d-9066-f6ad-d066-5265a514cddb",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a258067-4dc6-7866-3782-908a7d956710",
+        "path": "/admin/Petitions/Detail/3a258067-4dc6-7866-3782-908a7d956710",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a257fe1-91aa-7c18-8744-31ec801b4fa7",
+        "path": "/admin/Petitions/Detail/3a257fe1-91aa-7c18-8744-31ec801b4fa7",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a257fdd-6710-b1aa-10b8-13fe73b1758e",
+        "path": "/admin/Petitions/Detail/3a257fdd-6710-b1aa-10b8-13fe73b1758e",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a257fd5-d771-aadc-7903-5d145f638ad2",
+        "path": "/admin/Petitions/Detail/3a257fd5-d771-aadc-7903-5d145f638ad2",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a257fc3-4e6b-4ef7-7e4f-1d67f3026170",
+        "path": "/admin/Petitions/Detail/3a257fc3-4e6b-4ef7-7e4f-1d67f3026170",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a257f8b-d2fd-f668-f885-09b57d410890",
+        "path": "/admin/Petitions/Detail/3a257f8b-d2fd-f668-f885-09b57d410890",
+        "status": "HAS_DATE_NO_POPUP"
+      },
+      {
+        "name": "/admin/Petitions/Detail/3a2576ec-0bce-8686-4121-322a8ac2ad36",
+        "path": "/admin/Petitions/Detail/3a2576ec-0bce-8686-4121-322a8ac2ad36",
+        "status": "HAS_DATE_NO_POPUP"
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "Public home",
+      "path": "/",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/",
+      "title": "Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "fromDate",
+          "id": "cvFilterFrom",
+          "placeholder": "Từ ngày",
+          "className": "cv-input",
+          "label": "Từ ngày",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "toDate",
+          "id": "cvFilterTo",
+          "placeholder": "Đến ngày",
+          "className": "cv-input",
+          "label": "Đến ngày",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Admin Home / Tong quan",
+      "path": "/admin/Home",
+      "http": 200,
+      "status": "CHECK",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Home",
+      "title": "Quản trị | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "",
+          "id": "cvAdminHomePeriod",
+          "placeholder": "Khoảng thời gian",
+          "className": "cv-sf-daterange e-lib e-daterangepicker e-control e-input e-keyboard",
+          "label": "Khoảng thời gian",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvAdminHomePeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvAdminHomePeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvAdminHomePeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvAdminHomePeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\Admin_Home_Tong_quan.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Ho so kien nghi",
+      "path": "/admin/Petitions",
+      "http": 200,
+      "status": "CHECK",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions?CurrentPage=1&PageSize=10&AccessMode=Processing",
+      "title": "Danh sách hồ sơ | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "",
+          "id": "cvPetitionPeriod",
+          "placeholder": "Khoảng thời gian",
+          "className": "cv-sf-daterange e-lib e-daterangepicker e-control e-input e-keyboard",
+          "label": "Khoảng thời gian",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvPetitionPeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvPetitionPeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvPetitionPeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvPetitionPeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\Ho_so_kien_nghi.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Bao cao",
+      "path": "/admin/Reports",
+      "http": 200,
+      "status": "CHECK",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Reports",
+      "title": "Báo cáo | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "",
+          "id": "cvReportPeriod",
+          "placeholder": "Khoảng thời gian",
+          "className": "cv-sf-daterange e-lib e-daterangepicker e-control e-input e-keyboard",
+          "label": "Khoảng thời gian",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvReportPeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvReportPeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvReportPeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvReportPeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\Bao_cao.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Thong bao",
+      "path": "/admin/Notifications",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Notifications",
+      "title": "Thông báo | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả\nChưa đọc\nĐã đọc",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\Thong_bao.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Danh muc",
+      "path": "/admin/Catalog",
+      "http": 404,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Error?httpStatusCode=404",
+      "title": "Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Cau hinh quy trinh",
+      "path": "/admin/ProcessDefinitions",
+      "http": 404,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Error?httpStatusCode=404",
+      "title": "Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Tin bai",
+      "path": "/admin/Cms",
+      "http": 404,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Error?httpStatusCode=404",
+      "title": "Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Import Excel",
+      "path": "/admin/Petitions/Import",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Import",
+      "title": "Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "cvEditReceivedAt",
+          "id": "cvEditReceivedAt",
+          "placeholder": "Ngày tiếp nhận",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "cvEditResultSubmittedAt",
+          "id": "cvEditResultSubmittedAt",
+          "placeholder": "Ngày nộp kết quả",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Nguoi dung",
+      "path": "/admin/Identity/Users",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Identity/Users",
+      "title": "Người dùng | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Vai tro",
+      "path": "/admin/Identity/Roles",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Identity/Roles",
+      "title": "Vai trò | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "To chuc",
+      "path": "/admin/Identity/OrganizationUnits",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Identity/OrganizationUnits",
+      "title": "Đơn vị tổ chức | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Audit",
+      "path": "/admin/AuditLogs",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/AuditLogs",
+      "title": "Nhật ký kiểm tra | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "StartTime",
+          "id": "StartTime",
+          "placeholder": "",
+          "className": "singledatepicker form-control ",
+          "label": "Ngày bắt đầu",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EndTime",
+          "id": "EndTime",
+          "placeholder": "",
+          "className": "singledatepicker form-control ",
+          "label": "Ngày cuối",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "Settings",
+      "path": "/admin/SettingManagement",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/SettingManagement",
+      "title": "Cài đặt | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/PetitionCategories",
+      "path": "/admin/Catalog/PetitionCategories",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/PetitionCategories",
+      "title": "Lĩnh vực | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả nhóm lĩnh vực\n12\nQA-AUTOTEST QATK6WRE\nQA-AUTOTEST QATKBC1O\nQA-AUTOTEST-FULL-652684\nNông nghiệp\nHạ tầng\nKinh tế\nHành chính\nXã hội\nKhoa học\nVăn hóa\nMôi trường\nAn ninh\nKhác\nQA-AUTOTEST nhom",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_PetitionCategories.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/PetitionCategoryGroups",
+      "path": "/admin/Catalog/PetitionCategoryGroups",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/PetitionCategoryGroups",
+      "title": "Nhóm lĩnh vực | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả trạng thái\nĐang dùng\nNgưng dùng",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_PetitionCategoryGroups.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/CitizenAudiences",
+      "path": "/admin/Catalog/CitizenAudiences",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/CitizenAudiences",
+      "title": "Đối tượng | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả trạng thái\nĐang dùng\nNgưng dùng",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_CitizenAudiences.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/Provinces",
+      "path": "/admin/Catalog/Provinces",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/Provinces",
+      "title": "Tỉnh/TP | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả trạng thái\nĐang hoạt động\nKhông hoạt động",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_Provinces.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/Wards",
+      "path": "/admin/Catalog/Wards",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/Wards",
+      "title": "Xã/Phường | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả tỉnh/TP\nQA-AUTOTEST QATKQ0B1\nQA-AUTOTEST-FULL-712743\nBắc Ninh\nCao Bằng",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_Wards.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/StatusConfigs",
+      "path": "/admin/Catalog/StatusConfigs",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/StatusConfigs",
+      "title": "Trạng thái | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả trạng thái\nĐang dùng\nNgưng dùng",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_StatusConfigs.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/UnitLevels",
+      "path": "/admin/Catalog/UnitLevels",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/UnitLevels",
+      "title": "Cấp đơn vị | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả trạng thái\nĐang hoạt động\nKhông hoạt động",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Catalog_UnitLevels.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/WorkflowConfig",
+      "path": "/admin/WorkflowConfig",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/WorkflowConfig",
+      "title": "Cấu hình quy trình xử lý | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Tất cả — Xuất bản\nĐã xuất bản\nChỉ bản nháp",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_WorkflowConfig.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/UserGuides",
+      "path": "/admin/UserGuides",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/UserGuides",
+      "title": "Hướng dẫn sử dụng | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Identity/ClaimTypes",
+      "path": "/admin/Identity/ClaimTypes",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Identity/ClaimTypes",
+      "title": "Loại claim | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Identity/SecurityLogs",
+      "path": "/admin/Identity/SecurityLogs",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Identity/SecurityLogs",
+      "title": "Nhật ký bảo mật | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Settings/SiteInfo",
+      "path": "/admin/Settings/SiteInfo",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Settings/SiteInfo",
+      "title": "Thông tin trang | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Settings/EmailTemplates",
+      "path": "/admin/Settings/EmailTemplates",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Settings/EmailTemplates",
+      "title": "Mẫu email | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Catalog/DuplicateCheckSettings",
+      "path": "/admin/Catalog/DuplicateCheckSettings",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Catalog/DuplicateCheckSettings",
+      "title": "Cấu hình lọc trùng | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/NotificationManagement",
+      "path": "/admin/NotificationManagement",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/NotificationManagement",
+      "title": "Quản lý thông báo | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/AccountDeletionRequests",
+      "path": "/admin/AccountDeletionRequests",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/AccountDeletionRequests",
+      "title": "Yêu cầu xóa tài khoản | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/SeedTools",
+      "path": "/admin/SeedTools",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/SeedTools",
+      "title": "Seed dữ liệu mẫu | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/download-app/publish",
+      "path": "/admin/download-app/publish",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/download-app/publish",
+      "title": "Cập nhật bản APK | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/AppVersions",
+      "path": "/admin/AppVersions",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/AppVersions",
+      "title": "Phiên bản app | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "password",
+          "name": "",
+          "id": "manualToken",
+          "placeholder": "Nhập token thủ công (nếu cần)",
+          "className": "form-control form-control-sm",
+          "label": "Android",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Cms/BlogPosts",
+      "path": "/admin/Cms/BlogPosts",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Cms/BlogPosts",
+      "title": "Đăng bài | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin",
+      "path": "/admin",
+      "http": 200,
+      "status": "CHECK",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Home",
+      "title": "Quản trị | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "",
+          "id": "cvAdminHomePeriod",
+          "placeholder": "Khoảng thời gian",
+          "className": "cv-sf-daterange e-lib e-daterangepicker e-control e-input e-keyboard",
+          "label": "Khoảng thời gian",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvAdminHomePeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvAdminHomePeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "cvAdminHomePeriod",
+          "id": "",
+          "placeholder": "",
+          "className": "e-daterange-hidden",
+          "label": "cvAdminHomePeriod",
+          "iconCount": 1,
+          "iconClasses": [
+            "e-input-group-icon e-range-icon e-icons"
+          ]
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/CreateManual",
+      "path": "/admin/Petitions/CreateManual",
+      "http": 200,
+      "status": "FAIL",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/CreateManual",
+      "title": "Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "cvReceivedAt",
+          "id": "cvReceivedAt",
+          "placeholder": "Ngày tiếp nhận",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "Input.SenderFullName",
+          "id": "SenderFullName",
+          "placeholder": "Họ tên (bắt buộc nếu không ẩn danh)",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        },
+        {
+          "type": "tel",
+          "name": "Input.SenderPhone",
+          "id": "SenderPhone",
+          "placeholder": "Nhập số điện thoại",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        },
+        {
+          "type": "email",
+          "name": "Input.SenderEmail",
+          "id": "SenderEmail",
+          "placeholder": "Nhập email nếu muốn nhận thông báo",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "Input.SenderAddress",
+          "id": "SenderAddress",
+          "placeholder": "Số nhà, thôn/xóm, tổ...",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        }
+      ],
+      "duplicateIcons": [
+        {
+          "type": "text",
+          "name": "Input.SenderFullName",
+          "id": "SenderFullName",
+          "placeholder": "Họ tên (bắt buộc nếu không ẩn danh)",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        },
+        {
+          "type": "tel",
+          "name": "Input.SenderPhone",
+          "id": "SenderPhone",
+          "placeholder": "Nhập số điện thoại",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        },
+        {
+          "type": "email",
+          "name": "Input.SenderEmail",
+          "id": "SenderEmail",
+          "placeholder": "Nhập email nếu muốn nhận thông báo",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        },
+        {
+          "type": "text",
+          "name": "Input.SenderAddress",
+          "id": "SenderAddress",
+          "placeholder": "Số nhà, thôn/xóm, tổ...",
+          "className": "form-control",
+          "label": "Tình trạng hồ sơ *",
+          "iconCount": 10,
+          "iconClasses": [
+            "e-input-group-icon e-ddl-icon e-search-icon",
+            "e-input-group e-control-wrapper cv-sf-field e-date-wrapper e-valid-input e-non-e",
+            "e-input-group-icon e-date-icon e-icons",
+            "e-input-group-icon e-ddl-icon"
+          ]
+        }
+      ],
+      "popup": {
+        "opened": true,
+        "text": "December 2026\n\n29\t30\t1\t2\t3\t4\t5\n6\t7\t8\t9\t10\t11\t12\n13\t14\t15\t16\t17\t18\t19\n20\t21\t22\t23\t24\t25\t26\n27\t28\t29\t30\t31\t1\t2",
+        "enHits": [
+          "/\\bDecember\\b/i"
+        ],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Petitions_CreateManual.png"
+      },
+      "flags": {
+        "localeEn": true,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": true
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a254c1c-d5e5-4da8-75ac-0ed9339b911a",
+      "path": "/admin/Petitions/Detail/3a254c1c-d5e5-4da8-75ac-0ed9339b911a",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a254c1c-d5e5-4da8-75ac-0ed9339b911a",
+      "title": "Chi tiết hồ sơ · KN-20261203-5CB33BE0 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a254c02-d215-ce1d-2b87-bcdf0e46c092",
+      "path": "/admin/Petitions/Detail/3a254c02-d215-ce1d-2b87-bcdf0e46c092",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a254c02-d215-ce1d-2b87-bcdf0e46c092",
+      "title": "Chi tiết hồ sơ · KN-20261203-0A8F54EF | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a254c04-6265-93ad-a51c-6015e02ebcd1",
+      "path": "/admin/Petitions/Detail/3a254c04-6265-93ad-a51c-6015e02ebcd1",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a254c04-6265-93ad-a51c-6015e02ebcd1",
+      "title": "Chi tiết hồ sơ · KN-20261203-B975AD69 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a254895-ceb3-bcb0-c291-3df3e6e65ee3",
+      "path": "/admin/Petitions/Detail/3a254895-ceb3-bcb0-c291-3df3e6e65ee3",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a254895-ceb3-bcb0-c291-3df3e6e65ee3",
+      "title": "Chi tiết hồ sơ · KN-20261202-2B6484B1 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a25848c-a96b-13e6-9957-686f39231ce7",
+      "path": "/admin/Petitions/Detail/3a25848c-a96b-13e6-9957-686f39231ce7",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a25848c-a96b-13e6-9957-686f39231ce7",
+      "title": "Chi tiết hồ sơ · KN-20261214-CD509F30 | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a258078-f1ca-c374-345f-1ea85258c959",
+      "path": "/admin/Petitions/Detail/3a258078-f1ca-c374-345f-1ea85258c959",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a258078-f1ca-c374-345f-1ea85258c959",
+      "title": "Chi tiết hồ sơ · KN-20261213-460B9C5F | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a25806d-9066-f6ad-d066-5265a514cddb",
+      "path": "/admin/Petitions/Detail/3a25806d-9066-f6ad-d066-5265a514cddb",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a25806d-9066-f6ad-d066-5265a514cddb",
+      "title": "Chi tiết hồ sơ · KN-20261213-7BC84C53 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a258067-4dc6-7866-3782-908a7d956710",
+      "path": "/admin/Petitions/Detail/3a258067-4dc6-7866-3782-908a7d956710",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a258067-4dc6-7866-3782-908a7d956710",
+      "title": "Chi tiết hồ sơ · KN-20261213-DA461933 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a257fe1-91aa-7c18-8744-31ec801b4fa7",
+      "path": "/admin/Petitions/Detail/3a257fe1-91aa-7c18-8744-31ec801b4fa7",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a257fe1-91aa-7c18-8744-31ec801b4fa7",
+      "title": "Chi tiết hồ sơ · KN-20261213-76DA292D | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a257fdd-6710-b1aa-10b8-13fe73b1758e",
+      "path": "/admin/Petitions/Detail/3a257fdd-6710-b1aa-10b8-13fe73b1758e",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a257fdd-6710-b1aa-10b8-13fe73b1758e",
+      "title": "Chi tiết hồ sơ · KN-20261213-3193F0E7 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a257fd5-d771-aadc-7903-5d145f638ad2",
+      "path": "/admin/Petitions/Detail/3a257fd5-d771-aadc-7903-5d145f638ad2",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a257fd5-d771-aadc-7903-5d145f638ad2",
+      "title": "Chi tiết hồ sơ · KN-20261213-C7F4D20C | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a257fc3-4e6b-4ef7-7e4f-1d67f3026170",
+      "path": "/admin/Petitions/Detail/3a257fc3-4e6b-4ef7-7e4f-1d67f3026170",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a257fc3-4e6b-4ef7-7e4f-1d67f3026170",
+      "title": "Chi tiết hồ sơ · KN-20261213-F9111A24 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a257f8b-d2fd-f668-f885-09b57d410890",
+      "path": "/admin/Petitions/Detail/3a257f8b-d2fd-f668-f885-09b57d410890",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a257f8b-d2fd-f668-f885-09b57d410890",
+      "title": "Chi tiết hồ sơ · KN-20261213-F2650102 | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Petitions/Detail/3a2576ec-0bce-8686-4121-322a8ac2ad36",
+      "path": "/admin/Petitions/Detail/3a2576ec-0bce-8686-4121-322a8ac2ad36",
+      "http": 200,
+      "status": "HAS_DATE_NO_POPUP",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Petitions/Detail/3a2576ec-0bce-8686-4121-322a8ac2ad36",
+      "title": "Chi tiết hồ sơ · KN-20261211-9F4E14BD | Lắng nghe dân nói",
+      "groups": [
+        {
+          "type": "text",
+          "name": "CoordinatorDueAtPicker",
+          "id": "CoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        },
+        {
+          "type": "text",
+          "name": "EditCoordinatorDueAtPicker",
+          "id": "EditCoordinatorDueAtPicker",
+          "placeholder": "Hạn phối hợp (tùy chọn)",
+          "className": "cv-sf-date e-lib e-datepicker e-control e-input e-keyboard",
+          "label": "datepicker",
+          "iconCount": 0,
+          "iconClasses": []
+        }
+      ],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/xoa-tai-khoan",
+      "path": "/admin/xoa-tai-khoan",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/xoa-tai-khoan",
+      "title": "Xóa tài khoản | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Account/Manage",
+      "path": "/admin/Account/Manage",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Account/Manage",
+      "title": "Tài khoản của tôi | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": true,
+        "text": "Bỏ chọn tất cả\nNông dân\nCông nhân\nCán bộ công chức viên chức\nThanh niên\nPhụ nữ\nNgười cao tuổi\nCựu chiến binh\nDoanh nghiệp/HTX\nCử tri",
+        "enHits": [],
+        "viHits": [],
+        "shot": "C:\\Users\\menhd\\Downloads\\Phuong_QC\\TestTenant\\projects\\MTTQ\\defects\\_shots-date-filter-20261214\\_admin_Account_Manage.png"
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Account/SecurityLogs",
+      "path": "/admin/Account/SecurityLogs",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Account/SecurityLogs",
+      "title": "Nhật ký bảo mật | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    },
+    {
+      "name": "/admin/Account/Sessions",
+      "path": "/admin/Account/Sessions",
+      "http": 200,
+      "status": "NO_DATE_FILTER",
+      "href": "https://ubmattran-caobang.ddns.net/admin/Account/Sessions",
+      "title": "Phiên đăng nhập | Lắng nghe dân nói",
+      "groups": [],
+      "duplicateIcons": [],
+      "popup": {
+        "opened": false,
+        "text": "",
+        "enHits": [],
+        "viHits": [],
+        "shot": null
+      },
+      "flags": {
+        "localeEn": false,
+        "localeMixed": false,
+        "nativeDate": false,
+        "dupIcon": false
+      }
+    }
+  ]
+}
