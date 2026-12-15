@@ -193,7 +193,7 @@
 
 ### TCQ_03 — [Quản lý thu] Lập phiếu thu mới (`QA-AUTOTEST`) và kiểm tra tăng số dư quỹ tương ứng
 - Priority: P0 · Tech: EP · Coverage: CRUD / Cross-module (`R-38`, D-08)
-- Ref: `/Admin/Merit/CongDuc/Thu/Edit` · `NOTES-GEN-RUN.md`
+- Ref: `/Admin/Merit/CongDuc/Thu/Edit` · `Docs/NOTES-GEN-RUN.md`
 - Data: Nội dung `QA-AUTOTEST Phieu thu`, quỹ `Quỹ tiền mặt`, số tiền `200000` (cleanup sau test)
 - Steps:
   1. Ghi nhận số dư hiện tại của `Quỹ tiền mặt` tại `/Admin/Merit/CongDuc/Quy`
@@ -330,7 +330,7 @@
 
 ### TCQ_18 — [Quỹ] Nộp tiền mặt vào ngân hàng (TT 04 Điều 9.2) — giảm Quỹ tiền mặt, tăng Quỹ tiền gửi
 - Priority: P0 · Tech: DT · Coverage: Legal / Calculation (`TT-04-2023-TT-BTC` Điều 9.2, D-08)
-- Ref: `/Admin/Merit/CongDuc/Quy/Detail/...?op=deposit` · `NOTES-GEN-RUN.md`
+- Ref: `/Admin/Merit/CongDuc/Quy/Detail/...?op=deposit` · `Docs/NOTES-GEN-RUN.md`
 - Data: Số tiền nộp `50000`, ghi chú `QA-AUTOTEST Nop NH` (hoàn tác / điều chỉnh lại sau test)
 - Steps:
   1. Ghi nhận số dư `Quỹ tiền mặt` (A) và `Quỹ tiền gửi` (B)

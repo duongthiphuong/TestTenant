@@ -1,4 +1,4 @@
-﻿# Câu hỏi chưa ai chốt — MTTQ Cao Bằng
+# Câu hỏi chưa ai chốt — MTTQ Cao Bằng
 
 Chốt được rồi thì chuyển sang `../decisions.md` và **xoá khỏi đây** (`K-03`).
 
@@ -407,7 +407,7 @@ vọng cứng.
 - **Vấn đề:** (1) Ban tỉnh thấy hồ sơ nào: chỉ hồ sơ đã gửi tới Ban, toàn tỉnh, hay như MTTQ tỉnh. (2) Ban xã tương tự trong phạm vi xã. (3) Hồ sơ do Ban tự tạo vào bước nào, đơn vị nào giữ
 - **Ảnh hưởng:** `INT02_310` (phần phạm vi chưa có case); case đề xuất «Ban xem hồ sơ chưa gửi tới Ban»
 - **Cần ai trả lời:** BA
-- **Quan sát UAT 2026-10-06 (chưa BA xác nhận):** quyền của Ban trùng MTTQ cùng cấp (file câu hỏi `cau-hoi-BA-phan-quyen-20261006.xlsx`, cột QA đo)
+- **Quan sát UAT 2026-10-06 (chưa BA xác nhận):** quyền của Ban trùng MTTQ cùng cấp (file câu hỏi `docs/phanquyen/cau-hoi-BA-phan-quyen-20261006.xlsx`, cột QA đo)
 - **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-165 (README §3 phân quyền)
 
 ### Q-MTTQ-166 · INT-02: «xử lý» của admin khối (Q-147) có gồm xóa hồ sơ không
@@ -681,7 +681,7 @@ vọng cứng.
 ---
 
 ### Q-MTTQ-182 · Ban xã còn vai trò nghiệp vụ gì, hay đã bỏ / gộp sang role xã-phường?
-- **Điền vào:** `README.md` §2 dòng `BAN_DAN_CHU_XA_PHUONG` · `docs/phanquyen/nghiep-vu.md` · `phan-quyen-ma-tran-role.md` · liên quan `Q-MTTQ-97`, `Q-MTTQ-165`
+- **Điền vào:** `README.md` §2 dòng `BAN_DAN_CHU_XA_PHUONG` · `docs/phanquyen/nghiep-vu.md` · `docs/phanquyen/phan-quyen-ma-tran-role.md` · liên quan `Q-MTTQ-97`, `Q-MTTQ-165`
 - **Phát sinh:** 2026-11-03 — monkey/recheck: STT 18 đưa bước 1 về Ban **tỉnh**; UAT seed đã xếp `BAN_DAN_CHU_XA_PHUONG` vào `ObsoleteRoleNames`; OU «Ban dân chủ MTTQ Xã Đình Phong» từng mất khỏi cây; tài khoản `QA-AUTOTEST-ban-xa` sau khi khôi phục role+OU vẫn **không** thấy hồ sơ QT_XA ở B1
 - **Ảnh hưởng:** fixture `QA-AUTOTEST-ban-xa` · case phạm vi Ban · charter RFT STT 15/18 · không biết PASS/FAIL khi Ban xã không thấy HS
 - **Cần ai trả lời:** BA / PO (Hoàng nếu liên quan seed ObsoleteRoleNames)

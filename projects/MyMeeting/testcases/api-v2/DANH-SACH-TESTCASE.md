@@ -369,7 +369,7 @@ Authorization: Bearer <token user_QC>
 1. Mã 403
     - user_QC không có quyền finetune (decisions.md D-06)
     - Backend phân biệt đúng "thiếu quyền" với "không tồn tại"
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)
 ```
 
 ### `MM_API_08` · R3 · Cổng 8443 + đường dẫn không tồn tại: trả 404
@@ -408,7 +408,7 @@ Authorization: Bearer <token user_QC>
 
 ```
 1. Mã 404
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)
 ```
 
 ### `MM_API_09` · R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8)
@@ -428,7 +428,7 @@ Authorization: Bearer <token user_QC>
 ```
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
-- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (API-MAP.md §8)
+- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (../../docs/API-MAP.md §8)
 ```
 
 **Các bước thực hiện**
@@ -449,7 +449,7 @@ Authorization: Bearer <token user_QC>
 ```
 1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:
     - Mã 200 và Content-Type "text/html" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn
-    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8
+    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại ../../docs/API-MAP.md §8 và BUG-LIST mục 8
     - Kết quả khác hai trường hợp trên → cấu hình cổng đã đổi, mọi kết luận cũ phải xem lại (E-04)
 ```
 
@@ -470,7 +470,7 @@ Authorization: Bearer <token user_QC>
 ```
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
-- Mốc đo 2026-08-19 (API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML
+- Mốc đo 2026-08-19 (../../docs/API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML
 ```
 
 **Các bước thực hiện**
@@ -491,7 +491,7 @@ Authorization: Bearer <token user_QC>
 ```
 1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:
     - Mã 200 và Content-Type "text/html" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK
-    - Mã 403 và Content-Type JSON → proxy đã được sửa; cập nhật API-MAP.md §8, BUG-LIST mục 8 và Q-MYM-30
+    - Mã 403 và Content-Type JSON → proxy đã được sửa; cập nhật ../../docs/API-MAP.md §8, BUG-LIST mục 8 và Q-MYM-30
     - Đối chiếu trực tiếp với MM_API_07 (cùng đường dẫn, cổng 8443): chênh lệch giữa hai TC này CHÍNH LÀ giá trị đo được của ứng viên bug #8
 ```
 
@@ -556,7 +556,7 @@ Authorization: Bearer <token user_QC>
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
 - ⚠ CHẶN: chưa có tài khoản ở tenant khác (Q-MYM-06) — case này ghi BLOCKED cho tới khi có
-- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần token thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
+- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần token thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
 ```
 
 **Các bước thực hiện**
@@ -899,7 +899,7 @@ Sau đó: GET {{baseUrl}}/api/v2/sessions?external_meeting_id=HKG-2026-08-20-001
     - Spec không đánh dấu trường này bắt buộc → không chấm đạt/không đạt, chỉ ghi nhận (Q-MYM-33)
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -945,7 +945,7 @@ Sau đó: GET {{baseUrl}}/api/v2/sessions?external_meeting_id=HKG-2026-08-20-001
     - Không chấm đạt/không đạt vì spec không đánh dấu bắt buộc (Q-MYM-33)
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -991,7 +991,7 @@ Sau đó: GET {{baseUrl}}/api/v2/sessions?external_meeting_id=HKG-2026-08-20-001
     - Nếu từ chối → ghi lại danh sách role hợp lệ nếu thông báo có nêu
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -1074,7 +1074,7 @@ Sau đó: GET {{baseUrl}}/api/v2/sessions?external_meeting_id=HKG-2026-08-20-001
 1. Ghi lại mã và thân phản hồi JSON. Không chấm đạt/không đạt — spec không đánh dấu bắt buộc
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -1162,7 +1162,7 @@ Sau đó: GET {{baseUrl}}/api/v2/sessions?external_meeting_id=HKG-2026-08-20-001
     - Nếu 200: hệ chấp nhận phiên có thời gian ngược — ghi nhận, đưa vào Q-MYM-33 vì spec không nêu ràng buộc này
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -1852,7 +1852,7 @@ GET {{baseUrl}}/api/v2/sessions/00000000-0000-0000-0000-000000000000
 1. Phản hồi:
     - Mã 404
     - Thân là JSON, không phải HTML (đối chiếu với ứng viên bug #8)
-    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.
+    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.
     - Content-Type phải chứa "application/json", KHÔNG phải "text/html" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này
     - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev
 ```
@@ -1917,7 +1917,7 @@ GET {{baseUrl}}/api/v2/sessions/abc
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
 - ⚠ CHẶN: cần sessionId của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có
-- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần sessionId thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
+- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần sessionId thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
 ```
 
 **Các bước thực hiện**
@@ -2257,7 +2257,7 @@ file = fake.mp3  — nội dung là chuỗi văn bản "day khong phai audio"
     - Nếu nhận rồi mới chết lúc xử lý → cùng dạng lỗi với .m4a ở «««««««««««««MM_API_107»»»»»»»»»»»»»: chặn muộn, tốn tài nguyên. Ghi nhận
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -2399,7 +2399,7 @@ file = họp tiến độ 29.05.2026.mp3
 ★ Sau case: xoá task vừa tạo. Bề mặt đối tác KHÔNG có endpoint xoá (Q-MYM-34) — dùng đường nội bộ DELETE /api/v2/processing/tasks/{taskId} và ghi rõ trong báo cáo là đã ra ngoài bề mặt đối tác (D-01, D-02).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -2778,7 +2778,7 @@ templateId = 00000000-0000-0000-0000-000000000000
 ★ Sau case: xoá task vừa tạo. Bề mặt đối tác KHÔNG có endpoint xoá (Q-MYM-34) — dùng đường nội bộ DELETE /api/v2/processing/tasks/{taskId} và ghi rõ trong báo cáo là đã ra ngoài bề mặt đối tác (D-01, D-02).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -2803,7 +2803,7 @@ templateId = 00000000-0000-0000-0000-000000000000
 - Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)
 - Bộ audio: projects/MyMeeting/Audio_data_test/Audios/ (7 file .mp3, 64–205 MB)
 - ⚠ CHẶN: cần template_id của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có
-- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần template_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
+- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần template_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
 ```
 
 **Các bước thực hiện**
@@ -3058,7 +3058,7 @@ language = "xx"
 ★ Sau case: xoá task vừa tạo. Bề mặt đối tác KHÔNG có endpoint xoá (Q-MYM-34) — dùng đường nội bộ DELETE /api/v2/processing/tasks/{taskId} và ghi rõ trong báo cáo là đã ra ngoài bề mặt đối tác (D-01, D-02).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -3408,7 +3408,7 @@ GET {{baseUrl}}/api/v2/processing/status/{task_id}
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
 - Có sessionId của một phiên và taskId của một task completed
-- API-MAP.md §7.1 đo được 2026-08-19: task trả epoch giây, không phải ISO
+- ../../docs/API-MAP.md §7.1 đo được 2026-08-19: task trả epoch giây, không phải ISO
 ```
 
 **Các bước thực hiện**
@@ -3437,7 +3437,7 @@ GET {{baseUrl}}/api/v2/templates
 3. created_at, updated_at, expected_start_time là CHUỖI ISO 8601 parse được — spec khai string/date-time
 4. created_at của mẫu là chuỗi, nhưng spec KHÔNG khai format — ghi lại nguyên văn giá trị và định dạng thực tế
     - Đây là dữ kiện đang thiếu trong hợp đồng: ghi vào Q-MYM-33
-    - Ba kiểu khai khác nhau cho cùng một tên trường là lỗ hổng hợp đồng thứ tư, bổ sung vào API-MAP.md §9.4
+    - Ba kiểu khai khác nhau cho cùng một tên trường là lỗ hổng hợp đồng thứ tư, bổ sung vào ../../docs/API-MAP.md §9.4
 ```
 
 ### `MM_API_76` · Lấy trạng thái với GUID hợp lệ nhưng không tồn tại (000…000) trả 404
@@ -3538,7 +3538,7 @@ GET {{baseUrl}}/api/v2/processing/status/khong-phai-guid
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
 - ⚠ CHẶN: cần task_id của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có
-- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần task_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
+- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần task_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
 ```
 
 **Các bước thực hiện**
@@ -3832,7 +3832,7 @@ GET {{baseUrl}}/api/v2/processing/status/{taskId}
 ```
 3. Mã 404
     - Nếu vẫn trả 200 kèm dữ liệu: xoá chỉ đánh dấu IsDeleted mà API vẫn đọc được → dọn dữ liệu không thật sự sạch, vi phạm D-02. Ghi rõ
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)
 ```
 
 ### `MM_API_85` · Lấy kết quả khi task còn pending — không trả transcript rỗng như thể đã xong
@@ -4218,7 +4218,7 @@ GET {{baseUrl}}/api/v2/processing/result/00000000-0000-0000-0000-000000000000
 
 ```
 1. Mã 404, thân là JSON
-    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.
+    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.
     - Content-Type phải chứa "application/json", KHÔNG phải "text/html" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này
     - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev
 ```
@@ -4285,7 +4285,7 @@ GET {{baseUrl}}/api/v2/processing/result/{{taskId}}
 - Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)
 - Tài khoản: user_QC (quản trị tenant)
 - Tenant có sẵn ít nhất 1 task ở trạng thái completed (2026-08-19 ghi nhận 30 task)
-- Quan sát 2026-08-19: trường này rỗng dù task đã xong (API-MAP.md §7.2)
+- Quan sát 2026-08-19: trường này rỗng dù task đã xong (../../docs/API-MAP.md §7.2)
 ```
 
 **Các bước thực hiện**
@@ -4308,7 +4308,7 @@ GET {{baseUrl}}/api/v2/summary/tasks/{{taskId}}/structured-brief
 1. Ghi lại giá trị thực tế của transcription.summary
 2. structured-brief trả về y_chinh, quyet_dinh, nguoi_phat_bieu khác rỗng
     - Nếu bước 1 rỗng còn bước 2 có nội dung: xác nhận lại kết luận cũ — trường summary ở result KHÔNG phải chỗ chứa tóm tắt. Đây là bẫy khiến người kiểm dễ báo oan "AI không tóm tắt"
-    - Nếu bước 1 có nội dung: hành vi đã đổi, cập nhật API-MAP.md §7.2
+    - Nếu bước 1 có nội dung: hành vi đã đổi, cập nhật ../../docs/API-MAP.md §7.2
 ```
 
 ## UC-06 Kết quả bóc băng › [EP] Lớp tương đương — phân trang hội thoại và từ
@@ -4609,7 +4609,7 @@ GET {{baseUrl}}/api/v2/processing/tasks?Status=abcxyz
     - 200 trả TOÀN BỘ task → bộ lọc bị bỏ qua khi giá trị lạ; hệ khách lọc sai mà tưởng đúng. Ghi rõ
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -5282,7 +5282,7 @@ GET {{baseUrl}}/api/v2/processing/tasks?Status=completed&Search=<chuỗi chỉ c
       Cả hai đều là lỗi thật — hệ khách lọc sai mà tưởng đúng
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -5545,7 +5545,7 @@ PUT {{baseUrl}}/api/v2/settings/bien-ban
 ★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
     - Nếu 7 trường còn lại bị XOÁ TRẮNG: DỪNG NGAY, khôi phục cấu hình từ bản ghi ở ««««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»4»»»»», đánh dấu ứng viên bug và báo cổng QA (H-02) trước khi chạy tiếp bất kỳ case PUT nào — các case sau đều ghi đè lên cùng bản ghi cấu hình này
@@ -5595,7 +5595,7 @@ PUT {{baseUrl}}/api/v2/settings/bien-ban
 ★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -5689,7 +5689,7 @@ PUT {{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop
 ★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -5740,7 +5740,7 @@ PUT {{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop
 ★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -5877,7 +5877,7 @@ PUT {{baseUrl}}/api/v2/settings/branding — trường màu = "khong-phai-mau"
 ★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -5925,7 +5925,7 @@ PUT {{baseUrl}}/api/v2/settings/bien-ban  với dữ liệu hợp lệ
 ```
 1. Danh sách quyền chứa "STTBusiness.Settings.Manage"
 2. Phản hồi PUT:
-    - Mã 200 và Content-Type chứa "application/json" — KHÔNG được là "text/html" (cổng 443 trả 200+HTML cho đường dẫn ngoài danh sách proxy; assert mã trần sẽ PASS oan, API-MAP.md §8)
+    - Mã 200 và Content-Type chứa "application/json" — KHÔNG được là "text/html" (cổng 443 trả 200+HTML cho đường dẫn ngoài danh sách proxy; assert mã trần sẽ PASS oan, ../../docs/API-MAP.md §8)
     - Thân trả về chứa giá trị vừa gửi
 3. Giá trị đọc lại đúng bằng giá trị đã PUT (D-02: ghi rồi phải đọc lại mới kết luận là đã ghi thật)
 ```
@@ -6070,7 +6070,7 @@ POST {{baseUrl}}/api/v2/templates
 ★ Sau case: xoá mẫu vừa tạo (nếu có)
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -6118,7 +6118,7 @@ POST {{baseUrl}}/api/v2/templates
 ★ Sau case: xoá mẫu vừa tạo (nếu có)
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -6158,7 +6158,7 @@ GET {{baseUrl}}/api/v2/templates/00000000-0000-0000-0000-000000000000
 
 ```
 1. Mã 404, thân là JSON
-    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.
+    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.
     - Content-Type phải chứa "application/json", KHÔNG phải "text/html" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này
     - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev
 ```
@@ -6253,7 +6253,7 @@ GET {{baseUrl}}/api/v2/templates/{{templateId}}
 ```
 2. Danh sách KHÔNG còn mẫu vừa xoá
 3. Mã 404 — đọc lại xác nhận đã mất thật (D-02), không phải chỉ ẩn khỏi danh sách
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)
 ```
 
 ### `MM_API_140` · Xoá lại mẫu đã xoá (chuyển trạng thái không hợp lệ)
@@ -6295,7 +6295,7 @@ DELETE {{baseUrl}}/api/v2/templates/{{templateId}}   ← lần thứ hai, mẫu 
 ```
 1. Mã 404, thân là JSON
     - KHÔNG được trả 200 như thể xoá thành công lần nữa
-    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.
+    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.
     - Content-Type phải chứa "application/json", KHÔNG phải "text/html" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này
     - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev
 ```
@@ -6340,7 +6340,7 @@ PUT {{baseUrl}}/api/v2/templates/{{templateId}}   ← mẫu đã xoá
 ```
 1. Mã 404
     - Nếu 200: mẫu đã xoá vẫn sửa được — dấu hiệu xoá mềm mà API không lọc, cùng dạng với «««MM_API_107»»»
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)
 ```
 
 ## UC-09 Mẫu biên bản › [EG] Đoán lỗi
@@ -6387,7 +6387,7 @@ GET {{baseUrl}}/api/v2/summary/tasks/{taskId}/structured-brief
 2. Nếu bước 1 cho xoá: kiểm biên bản của task cũ còn đọc được không, hay hỏng vì mất mẫu tham chiếu. Ghi rõ
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```
@@ -6411,7 +6411,7 @@ GET {{baseUrl}}/api/v2/summary/tasks/{taskId}/structured-brief
 - Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)
 - Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)
 - ⚠ CHẶN: cần template_id của tenant khác (Q-MYM-06)
-- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần template_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
+- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần template_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
 ```
 
 **Các bước thực hiện**
@@ -6684,7 +6684,7 @@ GET {{baseUrl}}/api/v2/speakers/00000000-0000-0000-0000-000000000000
 
 ```
 1. Mã 404, thân là JSON
-    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.
+    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.
     - Content-Type phải chứa "application/json", KHÔNG phải "text/html" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này
     - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev
 ```
@@ -7576,7 +7576,7 @@ POST {{baseUrl}}/api/v2/speakers/merge
 - Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)
 - Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)
 - ⚠ CHẶN: cần speaker_id của tenant khác (Q-MYM-06)
-- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần speaker_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
+- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần speaker_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào
 ```
 
 **Các bước thực hiện**

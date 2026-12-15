@@ -1,4 +1,4 @@
-// BA trả lời file cau-hoi-BA-phan-quyen-20261006.xlsx + QA chốt cách hiểu 07/10 (D-28).
+// BA trả lời file docs/phanquyen/cau-hoi-BA-phan-quyen-20261006.xlsx + QA chốt cách hiểu 07/10 (D-28).
 // Sửa kỳ vọng các case INT-02 đang Blocked chờ BA (Excel + Sheet). Không đổi trạng thái — chạy lại bằng chay-d23-20261007.mjs.
 // node sua-tc-d23.mjs [--thu]
 import path from 'node:path';

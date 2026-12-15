@@ -4,7 +4,7 @@ Ngày: 2026-08-20 · Morgan (gen-tc-manual Phase 3) · **CHƯA DUYỆT**
 
 **Nguồn spec:**
 - `projects/MyMeeting/docs/swagger-v2-tich-hop.json` — hợp đồng đối tác, 29 path / 40 operation
-- `projects/MyMeeting/API-MAP.md` §7 (schema đã đo thật), §8 (cổng nuốt lỗi), §9 (lỗ hổng hợp đồng)
+- `projects/MyMeeting/../../docs/API-MAP.md` §7 (schema đã đo thật), §8 (cổng nuốt lỗi), §9 (lỗ hổng hợp đồng)
 - `projects/MyMeeting/README.md` §4.1 (hai máy trạng thái), §12 (số liệu nền prod)
 
 ---

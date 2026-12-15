@@ -58,7 +58,7 @@ trong một tenant** — nhưng không nói ai được xem/sửa/xoá task củ
 
 | Vai trò | Là ai ngoài đời | Làm được gì | Tài khoản test |
 |---|---|---|---|
-| **Quản trị tenant** | người quản lý cả tenant | **62 quyền**, gồm `AbpIdentity.Users.Create/Delete/ManagePermissions` và **18 quyền `STTBusiness.*`** (xem [`API-MAP.md` §7.3](API-MAP.md)) | ✓ `user_QC` — chính là tài khoản đang có |
+| **Quản trị tenant** | người quản lý cả tenant | **62 quyền**, gồm `AbpIdentity.Users.Create/Delete/ManagePermissions` và **18 quyền `STTBusiness.*`** (xem [`docs/API-MAP.md` §7.3](docs/API-MAP.md)) | ✓ `user_QC` — chính là tài khoản đang có |
 | Người dùng thường (ít quyền hơn) | — | **KHÔNG TỒN TẠI** trong MyMeeting — QA xác nhận 2026-08-25 (`decisions.md` D-26): sản phẩm không có vai trò nào thấp quyền hơn Quản trị tenant, không phải thiếu tài khoản tạm thời | N/A — không có vai trò này để cấp tài khoản |
 | Người dùng tenant khác | dùng để kiểm truy cập chéo (IDOR) | không được thấy task của tenant khác — **đã xác nhận đúng**, 6/7 TC chéo tenant PASS (D-25) | ✓ `user_DEV` — tenant khác `user_QC` |
 | Vai trò phía hệ khách | ⚠ hệ thật CHƯA CÓ tài liệu — Q-MYM-05. Trên bản **mock**: `admin`, `staff` — quyền cụ thể mỗi vai trò chưa dò | ⚠ hệ thật CHƯA CÓ — Q-MYM-05 | `hkg_admin`, `hkg_staff` (mock, `account.md`) |
@@ -77,7 +77,7 @@ trong một tenant** — nhưng không nói ai được xem/sửa/xoá task củ
 | **Phiên họp trực tuyến** | thu âm + bóc băng thời gian thực qua WebSocket, kết thúc thì bóc băng cả phiên | ✓ **trọng tâm** | PO · kiến trúc §Luồng 2 |
 | **Chi tiết bóc băng** | màn xem transcript: đoạn hội thoại, tên người nói, dấu thời gian, sửa tay | ✓ **trọng tâm** | PO · kiến trúc §Luồng 1 |
 | **Cấu hình** | cấu hình liên quan bóc băng | ✓ **trọng tâm** — nội dung cụ thể ⚠ Q-MYM-15 | PO |
-| **API tích hợp** | 471 endpoint, trong đó 256 của sản phẩm — xem [`API-MAP.md`](API-MAP.md). ⚠ tồn tại **hai thế hệ đường dẫn song song** (`api/app/…` và `api/v{version}/…`), chưa rõ bộ nào là hợp đồng — Q-MYM-25 | ✓ — đây là thứ QA bắn vào | `api/abp/api-definition` (dò 2026-08-19) |
+| **API tích hợp** | 471 endpoint, trong đó 256 của sản phẩm — xem [`docs/API-MAP.md`](docs/API-MAP.md). ⚠ tồn tại **hai thế hệ đường dẫn song song** (`api/app/…` và `api/v{version}/…`), chưa rõ bộ nào là hợp đồng — Q-MYM-25 | ✓ — đây là thứ QA bắn vào | `api/abp/api-definition` (dò 2026-08-19) |
 | Bóc băng file hậu kỳ | upload file → transcript → tóm tắt | ✓ gián tiếp (là đường xử lý chung) | FAQ |
 | Tóm tắt AI / mẫu biên bản | sinh biên bản có cấu trúc theo template | ⚠ CHƯA CÓ — Q-MYM-17 | `Quy trình tạo báo cáo.pdf` |
 | Hồ sơ giọng nói (speaker profile) | đăng ký mẫu giọng 2–3 phút để gọi đúng tên người nói | ⚠ CHƯA CÓ — Q-MYM-17 | FAQ §Nhận dạng người nói |
@@ -211,7 +211,7 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | **BASE_URL (API + Auth + SignalR)** | `https://mymeeting.vn:8443` — .NET/ABP + OpenIddict. **Cùng một host cho cả ba**. Đây là cổng QA tự test trực tiếp API; **hệ khách (Ecabinet) sẽ gọi vào qua cổng 443** (`decisions.md` D-15, 2026-08-25 — đóng phần chặn của Q-MYM-30) |
 | **Cấp môi trường** | **staging** — chốt 2026-08-20 (`decisions.md` D-09) |
 | **Xác thực** | OAuth2 `authorization_code` + PKCE (S256); token: `POST :8443/connect/token`. Máy chủ khai báo hỗ trợ cả grant `password` → có thể lấy token không cần trình duyệt (chưa thử) |
-| **Hợp đồng API** | **Swagger đối tác** (dev cấp 2026-08-20): [`docs/swagger-v2-tich-hop.json`](docs/swagger-v2-tich-hop.json) — 29 path / 40 operation, đây là bề mặt hệ khách gọi (`decisions.md` D-07). Toàn bộ API nội bộ 471 endpoint: `GET :8443/api/abp/api-definition`, không cần đăng nhập. Xem [`API-MAP.md`](API-MAP.md) §9 |
+| **Hợp đồng API** | **Swagger đối tác** (dev cấp 2026-08-20): [`docs/swagger-v2-tich-hop.json`](docs/swagger-v2-tich-hop.json) — 29 path / 40 operation, đây là bề mặt hệ khách gọi (`decisions.md` D-07). Toàn bộ API nội bộ 471 endpoint: `GET :8443/api/abp/api-definition`, không cần đăng nhập. Xem [`docs/API-MAP.md`](docs/API-MAP.md) §9 |
 | **Hệ khác cùng tồn tại** | Không có staging riêng — `mymeeting.vn` vừa là nơi QA test vừa là môi trường mock tích hợp trỏ vào (`decisions.md` D-09 đóng Q-MYM-01, 2026-08-20). Bản nhúng cho khách: xem dòng "Hệ phía đối tác" ngay dưới |
 | **Hệ phía đối tác** | Họp không giấy **của khách**, tên **"Ecabinet"** (`decisions.md` D-15, 2026-08-25) — bên thứ ba, đơn vị khác phát triển. **Không phải** [`projects/HKG`](../HKG/README.md) dù trùng tên — đã xác nhận trực tiếp với QA, hai hệ khác nhau, đừng suy diễn chéo. Yêu cầu chính của khách: Phiên Live + xem lại diễn biến phiên họp; khách chưa có yêu cầu bằng văn bản. Tên đơn vị phát triển thật · URL thật · môi trường thử thật: ⚠ CHƯA CÓ — Q-MYM-05 (phần lõi vẫn treo). **Có bản MOCK để test** (`decisions.md` D-12, 2026-08-24): `https://integration-sandbox.ddns.net/`, do chính đội dev tự dựng — **không phải hệ thật**, chưa xác nhận khớp hệ thật |
 | Tài khoản | `account.md` (đã `.gitignore`, **không commit**) — dùng alias `user_QC` trong mọi file kết quả. Đăng nhập được từ 2026-08-19, tenant **"QC Tech Meeting Note"** (`decisions.md` D-05) |
@@ -250,7 +250,7 @@ phải**, đọc được khoảng 70%; đã xin bản gốc — Q-MYM-21.
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/README.md` | câu hỏi chưa ai chốt — số đếm nằm ở dòng đầu file, **đọc trực tiếp**, đừng chép số ra chỗ khác (dễ lệch, đã từng lệch) |
 | `docs/swagger-v2-tich-hop.json` | **hợp đồng tích hợp chính thức** — Swagger dev cấp 2026-08-20 |
-| `API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
+| `docs/API-MAP.md` | bề mặt API dò được ngày 2026-08-19 — kiến trúc 3 lớp, 471 endpoint, 3 điểm cần hỏi dev |
 | `automation/postman/` | bộ Postman 42 request — có guard `E-01` và bộ đối chứng hai cổng |
 | `testcases/api-v2/` | **175 test case** cho bề mặt đối tác `/api/v2` + blueprint + charter + coverage + sổ câu hỏi + báo cáo review |
 | `Giai phap ky thuat Goi thau 08.docx` | Hồ sơ giải pháp kỹ thuật Gói thầu 08 (đã nhúng ảnh chụp giao diện hệ thống thực tế) |

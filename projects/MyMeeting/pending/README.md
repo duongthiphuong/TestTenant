@@ -18,8 +18,8 @@ xem D-15. **Q-MYM-29 đã hạ khỏi danh sách CHẶN** — phần cốt lõi 
 bên dưới. Phần lõi còn treo của Q-MYM-04/05 (mock có được khách xác nhận đúng, ai gọi ai trước) vẫn
 CHẶN.
 
-Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../API-MAP.md`](../API-MAP.md).
-Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `API-MAP.md` §9.
+Q-MYM-26 … Q-MYM-28 phát sinh từ lượt dò bề mặt API ngày 2026-08-19 — xem [`../docs/API-MAP.md`](../docs/API-MAP.md).
+Q-MYM-31 … Q-MYM-34 phát sinh từ **bản Swagger đối tác dev cấp 2026-08-20** — xem `../docs/API-MAP.md` §9.
 Q-MYM-35 phát sinh từ **review 33 phát hiện của Jordan** — xem `.claude/agent-memory/reviewer/project-mymeeting-api-tc-review.md` (bản review đầy đủ đã xoá khỏi cây làm việc sau khi áp hết, còn trong lịch sử git tại commit d225b25).
 **Đã đóng:** Q-MYM-01 · Q-MYM-02 · Q-MYM-03 · Q-MYM-04 · Q-MYM-06 · Q-MYM-07 · Q-MYM-20 · Q-MYM-23 ·
 Q-MYM-24 · Q-MYM-25 · Q-MYM-27 · Q-MYM-36 · Q-MYM-47 — xem `../decisions.md`. **Q-MYM-49** đóng bằng thiết kế TC
@@ -324,7 +324,7 @@ thể để điền cột **ADO** trong `defects/BUG-LIST.md` (không suy đoán
 ---
 
 ### Q-MYM-26 · Ba webhook mở ẩn danh — bảo vệ bằng gì?
-- **Điền vào:** `API-MAP.md` §4.1
+- **Điền vào:** `../docs/API-MAP.md` §4.1
 - **Phát sinh:** metadata `api/abp/api-definition` ghi `allowAnonymous: true` cho:
   `POST api/v{version}/processing/webhooks/python-completion` ·
   `POST api/v{version}/summary/webhooks/meeting-note-completion` ·
@@ -351,7 +351,7 @@ người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 202
 ---
 
 ### Q-MYM-28 · `api/files/{id}/public-download` — file ghi âm có nằm trong diện này không?
-- **Điền vào:** `API-MAP.md` §4.3
+- **Điền vào:** `../docs/API-MAP.md` §4.3
 - **Phát sinh:** `GET api/files/{id}/public-download` có `allowAnonymous: true`
 - **Vấn đề:** endpoint này phục vụ loại file nào — chỉ logo/ảnh thương hiệu, hay cả **file ghi âm
   cuộc họp**? `id` là GUID hay số tăng dần? Có TTL không? Nếu audio nằm trong diện này thì biết
@@ -392,9 +392,9 @@ người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 202
 ---
 
 ### Q-MYM-30 · Hệ khách gọi vào cổng nào: `443` hay `8443`? — ĐÃ ĐÓNG phần chặn 2026-08-25 (D-15)
-- **Điền vào:** `API-MAP.md` §1 — bảng ba lớp; và `README.md` §6 dòng `BASE_URL (API + Auth + SignalR)`
+- **Điền vào:** `../docs/API-MAP.md` §1 — bảng ba lớp; và `README.md` §6 dòng `BASE_URL (API + Auth + SignalR)`
 - **Phát sinh:** lượt dò 2026-08-19 phát hiện **hai cổng hành xử khác nhau** trên cùng đường dẫn
-  (`API-MAP.md` §8): `:8443` trả `403`/`404` đúng, còn `mymeeting.vn` (443) trả **`200 OK` + HTML**
+  (`../docs/API-MAP.md` §8): `:8443` trả `403`/`404` đúng, còn `mymeeting.vn` (443) trả **`200 OK` + HTML**
   cho mọi đường dẫn ngoài danh sách proxy.
 - **Vấn đề:**
   - Hệ khách sẽ gọi vào cổng nào? Cổng 443 (như SPA) hay thẳng 8443?
@@ -416,7 +416,7 @@ người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 202
 ---
 
 ### Q-MYM-31 · Hệ khách xác thực bằng gì — chưa ai cấp machine token
-- **Điền vào:** `API-MAP.md` §9.2 — dòng `Bearer`
+- **Điền vào:** `../docs/API-MAP.md` §9.2 — dòng `Bearer`
 - **Phát sinh:** Swagger đối tác mô tả `Bearer` là *"user Bearer hoặc **machine token client_credentials**"*
 - **Vấn đề:** hệ khách chạy máy-với-máy, không có người ngồi bấm đăng nhập — nên phải dùng
   `client_credentials`. Nhưng **chưa ai cấp `client_id` / `client_secret`** cho việc đó. Ai cấp?
@@ -433,7 +433,7 @@ người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 202
 ---
 
 ### Q-MYM-32 · Hợp đồng chỉ khai mã `200` — đối tác xử lý lỗi kiểu gì?
-- **Điền vào:** `API-MAP.md` §9.4 — bảng lỗ hổng, dòng 1
+- **Điền vào:** `../docs/API-MAP.md` §9.4 — bảng lỗ hổng, dòng 1
 - **Phát sinh:** đếm trên bản Swagger dev cấp: **40/40 operation chỉ khai `200`**. Không một mã
   `400`, `401`, `403`, `404`, `409`, `422`, `429` nào được tài liệu hoá.
 - **Vấn đề:** gửi thiếu trường thì trả gì? Token hết hạn trả gì? `taskId` không tồn tại trả gì?
@@ -447,7 +447,7 @@ người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 202
 ---
 
 ### Q-MYM-33 · Spec không có ràng buộc và không có trường bắt buộc
-- **Điền vào:** `API-MAP.md` §9.4 — bảng lỗ hổng, dòng 2 và 3
+- **Điền vào:** `../docs/API-MAP.md` §9.4 — bảng lỗ hổng, dòng 2 và 3
 - **Phát sinh:** quét toàn bản Swagger: `maxLength` **0** · `minLength` **0** · `enum` **0** ·
   `pattern` **0** (chỉ 2 chỗ `min/max`, là phân trang). Và **không trường nào** đánh dấu `required`
   — kể cả `file` ở `POST /processing/file`.
@@ -461,7 +461,7 @@ người dùng thật nào bị lộ trong lúc kiểm tra (lane `security`, 202
 ---
 
 ### Q-MYM-34 · Bề mặt đối tác không có đường dọn dữ liệu, cũng không có webhook
-- **Điền vào:** `API-MAP.md` §9.4 — đoạn cuối
+- **Điền vào:** `../docs/API-MAP.md` §9.4 — đoạn cuối
 - **Phát sinh:** so bề mặt đối tác (29 path) với API nội bộ (471 endpoint): bên đối tác **không có**
   xoá / huỷ / chạy lại task · **không có** biên bản & tóm tắt (`summary/tasks/…`) · **không có** webhook.
 - **Vấn đề, ba nhánh:

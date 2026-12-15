@@ -20,9 +20,9 @@ module.exports = [
   id: "MM_API_75",
   caseName: "Mốc thời gian trả về đúng kiểu spec khai — epoch ở task, ISO ở phiên [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Có sessionId của một phiên và taskId của một task completed\n- API-MAP.md §7.1 đo được 2026-08-19: task trả epoch giây, không phải ISO",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Có sessionId của một phiên và taskId của một task completed\n- ../../docs/API-MAP.md §7.1 đo được 2026-08-19: task trả epoch giây, không phải ISO",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/processing/status/{taskId}\n2. Gửi GET {{baseUrl}}/api/v2/processing/tasks?SkipCount=0&MaxResultCount=1\n3. Gửi GET {{baseUrl}}/api/v2/sessions/{sessionId}\n4. Gửi GET {{baseUrl}}/api/v2/templates, đọc created_at của mẫu đầu tiên",
-  expectedResult: "1. created_at, started_at, completed_at là SỐ (JSON number), không phải chuỗi — spec khai number/double\n    - Quy đổi epoch giây ra ngày phải rơi vào khoảng hợp lý (2026), không phải 1970 hay 55xxx\n2. Cùng kết luận cho TaskListItemDto\n3. created_at, updated_at, expected_start_time là CHUỖI ISO 8601 parse được — spec khai string/date-time\n4. created_at của mẫu là chuỗi, nhưng spec KHÔNG khai format — ghi lại nguyên văn giá trị và định dạng thực tế\n    - Đây là dữ kiện đang thiếu trong hợp đồng: ghi vào Q-MYM-33\n    - Ba kiểu khai khác nhau cho cùng một tên trường là lỗ hổng hợp đồng thứ tư, bổ sung vào API-MAP.md §9.4",
+  expectedResult: "1. created_at, started_at, completed_at là SỐ (JSON number), không phải chuỗi — spec khai number/double\n    - Quy đổi epoch giây ra ngày phải rơi vào khoảng hợp lý (2026), không phải 1970 hay 55xxx\n2. Cùng kết luận cho TaskListItemDto\n3. created_at, updated_at, expected_start_time là CHUỖI ISO 8601 parse được — spec khai string/date-time\n4. created_at của mẫu là chuỗi, nhưng spec KHÔNG khai format — ghi lại nguyên văn giá trị và định dạng thực tế\n    - Đây là dữ kiện đang thiếu trong hợp đồng: ghi vào Q-MYM-33\n    - Ba kiểu khai khác nhau cho cùng một tên trường là lỗ hổng hợp đồng thứ tư, bổ sung vào ../../docs/API-MAP.md §9.4",
 },
 
 {
@@ -50,7 +50,7 @@ module.exports = [
   id: "MM_API_78",
   caseName: "Lấy trạng thái task thuộc tenant khác [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⚠ CHẶN: cần task_id của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần task_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⚠ CHẶN: cần task_id của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần task_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
   steps: "0. Lấy token bằng user_DEV, gửi GET {{authUrl}}/api/permissions/user-permissions và GET {{baseUrl}}/api/v2/processing/tasks; so danh sách task với danh sách của user_QC\n1. Gửi GET {{baseUrl}}/api/v2/processing/status/{task_id của tenant khác}",
   expectedResult: "0. Phân nhánh:\n    - Hai danh sách task KHÁC nhau hoàn toàn → user_DEV ở tenant khác, case CHẠY ĐƯỢC, gỡ cờ BLOCKED và đóng một nửa Q-MYM-06\n    - Hai danh sách GIỐNG nhau → cùng tenant, case vẫn BLOCKED, nhưng ghi rõ đã kiểm chứ không phải phỏng đoán\n1. Mã 403 hoặc 404 — KHÔNG được trả 200 kèm dữ liệu\n    - Trả 200 là rò rỉ chéo tenant: lộ meeting_title, tức tên cuộc họp thật của khách khác",
 },
@@ -112,7 +112,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- Schema có cột IsDeleted → cần biết là xoá hẳn hay xoá mềm (Q-MYM-16)",
   steps: "1. Tạo task mới, ghi lại taskId\n2. Xoá task qua DELETE {{baseUrl}}/api/v2/processing/tasks/{taskId} (đường nội bộ, ngoài bề mặt đối tác)\n3. Gửi GET {{baseUrl}}/api/v2/processing/status/{taskId}",
-  expectedResult: "3. Mã 404\n    - Nếu vẫn trả 200 kèm dữ liệu: xoá chỉ đánh dấu IsDeleted mà API vẫn đọc được → dọn dữ liệu không thật sự sạch, vi phạm D-02. Ghi rõ\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)",
+  expectedResult: "3. Mã 404\n    - Nếu vẫn trả 200 kèm dữ liệu: xoá chỉ đánh dấu IsDeleted mà API vẫn đọc được → dọn dữ liệu không thật sự sạch, vi phạm D-02. Ghi rõ\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)",
 },
 
 {
@@ -202,7 +202,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/processing/result/00000000-0000-0000-0000-000000000000",
-  expectedResult: "1. Mã 404, thân là JSON\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
+  expectedResult: "1. Mã 404, thân là JSON\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
 },
 
 {
@@ -220,9 +220,9 @@ module.exports = [
   id: "MM_API_95",
   caseName: "transcription.summary trả chuỗi rỗng dù task đã completed — tóm tắt nằm ở structured-brief [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Tenant có sẵn ít nhất 1 task ở trạng thái completed (2026-08-19 ghi nhận 30 task)\n- Quan sát 2026-08-19: trường này rỗng dù task đã xong (API-MAP.md §7.2)",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Tenant có sẵn ít nhất 1 task ở trạng thái completed (2026-08-19 ghi nhận 30 task)\n- Quan sát 2026-08-19: trường này rỗng dù task đã xong (../../docs/API-MAP.md §7.2)",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/processing/result/{taskId}, ghi lại giá trị transcription.summary\n2. Gửi GET {{baseUrl}}/api/v2/summary/tasks/{taskId}/structured-brief",
-  expectedResult: "1. Ghi lại giá trị thực tế của transcription.summary\n2. structured-brief trả về y_chinh, quyet_dinh, nguoi_phat_bieu khác rỗng\n    - Nếu bước 1 rỗng còn bước 2 có nội dung: xác nhận lại kết luận cũ — trường summary ở result KHÔNG phải chỗ chứa tóm tắt. Đây là bẫy khiến người kiểm dễ báo oan \"AI không tóm tắt\"\n    - Nếu bước 1 có nội dung: hành vi đã đổi, cập nhật API-MAP.md §7.2",
+  expectedResult: "1. Ghi lại giá trị thực tế của transcription.summary\n2. structured-brief trả về y_chinh, quyet_dinh, nguoi_phat_bieu khác rỗng\n    - Nếu bước 1 rỗng còn bước 2 có nội dung: xác nhận lại kết luận cũ — trường summary ở result KHÔNG phải chỗ chứa tóm tắt. Đây là bẫy khiến người kiểm dễ báo oan \"AI không tóm tắt\"\n    - Nếu bước 1 có nội dung: hành vi đã đổi, cập nhật ../../docs/API-MAP.md §7.2",
 },
 
 {
@@ -292,7 +292,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Tenant có sẵn ít nhất 1 task ở trạng thái completed (2026-08-19 ghi nhận 30 task)",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/processing/tasks?Status=abcxyz",
-  expectedResult: "1. Ghi lại hành vi:\n    - 200 với danh sách rỗng → bộ lọc hiểu là \"không khớp gì\"\n    - 4xx kèm danh sách giá trị hợp lệ → tốt nhất, đóng một phần Q-MYM-33\n    - 200 trả TOÀN BỘ task → bộ lọc bị bỏ qua khi giá trị lạ; hệ khách lọc sai mà tưởng đúng. Ghi rõ\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại hành vi:\n    - 200 với danh sách rỗng → bộ lọc hiểu là \"không khớp gì\"\n    - 4xx kèm danh sách giá trị hợp lệ → tốt nhất, đóng một phần Q-MYM-33\n    - 200 trả TOÀN BỘ task → bộ lọc bị bỏ qua khi giá trị lạ; hệ khách lọc sai mà tưởng đúng. Ghi rõ\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -452,6 +452,6 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Biết một chuỗi chỉ xuất hiện trong meeting_title của task đã failed",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/processing/tasks?Status=completed&Search=<chuỗi chỉ có ở task failed>&MaxResultCount=20",
-  expectedResult: "1. Phản hồi:\n    - Mã 200, thân JSON\n    - items là mảng rỗng — hai bộ lọc phải AND với nhau\n    - Nếu trả về task failed: bộ lọc Status bị bỏ qua khi có Search\n    - Nếu trả về task completed không khớp Search: bộ lọc Search bị bỏ qua\n      Cả hai đều là lỗi thật — hệ khách lọc sai mà tưởng đúng\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Phản hồi:\n    - Mã 200, thân JSON\n    - items là mảng rỗng — hai bộ lọc phải AND với nhau\n    - Nếu trả về task failed: bộ lọc Status bị bỏ qua khi có Search\n    - Nếu trả về task completed không khớp Search: bộ lọc Search bị bỏ qua\n      Cả hai đều là lỗi thật — hệ khách lọc sai mà tưởng đúng\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 ];

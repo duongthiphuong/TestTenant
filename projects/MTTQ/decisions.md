@@ -403,7 +403,7 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Bị thay một phần:** mục 4 (Q14) và mục 5 (Q13) bị `D-20` (07/10 ~13:44, sau quyết định này) thay: màn đăng nhập không kiểm định dạng, sai định dạng chỉ báo câu chung; luật SĐT 10 chữ số chỉ áp ở màn đăng ký
 
 ### D-28 · Phân quyền INT-02: BA trả lời file câu hỏi 06/10 (`Q-MTTQ-143…162`, `Q-MTTQ-96`)
-- **Chốt:** 2026-10-07 · BA trả lời `cau-hoi-BA-phan-quyen-20261006.xlsx` (cột «BA chốt», 21/22 câu; Q-MTTQ-163 đã đóng ở D-26) + QA chốt cách hiểu các câu còn mơ hồ (07/10 ~11:40)
+- **Chốt:** 2026-10-07 · BA trả lời `docs/phanquyen/cau-hoi-BA-phan-quyen-20261006.xlsx` (cột «BA chốt», 21/22 câu; Q-MTTQ-163 đã đóng ở D-26) + QA chốt cách hiểu các câu còn mơ hồ (07/10 ~11:40)
 - **Kết luận BA:**
   1. `Q-143`, `Q-154`: ADMIN_HDND chỉ quản trị tài khoản khối HĐND, ADMIN_UBND chỉ khối UBND; **không** tạo/gán được ADMIN_SUPER (UAT 03/10 gán được → nếu đo lại vẫn gán được là lỗi)
   2. `Q-144`: Danh mục chỉ ADMIN_SUPER. `Q-145`: Tin tức/CMS cho cả 3 vai quản trị (chức năng dev tự thêm); vai nghiệp vụ và Viewer không vào
@@ -428,7 +428,7 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Cổng bug (QA 07/10):** xác nhận bug `INT02_275` (L-65), `086/087` (L-66), `045` (L-67), `100/102` (L-68) — ghi `defects/BUG-LIST.md`, **chưa log ADO** theo QA. `286/288` và `290/292` chưa phải bug: hỏi lại BA (`Q-MTTQ-166`, `Q-MTTQ-167`)
 - **INT02_310 (QA 07/10):** chỉ kiểm «Ban dân chủ tạo được hồ sơ thủ công» (Q-96); phạm vi dữ liệu của Ban mở `Q-MTTQ-165`. Lượt `202610071314-d23`: form tạo của Ban tỉnh báo «Không có đơn vị nào có địa bàn trong phạm vi» → QA chốt `Blocked` (DATA), QA kiểm cấu hình địa bàn đơn vị Ban
 ### D-29 · INT-07 hủy tiếp nhận: đóng phần chính `Q-MTTQ-108`, `Q-MTTQ-113` bằng câu BA trả lời `Q-MTTQ-160`
-- **Chốt:** 2026-10-07 · BA trả lời `Q-MTTQ-160` trong `cau-hoi-BA-phan-quyen-20261006.xlsx`, nguyên văn: «Chỉ để ở bước 2 - Sau MTTQ tiếp nhận. Hủy xong thì ở trạng thái Hủy tiếp nhận. Nhưng vẫn cho phép tiếp nhận lại» · QA duyệt dùng câu này đóng Q-108/Q-113 (07/10 ~13:00)
+- **Chốt:** 2026-10-07 · BA trả lời `Q-MTTQ-160` trong `docs/phanquyen/cau-hoi-BA-phan-quyen-20261006.xlsx`, nguyên văn: «Chỉ để ở bước 2 - Sau MTTQ tiếp nhận. Hủy xong thì ở trạng thái Hủy tiếp nhận. Nhưng vẫn cho phép tiếp nhận lại» · QA duyệt dùng câu này đóng Q-108/Q-113 (07/10 ~13:00)
 - **Kết luận:**
   1. `Q-108`: «hủy mềm» = **đổi trạng thái** sang «Hủy tiếp nhận» (`CANCELLED`), không chuyển vào «Xem hồ sơ đã xóa» — khớp quan sát UAT 02/10 (`results/huy-ho-so/202610020943/`)
   2. `Q-113`: hồ sơ đã hủy **được tiếp nhận lại**

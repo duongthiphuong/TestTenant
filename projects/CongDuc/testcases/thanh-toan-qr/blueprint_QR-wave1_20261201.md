@@ -163,7 +163,7 @@ FEATURE: Thanh toán QR (bán vé + công đức + mock)     dự kiến ~78 TC 
 |---|---|---|
 | A | **Hoãn full checklist 2.1** cho name/place/note (giữ EP + XSS + 1 happy) | Thiếu MIN/MAX → hàng loạt ⚠ HỎI QA; wave tập trung QR |
 | B | **Gộp 5 purpose** còn lại thành 1 case «mỗi purpose tạo được QR» (loop) hoặc 5 case P2 | Giảm phình số |
-| C | **Không gen** case pháp lý % TT 04 / nhiều quỹ | NOTES-GEN-RUN + D-08 |
+| C | **Không gen** case pháp lý % TT 04 / nhiều quỹ | Docs/NOTES-GEN-RUN + D-08 |
 | D | **Mock lỗi** chỉ 4 nhánh README đã liệt kê; không bịa thêm Settings | K-01 |
 | E | Sheet workbook: `Cong-duc-QR` · `Mua-ve-QR` · `Mock-VTB` · `Admin-smoke` | 1 file `testcase_CongDuc.xlsx` |
 

@@ -33,4 +33,4 @@ Các kịch bản chưa đạt yêu cầu (STT 3, 4, 5) đã được phân tíc
 - **STT 4 (Tạo đề thi bằng AI):** Đã sửa mật khẩu format `<>` trong `account.md`, smoke test 1 CCU đạt **PASS 100%** (3/3 checks đạt, lỗi HTTP 0.00%). Xác định ràng buộc nghiệp vụ quota tối đa 1 đề/24h từ backend AI.
 - **STT 5 (Cấu hình giao diện SiteLayout):** Đã sửa lỗi parser form tĩnh, hỗ trợ động đa cấp học (`SiteLayout`, `TieuHocSiteLayout`), loại bỏ tenant lỗi 403 `th1huulung`. Chạy lại 1 CCU & 4 CCU đạt **PASS 100%** (28/28 checks đạt, lỗi HTTP 0.00%).
 
-Chi tiết xem báo cáo: [PORTAL-PERF-RECHECK-20261026.md](PORTAL-PERF-RECHECK-20261026.md) và [BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md](../../docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md).
+Chi tiết xem báo cáo: [PORTAL-PERF-RECHECK-20261026.md](PORTAL-PERF-RECHECK-20261026.md) và [reports/performance/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md](../../reports/performance/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md).

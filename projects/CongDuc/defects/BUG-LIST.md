@@ -365,7 +365,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 <!-- L-25 / ADO #9133 — ĐÓNG 2026-12-15: VERIFIED + regression tất cả vòng SẠCH (results/verify-rft-20261215 · results/regression-rft-verified-20261215). -->
 
-<!-- Nguồn: Dev audit 2026-12-09 (audit-congduc-qc-20261209/index.html) — CD-001..CD-023 -->
+<!-- Nguồn: Dev audit 2026-12-09 (reports/audit-congduc-qc-20261209/index.html) — CD-001..CD-023 -->
 
 ### L-26 · [Tìm kiếm] Tìm kiếm chung (/tim-kiem) không trả về kết quả nào — *(severity: Cao)*
 
@@ -375,7 +375,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Luôn hiện «Không tìm thấy nội dung phù hợp.» trong khi ô tìm trong trang Tin tức trả về 5 bài.
 
-**Case:** `DEV-AUDIT-CD-001` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-search-compare.png` · **Chạy lại:** `/tim-kiem?query=Tam%20Thanh` trên Product
+**Case:** `DEV-AUDIT-CD-001` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-search-compare.png` · **Chạy lại:** `/tim-kiem?query=Tam%20Thanh` trên Product
 
 **ADO:** Chưa log ADO
 
@@ -389,7 +389,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Trả `HTTP/1.1 502 Bad Gateway` (`Server: Pingora`), body rỗng (lặp lại 3 lần đều 502). Production `quanlyditich.qchub.vn` cũng bị tương tự.
 
-**Case:** `DEV-AUDIT-CD-002` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-http-502.png` · **Chạy lại:** `curl -I http://congduc-qc.qchub.vn/`
+**Case:** `DEV-AUDIT-CD-002` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-http-502.png` · **Chạy lại:** `curl -I http://congduc-qc.qchub.vn/`
 
 **ADO:** Chưa log ADO
 
@@ -403,7 +403,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Hiển thị «THG 47 · 08» và «THG 30 · 10» — dùng sai format `mm` (phút) thay vì `MM` (tháng).
 
-**Case:** `DEV-AUDIT-CD-003` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-thg-month.png` · **Chạy lại:** `/tin-tuc` trên Product
+**Case:** `DEV-AUDIT-CD-003` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-thg-month.png` · **Chạy lại:** `/tin-tuc` trên Product
 
 **ADO:** Chưa log ADO
 
@@ -417,7 +417,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Trang 1: 08/12/2026, 10/03/2026, 20/02/2026, 15/01/2026, 05/01/2026, **20/04/2025, 26/02/2026**; trang 2 lại có 20/11/2025 và 12/08/2025 (mới hơn 20/04/2025). Sắp xếp «Cũ nhất» thì đúng.
 
-**Case:** `DEV-AUDIT-CD-004` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-sort-newest.png` · **Chạy lại:** `/tin-tuc` trên Product
+**Case:** `DEV-AUDIT-CD-004` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-sort-newest.png` · **Chạy lại:** `/tin-tuc` trên Product
 
 **ADO:** Chưa log ADO
 
@@ -431,7 +431,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Client vẫn gửi `POST /tiep-nhan-cong-duc/cong-duc/create` với `donorPhone="abc"`, `donorEmail` sai, `amount=99999999999999`, tên 610 ký tự / chứa HTML; `captchaToken` luôn rỗng. (Chỉ chặn tên trống và số tiền < 10.000đ.)
 
-**Case:** `DEV-AUDIT-CD-005` · **Liên quan:** L-25 (#9133) phía CTV · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-donation-payload.png`
+**Case:** `DEV-AUDIT-CD-005` · **Liên quan:** L-25 (#9133) phía CTV · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-donation-payload.png`
 
 **ADO:** Chưa log ADO
 
@@ -445,7 +445,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Trang chủ chỉ có HSTS; thiếu CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Trang chủ hiển thị đầy đủ trong iframe bên thứ ba (chỉ `/login` có `X-Frame-Options: SAMEORIGIN`). Production `quanlyditich.qchub.vn` cũng bị tương tự.
 
-**Case:** `DEV-AUDIT-CD-006` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-clickjacking-iframe.png`
+**Case:** `DEV-AUDIT-CD-006` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-clickjacking-iframe.png`
 
 **ADO:** Chưa log ADO
 
@@ -459,7 +459,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** «Chưa có di tích phù hợp.» ở cả `/di-tich` và `/ban-do`; trang chủ hiện «Bản đồ đang cập nhật». Production `quanlyditich.qchub.vn` cũng trống.
 
-**Case:** `DEV-AUDIT-CD-007` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-ditich-empty.png`, `CD-bando-empty.png`
+**Case:** `DEV-AUDIT-CD-007` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-ditich-empty.png`, `CD-bando-empty.png`
 
 **ADO:** Chưa log ADO
 
@@ -473,7 +473,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Số dư, tổng thu, tổng chi đều «—»; «0 khoản thu»; «Chưa có kỳ thu chi đã chốt.» gây mâu thuẫn với Bảng vàng.
 
-**Case:** `DEV-AUDIT-CD-008` · **Liên quan:** L-18 (#9117) · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-thuchi-vs-bangvang.png`
+**Case:** `DEV-AUDIT-CD-008` · **Liên quan:** L-18 (#9117) · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-thuchi-vs-bangvang.png`
 
 **ADO:** Chưa log ADO
 
@@ -487,7 +487,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Cả hai link dẫn về `/lien-he`; trang hiện «Điện thoại: Đang cập nhật», «Email: Đang cập nhật», «Chưa có kênh kết nối trực tuyến.»
 
-**Case:** `DEV-AUDIT-CD-009` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-lienhe-dangcapnhat.png`
+**Case:** `DEV-AUDIT-CD-009` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-lienhe-dangcapnhat.png`
 
 **ADO:** Chưa log ADO
 
@@ -501,7 +501,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** H1 là «Giới thiệu di tích», mô tả chung chung của sản phẩm; khối ảnh slide chỉ có icon placeholder kèm chữ «Ngôi chùa trong lòng núi đá».
 
-**Case:** `DEV-AUDIT-CD-010` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-hero-placeholder.png`
+**Case:** `DEV-AUDIT-CD-010` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-hero-placeholder.png`
 
 **ADO:** Chưa log ADO
 
@@ -515,7 +515,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** HTTP 404 với body rỗng (0 byte) → trình duyệt hiện trang trắng; trên mobile bố cục 980px do không có thẻ viewport.
 
-**Case:** `DEV-AUDIT-CD-011` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-404-blank.png`
+**Case:** `DEV-AUDIT-CD-011` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-404-blank.png`
 
 **ADO:** Chưa log ADO
 
@@ -529,7 +529,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** «Công khai thu chi» và «Liên hệ» rơi xuống dòng 2, căn lệch hai đầu.
 
-**Case:** `DEV-AUDIT-CD-012` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-tablet-nav-wrap.png`
+**Case:** `DEV-AUDIT-CD-012` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-tablet-nav-wrap.png`
 
 **ADO:** Chưa log ADO
 
@@ -543,7 +543,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Link footer cao 18px, breadcrumb 19px, nhãn chuyên mục «LỄ HỘI» 15px, link top bar 16px (tablet), «← Về trang chủ» 16px.
 
-**Case:** `DEV-AUDIT-CD-013` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-mobile-tap-footer.png`, `CD-mobile-tap-breadcrumb.png`
+**Case:** `DEV-AUDIT-CD-013` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-mobile-tap-footer.png`, `CD-mobile-tap-breadcrumb.png`
 
 **ADO:** Chưa log ADO
 
@@ -557,7 +557,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** «lượt công đức đã ghi nhận» 10px, địa chỉ người công đức 10,8px, nhãn «Tất cả» 10,4px, «Bản đồ đang cập nhật» 11px.
 
-**Case:** `DEV-AUDIT-CD-014` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-mobile-tiny-text.png`
+**Case:** `DEV-AUDIT-CD-014` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-mobile-tiny-text.png`
 
 **ADO:** Chưa log ADO
 
@@ -571,7 +571,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** TTFB 0,83–1,34s ở mọi trang; trang chủ 32 request ~1,4 MB, load ~2,6–3,3s; `merit-banner-1440.webp` 813 KB, `donor-board-frame.png` 254 KB.
 
-**Case:** `DEV-AUDIT-CD-015` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-perf.png`
+**Case:** `DEV-AUDIT-CD-015` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-perf.png`
 
 **ADO:** Chưa log ADO
 
@@ -585,7 +585,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** `__orchantiforgery_…` có `HttpOnly`, `SameSite=Strict` nhưng thiếu `Secure`.
 
-**Case:** `DEV-AUDIT-CD-016` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-headers.png`
+**Case:** `DEV-AUDIT-CD-016` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-headers.png`
 
 **ADO:** Chưa log ADO
 
@@ -599,7 +599,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** `strict-transport-security: max-age=2592000` (30 ngày).
 
-**Case:** `DEV-AUDIT-CD-017` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-headers.png`
+**Case:** `DEV-AUDIT-CD-017` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-headers.png`
 
 **ADO:** Chưa log ADO
 
@@ -613,7 +613,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** `robots.txt`, `sitemap.xml`, `favicon.ico` đều 404; mọi trang (kể cả bài viết) cùng title «Công Đức QC»; `/cong-duc`, `/bang-vang`, `/cong-khai-thu-chi` không có `<h1>`.
 
-**Case:** `DEV-AUDIT-CD-018` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-seo.png`
+**Case:** `DEV-AUDIT-CD-018` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-seo.png`
 
 **ADO:** Chưa log ADO
 
@@ -627,7 +627,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** 20.800 lượt (1.040 trang) cùng ngày 08/12/2026 với nhiều tên lặp lại ngay trang 1; trang chủ ghi «20.800», `/bang-vang` ghi «20800».
 
-**Case:** `DEV-AUDIT-CD-019` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-bangvang-duplicates.png`
+**Case:** `DEV-AUDIT-CD-019` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-bangvang-duplicates.png`
 
 **ADO:** Chưa log ADO
 
@@ -641,7 +641,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** Tiêu đề «Công đức trực tuyến» xuất hiện 2 lần (khối QR tĩnh + form); trang chủ có mức `50.000`, `/cong-duc` thì không.
 
-**Case:** `DEV-AUDIT-CD-020` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-congduc-duplicate-heading.png`
+**Case:** `DEV-AUDIT-CD-020` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-congduc-duplicate-heading.png`
 
 **ADO:** Chưa log ADO
 
@@ -655,7 +655,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** `notAfter=Jan 15 23:59:59 2027 GMT` (Sectigo DV R36). TLS 1.0/1.1 bị từ chối, TLS 1.2/1.3 OK.
 
-**Case:** `DEV-AUDIT-CD-021` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-tls-oidc.png`
+**Case:** `DEV-AUDIT-CD-021` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-tls-oidc.png`
 
 **ADO:** Chưa log ADO
 
@@ -669,7 +669,7 @@ Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `htt
 
 **Thực tế:** `code_challenge_methods_supported: ["plain","S256"]`; HTTP 502 kèm header `Server: Pingora`.
 
-**Case:** `DEV-AUDIT-CD-022` · **Bằng chứng:** `audit-congduc-qc-20261209/shots/evidence/CD-tls-oidc.png`
+**Case:** `DEV-AUDIT-CD-022` · **Bằng chứng:** `reports/audit-congduc-qc-20261209/shots/evidence/CD-tls-oidc.png`
 
 **ADO:** Chưa log ADO
 

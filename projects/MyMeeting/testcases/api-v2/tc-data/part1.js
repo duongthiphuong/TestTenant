@@ -72,7 +72,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)",
   steps: "1. Gửi GET https://mymeeting.vn:8443/api/v2/finetune/settings kèm token của user_QC",
-  expectedResult: "1. Mã 403\n    - user_QC không có quyền finetune (decisions.md D-06)\n    - Backend phân biệt đúng \"thiếu quyền\" với \"không tồn tại\"\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)",
+  expectedResult: "1. Mã 403\n    - user_QC không có quyền finetune (decisions.md D-06)\n    - Backend phân biệt đúng \"thiếu quyền\" với \"không tồn tại\"\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)",
 },
 
 {
@@ -82,7 +82,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)",
   steps: "1. Gửi GET https://mymeeting.vn:8443/api/v2/khong-ton-tai-abc kèm token hợp lệ",
-  expectedResult: "1. Mã 404\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)",
+  expectedResult: "1. Mã 404\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)",
 },
 
 {
@@ -90,9 +90,9 @@ module.exports = [
   id: "MM_API_09",
   caseName: "R4 · Cổng 443 + đường dẫn không tồn tại: hiện trả 200 kèm HTML (ứng viên bug #8) [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (API-MAP.md §8)",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19: cổng 443 trả 200 + HTML của SPA (../../docs/API-MAP.md §8)",
   steps: "1. Gửi GET https://mymeeting.vn/api/v2/khong-ton-tai-abc kèm token hợp lệ",
-  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại API-MAP.md §8 và BUG-LIST mục 8\n    - Mã 401 hoặc 403 (kể cả thân rỗng) → cấu hình cổng đã đổi so mốc 19/08 (recheck 22/08: **401**). Bug #8 không còn 200+HTML; ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Kết quả khác các nhánh trên → ghi rõ và xem lại mọi kết luận cũ (E-04)",
+  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn\n    - Mã 404 và Content-Type JSON → dev đã sửa; cập nhật lại ../../docs/API-MAP.md §8 và BUG-LIST mục 8\n    - Mã 401 hoặc 403 (kể cả thân rỗng) → cấu hình cổng đã đổi so mốc 19/08 (recheck 22/08: **401**). Bug #8 không còn 200+HTML; ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Kết quả khác các nhánh trên → ghi rõ và xem lại mọi kết luận cũ (E-04)",
 },
 
 {
@@ -100,9 +100,9 @@ module.exports = [
   id: "MM_API_10",
   caseName: "R5 · Cổng 443 + thiếu quyền (finetune/settings): hiện nuốt 403 thành 200 kèm HTML (ứng viên bug #8) [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19 (API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Mốc đo 2026-08-19 (../../docs/API-MAP.md §8): cổng 8443 trả 403, còn cổng 443 trả 200 + HTML",
   steps: "1. Gửi GET https://mymeeting.vn/api/v2/finetune/settings kèm token user_QC",
-  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK\n    - Mã 403 (kể cả thân rỗng) → proxy cổng 443 **không còn nuốt 403 thành 200+HTML** (recheck 22/08). Cập nhật BUG-LIST #8 · API-MAP.md §8. Ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Mã 403 và Content-Type JSON đầy đủ → hành vi lý tưởng\n    - Đối chiếu với MM_API_07 (cùng đường dẫn, cổng 8443): hai cổng cùng mã 403 là kỳ vọng sau khi sửa bug #8",
+  expectedResult: "1. Ghi nhận HIỆN TRẠNG, không phải kỳ vọng đúng:\n    - Mã 200 và Content-Type \"text/html\" → khớp mốc 2026-08-19, ứng viên bug #8 vẫn còn. Đây là ô NẶNG NHẤT của bảng: hệ khách bị từ chối quyền nhưng nhận 200 OK\n    - Mã 403 (kể cả thân rỗng) → proxy cổng 443 **không còn nuốt 403 thành 200+HTML** (recheck 22/08). Cập nhật BUG-LIST #8 · ../../docs/API-MAP.md §8. Ghi sàn 4xx rỗng riêng (Q-MYM-38)\n    - Mã 403 và Content-Type JSON đầy đủ → hành vi lý tưởng\n    - Đối chiếu với MM_API_07 (cùng đường dẫn, cổng 8443): hai cổng cùng mã 403 là kỳ vọng sau khi sửa bug #8",
 },
 
 {
@@ -120,7 +120,7 @@ module.exports = [
   id: "MM_API_12",
   caseName: "Token của tenant khác không đọc được dữ liệu tenant hiện tại [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⚠ CHẶN: chưa có tài khoản ở tenant khác (Q-MYM-06) — case này ghi BLOCKED cho tới khi có\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần token thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⚠ CHẶN: chưa có tài khoản ở tenant khác (Q-MYM-06) — case này ghi BLOCKED cho tới khi có\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần token thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
   steps: "0. Lấy token bằng user_DEV, gửi GET {{authUrl}}/api/permissions/user-permissions và GET {{baseUrl}}/api/v2/processing/tasks; so danh sách task với danh sách của user_QC\n1. Lấy token bằng tài khoản thuộc tenant B\n2. Gửi GET {{baseUrl}}/api/v2/processing/tasks kèm token tenant B\n3. Đối chiếu danh sách trả về với danh sách của tenant A",
   expectedResult: "0. Phân nhánh:\n    - Hai danh sách task KHÁC nhau hoàn toàn → user_DEV ở tenant khác, case CHẠY ĐƯỢC, gỡ cờ BLOCKED và đóng một nửa Q-MYM-06\n    - Hai danh sách GIỐNG nhau → cùng tenant, case vẫn BLOCKED, nhưng ghi rõ đã kiểm chứ không phải phỏng đoán\n2. Mã 200\n3. Danh sách KHÔNG chứa task nào của tenant A — không rò rỉ chéo tenant",
 },
@@ -192,7 +192,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/sessions với \"participants\":[]",
-  expectedResult: "1. Ghi lại mã và thân phản hồi:\n    - Nếu 200: phiên tạo được không có người dự — ghi nhận, vì việc gán tên người nói về sau dựa vào danh sách này\n    - Nếu 4xx: thân phải là JSON, ghi lại mã\n    - Spec không đánh dấu trường này bắt buộc → không chấm đạt/không đạt, chỉ ghi nhận (Q-MYM-33)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại mã và thân phản hồi:\n    - Nếu 200: phiên tạo được không có người dự — ghi nhận, vì việc gán tên người nói về sau dựa vào danh sách này\n    - Nếu 4xx: thân phải là JSON, ghi lại mã\n    - Spec không đánh dấu trường này bắt buộc → không chấm đạt/không đạt, chỉ ghi nhận (Q-MYM-33)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -202,7 +202,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/sessions với \"participants\":[{\"title\":\"Chủ trì\",\"role\":\"chairman\"}]",
-  expectedResult: "1. Phản hồi là JSON. Ghi lại mã:\n    - Nếu 200: kiểm tra phần tử participants trả về có \"name\" là null hay chuỗi rỗng — ghi lại giá trị thật\n    - Nếu 4xx: ghi lại mã và thông báo\n    - Không chấm đạt/không đạt vì spec không đánh dấu bắt buộc (Q-MYM-33)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Phản hồi là JSON. Ghi lại mã:\n    - Nếu 200: kiểm tra phần tử participants trả về có \"name\" là null hay chuỗi rỗng — ghi lại giá trị thật\n    - Nếu 4xx: ghi lại mã và thông báo\n    - Không chấm đạt/không đạt vì spec không đánh dấu bắt buộc (Q-MYM-33)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -212,7 +212,7 @@ module.exports = [
   priority: "Low",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/sessions với \"participants\":[{\"name\":\"Người dự A\",\"title\":\"Chủ trì\",\"role\":\"abcxyz\"}]",
-  expectedResult: "1. Ghi lại mã và giá trị \"role\" trả về:\n    - Spec không có danh sách role hợp lệ (enum rỗng) nên KHÔNG kết luận đúng/sai\n    - Nếu hệ chấp nhận nguyên \"abcxyz\" → ghi nhận là không kiểm tra role, đưa vào Q-MYM-33\n    - Nếu từ chối → ghi lại danh sách role hợp lệ nếu thông báo có nêu\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại mã và giá trị \"role\" trả về:\n    - Spec không có danh sách role hợp lệ (enum rỗng) nên KHÔNG kết luận đúng/sai\n    - Nếu hệ chấp nhận nguyên \"abcxyz\" → ghi nhận là không kiểm tra role, đưa vào Q-MYM-33\n    - Nếu từ chối → ghi lại danh sách role hợp lệ nếu thông báo có nêu\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -232,7 +232,7 @@ module.exports = [
   priority: "Low",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/sessions với \"content_list\":[]",
-  expectedResult: "1. Ghi lại mã và thân phản hồi JSON. Không chấm đạt/không đạt — spec không đánh dấu bắt buộc\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại mã và thân phản hồi JSON. Không chấm đạt/không đạt — spec không đánh dấu bắt buộc\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -252,7 +252,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/sessions với \"expected_start_time\":\"2026-08-21T10:00:00Z\" và \"expected_end_time\":\"2026-08-21T08:00:00Z\"",
-  expectedResult: "1. Phản hồi là JSON. Ghi lại mã:\n    - Nếu 4xx: đúng như mong đợi, ghi lại mã và thông báo\n    - Nếu 200: hệ chấp nhận phiên có thời gian ngược — ghi nhận, đưa vào Q-MYM-33 vì spec không nêu ràng buộc này\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Phản hồi là JSON. Ghi lại mã:\n    - Nếu 4xx: đúng như mong đợi, ghi lại mã và thông báo\n    - Nếu 200: hệ chấp nhận phiên có thời gian ngược — ghi nhận, đưa vào Q-MYM-33 vì spec không nêu ràng buộc này\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -412,7 +412,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/sessions/00000000-0000-0000-0000-000000000000",
-  expectedResult: "1. Phản hồi:\n    - Mã 404\n    - Thân là JSON, không phải HTML (đối chiếu với ứng viên bug #8)\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
+  expectedResult: "1. Phản hồi:\n    - Mã 404\n    - Thân là JSON, không phải HTML (đối chiếu với ứng viên bug #8)\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
 },
 
 {
@@ -430,7 +430,7 @@ module.exports = [
   id: "MM_API_43",
   caseName: "Đọc chi tiết phiên bằng sessionId thuộc tenant khác [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⚠ CHẶN: cần sessionId của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần sessionId thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant)\n- ⚠ CHẶN: cần sessionId của tenant khác (Q-MYM-06) — ghi BLOCKED nếu chưa có\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần sessionId thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
   steps: "0. Lấy token bằng user_DEV, gửi GET {{authUrl}}/api/permissions/user-permissions và GET {{baseUrl}}/api/v2/processing/tasks; so danh sách task với danh sách của user_QC\n1. Gửi GET {{baseUrl}}/api/v2/sessions/{sessionId của tenant khác} kèm token user_QC",
   expectedResult: "0. Phân nhánh:\n    - Hai danh sách task KHÁC nhau hoàn toàn → user_DEV ở tenant khác, case CHẠY ĐƯỢC, gỡ cờ BLOCKED và đóng một nửa Q-MYM-06\n    - Hai danh sách GIỐNG nhau → cùng tenant, case vẫn BLOCKED, nhưng ghi rõ đã kiểm chứ không phải phỏng đoán\n1. Mã 403 hoặc 404 — KHÔNG được trả 200 kèm dữ liệu\n    - Đây là case rò rỉ chéo tenant; trả 200 là lỗi nghiêm trọng, ghi rõ dữ liệu đọc được",
 },

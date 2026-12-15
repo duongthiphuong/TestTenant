@@ -6,7 +6,7 @@
 | Workspace Postman | **`QC - Test API`** — workspace riêng cho việc test của kho này<br>`id b26a5f92-b2ca-4457-b1f0-b023a3d1c09a` |
 | Collection | `MyMeeting - Boc bang cuoc hop`<br>`uid 36531050-3d9e3534-44ad-4b81-a65f-2754bb47bd32` |
 | Environment | `MyMeeting - dien tay (KHONG commit)`<br>`uid 36531050-433c1b8a-5d42-4489-ae04-70b549dbcf91` |
-| Dựng ngày | 2026-08-19, từ lượt dò ở [`../../API-MAP.md`](../../API-MAP.md) |
+| Dựng ngày | 2026-08-19, từ lượt dò ở [`../../docs/API-MAP.md`](../../docs/API-MAP.md) |
 
 > Bản đầu tiên nằm ở workspace *My Workspace* (lẫn với 10 collection mẫu từ 2024) đã **xoá** —
 > chuyển sang workspace riêng ngày 2026-08-19.
@@ -40,7 +40,7 @@ Cổng 443 (`mymeeting.vn`) trả **`200 OK` + HTML của SPA** cho mọi đư�
 kể cả khi backend đáng lẽ trả `403` hoặc `404`. Case chỉ assert mã trạng thái sẽ **PASS trên một
 endpoint không hề tồn tại**. Guard nằm ở **cấp collection** nên chạy sau mọi request.
 
-Chi tiết kèm bảng đối chứng: [`../../API-MAP.md`](../../API-MAP.md) §8.
+Chi tiết kèm bảng đối chứng: [`../../docs/API-MAP.md`](../../docs/API-MAP.md) §8.
 
 **Một ngoại lệ có chủ ý:** `03 · Tải biên bản .docx` trả file `.docx`, nên guard sẽ báo fail ở đúng
 request đó. Giữ nguyên — nó nhắc người chạy rằng đây là request duy nhất không trả JSON.
@@ -67,7 +67,7 @@ thẳng file JSON.
 
 ## Đồng nghiệp muốn tự dựng collection thì lấy gì?
 
-**Đừng trông vào `projects/MyMeeting/api-map.mymeeting.json`** — file đó **không nằm trong git**
+**Đừng trông vào `projects/MyMeeting/docs/api-map.mymeeting.json`** — file đó **không nằm trong git**
 (`.gitignore` chặn mọi `api-map.*.json`, vì loại file này thường chứa header auth bắt được từ
 request thật). Nó chỉ tồn tại trên máy người đã dò.
 
@@ -91,7 +91,7 @@ Cách 3 cho ra **471 endpoint** kèm: đường dẫn · method · tham số (t�
 | Thiếu gì | Vì sao quan trọng |
 |---|---|
 | `{version}` là **`v2`** | đường dẫn trong api-definition ghi `api/v{version}/…`, không thay thì gọi hụt |
-| **Schema phản hồi thật** | api-definition chỉ cho **tên lớp** (`TaskStatusResponseDto`), không có cấu trúc. Cấu trúc thật nằm ở `API-MAP.md` §7 |
+| **Schema phản hồi thật** | api-definition chỉ cho **tên lớp** (`TaskStatusResponseDto`), không có cấu trúc. Cấu trúc thật nằm ở `../../docs/API-MAP.md` §7 |
 | **Chuyện hai cổng** | không endpoint nào tự khai rằng qua cổng 443 thì `403`/`404` biến thành `200`+HTML |
 | **Endpoint nào thật sự đi qua được cổng 443** | api-definition liệt kê cả những cái proxy không chuyển tiếp |
 

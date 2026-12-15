@@ -402,6 +402,12 @@ Hoặc:
 - QA `ok` blueprint + A–E; Jordan `tất cả`: tách 1 invalid/case (CD_08/CD_31); tách từng preset (CD_04, CD_27–30); nhóm technique khớp tag (MV_10 → CL); Q-13 → chép nguyên văn UI; purpose default CD_32; mock Settings thiếu control → **Not test**.
 - Workbook: `projects/CongDuc/testcases/testcase_CongDuc.xlsx` (70 TC).
 
+### CongDuc · Tester A W3/W4 Jordan vá muộn (2026-12-15 · Trang)
+- Gen W3/W4 đã skip Jordan; QA `vá đi` = sửa hết #1…#N.
+- **W3:** DTN_11/12 cleanup bắt buộc / cuối chuỗi; DTN_14 không Pass PENDING Q-P03; CNCD_07 không dừng Not test (nhập đủ + H3); MA_15–17 range từ UI attribute; CNCD_12 bàn giao đủ mã·SL·thời điểm·alias; DTN_16 cleanup XSS; MA_18 crash/5xx=Fail, prefix=OBS.
+- **W4:** TN_19 `[ĐÃ GỘP→UI_20]` Not test; TN_20/CMS_23 verify Public remain=0 + BLOCKED ACCOUNT; EMAIL_04 domain theo policy UAT; UI_61 dry_run / không spam POST; CMS_25 không Pass PENDING giờ; BL_10 chỉ bài QA-AUTOTEST-A- + cleanup payload.
+- Script: `testcases/_fix-w3a-jordan-all.mjs`, `_fix-w4a-jordan-all.mjs`.
+
 ### CongDuc · prototype UI gen lại toàn bộ (2026-12-08 · Phuong)
 - Nguồn: artifact Claude export `Docs/ui-prototype/` + `inventory-prototype-20261208.md` (Cổng thông tin + Tiếp nhận CTV; Quản trị 0 artboard).
 - Phạm vi C: sheet wave1 `Cong-duc-QR` / `Mua-ve-QR` → `ARCHIVE_*`; không xóa `Report`.

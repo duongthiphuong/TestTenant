@@ -62,7 +62,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi PUT {{baseUrl}}/api/v2/settings/bien-ban với payload chỉ có thu_ky_ho_ten, bỏ 7 trường còn lại\n2. Gửi GET {{baseUrl}}/api/v2/settings/bien-ban",
-  expectedResult: "2. Ghi lại hành vi — đây là điểm dễ mất dữ liệu nhất của mọi API cấu hình:\n    - 7 trường kia GIỮ NGUYÊN → API xử lý như cập nhật từng phần\n    - 7 trường kia bị XOÁ TRẮNG → API xử lý như thay toàn bộ; hệ khách gửi thiếu trường sẽ mất cấu hình mà không biết. Ghi rõ, đưa vào Q-MYM-32\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì\n    - Nếu 7 trường còn lại bị XOÁ TRẮNG: DỪNG NGAY, khôi phục cấu hình từ bản ghi ở ««««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»4»»»»», đánh dấu ứng viên bug và báo cổng QA (H-02) trước khi chạy tiếp bất kỳ case PUT nào — các case sau đều ghi đè lên cùng bản ghi cấu hình này",
+  expectedResult: "2. Ghi lại hành vi — đây là điểm dễ mất dữ liệu nhất của mọi API cấu hình:\n    - 7 trường kia GIỮ NGUYÊN → API xử lý như cập nhật từng phần\n    - 7 trường kia bị XOÁ TRẮNG → API xử lý như thay toàn bộ; hệ khách gửi thiếu trường sẽ mất cấu hình mà không biết. Ghi rõ, đưa vào Q-MYM-32\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì\n    - Nếu 7 trường còn lại bị XOÁ TRẮNG: DỪNG NGAY, khôi phục cấu hình từ bản ghi ở ««««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»4»»»»», đánh dấu ứng viên bug và báo cổng QA (H-02) trước khi chạy tiếp bất kỳ case PUT nào — các case sau đều ghi đè lên cùng bản ghi cấu hình này",
 },
 
 {
@@ -72,7 +72,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi PUT {{baseUrl}}/api/v2/settings/bien-ban với thu_ky_ho_ten=\"\"\n2. Gửi GET {{baseUrl}}/api/v2/settings/bien-ban",
-  expectedResult: "2. Ghi lại: hệ nhận chuỗi rỗng, hay từ chối với mã 4xx\n    - Spec không đánh dấu trường bắt buộc (Q-MYM-33) nên chỉ ghi nhận hành vi\n    - Nếu nhận: kiểm biên bản xuất ra có bị thiếu dòng chữ ký thư ký không\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "2. Ghi lại: hệ nhận chuỗi rỗng, hay từ chối với mã 4xx\n    - Spec không đánh dấu trường bắt buộc (Q-MYM-33) nên chỉ ghi nhận hành vi\n    - Nếu nhận: kiểm biên bản xuất ra có bị thiếu dòng chữ ký thư ký không\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -92,7 +92,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi PUT {{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop với \"options\":[]\n2. Gửi GET {{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop",
-  expectedResult: "2. Ghi lại hành vi:\n    - Nếu nhận: danh mục trống — kiểm tiếp việc tạo phiên/biên bản còn chọn được loại không\n    - Nếu từ chối: ghi lại mã và thông báo\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "2. Ghi lại hành vi:\n    - Nếu nhận: danh mục trống — kiểm tiếp việc tạo phiên/biên bản còn chọn được loại không\n    - Nếu từ chối: ghi lại mã và thông báo\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -102,7 +102,7 @@ module.exports = [
   priority: "Low",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi PUT {{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop với hai phần tử cùng value \"qa_autotest\" nhưng khác label\n2. Gửi GET {{baseUrl}}/api/v2/settings/meeting-loai-cuoc-hop",
-  expectedResult: "2. Ghi lại: hệ chấp nhận cả hai, gộp lại, hay từ chối\n    - Trùng value trong danh mục là nguồn lỗi khi hệ khách ánh xạ loại cuộc họp sang hệ của họ\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "2. Ghi lại: hệ chấp nhận cả hai, gộp lại, hay từ chối\n    - Trùng value trong danh mục là nguồn lỗi khi hệ khách ánh xạ loại cuộc họp sang hệ của họ\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -132,7 +132,7 @@ module.exports = [
   priority: "Low",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi PUT {{baseUrl}}/api/v2/settings/branding với trường màu là \"khong-phai-mau\"",
-  expectedResult: "1. Ghi lại mã:\n    - Kỳ vọng 4xx vì giá trị không phải mã màu\n    - Nếu nhận: giao diện nhúng bên hệ khách sẽ vỡ hiển thị. Ghi rõ\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại mã:\n    - Kỳ vọng 4xx vì giá trị không phải mã màu\n    - Nếu nhận: giao diện nhúng bên hệ khách sẽ vỡ hiển thị. Ghi rõ\n\n★ Sau case: khôi phục lại cấu hình cũ đã ghi ở bước 1 (D-01).\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -142,7 +142,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- user_QC có đủ 18 quyền STTBusiness.* (decisions.md D-06)",
   steps: "1. Gửi GET {{authUrl}}/api/permissions/user-permissions, xác nhận có \"STTBusiness.Settings.Manage\"\n2. Gửi PUT {{baseUrl}}/api/v2/settings/bien-ban với dữ liệu hợp lệ\n3. Gửi GET {{baseUrl}}/api/v2/settings/bien-ban",
-  expectedResult: "1. Danh sách quyền chứa \"STTBusiness.Settings.Manage\"\n2. Phản hồi PUT:\n    - Mã 200 và Content-Type chứa \"application/json\" — KHÔNG được là \"text/html\" (cổng 443 trả 200+HTML cho đường dẫn ngoài danh sách proxy; assert mã trần sẽ PASS oan, API-MAP.md §8)\n    - Thân trả về chứa giá trị vừa gửi\n3. Giá trị đọc lại đúng bằng giá trị đã PUT (D-02: ghi rồi phải đọc lại mới kết luận là đã ghi thật)",
+  expectedResult: "1. Danh sách quyền chứa \"STTBusiness.Settings.Manage\"\n2. Phản hồi PUT:\n    - Mã 200 và Content-Type chứa \"application/json\" — KHÔNG được là \"text/html\" (cổng 443 trả 200+HTML cho đường dẫn ngoài danh sách proxy; assert mã trần sẽ PASS oan, ../../docs/API-MAP.md §8)\n    - Thân trả về chứa giá trị vừa gửi\n3. Giá trị đọc lại đúng bằng giá trị đã PUT (D-02: ghi rồi phải đọc lại mới kết luận là đã ghi thật)",
 },
 
 {
@@ -172,7 +172,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- Đã chạy «««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»1»»»\n- TC này phụ thuộc TC tiền đề nêu trên. Nếu TC tiền đề FAIL hoặc BLOCKED thì TC này ghi BLOCKED, KHÔNG ghi Failed — tránh 1 nguyên nhân bị đếm thành nhiều lỗi (E-05)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/templates với name=\"QA-AUTOTEST Mẫu 1\" (trùng tên)\n2. Gửi GET {{baseUrl}}/api/v2/templates",
-  expectedResult: "2. Ghi lại: danh sách có 1 hay 2 mẫu cùng tên\n    - Nếu cho phép trùng: người dùng chọn mẫu theo tên sẽ không phân biệt được. Ghi nhận\n    - Nếu từ chối: ghi lại mã và thông báo\n\n★ Sau case: xoá mẫu vừa tạo (nếu có)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "2. Ghi lại: danh sách có 1 hay 2 mẫu cùng tên\n    - Nếu cho phép trùng: người dùng chọn mẫu theo tên sẽ không phân biệt được. Ghi nhận\n    - Nếu từ chối: ghi lại mã và thông báo\n\n★ Sau case: xoá mẫu vừa tạo (nếu có)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -182,7 +182,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)",
   steps: "1. Gửi POST {{baseUrl}}/api/v2/templates chỉ có description và system_prompt",
-  expectedResult: "1. Ghi lại mã:\n    - Kỳ vọng 4xx với thân JSON\n    - Nếu 200: kiểm mẫu tạo ra có name là null hay rỗng và hiển thị thế nào trong danh sách\n\n★ Sau case: xoá mẫu vừa tạo (nếu có)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại mã:\n    - Kỳ vọng 4xx với thân JSON\n    - Nếu 200: kiểm mẫu tạo ra có name là null hay rỗng và hiển thị thế nào trong danh sách\n\n★ Sau case: xoá mẫu vừa tạo (nếu có)\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -192,7 +192,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/templates/00000000-0000-0000-0000-000000000000",
-  expectedResult: "1. Mã 404, thân là JSON\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
+  expectedResult: "1. Mã 404, thân là JSON\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
 },
 
 {
@@ -212,7 +212,7 @@ module.exports = [
   priority: "High",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- Đã chạy «««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»6»»»\n- TC này phụ thuộc TC tiền đề nêu trên. Nếu TC tiền đề FAIL hoặc BLOCKED thì TC này ghi BLOCKED, KHÔNG ghi Failed — tránh 1 nguyên nhân bị đếm thành nhiều lỗi (E-05)",
   steps: "1. Gửi DELETE {{baseUrl}}/api/v2/templates/{template_id}\n2. Gửi GET {{baseUrl}}/api/v2/templates\n3. Gửi GET {{baseUrl}}/api/v2/templates/{template_id}",
-  expectedResult: "2. Danh sách KHÔNG còn mẫu vừa xoá\n3. Mã 404 — đọc lại xác nhận đã mất thật (D-02), không phải chỉ ẩn khỏi danh sách\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)",
+  expectedResult: "2. Danh sách KHÔNG còn mẫu vừa xoá\n3. Mã 404 — đọc lại xác nhận đã mất thật (D-02), không phải chỉ ẩn khỏi danh sách\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)",
 },
 
 {
@@ -222,7 +222,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- Đã chạy «««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»7»»»\n- TC này phụ thuộc TC tiền đề nêu trên. Nếu TC tiền đề FAIL hoặc BLOCKED thì TC này ghi BLOCKED, KHÔNG ghi Failed — tránh 1 nguyên nhân bị đếm thành nhiều lỗi (E-05)",
   steps: "1. Gửi DELETE {{baseUrl}}/api/v2/templates/{template_id đã xoá}",
-  expectedResult: "1. Mã 404, thân là JSON\n    - KHÔNG được trả 200 như thể xoá thành công lần nữa\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
+  expectedResult: "1. Mã 404, thân là JSON\n    - KHÔNG được trả 200 như thể xoá thành công lần nữa\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
 },
 
 {
@@ -232,7 +232,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- Đã chạy «««««««««««««««««««««««««««««««««««««««MM_API_102»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»»7»»»\n- TC này phụ thuộc TC tiền đề nêu trên. Nếu TC tiền đề FAIL hoặc BLOCKED thì TC này ghi BLOCKED, KHÔNG ghi Failed — tránh 1 nguyên nhân bị đếm thành nhiều lỗi (E-05)",
   steps: "1. Gửi PUT {{baseUrl}}/api/v2/templates/{template_id đã xoá} với description mới",
-  expectedResult: "1. Mã 404\n    - Nếu 200: mẫu đã xoá vẫn sửa được — dấu hiệu xoá mềm mà API không lọc, cùng dạng với «««MM_API_107»»»\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, API-MAP.md §8)",
+  expectedResult: "1. Mã 404\n    - Nếu 200: mẫu đã xoá vẫn sửa được — dấu hiệu xoá mềm mà API không lọc, cùng dạng với «««MM_API_107»»»\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" — assert mã trạng thái trần sẽ PASS ngay cả khi request rơi vào SPA (Q-MYM-30, ../../docs/API-MAP.md §8)",
 },
 
 {
@@ -242,7 +242,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- Cần một task đã tạo với templateId của mẫu sắp xoá (dùng ««««««««MM_API_102»»»»»»»»)",
   steps: "1. Gửi DELETE {{baseUrl}}/api/v2/templates/{template_id đang dùng}\n2. Gửi GET {{baseUrl}}/api/v2/summary/tasks/{taskId đã dùng mẫu đó}/structured-brief",
-  expectedResult: "1. Ghi lại mã: cho xoá, hay chặn vì đang được dùng\n2. Nếu bước 1 cho xoá: kiểm biên bản của task cũ còn đọc được không, hay hỏng vì mất mẫu tham chiếu. Ghi rõ\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
+  expectedResult: "1. Ghi lại mã: cho xoá, hay chặn vì đang được dùng\n2. Nếu bước 1 cho xoá: kiểm biên bản của task cũ còn đọc được không, hay hỏng vì mất mẫu tham chiếu. Ghi rõ\n★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):\n    - Mã trạng thái KHÔNG thuộc 5xx\n    - Content-Type chứa \"application/json\", KHÔNG phải \"text/html\" (../../docs/API-MAP.md §8)\n    - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ\n    - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì",
 },
 
 {
@@ -250,7 +250,7 @@ module.exports = [
   id: "MM_API_143",
   caseName: "Sửa mẫu thuộc tenant khác [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- ⚠ CHẶN: cần template_id của tenant khác (Q-MYM-06)\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần template_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- ⚠ CHẶN: cần template_id của tenant khác (Q-MYM-06)\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần template_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
   steps: "0. Lấy token bằng user_DEV, gửi GET {{authUrl}}/api/permissions/user-permissions và GET {{baseUrl}}/api/v2/processing/tasks; so danh sách task với danh sách của user_QC\n1. Gửi PUT {{baseUrl}}/api/v2/templates/{template_id của tenant khác}",
   expectedResult: "0. Phân nhánh:\n    - Hai danh sách task KHÁC nhau hoàn toàn → user_DEV ở tenant khác, case CHẠY ĐƯỢC, gỡ cờ BLOCKED và đóng một nửa Q-MYM-06\n    - Hai danh sách GIỐNG nhau → cùng tenant, case vẫn BLOCKED, nhưng ghi rõ đã kiểm chứ không phải phỏng đoán\n1. Mã 403 hoặc 404\n    - Trả 200 là sửa được dữ liệu tenant khác — lỗi nghiêm trọng, dừng batch và báo ngay",
 },
@@ -312,7 +312,7 @@ module.exports = [
   priority: "Medium",
   prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)",
   steps: "1. Gửi GET {{baseUrl}}/api/v2/speakers/00000000-0000-0000-0000-000000000000",
-  expectedResult: "1. Mã 404, thân là JSON\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
+  expectedResult: "1. Mã 404, thân là JSON\n    ★ Về mã 404 ở trên: đây là kỳ vọng CÓ NGUỒN, không phải từ spec — suy từ mốc đo 2026-08-19 trên /processing/status/000…000 (../../docs/API-MAP.md §8). Spec khai 200 cho 40/40 operation.\n    - Content-Type phải chứa \"application/json\", KHÔNG phải \"text/html\" — nếu 200 + HTML thì đang chạm ứng viên bug #8, không phải lỗi của endpoint này\n    - Ghi lại mã thực tế; nếu KHÁC 404 thì ghi vào Q-MYM-32 để chốt bảng mã lỗi với dev",
 },
 
 {
@@ -520,7 +520,7 @@ module.exports = [
   id: "MM_API_170",
   caseName: "Gán hồ sơ người nói của tenant khác cho task của mình [api-friendly]",
   priority: "High",
-  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- ⚠ CHẶN: cần speaker_id của tenant khác (Q-MYM-06)\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần speaker_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
+  prerequisites: "- Đã lấy token qua OAuth2 authorization_code + PKCE (Postman: 00 · Xác thực)\n- Tài khoản: user_QC (quản trị tenant, có quyền STTBusiness.Settings.Manage)\n- Môi trường: **staging**, được mutate (`../decisions.md` D-09). Vẫn phải dọn dữ liệu ngay sau case (`D-01`)\n- ⚠ CHẶN: cần speaker_id của tenant khác (Q-MYM-06)\n- ⚠ CHẶN CÓ ĐIỀU KIỆN: cần speaker_id thuộc tenant KHÁC (Q-MYM-06). Trước khi ghi BLOCKED phải làm bước 0 — đã có user_DEV (dev cấp 2026-08-20, ../../docs/API-MAP.md §9.1) nhưng chưa ai đo nó thuộc tenant nào",
   steps: "0. Lấy token bằng user_DEV, gửi GET {{authUrl}}/api/permissions/user-permissions và GET {{baseUrl}}/api/v2/processing/tasks; so danh sách task với danh sách của user_QC\n1. Gửi PATCH {{baseUrl}}/api/v2/speakers/by-task/{taskId của mình}/{diarizationSpeakerId} với speaker_id của tenant khác",
   expectedResult: "0. Phân nhánh:\n    - Hai danh sách task KHÁC nhau hoàn toàn → user_DEV ở tenant khác, case CHẠY ĐƯỢC, gỡ cờ BLOCKED và đóng một nửa Q-MYM-06\n    - Hai danh sách GIỐNG nhau → cùng tenant, case vẫn BLOCKED, nhưng ghi rõ đã kiểm chứ không phải phỏng đoán\n1. Mã 403 hoặc 404\n    - Trả 200 nghĩa là tên và dấu giọng của người thuộc tenant khác gắn được vào biên bản của mình — rò rỉ dữ liệu cá nhân giữa hai khách hàng. Dừng batch, báo ngay",
 },

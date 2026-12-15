@@ -1,4 +1,4 @@
-﻿# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
+# MTTQ — Hệ thống tiếp nhận và xử lý kiến nghị cử tri (Cao Bằng)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > **README này căn theo hiện trạng tới hết 2026-12-15** (đóng đợt QA import Excel + đối chứng
@@ -103,7 +103,7 @@ cấp (PQ-09.2: xã 20≡20, tỉnh 21≡21; đo lại 06/10 vẫn trùng toàn 
 - `D-31` (RULE-USER-001): `ADMIN_SUPER`, `ADMIN_HDND`, `ADMIN_UBND` đều được tạo tài khoản với **toàn bộ vai trò**, không phân theo khối (Dev Lead xác nhận; runner tại `testcases/phanquyen/chay-user-rule001.mjs`).
 - `D-32` (RULE-PETITION-CANCEL-001): Hồ sơ sau khi «Hủy tiếp nhận» chuyển sang `CANCELLED`, kết thúc luồng, **không có vai trò nào được tiếp nhận lại** (đóng `Q-MTTQ-164`).
 - `D-33` & `D-34`: Nghiệm thu phân quyền theo UI — các thao tác không hiển thị nút/menu trên UI và kiểm tra phím Tab (`INT02_385`) chuyển sang `Skipped` trong đợt này.
-- Ma trận phân quyền chi tiết: xem `phan-quyen-ma-tran-role.md`.
+- Ma trận phân quyền chi tiết: xem `docs/phanquyen/phan-quyen-ma-tran-role.md`.
 
 | Role | Cấp | Việc vai này làm trên hồ sơ |
 |---|---|---|

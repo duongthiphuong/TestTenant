@@ -1,4 +1,4 @@
-﻿# CongDuc — Cổng thông tin / Hạ tầng nội dung đa đơn vị (UAT)
+# CongDuc — Cổng thông tin / Hạ tầng nội dung đa đơn vị (UAT)
 
 > **Đọc trước khi làm bất cứ việc gì trong dự án này** (`K-04`).
 > Nghiệp vụ dưới đây rút từ **quan sát hệ thống UAT / mock** + **thông tin Dev (Minh)**, **chưa có
@@ -171,7 +171,7 @@ Giữ chỗ — **ngoài phạm vi đợt QR**. Chi tiết trạng thái: Q-CONG
 > ⚠ Có **ít nhất 2 URL** phải ghi dấu vân tay báo cáo (`E-02`): CongDuc + mock VietinBank.
 > Chạy nhầm / quên trạng thái kịch bản mock → kết quả thanh toán «hợp lý nhưng sai ngữ cảnh».
 >
-> **Trước gen-testcase / run-tc:** đọc `NOTES-GEN-RUN.md` (domain giữ nguyên + lưu ý TT 04 thu–chi).
+> **Trước gen-testcase / run-tc:** đọc `Docs/NOTES-GEN-RUN.md` (domain giữ nguyên + lưu ý TT 04 thu–chi).
 > CCU chuyển tiền product-QC: `projects/CongDuc/automation/ccu-payment/`.
 
 ---
@@ -196,7 +196,7 @@ Cấu hình auto-pay / kịch bản lỗi trên mock là **cấu hình dùng chu
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
 | `Docs/` | biên bản họp · đặc tả API kiosk · giao việc server |
 | `legal_refs/` | TT 04/2023/TT-BTC — assert pháp lý công đức |
-| `NOTES-GEN-RUN.md` | domain giữ nguyên + lưu ý gen TC / run thu–chi (TT 04) |
+| `Docs/NOTES-GEN-RUN.md` | domain giữ nguyên + lưu ý gen TC / run thu–chi (TT 04) |
 
 ---
 

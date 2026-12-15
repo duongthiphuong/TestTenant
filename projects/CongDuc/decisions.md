@@ -1,4 +1,4 @@
-﻿# Quyết định đã chốt — CongDuc
+# Quyết định đã chốt — CongDuc
 
 Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thuộc `pending/`.
 
@@ -82,7 +82,7 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   - Mock CCU **đa client** — mọi thao tác Pay/Balance/Settings phải chọn Client **Công Đức QC**
   - CCU chuyển tiền gồm hai scenario tuần tự: QR/công đức trên product rồi CK trực tiếp trên sandbox; ramp mặc định 1→5→10 VU; báo cáo OBSERVATION (không SLA)
   - API tạo QR public quan sát trên product-QC: `POST /cong-duc-online/create` (JSON `amount`, `donorName`, …). STK nhận Balance mặc định quan sát: `116002680669`
-- **Ảnh hưởng:** `NOTES-GEN-RUN.md` · `README.md` §6 · fingerprint `E-02` (product URL + sandbox URL + tên Client khi CCU) · tooling `automation/ccu-payment/`
+- **Ảnh hưởng:** `Docs/NOTES-GEN-RUN.md` · `README.md` §6 · fingerprint `E-02` (product URL + sandbox URL + tên Client khi CCU) · tooling `automation/ccu-payment/`
 
 ### D-15 · ADO log bug CongDuc = Portal / Portal Merit
 - **Chốt:** 2026-12-08 · QA (Phuong) — đóng Q-CONGDUC-08

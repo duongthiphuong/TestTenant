@@ -252,7 +252,7 @@ Hiện **không có**, và **không được có** — dự án này không tạ
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) |
 | `docs/tenants/*.xlsx` | danh sách tenant theo cấp — **nguồn target chuẩn** (ETP Lạng Sơn) |
 | `docs/performance-test-inventory.md` | Bảng quản lý kịch bản kiểm thử hiệu năng (SCR-01 đến SCR-11), ngưỡng SLA, endpoint và trạng thái thực thi |
-| `docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md` | Báo cáo tiến độ và tổng hợp kết quả các đợt chạy kiểm thử hiệu năng Portal |
+| `reports/performance/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md` | Báo cáo tiến độ và tổng hợp kết quả các đợt chạy kiểm thử hiệu năng Portal |
 | `perf/results/PORTAL-PERF-*.md` | Báo cáo kết quả các đợt chạy tải (Full Suite 23/10, Recheck 26/10) |
 | `perf/ux-page-load/` · `perf/results/PORTAL-UX-1.5-*` | Đo UX tải trang (1.5) · mới nhất **2026-11-11** ĐẠT 4/4 · còn bản 2026-10-29 |
 | `automation/WAVES.md` · `automation/playwright/` | Wave W0–W4 POM (từ 2026-11) — daily W0; bugreg W4 |

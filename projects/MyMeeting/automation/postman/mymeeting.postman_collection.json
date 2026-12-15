@@ -1,7 +1,7 @@
 {
  "info": {
   "name": "MyMeeting - Boc bang cuoc hop",
-  "description": "# MyMeeting API — /api/v2 (bề mặt dành cho ĐỐI TÁC tích hợp)\n\nHợp đồng chính thức: Swagger dev cấp 2026-08-20 — 29 path / 40 operation.\nBản spec lưu tại `projects/MyMeeting/docs/swagger-v2-tich-hop.json`.\nSổ gốc của collection này: `projects/MyMeeting/automation/postman/mymeeting.postman_collection.json`.\nGhi chép đầy đủ: `projects/MyMeeting/API-MAP.md` — mục 9 là phần hợp đồng tích hợp.\n\n## Xác thực\n\nAuth đã cấu hình sẵn ở **cấp collection**: OAuth2 authorization_code + PKCE (S256).\nBấm tab Authorization > Get New Access Token, đăng nhập bằng tài khoản trong `account.md`.\n\nGrant `password` KHÔNG dùng được — đã thử 2026-08-20, client `STT_Server_React` bị chặn\n(`unauthorized_client`). Request trong thư mục `00` giữ lại làm bằng chứng.\nHệ khách sẽ dùng `client_credentials` (machine token) — chưa ai cấp client_id/secret.\n\n## Hai cổng, hành xử KHÁC NHAU\n\n| Biến | Giá trị | Là gì |\n|---|---|---|\n| `baseUrl` | https://mymeeting.vn | cổng 443 — đường SPA đi, có proxy |\n| `authUrl` | https://mymeeting.vn:8443 | cổng 8443 — backend .NET/ABP + OpenIddict + SignalR |\n\nCổng 443 từng trả `200 OK` + HTML cho đường dẫn ngoài danh sách proxy (đo 2026-08-19),\nkể cả khi backend đáng lẽ trả `403`/`404`. Vì vậy collection có test ở **cấp collection**\nassert `Content-Type: application/json`, chạy sau mọi request. Đừng gỡ (E-01).\n\nChạy thư mục `07 - Đối chứng hai cổng` TRƯỚC mỗi batch: hệ đã đổi giữa 19 và 20/08,\nkết quả có thể khác — đổi thì mọi kết luận cũ phải xem lại.\n\n## Lỗ hổng của chính bản hợp đồng (API-MAP mục 9.4)\n\n- 40/40 operation chỉ khai mã `200` — không có 400/401/403/404/409\n- Không có ràng buộc nào: maxLength 0, enum 0, pattern 0\n- Không trường nào đánh dấu bắt buộc, kể cả `file` khi tải lên\n- Bề mặt đối tác KHÔNG có: xoá/huỷ/chạy lại task, biên bản & tóm tắt, webhook\n\n## CẢNH BÁO\n\nThư mục `09` và request tạo phiên họp trong thư mục `04` là những chỗ GHI/XOÁ dữ liệu thật.\nCHƯA ĐƯỢC CHẠY cho tới khi có câu trả lời Q-MYM-01 (prod hay staging) và Q-MYM-02 (được mutate không).",
+  "description": "# MyMeeting API — /api/v2 (bề mặt dành cho ĐỐI TÁC tích hợp)\n\nHợp đồng chính thức: Swagger dev cấp 2026-08-20 — 29 path / 40 operation.\nBản spec lưu tại `projects/MyMeeting/docs/swagger-v2-tich-hop.json`.\nSổ gốc của collection này: `projects/MyMeeting/automation/postman/mymeeting.postman_collection.json`.\nGhi chép đầy đủ: `projects/MyMeeting/docs/API-MAP.md` — mục 9 là phần hợp đồng tích hợp.\n\n## Xác thực\n\nAuth đã cấu hình sẵn ở **cấp collection**: OAuth2 authorization_code + PKCE (S256).\nBấm tab Authorization > Get New Access Token, đăng nhập bằng tài khoản trong `account.md`.\n\nGrant `password` KHÔNG dùng được — đã thử 2026-08-20, client `STT_Server_React` bị chặn\n(`unauthorized_client`). Request trong thư mục `00` giữ lại làm bằng chứng.\nHệ khách sẽ dùng `client_credentials` (machine token) — chưa ai cấp client_id/secret.\n\n## Hai cổng, hành xử KHÁC NHAU\n\n| Biến | Giá trị | Là gì |\n|---|---|---|\n| `baseUrl` | https://mymeeting.vn | cổng 443 — đường SPA đi, có proxy |\n| `authUrl` | https://mymeeting.vn:8443 | cổng 8443 — backend .NET/ABP + OpenIddict + SignalR |\n\nCổng 443 từng trả `200 OK` + HTML cho đường dẫn ngoài danh sách proxy (đo 2026-08-19),\nkể cả khi backend đáng lẽ trả `403`/`404`. Vì vậy collection có test ở **cấp collection**\nassert `Content-Type: application/json`, chạy sau mọi request. Đừng gỡ (E-01).\n\nChạy thư mục `07 - Đối chứng hai cổng` TRƯỚC mỗi batch: hệ đã đổi giữa 19 và 20/08,\nkết quả có thể khác — đổi thì mọi kết luận cũ phải xem lại.\n\n## Lỗ hổng của chính bản hợp đồng (API-MAP mục 9.4)\n\n- 40/40 operation chỉ khai mã `200` — không có 400/401/403/404/409\n- Không có ràng buộc nào: maxLength 0, enum 0, pattern 0\n- Không trường nào đánh dấu bắt buộc, kể cả `file` khi tải lên\n- Bề mặt đối tác KHÔNG có: xoá/huỷ/chạy lại task, biên bản & tóm tắt, webhook\n\n## CẢNH BÁO\n\nThư mục `09` và request tạo phiên họp trong thư mục `04` là những chỗ GHI/XOÁ dữ liệu thật.\nCHƯA ĐƯỢC CHẠY cho tới khi có câu trả lời Q-MYM-01 (prod hay staging) và Q-MYM-02 (được mutate không).",
   "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
  },
  "event": [
@@ -11,7 +11,7 @@
     "type": "text/javascript",
     "exec": [
      "// E-01 - 200 KHONG DU. Cong 443 tra 200 + HTML cho duong dan ngoai danh sach proxy,",
-     "// nen case chi assert status se PASS tren endpoint khong ton tai. Xem API-MAP.md muc 8.",
+     "// nen case chi assert status se PASS tren endpoint khong ton tai. Xem ../../docs/API-MAP.md muc 8.",
      "const ct = pm.response.headers.get('Content-Type') || '';",
      "pm.test('Tra ve JSON, khong phai HTML cua SPA', function () {",
      "    pm.expect(ct, 'Content-Type').to.include('json');",
@@ -170,7 +170,7 @@
        ],
        "query": []
       },
-      "description": "471 endpoint kem tham so, kieu du lieu, co allowAnonymous. KHONG can dang nhap - ban than viec do la mot quan sat (API-MAP.md muc 2).",
+      "description": "471 endpoint kem tham so, kieu du lieu, co allowAnonymous. KHONG can dang nhap - ban than viec do la mot quan sat (../../docs/API-MAP.md muc 2).",
       "auth": {
        "type": "noauth"
       }
@@ -389,7 +389,7 @@
        ],
        "query": []
       },
-      "description": "Payload KHONG co truong nao bang 98, nhung giao dien hien \"Do chinh xac AI 98.0%\" - ung vien bug so 5. [chi tiet: API-MAP.md]"
+      "description": "Payload KHONG co truong nao bang 98, nhung giao dien hien \"Do chinh xac AI 98.0%\" - ung vien bug so 5. [chi tiet: ../../docs/API-MAP.md]"
      }
     },
     {
@@ -491,7 +491,7 @@
        ],
        "query": []
       },
-      "description": "NANG - 1 task 18 phut tra ~46KB text, 297 segment, 333 doan diarization. [chi tiet: API-MAP.md]"
+      "description": "NANG - 1 task 18 phut tra ~46KB text, 297 segment, 333 doan diarization. [chi tiet: ../../docs/API-MAP.md]"
      }
     },
     {
@@ -657,7 +657,7 @@
        ],
        "query": []
       },
-      "description": "mode=audio_only. Phan lon truong (loai, ky_hop, chu_tri, thu_ky, dia_diem...) tra null voi task tai file  [chi tiet: API-MAP.md]"
+      "description": "mode=audio_only. Phan lon truong (loai, ky_hop, chu_tri, thu_ky, dia_diem...) tra null voi task tai file  [chi tiet: ../../docs/API-MAP.md]"
      }
     },
     {
@@ -686,7 +686,7 @@
        ],
        "query": []
       },
-      "description": "Tra {metadata, agenda_items, documents, content}. content khoa theo agendaItemId, moi muc co opinions[] + conclusion. [chi tiet: API-MAP.md]"
+      "description": "Tra {metadata, agenda_items, documents, content}. content khoa theo agendaItemId, moi muc co opinions[] + conclusion. [chi tiet: ../../docs/API-MAP.md]"
      }
     },
     {
@@ -1162,7 +1162,7 @@
        ],
        "query": []
       },
-      "description": "Di qua duoc cong 443. Tra {to_chuc, tieu_ngu, thu_ky_ho_ten, thu_ky_chuc_vu, loai_dai_bieu, chu_tri_chuc_danh_ky, template_path, use_overall_opinions} [chi tiet: API-MAP.md]"
+      "description": "Di qua duoc cong 443. Tra {to_chuc, tieu_ngu, thu_ky_ho_ten, thu_ky_chuc_vu, loai_dai_bieu, chu_tri_chuc_danh_ky, template_path, use_overall_opinions} [chi tiet: ../../docs/API-MAP.md]"
      }
     },
     {
@@ -1264,7 +1264,7 @@
   },
   {
    "name": "07 - Doi chung hai cong (E-01)",
-   "description": "Bo nay KHONG kiem san pham - no kiem chinh dung cu do. Chay TRUOC moi batch. [chi tiet: API-MAP.md]",
+   "description": "Bo nay KHONG kiem san pham - no kiem chinh dung cu do. Chay TRUOC moi batch. [chi tiet: ../../docs/API-MAP.md]",
    "item": [
     {
      "name": "443 - duong dan bia ra -> hien tra 200 + HTML (SAI)",
@@ -1423,7 +1423,7 @@
   },
   {
    "name": "09 - GHI / XOA - chi chay khi da co cau tra loi Q-MYM-02",
-   "description": "CANH BAO: thu muc nay TAO va XOA du lieu that. Hien chua biet mymeeting.vn la prod hay staging (Q-MYM-01) va co duoc mutate khong (Q-MYM-02). [chi tiet: API-MAP.md]",
+   "description": "CANH BAO: thu muc nay TAO va XOA du lieu that. Hien chua biet mymeeting.vn la prod hay staging (Q-MYM-01) va co duoc mutate khong (Q-MYM-02). [chi tiet: ../../docs/API-MAP.md]",
    "item": [
     {
      "name": "Tai file audio len",
@@ -1648,7 +1648,7 @@
        ],
        "query": []
       },
-      "description": "Day la duong don sau moi case. CHUA biet la xoa han hay chi dat IsDeleted=1 (schema co cot nay)  [chi tiet: API-MAP.md]"
+      "description": "Day la duong don sau moi case. CHUA biet la xoa han hay chi dat IsDeleted=1 (schema co cot nay)  [chi tiet: ../../docs/API-MAP.md]"
      }
     },
     {

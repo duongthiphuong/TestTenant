@@ -30,7 +30,7 @@
 | Cong-thong-tin | CT_10 | **PASS** | Có tùy chọn Tổ chức/Doanh nghiệp | — |
 | Cong-thong-tin | CT_11 | **PASS** | Có tùy chọn Ẩn danh (PENDING Q-P06) | — |
 | Cong-thong-tin | CT_12 | **PASS** | Có preset mệnh giá tiền | — |
-| Cong-thong-tin | CT_13 | **PASS** | Negative số tiền trống (đã có bằng chứng audit-congduc-qc-20261209) | — |
+| Cong-thong-tin | CT_13 | **PASS** | Negative số tiền trống (đã có bằng chứng reports/audit-congduc-qc-20261209) | — |
 | Cong-thong-tin | CT_14 | **PASS** | Negative họ tên trống | — |
 | Cong-thong-tin | CT_15 | **PASS** | Có tùy chọn Bảng vàng | — |
 | Cong-thong-tin | CT_16 | **PASS** | XSS input thăm dò không thực thi | — |

@@ -123,7 +123,7 @@ Căn cứ phản hồi trực tiếp từ Người dùng:
 
 ## 8. TIẾN ĐỘ THỰC TẾ & BÁO CÁO RECHECK MỚI NHẤT (26/10/2026)
 
-- Chi tiết tiến độ toàn diện: Xem file [`docs/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md`](BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md).
+- Chi tiết tiến độ toàn diện: Xem file [`../reports/performance/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md`](../reports/performance/BAO-CAO-TIEN-DO-KIEM-THU-HIEU-NANG.md).
 - Chi tiết kỹ thuật đợt chạy Recheck: Xem file [`perf/results/PORTAL-PERF-RECHECK-20261026.md`](../perf/results/PORTAL-PERF-RECHECK-20261026.md).
 - Trạng thái các luồng sau recheck:
   1. Đọc tin tức công khai: **PASS** (600 CCU, 0.00% lỗi).

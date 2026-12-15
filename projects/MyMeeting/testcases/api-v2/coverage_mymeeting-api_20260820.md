@@ -105,7 +105,7 @@ giờ đều có một khối sàn chấm được**, nên không còn TC nào c
 ```
 ★ Sàn bắt buộc (chấm đạt/không đạt được, không phụ thuộc câu hỏi đang treo):
     - Mã trạng thái KHÔNG thuộc 5xx
-    - Content-Type chứa "application/json", KHÔNG phải "text/html" (API-MAP.md §8)
+    - Content-Type chứa "application/json", KHÔNG phải "text/html" (../../docs/API-MAP.md §8)
     - Thân không chứa stack trace, tên lớp .NET, hay đường dẫn tệp trên máy chủ
     - Vi phạm bất kỳ mục nào ở trên → Failed, bất kể phần ghi nhận hành vi phía trên ra kết quả gì
 ```

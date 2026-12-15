@@ -71,14 +71,14 @@ Ngày ghi dạng tuyệt đối — file này sống lâu hơn trí nhớ ngư�
 - **Hệ quả cho việc test:** phạm vi lane `api` co lại còn **29 path** thay vì 471 — nhưng phải test
   **đúng bằng bề mặt đối tác**, vì đó mới là thứ hệ khách gọi. Dùng endpoint nội bộ để dọn dữ liệu
   là đã ra ngoài bề mặt đó (Q-MYM-34).
-- **Ba lỗ hổng của chính bản hợp đồng**, đã ghi ở `API-MAP.md` §9.4 và thành Q-MYM-32/33/34:
+- **Ba lỗ hổng của chính bản hợp đồng**, đã ghi ở `docs/API-MAP.md` §9.4 và thành Q-MYM-32/33/34:
   40/40 operation chỉ khai `200` · không một ràng buộc nào (`maxLength`/`enum`/`pattern` đều bằng 0) ·
   không trường nào bắt buộc, kể cả `file` khi tải lên.
 
 ### D-06 · `user_QC` là quản trị tenant, không phải người dùng thường
 - **Chốt:** 2026-08-19 · QA đo trực tiếp (`GET :8443/api/permissions/user-permissions`)
 - **Kết luận:** tài khoản đang có mang **62 quyền**, gồm quản lý người dùng của tenant và đủ 18 quyền
-  `STTBusiness.*` (danh sách đầy đủ ở `API-MAP.md` §7.3). **Không có** quyền `finetune/*`, `admin/*` —
+  `STTBusiness.*` (danh sách đầy đủ ở `docs/API-MAP.md` §7.3). **Không có** quyền `finetune/*`, `admin/*` —
   khớp với việc các endpoint đó trả `403`.
 - **Hệ quả cho việc test:** mọi case chạy bằng tài khoản này đều là **"người có quyền"**. Chưa chứng
   minh được chiều ngược lại — cần tài khoản ít quyền hơn (`pending/` Q-MYM-06). Đừng đọc "PASS" ở đây

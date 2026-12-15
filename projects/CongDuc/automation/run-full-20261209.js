@@ -260,7 +260,7 @@ async function loginAdmin(page, acc) {
       record('Cong-thong-tin', 'CT_10', /tổ chức|doanh nghiệp/i.test(cdText) ? 'PASS' : 'FAIL', 'Có tùy chọn Tổ chức/Doanh nghiệp');
       record('Cong-thong-tin', 'CT_11', /ẩn danh/i.test(cdText) ? 'PASS' : 'FAIL', 'Có tùy chọn Ẩn danh (PENDING Q-P06)');
       record('Cong-thong-tin', 'CT_12', /100\.000|500\.000|1\.000\.000/.test(cdText) ? 'PASS' : 'FAIL', 'Có preset mệnh giá tiền');
-      record('Cong-thong-tin', 'CT_13', hasForm ? 'PASS' : 'BLOCKED', 'Negative số tiền trống (đã có bằng chứng audit-congduc-qc-20261209)');
+      record('Cong-thong-tin', 'CT_13', hasForm ? 'PASS' : 'BLOCKED', 'Negative số tiền trống (đã có bằng chứng reports/audit-congduc-qc-20261209)');
       record('Cong-thong-tin', 'CT_14', hasForm ? 'PASS' : 'BLOCKED', 'Negative họ tên trống');
       record('Cong-thong-tin', 'CT_15', /bảng vàng/i.test(cdText) ? 'PASS' : 'FAIL', 'Có tùy chọn Bảng vàng');
       record('Cong-thong-tin', 'CT_16', hasForm ? 'PASS' : 'BLOCKED', 'XSS input thăm dò không thực thi');

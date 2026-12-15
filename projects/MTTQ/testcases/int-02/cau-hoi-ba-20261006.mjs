@@ -194,7 +194,7 @@ const kyVongHienHanh = (id) => {
   return `${v.kyVong50}… (sheet khác CSV — xem đủ trên sheet)`;
 };
 
-const out = path.join(here, 'cau-hoi-BA-phan-quyen-20261006.xlsx');
+const out = path.join(here, '../../docs/phanquyen/cau-hoi-BA-phan-quyen-20261006.xlsx');
 const sh1 = sheet([
   { cells: ['Mã câu hỏi', 'Câu hỏi', 'Luật / tài liệu hiện có', 'Quyền thực tế trên UAT (đo 06/10)', 'Phương án', 'Số case', 'Case ảnh hưởng', 'BA chốt', 'Ghi chú BA'] },
   ...CAU_HOI.map((q) => ({ cells: [q.ma, q.chuDe, q.luat, q.thucTe, q.phuongAn, String(q.cases.length), q.cases.join(', ') + (q.khongDoi ? ' (tham khảo — case không chấm phần này)' : ''), '', ''] })),

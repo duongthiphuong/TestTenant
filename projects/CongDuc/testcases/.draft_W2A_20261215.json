@@ -1,0 +1,14 @@
+{
+  "feature": "CongDuc W2-A Tester A gap sâu",
+  "date": "2026-12-15",
+  "gate": "User: duyệt (= Duyệt W2-A, gen)",
+  "added": {
+    "DT-Quy": ["TCQ_28", "TCQ_29", "TCQ_30", "TCQ_31", "TCQ_32", "TCQ_33", "TCQ_34", "TCQ_35"],
+    "DT-Doi-soat-ket": ["DSK_08", "DSK_09", "DSK_10", "DSK_11", "DSK_12", "DSK_13", "DSK_14"],
+    "Cong-khai-va-UI": ["UI_56", "UI_57", "UI_58", "UI_59", "UI_60"]
+  },
+  "merged": ["TCQ_23→DSK_*", "TCQ_24→DSK_*"],
+  "totalNew": 21,
+  "jordanFixes": "QA tất cả #1–#7 (+ TCQ_36)",
+  "note": "TCQ_23/24 merged to DSK_*"
+}
