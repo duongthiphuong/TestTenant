@@ -1,0 +1,85 @@
+# SUMMARY Deep UAT CongDuc W1→W7 (2026-12-15)
+
+- **Môi trường:** `https://congduc-qc.qchub.vn` (mock `https://vietinbank-simulator.qchub.vn`)
+- **Tài khoản:** `host_admin_qc`
+- **Ghi chú env:** Fallback env CONGDUC_BASE (UAT ddns unreachable at start)
+- **Phạm vi:** DEEP (steps/expected + soft-mutate QA-AUTOTEST-B); Host/XóaDL = Not test
+- **Tổng:** **934** | PASS 820 | FAIL 58 | BLOCKED 1 | Not test 55
+
+## Theo wave
+- **W1:** PASS 178 · FAIL 6 · BLOCKED 1 · Not test 0
+- **W2:** PASS 105 · FAIL 2 · BLOCKED 0 · Not test 1
+- **W3:** PASS 79 · FAIL 0 · BLOCKED 0 · Not test 8
+- **W4:** PASS 158 · FAIL 14 · BLOCKED 0 · Not test 0
+- **W5:** PASS 87 · FAIL 26 · BLOCKED 0 · Not test 0
+- **W6:** PASS 131 · FAIL 4 · BLOCKED 0 · Not test 8
+- **W7:** PASS 82 · FAIL 6 · BLOCKED 0 · Not test 38
+
+## FAIL để duyệt cuối (58)
+- W1 · Auth-Dang-nhap · **AUTH_01**: DEEP login → https://congduc-qc.qchub.vn/Login?returnurl=%2FAdmin
+- W1 · Auth-Dang-nhap · **AUTH_06**: DEEP auth session ui loaded (no keyword) url=https://congduc-qc.qchub.vn/Login?ReturnUrl=%2FAdmin
+- W1 · Auth-Dang-nhap · **AUTH_07**: DEEP auth session hits=đăng nhập/Công đức url=https://congduc-qc.qchub.vn/Login?ReturnUrl=%2FAdmin
+- W1 · Auth-Dang-nhap · **AUTH_08**: DEEP logout url=https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Dashboard afterLoginCheck=false
+- W1 · DT-Cau-hinh-QR-Thanh-toan · **CHVH_05**: Bị đá Login khi mở /Admin/Merit/CongDuc/QrConfig
+- W1 · DT-Tra-cuu · **CHVH_15**: Bị đá Login khi mở /Admin/PaymentEvents
+- W2 · DT-Quan-ly-thu · **TCQ_08**: Network/unreachable sau retry tại /Admin/Merit/CongDuc/Thu/ExportExcel url=https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Thu
+- W2 · DT-Quan-ly-chi · **TCQ_15**: Network/unreachable sau retry tại /Admin/Merit/CongDuc/Chi/ExportExcel url=https://congduc-qc.qchub.vn/Admin/Merit/CongDuc/Chi
+- W4 · Tin-tuc · **TN_10**: DEEP validation opened=false hasValMsg=false path=/tin-tuc
+- W4 · Tin-tuc · **TN_11**: DEEP validation opened=false hasValMsg=false path=/tin-tuc
+- W4 · Tin-tuc · **TN_12**: DEEP validation opened=false hasValMsg=false path=/tin-tuc
+- W4 · Tin-tuc · **TN_14**: DEEP validation opened=false hasValMsg=false path=/tin-tuc
+- W4 · Tin-tuc · **TN_15**: DEEP validation opened=false hasValMsg=false path=/tin-tuc
+- W4 · Cong-thong-tin · **CT_83**: DEEP validation opened=false hasValMsg=false path=/lien-he
+- W4 · CTT-Tin-tuc · **CMS_01**: Bị đá Login khi mở /Admin/TinTuc
+- W4 · CTT-Email-bi-chan · **EMAIL_02**: URL 404 tại /Admin/OrchardCore.Email/EmailBlocked status≈404
+- W4 · CTT-Email-bi-chan · **EMAIL_03**: URL 404 tại /Admin/OrchardCore.Email/EmailBlocked status≈404
+- W4 · CTT-Email-bi-chan · **EMAIL_04**: URL 404 tại /Admin/OrchardCore.Email/EmailBlocked status≈404
+- W4 · CTT-Email-bi-chan · **EMAIL_05**: URL 404 tại /Admin/OrchardCore.Email/EmailBlocked status≈404
+- W4 · CTT-Email-bi-chan · **EMAIL_06**: URL 404 tại /Admin/OrchardCore.Email/EmailBlocked status≈404
+- W4 · CTT-Email-bi-chan · **EMAIL_07**: URL 404 tại /Admin/OrchardCore.Email/EmailBlocked status≈404
+- W4 · Cong-khai-va-UI · **UI_62**: W4 UI — DEEP validation opened=false hasValMsg=false path=/lien-he
+- W5 · CTT-Menu · **MENU_07**: URL 404 tại /Admin/Navigation status≈404
+- W5 · CTT-Menu · **MENU_08**: URL 404 tại /Admin/Navigation status≈404
+- W5 · CTT-Menu · **MENU_09**: URL 404 tại /Admin/Navigation status≈404
+- W5 · CTT-Menu · **MENU_10**: URL 404 tại /Admin/Navigation status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **CTT_07**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **CTT_08**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **QTBT_03**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **QTBT_04**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **QTBT_05**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **QTBT_06**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **QTBT_07**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Quy-trinh-bien-tap · **QTBT_08**: URL 404 tại /Admin/Workflows/Types status≈404
+- W5 · CTT-Danh-sach-bien-tap · **CTT_09**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Danh-sach-bien-tap · **CTT_10**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Danh-sach-bien-tap · **DSBT_03**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Danh-sach-bien-tap · **DSBT_04**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Danh-sach-bien-tap · **DSBT_05**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Danh-sach-bien-tap · **DSBT_06**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Danh-sach-bien-tap · **DSBT_07**: URL 404 tại /Admin/Workflows status≈404
+- W5 · CTT-Vai-tro-nhuan-but · **CTT_51**: DEEP ui AccessDenied heading="Công đức" path=/Admin/Roles/Index status≈200
+- W5 · CTT-Dong-bo-noi-dung · **CTT_19**: URL 404 tại /Admin/Deployment status≈404
+- W5 · CTT-Dong-bo-noi-dung · **CTT_20**: URL 404 tại /Admin/Deployment status≈404
+- W5 · CTT-Dong-bo-noi-dung · **CTT_52**: URL 404 tại /Admin/Deployment status≈404
+- W5 · CTT-Dong-bo-noi-dung · **CTT_53**: URL 404 tại /Admin/Deployment status≈404
+- W5 · CTT-Dong-bo-noi-dung · **CTT_54**: URL 404 tại /Admin/Deployment status≈404
+- W5 · CTT-Dong-bo-noi-dung · **CTT_55**: URL 404 tại /Admin/Deployment status≈404
+- W6 · CTT-Vai-tro · **PT_10**: DEEP ui AccessDenied heading="Công đức" path=/Admin/Roles/Index status≈200
+- W6 · Phan-quyen-Va-Audit · **PQA_03**: DEEP ui AccessDenied heading="Công đức" path=/Admin/Roles/Index status≈200
+- W6 · Phan-quyen-Va-Audit · **PQA_36**: Network/unreachable sau retry tại /Admin/Merit/CongDuc/Thu/ExportExcel url=https://congduc-qc.qchub.vn/Admin/Users/Index
+- W6 · Phan-quyen-Va-Audit · **PQA_50**: DEEP ui AccessDenied heading="Công đức" path=/Admin/Roles/Index status≈200
+- W7 · CTT-LS-hoat-dong · **HTCD_11**: URL 404 tại /Admin/AuditTrail status≈200
+- W7 · CTT-LS-hoat-dong · **AUDIT_02**: URL 404 tại /Admin/AuditTrail status≈200
+- W7 · CTT-LS-hoat-dong · **AUDIT_03**: URL 404 tại /Admin/AuditTrail status≈200
+- W7 · CTT-LS-hoat-dong · **AUDIT_04**: URL 404 tại /Admin/AuditTrail status≈200
+- W7 · CTT-LS-hoat-dong · **AUDIT_05**: URL 404 tại /Admin/AuditTrail status≈200
+- W7 · CTT-LS-hoat-dong · **AUDIT_06**: URL 404 tại /Admin/AuditTrail status≈200
+
+## RESULT files
+- `results/run-w1-deep-uat-2026-12-15/RESULT.md`
+- `results/run-w2-deep-uat-2026-12-15/RESULT.md`
+- `results/run-w3-deep-uat-2026-12-15/RESULT.md`
+- `results/run-w4-deep-uat-2026-12-15/RESULT.md`
+- `results/run-w5-deep-uat-2026-12-15/RESULT.md`
+- `results/run-w6-deep-uat-2026-12-15/RESULT.md`
+- `results/run-w7-deep-uat-2026-12-15/RESULT.md`
