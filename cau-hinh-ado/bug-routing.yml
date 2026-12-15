@@ -10,6 +10,7 @@
 # | HKG     | eCabinet    | https://dev.azure.com/bpn25106/eCabinet |
 # | DiGo    | GovServices-Platform | https://dev.azure.com/bpn25106/GovServices-Platform |
 # | CongDuc | Portal (Portal Merit) | Product https://congduc-qc.qchub.vn/ — Q-CONGDUC-08 chốt 2026-12-08 |
+# | ELearning | E-Learning | https://dev.azure.com/bpn25106/E-Learning — Q-EL-09 chốt 2026-12-15 |
 #
 # PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
 #
@@ -97,5 +98,18 @@ routes:
       - meeting-note
       - meetingnotes
       - asr
+
+  # Chốt 2026-12-15 (Q-EL-09): board E-Learning / E-Learning Team.
+  ELearning:
+    repoRoot: projects/ELearning
+    adoProject: E-Learning
+    adoTeam: E-Learning Team
+    workItemType: Issue
+    bugListFile: projects/ELearning/defects/BUG-LIST.md
+    aliases:
+      - e-learning
+      - elearning
+      - tthts
+      - trung-tam-hoc-tap-so
 
 fallback: PROJECT_UNKNOWN

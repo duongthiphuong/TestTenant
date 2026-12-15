@@ -44,6 +44,15 @@ projects:
         start: 2026-08-17
         end: 2026-08-21
 
+  E-Learning:
+    # Path lấy từ URL taskboard (QA 2026-12-15) — đóng Q-EL-09.
+    # https://dev.azure.com/bpn25106/E-Learning/_sprints/taskboard/E-Learning%20Team/E-Learning/Sprint%201
+    # start/end: chưa có trên URL — bổ sung khi biết lịch sprint; tạm dùng để log-bug có path hợp lệ.
+    iterations:
+      - path: E-Learning\Sprint 1
+        start: 2026-12-01
+        end: 2026-12-31
+
 # MTTQ log vào ADO project Portal — dùng chung lịch Portal trừ khi ghi đè:
 # MTTQ:
 #   inheritFrom: Portal
