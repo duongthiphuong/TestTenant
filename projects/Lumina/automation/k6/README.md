@@ -44,7 +44,7 @@ Report NOT_RUN không chứa số liệu giả.
 - run.ps1 / run.cjs: nạp account.md, mã hoá password trong bộ nhớ, gọi k6 khi có lệnh chạy rõ ràng.
 - login-public-key.pem: **public key** lấy từ frontend; không phải secret.
 - selftest.cjs: kiểm dụng cụ đo trước mỗi batch.
-- shared/lumina-performance ở gốc kho: tài liệu tổng hợp và manifest câu hỏi/đáp án.
+- `fixtures/`: tài liệu tổng hợp và manifest câu hỏi/đáp án (k6 RAG).
 
 ## Chuẩn bị và kiểm tra — không gửi request
 

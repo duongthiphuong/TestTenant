@@ -4,7 +4,7 @@
 > **Cùng file Figma, dự án khác:** Portal KH → `projects/Portal/docs/figma/portal-khanh-hoa/` · GGOV → `projects/DiGo/docs/figma/ggov/`.  
 > **Nguồn:** Figma [Thiết kế công việc](https://www.figma.com/design/hBXv5uM5GD39VrBqqsOVWo/Thiết-kế-công-việc?node-id=312-17) · node `312-17`  
 > **File key:** `hBXv5uM5GD39VrBqqsOVWo`  
-> **Snapshot trích:** [`snapshot-lang-nghe-dan-noi.md`](./snapshot-lang-nghe-dan-noi.md) · raw cả file: `shared/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md`  
+> **Snapshot trích:** [`snapshot-lang-nghe-dan-noi.md`](./snapshot-lang-nghe-dan-noi.md) · raw cả file: `docs/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md`  
 > **Lần sửa design trên Figma:** 2026-08-25 · kéo 2026-08-26  
 > Delta vs baseline UAT: [`UPDATE.md`](./UPDATE.md) · hỏi BA: [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md)  
 > **BA chốt wave 2026-08-26:** `decisions.md` **D-06** · SLA test: [`SLA-TEST.md`](./SLA-TEST.md)  
@@ -220,5 +220,5 @@ Xem [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md) §B và `pending/` **Q-MTTQ
 Kéo lại snapshot (raw cả file — rồi trích lại trang này nếu cần):
 
 ```bash
-node shared/figma/keo-design.js --file=hBXv5uM5GD39VrBqqsOVWo --out=shared/figma/thiet-ke-cong-viec --ten=thiet-ke-cong-viec
+node shared/figma/keo-design.js --file=hBXv5uM5GD39VrBqqsOVWo --out=docs/figma/thiet-ke-cong-viec --ten=thiet-ke-cong-viec
 ```

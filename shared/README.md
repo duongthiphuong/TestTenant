@@ -9,7 +9,17 @@ tưởng là giống — kiểu lệch không lộ ra ở log.
 | [`measurement-integrity/`](measurement-integrity/) | Kiểm **toàn vẹn phép đo** — `E-01`, `E-02` | mọi runner |
 | [`upload-fixtures/`](upload-fixtures/) | Bộ file test **upload** — hợp lệ, hỏng, biên, độc hại | test upload của mọi dự án |
 | [`seed-documents/`](seed-documents/) | Tài liệu **seed nghiệp vụ hành chính** (giấy mời, tờ trình, kết luận…) — không stub | seed / demo / tạo biểu mẫu |
-| [`figma/`](figma/) | **Kéo design về repo** thành snapshot đối chiếu được — `K-06`, `X-01` | dự án nào có design Figma |
+| [`workbook-mau/`](workbook-mau/) | Mẫu Excel TC nội bộ + Viettel, script `ghi-sheet` / `tao-workbook-mau` | gen-testcase, runner ghi sheet |
+| [`figma/`](figma/) | **Tool** kéo design (`keo-design.js`, `selftest.js`) — không chứa snapshot | dự án nào có design Figma |
+| [`xuat-cau-hoi/`](xuat-cau-hoi/) | Xuất sổ câu hỏi ra DOCX | mọi dự án |
+
+**Không để ở đây:** fixture / snapshot chỉ một dự án dùng. Ví dụ đã chuyển:
+
+| Cũ (sai chỗ) | Nay |
+|---|---|
+| `shared/mttq-phoi-hop/` | `projects/MTTQ/testdata/phoi-hop/` |
+| `shared/lumina-performance/` | `projects/Lumina/automation/k6/fixtures/` |
+| `shared/figma/thiet-ke-cong-viec/` | `docs/figma/thiet-ke-cong-viec/` (raw đa dự án; trích trang vẫn trong từng `projects/…/docs/figma/`) |
 
 ---
 
@@ -92,9 +102,26 @@ Chi tiết: [`seed-documents/README.md`](seed-documents/README.md).
 
 ---
 
-## `figma/` — kéo design về repo
+## `workbook-mau/` — mẫu workbook TC
 
-Chụp design thành file nằm trong repo, thay vì chỉ đọc bằng mắt qua MCP.
+| File | Việc |
+|---|---|
+| `testcase_MAU.xlsx` | Mẫu format nội bộ kho — copy thành `projects/<DuAn>/testcases/testcase_<DuAn>.xlsx` |
+| `tao-workbook-mau.mjs` | Sinh lại mẫu |
+| `ghi-sheet.mjs` | Ghi kết quả / sửa sheet từ runner |
+| `viettel/` | Format Viettel — **chỉ** khi khách yêu cầu |
+| `google-apps-script/` | Script đồng bộ Sheet (khi dùng) |
+
+```bash
+node shared/workbook-mau/tao-workbook-mau.mjs
+```
+
+---
+
+## `figma/` — tool kéo design (không chứa snapshot)
+
+Chụp design thành file nằm trong repo. **`--out=`** phải trỏ `projects/<DuAn>/docs/figma` (một dự án)
+hoặc `docs/figma/<ten>` (file Figma gộp nhiều sản phẩm). Không ghi snapshot vào `shared/figma/`.
 
 ```bash
 node shared/figma/selftest.js                       # kiểm dụng cụ đo — offline, không cần token
@@ -104,18 +131,15 @@ node shared/figma/keo-design.js \
   --out=projects/<DuAn>/docs/figma
 ```
 
-Sinh ra hai file: `.json` là **bằng chứng** (bản thô), `.md` là bản **đọc và `git diff`** được —
-trang → màn → chuỗi văn bản. Diff trên JSON thô vô nghĩa vì toạ độ và id đổi liên tục; diff trên
-`.md` chỉ ra đúng màn nào và câu chữ nào đã đổi.
+Chi tiết: [`figma/README.md`](figma/README.md). Token: `.env` → `FIGMA_TOKEN` (`D-04`).
 
-**Vì sao không đọc thẳng qua MCP.** MCP tiện lúc đang làm, nhưng câu trả lời chỉ nằm trong khung
-chat: design đổi thì không ai biết, và hỏi *"TC này căn cứ vào đâu"* thì không chỉ ra được gì
-(`X-01`). Snapshot đã commit là nguồn sự thật để viết TC; MCP để xem cho dễ hiểu.
+---
 
-Lượt sau kéo lại rồi `git diff` — thấy đổi chỗ nào thì **chỉ sửa TC bị ảnh hưởng** (`K-06`), không
-sinh lại toàn bộ. Đổi mà chưa rõ có chủ đích không thì ghi `pending/` rồi hỏi, đừng đoán (`K-01`).
+## `xuat-cau-hoi/` — xuất sổ câu hỏi
 
-Token để ở `.env` (`FIGMA_TOKEN`, xem `.env.example`) — `D-04`.
+```bash
+node shared/xuat-cau-hoi/xuat-docx.js   # xem --help / README cạnh script nếu có
+```
 
 ---
 
@@ -123,7 +147,7 @@ Token để ở `.env` (`FIGMA_TOKEN`, xem `.env.example`) — `D-04`.
 
 Khi nó thoả **cả hai**:
 
-1. **Từ 2 dự án trở lên dùng được** — một dự án dùng thì để trong `projects/<X>/automation/`
+1. **Từ 2 dự án trở lên dùng được** — một dự án dùng thì để trong `projects/<X>/`
 2. **Không chứa gì riêng của một dự án** — không URL, không tài khoản, không selector của một hệ
 
 Chưa đủ hai điều đó mà đã đưa lên đây thì `shared/` biến thành thùng chứa tạp, và người sau không

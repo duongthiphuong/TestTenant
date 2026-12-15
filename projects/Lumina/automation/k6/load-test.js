@@ -34,9 +34,9 @@ const users = Array.from({ length: vus }, (_, i) => ({
   authorization: __ENV['LUMINA_USER_' + (i + 1) + '_AUTHORIZATION'],
 }));
 
-const fixtures = JSON.parse(open('../../../../shared/lumina-performance/manifest.json')).map((f) => ({
+const fixtures = JSON.parse(open('./fixtures/manifest.json')).map((f) => ({
   ...f,
-  bytes: open('../../../../shared/lumina-performance/' + f.file, 'b'),
+  bytes: open('./fixtures/' + f.file, 'b'),
 }));
 
 // ---------------------------------------------------------------------------

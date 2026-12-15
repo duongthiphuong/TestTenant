@@ -1,6 +1,6 @@
 ﻿# Snapshot Figma (trích) — Lắng nghe dân nói
 
-> Trích từ `shared/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md` (kéo 2026-08-26). Bản gốc sinh bằng script.
+> Trích từ `docs/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md` (kéo 2026-08-26). Bản gốc sinh bằng script.
 > Thuộc update MTTQ: thư mục này. Tóm tắt: `LUONG-HE-THONG.md` · delta: `UPDATE.md`.
 
 ## Trang — Lắng nghe dân nói

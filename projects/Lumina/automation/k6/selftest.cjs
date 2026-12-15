@@ -62,10 +62,10 @@ const {parseAccounts,encryptPassword,acquireSharedAuthorization,sharedEnvironmen
  count++;console.log('Đạt: Login lỗi chặn trước tải');
  const c=JSON.parse(fs.readFileSync(path.join(__dirname,'config.json'),'utf8'));
  test('Lịch tải theo yêu cầu',()=>{assert.ok(c.vus===6||c.vus===50||(Number.isSafeInteger(c.vus)&&c.vus>=1));assert.equal(c.rampUp,'30s');assert.equal(c.hold,'5m');assert.equal(c.rampDown,'30s');});
- const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../../shared/lumina-performance/manifest.json'),'utf8'));
+ const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/manifest.json'),'utf8'));
  test('Tài liệu có đáp án tham chiếu riêng',()=>{
   assert.ok(manifest.length>=3);assert.equal(new Set(manifest.map(v=>v.expected)).size,manifest.length);
-  for(const f of manifest){assert.ok(f.question&&f.expected);assert.ok(fs.readFileSync(path.join(__dirname,'../../../../shared/lumina-performance',f.file),'utf8').includes(f.expected));}
+  for(const f of manifest){assert.ok(f.question&&f.expected);assert.ok(fs.readFileSync(path.join(__dirname,'fixtures',f.file),'utf8').includes(f.expected));}
  });
  function mockChat(failAI=false){
   let chats=[],sessions=[],observed=0;

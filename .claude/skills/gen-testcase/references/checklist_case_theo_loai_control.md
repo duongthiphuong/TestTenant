@@ -852,27 +852,41 @@ Dùng cho các ô nội dung có định dạng (tóm tắt, nội dung, mô t�
 
 Chỉ áp dụng khi chức năng có nhập dữ liệu từ file.
 
+> **Khung tổ chức đợt lớn:** đọc `references/import-excel.md` — pipeline 5 phần (câu hỏi →
+> kịch bản → TC → testdata → ma trận), nhãn oracle đề xuất/`[CHỐT]`/quan sát/chờ BA, wave chạy,
+> một-dòng-một-file, dòng nền. Giữ nguyên mọi bullet dưới đây; file kia nói *cách xếp*, không
+> thay thế checklist.
+
 - Giao diện: nút chọn file, link tải file mẫu, hướng dẫn định dạng; file mẫu tải về mở được và đúng cột theo doc.
+- **W0 trước validate dòng:** case tải mẫu + đối chiếu header đúng từng ký tự (kể cả khoảng trắng/`*`), đủ sheet, named range nếu có — **không tạo bản ghi**. Mẫu UAT và Prod lệch nhau thì ghi rõ, không gộp một kỳ vọng.
 - Định dạng file (`[DS_ĐỊNH_DẠNG]`) và dung lượng (`[MAX_SIZE]`): áp bộ case upload ở 10.1 (đuôi sai, đổi đuôi giả, file quá lớn, file 0 KB). ⚠ HỎI QA: có nhận `.xls`, `.xlsx`, CSV không.
-- File hợp lệ toàn bộ → nhập thành công; số bản ghi tạo ra bằng số dòng dữ liệu trong file; đối chiếu DB.
+- **Ngưỡng dung lượng chưa chốt đơn vị** (MiB vs byte thập phân): đo quanh cả hai cách hiểu (nhỏ hơn 1 / đúng / lớn hơn 1 byte); không chọn một cách để chấm Pass/Fail (`K-01`).
+- File hợp lệ toàn bộ → nhập thành công; số bản ghi tạo ra bằng số dòng dữ liệu trong file; đối chiếu DB / API / danh sách.
 - File rỗng, file chỉ có dòng tiêu đề → báo rõ, không tạo dữ liệu.
-- Tiêu đề cột: thiếu cột, thừa cột, sai tên, sai thứ tự, có khoảng trắng / khác hoa thường → báo lỗi hay vẫn nhận. ⚠ HỎI QA.
-- Số dòng tối đa mỗi lần nhập `[MAX_ROWS]`: đúng giới hạn, vượt 1 dòng. ⚠ HỎI QA.
-- Dòng trống xen giữa dữ liệu; dòng toàn khoảng trắng → bỏ qua hay báo lỗi. ⚠ HỎI QA.
+- Tiêu đề cột: thiếu cột, thừa cột, sai tên, sai thứ tự, có khoảng trắng / khác hoa thường / zero-width / NBSP / mất dấu `*` → báo lỗi hay vẫn nhận. ⚠ HỎI QA.
+- Số dòng tối đa mỗi lần nhập `[MAX_ROWS]`: đúng giới hạn, vượt 1 dòng. **Cấm bỏ dòng im lặng** khi vượt hoặc khi đọc file — bỏ im lặng = lỗi nghiêm trọng dù cách báo vượt giới hạn chưa chốt. ⚠ HỎI QA.
+- Dòng trống xen giữa dữ liệu; dòng toàn khoảng trắng → bỏ qua hay báo lỗi. ⚠ HỎI QA. Tổng báo cáo = thành công + lỗi + bỏ qua (nếu có).
 - Từng ô dữ liệu: áp bộ case của component tương ứng (textbox, ngày, số, droplist…): để trống, vượt độ dài, sai kiểu dữ liệu, ngày sai định dạng, giá trị không có trong danh mục.
-- Dòng trùng nhau trong cùng file; dòng trùng dữ liệu đã có trong hệ thống (ô unique) → bỏ qua, ghi đè hay báo lỗi. ⚠ HỎI QA.
+- **Ô trống trong file test = ô rỗng thật** — không ghi chữ «trống» / «(trống)» / «null» vào ô.
+- **Case một điều kiện (một cột / một tình trạng):** file chỉ một dòng dữ liệu của case đó. Không dùng file nhiều tình trạng dùng chung rồi chấm như đã đo đúng case.
+- **Dòng nền:** khai báo một dòng hợp lệ mang tiền tố `QA-AUTOTEST`; case chỉ đổi đúng cột cần thử.
+- **Danh mục:** nguồn đúng là danh mục trên hệ thống đang chạy, không phải sheet phụ trong file. Sửa sheet danh mục thêm giá trị giả rồi import → từ chối. Tên đơn vị/lĩnh vực phải có trong mẫu/danh mục **của đúng môi trường**. Không dùng giá trị rác test làm dữ liệu Pass báo cáo phát hành.
+- **Bảng quyết định theo trạng thái/loại dòng** (field bắt buộc phụ thuộc): thiếu từng cột, từng cặp, cả nhóm; case ngược (điền field khi trạng thái không yêu cầu). Đối chứng cùng luật trên form tạo tay nếu có.
+- Dòng trùng nhau trong cùng file; dòng trùng dữ liệu đã có trong hệ thống (ô unique) → bỏ qua, ghi đè hay báo lỗi. ⚠ HỎI QA. Chưa chốt khóa trùng → chỉ ghi nhận, không chấm.
 - Một số dòng lỗi, một số dòng đúng → nhập các dòng đúng hay hủy cả lô (all-or-nothing). ⚠ HỎI QA.
-- Kết quả báo lỗi: nêu rõ dòng, cột, lý do; số dòng thành công + số dòng thất bại = tổng số dòng.
+- Kết quả báo lỗi: nêu rõ dòng, cột, lý do; số dòng thành công + số dòng thất bại (+ bỏ qua) = tổng số dòng. Cách đánh số dòng (Excel vs STT) khi có dòng trống xen: ⚠ HỎI QA / `[CHỐT]`.
+- Có bước **xem trước** trước khi lưu: sửa ô trên lưới rồi lưu; xóa dòng trên lưới; lưu hai lần; cột «Sẽ lưu» / chi tiết sẽ lưu — đọc chữ trang, không chỉ ảnh full-page (cột cuối hay bị cắt).
+- Ngày: định dạng `YYYY-MM-DD` / Date thật / `DD/MM/YYYY`; ngày không tồn tại; quan hệ hai cột ngày; ngày tương lai; serial/múi giờ. Ambiguous `03/04/yyyy` → ghi nhận cách đọc. ⚠ HỎI QA.
 - Tiếng Việt có dấu, emoji; CSV mã hóa UTF-8 có BOM, UTF-8 không BOM, ANSI → nhập đúng, không lỗi font.
 - Ô chứa công thức, ô gộp, nhiều sheet, sheet ẩn, ô định dạng văn bản so với số (mất số `0` đầu) → xử lý theo doc. ⚠ HỎI QA.
 - File đặt mật khẩu, file hỏng, file đang mở ở chương trình khác → báo lỗi thân thiện, không lỗi hệ thống.
 - Nhập cùng một file hai lần; hai người nhập cùng lúc → không tạo dữ liệu sai lệch, đúng quy tắc trùng ở trên.
 - Nhập dữ liệu lớn → có trạng thái tiến trình, không treo, không timeout. ⚠ HỎI QA: xử lý đồng bộ hay chạy nền (nhận thông báo khi xong).
 - Lỗi giữa chừng (mất mạng, server lỗi) → không để lại dữ liệu nhập dở (rollback) hoặc báo rõ phần đã nhập. ⚠ HỎI QA.
-- Nội dung ô là thẻ HTML / script / công thức (`=1+1`) → lưu an toàn, hiển thị không thực thi (mục 19).
+- Nội dung ô là thẻ HTML / script / công thức (`=1+1`) → lưu an toàn, hiển thị không thực thi (mục 19). Lane `security` khi chạy injection.
 - Quyền: người không có quyền không thấy nút nhập; gọi thẳng API vẫn bị chặn.
 - Ghi log người nhập, thời điểm, số dòng. ⚠ HỎI QA.
-- Sau khi nhập: dọn dữ liệu kiểm thử đã tạo theo quy trình dọn dữ liệu của dự án.
+- Sau khi nhập (case tạo bản ghi): đối chiếu mã bản ghi + trạng thái/bước/đơn vị đang giữ (theo bảng BA nếu có); dọn dữ liệu kiểm thử + verify remain=0 theo quy trình dọn của dự án.
 
 ---
 

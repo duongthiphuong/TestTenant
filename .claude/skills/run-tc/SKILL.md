@@ -249,6 +249,46 @@ Ghi ra `testdata.file` (mặc định `data/dataset.json`) + một bảng đọc
 
 ---
 
+## Phase 1.6 — Batch Import Excel / CSV (khi bộ case là Nhập file)
+
+Áp khi user chạy case import (vd MTTQ `TC_IMP_*`, hoặc module Import của dự án khác).
+Khung thiết kế nằm ở `gen-testcase/references/import-excel.md` — đây là **cách chạy**.
+
+### Trước batch
+
+1. **W0 / mẫu trước:** nếu wave có case tải mẫu — chạy trước, đối chiếu header/sheet với mẫu vừa tải
+   trên **đúng URL** đợt này. Không dùng file mẫu cũ của ngày khác khi case đòi «mẫu hiện hành».
+2. **Canary mutate:** 1 dòng hợp lệ → xem trước «hợp lệ 1» → lưu được → dọn `remain=0`. Canary fail
+   → dừng batch (ngang cổng môi trường hỏng).
+3. **Đếm dòng file trước xem trước:** case mô tả một dòng mà file có >1 dòng dữ liệu →
+   `BLOCKED` / `INVALIDATED` (dữ liệu không đúng case), **không** chấm theo quan sát file dùng chung.
+4. **Ô trống:** sinh file với ô rỗng thật. Thấy chữ «trống»/«(trống)» trong ô → sửa file, không chạy.
+
+### Khi chạy từng case
+
+1. Bấm **Kiểm tra xem trước** (nếu UI có) trước khi Lưu. Đọc chữ trang
+   (`Tổng N — hợp lệ — lỗi`) và thông báo lỗi dòng/cột — **không** chỉ nhìn ảnh full-page
+   (cột «Sẽ lưu» / chi tiết thường bị cắt).
+2. Case tạo bản ghi: ghi mã server cấp + trạng thái/bước/đơn vị vào «Thực tế» (RT-01).
+3. Case `[CHỐT]` / quan sát / chờ BA: chạy, ghi nhận nguyên văn, **không** tự Pass/Fail phần oracle.
+4. Danh mục: giá trị trong file phải có trên hệ thống/mẫu môi trường đang chạy; thiếu → BLOCKED DATA,
+   không FAIL sản phẩm vì tên đơn vị không tồn tại trên UAT.
+5. Hai case liên tiếp cùng chuỗi xem trước từng byte → `INVALIDATED` (E-01b), dừng wave.
+
+### Sau case / cuối wave
+
+1. Dọn ngay (D-01) + đọc lại `remain=0` (D-02). Wave quy mô (nhiều dòng / file lớn) dọn xong mới
+   sang wave sau.
+2. File biên dung lượng lớn: runner có thể xóa file ≥ ngưỡng sau case — **recheck phải sinh lại
+   đúng số byte** của lượt gốc (không lấy lại file đã xóa trên đĩa).
+3. Đối chứng công khai/Dashboard: ưu tiên API Filter theo mã hồ sơ; ảnh trang chủ có thể không hiện
+   mã trên phần nhìn thấy — ghi rõ nguồn bằng chứng (API vs UI).
+4. Ghi `LESSONS.md` trong thư mục kết quả wave (ô trống, cột xem trước, danh mục lệch mẫu…).
+
+> **[Casey] Import: canary {OK/FAIL} · wave {W#} · một-dòng đúng file {có/không} · dọn remain={n}.**
+
+---
+
 ## Phase 2 — Phân tầng từng check
 
 Gán tier cho mỗi check **trước khi chạy**:

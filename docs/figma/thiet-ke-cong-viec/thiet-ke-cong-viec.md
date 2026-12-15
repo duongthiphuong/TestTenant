@@ -18,7 +18,7 @@
 | **Số chuỗi văn bản** | 519 |
 
 > File này **sinh ra bằng script, không sửa tay** — sửa tay sẽ mất ở lượt kéo sau.
-> Sinh lại: `node shared/figma/keo-design.js --file=hBXv5uM5GD39VrBqqsOVWo --out=shared/figma/thiet-ke-cong-viec`
+> Sinh lại: `node shared/figma/keo-design.js --file=hBXv5uM5GD39VrBqqsOVWo --out=docs/figma/thiet-ke-cong-viec`
 >
 > Đây là **bản chụp tại một thời điểm**, không phải design đang sống. Trước khi viết TC theo nó,
 > đối chiếu `Sửa lần cuối trên Figma` với thực tế; lệch thì kéo lại rồi `git diff` xem đổi gì.

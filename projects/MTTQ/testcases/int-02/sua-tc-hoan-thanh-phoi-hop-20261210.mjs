@@ -57,7 +57,7 @@ function chonDaiDien(list) {
 const reps = chonDaiDien(units189);
 const blockedUnits = new Set(['Công an tỉnh', 'Thi hành án dân sự tỉnh', 'Bộ Chỉ huy Quân sự tỉnh']);
 
-const sharedDir = path.join(here, '../../../../shared/mttq-phoi-hop');
+const sharedDir = path.join(here, '../../testdata/phoi-hop');
 fs.mkdirSync(sharedDir, { recursive: true });
 fs.writeFileSync(path.join(sharedDir, 'QA-AUTOTEST-20mib.bin'), Buffer.alloc(20971520, 65));
 fs.writeFileSync(path.join(sharedDir, 'QA-AUTOTEST-20mib-plus-1.bin'), Buffer.alloc(20971521, 65));
@@ -842,10 +842,10 @@ add({
   caseName: 'Hoàn thành khi tổng dung lượng file đúng 20971520 byte',
   priority: 'P2',
   prerequisites: PRE,
-  testData: `${DATA}. File: shared/mttq-phoi-hop/QA-AUTOTEST-20mib.bin, 20971520 byte`,
+  testData: `${DATA}. File: projects/MTTQ/testdata/phoi-hop/QA-AUTOTEST-20mib.bin, 20971520 byte`,
   steps: [
     completeSteps('Sở Văn hoá, Thể thao và Du lịch', '26. Nhập tiến độ 50'),
-    '28. Đính shared/mttq-phoi-hop/QA-AUTOTEST-20mib.bin',
+    '28. Đính projects/MTTQ/testdata/phoi-hop/QA-AUTOTEST-20mib.bin',
     '29. Bấm Hoàn thành',
     '30. Bấm Đồng ý nếu form cho gửi',
     DON,
@@ -865,10 +865,10 @@ add({
   caseName: 'Hoàn thành khi tổng dung lượng file là 20971521 byte',
   priority: 'P2',
   prerequisites: PRE,
-  testData: `${DATA}. File: shared/mttq-phoi-hop/QA-AUTOTEST-20mib-plus-1.bin, 20971521 byte`,
+  testData: `${DATA}. File: projects/MTTQ/testdata/phoi-hop/QA-AUTOTEST-20mib-plus-1.bin, 20971521 byte`,
   steps: [
     completeSteps('Sở Văn hoá, Thể thao và Du lịch', '26. Nhập tiến độ 50'),
-    '28. Đính shared/mttq-phoi-hop/QA-AUTOTEST-20mib-plus-1.bin',
+    '28. Đính projects/MTTQ/testdata/phoi-hop/QA-AUTOTEST-20mib-plus-1.bin',
     '29. Bấm Hoàn thành',
     '30. Bấm Đồng ý nếu form cho gửi',
     DON,

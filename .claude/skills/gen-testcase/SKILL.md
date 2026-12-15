@@ -250,6 +250,7 @@ Tất cả 4 mode dùng chung:
 - **ai-generative-product.md** — Bước 0 discover + 12 nhóm + AUTO/AI-ASSISTED/HUMAN cho module gen AI (chỉ khi đúng ngữ cảnh)
 - **authz-depth.md** — phân quyền test 3 lớp (UI/Route/API, IDOR, scope, session, race, bulk, import/export)
 - **checklist_case_theo_loai_control.md** — case cần kiểm cho từng loại control, bắt buộc giữ nguyên toàn bộ (xem mục «Checklist case theo loại control» ở trên)
+- **import-excel.md** — khi chức năng có Nhập file/Import: pipeline 5 phần, nhãn oracle đề xuất/`[CHỐT]`/quan sát, wave chạy, một-dòng-một-file, dòng nền (đọc cùng checklist mục 13.7)
 
 **Tham chiếu theo yêu cầu (không tự nạp):**
 

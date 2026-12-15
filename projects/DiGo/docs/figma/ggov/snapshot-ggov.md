@@ -1,6 +1,6 @@
 ﻿# Snapshot Figma (trích) — GGOV
 
-> Trích từ `shared/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md` (kéo 2026-08-26). File gốc sinh bằng script — không sửa tay bản gốc.
+> Trích từ `docs/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md` (kéo 2026-08-26). File gốc sinh bằng script — không sửa tay bản gốc.
 > Tóm tắt nghiệp vụ: `LUONG-HE-THONG.md` trong cùng thư mục. Dự án: DiGo.
 
 ## Trang — GGOV

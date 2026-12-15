@@ -47,7 +47,7 @@ node shared/figma/keo-design.js --file=abc123 --out=projects/HKG/docs/figma --an
 | Tham số | Nghĩa |
 |---|---|
 | `--url=` / `--file=` | Link Figma, hoặc file key trần. Một trong hai là bắt buộc |
-| `--out=` | Thư mục đích. Quy ước: `projects/<DuAn>/docs/figma` |
+| `--out=` | Thư mục đích. Quy ước: `projects/<DuAn>/docs/figma` (một dự án). File Figma gộp nhiều sản phẩm → `docs/figma/<ten>`. **Không** ghi snapshot vào `shared/figma/` |
 | `--ten=` | Ghim tên file sinh ra. Mặc định lấy theo tên file Figma — **đổi tên trên Figma là tên file đổi theo, diff sẽ gãy**. Ghim lại nếu cần diff dài hạn |
 | `--anh` | Xuất thêm PNG @2x của từng frame gốc, vào `<ten>-anh/` |
 | `--depth=N` | Chỉ lấy N tầng. Dùng khi file quá nặng — **nhưng cắt luôn cả TEXT ở tầng sâu**, bản `.md` sẽ thiếu câu chữ |

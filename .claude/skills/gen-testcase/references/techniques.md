@@ -186,6 +186,7 @@ Kinh nghiệm, không suy ra từ spec. Duyệt taxonomy dưới, chọn mục *
 
 **Kết quả một phần**
 - Bulk / import có lẫn dòng lỗi: dòng hợp lệ có được lưu không, báo lỗi đúng dòng nào, có rollback không
+- Import đợt lớn: xem khung `import-excel.md` (pipeline 5 phần, wave, một-dòng-một-file, bảng quyết định theo trạng thái) — bổ sung EP/BVA/DT, không thay
   (spec im lặng → `PENDING Q&A`)
 
 ---

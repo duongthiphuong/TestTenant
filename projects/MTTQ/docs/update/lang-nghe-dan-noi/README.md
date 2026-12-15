@@ -18,4 +18,4 @@
 **Cùng file Figma, dự án khác:**  
 Portal KH → `projects/Portal/docs/figma/portal-khanh-hoa/` · GGOV → `projects/DiGo/docs/figma/ggov/`.
 
-Raw kéo cả file Figma (3 trang): `shared/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md`.
+Raw kéo cả file Figma (3 trang): `docs/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md`.

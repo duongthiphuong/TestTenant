@@ -158,6 +158,11 @@ Từ HKG wave 5 — Phiếu (2026-10-08; Jordan W5 92 phát hiện, QA chọn «
 | R-89 | Expected chỉ khẳng định điều bước đã đo: đọc trạng thái «Đang biểu quyết» không đủ chứng minh hệ thống vẫn nhận được lượt biểu quyết | 2026-10-14 | HKG D-39, QA duyệt Jordan #5 cho PLP_56 |
 | R-90 | Monkey/STT thông luồng: luôn có ST ✗ (vai chưa giữ thử chuyển) **trước** ST hợp lệ trên cùng HS; ưu tiên đích khớp alias có sẵn | 2026-11-04 | MTTQ Monkey W2 Jordan #1,#3 — LN_272 ✗ rồi LN_273 chuyển; chọn MTTQ xã trước |
 | R-91 | Case seed phụ (CAPTCHA/dân) không được làm tiên quyết cứng của chuỗi ST chính; hạ Medium + ghi rõ độc lập | 2026-11-04 | Monkey W2 Jordan #2 — LN_263 vs LN_273 CreateManual |
+| R-92 | Import đợt lớn: pipeline 5 phần trước gen TC hàng loạt — (1) trả lời câu hỏi + nhãn oracle đề xuất/`[CHỐT]`/quan sát/chờ BA · (2) kịch bản nhóm A–N · (3) TC · (4) testdata dòng nền · (5) ma trận. Expected trỏ «theo đề xuất câu n»; đổi đề xuất → đổi cả nhóm. Chi tiết `import-excel.md` | 2026-12-15 · MTTQ Import Excel | Đợt 11–15/12 ổn vì không nhảy thẳng 800+ TC; W0 mẫu trước, wave tuần tự |
+| R-93 | Case import một điều kiện (một cột/một tình trạng/một dòng): file chỉ đúng một dòng dữ liệu của case. File nhiều tình trạng dùng chung chỉ cho case cố ý nhiều dòng. Ô trống = ô rỗng thật, không ghi chữ «trống» | 2026-12-15 · MTTQ | Lượt một dòng lan1 INVALIDATED vì ghi «trống.»; case H dùng file 3/5 status đo sai điều kiện |
+| R-94 | Danh mục import lấy từ hệ thống đang chạy, không từ sheet phụ trong file. Case sửa sheet thêm giá trị giả phải từ chối. Tên đơn vị/lĩnh vực khớp mẫu đúng môi trường (UAT≠Prod). Không dùng giá trị rác test làm Pass báo cáo phát hành | 2026-12-15 · MTTQ câu 22–23, TC_IMP_676 | «a - a» trên UAT; Sở TN&MT không có trong danh mục mẫu |
+| R-95 | Field bắt buộc phụ thuộc trạng thái/loại dòng → bảng quyết định (thiếu từng cột/cặp/cả nhóm + case ngược) + đối chứng cùng luật trên form tạo tay nếu có | 2026-12-15 · MTTQ D-37, H01–H05, L-95/L-96 | Cột T theo tình trạng; CreateManual không có ô «Ngày nộp kết quả» riêng |
+| R-96 | Ngưỡng import chưa chốt đơn vị (MB MiB vs thập phân, max dòng, độ dài ô): đo quanh biên / ghi số đo; cấm bỏ dòng im lặng; không chọn một cách hiểu để chấm Pass/Fail | 2026-12-15 · MTTQ câu 13/20/26, L-80 | 200 MB hai cách hiểu; QA bỏ TC_IMP_800 (100k dòng) vì biên đã đủ |
 
 Mẫu quy trình (HKG wave 6 — QA ủy quyền bỏ cổng, D-30):
 
@@ -427,6 +432,10 @@ Hoặc:
 - **SLA/timeout giây [KHÔNG TÌM THẤY]:** PERF chỉ báo cáo số đo, không tự ngưỡng (`K-01`).
 - **ID đợt này:** `AIS-IMG-<NHÓM>-NNN` (FUNC/VAL/VI/QUOTA/STATE/HIST/SAFE/SPEC/UI/PERF/XMOD/SLIDE); xuất JSON+Excel riêng feature (workbook Lumina ZIP hỏng — cùng pattern AISV/AISA file tách).
 - **Golden ≥3 lần/prompt;** Pass HUMAN: TB≥3.5 và không tiêu chí <2; ≥2 người chấm.
+
+### MTTQ · Import Excel đợt ổn (2026-12-11…15 · Trang)
+- Khung tái sử dụng: `references/import-excel.md` · checklist 13.7 đã bổ sung · R-92…R-96.
+- Chạy: `run-tc` Phase 1.6 · RT-38…RT-42. Nguồn: `projects/MTTQ/testcases/import-excel/` + `results/import-excel/`.
 
 ### Lumina · AIS-MUS Tạo nhạc (2026-12-09 · Jordan tất cả #1–#18)
 - **Quota nhạc:** UI/network dùng `media_type=audio` (giây); `music` là lượt/`units=null` — assert mặc định `audio`. Success → `remaining_units_*` **giảm** (không viết «delta ≥0»).

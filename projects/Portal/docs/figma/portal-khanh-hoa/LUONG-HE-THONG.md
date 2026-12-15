@@ -3,7 +3,7 @@
 > **Phạm vi:** trang Figma **Portal Khánh Hòa** trong file [Thiết kế công việc](https://www.figma.com/design/hBXv5uM5GD39VrBqqsOVWo/Thiết-kế-công-việc).  
 > **Dự án kho:** `projects/Portal/`  
 > **Không gộp:** *Lắng nghe dân nói* → MTTQ `projects/MTTQ/docs/update/lang-nghe-dan-noi/` · *GGOV* → DiGo `projects/DiGo/docs/figma/ggov/`.  
-> **Snapshot thô (trích trang):** [`snapshot-portal-khanh-hoa.md`](./snapshot-portal-khanh-hoa.md) · raw cả file: `shared/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md`  
+> **Snapshot thô (trích trang):** [`snapshot-portal-khanh-hoa.md`](./snapshot-portal-khanh-hoa.md) · raw cả file: `docs/figma/thiet-ke-cong-viec/thiet-ke-cong-viec.md`  
 > **Lần sửa design trên Figma:** 2026-08-25 · kéo snapshot 2026-08-26  
 > Hỏi BA: [`REVIEW-BA-CONFIRM.md`](./REVIEW-BA-CONFIRM.md)  
 > Tóm tắt từ design — không suy diễn ngoài Figma (`K-01`).
