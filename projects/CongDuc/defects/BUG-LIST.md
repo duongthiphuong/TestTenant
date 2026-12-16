@@ -1,6 +1,6 @@
 # Lỗi còn tồn tại — CongDuc
 
-Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `https://congduclangson.ddns.net/denkycung/` · Kiểm lần cuối: **2026-12-15** · Nguồn: `manual-app`, `dev-audit-20261209`, `verify-rft-20261215`, `bug.docx-20261215` · ADO: Portal / `Portal\Portal Merit`
+Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `https://congduclangson.ddns.net/denkycung/` · Kiểm lần cuối: **2026-12-16** · Nguồn: `manual-app`, `dev-audit-20261209`, `verify-rft-20261215`, `bug.docx-20261215`, `deep-uat-20261215` · ADO: Portal / `Portal\Portal Merit`
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
 > ADO là nơi dev nhận việc.
@@ -1158,5 +1158,89 @@ Không thấy lỗi cùng kiểu ở: Quản lý công đức, Hòm công đức
 **Recheck 2026-12-15 (RFT · Phuong):** **BLOCKED** — chưa đo được trạng thái sau CK thành công (thiếu mock Pay/QR hoàn tất). Evidence: `…/L107-*-run*.png`.
 
 **Case:** `MANUAL-L-107` · **ADO:** [#9238](https://dev.azure.com/bpn25106/Portal/_workitems/edit/9238)
+
+---
+
+### L-116 · [Admin / Email] Trang Email bị chặn (/Admin/OrchardCore.Email/EmailBlocked) trả 404 — *(Severity: Cao)*
+
+**Tái hiện:** Đăng nhập `host_admin_qc` Product QC → mở `/Admin/OrchardCore.Email/EmailBlocked`.
+
+**Mong đợi:** Màn Email bị chặn mở thành công (HTTP 200), thao tác được.
+
+**Thực tế:** HTTP 404.
+
+**Case:** `EMAIL_02` (+ EMAIL_03→07) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w4-deep-uat-2026-12-15/evidence/W4_CTT-Email-bi-chan_EMAIL_02.png`
+
+**ADO:** #9274 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9274 · Assign: Tuan Huy
+
+---
+
+### L-117 · [Admin / Menu] /Admin/Navigation trả 404 — *(Severity: Cao)*
+
+**Tái hiện:** Đăng nhập `host_admin_qc` → mở `/Admin/Navigation`.
+
+**Mong đợi:** Màn quản lý menu/Navigation mở thành công.
+
+**Thực tế:** HTTP 404.
+
+**Case:** `MENU_07` (+ MENU_08→10) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w5-deep-uat-2026-12-15/evidence/W5_CTT-Menu_MENU_07.png`
+
+**ADO:** #9275 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9275 · Assign: Tuan Huy
+
+---
+
+### L-118 · [Admin / Workflow] /Admin/Workflows/Types trả 404 — *(Severity: Cao)*
+
+**Tái hiện:** Đăng nhập `host_admin_qc` → mở `/Admin/Workflows/Types`.
+
+**Mong đợi:** Màn cấu hình loại quy trình biên tập mở thành công.
+
+**Thực tế:** HTTP 404.
+
+**Case:** `QTBT_03` (+ CTT_07/08, QTBT_04→08) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w5-deep-uat-2026-12-15/evidence/W5_CTT-Quy-trinh-bien-tap_QTBT_03.png`
+
+**ADO:** #9276 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9276 · Assign: Tuan Huy
+
+---
+
+### L-119 · [Admin / Workflow] /Admin/Workflows trả 404 — *(Severity: Cao)*
+
+**Tái hiện:** Đăng nhập `host_admin_qc` → mở `/Admin/Workflows`.
+
+**Mong đợi:** Màn danh sách workflow biên tập mở thành công.
+
+**Thực tế:** HTTP 404.
+
+**Case:** `DSBT_03` (+ CTT_09/10, DSBT_04→07) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w5-deep-uat-2026-12-15/evidence/W5_CTT-Danh-sach-bien-tap_DSBT_03.png`
+
+**ADO:** #9277 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9277 · Assign: Tuan Huy
+
+---
+
+### L-120 · [Admin / Deployment] /Admin/Deployment trả 404 — *(Severity: Cao)*
+
+**Tái hiện:** Đăng nhập `host_admin_qc` → mở `/Admin/Deployment`.
+
+**Mong đợi:** Màn đồng bộ/deployment nội dung mở thành công.
+
+**Thực tế:** HTTP 404.
+
+**Case:** `CTT_19` (+ CTT_20, CTT_52→55) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w5-deep-uat-2026-12-15/evidence/W5_CTT-Dong-bo-noi-dung_CTT_19.png`
+
+**ADO:** #9278 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9278 · Assign: Tuan Huy
+
+---
+
+### L-121 · [Admin / Phân quyền] host_admin_qc bị AccessDenied tại /Admin/Roles/Index — *(Severity: Cao)*
+
+**Tái hiện:** Đăng nhập `host_admin_qc` → mở `/Admin/Roles/Index`.
+
+**Mong đợi:** Host admin vào được trang Vai trò và thao tác phân quyền.
+
+**Thực tế:** AccessDenied (HTTP ≈200), heading «Công đức».
+
+**Case:** `PQA_50` (+ CTT_51, PT_10, PQA_03) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w6-deep-uat-2026-12-15/evidence/W6_Phan-quyen-Va-Audit_PQA_50.png`
+
+**ADO:** #9279 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9279 · Assign: Tuan Huy
 
 ---

@@ -331,7 +331,8 @@ export function loadCases(wb, sheetName) {
   ws.eachRow((r, i) => {
     if (i === 1) return;
     const id = String(r.getCell(1).value || "").trim();
-    if (!/^[A-Z][A-Z0-9]*_\d+$/.test(id)) return;
+    // Cho phép QT_54, TCQ_90_1, TN_CTV_45 (nhiều đoạn chữ + số)
+    if (!/^[A-Za-z][A-Za-z0-9]*(_[A-Za-z0-9]+)*_\d+$/.test(id)) return;
     out.push({
       id,
       ref: String(r.getCell(isHost ? 6 : 2).value || ""),
