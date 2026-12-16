@@ -1,0 +1,36 @@
+{
+  "localId": "L-97",
+  "id": 9280,
+  "areaPath": "Portal\\CitizenVoice",
+  "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "title": "[Lắng nghe dân nói][CreateManual] Cấp Tỉnh — droplist Đơn vị xử lý chính thiếu đơn vị",
+  "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9280",
+  "attachNote": "",
+  "duplicates": [
+    {
+      "id": 9270,
+      "title": "[Lắng nghe dân nói][UI][Web][Mobile][Quản trị][Hồ sơ kiến nghị] Thực hiện tạo hồ sơ và giao đơn vị phối hợp Lỗi: Dropdownlist Đơn vị phối hợp",
+      "state": "To Do"
+    },
+    {
+      "id": 9269,
+      "title": "[Lắng nghe dân nói][UI][Trang chủ] Kiểm tra dropdown list Lĩnh vực",
+      "state": "To Do"
+    },
+    {
+      "id": 9167,
+      "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Tại Giao đơn vị phối hợp Thực hiện tìm kiếm từ khóa ko tồn tại Lỗi: hiển thị dữ liệu ko chính xác",
+      "state": "Done"
+    },
+    {
+      "id": 9259,
+      "title": "[Lắng nghe dân nói][CreateManual] Hồ sơ đã giải quyết chấp nhận ngày tiếp nhận ở tương lai",
+      "state": "To Do"
+    },
+    {
+      "id": 9258,
+      "title": "[Lắng nghe dân nói][Import Excel] Ngày nộp kết quả ở tương lai vẫn được lưu",
+      "state": "To Do"
+    }
+  ]
+}

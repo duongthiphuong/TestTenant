@@ -686,3 +686,51 @@ vọng cứng.
 - **Ảnh hưởng:** fixture `QA-AUTOTEST-ban-xa` · case phạm vi Ban · charter RFT STT 15/18 · không biết PASS/FAIL khi Ban xã không thấy HS
 - **Cần ai trả lời:** BA / PO (Hoàng nếu liên quan seed ObsoleteRoleNames)
 - **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-182 (README §2)
+
+---
+
+### Q-MTTQ-185 · Luồng mới: chuỗi tuần tự bắt buộc hay vẫn phân loại chọn nhánh?
+- **Điền vào:** `README.md` §4.1 · `docs/update/lang-nghe-dan-noi/LUONG-HE-THONG.md` §4 · `decisions.md` D-39
+- **Phát sinh:** 2026-12-16 — Phuong xác nhận thứ tự đơn vị (D-39); ảnh tay trong Downloads
+- **Vấn đề:** Chuỗi «A → B → C» là **mọi hồ sơ phải đi đủ** các nút, hay vẫn là **phân loại chọn tay** (MTTQ có thể gửi thẳng HĐND hoặc UBND / giải quyết ngay — R-15)?
+- **Ảnh hưởng:** toàn bộ case `[ST]` happy path + chuyển không hợp lệ — ~20 TC; sai hiểu → PASS oan hoặc FAIL oan
+- **Cần ai trả lời:** BA / Phuong đo lại trên UAT (cấu hình QT + nút trên HS mới)
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-185 (README §4.1)
+
+### Q-MTTQ-186 · Cấp tỉnh mở bằng MTTQ xã — `MTTQ_TINH` còn bước nào?
+- **Điền vào:** `README.md` §2 · §4.1 · `docs/phanquyen/phan-quyen-ma-tran-role.md`
+- **Phát sinh:** D-39 ghi cấp tỉnh: MTTQ xã → Ban dân chủ → …
+- **Vấn đề:** Role / đơn vị `MTTQ_TINH` còn giữ bước nào trên QT_TINH không? Hay chỉ còn `MTTQ_XA_PHUONG` mở đầu cả hai cấp?
+- **Ảnh hưởng:** case phân quyền MTTQ tỉnh; tài khoản `QA-AT-mttq-tinh`; ~8–12 TC AUTHZ
+- **Cần ai trả lời:** BA / Dev (cấu hình quy trình + OU)
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-186 (README §2 / §4.1)
+
+### Q-MTTQ-187 · Hủy tiếp nhận gắn bước nào sau khi đổi cổng?
+- **Điền vào:** `docs/phanquyen/nghiep-vu.md` R-19 · D-09 · D-32
+- **Phát sinh:** D-39 bỏ Ban DC khỏi đầu luồng xã; tỉnh Ban DC đứng **sau** MTTQ xã
+- **Vấn đề:** Nút «Hủy tiếp nhận» còn không? Nếu còn — chỉ ở bước MTTQ xã đầu, ở Ban dân chủ (tỉnh), hay cả hai? D-32 (không tiếp nhận lại) còn giữ?
+- **Ảnh hưởng:** nhóm hủy cũ INT07 / INT02 — không chạy lại bằng kỳ vọng B1 Ban
+- **Cần ai trả lời:** BA
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-187
+
+### Q-MTTQ-188 · Tên bước / mã action QT_XA · QT_TINH sau đổi luồng
+- **Điền vào:** `README.md` §4.1 · `docs/phanquyen/luong-tiep-nhan-ho-so.md` (đo lại)
+- **Phát sinh:** D-39 mới có chuỗi đơn vị; discover GET draft 2026-12-16
+- **Phuong xác nhận lại 16/12:** luồng tỉnh **phải xuống MTTQ xã trước** (rồi Ban DC…).
+- **Đã đo (chỉ đọc):** `testcases/luong-moi/discover-qt-20261216.json`
+  - **QT_XA:** cổng đầu `B2` «MTTQ xã tiếp nhận và phân loại» → `B3` HĐND xã → `B4` UBND xã — **khớp D-39 xã** (không còn Ban đầu)
+  - **QT_TINH draft:** vẫn `B1` «Ban dân chủ MTTQ tỉnh…» → `B2` «Phân loại tại MTTQ tỉnh» → HĐND → UBND → Sở — **lệch D-39 tỉnh**
+- **Tái hiện CreateManual cấp Tỉnh 16/12:** holder đầu = **Ban dân chủ MTTQ tỉnh Cao Bằng** (B1) — **không** vào MTTQ xã. Bằng chứng: `results/luong-moi/20261216-tai-hien-q188/`
+- **Đã log bug:** L-98 · ADO [#9285](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9285) · assign Huy Hoàng Phạm (2026-12-16)
+- **Vấn đề còn lại:** QT_TINH trên UAT đã đổi chưa (bản xuất bản vs nháp), hay D-39 tỉnh chưa được cấu hình vào hệ?
+- **Ảnh hưởng:** UC-02 / UC-04 FLOW26 — expected theo D-39 vs cấu hình hiện tại
+- **Cần ai trả lời:** Dev (Huy Hoàng) / BA — sau fix đóng Q-188 + verify L-98
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-188
+
+### Q-MTTQ-189 · Ban dân chủ trên luồng tỉnh — đúng `BAN_DAN_CHU_TINH`?
+- **Điền vào:** `README.md` §2 · D-39
+- **Phát sinh:** chuỗi tỉnh có «Ban dân chủ» giữa MTTQ xã và HĐND
+- **Vấn đề:** Đơn vị/role giữ bước này là `BAN_DAN_CHU_TINH` (và OU tỉnh) chứ không phải Ban xã đã obsolete?
+- **Ảnh hưởng:** fixture `QA-AT` Ban tỉnh; case chuyển MTTQ xã → Ban
+- **Cần ai trả lời:** BA / Dev
+- **Liên kết README:** ⚠ CHƯA CÓ — Q-MTTQ-189

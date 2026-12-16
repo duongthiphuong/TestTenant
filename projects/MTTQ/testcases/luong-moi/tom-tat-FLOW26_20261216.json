@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-16T04:16:16.994Z",
+  "total": 73,
+  "prefix": "FLOW26",
+  "blueprint": "blueprint_luong-moi-phan-quyen_20261216.md",
+  "decision": "D-39",
+  "pending": [
+    "Q-MTTQ-185",
+    "Q-MTTQ-186",
+    "Q-MTTQ-187",
+    "Q-MTTQ-188",
+    "Q-MTTQ-189"
+  ],
+  "byGroup": {
+    "UC-01 Happy path cấp xã › [ST] Chuyển bước hợp lệ": 5,
+    "UC-01 Happy path cấp xã › [ST] Đầu vào dân gửi": 1,
+    "UC-01 Happy path cấp xã › [EG] Đoán lỗi": 2,
+    "UC-02 Happy path cấp tỉnh › [ST] Chuyển bước hợp lệ": 7,
+    "UC-02 Happy path cấp tỉnh › [ST] Đầu vào dân gửi": 1,
+    "UC-02 Happy path cấp tỉnh › [EG] Đoán lỗi": 4,
+    "UC-03 Phân quyền theo bước xã › [DT/AUTHZ] Role × bước": 18,
+    "UC-04 Phân quyền theo bước tỉnh › [DT/AUTHZ] Role × bước": 24,
+    "UC-05 Chuyển không hợp lệ › [ST] ✗ chuyển sai hướng": 6,
+    "UC-06 Hủy tiếp nhận › [ST/AUTHZ]": 4,
+    "UC-02 Happy path cấp tỉnh › [ST] Đo holder thật (Jordan #11)": 1
+  },
+  "draftXlsx": "testcase_FLOW26_20261216.DRAFT.xlsx",
+  "note": "Sau Jordan QA tất cả #1–#11 — 73 TC (thêm FLOW26_73). Xuất workbook qua xuat-vao-testcase-MTTQ.mjs",
+  "jordanFixes": "2026-12-16 tất cả #1–#11",
+  "charters": [
+    {
+      "id": "ET-FLOW-XA",
+      "goal": "Soi nút ẩn/overlay trên luồng xã",
+      "timebox": "25 phút"
+    },
+    {
+      "id": "ET-FLOW-TINH",
+      "goal": "Soi nút/đơn vị giữ trên luồng tỉnh",
+      "timebox": "30 phút"
+    }
+  ]
+}

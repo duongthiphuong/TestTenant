@@ -1,6 +1,6 @@
 ﻿# BUG-LIST — MTTQ
 
-UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **15/12/2026**  
+UAT: https://ubmattran-caobang.ddns.net · Cập nhật: **16/12/2026**  
 File chỉ chứa lỗi còn mở. Đã hết / không phải bug → xem `not-a-bug.md`.  
 ADO: project **Portal** · Iteration **Sprint 34-2026 form 17-8 to 21-8**
 
@@ -1462,5 +1462,57 @@ Lượt: `results/canh-bao-nghi-trung/20261030034252/` · `…/20261030034312/` 
 
 **ADO:** [#9259](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9259)  
 **AreaPath:** `Portal\CitizenVoice`
+
+---
+
+## L-97 · CreateManual: cấp Tỉnh — droplist «Đơn vị xử lý chính» thiếu đơn vị
+
+**Nguồn:** QA (Phuong) 2026-12-16 · ảnh `defects/evidence-L97-createmanual-don-vi-xu-ly-chinh-20261216.png` (Downloads `Screenshot 2026-12-16 112640.png`) · ghi chú chat «thiếu đơn vị»  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net · CreateManual
+
+**Màn hình:** `/admin/Petitions/CreateManual`
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản có quyền CreateManual.
+2. Mở **Thêm hồ sơ thủ công**.
+3. Chọn **Cấp xử lý** = **Tỉnh**.
+4. Mở droplist **Đơn vị xử lý chính** (ô có tìm «Tìm…»).
+
+**Thực tế:** Droplist mở nhưng **thiếu đơn vị** cần chọn khi cấp Tỉnh. Trên ảnh đo, danh sách đang hiện chủ yếu các **Ủy ban MTTQ Việt Nam** cấp xã/phường (vd Phường Thục Phán, Phường Sông Hiến, …) — không đủ tập đơn vị cấp tỉnh (Ban dân chủ / MTTQ tỉnh / HĐND / UBND / sở-ban-ngành tùy cấu hình).
+
+**Mong muốn:** Khi **Cấp xử lý = Tỉnh**, droplist «Đơn vị xử lý chính» liệt kê đủ đơn vị hợp lệ theo cấp tỉnh (lọc đúng cấp), không thiếu đơn vị nghiệp vụ cần chọn.
+
+**Evidence:** `defects/evidence-L97-createmanual-don-vi-xu-ly-chinh-20261216.png`
+
+**ADO:** [#9280](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9280)  
+**AreaPath:** `Portal\CitizenVoice`  
+**Ghi chú trùng gần:** #9270 là droplist **Đơn vị phối hợp** (khác ô) — giữ bug mới cho **Đơn vị xử lý chính** cấp Tỉnh.
+
+---
+
+## L-98 · Cấp tỉnh: cổng tiếp nhận đầu vẫn Ban dân chủ — phải MTTQ xã trước
+
+**Nguồn:** QA (Phuong) 2026-12-16 · D-39 · tái hiện CreateManual cấp Tỉnh · `results/luong-moi/20261216-tai-hien-q188/` · `20261216-buoc-tiep-nhan/`  
+**Mức độ:** QA chưa chọn  
+**Môi trường:** https://ubmattran-caobang.ddns.net
+
+**Màn hình / luồng:** CreateManual cấp Tỉnh · QT_TINH
+
+**Các bước thực hiện:**
+1. Đăng nhập tài khoản có CreateManual.
+2. Tạo hồ sơ thủ công, chọn **Cấp xử lý = Tỉnh**.
+3. Để trống «Đơn vị xử lý chính».
+4. Lưu và xem đơn vị đang giữ + bước hiện tại.
+
+**Thực tế:** Hồ sơ vào **Ban dân chủ MTTQ tỉnh Cao Bằng**, bước **B1**. Cấu hình QT_TINH draft vẫn Ban đầu → MTTQ tỉnh.
+
+**Mong muốn:** Theo luồng mới (D-39): cấp tỉnh **xuống MTTQ xã trước**, rồi Ban dân chủ → HĐND → UBND → sở.
+
+**Evidence:** `results/luong-moi/20261216-tai-hien-q188/` · `results/luong-moi/20261216-buoc-tiep-nhan/` · `testcases/luong-moi/discover-qt-20261216.json`
+
+**ADO:** [#9285](https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9285) · assign **Huy Hoàng Phạm**  
+**AreaPath:** `Portal\CitizenVoice`  
+**Liên quan:** Q-MTTQ-188 · khác L-97 (droplist đơn vị xử lý chính).
 
 ---

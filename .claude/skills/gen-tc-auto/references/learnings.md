@@ -12,7 +12,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Ngày | Feature | Quy tắc |
 |------|---------|---------|
-| _(chưa có — sẽ được ghi sau lần chạy đầu)_ | | |
+| 2026-12-15 | SmartAttend `smartattend` · QA `tất cả` Riley #1–#5 | Smoke từ SATUI P0: login · dashboard · list/CRUD Trường (C/U/D) · list/create HS · báo cáo · mở Nhân viên. Bỏ ★ HW. Cleanup `[UI]` + **CLEANUP_FAILED nếu ≤30s còn**. Mỗi TC tự login (không share session). HS: setup lớp `QA-AUTOTEST-LOP-{ts}` hoặc BLOCKED danh mục. Prefix + `Date.now()`. Chưa API → không bịa endpoint. |
 
 ---
 
@@ -20,7 +20,7 @@ không flag lại mục QA đã từ chối sửa.
 
 | Mẫu | Ghi chú |
 |-----|---------|
-| _(chưa có)_ | |
+| `A_SA_*` + `main_path` + After CLEANUP_FAILED 30s | SmartAttend smoke 2026-12-15 — Riley chấp nhận sau QA `tất cả` |
 
 ---
 

@@ -1,0 +1,36 @@
+{
+  "localId": "L-98",
+  "id": 9285,
+  "title": "[Lắng nghe dân nói][Quy trình tỉnh] Cấp tỉnh tạo hồ sơ vẫn vào Ban dân chủ trước — phải xuống MTTQ xã trước",
+  "areaPath": "Portal\\CitizenVoice",
+  "iterationPath": "Portal\\Sprint 34-2026 form 17-8 to 21-8",
+  "assignedTo": "Huy Hoàng Phạm",
+  "taskboard": "https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9285",
+  "duplicates": [
+    {
+      "id": 9280,
+      "title": "[Lắng nghe dân nói][CreateManual] Cấp Tỉnh — droplist Đơn vị xử lý chính thiếu đơn vị",
+      "state": "To Do"
+    },
+    {
+      "id": 9270,
+      "title": "[Lắng nghe dân nói][UI][Web][Mobile][Quản trị][Hồ sơ kiến nghị] Thực hiện tạo hồ sơ và giao đơn vị phối hợp Lỗi: Dropdownlist Đơn vị phối hợp",
+      "state": "To Do"
+    },
+    {
+      "id": 9269,
+      "title": "[Lắng nghe dân nói][UI][Trang chủ] Kiểm tra dropdown list Lĩnh vực",
+      "state": "To Do"
+    },
+    {
+      "id": 9167,
+      "title": "[Lắng nghe dân nói][Hồ sơ kiến nghị] Tại Giao đơn vị phối hợp Thực hiện tìm kiếm từ khóa ko tồn tại Lỗi: hiển thị dữ liệu ko chính xác",
+      "state": "Done"
+    },
+    {
+      "id": 9209,
+      "title": "[Quản trị / UI] Dùng popup confirm mặc định của trình duyệt thay vì modal xác nhận của hệ thống (6 màn: Chi, Thu, Kho, Loại hiện vật, Điểm tiếp nhận, Kỳ tài chính)",
+      "state": "To Do"
+    }
+  ]
+}

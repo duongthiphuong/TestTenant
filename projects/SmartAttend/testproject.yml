@@ -1,0 +1,81 @@
+# Manifest run-tc — SmartAttend. Đường dẫn tương đối từ projects/SmartAttend/.
+project: SmartAttend
+env: stag
+
+# E-02: đối chiếu target thực tế với URL này trước batch
+targets:
+  - https://i-attendance.ddns.net/sgddtlangson
+
+source:
+  # Nguồn TC duy nhất (manual chi tiết): sheet Tat-ca = SAT + SATUI
+  testcases: testcases/testcase_SmartAttend.xlsx
+  # Smoke auto (10 case) — lọc từ SATUI để chạy nhanh
+  autotests: features/smartattend/auto-testcase.json
+
+accounts_file: account.md
+
+env_gate:
+  enabled: true
+  canary_timeout_ms: 120000
+  # Login SSO admin_A + mở /dashboard (TỔNG QUAN)
+  canary: open_admin_page
+
+circuit_breaker:
+  enabled: true
+  blocked_ratio: 0.30
+  check_every: 10
+
+cache:
+  selectors: cache/selectors.smartattend.json
+  api_map: cache/api.smartattend.json
+  replay_dir: replay/smartattend
+
+mutations_allowed: true
+cleanup:
+  strategy: api
+  prefix: "QA-AUTOTEST-"
+  sweeper: true
+
+lanes:
+  ui: true
+  api: false
+  security: false
+  perf: false
+  et: false
+
+testdata:
+  generate: true
+  file: data/dataset.json
+  prefix: "QA-AUTOTEST-"
+
+security:
+  allowed: false
+  scope: [authz, input, session, config, exposure]
+
+perf:
+  samples: 3
+  paths: []
+  thresholds: {}
+  load_allowed: false
+
+evidence:
+  dir: evidence
+  screenshot_on_pass: true
+  full_page_on_fail: true
+  video_on_fail: true
+  trace_on_fail: true
+  console_network_on_fail: true
+  mask_pii: true
+
+legal_refs: []
+
+concurrency: 4
+timeout_ms: 15000
+slow_ops:
+  upload_processing_ms: 90000
+
+high_risk_cases: []
+
+report:
+  group_similar_failures: true
+  customer_summary: false
