@@ -1,0 +1,100 @@
+[
+  {
+    "id": 9193,
+    "title": "[Quản trị / Tin tức] Ảnh hiển thị bị lỗi",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT Project: CongDuc Chức năng: Quản trị — Tin tức Các bước tái hiện: Đăng nhập trang Quản trị (https://congduclangson.ddns.net/denkycung/Admin) Vào mục Tin tức → quan sát ảnh hiển thị Kết quả thực tế: Trong mục Tin tức ở Quản trị, ảnh hiển thị bị lỗi. Kết quả mong muốn: Ảnh của các bài tin tức tải và hiển thị đầy đủ, rõ ràng, không bị lỗi ảnh. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-80 — [Quản trị / Tin tức] Ảnh hiển thị bị lỗi Automation: Manual trên UAT Evidence: QA Phuong xác nhận trực tiếp trên UAT URL: https://congduclangson.ddns.net/denkycung/Admin AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9195,
+    "title": "[Quản trị / Bình luận / UI] Khi trả lời bình luận, các nút «Đăng phản hồi», «Xóa phản hồi», «Lưu phản hồi» không có màu sắc",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT Project: CongDuc Chức năng: Quản trị — Bình luận / Trả lời bình luận Các bước tái hiện: Đăng nhập trang Quản trị → vào mục quản lý Bình luận Thực hiện trả lời bình luận → quan sát giao diện các nút «Đăng phản hồi», «Xóa phản hồi», «Lưu phản hồi» Kết quả thực tế: Khi trả lời bình luận, các nút «Đăng phản hồi», «Xóa phản hồi», «Lưu phản hồi» đang không có màu sắc. Kết quả mong muốn: Các nút «Đăng phản hồi», «Xóa phản hồi», «Lưu phản hồi» hiển thị đầy đủ màu sắc/style nút rõ ràng theo thiết kế để dễ phân biệt hành động. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-82 — [Quản trị / Bình luận / UI] Khi trả lời bình luận, các nút «Đăng phản hồi», «Xóa phản hồi», «Lưu phản hồi» không có màu sắc Automation: Manual trên UAT Evidence: QA Phuong xác nhận trực tiếp trên UAT URL: https://congduclangson.ddns.net/denkycung/Admin AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9196,
+    "title": "[Quản trị / Quản lý công đức] Bản ghi công đức ẩn danh vẫn cho tích ngôi sao đưa hiển thị lên Bảng vàng",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT Project: CongDuc Chức năng: Quản trị — Quản lý công đức / Bảng vàng Các bước tái hiện: Đăng nhập Quản trị → vào Quản lý công đức (/Admin/Merit/CongDuc/CongDuc) Ghi nhận một bản ghi công đức với tùy chọn «Ẩn danh» Tại màn danh sách công đức, quan sát và click biểu tượng ngôi sao (hiển thị lên Bảng vàng) của bản ghi ẩn danh đó Kết quả thực tế: Ở màn danh sách công đức, vẫn có thể tích ngôi sao để đưa bản ghi công đức ẩn danh hiển thị lên Bảng vàng. Kết quả mong muốn: Với bản ghi công đức ẩn danh, biểu tượng ngôi sao đưa lên Bảng vàng phải bị disable, không cho phép tích hiển thị lên Bảng vàng. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-83 — [Quản trị / Quản lý công đức] Bản ghi công đức ẩn danh vẫn cho tích ngôi sao đưa hiển thị lên Bảng vàng Automation: Manual trên UAT Evidence: QA Phuong xác nhận trực tiếp trên UAT URL: https://congduclangson.ddns.net/denkycung/Admin/Merit/CongDuc/CongDuc AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9216,
+    "title": "[Update][Trang công khai / Bia lưu danh công đức] Bỏ filter tháng/kỳ/năm, đưa Tra cứu lên trên; cập nhật trang «Xem tất cả» và popup kết quả tra cứu theo artifact",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT Project: CongDuc Chức năng: Trang công khai — Bia lưu danh công đức &amp; Tra cứu công đức Các bước tái hiện: 1) Truy cập Trang chủ (https://congduclangson.ddns.net/denkycung/) → khối «Bia lưu danh công đức» 2) Thực hiện tra cứu trực tiếp trên khối Bia lưu danh công đức 3) Click «Xem tất cả» để mở trang danh sách (/bang-vang) → kiểm tra ô tra cứu, bộ lọc Từ ngày – Đến ngày, 3 loại đối tượng (Tất cả / Cá nhân / Tổ chức) và popup kết quả tìm kiếm Kết quả thực tế: Hiện tại Bia lưu danh công đức công khai vẫn đang giữ bộ lọc kỳ/quý (liên quan #9110), chưa đưa Tra cứu lên trên, trang «Xem tất cả» chưa có đủ bộ lọc Từ ngày – Đến ngày + 3 loại (Tất cả / Cá nhân / Tổ chức) và popup kết quả tra cứu (tìm thấy / không tìm thấy) theo yêu cầu cập nhật mới. Kết quả mong muốn: Check lại aritfact đã updated 1. Khối «Bia lưu danh công đức» trên trang công khai: - Bỏ bộ lọc theo tháng / kỳ / năm. - Đưa khu vực «Tra cứu» lên phía trên. 2. Trang danh sách khi click «Xem tất cả» (/bang-vang): - Có ô tra cứu theo: mã công đức, họ tên, số điện thoại,... - Có bộ lọc theo khoảng thời gian: Từ ngày – Đến ngày. - Có 3 tùy chọn loại đối tượng: Tất cả, Cá nhân, Tổ chức. 3. Popup kết quả tra cứ"
+  },
+  {
+    "id": 9217,
+    "title": "[Update][Trang công khai / Công khai thu – chi] Gộp 2 cột Thu và Chi thành 1 cột",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT Project: CongDuc Chức năng: Trang công khai — Công khai thu – chi Các bước tái hiện: Truy cập trang công khai «Công khai thu – chi» (https://congduclangson.ddns.net/denkycung/cong-khai-thu-chi) Quan sát bảng danh sách các khoản thu – chi Kết quả thực tế: Hiện bảng Công khai thu – chi đang tách riêng 2 cột Thu và Chi. Kết quả mong muốn: Gộp 2 cột Thu và Chi thành 1 cột chung (hiển thị số tiền thu/chi kèm dấu + / − hoặc màu phân biệt trong cùng một cột). Technical Evidence (không trộn mô tả nghiệp vụ) Test case: UPDATE-L-88 — [Update][Trang công khai / Công khai thu – chi] Gộp 2 cột Thu và Chi thành 1 cột Automation: Yêu cầu [Update] từ QA Phuong Evidence: QA Phuong yêu cầu cập nhật giao diện bảng Công khai thu – chi URL: https://congduclangson.ddns.net/denkycung/cong-khai-thu-chi AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9218,
+    "title": "[Trang công khai / Công khai thu – chi] Khi mở trang chưa mặc định chọn Quý hiện tại",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT Project: CongDuc Chức năng: Trang công khai — Công khai thu – chi Các bước tái hiện: Truy cập trang công khai «Công khai thu – chi» (https://congduclangson.ddns.net/denkycung/cong-khai-thu-chi) Quan sát giá trị mặc định của bộ lọc kỳ/quý Kết quả thực tế: Khi click vào trang Công khai thu – chi chưa mặc định chọn Quý hiện tại. Kết quả mong muốn: Khi mở trang Công khai thu – chi, bộ lọc mặc định chọn Quý hiện tại. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-89 — [Trang công khai / Công khai thu – chi] Khi mở trang chưa mặc định chọn Quý hiện tại Automation: Manual trên UAT Evidence: QA Phuong xác nhận trực tiếp trên UAT URL: https://congduclangson.ddns.net/denkycung/cong-khai-thu-chi AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9220,
+    "title": "[Quản trị / Tin tức] Chưa có phân trang và chọn số dòng hiển thị mỗi trang",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT (denkycung) Project: CongDuc Chức năng: Quản trị — Tin tức Các bước tái hiện: Đăng nhập Quản trị → mở trang Tin tức (https://congduclangson.ddns.net/denkycung/Admin/TinTuc) Quan sát khu vực cuối danh sách tin tức Kết quả thực tế: Trang Quản trị Tin tức chưa có phân trang và chưa có tùy chọn chọn số dòng hiển thị mỗi trang. Kết quả mong muốn: Có đầy đủ thanh phân trang và dropdown chọn số dòng hiển thị mỗi trang đặt ở khu vực phân trang phía dưới bảng. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-91 — [Quản trị / Tin tức] Chưa có phân trang và chọn số dòng hiển thị mỗi trang Automation: Manual trên UAT denkycung Evidence: QA Phuong xác nhận trực tiếp (liên quan L-54 #9141) URL: https://congduclangson.ddns.net/denkycung/Admin/TinTuc AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9222,
+    "title": "[Quản trị / Bình luận] Click «Duyệt» bình luận không hiển thị toast thành công và không đóng popup",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT / UAT Project: CongDuc Chức năng: Quản trị — Bình luận Các bước tái hiện: Đăng nhập Quản trị → vào quản lý Bình luận Mở popup duyệt bình luận → click «Duyệt» Kết quả thực tế: &lt;như video&gt; Click «Duyệt» không hiển thị toast báo duyệt thành công và không đóng popup. Kết quả mong muốn: Hiển thị toast thông báo duyệt bình luận thành công và tự động đóng popup. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-93 — [Quản trị / Bình luận] Click «Duyệt» bình luận không hiển thị toast thành công và không đóng popup Automation: Manual trên UAT / UAT Evidence: QA Phuong xác nhận trực tiếp URL: https://congduclangson.ddns.net/denkycung/Admin AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9223,
+    "title": "[Quản trị / Tạo mới Tin tức] Yêu cầu tất cả các trường đều bắt buộc và hiển thị thông báo lỗi tiếng Anh",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT / UAT Project: CongDuc Chức năng: Quản trị — Tạo mới Tin tức Các bước tái hiện: Đăng nhập Quản trị → vào Tin tức → Tạo mới Tin tức Bỏ trống các trường không bắt buộc → bấm Tạo tin → quan sát validation và nội dung thông báo lỗi Kết quả thực tế:&lt; như video&gt; ( xem thật kĩ video) Tạo tin đang bị lỗi: yêu cầu tất cả các trường đều là bắt buộc và thông báo lỗi hiển thị bằng tiếng Anh. Kết quả mong muốn: Chỉ validate bắt buộc đúng các trường bắt buộc; toàn bộ thông báo lỗi hiển thị bằng tiếng Việt. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-94 — [Quản trị / Tạo mới Tin tức] Yêu cầu tất cả các trường đều bắt buộc và hiển thị thông báo lỗi tiếng Anh Automation: Manual trên UAT / UAT Evidence: QA Phuong xác nhận trực tiếp (liên quan L-56 #9144) URL: https://congduclangson.ddns.net/denkycung/Admin/TinTuc AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9224,
+    "title": "[Quản trị / Tin tức] Bộ lọc thiếu nút «Lọc» — chọn Chuyên mục/trường lọc phải bấm «Tải lại» mới áp dụng lọc",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT (denkycung) Project: CongDuc Chức năng: Quản trị — Tin tức / Bộ lọc Các bước tái hiện: Đăng nhập Quản trị → mở trang Tin tức (https://congduclangson.ddns.net/denkycung/Admin/TinTuc) Chọn bộ lọc Chuyên mục (vd «Di tích lịch sử») hoặc các trường lọc khác (Trạng thái, Hiển thị, Sắp xếp) Quan sát việc áp dụng bộ lọc và các nút thao tác trên thanh lọc Kết quả thực tế: Thanh lọc ở Quản trị Tin tức thiếu nút «Lọc»; khi chọn Chuyên mục «Di tích lịch sử» (và các trường lọc khác) không tự lọc mà phải bấm «Tải lại» mới áp dụng lọc. Kết quả mong muốn: Có nút «Lọc» riêng (hoặc tự động lọc ngay khi đổi điều kiện); nút «Tải lại» chỉ dùng để tải lại trang/dữ liệu. Đồng bộ với các màn Quản trị khác (Quản lý công đức, Thu, Chi, Sự kiện thanh toán đều đã có nút «Lọc»). Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-95 — [Quản trị / Tin tức] Bộ lọc thiếu nút «Lọc» — chọn Chuyên mục/trường lọc phải bấm «Tải lại» mới áp dụng lọc Automation: Manual trên UAT denkycung + đối chiếu các màn Quản trị trên UAT Evidence: QA Phuong xác nhận trực tiếp URL: https://congduclangson.ddns.net/denkycung/Admin/TinTuc AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9227,
+    "title": "[Trang công khai / Bản đồ di tích] Hiển thị sai thành 2 nút «Danh bạ» và «Bản đồ» thay vì địa chỉ, bản đồ nhúng và nút «Chỉ đường» mở Google Maps",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT / UAT Project: CongDuc Chức năng: Trang công khai — Bản đồ di tích Các bước tái hiện: Truy cập trang công khai → vào mục «Bản đồ di tích» Quan sát nội dung và các nút hiển thị Kết quả thực tế: Bản đồ di tích đang hiển thị 2 nút «Danh bạ» và «Bản đồ» thay vì địa chỉ, map nhúng và nút «Chỉ đường» mở Google Maps. Kết quả mong muốn: Hiển thị đầy đủ địa chỉ di tích, gắn bản đồ (map) trực tiếp và có nút «Chỉ đường» để điều hướng mở Google Maps. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-98 — [Trang công khai / Bản đồ di tích] Hiển thị sai thành 2 nút «Danh bạ» và «Bản đồ» thay vì địa chỉ, bản đồ nhúng và nút «Chỉ đường» mở Google Maps Automation: Manual trên UAT / UAT Evidence: QA Phuong xác nhận trực tiếp (liên quan L-32) URL: https://congduclangson.ddns.net/denkycung/ban-do AI class: PRODUCT_BUG (strong)"
+  },
+  {
+    "id": 9238,
+    "title": "[Tiếp nhận công đức / Màn khách] Sau CK thành công tại quầy — phiếu trên màn khách thiếu thông tin khách; chưa đồng bộ với màn CTV",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT — https://congduclangson.ddns.net/denkycung/ Project: CongDuc Chức năng: Tiếp nhận công đức tại quầy → Chuyển khoản QR → Phiếu trên màn khách &amp; màn CTV Các bước tái hiện: Đăng nhập CTV → chọn điểm tiếp nhận → mở form tạo phiếu công đức chuyển khoản Nhập đầy đủ thông tin khách (họ tên, địa chỉ, …) → tạo mã QR Mở màn hình khách (`/tiep-nhan-cong-duc/man-hinh`) để khách quét CK Khách quét CK thành công tại quầy Đối chiếu phiếu công đức hiển thị trên màn khách với phiếu trên màn CTV Kết quả thực tế: Sau khi khách quét chuyển khoản thành công tại quầy, màn khách hiển thị phiếu công đức không có thông tin của khách .Nội dung phiếu trên màn khách không đồng bộ với phiếu trên màn CTV (cùng giao dịch). Phạm vi / Phase 1.5: Màn khách sau CK thành công — thiếu thông tin khách trên phiếu. Đồng bộ phiếu công đức giữa màn khách ↔ màn CTV (cùng phiếu sau CK) Kết quả mong muốn: Sau CK thành công, màn khách hiển thị phiếu công đức đầy đủ thông tin khách đã nhập ở màn CTV (họ tên, địa chỉ, số tiền, mã phiếu, … tùy thiết kế). Phiếu công đức trên màn khách và màn CTV phải đồng bộ cùng nội dung cho cùng một giao dịch. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUA"
+  },
+  {
+    "id": 9246,
+    "title": "[Quản trị / Đối soát két] Lỗi UI khối thông tin hướng dẫn khi lập biên bản đối soát",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT — https://congduclangson.ddns.net/denkycung/ Project: CongDuc Chức năng: Quản trị → THU – CHI &amp; QUỸ → Đối soát két → Lập biên bản đối soát Các bước tái hiện: Đăng nhập Quản trị UAT Vào THU – CHI &amp; QUỸ → Đối soát két (`/Admin/Merit/CongDuc/Quy/DoiSoatKet`) Mở khu vực «Lập biên bản đối soát» Quan sát khối thông tin hướng dẫn (ô ghi chú màu kem phía trên nút «Ghi nhận đối soát») Kết quả thực tế: Khối hướng dẫn ( .cd-note ) bị lỗi UI: câu hướng dẫn bị tách/vỡ layout quanh cụm in đậm «Tạo điều chỉnh» (xuống dòng lệch, khoảng trắng lớn giữa các đoạn), khó đọc.Nội dung: «Nếu lệch: ghi biên bản tại đây, rồi bấm Tạo điều chỉnh ở lịch sử bên phải — …» Kết quả mong muốn: Khối thông tin hướng dẫn hiển thị một đoạn văn liền mạch, căn chỉnh đẹp, không vỡ dòng/lệch khoảng trắng quanh chữ in đậm «Tạo điều chỉnh». Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-110 — UI khối hướng dẫn (.cd-note) vỡ layout Automation: Playwright UAT · _shot_doisoatket_cd_note_20261214.png · _probe-cd-note-scan-20261214.json Evidence: defects/_shot_doisoatket_cd_note_20261214.png · _shot_doisoatket_form_area_20261214.png URL: https://congduclangson.ddns.net/denkycung/Admin"
+  },
+  {
+    "id": 9250,
+    "title": "[Tin tức / Bình luận] Sau gửi thành công — gửi lại thiếu trường bắt buộc vẫn còn msg «đã được gửi»",
+    "assigned": "Phuong",
+    "state": "Ready For Test",
+    "description": "Environment: UAT — https://congduclangson.ddns.net/denkycung/ Project: CongDuc Chức năng: Trang công khai → Chi tiết tin tức → form Bình luận Các bước tái hiện: Mở chi tiết bài tin tức → khu vực Bình luận Nhập đủ 3 trường bắt buộc (Nội dung, Email, Mã xác nhận) → Gửi bình luận thành công (thấy banner xanh «Bình luận của bạn đã được gửi và đang chờ duyệt.») Tiếp tục gửi bình luận mới nhưng bỏ trống 1 trong 3 trường bắt buộc (vd Email hoặc Mã xác nhận) → bấm Gửi bình luận Kết quả thực tế: Form có hiện validation («Vui lòng nhập email.» / «Vui lòng nhập.») nhưng vẫn còn banner thành công lần trước: «Bình luận của bạn đã được gửi và đang chờ duyệt.»Người dùng dễ hiểu nhầm lần gửi thiếu trường vẫn thành công. Kết quả mong muốn: Khi gửi lại thất bại validation: ẩn/xóa thông báo thành công của lần gửi trước; chỉ hiển thị message lỗi tương ứng các trường thiếu. Technical Evidence (không trộn mô tả nghiệp vụ) Test case: MANUAL-L-112 — Msg thành công lần trước không bị xóa khi submit lỗi validation Automation: Playwright UAT 2026-12-14 · evidence form sau success + sau submit thiếu email/captcha Evidence: defects/_shot_comment_stale_success_form_final_20261214.png · _shot_comment_form_after_"
+  }
+]

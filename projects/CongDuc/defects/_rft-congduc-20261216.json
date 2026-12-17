@@ -1,0 +1,51 @@
+[
+  {
+    "id": 9195,
+    "title": "[Quản trị / Bình luận / UI] Khi trả lời bình luận, các nút «Đăng phản hồi», «Xóa phản hồi», «Lưu phản hồi» không có màu sắc",
+    "state": "Ready For Test",
+    "assignedTo": "Phuong",
+    "changed": "2026-12-16T02:30:25.52Z"
+  },
+  {
+    "id": 9196,
+    "title": "[Quản trị / Quản lý công đức] Bản ghi công đức ẩn danh vẫn cho tích ngôi sao đưa hiển thị lên Bảng vàng",
+    "state": "Ready For Test",
+    "assignedTo": "Phuong",
+    "changed": "2026-12-14T08:56:52.32Z"
+  },
+  {
+    "id": 9216,
+    "title": "[Update][Trang công khai / Bia lưu danh công đức] Bỏ filter tháng/kỳ/năm, đưa Tra cứu lên trên; cập nhật trang «Xem tất cả» và popup kết quả tra cứu theo artifact",
+    "state": "Ready For Test",
+    "assignedTo": "Phuong",
+    "changed": "2026-12-16T02:30:34.02Z"
+  },
+  {
+    "id": 9222,
+    "title": "[Quản trị / Bình luận] Click «Duyệt» bình luận không hiển thị toast thành công và không đóng popup",
+    "state": "Ready For Test",
+    "assignedTo": "Phuong",
+    "changed": "2026-12-16T02:31:12.25Z"
+  },
+  {
+    "id": 9237,
+    "title": "[Chung / Date picker] Ô chọn ngày dùng input native hiển thị mm/dd/yyyy (tiếng Anh) thay vì định dạng tiếng Việt",
+    "state": "Ready For Test",
+    "assignedTo": "Tuan Huy",
+    "changed": "2026-12-15T06:52:20.277Z"
+  },
+  {
+    "id": 9238,
+    "title": "[Tiếp nhận công đức / Màn khách] Sau CK thành công tại quầy — phiếu trên màn khách thiếu thông tin khách; chưa đồng bộ với màn CTV",
+    "state": "Ready For Test",
+    "assignedTo": "Phuong",
+    "changed": "2026-12-14T08:55:48.593Z"
+  },
+  {
+    "id": 9246,
+    "title": "[Quản trị / Đối soát két] Lỗi UI khối thông tin hướng dẫn khi lập biên bản đối soát",
+    "state": "Ready For Test",
+    "assignedTo": "Phuong",
+    "changed": "2026-12-16T02:30:05.023Z"
+  }
+]

@@ -71,59 +71,75 @@ async function shot(page, id, name) {
 /**
  * Luồng Auth đúng (QA):
  * 1) Mở landing https://i-attendance.ddns.net/sgddtlangson
- * 2) Bấm «Đăng nhập» (không VNeID)
+ * 2) Bấm «Đăng nhập» (gate-btn primary — không VNeID)
  * 3) Redirect → authserver-qctech .../Account/Login?tenant=sgddtlangson&...
  */
-async function clickDangNhapLanding(page) {
-  // Ưu tiên nút/link «Đăng nhập» — tránh VNeID
-  const candidates = [
-    page.getByRole('button', { name: /^Đăng nhập$/i }),
-    page.getByRole('link', { name: /^Đăng nhập$/i }),
-    page.locator('a,button').filter({ hasText: /^Đăng nhập$/i }),
-  ];
-  for (const loc of candidates) {
-    const el = loc.first();
-    if (await el.isVisible().catch(() => false)) {
-      const t = ((await el.innerText().catch(() => '')) + (await el.getAttribute('aria-label').catch(() => '') || ''));
-      if (/VNeID/i.test(t)) continue;
-      await el.click({ timeout: 8000 });
-      return true;
-    }
-  }
-  // fallback: mọi text Đăng nhập không kèm VNeID
-  const all = page.getByText(/Đăng nhập/i);
-  const n = await all.count();
-  for (let i = 0; i < n; i++) {
-    const el = all.nth(i);
-    if (!(await el.isVisible().catch(() => false))) continue;
-    const t = (await el.innerText().catch(() => '')) || '';
-    if (/VNeID/i.test(t)) continue;
-    await el.click({ timeout: 8000 });
-    return true;
-  }
-  return false;
+async function clearAuthSession(page) {
+  await page.context().clearCookies();
+  await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+  await page.evaluate(() => {
+    try { localStorage.clear(); } catch { /* ignore */ }
+    try { sessionStorage.clear(); } catch { /* ignore */ }
+  }).catch(() => {});
 }
 
-async function gotoSso(page) {
+/** Landing SPA hydrate ~1–2s sau domcontentloaded — chờ nút local */
+async function waitLandingLoginBtn(page, timeout = 25000) {
+  const primary = page.locator('button.gate-btn.primary').filter({ hasText: 'Đăng nhập' }).filter({ hasNotText: /VNeID/i }).first();
+  try {
+    await primary.waitFor({ state: 'visible', timeout });
+    return primary;
+  } catch {
+    const role = page.getByRole('button', { name: /^Đăng nhập$/i }).first();
+    await role.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+    if (await role.isVisible().catch(() => false)) return role;
+    return null;
+  }
+}
+
+async function clickDangNhapLanding(page) {
+  const btn = await waitLandingLoginBtn(page);
+  if (!btn) return false;
+  await btn.click({ timeout: 8000 });
+  return true;
+}
+
+async function gotoSso(page, { forceLoggedOut = false } = {}) {
   // Đã ở SSO?
   if (/authserver-qctech\.ddns\.net|Account\/Login/i.test(page.url())) {
     if (await page.locator('#LoginInput_UserNameOrEmailAddress').isVisible().catch(() => false)) return;
   }
-  // Đã vào app?
-  if (/sgddtlangson/i.test(page.url())
+  // Đã vào app? (chỉ bỏ qua khi không bắt buộc logged-out)
+  if (!forceLoggedOut
+    && /sgddtlangson/i.test(page.url())
     && await page.getByText('TỔNG QUAN').first().isVisible().catch(() => false)) {
     return;
   }
 
   await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(800);
-
-  // Landing có thể redirect sẵn — hoặc cần bấm Đăng nhập
-  if (!/authserver-qctech|Account\/Login/i.test(page.url())) {
-    const clicked = await clickDangNhapLanding(page);
-    if (!clicked) {
+  // SPA landing: body trống ~0.5s, nút xuất hiện ~1.5s
+  const btn = await waitLandingLoginBtn(page);
+  if (/authserver-qctech|Account\/Login/i.test(page.url())) {
+    await page.locator('#LoginInput_UserNameOrEmailAddress').waitFor({ state: 'visible', timeout: 20000 });
+    return;
+  }
+  if (!btn) {
+    // còn token → có thể đã nhảy dashboard
+    if (await page.getByText('TỔNG QUAN').first().isVisible().catch(() => false)) {
+      if (forceLoggedOut) {
+        await clearAuthSession(page);
+        await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        const btn2 = await waitLandingLoginBtn(page);
+        if (!btn2) throw new Error('Landing không có nút «Đăng nhập» (local) sau clear session');
+        await btn2.click({ timeout: 8000 });
+      } else {
+        return;
+      }
+    } else {
       throw new Error('Landing không có nút «Đăng nhập» (local)');
     }
+  } else {
+    await btn.click({ timeout: 8000 });
   }
 
   await page.waitForURL(/authserver-qctech\.ddns\.net|Account\/Login/i, { timeout: 45000 });
@@ -133,7 +149,7 @@ async function gotoSso(page) {
 async function login(page, user, pass) {
   // Nếu đã trong app thì thôi
   await page.goto(`${BASE}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(500);
+  await page.waitForTimeout(800);
   if (/sgddtlangson\/dashboard/i.test(page.url())
     && await page.getByText('TỔNG QUAN').first().isVisible().catch(() => false)) {
     return;
@@ -305,9 +321,9 @@ async function runCase(page, cred, tc, cls) {
 
     // Auth cases that start logged out
     if (cls.kind === 'OPEN_SSO' || ((tc.module === 'P0-1' || tc.module === 'M01') && /Đăng nhập — mở form|mở form SSO|Bấm Đăng nhập/i.test(tc.name))) {
-      await page.context().clearCookies();
+      await clearAuthSession(page);
       try {
-        await gotoSso(page);
+        await gotoSso(page, { forceLoggedOut: true });
         const url = page.url();
         const text = await pageText(page);
         const urlOk = /authserver-qctech\.ddns\.net.*Account\/Login/i.test(url)
@@ -323,14 +339,13 @@ async function runCase(page, cred, tc, cls) {
         r.actual = e.message;
         r.evidence.push(await shot(page, tc.id, 'fail'));
       }
-      // Không login lại — case kế (LOGIN_*) tự clearCookies + gotoSso
       return r;
     }
 
     if (cls.kind === 'LOGIN_NEG') {
-      await page.context().clearCookies();
+      await clearAuthSession(page);
       try {
-        await gotoSso(page);
+        await gotoSso(page, { forceLoggedOut: true });
       } catch (e) {
         r.status = 'BLOCKED'; r.blockedCause = 'ENV'; r.actual = `Không tới SSO: ${e.message}`;
         r.evidence.push(await shot(page, tc.id, 'blocked'));
@@ -354,7 +369,7 @@ async function runCase(page, cred, tc, cls) {
     }
 
     if (cls.kind === 'LOGIN_OK') {
-      await page.context().clearCookies();
+      await clearAuthSession(page);
       await login(page, cred.user, cred.pass);
       const ok = /dashboard/i.test(page.url()) && /TỔNG QUAN/i.test(await pageText(page));
       r.evidence.push(await shot(page, tc.id, 'assert'));
@@ -366,24 +381,45 @@ async function runCase(page, cred, tc, cls) {
     await ensureApp(page, cred);
 
     if (cls.kind === 'LOGOUT') {
-      // mở menu user
-      await page.getByText(/admin@|admin_A|Đang nhận/i).first().click().catch(() => {});
-      await page.waitForTimeout(400);
-      const out = page.getByText(/Đăng xuất|Logout/i).first();
+      // Góc phải: nút email quản trị (ant-dropdown-trigger) → menu «Đăng xuất»
+      await page.goto(`${BASE}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await page.getByText('TỔNG QUAN').first().waitFor({ timeout: 15000 }).catch(() => {});
+      const userBtn = page.locator('button.ant-dropdown-trigger').filter({ hasText: /@/ }).first();
+      let opened = false;
+      if (await userBtn.isVisible().catch(() => false)) {
+        await userBtn.click({ timeout: 8000 });
+        opened = true;
+      } else {
+        // fallback: chữ email / alias trên topbar
+        const emailish = page.getByText(new RegExp(cred.user.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '|@', 'i')).first();
+        if (await emailish.isVisible().catch(() => false)) {
+          await emailish.click({ timeout: 8000 }).catch(() => {});
+          opened = true;
+        }
+      }
+      await page.waitForTimeout(500);
+      const out = page.locator('.ant-dropdown:not(.ant-dropdown-hidden)').getByText(/^Đăng xuất$/i).first();
+      const outAlt = page.getByRole('menuitem', { name: /^Đăng xuất$/i }).first();
       if (await out.isVisible().catch(() => false)) await out.click();
+      else if (await outAlt.isVisible().catch(() => false)) await outAlt.click();
       else {
-        // thử icon user
-        await page.locator('header button, .ant-dropdown-trigger').last().click().catch(() => {});
-        await page.getByText(/Đăng xuất/i).first().click().catch(() => {});
+        r.status = 'BLOCKED';
+        r.blockedCause = 'TOOL';
+        r.actual = `Không mở được menu user (opened=${opened}); không thấy «Đăng xuất»`;
+        r.evidence.push(await shot(page, tc.id, 'blocked'));
+        await login(page, cred.user, cred.pass);
+        return r;
       }
       await page.waitForTimeout(2000);
+      // về landing hoặc SSO — mất phiên
       const text = await pageText(page);
-      const ok = /Đăng nhập|authserver|chưa đăng nhập/i.test(text + page.url()) || !/TỔNG QUAN/i.test(text);
+      const ok = /Đăng nhập|authserver|gate-btn/i.test(text + page.url())
+        || await page.locator('button.gate-btn.primary').filter({ hasText: 'Đăng nhập' }).first().isVisible().catch(() => false)
+        || !/TỔNG QUAN/i.test(text);
       r.evidence.push(await shot(page, tc.id, 'assert'));
-      r.status = ok ? 'PASS' : 'BLOCKED';
-      if (!ok) { r.blockedCause = 'TOOL'; r.actual = 'Không tìm thấy Đăng xuất trên UI'; }
-      else r.actual = `afterLogout url=${page.url()}`;
-      // login lại cho case sau
+      r.status = ok ? 'PASS' : 'FAIL';
+      r.actual = `afterLogout url=${page.url()}; loggedOut=${ok}`;
+      await clearAuthSession(page);
       await login(page, cred.user, cred.pass);
       return r;
     }
@@ -401,15 +437,15 @@ async function runCase(page, cred, tc, cls) {
     }
 
     if ((tc.module === 'P0-1' || tc.module === 'M01') && cls.kind === 'OPEN') {
-      await page.context().clearCookies();
+      await clearAuthSession(page);
       await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await page.waitForTimeout(1000);
+      const loginBtn = await waitLandingLoginBtn(page);
       const text = await pageText(page);
-      // Landing: có «Đăng nhập» local (+ có thể nhắc VNeID)
-      const hasLogin = /Đăng nhập/i.test(text)
-        || await page.getByRole('button', { name: /^Đăng nhập$/i }).first().isVisible().catch(() => false)
-        || await page.getByRole('link', { name: /^Đăng nhập$/i }).first().isVisible().catch(() => false);
-      const hasVneidHint = /VNeID/i.test(text);
+      const hasLogin = !!loginBtn
+        || /Đăng nhập/i.test(text)
+        || await page.getByRole('button', { name: /^Đăng nhập$/i }).first().isVisible().catch(() => false);
+      const hasVneidHint = /VNeID/i.test(text)
+        || await page.locator('button.gate-btn.vneid').first().isVisible().catch(() => false);
       r.evidence.push(await shot(page, tc.id, 'assert'));
       r.status = hasLogin ? 'PASS' : 'FAIL';
       r.actual = `landing url=${page.url()}; hasĐăngNhập=${hasLogin}; VNeID hint=${hasVneidHint}`;
@@ -457,8 +493,8 @@ async function runCase(page, cred, tc, cls) {
         return r;
       }
       if (/Ghi nhớ|Quên mật khẩu/i.test(tc.name)) {
-        await page.context().clearCookies();
-        try { await gotoSso(page); } catch (e) {
+        await clearAuthSession(page);
+        try { await gotoSso(page, { forceLoggedOut: true }); } catch (e) {
           r.status = 'BLOCKED'; r.blockedCause = 'ENV'; r.actual = e.message;
           r.evidence.push(await shot(page, tc.id, 'blocked'));
           return r;

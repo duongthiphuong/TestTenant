@@ -109,3 +109,10 @@ Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đ�
 ### HKG · file seed hành chính nguyên chất (2026-11-27 · Phuong · D-106)
 - Seed / demo / tạo Biểu mẫu: chỉ dùng file trong `shared/seed-documents/hanh-chinh/` (giấy mời, kết luận, tờ trình…). **Cấm** stub «QA-AUTOTEST» trong nội dung tệp; `upload-fixtures` chỉ cho case biên.
 - Biểu mẫu Giấy mời/Kết luận: `hanh-chinh/bieu-mau/`. Sinh lại: `node shared/seed-documents/gen-bieu-mau-files.cjs`.
+
+### SmartAttend · Auth landing → SSO (2026-12-16 · Phuong)
+- Luồng đúng: `https://i-attendance.ddns.net/sgddtlangson` → bấm **«Đăng nhập»** (`button.gate-btn.primary`, không VNeID) → `authserver-qctech.ddns.net/Account/Login?tenant=sgddtlangson&…`.
+- Landing SPA: `domcontentloaded` xong body còn trống ~0.5s; nút xuất hiện ~1.5s — phải `waitFor` nút, không assert sau sleep ngắn.
+- Case logged-out: `clearCookies` + `localStorage`/`sessionStorage`; token OIDC còn thì nhảy thẳng dashboard, tưởng «không có Đăng nhập».
+- Không dùng `/auth/login` làm lối vào chính. Runner: `run-satd-waves.mjs` · `run-smoke-asa.mjs`.
+- Đăng xuất: góc phải topbar — `button.ant-dropdown-trigger` hiện email (`admin@…`) → menu `account-menu` → «Đăng xuất» (cùng Đổi mật khẩu / Liên kết VNeID).

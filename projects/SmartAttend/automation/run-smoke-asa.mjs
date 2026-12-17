@@ -59,39 +59,12 @@ async function login(page, user, pass) {
     return { already: true };
   }
 
-  // QA: landing → bấm «Đăng nhập» → authserver-qctech .../Account/Login?tenant=sgddtlangson
+  // QA: landing → bấm «Đăng nhập» (gate-btn primary) → authserver-qctech .../Account/Login?tenant=sgddtlangson
   await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForTimeout(800);
   if (!/authserver-qctech|Account\/Login/i.test(page.url())) {
-    const candidates = [
-      page.getByRole('button', { name: /^Đăng nhập$/i }),
-      page.getByRole('link', { name: /^Đăng nhập$/i }),
-      page.locator('a,button').filter({ hasText: /^Đăng nhập$/i }),
-    ];
-    let clicked = false;
-    for (const loc of candidates) {
-      const el = loc.first();
-      if (!(await el.isVisible().catch(() => false))) continue;
-      const t = ((await el.innerText().catch(() => '')) || '');
-      if (/VNeID/i.test(t)) continue;
-      await el.click({ timeout: 8000 });
-      clicked = true;
-      break;
-    }
-    if (!clicked) {
-      const all = page.getByText(/Đăng nhập/i);
-      const n = await all.count();
-      for (let i = 0; i < n; i++) {
-        const el = all.nth(i);
-        if (!(await el.isVisible().catch(() => false))) continue;
-        const t = (await el.innerText().catch(() => '')) || '';
-        if (/VNeID/i.test(t)) continue;
-        await el.click({ timeout: 8000 });
-        clicked = true;
-        break;
-      }
-    }
-    if (!clicked) throw new Error('Landing không có nút «Đăng nhập»');
+    const btn = page.locator('button.gate-btn.primary').filter({ hasText: 'Đăng nhập' }).filter({ hasNotText: /VNeID/i }).first();
+    await btn.waitFor({ state: 'visible', timeout: 25000 });
+    await btn.click({ timeout: 8000 });
   }
 
   await page.waitForURL(/authserver-qctech\.ddns\.net|Account\/Login/i, { timeout: 60000 });
