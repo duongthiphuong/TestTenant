@@ -5,11 +5,13 @@
 > nhau**. Thấy hệ thống chạy khác mô tả thì **hệ thống là căn cứ để viết test**, còn chênh lệch đó
 > phải thành câu hỏi gửi khách, đừng tự sửa README theo hệ thống.
 >
-> **Giai đoạn hiện tại (2026-12-15):** Dev **mới bắt đầu làm** — **chưa có bản dựng / URL để xem**.
-> Việc QA lúc này chỉ là **đọc tài liệu, nắm nghiệp vụ, gom câu hỏi** — không gen TC hàng loạt, không
-> chạy test, không đòi account/BASE_URL như đang có hệ.
+> **Giai đoạn hiện tại (2026-12-21):** Đã có bảng URL UAT Lạng Sơn (D-07) **và** host DDNS user cấp
+> hôm nay (`https://elearning-so-gddt.ddns.net/` — xem §6.2, Q-EL-16). Đã có **1 tài khoản** alias
+> `so_admin_A` (`account.md`, gitignore): login được, nhưng UI báo **chưa phân công** nên chưa vào
+> được chức năng Sở / cổng quản trị (Q-EL-01 còn các vai trò khác · Q-EL-15). **Không** gen TC hàng
+> loạt / chạy batch cho đến khi TK làm việc được + QA duyệt phạm vi.
 >
-> **Phạm vi MVP (khi có bản dựng):** dữ liệu mẫu; luồng mở lớp → điểm danh → khóa → chỉ số tăng lượt.
+> **Phạm vi MVP (khi chạy test):** dữ liệu mẫu; luồng mở lớp → điểm danh → khóa → chỉ số tăng lượt.
 > GĐ2+ trong danh mục **chưa** mặc định trong đợt test đầu trừ khi QA mở rộng.
 
 ---
@@ -31,8 +33,8 @@ trong đó **chỉ số tăng lượt người học (chỉ số 3) bắt buộc
 | Vai trò | Là ai ngoài đời | Làm được gì (theo tài liệu) | Có tài khoản test chưa |
 |---|---|---|---|
 | Đội vận hành nền tảng | Vận hành SaaS | AdminCenter: tạo tỉnh, gói, theo dõi triển khai | ⚠ CHƯA CÓ — Q-EL-01 |
-| Quản trị viên tỉnh | Quản trị đơn vị tỉnh | Đơn vị, tài khoản/quyền, nhóm xã, ngưỡng/kỳ chỉ số, danh mục | ⚠ CHƯA CÓ — Q-EL-01 |
-| Cán bộ Sở GD&ĐT | Sở Giáo dục và Đào tạo | Theo dõi toàn tỉnh, nhắc xã, hậu kiểm (chủ yếu sau MVP) | ⚠ CHƯA CÓ — Q-EL-01 |
+| Quản trị viên tỉnh | Quản trị đơn vị tỉnh | Đơn vị, tài khoản/quyền, nhóm xã, ngưỡng/kỳ chỉ số, danh mục | ⚠ CHƯA CÓ TK riêng — Q-EL-01. Alias `so_admin_A` có role `admin` nhưng `/organization` bị đẩy về `/admin` (Q-EL-15) |
+| Cán bộ Sở GD&ĐT | Sở Giáo dục và Đào tạo | Theo dõi toàn tỉnh, nhắc xã, hậu kiểm (chủ yếu sau MVP) | Có alias `so_admin_A` (2026-12-21): login được. ⚠ CHƯA CÓ phân công để làm việc Sở — Q-EL-15 |
 | Cán bộ / lãnh đạo UBND xã | UBND xã | Theo dõi xã, nhập/đối soát số liệu gốc, duyệt kế hoạch, xác nhận hồ sơ | ⚠ CHƯA CÓ — Q-EL-01 |
 | Ban giám đốc / cán bộ / GV / CTV Trung tâm | Trung tâm học tập cộng đồng | Tổ chức lớp, học viên, điểm danh; Giám đốc khóa số liệu | ⚠ CHƯA CÓ — Q-EL-01 |
 | Cán bộ thôn/bản/tổ dân phố | Cán bộ địa bàn | Điểm học, đăng ký hộ, điểm danh (MVP hẹp / GĐ1A+) | ⚠ CHƯA CÓ — Q-EL-01 |
@@ -143,15 +145,47 @@ MVP chỉ **hiển thị đầy đủ chỉ số 3**; các chỉ số 1–2, 4�
 
 | | |
 |---|---|
-| **Trạng thái** | **Chưa có hệ để xem** — Dev mới bắt đầu (chốt 2026-12-15 · QA Trang) |
-| **BASE_URL** | ⚠ CHƯA CÓ — Q-EL-02 · hỏi khi Dev có môi trường thử |
-| **Hệ khác cùng tồn tại** | ⚠ CHƯA CÓ — Q-EL-03 · hỏi khi có môi trường |
-| Tài khoản | `account.md` chưa tạo — Q-EL-01 · hỏi khi có hệ |
-| **Được mutate dữ liệu** | ⚠ CHƯA CÓ — Q-EL-07 · hỏi khi có hệ (doc: MVP dùng dữ liệu mẫu) |
-| **Có dữ liệu thật của người dùng** | ⚠ CHƯA CÓ — Q-EL-08 · hỏi khi có hệ |
+| **Trạng thái** | Có bảng URL D-07 (2026-12-18) **và** đã vào host DDNS Sở (2026-12-21 · D-08). ⚠ CHƯA CÓ host chuẩn — Q-EL-16 |
+| **BASE_URL (đã vào)** | `https://elearning-so-gddt.ddns.net/` · tenant `langson_so_gddt` · xem §6.2 |
+| **BASE_URL (bảng UAT 18/12)** | Pattern `{đơn-vị}.langson.edu.vn` — bảng §6.1 · nguồn `docs/uat-langson-urls-2026-12-18.jpg` |
+| **Hệ / cổng cùng tồn tại** | Trên host DDNS Sở: `/gioi-thieu` (người dân) · `/admin` (nghiệp vụ) · `/organization` (quản trị đơn vị). Auth `authserver-qctech.ddns.net` · API `elearning-server.ddns.net`. Bảng D-07 vẫn ghi `/can-bo` · `/nguoi-dan`. ⚠ AdminCenter còn treo — Q-EL-03 |
+| Tài khoản | `account.md` đã tạo (gitignore) · alias `so_admin_A`. Các vai trò khác — ⚠ Q-EL-01 |
+| **Được mutate dữ liệu** | ⚠ CHƯA CÓ — Q-EL-07 |
+| **Có dữ liệu thật của người dùng** | ⚠ CHƯA CÓ — Q-EL-08 |
 
-> Stack theo tài liệu (chưa xác minh trên hệ): AdminCenter React · web Orchard Core · API ABP ·
-> PostgreSQL · SSO cán bộ · app Flutter (sau). PA3: nhiều tenant/vùng trong mỗi tỉnh.
+### 6.1 URL UAT thí điểm Lạng Sơn (minh họa đơn vị)
+
+> Subdomain `xa-a` / `thon-b` / `tt-x` trên ảnh là **tên minh họa**; pattern thật = `{mã-đơn-vị}.langson.edu.vn`.
+> Khi có tên tenant thật, cập nhật bảng này và `decisions.md` D-07.
+
+| Đơn vị | Địa chỉ truy cập | Phạm vi nghiệp vụ |
+|---|---|---|
+| Sở GD&ĐT | `sogddt.langson.edu.vn/can-bo` | Tổng hợp, giám sát toàn tỉnh |
+| UBND xã A | `xa-a.langson.edu.vn/can-bo` | Quản lý và đối soát số liệu xã |
+| Thôn B | `thon-b.langson.edu.vn/can-bo` | Theo dõi học viên, lớp và minh chứng được giao |
+| Trung tâm X | `tt-x.langson.edu.vn/can-bo` | Quản lý lớp, giáo viên, học viên, điểm danh |
+| Người dân | `tt-x.langson.edu.vn` | Xem thông tin công khai |
+| Học viên | `tt-x.langson.edu.vn/nguoi-dan` | Đăng ký và tham gia học tập |
+
+**Nguồn:** ảnh bảng UAT · lưu `docs/uat-langson-urls-2026-12-18.jpg` · D-07
+
+### 6.2 Host đã vào ngày 2026-12-21 (user cấp)
+
+| Mục | Giá trị quan sát |
+|---|---|
+| Web Sở | `https://elearning-so-gddt.ddns.net/` |
+| Cổng người dân | `/gioi-thieu` |
+| Cổng nghiệp vụ | `/admin` |
+| Cổng quản trị đơn vị | `/organization` |
+| Auth | `https://authserver-qctech.ddns.net` · tenant `elearningcenter_langson` |
+| API | `https://elearning-server.ddns.net` · tenant `langson_so_gddt` |
+
+Nguồn: probe login alias `so_admin_A` · `results/probe-so-20261221/PROBE-SO-20261221.md` · D-08.  
+Khác D-07 (`*.langson.edu.vn` + `/can-bo`) — **chưa** thay D-07; hỏi Q-EL-16.
+
+> Stack trên hệ thật (2026-12-21): SPA React (Vite) · API ABP · Auth Server OpenIddict/OIDC.
+> Tài liệu init còn ghi Orchard Core — lệch thì hỏi, chưa sửa README nghiệp vụ theo hệ.
+> PostgreSQL / Flutter / PA3: chưa xác minh trên hệ.
 
 ---
 
@@ -185,9 +219,11 @@ Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá
 
 ## 10. Chạy
 
-Hiện **không chạy test** — chưa có URL/bản dựng.
+Hiện **chưa chạy batch test**. Đã login alias `so_admin_A` trên host §6.2 (fingerprint trong
+`results/probe-so-20261221/PROBE-SO-20261221.md`) nhưng TK chưa có phân công nên chưa vào chức năng
+Sở (Q-EL-15). Các vai trò khác còn Q-EL-01.
 
-Khi có môi trường:
+Khi có TK + được phép chạy:
 
 ```bash
 node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
@@ -198,8 +234,10 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 
 ## 11. Ràng buộc riêng
 
-- **Giai đoạn tìm hiểu:** ưu tiên đọc `docs/` + `decisions.md` + `pending/`; không gen TC hàng loạt
-  và không mở run-tc cho đến khi có bản dựng + QA duyệt phạm vi.
+- **Giai đoạn hiện tại:** ưu tiên đọc `docs/` + `decisions.md` + `pending/`. Đã có host §6.2 và alias
+  `so_admin_A`, nhưng **không** gen TC hàng loạt / mở run-tc cho đến khi TK vào được chức năng
+  (Q-EL-15) + đủ vai trò cần test (Q-EL-01) + QA duyệt phạm vi.
+  Báo cáo phải ghi đúng host + path đã vào (`E-02`) — hiện DDNS và bảng D-07 đang lệch (Q-EL-16).
 - **Assert pháp lý / chỉ số / ngưỡng:** chỉ trích `docs/legal_refs/TT-42-2026-TT-BGDDT.pdf` hoặc câu
   đã chốt trong `decisions.md` — không lấy từ trí nhớ (`K-01`).
 - **Hai nguồn danh mục:** `Danh-muc-chuc-nang.xlsx` (đầy đủ) vs `MVP-Phan-tich…xlsx` (MVP). Đợt đầu

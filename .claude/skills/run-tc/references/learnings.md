@@ -116,3 +116,10 @@ Cleanup đọc lại phải assert HTTP200 và Array.isArray(value) trước đ�
 - Case logged-out: `clearCookies` + `localStorage`/`sessionStorage`; token OIDC còn thì nhảy thẳng dashboard, tưởng «không có Đăng nhập».
 - Không dùng `/auth/login` làm lối vào chính. Runner: `run-satd-waves.mjs` · `run-smoke-asa.mjs`.
 - Đăng xuất: góc phải topbar — `button.ant-dropdown-trigger` hiện email (`admin@…`) → menu `account-menu` → «Đăng xuất» (cùng Đổi mật khẩu / Liên kết VNeID).
+
+### ELearning · Discover host Sở DDNS (2026-12-21 · Phuong)
+- Login cán bộ: landing `https://elearning-so-gddt.ddns.net/` → link «Đăng nhập cán bộ» (`href=/auth/login`, không phải button) → Auth tenant `elearningcenter_langson`.
+- API nghiệp vụ ở `https://elearning-server.ddns.net`. Gọi `/api/...` trên host web trả HTML SPA — không dùng status đó để chấm quyền.
+- `my-contexts=[]` thì `/admin` chỉ menu Tổng quan + Hồ sơ thẩm định; vào `/me` sidebar lại hiện đủ nhóm Trung tâm / Cán bộ Sở / UBND xã / Thôn. Discover phải mở cả hai layout.
+- Path D-07 `/can-bo` trên host DDNS Sở trả «Không tìm thấy trang». `/gioi-thieu` trên host Sở: «Không xác định được Trung tâm».
+- Mở thẳng `/admin` khi chưa login: 3/3 lần boot «Unexpected token '<'» vì SPA gọi `https://elearning-so-gddt.ddns.net/api/organization/province-login` nhận HTML.
