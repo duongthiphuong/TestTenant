@@ -1,4 +1,13 @@
-# Blueprint v2 — Đăng nhập quản trị MTTQ (áp checklist control)
+# Tài liệu test case — testcases/dang-nhap
+
+> Gộp tự động ngày 22/12/2026 từ 2 file .md cũ (sắp theo thời gian). Tiêu đề mỗi mục là đường dẫn file gốc.
+
+
+---
+
+## testcases/dang-nhap/blueprint_dang-nhap-checklist_20261001.md
+
+## Blueprint v2 — Đăng nhập quản trị MTTQ (áp checklist control)
 
 Ngày: 2026-10-01 · prefix `DN` · mode manual · **ĐÃ DUYỆT** (Phuong, 2026-10-01, nguyên trạng, làm lại cả bộ). Sau review Jordan, QA chọn «tất cả»: bộ cuối là **100 TC** (xem mục «Thay đổi sau review» ở cuối file). Cây bên dưới là bản đã duyệt ban đầu (88 TC).
 
@@ -10,7 +19,7 @@ Không có tài liệu đặc tả đăng nhập. Chưa soi được giao diện
 
 Kỳ vọng chung cho các dạng định danh sai định dạng (email, SĐT): không đăng nhập được và có thông báo lỗi. Chữ thông báo chờ Q4 và Q14, nên chỉ ghi nhận, không chấm đúng/sai nội dung.
 
-## Cây
+### Cây
 
 ```
 FEATURE: Đăng nhập quản trị MTTQ     prefix DN     24 TC cũ giữ nguyên + 64 TC mới (DN_25–DN_88) + 1 charter
@@ -124,7 +133,7 @@ Tổng: 24 TC cũ giữ nguyên + 64 TC mới (DN_25–DN_88) = 88 TC, 1 charter
 
 Mỗi TC chỉ chứa một giá trị không hợp lệ (nhánh email, SĐT mỗi dòng một TC).
 
-## Chỗ hở — cần quyết trước khi gen
+### Chỗ hở — cần quyết trước khi gen
 
 | Mã | Câu hỏi | Ảnh hưởng | Hỏi ai |
 |---|---|---|---|
@@ -152,13 +161,13 @@ Q1–Q5 lấy từ `questions_dang-nhap_20261001.md` (giữ mã). Q6 đã đóng
 
 README MTTQ dòng 205 ghi có link `Đăng ký` ngay trang đăng nhập admin, mâu thuẫn với «chỉ 3 yếu tố». Chưa sửa README: cần QA cho biết trang đăng nhập này có phải trang `/admin/Account/Login` không, rồi mới sửa (`K-03`).
 
-## Ghi chú chạy
+### Ghi chú chạy
 
 - Nhóm ATTT (§19) chỉ **sinh** case. Chạy lane `security` khi QA gọi tên trong lượt yêu cầu, không chạy trên prod, payload không phá hủy.
 - Case tạo dữ liệu: không có (đăng nhập không tạo bản ghi). Không cần dọn `QA-AUTOTEST`.
 - Username, email, SĐT, mật khẩu dùng alias lấy từ `account.md`, không ghi giá trị thật vào sheet hay repo.
 
-## Thay đổi sau review (Jordan 6/10, QA chọn «tất cả», 2026-10-01)
+### Thay đổi sau review (Jordan 6/10, QA chọn «tất cả», 2026-10-01)
 
 Bộ cuối: **100 TC** = 24 TC cũ làm lại + 76 TC mới (`DN_25–DN_100`), 1 charter. Đã áp 57 mục:
 
@@ -173,3 +182,36 @@ Bộ cuối: **100 TC** = 24 TC cũ làm lại + 76 TC mới (`DN_25–DN_100`),
 **Đã cân nhắc và bỏ qua:** không có (QA chọn tất cả).
 
 **Chưa quyết, chờ QA:** README MTTQ dòng 205 (link Đăng ký) mâu thuẫn «chỉ 3 yếu tố»; Q14 nếu trả lời «không kiểm định dạng» thì 18 TC email/SĐT sai định dạng cùng lớp với DN_02, cần quyết gộp theo R-13.
+
+
+---
+
+## testcases/dang-nhap/blueprint_dang-nhap_20261001.md
+
+## Blueprint — Đăng nhập quản trị MTTQ
+
+Ngày: 2026-10-01 · prefix `DN` · 24 TC + 1 charter · **Đã duyệt** (QA gõ `ok`, nguyên trạng) · Bỏ qua bước agent review theo yêu cầu QA.
+
+Hệ thống: `https://ubmattran-caobang.ddns.net/admin/Account/Login` (UAT Cao Bằng). Không có tài liệu đặc tả đăng nhập; chữ báo lỗi đo từ localization.
+
+```
+UC-01 Đăng nhập .............................................. 24 TC
+├─ [EP]    Tên đăng nhập ........................ DN_01–04
+├─ [EP]    Mật khẩu ............................. DN_05–07
+├─ [DT]    Tên × Mật khẩu ....................... DN_08–10
+├─ [EG]    Đoán lỗi ............................. DN_11–16
+├─ [ST]    Phiên đăng nhập ...................... DN_17–20
+├─ [CL]    Giao diện ............................ DN_21–23
+├─ [AUTHZ] Vai trò sau đăng nhập ................ DN_24
+└─ [ET]    Charter ET-01
+```
+
+`[BVA]` là `⚠0`: thiếu ngưỡng khóa tài khoản và độ dài. Xem `questions_dang-nhap_20261001.md` (Q1, Q2).
+
+### Charter ET-01 — Soi màn đăng nhập và đăng xuất
+
+- **Khám phá:** trang đăng nhập, đăng xuất, và các liên kết quanh form
+- **Bằng:** trình duyệt thật, cả cửa sổ ẩn danh, thu nhỏ cửa sổ, đổi ngôn ngữ trình duyệt
+- **Để phát hiện:** control chưa có trong case (quên mật khẩu, nhớ đăng nhập, hiện mật khẩu), lệch chữ, vỡ bố cục
+- **Timebox:** 30 phút
+- **Không đụng:** tạo hay xóa tài khoản, thử khóa tài khoản khi chưa có Q1
