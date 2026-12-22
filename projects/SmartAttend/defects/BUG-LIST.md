@@ -1,6 +1,5 @@
 # Lỗi còn tồn tại — SmartAttend (Điểm danh thông minh)
 
-<!-- MERGE 22/12 · xung đột: bản REMOTE (lyhuyentrang1202-QC) ở trên, bản LOCAL ở dưới — cần đối chiếu và gộp tay -->
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
 > ADO: đang log board **Portal** (Q-SA-05 chưa chốt project riêng cho SmartAttend).
 
@@ -25,11 +24,10 @@
   body: `Attendance:LeaveOverlap` — *«Học sinh đã có đơn nghỉ trùng khoảng thời gian này.»*
 - **Mong muốn:** Hiện đúng câu API trên UI, không im lặng.
 - **Evidence:** `A2-after-overlap.png` (đã đính kèm ADO)
-<!-- MERGE 22/12 · ----- bản LOCAL (máy QA) ----- -->
+---
+
 Môi trường: `https://i-attendance.ddns.net/sgddtlangson` (Staging · giả lập)
 Kiểm lần cuối: **2026-12-22** · Nguồn: `manual` · ADO: Portal / Portal Team
-
-> File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`).
 
 ### L-01 · [Điểm danh thông minh] [Học sinh] File mẫu import: cột «Mã trường» bắt buộc nhưng chưa bôi vàng — **Trung bình**
 
@@ -478,4 +476,3 @@ Kiểm lần cuối: **2026-12-22** · Nguồn: `manual` · ADO: Portal / Portal
 **ADO:** #9412 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9412
 
 ---
-<!-- MERGE 22/12 · hết xung đột -->
