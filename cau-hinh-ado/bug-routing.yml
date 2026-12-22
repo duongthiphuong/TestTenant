@@ -11,7 +11,7 @@
 # | DiGo    | GovServices-Platform | https://dev.azure.com/bpn25106/GovServices-Platform |
 # | CongDuc | Portal (Portal Merit) | Product https://congduc-qc.qchub.vn/ — Q-CONGDUC-08 chốt 2026-12-08 |
 # | ELearning | E-Learning | https://dev.azure.com/bpn25106/E-Learning — Q-EL-09 chốt 2026-12-15 |
-# | SmartAttend | FILL_ME | Q-SA-05 chưa chốt ADO project/team |
+# | SmartAttend | Portal (Area Portal\SmartAttend) | QA chốt 2026-12-17 — Portal Team / Sprint 34 |
 #
 # PAT: chỉ set env AZURE_DEVOPS_PAT — KHÔNG ghi vào file này, KHÔNG commit.
 #
@@ -113,17 +113,21 @@ routes:
       - tthts
       - trung-tam-hoc-tap-so
 
-  # Init 2026-12-15 — ADO chưa chốt (Q-SA-05). FILL_ME cố ý: log-bug phải hỏi, không đoán.
+  # Chốt 2026-12-17: QA log board Portal (Sprint 34) — đóng Q-SA-05.
+  # Area: Portal\SmartAttend (QA 2026-12-17).
   SmartAttend:
     repoRoot: projects/SmartAttend
-    adoProject: FILL_ME
-    adoTeam: FILL_ME
+    adoProject: Portal
+    adoTeam: Portal Team
     workItemType: Issue
+    areaPath: Portal\SmartAttend
     bugListFile: projects/SmartAttend/defects/BUG-LIST.md
     aliases:
       - smartattend
       - smart-attend
       - qc-sat
       - i-attendance
+      - diem-danh-thong-minh
+
 
 fallback: PROJECT_UNKNOWN

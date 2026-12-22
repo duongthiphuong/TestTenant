@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Ứng dụng người dân – Trang chủ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap">
+<style>
+html{overflow-x:hidden}body{margin:0;background:#FFFFFF;color:#1A2233;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:#1059BE}a:hover{color:#0C4A9E}
+.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,input,select{font-family:inherit}
+.skip{position:absolute;left:-9999px;top:8px}.skip:focus{left:16px;z-index:600;background:#FFFFFF;padding:8px 12px}
+.matrix{background-image:radial-gradient(rgba(16,89,190,.16) 1.2px,transparent 1.4px);background-size:14px 14px}
+.matrix-d{background-image:radial-gradient(rgba(205,223,248,.18) 1.2px,transparent 1.4px);background-size:14px 14px}
+.sr{position:absolute;left:-9999px}
+.net-edge{background-image:url(/_blob/7696f4c942b46ccd1e92cbda97f8df68);background-repeat:no-repeat;background-position:right top;background-size:auto 100%}
+input::placeholder{color:#5F6B7D}
+</style>
+</helmet>
+<div style="width: 100%; height: 1466px; box-sizing: border-box; overflow: hidden; overflow-x: hidden; touch-action: pan-y; position: relative; display: flex; flex-direction: column; background: #FFFFFF; color: #1A2233">
+<header style="flex: none; padding: 56px 20px 16px; display: flex; align-items: center; gap: 12px; background: #FFFFFF">
+<span style="width: 48px; height: 48px; flex: none; border-radius: 999px; background: #DCE8FA; color: #0C4A9E; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">GD</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; color: #5F6B7D">Xin chào,</span><span style="font-size: 20px; line-height: 28px; font-weight: 700; color: #0A2A5C">Giàng Thị Dua</span></div>
+<button type="button" aria-label="Thông báo, 2 mới" style="position: relative; width: 48px; height: 48px; border-radius: 8px; border: 0; background: transparent; color: #4A5568; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 22px; height: 22px"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span style="position: absolute; top: 4px; right: 4px; min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #C0251C; color: #FFFFFF; font-size: 12px; line-height: 20px; font-weight: 600; text-align: center">2</span></button>
+</header>
+<main style="flex: 1; padding: 8px 20px 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<section aria-label="Thống kê học tập" style="display: flex; flex-direction: column; gap: 12px; padding-top: 12px">
+<div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; padding: 18px 16px 18px 20px; display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #4A5568">Chuyên cần</span>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 32px; line-height: 40px; font-weight: 700; color: #1059BE; font-variant-numeric: tabular-nums; letter-spacing: -0.32px">37<span style="font-size: 16px; line-height: 22px; font-weight: 500; color: #5F6B7D; letter-spacing: 0; margin-left: 4px">/40 buổi</span></span><span aria-label="Tăng 5% so với tháng trước" style="display: none; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 999px; background: #DCE8FA; color: #0C4A9E; font-size: 12px; line-height: 16px; font-weight: 600"><svg viewBox="0 0 10 10" aria-hidden="true" style="width: 8px; height: 8px"><path d="M5 1 9 8H1z" fill="currentColor"></path></svg>5%</span></div>
+<span style="font-size: 14px; line-height: 22px; color: #5F6B7D">có mặt · vắng 3</span>
+</div>
+<div role="img" aria-label="Tỷ lệ chuyên cần {{ attPct }}, 37 trên 40 buổi" style="position: relative; width: 124px; height: 124px; flex: none">
+<svg viewBox="0 0 124 124" aria-hidden="true" style="width: 124px; height: 124px"><circle cx="62" cy="62" r="53" fill="none" stroke="#E4E8EE" stroke-width="9"></circle><circle cx="62" cy="62" r="53" fill="none" stroke="{{ attColor }}" stroke-width="9" stroke-linecap="round" stroke-dasharray="{{ attDash }}" transform="rotate(-90 62 62)"></circle></svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 22px; line-height: 28px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums">{{ attPct }}</span></div>
+</div>
+</div>
+<div role="img" aria-label="Buổi học: tháng trước 10 buổi, tháng này 12 buổi" style="display: none; height: 56px; border-radius: 16px; overflow: hidden">
+<div style="flex: 1; background: #DCE8FA; color: #0C4A9E; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center"><span style="font-size: 12px; line-height: 16px; font-weight: 500">Tháng trước</span><span style="font-size: 16px; line-height: 22px; font-weight: 700">10 buổi</span></div>
+<div style="flex: 1.15; margin-left: -18px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 0 100%); background: #1059BE; color: #FFFFFF; padding: 8px 14px 8px 30px; display: flex; flex-direction: column; justify-content: center"><span style="font-size: 12px; line-height: 16px; font-weight: 500; color: #DCE8FA">Tháng này</span><span style="font-size: 16px; line-height: 22px; font-weight: 700">12 buổi <span style="font-size: 12px; font-weight: 600; color: #DCE8FA">+20%</span></span></div>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; padding: 16px; display: flex; flex-direction: column; box-sizing: border-box; grid-row: span 2; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #4A5568; white-space: nowrap">Giờ đã học</span><span style="width: 26px; height: 26px; flex: none; border-radius: 999px; background: #DCE8FA; color: #0C4A9E; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span></div>
+<div style="flex: 1; display: flex; align-items: center; padding: 4px 0"><svg viewBox="-4 -4 158 72" role="img" aria-label="Giờ học theo tuần: 6, 9, 7, 12, 10, 12" style="width: 100%; height: auto; overflow: visible"><path d="M0.0,46.9 C15.0,46.9 15.0,30.2 30.0,30.2 C45.0,30.2 45.0,41.3 60.0,41.3 C75.0,41.3 75.0,13.6 90.0,13.6 C105.0,13.6 105.0,24.7 120.0,24.7 C135.0,24.7 135.0,13.6 150.0,13.6" fill="none" stroke="#1059BE" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><circle cx="90.0" cy="13.6" r="5" fill="#FFFFFF" stroke="#1059BE" stroke-width="2.5" vector-effect="non-scaling-stroke"></circle></svg></div>
+<span style="font-size: 32px; line-height: 40px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums; letter-spacing: -0.32px">56<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #5F6B7D; letter-spacing: 0; margin-left: 4px">giờ</span></span>
+<span style="font-size: 12px; line-height: 18px; letter-spacing: 0.2px; color: #5F6B7D">trong tháng này&nbsp;</span>
+</div>
+<div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; padding: 16px; display: flex; flex-direction: column; box-sizing: border-box; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #4A5568; white-space: nowrap">Đang học</span><span style="width: 26px; height: 26px; flex: none; border-radius: 999px; background: #FDF1D2; color: #8A5A00; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span></div>
+<span style="font-size: 32px; line-height: 40px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums; letter-spacing: -0.32px">2<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #5F6B7D; letter-spacing: 0; margin-left: 4px">lớp</span></span>
+</div>
+<div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; padding: 16px; display: flex; flex-direction: column; box-sizing: border-box; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 6px"><span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #4A5568; white-space: nowrap">Đã hoàn thành</span><span style="width: 26px; height: 26px; flex: none; border-radius: 999px; background: #E5F4EC; color: #0E7A4F; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span></div>
+<span style="font-size: 32px; line-height: 40px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums; letter-spacing: -0.32px">1<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #5F6B7D; letter-spacing: 0; margin-left: 4px">lớp</span></span>
+</div>
+</div>
+<div style="border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; padding: 16px; display: none; flex-direction: column; box-sizing: border-box; flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 999px; background: #DCE8FA; color: #0C4A9E; display: flex; align-items: center; justify-content: center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 14px; height: 14px"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span>
+<span style="flex: 1; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.6px; color: #4A5568">Chuỗi học liên tiếp</span>
+<span style="font-size: 24px; line-height: 30px; font-weight: 700; color: #1A2233; font-variant-numeric: tabular-nums">5<span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #5F6B7D; letter-spacing: 0; margin-left: 4px">tuần</span></span>
+</div>
+</section>
+<section aria-label="Lịch học hôm nay" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0A2A5C">{{ heading }}</h2><sc-if value="{{ away }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ goToday }}" style="display: inline-flex; align-items: center; height: 44px; margin: -8px -8px -8px 0; padding: 0 8px; line-height: 28px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: #1059BE">Hôm nay</button></sc-if></div>
+<div onPointerDown="{{ swipeStart }}" onPointerUp="{{ swipeEnd }}" style="display: flex; padding: 4px 0; touch-action: pan-y; user-select: none">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #5F6B7D"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+<div role="tablist" aria-label="{{ weekAria }}" style="display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<button type="button" role="tab" aria-selected="{{ d.selected }}" aria-label="{{ d.aria }}" onClick="{{ d.pick }}" style="{{ d.style }}"><span style="font-size: 15px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{ d.num }}</span><span style="{{ d.dotStyle }}"></span></button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 16px; border-radius: 12px; border: 1px dashed #D3D9E2; background: #FFFFFF; text-align: center; font-size: 15px; line-height: 22px; color: #5F6B7D">Không có lớp học nào.</div>
+</sc-if>
+<sc-for list="{{ sessions }}" as="it" hint-placeholder-count="2">
+<article style="{{ it.cardStyle }}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: #0C4A9E; font-variant-numeric: tabular-nums"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>{{ it.t1 }} – {{ it.t2 }}</span>
+<sc-if value="{{ it.current }}" hint-placeholder-val="{{ false }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border-radius: 999px; background: #E5F4EC; color: #0E7A4F; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: #0E7A4F"></span>Đang diễn ra</span>
+</sc-if>
+</div>
+<h3 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">{{ it.title }}</h3>
+<span style="display: flex; align-items: flex-start; gap: 6px; font-size: 14px; line-height: 22px; color: #4A5568"><span style="display: flex; padding-top: 2px; color: #5F6B7D"><sc-if value="{{ it.online }}" hint-placeholder-val="{{ false }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></sc-if><sc-if value="{{ it.offline }}" hint-placeholder-val="{{ true }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 16px; height: 16px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></sc-if></span><span>{{ it.place }}</span></span>
+<sc-if value="{{ it.join }}" hint-placeholder-val="{{ false }}">
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; margin-top: 8px; padding: 0 20px; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; border: 1px solid #1059BE; background: #1059BE; color: #FFFFFF"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg>Tham gia</a>
+</sc-if>
+<sc-if value="{{ it.remind }}" hint-placeholder-val="{{ false }}">
+<a href="#" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; margin-top: 8px; padding: 0 20px; border-radius: 8px; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: none; border: 1px solid #8792A4; background: #FFFFFF; color: #1A2233; box-shadow: 0 1px 2px rgba(16,24,40,.06)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 20px; height: 20px"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>Nhắc lịch</a>
+</sc-if>
+</article>
+</sc-for>
+</section>
+<section aria-label="Tiến độ học tập" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: #0A2A5C">Tiến độ học tập</h2><a href="#" style="display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 15px; font-weight: 600; text-decoration: none">Tất cả lớp<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 18px; height: 18px"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+<article style="padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Tin học cơ bản cho người lớn tuổi</h3><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #1A2233; font-variant-numeric: tabular-nums">75%</span></div>
+<div role="progressbar" aria-valuenow="9" aria-valuemin="0" aria-valuemax="12" aria-valuetext="9 trên 12 buổi" style="height: 8px; border-radius: 999px; background: #EEF1F5; overflow: hidden"><div style="width: 75%; height: 100%; border-radius: 999px; background: #0D7F79"></div></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 18px; letter-spacing: 0.2px; color: #5F6B7D; font-variant-numeric: tabular-nums"><span>9/12 buổi</span><span>Có mặt 9/9</span></div>
+</article>
+<article style="padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Tiếng Anh giao tiếp du lịch cộng đồng</h3><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #1A2233; font-variant-numeric: tabular-nums">19%</span></div>
+<div role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="16" aria-valuetext="3 trên 16 buổi" style="height: 8px; border-radius: 999px; background: #EEF1F5; overflow: hidden"><div style="width: 19%; height: 100%; border-radius: 999px; background: #0D7F79"></div></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 18px; letter-spacing: 0.2px; color: #5F6B7D; font-variant-numeric: tabular-nums"><span>3/16 buổi</span><span>Có mặt 2/3</span></div>
+</article>
+<article style="padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h3 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Kỹ thuật trồng chè an toàn</h3><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: #E5F4EC; color: #0E7A4F; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Hoàn thành</span></div>
+<div role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="10" aria-valuetext="10 trên 10 buổi" style="height: 8px; border-radius: 999px; background: #EEF1F5; overflow: hidden"><div style="width: 100%; height: 100%; border-radius: 999px; background: #0E7A4F"></div></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 18px; letter-spacing: 0.2px; color: #5F6B7D; font-variant-numeric: tabular-nums"><span>10/10 buổi</span><span>Có mặt 9/10</span></div>
+</article>
+</section>
+</main>
+<nav aria-label="Điều hướng chính" style="flex: none; height: 84px; padding-bottom: 20px; box-sizing: border-box; display: flex; background: #FFFFFF; border-top: 1px solid #E4E8EE">
+<a href="#" aria-current="page" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; line-height: 16px; letter-spacing: 0.1px; color: #0C4A9E; font-weight: 600"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #DCE8FA; color: #0C4A9E"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>Trang chủ</a><a href="MB-LichHoc.dc.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; line-height: 16px; letter-spacing: 0.1px; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></span>Lịch học</a><a href="MB-KhoaHoc.dc.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; line-height: 16px; letter-spacing: 0.1px; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>Khóa học</a><a href="#" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-size: 12px; line-height: 16px; letter-spacing: 0.1px; color: #4A5568; font-weight: 500"><span style="width: 56px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: #4A5568"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width: 24px; height: 24px"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></span><span>Cá nhân</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 1466}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { week: 0, day: 3 }; }
+renderVals() {
+const DONE = ['Đã học · Có mặt', '#E5F4EC', '#0E7A4F'];
+const SOON = ['Sắp diễn ra', '#DCE8FA', '#0C4A9E'];
+const LATER = ['Chưa diễn ra', '#EEF1F5', '#4A5568'];
+const NAMES = ['Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy','Chủ nhật'];
+const THIS = [
+ [['20:00','21:00','Kỹ năng dịch vụ công trực tuyến','Học trực tuyến',true,DONE,false]],
+ [['19:00','21:00','Tin học cơ bản cho người lớn tuổi','Nhà văn hóa thôn Nà Pồng',false,DONE,false]],
+ [],
+ [['08:00','09:00','Kỹ năng dịch vụ công trực tuyến','Học trực tuyến',true,DONE,false],['19:00','21:00','Tin học cơ bản cho người lớn tuổi','Nhà văn hóa thôn Nà Pồng',false,SOON,true]],
+ [],
+ [['14:00','16:00','Chăn nuôi gà thả vườn an toàn dịch bệnh','Điểm học tập trung tâm',false,LATER,false]],
+ [['08:00','10:00','Tiếng Anh giao tiếp du lịch cộng đồng','Điểm học tập trung tâm',false,LATER,false]],
+];
+const REPEAT = [
+ [['20:00','21:00','Kỹ năng dịch vụ công trực tuyến','Học trực tuyến',true]],
+ [['19:00','21:00','Tin học cơ bản cho người lớn tuổi','Nhà văn hóa thôn Nà Pồng',false]],
+ [],
+ [['19:00','21:00','Tin học cơ bản cho người lớn tuổi','Nhà văn hóa thôn Nà Pồng',false]],
+ [],
+ [['14:00','16:00','Chăn nuôi gà thả vườn an toàn dịch bệnh','Điểm học tập trung tâm',false]],
+ [['08:00','10:00','Tiếng Anh giao tiếp du lịch cộng đồng','Điểm học tập trung tâm',false]],
+];
+const wk = this.state.week;
+const p2 = n => (n < 10 ? '0' : '') + n;
+const W = NAMES.map((name, i) => {
+ const dt = new Date(2026, 11, 14 + wk * 7 + i);
+ const s = wk === 0 ? THIS[i] : REPEAT[i].map(x => x.concat([wk < 0 ? DONE : LATER, false]));
+ return { num: String(dt.getDate()), dm: p2(dt.getDate()) + '/' + p2(dt.getMonth() + 1), full: name + ', ' + p2(dt.getDate()) + '/' + p2(dt.getMonth() + 1) + '/' + dt.getFullYear(), today: wk === 0 && i === 3, s };
+});
+const sel = this.state.day;
+const days = W.map((d, i) => {
+ const on = i === sel;
+ const base = 'width: 40px; height: 40px; padding: 0; border-radius: 999px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-sizing: border-box; ';
+ const look = on ? 'background: #1059BE; color: #FFFFFF; border: 1px solid #1059BE' : (d.today ? 'background: #DCE8FA; color: #0C4A9E; border: 1px solid transparent' : 'background: #FFFFFF; color: #1A2233; border: 1px solid transparent');
+ const dot = 'width: 4px; height: 4px; border-radius: 999px; background: ' + (d.s.length ? (on ? '#FFFFFF' : '#1059BE') : 'transparent');
+ return { num: d.num, selected: on ? 'true' : 'false', aria: d.full + (d.today ? ', hôm nay' : '') + ', ' + (d.s.length ? d.s.length + ' buổi' : 'không có buổi học'), style: base + look, dotStyle: dot, pick: () => { if (this._swiped) { this._swiped = false; return; } this.setState({ day: i }); } };
+});
+const range = W[0].dm + ' – ' + W[6].dm;
+const cur = W[sel];
+const sessions = cur.s.map(x => ({
+ t1: x[0], t2: x[1], title: x[2], place: x[3], online: x[4], offline: !x[4],
+ badge: x[5][0], badgeStyle: 'display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; background: ' + x[5][1] + '; color: ' + x[5][2],
+ current: x[6],
+ join: x[6] && x[4],
+ remind: !x[6] && x[5] !== DONE,
+ cardStyle: 'display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E4E8EE',
+}));
+return {
+ days, sessions, empty: sessions.length === 0,
+ ...(() => {
+  // Màu vòng chuyên cần theo %: >70 success, 50–70 info, 30–50 warning, <30 error
+  const present = 37, total = 40, pct = present / total * 100;
+  const color = pct > 70 ? '#0E7A4F' : pct >= 50 ? '#0B65A0' : pct >= 30 ? '#A64B06' : '#C0251C';
+  const C = 2 * Math.PI * 53;
+  return { attColor: color, attDash: (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1), attPct: pct.toFixed(1).replace('.', ',').replace(',0', '') + '%' };
+ })(),
+ heading: 'Lịch học tuần',
+ weekAria: 'Chọn ngày, tuần ' + range,
+ away: wk !== 0,
+ swipeStart: (e) => { this._sx = e.clientX; this._swiped = false; },
+ swipeEnd: (e) => { if (this._sx == null) return; const dx = e.clientX - this._sx; this._sx = null; if (Math.abs(dx) > 40) { this._swiped = true; this.setState({ week: wk + (dx < 0 ? 1 : -1) }); } },
+ goToday: () => this.setState({ week: 0, day: 3 }),
+ dateLabel: (cur.today ? 'Hôm nay · ' : '') + cur.full + ' · ' + (sessions.length ? sessions.length + ' buổi' : 'không có buổi học'),
+};
+}
+}
+</script>
+</body>
+</html>

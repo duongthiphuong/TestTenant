@@ -44,5 +44,5 @@ Bốn luật không được vi phạm:
 - **Không auto tạo Bug** khi test FAIL — chỉ sau QA «Xác nhận Bug» + «Tạo Bug mới».
 - **Không đoán ADO project** — đọc `cau-hinh-ado/bug-routing.yml`.
 - **Không đưa secret** (PAT, password, cookie) vào bundle / Bug / log.
-- **MCP không bypass Manual Review** (Phase 2).
-- **Manual bug phải quét chéo các màn tương tự (Phase 1.5)**: khi QA đưa 1 case lỗi manual, re-run check cùng hướng test trên các màn khác trong dự án; màn nào gặp cùng lỗi thì gom log chung 1 task ADO, tránh 1 kiểu lỗi khác màn phải log nhiều ticket.
+- **MCP không bypass Manual Review** (Phase 2) khi nguồn là FAIL automation.
+- **QA bảo log bug cho một dự án** = QA đã test tay và đã thấy bug. **Log luôn, không tái hiện, không chạy Phase 1.5**, trừ khi QA yêu cầu rõ quét thêm trong chính lượt đó.

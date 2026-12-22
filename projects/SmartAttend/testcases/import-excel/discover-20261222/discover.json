@@ -1,0 +1,958 @@
+{
+  "base": "https://i-attendance.ddns.net/sgddtlangson",
+  "at": "2026-12-22T07:56:49.519Z",
+  "screens": [
+    {
+      "id": "M03",
+      "name": "Trường học",
+      "path": "/thiet-lap/truong",
+      "tabs": [
+        {
+          "tab": null,
+          "addForm": [
+            {
+              "label": "Mã (8 số)",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "8",
+                "placeholder": null,
+                "name": "code"
+              }
+            },
+            {
+              "label": "Tên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": null,
+                "name": "name"
+              }
+            },
+            {
+              "label": "Mô tả",
+              "required": false,
+              "meta": {
+                "tag": "TEXTAREA",
+                "type": null,
+                "maxLength": "1000",
+                "placeholder": null,
+                "name": "description"
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập trường học từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Dòng có mã đã tồn tại sẽ được cập nhật. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "Trường học",
+        "Năm học, khối, lớp",
+        "Thời gian điểm danh",
+        "Lịch học, ngày nghỉ",
+        "HỌC SINH",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "THIẾT BỊ",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "36",
+        "admin@gmail.com",
+        "Xuất Excel",
+        "Nhập Excel",
+        "Thêm mới",
+        "Cột (5/5)",
+        "Tìm kiếm",
+        "Xóa lọc",
+        "1"
+      ],
+      "columns": [
+        "MÃ",
+        "TÊN",
+        "MÔ TẢ",
+        "CẬP NHẬT",
+        "TRẠNG THÁI",
+        ""
+      ]
+    },
+    {
+      "id": "M05",
+      "name": "Khu vực điểm danh",
+      "path": "/thiet-lap/khu-vuc",
+      "tabs": [
+        {
+          "tab": null,
+          "addForm": [
+            {
+              "label": "Mã",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "32",
+                "placeholder": null,
+                "name": "code"
+              }
+            },
+            {
+              "label": "Tên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": null,
+                "name": "name"
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập khu vực từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Dòng có mã đã tồn tại sẽ được cập nhật. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "HỌC SINH",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "THIẾT BỊ",
+        "Khai báo, cấu hình thiết bị",
+        "Khu vực điểm danh",
+        "Đồng bộ giữa thiết bị",
+        "Giám sát thiết bị",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "admin@gmail.com",
+        "Thêm khu vực",
+        "Xuất Excel",
+        "Nhập Excel"
+      ],
+      "columns": [
+        "",
+        "MÃ",
+        "TÊN",
+        ""
+      ]
+    },
+    {
+      "id": "M07",
+      "name": "Học sinh",
+      "path": "/khai-bao/khuon-mat",
+      "tabs": [
+        {
+          "tab": null,
+          "addForm": [
+            {
+              "label": "Mã học sinh",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "64",
+                "placeholder": null,
+                "name": "code"
+              }
+            },
+            {
+              "label": "Họ tên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "256",
+                "placeholder": null,
+                "name": "fullName"
+              }
+            },
+            {
+              "label": "Năm sinh",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": "birthYear"
+              }
+            },
+            {
+              "label": "Mã CSDLN",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "64",
+                "placeholder": null,
+                "name": "externalCode"
+              }
+            },
+            {
+              "label": "Trường",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Trạng thái",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Lớp",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập học sinh từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Mã học sinh đã có sẽ được cập nhật. Lớp chưa có sẽ được tạo. Cột bỏ trống không xóa dữ liệu cũ. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "HỌC SINH",
+        "Học sinh 0%",
+        "Nghỉ phép, bỏ tiết",
+        "Thẻ RFID",
+        "Định danh chưa ánh xạ",
+        "Giám sát nhập dữ liệu",
+        "Sao lưu, khôi phục",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "THIẾT BỊ",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "admin@gmail.com",
+        "Thêm mới",
+        "Xuất Excel",
+        "Nhập Excel",
+        "Nhận diện thử",
+        "Cột (12/12)",
+        "Tìm kiếm",
+        "Xóa lọc",
+        "1"
+      ],
+      "columns": [
+        "",
+        "MÃ HỌC SINH",
+        "HỌ TÊN",
+        "PIN TRÊN MÁY",
+        "HỌ TÊN TRÊN MÁY",
+        "THẺ TRÊN MÁY",
+        "NĂM SINH",
+        "LỚP",
+        "KHUÔN MẶT",
+        "TRẠNG THÁI",
+        "MÁY ĐỒNG BỘ",
+        "MÃ CSDLN",
+        "CẬP NHẬT",
+        ""
+      ]
+    },
+    {
+      "id": "M22",
+      "name": "Năm học, khối, lớp",
+      "path": "/khai-bao/danh-muc",
+      "tabs": [
+        {
+          "tab": "Năm học",
+          "addForm": [
+            {
+              "label": "Tên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": null,
+                "name": "name"
+              }
+            },
+            {
+              "label": "Từ ngày - đến ngày",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": "Ngày bắt đầu",
+                "name": "range"
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập năm học từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Dòng có mã đã tồn tại sẽ được cập nhật. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        },
+        {
+          "tab": "Khối",
+          "addForm": [
+            {
+              "label": "Tên khối",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "64",
+                "placeholder": null,
+                "name": "name"
+              }
+            },
+            {
+              "label": "Thứ tự",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": "sortOrder"
+              }
+            },
+            {
+              "label": "Năm học",
+              "required": false,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập khối từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Dòng có mã đã tồn tại sẽ được cập nhật. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        },
+        {
+          "tab": "Lớp",
+          "addForm": [
+            {
+              "label": "Tên lớp",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": null,
+                "name": "name"
+              }
+            },
+            {
+              "label": "Mã lớp",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "32",
+                "placeholder": null,
+                "name": "code"
+              }
+            },
+            {
+              "label": "Năm học",
+              "required": false,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Khối",
+              "required": false,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập lớp từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Dòng có mã đã tồn tại sẽ được cập nhật. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "Trường học",
+        "Năm học, khối, lớp",
+        "Thời gian điểm danh",
+        "Lịch học, ngày nghỉ",
+        "HỌC SINH",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "THIẾT BỊ",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "admin@gmail.com",
+        "Thêm năm học",
+        "Xuất Excel",
+        "Nhập Excel",
+        "Cột (3/3)",
+        "1"
+      ],
+      "columns": [
+        "",
+        "TÊN",
+        "TỪ",
+        "ĐẾN",
+        ""
+      ]
+    },
+    {
+      "id": "M23",
+      "name": "Thời gian điểm danh",
+      "path": "/thiet-lap/ca",
+      "tabs": [
+        {
+          "tab": null,
+          "addForm": [
+            {
+              "label": "Trường",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Tên buổi",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": null,
+                "name": "name"
+              }
+            },
+            {
+              "label": "Loại buổi",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Áp dụng cho",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Bắt đầu",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": "Chọn thời gian",
+                "name": "startTime"
+              }
+            },
+            {
+              "label": "Kết thúc",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": "Chọn thời gian",
+                "name": "endTime"
+              }
+            },
+            {
+              "label": "Bắt đầu tính muộn",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": "Chọn thời gian",
+                "name": "lateFrom"
+              }
+            },
+            {
+              "label": "Trước giờ này là về sớm",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": "Chọn thời gian",
+                "name": "earlyFrom"
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập thời gian điểm danh từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Dòng có mã đã tồn tại sẽ được cập nhật. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "Trường học",
+        "Năm học, khối, lớp",
+        "Thời gian điểm danh",
+        "Lịch học, ngày nghỉ",
+        "HỌC SINH",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "THIẾT BỊ",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "admin@gmail.com",
+        "Xuất Excel",
+        "Nhập Excel",
+        "Thêm mới",
+        "Cột (9/9)",
+        "1"
+      ],
+      "columns": [
+        "TRƯỜNG",
+        "TÊN BUỔI",
+        "LOẠI BUỔI",
+        "ÁP DỤNG CHO",
+        "BẮT ĐẦU",
+        "BẮT ĐẦU TÍNH MUỘN",
+        "MỐC VỀ SỚM",
+        "KẾT THÚC",
+        "TRẠNG THÁI",
+        ""
+      ]
+    },
+    {
+      "id": "M24",
+      "name": "Lịch học, ngày nghỉ",
+      "path": "/thiet-lap/lich-hoc",
+      "tabs": [
+        {
+          "tab": "Ngày nghỉ",
+          "addForm": [
+            {
+              "label": "Phạm vi",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Trường",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Tên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "256",
+                "placeholder": null,
+                "name": "name"
+              }
+            },
+            {
+              "label": "Từ ngày - đến ngày",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": "Ngày bắt đầu",
+                "name": "range"
+              }
+            },
+            {
+              "label": "Buổi",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập ngày nghỉ từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Để trống cột mã trường nếu ngày nghỉ áp cho tất cả. Ngày nghỉ trùng hoàn toàn với ngày nghỉ đã có sẽ được bỏ qua. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        },
+        {
+          "tab": "Lịch học trong tuần",
+          "addForm": null,
+          "import": {
+            "missing": true
+          },
+          "addFormError": "Không thấy nút Thêm ngày nghỉ"
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "Trường học",
+        "Năm học, khối, lớp",
+        "Thời gian điểm danh",
+        "Lịch học, ngày nghỉ",
+        "HỌC SINH",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "THIẾT BỊ",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "admin@gmail.com",
+        "Thêm ngày nghỉ",
+        "Xuất Excel",
+        "Nhập Excel",
+        "Cột (5/5)"
+      ],
+      "columns": [
+        "TÊN",
+        "PHẠM VI",
+        "TỪ NGÀY",
+        "ĐẾN NGÀY",
+        "BUỔI",
+        ""
+      ]
+    },
+    {
+      "id": "M25",
+      "name": "Nhân viên",
+      "path": "/khai-bao/nhan-vien",
+      "tabs": [
+        {
+          "tab": null,
+          "addForm": [
+            {
+              "label": "Mã nhân viên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "64",
+                "placeholder": null,
+                "name": "code"
+              }
+            },
+            {
+              "label": "Họ tên",
+              "required": true,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "256",
+                "placeholder": null,
+                "name": "fullName"
+              }
+            },
+            {
+              "label": "Năm sinh",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": "birthYear"
+              }
+            },
+            {
+              "label": "Chức danh",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": "128",
+                "placeholder": null,
+                "name": "jobTitle"
+              }
+            },
+            {
+              "label": "Email (tùy chọn)",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": "ten@truong.vn",
+                "name": "email"
+              }
+            },
+            {
+              "label": "Số điện thoại (tùy chọn)",
+              "required": false,
+              "meta": {
+                "tag": "INPUT",
+                "type": "text",
+                "maxLength": null,
+                "placeholder": "0912 345 678",
+                "name": "phone"
+              }
+            },
+            {
+              "label": "Trường",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Trạng thái",
+              "required": true,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            },
+            {
+              "label": "Phòng ban, tổ bộ môn",
+              "required": false,
+              "meta": {
+                "tag": "DIV",
+                "type": null,
+                "maxLength": null,
+                "placeholder": null,
+                "name": null
+              }
+            }
+          ],
+          "import": {
+            "info": {
+              "text": "Nhập giáo viên/ nhân viên từ Excel Tải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Mã nhân viên đã có sẽ được cập nhật. Cột bỏ trống không xóa dữ liệu cũ. Tải file mẫu Chọn file Excel hoặc CSV Hủy Nhập dữ liệu",
+              "buttons": [
+                "Tải file mẫu",
+                "Chọn file Excel hoặc CSV",
+                "Hủy",
+                "Nhập dữ liệu"
+              ],
+              "links": [],
+              "inputs": []
+            },
+            "file": null,
+            "parsed": null,
+            "downloadError": "Cannot read properties of undefined (reading 'sheets')"
+          }
+        }
+      ],
+      "toolbar": [
+        "TỔNG QUAN",
+        "DANH MỤC NHÀ TRƯỜNG",
+        "HỌC SINH",
+        "GIÁO VIÊN/ NHÂN VIÊN",
+        "Giáo viên/ nhân viên",
+        "Phòng ban, tổ bộ môn",
+        "THIẾT BỊ",
+        "GIÁM SÁT",
+        "BÁO CÁO",
+        "KẾT NỐI VÀ ĐỒNG BỘ",
+        "QUẢN TRỊ",
+        "TRỢ GIÚP",
+        "admin@gmail.com",
+        "Thêm mới",
+        "Xuất Excel",
+        "Nhập Excel",
+        "Nhận diện thử",
+        "Cột (13/13)",
+        "Tìm kiếm",
+        "Xóa lọc"
+      ],
+      "columns": [
+        "",
+        "MÃ NHÂN VIÊN",
+        "HỌ TÊN",
+        "PIN TRÊN MÁY",
+        "HỌ TÊN TRÊN MÁY",
+        "THẺ TRÊN MÁY",
+        "EMAIL",
+        "ĐIỆN THOẠI",
+        "NĂM SINH",
+        "PHÒNG BAN, TỔ BỘ MÔN",
+        "KHUÔN MẶT",
+        "TRẠNG THÁI",
+        "MÁY ĐỒNG BỘ",
+        "CẬP NHẬT",
+        ""
+      ]
+    }
+  ]
+}

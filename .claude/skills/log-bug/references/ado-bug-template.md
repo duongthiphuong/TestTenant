@@ -27,7 +27,7 @@ Dùng khi Phase 4 tạo work item loại Bug. Title và description **tiếng Vi
 ```
 Environment: Staging
 Project: {HKG|…}
-Chức năng: {module → màn / luồng (hoặc "Nhiều màn hình" nếu gom từ Phase 1.5)}
+Chức năng: {module → màn / luồng (hoặc "Nhiều màn hình" nếu QA yêu cầu gom từ Phase 1.5)}
 
 Các màn hình bị ảnh hưởng (bắt buộc khi gom nhiều màn cùng lỗi):
 - {Màn 1} ({URL/đường dẫn}): {ghi chú ngắn nếu có}

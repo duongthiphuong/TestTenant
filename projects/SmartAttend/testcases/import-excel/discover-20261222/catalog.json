@@ -1,0 +1,163 @@
+{
+  "namHoc": {
+    "headers": [
+      "",
+      "TÊN",
+      "TỪ",
+      "ĐẾN",
+      ""
+    ],
+    "rows": [
+      [
+        "",
+        "2026-2027",
+        "05/09/2026",
+        "01/06/2027",
+        ""
+      ]
+    ],
+    "pager": ""
+  },
+  "khoi": {
+    "headers": [
+      "",
+      "Tên",
+      "Từ",
+      "Đến",
+      "",
+      "",
+      "TÊN",
+      "THỨ TỰ",
+      ""
+    ],
+    "rows": [
+      [
+        "",
+        "2026-2027",
+        "05/09/2026",
+        "01/06/2027",
+        ""
+      ],
+      [
+        "Chưa có khối"
+      ]
+    ],
+    "pager": ""
+  },
+  "lop": {
+    "headers": [
+      "",
+      "Tên",
+      "Từ",
+      "Đến",
+      "",
+      "",
+      "Tên",
+      "Thứ tự",
+      "",
+      "",
+      "MÃ",
+      "TÊN",
+      "NĂM HỌC",
+      "KHỐI",
+      "SĨ SỐ",
+      ""
+    ],
+    "rows": [
+      [
+        "",
+        "2026-2027",
+        "05/09/2026",
+        "01/06/2027",
+        ""
+      ],
+      [
+        "Chưa có khối"
+      ],
+      [
+        "",
+        "LP134501",
+        "Lớp 12D2",
+        "—",
+        "—",
+        "1",
+        ""
+      ]
+    ],
+    "pager": ""
+  },
+  "truong": {
+    "headers": [
+      "MÃ",
+      "TÊN",
+      "MÔ TẢ",
+      "CẬP NHẬT",
+      "TRẠNG THÁI",
+      ""
+    ],
+    "rows": [
+      [],
+      [
+        "82883322",
+        "mới",
+        "—",
+        "21/12/2026 15:13:06",
+        "Hoạt động",
+        ""
+      ]
+    ],
+    "pager": "Hiển thị 1–1 / tổng 1"
+  },
+  "hocSinh": {
+    "headers": [
+      "",
+      "MÃ HỌC SINH",
+      "HỌ TÊN",
+      "PIN TRÊN MÁY",
+      "HỌ TÊN TRÊN MÁY",
+      "THẺ TRÊN MÁY",
+      "NĂM SINH",
+      "LỚP",
+      "KHUÔN MẶT",
+      "TRẠNG THÁI",
+      "MÁY ĐỒNG BỘ",
+      "MÃ CSDLN",
+      "CẬP NHẬT",
+      ""
+    ],
+    "rows": [
+      [],
+      [
+        "",
+        "HS81041684",
+        "1",
+        "—",
+        "—",
+        "—",
+        "—",
+        "Lớp 12D2",
+        "Chưa có",
+        "Hoạt động",
+        "Tất cả máy",
+        "—",
+        "22/12/2026 13:51:38",
+        ""
+      ]
+    ],
+    "pager": "Tổng\n1"
+  },
+  "lopOptions": [
+    "Lớp 12D2"
+  ],
+  "fileInputCount": 1,
+  "fileAccept": ".xlsx,.csv",
+  "previewText": "Nhập học sinh từ Excel\nTải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Mã học sinh đã có sẽ được cập nhật. Lớp chưa có sẽ được tạo. Cột bỏ trống không xóa dữ liệu cũ.\nTải file mẫu\nChọn file khác\ncanary-hs.xlsx\nĐây là kết quả kiểm tra, chưa lưu gì. Bấm nhập để lưu.\nTổng số dòng\n1\nThêm mới\n1\nCập nhật\n0\nKhông đổi\n0\nLỗi\n0\nHủy\nNhập 1 dòng hợp lệ",
+  "previewButtons": [
+    "",
+    "Tải file mẫu",
+    "Chọn file khác",
+    "Hủy",
+    "Nhập 1 dòng hợp lệ"
+  ],
+  "badPreviewText": "Nhập học sinh từ Excel\nTải file mẫu, điền dữ liệu rồi chọn file. Hệ thống kiểm tra trước, bạn xem kết quả rồi mới bấm nhập. Mã học sinh đã có sẽ được cập nhật. Lớp chưa có sẽ được tạo. Cột bỏ trống không xóa dữ liệu cũ.\nTải file mẫu\nChọn file khác\ncanary-hs-bad.xlsx\nĐây là kết quả kiểm tra, chưa lưu gì. Các dòng lỗi sẽ được bỏ qua, các dòng còn lại vẫn nhập được.\nTổng số dòng\n1\nThêm mới\n0\nCập nhật\n0\nKhông đổi\n0\nLỗi\n1\nDÒNG\tMÃ\tLÝ DO\n2\t\tThiếu mã học sinh; Thiếu họ tên; Năm sinh/ngày sinh abc không hợp lệ (năm 4 chữ số hoặc dd/MM/yyyy); Trường nằm ngoài phạm vi được gán; Thiếu tên lớp\nTải báo cáo lỗi\nHủy\nNhập dữ liệu"
+}

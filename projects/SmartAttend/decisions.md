@@ -89,3 +89,12 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   5. **S05:** ca học sinh và ca nhân viên khác nhau. Đo: NV 07:20 gắn ca **Hành chính sáng**, tab Học sinh không có hàng NV → **PASS**.
 - **Còn mở:** **S02** — QA hỏi vì sao 09:00 là Đúng giờ. Lượt 21/12 ghi 3 hàng Đúng giờ. Chụp lại 22/12 cùng mã: 07:00 Đúng giờ · 09:00 **Muộn** · 11:45 Đúng giờ. R02 cùng ngày chụp lại vẫn 09:00 Về sớm. Hai lần đọc S02 lệch nhau → chưa chấm. Không đóng Q-SA-13.
 - **Ảnh hưởng:** Excel `30 Chấm công` · `Bảng chấm công`.
+### D-11 · File Xuất Excel phải đủ mọi cột dữ liệu trên danh sách (đóng Q-SA-13)
+- **Chốt:** 2026-12-22 · QA (Trang) — duyệt blueprint SATEXP
+- **Kết luận:** File xuất của mọi màn có cùng bộ cột dữ liệu với lưới danh sách (trừ cột thao tác), kể cả cột lấy từ thiết bị (PIN trên máy, Họ tên trên máy, Thẻ trên máy, Khuôn mặt, Máy đồng bộ) và cột Cập nhật. Thiếu cột = Failed.
+- **Ảnh hưởng:** `blueprint_SATEXP_20261222.md` nhóm W0 · tiền lệ #9321, #9327
+
+### D-12 · Phân loại dòng khi Nhập Excel: Thêm mới / Cập nhật / Không đổi theo mã
+- **Chốt:** 2026-12-22 · QA (Trang)
+- **Kết luận:** Xác định theo mã (khóa) của dòng. Mã chưa có → Thêm mới. Mã đã có, khác ít nhất 1 cột → Cập nhật (dù khác toàn bộ). Mã đã có, mọi cột giống hệt → Không đổi: không ghi, không phải lỗi/cảnh báo, không chặn nút Nhập. Nhập lại file vừa xuất chưa sửa → toàn bộ Không đổi.
+- **Ảnh hưởng:** `blueprint_SATEXP_20261222.md` nhóm W1 (SATEXP_10..18) · bug L-30

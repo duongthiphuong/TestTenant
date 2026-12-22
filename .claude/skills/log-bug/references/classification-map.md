@@ -30,4 +30,5 @@ Skill log-bug dùng **7 loại AI** để đề xuất. Map cứng sang `blocked
 - HTTP 5xx / connection refused → `ENVIRONMENT_ERROR` hoặc `NETWORK_ERROR`
 - UI/API khác spec có bằng chứng → `PRODUCT_BUG`
 
-Agent **luôn** trình Manual Review — không tạo Bug chỉ vì heuristic.
+FAIL automation: agent **luôn** trình Manual Review — không tạo Bug chỉ vì heuristic.  
+QA bảo log bug manual: QA đã xác nhận; log luôn, không tái hiện, không hỏi lại Manual Review.

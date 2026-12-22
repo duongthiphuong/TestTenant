@@ -39,7 +39,7 @@ Kiểm lần cuối: **{date}** · Nguồn: `{sourcePath}` · ADO: {workItemUrl 
 
 ## Quy tắc
 
-1. Severity do **QA chọn** tại Manual Review — agent không tự gán CAO/Thấp nếu chưa hỏi.
+1. Severity do **QA chọn** tại Manual Review — agent không tự gán CAO/Thấp nếu chưa hỏi. Khi QA bảo log bug và không nêu mức: ghi «chỉnh trên ADO», không hỏi lại trước khi log.
 2. Ghi `ADO: #12345` sau Phase 4 thành công.
 3. Nếu QA chọn «Sử dụng Bug hiện tại» → cập nhật mục cũ hoặc thêm comment ADO, không tạo mục trùng.
 4. Tiếng Việt có dấu — không viết tắt kiểu "nguoi dung".
