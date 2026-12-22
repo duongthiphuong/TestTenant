@@ -9,7 +9,7 @@ targets:
 
 source:
   testcases: testcases/testcase_CongDuc.xlsx
-  checklist: testcases/prototype-20261208/tc_bo_sung_20261209.md
+  checklist: testcases/TAI-LIEU-TESTCASE.md
 
 accounts_file: account.md
 

@@ -1,6 +1,6 @@
 # Lỗi còn tồn tại — CongDuc
 
-Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `https://congduclangson.ddns.net/denkycung/` · Kiểm lần cuối: **2026-12-16** · Nguồn: `manual-app`, `dev-audit-20261209`, `verify-rft-20261215`, `bug.docx-20261215`, `deep-uat-20261215` · ADO: Portal / `Portal\Portal Merit`
+Môi trường: `https://congduc-qc.qchub.vn/` (Product) · UAT verify RFT: `https://congduclangson.ddns.net/denkycung/` · Kiểm lần cuối: **2026-12-21** · Nguồn: `manual-app`, `dev-audit-20261209`, `verify-rft-20261215`, `bug.docx-20261215`, `deep-uat-20261215`, `manual-20261221` · ADO: Portal / `Portal\Portal Merit`
 
 > File này **chỉ chứa lỗi hiện còn**. Lỗi đã vá → xoá khỏi đây. Đây là **sổ gốc** (`H-04`);
 > ADO là nơi dev nhận việc.
@@ -1242,5 +1242,96 @@ Không thấy lỗi cùng kiểu ở: Quản lý công đức, Hòm công đức
 **Case:** `PQA_50` (+ CTT_51, PT_10, PQA_03) · **Chạy lại:** deep UAT 2026-12-15 · **Bằng chứng:** `results/run-w6-deep-uat-2026-12-15/evidence/W6_Phan-quyen-Va-Audit_PQA_50.png`
 
 **ADO:** #9279 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9279 · Assign: Tuan Huy
+
+---
+
+### L-122 · [Tiếp nhận công đức / CAPTCHA] Không hiển thị thời gian chờ khi vượt giới hạn lấy mã xác nhận — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:**
+1. Truy cập màn hình Tiếp nhận công đức.
+2. Click nút «Lấy mã mới» liên tục khoảng 13 lần.
+3. Tiếp tục click nút lấy mã khi đã vượt giới hạn.
+4. Quan sát thông báo trên giao diện.
+
+**Mong đợi:** Hệ thống vẫn có thể giới hạn tần suất yêu cầu CAPTCHA để đảm bảo bảo mật. Khi vượt giới hạn, hiển thị thông báo rõ ràng về thời gian chờ. Có thể hiển thị countdown và tự động mở lại chức năng lấy mã khi hết thời gian giới hạn.
+
+**Thực tế:** Hệ thống chặn yêu cầu lấy CAPTCHA mới sau khoảng 13 lần thao tác. API trả về `429 Too Many Requests`. Không có thông báo cụ thể về thời gian cần chờ để được phép lấy mã mới. Người dùng không biết khi nào có thể tiếp tục thao tác.
+
+**Case:** `MANUAL-L-122` · **Chạy lại:** manual trên Staging · **Bằng chứng:** chưa đính ảnh (QA mô tả tay 2026-12-21)
+
+**ADO:** #9380 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9380
+
+---
+
+### L-123 · [Trang chủ / Bảng vàng công đức] Chọn Danh nghĩa «Tổ chức» chưa bấm Áp dụng, đổi 50 dòng/trang thì bộ lọc tự áp dụng — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:**
+1. Mở Trang chủ → Bảng vàng công đức.
+2. Chọn Danh nghĩa «Tổ chức» (tương tự với các bộ lọc khác).
+3. Không bấm Áp dụng.
+4. Chọn hiển thị 50 dòng / 1 trang.
+5. Quan sát danh sách và trạng thái bộ lọc.
+
+**Mong đợi:** Bộ lọc chỉ áp dụng khi bấm Áp dụng. Đổi số dòng mỗi trang không được tự áp dụng bộ lọc chưa xác nhận.
+
+**Thực tế:** Chọn Danh nghĩa «Tổ chức» (và các bộ lọc khác tương tự) nhưng chưa bấm Áp dụng. Khi chọn hiển thị 50 dòng / 1 trang, hệ thống tự áp dụng bộ lọc.
+
+**Case:** `MANUAL-L-123` · **Chạy lại:** manual trên Staging · **Bằng chứng:** chưa đính ảnh (QA mô tả tay 2026-12-21)
+
+**ADO:** #9381 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9381
+
+---
+
+### L-124 · [Trang chủ / Bảng vàng công đức] Hiển thị 50 dòng/trang — địa chỉ dài phải cuộn ngang, danh sách dài cuộn cả trang — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:**
+1. Mở Trang chủ → Bảng vàng công đức.
+2. Chọn hiển thị 50 dòng / trang.
+3. Quan sát các dòng có địa chỉ dài.
+4. Thử xem cột «Ngày ghi nhận».
+5. Khi danh sách dài, quan sát cách cuộn trang / danh sách.
+
+**Mong đợi:** Địa chỉ dài xuống dòng để không cần cuộn ngang xem cột «Ngày ghi nhận». Khi danh sách dài, cuộn dọc trong danh sách, không cuộn cả trang.
+
+**Thực tế:** Khi chọn hiển thị 50 dòng / trang, nếu địa chỉ dài quá thì phải cuộn ngang mới xem được cột «Ngày ghi nhận». Khi danh sách dài, đang cuộn cả trang thay vì cuộn dọc trong danh sách.
+
+**Case:** `MANUAL-L-124` · **Chạy lại:** manual trên Staging · **Bằng chứng:** chưa đính ảnh (QA mô tả tay 2026-12-21)
+
+**ADO:** #9382 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9382
+
+---
+
+### L-125 · [Trang công khai / Công đức trực tuyến] Popup — nút «Đổi mã» chưa đẹp, cần đổi thành «Lấy mã mới» — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:**
+1. Mở trang công khai.
+2. Click «Công đức ngay».
+3. Click «Công đức trực tuyến».
+4. Trong popup «Công đức trực tuyến», quan sát nút đổi mã CAPTCHA.
+
+**Mong đợi:** Đổi nút thành «Lấy mã mới», UI giống ảnh mẫu QA đính kèm.
+
+**Thực tế:** Trong popup «Công đức trực tuyến», nút đổi mã CAPTCHA đang hiện nhãn kiểu «Đổi mã» và UI chưa đẹp / chưa thống nhất.
+
+**Case:** `MANUAL-L-125` · **Chạy lại:** manual trên Staging · **Bằng chứng:** chưa đính ảnh — QA báo sẽ gửi ảnh UI mẫu «Lấy mã mới» (2026-12-21)
+
+**ADO:** #9384 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9384
+
+---
+
+### L-126 · [Công đức trực tuyến / Thông tin chuyển khoản] Nội dung chuyển khoản thừa «[Họ và tên]», chỉ cần mã công đức — *(severity: chỉnh trên ADO)*
+
+**Tái hiện:**
+1. Mở Công đức trực tuyến.
+2. Vào phần Thông tin chuyển khoản.
+3. Quan sát trường Nội dung chuyển khoản.
+
+**Mong đợi:** Nội dung chuyển khoản chỉ có mã công đức. Mã này tự động điền và không cho sửa.
+
+**Thực tế:** Nội dung chuyển khoản đang thừa «[Họ và tên]». Trường này tự điền và không sửa được.
+
+**Case:** `MANUAL-L-126` · **Chạy lại:** manual trên Staging · **Bằng chứng:** chưa đính ảnh (QA mô tả tay 2026-12-21)
+
+**ADO:** #9386 — https://dev.azure.com/bpn25106/Portal/_sprints/taskboard/Portal%20Team/Sprint%2034-2026%20form%2017-8%20to%2021-8?workitem=9386
 
 ---
