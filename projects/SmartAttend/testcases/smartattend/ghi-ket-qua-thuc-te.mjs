@@ -194,7 +194,7 @@ async function main() {
   const hd = wb.getWorksheet('Đọc trước');
   if (hd) {
     hd.getCell(7, 1).value = 'Đã ghi kết quả chạy thật: SATCA (sheet 23) + SATUI (các sheet 01–27, lượt 2026-12-15).';
-    hd.getCell(8, 1).value = 'Sheet «30 Chấm công E2E» chưa chạy batch — cột Kết quả Dev đang trống. Wave1 (SAT_xx) chưa có batch map — trống.';
+    hd.getCell(8, 1).value = 'Sheet «30 Chấm công» chưa chạy batch — cột Kết quả Dev đang trống. Wave1 (SAT_xx) chưa có batch map — trống.';
   }
 
   const tmp = XLSX.replace(/\.xlsx$/i, '.__tmp.xlsx');

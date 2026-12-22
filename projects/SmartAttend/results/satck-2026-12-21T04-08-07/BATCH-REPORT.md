@@ -3,8 +3,8 @@
 ## Dấu vân tay môi trường
 
 - **URL đã bắn vào:** `https://i-attendance.ddns.net/sgddtlangson + https://qc-gialap.ddns.net/Terminals`
-- **Commit:** `2a21980` (nhánh `main`) — ⚠ **cây làm việc BẨN**, mã đang chạy khác mã đã commit
-- **Thời điểm:** 2026-12-21T04:35:20.715Z
+- **Commit:** `d5d0c2f` (nhánh `main`) — ⚠ **cây làm việc BẨN**, mã đang chạy khác mã đã commit
+- **Thời điểm:** 2026-12-21T04:39:05.103Z
 - **Tài khoản:** adm***
 - **Run ID:** `satck-2026-12-21T04-08-07`
 - **Ghi chú:** SATCK E2E · alias terminal_sim_A · trường 00000000
@@ -121,7 +121,7 @@ SATCK_01, SATCK_02, SATCK_03, SATCK_10, SATCK_11, SATCK_12, SATCK_21, SATCK_30, 
 | SATCK_62 | FAIL | 09:00 nhãn đo=về sớm kỳ vọng=muộn; hàng=CK27548363 QA-AUTOTEST-CK-HS-SATCK_62-1797827548363 QA-AUTOTEST-CK-CA-1797826087625 Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 09:00:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  // Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  // Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  |
 | SATCK_63 | PASS | 11:30 nhãn=muộn; HS=CK27592548; hàng=CK27592548 QA-AUTOTEST-CK-HS-SATCK_63-1797827592548 QA-AUTOTEST-CK-CA-B-1797826087625 Sáng Muộn Vào Vân tay Không xác định 21/12/2026 11:30:00 Lớp học của Trang Trường học của Trang Trường học của Tra |
 | SATCK_64 | PASS | hai ca trùng khung đều lưu được: QA-AUTOTEST-CK-DUP-1-1797826087625 + QA-AUTOTEST-CK-DUP-2-1797826087625 |
-| SATCK_99 | PASS | chờ sweeper cuối batch |
+| SATCK_99 | PASS | đã dọn HS/ca/TB/máy QA-AUTOTEST-CK; remain=0; chi tiết={"hs":{"deleted":23,"remain":0},"ca":{"deleted":5,"remain":0},"tb":{"deleted":1,"remain":0},"unmap":{"deleted":0,"remain":0},"machines":{"deleted":1,"remain":false}} |
 
 ## Dọn dẹp
-- {"pending":true}
+- {"hs":{"deleted":23,"remain":0},"ca":{"deleted":5,"remain":0},"tb":{"deleted":1,"remain":0},"unmap":{"deleted":0,"remain":0},"machines":{"deleted":1,"remain":false}}

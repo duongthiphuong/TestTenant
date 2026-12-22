@@ -113,7 +113,7 @@ const SHEET_ORDER = [
   '26 Kết nối',
   '27 Hướng dẫn',
   '28 Wave1 — nghiệp vụ khác',
-  '30 Chấm công E2E',
+  '30 Chấm công',
 ];
 
 function cellText(cell) {
@@ -313,7 +313,7 @@ function loadFromTcData() {
     const { TEST_CASES } = require('./tc-data/satck.js');
     for (const tc of TEST_CASES) {
       out.push({
-        sheet: '30 Chấm công E2E',
+        sheet: '30 Chấm công',
         group: tc.group,
         id: tc.id,
         ref: tc.ref,
@@ -393,7 +393,7 @@ async function main() {
     '• Cột «Kết quả thực tế» giải thích bằng tiếng Việt dễ hiểu.',
     '',
     'Đã có kết quả chạy thật: sheet «23 Thời gian điểm danh» (SATCA, 2026-12-17).',
-    'Sheet «30 Chấm công E2E» chưa chạy batch — cột Kết quả Dev đang trống.',
+    'Sheet «30 Chấm công» chưa chạy batch — cột Kết quả Dev đang trống.',
   ].forEach((line, i) => {
     hd.getCell(i + 1, 1).value = line;
     if (i === 0) hd.getCell(i + 1, 1).font = { bold: true, size: 14 };

@@ -3,13 +3,14 @@
 ## Dấu vân tay môi trường
 
 - **URL đã bắn vào:** `https://i-attendance.ddns.net/sgddtlangson + https://qc-gialap.ddns.net/Terminals`
-- **Commit:** `2a21980` (nhánh `main`) — ⚠ **cây làm việc BẨN**, mã đang chạy khác mã đã commit
-- **Thời điểm:** 2026-12-21T04:35:20.715Z
+- **Commit:** `d5d0c2f` (nhánh `main`) — ⚠ **cây làm việc BẨN**, mã đang chạy khác mã đã commit
+- **Thời điểm:** 2026-12-21T04:39:05.103Z
 - **Tài khoản:** adm***
 - **Run ID:** `satck-2026-12-21T04-08-07`
 - **Ghi chú:** SATCK E2E · alias terminal_sim_A · trường 00000000
 
-- **Tiến độ:** 37/37 · PASS 21 · FAIL 14 · BLOCKED 0 · NOT TEST 2
+- **Tiến độ:** 37/37 · PASS 23 · FAIL 13 · BLOCKED 0 · NOT TEST 1
+- **Chốt sau lượt gốc:** SATCK_54 PASS (D-09, 22/12). SATCK_52 PASS (D-10, 22/12). SATCK_13 Not test.
 - **Cổng dụng cụ đo:** ĐẠT — self-test 29/29
 - **Cổng môi trường:** ĐẠT
 - **Ghi chú đo:** giả lập chỉ nhận PIN chữ số (toast «PIN chỉ gồm chữ số, tối đa 24 ký tự»). TC ghi mã `QA-AUTOTEST-FP-*` — lượt này dùng PIN số, tên HS vẫn tiền tố QA-AUTOTEST-CK-HS-.
@@ -64,10 +65,6 @@
 - vào 14:00 nhãn đo=muộn kỳ vọng=ngoài ca; HS=CK27313771; pin=62731377112; hàng=HS64872990CK27313771 QA-AUTOTEST-CK-HS-SATCK_51-1797827313771 Mới Buổi chiều Chiều Muộn Vào Vân tay Không xác định 21/12/2026 14:00:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826087625 —; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  || Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  || Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động 
 - Evidence: C:\Users\qctec\Downloads\QC\projects\SmartAttend\results\satck-2026-12-21T04-08-07\evidence\SATCK_51\SATCK_51__history.png · C:\Users\qctec\Downloads\QC\projects\SmartAttend\results\satck-2026-12-21T04-08-07\evidence\SATCK_51\SATCK_51__giam-sat.png
 
-### SATCK_54
-- lịch sử nhãn=về sớm hàng=CKHS26087625 QA-AUTOTEST-CK-HS-1797826087625 QA-AUTOTEST-CK-CA-1797826087625 Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 08:10:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZK; gsHas=false; kỳ vọng đúng giờ + khớp 2 màn
-- Evidence: C:\Users\qctec\Downloads\QC\projects\SmartAttend\results\satck-2026-12-21T04-08-07\evidence\SATCK_54\SATCK_54__history.png · C:\Users\qctec\Downloads\QC\projects\SmartAttend\results\satck-2026-12-21T04-08-07\evidence\SATCK_54\SATCK_54__gs.png
-
 ### SATCK_62
 - 09:00 nhãn đo=về sớm kỳ vọng=muộn; hàng=CK27548363 QA-AUTOTEST-CK-HS-SATCK_62-1797827548363 QA-AUTOTEST-CK-CA-1797826087625 Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 09:00:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  || Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  || Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động 
 - Evidence: C:\Users\qctec\Downloads\QC\projects\SmartAttend\results\satck-2026-12-21T04-08-07\evidence\SATCK_62\SATCK_62__history.png
@@ -76,11 +73,21 @@
 (không)
 
 ## NOT TEST
-- SATCK_13: có trường khác «24326016 - Trường 1» nhưng case cần HS trường khác + định danh chưa map riêng; chưa tạo HS trường khác trong lượt này để không đụng dữ liệu trường kia
-- SATCK_52: Không tái hiện thiếu TB hợp lệ mà không phá TB seed SATCK_01 / TB sẵn có 123 và 6283620584 — theo TC ghi Not test
+- SATCK_13: đo lại `satck13-gialap-user-2026-12-22T03-08-33` theo luồng giả lập. Tạo HS trường khác CKO08924277. Trên máy Trang: Thêm người dùng PIN 70892427771, đăng ký vân tay. Chỉ tạo user thì web chưa ánh xạ trống. Chấm Vào 09:00 04/12/2026 thì PIN lên chưa ánh xạ trường 00000000. Dropdown gán không hiện HS trường khác, tìm mã → «Không tìm thấy người». UI không cho chọn HS khác trường → Not test. QA xác nhận 22/12: đúng.
+
+## SATCK_52 — QA chốt 22/12
+- Máy trường A không công nhận điểm danh HS trường B vì chưa gán → PASS (D-10).
+- Đo 21/12: chấm 09:05 trên TB Trường 1; lịch sử Trang không thêm 09:05; lịch sử Trường 1 không có HS Trang.
+- Evidence: projects/SmartAttend/results/blank-create-2026-12-21T12-10-58/evidence/SATCK_52/SATCK_52__history-trang-times.png · SATCK_52__history-other-recapture.png
+
+## SATCK_54 — QA chốt 22/12
+- Giám sát sĩ số chỉ check đã vào hay còn vắng; đi muộn vẫn tính có mặt → PASS (D-09).
+- Recheck 21/12 lúc ca chiều đang mở: HS CK45620281 · Vào 13:35:00 · lịch sử 1 hàng Buổi chiều Đúng giờ · Giám sát Lớp 12D2 có mặt 1/1.
+- Lượt gốc FAIL vì chụp 08:10 ngoài ca chiều — Automation Issue.
+- Evidence: projects/SmartAttend/results/recheck-satck54-gs-2026-12-21T09-28-29/evidence/SATCK_54/SATCK_54__history-times.png · SATCK_54__gs.png · SATCK_54__gs-class.png
 
 ## PASS
-SATCK_01, SATCK_02, SATCK_03, SATCK_10, SATCK_11, SATCK_12, SATCK_21, SATCK_30, SATCK_31, SATCK_33, SATCK_34, SATCK_35, SATCK_40, SATCK_50, SATCK_53, SATCK_53b, SATCK_60, SATCK_61, SATCK_63, SATCK_64, SATCK_99
+SATCK_01, SATCK_02, SATCK_03, SATCK_10, SATCK_11, SATCK_12, SATCK_21, SATCK_30, SATCK_31, SATCK_33, SATCK_34, SATCK_35, SATCK_40, SATCK_50, SATCK_52, SATCK_53, SATCK_53b, SATCK_54, SATCK_60, SATCK_61, SATCK_63, SATCK_64, SATCK_99
 
 ## Bảng kết quả
 | ID | Status | Actual |
@@ -91,7 +98,7 @@ SATCK_01, SATCK_02, SATCK_03, SATCK_10, SATCK_11, SATCK_12, SATCK_21, SATCK_30, 
 | SATCK_10 | PASS | điểm danh giả lập OK pin=62623667193 giờ=08:05 vân tay; toast= |
 | SATCK_11 | PASS | gán PIN 62623667193 → QA-AUTOTEST-CK-HS-1797826087625; toast=Đã gán PIN và ghi các lượt điểm danh chưa ánh xạ. |
 | SATCK_12 | PASS | PIN 62625486640 hiện chưa ánh xạ sau punch; toast= |
-| SATCK_13 | NOT TEST | có trường khác «24326016 - Trường 1» nhưng case cần HS trường khác + định danh chưa map riêng; chưa tạo HS trường khác trong lượt này để không đụng dữ liệu trường kia |
+| SATCK_13 | NOT TEST | đo lại satck13-gialap-user-2026-12-22T03-08-33: tạo user + vân tay trên giả lập, chấm, PIN lên web; dropdown gán trường 00000000 không hiện HS trường khác CKO08924277 |
 | SATCK_20 | FAIL | vào 07:30 nhãn đo=đúng giờ kỳ vọng=ngoài ca; HS=CK26268038; pin=62626803862; hàng=CK26268038 QA-AUTOTEST-CK-HS-SATCK_20-1797826268038 QA-AUTOTEST-CK-CA-1797826087625 Sáng Đúng giờ Vào Vân tay Không xác định 21/12/2026 08:05:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK78; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  // Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  // Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  |
 | SATCK_21 | PASS | vào 08:05 nhãn=đúng giờ (kỳ vọng đúng giờ); HS=CK26338865; pin=62633886584; hàng=CK26338865 QA-AUTOTEST-CK-HS-SATCK_21-1797826338865 QA-AUTOTEST-CK-CA-1797826087625 Sáng Đúng giờ Vào Vân tay Không xác định 21/12/2026 08:05:00 Lớp học của Trang Trường học của Tr; gsHas=false |
 | SATCK_22 | FAIL | vào 08:20 nhãn đo=về sớm kỳ vọng=muộn; HS=CK26380634; pin=62638063433; hàng=CK26380634 QA-AUTOTEST-CK-HS-SATCK_22-1797826380634 QA-AUTOTEST-CK-CA-1797826087625 Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 08:20:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  // Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  // Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  |
@@ -112,16 +119,16 @@ SATCK_01, SATCK_02, SATCK_03, SATCK_10, SATCK_11, SATCK_12, SATCK_21, SATCK_30, 
 | SATCK_42 | FAIL | nhãn đo=về sớm,đúng giờ,muộn ; kỳ vọng vào=ngoài ca ra=ngoài ca; HS=CK27241126; hàng=CK27241126 QA-AUTOTEST-CK-HS-SATCK_42-1797827241126 Buổi sáng Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 11:15:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826087625 — // CK27241126 QA-AUTOTEST-CK-HS-SATCK_42-179782724112; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  // Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  // Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  |
 | SATCK_50 | PASS | ≥2 bản ghi cùng HS CKHS26087625; n=2; pin=62623667193 |
 | SATCK_51 | FAIL | vào 14:00 nhãn đo=muộn kỳ vọng=ngoài ca; HS=CK27313771; pin=62731377112; hàng=HS64872990CK27313771 QA-AUTOTEST-CK-HS-SATCK_51-1797827313771 Mới Buổi chiều Chiều Muộn Vào Vân tay Không xác định 21/12/2026 14:00:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826087625 —; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  // Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  // Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  |
-| SATCK_52 | NOT TEST | Không tái hiện thiếu TB hợp lệ mà không phá TB seed SATCK_01 / TB sẵn có 123 và 6283620584 — theo TC ghi Not test |
+| SATCK_52 | PASS | QA chốt D-10: máy trường khác không công nhận HS chưa gán. Lịch sử Trang không thêm 09:05; lịch sử Trường 1 không có HS Trang |
 | SATCK_53 | PASS | không ghi nhận thành công; toast=MyApplication Máy SenseFace Điểm danh tự động Kịch bản cả ngày Đăng xuất Máy SenseFace CK7826087625 QA-AUTOTEST-CK-TB-1797826087625 CK7826087625 · SenseFace 4A ; pin=62735827366 |
 | SATCK_53b | PASS | PIN rỗng bị chặn/không thành công; toast=MyApplication Máy SenseFace Điểm danh tự động Kịch bản cả ngày Đăng xuất Máy SenseFace CK7826087625 QA-AUTOTEST-CK-TB-1797826087625 CK7826087625 · SenseFace 4A · FW ZAM70-NF43VD-Ve |
-| SATCK_54 | FAIL | lịch sử nhãn=về sớm hàng=CKHS26087625 QA-AUTOTEST-CK-HS-1797826087625 QA-AUTOTEST-CK-CA-1797826087625 Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 08:10:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZK; gsHas=false; kỳ vọng đúng giờ + khớp 2 màn |
+| SATCK_54 | PASS | QA chốt 22/12 D-09: giám sát chỉ check vào/vắng. Recheck 21/12: lịch sử CK45620281 13:35 Đúng giờ; Lớp 12D2 có mặt 1/1. Lượt gốc FAIL vì chụp ngoài ca. |
 | SATCK_60 | PASS | Ca-A QA-AUTOTEST-CK-CA-A-1797826087625 + Ca-B QA-AUTOTEST-CK-CA-B-1797826087625 đều trên lưới |
 | SATCK_61 | PASS | sàn: có bản ghi, nhãn=muộn ∈ D-08; observation ca gắn trên UI=CK27477906 QA-AUTOTEST-CK-HS-SATCK_61-1797827477906 QA-AUTOTEST-CK-CA-B-1797826087625 Sáng Muộn Vào Vân tay Không xác định 21/12/2026 10:30:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826; HS=CK27477906 |
 | SATCK_62 | FAIL | 09:00 nhãn đo=về sớm kỳ vọng=muộn; hàng=CK27548363 QA-AUTOTEST-CK-HS-SATCK_62-1797827548363 QA-AUTOTEST-CK-CA-1797826087625 Sáng Về sớm Vào Vân tay Không xác định 21/12/2026 09:00:00 Lớp học của Trang Trường học của Trang Trường học của Trang - ZKTeco - CK7826; ca sẵn có=Trường học của Trang Buổi chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  // Trường học của Trang Buổi sáng Sáng Học sinh 07:00:00 07:15:00 11:30:00 12:00:00 Hoạt động  // Trường học của Trang chiều Chiều Học sinh 13:30:00 13:45:00 17:30:00 18:00:00 Hoạt động  |
 | SATCK_63 | PASS | 11:30 nhãn=muộn; HS=CK27592548; hàng=CK27592548 QA-AUTOTEST-CK-HS-SATCK_63-1797827592548 QA-AUTOTEST-CK-CA-B-1797826087625 Sáng Muộn Vào Vân tay Không xác định 21/12/2026 11:30:00 Lớp học của Trang Trường học của Trang Trường học của Tra |
 | SATCK_64 | PASS | hai ca trùng khung đều lưu được: QA-AUTOTEST-CK-DUP-1-1797826087625 + QA-AUTOTEST-CK-DUP-2-1797826087625 |
-| SATCK_99 | PASS | chờ sweeper cuối batch |
+| SATCK_99 | PASS | đã dọn HS/ca/TB/máy QA-AUTOTEST-CK; remain=0; chi tiết={"hs":{"deleted":23,"remain":0},"ca":{"deleted":5,"remain":0},"tb":{"deleted":1,"remain":0},"unmap":{"deleted":0,"remain":0},"machines":{"deleted":1,"remain":false}} |
 
 ## Dọn dẹp
-- {"pending":true}
+- {"hs":{"deleted":23,"remain":0},"ca":{"deleted":5,"remain":0},"tb":{"deleted":1,"remain":0},"unmap":{"deleted":0,"remain":0},"machines":{"deleted":1,"remain":false}}

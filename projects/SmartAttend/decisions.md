@@ -69,3 +69,23 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   - **Cho phép nhiều lần chấm** cùng HS trong ngày.
   - **Ca chồng chéo** nằm trong phạm vi bộ `SATCK_*`.
 - **Ảnh hưởng:** bộ TC `SATCK_*` · đóng một phần Q-SA-11 (nhãn vào/ra theo ca đã chốt cho E2E này).
+
+### D-09 · SATCK_13 / S05 / SATCK_54 — QA chốt sau khi đo
+- **Chốt:** 2026-12-22 · QA (Phuong)
+- **Kết luận:**
+  1. **SATCK_13:** đứng ở trường Trang, dropdown gán không hiện HS trường khác → đúng expected «UI không cho chọn HS khác trường → Not test».
+  2. **S05:** nhân viên phải tách khỏi học sinh. Đo được: lịch sử tab Giáo viên/nhân viên, ca **Hành chính sáng**, tab Học sinh không có hàng NV. Cột Kết quả Dev vẫn trống vì expected spec còn đề xuất.
+  3. **SATCK_54:** màn Giám sát sĩ số chỉ check đã vào hay còn vắng. Đi muộn vẫn tính có mặt. Không đòi giờ/nhãn trên màn giám sát. Đo 21/12: lịch sử 13:35 Đúng giờ; Lớp 12D2 có mặt 1/1 → **PASS**.
+- **Còn mở lúc D-09:** SATCK_52 — đã chốt ở D-10 (22/12).
+- **Ảnh hưởng:** Excel `30 Chấm công` · `Bảng chấm công` · không đóng Q-SA-13.
+
+### D-10 · SATCK_52 / S01 / S03 / S04 / S05 — QA chốt expected sau khi đo
+- **Chốt:** 2026-12-22 · QA (Phuong)
+- **Kết luận:**
+  1. **SATCK_52:** máy trường A không công nhận điểm danh cho HS trường B vì chưa gán. Đo 21/12: HS Trang map trên TB Trang, chấm 09:05 trên TB Trường 1; lịch sử Trang không thêm 09:05; lịch sử Trường 1 không có HS Trang → **PASS**. Giả lập vẫn toast «Đã ghi lượt» vì runner tick «Cho phép PIN không có trên máy»; máy lúc đó `NGƯỜI DÙNG 0`.
+  2. **S01:** lượt đầu đã Đúng giờ thì các lượt sau đánh Về sớm cho đến khi về đúng giờ. Đo: 07:00:00 Đúng giờ · 07:00:05 Về sớm → **PASS**.
+  3. **S03:** lượt 12:30 không ghi đè giờ ra 11:45. Đo: 07:00 Đúng giờ · 11:45 Đúng giờ · 12:30 Ngoài ca, hàng 11:45 còn → **PASS**.
+  4. **S04:** 06:50 Ngoài ca, 07:20 Muộn. Đo khớp → **PASS**.
+  5. **S05:** ca học sinh và ca nhân viên khác nhau. Đo: NV 07:20 gắn ca **Hành chính sáng**, tab Học sinh không có hàng NV → **PASS**.
+- **Còn mở:** **S02** — QA hỏi vì sao 09:00 là Đúng giờ. Lượt 21/12 ghi 3 hàng Đúng giờ. Chụp lại 22/12 cùng mã: 07:00 Đúng giờ · 09:00 **Muộn** · 11:45 Đúng giờ. R02 cùng ngày chụp lại vẫn 09:00 Về sớm. Hai lần đọc S02 lệch nhau → chưa chấm. Không đóng Q-SA-13.
+- **Ảnh hưởng:** Excel `30 Chấm công` · `Bảng chấm công`.

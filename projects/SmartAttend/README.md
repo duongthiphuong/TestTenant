@@ -217,4 +217,5 @@ Index waves: `results/SATUI-WAVES-INDEX.md`.
 - **Không bịa luồng trạng thái:** Excel không có workflow — expected chuyển trạng thái phải chờ
   Q-SA-06 hoặc quan sát hệ + ghi `pending/` / `decisions.md`.
 - Prefix dữ liệu test: `QA-AUTOTEST` + cleanup verify (`D-01` · `D-02`).
+- ⚠ CHƯA CÓ — Q-SA-13 · lượt sáng 21/12 tạo NV bị 403 `PersonnelNotEnabled`; lượt chiều cùng ngày tạo được hồ sơ và đo S05. Chờ QA chốt có đóng câu hỏi.
 - Chưa duyệt blueprint → **không** gen TC hàng loạt (`K-05` · cổng Testcase).

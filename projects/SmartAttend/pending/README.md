@@ -107,6 +107,14 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
+### Q-SA-13 · Bật chấm công nhân viên trên đơn vị chủ quản để chạy S05?
+- **Phát sinh:** S05 ma trận buổi sáng 2026-12-21 — tạo hồ sơ NV bị 403 `Attendance:PersonnelNotEnabled`
+- **Điền vào:** điều kiện tiên quyết S05 · README phạm vi GV/NV
+- **Ảnh hưởng:** S05 BLOCKED trên cả 6 trường tenant `sgddtlangson` cho đến khi đơn vị chủ quản bật cờ hoặc QA chỉ định môi trường đã bật
+- **Cần ai trả lời:** Dev / PO / QA
+
+---
+
 ### Q-probe-02 · QUẢN TRỊ — admin_A không thấy leaf path: thiếu quyền hay chưa có màn?
 - **Phát sinh:** Probe M21 2026-12-15 (sau khi đóng Q-probe-01 → D-04)
 - **Điền vào:** `blueprint_SAT-UI_20261215.md` dòng QUẢN TRỊ · README phạm vi quyền
