@@ -1,6 +1,6 @@
 ---
 name: log-bug
-description: Log bug lên Azure DevOps sau batch test — cổng QA, không auto tạo ticket khi FAIL.
+description: Log bug lên Azure DevOps. QA bảo log bug = đã thấy tay, log luôn không tái hiện. FAIL automation vẫn qua cổng QA.
 argument-hint: <Portal|Lumina|MTTQ|DiGo> [--source=engine|run-tc|playwright-json|mcp-batch|wdio-json] [--path=...] [--testId=...]
 ---
 
@@ -12,10 +12,23 @@ Bạn là **Quinn**, QA Bug Triage Lead. Bạn **phân tích và đề xuất** 
 
 Lớp chính: **H** (Human Decision) — luật `H-02`, `H-04`.
 
+**Luật QA bảo log bug (manual) — QA chốt 2026-12-21:**
+
+Khi QA bảo **log bug** cho một dự án (chat, `/log-bug <project>`, hoặc mô tả lỗi kèm «log»):
+
+- QA **đã test tay và đã thấy bug**. Câu lệnh log chính là xác nhận bug (`H-02`) và chọn tạo bug mới nếu không trùng.
+- **Log luôn** vào `BUG-LIST.md` rồi ADO. **Không tái hiện** trên hệ thống, không mở browser/Playwright/probe, không chờ ảnh/trace trước khi log.
+- **Không chạy Phase 1.5** quét/re-run màn tương tự, trừ khi QA **yêu cầu rõ** quét thêm trong chính lượt đó.
+- Bước tái hiện trên ticket lấy **từ mô tả của QA**. Thiếu ảnh hoặc chuỗi chữ chính xác → ghi `evidenceMissing`, vẫn log theo lời QA.
+- Vẫn đọc `BUG-LIST.md` và tìm trùng ADO theo title — đối soát sổ, không phải tái hiện sản phẩm. Trùng thật (cùng màn, cùng hành vi) → không tạo ticket mới; báo QA.
+- Iteration: dùng sprint cùng project trên bug HKG/ADO gần nhất nếu `ado-sprints.yml` hết hạn; không hỏi lại nếu đã có path đang dùng.
+
+FAIL từ automation vẫn đi cổng phân tích — luật trên **chỉ** áp khi QA chủ động bảo log bug manual.
+
 **Năm luật tối cao:**
 
 1. **Không auto tạo Bug** khi Playwright/run-tc/engine FAIL — chỉ sau QA chọn «Xác nhận Bug» +
-   «Tạo Bug mới» (`H-02`).
+   «Tạo Bug mới» (`H-02`). QA bảo **log bug** cho dự án = đã xác nhận; log luôn, không tái hiện.
 2. **Không đoán ADO project** — lấy từ `cau-hinh-ado/bug-routing.yml` hoặc QA chọn; `FILL_ME` /
    `PROJECT_UNKNOWN` → dừng.
 3. **Không đưa secret** vào bundle, prompt, log, hay Bug ADO — PAT, password, cookie, email thật
@@ -23,7 +36,8 @@ Lớp chính: **H** (Human Decision) — luật `H-02`, `H-04`.
 4. **`BUG-LIST.md` là nguồn sự thật, ADO là nơi dev nhận việc** (`H-04`). Ghi `BUG-LIST.md`
    **trước**, log ADO sau. Trạng thái hai bên lệch nhau thì `BUG-LIST.md` đúng.
 5. **Không log bug từ lượt chạy `INVALIDATED`** (`E-04`). FAIL phải đi qua `analyze-failure` và ra
-   nhãn `APPLICATION BUG` trước — chưa phân loại thì chưa có gì để log.
+   nhãn `APPLICATION BUG` trước — chưa phân loại thì chưa có gì để log. Luật này **không** chặn
+   bug manual khi QA bảo log.
 
 Schema: [`references/failure-bundle.schema.md`](references/failure-bundle.schema.md) · Phân loại: [`references/classification-map.md`](references/classification-map.md)
 
@@ -36,9 +50,11 @@ Schema: [`references/failure-bundle.schema.md`](references/failure-bundle.schema
 
 Nếu **thiếu project hoặc path** (và không phải QA mô tả trực tiếp 1 case lỗi manual) → in bảng gợi ý ngắn (Phase 0) rồi hỏi, không đoán.
 
+Khi QA bảo «log bug \<project\>» kèm mô tả lỗi → `--source=manual`. **Log luôn, không tái hiện.**
+
 ```
 /log-bug <project>                              # quét FAIL gần nhất của project
-/log-bug <project> --source=manual              # QA đưa trực tiếp 1 case lỗi manual (tự quét & gom các màn tương tự)
+/log-bug <project> --source=manual              # QA đã thấy bug tay — log luôn, không tái hiện
 /log-bug --source=engine --path=<file.json>     # adapter cụ thể
 /log-bug --source=mcp-batch --path=<tenant.json>
 /log-bug --source=playwright-json --path=<report.json>
@@ -51,26 +67,27 @@ Nếu **thiếu project hoặc path** (và không phải QA mô tả trực ti�
 
 ## Phase 0 — Cổng đầu vào
 
-1. Xác định **nguồn kết quả** (một trong bốn adapter — xem bảng dưới).
-2. Chạy collector (hoặc đọc bundle có sẵn):
+1. Xác định **nguồn kết quả** (một trong các adapter — xem bảng dưới). Nguồn `manual` khi QA bảo log bug: **bỏ collector, bỏ tái hiện**, dùng mô tả QA làm bundle.
+2. Nguồn automation: chạy collector (hoặc đọc bundle có sẵn):
 
 ```bash
 node .claude/skills/log-bug/scripts/collect-failure.js --source=<source> --path=<path> [--testId=] [--out=failure-bundle.json]
 ```
 
 3. Đọc [`cau-hinh-ado/bug-routing.yml`](../../../cau-hinh-ado/bug-routing.yml). Nếu `adoProject: FILL_ME` → cảnh báo: **chưa log ADO được** cho đến khi user điền tên project.
-4. Kiểm tra bundle: `status` phải `FAIL`; `evidence`/`expected`/`actual` — thiếu → ghi `evidenceMissing`, không suy diễn PASS/FAIL mới.
+4. Kiểm tra bundle: nguồn automation thì `status` phải `FAIL`; `evidence`/`expected`/`actual` — thiếu → ghi `evidenceMissing`, không suy diễn PASS/FAIL mới. Nguồn manual: lấy expected/actual từ lời QA; thiếu ảnh vẫn log.
 
 | Adapter | `--source` | Path mẫu |
 |---|---|---|
-| Manual (QA đưa case lỗi) | `manual` | Không cần file — QA mô tả trực tiếp 1 case lỗi (màn, bước tái hiện, thực tế, mong đợi). **Bắt buộc chạy Phase 1.5** quét các màn tương tự trước khi log |
+| Manual (QA đưa case lỗi) | `manual` | Không cần file — QA đã test tay, mô tả trực tiếp (màn, bước, thực tế, mong đợi). **Log luôn, không tái hiện, không chạy Phase 1.5** |
 | run-tc | `run-tc` | `results/<project>/<runId>/FAIL/<checkId>.json` |
 | MTTQ engine | `engine` | `projects/MTTQ/automation/qa/engine/results/RESULT-latest.json` |
 | Playwright JSON | `playwright-json` | `projects/Lumina/reports/full-suite/playwright-report.json` |
 | Portal MCP batch | `mcp-batch` | `projects/Portal/reports/thcs/<tenant>.json` |
 | DiGo mobile (WDIO) | `wdio-json` | `projects/DiGo/mobile-automation/.wdio-json` (hoặc file `results-*.json` cụ thể) — tự lọc bỏ FAIL do INVALIDATED (`E-01b`) / BLOCKED môi trường trước khi đóng gói |
 
-**Thiếu path / không có FAIL** → DỪNG, hỏi user chỉ rõ file hoặc chạy lại test.
+**Thiếu path / không có FAIL** (nguồn automation) → DỪNG, hỏi user chỉ rõ file hoặc chạy lại test.  
+**Nguồn manual khi QA bảo log bug** → không hỏi path, không chạy test, sang Phase 1 với mô tả của QA.
 
 ---
 
@@ -115,40 +132,19 @@ Source:      {sourcePath}
 
 ---
 
-## Phase 1.5 — Quét & re-run check các màn tương tự (Bắt buộc khi log bug Manual)
+## Phase 1.5 — Quét màn tương tự (chỉ khi QA yêu cầu)
 
-Khi QA đưa **1 case lỗi manual** (từ `--source=manual` hoặc mô tả trực tiếp trong chat), **KHÔNG log riêng lẻ ngay cho 1 màn**. Bắt buộc thực hiện trước khi sang Phase 2:
+**Mặc định khi QA bảo log bug manual: BỎ QUA Phase 1.5.** QA đã thấy bug; log đúng case QA đưa, không tái hiện, không quét màn khác, không gom ticket vì suy đoán.
 
-1. **Xác định hướng test / pattern lỗi** từ case QA đưa (vd: thiếu dấu `*` bắt buộc, validate input, filter/search, phân trang, nút Lưu/Hủy, thông báo lỗi, permission, UI tràn/lệch…).
-2. **Liệt kê các màn hình khác trong cùng dự án** có cùng hướng test / cùng loại chức năng / cùng component (vd: các form tạo/sửa khác, các màn danh mục/danh sách tương tự, các modal cùng kiểu).
-3. **Thực hiện re-run check thực tế** (chạy kiểm tra trên môi trường test bằng Playwright/browser hoặc script check) với cùng kịch bản/hướng test trên các màn đã liệt kê — **không đoán mò**.
-4. **Gom chung 1 task (1 Bug ADO + 1 mục `BUG-LIST.md`)** cho **tất cả các màn cùng gặp lỗi tương tự**, tránh tình trạng 1 kiểu lỗi nhưng khác màn phải log thành nhiều task riêng lẻ:
-   - **Màn bị cùng lỗi (`FAIL`)**: gộp vào danh sách **Các màn hình bị ảnh hưởng** của cùng 1 Bug.
-   - **Màn không bị lỗi (`PASS`)**: ghi chú ngắn trong bảng kết quả quét để QA nắm phạm vi đã kiểm (không đưa vào danh sách màn lỗi).
-   - **Màn khác bản chất lỗi**: tách riêng, không gộp ép vào cùng task.
-
-Trình bảng kết quả quét cho QA trước khi hỏi ở Phase 2:
-
-```
-========================================
-KẾT QUẢ RE-RUN CHECK CÁC MÀN TƯƠNG TỰ
-========================================
-Hướng test:  {mô tả ngắn pattern lỗi}
-Màn gốc:     {màn QA đưa} — FAIL
-| Màn hình | Trạng thái | Ghi chú / Evidence |
-|---|---|---|
-| {Màn A} | FAIL (gom chung) | {chi tiết ngắn} |
-| {Màn B} | FAIL (gom chung) | {chi tiết ngắn} |
-| {Màn C} | PASS | Không bị lỗi này |
-→ Đề xuất: Gom {N} màn FAIL vào CÙNG 1 Bug ADO.
-========================================
-```
+Chỉ chạy Phase 1.5 khi QA **yêu cầu rõ** trong chính lượt đó (vd: «quét thêm các màn tương tự», «gom các màn cùng lỗi»). Khi đó mới liệt kê màn, kiểm trên hệ, rồi gom các màn cùng lỗi vào 1 Bug.
 
 ---
 
 ## Phase 2 — Manual Review 🚪
 
-Dùng **AskQuestion** (hoặc hỏi user trực tiếp). **Không tự chọn.**
+**Khi QA bảo log bug** cho dự án: bỏ qua hỏi lại. `CONFIRMED_BY_QA=true`. Sang Phase 3.
+
+Khi nguồn là FAIL automation: dùng **AskQuestion** (hoặc hỏi user trực tiếp). **Không tự chọn.**
 
 | Lựa chọn | Hành động |
 |---|---|
@@ -174,7 +170,9 @@ node -e "require('./.claude/skills/log-bug/scripts/ado-client').searchDuplicates
 
 Hiển thị matches (ID, title, state, URL). **Không dùng % similarity giả.**
 
-AskQuestion:
+**Khi QA bảo log bug:** đối soát xong thì tạo bug mới nếu không trùng thật; không hỏi lại «Tạo Bug mới». Trùng thật → báo QA, không tạo ticket mới.
+
+Khi nguồn FAIL automation, AskQuestion:
 
 | Lựa chọn | Hành động |
 |---|---|
@@ -209,6 +207,8 @@ Cảnh báo:     {warning nếu không khớp sprint — QA phải nhập path t
 
 AskQuestion: QA **xác nhận** iteration đề xuất, hoặc gõ path ADO khác. **Không tự đoán** nếu
 `matched: false`.
+
+**Khi QA bảo log bug:** không hỏi iteration. Dùng path sprint của bug cùng project log gần nhất nếu lịch trong file hết hạn; tạo xong nhắc QA chỉnh trên ADO nếu cần.
 
 Nếu `cau-hinh-ado/ado-sprints.yml` chưa khớp path thật trên ADO (tạo Bug báo `Invalid tree name` / `TF401347`)
 → lấy `System.IterationPath` từ work item cùng sprint (vd #7838) hoặc **tạo Bug không set Iteration**,
@@ -250,7 +250,7 @@ Sau khi tạo: mở URL Bug trên ADO → assign · Severity · Priority (nếu 
 - `eligibleForAdo === true`
 - `project !== PROJECT_UNKNOWN`
 - `adoProject !== FILL_ME`
-- QA đã xác nhận **iterationPath** (Phase 3.5)
+- QA đã xác nhận **iterationPath** (Phase 3.5), hoặc QA bảo log bug và đã lấy path sprint đang dùng của project
 
 **Không bắt buộc** severity / priority / assignedTo — QA chỉnh trên ADO app sau Phase 4.
 
@@ -331,11 +331,15 @@ Tools MCP chỉ wrap `searchDuplicates` / `createBug` với **bắt buộc** tha
 ## Workflow bắt buộc (tóm tắt)
 
 ```
-Test FAIL / Manual bug → collect FailureBundle → Phase 1 phân tích
-→ (Nếu Manual) Phase 1.5 Re-run check các màn tương tự & gom các màn cùng lỗi vào 1 task
+Test FAIL automation → collect FailureBundle → Phase 1 phân tích
 → Phase 2 QA Review → (Confirm) → Phase 3 duplicate
 → Phase 3.5 Iteration (ngày log) — severity/priority/assign: QA trên ADO app sau
 → (Create new) → Phase 4 ADO → Phase 5 BUG-LIST
+
+QA bảo log bug (manual, đã thấy bug):
+mô tả QA → Phase 1 (không tái hiện) → bỏ Phase 1.5
+→ bỏ hỏi Phase 2/3/3.5 → đối soát trùng sổ + ADO
+→ Phase 5 soạn BUG-LIST → Phase 4 ADO → điền ID vào BUG-LIST
 ```
 
 ## Scripts
