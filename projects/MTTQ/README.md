@@ -205,6 +205,12 @@ thông báo, Hub, app, cài đặt, nhật ký):
 
 ### 4.1 Việc đã đi được trên UAT ngày 2026-10-03
 
+> ⚠ **Luồng đơn vị đã đổi trên UAT (2026-12-16) — `decisions.md` D-39.** Chuỗi mới (chưa đo lại tên bước):
+> **xã** MTTQ xã → HĐND → UBND · **tỉnh** MTTQ xã → Ban dân chủ → HĐND → UBND → sở/ban ngành.
+> Còn treo: ⚠ CHƯA CÓ — Q-MTTQ-185 · Q-MTTQ-186 · Q-MTTQ-187 · Q-MTTQ-188 · Q-MTTQ-189.
+> Blueprint TC: `testcases/blueprint_luong-moi-phan-quyen_20261216.md`.
+> Sơ đồ dưới đây là **lịch sử đo 2026-10-03** — không dùng làm kỳ vọng đợt TC mới.
+
 Sơ đồ 6 bước / 4 bước trong `docs/chung/luong-nghiep-vu.md` vẫn là khung nghiệp vụ. **Nhãn bước trên
 màn không còn là «B1…B6».** Hồ sơ tạo mới cấp tỉnh ngày 2026-10-03 rơi vào Ban, không rơi vào MTTQ.
 

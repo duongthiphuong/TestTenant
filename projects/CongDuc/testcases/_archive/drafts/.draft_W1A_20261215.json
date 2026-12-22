@@ -1,0 +1,16 @@
+{
+  "feature": "CongDuc W1-A Tester A",
+  "date": "2026-12-15",
+  "approvedGate": "Duyệt W1-A, gen (user: làm đi)",
+  "prefixData": "QA-AUTOTEST-A-",
+  "workbook": "projects/CongDuc/testcases/testcase_CongDuc.xlsx",
+  "added": {
+    "Cong-khai-va-UI": ["UI_42", "UI_43", "UI_44", "UI_45", "UI_46", "UI_47", "UI_48", "UI_49", "UI_49b", "UI_50", "UI_51", "UI_52"],
+    "Tiep-nhan-CTV": ["TN_CTV_37", "TN_CTV_38", "TN_CTV_39", "TN_CTV_40", "TN_CTV_41", "TN_CTV_42", "TN_CTV_43", "TN_CTV_44"],
+    "Man-hinh-khach": ["KH_08", "KH_09", "KH_10", "KH_11", "KH_12", "KH_13"],
+    "DT-Cau-hinh-QR-Thanh-toan": ["CHVH_09", "CHVH_10", "CHVH_11", "CHVH_12", "CHVH_13", "CHVH_14"],
+    "Mock-VTB": ["MK_19", "MK_20", "MK_21", "MK_22"]
+  },
+  "totalNew": 36,
+  "jordanFixes": "QA tất cả #1–#6 2026-12-15"
+}

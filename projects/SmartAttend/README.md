@@ -175,12 +175,15 @@ Mọi dữ liệu mềm khác tạo lúc test vẫn dọn ngay sau case (`QA-AUT
 
 | File | Nội dung |
 |---|---|
+| **`testcases/testcase_SmartAttend.xlsx`** | **Nguồn TC duy nhất** — sheet `Tat-ca` = **617** case (SAT 86 + SATUI 263 + SATD Deep 268); sheet `SATD-Deep` = 11 màn P0; sheet theo màn để lọc |
 | `decisions.md` | nghiệp vụ đã chốt — **đọc cùng README** (`K-04`) |
 | `not-a-bug.md` | FAIL đã kết luận không phải lỗi sản phẩm, kèm lý do |
 | `pending/` | câu hỏi chưa ai chốt — đang treo |
 | `defects/BUG-LIST.md` | **sổ lỗi gốc** (`H-04`) — chỉ chứa lỗi hiện còn |
 | `docs/` | tài liệu nguồn khách / team gửi |
 | `docs/Danh_sach_chuc_nang_QC_eAuth_QC_SmartAttend.xlsx` | danh sách chức năng eAuth + SmartAttend |
+
+> File `testcase_SAT_*.xlsx` / `testcase_SATUI_*.xlsx` trong `testcases/smartattend/` nếu còn = bản theo ngày; **không** dùng làm nguồn chạy đợt mới.
 
 ---
 
@@ -194,9 +197,15 @@ Ghi file trước, log tracker sau. Lệch nhau thì file đúng. Lỗi đã vá
 ## 10. Chạy
 
 ```bash
-node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trước mỗi batch
-# chưa có automation / testproject.yml — gen TC và script sau khi QA duyệt phạm vi (K-05)
+node shared/measurement-integrity/selftest.js              # E-01a — bắt buộc trước mỗi batch
+node projects/SmartAttend/automation/run-smoke-asa.mjs     # smoke A_SA_01..10
+node projects/SmartAttend/automation/run-satui-waves.mjs   # SATUI 263 case · --wave=W1..W7|all
+node projects/SmartAttend/automation/consolidate-satui-waves.mjs
+# --gate-only | --tc=A_SA_01,A_SA_04 | --wave=W2 --limit=20
 ```
+
+Manifest: `testproject.yml` · smoke: `features/smartattend/auto-testcase.json` · SATUI: `data/satui-all-cases.json` · `env: stag`.  
+Index waves: `results/SATUI-WAVES-INDEX.md`.
 
 ---
 
@@ -208,4 +217,5 @@ node shared/measurement-integrity/selftest.js    # E-01a — bắt buộc trư�
 - **Không bịa luồng trạng thái:** Excel không có workflow — expected chuyển trạng thái phải chờ
   Q-SA-06 hoặc quan sát hệ + ghi `pending/` / `decisions.md`.
 - Prefix dữ liệu test: `QA-AUTOTEST` + cleanup verify (`D-01` · `D-02`).
+- ⚠ CHƯA CÓ — Q-SA-13 · lượt sáng 21/12 tạo NV bị 403 `PersonnelNotEnabled`; lượt chiều cùng ngày tạo được hồ sơ và đo S05. Chờ QA chốt có đóng câu hỏi.
 - Chưa duyệt blueprint → **không** gen TC hàng loạt (`K-05` · cổng Testcase).

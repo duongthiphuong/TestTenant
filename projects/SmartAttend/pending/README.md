@@ -54,10 +54,12 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
-### Q-SA-07 · Ngưỡng min/max độ dài mã HS, tên, username, mật khẩu
+### Q-SA-07 · Ngưỡng min/max độ dài mã HS, tên (ngoài buổi ca), username, mật khẩu
 - **Phát sinh:** Blueprint SAT Q1 · BVA UC-02/03 = ⚠0
-- **Điền vào:** bộ TC `SAT_*` nhánh BVA (khi có số mới sinh/bổ sung) · `decisions.md`
-- **Ảnh hưởng:** không sinh được BVA danh mục/user
+- **Đã chốt một phần:** Tên buổi form ca = max **128** → `decisions.md` **D-06** (2026-12-17)
+- **Còn thiếu:** mã HS · tên (màn khác) · username · mật khẩu
+- **Điền vào:** bộ TC `SAT_*` nhánh BVA · `decisions.md`
+- **Ảnh hưởng:** chưa sinh/chấm BVA các trường còn lại
 - **Cần ai trả lời:** BA / Dev
 
 ---
@@ -86,11 +88,14 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
-### Q-SA-11 · Rule «đi muộn / về sớm» (phút, theo buổi) và điểm danh ngoài khung giờ
+### Q-SA-11 · Rule «đi muộn / về sớm» (phút) và điểm danh ngoài khung giờ
 - **Phát sinh:** Blueprint SAT Q5 · DT UC-08
-- **Điền vào:** `SAT_55`–`SAT_57` · README §4.1
-- **Ảnh hưởng:** không chốt được Pass một nhánh DT
-- **Cần ai trả lời:** BA / PO
+- **Đã chốt một phần (form ca):** D-05 — sai thứ tự giờ = chặn; noLate = ẩn ô muộn; bỏ tick = muộn bắt buộc lại (`SATCA_32/40/41`)
+- **Đã chốt một phần (E2E chấm công):** D-08 — nhãn đúng giờ/muộn/ngoài ca/về sớm · seed 08:00/08:15/10:30/11:00 · nhiều lần chấm · ca chồng · giả lập Terminals (`SATCK_*`)
+- **Còn thiếu:** số phút nghiệp vụ formal ngoài seed E2E (nếu BA có bảng phút khác)
+- **Điền vào:** `SAT_55`–`SAT_57` · README §4.1 · `SATD_120`/`SATD_123`
+- **Ảnh hưởng:** nhánh DT điểm danh ngoài bộ SATCK có thể vẫn Observation
+- **Cần ai trả lời:** BA / PO / Dev
 
 ---
 
@@ -99,6 +104,14 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 - **Điền vào:** case báo cáo
 - **Ảnh hưởng:** BVA phân trang / khoảng ngày
 - **Cần ai trả lời:** BA / Dev
+
+---
+
+### Q-SA-13 · Bật chấm công nhân viên trên đơn vị chủ quản để chạy S05?
+- **Phát sinh:** S05 ma trận buổi sáng 2026-12-21 — tạo hồ sơ NV bị 403 `Attendance:PersonnelNotEnabled`
+- **Điền vào:** điều kiện tiên quyết S05 · README phạm vi GV/NV
+- **Ảnh hưởng:** S05 BLOCKED trên cả 6 trường tenant `sgddtlangson` cho đến khi đơn vị chủ quản bật cờ hoặc QA chỉ định môi trường đã bật
+- **Cần ai trả lời:** Dev / PO / QA
 
 ---
 
@@ -128,6 +141,8 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ### Q-UI-02 · File mẫu Nhập Excel + whitelist đuôi (Trường / Học sinh / Khu vực…)
 - **Phát sinh:** Jordan #6 SATUI · nút Nhập Excel trên nhiều màn
+- **Đã chốt một phần:** màn ca `/thiet-lap/ca` → tự tải bằng **Xuất Excel** (`D-07`, `SATCA_62`)
+- **Còn thiếu:** mẫu + whitelist đuôi các màn Trường / Học sinh / Khu vực…
 - **Điền vào:** case Nhập Excel SATUI-M03/M05/M07
-- **Ảnh hưởng:** thiếu mẫu → Blocked hàng loạt
+- **Ảnh hưởng:** thiếu mẫu → Blocked hàng loạt ngoài màn ca
 - **Cần ai trả lời:** Dev / PO

@@ -7,6 +7,7 @@ const fs = require('fs');
 const ExcelJS = require('exceljs');
 const { TEST_CASES: SAT } = require('./tc-data');
 const { TEST_CASES: SATUI, validate } = require('./tc-data/satui');
+const { TEST_CASES: SATD, validate: validateSatd } = require('./tc-data/satd');
 
 const OUT_DIR = __dirname;
 const OUT_FEATURE = path.join(OUT_DIR, 'testcase_SATUI_20261215.xlsx');
@@ -156,7 +157,7 @@ function addMetaSheets(wb, sheetNames, meta) {
 
   const guide = wb.addWorksheet('Hướng dẫn');
   [
-    `SAT Wave 1: ${SAT.length} TC · SATUI Wave 2: ${meta.count} TC`,
+    `SAT Wave 1: ${meta.sat != null ? meta.sat : SAT.length} TC · SATUI Wave 2: ${meta.satui != null ? meta.satui : meta.count} TC · Tổng: ${meta.count}`,
     'Auth: SSO authserver-qctech (không VNeID mặc định)',
     'HW: face + vân tay (D-03); thẻ Not test',
     'Prefix dữ liệu: QA-AUTOTEST* + cleanup',
@@ -193,13 +194,36 @@ async function writeSatuiOnly(filePath, cases, meta) {
   return names;
 }
 
-async function writeProject(filePath, satCases, satuiCases, meta) {
+const SATD_SHEETS = [
+  { re: /^P0-1 /, name: 'SATD-P01-Auth' },
+  { re: /^P0-2 /, name: 'SATD-P02-Dashboard' },
+  { re: /^P0-3 /, name: 'SATD-P03-Truong' },
+  { re: /^P0-4 /, name: 'SATD-P04-Nam-hoc' },
+  { re: /^P0-5 /, name: 'SATD-P05-Thoi-gian' },
+  { re: /^P0-6 /, name: 'SATD-P06-Hoc-sinh' },
+  { re: /^P0-7 /, name: 'SATD-P07-Thiet-bi' },
+  { re: /^P0-8 /, name: 'SATD-P08-Khu-vuc' },
+  { re: /^P0-9 /, name: 'SATD-P09-Giam-sat' },
+  { re: /^P0-10 /, name: 'SATD-P10-LS-DD' },
+  { re: /^P0-11 /, name: 'SATD-P11-Theo-buoi' },
+  { re: /^META /, name: 'SATD-META' },
+];
+
+async function writeProject(filePath, satCases, satuiCases, satdCases, meta) {
   const wb = new ExcelJS.Workbook();
   const names = [];
+  const all = [
+    ...satCases.map((t) => ({ ...t, group: `[SAT Wave1] ${t.group}` })),
+    ...satuiCases.map((t) => ({ ...t, group: `[SATUI Wave2] ${t.group}` })),
+    ...satdCases.map((t) => ({ ...t, group: `[SATD Deep] ${t.group}` })),
+  ];
 
-  // Wave 1 gộp
-  createSheet(wb, 'SAT-Wave1-Tat-ca', satCases);
-  names.push('SAT-Wave1-Tat-ca');
+  // Sheet gốc — toàn bộ TC một chỗ
+  createSheet(wb, 'Tat-ca', all);
+  names.push('Tat-ca');
+
+  createSheet(wb, 'SAT-Wave1', satCases);
+  names.push('SAT-Wave1');
 
   for (const def of SATUI_SHEETS) {
     const slice = satuiCases.filter((t) => def.re.test(t.group));
@@ -207,28 +231,58 @@ async function writeProject(filePath, satCases, satuiCases, meta) {
     createSheet(wb, def.name, slice);
     names.push(def.name);
   }
-  createSheet(wb, 'SATUI-Tat-ca', satuiCases);
-  names.push('SATUI-Tat-ca');
+  createSheet(wb, 'SATUI-Wave2', satuiCases);
+  names.push('SATUI-Wave2');
 
-  addMetaSheets(wb, names.filter((n) => !n.includes('Tat-ca')), meta);
+  for (const def of SATD_SHEETS) {
+    const slice = satdCases.filter((t) => def.re.test(t.group));
+    if (!slice.length) continue;
+    createSheet(wb, def.name, slice);
+    names.push(def.name);
+  }
+  createSheet(wb, 'SATD-Deep', satdCases);
+  names.push('SATD-Deep');
+
+  const total = satCases.length + satuiCases.length + satdCases.length;
+  addMetaSheets(wb, names.filter((n) => !['Tat-ca', 'SAT-Wave1', 'SATUI-Wave2', 'SATD-Deep'].includes(n)), {
+    ...meta,
+    count: total,
+    sat: satCases.length,
+    satui: satuiCases.length,
+    satd: satdCases.length,
+  });
+
+  // Ghi đè dòng hướng dẫn: file này là nguồn duy nhất
+  const guide = wb.getWorksheet('Hướng dẫn');
+  if (guide) {
+    guide.getCell(1, 1).value = `NGUỒN DUY NHẤT: testcase_SmartAttend.xlsx — sheet «Tat-ca» = ${total} TC (SAT ${satCases.length} + SATUI ${satuiCases.length} + SATD ${satdCases.length})`;
+    guide.getCell(2, 1).value = 'Không dùng file testcase_SAT_*.xlsx / testcase_SATUI_*.xlsx tách lẻ để chạy đợt mới (chỉ là bản lưu theo ngày nếu còn).';
+    guide.getCell(3, 1).value = 'SATD Deep: blueprint_SAT-DEEP_20261216.md · 11 màn P0 · prefix SATD_* · QA-AUTOTEST* + cleanup';
+  }
+
   await wb.xlsx.writeFile(filePath);
 }
 
 async function main() {
   const meta = validate(SATUI);
+  const metaSatd = validateSatd(SATD);
   const draft = path.join(OUT_DIR, '.draft_SATUI.json');
   fs.writeFileSync(draft, JSON.stringify({ ...meta, cases: SATUI }, null, 2));
 
-  await writeSatuiOnly(OUT_FEATURE, SATUI, meta);
-  await writeProject(OUT_PROJECT, SAT, SATUI, meta);
+  // Một file gốc duy nhất cho dự án
+  await writeProject(OUT_PROJECT, SAT, SATUI, SATD, meta);
 
   if (fs.existsSync(draft)) fs.unlinkSync(draft);
 
   console.log(JSON.stringify({
     ok: true,
     sat: SAT.length,
-    satui: meta,
-    files: [OUT_FEATURE, OUT_PROJECT],
+    satui: meta.count,
+    satd: metaSatd.count,
+    total: SAT.length + meta.count + metaSatd.count,
+    file: OUT_PROJECT,
+    sheetChinh: 'Tat-ca',
+    sheetSatd: 'SATD-Deep',
   }, null, 2));
 }
 

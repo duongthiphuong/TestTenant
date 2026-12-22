@@ -518,3 +518,13 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   3. Cùng lớp với L-93 (ngày nộp sớm hơn ngày tiếp nhận) — không phải hành vi đúng.
 - **Bằng chứng CreateManual:** `results/import-excel/20261215-createmanual-ngay-nop-tuong-lai/REPORT-FUTURE-HTTP.md` · hồ sơ đo `KN-20261215-D933CF5C` (đã dọn).
 - **Ảnh hưởng:** README §0 · BUG-LIST L-95/L-96 · đóng đợt import 15/12.
+
+### D-39 · Thứ tự đơn vị trên luồng hồ sơ mới (UAT 2026-12-16)
+- **Chốt:** 2026-12-16 · Phuong — UAT đã đổi; nguồn ảnh tay `docs/update/lang-nghe-dan-noi/anh-luong-moi-20261216.jpg`
+- **Kết luận (chuỗi đơn vị — chưa đo lại tên bước / mã action trên UI):**
+  1. **Cấp xã:** MTTQ xã → HĐND → UBND
+  2. **Cấp tỉnh:** MTTQ xã → Ban dân chủ → HĐND → UBND → các sở, ban, ngành
+- **Lệch so với baseline cũ** (README §4.1 đo 2026-10-03 · D-06 C-08 · `LUONG-HE-THONG.md`): cổng đầu **không còn** Ban DC trước MTTQ; cấp tỉnh **mở bằng MTTQ xã** rồi mới Ban dân chủ.
+- **Chưa chốt (xem `pending/`):** chuỗi tuần tự bắt buộc vs phân loại chọn nhánh; vai `MTTQ_TINH` còn chỗ nào; Hủy tiếp nhận gắn bước nào; tên bước/cấu hình QT_XA·QT_TINH sau đổi — `Q-MTTQ-185`…`Q-MTTQ-189`.
+- **Discover chỉ đọc 2026-12-16** (`testcases/luong-moi/discover-qt-20261216.json`): **QT_XA** khớp D-39 (B2 MTTQ xã → B3 HĐND → B4 UBND). **QT_TINH draft** vẫn B1 Ban → B2 MTTQ tỉnh — **lệch** chuỗi tỉnh D-39; Q-188 còn mở.
+- **Ảnh hưởng:** gen TC luồng + phân quyền theo bước — blueprint `testcases/blueprint_luong-moi-phan-quyen_20261216.md` · draft `testcases/luong-moi/`. Case/INT cũ viết theo Ban→MTTQ **không** dùng làm kỳ vọng đợt xã mới; đợt tỉnh chờ Q-188.

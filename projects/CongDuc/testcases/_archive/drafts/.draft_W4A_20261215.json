@@ -1,0 +1,8 @@
+{
+  "feature": "CongDuc W4-A Tester A gap sâu",
+  "date": "2026-12-15",
+  "gate": "User: gen (= Duyệt W4-A, gen; W3 Jordan bỏ qua lúc gen)",
+  "totalNew": 27,
+  "w3Jordan": "fixed 2026-12-15",
+  "jordan": "fixed #1–#6 (QA vá đi 2026-12-15)"
+}

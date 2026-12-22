@@ -1,0 +1,438 @@
+{
+  "at": "2026-12-16T04:07:46.689Z",
+  "mode": "GET draft only",
+  "processes": {
+    "QT_XA": {
+      "http": 200,
+      "ok": true,
+      "summary": {
+        "code": "QT_XA",
+        "version": 1,
+        "stepCount": 14,
+        "steps": [
+          {
+            "index": 1,
+            "code": "B2",
+            "name": "MTTQ xã tiếp nhận và phân loại",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 2,
+            "code": "B2P",
+            "name": "MTTQ xã xử lý",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 3,
+            "code": "B2R",
+            "name": "MTTQ xã xử lý lại",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 4,
+            "code": "B3",
+            "name": "HĐND xã phân loại",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 5,
+            "code": "B3P",
+            "name": "HĐND xã xử lý",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 6,
+            "code": "B3R",
+            "name": "HĐND xã xử lý lại",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 7,
+            "code": "B4",
+            "name": "UBND xã tiếp nhận xử lý",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 8,
+            "code": "B4R",
+            "name": "UBND xã xử lý lại",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 9,
+            "code": "B2E",
+            "name": "MTTQ tỉnh đánh giá kết quả",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 10,
+            "code": "B3E",
+            "name": "HĐND tỉnh đánh giá kết quả",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 11,
+            "code": "B4E",
+            "name": "UBND tỉnh đánh giá kết quả",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 12,
+            "code": "B5M",
+            "name": "Công khai kết quả tại MTTQ xã",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 13,
+            "code": "B5H",
+            "name": "Công khai kết quả tại HĐND xã",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 14,
+            "code": "B5U",
+            "name": "Công khai kết quả tại UBND xã",
+            "unitHint": null,
+            "allowCancel": false
+          }
+        ],
+        "transitionCount": 23,
+        "transitions": [
+          {
+            "from": "B2",
+            "to": "B2P",
+            "code": "B2_B2P"
+          },
+          {
+            "from": "B2",
+            "to": "B3",
+            "code": "B2_B3"
+          },
+          {
+            "from": "B2P",
+            "to": "B2",
+            "code": "B2P_B2_BACK"
+          },
+          {
+            "from": "B2P",
+            "to": "B2E",
+            "code": "B2P_B2E"
+          },
+          {
+            "from": "B3",
+            "to": "B2",
+            "code": "B3_B2_BACK"
+          },
+          {
+            "from": "B3",
+            "to": "B3P",
+            "code": "B3_B3P"
+          },
+          {
+            "from": "B3",
+            "to": "B4",
+            "code": "B3_B4"
+          },
+          {
+            "from": "B3P",
+            "to": "B3",
+            "code": "B3P_B3_BACK"
+          },
+          {
+            "from": "B3P",
+            "to": "B3E",
+            "code": "B3P_B3E"
+          },
+          {
+            "from": "B4",
+            "to": "B3",
+            "code": "B4_B3_BACK"
+          },
+          {
+            "from": "B4",
+            "to": "B4E",
+            "code": "B4_B4E"
+          },
+          {
+            "from": "B2E",
+            "to": "B5M",
+            "code": "B2E_B5M"
+          },
+          {
+            "from": "B2E",
+            "to": "B2R",
+            "code": "B2E_B2R"
+          },
+          {
+            "from": "B2R",
+            "to": "B2E",
+            "code": "B2R_B2E"
+          },
+          {
+            "from": "B3E",
+            "to": "B5H",
+            "code": "B3E_B5H"
+          },
+          {
+            "from": "B3E",
+            "to": "B3R",
+            "code": "B3E_B3R"
+          },
+          {
+            "from": "B3R",
+            "to": "B3E",
+            "code": "B3R_B3E"
+          },
+          {
+            "from": "B4E",
+            "to": "B5U",
+            "code": "B4E_B5U"
+          },
+          {
+            "from": "B4E",
+            "to": "B4R",
+            "code": "B4E_B4R"
+          },
+          {
+            "from": "B4R",
+            "to": "B4E",
+            "code": "B4R_B4E"
+          },
+          {
+            "from": "B5M",
+            "to": "B2P",
+            "code": "B5M_B2P_BACK"
+          },
+          {
+            "from": "B5H",
+            "to": "B3P",
+            "code": "B5H_B3P_BACK"
+          },
+          {
+            "from": "B5U",
+            "to": "B4",
+            "code": "B5U_B4_BACK"
+          }
+        ]
+      },
+      "error": null
+    },
+    "QT_TINH": {
+      "http": 200,
+      "ok": true,
+      "summary": {
+        "code": "QT_TINH",
+        "version": 1,
+        "stepCount": 12,
+        "steps": [
+          {
+            "index": 1,
+            "code": "B1",
+            "name": "Ban dân chủ MTTQ tỉnh tiếp nhận, duyệt, biên soạn",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 2,
+            "code": "B2",
+            "name": "Phân loại tại MTTQ tỉnh",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 3,
+            "code": "B3",
+            "name": "Phân loại tại HĐND tỉnh",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 4,
+            "code": "B4",
+            "name": "Tiếp nhận và giao xử lý tại UBND tỉnh",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 5,
+            "code": "B5",
+            "name": "Sở ban ngành thẩm định, xử lý, gửi kết quả",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 6,
+            "code": "B5R",
+            "name": "Sở ban ngành xử lý lại",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 7,
+            "code": "B5E",
+            "name": "UBND tỉnh đánh giá kết quả xử lý của sở ban ngành",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 8,
+            "code": "B5S",
+            "name": "Sở ban ngành công bố",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 9,
+            "code": "B6",
+            "name": "Chuyển Trung ương",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 10,
+            "code": "B7M",
+            "name": "Công khai kết quả tại MTTQ tỉnh",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 11,
+            "code": "B7H",
+            "name": "Công khai kết quả tại HĐND tỉnh",
+            "unitHint": null,
+            "allowCancel": false
+          },
+          {
+            "index": 12,
+            "code": "B7U",
+            "name": "Công khai kết quả tại UBND tỉnh",
+            "unitHint": null,
+            "allowCancel": false
+          }
+        ],
+        "transitionCount": 21,
+        "transitions": [
+          {
+            "from": "B1",
+            "to": "B2",
+            "code": "B1_B2"
+          },
+          {
+            "from": "B2",
+            "to": "B3",
+            "code": "B2_B3"
+          },
+          {
+            "from": "B2",
+            "to": "B7M",
+            "code": "B2_B7M"
+          },
+          {
+            "from": "B3",
+            "to": "B2",
+            "code": "B3_B2_BACK"
+          },
+          {
+            "from": "B3",
+            "to": "B4",
+            "code": "B3_B4"
+          },
+          {
+            "from": "B3",
+            "to": "B6",
+            "code": "B3_B6"
+          },
+          {
+            "from": "B3",
+            "to": "B7H",
+            "code": "B3_B7H"
+          },
+          {
+            "from": "B4",
+            "to": "B3",
+            "code": "B4_B3_BACK"
+          },
+          {
+            "from": "B4",
+            "to": "B5",
+            "code": "B4_B5"
+          },
+          {
+            "from": "B4",
+            "to": "B7U",
+            "code": "B4_B7U"
+          },
+          {
+            "from": "B5",
+            "to": "B4",
+            "code": "B5_B4_BACK"
+          },
+          {
+            "from": "B5",
+            "to": "B5E",
+            "code": "B5_B5E"
+          },
+          {
+            "from": "B5E",
+            "to": "B5S",
+            "code": "B5E_B5S"
+          },
+          {
+            "from": "B5E",
+            "to": "B5R",
+            "code": "B5E_B5R"
+          },
+          {
+            "from": "B5R",
+            "to": "B5E",
+            "code": "B5R_B5E"
+          },
+          {
+            "from": "B5S",
+            "to": "B5",
+            "code": "B5S_B5_BACK"
+          },
+          {
+            "from": "B6",
+            "to": "B3",
+            "code": "B6_B3_BACK"
+          },
+          {
+            "from": "B6",
+            "to": "B7H",
+            "code": "B6_B7H"
+          },
+          {
+            "from": "B7M",
+            "to": "B2",
+            "code": "B7M_B2_BACK"
+          },
+          {
+            "from": "B7H",
+            "to": "B3",
+            "code": "B7H_B3_BACK"
+          },
+          {
+            "from": "B7U",
+            "to": "B4",
+            "code": "B7U_B4_BACK"
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

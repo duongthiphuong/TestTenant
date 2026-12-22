@@ -7,6 +7,26 @@ Mã `Q-EL-<nn>` đánh số liên tục, **không dùng lại**.
 ---
 
 ### Q-EL-01 · Tài khoản test theo từng vai trò (alias + quyền)
+<!-- MERGE 22/12 · xung đột: bản REMOTE (lyhuyentrang1202-QC) ở trên, bản LOCAL ở dưới — cần đối chiếu và gộp tay -->
+- **Phát sinh:** `Tong-quan` §2 liệt kê nhiều nhóm user; chưa có `account.md`
+- **Điền vào:** `README.md` §2 — cột «Có tài khoản test chưa»; tạo `account.md` (gitignore)
+- **Ảnh hưởng:** mọi case cần đăng nhập / phân quyền → BLOCKED với vai trò chưa có TK
+- **Cần ai trả lời:** PO / Dev / QA lead — **ưu tiên chase các vai trò còn thiếu**
+- **Đã biết một phần (2026-12-21):** alias `so_admin_A` trong `account.md` (gitignore). Login được
+  trên `https://elearning-so-gddt.ddns.net/`. Chưa có TK UBND xã / Trung tâm / thôn / học viên /
+  vận hành nền tảng. TK Sở hiện chưa làm việc được — xem Q-EL-15.
+
+---
+
+### Q-EL-03 · URL AdminCenter / TenantAdmin (và môi trường ngoài Lạng Sơn UAT)?
+- **Phát sinh:** `Tong-quan` mô tả nhiều cổng; bảng UAT 2026-12-18 đã liệt kê cổng tenant
+  `/can-bo` · gốc công khai · `/nguoi-dan` (xem D-07) — **chưa** có URL AdminCenter
+- **Điền vào:** `README.md` §6 — «Hệ / cổng cùng tồn tại»
+- **Ảnh hưởng:** chạy nhầm hệ → báo cáo sạch nhưng sai (`E-02`)
+- **Cần ai trả lời:** PO / Dev
+- **Đã biết một phần:** D-07 · README §6.1. Trên host DDNS 2026-12-21 đã thấy cổng quản trị đơn vị
+  `/organization` (bị đẩy về `/admin` với alias `so_admin_A`). AdminCenter vận hành nền tảng vẫn chưa có URL.
+<!-- MERGE 22/12 · ----- bản LOCAL (máy QA) ----- -->
 - **Phát sinh:** `Tong-quan` §2 liệt kê nhiều nhóm user; 2026-12-21 mới có 2 TK admin cổng nghiệp vụ
 - **Đã có:** `admin_so_gddt` (cổng Sở) · `admin_dongkinh` (cổng Trung tâm) trong `account.md`
 - **Còn thiếu:** quản trị đơn vị (`/organization`), UBND xã, thôn, GV/CTV tách vai trò, người dân, đoàn thẩm định, vận hành nền tảng
@@ -33,6 +53,7 @@ Mã `Q-EL-<nn>` đánh số liên tục, **không dùng lại**.
 - **Điền vào:** `README.md` §6 — «Hệ khác cùng tồn tại»
 - **Ảnh hưởng:** chạy nhầm hệ → báo cáo sạch nhưng sai (`E-02`)
 - **Cần ai trả lời:** PO / Dev
+<!-- MERGE 22/12 · hết xung đột -->
 
 ---
 
@@ -117,6 +138,25 @@ Mã `Q-EL-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
+<!-- MERGE 22/12 · xung đột: bản REMOTE (lyhuyentrang1202-QC) ở trên, bản LOCAL ở dưới — cần đối chiếu và gộp tay -->
+### Q-EL-15 · Alias `so_admin_A` login được nhưng chưa phân công — cần Dev gán đơn vị/quyền cổng?
+- **Phát sinh:** probe 2026-12-21 trên `https://elearning-so-gddt.ddns.net/`. Login OK, role ABP
+  `admin`, nhiều policy `Organization.*`, nhưng `GET /api/organization/my-contexts` = `[]`,
+  cổng `/admin` báo «Chưa có phân công nghiệp vụ», `/organization` bị đẩy về `/admin`.
+- **Điền vào:** `README.md` §2 cột tài khoản Sở / quản trị tỉnh · `account.md` ghi chú alias
+- **Ảnh hưởng:** chưa test được chức năng Sở hay quản trị đơn vị bằng TK hiện có
+- **Cần ai trả lời:** Dev / PO — đây là thiếu seed phân công, hay hành vi đúng của TK mới tạo?
+- **Không** tự kết luận bug (`H-02`) trước khi Dev/QA trả lời
+
+---
+
+### Q-EL-16 · Host chuẩn để test: DDNS user cấp 2026-12-21 hay bảng `*.langson.edu.vn` (D-07)?
+- **Phát sinh:** D-07 ghi `sogddt.langson.edu.vn/can-bo`. User 2026-12-21 cấp
+  `https://elearning-so-gddt.ddns.net/` với path `/admin` · `/organization` · `/gioi-thieu`.
+- **Điền vào:** `README.md` §6 — BASE_URL / bảng cổng
+- **Ảnh hưởng:** fingerprint `E-02`; chạy nhầm host thì báo cáo sai hệ
+- **Cần ai trả lời:** PO / Dev / QA lead
+<!-- MERGE 22/12 · ----- bản LOCAL (máy QA) ----- -->
 ### Q-EL-15 · App mobile người dân (OTP / lịch / đăng ký lớp) có thuộc MVP đợt đầu không?
 - **Phát sinh:** UI prototype Claude `docs/ui-prototype-claude-20261218/` tab «Mobile – Người dân» (MB-*); README hiện ghi Flutter / app dân **sau MVP / GĐ2+**
 - **Điền vào:** `README.md` §3 · §6 · quyết định phạm vi TC
@@ -463,3 +503,4 @@ Mã `Q-EL-<nn>` đánh số liên tục, **không dùng lại**.
 - **Điền vào:** README §4.2 · case nhập lượt lịch sử
 - **Ảnh hưởng:** case nhập số liệu gốc positive/negative
 - **Cần ai trả lời:** BA
+<!-- MERGE 22/12 · hết xung đột -->
