@@ -15,6 +15,15 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
   nắm luồng, gom `pending/`). **Không** gen TC hàng loạt, **không** chạy test, **không** ép cung cấp
   account/BASE_URL cho đến khi có môi trường.
 - **Ảnh hưởng:** README §0 · §6 · §10–11; Q-EL-01…03, 07–08 giữ treo nhưng không chặn việc đọc doc.
+- **Hết hiệu lực phần «chưa có URL»:** 2026-12-21 · xem D-07. Phần «chưa gen TC / chưa batch ghi» vẫn giữ đến khi chốt mutate + phạm vi.
+
+### D-07 · Môi trường thử 2 tenant + 2 TK admin cổng nghiệp vụ
+- **Chốt:** 2026-12-21 · QA (Phuong) cung cấp URL/TK · smoke chỉ đọc
+- **Kết luận:** Sở `elearning-so-gddt` + portal Sở; Đông Kinh `elearning-dongkinh` + portal Đông Kinh.
+  SSO `authserver-qctech.ddns.net`. `admin_so_gddt` → cổng Sở; `admin_dongkinh` → cổng Trung tâm.
+  Hai TK này không vào `/organization`. Cấp môi trường / mutate / dữ liệu thật chưa chốt.
+- **Nguồn:** `results/env-probe-20261221/ENV-SMOKE.md`
+- **Ảnh hưởng:** README §2 · §6 · §10; Q-EL-01/02/03/17 còn phần chưa trả lời đủ.
 
 ### D-06 · ADO project / team log bug
 - **Chốt:** 2026-12-15 · QA (Trang) — đóng Q-EL-09
@@ -40,3 +49,38 @@ Agent bắt buộc đọc trước khi làm (`K-04`). Chưa ai chốt thì thu�
 - **Kết luận tài liệu:** AdminCenter React · web Orchard Core · API ABP · PostgreSQL · SSO cán bộ · Flutter sau. PA3: mỗi tỉnh nhiều tenant/vùng theo nhóm nghiệp vụ.
 - **Nguồn:** `docs/Tong-quan-ve-he-thong.docx` §4
 - **Ảnh hưởng:** giả định kỹ thuật khi viết case; lệch hệ thật → ghi pending, không sửa silent.
+
+### D-08 · Confirm nhóm phát triển 2026-12-21 — ghi nhận, chưa thành expected khi còn lệch
+- **Chốt ghi nhận:** 2026-12-21 · QA (Phuong) tổng hợp nhóm chat team
+- **Nguồn:** `docs/NGHIEP-VU-CONFIRM-20261221.md`
+- **Đã ghi nhận từ nhóm (chưa đóng nếu còn lệch tài liệu/hệ):**
+  1. Học trực tuyến dùng LiveKit; TT tạo lịch + phòng; HV vào bằng nút trên lịch hoặc link; ABP kiểm quyền/ghi danh/giờ buổi rồi cấp token; HV xem video, nghe giảng, hỏi bằng văn bản.
+  2. UC Trung tâm lớp liên xã = nội dung danh mục STT 29.
+  3. UC thôn liên xã = kết nối điểm + điểm danh tại chỗ; lượt về xã/thôn HV.
+  4. UC Sở liên xã = GV cấp tỉnh, nhiều xã, phát một chiều khi nhiều điểm; lượt về xã/thôn HV.
+  5. Điểm «UC thôn = chức năng 146» — QA (Phuong) 21/12 chiều: **nhầm số, bỏ qua**. Đóng Q-EL-24. UC thôn liên xã lấy nội dung điểm 3.
+  6. TT con Sở; 1 xã 1 TT; thôn con TT — lệch MVP Q10 liên tỉnh → Q-EL-38; UBND xã chưa nói lại → Q-EL-36.
+  7. Dân đăng ký TK ở TT hoặc thôn.
+  8. 1 thôn = 1 điểm học — QA (Phuong) chốt 21/12 chiều; ảnh cây trên đĩa **sai**, cần gửi lại. Đóng Q-EL-25. Còn hỏi điểm của Trung tâm / STT 5 → Q-EL-32.
+  9. Đăng ký TK dân cần cán bộ xác nhận; bypass OTP **chỉ trên môi trường test** — chốt 21/12 chiều. Còn hỏi expected khi OTP đã bật trên bản giao → Q-EL-30.
+  10. Từ vựng Chương trình / chương trình học / khóa học / lớp — **chưa đủ rõ**, hệ vẫn menu «Chương trình, chủ đề» → Q-EL-26.
+- **Ảnh hưởng:** README §3–5; **không gen TC** đến khi BA/Dev điền Excel confirm (file duy nhất trong `pending/`).
+- **Không sửa** danh mục/tổng quan/ảnh gốc theo chat.
+
+### D-09 · Một thôn = một điểm học
+- **Chốt:** 2026-12-21 · QA (Phuong) sau trao đổi team — «cây đang sai, đúng là 1 thôn = 1 điểm học»
+- **Kết luận:** Thôn/bản/tổ dân phố và điểm học của thôn **là một**. Không còn cấp Điểm học tập A1/A2 dưới thôn. Ảnh `docs/Mô hình cây tổ chức.jpg` trên đĩa **sai** so với chốt này; chờ team gửi ảnh đã sửa. **Không** tự vẽ lại / sửa file ảnh gốc.
+- **Nguồn:** confirm nhóm điểm 8 · chat QA 21/12 18:07 · hệ Đông Kinh 21/12 «Mỗi thôn là một điểm học»
+- **Ảnh hưởng:** README §4.4 · §5; đóng Q-EL-25. Còn mở: «Điểm học tập trung tâm» và STT 5 — Q-EL-32.
+
+### D-10 · Số 146 trong confirm nhóm là nhầm — bỏ qua
+- **Chốt:** 2026-12-21 · QA (Phuong) — «cái 146 thì chắc nhầm, bỏ qua cái đó»
+- **Kết luận:** Không dùng «UC thôn = chức năng 146» làm expected. UC thôn liên xã lấy **nội dung điểm 3** (kết nối điểm thôn vào lớp liên xã; điểm danh tại chỗ; lượt về xã/thôn HV). Map STT khi viết TC: bám danh mục 83 web / 148 mobile cho liên xã thôn; 82 / 146 là lớp **kết hợp**, không phải UC đang hỏi.
+- **Nguồn:** chat QA 21/12 18:07 · `docs/_extract/danh-muc-chuc-nang.md` STT 82/83/146/148
+- **Ảnh hưởng:** README §4.6; đóng Q-EL-24.
+
+### D-11 · Bypass OTP chỉ trên môi trường test
+- **Chốt:** 2026-12-21 · QA (Phuong) — «30. chỉ môi trường test»
+- **Kết luận:** Khi chưa có OTP/SMS, **chỉ môi trường test** được bypass. Bản giao / production **không** bypass. Expected khi OTP đã bật (mã sai, hết hạn, gửi lại) vẫn hỏi — Q-EL-30 thu hẹp.
+- **Nguồn:** confirm nhóm điểm 9 · chat QA 21/12 18:07
+- **Ảnh hưởng:** README §4.7; case auth dân trên môi trường hiện tại được phép đi tiếp khi OTP chưa có.

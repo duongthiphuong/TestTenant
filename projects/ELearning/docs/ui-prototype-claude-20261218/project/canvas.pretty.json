@@ -1,0 +1,286 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdminCenter.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "title": "Cổng vận hành nền tảng – Nhánh tỉnh",
+      "w": 1440,
+      "x": 3040,
+      "y": 1980
+    },
+    "CK-GioiThieu.dc.html": {
+      "expand": "fill",
+      "h": 3740,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Trang chủ",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "CK-KhoaHoc-Mobile.dc.html": {
+      "h": 844,
+      "page": "page-x042w5",
+      "title": "Khóa học – điện thoại",
+      "w": 390,
+      "x": 3040,
+      "y": 0
+    },
+    "CK-KhoaHoc.dc.html": {
+      "expand": "fill",
+      "h": 2780,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Danh mục khóa học",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "CK-TinChiTiet.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Chi tiết tin",
+      "w": 1440,
+      "x": 1520,
+      "y": 4140
+    },
+    "CK-TinTuc.dc.html": {
+      "expand": "fill",
+      "h": 2300,
+      "is_interactive": true,
+      "page": "page-x042w5",
+      "title": "Tin tức, thông báo",
+      "w": 1440,
+      "x": 0,
+      "y": 4140
+    },
+    "ChiTietDacTa.dc.html": {
+      "h": 1600,
+      "title": "Đặc tả sub-layout chi tiết",
+      "w": 1440,
+      "x": 0,
+      "y": 3760
+    },
+    "ChiTietHocVien.dc.html": {
+      "expand": "fill",
+      "h": 1460,
+      "title": "Chi tiết hồ sơ học viên",
+      "w": 1440,
+      "x": 3040,
+      "y": 3760
+    },
+    "ChiTietLopHoc.dc.html": {
+      "expand": "fill",
+      "h": 1500,
+      "title": "Chi tiết lớp học",
+      "w": 1440,
+      "x": 1520,
+      "y": 3760
+    },
+    "CongNghiepVu.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Cổng nghiệp vụ – Lớp học",
+      "w": 1440,
+      "x": 0,
+      "y": 1980
+    },
+    "CongQuanTriDonVi.dc.html": {
+      "expand": "fill",
+      "h": 1240,
+      "title": "Cổng quản trị đơn vị – Tài khoản",
+      "w": 1440,
+      "x": 1520,
+      "y": 1980
+    },
+    "MB-ChaoMung.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Chào mừng",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "MB-DangKy.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Tạo tài khoản – bước 1",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "MB-DangNhap.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Đăng nhập",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "MB-KhoaHoc.dc.html": {
+      "h": 2212,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Khóa học",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "MB-LichHoc.dc.html": {
+      "h": 900,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Lịch học",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "MB-NhapMa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Nhập mã xác nhận",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "MB-ThanhCong.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Tạo tài khoản thành công",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "MB-TrangChu.dc.html": {
+      "h": 1466,
+      "is_interactive": true,
+      "page": "page-ljioam",
+      "title": "Trang chủ",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 1600,
+      "title": "Đặc tả khung dùng chung",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-15T07:20:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/code/artifact/49d0bb79-c2da-42e8-a4bf-afeb5c92c048",
+      "copiedAt": "2026-12-15T07:15:12Z",
+      "namespace": "trung-tam-hoc-tap-so",
+      "title": "Trung tâm học tập số",
+      "version": "1797241755-ecd7"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "m1": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "page-ljioam",
+      "text": "Đăng nhập, đăng ký – ứng dụng người dân",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "p1": {
+      "kind": "title1",
+      "maxW": 3430,
+      "page": "page-x042w5",
+      "text": "Thông tin Trung tâm và danh mục khóa học",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "p2": {
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "page-x042w5",
+      "text": "Tin tức, thông báo",
+      "w": 240,
+      "x": 0,
+      "y": 3880
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "Khung ứng dụng dùng chung",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Áp dụng cho 3 cổng",
+      "w": 240,
+      "x": 0,
+      "y": 1700
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Sub-layout màn xem chi tiết",
+      "w": 240,
+      "x": 0,
+      "y": 3480
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "CongNghiepVu.dc.html",
+    "CongQuanTriDonVi.dc.html",
+    "AdminCenter.dc.html",
+    "ChiTietDacTa.dc.html",
+    "ChiTietLopHoc.dc.html",
+    "ChiTietHocVien.dc.html",
+    "CK-GioiThieu.dc.html",
+    "CK-KhoaHoc.dc.html",
+    "CK-KhoaHoc-Mobile.dc.html",
+    "CK-TinTuc.dc.html",
+    "CK-TinChiTiet.dc.html",
+    "MB-ChaoMung.dc.html",
+    "MB-DangNhap.dc.html",
+    "MB-NhapMa.dc.html",
+    "MB-DangKy.dc.html",
+    "MB-ThanhCong.dc.html",
+    "MB-TrangChu.dc.html",
+    "MB-LichHoc.dc.html",
+    "MB-KhoaHoc.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Quản trị"
+    },
+    {
+      "id": "page-x042w5",
+      "name": "Công khai"
+    },
+    {
+      "id": "page-ljioam",
+      "name": "MObile - Người dân"
+    }
+  ],
+  "title": "Layout web app quản trị dùng chung"
+}

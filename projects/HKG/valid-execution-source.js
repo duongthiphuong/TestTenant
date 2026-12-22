@@ -1,0 +1,6 @@
+﻿const fs=require('fs'),path=require('path'),assert=require('assert');
+const accepted=new Set(['PASS','FAIL','BLOCKED','RECORDED','OBSERVED']);
+function measuredStatus(row){const s=String(row?.status||row?.verdict||'').toUpperCase();return accepted.has(s)?s:null;}
+function invalidBatch(data,file){if(data?.fingerprint?.invalidated||data?.meta?.invalidated||/INVALIDATED/i.test(data?.fingerprint?.hygiene||data?.meta?.hygiene||''))return true;const rp=path.join(path.dirname(file),'BATCH-REPORT.md');if(!fs.existsSync(rp))return false;const t=fs.readFileSync(rp,'utf8');return /^#\s+INVALIDATED/m.test(t)||/^>\s*(?:\*\*)?INVALIDATED/m.test(t)||/Vệ sinh dữ liệu:\s*INVALIDATED/i.test(t);}
+function selftest(){assert.equal(measuredStatus({status:'NOT_RUN'}),null);assert.equal(measuredStatus({verdict:'NOT-RUN'}),null);assert.equal(measuredStatus({status:'INVALIDATED'}),null);assert.equal(measuredStatus({}),null);assert.equal(measuredStatus({verdict:'PASS'}),'PASS');assert.equal(measuredStatus({status:'BLOCKED'}),'BLOCKED');assert(invalidBatch({fingerprint:{invalidated:true}},__filename));assert(invalidBatch({meta:{hygiene:'INVALIDATED'}},__filename));return '8/8';}
+module.exports={measuredStatus,invalidBatch,selftest};if(require.main===module)console.log('Đối chiếu nguồn kết quả: '+selftest());
