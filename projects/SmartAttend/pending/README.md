@@ -110,6 +110,14 @@ Mã `Q-SA-<nn>` đánh số liên tục, **không dùng lại**.
 
 ---
 
+### Q-SA-14 · Ẩn cột qua nút «Cột» rồi Xuất Excel: file theo cột đang hiển thị hay luôn đủ cột?
+- **Phát sinh:** Blueprint SATEXP 2026-12-22 · W5
+- **Điền vào:** `blueprint_SATEXP_20261222.md` W5 · expected `SATEXP` nhóm W5
+- **Ảnh hưởng:** case W5 chỉ ghi nhận, không chấm Failed
+- **Cần ai trả lời:** PO / BA
+
+---
+
 ### Q-UI-01 · Copy thông báo lỗi validation / Quên MK / format URL webhook / khoảng ngày báo cáo
 - **Phát sinh:** Jordan SATUI · expected PENDING trên nhiều màn
 - **Điền vào:** expected các case SATUI validation
